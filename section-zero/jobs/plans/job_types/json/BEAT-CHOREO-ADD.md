@@ -3,7 +3,7 @@ type_id: BEAT-CHOREO-ADD
 title: "Add one motion or pulse on an element, anchored to a word"
 group: json
 subgroup: visual-line-asset-ready
-version: 4
+version: 5
 status: draft-for-review
 kind: atomic
 children: []
@@ -11,23 +11,23 @@ owner: lane
 default_lane: builder
 side_chats: ["builder"]
 filter_tags: ["json", "visual-line", "beat", "atomic", "asset-ready"]
-ready_when: "HELD until the player renders beat choreo[] (SCHEMA-CHANGE plan job; compartments_core C29 choreo checks landed 2026-12-15): then BEAT-VISUAL-ADD DONE for the target element and PDF-FINAL100 DONE at pinned shas, and visual standards carry pulse_min_spacing_s and pulse_duration_s"
+ready_when: "HELD until SCHEMA-CHANGE lands player choreo rendering AND the runnable probe exits 0: grep -q choreo <player_file> (player_file=plans/context/compartment_player.js pinned in source; a C29 grep alone never unholds); then BEAT-VISUAL-ADD DONE for the target element, PDF-FINAL100 DONE, VIDEO-CREATE DONE producing video_config, and AUD-WORD-ONSETS DONE producing the word table whose stressed onsets carry stressed: true (copied inline by BEAT-AUDIO-LINK; a pulse whose anchor word lacks stressed: true is HELD naming AUD-WORD-ONSETS), all at pinned shas in source including video_config and its flat standards file; visual standards carry flat pulse_min_spacing_s and pulse_duration_s"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
-do_not_pick_when: "player does not render choreo[] yet (HELD naming SCHEMA-CHANGE); choreo checks absent from compartments_core (probe: grep -q C29 plans/core/compartments/compartments_core.py); target element not a visual.layers id on the beat; anchor word not in beat audio words, or pulse anchor not a stressed onset; kind camera (camera is scene depth); pulse standards missing (STOP)"
-inputs: ["unit file @sha", "final PDF @sha", "standards visual (pulse_min_spacing_s, pulse_duration_s), structure"]
-output: "one item in beats[<beat_index>].choreo[] with exact shape {target, kind: motion|pulse, anchor:{word,off}, duration}: target is a visual.layers element id on this beat, anchor word is in the beat audio words, off/duration are numbers or std:<name>, pulse only on a stressed onset (word stressed: true), once per target and mention, pulses at least pulse_min_spacing_s apart and at most pulse_duration_s long — all refused by compartments_core C29 when violated, camera kind included"
+do_not_pick_when: "player probe grep -q choreo <player_file> exits nonzero (HELD naming SCHEMA-CHANGE); choreo checks absent (grep -q C29 plans/core/compartments/compartments_core.py); target element not a visual.layers id on the beat; anchor word not in beat audio words, or pulse anchor word item stressed is not true (HELD naming AUD-WORD-ONSETS, its producer); kind camera (scene depth); flat pulse standards missing (STOP)"
+inputs: ["unit file @sha", "final PDF @sha", "video_config @sha (VIDEO-CREATE) listing this unit_file, its flat standards file @sha (pulse_min_spacing_s, pulse_duration_s as flat finite numbers, never grouped STANDARDS.draft.json)", "player_file @sha (SCHEMA-CHANGE choreo rendering)", "beat word table @sha (AUD-WORD-ONSETS stressed: true marks, BEAT-AUDIO-LINK inline)", "standards visual, structure"]
+output: "exactly one appended item at beats[<beat_index>].choreo[<choreo_index>] exact shape {target, kind: motion|pulse, anchor:{word,off}, duration} bound to minted target/kind/anchor by json_checks choreo-add (add-one vs before_unit_file, prior items and rest of document identical, finite off/duration inside the beat, NaN/Infinity/duplicate keys refused, config+standards sha-pinned and config lists this unit, check_all exit 0 with C29); pulse only on stressed: true onset, once per target+mention, spacing/duration caps from pinned flat standards"
 estimated_minutes: 8
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: "non-maker"
-review_method: "check_all exits 0 with C29 choreo checks (target is a layer on the beat, kind motion|pulse camera refused, anchor word in beat, off/duration number or std:<name>, pulse stressed-onset once with pulse_min_spacing_s spacing and pulse_duration_s cap, malformed shape refused), then non-maker yes/no recorded in the note bound to target, anchor and reviewer run"
+review_method: "non-maker reruns choreo-add + jobs.py check + note check; reviewer_verdict and reviewer_run are filled by the reviewer in the review step (never minted, never in the maker submit note), reviewer_run != maker_run checked there; maker note proves target/kind/anchor bound, duplicate note keys refused by asset_checks note"
 film_or_system: film
 skills_to_load: []
 standards_groups: ["visual", "structure"]
-instance_fill: ["scope.video, scope.unit, scope.scene, scope.beat", "source=[final PDF @sha, unit file @sha]", "target_files=[<unit_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "target_paths=[/unit/beats/<beat_index>/choreo/<choreo_index>]", "may_create_paths=[/unit/beats/<beat_index>/choreo/<choreo_index>]", "resolve={video_config, unit_file, lead_inbox, beat_index, choreo_index, target_element, choreo_kind, anchor_word, reviewer_run, maker_run, before_dir, after_dir}"]
+instance_fill: ["scope.video, scope.unit, scope.scene, scope.beat", "source=[final PDF @sha, unit file @sha, video_config @sha, standards_file @sha, player_file @sha, word table @sha]", "target_files=[<unit_file>, plans/job_instances/<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "target_paths=[/unit/beats/<beat_index>/choreo/<choreo_index>]", "may_create_paths=[/unit/beats/<beat_index>/choreo, /unit/beats/<beat_index>/choreo/<choreo_index>] (creating choreo itself on a first add is allowed; choreo_index = append index = prior choreo count)", "resolve={video_config, video_config_sha256=<full sha256 of video_config bytes at mint>, standards_file=<flat standards file the config names>, standards_sha256=<full sha256 of standards_file bytes>, player_file, unit_file, before_unit_file=<unit file extracted at source sha by OPS-INSTANCE-CREATE, never worker-supplied>, lead_inbox, beat_index, choreo_index, target_element, choreo_kind, anchor_word, before_dir, after_dir} (no reviewer_run/reviewer_verdict: reviewer fills those in review)"]
 info_flow: "assets->JSON"
 compartment: beat
-deliverables: [{"kind": "json_path", "path": "<unit_file>#/unit/beats/<beat_index>/choreo/<choreo_index>", "check": "python3 plans/core/compartments/check_all.py --config <video_config>"}, {"kind": "json_path", "path": "<unit_file>#/unit/beats/<beat_index>/choreo/<choreo_index>", "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit_file> --before-dir <before_dir> --after-dir <after_dir>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && test '<reviewer_run>' != '<maker_run>' && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require target,kind,anchor,reviewer_verdict,reviewer_run,result --equal 'target=<target_element>;kind=<choreo_kind>;anchor=<anchor_word>;reviewer_run=<reviewer_run>' --words result:3"}]
+deliverables: [{"kind": "json_path", "path": "<unit_file>#/unit/beats/<beat_index>/choreo/<choreo_index>", "check": "python3 plans/core/jobs/json_checks.py choreo-add --before <before_unit_file> --after <unit_file> --beat-index <beat_index> --choreo-index <choreo_index> --target <target_element> --kind <choreo_kind> --anchor-word <anchor_word> --config <video_config> --config-sha256 <video_config_sha256> --standards-file <standards_file> --standards-sha256 <standards_sha256>"}, {"kind": "json_path", "path": "<unit_file>#/unit/beats/<beat_index>/choreo/<choreo_index>", "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit_file> plans/job_instances/<instance_id>.md plans/hq/<lead_inbox>/<instance_id>-submit.md --before-dir <before_dir> --after-dir <after_dir>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require target,kind,anchor,result --equal 'target=<target_element>;kind=<choreo_kind>;anchor=<anchor_word>' --words result:3"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -65,29 +65,28 @@ Add exactly one choreo item. Camera moves are scene depth and refused by compart
 If any `source` path is missing or its sha differs: do not start; set `lifecycle: HELD`, `held_on: <exact input>`, seal a BLOCKED note, take other claimable work.
 
 ## 2. Context gathering (before any change)
-1. beat visual.layers[] element ids (the only legal targets)
-2. beat audio words with stressed onsets marked stressed: true
-3. standards visual pulse_min_spacing_s + pulse_duration_s, structure
+1. beat visual.layers[] element ids (only legal targets); beat audio words, stressed onsets stressed: true (AUD-WORD-ONSETS producer, BEAT-AUDIO-LINK inline copy)
+2. video_config + pinned flat standards file (pulse_min_spacing_s + pulse_duration_s), player_file, standards visual+structure
 
 ## 3. Steps (stamp each step's start time in the job file)
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
-2. Snapshot before_dir; probe the choreo checks exist: grep -q C29 plans/core/compartments/compartments_core.py, else HELD naming SCHEMA-CHANGE (1 min).
-3. Write the choreo item exact shape {target, kind, anchor:{word,off}, duration} (3 min).
-4. check_all (C29 choreo checks) + jobs.py check exit 0 (2 min); note via asset_checks with target, kind, anchor and reviewer_run bound to this instance and reviewer_run != maker_run.
+2. Snapshot before_dir (before_unit_file is the mint extraction at source sha); run player probe grep -q choreo <player_file> and grep -q C29 plans/core/compartments/compartments_core.py, either nonzero = HELD naming SCHEMA-CHANGE (1 min).
+3. Append exactly one choreo item at choreo_index exact shape {target, kind, anchor:{word,off}, duration} bound to minted target/kind/anchor, finite off/duration inside the beat; creating choreo[] itself allowed via may_create_paths (3 min).
+4. Run choreo-add (add-one, minted binding, pinned config/standards, check_all C29) + jobs.py check listing every target_file + maker note (target/kind/anchor bound, no reviewer_verdict/reviewer_run) exit 0 (2 min).
 5. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Commit touches exactly target_files; JSON diff inside target_paths plus may_create_paths.
-- check_all C29 choreo checks exit 0: exact shape, kind motion|pulse (camera refused), target a visual.layers id on the beat, anchor word in the beat, off/duration number or std:<name>, pulse on a stressed onset once, spacing at least pulse_min_spacing_s, duration at most pulse_duration_s
-- diff-scope exit 0 with resolved dirs
-- hq note passes asset_checks with target, kind, anchor and reviewer_run equal this instance's values, reviewer_verdict yes/no, and reviewer_run != maker_run
+- choreo-add exit 0: count +1 append, prior items/rest identical, item bound to minted target/kind/anchor, exact anchor {word,off}, finite inside-beat off/duration, NaN/Infinity/duplicate keys refused, config sha-pinned listing this unit, standards sha-pinned flat, check_all C29 exit 0
+- jobs.py check exit 0 listing every target_file including job instance file; may_create_paths covers creating choreo itself
+- maker hq note passes asset_checks (target/kind/anchor equal minted, duplicate keys refused); reviewer_verdict/reviewer_run absent from maker note, filled by reviewer in review
 
 ## 5. Report + git stamp
 Subject: `<instance_id> choreo added`
-Trailers: `Job-Type: BEAT-CHOREO-ADD@v4` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: BEAT-CHOREO-ADD@v5` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.
 - Kill at 20 min from claim: stop, never merge partial work; OPS-QUEUE-REPAIR finds the step and cause, something changes, then reactivate (never unchanged). Killed twice → ESCALATED.
 - Review no → REJECTED, `<id>-R` for a different worker. Second failure → ESCALATED (type vs input).
-- Player does not render choreo[] yet, or choreo checks missing at claim: HELD naming SCHEMA-CHANGE.
+- Player probe or C29 probe nonzero: HELD naming SCHEMA-CHANGE. Pulse anchor lacks stressed: true: HELD naming AUD-WORD-ONSETS.

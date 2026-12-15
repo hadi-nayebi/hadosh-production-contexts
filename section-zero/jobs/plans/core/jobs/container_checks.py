@@ -70,6 +70,41 @@ def load(p):
         return json.load(f)
 
 
+def load_strict(p):
+    """JSON load refusing duplicate keys (BEAT-CREATE r5: duplicate beats
+    keys filled-then-empty last-wins passed beats-empty)."""
+    dup = []
+    def hook(pairs):
+        seen = {}
+        for k, v in pairs:
+            if k in seen: dup.append(k)
+            seen[k] = v
+        return seen
+    with open(p) as f:
+        d = json.load(f, object_pairs_hook=hook)
+    if dup:
+        raise ValueError(f'{p}: duplicate JSON keys {sorted(set(dup))}')
+    return d
+
+
+BEAT_ID = re.compile(r'^[A-Za-z0-9][A-Za-z0-9_.-]*$')
+
+
+def player_errs(player):
+    """The player proof video-note already had (BEAT-CREATE r5: /etc/passwd,
+    an empty player.js and a symlink to /etc/passwd all sealed exit 0)."""
+    if not player:
+        return ['player not given (--player required: the pinned player empty-play ran)']
+    real = os.path.realpath(player)
+    if not os.path.isfile(real) or os.path.getsize(real) == 0:
+        return [f'player file {player!r} does not exist or is empty']
+    if not real.endswith('.js'):
+        return [f'player file {player!r} resolves to {real!r}, not a .js player']
+    src = open(real, encoding='utf-8', errors='replace').read()
+    return [f'player file {player!r} does not define {fn} (not the compartment player)'
+            for fn in ('resolveCompartments', 'compartmentsToScene') if fn not in src]
+
+
 def walk(x, path=()):
     if isinstance(x, dict):
         for k, v in x.items():
@@ -163,10 +198,14 @@ def no_pointer(video, uid):
 
 
 def beat_map(md):
-    """first-column ids of the first markdown table whose header's first cell is 'beat' (case-insensitive)."""
+    """first-column ids of the first markdown table whose header's first cell is 'beat' (case-insensitive).
+    Ids are plain ids (BEAT-CREATE r5: a whitespace-padded id was silently
+    trimmed and a comma id b,1 passed, making the comma-joined note encoding
+    ambiguous): the raw cell is at most one space either side of a plain id."""
     ids, on = [], False
     for line in open(md, encoding='utf-8'):
-        cells = [c.strip() for c in line.strip().strip('|').split('|')] if line.lstrip().startswith('|') else None
+        raw = line.strip().strip('|').split('|') if line.lstrip().startswith('|') else None
+        cells = [c.strip() for c in raw] if raw is not None else None
         if cells is None:
             if on and ids: break
             continue
@@ -174,13 +213,45 @@ def beat_map(md):
             if cells and cells[0].lower() == 'beat': on = True
             continue
         if re.fullmatch(r':?-{3,}:?', cells[0] or ''): continue
-        if cells[0]: ids.append(cells[0])
+        if cells[0]:
+            if not re.fullmatch(r' ?[A-Za-z0-9][A-Za-z0-9_.-]* ?', raw[0]):
+                raise ValueError(f'beat id cell {raw[0]!r} is not a plain id '
+                                 '(no comma, no surrounding whitespace beyond one space)')
+            ids.append(cells[0])
     return ids
 
 
-def beats_empty(unit, md, before=None):
-    d, errs = load(unit), []
-    want = beat_map(md)
+def transcript_errs(md, sha):
+    """Bind the transcript argument to the pinned TRANSCRIPT_LOCKED.md source
+    sha (BEAT-CREATE r5: an unlocked fake table at no sha passed)."""
+    if not sha:
+        return []
+    errs = []
+    if os.path.basename(md or '') != 'TRANSCRIPT_LOCKED.md':
+        errs.append(f'transcript {md!r} is not TRANSCRIPT_LOCKED.md')
+    if not re.fullmatch(r'[0-9a-f]{40}', sha or ''):
+        errs.append(f'transcript sha {sha!r} is not a full 40-hex git blob sha')
+    elif not md or not os.path.isfile(md):
+        errs.append(f'transcript file {md!r} missing')
+    elif _blob_sha(md) != sha:
+        errs.append(f'transcript blob sha {_blob_sha(md)} != pinned source sha {sha}')
+    return errs
+
+
+def beats_empty(unit, md, before=None, unit_id=None, transcript_sha=None):
+    try:
+        d = load_strict(unit)
+    except ValueError as ex:
+        return [str(ex)]
+    errs = transcript_errs(md, transcript_sha)
+    # r5: wrong schema banana/9 with wrong unit id u-99 passed beats-empty.
+    if d.get('schema') != SCHEMA: errs.append(f'schema {d.get("schema")!r} != {SCHEMA}')
+    if unit_id is not None and (d.get('unit') or {}).get('id') != unit_id:
+        errs.append(f'/unit/id {(d.get("unit") or {}).get("id")!r} != scope.unit {unit_id!r}')
+    try:
+        want = beat_map(md)
+    except ValueError as ex:
+        return errs + [str(ex)]
     if not want: return [f'no beat table found in {md}']
     dupw = sorted({x for x in want if want.count(x) > 1})
     if dupw: errs.append(f'locked transcript lists duplicate beat ids {dupw}')
@@ -199,7 +270,10 @@ def beats_empty(unit, md, before=None):
         for k, e in (('text', {}), ('audio', {}), ('visual', {}), ('meta', {}), ('choreo', [])):
             if b.get(k, 'absent') != e or type(b.get(k)) is not type(e): errs.append(f'{bid}: {k} {b.get(k, "absent")!r} not empty {e!r}')
     if before:
-        bd = load(before)
+        try:
+            bd = load_strict(before)
+        except ValueError as ex:
+            return errs + [str(ex)]
         if (bd.get('unit') or {}).get('beats') not in ([],):
             errs.append('beats already present before this job: refuse (never append duplicates)')
         strip = lambda x: {**x, 'unit': {k: v for k, v in (x.get('unit') or {}).items() if k != 'beats'}}
@@ -234,8 +308,14 @@ def bound(cfgp, target, root=False, unit_id=None, defer=()):
         if len(ent) != 1: return [f'config lists unit {unit_id} {len(ent)} times, want 1']
         if P(ent[0].get('file')) != t: return [f'config entry {unit_id} -> {ent[0].get("file")!r} does not resolve to {target}']
     if not os.path.exists(t): return [f'created file {target} missing (a missing target is refused, never skipped)']
-    doc = load(t)
+    try:
+        doc = load_strict(t)
+    except ValueError as ex:
+        return [str(ex)]
     if doc.get('schema') != SCHEMA: return [f'{target}: schema {doc.get("schema")!r} != {SCHEMA}']
+    # BEAT-CREATE r5: document id u-99 against config entry u-1 passed bound.
+    if not root and (doc.get('unit') or {}).get('id') != unit_id:
+        return [f'{target}: /unit/id {(doc.get("unit") or {}).get("id")!r} != unit_id {unit_id!r}']
     docs, other_missing = {}, []
     for u in cfg.get('units', []):
         p = P(u.get('file'))
@@ -252,7 +332,15 @@ def bound(cfgp, target, root=False, unit_id=None, defer=()):
         foreign = set().union(*[core.ids_of(x) for x in docs.values()]) if docs else set()
         found = core.check_unit(doc, core.load_standards(P(cfg.get('standards'))), P(cfg.get('take_root')), foreign, None)
     for f in found:
-        (notes if f.get('check') in defer else errs).append(json.dumps(f, ensure_ascii=False))
+        # BEAT-CREATE r5: --defer C17 also deferred a two-background finding.
+        # Only the missing-background C17 (value null, SCENE-FILL sets the
+        # unit background/void) is deferrable; every other C17 fails.
+        deferrable = f.get('check') in defer and (
+            f.get('check') != 'C17' or (
+                f.get('value') is None
+                and str(f.get('element', '')).endswith('.background')
+                and str(f.get('expected', '')).startswith('unit.visual.background')))
+        (notes if deferrable else errs).append(json.dumps(f, ensure_ascii=False))
     for n in notes: print('DEFERRED', n)
     if other_missing: print(f'note: other config units not present yet (not this job): {other_missing}')
     return errs
@@ -275,9 +363,10 @@ def empty_play(f, std, player=None):
     # Default player plans/context/compartment_player.js resolved relative to
     # this script, never cwd (VIDEO-CREATE r5).
     player = player or os.path.normpath(os.path.join(HERE, '..', '..', 'context', 'compartment_player.js'))
-    if not os.path.isfile(player) or os.path.getsize(player) == 0:
-        print(f'EMPTY-PLAY no: player {player} missing or empty')
-        return [f'empty-play player {player!r} missing or empty']
+    perrs = player_errs(player)
+    if perrs:
+        print(f'EMPTY-PLAY no: {perrs[0]}')
+        return perrs
     r = subprocess.run(['node', '-e', PLAY_JS, player, f, std], capture_output=True, text=True)
     print((r.stdout + r.stderr).strip())
     return [] if r.returncode == 0 else ['empty-play failed']
@@ -331,14 +420,7 @@ def video_note(f, iid, cfgp, created, reference, player_origin, player=None):
     else:
         if vals.get('player') != player:
             errs.append(f"note player {vals.get('player')!r} != resolve player {player!r} (the player empty-play ran)")
-        if not os.path.isfile(player) or os.path.getsize(player) == 0:
-            errs.append(f'player file {player!r} does not exist or is empty')
-        elif not player.endswith('.js'):
-            errs.append(f'player file {player!r} is not a .js player')
-        else:
-            src = open(player, encoding='utf-8', errors='replace').read()
-            for fn in ('resolveCompartments', 'compartmentsToScene'):
-                if fn not in src: errs.append(f'player file {player!r} does not define {fn} (not the compartment player)')
+        errs += player_errs(player)  # symlink-resolving proof, shared with beat-note (r5)
     for k, path in (('created_sha', created), ('config_sha', cfgp)):
         if not path or not os.path.isfile(path): errs.append(f'{k}: file {path!r} missing'); continue
         want = _blob_sha(path)
@@ -359,7 +441,7 @@ def video_note(f, iid, cfgp, created, reference, player_origin, player=None):
     return errs
 
 
-def beat_note(f, iid, unit, transcript, config, player):
+def beat_note(f, iid, unit, transcript, config, player, transcript_sha=None):
     # BEAT-CREATE Noema r3: a note whose every value was x passed presence-only note.
     # Bind each value to the locked table, the created unit bytes, the source bytes
     # and an existing player file, exactly once each.
@@ -384,8 +466,14 @@ def beat_note(f, iid, unit, transcript, config, player):
         errs.append(f'unit beat ids {unit_ids} != locked table {want_ids}')
     if vals.get('player') != player:
         errs.append(f"note player {vals.get('player')!r} != resolve player {player!r}")
-    if not player or not os.path.isfile(player):
-        errs.append(f'player file {player!r} does not exist')
+    errs += player_errs(player)  # r5: /etc/passwd, empty player.js, symlink to /etc/passwd sealed
+    errs += transcript_errs(transcript, transcript_sha)
+    # r5: an appended result FAILED line still passed.
+    res = re.findall(r'^result:[ \t]*(\S.*?)\s*$', t, re.M)
+    if len(res) > 1:
+        errs.append(f'note `result:` present {len(res)} times, want at most 1')
+    elif res and not re.match(r'(DONE|SUBMITTED|COMPLETE|OK|PASS)\b', res[0]):
+        errs.append(f'note result {res[0]!r} contradicts a created beat set')
     for k, path in (('created_sha', unit),):
         if not path or not os.path.isfile(path): errs.append(f'{k}: file {path!r} missing'); continue
         if vals.get(k) != _blob_sha(path):
@@ -500,7 +588,8 @@ def selftest():
         cfgh = J('vcfgh.json', {'reference': 'ref@abcdef1', 'player_origin': host})
         ok += bad(video_note, vnote(player_origin=host, config_sha=_blob_sha(cfgh)), 'I-1', cfgh, A[2], A[3], host, vplayer)
     # BEAT-CREATE r3 plants: all-x note, fake shas, wrong beat_ids, missing player
-    player = os.path.join(d, 'player.js'); open(player, 'w').write('// player\n')
+    player = os.path.join(d, 'player.js')
+    open(player, 'w').write('function resolveCompartments(){} function compartmentsToScene(){}\n')
     bn = os.path.join(d, 'bn.md')
     def bnote(**over):
         v = {'instance': 'I-1', 'beat_ids': 'b1,b2', 'player': player,
@@ -515,6 +604,42 @@ def selftest():
     ok += bad(beat_note, bnote(source_shas=_blob_sha(md) + ',' + '0' * 40), *BA)
     ok += bad(beat_note, bnote(player=os.path.join(d, 'nope.js')), 'I-1', ub, md, cfg,
               os.path.join(d, 'nope.js'))
+    # BEAT-CREATE r5 plants
+    ok += bad(beat_note, bnote(player='/etc/passwd'), 'I-1', ub, md, cfg, '/etc/passwd')
+    empty_js = os.path.join(d, 'empty.js'); open(empty_js, 'w').write('')
+    ok += bad(beat_note, bnote(player=empty_js), 'I-1', ub, md, cfg, empty_js)
+    link_js = os.path.join(d, 'link.js'); os.symlink('/etc/passwd', link_js)
+    ok += bad(beat_note, bnote(player=link_js), 'I-1', ub, md, cfg, link_js)
+    bnote(); open(bn, 'a').write('result: FAILED nothing created\n')
+    ok += bad(beat_note, bn, *BA)                                   # contradictory result line
+    ok += bad(beats_empty, J('ub6.json', {'schema': 'banana/9', 'unit': {'id': 'u-99', 'title': 'One', 'scenes': [], 'beats': [E('b1'), E('b2')]}}), md, None, 'u-1')
+    dup_p = os.path.join(d, 'dup.json')
+    open(dup_p, 'w').write('{"schema": "%s", "unit": {"id": "u-1", "title": "One", "scenes": [], '
+                           '"beats": [%s], "beats": [%s, %s]}}' % (
+                               SCHEMA, json.dumps(dict(E('b1'), state='filled')),
+                               json.dumps(E('b1')), json.dumps(E('b2'))))
+    ok += bad(beats_empty, dup_p, md, None, 'u-1')                  # duplicate beats keys last-wins
+    locked = os.path.join(d, 'TRANSCRIPT_LOCKED.md')
+    open(locked, 'w').write(open(md).read())
+    ok += good(beats_empty, ub, locked, gu, 'u-1', _blob_sha(locked))
+    ok += bad(beats_empty, ub, md, gu, 'u-1', _blob_sha(md))        # fake table, not TRANSCRIPT_LOCKED.md
+    ok += bad(beats_empty, ub, locked, gu, 'u-1', '0' * 40)         # transcript not at pinned sha
+    for cell in ('  b1  ', 'b,1', 'b 1'):
+        md_bad = os.path.join(d, 'Tbad.md')
+        open(md_bad, 'w').write(f'| beat | n |\n|---|---|\n|{cell}| x |\n| b2 | y |\n')
+        ok += bad(beats_empty, ub, md_bad)                          # padded/comma/space beat id
+    # bound: document id vs config entry, C17 defer narrowing
+    cfg99 = J('cfg99.json', {'video': 'v', 'base': '.', 'root': None,
+                             'units': [{'id': 'u-1', 'file': 'u99.json'}]})
+    J('u99.json', {'schema': SCHEMA, 'unit': {'id': 'u-99', 'title': 'X', 'scenes': [],
+                                             'beats': [E('b1'), E('b2')]}})
+    ok += bad(bound, cfg99, os.path.join(d, 'u99.json'), False, 'u-1', ('C17',))
+    two_bg = {'schema': SCHEMA, 'unit': {'id': 'u-1', 'title': 'One', 'scenes': [],
+              'beats': [dict(E('b1'), visual={'background': [{'a': 1}, {'b': 2}]}), E('b2')]}}
+    cfg2bg = J('cfg2bg.json', {'video': 'v', 'base': '.', 'root': None,
+                               'units': [{'id': 'u-1', 'file': 'u2bg.json'}]})
+    J('u2bg.json', two_bg)
+    ok += bad(bound, cfg2bg, os.path.join(d, 'u2bg.json'), False, 'u-1', ('C17',))  # two backgrounds not deferrable
     shutil.rmtree(d); print(f'container_checks selftest PASS {ok}/{ok}')
 
 
@@ -527,7 +652,7 @@ def main(a):
         elif c == 'unit-empty': e = unit_empty(a[1], arg(a, '--id'), arg(a, '--title'))
         elif c == 'pointer': e = pointer(a[1], arg(a, '--id'), arg(a, '--include'), arg(a, '--order'), arg(a, '--before'))
         elif c == 'no-pointer': e = no_pointer(a[1], arg(a, '--id'))
-        elif c == 'beats-empty': e = beats_empty(a[1], arg(a, '--transcript'), arg(a, '--before'))
+        elif c == 'beats-empty': e = beats_empty(a[1], arg(a, '--transcript'), arg(a, '--before'), arg(a, '--unit-id'), arg(a, '--transcript-sha'))
         elif c == 'beat-map':
             ids = beat_map(a[1])
             if not ids: print('no beat table'); return 1
@@ -544,7 +669,7 @@ def main(a):
         elif c == 'video-note': e = video_note(a[1], arg(a, '--instance'), arg(a, '--config'), arg(a, '--created'),
                                                arg(a, '--reference'), arg(a, '--player-origin'), arg(a, '--player'))
         elif c == 'beat-note': e = beat_note(a[1], arg(a, '--instance'), arg(a, '--unit'),
-                                             arg(a, '--transcript'), arg(a, '--config'), arg(a, '--player'))
+                                             arg(a, '--transcript'), arg(a, '--config'), arg(a, '--player'), arg(a, '--transcript-sha'))
         else: print(__doc__); return 2
     except (OSError, ValueError, TypeError, IndexError) as ex:
         print(f'{c}: {type(ex).__name__}: {ex}'); return 2

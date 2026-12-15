@@ -1,0 +1,149 @@
+[
+ {
+  "job_id": "FIX-1522m",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1522m.md",
+   "core/jobs/json_checks.py",
+   "job_types/_claims/locks/BEAT-CHOREO-ADD.fix.v4.lock",
+   "job_types/_writer/specs_ravi_beatchoreo_fix3.json",
+   "job_types/json/BEAT-CHOREO-ADD.md",
+   "jobs/ctx/FIX-1522m.md"
+  ],
+  "deletes": [],
+  "lines_added": 292,
+  "lines_removed": 20,
+  "beat_bytes": {
+   "FIX-1522m.md": [
+    0,
+    217
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "BEAT-CHOREO-ADD v5 fix: choreo-add add-one/minted-binding/finite/config+standards pin, all target_files changed, may_create choreo, reviewer fields out of maker note, player probe + stressed producer",
+  "enqueued_at": 1797366217.1118407
+ },
+ {
+  "job_id": "TLDR-1511s",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-831.md",
+   "jobs/ctx/TLDR-1511s.md"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "wake1511 sprint results note r-831 answering n-1878..n-1880",
+  "enqueued_at": 1797366218.168565
+ },
+ {
+  "job_id": "FIX-1524x",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1524x.md",
+   "core/jobs/ops_checks.py",
+   "job_types/_claims/locks/OPS-PLAN-HOUR.fix.v3.lock",
+   "job_types/_writer/specs_ravi_planhour_fix1_r4.json",
+   "job_types/ops/OPS-PLAN-HOUR.md",
+   "jobs/ctx/FIX-1524x.md"
+  ],
+  "deletes": [],
+  "lines_added": 387,
+  "lines_removed": 40,
+  "beat_bytes": {
+   "FIX-1524x.md": [
+    0,
+    472
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "OPS-PLAN-HOUR v4 fix: hour format, dup day rows, default_lane, dep order, underfill, lane_totals bound (Noema r4)",
+  "enqueued_at": 1797366273.655237
+ },
+ {
+  "job_id": "FIX-1525m",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1525m.md",
+   "core/jobs/ops_checks.py",
+   "job_types/_claims/locks/OPS-CONDENSE.fix.v3.lock",
+   "job_types/_writer/specs_ravi_opscondense_fix3.json",
+   "job_types/ops/OPS-CONDENSE.md",
+   "jobs/ctx/FIX-1525m.md"
+  ],
+  "deletes": [],
+  "lines_added": 99,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "FIX-1525m.md": [
+    0,
+    375
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "OPS-CONDENSE v4 fix: watermark resolves to prior condense, CONDENSED excluded, unique lessons, named Applied-by, owed-only refused, standards-collection ids, distinct fix instances",
+  "enqueued_at": 1797366327.2249534
+ },
+ {
+  "job_id": "FIX-1525q",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1525q.md",
+   "core/jobs/container_checks.py",
+   "job_types/_claims/locks/BEAT-CREATE.fix.v5.lock",
+   "job_types/_writer/specs_ravi_beatcreate_fix4.json",
+   "job_types/json/BEAT-CREATE.md",
+   "jobs/ctx/FIX-1525q.md"
+  ],
+  "deletes": [],
+  "lines_added": 280,
+  "lines_removed": 34,
+  "beat_bytes": {
+   "FIX-1525q.md": [
+    0,
+    399
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "BEAT-CREATE v6 fix: empty-play --player pinned + beat-note player proof symlink-resolving, C17 defer narrowed to missing background, schema/unit-id/duplicate-key binding, plain beat ids + transcript sha pin (Noema r5); container_checks selftest 75/75",
+  "enqueued_at": 1797366343.2222955
+ },
+ {
+  "job_id": "FIX-1525b",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1525b.md",
+   "core/jobs/ops_checks.py",
+   "job_types/_claims/locks/OPS-COMMS.fix.v3.lock",
+   "job_types/_writer/specs_ravi_opscomms_fix2_1525.json",
+   "job_types/ops/OPS-COMMS.md",
+   "jobs/ctx/FIX-1525b.md"
+  ],
+  "deletes": [],
+  "lines_added": 104,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "FIX-1525b.md": [
+    0,
+    472
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "OPS-COMMS v4 fix: last_answered exists-or-genesis + prefix, proof_due required yes|no, receiver-side channel-proof outside own_inbox, citation traversal refusal, note-like inbox files refused/surfaced, answer+submit carry new last_answered watermark (ops_checks selftest 97/97)",
+  "enqueued_at": 1797366365.2692432
+ }
+]

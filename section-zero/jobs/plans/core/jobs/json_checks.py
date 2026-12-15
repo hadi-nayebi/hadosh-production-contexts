@@ -40,10 +40,18 @@ Usage:
                  (full 40 hex, claimed_by/claimed_at non-empty beside it, no
                  duplicate keys) and CLAIMED_HEAD is a commit in JOB's repo and
                  an ancestor of its HEAD (ASSET-RELINK r7)
+  json_checks.py choreo-add --before F --after F --beat-index N --choreo-index N --target T --kind K
+                 --anchor-word W --config CFG --config-sha256 H --standards-file F --standards-sha256 H
+                 exit 0 only if AFTER adds exactly one choreo item (append at choreo_index, prior items
+                 and everything else identical, no deletion/replacement/no-op), item exact shape
+                 {target,kind,anchor:{word,off},duration} bound to minted target/kind/word, off/duration
+                 finite (NaN/Infinity/duplicate JSON keys refused) and inside the beat, config sha-pinned
+                 and listing AFTER as a unit, config standards = the sha-pinned flat standards file,
+                 and check_all --config exits 0 (BEAT-CHOREO-ADD r4)
   json_checks.py selftest
 Exit: 0 ok · 1 finding (printed) · 2 usage/unreadable.
 """
-import hashlib, json, os, re, subprocess, sys, tempfile
+import copy, hashlib, json, math, os, re, subprocess, sys, tempfile
 
 
 def resolve(doc, ptr):
@@ -463,6 +471,106 @@ def _diff_scope_args(a):
     return kw
 
 
+def _strict_json(path):
+    def hook(pairs):
+        out = {}
+        for k, v in pairs:
+            if k in out: raise ValueError(f'duplicate JSON key {k!r} in {path}')
+            out[k] = v
+        return out
+    def bad_const(x): raise ValueError(f'non-finite JSON constant {x} in {path}')
+    return json.load(open(path), object_pairs_hook=hook, parse_constant=bad_const)
+
+def cmd_choreo_add(before, after, beat_index, choreo_index, target, kind, anchor_word,
+                   config, config_sha256, standards_file, standards_sha256):
+    def refuse(msg):
+        print(f'choreo-add REFUSED: {msg}'); return 1
+    for f, h, what in ((config, config_sha256, 'config'), (standards_file, standards_sha256, 'standards')):
+        if not re.fullmatch(r'[0-9a-f]{64}', h or ''): return refuse(f'{what} sha256 not full 64 hex')
+        if hashlib.sha256(open(f, 'rb').read()).hexdigest() != h:
+            return refuse(f'{what} file sha256 != pinned {what}_sha256 (worker-swapped {what})')
+    cfg = _strict_json(config); std_doc = _strict_json(standards_file)
+    stds = std_doc.get('standards', std_doc) if isinstance(std_doc, dict) else {}
+    if not isinstance(stds, dict): return refuse('standards file is not a flat object')
+    for k in ('pulse_min_spacing_s', 'pulse_duration_s'):
+        v = stds.get(k)
+        if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v):
+            return refuse(f'standards file lacks flat finite {k} (grouped standards refuse)')
+    base = cfg.get('base') or '.'
+    base = base if os.path.isabs(base) else os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(config)), base))
+    def cfg_path(x): return x if os.path.isabs(x) else os.path.normpath(os.path.join(base, x))
+    if os.path.abspath(cfg_path(cfg.get('standards') or '')) != os.path.abspath(standards_file):
+        return refuse('config standards path is not the pinned standards_file')
+    unit_files = [os.path.abspath(cfg_path(u.get('file') or '')) for u in cfg.get('units', []) if isinstance(u, dict)]
+    if os.path.abspath(after) not in unit_files:
+        return refuse('config units do not list this unit_file (empty/foreign config)')
+    bdoc, adoc = _strict_json(before), _strict_json(after)
+    try:
+        bbeat = bdoc['unit']['beats'][beat_index]; abeat = adoc['unit']['beats'][beat_index]
+    except (KeyError, IndexError, TypeError):
+        return refuse(f'beat_index {beat_index} not in before/after unit beats')
+    bch = bbeat.get('choreo') or []; ach = abeat.get('choreo') or []
+    if not isinstance(bch, list) or not isinstance(ach, list): return refuse('choreo is not a list')
+    if len(ach) != len(bch) + 1:
+        return refuse(f'choreo count {len(bch)} -> {len(ach)}: add exactly one (no-op/replacement/deletion refuse)')
+    if choreo_index != len(bch):
+        return refuse(f'choreo_index {choreo_index} != append index {len(bch)}')
+    if ach[:len(bch)] != bch: return refuse('prior choreo items changed (replacement/deletion)')
+    bstrip, astrip = copy.deepcopy(bdoc), copy.deepcopy(adoc)
+    bstrip['unit']['beats'][beat_index].pop('choreo', None)
+    astrip['unit']['beats'][beat_index].pop('choreo', None)
+    if bstrip != astrip: return refuse('document changed outside beats[beat_index].choreo')
+    item = ach[choreo_index]
+    if not isinstance(item, dict) or set(item) != {'target', 'kind', 'anchor', 'duration'}:
+        return refuse(f'item keys {sorted(item) if isinstance(item, dict) else type(item).__name__} != exact shape')
+    if item['target'] != target or item['kind'] != kind:
+        return refuse(f"item target/kind {item['target']!r}/{item['kind']!r} != minted {target!r}/{kind!r}")
+    anchor = item['anchor']
+    if not isinstance(anchor, dict) or set(anchor) != {'word', 'off'}:
+        return refuse('anchor keys != exact {word, off}')
+    if anchor['word'] != anchor_word:
+        return refuse(f"anchor word {anchor['word']!r} != minted {anchor_word!r}")
+    if item in bch: return refuse('item identical to an existing choreo item on this beat')
+    def num(v, what):
+        if isinstance(v, str) and v.startswith('std:'):
+            sv = stds.get(v[4:])
+            if isinstance(sv, bool) or not isinstance(sv, (int, float)) or not math.isfinite(sv):
+                raise ValueError(f'{what} {v} not a flat finite standard')
+            return float(sv)
+        if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v):
+            raise ValueError(f'{what} {v!r} not a finite number or std:<name>')
+        return float(v)
+    try:
+        off = num(anchor['off'], 'anchor.off'); dur = num(item['duration'], 'duration')
+    except ValueError as e:
+        return refuse(str(e))
+    if dur <= 0: return refuse('duration <= 0')
+    audio = abeat.get('audio') or {}
+    words = ((audio.get('words') or {}).get('items') or [])
+    wmap = {w.get('id'): w for w in words if isinstance(w, dict)}
+    if anchor_word not in wmap: return refuse(f'anchor word {anchor_word} not in beat audio words')
+    lead = audio.get('lead_s', 0.0)
+    if isinstance(lead, bool) or not isinstance(lead, (int, float)) or not math.isfinite(lead):
+        return refuse('beat audio lead_s not finite')
+    if 'dur_s' in abeat: beat_dur = abeat['dur_s']
+    elif 'silent_s' in audio: beat_dur = audio['silent_s']
+    else: beat_dur = lead + audio.get('take_dur_s', 0) + audio.get('tail_s', 0)
+    if isinstance(beat_dur, bool) or not isinstance(beat_dur, (int, float)) or not math.isfinite(beat_dur):
+        return refuse('beat duration not finite')
+    t0 = wmap[anchor_word].get('t0')
+    if isinstance(t0, bool) or not isinstance(t0, (int, float)) or not math.isfinite(t0):
+        return refuse('anchor word t0 not finite')
+    start = lead + t0 + off
+    if start < -1e-9 or start + dur > beat_dur + 1e-9:
+        return refuse(f'choreo [{start:.3f}, {start+dur:.3f}] outside beat [0, {beat_dur}]')
+    check_all = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'compartments', 'check_all.py')
+    r = subprocess.run([sys.executable, check_all, '--config', config], capture_output=True, text=True)
+    if r.returncode != 0:
+        return refuse(f'check_all --config exit {r.returncode}: {(r.stdout + r.stderr).strip()[:400]}')
+    print(f'choreo-add OK {target} {kind} @{anchor_word} count {len(bch)}->{len(ach)} check_all 0')
+    return 0
+
+
 def selftest():
     d = tempfile.mkdtemp(); f = os.path.join(d, 'u.json'); L = os.path.join(d, 'l.txt')
     json.dump({'unit': {'beats': [{'id': 'a'}, {'id': 'b'}], 'a/b': 1}}, open(f, 'w'))
@@ -602,6 +710,59 @@ def selftest():
     ijobfile(head1, by='')
     assert cmd_claimed_head(ijob, head1) == 1; ok += 1  # planted: claimed_by empty beside claimed_head
     assert cmd_claimed_head(ijob, head1[:12]) == 1; ok += 1  # planted: short claimed_head refused
+
+    # BEAT-CHOREO-ADD r4: add-one bound to minted item/config/standards
+    cdir = os.path.join(d, 'choreo'); os.makedirs(cdir)
+    def cbeat(choreo=None):
+        items = [{'id': 'a1.w1', 'w': 'w1', 't0': 0.0, 't1': 0.3},
+                 {'id': 'a1.w2', 'w': 'w2', 't0': 0.4, 't1': 0.7, 'stressed': True}]
+        b = {'id': 'a1', 'audio': {'take': 'takes/a1.wav', 'take_sha256': 'a'*64, 'take_dur_s': 3.0,
+             'lead_s': 0.25, 'tail_s': 0.2, 'pause_after_s': 0.0, 'transcript': 'w1 w2',
+             'words': {'take_sha256': 'a'*64, 'items': items}},
+             'visual': {'layers': [{'id': 'dot', 'time': [0.0, 2.0]}, {'id': 'glow', 'time': [0.0, 2.0]}]}}
+        if choreo is not None: b['choreo'] = choreo
+        return {'schema': 'compartments/3', 'unit': {'id': 'u-a',
+                'visual': {'background': {'asset': 'bg'}}, 'beats': [b]}}
+    good_item = {'target': 'dot', 'kind': 'pulse', 'anchor': {'word': 'a1.w2', 'off': 0.0}, 'duration': 0.4}
+    cbefore = os.path.join(cdir, 'before.json'); cafter = os.path.join(cdir, 'u-a.json')
+    cstd = os.path.join(cdir, 'standards.json'); ccfg = os.path.join(cdir, 'config.json')
+    json.dump({'pulse_min_spacing_s': 0.5, 'pulse_duration_s': 0.4}, open(cstd, 'w'))
+    def cwrite(after_doc, units=None, std_name='standards.json'):
+        json.dump(cbeat(), open(cbefore, 'w')); json.dump(after_doc, open(cafter, 'w'))
+        json.dump({'video': 't', 'base': cdir, 'root': None, 'standards': std_name, 'take_root': None,
+                   'units': units if units is not None else [{'id': 'u-a', 'file': 'u-a.json'}]}, open(ccfg, 'w'))
+    def crun(**kw):
+        a = dict(before=cbefore, after=cafter, beat_index=0, choreo_index=0, target='dot',
+                 kind='pulse', anchor_word='a1.w2', config=ccfg,
+                 config_sha256=hashlib.sha256(open(ccfg, 'rb').read()).hexdigest(),
+                 standards_file=cstd,
+                 standards_sha256=hashlib.sha256(open(cstd, 'rb').read()).hexdigest())
+        a.update(kw); return cmd_choreo_add(**a)
+    cwrite(cbeat([good_item])); assert crun() == 0; ok += 1  # good first add, choreo created
+    cwrite(cbeat([])); assert crun() == 1; ok += 1  # planted: empty choreo no-op
+    cwrite(cbeat([dict(good_item, target='glow')])); assert crun() == 1; ok += 1  # planted: glow vs minted dot
+    cwrite(cbeat([dict(good_item, anchor={'word': 'a1.w2', 'off': -999.0})])); assert crun() == 1; ok += 1  # planted: off -999
+    cwrite(cbeat([dict(good_item, duration=9999.0)])); assert crun() == 1; ok += 1  # planted: duration 9999
+    cwrite(cbeat([dict(good_item, anchor={'word': 'a1.w2', 'banana': 1})])); assert crun() == 1; ok += 1  # planted: anchor missing off + extra key
+    cwrite(cbeat([good_item]), units=[]); assert crun() == 1; ok += 1  # planted: config units empty
+    cwrite(cbeat([good_item])); assert crun(standards_sha256='0'*64) == 1; ok += 1  # planted: worker standards unpinned
+    json.dump({'visual': {'pulse_duration_s': 999}}, open(cstd, 'w'))
+    cwrite(cbeat([dict(good_item, duration=9.0)])); assert crun() == 1; ok += 1  # planted: grouped/worker standards 999
+    json.dump({'pulse_min_spacing_s': 0.5, 'pulse_duration_s': 0.4}, open(cstd, 'w'))
+    cwrite(cbeat([good_item]))
+    open(cafter, 'w').write(open(cafter).read().replace('"duration": 0.4', '"duration": NaN'))
+    assert main(['choreo-add', '--before', cbefore, '--after', cafter, '--beat-index', '0',
+                 '--choreo-index', '0', '--target', 'dot', '--kind', 'pulse', '--anchor-word', 'a1.w2',
+                 '--config', ccfg, '--config-sha256', hashlib.sha256(open(ccfg, 'rb').read()).hexdigest(),
+                 '--standards-file', cstd, '--standards-sha256',
+                 hashlib.sha256(open(cstd, 'rb').read()).hexdigest()]) == 2; ok += 1  # planted: NaN refused
+    cwrite(cbeat([good_item]))
+    open(cafter, 'w').write(open(cafter).read().replace('"target": "dot"', '"target": "ghost", "target": "dot"'))
+    assert main(['choreo-add', '--before', cbefore, '--after', cafter, '--beat-index', '0',
+                 '--choreo-index', '0', '--target', 'dot', '--kind', 'pulse', '--anchor-word', 'a1.w2',
+                 '--config', ccfg, '--config-sha256', hashlib.sha256(open(ccfg, 'rb').read()).hexdigest(),
+                 '--standards-file', cstd, '--standards-sha256',
+                 hashlib.sha256(open(cstd, 'rb').read()).hexdigest()]) == 2; ok += 1  # planted: duplicate JSON keys refused
     print(f'json_checks selftest PASS {ok}/{ok}'); return 0
 
 
@@ -622,6 +783,12 @@ def main(a):
             kw = dict(zip(a[3::2], a[4::2]))
             return cmd_before_at_sha(a[1], a[2], kw['--unit-file'], kw['--sha'])
         if len(a) == 3 and a[0] == 'claimed-head': return cmd_claimed_head(a[1], a[2])
+        if a[:1] == ['choreo-add']:
+            kw = dict(zip(a[1::2], a[2::2]))
+            return cmd_choreo_add(kw['--before'], kw['--after'], int(kw['--beat-index']),
+                                  int(kw['--choreo-index']), kw['--target'], kw['--kind'],
+                                  kw['--anchor-word'], kw['--config'], kw['--config-sha256'],
+                                  kw['--standards-file'], kw['--standards-sha256'])
     except (IndexError, KeyError):
         print('json_checks: missing value after a flag', file=sys.stderr); return 2
     except (OSError, ValueError) as e:

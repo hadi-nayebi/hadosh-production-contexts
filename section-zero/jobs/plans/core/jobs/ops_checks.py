@@ -28,10 +28,14 @@ Subcommands (exit 0 pass, 1 refused with reason, 2 usage/unreadable):
   plan-hour HOUR.json --day-plan FILE --day-plan-sha SHA --hadi-verdict-ref REF
             --catalog ASSIGNMENT.md --lanes FILE --capacity-sha SHA
             --instances-dir DIR --queue-manifest FILE --hour H
-            (full-length sha pins; day plan approved:true + verdict ref; row type/hour;
-            no duplicate rows or already-queued ids; estimates = catalog type estimates)
+            (full-length sha pins; hour slice YYYY-MM-DDTHH real date/hour; day plan
+            approved:true + verdict ref; duplicate day-plan row ids refuse; row type/hour;
+            lane == catalog type default_lane; dependencies listed before dependents;
+            underfill while a fitting approved row remains refuses; estimates = catalog)
+  note NOTE --instance ID --hour-plan HOUR.json   lane_totals= in the note must equal
+            the per-lane totals computed from HOUR.json instances (banana:999 refuses)
   comms ANSWER --own-inbox DIR --other-inbox DIR --last-answered ID
-        [--proof-due yes|no --proof-cadence TEXT --last-proof REF --repo-root DIR]
+        [--genesis-id ID] --proof-due yes|no [--proof-cadence TEXT --last-proof REF --repo-root DIR]
           every unanswered id answered on its own line with a citation that RESOLVES:
           a plans/... path existing under --repo-root (default cwd) or a commit sha that
           exists in that repo; invented paths/shas refuse, channel-proof alike. Proof due
@@ -52,6 +56,9 @@ Subcommands (exit 0 pass, 1 refused with reason, 2 usage/unreadable):
             stamps/history; exact hour token, links line, tier line cap + bound, idle gaps
   manifesto-history HISTORY --hour H --instance ID [--absent yes]
             exactly one history line keyed by hour+instance; --absent = already-sealed refusal
+  manifesto-note NOTE --instance ID --hour H --manifesto REPORT
+            note instance/hour/tier/active_minutes exactly equal the manifesto
+            header + key lines (tier FULL / active 9999 presence-only refused, r3)
   chart-columns CHART --columns 2 --phone-width 390
             every column carries content, clean gutter, still legible scaled to phone width
   spoken-script SCRIPT --voice VOICE.mp3
@@ -365,6 +372,13 @@ def cmd_plan_hour(a):
         return fail("hour day_plan_sha != pinned source sha")
     if str(hour.get("hour", "")) != a["hour"]:
         return fail(f"hour {hour.get('hour')!r} != pinned hour slice {a['hour']!r}")
+    _hm = re.fullmatch(r"(\d{4}-\d{2}-\d{2})T(\d{2})", a["hour"] or "")
+    try:
+        _hd = dt.datetime.fromisoformat(f"{_hm.group(1)}T{_hm.group(2)}:00:00") if _hm else None
+    except ValueError:
+        _hd = None
+    if _hd is None or not 0 <= int(_hm.group(2)) <= 23:
+        return fail(f"hour slice {a['hour']!r} is not YYYY-MM-DDTHH with a real date and hour 00-23")
     day = json.loads(read(a["day-plan"]))
     if day.get("approved") is not True:
         return fail(f"day plan approved={day.get('approved')!r} is not true (unapproved day plan refused)")
@@ -376,7 +390,10 @@ def cmd_plan_hour(a):
     rows = {}
     for key in ("blocks", "instances", "rows", "plan"):
         for r in day.get(key) or []:
-            if isinstance(r, dict) and r.get("id"): rows[r["id"]] = r
+            if isinstance(r, dict) and r.get("id"):
+                if r["id"] in rows:
+                    return fail(f"duplicate day-plan row id {r['id']!r} (later row must not shadow the approved row)")
+                rows[r["id"]] = r
     if not rows: return fail("day plan has no id rows to be a subset of")
     catalog, groups = set(), {}
     for m in re.finditer(r"^\| \d+ \| ([A-Z0-9-]+) \| ([a-z]+) \|", read(a["catalog"]), re.M):
@@ -387,6 +404,11 @@ def cmd_plan_hour(a):
         if not os.path.isfile(path): return None
         m = re.search(r"^estimated_minutes:\s*(\d+(?:\.\d+)?)", read(path), re.M)
         return float(m.group(1)) if m else None
+    def catalog_lane(type_id):
+        path = os.path.join(os.path.dirname(os.path.abspath(a["catalog"])), groups.get(type_id, ""), type_id + ".md")
+        if not os.path.isfile(path): return None
+        m = re.search(r"^default_lane:\s*(\S+)", read(path), re.M)
+        return m.group(1) if m else None
     if not isinstance(lanes, dict) or not lanes:
         return fail("capacity file has no lanes object")
     for lane, cap in lanes.items():
@@ -420,6 +442,11 @@ def cmd_plan_hour(a):
             return fail(f"{pid} type {p.get('type')!r} not in catalog")
         if p.get("lane") not in lanes:
             return fail(f"{pid} lane {p.get('lane')!r} has no pinned capacity")
+        dlane = catalog_lane(p["type"])
+        if not dlane:
+            return fail(f"{pid} type {p['type']} default_lane unreadable from catalog type file")
+        if p["lane"] != dlane:
+            return fail(f"{pid} lane {p['lane']!r} != catalog type {p['type']} default_lane {dlane!r}")
         est = p.get("estimate_min")
         if not is_num(est) or not (0 < est <= 10):
             return fail(f"{pid} estimate {est!r} not numeric in (0,10]")
@@ -467,6 +494,29 @@ def cmd_plan_hour(a):
         cap = lanes[lane]; capacity, reserve = cap["capacity_min"], cap["review_reserve_min"]
         if total > capacity - reserve:
             return fail(f"lane {lane} total {total} > capacity {capacity} - review reserve {reserve}")
+    position = {p["id"]: i for i, p in enumerate(planned)}
+    for p in planned:
+        for d in p["depends_on"]:
+            if d in position and position[d] > position[p["id"]]:
+                return fail(f"{p['id']} listed before its planned dependency {d} (dependencies first)")
+    for row_id, row in rows.items():  # underfill: a fitting approved row left unplanned
+        if row_id in used_rows: continue
+        rhour = row.get("hour")
+        if not rhour and row.get("start") and (day.get("day") or day.get("date")):
+            rhour = f"{day.get('day') or day.get('date')}T{str(row['start'])[:2]}"
+        if str(rhour) != a["hour"]: continue
+        rtype = row.get("type") or row.get("type_id")
+        if rtype not in catalog: continue
+        rlane, rest = catalog_lane(rtype), catalog_estimate(rtype)
+        if rlane not in lanes or not rest or rest > 10: continue
+        rdeps = row.get("depends_on") or []
+        if not isinstance(rdeps, list) or any(
+                d not in ids and (inst.get(d) or {}).get("lifecycle") != "DONE" for d in rdeps):
+            continue
+        cap = lanes[rlane]
+        if per_lane.get(rlane, 0) + rest <= cap["capacity_min"] - cap["review_reserve_min"]:
+            return fail(f"underfill: approved row {row_id} ({rtype}, {rest:g} min, lane {rlane}) "
+                        f"fits the remaining capacity but is not planned")
     if a.get("queue-manifest"):  # nothing minted by this job
         minted = set(inst) - before_ids
         if minted: return fail(f"hour plan minted instances {sorted(minted)}; planning mints nothing")
@@ -480,14 +530,37 @@ def note_ids(d):
         m = re.match(r"^([a-z])-(\d+).*\.md$", f)
         if m: out.append((m.group(1), int(m.group(2)), f"{m.group(1)}-{int(m.group(2))}"))
     return sorted(out)
-def citation_resolves(line, repo_root):
+
+def inbox_anomalies(d):
+    # Noema OPS-COMMS r4: R-820.md in other_inbox was invisible to note_ids,
+    # silence the checker called done. Note-like names that miss the id
+    # pattern refuse; other files (README etc.) are surfaced, not ignored.
+    bad, other = [], []
+    for f in sorted(os.listdir(d)):
+        if re.match(r"^[a-z]-\d+.*\.md$", f): continue
+        if re.match(r"^[A-Za-z]-\d+", f): bad.append(f)
+        elif os.path.isfile(os.path.join(d, f)): other.append(f)
+    return bad, other
+def citation_resolves(line, repo_root, exclude_dir=None):
     """A citation resolves iff a plans/... path on the line exists under
     repo_root, or a hex token on the line is a commit in that repo.
     Invented paths (n-999.md) and shas (fffffffffff, deadbeef) refuse."""
     import subprocess
     for path in re.findall(r"plans/[\w./-]+", line):
         path = path.rstrip(".,;:")
-        if os.path.exists(os.path.join(repo_root, path)):
+        # OPS-COMMS r4: plans/../secret.md resolved outside plans/.
+        norm = os.path.normpath(path)
+        if norm.startswith("..") or not (norm == "plans" or norm.startswith("plans" + os.sep)):
+            continue
+        full = os.path.realpath(os.path.join(repo_root, norm))
+        plans_root = os.path.realpath(os.path.join(repo_root, "plans"))
+        if os.path.commonpath([full, plans_root]) != plans_root:
+            continue
+        # OPS-COMMS r4: channel-proof citing the answer in own_inbox is
+        # self-proof; receiver-side citations must resolve outside own_inbox.
+        if exclude_dir and os.path.commonpath([full, os.path.realpath(exclude_dir)]) == os.path.realpath(exclude_dir):
+            continue
+        if os.path.exists(full):
             return True
     for sha in re.findall(r"\b[0-9a-f]{7,40}\b", line):
         try:
@@ -509,12 +582,28 @@ def cmd_comms(a):
     m = re.match(r"^([a-z])-(\d+)$", a["last-answered"])
     if not m: return fail(f"last-answered {a['last-answered']!r} is not an inbox id")
     prefix, last = m.group(1), int(m.group(2))
-    unanswered = [i for p, n, i in note_ids(other) if p == prefix and n > last]
+    bad_files, other_files = inbox_anomalies(other)
+    if bad_files:
+        return fail(f"other_inbox holds note-like files outside the id pattern {bad_files}; "
+                    "rename or remove them, they are not silently ignored")
+    ids = note_ids(other)
+    prefixes = {p for p, n, i in ids}
+    if prefixes and prefix not in prefixes:
+        return fail(f"last-answered prefix {prefix!r} does not match other_inbox note prefixes {sorted(prefixes)}")
+    # OPS-COMMS r4: --last-answered r-9999 with r-819 unanswered passed and
+    # would skip every real note forever. It must exist in other_inbox, or
+    # be the pinned genesis id.
+    genesis = a.get("genesis-id") or ""
+    if a["last-answered"] != genesis and a["last-answered"] not in {i for p, n, i in ids}:
+        newest = max((n for p, n, i in ids if p == prefix), default=None)
+        return fail(f"last-answered {a['last-answered']} does not exist in other_inbox "
+                    f"(newest {prefix}-* is {newest}) and is not the pinned genesis id {genesis!r}")
+    unanswered = [i for p, n, i in ids if p == prefix and n > last]
     repo_root = a.get("repo-root") or os.getcwd()
     rec = record_lines(text)
     proof_due = str(a.get("proof-due") or "").lower()
-    if proof_due not in ("", "yes", "no"):
-        return fail(f"proof-due {proof_due!r} is not yes|no")
+    if proof_due not in ("yes", "no"):
+        return fail(f"proof-due {proof_due!r} is not yes|no (required; empty mint fill refuses)")
     if proof_due == "yes" and not (a.get("proof-cadence") and a.get("last-proof")):
         return fail("proof due but cadence/last-proof not pinned to the checker")
     if not unanswered and "channel-proof:" not in text:
@@ -524,7 +613,7 @@ def cmd_comms(a):
                     "even though unanswered notes exist")
     if "channel-proof:" in text:
         proof = rec.get("channel-proof", [""])[0]
-        if not citation_resolves(proof, repo_root):
+        if not citation_resolves(proof, repo_root, exclude_dir=own):
             return fail("channel-proof citation does not resolve: cited plans path must exist "
                         "or cited commit must exist in the repo (receiver-side landing)")
     # Noema r2: held_on holds ONLY the ids on their own held_on lines; every
@@ -552,7 +641,15 @@ def cmd_comms(a):
         if not any(citation_resolves(l, repo_root) for l in own_lines):
             return fail(f"answer to {i} citation does not resolve: cited plans path must exist "
                         "or cited commit must exist in the repo")
-    print(f"comms OK: answered {[i for i in unanswered if i not in held_ids]} held {held_ids}")
+    # OPS-COMMS r4: seal proved a file landed, never that last_answered
+    # advanced. The answer carries exactly one new watermark line: the
+    # newest unanswered id, or the pinned id on a proof-only pass.
+    new_last = unanswered[-1] if unanswered else a["last-answered"]
+    if rec.get("last_answered", []) != [new_last]:
+        return fail(f"answer last_answered {rec.get('last_answered')} != new watermark {new_last!r} "
+                    "(exactly one 'last_answered: <id>' line)")
+    print(f"comms OK: answered {[i for i in unanswered if i not in held_ids]} held {held_ids} "
+          f"last_answered={new_last} non_note_files={other_files}")
     return 0
 
 # ---------------------------------------------------------------- condense
@@ -561,16 +658,23 @@ def cmd_condense(a):
     if rec.get("watermark", []) != [a["watermark"]]:
         return fail(f"record watermark {rec.get('watermark')} != pinned {a['watermark']!r}")
     inst = instances_in(a["instances-dir"])
+    wm = re.fullmatch(r"([\w-]+)@([0-9a-f]{7,64})", a["watermark"] or "")
+    if not wm:
+        return fail(f"watermark {a['watermark']!r} is not <prior-condense-instance>@<sha 7-64 hex>")
+    prior = inst.get(wm.group(1))
+    if prior is None or prior.get("type_id") != "OPS-CONDENSE" or prior.get("lifecycle") not in ("DONE", "CONDENSED"):
+        return fail(f"watermark {wm.group(1)} does not resolve to a DONE/CONDENSED OPS-CONDENSE instance in instances dir")
     done_ids = [x for x in a["done-ids"].split(",") if x]
     if not done_ids: return fail("no DONE instance ids pinned")
+    if wm.group(1) in done_ids: return fail("watermark instance itself in done-ids")
     if len(set(done_ids)) != len(done_ids):
         return fail(f"duplicate done-ids {done_ids}: each DONE instance counted once")
     per_type = {}
     for iid in done_ids:
         fm = inst.get(iid)
         if fm is None: return fail(f"DONE instance {iid} not in instances dir")
-        if fm.get("lifecycle") not in ("DONE", "LANDED", "CONDENSED"):
-            return fail(f"{iid} is {fm.get('lifecycle')}, not DONE")
+        if fm.get("lifecycle") not in ("DONE", "LANDED"):  # CONDENSED = already covered by a prior condense, recount refused
+            return fail(f"{iid} is {fm.get('lifecycle')}, not DONE (CONDENSED already covered)")
         if not is_num(fm.get("own_minutes")) or not is_num(fm.get("estimated_minutes")):
             return fail(f"{iid} own/estimated minutes not numeric; cannot re-derive")
         t = per_type.setdefault(fm["type_id"], [0, 0, 0])
@@ -592,22 +696,36 @@ def cmd_condense(a):
     # never a substring of it.
     std_ids = set()
     try:
-        def _walk(x):
-            if isinstance(x, dict):
-                if isinstance(x.get("id"), str): std_ids.add(x["id"])
-                for v in x.values(): _walk(v)
-            elif isinstance(x, list):
-                for v in x: _walk(v)
-        _walk(json.loads(standards))
+        doc = json.loads(standards)
+        # only the standards collection: top-level group lists (or standards{})
+        # of {id,...} rows; meta/_about and nested ids never count
+        groups = []
+        if isinstance(doc, dict):
+            src = doc.get("standards", doc)
+            if isinstance(src, dict):
+                groups = [v for k, v in src.items() if k not in ("meta", "_about") and isinstance(v, list)]
+                if not groups and all(isinstance(v, (int, float)) for v in src.values()):
+                    std_ids = set(src)  # flat standards {name: value}
+            elif isinstance(src, list):
+                groups = [src]
+        elif isinstance(doc, list):
+            groups = [doc]
+        for g in groups:
+            for row in g:
+                if isinstance(row, dict) and isinstance(row.get("id"), str):
+                    std_ids.add(row["id"])
     except Exception:
         std_ids = set(re.findall(r"^#{1,6}\s+([A-Za-z][\w.-]*)\b", standards, re.M))
         std_ids |= set(re.findall(r"^\|\s*([A-Za-z][\w.-]*)\s*\|", standards, re.M))
+    seen_lessons = set()
     for line in rec.get("lesson", []):
         m = re.match(r"^(L-\d+)\b", line)
         if not m or words(line) < 4: return fail(f"lesson line needs an L-id and real content: {line!r}")
         lid = m.group(1)
-        if not any(lid in bl and re.search(r"[Aa]pplied[-_ ]by", bl) for bl in board.splitlines()):
-            return fail(f"lesson {lid} has no Applied-by row in the lessons board table")
+        if lid in seen_lessons: return fail(f"duplicate lesson id {lid} in record")
+        seen_lessons.add(lid)
+        if not any(lid in bl and re.search(r"[Aa]pplied[-_ ]by:\s*[A-Za-z][\w-]*", bl) for bl in board.splitlines()):
+            return fail(f"lesson {lid} has no Applied-by row naming who applied it in the lessons board")
         cites_done = any(re.search(rf"\b{re.escape(i)}\b", line) for i in done_ids)
         cites_ruling = bool(re.search(r"\bruling[:=]\s*\S+", line)) and bool(rec.get("ruling"))
         if not (cites_done or cites_ruling):
@@ -620,6 +738,7 @@ def cmd_condense(a):
                             f"standards file {sorted(std_ids)} (substring is not equality)")
         elif not re.search(r"\bowed\b", line):
             return fail(f"ruling neither carried by a named standard nor listed owed: {line!r}")
+    seen_fix_instances = set()
     for kind in ("type-fix", "gate-build"):
         for line in rec.get(kind, []):
             m = re.match(r"^([A-Z0-9-]+) instance=([\w-]+) owner=(\w+)", line)
@@ -628,11 +747,14 @@ def cmd_condense(a):
             if kind == "gate-build" and typ != "REV-GATE-BUILD":
                 return fail("gate-build must mint REV-GATE-BUILD")
             if owner not in ROLES: return fail(f"{kind} owner {owner!r} not a role {sorted(ROLES)}")
+            if iid in seen_fix_instances:
+                return fail(f"{kind} instance {iid} reused: each fix/gate-build line needs a distinct minted instance")
+            seen_fix_instances.add(iid)
             fm = inst.get(iid)
             if fm is None or fm.get("type_id") != typ:
                 return fail(f"{kind} instance {iid} not minted as {typ} in instances dir")
-    if not (rec.get("lesson") or rec.get("ruling") or rec.get("type-fix") or rec.get("gate-build")):
-        return fail("condense record carries no lesson, ruling, type-fix or gate-build")
+    if not (rec.get("lesson") or rec.get("type-fix") or rec.get("gate-build")):
+        return fail("condense record needs at least one lesson or type-fix/gate-build line (owed-only refuses)")
     print(f"condense OK: types {sorted(per_type)}")
     return 0
 
@@ -667,6 +789,23 @@ def cmd_note(a):
                 return fail(f"repair record needs exactly one '{k}:' line for the note check")
             if rec[k][0] not in text:
                 return fail(f"note does not carry the record {k} {rec[k][0]!r} verbatim")
+    if a.get("hour-plan"):
+        plan = json.loads(read(a["hour-plan"]))
+        totals = {}
+        for p in plan.get("instances") or []:
+            totals[p["lane"]] = totals.get(p["lane"], 0) + p["estimate_min"]
+        vals = [m.group(1).strip() for m in
+                (re.match(r"^lane_totals\s*[:=]\s*(.*?)\s*$", ln) for ln in text.splitlines()) if m]
+        if len(vals) != 1:
+            return fail(f"note lane_totals present {len(vals)} times, want exactly 1")
+        got = {}
+        for part in vals[0].split(","):
+            m = re.fullmatch(r"([A-Za-z0-9_-]+):(\d+(?:\.\d+)?)", part.strip())
+            if not m: return fail(f"note lane_totals {vals[0]!r} is not lane:minutes,...")
+            got[m.group(1)] = float(m.group(2))
+        want = {k: float(v) for k, v in totals.items()}
+        if got != want:
+            return fail(f"note lane_totals {got} != hour plan lane totals {want}")
     if a.get("differs-from") and text.strip() == read(a["differs-from"]).strip():
         return fail("submit note is identical to the answer/record it submits")
     print("note OK"); return 0
@@ -818,6 +957,29 @@ def cmd_manifesto_report(a):
     print(f"manifesto OK: {a['hour']} tier {tier} active {active} runs {runs} reports {reports} items {items}")
     return 0
 
+def cmd_manifesto_note(a):
+    """OPS-MANIFESTO r3: the submit note's tier/active_minutes were presence-
+    only (tier FULL + active_minutes 9999 sealed). Bind them exactly to the
+    manifesto header/key lines, which manifesto-report recomputes."""
+    text = read(a["manifesto"]); lines = [l for l in text.splitlines() if l.strip()]
+    m = re.match(r"^\[MANIFESTO [·-] (MINIMAL|STANDARD|FULL)\]", lines[0]) if lines else None
+    if not m:
+        return fail("manifesto first line is not a [MANIFESTO · TIER] header")
+    rec = record_lines(text)
+    want = {"instance": a.get("instance"), "hour": a.get("hour"),
+            "tier": m.group(1), "active_minutes": (rec.get("active_minutes") or [None])[0]}
+    if rec.get("hour") != [a.get("hour")] or len(rec.get("active_minutes") or []) != 1:
+        return fail("manifesto hour/active_minutes key lines missing or duplicated")
+    note = record_lines(read(a["record"]))
+    for k, v in want.items():
+        if note.get(k) != [v]:
+            return fail(f"note {k}: {note.get(k)} != manifesto value {v!r} (exact, once)")
+    res = note.get("result") or []
+    if len(res) > 1 or (res and not re.match(r"(DONE|SUBMITTED|COMPLETE|OK|PASS)\b", res[0])):
+        return fail(f"note result {res} contradicts a sealed manifesto")
+    print(f"manifesto-note OK: hour {want['hour']} tier {want['tier']} active {want['active_minutes']}")
+    return 0
+
 def cmd_manifesto_history(a):
     hour, instance = a.get("hour"), a.get("instance")
     if _hour_bounds(hour)[0] is None:
@@ -928,6 +1090,7 @@ CMDS = {"queue-repair": cmd_queue_repair, "dispatch": cmd_dispatch,
         "plan-hour": cmd_plan_hour, "comms": cmd_comms,
         "condense": cmd_condense, "note": cmd_note,
         "manifesto-report": cmd_manifesto_report, "manifesto-history": cmd_manifesto_history,
+        "manifesto-note": cmd_manifesto_note,
         "chart-columns": cmd_chart_columns, "spoken-script": cmd_spoken_script}
 
 def parse(argv):
@@ -1128,7 +1291,7 @@ def selftest():
     dsha = sha_of(day)
     catalog = w("ASSIGNMENT.md", "\n".join(
         f"| {i} | TYPE-{i} | ops |" for i in range(1, 95)) + "\n| 99 | IMG-FIND | asset |\n")
-    w("asset/IMG-FIND.md", "---\ntype_id: IMG-FIND\nestimated_minutes: 5\n---\n")
+    w("asset/IMG-FIND.md", "---\ntype_id: IMG-FIND\nestimated_minutes: 5\ndefault_lane: builder\n---\n")
     hlanes = w("hlanes.json", json.dumps({"lanes": {
         "builder": {"capacity_min": 60, "review_reserve_min": 10}}}))
     manifest = w("manifest.txt", "A-1\nB-1\nD-1\n")
@@ -1181,20 +1344,41 @@ def selftest():
     hbad("missing-reserve", lanes_doc={"lanes": {"builder": {"capacity_min": 60}}})
     hbad("negative-reserve", lanes_doc={"lanes": {"builder": {"capacity_min": 60, "review_reserve_min": -1000}}})
     hbad("negative-capacity", lanes_doc={"lanes": {"builder": {"capacity_min": -5, "review_reserve_min": 0}}})
+    # Noema r4/r3 plants
+    banana = json.loads(json.dumps(good_h)); banana["hour"] = "banana"
+    bday = day_doc(); bday["blocks"] = [dict(r, hour="banana") for r in bday["blocks"]]
+    hbad("banana-hour", hour_doc=banana, base_over={"hour": "banana"}, day_over=bday)
+    dupday = day_doc(); dupday["blocks"].append({"id": "row1", "type": "IMG-FIND", "hour": "2026-12-16T10"})
+    hbad("dup-day-row", day_over=dupday)
+    wronglane = json.loads(json.dumps(good_h)); wronglane["instances"][0]["lane"] = "reviewer"
+    hbad("lane-not-default", hour_doc=wronglane,
+         lanes_doc={"lanes": {"builder": {"capacity_min": 60, "review_reserve_min": 10},
+                              "reviewer": {"capacity_min": 60, "review_reserve_min": 10}}})
+    reversed_deps = json.loads(json.dumps(good_h)); reversed_deps["instances"].reverse()
+    hbad("dep-listed-after", hour_doc=reversed_deps)
+    under = day_doc(); under["blocks"].append({"id": "row3", "type": "IMG-FIND", "hour": "2026-12-16T09"})
+    hbad("underfill", day_over=under)
+    hp = w("hour-plan.json", json.dumps(good_h))
+    t(run(cmd_note, {"record": w("n10.md", "OPS-X-1\nlane_totals=builder:10\n"),
+                     "instance": "OPS-X-1", "hour-plan": hp}) == 0,
+      "note lane_totals bound to hour plan accepted")
+    t(run(cmd_note, {"record": w("n11.md", "OPS-X-1\nlane_totals=banana:999\n"),
+                     "instance": "OPS-X-1", "hour-plan": hp}) != 0,
+      "note lane_totals banana:999 refused")
     # comms: review planted ok / whitespace
     w("other/n-101.md", "question\n"); w("other/n-102.md", "question2\n")
     w("plans/hq/x.md", "evidence\n"); w("plans/job_instances/B-1.md", "job\n")
     cbase = {"own-inbox": os.path.join(d, "own"), "other-inbox": os.path.join(d, "other"),
-             "last-answered": "n-100", "repo-root": d}
+             "last-answered": "n-100", "genesis-id": "n-100", "proof-due": "no", "repo-root": d}
     os.makedirs(os.path.join(d, "own"), exist_ok=True)
     t(run(cmd_comms, dict(cbase, record=w("own/a.md",
-        "n-101 fixed in plans/hq/x.md\nn-102 queued plans/job_instances/B-1.md\n"))) == 0,
+        "n-101 fixed in plans/hq/x.md\nn-102 queued plans/job_instances/B-1.md\nlast_answered: n-102\n"))) == 0,
       "comms good")
     t(run(cmd_comms, dict(cbase, record=w("own/b.md", "ok\n"))) != 0, "comms planted ok refused")
     t(run(cmd_comms, dict(cbase, record=w("own/c.md", "  \n"))) != 0, "comms whitespace refused")
     t(run(cmd_comms, dict(cbase, record=w("own/d.md",
         "held_on: n-101 may the hour plan mint before the day plan stamp\n"
-        "held_on: n-102 may the hour plan mint before the day plan stamp\n"))) == 0,
+        "held_on: n-102 may the hour plan mint before the day plan stamp\nlast_answered: n-102\n"))) == 0,
       "comms Hadi-ruling hold accepted (per-id held_on lines)")
     # Noema OPS-COMMS r2 plants: invented citations, proof omitted when due,
     # one hold hostage-taking every id, shared answer line
@@ -1203,11 +1387,11 @@ def selftest():
         "n-102 done deadbeef\n"))) != 0,
       "comms invented path/commit citations refused")
     t(run(cmd_comms, dict(cbase, record=w("own/f.md",
-        "n-101 fixed in plans/hq/x.md\nn-102 queued plans/job_instances/B-1.md\n"),
+        "n-101 fixed in plans/hq/x.md\nn-102 queued plans/job_instances/B-1.md\nlast_answered: n-102\n"),
         **{"proof-due": "yes", "proof-cadence": "hourly", "last-proof": "r-1"})) != 0,
       "comms channel proof omitted when due refused")
     t(run(cmd_comms, dict(cbase, record=w("own/g.md",
-        "n-101 fixed in plans/hq/x.md\nn-102 queued plans/job_instances/B-1.md\n"
+        "n-101 fixed in plans/hq/x.md\nn-102 queued plans/job_instances/B-1.md\nlast_answered: n-102\n"
         "channel-proof: landed plans/hq/x.md\n"),
         **{"proof-due": "yes", "proof-cadence": "hourly", "last-proof": "r-1"})) == 0,
       "comms channel proof present when due accepted")
@@ -1217,15 +1401,46 @@ def selftest():
     t(run(cmd_comms, dict(cbase, record=w("own/i.md",
         "n-101 n-102 fixed in plans/hq/x.md\n"))) != 0,
       "comms shared answer line refused")
+    # Noema OPS-COMMS r4 plants
+    good_ans = ("n-101 fixed in plans/hq/x.md\nn-102 queued plans/job_instances/B-1.md\n"
+                "last_answered: n-102\n")
+    t(run(cmd_comms, dict(cbase, record=w("own/j.md", good_ans),
+        **{"last-answered": "n-9999"})) != 0,
+      "fix2: last-answered ahead of inbox refused (OPS-COMMS r4)")
+    t(run(cmd_comms, dict(cbase, record=w("own/k.md", good_ans),
+        **{"last-answered": "r-100"})) != 0,
+      "fix2: last-answered prefix mismatch refused (OPS-COMMS r4)")
+    t(run(cmd_comms, dict(cbase, record=w("own/l.md", good_ans),
+        **{"proof-due": ""})) != 0,
+      "fix2: empty proof-due refused (OPS-COMMS r4)")
+    w("secret.md", "outside plans\n")
+    t(run(cmd_comms, dict(cbase, record=w("own/m.md",
+        "n-101 fixed plans/../secret.md\nn-102 queued plans/job_instances/B-1.md\nlast_answered: n-102\n"))) != 0,
+      "fix2: traversal citation plans/../secret.md refused (OPS-COMMS r4)")
+    t(run(cmd_comms, dict(cbase, record=w("plans/hq/own/n.md", good_ans +
+        "channel-proof: landed plans/hq/own/n.md\n"),
+        **{"own-inbox": os.path.join(d, "plans/hq/own"),
+           "proof-due": "yes", "proof-cadence": "hourly", "last-proof": "r-1"})) != 0,
+      "fix2: channel-proof citing own_inbox self-proof refused (OPS-COMMS r4)")
+    w("other/N-103.md", "uppercase note\n")
+    t(run(cmd_comms, dict(cbase, record=w("own/o.md", good_ans))) != 0,
+      "fix2: uppercase N-103.md in other_inbox refused, not invisible (OPS-COMMS r4)")
+    os.remove(os.path.join(d, "other/N-103.md"))
+    t(run(cmd_comms, dict(cbase, record=w("own/p.md",
+        "n-101 fixed in plans/hq/x.md\nn-102 queued plans/job_instances/B-1.md\n"))) != 0,
+      "fix2: answer without new last_answered watermark refused (OPS-COMMS r4)")
     # condense: review planted minutes: some / lesson: be careful
     inst_file("cinst", "C-1", lifecycle="DONE", own_minutes=7, estimated_minutes=5)
     inst_file("cinst", "C-2", lifecycle="DONE", own_minutes=3, estimated_minutes=5)
     inst_file("cinst", "FIX-1", type_id="REV-GATE-BUILD", lifecycle="CLAIMABLE")
+    inst_file("cinst", "COND-0", type_id="OPS-CONDENSE", lifecycle="DONE", own_minutes=5, estimated_minutes=10)
+    inst_file("cinst", "C-3", lifecycle="CONDENSED", own_minutes=1, estimated_minutes=5)
+    inst_file("cinst", "FIX-2", type_id="IMG-FIND", lifecycle="CLAIMABLE")
     board = w("LESSONS.md", "| L-101 | applied | Applied-by: IMG-FIND |\n")
     std = w("STANDARDS.json", '{"structure":[{"id":"S9"}]}')
     kbase = {"instances-dir": os.path.join(d, "cinst"), "done-ids": "C-1,C-2",
-             "lessons-board": board, "standards": std, "watermark": "COND-0@abc123"}
-    good_k = ("watermark: COND-0@abc123\nminutes: IMG-FIND own=10 estimate=10 count=2\n"
+             "lessons-board": board, "standards": std, "watermark": "COND-0@abc1234"}
+    good_k = ("watermark: COND-0@abc1234\nminutes: IMG-FIND own=10 estimate=10 count=2\n"
               "lesson: L-101 from C-1 check the board row exists\n"
               "ruling: estimates cap carried-by: S9\n"
               "gate-build: REV-GATE-BUILD instance=FIX-1 owner=reviewer\n")
@@ -1246,6 +1461,24 @@ def selftest():
         good_k.replace("lesson: L-101 from C-1 check the board row exists",
                        "lesson: L-101 banana banana banana")))) != 0,
       "condense lesson citing no DONE instance/ruling refused")
+
+    # Noema OPS-CONDENSE r4 plants
+    t(run(cmd_condense, dict(kbase, record=w("k7.md", good_k.replace("COND-0@abc1234", "banana")),
+                             watermark="banana")) != 0, "condense banana watermark refused")
+    t(run(cmd_condense, dict(kbase, record=w("k8.md", good_k), **{"done-ids": "C-1,C-3"})) != 0,
+      "condense CONDENSED instance recounted refused")
+    board2 = w("LESSONS2.md", "| L-101 | Applied-by: |\n")
+    t(run(cmd_condense, dict(kbase, record=w("k9.md", good_k), **{"lessons-board": board2})) != 0,
+      "condense empty Applied-by refused")
+    t(run(cmd_condense, dict(kbase, record=w("k10.md", good_k + "lesson: L-101 from C-2 contradictory other lesson\n"))) != 0,
+      "condense duplicate lesson id refused")
+    t(run(cmd_condense, dict(kbase, record=w("k11.md", good_k + "type-fix: REV-GATE-BUILD instance=FIX-1 owner=builder\n"))) != 0,
+      "condense fix instance reused refused")
+    std2 = w("STANDARDS2.json", '{"meta":{"id":"banana"},"standards":[]}')
+    t(run(cmd_condense, dict(kbase, record=w("k12.md", good_k.replace("carried-by: S9", "carried-by: banana")),
+                             standards=std2)) != 0, "condense metadata-id carried-by refused")
+    owed = "watermark: COND-0@abc1234\nminutes: IMG-FIND own=10 estimate=10 count=2\nruling: something owed\n"
+    t(run(cmd_condense, dict(kbase, record=w("k13.md", owed))) != 0, "condense owed-only refused")
     # note
     t(run(cmd_note, {"record": w("n.md", "OPS-X-1 done builder 10\n"),
                      "instance": "OPS-X-1", "contains": "builder"}) == 0, "note good")
@@ -1320,6 +1553,17 @@ def selftest():
       "manifesto-history already-sealed refused")
     t(run(cmd_manifesto_history, {"record": mh, "hour": "2026-12-16T10", "instance": "X", "absent": "yes"}) == 0,
       "manifesto-history absent hour accepted")
+    mnote = lambda **kw: w("mnote.md", "".join(f"{k}: {v}\n" for k, v in
+        {"instance": "OPS-MANIFESTO-1", "hour": "2026-12-16T09", "tier": "STANDARD",
+         "active_minutes": "30", **kw}.items()))
+    mnbase = {"instance": "OPS-MANIFESTO-1", "hour": "2026-12-16T09",
+              "manifesto": os.path.join(d, "m.md")}
+    t(run(cmd_manifesto_note, dict(mnbase, record=mnote())) == 0,
+      "manifesto-note bound tier/active accepted (r3)")
+    t(run(cmd_manifesto_note, dict(mnbase, record=mnote(tier="FULL", active_minutes="9999"))) != 0,
+      "manifesto-note tier FULL + active_minutes 9999 refused (r3 plant)")
+    t(run(cmd_manifesto_note, dict(mnbase, record=mnote(active_minutes="31"))) != 0,
+      "manifesto-note active off by one refused (r3)")
     # chart: two content columns + white gutter vs solid black
     def ppm(name, fn):
         W, H = 800, 400

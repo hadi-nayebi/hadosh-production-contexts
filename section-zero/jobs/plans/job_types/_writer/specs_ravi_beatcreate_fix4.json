@@ -1,0 +1,99 @@
+[
+ {
+  "id": "BEAT-CREATE",
+  "title": "Create the beat containers for one unit",
+  "group": "json",
+  "sub": "containers-A1",
+  "version": 6,
+  "kind": "atomic",
+  "lane": "builder",
+  "chats": [
+   "builder"
+  ],
+  "create": true,
+  "tags": [
+   "json",
+   "container",
+   "beat",
+   "atomic",
+   "transcript-ready"
+  ],
+  "ready": "UNIT-CREATE DONE for this unit (unit file at sha with empty beats[]) AND the unit's TRANSCRIPT_LOCKED.md present at the source sha with beat-id lines (Hadi's lock, or the newest TX-AMEND DONE at that sha when the transcript was amended) AND no TX-AMEND instance open on that transcript AND VIDEO-CREATE DONE producing video_config, timing_standards and the player_file pin for this video (bound/empty-play/beat-note never resolve against a worker-chosen stand-in)",
+  "nopick": "transcript not locked; beats already present (claim guard `json_checks.py len /unit/beats --equal 0` refuses: never append)",
+  "inputs": [
+   "unit file @sha (beats[] empty, from UNIT-CREATE)",
+   "the unit's TRANSCRIPT_LOCKED.md @sha (Hadi's lock or newest TX-AMEND; beat table, first column = beat ids in order)",
+   "video_config + timing_standards + player_file @sha (from VIDEO-CREATE)"
+  ],
+  "output": "/unit/beats = one container per locked beat id, in order: {id, scene_id: null, state: \"empty\", text: {}, audio: {}, visual: {}, choreo: [], meta: {}}; scene_id stays null until SCENE-CREATE assigns its range",
+  "est": 6,
+  "review": "beats-empty, bound and empty-play exit 0; beat-note pins the submit note to reality (beat_ids = beat-map output, created_sha = unit blob sha, source_shas = transcript+config blob shas, player = existing player_file); the non-maker reruns all four from fresh git",
+  "fs": "film",
+  "std": [
+   "structure",
+   "transcript"
+  ],
+  "fill": [
+   "scope.unit",
+   "source=[unit file @sha, TRANSCRIPT_LOCKED.md @sha, video_config @sha, timing_standards @sha, player_file @sha]",
+   "target_files=[plans/job_instances/<instance_id>.md, <unit_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "target_paths=[/unit/beats]",
+   "may_create_paths=[/unit/beats/*]",
+   "resolve={unit_file, unit_id, transcript_locked, transcript_sha=<git blob sha of TRANSCRIPT_LOCKED.md at the source pin>, video_config, timing_standards, player_file, lead_inbox}"
+  ],
+  "flow": "transcript",
+  "comp": "unit",
+  "deliv": [
+   {
+    "kind": "json_path",
+    "path": "<unit_file>#/unit/beats",
+    "check": "python3 plans/core/jobs/container_checks.py beats-empty <unit_file> --transcript <transcript_locked> --transcript-sha <transcript_sha> --unit-id <unit_id> --before \\$BEFORE_DIR/<unit_file>"
+   },
+   {
+    "kind": "file",
+    "path": "<unit_file>",
+    "check": "python3 plans/core/jobs/container_checks.py bound --config <video_config> --target <unit_file> --unit-id <unit_id> --defer C17"
+   },
+   {
+    "kind": "file",
+    "path": "<unit_file>",
+    "check": "python3 plans/core/jobs/container_checks.py empty-play <unit_file> --standards <timing_standards> --player <player_file>"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "python3 plans/core/jobs/container_checks.py beat-note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --unit <unit_file> --transcript <transcript_locked> --config <video_config> --player <player_file> --transcript-sha <transcript_sha>"
+   }
+  ],
+  "start": "Create every beat container for one unit in one job (beats are cheap and must be ordered together). No values are filled here, and no scene is invented: scene_id is present and null (S3 link, assigned by SCENE-CREATE). The ids come from the locked transcript table by command, never a hand-typed list (T1).",
+  "context": [
+   "<transcript_locked> at the source sha (beat table only; Hadi's lock or newest TX-AMEND)",
+   "<unit_file> at head",
+   "<video_config>, <timing_standards> and <player_file> from VIDEO-CREATE at sha",
+   "plans/context/COMPARTMENT_HIERARCHY.md beat rules at head"
+  ],
+  "steps": [
+   "Claim guard + ids (1 min): `python3 plans/core/jobs/json_checks.py len <unit_file> /unit/beats --equal 0` exits 0 (else CANCELLED: beats exist, never append); `container_checks.py beat-map <transcript_locked>` prints the ordered ids.",
+   "Write /unit/beats as one container per id: {\"id\", \"scene_id\": null, \"state\": \"empty\", \"text\": {}, \"audio\": {}, \"visual\": {}, \"choreo\": [], \"meta\": {}} (2 min).",
+   "Run beats-empty (with the before copy), bound (C17 unit background deferred to SCENE-FILL, which sets the background or void state) and empty-play; write the note with instance, beat_ids (beat-map output, comma-joined), player (<player_file>), created_sha (git blob sha of <unit_file>), source_shas (<transcript_locked> blob sha,<video_config> blob sha) and `empty_play: yes`; beat-note must exit 0, an all-x note refuses (1 min)."
+  ],
+  "done_scope": "The submit commit touches exactly `target_files` plus this instance's own job file; the unit diff stays inside /unit/beats (was empty, now the containers).",
+  "done": [
+   "beats-empty exit 0: schema compartments/3 and /unit/id equals scope.unit, duplicate JSON keys refused, transcript argument is TRANSCRIPT_LOCKED.md at the pinned transcript_sha, beat ids plain (no comma, no surrounding whitespace) equal the locked table in order and unique, every container exactly the empty shape with scene_id null, nothing outside /unit/beats changed, beats were empty before",
+   "bound exit 0 on the created file (document /unit/id bound to unit_id) with only the missing-background C17 (value null) deferred to SCENE-FILL; a two-background C17 is never deferred",
+   "empty-play ran the pinned --player <player_file> (never the default) and empty_play: yes recorded in the note",
+   "beat-note exit 0: one submit note, one check; beat_ids/created_sha/source_shas/player pinned to the locked table at transcript_sha, the unit bytes, the source bytes and a player file that resolves (symlinks followed) to a non-empty .js defining resolveCompartments and compartmentsToScene; a contradictory result: FAILED line refuses"
+  ],
+  "stamp": "create beats for one unit",
+  "git": {
+   "submit": {
+    "requires": [
+     "may_create_paths"
+    ],
+    "refuses": [
+     "audio_or_visual_filled"
+    ]
+   }
+  }
+ }
+]

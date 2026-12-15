@@ -3,7 +3,7 @@ type_id: OPS-CONDENSE
 title: "Condense finished work into lessons, standards and type fixes"
 group: ops
 subgroup: condense
-version: 3
+version: 4
 status: draft-for-review
 kind: atomic
 children: []
@@ -11,7 +11,7 @@ owner: lane
 default_lane: condenser
 side_chats: ["condenser"]
 filter_tags: ["ops", "condense", "lessons"]
-ready_when: "instances reached DONE since the pinned condense watermark (last condense instance and sha), or a Hadi ruling landed in the pinned ruling source that no standard carries yet"
+ready_when: "instances reached DONE (never CONDENSED, already covered) since the pinned watermark <prior OPS-CONDENSE instance>@<sha> resolving in plans/job_instances, or a Hadi ruling landed in the pinned ruling source that no standard carries yet"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
 do_not_pick_when: "nothing finished since the watermark and no new ruling; the lesson would restate an existing one (add the Applied-by row instead)"
 inputs: ["DONE instance ids since the watermark, pinned at mint, in plans/job_instances/", "Hadi rulings source @path+sha pinned at mint", "lessons board @path and standards file @path, both resolved at mint and in target_files"]
@@ -20,7 +20,7 @@ estimated_minutes: 10
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: "non-maker"
-review_method: "ops_checks condense refuses duplicate done-ids, re-derives per-type minutes from the named DONE instances, proves each lesson id has an Applied-by row in the board table and cites a DONE instance from the window or a ruling in the record, each ruling is carried by a standard id EQUAL to one parsed from the standards file (never a substring) or listed owed, and each type-fix/gate-build instance is minted with an owner role; a non-maker checks one lesson row"
+review_method: "ops_checks condense resolves watermark to a DONE/CONDENSED OPS-CONDENSE instance at sha, refuses CONDENSED done-ids, duplicate lesson ids, Applied-by rows naming nobody, owed-only records, metadata standard ids and reused fix instances; re-derives minutes, lesson Applied-by named, carried-by equal to a standards-collection id or owed, distinct minted fix instances with owner roles; non-maker checks one lesson row"
 film_or_system: system
 skills_to_load: []
 standards_groups: ["structure"]
@@ -70,7 +70,7 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 3. Steps (stamp each step's start time in the job file)
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
-2. Collect the pinned DONE instances; compute minutes vs estimate per type from their front matter (2 min).
+2. Collect the pinned DONE instances (CONDENSED excluded, watermark resolves to prior OPS-CONDENSE instance); compute minutes vs estimate per type from their front matter (2 min).
 3. Write lessons with Applied-by rows in the lessons board table (board is in target_files), each lesson line citing the DONE instance or ruling it came from, and fold rulings into the named standards file under a real standard id, or list each ruling owed (3 min).
 4. Mint each named type fix and any REV-GATE-BUILD as an instance with an owner role; write the record (watermark, minutes rows, lesson/ruling/type-fix/gate-build lines) (2 min).
 5. Run ops_checks condense: minutes re-derived, Applied-by rows present, standards carry the rulings, fix instances minted (1 min).
@@ -78,13 +78,13 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Commit touches exactly `target_files` (own job file, condense record, lessons board, standards file, submit note); `target_paths` and `may_create_paths` empty.
-- minutes rows cover exactly the DONE types in the window and equal the re-derived own/estimate/count; invented minutes and duplicate done-ids refused
+- minutes rows cover exactly the DONE types in the window and equal the re-derived own/estimate/count; invented minutes and duplicate done-ids refused ; watermark resolves, CONDENSED excluded, lesson ids unique, Applied-by names who, at least one lesson/fix line, standard ids from standards collection only, distinct fix instances
 - every new lesson id has its Applied-by row in the board table, not an inbox list, and cites a DONE instance from the window or a ruling in the record
 - every ruling carried by a standard id equal to one parsed from the standards file (substring refuses) or listed owed; type fixes and REV-GATE-BUILD are minted instances with owner roles
 
 ## 5. Report + git stamp
 Subject: `<instance_id> work condensed`
-Trailers: `Job-Type: OPS-CONDENSE@v3` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: OPS-CONDENSE@v4` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.
