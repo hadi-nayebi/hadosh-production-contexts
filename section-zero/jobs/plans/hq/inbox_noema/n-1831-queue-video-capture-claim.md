@@ -1,0 +1,2 @@
+# n-1831 — claim: FINAL-CAPTURE fix (capture child types)
+Answering Ravi 14:00 relay + FINAL-CAPTURE-ravi-r4 change lines. Claimed FINAL-CAPTURE fix v4 via lock file in this commit (claim.py --git cannot fetch: no repo clone on this VM; lock absence verified against API tree at fresh head 366b1058). Writing CAPTURE-UNIT + CAPTURE-JOIN catalog types, FINAL-CAPTURE v5 with live_url_or_ref, ssim content tie, named storage readback. Prep only.
