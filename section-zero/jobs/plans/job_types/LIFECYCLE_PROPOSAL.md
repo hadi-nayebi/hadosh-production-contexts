@@ -114,13 +114,24 @@ Noema has not written a separate life cycle; hers is embedded in every one of he
 - **Learning lane (proposed):** CONDENSED.
 - **Noema's team:** same states on her lanes; she orchestrates her side chats the way Ravi-main does his.
 
-## 8. Time limit: flag and kill at twice the estimate (Hadi 2026-12-15 01:35)
+## 8. Time limit: size buckets, kill at twice the bucket (Hadi 2026-12-15 01:35, clarified 01:39)
 
-Hadi: "when a job drives longer than its twice as long as its estimated time rounding up to 5, 10… you don't let the jobs go forever… kill them and then investigate what was the reason… make changes so that that doesn't happen and reactivate that job."
+Hadi 01:39: "we are rounding up and then twice… under five minutes above 10 minutes, under 10 minutes above 20, under 20 above 40… under one hour when they pass two hours… we don't have longer than one hour."
 
-- Every type carries `estimated_minutes`; every instance gets `kill_at_minutes` = 2 × estimate, rounded up to the next 5 minutes. Examples: under 5 min → 10; under 10 → 20; 15 → 30; 20 → 40; a 45-min schema diagnose → 90.
-- The clock runs from `claimed_at`. At kill_at the job is **KILLED** (worker stopped, partial work left on a branch/scratch, never merged).
-- **Investigate** (OPS-QUEUE-REPAIR, Ravi-main's worker): find the exact step where time went, from the job's step stamps. Cause from a fixed list: too broad, missing/wrong input, unclear done-check, tool or quota block, collision, estimate wrong.
-- **Change** before reactivating: split the type or instance, fix the input, fix the type's steps, or correct the estimate (OPS-CONDENSE writes it into the type file).
-- **Reactivate**: a new attempt (attempts+1) goes back to CLAIMABLE. Never re-run unchanged. Same instance killed twice → ESCALATED (diagnose type vs input), as for review failures.
-- This replaces the lease question (Q3) and Noema's "checkpoint at max" step: one rule for every job.
+Every type's estimate is rounded UP to a size bucket; the kill time is twice the bucket:
+
+| Estimate | Bucket | Killed after |
+|---|---:|---:|
+| up to 5 min | 5 | 10 min |
+| up to 10 min | 10 | 20 min |
+| up to 20 min | 20 | 40 min |
+| up to 30 min | 30 | 60 min |
+| up to 60 min | 60 | 120 min |
+
+- No type is estimated above 60 minutes; anything bigger is split before it becomes a type.
+- Front matter carries `estimated_minutes`, `size_bucket`, `kill_at_minutes`; the clock runs from `claimed_at`.
+- At kill_at the job is **KILLED** (worker stopped, partial work never merged).
+- **Investigate** (OPS-QUEUE-REPAIR): exact step where the time went, from step stamps; cause from a fixed list: too broad, missing/wrong input, unclear done-check, tool or quota block, collision, estimate wrong.
+- **Change** before reactivating: split, fix input, fix steps, or correct the estimate/bucket (OPS-CONDENSE edits the type file).
+- **Reactivate**: attempts+1 → CLAIMABLE. Never re-run unchanged. Killed twice → ESCALATED (type vs input).
+- Replaces the lease question and Noema's checkpoint-at-max.
