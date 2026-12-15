@@ -1,34 +1,61 @@
 ---
-id: AB-RETIRE
-title: Retire loser alternate
+type_id: AB-RETIRE
 group: ab
-kind: leaf
-status: draft-for-review
+subgroup: tldr
 version: 1
+status: draft-for-review
+kind: atomic
+children: []
+owner: main
+default_lane: main
+ready_when: "AB-PICK"
+pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN"
+do_not_pick_when: "production paused without Hadi consent to implement plan"
+filter_tags: [ab, main]
+side_chats: [main]
+inputs: ["AB-PICK"]
+output: "loser unreachable dependents listed"
 estimated_minutes: 4
 size_bucket: 5
 kill_at_minutes: 10
-depends_on: [AB-PICK]
-inputs: [loser alternate]
-readiness: pickable only when depends_on inputs exist; else HELD held_on exact input
-instance_fields: {lifecycle: PLANNED, held_on: null, source: null, source_sha: null, target_files: [], target_paths: [], may_create_paths: [], attempts: 0, redo_of: null, claimed_by: null, claimed_at: null, done_at: null, readiness_stage: null}
-review: {different_worker: true, sample_claims: 5, pass: wrong<=1/5}
-communication: {seal_inbox_note: true, email: lead-to-lead planning/decisions only}
-commit_schema: {trailers: [Job-Type, Category, Film-Delta, System-Delta, Seal-Type, Seal-Output, Seal-Review, Schema-Version], checker: refuse unlisted target_files/paths; FILL/LINK never add/remove keys}
-shared_location: section-zero/jobs/plans/job_types/ab/
+reviewer: non-maker
+review_method: "sample 5 claims; pass <=1/5 wrong with evidence"
+film_or_system: system
+skills_to_load: []
+instance_id: ""
+type_version: ""
+lifecycle: ""
+held_on: ""
+objective: ""
+source: []
+scope: {video: "", unit: "", segment: "", scene: "", beat: ""}
+target_files: []
+target_paths: []
+may_create_paths: []
+depends_on_instances: []
+parent_instance: ""
+redo_of: ""
+deadline: ""
+claimed_by: ""
+claimed_at: ""
+done_at: ""
+own_minutes: ""
+attempts: 0
+writer: Noema
+reviewer_writer: Ravi
 ---
 # AB-RETIRE — Retire loser alternate
-## Start
-Objective: Retire loser alternate. Instance inputs: loser alternate. Claim first (git commit, first-commit-wins), claimed_at starts kill clock (10 min).
-## Context gathering
-Read instance front matter, depends_on producer outputs, unit transcript/PDF context as applicable, Hadi ARC/walkthrough for the beat, standards. Missing input: HELD held_on exact input, take other work same wake.
-## Steps (timed, own work 4 min)
-1. Verify inputs/source sha; invalidate dependents if sha changed. (~1 min)
-2. retire; invalidate dependents. (~2 min)
-3. Self-check vs done-check; stage seal: validator/readback. (~1 min)
-## Done-check (deterministic vs instance front matter)
-loser unreachable; dependents listed. Commit touches only target_files/target_paths (may_create_paths CREATE only).
-## Report + git stamp
-Report lines: result, evidence, readiness_stage, durations claimed_at/done_at. Commit trailers Job-Type/Category/Film-Delta/System-Delta/Seal-*/Schema-Version. SEALED = remote readback + one-line inbox note.
-## Failure
-BLOCKED -> HELD with exact cause, worker takes other work. Killed at kill_at: partial never merged, exact step/cause, change something, reactivate; twice killed diagnose type vs input. REJECTED -> -R different worker.
+## 1. Start
+Retire loser alternate. Ready when AB-PICK. No quiet wake: minimal prefixed response always.
+## 2. Context gathering
+Previous TLDRs, owed list with ages, fresh lead inbox, lane queues/backlog/lag dials, assignment/template state.
+## 3. Steps (timed)
+1. Run orch_wake/lane_wake scripts filter/pick/inject; kill-scan readiness. (~2 min)
+2. retire loser, invalidate dependents, archive evidence. (~1 min)
+3. Report last: prefixed TLDR + newly generated audio spoken for listening, written links/ids. (~1 min)
+## 4. Done-check
+- Commit touches exactly target_files; loser unreachable dependents listed.
+## 5. Report + git stamp
+Trailers Job-Type:AB-RETIRE@v1 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1
+## 6. Failure
+Kill at 10 min never merge partial; change something reactivate; twice escalate. Blocked exact blocker + alternative work same wake.
