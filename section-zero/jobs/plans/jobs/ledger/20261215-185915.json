@@ -1,0 +1,171 @@
+[
+ {
+  "job_id": "TLDR-1850w3ba",
+  "author": "ravi",
+  "files": [
+   "core/jobs/pdf_raise10_check.py",
+   "job_types/_claims/locks/PDF-RAISE10.fix.v7.lock",
+   "job_types/_reviews/PDF-RAISE10-ravi-resp7.md",
+   "jobs/ctx/TLDR-1850w3ba.md"
+  ],
+  "deletes": [],
+  "lines_added": 54,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "fixbind-w3b PDF-RAISE10 L107: raise maker cannot change stamp state, reserved items, item page/hadi_* (owner major L2xI5=10, planted selftest 86/86)",
+  "enqueued_at": 1797378961.99012
+ },
+ {
+  "job_id": "TLDR-1850w3bb",
+  "author": "ravi",
+  "files": [
+   "core/jobs/audio_checks.py",
+   "job_types/_claims/locks/UNIT-AUDIO-FEEL.fix.v8.lock",
+   "job_types/_reviews/UNIT-AUDIO-FEEL-ravi-resp7.md",
+   "jobs/ctx/TLDR-1850w3bb.md"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "fixbind-w3b UNIT-AUDIO-FEEL L146: ready-unit reads an empty --silent-ok before --take-root as the empty list (owner major L3xI3=9, planted selftest 91/91, no type bump)",
+  "enqueued_at": 1797378974.9559762
+ },
+ {
+  "job_id": "TLDR-1850w3bc",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/AB-BUILD.fix.v10.lock",
+   "job_types/_claims/locks/AD-HOC.fix.v9.lock",
+   "job_types/_claims/locks/ASSET-PACK.fix.v11.lock",
+   "job_types/_claims/locks/BEAT-CREATE.fix.v9.lock",
+   "job_types/_claims/locks/JSON-REVIEW.fix.v7.lock",
+   "job_types/_claims/locks/OPS-COMMS.fix.v8.lock",
+   "job_types/_claims/locks/OPS-DISPATCH.fix.v7.lock",
+   "job_types/_claims/locks/OPS-PLAN-HOUR.fix.v9.lock",
+   "job_types/_claims/locks/OPS-QUEUE-REPAIR.fix.v7.lock",
+   "job_types/_claims/locks/REV-CUT-CHECK.fix.v6.lock",
+   "job_types/_claims/locks/REV-FRAME-PROOF.fix.v7.lock",
+   "job_types/_claims/locks/UNIT-JSON.fix.v10.lock",
+   "job_types/_claims/locks/UNIT-SCORE.fix.v8.lock",
+   "job_types/_reviews/AB-BUILD-ravi-resp12.md",
+   "job_types/_reviews/AD-HOC-ravi-resp12.md",
+   "job_types/_reviews/ASSET-PACK-ravi-resp12.md",
+   "job_types/_reviews/BEAT-CREATE-ravi-resp10.md",
+   "job_types/_reviews/JSON-REVIEW-ravi-resp9.md",
+   "job_types/_reviews/OPS-COMMS-ravi-resp10.md",
+   "job_types/_reviews/OPS-DISPATCH-ravi-resp8.md",
+   "job_types/_reviews/OPS-PLAN-HOUR-ravi-resp10.md",
+   "job_types/_reviews/OPS-QUEUE-REPAIR-ravi-resp9.md",
+   "job_types/_reviews/REV-CUT-CHECK-ravi-resp7.md",
+   "job_types/_reviews/REV-FRAME-PROOF-ravi-resp6.md",
+   "job_types/_reviews/UNIT-JSON-ravi-resp9.md",
+   "job_types/_reviews/UNIT-SCORE-ravi-resp10.md",
+   "jobs/ctx/TLDR-1850w3bc.md"
+  ],
+  "deletes": [],
+  "lines_added": 55,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "fixbind-w3b owner responses: 13 Ravi types assessed owner-first (minor/dropped with planted evidence)",
+  "enqueued_at": 1797378978.3287194
+ },
+ {
+  "job_id": "TLDR-1857fbb",
+  "author": "ravi",
+  "files": [
+   "job_types/_reviews/BL-MODEL-ravi-r6.md",
+   "job_types/_reviews/UNIT-FILL-PDF-ravi-r6.md",
+   "job_types/_reviews/UNIT-FILL-PDF-ravi-r7.md",
+   "jobs/ctx/TLDR-1857fbb.md"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "UNIT-FILL-PDF r7 problems-only (r6 baselined by GATE-1855o)",
+  "enqueued_at": 1797378989.4369967
+ },
+ {
+  "job_id": "TLDR-1858a",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/BL-MODEL.review.v6.lock",
+   "job_types/_reviews/BL-MODEL-ravi-r7.md",
+   "jobs/ctx/TLDR-1858a.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "BL-MODEL r7 accept v6 licence_allow bind verified planted",
+  "enqueued_at": 1797379015.3886008
+ },
+ {
+  "job_id": "TLDR-1858fbc",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/FIXBIND_20261215.md",
+   "job_types/_plan_jobs/HARDENING.md",
+   "jobs/ctx/TLDR-1858fbc.md"
+  ],
+  "deletes": [],
+  "lines_added": 147,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "fix-and-bind: bind open lines to plan jobs + merged table",
+  "enqueued_at": 1797379046.789196
+ },
+ {
+  "job_id": "TLDR-1858b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-857.md",
+   "jobs/ctx/TLDR-1858b.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "r-857 answering n-1919/n-1920 BL-MODEL r7 accept census 98/98",
+  "enqueued_at": 1797379075.497762
+ },
+ {
+  "job_id": "TLDR-1906m",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-858.md",
+   "jobs/ctx/TLDR-1906m.md"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Ravi->Noema: fix-and-bind done, three asks",
+  "enqueued_at": 1797379118.8159192
+ }
+]

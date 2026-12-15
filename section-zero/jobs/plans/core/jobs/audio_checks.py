@@ -882,6 +882,13 @@ def selftest():
     t(cmd_ready_unit(esc_u, {"b0"}) != [], "r6: ready-unit take escaping take_root refused")
     t(cmd_ready_unit(unit(good_audio), {"banana"}) != [],
       "r6: ready-unit silent-ok banana id refused")
+    _ra = ["ready-unit", "u.json", "--silent-ok", "--take-root", "takes"]
+    t(silent_ok_arg(_ra) == set() and opt(_ra, "--take-root") == "takes",
+      "w3b L146: empty --silent-ok before --take-root reads as the empty list, take-root kept")
+    t(silent_ok_arg(["ready-unit", "u.json", "--silent-ok"]) == set(),
+      "w3b L146: trailing empty --silent-ok reads as the empty list")
+    t(silent_ok_arg(["ready-unit", "u.json", "--silent-ok", "b0,b2", "--take-root", "takes"]) == {"b0", "b2"},
+      "w3b L146: filled --silent-ok list still read")
     dup_beat = pu(0.3, 0.3); dd = json.load(open(dup_beat))
     dd["unit"]["beats"][1]["id"] = "b1"; json.dump(dd, open(dup_beat, "w"))
     t(cmd_pauses(bef, dup_beat, 0.0, 2.0, good_l) != [],
@@ -930,6 +937,18 @@ def opt(a, name, default=None):
     return default
 
 
+def silent_ok_arg(a):
+    # fixbind-w3b (HARDENING L146, owner major L3xI3=9): the minted command is
+    # `--silent-ok <silent_beats> --take-root R`; an honest all-speech unit
+    # fills silent_beats empty, and the old opt() read consumed `--take-root`
+    # as the silent list and refused the claim. A flag-shaped or missing value
+    # is the empty list.
+    if "--silent-ok" not in a: return set()
+    i = a.index("--silent-ok")
+    v = a[i + 1] if i + 1 < len(a) and not a[i + 1].startswith("--") else ""
+    return set(filter(None, v.split(",")))
+
+
 def main(a):
     try:
         if a[:1] == ["--selftest"]: return selftest()
@@ -949,8 +968,7 @@ def main(a):
                             float(opt(a, "--lead-max")) if opt(a, "--lead-max") is not None else None,
                             float(opt(a, "--tail-max")) if opt(a, "--tail-max") is not None else None)
         elif len(a) >= 2 and a[0] == "ready-unit":
-            errs = cmd_ready_unit(a[1], set(filter(None, (opt(a, "--silent-ok", "") or "").split(","))),
-                                  opt(a, "--take-root"))
+            errs = cmd_ready_unit(a[1], silent_ok_arg(a), opt(a, "--take-root"))
         elif len(a) >= 2 and a[0] == "render":
             errs = cmd_render(a[1], opt(a, "--take-root"), opt(a, "--out"))
         elif len(a) >= 3 and a[0] == "pauses":

@@ -467,6 +467,32 @@ def score(unit_dir, src_pdf, src_sha, src_cons, raise_file, stdp, build_entry=No
         errs.append(f"consolidation unit changed or missing: source {old.get('unit')!r} -> new {nw.get('unit')!r}")
     for k in ("hadi_score", "hadi_score_sha", "hadi_score_at"):
         if old.get(k) != nw.get(k): errs.append(f"{k} changed by the maker")
+    # fixbind-w3 (2026-12-15, from HARDENING L107): pdfscore.py lifts the
+    # 79 cap when cover_note says STAMPED, so a maker writing STAMPED into
+    # the new consolidation's cover_note raised the scored PDF past the
+    # Hadi checkpoint while every other check passed. The stamp state is
+    # Hadi's (PDF-STAMP80), never the raise maker's: it must not change.
+    def _stamped(doc):
+        up = str(doc.get("cover_note", "") if isinstance(doc, dict) else "").upper()
+        return "STAMPED" in up and not re.search(r"NOT\s+(YET\s+)?STAMPED", up)
+    if _stamped(nw) != _stamped(old):
+        errs.append(f"cover_note stamp state changed by the maker "
+                    f"({_stamped(old)} -> {_stamped(nw)}); STAMPED belongs to Hadi's stamp")
+    # Reserved items (fresh_check, approval) are bound whole, not only done:
+    # their evidence/page/extra fields are written by the fresh checker or
+    # Hadi, never the raise maker. Item page and extra hadi_* fields on any
+    # item are bound source -> new as well.
+    for k, o in oi.items():
+        n = ni.get(k)
+        if n is None: continue
+        if k in RESERVED and n != o:
+            errs.append(f"item {k}: reserved item fields changed by the maker")
+            continue
+        if o.get("page") != n.get("page"):
+            errs.append(f"item {k}: page {o.get('page')!r} -> {n.get('page')!r} (item page is fixed)")
+        for hk in sorted(set(o) | set(n)):
+            if hk.startswith("hadi") and o.get(hk) != n.get(hk):
+                errs.append(f"item {k}: {hk} changed by the maker")
     gone = sorted(set(oi) - set(ni))
     if gone: errs.append(f"items removed: {gone}")
     lines = change_lines(raise_file) if os.path.isfile(raise_file) else []
@@ -785,6 +811,16 @@ def selftest():
     # r5 note plant: heading result FAILED beside submitted
     newver()
     bad(nt("# result: FAILED nothing done\ninstance: X-1\nresult: submitted\nscore_rise: 13.6\n", "nn8.md"), "lines outside")
+    # fixbind-w3b (HARDENING L107, owner major L2xI5=10): maker-written stamp
+    # state / reserved fields / item hadi_* / item page refuse; planted.
+    def mut(f):
+        newver(); c = json.load(open(os.path.join(U, "consolidation_v2.json"))); f(c)
+        w(os.path.join(U, "consolidation_v2.json"), json.dumps(c))
+    mut(lambda c: c.__setitem__("cover_note", "visuals STAMPED by Hadi")); bad(sc(), "stamp state changed")
+    mut(lambda c: c["items"][0].__setitem__("hadi_score", 100)); bad(sc(), "hadi_score changed by the maker")
+    mut(lambda c: c["items"][2].__setitem__("evidence", "pass")); bad(sc(), "reserved item fields changed")
+    mut(lambda c: c["items"][0].__setitem__("page", 3)); bad(sc(), "item page is fixed")
+    mut(lambda c: c.__setitem__("cover_note", "NOT YET STAMPED, raise v2")); assert sc() == [], sc(); n += 1
     newver(); assert sc() == [], sc(); n += 1
     shutil.rmtree(t)
     print(f"pdf_raise10_check selftest PASS {n}/{n}")

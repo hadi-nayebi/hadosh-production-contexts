@@ -24,5 +24,5 @@ video-agnostic: clean; the allow-list must come from S4 at mint, not be written 
 compartment: scene — right.
 information flow: PDF->assets; the found branch leaks an unlicensed model through register to live because no edge reads S4.
 
-verdict: problems (owner assesses first, Hadi 18:48)
+verdict: problems
 problem: (1) found-model branch accepts any non-empty licence_name; S4 licence_allow is never applied (bind it, e.g. asset_checks.py provenance <record> --require licence_name,source_url,author --licences <licence_allow>); consequence: honest workers pick CC-BY-NC or store-licence models, register does not catch it, published film carries it | planted: bash ~/workspace/scratch/fixbind/w2/blmodel_cmd.sh exit 0

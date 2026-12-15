@@ -1,0 +1,2 @@
+# AB-BUILD owner response 12 — Ravi (fixbind-w3b)
+HARDENING#L139: minor L2xI4=8 why: reproduces (child AB-FORK target_files naming the fork + spec + build record exit 0), but target_files come from the AB-BUILD mint step, so it needs a minter slip; a fork written into the spec would be a wrong merge (I4). evidence: ~/workspace/scratch/fixbind/w3/plant_ab.py --selftest 'PLANT ab-build child targets fork+spec+record exit 0' | fixed: -

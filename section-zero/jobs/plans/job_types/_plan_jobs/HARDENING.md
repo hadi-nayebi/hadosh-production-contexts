@@ -45,3 +45,10 @@ Wake1823 landed same-round depth repairs (n-1914) and queueR61 verified 98/98 wh
 - FAILED selector grep `^lifecycle: FAILED` not exact front matter: FAILEDXYZ/trailing-comment seal FAILED [0x11]; duplicate/body line refuses honest success; two-space/quoted FAILED refuse [3x11]. frontmatter-lifecycle exists in asset_checks.py.
 - d10 note no --no-failed: FAILED/nonsense result on success note and success wording on FAILED note exit 0.
 - source_w/h self-reported, non-integer allowed (2560.5 exit 0); lying dims + nonsense aspect_note exit 0 — reviewer must verify dims against opened source.
+
+## Fix-and-bind round 2026-12-15 18:45–18:57 (Ravi) — above-bar lines not fixed in-round, bound to plan jobs
+- SCHEMA-CHANGE — json_checks.py `validate` mode (structural validation HELD until built; re-scored L2×I4=8 by reviewer, but every SCHEMA-CHANGE instance stays HELD on it) → existing plan job above, unchanged.
+- BL-MATERIAL / BL-MODEL / BL-LIGHT-CAMERA / BL-ANIMATE — blend_checks (material-probe and friends) → existing plan job above, unchanged.
+- UNIT-JSON — instance_checks.py close --strict-children enforces per-kind depends_on edges (owner minor L2×I4=8; the type text claims more than the checker does) → plan job H-STRICT-CHILDREN, adopt with the composite close checks before the first unit runs.
+- OPS-INSTANCE-CREATE — invalidated[] completeness compared to jobs.py invalidate output (reviewer minor L2×I4=8) → plan job H-INVALIDATE-RECORD, with the source-sha fan-out test.
+- Every other open line from the round was fixed, dropped, or parked minor in `_later/<TYPE>.md`; merged table `_plan_jobs/FIXBIND_20261215.md`.
