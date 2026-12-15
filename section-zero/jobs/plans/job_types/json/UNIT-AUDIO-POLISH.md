@@ -3,7 +3,7 @@ type_id: UNIT-AUDIO-POLISH
 title: "Polish pauses vs visuals 80-99"
 group: json
 subgroup: production
-version: 3
+version: 4
 status: draft-for-review
 kind: atomic
 children: []
@@ -16,7 +16,7 @@ do_not_pick_when: "held_on input missing, frozen span, maker would review own wo
 filter_tags: [json, execute, transcript-or-pdf-ready]
 side_chats: [builder, reviewer]
 inputs: ["UNIT-STAMP80 DONE at sha","BEAT-CHOREO-ADD and BEAT-VISUAL-ADD DONE at shas"]
-output: "pause-only diff; listen proof recorded; no word or clip changed"
+output: "pause-only diff (lead_s/tail_s); machine gap/onset proof recorded, reviewer listen sample; no word or clip changed; Hadi ear never a gate"
 estimated_minutes: 9
 size_bucket: 10
 kill_at_minutes: 20
@@ -25,10 +25,10 @@ review_method: "sample 5 claims from report; pass only if <=1/5 wrong, with evid
 film_or_system: film
 skills_to_load: []
 standards_groups: [structure, audio]
-instance_fill: [objective, source, scope, target_files, target_paths, unit_file, before_file, pause_record, lead_inbox]
+instance_fill: [objective, source, scope, target_files, target_paths, unit_file, before_file, pause_record, lead_inbox, source_sha, pause_min_s, pause_max_s, onset_record]
 compartment: unit
-info_flow: "assets+PDF->JSON"
-deliverables: [{"kind": "pause_only", "path": "<unit_file>", "check": "python3 plans/core/jobs/json_checks.py diff-scope --before <before_file> --after <unit_file> --paths '[\"/unit/beats\"]' --require-change"}, {"kind": "pause_record", "path": "<pause_record>", "check": "jq -e 'type==\"array\" and length>0 and all(.[]; has(\"beat\") and has(\"before\") and has(\"after\") and has(\"picture_event\") and has(\"gap_s\"))' <pause_record>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/container_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --keys result"}]
+info_flow: "ops"
+deliverables: [{"kind": "pause_only", "path": "<unit_file>", "check": "jq -e -n --slurpfile b <before_file> --slurpfile a <unit_file> --argjson lo <pause_min_s> --argjson hi <pause_max_s> 'def strip: .unit.beats|=map(.audio|=del(.lead_s,.tail_s)); ($b[0]|strip)==($a[0]|strip) and ([$b[0].unit.beats[].id]==[$a[0].unit.beats[].id]) and all($a[0].unit.beats[]; (.audio.lead_s|type==\"number\" and .>=$lo and .<=$hi) and (.audio.tail_s|type==\"number\" and .>=$lo and .<=$hi)) and any(range(0;$a[0].unit.beats|length); ($b[0].unit.beats[.].audio.lead_s!=$a[0].unit.beats[.].audio.lead_s) or ($b[0].unit.beats[.].audio.tail_s!=$a[0].unit.beats[.].audio.tail_s))'"}, {"kind": "pause_record", "path": "<pause_record>", "check": "jq -e --slurpfile b <before_file> --slurpfile a <unit_file> --argjson lo <pause_min_s> --argjson hi <pause_max_s> 'type==\"array\" and length>0 and all(.[]; (.beat|type==\"string\" and length>0) and (.before|type==\"number\") and (.after|type==\"number\") and (.gap_s|type==\"number\") and (.picture_event|type==\"string\" and length>0) and (. as $rec | .beat as $id | ([$b[0].unit.beats[]|select(.id==$id)]|length)==1 and ([$a[0].unit.beats[]|select(.id==$id)]|length)==1 and $rec.before==([$b[0].unit.beats[]|select(.id==$id)][0].audio|.lead_s+.tail_s) and $rec.after==([$a[0].unit.beats[]|select(.id==$id)][0].audio|.lead_s+.tail_s) and ((($rec.gap_s-($rec.after-$rec.before))|fabs)<0.001) and $rec.after>=(2*$lo) and $rec.after<=(2*$hi) and ([$a[0].unit.beats[]|select(.id==$id)][0]|tojson|contains($rec.picture_event))))' <pause_record>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/container_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --keys result && grep -Eq '^result: ([^ ]+ ){4,}[^ ]+' plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 git_schema: {}
 written_by: Noema
 instance_id: ""
@@ -61,12 +61,14 @@ Instance front matter; producer outputs for depends_on; locked transcript + inje
  Mint rule: target_files at mint includes every deliverable path + note path, mint refuses otherwise. Claim: `python3 plans/core/jobs/jobs.py claim <instance_id> --by <worker>` (non-zero = stop, race loser). Readback: `git show FETCH_HEAD:<path> | cmp - <path>` per target file. Note body carries `instance: <instance_id>` and `result: <...>` lines. Pause fields are /unit/beats/*/audio/lead_s and tail_s (SCHEMA-CHANGE pause_after_s alias must align before mint). HELD on pause_min_s/pause_max_s audio standards and on gap-recompute checker (plan jobs): pause_record {beat,before,after,picture_event,gap_s} shape check above is not recomputation, and listened: grep is deleted. Anchor re-check against BEAT-CHOREO-ADD/BEAT-VISUAL-ADD outputs is a review step until the gap checker lands.
 ## 3. Steps
 1. Claim fresh-head first-commit-wins, claimed_by/at commit before work. (~1 min)
-2. tune pauses/pacing against picture onsets data. (~7 min)
-3. Seal final commit, remote readback, one-line inbox note. (~1 min)
+2. Read picture onsets from <onset_record> (BEAT-CHOREO-ADD/BEAT-VISUAL-ADD outputs at sha) and current lead_s/tail_s per beat from <before_file> (git show <source_sha>:<unit_file>). (~2 min)
+3. Tune only audio.lead_s/audio.tail_s per beat inside [<pause_min_s>,<pause_max_s>] audio-standard bounds (missing bound = HELD, never invent); text/clip/visual byte-identical outside pause fields. (~3 min)
+4. Write pause_record [{beat,before,after,picture_event,gap_s}] tied to the diff (before/after = lead+tail sums, gap_s = after-before, picture_event present in that beat); machine gap proof here, reviewer listen sample in review, Hadi ear never a gate. (~2 min)
+5. Seal final commit, remote readback, one-line inbox note. (~1 min)
 ## 4. Done-check (deterministic)
 - Commit touches exactly target_files; JSON diff inside target_paths (+may_create_paths CREATE only); FILL/LINK no key add/remove.
-- pause changes listed; listen+watch proof.
+- pause-only proven by strip-compare (all non-pause fields identical, word/clip/visual change refuses); pause_record typed and tied to diff; info_flow ops.
 ## 5. Report + git stamp
-Subject instance_id change. Trailers Job-Type:UNIT-AUDIO-POLISH@v3 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
+Subject instance_id change. Trailers Job-Type:UNIT-AUDIO-POLISH@v4 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
 ## 6. Failure
 Checker refusal fix once, second FAILED cause. Kill at 20 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.
