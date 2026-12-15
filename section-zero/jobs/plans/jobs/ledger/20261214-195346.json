@@ -1,0 +1,191 @@
+[
+ {
+  "job_id": "CTXREV-1843-1214",
+  "author": "ravi",
+  "files": [
+   "context/B082.7.md",
+   "context/reports/CTXREV-1843-1214.md",
+   "context/reports/UPDF-NARR-U11-1843.md",
+   "jobs/ctx/58278.md"
+  ],
+  "lines_added": 55,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B082.7.md": [
+    6671,
+    7033
+   ],
+   "CTXREV-1843-1214.md": [
+    0,
+    544
+   ],
+   "UPDF-NARR-U11-1843.md": [
+    0,
+    340
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: U08+U11 visual narration, B086.1 caption hold, narration sweep rule"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797292268.5251582
+ },
+ {
+  "job_id": "MANIFESTO-1900-1214",
+  "author": "ravi",
+  "files": [
+   "context/reports/MANIFESTO-1900-1214.md",
+   "jobs/ctx/MANIFESTO-1900-1214.md",
+   "manifesto/20261214-19.md"
+  ],
+  "lines_added": 100,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "MANIFESTO-1900-1214.md": [
+    0,
+    687
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: hourly manifesto 19:00"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review MANIFESTO-1900-1214 REV-1913-1214",
+  "enqueued_at": 1797293062.3996134
+ },
+ {
+  "job_id": "CONVERGE-1905-1214",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/58438.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge void ruling + U5 verdicts into B049/B052.1/B054/B055, lessons L-855-857, hub regen",
+  "enqueued_at": 1797293465.526635
+ },
+ {
+  "job_id": "LIAISON-1944",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/59520.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison sweep n-1597..n-1604 brief n-1601 access/58699",
+  "enqueued_at": 1797295540.1179616
+ },
+ {
+  "job_id": "ESC-41611-CMD-1916",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-41611-CMD-1916.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-41611-CMD-1916.md": [
+    0,
+    1199
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "row58699: name render_slot+warm_png command on 41611 (vehicles 59433/58358), disposition 56352 ghost_running=0 done-unreviewed, needs-main inbox_ravi answer",
+  "enqueued_at": 1797295661.8565452
+ },
+ {
+  "job_id": "B072-PICTURE-NODES",
+  "author": "ravi",
+  "files": [
+   "context/reports/B072-PICTURE-NODES.md",
+   "context/reports/RENDER-STILL-U05-B052.md",
+   "jobs/ctx/59433.md",
+   "jobs/ctx/B072-PICTURE-NODES.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B072-PICTURE-NODES.md": [
+    0,
+    537
+   ],
+   "RENDER-STILL-U05-B052.md": [
+    0,
+    470
+   ]
+  },
+  "steps": [
+   "execute/done-unreviewed: B072 picture nodes done-unreviewed + RENDER-STILL-U05-B052 error proof + scene proposal rev2 clean"
+  ],
+  "stage": "execute",
+  "status": "done",
+  "what": "independent review effective yes: B072 4 picture layers verified pristine->root only B072 visual, scene_load exit 0, validator 14e/14w == pristine; flip done",
+  "enqueued_at": 1797295716.6497953
+ },
+ {
+  "job_id": "SYNC-MERGE-1953",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3279.md",
+   "jobs/ctx/58358.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1953",
+  "author": "ravi",
+  "files": [
+   "context/comm_audit.py",
+   "context/compartments/unit-01.json",
+   "context/compartments/unit-02.json",
+   "context/compartments/unit-03.json",
+   "context/compartments/unit-05.json",
+   "context/compartments/unit-06.json",
+   "context/compartments/unit-07.json",
+   "context/compartments/unit-08.json",
+   "context/compartments/unit-09.json",
+   "context/compartments/unit-10.json",
+   "context/compartments/unit-11.json",
+   "context/compartments/unit-12.json",
+   "context/compartments/unit-13.json",
+   "context/compartments/unit-14.json",
+   "hq/NUMBERS.json",
+   "hq/RAVI_MISTAKES.md",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "hq/TEAMWORK_AUDIT.md",
+   "hq/team_ravi/learning-20261214-1948-2__learning__1948.md",
+   "hq/team_ravi/learning-20261214-1948__learning__1948.md",
+   "hq/team_ravi/teamwork-20261214-1949-2__teamwork__1949.md",
+   "hq/team_ravi/teamwork-20261214-1949__teamwork__1949.md",
+   "hq/team_ravi/tldr-20261214-1949__tldr__1949.md",
+   "hq/team_ravi/tldr-20261214-1950__tldr__1950.md"
+  ],
+  "lines_added": 1319,
+  "lines_removed": 614,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 25 drifted text files"
+ }
+]

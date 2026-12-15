@@ -11,10 +11,12 @@
    "material": "wire",
    "assets": {
     "computer-void": {
+     "kind": "background",
      "path": "assets/computer/void.png",
      "sha256": "afc5c7a8a1a63ab3cedccf2c85ad266f529cb99475e588e247da0b6d53046d77"
     },
     "ravi-b066": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B066_ravi.wav",
      "sha256": "cc0f13dadcd7af1c0c423d4e008e0dc1d05ee653fe8be6238233d90e202562bb",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B066: \"At the tip of the house arrow, we have a local map again. Just like the boats, homes spread out by floor area and age.\" 6.840667 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 111, not time-stretched, 30 syl pace 5.114 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
@@ -25,6 +27,7 @@
      ]
     },
     "ravi-b067": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B067_ravi.wav",
      "sha256": "baf661eea1ff6f031389e0e04046129e767cd4423085c8b8464f99728452b7dc",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B067: \"A timber cabin and a stone cottage land close together. Same size, same age. What would tell them apart?\" 6.104208 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 118, not time-stretched, 25 syl pace 5.01 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
@@ -35,6 +38,7 @@
      ]
     },
     "ravi-b068": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B068_ravi.wav",
      "sha256": "1f6bedfdf3af6510a06d10e8e173aaad5a0a0c3e24b30b18ff56c408e6ed4ad7",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B068: \"Give each home a third number: what it's built from. Wood, brick, or stone changes its price and how long it lasts.\" 6.068917 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 133, not time-stretched, 24 syl pace 4.904 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
@@ -45,6 +49,7 @@
      ]
     },
     "ravi-b068.1": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B068.1_ravi.wav",
      "sha256": "928ed5e09c13424647036406d3c0d0177d2a5e0a3d467b3bbd157050dca2744b",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B068.1: \"Now the cabin and the cottage pull apart. And homes built from the same material start to point together.\" 6.1015 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 110, not time-stretched, 27 syl pace 5.286 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
@@ -55,6 +60,7 @@
      ]
     },
     "ravi-b071": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B071_ravi.wav",
      "sha256": "c7b0367930c4b6e1b98a18e81646af5e6480b8794d2b2ba5c3577d5034508330",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B071: \"Pulling back from the house local space, the arrows draw together into the shared direction for house.\" 5.429167 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 118, not time-stretched, 25 syl pace 5.063 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
@@ -65,6 +71,7 @@
      ]
     },
     "ravi-b076": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B076_ravi.wav",
      "sha256": "b7aea8abaa6dc1806ff0db38514e875081435c1f1761e0aeb727027a6e4b3153",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B076: \"But the differences we saw up close don't vanish. Each material leaves a small step of its own: a direction for wood, for brick, for stone.\" 8.233667 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 108, not time-stretched, 35 syl pace 5.15 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
@@ -75,6 +82,7 @@
      ]
     },
     "ravi-b073": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B073_ravi.wav",
      "sha256": "09eb80a1f080a614c5f99e2bc4c4c0f44c5b091c3b135faf904761e828c52ae5",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B073: \"The boat map left steps too. The houseboat's step pointed toward house. The cutter's points toward patrol, and the others toward sport and transport.\" 8.443208 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 112g, not time-stretched, 32 syl pace 4.811 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
@@ -85,6 +93,7 @@
      ]
     },
     "ravi-b075.1": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B075.1_ravi.wav",
      "sha256": "a577e2f6136fe565dc576d0c7e4a0e6ce88ce21ac1d1271378ccc1e1e3c7b3d1",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B075.1: \"So inside one category, smaller directions sort things into kinds.\" 4.152208 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 132, not time-stretched, 18 syl pace 5.093 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
@@ -95,6 +104,7 @@
      ]
     },
     "ravi-b072": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B072_ravi.wav",
      "sha256": "ab660a7a7d22eea46c99013f792ada503d981b4166a86d1682863e743220dd6a",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B072: \"From here, boats and houses trace back to one origin.\" 2.878458 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 143b, not time-stretched, 13 syl pace 5.056 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
@@ -105,6 +115,7 @@
      ]
     },
     "ravi-b078": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B078_ravi.wav",
      "sha256": "629a1362020ca974ec974f896cfca672e236f3b7ada502f4cdb0d3335d83d2ae",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B078: \"Size, age, and speed join them, each with a direction of its own.\" 3.619042 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 139, not time-stretched, 15 syl pace 4.856 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
@@ -115,6 +126,7 @@
      ]
     },
     "ravi-b081": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B081_ravi.wav",
      "sha256": "75eb3dd2eab68e17ec052803a4d2d92bc80530712bbcc6a817375028217dedcd",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B081: \"Now the directions regroup. Wood and stone come from nature. Boats, houses, and bricks are things people make. Size, age, and speed are how we describe them.\" 7.683167 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 125, not time-stretched, 35 syl pace 5.177 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
@@ -125,6 +137,7 @@
      ]
     },
     "ravi-b082": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B082_ravi.wav",
      "sha256": "4ff82622da3c277ea5fb44d0eb4e779500b2c76f1599217fc0fb8e505af5c685",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B082: \"Patrol, sport, and transport gather too. They're things people do.\" 3.319542 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 138b, not time-stretched, 14 syl pace 5.035 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
@@ -135,6 +148,7 @@
      ]
     },
     "ravi-b079": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B079_ravi.wav",
      "sha256": "700fb54fba630aa17a3bdc2ed160fc9f28cfcabb990349ee3a3206e7aae680b7",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B079: \"Together, these directions make our concept space. And there's room for many more.\" 4.092167 s. TX-U07-LOCK (row 10628): locked Unit 7 wording, tts speed 122, not time-stretched, 19 syl pace 5.216 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",

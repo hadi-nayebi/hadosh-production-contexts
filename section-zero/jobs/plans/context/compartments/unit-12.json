@@ -14,6 +14,7 @@
    },
    "assets": {
     "ravi-b099": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B099_ravi.wav",
      "sha256": "7a3e9cca3d47f05972933fb052e8a2332087f2691ec897b33aba464ef4319407",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B099: \"Language is tricky. Some words are spelled the same, but mean different things. Take bank.\" 5.29825 s. TX-U12-LOCK (row 12810): locked Unit 12 wording, tts speed 112, not time-stretched, 19 syl pace 5.035 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
@@ -24,6 +25,7 @@
      ]
     },
     "ravi-b099.1": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B099.1_ravi.wav",
      "sha256": "4fe30b623fc30a4353691356cbbefe1037cd7ec07a35d6078e2294d498d42684",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B099.1: \"The river rose over its bank. She paid the cash into the bank.\" 3.411771 s. TX-U12-LOCK (row 12810): locked Unit 12 wording, tts speed 121, not time-stretched, 16 syl pace 5.295 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
@@ -34,6 +36,7 @@
      ]
     },
     "ravi-b099.2": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B099.2_ravi.wav",
      "sha256": "d944d7bbcc36d564114da9a75c8dab3f14b7bf099be701fd6c1916435605494d",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B099.2: \"On its own, bank brings the same direction to both. Add it the way we have so far, and the two sentences can't tell their banks apart.\" 7.590125 s. TX-U12-LOCK (row 12810): locked Unit 12 wording, tts speed 102, not time-stretched, 32 syl pace 5.158 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
@@ -44,6 +47,7 @@
      ]
     },
     "ravi-b099.3": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B099.3_ravi.wav",
      "sha256": "f6b03d3ba4e237c58f06c76b2193374007e5a4e8e71795f5a6a376148beb69dc",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B099.3: \"We never mix these up, because we read every word in its context.\" 3.875208 s. TX-U12-LOCK (row 12810): locked Unit 12 wording, tts speed 112, not time-stretched, 17 syl pace 5.055 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
@@ -54,6 +58,7 @@
      ]
     },
     "ravi-b100": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B100_ravi.wav",
      "sha256": "6e0b0d196a43782d03748f3b9e3120d24d0960943fe633e2c0773895a5a6a2db",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B100: \"So the words before bank have to change what it means. And the only thing they have is their direction.\" 5.304125 s. TX-U12-LOCK (row 12810): locked Unit 12 wording, tts speed 112, not time-stretched, 24 syl pace 5.337 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
@@ -64,6 +69,7 @@
      ]
     },
     "ravi-b100.1": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B100.1_ravi.wav",
      "sha256": "ebca142ad3b4c07a6c83eac4fc31a9bda02a2ed0ffda95f0947ec37c3df62a59",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B100.1: \"Bank borrows some of theirs. River pulls it toward water. Cash pulls it toward money.\" 4.415458 s. TX-U12-LOCK (row 12810): locked Unit 12 wording, tts speed 112, not time-stretched, 19 syl pace 5.053 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
@@ -74,6 +80,7 @@
      ]
     },
     "ravi-b100.2": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B100.2_ravi.wav",
      "sha256": "cad4a3ff9761bf5f7b5a4a35a4ec7625513d07bd009668f684ce8fed59c625c7",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B100.2: \"It's still adding, but not one simple sum anymore. Every word takes a little from every word before it, and its direction keeps turning.\" 8.017375 s. TX-U12-LOCK (row 12810): locked Unit 12 wording, tts speed 105, not time-stretched, 35 syl pace 5.288 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
@@ -84,6 +91,7 @@
      ]
     },
     "ravi-b100.3": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B100.3_ravi.wav",
      "sha256": "3e7172e3efc74d1129d285a183c4940b691fe654506cfeb6e246320e8757b4d3",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B100.3: \"Not every word lends the same amount. River lends a lot. \"The\" lends almost nothing.\" 4.309125 s. TX-U12-LOCK (row 12810): locked Unit 12 wording, tts speed 112, not time-stretched, 20 syl pace 5.361 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
@@ -94,6 +102,7 @@
      ]
     },
     "ravi-b100.4": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B100.4_ravi.wav",
      "sha256": "54087a29dce4185013139f31bcf273d6e0a4bb102f4e553942f790337a1b0d6f",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B100.4: \"And they don't look back just once. Again and again, each word looks back, and its meaning gets deeper.\" 5.564583 s. TX-U12-LOCK (row 12810): locked Unit 12 wording, tts speed 112, not time-stretched, 23 syl pace 5.318 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
@@ -104,6 +113,7 @@
      ]
     },
     "ravi-b101": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B101_ravi.wav",
      "sha256": "b38a92dff935f45cf9386bda26eee1734febb832599f62ee015d973b05ce589a",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B101: \"This looking back is called attention. Google's 2017 paper put it right in the title: Attention Is All You Need.\" 7.472417 s. TX-U12-LOCK (row 12810): locked Unit 12 wording, tts speed 92, not time-stretched, 32 syl pace 5.28 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
@@ -114,6 +124,7 @@
      ]
     },
     "ravi-b101.1": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B101.1_ravi.wav",
      "sha256": "71e625d98fc07a099612f9d746d216bb50524f2bd3621051deca4a13ce702760",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B101.1: \"Remember the context window, everything the model is reading right now? That's how far a word can look back. Every word in your prompt borrows from every word before it.\" 10.446958 s. TX-U12-LOCK (row 12810): locked Unit 12 wording, tts speed 95, not time-stretched, 43 syl pace 5.008 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
@@ -124,6 +135,7 @@
      ]
     },
     "ravi-b101.2": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B101.2_ravi.wav",
      "sha256": "472f648945339a52b3ce47ce302b89056b8057d2381788a930defdeb8da48a02",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B101.2: \"But how much should each word lend, and to which? That's a whole new set of knobs to set.\" 4.485542 s. TX-U12-LOCK (row 12810): locked Unit 12 wording, tts speed 121, not time-stretched, 19 syl pace 4.979 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
@@ -134,6 +146,7 @@
      ]
     },
     "ravi-b102": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B102_ravi.wav",
      "sha256": "ed5c7f760a9e1f395fb00e4f07232b6a2a7ff92e59125e64e5460599534eb407",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B102: \"Translations helped set the first ones. But there are only so many translations, and there are a lot of knobs. We need far more equations.\" 7.036167 s. TX-U12-LOCK (row 12810): locked Unit 12 wording, tts speed 112, not time-stretched, 33 syl pace 5.362 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
@@ -144,6 +157,7 @@
      ]
     },
     "ravi-b102.1": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B102.1_ravi.wav",
      "sha256": "af17357da1173740ff18608c92d7fa444bc67aceb6e948a8f873245eff1e9bda",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B102.1: \"Luckily, there's one kind we have plenty of, and it's simple. Hide the next word, and guess it.\" 5.608 s. TX-U12-LOCK (row 12810): locked Unit 12 wording, tts speed 112, not time-stretched, 22 syl pace 4.98 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
@@ -154,6 +168,7 @@
      ]
     },
     "ravi-b102.2": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B102.2_ravi.wav",
      "sha256": "c680db462cd46f3f64bdb58117b8386d35dbec81c34dfa24d29ccbc9b77af5d8",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B102.2: \"Every page ever written already holds the answers. Each word is the answer for the words before it.\" 6.044604 s. TX-U12-LOCK (row 12810): locked Unit 12 wording, tts speed 100, not time-stretched, 26 syl pace 5.209 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
@@ -164,6 +179,7 @@
      ]
     },
     "ravi-b102.3": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B102.3_ravi.wav",
      "sha256": "3ae4f92e88d7f6d51c5588d1ae7efb6deb83fbf0d0351a24fc8baf409a7f241b",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B102.3: \"And to guess the next word well, a model has to know how every word before it shapes the meaning.\" 5.563000 s. AUDIO-PACE-LATE (row 24682), promoted live by row 46274: retake of the locked wording, tts speed 105, not time-stretched; settled counter pace_counter.py: syl 24 speech 4.861 pace 4.937 IN (band 4.8-5.4); ASR faster-whisper small.en: \"And to guess the next word well, a model has to know how every word before it shapes the meaning.\" (word-exact). One-for-one swap when the final clone take exists.",

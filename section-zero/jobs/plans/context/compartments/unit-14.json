@@ -14,6 +14,7 @@
    },
    "assets": {
     "ravi-b106": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B106_ravi.wav",
      "sha256": "c4d2b7e653f3969dfdd91aae54c42c26b73cb2557ca9354546fdda2c0a34cd03",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B106: \"We started with one question. How does a language model turn words into numbers without losing their meaning?\" 6.104521 s. AUDIO-UNIT-14 (audio layer, Hadi 2026-12-13 14:04): locked unit-14 wording, take from TX-UNIT-14-LOCK row 12840 (tts speed 115), not time-stretched, pace 5.197 syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists.",
@@ -24,6 +25,7 @@
      ]
     },
     "ravi-b106.1": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B106.1_ravi.wav",
      "sha256": "0ec11d65294b1549f9c644e7353ca209d4164534f31e7a02139d1c2ecdb62b26",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B106.1: \"One number could name a word, but it couldn't hold what the word means.\" 3.371708 s. AUDIO-UNIT-14 (audio layer, Hadi 2026-12-13 14:04): locked unit-14 wording, take from TX-UNIT-14-LOCK row 12840 (tts speed 140), not time-stretched, pace 5.359 syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists.",
@@ -34,6 +36,7 @@
      ]
     },
     "ravi-b106.2": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B106.2_ravi.wav",
      "sha256": "c87f48cd4c6f269407bd463a65da44c8e3d68da6baf6a80f963c63b24bd3ac1c",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B106.2: \"A direction could. Two words can point alike in more than one way.\" 3.815542 s. AUDIO-UNIT-14 (audio layer, Hadi 2026-12-13 14:04): locked unit-14 wording, take from TX-UNIT-14-LOCK row 12840 (tts speed 108), not time-stretched, pace 4.877 syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists.",
@@ -44,6 +47,7 @@
      ]
     },
     "ravi-b106.3": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B106.3_ravi.wav",
      "sha256": "9ea2cc7bcf314c19a99c7e39da7a56df77492107407514bf7cf0ebaa815f94d1",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B106.3: \"And every number we added gave directions more ways to differ, until they could tell apart almost anything we say.\" 7.055417 s. AUDIO-UNIT-14 (audio layer, Hadi 2026-12-13 14:04): locked unit-14 wording, take from TX-UNIT-14-LOCK row 12840 (tts speed 94), not time-stretched, pace 5.352 syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists.",
@@ -54,6 +58,7 @@
      ]
     },
     "ravi-b106.4": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B106.4_ravi.wav",
      "sha256": "b11af7311153ca63342e185d63117a02e16236be71b3120732445150e19734c8",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B106.4: \"So a language model doesn't give a word one number. It gives it a direction, and lets the words before it adjust that direction.\" 7.753125 s. AUDIO-UNIT-14 (audio layer, Hadi 2026-12-13 14:04): locked unit-14 wording, take from TX-UNIT-14-LOCK row 12840 (tts speed 102), not time-stretched, pace 5.331 syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists.",
@@ -64,6 +69,7 @@
      ]
     },
     "ravi-b106.5": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B106.5_ravi.wav",
      "sha256": "75c2fe5dca88164faace61d881d74d87edcafac1493d5153acd04523e03b982e",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B106.5: \"That's how meaning survives the trip into numbers.\" 2.558208 s. AUDIO-UNIT-14 (audio layer, Hadi 2026-12-13 14:04): locked unit-14 wording, take from TX-UNIT-14-LOCK row 12840 (tts speed 112), not time-stretched, pace 4.972 syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists.",
@@ -74,6 +80,7 @@
      ]
     },
     "ravi-b107": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B107_ravi.wav",
      "sha256": "3201b5d6e0df00a8c3b94aa74bd2e8546a0fdbd78e1375f825f470befe0b795d",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B107: \"That design was the birth of transformers, the language models behind today's chatbots.\" 4.640083 s. AUDIO-UNIT-14 (audio layer, Hadi 2026-12-13 14:04): locked unit-14 wording, take from TX-UNIT-14-LOCK row 12840 (tts speed 115), not time-stretched, pace 5.369 syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists.",
@@ -84,6 +91,7 @@
      ]
     },
     "ravi-b107.1": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B107.1_ravi.wav",
      "sha256": "5eefe2cf0a77ec541b2ed4a6373a9febcc6068d4e8dbcaf3224c64c34866225c",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B107.1: \"In the next episodes, we'll follow that one paper all the way to ChatGPT, and see how language models grew so far, so fast, in less than ten years.\" 7.906417 s. AUDIO-PACE-LATE (row 24682), promoted live by row 46274: retake of the locked wording, tts speed 123, not time-stretched; settled counter pace_counter.py: syl 38 speech 7.282 pace 5.219 IN (band 4.8-5.4); ASR faster-whisper small.en: \"In the next episodes, we'll follow that one paper all the way to chat GPT and see how language models grew so far, so fast in less than 10 years.\" (word-exact). One-for-one swap when the final clone take exists.",
@@ -94,6 +102,7 @@
      ]
     },
     "ravi-b107.2": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B107.2_ravi.wav",
      "sha256": "5aa95de74f8678b8603a94e42fc20aed8849f60043de6127b89d5564391ecd47",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B107.2: \"What changed along the way, and what stayed the same.\" 2.16025 s. AUDIO-UNIT-14 (audio layer, Hadi 2026-12-13 14:04): locked unit-14 wording, take from TX-UNIT-14-LOCK row 12840 (tts speed 135), not time-stretched, pace 5.092 syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists.",
@@ -104,6 +113,7 @@
      ]
     },
     "ravi-b107.3": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B107.3_ravi.wav",
      "sha256": "9a7dd7877b4b45a155efe53d8ab521a37709e6ed4b49994c9d9989195d45ed96",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B107.3: \"That journey starts in Chapter One. Subscribe and follow along, so you don't miss it.\" 4.134167 s. AUDIO-UNIT-14 (audio layer, Hadi 2026-12-13 14:04): locked unit-14 wording, take from TX-UNIT-14-LOCK row 12840 (tts speed 118), not time-stretched, pace 5.341 syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists.",
@@ -114,6 +124,7 @@
      ]
     },
     "ravi-b107.4": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B107.4_ravi.wav",
      "sha256": "8c82baa46233b98be818f00123331232c97ecf61467e4fc6b90937528a365b74",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B107.4: \"And the picture you developed here comes with us.\" 2.815542 s. AUDIO-UNIT-14 (audio layer, Hadi 2026-12-13 14:04): locked unit-14 wording, take from TX-UNIT-14-LOCK row 12840 (tts speed 102), not time-stretched, pace 4.976 syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists.",

@@ -10,10 +10,12 @@
    "grammar": "plans/context/units/VISUAL_GRAMMAR_STANDARD.md",
    "assets": {
     "computer-void": {
+     "kind": "background",
      "path": "assets/computer/void.png",
      "sha256": "afc5c7a8a1a63ab3cedccf2c85ad266f529cb99475e588e247da0b6d53046d77"
     },
     "ravi-b057": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B057_ravi.wav",
      "sha256": "c773f10a9314c9efe2a2451e4b812c0a9b917fb86c8cf90d1aa6d2141673333d",
      "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B057 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists.",
@@ -24,6 +26,7 @@
      ]
     },
     "ravi-b058": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B058_ravi.wav",
      "sha256": "4ce664b19dd21f648ffff750ddadbe11370283b38c375a5594e903178fb6fc89",
      "note": "Ravi TTS placeholder, SKEL-FIX-B058 new take speed 108, same words as final_script B058, not time-stretched, pace 5.05 syl/s speech-only (-35dB; 4.87 at -40dB), -20.6 LUFS. One-for-one swap when the Hadi clone take of this wording exists.",
@@ -34,6 +37,7 @@
      ]
     },
     "ravi-b059": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B059_ravi.wav",
      "sha256": "e738f28bd649c40463e47e0e13e2978f8516d7e1a66d98cae57d514eb8dbc3b4",
      "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B059 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists.",
@@ -44,6 +48,7 @@
      ]
     },
     "ravi-b059.1": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B059.1_ravi.wav",
      "sha256": "2877595e4590e616192f63f48b2c9140ebcb530c574ffb8f7f03d42556c88fbd",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B059.1: \"So let's choose a different three.\" 1.697 s. TX-U06-LOCK (row 10372): locked Unit 6 wording, tts speak speed 142, not time-stretched, 8 syl pace 5.281 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
@@ -54,6 +59,7 @@
      ]
     },
     "ravi-b060": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B060_ravi.wav",
      "sha256": "c487bb2987548a8e1d8de113738955992f1fcf5e7f166c319a14d334979cdb07",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B060: \"Try price, how much a boat can carry, and the time people spend on board. Together, they turn boats with similar uses toward similar directions.\" 8.273 s. TX-U06-LOCK (row 10372): locked Unit 6 wording, tts speak speed 109, not time-stretched, 37 syl pace 4.935 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
@@ -64,6 +70,7 @@
      ]
     },
     "ravi-b061": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B061_ravi.wav",
      "sha256": "9921a94be700cf3fcc62afba03d5ef1cb0226dfa7151c501421e53ba49ecfa8f",
      "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B061 exactly, not time-stretched). One-for-one swap when the Hadi clone take of this wording exists.",
@@ -74,6 +81,7 @@
      ]
     },
     "ravi-b062": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B062_ravi.wav",
      "sha256": "d2894b36a5f6d36f1b3065252fe9ae38e18eb544521f304da087496bf1ae7e42",
      "note": "Ravi TTS placeholder, re-take SKEL-FIX-B062 2026-12-11 (tts speak --speed 104, words == final_script B062 exactly, ASR-checked; trimmed -50 dB, loudnorm two-pass -20.5 LUFS, peak -1.7 dBFS, 48 kHz s24 mono, 6.527417 s; 27 syl / 5.381707 s speech = 5.02 syl/s at -35 dB, 4.89 at -40 dB; old take 6.18 syl/s out of band; never time-stretched, no fal/clone). One-for-one swap when the Hadi clone take of this wording exists.",
@@ -84,6 +92,7 @@
      ]
     },
     "ravi-b063": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B063_ravi.wav",
      "sha256": "ff0679ef3afda559dbbec520acb77bd1717562157ddb3f10b30f061aa8ff6479",
      "note": "Ravi TTS placeholder (SKEL-FIX-B063 new take: tts speak --speed 100, words == final_script B063 exactly, trimmed -50 dB, two-pass loudnorm I=-20.6 TP=-1.5, 48 kHz s24 mono, 7.028104 s, never time-stretched; pace 5.18 syl/s at -35 dB / 5.01 at -40 dB, 29 syl). One-for-one swap when the Hadi clone take of this wording exists.",
@@ -94,6 +103,7 @@
      ]
     },
     "ravi-b064": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B064_ravi.wav",
      "sha256": "d10b034f4abc3e15dc4029730e6e7f03b42dd8bf8fd7b5759c7311d959730409",
      "note": "Ravi TTS placeholder (SKEL-FIX-B064 new take: tts speak --speed 94, words == final_script B064 exactly, trimmed -50 dB, two-pass loudnorm I=-20.6 TP=-1.5, 48 kHz s24 mono, 6.752708 s, never time-stretched; pace 5.00 syl/s at -35 dB / 4.87 at -40 dB, 28 syl). One-for-one swap when the Hadi clone take of this wording exists.",
@@ -104,6 +114,7 @@
      ]
     },
     "ravi-b065": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B065_ravi.wav",
      "sha256": "e35ff16695ef12266cc9f4a8b4e2faae9ab9676c5e333f157df8f562ca2c0f1f",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B065: \"As we draw closer, the house arrow resolves into a cluster. The direction we followed was its average.\". AUDIO LAYER retake 2026-12-13: the staging take measured out of band (speech-only 5.45 syl/s); new take tts speed 97, not time-stretched, pace 5.21 syl/s speech-only (-35 dB d=0.05). One-for-one swap when the final clone take exists.",

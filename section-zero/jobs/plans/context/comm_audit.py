@@ -9,7 +9,7 @@ and reports, from files only:
      A lane silent > 90 min, or a pair where asks flow one way with no answers, is flagged.
   3. NOISE: share of broadcast ('all') lesson/report traffic vs addressed asks in last 3 h.
 Exit 0 = no open ask older than --max-age; exit 3 = faults listed (the caller must close them).
-Usage: comm_audit.py [--max-age 30] [--json] [--test] [--mint-acks] [--check-card-claim TEXT]
+Usage: comm_audit.py [--max-age 30] [--json] [--test] [--mint-acks] [--consume-mint-acks] [--check-card-claim TEXT]
 """
 import json, re, sys, os, datetime as dt
 from collections import defaultdict
@@ -508,6 +508,58 @@ def mint_ack_rows(specs, ctx_dir=None, now=None):
     return out
 
 
+CONSUME_STAMP = os.path.expanduser(
+    '~/workspace/goals/section-zero-polish-through-language-space/hidden_files/comm/mintacks.stamp')
+
+
+def consume_mint_acks(specs=None, ctx_dir=None, stamp_path=None, throttle_s=1500,
+                      now=None, enqueue=True):
+    """GATE-COMM-MINTACKS-CONSUMER-1917 (58786): the scheduled consumer for
+    --mint-acks. pusher_supervise.sh (run on every lane wake) calls
+    --consume-mint-acks; a stamp+flock throttle (25 min) makes repeat wakes
+    cheap and single-writer. Minted ack rows are enqueued via jobcommit so
+    they land on muse/sz-jobs, not only on this disk. Answered asks produce
+    no spec, so they mint nothing (mint_ack_rows dedupe by exact id)."""
+    import fcntl, subprocess, time
+    stamp_path = stamp_path or CONSUME_STAMP
+    os.makedirs(os.path.dirname(stamp_path), exist_ok=True)
+    lock = open(stamp_path + '.lock', 'w')
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        return dict(ran=False, why='locked', minted=[])
+    try:
+        age = time.time() - os.path.getmtime(stamp_path)
+    except OSError:
+        age = None
+    if age is not None and age < throttle_s:
+        return dict(ran=False, why=f'throttled age={int(age)}s<{throttle_s}s', minted=[])
+    now = now or dt.datetime.now(dt.timezone(dt.timedelta(hours=-5))).replace(tzinfo=None)
+    faults = None
+    if specs is None:
+        msgs = merge_msgs(load(OURS, 'hq'), load_git())
+        r = audit(msgs, now, 30)
+        faults = len(r['faults'])
+        specs = r['escalations'] + [f['escalation']
+                                    for f in esc_claimed_past_dl(load_esc_rows(), msgs, now)]
+    rows = mint_ack_rows(specs, ctx_dir=ctx_dir, now=now)
+    enqueued = []
+    if enqueue:
+        for m in rows:
+            if not m['minted']:
+                continue
+            cp = subprocess.run(
+                [sys.executable, os.path.join(P, 'plans/context/jobcommit.py'), m['id'],
+                 f"mint-acks consumer: ack row for unanswered fault, lane {m['lane']} dl {m['deadline']}",
+                 '--author', 'ravi', '--files', f"plans/jobs/ctx/{m['row']}.md"],
+                capture_output=True, text=True, timeout=120)
+            enqueued.append(dict(row=m['row'], id=m['id'], exit=cp.returncode))
+    with open(stamp_path, 'w') as f:
+        f.write(now.strftime('%Y-%m-%d %H:%M:%S EST') + '\n')
+    return dict(ran=True, faults=faults, minted=[m for m in rows if m['minted']],
+                existing=[m for m in rows if not m['minted']], enqueued=enqueued)
+
+
 CARD_CLAIM = re.compile(r'card[- ]free|no (approval )?card|without (a|an|any) (approval )?card', re.I)
 CARD_CONTEXT = re.compile(r'noema|e-?mail|send|sent|lead', re.I)
 
@@ -741,6 +793,28 @@ def selftest():
           'cite+supersedes=', _cite_good, 'cite+remain-open=', _cite_bad)
     print('ESC-CLAIMED-PASTDL-1115', 'PASS' if [x['id'] for x in _f] == ['ESC-A'] else 'FAIL', _f)
 
+    # GATE-COMM-MINTACKS-CONSUMER-1917 (58786) planted: fresh stamp throttles
+    # (no mint), stale stamp runs and mints the planted fault's ack row once,
+    # answered spec list mints none.
+    import tempfile as _tf2, time as _time
+    with _tf2.TemporaryDirectory() as _td2:
+        _stamp = os.path.join(_td2, 'mintacks.stamp')
+        open(_stamp, 'w').write('x')
+        _spec2 = alarm_escalations([dict(id='dash-consumer-9', frm='dashboard',
+                                         to='context', age=90, kind='alarm')])
+        _throttled = consume_mint_acks(_spec2, ctx_dir=_td2, stamp_path=_stamp,
+                                       now=t0, enqueue=False)
+        os.utime(_stamp, (_time.time() - 2000, _time.time() - 2000))
+        _ran = consume_mint_acks(_spec2, ctx_dir=_td2, stamp_path=_stamp,
+                                 now=t0, enqueue=False)
+        _none = consume_mint_acks([], ctx_dir=_td2, stamp_path=_stamp + '2',
+                                  now=t0, enqueue=False)
+        _cons_ok = (not _throttled['ran'] and _ran['ran'] and len(_ran['minted']) == 1
+                    and _ran['minted'][0]['lane'] == 'context'
+                    and _none['ran'] and _none['minted'] == [])
+    ok = ok and _cons_ok
+    print('GATE-COMM-MINTACKS-CONSUMER-1917', 'PASS' if _cons_ok else 'FAIL',
+          _throttled.get('why'), [m['id'] for m in _ran['minted']])
     # GATE-COMM-GIT-CHANNEL-1813 (56733) planted: git answer closes HQ ask;
     # legacy drive ask never loaded; team_ravi frontmatter + lead header parse.
     with _tf.TemporaryDirectory() as _gd:
@@ -777,6 +851,9 @@ if __name__ == '__main__':
         _r = check_loaders()
         print(_r or 'PASS loaders cover HQ.json+team_ravi+inbox_ravi+inbox_noema, no legacy Drive')
         sys.exit(4 if _r else 0)
+    if '--consume-mint-acks' in a:
+        print(json.dumps(consume_mint_acks(), default=str))
+        sys.exit(0)
     if '--check-card-claim' in a:
         _ref = card_proof_refusal(a[a.index('--check-card-claim') + 1])
         print(_ref or 'PASS card claim cites post-send permissions_history (or makes no card-free claim)')

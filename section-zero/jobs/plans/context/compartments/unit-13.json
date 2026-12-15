@@ -15,10 +15,12 @@
    },
    "assets": {
     "computer-void": {
+     "kind": "background",
      "path": "assets/computer/void.png",
      "sha256": "afc5c7a8a1a63ab3cedccf2c85ad266f529cb99475e588e247da0b6d53046d77"
     },
     "ravi-b103": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B103_ravi.wav",
      "sha256": "686ef5e14ff3912e2e86df5f1ba7fdb264239ee8f9a286ba46e7488c88399afb",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B103: \"Take the river again. The river rose over its bank, and flooded the…\" 4.249792 s. AUDIO-UNIT-13 (audio layer, Hadi 2026-12-13 14:04): locked unit-13 wording, take from TX-UNIT-13-LOCK row 12560 (tts speed 121), not time-stretched, pace in 4.851-5.339 (row 12560) syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists.",
@@ -29,6 +31,7 @@
      ]
     },
     "ravi-b103.1": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B103.1_ravi.wav",
      "sha256": "60f83ea84efd4c12b7f76d7df8b3cca162d0c1ca52efe1839e4c92af0ff64f97",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B103.1: \"What word came to your mind?\" 1.319 s. AUDIO-UNIT-13 (audio layer, Hadi 2026-12-13 14:04): locked unit-13 wording, take from TX-UNIT-13-LOCK row 12560 (tts speed 150), not time-stretched, pace in 4.851-5.339 (row 12560) syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists.",
@@ -39,6 +42,7 @@
      ]
     },
     "ravi-b103.2": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B103.2_ravi.wav",
      "sha256": "672ea798c59870e4e6f50e3401fff36fe68a6cc4c851b70a55064c950e315295",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B103.2: \"The model faces the same blank. After all that borrowing, the last word's direction points ahead, toward what should come next.\" 6.555750 s. AUDIO-PACE-LATE (row 24682), promoted live by row 46274: retake of the locked wording, tts speed 107, not time-stretched; settled counter pace_counter.py: syl 30 speech 5.748 pace 5.219 IN (band 4.8-5.4); ASR faster-whisper small.en: \"The model faces the same blank. After all that borrowing, the last word's direction points ahead toward what should come next.\" (word-exact). One-for-one swap when the final clone take exists.",
@@ -49,6 +53,7 @@
      ]
     },
     "ravi-b103.3": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B103.3_ravi.wav",
      "sha256": "dac0ff0f05419310e8fafae881a8d3a7d282d173039329817f7cb265b4f516c6",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B103.3: \"To see where it lands, let's go back to the surface.\" 2.797792 s. AUDIO-UNIT-13 (audio layer, Hadi 2026-12-13 14:04): locked unit-13 wording, take from TX-UNIT-13-LOCK row 12560 (tts speed 104), not time-stretched, pace in 4.851-5.339 (row 12560) syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists.",
@@ -59,6 +64,7 @@
      ]
     },
     "ravi-b103.4": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B103.4_ravi.wav",
      "sha256": "cc3cde74a26a7dd04cab0ab2d86e17aaced492dba780af13cf7b8534873e4fef",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B103.4: \"Like every arrow, the guess shows up as a single point, where it reaches the surface.\" 4.641625 s. Row 34787 ear/ASR swap 2026-12-14: candidate k_caps_comma116 (row 19800, caps+comma TTS phrasing, locked words unchanged, not time-stretched, 21 syl pace 5.252 syl/s speech-only) passes faster-whisper base.en AND small.en word-exact \"the guess shows\"; previous take heard \"gas\" (live both models, staging base.en). Gain peak-capped: -23.85 LUFS / TP -1.12, gain 1.014 (+0.12 dB) = adj -23.73 LUFS, adj TP -1.00 (AUDIO-LOUDNESS -23.0 target, TP cap -1; peak-capped precedent B086.4). One-for-one swap when the final clone take exists.",
@@ -69,6 +75,7 @@
      ]
     },
     "ravi-b103.5": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B103.5_ravi.wav",
      "sha256": "bb14fa34d80de7e137df1a4de0384697df727d8069d5f9161bdaa52aae391f4c",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B103.5: \"Look closer.\" 0.895833 s. AUDIO-UNIT-13 (audio layer, Hadi 2026-12-13 14:04): locked unit-13 wording, take from TX-UNIT-13-LOCK row 12560 (tts speed 142), not time-stretched, pace in 4.851-5.339 (row 12560) syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists.",
@@ -79,6 +86,7 @@
      ]
     },
     "ravi-b103.6": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B103.6_ravi.wav",
      "sha256": "8bc45a2bc654a5d050f7b717c7e2ae894550be2faacdb54986d6d7618197eee2",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B103.6: \"The area around the point keeps shrinking, but it never narrows to just one word. Fields, town, village: a few always sit nearby.\" 7.452792 s. AUDIO-UNIT-13 (audio layer, Hadi 2026-12-13 14:04): locked unit-13 wording, take from TX-UNIT-13-LOCK row 12560 (tts speed 112), not time-stretched, pace in 4.851-5.339 (row 12560) syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists.",
@@ -89,6 +97,7 @@
      ]
     },
     "ravi-b103.7": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B103.7_ravi.wav",
      "sha256": "f6860ed5cdd03a3e272b523e1a7154e50bf133a26be577c41d0f33e336373a3a",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B103.7: \"The closer a word is, the more likely it is to be picked. Usually it's the nearest. Sometimes, the one just beside it. This time, town.\" 7.979958 s. AUDIO-UNIT-13 (audio layer, Hadi 2026-12-13 14:04): locked unit-13 wording, take from TX-UNIT-13-LOCK row 12560 (tts speed 104), not time-stretched, pace in 4.851-5.339 (row 12560) syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists.",
@@ -99,6 +108,7 @@
      ]
     },
     "ravi-b103.8": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B103.8_ravi.wav",
      "sha256": "8066174564f831b5676030eef525167dab921215c3432c1147646a493d526690",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B103.8: \"Why town, and not village? Bank still carries everything the model has read about it. If bank shows up more often in pages about towns than about villages, that leaning comes along.\" 10.413333 s. AUDIO-UNIT-13 (audio layer, Hadi 2026-12-13 14:04): locked unit-13 wording, take from TX-UNIT-13-LOCK row 12560 (tts speed 106), not time-stretched, pace in 4.851-5.339 (row 12560) syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists.",
@@ -109,6 +119,7 @@
      ]
     },
     "ravi-b103.9": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B103.9_ravi.wav",
      "sha256": "c1d7f6623a875a59722aee4e7f6ca794f55b66daae706ecb469fcf9549bdeee1",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B103.9: \"It's a bias, baked in from the text it learned from.\" 2.677917 s. AUDIO-PACE-LATE (row 24682), promoted live by row 46274: retake of the locked wording, tts speed 119, not time-stretched; settled counter pace_counter.py: syl 12 speech 2.429 pace 4.941 IN (band 4.8-5.4); ASR faster-whisper small.en: \"It's a bias, baked in from the text it learned from.\" (word-exact). One-for-one swap when the final clone take exists.",
@@ -119,6 +130,7 @@
      ]
     },
     "ravi-b104": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B104_ravi.wav",
      "sha256": "05294bc55156293c1a007d2a8faa3582ad605d677390c7cd179a46d38c78ef65",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B104: \"Pick one, and the sentence grows by a word. Then every word looks back again, borrows again, and the next guess points somewhere new.\" 6.878875 s. AUDIO-PACE-LATE (row 24682), promoted live by row 46274: retake of the locked wording, tts speed 120, not time-stretched; settled counter pace_counter.py: syl 30 speech 5.858 pace 5.121 IN (band 4.8-5.4); ASR faster-whisper small.en: \"Pick one, and the sentence grows by a word. Then every word looks back again, borrows again, and the next guess points somewhere new.\" (word-exact). One-for-one swap when the final clone take exists.",
@@ -129,6 +141,7 @@
      ]
     },
     "ravi-b104.1": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B104.1_ravi.wav",
      "sha256": "4168d4b09b995fc19d57b518f987435eab07c5f8c178d81cc3aeab0efda7260a",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B104.1: \"Word by word, that's how a model writes. Every answer you've read from a chatbot was built this way.\" 5.38225 s. AUDIO-UNIT-13 (audio layer, Hadi 2026-12-13 14:04): locked unit-13 wording, take from TX-UNIT-13-LOCK row 12560 (tts speed 112), not time-stretched, pace in 4.851-5.339 (row 12560) syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists.",
@@ -139,6 +152,7 @@
      ]
     },
     "ravi-b104.2": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B104.2_ravi.wav",
      "sha256": "2dc5879e14467b8312dba45d6cb2200fcfcf6324c83322d329570d8283732a40",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B104.2: \"During training, the real next word is known. When a guess lands off, every knob gets nudged toward the right answer, and so do the directions.\" 8.082875 s. AUDIO-UNIT-13 (audio layer, Hadi 2026-12-13 14:04): locked unit-13 wording, take from TX-UNIT-13-LOCK row 12560 (tts speed 112), not time-stretched, pace in 4.851-5.339 (row 12560) syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists.",
@@ -149,6 +163,7 @@
      ]
     },
     "ravi-b104.3": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B104.3_ravi.wav",
      "sha256": "7b3b12e12c63f176e5609576cc353505a7c05d1ffc207d56b566531bf69afb4e",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B104.3: \"Do that across more text than anyone could read in many lifetimes, and the guesses land closer and closer.\" 5.899708 s. AUDIO-UNIT-13 (audio layer, Hadi 2026-12-13 14:04): locked unit-13 wording, take from TX-UNIT-13-LOCK row 12560 (tts speed 115), not time-stretched, pace in 4.851-5.339 (row 12560) syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists.",
@@ -159,6 +174,7 @@
      ]
     },
     "ravi-b104.4": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B104.4_ravi.wav",
      "sha256": "080eb3a481ecf57f0b97e612458d51d879dda37d6314d1dce8218eb7c4303822",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B104.4: \"Guessing the next word sounds like a small job. But to do it well, a model has to learn how we use every word, and what we write about.\" 7.192208 s. AUDIO-UNIT-13 (audio layer, Hadi 2026-12-13 14:04): locked unit-13 wording, take from TX-UNIT-13-LOCK row 12560 (tts speed 117), not time-stretched, pace in 4.851-5.339 (row 12560) syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists.",
@@ -169,6 +185,7 @@
      ]
     },
     "ravi-b104.5": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B104.5_ravi.wav",
      "sha256": "4e44ff07b9274dd56b260e2f5d65b5099cdc96262dc945c92384ab0b117f988d",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B104.5: \"Five thousand years of writing. Twelve thousand dimensions leave room for all of it.\" 4.341333 s. AUDIO-UNIT-13 (audio layer, Hadi 2026-12-13 14:04): locked unit-13 wording, take from TX-UNIT-13-LOCK row 12560 (tts speed 112), not time-stretched, pace in 4.851-5.339 (row 12560) syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists.",
@@ -179,6 +196,7 @@
      ]
     },
     "ravi-b104.6": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B104.6_ravi.wav",
      "sha256": "198db611d3eceb84adf2e4ff66fc49ab168b95fcf96d81cbd75aa0477a329f61",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B104.6: \"So guessing, again and again, set every knob. Everything the model knows, it learned from what people wrote.\" 5.764083 s. AUDIO-UNIT-13 (audio layer, Hadi 2026-12-13 14:04): locked unit-13 wording, take from TX-UNIT-13-LOCK row 12560 (tts speed 112), not time-stretched, pace in 4.851-5.339 (row 12560) syl/s speech-only (-35 dB d=0.05), ASR-checked by that row. One-for-one swap when the final clone take exists.",

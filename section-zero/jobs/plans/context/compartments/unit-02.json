@@ -22,10 +22,12 @@
    },
    "assets": {
     "workshop-table": {
+     "kind": "background",
      "path": "plans/context/units/unit-02/unit-02-APPROVED-v5.pdf",
      "sha256": "unmeasured-legacy-picture"
     },
     "twice-token": {
+     "kind": "image",
      "path": "plans/jobs/P051-T/twice_token@2x.png",
      "sha256": "unmeasured-legacy-picture"
     }

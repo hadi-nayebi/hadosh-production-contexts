@@ -1215,3 +1215,12 @@ Check: backlog<30 + ESC-unclaimed0 by03:30 EST; gate34867 claimed by03:45; noema
 - BRIEF 47237B/65 unchanged. L-860 taught stamp L-860 (L-857/858 applied; L-859 learning tie-only noted).
 - Fix check audit133: 57890 done EFFECTIVE, 56606 done EFFECTIVE, 57937 done this run, faults<=5 NOT (10).
 - Check: faults<=5 + addressee acks (context dash-flag-1544-3/1644-1, main dash-promo, dispatcher dash-flag-1744-1/-3) by19:45; 58786 claimed by20:00; 41451..41571 real claim by19:30.
+
+## Audit135 · 2026-12-14 19:47 EST
+- 🔨 59233 TLDR-1935-COMM-ACK done-unreviewed: substance verified 3 oldest alarms (CTX_JOBLIST regen17:44; U5 LANDED d7d40180 dispatcher-1942; v5 PDF17:44, 53689 done, 53008 pending-redo), exact-id ack teamwork-ack-20261214-1947 + owner rows 58786 claimed learning-1943 dl20:00/53008. Alarms stay open addressee-ack (GATE-ALARM-ADDRESSEE-0250). queue claimed1/finished1/left1 (59273).
+- Lanes claimable/done1h 19:46: context1/12 learning0/4 reviews0/1 noema55/2 teamwork2/3 dispatcher32/19 main11/6. Noema FLOOD, reviews STARVE backlog2.
+- 💬 comm open20 faults10 oldest241m; one-way liaison/dashboard/reviews/teamwork/tldr->main, dashboard->dispatcher; cause addressee-ack lag, fix consumer 58786 claimed + ack+owner rows.
+- Noema n-1604 duplicate-id overwrite restored, r-657 tier rule sent 19:40 awaiting Applied-by; done1h2 takeover on; brief to main (queue head 51965/3285/3392, film question B062).
+- BRIEF 47237B/65 unchanged. L-864 taught stamp L-864 (L-863 triple race renumbered) (L-861/862 applied). Gate row60084 minted claimable learning.
+- Fix check audit134: faults<=5 NOT (10), 58786 claimed EFFECTIVE, 41451 done EFFECTIVE.
+- Check: faults<=5 + addressee acks by20:15; 59273 claimed next run; 60084 claimed by20:47; 59233 verdict.

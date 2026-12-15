@@ -18,10 +18,12 @@
    },
    "assets": {
     "computer-void": {
+     "kind": "background",
      "path": "assets/computer/void.png",
      "sha256": "afc5c7a8a1a63ab3cedccf2c85ad266f529cb99475e588e247da0b6d53046d77"
     },
     "ravi-b079.1": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B079.1_ravi.wav",
      "sha256": "8778b9617291b04363134da5ed10d7f9dbbe299266c4bd1f8aea333f92f794a5",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B079.1: \"Now add every concept we know, each with a direction of its own.\" 3.904917 s. TX-U08-LOCK (row 11021): locked Unit 8 wording, tts speed 110, not time-stretched, 17 syl pace 5.238 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
@@ -32,6 +34,7 @@
      ]
     },
     "ravi-b079.2": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B079.2_ravi.wav",
      "sha256": "81583db399c38731619b60bf8022d473ec68e82eb0f2267c77530584392f65e7",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B079.2: \"Together, they shape a ball. Not an ordinary ball: a hypersphere.\" 4.605167 s. TX-U08-LOCK (row 11021): locked Unit 8 wording, tts speed 104, not time-stretched, 18 syl pace 4.92 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
@@ -42,6 +45,7 @@
      ]
     },
     "ravi-b079.3": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B079.3_ravi.wav",
      "sha256": "b8da011f9502edae7f327b0c57aaef7c994b6ab1c897258007712f6814ffa063",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B079.3: \"Remember giving every word one number? Language models like GPT, the model behind ChatGPT, give every word, or piece of a word, about twelve thousand. Each number is its own direction, and almost all of them are perpendicular.\" 16.352792 s. TX-U08-LOCK (row 11021): locked Unit 8 wording, tts speed 99, not time-stretched, 63 syl pace 5.042 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
@@ -52,6 +56,7 @@
      ]
     },
     "ravi-b079.4": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B079.4_ravi.wav",
      "sha256": "ffa47b197b9a8f5ac0136c88f8f0c133bedd7a6be1e8b3757488f567b85b7df7",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B079.4: \"From out here, each arrow shows up as a single point, where it reaches the surface.\" 4.646583 s. AUDIO-PACE-LATE (row 24682), promoted live by row 46274: retake of the locked wording, tts speed 112, not time-stretched; settled counter pace_counter.py: syl 20 speech 3.898 pace 5.131 IN (band 4.8-5.4); ASR faster-whisper small.en: \"From out here, each arrow shows up as a single point where it reaches the surface.\" (word-exact). One-for-one swap when the final clone take exists.",
@@ -62,6 +67,7 @@
      ]
     },
     "ravi-b079.5": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B079.5_ravi.wav",
      "sha256": "bec8554b34573755fb362d33b6c0003fd4a28fc632d6c35c18822f3bf5b02aec",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B079.5: \"But every arrow is a whole path through those twelve thousand dimensions. Where it begins, and the local maps it passes through on the way, stay hidden.\" 8.3355 s. TX-U08-LOCK (row 11021): locked Unit 8 wording, tts speed 104, not time-stretched, 36 syl pace 5.215 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
@@ -72,6 +78,7 @@
      ]
     },
     "ravi-b079.6": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B079.6_ravi.wav",
      "sha256": "adf6bae7b60137fed0c23fb51bf28d5d3f29944babefcd8d8441f31133ca9b56",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B079.6: \"Seeing inside takes a new way of looking, and we'll build it later. For now, let's stay on the surface.\" 5.879458 s. AUDIO-PACE-LATE (row 24682), promoted live by row 46274: retake of the locked wording, tts speed 108, not time-stretched; settled counter pace_counter.py: syl 25 speech 5.004 pace 4.996 IN (band 4.8-5.4); ASR faster-whisper small.en: \"seeing inside takes a new way of looking, and we'll build it later. For now, let's stay on the surface.\" (word-exact). One-for-one swap when the final clone take exists.",
@@ -82,6 +89,7 @@
      ]
     },
     "ravi-b080": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B080_ravi.wav",
      "sha256": "47f86db488cb2f026d4611d95b9d42e663f0b053b94b8a1f9b3fb009da3b6b01",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B080: \"Some neighborhoods up here, we can already read.\" 2.71 s. TX-U08-LOCK (row 11021): locked Unit 8 wording, tts speed 110, not time-stretched, 12 syl pace 5.198 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
@@ -92,6 +100,7 @@
      ]
     },
     "ravi-b080.1": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B080.1_ravi.wav",
      "sha256": "4a1f2f534d41d7f32d4095ac8b299f9fdaabd9fb3c161f81dcbc17f82b7bc6a3",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B080.1: \"In one, a small step takes man to woman. Far across the sphere, brother to sister. Somewhere else, king to queen.\" 6.459583 s. TX-U08-LOCK (row 11021): locked Unit 8 wording, tts speed 126, not time-stretched, 26 syl pace 4.877 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
@@ -102,6 +111,7 @@
      ]
     },
     "ravi-b082.1": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B082.1_ravi.wav",
      "sha256": "c06728710315832b5f629ba28c9d94c94c4fa351e2212db248f3b630db2e3d6e",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B082.1: \"Different places, the same step. Each one points toward the idea of gender.\" 4.278417 s. TX-U08-LOCK (row 11021): locked Unit 8 wording, tts speed 110, not time-stretched, 19 syl pace 5.223 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
@@ -112,6 +122,7 @@
      ]
     },
     "ravi-b082.2": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B082.2_ravi.wav",
      "sha256": "8f011dcb92b393b991f1b539c015e0ae7cdd595740433bd34e2baebfcca93207",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B082.2: \"Other steps repeat too. Boat to boats, house to houses: one direction, toward plurality.\" 5.573042 s. TX-U08-LOCK (row 11021): locked Unit 8 wording, tts speed 110, not time-stretched, 21 syl pace 4.924 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
@@ -122,6 +133,7 @@
      ]
     },
     "ravi-b082.5": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B082.5_ravi.wav",
      "sha256": "fc38d4aa0cf27332125850010b06d9ed5fbb7e5d94ce1139b0915ea94f47b5c2",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B082.5: \"Look back at a few of these concepts. Up close, each seems to point its own way.\" 4.468208 s. TX-U08-LOCK (row 11021): locked Unit 8 wording, tts speed 122, not time-stretched, 18 syl pace 5.263 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
@@ -132,6 +144,7 @@
      ]
     },
     "ravi-b082.6": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B082.6_ravi.wav",
      "sha256": "df295ffa6fd9ffcbf94fde14aded9d44ddd839d0a70cad1ab7cd2afefb103959",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B082.6: \"But just like our boats, from far enough away, they've been leaning the same way all along.\" 4.827917 s. TX-U08-LOCK (row 11021): locked Unit 8 wording, tts speed 120, not time-stretched, 20 syl pace 5.04 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
@@ -142,6 +155,7 @@
      ]
     },
     "ravi-b082.8": {
+     "kind": "audio",
      "src": "assets/audio/voice/placeholder-ravi/B082.8_ravi.wav",
      "sha256": "41aae51702e07ba4ec2e4bc6124baa3ee35097a54f19e984f60920256c2fb5db",
      "note": "Ravi TTS placeholder (not Hadi's voice) for B082.8: \"What they share is English. And English is only one language.\" 3.55125 s. TX-U08-LOCK (row 11021): locked Unit 8 wording, tts speed 120, not time-stretched, 15 syl pace 4.836 syl/s speech-only, ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
