@@ -2,8 +2,8 @@
 type_id: PDF-ASSEMBLE
 title: "Assemble unit PDF"
 group: pdf
-subgroup: readiness
-version: 2
+subgroup: production
+version: 3
 status: draft-for-review
 kind: atomic
 children: []
@@ -16,7 +16,7 @@ do_not_pick_when: "held_on input missing, frozen span, maker would review own wo
 filter_tags: [pdf, forward, transcript-or-pdf-ready]
 side_chats: [builder, reviewer]
 inputs: ["PDF-SEG-IMAGE instances DONE at shas"]
-output: "assembled PDF opens, page count from panels_per_page, page 1 carries score changes gaps, sha256 recorded"
+output: "assembled PDF opens, page count from panels_per_page, page 1 carries score changes gaps, sha256 recorded in record file (pdf_sha key) for LEGIBILITY/FRESH binding"
 estimated_minutes: 8
 size_bucket: 10
 kill_at_minutes: 20
@@ -25,10 +25,10 @@ review_method: "sample 5 claims from report; pass only if <=1/5 wrong, with evid
 film_or_system: film
 skills_to_load: []
 standards_groups: [transcript, visual]
-instance_fill: [objective, source, scope, target_files, target_paths, pdf_file, expected_pages, lead_inbox]
+instance_fill: [objective, source, scope, target_files, target_paths, pdf_file, record_file, expected_pages, lead_inbox]
 compartment: unit
 info_flow: "transcript->PDF"
-deliverables: [{"kind": "pdf", "path": "<pdf_file>", "check": "python3 plans/core/jobs/pdf_checks.py assembled <pdf_file> --pages <expected_pages>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "grep -q '[^[:space:]]' plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "pdf", "path": "<pdf_file>", "check": "python3 plans/core/jobs/pdf_checks.py assembled <pdf_file> --pages <expected_pages> --require-page1 score,changes,gaps"}, {"kind": "sha_record", "path": "<record_file>", "check": "python3 plans/core/jobs/asset_checks.py record-sha-full <record_file> pdf_sha <pdf_file>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/container_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --keys result"}]
 git_schema: {}
 written_by: Noema
 instance_id: ""
@@ -57,15 +57,15 @@ reviewer_writer: Ravi
 ## 1. Start
 Assemble unit PDF. Ready when: PDF-SEG-IMAGE. Missing/sha-mismatch source: HELD held_on exact input, seal BLOCKED, take other work.
 ## 2. Context
-Instance front matter; producer outputs for depends_on; unit transcript/PDF context; Hadi ARC/walkthrough; standards; template/lifecycle. Nothing else needed.
+Instance front matter; producer outputs for depends_on; locked transcript + injected standards; template/lifecycle. Nothing else needed.
 ## 3. Steps
-1. Claim fresh-head first-commit-wins, claimed_by/at commit before work. (~1 min)
-2. assemble PDF; page1 score/changes/gaps. (~6 min)
-3. Seal final commit, remote readback, one-line inbox note. (~1 min)
+1. Claim: `python3 plans/core/jobs/jobs.py claim <instance_id> --by <worker>` (non-zero = stop, race loser); claimed_by/at commit before work. Mint rule: target_files must include every deliverable path + note path, mint refuses otherwise. (~1 min)
+2. Assemble PDF; page 1 score/changes/gaps (producer: UNIT-SCORE instance DONE at sha, named in depends_on); expected_pages derived at mint from panel count + injected V7, STOP if V7 missing; write record file with pdf_sha: full sha256 line. (~6 min)
+3. Seal final commit; readback `git show FETCH_HEAD:<path> | cmp - <path>` per target file; submit note carries `instance: <instance_id>` and `result: <...>` lines. (~1 min)
 ## 4. Done-check (deterministic)
 - Commit touches exactly target_files; JSON diff inside target_paths (+may_create_paths CREATE only); FILL/LINK no key add/remove.
-- PDF opens; page count; score page present.
+- Deliverable checks pass; planted wrong page count, page 1 missing score/changes/gaps, sha record not matching PDF and empty note refuse.
 ## 5. Report + git stamp
-Subject instance_id change. Trailers Job-Type:PDF-ASSEMBLE@v2 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
+Subject instance_id change. Trailers Job-Type:PDF-ASSEMBLE@v3 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
 ## 6. Failure
 Checker refusal fix once, second FAILED cause. Kill at 20 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.
