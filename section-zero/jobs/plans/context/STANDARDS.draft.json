@@ -63,6 +63,20 @@
    "key": "audio_provenance_keys",
    "value": "source_url,author,licence_name,licence_url,licence_proof,fit",
    "source": "Noema review 2026-12-15 07:24 (link alone is not proof)"
+  },
+  {
+   "id": "A8",
+   "rule": "Found audio has real signal: mean volume above this dBFS (silence refused).",
+   "key": "audio_min_mean_db",
+   "value": -45,
+   "source": "proposed default, Ravi 2026-12-15 after Noema checker break (revertible)"
+  },
+  {
+   "id": "A9",
+   "rule": "Found assets use only these licences; licence_url must be on the licence host.",
+   "key": "licence_allow",
+   "value": "cc0,cc-by,cc-by-sa,pixabay,mixkit",
+   "source": "proposed default, Ravi 2026-12-15 after Noema checker break (revertible)"
   }
  ],
  "visual": [
@@ -119,6 +133,13 @@
    "key": "image_provenance_keys",
    "value": "prompt,model,seed_or_id,plan_row,cite",
    "source": "proposed default, Ravi 2026-12-15"
+  },
+  {
+   "id": "V10",
+   "rule": "Images carry real content: grey-level std-dev at least this (blank/flat frames refused).",
+   "key": "image_min_std",
+   "value": 12,
+   "source": "proposed default, Ravi 2026-12-15 after Noema checker break (revertible)"
   }
  ],
  "structure": [

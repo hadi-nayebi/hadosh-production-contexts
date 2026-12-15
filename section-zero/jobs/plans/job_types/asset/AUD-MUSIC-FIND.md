@@ -3,7 +3,7 @@ type_id: AUD-MUSIC-FIND
 title: "Find one licensed music track that fits the brief and the runtime"
 group: asset
 subgroup: audio
-version: 3
+version: 4
 status: draft-for-review
 kind: atomic
 children: []
@@ -24,10 +24,10 @@ review_method: "ffprobe reads the file; a non-maker opens the licence URL and co
 film_or_system: film
 skills_to_load: []
 standards_groups: ["audio"]
-instance_fill: ["scope.asset", "target_files=[<track_file>, <provenance_file>]", "resolve={track_file=<video assets dir>/audio/music/<asset_id>.<ext>, provenance_file=<video assets dir>/audio/music/<asset_id>.provenance.yaml, music_min_seconds=standards.audio.music_min_seconds, audio_provenance_keys=standards.audio.audio_provenance_keys, lead_inbox}"]
+instance_fill: ["scope.asset", "target_files=[<track_file>, <provenance_file>]", "resolve={track_file=<video assets dir>/audio/music/<asset_id>.<ext>, provenance_file=<video assets dir>/audio/music/<asset_id>.provenance.yaml, music_min_seconds=standards.audio.music_min_seconds, audio_provenance_keys=standards.audio.audio_provenance_keys, audio_min_mean_db=standards.audio.audio_min_mean_db, licence_allow=standards.audio.licence_allow, lead_inbox}"]
 info_flow: "PDF->assets"
 compartment: video
-deliverables: [{"kind": "file", "path": "<track_file>", "check": "python3 plans/core/jobs/asset_checks.py duration <track_file> --min <music_min_seconds>"}, {"kind": "file", "path": "<provenance_file>", "check": "python3 plans/core/jobs/asset_checks.py provenance <provenance_file> --require <audio_provenance_keys>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "file", "path": "<track_file>", "check": "python3 plans/core/jobs/asset_checks.py duration <track_file> --min <music_min_seconds>"}, {"kind": "file", "path": "<track_file>", "check": "python3 plans/core/jobs/asset_checks.py signal <track_file> --min-db <audio_min_mean_db>"}, {"kind": "file", "path": "<provenance_file>", "check": "python3 plans/core/jobs/asset_checks.py provenance <provenance_file> --require <audio_provenance_keys> --licences <licence_allow>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi

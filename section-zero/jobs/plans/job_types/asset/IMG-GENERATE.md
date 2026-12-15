@@ -3,7 +3,7 @@ type_id: IMG-GENERATE
 title: "Generate one image for one planned asset from the stable prompt"
 group: asset
 subgroup: image
-version: 1
+version: 2
 status: draft-for-review
 kind: atomic
 children: []
@@ -24,10 +24,10 @@ review_method: "both asset_checks pass; a non-maker puts the image beside its PD
 film_or_system: film
 skills_to_load: []
 standards_groups: ["visual"]
-instance_fill: ["scope.asset", "scope.scene", "target_files=[<image_file>, <provenance_file>]", "resolve={image_file=<video assets dir>/images/<asset_id>.png, provenance_file=<video assets dir>/images/<asset_id>.provenance.yaml, image_min_w=standards.visual.image_min_px[0], image_min_h=standards.visual.image_min_px[1], image_provenance_keys=standards.visual.image_provenance_keys, lead_inbox}"]
+instance_fill: ["scope.asset", "scope.scene", "target_files=[<image_file>, <provenance_file>]", "resolve={image_file=<video assets dir>/images/<asset_id>.png, provenance_file=<video assets dir>/images/<asset_id>.provenance.yaml, image_min_w=standards.visual.image_min_px[0], image_min_h=standards.visual.image_min_px[1], image_provenance_keys=standards.visual.image_provenance_keys, image_min_std=standards.visual.image_min_std, prompt_diff=<provenance_file>, lead_inbox}"]
 info_flow: "PDF->assets"
 compartment: scene
-deliverables: [{"kind": "file", "path": "<image_file>", "check": "python3 plans/core/jobs/asset_checks.py dims <image_file> --min-w <image_min_w> --min-h <image_min_h>"}, {"kind": "file", "path": "<provenance_file>", "check": "python3 plans/core/jobs/asset_checks.py provenance <provenance_file> --require <image_provenance_keys>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "file", "path": "<image_file>", "check": "python3 plans/core/jobs/asset_checks.py dims <image_file> --min-w <image_min_w> --min-h <image_min_h>"}, {"kind": "file", "path": "<image_file>", "check": "python3 plans/core/jobs/asset_checks.py content <image_file> --min-std <image_min_std>"}, {"kind": "file", "path": "<prompt_diff>", "check": "python3 plans/core/jobs/asset_checks.py provenance <provenance_file> --require prompt_base_sha,content_words"}, {"kind": "file", "path": "<provenance_file>", "check": "python3 plans/core/jobs/asset_checks.py provenance <provenance_file> --require <image_provenance_keys>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -81,6 +81,7 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 - size at least image_min_px
 - every provenance key non-empty
 - stable prompt unchanged except content words
+- image has real content (std ≥ image_min_std); provenance records the stable prompt's sha and the content words used, so a changed prompt is visible
 
 ## 5. Report + git stamp
 Subject: `<instance_id> image generated`

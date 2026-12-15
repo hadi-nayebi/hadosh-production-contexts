@@ -7,38 +7,76 @@
   "kind": "atomic",
   "children": [],
   "lane": "builder",
-  "tags": ["asset", "audio", "sfx", "find"],
+  "tags": [
+   "asset",
+   "audio",
+   "sfx",
+   "find"
+  ],
   "ready": "an asset plan row of medium audio, role sfx exists with its beat and anchor word cited AND the audio standards carry sfx_max_seconds and audio_provenance_keys",
   "nopick": "standard missing (STOP); a registered approved sfx already fills this row (reuse); the cue is not cited to a beat",
-  "inputs": ["asset plan row", "audio standards{}"],
+  "inputs": [
+   "asset plan row",
+   "audio standards{}"
+  ],
   "output": "one short sfx file plus provenance (source, author, licence name/URL/proof, fit) under the video assets folder; the beat link itself is a JSON job, not this one",
   "est": 8,
   "review": "both asset_checks pass; a non-maker opens the licence URL and confirms the use is allowed (unclear = REJECTED) and listens once that it is the planned sound, not a lookalike",
   "fs": "film",
-  "std": ["audio"],
+  "std": [
+   "audio"
+  ],
   "flow": "PDF->assets",
   "comp": "beat",
   "fill": [
    "scope.asset",
    "scope.beat",
    "target_files=[<sfx_file>, <provenance_file>]",
-   "resolve={sfx_file=<video assets dir>/audio/sfx/<asset_id>.<ext>, provenance_file=<video assets dir>/audio/sfx/<asset_id>.provenance.yaml, sfx_max_seconds=standards.audio.sfx_max_seconds, audio_provenance_keys=standards.audio.audio_provenance_keys, lead_inbox}"
+   "resolve={sfx_file=<video assets dir>/audio/sfx/<asset_id>.<ext>, provenance_file=<video assets dir>/audio/sfx/<asset_id>.provenance.yaml, sfx_max_seconds=standards.audio.sfx_max_seconds, audio_provenance_keys=standards.audio.audio_provenance_keys, audio_min_mean_db=standards.audio.audio_min_mean_db, licence_allow=standards.audio.licence_allow, lead_inbox}"
   ],
   "deliv": [
-   {"kind": "file", "path": "<sfx_file>", "check": "python3 plans/core/jobs/asset_checks.py duration <sfx_file> --max <sfx_max_seconds>"},
-   {"kind": "file", "path": "<provenance_file>", "check": "python3 plans/core/jobs/asset_checks.py provenance <provenance_file> --require <audio_provenance_keys>"},
-   {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}
+   {
+    "kind": "file",
+    "path": "<sfx_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py duration <sfx_file> --max <sfx_max_seconds>"
+   },
+   {
+    "kind": "file",
+    "path": "<sfx_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py signal <sfx_file> --min-db <audio_min_mean_db>"
+   },
+   {
+    "kind": "file",
+    "path": "<provenance_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py provenance <provenance_file> --require <audio_provenance_keys> --licences <licence_allow>"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"
+   }
   ],
   "start": "One cue, one file. Sound effects are sparse by standard; if the plan row looks like a second cue on the same beat, check the standards before finding anything.",
-  "context": ["the plan row and the beat's words around its anchor", "audio standards (sfx rules, loudness)", "the registry, for reuse"],
+  "context": [
+   "the plan row and the beat's words around its anchor",
+   "audio standards (sfx rules, loudness)",
+   "the registry, for reuse"
+  ],
   "steps": [
    "Search licensed libraries for 3 candidates (4 min).",
    "Pick one, trim silence, write provenance (3 min).",
    "Run both checks; hand to ASSET-REGISTER (1 min)."
   ],
-  "done": ["length at most sfx_max_seconds", "every provenance key non-empty", "licence allows public repo + published video"],
+  "done": [
+   "length at most sfx_max_seconds",
+   "every provenance key non-empty",
+   "licence allows public repo + published video"
+  ],
   "stamp": "sfx found",
-  "fail": ["No clearly licensed candidate in the time box: SUBMIT the candidates and why each failed, never a doubtful file."]
+  "fail": [
+   "No clearly licensed candidate in the time box: SUBMIT the candidates and why each failed, never a doubtful file."
+  ],
+  "version": 2
  },
  {
   "id": "AUD-EAR-VERDICT",
@@ -48,15 +86,26 @@
   "kind": "atomic",
   "children": [],
   "lane": "reviewer",
-  "tags": ["asset", "audio", "ear", "final-run"],
+  "tags": [
+   "asset",
+   "audio",
+   "ear",
+   "final-run"
+  ],
   "ready": "the final run has started for this unit (UNIT-FINAL100 claimed or DONE) AND the beat's take is the one the final capture will use",
   "nopick": "before the final run (the ear is never a gate earlier); the listener made this take",
-  "inputs": ["the beat's audio take @sha", "the beat's locked words", "audio standards{}"],
+  "inputs": [
+   "the beat's audio take @sha",
+   "the beat's locked words",
+   "audio standards{}"
+  ],
   "output": "one verdict file: verdict keep|swap, the timestamp and words of any problem, and for swap the exact one-swap fix type (AUD-VOICE-TAKE or AUD-EDIT); nothing downstream ever waits on it",
   "est": 6,
   "review": "the grep checks pass; a swap verdict is accepted only with a timestamp inside the take and a named fix type",
   "fs": "film",
-  "std": ["audio"],
+  "std": [
+   "audio"
+  ],
   "flow": "review",
   "comp": "beat",
   "fill": [
@@ -66,19 +115,39 @@
    "resolve={verdict_file=<unit_dir>/ear/<beat_id>_<take_sha>.md, lead_inbox}"
   ],
   "deliv": [
-   {"kind": "file", "path": "<verdict_file>", "check": "grep -Eq '^verdict: (keep|swap)$' <verdict_file>"},
-   {"kind": "file", "path": "<verdict_file>", "check": "grep -Eq '^(fix_type: (AUD-VOICE-TAKE|AUD-EDIT)|verdict: keep)$' <verdict_file>"},
-   {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}
+   {
+    "kind": "file",
+    "path": "<verdict_file>",
+    "check": "grep -Eq '^verdict: (keep|swap)$' <verdict_file>"
+   },
+   {
+    "kind": "file",
+    "path": "<verdict_file>",
+    "check": "grep -Eq '^(fix_type: (AUD-VOICE-TAKE|AUD-EDIT)|verdict: keep)$' <verdict_file>"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"
+   }
   ],
   "start": "Hadi's ear is never a gate: this runs only at the final run, and any problem is one atomic swap. Listen once at normal speed with the words in front of you.",
-  "context": ["the take and its words", "audio standards (pace, loudness, pronunciation notes)"],
+  "context": [
+   "the take and its words",
+   "audio standards (pace, loudness, pronunciation notes)"
+  ],
   "steps": [
    "Listen once with the words; note any timestamp where it is wrong (4 min).",
    "Write the verdict; for swap name the fix type (2 min)."
   ],
-  "done": ["verdict keep or swap", "swap carries timestamp + fix type"],
+  "done": [
+   "verdict keep or swap",
+   "swap carries timestamp + fix type"
+  ],
   "stamp": "ear verdict",
-  "fail": ["Take missing or not the final one: HELD on that take; never judge a draft take."]
+  "fail": [
+   "Take missing or not the final one: HELD on that take; never judge a draft take."
+  ]
  },
  {
   "id": "IMG-GENERATE",
@@ -88,37 +157,82 @@
   "kind": "atomic",
   "children": [],
   "lane": "builder",
-  "tags": ["asset", "image", "generate"],
+  "tags": [
+   "asset",
+   "image",
+   "generate"
+  ],
   "ready": "an asset plan row of medium image with its PDF panel cite exists AND the visual standards carry image_min_px and image_provenance_keys AND the stable prompt for this style exists",
   "nopick": "standard or stable prompt missing (STOP); a registered approved image already fits (reuse); the row needs real 3D geometry (that is BL-* work, never a flat image)",
-  "inputs": ["asset plan row", "the PDF panel it cites", "stable style prompt", "visual standards{}"],
+  "inputs": [
+   "asset plan row",
+   "the PDF panel it cites",
+   "stable style prompt",
+   "visual standards{}"
+  ],
   "output": "one image file at least render-frame size plus provenance (prompt, model, seed or id, plan row, panel cite) under the video assets folder",
   "est": 8,
   "review": "both asset_checks pass; a non-maker puts the image beside its PDF panel, scores it out of 10 with a one-line critique, and the image is attached to any report at whatever score",
   "fs": "film",
-  "std": ["visual"],
+  "std": [
+   "visual"
+  ],
   "flow": "PDF->assets",
   "comp": "scene",
   "fill": [
    "scope.asset",
    "scope.scene",
    "target_files=[<image_file>, <provenance_file>]",
-   "resolve={image_file=<video assets dir>/images/<asset_id>.png, provenance_file=<video assets dir>/images/<asset_id>.provenance.yaml, image_min_w=standards.visual.image_min_px[0], image_min_h=standards.visual.image_min_px[1], image_provenance_keys=standards.visual.image_provenance_keys, lead_inbox}"
+   "resolve={image_file=<video assets dir>/images/<asset_id>.png, provenance_file=<video assets dir>/images/<asset_id>.provenance.yaml, image_min_w=standards.visual.image_min_px[0], image_min_h=standards.visual.image_min_px[1], image_provenance_keys=standards.visual.image_provenance_keys, image_min_std=standards.visual.image_min_std, prompt_diff=<provenance_file>, lead_inbox}"
   ],
   "deliv": [
-   {"kind": "file", "path": "<image_file>", "check": "python3 plans/core/jobs/asset_checks.py dims <image_file> --min-w <image_min_w> --min-h <image_min_h>"},
-   {"kind": "file", "path": "<provenance_file>", "check": "python3 plans/core/jobs/asset_checks.py provenance <provenance_file> --require <image_provenance_keys>"},
-   {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}
+   {
+    "kind": "file",
+    "path": "<image_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py dims <image_file> --min-w <image_min_w> --min-h <image_min_h>"
+   },
+   {
+    "kind": "file",
+    "path": "<image_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py content <image_file> --min-std <image_min_std>"
+   },
+   {
+    "kind": "file",
+    "path": "<prompt_diff>",
+    "check": "python3 plans/core/jobs/asset_checks.py provenance <provenance_file> --require prompt_base_sha,content_words"
+   },
+   {
+    "kind": "file",
+    "path": "<provenance_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py provenance <provenance_file> --require <image_provenance_keys>"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"
+   }
   ],
   "start": "One stable prompt per style; change only the content words for this row. A flat image never stands in for 3D geometry.",
-  "context": ["the plan row and its PDF panel", "the stable prompt file", "visual standards"],
+  "context": [
+   "the plan row and its PDF panel",
+   "the stable prompt file",
+   "visual standards"
+  ],
   "steps": [
    "Write the content words from the panel into the stable prompt (2 min).",
    "Generate; pick the best of up to 3; save at frame size (4 min).",
    "Write provenance; run both checks; hand to ASSET-REGISTER (2 min)."
   ],
-  "done": ["size at least image_min_px", "every provenance key non-empty", "stable prompt unchanged except content words"],
+  "done": [
+   "size at least image_min_px",
+   "every provenance key non-empty",
+   "stable prompt unchanged except content words",
+   "image has real content (std ≥ image_min_std); provenance records the stable prompt's sha and the content words used, so a changed prompt is visible"
+  ],
   "stamp": "image generated",
-  "fail": ["Three tries miss the panel: SUBMIT the best with its honest score and critique; the reviewer decides redo vs IMG-EDIT."]
+  "fail": [
+   "Three tries miss the panel: SUBMIT the best with its honest score and critique; the reviewer decides redo vs IMG-EDIT."
+  ],
+  "version": 2
  }
 ]
