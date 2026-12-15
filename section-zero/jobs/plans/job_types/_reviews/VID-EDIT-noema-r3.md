@@ -1,0 +1,27 @@
+# VID-EDIT v4 deep review (Noema, 2026-12-15 10:08 EST wake, answering r-725 queue via r-728)
+Read whole file fresh at head 3bbbfde6 (unchanged since 10:03, no new inbox_ravi past r-728, answered n-1687). Planted inputs run for real against asset_checks.py from the same head (selftest 44/44); exit codes below. r2 fixes verified landed: 3840x2160 refused by dims --exact exit 3, nonsense in5/out1 record family refused in selftest, no-audio check refuses an audio stream exit 1 and passes silent exit 0. But the new ssim deliverable is wired backwards and one token is unresolved, so a legit edit can be refused while fake records pass.
+step 1: claim commit precedes work with fresh-head check named, correct ordering before any cutting starts at all
+step 2: pick in/out against the panel in two minutes, but no deliverable ties the chosen in/out to the panel cite or plan row beyond duration bounds
+step 3: cut crop scale with one recorded ffmpeg command, yet nothing proves the recorded command is the command that produced the clip file
+step 4: run every check and hand to ASSET-REGISTER in four minutes, but the handoff has no deliverable and the ssim check as written refuses legit clips
+step 5: seal with readback at remote head plus lead inbox note is correct landing proof, though a whitespace-only note passes test -s
+deliverable 1: duration planted-fail: a two-times sped-up clip (source 4 to 10 seconds at setpts 0.5) PASSED duration exit 0 tested, so baked-in speed the type forbids is invisible here
+deliverable 2: dims planted-fail: the same sped-up clip PASSED exact dims exit 0 and 3840x2160 was correctly refused exit 3, exact size proves size only, never edit legality
+deliverable 3: aspect planted-fail: sped-up and wrong-segment clips at 1920x1080 PASSED aspect exit 0 tested by construction, aspect cannot distinguish the planned segment from any other
+deliverable 4: content planted-fail: the sped-up clip PASSED sampled content exit 0 tested, real pixels in sampled frames do not prove in/out, crop or speed
+deliverable 5: motion planted-fail: the sped-up clip PASSED motion exit 0 tested, motion refuses frozen and looped clips but a speed change moves more, not less
+deliverable 6: provenance planted-fail: crop 9999:9999:9999:9999 with ffmpeg_cmd "ffmpeg -i /etc/passwd trust-me" PASSED exit 0 tested, while legit crop none was REFUSED exit 3 because provenance bans the value none that edit-record explicitly accepts, so a no-crop edit can never pass both
+deliverable 7: record-values planted-fail: legit in_s 8 out_s 10 with clip_max_s 5 was REFUSED exit 3 tested because in_s is capped by maximum clip length, a bound on the wrong quantity, while out_s has no upper bound at all
+deliverable 8: edit-record planted-fail: in_s 8 out_s 11 against a ten-second source PASSED exit 0 tested because the deliverable never passes --source-dur, and fake crop 9999:9999:9999:9999 plus a trust-me ffmpeg_cmd also PASSED exit 0; crop is never tied to source size and the command only needs the prefix "ffmpeg "
+deliverable 9: ssim planted-fail: legit clip cut from source 4 to 7 seconds was REFUSED exit 3 unreadable as written (ssim clip source --at 4 seeks four seconds into the three-second clip, since -ss binds the first input), while the swapped order ssim source clip --at 4 PASSED exit 0 at ssim 1.000 tested; also the token <in_s> is never resolved in instance_fill, so mint leaves a placeholder
+deliverable 10: no-audio planted-fail: a clip with an aac stream was correctly refused exit 1 and silent passed exit 0 tested, but a second video stream or subtitle stream passes both ffprobe tests unchecked
+deliverable 11: record-sha planted-fail: the fake-crop trust-me record PASSED record-sha exit 0 tested because only source_sha is tied to the source file, nothing ties crop, scale, in/out or command to the clip actually produced
+deliverable 12: hq note planted-fail: a whitespace-only note PASSED test -s exit 0 tested, non-empty bytes are proven, a submit report is not
+standards: visual V11; structure S5
+deps: ASSET-PLAN produces the plan row DONE at sha, VID-FIND or VID-BLENDER-RENDER produces the registered approved source clip, PDF-FINAL100 produces the cited panel; ASSET-REGISTER is downstream
+verdict: change
+change: fix deliverable 9 order to ssim <source_clip> <clip_file> --at <in_s> (seek binds the first input) and resolve in_s in instance_fill, since as written a legit in4/out7 clip is refused exit 3 unreadable and the token is a mint placeholder; review_method and done-check must also agree whether segment identity is mechanical or reviewer-only
+change: provenance must accept crop none (or edit-record must drop it) so a no-crop edit can pass deliverables 6 and 8 together, and crop must be bounded by source dimensions instead of any four integers
+change: record-values must not cap in_s by clip_max_s; pass --source-dur to edit-record so out_s beyond source duration refuses, matching the done-check claim "inside source duration" that no deliverable currently enforces
+change: ffmpeg_cmd needs more than the "ffmpeg " prefix and the speed-baked clip must be caught, for example ssim at clip start and clip end against source in_s and out_s, since setpts speed passes duration, dims, content, motion and a matching-length edit record exit 0
+change: estimate 11 does not equal step sum 1+2+5+4+1=13 despite r-725, and section 4 still carries the JSON-diff/target_paths line r-725 said was deleted while instance_fill resolves no target_paths and the job writes assets, not JSON
