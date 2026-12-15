@@ -2,7 +2,7 @@
 """Validate written job-type files against TEMPLATE.md (Hadi 2026-12-15 01:53/01:59).
 
 Checks, per file with `type_id:` front matter:
-- required type fields present (incl. standards_groups: group names only, values live in video.json standards{})
+- required type fields present (incl. standards_groups: keys only, never values)
 - estimated_minutes <= size_bucket in {5,10,20,30,60}; kill_at_minutes == 2*bucket
 - body sections 1..5 present (Start/Context/Steps/Done-check/Report)
 - instance fields empty in the type file
@@ -12,14 +12,17 @@ Exit 1 with one line per defect. --test runs planted bad/good cases.
 import re, sys
 from pathlib import Path
 
-ROOT = Path.home()/"workspace/section-zero/job-types"  # patched copy: point at live types
-REQUIRED = ["type_id","group","version","status","kind","owner","default_lane",
+ROOT = Path(__file__).parent
+REQUIRED = ["type_id","title","group","version","status","kind","owner","default_lane",
             "ready_when","pick_when","do_not_pick_when","inputs","output",
             "estimated_minutes","size_bucket","kill_at_minutes","reviewer",
-            "review_method","film_or_system","standards_groups","instance_fill"]
+            "review_method","film_or_system","side_chats","standards_groups","instance_fill"]
 SECTIONS = ["## 1. Start","## 2. Context","## 3. Steps","## 4. Done-check","## 5. Report"]
 VIDEO_SPECIFIC = [r"section zero", r"\bB0\d\d\b", r"13[- ]arrow", r"slot[- ]machine"]
 BUCKETS = {5,10,20,30,60}
+LANE_ROLES = {"builder","reviewer","condenser","lead"}  # roles only; lanes.yaml maps role -> each lead's side chats (Noema review 2026-12-15)
+TEAM_LANES = {"context","learning","reviews","teamwork","dashboard","converge","dispatcher","storage","noema","ravi"}
+GROUPS = {"transcript","audio","visual","structure"}
 
 def check_text(name, text):
     errs = []
@@ -33,10 +36,6 @@ def check_text(name, text):
     for f in REQUIRED:
         if f not in fields:
             errs.append(f"{name}: missing {f}")
-    if "standards_groups" in fields:
-        groups = [g.strip() for g in fields["standards_groups"].strip("[]").split(",") if g.strip()]
-        bad = [g for g in groups if g not in {"transcript","audio","visual","structure"}]
-        if bad: errs.append(f"{name}: standards_groups unknown {bad}")
     try:
         est, bucket, kill = (int(fields[k]) for k in
                              ("estimated_minutes","size_bucket","kill_at_minutes"))
@@ -45,11 +44,20 @@ def check_text(name, text):
         if kill != 2*bucket: errs.append(f"{name}: kill {kill} != 2x bucket {bucket}")
     except (KeyError, ValueError):
         pass  # missing-field errors above already name it
+    for g in re.findall(r'"([^"]+)"', fields.get("standards_groups","").split("#")[0]):
+        if g not in GROUPS: errs.append(f"{name}: standards group '{g}' not in {sorted(GROUPS)}")
     for s in SECTIONS:
         if s not in body: errs.append(f"{name}: missing section {s}")
     for f in ("instance_id","lifecycle","claimed_by"):
         if fields.get(f, '""') not in ('""', "''", ""):
             errs.append(f"{name}: instance field {f} not empty in type")
+    if fields.get("group") != "tldr":  # phase-2 TLDR types are per-lead; catalog types are team-agnostic
+        lane = fields.get("default_lane","").strip().strip('"').split("#")[0].strip()
+        if lane and lane not in LANE_ROLES:
+            errs.append(f"{name}: default_lane '{lane}' is not a role {sorted(LANE_ROLES)}")
+        bad = TEAM_LANES & set(re.findall(r"[a-z_]+", fields.get("side_chats","")))
+        if bad:
+            errs.append(f"{name}: side_chats names team lanes {sorted(bad)}; use roles")
     for pat in VIDEO_SPECIFIC:
         if re.search(pat, text, re.I):
             errs.append(f"{name}: video-specific token /{pat}/ (types are video-agnostic)")
@@ -57,13 +65,15 @@ def check_text(name, text):
 
 def main():
     if "--test" in sys.argv:
-        good = "---\n" + "\n".join(f"{f}: x" for f in REQUIRED if f != "standards_groups") + \
-               "\nstandards_groups: [visual]" + \
+        good = "---\n" + "\n".join(f"{f}: x" for f in REQUIRED) + \
                "\nestimated_minutes: 4\nsize_bucket: 5\nkill_at_minutes: 10\n" + \
                'instance_id: ""\nlifecycle: ""\nclaimed_by: ""\n---\n' + \
                "\n".join(SECTIONS) + "\n"
+        good = good.replace("default_lane: x","default_lane: builder").replace(
+              "group: x","group: json")
         bad = good.replace("standards_groups: x\n","").replace(
-              "kill_at_minutes: 10","kill_at_minutes: 15") + "\nSection Zero B035\n"
+              "kill_at_minutes: 10","kill_at_minutes: 15").replace(
+              "default_lane: builder","default_lane: context") + "\nSection Zero B035\n"
         assert check_text("good", good) == [], check_text("good", good)
         got = check_text("bad", bad)
         assert len(got) >= 3, got
