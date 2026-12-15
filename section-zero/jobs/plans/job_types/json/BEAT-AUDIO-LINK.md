@@ -8,8 +8,8 @@ status: draft-for-review
 kind: atomic
 children: []
 owner: lane
-default_lane: dispatcher
-side_chats: ["dispatcher", "context", "learning"]
+default_lane: builder
+side_chats: ["builder"]  # role; each lead's lanes.yaml maps roles to its own side chats
 filter_tags: ["json", "audio-line", "beat", "atomic", "link", "transcript-ready"]
 ready_when: "beat text filled AND voice take + word onsets registered (AUD-VOICE-TAKE, AUD-WORD-ONSETS)"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
@@ -23,6 +23,7 @@ reviewer: "non-maker"
 review_method: "non-maker: sha in beat equals manifest sha; last word onset < duration; check_all exit 0"
 film_or_system: film
 skills_to_load: []
+standards_groups: ["audio", "structure"]
 instance_fill: ["scope.unit", "scope.beat", "target_files=[unit-NN.json]", "target_paths=[/beats/<i>/audio]", "source=[take @sha, onsets @sha]"]
 written_by: Ravi
 reviewed_by: ""
@@ -69,6 +70,8 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Commit touches exactly `target_files`; the JSON diff stays inside `target_paths`; no key added or removed.
 - beat.audio.sha == manifest sha
+- provenance gate: manifest entry carries take source, generator and sha; missing → refuse link
+- voice identity matches the project audio standard for the current run stage (hard gate; ear verdict stays final-run only)
 - every word onset inside [0, duration]
 - check_all.py exit 0
 
