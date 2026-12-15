@@ -90,7 +90,7 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 5. Report + git stamp
 Subject: `<instance_id> fill scene from final PDF`
-Trailers: `Job-Type: SCENE-FILL@v1` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: SCENE-FILL@v2` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 Report line: scene k, beat range, background state, findings with no PDF source
 
 ## 6. Failure

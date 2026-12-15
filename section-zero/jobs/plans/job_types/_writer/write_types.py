@@ -1,5 +1,5 @@
 """Ravi's writer: renders type files from authored specs onto TEMPLATE.md layout."""
-import sys, json, math, os
+import re, sys, json, math, os
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def bucket(m):
     for b in (5,10,20,30,60):
@@ -58,7 +58,7 @@ def render(s):
       "- Commit touches exactly `target_files`; the JSON diff stays inside `target_paths`"+(" plus `may_create_paths`." if s.get('create') else "; no key added or removed.")]+\
       [f"- {d}" for d in s['done']]+["",
       "## 5. Report + git stamp",f"Subject: `<instance_id> {s['stamp']}`",
-      f"Trailers: `Job-Type: {s['id']}@v1` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`",
+      f"Trailers: `Job-Type: {s['id']}@v{s.get('version',1)}` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`",
       ]+([f"Report line: {s['report']}"] if s.get('report') else [])+["",
       "## 6. Failure",
       "- Checker refusal: fix once with the same worker; second refusal → FAILED with cause.",
@@ -69,4 +69,9 @@ if __name__=="__main__":
     specs=json.load(open(sys.argv[1]))
     for s in specs:
         d=os.path.join(ROOT,s['group']); os.makedirs(d,exist_ok=True)
-        open(os.path.join(d,s['id']+".md"),"w").write(render(s)); print(s['group']+"/"+s['id']+".md")
+        out=os.path.join(d,s['id']+".md")
+        if os.path.exists(out):  # refuses to overwrite a newer file from a stale spec (2026-12-15 08:20 near-miss)
+            ov=re.search(r"^version:\s*(\d+)",open(out).read(),re.M)
+            if ov and int(ov.group(1))>int(s.get('version',1)):
+                sys.exit(f"REFUSED {out}: file v{ov.group(1)} newer than spec v{s.get('version',1)}; edit the spec first")
+        open(out,"w").write(render(s)); print(s['group']+"/"+s['id']+".md")

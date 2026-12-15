@@ -3,7 +3,7 @@ type_id: AUD-SFX-FIND
 title: "Find one licensed sound effect for one planned cue"
 group: asset
 subgroup: audio
-version: 4
+version: 5
 status: draft-for-review
 kind: atomic
 children: []
@@ -73,7 +73,7 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
 2. Search licensed libraries for 3 candidates (4 min).
 3. Pick one, trim silence, write provenance (3 min).
-4. Run both checks; hand to ASSET-REGISTER (1 min).
+4. Run every deliverable check (duration, signal, loudness, provenance); hand to ASSET-REGISTER (1 min).
 5. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
@@ -85,7 +85,7 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 5. Report + git stamp
 Subject: `<instance_id> sfx found`
-Trailers: `Job-Type: AUD-SFX-FIND@v1` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: AUD-SFX-FIND@v5` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

@@ -71,7 +71,7 @@
   "steps": [
    "Search licensed libraries for 3 candidates (4 min).",
    "Pick one, trim silence, write provenance (3 min).",
-   "Run both checks; hand to ASSET-REGISTER (1 min)."
+   "Run every deliverable check (duration, signal, loudness, provenance); hand to ASSET-REGISTER (1 min)."
   ],
   "done": [
    "length at most sfx_max_seconds",
@@ -83,7 +83,7 @@
   "fail": [
    "No clearly licensed candidate in the time box: SUBMIT the candidates and why each failed, never a doubtful file."
   ],
-  "version": 4
+  "version": 5
  },
  {
   "id": "AUD-EAR-VERDICT",
