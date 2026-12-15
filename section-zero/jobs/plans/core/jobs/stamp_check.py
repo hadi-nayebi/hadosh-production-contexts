@@ -55,7 +55,8 @@ Usage (exit 0 pass · 1 finding · 2 usage/unreadable):
                                                pointers (default /unit/approval/log, /unit/variants)
   --selftest
 """
-import sys, os, re, json, hashlib, subprocess, argparse, tempfile, shutil, datetime
+import sys, os, re, json, hashlib, subprocess, argparse, tempfile, shutil, datetime, unicodedata
+from collections import Counter
 
 SHA_RE = {"pdf": re.compile(r"^[0-9a-f]{64}$"), "unit": re.compile(r"^[0-9a-f]{40}$")}
 REF_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]{7,127}$")
@@ -223,14 +224,71 @@ def verdict_rows(text, where):
 # ---------- feedback / packet ----------
 # UNIT-FINAL100 r5: heading/table/checkbox/bold/equals/indented/
 # capitalised duplicate keys sealed beside the canonical header.
-KEY_LIKE = re.compile(r"^\s*(?:>\s*)*(?:#{1,6}\s+)?"
-                      r"(?:[-*+]\s+(?:\[[ xX]\]\s+)?|\d+[.)]\s+|\[[ xX]\]\s+)?\s*"
-                      r"(?:\*\*|__|~~|\*|_|\"|'|`)?([A-Za-z_][\w-]*)"
-                      r"(?:\*\*|__|~~|\*|_|\"|'|`)?\s*[:=]\s*(.*?)\s*$")
-KEY_TABLE = re.compile(r"^\s*(?:>\s*)*\|\s*(?:\*\*|__)?([A-Za-z_][\w-]*)"
-                       r"(?:\*\*|__)?\s*\|\s*(.*?)\s*\|?\s*$")
+# PDF-FINAL100 r9: zero-width/BOM/fullwidth-colon, heading, table,
+# italic, link, flow-mapping and html score/verdict lines, extra
+# questions in those forms and star/plus/numbered change lines all
+# passed beside the honest header. Normalise (NFKC + zero-width/BOM
+# strip) before matching, and see through every wrapper a reader
+# sees: heading, quote, list/checkbox, flow {, table |, link [,
+# html tags, bold/italic/code/quote wrappers, link/html closers.
+_ZW = dict.fromkeys(map(ord, "\ufeff\u200b\u200c\u200d\u2060\u00ad"), None)
+def _clean(s):
+    return unicodedata.normalize("NFKC", s or "").translate({**_ZW, 0x2018: 96, 0x2019: 96, 0x201c: 34, 0x201d: 34})
+_WRAP = r"(?:\*\*|__|~~|\*|_|\"|'|`)?"
+_PREFIX = (r"^\s*(?:>\s*)*(?:#{1,6}\s+)?"
+           r"(?:[-*+]\s+(?:\[[ xX]\]\s+)?|\d+[.)]\s+|\[[ xX]\]\s+)?\s*"
+           r"(?:\{\s*|\|\s*|\[(?!S:)\s*|(?:<[^>]+>\s*)+)?")
+KEY_LIKE = re.compile(_PREFIX + _WRAP + r"([A-Za-z_][\w-]*)"
+                      r"(?:\]\([^)]*\)|</[^>]+>|\*\*|__|~~|\*|_|\"|'|`)*"
+                      r"\s*[:=]\s*(.*?)\s*$")
+KEY_TABLE = re.compile(r"^\s*(?:>\s*)*\|\s*(?:<[^>]+>\s*)*" + _WRAP +
+                       r"([A-Za-z_][\w-]*)"
+                       r"(?:\]\([^)]*\)|</[^>]+>|\*\*|__|~~|\*|_|\"|'|`)*"
+                       r"\s*\|\s*(.*?)\s*\|?\s*$")
+# Colon-less bound claims a reader still sees ("# Score 3",
+# "Verdict REJECT"): only known bound words, so plain headings and
+# prose stay free.
+KEY_NOCOLON = re.compile(_PREFIX + _WRAP +
+    r"(score|verdict|sha256|sha|stage|approved|hadi[-_]ref|received_at|"
+    r"last_seen_sha|voice_note|link|live_ref|pack|result|instance|status|"
+    r"lifecycle|question)"
+    r"(?:\]\([^)]*\)|</[^>]+>|\*\*|__|~~|\*|_|\"|'|`)*"
+    r"(?:\s+|\s*\|\s*|\s*\]\s*)(\S.*?)\s*$", re.I)
 def _key_like(ln):
-    return KEY_LIKE.match(ln) or KEY_TABLE.match(ln)
+    c = _clean(ln)
+    return KEY_LIKE.match(c) or KEY_TABLE.match(c) or KEY_NOCOLON.match(c)
+ITEM_LIKE = re.compile(r"^\s*(?:>\s*)*(?:#{1,6}\s+)?"
+                       r"(?:[-*+]\s+|\d+[.)]\s+|\[[ xX]\]\s+)")
+def _item_like(ln):
+    c = _clean(ln)
+    return bool(ITEM_LIKE.match(c) or re.search(r"\[S:[^\]]+\]", c))
+def _question_like(ln):
+    c = _clean(ln)
+    if re.match(_PREFIX + _WRAP + r"[qQ]"
+                r"(?:\]\([^)]*\)|</[^>]+>|\*\*|__|~~|\*|_|\"|'|`)*"
+                r"(?:\s*[:=]|\s+\S)", c):
+        return True
+    return bool(re.match(r"^\s*\|\s*" + _WRAP + r"[qQ]" + _WRAP + r"\s*\|", c))
+def _note_bad_lines(text, where):
+    # r9: status:/lifecycle: FAILED beside an honest result passed.
+    for ln in text.splitlines():
+        m = _key_like(ln)
+        if m and m.group(1).replace("-", "_").casefold() in ("status", "lifecycle"):
+            need(not re.search(r"\b(failed|fail|failure|failing|error|blocked)\b",
+                               m.group(2), re.I),
+                 f"{where}: {m.group(1)} {m.group(2)!r} reports FAILED on a submit note")
+def _result_bad(result, verdict):
+    # r9: FINAL never/not published, rejected-and-withdrawn results
+    # passed; only FAILED words were refused. A REJECT result may
+    # honestly say rejected; a FINAL/STAMP result may not.
+    pat = (r"\b(failed|fail|failure|failing|error|blocked)\b"
+           r"|\b(not|never|no|nothing|non-?)\b[^.]{0,30}?\b(published|added|"
+           r"sealed|recorded|done|complete|completed|locked|submitted|"
+           r"approved|stamped)\b"
+           r"|\bnothing\s+(added|published|sealed|recorded|done)\b")
+    if verdict != "REJECT":
+        pat += r"|\b(rejected|withdrawn|revoked|void|superseded)\b"
+    return bool(re.search(pat, _clean(result), re.I))
 
 
 def strict_keys(lines, allowed, where, allow_prose=False):
@@ -243,7 +301,7 @@ def strict_keys(lines, allowed, where, allow_prose=False):
     for ln in lines:
         if not ln.strip():
             continue
-        if ln.startswith("#") and not _key_like(ln):
+        if _clean(ln).lstrip().startswith("#") and not _key_like(ln):
             continue  # a plain heading, not a heading-form key line
         m = _key_like(ln)
         if not m:
@@ -312,10 +370,9 @@ def cmd_feedback(path, expect=None, kind=None, sha=None, stage_want=None, standa
         m = _key_like(ln)
         need(not m, f"{where}: key-like line in feedback body beside the bound "
                     f"header: {ln.strip()[:60]!r}")
-    items = [ln.strip() for ln in body.splitlines()
-             if re.match(r"^\s*(?:[-*+]\s+|\[[ xX]\]\s+)", ln)]
+    items = [ln.strip() for ln in body.splitlines() if _item_like(ln)]
     for ln in body.splitlines():
-        if re.match(r"^\s*(?:[-*+]\s+|\[[ xX]\]\s+)", ln):
+        if _item_like(ln):
             need(re.match(r"^- \[S:([TAVS]\d+|none)\] \S", ln),
                  f"{where}: item not in canonical '- [S:<id>|none] ...' form: {ln.strip()[:60]!r}")
     for it in items:
@@ -339,11 +396,8 @@ def cmd_packet(path, kind, sha, maxq, stage=None, score_file=None, stamps=None, 
     # r8: change/question lines are not header keys; every other key-like
     # line must be a canonical allowed header key (Score/Verdict/Sha,
     # indented and unknown approved/verdict keys refuse).
-    q_re = (r"^\s*(?:>\s*)*(?:#{1,6}\s+)?(?:[-*+]\s+(?:\[[ xX]\]\s+)?|\[[ xX]\]\s+)?"
-            r"(?:\*\*|__)?[qQ](?:\*\*|__)?\s*[:=]")
     h = strict_keys([ln for ln in text.splitlines()
-                     if not re.match(r"^\s*(?:[-*+]\s+|\[[ xX]\]\s+)", ln)
-                     and not re.match(q_re, ln)],
+                     if not _item_like(ln) and not _question_like(ln)],
                     {"sha", "last_seen_sha", "score", "voice_note", "link", "live_ref"},
                     where, allow_prose=True)
     need(SHA_RE[kind].match(sha), f"{where}: --sha {sha!r} not a full {kind} sha")
@@ -461,10 +515,9 @@ def cmd_packet(path, kind, sha, maxq, stage=None, score_file=None, stamps=None, 
         need(exists(link), f"{where}: link {link!r} is not an existing file")
     # r8: indented extra change lines and q:/indented Q:/Q:no-space extra
     # questions passed the exact counts. Count every form.
-    ch = [ln.strip() for ln in text.splitlines()
-          if re.match(r"^\s*(?:[-*+]\s+|\[[ xX]\]\s+)", ln)]
+    ch = [ln.strip() for ln in text.splitlines() if _item_like(ln)]
     for ln in text.splitlines():
-        if re.match(r"^\s*(?:[-*+]\s+|\[[ xX]\]\s+)", ln):
+        if _item_like(ln):
             need(re.match(r"^- \[S:([TAVS]\d+|none)\] \S", ln),
                  f"{where}: change line not in canonical '- [S:<id>|none] ...' form: {ln.strip()[:60]!r}")
     need(ch, f"{where}: no change lines")
@@ -483,7 +536,7 @@ def cmd_packet(path, kind, sha, maxq, stage=None, score_file=None, stamps=None, 
         if standards_ids is not None and tag != "none":
             need(tag in standards_ids,
                  f"{where}: standard tag [S:{tag}] not in the injected standards groups {sorted(standards_ids)}")
-    q = [ln for ln in text.splitlines() if re.match(q_re, ln)]
+    q = [ln for ln in text.splitlines() if _question_like(ln)]
     need(len(q) <= maxq, f"{where}: {len(q)} questions > {maxq} (any q/Q form counts)")
     for ln in q:
         need(re.match(r"^Q: \S", ln),
@@ -636,6 +689,26 @@ def cmd_pdf_row(a):
     check_verdict(d["stage"], d["score"], d["verdict"], "pdf-row")
     check_ref(d["hadi_ref"], "pdf-row")
     check_at(d["at"], "pdf-row")
+    # r9: contradictory verdict/score prose appended after the honest
+    # row, and a FINAL row backdated before the stamp-80 row, passed.
+    # The seal appends exactly the one row (plus the table header when
+    # it creates the file); the row is never earlier than a prior row.
+    prefix = base if cur.startswith(base) else base.rstrip("\n") + "\n"
+    appended = [ln.strip() for ln in cur[len(prefix):].splitlines() if ln.strip()]
+    allowed = {new[0][0]}
+    if not base.strip():
+        allowed |= {"# STAMPS",
+                    "| sha256 | stage | score | verdict | hadi_ref | feedback | at |",
+                    "|---|---|---|---|---|---|---|"}
+    need(appended.count(new[0][0]) == 1 and all(x in allowed for x in appended),
+         f"pdf-row: appended non-row prose beside the seal row: "
+         f"{[x for x in appended if x not in allowed][:3]}")
+    prior_ats = [o["at"] for o in (row_dict(c, "pdf-row base")
+                                   for _, c in parse_rows(base))
+                 if AT_RE.match(o.get("at", ""))]
+    need(not prior_ats or d["at"] >= max(prior_ats),
+         f"pdf-row: row at {d['at']} is earlier than the prior STAMPS row "
+         f"{max(prior_ats) if prior_ats else ''} (backdated verdict refused)")
     old = [row_dict(c, "pdf-row base") for _, c in parse_rows(base)]
     need(not any(o["hadi_ref"] == d["hadi_ref"] for o in old), "pdf-row: hadi_ref reused from an earlier row")
     # PDF-STAMP80 r6: pdf-row never re-proved ready state; a second STAMP
@@ -755,7 +828,9 @@ def cmd_unit_note(path, instance, unit_file, sha, stage, strict_note=False):
     need(os.path.isfile(path) and os.path.getsize(path) > 0, f"{where}: missing or empty")
     need(SHA_RE["unit"].match(sha), f"{where}: sha {sha!r} not a full 40-hex git sha")
     text = open(path).read()
-    bound_key_scan(text, {"instance", "verdict", "sha", "score", "result", "pack"}, where)
+    bound_key_scan(text, {"instance", "verdict", "sha", "score", "result", "pack",
+                          "status", "lifecycle"}, where)
+    _note_bad_lines(text, where)
     vals = {}
     for k in ("instance", "verdict", "sha", "score"):
         hits = re.findall(rf"^{k}:[ \t]*(\S.*?)\s*$", text, re.M)
@@ -807,7 +882,9 @@ def cmd_pdf_note(path, instance, stamps, sha, stage, pack_file_name=None):
     need(os.path.isfile(path) and os.path.getsize(path) > 0, f"{where}: missing or empty")
     need(SHA_RE["pdf"].match(sha), f"{where}: sha {sha!r} not a full sha256")
     text = open(path).read()
-    bound_key_scan(text, {"instance", "verdict", "sha", "score", "result", "pack"}, where)
+    bound_key_scan(text, {"instance", "verdict", "sha", "score", "result", "pack",
+                          "status", "lifecycle"}, where)
+    _note_bad_lines(text, where)
     vals = {}
     for k in ("instance", "verdict", "sha", "score"):
         hits = re.findall(rf"^{k}:[ \t]*(\S.*?)\s*$", text, re.M)
@@ -828,8 +905,9 @@ def cmd_pdf_note(path, instance, stamps, sha, stage, pack_file_name=None):
          f"{where}: result {rhits[0]!r} does not start with recorded verdict {e.get('verdict')!r} (3+ words)")
     # r8: result 'FINAL but FAILED nothing was published' passed; only the
     # first result word was bound. FAILED anywhere in result refuses.
-    need(not re.search(r"\b(failed|fail|failure|failing)\b", rhits[0], re.I),
-         f"{where}: result {rhits[0]!r} reports FAILED on a submit note")
+    need(not _result_bad(rhits[0], e.get("verdict")),
+         f"{where}: result {rhits[0]!r} reports FAILED/negated/withdrawn "
+         f"on a submit note")
     need(re.fullmatch(r"\d{1,3}", vals["score"]) and int(vals["score"]) == e.get("score"),
          f"{where}: note score {vals['score']!r} != STAMPS score {e.get('score')!r}")
     if pack_file_name is not None:
@@ -882,15 +960,16 @@ def cmd_trailer(a):
         for ln in body.splitlines():
             m = _key_like(ln)
             if m and m.group(1).replace('-', '_').casefold() == "hadi_ref":
-                refs.append(m.group(2).strip().strip('*').strip())
-            elif re.search(r"hadi[-_ ]ref", ln, re.I):
+                refs.append(m.group(2).strip().strip('*_`|>}').strip())
+            elif re.search(r"hadi[-_ ]ref", _clean(ln), re.I):
                 refs.append(ln.strip())  # any other hadi-ref mention is a second ref a reader sees
         need(refs == [ref], f"trailer: commit {h[:10]} Hadi-Ref {refs} != recorded {ref!r}")
     return 0
 
 
-NEG_RE = re.compile(r"\b(failed|fail|failure|not|no|never|unapproved|rejected|invalid|"
-                    r"withdrawn|removed|do\s+not|don't)\b", re.I)
+NEG_RE = re.compile(r"\b(failed|fail|failure|not|no|never|unapproved|non-?approved|"
+                    r"rejected|invalid|withdrawn|removed|revoked|revoke|void|"
+                    r"superseded|annulled|rescinded|retracted|do\s+not|don't)\b", re.I)
 
 
 def cmd_shared_copy(a):
@@ -929,11 +1008,21 @@ def cmd_shared_copy(a):
     ref, name = fin[-1]["hadi_ref"], os.path.basename(a.dest)
 
     def added(path):
+        # r9: set-based diff hid a duplicated old MANIFEST/changelog
+        # line beside the honest new one. Multiset diff: every base
+        # line must survive at least its base count, and a duplicate
+        # of an old line counts as an added line.
         b = (git_show(a.base_rev, path) or "").splitlines()
         c = open(path).read().splitlines()
-        need(c[:0] == [] and all(x in c for x in b), f"shared-copy: {os.path.basename(path)} lost earlier lines")
-        bs = set(b)
-        return [x for x in c if x not in bs]
+        need(not (Counter(b) - Counter(c)),
+             f"shared-copy: {os.path.basename(path)} lost earlier lines")
+        rest = Counter(b); out = []
+        for x in c:
+            if rest[x] > 0:
+                rest[x] -= 1
+            else:
+                out.append(x)
+        return out
     # r8: a MANIFEST description 'FAILED banana not approved' and a
     # changelog 'NOT published, do not use' line carrying the tokens both
     # passed substring checks. Exact affirmative shapes only, one added
@@ -949,6 +1038,15 @@ def cmd_shared_copy(a):
          f"shared-copy: MANIFEST bytes field {mm.group(1)!r} != pack file size {os.path.getsize(a.dest)}")
     need(not NEG_RE.search(mm.group(2) or ""),
          f"shared-copy: MANIFEST description {mm.group(2)!r} carries FAILED/negation text")
+    # r9: descriptions carrying a second verdict/score/pack/sha
+    # ("REJECT score 3", "verdict FINAL pack unit-99.pdf sha ...")
+    # passed; the description is one affirmative line, never a
+    # second record.
+    need(not re.search(r"\b(reject|rejected|score|verdict|sha|pack)\b"
+                       r"|unit-\d+\.pdf|\b[0-9a-f]{12,}\b",
+                       mm.group(2) or "", re.I),
+         f"shared-copy: MANIFEST description {mm.group(2)!r} carries a "
+         f"contradictory verdict/score/pack/sha")
     allm = [x for x in open(a.manifest).read().splitlines() if re.search(rf"\s{re.escape(name)}\s", x + " ")]
     need(len(allm) == 1, f"shared-copy: MANIFEST lists {name} {len(allm)} times")
     cl_added = [x for x in added(a.changelog) if x.strip()]
@@ -1446,6 +1544,97 @@ def selftest():
         run(["unit-approval", "--unit-file", uf, "--sha", G2, "--stage", "100",
              "--base-rev", ub2, "--feedback", ufn2], 1)
         assert _diff_paths({"flag": 1}, {"flag": True}) and _diff_paths({"n": 100}, {"n": 100.0}); ok[0] += 1
+
+        # PDF-FINAL100 r9 plants: unicode/markdown variant keys,
+        # questions and change lines, invented standard tags,
+        # appended STAMPS prose, backdated row, contradictory
+        # MANIFEST descriptions, duplicated old lines, variant
+        # trailer/note lines, negated results. Honest forms pass.
+        W("u/HADI_PACKET.md", pkbase); W(f"u/pdf_score_{S}.md", f"sha: {S}\nscore: 81\n")
+        run(pargs, 0)
+        for extra in ("\u200bScore: 3\n", "\ufeffVerdict: REJECT\n",
+                      "Score\uff1a 3\n", "# Score 3\n", "| score: 3 |\n",
+                      "*Score: 3*\n", "[Score: 3](https://x.example)\n",
+                      "[Score](https://x.example): 3\n",
+                      "{score: 3, verdict: REJECT}\n", "{approved: true}\n",
+                      "<b>Score:</b> 3\n", "<span>verdict: REJECT</span>\n",
+                      "# Q extra?\n", "*Q: extra?*\n", "Q\uff1aextra?\n",
+                      "\u200bQ: extra?\n", "| Q | extra? |\n",
+                      "{q: extra?}\n", "[Q: extra?](https://x.example)\n"):
+            W("u/HADI_PACKET.md", pkbase + extra); run(pargs, 1)
+        for extra in ("* [S:V7] extra\n", "+ [S:none] extra\n",
+                      "1. [S:V7] extra\n"):
+            W("u/HADI_PACKET.md", pkbase + extra)
+            run(pargs + ["--expect-change-lines", "1"], 1)
+        for tag in ("V99", "T0"):
+            W("u/HADI_PACKET.md", pkbase.replace("[S:V7]", f"[S:{tag}]"))
+            run(pargs + ["--standards-ids", "V7,V2"], 1)  # invented tag, bound ids
+        W("u/HADI_PACKET.md", pkbase); run(pargs + ["--standards-ids", "V7,V2"], 0)
+        W(f"u/pdf_score_{S}.md", f"sha: {S}\nscore: 81\n# Score 3\n")
+        run(pargs, 1)  # heading score line in the pinned score file
+        W(f"u/pdf_score_{S}.md", f"sha: {S}\nscore: 81\n"); run(pargs, 0)
+        for extra in ("\u200bVerdict: REJECT\n", "Verdict\uff1a REJECT\n",
+                      "# Verdict REJECT\n", "| verdict: REJECT |\n",
+                      "*Verdict: REJECT*\n", "{verdict: REJECT}\n",
+                      "[Verdict: REJECT](https://x.example)\n"):
+            W("u/" + fbn, fbtext(S, 80, 82, "STAMP", ref).replace("---\n", extra + "---\n"))
+            run(["feedback", "--file", fb8], 1)
+            W("u/" + fbn, fbtext(S, 80, 82, "STAMP", ref) + extra)
+            run(["feedback", "--file", fb8], 1)  # same forms in the body
+        for bad_item in ("* untagged extra", "+ [S:V99] invented tag",
+                         "1. [S:V2] numbered extra"):
+            W("u/" + fbn, fbtext(S, 80, 82, "STAMP", ref,
+                                 items=("- [S:V2] tagged", bad_item)))
+            run(["feedback", "--file", fb8], 1)
+        W("u/" + fbn, fbtext(S, 80, 82, "STAMP", ref, items=("- [S:V99] invented",)))
+        run(["feedback", "--file", fb8, "--standards-ids", "V2,V7"], 1)
+        W("u/" + fbn, fbtext(S, 80, 82, "STAMP", ref))
+        run(["feedback", "--file", fb8, "--standards-ids", "V2,V7"], 0)
+        W("v/STAMPS.md", hdr + row + finrow); run(vrow, 0)
+        for prose in ("verdict: REJECT\nscore: 3\n", "# Verdict REJECT\n"):
+            W("v/STAMPS.md", hdr + row + finrow + prose); run(vrow, 1)
+        W("v/HADI_FEEDBACK_PDF-FINAL100-u-001.md",
+          fbtext(S, 100, 100, "FINAL", "msg-final-00000002").replace(
+              "2026-12-15 09:12", "2020-01-01 00:00"))
+        W("v/STAMPS.md", hdr + row + finrow.replace("2026-12-15 09:12", "2020-01-01 00:00"))
+        run(vrow, 1)  # FINAL row backdated before the stamp-80 row
+        W("v/HADI_FEEDBACK_PDF-FINAL100-u-001.md",
+          fbtext(S, 100, 100, "FINAL", "msg-final-00000002"))
+        W("v/STAMPS.md", hdr + row + finrow); run(vrow, 0)
+        for desc in ("REJECT score 3", "approval revoked void", "non-approved",
+                     "superseded", "verdict FINAL pack unit-99.pdf sha abcdef012345"):
+            W("shared2/MANIFEST.md", man7.replace("final approved", desc))
+            W("shared2/CHANGELOG.md", cl7); run(sc7, 1)
+        W("shared2/MANIFEST.md", man7 + "# MANIFEST\n"); run(sc7, 1)  # dup old line
+        W("shared2/MANIFEST.md", man7); W("shared2/CHANGELOG.md", cl7 + "# log\n")
+        run(sc7, 1)  # duplicated old changelog line
+        W("shared2/CHANGELOG.md", cl7); run(sc7, 0)
+        W("u/pdf-note.md", note8); run(pn8, 0)
+        for extra in ("\u200bverdict: REJECT\n", "\ufeffverdict: REJECT\n",
+                      "[verdict: REJECT](https://x.example)\n",
+                      "status: FAILED\n", "lifecycle: FAILED\n"):
+            W("u/pdf-note.md", note8 + extra); run(pn8, 1)
+        for res in ("STAMP never published pack withdrawn",
+                    "STAMP not published nothing added",
+                    "STAMP rejected and withdrawn completely"):
+            W("u/pdf-note.md", note8.replace("result: STAMP stamped ok now",
+                                             f"result: {res}"))
+            run(pn8, 1)
+        W("u/pdf-note.md", note8); run(pn8, 0)
+        for variant in ("\u200bHadi-Ref: banana123456", "\ufeffHadi-Ref: banana123456",
+                        "Hadi-Ref\uff1a banana123456", "## Hadi-Ref: banana123456",
+                        "**Hadi-Ref:** banana123456", "| Hadi-Ref | banana123456 |",
+                        "- [ ] Hadi-Ref: banana123456", "{hadi_ref: banana123456}",
+                        "[Hadi-Ref: banana123456](https://x.example)",
+                        "*Hadi-Ref: banana123456*", "`Hadi-Ref: banana123456`"):
+            sh("commit", "-q", "--amend", "--cleanup=verbatim", "-m",
+               f"w stamp\n\nHadi-Ref: {ref}\n{variant}")
+            run(["trailer", "--base-rev", wb, "--file",
+                 os.path.join(T, "w/STAMPS.md")], 1)
+        sh("commit", "-q", "--amend", "--cleanup=verbatim", "-m",
+           f"w stamp\n\nHadi-Ref: {ref}")
+        run(["trailer", "--base-rev", wb, "--file",
+             os.path.join(T, "w/STAMPS.md")], 0)
         print(f"stamp_check selftest PASS ({ok[0]} cases: planted bad refused, good passed)")
         return 0
     finally:

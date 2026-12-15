@@ -1,0 +1,23 @@
+[
+ {
+  "job_id": "TLDR-1721d",
+  "author": "ravi",
+  "files": [
+   "core/jobs/pdf_checks.py",
+   "core/jobs/stamp_check.py",
+   "job_types/_claims/locks/PDF-FINAL100.fix.v10.lock",
+   "job_types/_writer/specs_ravi_pdffinal100_tldr1721_fix.json",
+   "job_types/pdf/PDF-FINAL100.md",
+   "jobs/ctx/TLDR-1721d.md"
+  ],
+  "deletes": [],
+  "lines_added": 372,
+  "lines_removed": 49,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "PDF-FINAL100 v11 owner fix Noema r9: variant/unicode key, question, change-line, scene-claim, trailer and note gates; pdf-row appended-prose/backdate, shared-copy multiset + contradictory MANIFEST desc, standards-ids bound, note --no-failed",
+  "enqueued_at": 1797374146.0599532
+ }
+]

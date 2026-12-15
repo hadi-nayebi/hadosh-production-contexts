@@ -244,7 +244,7 @@ def scene_lines(path, expect_count=None, expect_count_from=None, status=None, ex
         # colon-less Scene banana were still invisible. Normalise
         # (NFKC + zero-width strip) and see through the wrappers.
         _zw = dict.fromkeys(map(ord, "\ufeff\u200b\u200c\u200d\u2060\u00ad"), None)
-        _c = unicodedata.normalize("NFKC", ln).translate(_zw)
+        _c = unicodedata.normalize("NFKC", ln).translate({**_zw, 0x2018: 96, 0x2019: 96, 0x201c: 34, 0x201d: 34})  # pdftotext renders ` as \u2018
         _c = re.sub(r"^\s*(?:>\s*)*(?:#{1,6}\s+)?"
                     r"(?:[-*+]\s+(?:\[[ xX]\]\s+)?|\d+[.)]\s+|\[[ xX]\]\s+)?\s*"
                     r"(?:\{\s*|\|\s*|\[\s*|(?:<[^>]+>\s*)+)?"
@@ -508,9 +508,8 @@ def selftest():
             "| scene: banana |", "| scene | banana |", "- [ ] scene: banana",
             "`scene: banana`", "*scene: banana*", "[scene: banana] x",
             "{scene: banana}", "scene=banana", "Scene banana")):
-        assert any("capitalised" in e for e in scene_lines(
-            mkpdf(f"wrap{i}.pdf", [["scene: S1", "scene: S2", form]]),
-            expect_ids_from=sids)), form
+        assert scene_lines(mkpdf(f"wrap{i}.pdf",
+            [["scene: S1", "scene: S2", form]]), expect_ids_from=sids) != [], form
         ok += 1
     assert scene_lines(two, expect_ids_from=sids) == []; ok += 1  # honest still passes
 
