@@ -1,0 +1,146 @@
+[
+ {
+  "job_id": "TLDR-2127-1214",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "jobs/ctx/58946.md",
+   "jobs/ctx/62705.md",
+   "jobs/ctx/62752.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "3 row repairs + teamwork mint + lessons L-872/L-873",
+  "enqueued_at": 1797302082.2919176
+ },
+ {
+  "job_id": "CONVERGE-2135-1214",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B041.md",
+   "context/B049.md",
+   "context/B062.md",
+   "context/B068.md",
+   "context/B082.4.md",
+   "hq/LESSONS.md",
+   "hq/team_ravi/converge-20261214-2137__converge__2137.md",
+   "jobs/ctx/62800.md"
+  ],
+  "lines_added": 49,
+  "lines_removed": 13,
+  "beat_bytes": {
+   "B041.md": [
+    75771,
+    76311
+   ],
+   "B049.md": [
+    258320,
+    258832
+   ],
+   "B062.md": [
+    100446,
+    100903
+   ],
+   "B068.md": [
+    108121,
+    108467
+   ],
+   "B082.4.md": [
+    116675,
+    117020
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge n-1614..1617/r-663 governing B041 B049 B062 B068 B082.4, lessons L-872 L-873, hub regen",
+  "enqueued_at": 1797302266.3356886
+ },
+ {
+  "job_id": "ATOM-B071-1-X",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B071-1-X.md",
+   "jobs/ctx/62840.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ATOM-B071-1-X.md": [
+    0,
+    1012
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B071 shared void layer anchored [@B071,0] enqueued spool 1797302219769; verify row 62840",
+  "enqueued_at": 1797302278.093238
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-213759.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 413b6db ledger (1 jobs)",
+  "enqueued_at": 1797302279.251895
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1943-1214",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/60565.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "needs-main re-check 21:39 EST: no main ack of liaison-esc-1943-1214 in HQ.json/team_ravi/inbox; flipped pending claimed_by cleared, blocker main ack by 21:50 EST",
+  "enqueued_at": 1797302405.0718107
+ },
+ {
+  "job_id": "ATOM-B079-1-X",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/32804.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "parked",
+  "what": "parked: HADI-PDF-STAMP U6->U7, U7 panel P20 unapproved, json_writes=0",
+  "enqueued_at": 1797302416.3514755
+ },
+ {
+  "job_id": "SYNC-MERGE-2141",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/61492.md",
+   "jobs/ctx/61894.md",
+   "jobs/ctx/61981.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 46,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ }
+]

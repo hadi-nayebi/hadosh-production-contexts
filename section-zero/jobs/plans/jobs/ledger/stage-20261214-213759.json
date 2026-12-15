@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "ATOM-B071-1-X",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: ATOM-B071-1-X B071 shared void background anchored [@B071,0] beat-local under caption",
+  "files": [
+   "system/scenes/section-zero/b066-071.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "413b6db9fca3e05d6d9b9de1d21979ef40023c78"
+ }
+]

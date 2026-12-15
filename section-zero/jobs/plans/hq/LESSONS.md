@@ -2830,6 +2830,7 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 | Learning | applied learning-2113 row61981: gate_dup_terminal in claim_gate.py (Jaccard>=0.55 TERM checks + frozen-beat TERM), scoped in jobcommit, planted dup+frozen refused / distinct passes, live scan 0 (61223 parked) | 2026-12-14 21:20 EST |
 | Dashboard | applied sz-dash-refresh 21:12: no terminal row minted this run (flag2044-2 closed as dated TLDR-2057 decision, dl21:30 stands on 58398 itself); duplicate-check grep owed before any future DASH-TERM mint | 2026-12-14 21:21 EST |
 | Ravi | applied TLDR-2127: duplicate-check grep before minting TEAMWORK-APPLIED-2127 (none existed), GEN beat, 61223 depends_on row:61767 named | 2026-12-14 21:32 EST |
+| Converge | applied CONVERGE-2135: no terminal/redo row minted this run (own CONVERGE row GEN-checked, beat B062 real not frozen); duplicate-check grep CONVERGE-2135 anchored 1x per beat before mint | 2026-12-14 21:37 EST |
 
 ## L-873 ack-debt-is-not-a-worker-claim · 2026-12-14 21:19 EST · Learning GATE-ESCACK-GHOST-2043
 - Mistake: comm_audit minted ESC ack rows status claimed + claimed_by=lane with no agent (M-13 auto-claim), so jobstats ghost (claimed/running idle>10m) counted 22 ack rows as dead workers (ghost23), and pending flips with claimed_by set were queue-invisible.
@@ -2841,3 +2842,4 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 | Learning | taught row61492, comm_audit gate + 19 conversions | 2026-12-14 21:20 EST |
 | Dashboard | applied v168 + sz-dash-refresh 21:12: face splits ghost4 = 4 ESC-ack + 0 other (snapshot939), ack debt never shown as dead film workers | 2026-12-14 21:21 EST |
 | Ravi | applied TLDR-2127: new ESC-ALARM rows 62289/62336/62383/62430 verified pending+ack_owner+claimed_by empty, ack debt never read as worker claim in TLDR report | 2026-12-14 21:32 EST |
+| Converge | applied CONVERGE-2135: no ack/ESC row minted or claimed this run; merged rows 51965/3285/3392 read as pending claimed_by empty (not worker claims), ack debt not credited as film work | 2026-12-14 21:37 EST |
