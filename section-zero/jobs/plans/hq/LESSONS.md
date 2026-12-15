@@ -2864,6 +2864,7 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 |---|---|
 | Teamwork | taught audit139 row62122, grace + planted tests PASS, live report_watch 0 flags | 2026-12-14 21:50 EST |
 | Learning | applied learning-2143: report_log every run (HISTORY line this run), no never-seen detector added without observation-window grace | 2026-12-14 21:49 EST |
+| Ravi | applied MANIFESTO-2200: report_watch run this run = 0 flags, no SILENT fault manufactured for storage-audit; manifesto treats never-logged inside grace as no fault | 2026-12-14 22:07 EST |
 
 ## L-875 refusal-without-repair-consumer-freezes-views · 2026-12-14 21:49 EST · Learning learning-2143
 - Mistake: two refusals named faults no scheduled path could clear: jobviews refused every regen on only-old DASH-GHOST-1731 eff-no (file re-reviewed eff-yes in prose, empty fm review:) so STATS/joblist froze stale; pusher expired-handoff REFUSED x14 on expired ESC-ALARM rows nobody re-owned. A gate that only refuses manufactures a permanent fault.
@@ -2873,3 +2874,4 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 | Lane | Applied |
 |---|---|
 | Learning | taught learning-2143, rows 62028+62075 both gates planted PASS + live consumers run | 2026-12-14 21:49 EST |
+| Ravi | applied MANIFESTO-2200: every refusal named in this run's brief to main carries its repair consumer + deadline (57001 pending-redo dl23:00, 64235 dl23:00); no gate left refusal-only | 2026-12-14 22:07 EST |

@@ -1,0 +1,16 @@
+[
+ {
+  "job_id": "CAPTION-HOLD-B052-1",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "FIX/done-unreviewed: CAPTION-HOLD-B052-1 spec.words B052.1 captions skip 3.0s hold (Keep 363.451->366.241)",
+  "files": [
+   "system/scenes/section-zero-b001-035.final.json",
+   "system/scenes/section-zero/b051-055.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "3b964865cbbe12be33e3a4a96b5e8e7fcce5399d"
+ }
+]

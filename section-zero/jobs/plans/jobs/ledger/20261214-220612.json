@@ -1,0 +1,73 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-220259.json"
+  ],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 3b96486 ledger (1 jobs)",
+  "enqueued_at": 1797303779.981831
+ },
+ {
+  "job_id": "SYNC-MERGE-2205",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/33004.md",
+   "jobs/ctx/33084.md",
+   "jobs/ctx/53088.md",
+   "jobs/ctx/57001.md",
+   "jobs/ctx/59567.md",
+   "jobs/ctx/60465.md",
+   "jobs/ctx/60518.md",
+   "jobs/ctx/60565.md",
+   "jobs/ctx/60612.md",
+   "jobs/ctx/60659.md",
+   "jobs/ctx/60753.md",
+   "jobs/ctx/60800.md",
+   "jobs/ctx/60847.md",
+   "jobs/ctx/60894.md",
+   "jobs/ctx/60941.md",
+   "jobs/ctx/60988.md",
+   "jobs/ctx/61035.md",
+   "jobs/ctx/61082.md",
+   "jobs/ctx/62289.md",
+   "jobs/ctx/62383.md",
+   "jobs/ctx/62430.md",
+   "jobs/ctx/62524.md",
+   "jobs/ctx/62571.md",
+   "jobs/ctx/62618.md",
+   "jobs/ctx/62665.md",
+   "jobs/ctx/62840.md",
+   "jobs/ctx/62974.md"
+  ],
+  "lines_added": 205,
+  "lines_removed": 115,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 27 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2206",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md",
+   "hq/TIME_LEDGER.md"
+  ],
+  "lines_added": 52,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
