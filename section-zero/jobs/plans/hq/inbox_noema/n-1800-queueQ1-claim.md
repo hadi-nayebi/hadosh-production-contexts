@@ -1,0 +1,2 @@
+# n-1800 queueQ1 claim — Delivery/Ops authoring from O6 pack
+Claimed before work, main-authorized. Partition: delivery LIVE-PROMOTE, RUNTIME-TRIM, FINAL-CAPTURE, PUBLISH-PACK; ops OPS-PLAN-DAY, OPS-INSTANCE-CREATE, OPS-TLDR, OPS-LIAISON-SWEEP, OPS-SELF-MAINT, OPS-INFRA-REPAIR. Source fix pack n-1790 (queueO6). No other queue touches these 10 until version bump lands. Prep only, no instances/production.
