@@ -1,0 +1,212 @@
+#!/usr/bin/env python3
+"""pdf_segment_check.py — proof command for PDF-SEGMENT (video-agnostic; Noema review PDF-SEGMENT r1).
+
+  pdf_segment_check.py <segments.json> --transcript <TRANSCRIPT_LOCKED.md> --standards <video.json|standards.json>
+
+segments.json shape:
+  {"transcript_sha": "<sha read>",
+   "segments": [{"id": "S1", "beats": ["B001", "B002"],
+                 "panels": [{"id": "P1", "beats": ["B001", "B002"]}],
+                 "consolidations": [{"panel": "P1", "beats": ["B001", "B002"], "why": "one idea"}]}]}
+
+Refuses (exit 1, one line per finding):
+  - panels_per_page missing, non-numeric, zero or negative  -> standard_missing (job STOPs)
+  - transcript without beat-id lines (a line starting with a beat id) -> nothing to segment
+  - malformed shapes (segments / beats / panels not lists, panel not an object) -> clean refusal, never a crash
+  - empty segment; beat not in the transcript; beat in two segments; beat missing; order differs
+  - segment with no panel or more panels than the cap
+  - panel with no beats, beat outside its segment, segment beat in no panel or in two panels, duplicate panel id
+  - a panel holding two or more beats without a consolidation naming that panel and exactly its beats, with a why
+  - consolidation naming an unknown panel, beats that differ from the panel, or an empty why
+  - a segment boundary that splits a sentence (last beat of a non-final segment does not end a sentence)
+Balloons per panel are not in segments.json; they are checked downstream at draft time (reviewer-only here).
+Exit 0 = pass. --selftest plants every refusal above plus one good file.
+"""
+import sys, re, json, argparse, os, tempfile
+
+BEAT_LINE = re.compile(r"^(B\d{3}(?:\.\d+)?[a-z]?(?:\s?s\d)?)\s+(\S.*)$")
+END_SENT = re.compile(r"[.!?\u2026][\"'\u201d\u2019)\]*_]*\s*$")
+
+
+def norm(b):
+    return re.sub(r"\s+", "", str(b))
+
+
+def transcript_beats(path):
+    """ordered [(beat_id, text)] from lines that start with a beat id."""
+    out = []
+    for line in open(path, encoding="utf-8", errors="replace"):
+        m = BEAT_LINE.match(line.rstrip("\n"))
+        if m:
+            out.append((norm(m.group(1)), m.group(2).strip()))
+    return out
+
+
+def std_panels(path):
+    try:
+        d = json.load(open(path))
+    except Exception as e:
+        return None, f"standards unreadable: {e}"
+    if not isinstance(d, dict):
+        return None, "standards not an object"
+    d = d.get("standards", d)
+    val = None
+    for g in ("visual", "structure"):
+        v = d.get(g) if isinstance(d, dict) else None
+        if isinstance(v, dict) and "panels_per_page" in v:
+            val = v["panels_per_page"]; break
+        if isinstance(v, list):
+            for x in v:
+                if isinstance(x, dict) and x.get("key") == "panels_per_page":
+                    val = x.get("value"); break
+            if val is not None:
+                break
+    if val is None:
+        return None, "standard_missing: panels_per_page (visual/structure group) — job must STOP"
+    if isinstance(val, bool) or not isinstance(val, (int, float)) or int(val) != val or val < 1:
+        return None, f"standard_missing: panels_per_page={val!r} is not a positive integer — job must STOP"
+    return int(val), None
+
+
+def check(seg_path, tx_path, std_path):
+    errs = []
+    cap, e = std_panels(std_path)
+    if e: errs.append(e)
+    tx = transcript_beats(tx_path)
+    if not tx:
+        errs.append("transcript has no beat-id lines: nothing to segment (refused, not vacuous pass)")
+        return errs
+    order = [b for b, _ in tx]; text = dict(tx)
+    try:
+        S = json.load(open(seg_path))
+    except Exception as e:
+        return errs + [f"segments file unreadable: {e}"]
+    segs = S.get("segments") if isinstance(S, dict) else S
+    if not isinstance(segs, list) or not segs:
+        return errs + ["segments is not a non-empty list"]
+    seen, panel_ids, seg_last = [], set(), []
+    for i, s in enumerate(segs):
+        tag = f"segment {i}" + (f" ({s.get('id')})" if isinstance(s, dict) and s.get("id") else "")
+        if not isinstance(s, dict):
+            errs.append(f"{tag}: not an object"); continue
+        beats = s.get("beats")
+        if not isinstance(beats, list) or not all(isinstance(b, str) for b in beats):
+            errs.append(f"{tag}: beats is not a list of beat ids"); continue
+        beats = [norm(b) for b in beats]
+        if not beats:
+            errs.append(f"{tag}: empty segment"); continue
+        unknown = [b for b in beats if b not in text]
+        if unknown: errs.append(f"{tag}: beats not in transcript {unknown}")
+        seen += beats; seg_last.append((tag, beats[-1]))
+        panels = s.get("panels")
+        if not isinstance(panels, list):
+            errs.append(f"{tag}: panels is not a list"); continue
+        if not panels: errs.append(f"{tag}: no panels")
+        if cap is not None and len(panels) > cap: errs.append(f"{tag}: {len(panels)} panels > {cap}")
+        in_panel = []
+        pmap = {}
+        for j, p in enumerate(panels):
+            if not isinstance(p, dict) or not isinstance(p.get("beats"), list):
+                errs.append(f"{tag} panel {j}: not an object with a beats list"); continue
+            pid = str(p.get("id", "")).strip()
+            if not pid: errs.append(f"{tag} panel {j}: no id")
+            elif pid in panel_ids: errs.append(f"{tag} panel {pid}: duplicate panel id")
+            panel_ids.add(pid)
+            pb = [norm(b) for b in p["beats"]]
+            if not pb: errs.append(f"{tag} panel {pid or j}: no beats")
+            out = [b for b in pb if b not in beats]
+            if out: errs.append(f"{tag} panel {pid or j}: beats outside its segment {out}")
+            in_panel += pb; pmap[pid] = pb
+        dupp = sorted({b for b in in_panel if in_panel.count(b) > 1})
+        if dupp: errs.append(f"{tag}: beats in more than one panel {dupp}")
+        nop = [b for b in beats if b not in in_panel]
+        if nop: errs.append(f"{tag}: beats in no panel {nop}")
+        cons = s.get("consolidations", [])
+        if not isinstance(cons, list):
+            errs.append(f"{tag}: consolidations is not a list"); cons = []
+        covered = set()
+        for c in cons:
+            if not isinstance(c, dict):
+                errs.append(f"{tag}: consolidation not an object"); continue
+            pid = str(c.get("panel", "")).strip()
+            cb = [norm(b) for b in c.get("beats", [])] if isinstance(c.get("beats"), list) else None
+            if pid not in pmap: errs.append(f"{tag}: consolidation names unknown panel {pid!r}"); continue
+            if cb is None or sorted(cb) != sorted(pmap[pid]):
+                errs.append(f"{tag}: consolidation for {pid} beats {cb} differ from the panel's {pmap[pid]}")
+            if not str(c.get("why", "")).strip(): errs.append(f"{tag}: consolidation for {pid} without why")
+            covered.add(pid)
+        for pid, pb in pmap.items():
+            if len(pb) >= 2 and pid not in covered:
+                errs.append(f"{tag}: panel {pid} holds {len(pb)} beats with no consolidation + why")
+    dup = sorted({b for b in seen if seen.count(b) > 1})
+    if dup: errs.append(f"beats in more than one segment: {dup}")
+    miss = [b for b in order if b not in seen]
+    if miss: errs.append(f"beats missing: {miss}")
+    known = [b for b in seen if b in text]
+    if not dup and known != [b for b in order if b in known]:
+        errs.append("segment order differs from transcript order")
+    for tag, last in seg_last[:-1]:
+        if last in text and not END_SENT.search(text[last]):
+            errs.append(f"{tag}: boundary after {last} splits a sentence (beat text does not end a sentence)")
+    return errs
+
+
+def selftest():
+    d = tempfile.mkdtemp(); n = 0
+    def j(name, o):
+        p = os.path.join(d, name); open(p, "w").write(o if isinstance(o, str) else json.dumps(o)); return p
+    tx = j("t.md", "# header mentions B999 in prose\nB001  Hello there.\nB002  World is big.\nB003  More words\nB004  end of it.\n")
+    st = j("std.json", {"standards": {"visual": {"panels_per_page": 4}}})
+    good = {"segments": [
+        {"id": "S1", "beats": ["B001", "B002"], "panels": [{"id": "P1", "beats": ["B001", "B002"]}],
+         "consolidations": [{"panel": "P1", "beats": ["B001", "B002"], "why": "one idea"}]},
+        {"id": "S2", "beats": ["B003", "B004"], "panels": [{"id": "P2", "beats": ["B003"]}, {"id": "P3", "beats": ["B004"]}]}]}
+    assert check(j("g.json", good), tx, st) == [], check(j("g.json", good), tx, st); n += 1
+    assert check(j("g.json", good), tx, j("l.json", {"visual": [{"id": "V7", "key": "panels_per_page", "value": 4}]})) == []; n += 1
+    def bad(name, obj, want, txp=tx, stp=st):
+        nonlocal n
+        e = check(j(name, obj) if not isinstance(obj, str) or not obj.startswith("/") else obj, txp, stp)
+        assert any(want in x for x in e), (name, want, e); n += 1
+    one = lambda segs: {"segments": segs}
+    allb = ["B001", "B002", "B003", "B004"]
+    # review deliverable 1: panels [] / single panel for all beats without consolidation
+    bad("p0.json", one([{"beats": allb, "panels": []}]), "no panels")
+    bad("p1.json", one([{"beats": allb, "panels": [{"id": "P1", "beats": allb}]}]), "no consolidation")
+    bad("p2.json", one([{"beats": allb, "panels": [{"id": "P1", "beats": ["B001"]}]}]), "in no panel")
+    # review deliverable 1b
+    bad("x1.json", one([{"beats": allb + ["B999"], "panels": [{"id": "P%d" % i, "beats": [b]} for i, b in enumerate(allb + ["B999"])]}]), "not in transcript")
+    bad("x2.json", one([{"beats": [], "panels": []}, good["segments"][0], good["segments"][1]]), "empty segment")
+    g3 = json.loads(json.dumps(good)); g3["segments"][0]["consolidations"] = [{"panel": "P1", "beats": ["B001", "B999"], "why": "x"}]
+    bad("x3.json", g3, "differ from the panel")
+    g4 = json.loads(json.dumps(good)); del g4["segments"][0]["consolidations"]
+    bad("x4.json", g4, "no consolidation")
+    g5 = json.loads(json.dumps(good)); g5["segments"][0]["consolidations"][0]["why"] = " "
+    bad("x5.json", g5, "without why")
+    # review deliverable 1c
+    five = one([{"beats": allb, "panels": [{"id": "P%d" % i, "beats": [b]} for i, b in enumerate(allb)] + [{"id": "P9", "beats": []}]}])
+    bad("c0.json", five, "standard_missing", stp=j("z.json", {"standards": {"visual": {"panels_per_page": 0}}}))
+    bad("c1.json", good, "standard_missing", stp=j("neg.json", {"standards": {"visual": {"panels_per_page": -2}}}))
+    bad("c2.json", good, "standard_missing", stp=j("e.json", {"standards": {}}))
+    bad("c3.json", good, "no beat-id lines", txp=j("nob.md", "just prose, no beats\n"))
+    bad("c4.json", one([{"beats": allb, "panels": 5}]), "panels is not a list")
+    bad("c5.json", {"segments": "S1"}, "not a non-empty list")
+    bad("c6.json", one([{"beats": allb, "panels": [{"id": "P%d" % i, "beats": [b]} for i, b in enumerate(allb)]}]), "> 3",
+        stp=j("s3.json", {"standards": {"visual": {"panels_per_page": 3}}}))
+    # coverage / order / duplicates / sentence split
+    bad("m.json", one([good["segments"][0]]), "beats missing")
+    bad("o.json", {"segments": [good["segments"][1], good["segments"][0]]}, "order differs")
+    bad("d.json", {"segments": [good["segments"][0], {"beats": ["B002", "B003", "B004"], "panels": [{"id": "Q%d" % i, "beats": [b]} for i, b in enumerate(["B002", "B003", "B004"])]}]}, "more than one segment")
+    split = one([{"beats": ["B001", "B002", "B003"], "panels": [{"id": "P%d" % i, "beats": [b]} for i, b in enumerate(["B001", "B002", "B003"])]},
+                 {"beats": ["B004"], "panels": [{"id": "P9", "beats": ["B004"]}]}])
+    bad("s.json", split, "splits a sentence")
+    print(f"pdf_segment_check selftest PASS {n}/{n}")
+
+
+if __name__ == "__main__":
+    if "--selftest" in sys.argv:
+        selftest(); sys.exit(0)
+    ap = argparse.ArgumentParser()
+    ap.add_argument("file"); ap.add_argument("--transcript", required=True); ap.add_argument("--standards", required=True)
+    a = ap.parse_args()
+    e = check(a.file, a.transcript, a.standards)
+    print("\n".join(e) or "PASS"); sys.exit(1 if e else 0)

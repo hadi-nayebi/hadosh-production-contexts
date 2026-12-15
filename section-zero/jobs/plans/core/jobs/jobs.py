@@ -22,7 +22,7 @@ Subcommands (all local file operations; committing is left to the caller / pushe
 
 Config: env JOBS_TYPES_DIR, JOBS_INST_DIR (defaults: plans/job_types, plans/job_instances, relative to cwd).
 """
-import sys, os, re, json, glob, argparse, datetime as dt, tempfile, shutil
+import sys, os, re, json, glob, argparse, shlex, datetime as dt, tempfile, shutil
 import yaml
 
 TYPES = os.environ.get("JOBS_TYPES_DIR", "plans/job_types")
@@ -95,20 +95,96 @@ def move(fm, new, note=""):
 
 # ---------- placeholders (n-1651 #5): every <token> in a deliverable/review command resolves at mint ----------
 RUNTIME_VARS = ("$BEFORE_DIR", "$AFTER_DIR")   # set by the commit queue per entry, never by mint
-def resolve_placeholders(tid, fm, resolve):
-    """substitute <token> in deliverables[*].path/check and review_method from fill['resolve'] + instance_id;
-    refuse the mint if any <token> survives, so every check runs verbatim."""
-    table = dict(resolve or {}); table.setdefault("instance_id", fm.get("instance_id", ""))
-    def sub(text):
-        return re.sub(r"<([^<>]+)>", lambda m: str(table[m.group(1)]) if m.group(1) in table else m.group(0), text)
+# Quote-aware substitution (2026-12-15, Noema r2s of REV-SAMPLE/REV-CHECK-ALL/UNIT-APPLY/UNIT-SYNC-PDF/BEAT-TEXT-FILL:
+# plain str() rendered lists as "['a', 'b']" and broke shell quoting on apostrophes, so CORRECT records exited 2).
+#   value rendering : str/int/float as text; list/dict as compact JSON ('["/unit/beats/3"]'); bool/None as JSON.
+#   in a check / review_method (shell commands), by the quote state at the token:
+#     unquoted        -> shlex.quote(value)  (unchanged when the value is shell-safe, e.g. paths and ids)
+#     inside '...'    -> each ' becomes '\''; if the token is itself wrapped in "..." there (a jq/JSON string
+#                        literal), the value is JSON-string-escaped first
+#     inside "..."    -> \ " $ ` are backslash-escaped
+#     unquoted value with a newline or longer than LONG_TEXT chars -> written to a sidecar file
+#                        <inst_dir>/<instance_id>.files/<token>.txt and substituted as "$(cat <path>)", so it
+#                        stays the same value (a value ending in a newline falls back to shlex.quote)
+#   <token>@file      -> the value is always written to the sidecar and the token becomes the sidecar PATH
+#                        (for --rawfile / --slurpfile / cmp style checks)
+#   deliverables[*].path is not shell: rendered text only (or the sidecar path for <token>@file).
+# Lookup: fill.resolve first, then fill fields the type declares in instance_fill, then instance_id.
+LONG_TEXT = 200
+TOKEN_RE = re.compile(r"<([^<>]+)>(@file)?")
+
+def _render(v):
+    if isinstance(v, (list, dict, bool)) or v is None:
+        return json.dumps(v, separators=(",", ":"), ensure_ascii=False)
+    return str(v)
+
+def _sidecar(iid, name, text):
+    slug = re.sub(r"[^A-Za-z0-9_.-]+", "_", name).strip("_") or "value"
+    p = os.path.join(INST, f"{iid}.files", f"{slug}.txt")
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "w") as f: f.write(text)
+    return p
+
+def _quote_in(state, text, wrapped_json=False):
+    if state == "'":
+        if wrapped_json: text = json.dumps(text, ensure_ascii=False)[1:-1]
+        return text.replace("'", "'\\''")
+    if state == '"':
+        return re.sub(r'([\\"$`])', r"\\\1", text)
+    return shlex.quote(text)
+
+def substitute(text, table, iid, shell, missing):
+    """one pass over text, tracking shell quote state; unknown tokens are kept verbatim and listed in missing."""
+    out, i, state, n = [], 0, None, len(text)
+    while i < n:
+        ch = text[i]
+        if ch == "<":
+            m = TOKEN_RE.match(text, i)
+            if m:
+                name, as_file = m.group(1), bool(m.group(2))
+                if name not in table:
+                    missing.append(name); out.append(m.group(0)); i = m.end(); continue
+                val = _render(table[name])
+                if as_file:
+                    val = _sidecar(iid, name, val)
+                    out.append(_quote_in(state, val) if shell else val)
+                elif not shell:
+                    out.append(val)
+                elif state is None and ("\n" in val or len(val) > LONG_TEXT) and not val.endswith("\n"):
+                    out.append('"$(cat ' + shlex.quote(_sidecar(iid, name, val)) + ')"')
+                else:
+                    wrapped = state == "'" and i > 0 and text[i - 1] == '"' and text[m.end():m.end() + 1] == '"' \
+                              and isinstance(table[name], str)
+                    out.append(_quote_in(state, val, wrapped))
+                i = m.end(); continue
+        if shell:
+            if state is None:
+                if ch == "\\" and i + 1 < n: out.append(text[i:i + 2]); i += 2; continue
+                if ch in ("'", '"'): state = ch
+            elif state == "'" and ch == "'": state = None
+            elif state == '"':
+                if ch == "\\" and i + 1 < n: out.append(text[i:i + 2]); i += 2; continue
+                if ch == '"': state = None
+        out.append(ch); i += 1
+    return "".join(out)
+
+def resolve_placeholders(tid, fm, resolve, fill=None):
+    """substitute <token> in deliverables[*].path/check and review_method from fill['resolve'] + declared
+    instance_fill fields + instance_id; refuse the mint if any <token> survives, so every check runs verbatim."""
+    table = {}
+    declared = fm.get("instance_fill") or []
+    for k in (declared if isinstance(declared, list) else []):
+        if fill and k in fill and k != "resolve": table[k] = fill[k]
+    table.update(resolve or {}); table.setdefault("instance_id", fm.get("instance_id", ""))
+    iid = fm.get("instance_id", "") or "instance"
     left = []
     for d in fm.get("deliverables") or []:
         if isinstance(d, dict):
             for k in ("path", "check"):
                 if isinstance(d.get(k), str):
-                    d[k] = sub(d[k]); left += re.findall(r"<([^<>]+)>", d[k])
+                    d[k] = substitute(d[k], table, iid, k == "check", left)
     if isinstance(fm.get("review_method"), str):
-        fm["review_method"] = sub(fm["review_method"]); left += re.findall(r"<([^<>]+)>", fm["review_method"])
+        fm["review_method"] = substitute(fm["review_method"], table, iid, True, left)
     if left:
         raise SystemExit(f"mint {tid}: unresolved placeholders {sorted(set(left))} — add them to fill.resolve")
     # n-1654: the fill proves itself — every file a check READS as input (--config X, --equal LIST) exists at mint
@@ -116,9 +192,10 @@ def resolve_placeholders(tid, fm, resolve):
     for d in fm.get("deliverables") or []:
         c = d.get("check", "") if isinstance(d, dict) else ""
         for flag in ("--config", "--equal"):
-            m = re.search(re.escape(flag) + r"\s+(\S+)", c)
-            if m and not m.group(1).isdigit() and not os.path.exists(m.group(1)):
-                gone.append(m.group(1))
+            m = re.search(re.escape(flag) + r"\s+('[^']*'|\S+)", c)
+            arg = m.group(1).strip("'") if m else ""
+            if m and not arg.isdigit() and not os.path.exists(arg):
+                gone.append(arg)
     if gone:
         raise SystemExit(f"mint {tid}: check input files do not exist {sorted(set(gone))} — fix fill.resolve")
     fm.pop("resolve", None)
@@ -140,9 +217,12 @@ def mint(tid, fill):
     move(fm, "HELD" if fill.get("held_on") else "PENDING", "minted")
     iid = fill.get("instance_id") or f"{tid}-{fill.get('scope',{}).get('unit','x')}-{now().strftime('%H%M%S')}"
     fm["instance_id"] = iid
-    resolve_placeholders(tid, fm, fill.get("resolve", {}))
     p = inst_path(iid)
-    if os.path.exists(p): raise SystemExit(f"{iid} exists")
+    if os.path.exists(p): raise SystemExit(f"{iid} exists")      # before resolve: sidecars never overwrite a live instance's
+    try:
+        resolve_placeholders(tid, fm, fill.get("resolve", {}), fill)
+    except SystemExit:
+        shutil.rmtree(os.path.join(INST, f"{iid}.files"), ignore_errors=True); raise   # no orphan sidecars
     write(p, fm, body); return iid
 
 # ---------- readiness ----------
@@ -362,7 +442,84 @@ def selftest():
     mint("T-PH", dict(base, instance_id="P3", resolve={"unit file": "u.json", "video config": os.path.join(d, "v.json")}))
     pf = read(inst_path("P3"))[0]; c = pf["deliverables"][0]["check"]
     assert "<" not in c and "--i P3" in c and "$BEFORE_DIR" in c and "resolve" not in pf; ok += 1     # resolved verbatim
+    ok += quoting_selftest(d, base)
     shutil.rmtree(d); print(f"selftest PASS {ok}/{ok}")
+
+def quoting_selftest(d, base):
+    """planted cases for quote-aware substitution: each minted check is RUN with bash; correct records exit 0,
+    planted bad records exit non-zero, and no value can break out of its quotes."""
+    import subprocess
+    ok = 0
+    def run(c): return subprocess.run(["bash", "-c", c], cwd=d, capture_output=True, text=True).returncode
+    def mint_q(iid, checks, resolve, declared=None, fill_extra=None):
+        fm = {"type_id": "T-Q" + iid, "kind": "atomic", "version": 1, "estimated_minutes": 5,
+              "deliverables": [{"kind": "file", "path": "r.json", "check": c} for c in checks]}
+        if declared: fm["instance_fill"] = declared
+        write(os.path.join(TYPES, "json", f"T-Q{iid}.md"), fm, "# body\n")
+        mint(f"T-Q{iid}", dict(base, instance_id=iid, resolve=resolve, **(fill_extra or {})))
+        return [x["check"] for x in read(inst_path(iid))[0]["deliverables"]]
+    def rec(name, obj):
+        with open(os.path.join(d, name), "w") as f: json.dump(obj, f)
+    have_jq = shutil.which("jq") is not None
+    # 1 list token in jq --argjson (REV-SAMPLE shape): compact JSON, shell-quoted
+    rec("s_ok.json", {"samples": [{"id": "B059.1"}, {"id": "B057"}], "agree": 2}); rec("s_bad.json", {"samples": [{"id": "B057"}], "agree": 2})
+    c = mint_q("Q1", ["jq -e --argjson ids <sample_ids> '([.samples[].id]|sort)==($ids|sort)' <sample_record>"],
+               {"sample_ids": ["B057", "B059.1"], "sample_record": "s_ok.json"})[0]
+    assert """'["B057","B059.1"]'""" in c, c; ok += 1
+    if have_jq:
+        assert run(c) == 0 and run(c.replace("s_ok.json", "s_bad.json")) != 0; ok += 1
+    # 2 apostrophe text, unquoted token (BEAT-TEXT-FILL shape)
+    line = "So let's choose a different three."
+    rec("t_ok.json", {"t": line}); rec("t_bad.json", {"t": "So let us choose a different three."})
+    c = mint_q("Q2", ["jq -e --arg text <transcript_text> '.t==$text' <rec>"], {"transcript_text": line, "rec": "t_ok.json"})[0]
+    assert shlex.split(c) == ["jq", "-e", "--arg", "text", line, ".t==$text", "t_ok.json"], c; ok += 1   # one shell word, exact
+    if have_jq:
+        assert run(c) == 0 and run(c.replace("t_ok.json", "t_bad.json")) != 0; ok += 1
+    # 3 JSON array inside a single-quoted jq program
+    rec("a_ok.json", {"ids": ["/unit/beats/3", "/unit/beats/4"]}); rec("a_bad.json", {"ids": ["/unit/beats/3"]})
+    c = mint_q("Q3", ["jq -e '.ids==<paths>' <rec>"], {"paths": ["/unit/beats/3", "/unit/beats/4"], "rec": "a_ok.json"})[0]
+    assert """'.ids==["/unit/beats/3","/unit/beats/4"]'""" in c, c; ok += 1
+    if have_jq:
+        assert run(c) == 0 and run(c.replace("a_ok.json", "a_bad.json")) != 0; ok += 1
+    # 4 newline text, unquoted: sidecar + "$(cat path)" keeps the exact value
+    two = "line one\nline two"
+    with open(os.path.join(d, "n_ok.txt"), "w") as f: f.write(two)
+    with open(os.path.join(d, "n_bad.txt"), "w") as f: f.write("line one")
+    c = mint_q("Q4", ["printf %s <body> | cmp -s - <rec>"], {"body": two, "rec": "n_ok.txt"})[0]
+    side = os.path.join(INST, "Q4.files", "body.txt")
+    assert '"$(cat ' in c and os.path.exists(side) and open(side).read() == two; ok += 1
+    assert run(c.replace(INST, os.path.abspath(INST))) == 0 and run(c.replace(INST, os.path.abspath(INST)).replace("n_ok.txt", "n_bad.txt")) != 0; ok += 1
+    # 5 tokens already in quotes: "..." context and a jq string literal inside '...'
+    tricky = 'it\'s "x" $HOME `id` \\ end'
+    with open(os.path.join(d, "q_ok.txt"), "w") as f: f.write(tricky)
+    rec("j_ok.json", {"name": tricky}); rec("j_bad.json", {"name": "it's"})
+    c1, c2 = mint_q("Q5", ['printf %s "<label>" | cmp -s - <rec>', "jq -e '.name==\"<label>\"' <jrec>"],
+                    {"label": tricky, "rec": "q_ok.txt", "jrec": "j_ok.json"})
+    assert run(c1) == 0 and run(c1.replace("q_ok.txt", "n_bad.txt")) != 0; ok += 1
+    if have_jq:
+        assert run(c2) == 0 and run(c2.replace("j_ok.json", "j_bad.json")) != 0; ok += 1
+    # 6 <token>@file -> sidecar path
+    c = mint_q("Q6", ["cmp -s <body>@file <rec>"], {"body": tricky, "rec": "q_ok.txt"})[0]
+    assert "Q6.files/body.txt" in c and run(c.replace(INST, os.path.abspath(INST))) == 0; ok += 1
+    # 7 long single-line text (> LONG_TEXT) unquoted -> sidecar, same value
+    long = "word " * 60
+    with open(os.path.join(d, "l_ok.txt"), "w") as f: f.write(long)
+    c = mint_q("Q7", ["printf %s <t> | cmp -s - <rec>"], {"t": long, "rec": "l_ok.txt"})[0]
+    assert '"$(cat ' in c and run(c.replace(INST, os.path.abspath(INST))) == 0; ok += 1
+    # 8 injection: a value can never run as a command
+    pw = os.path.join(d, "pwned")
+    c = mint_q("Q8", ["test -n <v>", "test -n \"<v>\"", "jq -n '\"<v>\"|length>0'"], {"v": f"x; touch {pw}; '$(touch {pw})' \"`touch {pw}`\""})
+    for x in c: run(x)
+    assert not os.path.exists(pw); ok += 1
+    # 9 declared instance_fill fields resolve without duplication into fill.resolve
+    c = mint_q("Q9", ["jq -e --argjson ids <sample_ids> '([.samples[].id]|sort)==($ids|sort)' <sample_record>"],
+               {"sample_record": "s_ok.json"}, declared=["sample_ids"], fill_extra={"sample_ids": ["B057", "B059.1"]})[0]
+    assert """'["B057","B059.1"]'""" in c; ok += 1
+    # 10 failed mint leaves no sidecar
+    try: mint_q("Q10", ["printf %s <body> | cmp -s - <missing_token>"], {"body": two})
+    except SystemExit: ok += 1
+    assert not os.path.exists(os.path.join(INST, "Q10.files")); ok += 1
+    return ok
 
 def main():
     ap = argparse.ArgumentParser(); s = ap.add_subparsers(dest="cmd", required=True)

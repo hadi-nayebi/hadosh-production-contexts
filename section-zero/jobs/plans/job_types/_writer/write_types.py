@@ -55,7 +55,8 @@ def render(s):
       [f"{i}. {t}" for i,t in enumerate(s['steps'],2)]+\
       [f"{len(s['steps'])+2}. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.","",
       "## 4. Done-check (deterministic, against this instance's front matter)",
-      "- Commit touches exactly `target_files`; the JSON diff stays inside `target_paths`"+(" plus `may_create_paths`." if s.get('create') else "; no key added or removed.")]+\
+      (f"- {s['done_scope']}" if s.get('done_scope') else "- Commit touches exactly `target_files` (asset files, job file, inbox note); asset job: no JSON file is written, so no `target_paths` apply." if s.get('nojson') else
+       "- Commit touches exactly `target_files`; the JSON diff stays inside `target_paths`"+(" plus `may_create_paths`." if s.get('create') else "; no key added or removed."))]+\
       [f"- {d}" for d in s['done']]+["",
       "## 5. Report + git stamp",f"Subject: `<instance_id> {s['stamp']}`",
       f"Trailers: `Job-Type: {s['id']}@v{s.get('version',1)}` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`",

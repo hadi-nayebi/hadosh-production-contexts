@@ -3,33 +3,33 @@ type_id: BEAT-AUDIO-LINK
 title: "Link one beat's voice take and word timings"
 group: json
 subgroup: audio-line
-version: 2
+version: 3
 status: draft-for-review
 kind: atomic
 children: []
 owner: lane
 default_lane: builder
-side_chats: ["builder"]  # role; each lead's lanes.yaml maps roles to its own side chats
+side_chats: ["builder"]
 filter_tags: ["json", "audio-line", "beat", "atomic", "link", "transcript-ready"]
-ready_when: "beat text filled AND voice take + word onsets registered (AUD-VOICE-TAKE, AUD-WORD-ONSETS)"
+ready_when: "BEAT-TEXT-FILL instance for this beat and AUD-VOICE-TAKE + AUD-WORD-ONSETS instances for its take DONE at their source shas, AND `python3 plans/core/jobs/audio_checks.py ready-link <unit_file> <beat_id> --manifest <take_manifest> --entry <take_entry>` exits 0 at claim, AND the audio standards carry current_voice (A13)"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
-do_not_pick_when: "take not registered; final-run clone takes before Hadi calls the final run"
-inputs: ["registered take (path, sha, duration)", "word onsets file"]
-output: "beat.audio = {take, sha, duration_s, words[]} copied from the asset manifest"
-estimated_minutes: 4
-size_bucket: 5
-kill_at_minutes: 10
+do_not_pick_when: "ready-link refuses (take not registered, beat text empty, provenance missing); current_voice standard missing (STOP); final-run clone takes before Hadi calls the final run (current_voice decides); a beat silent by the approved plan (nothing to link)"
+inputs: ["take manifest @sha: entry {take, take_sha256, take_dur_s, transcript, words{take_sha256, items}, provenance{source, generator, voice}}", "unit file @sha with the beat's filled text", "audio standards (A1, A2, A13)", "transcript group (beat text is the locked transcript)"]
+output: "beat.audio = {take, take_sha256, take_dur_s, lead_s, tail_s, transcript, words: {take_sha256, items}} copied exactly from the manifest entry (compartments/3 speech shape; silent_s removed)"
+estimated_minutes: 6
+size_bucket: 10
+kill_at_minutes: 20
 reviewer: "non-maker"
-review_method: "python3 plans/core/compartments/check_all.py --config <video_config> exits 0, then a non-maker confirms the take provenance names the current voice standard and records yes/no"
+review_method: "every deliverable exits 0; a non-maker reruns the audio_checks link command and records yes/no with the manifest entry id in the review commit (jobs.py review --evidence); voice identity is mechanical against current_voice, the ear verdict stays final-run only"
 film_or_system: film
 skills_to_load: []
-standards_groups: ["audio", "structure"]
-instance_fill: ["scope.unit", "scope.beat", "target_files=[unit-NN.json]", "target_paths=[/unit/beats/<i>/audio]", "source=[take @sha, onsets @sha]", "resolve={video config, unit file, video json, lead inbox, beat map list, and every index token}"]
+standards_groups: ["audio", "structure", "transcript"]
+instance_fill: ["scope.unit", "scope.beat", "source=[<take_manifest> @sha, <unit_file> @sha]", "target_files=[<unit_file>, plans/job_instances/<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "target_paths=[/unit/beats/<beat_index>/audio]", "may_create_paths=[/unit/beats/<beat_index>/audio]", "resolve={video_config, unit_file, take_manifest, take_entry=manifest entry id of this beat's take, take_root=video config take_root, beat_id=scope.beat, beat_index=stdout of `python3 plans/core/jobs/audio_checks.py beat-index <unit_file> <beat_id>` at mint (never typed by hand), current_voice=standards.audio.current_voice (A13), lead_inbox}"]
 info_flow: "assets->JSON"
 compartment: beat
-deliverables: [{kind: json_path, path: "<unit_file>#/unit/beats/<i>/audio", check: "python3 plans/core/compartments/check_all.py --config <video_config>"}, {kind: json_path, path: "<unit_file>#/unit/beats/<i>/audio", check: "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit_file> --before-dir $BEFORE_DIR --after-dir $AFTER_DIR"}, {kind: hq_note, path: "plans/hq/<lead_inbox>/<instance_id>-submit.md", check: "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "json_path", "path": "<unit_file>#/unit/beats/<beat_index>/audio", "check": "python3 plans/core/jobs/audio_checks.py link <unit_file> <beat_id> --manifest <take_manifest> --entry <take_entry> --voice <current_voice> --take-root <take_root>"}, {"kind": "json_path", "path": "<unit_file>#/unit/beats/<beat_index>", "check": "bash -c \"test \\\"$(python3 plans/core/jobs/audio_checks.py beat-index <unit_file> <beat_id>)\\\" = <beat_index>\""}, {"kind": "json_path", "path": "<unit_file>", "check": "python3 plans/core/compartments/check_all.py --config <video_config>"}, {"kind": "json_path", "path": "<unit_file>#/unit/beats/<beat_index>/audio", "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit_file>,plans/job_instances/<instance_id>.md,plans/hq/<lead_inbox>/<instance_id>-submit.md --before-dir /tmp/<instance_id>/before --after-dir /tmp/<instance_id>/after"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require take_sha256,manifest_entry,provenance,voice,result --words result:3"}]
 hadi_verdict: false
-git_schema: {submit: {trailers_add: [Source-Sha], refuses: [manifest_sha_mismatch, missing_provenance, words_past_duration]}}
+git_schema: {"submit": {"trailers_add": ["Source-Sha"], "refuses": ["manifest_sha_mismatch", "missing_provenance", "words_past_duration"]}}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
 reviewed_by: ""
 # ----- instance fields (empty in the type) -----
@@ -49,6 +49,9 @@ redo_of: ""
 deadline: ""
 claimed_by: ""
 claimed_at: ""
+maker_run: ""
+held_since: ""
+held_minutes: 0
 done_at: ""
 own_minutes: ""
 attempts: 0
@@ -62,30 +65,33 @@ Point one beat at its registered voice take. Audio is the only stored time sourc
 If any `source` path is missing or its sha differs: do not start; set `lifecycle: HELD`, `held_on: <exact input>`, seal a BLOCKED note, take other claimable work.
 
 ## 2. Context gathering (before any change)
-1. asset manifest entry for the take
-2. the beat in unit-NN.json
-3. timing rules in COMPARTMENT_HIERARCHY.md (audio-only time)
+1. the manifest entry <take_entry> in <take_manifest> at its source sha
+2. the beat <beat_id> in <unit_file> at its source sha, found by beat-index (never by counting)
+3. timing rules in plans/core/compartments/README.md and the compartments_core.py docstring at head (audio is the only stored time)
 
 ## 3. Steps (stamp each step's start time in the job file)
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
-2. Copy take path, sha, duration and word onsets from the manifest into beat.audio (2 min).
-3. check_all.py: no word past take end, no overlap (1 min).
-4. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
+2. Ready + snapshot (1 min): run the ready-link command from ready_when (non-zero → `lifecycle: HELD`, held_on names the missing producer); `install -D <unit_file> /tmp/<instance_id>/before/<unit_file>`.
+3. Copy take, take_sha256, take_dur_s, transcript and words {take_sha256, items} from the manifest entry into beats[<beat_index>].audio; lead_s/tail_s 0 unless the plan names them; remove silent_s (2 min).
+4. Prove (1 min): `install -D <unit_file> /tmp/<instance_id>/after/<unit_file>`; run every deliverable check; write the inbox note (instance, take_sha256, manifest_entry, provenance, voice, result).
+5. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
-- Commit touches exactly `target_files`; the JSON diff stays inside `target_paths`; no key added or removed.
-- beat.audio.sha == manifest sha
-- provenance gate: manifest entry carries take source, generator and sha; missing → refuse link
-- voice identity matches the project audio standard for the current run stage (hard gate; ear verdict stays final-run only)
-- every word onset inside [0, duration]
+- Commit touches exactly `target_files`; the JSON diff stays inside `target_paths` plus `may_create_paths`.
+- audio_checks link exit 0: exact compartments/3 shape, take/sha/duration/transcript/word items equal the manifest entry, provenance source+generator+voice present, voice == current_voice, every word inside [0, take_dur_s], real take file hashes to take_sha256; silent_s refused
+- beat-index of beat_id equals the minted beat_index (the right beat, not any index)
 - check_all.py exit 0
+- jobs.py check exit 0 with the before/after snapshots from steps 2 and 4
+- inbox note names the instance, take sha, manifest entry, provenance and voice verdict
 
 ## 5. Report + git stamp
 Subject: `<instance_id> link take for <beat>`
-Trailers: `Job-Type: BEAT-AUDIO-LINK@v2` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: BEAT-AUDIO-LINK@v3` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Report line: add trailer `Source-Sha: <take_manifest sha>` (git_schema override)
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.
-- Kill at 10 min from claim: stop, never merge partial work; OPS-QUEUE-REPAIR finds the step and cause, something changes, then reactivate (never unchanged). Killed twice → ESCALATED.
+- Kill at 20 min from claim: stop, never merge partial work; OPS-QUEUE-REPAIR finds the step and cause, something changes, then reactivate (never unchanged). Killed twice → ESCALATED.
 - Review no → REJECTED, `<id>-R` for a different worker. Second failure → ESCALATED (type vs input).
+- ready-link refuses at claim: HELD on the exact producer (BEAT-TEXT-FILL, AUD-VOICE-TAKE or AUD-WORD-ONSETS instance), never a partial link.
 - Take duration changed vs previous link: add a JSON-CHECK instance for every visual anchored to this beat (retake delta).

@@ -3,33 +3,33 @@ type_id: BEAT-CREATE
 title: "Create the beat containers for one unit"
 group: json
 subgroup: containers-A1
-version: 3
+version: 4
 status: draft-for-review
 kind: atomic
 children: []
 owner: lane
 default_lane: builder
-side_chats: ["builder"]  # role; each lead's lanes.yaml maps roles to its own side chats
+side_chats: ["builder"]
 filter_tags: ["json", "container", "beat", "atomic", "transcript-ready"]
-ready_when: "unit file exists AND the unit's beat map at transcript lock"
+ready_when: "UNIT-CREATE DONE for this unit (unit file at sha with empty beats[]) AND the unit's TRANSCRIPT_LOCKED beat table at sha (T1; changed only through TX-AMEND)"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
-do_not_pick_when: "transcript not locked; beats already present"
-inputs: ["unit-NN.json", "locked transcript beat map"]
-output: "ordered beats[] with ids, empty audio/text/visual/choreo/metadata fields, state: empty, scene_id = default void scene"
-estimated_minutes: 5
-size_bucket: 5
-kill_at_minutes: 10
+do_not_pick_when: "transcript not locked; beats already present (claim guard `json_checks.py len /unit/beats --equal 0` refuses: never append)"
+inputs: ["unit file @sha (beats[] empty)", "the unit's TRANSCRIPT_LOCKED.md @sha (beat table, first column = beat ids in order)"]
+output: "/unit/beats = one container per locked beat id, in order: {id, scene_id: null, state: \"empty\", text: {}, audio: {}, visual: {}, choreo: [], meta: {}}; scene_id stays null until SCENE-CREATE assigns its range"
+estimated_minutes: 6
+size_bucket: 10
+kill_at_minutes: 20
 reviewer: "non-maker"
-review_method: "python3 plans/core/jobs/json_checks.py ids <unit_file> /unit/beats --equal <beat map list> exits 0, then a non-maker plays the empty unit and records yes/no"
+review_method: "python3 plans/core/jobs/container_checks.py beats-empty <unit_file> --transcript <transcript_locked> exits 0; the non-maker reruns it from fresh git and reads the note's empty-play line"
 film_or_system: film
 skills_to_load: []
-standards_groups: ["structure"]
-instance_fill: ["scope.unit", "target_files=[unit-NN.json]", "may_create_paths=[/unit/beats/*]", "source=[unit file @sha, TRANSCRIPT_LOCKED @sha]", "resolve={video config, unit file, video json, lead inbox, beat map list, unit ids not yet created, and every index token}"]
+standards_groups: ["structure", "transcript"]
+instance_fill: ["scope.unit", "source=[unit file @sha, TRANSCRIPT_LOCKED.md @sha]", "target_files=[<unit_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "target_paths=[/unit/beats]", "may_create_paths=[/unit/beats/*]", "resolve={unit_file, unit_id, transcript_locked, video_config, timing_standards, lead_inbox}"]
 info_flow: "transcript"
 compartment: unit
-deliverables: [{kind: json_path, path: "<unit_file>#/unit/beats", check: "python3 plans/core/jobs/json_checks.py ids <unit_file> /unit/beats --equal <beat map list>"}, {kind: file, path: "<unit_file>", check: "python3 plans/core/compartments/check_all.py --config <video_config> --allow-missing <unit ids not yet created>"}, {kind: hq_note, path: "plans/hq/<lead_inbox>/<instance_id>-submit.md", check: "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "json_path", "path": "<unit_file>#/unit/beats", "check": "python3 plans/core/jobs/container_checks.py beats-empty <unit_file> --transcript <transcript_locked> --before $BEFORE_DIR/<unit_file>"}, {"kind": "file", "path": "<unit_file>", "check": "python3 plans/core/jobs/container_checks.py bound --config <video_config> --target <unit_file> --unit-id <unit_id> --defer C17"}, {"kind": "file", "path": "<unit_file>", "check": "python3 plans/core/jobs/container_checks.py empty-play <unit_file> --standards <timing_standards>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/container_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --keys beat_ids,player,created_sha,source_shas --expect empty_play=yes"}]
 hadi_verdict: false
-git_schema: {submit: {requires: [may_create_paths], refuses: [audio_or_visual_filled]}}  # empty beat containers only
+git_schema: {"submit": {"requires": ["may_create_paths"], "refuses": ["audio_or_visual_filled"]}}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
 reviewed_by: ""
 # ----- instance fields (empty in the type) -----
@@ -49,6 +49,9 @@ redo_of: ""
 deadline: ""
 claimed_by: ""
 claimed_at: ""
+maker_run: ""
+held_since: ""
+held_minutes: 0
 done_at: ""
 own_minutes: ""
 attempts: 0
@@ -57,33 +60,33 @@ attempts: 0
 # BEAT-CREATE — Create the beat containers for one unit
 
 ## 1. Start
-Create every beat container for one unit in one job (beats are cheap and must be ordered together). No values are filled here.
+Create every beat container for one unit in one job (beats are cheap and must be ordered together). No values are filled here, and no scene is invented: scene_id is present and null (S3 link, assigned by SCENE-CREATE). The ids come from the locked transcript table by command, never a hand-typed list (T1).
 
 If any `source` path is missing or its sha differs: do not start; set `lifecycle: HELD`, `held_on: <exact input>`, seal a BLOCKED note, take other claimable work.
 
 ## 2. Context gathering (before any change)
-1. the unit's TRANSCRIPT_LOCKED.md (beat map only)
-2. unit-NN.json at head
-3. COMPARTMENT_HIERARCHY.md beat rules
+1. <transcript_locked> at the source sha (beat table only)
+2. <unit_file> at head
+3. plans/context/COMPARTMENT_HIERARCHY.md beat rules at head
 
 ## 3. Steps (stamp each step's start time in the job file)
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
-2. Read the beat ids in order from the locked transcript (1 min).
-3. Append one container per beat: {id, scene_id: <default void>, state: empty, text:{}, audio:{}, visual:[], choreo:[], meta:{}} (2 min).
-4. check_all.py + empty-play (1 min).
+2. Claim guard + ids (1 min): `python3 plans/core/jobs/json_checks.py len <unit_file> /unit/beats --equal 0` exits 0 (else CANCELLED: beats exist, never append); `container_checks.py beat-map <transcript_locked>` prints the ordered ids.
+3. Write /unit/beats as one container per id: {"id", "scene_id": null, "state": "empty", "text": {}, "audio": {}, "visual": {}, "choreo": [], "meta": {}} (2 min).
+4. Run beats-empty (with the before copy), bound (C17 unit background deferred to SCENE-FILL, which sets the background or void state) and empty-play; write the note with beat_ids, player, created_sha, source_shas and `empty_play: yes` (1 min).
 5. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
-- Commit touches exactly `target_files`; the JSON diff stays inside `target_paths` plus `may_create_paths`.
-- beat ids and order == beat map
-- every beat has exactly one scene_id
-- check_all.py exit 0
+- The submit commit touches exactly `target_files` plus this instance's own job file; the unit diff stays inside /unit/beats (was empty, now the containers).
+- beats-empty exit 0: ids equal the locked table in order and unique, every container exactly the empty shape with scene_id null, nothing outside /unit/beats changed, beats were empty before
+- bound exit 0 on the created file with only C17 deferred (background is SCENE-FILL output)
+- empty-play yes recorded in the note
 
 ## 5. Report + git stamp
-Subject: `<instance_id> create beats for unit-NN`
-Trailers: `Job-Type: BEAT-CREATE@v3` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Subject: `<instance_id> create beats for one unit`
+Trailers: `Job-Type: BEAT-CREATE@v4` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.
-- Kill at 10 min from claim: stop, never merge partial work; OPS-QUEUE-REPAIR finds the step and cause, something changes, then reactivate (never unchanged). Killed twice → ESCALATED.
+- Kill at 20 min from claim: stop, never merge partial work; OPS-QUEUE-REPAIR finds the step and cause, something changes, then reactivate (never unchanged). Killed twice → ESCALATED.
 - Review no → REJECTED, `<id>-R` for a different worker. Second failure → ESCALATED (type vs input).

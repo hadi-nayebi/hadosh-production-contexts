@@ -3,7 +3,7 @@ type_id: PDF-STAMP80
 title: "Bring an honest-80 unit PDF to Hadi and record his stamp"
 group: pdf
 subgroup: hadi-gate
-version: 2
+version: 3
 status: draft-for-review
 kind: atomic
 children: []
@@ -11,23 +11,23 @@ owner: lane
 default_lane: lead
 side_chats: ["lead"]
 filter_tags: ["pdf", "hadi", "checkpoint", "unit"]
-ready_when: "pdfscore.py shows 80 or more on the newest sha with a fresh PASS, and the previous unit in story order is stamped"
+ready_when: "python3 plans/core/jobs/stamp_check.py ready-pdf --pdf <unit_pdf> --sha <sha> --stage 80 --stamps <unit_dir>/STAMPS.md --score-json - (--prev-stamps <prev_unit_dir>/STAMPS.md | --first-unit), fed `python3 plans/context/pdfscore.py <unit_num>` on stdin, exits 0: <unit_pdf> hashes to the full sha256 <sha>; the fresh check pdfscore reads is a pass on that same newest PDF and raw >= 80 (raw, because pdfscore caps the shown score at 79 until stamped); the previous unit in story order has a stamp row; this unit has no stamp row and no verdict on this sha"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
-do_not_pick_when: "score below 80; previous unit unstamped; this unit already stamped on this sha"
-inputs: ["unit PDF @sha", "fresh_check_<sha>.md", "pdfscore output"]
-output: "Hadi's verdict and score on that exact sha recorded in the unit's STAMPS.md, with his message id; his notes saved as a feedback file"
-estimated_minutes: 5
-size_bucket: 5
-kill_at_minutes: 10
+do_not_pick_when: "the ready-pdf command exits non-zero (it names the reason: below 80, stale or failed fresh check, previous unit unstamped, unit already stamped, sha already judged); another instance holds this unit"
+inputs: ["unit PDF @sha256 (PDF-RAISE10 or PDF-ASSEMBLE)", "fresh_check_<sha>.md + the fresh status pdfscore reads (PDF-FRESH-CHECK)", "pdfscore output for the unit", "this unit's STAMPS.md + the feedback files its rows name (earlier PDF-STAMP80 instances)", "previous unit's STAMPS.md (its PDF-STAMP80) or first_unit"]
+output: "a packet file (what Hadi was sent), one new STAMPS.md row with his verdict on the exact sha, and his exact words in this instance's feedback file, all bound by his message id"
+estimated_minutes: 6
+size_bucket: 10
+kill_at_minutes: 20
 reviewer: "non-maker"
-review_method: "the review commit carries Hadi-Ref and the recorded score equals the one in his message"
+review_method: "every deliverable check exits 0; the reviewer opens the hadi_ref message in the chat transcript and confirms the recorded score and verdict; review commit carries Hadi-Ref"
 film_or_system: film
 skills_to_load: []
-standards_groups: ["transcript", "visual", "structure"]
-instance_fill: ["scope.unit", "source=[unit PDF @sha, fresh_check @sha]", "target_files=[<unit_dir>/STAMPS.md, <unit_dir>/HADI_FEEDBACK_<time>.md]"]
+standards_groups: ["transcript", "audio", "visual", "structure"]
+instance_fill: ["scope.unit", "resolve={unit_dir, unit_pdf, unit_num, sha = full sha256 of unit_pdf (64 hex), prev_unit_dir or first_unit, lead_inbox, instance_id}", "source=[<unit_pdf> @<sha> (PDF-RAISE10|PDF-ASSEMBLE), <unit_dir>/fresh_check_<sha>.md (PDF-FRESH-CHECK), <unit_dir>/STAMPS.md (PDF-STAMP80), <prev_unit_dir>/STAMPS.md (PDF-STAMP80) unless first_unit]", "target_files=[<unit_dir>/HADI_PACKET_<instance_id>.md, <unit_dir>/STAMPS.md, <unit_dir>/HADI_FEEDBACK_<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "target_paths=[] (no JSON written)", "may_create_paths=[] (no JSON written)"]
 info_flow: "review"
 compartment: unit
-deliverables: [{"kind": "file", "path": "<unit_dir>/STAMPS.md", "check": "grep -q '<sha>.*Hadi-Ref' <unit_dir>/STAMPS.md"}, {"kind": "file", "path": "<unit_dir>/HADI_FEEDBACK_<time>.md", "check": "test -f <unit_dir>/HADI_FEEDBACK_<time>.md"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-review.md", "check": "test -f plans/hq/<lead_inbox>/<instance_id>-review.md"}]
+deliverables: [{"kind": "file", "path": "<unit_dir>/HADI_PACKET_<instance_id>.md", "check": "python3 plans/core/jobs/stamp_check.py packet --file <unit_dir>/HADI_PACKET_<instance_id>.md --kind pdf --sha <sha> --max-questions 1"}, {"kind": "file", "path": "<unit_dir>/STAMPS.md", "check": "python3 plans/core/jobs/stamp_check.py pdf-row --stamps <unit_dir>/STAMPS.md --sha <sha> --stage 80 --base-rev seal:<instance_id> --feedback <unit_dir>/HADI_FEEDBACK_<instance_id>.md"}, {"kind": "file", "path": "<unit_dir>/HADI_FEEDBACK_<instance_id>.md", "check": "python3 plans/core/jobs/stamp_check.py feedback --file <unit_dir>/HADI_FEEDBACK_<instance_id>.md"}, {"kind": "file", "path": "<unit_dir>/STAMPS.md", "check": "python3 plans/core/jobs/stamp_check.py trailer --base-rev seal:<instance_id> --file <unit_dir>/STAMPS.md"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && grep -q '<instance_id>' plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 hadi_verdict: true
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -60,33 +60,38 @@ attempts: 0
 # PDF-STAMP80 — Bring an honest-80 unit PDF to Hadi and record his stamp
 
 ## 1. Start
-The lead shows Hadi one unit PDF at an honest 80: the PDF, its score, and what changed since he last saw it. His score replaces ours. Only a lead runs this; nothing waits idle meanwhile.
+The lead shows Hadi one unit PDF at an honest 80: the PDF, its score, and what changed since he last saw it. His score replaces ours. Only a lead runs this. Before claiming, run the ready_when command; non-zero → do not claim, the instance stays HELD with `held_on` = the line it printed. Formats (STAMPS row, feedback header, packet, sha kind, hadi_ref) are defined in plans/core/jobs/stamp_check.py.
 
 If any `source` path is missing or its sha differs: do not start; set `lifecycle: HELD`, `held_on: <exact input>`, seal a BLOCKED note, take other claimable work.
 
 ## 2. Context gathering (before any change)
-1. pdfscore.py <unit> (score and caps)
-2. the fresh check for this sha
-3. Hadi's previous notes on this unit
+1. pdfscore output for the unit (raw, fresh, caps)
+2. fresh_check_<sha>.md
+3. STAMPS.md and the feedback files its rows name (last_seen_sha = the newest row's sha, else none)
+4. the injected standards groups (each change line and feedback item cites the id it touches)
 
 ## 3. Steps (stamp each step's start time in the job file)
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
-2. Send the PDF with a voice note: score, what changed, one question at most (2 min).
-3. When Hadi answers, record score, verdict and his message id in STAMPS.md; save his words as a feedback file (2 min).
+2. Write <unit_dir>/HADI_PACKET_<instance_id>.md (sha, last_seen_sha, score = pdfscore raw, voice_note, link, one `- [S:<id>|none]` line per change, at most one `Q:` line); send the PDF with the voice note (Ravi TTS until the final run, audio A1) (2 min); then move RUNNING → BLOCKED → HELD with `held_on: Hadi verdict on <sha>` and `held_since` stamped, and commit the packet with a BLOCKED note. The wait is HELD, never RUNNING: it leaves the kill clock (queue-measured `held_minutes`), 0 own minutes.
+3. On his answer: HELD → CLAIMABLE → the same lead re-claims the same instance (new kill_at). Append one STAMPS row `| <sha> | 80 | <his score> | STAMP or REJECT | <hadi_ref> | HADI_FEEDBACK_<instance_id>.md | <YYYY-MM-DD HH:MM> |` and write the feedback file: header equal to the row, his exact words as `>` lines, one `- [S:<id>|none]` item per note (2 min).
 4. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
-- Commit touches exactly `target_files`; the JSON diff stays inside `target_paths`; no key added or removed.
-- STAMPS.md row names the sha, Hadi's score, verdict and message id
-- feedback file holds his exact words
-- review commit carries Hadi-Ref
+- Commit touches exactly `target_files` plus create-only inbox notes; no JSON is written, so `target_paths` and `may_create_paths` stay empty.
+- packet: full sha, last_seen_sha, score, .mp3 voice note, link, tagged change lines, at most one question (stamp_check packet)
+- exactly one STAMPS row added by the seal commit: this full sha, stage 80, integer score, STAMP (>= 80) or REJECT (< 80), a message-id hadi_ref not used before, this instance's feedback file; earlier rows untouched (stamp_check pdf-row)
+- feedback header equals the row; his exact words quoted (>= 20 characters, no placeholder); every item tagged; a REJECT has at least one item (stamp_check feedback)
+- seal commit carries Hadi-Ref equal to the row (stamp_check trailer)
 
 ## 5. Report + git stamp
 Subject: `<instance_id> Hadi stamp unit PDF`
-Trailers: `Job-Type: PDF-STAMP80@v2` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: PDF-STAMP80@v3` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Report line: seal commit adds trailer `Hadi-Ref: <hadi_ref>` equal to the recorded verdict (checked by stamp_check trailer); the review commit carries the same trailer (commit_check, hadi_verdict).
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.
-- Kill at 10 min from claim: stop, never merge partial work; OPS-QUEUE-REPAIR finds the step and cause, something changes, then reactivate (never unchanged). Killed twice → ESCALATED.
+- Kill at 20 min from claim: stop, never merge partial work; OPS-QUEUE-REPAIR finds the step and cause, something changes, then reactivate (never unchanged). Killed twice → ESCALATED.
 - Review no → REJECTED, `<id>-R` for a different worker. Second failure → ESCALATED (type vs input).
-- Hadi scores below 80: no stamp row; PDF-APPLY instances are minted from his notes.
+- Hadi does not answer: the instance stays HELD on his verdict; nothing else waits on it and the kill clock does not run.
+- Hadi scores below 80: the REJECT row and his itemised feedback are the sealed outcome (DONE, Film-Delta none); OPS-INSTANCE-CREATE mints one PDF-APPLY per feedback item with parent_instance = this instance; the next PDF sha gets a new instance through readiness.
+- hadi_ref is format-checked (stamp_check) and must agree across the record, the feedback header and the seal trailer; no git-side store of Hadi's messages exists, so the non-maker reviewer opens that message id in the chat transcript and confirms the score before DONE.

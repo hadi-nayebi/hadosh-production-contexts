@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+"""score_check — strict, video-agnostic proof of a unit score file (UNIT-SCORE). Written for Noema's
+UNIT-SCORE r1 review (2026-12-15): the old grep accepted 999, 080 and two score lines; the citation check
+accepted [S:banana] with fixing type NOT-A-TYPE and refused a clean 100 with no gaps.
+
+Usage:
+  score_check.py FILE --sha SHA --unit UNIT_JSON --standards STD_JSON --catalog TYPES_DIR
+                 --reference REF --stage STAGE [--pdf PDF] [--unit-dir DIR]
+  score_check.py selftest
+Exit 0 ok · 1 finding · 2 usage/unreadable.
+
+Score file format (every key exactly once, `key: value`; nothing else except blank lines and gap lines):
+  sha: <the live sha scored; must equal --sha>
+  stage: <readiness stage scored; must equal --stage>
+  reference: <the comparison reference scored against; must equal --reference>
+  transcript: N   audio: N   visual: N   structure: N      (integers 0..100, no leading zeros)
+  weights: transcript=25,audio=25,visual=25,structure=25   (stated, equal; anything else refuses)
+  below_reference: none | <id>,<id>                         (stretches below the reference)
+  score: N        == round(mean of the four); capped at 79 when below_reference is not none
+  gaps: none      (only when score >= 80) | gaps: <count> followed by exactly <count> gap lines:
+  - <beat or scene id> | <what is wrong> | [<cite>] | <FIXING-TYPE>
+     cite = S/T/A/V standard id present in STD_JSON, H:<feedback file in --unit-dir>, or P:<page of --pdf>
+     FIXING-TYPE = an existing catalog type (TYPES_DIR/*/<ID>.md) with kind: atomic
+Rules: score >= 80 with gaps refuses; score < 80 with no gaps refuses; every below_reference id also has a
+gap line; numbered, prose or malformed gap lines refuse.
+"""
+import glob, json, os, re, subprocess, sys, tempfile, shutil
+
+KEYS = ['sha', 'stage', 'reference', 'transcript', 'audio', 'visual', 'structure', 'weights', 'below_reference', 'score', 'gaps']
+GROUPS = ['transcript', 'audio', 'visual', 'structure']
+NUM = re.compile(r'^(0|[1-9][0-9]?|100)$')
+GAP = re.compile(r'^- ([^|]+?) \| ([^|]+?) \| \[([^\]]+)\] \| ([A-Z0-9-]+)\s*$')
+
+
+def pages(pdf):
+    out = subprocess.run(['pdfinfo', pdf], capture_output=True, text=True).stdout
+    m = re.search(r'^Pages:\s+(\d+)', out, re.M)
+    return int(m.group(1)) if m else 0
+
+
+def check(f, sha, unit, std, catalog, reference, stage, pdf=None, unit_dir=None):
+    errs, vals, gaps = [], {}, []
+    for n, line in enumerate(open(f, encoding='utf-8'), 1):
+        s = line.rstrip('\n')
+        if not s.strip(): continue
+        if s.startswith('- '): gaps.append((n, s)); continue
+        m = re.match(r'^([a-z_]+):\s*(.*?)\s*$', s)
+        if not m or m.group(1) not in KEYS: errs.append(f'line {n}: not a key line or gap line: {s[:60]!r}'); continue
+        if m.group(1) in vals: errs.append(f'line {n}: duplicate {m.group(1)} line'); continue
+        vals[m.group(1)] = m.group(2)
+    for k in KEYS:
+        if k not in vals: errs.append(f'missing {k} line')
+    if errs: return errs
+    for k, want in (('sha', sha), ('stage', stage), ('reference', reference)):
+        if vals[k] != want: errs.append(f'{k} {vals[k]!r} != {want!r}')
+    nums = {}
+    for k in GROUPS + ['score']:
+        if not NUM.match(vals[k]): errs.append(f'{k} {vals[k]!r} is not an integer 0..100 without leading zeros')
+        else: nums[k] = int(vals[k])
+    if vals['weights'].replace(' ', '') != 'transcript=25,audio=25,visual=25,structure=25':
+        errs.append(f'weights {vals["weights"]!r} != the stated equal weights')
+    below = [] if vals['below_reference'] == 'none' else [x.strip() for x in vals['below_reference'].split(',') if x.strip()]
+    if len(nums) == 5:
+        mean = int(sum(nums[g] for g in GROUPS) / 4 + 0.5)
+        want = min(mean, 79) if below else mean
+        if nums['score'] != want: errs.append(f'score {nums["score"]} != {want} (mean {mean}{", capped 79: below reference" if below else ""})')
+    try:
+        u = json.load(open(unit)).get('unit') or {}
+    except (OSError, ValueError) as e:
+        return errs + [f'unit file unreadable: {e}']
+    ids = {b.get('id') for b in u.get('beats') or [] if isinstance(b, dict)} | {s.get('id') for s in u.get('scenes') or [] if isinstance(s, dict)}
+    stds = json.load(open(std)); sids = {x.get('id') for g in GROUPS for x in stds.get(g) or [] if isinstance(x, dict)}
+    npages = pages(pdf) if pdf else 0
+    if vals['gaps'] == 'none':
+        if gaps: errs.append('gaps: none but gap lines present')
+        if nums.get('score', 0) < 80: errs.append(f'score {nums.get("score")} < 80 with no gaps')
+    elif not NUM.match(vals['gaps']) or int(vals['gaps']) < 1:
+        errs.append(f'gaps {vals["gaps"]!r} is neither none nor a positive count')
+    else:
+        if int(vals['gaps']) != len(gaps): errs.append(f'gaps: {vals["gaps"]} but {len(gaps)} gap lines')
+        if nums.get('score', 0) >= 80: errs.append(f'score {nums.get("score")} >= 80 with gaps open')
+    gap_ids = set()
+    for n, s in gaps:
+        m = GAP.match(s)
+        if not m: errs.append(f'line {n}: gap line malformed (want "- id | defect | [cite] | TYPE"): {s[:60]!r}'); continue
+        gid, _, cite, typ = (x.strip() for x in m.groups()); gap_ids.add(gid)
+        if gid not in ids: errs.append(f'line {n}: {gid!r} is no beat or scene id in the unit file')
+        if re.fullmatch(r'[TAVS]\d+', cite):
+            if cite not in sids: errs.append(f'line {n}: standard {cite} not in the injected standards')
+        elif cite.startswith('H:'):
+            if not unit_dir or not cite[2:] or '/' in cite[2:] or not os.path.isfile(os.path.join(unit_dir, cite[2:])):
+                errs.append(f'line {n}: Hadi citation {cite} is no feedback file in the unit dir')
+        elif cite.startswith('P:'):
+            if not cite[2:].isdigit() or not (1 <= int(cite[2:]) <= npages): errs.append(f'line {n}: page {cite} not in the final PDF ({npages} pages)')
+        else: errs.append(f'line {n}: citation [{cite}] is not a standard id, H:<file> or P:<page>')
+        tp = glob.glob(os.path.join(catalog, '*', typ + '.md'))
+        if len(tp) != 1: errs.append(f'line {n}: fixing type {typ} not in the catalog')
+        elif not re.search(r'^kind:\s*atomic\s*$', open(tp[0], encoding='utf-8').read(), re.M):
+            errs.append(f'line {n}: fixing type {typ} is not atomic')
+    for b in below:
+        if b not in gap_ids: errs.append(f'below_reference {b} has no gap line')
+    return errs
+
+
+def selftest():
+    d = tempfile.mkdtemp(); ok = 0
+    os.makedirs(os.path.join(d, 'types', 'json'))
+    open(os.path.join(d, 'types', 'json', 'FIX-A.md'), 'w').write('---\ntype_id: FIX-A\nkind: atomic\n---\n')
+    open(os.path.join(d, 'types', 'json', 'COMP-B.md'), 'w').write('---\ntype_id: COMP-B\nkind: composite\n---\n')
+    unit = os.path.join(d, 'u.json'); json.dump({'unit': {'beats': [{'id': 'b1'}, {'id': 'b2'}], 'scenes': [{'id': 's1'}]}}, open(unit, 'w'))
+    std = os.path.join(d, 'std.json'); json.dump({g: [{'id': g[0].upper() + '1'}] for g in GROUPS}, open(std, 'w'))
+    open(os.path.join(d, 'HADI_FEEDBACK_1.md'), 'w').write('x')
+    A = dict(sha='abc', unit=unit, std=std, catalog=os.path.join(d, 'types'), reference='ref@r1', stage='stamp80', unit_dir=d)
+    def run(text):
+        p = os.path.join(d, 's.md'); open(p, 'w').write(text); return check(p, **A)
+    head = 'sha: abc\nstage: stamp80\nreference: ref@r1\ntranscript: {}\naudio: {}\nvisual: {}\nstructure: {}\nweights: transcript=25,audio=25,visual=25,structure=25\nbelow_reference: {}\nscore: {}\n'
+    clean = head.format(100, 100, 100, 100, 'none', 100) + 'gaps: none\n'
+    assert run(clean) == [], run(clean); ok += 1                                                           # clean 100 passes
+    gapped = head.format(70, 70, 70, 70, 'none', 70) + 'gaps: 2\n- b1 | caption late | [S1] | FIX-A\n- s1 | void too long | [H:HADI_FEEDBACK_1.md] | FIX-A\n'
+    assert run(gapped) == [], run(gapped); ok += 1
+    plants = [
+        clean.replace('score: 100', 'score: 999'),                                                         # 999
+        clean.replace('score: 100', 'score: 080'),                                                         # leading zero
+        clean + 'score: 0\n',                                                                              # two score lines
+        head.format(100, 100, 100, 100, 'none', 100) + 'gaps: 1\n- b1 | x | [S:banana] | NOT-A-TYPE\n',    # banana + fake type, >=80 with gaps
+        head.format(79, 79, 79, 79, 'none', 79) + 'gaps: 1\n- [H:never-said]\n',                         # no beat, no type
+        head.format(70, 70, 70, 70, 'none', 70) + 'gaps: 1\n- b1 | x | [S1] | FIX-A\n1. b2 uncited gap\n2. b3 uncited gap\n',  # hidden numbered gaps
+        head.format(70, 70, 70, 70, 'none', 70) + 'gaps: none\n',                                         # below 80 with no gaps
+        head.format(90, 90, 90, 90, 'b2', 90) + 'gaps: none\n',                                           # cap ignored
+        head.format(70, 70, 70, 70, 'none', 70) + 'gaps: 1\n- b9 | x | [S1] | FIX-A\n',                   # unknown beat
+        head.format(70, 70, 70, 70, 'none', 70) + 'gaps: 1\n- b1 | x | [S1] | COMP-B\n',                  # composite fixing type
+        head.format(70, 70, 70, 70, 'none', 70) + 'gaps: 1\n- b1 | x | [P:3] | FIX-A\n',                  # page with no PDF
+        clean.replace('sha: abc', 'sha: other'),                                                           # wrong sha
+        clean.replace('weights: transcript=25,audio=25,visual=25,structure=25', 'weights: visual=100'),    # weights changed
+        head.format(100, 100, 100, 60, 'none', 100) + 'gaps: none\n',                                     # score != mean
+    ]
+    for i, p in enumerate(plants):
+        assert run(p), f'plant {i} passed'; ok += 1
+    shutil.rmtree(d); print(f'score_check selftest PASS {ok}/{ok}')
+
+
+def arg(a, n, dflt=None): return a[a.index(n) + 1] if n in a else dflt
+
+
+def main(a):
+    if not a or a[0] in ('-h', '--help'): print(__doc__); return 2
+    if a[0] == 'selftest': selftest(); return 0
+    need = ['--sha', '--unit', '--standards', '--catalog', '--reference', '--stage']
+    if any(n not in a for n in need): print(__doc__); return 2
+    try:
+        e = check(a[0], arg(a, '--sha'), arg(a, '--unit'), arg(a, '--standards'), arg(a, '--catalog'), arg(a, '--reference'),
+                  arg(a, '--stage'), arg(a, '--pdf'), arg(a, '--unit-dir'))
+    except (OSError, ValueError) as ex:
+        print(f'score_check: {type(ex).__name__}: {ex}'); return 2
+    for x in e: print('FINDING', x)
+    print('score_check:', 'PASS' if not e else f'{len(e)} finding(s)')
+    return 1 if e else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

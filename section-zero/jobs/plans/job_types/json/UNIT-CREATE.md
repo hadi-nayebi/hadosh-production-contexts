@@ -3,33 +3,33 @@ type_id: UNIT-CREATE
 title: "Create one empty unit file and point to it"
 group: json
 subgroup: containers-A0
-version: 3
+version: 4
 status: draft-for-review
 kind: atomic
 children: []
 owner: lane
 default_lane: builder
-side_chats: ["builder"]  # role; each lead's lanes.yaml maps roles to its own side chats
+side_chats: ["builder"]
 filter_tags: ["json", "container", "unit", "atomic", "no-input"]
-ready_when: "video.json exists"
+ready_when: "VIDEO-CREATE DONE (the video root exists at sha) AND the locked unit list at sha (from TRANSCRIPT_LOCKED, T1) AND no unit file and no pointer exist for this unit"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
-do_not_pick_when: "unit file already exists; video.json missing"
-inputs: ["video.json", "locked transcript unit list (unit id, number, title)"]
-output: "unit-NN.json with empty scenes[] and beats[], shared unit fields (music, grammar) empty, default pause plan; pointer added to video.json in order"
-estimated_minutes: 5
-size_bucket: 5
-kill_at_minutes: 10
+do_not_pick_when: "unit file already exists (`test ! -e` refuses); the root already points to this unit (container_checks no-pointer refuses); video root missing"
+inputs: ["video root @sha", "locked unit list file @sha (unit ids in story order, one per line, written at mint from the locked transcripts)", "unit id, title and include path in scope"]
+output: "<unit_file> = {schema: compartments/3, unit: {id, title, scenes: [], beats: []}} and one {id, include} pointer inserted in /video/units at its story position; nothing else changes"
+estimated_minutes: 6
+size_bucket: 10
+kill_at_minutes: 20
 reviewer: "non-maker"
-review_method: "python3 plans/core/compartments/check_all.py --config <video_config> --allow-missing exits 0, then a non-maker confirms pointer order matches the unit order in the transcript and records yes/no"
+review_method: "python3 plans/core/jobs/container_checks.py pointer <video_json> --id <unit_id> --include <unit_include> --order <unit_list> exits 0 and python3 plans/core/jobs/container_checks.py unit-empty <unit_file> --id <unit_id> --title <unit_title> exits 0; the non-maker reruns both from fresh git"
 film_or_system: film
 skills_to_load: []
 standards_groups: ["structure"]
-instance_fill: ["scope.unit", "target_files=[video.json, unit-NN.json]", "target_paths=[/video/units/<n>]", "may_create_paths=[/ (unit file), /video/units/<n>]", "source=[video.json @sha, TRANSCRIPT_LOCKED unit list @sha]", "resolve={video config, unit file, video json, lead inbox, beat map list, unit file name, unit ids not yet created, and every index token}"]
+instance_fill: ["scope.unit", "source=[video root @sha, locked unit list file @sha]", "target_files=[<video_json>, <unit_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "target_paths=[/video/units]", "may_create_paths=[new file <unit_file> (whole file), /video/units/* (one insert; later indices shift, proven by the pointer --before check)]", "resolve={video_json, unit_file, unit_id, unit_title, unit_include, unit_list, video_config, timing_standards, lead_inbox}"]
 info_flow: "transcript"
 compartment: unit
-deliverables: [{kind: file, path: "<unit_file>", check: "python3 plans/core/compartments/check_all.py --config <video_config> --allow-missing <unit ids not yet created>"}, {kind: json_path, path: "<video json>#/video/units/<i>", check: "python3 plans/core/jobs/json_checks.py eq <video json> /video/units/<i> <unit file name>"}, {kind: hq_note, path: "plans/hq/<lead_inbox>/<instance_id>-submit.md", check: "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "file", "path": "<unit_file>", "check": "python3 plans/core/jobs/container_checks.py unit-empty <unit_file> --id <unit_id> --title <unit_title>"}, {"kind": "json_path", "path": "<video_json>#/video/units", "check": "python3 plans/core/jobs/container_checks.py pointer <video_json> --id <unit_id> --include <unit_include> --order <unit_list> --before $BEFORE_DIR/<video_json>"}, {"kind": "file", "path": "<unit_file>", "check": "python3 plans/core/jobs/container_checks.py bound --config <video_config> --target <unit_file> --unit-id <unit_id>"}, {"kind": "file", "path": "<unit_file>", "check": "python3 plans/core/jobs/container_checks.py empty-play <unit_file> --standards <timing_standards>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/container_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --keys unit_id,title,index,player,created_sha,source_shas --expect empty_play=yes"}]
 hadi_verdict: false
-git_schema: {submit: {commits: [job_file, unit_file, video_file, inbox_file], requires: [may_create_paths], refuses: [beats_or_scenes_filled]}}  # new unit file + one pointer in the video file, same commit
+git_schema: {"submit": {"commits": ["job_file", "unit_file", "video_file", "inbox_file"], "requires": ["may_create_paths"], "refuses": ["beats_or_scenes_filled"]}}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
 reviewed_by: ""
 # ----- instance fields (empty in the type) -----
@@ -49,6 +49,9 @@ redo_of: ""
 deadline: ""
 claimed_by: ""
 claimed_at: ""
+maker_run: ""
+held_since: ""
+held_minutes: 0
 done_at: ""
 own_minutes: ""
 attempts: 0
@@ -57,34 +60,34 @@ attempts: 0
 # UNIT-CREATE — Create one empty unit file and point to it
 
 ## 1. Start
-Create the container for one story unit. The unit owns its beats (flat beats[]) and its scenes (flat scenes[]); each beat later carries scene_id.
+Create the container for one story unit (S3: the unit owns flat scenes[] and beats[]; each beat later carries scene_id). Music stays at video level (no music key in a unit); pauses are beat audio values set by audio types (A2), so the unit carries no pause plan.
 
 If any `source` path is missing or its sha differs: do not start; set `lifecycle: HELD`, `held_on: <exact input>`, seal a BLOCKED note, take other claimable work.
 
 ## 2. Context gathering (before any change)
-1. video.json at head
-2. STRUCTURE_OPTIONS_PROPOSAL.md option C
-3. COMPARTMENT_HIERARCHY.md unit rules
-4. per-video config: default pause standard
+1. <video_json> at head
+2. plans/job_types/json/STRUCTURE_OPTIONS_PROPOSAL.md option C at head
+3. plans/context/COMPARTMENT_HIERARCHY.md unit rules at head
+4. <unit_list> at the source sha (story order)
 
 ## 3. Steps (stamp each step's start time in the job file)
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
-2. Write unit-NN.json: id, title, scenes: [], beats: [], shared: {music: null, grammar: null}, pause_plan: default (2 min).
-3. Insert the pointer into video.json at its position (1 min).
-4. check_all.py + empty-play on both files (1 min).
+2. Claim guard + write (2 min): `test ! -e <unit_file>` and `container_checks.py no-pointer <video_json> --id <unit_id>` exit 0 (else CANCELLED); write <unit_file> exactly as {"schema": "compartments/3", "unit": {"id": <unit_id>, "title": <unit_title>, "scenes": [], "beats": []}}.
+3. Insert {"id": <unit_id>, "include": <unit_include>} into /video/units at the position the locked unit list gives; change nothing else (1 min).
+4. Run unit-empty, pointer (with the before copy), bound (config entry proven to be this file) and empty-play; write the note with unit_id, title, index, player, created_sha, source_shas and `empty_play: yes` (1 min).
 5. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
-- Commit touches exactly `target_files`; the JSON diff stays inside `target_paths` plus `may_create_paths`.
-- unit file exists with scenes[] and beats[] empty
-- video.json pointer at the right index, nothing else changed
-- check_all.py exit 0
+- The submit commit touches exactly `target_files` plus this instance's own job file; the root diff stays inside /video/units (one insert, later indices shifted), the unit file is the one new file.
+- unit-empty exit 0: schema compartments/3, id and title equal the scope, scenes and beats empty, no music, no other keys
+- pointer exit 0: exactly one {id, include}, no duplicate id or include, order follows the locked unit list, every other pointer and root key unchanged
+- bound exit 0 on the created file; empty-play yes recorded in the note
 
 ## 5. Report + git stamp
-Subject: `<instance_id> create unit-NN`
-Trailers: `Job-Type: UNIT-CREATE@v3` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Subject: `<instance_id> create unit file`
+Trailers: `Job-Type: UNIT-CREATE@v4` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.
-- Kill at 10 min from claim: stop, never merge partial work; OPS-QUEUE-REPAIR finds the step and cause, something changes, then reactivate (never unchanged). Killed twice → ESCALATED.
+- Kill at 20 min from claim: stop, never merge partial work; OPS-QUEUE-REPAIR finds the step and cause, something changes, then reactivate (never unchanged). Killed twice → ESCALATED.
 - Review no → REJECTED, `<id>-R` for a different worker. Second failure → ESCALATED (type vs input).

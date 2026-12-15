@@ -3,33 +3,33 @@ type_id: VIDEO-CREATE
 title: "Create the video root file"
 group: json
 subgroup: containers-A0
-version: 3
+version: 4
 status: draft-for-review
 kind: atomic
 children: []
 owner: lane
 default_lane: builder
-side_chats: ["builder"]  # role; each lead's lanes.yaml maps roles to its own side chats
+side_chats: ["builder"]
 filter_tags: ["json", "container", "video", "atomic", "no-input"]
-ready_when: "any time; one per video"
+ready_when: "the per-video config and the standards source exist at sha (OPS-PLAN-DAY DONE for this video) AND no video root file exists for this video"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
-do_not_pick_when: "video.json already exists for this video"
-inputs: ["video slug", "per-video config (paths, unit count, standards)"]
-output: "video.json: ordered unit pointers (empty list), standards block, empty music slot, schema version"
+do_not_pick_when: "the video root file already exists (claim guard `test ! -e` refuses); the config root does not point at the target file"
+inputs: ["per-video config @sha (paths, unit list, root pointer, timing standards file)", "standards source @sha (the four groups transcript, audio, visual, structure)"]
+output: "<video_json> = {schema: compartments/3, video: {units: [], standards: <the four groups copied whole>, music: null}}; nothing else"
 estimated_minutes: 8
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: "non-maker"
-review_method: "python3 plans/core/compartments/check_all.py --config <video_config> --allow-missing exits 0, then a non-maker opens the file in the player (empty-play) and records yes/no"
+review_method: "python3 plans/core/jobs/container_checks.py video-root <video_json> --standards <standards_file> exits 0 and python3 plans/core/jobs/container_checks.py empty-play <video_json> --standards <timing_standards> prints EMPTY-PLAY yes; the non-maker reruns both from fresh git"
 film_or_system: system
 skills_to_load: []
 standards_groups: ["structure"]
-instance_fill: ["scope.video", "target_files=[<video_dir>/video.json]", "may_create_paths=[/]", "source=[per-video config @sha]", "resolve={video config, unit file, video json, lead inbox, beat map list, all unit ids, and every index token}"]
+instance_fill: ["scope.video", "source=[per-video config @sha, standards source @sha]", "target_files=[<video_json>, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "target_paths=[]", "may_create_paths=[/schema, /video, /video/units, /video/standards, /video/music]", "resolve={video_json, video_config, standards_file, timing_standards, lead_inbox}"]
 info_flow: "conversation->standards"
 compartment: video
-deliverables: [{kind: json_path, path: "<video json>#/video/units", check: "python3 plans/core/jobs/json_checks.py len <video json> /video/units --equal 0"}, {kind: json_path, path: "<video json>#/video/standards", check: "python3 plans/core/jobs/json_checks.py len <video json> /video/standards --min 1"}, {kind: file, path: "<video json>", check: "python3 plans/core/compartments/check_all.py --config <video_config> --allow-missing <all unit ids>"}, {kind: hq_note, path: "plans/hq/<lead_inbox>/<instance_id>-submit.md", check: "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "file", "path": "<video_json>", "check": "python3 plans/core/jobs/container_checks.py video-root <video_json> --standards <standards_file>"}, {"kind": "file", "path": "<video_json>", "check": "python3 plans/core/jobs/container_checks.py bound --config <video_config> --target <video_json> --root"}, {"kind": "file", "path": "<video_json>", "check": "python3 plans/core/jobs/container_checks.py empty-play <video_json> --standards <timing_standards>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/container_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --keys player,created_sha,config_sha --expect empty_play=yes"}]
 hadi_verdict: false
-git_schema: {submit: {requires: [may_create_paths], refuses: [unit_files_created]}}  # overrides TEMPLATE default; creates the video file + empty unit pointer list only
+git_schema: {"submit": {"requires": ["may_create_paths"], "refuses": ["unit_files_created"]}}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
 reviewed_by: ""
 # ----- instance fields (empty in the type) -----
@@ -49,6 +49,9 @@ redo_of: ""
 deadline: ""
 claimed_by: ""
 claimed_at: ""
+maker_run: ""
+held_since: ""
+held_minutes: 0
 done_at: ""
 own_minutes: ""
 attempts: 0
@@ -57,32 +60,34 @@ attempts: 0
 # VIDEO-CREATE — Create the video root file
 
 ## 1. Start
-Create the root JSON for one video. It holds only pointers to unit files plus video-wide fields; it never holds beats or film time.
+Create the root JSON for one video (S3: video.json points to unit files). It holds only the empty pointer list, the four standards groups and an empty music slot; never beats, scenes or film time (S2: audio is the only stored time).
 
 If any `source` path is missing or its sha differs: do not start; set `lifecycle: HELD`, `held_on: <exact input>`, seal a BLOCKED note, take other claimable work.
 
 ## 2. Context gathering (before any change)
-1. plans/context/COMPARTMENT_HIERARCHY.md (root rules)
-2. plans/job_types/json/STRUCTURE_OPTIONS_PROPOSAL.md (option C, decided 2026-12-15)
-3. per-video config plans/context/compartments.config.json
+1. plans/context/COMPARTMENT_HIERARCHY.md (root rules) at head
+2. plans/job_types/json/STRUCTURE_OPTIONS_PROPOSAL.md (option C) at head
+3. <video_config> at the source sha (root pointer, unit list, timing standards file)
 4. plans/core/compartments/README.md (generic core; no video names in core)
 
 ## 3. Steps (stamp each step's start time in the job file)
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
-2. Write video.json from the per-video config: schema_version, units: [], standards (timing offsets by name), music: null (4 min).
-3. Run check_all.py on it; expect exit 0, zero findings (1 min).
-4. Load it in the player via scene_load.js: empty video plays without error (1 min).
-5. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
+2. Claim guard (0.5 min): `test ! -e <video_json>` exits 0 and the config root resolves to <video_json>; otherwise CANCELLED (a root exists or the config points elsewhere).
+3. Write <video_json> exactly as {"schema": "compartments/3", "video": {"units": [], "standards": <the transcript, audio, visual and structure groups copied whole from the standards source at sha>, "music": null}} — no schema_version key; timing offsets stay in the timing standards file the config names, never copied into the root (3 min).
+4. Run video-root and bound (check_all core on this file, config root proven equal to the target, a missing root refused) until both exit 0 (1 min).
+5. Run empty-play through the compartment player; write the note with `empty_play: yes`, `player: <player path>`, `created_sha: <blob sha of the new file>`, `config_sha: <config sha>` (1.5 min).
+6. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
-- Commit touches exactly `target_files`; the JSON diff stays inside `target_paths` plus `may_create_paths`.
-- check_all.py exit 0 on video.json
-- scene_load.js loads it with no error
-- no beat, scene or time value stored in video.json
+- The submit commit touches exactly `target_files` plus this instance's own job file; the new root's keys are inside `may_create_paths`; no unit file is created.
+- video-root exit 0: schema compartments/3, units an empty list, standards equal to the source groups, music null, no beats/scenes/time/schema_version anywhere
+- bound exit 0: the config root is this file and the core finds 0 findings on it
+- empty-play yes, recorded in the note with player, created sha and config sha
+- the `Schema-Version` trailer is the commit-stamp schema, not a JSON version; the JSON schema is only `schema: compartments/3`
 
 ## 5. Report + git stamp
-Subject: `<instance_id> create video.json`
-Trailers: `Job-Type: VIDEO-CREATE@v3` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Subject: `<instance_id> create video root`
+Trailers: `Job-Type: VIDEO-CREATE@v4` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

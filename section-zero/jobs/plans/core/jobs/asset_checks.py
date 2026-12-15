@@ -13,6 +13,22 @@
   asset_checks.py record-sha <record> <key> <file>          record's <key> sha must match the real file's sha256
   asset_checks.py ssim <clip> <ref_still> --at S --min V   frame at S resembles the approved still (camera/subject)
   provenance also: --licences a,b,c   licence_name must be in the allow-list; licence_url host must match it
+  owner-fix D (2026-12-15), new subcommands:
+  record-sha-full <record> <key> <file>                    full 64-hex sha equality (no prefix)
+  record-eq <record> --equal 'k=v;k=v'                     exact value equality (no prefix match)
+  min-words <record> --words k:n,k:n                       value has at least n words
+  candidates <file> --min N [--chosen-source URL]          N distinct rejected candidates + exactly one chosen
+  still-ext <image>                                        still-format + codec matches the file extension
+  provenance-strict <rec> --require k,.. --licences a,..   provenance + cc version/path, pixabay/mixkit pages,
+                                                           public-domain proof on the source host, no own-generated
+  edit-record-strict <rec> <clip> --source F [--source-dur S --source-w W --source-h H]
+                                                           edit-record + crop inside source + command tied to record
+  segment-match <source> <clip> --record R --samples N --min V   clip == source[in_s+t] at N points (speed/segment)
+  streams <file> --video N --audio N --other N             exact stream counts
+  render-record <rec> <clip> --range S-E --fps F --min-samples N  range/fps tied to minted values and clip length
+  range-disjoint <rec> --dir D                             no sibling render of the same blend overlaps this range
+  blend-file <file> --sha SHA                              real .blend header, unmodified at the source sha
+  note <file> --instance ID --require k,.. [--words k:n]   submit note names the instance and its result
   asset_checks.py --selftest                               planted good/bad cases
 Bounds come from the video's standards via mint-time tokens; a missing standard stops at mint.
 """
@@ -253,6 +269,346 @@ def record_values(path, numeric=None, patterns=None):
             return False, f"{k} '{vals.get(k, '')}' does not match {pat}"
     return True, "record values ok"
 
+# ---------------------------------------------------------------- owner-fix D additions (2026-12-15)
+# New subcommands/flags only; every earlier behaviour is unchanged.
+
+def _vals(path):
+    vals = {}
+    for line in open(path, encoding="utf-8"):
+        m = re.match(r"^([A-Za-z_][\w]*):\s*(.*?)\s*$", line)
+        if m: vals[m.group(1)] = m.group(2).strip('"\'')
+    return vals
+
+def record_sha_full(record, key, path):
+    # Noema IMG-FIND r5 d6 / VID-BLENDER-RENDER r3 d8: a 12-char prefix passed record-sha.
+    if not os.path.isfile(record): return False, f"missing {record}"
+    if not os.path.isfile(path): return False, f"missing {path}"
+    real = hashlib.sha256(open(path, "rb").read()).hexdigest()
+    claimed = _vals(record).get(key, "").lower()
+    if not re.match(r"^[0-9a-f]{64}$", claimed): return False, f"{key} is not a full 64-hex sha256"
+    if claimed != real: return False, f"{key} {claimed[:12]} != real {real[:12]}"
+    return True, f"{key} full sha matches {real[:12]}"
+
+def record_eq(record, pairs):
+    # Noema IMG-FIND r5 d7: grep -F 'asset_id: A.1' passed 'asset_id: A.1-extra'.
+    if not os.path.isfile(record): return False, f"missing {record}"
+    v = _vals(record)
+    for k, want in pairs:
+        if v.get(k) != want: return False, f"{k} {v.get(k)!r} != {want!r}"
+    return True, f"{len(pairs)} values equal"
+
+def min_words(record, specs):
+    # Noema IMG-FIND r5 d5: fit 'banana', licence_proof 'trust-me' passed.
+    if not os.path.isfile(record): return False, f"missing {record}"
+    v = _vals(record)
+    for k, n in specs:
+        if len(v.get(k, "").split()) < n: return False, f"{k} {v.get(k, '')!r} has fewer than {n} words"
+    return True, "word minimums ok"
+
+def candidates(path, n, chosen_source=None):
+    # Noema IMG-FIND r5 d8: three identical 'candidate: x reject: y' lines passed.
+    # Line shape: 'candidate: <id> | source: <url> | reject: <reason>' (>= n distinct rejects)
+    #             'chosen: <id> | source: <url> | fit: <reason>'          (exactly one)
+    if not os.path.isfile(path): return False, f"missing {path}"
+    rej, cho = [], []
+    for line in open(path, encoding="utf-8"):
+        m = re.match(r"^(candidate|chosen):\s*(\S+)\s*\|\s*source:\s*(\S+)\s*\|\s*(reject|fit):\s*(.+?)\s*$", line)
+        if not m: continue
+        kind, cid, src, lab, why = m.groups()
+        if (kind == "candidate") != (lab == "reject"): return False, f"{kind} line needs {'reject' if kind == 'candidate' else 'fit'}:"
+        if not re.match(r"^https?://[^/\s]+\.[^/\s]+/\S*$", src): return False, f"{cid}: source {src!r} is not a URL"
+        if len(why.split()) < 3: return False, f"{cid}: reason {why!r} has fewer than 3 words"
+        (rej if kind == "candidate" else cho).append((cid, src, why))
+    allc = rej + cho
+    if len(cho) != 1: return False, f"{len(cho)} chosen lines, want exactly 1"
+    if len({c[0] for c in allc}) != len(allc): return False, "candidate ids not distinct"
+    if len({c[1] for c in allc}) != len(allc): return False, "candidate sources not distinct"
+    if len({c[2].lower() for c in rej}) != len(rej): return False, "reject reasons repeated"
+    if len(rej) < n: return False, f"{len(rej)} rejected candidates < {n}"
+    if chosen_source is not None and cho[0][1] != chosen_source: return False, f"chosen source {cho[0][1]} != record source_url"
+    return True, f"{len(rej)} rejected + 1 chosen, all distinct"
+
+EXT_CODECS = {"png": {"png"}, "jpg": {"mjpeg", "jpeg"}, "jpeg": {"mjpeg", "jpeg"}, "webp": {"webp"}}
+
+def still_ext(path):
+    # Noema IMG-FIND r5 d3: png bytes named .jpg and mjpeg named .png passed still-format.
+    ok, msg = still_format(path)
+    if not ok: return ok, msg
+    ext = os.path.splitext(path)[1].lower().lstrip(".")
+    want = EXT_CODECS.get(ext)
+    if not want: return False, f"extension .{ext} not one of {sorted(EXT_CODECS)}"
+    d = probe(path, "stream=codec_name")
+    codec = d["streams"][0].get("codec_name", "")
+    if codec not in want: return False, f"codec {codec} does not match extension .{ext}"
+    # Noema IMG-FIND r5 d4: a raw four-frame mjpeg reports nb_frames N/A; decode and count.
+    # image2 decodes only frame one; the raw mjpeg demuxer counts concatenated JPEG frames.
+    force = ["-f", "mjpeg"] if codec in ("mjpeg", "jpeg") else []
+    r = subprocess.run(["ffprobe", "-v", "error"] + force + ["-count_frames", "-select_streams", "v:0", "-show_entries",
+                        "stream=nb_read_frames", "-of", "csv=p=0", path], capture_output=True, text=True)
+    nf = r.stdout.strip().split(",")[0]
+    if nf != "1": return False, f"decoded {nf or '?'} frames: not one still"
+    return True, f"still {codec} matches .{ext}"
+
+CC_VERSIONS = ("1.0", "2.0", "2.5", "3.0", "4.0")
+STRICT_PATHS = {"pixabay": ("/service/license",), "mixkit": ("/license",)}
+
+def provenance_strict(path, keys, licences):
+    # Noema IMG-FIND r5 d5: licence version 999.0, own-generated with any URL, public-domain with any host passed.
+    ok, msg = provenance(path, keys, licences)
+    if not ok: return ok, msg
+    from urllib.parse import urlparse
+    v = _vals(path); name = v.get("licence_name", "").strip().lower()
+    lu = urlparse(v.get("licence_url", "")); lpath = lu.path.lower()
+    lhost = (lu.hostname or "").lower(); shost = (urlparse(v.get("source_url", "")).hostname or "").lower()
+    if name == "own-generated": return False, "own-generated is not a found licence"
+    if name == "cc0":
+        if not lpath.startswith("/publicdomain/zero/1.0"): return False, f"cc0 licence_url path {lpath} is not /publicdomain/zero/1.0/"
+    elif name.startswith("cc-"):
+        m = re.match(r"^/licenses/([a-z-]+)/([\d.]+)/?$", lpath)
+        if not m or m.group(1) != name[3:] or m.group(2) not in CC_VERSIONS:
+            return False, f"licence_url path {lpath} is not /licenses/{name[3:]}/<{'|'.join(CC_VERSIONS)}>/"
+    elif name in STRICT_PATHS:
+        if not lpath.startswith(STRICT_PATHS[name]): return False, f"{name} licence_url path {lpath} is not its licence page"
+        if shost != lhost and not shost.endswith("." + lhost): return False, f"source host {shost} is not the {name} host"
+    elif name == "public-domain":
+        if not lhost or lhost != shost: return False, f"public-domain proof host {lhost!r} must be the source host {shost!r}"
+    return True, msg + ", strict licence tie ok"
+
+def edit_record_strict(record, clip, source, source_dur=None, sw=None, sh=None, tol=0.15):
+    # Noema VID-EDIT r4 d6/d8/d11: crop 9999:9999:9999:9999 and 'ffmpeg -i /etc/passwd trust-me' passed.
+    ok, msg = edit_record(record, clip, source_dur, tol)
+    if not ok: return ok, msg
+    v = _vals(record); i, o = float(v["in_s"]), float(v["out_s"])
+    crop = v.get("crop", "")
+    if crop != "none":
+        w, h, x, y = (int(p) for p in crop.split(":"))
+        if w <= 0 or h <= 0: return False, f"crop {crop}: zero size"
+        if sw is not None and (x + w > sw or y + h > sh): return False, f"crop {crop} outside source {sw}x{sh}"
+    import shlex
+    try: argv = shlex.split(v.get("ffmpeg_cmd", ""))
+    except ValueError: return False, "ffmpeg_cmd does not parse"
+    def after(flag):
+        return [argv[k + 1] for k, a in enumerate(argv[:-1]) if a == flag]
+    if os.path.basename(source) not in [os.path.basename(p) for p in after("-i")]:
+        return False, f"ffmpeg_cmd input is not the source {os.path.basename(source)}"
+    if os.path.basename(argv[-1]) != os.path.basename(clip): return False, "ffmpeg_cmd output is not the clip file"
+    ss = after("-ss")
+    if len(ss) != 1 or abs(float(ss[0]) - i) > 0.001: return False, f"ffmpeg_cmd -ss {ss} != in_s {i}"
+    to, tt = after("-to"), after("-t")
+    if not ((to and abs(float(to[0]) - o) < 0.001) or (tt and abs(float(tt[0]) - (o - i)) < 0.001)):
+        return False, "ffmpeg_cmd -to/-t does not match out_s"
+    vf = ",".join(after("-vf") + after("-filter:v") + after("-filter_complex"))
+    if re.search(r"setpts|minterpolate|fps=|framerate|tblend|loop|reverse", vf) or after("-r") or after("-itsscale"):
+        return False, "ffmpeg_cmd changes speed/frames (timing belongs in JSON)"
+    if crop != "none" and f"crop={crop}" not in vf: return False, f"ffmpeg_cmd has no crop={crop}"
+    sc = v.get("scale", "")
+    if sc and f"scale={sc.replace('x', ':')}" not in vf and f"scale={sc}" not in vf: return False, f"ffmpeg_cmd has no scale={sc}"
+    return True, msg + ", command tied to record"
+
+def _gray_crop(path, at, crop=None):
+    vf = (f"crop={crop}," if crop and crop != "none" else "") + "scale=480:270,format=gray"
+    r = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{at:.3f}", "-i", path, "-vf", vf, "-frames:v", "1",
+                        "-f", "image2", "-c:v", "png", "-"], capture_output=True)
+    return r.stdout if r.returncode == 0 and r.stdout else None
+
+def segment_match(source, clip, record, samples, min_v):
+    # Noema VID-EDIT r4 d9: a 2x sped clip passed ssim at frame 0 only. Compare N points across
+    # the clip with the source at in_s + same offset (crop applied), so speed or wrong segment fails.
+    v = _vals(record)
+    try: i, o = float(v["in_s"]), float(v["out_s"])
+    except Exception: return False, "record in_s/out_s not numbers"
+    d = probe(clip, "format=duration")
+    try: dur = float(d["format"]["duration"])
+    except Exception: return False, f"no clip duration: {clip}"
+    worst = 1.0
+    for k in range(samples):
+        f = (k + 0.5) / samples; c = f * dur
+        a = _gray_crop(source, i + c, v.get("crop")); b = _gray_crop(clip, c)
+        if a is None or b is None: return False, f"unreadable frame at {c:.2f}s"
+        ta, tb = os.path.join(tempfile.mkdtemp(), "a.png"), None
+        open(ta, "wb").write(a); tb = ta[:-5] + "b.png"; open(tb, "wb").write(b)
+        r = subprocess.run(["ffmpeg", "-v", "info", "-i", ta, "-i", tb, "-lavfi", "ssim", "-f", "null", "-"],
+                           capture_output=True, text=True)
+        m = re.search(r"All:([\d.]+)", r.stderr)
+        if not m: return False, "ssim unreadable"
+        s = float(m.group(1)); worst = min(worst, s)
+        if s < min_v: return False, f"clip t={c:.2f}s vs source t={i + c:.2f}s ssim {s:.3f} < {min_v} (speed change or wrong segment)"
+    return True, f"{samples} points match source segment (worst ssim {worst:.3f})"
+
+def streams(path, nv, na, no):
+    # Noema VID-EDIT r4 d10: a second video or a subtitle stream passed the two ffprobe tests.
+    d = probe(path, "stream=codec_type")
+    if d is None or "streams" not in d: return False, f"unreadable: {path}"
+    t = [s.get("codec_type") for s in d["streams"]]
+    got = (t.count("video"), t.count("audio"), len(t) - t.count("video") - t.count("audio"))
+    if got != (nv, na, no): return False, f"streams video/audio/other {got} != {(nv, na, no)}"
+    return True, f"streams {got} ok"
+
+def _fps(path):
+    d = probe(path, "stream=r_frame_rate,codec_type")
+    try:
+        s = [x for x in d["streams"] if x.get("codec_type") == "video"][0]["r_frame_rate"]
+        a, b = s.split("/"); return float(a) / float(b)
+    except Exception: return None
+
+def render_record(record, clip, rng, fps, min_samples):
+    # Noema VID-BLENDER-RENDER r3 d1/d6/d7: frame_range 250-1, samples 1, render_seconds 0, and a
+    # range unrelated to the clip duration all passed. Tie range + fps to the clip and the minted range.
+    if not os.path.isfile(record): return False, f"missing {record}"
+    v = _vals(record)
+    m = re.match(r"^(\d+)-(\d+)$", v.get("frame_range", ""))
+    if not m: return False, f"frame_range {v.get('frame_range')!r} not N-M"
+    s, e = int(m.group(1)), int(m.group(2))
+    if s >= e: return False, f"frame_range {s}-{e}: start not below end"
+    if v.get("frame_range") != rng: return False, f"frame_range {v.get('frame_range')} != minted range {rng}"
+    try: rf = float(v.get("fps", ""))
+    except ValueError: return False, f"record fps {v.get('fps')!r} not a number"
+    if abs(rf - fps) > 0.01: return False, f"record fps {rf} != minted fps {fps}"
+    cf = _fps(clip)
+    if cf is None or abs(cf - fps) > 0.01: return False, f"clip fps {cf} != minted fps {fps}"
+    d = probe(clip, "format=duration")
+    try: dur = float(d["format"]["duration"])
+    except Exception: return False, f"no clip duration: {clip}"
+    want = (e - s + 1) / fps
+    if abs(dur - want) > 1.5 / fps: return False, f"clip {dur:.3f}s != range {s}-{e} at {fps} fps = {want:.3f}s"
+    try: smp = int(v.get("samples", ""))
+    except ValueError: return False, f"samples {v.get('samples')!r} not an integer"
+    if smp < min_samples: return False, f"samples {smp} < standard {min_samples}"
+    try: rs = float(v.get("render_seconds", ""))
+    except ValueError: return False, "render_seconds not a number"
+    if rs <= 0: return False, f"render_seconds {rs}: no render happened"
+    return True, f"range {s}-{e} @ {fps} fps = clip {dur:.2f}s, samples {smp}"
+
+def range_disjoint(record, folder):
+    # Noema VID-BLENDER-RENDER r3 step 3: two split instances could render the same frames.
+    if not os.path.isfile(record): return False, f"missing {record}"
+    me = _vals(record); m = re.match(r"^(\d+)-(\d+)$", me.get("frame_range", ""))
+    if not m: return False, "frame_range not N-M"
+    s, e = int(m.group(1)), int(m.group(2))
+    for f in sorted(os.listdir(folder)):
+        p = os.path.join(folder, f)
+        if not f.endswith(".render.yaml") or os.path.abspath(p) == os.path.abspath(record): continue
+        o = _vals(p)
+        if o.get("blend_sha") != me.get("blend_sha") or o.get("camera", "") != me.get("camera", ""): continue
+        mm = re.match(r"^(\d+)-(\d+)$", o.get("frame_range", ""))
+        if mm and int(mm.group(1)) <= e and s <= int(mm.group(2)):
+            return False, f"frames {s}-{e} overlap {f} ({o.get('frame_range')}) on the same blend"
+    return True, f"frames {s}-{e} disjoint from sibling renders"
+
+def blend_file(path, sha):
+    # Noema VID-BLENDER-RENDER r3 d8/step 5: a ten-byte text file passed as the blend; nothing re-hashed at seal.
+    if not os.path.isfile(path): return False, f"missing {path}"
+    raw = open(path, "rb").read()
+    head = raw[:7]
+    if head != b"BLENDER" and not (raw[:2] == b"\x1f\x8b" or raw[:4] == b"\x28\xb5\x2f\xfd"):
+        return False, "not a .blend (no BLENDER header, not gzip/zstd-compressed)"
+    real = hashlib.sha256(raw).hexdigest()
+    if not re.match(r"^[0-9a-f]{64}$", sha or ""): return False, "minted source sha is not a full sha256"
+    if real != sha: return False, f"blend sha {real[:12]} != source {sha[:12]} (modified or wrong file)"
+    return True, f"blend unmodified {real[:12]}"
+
+def note(path, instance, keys, words=None):
+    # Noema r3-r5 (IMG-FIND, VID-EDIT, VID-BLENDER-RENDER): a one-letter or whitespace note passed.
+    if not os.path.isfile(path) or os.path.getsize(path) == 0: return False, f"missing or empty {path}"
+    v = _vals(path)
+    if v.get("instance") != instance: return False, f"instance {v.get('instance')!r} != {instance!r}"
+    for k in keys:
+        x = v.get(k, "").strip()
+        if not x or x.lower() in ("null", "none", "todo", "tbd", "?", "x"): return False, f"note key {k} empty"
+    for k, n in (words or []):
+        if len(v.get(k, "").split()) < n: return False, f"note {k} has fewer than {n} words"
+    return True, f"note names {instance} with {len(keys)} keys"
+
+def selftest_fixd(t, d):
+    import shutil
+    rec = os.path.join(d, "fd.yaml"); img = os.path.join(d, "fd.png")
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc=s=640x360", "-frames:v", "1", img], check=True)
+    real = hashlib.sha256(open(img, "rb").read()).hexdigest()
+    open(rec, "w").write(f"image_sha: {real[:12]}\nasset_id: A.1-extra\nplan_row: p0.0\nfit: banana\n")
+    t(not record_sha_full(rec, "image_sha", img)[0], "fixD: 12-char sha prefix refused by record-sha --full")
+    open(rec, "w").write(f"image_sha: {real}\nasset_id: A.1\nplan_row: p0.0\nfit: matches the panel subject and angle\n")
+    t(record_sha_full(rec, "image_sha", img)[0], "fixD: full sha accepted")
+    t(record_eq(rec, [("asset_id", "A.1"), ("plan_row", "p0.0")])[0], "fixD: record-eq exact accepted")
+    open(rec, "a").write("")
+    r2 = os.path.join(d, "fd2.yaml"); open(r2, "w").write("asset_id: A.1-extra\nplan_row: p0.0-extra\nfit: banana\n")
+    t(not record_eq(r2, [("asset_id", "A.1")])[0], "fixD: asset_id A.1-extra refused for A.1")
+    t(not min_words(r2, [("fit", 4)])[0], "fixD: fit banana refused by min-words")
+    t(min_words(rec, [("fit", 4)])[0], "fixD: real fit accepted by min-words")
+    c = os.path.join(d, "c.md")
+    open(c, "w").write("candidate: x reject: y\n" * 3)
+    t(not candidates(c, 3)[0], "fixD: three identical candidate lines refused")
+    good = ("candidate: c1 | source: https://a.example.org/1 | reject: licence is non commercial\n"
+            "candidate: c2 | source: https://b.example.org/2 | reject: wrong angle on subject\n"
+            "candidate: c3 | source: https://c.example.org/3 | reject: too small for frame\n"
+            "chosen: c4 | source: https://d.example.org/4 | fit: matches panel subject closely\n")
+    open(c, "w").write(good)
+    t(candidates(c, 3, "https://d.example.org/4")[0], "fixD: three distinct rejects + one chosen accepted")
+    open(c, "w").write(good.replace("https://b.example.org/2", "https://a.example.org/1"))
+    t(not candidates(c, 3)[0], "fixD: repeated candidate source refused")
+    open(c, "w").write(good.replace("chosen: c4", "candidate: c4").replace("fit: matches", "reject: matches"))
+    t(not candidates(c, 3)[0], "fixD: no chosen line refused")
+    jpg_named_png = os.path.join(d, "fake.png"); shutil.copy(img, os.path.join(d, "fake.jpg"))
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", img, "-f", "mjpeg", jpg_named_png], check=True)
+    t(not still_ext(os.path.join(d, "fake.jpg"))[0], "fixD: png bytes named .jpg refused")
+    t(not still_ext(jpg_named_png)[0], "fixD: mjpeg named .png refused")
+    t(still_ext(img)[0], "fixD: png named .png accepted")
+    four = os.path.join(d, "four.jpg")
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc=s=320x180:r=10", "-frames:v", "4", "-c:v", "mjpeg", "-f", "mjpeg", four], check=True)
+    t(not still_ext(four)[0], "fixD: raw four-frame mjpeg named .jpg refused by decoded frame count (Noema IMG-FIND r5 d4)")
+    keys = ["source_url", "author", "licence_name", "licence_url", "licence_proof", "fit"]
+    al = ["cc0", "cc-by", "cc-by-sa", "pixabay", "mixkit", "own-generated", "public-domain"]
+    base = "source_url: https://commons.example.org/f/1\nauthor: Jane Doe\nlicence_proof: page states licence for reuse\nfit: subject and angle match panel\n"
+    p = os.path.join(d, "pv.yaml")
+    open(p, "w").write(base + "licence_name: cc-by\nlicence_url: https://creativecommons.org/licenses/by/999.0/\n")
+    t(not provenance_strict(p, keys, al)[0], "fixD: cc-by version 999.0 refused (Noema IMG-FIND r5 d5)")
+    open(p, "w").write(base + "licence_name: own-generated\nlicence_url: https://example.com/anything\n")
+    t(not provenance_strict(p, keys, al)[0], "fixD: own-generated on a found image refused")
+    open(p, "w").write(base + "licence_name: public-domain\nlicence_url: https://example.com/anything\n")
+    t(not provenance_strict(p, keys, al)[0], "fixD: public-domain proof on a foreign host refused")
+    open(p, "w").write(base + "licence_name: cc-by\nlicence_url: https://creativecommons.org/licenses/by/4.0/\n")
+    t(provenance_strict(p, keys, al)[0], "fixD: cc-by 4.0 accepted strict")
+    src = os.path.join(d, "src.mp4"); legit = os.path.join(d, "legit.mp4"); fast = os.path.join(d, "fast.mp4")
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc2=s=640x360:r=25:d=10", "-pix_fmt", "yuv420p", src], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-ss", "4", "-i", src, "-t", "3", "-an", legit], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-ss", "4", "-i", src, "-t", "6", "-vf", "setpts=0.5*PTS", "-an", fast], check=True)
+    er = os.path.join(d, "e.edit.yaml")
+    open(er, "w").write("in_s: 4\nout_s: 7\ncrop: none\nscale: 640x360\nffmpeg_cmd: ffmpeg -ss 4 -i src.mp4 -t 3 -vf scale=640:360 -an legit.mp4\n")
+    t(edit_record_strict(er, legit, src, 10, 640, 360)[0], "fixD: strict edit record accepted")
+    t(segment_match(src, legit, er, 4, 0.95)[0], "fixD: legit segment matches source at 4 points")
+    t(not segment_match(src, fast, er, 4, 0.95)[0], "fixD: 2x sped clip refused by segment-match (Noema VID-EDIT r4 d9)")
+    open(er, "w").write("in_s: 4\nout_s: 7\ncrop: 9999:9999:9999:9999\nscale: 640x360\nffmpeg_cmd: ffmpeg -i /etc/passwd trust-me\n")
+    t(not edit_record_strict(er, legit, src, 10, 640, 360)[0], "fixD: fake crop + trust-me command refused")
+    open(er, "w").write("in_s: 4\nout_s: 7\ncrop: none\nscale: 640x360\nffmpeg_cmd: ffmpeg -ss 4 -i src.mp4 -t 3 -vf setpts=0.5*PTS,scale=640:360 legit.mp4\n")
+    t(not edit_record_strict(er, legit, src, 10, 640, 360)[0], "fixD: setpts in the recorded command refused")
+    two = os.path.join(d, "two.mkv")
+    subprocess.run(["ffmpeg", "-v", "error", "-i", legit, "-i", legit, "-map", "0:v", "-map", "1:v", "-c", "copy", two], check=True)
+    t(streams(legit, 1, 0, 0)[0], "fixD: one video, no audio accepted")
+    t(not streams(two, 1, 0, 0)[0], "fixD: second video stream refused (Noema VID-EDIT r4 d10)")
+    rr = os.path.join(d, "x.render.yaml")
+    open(rr, "w").write("blend_sha: aa\nframe_range: 250-1\nfps: 25\nsamples: 1\nrender_seconds: 0\n")
+    t(not render_record(rr, legit, "250-1", 25, 64)[0], "fixD: reversed range / samples 1 / render 0 refused")
+    open(rr, "w").write("blend_sha: aa\nframe_range: 1-9999\nfps: 25\nsamples: 128\nrender_seconds: 40\n")
+    t(not render_record(rr, legit, "1-9999", 25, 64)[0], "fixD: range 1-9999 on a 3s clip refused")
+    open(rr, "w").write("blend_sha: aa\nframe_range: 1-75\nfps: 25\nsamples: 128\nrender_seconds: 40\n")
+    t(render_record(rr, legit, "1-75", 25, 64)[0], "fixD: 75 frames at 25 fps == 3s clip accepted")
+    t(not render_record(rr, legit, "76-150", 25, 64)[0], "fixD: range not the minted range refused")
+    r3 = os.path.join(d, "y.render.yaml"); open(r3, "w").write("blend_sha: aa\nframe_range: 50-120\n")
+    t(not range_disjoint(rr, d)[0], "fixD: overlapping sibling range refused")
+    open(r3, "w").write("blend_sha: aa\nframe_range: 76-150\n")
+    t(range_disjoint(rr, d)[0], "fixD: disjoint sibling range accepted")
+    fb = os.path.join(d, "fake.blend"); open(fb, "wb").write(b"0123456789")
+    t(not blend_file(fb, hashlib.sha256(b"0123456789").hexdigest())[0], "fixD: ten-byte text blend refused")
+    gb = os.path.join(d, "g.blend"); open(gb, "wb").write(b"BLENDER-v402" + b"\0" * 64)
+    gsha = hashlib.sha256(open(gb, "rb").read()).hexdigest()
+    t(blend_file(gb, gsha)[0], "fixD: real-header blend at source sha accepted")
+    open(gb, "ab").write(b"edit")
+    t(not blend_file(gb, gsha)[0], "fixD: modified blend refused at seal")
+    nt = os.path.join(d, "n.md"); open(nt, "w").write("x\n")
+    t(not note(nt, "I-1", ["result", "next"])[0], "fixD: one-letter note refused")
+    open(nt, "w").write("instance: I-1\nresult: image found and every check passed\nnext: ASSET-REGISTER\n")
+    t(note(nt, "I-1", ["result", "next"], [("result", 3)])[0], "fixD: real note accepted")
+
+
 def arg(a, name, cast=float):
     return cast(a[a.index(name) + 1]) if name in a else None
 
@@ -362,6 +718,7 @@ def selftest():
         "licence_url: https://creativecommons.org/licenses/by-nc-nd/4.0/\n")
     t(not provenance(badlic, ["licence_name", "licence_url"], ["cc-by"])[0],
       "cc-by name with by-nc-nd path refused (Noema IMG-FIND r4)")
+    selftest_fixd(t, d)
     print(f"selftest {ok}/{n}"); return 0 if ok == n else 3
 
 def main(a):
@@ -390,6 +747,25 @@ def main(a):
         pat = [(s.split("=", 1)[0], s.split("=", 1)[1])
                for s in (arg(a, "--pattern", str) or "").split(";") if s]
         r = record_values(f, num, pat)
+    elif cmd == "record-sha-full": r = record_sha_full(f, a[2], a[3])
+    elif cmd == "record-eq":
+        r = record_eq(f, [tuple(x.split("=", 1)) for x in (arg(a, "--equal", str) or "").split(";") if x])
+    elif cmd == "min-words":
+        r = min_words(f, [(x.split(":")[0], int(x.split(":")[1])) for x in (arg(a, "--words", str) or "").split(",") if x])
+    elif cmd == "candidates": r = candidates(f, arg(a, "--min", int) or 3, arg(a, "--chosen-source", str))
+    elif cmd == "still-ext": r = still_ext(f)
+    elif cmd == "provenance-strict":
+        r = provenance_strict(f, arg(a, "--require", str).split(","), arg(a, "--licences", str).split(","))
+    elif cmd == "edit-record-strict":
+        r = edit_record_strict(f, a[2], arg(a, "--source", str), arg(a, "--source-dur"), arg(a, "--source-w", int), arg(a, "--source-h", int))
+    elif cmd == "segment-match": r = segment_match(f, a[2], arg(a, "--record", str), arg(a, "--samples", int) or 4, arg(a, "--min"))
+    elif cmd == "streams": r = streams(f, arg(a, "--video", int), arg(a, "--audio", int), arg(a, "--other", int))
+    elif cmd == "render-record": r = render_record(f, a[2], arg(a, "--range", str), arg(a, "--fps"), arg(a, "--min-samples", int))
+    elif cmd == "range-disjoint": r = range_disjoint(f, arg(a, "--dir", str))
+    elif cmd == "blend-file": r = blend_file(f, arg(a, "--sha", str))
+    elif cmd == "note":
+        r = note(f, arg(a, "--instance", str), [k for k in (arg(a, "--require", str) or "").split(",") if k],
+                 [(x.split(":")[0], int(x.split(":")[1])) for x in (arg(a, "--words", str) or "").split(",") if x])
     else: print(__doc__); return 2
     print(("OK " if r[0] else "REFUSED ") + r[1]); return 0 if r[0] else 3
 

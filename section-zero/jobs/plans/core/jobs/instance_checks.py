@@ -1,0 +1,237 @@
+#!/usr/bin/env python3
+"""instance_checks — generic, video-agnostic reads over job instance files (plans/job_instances/*.md)
+for composite closes and claim-time refusals. Written for Noema's r1 reviews of UNIT-JSON and UNIT-SCORE
+(2026-12-15): `jobs.py children --all-done` passed with one child, or one CANCELLED child; claim refusals
+were prose. jobs.py is left unchanged; this script adds the stricter reads.
+
+Usage (exit 0 ok · 1 finding · 2 usage):
+  close   PARENT --expect-types T1,T2,... [--terminal TYPE]
+          children = instances with parent_instance == PARENT. Every child type is in the expected list and
+          every expected type has a child. Children group by (type, scope); each group needs exactly one
+          finished member (DONE/LANDED/CONDENSED) — a CANCELLED/INVALIDATED/REJECTED member never counts as
+          done, an open member refuses, two finished members of one group are duplicates. Every finished
+          child carries a review by a worker other than its maker (review.by != claimed_by). With
+          --terminal, that type is exactly one group and its done_at is the latest of all finished children.
+          --optional T,...: types that may have zero children (e.g. minted only from feedback).
+  sha-match INSTANCE --sha SHA   the instance is finished and one of its source entries carries SHA
+  missing PARENT --expect-types T1,...   expected types with no live child yet (run while waiting HELD)
+  approval UNIT_FILE --parent PARENT [--terminal UNIT-FINAL100]
+          /unit/approval: stage == 100 (int), locked is true, hadi_ref non-empty, sha non-empty and equal to the
+          sha the terminal child was minted to approve (its resolved `/unit/approval/sha <sha>` check), and the
+          terminal child is finished.
+  one-open INSTANCE --key scope.unit[,source,...]
+          claim refusal: no other instance of the same type_id with equal key values that is live or finished
+          (anything but CANCELLED/INVALIDATED/REJECTED/KILLED/ESCALATED).
+  not-maker WORKER --unit U [--json-only]
+          claim refusal: WORKER never claimed an instance scoped to unit U (with --json-only: one whose
+          target_files include a .json file).
+  selftest
+Config: env JOBS_INST_DIR (default plans/job_instances).
+"""
+import glob, json, os, re, shlex, sys, tempfile, shutil
+import yaml
+
+FINISHED = {'DONE', 'LANDED', 'CONDENSED'}
+DEAD = {'CANCELLED', 'INVALIDATED', 'REJECTED'}
+NOT_LIVE = DEAD | {'KILLED', 'ESCALATED'}
+
+
+def inst_dir(): return os.environ.get('JOBS_INST_DIR', 'plans/job_instances')
+
+
+def read(p):
+    t = open(p, encoding='utf-8').read()
+    m = re.match(r'^---\n(.*?)\n---\n?', t, re.S)
+    return (yaml.safe_load(m.group(1)) or {}) if m else {}
+
+
+def all_inst():
+    return [read(p) for p in sorted(glob.glob(os.path.join(inst_dir(), '*.md')))]
+
+
+def get(fm, key):
+    cur = fm
+    for k in key.split('.'):
+        cur = cur.get(k) if isinstance(cur, dict) else None
+    return cur
+
+
+def kids_of(parent):
+    return [fm for fm in all_inst() if fm.get('parent_instance') == parent]
+
+
+def skey(fm):
+    """group = type + scope + source: a re-run on a new source sha (re-score, re-check) is a new group,
+    the same type on the same scope and source twice is a duplicate."""
+    return (fm.get('type_id'), json.dumps({'scope': fm.get('scope') or {}, 'source': fm.get('source') or []}, sort_keys=True, default=str))
+
+
+def close(parent, expect, terminal=None, optional=()):
+    kids, errs = kids_of(parent), []
+    if not kids: return [f'{parent}: no children']
+    types = {k.get('type_id') for k in kids}
+    for t in sorted(types - set(expect) - set(optional)): errs.append(f'child type {t} not in the expected list')
+    for t in expect:
+        if t not in types: errs.append(f'expected child type {t} never minted')
+    groups = {}
+    for k in kids: groups.setdefault(skey(k), []).append(k)
+    for (t, sc), members in sorted(groups.items()):
+        fin = [m for m in members if m.get('lifecycle') in FINISHED]
+        open_ = [m['instance_id'] for m in members if m.get('lifecycle') not in FINISHED | DEAD]
+        if open_: errs.append(f'{t} {sc}: open children {open_}')
+        if not fin: errs.append(f'{t} {sc}: no finished child (cancelled/invalidated/rejected never count)')
+        if len(fin) > 1: errs.append(f'{t} {sc}: duplicate finished children {[m["instance_id"] for m in fin]}')
+        for m in fin:
+            r = m.get('review') or {}
+            if not r.get('by') or r.get('by') == m.get('claimed_by'):
+                errs.append(f'{m["instance_id"]}: no review by a non-maker (review.by={r.get("by")!r}, maker={m.get("claimed_by")!r})')
+    if terminal:
+        tg = [g for g in groups if g[0] == terminal]
+        if len(tg) != 1: errs.append(f'terminal {terminal}: {len(tg)} groups, want exactly 1')
+        fin = [k for k in kids if k.get('lifecycle') in FINISHED]
+        term = [k for k in fin if k.get('type_id') == terminal]
+        others = [k for k in fin if k.get('type_id') != terminal]
+        if term and others:
+            tdone = str(term[0].get('done_at') or '')
+            late = [k['instance_id'] for k in others if str(k.get('done_at') or '') > tdone or not k.get('done_at')]
+            if late or not tdone: errs.append(f'terminal {terminal} finished before {late or "(no done_at)"}')
+    return errs
+
+
+def missing(parent, expect):
+    live = {k.get('type_id') for k in kids_of(parent) if k.get('lifecycle') not in DEAD}
+    return [f'expected child type {t} has no live child' for t in expect if t not in live]
+
+
+def approval(unit_file, parent, terminal='UNIT-FINAL100'):
+    errs = []
+    a = (json.load(open(unit_file)).get('unit') or {}).get('approval')
+    if not isinstance(a, dict): return ['/unit/approval missing']
+    if a.get('stage') != 100 or isinstance(a.get('stage'), bool): errs.append(f'stage {a.get("stage")!r} != 100')
+    if a.get('locked') is not True: errs.append(f'locked {a.get("locked")!r} != true')
+    if not a.get('hadi_ref'): errs.append('hadi_ref missing')
+    term = [k for k in kids_of(parent) if k.get('type_id') == terminal and k.get('lifecycle') in FINISHED]
+    if len(term) != 1: return errs + [f'{len(term)} finished {terminal} children, want 1']
+    want = None
+    for d in term[0].get('deliverables') or []:
+        c = d.get('check', '') if isinstance(d, dict) else ''
+        if '/unit/approval/sha' in c: want = shlex.split(c)[-1]
+    if not want or '<' in want: errs.append(f'{terminal} child carries no resolved approval sha')
+    elif a.get('sha') != want: errs.append(f'approval sha {a.get("sha")!r} != sha {terminal} approved {want!r}')
+    return errs
+
+
+def one_open(iid, keys):
+    me = [fm for fm in all_inst() if fm.get('instance_id') == iid]
+    if len(me) != 1: return [f'{iid}: {len(me)} instance files']
+    me = me[0]; want = [json.dumps(get(me, k), sort_keys=True) for k in keys]
+    clash = [fm['instance_id'] for fm in all_inst() if fm.get('instance_id') != iid and fm.get('type_id') == me.get('type_id')
+             and fm.get('lifecycle') not in NOT_LIVE and [json.dumps(get(fm, k), sort_keys=True) for k in keys] == want]
+    return [f'{me.get("type_id")} already live or finished for {keys}: {clash}'] if clash else []
+
+
+def sha_match(iid, sha):
+    me = [fm for fm in all_inst() if fm.get('instance_id') == iid]
+    if len(me) != 1: return [f'{iid}: {len(me)} instance files']
+    me = me[0]; errs = []
+    if me.get('lifecycle') not in FINISHED: errs.append(f'{iid} is {me.get("lifecycle")}, not finished')
+    shas = [str(x.get('sha')) for x in me.get('source') or [] if isinstance(x, dict) and x.get('sha')]
+    if sha not in shas: errs.append(f'{iid} ran on {shas}, not {sha}')
+    return errs
+
+
+def not_maker(worker, unit, json_only=False):
+    hits = [fm['instance_id'] for fm in all_inst() if fm.get('claimed_by') == worker and get(fm, 'scope.unit') == unit
+            and (not json_only or any(str(f).endswith('.json') for f in fm.get('target_files') or []))]
+    return [f'{worker} is a maker on unit {unit}: {hits}'] if hits else []
+
+
+def selftest():
+    d = tempfile.mkdtemp(); os.environ['JOBS_INST_DIR'] = d; ok = 0
+    def W(iid, **kw):
+        fm = dict(instance_id=iid, **kw)
+        open(os.path.join(d, iid + '.md'), 'w').write('---\n' + yaml.safe_dump(fm) + '---\n')
+    def bad(fn, *a):
+        assert fn(*a), f'{fn.__name__} should refuse'; return 1
+    def good(fn, *a):
+        e = fn(*a); assert not e, e; return 1
+    R = lambda: {'by': 'rev'}
+    exp = ['A', 'B', 'FIN']
+    W('P', type_id='UNIT-JSON', scope={'unit': 'u1'}, lifecycle='HELD')
+    # UNIT-JSON r1 plant: exactly one DONE terminal child, the others never minted
+    W('c3', type_id='FIN', parent_instance='P', scope={'unit': 'u1'}, lifecycle='DONE', claimed_by='w3', review=R(), done_at='2026-01-01T03:00:00')
+    ok += bad(close, 'P', exp, 'FIN')
+    W('c3', type_id='FIN', parent_instance='P', scope={'unit': 'u1'}, lifecycle='CANCELLED', claimed_by='w3', review=R(), done_at='2026-01-01T03:00:00')
+    ok += bad(close, 'P', exp, 'FIN')                                                         # single CANCELLED child
+    W('c1', type_id='A', parent_instance='P', scope={'unit': 'u1', 'beat': 'b1'}, lifecycle='DONE', claimed_by='w1', review=R(), done_at='2026-01-01T01:00:00')
+    W('c2', type_id='B', parent_instance='P', scope={'unit': 'u1'}, lifecycle='DONE', claimed_by='w2', review=R(), done_at='2026-01-01T02:00:00')
+    W('c3', type_id='FIN', parent_instance='P', scope={'unit': 'u1'}, lifecycle='DONE', claimed_by='w3', review=R(), done_at='2026-01-01T03:00:00',
+      deliverables=[{'check': 'python3 plans/core/jobs/json_checks.py eq u.json /unit/approval/sha abc123'}])
+    ok += good(close, 'P', exp, 'FIN')
+    W('c2b', type_id='B', parent_instance='P', scope={'unit': 'u1'}, lifecycle='DONE', claimed_by='w4', review=R(), done_at='2026-01-01T02:30:00')
+    ok += bad(close, 'P', exp, 'FIN'); os.remove(os.path.join(d, 'c2b.md'))                  # duplicate per type+scope
+    W('c2', type_id='B', parent_instance='P', scope={'unit': 'u1'}, lifecycle='DONE', claimed_by='w2', review=R(), done_at='2026-01-01T04:00:00')
+    ok += bad(close, 'P', exp, 'FIN')                                                         # terminal finished before a sibling
+    W('c2', type_id='B', parent_instance='P', scope={'unit': 'u1'}, lifecycle='DONE', claimed_by='w2', review={'by': 'w2'}, done_at='2026-01-01T02:00:00')
+    ok += bad(close, 'P', exp, 'FIN')                                                         # maker reviewed own child
+    W('c2', type_id='B', parent_instance='P', scope={'unit': 'u1'}, lifecycle='REJECTED', claimed_by='w2', review=R(), done_at='2026-01-01T02:00:00')
+    W('c2-R', type_id='B', parent_instance='P', scope={'unit': 'u1'}, lifecycle='DONE', claimed_by='w5', review=R(), done_at='2026-01-01T02:10:00', redo_of='c2')
+    ok += good(close, 'P', exp, 'FIN')                                                        # rejected + redo DONE closes
+    W('c9', type_id='ZZZ', parent_instance='P', scope={'unit': 'u1'}, lifecycle='DONE', claimed_by='w9', review=R(), done_at='2026-01-01T01:00:00')
+    ok += bad(close, 'P', exp, 'FIN')                                                         # unexpected child type
+    W('c9', type_id='ZZZ', parent_instance='P', scope={'unit': 'u1'}, lifecycle='DONE', claimed_by='w9', review=R(), done_at='2026-01-01T01:00:00')
+    ok += good(close, 'P', exp, 'FIN', ['ZZZ']); os.remove(os.path.join(d, 'c9.md'))         # optional type allowed
+    W('c1b', type_id='A', parent_instance='P', scope={'unit': 'u1', 'beat': 'b1'}, source=[{'path': 'u', 'sha': 'new'}], lifecycle='DONE', claimed_by='w1', review=R(), done_at='2026-01-01T01:30:00')
+    ok += good(close, 'P', exp, 'FIN'); os.remove(os.path.join(d, 'c1b.md'))                 # re-run on a new sha is not a duplicate
+    W('JC', type_id='JSON-CHECK', source=[{'path': 'u.json', 'sha': 's1'}], lifecycle='DONE')
+    ok += good(sha_match, 'JC', 's1'); ok += bad(sha_match, 'JC', 's2')
+    ok += good(missing, 'P', exp); ok += bad(missing, 'P', exp + ['C'])
+    # approval (UNIT-JSON deliverable 2 plants)
+    u = os.path.join(d, 'u.json')
+    json.dump({'unit': {'approval': {'stage': 100, 'locked': True, 'hadi_ref': 'm1', 'sha': 'abc123'}}}, open(u, 'w'))
+    ok += good(approval, u, 'P', 'FIN')
+    json.dump({'unit': {'approval': {'stage': 100, 'locked': False}}}, open(u, 'w'))
+    ok += bad(approval, u, 'P', 'FIN')                                                        # stage 100, locked false, no hadi_ref/sha
+    json.dump({'unit': {'approval': {'stage': '100', 'locked': True, 'hadi_ref': 'm1', 'sha': 'abc123'}}}, open(u, 'w'))
+    ok += bad(approval, u, 'P', 'FIN')                                                        # string stage
+    json.dump({'unit': {'approval': {'stage': 100, 'locked': True, 'hadi_ref': 'm1', 'sha': 'zzz'}}}, open(u, 'w'))
+    ok += bad(approval, u, 'P', 'FIN')                                                        # sha not the approved one
+    # one-open / not-maker
+    W('P2', type_id='UNIT-JSON', scope={'unit': 'u1'}, lifecycle='CLAIMABLE')
+    ok += bad(one_open, 'P2', ['scope.unit'])
+    W('P', type_id='UNIT-JSON', scope={'unit': 'u1'}, lifecycle='CANCELLED')
+    ok += good(one_open, 'P2', ['scope.unit'])
+    W('S1', type_id='UNIT-SCORE', scope={'unit': 'u1'}, source=[{'path': 'u.json', 'sha': 's1'}], lifecycle='DONE')
+    W('S2', type_id='UNIT-SCORE', scope={'unit': 'u1'}, source=[{'path': 'u.json', 'sha': 's1'}], lifecycle='CLAIMABLE')
+    W('S3', type_id='UNIT-SCORE', scope={'unit': 'u1'}, source=[{'path': 'u.json', 'sha': 's2'}], lifecycle='CLAIMABLE')
+    ok += bad(one_open, 'S2', ['scope.unit', 'source']); ok += good(one_open, 'S3', ['scope.unit', 'source'])
+    W('J1', type_id='BEAT-TEXT-FILL', scope={'unit': 'u1'}, claimed_by='scorer', target_files=['u.json'], lifecycle='DONE')
+    ok += bad(not_maker, 'scorer', 'u1', True); ok += good(not_maker, 'other', 'u1', True); ok += good(not_maker, 'scorer', 'u2', True)
+    shutil.rmtree(d); print(f'instance_checks selftest PASS {ok}/{ok}')
+
+
+def arg(a, n, dflt=None): return a[a.index(n) + 1] if n in a else dflt
+
+
+def main(a):
+    if not a or a[0] in ('-h', '--help'): print(__doc__); return 2
+    c = a[0]
+    try:
+        if c == 'selftest': selftest(); return 0
+        lst = lambda n: [x for x in (arg(a, n, '') or '').split(',') if x]
+        if c == 'close': e = close(a[1], lst('--expect-types'), arg(a, '--terminal'), lst('--optional'))
+        elif c == 'missing': e = missing(a[1], lst('--expect-types'))
+        elif c == 'approval': e = approval(a[1], arg(a, '--parent'), arg(a, '--terminal', 'UNIT-FINAL100'))
+        elif c == 'one-open': e = one_open(a[1], lst('--key'))
+        elif c == 'sha-match': e = sha_match(a[1], arg(a, '--sha'))
+        elif c == 'not-maker': e = not_maker(a[1], arg(a, '--unit'), '--json-only' in a)
+        else: print(__doc__); return 2
+    except (OSError, ValueError, IndexError) as ex:
+        print(f'{c}: {type(ex).__name__}: {ex}'); return 2
+    for x in e: print('FINDING', x)
+    print(f'{c}: {"PASS" if not e else str(len(e)) + " finding(s)"}')
+    return 1 if e else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

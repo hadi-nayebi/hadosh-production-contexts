@@ -1,193 +1,224 @@
 {
- "_about": "DRAFT (Hadi 2026-12-15 02:05). Project standards collected from conversation, grouped in a few categories. Goes into video.json under standards{} once the plan is approved. A job type names the GROUPS it needs (standards_groups); the pickup script injects the whole group. Each entry: id, rule, source (Hadi's words/date). LEVELS (Hadi 02:07): video.json standards{} for the whole film; a unit file may carry its own standards{} with the same groups, extracted from that unit's approved PDF; the pickup script APPENDS unit standards after the video's (context, not replacement). A beat-level standards{} is allowed but rare; unit level is preferred.",
- "transcript": [
-  {
-   "id": "T1",
-   "rule": "All 14 unit transcripts are locked; changes enter only as A/B alternates and never block building.",
-   "source": "Hadi 2026-12-13 06:58"
-  },
-  {
-   "id": "T2",
-   "rule": "Narration adds meaning; the picture carries motion. Recall phrases echo the earlier exact wording. Reveals are slow and planted. Truth beats symmetry. No repetition.",
-   "source": "Hadi, unit rounds 2026-12-12/13"
-  },
-  {
-   "id": "T3",
-   "rule": "Never claim 12,000 years of writing: 'Five thousand years of writing. Twelve thousand dimensions leave room for all of it.'",
-   "source": "Hadi, B104.5"
-  },
-  {
-   "id": "T4",
-   "rule": "Transformers are mentioned once and never equated with all language models.",
-   "source": "Hadi"
-  }
- ],
- "audio": [
-  {
-   "id": "A1",
-   "rule": "Ravi TTS everywhere until Hadi calls the final run; then Hadi's clone swaps in one take for one.",
-   "source": "Hadi 2026-12-13"
-  },
-  {
-   "id": "A2",
-   "rule": "One take per beat; pauses are JSON values; one continuous music track, bar-edited, ducking under speech.",
-   "source": "Hadi 2026-12-13"
-  },
-  {
-   "id": "A3",
-   "rule": "No sound effects except the shutter at B033 print and B040.",
-   "source": "Hadi"
-  },
-  {
-   "id": "A4",
-   "rule": "Ear checks are final-run work, never a gate; machine checks (provenance, loudness about -23 LUFS, peak -1 dBTP) gate every link.",
-   "source": "Hadi 2026-12-14 13:04-13:16"
-  },
-  {
-   "id": "A5",
-   "rule": "A found music track is at least this long so bar-editing can cover the film without obvious loops.",
-   "key": "music_min_seconds",
-   "value": 120,
-   "source": "proposed default, Ravi 2026-12-15 (revertible; music is bar-edited per A-rule, so a found track needs a loopable body, not full runtime)"
-  },
-  {
-   "id": "A6",
-   "rule": "A single sound effect is short: at most this many seconds.",
-   "key": "sfx_max_seconds",
-   "value": 5,
-   "source": "proposed default, Ravi 2026-12-15 (revertible)"
-  },
-  {
-   "id": "A8",
-   "rule": "Found audio has real signal: mean volume above this dBFS (silence refused).",
-   "key": "audio_min_mean_db",
-   "value": -45,
-   "source": "proposed default, Ravi 2026-12-15 after Noema checker break (revertible)"
-  },
-  {
-   "id": "A10",
-   "rule": "A found track or sfx source must sit in this integrated-loudness range before mixing (the mix itself targets about -23 LUFS).",
-   "key": "found_audio_lufs",
-   "value": [
-    -30,
-    -8
-   ],
-   "source": "proposed default, Ravi 2026-12-15 after Noema AUD-MUSIC-FIND review (revertible)"
-  },
-  {
-   "id": "A11",
-   "rule": "A found audio source must not clip: true peak at most this.",
-   "key": "found_audio_tp_max",
-   "value": 0,
-   "source": "proposed default, Ravi 2026-12-15 after Noema AUD-MUSIC-FIND review (revertible)"
-  }
- ],
- "visual": [
-  {
-   "id": "V1",
-   "rule": "Every local space is an object with 13 arrows; every switch from a local view to the fourth dimension uses 13 directions. All 13 labelled early, 5-8 labels later.",
-   "source": "Hadi"
-  },
-  {
-   "id": "V2",
-   "rule": "Real 3D geometry only: no 2D fans, flat planes or pretend 3D. Duplicate images shown once.",
-   "source": "Hadi"
-  },
-  {
-   "id": "V3",
-   "rule": "Pulses on the stressed onset, once per mention, at least 0.5 s apart, only for named on-screen items. No glints.",
-   "source": "Hadi"
-  },
-  {
-   "id": "V4",
-   "rule": "1D items are die-cut stickers: cream, shadow, float.",
-   "source": "Hadi"
-  },
-  {
-   "id": "V5",
-   "rule": "PDF panels use one generated comic/collage image style from one stable prompt; lettering is Noema's handwritten dyslexia-friendly style, toned down, at most two balloons, never covering the picture.",
-   "source": "Hadi 2026-12-14"
-  },
-  {
-   "id": "V6",
-   "rule": "Background belongs to the scene; the void is the background's invisible state, a JSON decision.",
-   "source": "Hadi 2026-12-14 18:56"
-  },
-  {
-   "id": "V7",
-   "rule": "Unit PDF pages use a 2x2 grid: at most 4 panels per page.",
-   "key": "panels_per_page",
-   "value": 4,
-   "source": "unit PDF format of approved Units 1-5"
-  },
-  {
-   "id": "V8",
-   "rule": "Images entering the film are at least the render frame size.",
-   "key": "image_min_px",
-   "value": [
-    1920,
-    1080
-   ],
-   "source": "proposed default, Ravi 2026-12-15 (render frame; revertible)"
-  },
-  {
-   "id": "V9",
-   "rule": "Every generated image carries provenance with these keys, each non-empty.",
-   "key": "image_provenance_keys",
-   "value": "prompt,model,seed_or_id,plan_row,cite",
-   "source": "proposed default, Ravi 2026-12-15"
-  },
-  {
-   "id": "V10",
-   "rule": "Images carry real content: grey-level std-dev at least this (blank/flat frames refused).",
-   "key": "image_min_std",
-   "value": 12,
-   "source": "proposed default, Ravi 2026-12-15 after Noema checker break (revertible)"
-  },
-  {
-   "id": "V11",
-   "rule": "Video checks sample this many evenly spaced frames; every frame must pass the content check.",
-   "key": "video_check_samples",
-   "value": 8,
-   "source": "proposed default, Ravi 2026-12-15 after Noema review r2 (revertible)"
-  },
-  {
-   "id": "V12",
-   "rule": "A Blender render must resemble its approved still (same camera/subject): SSIM at the still frame at least this.",
-   "key": "render_ref_min_ssim",
-   "value": 0.6,
-   "source": "proposed default, Ravi 2026-12-15 after Noema review r2 (revertible)"
-  }
- ],
- "structure": [
-  {
-   "id": "S1",
-   "rule": "Every decision lives in JSON or assets; the HTML compiler is video-agnostic. If it is not in the JSON, it doesn't exist.",
-   "source": "Hadi 2026-12-09"
-  },
-  {
-   "id": "S2",
-   "rule": "Audio is the only stored time; every visual time is an anchor plus a named offset inside the same unit.",
-   "source": "Hadi 2026-12-14"
-  },
-  {
-   "id": "S3",
-   "rule": "video.json points to unit files; inside a unit, flat scenes[] and beats[] linked by beat.scene_id.",
-   "source": "Hadi 2026-12-15 01:08"
-  },
-  {
-   "id": "S4",
-   "rule": "Licences any found media (audio, image, video) may carry; licence_url must be on that licence host. Moved from A9 2026-12-15: media-general, not audio.",
-   "key": "licence_allow",
-   "value": "cc0,cc-by,cc-by-sa,pixabay,mixkit",
-   "source": "proposed default, Ravi 2026-12-15 after Noema checker break (revertible)"
-  },
-  {
-   "id": "S5",
-   "rule": "Provenance keys every found media file (audio, image, video) records. Moved from A7 (audio_provenance_keys) 2026-12-15 after Noema review: image types were reading an audio-named key.",
-   "key": "found_provenance_keys",
-   "value": "source_url,author,licence_name,licence_url,licence_proof,fit",
-   "source": "Noema review 2026-12-15 07:24 (link alone is not proof)"
-  }
- ]
+  "_about": "DRAFT (Hadi 2026-12-15 02:05). Project standards collected from conversation, grouped in a few categories. Goes into video.json under standards{} once the plan is approved. A job type names the GROUPS it needs (standards_groups); the pickup script injects the whole group. Each entry: id, rule, source (Hadi's words/date). LEVELS (Hadi 02:07): video.json standards{} for the whole film; a unit file may carry its own standards{} with the same groups, extracted from that unit's approved PDF; the pickup script APPENDS unit standards after the video's (context, not replacement). A beat-level standards{} is allowed but rare; unit level is preferred.",
+  "transcript": [
+    {
+      "id": "T1",
+      "rule": "All 14 unit transcripts are locked; changes enter only as A/B alternates and never block building.",
+      "source": "Hadi 2026-12-13 06:58"
+    },
+    {
+      "id": "T2",
+      "rule": "Narration adds meaning; the picture carries motion. Recall phrases echo the earlier exact wording. Reveals are slow and planted. Truth beats symmetry. No repetition.",
+      "source": "Hadi, unit rounds 2026-12-12/13"
+    },
+    {
+      "id": "T3",
+      "rule": "Never claim 12,000 years of writing: 'Five thousand years of writing. Twelve thousand dimensions leave room for all of it.'",
+      "source": "Hadi, B104.5"
+    },
+    {
+      "id": "T4",
+      "rule": "Transformers are mentioned once and never equated with all language models.",
+      "source": "Hadi"
+    }
+  ],
+  "audio": [
+    {
+      "id": "A1",
+      "rule": "Ravi TTS everywhere until Hadi calls the final run; then Hadi's clone swaps in one take for one.",
+      "source": "Hadi 2026-12-13"
+    },
+    {
+      "id": "A2",
+      "rule": "One take per beat; pauses are JSON values; one continuous music track, bar-edited, ducking under speech.",
+      "source": "Hadi 2026-12-13"
+    },
+    {
+      "id": "A3",
+      "rule": "No sound effects except the shutter at B033 print and B040.",
+      "source": "Hadi"
+    },
+    {
+      "id": "A4",
+      "rule": "Ear checks are final-run work, never a gate; machine checks (provenance, loudness about -23 LUFS, peak -1 dBTP) gate every link.",
+      "source": "Hadi 2026-12-14 13:04-13:16"
+    },
+    {
+      "id": "A5",
+      "rule": "A found music track is at least this long so bar-editing can cover the film without obvious loops.",
+      "key": "music_min_seconds",
+      "value": 120,
+      "source": "proposed default, Ravi 2026-12-15 (revertible; music is bar-edited per A-rule, so a found track needs a loopable body, not full runtime)"
+    },
+    {
+      "id": "A6",
+      "rule": "A single sound effect is short: at most this many seconds.",
+      "key": "sfx_max_seconds",
+      "value": 5,
+      "source": "proposed default, Ravi 2026-12-15 (revertible)"
+    },
+    {
+      "id": "A8",
+      "rule": "Found audio has real signal: mean volume above this dBFS (silence refused).",
+      "key": "audio_min_mean_db",
+      "value": -45,
+      "source": "proposed default, Ravi 2026-12-15 after Noema checker break (revertible)"
+    },
+    {
+      "id": "A10",
+      "rule": "A found track or sfx source must sit in this integrated-loudness range before mixing (the mix itself targets about -23 LUFS).",
+      "key": "found_audio_lufs",
+      "value": [
+        -30,
+        -8
+      ],
+      "source": "proposed default, Ravi 2026-12-15 after Noema AUD-MUSIC-FIND review (revertible)"
+    },
+    {
+      "id": "A11",
+      "rule": "A found audio source must not clip: true peak at most this.",
+      "key": "found_audio_tp_max",
+      "value": 0,
+      "source": "proposed default, Ravi 2026-12-15 after Noema AUD-MUSIC-FIND review (revertible)"
+    },
+    {
+      "id": "A12",
+      "rule": "pause_after_s between two beats sits inside this range in seconds; the last beat of a unit carries none (it precedes nothing).",
+      "key": "pause_after_range_s",
+      "value": [
+        0.0,
+        2.0
+      ],
+      "source": "proposed default, Ravi 2026-12-15 after Noema UNIT-AUDIO-FEEL r1 (revertible)"
+    },
+    {
+      "id": "A13",
+      "rule": "Voice label every linked take's manifest provenance must carry at the current run stage (A1): Ravi TTS until Hadi calls the final run, then his clone.",
+      "key": "current_voice",
+      "value": "ravi-tts",
+      "source": "A1 (Hadi 2026-12-13) as a machine value, Ravi 2026-12-15 after Noema BEAT-AUDIO-LINK r1"
+    }
+  ],
+  "visual": [
+    {
+      "id": "V1",
+      "rule": "Every local space is an object with 13 arrows; every switch from a local view to the fourth dimension uses 13 directions. All 13 labelled early, 5-8 labels later.",
+      "source": "Hadi"
+    },
+    {
+      "id": "V2",
+      "rule": "Real 3D geometry only: no 2D fans, flat planes or pretend 3D. Duplicate images shown once.",
+      "source": "Hadi"
+    },
+    {
+      "id": "V3",
+      "rule": "Pulses on the stressed onset, once per mention, at least 0.5 s apart, only for named on-screen items. No glints.",
+      "source": "Hadi"
+    },
+    {
+      "id": "V4",
+      "rule": "1D items are die-cut stickers: cream, shadow, float.",
+      "source": "Hadi"
+    },
+    {
+      "id": "V5",
+      "rule": "PDF panels use one generated comic/collage image style from one stable prompt; lettering is Noema's handwritten dyslexia-friendly style, toned down, at most two balloons, never covering the picture.",
+      "source": "Hadi 2026-12-14"
+    },
+    {
+      "id": "V6",
+      "rule": "Background belongs to the scene; the void is the background's invisible state, a JSON decision.",
+      "source": "Hadi 2026-12-14 18:56"
+    },
+    {
+      "id": "V7",
+      "rule": "Unit PDF pages use a 2x2 grid: at most 4 panels per page.",
+      "key": "panels_per_page",
+      "value": 4,
+      "source": "unit PDF format of approved Units 1-5"
+    },
+    {
+      "id": "V8",
+      "rule": "Images entering the film are at least the render frame size.",
+      "key": "image_min_px",
+      "value": [
+        1920,
+        1080
+      ],
+      "source": "proposed default, Ravi 2026-12-15 (render frame; revertible)"
+    },
+    {
+      "id": "V9",
+      "rule": "Every generated image carries provenance with these keys, each non-empty.",
+      "key": "image_provenance_keys",
+      "value": "prompt,model,seed_or_id,plan_row,cite",
+      "source": "proposed default, Ravi 2026-12-15"
+    },
+    {
+      "id": "V10",
+      "rule": "Images carry real content: grey-level std-dev at least this (blank/flat frames refused).",
+      "key": "image_min_std",
+      "value": 12,
+      "source": "proposed default, Ravi 2026-12-15 after Noema checker break (revertible)"
+    },
+    {
+      "id": "V11",
+      "rule": "Video checks sample this many evenly spaced frames; every frame must pass the content check.",
+      "key": "video_check_samples",
+      "value": 8,
+      "source": "proposed default, Ravi 2026-12-15 after Noema review r2 (revertible)"
+    },
+    {
+      "id": "V12",
+      "rule": "A Blender render must resemble its approved still (same camera/subject): SSIM at the still frame at least this.",
+      "key": "render_ref_min_ssim",
+      "value": 0.6,
+      "source": "proposed default, Ravi 2026-12-15 after Noema review r2 (revertible)"
+    },
+    {
+      "id": "V13",
+      "rule": "An edited clip matches its source segment (same pixels re-encoded) at every sampled point: per-point SSIM at least this; a speed change or another segment falls below.",
+      "key": "edit_segment_min_ssim",
+      "value": 0.95,
+      "source": "proposed default, Ravi 2026-12-15 after Noema VID-EDIT r4 (legit re-encode measured 0.997, 2x speed 0.84-0.89; revertible)"
+    },
+    {
+      "id": "V14",
+      "rule": "A Blender render records at least this many samples (Cycles); fewer is not a production render.",
+      "key": "render_min_samples",
+      "value": 64,
+      "source": "proposed default, Ravi 2026-12-15 after Noema VID-BLENDER-RENDER r3 (revertible)"
+    }
+  ],
+  "structure": [
+    {
+      "id": "S1",
+      "rule": "Every decision lives in JSON or assets; the HTML compiler is video-agnostic. If it is not in the JSON, it doesn't exist.",
+      "source": "Hadi 2026-12-09"
+    },
+    {
+      "id": "S2",
+      "rule": "Audio is the only stored time; every visual time is an anchor plus a named offset inside the same unit.",
+      "source": "Hadi 2026-12-14"
+    },
+    {
+      "id": "S3",
+      "rule": "video.json points to unit files; inside a unit, flat scenes[] and beats[] linked by beat.scene_id.",
+      "source": "Hadi 2026-12-15 01:08"
+    },
+    {
+      "id": "S4",
+      "rule": "Licences any found media (audio, image, video) may carry; licence_url must be on that licence host. Moved from A9 2026-12-15: media-general, not audio.",
+      "key": "licence_allow",
+      "value": "cc0,cc-by,cc-by-sa,pixabay,mixkit",
+      "source": "proposed default, Ravi 2026-12-15 after Noema checker break (revertible)"
+    },
+    {
+      "id": "S5",
+      "rule": "Provenance keys every found media file (audio, image, video) records. Moved from A7 (audio_provenance_keys) 2026-12-15 after Noema review: image types were reading an audio-named key.",
+      "key": "found_provenance_keys",
+      "value": "source_url,author,licence_name,licence_url,licence_proof,fit",
+      "source": "Noema review 2026-12-15 07:24 (link alone is not proof)"
+    }
+  ]
 }

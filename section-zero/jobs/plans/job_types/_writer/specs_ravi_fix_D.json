@@ -1,0 +1,592 @@
+[
+ {
+  "id": "BEAT-AUDIO-LINK",
+  "title": "Link one beat's voice take and word timings",
+  "group": "json",
+  "sub": "audio-line",
+  "version": 3,
+  "kind": "atomic",
+  "children": [],
+  "owner": "lane",
+  "lane": "builder",
+  "chats": [
+   "builder"
+  ],
+  "tags": [
+   "json",
+   "audio-line",
+   "beat",
+   "atomic",
+   "link",
+   "transcript-ready"
+  ],
+  "ready": "BEAT-TEXT-FILL instance for this beat and AUD-VOICE-TAKE + AUD-WORD-ONSETS instances for its take DONE at their source shas, AND `python3 plans/core/jobs/audio_checks.py ready-link <unit_file> <beat_id> --manifest <take_manifest> --entry <take_entry>` exits 0 at claim, AND the audio standards carry current_voice (A13)",
+  "nopick": "ready-link refuses (take not registered, beat text empty, provenance missing); current_voice standard missing (STOP); final-run clone takes before Hadi calls the final run (current_voice decides); a beat silent by the approved plan (nothing to link)",
+  "inputs": [
+   "take manifest @sha: entry {take, take_sha256, take_dur_s, transcript, words{take_sha256, items}, provenance{source, generator, voice}}",
+   "unit file @sha with the beat's filled text",
+   "audio standards (A1, A2, A13)",
+   "transcript group (beat text is the locked transcript)"
+  ],
+  "output": "beat.audio = {take, take_sha256, take_dur_s, lead_s, tail_s, transcript, words: {take_sha256, items}} copied exactly from the manifest entry (compartments/3 speech shape; silent_s removed)",
+  "est": 6,
+  "reviewer": "non-maker",
+  "review": "every deliverable exits 0; a non-maker reruns the audio_checks link command and records yes/no with the manifest entry id in the review commit (jobs.py review --evidence); voice identity is mechanical against current_voice, the ear verdict stays final-run only",
+  "fs": "film",
+  "skills": [],
+  "std": [
+   "audio",
+   "structure",
+   "transcript"
+  ],
+  "fill": [
+   "scope.unit",
+   "scope.beat",
+   "source=[<take_manifest> @sha, <unit_file> @sha]",
+   "target_files=[<unit_file>, plans/job_instances/<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "target_paths=[/unit/beats/<beat_index>/audio]",
+   "may_create_paths=[/unit/beats/<beat_index>/audio]",
+   "resolve={video_config, unit_file, take_manifest, take_entry=manifest entry id of this beat's take, take_root=video config take_root, beat_id=scope.beat, beat_index=stdout of `python3 plans/core/jobs/audio_checks.py beat-index <unit_file> <beat_id>` at mint (never typed by hand), current_voice=standards.audio.current_voice (A13), lead_inbox}"
+  ],
+  "flow": "assets->JSON",
+  "comp": "beat",
+  "deliv": [
+   {
+    "kind": "json_path",
+    "path": "<unit_file>#/unit/beats/<beat_index>/audio",
+    "check": "python3 plans/core/jobs/audio_checks.py link <unit_file> <beat_id> --manifest <take_manifest> --entry <take_entry> --voice <current_voice> --take-root <take_root>"
+   },
+   {
+    "kind": "json_path",
+    "path": "<unit_file>#/unit/beats/<beat_index>",
+    "check": "bash -c \"test \\\"$(python3 plans/core/jobs/audio_checks.py beat-index <unit_file> <beat_id>)\\\" = <beat_index>\""
+   },
+   {
+    "kind": "json_path",
+    "path": "<unit_file>",
+    "check": "python3 plans/core/compartments/check_all.py --config <video_config>"
+   },
+   {
+    "kind": "json_path",
+    "path": "<unit_file>#/unit/beats/<beat_index>/audio",
+    "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit_file>,plans/job_instances/<instance_id>.md,plans/hq/<lead_inbox>/<instance_id>-submit.md --before-dir /tmp/<instance_id>/before --after-dir /tmp/<instance_id>/after"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require take_sha256,manifest_entry,provenance,voice,result --words result:3"
+   }
+  ],
+  "hadi": false,
+  "git": {
+   "submit": {
+    "trailers_add": [
+     "Source-Sha"
+    ],
+    "refuses": [
+     "manifest_sha_mismatch",
+     "missing_provenance",
+     "words_past_duration"
+    ]
+   }
+  },
+  "start": "Point one beat at its registered voice take. Audio is the only stored time source, so this re-times everything anchored to the beat by calculation.",
+  "context": [
+   "the manifest entry <take_entry> in <take_manifest> at its source sha",
+   "the beat <beat_id> in <unit_file> at its source sha, found by beat-index (never by counting)",
+   "timing rules in plans/core/compartments/README.md and the compartments_core.py docstring at head (audio is the only stored time)"
+  ],
+  "steps": [
+   "Ready + snapshot (1 min): run the ready-link command from ready_when (non-zero → `lifecycle: HELD`, held_on names the missing producer); `install -D <unit_file> /tmp/<instance_id>/before/<unit_file>`.",
+   "Copy take, take_sha256, take_dur_s, transcript and words {take_sha256, items} from the manifest entry into beats[<beat_index>].audio; lead_s/tail_s 0 unless the plan names them; remove silent_s (2 min).",
+   "Prove (1 min): `install -D <unit_file> /tmp/<instance_id>/after/<unit_file>`; run every deliverable check; write the inbox note (instance, take_sha256, manifest_entry, provenance, voice, result)."
+  ],
+  "create": true,
+  "done": [
+   "audio_checks link exit 0: exact compartments/3 shape, take/sha/duration/transcript/word items equal the manifest entry, provenance source+generator+voice present, voice == current_voice, every word inside [0, take_dur_s], real take file hashes to take_sha256; silent_s refused",
+   "beat-index of beat_id equals the minted beat_index (the right beat, not any index)",
+   "check_all.py exit 0",
+   "jobs.py check exit 0 with the before/after snapshots from steps 2 and 4",
+   "inbox note names the instance, take sha, manifest entry, provenance and voice verdict"
+  ],
+  "stamp": "link take for <beat>",
+  "fail": [
+   "ready-link refuses at claim: HELD on the exact producer (BEAT-TEXT-FILL, AUD-VOICE-TAKE or AUD-WORD-ONSETS instance), never a partial link.",
+   "Take duration changed vs previous link: add a JSON-CHECK instance for every visual anchored to this beat (retake delta)."
+  ],
+  "report": "add trailer `Source-Sha: <take_manifest sha>` (git_schema override)"
+ },
+ {
+  "id": "UNIT-AUDIO-FEEL",
+  "title": "Set the unit's pauses by ear for rhythm",
+  "group": "json",
+  "sub": "audio-line",
+  "version": 4,
+  "kind": "atomic",
+  "children": [],
+  "owner": "lane",
+  "lane": "builder",
+  "chats": [
+   "builder"
+  ],
+  "tags": [
+   "json",
+   "audio-line",
+   "unit",
+   "atomic",
+   "ear",
+   "transcript-ready"
+  ],
+  "ready": "BEAT-AUDIO-LINK instances DONE at source sha for every speech beat of the unit, AND `python3 plans/core/jobs/audio_checks.py ready-unit <unit_file> --silent-ok <silent_beats>` exits 0 at claim, AND the audio standards carry pause_after_range_s (A12)",
+  "nopick": "a speech beat without a linked take (ready-unit refuses); the unit render is longer than 3 min (mint one instance per seam range, target_paths limited to those beats); pause range standard missing (STOP)",
+  "inputs": [
+   "unit file @sha with every speech take linked (its current pause_after_s values are the starting plan)",
+   "take files under the video config take_root",
+   "audio standards (A2 pauses are JSON values, A12 pause range)",
+   "the unit's locked transcript @sha (meaning and emphasis)"
+  ],
+  "output": "pause_after_s on every non-last beat inside the A12 range, tuned by ear; a listen record (render path, sha, duration; one seam verdict per non-last beat with old/new/why)",
+  "est": 10,
+  "reviewer": "non-maker listens once start to end",
+  "review": "every deliverable exits 0; a non-maker re-renders with the recorded command, plays it start to end, writes one line per wrong-feeling pause into the review evidence (jobs.py review --evidence) and passes at most 1 note per 10 beats",
+  "fs": "film",
+  "skills": [
+   "spoken_audio"
+  ],
+  "std": [
+   "audio",
+   "transcript"
+  ],
+  "fill": [
+   "scope.unit",
+   "source=[<unit_file> @sha, <transcript_file> @sha]",
+   "target_files=[<unit_file>, <listen_record>, plans/job_instances/<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "target_paths=[/unit/beats/<i>/audio/pause_after_s for every beat index except the last, listed explicitly at mint]",
+   "may_create_paths=[the same list (first pause_after_s keys)]",
+   "resolve={video_config, unit_file, take_root=video config take_root, transcript_file, listen_record=plans/job_instances/<instance_id>.listen.json, pause_min=standards.audio.pause_after_range_s[0] (A12), pause_max=standards.audio.pause_after_range_s[1] (A12), silent_beats=beat ids silent by the approved unit PDF (comma list, may be empty), lead_inbox}"
+  ],
+  "flow": "assets->JSON",
+  "comp": "unit",
+  "deliv": [
+   {
+    "kind": "json_path",
+    "path": "<unit_file>#/unit/beats/*/audio/pause_after_s",
+    "check": "bash -c \"python3 plans/core/jobs/audio_checks.py render <unit_file> --take-root <take_root> --out /tmp/<instance_id>/unit.wav && python3 plans/core/jobs/audio_checks.py pauses /tmp/<instance_id>/before/<unit_file> <unit_file> --min <pause_min> --max <pause_max> --listen <listen_record>\""
+   },
+   {
+    "kind": "json_path",
+    "path": "<unit_file>",
+    "check": "python3 plans/core/compartments/check_all.py --config <video_config>"
+   },
+   {
+    "kind": "json_path",
+    "path": "<unit_file>#/unit/beats/*/audio/pause_after_s",
+    "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit_file>,<listen_record>,plans/job_instances/<instance_id>.md,plans/hq/<lead_inbox>/<instance_id>-submit.md --before-dir /tmp/<instance_id>/before --after-dir /tmp/<instance_id>/after"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require seams_changed,seams_kept,render_sha256,result --words result:3"
+   }
+  ],
+  "hadi": false,
+  "git": {},
+  "start": "Tune silence between beats so the unit breathes like speech, without visuals. Only pause values change.",
+  "context": [
+   "<transcript_file> at its source sha (meaning and emphasis)",
+   "Hadi's pacing notes: `grep -rliE 'pause|rhythm' plans/context` at head",
+   "current pause_after_s values in <unit_file> at its source sha"
+  ],
+  "steps": [
+   "Ready + snapshot (1 min): ready-unit from ready_when (non-zero → `lifecycle: HELD` on the unlinked beat); `install -D <unit_file> /tmp/<instance_id>/before/<unit_file>`.",
+   "Render (1 min): `python3 plans/core/jobs/audio_checks.py render <unit_file> --take-root <take_root> --out /tmp/<instance_id>/unit.wav`.",
+   "Listen straight through (3 min; a render over 3 min is a do_not_pick case).",
+   "Change pause_after_s where a beat lands too soon or drags, inside [pause_min, pause_max], last beat none; write <listen_record> seam by seam: changed with old/new/why, or kept (2 min).",
+   "Re-render with the same command, listen to the changed seams, copy render/render_sha256/render_dur_s from its printed line into <listen_record>; `install -D <unit_file> /tmp/<instance_id>/after/<unit_file>`; run every check; write the note (1 min)."
+  ],
+  "create": true,
+  "done": [
+   "audio_checks pauses exit 0: every non-last pause present, numeric and inside the A12 range, last beat none, nothing but pause_after_s changed, listen record seams match the real before/after values, every changed seam has a why, the render file re-renders to the recorded sha and duration",
+   "a no-change job passes only with every seam recorded listened-and-kept",
+   "check_all.py exit 0",
+   "jobs.py check exit 0 with the before/after snapshots",
+   "inbox note names the instance, seams changed/kept and render sha"
+  ],
+  "stamp": "tune pauses unit-NN",
+  "fail": [
+   "ready-unit refuses at claim: HELD on the BEAT-AUDIO-LINK instance of the unlinked beat."
+  ]
+ },
+ {
+  "id": "IMG-FIND",
+  "title": "Find one licensed existing image for one planned asset",
+  "group": "asset",
+  "sub": "image",
+  "kind": "atomic",
+  "children": [],
+  "lane": "builder",
+  "tags": [
+   "asset",
+   "image",
+   "find"
+  ],
+  "ready": "the ASSET-PLAN instance DONE at its sha carries a row of medium image, source find, with asset_id, ext, frame_w, frame_h and its PDF panel cite AND the visual standards carry image_min_px and image_min_std AND the structure standards carry licence_allow and found_provenance_keys",
+  "nopick": "standard missing (STOP); a registered approved image already fits (reuse); the row needs real 3D geometry (BL-* work) or a generated look (IMG-GENERATE)",
+  "inputs": [
+   "asset plan row",
+   "the PDF panel it cites",
+   "visual standards{}"
+  ],
+  "output": "one found image at least frame size with real content, plus provenance (source, author, licence name/URL/proof, fit) under the video assets folder",
+  "est": 14,
+  "review": "every asset_check passes; licence truth beyond the mechanical tie (cc name+version path, pixabay/mixkit licence pages, public-domain proof on the source host) is reviewer-proved: a non-maker opens source_url and licence_url and confirms the page grants this use and names this author (unclear = REJECTED), puts the image beside its panel and scores it out of 10 with a one-line critique in the review commit; below 8 the reviewer rejects; wrong subject is the reviewer call (content refuses blank and noise, not wrong subject)",
+  "fs": "film",
+  "std": [
+   "visual",
+   "structure"
+  ],
+  "flow": "PDF->assets",
+  "comp": "scene",
+  "fill": [
+   "scope.asset",
+   "scope.scene",
+   "source=[asset plan row @sha, cited PDF panel @sha]",
+   "target_files=[<image_file>, <provenance_file>, <candidates_file>, plans/job_instances/<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "resolve={asset_id=asset_plan.row.asset_id, plan_row=asset_plan.row.id, image_ext=asset_plan.row.ext (png|jpg|webp), frame_w=asset_plan.row.frame_w, frame_h=asset_plan.row.frame_h, image_file=<video assets dir>/images/<asset_id>.<image_ext>, provenance_file=<video assets dir>/images/<asset_id>.provenance.yaml, candidates_file=<video assets dir>/images/<asset_id>.candidates.md, image_min_w=standards.visual.image_min_px[0], image_min_h=standards.visual.image_min_px[1], image_min_std=standards.visual.image_min_std, found_provenance_keys=standards.structure.found_provenance_keys, licence_allow=standards.structure.licence_allow, lead_inbox}"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "<image_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py dims <image_file> --min-w <image_min_w> --min-h <image_min_h>"
+   },
+   {
+    "kind": "file",
+    "path": "<image_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py dims <image_file> --min-w <frame_w> --min-h <frame_h> --exact"
+   },
+   {
+    "kind": "file",
+    "path": "<image_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py still-ext <image_file>"
+   },
+   {
+    "kind": "file",
+    "path": "<image_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py content <image_file> --min-std <image_min_std>"
+   },
+   {
+    "kind": "file",
+    "path": "<provenance_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py provenance-strict <provenance_file> --require <found_provenance_keys> --licences <licence_allow>"
+   },
+   {
+    "kind": "file",
+    "path": "<provenance_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py min-words <provenance_file> --words fit:4,licence_proof:4"
+   },
+   {
+    "kind": "file",
+    "path": "<provenance_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py record-sha-full <provenance_file> image_sha <image_file>"
+   },
+   {
+    "kind": "file",
+    "path": "<provenance_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py record-eq <provenance_file> --equal 'asset_id=<asset_id>;plan_row=<plan_row>'"
+   },
+   {
+    "kind": "file",
+    "path": "<candidates_file>",
+    "check": "bash -c \"python3 plans/core/jobs/asset_checks.py candidates <candidates_file> --min 3 --chosen-source \\\"$(sed -n 's/^source_url: *//p' <provenance_file>)\\\"\""
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require result,next --words result:3 && python3 plans/core/jobs/asset_checks.py record-eq plans/hq/<lead_inbox>/<instance_id>-submit.md --equal 'next=ASSET-REGISTER'"
+   }
+  ],
+  "start": "A found image is chosen for truth to the panel, not prettiness. The licence decides first: no clear allow-listed licence, no image.",
+  "context": [
+   "the plan row and its PDF panel",
+   "visual standards",
+   "the registry, for reuse"
+  ],
+  "steps": [
+   "Search allow-listed sources; record 3 rejected candidates as `candidate: <id> | source: <url> | reject: <reason>`, each distinct (5 min).",
+   "Pick one (`chosen: <id> | source: <url> | fit: <reason>`), crop and scale to exactly frame_w x frame_h in <image_ext>, write provenance with asset_id, plan_row, the full image sha, a fit and licence_proof of 4+ words (4 min).",
+   "Run every check; the note names `next: ASSET-REGISTER` (the lead mints it); the reviewer's x/10 lands in the review commit, not here (3 min)."
+  ],
+  "done": [
+   "size at least image_min_px and exactly the plan row frame (crop proven by size; aspect follows)",
+   "still format proven by codec and the codec matches the file extension (not a renamed video or mislabelled still)",
+   "real content (std)",
+   "allow-listed licence, strict tie: cc name+version path, cc0 public-domain path, pixabay/mixkit licence page on the source host, public-domain proof on the source host, no own-generated",
+   "fit and licence_proof carry real words; provenance tied by exact equality to asset id and plan row and by full sha to the image",
+   "three distinct rejected candidates with distinct sources and reasons, plus exactly one chosen whose source is the provenance source_url",
+   "inbox note names the instance, the result and next: ASSET-REGISTER"
+  ],
+  "stamp": "image found",
+  "fail": [
+   "No allow-listed candidate fits: `lifecycle: FAILED` with cause no-candidate, candidates file + note committed (image deliverables are not required on FAILED); the lead re-plans the row to IMG-GENERATE."
+  ],
+  "version": 7,
+  "nojson": true
+ },
+ {
+  "id": "VID-EDIT",
+  "title": "Cut one video clip to the planned in/out and size",
+  "group": "asset",
+  "sub": "video",
+  "kind": "atomic",
+  "children": [],
+  "lane": "builder",
+  "tags": [
+   "asset",
+   "video",
+   "edit"
+  ],
+  "ready": "the ASSET-PLAN instance DONE at its sha carries the row (planned length, frame size, panel cite) AND the source clip is registered approved with width, height and duration (VID-FIND or VID-BLENDER-RENDER instance DONE) AND the visual standards carry image_min_std, video_check_samples (V11) and edit_segment_min_ssim (V13)",
+  "nopick": "source clip not registered approved; the edit would need new footage (re-plan to VID-FIND or VID-BLENDER-RENDER); timing would be set here (timing is a JSON anchor, never baked into the clip)",
+  "inputs": [
+   "registered source clip @sha",
+   "asset plan row",
+   "visual standards{}"
+  ],
+  "output": "one edited clip (in/out, crop, scale only) at frame size with real content, plus an edit record naming the source sha and the exact edit; the clip carries no timing decisions",
+  "est": 13,
+  "review": "every check passes; the moment chosen against the panel is reviewer-only (like burned-in text): a non-maker plays the clip once beside its panel and confirms right content, no black frames, no burned-in text. Speed, segment-vs-record, crop, command and streams are mechanical",
+  "fs": "film",
+  "std": [
+   "visual",
+   "structure"
+  ],
+  "flow": "PDF->assets",
+  "comp": "scene",
+  "fill": [
+   "scope.asset",
+   "scope.scene",
+   "source=[source clip @sha, asset plan row + panel cite @sha]",
+   "target_files=[<clip_file>, <edit_record>, plans/job_instances/<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "resolve={asset_id=asset_plan.row.asset_id, clip_file=<video assets dir>/video/<asset_id>.mp4, edit_record=<video assets dir>/video/<asset_id>.edit.yaml, clip_min_s=asset_plan.row.min_s, clip_max_s=asset_plan.row.max_s, frame_w=asset_plan.row.frame_w, frame_h=asset_plan.row.frame_h, source_clip=asset_registry.source.path, source_dur_s=asset_registry.source.duration_s, source_w=asset_registry.source.width, source_h=asset_registry.source.height, image_min_std=standards.visual.image_min_std, video_check_samples=standards.visual.video_check_samples, edit_segment_min_ssim=standards.visual.edit_segment_min_ssim, lead_inbox}; in_s/out_s are chosen in step 2 and live only in the edit record (checks read them from there; never minted)"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "<clip_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py duration <clip_file> --min <clip_min_s> --max <clip_max_s>"
+   },
+   {
+    "kind": "file",
+    "path": "<clip_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py dims <clip_file> --min-w <frame_w> --min-h <frame_h> --exact"
+   },
+   {
+    "kind": "file",
+    "path": "<clip_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py content <clip_file> --min-std <image_min_std> --samples <video_check_samples>"
+   },
+   {
+    "kind": "file",
+    "path": "<clip_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py motion <clip_file> --samples <video_check_samples>"
+   },
+   {
+    "kind": "file",
+    "path": "<edit_record>",
+    "check": "python3 plans/core/jobs/asset_checks.py provenance <edit_record> --require source_sha,in_s,out_s,scale,ffmpeg_cmd"
+   },
+   {
+    "kind": "file",
+    "path": "<edit_record>",
+    "check": "python3 plans/core/jobs/asset_checks.py record-values <edit_record> --numeric in_s:0:<source_dur_s>,out_s:0:<source_dur_s> --pattern scale=^<frame_w>x<frame_h>$"
+   },
+   {
+    "kind": "file",
+    "path": "<edit_record>",
+    "check": "python3 plans/core/jobs/asset_checks.py edit-record-strict <edit_record> <clip_file> --source <source_clip> --source-dur <source_dur_s> --source-w <source_w> --source-h <source_h>"
+   },
+   {
+    "kind": "file",
+    "path": "<clip_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py segment-match <source_clip> <clip_file> --record <edit_record> --samples <video_check_samples> --min <edit_segment_min_ssim>"
+   },
+   {
+    "kind": "file",
+    "path": "<clip_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py streams <clip_file> --video 1 --audio 0 --other 0"
+   },
+   {
+    "kind": "file",
+    "path": "<edit_record>",
+    "check": "python3 plans/core/jobs/asset_checks.py record-sha-full <edit_record> source_sha <source_clip>"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require result,next --words result:3 && python3 plans/core/jobs/asset_checks.py record-eq plans/hq/<lead_inbox>/<instance_id>-submit.md --equal 'next=ASSET-REGISTER'"
+   }
+  ],
+  "start": "In/out, crop and scale only. Speed, holds and placement are JSON decisions; never bake them into the file.",
+  "context": [
+   "the source clip and its registry row",
+   "the plan row",
+   "visual standards"
+  ],
+  "steps": [
+   "Pick in_s/out_s against the panel; write them into the edit record (2 min).",
+   "Cut, crop, scale to exactly frame_w x frame_h with one command `ffmpeg -ss <in_s> -i <source_clip> -t <out-in> -vf [crop=w:h:x:y,]scale=<frame_w>:<frame_h> -an <clip_file>` (no speed, fps or loop filters), recorded verbatim with crop, scale and the full source sha (5 min).",
+   "Run every check (duration, exact dims, content, motion, edit record strict, segment match, streams, full source sha); the note names `next: ASSET-REGISTER` (4 min)."
+  ],
+  "done": [
+   "length within the plan row bounds",
+   "exact frame size (aspect follows; never stretched)",
+   "real content in every sampled frame; clip moves and never loops",
+   "edit record: in/out inside the source duration, out-in equals clip duration, crop none or inside the source frame, and the recorded ffmpeg command reads the source, writes the clip, uses -ss in_s and -t/-to out_s, carries the crop and scale and no speed/fps/loop filter",
+   "clip matches the source at in_s + t at every sampled point (segment-match): a speed change or another segment fails",
+   "exactly one video stream, no audio, no other stream",
+   "edit record carries the full source sha",
+   "inbox note names the instance, the result and next: ASSET-REGISTER"
+  ],
+  "stamp": "clip edited",
+  "fail": [
+   "Source too short or wrong content: HELD on the source row; never stretch or loop to fit."
+  ],
+  "version": 6,
+  "nojson": true
+ },
+ {
+  "id": "VID-BLENDER-RENDER",
+  "title": "Render one approved Blender scene setup to a clip",
+  "group": "asset",
+  "sub": "video",
+  "kind": "atomic",
+  "children": [],
+  "lane": "builder",
+  "tags": [
+   "asset",
+   "video",
+   "blender",
+   "render"
+  ],
+  "ready": "the Blender scene file is registered approved at its full sha with its model, material, light-camera and animation children DONE at sha (BL-MODEL, BL-MATERIAL, BL-LIGHT-CAMERA, BL-ANIMATE, BL-STILL) and the approved reference still from BL-STILL is registered with path, sha and frame_s AND the plan row names length, frame size, fps and the frame range AND the visual standards carry image_min_std, video_check_samples, render_ref_min_ssim (V12) and render_min_samples (V14)",
+  "nopick": "any BL child not DONE; the render would change the scene (that is a BL-* job); render time estimate over the bucket (split into frame ranges, one instance per range, each range its own scope); another instance holds an overlapping range on the same blend",
+  "inputs": [
+   "approved .blend @sha",
+   "asset plan row",
+   "visual standards{}",
+   "approved reference still from BL-STILL (same camera)"
+  ],
+  "output": "one rendered clip at frame size with real content plus a render record (blend sha, frame range, engine, samples, time); the .blend is never modified",
+  "est": 12,
+  "review": "the checks pass; that the clip was rendered from this blend is proven mechanically only at the still's instant (ssim) and through the record ties; everything else about origin is reviewer-only: a non-maker plays it beside the panel and against the cut's camera and motion; below the cut never registers",
+  "fs": "film",
+  "std": [
+   "visual"
+  ],
+  "flow": "PDF->assets",
+  "comp": "scene",
+  "fill": [
+   "scope.asset",
+   "scope.scene",
+   "scope.segment=frames <frame_start>-<frame_end> (the range is the claim scope)",
+   "source=[.blend @full sha, reference still @sha, asset plan row @sha]",
+   "target_files=[<clip_file>, <render_record>, plans/job_instances/<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "resolve={asset_id=asset_plan.row.asset_id, frame_start, frame_end (from the plan row or the split), fps=asset_plan.row.fps, render_dir=<video assets dir>/video, clip_file=<render_dir>/<asset_id>.f<frame_start>-<frame_end>.mp4, render_record=<render_dir>/<asset_id>.f<frame_start>-<frame_end>.render.yaml, clip_min_s=asset_plan.row.min_s, clip_max_s=asset_plan.row.max_s, image_min_w=standards.visual.image_min_px[0], image_min_h=standards.visual.image_min_px[1], image_min_std=standards.visual.image_min_std, video_check_samples=standards.visual.video_check_samples, blend_file=asset_registry.blend.path, blend_sha=source sha of the .blend (full 64 hex), ref_still=asset_registry.still.path, ref_still_at_s=asset_registry.still.frame_s, render_ref_min_ssim=standards.visual.render_ref_min_ssim, render_min_samples=standards.visual.render_min_samples, lead_inbox}"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "<clip_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py duration <clip_file> --min <clip_min_s> --max <clip_max_s>"
+   },
+   {
+    "kind": "file",
+    "path": "<clip_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py dims <clip_file> --min-w <image_min_w> --min-h <image_min_h> --exact"
+   },
+   {
+    "kind": "file",
+    "path": "<clip_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py content <clip_file> --min-std <image_min_std> --samples <video_check_samples>"
+   },
+   {
+    "kind": "file",
+    "path": "<clip_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py motion <clip_file> --samples <video_check_samples>"
+   },
+   {
+    "kind": "file",
+    "path": "<render_record>",
+    "check": "python3 plans/core/jobs/asset_checks.py provenance <render_record> --require blend_sha,still_sha,frame_range,fps,engine,samples,render_seconds"
+   },
+   {
+    "kind": "file",
+    "path": "<render_record>",
+    "check": "python3 plans/core/jobs/asset_checks.py record-values <render_record> --numeric samples:1:4096,render_seconds:0:3600 --pattern engine=^(CYCLES|BLENDER_EEVEE_NEXT)$;frame_range=^[0-9]+-[0-9]+$"
+   },
+   {
+    "kind": "file",
+    "path": "<render_record>",
+    "check": "python3 plans/core/jobs/asset_checks.py render-record <render_record> <clip_file> --range <frame_start>-<frame_end> --fps <fps> --min-samples <render_min_samples>"
+   },
+   {
+    "kind": "file",
+    "path": "<render_record>",
+    "check": "python3 plans/core/jobs/asset_checks.py range-disjoint <render_record> --dir <render_dir>"
+   },
+   {
+    "kind": "file",
+    "path": "<render_record>",
+    "check": "python3 plans/core/jobs/asset_checks.py record-sha-full <render_record> blend_sha <blend_file>"
+   },
+   {
+    "kind": "file",
+    "path": "<blend_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py blend-file <blend_file> --sha <blend_sha>"
+   },
+   {
+    "kind": "file",
+    "path": "<render_record>",
+    "check": "python3 plans/core/jobs/asset_checks.py record-sha-full <render_record> still_sha <ref_still>"
+   },
+   {
+    "kind": "file",
+    "path": "<clip_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py ssim <clip_file> <ref_still> --at <ref_still_at_s> --min <render_ref_min_ssim>"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require result,next --words result:3 && python3 plans/core/jobs/asset_checks.py record-eq plans/hq/<lead_inbox>/<instance_id>-submit.md --equal 'next=ASSET-REGISTER'"
+   }
+  ],
+  "start": "Render only; the scene is already approved. Blender runs with --disable-autoexec. Motion blur off for stills.",
+  "context": [
+   "the .blend and its BL children's records",
+   "the plan row",
+   "visual standards",
+   "the tools note for the Blender path"
+  ],
+  "steps": [
+   "Open with --disable-autoexec, confirm the scene's frame range covers <frame_start>-<frame_end>, fps == <fps> and output size (2 min).",
+   "Render frames <frame_start>-<frame_end> only (≤6 min; longer = split into ranges before claiming).",
+   "Encode at <fps>, write the render record (full blend_sha and still_sha, frame_range, fps, engine, samples, render_seconds), run checks; the note names `next: ASSET-REGISTER` (2 min)."
+  ],
+  "done": [
+   "length within bounds; exact frame size (aspect follows)",
+   "real content in every sampled frame; real motion (not a frozen render)",
+   "render record: engine named, samples at least render_min_samples, render_seconds above 0, frame_range == the minted range with start below end, fps == minted fps == clip fps, (end-start+1)/fps == clip duration",
+   "no sibling render of the same blend overlaps this range",
+   "record carries the full blend and still shas; the blend is a real .blend and still hashes to the source sha at seal (never modified)",
+   "frame at the still's time resembles the approved still (camera/subject); origin beyond that instant is reviewer-only",
+   "inbox note names the instance, the result and next: ASSET-REGISTER"
+  ],
+  "stamp": "rendered",
+  "fail": [
+   "Render would exceed the bucket: kill, split by frame range, never raise the limit without a diagnosed reason."
+  ],
+  "version": 5,
+  "nojson": true
+ }
+]

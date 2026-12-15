@@ -3,7 +3,7 @@ type_id: PDF-SEGMENT
 title: "Split a unit's locked transcript into page-sized segments"
 group: pdf
 subgroup: transcript-ready
-version: 2
+version: 3
 status: draft-for-review
 kind: atomic
 children: []
@@ -11,23 +11,23 @@ owner: lane
 default_lane: builder
 side_chats: ["builder"]
 filter_tags: ["pdf", "segment", "atomic", "transcript-ready"]
-ready_when: "unit transcript locked"
+ready_when: "the unit's TRANSCRIPT_LOCKED.md is present at the source sha with beat-id lines (Hadi's lock, or the newest TX-AMEND DONE at that sha when the transcript was amended) AND no TX-AMEND instance is open on that transcript AND the visual standards carry panels_per_page"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
-do_not_pick_when: "segments file already exists for this transcript sha"
-inputs: ["unit TRANSCRIPT_LOCKED.md @sha", "beat list of the unit"]
-output: "segments.json: ordered segments, each a run of consecutive beats that fits one page (panels per page from the standards), with the beats it consolidates and why"
-estimated_minutes: 8
+do_not_pick_when: "segments.json already exists for this transcript sha; a TX-AMEND instance is open on the transcript"
+inputs: ["unit TRANSCRIPT_LOCKED.md @sha (beat ids are read from its beat-id lines; no separate beat list)", "video standards{} @sha (visual panels_per_page, transcript + structure groups)"]
+output: "segments.json: transcript_sha read, ordered segments (each a run of consecutive beats ending on a sentence end), each with 1..panels_per_page named panels, every beat assigned to exactly one panel, and a consolidation with a why for every panel holding two or more beats"
+estimated_minutes: 9
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: "non-maker"
-review_method: "non-maker checks every beat appears in exactly one segment, order matches the transcript, and no segment exceeds the standards' panels per page"
+review_method: "non-maker reruns pdf_segment_check.py, then reads each boundary and consolidation against the transcript: does each segment read as one page and each consolidated panel say one thing; balloons per panel are not in segments.json and are judged at draft time (reviewer-only here)"
 film_or_system: film
 skills_to_load: []
 standards_groups: ["transcript", "visual", "structure"]
-instance_fill: ["scope.unit", "source=[TRANSCRIPT_LOCKED.md @sha]", "target_files=[<unit_dir>/segments.json]", "may_create_paths=[/]"]
+instance_fill: ["scope.unit", "source=[<transcript> @sha, <video_json> @sha]", "target_files=[<unit_dir>/segments.json, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "may_create_paths=[<unit_dir>/segments.json]", "resolve={unit, unit_dir, transcript, video_json, lead_inbox, instance_id}"]
 info_flow: "transcript->PDF"
 compartment: segment
-deliverables: [{"kind": "file", "path": "<unit_dir>/segments.json", "check": "python3 plans/core/jobs/pdf_checks.py segments <unit_dir>/segments.json --transcript <transcript> --standards <video_json>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "file", "path": "<unit_dir>/segments.json", "check": "python3 plans/core/jobs/pdf_segment_check.py <unit_dir>/segments.json --transcript <transcript> --standards <video_json>"}, {"kind": "file", "path": "<unit_dir>/segments.json", "check": "bash -c \"jq -e --arg s $(git rev-parse HEAD:<transcript>) '.transcript_sha == $s' <unit_dir>/segments.json\""}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -65,27 +65,26 @@ Read the unit's transcript straight through as a listener, then cut it into segm
 If any `source` path is missing or its sha differs: do not start; set `lifecycle: HELD`, `held_on: <exact input>`, seal a BLOCKED note, take other claimable work.
 
 ## 2. Context gathering (before any change)
-1. the unit TRANSCRIPT_LOCKED.md (read straight, once, before cutting)
-2. video standards{} transcript + structure + visual groups (consolidation rule, panels_per_page, balloons per panel)
-3. the previous unit's segments.json if it exists (granularity reference)
+1. the unit TRANSCRIPT_LOCKED.md at the source sha (read straight, once, before cutting)
+2. video standards{} transcript + structure + visual groups (panels_per_page is the only number this job checks; missing, zero or negative = STOP)
+3. the previous unit's segments.json if it exists (granularity reference only)
 
 ## 3. Steps (stamp each step's start time in the job file)
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
-2. Read the transcript straight through once without stopping (2 min).
-3. Mark segment boundaries at meaning turns; list beats per segment and which beats consolidate into one panel, with a one-line why (4 min).
-4. Run the segments check (1 min).
+2. Read the transcript straight through once without stopping; write its blob sha as `transcript_sha` in segments.json (2 min; sized for one unit, about 400 words a minute; a transcript that does not fit means the unit is mis-sized: seal BLOCKED with the word count).
+3. Mark segment boundaries at meaning turns and only at sentence ends; inside each segment name 1..panels_per_page panels, assign every beat to one panel, and give every panel of two or more beats a consolidation with a one-line why (4 min).
+4. Run pdf_segment_check.py and the transcript_sha check; fix and rerun until both exit 0 (1 min).
 5. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Commit touches exactly `target_files`; the JSON diff stays inside `target_paths` plus `may_create_paths`.
-- every beat of the unit is in exactly one segment, in transcript order
-- each segment has at most standards.visual.panels_per_page panels (missing standard = STOP)
-- each consolidation has a reason
-- pdf_checks.py segments exit 0
+- pdf_segment_check.py exit 0: every transcript beat in exactly one segment in transcript order, no unknown beat, no empty segment, each segment 1..panels_per_page panels, every beat in exactly one panel, every multi-beat panel consolidated with a why, no boundary splitting a sentence, malformed shapes refused
+- segments.json transcript_sha equals the source transcript blob sha
+- submit note non-empty
 
 ## 5. Report + git stamp
 Subject: `<instance_id> segments for unit`
-Trailers: `Job-Type: PDF-SEGMENT@v2` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: PDF-SEGMENT@v3` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

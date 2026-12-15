@@ -1,0 +1,500 @@
+[
+ {
+  "id": "UNIT-JSON",
+  "title": "Carry one unit's JSON from final PDF to Hadi's 100",
+  "group": "json",
+  "sub": "unit-readiness",
+  "version": 3,
+  "kind": "composite",
+  "children": [
+   "UNIT-FILL-PDF",
+   "SCENE-CREATE",
+   "SCENE-FILL",
+   "BEAT-TEXT-FILL",
+   "BEAT-AUDIO-LINK",
+   "UNIT-AUDIO-FEEL",
+   "BEAT-VISUAL-ADD",
+   "BEAT-CHOREO-ADD",
+   "UNIT-TRANSITION",
+   "UNIT-SYNC-PDF",
+   "JSON-CHECK",
+   "UNIT-SCORE",
+   "UNIT-STAMP80",
+   "UNIT-APPLY",
+   "UNIT-AUDIO-POLISH",
+   "UNIT-FINAL100"
+  ],
+  "lane": "lead",
+  "chats": [
+   "lead"
+  ],
+  "tags": [
+   "json",
+   "unit",
+   "composite",
+   "pdf-approved"
+  ],
+  "ready": "the unit's PDF is stamped final (PDF-FINAL100 DONE for this unit) AND the unit file exists with beats[] (UNIT-CREATE and BEAT-CREATE DONE) AND no other UNIT-JSON is live or DONE for this unit",
+  "nopick": "unit PDF not stamped final; another UNIT-JSON live or DONE for this unit (instance_checks one-open refuses at claim); unit already at approval stage 100",
+  "inputs": [
+   "unit file @sha (beats[] present)",
+   "the unit's final PDF @sha (scene list)",
+   "asset registry @sha",
+   "video + unit standards{} @sha"
+  ],
+  "output": "every child instance minted once, in dependency order, each naming its exact inputs; this parent writes no JSON. UNIT-FINAL100 is the terminal child and the ONLY writer of /unit/approval stage 100; the parent closes after it is DONE by reading (never writing) the approval",
+  "est": 8,
+  "review": "python3 plans/core/jobs/instance_checks.py close <instance_id> --expect-types UNIT-FILL-PDF,SCENE-CREATE,SCENE-FILL,BEAT-TEXT-FILL,BEAT-AUDIO-LINK,UNIT-AUDIO-FEEL,BEAT-VISUAL-ADD,BEAT-CHOREO-ADD,UNIT-TRANSITION,UNIT-SYNC-PDF,JSON-CHECK,UNIT-SCORE,UNIT-STAMP80,UNIT-AUDIO-POLISH,UNIT-FINAL100 --optional UNIT-APPLY --terminal UNIT-FINAL100 exits 0 (it also refuses any finished child whose review.by is its maker), then the non-maker reviewer reads the approval check output",
+  "fs": "film",
+  "std": [
+   "structure"
+  ],
+  "fill": [
+   "scope.unit",
+   "source=[final PDF @sha, unit file @sha, asset registry @sha, standards @sha]",
+   "target_files=[the exact child instance files plans/job_instances/<instance_id>-<CHILD-TYPE>-<scope>.md computed at mint from the PDF scene list and the unit beats[], plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "target_paths=[] (this parent writes no JSON)",
+   "may_create_paths=[]",
+   "resolve={unit_file, lead_inbox}"
+  ],
+  "flow": "assets+PDF->JSON",
+  "comp": "unit",
+  "deliv": [
+   {
+    "kind": "children",
+    "path": "plans/job_instances/<instance_id>.md",
+    "check": "python3 plans/core/jobs/instance_checks.py close <instance_id> --expect-types UNIT-FILL-PDF,SCENE-CREATE,SCENE-FILL,BEAT-TEXT-FILL,BEAT-AUDIO-LINK,UNIT-AUDIO-FEEL,BEAT-VISUAL-ADD,BEAT-CHOREO-ADD,UNIT-TRANSITION,UNIT-SYNC-PDF,JSON-CHECK,UNIT-SCORE,UNIT-STAMP80,UNIT-AUDIO-POLISH,UNIT-FINAL100 --optional UNIT-APPLY --terminal UNIT-FINAL100"
+   },
+   {
+    "kind": "json_path",
+    "path": "<unit_file>#/unit/approval",
+    "check": "python3 plans/core/jobs/instance_checks.py approval <unit_file> --parent <instance_id> --terminal UNIT-FINAL100"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"
+   }
+  ],
+  "start": "Own minutes cover only minting and closing; the work is in the children, and each child carries its own standards groups (this parent carries structure only: S1 every decision in JSON, S3 unit owns flat scenes[] and beats[]). The child wait is a HELD state, never own time.",
+  "context": [
+   "the unit's final PDF @sha (scene list) and the unit file @sha (beat ids)",
+   "plans/job_types/json/<CHILD>.md for each child type (ready_when, inputs, standards_groups)",
+   "open instances for this unit: python3 plans/core/jobs/jobs.py list, filtered by scope.unit"
+  ],
+  "steps": [
+   "Claim guard (0.5 min): `python3 plans/core/jobs/instance_checks.py one-open <instance_id> --key scope.unit` must exit 0; non-zero → CANCELLED as duplicate, take other work.",
+   "Mint every known child in one commit (3 min), each with parent_instance = this instance, source = the PDF/registry/standards shas pinned here plus the unit file at the head its depends_on producers leave, and depends_on_instances in this order: UNIT-FILL-PDF → SCENE-CREATE (one per PDF scene) → SCENE-FILL (its scene) · BEAT-TEXT-FILL (one per beat, after UNIT-FILL-PDF) → BEAT-AUDIO-LINK (its beat's text) → UNIT-AUDIO-FEEL (all audio links) → BEAT-VISUAL-ADD (its beat's scene fill + audio link) → BEAT-CHOREO-ADD (its visual) → UNIT-TRANSITION (all choreo + audio feel) → UNIT-SYNC-PDF → JSON-CHECK → UNIT-SCORE → UNIT-STAMP80 → UNIT-AUDIO-POLISH → UNIT-FINAL100 (depends on every other child). Run `instance_checks.py missing <instance_id> --expect-types UNIT-FILL-PDF,SCENE-CREATE,SCENE-FILL,BEAT-TEXT-FILL,BEAT-AUDIO-LINK,UNIT-AUDIO-FEEL,BEAT-VISUAL-ADD,BEAT-CHOREO-ADD,UNIT-TRANSITION,UNIT-SYNC-PDF,JSON-CHECK,UNIT-SCORE,UNIT-STAMP80,UNIT-AUDIO-POLISH,UNIT-FINAL100` → exit 0 before going on; jobs.py mint refuses an existing id, so no child is minted twice.",
+   "Wait HELD on children (0 own min): `jobs.py state <instance_id> BLOCKED --note children` then `HELD --note children:<UNIT-FINAL100 child id>`; held_since is stamped and the wait never counts toward own minutes or the kill clock. Readiness is the engine (`jobs.py readiness`), not this parent: each child turns CLAIMABLE when its depends_on are DONE. Later children are minted by OPS-INSTANCE-CREATE with parent_instance = this instance: one UNIT-APPLY per Hadi feedback item after UNIT-STAMP80, and a new JSON-CHECK + UNIT-SCORE on the new sha after gap fixes (gap-fix children take the UNIT-SCORE as parent); it re-points the still-unclaimed UNIT-STAMP80/UNIT-FINAL100 depends_on in the same fan-out commit.",
+   "Resume and close (1.5 min): when the terminal child is DONE, move HELD → CLAIMABLE and re-claim this same instance; run the close check and the approval check (stage 100 int, locked true, hadi_ref, sha equal to the sha UNIT-FINAL100 approved); this parent never writes approval, so the close cannot depend on itself."
+  ],
+  "done_scope": "The mint commit and the close commit touch exactly `target_files` plus this instance's own job file; this parent writes no JSON, so `target_paths` and `may_create_paths` are empty and any JSON in either diff refuses.",
+  "done": [
+   "close check exit 0: every expected child type finished once per scope and source, none open, no cancelled/invalidated/rejected child counted as done, every finished child reviewed by a non-maker, UNIT-FINAL100 finished last",
+   "approval check exit 0: stage 100, locked true, hadi_ref present, sha == the sha UNIT-FINAL100 approved, written by UNIT-FINAL100 only",
+   "hq note non-empty"
+  ],
+  "stamp": "unit JSON complete",
+  "fail": [
+   "A child REJECTED: jobs.py review mints `<child>-R` for a different worker (same parent, type, scope); dependents keep waiting on the redo. A child ESCALATED: this parent stays HELD with held_on naming that child; OPS-QUEUE-REPAIR diagnoses it, the replacement is minted with the same parent/type/scope and OPS-INSTANCE-CREATE re-points every unclaimed dependent's depends_on_instances in one fan-out commit; the composite never closes around a hole.",
+   "A source sha changes (PDF, registry or standards): OPS-INSTANCE-CREATE invalidates the dependent children transitively (jobs.py invalidate) and re-mints them; this parent stays HELD."
+  ]
+ },
+ {
+  "id": "UNIT-SCORE",
+  "title": "Score one live unit out of 100, blind, and turn gaps into child jobs",
+  "group": "json",
+  "sub": "unit-readiness",
+  "version": 2,
+  "kind": "atomic",
+  "children": [],
+  "lane": "reviewer",
+  "chats": [
+   "reviewer"
+  ],
+  "tags": [
+   "json",
+   "unit",
+   "score",
+   "review",
+   "blind"
+  ],
+  "ready": "every visual/choreo/sync child of the unit's UNIT-JSON is DONE AND a JSON-CHECK DONE on the unit file sha that is on the live branch (pinned in source) AND the unit runtime is at most 180 s (longer units are minted per segment)",
+  "nopick": "scorer claimed any JSON-writing instance on this unit (instance_checks not-maker refuses at claim); a UNIT-SCORE already live or DONE for this unit and source sha (one-open refuses); the JSON-CHECK sha differs from the live sha (sha-match refuses)",
+  "inputs": [
+   "live unit at the live sha (player link) with runtime_s recorded in the instance",
+   "JSON-CHECK instance DONE on that sha",
+   "the unit's final PDF @sha",
+   "video + unit standards{} @sha",
+   "the comparison reference @sha (the cut the film must not fall below)"
+  ],
+  "output": "<unit_dir>/json_score_<sha>.md in the strict score format: sha, stage, reference, four group subscores, the stated equal weights, below_reference stretches, score = rounded mean (capped 79 when any stretch is below the reference), and either `gaps: none` (score 80+) or one line per gap naming the beat/scene id, defect, a resolvable citation and the atomic fixing type",
+  "est": 10,
+  "review": "python3 plans/core/jobs/score_check.py <unit_dir>/json_score_<sha>.md --sha <sha> --unit <unit_file> --standards <standards_file> --catalog plans/job_types --reference <reference> --stage <stage> --pdf <final_pdf> --unit-dir <unit_dir> exits 0; then the lead of the other team (not the scorer's lead) re-watches one stretch blind and scores its group; a divergence over 10 points on that group → REJECTED and a -R redo for a different scorer",
+  "fs": "film",
+  "std": [
+   "transcript",
+   "audio",
+   "visual",
+   "structure"
+  ],
+  "fill": [
+   "scope.unit",
+   "runtime_s (from the unit's beat audio at the live sha)",
+   "source=[unit file @live sha, JSON-CHECK instance id + sha, final PDF @sha, standards @sha, reference @sha]",
+   "target_files=[<unit_dir>/json_score_<sha>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "target_paths=[] (markdown only)",
+   "may_create_paths=[]",
+   "resolve={unit_dir, sha, unit_file, standards_file, reference, stage, final_pdf, lead_inbox}"
+  ],
+  "flow": "review",
+  "comp": "unit",
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "<unit_dir>/json_score_<sha>.md",
+    "check": "python3 plans/core/jobs/score_check.py <unit_dir>/json_score_<sha>.md --sha <sha> --unit <unit_file> --standards <standards_file> --catalog plans/job_types --reference <reference> --stage <stage> --pdf <final_pdf> --unit-dir <unit_dir>"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"
+   }
+  ],
+  "start": "Blind like the PDF fresh check: the scorer sees only the live unit at the pinned sha, the final PDF, the standards and the reference — never a previous score, a target or the maker's notes. Watch the live link on a phone-size window, not a clip.",
+  "context": [
+   "the final PDF for the unit (what each scene and beat should do; page numbers are citations)",
+   "standards groups transcript (T*), audio (A*), visual (V*), structure (S*) — every standard citation must be one of these ids",
+   "the live player at the exact sha and the comparison reference"
+  ],
+  "steps": [
+   "Claim guards (1 min): `instance_checks.py not-maker <claimed_by> --unit <unit> --json-only`, `instance_checks.py one-open <instance_id> --key scope.unit,source` and `instance_checks.py sha-match <JSON-CHECK id> --sha <sha>` each exit 0; any non-zero → release the claim (CANCELLED with the guard output).",
+   "Watch the unit once straight through, phone-size, for runtime_s (≤3 min); record the player link and sha watched in the note (3 min).",
+   "Score each group 0–100 against the PDF and its standards (transcript T*, audio A* such as A2 one take per beat, visual V* such as V2 real 3D, structure S* such as S3); list every stretch below the reference under below_reference; score = rounded mean of the four (equal weights 25), capped at 79 when below_reference is not none (2 min).",
+   "Write the gaps (2 min): `gaps: none` only when the score is 80+, otherwise `gaps: N` and N lines `- <beat or scene id> | <defect> | [<S/T/A/V id> | H:<feedback file> | P:<page>] | <ATOMIC-TYPE>`; every below_reference id gets a gap line; run score_check until exit 0."
+  ],
+  "done_scope": "The submit commit touches exactly `target_files` plus this instance's own job file; it writes markdown only, so `target_paths` and `may_create_paths` are empty and any JSON in the diff refuses.",
+  "done": [
+   "score_check exit 0: exact sha, stage and reference; four integer subscores; stated weights; score equals the capped mean; gaps none only at 80+, gaps present below 80; every gap id exists, every citation resolves, every fixing type is atomic and in the catalog",
+   "claim guards passed: scorer is not a maker on this unit; one score per unit and sha; JSON-CHECK ran on this sha",
+   "hq note non-empty, naming the player link and sha watched"
+  ],
+  "stamp": "unit scored",
+  "fail": [
+   "Score 80 or more (no gaps by construction): readiness makes UNIT-STAMP80 claimable.",
+   "Score below 80: OPS-INSTANCE-CREATE mints one child per gap line with parent_instance = this score; after they land, a new JSON-CHECK and UNIT-SCORE run on the new sha (never a re-score of the same sha).",
+   "Unit runtime over 180 s or the reference not pinned: do not start; HELD naming the missing segment split or reference."
+  ]
+ },
+ {
+  "id": "VIDEO-CREATE",
+  "title": "Create the video root file",
+  "group": "json",
+  "sub": "containers-A0",
+  "version": 4,
+  "kind": "atomic",
+  "lane": "builder",
+  "chats": [
+   "builder"
+  ],
+  "create": true,
+  "tags": [
+   "json",
+   "container",
+   "video",
+   "atomic",
+   "no-input"
+  ],
+  "ready": "the per-video config and the standards source exist at sha (OPS-PLAN-DAY DONE for this video) AND no video root file exists for this video",
+  "nopick": "the video root file already exists (claim guard `test ! -e` refuses); the config root does not point at the target file",
+  "inputs": [
+   "per-video config @sha (paths, unit list, root pointer, timing standards file)",
+   "standards source @sha (the four groups transcript, audio, visual, structure)"
+  ],
+  "output": "<video_json> = {schema: compartments/3, video: {units: [], standards: <the four groups copied whole>, music: null}}; nothing else",
+  "est": 8,
+  "review": "python3 plans/core/jobs/container_checks.py video-root <video_json> --standards <standards_file> exits 0 and python3 plans/core/jobs/container_checks.py empty-play <video_json> --standards <timing_standards> prints EMPTY-PLAY yes; the non-maker reruns both from fresh git",
+  "fs": "system",
+  "std": [
+   "structure"
+  ],
+  "fill": [
+   "scope.video",
+   "source=[per-video config @sha, standards source @sha]",
+   "target_files=[<video_json>, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "target_paths=[]",
+   "may_create_paths=[/schema, /video, /video/units, /video/standards, /video/music]",
+   "resolve={video_json, video_config, standards_file, timing_standards, lead_inbox}"
+  ],
+  "flow": "conversation->standards",
+  "comp": "video",
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "<video_json>",
+    "check": "python3 plans/core/jobs/container_checks.py video-root <video_json> --standards <standards_file>"
+   },
+   {
+    "kind": "file",
+    "path": "<video_json>",
+    "check": "python3 plans/core/jobs/container_checks.py bound --config <video_config> --target <video_json> --root"
+   },
+   {
+    "kind": "file",
+    "path": "<video_json>",
+    "check": "python3 plans/core/jobs/container_checks.py empty-play <video_json> --standards <timing_standards>"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "python3 plans/core/jobs/container_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --keys player,created_sha,config_sha --expect empty_play=yes"
+   }
+  ],
+  "start": "Create the root JSON for one video (S3: video.json points to unit files). It holds only the empty pointer list, the four standards groups and an empty music slot; never beats, scenes or film time (S2: audio is the only stored time).",
+  "context": [
+   "plans/context/COMPARTMENT_HIERARCHY.md (root rules) at head",
+   "plans/job_types/json/STRUCTURE_OPTIONS_PROPOSAL.md (option C) at head",
+   "<video_config> at the source sha (root pointer, unit list, timing standards file)",
+   "plans/core/compartments/README.md (generic core; no video names in core)"
+  ],
+  "steps": [
+   "Claim guard (0.5 min): `test ! -e <video_json>` exits 0 and the config root resolves to <video_json>; otherwise CANCELLED (a root exists or the config points elsewhere).",
+   "Write <video_json> exactly as {\"schema\": \"compartments/3\", \"video\": {\"units\": [], \"standards\": <the transcript, audio, visual and structure groups copied whole from the standards source at sha>, \"music\": null}} — no schema_version key; timing offsets stay in the timing standards file the config names, never copied into the root (3 min).",
+   "Run video-root and bound (check_all core on this file, config root proven equal to the target, a missing root refused) until both exit 0 (1 min).",
+   "Run empty-play through the compartment player; write the note with `empty_play: yes`, `player: <player path>`, `created_sha: <blob sha of the new file>`, `config_sha: <config sha>` (1.5 min)."
+  ],
+  "done_scope": "The submit commit touches exactly `target_files` plus this instance's own job file; the new root's keys are inside `may_create_paths`; no unit file is created.",
+  "done": [
+   "video-root exit 0: schema compartments/3, units an empty list, standards equal to the source groups, music null, no beats/scenes/time/schema_version anywhere",
+   "bound exit 0: the config root is this file and the core finds 0 findings on it",
+   "empty-play yes, recorded in the note with player, created sha and config sha",
+   "the `Schema-Version` trailer is the commit-stamp schema, not a JSON version; the JSON schema is only `schema: compartments/3`"
+  ],
+  "stamp": "create video root",
+  "git": {
+   "submit": {
+    "requires": [
+     "may_create_paths"
+    ],
+    "refuses": [
+     "unit_files_created"
+    ]
+   }
+  }
+ },
+ {
+  "id": "UNIT-CREATE",
+  "title": "Create one empty unit file and point to it",
+  "group": "json",
+  "sub": "containers-A0",
+  "version": 4,
+  "kind": "atomic",
+  "lane": "builder",
+  "chats": [
+   "builder"
+  ],
+  "create": true,
+  "tags": [
+   "json",
+   "container",
+   "unit",
+   "atomic",
+   "no-input"
+  ],
+  "ready": "VIDEO-CREATE DONE (the video root exists at sha) AND the locked unit list at sha (from TRANSCRIPT_LOCKED, T1) AND no unit file and no pointer exist for this unit",
+  "nopick": "unit file already exists (`test ! -e` refuses); the root already points to this unit (container_checks no-pointer refuses); video root missing",
+  "inputs": [
+   "video root @sha",
+   "locked unit list file @sha (unit ids in story order, one per line, written at mint from the locked transcripts)",
+   "unit id, title and include path in scope"
+  ],
+  "output": "<unit_file> = {schema: compartments/3, unit: {id, title, scenes: [], beats: []}} and one {id, include} pointer inserted in /video/units at its story position; nothing else changes",
+  "est": 6,
+  "review": "python3 plans/core/jobs/container_checks.py pointer <video_json> --id <unit_id> --include <unit_include> --order <unit_list> exits 0 and python3 plans/core/jobs/container_checks.py unit-empty <unit_file> --id <unit_id> --title <unit_title> exits 0; the non-maker reruns both from fresh git",
+  "fs": "film",
+  "std": [
+   "structure"
+  ],
+  "fill": [
+   "scope.unit",
+   "source=[video root @sha, locked unit list file @sha]",
+   "target_files=[<video_json>, <unit_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "target_paths=[/video/units]",
+   "may_create_paths=[new file <unit_file> (whole file), /video/units/* (one insert; later indices shift, proven by the pointer --before check)]",
+   "resolve={video_json, unit_file, unit_id, unit_title, unit_include, unit_list, video_config, timing_standards, lead_inbox}"
+  ],
+  "flow": "transcript",
+  "comp": "unit",
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "<unit_file>",
+    "check": "python3 plans/core/jobs/container_checks.py unit-empty <unit_file> --id <unit_id> --title <unit_title>"
+   },
+   {
+    "kind": "json_path",
+    "path": "<video_json>#/video/units",
+    "check": "python3 plans/core/jobs/container_checks.py pointer <video_json> --id <unit_id> --include <unit_include> --order <unit_list> --before $BEFORE_DIR/<video_json>"
+   },
+   {
+    "kind": "file",
+    "path": "<unit_file>",
+    "check": "python3 plans/core/jobs/container_checks.py bound --config <video_config> --target <unit_file> --unit-id <unit_id>"
+   },
+   {
+    "kind": "file",
+    "path": "<unit_file>",
+    "check": "python3 plans/core/jobs/container_checks.py empty-play <unit_file> --standards <timing_standards>"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "python3 plans/core/jobs/container_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --keys unit_id,title,index,player,created_sha,source_shas --expect empty_play=yes"
+   }
+  ],
+  "start": "Create the container for one story unit (S3: the unit owns flat scenes[] and beats[]; each beat later carries scene_id). Music stays at video level (no music key in a unit); pauses are beat audio values set by audio types (A2), so the unit carries no pause plan.",
+  "context": [
+   "<video_json> at head",
+   "plans/job_types/json/STRUCTURE_OPTIONS_PROPOSAL.md option C at head",
+   "plans/context/COMPARTMENT_HIERARCHY.md unit rules at head",
+   "<unit_list> at the source sha (story order)"
+  ],
+  "steps": [
+   "Claim guard + write (2 min): `test ! -e <unit_file>` and `container_checks.py no-pointer <video_json> --id <unit_id>` exit 0 (else CANCELLED); write <unit_file> exactly as {\"schema\": \"compartments/3\", \"unit\": {\"id\": <unit_id>, \"title\": <unit_title>, \"scenes\": [], \"beats\": []}}.",
+   "Insert {\"id\": <unit_id>, \"include\": <unit_include>} into /video/units at the position the locked unit list gives; change nothing else (1 min).",
+   "Run unit-empty, pointer (with the before copy), bound (config entry proven to be this file) and empty-play; write the note with unit_id, title, index, player, created_sha, source_shas and `empty_play: yes` (1 min)."
+  ],
+  "done_scope": "The submit commit touches exactly `target_files` plus this instance's own job file; the root diff stays inside /video/units (one insert, later indices shifted), the unit file is the one new file.",
+  "done": [
+   "unit-empty exit 0: schema compartments/3, id and title equal the scope, scenes and beats empty, no music, no other keys",
+   "pointer exit 0: exactly one {id, include}, no duplicate id or include, order follows the locked unit list, every other pointer and root key unchanged",
+   "bound exit 0 on the created file; empty-play yes recorded in the note"
+  ],
+  "stamp": "create unit file",
+  "git": {
+   "submit": {
+    "commits": [
+     "job_file",
+     "unit_file",
+     "video_file",
+     "inbox_file"
+    ],
+    "requires": [
+     "may_create_paths"
+    ],
+    "refuses": [
+     "beats_or_scenes_filled"
+    ]
+   }
+  }
+ },
+ {
+  "id": "BEAT-CREATE",
+  "title": "Create the beat containers for one unit",
+  "group": "json",
+  "sub": "containers-A1",
+  "version": 4,
+  "kind": "atomic",
+  "lane": "builder",
+  "chats": [
+   "builder"
+  ],
+  "create": true,
+  "tags": [
+   "json",
+   "container",
+   "beat",
+   "atomic",
+   "transcript-ready"
+  ],
+  "ready": "UNIT-CREATE DONE for this unit (unit file at sha with empty beats[]) AND the unit's TRANSCRIPT_LOCKED beat table at sha (T1; changed only through TX-AMEND)",
+  "nopick": "transcript not locked; beats already present (claim guard `json_checks.py len /unit/beats --equal 0` refuses: never append)",
+  "inputs": [
+   "unit file @sha (beats[] empty)",
+   "the unit's TRANSCRIPT_LOCKED.md @sha (beat table, first column = beat ids in order)"
+  ],
+  "output": "/unit/beats = one container per locked beat id, in order: {id, scene_id: null, state: \"empty\", text: {}, audio: {}, visual: {}, choreo: [], meta: {}}; scene_id stays null until SCENE-CREATE assigns its range",
+  "est": 6,
+  "review": "python3 plans/core/jobs/container_checks.py beats-empty <unit_file> --transcript <transcript_locked> exits 0; the non-maker reruns it from fresh git and reads the note's empty-play line",
+  "fs": "film",
+  "std": [
+   "structure",
+   "transcript"
+  ],
+  "fill": [
+   "scope.unit",
+   "source=[unit file @sha, TRANSCRIPT_LOCKED.md @sha]",
+   "target_files=[<unit_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "target_paths=[/unit/beats]",
+   "may_create_paths=[/unit/beats/*]",
+   "resolve={unit_file, unit_id, transcript_locked, video_config, timing_standards, lead_inbox}"
+  ],
+  "flow": "transcript",
+  "comp": "unit",
+  "deliv": [
+   {
+    "kind": "json_path",
+    "path": "<unit_file>#/unit/beats",
+    "check": "python3 plans/core/jobs/container_checks.py beats-empty <unit_file> --transcript <transcript_locked> --before $BEFORE_DIR/<unit_file>"
+   },
+   {
+    "kind": "file",
+    "path": "<unit_file>",
+    "check": "python3 plans/core/jobs/container_checks.py bound --config <video_config> --target <unit_file> --unit-id <unit_id> --defer C17"
+   },
+   {
+    "kind": "file",
+    "path": "<unit_file>",
+    "check": "python3 plans/core/jobs/container_checks.py empty-play <unit_file> --standards <timing_standards>"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "python3 plans/core/jobs/container_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --keys beat_ids,player,created_sha,source_shas --expect empty_play=yes"
+   }
+  ],
+  "start": "Create every beat container for one unit in one job (beats are cheap and must be ordered together). No values are filled here, and no scene is invented: scene_id is present and null (S3 link, assigned by SCENE-CREATE). The ids come from the locked transcript table by command, never a hand-typed list (T1).",
+  "context": [
+   "<transcript_locked> at the source sha (beat table only)",
+   "<unit_file> at head",
+   "plans/context/COMPARTMENT_HIERARCHY.md beat rules at head"
+  ],
+  "steps": [
+   "Claim guard + ids (1 min): `python3 plans/core/jobs/json_checks.py len <unit_file> /unit/beats --equal 0` exits 0 (else CANCELLED: beats exist, never append); `container_checks.py beat-map <transcript_locked>` prints the ordered ids.",
+   "Write /unit/beats as one container per id: {\"id\", \"scene_id\": null, \"state\": \"empty\", \"text\": {}, \"audio\": {}, \"visual\": {}, \"choreo\": [], \"meta\": {}} (2 min).",
+   "Run beats-empty (with the before copy), bound (C17 unit background deferred to SCENE-FILL, which sets the background or void state) and empty-play; write the note with beat_ids, player, created_sha, source_shas and `empty_play: yes` (1 min)."
+  ],
+  "done_scope": "The submit commit touches exactly `target_files` plus this instance's own job file; the unit diff stays inside /unit/beats (was empty, now the containers).",
+  "done": [
+   "beats-empty exit 0: ids equal the locked table in order and unique, every container exactly the empty shape with scene_id null, nothing outside /unit/beats changed, beats were empty before",
+   "bound exit 0 on the created file with only C17 deferred (background is SCENE-FILL output)",
+   "empty-play yes recorded in the note"
+  ],
+  "stamp": "create beats for one unit",
+  "git": {
+   "submit": {
+    "requires": [
+     "may_create_paths"
+    ],
+    "refuses": [
+     "audio_or_visual_filled"
+    ]
+   }
+  }
+ }
+]

@@ -1,0 +1,380 @@
+#!/usr/bin/env python3
+"""container_checks — generic, video-agnostic proofs for the container-creating JSON jobs
+(video root, empty unit, unit pointer, empty beat containers). Written for Noema's r1 reviews of
+VIDEO-CREATE / UNIT-CREATE / BEAT-CREATE (2026-12-15): every check reads the file the job created,
+never a config-listed stand-in, and refuses the planted inputs those reviews ran.
+
+Usage (paths relative to cwd; exit 0 ok · 1 finding · 2 usage/unreadable):
+  video-root  FILE --standards STD_JSON
+        schema compartments/3; top keys only schema/video(/_readme); /video has exactly units, standards,
+        music; units == [] (a list); music is null; standards == STD_JSON (the four groups transcript,
+        audio, visual, structure, each a non-empty list of {id,...}); no schema_version; no beats,
+        scenes or stored-time key anywhere in the root.
+  unit-empty  FILE --id ID --title TITLE
+        schema compartments/3; top keys schema/unit(/_readme); /unit has exactly id, title, scenes, beats;
+        id/title equal the instance scope; scenes == [] and beats == []; no music key (music is video level).
+  pointer     VIDEO --id ID --include FILE --order LIST [--before BEFORE_VIDEO]
+        every /video/units entry is exactly {id, include}; {ID, FILE} present exactly once; no duplicate id
+        or include; ids keep the order of LIST (one id per line: the locked unit list); with --before,
+        the after list minus the new entry equals the before list (shifted indices, nothing else changed)
+        and nothing outside /video/units changed.
+  no-pointer  VIDEO --id ID        claim refusal: exit 1 if /video/units already holds ID
+  beats-empty UNIT --transcript LOCKED_MD [--before BEFORE_UNIT]
+        beat ids == the first-column ids of the locked transcript beat table, in order, unique; every beat
+        has exactly id, scene_id, state, text, audio, visual, choreo, meta with scene_id null (unassigned;
+        SCENE-CREATE assigns it), state "empty", text/audio/visual/meta {} and choreo []; with --before,
+        before /unit/beats was [] and nothing outside /unit/beats changed.
+  beat-map    LOCKED_MD [--out LIST]   print/write the beat ids of the locked transcript table (one per line)
+  bound       --config CFG --target FILE (--root | --unit-id ID) [--defer C17,...]
+        check_all bound to the created file: the config root (or the config entry for ID) must resolve to
+        FILE and FILE must exist; then the compartments core runs on FILE itself (root: check_root; unit:
+        check_unit with foreign ids from the other present units). Findings whose check id is in --defer
+        are reported as deferred, not failed (name the producing type in the job). Other units' missing or
+        legacy state is not this job's output and is listed, never excused by a worker-filled list.
+  empty-play  FILE --standards TIMING_JSON [--player JS]
+        load FILE through the compartment player (default plans/context/compartment_player.js):
+        resolveCompartments + compartmentsToScene must not throw. Root includes resolve relative to FILE.
+  note        FILE --instance ID [--keys k1,k2] [--expect k=v,...]
+        hq note non-empty, names ID, each key has a non-empty `key: value` line, expected values match.
+  selftest
+"""
+import json, os, re, subprocess, sys, tempfile, shutil
+
+SCHEMA = 'compartments/3'
+GROUPS = ('transcript', 'audio', 'visual', 'structure')
+TIME_KEYS = {'t', 't0', 't1', 'at', 'time', 'start', 'end', 'start_s', 'end_s', 'dur_s', 'duration', 'duration_s',
+             'film_t', 'abs_t', 'offset_s', 'open_s'}
+BEAT_KEYS = {'id', 'scene_id', 'state', 'text', 'audio', 'visual', 'choreo', 'meta'}
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def load(p):
+    with open(p) as f:
+        return json.load(f)
+
+
+def walk(x, path=()):
+    if isinstance(x, dict):
+        for k, v in x.items():
+            yield path, k, v
+            yield from walk(v, path + (k,))
+    elif isinstance(x, list):
+        for i, v in enumerate(x):
+            yield from walk(v, path + (i,))
+
+
+def video_root(f, std):
+    d, s, errs = load(f), load(std), []
+    if d.get('schema') != SCHEMA: errs.append(f'schema {d.get("schema")!r} != {SCHEMA}')
+    extra = set(d) - {'schema', 'video', '_readme'}
+    if extra: errs.append(f'top-level keys not allowed {sorted(extra)}')
+    v = d.get('video')
+    if not isinstance(v, dict): return errs + ['no /video object']
+    if set(v) != {'units', 'standards', 'music'}: errs.append(f'/video keys {sorted(v)} != [music, standards, units]')
+    if v.get('units') != [] or not isinstance(v.get('units'), list): errs.append(f'/video/units {v.get("units")!r} is not the empty list')
+    if v.get('music', 'absent') is not None: errs.append(f'/video/music {v.get("music", "absent")!r} is not null')
+    st = v.get('standards')
+    if not isinstance(st, dict): errs.append(f'/video/standards is {type(st).__name__}, not an object')
+    else:
+        for g in GROUPS:
+            items = st.get(g)
+            if not isinstance(items, list) or not items or not all(isinstance(i, dict) and i.get('id') for i in items):
+                errs.append(f'/video/standards/{g} missing or not a non-empty list of {{id}}')
+        want = {g: s.get(g) for g in GROUPS}
+        if {g: st.get(g) for g in GROUPS} != want or set(st) - set(GROUPS):
+            errs.append('/video/standards differs from the standards source (groups must be copied whole, nothing else)')
+    for path, k, _ in walk(d):
+        if k in ('beats', 'scenes', 'beat', 'scene', 'schema_version') or (k in TIME_KEYS and path[:2] != ('video', 'standards')):
+            errs.append(f'key {"/".join(map(str, path + (k,)))} not allowed in the root (no beats, scenes, stored time or second version system)')
+    return errs
+
+
+def unit_empty(f, uid, title):
+    d, errs = load(f), []
+    if d.get('schema') != SCHEMA: errs.append(f'schema {d.get("schema")!r} != {SCHEMA}')
+    extra = set(d) - {'schema', 'unit', '_readme'}
+    if extra: errs.append(f'top-level keys not allowed {sorted(extra)}')
+    u = d.get('unit')
+    if not isinstance(u, dict): return errs + ['no /unit object']
+    if set(u) != {'id', 'title', 'scenes', 'beats'}: errs.append(f'/unit keys {sorted(u)} != [beats, id, scenes, title]')
+    if u.get('id') != uid: errs.append(f'/unit/id {u.get("id")!r} != {uid!r}')
+    if u.get('title') != title: errs.append(f'/unit/title {u.get("title")!r} != {title!r}')
+    if u.get('scenes') != [] or not isinstance(u.get('scenes'), list): errs.append('/unit/scenes is not the empty list')
+    if u.get('beats') != [] or not isinstance(u.get('beats'), list): errs.append('/unit/beats is not the empty list')
+    for path, k, _ in walk(d):
+        if k == 'music': errs.append(f'music key at {"/".join(map(str, path + (k,)))}: music lives at video level')
+    return errs
+
+
+def read_list(p):
+    return [l.strip() for l in open(p) if l.strip()]
+
+
+def pointer(video, uid, inc, order, before=None):
+    d, errs = load(video), []
+    units = (d.get('video') or {}).get('units')
+    if not isinstance(units, list): return ['/video/units is not a list']
+    ids, incs = [], []
+    for i, e in enumerate(units):
+        if not isinstance(e, dict) or set(e) != {'id', 'include'} or not e.get('id') or not e.get('include'):
+            errs.append(f'/video/units/{i} {e!r} is not exactly {{id, include}}'); continue
+        ids.append(e['id']); incs.append(e['include'])
+    for name, xs in (('id', ids), ('include', incs)):
+        dup = sorted({x for x in xs if xs.count(x) > 1})
+        if dup: errs.append(f'duplicate {name} {dup}')
+    if units.count({'id': uid, 'include': inc}) != 1: errs.append(f'pointer {{id: {uid}, include: {inc}}} present {units.count({"id": uid, "include": inc})} times, want 1')
+    want = read_list(order)
+    unknown = [i for i in ids if i not in want]
+    if unknown: errs.append(f'ids not in the locked unit list {unknown}')
+    known = [i for i in ids if i in want]
+    if known != sorted(known, key=want.index): errs.append(f'pointer order {known} breaks the locked order')
+    if before:
+        b = load(before); bu = (b.get('video') or {}).get('units') or []
+        rest = [e for e in units if e != {'id': uid, 'include': inc}]
+        if rest != bu: errs.append('other pointers changed (after minus the new pointer != before)')
+        bo = {k: v for k, v in (b.get('video') or {}).items() if k != 'units'}
+        ao = {k: v for k, v in (d.get('video') or {}).items() if k != 'units'}
+        if bo != ao or {k: v for k, v in b.items() if k != 'video'} != {k: v for k, v in d.items() if k != 'video'}:
+            errs.append('root changed outside /video/units')
+    return errs
+
+
+def no_pointer(video, uid):
+    units = (load(video).get('video') or {}).get('units') or []
+    hit = [e for e in units if (isinstance(e, dict) and e.get('id') == uid) or e == uid]
+    return [f'/video/units already holds {uid}: refuse the claim'] if hit else []
+
+
+def beat_map(md):
+    """first-column ids of the first markdown table whose header's first cell is 'beat' (case-insensitive)."""
+    ids, on = [], False
+    for line in open(md, encoding='utf-8'):
+        cells = [c.strip() for c in line.strip().strip('|').split('|')] if line.lstrip().startswith('|') else None
+        if cells is None:
+            if on and ids: break
+            continue
+        if not on:
+            if cells and cells[0].lower() == 'beat': on = True
+            continue
+        if re.fullmatch(r':?-{3,}:?', cells[0] or ''): continue
+        if cells[0]: ids.append(cells[0])
+    return ids
+
+
+def beats_empty(unit, md, before=None):
+    d, errs = load(unit), []
+    want = beat_map(md)
+    if not want: return [f'no beat table found in {md}']
+    dupw = sorted({x for x in want if want.count(x) > 1})
+    if dupw: errs.append(f'locked transcript lists duplicate beat ids {dupw}')
+    beats = (d.get('unit') or {}).get('beats')
+    if not isinstance(beats, list): return errs + ['/unit/beats is not a list']
+    got = [b.get('id') if isinstance(b, dict) else None for b in beats]
+    dup = sorted({x for x in got if got.count(x) > 1 and x})
+    if dup: errs.append(f'duplicate beat ids {dup}')
+    if got != want: errs.append(f'beat ids {got} != locked transcript {want}')
+    for i, b in enumerate(beats):
+        if not isinstance(b, dict): errs.append(f'/unit/beats/{i} not an object'); continue
+        bid = b.get('id', i)
+        if set(b) != BEAT_KEYS: errs.append(f'{bid}: keys {sorted(b)} != {sorted(BEAT_KEYS)}')
+        if 'scene_id' not in b or b.get('scene_id') is not None: errs.append(f'{bid}: scene_id {b.get("scene_id", "<absent>")!r}, want present and null (SCENE-CREATE assigns)')
+        if b.get('state') != 'empty': errs.append(f'{bid}: state {b.get("state")!r} != "empty"')
+        for k, e in (('text', {}), ('audio', {}), ('visual', {}), ('meta', {}), ('choreo', [])):
+            if b.get(k, 'absent') != e or type(b.get(k)) is not type(e): errs.append(f'{bid}: {k} {b.get(k, "absent")!r} not empty {e!r}')
+    if before:
+        bd = load(before)
+        if (bd.get('unit') or {}).get('beats') not in ([],):
+            errs.append('beats already present before this job: refuse (never append duplicates)')
+        strip = lambda x: {**x, 'unit': {k: v for k, v in (x.get('unit') or {}).items() if k != 'beats'}}
+        if strip(bd) != strip(d): errs.append('unit file changed outside /unit/beats')
+    return errs
+
+
+def _cfg(cfgp):
+    cfg = load(cfgp)
+    base = cfg.get('base') or '.'
+    base = base if os.path.isabs(base) else os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(cfgp)), base))
+    return cfg, (lambda p: None if not p else os.path.abspath(p if os.path.isabs(p) else os.path.join(base, p)))
+
+
+def bound(cfgp, target, root=False, unit_id=None, defer=()):
+    sys.path.insert(0, os.path.join(HERE, '..', 'compartments'))
+    import compartments_core as core
+    cfg, P = _cfg(cfgp); t = os.path.abspath(target); errs, notes = [], []
+    if root:
+        if P(cfg.get('root')) != t: return [f'config root {cfg.get("root")!r} does not resolve to the created file {target}']
+    else:
+        ent = [u for u in cfg.get('units', []) if u.get('id') == unit_id]
+        if len(ent) != 1: return [f'config lists unit {unit_id} {len(ent)} times, want 1']
+        if P(ent[0].get('file')) != t: return [f'config entry {unit_id} -> {ent[0].get("file")!r} does not resolve to {target}']
+    if not os.path.exists(t): return [f'created file {target} missing (a missing target is refused, never skipped)']
+    doc = load(t)
+    if doc.get('schema') != SCHEMA: return [f'{target}: schema {doc.get("schema")!r} != {SCHEMA}']
+    docs, other_missing = {}, []
+    for u in cfg.get('units', []):
+        p = P(u.get('file'))
+        if p == t: continue
+        if p and os.path.exists(p):
+            try:
+                dd = load(p)
+                if dd.get('schema') == SCHEMA: docs[u['id']] = dd
+            except ValueError: pass
+        else: other_missing.append(u['id'])
+    if root:
+        found = core.check_root(doc, None)
+    else:
+        foreign = set().union(*[core.ids_of(x) for x in docs.values()]) if docs else set()
+        found = core.check_unit(doc, core.load_standards(P(cfg.get('standards'))), P(cfg.get('take_root')), foreign, None)
+    for f in found:
+        (notes if f.get('check') in defer else errs).append(json.dumps(f, ensure_ascii=False))
+    for n in notes: print('DEFERRED', n)
+    if other_missing: print(f'note: other config units not present yet (not this job): {other_missing}')
+    return errs
+
+
+PLAY_JS = r"""
+const fs=require('fs'),path=require('path');
+const [pj,f,sf]=process.argv.slice(1);
+const P=require(path.resolve(pj)); const doc=JSON.parse(fs.readFileSync(f,'utf8'));
+const stds=JSON.parse(fs.readFileSync(sf,'utf8')); const dir=path.dirname(path.resolve(f));
+const load=e=>JSON.parse(fs.readFileSync(path.resolve(dir,e.include),'utf8'));
+if(!(doc.video&&Array.isArray(doc.video.units))&&!(doc.unit&&Array.isArray(doc.unit.beats))){console.log('EMPTY-PLAY no: not a compartments root or unit');process.exit(1);}
+try{const r=P.resolveCompartments(doc,stds,load);P.compartmentsToScene(doc,stds,load);
+console.log('EMPTY-PLAY yes: units',r.units.length,'duration',r.duration.toFixed(4));}
+catch(e){console.log('EMPTY-PLAY no:',e.message);process.exit(1);}
+"""
+
+
+def empty_play(f, std, player=None):
+    player = player or os.path.join(HERE, '..', '..', 'context', 'compartment_player.js')
+    r = subprocess.run(['node', '-e', PLAY_JS, player, f, std], capture_output=True, text=True)
+    print((r.stdout + r.stderr).strip())
+    return [] if r.returncode == 0 else ['empty-play failed']
+
+
+def note(f, iid, keys=(), expect=()):
+    if not os.path.exists(f) or os.path.getsize(f) == 0: return [f'note {f} missing or empty']
+    t = open(f, encoding='utf-8').read(); errs = []
+    if iid not in t: errs.append(f'note does not name {iid}')
+    for k in keys:
+        m = re.search(rf'^{re.escape(k)}:[ \t]*(\S.*)$', t, re.M)
+        if not m: errs.append(f'note has no non-empty `{k}:` line')
+    for kv in expect:
+        k, v = kv.split('=', 1)
+        m = re.search(rf'^{re.escape(k)}:[ \t]*(\S.*?)\s*$', t, re.M)
+        if not m or m.group(1) != v: errs.append(f'note `{k}:` is {m.group(1) if m else None!r}, want {v!r}')
+    return errs
+
+
+def arg(a, name, default=None):
+    return a[a.index(name) + 1] if name in a else default
+
+
+def selftest():
+    d = tempfile.mkdtemp(); ok = 0
+    J = lambda n, o: (json.dump(o, open(os.path.join(d, n), 'w')), os.path.join(d, n))[1]
+    std = J('std.json', {g: [{'id': g[0].upper() + '1', 'rule': 'r'}] for g in GROUPS})
+    good_root = {'schema': SCHEMA, 'video': {'units': [], 'standards': load(std), 'music': None}}
+    def bad(fn, *a): 
+        assert fn(*a), f'{fn.__name__} should refuse {a}'; return 1
+    def good(fn, *a):
+        e = fn(*a); assert not e, f'{fn.__name__} should pass {a}: {e}'; return 1
+    ok += good(video_root, J('r.json', good_root), std)
+    # VIDEO-CREATE r1 plants: step-2 literal file, beats+stored time+junk music+schema_version 999, units {}, standards junk/string
+    ok += bad(video_root, J('r1.json', {'schema_version': 1, 'units': [], 'standards': {}, 'music': None}), std)
+    ok += bad(video_root, J('r2.json', {'schema': SCHEMA, 'schema_version': 999, 'video': {'units': [], 'standards': load(std), 'music': 'junk-track', 'beats': [{'id': 'b', 'start_s': 1}]}}), std)
+    ok += bad(video_root, J('r3.json', {'schema': SCHEMA, 'video': {'units': {}, 'standards': load(std), 'music': None}}), std)
+    ok += bad(video_root, J('r4.json', {'schema': SCHEMA, 'video': {'units': [], 'standards': {'junk': 1}, 'music': None}}), std)
+    ok += bad(video_root, J('r5.json', {'schema': SCHEMA, 'video': {'units': [], 'standards': 'x', 'music': None}}), std)
+    ok += bad(video_root, J('r6.json', {'schema': 'compartments/2', 'video': {'units': [], 'standards': load(std), 'music': None}}), std)
+    # UNIT-CREATE r1 plants
+    gu = J('u.json', {'schema': SCHEMA, 'unit': {'id': 'u-1', 'title': 'One', 'scenes': [], 'beats': []}})
+    ok += good(unit_empty, gu, 'u-1', 'One')
+    ok += bad(unit_empty, J('u1.json', {'id': 'u-1', 'title': 'One', 'scenes': [], 'beats': [], 'shared': {'music': None, 'grammar': None}, 'pause_plan': 'default'}), 'u-1', 'One')
+    ok += bad(unit_empty, J('u2.json', {'schema': SCHEMA, 'unit': {'id': 'u-99', 'title': 'Wrong', 'scenes': [{'id': 's1'}, {'id': 's2'}], 'beats': [], 'pause_plan': 'junk'}}), 'u-1', 'One')
+    ok += bad(unit_empty, J('u3.json', {'schema': SCHEMA, 'unit': {'id': 'u-1', 'title': 'One', 'scenes': [], 'beats': [], 'shared': {'music': None}}}), 'u-1', 'One')
+    order = os.path.join(d, 'order.txt'); open(order, 'w').write('u-1\nu-2\nu-3\n')
+    vb = J('vb.json', {'schema': SCHEMA, 'video': {'units': [{'id': 'u-1', 'include': 'u-1.json'}, {'id': 'u-3', 'include': 'u-3.json'}], 'standards': {}, 'music': None}})
+    va = J('va.json', {'schema': SCHEMA, 'video': {'units': [{'id': 'u-1', 'include': 'u-1.json'}, {'id': 'u-2', 'include': 'u-2.json'}, {'id': 'u-3', 'include': 'u-3.json'}], 'standards': {}, 'music': None}})
+    ok += good(pointer, va, 'u-2', 'u-2.json', order, vb)
+    ok += bad(pointer, J('p1.json', {'video': {'units': ['u-2.json']}}), 'u-2', 'u-2.json', order)                     # bare string (C21)
+    ok += bad(pointer, J('p2.json', {'video': {'units': [{'id': 'u-2', 'include': 'u-2.json'}, {'id': 'u-2', 'include': 'u-2.json'}]}}), 'u-2', 'u-2.json', order)  # duplicate
+    ok += bad(pointer, J('p3.json', {'video': {'units': [{'id': 'u-2', 'include': 'u-2.json'}, {'id': 'u-1', 'include': 'u-1.json'}]}}), 'u-2', 'u-2.json', order)  # order
+    ok += bad(pointer, J('p4.json', {'schema': SCHEMA, 'video': {'units': [{'id': 'u-2', 'include': 'u-2.json'}, {'id': 'u-3', 'include': 'u-3.json'}], 'standards': {}, 'music': None}}), 'u-2', 'u-2.json', order, vb)  # u-1 dropped
+    ok += good(no_pointer, vb, 'u-2'); ok += bad(no_pointer, va, 'u-2')
+    # BEAT-CREATE r1 plants
+    md = os.path.join(d, 'T.md'); open(md, 'w').write('# t\n\n| beat | narration |\n|---|---|\n| b1 | one |\n| b2 | two |\n\nafter\n')
+    assert beat_map(md) == ['b1', 'b2']; ok += 1
+    E = lambda i: {'id': i, 'scene_id': None, 'state': 'empty', 'text': {}, 'audio': {}, 'visual': {}, 'choreo': [], 'meta': {}}
+    ub = J('ub.json', {'schema': SCHEMA, 'unit': {'id': 'u-1', 'title': 'One', 'scenes': [], 'beats': [E('b1'), E('b2')]}})
+    ok += good(beats_empty, ub, md, gu)
+    filled = dict(E('b1'), state='filled', text={'t': 'x'}, choreo=['junk'], meta={'m': 1}, audio={'silent_s': 1}, scene_id='no-such')
+    ok += bad(beats_empty, J('ub1.json', {'schema': SCHEMA, 'unit': {'id': 'u-1', 'beats': [filled, E('b2')]}}), md)
+    nos = E('b1'); nos.pop('scene_id')
+    ok += bad(beats_empty, J('ub2.json', {'schema': SCHEMA, 'unit': {'id': 'u-1', 'beats': [nos, E('b2')]}}), md)
+    ok += bad(beats_empty, J('ub3.json', {'schema': SCHEMA, 'unit': {'id': 'u-1', 'beats': [E('b2'), E('b1')]}}), md)       # order
+    md2 = os.path.join(d, 'T2.md'); open(md2, 'w').write('| beat | n |\n|---|---|\n| b1 | x |\n| b1 | y |\n')
+    ok += bad(beats_empty, J('ub4.json', {'schema': SCHEMA, 'unit': {'id': 'u-1', 'beats': [E('b1'), E('b1')]}}), md2)     # duplicated map + beats
+    ok += bad(beats_empty, ub, md, J('ub5.json', {'schema': SCHEMA, 'unit': {'id': 'u-1', 'title': 'One', 'scenes': [], 'beats': [E('b0')]}}))  # beats already present
+    # bound check_all
+    cfg = J('cfg.json', {'video': 'v', 'base': '.', 'root': 'r.json', 'standards': None, 'units': [{'id': 'u-1', 'file': 'u.json'}, {'id': 'u-2', 'file': 'missing.json'}]})
+    ok += good(bound, cfg, os.path.join(d, 'r.json'), True)
+    ok += bad(bound, cfg, os.path.join(d, 'r3.json'), True)                       # config root is not the created file
+    cfgm = J('cfgm.json', {'video': 'v', 'base': '.', 'root': 'nope.json', 'units': []})
+    ok += bad(bound, cfgm, os.path.join(d, 'nope.json'), True)                    # missing root refused, not skipped
+    ok += bad(bound, cfg, os.path.join(d, 'missing.json'), False, 'u-2')          # the created unit itself missing
+    ok += good(bound, cfg, gu, False, 'u-1')
+    ok += bad(bound, cfg, ub, False, 'u-1')                                       # config points u-1 at u.json, not ub.json
+    cfgb = J('cfgb.json', {'video': 'v', 'base': '.', 'root': None, 'units': [{'id': 'u-1', 'file': 'ub.json'}]})
+    ok += bad(bound, cfgb, ub, False, 'u-1')                                      # empty beats: C17 background finding
+    ok += good(bound, cfgb, ub, False, 'u-1', ('C17',))                           # deferred to the background producer
+    # empty-play
+    tim = J('tim.json', {'schema': 'timing-standards/1', 'standards': {}})
+    ok += good(empty_play, os.path.join(d, 'r.json'), tim)
+    ok += good(empty_play, gu, tim)
+    ok += bad(empty_play, os.path.join(d, 'u1.json'), tim)                       # step-2 literal: not a compartments doc
+    J('vx.json', {'schema': SCHEMA, 'video': {'units': [{'id': 'u-9', 'include': 'absent.json'}], 'standards': {}, 'music': None}})
+    ok += bad(empty_play, os.path.join(d, 'vx.json'), tim)                       # pointer to a file the player cannot load
+    # note
+    n = os.path.join(d, 'n.md'); open(n, 'w').write('')
+    ok += bad(note, n, 'I-1')
+    open(n, 'w').write('I-1 submitted\nempty_play: yes\nplayer: p.js\nsha: abc\n')
+    ok += good(note, n, 'I-1', ['player', 'sha'], ['empty_play=yes'])
+    ok += bad(note, n, 'I-1', ['created_sha'])
+    ok += bad(note, n, 'I-2')
+    shutil.rmtree(d); print(f'container_checks selftest PASS {ok}/{ok}')
+
+
+def main(a):
+    if not a or a[0] in ('-h', '--help'): print(__doc__); return 2
+    c = a[0]
+    try:
+        if c == 'selftest': selftest(); return 0
+        if c == 'video-root': e = video_root(a[1], arg(a, '--standards'))
+        elif c == 'unit-empty': e = unit_empty(a[1], arg(a, '--id'), arg(a, '--title'))
+        elif c == 'pointer': e = pointer(a[1], arg(a, '--id'), arg(a, '--include'), arg(a, '--order'), arg(a, '--before'))
+        elif c == 'no-pointer': e = no_pointer(a[1], arg(a, '--id'))
+        elif c == 'beats-empty': e = beats_empty(a[1], arg(a, '--transcript'), arg(a, '--before'))
+        elif c == 'beat-map':
+            ids = beat_map(a[1])
+            if not ids: print('no beat table'); return 1
+            out = arg(a, '--out')
+            if out: open(out, 'w').write('\n'.join(ids) + '\n')
+            else: print('\n'.join(ids))
+            return 0
+        elif c == 'bound':
+            e = bound(arg(a, '--config'), arg(a, '--target'), '--root' in a, arg(a, '--unit-id'),
+                      tuple(x for x in (arg(a, '--defer', '') or '').split(',') if x))
+        elif c == 'empty-play': e = empty_play(a[1], arg(a, '--standards'), arg(a, '--player'))
+        elif c == 'note': e = note(a[1], arg(a, '--instance'), [k for k in (arg(a, '--keys', '') or '').split(',') if k],
+                                   [k for k in (arg(a, '--expect', '') or '').split(',') if k])
+        else: print(__doc__); return 2
+    except (OSError, ValueError, TypeError, IndexError) as ex:
+        print(f'{c}: {type(ex).__name__}: {ex}'); return 2
+    for x in e: print('FINDING', x)
+    print(f'{c}: {"PASS" if not e else str(len(e)) + " finding(s)"}')
+    return 1 if e else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

@@ -1,0 +1,247 @@
+[
+ {
+  "id": "PDF-SEGMENT",
+  "title": "Split a unit's locked transcript into page-sized segments",
+  "group": "pdf",
+  "sub": "transcript-ready",
+  "tags": [
+   "pdf",
+   "segment",
+   "atomic",
+   "transcript-ready"
+  ],
+  "ready": "the unit's TRANSCRIPT_LOCKED.md is present at the source sha with beat-id lines (Hadi's lock, or the newest TX-AMEND DONE at that sha when the transcript was amended) AND no TX-AMEND instance is open on that transcript AND the visual standards carry panels_per_page",
+  "nopick": "segments.json already exists for this transcript sha; a TX-AMEND instance is open on the transcript",
+  "inputs": [
+   "unit TRANSCRIPT_LOCKED.md @sha (beat ids are read from its beat-id lines; no separate beat list)",
+   "video standards{} @sha (visual panels_per_page, transcript + structure groups)"
+  ],
+  "output": "segments.json: transcript_sha read, ordered segments (each a run of consecutive beats ending on a sentence end), each with 1..panels_per_page named panels, every beat assigned to exactly one panel, and a consolidation with a why for every panel holding two or more beats",
+  "est": 9,
+  "review": "non-maker reruns pdf_segment_check.py, then reads each boundary and consolidation against the transcript: does each segment read as one page and each consolidated panel say one thing; balloons per panel are not in segments.json and are judged at draft time (reviewer-only here)",
+  "fs": "film",
+  "std": [
+   "transcript",
+   "visual",
+   "structure"
+  ],
+  "flow": "transcript->PDF",
+  "comp": "segment",
+  "create": true,
+  "fill": [
+   "scope.unit",
+   "source=[<transcript> @sha, <video_json> @sha]",
+   "target_files=[<unit_dir>/segments.json, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "may_create_paths=[<unit_dir>/segments.json]",
+   "resolve={unit, unit_dir, transcript, video_json, lead_inbox, instance_id}"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "<unit_dir>/segments.json",
+    "check": "python3 plans/core/jobs/pdf_segment_check.py <unit_dir>/segments.json --transcript <transcript> --standards <video_json>"
+   },
+   {
+    "kind": "file",
+    "path": "<unit_dir>/segments.json",
+    "check": "bash -c \"jq -e --arg s $(git rev-parse HEAD:<transcript>) '.transcript_sha == $s' <unit_dir>/segments.json\""
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"
+   }
+  ],
+  "start": "Read the unit's transcript straight through as a listener, then cut it into segments a reader can take in one page each. Beats that say one thing are consolidated into one panel; a segment never splits a sentence.",
+  "context": [
+   "the unit TRANSCRIPT_LOCKED.md at the source sha (read straight, once, before cutting)",
+   "video standards{} transcript + structure + visual groups (panels_per_page is the only number this job checks; missing, zero or negative = STOP)",
+   "the previous unit's segments.json if it exists (granularity reference only)"
+  ],
+  "steps": [
+   "Read the transcript straight through once without stopping; write its blob sha as `transcript_sha` in segments.json (2 min; sized for one unit, about 400 words a minute; a transcript that does not fit means the unit is mis-sized: seal BLOCKED with the word count).",
+   "Mark segment boundaries at meaning turns and only at sentence ends; inside each segment name 1..panels_per_page panels, assign every beat to one panel, and give every panel of two or more beats a consolidation with a one-line why (4 min).",
+   "Run pdf_segment_check.py and the transcript_sha check; fix and rerun until both exit 0 (1 min)."
+  ],
+  "done": [
+   "pdf_segment_check.py exit 0: every transcript beat in exactly one segment in transcript order, no unknown beat, no empty segment, each segment 1..panels_per_page panels, every beat in exactly one panel, every multi-beat panel consolidated with a why, no boundary splitting a sentence, malformed shapes refused",
+   "segments.json transcript_sha equals the source transcript blob sha",
+   "submit note non-empty"
+  ],
+  "stamp": "segments for unit",
+  "fail": [],
+  "version": 3
+ },
+ {
+  "id": "PDF-RAISE10",
+  "title": "Review-edit a unit PDF to raise its honest score by about 10",
+  "group": "pdf",
+  "sub": "pdf-80-path",
+  "tags": [
+   "pdf",
+   "review-edit",
+   "unit",
+   "atomic"
+  ],
+  "ready": "PDF-LEGIBILITY DONE at the source PDF sha AND pdfscore on that sha has label held≤79 with score below the unstamped cap and at least the structure standard pdf_raise_floor AND the instance's chain_makers is filled AND no PDF-STAMP80 DONE on this sha",
+  "nopick": "worker equals the last entry of chain_makers (maker of the last edit); pdfscore score already at the unstamped cap (next is PDF-FRESH-CHECK then PDF-STAMP80, never another raise); score below pdf_raise_floor (lead sends the unit back to PDF-SEG-DRAFT, a raise cannot fix it)",
+  "inputs": [
+   "unit PDF @sha (made by PDF-ASSEMBLE, or the previous PDF-RAISE10 / PDF-APPLY in the chain)",
+   "its consolidation file @sha (same producer)",
+   "pdfscore.py output for that sha",
+   "neighbouring units' newest PDFs @sha (PDF-FINAL100 when approved, else their newest PDF-ASSEMBLE / PDF-RAISE10)",
+   "Hadi's feedback files for the unit @sha (HADI_FEEDBACK_<time>.md, written by PDF-STAMP80)",
+   "video standards{} @sha"
+  ],
+  "output": "a new PDF version and a new consolidation version (source files untouched) whose work score rose by at least pdf_raise_min, with RAISE10_<source_sha>.md listing at most pdf_raise_max_changes change lines, each naming the consolidation item it changes and a citation that resolves to a real standard id, Hadi feedback file or neighbour page",
+  "est": 10,
+  "review": "PDF-FRESH-CHECK on the new sha by a different worker who sees neither the previous score, the target, nor RAISE10_<source_sha>.md; the lead compares fresh scores afterwards (the honest rise). No panel losing its visual is proved here only as no page lost (pdfinfo page count); panels without a visual are judged by that fresh check (reviewer-only)",
+  "fs": "film",
+  "std": [
+   "transcript",
+   "visual",
+   "structure"
+  ],
+  "flow": "transcript->PDF",
+  "comp": "unit",
+  "fill": [
+   "scope.unit",
+   "source=[<source_pdf> @sha, <source_consolidation> @sha, <unit_dir>/HADI_FEEDBACK_*.md @sha, neighbour PDFs @sha, <video_json> @sha]",
+   "chain_makers=[maker_run of every instance that made or edited a PDF sha of this unit's current raise chain, oldest first]",
+   "target_files=[<unit_dir>/<new_pdf>, <unit_dir>/<new_consolidation>, <unit_dir>/RAISE10_<source_sha>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "may_create_paths=[<unit_dir>/<new_pdf>, <unit_dir>/<new_consolidation>, <unit_dir>/RAISE10_<source_sha>.md]",
+   "depends_on_instances=[PDF-LEGIBILITY of the source sha]",
+   "resolve={unit, unit_dir, source_pdf, source_sha, source_consolidation, new_pdf, new_consolidation, video_json, lead_inbox, instance_id, chain_makers}"
+  ],
+  "deliv": [
+   {
+    "kind": "gate",
+    "path": "plans/job_instances/<instance_id>.md",
+    "check": "python3 plans/core/jobs/pdf_raise10_check.py maker plans/job_instances/<instance_id>.md"
+   },
+   {
+    "kind": "file",
+    "path": "<unit_dir>/<new_pdf>",
+    "check": "python3 plans/core/jobs/pdf_raise10_check.py score --unit-dir <unit_dir> --source-pdf <source_pdf> --source-sha <source_sha> --source-consolidation <source_consolidation> --raise-file <unit_dir>/RAISE10_<source_sha>.md --standards <video_json>"
+   },
+   {
+    "kind": "file",
+    "path": "<unit_dir>/RAISE10_<source_sha>.md",
+    "check": "python3 plans/core/jobs/pdf_raise10_check.py changes <unit_dir>/RAISE10_<source_sha>.md --source-sha <source_sha> --unit-dir <unit_dir> --standards <video_json>"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"
+   }
+  ],
+  "start": "Take one unit PDF up one honest step. Check the whole context first (standards, Hadi's notes, both neighbours), choose the few changes worth the most points, make them in a new PDF version and a new consolidation version, never edit the source files and never rebuild an unchanged sha.",
+  "context": [
+   "pdfscore.py <unit> for the source sha (what costs points)",
+   "Hadi's feedback files for this unit at the source sha, newest first",
+   "previous and next unit PDFs at their pinned shas (carry-in/carry-out, motifs, recall wording)",
+   "video standards{} transcript + visual + structure (pdf_raise_min, pdf_raise_max_changes, pdf_raise_floor; missing = STOP)"
+  ],
+  "steps": [
+   "List the lowest-scoring consolidation items and panels with the reasons pdfscore and Hadi's notes give; pick at most pdf_raise_max_changes changes that raise the most and write RAISE10_<source_sha>.md: first line `source_sha: <source_sha>`, then one dash line per change naming `item:<id>` and its citation [STD:<id>] / [HADI:<time>] / [NB:<unit dir>:p<n>] (3 min).",
+   "Apply the changes in new version files, raise only the done values of the items you changed (never fresh_check, approval or hadi_score), rebuild the PDF once with the build entry the source PDF's producing instance recorded in its seal, then run the maker, score and changes checks until all exit 0 (5 min)."
+  ],
+  "done": [
+   "maker check exit 0: the worker is not the last chain maker",
+   "score check exit 0: source PDF untouched at its sha, new PDF a newer version with another sha and no fewer pages, new consolidation version with no item removed or re-weighted, reserved items and hadi_score unchanged, every risen item named by a change line and every named item changed, work score rise at least pdf_raise_min",
+   "changes check exit 0: names its source sha, at most pdf_raise_max_changes list lines of any list form, each names item:<id> with a citation that resolves",
+   "submit note non-empty"
+  ],
+  "stamp": "raise unit PDF",
+  "fail": [
+   "Score did not rise on fresh check: REJECTED; the redo starts from the fresh-check findings, not from this edit list.",
+   "A standard pdf_raise_min / pdf_raise_max_changes / pdf_raise_floor missing: STOP, HELD with held_on naming the standard key."
+  ],
+  "version": 3,
+  "create": true
+ },
+ {
+  "id": "PDF-FRESH-CHECK",
+  "title": "Independently score one exact PDF sha against the standards",
+  "group": "pdf",
+  "sub": "pdf-80-path",
+  "lane": "reviewer",
+  "tags": [
+   "pdf",
+   "review",
+   "fresh",
+   "atomic"
+  ],
+  "ready": "a unit PDF sha made by a DONE PDF-ASSEMBLE, PDF-RAISE10 or PDF-APPLY instance AND no fresh_status*.json in the unit dir carries that sha256 (the unit dir is the registry) AND the instance's chain_makers is filled AND the transcript and standards are pinned at sha",
+  "nopick": "a fresh_status*.json for this exact sha256 already exists; the worker is in chain_makers (made or edited this sha or any earlier sha of the unit's current raise chain)",
+  "inputs": [
+   "unit PDF @sha (made by PDF-ASSEMBLE, PDF-RAISE10 or PDF-APPLY)",
+   "unit TRANSCRIPT_LOCKED.md @sha (Hadi's lock or the newest TX-AMEND DONE)",
+   "video standards{} @sha (transcript, visual, structure groups)"
+  ],
+  "output": "fresh_check_<sha>.md (full sha256, one PASS/FAIL line with page evidence per standard id of the three groups, one PASS/FAIL line per panel with what is seen, panels without a visual) and fresh_status_<sha>.json (sha256_checked, done = PASS share, off = FAIL ids), the file pdfscore reads",
+  "est": 10,
+  "review": "lead samples 5 verdicts (standards or panels) against the PDF pages; pass if at most 1 is wrong",
+  "fs": "film",
+  "std": [
+   "transcript",
+   "visual",
+   "structure"
+  ],
+  "flow": "review",
+  "comp": "unit",
+  "create": true,
+  "fill": [
+   "scope.unit",
+   "source=[<pdf> @sha, <transcript> @sha, <video_json> @sha]",
+   "chain_makers=[maker_run of every instance that made or edited a PDF sha of this unit's current raise chain]",
+   "target_files=[<unit_dir>/fresh_check_<sha>.md, <unit_dir>/fresh_status_<sha>.json, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "may_create_paths=[<unit_dir>/fresh_check_<sha>.md, <unit_dir>/fresh_status_<sha>.json]",
+   "resolve={unit, unit_dir, pdf, sha, transcript, video_json, lead_inbox, instance_id, chain_makers}"
+  ],
+  "deliv": [
+   {
+    "kind": "gate",
+    "path": "plans/job_instances/<instance_id>.md",
+    "check": "python3 plans/core/jobs/pdf_fresh_check.py blind plans/job_instances/<instance_id>.md"
+   },
+   {
+    "kind": "file",
+    "path": "<unit_dir>/fresh_check_<sha>.md",
+    "check": "python3 plans/core/jobs/pdf_fresh_check.py report <unit_dir>/fresh_check_<sha>.md --pdf <pdf> --standards <video_json>"
+   },
+   {
+    "kind": "file",
+    "path": "<unit_dir>/fresh_status_<sha>.json",
+    "check": "python3 plans/core/jobs/pdf_fresh_check.py status <unit_dir>/fresh_status_<sha>.json --pdf <pdf> --report <unit_dir>/fresh_check_<sha>.md --standards <video_json>"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"
+   }
+  ],
+  "start": "Open the PDF cold, as Hadi would, and judge it only against the standards and the transcript. Blind: you do not read the maker's report, RAISE10 lists, the previous score or any target score; the instance gives you only the PDF sha, transcript and standards.",
+  "context": [
+   "the PDF itself, every page rendered with `pdftoppm -r 100 -png <pdf>` into scratch (never committed)",
+   "the unit transcript at its pinned sha",
+   "video standards{} transcript + visual + structure at the pinned sha: list every standard id of the three groups; each gets one verdict"
+  ],
+  "steps": [
+   "Render every page; for each panel write `- <panel id> p<page> PASS|FAIL: <what you see>` under `## Panels` (4 min; sized for pages × panels_per_page panels; a PDF that does not fit means the unit is mis-sized: seal BLOCKED with the page count).",
+   "Under `## Standards` write `- <id> PASS|FAIL p<n>: <evidence>` for every standard id of the three groups; under `## Panels without a visual` list those panels (each FAIL above) or `none` (3 min).",
+   "Put `sha256: <full sha>` on the first line of fresh_check_<sha>.md; write fresh_status_<sha>.json with sha256_checked, done = PASS share of all verdicts (3 decimals), off = FAIL ids as `std:<id>` / `panel:<id>`; run the blind, report and status checks until all exit 0 (1 min)."
+  ],
+  "done": [
+   "blind check exit 0: chain_makers filled, checker not in it, source exactly PDF + transcript + standards",
+   "report check exit 0: full sha named, every standard id of the groups has one verdict with pages inside the PDF, every page has a described panel with a verdict, panels without a visual listed and FAIL",
+   "status check exit 0: sha256_checked is the full PDF sha, done a number 0..1 equal to the PASS share, off equal to the FAIL ids, and pdfscore takes this file for this sha when it is the newest PDF",
+   "submit note non-empty"
+  ],
+  "stamp": "fresh check pdf sha",
+  "fail": [
+   "Sha mismatch with the newest PDF: the check still stands for its sha; never relabel it to another sha."
+  ],
+  "version": 3
+ }
+]

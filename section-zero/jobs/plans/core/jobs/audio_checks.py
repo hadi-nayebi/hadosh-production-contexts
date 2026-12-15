@@ -1,0 +1,456 @@
+#!/usr/bin/env python3
+"""audio_checks — generic, video-agnostic proof commands for audio-link and pause job types.
+
+Exit 0 = proven · 1 = finding (printed, one per line) · 2 = usage / unreadable input. Never a traceback.
+
+  audio_checks.py beat-index <unit_file> <beat_id>
+      prints the beats[] index of beat_id (the named lookup that fills <i> in target_paths);
+      exit 1 if the id is missing or appears twice.
+  audio_checks.py ready-link <unit_file> <beat_id> --manifest <manifest.json> --entry <entry_id>
+      claim-time gate: the beat exists with non-empty text, and the manifest entry exists with a take,
+      a full sha256, a positive duration, word items and provenance {source, generator, voice}.
+  audio_checks.py link <unit_file> <beat_id> --manifest <manifest.json> --entry <entry_id> --voice <label>
+                  [--take-root <dir>]
+      beat.audio is exactly the compartments/3 speech shape {take, take_sha256, take_dur_s, lead_s, tail_s,
+      transcript, words:{take_sha256, items}} (+ optional pause_after_s), never silent_s; take, sha, duration,
+      transcript and every word item equal the manifest entry; the entry carries provenance source, generator
+      and voice, and voice == --voice (the current-stage voice standard); every word inside [0, take_dur_s];
+      with --take-root the real take file hashes to take_sha256.
+  audio_checks.py ready-unit <unit_file> [--silent-ok id1,id2]
+      claim-time gate for unit audio work: every beat carries a linked speech take (take + full sha256),
+      except beats named in --silent-ok (silent by the approved plan).
+  audio_checks.py pauses <before_unit> <after_unit> --min S --max S --listen <listen.json>
+      every beat except the last has a numeric pause_after_s inside [S, S]; the last beat has none or 0;
+      nothing but pause_after_s differs between before and after; the listen record names the render file
+      (exists, sha256 matches, ffprobe duration == render_dur_s +-0.1 s) and holds exactly one seam per
+      non-last beat: {after, verdict: changed|kept, old, new, why}; old/new equal the real before/after
+      values, verdict matches whether the value changed, and every changed seam has a why of >= 3 words.
+      A no-change diff passes only when every seam is recorded as listened-and-kept.
+  audio_checks.py render <unit_file> --take-root <dir> --out <file.wav>
+      audio-only render of the unit from compartments/3 timing; prints {render, render_sha256, render_dur_s,
+      expected_dur_s} — the values the listen record copies.
+  audio_checks.py --selftest
+
+Manifest shape (written by the take-registration job): {"entries": [{"id", "take", "take_sha256",
+"take_dur_s", "transcript", "words": {"take_sha256", "items": [{"id","w","t0","t1"}]},
+"provenance": {"source", "generator", "voice"}}]} or a top-level object keyed by entry id.
+"""
+import hashlib, json, os, re, subprocess, sys, tempfile
+
+SHA = re.compile(r"^[0-9a-f]{64}$")
+SPEECH_KEYS = {"take", "take_sha256", "take_dur_s", "lead_s", "tail_s", "transcript", "words"}
+OPTIONAL_KEYS = {"pause_after_s"}
+EPS = 1e-6
+
+
+class Usage(Exception):
+    pass
+
+
+def load(path):
+    try:
+        return json.load(open(path))
+    except (OSError, ValueError) as e:
+        raise Usage(f"unreadable {path}: {e}")
+
+
+def beats_of(doc):
+    u = doc.get("unit") if isinstance(doc, dict) else None
+    b = u.get("beats") if isinstance(u, dict) else None
+    if not isinstance(b, list):
+        raise Usage("unit file has no unit.beats list (not compartments/3)")
+    return b
+
+
+def find_beat(doc, bid):
+    idx = [i for i, b in enumerate(beats_of(doc)) if isinstance(b, dict) and b.get("id") == bid]
+    return idx
+
+
+def entry_of(manifest, eid):
+    m = load(manifest)
+    ents = m.get("entries") if isinstance(m, dict) and isinstance(m.get("entries"), list) else None
+    if ents is not None:
+        hit = [e for e in ents if isinstance(e, dict) and e.get("id") == eid]
+        if len(hit) != 1:
+            return None, [f"manifest entry {eid!r}: found {len(hit)}, want exactly 1"]
+        return hit[0], []
+    if isinstance(m, dict) and isinstance(m.get(eid), dict):
+        return m[eid], []
+    return None, [f"manifest entry {eid!r} missing"]
+
+
+def num(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def entry_errs(e):
+    errs = []
+    if not isinstance(e.get("take"), str) or not e.get("take"):
+        errs.append("manifest entry: take path missing")
+    if not SHA.match(str(e.get("take_sha256", ""))):
+        errs.append("manifest entry: take_sha256 not a full sha256")
+    if not num(e.get("take_dur_s")) or e["take_dur_s"] <= 0:
+        errs.append("manifest entry: take_dur_s not a positive number")
+    w = e.get("words")
+    if not isinstance(w, dict) or not isinstance(w.get("items"), list) or not w["items"]:
+        errs.append("manifest entry: words.items missing or empty")
+    p = e.get("provenance") if isinstance(e.get("provenance"), dict) else {}
+    for k in ("source", "generator", "voice"):
+        v = str(p.get(k, "")).strip()
+        if not v or v.lower() in ("null", "none", "todo", "tbd", "?"):
+            errs.append(f"manifest entry: provenance.{k} missing (missing_provenance)")
+    return errs
+
+
+def beat_text(b):
+    t = b.get("text")
+    if isinstance(t, str) and t.strip():
+        return t
+    a = b.get("audio") if isinstance(b.get("audio"), dict) else {}
+    t = a.get("transcript")
+    return t if isinstance(t, str) and t.strip() else ""
+
+
+def cmd_beat_index(unit, bid):
+    idx = find_beat(load(unit), bid)
+    if len(idx) != 1:
+        return [f"beat {bid!r}: found {len(idx)} times, want exactly 1"]
+    print(idx[0])
+    return []
+
+
+def cmd_ready_link(unit, bid, manifest, eid):
+    doc = load(unit); idx = find_beat(doc, bid)
+    if len(idx) != 1:
+        return [f"beat {bid!r}: found {len(idx)} times, want exactly 1"]
+    errs = []
+    if not beat_text(beats_of(doc)[idx[0]]):
+        errs.append(f"beat {bid}: no text (BEAT-TEXT-FILL not landed)")
+    e, ee = entry_of(manifest, eid)
+    return errs + (ee or entry_errs(e))
+
+
+def cmd_link(unit, bid, manifest, eid, voice, take_root=None):
+    doc = load(unit); idx = find_beat(doc, bid)
+    if len(idx) != 1:
+        return [f"beat {bid!r}: found {len(idx)} times, want exactly 1"]
+    b = beats_of(doc)[idx[0]]
+    a = b.get("audio")
+    e, ee = entry_of(manifest, eid)
+    if ee:
+        return ee
+    errs = entry_errs(e)
+    if not isinstance(a, dict):
+        return errs + [f"beat {bid}: no audio block"]
+    if "silent_s" in a:
+        errs.append(f"beat {bid}: silent_s is not a linked take")
+    keys = set(a)
+    if SPEECH_KEYS - keys:
+        errs.append(f"beat {bid}: audio missing keys {sorted(SPEECH_KEYS - keys)}")
+    if keys - SPEECH_KEYS - OPTIONAL_KEYS:
+        errs.append(f"beat {bid}: audio has extra keys {sorted(keys - SPEECH_KEYS - OPTIONAL_KEYS)}")
+    for k in ("take_dur_s", "lead_s", "tail_s"):
+        if k in a and (not num(a[k]) or a[k] < 0):
+            errs.append(f"beat {bid}: {k} {a[k]!r} not a number >= 0")
+    if a.get("take") != e.get("take"):
+        errs.append(f"beat {bid}: take {a.get('take')!r} != manifest {e.get('take')!r}")
+    if a.get("take_sha256") != e.get("take_sha256"):
+        errs.append(f"beat {bid}: take_sha256 != manifest (manifest_sha_mismatch)")
+    if not SHA.match(str(a.get("take_sha256", ""))):
+        errs.append(f"beat {bid}: take_sha256 not a full sha256")
+    if num(a.get("take_dur_s")) and num(e.get("take_dur_s")) and abs(a["take_dur_s"] - e["take_dur_s"]) > 0.002:
+        errs.append(f"beat {bid}: take_dur_s {a['take_dur_s']} != manifest {e['take_dur_s']}")
+    if "transcript" in e and a.get("transcript") != e.get("transcript"):
+        errs.append(f"beat {bid}: transcript != manifest transcript")
+    bt = b.get("text")
+    if isinstance(bt, str) and bt.strip() and a.get("transcript") != bt:
+        errs.append(f"beat {bid}: audio.transcript != beat text")
+    w = a.get("words") if isinstance(a.get("words"), dict) else None
+    if w is None:
+        errs.append(f"beat {bid}: words is not an object {{take_sha256, items}}")
+    else:
+        if w.get("take_sha256") != a.get("take_sha256"):
+            errs.append(f"beat {bid}: words.take_sha256 != take_sha256")
+        items = w.get("items") if isinstance(w.get("items"), list) else None
+        mi = (e.get("words") or {}).get("items") if isinstance(e.get("words"), dict) else None
+        if items is None:
+            errs.append(f"beat {bid}: words.items is not a list")
+        else:
+            if items != mi:
+                errs.append(f"beat {bid}: word items differ from manifest (shifted or invented onsets)")
+            td = a.get("take_dur_s") if num(a.get("take_dur_s")) else 0
+            for it in items:
+                t0, t1 = (it or {}).get("t0"), (it or {}).get("t1")
+                if not (num(t0) and num(t1)) or t0 < -EPS or t1 > td + EPS or t1 < t0:
+                    errs.append(f"beat {bid}: word {(it or {}).get('id')} [{t0}, {t1}] outside [0, {td}] (words_past_duration)")
+    pv = str(((e.get("provenance") or {}) if isinstance(e.get("provenance"), dict) else {}).get("voice", ""))
+    if pv and pv != voice:
+        errs.append(f"beat {bid}: provenance voice {pv!r} != current voice standard {voice!r}")
+    if take_root:
+        tp = os.path.join(take_root, str(a.get("take", "")))
+        if not os.path.isfile(tp):
+            errs.append(f"beat {bid}: take file missing under take_root: {tp}")
+        elif hashlib.sha256(open(tp, "rb").read()).hexdigest() != a.get("take_sha256"):
+            errs.append(f"beat {bid}: real take file sha != take_sha256")
+    return errs
+
+
+def cmd_ready_unit(unit, silent_ok):
+    errs = []
+    for b in beats_of(load(unit)):
+        bid = b.get("id") if isinstance(b, dict) else None
+        if bid in silent_ok:
+            continue
+        a = b.get("audio") if isinstance(b, dict) and isinstance(b.get("audio"), dict) else {}
+        if not a.get("take") or not SHA.match(str(a.get("take_sha256", ""))):
+            errs.append(f"beat {bid}: no linked speech take" + (" (silent_s, not named in --silent-ok)" if "silent_s" in a else ""))
+    return errs
+
+
+def _strip_pauses(doc):
+    d = json.loads(json.dumps(doc))
+    for b in beats_of(d):
+        if isinstance(b, dict) and isinstance(b.get("audio"), dict):
+            b["audio"].pop("pause_after_s", None)
+    return d
+
+
+def _probe_dur(path):
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", path],
+                       capture_output=True, text=True)
+    try:
+        return float(json.loads(r.stdout)["format"]["duration"])
+    except Exception:
+        return None
+
+
+def cmd_pauses(before, after, lo, hi, listen):
+    B, A = load(before), load(after)
+    errs = []
+    bb, ab = beats_of(B), beats_of(A)
+    if [x.get("id") for x in bb] != [x.get("id") for x in ab]:
+        return ["beat ids or order changed between before and after"]
+    if _strip_pauses(B) != _strip_pauses(A):
+        errs.append("something other than pause_after_s changed")
+    pv = lambda b: (b.get("audio") or {}).get("pause_after_s") if isinstance(b.get("audio"), dict) else None
+    for i, b in enumerate(ab):
+        v = pv(b)
+        if i == len(ab) - 1:
+            if v not in (None, 0, 0.0):
+                errs.append(f"last beat {b.get('id')}: pause_after_s {v!r} precedes nothing (must be absent or 0)")
+            continue
+        if v is None:
+            errs.append(f"beat {b.get('id')}: pause_after_s missing")
+        elif not num(v):
+            errs.append(f"beat {b.get('id')}: pause_after_s {v!r} not a number")
+        elif not (lo - EPS <= v <= hi + EPS):
+            errs.append(f"beat {b.get('id')}: pause_after_s {v} outside [{lo}, {hi}]")
+    L = load(listen)
+    if not isinstance(L, dict):
+        return errs + ["listen record is not an object"]
+    rp = L.get("render")
+    if not isinstance(rp, str) or not os.path.isfile(rp):
+        errs.append(f"listen: render file missing: {rp!r}")
+    else:
+        if hashlib.sha256(open(rp, "rb").read()).hexdigest() != L.get("render_sha256"):
+            errs.append("listen: render_sha256 != real render file")
+        d = _probe_dur(rp)
+        if d is None or not num(L.get("render_dur_s")) or abs(d - L["render_dur_s"]) > 0.1:
+            errs.append(f"listen: render_dur_s {L.get('render_dur_s')!r} != real {d}")
+    seams = L.get("seams") if isinstance(L.get("seams"), list) else []
+    by = {}
+    for s in seams:
+        k = (s or {}).get("after")
+        if k in by:
+            errs.append(f"listen: seam after {k} recorded twice")
+        by[k] = s or {}
+    for i, b in enumerate(ab[:-1]):
+        bid = b.get("id"); s = by.pop(bid, None)
+        if s is None:
+            errs.append(f"listen: no seam recorded after {bid}"); continue
+        old, new = pv(bb[i]), pv(b)
+        if s.get("old") != old or s.get("new") != new:
+            errs.append(f"listen: seam {bid} old/new {s.get('old')!r}/{s.get('new')!r} != real {old!r}/{new!r}")
+        want = "kept" if old == new else "changed"
+        if s.get("verdict") != want:
+            errs.append(f"listen: seam {bid} verdict {s.get('verdict')!r}, real diff says {want}")
+        if want == "changed" and len(str(s.get("why", "")).split()) < 3:
+            errs.append(f"listen: seam {bid} changed without a why of >= 3 words")
+    for k in by:
+        errs.append(f"listen: seam after {k!r} is not a non-last beat of this unit")
+    return errs
+
+
+def cmd_render(unit, take_root, out):
+    """Audio-only unit render from compartments/3 timing (beat dur = dur_s or lead+take+tail, silent_s;
+    open(next) = open + dur + pause_after_s). Prints the layout and the rendered duration."""
+    t, inputs, filt, errs = 0.0, [], [], []
+    for b in beats_of(load(unit)):
+        a = b.get("audio") if isinstance(b.get("audio"), dict) else {}
+        pause = a.get("pause_after_s", 0) or 0
+        if not num(pause): return [f"beat {b.get('id')}: pause_after_s {pause!r} not a number"]
+        if "silent_s" in a:
+            dur = float(b.get("dur_s", a["silent_s"]))
+        else:
+            if not a.get("take"): return [f"beat {b.get('id')}: no take to render"]
+            tp = os.path.join(take_root, a["take"])
+            if not os.path.isfile(tp): return [f"beat {b.get('id')}: take file missing {tp}"]
+            lead = float(a.get("lead_s", 0) or 0)
+            dur = float(b.get("dur_s", lead + float(a.get("take_dur_s", 0)) + float(a.get("tail_s", 0) or 0)))
+            k = len(inputs) // 2; inputs += ["-i", tp]
+            ms = int(round((t + lead) * 1000))
+            filt.append(f"[{k}:a]aformat=sample_rates=48000:channel_layouts=mono,adelay={ms}[a{k}]")
+        t += dur + float(pause)
+    t -= float(pause)
+    if not inputs: return ["unit has no speech take to render"]
+    n = len(inputs) // 2
+    fc = ";".join(filt) + ";" + "".join(f"[a{k}]" for k in range(n)) + f"amix=inputs={n}:normalize=0,apad,atrim=0:{t:.3f}[o]"
+    r = subprocess.run(["ffmpeg", "-v", "error", "-y"] + inputs + ["-filter_complex", fc, "-map", "[o]", out],
+                       capture_output=True, text=True)
+    if r.returncode != 0: return [f"render failed: {r.stderr.strip()[:200]}"]
+    print(json.dumps({"render": out, "render_sha256": hashlib.sha256(open(out, "rb").read()).hexdigest(),
+                      "render_dur_s": round(_probe_dur(out) or 0, 3), "expected_dur_s": round(t, 3)}))
+    return []
+
+
+# ----------------------------------------------------------------- selftest
+def selftest():
+    d = tempfile.mkdtemp(); n = ok = 0
+    import itertools; seq = itertools.count()
+    def t(cond, label):
+        nonlocal n, ok
+        n += 1; ok += bool(cond); print(("PASS " if cond else "FAIL ") + label)
+    take = os.path.join(d, "takes", "b1.wav"); os.makedirs(os.path.dirname(take))
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "sine=f=440:r=8000", "-t", "2", take], check=True)
+    sha = hashlib.sha256(open(take, "rb").read()).hexdigest()
+    items = [{"id": "w1", "w": "hello", "t0": 0.1, "t1": 0.6}, {"id": "w2", "w": "world", "t0": 0.7, "t1": 1.4}]
+    entry = {"id": "e1", "take": "b1.wav", "take_sha256": sha, "take_dur_s": 2.0, "transcript": "hello world",
+             "words": {"take_sha256": sha, "items": items},
+             "provenance": {"source": "tts run 7", "generator": "tts-x", "voice": "stage-voice"}}
+    man = os.path.join(d, "m.json"); json.dump({"entries": [entry]}, open(man, "w"))
+    good_audio = {"take": "b1.wav", "take_sha256": sha, "take_dur_s": 2.0, "lead_s": 0.0, "tail_s": 0.2,
+                  "transcript": "hello world", "words": {"take_sha256": sha, "items": items}}
+    def unit(audio, text="hello world", extra=None):
+        bs = [{"id": "b0", "text": "x", "audio": {"silent_s": 1.0}}, {"id": "b1", "text": text, "audio": audio}]
+        if extra: bs += extra
+        p = os.path.join(d, f"u{next(seq)}.json"); json.dump({"schema": "compartments/3", "unit": {"id": "u", "beats": bs}}, open(p, "w")); return p
+    tr = os.path.join(d, "takes")
+    t(cmd_link(unit(good_audio), "b1", man, "e1", "stage-voice", tr) == [], "good link accepted")
+    import contextlib, io
+    with contextlib.redirect_stdout(io.StringIO()) as so:
+        r = cmd_beat_index(unit(good_audio), "b1")
+    t(r == [] and so.getvalue().strip() == "1", "beat-index resolves b1 to index 1")
+    t(cmd_beat_index(unit(good_audio), "b9") != [], "beat-index refuses a missing id")
+    t(cmd_beat_index(unit(good_audio, extra=[{"id": "b1"}]), "b1") != [], "beat-index refuses a duplicate id")
+    lit = {"take": "b1.wav", "sha": sha, "duration_s": 2.0, "words": items}
+    t(cmd_link(unit(lit), "b1", man, "e1", "stage-voice") != [], "old literal output shape refused as a finding, no traceback (Noema r1 step 2)")
+    shifted = json.loads(json.dumps(good_audio)); shifted["words"]["items"][0]["t0"] = 0.3
+    t(cmd_link(unit(shifted), "b1", man, "e1", "stage-voice") != [], "shifted onsets inside duration refused (Noema r1 step 3)")
+    zero = json.loads(json.dumps(good_audio)); zero["take_sha256"] = "0" * 64; zero["words"]["take_sha256"] = "0" * 64
+    t(cmd_link(unit(zero), "b1", man, "e1", "stage-voice") != [], "invented all-zero sha refused (Noema r1 step 3)")
+    t(cmd_link(unit({"silent_s": 2.0}), "b1", man, "e1", "stage-voice") != [], "silent_s as a link refused (Noema r1 step 3)")
+    past = json.loads(json.dumps(good_audio)); past["words"]["items"][1]["t1"] = 2.5
+    t(cmd_link(unit(past), "b1", man, "e1", "stage-voice") != [], "word past take end refused")
+    noprov = dict(entry); noprov["provenance"] = {}
+    man2 = os.path.join(d, "m2.json"); json.dump({"entries": [noprov]}, open(man2, "w"))
+    t(cmd_link(unit(good_audio), "b1", man2, "e1", "stage-voice") != [], "manifest entry without provenance refused (Noema r1 d5)")
+    t(cmd_link(unit(good_audio), "b1", man, "e1", "final-clone") != [], "wrong-stage voice refused (Noema r1 standards)")
+    open(take, "ab").write(b"tamper")
+    t(cmd_link(unit(good_audio), "b1", man, "e1", "stage-voice", tr) != [], "take file not matching sha refused")
+    t(cmd_ready_link(unit(good_audio), "b1", man, "e1") == [], "ready-link accepts filled beat + registered take")
+    t(cmd_ready_link(unit(good_audio, text=""), "b1", man, "e1") == [], "ready-link: empty beat.text falls back to audio.transcript")
+    t(cmd_ready_link(unit({}, text=""), "b1", man, "e1") != [], "ready-link refuses a beat with no text (Noema r1 step 1)")
+    t(cmd_ready_link(unit(good_audio), "b1", man, "nope") != [], "ready-link refuses an unregistered take (Noema r1 step 1)")
+    t(cmd_ready_unit(unit(good_audio), set()) != [], "ready-unit refuses a silent_s beat not named silent (Noema feel r1 step 1)")
+    t(cmd_ready_unit(unit(good_audio), {"b0"}) == [], "ready-unit accepts when the silent beat is named")
+    # pauses
+    def pu(p1, p2=None, junk=None):
+        a1 = dict(good_audio); a2 = dict(good_audio, take="b2.wav")
+        if p1 is not None: a1["pause_after_s"] = p1
+        if p2 is not None: a2["pause_after_s"] = p2
+        bs = [{"id": "b1", "audio": a1}, {"id": "b2", "audio": a2}, {"id": "b3", "audio": {"silent_s": 1.0}}]
+        if junk: bs[0]["note"] = junk
+        bs[1]["audio"]["pause_after_s"] = p2 if p2 is not None else bs[1]["audio"].get("pause_after_s")
+        if p2 is None: bs[1]["audio"].pop("pause_after_s", None)
+        p = os.path.join(d, f"p{next(seq)}.json"); json.dump({"unit": {"beats": bs}}, open(p, "w")); return p
+    rend = os.path.join(d, "r.wav")
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "sine=f=300:r=8000", "-t", "3", rend], check=True)
+    rsha = hashlib.sha256(open(rend, "rb").read()).hexdigest()
+    def lis(seams, render=rend, rs=None, rd=3.0):
+        p = os.path.join(d, f"l{next(seq)}.json")
+        json.dump({"render": render, "render_sha256": rs or rsha, "render_dur_s": rd, "seams": seams}, open(p, "w")); return p
+    bef = pu(0.3, 0.3)
+    S = lambda a, v, o, nw, why="": {"after": a, "verdict": v, "old": o, "new": nw, "why": why}
+    good_l = lis([S("b1", "changed", 0.3, 0.6, "lands too soon after question"), S("b2", "kept", 0.3, 0.3)])
+    t(cmd_pauses(bef, pu(0.6, 0.3), 0.0, 2.0, good_l) == [], "good pause change with listen record accepted")
+    t(cmd_pauses(bef, pu(30, 30), 0.0, 2.0, lis([S("b1", "changed", 0.3, 30, "a b c"), S("b2", "changed", 0.3, 30, "a b c")])) != [],
+      "30 s pauses refused by range (Noema feel r1 d1)")
+    t(cmd_pauses(bef, pu(None, None), 0.0, 2.0, lis([S("b1", "changed", 0.3, None, "a b c"), S("b2", "changed", 0.3, None, "a b c")])) != [],
+      "missing pause_after_s refused (Noema feel r1 d1)")
+    t(cmd_pauses(bef, pu("long", 0.3), 0.0, 2.0, good_l) != [], "string pause is a finding, not a crash (Noema feel r1 d1)")
+    t(cmd_pauses(bef, pu(0.3, 0.3), 0.0, 2.0, lis([])) != [], "no-change diff with no listen record refused (Noema feel r1 d5)")
+    t(cmd_pauses(bef, pu(0.3, 0.3), 0.0, 2.0, lis([S("b1", "kept", 0.3, 0.3), S("b2", "kept", 0.3, 0.3)])) == [],
+      "no-change diff with every seam listened-and-kept accepted")
+    t(cmd_pauses(bef, pu(0.6, 0.3), 0.0, 2.0, lis([S("b1", "changed", 0.3, 0.6, "x"), S("b2", "kept", 0.3, 0.3)])) != [],
+      "changed seam without a real why refused")
+    t(cmd_pauses(bef, pu(0.6, 0.3), 0.0, 2.0, lis([S("b1", "kept", 0.3, 0.3), S("b2", "kept", 0.3, 0.3)])) != [],
+      "listen record lying about a change refused")
+    t(cmd_pauses(bef, pu(0.6, 0.3), 0.0, 2.0, lis([S("b1", "changed", 0.3, 0.6, "lands too soon here"), S("b2", "kept", 0.3, 0.3)], rs="f" * 64)) != [],
+      "render sha mismatch refused (listen never happened on this file)")
+    t(cmd_pauses(bef, pu(0.6, 0.3), 0.0, 2.0, lis([S("b1", "changed", 0.3, 0.6, "lands too soon here"), S("b2", "kept", 0.3, 0.3)], render=os.path.join(d, "none.wav"))) != [],
+      "missing render file refused")
+    t(cmd_pauses(bef, pu(0.6, 0.3, junk="x"), 0.0, 2.0, good_l) != [], "a change outside pause_after_s refused")
+    last = pu(0.3, 0.3); dd = json.load(open(last)); dd["unit"]["beats"][2]["audio"]["pause_after_s"] = 1.0; json.dump(dd, open(last, "w"))
+    t(cmd_pauses(bef, last, 0.0, 2.0, lis([S("b1", "kept", 0.3, 0.3), S("b2", "kept", 0.3, 0.3)])) != [], "pause on the last beat refused")
+    ru = os.path.join(d, "ru.json")
+    json.dump({"unit": {"beats": [{"id": "b1", "audio": dict(good_audio, take="r.wav", take_dur_s=3.0, pause_after_s=0.5)},
+                                  {"id": "b2", "audio": {"silent_s": 1.0}}]}}, open(ru, "w"))
+    import contextlib, io
+    with contextlib.redirect_stdout(io.StringIO()) as so:
+        rr = cmd_render(ru, d, os.path.join(d, "out.wav"))
+    t(rr == [] and abs(json.loads(so.getvalue())["render_dur_s"] - 4.7) < 0.05, "render lays out take + pause + silent beat (4.7 s)")
+    json.dump({"unit": {"beats": [{"id": "b1", "audio": dict(good_audio, take="r.wav", take_dur_s=3.0, pause_after_s=0.5)},
+                                  {"id": "b2", "audio": dict(good_audio, take="r.wav", take_dur_s=3.0)}]}}, open(ru, "w"))
+    with contextlib.redirect_stdout(io.StringIO()) as so:
+        rr = cmd_render(ru, d, os.path.join(d, "out3.wav"))
+    t(rr == [] and abs(json.loads(so.getvalue())["render_dur_s"] - 6.9) < 0.05, "render lays out two takes (+0.2 tail each) + pause (6.9 s)")
+    json.dump({"unit": {"beats": [{"id": "b1", "audio": {"take": "none.wav"}}]}}, open(ru, "w"))
+    t(cmd_render(ru, d, os.path.join(d, "out2.wav")) != [], "render refuses a missing take file")
+    print(f"audio_checks selftest {ok}/{n}")
+    return 0 if ok == n else 1
+
+
+def opt(a, name, default=None):
+    if name in a:
+        i = a.index(name)
+        if i + 1 >= len(a): raise Usage(f"{name} needs a value")
+        return a[i + 1]
+    return default
+
+
+def main(a):
+    try:
+        if a[:1] == ["--selftest"]: return selftest()
+        if len(a) >= 3 and a[0] == "beat-index": errs = cmd_beat_index(a[1], a[2])
+        elif len(a) >= 3 and a[0] == "ready-link":
+            errs = cmd_ready_link(a[1], a[2], opt(a, "--manifest"), opt(a, "--entry"))
+        elif len(a) >= 3 and a[0] == "link":
+            if not opt(a, "--voice"): raise Usage("link needs --voice <current voice standard>")
+            errs = cmd_link(a[1], a[2], opt(a, "--manifest"), opt(a, "--entry"), opt(a, "--voice"), opt(a, "--take-root"))
+        elif len(a) >= 2 and a[0] == "ready-unit":
+            errs = cmd_ready_unit(a[1], set(filter(None, (opt(a, "--silent-ok", "") or "").split(","))))
+        elif len(a) >= 2 and a[0] == "render":
+            errs = cmd_render(a[1], opt(a, "--take-root"), opt(a, "--out"))
+        elif len(a) >= 3 and a[0] == "pauses":
+            errs = cmd_pauses(a[1], a[2], float(opt(a, "--min")), float(opt(a, "--max")), opt(a, "--listen"))
+        else:
+            print(__doc__); return 2
+    except (Usage, TypeError, ValueError) as e:
+        print(f"audio_checks: {e}", file=sys.stderr); return 2
+    for e in errs: print(e)
+    return 1 if errs else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

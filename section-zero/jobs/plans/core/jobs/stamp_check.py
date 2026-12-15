@@ -1,0 +1,693 @@
+#!/usr/bin/env python3
+"""stamp_check.py — deterministic proof commands for Hadi-gate job types (stamp 80 / final 100),
+for both the PDF layer (STAMPS.md log) and the JSON layer (/unit/approval in the unit file).
+Video-agnostic: no unit names, no paths baked in; every path and sha comes from the instance.
+
+Formats this tool defines (the contract the four gate types write to):
+  sha kinds   pdf  = full sha256 of the PDF bytes (64 lowercase hex)
+              unit = full git commit sha of the live branch Hadi watched, taken BEFORE the stamp
+                     commit (40 lowercase hex); the stamp commit itself changes the unit file, so
+                     the stamped sha is always the pre-stamp live sha.
+  hadi_ref    Hadi's message id exactly as the chat store shows it: 8-128 chars [A-Za-z0-9._:-],
+              starting alphanumeric; placeholder words (invent, placeholder, tbd, todo, xxx, dummy,
+              fake, example, lorem, sample) and whitespace are refused.
+  STAMPS.md   append-only markdown table, one row per Hadi verdict:
+              | sha256 | stage | score | verdict | hadi_ref | feedback | at |
+              stage 80|100 (the gate asked), score int 0..100, verdict STAMP (stage 80, score>=80) |
+              FINAL (stage 100, score 100) | REJECT (score below the gate), feedback = the instance's
+              HADI_FEEDBACK_<instance_id>.md beside STAMPS.md (named at mint, so commit_check sees it), at = YYYY-MM-DD HH:MM.
+  /unit/approval  {stage, sha, score, hadi_ref, locked?, log: [ {sha, stage, score, verdict,
+              hadi_ref, feedback, at} ... ]}; log is append-only; stage/sha/score/hadi_ref mirror
+              the newest STAMP/FINAL entry; a REJECT entry leaves them unchanged. stage is an int,
+              locked is the JSON boolean true (1, "true" refused).
+  feedback    header lines `sha:`, `stage:`, `score:`, `verdict:`, `hadi_ref:`, `received_at:`,
+              then a line `---`, then his exact words as `> ` quote lines (>= 20 non-space chars),
+              then items `- [S:<standard id>|none] <his item>`; a REJECT needs >= 1 item.
+  packet      header `sha:`, `last_seen_sha:` (same kind or `none`), `score:`, `voice_note:` (*.mp3),
+              `link:` (the PDF path or live link), then change lines `- [S:<id>|none] ...` (>= 1) and
+              question lines `Q: ...` (<= --max-questions).
+
+Usage (exit 0 pass · 1 finding · 2 usage/unreadable):
+  ready-pdf  --pdf P --sha S --stage 80|100 --stamps F --score-json J|- (--prev-stamps F | --first-unit)
+  ready-unit --unit-file U --sha S --stage 80|100 --score-file F (--prev-unit-file P | --first-unit)
+             [--live-ref R]
+  pdf-row    --stamps F --sha S --stage 80|100 --base-rev REV --feedback F
+  unit-approval --unit-file U --sha S --stage 80|100 --base-rev REV --feedback F [--live-ref R]
+  feedback   --file F
+  packet     --file F --kind pdf|unit --sha S --max-questions N
+  trailer    --base-rev REV --file F           every commit REV..HEAD touching F carries Hadi-Ref equal to
+                                               the hadi_ref of the newest verdict F records
+  shared-copy --src P --dest D --manifest M --changelog C --sha S --base-rev REV --stamps F
+  lock-guard BEFORE AFTER [--allow POINTER ...]  refuse any change to a locked unit outside the allowed
+                                               pointers (default /unit/approval/log, /unit/variants)
+  --selftest
+"""
+import sys, os, re, json, hashlib, subprocess, argparse, tempfile, shutil
+
+SHA_RE = {"pdf": re.compile(r"^[0-9a-f]{64}$"), "unit": re.compile(r"^[0-9a-f]{40}$")}
+REF_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]{7,127}$")
+REF_DENY = ("invent", "placeholder", "tbd", "todo", "xxx", "dummy", "fake", "example", "lorem", "sample")
+VERDICTS = {"STAMP", "FINAL", "REJECT"}
+COLS = ["sha256", "stage", "score", "verdict", "hadi_ref", "feedback", "at"]
+FB_NAME = re.compile(r"^HADI_FEEDBACK_([A-Za-z0-9._-]+)\.md$")
+AT_RE = re.compile(r"^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$")
+ITEM_RE = re.compile(r"^- \[S:([A-Z]+\d+|none)\] \S")
+PLACEHOLDER = re.compile(r"\b(TODO|TBD|lorem|placeholder|XXX)\b|\.\.\.\s*$", re.I)
+
+
+class Finding(Exception):
+    pass
+
+
+def need(cond, msg):
+    if not cond:
+        raise Finding(msg)
+
+
+def sha256(p):
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def is_int(v):
+    return isinstance(v, int) and not isinstance(v, bool)
+
+
+def check_ref(r, where):
+    need(isinstance(r, str) and REF_RE.match(r), f"{where}: hadi_ref {r!r} is not a message id (8-128 of [A-Za-z0-9._:-])")
+    need(not any(w in r.lower() for w in REF_DENY), f"{where}: hadi_ref {r!r} is a placeholder")
+
+
+def check_verdict(stage, score, verdict, where):
+    need(stage in (80, 100), f"{where}: stage {stage!r} not 80|100")
+    need(is_int(score) and 0 <= score <= 100, f"{where}: score {score!r} not an int 0..100")
+    need(verdict in VERDICTS, f"{where}: verdict {verdict!r} not in {sorted(VERDICTS)}")
+    if verdict == "STAMP":
+        need(stage == 80 and score >= 80, f"{where}: STAMP needs stage 80 and score >= 80 (got {stage}/{score})")
+    if verdict == "FINAL":
+        need(stage == 100 and score == 100, f"{where}: FINAL needs stage 100 and score 100 (got {stage}/{score})")
+    if verdict == "REJECT":
+        need(score < stage, f"{where}: REJECT needs score below the gate {stage} (got {score})")
+
+
+# ---------- git helpers ----------
+def git(args, cwd):
+    return subprocess.run(["git"] + args, cwd=cwd, capture_output=True, text=True)
+
+
+def repo_of(path):
+    d = os.path.dirname(os.path.abspath(path)) or "."
+    while not os.path.isdir(d):
+        d = os.path.dirname(d)
+    r = git(["rev-parse", "--show-toplevel"], d)
+    if r.returncode:
+        raise SystemExit(f"usage: {path} is not inside a git repository")
+    return r.stdout.strip()
+
+
+def git_show(rev, path):
+    top = repo_of(path)
+    rel = os.path.relpath(os.path.abspath(path), top)
+    r = git(["show", f"{rev}:{rel}"], top)
+    if r.returncode:
+        if git(["cat-file", "-e", f"{rev}^{{commit}}"], top).returncode:
+            raise SystemExit(f"usage: base rev {rev} is not a commit")
+        return None
+    return r.stdout
+
+
+def seal_commit(rev, path):
+    """'seal:<instance_id>' -> the newest commit touching path whose subject starts with '<instance_id> '."""
+    iid = rev.split(":", 1)[1]
+    top = repo_of(path)
+    rel = os.path.relpath(os.path.abspath(path), top)
+    r = git(["log", "--format=%H %s", "--", rel], top)
+    for ln in r.stdout.splitlines():
+        h, _, subj = ln.partition(" ")
+        if subj.startswith(iid + " "):
+            return h
+    raise Finding(f"no seal commit for {iid} touching {rel}")
+
+
+def before_after(rev, path):
+    """(base text|None, current text|None). seal:<id> compares the seal commit with its parent, so the check
+    proves what THIS instance's seal changed and stays re-runnable after later commits; a plain rev compares
+    that rev with the working tree."""
+    if rev.startswith("seal:"):
+        h = seal_commit(rev, path)
+        return git_show(h + "^", path), git_show(h, path)
+    return git_show(rev, path), (open(path).read() if os.path.exists(path) else None)
+
+
+# ---------- STAMPS.md ----------
+def parse_rows(text):
+    rows = []
+    for ln in (text or "").splitlines():
+        s = ln.strip()
+        if not s.startswith("|"):
+            continue
+        cells = [c.strip() for c in s.strip("|").split("|")]
+        if cells and (cells[0] == "sha256" or set("".join(cells)) <= set("-: ")):
+            continue
+        rows.append((s, cells))
+    return rows
+
+
+def row_dict(cells, where):
+    need(len(cells) == len(COLS), f"{where}: row has {len(cells)} cells, want {len(COLS)} {COLS}")
+    d = dict(zip(COLS, cells))
+    for k in ("stage", "score"):
+        need(re.fullmatch(r"\d{1,3}", d[k]), f"{where}: {k} {d[k]!r} not an integer")
+        d[k] = int(d[k])
+    return d
+
+
+def verdict_rows(text, where):
+    return [row_dict(c, where) for _, c in parse_rows(text)]
+
+
+# ---------- feedback / packet ----------
+def parse_header(text, where):
+    need("\n---\n" in text, f"{where}: no '---' line between header and his words")
+    head, body = text.split("\n---\n", 1)
+    h = {}
+    for ln in head.splitlines():
+        m = re.match(r"^([a-z_]+):\s*(.*?)\s*$", ln)
+        if m:
+            h[m.group(1)] = m.group(2)
+    return h, body
+
+
+def cmd_feedback(path, expect=None, kind=None):
+    where = f"feedback {os.path.basename(path)}"
+    need(os.path.isfile(path), f"{where}: missing")
+    m = FB_NAME.match(os.path.basename(path))
+    need(m, f"{where}: name is not HADI_FEEDBACK_<instance_id>.md")
+    h, body = parse_header(open(path).read(), where)
+    for k in ("sha", "stage", "score", "verdict", "hadi_ref", "received_at"):
+        need(h.get(k), f"{where}: header {k}: missing")
+    need(re.fullmatch(r"\d{1,3}", h["stage"]) and re.fullmatch(r"\d{1,3}", h["score"]), f"{where}: stage/score not integers")
+    stage, score = int(h["stage"]), int(h["score"])
+    check_verdict(stage, score, h["verdict"], where)
+    check_ref(h["hadi_ref"], where)
+    if kind:
+        need(SHA_RE[kind].match(h["sha"]), f"{where}: sha {h['sha']!r} is not a full {kind} sha")
+    need(AT_RE.match(h["received_at"]), f"{where}: received_at not YYYY-MM-DD HH:MM")
+    quote = "".join(ln[2:] for ln in body.splitlines() if ln.startswith("> "))
+    need(len(re.sub(r"\s", "", quote)) >= 20, f"{where}: his exact words (> lines) shorter than 20 characters")
+    need(not PLACEHOLDER.search(quote), f"{where}: his words contain a placeholder")
+    items = [ln for ln in body.splitlines() if ln.startswith("- ")]
+    for it in items:
+        need(ITEM_RE.match(it), f"{where}: item without [S:<id>|none] tag: {it[:60]!r}")
+    if h["verdict"] == "REJECT":
+        need(items, f"{where}: REJECT with no feedback items for the apply jobs")
+    if expect:
+        for k, v in expect.items():
+            need(str(h.get(k)) == str(v), f"{where}: header {k} {h.get(k)!r} != recorded {v!r}")
+    return 0
+
+
+def cmd_packet(path, kind, sha, maxq):
+    where = f"packet {os.path.basename(path)}"
+    need(os.path.isfile(path), f"{where}: missing")
+    text = open(path).read()
+    h = {}
+    for ln in text.splitlines():
+        m = re.match(r"^([a-z_]+):\s*(.*?)\s*$", ln)
+        if m:
+            h[m.group(1)] = m.group(2)
+    need(SHA_RE[kind].match(sha), f"{where}: --sha {sha!r} not a full {kind} sha")
+    need(h.get("sha") == sha, f"{where}: sha {h.get('sha')!r} != {sha}")
+    ls = h.get("last_seen_sha", "")
+    need(ls == "none" or SHA_RE[kind].match(ls), f"{where}: last_seen_sha {ls!r} not a full {kind} sha or 'none'")
+    need(ls != sha, f"{where}: last_seen_sha equals sha (nothing changed)")
+    need(re.fullmatch(r"\d{1,3}", h.get("score", "")) and int(h["score"]) <= 100, f"{where}: score not an int 0..100")
+    need(h.get("voice_note", "").endswith(".mp3"), f"{where}: voice_note is not an .mp3 path")
+    need(h.get("link"), f"{where}: link missing")
+    ch = [ln for ln in text.splitlines() if ln.startswith("- ")]
+    need(ch, f"{where}: no change lines")
+    for c in ch:
+        need(ITEM_RE.match(c), f"{where}: change line without [S:<id>|none] tag: {c[:60]!r}")
+    q = [ln for ln in text.splitlines() if ln.startswith("Q: ")]
+    need(len(q) <= maxq, f"{where}: {len(q)} questions > {maxq}")
+    return 0
+
+
+# ---------- readiness ----------
+def cmd_ready_pdf(a):
+    need(SHA_RE["pdf"].match(a.sha), f"ready-pdf: sha {a.sha!r} not a full sha256")
+    need(os.path.isfile(a.pdf) and sha256(a.pdf) == a.sha, f"ready-pdf: {a.pdf} does not hash to {a.sha}")
+    sj = json.load(sys.stdin if a.score_json == "-" else open(a.score_json))
+    need(sj.get("fresh") == "PASS" and sj.get("fresh_same_pdf") is True,
+         f"ready-pdf: no fresh PASS on the newest PDF (fresh={sj.get('fresh')!r}, same_pdf={sj.get('fresh_same_pdf')!r})")
+    floor = 80 if a.stage == 80 else 99
+    need(isinstance(sj.get("raw"), (int, float)) and sj["raw"] >= floor, f"ready-pdf: raw score {sj.get('raw')!r} < {floor}")
+    rows = verdict_rows(open(a.stamps).read() if os.path.exists(a.stamps) else "", "ready-pdf STAMPS")
+    need(not any(r["sha256"] == a.sha and r["stage"] == a.stage for r in rows), f"ready-pdf: sha already judged at stage {a.stage}")
+    need(not any(r["verdict"] == "FINAL" for r in rows), "ready-pdf: unit already FINAL 100")
+    if a.stage == 80:
+        need(not any(r["verdict"] == "STAMP" for r in rows), "ready-pdf: unit already stamped 80; next is the final-100 gate")
+        if not a.first_unit:
+            need(a.prev_stamps, "ready-pdf: --prev-stamps or --first-unit required")
+            prev = verdict_rows(open(a.prev_stamps).read() if os.path.exists(a.prev_stamps) else "", "prev STAMPS")
+            need(any(r["verdict"] in ("STAMP", "FINAL") for r in prev), "ready-pdf: previous unit in story order is not stamped")
+    else:
+        need(any(r["verdict"] == "STAMP" for r in rows), "ready-pdf: no stamp-80 row for this unit")
+    return 0
+
+
+def approval_of(path):
+    d = json.load(open(path))
+    return ((d.get("unit") or {}).get("approval")) or {}
+
+
+def cmd_ready_unit(a):
+    need(SHA_RE["unit"].match(a.sha), f"ready-unit: sha {a.sha!r} not a full 40-hex git sha")
+    need(os.path.basename(a.score_file) == f"json_score_{a.sha}.md", f"ready-unit: score file is not json_score_{a.sha}.md")
+    need(os.path.isfile(a.score_file), "ready-unit: score file missing")
+    m = re.search(r"^score: (\d{1,3})$", open(a.score_file).read(), re.M)
+    floor = 80 if a.stage == 80 else 99
+    need(m and int(m.group(1)) >= floor, f"ready-unit: score {m and m.group(1)!r} < {floor}")
+    ap = approval_of(a.unit_file)
+    need(ap.get("stage") != 100, "ready-unit: unit already at stage 100")
+    need(not any(e.get("sha") == a.sha and e.get("stage") == a.stage for e in ap.get("log", [])), f"ready-unit: sha already judged at stage {a.stage}")
+    if a.stage == 80:
+        need(ap.get("stage") != 80, "ready-unit: unit already stamped 80; next is the final-100 gate")
+        if not a.first_unit:
+            need(a.prev_unit_file, "ready-unit: --prev-unit-file or --first-unit required")
+            ps = approval_of(a.prev_unit_file).get("stage")
+            need(is_int(ps) and ps >= 80, f"ready-unit: previous unit approval stage {ps!r} < 80")
+    else:
+        need(is_int(ap.get("stage")) and ap.get("stage") == 80, f"ready-unit: approval stage {ap.get('stage')!r} is not int 80")
+    if a.live_ref:
+        top = repo_of(a.unit_file)
+        need(git(["merge-base", "--is-ancestor", a.sha, a.live_ref], top).returncode == 0, f"ready-unit: {a.sha} is not on {a.live_ref}")
+    return 0
+
+
+# ---------- recorded verdicts ----------
+def cmd_pdf_row(a):
+    need(SHA_RE["pdf"].match(a.sha), f"pdf-row: sha {a.sha!r} not a full sha256")
+    base, cur = before_after(a.base_rev, a.stamps)
+    base, cur = base or "", cur or ""
+    br = [s for s, _ in parse_rows(base)]
+    cr = parse_rows(cur)
+    need([s for s, _ in cr[:len(br)]] == br, "pdf-row: earlier STAMPS rows changed or removed (log is append-only)")
+    new = cr[len(br):]
+    need(len(new) == 1, f"pdf-row: {len(new)} new rows since {a.base_rev}, want exactly 1")
+    d = row_dict(new[0][1], "pdf-row")
+    need(d["sha256"] == a.sha, f"pdf-row: row sha {d['sha256']!r} != {a.sha}")
+    need(d["stage"] == a.stage, f"pdf-row: row stage {d['stage']} != {a.stage}")
+    check_verdict(d["stage"], d["score"], d["verdict"], "pdf-row")
+    check_ref(d["hadi_ref"], "pdf-row")
+    need(AT_RE.match(d["at"]), "pdf-row: at not YYYY-MM-DD HH:MM")
+    old = [row_dict(c, "pdf-row base") for _, c in parse_rows(base)]
+    need(not any(o["hadi_ref"] == d["hadi_ref"] for o in old), "pdf-row: hadi_ref reused from an earlier row")
+    if a.stage == 100:
+        need(any(o["verdict"] == "STAMP" for o in old), "pdf-row: no earlier stamp-80 row for this unit")
+        need(not any(o["verdict"] == "FINAL" for o in old), "pdf-row: unit already FINAL")
+    fb = os.path.join(os.path.dirname(os.path.abspath(a.stamps)), d["feedback"])
+    need(d["feedback"] == os.path.basename(a.feedback), f"pdf-row: row feedback {d['feedback']!r} is not this instance's {os.path.basename(a.feedback)!r}")
+    return cmd_feedback(fb, {"sha": d["sha256"], "stage": d["stage"], "score": d["score"], "verdict": d["verdict"], "hadi_ref": d["hadi_ref"]}, "pdf")
+
+
+def _diff_paths(a, b, path=""):
+    if type(a) is not type(b):
+        return [path or "/"] if a != b else []
+    if isinstance(a, dict):
+        out = []
+        for k in set(a) | set(b):
+            p = f"{path}/{k}"
+            if k not in a or k not in b:
+                out.append(p)
+            else:
+                out += _diff_paths(a[k], b[k], p)
+        return out
+    if isinstance(a, list):
+        if len(a) != len(b):
+            return [path or "/"]
+        out = []
+        for i, (x, y) in enumerate(zip(a, b)):
+            out += _diff_paths(x, y, f"{path}/{i}")
+        return out
+    return [] if a == b else [path or "/"]
+
+
+def under(p, ptrs):
+    return any(p == q or p.startswith(q.rstrip("/") + "/") for q in ptrs)
+
+
+def cmd_unit_approval(a):
+    need(SHA_RE["unit"].match(a.sha), f"unit-approval: sha {a.sha!r} not a full 40-hex git sha")
+    btxt, ctxt = before_after(a.base_rev, a.unit_file)
+    need(ctxt is not None, "unit-approval: unit file missing")
+    cur = json.loads(ctxt)
+    need(btxt is not None, f"unit-approval: unit file absent at {a.base_rev}")
+    base = json.loads(btxt)
+    out = [p for p in _diff_paths(base, cur) if not under(p, ["/unit/approval"])]
+    need(not out, f"unit-approval: changes outside /unit/approval: {out[:5]}")
+    bap = (base.get("unit") or {}).get("approval") or {}
+    ap = (cur.get("unit") or {}).get("approval")
+    need(isinstance(ap, dict), "unit-approval: /unit/approval missing")
+    blog, log = bap.get("log", []), ap.get("log")
+    need(isinstance(log, list) and log[:len(blog)] == blog, "unit-approval: earlier log entries changed or removed (append-only)")
+    need(len(log) == len(blog) + 1, f"unit-approval: {len(log) - len(blog)} new log entries, want exactly 1")
+    e = log[-1]
+    need(isinstance(e, dict), "unit-approval: log entry is not an object")
+    need(e.get("sha") == a.sha, f"unit-approval: entry sha {e.get('sha')!r} != {a.sha}")
+    need(is_int(e.get("stage")) and e["stage"] == a.stage, f"unit-approval: entry stage {e.get('stage')!r} is not int {a.stage}")
+    check_verdict(e["stage"], e.get("score"), e.get("verdict"), "unit-approval")
+    check_ref(e.get("hadi_ref"), "unit-approval")
+    need(not any(b.get("hadi_ref") == e["hadi_ref"] for b in blog), "unit-approval: hadi_ref reused from an earlier entry")
+    need(AT_RE.match(str(e.get("at", ""))), "unit-approval: at not YYYY-MM-DD HH:MM")
+    need(bap.get("stage") != 100, "unit-approval: unit was already at stage 100 (no downgrade, no re-stamp)")
+    if a.stage == 100:
+        need(is_int(bap.get("stage")) and bap["stage"] == 80, f"unit-approval: base stage {bap.get('stage')!r} is not int 80")
+    if e["verdict"] == "REJECT":
+        for k in ("stage", "sha", "score", "hadi_ref", "locked"):
+            need(ap.get(k) == bap.get(k), f"unit-approval: REJECT changed /unit/approval/{k}")
+    else:
+        need(is_int(ap.get("stage")) and ap["stage"] == a.stage, f"unit-approval: stage {ap.get('stage')!r} is not int {a.stage}")
+        for k in ("sha", "score", "hadi_ref"):
+            need(ap.get(k) == e.get(k), f"unit-approval: /unit/approval/{k} {ap.get(k)!r} != log entry {e.get(k)!r}")
+        if a.stage == 100:
+            need(ap.get("locked") is True, f"unit-approval: locked {ap.get('locked')!r} is not JSON true")
+        else:
+            need("locked" not in ap or ap["locked"] is False, "unit-approval: a stamp-80 must not lock the unit")
+    if a.live_ref:
+        top = repo_of(a.unit_file)
+        need(git(["merge-base", "--is-ancestor", a.sha, a.live_ref], top).returncode == 0, f"unit-approval: {a.sha} is not on {a.live_ref}")
+    fb = os.path.join(os.path.dirname(os.path.abspath(a.unit_file)), str(e.get("feedback", "")))
+    need(e.get("feedback") == os.path.basename(a.feedback), f"unit-approval: entry feedback {e.get('feedback')!r} is not this instance's {os.path.basename(a.feedback)!r}")
+    return cmd_feedback(fb, {"sha": e["sha"], "stage": e["stage"], "score": e["score"], "verdict": e["verdict"], "hadi_ref": e["hadi_ref"]}, "unit")
+
+
+def newest_ref(path):
+    if path.endswith(".json"):
+        log = approval_of(path).get("log") or []
+        return log[-1].get("hadi_ref") if log else None
+    rows = verdict_rows(open(path).read(), "trailer")
+    return rows[-1]["hadi_ref"] if rows else None
+
+
+def cmd_trailer(a):
+    ref = newest_ref(a.file)
+    need(ref, f"trailer: {a.file} records no verdict")
+    top = repo_of(a.file)
+    rel = os.path.relpath(os.path.abspath(a.file), top)
+    rng = ["-1", seal_commit(a.base_rev, a.file)] if a.base_rev.startswith("seal:") else [f"{a.base_rev}..HEAD"]
+    r = git(["log", "--format=%H%x00%B%x01"] + rng + ["--", rel], top)
+    need(r.returncode == 0, f"trailer: git log failed: {r.stderr.strip()}")
+    commits = [c for c in r.stdout.split("\x01") if c.strip()]
+    need(commits, f"trailer: no commit touched {rel} since {a.base_rev}")
+    for c in commits:
+        h, _, body = c.strip().partition("\x00")
+        refs = re.findall(r"^Hadi-Ref:\s*(\S+)\s*$", body, re.M)
+        need(refs == [ref], f"trailer: commit {h[:10]} Hadi-Ref {refs} != recorded {ref!r}")
+    return 0
+
+
+def cmd_shared_copy(a):
+    need(SHA_RE["pdf"].match(a.sha), f"shared-copy: sha {a.sha!r} not a full sha256")
+    if a.base_rev.startswith("seal:"):
+        a.base_rev = seal_commit(a.base_rev, a.stamps) + "^"
+    rows = verdict_rows(open(a.stamps).read(), "shared-copy STAMPS")
+    last = [r for r in rows if r["sha256"] == a.sha and r["stage"] == 100]
+    need(last, f"shared-copy: no stage-100 verdict for {a.sha} in STAMPS")
+    if last[-1]["verdict"] == "REJECT":   # Hadi below 100: the pack must stay untouched
+        for f in (a.dest, a.manifest, a.changelog):
+            now = open(f).read() if os.path.exists(f) and not f.endswith(".pdf") else (sha256(f) if os.path.exists(f) else None)
+            was = git_show(a.base_rev, f)
+            if f.endswith(".pdf"):
+                need(now is None or was is not None, f"shared-copy: REJECT but {os.path.basename(f)} was added to the pack")
+            else:
+                need(now == was, f"shared-copy: REJECT but {os.path.basename(f)} changed")
+        return 0
+    need(os.path.isfile(a.src) and sha256(a.src) == a.sha, f"shared-copy: source {a.src} no longer hashes to {a.sha}")
+    need(os.path.isfile(a.dest) and sha256(a.dest) == a.sha, f"shared-copy: pack file {a.dest} is not byte-identical to {a.sha}")
+    need(git_show(a.base_rev, a.dest) is None, f"shared-copy: {os.path.basename(a.dest)} already in the pack at {a.base_rev} (overwrite refused)")
+    fin = [r for r in rows if r["verdict"] == "FINAL" and r["sha256"] == a.sha]
+    need(fin, f"shared-copy: no FINAL row for {a.sha} in STAMPS")
+    ref, name = fin[-1]["hadi_ref"], os.path.basename(a.dest)
+
+    def added(path):
+        b = (git_show(a.base_rev, path) or "").splitlines()
+        c = open(path).read().splitlines()
+        need(c[:0] == [] and all(x in c for x in b), f"shared-copy: {os.path.basename(path)} lost earlier lines")
+        bs = set(b)
+        return [x for x in c if x not in bs]
+    man = [x for x in added(a.manifest) if name in x]
+    need(len(man) == 1 and man[0].split()[0] == a.sha, f"shared-copy: MANIFEST needs exactly one new '{a.sha}  {name}' line (got {man})")
+    allm = [x for x in open(a.manifest).read().splitlines() if re.search(rf"\s{re.escape(name)}\s", x + " ")]
+    need(len(allm) == 1, f"shared-copy: MANIFEST lists {name} {len(allm)} times")
+    cl = "\n".join(added(a.changelog))
+    for tok, what in ((name, "pack file name"), (a.sha[:12], "sha (first 12)"), (ref, "Hadi message id")):
+        need(tok in cl, f"shared-copy: changelog lines added since {a.base_rev} lack the {what} {tok!r}")
+    return 0
+
+
+def cmd_lock_guard(before, after, allow):
+    b, c = json.load(open(before)), json.load(open(after))
+    if ((b.get("unit") or {}).get("approval") or {}).get("locked") is not True:
+        return 0
+    bad = [p for p in _diff_paths(b, c) if not under(p, allow)]
+    need(not bad, f"lock-guard: locked unit changed outside {allow}: {bad[:5]}")
+    return 0
+
+
+# ---------- selftest ----------
+def selftest():
+    T = tempfile.mkdtemp()
+    ok = [0]
+    G = {"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"}
+    env = dict(os.environ, **G)
+
+    def sh(*args):
+        r = subprocess.run(["git"] + list(args), cwd=T, capture_output=True, text=True, env=env)
+        assert r.returncode == 0, r.stderr
+        return r.stdout.strip()
+
+    def W(p, s):
+        p = os.path.join(T, p); os.makedirs(os.path.dirname(p), exist_ok=True)
+        open(p, "w").write(s if isinstance(s, str) else json.dumps(s, indent=1)); return p
+
+    def run(argv, want, stdin=None):
+        old = sys.stdin
+        if stdin is not None:
+            import io; sys.stdin = io.StringIO(stdin)
+        try:
+            code = main(argv)
+        finally:
+            sys.stdin = old
+        assert code == want, f"{argv} -> {code}, want {want}"
+        ok[0] += 1
+
+    def commit(msg):
+        sh("add", "-A"); sh("commit", "-q", "-m", msg); return sh("rev-parse", "HEAD")
+
+    try:
+        sh("init", "-q")
+        pdf = W("u/unit.pdf", "pdfbytes"); S = sha256(pdf)
+        ref = "msg-20261215-0912-abcd"
+        hdr = "# STAMPS\n\n| sha256 | stage | score | verdict | hadi_ref | feedback | at |\n|---|---|---|---|---|---|---|\n"
+        W("u/STAMPS.md", hdr); W("p/STAMPS.md", hdr + f"| {'b'*64} | 80 | 85 | STAMP | msg-prev-unit-0001 | HADI_FEEDBACK_20261214-1000_msg-prev-unit-0001.md | 2026-12-14 10:00 |\n")
+        base = commit("base")
+
+        def fbtext(sha, stage, score, verdict, r, items=("- [S:V2] make the arrows real 3D",), quote="> the colours feel weird but the motion is right"):
+            return (f"sha: {sha}\nstage: {stage}\nscore: {score}\nverdict: {verdict}\nhadi_ref: {r}\nreceived_at: 2026-12-15 09:12\n---\n"
+                    + quote + "\n" + "\n".join(items) + "\n")
+        fbn = "HADI_FEEDBACK_PDF-STAMP80-u-001.md"
+        row = f"| {S} | 80 | 82 | STAMP | {ref} | {fbn} | 2026-12-15 09:12 |\n"
+        W("u/" + fbn, fbtext(S, 80, 82, "STAMP", ref))
+        W("u/STAMPS.md", hdr + row)
+        st = os.path.join(T, "u/STAMPS.md")
+        run(["pdf-row", "--stamps", st, "--sha", S, "--stage", "80", "--base-rev", base, "--feedback", fbn], 0)       # good
+        # planted (Noema PDF-STAMP80 d1): invented row, no score/verdict/ref
+        W("u/STAMPS.md", hdr + f"| {S} Hadi-Ref invented |\n"); run(["pdf-row", "--stamps", st, "--sha", S, "--stage", "80", "--base-rev", base, "--feedback", fbn], 1)
+        # planted: sha only a substring of a longer token
+        W("u/STAMPS.md", hdr + row.replace(S, S + "ff", 1)); run(["pdf-row", "--stamps", st, "--sha", S, "--stage", "80", "--base-rev", base, "--feedback", fbn], 1)
+        # planted (PDF-FINAL100 d1): score 1000, FINAL without an earlier STAMP
+        W("u/STAMPS.md", hdr + row.replace("| 80 | 82 | STAMP", "| 100 | 1000 | FINAL")); run(["pdf-row", "--stamps", st, "--sha", S, "--stage", "100", "--base-rev", base, "--feedback", fbn], 1)
+        W("u/STAMPS.md", hdr + row.replace("| 80 | 82 | STAMP", "| 100 | 100 | FINAL")); W("u/" + fbn, fbtext(S, 100, 100, "FINAL", ref))
+        run(["pdf-row", "--stamps", st, "--sha", S, "--stage", "100", "--base-rev", base, "--feedback", fbn], 1)        # no earlier stamp row
+        # planted: STAMP with score 79; invented ref; empty feedback
+        W("u/" + fbn, fbtext(S, 80, 82, "STAMP", ref))
+        W("u/STAMPS.md", hdr + row.replace("| 82 |", "| 79 |")); run(["pdf-row", "--stamps", st, "--sha", S, "--stage", "80", "--base-rev", base, "--feedback", fbn], 1)
+        bad = "invented-ref-x"; W("u/STAMPS.md", hdr + row.replace(ref, bad)); run(["pdf-row", "--stamps", st, "--sha", S, "--stage", "80", "--base-rev", base, "--feedback", fbn], 1)
+        W("u/STAMPS.md", hdr + row); W("u/" + fbn, ""); run(["pdf-row", "--stamps", st, "--sha", S, "--stage", "80", "--base-rev", base, "--feedback", fbn], 1)
+        W("u/" + fbn, fbtext(S, 80, 82, "STAMP", ref, quote="> ok")); run(["feedback", "--file", os.path.join(T, "u/" + fbn)], 1)   # one-word quote
+        W("u/" + fbn, fbtext(S, 80, 82, "STAMP", ref, items=("- arrows untagged",))); run(["feedback", "--file", os.path.join(T, "u/" + fbn)], 1)
+        W("u/" + fbn, fbtext(S, 80, 81, "STAMP", ref)); run(["pdf-row", "--stamps", st, "--sha", S, "--stage", "80", "--base-rev", base, "--feedback", fbn], 1)  # header score != row
+        W("u/" + fbn, fbtext(S, 80, 82, "STAMP", ref)); run(["pdf-row", "--stamps", st, "--sha", S, "--stage", "80", "--base-rev", base, "--feedback", fbn], 0)
+        # REJECT below 80 is a sealed outcome; needs items
+        rj = row.replace("| 82 | STAMP", "| 70 | REJECT"); W("u/STAMPS.md", hdr + rj)
+        W("u/" + fbn, fbtext(S, 80, 70, "REJECT", ref)); run(["pdf-row", "--stamps", st, "--sha", S, "--stage", "80", "--base-rev", base, "--feedback", fbn], 0)
+        W("u/" + fbn, fbtext(S, 80, 70, "REJECT", ref, items=())); run(["pdf-row", "--stamps", st, "--sha", S, "--stage", "80", "--base-rev", base, "--feedback", fbn], 1)
+        # trailer
+        W("u/" + fbn, fbtext(S, 80, 82, "STAMP", ref)); W("u/STAMPS.md", hdr + row)
+        sh("add", "-A"); sh("commit", "-q", "-m", "stamp\n\nJob-Type: PDF-STAMP80@v3\nHadi-Ref: wrong-ref-000001"); run(["trailer", "--base-rev", base, "--file", st], 1)
+        sh("commit", "-q", "--amend", "-m", f"stamp\n\nJob-Type: PDF-STAMP80@v3\nHadi-Ref: {ref}"); run(["trailer", "--base-rev", base, "--file", st], 0)
+        sh("commit", "-q", "--amend", "-m", "stamp\n\nJob-Type: PDF-STAMP80@v3"); run(["trailer", "--base-rev", base, "--file", st], 1)
+        sh("commit", "-q", "--amend", "-m", f"stamp\n\nHadi-Ref: {ref}"); stamped = sh("rev-parse", "HEAD")
+        # ready-pdf
+        good_score = json.dumps({"raw": 81.4, "fresh": "PASS", "fresh_same_pdf": True})
+        W("u/STAMPS.md", hdr)
+        pv = os.path.join(T, "p/STAMPS.md")
+        run(["ready-pdf", "--pdf", pdf, "--sha", S, "--stage", "80", "--stamps", st, "--score-json", "-", "--prev-stamps", pv], 0, good_score)
+        run(["ready-pdf", "--pdf", pdf, "--sha", S, "--stage", "80", "--stamps", st, "--score-json", "-", "--prev-stamps", pv], 1,
+            json.dumps({"raw": 81.4, "fresh": "stale (other PDF)", "fresh_same_pdf": False}))
+        run(["ready-pdf", "--pdf", pdf, "--sha", S, "--stage", "80", "--stamps", st, "--score-json", "-", "--prev-stamps", st], 1, good_score)  # prev unstamped
+        run(["ready-pdf", "--pdf", pdf, "--sha", "a" * 40, "--stage", "80", "--stamps", st, "--score-json", "-", "--first-unit"], 1, good_score)  # git-style sha
+        W("u/STAMPS.md", hdr + row)
+        run(["ready-pdf", "--pdf", pdf, "--sha", S, "--stage", "80", "--stamps", st, "--score-json", "-", "--first-unit"], 1, good_score)  # already stamped
+        run(["ready-pdf", "--pdf", pdf, "--sha", S, "--stage", "100", "--stamps", st, "--score-json", "-", "--first-unit"], 1, good_score)  # raw < 99
+        run(["ready-pdf", "--pdf", pdf, "--sha", S, "--stage", "100", "--stamps", st, "--score-json", "-", "--first-unit"], 0,
+            json.dumps({"raw": 99.0, "fresh": "PASS", "fresh_same_pdf": True}))
+        # packet
+        pk = W("u/HADI_PACKET.md", f"sha: {S}\nlast_seen_sha: none\nscore: 81\nvoice_note: voice/x.mp3\nlink: u/unit.pdf\n- [S:V7] grid fixed\nQ: colours ok?\n")
+        run(["packet", "--file", pk, "--kind", "pdf", "--sha", S, "--max-questions", "1"], 0)
+        W("u/HADI_PACKET.md", f"sha: {S}\nlast_seen_sha: none\nscore: 81\nlink: u/unit.pdf\n- [S:V7] grid fixed\nQ: a?\nQ: b?\n")
+        run(["packet", "--file", pk, "--kind", "pdf", "--sha", S, "--max-questions", "1"], 1)
+        # shared-copy
+        W("shared/approved/MANIFEST.md", "# MANIFEST\n"); W("shared/CHANGELOG.md", "# log\n")
+        W("u/STAMPS.md", hdr + row + row.replace("| 80 | 82 | STAMP", "| 100 | 100 | FINAL").replace(ref, "msg-final-00000002").replace(fbn, "HADI_FEEDBACK_PDF-FINAL100-u-001.md"))
+        b2 = commit("pre-final")
+        dest = os.path.join(T, "shared/approved/unit-x.pdf"); shutil.copy(pdf, dest)
+        W("shared/approved/MANIFEST.md", f"# MANIFEST\n{S}  unit-x.pdf  8 bytes\n")
+        W("shared/CHANGELOG.md", f"# log\n- unit-x.pdf added, sha {S[:12]}, Hadi msg-final-00000002\n")
+        sc = ["shared-copy", "--src", pdf, "--dest", dest, "--manifest", os.path.join(T, "shared/approved/MANIFEST.md"),
+              "--changelog", os.path.join(T, "shared/CHANGELOG.md"), "--sha", S, "--base-rev", b2, "--stamps", st]
+        run(sc, 0)
+        W("shared/CHANGELOG.md", "# log\n- unit-x.pdf added\n"); run(sc, 1)           # planted: old/undistinguished changelog line
+        W("shared/CHANGELOG.md", f"# log\n- unit-x.pdf added, sha {S[:12]}, Hadi msg-final-00000002\n")
+        open(dest, "a").write("x"); run(sc, 1); shutil.copy(pdf, dest)                 # not byte-identical
+        commit("final"); b3 = sh("rev-parse", "HEAD"); run(sc[:-4] + ["--base-rev", b3, "--stamps", st], 1)  # overwrite refused
+        # unit approval
+        G1 = "c" * 40
+        uf = W("j/unit.json", {"unit": {"id": "u", "scenes": []}}); ub = commit("unit base")
+        ufn = "HADI_FEEDBACK_UNIT-STAMP80-u-001.md"
+        W("j/" + ufn, fbtext(G1, 80, 84, "STAMP", ref))
+        ent = {"sha": G1, "stage": 80, "score": 84, "verdict": "STAMP", "hadi_ref": ref, "feedback": ufn, "at": "2026-12-15 09:30"}
+        W("j/unit.json", {"unit": {"id": "u", "scenes": [], "approval": {"stage": 80, "sha": G1, "score": 84, "hadi_ref": ref, "log": [ent]}}})
+        ua = ["unit-approval", "--unit-file", uf, "--sha", G1, "--stage", "80", "--base-rev", ub, "--feedback", ufn]
+        run(ua, 0)
+        W("j/unit.json", {"unit": {"id": "u", "scenes": [], "approval": {"stage": 80, "sha": "abc123", "score": 12, "hadi_ref": "x", "log": [dict(ent, sha="abc123", score=12, hadi_ref="x")]}}})
+        run(ua[:4] + ["abc123"] + ua[5:], 1)                                             # planted UNIT-STAMP80 d1-d3
+        W("j/unit.json", {"unit": {"id": "u", "scenes": [], "approval": {"stage": 80, "sha": G1, "hadi_ref": ref, "log": [dict(ent)]}}})
+        run(ua, 1)                                                                       # no score field
+        W("j/unit.json", {"unit": {"id": "u", "scenes": [1], "approval": {"stage": 80, "sha": G1, "score": 84, "hadi_ref": ref, "log": [ent]}}})
+        run(ua, 1)                                                                       # change outside /unit/approval
+        W("j/unit.json", {"unit": {"id": "u", "scenes": [], "approval": {"stage": 100.0, "sha": G1, "score": 100, "hadi_ref": ref, "locked": 1,
+                          "log": [dict(ent, stage=100, score=100, verdict="FINAL")]}}})
+        run(ua[:6] + ["100"] + ua[7:], 1)                                                # planted UNIT-FINAL100 d1/d3: 100.0, locked 1, no base 80
+        W("j/unit.json", {"unit": {"id": "u", "scenes": [], "approval": {"stage": 80, "sha": G1, "score": 84, "hadi_ref": ref, "log": [ent]}}})
+        W("j/" + ufn, fbtext(G1, 80, 84, "STAMP", ref)); ub2 = commit("stamped 80")
+        ref2 = "msg-final-unit-0003"; ufn2 = "HADI_FEEDBACK_UNIT-FINAL100-u-001.md"; G2 = "d" * 40
+        W("j/" + ufn2, fbtext(G2, 100, 100, "FINAL", ref2))
+        e2 = {"sha": G2, "stage": 100, "score": 100, "verdict": "FINAL", "hadi_ref": ref2, "feedback": ufn2, "at": "2026-12-15 10:30"}
+        W("j/unit.json", {"unit": {"id": "u", "scenes": [], "approval": {"stage": 100, "sha": G2, "score": 100, "hadi_ref": ref2, "locked": True, "log": [ent, e2]}}})
+        uf100 = ["unit-approval", "--unit-file", uf, "--sha", G2, "--stage", "100", "--base-rev", ub2, "--feedback", ufn2]
+        run(uf100, 0)
+        W("j/unit.json", {"unit": {"id": "u", "scenes": [], "approval": {"stage": 100, "sha": G2, "score": 100, "hadi_ref": ref2, "locked": 1, "log": [ent, e2]}}})
+        run(uf100, 1)                                                                    # locked 1
+        W("j/unit.json", {"unit": {"id": "u", "scenes": [], "approval": {"stage": 100, "sha": G2, "score": 100, "locked": True, "log": [ent, dict(e2, hadi_ref=" ")]}}})
+        run(uf100, 1)                                                                    # no hadi_ref
+        # ready-unit
+        scf = W(f"j/json_score_{G1}.md", "score: 84\n")
+        W("j/prev.json", {"unit": {"approval": {"stage": 80}}}); W("j/unit.json", {"unit": {"id": "u", "scenes": []}})
+        ru = ["ready-unit", "--unit-file", uf, "--sha", G1, "--stage", "80", "--score-file", scf, "--prev-unit-file", os.path.join(T, "j/prev.json")]
+        run(ru, 0)
+        W(f"j/json_score_{G1}.md", "score: 72\n"); run(ru, 1)                            # below 80
+        W(f"j/json_score_{G1}.md", "score: 84\n"); W("j/prev.json", {"unit": {"approval": {"stage": "80"}}}); run(ru, 1)  # prev unstamped/string
+        W("j/prev.json", {"unit": {"approval": {"stage": 80}}})
+        W("j/unit.json", {"unit": {"approval": {"stage": 100}}}); run(ru, 1)             # already 100
+        # lock guard
+        lb = W("j/lb.json", {"unit": {"approval": {"locked": True, "log": []}, "scenes": [1]}})
+        la = W("j/la.json", {"unit": {"approval": {"locked": True, "log": []}, "scenes": [2]}})
+        run(["lock-guard", lb, la], 1)
+        W("j/la.json", {"unit": {"approval": {"locked": True, "log": [1]}, "scenes": [1], "variants": {"a": 1}}}); run(["lock-guard", lb, la], 0)
+        # seal:<instance_id> form: proves what the seal changed, survives later commits by other jobs
+        W("j/unit.json", {"unit": {"id": "u", "scenes": [], "approval": {"stage": 80, "sha": G1, "score": 84, "hadi_ref": ref, "log": [ent]}}})
+        sb = commit("pre-seal")
+        ref3 = "msg-stamp-unit-0004"; ufn3 = "HADI_FEEDBACK_UNIT-STAMP80-v-002.md"; G3 = "e" * 40
+        W("j/v.json", {"unit": {"id": "v", "scenes": []}}); vb = commit("v base")
+        W("j/" + ufn3, fbtext(G3, 80, 88, "STAMP", ref3))
+        e3 = {"sha": G3, "stage": 80, "score": 88, "verdict": "STAMP", "hadi_ref": ref3, "feedback": ufn3, "at": "2026-12-15 11:00"}
+        W("j/v.json", {"unit": {"id": "v", "scenes": [], "approval": {"stage": 80, "sha": G3, "score": 88, "hadi_ref": ref3, "log": [e3]}}})
+        sh("add", "-A"); sh("commit", "-q", "-m", f"J-V-1 Hadi stamp unit JSON\n\nHadi-Ref: {ref3}")
+        vf = os.path.join(T, "j/v.json")
+        W("j/v.json", {"unit": {"id": "v", "scenes": [9], "approval": {"stage": 80, "sha": G3, "score": 88, "hadi_ref": ref3, "log": [e3]}}})
+        commit("J-OTHER-2 later scene edit")
+        sv = ["unit-approval", "--unit-file", vf, "--sha", G3, "--stage", "80", "--base-rev", "seal:J-V-1", "--feedback", ufn3]
+        run(sv, 0); run(["trailer", "--base-rev", "seal:J-V-1", "--file", vf], 0)
+        run(sv[:-1] + ["HADI_FEEDBACK_someone-else.md"], 1)                              # row names another instance's feedback
+        run(["unit-approval", "--unit-file", vf, "--sha", G3, "--stage", "80", "--base-rev", "seal:J-NOPE-9", "--feedback", ufn3], 1)
+        # shared-copy REJECT branch: below 100 leaves the pack untouched
+        rq = "msg-final-reject-05"; W("u/STAMPS.md", open(st).read() + f"| {S} | 100 | 96 | REJECT | {rq} | {fbn} | 2026-12-15 12:00 |\n")
+        b4 = commit("reject row")
+        W("j/x", "x"); scr = ["shared-copy", "--src", pdf, "--dest", os.path.join(T, "shared/approved/unit-y.pdf"), "--manifest", os.path.join(T, "shared/approved/MANIFEST.md"),
+               "--changelog", os.path.join(T, "shared/CHANGELOG.md"), "--sha", S, "--base-rev", b4, "--stamps", st]
+        run(scr, 0)
+        W("shared/CHANGELOG.md", open(os.path.join(T, "shared/CHANGELOG.md")).read() + "- added anyway\n"); run(scr, 1)
+        print(f"stamp_check selftest PASS ({ok[0]} cases: planted bad refused, good passed)")
+        return 0
+    finally:
+        shutil.rmtree(T, ignore_errors=True)
+
+
+def main(argv):
+    if argv[:1] == ["--selftest"]:
+        return selftest()
+    p = argparse.ArgumentParser(prog="stamp_check.py")
+    s = p.add_subparsers(dest="cmd", required=True)
+    x = s.add_parser("ready-pdf"); x.add_argument("--pdf", required=True); x.add_argument("--sha", required=True)
+    x.add_argument("--stage", type=int, choices=[80, 100], required=True); x.add_argument("--stamps", required=True)
+    x.add_argument("--score-json", required=True); x.add_argument("--prev-stamps"); x.add_argument("--first-unit", action="store_true")
+    x = s.add_parser("ready-unit"); x.add_argument("--unit-file", required=True); x.add_argument("--sha", required=True)
+    x.add_argument("--stage", type=int, choices=[80, 100], required=True); x.add_argument("--score-file", required=True)
+    x.add_argument("--prev-unit-file"); x.add_argument("--first-unit", action="store_true"); x.add_argument("--live-ref")
+    x = s.add_parser("pdf-row"); x.add_argument("--stamps", required=True); x.add_argument("--sha", required=True)
+    x.add_argument("--stage", type=int, choices=[80, 100], required=True); x.add_argument("--base-rev", required=True)
+    x.add_argument("--feedback", required=True)
+    x = s.add_parser("unit-approval"); x.add_argument("--unit-file", required=True); x.add_argument("--sha", required=True)
+    x.add_argument("--stage", type=int, choices=[80, 100], required=True); x.add_argument("--base-rev", required=True); x.add_argument("--live-ref")
+    x.add_argument("--feedback", required=True)
+    x = s.add_parser("feedback"); x.add_argument("--file", required=True)
+    x = s.add_parser("packet"); x.add_argument("--file", required=True); x.add_argument("--kind", choices=["pdf", "unit"], required=True)
+    x.add_argument("--sha", required=True); x.add_argument("--max-questions", type=int, required=True)
+    x = s.add_parser("trailer"); x.add_argument("--base-rev", required=True); x.add_argument("--file", required=True)
+    x = s.add_parser("shared-copy")
+    for k in ("--src", "--dest", "--manifest", "--changelog", "--sha", "--base-rev", "--stamps"):
+        x.add_argument(k, required=True)
+    x = s.add_parser("lock-guard"); x.add_argument("before"); x.add_argument("after")
+    x.add_argument("--allow", nargs="*", default=["/unit/approval/log", "/unit/variants"])
+    try:
+        a = p.parse_args(argv)
+    except SystemExit:
+        return 2
+    try:
+        if a.cmd == "ready-pdf": return cmd_ready_pdf(a)
+        if a.cmd == "ready-unit": return cmd_ready_unit(a)
+        if a.cmd == "pdf-row": return cmd_pdf_row(a)
+        if a.cmd == "unit-approval": return cmd_unit_approval(a)
+        if a.cmd == "feedback": return cmd_feedback(a.file)
+        if a.cmd == "packet": return cmd_packet(a.file, a.kind, a.sha, a.max_questions)
+        if a.cmd == "trailer": return cmd_trailer(a)
+        if a.cmd == "shared-copy": return cmd_shared_copy(a)
+        if a.cmd == "lock-guard": return cmd_lock_guard(a.before, a.after, a.allow)
+    except Finding as e:
+        print(f"FINDING {e}")
+        return 1
+    except (OSError, ValueError, KeyError) as e:
+        print(f"UNREADABLE {e}")
+        return 2
+    except SystemExit as e:
+        print(str(e))
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
