@@ -3,7 +3,7 @@ type_id: BEAT-VISUAL-ADD
 title: "Add one visual element to one beat"
 group: json
 subgroup: visual-line-asset-ready
-version: 8
+version: 9
 status: draft-for-review
 kind: atomic
 children: []
@@ -11,7 +11,7 @@ owner: lane
 default_lane: builder
 side_chats: ["builder"]
 filter_tags: ["json", "visual-line", "beat", "atomic", "asset-ready"]
-ready_when: "visual_checks probe exits 0 (exact {id,asset,time} shape, std-only appear off from visual/structure groups, bounded numeric and resolved std offs [-30,30]s, duplicate std names refused, leave resolving in unit (unresolvable leave refuses) strictly after the resolved appear, visual-kind manifest entry, add-one and note plants all refuse) AND PDF-FINAL100, BEAT-AUDIO-LINK, ASSET-REGISTER, SCENE-FILL and VIDEO-CREATE DONE at pinned shas for scope.video,scope.unit,scope.beat (VIDEO-CREATE produces video_config and standards_file)"
+ready_when: "visual_checks probe exits 0 (exact {id,asset,time} shape, std-only appear off from visual/structure groups, bounded numeric and resolved std offs [-30,30]s, duplicate std names refused even when a row value is non-numeric/bool/missing, leave resolving in unit (unresolvable leave refuses) strictly after the resolved appear, visual-kind manifest entry, add-one and note plants all refuse) AND PDF-FINAL100, BEAT-AUDIO-LINK, ASSET-REGISTER, SCENE-FILL and VIDEO-CREATE DONE at pinned shas for scope.video,scope.unit,scope.beat (VIDEO-CREATE produces video_config and standards_file)"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
 do_not_pick_when: "visual_checks probe fails (HELD naming SCHEMA-CHANGE); asset not registered as a visual-kind manifest entry with a path; beat scene not filled; duplicate asset already on beat; anchor word not a word item of this beat; video_config/standards_file absent from source at pinned shas"
 inputs: ["unit file @sha", "final PDF @sha (PDF-FINAL100)", "asset manifest @sha with the visual-kind asset entry (ASSET-REGISTER)", "beat word table @sha (BEAT-AUDIO-LINK)", "video_config @sha and standards_file @sha (VIDEO-CREATE; std off names resolve only from its visual/structure groups)", "standards visual, structure (std off names)"]
@@ -20,7 +20,7 @@ estimated_minutes: 8
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: "non-maker"
-review_method: "visual_checks probe exits 0; container_checks bound --config <video_config> --target <unit_file> --unit-id <unit_id> exits 0 (bound to this unit file: empty units list and a config pointing elsewhere refuse, missing sibling units are reported not failed); visual_checks element proves exact shape, visual-kind manifest entry, anchor on this beat, std names from visual/structure groups only with duplicate std names refused, both visual and structure groups present as lists of rows, and resolved std offs bounded [-30,30]s, resolved leave strictly after resolved appear (unresolvable leave refuses); jobs.py check lists all three target_files plus visual_checks changed (no duplicates) and add-one (element/asset absent before, layer count +1, before/after dirs required); visual_checks note --standards binds beat/element/anchor/asset/leave to the unit, re-proves leave resolves and is after appear, resolved std offs bounded, duplicate std names refused, and refuses duplicate/contradictory key lines in indented, list-item, quoted, bold, equals-sign, heading, table and checkbox forms and the named failure phrasings (FAILED/fail/error/blocked/unsuccessful/unable/could-not/did-not-add/nothing-added/not-added/no-layer-added) and contradictory lines (result truth beyond those named phrasings is reviewer-only); then non-maker yes/no per field"
+review_method: "visual_checks probe exits 0; container_checks bound --config <video_config> --target <unit_file> --unit-id <unit_id> exits 0 (bound to this unit file: empty units list and a config pointing elsewhere refuse, missing sibling units are reported not failed); visual_checks element proves exact shape, visual-kind manifest entry, anchor on this beat, std names from visual/structure groups only with duplicate std names refused even when a row value is non-numeric/bool/missing, both visual and structure groups present as lists of rows, and resolved std offs bounded [-30,30]s, resolved leave strictly after resolved appear (unresolvable leave refuses); jobs.py check lists all three target_files plus visual_checks changed (no duplicates) and add-one (element/asset absent before, layer count +1, before/after dirs required); visual_checks note --standards binds beat/element/anchor/asset/leave to the unit, re-proves leave resolves and is after appear, resolved std offs bounded, duplicate std names refused even when a row value is non-numeric/bool/missing, and refuses duplicate/contradictory key lines in indented, list-item, quoted, bold, equals-sign, heading, table, checkbox, zero-width/BOM, link-reference and bare-table forms, plus bold/heading plain FAILED lines and the named failure phrasings (FAILED/fail/error/blocked/unsuccessful/unsuccessfully/unable/could-not/did-not-add/nothing-added/not-added/no-layer-added) and contradictory lines (result truth beyond those named phrasings is reviewer-only); then non-maker yes/no per field"
 film_or_system: film
 skills_to_load: []
 standards_groups: ["visual", "structure"]
@@ -80,15 +80,15 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Commit touches exactly target_files; JSON diff inside target_paths plus may_create_paths.
-- visual_checks probe exit 0 (exact shape, bounded finite numeric and resolved std offs, duplicate std names refused, group-only std names, leave-at/before-appear, unresolvable-leave and add-one/note plants refuse)
+- visual_checks probe exit 0 (exact shape, bounded finite numeric and resolved std offs, duplicate std names refused even when a row value is non-numeric/bool/missing, group-only std names, leave-at/before-appear, unresolvable-leave and add-one/note plants refuse)
 - container_checks bound exit 0 bound to <unit_file> (empty units list refuses; missing siblings reported, not failed; ghost leave in target fails)
-- visual_checks element exit 0: exact {id,asset,time}, visual-kind manifest entry with path, anchor on this beat, resolved std offs within [-30,30]s, duplicate std names refused, both visual/structure groups present as lists of rows, leave resolves in unit strictly after resolved appear, no visuals[] key
+- visual_checks element exit 0: exact {id,asset,time}, visual-kind manifest entry with path, anchor on this beat, resolved std offs within [-30,30]s, duplicate std names refused even when a row value is non-numeric/bool/missing, both visual/structure groups present as lists of rows, leave resolves in unit strictly after resolved appear, no visuals[] key
 - changed + jobs.py check exit 0 listing all three target_files with no duplicates; add-one exit 0: element/asset absent before, layer count +1, before/after dirs present
-- hq note passes visual_checks note --standards: beat/element/anchor/asset/leave equal unit/manifest reality, leave resolves and is after appear, resolved std offs bounded and duplicate std names refused, named failure phrasings (FAILED/unsuccessful/nothing-added and kin) and contradictory/duplicate key lines in indented, list-item, quoted, bold, equals-sign, heading, table and checkbox forms refuse; result truth beyond those phrasings is reviewer-only
+- hq note passes visual_checks note --standards: beat/element/anchor/asset/leave equal unit/manifest reality, leave resolves and is after appear, resolved std offs bounded and duplicate std names refused even when a row value is non-numeric/bool/missing, named failure phrasings (FAILED/unsuccessful/unsuccessfully/nothing-added and kin) and contradictory/duplicate key lines in indented, list-item, quoted, bold, equals-sign, heading, table, checkbox, zero-width/BOM, link-reference and bare-table forms, plus bold/heading plain FAILED lines refuse; result truth beyond those phrasings is reviewer-only
 
 ## 5. Report + git stamp
 Subject: `<instance_id> visual added`
-Trailers: `Job-Type: BEAT-VISUAL-ADD@v8` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: BEAT-VISUAL-ADD@v9` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

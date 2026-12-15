@@ -26,7 +26,9 @@ Usage (paths relative to cwd; exit 0 ok · 1 finding · 2 usage/unreadable):
         before /unit/beats was [] and nothing outside /unit/beats changed. Both files must be the exact
         UNIT-CREATE unit shape (BEAT-CREATE r7): top keys exactly schema/unit, unit keys exactly
         id/title/scenes/beats, scenes the empty list. Exactly one beat table: a second
-        beat-header table refuses instead of being dropped (r8).
+        beat-header table refuses instead of being dropped (r8), under rendered-equivalent
+        headers too (**beat**, `beat`, beat_id, beats, no-leading-pipe rows, zero-width
+        inside the header cell; r9).
   beat-map    LOCKED_MD [--out LIST]   print/write the beat ids of the locked transcript table (one per line)
   bound       --config CFG --target FILE (--root | --unit-id ID) [--defer C17,...]
         check_all bound to the created file (core = plans/core/compartments/compartments_core.py,
@@ -47,7 +49,9 @@ Usage (paths relative to cwd; exit 0 ok · 1 finding · 2 usage/unreadable):
         resolved beat must carry the real player open/duration/points fields (r7: fabricated
         standards {} / {banana:999} and an echo player pinned to their own sha passed). Mutated probe
         documents must resolve with responding opens/durations/points, so an upgraded echo
-        fabricating open 0/duration 0/points {} refuses too (r8). When a sha256 pin is given (BEAT-CREATE
+        fabricating open 0/duration 0/points {} refuses too (r8); the probe ids and
+        silent/pause/lead/take/tail/word/offset values are randomised per run, so a
+        probe-aware echo resolving only the old fixed __probe__ document refuses (r9). When a sha256 pin is given (BEAT-CREATE
         resolve pins player_file/timing_standards bytes) it must be a full lower-case 64-hex
         equal to the file bytes; an empty/mismatched pin refuses, so fabricated timing
         standards {} / {banana:999} cannot seal. Root includes resolve relative to FILE.
@@ -65,7 +69,9 @@ Usage (paths relative to cwd; exit 0 ok · 1 finding · 2 usage/unreadable):
         when given, must match those files' bytes exactly (empty pin refuses); duplicate or
         contradictory key lines in capital/indented/bullet/bold/equals/heading/table/checkbox/
         hyphenated/bare form, verdict/lifecycle FAILED, a non-positive outcome and a negated
-        or nothing-created result refuse (r7/r8); timing standards shape validated as in empty-play.
+        or nothing-created result refuse (r7/r8), as do flow-mapping, italic, link-reference
+        and bare-table key lines, plain FAILED lines, an unsuccessfully result and
+        zero-width/BOM/fullwidth-colon key forms (r9); timing standards shape validated as in empty-play.
   video-note  FILE --instance ID --config CFG --created ROOT --reference REF --player-origin ORIGIN --player JS
         VIDEO-CREATE submit note bound to proof (Noema r4 + n-1808): exactly one line each of
         instance/empty_play/player/created_sha/config_sha/reference/player_origin; empty_play yes;
@@ -77,7 +83,7 @@ Usage (paths relative to cwd; exit 0 ok · 1 finding · 2 usage/unreadable):
         origin (valid host labels, no empty label/trailing dot, port 1-65535, no path/query/fragment).
   selftest
 """
-import hashlib, json, os, re, subprocess, sys, tempfile, shutil
+import hashlib, json, os, re, secrets, subprocess, sys, tempfile, shutil, unicodedata
 
 SCHEMA = 'compartments/3'
 GROUPS = ('transcript', 'audio', 'visual', 'structure')
@@ -323,22 +329,48 @@ def no_pointer(video, uid):
     return [f'/video/units already holds {uid}: refuse the claim'] if hit else []
 
 
+def _fold_text(s):
+    """NFKD-fold (fullwidth -> ascii), drop combining marks and zero-width /
+    BOM / soft-hyphen characters, so a rendered-equivalent spelling
+    (res<zwsp>ult, BOM result, fullwidth colon) folds to the plain form a
+    human reader sees (BEAT-CREATE r9)."""
+    s = unicodedata.normalize('NFKD', s or '')
+    return ''.join(c for c in s
+                   if not unicodedata.combining(c)
+                   and c not in '\u200b\u200c\u200d\ufeff\u00ad')
+
+
+def _beat_header(cell):
+    """True when a table header's first cell renders as the beat column:
+    plain beat, **beat**, `beat`, _beat_, beat_id, beats, zero-width inside
+    the cell (BEAT-CREATE r9: each of those second tables carrying b3 passed
+    beats-empty with b3 silently dropped)."""
+    h = _fold_text(cell).strip().strip('*_`~"\'[]').strip().casefold()
+    return re.sub(r'[\s-]+', '_', h) in ('beat', 'beats', 'beat_id', 'beat_ids')
+
+
 def beat_map(md):
-    """first-column ids of the markdown table whose header's first cell is 'beat' (case-insensitive).
+    """first-column ids of the markdown table whose header's first cell renders
+    as the beat column (see _beat_header; rows may omit the leading pipe).
     Ids are plain ids (BEAT-CREATE r5: a whitespace-padded id was silently
     trimmed and a comma id b,1 passed, making the comma-joined note encoding
     ambiguous): the raw cell is at most one space either side of a plain id.
     Exactly one beat table (r8): a second beat-header table after prose was
     silently dropped, so its beats got no container and were never reported
-    missing; the whole file is scanned and a second header refuses."""
+    missing; the whole file is scanned and a second header refuses, under
+    rendered-equivalent headers too (r9)."""
     ids, on, seen = [], False, False
     for line in open(md, encoding='utf-8'):
-        raw = line.strip().strip('|').split('|') if line.lstrip().startswith('|') else None
-        cells = [c.strip() for c in raw] if raw is not None else None
-        if cells is None:
+        s = line.strip()
+        if '|' not in s:
             on = False
             continue
-        if cells and cells[0].lower() == 'beat':
+        body = s[1:] if s.startswith('|') else s
+        if body.endswith('|'):
+            body = body[:-1]
+        raw = body.split('|')
+        cells = [c.strip() for c in raw]
+        if cells and _beat_header(cells[0]):
             if seen:
                 raise ValueError('locked transcript carries a second beat table '
                                  '(one beat table only: beats in a second table would '
@@ -539,25 +571,28 @@ else if(r.units.length!==doc.video.units.length)throw Error('player resolved '+r
 // opens/durations/points must RESPOND: silent+pause lays beat 2 open,
 // lead/take/tail sets its duration, a layer time anchored to beat 2's open
 // and a word-anchored point with a std: offset set the points. Two probes
-// with different first-beat durations defeat constant fabrication.
+// with different values defeat constant fabrication. r9: ids and every
+// value are randomised per run (injected below), so a probe-aware echo that
+// resolves only the old fixed __probe_unit__ document honestly and
+// fabricates zeros for real units refuses too.
 const near=(a,b)=>typeof a==='number'&&isFinite(a)&&Math.abs(a-b)<1e-9;
-for(const d1 of [2.5,4.5]){
- const probe={schema:'compartments/3',unit:{id:'__probe_unit__',title:'probe',scenes:[],beats:[
-  {id:'__p1__',scene_id:null,state:'empty',text:{},meta:{},choreo:[],
-   audio:{silent_s:d1,pause_after_s:0.5},
-   visual:{layers:[{id:'__probe_layer__',time:[{open:'__p2__',off:0.25},{open:'__p2__',off:1.25}]}]}},
-  {id:'__p2__',scene_id:null,state:'empty',text:{},meta:{},choreo:[],
-   audio:{lead_s:0.5,take_dur_s:2,tail_s:0.25,words:{items:[{id:'__w__',t0:0.5,t1:1}]}},
-   visual:{layers:[{id:'__probe_word__',at:{word:'__w__',edge:'end',off:'std:__probe_off__'}}]}}]}};
- const pstd={schema:'timing-standards/1',standards:{__probe_off__:{off_s:0.375}}};
+for(const q of __PROBES_JSON__){
+ const probe={schema:'compartments/3',unit:{id:q.unit,title:'probe',scenes:[],beats:[
+  {id:q.b1,scene_id:null,state:'empty',text:{},meta:{},choreo:[],
+   audio:{silent_s:q.d1,pause_after_s:q.pause},
+   visual:{layers:[{id:q.layer,time:[{open:q.b2,off:q.lo1},{open:q.b2,off:q.lo2}]}]}},
+  {id:q.b2,scene_id:null,state:'empty',text:{},meta:{},choreo:[],
+   audio:{lead_s:q.lead,take_dur_s:q.take,tail_s:q.tail,words:{items:[{id:q.word,t0:q.t0,t1:q.t1}]}},
+   visual:{layers:[{id:q.wlayer,at:{word:q.word,edge:'end',off:'std:'+q.offkey}}]}}]}};
+ const pstd={schema:'timing-standards/1',standards:{[q.offkey]:{off_s:q.off}}};
  const pr=P.resolveCompartments(probe,pstd,load),pu=pr&&pr.units&&pr.units[0];
- const open2=d1+0.5,dur2=2.75;
- if(!pu||pu.id!=='__probe_unit__'||!near(pr.duration,open2+dur2)||!near(pu.duration,open2+dur2)
-   ||!pu.beats||!near(pu.beats.__p1__&&pu.beats.__p1__.open,0)||!near(pu.beats.__p1__.duration,d1)
-   ||!near(pu.beats.__p2__&&pu.beats.__p2__.open,open2)||!near(pu.beats.__p2__.duration,dur2)
-   ||!near(pu.beats.__p1__.points&&pu.beats.__p1__.points['__probe_layer__.start'],open2+0.25)
-   ||!near(pu.beats.__p1__.points['__probe_layer__.end'],open2+1.25)
-   ||!near(pu.beats.__p2__.points&&pu.beats.__p2__.points['__probe_word__.peak'],0.5+1+0.375))
+ const open2=q.d1+q.pause,dur2=q.lead+q.take+q.tail;
+ if(!pu||pu.id!==q.unit||!near(pr.duration,open2+dur2)||!near(pu.duration,open2+dur2)
+   ||!pu.beats||!near(pu.beats[q.b1]&&pu.beats[q.b1].open,0)||!near(pu.beats[q.b1].duration,q.d1)
+   ||!near(pu.beats[q.b2]&&pu.beats[q.b2].open,open2)||!near(pu.beats[q.b2].duration,dur2)
+   ||!near(pu.beats[q.b1].points&&pu.beats[q.b1].points[q.layer+'.start'],open2+q.lo1)
+   ||!near(pu.beats[q.b1].points[q.layer+'.end'],open2+q.lo2)
+   ||!near(pu.beats[q.b2].points&&pu.beats[q.b2].points[q.wlayer+'.peak'],q.lead+q.t1+q.off))
   throw Error('player does not resolve a mutated probe document (opens/durations/points do not respond: echo player refuses)');
  const psc=P.compartmentsToScene(probe,pstd,load);
  if(!psc||!near(psc.duration,open2+dur2))
@@ -565,6 +600,29 @@ for(const d1 of [2.5,4.5]){
 console.log('EMPTY-PLAY yes: units',r.units.length,'duration',r.duration.toFixed(4));}
 catch(e){console.log('EMPTY-PLAY no:',e.message);process.exit(1);}
 """
+
+
+def _play_js():
+    """PLAY_JS with this run's randomised probe documents (BEAT-CREATE r9):
+    fresh unit/beat/layer/word/standards ids and silent/pause/lead/take/
+    tail/word/offset values (multiples of 0.125, exact in binary float), so
+    no player can special-case the probe. Two probes, different values."""
+    rng = secrets.SystemRandom()
+    probes = []
+    for _ in range(2):
+        tok = secrets.token_hex(6)
+        pick = lambda lo, hi: rng.randrange(lo, hi + 1) / 8
+        t0 = pick(1, 6)
+        probes.append({
+            'unit': f'probe-{tok}-unit', 'b1': f'probe-{tok}-a',
+            'b2': f'probe-{tok}-b', 'layer': f'probe-{tok}-layer',
+            'wlayer': f'probe-{tok}-wordlayer', 'word': f'probe-{tok}-w',
+            'offkey': f'probe_{tok}_off',
+            'd1': pick(12, 40), 'pause': pick(1, 8), 'lead': pick(1, 8),
+            'take': pick(12, 32), 'tail': pick(1, 8),
+            'lo1': pick(1, 6), 'lo2': pick(8, 16),
+            't0': t0, 't1': t0 + pick(2, 8), 'off': pick(1, 6)})
+    return PLAY_JS.replace('__PROBES_JSON__', json.dumps(probes))
 
 
 def empty_play(f, std, player=None, player_sha256=None, standards_sha256=None):
@@ -578,7 +636,7 @@ def empty_play(f, std, player=None, player_sha256=None, standards_sha256=None):
     if perrs:
         print(f'EMPTY-PLAY no: {perrs[0]}')
         return perrs
-    r = subprocess.run(['node', '-e', PLAY_JS, player, f, std], capture_output=True, text=True)
+    r = subprocess.run(['node', '-e', _play_js(), player, f, std], capture_output=True, text=True)
     print((r.stdout + r.stderr).strip())
     return [] if r.returncode == 0 else ['empty-play failed']
 
@@ -757,8 +815,13 @@ def video_note(f, iid, cfgp, created, reference, player_origin, player=None):
     return errs
 
 
+# r9: italic _result_ / *result*, link-reference [result]: and the
+# fullwidth colon (folded to ':' by _fold_text) sealed beside the pinned
+# lines; wrappers include single-star/underscore, ~~ and [ ].
+_KEY_WRAP = r"(?:\*\*|__|~~|\*|_|\`|\"|\'|\[|\])?"
 _KEY_LINE = re.compile(
-    r"^(?:\*\*|__|\`|\"|')?([A-Za-z_][\w-]*(?:[ ][A-Za-z_][\w-]*)*)(?:\*\*|__|\`|\"|')?\s*[:=]\s*(.*?)\s*$")
+    r"^" + _KEY_WRAP + r"([A-Za-z_][\w-]*(?:[ ][A-Za-z_][\w-]*)*)" + _KEY_WRAP +
+    r"\s*[:=]\s*(.*?)\s*$")
 _KEY_LINE_BOLD_SEP = re.compile(
     r"^(?:\*\*|__)([A-Za-z_][\w-]*(?:[ ][A-Za-z_][\w-]*)*)\s*[:=]\s*(?:\*\*|__)\s*(.*?)\s*$")
 # Keys whose bare "key value" form (no colon) also counts (r8: "beat-ids x",
@@ -769,13 +832,16 @@ _BARE_KEYS = {'instance', 'beat_ids', 'player', 'created_sha', 'source_shas',
               'empty_play', 'result', 'status', 'outcome', 'verdict', 'lifecycle'}
 _BARE_VALUE = re.compile(
     r"(?i)^(not\s+)?(done|complete|completed|submitted|created|ok|pass|passed|"
-    r"success|successful|accept|accepted|approved|sealed|ready|failed|fail|"
+    r"success|successful|successfully|unsuccessful|unsuccessfully|accept|accepted|"
+    r"approved|sealed|ready|failed|fail|"
     r"failure|error|blocked|banana|yes|no|x|true|false|none|null|todo|tbd|"
     r"[A-Za-z0-9][\w.,/-]*)$")
 
 
 def _norm_key(raw):
-    return re.sub(r'[\s-]+', '_', raw.strip().casefold())
+    # r9: _result_ / *result* wrappers fold to result (the key pattern's
+    # \w includes the trailing underscore of an italic wrapper)
+    return re.sub(r'[\s-]+', '_', raw.strip().casefold()).strip('_')
 
 
 def _key_lines(text):
@@ -786,19 +852,37 @@ def _key_lines(text):
     "beat-ids x", verdict/lifecycle FAILED, heading empty_play no, outcome
     banana and result NOT DONE all sealed beside the pinned honest lines).
     [(key_normalised, raw_key, value)] with hyphen/space keys folded to
-    underscores, so beat-ids and "beat ids" are beat_ids."""
+    underscores, so beat-ids and "beat ids" are beat_ids. r9: flow-mapping
+    {result: FAILED}, italic _result_:, link-reference [result]:, bare-table
+    result | FAILED, plain FAILED lines (bold/heading/bullet), result
+    completed unsuccessfully and zero-width/BOM/fullwidth-colon key forms
+    all sealed beside the pinned honest lines; the line is unicode-folded
+    first and every one of those forms emits a key line."""
     out = []
     for line in text.splitlines():
-        s = line.strip()
-        # table row: | key | value | (separator/header rows carry no value key)
-        if s.startswith('|'):
+        s = _fold_text(line).strip()
+        # flow mapping: {result: FAILED} / review: {beat_ids: x} -- every
+        # key inside the braces is a real key line too (asset_checks r10).
+        if '{' in s:
+            for pm in re.finditer(
+                    r"[{,]\s*[\"'`]?([A-Za-z_][\w-]*(?:[ ][A-Za-z_][\w-]*)?)[\"'`]?\s*[:=]\s*([^,}]*)",
+                    s[s.index('{'):]):
+                out.append((_norm_key(pm.group(1)), pm.group(1),
+                            pm.group(2).strip().strip('*_').strip().strip("\"'").strip()))
+            if s.startswith('{'):
+                continue
+        # table row: | key | value |, and bare-table key | value (r9);
+        # separator/header rows carry no value key
+        if '|' in s:
             cells = [c.strip() for c in s.strip('|').split('|')]
             if len(cells) >= 2 and cells[0] and not re.fullmatch(r':?-{3,}:?', cells[0]):
-                raw = cells[0].strip('*_`').strip()
+                raw = cells[0].strip('*_`~[]').strip()
                 if re.fullmatch(r"[A-Za-z_][\w-]*(?:[ ][A-Za-z_][\w-]*)*", raw):
                     out.append((_norm_key(raw), raw,
-                                cells[1].strip().strip('*').strip().strip("\"'").strip()))
-            continue
+                                cells[1].strip().strip('*_').strip().strip("\"'").strip()))
+                    continue
+            if s.startswith('|'):
+                continue
         # strip heading / blockquote / bullet / numbered / checkbox prefixes
         prev = None
         while prev != s:
@@ -811,15 +895,22 @@ def _key_lines(text):
         m = _KEY_LINE.match(s) or _KEY_LINE_BOLD_SEP.match(s)
         if m:
             out.append((_norm_key(m.group(1)), m.group(1),
-                        m.group(2).strip().strip('*').strip().strip("\"'").strip()))
+                        m.group(2).strip().strip('*_').strip().strip("\"'").strip()))
+            continue
+        # r9: a plain FAILED line (plain / **FAILED** / ## FAILED /
+        # - FAILED, prefixes already stripped) is a failure verdict a human
+        # reader sees; emit it as a result line so it contradicts.
+        if re.fullmatch(r'(?i)(?:\*\*|__|~~|\*|_|\`)?(failed|failure)(?:\*\*|__|~~|\*|_|\`)?[.!]?', s):
+            out.append(('result', 'result', s.strip('*_`~').strip()))
             continue
         for key in sorted(_BARE_KEYS, key=len, reverse=True):
             pat = r'[\s_-]+'.join(re.escape(p) for p in key.split('_'))
-            m = re.match(rf"^(?:\*\*|__|\`)?({pat})(?:\*\*|__|\`)?\s+(.*?)\s*$", s, re.I)
+            m = re.match(rf"^(?:\*\*|__|~~|\*|_|\`|\[)?({pat})(?:\*\*|__|~~|\*|_|\`|\])?\s+(.*?)\s*$", s, re.I)
             if m:
-                val = m.group(2).strip().strip('*').strip().strip("\"'").strip()
+                val = m.group(2).strip().strip('*_').strip().strip("\"'").strip()
                 if _BARE_VALUE.match(val) or re.match(
-                        r'(?i)^nothing\s+(was\s+)?(added|created|done)$', val):
+                        r'(?i)^(nothing\s+(was\s+)?(added|created|done)|'
+                        r'(completed|finished|ended)\s+(un)?successfully)$', val):
                     out.append((key, m.group(1), val))
                 break
     return out
@@ -870,7 +961,7 @@ def beat_note(f, iid, unit, transcript, config, player, transcript_sha=None,
         if n > 1:
             errs.append(f'note `{k}` present {n} times in any form, want exactly 1 '
                         '(capital/indented/bullet duplicates refuse)')
-    fail_re = (r'(?i)\b(failed|fail|failure|failing|error|blocked|unsuccessful)\b'
+    fail_re = (r'(?i)\b(failed|fail|failure|failing|error|blocked|unsuccessful\w*)\b'
                r'|\bnothing\s+(was\s+)?(added|created|done)\b'
                # r8: a negated result ("result NOT DONE") sealed beside the
                # pinned lines; negation of a positive word contradicts too.
@@ -1181,6 +1272,53 @@ def selftest():
         ok += bad(beat_note, bn, *BA)                                       # r8 note variant
     bnote(); open(bn, 'a').write('result: DONE\nstatus: submitted\n')
     ok += good(beat_note, bn, *BA)                                          # positive verdict lines pass
+    # BEAT-CREATE r9 plants: rendered-equivalent second-table headers,
+    # probe-aware echo player, note key-line variants beside the pinned lines
+    for hdr in ('**beat**', '`beat`', 'beat_id', 'beats', 'be\u200bat', '_beat_'):
+        md_hdr = os.path.join(d, 'sub4', 'TRANSCRIPT_LOCKED.md')
+        open(md_hdr, 'w').write('| beat | n |\n|---|---|\n| b1 | x |\n| b2 | y |\n\nprose\n\n'
+                                f'| {hdr} | n |\n|---|---|\n| b3 | z |\n')
+        ok += bad(beats_empty, ub, md_hdr, gu, 'u-1', _blob_sha(md_hdr))    # b3 dropped under rendered header
+        try:
+            beat_map(md_hdr); raise AssertionError(f'beat_map should refuse second table headed {hdr!r}')
+        except ValueError:
+            ok += 1
+    md_nopipe = os.path.join(d, 'sub4', 'TRANSCRIPT_LOCKED.md')
+    open(md_nopipe, 'w').write('| beat | n |\n|---|---|\n| b1 | x |\n| b2 | y |\n\nprose\n\n'
+                               'beat | n\n---|---\nb3 | z\n')
+    ok += bad(beats_empty, ub, md_nopipe, gu, 'u-1', _blob_sha(md_nopipe))  # no-leading-pipe second table
+    # a no-leading-pipe FIRST table is the locked table, ids in order
+    md_first = os.path.join(d, 'sub4', 'FIRST.md')
+    open(md_first, 'w').write('beat | n\n---|---\nb1 | x\nb2 | y\n\nafter\n')
+    assert beat_map(md_first) == ['b1', 'b2']; ok += 1
+    # probe-aware echo: resolves only the old fixed __probe_unit__ honestly
+    # (hardcoded r8 probe answers), fabricates zeros for every real unit
+    probe_echo_js = os.path.join(d, 'probe_echo_player.js')
+    open(probe_echo_js, 'w').write(
+        'function resolveCompartments(doc){const u=doc.unit;'
+        'if(u.id==="__probe_unit__"){const d1=u.beats[0].audio.silent_s,open2=d1+0.5;'
+        'return {duration:open2+2.75,units:[{id:u.id,duration:open2+2.75,beats:{'
+        '__p1__:{open:0,duration:d1,points:{"__probe_layer__.start":open2+0.25,'
+        '"__probe_layer__.end":open2+1.25}},'
+        '__p2__:{open:open2,duration:2.75,points:{"__probe_word__.peak":1.875}}}}]};}'
+        'return {duration:0,units:[{id:u.id,duration:0,'
+        'beats:Object.fromEntries(u.beats.map(b=>[b.id,{open:0,duration:0,points:{}}]))}]};}\n'
+        'function compartmentsToScene(doc){return {duration:doc.unit.id==="__probe_unit__"'
+        '?doc.unit.beats[0].audio.silent_s+3.25:0};}\n'
+        'module.exports={resolveCompartments,compartmentsToScene};\n')
+    ok += bad(empty_play, ub, tim, probe_echo_js, _sha256(probe_echo_js), _sha256(tim))  # probe-aware echo, own pin
+    ok += good(empty_play, ub, tim, real_player, _sha256(real_player), _sha256(tim))     # randomised probe, real player
+    for extra in ['{result: FAILED}\n', '{beat_ids: x}\n', '_result_: FAILED\n',
+                  '*result*: FAILED\n', '[result]: FAILED\n', 'result | FAILED\n',
+                  'beat_ids | x\n', 'FAILED\n', '**FAILED**\n', '## FAILED\n',
+                  '- FAILED\n', 'result completed unsuccessfully\n',
+                  'result: completed unsuccessfully\n',
+                  'res\u200bult: FAILED\n', 'beat\u200b_ids: x\n',
+                  '\ufeffresult: FAILED\n', 'result\uff1a FAILED\n']:
+        bnote(); open(bn, 'a').write(extra)
+        ok += bad(beat_note, bn, *BA)                                       # r9 note variant
+    bnote(); open(bn, 'a').write('result: DONE\n')
+    ok += good(beat_note, bn, *BA)                                          # honest note still passes
     # UNIT-CREATE r6 plants
     dup_u = os.path.join(d, 'dup_u.json')
     open(dup_u, 'w').write('{"schema":"compartments/3","unit":{"id":"u-9","id":"u-1","title":"One","scenes":[],"beats":[]}}')

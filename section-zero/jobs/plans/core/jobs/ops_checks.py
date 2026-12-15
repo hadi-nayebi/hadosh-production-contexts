@@ -193,8 +193,13 @@ def _normalize_bound_line(ln):
     s = re.sub(r'^[\"\']+', "", s)
     s = re.sub(r'[\"\']\s*:', ":", s)
     return s.strip()
+def _strip_format(s):
+    # OPS-COMMS r8: zero-width/format (Cf) bytes are not content; strip them
+    # before every non-emptiness and distinct-word test.
+    import unicodedata
+    return "".join(c for c in (s or "") if unicodedata.category(c) != "Cf")
 def distinct_words(s):
-    return {w.strip(" .,:;").lower() for w in re.split(r"\s+", s or "") if w.strip(" .,:;")}
+    return {w.strip(" .,:;").lower() for w in re.split(r"\s+", _strip_format(s)) if w.strip(" .,:;")}
 
 def parse_time(v):
     # OPS-QUEUE-REPAIR r5: offsets were stripped without converting, so
@@ -876,6 +881,13 @@ def _capacity_lanes(doc):
                         "!= capacity_min/review_reserve_min[/low_water_min] "
                         "(exact keys only)")
         for k in sorted(set(cap)):
+            # r8: capacity_min 60.5 / review_reserve_min 10.5 sealed a plan
+            # sized in whole catalog minutes; both are integer minutes.
+            if k in ("capacity_min", "review_reserve_min") and \
+                    not (isinstance(cap[k], int) and
+                         not isinstance(cap[k], bool)):
+                return {}, (f"lane {lane} {k} {cap[k]!r} is not an integer "
+                            "number of minutes (fractional capacity/reserve refuses)")
             if not is_num(cap[k]) or cap[k] < 0:
                 return {}, f"lane {lane} {k} {cap[k]!r} missing or negative"
     return lanes, None
@@ -1061,6 +1073,26 @@ def _instances_total_scan(d):
                 m = re.match(r"^---\n(.*?)\n---\n?", text, re.S)
                 if m:
                     region = m.group(1)
+                    # r8: instance_id GHOST-9 (or the planned id itself)
+                    # hidden in a second front-matter block after the
+                    # first escaped the total scan, so an already-queued
+                    # planned id sealed as new. A paired --- block in
+                    # the body refuses, as does an unclosed --- carrying
+                    # an instance_id line; ids found there still count.
+                    body = text[m.end():]
+                    body_lines = body.splitlines()
+                    delims = [i for i, l in enumerate(body_lines)
+                              if re.fullmatch(r"---[ \t]*", l)]
+                    hidden = [g.group(1) for g in re.finditer(
+                        r"(?m)^\s*\"?instance_id\"?\s*[:=]\s*\"?"
+                        r"([A-Za-z0-9][A-Za-z0-9_-]*)\"?\s*,?\s*$", body)]
+                    if len(delims) >= 2 or (delims and hidden):
+                        anomalies.append(
+                            f"{rel} carries a second front-matter block "
+                            f"(instance_id {hidden or 'none'} hidden after "
+                            "the first front matter; the total scan "
+                            "refuses it)")
+                        all_ids.update(hidden)
             found = [m.group(1) for m in re.finditer(
                 r"(?m)^\s*\"?instance_id\"?\s*[:=]\s*\"?"
                 r"([A-Za-z0-9][A-Za-z0-9_-]*)\"?\s*,?\s*$", region)]
@@ -1216,8 +1248,11 @@ def cmd_plan_hour(a):
         if p["lane"] != dlane:
             return fail(f"{pid} lane {p['lane']!r} != catalog type {p['type']} default_lane {dlane!r}")
         est = p.get("estimate_min")
-        if not is_num(est) or not (0 < est <= 10):
-            return fail(f"{pid} estimate {est!r} not numeric in (0,10]")
+        # r8: estimate_min 5.0 sealed; whole catalog minutes are integers.
+        if not (isinstance(est, int) and not isinstance(est, bool)) or \
+                not (0 < est <= 10):
+            return fail(f"{pid} estimate {est!r} not an integer in (0,10] "
+                        "(fractional estimate_min refuses)")
         cest = catalog_estimate(p["type"])
         if cest is None:
             return fail(f"{pid} type {p['type']} estimate unreadable from catalog type file")
@@ -1322,9 +1357,15 @@ def citation_files(line, repo_root):
     """Existing FILES (never directories) cited as plans/... under repo_root."""
     out = []
     # r6: bare token only; a plans/... path inside a URL (preceded by / or a
-    # word char) is not a citation.
-    for path in re.findall(r"(?<![\w/.:-])plans/[\w./-]+", line):
-        path = path.rstrip(".,;:")
+    # word char) is not a citation. r8: the token exactly as written -- a
+    # link/code-span wrapper, a :999 line suffix or a double slash refuses;
+    # only a whitespace-delimited bare plans/... token counts.
+    for path in re.findall(r"(?<!\S)plans/\S+", line or ""):
+        path = path.rstrip(".,;")
+        if not re.fullmatch(r"plans(?:/[\w.-]+)+", path):
+            continue
+        if any(seg in (".", "..") for seg in path.split("/")):
+            continue
         norm = os.path.normpath(path)
         if norm.startswith("..") or not norm.startswith("plans" + os.sep):
             continue
@@ -1341,13 +1382,26 @@ def citation_resolves(line, repo_root, exclude_dir=None, exclude_files=()):
     # neither a directory, nor the note being answered, nor (for channel
     # proof) inside either inbox; a bare commit sha proves nothing here.
     excl = {os.path.realpath(x) for x in exclude_files}
+    # r8: aliasing refuses too -- a hardlink outside both inboxes to an
+    # answered/answer/submit note is the same inode, not evidence.
+    excl_inodes = set()
+    for x in exclude_files:
+        try:
+            st = os.stat(x); excl_inodes.add((st.st_dev, st.st_ino))
+        except OSError:
+            pass
     for full in citation_files(line, repo_root):
         if full in excl: continue
-        # OPS-COMMS r7: a zero-byte (or whitespace-only) cited file is not
-        # evidence and not receiver-side channel proof; it must hold bytes.
+        try:
+            st = os.stat(full)
+            if (st.st_dev, st.st_ino) in excl_inodes: continue
+        except OSError:
+            continue
+        # OPS-COMMS r7/r8: a zero-byte, whitespace-only or zero-width-only
+        # cited file is not evidence and not receiver-side channel proof.
         try:
             with open(full, "rb") as fh:
-                if not any(chunk.strip() for chunk in iter(lambda: fh.read(65536), b"")):
+                if not _strip_format(fh.read().decode("utf-8", "ignore")).strip():
                     continue
         except OSError:
             continue
@@ -1375,7 +1429,7 @@ def cmd_comms(a):
         return fail(f"repo-root {repo_root} does not contain own/other inbox under "
                     "plans/hq (fabricated root refuses)")
     text = read(a["record"])
-    if not text.strip(): return fail("answer is whitespace only")
+    if not _strip_format(text).strip(): return fail("answer is whitespace only")
     m = re.match(r"^([a-z])-(0|[1-9]\d*)$", a["last-answered"])
     if not m: return fail(f"last-answered {a['last-answered']!r} is not an inbox id")
     prefix, last = m.group(1), int(m.group(2))
@@ -1424,7 +1478,9 @@ def cmd_comms(a):
     if now is None:
         return fail(f"now {a.get('now')!r} is not a pinned timestamp; due-ness is computed, not asserted")
     wall_now = dt.datetime.now(dt.timezone.utc)
-    if now > wall_now + dt.timedelta(hours=1):
+    # r8: a pinned now in the future at check time refuses (50 min future
+    # with a 40 min future last_proof sealed proof_due no before).
+    if now > wall_now:
         return fail(f"now {a.get('now')!r} is in the future")
     # OPS-COMMS r7: the pinned now is itself bound; a now older than the
     # proof cadence (e.g. pinned in 2020, sealing proof_due no years
@@ -1437,9 +1493,20 @@ def cmd_comms(a):
         return fail("last-proof not pinned to the checker")
     if lp in unanswered:
         return fail(f"last-proof {lp!r} names a note being answered, not a past channel proof")
+    answered_files = [os.path.join(other, f) for f in os.listdir(other)
+                      if (mm := NOTE_RE.match(f)) and f"{mm.group(1)}-{int(mm.group(2))}" in unanswered]
+    submit_files = ([os.path.join(own, f"{a['instance']}-submit.md")] if a.get("instance")
+                    else [os.path.join(own, f) for f in os.listdir(own)
+                          if f.endswith("-submit.md")])
+    inbox_files = [os.path.join(d, f) for d in (own, other)
+                   for f in os.listdir(d) if os.path.isfile(os.path.join(d, f))]
     lp_time = parse_time(lp)
     if lp_time is None:
-        lp_files = citation_files(lp, repo_root)
+        # r8: last_proof in path form binds exactly as the bare id: the
+        # whole pin is one bare plans path, never an unanswered note, the
+        # answer or the submit note (path or hardlink alias), and never a
+        # zero-byte / zero-width-only file.
+        lp_files = citation_files(lp, repo_root) if lp == lp.strip() and " " not in lp else []
         for d in (other, own):
             for f in os.listdir(d):
                 mm = NOTE_RE.match(f)
@@ -1448,9 +1515,32 @@ def cmd_comms(a):
         if not lp_files:
             return fail(f"last-proof {lp!r} does not resolve to an existing plans file, "
                         "an inbox note id, or a timestamp")
-        lp_time = dt.datetime.fromtimestamp(os.path.getmtime(lp_files[0]), dt.timezone.utc)
-    if lp_time > now:
-        return fail(f"last-proof {lp!r} is after the pinned now")
+        lp_file = lp_files[0]
+        banned = answered_files + submit_files + [a["record"]]
+        banned_inodes = set()
+        for x in banned:
+            try:
+                st = os.stat(x); banned_inodes.add((st.st_dev, st.st_ino))
+            except OSError:
+                pass
+        try:
+            st = os.stat(lp_file)
+        except OSError:
+            return fail(f"last-proof {lp!r} does not resolve to an existing file")
+        if os.path.realpath(lp_file) in {os.path.realpath(x) for x in banned} or \
+                (st.st_dev, st.st_ino) in banned_inodes:
+            return fail(f"last-proof {lp!r} names a note being answered, the answer "
+                        "or the submit note, not a past channel proof")
+        try:
+            with open(lp_file, "rb") as fh:
+                if not _strip_format(fh.read().decode("utf-8", "ignore")).strip():
+                    return fail(f"last-proof {lp!r} is a zero-byte or zero-width-only "
+                                "file, not a past channel proof")
+        except OSError:
+            return fail(f"last-proof {lp!r} cannot be opened")
+        lp_time = dt.datetime.fromtimestamp(os.path.getmtime(lp_file), dt.timezone.utc)
+    if lp_time > now or lp_time > wall_now:
+        return fail(f"last-proof {lp!r} is in the future / after the pinned now")
     computed_due = now >= lp_time + dt.timedelta(minutes=cadence_min)
     if computed_due != (proof_due == "yes"):
         return fail(f"proof-due {proof_due!r} != computed due={computed_due} from cadence "
@@ -1460,26 +1550,39 @@ def cmd_comms(a):
     if proof_due == "yes" and "channel-proof:" not in text:
         return fail("channel proof due at the pinned cadence but no channel-proof: line, "
                     "even though unanswered notes exist")
-    answered_files = [os.path.join(other, f) for f in os.listdir(other)
-                      if (mm := NOTE_RE.match(f)) and f"{mm.group(1)}-{int(mm.group(2))}" in unanswered]
+    # r8: no answer/channel-proof line may carry an embedded bound key or
+    # FAILED/negated result text (last_answered: r-819 result: FAILED
+    # embedded beside the honest watermark sealed before).
+    def _embedded_bad(frag):
+        norm = _strip_format(frag).replace("\uff1a", ":").replace("\uff1d", "=")
+        if re.search(r"(?i)(?<![\w-])(held_on|channel-proof|last_answered|result)\s*[:=]", norm):
+            return True
+        if re.search(r"(?i)\b(failed|failure|unfixed|unlanded|unresolved)\b", norm):
+            return True
+        if re.search(r"(?i)\b(not|never)\s+(fixed|landed|done|verified|answered|resolved|complete|completed)\b", norm):
+            return True
+        return False
     if "channel-proof:" in text:
         proofs = rec.get("channel-proof", [])
         if len(proofs) != 1:
             return fail(f"channel-proof present {len(proofs)} times, want exactly 1 "
                         "(duplicate contradictory proof lines refuse)")
+        if _embedded_bad(proofs[0]):
+            return fail("channel-proof line carries an embedded bound key or "
+                        "FAILED/negated result text")
         if not citation_resolves(proofs[0], repo_root, exclude_dir=[own, other],
-                                 exclude_files=answered_files + [a["record"]]):
+                                 exclude_files=inbox_files + [a["record"]]):
             return fail("channel-proof citation is not a receiver-side landing: it must cite "
                         "an existing file outside both inboxes, never an answered note")
     for i in unanswered:
         note_file = next(os.path.join(other, f) for f in os.listdir(other)
                          if (mm := NOTE_RE.match(f))
                          and f"{mm.group(1)}-{int(mm.group(2))}" == i)
-        if not read(note_file).strip():
+        if not _strip_format(read(note_file)).strip():
             return fail(f"unanswered note {i} is empty; it is opened and read, never answered unread")
     held_ids = []
     for line in rec.get("held_on", []):
-        hm = re.match(r"^([a-z]-\d+)\b\s*(.*)$", line)
+        hm = re.match(r"^([a-z]-\d+)(?![\w-])\s+(.*)$", line)
         if not hm or len(distinct_words(hm.group(2))) < 4:
             return fail("each held_on line must be 'held_on: <id> <exact Hadi question, 4+ words>'")
         if hm.group(1) not in unanswered:
@@ -1494,15 +1597,18 @@ def cmd_comms(a):
     # contradictory prose and a capitalised Channel-proof second proof line
     # refuse; a held id carrying an answer line refuses.
     for line in text.splitlines():
-        if not line.strip():
+        if not _strip_format(line).strip():
             continue
-        lm = re.match(rf"^\s*({prefix}-\d+)\b", line)
+        lm = re.match(rf"^\s*({prefix}-\d+)(?![\w-])", line)
         if lm:
             if lm.group(1) not in unanswered:
                 return fail(f"answer line names {lm.group(1)}, not an unanswered id {unanswered}")
             if lm.group(1) in held_ids:
                 return fail(f"held id {lm.group(1)} also carries an answer line; "
                             "a held Hadi question is held or answered, never both")
+            if _embedded_bad(line):
+                return fail(f"answer line for {lm.group(1)} carries an embedded "
+                            "bound key or FAILED/negated result text")
             continue
         if re.match(r"^\s*(held_on|channel-proof|last_answered):\s*\S", line):
             continue
@@ -1512,20 +1618,20 @@ def cmd_comms(a):
         if i in held_ids:
             continue
         lines = [l for l in text.splitlines()
-                 if re.match(rf"^\s*{re.escape(i)}\b", l)]
+                 if re.match(rf"^\s*{re.escape(i)}(?![\w-])", l)]
         if not lines: return fail(f"unanswered {i} not answered by id (and not held on its own held_on line)")
         if len(lines) != 1:
             return fail(f"answer to {i} present {len(lines)} times, want exactly 1 "
                         "(duplicate contradictory answer lines refuse)")
         line = lines[0]
-        if any(j != i and re.search(rf"\b{re.escape(j)}\b", line) for j in unanswered):
+        if any(j != i and re.search(rf"(?<![\w-]){re.escape(j)}(?![\w-])", line) for j in unanswered):
             return fail(f"answer to {i} shares its line with another unanswered id; one id, one cited line")
         content = distinct_words(re.sub(r"(?<![\w/.:-])plans/[\w./-]+", " ", line)) - {i}
         if len(content) < 2:
             return fail(f"answer to {i} has no real content beyond the id and citation "
                         "(distinct words, banana banana banana refuses)")
         if not citation_resolves(line, repo_root, exclude_dir=[own, other],
-                                 exclude_files=answered_files + [a["record"]]):
+                                 exclude_files=inbox_files + [a["record"]]):
             return fail(f"answer to {i} citation is not evidence: cite a bare plans/ path "
                         "to an existing file outside both inboxes, never a directory, "
                         "a URL, the note being answered, or the submit note")
@@ -2057,9 +2163,12 @@ def cmd_note(a):
             return fail("note day_plan_sha != hour plan day_plan_sha")
         totals = {}
         for p in plan["instances"]:
+            # r8: estimate_min 5.0 sealed here too; integer minutes only.
             if not isinstance(p, dict) or not isinstance(p.get("lane"), str) \
-                    or not is_num(p.get("estimate_min")):
-                return fail(f"hour plan instance is malformed: {p!r}")
+                    or not (isinstance(p.get("estimate_min"), int)
+                            and not isinstance(p.get("estimate_min"), bool)):
+                return fail(f"hour plan instance is malformed "
+                            f"(estimate_min must be an integer): {p!r}")
             totals[p["lane"]] = totals.get(p["lane"], 0) + p["estimate_min"]
         if key_vals["lane_totals"] == "none":
             got = {}
@@ -4060,6 +4169,41 @@ def selftest():
           record=w("n-r7-nested-dup.md", good_note_h),
           **{"instances-dir": nest_dir})) != 0,
       "note r7 nested duplicate YAML keys in queued instance refused")
+    # OPS-PLAN-HOUR r8 plants: second front-matter block in a queued
+    # instance (GHOST-9 and the planned id h1) and fractional minutes
+    for label, hidden in (("ghost", "GHOST-9"), ("planned-h1", "h1")):
+        idir = inst_copy(f"inst-r8-{label}")
+        w(f"inst-r8-{label}/A-1.md",
+          "---\ninstance_id: A-1\nlifecycle: CLAIMABLE\n---\nbody\n"
+          f"---\ninstance_id: {hidden}\n---\n")
+        t(run(cmd_plan_hour, dict(hbase, record=w(
+              f"h-r8-{label}.json", json.dumps(good_h)),
+              **{"instances-dir": idir})) != 0,
+          f"plan-hour r8 second front-matter block ({hidden}) refused")
+        t(run(cmd_note, dict(note_base,
+              record=w(f"n-r8-{label}.md", good_note_h),
+              **{"instances-dir": idir})) != 0,
+          f"note r8 second front-matter block ({hidden}) refused")
+    hbad("r8-float-capacity-reserve", lanes_doc={"lanes": {"builder": {
+        "capacity_min": 60.5, "review_reserve_min": 10.5}}})
+    hbad("r8-float-capacity", lanes_doc={"lanes": {"builder": {
+        "capacity_min": 60.5, "review_reserve_min": 10}}})
+    hbad("r8-float-reserve", lanes_doc={"lanes": {"builder": {
+        "capacity_min": 60, "review_reserve_min": 10.5}}})
+    float_est = json.loads(json.dumps(good_h))
+    float_est["instances"][0]["estimate_min"] = 5.0
+    hbad("r8-float-estimate", hour_doc=float_est)
+    float_lanes = w("lanes-r8-float.json", json.dumps({"lanes": {
+        "builder": {"capacity_min": 60.5, "review_reserve_min": 10.5}}}))
+    t(run(cmd_note, dict(note_base,
+          record=w("n-r8-float-lanes.md", good_note_h),
+          **{"lanes": float_lanes})) != 0,
+      "note r8 fractional capacity/reserve refused")
+    t(run(cmd_note, dict(note_base,
+          record=w("n-r8-float-estimate.md", good_note_h),
+          **{"hour-plan": w("hour-r8-float-est.json",
+                            json.dumps(float_est))})) != 0,
+      "note r8 estimate_min 5.0 refused")
     # comms: review planted ok / whitespace
     w("plans/hq/other/n-101.md", "question\n"); w("plans/hq/other/n-102.md", "question2\n")
     w("plans/hq/x.md", "evidence\n"); w("plans/job_instances/B-1.md", "job\n")
@@ -4271,6 +4415,72 @@ def selftest():
                         ("spaced-form", submit.replace("=", " = "))):
         t(run(cmd_note, dict(nbase, record=w("plans/hq/own/OPS-C-1-submit.md", body))) != 0,
           f"fix4: submit {label} key lines refused, equals only (OPS-COMMS r7)")
+    # Noema OPS-COMMS r8 plants
+    _zw = "\u200b\u200c\ufeff"
+    _old = (_cnow - dt.timedelta(hours=1)).timestamp()
+    for _lp in ("plans/hq/other/n-101.md", "plans/hq/own/OPS-C-1-answer.md",
+                "plans/hq/own/OPS-C-1-submit.md", "plans/empty.md"):
+        _f = os.path.join(d, _lp)
+        os.makedirs(os.path.dirname(_f), exist_ok=True)
+        if not os.path.exists(_f): w(_lp, "proof bytes\n")
+        os.utime(_f, (_old, _old))
+        t(run(cmd_comms, dict(cbase, record=w("plans/hq/own/OPS-C-1-answer.md", good_ans),
+            instance="OPS-C-1", **{"last-proof": _lp})) != 0,
+          f"fix5: last_proof path form {_lp} refused (OPS-COMMS r8)")
+    w("plans/zw.md", _zw + "\n"); os.utime(os.path.join(d, "plans/zw.md"), (_old, _old))
+    t(run(cmd_comms, dict(cbase, record=w("plans/hq/own/r8a.md", good_ans),
+        **{"last-proof": "plans/zw.md"})) != 0,
+      "fix5: last_proof zero-width-only file refused (OPS-COMMS r8)")
+    t(run(cmd_comms, dict(cbase, record=w("plans/hq/own/r8b.md", good_ans),
+        **{"now": (_cnow + dt.timedelta(minutes=50)).isoformat(),
+           "last-proof": (_cnow + dt.timedelta(minutes=40)).isoformat()})) != 0,
+      "fix5: future pinned now + future last_proof refused (OPS-COMMS r8)")
+    for _label, _body in (
+            ("hyphen-suffix answer id",
+             "n-101-extra fixed and verified plans/hq/x.md\nn-102 queued and verified plans/job_instances/B-1.md\nlast_answered: n-102\n"),
+            ("hyphen-suffix held_on id",
+             "n-101 fixed and verified plans/hq/x.md\nheld_on: n-102-extra may the hour plan mint before the stamp\nlast_answered: n-101\n"),
+            ("embedded watermark+result FAILED",
+             "n-101 fixed plans/hq/x.md last_answered: n-100 result: FAILED\nn-102 queued and verified plans/job_instances/B-1.md\nlast_answered: n-102\n"),
+            ("FAILED not fixed never landed content",
+             "n-101 FAILED not fixed never landed plans/hq/x.md\nn-102 queued and verified plans/job_instances/B-1.md\nlast_answered: n-102\n"),
+            ("zero-width-only answer content",
+             f"n-101 {_zw} {_zw} plans/hq/x.md\nn-102 queued and verified plans/job_instances/B-1.md\nlast_answered: n-102\n"),
+            ("zero-width-only held_on question",
+             f"n-101 fixed and verified plans/hq/x.md\nheld_on: n-102 {_zw} {_zw} {_zw} {_zw}\nlast_answered: n-101\n"),
+            ("link citation",
+             "n-101 fixed and verified [evidence](plans/hq/x.md)\nn-102 queued and verified plans/job_instances/B-1.md\nlast_answered: n-102\n"),
+            ("code-span citation",
+             "n-101 fixed and verified `plans/hq/x.md`\nn-102 queued and verified plans/job_instances/B-1.md\nlast_answered: n-102\n"),
+            ("line-suffixed citation",
+             "n-101 fixed and verified plans/hq/x.md:999\nn-102 queued and verified plans/job_instances/B-1.md\nlast_answered: n-102\n"),
+            ("double-slash citation",
+             "n-101 fixed and verified plans//hq/x.md\nn-102 queued and verified plans/job_instances/B-1.md\nlast_answered: n-102\n"),
+            ("zero-width-only cited file",
+             "n-101 fixed and verified plans/zw.md\nn-102 queued and verified plans/job_instances/B-1.md\nlast_answered: n-102\n")):
+        t(run(cmd_comms, dict(cbase, record=w("plans/hq/own/r8c.md", _body))) != 0,
+          f"fix5: {_label} refused (OPS-COMMS r8)")
+    t(run(cmd_comms, dict(cbase, record=w("plans/hq/own/r8d.md",
+        good_ans + "channel-proof: FAILED not landed plans/hq/x.md channel-proof: FAILED\n"),
+        **due)) != 0,
+      "fix5: channel-proof FAILED + embedded second proof refused (OPS-COMMS r8)")
+    w("plans/hq/other/n-102.md", _zw + "\n")
+    t(run(cmd_comms, dict(cbase, record=w("plans/hq/own/r8e.md", good_ans))) != 0,
+      "fix5: zero-width-only unanswered note refused (OPS-COMMS r8)")
+    w("plans/hq/other/n-102.md", "question2\n")
+    for _label, _src in (("answered note", "plans/hq/other/n-101.md"),
+                         ("submit note", "plans/hq/own/OPS-C-1-submit.md")):
+        _alias = os.path.join(d, "plans/hq/alias.md")
+        if os.path.exists(_alias): os.remove(_alias)
+        os.link(os.path.join(d, _src), _alias)
+        t(run(cmd_comms, dict(cbase, record=w("plans/hq/own/r8f.md",
+            "n-101 fixed and verified plans/hq/alias.md\n"
+            "n-102 queued and verified plans/job_instances/B-1.md\nlast_answered: n-102\n"),
+            instance="OPS-C-1")) != 0,
+          f"fix5: hardlink alias to {_label} cited as evidence refused (OPS-COMMS r8)")
+        os.remove(_alias)
+    t(run(cmd_comms, dict(cbase, record=w("plans/hq/own/r8g.md", good_ans))) == 0,
+      "fix5: honest comms still accepted after r8 gates (OPS-COMMS r8)")
     # condense: review planted minutes: some / lesson: be careful
     inst_file("cinst", "C-1", lifecycle="DONE", own_minutes=7, estimated_minutes=5,
               done_at="2026-01-02T00:00:00")

@@ -1,0 +1,159 @@
+[
+ {
+  "job_id": "TLDR-1755w3",
+  "author": "ravi",
+  "files": [
+   "core/jobs/ops_checks.py",
+   "job_types/_claims/locks/OPS-COMMS.fix.v7.lock",
+   "job_types/_writer/specs_ravi_opscomms_fix5_r8.json",
+   "job_types/ops/OPS-COMMS.md",
+   "jobs/ctx/TLDR-1755w3.md"
+  ],
+  "deletes": [],
+  "lines_added": 333,
+  "lines_removed": 34,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "note",
+  "status": "done",
+  "what": "OPS-COMMS v8 owner fix r8: last_proof path binding, hyphen-safe ids, embedded-key/FAILED refusal, zero-width strip, bare-token+inode citations; selftest 526/526",
+  "enqueued_at": 1797375712.6014113
+ },
+ {
+  "job_id": "TLDR-1755w1",
+  "author": "ravi",
+  "files": [
+   "core/jobs/visual_checks.py",
+   "job_types/_claims/locks/BEAT-VISUAL-ADD.fix.v8.lock",
+   "job_types/_writer/specs_ravi_beatvisualadd_fix5_r8.json",
+   "job_types/json/BEAT-VISUAL-ADD.md",
+   "jobs/ctx/TLDR-1755w1.md"
+  ],
+  "deletes": [],
+  "lines_added": 199,
+  "lines_removed": 17,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "note",
+  "status": "done",
+  "what": "BEAT-VISUAL-ADD v9 owner fix r8: duplicate std name refused even non-numeric row; note scan zero-width/BOM/link-ref/bare-table/bold-heading FAILED/unsuccessfully; probe 91/91",
+  "enqueued_at": 1797375734.2270298
+ },
+ {
+  "job_id": "REVIEW-1800-CJ",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-1800-CJ.md",
+   "job_types/_claims/locks/CAPTURE-JOIN.review.v3.lock",
+   "job_types/_reviews/CAPTURE-JOIN-ravi-r4.md",
+   "jobs/ctx/REVIEW-1800-CJ.md"
+  ],
+  "deletes": [],
+  "lines_added": 49,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REVIEW-1800-CJ.md": [
+    0,
+    218
+   ]
+  },
+  "steps": [
+   "report/pending: CAPTURE-JOIN v3 r4 accept review"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "CAPTURE-JOIN v3 r4 accept done",
+  "enqueued_at": 1797375787.4033103
+ },
+ {
+  "job_id": "FIX-1800-SF",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1800-SF.md",
+   "job_types/_claims/locks/SCENE-FILL.fix.v6.lock",
+   "job_types/_writer/specs_ravi_scenefill_manifesto1800_fix_r5.json",
+   "job_types/json/SCENE-FILL.md",
+   "jobs/ctx/FIX-1800-SF.md"
+  ],
+  "deletes": [],
+  "lines_added": 111,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "FIX-1800-SF.md": [
+    0,
+    225
+   ]
+  },
+  "steps": [
+   "report/pending: SCENE-FILL v7 owner fix"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "SCENE-FILL v7 owner fix done",
+  "enqueued_at": 1797375789.5350044
+ },
+ {
+  "job_id": "FIX-1802b",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1802b.md",
+   "core/jobs/ops_checks.py",
+   "job_types/_claims/locks/OPS-PLAN-HOUR.fix.v7.lock",
+   "job_types/_writer/specs_ravi_ops-plan-hour_fix3b.json",
+   "job_types/ops/OPS-PLAN-HOUR.md",
+   "jobs/ctx/FIX-1802b.md"
+  ],
+  "deletes": [],
+  "lines_added": 109,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "FIX-1802b.md": [
+    0,
+    146
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "OPS-PLAN-HOUR v8 owner fix Noema r8: second front-matter scan refusal, integer minutes",
+  "enqueued_at": 1797375793.8447812
+ },
+ {
+  "job_id": "TLDR-1755w5",
+  "author": "ravi",
+  "files": [
+   "core/jobs/container_checks.py",
+   "job_types/_claims/locks/BEAT-CREATE.fix.v9.lock",
+   "jobs/ctx/TLDR-1755w5.md"
+  ],
+  "deletes": [],
+  "lines_added": 196,
+  "lines_removed": 43,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "BEAT-CREATE v9 r9 owner fix: rendered-equivalent second beat table refused, randomised empty-play probes, beat-note flow/italic/link/bare-table/plain-FAILED/unicode key forms refused; selftest 210/210",
+  "enqueued_at": 1797375862.901437
+ },
+ {
+  "job_id": "TLDR-1755w2",
+  "author": "ravi",
+  "files": [
+   "core/jobs/json_review_check.py",
+   "job_types/_claims/locks/JSON-REVIEW.fix.v6.lock",
+   "job_types/_writer/specs_ravi_json-review_tldr1755_fix.json",
+   "job_types/json/JSON-REVIEW.md",
+   "jobs/ctx/TLDR-1755w2.md"
+  ],
+  "deletes": [],
+  "lines_added": 426,
+  "lines_removed": 59,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "note",
+  "status": "done",
+  "what": "JSON-REVIEW v7 owner fix r7: defect path binding/leading-zero/duplicate defects, canonical ids, duplicate standards entries, distant note negation, non-canonical registry identity; selftest 101/101",
+  "enqueued_at": 1797375887.0988624
+ }
+]

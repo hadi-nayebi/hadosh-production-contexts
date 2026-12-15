@@ -119,7 +119,7 @@ def std_values(path):
     # Both injected groups must be present as lists of row objects.
     if not isinstance(groups, dict):
         raise ValueError("standards groups are not an object with visual/structure lists")
-    vals = {}
+    vals, seen = {}, set()
     for g in ("visual", "structure"):
         rows = groups.get(g)
         if not isinstance(rows, list) or not all(isinstance(r, dict) for r in rows):
@@ -128,13 +128,17 @@ def std_values(path):
                 f"(got {type(rows).__name__}); both visual and structure groups "
                 f"must be present as lists of rows")
         for r in rows:
-            if _num(r.get("value")):
-                name = r.get("key") or r.get("id")
-                if isinstance(name, str) and name:
-                    if name in vals:
-                        raise ValueError(
-                            f"duplicate std name {name!r} in visual/structure "
-                            f"standards groups (last-wins resolution refused)")
+            # r8: a duplicate name whose second row was non-numeric/bool/
+            # missing passed, because only numeric rows were counted. Count
+            # every named row; only numeric rows resolve to a value.
+            name = r.get("key") or r.get("id")
+            if isinstance(name, str) and name:
+                if name in seen:
+                    raise ValueError(
+                        f"duplicate std name {name!r} in visual/structure "
+                        f"standards groups (last-wins resolution refused)")
+                seen.add(name)
+                if _num(r.get("value")):
                     vals[name] = float(r["value"])
     return vals
 
@@ -440,6 +444,10 @@ def cmd_note(a):
         print("FINDING note missing or empty")
         return 1
     text = open(a["record"], encoding="utf-8").read()
+    # r8: zero-width/BOM key forms (res<zwsp>ult: FAILED, BOM result: FAILED,
+    # asset<zwsp>: asset-9) read as a second key to a human but matched no
+    # scan. Strip invisible format characters before every scan below.
+    text = re.sub(r"[\u200b\u200c\u200d\u2060\ufeff\u00ad]", "", text)
     errs, vals = [], {}
     allowed = ("instance", "beat", "element", "anchor", "asset", "result")
     for k in allowed:
@@ -468,8 +476,32 @@ def cmd_note(a):
         if seen.get(k, 0) != 1:
             errs.append(f"note `{k}` present {seen.get(k, 0)} times across all "
                         f"key-line forms, want exactly 1")
+    # r8: link-reference ([result]: FAILED), bare-table (result | FAILED)
+    # and invisible-character key forms in any indentation passed both
+    # scans above. Re-scan the normalized text with a broad key-line
+    # pattern: every allowed key exactly once, no other key line at all.
+    broad = {}
     for line in text.splitlines():
-        if re.match(r"(?i)^\s*(?:[-*+]\s+)?(failed|failure|error|blocked)\b", line):
+        s = re.sub(r"^\s*(?:>\s*)?(?:#{1,6}\s*)?(?:[-*+]\s+(?:\[[ xX]\]\s*)?)?",
+                   "", line)
+        m = (re.match(r"\|?\s*(?:\*\*|__)?\[?[\"']?([A-Za-z][A-Za-z0-9_-]*)"
+                      r"[\"']?\]?(?:\*\*|__)?\s*[:=]\s*\S", s)
+             or re.match(r"\|?\s*(?:\*\*|__)?([A-Za-z][A-Za-z0-9_-]*)"
+                         r"(?:\*\*|__)?\s*\|\s*\S", s))
+        if m:
+            broad[m.group(1).lower()] = broad.get(m.group(1).lower(), 0) + 1
+    for k, n in broad.items():
+        if k not in allowed:
+            errs.append(f"note extra key line `{k}` in link-reference/bare-table/"
+                        f"invisible-character form (contradictory lines refuse)")
+        elif n != 1:
+            errs.append(f"note `{k}` present {n} times across broad key-line "
+                        f"forms, want exactly 1")
+    for line in text.splitlines():
+        # r8: bold/heading plain failure lines (**FAILED**, ## FAILED) too.
+        if re.match(r"(?i)^\s*(?:#{1,6}\s*)?(?:[-*+]\s+)?(?:\*\*|__)?\s*"
+                    r"(failed|failure|error|blocked|unsuccessful|unsuccessfully)\b",
+                    line):
             errs.append(f"note plain failure line {line.strip()!r} on a submit note")
     if vals.get("instance") != a["instance"]:
         errs.append(f"note instance {vals.get('instance')!r} != {a['instance']!r}")
@@ -477,7 +509,7 @@ def cmd_note(a):
         if vals.get(k) != a[k]:
             errs.append(f"note {k} {vals.get(k)!r} != resolve {a[k]!r}")
     result = vals.get("result", "")
-    if re.search(r"\b(failed|failure|fail|error|blocked|unsuccessful|unable)\b"
+    if re.search(r"\b(failed|failure|fail|error|blocked|unsuccessful|unsuccessfully|unable)\b"
                  r"|\bnothing\s+(was\s+)?(added|created|done|changed|written)\b"
                  r"|\bnot\s+(added|created|done)\b"
                  r"|\bno\s+(element|layer|visual|change)\s+(was\s+)?(added|created|made)\b"
@@ -856,6 +888,46 @@ def probe():
                        "manifest": manifest, "beat": "b1", "element": "el-1",
                        "anchor": "b1.w1", "standards": standards})
     checks.append(("note honest accepted (r7)", rc == 0))
+    # BEAT-VISUAL-ADD r8 plants: duplicate std name with a non-numeric row,
+    # invisible-character/link-reference/bare-table note keys, bold/heading
+    # plain FAILED, unsuccessfully adverb
+    for label, std_doc in [
+            ("duplicate std lead-in second row banana refused",
+             {"visual": _rows + [{"id": "lead-in", "value": "banana"}],
+              "structure": []}),
+            ("duplicate std lead-in second row true refused",
+             {"visual": _rows, "structure": [{"id": "lead-in", "value": True}]}),
+            ("duplicate std lead-in second row missing value refused",
+             {"visual": _rows + [{"id": "lead-in"}], "structure": []}),
+            ("duplicate std lead-in first row banana refused",
+             {"visual": [{"id": "lead-in", "value": "banana"}] + _rows,
+              "structure": []})]:
+        checks.append((label + " (r8)", bool(errs(good, std=std_file(std_doc)))))
+    _zw = "\u200b"
+    for label, extra in [
+            ("zero-width duplicate result FAILED", f"res{_zw}ult: FAILED\n"),
+            ("zero-width suffix duplicate result FAILED", f"result{_zw}: FAILED\n"),
+            ("indented zero-width duplicate result FAILED", f"  res{_zw}ult: FAILED\n"),
+            ("zero-width second beat", f"beat{_zw}: b2\n"),
+            ("zero-width second asset", f"asset{_zw}: asset-9\n"),
+            ("BOM duplicate result FAILED", "\ufeffresult: FAILED\n"),
+            ("link-reference duplicate result FAILED", "[result]: FAILED\n"),
+            ("bare-table duplicate result FAILED", "result | FAILED\n"),
+            ("bold plain FAILED line", "**FAILED**\n"),
+            ("heading plain FAILED line", "## FAILED\n")]:
+        open(note_p, "w").write(_honest_note + extra)
+        with contextlib.redirect_stdout(io.StringIO()):
+            rc = cmd_note({"record": note_p, "instance": "X-1", "unit": unit_p,
+                           "manifest": manifest, "beat": "b1", "element": "el-1",
+                           "anchor": "b1.w1", "standards": standards})
+        checks.append((f"note {label} refused (r8)", rc == 1))
+    open(note_p, "w").write(_honest_note.replace(
+        "result: visual layer added cleanly", "result: added unsuccessfully today"))
+    with contextlib.redirect_stdout(io.StringIO()):
+        rc = cmd_note({"record": note_p, "instance": "X-1", "unit": unit_p,
+                       "manifest": manifest, "beat": "b1", "element": "el-1",
+                       "anchor": "b1.w1", "standards": standards})
+    checks.append(("note unsuccessfully result refused (r8)", rc == 1))
     ok = 0
     for label, passed in checks:
         ok += bool(passed)

@@ -19,8 +19,13 @@ verdict matching either of two review verdicts).
       path=/unit/<pointer> cite: p<page> <3+ words> fix: <TYPE>` with the
       scene/beat existing in the unit file (beat's scene_id matching),
       the JSON pointer resolving AND bound to the scene/beat it names
-      (r6: a path into the other scene sealed), the page inside the
-      final PDF, and TYPE a catalog type other than JSON-REVIEW. The
+      (r6: a path into the other scene sealed; r7: a unit-level path
+      naming a scene/beat, a leading-zero pointer index and duplicate
+      defect lines sealed — a unit-level defect names scene=none
+      beat=none; scene/beat ids must be canonical, no padding or
+      format characters, and standards ids unique inside each group),
+      the page inside the final PDF, and TYPE a catalog type other
+      than JSON-REVIEW. The
       config must list unit-id pointing at unit-file, so check_all
       gates this unit.
   note <instance-review.md> --review <json_review_<sha>.md>
@@ -29,7 +34,10 @@ verdict matching either of two review verdicts).
       refuse, no first/last-wins), sha exact, verdict in the set and
       exactly equal to the review file's sole verdict, result 3+
       distinct words and not a FAILED or negated result (r6: "review
-      not done at all" / "nothing reviewed here today" sealed). Run
+      not done at all" sealed; r7: a negation anywhere before the
+      reviewing verb — hardly/barely/did-not-happen/curly-apostrophe
+      contractions — sealed, while "no defects found" stays honest).
+      Run
       note_check.py first for header/body proof; this binds the keys.
   claim <instance.md> --worker <worker> [--instances-dir plans/job_instances]
       Reviewer-not-maker at claim: chain_makers is a non-empty list,
@@ -39,11 +47,15 @@ verdict matching either of two review verdicts).
       Registry front matter is parsed with a strict YAML loader refusing
       duplicate keys at any level in any spelling (quoted, space-before-
       colon, nested, flow-mapping; r6), .markdown instances count, and
-      non-canonical maker identity (lowercase type_id, case-variant
-      worker) refuses instead of hiding the maker.
-Exit 0 = pass, 1 = refused with reason. --selftest plants the r4+r5+r6 cases.
+      non-canonical maker identity in every form refuses instead of
+      hiding the maker (r7: padding, zero-width/format characters and
+      homoglyphs are stripped/folded before type_id, scope.unit,
+      worker, claimed_by, maker_run and chain_makers comparison; a
+      non-string type_id or a non-mapping scope refuses with a named
+      reason, never a crash).
+Exit 0 = pass, 1 = refused with reason. --selftest plants r4+r5+r6+r7.
 """
-import json, os, re, subprocess, sys, tempfile
+import json, os, re, subprocess, sys, tempfile, unicodedata
 
 VERDICTS = ("pass", "change", "reject")
 MAKER_TYPES = {
@@ -59,6 +71,30 @@ STD_GROUPS = ("transcript", "audio", "visual", "structure")
 DEFECT = re.compile(
     r"^defect: scene=(\S+) beat=(\S+) path=(/unit(?:/[A-Za-z0-9_~.-]+)*) "
     r"cite: p(\d+) (.+) fix: ([A-Z][A-Z0-9-]*)$")
+# r7: Cyrillic/Greek letters that look exactly like Latin ones hid a
+# maker ("run-mаker" with Cyrillic а); fold them before comparison.
+HOMOGLYPH = str.maketrans({
+    "а": "a", "е": "e", "о": "o", "р": "p", "с": "c", "х": "x",
+    "у": "y", "і": "i", "ј": "j", "ѕ": "s", "һ": "h", "ԁ": "d",
+    "А": "A", "В": "B", "Е": "E", "К": "K", "М": "M", "Н": "H",
+    "О": "O", "Р": "P", "С": "C", "Т": "T", "Х": "X", "І": "I",
+    "Ј": "J", "Ѕ": "S", "α": "a", "ε": "e", "ο": "o", "ρ": "p",
+    "τ": "t", "υ": "u", "χ": "x", "ι": "i", "κ": "k", "ν": "v",
+    "Α": "A", "Β": "B", "Ε": "E", "Η": "H", "Ι": "I", "Κ": "K",
+    "Μ": "M", "Ν": "N", "Ο": "O", "Ρ": "P", "Τ": "T", "Χ": "X",
+    "Ζ": "Z",
+})
+
+
+def canon(s):
+    """Canonical identity: NFKC, format characters (zero-width space,
+    joiners, BOM, soft hyphen) removed, homoglyphs folded, surrounding
+    whitespace stripped. A value differing from its canon is
+    non-canonical and refuses wherever identity is compared."""
+    s = unicodedata.normalize("NFKC", s)
+    s = "".join(c for c in s if unicodedata.category(c) != "Cf"
+                and c not in "︎️")
+    return s.translate(HOMOGLYPH).strip()
 
 
 def lines(path):
@@ -112,19 +148,24 @@ def catalog_ids(root):
 
 
 def std_ids(path):
-    """{group: {ids}} for the four injected groups, strict JSON."""
+    """({group: {ids}}, [errors]) for the four injected groups, strict
+    JSON. r7: duplicate id entries inside one group sealed a pass."""
     d = strict_json(path)
     d = d.get("standards", d) if isinstance(d, dict) else {}
-    out = {}
+    out, errs = {}, []
     for g in STD_GROUPS:
         v = d.get(g) if isinstance(d, dict) else None
-        ids = set()
+        ids = []
         if isinstance(v, list):
-            ids = {str(x["id"]) for x in v if isinstance(x, dict) and x.get("id")}
+            ids = [str(x["id"]) for x in v if isinstance(x, dict) and x.get("id")]
         elif isinstance(v, dict):
-            ids = {str(k) for k in v}
-        out[g] = ids
-    return out
+            ids = [str(k) for k in v]
+        dup = sorted({i for i in ids if ids.count(i) > 1})
+        if dup:
+            errs.append(f"standards group {g} carries duplicate id "
+                        f"entries {dup}")
+        out[g] = set(ids)
+    return out, errs
 
 
 def pdf_pages(path):
@@ -235,8 +276,21 @@ def verdict(path, sha, unit_file, unit_id, config, pdf, standards_file, catalog,
         if len(ids) != len(set(ids)):
             errs.append(f"duplicate {name} ids in unit file: "
                         f"{sorted({i for i in ids if ids.count(i) > 1})}")
+    # r7: scene ids padded with spaces and matching padded beat
+    # scene_ids sealed a pass; ids must be canonical (no leading or
+    # trailing whitespace, no format characters, no homoglyphs).
+    for name, rows in (("scene", scenes), ("beat", beats)):
+        for x in rows:
+            xid = x.get("id")
+            if isinstance(xid, str) and xid != canon(xid):
+                errs.append(f"{name} id {xid!r} is non-canonical "
+                            "(padding or format characters refuse)")
     scene_id_set = {x.get("id") for x in scenes if isinstance(x.get("id"), str)}
     for b in beats:
+        if isinstance(b.get("scene_id"), str) \
+                and b["scene_id"] != canon(b["scene_id"]):
+            errs.append(f"beat {b.get('id')} scene_id {b['scene_id']!r} "
+                        "is non-canonical (padding or format characters)")
         if not isinstance(b.get("scene_id"), str) or b["scene_id"] not in scene_id_set:
             errs.append(f"beat {b.get('id')} scene_id {b.get('scene_id')!r} "
                         f"is a ghost (no such scene)")
@@ -248,7 +302,8 @@ def verdict(path, sha, unit_file, unit_id, config, pdf, standards_file, catalog,
     if std is not None:
         named = [s.strip() for s in std.split(",") if s.strip()]
         try:
-            by_group = std_ids(standards_file)
+            by_group, std_errs = std_ids(standards_file)
+            errs += std_errs
         except Exception as e:
             by_group, errs = {}, errs + [f"standards file unreadable: {e}"]
         real = set().union(*by_group.values()) if by_group else set()
@@ -292,6 +347,9 @@ def verdict(path, sha, unit_file, unit_id, config, pdf, standards_file, catalog,
     except Exception as e:
         errs.append(f"config unreadable: {e}")
     defects = [l for l in ls if l.startswith("defect:")]
+    if len(defects) != len(set(defects)):
+        # r7: two identical defect lines sealed.
+        errs.append("duplicate defect lines refuse")
     if v == "pass" and defects:
         errs.append(f"verdict pass with {len(defects)} defect lines")
     if v in ("change", "reject") and not defects:
@@ -310,8 +368,6 @@ def verdict(path, sha, unit_file, unit_id, config, pdf, standards_file, catalog,
                             f"path=/unit/... cite: p<page> <words> fix: <TYPE>': {l[:80]}")
                 continue
             scene, beat, ptr, page, cite_words, fix = m.groups()
-            if scene == "none" and beat == "none":
-                errs.append(f"defect names neither scene nor beat: {l[:80]}")
             if scene != "none" and scene not in scene_ids:
                 errs.append(f"defect scene {scene!r} not in unit file")
             if beat != "none":
@@ -329,8 +385,33 @@ def verdict(path, sha, unit_file, unit_id, config, pdf, standards_file, catalog,
                 # pointing into the other scene sealed. A scenes/beats
                 # pointer must pinpoint the named scene/beat (and the
                 # other named side must agree with it).
+                # r7: path=/unit/id naming S1/B001 pinpointed neither,
+                # and /unit/scenes/01/id, /unit/beats/00/id sealed: a
+                # unit-level path requires scene=none beat=none, and
+                # pointer indexes are canonical (no leading zero).
                 parts = ptr.split("/")[1:]
-                if len(parts) >= 2 and parts[1] in ("scenes", "beats"):
+                cur = doc
+                for part in parts:
+                    key = part.replace("~1", "/").replace("~0", "~")
+                    if isinstance(cur, list):
+                        if key.isdigit() and len(key) > 1 \
+                                and key.startswith("0"):
+                            errs.append(f"defect path {ptr} carries a "
+                                        f"leading-zero pointer index {key!r}")
+                        cur = cur[int(key)] if key.isdigit() \
+                            and int(key) < len(cur) else None
+                    elif isinstance(cur, dict):
+                        cur = cur.get(key)
+                    else:
+                        cur = None
+                if not (len(parts) >= 2 and parts[1] in ("scenes", "beats")):
+                    if scene != "none" or beat != "none":
+                        errs.append(f"defect path {ptr} pinpoints neither "
+                                    "a scene nor a beat element but names "
+                                    f"scene={scene} beat={beat} (a "
+                                    "unit-level path requires scene=none "
+                                    "beat=none)")
+                elif len(parts) >= 2 and parts[1] in ("scenes", "beats"):
                     rows = scenes if parts[1] == "scenes" else beats
                     named = scene if parts[1] == "scenes" else beat
                     if len(parts) < 3 or not parts[2].isdigit() \
@@ -365,6 +446,52 @@ def verdict(path, sha, unit_file, unit_id, config, pdf, standards_file, catalog,
     return errs
 
 
+def negated_result(text):
+    text = canon(text).replace("’", "'").replace("‘", "'").lower()
+    if re.search(r"\b(failed|fail|failure|failing|error|blocked|aborted|"
+                 r"incomplete|unfinished|unsuccessful|unreviewed|unchecked|"
+                 r"skipped|omitted)\b", text):
+        return True
+    toks = re.findall(r"[a-z]+(?:'[a-z]+)?", text)
+    negators = {"not", "never", "no", "nothing", "none", "hardly",
+                "barely", "scarcely", "without", "wasnt", "didnt",
+                "hasnt", "havent", "isnt", "arent", "dont", "doesnt",
+                "couldnt", "wouldnt", "cant", "wont"}
+    verbs = {"review", "reviews", "reviewed", "reviewing", "done",
+             "complete", "completed", "completing", "finish", "finished",
+             "finishing", "check", "checked", "checking", "perform",
+             "performed", "performing", "happen", "happened", "happening",
+             "walk", "walked", "walking", "start", "started", "starting",
+             "begun", "conducted", "examined", "inspected", "verified",
+             "assessed", "carried"}
+    governed = {"defect", "defects", "error", "errors", "issue",
+                "issues", "problem", "problems", "finding", "findings",
+                "fault", "faults", "change", "changes", "fix", "fixes",
+                "action", "wrong", "amiss", "discrepancy", "discrepancies"}
+    for i, tok in enumerate(toks):
+        if tok not in negators and not tok.endswith("n't"):
+            continue
+        # "no defects found reviewing…" / "not a single defect in
+        # review": the negation governs the defect noun, which comes
+        # before any reviewing verb — honest, keep scanning.
+        after = toks[i + 1:]
+        first_verb = next((j for j, t in enumerate(after) if t in verbs),
+                          None)
+        if any(t in governed for t in after[:4]) and (
+                first_verb is None
+                or min(j for j, t in enumerate(after[:4])
+                       if t in governed) < first_verb):
+            continue
+        if first_verb is not None:
+            return True
+        # "unit reviewed hardly at all": hardly/barely right after
+        # the verb negates it too.
+        if tok in ("hardly", "barely", "scarcely") and any(
+                t in verbs for t in toks[max(0, i - 2):i]):
+            return True
+    return False
+
+
 def note(path, review, instance, sha):
     errs = []
     if not re.fullmatch(r"[0-9a-f]{40}", sha or ""):
@@ -390,20 +517,16 @@ def note(path, review, instance, sha):
     if vals["result"] is not None:
         if len({w.lower() for w in vals["result"].split()}) < 3:
             errs.append("result needs 3+ distinct words")
-        # r6: "review not done at all" and "nothing reviewed here today"
-        # sealed; only the word failed was refused. A negated or failed
-        # result on a submit note refuses ("no defects found" stays
-        # honest: the negation must govern the reviewing itself).
-        neg = (r"\b(failed|fail|failure|failing|error|blocked|aborted|"
-               r"incomplete|unfinished|unsuccessful)\b"
-               r"|\b(not|never|n't|n’t)\s+(?:\w+\s+){0,2}?"
-               r"(done|reviewed|complete|completed|finished|checked|"
-               r"performed|started|walked)\b"
-               r"|\bnothing\s+(?:was\s+|has\s+been\s+|is\s+)?"
-               r"(reviewed|done|checked|walked|completed)\b"
-               r"|\bno\s+review\s+(happened|was|done|performed)\b"
-               r"|\breview\s+(not|never)\b")
-        if re.search(neg, vals["result"], re.I):
+        # r6: "review not done at all" sealed. r7: the negation
+        # patterns allowed at most two words between negator and verb,
+        # so "review was not in any way done", "nothing at all was
+        # reviewed", "review did not happen", "unit hardly reviewed"
+        # and a curly-apostrophe "wasn’t reviewed" all sealed. A
+        # negation anywhere before the reviewing verb refuses, while
+        # "no defects found" stays honest: a negation governing a
+        # defect noun (no defects/errors/changes…) is not negating
+        # the reviewing itself.
+        if negated_result(vals["result"]):
             errs.append("result is a FAILED or negated result on a submit note "
                         "(no review happened)")
     return errs
@@ -452,16 +575,31 @@ def claim(path, worker, instances_dir=None):
             not all(isinstance(x, str) and x.strip() for x in chain):
         errs.append("chain_makers missing or empty: reviewer-not-maker cannot be enforced")
         chain = []
-    chain = {c.strip() for c in chain}
+    # r7: padding, zero-width/format characters and homoglyphs in any
+    # identity hid the maker; compare canonical forms and refuse a
+    # value that differs from its canon.
+    for c in chain:
+        if c != canon(c):
+            errs.append(f"chain_makers entry {c!r} is non-canonical "
+                        "maker identity (padding/format/homoglyph refuses)")
+    chain = {canon(c) for c in chain}
     if len({c.casefold() for c in chain}) != len(chain):
         errs.append("chain_makers carries case-variant duplicates "
                     "(non-canonical maker identity refuses)")
     for k in ("claimed_by", "maker_run"):
         if fm.get(k) not in (None, "") and not isinstance(fm.get(k), str):
             errs.append(f"{k} {fm.get(k)!r} is not a string maker identity")
-    who = {worker.strip(), str(fm.get("claimed_by") or "").strip(),
-           str(fm.get("maker_run") or "").strip()} - {""}
-    if not worker.strip():
+        elif isinstance(fm.get(k), str) and fm[k] and fm[k] != canon(fm[k]):
+            errs.append(f"{k} {fm[k]!r} is non-canonical maker identity "
+                        "(padding/format/homoglyph refuses)")
+    if worker != canon(worker):
+        errs.append(f"--worker {worker!r} is non-canonical maker identity "
+                    "(padding/format/homoglyph refuses)")
+    who = {canon(worker),
+           canon(fm["claimed_by"]) if isinstance(fm.get("claimed_by"), str) else "",
+           canon(fm["maker_run"]) if isinstance(fm.get("maker_run"), str) else ""
+           } - {""}
+    if not canon(worker):
         errs.append("--worker empty")
     hit = sorted(who & chain)
     if hit:
@@ -474,11 +612,23 @@ def claim(path, worker, instances_dir=None):
         errs.append(f"reviewer {variant} is a case variant of chain_makers "
                     f"{[folded[w.casefold()] for w in variant]} "
                     "(non-canonical maker identity refuses)")
-    unit = str((fm.get("scope") or {}).get("unit") or "").strip() \
-        if isinstance(fm.get("scope"), dict) else ""
+    scope = fm.get("scope")
+    if not isinstance(scope, dict):
+        errs.append(f"scope {scope!r} is not a mapping: chain_makers "
+                    "cannot be verified against registry")
+        unit = ""
+    elif not isinstance(scope.get("unit"), str) or not canon(scope["unit"]):
+        errs.append(f"scope.unit {scope.get('unit')!r} is not a non-empty "
+                    "string: chain_makers cannot be verified")
+        unit = ""
+    else:
+        if scope["unit"] != canon(scope["unit"]):
+            errs.append(f"scope.unit {scope['unit']!r} is non-canonical "
+                        "identity (padding/format/homoglyph refuses)")
+        unit = canon(scope["unit"])
     reg = instances_dir or os.path.dirname(os.path.abspath(path))
     if not unit:
-        errs.append("scope.unit empty: chain_makers cannot be verified against registry")
+        pass  # named scope refusal above
     elif not os.path.isdir(reg):
         errs.append(f"instances registry {reg} missing")
     else:
@@ -500,11 +650,20 @@ def claim(path, worker, instances_dir=None):
                                 f"{oerrs}: maker cannot be ruled out")
                     continue
                 tid = ofm.get("type_id")
-                if isinstance(tid, str) and tid.upper() in MAKER_TYPES \
+                if not isinstance(tid, str):
+                    # r7: integer type_id 42 hid the maker and a list
+                    # type_id crashed with a traceback; a non-string
+                    # type_id cannot rule out a maker, refuse named.
+                    errs.append(f"registry instance {f} type_id {tid!r} "
+                                "is not a string: maker cannot be ruled out")
+                    continue
+                if canon(tid).upper() in MAKER_TYPES \
                         and tid not in MAKER_TYPES:
-                    # r6: lowercase beat-create hid the maker.
+                    # r6 lowercase; r7 trailing-space / zero-width /
+                    # homoglyph BEAT-CREATE hid the maker.
                     errs.append(f"registry instance {f} type_id {tid!r} is a "
-                                "non-canonical maker type (case variant refuses)")
+                                "non-canonical maker type (padding/format/"
+                                "homoglyph/case variant refuses)")
                     continue
                 if tid not in MAKER_TYPES:
                     continue
@@ -516,20 +675,39 @@ def claim(path, worker, instances_dir=None):
                     continue
                 if str(life or "").strip() in dead:
                     continue
-                ou = str((ofm.get("scope") or {}).get("unit") or "").strip() \
-                    if isinstance(ofm.get("scope"), dict) else ""
+                oscope = ofm.get("scope")
+                if not isinstance(oscope, dict):
+                    # r7: bare-string scope "unit-07" hid the maker.
+                    errs.append(f"registry instance {f} scope {oscope!r} "
+                                "is not a mapping: maker unit cannot be "
+                                "ruled out")
+                    continue
+                ou = oscope.get("unit")
+                if not isinstance(ou, str) or not canon(ou):
+                    errs.append(f"registry instance {f} scope.unit {ou!r} "
+                                "is not a non-empty string: maker unit "
+                                "cannot be ruled out")
+                    continue
+                if canon(ou).casefold() != unit.casefold():
+                    continue  # a different unit's maker
                 if ou != unit:
-                    if ou.casefold() == unit.casefold():
-                        errs.append(f"registry instance {f} scope.unit {ou!r} "
-                                    f"is a case variant of {unit!r} "
-                                    "(non-canonical identity refuses)")
+                    # r7: zero-width/padded/homoglyph/case scope.unit.
+                    errs.append(f"registry instance {f} scope.unit {ou!r} "
+                                f"is a non-canonical form of {unit!r} "
+                                "(padding/format/homoglyph/case refuses)")
                     continue
                 for k in ("maker_run", "claimed_by"):
                     if ofm.get(k) not in (None, "") \
                             and not isinstance(ofm.get(k), str):
                         errs.append(f"registry instance {f} {k} {ofm.get(k)!r} "
                                     "is not a string maker identity")
-                maker = str(ofm.get("maker_run") or ofm.get("claimed_by") or "").strip()
+                    elif isinstance(ofm.get(k), str) and ofm[k] \
+                            and ofm[k] != canon(ofm[k]):
+                        errs.append(f"registry instance {f} {k} {ofm[k]!r} "
+                                    "is non-canonical maker identity "
+                                    "(padding/format/homoglyph refuses)")
+                maker_raw = ofm.get("maker_run") or ofm.get("claimed_by") or ""
+                maker = canon(maker_raw) if isinstance(maker_raw, str) else ""
                 if not maker:
                     errs.append(f"anonymous maker instance {f} ({ofm.get('type_id')}) "
                                 f"for {unit}: empty maker_run and claimed_by")
@@ -834,6 +1012,95 @@ def selftest():
          regcase("wcase", "---\ntype_id: SCENE-FILL\nlifecycle: DONE\n"
                  "maker_run: run-maker\nscope: {unit: unit-07}\n---\n",
                  worker="RUN-MAKER"), False),
+    ]
+    # ---- r7 plants ----
+    padded = {"schema": "compartments/3", "unit": {"id": "unit-07",
+              "scenes": [{"id": " S1 "}],
+              "beats": [{"id": "B001", "scene_id": " S1 "},
+                        {"id": "B002", "scene_id": " S1 "}]}}
+    zwbeat = json.loads(json.dumps(unit))
+    zwbeat["unit"]["beats"][0]["id"] = "B001​"
+    std_dup = os.path.join(d, "standards_dup.json")
+    json.dump({"transcript": [{"id": "T1"}, {"id": "T1"}],
+               "audio": [{"id": "A2"}], "visual": [{"id": "V6"}],
+               "structure": [{"id": "S2"}, {"id": "S3"}]}, open(std_dup, "w"))
+    unit_defect = ("defect: scene=none beat=none path=/unit/id "
+                   "cite: p2 panel shows void background fix: SCENE-FILL")
+    cases += [
+        ("defect unit path naming scene/beat",
+         V("r7a.md", base + ["verdict: change",
+           good_defect.replace("/unit/beats/0/scene_id", "/unit/id")]), False),
+        ("defect unit-level none/none passes",
+         V("r7b.md", base + ["verdict: change", unit_defect]), True),
+        ("defect leading-zero scenes index",
+         unit_case("r7lz1", two, "coverage: scenes 2/2 beats 2/2",
+                   [good_defect.replace("scene=S1 beat=B001",
+                                        "scene=S2 beat=none")
+                    .replace("/unit/beats/0/scene_id",
+                             "/unit/scenes/01/id")]), False),
+        ("defect leading-zero beats index",
+         V("r7c.md", base + ["verdict: change",
+           good_defect.replace("/unit/beats/0/scene_id",
+                               "/unit/beats/00/scene_id")]), False),
+        ("duplicate defect lines",
+         V("r7d.md", base + ["verdict: change", good_defect, good_defect]),
+         False),
+        ("padded scene ids with padded scene_id",
+         unit_case("r7pad", padded, "coverage: scenes 1/1 beats 2/2"), False),
+        ("zero-width beat id",
+         unit_case("r7zw", zwbeat, "coverage: scenes 1/1 beats 2/2"), False),
+        ("duplicate standards id inside group",
+         verdict(w("r7std.md", "\n".join(base + ["verdict: pass"]) + "\n"),
+                 sha, uf, "unit-07", cfg, pdf, std_dup, cat), False),
+        ("note review was not in any way done",
+         N("r7n1.md", nb[:-1] + ["result: review was not in any way done today"]), False),
+        ("note nothing at all was reviewed",
+         N("r7n2.md", nb[:-1] + ["result: nothing at all was reviewed today"]), False),
+        ("note no review at all happened",
+         N("r7n3.md", nb[:-1] + ["result: no review at all happened today"]), False),
+        ("note review did not happen",
+         N("r7n4.md", nb[:-1] + ["result: review did not happen at all today"]), False),
+        ("note unit hardly reviewed",
+         N("r7n5.md", nb[:-1] + ["result: unit hardly reviewed against pdf today"]), False),
+        ("note unit barely checked",
+         N("r7n6.md", nb[:-1] + ["result: unit barely checked against pdf today"]), False),
+        ("note curly-apostrophe wasnt reviewed",
+         N("r7n7.md", nb[:-1] + ["result: unit wasn’t reviewed against pdf"]), False),
+        ("note review done no defects found passes",
+         N("r7n8.md", nb[:-1] + ["result: review done no defects found today"]), True),
+        ("maker type_id trailing space",
+         regcase("tspace", '---\ntype_id: "BEAT-CREATE "\nlifecycle: DONE\n'
+                 "maker_run: run-beat\nscope: {unit: unit-07}\n---\n"), False),
+        ("maker type_id zero-width",
+         regcase("tzw", '---\ntype_id: "BEAT-CREATE​"\nlifecycle: DONE\n'
+                 "maker_run: run-beat\nscope: {unit: unit-07}\n---\n"), False),
+        ("maker type_id integer 42",
+         regcase("tint", "---\ntype_id: 42\nlifecycle: DONE\n"
+                 "maker_run: run-beat\nscope: {unit: unit-07}\n---\n"), False),
+        ("maker type_id list no crash",
+         regcase("tlist", "---\ntype_id: [BEAT-CREATE]\nlifecycle: DONE\n"
+                 "maker_run: run-beat\nscope: {unit: unit-07}\n---\n"), False),
+        ("maker bare-string scope",
+         regcase("sscope", "---\ntype_id: BEAT-CREATE\nlifecycle: DONE\n"
+                 "maker_run: run-beat\nscope: unit-07\n---\n"), False),
+        ("maker zero-width scope.unit",
+         regcase("szw", '---\ntype_id: BEAT-CREATE\nlifecycle: DONE\n'
+                 'maker_run: run-beat\nscope: {unit: "unit-07​"}\n---\n'),
+         False),
+        ("worker zero-width is maker",
+         regcase("wzw", "---\ntype_id: SCENE-FILL\nlifecycle: DONE\n"
+                 "maker_run: run-maker\nscope: {unit: unit-07}\n---\n",
+                 worker="run-maker​"), False),
+        ("worker homoglyph is maker",
+         regcase("whom", "---\ntype_id: SCENE-FILL\nlifecycle: DONE\n"
+                 "maker_run: run-maker\nscope: {unit: unit-07}\n---\n",
+                 worker="run-mаker"), False),
+        ("chain zero-width maker, worker is maker",
+         claim(I("i_r7chain.md", '["run-maker​"]'), "run-maker", reg),
+         False),
+        ("claimed_by zero-width maker",
+         claim(I("i_r7claimed.md", "[run-maker]", "run-maker​"),
+               "run-reviewer", reg), False),
     ]
     ok = 0
     for name, errs, want_pass in cases:

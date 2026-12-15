@@ -3,7 +3,7 @@ type_id: SCENE-FILL
 title: "Fill one scene: beat range, background state, camera and motion"
 group: json
 subgroup: visual-line-pdf-ready
-version: 6
+version: 7
 status: draft-for-review
 kind: atomic
 children: []
@@ -86,7 +86,7 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 5. Report + git stamp
 Subject: `<instance_id> scene filled`
-Trailers: `Job-Type: SCENE-FILL@v6` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: SCENE-FILL@v7` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.
