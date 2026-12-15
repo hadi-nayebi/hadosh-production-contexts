@@ -137,7 +137,14 @@ def provenance(path, keys, licences=None):
         name = vals.get("licence_name", "").strip().lower()
         if name not in licences: return False, f"licence_name '{name}' not in allow-list"
         host = LICENCE_HOSTS.get(name, None)
-        if host and host not in vals.get("licence_url", ""): return False, f"licence_url host is not {host}"
+        if host:
+            # Noema IMG-FIND r2: substring host test passed
+            # example.com/creativecommons.org/fake and
+            # creativecommons.org.evil.example. Parse the hostname.
+            from urllib.parse import urlparse
+            got = (urlparse(vals.get("licence_url", "")).hostname or "").lower()
+            if got != host and not got.endswith("." + host):
+                return False, f"licence_url host {got!r} is not {host}"
     return True, f"{len(keys)} keys ok"
 
 def motion(path, samples=8, min_diff=2.0):
@@ -217,6 +224,8 @@ def selftest():
     bad2 = os.path.join(d, "b2.yaml"); open(bad2, "w").write("licence_name: TBD\nlicence_url: https://x\nlicence_proof: ok\nauthor: X\n")
     t(not provenance(bad2, keys)[0], "placeholder licence name refused")
     bad3 = os.path.join(d, "b3.yaml"); open(bad3, "w").write("licence_name: CC0\nlicence_url: see site\nlicence_proof: ok\nauthor: X\n")
+    fakehost = os.path.join(d, "fh.yaml"); open(fakehost, "w").write("licence_name: cc-by\nlicence_url: https://example.com/creativecommons.org/fake\nlicence_proof: ok\nauthor: X\n")
+    t(not provenance(fakehost, keys, ["cc-by"])[0], "fake licence host refused (Noema IMG-FIND r2)")
     t(not provenance(bad3, keys)[0], "non-URL licence_url refused")
     tone = os.path.join(d, "t.wav")
     subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "sine=f=440:r=8000", "-t", "3", tone], check=True)

@@ -12,7 +12,7 @@
    "image",
    "find"
   ],
-  "ready": "an asset plan row of medium image, source find, with its PDF panel cite exists AND the visual standards carry image_min_px, image_min_std and the structure licence_allow list",
+  "ready": "the ASSET-PLAN instance DONE at its sha carries a row of medium image, source find, with its PDF panel cite AND the visual standards carry image_min_px, image_min_std and the structure licence_allow list",
   "nopick": "standard missing (STOP); a registered approved image already fits (reuse); the row needs real 3D geometry (BL-* work) or a generated look (IMG-GENERATE)",
   "inputs": [
    "asset plan row",
@@ -20,7 +20,7 @@
    "visual standards{}"
   ],
   "output": "one found image at least frame size with real content, plus provenance (source, author, licence name/URL/proof, fit) under the video assets folder",
-  "est": 10,
+  "est": 12,
   "review": "every asset_check passes; a non-maker opens the licence URL and confirms the use is allowed (unclear = REJECTED), puts the image beside its panel and scores it out of 10 with a one-line critique; below 8 the reviewer rejects; wrong subject is the reviewer call (content check refuses blank and noise, not wrong subject)",
   "fs": "film",
   "std": [
@@ -44,6 +44,11 @@
    {
     "kind": "file",
     "path": "<image_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py aspect <image_file> --w <image_min_w> --h <image_min_h>"
+   },
+   {
+    "kind": "file",
+    "path": "<image_file>",
     "check": "python3 plans/core/jobs/asset_checks.py content <image_file> --min-std <image_min_std>"
    },
    {
@@ -54,7 +59,7 @@
    {
     "kind": "hq_note",
     "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
-    "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"
    }
   ],
   "start": "A found image is chosen for truth to the panel, not prettiness. The licence decides first: no clear allow-listed licence, no image.",
@@ -64,20 +69,21 @@
    "the registry, for reuse"
   ],
   "steps": [
-   "Search allow-listed sources for 3 candidates (5 min).",
-   "Pick one at frame size, write provenance (3 min).",
-   "Run every check; hand to ASSET-REGISTER (2 min)."
+   "Search allow-listed sources for 3 candidates; record each with its reject reason (5 min).",
+   "Pick one at frame aspect, crop to frame if needed, write provenance tied to asset id, plan row and image sha (4 min).",
+   "Run every check; hand to ASSET-REGISTER (3 min)."
   ],
   "done": [
    "size at least image_min_px",
+   "frame aspect, still format (not a renamed video)",
    "real content (std)",
-   "allow-listed licence on its own host"
+   "allow-listed licence on its own host, hostname parsed exactly"
   ],
   "stamp": "image found",
   "fail": [
    "No allow-listed candidate fits: SUBMIT candidates and why each failed; the lead re-plans the row to IMG-GENERATE."
   ],
-  "version": 3
+  "version": 4
  },
  {
   "id": "VID-EDIT",

@@ -1,0 +1,40 @@
+[
+ {
+  "job_id": "TLDR-0921",
+  "author": "ravi",
+  "files": [
+   "core/jobs/asset_checks.py",
+   "hq/inbox_ravi/r-723.md",
+   "job_types/_reviews/PDF-PANEL-IMAGE-ravi-r1.md",
+   "job_types/_writer/specs_ravi_asset3.json",
+   "job_types/asset/IMG-FIND.md",
+   "jobs/ctx/TLDR-0921.md"
+  ],
+  "lines_added": 73,
+  "lines_removed": 21,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "r-723 + fixes + review 5",
+  "enqueued_at": 1797344685.301996
+ },
+ {
+  "job_id": "SWEEP-0927",
+  "author": "ravi",
+  "files": [
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "hq/team_ravi/tldr-20261215-0924__tldr__0924.md",
+   "hq/team_ravi/tldr-20261215-0925__tldr__0925.md"
+  ],
+  "lines_added": 667,
+  "lines_removed": 645,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

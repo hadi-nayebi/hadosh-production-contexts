@@ -3,7 +3,7 @@ type_id: IMG-FIND
 title: "Find one licensed existing image for one planned asset"
 group: asset
 subgroup: image
-version: 3
+version: 4
 status: draft-for-review
 kind: atomic
 children: []
@@ -11,14 +11,14 @@ owner: lane
 default_lane: builder
 side_chats: ["builder"]
 filter_tags: ["asset", "image", "find"]
-ready_when: "an asset plan row of medium image, source find, with its PDF panel cite exists AND the visual standards carry image_min_px, image_min_std and the structure licence_allow list"
+ready_when: "the ASSET-PLAN instance DONE at its sha carries a row of medium image, source find, with its PDF panel cite AND the visual standards carry image_min_px, image_min_std and the structure licence_allow list"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
 do_not_pick_when: "standard missing (STOP); a registered approved image already fits (reuse); the row needs real 3D geometry (BL-* work) or a generated look (IMG-GENERATE)"
 inputs: ["asset plan row", "the PDF panel it cites", "visual standards{}"]
 output: "one found image at least frame size with real content, plus provenance (source, author, licence name/URL/proof, fit) under the video assets folder"
-estimated_minutes: 10
-size_bucket: 10
-kill_at_minutes: 20
+estimated_minutes: 12
+size_bucket: 20
+kill_at_minutes: 40
 reviewer: "non-maker"
 review_method: "every asset_check passes; a non-maker opens the licence URL and confirms the use is allowed (unclear = REJECTED), puts the image beside its panel and scores it out of 10 with a one-line critique; below 8 the reviewer rejects; wrong subject is the reviewer call (content check refuses blank and noise, not wrong subject)"
 film_or_system: film
@@ -27,7 +27,7 @@ standards_groups: ["visual", "structure"]
 instance_fill: ["scope.asset", "scope.scene", "target_files=[<image_file>, <provenance_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "resolve={image_file=<video assets dir>/images/<asset_id>.<ext>, provenance_file=<video assets dir>/images/<asset_id>.provenance.yaml, image_min_w=standards.visual.image_min_px[0], image_min_h=standards.visual.image_min_px[1], image_min_std=standards.visual.image_min_std, found_provenance_keys=standards.structure.found_provenance_keys, licence_allow=standards.structure.licence_allow, lead_inbox}"]
 info_flow: "PDF->assets"
 compartment: scene
-deliverables: [{"kind": "file", "path": "<image_file>", "check": "python3 plans/core/jobs/asset_checks.py dims <image_file> --min-w <image_min_w> --min-h <image_min_h>"}, {"kind": "file", "path": "<image_file>", "check": "python3 plans/core/jobs/asset_checks.py content <image_file> --min-std <image_min_std>"}, {"kind": "file", "path": "<provenance_file>", "check": "python3 plans/core/jobs/asset_checks.py provenance <provenance_file> --require <found_provenance_keys> --licences <licence_allow>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "file", "path": "<image_file>", "check": "python3 plans/core/jobs/asset_checks.py dims <image_file> --min-w <image_min_w> --min-h <image_min_h>"}, {"kind": "file", "path": "<image_file>", "check": "python3 plans/core/jobs/asset_checks.py aspect <image_file> --w <image_min_w> --h <image_min_h>"}, {"kind": "file", "path": "<image_file>", "check": "python3 plans/core/jobs/asset_checks.py content <image_file> --min-std <image_min_std>"}, {"kind": "file", "path": "<provenance_file>", "check": "python3 plans/core/jobs/asset_checks.py provenance <provenance_file> --require <found_provenance_keys> --licences <licence_allow>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -71,23 +71,24 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 3. Steps (stamp each step's start time in the job file)
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
-2. Search allow-listed sources for 3 candidates (5 min).
-3. Pick one at frame size, write provenance (3 min).
-4. Run every check; hand to ASSET-REGISTER (2 min).
+2. Search allow-listed sources for 3 candidates; record each with its reject reason (5 min).
+3. Pick one at frame aspect, crop to frame if needed, write provenance tied to asset id, plan row and image sha (4 min).
+4. Run every check; hand to ASSET-REGISTER (3 min).
 5. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Commit touches exactly `target_files`; the JSON diff stays inside `target_paths`; no key added or removed.
 - size at least image_min_px
+- frame aspect, still format (not a renamed video)
 - real content (std)
-- allow-listed licence on its own host
+- allow-listed licence on its own host, hostname parsed exactly
 
 ## 5. Report + git stamp
 Subject: `<instance_id> image found`
-Trailers: `Job-Type: IMG-FIND@v3` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: IMG-FIND@v4` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.
-- Kill at 20 min from claim: stop, never merge partial work; OPS-QUEUE-REPAIR finds the step and cause, something changes, then reactivate (never unchanged). Killed twice → ESCALATED.
+- Kill at 40 min from claim: stop, never merge partial work; OPS-QUEUE-REPAIR finds the step and cause, something changes, then reactivate (never unchanged). Killed twice → ESCALATED.
 - Review no → REJECTED, `<id>-R` for a different worker. Second failure → ESCALATED (type vs input).
 - No allow-listed candidate fits: SUBMIT candidates and why each failed; the lead re-plans the row to IMG-GENERATE.
