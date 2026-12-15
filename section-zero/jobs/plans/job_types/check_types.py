@@ -58,6 +58,11 @@ def check_text(name, text):
         bad = TEAM_LANES & set(re.findall(r"[a-z_]+", fields.get("side_chats","")))
         if bad:
             errs.append(f"{name}: side_chats names team lanes {sorted(bad)}; use roles")
+    kinds = [k for k in ("claim","blocked","checkpoint","submit","review","killed",
+                         "reactivate","invalidate","condense")
+             if re.search(rf"^\s+{k}:", fm, re.M)]
+    if len(kinds) >= 4:  # one default git_schema in TEMPLATE; types list only overrides (r-676)
+        errs.append(f"{name}: git_schema repeats default kinds {kinds}; overrides only")
     for pat in VIDEO_SPECIFIC:
         if re.search(pat, text, re.I):
             errs.append(f"{name}: video-specific token /{pat}/ (types are video-agnostic)")
@@ -71,7 +76,8 @@ def main():
                "\n".join(SECTIONS) + "\n"
         good = good.replace("default_lane: x","default_lane: builder").replace(
               "group: x","group: json")
-        bad = good.replace("standards_groups: x\n","").replace(
+        bad = good.replace('instance_id: ""',
+              'git_schema:\n  claim: {}\n  blocked: {}\n  submit: {}\n  review: {}\ninstance_id: ""').replace("standards_groups: x\n","").replace(
               "kill_at_minutes: 10","kill_at_minutes: 15").replace(
               "default_lane: builder","default_lane: context") + "\nSection Zero B035\n"
         assert check_text("good", good) == [], check_text("good", good)

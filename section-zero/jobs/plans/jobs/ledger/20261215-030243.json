@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "TLDR-0227",
+  "author": "ravi",
+  "files": [
+   "hq/FOCUS.md",
+   "hq/HQ.json",
+   "hq/SHARED_INSTRUCTIONS.md",
+   "job_types/check_types.py"
+  ],
+  "lines_added": 18,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "reviewed-ineffective",
+  "what": "freeze recount, lane roles, FOCUS, L-882",
+  "enqueued_at": 1797320147.6051247
+ },
+ {
+  "job_id": "SWEEP-0302",
+  "author": "ravi",
+  "files": [
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 1239,
+  "lines_removed": 1149,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
