@@ -7,6 +7,7 @@ status: draft-for-review
 kind: atomic
 children: []
 owner: lane
+role: builder
 default_lane: Learning
 ready_when: "measured failure"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on same scope"

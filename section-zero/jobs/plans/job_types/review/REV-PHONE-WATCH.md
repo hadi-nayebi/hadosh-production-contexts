@@ -7,6 +7,7 @@ status: draft-for-review
 kind: atomic
 children: []
 owner: lane
+role: reviewer
 default_lane: Reviews
 ready_when: "unit playable"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on same scope"

@@ -7,6 +7,7 @@ status: draft-for-review
 kind: atomic
 children: []
 owner: lane
+role: builder
 default_lane: Execute
 ready_when: "unit80 visuals present"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on same scope"
