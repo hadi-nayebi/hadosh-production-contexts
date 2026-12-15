@@ -1,0 +1,91 @@
+[
+ {
+  "job_id": "DASH-TERM-2301-U6",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/65409.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "terminal row flag2240-2 dispatcher dl23:45",
+  "enqueued_at": 1797307303.1872873
+ },
+ {
+  "job_id": "UPDF-U06-V5-CARRY",
+  "author": "ravi",
+  "files": [
+   "context/B015.md",
+   "hq/NOEMA_NEXT.md",
+   "hq/team_ravi/tldr-20261214-2302__tldr__2302.md",
+   "hq/team_ravi/tldr-20261214-2303__tldr__2303.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 17,
+  "beat_bytes": {
+   "B015.md": [
+    44767,
+    44768
+   ]
+  },
+  "steps": [
+   "?/pending-redo: TLDR-2257 dl23:00 passed unclaimed deps met -> dl23:45 claimable dispatcher waiting exact"
+  ],
+  "stage": "?",
+  "status": "pending-redo",
+  "what": "TLDR-2257 end-of-run + Noema brief + lessons stamp",
+  "enqueued_at": 1797307326.4475195
+ },
+ {
+  "job_id": "LEARN-B015-PLANREADY-2257",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/65449.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "TLDR-2257 STARVE learning mint verify B015 plan-ready fm",
+  "enqueued_at": 1797307328.4591734
+ },
+ {
+  "job_id": "TEAM-RECVPROOF-HEAD-2257",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/65489.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "TLDR-2257 STARVE teamwork mint receiver-proof head gate audit",
+  "enqueued_at": 1797307330.4681954
+ },
+ {
+  "job_id": "MANIFESTO-2300-1214",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER_HISTORY.jsonl",
+   "hq/team_ravi/manifesto-20261214-2302-2__manifesto__2302.md",
+   "hq/team_ravi/manifesto-20261214-2302__manifesto__2302.md",
+   "jobs/ctx/65529.md",
+   "manifesto/20261214-23.md"
+  ],
+  "lines_added": 101,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "hourly manifesto",
+  "enqueued_at": 1797307370.4773126
+ }
+]
