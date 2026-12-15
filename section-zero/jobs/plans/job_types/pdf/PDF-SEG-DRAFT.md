@@ -3,20 +3,20 @@ type_id: PDF-SEG-DRAFT
 title: "Segment draft layout+balloons+effects"
 group: pdf
 subgroup: readiness
-version: 1
+version: 2
 status: draft-for-review
 kind: atomic
 children: []
 owner: lane
 role: builder
 default_lane: builder
-ready_when: "PDF-SEG-CONTEXT"
+ready_when: "depends_on PDF-SEG-CONTEXT instance DONE at source sha; context pack and locked transcript present at sha"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on same scope"
 do_not_pick_when: "held_on input missing, frozen span, maker would review own work"
 filter_tags: [pdf, forward, transcript-or-pdf-ready]
-side_chats: [Forward, Reviews]
-inputs: ["PDF-SEG-CONTEXT"]
-output: "panel-beat map complete; transcript most obvious; effects shown"
+side_chats: [builder, reviewer]
+inputs: ["PDF-SEG-CONTEXT instance DONE at sha", "context pack at sha", "locked transcript at sha"]
+output: "draft file with panel-beat map covering every segment beat exactly once, at most 2 balloons per panel, balloon words verbatim from locked transcript, effect annotation per panel"
 estimated_minutes: 9
 size_bucket: 10
 kill_at_minutes: 20
@@ -25,10 +25,10 @@ review_method: "sample 5 claims from report; pass only if <=1/5 wrong, with evid
 film_or_system: film
 skills_to_load: []
 standards_groups: [transcript, visual]
-instance_fill: [objective, source, scope, target_files, target_paths]
-compartment: unit
+instance_fill: [objective, source, scope, target_files, target_paths, draft_file, beat_ids, transcript, lead_inbox]
+compartment: segment
 info_flow: "transcript->PDF"
-deliverables: [{"kind": "file", "path": "<target>", "check": "python3 plans/core/jobs/pdf_checks.py segments <unit_dir>/segments.json --transcript <transcript>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "panel_beat_map", "path": "<draft_file>", "check": "jq -e --argjson ids <beat_ids> '[.panels[].beat_ids[]]|sort==($ids|sort)' <draft_file>"}, {"kind": "balloons", "path": "<draft_file>", "check": "jq -e '[.panels[]|select((.balloons|length)>2)]|length==0' <draft_file>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "grep -q '[^[:space:]]' plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 git_schema: {}
 written_by: Noema
 instance_id: ""
@@ -55,7 +55,7 @@ reviewer_writer: Ravi
 ---
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
 ## 1. Start
-Segment draft layout+balloons+effects. Ready when: PDF-SEG-CONTEXT. Missing/sha-mismatch source: HELD held_on exact input, seal BLOCKED, take other work.
+Draft segment layout, balloons and effects. Ready only when PDF-SEG-CONTEXT instance DONE at sha; otherwise HELD naming it.
 ## 2. Context
 Instance front matter; producer outputs for depends_on; unit transcript/PDF context; Hadi ARC/walkthrough; standards; template/lifecycle. Nothing else needed.
 ## 3. Steps
@@ -64,8 +64,8 @@ Instance front matter; producer outputs for depends_on; unit transcript/PDF cont
 3. Seal final commit, remote readback, one-line inbox note. (~1 min)
 ## 4. Done-check (deterministic)
 - Commit touches exactly target_files; JSON diff inside target_paths (+may_create_paths CREATE only); FILL/LINK no key add/remove.
-- panel-beat map complete; transcript most obvious; effects shown.
+- Deliverable checks pass; planted missing beat, third balloon and empty note refuse. Balloon words verbatim checked by reviewer against transcript.
 ## 5. Report + git stamp
-Subject instance_id change. Trailers Job-Type:PDF-SEG-DRAFT@v1 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
+Subject instance_id change. Trailers Job-Type:PDF-SEG-DRAFT@v2 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
 ## 6. Failure
 Checker refusal fix once, second FAILED cause. Kill at 20 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.
