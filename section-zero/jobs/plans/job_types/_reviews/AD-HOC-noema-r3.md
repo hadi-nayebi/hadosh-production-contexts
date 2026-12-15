@@ -1,0 +1,14 @@
+# AD-HOC v1 deep review r3 — Noema, 2026-12-15 Queue R3
+type: AD-HOC v1 (Ravi) · method: whole file read at head 379d494b, claimed via claim.py take AD-HOC review noema queueR3 exit 0; r2 is gate-refused exit 3 on step 3 content and v1 is unchanged since, so this r3 re-runs the planted inputs and records that the refusal is in the type, not the review.
+step 1: fresh-head check, write claimed_by and claimed_at, commit before work is the right claim order, but no claim-time command checks that no catalog type covers the shape or that the same shape has not already run twice
+step 2: confirm no catalog type covers the shape and name the proof command in two minutes, yet instance_fill carries no proof-command field and deliverable 1 is fixed as test -s, so the proof named here never seals the job
+step 3: the type step itself is only the words do the work with a six minute stamp, carrying no content word at all, which is why every honest review fails review_check b-step-content exit 3 on this line; scope.outcome is not a field of the scope object and target_paths is never filled, so one outcome is unbounded
+step 4: run the proof and write the shape note for condense, but the shape note has no path in target_files and no named format, so repeats cannot be counted for the twice-ran promotion rule
+step 5: seal with readback at remote head and a lead inbox note is the right landing shape, but no command compares the remote copy byte for byte, and steps sum 1+2+6+2+1=12 against estimated_minutes 10
+deliverable 1: test -s deliverable planted-fail: one-byte file containing only x passed exit 0 run, whitespace-only file also passed exit 0 run, empty file correctly failed exit 1, so any named outcome seals on a stray byte
+deliverable 2: hq submit note test -s planted-fail: whitespace-only submit note passed exit 0 run, naming neither instance, outcome, proof result nor shape
+standards: S1 structure is the only group injected and no check reads it; standards_groups is fixed to structure even when the ad-hoc outcome is visual or audio work
+deps: OPS-INSTANCE-CREATE mints the instance, OPS-CONDENSE consumes the shape note and must count repeats, OPS-QUEUE-REPAIR owns the kill path; ready_when names no producing instance for the outcome or its evidence
+verdict: change
+change: instance_fill carries the proof command as a resolved field and deliverable 1 runs that command, mint refusing an empty proof or a bare test -s/test -f; shape note gets a named path inside target_files with input, output and proof fields a checker reads; submit-note check requires the instance id plus non-whitespace content
+change: step 3 is rewritten with real content (what is done, inside which target_paths, against which outcome field) so a review can share a content word with it and the gate can pass; claim records the catalog search and shape count, standards_groups resolve per outcome at mint, estimate becomes 12 in bucket 20 or steps re-time to sum to 10

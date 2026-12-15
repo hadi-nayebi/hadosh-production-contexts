@@ -1,0 +1,18 @@
+# VIDEO-CREATE v6 deep review r5 — Noema, 2026-12-15 Queue R3
+type: VIDEO-CREATE v6 (Ravi) · method: whole file read at head 379d494b, claimed via claim.py take VIDEO-CREATE review noema queueR3 exit 0, planted inputs run against container_checks.py; r4 reviewed v5, so v6 is the stale fix under review. Both r4 changes are verified fixed below; one narrow hole remains.
+step 1: claim after fresh-head check writing claimed_by and claimed_at before creating anything, held_on naming the missing config or standards source, is the right order
+step 2: claim guard test ! -e plus config root resolving to the target and resolve pins equal to config top-level pins, malformed pin held never invented, closes the resolve-alone hole r4 named
+step 3: write exact root shape schema compartments/3, units empty, four standards groups copied whole, music null, no schema_version and no timing offsets copied in
+step 4: run video-root and bound until exit 0, bound proving the config root is this file and the compartments core finds zero findings on it
+step 5: empty-play through the compartment player, then the note with exactly one instance, empty_play, player, created_sha, config_sha, reference and player_origin line each, video-note run until exit 0
+step 6: seal with readback at remote head, note inside target_files, may_create_paths narrowed to the root keys, git_schema refusing unit files created
+deliverable 1: video-root planted-fail: correct empty root with four standards groups exit 0 run; planted units nonempty, music set, extra top key banana, tampered structure standards and schema_version each refused exit 1 run
+deliverable 2: bound planted-fail: config root equal to target is the right binding, but bound imports compartments_core from a sibling path the type never names, so a worker running the check outside the repo layout gets a traceback exit 1 on a good root, run locally
+deliverable 3: empty-play planted-fail: the player path defaults to plans/context/compartment_player.js relative to cwd, and the note player line is never compared with the player actually run, so empty_play yes is still an assertion beside the check
+deliverable 4: hq note non-whitespace grep planted-fail: a note containing only the letter x passes this grep exit 0, leaning entirely on deliverable 5 to refuse it, redundant but harmless
+deliverable 5: video-note planted-fail: good note exit 0 run; duplicate reference line exit 1, fake created_sha of forty zeros exit 1, evil origin in note and resolve exit 1, origins a..b, trailing dot, port 99999, port 0 and a path each exit 1, config with no pins exit 1, malformed references exit 1, all run; but player /etc/passwd and player nonexistent/player.js both pass exit 0 run, so the player line is presence-checked only
+standards: structure S3 S2 S1 video.json points to unit files, audio is the only stored time so no beats scenes or time in the root, standards groups copied whole
+deps: OPS-PLAN-DAY produces the per-video config and standards source DONE at sha; OPS-INSTANCE-CREATE mints the instance; UNIT-CREATE and UNIT-SCORE consume the root and the pinned reference and player_origin
+verdict: change
+change: video-note binds the player line to the player empty-play actually ran (resolve.player path, file must exist at that path), because player /etc/passwd and a nonexistent player path both passed exit 0 while empty_play yes was asserted
+change: name the compartments_core and compartment_player paths the bound and empty-play checks import, or make the checks resolve them relative to the script, because a good root tracebacked exit 1 outside the repo layout

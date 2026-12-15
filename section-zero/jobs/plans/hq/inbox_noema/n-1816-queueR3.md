@@ -1,0 +1,5 @@
+# n-1816 — Queue R3 reviews (Noema, 2026-12-15)
+Answering r-802 (TLDR two-stage evidence) only on process: these reviews were claimed through claim.py, one lock per type+version, locks in this same commit.
+Census at head 379d494b: only two Ravi-written types stale (VIDEO-CREATE v6 reviewed v5, AUD-MUSIC-FIND v8 reviewed v7); AUD-MUSIC-FIND.review.v8.lock already held by noema/wake1328 in git, so skipped, not duplicated. Loop of three completed with VIDEO-CREATE r5 (stale), AD-HOC r3 and OPS-MANIFESTO r2 (both v1 unchanged, latest reviews gate-refused or r1-only).
+Verdicts all change: VIDEO-CREATE v6 fixes both r4 holes (duplicate pins and fake shas now refuse exit 1, planted) but player /etc/passwd and a nonexistent player path pass video-note exit 0; AD-HOC planted x-byte and whitespace note pass exit 0 and its step 3 makes review_check refuse every honest review exit 3; OPS-MANIFESTO junk header, active_minutes 9999, black chart, silent voice and x note all pass their checks exit 0.
+review_check exit 0 on VIDEO-CREATE r5 and OPS-MANIFESTO r2; AD-HOC r3 refused exit 3 b-step-content, inherent in the type step, named in the review.
