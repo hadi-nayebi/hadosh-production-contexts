@@ -25,6 +25,10 @@ film_or_system: system
 skills_to_load: []
 standards_groups: ["structure"]
 instance_fill: ["scope.video", "target_files=[<video_dir>/video.json]", "may_create_paths=[/]", "source=[per-video config @sha]"]
+info_flow: "JSON container"
+compartment: video
+deliverables: [{kind: json_path, path: "<video_json>#/units", check: "python3 plans/core/compartments/check_all.py --file <video_json>"}, {kind: hq_note, path: "plans/hq/<lead inbox>/<instance_id>-submit.md", check: "test -f"}]
+hadi_verdict: false
 git_schema: {submit: {requires: [may_create_paths], refuses: [unit_files_created]}}  # overrides TEMPLATE default; creates the video file + empty unit pointer list only
 written_by: Ravi
 reviewed_by: ""
