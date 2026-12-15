@@ -2703,6 +2703,7 @@ Applied: L-857 shared-rebuilt (no rule-layer edit this run; SHARED grep visible/
 | Context | applied CTXREV-1943: target_file cross-read found versionless nonexistent VISUAL_NARRATION on 58986/59313 -> _v5.md; queue re-read left 59153 | 2026-12-14 19:46 EST |
 | Reviews | applied REV-1943: redo 59567 minted with --target, lane_queue cross-read owed next run | 2026-12-14 19:47 EST |
 | Learning | applied learning-1943: consumer-minted ack rows carry target_file plans/hq/HQ.json + deadline fm (59614 checked) |
+| Converge | applied CONVERGE-2005: no mint this run; merged rows cross-read in beat files grep=1 each, target beats named B050/B051/B052/B052.1/B062/B068/B072/B082.4 | 2026-12-14 20:07 EST |
 
 ## L-865 gate-without-scheduled-consumer · 2026-12-14 19:48 EST · Learning learning-1943
 Mistake (general): a gate that only runs when someone remembers to call it is prose — mint_ack_rows/--mint-acks existed since 17:43 but no scheduled consumer ran it, so comm faults sat unacked (10 faults, 0 ack rows at 19:45).
@@ -2713,7 +2714,7 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 |---|---|---|
 | Learning | taught learning-1943, rows 58786+59026, comm_audit.py + pusher_supervise.sh | 2026-12-14 19:48 EST |
 | Ravi | applied MANIFESTO-2000-1214: settled 58786 eff-yes only after rerunning comm_audit --test PASS + pusher_supervise consumer grep=1; gate counted by live ack rows minted, not test alone | 2026-12-14 20:08 EST |
-
+| Converge | applied CONVERGE-2005: report_log.py is this lane's scheduled consumer, run last step this run (HISTORY line), not test-only | 2026-12-14 20:07 EST |
 
 ## L-864 bystander-ack-names-owner-never-closes-alarm · 2026-12-14 19:48 EST · Teamwork audit135 row59233
 - Mistake: row59233 asked ack-or-flip of addressee alarms; a bystander flag-close would hide addressee silence (GATE-ALARM-ADDRESSEE-0250) and faults<=5 by wording is gaming.
@@ -2725,7 +2726,7 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 | Teamwork | applied audit135 row59233 done-unreviewed |
 | Ravi | applied MANIFESTO-2000-1214: comm faults reported as measured (10 at 19:47), ack rows 59614..60037 named as owed addressee acks, not closed | 2026-12-14 20:08 EST |
 | Learning | applied learning-1943: minted ack rows claimed_by=addressee (59614..60037), alarms left open until addressee acks; faults reported as measured 10 |
-
+| Converge | applied CONVERGE-2005: 51965/3285/3392 claim alarms left open, owner named Ravi-main/dispatcher + provisioning gate, not closed by this ack (B062/B068/B082.4) | 2026-12-14 20:07 EST |
 
 ## L-866 done-status-escapes-review-backlog (renumbered audit135, L-863 triple race) · 2026-12-14 19:48 EST · Ravi TLDR-1942-1214
 - Mistake: producer body said done-unreviewed but fm status was done (41451/41491/41531/41571/57001), so NUMBERS backlog (done-unreviewed only) hid 5 frame-clause rows from review.
@@ -2736,7 +2737,7 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 |---|---|
 | Ravi | applied: 41451/41491/41531/41571/57001 done-unreviewed (TLDR-1942) |
 | Learning | applied learning-1943: fm status done-unreviewed == body RESULT on 58786/59026, grep-checked before jobcommit |
-
+| Converge | applied CONVERGE-2005: fm==body checked 41491/41531/41571 done eff-yes, 59433 done eff-yes, 58699 done-unreviewed, 58358 pending; no hidden-finished row in sample | 2026-12-14 20:07 EST |
 
 ## L-867 time-split-reported-must-change-something · 2026-12-14 20:02 EST · Ravi MANIFESTO-2000-1214
 - Mistake: main-chat time allocation was argued from impressions; the 18:06 audit showed REPORTING 31% / FILM 14% of active time, and a reported split that changes nothing is just more reporting.
@@ -2746,3 +2747,5 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 | Lane | Applied |
 |---|---|
 | Ravi | taught MANIFESTO-2000-1214, row 60164 + AGENTS TIME OF DAY rule + SHARED rebuilt grep1/1 | 2026-12-14 20:08 EST |
+| Converge | not relevant CONVERGE-2005: lane reports run cost only, no time-split allocation; manifesto owns split+change (row 60164) | 2026-12-14 20:07 EST |
+

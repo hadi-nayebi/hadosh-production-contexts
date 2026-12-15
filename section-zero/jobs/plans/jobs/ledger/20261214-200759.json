@@ -1,0 +1,84 @@
+[
+ {
+  "job_id": "CTXREV-1913-1214",
+  "author": "ravi",
+  "files": [
+   "context/B100.4.md",
+   "context/reports/CTXREV-1913-1214.md",
+   "context/reports/GATE-CONS-CRASH-1913.md",
+   "context/reports/REF-U12-RECOUNT-1913.md",
+   "context/reports/UPDF-U03-TRANSCRIPT-1913.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/58518.md",
+   "jobs/ctx/58565.md",
+   "jobs/ctx/58612.md",
+   "jobs/ctx/58659.md"
+  ],
+  "lines_added": 74,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B100.4.md": [
+    11601,
+    12091
+   ],
+   "CTXREV-1913-1214.md": [
+    0,
+    189
+   ],
+   "GATE-CONS-CRASH-1913.md": [
+    0,
+    506
+   ],
+   "REF-U12-RECOUNT-1913.md": [
+    0,
+    367
+   ],
+   "UPDF-U03-TRANSCRIPT-1913.md": [
+    0,
+    319
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "queue0 minted3 finished3: gate-crash fix, U12 REF recount ok89/96, slash-beat checker; plan-ready 120/217",
+  "enqueued_at": 1797293973.801136
+ },
+ {
+  "job_id": "SYNC-MERGE-2007",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/41531.md",
+   "jobs/ctx/41571.md",
+   "jobs/ctx/59433.md"
+  ],
+  "lines_added": 63,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2007",
+  "author": "ravi",
+  "files": [
+   "hq/NUMBERS.json",
+   "hq/SHARED_INSTRUCTIONS.md",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "hq/team_ravi/manifesto-20261214-2004-2__manifesto__2004.md",
+   "hq/team_ravi/manifesto-20261214-2004__manifesto__2004.md",
+   "hq/team_ravi/tldr-20261214-2005-2__tldr__2005.md",
+   "hq/team_ravi/tldr-20261214-2005__tldr__2005.md"
+  ],
+  "lines_added": 915,
+  "lines_removed": 799,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 8 drifted text files"
+ }
+]
