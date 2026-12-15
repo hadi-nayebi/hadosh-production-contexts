@@ -2,7 +2,7 @@
 """Validate written job-type files against TEMPLATE.md (Hadi 2026-12-15 01:53/01:59).
 
 Checks, per file with `type_id:` front matter:
-- required type fields present (incl. requires_standards: keys only, never values)
+- required type fields present (incl. standards_groups: group names only, values live in video.json standards{})
 - estimated_minutes <= size_bucket in {5,10,20,30,60}; kill_at_minutes == 2*bucket
 - body sections 1..5 present (Start/Context/Steps/Done-check/Report)
 - instance fields empty in the type file
@@ -12,11 +12,11 @@ Exit 1 with one line per defect. --test runs planted bad/good cases.
 import re, sys
 from pathlib import Path
 
-ROOT = Path(__file__).parent
+ROOT = Path.home()/"workspace/section-zero/job-types"  # patched copy: point at live types
 REQUIRED = ["type_id","group","version","status","kind","owner","default_lane",
             "ready_when","pick_when","do_not_pick_when","inputs","output",
             "estimated_minutes","size_bucket","kill_at_minutes","reviewer",
-            "review_method","film_or_system","requires_standards","instance_fill"]
+            "review_method","film_or_system","standards_groups","instance_fill"]
 SECTIONS = ["## 1. Start","## 2. Context","## 3. Steps","## 4. Done-check","## 5. Report"]
 VIDEO_SPECIFIC = [r"section zero", r"\bB0\d\d\b", r"13[- ]arrow", r"slot[- ]machine"]
 BUCKETS = {5,10,20,30,60}
@@ -33,6 +33,10 @@ def check_text(name, text):
     for f in REQUIRED:
         if f not in fields:
             errs.append(f"{name}: missing {f}")
+    if "standards_groups" in fields:
+        groups = [g.strip() for g in fields["standards_groups"].strip("[]").split(",") if g.strip()]
+        bad = [g for g in groups if g not in {"transcript","audio","visual","structure"}]
+        if bad: errs.append(f"{name}: standards_groups unknown {bad}")
     try:
         est, bucket, kill = (int(fields[k]) for k in
                              ("estimated_minutes","size_bucket","kill_at_minutes"))
@@ -53,11 +57,12 @@ def check_text(name, text):
 
 def main():
     if "--test" in sys.argv:
-        good = "---\n" + "\n".join(f"{f}: x" for f in REQUIRED) + \
+        good = "---\n" + "\n".join(f"{f}: x" for f in REQUIRED if f != "standards_groups") + \
+               "\nstandards_groups: [visual]" + \
                "\nestimated_minutes: 4\nsize_bucket: 5\nkill_at_minutes: 10\n" + \
                'instance_id: ""\nlifecycle: ""\nclaimed_by: ""\n---\n' + \
                "\n".join(SECTIONS) + "\n"
-        bad = good.replace("requires_standards: x\n","").replace(
+        bad = good.replace("standards_groups: x\n","").replace(
               "kill_at_minutes: 10","kill_at_minutes: 15") + "\nSection Zero B035\n"
         assert check_text("good", good) == [], check_text("good", good)
         got = check_text("bad", bad)

@@ -12,7 +12,7 @@ ready_when: "unit playable"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on same scope"
 do_not_pick_when: "held_on input missing, frozen span, maker would review own work"
 filter_tags: [review, reviews, transcript-or-pdf-ready]
-side_chats: [Reviews, Reviews]
+side_chats: [Reviews]
 inputs: ["unit playable"]
 output: "verdict with timestamps defects"
 estimated_minutes: 9
