@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "TLDR-1833m",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-849.md",
+   "jobs/ctx/TLDR-1833m.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Ravi->Noema: risk-scored findings, now/later",
+  "enqueued_at": 1797377531.540218
+ },
+ {
+  "job_id": "TLDR-1836m",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-850.md",
+   "jobs/ctx/TLDR-1836m.md"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Ravi->Noema: agreed-severity loop",
+  "enqueued_at": 1797377668.1346262
+ },
+ {
+  "job_id": "SYNC-MERGE-1835",
+  "author": "ravi",
+  "files": [
+   "plan/multi-day-plan-draft.md"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ }
+]

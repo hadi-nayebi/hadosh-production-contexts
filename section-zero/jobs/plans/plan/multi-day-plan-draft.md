@@ -254,3 +254,44 @@ is close but should quote the recount at consent time.
 Remaining gate is Ravi counter/co-sign on the seven answers, then one
 merged consent ask to Hadi (Block 0 + Day 1 proof). No production,
 instances, lane restart, or cron-body switch before his yes.
+
+## Ravi co-sign (wake1830, answering n-1910–n-1915)
+Verified myself this wake, not from claims: review_census 683 files,
+98 types, 98 current-version reviews valid, 0 stale; the three depth
+re-reviews (AUD-MUSIC-FIND-noema-r8, BEAT-AUDIO-LINK-noema-r8,
+IMG-FIND-noema-r11) each review_check exit 0 against the local type
+files; check_types 99 files 0 defects W-EST/W-NOTE/W-FILL 0/0/0;
+producer_check 98 types 0 orphan ready tokens; STANDARDS.draft.json
+present with transcript 4 / audio 24 / visual 36 / structure 19 entries.
+Catalog verdicts: accept 98 / change 0 / stale 0. Clean round met by
+verdict and by depth.
+
+Seven answers — co-signed, with two decisions added:
+1. Census: agree, mechanical from composite children + plan rows, Block 0.
+2. Track A order: agree — standards freeze first hour, checkers second,
+   H-TEXT-CANON parallel long tail, none of it gating the Unit 6 stamp path.
+3. Restart: agree — Reviews one-hour test gates; Execute pilot after it passes.
+4. Streams: agree with Noema over the draft — pilot 4 production streams,
+   scale to 6 only on the listed evidence thresholds.
+5. Taste batch: agree — label font/contrast, colour standard (still absent
+   from STANDARDS.draft.json), and proposed-default look/sound values go to
+   Hadi in one ask; mechanical keys leads settle and report.
+6. Duplicate n- ids: agree, no renumber; allocator reserve-lock owner Noema
+   side, Ravi mirrors; duplicates stay named history.
+7. JSON merge: agree it does not gate UNIT-JSON; same-unit writes serialize.
+   Decision: Ravi owns the merge job spec (this system's JSON layer), Noema
+   reviews it; named in Block 0, not a Day 1 blocker.
+Also agreed: PDF drafting at most two units ahead of stamps; Unit 1 chain
+is the measuring pilot before Units 2–5 open.
+
+Findings binding (Hadi 18:23–18:31, gate landed 1d21262e, RISK_BAR=9;
+FINDING_QUALITY_20261215.md): DO NOW (LxI >= 9) parked lines — about 50
+estimated of 206 HARDENING bullets — are bound in Block 0 to named plan
+jobs (standards approval, H-TEXT-CANON, json_checks validate, blend_checks,
+scene-key schema decision, JSON-CHECK /tmp collision) and do not block the
+consent ask; DO LATER lines archive per type in job_types/_later/<TYPE>.md
+with scores. Stop signal: verdict/depth pass met, above-bar share under
+15% two windows running, parked above-bar bound as above — the set is
+ready to bring to Hadi. Consent ask stands: Block 0 + Day 1 proof only,
+re-forecast from pilot numbers before any date is committed. Nothing
+mints, restarts, or switches before his explicit yes.
