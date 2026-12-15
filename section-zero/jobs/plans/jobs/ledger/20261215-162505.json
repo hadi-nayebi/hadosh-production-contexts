@@ -1,0 +1,60 @@
+[
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1543-1215",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/69241.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-15 16:52 EST",
+  "enqueued_at": 1797369756.9657066
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-20261215-1414",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/69147.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 16:52 EST (62028)",
+  "enqueued_at": 1797369758.7738245
+ },
+ {
+  "job_id": "FIX-1623a",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1623a.md",
+   "core/jobs/json_review_check.py",
+   "job_types/_claims/locks/JSON-REVIEW.fix.v4.lock",
+   "job_types/_writer/specs_ravi_jsonreview_fix4_r5.json",
+   "job_types/json/JSON-REVIEW.md",
+   "jobs/ctx/FIX-1623a.md"
+  ],
+  "deletes": [],
+  "lines_added": 376,
+  "lines_removed": 61,
+  "beat_bytes": {
+   "FIX-1623a.md": [
+    0,
+    211
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "JSON-REVIEW v5 owner-fix r5 (fix-4)",
+  "enqueued_at": 1797369840.353168
+ }
+]

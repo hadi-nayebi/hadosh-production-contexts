@@ -31,17 +31,21 @@ verdict matching either of two review verdicts).
       worker/claimed_by/maker_run is none of them, and the registry
       check refuses omission: every non-dead JSON-maker instance for the
       same scope.unit must have its maker_run/claimed_by in chain_makers.
-Exit 0 = pass, 1 = refused with reason. --selftest plants the r4 cases.
+Exit 0 = pass, 1 = refused with reason. --selftest plants the r4+r5 cases.
 """
 import json, os, re, subprocess, sys, tempfile
 
 VERDICTS = ("pass", "change", "reject")
 MAKER_TYPES = {
     "UNIT-CREATE", "UNIT-FILL-PDF", "UNIT-SYNC-PDF", "UNIT-TRANSITION",
-    "UNIT-APPLY", "UNIT-AUDIO-POLISH", "SCENE-CREATE", "SCENE-FILL",
+    "UNIT-APPLY", "UNIT-AUDIO-POLISH", "UNIT-AUDIO-FEEL", "UNIT-AUDIO-PASS",
+    "UNIT-FINAL100", "SCENE-CREATE", "SCENE-FILL",
     "BEAT-CREATE", "BEAT-TEXT-FILL", "BEAT-AUDIO-LINK", "BEAT-VISUAL-ADD",
     "BEAT-CHOREO-ADD", "ASSET-RELINK", "SCHEMA-MIGRATE",
 }
+# a defect fix must be a type that can change the unit JSON (or the PDF gap)
+FIX_TYPES = MAKER_TYPES | {"UNIT-JSON", "PDF-RAISE10"}
+STD_GROUPS = ("transcript", "audio", "visual", "structure")
 DEFECT = re.compile(
     r"^defect: scene=(\S+) beat=(\S+) path=(/unit(?:/[A-Za-z0-9_~.-]+)*) "
     r"cite: p(\d+) (.+) fix: ([A-Z][A-Z0-9-]*)$")
@@ -49,6 +53,27 @@ DEFECT = re.compile(
 
 def lines(path):
     return [l.rstrip("\n") for l in open(path, encoding="utf-8", errors="replace")]
+
+
+def strict_json(path):
+    def hook(pairs):
+        d = {}
+        for k, v in pairs:
+            if k in d:
+                raise ValueError(f"duplicate JSON key {k!r}")
+            d[k] = v
+        return d
+    return json.load(open(path), object_pairs_hook=hook)
+
+
+def key_only(ls, allowed, errs, header=None):
+    """Every non-empty line must be an allowed anchored key line (exact
+    case, no indent); indented/capitalised duplicates and prose refuse."""
+    for l in ls:
+        if header is not None and l == header:
+            continue
+        if not any(re.match(rf"^{k}:", l) for k in allowed):
+            errs.append(f"line is not an allowed key line {allowed}: {l[:80]!r}")
 
 
 def key_lines(ls, key):
@@ -77,16 +102,19 @@ def catalog_ids(root):
 
 
 def std_ids(path):
-    d = json.load(open(path))
+    """{group: {ids}} for the four injected groups, strict JSON."""
+    d = strict_json(path)
     d = d.get("standards", d) if isinstance(d, dict) else {}
-    ids = set()
-    for g in ("transcript", "audio", "visual", "structure"):
+    out = {}
+    for g in STD_GROUPS:
         v = d.get(g) if isinstance(d, dict) else None
+        ids = set()
         if isinstance(v, list):
-            ids |= {str(x["id"]) for x in v if isinstance(x, dict) and x.get("id")}
+            ids = {str(x["id"]) for x in v if isinstance(x, dict) and x.get("id")}
         elif isinstance(v, dict):
-            ids |= {str(k) for k in v}
-    return ids
+            ids = {str(k) for k in v}
+        out[g] = ids
+    return out
 
 
 def pdf_pages(path):
@@ -99,6 +127,12 @@ def pdf_pages(path):
     except Exception:
         pass
     data = open(path, "rb").read()
+    counts = [int(m) for m in re.findall(
+        rb"/Type\s*/Pages\b[^>]*?/Count\s+(\d+)", data, re.S)]
+    counts += [int(m) for m in re.findall(
+        rb"/Count\s+(\d+)[^>]*?/Type\s*/Pages\b", data, re.S)]
+    if counts:
+        return max(counts)  # page-tree count; orphan /Type/Page ignored
     n = len(re.findall(rb"/Type\s*/Page(?![sA-Za-z])", data))
     return n or None
 
@@ -116,11 +150,42 @@ def resolve_ptr(doc, ptr):
     return True
 
 
-def verdict(path, sha, unit_file, unit_id, config, pdf, standards_file, catalog):
+def sha_bound(repo, sha, paths):
+    """Each input's bytes must equal the blob at <sha> in repo (paths are
+    repo-relative, or absolute inside repo); swapped bytes refuse."""
+    errs = []
+    for path in paths:
+        rel = path
+        if os.path.isabs(path):
+            rel = os.path.relpath(path, os.path.abspath(repo))
+        rel = os.path.normpath(rel)
+        if rel.startswith(".."):
+            errs.append(f"input {path} is outside repo {repo}: not sha-bound")
+            continue
+        r = subprocess.run(["git", "-C", repo, "show", f"{sha}:{rel}"],
+                           capture_output=True, timeout=30)
+        if r.returncode != 0:
+            errs.append(f"input {rel} not in sha tree {sha[:12]} (git show failed)")
+            continue
+        try:
+            cur = open(path, "rb").read()
+        except Exception as e:
+            errs.append(f"input {path} unreadable: {e}")
+            continue
+        if cur != r.stdout:
+            errs.append(f"input {rel} bytes differ from sha tree {sha[:12]} "
+                        f"(swapped bytes under the same sha line)")
+    return errs
+
+
+def verdict(path, sha, unit_file, unit_id, config, pdf, standards_file, catalog, repo=None):
     errs = []
     if not re.fullmatch(r"[0-9a-f]{40}", sha or ""):
         return [f"--sha {sha!r} is not a 40-hex sha"]
     ls = [l for l in lines(path) if l.strip()]
+    key_only(ls, ("sha", "verdict", "coverage", "standards", "defect"), errs)
+    if repo:
+        errs += sha_bound(repo, sha, (unit_file, pdf, config, standards_file))
     got_sha = one(ls, "sha", errs)
     if got_sha is not None and got_sha != sha:
         errs.append(f"sha {got_sha!r} != {sha!r} (exact, no extension/trailing words)")
@@ -128,12 +193,28 @@ def verdict(path, sha, unit_file, unit_id, config, pdf, standards_file, catalog)
     if v is not None and v not in VERDICTS:
         errs.append(f"verdict {v!r} not in {VERDICTS}")
     try:
-        doc = json.load(open(unit_file))
+        doc = strict_json(unit_file)
     except Exception as e:
-        return errs + [f"unit file unreadable: {e}"]
+        return errs + [f"unit file unreadable/strict-JSON refused: {e}"]
     unit = doc.get("unit", doc) if isinstance(doc, dict) else {}
     scenes = unit.get("scenes") or []
     beats = unit.get("beats") or []
+    if not isinstance(scenes, list) or not isinstance(beats, list) or \
+            not all(isinstance(x, dict) and str(x.get("id") or "").strip()
+                    for x in scenes + beats):
+        errs.append("unit scenes/beats must be lists of objects each with an id")
+        scenes = [x for x in scenes if isinstance(x, dict)] if isinstance(scenes, list) else []
+        beats = [x for x in beats if isinstance(x, dict)] if isinstance(beats, list) else []
+    for name, rows in (("scene", scenes), ("beat", beats)):
+        ids = [str(x.get("id")) for x in rows]
+        if len(ids) != len(set(ids)):
+            errs.append(f"duplicate {name} ids in unit file: "
+                        f"{sorted({i for i in ids if ids.count(i) > 1})}")
+    scene_id_set = {str(x.get("id")) for x in scenes}
+    for b in beats:
+        if str(b.get("scene_id") or "") not in scene_id_set:
+            errs.append(f"beat {b.get('id')} scene_id {b.get('scene_id')!r} "
+                        f"is a ghost (no such scene)")
     cov = one(ls, "coverage", errs)
     want_cov = f"scenes {len(scenes)}/{len(scenes)} beats {len(beats)}/{len(beats)}"
     if cov is not None and cov != want_cov:
@@ -142,11 +223,15 @@ def verdict(path, sha, unit_file, unit_id, config, pdf, standards_file, catalog)
     if std is not None:
         named = [s.strip() for s in std.split(",") if s.strip()]
         try:
-            real = std_ids(standards_file)
+            by_group = std_ids(standards_file)
         except Exception as e:
-            real, errs = set(), errs + [f"standards file unreadable: {e}"]
+            by_group, errs = {}, errs + [f"standards file unreadable: {e}"]
+        real = set().union(*by_group.values()) if by_group else set()
         if not real:
             errs.append("standards file names no ids in the injected groups (STOP)")
+        for g in STD_GROUPS:
+            if not (set(named) & by_group.get(g, set())):
+                errs.append(f"standards names no id from injected group {g}")
         bad = [s for s in named if s not in real]
         if bad:
             errs.append(f"standards ids not in injected groups: {bad}")
@@ -155,16 +240,22 @@ def verdict(path, sha, unit_file, unit_id, config, pdf, standards_file, catalog)
         if len(named) != len(set(named)):
             errs.append("standards ids duplicated")
     try:
-        cfg = json.load(open(config))
+        cfg = strict_json(config)
         entry = [u for u in cfg.get("units", []) if isinstance(u, dict)
                  and str(u.get("id")) == unit_id]
         if len(entry) != 1:
             errs.append(f"config lists {len(entry)} units with id {unit_id!r}, want 1")
-        elif not (entry[0].get("file") == unit_file
-                  or unit_file.endswith("/" + str(entry[0].get("file")))
-                  or str(entry[0].get("file")).endswith("/" + os.path.basename(unit_file))):
-            errs.append(f"config unit {unit_id} file {entry[0].get('file')!r} "
-                        f"is not unit file {unit_file!r}")
+        else:
+            ef = str(entry[0].get("file") or "")
+            cfg_dir = os.path.dirname(os.path.abspath(config))
+            base = cfg.get("base") or "."
+            cands = {os.path.normpath(ef),
+                     os.path.normpath(os.path.join(cfg_dir, base, ef)),
+                     os.path.normpath(os.path.join(cfg_dir, ef))}
+            want = {os.path.normpath(unit_file), os.path.abspath(unit_file)}
+            if not (cands & want):
+                errs.append(f"config unit {unit_id} file {ef!r} is not exactly "
+                            f"unit file {unit_file!r} (same basename is not enough)")
     except Exception as e:
         errs.append(f"config unreadable: {e}")
     defects = [l for l in ls if l.startswith("defect:")]
@@ -196,14 +287,17 @@ def verdict(path, sha, unit_file, unit_id, config, pdf, standards_file, catalog)
                 elif scene != "none" and beat_by_id[beat].get("scene_id") not in (None, scene):
                     errs.append(f"defect beat {beat} scene_id "
                                 f"{beat_by_id[beat].get('scene_id')!r} != scene {scene!r}")
-            if not resolve_ptr(doc, ptr):
+            if len([x for x in ptr.split("/") if x]) < 2:
+                errs.append(f"defect path {ptr} pinpoints nothing below /unit")
+            elif not resolve_ptr(doc, ptr):
                 errs.append(f"defect path {ptr} does not resolve in unit file")
             if pages is not None and not (1 <= int(page) <= pages):
                 errs.append(f"defect cite p{page} outside final PDF 1..{pages}")
             if len({w.lower() for w in re.findall(r"[A-Za-z][A-Za-z'-]+", cite_words)}) < 3:
                 errs.append(f"defect cite needs 3+ distinct words after p<page>: {l[:80]}")
-            if fix not in cat or fix == "JSON-REVIEW":
-                errs.append(f"defect fix {fix!r} is not a catalog fixing type")
+            if fix not in cat or fix not in FIX_TYPES:
+                errs.append(f"defect fix {fix!r} is not a catalog type that can "
+                            f"change the unit JSON (or PDF-RAISE10)")
     return errs
 
 
@@ -212,6 +306,8 @@ def note(path, review, instance, sha):
     if not re.fullmatch(r"[0-9a-f]{40}", sha or ""):
         return [f"--sha {sha!r} is not a 40-hex sha"]
     ls = [l for l in lines(path) if l.strip()]
+    key_only(ls, ("instance", "sha", "verdict", "result"), errs,
+             header=f"# {instance}-review")
     vals = {k: one(ls, k, errs) for k in ("instance", "sha", "verdict", "result")}
     if vals["instance"] is not None and vals["instance"] != instance:
         errs.append(f"instance {vals['instance']!r} != {instance!r}")
@@ -220,7 +316,9 @@ def note(path, review, instance, sha):
     if vals["verdict"] is not None and vals["verdict"] not in VERDICTS:
         errs.append(f"note verdict {vals['verdict']!r} not in {VERDICTS}")
     rerrs = []
-    rv = one([l for l in lines(review) if l.strip()], "verdict", rerrs)
+    rls = [l for l in lines(review) if l.strip()]
+    key_only(rls, ("sha", "verdict", "coverage", "standards", "defect"), rerrs)
+    rv = one(rls, "verdict", rerrs)
     if rerrs:
         errs.append(f"review file verdict not sole: {rerrs}")
     elif vals["verdict"] is not None and vals["verdict"] != rv:
@@ -228,7 +326,7 @@ def note(path, review, instance, sha):
     if vals["result"] is not None:
         if len({w.lower() for w in vals["result"].split()}) < 3:
             errs.append("result needs 3+ distinct words")
-        if re.search(r"\bFAILED\b", vals["result"]):
+        if re.search(r"\bfailed\b", vals["result"], re.I):
             errs.append("result is a FAILED result on a submit note")
     return errs
 
@@ -238,9 +336,8 @@ def fm_of(path):
     m = re.match(r"^---\n(.*?)\n---", text, re.S)
     if not m:
         return {}, ["no front matter"]
-    dup = [k for k in ("type_id", "lifecycle", "claimed_by", "maker_run",
-                       "chain_makers", "scope")
-           if len(re.findall(rf"^{k}:", m.group(1), re.M)) > 1]
+    keys = re.findall(r"^([A-Za-z_][A-Za-z0-9_]*):", m.group(1), re.M)
+    dup = sorted({k for k in keys if keys.count(k) > 1})
     try:
         import yaml
         fm = yaml.safe_load(m.group(1)) or {}
@@ -274,21 +371,34 @@ def claim(path, worker, instances_dir=None):
     else:
         dead = {"CANCELLED", "INVALIDATED", "REJECTED", "FAILED", "KILLED"}
         registry = set()
-        for f in sorted(os.listdir(reg)):
-            if not f.endswith(".md"):
-                continue
-            ofm, _ = fm_of(os.path.join(reg, f))
-            if ofm.get("type_id") not in MAKER_TYPES:
-                continue
-            if str(ofm.get("lifecycle") or "").strip() in dead:
-                continue
-            ou = str((ofm.get("scope") or {}).get("unit") or "").strip() \
-                if isinstance(ofm.get("scope"), dict) else ""
-            if ou != unit:
-                continue
-            maker = str(ofm.get("maker_run") or ofm.get("claimed_by") or "").strip()
-            if maker:
-                registry.add(maker)
+        for dirpath, _dirs, files in os.walk(reg):
+            for f in sorted(files):
+                if not f.lower().endswith(".md"):
+                    continue
+                opath = os.path.join(dirpath, f)
+                if os.path.abspath(opath) == os.path.abspath(path):
+                    continue
+                ofm, oerrs = fm_of(opath)
+                if oerrs:
+                    # duplicate type_id/lifecycle can hide a maker: refuse,
+                    # never discard registry front-matter errors
+                    errs.append(f"registry instance {f} front matter refused "
+                                f"{oerrs}: maker cannot be ruled out")
+                    continue
+                if ofm.get("type_id") not in MAKER_TYPES:
+                    continue
+                if str(ofm.get("lifecycle") or "").strip() in dead:
+                    continue
+                ou = str((ofm.get("scope") or {}).get("unit") or "").strip() \
+                    if isinstance(ofm.get("scope"), dict) else ""
+                if ou != unit:
+                    continue
+                maker = str(ofm.get("maker_run") or ofm.get("claimed_by") or "").strip()
+                if not maker:
+                    errs.append(f"anonymous maker instance {f} ({ofm.get('type_id')}) "
+                                f"for {unit}: empty maker_run and claimed_by")
+                else:
+                    registry.add(maker)
         omitted = sorted(registry - chain)
         if omitted:
             errs.append(f"chain_makers omits registry JSON makers {omitted} for {unit}")
@@ -395,6 +505,106 @@ def selftest():
         ("empty chain", claim(I("i4.md", "[]"), "run-reviewer", reg), False),
         ("claimed_by is maker", claim(I("i5.md", "[run-maker]", "run-maker"), "run-reviewer", reg), False),
     ]
+
+    # ---- r5 plants ----
+    open(os.path.join(cat, "json", "OPS-COMMS.md"), "w").write(
+        "---\ntype_id: OPS-COMMS\n---\n")
+    cfg_same = os.path.join(d, "config_same.json")
+    json.dump({"units": [{"id": "unit-07", "file": "elsewhere/unit-07.json"}]},
+              open(cfg_same, "w"))
+    pdf_orphan = os.path.join(d, "orphan.pdf")
+    open(pdf_orphan, "wb").write(
+        b"%PDF-1.4\n1 0 obj<</Type /Pages /Count 2>>endobj\n"
+        b"2 0 obj<</Type /Page>>endobj\n3 0 obj<</Type /Page>>endobj\n"
+        b"4 0 obj<</Type /Page>>endobj\n%%EOF\n")
+    uf_dup = w("unit_dup.json",
+               '{"unit": {"id": "x", "scenes": [], "beats": []},'
+               ' "unit": {"id": "unit-07", "scenes": [{"id": "S1"}],'
+               ' "beats": [{"id": "B001", "scene_id": "S1"},'
+               ' {"id": "B002", "scene_id": "S1"}]}}')
+    cfg_dup = os.path.join(d, "config_dup.json")
+    json.dump({"units": [{"id": "unit-07", "file": uf_dup}]}, open(cfg_dup, "w"))
+    ghost = json.loads(json.dumps(unit))
+    ghost["unit"]["scenes"].append({"id": "S1"})
+    ghost["unit"]["beats"][0]["scene_id"] = "GHOST"
+    uf_ghost = os.path.join(d, "unit_ghost.json"); json.dump(ghost, open(uf_ghost, "w"))
+    cfg_ghost = os.path.join(d, "config_ghost.json")
+    json.dump({"units": [{"id": "unit-07", "file": uf_ghost}]}, open(cfg_ghost, "w"))
+    cases += [
+        ("indented dup verdict", V("r5a.md", base + ["verdict: pass", "  verdict: change"]), False),
+        ("capital Defect under pass", V("r5b.md", base + ["verdict: pass", "Defect: scene=S1"]), False),
+        ("banana FAILED prose", V("r5c.md", base + ["verdict: pass", "banana FAILED nothing"]), False),
+        ("standards S2 alone", V("r5d.md", [base[0], base[1], "standards: S2", "verdict: pass"]), False),
+        ("defect path=/unit", V("r5e.md", base + ["verdict: change", good_defect.replace("/unit/beats/0/scene_id", "/unit")]), False),
+        ("defect fix OPS-COMMS", V("r5f.md", base + ["verdict: change", good_defect.replace("SCENE-FILL", "OPS-COMMS")]), False),
+        ("config same basename elsewhere",
+         verdict(w("r5g.md", "\n".join(base + ["verdict: pass"]) + "\n"),
+                 sha, uf, "unit-07", cfg_same, pdf, std, cat), False),
+        ("orphan page cite p3 on 2-page pdf",
+         verdict(w("r5h.md", "\n".join(base + ["verdict: change",
+                 good_defect.replace("cite: p2", "cite: p3")]) + "\n"),
+                 sha, uf, "unit-07", cfg, pdf_orphan, std, cat), False),
+        ("duplicate unit JSON keys",
+         verdict(w("r5i.md", "\n".join(base + ["verdict: pass"]) + "\n"),
+                 sha, uf_dup, "unit-07", cfg_dup, pdf, std, cat), False),
+        ("duplicate scene ids + ghost scene_id",
+         verdict(w("r5j.md", "\n".join(base + ["verdict: pass"]) + "\n"),
+                 sha, uf_ghost, "unit-07", cfg_ghost, pdf, std, cat), False),
+        ("note lowercase failed result",
+         N("r5k.md", nb[:-1] + ["result: failed nothing reviewed at all"]), False),
+        ("note FAILED prose line",
+         N("r5l.md", nb + ["the verdict is pass and this FAILED"]), False),
+    ]
+    # sha-bound inputs: real git repo, honest then swapped unit bytes
+    repo = os.path.join(d, "repo"); os.makedirs(repo)
+    for src, name in ((uf, "unit-07.json"), (pdf, "final.pdf"), (std, "standards.json")):
+        open(os.path.join(repo, name), "wb").write(open(src, "rb").read())
+    json.dump({"units": [{"id": "unit-07", "file": "unit-07.json"}]},
+              open(os.path.join(repo, "config.json"), "w"))
+    env = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t",
+               GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t")
+    subprocess.run(["git", "-C", repo, "init", "-q"], check=True, env=env)
+    subprocess.run(["git", "-C", repo, "add", "-A"], check=True, env=env)
+    subprocess.run(["git", "-C", repo, "commit", "-qm", "x"], check=True, env=env)
+    sha2 = subprocess.run(["git", "-C", repo, "rev-parse", "HEAD"],
+                          capture_output=True, text=True, env=env).stdout.strip()
+    def VR(name):
+        ls = [f"sha: {sha2}", base[1], base[2], "verdict: pass"]
+        return verdict(w(name, "\n".join(ls) + "\n"), sha2,
+                       os.path.join(repo, "unit-07.json"), "unit-07",
+                       os.path.join(repo, "config.json"),
+                       os.path.join(repo, "final.pdf"),
+                       os.path.join(repo, "standards.json"), cat, repo)
+    cases.append(("sha-bound honest", VR("r5m.md"), True))
+    swapped = json.loads(json.dumps(unit)); swapped["unit"]["scenes"][0]["background"] = "x"
+    json.dump(swapped, open(os.path.join(repo, "unit-07.json"), "w"))
+    cases.append(("swapped unit bytes under same sha", VR("r5n.md"), False))
+    # claim r5 plants, each in its own registry
+    def regcase(name, maker_text, chain="[run-maker]", worker="run-reviewer"):
+        rd = os.path.join(d, "reg_" + name); os.makedirs(rd)
+        open(os.path.join(rd, "maker.md"), "w").write(maker_text)
+        return claim(I("i_" + name + ".md", chain), worker, rd)
+    cases += [
+        ("UNIT-AUDIO-FEEL maker is reviewer",
+         regcase("feel", "---\ntype_id: UNIT-AUDIO-FEEL\nlifecycle: DONE\n"
+                 "maker_run: run-feel\nscope: {unit: unit-07}\n---\n",
+                 worker="run-feel"), False),
+        ("UNIT-FINAL100 maker omitted",
+         regcase("final", "---\ntype_id: UNIT-FINAL100\nlifecycle: DONE\n"
+                 "maker_run: run-final\nscope: {unit: unit-07}\n---\n"), False),
+        ("UNIT-AUDIO-PASS maker omitted",
+         regcase("pass", "---\ntype_id: UNIT-AUDIO-PASS\nlifecycle: DONE\n"
+                 "maker_run: run-pass\nscope: {unit: unit-07}\n---\n"), False),
+        ("duplicate type_id hides BEAT-CREATE maker",
+         regcase("duptype", "---\ntype_id: BEAT-CREATE\ntype_id: OPS-COMMS\n"
+                 "lifecycle: DONE\nmaker_run: run-beat\nscope: {unit: unit-07}\n---\n"), False),
+        ("duplicate lifecycle KILLED hides maker",
+         regcase("duplife", "---\ntype_id: BEAT-CREATE\nlifecycle: DONE\n"
+                 "lifecycle: KILLED\nmaker_run: run-beat\nscope: {unit: unit-07}\n---\n"), False),
+        ("anonymous maker",
+         regcase("anon", "---\ntype_id: BEAT-CREATE\nlifecycle: DONE\n"
+                 "maker_run: \nclaimed_by: \nscope: {unit: unit-07}\n---\n"), False),
+    ]
     ok = 0
     for name, errs, want_pass in cases:
         good = (not errs) == want_pass
@@ -420,7 +630,7 @@ if __name__ == "__main__":
         errs = verdict(rest[0], arg(rest, "--sha"), arg(rest, "--unit-file"),
                        arg(rest, "--unit-id"), arg(rest, "--config"),
                        arg(rest, "--pdf"), arg(rest, "--standards-file"),
-                       arg(rest, "--catalog", "plans/job_types"))
+                       arg(rest, "--catalog", "plans/job_types"), arg(rest, "--repo"))
     elif cmd == "note":
         errs = note(rest[0], arg(rest, "--review"), arg(rest, "--instance"),
                     arg(rest, "--sha"))
