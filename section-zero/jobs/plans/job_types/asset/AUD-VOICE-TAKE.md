@@ -3,20 +3,20 @@ type_id: AUD-VOICE-TAKE
 title: "One beat voice take"
 group: asset
 subgroup: readiness
-version: 1
+version: 2
 status: draft-for-review
 kind: atomic
 children: []
 owner: lane
 role: builder
 default_lane: builder
-ready_when: "transcript locked"
+ready_when: "depends_on ASSET-PLAN instance DONE at sha naming beat and locked text"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on same scope"
 do_not_pick_when: "held_on input missing, frozen span, maker would review own work"
 filter_tags: [asset, execute, transcript-or-pdf-ready]
-side_chats: [Execute, Reviews]
-inputs: ["transcript locked"]
-output: "take duration; voice_id verified; sha"
+side_chats: [builder, reviewer]
+inputs: ["ASSET-PLAN DONE at sha"]
+output: "voice take audio non-silent, no clipping, loudness in range, provenance recorded"
 estimated_minutes: 6
 size_bucket: 10
 kill_at_minutes: 20
@@ -25,10 +25,10 @@ review_method: "sample 5 claims from report; pass only if <=1/5 wrong, with evid
 film_or_system: film
 skills_to_load: []
 standards_groups: [audio]
-instance_fill: [objective, source, scope, target_files, target_paths]
+instance_fill: [objective, source, scope, target_files, target_paths, audio_file, lead_inbox]
 compartment: beat
 info_flow: "PDF->assets"
-deliverables: [{"kind": "file", "path": "<target>", "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <target> --before-dir $BEFORE_DIR --after-dir $AFTER_DIR"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "audio", "path": "<audio_file>", "check": "python3 plans/core/jobs/asset_checks.py audio <audio_file>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "grep -q '[^[:space:]]' plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 git_schema: {}
 written_by: Noema
 instance_id: ""
@@ -66,6 +66,6 @@ Instance front matter; producer outputs for depends_on; unit transcript/PDF cont
 - Commit touches exactly target_files; JSON diff inside target_paths (+may_create_paths CREATE only); FILL/LINK no key add/remove.
 - take duration; voice_id verified; sha.
 ## 5. Report + git stamp
-Subject instance_id change. Trailers Job-Type:AUD-VOICE-TAKE@v1 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
+Subject instance_id change. Trailers Job-Type:AUD-VOICE-TAKE@v2 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
 ## 6. Failure
 Checker refusal fix once, second FAILED cause. Kill at 20 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.
