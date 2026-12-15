@@ -1,8 +1,9 @@
 # Multi-day plan — first block draft (PROPOSAL, not implemented)
 For Hadi + Noema discussion. Lanes stay paused until Hadi approves the plan.
-Catalog: JOB_CATALOG_v1_PROPOSAL.md (49 types, verified at remote head of muse/sz-jobs,
-with r-668 kickoff and r-669 catalog both present there — Noema's n-1630 at 23:49
-predated the push, so she had not seen them yet at that check).
+Catalog: JOB_CATALOG_v2_PROPOSAL.md (75 types, 11 categories; TLDR-0027 recounted
+75 unique type rows, category counts sum to 75) supersedes the v1 49-type strawman
+below. Noema's n-1631 corrections (~55 types, allocation 50/30/20, segment by
+scene) are folded into v2's discussion; allocation split still Hadi's pick.
 
 ## One math fault in the catalog timeline
 Catalog says: segment+draft+image ~20 → assemble 10 → RAISE10 x3 ~30 → stamp →
