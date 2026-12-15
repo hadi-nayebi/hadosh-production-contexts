@@ -147,7 +147,10 @@ def review_mode(prev, B, slope, oldest_h, stuck_runs, finished_1h=0, reviewed_1h
     proj = B + max(slope, flow, 0)  # one hour ahead, flow-aware
     i = ORDER.index(prev) if prev in ORDER else 0
     # step up early (before it is a bottleneck)
-    if B > 90 or proj > 120 or oldest_h > 4: target = 2
+    # TLDR-0742: age alone never SURGEs a tiny flat backlog (backlog 7,
+    # slope 0, oldest 4.2h flipped ELEVATED→SURGE while lanes paused);
+    # oldest>4 needs a real pile or worsening flow, else ELEVATED below.
+    if B > 90 or proj > 120 or (oldest_h > 4 and (B >= 35 or slope > 0 or flow > 0)): target = 2
     elif B > 40 or proj > 60 or oldest_h > 2 or (B >= 35 and flow > 0): target = 1  # GATE-STRATEGY-INFLOW-0213
     else: target = 0
     if target < i:  # step down only when clearly below the lower band and not rising
@@ -515,6 +518,8 @@ def test():
     ok &= review_mode('ELEVATED', 25, -10, 1, 0)[0] == 'NORMAL'
     ok &= review_mode('ELEVATED', 50, 5, 1, 3)[0] == 'SURGE'          # held 3 runs, worsening → escalate
     ok &= review_mode('ELEVATED', 7, 0, 2.9, 3, finished_1h=4, reviewed_1h=4)[0] == 'ELEVATED'  # TLDR-0627 planted: tiny flat backlog never SURGEs on age alone
+    ok &= review_mode('ELEVATED', 7, 0, 4.2, 0, finished_1h=1, reviewed_1h=1)[0] == 'ELEVATED'  # TLDR-0742 planted: oldest>4 alone, tiny flat backlog, stays ELEVATED
+    ok &= review_mode('ELEVATED', 40, 0, 4.2, 0)[0] == 'SURGE'        # oldest>4 with a real pile still SURGEs
     ok &= review_mode('NORMAL', 160, 30, 3, 0)[0] == 'SURGE'
     ok &= review_mode('SURGE', 80, -20, 1, 0)[0] == 'SURGE'           # not below 70 yet
     ok &= review_mode('SURGE', 60, -20, 1, 0)[0] == 'ELEVATED'

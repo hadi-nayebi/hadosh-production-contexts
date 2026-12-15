@@ -3092,3 +3092,12 @@ Evidence: TLDR-0657 2026-12-15, STRATEGY 06:59 vs NUMBERS 06:42, same backlog/fl
 | Lane | Applied |
 |---|---|
 | Ravi | applied: AGENTS+SHARED already carry rule, TLDR briefs main to enforce _reviews files (TLDR-0727) |
+
+## L-895 age-alone-never-surges-a-tiny-backlog · 2026-12-15 07:47 EST · Ravi TLDR-0742
+- Mistake: strategy.py flipped ELEVATED→SURGE on backlog 7, slope 0, finished=reviewed=1/h, oldest 4.2h — the TLDR-0627 age-only class again, through the oldest>4 band the earlier gate did not cover, while lanes are paused.
+- Fix: oldest>4 SURGEs only with backlog ≥35 or slope/flow >0; planted tests both ways (7/0/4.2h stays ELEVATED, 40/0/4.2h SURGEs), STRATEGY-TEST PASS, mode back ELEVATED.
+- Apply: when gating one escalation path, grep every other path to the same target state and plant a test per path.
+- Evidence: NUMBERS 07:42 SURGE backlog 7 oldest 4.2; after fix ELEVATED same numbers.
+| Lane | Applied |
+|---|---|
+| Ravi | applied: strategy.py gate + planted tests (TLDR-0742) |
