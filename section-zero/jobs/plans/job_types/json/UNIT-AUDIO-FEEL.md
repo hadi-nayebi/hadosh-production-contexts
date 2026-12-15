@@ -25,6 +25,7 @@ film_or_system: film
 skills_to_load: ["spoken_audio"]
 standards_groups: ["audio"]
 instance_fill: ["scope.unit", "target_files=[unit-NN.json]", "target_paths=[/beats/*/pause_after_s]", "source=[unit file @sha]"]
+git_schema: {}  # TEMPLATE default
 written_by: Ravi
 reviewed_by: ""
 # ----- instance fields (empty in the type) -----
