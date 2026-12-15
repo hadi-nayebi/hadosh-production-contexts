@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "TLDR-0557-1215",
+  "author": "ravi",
+  "files": [
+   "hq/FOCUS.md",
+   "hq/team_ravi/tldr-20261215-0601-2__tldr__0601.md",
+   "hq/team_ravi/tldr-20261215-0601__tldr__0601.md",
+   "jobs/ctx/TLDR-0557-1215.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "catalog held 67/93 r-691 due 06:05 FOCUS 05:57 verdict esc52",
+  "enqueued_at": 1797332519.2729743
+ },
+ {
+  "job_id": "SWEEP-0604",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER.md",
+   "hq/team_ravi/manifesto-20261215-0602-2__manifesto__0602.md",
+   "hq/team_ravi/manifesto-20261215-0602__manifesto__0602.md"
+  ],
+  "lines_added": 58,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
