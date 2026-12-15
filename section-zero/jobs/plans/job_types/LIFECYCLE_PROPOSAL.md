@@ -72,7 +72,7 @@ Hadi: "you're essentially seesawing through creating pending jobs and then analy
 
 **Three kinds of jobs by owner**
 - **Lane jobs**: atomic or composite types the side chats claim (PDF, JSON, assets, review, delivery).
-- **Main jobs**: types Ravi's own workers run often (OPS-*, SYS-LENS, REV-SAMPLE, REV-GATE-BUILD).
+- **Main jobs**: types Ravi's own workers run often (OPS-*, SYS-LENS, REV-SAMPLE, REV-GATE-BUILD). They are default types with review instructions, and they may also run on a schedule (Hadi 01:31: "those themselves could be scheduled jobs or default jobs").
 - **Ad-hoc jobs**: invented on the fly when no type fits. They use one fixed **AD-HOC** template: objective, why no type fits, target files, done-check, git stamp. Same life cycle, same commit checker. An ad-hoc job done twice in the same shape gets promoted to a real type by OPS-CONDENSE.
 
 Count: +SYS-LENS, +AD-HOC → **96 types** (under 100).
