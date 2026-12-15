@@ -10,7 +10,9 @@ Input (one commit):
   --files f1,f2,...          every path in the commit (relative to plans/)
   --message-file M           commit message (subject + trailers "Key: value")
   --before-dir D --after-dir D   trees before/after (job file + JSON targets are read from them)
-  --now ISO                  commit time (default: now, UTC)
+  --now ISO                  QUEUE RECEIPT time (default: now, UTC). Never the commit author date (Noema guard 3).
+  --mode warn|refuse         warn = print, exit 0 (first version on planning commits until a round passes clean; Noema 03:01)
+                             refuse = exit 1. Commits that touch no job_instances file are always warn-only.
 Exit 0 = PASS, 1 = REFUSED (one line per reason), 2 = usage.
 
 Commit kind = the job file's lifecycle move (before -> after):
@@ -102,6 +104,9 @@ def check(files, msg, before, after, now, types_dir=TYPES):
         for r in sch.get("requires", []):
             if r == "may_create_paths": continue
             if not b.get(r): errs.append(f"{k}: job file field {r} empty")
+        if k == "claim" and b.get("claimed_at"):
+            skew = abs((now - jobs.parse_t(b["claimed_at"])).total_seconds())
+            if skew > 120: errs.append(f"claim: claimed_at {b['claimed_at']} is {int(skew)}s from queue receipt time (stamp from the queue, never a hand date)")
         if k == "review" and b.get("reviewed_by") and b.get("reviewed_by") == b.get("claimed_by"):
             errs.append("review: reviewer is the maker")
         if k == "submit":
@@ -156,19 +161,25 @@ def selftest():
         assert any("orphan_target_edit" in x for x in check(["u.json"], "x", B, A, now, T)); ok += 1
         tree("RUNNING", "KILLED", u0, u1)
         assert any("partial target" in x for x in check(["job_instances/J1.md", "u.json"], "Job-Type: T\nInstance: J1\nLifecycle: KILLED\nKill-Step: 2\n", B, A, now, T)); ok += 1
-        print(f"commit_check selftest PASS {ok}/10")
+        tree("CLAIMABLE", "CLAIMED", u0, u0)
+        assert any("queue receipt" in x for x in check(["job_instances/J1.md"], "Job-Type: T\nInstance: J1\nLifecycle: CLAIMED\n", B, A, now, T)); ok += 1  # hand-dated claim
+        assert check(["plans_file.md"], "x", B, A, now, T) == []; ok += 1  # planning commit, no live target: untouched
+        print(f"commit_check selftest PASS {ok}/12")
     finally:
         shutil.rmtree(td, True)
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--files"); ap.add_argument("--message-file")
-    ap.add_argument("--before-dir"); ap.add_argument("--after-dir"); ap.add_argument("--now"); ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--before-dir"); ap.add_argument("--after-dir"); ap.add_argument("--now"); ap.add_argument("--selftest", action="store_true"); ap.add_argument("--mode", default=os.environ.get("COMMIT_CHECK_MODE", "warn"))
     a = ap.parse_args()
     if a.selftest: selftest(); return 0
     if not (a.files and a.message_file and a.before_dir and a.after_dir): ap.print_usage(); return 2
     now = jobs.parse_t(a.now) if a.now else jobs.now()
     errs = check(a.files.split(","), open(a.message_file).read(), a.before_dir, a.after_dir, now)
-    for e in errs: print("REFUSED", e)
-    print("PASS" if not errs else f"REFUSED {len(errs)}"); return 1 if errs else 0
+    job_commit = any(f.startswith(INST_PREFIX) for f in a.files.split(","))
+    refuse = a.mode == "refuse" and job_commit
+    tag = "REFUSED" if refuse else "WARN"
+    for e in errs: print(tag, e)
+    print("PASS" if not errs else f"{tag} {len(errs)}"); return 1 if (errs and refuse) else 0
 
 if __name__ == "__main__": sys.exit(main())
