@@ -1,0 +1,235 @@
+[
+ {
+  "job_id": "DASH-IMPROVE-1944",
+  "author": "ravi",
+  "files": [
+   "context/reports/DASH-IMPROVE-1944.md",
+   "jobs/ctx/59480.md"
+  ],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "DASH-IMPROVE-1944.md": [
+    0,
+    1102
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: collector v167 snapshot918 + L-862 applied + flag1944-1"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797295506.3531504
+ },
+ {
+  "job_id": "CTXREV-1943",
+  "author": "ravi",
+  "files": [
+   "context/CTX_RUN.md",
+   "context/reports/ALT-U05-3D-MAGNIFIER.md",
+   "context/reports/CTXREV-1943.md",
+   "context/reports/SLOT-CUMUL-TIMING-U06.md",
+   "context/reports/SLOT-PUSHIN-NARR-U06.md",
+   "context/units/unit-05/ALT_3D_MAGNIFIER_sketch.svg",
+   "jobs/ctx/59473.md"
+  ],
+  "lines_added": 99,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    67528,
+    68454
+   ],
+   "ALT-U05-3D-MAGNIFIER.md": [
+    0,
+    872
+   ],
+   "CTXREV-1943.md": [
+    0,
+    863
+   ],
+   "SLOT-CUMUL-TIMING-U06.md": [
+    0,
+    873
+   ],
+   "SLOT-PUSHIN-NARR-U06.md": [
+    0,
+    872
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: 58986/59313 U06 cumulative slot narration+timing, 59113 U05 3D magnifier ALT, lessons L859-862, CTX_RUN target-resolve"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW effective yes: 58986/59313/59113 artifacts verified, 59153 pending, plan-ready 120/217 gen19:43 exact",
+  "enqueued_at": 1797295621.8607385
+ },
+ {
+  "job_id": "ASSET-KIND-FIELD-1922",
+  "author": "ravi",
+  "files": [
+   "context/reports/ASSET-KIND-FIELD-1922.md",
+   "core/compartments/README.md",
+   "core/compartments/compartments_core.py",
+   "core/compartments/selftest_synthetic.py"
+  ],
+  "lines_added": 33,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "ASSET-KIND-FIELD-1922.md": [
+    0,
+    415
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "C28 asset-kind + 151 backfilled, check_all 0",
+  "enqueued_at": 1797295769.1738682
+ },
+ {
+  "job_id": "SLOT-PALETTE-U06",
+  "author": "ravi",
+  "files": [
+   "context/reports/SLOT-PALETTE-U06.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "SLOT-PALETTE-U06.md": [
+    0,
+    594
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "neutral palette, no blue glass; reviewer 7/10 named fix in CRITIQUE",
+  "enqueued_at": 1797296057.802878
+ },
+ {
+  "job_id": "FILM-U05-B050-SPEED-AXIS",
+  "author": "ravi",
+  "files": [
+   "context/B050.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B050.md": [
+    129701,
+    130254
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797296500.8158364
+ },
+ {
+  "job_id": "SLOT-SCENE-CACHE-1950",
+  "author": "ravi",
+  "files": [
+   "context/reports/SLOT-SCENE-CACHE-1950.md",
+   "jobs/ctx/60124.md"
+  ],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "SLOT-SCENE-CACHE-1950.md": [
+    0,
+    1601
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "slot_v2 auto motion-blur off on static stills + modifier bake: rest 95s\u219213s, pixel-identical",
+  "enqueued_at": 1797296559.3710365
+ },
+ {
+  "job_id": "LIAISON-2015",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/60284.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison brief n-1605+n-1606 residual + end-of-run",
+  "enqueued_at": 1797297329.3858914
+ },
+ {
+  "job_id": "DASH-TERM-2016",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/60371.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "terminal flag1944-1 ghost11",
+  "enqueued_at": 1797297521.752956
+ },
+ {
+  "job_id": "LAYER-B067-3",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B067-3.md",
+   "jobs/ctx/3279.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "LAYER-B067-3.md": [
+    0,
+    1254
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "LAYER-B067-3 done-unreviewed: B067 continuous smooth camera, queued 1797297599998 spool 79067c38 base 727345ae",
+  "enqueued_at": 1797297664.7711463
+ },
+ {
+  "job_id": "SWEEP-2023",
+  "author": "ravi",
+  "files": [
+   "context/B040.md",
+   "context/lane_queue.py",
+   "context/pusher.py",
+   "context/units/unit-06/ALT_AXES_ARE_WORDS.md",
+   "hq/team_ravi/context-20261214-2016__context__2016.md",
+   "hq/team_ravi/learning-20261214-2019-2__learning__2019.md",
+   "hq/team_ravi/learning-20261214-2019__learning__2019.md",
+   "hq/team_ravi/tldr-20261214-2019-2__tldr__2019.md",
+   "hq/team_ravi/tldr-20261214-2019__tldr__2019.md"
+  ],
+  "lines_added": 214,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "B040.md": [
+    77869,
+    77869
+   ],
+   "ALT_AXES_ARE_WORDS.md": [
+    0,
+    3999
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 9 drifted text files"
+ }
+]

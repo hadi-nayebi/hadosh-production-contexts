@@ -6,7 +6,7 @@ path. Hadi 2026-12-14 13:56 (story hierarchy) + 14:12 (internal consistency, tra
 
 | File | What |
 |---|---|
-| `compartments_core.py` | schema `compartments/3`, check catalogue `CHECKS` (C01–C27), resolver, `check_unit`, `check_root` |
+| `compartments_core.py` | schema `compartments/3`, check catalogue `CHECKS` (C01–C28; C28 = every registered asset carries `kind` audio|video|image|background|3d|sfx|music), resolver, `check_unit`, `check_root` |
 | `selftest_synthetic.py` | tiny synthetic 2-unit video (u-a: a1, a2; u-b: b1, silent b2); one planted test per check |
 | `check_all.py` | runs the core over every unit file named in a per-video config (iterate-to-zero) |
 

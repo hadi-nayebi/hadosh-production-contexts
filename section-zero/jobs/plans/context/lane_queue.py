@@ -1548,6 +1548,28 @@ def _stage_queued_job_ids():
             pass
         _STAGEQ_CACHE.clear(); _STAGEQ_CACHE.update(mt=mt, ids=ids)
     return _STAGEQ_CACHE['ids']
+def reviewing_stamp_live(d, who, now=None):
+    """GATE-REVIEWING-STAMP-2013 (row 60418): context reviewers stamp
+    `reviewing: "CTXREV-2013 20:20"` instead of review_claimed_by, and
+    claim-review ignored it -- 57535/60124 were handed to learning at
+    20:15 while CTXREV-2013 was already reviewing both (duplicate review,
+    redo 60324 minted twice-checked). A fresh reviewing stamp by another
+    holder skips like a live review claim; stale (>TTL) or own passes."""
+    raw = (d.get('reviewing') or '').strip().strip('"')
+    if not raw:
+        return ''
+    holder = raw.split()[0]
+    if holder.lower().startswith(who.lower()):
+        return ''
+    m = re.search(r'(\d{1,2}):(\d{2})\s*$', raw)
+    if not m:
+        return ''
+    now = now or _now_est()
+    t = now.replace(hour=int(m.group(1)), minute=int(m.group(2)), second=0, microsecond=0)
+    age_m = (now - t).total_seconds() / 60
+    if -10 <= age_m < REVIEW_CLAIM_TTL:
+        return f"reviewing stamp live: {raw} (ttl {REVIEW_CLAIM_TTL}m)"
+    return ''
 def _review_skip_reason(d, who, now):
     """Why claim-review cannot hand row d to who, or '' if it can.
     GATE-CLAIMREVIEW-EMPTY-0043 (2026-12-14): dispatcher LOG 00:35-00:39
@@ -1560,6 +1582,9 @@ def _review_skip_reason(d, who, now):
     if review_claim_live(d, now):
         return (f"review claim live: {d.get('review_claimed_by', '?')} at "
                 f"{d.get('review_claimed_at', '?')} (ttl {REVIEW_CLAIM_TTL}m)")
+    _rv = reviewing_stamp_live(d, who, now)
+    if _rv:
+        return _rv
     if who.lower() in _producer_lane(d):
         return (f"producer-lane {who.lower()} (lane={lane_of(d)} owner={d.get('owner', '?')} "
                 f"claimed_by={d.get('claimed_by', '-')})")
@@ -1645,6 +1670,17 @@ def test_review_claim():
             ok_oldest = (len(got2) == 1 and got2[0].endswith('920.md') and total2 == 5
                          and 'review_claimed_by' not in open(os.path.join(tmp2, '920.md')).read())  # dry-run stamps nothing
             print('CLAIMREVIEW-OLDEST', 'PASS' if ok_oldest else 'FAIL', got2, total2)
+            # GATE-REVIEWING-STAMP-2013 planted: fresh reviewing stamp by
+            # another holder skips; stale stamp and own stamp pass.
+            _now = _now_est()
+            _fresh = _now.strftime('%H:%M')
+            _stale = (_now - datetime.timedelta(minutes=REVIEW_CLAIM_TTL + 5)).strftime('%H:%M')
+            ok_rv = (bool(reviewing_stamp_live({'reviewing': f'CTXREV-2013 {_fresh}'}, 'learning', _now))
+                     and not reviewing_stamp_live({'reviewing': f'CTXREV-2013 {_stale}'}, 'learning', _now)
+                     and not reviewing_stamp_live({'reviewing': f'learning {_fresh}'}, 'learning', _now)
+                     and not reviewing_stamp_live({}, 'learning', _now))
+            print('REVIEWING-STAMP', 'PASS' if ok_rv else 'FAIL')
+            ok = ok and ok_rv
             # dash1212-1214 planted: _set_fm restamps future updated: to now
             fut = (_now_est() + datetime.timedelta(minutes=30)).strftime('%Y-%m-%d %H:%M')
             open(os.path.join(tmp2, '922.md'), 'w').write(

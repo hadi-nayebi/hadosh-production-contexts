@@ -71,7 +71,25 @@ CHECKS = {
     'C26': 'word-zero-duration: a word item with t1 <= t0 (no span to point at)',
     'C27': 'word-transcript-mismatch: normalized word tokens != normalized transcript tokens '
            '(lowercase, punctuation stripped, hyphens split)',
+    'C28': 'asset-kind: a registered asset (an "assets" registry entry) without a "kind" in '
+           'audio|video|image|background|3d|sfx|music',
 }
+
+# Asset registry: any "assets" dict maps asset id -> entry; every entry declares its kind so
+# review jobs can route approval by kind (ASSET-KIND-FIELD-1922). The registry is a catalogue,
+# not placement: kind music/sfx/audio in a registry does not trip C16/C18 (placement keys do).
+ASSET_KINDS = {'audio', 'video', 'image', 'background', '3d', 'sfx', 'music'}
+
+
+def asset_kind_checks(assets, F, beat, prefix):
+    if not isinstance(assets, dict):
+        F.add('C28', beat, prefix, type(assets).__name__, 'assets registry {asset id: {kind, ...}}')
+        return
+    for aid, entry in assets.items():
+        kind = entry.get('kind') if isinstance(entry, dict) else None
+        if kind not in ASSET_KINDS:
+            F.add('C28', beat, f'{prefix}.{aid}', kind,
+                  'kind in ' + '|'.join(sorted(ASSET_KINDS)))
 
 ABS_KEYS = {'start', 'end', 'start_s', 'end_s', 'film_s', 'at_s', 't_film', 'time_s', 'offset',
             'film_start_s', 'beat_start_film_s', 'beat_end_film_s'}
@@ -443,7 +461,10 @@ def placement_checks(doc, F):
         beat = u['beats'][path[1]].get('id') if len(path) >= 2 and path[0] == 'beats' and isinstance(path[1], int) \
             and path[1] < len(u.get('beats', [])) else None
         el = _pstr(path + (k,))
-        if k in MUSIC_KEYS or (k in ('kind', 'role', 'category') and v == 'music'):
+        if k == 'assets':
+            asset_kind_checks(v, F, beat, el)
+        if k in MUSIC_KEYS or (k in ('kind', 'role', 'category') and v == 'music'
+                               and 'assets' not in path):
             F.add('C16', beat, el, k, 'music at video level (root video.music), one continuous track')
         in_audio = len(path) == 3 and path[0] == 'beats' and path[2] == 'audio'
         if k in WORD_TABLE_KEYS and not (in_audio and k in ('words', 'words_ref')):
@@ -518,6 +539,8 @@ def check_root(doc, units=None):
             F.add('C21', None, f'root.video.units[{i}]', u['id'], 'each unit included exactly once')
         si.add(u['id'])
         sf.add(u['include'])
+    if 'assets' in v:
+        asset_kind_checks(v['assets'], F, None, 'root.video.assets')
     m = v.get('music')
     if isinstance(m, list):
         F.add('C16', None, 'root.video.music', f'{len(m)} tracks', 'ONE continuous track')

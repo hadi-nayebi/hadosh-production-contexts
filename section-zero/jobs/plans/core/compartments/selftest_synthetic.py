@@ -25,7 +25,7 @@ def take(name, sha, dur, n, pause=0.2):
 def unit_a():
     return {"schema": "compartments/3", "unit": {
         "id": "u-a",
-        "visual": {"background": {"asset": "bg-plain"}, "carry_out": [{"node": "dot", "state": {"on": True}}]},
+        "visual": {"background": {"asset": "bg-plain"}, "assets": {"bg-plain": {"kind": "background", "path": "bg.png"}, "s1": {"kind": "sfx", "path": "s1.wav"}}, "carry_out": [{"node": "dot", "state": {"on": True}}]},
         "sfx": [{"id": "swoosh", "asset": "s1", "at": ["@a2", 0.0]}],
         "nodes": [{"id": "title", "time": [["@a1", 0.5], ["@a2", 1.0]]}],
         "beats": [
@@ -57,6 +57,7 @@ def unit_b():
 def root():
     return {"schema": "compartments/3", "video": {
         "units": [{"id": "u-a", "include": "u-a.json"}, {"id": "u-b", "include": "u-b.json"}],
+        "assets": {"m1": {"kind": "music", "path": "m1.wav"}},
         "music": {"asset": "m1", "track": "continuous", "ducking": "derived-from-speech",
                   "anchors": [{"at": "@u-a", "bar": 1}, {"at": "@b1", "bar": 9}]},
         "master": {"lufs": -14}, "standards": "standards.json"}}
@@ -135,6 +136,9 @@ PLANTS = [
     P('C25', 'more than one unit in a unit file', lambda d: d.update(units=[d.pop('unit')])),
     P('C26', 'word with zero duration (t1 == t0)', lambda d: words(d, 0)[2].update(t1=words(d, 0)[2]['t0'])),
     P('C27', 'word tokens != transcript tokens (misspelt word)', lambda d: words(d, 0)[2].update(w='wrong')),
+    P('C28', 'registered asset without kind', lambda d: ua(d)['visual']['assets']['bg-plain'].pop('kind')),
+    P('C28', 'registered asset with unknown kind', lambda d: ua(d)['visual']['assets']['s1'].update(kind='hologram')),
+    P('C28', 'root registered asset without kind', lambda d: d['video']['assets']['m1'].pop('kind'), base=root),
     P('C27', 'word tokens != transcript tokens (duplicated word)',
       lambda d: words(d, 0).insert(3, dict(words(d, 0)[2], id='a1.w3b', t0=1.1, t1=1.15))),
 ]

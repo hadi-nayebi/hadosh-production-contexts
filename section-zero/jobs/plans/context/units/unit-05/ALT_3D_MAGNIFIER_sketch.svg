@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+<rect width="960" height="540" fill="#0b0e1a"/>
+<circle cx="90" cy="270" r="10" fill="#ffe9b0"/><text x="60" y="310" fill="#cfd6ff" font-family="sans-serif" font-size="18">distant origin</text>
+<g stroke="#8fa3ff" stroke-width="3" opacity="0.85">
+<line x1="90" y1="270" x2="700" y2="240"/><line x1="90" y1="270" x2="700" y2="262"/><line x1="90" y1="270" x2="700" y2="282"/><line x1="90" y1="270" x2="700" y2="302"/>
+</g>
+<line x1="90" y1="270" x2="760" y2="270" stroke="#ffffff" stroke-dasharray="8 8" stroke-width="2"/>
+<circle cx="760" cy="270" r="150" fill="rgba(160,190,255,0.08)" stroke="#dfe8ff" stroke-width="6"/>
+<line x1="865" y1="375" x2="945" y2="465" stroke="#dfe8ff" stroke-width="14" stroke-linecap="round"/>
+<text x="725" y="150" fill="#ffffff" font-family="sans-serif" font-size="34" font-weight="bold">3D</text>
+<circle cx="760" cy="270" r="8" fill="#ffe9b0" opacity="0.7"/>
+<g stroke-width="4">
+<line x1="760" y1="270" x2="850" y2="185" stroke="#ffb3c8"/><line x1="760" y1="270" x2="875" y2="245" stroke="#a8e6a1"/>
+<line x1="760" y1="270" x2="860" y2="320" stroke="#9fd0ff"/><line x1="760" y1="270" x2="820" y2="360" stroke="#ffe28a"/>
+<line x1="760" y1="270" x2="700" y2="190" stroke="#c8b3ff"/><line x1="760" y1="270" x2="675" y2="330" stroke="#ffb38a"/>
+</g>
+<text x="640" y="475" fill="#cfd6ff" font-family="sans-serif" font-size="18">inside lens: local origin + fan · outside: straight bundle</text>
+</svg>

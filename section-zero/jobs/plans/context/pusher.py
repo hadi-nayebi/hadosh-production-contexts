@@ -402,6 +402,9 @@ def merge_moved(api, old_head, new_head, groups, rem):
     moved = {rp for rp in mine if rem_new.get(rp) != rem.get(rp)}
     for rp in sorted(moved):
         rel = rp[len(PRE):]; p = L + rel
+        # Row 60084: create-only inbox never union-merges; theirs at head
+        # stands and plan_batch refuses the local same-id file by name.
+        if INBOX_RE.match(rel): continue
         if not os.path.exists(p): continue
         # FIX-2220: fetch by blob sha (known from rem/rem_new), never contents GET (quota pool;
         # blob GETs report the separate pool and usually hit the local cache = 0 calls).
@@ -440,6 +443,58 @@ def parse_msg(m):
 
 FUTURE_REFUSED = []  # row 10618: job files skipped by plan_batch's future-stamp gate this cycle
 REVIEW_REFUSED = []  # row 47437-R: done flips skipped by plan_batch's review-claim gate this cycle
+INBOX_REFUSED = []  # row 60084: inbox files skipped by plan_batch's create-only gate this cycle
+INBOX_RE = re.compile(r'^hq/inbox_(?:ravi|noema)/[^/]+\.md$')
+
+
+def inbox_create_only_offender(rel, rem, data):
+    """GATE-INBOX-ID-TAIL-1947 (row 60084): lead inbox files are create-only.
+    n-1603 was minted twice in one minute (main + liaison); main's commit
+    overwrote liaison's file because the id was checked at fetch head, not
+    commit head. rem here IS the commit-head map plan_batch pushes onto, so
+    a same-id file already at head with different bytes refuses; a fresh id
+    (absent at head) and an identical re-push pass. Author renumbers."""
+    if not INBOX_RE.match(rel):
+        return False
+    cur = rem.get(PRE + rel)
+    return cur is not None and cur != blob_sha(data)
+
+
+def selftest_inbox_create_only():
+    """Planted (row 60084): duplicate id at commit head refused, fresh id
+    passes, identical re-push is a no-op, non-inbox overwrite untouched."""
+    global L, CACHE
+    import tempfile as _tf
+    old_L, old_CACHE = L, CACHE
+    old_fut, old_rev = gitq.future_updated_offenders, gitq.review_claim_flip_offenders
+    gitq.future_updated_offenders = lambda rels: []
+    gitq.review_claim_flip_offenders = lambda rels, who: []
+    try:
+        with _tf.TemporaryDirectory() as d:
+            L = d + '/'; CACHE = d + '/cache/'; os.makedirs(CACHE)
+            os.makedirs(L + 'hq/inbox_noema'); os.makedirs(L + 'hq/inbox_ravi')
+            open(L + 'hq/inbox_noema/n-9999.md', 'w').write('main duplicate\n')
+            open(L + 'hq/inbox_noema/n-10000.md', 'w').write('fresh\n')
+            open(L + 'hq/inbox_ravi/r-9999.md', 'w').write('same\n')
+            open(L + 'hq/OTHER.md', 'w').write('edited\n')
+            rem = {PRE + 'hq/inbox_noema/n-9999.md': blob_sha(b'liaison original\n'),
+                   PRE + 'hq/inbox_ravi/r-9999.md': blob_sha(b'same\n'),
+                   PRE + 'hq/OTHER.md': blob_sha(b'old\n')}
+            rels = ['hq/inbox_noema/n-9999.md', 'hq/inbox_noema/n-10000.md',
+                    'hq/inbox_ravi/r-9999.md', 'hq/OTHER.md']
+            items, ledger, _, _ = plan_batch(
+                [('GATE-INBOX-ID-TAIL-1947', {'msgs': ['gate/done-unreviewed: t'], 'author': 'ravi', 'entries': []}, rels)],
+                [], rem)
+            ok = (PRE + 'hq/inbox_noema/n-9999.md' not in items
+                  and INBOX_REFUSED == ['hq/inbox_noema/n-9999.md']
+                  and items.get(PRE + 'hq/inbox_noema/n-10000.md') == 'fresh\n'
+                  and PRE + 'hq/inbox_ravi/r-9999.md' not in items
+                  and items.get(PRE + 'hq/OTHER.md') == 'edited\n')
+            print('pusher inbox-create-only selftest', 'PASS' if ok else f'FAIL items={sorted(items)} refused={INBOX_REFUSED}')
+            return 0 if ok else 1
+    finally:
+        L, CACHE = old_L, old_CACHE
+        gitq.future_updated_offenders, gitq.review_claim_flip_offenders = old_fut, old_rev
 
 
 def plan_batch(groups, sweep, rem):
@@ -451,7 +506,7 @@ def plan_batch(groups, sweep, rem):
     enqueued) is re-checked here and skipped, never landed; the rest of the
     batch still pushes. Skipped files are named in FUTURE_REFUSED for the log."""
     items, ledger, seen, ta, td, size = {}, [], set(), 0, 0, 0
-    FUTURE_REFUSED.clear(); REVIEW_REFUSED.clear()
+    FUTURE_REFUSED.clear(); REVIEW_REFUSED.clear(); INBOX_REFUSED.clear()
     todo = list(groups)
     if sweep:
         todo.append((f'SWEEP-{now_ny():%H%M}', {'msgs': [f'sync/done: push {len(sweep)} drifted text files'],
@@ -473,6 +528,10 @@ def plan_batch(groups, sweep, rem):
                 REVIEW_REFUSED.append(rel); continue
             data = open(p, 'rb').read(); rp = PRE + rel
             if rem.get(rp) == blob_sha(data): continue
+            # GATE-INBOX-ID-TAIL-1947 (row 60084): create-only lead inbox;
+            # same-id different bytes at commit head refuses, never overwrites.
+            if inbox_create_only_offender(rel, rem, data):
+                INBOX_REFUSED.append(rel); continue
             try: txt = data.decode()
             except UnicodeDecodeError: continue
             e['files'].append(rel)
@@ -621,6 +680,9 @@ def cycle(dry=False):
         if REVIEW_REFUSED:
             notes.append('review-claim gate refused (row 47437-R, claim holder flips or wait 40m): '
                          + ', '.join(sorted(set(REVIEW_REFUSED))))
+        if INBOX_REFUSED:
+            notes.append('inbox create-only gate refused (row 60084, id already at commit head; renumber to next free id, never overwrite): '
+                         + ', '.join(sorted(set(INBOX_REFUSED))))
         if not items:
             notes.append('nothing changed vs branch')
         else:
@@ -724,6 +786,7 @@ def main(a):
             if pu and pu > time.time(): wait = max(wait, min(pu - time.time() + 5, 900))
             time.sleep(wait)
     if '--selftest-noema-pull' in a: return selftest_noema_pull()
+    if '--selftest-inbox-create-only' in a: return selftest_inbox_create_only()
     if '--dry-run' in a: print(cycle(dry=True)); return 0
     print(cycle()); return 0
 
