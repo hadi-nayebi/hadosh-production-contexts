@@ -1,0 +1,48 @@
+[
+ {
+  "job_id": "TLDR-1152",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-761.md",
+   "jobs/ctx/TLDR-1152.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "r-761 Hadi asks Noema for sleep-window progress report",
+  "enqueued_at": 1797353406.5928214
+ },
+ {
+  "job_id": "SYNC-MERGE-1153",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/68577.md",
+   "jobs/ctx/68671.md",
+   "jobs/ctx/68812.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1153",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/tldr-20261215-1148__tldr__1148.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
