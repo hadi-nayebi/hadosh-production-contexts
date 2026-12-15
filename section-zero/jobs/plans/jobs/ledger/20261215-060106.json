@@ -1,0 +1,110 @@
+[
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0513-1215",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/68149.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-15 06:28 EST",
+  "enqueued_at": 1797332291.9380538
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-20261215-0214",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/67674.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 06:28 EST (62028)",
+  "enqueued_at": 1797332293.3139405
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-20261215-0315",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/67801.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 06:28 EST (62028)",
+  "enqueued_at": 1797332294.493526
+ },
+ {
+  "job_id": "ESC-ALARM-MANIFESTO-20261215-0303",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/67848.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 06:28 EST (62028)",
+  "enqueued_at": 1797332295.5468845
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0413-1215",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/67975.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 06:28 EST (62028)",
+  "enqueued_at": 1797332296.5874655
+ },
+ {
+  "job_id": "ESC-ALARM-MANIFESTO-20261215-0359",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/68022.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 06:28 EST (62028)",
+  "enqueued_at": 1797332297.644791
+ },
+ {
+  "job_id": "SWEEP-0601",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "hq/NOEMA_NEXT.md",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 787,
+  "lines_removed": 757,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
