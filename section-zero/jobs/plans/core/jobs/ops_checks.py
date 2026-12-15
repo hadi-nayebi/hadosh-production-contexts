@@ -2945,7 +2945,7 @@ def selftest():
     note_base = {"instance": "OPS-X-1", "hour-plan": hp, "day-plan": day,
                  "catalog": catalog, "lanes": hlanes,
                  "instances-dir": os.path.join(d, "inst")}
-    good_note_h = (f"OPS-X-1\nhour=2026-12-16T09\nday_plan_sha={dsha}\n"
+    good_note_h = (f"instance=OPS-X-1\nhour=2026-12-16T09\nday_plan_sha={dsha}\n"
                    "lane_totals=builder:10\nblockers=none\n")
     t(run(cmd_note, dict(note_base, record=w("n10.md", good_note_h))) == 0,
       "note lane_totals bound to hour plan accepted")
@@ -3021,6 +3021,81 @@ def selftest():
     t(run(cmd_note, dict(note_base, record=w("n17.md", good_note_h),
                          **{"hour-plan": dup_hour_plan})) != 0,
       "note hour-plan duplicate JSON key refused")
+    # OPS-PLAN-HOUR r6 plants: total instances scan, row shape accounting,
+    # blockers-only hour, exact note key lines
+    def inst_copy(dirn):
+        inst_file(dirn, "A-1", default_lane="builder")
+        inst_file(dirn, "B-1", depends_on_instances=["D-1"],
+                  default_lane="builder")
+        inst_file(dirn, "D-1", lifecycle="DONE")
+        return os.path.join(d, dirn)
+    for label, rel in (("MD", "GHOST-9.MD"), ("subdir", "sub/GHOST-9.md"),
+                       ("txt", "ghost-9.txt")):
+        idir = inst_copy(f"inst-r6-{label}")
+        w(f"inst-r6-{label}/{rel}",
+          "---\ninstance_id: GHOST-9\nlifecycle: CLAIMABLE\n---\nbody\n")
+        t(run(cmd_plan_hour, dict(hbase, record=w(
+              f"h-r6-{label}.json", json.dumps(good_h)),
+              **{"instances-dir": idir})) != 0,
+          f"plan-hour r6 minted {rel} refused (total scan)")
+    def hbad6(label, mutate):
+        doc = day_doc(); mutate(doc); hbad(f"r6-{label}", day_over=doc)
+    hbad6("row-no-id", lambda doc: doc["blocks"].append(
+        {"type": "IMG-FIND", "hour": "2026-12-16T09"}))
+    hbad6("row-capital-ID", lambda doc: doc["blocks"].append(
+        {"ID": "rowX", "type": "IMG-FIND", "hour": "2026-12-16T09"}))
+    hbad6("unknown-container", lambda doc: doc.update(surprise_rows=[
+        {"id": "rowX", "type": "IMG-FIND", "hour": "2026-12-16T09"}]))
+    hbad6("row-dup-depends", lambda doc: doc["blocks"].append(
+        {"id": "rowX", "type": "IMG-FIND", "hour": "2026-12-16T09",
+         "depends_on": ["D-1", "D-1"]}))
+    hbad6("row-start-09banana", lambda doc: doc["blocks"].append(
+        {"id": "rowX", "type": "IMG-FIND", "start": "09banana"}))
+    # all-unplannable hour seals blockers-only; plannable row + empty refuses
+    big_day = day_doc(); big_day["blocks"] = [
+        {"id": "row-big", "type": "TYPE-1", "hour": "2026-12-16T09"}]
+    big_dp = w("day-r6-big.json", json.dumps(big_day))
+    empty_h = {"hour": "2026-12-16T09", "day_plan_sha": sha_of(big_dp),
+               "instances": []}
+    empty_hp = w("hour-r6-empty.json", json.dumps(empty_h))
+    t(run(cmd_plan_hour, dict(hbase, record=empty_hp,
+          **{"day-plan": big_dp, "day-plan-sha": sha_of(big_dp)})) == 0,
+      "plan-hour r6 all-unplannable empty instances accepted (blockers-only)")
+    empty_note = (f"instance=OPS-X-1\nhour=2026-12-16T09\n"
+                  f"day_plan_sha={sha_of(big_dp)}\nlane_totals=none\n"
+                  "blockers=row-big\n")
+    t(run(cmd_note, dict(note_base, record=w("n-r6-empty.md", empty_note),
+                         **{"hour-plan": empty_hp, "day-plan": big_dp})) == 0,
+      "note r6 blockers-only hour accepted (blockers name every row)")
+    t(run(cmd_note, dict(note_base, record=w(
+          "n-r6-empty-none.md", empty_note.replace("blockers=row-big",
+                                                   "blockers=none")),
+          **{"hour-plan": empty_hp, "day-plan": big_dp})) != 0,
+      "note r6 blockers-only with blockers=none refused")
+    plannable_empty = {"hour": "2026-12-16T09", "day_plan_sha": dsha,
+                       "instances": []}
+    t(run(cmd_plan_hour, dict(hbase, record=w(
+          "h-r6-plannable-empty.json", json.dumps(plannable_empty)))) != 0,
+      "plan-hour r6 empty instances with plannable rows refused")
+    for label, extra in (("capital-Hour", "Hour=banana\n"),
+                         ("capital-Day_plan_sha", "Day_plan_sha=" + "0" * 64 + "\n"),
+                         ("capital-Blockers", "Blockers=banana\n"),
+                         ("capital-Lane_totals", "Lane_totals=banana:999\n"),
+                         ("result-FAILED", "result: FAILED\n"),
+                         ("gibberish", "banana purple elephant\n")):
+        t(run(cmd_note, dict(note_base, record=w(
+              f"n-r6-{label}.md", good_note_h + extra))) != 0,
+          f"note r6 {label} line refused")
+    t(run(cmd_note, dict(note_base, record=w(
+          "n-r6-negated.md",
+          "not OPS-X-1, nothing planned\n" +
+          good_note_h.split("\n", 1)[1]))) != 0,
+      "note r6 instance only in negated prose refused")
+    noid_day = day_doc(); noid_day["blocks"].append(
+        {"type": "BANANA-TYPE", "hour": "2026-12-16T09"})
+    t(run(cmd_note, dict(note_base, record=w("n-r6-noid.md", good_note_h),
+          **{"day-plan": w("day-r6-noid.json", json.dumps(noid_day))})) != 0,
+      "note r6 unplannable no-id row with blockers=none refused")
     # comms: review planted ok / whitespace
     w("plans/hq/other/n-101.md", "question\n"); w("plans/hq/other/n-102.md", "question2\n")
     w("plans/hq/x.md", "evidence\n"); w("plans/job_instances/B-1.md", "job\n")

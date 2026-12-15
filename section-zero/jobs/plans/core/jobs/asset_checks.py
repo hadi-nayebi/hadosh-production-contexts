@@ -85,7 +85,41 @@ def duration(path, mn=None, mx=None):
     if mx is not None and s > mx: return False, f"{s:.2f}s > max {mx}"
     return True, f"{s:.2f}s ok"
 
-def dims(path, w, h, exact=False):
+def _exif_orientation(path):
+    """JPEG EXIF orientation tag (274), or None. ffprobe reports stored
+    dims only, so an EXIF-rotated jpeg displayed 600x800 passed as
+    800x600 (Noema IMG-GENERATE r9)."""
+    try:
+        data = open(path, "rb").read(262144)
+    except OSError:
+        return None
+    if not data.startswith(b"\xff\xd8"):
+        return None
+    i = data.find(b"Exif\x00\x00")
+    if i < 0:
+        return None
+    t = data[i + 6:]
+    try:
+        endian = "<" if t[:2] == b"II" else ">" if t[:2] == b"MM" else None
+        if endian is None:
+            return None
+        import struct
+        if struct.unpack(endian + "H", t[2:4])[0] != 42:
+            return None
+        ifd = struct.unpack(endian + "I", t[4:8])[0]
+        count = struct.unpack(endian + "H", t[ifd:ifd + 2])[0]
+        for k in range(count):
+            e = t[ifd + 2 + 12 * k: ifd + 14 + 12 * k]
+            if len(e) < 12:
+                break
+            tag, typ = struct.unpack(endian + "HH", e[:4])
+            if tag == 274 and typ == 3:
+                return struct.unpack(endian + "H", e[8:10])[0]
+    except Exception:
+        return None
+    return None
+
+def dims(path, w, h, exact=False, frame_aspect=False):
     # Noema IMG-GENERATE r8: min 0x0 let a 100x100 image pass; a zero or
     # negative image_min_px standard must refuse, never disable the proof.
     if not isinstance(w, int) or not isinstance(h, int) or w <= 0 or h <= 0:
@@ -96,6 +130,19 @@ def dims(path, w, h, exact=False):
         W, H = int(st["width"]), int(st["height"])
     except Exception:
         return False, f"unreadable size: {path}"
+    if frame_aspect:
+        # Noema IMG-GENERATE r9: portrait 800x1200 passed an 800x600 frame
+        # minimum, and an EXIF-rotated jpeg displaying 600x800 passed
+        # stored 800x600. Prove displayed orientation + frame aspect
+        # (ratio resolved from image_min_px, 2% tolerance).
+        if _exif_orientation(path) in (5, 6, 7, 8):
+            W, H = H, W
+        if W < w or H < h:
+            return False, f"displayed {W}x{H} < frame minimum {w}x{h}"
+        if abs(W / H - w / h) / (w / h) > 0.02:
+            return False, (f"displayed {W}x{H} aspect {W / H:.3f} != frame "
+                           f"aspect {w / h:.3f} from image_min_px {w}x{h}")
+        return True, f"displayed {W}x{H} frame aspect ok"
     if exact and (W, H) != (w, h):
         return False, f"{W}x{H} != exact frame {w}x{h} (Noema VID-EDIT r2)"
     if W < w or H < h: return False, f"{W}x{H} < {w}x{h}"
@@ -275,11 +322,25 @@ def internal_silence(path, max_s, threshold_db=-50.0, relative_db=None):
 
 import zlib, hashlib
 
-def _gray(path, at=None):
+def _gray(path, at=None, opaque=False):
+    # Noema IMG-GENERATE r9: gray conversion ignored alpha, so a fully
+    # transparent textured still passed. Premultiply alpha before
+    # measuring when opacity is required (invisible pixels go flat).
+    vf = ("format=rgba,premultiply=inplace=1,format=gray,scale=256:144"
+          if opaque else "format=gray,scale=256:144")
     cmd = ["ffmpeg", "-v", "error"] + (["-ss", f"{at:.3f}"] if at is not None else []) + \
-          ["-i", path, "-vf", "format=gray,scale=256:144", "-frames:v", "1", "-f", "rawvideo", "-"]
+          ["-i", path, "-vf", vf, "-frames:v", "1", "-f", "rawvideo", "-"]
     r = subprocess.run(cmd, capture_output=True)
     return r.stdout if r.returncode == 0 and r.stdout else None
+
+def _alpha_mean(path, at=None):
+    cmd = ["ffmpeg", "-v", "error"] + (["-ss", f"{at:.3f}"] if at is not None else []) + \
+          ["-i", path, "-vf", "format=rgba,alphaextract,scale=256:144",
+           "-frames:v", "1", "-f", "rawvideo", "-"]
+    r = subprocess.run(cmd, capture_output=True)
+    if r.returncode != 0 or not r.stdout:
+        return None
+    return sum(r.stdout) / len(r.stdout)
 
 def _frame_ok(b, min_std, label):
     n = len(b); mean = sum(b) / n; sd = (sum((x - mean) ** 2 for x in b) / n) ** 0.5
@@ -288,7 +349,7 @@ def _frame_ok(b, min_std, label):
     if ratio > 0.85: return False, f"{label}: incompressible ({ratio:.2f}) = noise, not a picture"
     return True, f"{label}: std {sd:.1f} ratio {ratio:.2f}"
 
-def content(path, min_std, samples=1):
+def content(path, min_std, samples=1, require_opaque=False):
     # Noema IMG-GENERATE r8: min-std 0/-5 let a flat image pass.
     import math as _m
     if min_std is None or not _m.isfinite(min_std) or min_std <= 0:
@@ -298,9 +359,16 @@ def content(path, min_std, samples=1):
     except Exception: dur = 0
     ats = [None] if samples <= 1 or dur <= 0 else [dur * (i + 0.5) / samples for i in range(samples)]
     for at in ats:
-        b = _gray(path, at)
+        b = _gray(path, at, opaque=require_opaque)
         label = "frame" if at is None else f"t={at:.2f}s"
         if b is None: return False, f"unreadable {label}: {path}"
+        if require_opaque:
+            # Noema IMG-GENERATE r9: fully transparent and alpha-25
+            # textured stills passed every deliverable.
+            am = _alpha_mean(path, at)
+            if am is None or am < 250:
+                return False, (f"{label}: mean alpha {am if am is None else round(am, 1)} "
+                               "< 250 (not visibly opaque)")
         ok, msg = _frame_ok(b, min_std, label)
         if not ok: return False, msg
     return True, f"{len(ats)} frame(s) ok"
@@ -557,13 +625,26 @@ def record_eq(record, pairs):
         if v.get(k) != want: return False, f"{k} {v.get(k)!r} != {want!r}"
     return True, f"{len(pairs)} values equal"
 
-def plan_row(record, plan_path, row, cite, producer, medium="image", content_words=None):
+def plan_row(record, plan_path, row, cite, producer, medium="image", content_words=None,
+             plan_sha=None):
     # Noema IMG-GENERATE r6 d6: grep presence passed plan_row banana /
     # cite nowhere. Resolve both against the asset plan instance: the
     # record names exactly one row, and that row's cite/medium/producer
     # in the plan JSON equal the minted values.
     if not os.path.isfile(record): return False, f"missing {record}"
     if not os.path.isfile(plan_path): return False, f"missing plan {plan_path}"
+    # Noema IMG-GENERATE r9: a plan edited after mint (row rewritten to
+    # medium image / producer IMG-GENERATE) passed, because plan_sha was
+    # resolved at mint and compared by no deliverable. Bind the bytes.
+    if plan_sha is not None:
+        if not re.match(r"^[0-9a-f]{64}$", plan_sha or ""):
+            return False, "plan_sha is not a full 64-hex sha256"
+        real = hashlib.sha256(open(plan_path, "rb").read()).hexdigest()
+        if real != plan_sha:
+            return False, (f"plan file sha256 {real[:12]} != pinned plan_sha "
+                           f"{plan_sha[:12]} (plan edited after mint)")
+    dup = _dup_key(record)
+    if dup: return False, f"duplicate key: {dup}"
     text = open(record, encoding="utf-8").read()
     for k in ("plan_row", "cite"):
         if len(re.findall(rf"^{k}:", text, re.M)) != 1:
@@ -612,6 +693,35 @@ def plan_row(record, plan_path, row, cite, producer, medium="image", content_wor
     if _words(v.get("content_words")) != sources[0]:
         return False, f"provenance content_words {v.get('content_words')!r} != plan row content_words {sources[0]!r}"
     return True, f"plan_row {row} cite {cite} resolves in plan"
+
+def prompt_derived(record, stable_path, content_words):
+    # Noema IMG-GENERATE r9: a photorealistic cinematic oil-painting
+    # prompt passed all 8 deliverables against a flat comic stable
+    # prompt, because prompt_base_sha bound only the stable file, never
+    # the recorded prompt to it. The stable prompt carries exactly one
+    # {content_words} slot; the recorded prompt must equal it with only
+    # the content words substituted (whitespace-normalised).
+    if not os.path.isfile(record): return False, f"missing {record}"
+    if not os.path.isfile(stable_path): return False, f"missing stable prompt {stable_path}"
+    dup = _dup_key(record)
+    if dup: return False, f"duplicate key: {dup}"
+    cw = " ".join(str(content_words or "").split())
+    if not cw: return False, "content_words empty"
+    v = _vals(record)
+    if " ".join(v.get("content_words", "").split()) != cw:
+        return False, (f"provenance content_words {v.get('content_words')!r} "
+                       f"!= minted content_words {cw!r}")
+    stable = " ".join(open(stable_path, encoding="utf-8").read().split())
+    if stable.count("{content_words}") != 1:
+        return False, ("stable prompt must carry exactly one {content_words} "
+                       f"slot, found {stable.count('{content_words}')}")
+    want = " ".join(stable.replace("{content_words}", cw).split())
+    got = " ".join(v.get("prompt", "").split())
+    if not got: return False, "prompt empty in provenance"
+    if got != want:
+        return False, ("recorded prompt is not the stable prompt with only "
+                       "the content words substituted")
+    return True, "prompt derived from stable prompt, content words only"
 
 def min_words(record, specs):
     # Noema IMG-FIND r5 d5: fit 'banana', licence_proof 'trust-me' passed.
@@ -1043,6 +1153,9 @@ def blend_header(path):
 def note(path, instance, keys, words=None, equal=None, source_host_from=None, fit_from=None, no_failed=False, forbid=None, score_min=None):
     # Noema r3-r5 (IMG-FIND, VID-EDIT, VID-BLENDER-RENDER): a one-letter or whitespace note passed.
     if not os.path.isfile(path) or os.path.getsize(path) == 0: return False, f"missing or empty {path}"
+    # AD-HOC r8: a capitalised/indented line whose stripped lower-case key
+    # repeats a required/bound key (instance/input/output/proof/result/
+    # next) refuses; _dup_key folds case/indent/markdown for every key.
     dup = _dup_key(path)
     if dup: return False, f"duplicate key: {dup} (last-wins parsing hides the first value)"
     # BEAT-CHOREO-ADD r5: reviewer_verdict/reviewer_run in the maker note
@@ -1691,6 +1804,36 @@ def selftest():
     open(fn, "w").write(_honest.replace("DONE choreo pulse added", "banana orange grape"))
     t(not note(fn, "I-1", ["target", "kind", "anchor", "result"], **_kw)[0],
       "r6: result banana orange grape (not positive) refused")
+    # AD-HOC r8 plants: capitalised/indented contradictory key lines beside
+    # the bound honest lines evaded duplicate-key and --no-failed gates.
+    _shape = ("instance: I-1\ninput: alpha beta gamma\n"
+              "output: delta epsilon zeta\nproof: grep hello exits zero three\n")
+    open(fn, "w").write(_shape)
+    t(note(fn, "I-1", ["input", "output", "proof"],
+           [("input", 3), ("output", 3), ("proof", 2)])[0],
+      "r8: honest shape_record accepted (AD-HOC r8)")
+    for extra, label in [("Input: FAILED nothing at all\n", "capitalised Input"),
+                         (" input: FAILED nothing at all\n", "indented input"),
+                         ("Output: FAILED nothing at all\n", "capitalised Output"),
+                         (" proof: FAILED nothing at all\n", "indented proof")]:
+        open(fn, "w").write(_shape + extra)
+        t(not note(fn, "I-1", ["input", "output", "proof"],
+                   [("input", 3), ("output", 3), ("proof", 2)])[0],
+          f"r8: shape_record {label} duplicate refused (AD-HOC r8)")
+    _submit = ("instance: I-1\nresult: done created the thing here\n"
+               "next: reviewer checks it now please\n")
+    open(fn, "w").write(_submit)
+    t(note(fn, "I-1", ["result", "next"], [("result", 3), ("next", 3)],
+           no_failed=True)[0],
+      "r8: honest submit note accepted (AD-HOC r8)")
+    for extra, label in [("Result: FAILED nothing created here\n", "capitalised Result"),
+                         (" result: FAILED nothing created\n", "indented result"),
+                         ("Next: FAILED nothing created here\n", "capitalised Next"),
+                         (" instance: I-2\n", "indented instance")]:
+        open(fn, "w").write(_submit + extra)
+        t(not note(fn, "I-1", ["result", "next"], [("result", 3), ("next", 3)],
+                   no_failed=True)[0],
+          f"r8: submit note {label} duplicate refused (AD-HOC r8)")
     inst = os.path.join(d, "inst.md")
     open(inst, "w").write("---\nlifecycle: FAILED\n---\nbody\n")
     t(frontmatter_lifecycle(inst) == (True, "FAILED"), "fix3: front-matter FAILED read exact (AUD-SFX-FIND r6)")
@@ -1744,6 +1887,89 @@ def selftest():
         ' "medium": "image", "producer": "IMG-GENERATE", "content_words": "red barn"}]}')
     t(not plan_row(prov, planf, "r1", "p1.1", "IMG-GENERATE")[0],
       "fix-3: duplicate id JSON key refused in plan-row (IMG-GENERATE r8)")
+    # fix-2 IMG-GENERATE r9 plants
+    open(planf, "w").write(json.dumps({"assets": [{"id": "r1", "cite": "p1.1",
+        "medium": "image", "producer": "IMG-GENERATE", "content_words": "red barn"}]}))
+    open(prov, "w").write("plan_row: r1\ncite: p1.1\ncontent_words: red barn\n")
+    psha = hashlib.sha256(open(planf, "rb").read()).hexdigest()
+    t(plan_row(prov, planf, "r1", "p1.1", "IMG-GENERATE",
+               content_words="red barn", plan_sha=psha)[0],
+      "fix-2: plan-row honest plan_sha accepted (IMG-GENERATE r9)")
+    open(planf, "a").write("\n")
+    t(not plan_row(prov, planf, "r1", "p1.1", "IMG-GENERATE",
+                   content_words="red barn", plan_sha=psha)[0],
+      "fix-2: plan edited after mint refused by plan_sha (IMG-GENERATE r9)")
+    stable = os.path.join(d, "stable.txt")
+    open(stable, "w").write("flat comic panel of {content_words}, bold outlines")
+    open(prov, "w").write("prompt: flat comic panel of red barn, bold outlines\n"
+                          "content_words: red barn\nmodel: m1\nseed_or_id: 7\n"
+                          "plan_row: r1\ncite: p1.1\nbanana: yes\n")
+    hard = ["banana", "prompt", "model", "seed_or_id", "plan_row", "cite"]
+    t(prompt_derived(prov, stable, "red barn")[0],
+      "fix-2: prompt derived from stable prompt accepted (IMG-GENERATE r9)")
+    t(provenance(prov, hard)[0],
+      "fix-2: provenance hard keys accepted (IMG-GENERATE r9)")
+    open(prov, "w").write("prompt: photorealistic cinematic red barn at night oil painting\n"
+                          "content_words: red barn\nbanana: yes\n")
+    t(not prompt_derived(prov, stable, "red barn")[0],
+      "fix-2: oil-painting prompt vs flat comic stable refused (IMG-GENERATE r9)")
+    t(not provenance(prov, hard)[0],
+      "fix-2: provenance_keys banana without model/seed refused by hard keys (IMG-GENERATE r9)")
+    open(prov, "w").write("prompt: flat comic panel of red barn, bold outlines\n"
+                          "content_words: red barn\nmodel: m1\nModel: m2\n"
+                          "seed_or_id: 7\nplan_row: r1\ncite: p1.1\n")
+    t(not provenance(prov, hard[1:])[0],
+      "fix-2: capitalised duplicate Model provenance key refused (IMG-GENERATE r9)")
+    open(prov, "w").write("prompt: flat comic panel of red barn, bold outlines\n"
+                          "  Prompt: other\ncontent_words: red barn\nmodel: m1\n"
+                          "seed_or_id: 7\nplan_row: r1\ncite: p1.1\n")
+    t(not prompt_derived(prov, stable, "red barn")[0],
+      "fix-2: indented duplicate Prompt key refused (IMG-GENERATE r9)")
+    frame = os.path.join(d, "frame.png"); portrait = os.path.join(d, "portrait.png")
+    transp = os.path.join(d, "transp.png"); alpha25 = os.path.join(d, "alpha25.png")
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i",
+                    "gradients=s=800x600:c0=red:c1=blue:c2=green:c3=yellow",
+                    "-frames:v", "1", frame], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i",
+                    "gradients=s=800x1200:c0=red:c1=blue:c2=green:c3=yellow",
+                    "-frames:v", "1", portrait], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-i", frame, "-vf",
+                    "format=rgba,colorchannelmixer=aa=0", "-frames:v", "1", transp],
+                   check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-i", frame, "-vf",
+                    "format=rgba,colorchannelmixer=aa=0.098", "-frames:v", "1", alpha25],
+                   check=True)
+    t(dims(frame, 800, 600, frame_aspect=True)[0],
+      "fix-2: honest 800x600 frame aspect accepted (IMG-GENERATE r9)")
+    t(not dims(portrait, 800, 600, frame_aspect=True)[0],
+      "fix-2: portrait 800x1200 vs 800x600 frame refused (IMG-GENERATE r9)")
+    t(content(frame, 5, require_opaque=True)[0],
+      "fix-2: opaque textured still accepted (IMG-GENERATE r9)")
+    t(not content(transp, 5, require_opaque=True)[0],
+      "fix-2: fully transparent textured still refused (IMG-GENERATE r9)")
+    t(not content(alpha25, 5, require_opaque=True)[0],
+      "fix-2: alpha-25 textured still refused (IMG-GENERATE r9)")
+    rotjpg = os.path.join(d, "rot.jpg")
+    subprocess.run(["ffmpeg", "-v", "error", "-i", frame, "-frames:v", "1", rotjpg],
+                   check=True)
+    jpg = open(rotjpg, "rb").read()
+    import struct as _st
+    tiff = (b"MM\x00*\x00\x00\x00\x08\x00\x01\x01\x12\x00\x03\x00\x00\x00\x01"
+            b"\x00\x06\x00\x00\x00\x00\x00\x00")
+    app1 = b"\xff\xe1" + _st.pack(">H", len(tiff) + 8) + b"Exif\x00\x00" + tiff
+    open(rotjpg, "wb").write(jpg[:2] + app1 + jpg[2:])
+    t(not dims(rotjpg, 800, 600, frame_aspect=True)[0],
+      "fix-2: EXIF-rotated jpeg displaying 600x800 refused (IMG-GENERATE r9)")
+    open(sn, "w").write("instance: I-1\nasset: A1\nresult: FAILED nothing generated at all\nscore: 9\n")
+    t(not note(sn, "I-1", ["asset", "result", "score"], [("result", 3)],
+               [("asset", "A1"), ("score", "9")], no_failed=True,
+               score_min=[("score", 8)])[0],
+      "fix-2: result FAILED refused by note --no-failed (IMG-GENERATE r9)")
+    open(sn, "w").write("instance: I-1\nasset: A1\nresult: red barn generated ok\nscore: 9\n  Score: 7\n")
+    t(not note(sn, "I-1", ["asset", "result", "score"], [("result", 3)],
+               [("asset", "A1"), ("score", "9")], no_failed=True,
+               score_min=[("score", 8)])[0],
+      "fix-2: indented capitalised duplicate score refused (IMG-GENERATE r9)")
     selftest_fixd(t, d)
     # Ravi AUD-VOICE-TAKE r4: repeated --numeric / --pattern flags must all apply
     rv = os.path.join(d, "take.rec")
@@ -1769,7 +1995,7 @@ def main(a):
         return 3
     cmd, f = a[0], (a[1] if len(a) > 1 else None)
     if cmd == "duration": r = duration(f, arg(a, "--min"), arg(a, "--max"))
-    elif cmd == "dims": r = dims(f, arg(a, "--min-w", int), arg(a, "--min-h", int), "--exact" in a)
+    elif cmd == "dims": r = dims(f, arg(a, "--min-w", int), arg(a, "--min-h", int), "--exact" in a, "--frame-aspect" in a)
     elif cmd == "edit-record": r = edit_record(f, a[2], arg(a, "--source-dur"))
     elif cmd == "still-format": r = still_format(f)
     elif cmd == "provenance" and "--require" in a:
@@ -1783,7 +2009,9 @@ def main(a):
     elif cmd == "internal-silence":
         r = internal_silence(f, arg(a, "--max-s"), arg(a, "--threshold-db") or -50.0, arg(a, "--relative-db"))
     elif cmd == "loudness": r = loudness(f, arg(a, "--lufs-min"), arg(a, "--lufs-max"), arg(a, "--tp-max"))
-    elif cmd == "content": r = content(f, arg(a, "--min-std"), arg(a, "--samples", int) or 1)
+    elif cmd == "content": r = content(f, arg(a, "--min-std"), arg(a, "--samples", int) or 1, "--require-opaque" in a)
+    elif cmd == "prompt-derived":
+        r = prompt_derived(f, arg(a, "--stable", str), arg(a, "--content-words", str))
     elif cmd == "record-sha": r = record_sha(f, a[2], a[3])
     elif cmd == "ssim": r = ssim(f, a[2], arg(a, "--at") or 0.0, arg(a, "--min"))
     elif cmd == "motion": r = motion(f, arg(a, "--samples", int) or 8, arg(a, "--min-diff") or 2.0)
@@ -1815,7 +2043,7 @@ def main(a):
     elif cmd == "plan-row":
         r = plan_row(f, arg(a, "--plan", str), arg(a, "--row", str), arg(a, "--cite", str),
                      arg(a, "--producer", str), arg(a, "--medium", str) or "image",
-                     arg(a, "--content-words", str))
+                     arg(a, "--content-words", str), arg(a, "--plan-sha", str))
     elif cmd == "provenance-strict":
         r = provenance_strict(f, arg(a, "--require", str).split(","), arg(a, "--licences", str).split(","))
     elif cmd == "edit-record-strict":

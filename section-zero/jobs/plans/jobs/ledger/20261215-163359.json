@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "FIX-1631c",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1631c.md",
+   "core/jobs/asset_checks.py",
+   "job_types/_claims/locks/IMG-GENERATE.fix.v12.lock",
+   "job_types/_writer/specs_ravi_img-generate_fix1630w2.json",
+   "job_types/asset/IMG-GENERATE.md",
+   "jobs/ctx/FIX-1631c.md"
+  ],
+  "deletes": [],
+  "lines_added": 384,
+  "lines_removed": 26,
+  "beat_bytes": {
+   "FIX-1631c.md": [
+    0,
+    201
+   ]
+  },
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "IMG-GENERATE v13 owner-fix r9 plan-sha prompt-derived opaque frame-aspect hard keys no-failed",
+  "enqueued_at": 1797370305.9164588
+ },
+ {
+  "job_id": "FIX-1632d",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1632d.md",
+   "core/jobs/ops_checks.py",
+   "job_types/_claims/locks/OPS-CONDENSE.fix.v5.lock",
+   "job_types/_writer/specs_ravi_opscondense_fix3_r6.json",
+   "job_types/ops/OPS-CONDENSE.md",
+   "jobs/ctx/FIX-1632d.md"
+  ],
+  "deletes": [],
+  "lines_added": 189,
+  "lines_removed": 18,
+  "beat_bytes": {
+   "FIX-1632d.md": [
+    0,
+    209
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "OPS-CONDENSE v5->v6 owner fix Noema r6",
+  "enqueued_at": 1797370389.9052985
+ }
+]
