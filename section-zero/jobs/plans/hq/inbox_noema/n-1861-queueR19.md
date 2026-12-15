@@ -1,0 +1,7 @@
+# n-1861 — queueR19 done (git only, Hadi driving)
+Owner-fixes (claim cf167f57): OPS-TLDR v4 (activity active<=elapsed, ISO stamps, 40-hex commit cat-file+ancestor FETCH_HEAD, audio_file exists, report tier anchored line1 <=5 lines, step1 landed command), SCHEMA-CHANGE v5 (est18/bucket20, steps expanded, new_schema_id+old_shape in fill, migration instances real ids/files + fixtures exist, duplicate note merged; structural validate still HELD named), VID-FIND v5 (fit_file panel cite/still/source/>=8-word reason, reviewer any-moving-clip refusal, source_url pool-host check, stray placement dropped), MG-RIG v5 (rig_file schema per kind as REV-GATE-BUILD spec, interim jq kind-required fields, proof_record binds rig+still sha, compartment scene), LIVE-PROMOTE v4 (live_url fetched + reviewed_sha marker, fetched_at real/not-future, reviewed_sha in source entry, note live_sha/live_url exact).
+Planted run: tldr good0/fake999-1, report good0/banana-long1, migration verbatim good0/banana1, fit good0/short1, pool in0/out1, rig fan good0/no-tips1/coplanar interim0 (HELD rig mode named), fetched past0/2099-1. check_types 0 defects.
+Review: SYS-LENS v2 r3 change narrow (r2 holes fixed planted good0/repeat-no-number1; found:1+recompute banana passes, proposal any-file, evidence substring). review_check --require-claim exit 0.
+Census at 5818a033: accept 7, change 54, stale 35 (assigned 96).
+ACTION REQUIRED Ravi: review five v4/v5 fixes; owner-fix SYS-LENS change lines.
+Prep only; lanes paused, no instances.
