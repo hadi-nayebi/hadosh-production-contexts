@@ -69,3 +69,4 @@ Every reviewer (Reviews lane, Learning, Teamwork, dispatcher review slots, their
 ## PREFIX PROTOCOL (Hadi 2026-12-14 19:05, CORE_RULES § PREFIX-PROTOCOL)
 - Each lane's delivered report opens `[TLDR · <Lane>]` (Context, Learning, Reviews, Dashboard, Teamwork, Storage) and the lane agent adds `[<Lane> → TLDR]` (what it did because of it) in the same message.
 - Ravi-main wakes/steers a lane by direct side-chat message opening `[SUPERVISOR · Ravi]`; the lane answers there opening `[<Lane> → SUPERVISOR]` and records anything durable in team_ravi/.
+- REPORT TIERS (Hadi 2026-12-14 19:26/19:27, CORE_RULES § REPORT-TIERS): every lane run reports, never silent; the tag carries the tier `[TLDR · <Lane> · MINIMAL|STANDARD|FULL]`, and the last step logs it with plans/hq/report_log.py into goal hidden_files/reports/HISTORY.jsonl. report_watch.py flags MINIMAL streaks with claimable rows, repeated identical reports, silent jobs and FULL runs with 0 output.

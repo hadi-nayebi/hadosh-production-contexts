@@ -1,0 +1,220 @@
+[
+ {
+  "job_id": "CONVERGE-1805-1214",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B049.md",
+   "context/B052.1.md",
+   "context/B054.md",
+   "context/B055.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/56686.md"
+  ],
+  "lines_added": 51,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B049.md": [
+    256125,
+    258320
+   ],
+   "B052.1.md": [
+    18397,
+    20946
+   ],
+   "B054.md": [
+    219450,
+    221067
+   ],
+   "B055.md": [
+    288889,
+    291181
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "7 beat rows: B041 freeze resolved, B071/B099 exact errors accepted, B049 20595 blocked, B052.1 41611 claimed, B054 41651 owner conflict, B055 41691 queued; lessons L-848-851",
+  "enqueued_at": 1797289779.0177696
+ },
+ {
+  "job_id": "FILM-U04-B048-DOT-LEGIBLE",
+  "author": "ravi",
+  "files": [
+   "context/reports/FILM-U04-B048-DOT-LEGIBLE.md",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "FILM-U04-B048-DOT-LEGIBLE.md": [
+    0,
+    1885
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: B048 screen dot legible 16.2:1 >=28px master, push continuous into B049, staged 1797291084499 spool 20b7c975",
+   "?/pending-redo: review: effective no",
+   "?/pending-redo: dispatcher end-of-run 17:52 claimed20 finished20 left0",
+   "?/done-unreviewed: redo row 37957: B048 screen-dot real asset+box geometry, measured 412px frame 16px/16.22:1, spool 543dfca5"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-1843 review",
+  "enqueued_at": 1797291145.6776798
+ },
+ {
+  "job_id": "STD-JOBSIZE-1827",
+  "author": "ravi",
+  "files": [
+   "context/reports/REV-BACKLOG-LEARNING-1827.md",
+   "context/reports/STD-JOBSIZE-1827.md",
+   "hq/LANES.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/57796.md",
+   "jobs/ctx/58057.md"
+  ],
+  "lines_added": 141,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REV-BACKLOG-LEARNING-1827.md": [
+    0,
+    690
+   ],
+   "STD-JOBSIZE-1827.md": [
+    0,
+    626
+   ]
+  },
+  "steps": [
+   "?/pending: minted TLDR-1827 starve learning atomic gate",
+   "?/done: REV-1843 review/redo"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "LANES job-size rule + 8 slot merge audits; 57843 review 58057 eff-yes; L-855",
+  "enqueued_at": 1797291180.808369
+ },
+ {
+  "job_id": "SLOT-PUSHIN-NARR-U06",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/57535.md",
+   "jobs/ctx/57575.md",
+   "jobs/ctx/58866.md",
+   "jobs/ctx/58906.md",
+   "jobs/ctx/58946.md",
+   "jobs/ctx/58986.md",
+   "jobs/ctx/59026.md"
+  ],
+  "lines_added": 187,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "Hadi 19:20 slot feedback + 5 rows (58866/58906/58946/58986/59026) + 41691 redo",
+  "enqueued_at": 1797294175.9988246
+ },
+ {
+  "job_id": "SLOT-REGROUP-ANIM-U06",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-06/HADI_FEEDBACK_20261214-1933.md",
+   "jobs/ctx/58866.md",
+   "jobs/ctx/58906.md",
+   "jobs/ctx/58986.md",
+   "jobs/ctx/59113.md",
+   "jobs/ctx/59153.md"
+  ],
+  "lines_added": 52,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "HADI_FEEDBACK_20261214-1933.md": [
+    0,
+    1531
+   ]
+  },
+  "steps": [
+   "?/pending: Hadi 19:33 cumulative slot pulls + 3D magnifier + axes-are-words rows"
+  ],
+  "stage": "?",
+  "status": "pending",
+  "what": "lane/deadline frontmatter for 59113 59153",
+  "enqueued_at": 1797294852.9570403
+ },
+ {
+  "job_id": "DASH-TERM-1927",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/59073.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "terminal: flags1844 dl20:30",
+  "enqueued_at": 1797294940.8646467
+ },
+ {
+  "job_id": "TLDR-1935-NOEMA-QUEUE",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/59273.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "TLDR-1935 starve/fake-claim fix",
+  "enqueued_at": 1797295010.8697124
+ },
+ {
+  "job_id": "SLOT-CUMUL-TIMING-U06",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/59313.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "TLDR-1935 starve/fake-claim fix",
+  "enqueued_at": 1797295014.4716904
+ },
+ {
+  "job_id": "SYNC-MERGE-1938",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/57749.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1939",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "hq/report_watch.config.json"
+  ],
+  "lines_added": 62,
+  "lines_removed": 16,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

@@ -2643,6 +2643,7 @@ Evidence: 2400 waiting dl18:30 vs deadline19:30 pusher REFUSED 18:57, aligned dl
 | Learning | applied learning-1913: rows 57048/57702 grep waiting_for/deadline - no waiting dl, no claimed+waiting freeze | 2026-12-14 19:18 EST |
 | Context | applied CTXREV-1913: own minted rows carry no waiting_for/deadline pair to mismatch; no claimed+waiting row touched | 2026-12-14 19:19 EST |
 | Reviews | applied REV-1913-1214: hold grep 2400 waiting dl20:00 == deadline 20:00, 20595 waiting 58017 dl19:15; no claimed+waiting freeze in reviewed set | 2026-12-14 19:20 EST |
+| Converge | applied CONVERGE-1935: hold grep on merged rows — 20595 waiting 58017 dl19:15 closed 19:21, 58699 pending dl19:46 no claimed+waiting freeze, B072 pending unclaimed not frozen | 2026-12-14 19:37 EST |
 
 ## L-859 tie-only-planted-test · 2026-12-14 19:18 EST · Learning learning-1913
 Mistake (general): a planted ordering test where the favoured row TIES the incumbent on the primary key passes via tie-break, while the real failure (favoured row strictly behind on the primary key, buried by many incumbents) stays unproven and unfixed.
@@ -2654,6 +2655,7 @@ Evidence: lane_queue DL-QUEUE-HEAD planted ESC-DISP-DUE-1 tied DASH-DUE-1 dl+10 
 | Learning | taught learning-1913, row 57048 done-unreviewed | 2026-12-14 19:18 EST |
 | Ravi | applied: TLDR-1912 tie-plant superseded by PAST-DL adversarial case in lane_queue --test PASS | 2026-12-14 19:24 EST |
 | Dashboard | applied: review picks re-measured on primary evidence (57455 frame+geometry fields, 57702 gate --test re-run), not row prose ties | 2026-12-14 19:34 EST |
+| Converge | applied CONVERGE-1935: governing verdicts re-measured on primary row evidence (58017 ok5/wrong0, 57455 frame+geometry, 41691 landing check), not prose ties | 2026-12-14 19:37 EST |
 
 ## L-860 owed-citation-is-not-an-answer · 2026-12-14 19:17 EST · Teamwork audit134 row57937
 Mistake (general): citing an open ask's id in an "addressee ack owed / not closed" routing list counted as answering it, so comm_audit closed reviews-orch-20261214-1747 and reviews-20261214-1818 (faults 13->7 false) while main's adoption was still owed.
@@ -2666,6 +2668,7 @@ Applied: L-857 shared-rebuilt (no rule-layer edit this run; SHARED grep visible/
 | Teamwork | taught audit134, row57937 done-unreviewed, comm_audit.py gate | 2026-12-14 19:17 EST |
 | Ravi | applied: TLDR-1912 HQ ack separates adopted recs from owed ESC rows, faults re-read 9 | 2026-12-14 19:24 EST |
 | Dashboard | applied: flags1844 ack=false read as not answered despite HQ cites; terminal row59073 minted, no citation counted as ack | 2026-12-14 19:34 EST |
+| Converge | applied CONVERGE-1935: owed ids (58699 proof mint, B072 access) kept separate from done ids (58017/20595/57455/55818) in governing rows; citation not counted as answer | 2026-12-14 19:37 EST |
 
 ## L-861 reserved-rows-invisible-to-other-lanes · 2026-12-14 19:22 EST · Ravi TLDR-1912-1214
 - Mistake: rows reserved for Noema (41651/41691) were taken by dispatcher because reservation lived only in prose; lane_queue claimable() had no reserved_for/reserved_until check (n-1591).
@@ -2676,3 +2679,4 @@ Applied: L-857 shared-rebuilt (no rule-layer edit this run; SHARED grep visible/
 |---|---|
 | Ravi | applied: plans/context/lane_queue.py reserved_block + planted test (TLDR-1912) |
 | Dashboard | applied: terminal row59073 written pending/teamwork with deadline in fm, not prose reservation | 2026-12-14 19:34 EST |
+| Converge | applied CONVERGE-1935: B072/51965 claim order was prose-only with no reserved_for/reserved_until fm — flagged in B072 governing row; future reservations fm only | 2026-12-14 19:37 EST |

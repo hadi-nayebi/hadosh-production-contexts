@@ -2,20 +2,66 @@
   "_doc": "Per-video config for report_watch.py: job -> interval_min + queue lane (lane_queue.py lane or null). Hadi 2026-12-14 19:27.",
   "lane_queue": "~/workspace/section-zero/polish/plans/context/lane_queue.py",
   "jobs": {
-    "sz-tldr-5min":          {"interval_min": 15,  "queue_lane": "main"},
-    "sz-manifesto-hourly":   {"interval_min": 60,  "queue_lane": "main"},
-    "sz-dispatch-5min":      {"interval_min": 5,   "queue_lane": "dispatcher"},
-    "sz-context-converge":   {"interval_min": 30,  "queue_lane": "context"},
-    "sz-noema-liaison":      {"interval_min": 30,  "queue_lane": null},
-    "sz-reviews-git-memory": {"interval_min": 30,  "queue_lane": "reviews"},
-    "sz-learning-loop":      {"interval_min": 30,  "queue_lane": "learning"},
-    "sz-teamwork-audit":     {"interval_min": 30,  "queue_lane": "teamwork"},
-    "sz-ctx-hourly-review":  {"interval_min": 30,  "queue_lane": "context"},
-    "sz-storage-30min":      {"interval_min": 30,  "queue_lane": null},
-    "sz-storage-audit-4h":   {"interval_min": 240, "queue_lane": null},
-    "sz-dash-refresh":       {"interval_min": 15,  "queue_lane": null},
-    "sz-dash-snapshot-8m":   {"interval_min": 8,   "queue_lane": null},
-    "sz-dash-improve":       {"interval_min": 60,  "queue_lane": null},
-    "sz-dash-pipeline-15m":  {"interval_min": 15,  "queue_lane": null}
+    "sz-tldr-5min": {
+      "interval_min": 15,
+      "queue_lane": "main"
+    },
+    "sz-manifesto-hourly": {
+      "interval_min": 60,
+      "queue_lane": "main"
+    },
+    "sz-dispatch-5min": {
+      "interval_min": 5,
+      "queue_lane": "dispatcher"
+    },
+    "sz-context-converge": {
+      "interval_min": 30,
+      "queue_lane": "context"
+    },
+    "sz-noema-liaison": {
+      "interval_min": 30,
+      "queue_lane": null
+    },
+    "sz-reviews-git-memory": {
+      "interval_min": 30,
+      "queue_lane": "reviews"
+    },
+    "sz-learning-loop": {
+      "interval_min": 30,
+      "queue_lane": "learning"
+    },
+    "sz-teamwork-audit": {
+      "interval_min": 30,
+      "queue_lane": "teamwork"
+    },
+    "sz-ctx-hourly-review": {
+      "interval_min": 30,
+      "queue_lane": "context"
+    },
+    "sz-storage-30min": {
+      "interval_min": 30,
+      "queue_lane": null
+    },
+    "sz-storage-audit-4h": {
+      "interval_min": 240,
+      "queue_lane": null
+    },
+    "sz-dash-refresh": {
+      "interval_min": 15,
+      "queue_lane": null
+    },
+    "sz-dash-snapshot-8m": {
+      "interval_min": 8,
+      "queue_lane": null
+    },
+    "sz-dash-improve": {
+      "interval_min": 60,
+      "queue_lane": null
+    },
+    "sz-dash-pipeline-15m": {
+      "interval_min": null,
+      "queue_lane": null,
+      "_note": "cron disabled (enabled:false); no SILENT check until re-enabled"
+    }
   }
 }
