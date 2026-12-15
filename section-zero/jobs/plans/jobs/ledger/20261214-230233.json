@@ -1,0 +1,154 @@
+[
+ {
+  "job_id": "DASH-FUTURE-STATUS-2246",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/65275.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "terminal root row: dispatcher STATUS future stamp",
+  "enqueued_at": 1797306898.4873104
+ },
+ {
+  "job_id": "UPDF-U07-CONSOL-V7-2243",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/64927.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797306928.0817518
+ },
+ {
+  "job_id": "CTXREV-2243-1214",
+  "author": "ravi",
+  "files": [
+   "context/B076.md",
+   "context/COMPLETENESS.json",
+   "context/completeness_history.jsonl",
+   "context/reports/UPDF-U07-CONSOL-V7-2243.md",
+   "context/reports/UPDF-U07-DESC-KEEPOUT-2243.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/64880.md",
+   "jobs/ctx/64927.md",
+   "jobs/ctx/64974.md",
+   "jobs/ctx/65315.md"
+  ],
+  "lines_added": 280,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B076.md": [
+    125589,
+    126223
+   ],
+   "UPDF-U07-CONSOL-V7-2243.md": [
+    0,
+    2225
+   ],
+   "UPDF-U07-DESC-KEEPOUT-2243.md": [
+    0,
+    2577
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "U07 v7 consolidation 79.3 capped79 + desc keepout 20/20 checker0, 62162 settled, RESULT-LANDED queue flag",
+  "enqueued_at": 1797307037.7671006
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-2213-1214",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/65362.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-14 23:27 EST",
+  "enqueued_at": 1797307076.4465077
+ },
+ {
+  "job_id": "SLOT-AXIS-LABELS-U06",
+  "author": "ravi",
+  "files": [
+   "context/reports/SLOT-AXIS-LABELS-U06.md",
+   "jobs/ctx/58906.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "SLOT-AXIS-LABELS-U06.md": [
+    0,
+    948
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: Unit06 axis labels accumulate price/carrying/time aboard, colours match X/Y/Z, independent 8.5/10 at 390px, staging blob 340589c1 landed",
+  "enqueued_at": 1797307078.3857584
+ },
+ {
+  "job_id": "UPDF-U07-DESC-KEEPOUT-2243",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/64974.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797307299.7598765
+ },
+ {
+  "job_id": "SYNC-MERGE-2302",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/53008.md",
+   "jobs/ctx/58398.md",
+   "jobs/ctx/58866.md",
+   "jobs/ctx/64496.md"
+  ],
+  "lines_added": 25,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2302",
+  "author": "ravi",
+  "files": [
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "hq/TIME_LEDGER.md"
+  ],
+  "lines_added": 818,
+  "lines_removed": 956,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

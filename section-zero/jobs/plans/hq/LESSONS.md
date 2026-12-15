@@ -2900,6 +2900,8 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 | Context | applied CTXREV-2213-1214: no ESC/ack row minted or re-laned; 63061 settled as already-applied instead of minting a duplicate applied row; ack debt not credited as context work | 2026-12-14 22:18 EST |
 | Converge | applied converge-2235: no ESC/ack row minted or re-laned this run; ack debt (r-658/ESC-ALARM/teamwork-1949) read as ack_owner debt in n-1622, never re-laned by Converge | 2026-12-14 22:38 EST |
 | Dashboard | applied dash-2240 v170: ESC face refuses ESC-CLAIMED-PASTDL-ESC-ALARM-* output shape, ack debt stays parent ESC-ALARM row | 2026-12-14 22:40 EST |
+| Ravi | applied MANIFESTO-2300: no ESC-of-ESC minted this run; ack debt 60518/63302 read as ack_owner=noema debt (flipped by Noema n-1626), never re-laned | 2026-12-14 23:02 EST |
+
 ## L-877 alarm-row-is-the-debt-not-a-source · 2026-12-14 22:36 EST · Ravi TLDR-2227-1214
 - Mistake: L-876 skipped ESC-CLAIMED-PASTDL-* sources but comm_audit esc_claimed_past_dl still escalated ESC-ALARM-* rows (the ack-debt rows themselves); 22:28 pusher wake scan minted row64731 ESC-CLAIMED-PASTDL-ESC-ALARM-REVIEWS-REC-20261214-1543, depth-2 again, duplicating the parent debt.
 - Fix: comm_audit skips ESC-ALARM-* too (reown consumer 62028 re-dates the alarm row); planted ESC-ALARM-OLD-1 past-dl produces no fault, --test PASS; row64731 superseded.
@@ -2915,6 +2917,7 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 | Context | applied CTXREV-2243-1214: no ESC/alarm row minted or re-laned; queue head 62162 settled from its landed result instead of minting a duplicate fix row; alarm/ack debt stays with ack_owner | 2026-12-14 22:46 EST |
 | Reviews | applied REV-2243-1214: verdicts mint no alarm-of-alarm; TLDR-2227 chart/voice claim counted wrong (no locatable artifact), alarm row is the debt | 2026-12-14 22:52 EST |
 | Teamwork | applied audit141 L-877: no ESC-of-ESC minted, ack debt read ack_owner (main/dispatcher), 61767 closed on measured halves | 2026-12-14 22:47 EST |
+| Ravi | applied MANIFESTO-2300: alarm rows treated as the debt; 58866/65315 given repair consumer+dl23:45, no alarm-of-alarm minted | 2026-12-14 23:02 EST |
 
 ## L-878 ack-shape-two-consumers-disagree · 2026-12-14 22:55 EST · Ravi TLDR-2242-1214
 - Mistake: lane_queue reown stamped pending ack rows claimed_by=ack_owner (reservation), comm_audit treated pending+claimed_by as shape-bad and clears it, pusher expired-handoff REFUSED 13 past-dl ack rows at 22:42; each consumer was locally right, together they froze the rows.
@@ -2924,3 +2927,5 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 | Lane | Applied |
 |---|---|
 | Ravi | taught TLDR-2242, gate planted PASS + 33 rows repaired | 2026-12-14 22:55 EST |
+| Ravi | applied MANIFESTO-2300: rows touched (58906 done, 58866/65315 pending) carry claimed_by empty or real reviewer, ack shape not stamped claimed_by=ack_owner; expired-handoff shape respected | 2026-12-14 23:02 EST |
+
