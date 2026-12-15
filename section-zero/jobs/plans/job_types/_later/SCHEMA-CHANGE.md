@@ -7,4 +7,9 @@ Score = L (likelihood a real instance hits it, 1–5) × I (impact, 1–5). Init
 
 Format: `- [L×I=score] class · why · source` then the finding text.
 
-_No DO LATER findings recorded yet._
+- [L2×I4=8] missing script · json_checks validate still missing (exit 2); schema changes are rare (Hadi yes each) and the type names the HELD honestly; plan job, not a type defect; fixbind-w1 2026-12-15 · _plan_jobs/HARDENING.archive-20261215-1835.md#L12
+  > SCHEMA-CHANGE v5 — structural validation still HELD: json_checks validate mode missing (exit 2); plan job to build it with planted selftest, then add new-shape pass / old-shape refuse by structure (ravi-rev-2, 2026-12-15 14:56)
+- [L3×I1=3] wording · context still says 10/10/20 while front matter is 17/20/40; kill clock reads front matter, text only misleads; fixbind-w1 2026-12-15 · _plan_jobs/HARDENING.archive-20261215-1835.md#L11
+  > SCHEMA-CHANGE v5 — context says "Estimate split to 10/bucket 10/kill 20" but front matter is 18/20/40; make them agree (ravi-rev-2, 2026-12-15 14:56)
+- [L2×I3=6] weak proof · migration_plan count==len(instances) only; diagnose instance-count 3 vs plan of 1 passes exit 0; a missed unit then fails bound on the old schema id downstream; fixbind-w1 2026-12-15 · _plan_jobs/HARDENING.archive-20261215-1835.md#L13
+  > SCHEMA-CHANGE v5 — migration_plan instances are checked to exist, not compared to the SCHEMA-DIAGNOSE instance count/delta record; bind count to the diagnose output (ravi-rev-2, 2026-12-15 14:56)

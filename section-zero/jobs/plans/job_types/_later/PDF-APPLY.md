@@ -9,3 +9,5 @@ Format: `- [L×I=score] class · why · source` then the finding text.
 
 - [L2×I3=6] other contract/wording · real but narrow; caught when the job runs · _plan_jobs/HARDENING.archive-20261215-1835.md#L31
   > PDF-APPLY v5 — result regex refuses honest results with digits/punctuation (e.g. item F-3); widen to word tokens incl. [A-Za-z0-9-] (ravi-rev-1, 2026-12-15 14:59)
+- [L2×I3=6] edge · apply-diff already confines changes to the minted allowed_pages; the gap is only a mis-minted page set, and it needs a PDF-STAMP80 field that does not exist yet · fix-bind w2 Ravi 2026-12-15 (re-verified on current file; was FINDING_QUALITY §7 DO NOW candidate, HARDENING.archive-20261215-1835.md#L30)
+  bind allowed_pages to the feedback item's page(s) once PDF-STAMP80 records a structured item->page field (PDF-STAMP80 items carry [S:<id>|none] tags only, no page field; grep exit 1) (PDF-APPLY v6)

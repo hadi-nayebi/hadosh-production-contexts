@@ -7,4 +7,5 @@ Score = L (likelihood a real instance hits it, 1–5) × I (impact, 1–5). Init
 
 Format: `- [L×I=score] class · why · source` then the finding text.
 
-_No DO LATER findings recorded yet._
+- [L1×I3=3] weak proof · empty scenes + empty ids + {} map passes panel_order exit 0, but real PDFs have panels and the type is HELD until pdf_checks panel-diff exists (probe exit 2); child_types vs child_types_json and note-vs-diff binding are mint/cosmetic; fixbind-w1 2026-12-15 · _plan_jobs/HARDENING.archive-20261215-1835.md#L66
+  > UNIT-SYNC-PDF: child_types vs child_types_json consistency; empty panels+scenes+{} map passes D1; note result unbound to diff values.

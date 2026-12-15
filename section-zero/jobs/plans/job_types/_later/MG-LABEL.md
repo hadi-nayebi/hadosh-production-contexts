@@ -7,4 +7,5 @@ Score = L (likelihood a real instance hits it, 1–5) × I (impact, 1–5). Init
 
 Format: `- [L×I=score] class · why · source` then the finding text.
 
-_No DO LATER findings recorded yet._
+- [L2×I3=6] edge · inputs already name MG-ELEMENT/BL-MODEL and the proof record binds scene_still_sha, so the gap is a stall, not bad data · fix-bind w2 Ravi 2026-12-15 (re-verified on current file; was FINDING_QUALITY §7 DO NOW candidate, HARDENING.archive-20261215-1835.md#L33)
+  ready_when says 'anchor elements DONE' without naming MG-ELEMENT/BL-MODEL, and scene_still ('the DONE scene still') has no named producer (BL-STILL) anywhere in ready_when (grep exit 1) (MG-LABEL v5)

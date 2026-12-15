@@ -7,4 +7,5 @@ Score = L (likelihood a real instance hits it, 1–5) × I (impact, 1–5). Init
 
 Format: `- [L×I=score] class · why · source` then the finding text.
 
-_No DO LATER findings recorded yet._
+- [L1×I4=4] weak proof · value change at a path listed in both drops and additions passes, but that is how an intended change is declared (schema id must do it); survived[]/nonexistent paths unchecked is cosmetic; fixbind-w1 2026-12-15 · _plan_jobs/HARDENING.archive-20261215-1835.md#L64
+  > SCHEMA-MIGRATE: survived[] contents unverified; changed value laundered via same-path drop+add; drops/additions naming nonexistent paths pass.

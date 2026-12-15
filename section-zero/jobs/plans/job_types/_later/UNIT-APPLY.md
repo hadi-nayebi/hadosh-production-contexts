@@ -11,3 +11,5 @@ Format: `- [L×I=score] class · why · source` then the finding text.
   > UNIT-APPLY v5 — pointer and pointer_path are separate mint tokens never checked to name the same location; a check could derive pointer_path from pointer (ravi-rev-2, 2026-12-15 15:01)
 - [L2×I3=6] other contract/wording · real but narrow; caught when the job runs · _plan_jobs/HARDENING.archive-20261215-1835.md#L65
   > UNIT-APPLY: before_file not bound to source_sha (json_checks before-at-sha unused); pointer vs pointer_path consistency mint-trusted; diff_scope without --leaf widens below parent.
+- [L2×I2=4] wording · Failure says Kill at 10 min, front matter kill_at_minutes 20 (estimate 6); only an overrun worker reading the body self-kills early; fixbind-w1 2026-12-15 · _plan_jobs/HARDENING.archive-20261215-1835.md#L46
+  > UNIT-APPLY v5 — Failure section says "Kill at 10 min" while front matter kill_at_minutes is 20; align (ravi-rev-2, 2026-12-15 15:01)

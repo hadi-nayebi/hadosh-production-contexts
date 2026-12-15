@@ -480,6 +480,14 @@
    "key": "anchor_off_max_s",
    "value": 30,
    "source": "proposed default, Ravi 2026-12-15 after Noema SCENE-FILL r4 (revertible)"
+  },
+  {
+   "id": "V37",
+   "rule": "Blender colour management for every render and material job: one project-wide token (display device / view transform / look), copied at mint, never chosen per job.",
+   "key": "colour_standard",
+   "value": "sRGB/AgX/None",
+   "status": "proposed",
+   "source": "proposed, Ravi 2026-12-15 fix-bind w2 (key named by BL-MATERIAL v5 as <colour_standard>, missing from the draft; Blender 4.2 default view transform AgX; for Hadi with the set)"
   }
  ],
  "structure": [
@@ -625,6 +633,19 @@
    "value": 0.005,
    "status": "proposed",
    "source": "proposed, Ravi 2026-12-15 (Noema PDF-RAISE10 r3 rendered-diff magnitude; for Hadi with the set)"
+  },
+  {
+   "id": "S20",
+   "rule": "A live promotion is proven only by all of these, fetched live after the promote: served sha endpoint equals the reviewed sha, the live player page carries that sha, the live ref reads back equal to it, and the reference still is rendered from the live player at that sha.",
+   "key": "live_proof",
+   "value": [
+    "served_sha_equals_reviewed",
+    "live_url_carries_sha",
+    "ls_remote_live_ref_equals_reviewed",
+    "ref_still_from_live_player"
+   ],
+   "status": "proposed",
+   "source": "proposed, Ravi 2026-12-15 fix-bind w2 (LIVE-PROMOTE v6 context names a structure live-proof key, missing = STOP at mint; values mirror its deliverable and step 3; for Hadi with the set)"
   }
  ]
 }

@@ -7,4 +7,5 @@ Score = L (likelihood a real instance hits it, 1–5) × I (impact, 1–5). Init
 
 Format: `- [L×I=score] class · why · source` then the finding text.
 
-_No DO LATER findings recorded yet._
+- [L2×I3=6] fill mapping · jobs.py mint refuses an unfilled token, so no wrong value can seal; a minter that matches by name stalls once and maps it · fix-bind w2 Ravi 2026-12-15 (re-verified on current file; was FINDING_QUALITY §7 DO NOW candidate, HARDENING.archive-20261215-1835.md#L44)
+  fill pulse_spacing_min_s vs standard key pulse_min_spacing_s (V15): the mapping is not stated anywhere in the type (grep -c 'pulse_min_spacing_s|V15' MG-EFFECT.md = 0, exit 1); step 1 says only 'resolve every placeholder from plan row/standards'; blend_allowlist vs effect_blend_allow (V28) is likewise unstated (MG-EFFECT v4)

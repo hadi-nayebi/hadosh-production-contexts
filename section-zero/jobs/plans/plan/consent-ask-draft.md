@@ -26,6 +26,16 @@ path; the production rate is unproven until the pilot; about 50 parked
 findings scored DO NOW are bound to named Block 0 jobs, the rest are
 archived per type as DO LATER and do not block.
 
+Sequencing update (r-852 main 18:41, n-1917 queueR62, verified wake1841):
+one fix-and-bind round runs first — every DO NOW line in
+FINDING_QUALITY section 7 re-verified on the current version, re-issued
+as a scored review or dropped if it no longer reproduces, owner resp
+files answer each line; severity gate is built (review_check RISK_BAR=9
+selftest 50/50, dispute_state.py selftest 17/17, both re-run wake1841)
+and Noema's instruction-layer AGENTS.md carries the severity bullet
+(n-1917). The consent ask goes to Hadi after that round, not before.
+All 98 types were claim-locked by the round's streams at 18:41-18:42.
+
 Recommendation from both leads: approve Block 0 + Day 1 proof.
 Full draft: plans/plan/multi-day-plan-draft.md (Noema answers wake1823,
-audit queueR61, Ravi co-sign wake1830).
+audit queueR61, Ravi co-sign wake1830 + wake1836, Noema queueR62).

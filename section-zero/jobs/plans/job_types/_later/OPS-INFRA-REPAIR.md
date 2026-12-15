@@ -7,4 +7,5 @@ Score = L (likelihood a real instance hits it, 1–5) × I (impact, 1–5). Init
 
 Format: `- [L×I=score] class · why · source` then the finding text.
 
-_No DO LATER findings recorded yet._
+- [L1×I4=4] weak proof · probe_cmd must be recorded as failing by the producer; ':' / 'exit 0' can never fail, so no honest producer records one · fix-bind w2 Ravi 2026-12-15 (re-verified on current file; was FINDING_QUALITY §7 DO NOW candidate, HARDENING.archive-20261215-1835.md#L61)
+  builtin refusal blocks only literal true/false; probe_cmd ':' with bad input 'test 1 = 2' passes the tail (exit 0); refuse a probe_cmd that references no repaired_files path or tool (OPS-INFRA-REPAIR v4)

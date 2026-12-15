@@ -7,4 +7,5 @@ Score = L (likelihood a real instance hits it, 1–5) × I (impact, 1–5). Init
 
 Format: `- [L×I=score] class · why · source` then the finding text.
 
-_No DO LATER findings recorded yet._
+- [L3×I2=6] weak proof · honest step 3 runs jobs.py invalidate and lists real ids; source-sha fan-out by OPS-INSTANCE-CREATE is a second guard · fix-bind w2 Ravi 2026-12-15 (re-verified on current file; was FINDING_QUALITY §7 DO NOW candidate, HARDENING.archive-20261215-1835.md#L10)
+  deliverable 4 voice dependents test matches ONSETS/AUDIO-LINK by substring (planted dependents ['not-ONSETS-x','fake-AUDIO-LINK-y'] exit 0); bind to the instance ids jobs.py invalidate printed (AUD-EDIT v4)

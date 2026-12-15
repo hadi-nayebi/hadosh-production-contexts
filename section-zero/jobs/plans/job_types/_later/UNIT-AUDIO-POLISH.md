@@ -7,4 +7,5 @@ Score = L (likelihood a real instance hits it, 1–5) × I (impact, 1–5). Init
 
 Format: `- [L×I=score] class · why · source` then the finding text.
 
-_No DO LATER findings recorded yet._
+- [L3×I2=6] weak proof · duplicate records now refused (exit 1, dropped); exact float equality refuses a rounded before/after (0.3 vs 0.30000000000000004 exit 1) = noisy refusal, worker refixes once; extra record fields pass (cosmetic); fixbind-w1 2026-12-15 · _plan_jobs/HARDENING.archive-20261215-1835.md#L68
+  > UNIT-AUDIO-POLISH: duplicate pause records pass; float equality refuses rounded records; extra record fields allowed.

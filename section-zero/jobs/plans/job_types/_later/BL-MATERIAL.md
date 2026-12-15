@@ -7,4 +7,5 @@ Score = L (likelihood a real instance hits it, 1–5) × I (impact, 1–5). Init
 
 Format: `- [L×I=score] class · why · source` then the finding text.
 
-_No DO LATER findings recorded yet._
+- [L2×I3=6] edge · step 2 already HELDs a texture with no provenance and deliverables recompute texture shas, so the gap is an early mint that stalls, not bad data · fix-bind w2 Ravi 2026-12-15 (re-verified on current file; was FINDING_QUALITY §7 DO NOW candidate, HARDENING.archive-20261215-1835.md#L17)
+  ready_when gates only on BL-MODEL; the texture producer type(s) are named only in inputs ('IMG producer rows'), not as DONE-at-sha in ready_when (grep IMG in ready_when exit 1) (BL-MATERIAL v5)

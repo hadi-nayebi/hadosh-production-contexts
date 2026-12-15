@@ -1,0 +1,158 @@
+[
+ {
+  "job_id": "TLDR-1841a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-854.md",
+   "jobs/ctx/TLDR-1841a.md",
+   "plan/consent-ask-draft.md"
+  ],
+  "deletes": [],
+  "lines_added": 53,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "wake1841: n-1917 verified, gate ids, consent sequencing; r-854",
+  "enqueued_at": 1797378291.5795171
+ },
+ {
+  "job_id": "TLDR-1846w2a",
+  "author": "ravi",
+  "files": [
+   "context/STANDARDS.draft.json",
+   "job_types/_claims/locks/BL-MATERIAL.review.v5.lock",
+   "job_types/_claims/locks/LIVE-PROMOTE.review.v6.lock",
+   "jobs/ctx/TLDR-1846w2a.md"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "fix-bind w2: STANDARDS V37 colour_standard + S20 live_proof (proposed) closes BL-MATERIAL/LIVE-PROMOTE missing-standard lines",
+  "enqueued_at": 1797378310.815752
+ },
+ {
+  "job_id": "TLDR-1846w1a",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/UNIT-FILL-PDF.review.v5.lock",
+   "job_types/_claims/locks/UNIT-FILL-PDF.review.v5.lock.expired-20261215T234118430677",
+   "job_types/_reviews/UNIT-FILL-PDF-ravi-r6.md",
+   "jobs/ctx/TLDR-1846w1a.md"
+  ],
+  "deletes": [],
+  "lines_added": 44,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "fixbind-w1: UNIT-FILL-PDF ravi r6 change \u2014 scene key conflict with SCENE-CREATE (L4xI3=12) + missing SCENE-CREATE producer in ready_when (L3xI3=9)",
+  "enqueued_at": 1797378358.3388193
+ },
+ {
+  "job_id": "TLDR-1846w1b",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/JSON-CHECK.review.v5.lock",
+   "job_types/_claims/locks/SCHEMA-CHANGE.review.v6.lock",
+   "job_types/_claims/locks/SCHEMA-MIGRATE.review.v5.lock",
+   "job_types/_claims/locks/UNIT-APPLY.review.v5.lock",
+   "job_types/_claims/locks/UNIT-AUDIO-POLISH.review.v6.lock",
+   "job_types/_claims/locks/UNIT-SYNC-PDF.review.v5.lock",
+   "job_types/_later/JSON-CHECK.md",
+   "job_types/_later/SCHEMA-CHANGE.md",
+   "job_types/_later/SCHEMA-MIGRATE.md",
+   "job_types/_later/UNIT-APPLY.md",
+   "job_types/_later/UNIT-AUDIO-POLISH.md",
+   "job_types/_later/UNIT-SYNC-PDF.md",
+   "jobs/ctx/TLDR-1846w1b.md"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "fixbind-w1: re-verified 10 candidate lines on 6 Noema JSON types \u2014 2 dropped, rest minor, parked in _later with corrected scores",
+  "enqueued_at": 1797378366.758989
+ },
+ {
+  "job_id": "TLDR-1846w2b",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/BL-MODEL.review.v5.lock",
+   "job_types/_reviews/BL-MODEL-ravi-r6.md",
+   "jobs/ctx/TLDR-1846w2b.md"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "fix-bind w2: BL-MODEL-ravi-r6 change (found licence not bound to S4 licence_allow, L3xI4=12)",
+  "enqueued_at": 1797378376.7421463
+ },
+ {
+  "job_id": "TLDR-1846w2c",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/AUD-EDIT.review.v4.lock",
+   "job_types/_claims/locks/AUD-VOICE-TAKE.review.v5.lock",
+   "job_types/_claims/locks/BL-ANIMATE.review.v5.lock",
+   "job_types/_claims/locks/MG-EFFECT.review.v4.lock",
+   "job_types/_claims/locks/MG-ELEMENT.review.v5.lock",
+   "job_types/_claims/locks/MG-LABEL.review.v5.lock",
+   "job_types/_claims/locks/MG-RIG.review.v5.lock",
+   "job_types/_claims/locks/OPS-INFRA-REPAIR.review.v4.lock",
+   "job_types/_claims/locks/OPS-INSTANCE-CREATE.review.v4.lock",
+   "job_types/_claims/locks/OPS-SELF-MAINT.review.v5.lock",
+   "job_types/_claims/locks/OPS-TLDR.review.v6.lock",
+   "job_types/_claims/locks/PDF-APPLY.review.v6.lock",
+   "job_types/_claims/locks/PUBLISH-PACK.review.v6.lock",
+   "job_types/_claims/locks/VID-FIND.review.v6.lock",
+   "job_types/_later/AUD-EDIT.md",
+   "job_types/_later/BL-MATERIAL.md",
+   "job_types/_later/LIVE-PROMOTE.md",
+   "job_types/_later/MG-EFFECT.md",
+   "job_types/_later/MG-LABEL.md",
+   "job_types/_later/OPS-INFRA-REPAIR.md",
+   "job_types/_later/OPS-INSTANCE-CREATE.md",
+   "job_types/_later/OPS-SELF-MAINT.md",
+   "job_types/_later/PDF-APPLY.md",
+   "jobs/ctx/TLDR-1846w2c.md"
+  ],
+  "deletes": [],
+  "lines_added": 46,
+  "lines_removed": 21,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "fix-bind w2: 10 minor lines parked in _later with re-verified scores; locks for w2 types",
+  "enqueued_at": 1797378378.9405215
+ },
+ {
+  "job_id": "SWEEP-1847",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261215-1844__liaison__1844.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

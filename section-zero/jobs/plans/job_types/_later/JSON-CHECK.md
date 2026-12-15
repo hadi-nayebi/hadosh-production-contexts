@@ -9,3 +9,7 @@ Format: `- [L×I=score] class · why · source` then the finding text.
 
 - [L2×I3=6] other contract/wording · real but narrow; caught when the job runs · _plan_jobs/HARDENING.archive-20261215-1835.md#L40
   > JSON-CHECK v4 — step 2 cites V1 as "visual player-safe" but V1 is the 13-arrows rule; cite V6 / the real player-safe id (ravi-rev-2, 2026-12-15 15:00)
+- [L2×I4=8] weak proof · empty_play deliverable still writes fixed /tmp/jsoncheck-unit.json and -standards.json (bound now uses per-instance dir); clobber needs two checkers inside the ~0.2 s git-show→read window; fixbind-w1 2026-12-15 · _plan_jobs/HARDENING.archive-20261215-1835.md#L39
+  > JSON-CHECK v4 — bound/empty_play write fixed /tmp/jsoncheck-*.json paths; two parallel checkers clobber each other; use mktemp -d per run (ravi-rev-2, 2026-12-15 15:00)
+- [L2×I3=6] weak proof · player now resolved relative to container_checks.py (not cwd) but is the working-tree player, not the blob at submitted_sha; a newer player is what live runs anyway; fixbind-w1 2026-12-15 · _plan_jobs/HARDENING.archive-20261215-1835.md#L41
+  > JSON-CHECK v4 — empty_play resolves plans/context/compartment_player.js relative to cwd (working tree), not the player blob at submitted_sha; pin the player sha too (ravi-rev-2, 2026-12-15 15:00)

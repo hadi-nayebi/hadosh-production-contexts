@@ -7,4 +7,5 @@ Score = L (likelihood a real instance hits it, 1–5) × I (impact, 1–5). Init
 
 Format: `- [L×I=score] class · why · source` then the finding text.
 
-_No DO LATER findings recorded yet._
+- [L2×I4=8] weak proof · step 3 runs jobs.py invalidate explicitly; a forgotten transitive dependent leaves a stale instance running on the old sha, but one honest run rarely skips the whole step · fix-bind w2 Ravi 2026-12-15 (re-verified on current file; was FINDING_QUALITY §7 DO NOW candidate, HARDENING.archive-20261215-1835.md#L60)
+  invalidated[] completeness: an empty list after a source change passes (planted {"invalidated":[]} exit 0); compare against jobs.py invalidate output or instance files now INVALIDATED (OPS-INSTANCE-CREATE v4)

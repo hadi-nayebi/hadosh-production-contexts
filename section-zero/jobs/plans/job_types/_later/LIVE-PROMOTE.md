@@ -7,4 +7,7 @@ Score = L (likelihood a real instance hits it, 1–5) × I (impact, 1–5). Init
 
 Format: `- [L×I=score] class · why · source` then the finding text.
 
-_No DO LATER findings recorded yet._
+- [L2×I2=4] weak proof · the same check re-curls the live sha endpoint and page at check time, so a stale fetched_at alone cannot seal a wrong sha · fix-bind w2 Ravi 2026-12-15 (re-verified on current file; was FINDING_QUALITY §7 DO NOW candidate, HARDENING.archive-20261215-1835.md#L52)
+  fetched_at only checked 'not after now'; a record with fetched_at 2020-01-01 passes that fragment (exit 0); bound it to >= claimed_at (LIVE-PROMOTE v6)
+- [L2×I3=6] missing std · S20 live_proof now exists (proposed, fix-bind w2); the context still says 'live-proof key' without naming it, so a strict minter can stall · fix-bind w2 Ravi 2026-12-15 (re-verified on current file; was FINDING_QUALITY §7 DO NOW candidate, HARDENING.archive-20261215-1835.md#L53)
+  name the standard key literally in context: structure S20 live_proof (LIVE-PROMOTE v6)
