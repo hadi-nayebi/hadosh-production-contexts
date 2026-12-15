@@ -1,0 +1,60 @@
+[
+ {
+  "job_id": "TLDR-1857-1214",
+  "author": "ravi",
+  "files": [
+   "context/reports/DASH-ESC-CLAIM-1816.md",
+   "context/reports/TLDR-1857-1214.md",
+   "jobs/ctx/56867.md",
+   "jobs/ctx/TLDR-1857-1214.md"
+  ],
+  "lines_added": 105,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "DASH-ESC-CLAIM-1816.md": [
+    0,
+    343
+   ],
+   "TLDR-1857-1214.md": [
+    0,
+    544
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: 2400/53088/41451/53008/56867 repairs L-858 chart1906"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review TLDR-1857-1214 REV-1913-1214",
+  "enqueued_at": 1797293364.817273
+ },
+ {
+  "job_id": "SYNC-MERGE-1959",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3279.md",
+   "jobs/ctx/56018.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1959",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-06/slot_v2/_t_bake.py"
+  ],
+  "lines_added": 622,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
