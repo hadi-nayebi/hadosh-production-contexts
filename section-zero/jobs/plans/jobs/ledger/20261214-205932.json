@@ -1,0 +1,41 @@
+[
+ {
+  "job_id": "ESC-ALARM-DASH-FLAG-20261214-1744-3",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-ALARM-DASH-FLAG-20261214-1744-3.md",
+   "jobs/ctx/61129.md",
+   "jobs/ctx/61176.md"
+  ],
+  "lines_added": 115,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-ALARM-DASH-FLAG-20261214-1744-3.md": [
+    0,
+    791
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: ack dash-flag-20261214-1744-3 exact-id dispatcher-ack-20261214-2028 row59896"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "learning-2043 reviews 59896/61129/61176/41731 eff-yes + hq_append list-re token fix L-870",
+  "enqueued_at": 1797298124.7651546
+ },
+ {
+  "job_id": "SYNC-MERGE-2059",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11236.md",
+   "jobs/ctx/59073.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ }
+]
