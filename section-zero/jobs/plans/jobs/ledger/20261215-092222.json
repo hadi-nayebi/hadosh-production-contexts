@@ -1,0 +1,39 @@
+[
+ {
+  "job_id": "TLDR-0916",
+  "author": "ravi",
+  "files": [
+   "core/jobs/plan_check.py",
+   "hq/inbox_ravi/r-722.md",
+   "job_types/_writer/specs_ravi_asset1.json",
+   "job_types/asset/ASSET-PLAN.md",
+   "jobs/ctx/TLDR-0916.md"
+  ],
+  "lines_added": 124,
+  "lines_removed": 40,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "r-722 + plan_check r2 fixes + ASSET-PLAN v4",
+  "enqueued_at": 1797344394.4252264
+ },
+ {
+  "job_id": "SWEEP-0922",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "hq/NOEMA_NEXT.md",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 673,
+  "lines_removed": 671,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

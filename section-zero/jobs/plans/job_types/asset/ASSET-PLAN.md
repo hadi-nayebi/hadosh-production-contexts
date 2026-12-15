@@ -3,7 +3,7 @@ type_id: ASSET-PLAN
 title: "List every asset a stamped unit PDF needs, one row per asset with its producing type"
 group: asset
 subgroup: plan
-version: 3
+version: 4
 status: draft-for-review
 kind: atomic
 children: []
@@ -16,18 +16,18 @@ pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other cl
 do_not_pick_when: "unit PDF not stamped 80; an asset plan for this unit on this PDF sha already exists; unit locked at stage 100 and this is not an A/B instance"
 inputs: ["the unit PDF @sha (stamp-80 or final)", "asset registry @sha", "unit transcript/narration (sound cues)", "video + unit standards{}", "re-plan only: prior plan + stamp-80 PDF @sha + final PDF @sha"]
 output: "one asset plan file for the unit with header unit/pdf_sha/registry_sha: every asset the PDF shows or the narration needs, each row = id, medium (audio|image|video|blender|motion|data), role, cite p<page>.<panel> (or cue:<beat_id> for a sound cue with no panel), and exactly one of producing type id or reuse:<registry id> for an approved registered asset that fits"
-estimated_minutes: 10
-size_bucket: 10
-kill_at_minutes: 20
+estimated_minutes: 12
+size_bucket: 20
+kill_at_minutes: 40
 reviewer: "non-maker"
 review_method: "plan_check passes; a non-maker (reviewer lane, paid by the review instance, not this job) walks the PDF panel by panel and names any visible element with no plan row (miss = REJECTED)"
 film_or_system: film
 skills_to_load: []
 standards_groups: ["visual", "audio", "structure"]
-instance_fill: ["scope.unit", "source=[unit PDF @sha, asset registry @sha]", "target_files=[<asset_plan>, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "resolve={unit_pdf, asset_registry, asset_plan, lead_inbox}"]
+instance_fill: ["scope.unit", "source=[unit PDF @sha, asset registry @sha, unit transcript @sha; re-plan adds prior plan + stamp-80 and final PDF shas]", "target_files=[<asset_plan>, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "target_paths=[] (empty by design: the plan file is newly created)", "resolve={unit_pdf, asset_registry, asset_plan, lead_inbox, unit, pdf_sha, registry_sha}"]
 info_flow: "PDF->assets"
 compartment: unit
-deliverables: [{"kind": "file", "path": "<asset_plan>", "check": "python3 plans/core/jobs/plan_check.py <asset_plan> <asset_registry> plans/job_types"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "file", "path": "<asset_plan>", "check": "python3 plans/core/jobs/plan_check.py <asset_plan> <asset_registry> plans/job_types --expect-unit <unit> --expect-pdf-sha <pdf_sha> --expect-registry-sha <registry_sha>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -73,13 +73,13 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 ## 3. Steps (stamp each step's start time in the job file)
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
 2. Record the fresh head sha and the PDF/registry shas in the plan header (1 min).
-3. Walk every panel; write one row per visible element and per sound cue, with cite (5 min). Background/void rows follow standard V6; sound-cue rows follow A3.
-4. Match each row against the registry: reuse only an approved asset whose role fits; otherwise name the producing type (3 min).
-5. Run plan_check; hand to the lead (1 min).
+3. Walk every panel; write one row per visible element and per sound cue, with cite (6 min). Background/void rows follow standard V6; sound-cue rows follow A3.
+4. Match each row against the registry: reuse only an approved asset whose medium and role fit; otherwise name the producing type (3 min).
+5. Run plan_check with the expected header; hand to the lead (2 min).
 6. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
-- Commit touches exactly `target_files`; the JSON diff stays inside `target_paths`; no key added or removed.
+- Commit touches exactly `target_files`; `target_paths` is empty by design (the plan file is newly created).
 - header names unit, pdf_sha, registry_sha
 - every panel element and sound cue has a row
 - ids unique
@@ -87,10 +87,10 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 5. Report + git stamp
 Subject: `<instance_id> asset plan written`
-Trailers: `Job-Type: ASSET-PLAN@v3` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: ASSET-PLAN@v4` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.
-- Kill at 20 min from claim: stop, never merge partial work; OPS-QUEUE-REPAIR finds the step and cause, something changes, then reactivate (never unchanged). Killed twice → ESCALATED.
+- Kill at 40 min from claim: stop, never merge partial work; OPS-QUEUE-REPAIR finds the step and cause, something changes, then reactivate (never unchanged). Killed twice → ESCALATED.
 - Review no → REJECTED, `<id>-R` for a different worker. Second failure → ESCALATED (type vs input).
 - A PDF panel is ambiguous about what is shown: HELD on PDF-APPLY for that panel, never guess the asset.

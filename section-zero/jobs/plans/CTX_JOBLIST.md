@@ -1,4 +1,4 @@
-# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-15 13:23 UTC). Do not edit; edit the job file.
+# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-15 14:18 UTC). Do not edit; edit the job file.
 | # | beat | pass | state |
 |---|---|---|---|
 | 0000 | B036-B050 | CLK-ALL | done 12:08 CLK-ALL (B036–B048 measured, B049 start only, B050 remaining) |
@@ -4359,7 +4359,7 @@
 | 6069 | B054 | GAPCLOSE | done 12:20 TLDR-0842-R |
 | 6070 | B036 | GAPCLOSE | done 12:52 TLDR-0857 |
 | 6071 | B036 | REVIEW | done 22:49 REVIEW-TLDR-0857 |
-| 6072 | B051 | MANIFESTO | done 12:52 MANIFESTO-0900 |
+| 6072 | B051 | MANIFESTO | done 09:04 MANIFESTO-0900 |
 | 6073 | B055 | CONVERGE | done 12:52 CONVERGE-0905 |
 | 6074 | b066-070 | STD-T | done 09:17 STD-T-b066-070-R |
 | 6075 | B086 | ATOM | done 23:54 ATOM-B086-LABEL-CAP |
@@ -4373,7 +4373,7 @@
 | 6083 | B080+B081+B086e+B092a | CTXREV | done 09:22 GAPCLOSE-STALE-STAMPS-0920 |
 | 6084 | ALL | CTXREV | done 09:22 REVIEW-CTXREV-0920 |
 | 6085 | B048 | TX | done 01:34 TX-B048-R |
-| 6086 | B065 | GAPCLOSE | done 12:52 TLDR-0912 |
+| 6086 | B065 | GAPCLOSE | done 09:13 TLDR-0912 |
 | 6087 | B093 | GAPCLOSE | done 12:52 TLDR-0927 |
 | 6088 | B093 | REVIEW | done 22:49 REVIEW-TLDR-0927 |
 | 6089 | B093 | CONVERGE | done 09:36 CONVERGE-0935 |
@@ -7346,3 +7346,5 @@
 | 68410 | ALL | ESC | pending 07:27 ESC-ALARM-LIAISON-ESC-0643-1215 |
 | 68450 | - | ESC | pending 07:45 ESC-LIAISON-0743 |
 | 68490 | - | OPS | pending 08:14 ESC-LIAISON-0813 |
+| 68530 | - | OPS | pending 08:45 ESC-LIAISON-0843 |
+| 68577 | ALL | ESC | pending 08:59 ESC-ALARM-LIAISON-ESC-0813-1215 |
