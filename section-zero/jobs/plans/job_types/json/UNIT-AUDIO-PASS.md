@@ -25,6 +25,10 @@ film_or_system: film
 skills_to_load: []
 standards_groups: ["audio", "structure"]
 instance_fill: ["scope.unit", "target_files=[unit-NN.json]", "target_paths=[/audio_line_status]  # parent writes only its own status; beat paths belong to the children", "depends_on_instances=<all children>"]
+info_flow: "assets->JSON"
+compartment: unit
+deliverables: [{kind: json_path, path: "<unit_json>#/audio_line_status", check: "every child DONE; check_all.py 0 findings"}, {kind: hq_note, path: "<inbox>", check: "test -f"}]
+hadi_verdict: false
 git_schema: {submit: {after: every_child_DONE, refuses: [child_paths_written]}}  # composite: writes only its own /audio_line_status
 written_by: Ravi
 reviewed_by: ""
