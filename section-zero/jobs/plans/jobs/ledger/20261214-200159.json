@@ -1,0 +1,57 @@
+[
+ {
+  "job_id": "ESC-LIAISON-1743",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/56646.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "liaison brief n-1585 exact-errors + n-1582 flaws + n-1583 v36 ack; rows 56566/56606; v36 bookkeeping",
+  "enqueued_at": 1797288562.696863
+ },
+ {
+  "job_id": "SYNC-MERGE-2001",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/41451.md",
+   "jobs/ctx/41491.md",
+   "jobs/ctx/56018.md",
+   "jobs/ctx/56352.md",
+   "jobs/ctx/57749.md",
+   "jobs/ctx/59026.md"
+  ],
+  "lines_added": 80,
+  "lines_removed": 30,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2001",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/STATS.csv",
+   "context/jobstats.py",
+   "context/jobviews.py",
+   "context/units/unit-06/slot_v2/slot_v2.py",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 777,
+  "lines_removed": 677,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 8 drifted text files"
+ }
+]

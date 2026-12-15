@@ -165,7 +165,21 @@ def main():
     lost = [k for k in so if _norm(k[0]) not in {_norm(n[0]) for n in sn} and k[0] not in _phjobs]
     if _phjobs - {n[0] for n in sn}: print('dropping placeholder STATS rows:', sorted(_phjobs - {n[0] for n in sn})[:10])
     if lost or len(rows) < len(old_rows):
-        print('REFUSING to write: STATS rows would be lost or job rows lost; fix job files first', lost[:5]); sys.exit(1)
+        # FIX-STATS-LOSS-1827: name the owner of each lost STATS row (from its job
+        # file front matter) so the refusal is actionable, not an anonymous tuple.
+        _owners = {}
+        if lost:
+            _want = {_norm(k[0]) for k in lost}
+            for _p in sorted(glob.glob(D + '*.md')):
+                _fm, _ = parse(_p)
+                if _norm(_fm.get('id', '')) in _want:
+                    _owners[_norm(_fm.get('id', ''))] = (
+                        f"owner={_fm.get('owner') or 'none'} row={_fm.get('row', '?')} "
+                        f"file=plans/jobs/ctx/{os.path.basename(_p)}")
+        _named = [f"{k[0]} ({_owners.get(_norm(k[0]), 'owner=unknown, no job file with this id')})"
+                  for k in lost[:5]]
+        print('REFUSING to write: STATS rows would be lost or job rows lost; fix job files first',
+              _named, f'joblist rows old={len(old_rows)} new={len(rows)}'); sys.exit(1)
     os.makedirs(BACK, exist_ok=True); ts = datetime.datetime.now(datetime.timezone.utc).strftime('%H%M%S')  # UTC, row 2333: no naive now() stamps
     shutil.copy(P + 'CTX_JOBLIST.md', f'{BACK}CTX_JOBLIST-{ts}.md'); shutil.copy(P + 'context/STATS.csv', f'{BACK}STATS-{ts}.csv')
     open(P + 'CTX_JOBLIST.md', 'w').write(jl); open(P + 'context/STATS.csv', 'w').write(sc)

@@ -9,6 +9,11 @@
 import bpy, math, sys, random, json, os
 from mathutils import Vector, Matrix, Euler
 
+# SPEED (SLOT-SCENE-CACHE-1950, measured 2026-12-14): building the scene costs ~4 s; the slow part was Cycles
+#   "Initializing" (~46 s at 480x270x8) = motion blur re-evaluating the whole depsgraph at 7 motion steps per object.
+#   Stills where nothing moves inside the shutter (rest f1, landed f72, close-ups) now render with motion blur OFF
+#   automatically (pixel-identical: mean diff 0.0007/255); moving frames (spin, anim) keep it. SLOT_MBLUR=0/1 forces.
+#   Bevel/boolean modifiers are baked once before rendering (SLOT_BAKE=0 disables). See README_CACHE.md.
 argv = sys.argv[sys.argv.index('--') + 1:]
 OUT, MODE = argv[0], argv[1]
 RW = int(argv[2]) if len(argv) > 2 else 1920
@@ -540,6 +545,13 @@ for piv in reels:
 lfc = LP.animation_data.action.fcurves[0].keyframe_points
 lfc[3].interpolation = 'BACK'; lfc[3].easing = 'EASE_OUT'; lfc[3].back = 1.6
 
+# SLOT-SCENE-CACHE-1950: bake bevel/boolean modifiers once so motion steps don't re-run EXACT booleans.
+if os.environ.get("SLOT_BAKE", "1") == "1":
+    _dg = bpy.context.evaluated_depsgraph_get()
+    for _o in [o for o in bpy.data.objects if o.type == 'MESH' and len(o.modifiers)]:
+        _me = bpy.data.meshes.new_from_object(_o.evaluated_get(_dg), preserve_all_data_layers=True, depsgraph=_dg)
+        _o.modifiers.clear(); _o.data = _me
+
 # ---------------- render settings ----------------
 sc.render.engine = 'CYCLES'; cy = sc.cycles
 cy.device = 'CPU'; cy.samples = SPP; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.015
@@ -554,7 +566,19 @@ for _o in bpy.data.objects:
 sc.render.image_settings.file_format = 'PNG'
 
 def still(f, name):
-    sc.frame_set(f); sc.render.filepath = os.path.join(OUT, name); bpy.ops.render.render(write_still=True)
+    _auto_mblur(f); sc.frame_set(f); sc.render.filepath = os.path.join(OUT, name); bpy.ops.render.render(write_still=True)
+
+def _moving(f):   # does any animated object move inside the shutter around frame f?
+    anim = [o for o in bpy.data.objects if o.animation_data and o.animation_data.action]
+    def mats(t):
+        sc.frame_set(int(t), subframe=t - int(t)); return [o.matrix_world.copy() for o in anim]
+    a, b = mats(f - 0.5), mats(f + 0.5)
+    return any(max(abs(x - y) for rx, ry in zip(ma, mb) for x, y in zip(rx, ry)) > 1e-6 for ma, mb in zip(a, b))
+
+def _auto_mblur(f):
+    force = os.environ.get('SLOT_MBLUR')
+    sc.render.use_motion_blur = (force == '1') if force in ('0', '1') else _moving(f)
+    print('SLOT motion blur', 'ON' if sc.render.use_motion_blur else 'OFF', 'at frame', f)
 
 def probe():
     from bpy_extras.object_utils import world_to_camera_view
@@ -602,6 +626,7 @@ elif MODE == 'still4':
     cam.constraints.clear(); cam.data.lens = float(os.environ.get('SLOT_CLOSE_LENS', 85))
     dist = float(os.environ.get('SLOT_CLOSE_DIST', 3.0))
     cam.location = (wc.x - 0.0, wc.y - dist, wc.z + 0.04); cam.rotation_euler = (math.radians(90), 0, 0)
+    _auto_mblur(72); sc.frame_set(72)
     sc.render.filepath = os.path.join(OUT, 'frame_4_landed_closeup.png'); bpy.ops.render.render(write_still=True)
 elif MODE == 'close3':
     cam.location = (1.6, -4.6, 2.05); tgt.location = (2.05, 0.6, 1.12); cam.data.lens = 35
