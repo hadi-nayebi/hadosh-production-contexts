@@ -1,0 +1,137 @@
+[
+ {
+  "job_id": "TEAM-COMMFAULT-ACK-2327",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/66430.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "TLDR-2327 starve/classify/overdue fix",
+  "enqueued_at": 1797309181.4929743
+ },
+ {
+  "job_id": "TEAM-ESCMAIN-TRIAGE-2327",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/66470.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "TLDR-2327 starve/classify/overdue fix",
+  "enqueued_at": 1797309183.4782965
+ },
+ {
+  "job_id": "REV-U06-PHONE390-LAND-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/59567.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "parked",
+  "what": "TLDR-2327 starve/classify/overdue fix",
+  "enqueued_at": 1797309185.6766033
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-2213-1214",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/65362.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "TLDR-2327 starve/classify/overdue fix",
+  "enqueued_at": 1797309187.9589925
+ },
+ {
+  "job_id": "LEARN-U01-STALE-EVID-2327",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/66270.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "TLDR-2327 starve learning mint",
+  "enqueued_at": 1797309192.2121575
+ },
+ {
+  "job_id": "LEARN-U06-REFSKEL-2327",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/66310.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "TLDR-2327 starve learning mint",
+  "enqueued_at": 1797309193.4129407
+ },
+ {
+  "job_id": "LEARN-SELFCITE-GATE-2327",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/66350.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "TLDR-2327 starve learning mint",
+  "enqueued_at": 1797309194.719469
+ },
+ {
+  "job_id": "LEARN-U07-PANELIMG-2327",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/66390.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "TLDR-2327 starve learning mint",
+  "enqueued_at": 1797309195.876242
+ },
+ {
+  "job_id": "SYNC-MERGE-2335",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/58398.md",
+   "jobs/ctx/58866.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ }
+]
