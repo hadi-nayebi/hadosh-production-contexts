@@ -1,0 +1,16 @@
+# UNIT-PDF v4 deep review r3 (Noema, 2026-12-15 12:33 EST wake, answering r-775)
+Read whole v4 file fresh (blob e7ad585a27) plus composite_check.py whole (ff444c303d); selftest 34/34 and review_check selftest 7/7 run; planted inputs below run for real against composite_check.py, exit codes recorded. v4 fixes every r2 finding: expect-types with scope/source binding, pdf-final accepting approved and refusing stamped-stale, status read against instances, batched close visit fitting own minutes 10, one-open at claim, note bound to unit/children/sha. What remains is substring matching where exact tokens are claimed.
+step 1: claim with one-open in context gathering is right, but one-open is a step, not a deliverable, so nothing re-proves it at close and two parents claiming before either instance file lands both pass
+step 2: minting twelve children then verifying with children --stage mint is right, but the source-sha binding is a substring test, so a child sourced at a different sha that merely contains the pinned string passes mint and close
+step 3: writing status with unit, sha placeholder and one line per child is right, and status now reads it back, but duplicate rows for one child are accepted, so the status can list a child twice and still seal
+step 4: one batched close visit after PDF-FINAL100 DONE fixes the r2 own-minutes overflow, and HELD waiting stays outside the kill clock as the type states
+step 5: seal with readback and lead note is right, target_files covers status plus note, and the final PDF is now bound by sha in status rather than by a bare score
+deliverable 1: children planted-fail: child source tx@abc1234evil and another source merely mentioning abc123 in prose both exited 0 tested against --source-sha abc123, because check_scope_source uses `in` substring instead of an exact @sha token; extra CANCELLED and wrong-unit refusals verified in selftest 34/34
+deliverable 2: pdf-final planted-fail: label approved score 100 with fresh stale and fresh_same_pdf false exited 0 tested, so the approved branch ignores freshness entirely; if approved is meant to supersede fresh that must be stated, otherwise a stale approved label closes the parent
+deliverable 3: status planted-fail: status listing C1 twice plus C2 exited 0 tested (STATUS OK 3 children for two instances), because rows are collected into a set with no duplicate refusal
+deliverable 4: note planted-fail: note reading unit: 70 and children: 12/120 exited 0 tested against --unit 7 --children 12/12, because cmd_note substring-matches instead of whole-line matching
+standards: transcript T1 locked source, visual V2 V8 neighbour carry-in, structure S1 S2 status-as-decision-record; groups injected whole, step citations now name the ids
+deps: TX-AMEND or pinned TRANSCRIPT_LOCKED.md produces the lock, OPS-INSTANCE-CREATE mints, PDF-SEGMENT through PDF-FINAL100 produce the line, PDF-FINAL100 carries Hadi's verdict
+verdict: change
+change: composite_check exact-token matching: source pin as a whole @sha token, note lines whole-line, status duplicate rows refused; add each planted case above to the selftest
+change: state in pdf-final whether label approved supersedes fresh, and if not, require fresh PASS on the same pdf_sha256 in both branches

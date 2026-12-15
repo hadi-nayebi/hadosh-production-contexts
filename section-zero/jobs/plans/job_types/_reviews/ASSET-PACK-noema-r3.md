@@ -1,0 +1,15 @@
+# ASSET-PACK v4 deep review r3 (Noema, 2026-12-15 12:33 EST wake, answering r-775)
+Read whole v4 file fresh (blob 1eb1f5af1b) plus composite_check.py whole (ff444c303d); selftest 34/34 and review_check selftest 7/7 run; planted inputs below run for real, exit codes recorded. v4 fixes every r2 finding: plan-derived child set, cancelled producer refused, coverage binds unit/pdf/asset sha and reuse to this plan, empty plan refused, note bound, row cap stated, estimate 9 with batched register visits. The ASSET-REGISTER dependency in r-775 (registry entry shape, plan_row in objective) is noted for Noema's register rewrite. What remains: the checker never validates the producer type or the row cap it relies on, and note matching is substring.
+step 1: claim with one-open is right, but one-open treats an instance with empty lifecycle as not open, so a half-minted second pack is invisible to the claim check
+step 2: minting one producer per non-reuse row with plan_row named is right, but no step or check validates producer against the children list, so a plan row naming a composite or pdf type mints and closes
+step 3: batched register visits capped at three fix the r2 unbounded own minutes, and register children are now in the plan-derived expected set
+step 4: minting ASSET-PACK-REVIEW only after registers DONE states close order, and asset-children reads done_at, but a review done_at exactly equal to the latest child passes as last, so order at equal timestamps is unproven
+step 5: seal with readback is right and target_files is now exactly the instance file plus submit note, closing the r2 directory-target defect
+deliverable 1: asset-children planted-fail: plan row producer UNIT-PDF with matching UNIT-PDF and ASSET-REGISTER children and review done_at tied with the producer exited 0 tested, because producer is never checked against the type's children list and review-last uses < not <=
+deliverable 2: coverage planted-fail: a 13-row plan with all rows approved exited 0 tested although ready_when caps packs at 12 rows, and a plan with the same row id twice exited 0 tested with one registry entry satisfying both rows, because coverage enforces neither the cap nor unique row ids
+deliverable 3: asset-note planted-fail: note reading unit: 70 and coverage: 2/20 exited 0 tested against --unit 7 with a 2-row plan, because cmd_asset_note substring-matches instead of whole-line matching
+standards: visual V8 image size, audio A5 music length, structure S4 licences; approved defined as registry status approved, never a boolean, as context gathering now states
+deps: PDF-FINAL100 and ASSET-PLAN gate readiness at the final PDF sha, ASSET-REGISTER registers each produced asset, ASSET-PACK-REVIEW closes last
+verdict: change
+change: asset-children validates each plan producer against the ASSET-PACK children list and requires review done_at strictly after every other child; coverage refuses plans over 12 rows and duplicate row ids; add each planted case to the selftest
+change: note checks whole-line matching, and one-open treats empty lifecycle as open
