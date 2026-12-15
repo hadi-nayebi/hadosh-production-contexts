@@ -22,6 +22,7 @@ kill_at_minutes: 20
 reviewer: "report_watch.py (machine) + Hadi"
 review_method: "report_watch flags: MINIMAL with claimable work, identical report twice, no history in 2× interval, FULL with zero output; any flag = fault fixed same wake"
 film_or_system: system
+standards_groups: [structure]
 skills_to_load: ["spoken_audio"]
 instance_fill: ["scope.video", "target_files=[hidden_files/reports/HISTORY.jsonl, plans/job_instances/*]", "source=[day plan @sha]"]
 written_by: Ravi
