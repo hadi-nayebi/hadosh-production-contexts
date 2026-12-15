@@ -60,3 +60,25 @@ label (right edge/baseline) with a visible arrowhead or ring at the Y tip
 inside the fan, sized to survive 390px; flatten the label material (drop
 the mottled extrusion/dark shadow) and raise the blue label's luminance so
 all three read with equal weight. Re-render frame_3 + 390px and re-review.
+
+## Independent review — 2026-12-14 ~22:56 EST — reviewer independent-reviewer-58906b
+
+Scope: ONLY the three axis labels (price red / carrying green / time aboard blue), colour match to their X/Y/Z axes, placement/association, and legibility at phone width. Cabinet/chrome/glass/reel words not scored.
+Images opened: `frame_3_landed.png` (960x540), `frame_3_landed_390.png` (390x219), `crop_axes.png`.
+
+**Score: 8.5/10 — PASS (>=8)**
+
+What I see in the pixels:
+- **price (red):** Flat, uniform salmon-red label sitting immediately right of the horizontal red axis arrow tip, on the axis line's height. Colour clearly matches the red axis. Crisp and readable at 960 and still plainly readable at 390.
+- **carrying (green):** Flat, uniform bright-green label at upper left. The claimed fix is real: a thick, bright-green diagonal leader runs continuously in front of the fan and its top end touches the lower right of the final "g" of "carrying" (clear in `crop_axes.png`). Crucially it no longer vanishes at 390 — the diagonal and the word both survive the downscale and the association reads instantly.
+- **time aboard (blue):** Flat, uniform blue label centred above the vertical blue axis, arrow tip pointing up into the gap below the text. The blue is no longer dim — it holds against the near-black background at 960 and remains legible at 390, though it is still the lowest-contrast of the three.
+- **Mottling/emboss:** Gone. All three labels read as flat emissive text with even fill in the crop; no speckled or embossed shading remains.
+- **Phone width (390):** All three words are legible and each is unambiguously tied to its axis by colour plus line: red horizontal to "price", green diagonal to "carrying", blue vertical to "time aboard".
+
+Remaining faults (minor, none blocking):
+1. Line-weight inconsistency: the green carrying leader is noticeably thicker/heavier than the thin red and blue axes. It reads as a deliberate visibility fix and works, but the three axes do not quite look like one matched set.
+2. "carrying" sits very close to the left frame edge (only a few px of margin at 390), so any future crop/safe-area shift risks clipping it first.
+3. The lower third of the green leader and the lower blue axis are partly crossed/occluded by the fan arrows near the origin; association still reads from the clear upper segments, but the lines do not visually land cleanly on the origin dot the way the red axis does.
+4. At 390 the labels are small (especially two-word "time aboard"); legible, but with no headroom if the frame is shown smaller than full phone width.
+
+Verdict: prior 7/10 faults (carrying leader not reaching/vanishing at 390, mottled embossed labels, dim blue) are all verified fixed from the pixels. 8.5/10, PASS.

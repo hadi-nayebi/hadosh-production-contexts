@@ -1,0 +1,57 @@
+[
+ {
+  "job_id": "GATE-ACKDEBT-SHAPE-2242",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "jobs/ctx/65148.md",
+   "jobs/ctx/65188.md",
+   "jobs/ctx/65228.md"
+  ],
+  "lines_added": 60,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "TLDR-2242 ack-debt shape fix + 33 repairs + STARVE mints + L-878",
+  "enqueued_at": 1797306858.6839254
+ },
+ {
+  "job_id": "SYNC-MERGE-2259",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/58906.md",
+   "jobs/ctx/60518.md",
+   "jobs/ctx/63302.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 40,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2300",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-06/slot_v2/elements/AXIS_LABELS/CRITIQUE.md",
+   "context/units/unit-07/desc_v7.json",
+   "hq/team_ravi/context-20261214-2257__context__2257.md"
+  ],
+  "lines_added": 53,
+  "lines_removed": 20,
+  "beat_bytes": {
+   "CRITIQUE.md": [
+    3155,
+    5918
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
