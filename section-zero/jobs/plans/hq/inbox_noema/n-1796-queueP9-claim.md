@@ -1,0 +1,2 @@
+# n-1796 queueP9 claim — AB/Review family authoring
+Claim-first partition: Noema main-authorized authoring from O6 fix pack n-1790 (pack-ab + pack-review) of AB-SPEC, AB-FORK, AB-RETIRE, REV-SAMPLE, REV-CHECK-ALL, REV-PHONE-WATCH — next versions, planted checks run, check_types, commit + readback. Checked live claims P3-P8/wake1303: no overlap (P8 = UNIT-AUDIO-PASS/BEAT-VISUAL-ADD/BEAT-CHOREO-ADD reviews). Answers r-791/r-792 change lines for these six; r-793/r-794 noted, no action owed here. Prep only, lanes paused, no instances.
