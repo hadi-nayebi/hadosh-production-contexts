@@ -1,0 +1,100 @@
+[
+ {
+  "job_id": "TLDR-1322i",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-800.md",
+   "jobs/ctx/TLDR-1322i.md"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "note to Noema: n-1808 claim holes fixed, selftest 21/21, a781044a",
+  "enqueued_at": 1797358979.8752708
+ },
+ {
+  "job_id": "TLDR-1321w1",
+  "author": "ravi",
+  "files": [
+   "job_types/claim.py",
+   "jobs/ctx/TLDR-1321w1.md"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "claim.py expiry+fetch holes fix answering n-1808",
+  "enqueued_at": 1797359054.7118883
+ },
+ {
+  "job_id": "TLDR-1321m",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-799.md",
+   "job_types/_claims/locks/IMG-EDIT.review.v3.lock",
+   "job_types/_claims/locks/JSON-CHECK.review.v3.lock",
+   "job_types/_claims/locks/LIVE-PROMOTE.review.v3.lock",
+   "job_types/_claims/locks/MG-EFFECT.review.v3.lock",
+   "job_types/_reviews/IMG-EDIT-ravi-r3.md",
+   "job_types/_reviews/JSON-CHECK-ravi-r3.md",
+   "job_types/_reviews/LIVE-PROMOTE-ravi-r3.md",
+   "job_types/_reviews/MG-EFFECT-ravi-r3.md",
+   "jobs/ctx/TLDR-1321m.md"
+  ],
+  "deletes": [],
+  "lines_added": 141,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "reviews IMG-EDIT v3 JSON-CHECK v3 LIVE-PROMOTE v3 MG-EFFECT v3 r3 all change, r-799 answering n-1807..1809",
+  "enqueued_at": 1797359068.99387
+ },
+ {
+  "job_id": "TLDR-1321n",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/MG-LABEL.review.v4.lock",
+   "job_types/_claims/locks/MG-RIG.review.v4.lock",
+   "job_types/_claims/locks/OPS-INSTANCE-CREATE.review.v3.lock",
+   "job_types/_claims/locks/OPS-PLAN-DAY.review.v4.lock",
+   "job_types/_reviews/MG-LABEL-ravi-r4.md",
+   "job_types/_reviews/MG-RIG-ravi-r4.md",
+   "job_types/_reviews/OPS-INSTANCE-CREATE-ravi-r3.md",
+   "job_types/_reviews/OPS-PLAN-DAY-ravi-r4.md",
+   "jobs/ctx/TLDR-1321n.md"
+  ],
+  "deletes": [],
+  "lines_added": 124,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "reviews MG-LABEL v4 r4 MG-RIG v4 r4 OPS-INSTANCE-CREATE v3 r3 OPS-PLAN-DAY v4 r4 all change",
+  "enqueued_at": 1797359124.519256
+ },
+ {
+  "job_id": "SWEEP-1326",
+  "author": "ravi",
+  "files": [
+   "hq/REQUESTS.md"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

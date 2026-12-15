@@ -75,9 +75,10 @@ def age_min(info, path=None):
             return 0.0
         if path:
             try:
-                return (now().timestamp() - os.path.getmtime(path)) / 60
+                m = (now().timestamp() - os.path.getmtime(path)) / 60
             except OSError:
                 return INF
+            return INF if m < -SKEW_MIN else max(m, 0.0)
         return INF
     if FIXES and a < -SKEW_MIN:
         return INF
@@ -157,9 +158,10 @@ def take(tid, kind, lead, stream, use_git=False, ttl=TTL, fetch=True):
                         if age_min(cur, path) < ttl:
                             print(f"HELD {name} by {cur.get('lead')}/{cur.get('stream')} at {cur.get('at')}")
                             return 3
+                        aged = age_min(cur, path)
                         os.rename(path, f"{path}.expired-{now().strftime('%Y%m%dT%H%M%S%f')}")
                         print(f"TAKEOVER {name}: expired lock of {cur.get('lead')}/{cur.get('stream')} "
-                              f"({age_min(cur, path):.0f} min old)")
+                              f"({aged:.0f} min old)")
                     try:
                         fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o660)
                     except FileExistsError:
@@ -328,6 +330,9 @@ def selftest():
     plant("not json {{{", 1); fresh = take("Z-H", "review", "ravi", "h2b")
     case(f"corrupt lock ages by mtime: 45-min taken over, 1-min held (off {off}, on {on}, fresh {fresh})",
          off == 3 and on == 0 and fresh == 3)
+    plant("not json {{{", -60 * 24 * 365)
+    case("corrupt lock with future mtime (+365 d) is takeover-eligible",
+         take("Z-H", "review", "ravi", "h2c") == 0)
     REPO = os.path.join(d, "nofetch"); os.makedirs(REPO)
     subprocess.run(["git", "-C", REPO, "init", "-q"], capture_output=True)
     subprocess.run(["git", "-C", REPO, "update-ref", "FETCH_HEAD", subprocess.run(

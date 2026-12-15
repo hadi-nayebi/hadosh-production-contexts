@@ -43,3 +43,5 @@ What: living bottleneck list with a diagnostic test; dependencies (what a row CO
 % from files: (1) plans/context/bottleneck_audit.py exists ✅ (2) `--selftest` BOTTLENECK-SELFTEST PASS ✅ (14 planted) (3) 0 unclassified ✅ (4) 0 ATOMIC-holding / 0 ORDER-ONLY ✅ (exit 0 at 13:23) (5) strategy.py prints bottleneck lines + bottlenecks block in NUMBERS.json/STRATEGY.json ✅ (--test PASS). Registry/list plans/hq/BOTTLENECKS.md. 100% = all five hold on the next TLDR run.
 
 - 2026-12-15 13:10 Hadi: joint Ravi+Noema dashboard image every 30 min — cron sz-dashboard-30min from 13:31 (adds verdicts-over-time line chart, measured-rate estimate only). OPEN until delivered each run.
+
+- 2026-12-15 13:21 Hadi: every TLDR = run gathers+acts+reports into its own chat, report wakes that chat agent who reviews and acts; discuss with Noema. OPEN (note sent, merged answer owed).
