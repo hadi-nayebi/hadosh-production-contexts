@@ -15,6 +15,10 @@
   asset_checks.py trailing-silence <audio> --max-s S [--relative-db R]
                                                            last audible sample within S seconds of EOF
                                                            (a short cue padded with silence refuses, r5)
+  asset_checks.py internal-silence <audio> --max-s S [--relative-db R]
+                                                           no silence span with audible audio on both
+                                                           sides longer than S (click + gap + cue and
+                                                           cue + gap + click refuse, AUD-SFX-FIND r7)
   asset_checks.py content <image> --min-std S              pixel std-dev at least S (refuses flat/black frames)
   content <video> --min-std S --samples N                   N evenly spaced frames, every one must pass
                                                            (content also refuses incompressible noise)
@@ -247,6 +251,28 @@ def trailing_silence(path, max_s, threshold_db=-50.0, relative_db=None):
         return False, f"trailing silence {tail:.2f}s > {max_s}s (cue padded with silence)"
     return True, f"trailing silence {tail:.2f}s <= {max_s}s"
 
+def internal_silence(path, max_s, threshold_db=-50.0, relative_db=None):
+    # Noema AUD-SFX-FIND r7: click + 4.4s silence + cue (and cue + 4.4s +
+    # click) passed leading/trailing/duration/signal/loudness; the padding
+    # hid between the trimmed edges. An internal span has audible audio on
+    # both sides: it starts after the file start and ends before EOF.
+    # Leading (starts at 0) and trailing (runs to EOF) spans belong to the
+    # edge checks, not this one.
+    if not os.path.isfile(path): return False, f"missing {path}"
+    thr = _threshold(path, threshold_db, relative_db)
+    if thr is None: return False, f"silent throughout: {path}"
+    d = probe(path, "format=duration")
+    try: dur = float(d["format"]["duration"])
+    except Exception: return False, f"unreadable duration: {path}"
+    starts, ends = _silence_spans(path, thr)
+    worst = 0.0
+    for st, en in zip(starts, ends):
+        if st > 0.001 and en < dur - 0.02:
+            worst = max(worst, en - st)
+    if worst > max_s:
+        return False, f"internal silence {worst:.2f}s > {max_s}s (padding between audible edges)"
+    return True, f"longest internal silence {worst:.2f}s <= {max_s}s"
+
 import zlib, hashlib
 
 def _gray(path, at=None):
@@ -303,6 +329,10 @@ def ssim(path, ref, at, min_v):
 
 def provenance(path, keys, licences=None, track=None, forbid=None):
     if not os.path.isfile(path): return False, f"missing {path}"
+    # BL-LIGHT-CAMERA r8: indented/capitalised/quoted duplicate keys passed
+    # the column-0 scan below; duplicate keys refuse in every record checker.
+    dup = _dup_key(path)
+    if dup: return False, f"duplicate key: {dup}"
     vals = {}
     for line in open(path, encoding="utf-8"):
         m = re.match(r"^([A-Za-z_][\w]*):\s*(.*?)\s*$", line)
@@ -398,6 +428,8 @@ def record_values(path, numeric=None, patterns=None, forbid=None):
     # Noema VID-EDIT/BLENDER r1: provenance keys existed but values were
     # nonsense (in_s 99 out_s 1, scale banana, samples fake) and passed.
     if not os.path.isfile(path): return False, f"missing {path}"
+    dup = _dup_key(path)  # BL-LIGHT-CAMERA r8: any-case/indented/quoted/list dup
+    if dup: return False, f"duplicate key: {dup}"
     bad = _forbidden_key(path, forbid or [])
     if bad: return False, f"forbidden key in record: {bad} (score lives in the reviewer verdict file)"
     vals = {}
@@ -435,26 +467,46 @@ def _vals(path):
         if m: vals[m.group(1)] = m.group(2).strip().strip('"\'').strip()
     return vals
 
+_KEY_LINE = re.compile(
+    r"^\s*(?:>\s*)*(?:[-*+]\s+|\d+[.)]\s+)?\s*"
+    r"(?:\*\*|__|\`|\"|')?([A-Za-z_][\w-]*)(?:\*\*|__|\`|\"|')?\s*[:=]\s*(.*?)\s*$")
+_KEY_LINE_BOLD_SEP = re.compile(
+    r"^\s*(?:>\s*)*(?:[-*+]\s+|\d+[.)]\s+)?\s*"
+    r"(?:\*\*|__)([A-Za-z_][\w-]*)\s*[:=]\s*(?:\*\*|__)\s*(.*?)\s*$")
+
+def _key_lines(path):
+    """Every key line in a note/record, markdown variants included
+    (BEAT-CHOREO-ADD r6: bullet, blockquote, bold and equals-sign
+    reviewer_verdict lines, a capital/indented Result FAILED line, a
+    status FAILED line and an indented duplicate target all passed the
+    column-0 lowercase parser). Returns [(key_casefold, raw_key, value)]."""
+    out = []
+    for line in open(path, encoding="utf-8"):
+        m = _KEY_LINE.match(line) or _KEY_LINE_BOLD_SEP.match(line)
+        if m:
+            out.append((m.group(1).casefold(), m.group(1),
+                        m.group(2).strip().strip("*").strip().strip("\"'").strip()))
+    return out
+
 def _dup_key(path):
     # Noema AUD-SFX-FIND r5: duplicate note keys (FAILED then ok, wrong then
     # right asset) passed last-wins parsing, hiding the first value.
+    # r6 (BEAT-CHOREO-ADD): duplicates count in any markdown form/case.
     seen = set()
-    for line in open(path, encoding="utf-8"):
-        m = re.match(r"^([A-Za-z_][\w]*):", line)
-        if m:
-            if m.group(1) in seen: return m.group(1)
-            seen.add(m.group(1))
+    for folded, raw, _v in _key_lines(path):
+        if folded in seen: return raw
+        seen.add(folded)
     return None
 
 def _forbidden_key(path, keys):
     # Noema BL-LIGHT-CAMERA r7: "Score:" and indented "  score:" passed every
     # record checker; the no-score claim was exact-lowercase column-0 only.
-    # A forbidden key is refused in any case, indented or quoted.
+    # A forbidden key is refused in any case, indented or quoted, and
+    # (BEAT-CHOREO-ADD r6) in bullet/blockquote/bold/equals-sign form too.
     want = {k.casefold() for k in keys}
     if not want: return None
-    for line in open(path, encoding="utf-8"):
-        m = re.match(r"^\s*[\"']?([A-Za-z_][\w]*)[\"']?\s*:", line)
-        if m and m.group(1).casefold() in want: return m.group(1)
+    for folded, raw, _v in _key_lines(path):
+        if folded in want: return raw
     return None
 
 def frontmatter_lifecycle(path):
@@ -482,6 +534,10 @@ def frontmatter_lifecycle(path):
 def record_sha_full(record, key, path, forbid=None):
     # Noema IMG-FIND r5 d6 / VID-BLENDER-RENDER r3 d8: a 12-char prefix passed record-sha.
     if not os.path.isfile(record): return False, f"missing {record}"
+    # BL-LIGHT-CAMERA r8: a duplicate lens_mm/blend_sha passed record-sha-full
+    # (the other record checkers refused it), leaving the record ambiguous.
+    dup = _dup_key(record)
+    if dup: return False, f"duplicate key: {dup}"
     bad = _forbidden_key(record, forbid or [])
     if bad: return False, f"forbidden key in record: {bad} (score lives in the reviewer verdict file)"
     if not os.path.isfile(path): return False, f"missing {path}"
@@ -580,7 +636,15 @@ def candidates(path, n, chosen_source=None, chosen_source_from=None, no_chosen=F
     rej, cho = [], []
     for line in open(path, encoding="utf-8"):
         m = re.match(r"^(candidate|chosen):\s*(\S+)\s*\|\s*source:\s*(\S+)\s*\|\s*(reject|fit):\s*(.+?)\s*$", line)
-        if not m: continue
+        if not m:
+            # AUD-SFX-FIND r7: an indented second chosen line naming a
+            # different source was silently ignored. Any line that looks
+            # like a candidate/chosen line (indented, bulleted, capitalised,
+            # space before the colon, malformed) but does not parse exactly
+            # refuses, so no contradictory choice hides in the audited file.
+            if re.match(r"^\s*[>\-*\u2022]*\s*(candidate|chosen)(?=[\s:\-_])", line, re.I):
+                return False, f"unparsed candidate/chosen-looking line: {line.strip()!r}"
+            continue
         kind, cid, src, lab, why = m.groups()
         if (kind == "candidate") != (lab == "reject"): return False, f"{kind} line needs {'reject' if kind == 'candidate' else 'fit'}:"
         if not re.match(r"^https?://[^/\s]+\.[^/\s]+/\S*$", src): return False, f"{cid}: source {src!r} is not a URL"
@@ -921,8 +985,10 @@ def light_record(record):
     v = _vals(record)
     bad = _forbidden_key(record, ("score", "critique"))
     if bad: return False, f"forbidden key in maker record: {bad} (reviewer verdict file only)"
-    if v.get("render_engine") not in ("CYCLES", "BLENDER_EEVEE_NEXT", "BLENDER_EEVEE"):
-        return False, f"render_engine {v.get('render_engine')!r} not CYCLES/BLENDER_EEVEE_NEXT/BLENDER_EEVEE"
+    # BL-LIGHT-CAMERA r8: old BLENDER_EEVEE name passed, against step 3
+    # (CYCLES or BLENDER_EEVEE_NEXT); the still is not reproducible as recorded.
+    if v.get("render_engine") not in ("CYCLES", "BLENDER_EEVEE_NEXT"):
+        return False, f"render_engine {v.get('render_engine')!r} not CYCLES/BLENDER_EEVEE_NEXT"
     try: smp = int(v.get("samples", ""))
     except Exception: return False, f"samples {v.get('samples')!r} not an integer"
     if not 1 <= smp <= 4096: return False, f"samples {smp} outside 1..4096"
@@ -993,8 +1059,22 @@ def note(path, instance, keys, words=None, equal=None, source_host_from=None, fi
     # BL-LIGHT-CAMERA r6: result "FAILED nothing lit at all" passed a submit
     # note; --no-failed refuses a FAILED/FAIL result on a success submit.
     # r7: "it failed nothing lit today" passed (anchored at start); refuse anywhere.
-    if no_failed and re.search(r"(?i)\b(failed|fail|failure|failing|error|blocked|unsuccessful)\b|\bnothing\s+(was\s+)?(added|created|done)\b", v.get("result", "")):
-        return False, f"note result {v.get('result')!r} reports failure on a submit note"
+    # BEAT-CHOREO-ADD r6: a second capital/indented Result FAILED line and an
+    # extra status FAILED line passed, and result "banana orange grape" (no
+    # positive claim at all) passed. Every result/status/outcome key line in
+    # any markdown form is checked, and the result must be positive.
+    if no_failed:
+        fail_re = r"(?i)\b(failed|fail|failure|failing|error|blocked|unsuccessful)\b|\bnothing\s+(was\s+)?(added|created|done)\b"
+        for folded, raw, val in _key_lines(path):
+            if folded in ("result", "status", "outcome") and re.search(fail_re, val):
+                return False, f"note {raw} {val!r} reports failure on a submit note"
+        positive = (r"(?i)\b(done|submitted|complete|completed|ok|pass|passed|success|successful|"
+                    r"added|appended|created|rendered|built|written|produced|registered|filled|"
+                    r"linked|placed|inserted|assigned|applied|sealed|delivered|generated|exported|"
+                    r"saved|updated|fixed|ready|verified|recorded|captured|composed|mixed|mastered|"
+                    r"trimmed|swapped|replaced|copied|moved|renamed|uploaded|found|lit|set)\b")
+        if not re.search(positive, v.get("result", "")):
+            return False, f"note result {v.get('result')!r} is not a positive result line"
     # Noema AUD-MUSIC-FIND r3: a note naming a different asset and a wrong
     # source_host passed, because note values were never compared with the
     # plan row or the provenance file. --equal / --source-host-from bind them.
@@ -1073,6 +1153,23 @@ def selftest_fixd(t, d):
         "candidate: c3 | source: https://a.example.org/p?x=3 | reject: quantum teapot orbit\n"
         "chosen: c4 | source: https://d.example.org/4 | fit: matches panel subject closely\n")
     t(not candidates(c, 3)[0], "w7: query-string variants of one source path refused as three candidates (IMG-FIND r8 d9)")
+    # Noema AUD-SFX-FIND r7: candidate/chosen-looking lines must parse exactly
+    for extra, label in [
+        ("  chosen: c9 | source: https://z.example.org/9 | fit: hidden second choice here\n",
+         "indented second chosen line refused (AUD-SFX-FIND r7)"),
+        ("- chosen: c9 | source: https://z.example.org/9 | fit: hidden second choice here\n",
+         "bulleted second chosen line refused (r7)"),
+        ("Chosen: c9 | source: https://z.example.org/9 | fit: hidden second choice here\n",
+         "capitalised second chosen line refused (r7)"),
+        ("candidate: c9 no pipes no source\n",
+         "malformed candidate line refused, not ignored (r7)"),
+        ("\tcandidate: c9 | source: https://z.example.org/9 | reject: hidden extra reject here\n",
+         "tab-indented candidate line refused (r7)")]:
+        open(c, "w").write(good + extra)
+        t(not candidates(c, 3, "https://d.example.org/4")[0], label)
+    open(c, "w").write("# candidates\n" + good)
+    t(candidates(c, 3, "https://d.example.org/4")[0],
+      "r7: plain heading line still accepted by candidates")
     open(c, "w").write(good)
     t(not frame_check(640, 360, 1920, 1080)[0], "w7: 640x360 frame below 1920x1080 image_min_px refused before claim (IMG-FIND r8 d1/d2)")
     t(frame_check(1920, 1080, 1920, 1080)[0], "w7: frame at image_min_px accepted")
@@ -1411,6 +1508,22 @@ def selftest():
       "fix2: 0.3s cue padded with 4.7s trailing silence refused (AUD-SFX-FIND r5)")
     goodcue = os.path.join(d, "cue.wav"); _mk_wav(goodcue, [(0.5, 0.5)])
     t(trailing_silence(goodcue, 0.05, relative_db=30)[0], "fix2: unpadded cue accepted trailing")
+    # Noema AUD-SFX-FIND r7: internal-silence plants
+    gap1 = os.path.join(d, "gap1.wav"); _mk_wav(gap1, [(0.05, 0.5), (1.0, 0.0), (0.5, 0.5)])
+    t(not internal_silence(gap1, 0.5, relative_db=30)[0],
+      "r7: click + 1.0s internal silence + cue refused (AUD-SFX-FIND r7)")
+    gap2 = os.path.join(d, "gap2.wav"); _mk_wav(gap2, [(0.5, 0.5), (1.0, 0.0), (0.05, 0.5)])
+    t(not internal_silence(gap2, 0.5, relative_db=30)[0],
+      "r7: cue + 1.0s internal silence + click refused (AUD-SFX-FIND r7)")
+    t(internal_silence(goodcue, 0.5, relative_db=30)[0],
+      "r7: continuous cue accepted by internal-silence")
+    gap3 = os.path.join(d, "gap3.wav"); _mk_wav(gap3, [(0.3, 0.5), (0.2, 0.0), (0.3, 0.5)])
+    t(internal_silence(gap3, 0.5, relative_db=30)[0],
+      "r7: short 0.2s internal gap inside bound accepted")
+    t(main(["internal-silence", gap1, "--max-s", "0.5", "--relative-db", "30"]) == 3,
+      "r7: internal-silence CLI refuses click+gap+cue exit 3")
+    t(main(["internal-silence", goodcue, "--max-s", "0.5", "--relative-db", "30"]) == 0,
+      "r7: internal-silence CLI accepts honest cue exit 0")
     sp = os.path.join(d, "sp.yaml")
     open(sp, "w").write('source_url: https://s.example.org/1\nauthor: "   "\nlicence_name: cc0\n'
                         'licence_url: https://creativecommons.org/publicdomain/zero/1.0/\n'
@@ -1485,6 +1598,56 @@ def selftest():
     open(fn, "w").write("instance: I-1\nresult: lit scene camera set still rendered\nnext: ASSET-REGISTER\n")
     t(note(fn, "I-1", ["result", "next"], [("result", 3)], no_failed=True)[0],
       "fix3: honest submit result accepted by note --no-failed")
+    # Noema BL-LIGHT-CAMERA r8 plants: duplicate/forbidden key scan in every
+    # record checker (incl. record-sha-full), note contradictory lines, engine
+    lc_blend = os.path.join(d, "lc-r8.blend")
+    open(lc_blend, "wb").write(b"BLENDER" + os.urandom(2048))
+    lc_sha = hashlib.sha256(open(lc_blend, "rb").read()).hexdigest()
+    good_r8 = good_lc + f"blend_sha: {lc_sha}\n"
+    open(lc, "w").write(good_r8)
+    t(provenance(lc, ["camera", "lens_mm", "blend_sha"], forbid=["score", "critique"])[0]
+      and record_values(lc, [("lens_mm", 10, 300)], None, ["score", "critique"])[0]
+      and light_record(lc)[0]
+      and record_sha_full(lc, "blend_sha", lc_blend, ["score", "critique"])[0],
+      "r8: honest light record passes all four record checkers (BL-LIGHT-CAMERA r8)")
+    for bad_r8, label in [
+            (good_r8 + "  lens_mm: 999\n", "indented duplicate lens_mm"),
+            (good_r8 + "Lens_mm: 999\n", "capitalised duplicate Lens_mm"),
+            (good_r8 + "'lens_mm': 999\n", "quoted duplicate lens_mm"),
+            (good_r8 + "  blend_sha: " + "0" * 64 + "\n", "indented duplicate blend_sha zeros"),
+            (good_r8 + "lens_mm: 18\n", "column-0 duplicate lens_mm"),
+            (good_r8 + "- score: 10\n", "list-item score"),
+            (good_r8 + "- critique: nice\n", "list-item critique")]:
+        open(lc, "w").write(bad_r8)
+        t(not provenance(lc, ["camera", "lens_mm"], forbid=["score", "critique"])[0],
+          f"r8: provenance {label} refused (BL-LIGHT-CAMERA r8)")
+        t(not record_values(lc, [("lens_mm", 10, 300)], None, ["score", "critique"])[0],
+          f"r8: record-values {label} refused (BL-LIGHT-CAMERA r8)")
+        t(not light_record(lc)[0],
+          f"r8: light-record {label} refused (BL-LIGHT-CAMERA r8)")
+        t(not record_sha_full(lc, "blend_sha", lc_blend, ["score", "critique"])[0],
+          f"r8: record-sha-full {label} refused (BL-LIGHT-CAMERA r8)")
+    open(lc, "w").write(good_r8.replace("CYCLES", "BLENDER_EEVEE"))
+    t(not light_record(lc)[0], "r8: render_engine BLENDER_EEVEE refused (BL-LIGHT-CAMERA r8)")
+    open(lc, "w").write(good_r8.replace("CYCLES", "BLENDER_EEVEE_NEXT"))
+    t(light_record(lc)[0], "r8: render_engine BLENDER_EEVEE_NEXT accepted (BL-LIGHT-CAMERA r8)")
+    good_note_r8 = ("instance: I-1\nresult: lit scene camera set still rendered\n"
+                    "next: ASSET-REGISTER\nasset: A1\n")
+    open(fn, "w").write(good_note_r8)
+    t(note(fn, "I-1", ["result", "next", "asset"], [("result", 3)],
+           [("next", "ASSET-REGISTER"), ("asset", "A1")], no_failed=True,
+           forbid=["score", "critique", "status"])[0],
+      "r8: honest submit note accepted with --forbid score,critique,status (BL-LIGHT-CAMERA r8)")
+    for extra_r8, label in [("status: FAILED\n", "extra status FAILED"),
+                            ("score: 10\n", "extra score"),
+                            ("  result: FAILED nothing lit\n", "indented duplicate result"),
+                            ("- status: FAILED\n", "list-item status FAILED"),
+                            ("Status: FAILED\n", "capitalised Status FAILED")]:
+        open(fn, "w").write(good_note_r8 + extra_r8)
+        t(not note(fn, "I-1", ["result", "next", "asset"], [("result", 3)],
+                   [("next", "ASSET-REGISTER"), ("asset", "A1")], no_failed=True,
+                   forbid=["score", "critique", "status"])[0],
+          f"r8: submit note {label} refused (BL-LIGHT-CAMERA r8)")
     open(fn, "w").write("instance: I-1\nresult: choreo item added cleanly\nreviewer_verdict: banana\nreviewer_run: maker-run-1\n")
     t(not note(fn, "I-1", ["result"], [("result", 3)], forbid=["reviewer_verdict", "reviewer_run"])[0],
       "tldr1544b: reviewer keys in maker note refused (BEAT-CHOREO-ADD r5)")
@@ -1495,6 +1658,39 @@ def selftest():
     t(note(fn, "I-1", ["result"], [("result", 3)], no_failed=True,
            forbid=["reviewer_verdict", "reviewer_run"])[0],
       "tldr1544b: honest maker note accepted with --forbid/--no-failed")
+    for res, label in [("FAILED nothing planned at all",
+                        "r11: result FAILED nothing planned refused --no-failed (ASSET-PLAN r11)"),
+                       ("FAILED nothing found at all",
+                        "r7: result FAILED nothing found refused --no-failed (AUD-SFX-FIND r7)")]:
+        open(fn, "w").write(f"instance: I-1\nresult: {res}\n")
+        t(not note(fn, "I-1", ["result"], [("result", 3)], no_failed=True)[0], label)
+    # BEAT-CHOREO-ADD r6 plants: markdown-variant reviewer keys, contradictory
+    # result/status lines, indented duplicate, non-positive result
+    _honest = "instance: I-1\ntarget: dot\nkind: pulse\nanchor: a1.w2\nresult: DONE choreo pulse added\n"
+    _kw = dict(words=[("result", 3)], equal=[("target", "dot"), ("kind", "pulse"), ("anchor", "a1.w2")],
+               no_failed=True, forbid=["reviewer_verdict", "reviewer_run"])
+    open(fn, "w").write(_honest)
+    t(note(fn, "I-1", ["target", "kind", "anchor", "result"], **_kw)[0],
+      "r6: honest maker note accepted (positive result)")
+    for extra, label in [
+            ("- reviewer_verdict: accept\n", "bullet reviewer_verdict"),
+            ("> reviewer_verdict: accept\n", "blockquote reviewer_verdict"),
+            ("**reviewer_verdict**: accept\n", "bold reviewer_verdict"),
+            ("**reviewer_verdict:** accept\n", "bold-colon reviewer_verdict"),
+            ("reviewer_verdict = accept\n", "equals reviewer_verdict"),
+            ("Reviewer_Verdict: accept\n", "case-variant reviewer_verdict"),
+            ("  reviewer_run: maker-1\n", "indented reviewer_run"),
+            ("Result: FAILED\n", "capital Result FAILED"),
+            ("  result: FAILED\n", "indented result FAILED"),
+            ("status: FAILED\n", "status FAILED"),
+            ("  target: glow\n", "indented duplicate target"),
+            ("- target: glow\n", "bullet duplicate target")]:
+        open(fn, "w").write(_honest + extra)
+        t(not note(fn, "I-1", ["target", "kind", "anchor", "result"], **_kw)[0],
+          f"r6: {label} refused in maker note")
+    open(fn, "w").write(_honest.replace("DONE choreo pulse added", "banana orange grape"))
+    t(not note(fn, "I-1", ["target", "kind", "anchor", "result"], **_kw)[0],
+      "r6: result banana orange grape (not positive) refused")
     inst = os.path.join(d, "inst.md")
     open(inst, "w").write("---\nlifecycle: FAILED\n---\nbody\n")
     t(frontmatter_lifecycle(inst) == (True, "FAILED"), "fix3: front-matter FAILED read exact (AUD-SFX-FIND r6)")
@@ -1584,6 +1780,8 @@ def main(a):
         r = leading_silence(f, arg(a, "--max-s"), arg(a, "--threshold-db") or -50.0, arg(a, "--relative-db"))
     elif cmd == "trailing-silence":
         r = trailing_silence(f, arg(a, "--max-s"), arg(a, "--threshold-db") or -50.0, arg(a, "--relative-db"))
+    elif cmd == "internal-silence":
+        r = internal_silence(f, arg(a, "--max-s"), arg(a, "--threshold-db") or -50.0, arg(a, "--relative-db"))
     elif cmd == "loudness": r = loudness(f, arg(a, "--lufs-min"), arg(a, "--lufs-max"), arg(a, "--tp-max"))
     elif cmd == "content": r = content(f, arg(a, "--min-std"), arg(a, "--samples", int) or 1)
     elif cmd == "record-sha": r = record_sha(f, a[2], a[3])

@@ -14,7 +14,11 @@ Cite shape: p<page>.<panel> canonical (p3.2, never p03.02) or cue:<beat_id>
 for a sound cue with no panel. Producer must be on the explicit per-medium
 whitelist below (asset-group producing types only). Reuse must name a
 registry asset with status approved and matching medium and role.
-Registry JSON: {assets:[{id, status, medium, role}]}. The registry file's
+Registry JSON: the canonical entries shape ASSET-REGISTER writes and
+ASSET-PACK coverage reads, {entries:[{id, status, medium, role, ...}]}
+(r11: an assets-shaped registry is refused, no producer writes it).
+Plan and registry JSON load strict: duplicate keys at any level refuse,
+and extra plan header keys refuse (r11). The registry file's
 sha256 must start with the plan header registry_sha (Noema ASSET-PLAN r4);
 header shas are 12-64 hex chars, so a 1-char prefix cannot bind (r7).
 pdf_sha and transcript_sha bind the same way to the --pdf-file and
@@ -26,7 +30,7 @@ occurrence field (r7); depends cycles refuse (r7); cites must exist inside
 the PDF page/panel bounds and transcript beat ids given on the CLI (r7).
 Exit: 0 ok · 3 refused (printed) · 2 usage/unreadable.
 """
-import hashlib, json, os, re, subprocess, sys
+import datetime, hashlib, json, os, re, subprocess, sys
 
 MEDIA = {"audio", "image", "video", "blender", "motion", "data"}
 PRODUCERS = {  # explicit whitelist per medium (Noema ASSET-PLAN r3):
@@ -47,11 +51,32 @@ MODIFIERS = {"AUD-WORD-ONSETS", "BL-MATERIAL", "BL-LIGHT-CAMERA", "BL-ANIMATE", 
 def norm_role(x): return " ".join(str(x).strip().casefold().split())
 
 
+class DupKey(ValueError):
+    pass
+
+
+def load_strict(path):
+    """JSON with duplicate keys refused at any level (r11: duplicate
+    assets/pdf_sha/unit passed last-wins, hiding the first value)."""
+    def hook(pairs):
+        out = {}
+        for k, v in pairs:
+            if k in out:
+                raise DupKey(f"duplicate JSON key {k!r} in {path}")
+            out[k] = v
+        return out
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh, object_pairs_hook=hook)
+
+
 def check(plan, registry, catalog_ids, expect=None, bounds=None):
     if not isinstance(plan, dict):
         return "plan is not an object"
+    extra = set(plan) - {"unit", "pdf_sha", "registry_sha", "transcript_sha", "assets"}
+    if extra:
+        return f"plan header extra keys {sorted(extra)} (header is unit/pdf_sha/registry_sha/transcript_sha/assets only)"
     for k in ("unit", "pdf_sha", "registry_sha", "transcript_sha"):
-        if not str(plan.get(k, "")).strip():
+        if not isinstance(plan.get(k), str) or not plan[k].strip():
             return f"plan header missing {k}"
         if expect and expect.get(k) and plan[k] != expect[k]:
             return f"plan header {k} {plan[k]!r} != expected {expect[k]!r}"
@@ -61,10 +86,11 @@ def check(plan, registry, catalog_ids, expect=None, bounds=None):
     if not isinstance(rows, list) or not rows:
         return "plan assets is not a non-empty list"
     if not isinstance(registry, dict) or not isinstance(
-            registry.get("assets"), list):
-        return "registry is not an object with an assets list"
+            registry.get("entries"), list) or "assets" in registry:
+        return ("registry is not the canonical entries shape {entries: [...]} "
+                "written by ASSET-REGISTER (assets-shaped registry refused)")
     reg = {}
-    for a in registry["assets"]:
+    for a in registry["entries"]:
         if not isinstance(a, dict) or not isinstance(a.get("id"), str):
             return "registry asset row malformed"
         if a["id"] in reg:
@@ -162,7 +188,7 @@ def selftest():
     cat = os.path.join(d, "asset"); os.makedirs(cat)
     open(os.path.join(cat, "IMG-GENERATE.md"), "w").write("x")
     open(os.path.join(cat, "VID-EDIT.md"), "w").write("x")
-    reg = {"assets": [{"id": "a1", "status": "approved",
+    reg = {"entries": [{"id": "a1", "status": "approved",
                        "medium": "audio", "role": "cue"},
                       {"id": "a2", "status": "draft",
                        "medium": "image", "role": "x"}]}
@@ -279,12 +305,16 @@ def selftest():
         t(check(dict(base, assets=rows), reg, catalog_ids(d)) is not None, label)
     t(check(good, "nope", catalog_ids(d)) is not None,
       "registry not an object refused, no crash")
-    dup = {"assets": [{"id": "a1", "status": "approved",
+    dup = {"entries": [{"id": "a1", "status": "approved",
                        "medium": "audio", "role": "cue"},
                       {"id": "a1", "status": "approved",
                        "medium": "audio", "role": "cue"}]}
     t(check(good, dup, catalog_ids(d)) is not None,
       "duplicate registry id refused")
+    t(check(good, {"assets": reg["entries"]}, catalog_ids(d)) is not None,
+      "assets-shaped registry refused, canonical entries only (r11)")
+    t(check(dict(good, banana=1), reg, catalog_ids(d)) is not None,
+      "extra plan header key refused (r11)")
     t(check(dict(base, assets=[
         {"id": "r1", "medium": "image", "role": "hero", "cite": "p3.2",
          "producer": "IMG-GENERATE"},
@@ -385,8 +415,18 @@ def selftest():
     write_job(head, by='" "', at='" "')
     t(claimed_head_error(job, head) is not None,
       "quoted-space claimed_by/claimed_at refused (r10)")
+    # r11 plants: post-claim rewrite, banana / naive / future claimed_at
+    write_job(head, by='"other"', at='"2020-01-01T00:00:00-05:00"')
+    t(claimed_head_error(job, head) is not None,
+      "claimed_by/claimed_at rewritten after claim commit refused (r11)")
+    for at, label in [('"banana"', "claimed_at banana refused (r11)"),
+                      ('"2026-12-15T10:00:00"', "claimed_at without timezone refused (r11)"),
+                      ('"2999-01-01T00:00:00-05:00"', "claimed_at in the future refused (r11)")]:
+        hb = commit("head for " + label)
+        write_job(hb, at=at); commit_job("claim " + label)
+        t(claimed_head_error(job, hb) is not None, label)
     pdf2 = os.path.join(d, "two.pdf")
-    open(pdf2, "wb").write(b"%PDF-1.4\n1 0 obj<</Type/Pages/Count 2>>endobj\n"
+    open(pdf2, "wb").write(b"%PDF-1.4\n1 0 obj<</Type/Pages/Count 2/Kids[2 0 R 3 0 R]>>endobj\n"
                            b"2 0 obj<</Type/Page>>endobj\n3 0 obj<</Type/Page>>endobj\n")
     t(pdf_pages_error(pdf2, 2) is None, "pdf_pages equals actual page count accepted (r9)")
     t(pdf_pages_error(pdf2, 999) is not None,
@@ -395,11 +435,27 @@ def selftest():
       "pdf with no countable pages refused (r9)")
     pdfc = os.path.join(d, "comment.pdf")
     open(pdfc, "wb").write(b"%PDF-1.4\n% /Type /Page comment plant\n"
-                           b"1 0 obj<</Type/Pages/Count 2>>endobj\n"
+                           b"1 0 obj<</Type/Pages/Count 2/Kids[2 0 R 3 0 R]>>endobj\n"
                            b"2 0 obj<</Type/Page>>endobj\n3 0 obj<</Type/Page>>endobj\n"
                            b"4 0 obj<</Length 20>>stream\n/Type /Page content\nendstream endobj\n")
     t(pdf_pages_error(pdfc, 2) is None and pdf_pages_error(pdfc, 3) is not None,
       "PDF comment/content /Type /Page not counted as page (r10)")
+    pdfo = os.path.join(d, "orphan.pdf")
+    open(pdfo, "wb").write(b"%PDF-1.4\n1 0 obj<</Type/Pages/Count 2/Kids[2 0 R 3 0 R]>>endobj\n"
+                           b"2 0 obj<</Type/Page>>endobj\n3 0 obj<</Type/Page>>endobj\n"
+                           b"99 0 obj<</Type/Page>>endobj\n")
+    t(pdf_pages_error(pdfo, 2) is None and pdf_pages_error(pdfo, 3) is not None,
+      "orphan /Type/Page outside Kids not counted, 2-page PDF stays 2 (r11)")
+    pdfn = os.path.join(d, "nested.pdf")
+    open(pdfn, "wb").write(b"%PDF-1.4\n5 0 obj<</Type/Catalog/Pages 1 0 R>>endobj\n"
+                           b"1 0 obj<</Type/Pages/Count 3/Kids[4 0 R 3 0 R]>>endobj\n"
+                           b"4 0 obj<</Type/Pages/Count 2/Kids[2 0 R 6 0 R]>>endobj\n"
+                           b"2 0 obj<</Type/Page>>endobj\n6 0 obj<</Type/Page>>endobj\n"
+                           b"3 0 obj<</Type/Page>>endobj\ntrailer<</Root 5 0 R>>\n")
+    t(pdf_pages_error(pdfn, 3) is None, "nested Kids page tree counted via /Root (r11)")
+    open(pdfn, "wb").write(open(pdfn, "rb").read().replace(b"/Count 3", b"/Count 4"))
+    t(pdf_pages_error(pdfn, 4) is not None,
+      "root /Count inflated against Kids leaves refused (r11)")
     # r10: beat_ids bound to transcript, panels bound to standards
     tr2 = os.path.join(d, "tr.txt"); open(tr2, "w").write("| B001 | hello |\n")
     t(beat_ids_error(tr2, {"B001"}) is None, "beat id present in transcript accepted (r10)")
@@ -410,8 +466,49 @@ def selftest():
     t(panels_error(stdf, 4) is None, "panels_per_page equals standards value accepted (r10)")
     t(panels_error(stdf, 999) is not None,
       "inflated panels_per_page 999 vs standards refused (r10)")
-    print(f"plan_check selftest {ok}/65")
-    return 0 if ok == 65 else 3
+    # r11: strict JSON + main actually executing beat/panels/standards
+    dupf = os.path.join(d, "dup.json")
+    for body, label in [
+        ('{"assets": [], "assets": [{"id": "r1"}]}', "duplicate assets key refused strict (r11)"),
+        ('{"pdf_sha": "aaaaaaaaaaaa", "pdf_sha": "bbbbbbbbbbbb"}', "duplicate pdf_sha key refused strict (r11)"),
+        ('{"unit": "wrong", "unit": "unit-06"}', "duplicate unit key refused strict (r11)"),
+        ('{"entries": [{"id": "a1", "id": "a2"}]}', "nested duplicate registry key refused strict (r11)")]:
+        open(dupf, "w").write(body)
+        try:
+            load_strict(dupf); t(False, label)
+        except DupKey:
+            t(True, label)
+    hb = commit("head for main"); write_job(hb); commit_job("claim main")
+    regf = os.path.join(d, "registry.json")
+    open(regf, "w").write(json.dumps({"entries": [
+        {"id": "a1", "status": "approved", "medium": "audio", "role": "cue"}]}))
+    trf = os.path.join(d, "tr-main.txt"); open(trf, "w").write("| B001 | hi |\n| B002 | yo |\n")
+    planf = os.path.join(d, "plan.json")
+    def sha12(path):
+        return hashlib.sha256(open(path, "rb").read()).hexdigest()[:12]
+    open(planf, "w").write(json.dumps({
+        "unit": "unit-06", "pdf_sha": sha12(pdf2), "registry_sha": sha12(regf),
+        "transcript_sha": sha12(trf), "assets": [
+            {"id": "r1", "medium": "image", "role": "hero", "cite": "p1.1",
+             "producer": "IMG-GENERATE"},
+            {"id": "r2", "medium": "audio", "role": "cue", "cite": "cue:B001",
+             "reuse": "a1"}]}))
+    open(note, "w").write("instance: I1\nrows: 2\nresult: plan written ok\n")
+    argv = [planf, regf, d, "--pdf-pages", "2", "--panels-per-page", "4",
+            "--beat-ids", "B001,B002", "--pdf-file", pdf2,
+            "--transcript-file", trf, "--job-file", job,
+            "--claimed-head", hb, "--standards-file", stdf, "--note", note]
+    t(main(argv) == 0, "main honest entries-registry plan accepted (r11)")
+    t(main([x if x != "B001,B002" else "B001,FAKE99" for x in argv]) == 3,
+      "main cue beat FAKE99 absent from transcript refused (r11)")
+    t(main([x if x != "4" else "999" for x in argv]) == 3,
+      "main panels_per_page 999 vs standards 4 refused (r11)")
+    t(main([x if x != stdf else stdf + ".missing" for x in argv]) == 3,
+      "main missing standards file refused (r11)")
+    t(main(argv[:-4] + argv[-2:]) == 3,
+      "main without --standards-file refused (r11)")
+    print(f"plan_check selftest {ok}/83")
+    return 0 if ok == 83 else 3
 
 
 def note_rows(path, n):
@@ -436,7 +533,11 @@ def bind_file_sha(path, header_sha, label):
 
 
 def _front_matter(path):
-    lines = open(path).read().splitlines()
+    return _front_matter_text(open(path).read())
+
+
+def _front_matter_text(text):
+    lines = text.splitlines()
     if not lines or lines[0].strip() != "---":
         return None
     fm = {}
@@ -449,6 +550,20 @@ def _front_matter(path):
                 fm[m.group(1)] = None  # duplicate marker
             else:
                 fm[m.group(1)] = m.group(2).strip().strip('"').strip("'").strip()
+    return None
+
+
+def claimed_at_error(value):
+    """claimed_at must be a timezone-aware instant not in the future
+    (r11: claimed_at banana passed; 300 s clock skew allowed)."""
+    try:
+        dt = datetime.datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except ValueError:
+        return f"claimed_at {value!r} is not an ISO instant"
+    if dt.tzinfo is None:
+        return f"claimed_at {value!r} carries no timezone"
+    if dt > datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(seconds=300):
+        return f"claimed_at {value!r} is in the future"
     return None
 
 
@@ -468,6 +583,9 @@ def claimed_head_error(path, expect):
     for k in ("claimed_by", "claimed_at"):
         if not fm.get(k):
             return f"{k} empty/blank beside claimed_head in job file front matter"
+    bad = claimed_at_error(fm["claimed_at"])
+    if bad:
+        return bad
     root, cur = None, os.path.dirname(os.path.abspath(path))
     while True:
         if os.path.exists(os.path.join(cur, ".git")):
@@ -498,6 +616,17 @@ def claimed_head_error(path, expect):
     if not claim_commit:
         return (f"no commit introduces claimed_head {expect} into {rel}; "
                 "the claim is not committed, so claimed_head is unbound")
+    # r11: claimed_by/claimed_at were self-reported after the claim commit;
+    # they must equal the values that commit introduced claimed_head with.
+    show = subprocess.run(["git", "-C", root, "show", f"{claim_commit}:{rel}"],
+                          capture_output=True, text=True)
+    cfm = _front_matter_text(show.stdout) if show.returncode == 0 else None
+    if not cfm:
+        return f"claim commit {claim_commit[:12]} job file has no front matter"
+    for k in ("claimed_by", "claimed_at", "claimed_head"):
+        if cfm.get(k) != fm.get(k):
+            return (f"{k} {fm.get(k)!r} != claim-commit value {cfm.get(k)!r} "
+                    "(claim fields rewritten after the claim commit)")
     parents = subprocess.run(["git", "-C", root, "rev-list", "--parents",
                               "-n", "1", claim_commit],
                              capture_output=True, text=True).stdout.split()[1:]
@@ -527,7 +656,7 @@ def panels_error(standards_path, claimed):
     """panels_per_page must equal the standards value (r10: inflated 999
     widened cite bounds). Standards JSON: entries {key, value} in groups,
     or a direct panels_per_page key; exactly one distinct value."""
-    doc = json.load(open(standards_path))
+    doc = load_strict(standards_path)
     vals = []
     def walk(x):
         if isinstance(x, dict):
@@ -551,21 +680,74 @@ def panels_error(standards_path, claimed):
 
 
 def pdf_page_count(path):
-    """Page count from PDF objects only: stream content, % comments and
-    literal strings are stripped first (r10: a comment /Type /Page was
-    counted as a third page). Else /Type /Pages /Count. None if neither."""
+    """Page count from the page tree only (r11: an orphan /Type/Page
+    object outside Kids made a 2-page PDF count 3). Root /Pages is found
+    via trailer /Root -> catalog /Pages (fallback: the single /Type/Pages
+    object); Kids are walked recursively and every /Count is cross-checked
+    against the leaves under it. Stream content, % comments and literal
+    strings are stripped first (r10). If Kids refs cannot resolve (page
+    dicts inside compressed object streams), the root /Count stands.
+    None if no page tree / Count mismatch / cycle."""
     data = open(path, "rb").read()
     if not data.startswith(b"%PDF"):
         return None
     data = re.sub(rb"stream\r?\n.*?endstream", b"stream endstream", data, flags=re.S)
     data = re.sub(rb"%[^\r\n]*", b"", data)
     data = re.sub(rb"\((?:\\.|[^\\()])*\)", b"()", data)
-    n = len(re.findall(rb"/Type\s*/Page(?![a-zA-Z])", data))
-    if n:
-        return n
-    counts = [int(c) for c in re.findall(rb"/Type\s*/Pages\b[^>]*?/Count\s+(\d+)", data, re.S)]
-    counts += [int(c) for c in re.findall(rb"/Count\s+(\d+)[^>]*?/Type\s*/Pages\b", data, re.S)]
-    return max(counts) if counts else None
+    objs = {}
+    for m in re.finditer(rb"(\d+)\s+\d+\s+obj\b(.*?)endobj", data, re.S):
+        objs[int(m.group(1))] = m.group(2)  # later definition wins (incremental update)
+    def ref(body, key):
+        m = re.search(rb"/" + key + rb"\s+(\d+)\s+\d+\s+R", body or b"")
+        return int(m.group(1)) if m else None
+    def is_type(body, name):
+        return bool(re.search(rb"/Type\s*/" + name + rb"(?![a-zA-Z])", body or b""))
+    root_pages = None
+    roots = re.findall(rb"/Root\s+(\d+)\s+\d+\s+R", data)
+    if roots:
+        root_pages = ref(objs.get(int(roots[-1])), b"Pages")
+    if root_pages is None:
+        pages_nodes = [n for n, b in objs.items() if is_type(b, b"Pages")]
+        if len(pages_nodes) == 1:
+            root_pages = pages_nodes[0]
+    if root_pages is None or root_pages not in objs:
+        return None
+    def count_of(body):
+        m = re.search(rb"/Count\s+(\d+)", body or b"")
+        return int(m.group(1)) if m else None
+    def walk(num, seen):
+        """Leaves under num; None on mismatch/cycle, 'unresolved' if a
+        Kids ref has no plain object (compressed object stream)."""
+        if num in seen:
+            return None
+        body = objs.get(num)
+        if body is None:
+            return "unresolved"
+        kids_m = re.search(rb"/Kids\s*\[(.*?)\]", body, re.S)
+        if kids_m is None:
+            return 1 if is_type(body, b"Page") else None
+        kids = [int(x) for x in re.findall(rb"(\d+)\s+\d+\s+R", kids_m.group(1))]
+        if not kids:
+            return None
+        total = 0
+        for k in kids:
+            sub = walk(k, seen | {num})
+            if sub is None:
+                return None
+            if sub == "unresolved":
+                return "unresolved"
+            total += sub
+        declared = count_of(body)
+        if declared is not None and declared != total:
+            return None
+        return total
+    leaves = walk(root_pages, set())
+    if isinstance(leaves, int):
+        return leaves if leaves >= 1 else None
+    if leaves == "unresolved":
+        declared = count_of(objs[root_pages])
+        return declared if declared and declared >= 1 else None
+    return None
 
 
 def pdf_pages_error(path, claimed):
@@ -596,6 +778,12 @@ def main(a):
                                  "--pdf-file", "--transcript-file",
                                  "--job-file", "--claimed-head")):
         print(__doc__); return 2
+    if "--standards-file" not in opts:
+        # r11: the standards argument was accepted and ignored; without it
+        # panels_per_page is mint-trusted, so its absence refuses.
+        print("REFUSED --standards-file required (panels_per_page must bind "
+              "to the standards file, never to the mint value alone)")
+        return 3
     try:
         bounds = {"pdf_pages": int(opts["--pdf-pages"]),
                   "panels_per_page": int(opts["--panels-per-page"]),
@@ -606,7 +794,9 @@ def main(a):
     except ValueError as e:
         print(f"plan_check: {e}"); return 2
     try:
-        plan = json.load(open(pos[0])); registry = json.load(open(pos[1]))
+        plan = load_strict(pos[0]); registry = load_strict(pos[1])
+    except DupKey as e:
+        print(f"REFUSED {e}"); return 3
     except (OSError, ValueError) as e:
         print(f"plan_check: {e}"); return 2
     if not isinstance(plan, dict):
@@ -624,6 +814,19 @@ def main(a):
         bad = pdf_pages_error(opts["--pdf-file"], bounds["pdf_pages"])
     except OSError as e:
         print(f"plan_check: {e}"); return 2
+    if not bad:
+        # r11: beat_ids_error / panels_error existed but main never called
+        # them, so cue:FAKE99, cite p1.999 under an inflated mint
+        # panels_per_page, and a nonexistent standards file all exited 0.
+        try:
+            bad = beat_ids_error(opts["--transcript-file"], bounds["beat_ids"])
+        except OSError as e:
+            print(f"REFUSED transcript file unreadable: {e}"); return 3
+    if not bad:
+        try:
+            bad = panels_error(opts["--standards-file"], bounds["panels_per_page"])
+        except (OSError, ValueError) as e:
+            print(f"REFUSED standards file missing/unreadable: {e}"); return 3
     if not bad:
         bad = check(plan, registry, catalog_ids(pos[2]), expect or None, bounds)
     if not bad and "--note" in opts:

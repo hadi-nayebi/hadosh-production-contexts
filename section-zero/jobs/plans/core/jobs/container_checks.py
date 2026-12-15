@@ -23,7 +23,9 @@ Usage (paths relative to cwd; exit 0 ok · 1 finding · 2 usage/unreadable):
         beat ids == the first-column ids of the locked transcript beat table, in order, unique; every beat
         has exactly id, scene_id, state, text, audio, visual, choreo, meta with scene_id null (unassigned;
         SCENE-CREATE assigns it), state "empty", text/audio/visual/meta {} and choreo []; with --before,
-        before /unit/beats was [] and nothing outside /unit/beats changed.
+        before /unit/beats was [] and nothing outside /unit/beats changed. Both files must be the exact
+        UNIT-CREATE unit shape (BEAT-CREATE r7): top keys exactly schema/unit, unit keys exactly
+        id/title/scenes/beats, scenes the empty list.
   beat-map    LOCKED_MD [--out LIST]   print/write the beat ids of the locked transcript table (one per line)
   bound       --config CFG --target FILE (--root | --unit-id ID) [--defer C17,...]
         check_all bound to the created file (core = plans/core/compartments/compartments_core.py,
@@ -37,8 +39,12 @@ Usage (paths relative to cwd; exit 0 ok · 1 finding · 2 usage/unreadable):
         load FILE through the compartment player (default plans/context/compartment_player.js,
         resolved relative to this script, never cwd; --player names the exact file run):
         resolveCompartments + compartmentsToScene must not throw AND the resolved result must
-        actually contain this unit (id + beat ids) or, for a root, every listed unit (BEAT-CREATE
-        r6: a fake no-op player exiting units 0 passed). When a sha256 pin is given (BEAT-CREATE
+        actually contain this unit (id + beat ids, compared as a set: JS orders integer-like
+        beat keys numerically, r7) or, for a root, every listed unit (BEAT-CREATE
+        r6: a fake no-op player exiting units 0 passed). The timing standards must carry the
+        timing-standards/1 schema with a standards object of numeric offsets, and every
+        resolved beat must carry the real player open/duration/points fields (r7: fabricated
+        standards {} / {banana:999} and an echo player pinned to their own sha passed). When a sha256 pin is given (BEAT-CREATE
         resolve pins player_file/timing_standards bytes) it must be a full lower-case 64-hex
         equal to the file bytes; an empty/mismatched pin refuses, so fabricated timing
         standards {} / {banana:999} cannot seal. Root includes resolve relative to FILE.
@@ -53,7 +59,9 @@ Usage (paths relative to cwd; exit 0 ok · 1 finding · 2 usage/unreadable):
         file exists; created_sha == git blob sha1 of UNIT bytes; source_shas ==
         <blob sha1 of LOCKED_MD>,<blob sha1 of CFG>; empty_play yes. An all-x note refuses.
         --transcript-sha is required (empty/missing refuses, r6); player/standards sha256 pins,
-        when given, must match those files' bytes exactly (empty pin refuses).
+        when given, must match those files' bytes exactly (empty pin refuses); duplicate or
+        contradictory key lines in capital/indented/bullet/bold/equals form and a
+        nothing-created result refuse (r7); timing standards shape validated as in empty-play.
   video-note  FILE --instance ID --config CFG --created ROOT --reference REF --player-origin ORIGIN --player JS
         VIDEO-CREATE submit note bound to proof (Noema r4 + n-1808): exactly one line each of
         instance/empty_play/player/created_sha/config_sha/reference/player_origin; empty_play yes;
@@ -132,6 +140,34 @@ def pin_errs(path, want, label):
         return [f'{label} file {path!r} missing for sha256 pin']
     got = _sha256(path)
     return [] if got == want else [f'{label} sha256 {got} != pinned resolve sha256 {want}']
+
+
+def timing_std_errs(path):
+    """BEAT-CREATE r7: timing standards {} and {banana:999} pinned to their
+    own sha sealed empty-play/beat-note; the pin proves bytes, not shape.
+    The timing standards file is exactly {schema: timing-standards/1,
+    standards: {name: number | {off_s: number}}} (the player reads
+    table.standards offsets)."""
+    if not path or not os.path.isfile(path):
+        return [f'timing standards file {path!r} missing']
+    try:
+        d = load_strict(path)
+    except Exception as ex:
+        return [f'timing standards {path} unreadable/duplicate-key JSON: {ex}']
+    if not isinstance(d, dict) or set(d) != {'schema', 'standards'}:
+        return [f'timing standards {path} keys {sorted(d) if isinstance(d, dict) else type(d).__name__} '
+                '!= [schema, standards] (fabricated timing standards refuse)']
+    if d.get('schema') != 'timing-standards/1':
+        return [f"timing standards schema {d.get('schema')!r} != 'timing-standards/1'"]
+    st = d.get('standards')
+    if not isinstance(st, dict):
+        return ['timing standards /standards is not an object of numeric offsets']
+    errs = []
+    for k, v in st.items():
+        off = v.get('off_s') if isinstance(v, dict) else v
+        if isinstance(off, bool) or not isinstance(off, (int, float)) or off != off or off in (float('inf'), float('-inf')):
+            errs.append(f'timing standard {k!r} {v!r} is not a finite numeric offset')
+    return errs
 
 
 def walk(x, path=()):
@@ -274,12 +310,34 @@ def transcript_errs(md, sha):
     return errs
 
 
+def _unit_shape_errs(d, label):
+    # BEAT-CREATE r7: an extra top-level banana key, an extra unit junk key
+    # and filled scenes on both sides passed beats-empty, bound and
+    # empty-play; the created file was never proven to be the UNIT-CREATE
+    # shape. Exact shape on before and after alike.
+    if not isinstance(d, dict):
+        return [f'{label} unit file is not an object']
+    errs = []
+    if set(d) != {'schema', 'unit'}:
+        errs.append(f'{label} top-level keys {sorted(d)} != [schema, unit] (exact UNIT-CREATE shape)')
+    u = d.get('unit')
+    if not isinstance(u, dict):
+        return errs + [f'{label} has no /unit object']
+    if set(u) != {'id', 'title', 'scenes', 'beats'}:
+        errs.append(f'{label} /unit keys {sorted(u)} != [beats, id, scenes, title] (exact UNIT-CREATE shape)')
+    if not isinstance(u.get('title'), str) or not u.get('title'):
+        errs.append(f"{label} /unit/title {u.get('title')!r} is not a non-empty string")
+    if u.get('scenes') != [] or not isinstance(u.get('scenes'), list):
+        errs.append(f'{label} /unit/scenes is not the empty list (SCENE-CREATE owns scenes)')
+    return errs
+
+
 def beats_empty(unit, md, before=None, unit_id=None, transcript_sha=None):
     try:
         d = load_strict(unit)
     except ValueError as ex:
         return [str(ex)]
-    errs = transcript_errs(md, transcript_sha)
+    errs = transcript_errs(md, transcript_sha) + _unit_shape_errs(d, 'after')
     # r5: wrong schema banana/9 with wrong unit id u-99 passed beats-empty.
     if d.get('schema') != SCHEMA: errs.append(f'schema {d.get("schema")!r} != {SCHEMA}')
     if unit_id is not None and (d.get('unit') or {}).get('id') != unit_id:
@@ -310,6 +368,7 @@ def beats_empty(unit, md, before=None, unit_id=None, transcript_sha=None):
             bd = load_strict(before)
         except ValueError as ex:
             return errs + [str(ex)]
+        errs += _unit_shape_errs(bd, 'before')
         if (bd.get('unit') or {}).get('beats') not in ([],):
             errs.append('beats already present before this job: refuse (never append duplicates)')
         strip = lambda x: {**x, 'unit': {k: v for k, v in (x.get('unit') or {}).items() if k != 'beats'}}
@@ -396,11 +455,16 @@ const stds=JSON.parse(fs.readFileSync(sf,'utf8')); const dir=path.dirname(path.r
 const load=e=>JSON.parse(fs.readFileSync(path.resolve(dir,e.include),'utf8'));
 if(!(doc.video&&Array.isArray(doc.video.units))&&!(doc.unit&&Array.isArray(doc.unit.beats))){console.log('EMPTY-PLAY no: not a compartments root or unit');process.exit(1);}
 try{const r=P.resolveCompartments(doc,stds,load);const sc=P.compartmentsToScene(doc,stds,load);
-if(!r||!Array.isArray(r.units)||typeof r.duration!=='number'||!sc)throw Error('player did not resolve this document');
+if(!r||!Array.isArray(r.units)||typeof r.duration!=='number'||!isFinite(r.duration)||!sc)throw Error('player did not resolve this document');
+for(const u of r.units){if(!u||typeof u.duration!=='number'||!isFinite(u.duration)||!u.beats||typeof u.beats!=='object')
+  throw Error('player resolved a unit without real duration/beats');
+ for(const [bid,e] of Object.entries(u.beats))
+  if(!e||typeof e!=='object'||typeof e.open!=='number'||!isFinite(e.open)||typeof e.duration!=='number'||!isFinite(e.duration)||!e.points||typeof e.points!=='object'||Array.isArray(e.points))
+   throw Error('player resolved beat '+bid+' without real open/duration/points fields (echo player refuses)');}
 if(doc.unit){const u=r.units[0];
  if(r.units.length!==1||!u||u.id!==doc.unit.id)throw Error('player did not resolve this unit');
  const want=(doc.unit.beats||[]).map(b=>b.id),got=Object.keys(u.beats||{});
- if(JSON.stringify(got)!==JSON.stringify(want))throw Error('player resolved beats '+got+' != unit beats '+want);}
+ if(got.length!==want.length||want.some(id=>!(id in u.beats)))throw Error('player resolved beats '+got+' != unit beats '+want);}
 else if(r.units.length!==doc.video.units.length)throw Error('player resolved '+r.units.length+' units, root lists '+doc.video.units.length);
 console.log('EMPTY-PLAY yes: units',r.units.length,'duration',r.duration.toFixed(4));}
 catch(e){console.log('EMPTY-PLAY no:',e.message);process.exit(1);}
@@ -412,7 +476,7 @@ def empty_play(f, std, player=None, player_sha256=None, standards_sha256=None):
     # this script, never cwd (VIDEO-CREATE r5).
     player = player or os.path.normpath(os.path.join(HERE, '..', '..', 'context', 'compartment_player.js'))
     perrs = player_errs(player) + pin_errs(player, player_sha256, 'player') \
-        + pin_errs(std, standards_sha256, 'timing standards')
+        + pin_errs(std, standards_sha256, 'timing standards') + timing_std_errs(std)
     if perrs:
         print(f'EMPTY-PLAY no: {perrs[0]}')
         return perrs
@@ -534,6 +598,27 @@ def video_note(f, iid, cfgp, created, reference, player_origin, player=None):
     return errs
 
 
+_KEY_LINE = re.compile(
+    r"^\s*(?:>\s*)*(?:[-*+]\s+|\d+[.)]\s+)?\s*"
+    r"(?:\*\*|__|\`|\"|')?([A-Za-z_][\w-]*)(?:\*\*|__|\`|\"|')?\s*[:=]\s*(.*?)\s*$")
+_KEY_LINE_BOLD_SEP = re.compile(
+    r"^\s*(?:>\s*)*(?:[-*+]\s+|\d+[.)]\s+)?\s*"
+    r"(?:\*\*|__)([A-Za-z_][\w-]*)\s*[:=]\s*(?:\*\*|__)\s*(.*?)\s*$")
+
+
+def _key_lines(text):
+    """Every key line, markdown variants included (BEAT-CREATE r7: capital
+    Result FAILED, status FAILED and indented/bullet duplicate beat_ids
+    lines passed the column-0 parser). [(key_casefold, raw_key, value)]"""
+    out = []
+    for line in text.splitlines():
+        m = _KEY_LINE.match(line) or _KEY_LINE_BOLD_SEP.match(line)
+        if m:
+            out.append((m.group(1).casefold(), m.group(1),
+                        m.group(2).strip().strip('*').strip().strip("\"'").strip()))
+    return out
+
+
 def beat_note(f, iid, unit, transcript, config, player, transcript_sha=None,
               player_sha256=None, standards=None, standards_sha256=None):
     # BEAT-CREATE Noema r3: a note whose every value was x passed presence-only note.
@@ -565,13 +650,29 @@ def beat_note(f, iid, unit, transcript, config, player, transcript_sha=None,
     if standards_sha256 is not None and not standards:
         errs.append('timing standards not given (--standards required with --standards-sha256)')
     errs += pin_errs(standards, standards_sha256, 'timing standards')
+    if standards:
+        errs += timing_std_errs(standards)  # r7: banana standards, own pin, sealed
     errs += transcript_errs(transcript, transcript_sha)
     # r5: an appended result FAILED line still passed.
-    res = re.findall(r'^result:[ \t]*(\S.*?)\s*$', t, re.M)
-    if len(res) > 1:
-        errs.append(f'note `result:` present {len(res)} times, want at most 1')
-    elif res and not re.match(r'(DONE|SUBMITTED|COMPLETE|OK|PASS)\b', res[0]):
-        errs.append(f'note result {res[0]!r} contradicts a created beat set')
+    # r7: capital Result FAILED, status FAILED, result DONE but nothing
+    # created, and indented/bullet duplicate beat_ids lines passed. Every
+    # key line in any markdown form counts: required keys exactly once in
+    # total, result/status/outcome never contradictory, result positive.
+    klines = _key_lines(t)
+    for k in ('instance', 'beat_ids', 'player', 'created_sha', 'source_shas', 'empty_play'):
+        n = sum(1 for folded, _raw, _v in klines if folded == k)
+        if n > 1:
+            errs.append(f'note `{k}` present {n} times in any form, want exactly 1 '
+                        '(capital/indented/bullet duplicates refuse)')
+    fail_re = (r'(?i)\b(failed|fail|failure|failing|error|blocked|unsuccessful)\b'
+               r'|\bnothing\s+(was\s+)?(added|created|done)\b')
+    for folded, raw, val in klines:
+        if folded in ('result', 'status', 'outcome'):
+            if re.search(fail_re, val):
+                errs.append(f'note {raw} {val!r} contradicts a created beat set')
+            elif folded == 'result' and not re.search(
+                    r'(?i)\b(done|submitted|complete|completed|ok|pass|passed|success|successful|created)\b', val):
+                errs.append(f'note result {val!r} is not a positive result line')
     for k, path in (('created_sha', unit),):
         if not path or not os.path.isfile(path): errs.append(f'{k}: file {path!r} missing'); continue
         if vals.get(k) != _blob_sha(path):
@@ -789,6 +890,49 @@ def selftest():
     ok += bad(beat_note, bnote(), *BA, _sha256(player), J('tim0b.json', {}), _sha256(tim))
     ok += bad(beat_note, bnote(), *BA, '', tim, _sha256(tim))        # empty player pin in note check
     ok += good(beat_note, bnote(), *BA, _sha256(player), tim, _sha256(tim))
+    # BEAT-CREATE r7 plants: exact UNIT-CREATE shape, fabricated timing
+    # standards / echo player at their own pins, note variants, numeric ids
+    import copy as _copy
+    _ubdoc = load(ub); _gudoc = load(gu)
+    for label, mutate in [
+            ('extra top-level banana', lambda x: x.update(banana=1)),
+            ('extra unit junk', lambda x: x['unit'].update(junk=1)),
+            ('filled scenes', lambda x: x['unit'].update(scenes=[{'id': 's1'}]))]:
+        _after = _copy.deepcopy(_ubdoc); mutate(_after)
+        _before = _copy.deepcopy(_gudoc); mutate(_before)
+        ok += bad(beats_empty, J('ubr7.json', _after), locked_md, J('ubr7b.json', _before), 'u-1', LS)
+        _before2 = _copy.deepcopy(_gudoc); mutate(_before2)
+        ok += bad(beats_empty, ub, locked_md, J('ubr7c.json', _before2), 'u-1', LS)  # before side alone
+    ok += good(beats_empty, ub, locked_md, gu, 'u-1', LS)                  # exact shape still passes
+    for label, std_doc in [('standards {}', {}), ('standards banana', {'banana': 999}),
+                           ('standards wrong schema', {'schema': 'banana/1', 'standards': {}}),
+                           ('standards non-numeric offset', {'schema': 'timing-standards/1',
+                                                             'standards': {'x': 'banana'}})]:
+        _std = J('timr7.json', std_doc)
+        ok += bad(empty_play, ub, _std, real_player, _sha256(real_player), _sha256(_std))  # own pin
+        ok += bad(beat_note, bnote(), *BA, _sha256(player), _std, _sha256(_std))
+    echo_js = os.path.join(d, 'echo_player.js')
+    open(echo_js, 'w').write(
+        'function resolveCompartments(doc){return {duration:0,units:[{id:doc.unit.id,duration:0,'
+        'beats:Object.fromEntries(doc.unit.beats.map(b=>[b.id,{}]))}]};}\n'
+        'function compartmentsToScene(){return {};}\n'
+        'module.exports={resolveCompartments,compartmentsToScene};\n')
+    ok += bad(empty_play, ub, tim, echo_js, _sha256(echo_js), _sha256(tim))  # echo, own pin
+    os.makedirs(os.path.join(d, 'sub3'), exist_ok=True)
+    md_num = os.path.join(d, 'sub3', 'TRANSCRIPT_LOCKED.md')
+    open(md_num, 'w').write('| beat | n |\n|---|---|\n| 10 | x |\n| 2 | y |\n')
+    ub_num = J('ubnum.json', {'schema': SCHEMA, 'unit': {'id': 'u-1', 'title': 'One', 'scenes': [],
+                                                         'beats': [E('10'), E('2')]}})
+    ok += good(beats_empty, ub_num, md_num, gu, 'u-1', _blob_sha(md_num))   # numeric ids in order
+    ok += good(empty_play, ub_num, tim, real_player, _sha256(real_player), _sha256(tim))  # JS key order
+    for extra, label in [('Result: FAILED\n', 'capital Result FAILED'),
+                         ('status: FAILED\n', 'status FAILED'),
+                         ('result: DONE but nothing created\n', 'nothing-created result'),
+                         ('  beat_ids: x\n', 'indented duplicate beat_ids'),
+                         ('- beat_ids: x\n', 'bullet duplicate beat_ids'),
+                         ('Beat_Ids: x\n', 'capital duplicate beat_ids')]:
+        bnote(); open(bn, 'a').write(extra)
+        ok += bad(beat_note, bn, *BA)                                       # r7 note variant
     shutil.rmtree(d); print(f'container_checks selftest PASS {ok}/{ok}')
 
 

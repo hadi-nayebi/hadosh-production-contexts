@@ -169,6 +169,14 @@
       "value": "~/workspace/your_files/voice",
       "status": "proposed",
       "source": "Hadi 2026-12-09 (voice note on every reply), proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
+    },
+    {
+      "id": "A23",
+      "rule": "A found sound effect carries no internal silence span longer than this many seconds at peak minus sfx_onset_below_peak_db; padding between audible edges (click + gap + cue) refuses.",
+      "key": "sfx_internal_silence_max_s",
+      "value": 0.5,
+      "status": "proposed",
+      "source": "proposed default, Ravi 2026-12-15 after Noema AUD-SFX-FIND r7 (click + 4.4s silence + cue passed all ten deliverables; revertible; for Hadi with the set)"
     }
   ],
   "visual": [

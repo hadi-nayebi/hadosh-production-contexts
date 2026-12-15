@@ -684,8 +684,17 @@ def cmd_choreo_add(before, after, beat_index, choreo_index, target, kind, anchor
         bbeat = bdoc['unit']['beats'][beat_index]; abeat = adoc['unit']['beats'][beat_index]
     except (KeyError, IndexError, TypeError):
         return refuse(f'beat_index {beat_index} not in before/after unit beats')
-    bch = bbeat.get('choreo') or []; ach = abeat.get('choreo') or []
-    if not isinstance(bch, list) or not isinstance(ach, list): return refuse('choreo is not a list')
+    if not isinstance(bbeat, dict) or not isinstance(abeat, dict):
+        return refuse('beat is not an object in before/after unit')
+    # BEAT-CHOREO-ADD r6: a falsy non-list before choreo ({}, "", 0) collapsed
+    # to [] via `or []` and sealed as a first-add; only an ABSENT choreo key
+    # is the empty list (creating choreo itself), present-but-not-a-list
+    # refuses on either side.
+    bch = bbeat.get('choreo', []); ach = abeat.get('choreo', [])
+    if not isinstance(bch, list):
+        return refuse(f'before choreo present but not a list ({type(bch).__name__}: {bch!r}); only an absent choreo key is the empty list')
+    if not isinstance(ach, list):
+        return refuse(f'after choreo present but not a list ({type(ach).__name__}: {ach!r})')
     if len(ach) != len(bch) + 1:
         return refuse(f'choreo count {len(bch)} -> {len(ach)}: add exactly one (no-op/replacement/deletion refuse)')
     if choreo_index != len(bch):
@@ -1000,6 +1009,18 @@ def selftest():
                  '--config', ccfg, '--config-sha256', hashlib.sha256(open(ccfg, 'rb').read()).hexdigest(),
                  '--standards-file', cstd, '--standards-sha256',
                  hashlib.sha256(open(cstd, 'rb').read()).hexdigest()]) == 2; ok += 1  # planted: duplicate JSON keys refused
+    # BEAT-CHOREO-ADD r6 plants: falsy non-list before/after choreo
+    for bad_choreo in ({}, '', 0, False, None):
+        cwrite(cbeat([good_item]))
+        bdoc = cbeat(); bdoc['unit']['beats'][0]['choreo'] = bad_choreo
+        json.dump(bdoc, open(cbefore, 'w'))
+        assert crun() == 1; ok += 1  # planted: before choreo present, not a list
+        adoc = cbeat(); adoc['unit']['beats'][0]['choreo'] = bad_choreo
+        cwrite(adoc); assert crun() == 1; ok += 1  # planted: after choreo present, not a list
+    cwrite(cbeat([good_item]))
+    bdoc = cbeat(); bdoc['unit']['beats'][0]['choreo'] = []
+    json.dump(bdoc, open(cbefore, 'w'))
+    assert crun() == 0; ok += 1  # good: before choreo [] appends at index 0
     print(f'json_checks selftest PASS {ok}/{ok}'); return 0
 
 

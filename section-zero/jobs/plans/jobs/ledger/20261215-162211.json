@@ -1,0 +1,92 @@
+[
+ {
+  "job_id": "TLDR-1554e",
+  "author": "ravi",
+  "files": [
+   "context/STANDARDS.draft.json",
+   "context/reports/TLDR-1554e.md",
+   "core/jobs/asset_checks.py",
+   "core/jobs/plan_check.py",
+   "job_types/_claims/locks/ASSET-PLAN.fix.v12.lock",
+   "job_types/_claims/locks/AUD-SFX-FIND.fix.v9.lock",
+   "job_types/_writer/specs_ravi_asset-plan_fix1554_r11.json",
+   "job_types/_writer/specs_ravi_audsfx_fix1554_r7.json",
+   "job_types/asset/ASSET-PLAN.md",
+   "job_types/asset/AUD-SFX-FIND.md",
+   "jobs/ctx/TLDR-1554e.md"
+  ],
+  "deletes": [],
+  "lines_added": 692,
+  "lines_removed": 63,
+  "beat_bytes": {
+   "TLDR-1554e.md": [
+    0,
+    136
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "owner-fixes ASSET-PLAN v13 AUD-SFX-FIND v10 per n-1888",
+  "enqueued_at": 1797369684.3927958
+ },
+ {
+  "job_id": "TLDR-1554f",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1554f.md",
+   "core/jobs/container_checks.py",
+   "core/jobs/json_checks.py",
+   "job_types/_claims/locks/BEAT-CHOREO-ADD.fix.v6.lock",
+   "job_types/_claims/locks/BEAT-CREATE.fix.v7.lock",
+   "job_types/_writer/specs_ravi_beat-create_fix5_r7.json",
+   "job_types/_writer/specs_ravi_beatchoreo_fix5_r6.json",
+   "job_types/json/BEAT-CHOREO-ADD.md",
+   "job_types/json/BEAT-CREATE.md",
+   "jobs/ctx/TLDR-1554f.md"
+  ],
+  "deletes": [],
+  "lines_added": 402,
+  "lines_removed": 34,
+  "beat_bytes": {
+   "TLDR-1554f.md": [
+    0,
+    136
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "owner-fixes BEAT-CHOREO-ADD v7 BEAT-CREATE v8 per n-1888",
+  "enqueued_at": 1797369686.4630613
+ },
+ {
+  "job_id": "TLDR-1554g",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1554g.md",
+   "core/jobs/visual_checks.py",
+   "job_types/_claims/locks/BEAT-VISUAL-ADD.fix.v6.lock",
+   "job_types/_claims/locks/BL-LIGHT-CAMERA.fix.v7.lock",
+   "job_types/_writer/specs_ravi_beatvisualadd_fix3_r6.json",
+   "job_types/_writer/specs_ravi_bllight_fix4_r8.json",
+   "job_types/asset/BL-LIGHT-CAMERA.md",
+   "job_types/json/BEAT-VISUAL-ADD.md",
+   "jobs/ctx/TLDR-1554g.md"
+  ],
+  "deletes": [],
+  "lines_added": 345,
+  "lines_removed": 27,
+  "beat_bytes": {
+   "TLDR-1554g.md": [
+    0,
+    136
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "owner-fixes BEAT-VISUAL-ADD v7 BL-LIGHT-CAMERA v8 per n-1888",
+  "enqueued_at": 1797369688.344184
+ }
+]

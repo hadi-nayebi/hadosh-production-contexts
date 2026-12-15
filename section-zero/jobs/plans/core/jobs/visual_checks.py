@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
-"""visual_checks — deterministic proofs for BEAT-VISUAL-ADD (Noema r2, r4, r5).
+"""visual_checks — deterministic proofs for BEAT-VISUAL-ADD (Noema r2-r6).
 
 Element schema is compartments/3 beat.visual.layers[]; beats[].visuals[] is
 refused by name. Exact layer shape {id, asset, time:[appear, leave]}:
 appear exactly {word:<anchor on this beat>, off:"std:<name>"}; leave a number
 inside the beat container or an exact pointer ({word|take|open|voice_end|ref}
-+ off) resolving in this unit; numeric offs bounded by MAX_OFF_S; std names
-resolve ONLY from the visual/structure standards groups (list rows with a
-numeric value, name = key or id) — a flat {banana:1} file names nothing.
++ off) resolving in this unit (an unresolvable leave refuses, r6); numeric
+offs and every resolved std off bounded by MAX_OFF_S (r6: std lead-in -9999
+sealed an appear thousands of seconds before its anchor); std names resolve
+ONLY from the visual/structure standards groups (list rows with a numeric
+value, name = key or id), duplicate std names within/across those groups
+refuse (r6: last-wins silently) — a flat {banana:1} file names nothing.
+Unused standards rows are not offs (frame_w 1920 is not bounded here).
 Manifest entry must carry a visual kind (image|video|3d) and non-empty path.
 Duplicate JSON keys in unit/manifest/standards refuse (last-wins is silent).
 
@@ -102,7 +106,12 @@ def manifest_entry(manifest, eid):
 
 
 def std_values(path):
-    """Only visual/structure group rows with finite numeric value: name -> value."""
+    """Only visual/structure group rows with finite numeric value: name -> value.
+
+    Noema r6: duplicate names within or across the two groups last-won
+    silently (lead-in 0.1 in visual overridden by -9999 in structure), so a
+    duplicate name raises instead of resolving to whichever row came last.
+    """
     doc = load(path)
     groups = doc.get("standards", doc) if isinstance(doc, dict) else {}
     vals = {}
@@ -114,8 +123,22 @@ def std_values(path):
                     if isinstance(r, dict) and _num(r.get("value")):
                         name = r.get("key") or r.get("id")
                         if isinstance(name, str) and name:
+                            if name in vals:
+                                raise ValueError(
+                                    f"duplicate std name {name!r} in visual/structure "
+                                    f"standards groups (last-wins resolution refused)")
                             vals[name] = float(r["value"])
     return vals
+
+
+def _std_values_or_err(path):
+    """(values, errs): duplicate/unreadable standards become a finding."""
+    if not path:
+        return None, []
+    try:
+        return std_values(path), []
+    except (OSError, ValueError) as e:
+        return None, [f"standards file refused: {e}"]
 
 
 def std_names(path):
@@ -309,11 +332,28 @@ def time_errs(doc, beat, el, anchor, names, values=None):
             errs.append(f"element appear word {appear['word']!r} != anchor {anchor!r}")
         errs += _off_errs(appear["off"], names, "appear", std_only=True)
     errs += _pointer_errs(doc, beat, leave, names, "leave")
+    # Noema r6: a resolved std off was unbounded (lead-in -9999 / -5 passed
+    # element+note); bound every std off this layer actually resolves
+    # through, appear and leave, to the same [-MAX_OFF_S, MAX_OFF_S]s as a
+    # numeric off. Unused standards rows are not offs and stay unbounded.
+    if values:
+        for where, expr in (("appear", appear), ("leave", leave)):
+            off = expr.get("off") if isinstance(expr, dict) else (
+                expr[1] if isinstance(expr, list) and len(expr) == 2 else None)
+            if isinstance(off, str) and off.startswith("std:") and off[4:] in values \
+                    and abs(values[off[4:]]) > MAX_OFF_S:
+                errs.append(f"{where} std off {off!r} resolves to {values[off[4:]]:g}s, "
+                            f"outside bound [-{MAX_OFF_S:g},{MAX_OFF_S:g}]s")
     # Noema r5: leave at/before the resolved appear seals a visual that is
     # never on screen (anchor b1.w2 t0 0.6, leave 0.0 passed element+bound).
+    # Noema r6: an unresolvable leave (self-ref el-1.end, ref el-2.key:1 with
+    # no key data) skipped that ordering and passed; refuse it by name.
     appear_t = _resolve(doc, beat, appear, values)
     leave_t = _resolve(doc, beat, leave, values)
-    if appear_t is not None and leave_t is not None and leave_t <= appear_t + 1e-9:
+    if leave_t is None:
+        errs.append(f"element leave {leave!r} does not resolve to a time in this "
+                    f"unit (unresolvable leave refused, not skipped)")
+    elif appear_t is not None and leave_t <= appear_t + 1e-9:
         errs.append(f"element leave resolves at {leave_t:g}s, at/before appear "
                     f"{appear_t:g}s: visual would never be on screen")
     return errs
@@ -367,7 +407,8 @@ def element_errs(doc, beat_id, element_id, asset_id, manifest, anchor, standards
     if ids.count(element_id) != 1:
         errs.append(f"element id {element_id!r} defined {ids.count(element_id)} times in unit")
     errs += anchor_errs(doc, beat, anchor)
-    values = std_values(standards) if standards else None
+    values, serrs = _std_values_or_err(standards)
+    errs += serrs
     names = set(values) if values is not None else None
     errs += time_errs(doc, beat, el, anchor, names, values)
     return errs
@@ -432,7 +473,8 @@ def cmd_note(a):
         _, merrs = manifest_entry(a["manifest"], hit[0].get("asset"))
         errs += merrs
         errs += anchor_errs(doc, beat[0], a["anchor"])
-        values = std_values(a["standards"]) if a.get("standards") else None
+        values, serrs = _std_values_or_err(a.get("standards"))
+        errs += serrs
         errs += time_errs(doc, beat[0], hit[0], a["anchor"],
                           set(values) if values is not None else None, values)
     return _report("note", errs)
@@ -553,6 +595,41 @@ def probe():
              timed({"word": "b1.w1", "off": "std:lead-in"},
                    {"voice_end": True, "off": float("nan")}), "b1.w1")]:
         checks.append((label, bool(errs(layer, anchor=anchor))))
+    # Noema r6: resolved std offs bounded, duplicate std names refuse,
+    # unresolvable leave refuses (self-ref, key ref with no key data)
+    def std_file(doc):
+        p = os.path.join(d, "std-r6.json")
+        json.dump(doc, open(p, "w"))
+        return p
+
+    for label, std_doc in [
+            ("std lead-in -9999 refused",
+             {"visual": [{"id": "lead-in", "value": -9999}, {"id": "gap", "value": 0.2}]}),
+            ("std lead-in -31 refused (bound -30)",
+             {"visual": [{"id": "lead-in", "value": -31}, {"id": "gap", "value": 0.2}]}),
+            ("std leave gap 9999 refused",
+             {"visual": [{"id": "lead-in", "value": 0.1}, {"id": "gap", "value": 9999}]}),
+            ("duplicate std lead-in within visual refused",
+             {"visual": [{"id": "lead-in", "value": 0.1}, {"id": "lead-in", "value": -9999},
+                         {"id": "gap", "value": 0.2}]}),
+            ("duplicate std lead-in across visual/structure refused",
+             {"visual": [{"id": "lead-in", "value": 0.1}, {"id": "gap", "value": 0.2}],
+              "structure": [{"id": "lead-in", "value": -9999}]})]:
+        checks.append((label, bool(errs(good, std=std_file(std_doc)))))
+    checks.append(("unused frame_w 1920 standard not bounded as an off",
+                   not errs(good, std=std_file(
+                       {"visual": [{"id": "lead-in", "value": 0.1}, {"id": "gap", "value": 0.2},
+                                   {"key": "frame_w", "value": 1920}]}))))
+    checks.append(("leave self-ref el-1.end refused",
+                   bool(errs(timed({"word": "b1.w1", "off": "std:lead-in"},
+                                   {"ref": "el-1.end", "off": 0})))))
+    key_doc = _synthetic(timed({"word": "b1.w1", "off": "std:lead-in"},
+                               {"ref": "el-2.key:1", "off": 0}))
+    key_doc["unit"]["beats"][0]["visual"]["layers"].append(
+        {"id": "el-2", "asset": "asset-2",
+         "time": [{"word": "b1.w2", "off": "std:lead-in"}, {"voice_end": True, "off": 0}]})
+    checks.append(("leave ref el-2.key:1 with no key data refused",
+                   bool(errs(good, doc=key_doc))))
     ghost = timed({"word": "nosuchword", "off": "std:lead-in"}, {"voice_end": True, "off": 0})
     checks.append(("ghost anchor refused", bool(errs(ghost, anchor="nosuchword"))))
     core_findings = core.check_unit(_synthetic(ghost), {"lead-in": 0.1, "gap": 0.2})
@@ -677,7 +754,7 @@ def probe():
         with contextlib.redirect_stdout(io.StringIO()):
             rc = cmd_note({"record": note_p, "instance": "X-1", "unit": unit_p,
                            "manifest": manifest, "beat": "b1", "element": "el-1",
-                           "anchor": "b1.w1"})
+                           "anchor": "b1.w1", "standards": standards})
         checks.append((label, rc == want))
     ghost_unit = os.path.join(d, "ghost-unit.json")
     json.dump(_synthetic(timed({"word": "b1.w1", "off": "std:lead-in"},
@@ -690,8 +767,24 @@ def probe():
     with contextlib.redirect_stdout(io.StringIO()):
         rc = cmd_note({"record": note_p, "instance": "X-1", "unit": ghost_unit,
                        "manifest": manifest, "beat": "b1", "element": "el-1",
-                       "anchor": "b1.w1"})
+                       "anchor": "b1.w1", "standards": standards})
     checks.append(("note bound to ghost-leave element refused", rc == 1))
+    # Noema r6 note plants: self-ref leave unit and lead-in -9999 standards
+    selfref_unit = os.path.join(d, "selfref-unit.json")
+    json.dump(_synthetic(timed({"word": "b1.w1", "off": "std:lead-in"},
+                               {"ref": "el-1.end", "off": 0})), open(selfref_unit, "w"))
+    bad_std = std_file({"visual": [{"id": "lead-in", "value": -9999},
+                                   {"id": "gap", "value": 0.2}]})
+    for label, unit_arg, std_arg in [
+            ("note on self-ref leave unit refused", selfref_unit, standards),
+            ("note with lead-in -9999 standards refused", unit_p, bad_std)]:
+        import contextlib
+        import io
+        with contextlib.redirect_stdout(io.StringIO()):
+            rc = cmd_note({"record": note_p, "instance": "X-1", "unit": unit_arg,
+                           "manifest": manifest, "beat": "b1", "element": "el-1",
+                           "anchor": "b1.w1", "standards": std_arg})
+        checks.append((label, rc == 1))
     ok = 0
     for label, passed in checks:
         ok += bool(passed)
