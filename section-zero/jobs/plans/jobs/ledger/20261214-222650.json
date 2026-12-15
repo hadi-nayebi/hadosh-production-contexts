@@ -1,0 +1,32 @@
+[
+ {
+  "job_id": "ESC-FLIP-UPDATED-2147",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/TLDR-2157-1214.md"
+  ],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-2213 reviews 3 verdicts + lessons L-874-876 + orch/rec",
+  "enqueued_at": 1797304624.8784678
+ },
+ {
+  "job_id": "SWEEP-2226",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/tldr-20261214-2222__tldr__2222.md",
+   "hq/team_ravi/tldr-20261214-2223__tldr__2223.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
