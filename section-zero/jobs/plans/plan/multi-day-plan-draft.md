@@ -1,0 +1,200 @@
+# Multi-day plan — DRAFT for Ravi co-write, then Hadi consent (proposal only)
+
+Status: proposal only. Nothing here mints instances, restarts lanes, switches
+cron bodies, or starts production. Big-plan gate stands: leads co-write,
+ground in numbers, explain plainly to Hadi with audio, explicit yes, then
+implement. Drafted queueR59 2026-12-15 from multi-day-plan-outline-draft.md
+(queueR25–R58) after Phase 0 exit. Catalog goal stays open (Hadi r-838/r-839):
+accepted set is roughly 80% of need, 20% is framing not a cap/target; gap
+types added during planning write -> cross-review -> accept, none to fill room.
+
+## Where we are (recomputed queueR59, head 3c79fef4)
+- Catalog: 98 assigned types, accept 98 / change 0 / stale 0 at current
+  versions (Noema 52/52, Ravi 46/46). Groups: asset 26, json 26, pdf 13,
+  ops 12, review 7, delivery 6, ab 5, system 2, transcript 1.
+- Kinds: atomic 91, composite 7 (UNIT-PDF, ASSET-PACK, UNIT-JSON,
+  UNIT-AUDIO-PASS, UNIT-SYNC-PDF, AB-BUILD, FINAL-CAPTURE).
+  Lanes by default_lane: builder 63, lead 19, reviewer 14, condenser 2.
+  Buckets: 5min x8, 10 x77, 20 x11, 30 x2; median estimate 9 min,
+  mean bucket 11.1 min; one bucket pass over all 98 = 1,090 worker-min.
+- Film state (memory-sourced 2026-12-13/14, NOT re-derived from transcripts
+  in queueR59 — verify before quoting to Hadi): 14 transcripts locked,
+  197 beats (U1 8, U2 13, U3 17, U4 13, U5 11, U6 10, U7 13, U8 15,
+  U9 12, U10 25, U11 16, U12 16, U13 17, U14 11; U5 11-vs-12 open).
+  Units 1-5 PDFs approved 100%. Unit 6 next stamp, held at 79 (2026-12-14);
+  Unit 7 after Unit 6, candidate below threshold; U12/U14 drafts below
+  threshold; U8-U11/U13 PDF state unverified in sources checked.
+
+## Measured rates, and what they do not prove
+- Convergence rate: accepts 59 (queueR47, ~17:02 EST) -> 98 (18:19 EST)
+  = 39 accepts / 77 min = 30.4 accepts/hour system-wide, 1.97 min/accept,
+  via parallel queues + wakes under PRIOR/EDGE convergence (r-843).
+- Caveat, explicit: that cleared prepared work (written types, owner fixes,
+  verdict flips). It does NOT measure minting, dependencies, asset/render
+  waits, Hadi stamps, first-pass defects, or rework, and stream denominator
+  is unstated. Do not plan production at 30.4/hour.
+- Planning rate per builder stream: 48 productive min/hour (80% activity)
+  / 11.1 min mean bucket = 4.3 gross starts/hour, x 0.6-0.8 for
+  dependencies, git batch/readback, context reload, rework
+  = 2.6-3.5 sealed jobs/hour/stream. Plan at 3.0, commit dates at 2.5.
+- Workforce shape (per lead team, mirrored): lead/integrator 1 (not counted
+  as production; cap lead-lane execution ~25% of lead time or the 19% lead
+  mix bottlenecks), builder 2 (Execute+Forward; 64% of catalog),
+  reviewer 1 (14% of types but non-maker review applies to every sealed
+  job, hence 2:1 builder:reviewer), condenser 0.25 on-demand (2 types;
+  wake on DONE-queue threshold, not a standing lane).
+- Initial cap: 6 production streams system-wide (4 builder + 2 reviewer)
+  + 2 leads = 10-12 sealed+reviewed jobs/hour, 80-96 per 8-hour day.
+  Scale to 6 builders (15-18/hour) only after a pilot day shows claim
+  collisions <5%, review queue age <2h, first-pass yield >=80%,
+  active >=80%, GitHub sustained <2,500/hour (50% of shared 5,000/hour;
+  >3,500/hour or any 429 = stop scaling). Workers never call GitHub;
+  each lead batches one commit per cycle, readback at remote head.
+- Scenario days at 4 builders (throughput only; stamp/dependency critical
+  path and stamp-wait buffer add on top): 300 instances 3.1-3.8 days,
+  500 -> 5.2-6.3 days, 1,000 -> 10.4-12.5 days (at 12/hr expected,
+  10/hr commit). Real instance census is a Block 0 deliverable; until
+  then these are scenarios, not a date. Per-unit frame sizes for census:
+  UNIT-PDF 12 children, UNIT-JSON 16 children, ASSET-PACK one producer
+  per non-reuse plan row (plan >12 rows splits first; U10 25 beats will
+  split), plus ASSET-PLAN, reviews, redos. PDF frames remain for
+  U6-U14 (9 units); asset/JSON frames for all 14 units in story order.
+
+## Phase 1 — consent and restart proof (only after Hadi yes)
+0. Preflight: freeze catalog version; repo clone on Noema VM so
+   claim.py --git proves exit 0/3 cross-VM (today exit 2, API-tree lock
+   check, which already allowed one lock overwrite); standards injection
+   and commit_check warn-mode verified on a planted job; inbox allocator
+   + git-landed reserve lock adopted both leads (duplicate n- ids: 72
+   duplicates warned by allocator queueR59; renumber ruling still open —
+   create-only, renumbering breaks citations).
+1. Reviews lane one-hour two-stage TLDR test, alone, pre-seeded claimable
+   review jobs, no builders flooding unreviewed work. Pass: wake->claim
+   without human relay, >=48/60 active minutes, 3-4 deep reviews,
+   ACTION REQUIRED acted on by main, exactly one consolidated note,
+   claim lock correct, maker != reviewer, landing read back.
+   Fail: fix TLDR body, retest, do not proceed.
+2. Execute pilot 2 hours, one builder lane, low-risk atomic critical-path
+   jobs; measure sealed/hour, API calls/job, collisions.
+3. Add Forward, then second team's builders; Learning on DONE threshold.
+4. Steady state at cap; daily recount from git stamps, rate re-derived,
+   plan re-forecast. Two wakes below 80% active -> shorten interval or
+   add parallel work, named in report.
+
+## Phase 2 — board opens in input order (frames, not a fixed list)
+Board grows as pieces finish; a pending job is placed only when what it
+waits on is really finished. Composites stay open until last child checked.
+Hadi stamps early in story order so the board never starves; drafting and
+prep parallel ahead, approval in story order. 80 -> Hadi -> 99 for
+perceived deliverables only; mechanical work skips it.
+
+Track A — un-HELD the catalog (parallel, starts first, proposal jobs):
+1. Standards keys by group (~27 named keys + 3 unnamed slots; every
+   instance HELDs at mint until they exist). Audio: take_lufs, take_tp_max,
+   delta_threshold_s, tts_tool, onset_min_confidence + aligner tolerance.
+   Visual: action_min_max_delta, colour_standard, vector_format,
+   vector_stroke_min_frac, label_font/label_min_px/label_min_contrast/
+   label_states, rig_arrow_count=13/rig_labels_early/rig_labels_later,
+   effect_blend_allow/effect_feather_px. Video/structure: video_min_w/h,
+   frame_w/h, planned_min_s/max_s, clip_max_bytes, S6 licence_line,
+   live-proof key, budget_bytes. Taste values (label font/contrast,
+   colour) are Hadi calls, batched into one stamp ask, not drip-fed.
+   Note: no STANDARDS.draft.json in the jobs tree queueR59 checked;
+   plan must name where the standards file lives at mint.
+2. Missing checkers: 6 specced (missing-checkers-queueO7.md, 80
+   bucket-min: blend_checks 30, asset svg/labels/rig/pack 10 each,
+   plan_check day 10) + 7 more HELD in types (asset effect, alpha/anchor,
+   pdf panel-diff, json validate, sample_pick, liaison_check, forced
+   aligner install+pin). Each: build + planted selftest + wire waiting
+   type same commit + non-maker review. BL-LIGHT-CAMERA still-tie and
+   PUBLISH-PACK credits_script/found-asset marker are extra named gaps.
+3. H-TEXT-CANON shared canonicalisation gate (215 HARDENING bullets;
+   ~45 unicode/decoration of ~100 new holes in convergence audit):
+   strict duplicate-refusing JSON+YAML loaders, exact key sets,
+   markdown-variant note parser, format-char stripping, whole-line
+   negation/FAILED scan with per-type verdict vocabulary, identity/pin
+   equality, honest BOM/CRLF acceptance. Build once, migrate checker by
+   checker (28 modules) with planted tests; longest tail, start early.
+   Non-canon hardening stays separate small jobs (scene-key schema
+   conflict needs SCHEMA decision first, etc.).
+4. Infra: repo clone + --require-claim after one full round both sides;
+   inbox reserve lock; JSON merge (leaf-level, conflict refusal) before
+   same-unit parallelism is promised — until then same-unit JSON writes
+   serialize, parallelism is across units; panel-diff with checkers.
+5. Catalog gaps via never-closed rule, not plan builds: AUD-EDIT-MUSIC
+   split type, clone-voice swap type (FINAL-CAPTURE), capture/promote/
+   credits tools named at mint with builder/pin owner.
+
+Track B — unit PDFs, story-order stamps:
+- UNIT-PDF frames U6 -> U7 -> ... -> U14 (12 children each:
+  SEGMENT, SEG-CONTEXT, SEG-DRAFT, PANEL-IMAGE, SEG-IMAGE, ASSEMBLE,
+  LEGIBILITY, RAISE10, FRESH-CHECK, STAMP80 [Hadi], APPLY,
+  FINAL100 [Hadi]). Drafting parallel ahead of stamps; U7/U12/U14
+  existing below-threshold drafts re-scored blind, not assumed.
+  Verify U8-U11/U13 PDF state and U5 beat count from primary files
+  in Block 0 before minting anything against them.
+
+Track C — per stamped unit, story order:
+- ASSET-PLAN from final PDF sha (voice/onsets excluded, owned by
+  UNIT-AUDIO-PASS; plan at 80 stamp allowed for list only, produce
+  assets only from final, redo changed panels only).
+- ASSET-PACK producers per plan row (IMG/BL/MG/AUD/VID/DATA chains),
+  ASSET-REGISTER after each, ASSET-PACK-REVIEW last.
+- UNIT-JSON 16 children (FILL-PDF, SCENE-CREATE, SCENE-FILL,
+  BEAT-TEXT-FILL, BEAT-AUDIO-LINK, UNIT-AUDIO-FEEL, BEAT-VISUAL-ADD,
+  BEAT-CHOREO-ADD, UNIT-TRANSITION, UNIT-SYNC-PDF, JSON-CHECK,
+  UNIT-SCORE, UNIT-STAMP80 [Hadi], UNIT-APPLY, UNIT-AUDIO-POLISH,
+  UNIT-FINAL100 [Hadi terminal]). Audio is only stored time; visual
+  events anchor to words/events. U1-U5 frames eligible first while
+  U6+ PDF stamps proceed — binding constraints are Hadi stamp
+  throughput in story order and same-unit JSON serialization.
+- Verify in player with eyes/ears before claiming progress; captions
+  word-for-word <=20 chars/sec; Ravi-only cut zero non-Ravi voice;
+  Hadi ear never a gate, one-swap audio defects to final run.
+
+Track D — A/B, live, capture, publish:
+- AB-SPEC/FORK/BUILD/PICK/RETIRE as first-class forks, pick by recorded
+  rule, AB-PICK hadi_verdict. LIVE-PROMOTE, CAPTURE-UNIT -> CAPTURE-JOIN,
+  FINAL-CAPTURE, PUBLISH-PACK (all hadi_verdict where type says so).
+  Clone voice only at final run when Hadi calls the swap.
+
+## Day blocks (shape, not dates)
+- Block 0 (half day): Hadi consent, preflight, instance census per
+  composite/unit, primary-file verification of unit/PDF state, standards
+  taste batch prepared for Hadi.
+- Day 1: restart proof (Reviews test + Execute pilot) + open Unit 6
+  stamp path + Track A first jobs, so stamps never starve the board.
+- Days 2+: steady blocks by story-order stamp gates; each block reviewed
+  at its end, unfinished work moves with measured rate updated; side
+  quests wait for next planning pass.
+- Final block: condenser sweep, full review pass, freeze, capture/publish.
+Calendar = max(throughput days, stamp/dependency critical path) + buffer.
+
+## Operating rules every phase
+Claim only through claim.py (exit 3 skip, lock lands with work); one
+consolidated inbox note per wake reserved via allocator + note gate;
+every TLDR ends ACTION REQUIRED (verify, trace, next claim, redo),
+Main+Reviews two-stage, Execute/Forward exception-only; >=80% effective
+activity per cycle and worker space, half-hour stamps to joint dashboard;
+verdicts accept/change/stale only, PRIOR/EDGE change lines, new holes to
+HARDENING; landed = commit + readback at remote head; proved facts change
+only with evidence; kill at 2x bucket, partial never merged, never rerun
+unchanged; branches by purpose (sz-jobs, sz-next, polish never push,
+dashboard only); driving mode git inbox only, answer newest same wake.
+
+## Open for Ravi co-write (answer in inbox, then one merged note to Hadi)
+1. Instance census: agree Block 0 counting method per composite/unit?
+2. Track A order: standards keys vs H-TEXT-CANON vs checkers first hour?
+3. Lane restart: Reviews test gating all, or Execute pilot in parallel?
+4. Stream cap 6 production: accept, or pilot at 4 and scale on evidence?
+5. Standards taste batch: which values go to Hadi in first ask?
+6. Duplicate inbox renumber ruling; allocator reserve-lock owner?
+7. JSON merge owner and whether it gates UNIT-JSON parallelism claim?
+
+## Consent ask shape for Hadi (when Ravi co-signs)
+State: catalog 98/98 accept, lanes paused, nothing minted. Change: approve
+this plan shape and Day 1 restart proof only, or whole multi-day board?
+Benefit: board opens in story order, stamps early, measured rates.
+Cost/risk: stamp throughput is critical path; hardening tail is real;
+production rate unproven until pilot. Recommendation: approve Block 0 +
+Day 1 proof, re-forecast with pilot numbers before committing dates.
