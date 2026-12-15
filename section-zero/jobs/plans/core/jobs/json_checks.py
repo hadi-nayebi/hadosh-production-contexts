@@ -24,10 +24,26 @@ Usage:
                  case/space normalization (as plan_check), width/height/
                  duration_s present per medium and exactly equal
   json_checks.py file-sha FILE SHA256   exit 0 if sha256(FILE) == SHA256 (full 64 hex)
+  json_checks.py check-all-held --config CFG --scope-unit UNIT --job-file JOB
+                 exit 0 only if check_all over the whole video is clean, OR every
+                 finding/missing/legacy unit is outside UNIT and JOB is lifecycle
+                 HELD with held_on naming each such unit (the HELD shape; a
+                 SUBMITTED seal over out-of-scope findings refuses, root findings
+                 always refuse, UNIT must be a units[].id in CFG) (ASSET-RELINK r7)
+  json_checks.py before-at-sha BEFORE SHA256 --unit-file UNIT_FILE --sha SRC_SHA
+                 exit 0 only if BEFORE's bytes equal `git show SRC_SHA:<UNIT_FILE
+                 in its repo>` byte for byte and sha256 of those bytes == SHA256,
+                 so the pinned hash is tied to the source sha, not mint-trusted
+                 (ASSET-RELINK r7)
+  json_checks.py claimed-head JOB CLAIMED_HEAD
+                 exit 0 only if JOB front matter claimed_head == CLAIMED_HEAD
+                 (full 40 hex, claimed_by/claimed_at non-empty beside it, no
+                 duplicate keys) and CLAIMED_HEAD is a commit in JOB's repo and
+                 an ancestor of its HEAD (ASSET-RELINK r7)
   json_checks.py selftest
 Exit: 0 ok · 1 finding (printed) · 2 usage/unreadable.
 """
-import hashlib, json, os, sys, tempfile
+import hashlib, json, os, re, subprocess, sys, tempfile
 
 
 def resolve(doc, ptr):
@@ -240,6 +256,155 @@ def cmd_file_sha(f, sha):
     return 0
 
 
+def _front_matter(path):
+    """(fields, duplicate_keys) from the first --- block; values unquoted."""
+    lines = open(path).read().splitlines()
+    if not lines or lines[0].strip() != '---':
+        raise ValueError(f'{path}: no front matter')
+    fields, dupes = {}, []
+    for line in lines[1:]:
+        if line.strip() == '---':
+            return fields, dupes
+        m = re.match(r'^([A-Za-z_][A-Za-z0-9_]*):\s*(.*)$', line)
+        if m:
+            if m.group(1) in fields:
+                dupes.append(m.group(1))
+            fields[m.group(1)] = m.group(2).strip().strip('"').strip("'")
+    raise ValueError(f'{path}: unterminated front matter')
+
+
+def _git_root(path):
+    d = os.path.dirname(os.path.abspath(path))
+    r = subprocess.run(['git', '-C', d, 'rev-parse', '--show-toplevel'],
+                       capture_output=True, text=True)
+    return r.stdout.strip() if r.returncode == 0 else None
+
+
+def cmd_check_all_held(config, scope_unit, job_file):
+    # Noema ASSET-RELINK r7: bare check_all exit 0 can never pass in the HELD
+    # out-of-scope case the type prose describes; this is that HELD shape.
+    cfg = json.load(open(config))
+    unit_ids = [u.get('id') for u in cfg.get('units', []) if isinstance(u, dict)]
+    if scope_unit not in unit_ids:
+        print(f'check-all-held: scope unit {scope_unit!r} is not a units[].id in {config} {unit_ids}')
+        return 1
+    check_all = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                             '..', 'compartments', 'check_all.py')
+    if not os.path.exists(check_all):
+        print(f'check-all-held: check_all.py not found at {check_all}', file=sys.stderr)
+        return 2
+    r = subprocess.run([sys.executable, check_all, '--config', config, '--summary'],
+                       capture_output=True, text=True)
+    if r.returncode not in (0, 1, 3):
+        print(f'check-all-held: check_all exit {r.returncode} (usage/config/unreadable, mint defect): '
+              f'{r.stderr.strip()[:200]}')
+        return 2
+    offenders = set()
+    for line in r.stdout.splitlines():
+        if line.strip():
+            offenders.add(str(json.loads(line).get('unit') or 'root'))
+    summary = {}
+    for line in r.stderr.splitlines():
+        try:
+            summary = json.loads(line).get('summary', summary)
+        except ValueError:
+            pass
+    offenders |= set(summary.get('missing_units') or [])
+    offenders |= set(summary.get('not_compartments3') or [])
+    if not offenders:
+        if r.returncode != 0:
+            print(f'check-all-held: check_all exit {r.returncode} with no named offender')
+            return 1
+        print('check-all-held: clean (check_all exit 0)')
+        return 0
+    if 'root' in offenders:
+        print(f'check-all-held: root findings/legacy {sorted(offenders)} are whole-video, never HELD-shaped')
+        return 1
+    if scope_unit in offenders:
+        print(f'check-all-held: findings/missing in scope unit {scope_unit} {sorted(offenders)}')
+        return 1
+    fm, dupes = _front_matter(job_file)
+    if dupes:
+        print(f'check-all-held: duplicate front-matter keys {dupes} in {job_file}')
+        return 1
+    if fm.get('lifecycle') != 'HELD':
+        print(f"check-all-held: out-of-scope {sorted(offenders)} but lifecycle "
+              f"{fm.get('lifecycle')!r} != HELD (never seal over them)")
+        return 1
+    held_on = fm.get('held_on', '')
+    unnamed = [u for u in sorted(offenders)
+               if not re.search(r'(?<![A-Za-z0-9_-])' + re.escape(u) + r'(?![A-Za-z0-9_-])', held_on)]
+    if unnamed:
+        print(f'check-all-held: HELD held_on {held_on!r} does not name {unnamed}')
+        return 1
+    print(f'check-all-held: HELD shape, only out-of-scope units {sorted(offenders)} named in held_on')
+    return 0
+
+
+def cmd_before_at_sha(before, sha256, unit_file, src_sha):
+    # Noema ASSET-RELINK r7: file-sha alone trusts the mint; tie the pinned
+    # hash to the bytes git holds for the unit file at the source sha.
+    if cmd_file_sha(before, sha256):
+        return 1
+    if not re.fullmatch(r'[0-9a-fA-F]{7,64}', src_sha or ''):
+        print(f'before-at-sha: source sha {src_sha!r} is not 7-64 hex')
+        return 1
+    root = _git_root(unit_file)
+    if not root:
+        print(f'before-at-sha: {unit_file} is not in a git repo; source sha cannot be checked')
+        return 1
+    rel = os.path.relpath(os.path.abspath(unit_file), root)
+    if rel.startswith('..'):
+        print(f'before-at-sha: {unit_file} is outside repo {root}')
+        return 1
+    r = subprocess.run(['git', '-C', root, 'show', f'{src_sha}:{rel}'], capture_output=True)
+    if r.returncode:
+        print(f'before-at-sha: git show {src_sha}:{rel} failed: '
+              f'{r.stderr.decode(errors="replace").strip()[:200]}')
+        return 1
+    if hashlib.sha256(r.stdout).hexdigest() != sha256.lower():
+        print(f'before-at-sha: {rel} at {src_sha} hashes '
+              f'{hashlib.sha256(r.stdout).hexdigest()[:12]} != pinned {sha256[:12]} '
+              f'(mint pinned a different before file)')
+        return 1
+    if open(before, 'rb').read() != r.stdout:
+        print(f'before-at-sha: {before} bytes differ from {rel} at {src_sha}')
+        return 1
+    return 0
+
+
+def cmd_claimed_head(job_file, claimed_head):
+    # Noema ASSET-RELINK r7: claimed_head was written and never read back.
+    if not re.fullmatch(r'[0-9a-f]{40}', claimed_head or ''):
+        print(f'claimed-head: {claimed_head!r} is not a full 40-hex sha')
+        return 1
+    fm, dupes = _front_matter(job_file)
+    if dupes:
+        print(f'claimed-head: duplicate front-matter keys {dupes} in {job_file}')
+        return 1
+    if fm.get('claimed_head') != claimed_head:
+        print(f"claimed-head: job file claimed_head {fm.get('claimed_head')!r} != {claimed_head!r}")
+        return 1
+    for k in ('claimed_by', 'claimed_at'):
+        if not fm.get(k):
+            print(f'claimed-head: {k} empty beside claimed_head in {job_file}')
+            return 1
+    root = _git_root(job_file)
+    if not root:
+        print(f'claimed-head: {job_file} is not in a git repo; claimed_head cannot be verified')
+        return 1
+    if subprocess.run(['git', '-C', root, 'cat-file', '-e', f'{claimed_head}^{{commit}}'],
+                      capture_output=True).returncode:
+        print(f'claimed-head: {claimed_head} is not a commit in {root}')
+        return 1
+    if subprocess.run(['git', '-C', root, 'merge-base', '--is-ancestor', claimed_head, 'HEAD'],
+                      capture_output=True).returncode:
+        print(f'claimed-head: {claimed_head} is not an ancestor of HEAD in {root} '
+              f'(not the head this history was claimed from)')
+        return 1
+    return 0
+
+
 def cmd_diff_scope(before, after, ptr, require_change=False, min_depth=None, leaf=False, byte=False):
     # Noema ASSET-RELINK r1: an eq check on the swapped value passed while an
     # anchor offset and a sibling asset were tampered in the same commit.
@@ -369,6 +534,74 @@ def selftest():
     assert cmd_file_sha(f, hashlib.sha256(open(f, 'rb').read()).hexdigest()) == 0; ok += 1
     assert cmd_file_sha(f, '0' * 64) == 1; ok += 1  # planted: all-zero hash refused
     assert cmd_file_sha(f, 'abc') == 1; ok += 1  # planted: short hash refused
+    # ASSET-RELINK r7: HELD shape for check_all, before tied to source sha, claimed_head read back
+    def unit_file(uid, beats):
+        p = os.path.join(d, uid + '.json')
+        json.dump({'schema': 'compartments/3', 'unit': {'id': uid, 'beats': beats}}, open(p, 'w'))
+        return p
+    unit_file('unit-01', []); unit_file('unit-02', [{'id': 'B1'}])  # unit-02 beats lack background/audio: findings
+    def cfg(name, units, root=None):
+        p = os.path.join(d, name)
+        json.dump({'video': 't', 'base': d, 'root': root, 'standards': None, 'take_root': None,
+                   'units': units}, open(p, 'w'))
+        return p
+    job = os.path.join(d, 'job.md')
+    def jobfile(lifecycle, held_on):
+        open(job, 'w').write(f'---\nlifecycle: {lifecycle}\nheld_on: "{held_on}"\n---\n')
+    clean = cfg('clean.json', [{'id': 'unit-01', 'file': 'unit-01.json'}])
+    missing = cfg('missing.json', [{'id': 'unit-01', 'file': 'unit-01.json'},
+                                   {'id': 'unit-02', 'file': 'nope.json'}])
+    finding = cfg('finding.json', [{'id': 'unit-01', 'file': 'unit-01.json'},
+                                   {'id': 'unit-02', 'file': 'unit-02.json'}])
+    jobfile('SUBMITTED', '')
+    assert cmd_check_all_held(clean, 'unit-01', job) == 0; ok += 1  # clean seals
+    assert cmd_check_all_held(missing, 'unit-01', job) == 1; ok += 1  # planted: SUBMITTED over missing unit-02 refused
+    assert cmd_check_all_held(finding, 'unit-01', job) == 1; ok += 1  # planted: SUBMITTED over unit-02 findings refused
+    jobfile('HELD', 'check_all: unit-02 missing/findings')
+    assert cmd_check_all_held(missing, 'unit-01', job) == 0; ok += 1  # HELD shape, missing unit named
+    assert cmd_check_all_held(finding, 'unit-01', job) == 0; ok += 1  # HELD shape, finding unit named
+    jobfile('HELD', 'check_all: unit-021 missing')
+    assert cmd_check_all_held(missing, 'unit-01', job) == 1; ok += 1  # planted: unit-021 does not name unit-02
+    jobfile('HELD', 'check_all: unit-02')
+    assert cmd_check_all_held(finding, 'unit-02', job) == 1; ok += 1  # planted: findings in scope unit refused
+    assert cmd_check_all_held(clean, 'unit-99', job) == 1; ok += 1  # planted: scope unit not in config refused
+    json.dump({'schema': 'legacy'}, open(os.path.join(d, 'root.json'), 'w'))
+    legacy_root = cfg('legacy.json', [{'id': 'unit-01', 'file': 'unit-01.json'}], root='root.json')
+    jobfile('HELD', 'check_all: root legacy')
+    assert cmd_check_all_held(legacy_root, 'unit-01', job) == 1; ok += 1  # planted: root legacy never HELD-shaped
+    repo = os.path.join(d, 'repo'); os.makedirs(repo)
+    def git(*args):
+        return subprocess.run(['git', '-C', repo, '-c', 'user.email=t@t', '-c', 'user.name=t'] + list(args),
+                              capture_output=True, text=True)
+    git('init', '-q')
+    live = os.path.join(repo, 'unit.json')
+    open(live, 'w').write('{"unit": {"beats": [{"visual": {"asset": "old1"}}]}}\n')
+    git('add', '-A'); git('commit', '-qm', 'one')
+    head1 = git('rev-parse', 'HEAD').stdout.strip()
+    before = os.path.join(d, 'before.json'); open(before, 'wb').write(open(live, 'rb').read())
+    pin = hashlib.sha256(open(before, 'rb').read()).hexdigest()
+    assert cmd_before_at_sha(before, pin, live, head1) == 0; ok += 1  # extraction tied to source sha
+    fake = os.path.join(d, 'fake.json'); open(fake, 'w').write('{"unit": {"beats": []}}\n')
+    fake_pin = hashlib.sha256(open(fake, 'rb').read()).hexdigest()
+    assert cmd_file_sha(fake, fake_pin) == 0; ok += 1  # the r7 hole: self-hash alone passes
+    assert cmd_before_at_sha(fake, fake_pin, live, head1) == 1; ok += 1  # planted: mint-pinned fake before refused
+    open(live, 'w').write('{"unit": {"beats": [{"visual": {"asset": "new1"}}]}}\n')
+    git('add', '-A'); git('commit', '-qm', 'two')
+    head2 = git('rev-parse', 'HEAD').stdout.strip()
+    assert cmd_before_at_sha(before, pin, live, head2) == 1; ok += 1  # planted: before not the file at that sha
+    assert cmd_before_at_sha(before, pin, live, '0' * 40) == 1; ok += 1  # planted: source sha not a commit
+    ijob = os.path.join(repo, 'job.md')
+    def ijobfile(claimed_head, by='worker-1'):
+        open(ijob, 'w').write(f'---\nclaimed_by: {by}\nclaimed_at: "2026-12-15T14:00"\n'
+                              f'claimed_head: {claimed_head}\n---\n')
+    ijobfile(head1)
+    assert cmd_claimed_head(ijob, head1) == 0; ok += 1  # claimed_head read back, real ancestor commit
+    assert cmd_claimed_head(ijob, head2) == 1; ok += 1  # planted: job file disagrees with resolve
+    ijobfile('f' * 40)
+    assert cmd_claimed_head(ijob, 'f' * 40) == 1; ok += 1  # planted: invented claimed_head not a commit
+    ijobfile(head1, by='')
+    assert cmd_claimed_head(ijob, head1) == 1; ok += 1  # planted: claimed_by empty beside claimed_head
+    assert cmd_claimed_head(ijob, head1[:12]) == 1; ok += 1  # planted: short claimed_head refused
     print(f'json_checks selftest PASS {ok}/{ok}'); return 0
 
 
@@ -382,7 +615,14 @@ def main(a):
         if a[:1] == ['diff-scope']: return cmd_diff_scope(**_diff_scope_args(a[1:]))
         if len(a) == 4 and a[0] == 'registry-swap': return cmd_registry_swap(a[1], a[2], a[3])
         if len(a) == 3 and a[0] == 'file-sha': return cmd_file_sha(a[1], a[2])
-    except IndexError:
+        if a[:1] == ['check-all-held']:
+            kw = dict(zip(a[1::2], a[2::2]))
+            return cmd_check_all_held(kw['--config'], kw['--scope-unit'], kw['--job-file'])
+        if a[:1] == ['before-at-sha']:
+            kw = dict(zip(a[3::2], a[4::2]))
+            return cmd_before_at_sha(a[1], a[2], kw['--unit-file'], kw['--sha'])
+        if len(a) == 3 and a[0] == 'claimed-head': return cmd_claimed_head(a[1], a[2])
+    except (IndexError, KeyError):
         print('json_checks: missing value after a flag', file=sys.stderr); return 2
     except (OSError, ValueError) as e:
         print(f'json_checks: {e}', file=sys.stderr); return 2

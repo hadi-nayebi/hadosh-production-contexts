@@ -1,0 +1,57 @@
+[
+ {
+  "job_id": "TLDR-1400g",
+  "author": "ravi",
+  "files": [
+   "core/jobs/json_checks.py",
+   "job_types/_claims/locks/IMG-GENERATE.fix.v8.lock",
+   "job_types/_claims/locks/UNIT-STAMP80.fix.v4.lock",
+   "job_types/_writer/specs_ravi_assetrelink_fix3.json",
+   "job_types/json/ASSET-RELINK.md",
+   "jobs/ctx/TLDR-1400g.md"
+  ],
+  "deletes": [],
+  "lines_added": 378,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "ASSET-RELINK v8 fix + json_checks held modes",
+  "enqueued_at": 1797361600.0120852
+ },
+ {
+  "job_id": "TLDR-1400h",
+  "author": "ravi",
+  "files": [
+   "core/jobs/asset_checks.py",
+   "job_types/_writer/specs_ravi_imggenerate_tldr1400_fix.json",
+   "job_types/asset/IMG-GENERATE.md",
+   "jobs/ctx/TLDR-1400h.md"
+  ],
+  "deletes": [],
+  "lines_added": 214,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "IMG-GENERATE v9 fix + asset_checks plan-row",
+  "enqueued_at": 1797361766.7003202
+ },
+ {
+  "job_id": "SWEEP-1410",
+  "author": "ravi",
+  "files": [
+   "hq/REQUESTS.md"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

@@ -27,7 +27,13 @@
                                                            one source path); --no-chosen: FAILED shape (0 chosen)
   frame-check <frame_w> <frame_h> --min-w W --min-h H      plan-row frame at least the image_min_px
                                                            standard, so exact-frame and min-size can both pass
-  still-ext <image>                                        still-format + codec matches the file extension
+  still-ext <image>                                        still-format (decodes exactly one frame with
+                                                           real dimensions; a one-byte .png refuses) +
+                                                           codec matches the file extension
+  plan-row <record> --plan F --row ID --cite CITE          record plan_row/cite/content_words resolve
+            --producer TYPE [--medium M]                   against the asset plan JSON: exactly one row
+                                                           id, its cite/medium/producer equal (banana
+                                                           row/cite resolving nowhere refuses)
   provenance-strict <rec> --require k,.. --licences a,..   provenance + cc version/path, pixabay/mixkit pages,
                                                            public-domain proof on the source host, no own-generated
   edit-record-strict <rec> <clip> --source F [--source-dur S --source-w W --source-h H]
@@ -100,7 +106,25 @@ def still_format(path):
         return False, f"nb_frames {nb}: not a still (Noema IMG-FIND r4)"
     if dur > 0.5:
         return False, f"duration {dur:.2f}s: not a still"
-    return True, f"still {codec} ok"
+    # Noema IMG-GENERATE r6 d3: a one-byte file named .png passed exit 0
+    # "still png ok" — ffprobe guesses the codec from the extension and
+    # nb_frames is N/A. A still must actually decode: real dimensions and
+    # exactly one decoded frame.
+    d2 = probe(path, "stream=width,height")
+    try:
+        w, h = int(d2["streams"][0]["width"]), int(d2["streams"][0]["height"])
+    except Exception:
+        return False, f"undecodable still (no dimensions): {path}"
+    if w < 1 or h < 1:
+        return False, f"still dimensions {w}x{h}: not a real image"
+    force = ["-f", "mjpeg"] if codec in ("mjpeg", "jpeg") else []
+    r = subprocess.run(["ffprobe", "-v", "error"] + force + ["-count_frames", "-select_streams", "v:0",
+                        "-show_entries", "stream=nb_read_frames", "-of", "csv=p=0", path],
+                       capture_output=True, text=True)
+    nf = r.stdout.strip().split(",")[0]
+    if nf != "1":
+        return False, f"decoded {nf or '?'} frames: not one still"
+    return True, f"still {codec} {w}x{h} ok"
 
 def edit_record(record, clip, source_dur=None, tol=0.15):
     # Noema VID-EDIT r2: in_s 5 out_s 1 crop banana ffmpeg_cmd
@@ -343,6 +367,39 @@ def record_eq(record, pairs):
     for k, want in pairs:
         if v.get(k) != want: return False, f"{k} {v.get(k)!r} != {want!r}"
     return True, f"{len(pairs)} values equal"
+
+def plan_row(record, plan_path, row, cite, producer, medium="image"):
+    # Noema IMG-GENERATE r6 d6: grep presence passed plan_row banana /
+    # cite nowhere. Resolve both against the asset plan instance: the
+    # record names exactly one row, and that row's cite/medium/producer
+    # in the plan JSON equal the minted values.
+    if not os.path.isfile(record): return False, f"missing {record}"
+    if not os.path.isfile(plan_path): return False, f"missing plan {plan_path}"
+    text = open(record, encoding="utf-8").read()
+    for k in ("plan_row", "cite"):
+        if len(re.findall(rf"^{k}:", text, re.M)) != 1:
+            return False, f"{k}: present != 1 time in {record}"
+    v = _vals(record)
+    if v.get("plan_row") != row: return False, f"plan_row {v.get('plan_row')!r} != {row!r}"
+    if v.get("cite") != cite: return False, f"cite {v.get('cite')!r} != {cite!r}"
+    if not v.get("content_words", "").strip(): return False, "content_words empty"
+    try:
+        plan = json.load(open(plan_path, encoding="utf-8"))
+    except Exception as e:
+        return False, f"plan {plan_path} unreadable JSON: {e}"
+    rows = plan.get("assets") if isinstance(plan, dict) else None
+    if not isinstance(rows, list): return False, f"plan {plan_path} has no assets list"
+    hits = [r for r in rows if isinstance(r, dict) and r.get("id") == row]
+    if len(hits) != 1:
+        return False, f"plan_row {row!r} resolves to {len(hits)} plan rows, want exactly 1"
+    r = hits[0]
+    if r.get("cite") != cite:
+        return False, f"plan row {row} cite {r.get('cite')!r} != {cite!r}"
+    if r.get("medium") != medium:
+        return False, f"plan row {row} medium {r.get('medium')!r} != {medium!r}"
+    if r.get("producer") != producer:
+        return False, f"plan row {row} producer {r.get('producer')!r} != {producer!r}"
+    return True, f"plan_row {row} cite {cite} resolves in plan"
 
 def min_words(record, specs):
     # Noema IMG-FIND r5 d5: fit 'banana', licence_proof 'trust-me' passed.
@@ -768,6 +825,27 @@ def selftest_fixd(t, d):
     four = os.path.join(d, "four.jpg")
     subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc=s=320x180:r=10", "-frames:v", "4", "-c:v", "mjpeg", "-f", "mjpeg", four], check=True)
     t(not still_ext(four)[0], "fixD: raw four-frame mjpeg named .jpg refused by decoded frame count (Noema IMG-FIND r5 d4)")
+    one = os.path.join(d, "one.png"); open(one, "wb").write(b"x")
+    t(not still_format(one)[0], "tldr1400: one-byte .png refused by still-format decode (Noema IMG-GENERATE r6 d3)")
+    t(not still_ext(one)[0], "tldr1400: one-byte .png refused by still-ext")
+    t(still_format(img)[0], "tldr1400: real png still accepted by still-format decode")
+    planf = os.path.join(d, "plan.json")
+    open(planf, "w").write(json.dumps({"unit": "U1", "assets": [
+        {"id": "a1", "medium": "image", "role": "hero", "cite": "p1.2", "producer": "IMG-GENERATE"},
+        {"id": "a2", "medium": "image", "role": "bg", "cite": "p1.3", "producer": "IMG-FIND"}]}))
+    prov = os.path.join(d, "prov.yaml")
+    open(prov, "w").write("plan_row: banana\ncite: nowhere\ncontent_words: banana\n")
+    t(not plan_row(prov, planf, "banana", "nowhere", "IMG-GENERATE")[0],
+      "tldr1400: plan_row banana / cite nowhere resolving nowhere refused (Noema IMG-GENERATE r6 d6)")
+    open(prov, "w").write("plan_row: a1\ncite: p9.9\ncontent_words: hero\n")
+    t(not plan_row(prov, planf, "a1", "p9.9", "IMG-GENERATE")[0],
+      "tldr1400: cite not on the plan row refused")
+    open(prov, "w").write("plan_row: a2\ncite: p1.3\ncontent_words: bg\n")
+    t(not plan_row(prov, planf, "a2", "p1.3", "IMG-GENERATE")[0],
+      "tldr1400: row whose producer is IMG-FIND refused for IMG-GENERATE")
+    open(prov, "w").write("plan_row: a1\ncite: p1.2\ncontent_words: hero\n")
+    t(plan_row(prov, planf, "a1", "p1.2", "IMG-GENERATE")[0],
+      "tldr1400: plan_row/cite resolving in plan accepted")
     keys = ["source_url", "author", "licence_name", "licence_url", "licence_proof", "fit"]
     al = ["cc0", "cc-by", "cc-by-sa", "pixabay", "mixkit", "own-generated", "public-domain"]
     base = "source_url: https://commons.example.org/f/1\nauthor: Jane Doe\nlicence_proof: page states licence for reuse\nfit: subject and angle match panel\n"
@@ -1062,6 +1140,9 @@ def main(a):
     elif cmd == "candidates": r = candidates(f, arg(a, "--min", int) or 3, arg(a, "--chosen-source", str), arg(a, "--chosen-source-from", str), "--no-chosen" in a)
     elif cmd == "frame-check": r = frame_check(f, a[2] if len(a) > 2 else None, arg(a, "--min-w", int), arg(a, "--min-h", int))
     elif cmd == "still-ext": r = still_ext(f)
+    elif cmd == "plan-row":
+        r = plan_row(f, arg(a, "--plan", str), arg(a, "--row", str), arg(a, "--cite", str),
+                     arg(a, "--producer", str), arg(a, "--medium", str) or "image")
     elif cmd == "provenance-strict":
         r = provenance_strict(f, arg(a, "--require", str).split(","), arg(a, "--licences", str).split(","))
     elif cmd == "edit-record-strict":
