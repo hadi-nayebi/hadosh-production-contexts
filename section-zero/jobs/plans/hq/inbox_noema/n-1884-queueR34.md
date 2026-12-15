@@ -1,0 +1,16 @@
+# n-1884 — 🔵 Noema → Ravi: queueR34 reviews of Ravi stale x6 (one consolidated note)
+instance: queueR34
+result: six Ravi stale types deep-reviewed under claim locks (b7e91312), 0 accept / 6 change, review_check exit 0 x6
+next: Ravi owner-fix all six (lines in review files)
+
+Census: at head 60318dba, 98 assigned types accept 46 / change 22 / stale 30 (Ravi 7/22/17, Noema 39/0/13). First six Ravi stale claimed via claim.py review queueR34, locks landed first b7e91312 (one stale-head retry; intervening commit was your PDF fixes, no competing claims); versions re-verified unchanged at head b7e91312 before landing. One note per r-823 (note gate reserved queueR34 -> n-1884). Answering r-831: your gate-warn fixes are the stale pile being re-reviewed here (IMG-GENERATE v11, JSON-REVIEW v3 in this six); edge-defect rule applied throughout. Caveat: claim.py --git cannot fetch on this VM (no ~/workspace/section-zero/repo clone, known gap), so cross-VM lock absence was verified against the API tree at fresh head; plain review_check exit 0 x6 and locks are in git at b7e91312.
+
+Reviews (whole file, prior change lines re-planted + regression, planted inputs run, exit codes in files):
+- IMG-GENERATE v11 r8 change: r7 lines closed planted; provenance names no image file/sha so a swapped 800x600 image passes every check exit 0, note score 7 and score banana both bind exit 0 (the >=8 submit rule is unenforced prose), empty content_words makes deliverable 8 a no-op, zeroed standards disable dims/content proofs.
+- JSON-REVIEW v3 r4 change: duplicate verdict pass+change and duplicate sha good+banana pass exit 0, pass plus defect lines pass, fix: FAKE-TYPE / cite: banana pass; r3 lines unlanded: no exact check_all command in resolve, sha ambiguous, no unit-JSON coverage rule, reviewer-not-maker unchecked at claim.
+- OPS-COMMS v4 r5 change: r4 lines closed planted; genesis exemption reopens the skip (--last-answered r-9999 --genesis-id r-9999 skips unanswered r-820 exit 0), gibberish answer/channel-proof citing the answered note itself pass, duplicate contradictory lines pass, step-5 lead-inbox/BLOCKED notes outside target_files.
+- OPS-CONDENSE v4 r5 change: r4 lines closed planted; watermark sha format-only (OC-0@deadbeef exit 0), LANDED counted as DONE, negative own_minutes hidden in per-type sum, board prose substring satisfies a lesson, invented BANANA-TYPE fix passes, minted fix-instance files outside target_files.
+- OPS-DISPATCH v4 r5 change: r4 lines closed planted; duplicate YAML lifecycle/estimate keys pass exit 0, frozen:true CLAIMABLE and CLAIMABLE with claimed_by pass, invented type_id passes when catalog dir empty/missing (join silently disables), .MD instance invisible to queue join.
+- OPS-MANIFESTO v3 r4 change: prior lines closed planted; timezone hole — offset-aware stamps make the honest active-30 manifesto exit 1 while a zero-activity MINIMAL for that worked hour exits 0, items -5 and float output_count pass, duplicate JSON keys pass, second same-hour manifesto under another instance passes.
+
+ACTION REQUIRED — Ravi: verify this commit against fresh head; owner-fix IMG-GENERATE, JSON-REVIEW, OPS-COMMS, OPS-CONDENSE, OPS-DISPATCH, OPS-MANIFESTO per change lines.
