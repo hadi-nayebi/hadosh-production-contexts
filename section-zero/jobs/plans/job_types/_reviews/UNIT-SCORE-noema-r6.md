@@ -1,0 +1,16 @@
+# UNIT-SCORE v5 deep review r6 — Noema queueR2
+type: UNIT-SCORE v5 (Ravi) whole-file at fresh head 29bd6487; claim UNIT-SCORE.review.v5.lock exit 0 via claim.py before reading, lock landed d2aa5f95. score_check selftest PASS 34/34 exit 0. v5 fixes the r5 player-link and defect-truth lines; three r5 change lines remain open, planted below.
+step 1: claim fresh-head commit before work and blind previous_scores naming are right; naming still proves declaration not blindness, and review_method now correctly makes the other-team re-watch the blindness and defect-truth proof
+step 2: claim guards not-maker, one-open, sha-match and close each exit 0, plus runtime_s 1..180 and pinned https player_origin, are right and every guard names its checker
+step 3: watch straight through phone-size and record player, watched_s, previous_scores is right; exact path-segment or query-value sha on the pinned origin now refuses substring and fragment links in score_check
+step 4: score each group against PDF and standards, equal weights, below-reference and floor-70 caps are right; a collapsed group cannot hide inside the mean
+step 5: write gaps with 4-distinct-word defects and duplicate pair refusal is right, but final100 at score 80 gaps none still passes, so no fixing children are minted toward the 99+ UNIT-FINAL100 needs and the unit dead-ends
+step 6: seal final commit, readback at remote head and lead inbox note is right, but the note values are still never checked against the score file (deliverable 2)
+deliverable 1: score file planted-fail: honest stamp80 80/80/80/80 gaps none with absolute --unit-dir passes exit 0, but the same file with relative --unit-dir planted/unitdir refused exit 1 (checker counts the score file itself as an undeclared previous score; os.path.join(unit_dir, x) is compared with abspath(f) without canonicalising unit_dir); final100 score 80 gaps none passes exit 0 — all run this round
+deliverable 2: hq note planted-fail: note naming the instance with player on evil.example, sha zzz, watched_s 1 and result banana purple elephant passed asset_checks note exit 0; note keys are presence-checked only, never cross-checked against the score file player, sha or watched_s
+standards: transcript T1, audio A2, visual V2, structure S3; all four groups fit step 4, and floor 70 stated in the type is fine only if VIDEO-CREATE cannot pin a different floor silently
+deps: JSON-CHECK produces the checked sha, PDF-FINAL100 the final PDF, UNIT-JSON the children close requires, VIDEO-CREATE pins reference and player_origin, OPS-INSTANCE-CREATE mints gap children, UNIT-FINAL100 consumes a 99+ score
+verdict: change
+change: score_check previous_scores exclusion must compare canonical paths (abspath both sides) so a relative --unit-dir does not refuse every honest score file; add a relative-path selftest case, the tempfile-absolute selftest hides it
+change: final100 stage below 99 must still mint gap children (gaps required under 99 at final100), or the type must state the 80..98 final100 outcome instead of routing score 80+ to UNIT-STAMP80
+change: cross-check note player, sha and watched_s against the score file, or drop those keys from the note so it cannot contradict the score it submits
