@@ -8,8 +8,8 @@ status: draft-for-review
 kind: atomic
 children: []
 owner: lane
-default_lane: dispatcher
-side_chats: ["dispatcher", "context", "learning"]
+default_lane: builder
+side_chats: ["builder"]  # role; each lead's lanes.yaml maps roles to its own side chats
 filter_tags: ["json", "audio-line", "unit", "atomic", "ear", "transcript-ready"]
 ready_when: "every beat in the unit has audio linked"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
@@ -23,6 +23,7 @@ reviewer: "non-maker listens once start to end"
 review_method: "listener notes any pause that feels wrong; pass if ≤1 note per 10 beats"
 film_or_system: film
 skills_to_load: ["spoken_audio"]
+standards_groups: ["audio"]
 instance_fill: ["scope.unit", "target_files=[unit-NN.json]", "target_paths=[/beats/*/pause_after_s]", "source=[unit file @sha]"]
 written_by: Ravi
 reviewed_by: ""
