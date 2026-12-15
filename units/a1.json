@@ -156,7 +156,7 @@
     "preset": "fade"
    },
    "out": {
-    "at": "@again.again#2:end+0.3",
+    "at": "@again.again#2:end-0.4",
     "dur": "quick"
    },
    "pinned": [
@@ -165,7 +165,7 @@
      "tier": "amber",
      "at": [
       0,
-      0
+      72
      ],
      "text": "more than 10× that, every month"
     }

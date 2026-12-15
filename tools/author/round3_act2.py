@@ -170,7 +170,7 @@ world['fog']['density_why'] = "the haze thins for the widest shot of the film (b
 # ---------------- camera ----------------
 cam = world['camera']
 pos, tgt = cam['pos'], cam['target']
-GP, GT = [GRID[0], GRID[1] + 0.3, GLASS_Z + CAM_D], list(GRID)     # the block, straight on, from across the street
+GP, GT = [GRID[0], GRID[1] + 0.3, GLASS_Z + CAM_D + 0.7], list(GRID)   # 0.7 m further than the words' reference distance: at 12.9 m the top window's words sat 53 px from the top edge (text check, title-safe starts at 54); here they keep 66 px and stay inside title-safe     # the block, straight on, from across the street
 CUp, CUt = [520.0, 190.0, 250.0], [760.0, 10.0, -420.0]     # S14: up and back over the east district; the street's ribbon falls on the right third, the left third stays clear for the words
 WIDEp, WIDEt = [-50.0, 1500.0, 2400.0], [-50.0, 0.0, -600.0]  # S17: the whole city; the camera sits on the midline between the two districts so the old one lands on the left third (past = left) and the new one on the right third
 for nm, p in (("west district", [-1150, 40, -520]), ("east", [1300, 60, -400]), ("street", [HERO_X, 10, GLASS_Z])):
@@ -178,22 +178,22 @@ for nm, p in (("west district", [-1150, 40, -520]), ("east", [1300, 60, -400]), 
 def key(lst, t, v, e=None, *extra): lst.append([t, r1(v)] + ([e] if e else []) + list(extra))
 # Round 4 (soft): the cut into act 2. From the two volumes to the street is 357 m down and a 100-degree change of view; done as one
 # move in the 6.5 s between 'again' and 'a search', it would cross the scene at 1 to 3.6 times its depth per second (measured). So:
-# shot A: the camera stays with the month and tilts down as the streams start to fall out of it (40 deg over 'So where does it all go?',
+# shot A: the camera stays with the month and tilts down as the streams start to fall out of it (40 deg from 'So where does it all go?' to 'Each',
 #   under 20 deg/s); cut on the paragraph break after 'go?', matched on the motion: the streams keep falling in the next frame;
-#   the cut comes late in the pause (1.3 s before "A search"), when the first tokens of the four hero streams are at the top of the new frame, so they fall
+#   the cut comes on "small" in "part of a small job", when the first tokens of the four hero streams are at the top of the new frame, so they fall
 #   straight into the new frame (measured: a cut at the end of 'go?' showed an empty facade for 1.6 s);
 # shot B: 22 m from the block, over the avenue, looking 15 deg down at the block of four windows as the streams fall into frame beside
 #   them; it comes in to 12.9 m (an orbit-dolly about the block's centre, under 0.8 of its depth per second), arriving as 'a search
 #   comes' is said, and holds: the four jobs are written one after another and the eye moves, not the camera (a 0.6 m push keeps it alive).
 TA = [920.0, 200.0, -235.0]                                   # under the month, where the streams fall straight down before they bend
 B0 = add(GRID, [0, 22*0.2588, 22*0.9659])
-CUT = "@search.A-1.3"   # measured: at the cut the first hero tokens are at the top of the new frame, so they fall into it
-key(pos, "@where.go:end", add(pos[-1][1], [-2, -4, 4]), "sine"); key(tgt, "@where.go:end", TA, "sine")
+CUT = "@where.small"  # cut as "a small job" is said (the jobs are seen as they are named); measured on the real take (Dec 15): the first hero tokens cross the new frame's top edge (y 16 m at the facade) at 37.8 s (lower windows) and 38.0 s (upper), so at the cut they are falling into it; at "part" (37.38) the frame stayed empty for 0.4 s
+key(pos, "@where.Each", add(pos[-1][1], [-2, -4, 4]), "sine"); key(tgt, "@where.Each", TA, "sine")
 key(pos, CUT, B0, "hold"); key(tgt, CUT, GRID, "hold")
 key(pos, "@search.comes", GP, "sine", "dolly", r1(GRID)); key(tgt, "@search.comes", GT, "sine")
-key(pos, "@lang:end+0.3", add(GP, [0, 0, -0.6]), "sine"); key(tgt, "@lang:end+0.3", GT, "sine")
+key(pos, "@power.became", add(GP, [0, 0, -0.6]), "sine"); key(tgt, "@power.became", GT, "sine")   # held until the window words have gone (they leave on "Electricity"): the text check found them shrinking to 55 px when the pull began at the end of the line before
 # the pull-back for electricity: one orbit-dolly about the block (12.9 m out to 310 m, up and back over the east district) over the
-# whole of 'Electricity became a general kind of energy, one current could light a room or run...', ending as 'run' is said
+# 'became a general kind of energy, one current could light a room or run...', ending as 'run' is said (it starts once the window words have left)
 CUp = add(GRID, mul(sub(CUp, GRID), 0.75))
 key(pos, "@power.run", CUp, "sine", "dolly", r1(GRID)); key(tgt, "@power.run", CUt, "sine")
 key(pos, "@stream.Tokens", add(CUp, [-20, 25, 40]), "sine"); key(tgt, "@stream.Tokens", CUt, "sine")
@@ -208,7 +208,7 @@ json.dump(world, open(ROOT + 'units/world.json', 'w'), indent=1)
 
 # ---------------- act 2 words ----------------
 REF = CAM_D
-OUT = "@power.became"     # all four jobs stay written until the camera pulls away: four kinds of work at once, in one building
+OUT = "@power.Electricity"     # all four jobs stay written, four kinds of work at once in one building, until "Electricity" is said; the camera pulls away only after they have gone
 def glass(id, k, dy, tier, words, why, wrap=700, t_out=OUT):
     x, y = WINS[k]
     return {"type": "pin", "id": id, "at3d": [x, round(y + dy, 3), GLASS_Z + 0.1], "scaleWithDepth": REF, "out": {"at": t_out, "dur": "std"},
@@ -249,7 +249,7 @@ def screen(id, tier, y, txt, t_in, t_out, why, x=960, wrap=None, align=None):
     if align: ex["style"] = {"align": align}
     return {"type": "text", "id": id, "tier": tier, "at": [x, y], "text": txt, **ex, "in": {"at": t_in, "dur": "std", "preset": "rise"}, "out": {"at": t_out, "dur": "quick"}, "why": why}
 kids += [
-  screen("s15-e", "cold", 150, "electricity · one current, many uses", "@power.Electricity", "@minds.If-0.3", "S15: names what the brightening street lights are, while the line about electricity is said; upper left, clear of the city's centre", x=150, align="left"),
+  screen("s15-e", "cold", 150, "electricity · one current, many uses", "@power.became", "@minds.If-0.3", "S15: names what the brightening street lights are, while the line about electricity is said; upper left, clear of the city's centre", x=150, align="left"),
   screen("s15-t", "amber", 240, "tokens · one stream, many kinds of work", "@stream.Tokens", "@minds.If-0.3", "S15: the other half of the comparison, under it, in the token colour, as 'Tokens are becoming something like that' is said", x=150, align="left"),
   {"type": "pin", "id": "s17-phys", "at3d": [-880, 300, -520], "in": {"at": "@minds.strength", "dur": "std", "preset": "fade"}, "out": {"at": "@minds.minds:end+0.6", "dur": "quick"},
    "pinned": [{"type": "text", "tier": "cold", "at": [0, 0], "text": "the strength of our hands", "style": {"align": "center"}, "backing": "rgba(6,8,14,0.62)"}], "why": "S17: over the old industrial district (where the current ran the factories) as 'the strength of our hands' is said"},

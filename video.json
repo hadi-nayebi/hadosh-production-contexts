@@ -1,48 +1,12 @@
 {
  "schema": "quadrillion-video v3",
  "title": "3.2 quadrillion tokens a month",
- "about": "Every decision of the film lives here, in cues.json and in the unit files. engine/ is a video-agnostic compiler and assets/ holds only media. Change the film by editing a field or replacing an asset, never code.",
  "frame": [
   1920,
   1080
  ],
  "fps": 30,
- "duration": 166.5,
- "length": {
-  "limit_s": 180,
-  "why": "Hadi (Dec 13, 20:45 ET) allowed up to 3 minutes. The script stays within 20% net expansion (cues.json transcript), so the extra time goes to pauses and to letting each picture land, never to more words."
- },
  "cues": "cues.json",
- "units": [
-  {
-   "id": "u1",
-   "src": "units/u1/unit.json",
-   "chapter": "Scale",
-   "span": "0 to the start of L08"
-  },
-  {
-   "id": "u2",
-   "src": "units/u2/unit.json",
-   "chapter": "Work",
-   "span": "L08 to the end of L17"
-  },
-  {
-   "id": "u3",
-   "src": "units/u3/unit.json",
-   "chapter": "Origin",
-   "span": "L18 to the end of N32"
-  },
-  {
-   "id": "u4",
-   "src": "units/u4/unit.json",
-   "chapter": "The series",
-   "span": "L24 to the end title"
-  },
-  {
-   "id": "a4",
-   "src": "units/a4.json"
-  }
- ],
  "style": {
   "idea": "Token light at dusk. A token is a small, soft honey mote, the film's one recurring character. It lives over a city at the blue hour (humanity, whose language it is); every amount in the film is a count of these motes at one physical scale. People's text is cream; the industrial past is a muted cold blue. Nothing else gets a colour.",
   "why": "One consistent character and one scale turn abstract numbers into sizes the eye can compare (r4-weaknesses W040-W047); a warm, cold and cream palette keeps every frame readable at phone size.",
@@ -407,82 +371,61 @@
    "src": "assets/fonts/Lora-SemiBold.ttf"
   }
  ],
+ "duration": 150.4,
  "assets": {
-  "token": {
-   "src": "assets/sprites/tile_amber.webp",
-   "why": "the hero: one token, a resin tile"
+  "room_search": {
+   "src": "assets/world/room_search.webp"
   },
-  "cream": {
-   "src": "assets/sprites/tile_cream.webp",
-   "why": "human-written text, the same tile in paper colour"
+  "room_voice": {
+   "src": "assets/world/room_voice.webp"
   },
-  "wordtile": {
-   "src": "assets/sprites/wordtile_amber.webp",
-   "why": "a flat token tile that carries a word, floor shadow removed (tools/sprites/tile_clean.py)"
+  "room_document": {
+   "src": "assets/world/room_document.webp"
   },
-  "papertile": {
-   "src": "assets/sprites/wordtile_paper.webp",
-   "why": "the paper version, for human words"
+  "room_language": {
+   "src": "assets/world/room_language.webp"
   },
-  "electron": {
-   "src": "assets/sprites/electron.webp",
-   "why": "electricity, the cold-blue counterpart of the token"
+  "window_frame": {
+   "src": "assets/world/window_frame.png"
   },
-  "card_search": {
-   "src": "assets/sprites/card_search.png",
-   "why": "job card, search (tools/sprites/cards.py)"
+  "hero_facade": {
+   "src": "assets/world/hero_facade.png"
   },
-  "card_voice": {
-   "src": "assets/sprites/card_voice.png",
-   "why": "job card, voice to text"
+  "facade_2017": {
+   "src": "assets/world/facade_2017.png"
   },
-  "card_doc": {
-   "src": "assets/sprites/card_doc.png",
-   "why": "job card, document to summary"
+  "room_2017": {
+   "src": "assets/world/room_2017.webp"
   },
-  "card_translate": {
-   "src": "assets/sprites/card_translate.png",
-   "why": "job card, translation"
+  "room_2017_sharp": {
+   "src": "assets/world/room_2017_sharp.webp"
   },
-  "skyline": {
-   "src": "assets/world/skyline.webp",
-   "why": "the place: the night city seen low across its roofs (tools/blender/horizon.py); the far plane of every sky shot"
+  "hero_facade_soft": {
+   "src": "assets/world/hero_facade_soft.png"
   },
-  "desk_paper": {
-   "src": "assets/u3/paper.webp",
-   "why": "the place of the 2017 paper: a desk by a night window, one page under the lamp (tools/blender/u3_desk.py)"
+  "facade_2017_soft": {
+   "src": "assets/world/facade_2017_soft.png"
   },
-  "desk_top": {
-   "src": "assets/u3/top.webp",
-   "why": "the same desk from above, where sentences are worked"
+  "window_frame_soft": {
+   "src": "assets/world/window_frame_soft.png"
   },
-  "tower0": {
-   "src": "assets/u3/tower0.webp",
-   "why": "the desk before the stack: tower step 0 of 6 (tools/blender/u3_desk.py)"
+  "room_search_soft": {
+   "src": "assets/world/room_search_soft.webp"
   },
-  "tower1": {
-   "src": "assets/u3/tower1.webp",
-   "why": "tower step 1 of 6: one more layer on the desk (tools/blender/u3_desk.py)"
+  "room_voice_soft": {
+   "src": "assets/world/room_voice_soft.webp"
   },
-  "tower2": {
-   "src": "assets/u3/tower2.webp",
-   "why": "tower step 2 of 6: one more layer on the desk (tools/blender/u3_desk.py)"
+  "room_document_soft": {
+   "src": "assets/world/room_document_soft.webp"
   },
-  "tower3": {
-   "src": "assets/u3/tower3.webp",
-   "why": "tower step 3 of 6: one more layer on the desk (tools/blender/u3_desk.py)"
+  "room_language_soft": {
+   "src": "assets/world/room_language_soft.webp"
   },
-  "tower4": {
-   "src": "assets/u3/tower4.webp",
-   "why": "tower step 4 of 6: one more layer on the desk (tools/blender/u3_desk.py)"
+  "room_2017_soft": {
+   "src": "assets/world/room_2017_soft.webp"
   },
-  "tower5": {
-   "src": "assets/u3/tower5.webp",
-   "why": "tower step 5 of 6: one more layer on the desk (tools/blender/u3_desk.py)"
-  },
-  "tower6": {
-   "src": "assets/u3/tower6.webp",
-   "why": "the layer stack on the desk, built one layer at a time"
+  "room_2017_sharp_soft": {
+   "src": "assets/world/room_2017_sharp_soft.webp"
   },
   "keys": {
    "kind": "audio",
@@ -493,820 +436,28 @@
    "kind": "audio",
    "src": "assets/audio/score/pad.flac",
    "why": "score stem (CREDITS.md)"
-  },
-  "pulse": {
-   "kind": "audio",
-   "src": "assets/audio/score/pulse.flac",
-   "why": "score stem (CREDITS.md); its return marks the series' promise"
-  },
-  "token_hero": {
-   "src": "assets/sprites/token_hero.webp",
-   "why": "the same token rendered at 1024 px for the opening close-up (tools/blender/token_sprite.py 256 1024)"
-  },
-  "desk_cards": {
-   "src": "assets/u3/cards.webp",
-   "why": "the 2017 desk from the front: two blank cards; the desk's front panel and drawers fill the bottom of the frame (review 5: no void under the desk) (tools/blender/u3_desk.py only=cards)"
-  },
-  "win_facade": {
-   "src": "assets/u3/win_facade.webp",
-   "why": "the 2017 office block at night with the hero window's glass cut out (tools/blender/u3_facade.py -> tools/assets/window_layers.py); the camera passes through it at 96.7 s and is seen outside it again from 152.15 s"
-  },
-  "win_room": {
-   "src": "assets/u3/win_room.webp",
-   "why": "the desk plate with the paper's title as the u3-paper shot leaves it, seen through the glass on the way out (tools/assets/window_layers.py)"
-  },
-  "block_tw": {
-   "kind": "audio",
-   "src": "assets/audio/sfx/block_tw.wav",
-   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)"
-  },
-  "cascade_m2": {
-   "kind": "audio",
-   "src": "assets/audio/sfx/cascade_m2.wav",
-   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)"
-  },
-  "counter_l01": {
-   "kind": "audio",
-   "src": "assets/audio/sfx/counter_l01.wav",
-   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)"
-  },
-  "counter_year": {
-   "kind": "audio",
-   "src": "assets/audio/sfx/counter_year.wav",
-   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)"
-  },
-  "flap_l19": {
-   "kind": "audio",
-   "src": "assets/audio/sfx/flap_l19.wav",
-   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)"
-  },
-  "flap_n30": {
-   "kind": "audio",
-   "src": "assets/audio/sfx/flap_n30.wav",
-   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)"
-  },
-  "paper_l20": {
-   "kind": "audio",
-   "src": "assets/audio/sfx/paper_l20.wav",
-   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)"
-  },
-  "paper_l22": {
-   "kind": "audio",
-   "src": "assets/audio/sfx/paper_l22.wav",
-   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)"
-  },
-  "score_tail": {
-   "kind": "audio",
-   "src": "assets/audio/sfx/score_tail.wav",
-   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)"
-  },
-  "tile_n02": {
-   "kind": "audio",
-   "src": "assets/audio/sfx/tile_n02.wav",
-   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)"
-  },
-  "type_l19": {
-   "kind": "audio",
-   "src": "assets/audio/sfx/type_l19.wav",
-   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)"
-  },
-  "whoosh_pull": {
-   "kind": "audio",
-   "src": "assets/audio/sfx/whoosh_pull.wav",
-   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)"
-  },
-  "whoosh_push": {
-   "kind": "audio",
-   "src": "assets/audio/sfx/whoosh_push.wav",
-   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)"
-  },
-  "whoosh_whip": {
-   "kind": "audio",
-   "src": "assets/audio/sfx/whoosh_whip.wav",
-   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)"
-  },
-  "whoosh_whip_b": {
-   "kind": "audio",
-   "src": "assets/audio/sfx/whoosh_whip_b.wav",
-   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)"
-  },
-  "win_facade_close": {
-   "src": "assets/u3/win_facade_close.webp",
-   "why": "the facade's centre at 200 px per unit, feathered, laid over the wide plate so the window's reveals stay sharp at the end of the push (tools/assets/window_layers.py)"
-  },
-  "laptop": {
-   "src": "assets/u2/laptop.webp",
-   "why": "a laptop at three-quarters, yaw 26 deg, keys and lid edge visible (tools/blender/u2_objects.py); screen face corners in the panel's face field"
-  },
-  "tablet": {
-   "src": "assets/u2/tablet.webp",
-   "why": "a white-fronted tablet at three-quarters, yaw 24 deg (tools/blender/u2_objects.py); screen face corners in the panel's face field"
-  },
-  "board": {
-   "src": "assets/u2/board.webp",
-   "why": "a hanging station board (tools/blender/u2_objects.py); flap recess plate px [80, 530, 1600, 220], header strip [80, 335, 1600, 120]; rods feathered out at the top"
-  },
-  "city_base": {
-   "src": "assets/u2/city_base.webp",
-   "why": "b11/b12: the night city from above, moonlight and dim windows, the industrial district dark; tools/blender/u2_city.py from the u2 camera at 76.4 s, split by tools/assets/city_layers.py"
-  },
-  "city_net1": {
-   "src": "assets/u2/city_net1.webp",
-   "why": "the amber token network along every street, ring nearest the cube (light only, drawn 'lighter'); tools/blender/u2_city.py from the u2 camera at 76.4 s, split by tools/assets/city_layers.py"
-  },
-  "city_net2": {
-   "src": "assets/u2/city_net2.webp",
-   "why": "the network, middle ring; tools/blender/u2_city.py from the u2 camera at 76.4 s, split by tools/assets/city_layers.py"
-  },
-  "city_net3": {
-   "src": "assets/u2/city_net3.webp",
-   "why": "the network, far ring; tools/blender/u2_city.py from the u2 camera at 76.4 s, split by tools/assets/city_layers.py"
-  },
-  "city_pool": {
-   "src": "assets/u2/city_pool.webp",
-   "why": "the hanging cube's warm light on the roofs below it (light only); tools/blender/u2_city.py from the u2 camera at 76.4 s, split by tools/assets/city_layers.py"
-  },
-  "city_ind": {
-   "src": "assets/u2/city_ind.webp",
-   "why": "the industrial district by the river lit cold blue (light only); tools/blender/u2_city.py from the u2 camera at 76.4 s, split by tools/assets/city_layers.py"
-  },
-  "lease_clipboard": {
-   "src": "assets/u2/paper.webp",
-   "why": "a printed residential lease (tools/assets/lease_page.py, wording written for this film) on a hardboard clipboard with a steel clip, yaw 18 deg (tools/blender/u2_objects.py); page face corners in the panel's face field"
-  },
-  "city_net": {
-   "src": "assets/u2/city_net.webp",
-   "why": "the whole amber token network over the city in one layer (tools/assets/city_layers.py), added on 'cognitive' for the step in brightness"
-  },
-  "city_base_night": {
-   "src": "assets/u2/city_base_night.webp",
-   "why": "b11/b12 night grade of city_base (tools/assets/city_grade.py): mid-grey roofs sunk with a gamma 2.0 curve, lit windows kept, so the city reads as a city at night and not as a grey grid"
-  },
-  "city_net_hot": {
-   "src": "assets/u2/city_net_hot.webp",
-   "why": "the whole token network 3x brighter with a soft knee (tools/assets/city_grade.py), for \"cognitive\": every street lights at once"
-  },
-  "search_00": {
-   "src": "assets/sprites/search_00.png",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
-  },
-  "search_01": {
-   "src": "assets/sprites/search_01.png",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
-  },
-  "search_02": {
-   "src": "assets/sprites/search_02.png",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
-  },
-  "search_03": {
-   "src": "assets/sprites/search_03.png",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
-  },
-  "search_04": {
-   "src": "assets/sprites/search_04.png",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
-  },
-  "search_05": {
-   "src": "assets/sprites/search_05.png",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
-  },
-  "search_06": {
-   "src": "assets/sprites/search_06.png",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
-  },
-  "search_07": {
-   "src": "assets/sprites/search_07.png",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
-  },
-  "search_08": {
-   "src": "assets/sprites/search_08.png",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
-  },
-  "search_09": {
-   "src": "assets/sprites/search_09.png",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
-  },
-  "search_10": {
-   "src": "assets/sprites/search_10.png",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
-  },
-  "search_11": {
-   "src": "assets/sprites/search_11.png",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
-  },
-  "search_12": {
-   "src": "assets/sprites/search_12.png",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
-  },
-  "search_13": {
-   "src": "assets/sprites/search_13.png",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
-  },
-  "search_14": {
-   "src": "assets/sprites/search_14.png",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
-  },
-  "search_15": {
-   "src": "assets/sprites/search_15.png",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
-  },
-  "search_16": {
-   "src": "assets/sprites/search_16.png",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
-  },
-  "search_17": {
-   "src": "assets/sprites/search_17.png",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
-  },
-  "search_18": {
-   "src": "assets/sprites/search_18.png",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
-  },
-  "search_19": {
-   "src": "assets/sprites/search_19.png",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
-  },
-  "search_20": {
-   "src": "assets/sprites/search_20.png",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
-  },
-  "search_21": {
-   "src": "assets/sprites/search_21.png",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
-  },
-  "search_22": {
-   "src": "assets/sprites/search_22.png",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
-  },
-  "search_23": {
-   "src": "assets/sprites/search_23.png",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
-  },
-  "search_24": {
-   "src": "assets/sprites/search_24.png",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
-  },
-  "search_25": {
-   "src": "assets/sprites/search_25.png",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
-  },
-  "search_26": {
-   "src": "assets/sprites/search_26.png",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
-  },
-  "search_27": {
-   "src": "assets/sprites/search_27.png",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
-  },
-  "search_28": {
-   "src": "assets/sprites/search_28.png",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
-  },
-  "search_29": {
-   "src": "assets/sprites/search_29.png",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
-  },
-  "search_30": {
-   "src": "assets/sprites/search_30.png",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
-  },
-  "search_31": {
-   "src": "assets/sprites/search_31.png",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
-  },
-  "search_32": {
-   "src": "assets/sprites/search_32.png",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
-  },
-  "search_33": {
-   "src": "assets/sprites/search_33.png",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
-  },
-  "search_34": {
-   "src": "assets/sprites/search_34.png",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
-  },
-  "search_35": {
-   "src": "assets/sprites/search_35.png",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)"
-  },
-  "obj_laptop": {
-   "src": "assets/sprites/obj_laptop.webp",
-   "why": "the Blender-rendered laptop of its job, at river size (384 px, downsampled from assets/u2/laptop.webp), so the river carries the real objects and not flat icons"
-  },
-  "obj_tablet": {
-   "src": "assets/sprites/obj_tablet.webp",
-   "why": "the Blender-rendered tablet of its job, at river size (384 px, downsampled from assets/u2/tablet.webp), so the river carries the real objects and not flat icons"
-  },
-  "obj_board": {
-   "src": "assets/sprites/obj_board.webp",
-   "why": "the Blender-rendered board of its job, at river size (384 px, downsampled from assets/u2/board.webp), so the river carries the real objects and not flat icons"
-  },
-  "obj_lease": {
-   "src": "assets/sprites/obj_lease.webp",
-   "why": "the Blender-rendered lease of its job, at river size (384 px, downsampled from assets/u2/paper.webp), so the river carries the real objects and not flat icons"
-  },
-  "type_l09": {
-   "kind": "audio",
-   "src": "assets/audio/sfx/type_l09.wav",
-   "why": "typewriter keys for the search typed on the laptop at the typewriter node's own 28 characters a second (tools/audio/foley.py)"
-  },
-  "flap_pt": {
-   "kind": "audio",
-   "src": "assets/audio/sfx/flap_pt.wav",
-   "why": "the departures board flapping, one click per changing cell at the flap node's 18 ms stagger, on both of its steps (tools/audio/foley.py)"
-  },
-  "surge_phys": {
-   "kind": "audio",
-   "src": "assets/audio/sfx/surge_phys.wav",
-   "why": "an electric surge, mains buzz with crackle, as the cold ribbons leave the power station (tools/audio/foley.py)"
-  },
-  "cascade_cog": {
-   "kind": "audio",
-   "src": "assets/audio/sfx/cascade_cog.wav",
-   "why": "tokens landing all over the city as the network lights on 'cognitive' (tools/audio/foley.py)"
-  },
-  "cascade_u4": {
-   "kind": "audio",
-   "src": "assets/audio/sfx/cascade_u4.wav",
-   "why": "the five ability clusters assembling one after another on the path (tools/audio/foley.py)"
   }
  },
- "audio": {
-  "sampleRate": 48000,
-  "why": "explainer-audio-mix: voice is the anchor; music 22 dB under it; ducking 8 dB, 50 ms, 400 ms; -14 LUFS, -1 dBTP; no noise bed.",
-  "voice": {
-   "lufs": -16,
-   "eq": {
-    "cloned": [
-     {
-      "type": "peak",
-      "hz": 7500,
-      "db": 9,
-      "q": 1.2,
-      "why": "the cloned-voice takes measure 8-13 dB darker than the master recording between 4 and 11 kHz (long-term spectra, Dec 13); a moderate presence lift brings them closer without lifting their noise"
-     }
-    ]
-   }
-  },
-  "music": {
-   "stems": [
-    {
-     "asset": "keys"
-    },
-    {
-     "asset": "pad"
-    },
-    {
-     "asset": "pulse"
-    }
-   ],
-   "edit": {
-    "start": 0.02,
-    "pieces": [
-     [
-      0.73,
-      120.02
-     ],
-     [
-      94.68,
-      150.0
-     ]
-    ],
-    "xfade": 0.04,
-    "why": "Cut on bar lines (0.56 + 3.62k). The first piece puts the score's built-in stop (source 80.20) at 79.49, on the last word of L15; repeating seven bars (94.68-120.02) brings the pulse back (source 127.4) at 152.0, 1.7 s before L24, and the score's ending (source 148-149.3) at 172.6-173.9, right after the last word."
-   },
-   "under_voice_db": 22,
-   "duck": {
-    "depth": 8,
-    "attack": 0.05,
-    "release": 0.7,
-    "why": " Release 0.7 s (the slow end of the 250-700 ms range): the music stays down through the short pauses inside a line, so quiet word endings keep their separation."
-   },
-   "automation": [
-    [
-     0,
-     -60
-    ],
-    [
-     1.0,
-     -3
-    ],
-    [
-     "@L05:end",
-     0
-    ],
-    [
-     "@L05:end+0.15",
-     -10
-    ],
-    [
-     "@L06:start-0.1",
-     -10
-    ],
-    [
-     "@N10:start",
-     0
-    ],
-    [
-     "@L15:end-0.05",
-     0
-    ],
-    [
-     "@L15:end+0.3",
-     -60
-    ],
-    [
-     "@L16:end+0.4",
-     -60
-    ],
-    [
-     "@L17:start",
-     0
-    ],
-    [
-     "@N32:end",
-     0
-    ],
-    [
-     "@N32:end+0.6",
-     2
-    ],
-    [
-     "@L24:start+1.0",
-     0
-    ],
-    [
-     "@L25:end+3.5",
-     0
-    ],
-    [
-     "@L25:end+5.0",
-     -40
-    ]
-   ],
-   "automation_why": "fade in under the first token; a dip in the L05/L06 gap for the rewind; silence for 'think about it' (L16) on the score's own stop; a small swell as the pulse returns before the series chapter; the tail fades under the end title."
-  },
-  "effects": [
-   {
-    "name": "rewind",
-    "source": "music",
-    "from": 32.2,
-    "to": 33.9,
-    "reverse": true,
-    "rate": 1.8,
-    "at": "@L05:end+0.32",
-    "fade": 0.12,
-    "under_voice_db": 12,
-    "why": "'Let me say that again': the score itself plays backwards for one second in the gap, heard as a rewind, made from the film's own music (no synthesized effect). It runs 0.94 s, starting 0.32 s after 'volume' and ending 0.33 s before 'Let me', so it sits wholly in the gap (explainer-audio-mix: gap effects keep 0.3 s from speech and stay 10 dB or more under the voice)."
-   },
-   {
-    "name": "counter_l01",
-    "asset": "counter_l01",
-    "at": 2.13,
-    "fade": 0.004,
-    "under_voice_db": 20,
-    "why": "the counter's own ticks: one mechanical tick each time the displayed number steps (47 steps on its log track from 1 to 3.2 quadrillion), so the climb is heard as well as seen; 20 dB under the voice (within 0.3 s of speech, so background level)"
-   },
-   {
-    "name": "tile_n02",
-    "asset": "tile_n02",
-    "at": 12.07,
-    "fade": 0.004,
-    "under_voice_db": 20,
-    "why": "two word tiles set down as 'tokenization' splits into 'token' + 'ization', on the tiles' own landing times; 20 dB under the voice (within 0.3 s of speech, so background level)"
-   },
-   {
-    "name": "type_l09",
-    "asset": "type_l09",
-    "at": "@L09.search",
-    "fade": 0.004,
-    "under_voice_db": 20,
-    "why": "review 4: the query is heard being typed, key by key at the typewriter's own 28 characters a second; 20 dB under the voice (within 0.3 s of speech, so background level)"
-   },
-   {
-    "name": "flap_pt",
-    "asset": "flap_pt",
-    "at": 63.1,
-    "fade": 0.004,
-    "under_voice_db": 20,
-    "why": "review 4: the departures board clatters as its flaps turn, first to the English line and then to the Spanish one, one click per changing cell; 20 dB under the voice (within 0.3 s of speech, so background level)"
-   },
-   {
-    "name": "whip_75.45",
-    "asset": "whoosh_whip",
-    "at": 75.45,
-    "fade": 0.08,
-    "under_voice_db": 20,
-    "why": "the whip pan down onto the city at 75.45-75.95 s; peak where the pan is fastest; 20 dB under the voice (within 0.3 s of speech, so background level)"
-   },
-   {
-    "name": "cascade_m2",
-    "asset": "cascade_m2",
-    "at": 77.02,
-    "fade": 0.004,
-    "under_voice_db": 20,
-    "why": "a month of tokens stacking into the cube: hundreds of small tile taps spread over the build's 1.7 s stagger, starting as the first tiles land (humanity + 1.6 s); 20 dB under the voice (within 0.3 s of speech, so background level)"
-   },
-   {
-    "name": "surge_phys",
-    "asset": "surge_phys",
-    "at": 84.89,
-    "fade": 0.02,
-    "under_voice_db": 20,
-    "why": "review 4: 'physical power' is heard as electricity, a buzzing surge with crackle as the cold ribbons grow out of the stacks; 20 dB under the voice (within 0.3 s of speech, so background level)"
-   },
-   {
-    "name": "cascade_cog",
-    "asset": "cascade_cog",
-    "at": "@L17.cognitive",
-    "fade": 0.004,
-    "under_voice_db": 20,
-    "why": "review 4: 'cognitive power' is heard as the film's own token sound, hundreds of small tile taps spread over the 0.6 s in which every street lights; 20 dB under the voice (within 0.3 s of speech, so background level)"
-   },
-   {
-    "name": "whip_91.60",
-    "asset": "whoosh_whip_b",
-    "at": 91.6,
-    "fade": 0.08,
-    "under_voice_db": 20,
-    "why": "the whip pan from the city to the cube at 91.6-92.1 s; it ends 0.17 s before L18, so it is held at 20 dB under the voice"
-   },
-   {
-    "name": "counter_year",
-    "asset": "counter_year",
-    "at": 94.21,
-    "fade": 0.004,
-    "under_voice_db": 20,
-    "why": "the year counter rolling back from 2026 to 2017: one tick per year, at the times its inoutquint track crosses each year; 20 dB under the voice (within 0.3 s of speech, so background level)"
-   },
-   {
-    "name": "whoosh_push",
-    "asset": "whoosh_push",
-    "at": 95.05,
-    "fade": 0.08,
-    "under_voice_db": 20,
-    "why": "air past the camera as it pushes through the window into 2017; the peak sits where the camera move is fastest; 20 dB under the voice (within 0.3 s of speech, so background level)"
-   },
-   {
-    "name": "whip_101.15",
-    "asset": "whoosh_whip",
-    "at": 101.15,
-    "fade": 0.08,
-    "under_voice_db": 20,
-    "why": "motion-blurred whip pan between desk setups at 101.15: air past a fast-moving panel, peak where the outgoing panel is fastest; 20 dB under the voice (within 0.3 s of speech, so background level)"
-   },
-   {
-    "name": "type_l19",
-    "asset": "type_l19",
-    "at": 102.17,
-    "fade": 0.004,
-    "under_voice_db": 20,
-    "why": "typewriter strikes for 'I tied my boat at the dock.' at the typewriter node's own 30 characters a second, softer on spaces; 20 dB under the voice (within 0.3 s of speech, so background level)"
-   },
-   {
-    "name": "flap_l19",
-    "asset": "flap_l19",
-    "at": 103.0,
-    "fade": 0.004,
-    "under_voice_db": 20,
-    "why": "the split-flap boards scrambling while 'translate language' is said: one click per flipping cell at the boards' own steps and 12 ms stagger; stops as the boards leave; 20 dB under the voice (within 0.3 s of speech, so background level)"
-   },
-   {
-    "name": "whip_106.20",
-    "asset": "whoosh_whip_b",
-    "at": 106.2,
-    "fade": 0.08,
-    "under_voice_db": 20,
-    "why": "motion-blurred whip pan between desk setups at 106.20: air past a fast-moving panel, peak where the outgoing panel is fastest; 20 dB under the voice (within 0.3 s of speech, so background level)"
-   },
-   {
-    "name": "paper_l20",
-    "asset": "paper_l20",
-    "at": 106.63,
-    "fade": 0.004,
-    "under_voice_db": 20,
-    "why": "paper tiles laid on the desk for 'Once upon a ?', on the tiles' own landing times; 20 dB under the voice (within 0.3 s of speech, so background level)"
-   },
-   {
-    "name": "whip_111.35",
-    "asset": "whoosh_whip",
-    "at": 111.35,
-    "fade": 0.08,
-    "under_voice_db": 20,
-    "why": "motion-blurred whip pan between desk setups at 111.35: air past a fast-moving panel, peak where the outgoing panel is fastest; 20 dB under the voice (within 0.3 s of speech, so background level)"
-   },
-   {
-    "name": "block_tw",
-    "asset": "block_tw",
-    "at": 111.81,
-    "fade": 0.004,
-    "under_voice_db": 20,
-    "why": "the tower building block by block on L21's words (start, google, built, new, architecture, around), heavier as it grows; 20 dB under the voice (within 0.3 s of speech, so background level)"
-   },
-   {
-    "name": "whip_115.65",
-    "asset": "whoosh_whip_b",
-    "at": 115.65,
-    "fade": 0.08,
-    "under_voice_db": 25,
-    "why": "motion-blurred whip pan between desk setups at 115.65: air past a fast-moving panel, peak where the outgoing panel is fastest; 25 dB under the voice: the whip and the first tiles overlap at the start of L22, and at 20 dB each their sum measured 15.4 dB under the voice in the r4 sound pass; 23 dB each still measured 18.4; 25 dB each keeps the sum at 20 dB or more"
-   },
-   {
-    "name": "paper_l22",
-    "asset": "paper_l22",
-    "at": 116.1,
-    "fade": 0.004,
-    "under_voice_db": 25,
-    "why": "paper tiles laid for 'I tied my boat at the ?', on the tiles' own landing times; 25 dB under the voice: the whip and the first tiles overlap at the start of L22, and at 20 dB each their sum measured 15.4 dB under the voice in the r4 sound pass; 23 dB each still measured 18.4; 25 dB each keeps the sum at 20 dB or more"
-   },
-   {
-    "name": "whip_131.50",
-    "asset": "whoosh_whip",
-    "at": 131.5,
-    "fade": 0.08,
-    "under_voice_db": 12,
-    "why": "motion-blurred whip pan between desk setups at 131.50: air past a fast-moving panel, peak where the outgoing panel is fastest; 12 dB under the voice (in a gap, 0.3 s or more from speech)"
-   },
-   {
-    "name": "flap_n30",
-    "asset": "flap_n30",
-    "at": 133.7,
-    "fade": 0.004,
-    "under_voice_db": 20,
-    "why": "the boards scrambling into German and French on N30, at their own steps and 15 ms stagger; 20 dB under the voice (within 0.3 s of speech, so background level)"
-   },
-   {
-    "name": "whip_138.90",
-    "asset": "whoosh_whip_b",
-    "at": 138.9,
-    "fade": 0.08,
-    "under_voice_db": 20,
-    "why": "motion-blurred whip pan between desk setups at 138.90: air past a fast-moving panel, peak where the outgoing panel is fastest; 20 dB under the voice (within 0.3 s of speech, so background level)"
-   },
-   {
-    "name": "whoosh_pull",
-    "asset": "whoosh_pull",
-    "at": 152.05,
-    "fade": 0.08,
-    "under_voice_db": 12,
-    "why": "air past the camera as it pulls back out through the window into the city, in the gap before L24; 12 dB under the voice (in a gap, 0.3 s or more from speech)"
-   },
-   {
-    "name": "cascade_u4",
-    "asset": "cascade_u4",
-    "at": 155.9,
-    "fade": 0.004,
-    "under_voice_db": 20,
-    "why": "review 4: each ability cluster is heard assembling on the path, more taps as the clusters grow; 20 dB under the voice (within 0.3 s of speech, so background level)"
-   },
-   {
-    "name": "score_tail",
-    "asset": "score_tail",
-    "at": 173.6,
-    "fade": 0.08,
-    "under_voice_db": 22,
-    "why": "the score's last chord (keys + pad, source 148.0-148.9) sustained by overlapping grains and faded out with the picture, so the end card is not silent; 22 dB under the voice: measured in the r4 sound pass, 16 dB put the held chord about 7 dB above the score's own final chord (172.5-173.5 s); 22 dB matches it, so the chord carries on rather than swells"
-   }
-  ],
-  "master": {
-   "lufs": -14,
-   "true_peak": -1
-  }
- },
- "holds": [
+ "units": [
   {
-   "at": [
-    0,
-    2.3
-   ],
-   "why": "opening: the still token sits over the night city while 'did you know' is spoken; the counter starts on 'three'"
+   "id": "world",
+   "src": "units/world.json"
   },
   {
-   "at": [
-    19.0,
-    20.0
-   ],
-   "why": "the two dated labels (May 2024, 9.7 trillion; May 2026, 3.2 quadrillion) are read while 'grew' is spoken; camera still for reading, city lights keep moving"
+   "id": "a1",
+   "src": "units/a1.json"
   },
   {
-   "at": [
-    21.7,
-    22.8
-   ],
-   "why": "the x330 label is read before the leader exits; camera still for reading"
+   "id": "a2",
+   "src": "units/a2.json"
   },
   {
-   "at": [
-    25.2,
-    26.3
-   ],
-   "why": "the camera rests on the two cubes while 'consider this' is spoken, just before the heading starts on 'usable' (26.32 s)"
+   "id": "a3",
+   "src": "units/a3.json"
   },
   {
-   "at": [
-    29.3,
-    31.5
-   ],
-   "why": "heading, figure and source (about 15 words) are read; camera still for reading time"
-  },
-  {
-   "at": [
-    31.5,
-    34.6
-   ],
-   "why": "'about a tenth of Google's month' types on and is read; camera still for reading"
-  },
-  {
-   "at": [
-    96.5,
-    98.9
-   ],
-   "why": "the paper's title types onto the page; camera still while it is written"
-  },
-  {
-   "at": [
-    100.1,
-    101.3
-   ],
-   "why": "title, authors and abstract are read before the whip"
-  },
-  {
-   "at": [
-    101.6,
-    103.1
-   ],
-   "why": "'I tied' types into the translator; camera still while it is typed"
-  },
-  {
-   "at": [
-    106.9,
-    107.9
-   ],
-   "why": "'Once upon a' is read before the guesses appear"
-  },
-  {
-   "at": [
-    108.8,
-    111.5
-   ],
-   "why": "the likely-next-word bars and labels are read; camera still for reading"
-  },
-  {
-   "at": [
-    111.8,
-    113.1
-   ],
-   "why": "the empty stack settles after the whip as 'a new architecture' is named; slow push continues, tiles land next"
-  },
-  {
-   "at": [
-    125.9,
-    126.9
-   ],
-   "why": "the attention arcs re-weight toward 'boat'; camera still so the arcs can be compared"
-  },
-  {
-   "at": [
-    132.4,
-    134.0
-   ],
-   "why": "the English sentence is read before it is translated"
-  },
-  {
-   "at": [
-    137.6,
-    139.0
-   ],
-   "why": "the BLEU scores and test label are read before the whip"
-  },
-  {
-   "at": [
-    139.5,
-    142.7
-   ],
-   "why": "'Transformer' is read on the lit stack; slow push continues"
-  },
-  {
-   "at": [
-    145.6,
-    148.4
-   ],
-   "why": "'Transformer' stays on the lit stack while 'That design is still inside the AI you hear about today' is spoken; slow push continues"
-  },
-  {
-   "at": [
-    149.1,
-    152.1
-   ],
-   "why": "'ChatGPT' and 'Generative Pre-trained Transformer' are read; the stack is dimmed behind them on purpose (review 4: intended)"
-  },
-  {
-   "at": [
-    174.8,
-    177.0
-   ],
-   "why": "end card: the closing card holds while the score's last chord fades"
+   "id": "a4",
+   "src": "units/a4.json"
   }
  ],
  "duration_why": "the film ends 6 s after the last word: the question and the next film's title stay on screen long enough to read twice (Hadi allowed up to 3 minutes)",
@@ -1345,7 +496,7 @@
    "form": "an amount made into a shape so it can be compared or read: a number, a row of word tiles, a cube. Motes arrive nearest-first and settle with a small living sway.",
    "stream": "tokens at work: motes in lanes that run from where they come from to where they are used (sky to window, earlier word to later word, west to east). A stream never wanders and a flock never runs in lanes.",
    "why": "Hadi (Dec 14, 18:48): a swarm must not move like a stream, nor a stream like a swarm. Each mode has one meaning, so the motion itself tells the viewer what the tokens are doing.",
-   "camera": "orbit-dollies with sine easing: the distance changes geometrically so the scene grows or shrinks at an even rate, and no move crosses more than about 0.8 of its depth per second or turns faster than 25 deg/s; it holds still while words are read and moves only between ideas, starting on the word that ends one idea and landing on the word that needs the new view. Each act is one continuous shot; acts are joined by a cut on the paragraph break, matched on a shared element (the falling streams into act 2, the river into acts 3 and 4, the one token for the bookend), because each change of place is hundreds of metres and could not be made softly in the pause",
+   "camera": "orbit-dollies with sine easing: the distance changes geometrically so the scene grows or shrinks at an even rate, and no move crosses more than about 0.8 of its depth per second or turns faster than 25 deg/s; it holds still while words are read and moves only between ideas, starting on the word that ends one idea and landing on the word that needs the new view. Each act is one continuous shot; acts are joined by a soft cut matched on a shared element: into act 2 on 'a small job', as the streams that began to fall on 'So where does it all go?' fall into the new frame; into acts 3 and 4 on the paragraph break, on the river; into the closing question on the one token. A cut, because each change of place is hundreds of metres and could not be made softly in the time between ideas",
    "text": "words appear when they are spoken, rising 14 px with a short blur; they leave before the next idea's words arrive"
   },
   "type": {
@@ -1421,5 +572,80 @@
     "link": "one token again, alone, in the first shot's framing: the film ends where it began, as a word becoming numbers"
    }
   ]
+ },
+ "audio": {
+  "sampleRate": 48000,
+  "why": "Soft sound (plan/SOFT.md): the voice, one continuous take, carries the film; under it a warm sustained bed and nothing else. explainer-audio-mix: music 22 dB under the voice, gentle ducking, -14 LUFS, -1 dBTP, no noise bed.",
+  "voice": {
+   "lufs": -16,
+   "eq": {},
+   "eq_why": "no tone change: take01's long-term spectrum is within 0.6 dB of Hadi's master recording from 300 Hz to 6 kHz and from 8 to 16 kHz, so the presence lift the older cloned lines needed (+9 dB at 7.5 kHz) would only make this take hiss and sound sharp"
+  },
+  "music": {
+   "stems": [
+    {
+     "asset": "pad",
+     "gain_db": 0,
+     "why": "the pad is the bed: sustained chords, no attacks, centred at 250 Hz, below the voice's presence range"
+    },
+    {
+     "asset": "keys",
+     "gain_db": -6,
+     "why": "the piano carries the harmony and the melody, so it stays, a step behind the pad: its notes (4.35 onsets a second, against 1.77 in Section Zero's score) are what can make the bed feel busy"
+    }
+   ],
+   "stems_why": "the pulse stem is left out: it is a low beat (3.5 hits a second, crest 21 dB), and a beat under a calm explanation tells the viewer to hurry, which is the sharpness Hadi asked us to remove",
+   "edit": {
+    "start": -0.72,
+    "pieces": [
+     [
+      0.56,
+      47.62
+     ],
+     [
+      33.14,
+      116.4
+     ],
+     [
+      129.07,
+      150.0
+     ]
+    ],
+    "xfade": 0.04,
+    "why": "The score is placed so that its own full stop (source 80.5-81.5 s) falls at 93.66-94.66 s, inside the pause after 'I tied my boat at the...' (93.59-94.81 s): the music goes quiet exactly while the viewer is invited to answer, and comes back with 'You probably thought dock'. To get there, bars 9-12 play twice (spliced on a bar line where the harmony matches, 0.92). After the stop, 3.5 bars are skipped (116.40 -> 129.07, harmony match 0.97) so the score's last section, the brightest one, begins at 129.56 s, at the end of the series promise, carries the invitation, and its last chord dies away at 149.95 s, as the film ends (150.4 s). The film starts 0.72 s into the score; the fade-in covers that."
+   },
+   "under_voice_db": 22,
+   "duck": {
+    "depth": 6,
+    "attack": 0.05,
+    "release": 0.7,
+    "why": "6 dB, the gentle end of the 6-12 dB range, and a slow 0.7 s release: the music barely rises in the 0.6 s gaps between sentences, so it never pumps; the 22 dB separation is set on the line with the least margin"
+   },
+   "automation": [
+    [
+     0,
+     -60
+    ],
+    [
+     1.4,
+     0
+    ],
+    [
+     149.6,
+     0
+    ],
+    [
+     150.4,
+     -40
+    ]
+   ],
+   "automation_why": "only two moves: the bed fades in under the first token, before the first word (1.6 s), and fades out over the last 0.8 s of the end title as the score's last chord ends; every other change in the music is the score's own"
+  },
+  "effects": [],
+  "effects_why": "no sound effects: in the soft film nothing lands, hits or clicks; motes drift and settle, words fade in, the camera glides. An effect would be a sound with no visible cause, and the score's own stop is the one designed moment",
+  "master": {
+   "lufs": -14,
+   "true_peak": -1
+  }
  }
 }

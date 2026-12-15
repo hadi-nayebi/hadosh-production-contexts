@@ -17,7 +17,7 @@
    ],
    "scaleWithDepth": 12.9,
    "out": {
-    "at": "@power.became",
+    "at": "@power.Electricity",
     "dur": "std"
    },
    "pinned": [
@@ -32,27 +32,27 @@
      "words": [
       {
        "text": "how",
-       "t": 43.596
+       "t": 39.365
       },
       {
        "text": "far",
-       "t": 43.706
+       "t": 39.475
       },
       {
        "text": "away",
-       "t": 43.816
+       "t": 39.585
       },
       {
        "text": "is",
-       "t": 43.926
+       "t": 39.695
       },
       {
        "text": "the",
-       "t": 44.036
+       "t": 39.805
       },
       {
        "text": "moon?",
-       "t": 44.146
+       "t": 39.915
       }
      ],
      "wrap": 700,
@@ -78,7 +78,7 @@
    ],
    "scaleWithDepth": 12.9,
    "out": {
-    "at": "@power.became",
+    "at": "@power.Electricity",
     "dur": "std"
    },
    "pinned": [
@@ -93,23 +93,23 @@
      "words": [
       {
        "text": "About",
-       "t": 44.342
+       "t": 39.985
       },
       {
        "text": "384,400",
-       "t": 44.646
+       "t": 40.445
       },
       {
        "text": "km",
-       "t": 45.024
+       "t": 40.705
       },
       {
        "text": "on",
-       "t": 45.466
+       "t": 41.145
       },
       {
        "text": "average.",
-       "t": 45.666
+       "t": 41.345
       }
      ],
      "wrap": 700,
@@ -135,7 +135,7 @@
    ],
    "scaleWithDepth": 12.9,
    "out": {
-    "at": "@power.became",
+    "at": "@power.Electricity",
     "dur": "std"
    },
    "pinned": [
@@ -150,7 +150,7 @@
      "radius": 8,
      "fill": "#f3e7d3",
      "in": {
-      "at": 46.528,
+      "at": 42.271,
       "dur": 0.15,
       "preset": "fade"
      }
@@ -166,7 +166,7 @@
      "radius": 8,
      "fill": "#f3e7d3",
      "in": {
-      "at": 46.543,
+      "at": 42.284,
       "dur": 0.15,
       "preset": "fade"
      }
@@ -182,7 +182,7 @@
      "radius": 8,
      "fill": "#f3e7d3",
      "in": {
-      "at": 46.557,
+      "at": 42.296,
       "dur": 0.15,
       "preset": "fade"
      }
@@ -198,7 +198,7 @@
      "radius": 8,
      "fill": "#f3e7d3",
      "in": {
-      "at": 46.572,
+      "at": 42.309,
       "dur": 0.15,
       "preset": "fade"
      }
@@ -214,7 +214,7 @@
      "radius": 8,
      "fill": "#f3e7d3",
      "in": {
-      "at": 46.586,
+      "at": 42.321,
       "dur": 0.15,
       "preset": "fade"
      }
@@ -230,7 +230,7 @@
      "radius": 8,
      "fill": "#f3e7d3",
      "in": {
-      "at": 46.601,
+      "at": 42.334,
       "dur": 0.15,
       "preset": "fade"
      }
@@ -246,7 +246,7 @@
      "radius": 8,
      "fill": "#f3e7d3",
      "in": {
-      "at": 46.615,
+      "at": 42.346,
       "dur": 0.15,
       "preset": "fade"
      }
@@ -262,7 +262,7 @@
      "radius": 8,
      "fill": "#f3e7d3",
      "in": {
-      "at": 46.63,
+      "at": 42.358,
       "dur": 0.15,
       "preset": "fade"
      }
@@ -278,7 +278,7 @@
      "radius": 8,
      "fill": "#f3e7d3",
      "in": {
-      "at": 46.645,
+      "at": 42.371,
       "dur": 0.15,
       "preset": "fade"
      }
@@ -294,7 +294,7 @@
      "radius": 8,
      "fill": "#f3e7d3",
      "in": {
-      "at": 46.659,
+      "at": 42.383,
       "dur": 0.15,
       "preset": "fade"
      }
@@ -310,7 +310,7 @@
      "radius": 8,
      "fill": "#f3e7d3",
      "in": {
-      "at": 46.674,
+      "at": 42.396,
       "dur": 0.15,
       "preset": "fade"
      }
@@ -326,7 +326,7 @@
      "radius": 8,
      "fill": "#f3e7d3",
      "in": {
-      "at": 46.688,
+      "at": 42.408,
       "dur": 0.15,
       "preset": "fade"
      }
@@ -342,7 +342,7 @@
      "radius": 8,
      "fill": "#f3e7d3",
      "in": {
-      "at": 46.703,
+      "at": 42.421,
       "dur": 0.15,
       "preset": "fade"
      }
@@ -358,7 +358,7 @@
      "radius": 8,
      "fill": "#f3e7d3",
      "in": {
-      "at": 46.718,
+      "at": 42.434,
       "dur": 0.15,
       "preset": "fade"
      }
@@ -374,7 +374,7 @@
      "radius": 8,
      "fill": "#f3e7d3",
      "in": {
-      "at": 46.732,
+      "at": 42.446,
       "dur": 0.15,
       "preset": "fade"
      }
@@ -390,7 +390,7 @@
      "radius": 8,
      "fill": "#f3e7d3",
      "in": {
-      "at": 46.747,
+      "at": 42.459,
       "dur": 0.15,
       "preset": "fade"
      }
@@ -406,7 +406,7 @@
      "radius": 8,
      "fill": "#f3e7d3",
      "in": {
-      "at": 46.761,
+      "at": 42.471,
       "dur": 0.15,
       "preset": "fade"
      }
@@ -422,7 +422,7 @@
      "radius": 8,
      "fill": "#f3e7d3",
      "in": {
-      "at": 46.776,
+      "at": 42.483,
       "dur": 0.15,
       "preset": "fade"
      }
@@ -438,7 +438,7 @@
      "radius": 8,
      "fill": "#f3e7d3",
      "in": {
-      "at": 46.791,
+      "at": 42.496,
       "dur": 0.15,
       "preset": "fade"
      }
@@ -454,7 +454,7 @@
      "radius": 8,
      "fill": "#f3e7d3",
      "in": {
-      "at": 46.805,
+      "at": 42.508,
       "dur": 0.15,
       "preset": "fade"
      }
@@ -470,7 +470,7 @@
      "radius": 8,
      "fill": "#f3e7d3",
      "in": {
-      "at": 46.82,
+      "at": 42.521,
       "dur": 0.15,
       "preset": "fade"
      }
@@ -486,7 +486,7 @@
      "radius": 8,
      "fill": "#f3e7d3",
      "in": {
-      "at": 46.834,
+      "at": 42.533,
       "dur": 0.15,
       "preset": "fade"
      }
@@ -502,7 +502,7 @@
      "radius": 8,
      "fill": "#f3e7d3",
      "in": {
-      "at": 46.849,
+      "at": 42.546,
       "dur": 0.15,
       "preset": "fade"
      }
@@ -518,7 +518,7 @@
      "radius": 8,
      "fill": "#f3e7d3",
      "in": {
-      "at": 46.863,
+      "at": 42.558,
       "dur": 0.15,
       "preset": "fade"
      }
@@ -536,7 +536,7 @@
    ],
    "scaleWithDepth": 12.9,
    "out": {
-    "at": "@power.became",
+    "at": "@power.Electricity",
     "dur": "std"
    },
    "pinned": [
@@ -551,19 +551,19 @@
      "words": [
       {
        "text": "Running",
-       "t": 47.32
+       "t": 42.991
       },
       {
        "text": "ten",
-       "t": 47.5
+       "t": 43.171
       },
       {
        "text": "minutes",
-       "t": 47.68
+       "t": 43.351
       },
       {
        "text": "late.",
-       "t": 47.86
+       "t": 43.531
       }
      ],
      "wrap": 700,
@@ -589,7 +589,7 @@
    ],
    "scaleWithDepth": 12.9,
    "out": {
-    "at": "@power.became",
+    "at": "@power.Electricity",
     "dur": "std"
    },
    "pinned": [
@@ -604,11 +604,11 @@
      "words": [
       {
        "text": "Residential",
-       "t": 48.21
+       "t": 43.671
       },
       {
        "text": "lease",
-       "t": 48.41
+       "t": 43.871
       }
      ],
      "wrap": 700,
@@ -634,7 +634,7 @@
    ],
    "scaleWithDepth": 12.9,
    "out": {
-    "at": "@power.became",
+    "at": "@power.Electricity",
     "dur": "std"
    },
    "pinned": [
@@ -649,11 +649,11 @@
      "words": [
       {
        "text": "12-month",
-       "t": 49.488
+       "t": 44.851
       },
       {
        "text": "lease",
-       "t": 49.558
+       "t": 44.921
       }
      ],
      "wrap": 700,
@@ -679,7 +679,7 @@
    ],
    "scaleWithDepth": 12.9,
    "out": {
-    "at": "@power.became",
+    "at": "@power.Electricity",
     "dur": "std"
    },
    "pinned": [
@@ -694,23 +694,23 @@
      "words": [
       {
        "text": "Rent",
-       "t": 49.788
+       "t": 45.151
       },
       {
        "text": "due",
-       "t": 49.858
+       "t": 45.221
       },
       {
        "text": "on",
-       "t": 49.928
+       "t": 45.291
       },
       {
        "text": "the",
-       "t": 49.998
+       "t": 45.361
       },
       {
        "text": "1st",
-       "t": 50.068
+       "t": 45.431
       }
      ],
      "wrap": 700,
@@ -736,7 +736,7 @@
    ],
    "scaleWithDepth": 12.9,
    "out": {
-    "at": "@power.became",
+    "at": "@power.Electricity",
     "dur": "std"
    },
    "pinned": [
@@ -751,15 +751,15 @@
      "words": [
       {
        "text": "60",
-       "t": 50.088
+       "t": 45.451
       },
       {
        "text": "days'",
-       "t": 50.158
+       "t": 45.521
       },
       {
        "text": "notice",
-       "t": 50.228
+       "t": 45.591
       }
      ],
      "wrap": 700,
@@ -785,7 +785,7 @@
    ],
    "scaleWithDepth": 12.9,
    "out": {
-    "at": "@power.became",
+    "at": "@power.Electricity",
     "dur": "std"
    },
    "pinned": [
@@ -800,23 +800,23 @@
      "words": [
       {
        "text": "Where",
-       "t": 51.084
+       "t": 46.484
       },
       {
        "text": "is",
-       "t": 51.174
+       "t": 46.574
       },
       {
        "text": "the",
-       "t": 51.264
+       "t": 46.664
       },
       {
        "text": "train",
-       "t": 51.354
+       "t": 46.754
       },
       {
        "text": "station?",
-       "t": 51.444
+       "t": 46.844
       }
      ],
      "wrap": 700,
@@ -842,7 +842,7 @@
    ],
    "scaleWithDepth": 12.9,
    "out": {
-    "at": "@power.became",
+    "at": "@power.Electricity",
     "dur": "std"
    },
    "pinned": [
@@ -857,27 +857,27 @@
      "words": [
       {
        "text": "¿Dónde",
-       "t": 52.696
+       "t": 47.864
       },
       {
        "text": "está",
-       "t": 52.816
+       "t": 47.984
       },
       {
        "text": "la",
-       "t": 52.936
+       "t": 48.104
       },
       {
        "text": "estación",
-       "t": 53.056
+       "t": 48.224
       },
       {
        "text": "de",
-       "t": 53.176
+       "t": 48.344
       },
       {
        "text": "tren?",
-       "t": 53.296
+       "t": 48.464
       }
      ],
      "wrap": 700,
@@ -906,7 +906,7 @@
     "align": "left"
    },
    "in": {
-    "at": "@power.Electricity",
+    "at": "@power.became",
     "dur": "std",
     "preset": "rise"
    },

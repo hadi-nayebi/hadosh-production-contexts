@@ -1,6 +1,7 @@
 /* Video-agnostic live player for the compiler (compiler.js + audio.js). It knows no film: it loads the video JSON
    it is given, compiles the picture frame by frame and the sound once, and plays them in the browser.
-   QPlayer.start({video: url of video.json, mount: element (default body), title, note, t: start seconds})
+   QPlayer.start({video: url of video.json, mount: element (default body), title, note, badge: element shown with the note, t: start seconds, warmEvery: seconds between warm-up frames, default 6})
+   - Images are requested with CORS, so the pictures can be drawn into WebGL when the files come from another host.
    - The sound is mixed in the browser from the JSON and assets (audio.js) while the pictures load; the picture
      follows the sound's clock, so a slow device drops frames instead of drifting out of sync.
    - Controls: play/pause, seek bar, time, fullscreen; keys: space or k, left/right (5 s), f. They hide while playing.
@@ -41,7 +42,7 @@ const QPlayer = (() => {
     try { return await run(); } catch (e) { say('Could not start: ' + (e.message || e)); throw e; }
     async function run() {
     const video = await get(vurl.slice(vurl.lastIndexOf('/') + 1));
-    const title = o.title || video.title || ''; $('h1').textContent = title; if (o.note) { note.textContent = o.note; }
+    const title = o.title || video.title || ''; $('h1').textContent = title; if (o.note) { note.textContent = o.note; } if (o.badge) note.append(o.badge);
     say('Loading the film’s decisions…');
     const cues = await get(video.cues); cues._base = video.cues.slice(0, video.cues.lastIndexOf('/') + 1);   // clip paths are relative to the cue sheet
     const units = []; for (const u of video.units) units.push(await get(u.src));
@@ -54,6 +55,10 @@ const QPlayer = (() => {
     await film.load(f => say('Loading pictures… ' + Math.round(f * 100) + '%'));
     let pos = Math.min(D - 0.05, Math.max(0, parseFloat(o.t) || 0));
     const draw = async t => { await film.prepare(t); film.draw(ctx, t); };
+    // warm-up: draw a frame every few seconds of the film behind the cover, so each scene's shaders, meshes and
+    // textures are built before play; otherwise the first frame of a new scene stalls the picture mid-film
+    const every = o.warmEvery || 6;
+    for (let t = 0, i = 0, n = Math.ceil(D / every); t < D; t += every, i++) { say('Preparing every scene… ' + Math.round(i / n * 100) + '%'); await draw(t); }
     await draw(pos);
     if (!sound) say('Mixing the sound from its parts…');
     await soundP;

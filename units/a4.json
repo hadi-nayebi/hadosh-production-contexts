@@ -4,7 +4,7 @@
  "chapter": "The series",
  "time": [
   "@series:start",
-  166.5
+  150.4
  ],
  "children": [
   {
@@ -332,7 +332,7 @@
    "tier": "mustL",
    "at": [
     150,
-    170
+    140
    ],
    "text": "how it works",
    "style": {
@@ -355,7 +355,7 @@
    "tier": "mustL",
    "at": [
     150,
-    260
+    225
    ],
    "text": "how to use it well",
    "style": {
@@ -378,7 +378,7 @@
    "tier": "mustL",
    "at": [
     150,
-    350
+    310
    ],
    "text": "how to live alongside it",
    "style": {
@@ -407,59 +407,59 @@
    "words": [
     {
      "text": "How",
-     "t": 155.834
+     "t": 140.776
     },
     {
      "text": "could",
-     "t": 156.092
+     "t": 140.956
     },
     {
      "text": "a",
-     "t": 156.442
+     "t": 141.116
     },
     {
      "text": "computer",
-     "t": 156.608
+     "t": 141.196
     },
     {
      "text": "turn",
-     "t": 157.096
+     "t": 141.696
     },
     {
      "text": "a",
-     "t": 157.4
+     "t": 141.916
     },
     {
      "text": "word",
-     "t": 157.566
+     "t": 141.996
     },
     {
      "text": "into",
-     "t": 157.87
+     "t": 142.296
     },
     {
      "text": "numbers,",
-     "t": 158.174
+     "t": 142.596
     },
     {
      "text": "and",
-     "t": 158.936
+     "t": 143.256
     },
     {
      "text": "still",
-     "t": 159.194
+     "t": 143.416
     },
     {
      "text": "keep",
-     "t": 159.544
+     "t": 143.716
     },
     {
      "text": "its",
-     "t": 159.848
+     "t": 143.956
     },
     {
      "text": "meaning?",
-     "t": 160.106
+     "t": 144.136
     }
    ],
    "wrap": 1500,
@@ -472,7 +472,7 @@
     "preset": "rise"
    },
    "out": {
-    "at": 166.1,
+    "at": 150.0,
     "dur": "slow"
    },
    "why": "S29: the next film's question, each word as it is spoken, top centre above the token: it is the one thing left in the frame"
@@ -491,7 +491,7 @@
     "preset": "fade"
    },
    "out": {
-    "at": 166.1,
+    "at": 150.0,
     "dur": "slow"
    },
    "pinned": [
@@ -548,7 +548,7 @@
     "preset": "rise"
    },
    "out": {
-    "at": 166.1,
+    "at": 150.0,
     "dur": "slow"
    },
    "why": "the invitation: the title of the series' next film (Section Zero, Chapter 0), which starts from this question"

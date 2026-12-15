@@ -36,3 +36,19 @@ Each rule has its reason, and each is set in the JSON (`style.soft` in video.jso
 Warm, unhurried, conversational, like explaining to one friend across a table. One continuous take, no
 speed or pitch changes. About 2.5 to 2.8 words per second. A real pause (about 1 s) after "I tied my boat at
 the..." so the viewer can answer, and before the last question.
+
+## Sound
+
+Soft in sound means nothing lands and nothing ticks: the voice is the only thing with edges, and the music
+breathes under it. Every value below is in `video.json` `audio`, with its reason, written by `tools/author/audio_v4.py`.
+
+| Choice | Value | Why |
+|---|---|---|
+| Stems | keys at -6 dB and the pad; no pulse | the pulse is a beat (3.5 onsets a second, measured), and a beat under speech reads as urgency, not warmth |
+| Voice | -16 LUFS, no EQ | take01 is within 0.6 dB of the master recording across the spectrum (measured), so the old +9 dB presence lift would only make it harsh |
+| Music under the voice | 22 dB below it (WCAG 1.4.7 asks at least 20) | the mix check measures every line: lowest 22.0 dB, most 24 to 28 |
+| Ducking | 6 dB, 50 ms attack, 700 ms release | the slowest release in the usual range, so the music comes back like a breath between lines, not a pump |
+| Edit | three pieces of the score, cut on its bar lines (0.56 + 3.62 s grid) with 40 ms crossfades; chroma match at the joins 0.92 and 0.97 | so the score stays one piece of music, and its own stop falls inside the pause after "I tied my boat at the..." (93.66 to 94.66 s inside 93.59 to 94.81 s): the silence the viewer answers in |
+| Effects | none | in a soft film nothing hits; every change is carried by light and motion |
+| Ends | 1.4 s fade in; the last chord ends at 149.95 s, before the picture ends | the film opens and closes on the music, never on a cut |
+| Delivery | -14 LUFS, -1 dBTP (measured -14.06 LUFS, -1.25 dBTP) | web delivery standard |

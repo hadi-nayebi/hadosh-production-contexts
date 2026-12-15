@@ -5,13 +5,21 @@ A new cut of the published Quadrillion explainer, built as a system rather than 
 | Layer | Where | What it holds |
 |---|---|---|
 | Compiler (video-agnostic) | `engine/compiler.js`, `engine/audio.js`, `engine/player.js`, `engine/index.html` | Draws and mixes any film described in JSON: 2D nodes (text, typewriter, split-flap, counter, tiles, bars, arcs, waveform, images, gradients), a 3D space with a camera (swarms, panels, 3D labels, lines), word-anchored time, and the sound mix. It knows nothing about this film. |
-| Decisions (video-specific) | `video.json`, `units/u1..u4/unit.json`, `cues.json` | Every word, timing, position, camera key, style token, beat and mix decision, each with its `why`. Times are written as words of the narration (`@L17.cognitive+0.2`), so moving a pause moves everything after it. |
+| Decisions (video-specific) | `video.json`, `units/world.json`, `units/a1..a4.json`, `cues.json` | Every word, timing, position, camera key, style token, beat and mix decision, each with its `why`. Times are written as words of the narration (`@L17.cognitive+0.2`), so moving a pause moves everything after it. |
 | Assets (video-specific) | `assets/`, listed in `assets/manifest.json` | Blender plates and sprites, fonts, the voice clips, the score stems, and the foley (`assets/audio/sfx`, made by `tools/audio/foley.py` from physical models and timed from the unit JSON). Each file has its sha256 and its reason. |
 
 Every change is a JSON field or an asset. Nothing is generated: the JSON is written by hand and is the only
 place a decision lives. Tools only make assets (`tools/blender`, `tools/sprites`, `tools/voice`, `tools/audio`, `tools/assets`) or measure (`tools/qa`).
 
 ## Watch it in a browser
+On the web, through the Section Zero player page (the same launcher Muse uses, pointed at this branch):
+https://hadi-nayebi.github.io/section-zero/?branch=quadrillions/claude-scale&scene=quadrillion.json&review=0
+
+The launcher loads `section-zero/muse-polish/system/compiler/v2/live.js` from this branch at its newest commit, and that adapter
+loads this branch's own `engine/` and `video.json` from the same commit (`section-zero/muse-polish/system/scenes/quadrillion.json`
+only names them). So the page always plays exactly what is on the branch; nothing is copied.
+
+Locally:
 ```
 python3 -m http.server 8000 --bind 127.0.0.1
 ```

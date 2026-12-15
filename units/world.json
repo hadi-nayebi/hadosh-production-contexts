@@ -57,7 +57,7 @@
     "sine"
    ],
    [
-    "@google.own",
+    "@google.count:end",
     [
      750,
      310,
@@ -112,7 +112,7 @@
     "sine"
    ],
    [
-    "@where.go:end",
+    "@where.Each",
     [
      859,
      333,
@@ -121,7 +121,7 @@
     "sine"
    ],
    [
-    "@search.A-1.3",
+    "@where.small",
     [
      775.0,
      13.99,
@@ -134,7 +134,7 @@
     [
      775.0,
      8.6,
-     -7.6
+     -6.9
     ],
     "sine",
     "dolly",
@@ -145,11 +145,11 @@
     ]
    ],
    [
-    "@lang:end+0.3",
+    "@power.became",
     [
      775.0,
      8.6,
-     -8.2
+     -7.5
     ],
     "sine"
    ],
@@ -199,7 +199,7 @@
    [
     "@minds:end+0.4",
     [
-     -77.78,
+     -100.0,
      41.76,
      7.9
     ],
@@ -303,7 +303,16 @@
     "sine"
    ],
    [
-    "@named.the",
+    "@named.They-0.2",
+    [
+     -300.0,
+     6.4,
+     -13.0
+    ],
+    "sine"
+   ],
+   [
+    "@named.learn",
     [
      -297.0,
      6.9,
@@ -342,9 +351,9 @@
    [
     "@series.predicting",
     [
-     300.0,
-     910.07,
-     540.93
+     276.0,
+     991.98,
+     598.29
     ],
     "sine",
     "dolly"
@@ -352,9 +361,9 @@
    [
     "@along:end",
     [
-     300.0,
-     937.1,
-     559.86
+     276.0,
+     1021.47,
+     618.94
     ],
     "sine"
    ],
@@ -378,7 +387,7 @@
     "dolly"
    ],
    [
-    166.5,
+    150.4,
     [
      933.12,
      335.5,
@@ -432,7 +441,7 @@
     ]
    ],
    [
-    "@google.own",
+    "@google.count:end",
     [
      890,
      355,
@@ -483,7 +492,7 @@
     ]
    ],
    [
-    "@where.go:end",
+    "@where.Each",
     [
      920.0,
      200.0,
@@ -492,7 +501,7 @@
     "sine"
    ],
    [
-    "@search.A-1.3",
+    "@where.small",
     [
      775.0,
      8.3,
@@ -510,7 +519,7 @@
     "sine"
    ],
    [
-    "@lang:end+0.3",
+    "@power.became",
     [
      775.0,
      8.3,
@@ -654,7 +663,16 @@
     "sine"
    ],
    [
-    "@named.the",
+    "@named.They-0.2",
+    [
+     -300.0,
+     6.0,
+     -20.5
+    ],
+    "sine"
+   ],
+   [
+    "@named.learn",
     [
      -297.0,
      6.3,
@@ -692,7 +710,7 @@
    [
     "@series.predicting",
     [
-     300.0,
+     276.0,
      9.0,
      -90.0
     ],
@@ -701,7 +719,7 @@
    [
     "@along:end",
     [
-     300.0,
+     276.0,
      9.0,
      -90.0
     ],
@@ -726,7 +744,7 @@
     "sine"
    ],
    [
-    166.5,
+    150.4,
     [
      950,
      340,
@@ -735,7 +753,7 @@
     "sine"
    ]
   ],
-  "why": "One camera; each act is one continuous shot, and acts are joined by a soft cut on the paragraph break, matched on a shared element (into act 2 on the falling streams, into act 3 on the river, into act 4 on the river, and the bookend back to the first token). Act 1: it starts 42 m from one token (the frame's subject, centred, the city below), pulls back while the token divides into the month's swarm (the scale is revealed by the pull-back), pushes inside the swarm to see single tokens (N02), pulls wide with room on the left for the past (L03), tilts down to the windows where people's text comes from (L04), and frames the two volumes side by side for the comparison (L05-N10). Every move is one orbit-dolly with sine easing, timed to the words; between moves the camera drifts slowly (sine) so the frame stays alive without moving the subject. Act 2: it tilts down from the month as the streams fall, cuts late in the paragraph break to 22 m from the block of four windows as the streams fall into the frame beside them, and comes in to it, holds still while the four jobs are written one after another, pulls up and back while electricity lights the city's rooms, drifts over the lit city while tokens are compared to that current, and rises slowly over the whole of 'Tokens are becoming...' to the widest frame, so both eras are in one frame for 'hands' and 'minds'. Soft: every move eases in and out (cubic, not quint), and the long moves take a whole sentence. Act 3: a cut on the paragraph break to low over the river at 2019, looking west along it to 2017 (the trail); it comes down the trail to the paper on the desk as it is named (L18); it reads the glass with a slow push, refocuses on it when its authors are named (L21), comes back to the glass for attention (L22, N29) and the translations (N30), then steps back so the Transformer forming beside the window shares the frame (L23, N32). Act 4: a cut to over the river just east of 2017, seen from the south side of the avenue; it pulls out until the river runs across the frame from 2017 (left) to today (right) while the series' stages are named along it; then a cut back to the sky where the film began, 130 m from one token, and it comes in to the opening's 42 m framing as the next film's question is asked."
+  "why": "One camera; each act is one continuous shot, and acts are joined by a soft cut matched on a shared element (into act 2 on 'a small job', on the falling streams; into acts 3 and 4 on the paragraph break, on the river; the closing question back on the one token). Act 1: it starts 42 m from one token (the frame's subject, centred, the city below), pulls back while the token divides into the month's swarm (the scale is revealed by the pull-back), pushes inside the swarm to see single tokens (N02), pulls wide with room on the left for the past (L03), tilts down to the windows where people's text comes from (L04), and frames the two volumes side by side for the comparison (L05-N10). Every move is one orbit-dolly with sine easing, timed to the words; between moves the camera drifts slowly (sine) so the frame stays alive without moving the subject. Act 2: it tilts down from the month as the streams fall, cuts late in the paragraph break to 22 m from the block of four windows as the streams fall into the frame beside them, and comes in to it, holds still while the four jobs are written one after another, pulls up and back while electricity lights the city's rooms, drifts over the lit city while tokens are compared to that current, and rises slowly over the whole of 'Tokens are becoming...' to the widest frame, so both eras are in one frame for 'hands' and 'minds'. Soft: every move eases in and out (cubic, not quint), and the long moves take a whole sentence. Act 3: a cut on the paragraph break to low over the river near 2019, looking west along it to 2017 (the trail); it comes down the trail to the paper on the desk as it is named (L18); it reads the glass with a slow push, refocuses on it when its authors are named (L21), comes back to the glass for attention (L22, N29) and the translations (N30), then steps back so the Transformer forming beside the window shares the frame (L23, N32). Act 4: a cut to over the river just east of 2017, seen from the south side of the avenue; it pulls out until the river runs across the frame from 2017 (left) to today (right) while the series' stages are named along it; then a cut back to the sky where the film began, 130 m from one token, and it comes in to the opening's 42 m framing as the next film's question is asked."
  },
  "sky": {
   "top": "#1b2140",
@@ -1641,7 +1659,7 @@
       ],
       "steps": 10.7
      },
-     "stagger": 5.31,
+     "stagger": 4.54,
      "tint": 1,
      "tintFade": 0.25,
      "arrive": 0.8,
@@ -2368,9 +2386,9 @@
        0.45
       ]
      ],
-     "speed": 199.2,
-     "transit": 4.22,
-     "transit_why": "every stream takes the same 4.22 s from the month to its window, so the month drains evenly from its lowest layer up (a level floor rising), from the question 'so where does it all go?' until the first tokens reach the first window as 'a search' is spoken",
+     "speed": 180.9,
+     "transit": 4.542,
+     "transit_why": "every stream takes the same 4.54 s from the month to its window, so the month drains evenly from its lowest layer up (a level floor rising), from the question 'so where does it all go?' until the first tokens reach the first window as 'a search' is spoken",
      "slow": {
       "last": 80.0,
       "speed": 8.0
@@ -2385,7 +2403,7 @@
      "tint": 0,
      "tintFade": 0.6,
      "share_why": "the four streams the camera follows into the windows carry 7 parts each and the twenty others 1 part, so a stream seen from 8 m is dense enough to read as a flow; seen from the sky all 24 read as threads",
-     "speed_why": "one speed profile for every stream (199 m/s in the sky): the first tokens reach the first window as 'a search' is spoken (path 1 is 521 m, from 'and' at 39.23 s to 43.45 s)",
+     "speed_why": "one speed profile for every stream (181 m/s in the sky): the first tokens reach the first window as 'a search' is spoken (path 1 is 521 m, from 'and' at 34.67 s to 39.22 s)",
      "widthAlong_why": "each stream narrows to 45% as it enters a window: the same density through a smaller opening",
      "loop_why": "the month's tokens keep working: once through, a mote starts again at the sky end, so the city never runs dry",
      "tint_why": "at work they are tokens again: the cream count-colour of the comparison fades back to amber as they leave",
@@ -2692,7 +2710,7 @@
    "size": 0.5,
    "streak": 0.036,
    "maxStreak": 2,
-   "t0": 45.96,
+   "t0": 37.56,
    "gain": [
     [
      0,
@@ -2726,7 +2744,7 @@
      "inout"
     ]
    ],
-   "gain_why": "the river is drawn from the moment the narration asks what set all this in motion (the camera is coming down to it); act 4: seen from 1.1 km it is drawn twice as bright while it stands for the series' time line, then quietens for the last question",
+   "gain_why": "the river is drawn from the moment the narration asks what set all this in motion (the camera is coming down to it); act 4: seen from 1.2 km it is drawn twice as bright while it stands for the series' time line, then quietens for the last question",
    "near": [
     [
      0,
@@ -2750,7 +2768,7 @@
    "phases": [
     {
      "id": "flow0",
-     "at": 46.96,
+     "at": 38.56,
      "mode": "stream",
      "agents": [
       0,
@@ -5492,7 +5510,7 @@
    "streak": 0.015,
    "maxStreak": 0.6,
    "gain": 0.9,
-   "t0": 95.65,
+   "t0": 85.26,
    "near": [
     [
      0,
@@ -15189,7 +15207,7 @@
    "streak": 0.03,
    "maxStreak": 2.0,
    "gain": 0.6,
-   "t0": 121.1,
+   "t0": 110.28,
    "near": [
     [
      0,
@@ -15633,7 +15651,7 @@
     "radius": 0.1,
     "alpha": 0
    },
-   "t0": 150.15,
+   "t0": 136.38,
    "flock": {
     "k": 7,
     "cell": 9,
@@ -15654,7 +15672,7 @@
    "phases": [
     {
      "id": "park",
-     "at": 150.15,
+     "at": 136.38,
      "mode": "form",
      "agents": [
       0,

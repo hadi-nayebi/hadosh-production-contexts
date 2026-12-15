@@ -143,13 +143,13 @@ const Q = (() => {
     async load(onprogress) {
       for (const f of (this.video.fonts||[])) { const ff = new FontFace(f.family, `url(${this.url(f.src)})`, {weight: String(f.weight||400)}); await ff.load(); document.fonts.add(ff); }
       const ids = Object.keys(this.assets).filter(k => (this.assets[k].kind||'image') === 'image'); let n = 0;
-      await Promise.all(ids.map(async id => { const img = new Image(); img.decoding = 'async'; img.src = this.url(this.assets[id].src);
+      await Promise.all(ids.map(async id => { const img = new Image(); img.decoding = 'async'; img.crossOrigin = 'anonymous'; img.src = this.url(this.assets[id].src);
         await img.decode(); this.images.set(id, img); n++; onprogress && onprogress(n/ids.length); }));
     }
     async seqFrame(id, i) {
       const a = this.assets[id]; const idx = Math.max(0, Math.min(a.count-1, i)); const key = id+'#'+idx;
       if (this.seqCache.has(key)) return this.seqCache.get(key);
-      const img = new Image(); img.src = this.url(a.src.replace('{n}', String(idx+(a.first||0)).padStart(a.pad||4,'0'))); await img.decode();
+      const img = new Image(); img.crossOrigin = 'anonymous'; img.src = this.url(a.src.replace('{n}', String(idx+(a.first||0)).padStart(a.pad||4,'0'))); await img.decode();
       this.seqCache.set(key, img); if (this.seqCache.size > 120) this.seqCache.delete(this.seqCache.keys().next().value); return img;
     }
     async prepare(t) {

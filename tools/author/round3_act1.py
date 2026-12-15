@@ -53,7 +53,7 @@ cam_pos = [
   ["@token.token", r1(add(C2, [1.5, 0, -1.5])), "sine"],         # breath while the number returns to the swarm
   ["@token.a#3", r1(C3), "sine", "dolly"],                       # into the swarm, arriving as the first tile is spoken
   ["@token.one:end", r1(add(C3, [-1.0, 0, 1.0])), "sine"],
-  ["@google.own", r1(C4), "sine", "dolly"],                      # out to the wide view while Google is named
+  ["@google.count:end", r1(C4), "sine", "dolly"],                # out to the wide view while Google is named, landing on "count" (2.8 s: under 0.8 of its depth per second with the real take)
   ["@growth.times:end+0.3", r1(add(C4, [-4, 0, 6])), "sine"],
   ["@howmuch.people:end", r1(C6), "sine"],                       # tilt down to the windows the people's text rises from
   ["@howmuch:end", r1(add(C6, [2, 0, -3])), "sine"],
@@ -63,11 +63,11 @@ cam_pos = [
 cam_tgt = [
   [0, r1(T1)], ["@hook:end", r1(T2), "sine"], ["@token.token", r1(T2)],
   ["@token.a#3", r1(T3), "sine"], ["@token.one:end", r1(T3)],
-  ["@google.own", r1(T4), "sine"], ["@growth.times:end+0.3", r1(T4)],
+  ["@google.count:end", r1(T4), "sine"], ["@growth.times:end+0.3", r1(T4)],
   ["@howmuch.people:end", r1(T6), "sine"], ["@howmuch:end", r1(T6)],
   ["@tenfold.alone:end", r1(T7), "sine"], ["@again.again#2:end", r1(T7)],
 ]
-cam_why = ("One camera; each act is one continuous shot, and acts are joined by a soft cut on the paragraph break, matched on a shared element (into act 2 on the falling streams, into act 3 on the river, into act 4 on the river, and the bookend back to the first token). Act 1: it starts 42 m from one token (the frame's subject, centred, the city below), pulls back while the token divides "
+cam_why = ("One camera; each act is one continuous shot, and acts are joined by a soft cut matched on a shared element (into act 2 on 'a small job', on the falling streams; into acts 3 and 4 on the paragraph break, on the river; the closing question back on the one token). Act 1: it starts 42 m from one token (the frame's subject, centred, the city below), pulls back while the token divides "
   "into the month's swarm (the scale is revealed by the pull-back), pushes inside the swarm to see single tokens (N02), "
   "pulls wide with room on the left for the past (L03), tilts down to the windows where people's text comes from (L04), "
   "and frames the two volumes side by side for the comparison (L05-N10). Every move is one orbit-dolly with sine easing, timed to the words; "
@@ -212,7 +212,10 @@ a1 = {"type": "group", "id": "a1", "chapter": "Scale", "time": [0, "@where:end"]
     label("a1-2026", "amber", add(R, [0, 78, 0]), "more than 300×", "@growth.three", "@growth.times:end+0.6", "S5: the growth the narration states, in the place the swarm's name stood"),
     label("a1-people", "must", unproject(C6, T6, W/2, 190, project(C6, T6, CREAM)[2]), "public text written by people", "@howmuch.usable", "@tenfold.ten", "S6: names the cream swarm as it rises, just above it",
           extra=[{"type": "text", "tier": "source", "at": [0, 80], "text": "≈ 300 trillion tokens · estimate", "in": {"at": "@howmuch.three", "dur": "std", "preset": "fade"}}]),
-    label("a1-10x", "amber", [925, round(330 + side_a/2 + 10, 1), -250], "more than 10× that, every month", "@tenfold.ten", "@again.again#2:end+0.3", "S9: the multiple the narration says ('more than ten times that'), over the cube that is filling"),
+    label("a1-10x", "amber", [925, round(330 + side_a/2 + 10, 1), -250], "more than 10× that, every month", "@tenfold.ten", "@again.again#2:end-0.4", "S9: the multiple the narration says ('more than ten times that'), over the cube that is filling"),
+    ]}
+a1["children"][-1]["pinned"][0]["at"] = [0, 72]   # 72 px under its point: the text check found the caption 27 px from the top edge (title-safe starts at 54), and 49 px as the camera tilts down on "So where"
+a1["children"] += [
     tile("t-a", 0, "tiles", "a", "@token.a#3", "@google.And", 90), tile("t-short", 1, "tiles", "short", "@token.short", "@google.And", 210), tile("t-word", 2, "tiles", "word", "@token.word", "@google.And", 200),
     {**tile("t-longer", 3, "tiles", "longer", "@token.longer", "@token.longer:end+0.15", 250), "id": "t-longer",
       "out": {"at": "@token.longer:end+0.15", "dur": 0.08},
@@ -220,6 +223,6 @@ a1 = {"type": "group", "id": "a1", "chapter": "Scale", "time": [0, "@where:end"]
       "why": "one tile spanning both motes: the word before it is seen as two pieces"},
     {**tile("t-long", 3, "split", "long", "@token.longer:end+0.15", "@google.And", 170), "in": {"at": "@token.longer:end+0.15", "dur": 0.08, "preset": "fade"}},
     {**tile("t-er", 4, "split", "er", "@token.longer:end+0.15", "@google.And", 100), "in": {"at": "@token.longer:end+0.15", "dur": 0.08, "preset": "fade"}},
-  ]}
+  ]
 json.dump(a1, open('/home/claude/q4/wt/units/a1.json', 'w'), indent=1, ensure_ascii=False)
 print('cube sides', side_a, side_c, 'C2', r1(C2), 'num', r1(num_c))

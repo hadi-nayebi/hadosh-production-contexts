@@ -13,132 +13,6 @@
    "sha256": "a14dba01676827b193d4f03eaf9a21e95921ef476dcf4eb661ee2fd4705c46c3",
    "bytes": 1492223
   },
-  "assets/audio/score/pulse.flac": {
-   "id": "pulse",
-   "why": "score stem (CREDITS.md); its return marks the series' promise",
-   "sha256": "28571133747ab6c6846b9c481064590bb3fc00ba86e3906141258df03989ace1",
-   "bytes": 480514
-  },
-  "assets/audio/sfx/block_tw.wav": {
-   "id": "block_tw",
-   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)",
-   "sha256": "4e810564da63a08c1cb3ad492c0906a14f8b002818d773e318af79d3588a8322",
-   "bytes": 314922
-  },
-  "assets/audio/sfx/cascade_cog.wav": {
-   "id": "cascade_cog",
-   "why": "tokens landing all over the city as the network lights on 'cognitive' (tools/audio/foley.py)",
-   "sha256": "7fa98b00ab45c25ccf4c5a6078d89ebe2eeb4247f9a4ae7c074e5d44e5b86885",
-   "bytes": 113822
-  },
-  "assets/audio/sfx/cascade_m2.wav": {
-   "id": "cascade_m2",
-   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)",
-   "sha256": "270442084623ae4b9cc7015288829d717cf2cb4d6c215dd7f867ad168aacc9de",
-   "bytes": 200554
-  },
-  "assets/audio/sfx/cascade_u4.wav": {
-   "id": "cascade_u4",
-   "why": "the five ability clusters assembling one after another on the path (tools/audio/foley.py)",
-   "sha256": "3b39f066d08d4921dcacbe3b0b3c0750e42c40afbcc696805d22317e8fd1b2d3",
-   "bytes": 282352
-  },
-  "assets/audio/sfx/counter_l01.wav": {
-   "id": "counter_l01",
-   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)",
-   "sha256": "c0b1f756537b000e1f6b3f3215c4f58c7eeff42210b86e5443bf5c6bf6145466",
-   "bytes": 176654
-  },
-  "assets/audio/sfx/counter_year.wav": {
-   "id": "counter_year",
-   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)",
-   "sha256": "87ed182412cb6ee249db2df0020672cfcf4196a3b8e85dfff76c02f3fe79a2a6",
-   "bytes": 113276
-  },
-  "assets/audio/sfx/flap_l19.wav": {
-   "id": "flap_l19",
-   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)",
-   "sha256": "eb20732c9e7b86f7b7514fb1b2aa6224f4e84620bc89f4bd08533d94222bdec9",
-   "bytes": 352172
-  },
-  "assets/audio/sfx/flap_n30.wav": {
-   "id": "flap_n30",
-   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)",
-   "sha256": "1844ee2f9d78ac44c4df5f66bea349168c9df69b6fd35fc8470b42872c5ad7eb",
-   "bytes": 364842
-  },
-  "assets/audio/sfx/flap_pt.wav": {
-   "id": "flap_pt",
-   "why": "the departures board flapping, one click per changing cell at the flap node's 18 ms stagger, on both of its steps (tools/audio/foley.py)",
-   "sha256": "4a1ca47e053c0154d986289bb9dccb881d7c3f633ea44cde0f33477d9abced2a",
-   "bytes": 134828
-  },
-  "assets/audio/sfx/paper_l20.wav": {
-   "id": "paper_l20",
-   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)",
-   "sha256": "9048e0dd8b4df919f897fb9fe1cf9ebebc1327733f1b7d6963d94faab064e032",
-   "bytes": 150764
-  },
-  "assets/audio/sfx/paper_l22.wav": {
-   "id": "paper_l22",
-   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)",
-   "sha256": "7420bd3cea0d7bc236654660597f9290bfc4155feb3d8fc2975d5959d7d524dd",
-   "bytes": 86444
-  },
-  "assets/audio/sfx/score_tail.wav": {
-   "id": "score_tail",
-   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)",
-   "sha256": "6ac008bbd31d4e15531c7041087e0bb5407e07863835db9269138e4ecd37dc20",
-   "bytes": 323564
-  },
-  "assets/audio/sfx/surge_phys.wav": {
-   "id": "surge_phys",
-   "why": "an electric surge, mains buzz with crackle, as the cold ribbons leave the power station (tools/audio/foley.py)",
-   "sha256": "670c0156b1db3ef358263038d61b5bfa70569fe4ff579e95a6c7da485c1b62e7",
-   "bytes": 144044
-  },
-  "assets/audio/sfx/tile_n02.wav": {
-   "id": "tile_n02",
-   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)",
-   "sha256": "7654346eefaa07e8e0ac5b3026fd24feeca3dd1f6ae46be75718b5946cb6be6b",
-   "bytes": 46124
-  },
-  "assets/audio/sfx/type_l09.wav": {
-   "id": "type_l09",
-   "why": "typewriter keys for the search typed on the laptop at the typewriter node's own 28 characters a second (tools/audio/foley.py)",
-   "sha256": "80463e6b8629f1546c484c3f1d2467b29c9a4a231cf7bf8f123c746f011856d9",
-   "bytes": 124158
-  },
-  "assets/audio/sfx/type_l19.wav": {
-   "id": "type_l19",
-   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)",
-   "sha256": "a20b3792d1cfd3d70d16263fbe8137976c3d4dbc9f0f47a095460b5941c04a69",
-   "bytes": 124844
-  },
-  "assets/audio/sfx/whoosh_pull.wav": {
-   "id": "whoosh_pull",
-   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)",
-   "sha256": "1ec79652b814047608ecaa93433bedd3fde8761d61e4e4b98133b83b13a434dd",
-   "bytes": 124844
-  },
-  "assets/audio/sfx/whoosh_push.wav": {
-   "id": "whoosh_push",
-   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)",
-   "sha256": "21902253839cfad450d2ecd0d2b2e6b5e3c3b2f02f287f98b0cddceb9540a65e",
-   "bytes": 144044
-  },
-  "assets/audio/sfx/whoosh_whip.wav": {
-   "id": "whoosh_whip",
-   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)",
-   "sha256": "3c75f4be83f21c69ccbc7d8ce2a90de08da5f67241ad00d643d26b3b5ae69c5f",
-   "bytes": 48044
-  },
-  "assets/audio/sfx/whoosh_whip_b.wav": {
-   "id": "whoosh_whip_b",
-   "why": "generated foley, tools/audio/foley.py (physical model; see its docstring)",
-   "sha256": "cbe93c41eca9edb6c0ccc6df2d9618118e047ae72ee3af90488eb0fba4e7cf73",
-   "bytes": 48044
-  },
   "assets/fonts/IBMPlexMono-Medium.ttf": {
    "id": "font:Plex Mono 500",
    "why": "type (IBM Plex, OFL 1.1)",
@@ -157,635 +31,131 @@
    "sha256": "f2d26e595451b9e00c54cb7b69e8735ab19298bd8857e24d48a99fac21f8ed8f",
    "bytes": 208628
   },
-  "assets/sprites/card_doc.png": {
-   "id": "card_doc",
-   "why": "job card, document to summary",
-   "sha256": "4cb518837b4926e3ff8a6863fa610035f1db156432a5ad778533e1573914bc0d",
-   "bytes": 17834
-  },
-  "assets/sprites/card_search.png": {
-   "id": "card_search",
-   "why": "job card, search (tools/sprites/cards.py)",
-   "sha256": "2092307e4b74d371a1c368ae21756b7d12014ca1215ea3c9a0564d0998138007",
-   "bytes": 18332
-  },
-  "assets/sprites/card_translate.png": {
-   "id": "card_translate",
-   "why": "job card, translation",
-   "sha256": "5d1014063ec081f01ee8ceeda5040342c9dfd57bc68c069acd122a9a2c67b1b2",
-   "bytes": 18334
-  },
-  "assets/sprites/card_voice.png": {
-   "id": "card_voice",
-   "why": "job card, voice to text",
-   "sha256": "92fa86e699ab6d315eaf54c1055198adc16fafa2a815b20a54269634843b849f",
-   "bytes": 13523
-  },
-  "assets/sprites/electron.webp": {
-   "id": "electron",
-   "why": "electricity, the cold-blue counterpart of the token",
-   "sha256": "7cad39fe4b3470286705942dfe117784a07af88f4fa4e086945ef82d29ef25af",
-   "bytes": 1986
-  },
-  "assets/sprites/obj_board.webp": {
-   "id": "obj_board",
-   "why": "the Blender-rendered board of its job, at river size (384 px, downsampled from assets/u2/board.webp), so the river carries the real objects and not flat icons",
-   "sha256": "69112e132422e9cd062740a50cadcb661afbf01d8c8608bf64560a8748f5edad",
-   "bytes": 3554
-  },
-  "assets/sprites/obj_laptop.webp": {
-   "id": "obj_laptop",
-   "why": "the Blender-rendered laptop of its job, at river size (384 px, downsampled from assets/u2/laptop.webp), so the river carries the real objects and not flat icons",
-   "sha256": "8b9996e6ecaffea033a36e60df0ae3e2e91e4f19a86765cab359065a54072bfe",
-   "bytes": 14836
-  },
-  "assets/sprites/obj_lease.webp": {
-   "id": "obj_lease",
-   "why": "the Blender-rendered lease of its job, at river size (384 px, downsampled from assets/u2/paper.webp), so the river carries the real objects and not flat icons",
-   "sha256": "ac83516388dc31feb00afa9b291650106fe27f5af96c59ffc5fc6eb58c13a1f4",
-   "bytes": 14200
-  },
-  "assets/sprites/obj_tablet.webp": {
-   "id": "obj_tablet",
-   "why": "the Blender-rendered tablet of its job, at river size (384 px, downsampled from assets/u2/tablet.webp), so the river carries the real objects and not flat icons",
-   "sha256": "823c09c7674fe1010131a8149196dd4e1a572cd1305c2879c1f37766f449bfeb",
-   "bytes": 10598
-  },
-  "assets/sprites/search_00.png": {
-   "id": "search_00",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)",
-   "sha256": "f40581f9641720103caa37f8f52621228409f194ea6528d6ea5779c94da00b29",
-   "bytes": 7892
-  },
-  "assets/sprites/search_01.png": {
-   "id": "search_01",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)",
-   "sha256": "419191746866bc692e9e9c9893731723c8195edd07fc3402c4760cb71a29345c",
-   "bytes": 8915
-  },
-  "assets/sprites/search_02.png": {
-   "id": "search_02",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)",
-   "sha256": "e11b1ecf983cd8b0db73ada05d99b3a38e47d2077e668cc56dee54f8fd5e9a14",
-   "bytes": 7488
-  },
-  "assets/sprites/search_03.png": {
-   "id": "search_03",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)",
-   "sha256": "a57c53465c77984f1d2d9979871cd951bae4828ed9b0023f054668fd51268d8c",
-   "bytes": 6797
-  },
-  "assets/sprites/search_04.png": {
-   "id": "search_04",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)",
-   "sha256": "a5a5e8341cf69d38f18368c8866d016b70602b9e7ad3924b26701028916a3e5a",
-   "bytes": 8572
-  },
-  "assets/sprites/search_05.png": {
-   "id": "search_05",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)",
-   "sha256": "6c594da7f6f123e9d32e60b3bd166e040f33ea1c2a15d71e6bc90af3496953f9",
-   "bytes": 9566
-  },
-  "assets/sprites/search_06.png": {
-   "id": "search_06",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)",
-   "sha256": "8612543f72148ece9bf790f9c16a5c8d75d24bc08dad612bed4a5d1a951d7b2e",
-   "bytes": 6655
-  },
-  "assets/sprites/search_07.png": {
-   "id": "search_07",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)",
-   "sha256": "c753326da8c02136e61cff0e74387cb28e5cacefc2df26c41febc7af3d10c68d",
-   "bytes": 7693
-  },
-  "assets/sprites/search_08.png": {
-   "id": "search_08",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)",
-   "sha256": "ad8617961c8cea7ce304adbbe1e6d86b5e60b345a467a7ffc233f2f18bd36ad1",
-   "bytes": 8693
-  },
-  "assets/sprites/search_09.png": {
-   "id": "search_09",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)",
-   "sha256": "be9b3e1a65a991602f2a60059223d269ddca9d5bcc4de94eb41fa64a867dc3e8",
-   "bytes": 9073
-  },
-  "assets/sprites/search_10.png": {
-   "id": "search_10",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)",
-   "sha256": "7b982029b5531ee6be31223eb6523a52a19f8f098857248f8bef5de1a9fa6a35",
-   "bytes": 6645
-  },
-  "assets/sprites/search_11.png": {
-   "id": "search_11",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)",
-   "sha256": "e396a9480097f9058107ee23c64dfb888f1c796d520cb92f64cc8aa785bab12e",
-   "bytes": 7550
-  },
-  "assets/sprites/search_12.png": {
-   "id": "search_12",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)",
-   "sha256": "42cf6616d3a3912b4e4ea61d2a32aeb4fb9eed03984597cf037a4600e4c8e575",
-   "bytes": 7652
-  },
-  "assets/sprites/search_13.png": {
-   "id": "search_13",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)",
-   "sha256": "1b069678a3b36dfc1b67ba994e346708f6e8c4eb2520609753c3e29ddc19c176",
-   "bytes": 8929
-  },
-  "assets/sprites/search_14.png": {
-   "id": "search_14",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)",
-   "sha256": "a6c7ca431dd7b4931fa9e49b9bb8fdfd04db6521253ac314a93973aee840e468",
-   "bytes": 7547
-  },
-  "assets/sprites/search_15.png": {
-   "id": "search_15",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)",
-   "sha256": "ba9ffb637339915e641c36e07b3abb861d897c2a66f11f388394263d6893e563",
-   "bytes": 7082
-  },
-  "assets/sprites/search_16.png": {
-   "id": "search_16",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)",
-   "sha256": "519e0e128688cfad540c6f5702f64d873e6e2a3ae7ee59a2deda968d23c2de48",
-   "bytes": 7243
-  },
-  "assets/sprites/search_17.png": {
-   "id": "search_17",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)",
-   "sha256": "b98b43651ca24ed599606be503ca789d893dd2d08612919f0bad2c3631992875",
-   "bytes": 9786
-  },
-  "assets/sprites/search_18.png": {
-   "id": "search_18",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)",
-   "sha256": "4d9fc5f397f96db7f9401d38c95e4342f649537d6bf18a7f3975f19f2a666691",
-   "bytes": 9244
-  },
-  "assets/sprites/search_19.png": {
-   "id": "search_19",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)",
-   "sha256": "5ceb1e8c50046b356637a08b18befa2582326e9a9b19623641f28482700ab982",
-   "bytes": 6430
-  },
-  "assets/sprites/search_20.png": {
-   "id": "search_20",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)",
-   "sha256": "1e697afbf4d5e4b298e1a14ca6e1a997d408aa21b6dc1d84d9b5b822c8c82dea",
-   "bytes": 8067
-  },
-  "assets/sprites/search_21.png": {
-   "id": "search_21",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)",
-   "sha256": "db64a6a47658d3d5e5ab85fbedac167f789dcfbfbc76b674d45e592d55282b63",
-   "bytes": 8604
-  },
-  "assets/sprites/search_22.png": {
-   "id": "search_22",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)",
-   "sha256": "26cd6f99d3e8d6b7c5514faf3165e938e7cdd32dbb2a67cc1fda8f62a4c4c23d",
-   "bytes": 7493
-  },
-  "assets/sprites/search_23.png": {
-   "id": "search_23",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)",
-   "sha256": "d0d2225f41e20c0ba1ac3de2ca3e101e16c98e6061ddaa672ad10be42913551a",
-   "bytes": 7440
-  },
-  "assets/sprites/search_24.png": {
-   "id": "search_24",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)",
-   "sha256": "3475dabb5a5280cfb746d44510712c4cabc5051a72cccf3469f241b2e5adab77",
-   "bytes": 8749
-  },
-  "assets/sprites/search_25.png": {
-   "id": "search_25",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)",
-   "sha256": "9defd1fed32bccb2b7bcbac94c5c3404c42a8d9d78bce85d5f534dd8a2c0d710",
-   "bytes": 9337
-  },
-  "assets/sprites/search_26.png": {
-   "id": "search_26",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)",
-   "sha256": "0b291c515143cd930d820da3d407a413b6678c06a93a8d185f09ae9bb6605183",
-   "bytes": 7857
-  },
-  "assets/sprites/search_27.png": {
-   "id": "search_27",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)",
-   "sha256": "1496a4e4fecaa1a7d171950222c3bfddfc19eeb1677cd2c3fc035928f180970d",
-   "bytes": 6508
-  },
-  "assets/sprites/search_28.png": {
-   "id": "search_28",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)",
-   "sha256": "30ed974fe4f937f55a4ca77e34630b3b8b6dde251b785a5185310ec3ad06eb61",
-   "bytes": 7614
-  },
-  "assets/sprites/search_29.png": {
-   "id": "search_29",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)",
-   "sha256": "8bf4b92b63b799d15def226036a27bf30341bac20d9c6faf3c3846ef63706835",
-   "bytes": 9784
-  },
-  "assets/sprites/search_30.png": {
-   "id": "search_30",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)",
-   "sha256": "28756df535c9e59f358ed1d7f95c182478932f52ed46a6fc802b306d3bd86e6e",
-   "bytes": 7550
-  },
-  "assets/sprites/search_31.png": {
-   "id": "search_31",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)",
-   "sha256": "f966dc1729fb3b8d5378c0bbe745c2c7dfaf1bb107879d64bfff8e776eb8789b",
-   "bytes": 7574
-  },
-  "assets/sprites/search_32.png": {
-   "id": "search_32",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)",
-   "sha256": "9b0069e033a3ee3515a65d15af1195c497d9bca765892fe253edfcb2327b723c",
-   "bytes": 9240
-  },
-  "assets/sprites/search_33.png": {
-   "id": "search_33",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)",
-   "sha256": "cb17a4ccb329026d65f520473eddf08f64ac1948051e6e506aa4c623e3cf085a",
-   "bytes": 8937
-  },
-  "assets/sprites/search_34.png": {
-   "id": "search_34",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)",
-   "sha256": "1b74d20cd5ce9c8d7dca2376b243c625c2f81efe1b33931874793e8f3e848c5c",
-   "bytes": 8542
-  },
-  "assets/sprites/search_35.png": {
-   "id": "search_35",
-   "why": "one of 36 distinct searches for the billions wall (tools/assets/search_thumbs.py)",
-   "sha256": "67fd0a2ecee191ec7cc1312f42a65c7ac946acf533066ecdb87ca00ca5c9db19",
-   "bytes": 7736
-  },
-  "assets/sprites/tile_amber.webp": {
-   "id": "token",
-   "why": "the hero: one token, a resin tile",
-   "sha256": "d8b532060e3d4aa43e1e5b4e3dfdaa165a176ae93c309690bd0b18dc472dd1ae",
-   "bytes": 3732
-  },
-  "assets/sprites/tile_cream.webp": {
-   "id": "cream",
-   "why": "human-written text, the same tile in paper colour",
-   "sha256": "c71ae0932c56f6caf4f0e096a0e94d8eb6a634dd35d522cd34a216cd62a9b713",
-   "bytes": 20538
-  },
-  "assets/sprites/token_hero.webp": {
-   "id": "token_hero",
-   "why": "the same token rendered at 1024 px for the opening close-up (tools/blender/token_sprite.py 256 1024)",
-   "sha256": "c34d3ea0d78e0c38714c21ca524a4aba29a4b8c2d6dd5c29543e23012c9b654b",
-   "bytes": 25654
-  },
-  "assets/sprites/wordtile_amber.webp": {
-   "id": "wordtile",
-   "why": "a flat token tile that carries a word, floor shadow removed (tools/sprites/tile_clean.py)",
-   "sha256": "a07532922a83e4466029c089cd1abbafa225682b98748616b3068e71d7282c6c",
-   "bytes": 5978
-  },
-  "assets/sprites/wordtile_paper.webp": {
-   "id": "papertile",
-   "why": "the paper version, for human words",
-   "sha256": "42d6b053165a50208c0c7cb0695ccbd22c3b72afbbb69cb7d3d226b12d078d21",
-   "bytes": 4576
-  },
-  "assets/u2/board.webp": {
-   "id": "board",
-   "why": "a hanging station board (tools/blender/u2_objects.py); flap recess plate px [80, 530, 1600, 220], header strip [80, 335, 1600, 120]; rods feathered out at the top",
-   "sha256": "c55b43764d6768974e6a6a64a985ba5467e87b8c83a6ca1b3de8ab1a74e883bd",
-   "bytes": 17650
-  },
-  "assets/u2/city_base.webp": {
-   "id": "city_base",
-   "why": "b11/b12: the night city from above, moonlight and dim windows, the industrial district dark; tools/blender/u2_city.py from the u2 camera at 76.4 s, split by tools/assets/city_layers.py",
-   "sha256": "5672b7d6b7d6a08ac62001f22f1775f41b3b7ee762043d49aa527c688e35ea20",
-   "bytes": 1386390
-  },
-  "assets/u2/city_base_night.webp": {
-   "id": "city_base_night",
-   "why": "b11/b12 night grade of city_base (tools/assets/city_grade.py): mid-grey roofs sunk with a gamma 2.0 curve, lit windows kept, so the city reads as a city at night and not as a grey grid",
-   "sha256": "bc963ae3f917c35614364357c2bee09271026da16328074cc19a2d99850315e7",
-   "bytes": 1049664
-  },
-  "assets/u2/city_ind.webp": {
-   "id": "city_ind",
-   "why": "the industrial district by the river lit cold blue (light only); tools/blender/u2_city.py from the u2 camera at 76.4 s, split by tools/assets/city_layers.py",
-   "sha256": "5111a2715cdbd288701c00c26f852be9d1a3b2a49f9a8b5392224d8e207ce191",
-   "bytes": 139514
-  },
-  "assets/u2/city_net.webp": {
-   "id": "city_net",
-   "why": "the whole amber token network over the city in one layer (tools/assets/city_layers.py), added on 'cognitive' for the step in brightness",
-   "sha256": "2b1ea619890489deccaa03c71999bb982e21c2c6a7a803774cee3c3995081900",
-   "bytes": 826640
-  },
-  "assets/u2/city_net1.webp": {
-   "id": "city_net1",
-   "why": "the amber token network along every street, ring nearest the cube (light only, drawn 'lighter'); tools/blender/u2_city.py from the u2 camera at 76.4 s, split by tools/assets/city_layers.py",
-   "sha256": "534769874513754e3a4d29d3fb16715b26b0641bd81004a819d9c364c655a63a",
-   "bytes": 207396
-  },
-  "assets/u2/city_net2.webp": {
-   "id": "city_net2",
-   "why": "the network, middle ring; tools/blender/u2_city.py from the u2 camera at 76.4 s, split by tools/assets/city_layers.py",
-   "sha256": "22454aaa4b921bd47cc0f574594f3e0e1063db0a296767c8f383e755d60b9cc8",
-   "bytes": 472636
-  },
-  "assets/u2/city_net3.webp": {
-   "id": "city_net3",
-   "why": "the network, far ring; tools/blender/u2_city.py from the u2 camera at 76.4 s, split by tools/assets/city_layers.py",
-   "sha256": "940d7cff83f1f396d7fc4f635861fc9c402645f3f1785a146eda56697cc9e07c",
-   "bytes": 209668
-  },
-  "assets/u2/city_net_hot.webp": {
-   "id": "city_net_hot",
-   "why": "the whole token network 3x brighter with a soft knee (tools/assets/city_grade.py), for \"cognitive\": every street lights at once",
-   "sha256": "158c9d2216ac957371f1f253975c6768281dddf6cdb3b8002751548c9c8b37a4",
-   "bytes": 3652106
-  },
-  "assets/u2/city_pool.webp": {
-   "id": "city_pool",
-   "why": "the hanging cube's warm light on the roofs below it (light only); tools/blender/u2_city.py from the u2 camera at 76.4 s, split by tools/assets/city_layers.py",
-   "sha256": "25f63862ec74de6dfc55e29fa384cae4b5d42afa3159dc9fba681d9a795c4b5f",
-   "bytes": 75444
-  },
-  "assets/u2/laptop.webp": {
-   "id": "laptop",
-   "why": "a laptop at three-quarters, yaw 26 deg, keys and lid edge visible (tools/blender/u2_objects.py); screen face corners in the panel's face field",
-   "sha256": "b0a9a07a1e315724cca9758fd9b31198f57b66f31f15fb0a2aeaa6c2f1489c48",
-   "bytes": 68154
-  },
-  "assets/u2/paper.webp": {
-   "id": "lease_clipboard",
-   "why": "a printed residential lease (tools/assets/lease_page.py, wording written for this film) on a hardboard clipboard with a steel clip, yaw 18 deg (tools/blender/u2_objects.py); page face corners in the panel's face field",
-   "sha256": "d6e99c3175219bf593ebea433313979ec1b1bd95508c1028a3d0bce73c7d856b",
-   "bytes": 69306
-  },
-  "assets/u2/tablet.webp": {
-   "id": "tablet",
-   "why": "a white-fronted tablet at three-quarters, yaw 24 deg (tools/blender/u2_objects.py); screen face corners in the panel's face field",
-   "sha256": "5fba7df2bb1618df21966f98733ce7692cc6fe03f9573d274789d2c60209a7a2",
-   "bytes": 20886
-  },
-  "assets/u3/cards.webp": {
-   "id": "desk_cards",
-   "why": "the 2017 desk from the front: two blank cards; the desk's front panel and drawers fill the bottom of the frame (review 5: no void under the desk) (tools/blender/u3_desk.py only=cards)",
-   "sha256": "62197891b4eb099cb2a316b7597c96d1cdf6a5ab20b24357395f58606bd3ad77",
-   "bytes": 46424
-  },
-  "assets/u3/paper.webp": {
-   "id": "desk_paper",
-   "why": "the place of the 2017 paper: a desk by a night window, one page under the lamp (tools/blender/u3_desk.py)",
-   "sha256": "69bb747cfafecf92bb24d266a3d56b9cfdc1f4ded2439aff577d1514d3e9f393",
-   "bytes": 37274
-  },
-  "assets/u3/top.webp": {
-   "id": "desk_top",
-   "why": "the same desk from above, where sentences are worked",
-   "sha256": "2f8a6b2f045147fdbf5f7f8820dc0384c039ff6fc5dd4b0ac654b9e50f24d8e5",
-   "bytes": 30746
-  },
-  "assets/u3/tower0.webp": {
-   "id": "tower0",
-   "why": "the desk before the stack: tower step 0 of 6 (tools/blender/u3_desk.py)",
-   "sha256": "6b578389fbc5f118f3204d235695bc3f6257a587a2015b1dfd2b5f2f6819c173",
-   "bytes": 41378
-  },
-  "assets/u3/tower1.webp": {
-   "id": "tower1",
-   "why": "tower step 1 of 6: one more layer on the desk (tools/blender/u3_desk.py)",
-   "sha256": "7466ca279fe585f77c0f42e43f368304e6b70d3dda882cc14cb1ecce6b0d225b",
-   "bytes": 48754
-  },
-  "assets/u3/tower2.webp": {
-   "id": "tower2",
-   "why": "tower step 2 of 6: one more layer on the desk (tools/blender/u3_desk.py)",
-   "sha256": "bb7498dd56f11ec68fad429639d34eda5a2714683bcecad3e5ef19e739a07309",
-   "bytes": 51552
-  },
-  "assets/u3/tower3.webp": {
-   "id": "tower3",
-   "why": "tower step 3 of 6: one more layer on the desk (tools/blender/u3_desk.py)",
-   "sha256": "be6a75daedc014f9368b7c2d50fbb98f2e293ea1fdab535f1c9da4300d65a3b9",
-   "bytes": 53266
-  },
-  "assets/u3/tower4.webp": {
-   "id": "tower4",
-   "why": "tower step 4 of 6: one more layer on the desk (tools/blender/u3_desk.py)",
-   "sha256": "a9ed88e082c1c34d3cc853f1a4ddd3a344af041da6134788f6ac0447e98f2ce3",
-   "bytes": 54898
-  },
-  "assets/u3/tower5.webp": {
-   "id": "tower5",
-   "why": "tower step 5 of 6: one more layer on the desk (tools/blender/u3_desk.py)",
-   "sha256": "c38262e5bbbe03a8d051a07264fcca9765ee067ac7111ec5aab869e8a615ee0c",
-   "bytes": 58052
-  },
-  "assets/u3/tower6.webp": {
-   "id": "tower6",
-   "why": "the layer stack on the desk, built one layer at a time",
-   "sha256": "8e63ebec0505e62328981cbc8777e655f0d7920289ad9e36e71039f1d588f913",
-   "bytes": 62844
-  },
-  "assets/u3/win_facade.webp": {
-   "id": "win_facade",
-   "why": "the 2017 office block at night with the hero window's glass cut out (tools/blender/u3_facade.py -> tools/assets/window_layers.py); the camera passes through it at 96.7 s and is seen outside it again from 152.15 s",
-   "sha256": "8b190fa0c3891d945aedd005940d76657da3cbdf70b5f1cb5a028f370d7531c1",
-   "bytes": 59794
-  },
-  "assets/u3/win_facade_close.webp": {
-   "id": "win_facade_close",
-   "why": "the facade's centre at 200 px per unit, feathered, laid over the wide plate so the window's reveals stay sharp at the end of the push (tools/assets/window_layers.py)",
-   "sha256": "6a909c19a6aff01096c01efc5e17f8db5fb066b58717bc63346b65d0becc52c6",
-   "bytes": 51188
-  },
-  "assets/u3/win_room.webp": {
-   "id": "win_room",
-   "why": "the desk plate with the paper's title as the u3-paper shot leaves it, seen through the glass on the way out (tools/assets/window_layers.py)",
-   "sha256": "cecfe368b4cc645a0ffbf86d839b878255b3b45536fec96437aa66e4fc8a0483",
-   "bytes": 53732
-  },
-  "assets/voice/L01.wav": {
-   "id": "L01",
-   "why": "voice line L01 (Hadi, cloned voice re-take (ChatGPT/Codex): adds 'did you know' (r2 note P8))",
-   "sha256": "14013d2fdceca7bc820ffe26de6f6b3439fbcdba9a89f53d985fbba31a7a6718",
-   "bytes": 730182
-  },
-  "assets/voice/L03.wav": {
-   "id": "L03",
-   "why": "voice line L03 (Hadi, published master recording)",
-   "sha256": "30282c955db9560af09aaf52e3726ae3021f22779e7e41c414f0955e5e12d43e",
-   "bytes": 649542
-  },
-  "assets/voice/L04.wav": {
-   "id": "L04",
-   "why": "voice line L04 (Hadi, published master recording)",
-   "sha256": "b071b6234c2047af10ced705753cca021a8fbc7fa8079c7f559ef68216dff8cc",
-   "bytes": 1052742
-  },
-  "assets/voice/L05.wav": {
-   "id": "L05",
-   "why": "voice line L05 (Hadi, published master recording)",
-   "sha256": "7fe4c9bfabaf5c86727dc9b5a4bdb85dd22864d218cdfebdcca2075dd259ea5c",
-   "bytes": 429222
-  },
-  "assets/voice/L06.wav": {
-   "id": "L06",
-   "why": "voice line L06 (Hadi, published master recording)",
-   "sha256": "1ec807245be4290e67658a58fe40067639ee35923a3fb645b356ddcb9b3914b4",
-   "bytes": 213222
-  },
-  "assets/voice/L08.wav": {
-   "id": "L08",
-   "why": "voice line L08 (Hadi, published master recording)",
-   "sha256": "5dccf29f40650a894a2e29222ef68530210ff984e4cf86fbf08ed8c4639df93d",
-   "bytes": 704262
-  },
-  "assets/voice/L09.wav": {
-   "id": "L09",
-   "why": "voice line L09 (Hadi, published master recording)",
-   "sha256": "4dffcbe6008cd3beb0e175c0d6da53abb8b2a8d626121e4ad584030040f8e719",
-   "bytes": 430662
-  },
-  "assets/voice/L10.wav": {
-   "id": "L10",
-   "why": "voice line L10 (Hadi, published master recording)",
-   "sha256": "3369309441e4fdd295ba2db169be2e527f5f8a719028fa3937464c68ed7e009c",
-   "bytes": 518502
-  },
-  "assets/voice/L12.wav": {
-   "id": "L12",
-   "why": "voice line L12 (Hadi, published master recording)",
-   "sha256": "4f73f6dbff9ed14c42f6decf4bf40bef5b0f4af2657402e322c98202397da733",
-   "bytes": 404742
-  },
-  "assets/voice/L13.wav": {
-   "id": "L13",
-   "why": "voice line L13 (Hadi, cloned voice re-take (ChatGPT/Codex): past-tense 'read' (r2 note P7))",
-   "sha256": "3e364e5fae25842c67fd32b5271dfbb94dd5a22b3d8b39aa6f7beeba308e9a07",
-   "bytes": 452262
-  },
-  "assets/voice/L14.wav": {
-   "id": "L14",
-   "why": "voice line L14 (Hadi, published master recording)",
-   "sha256": "3ebfb544b8fde5c3184c0ac465c8d719964d57dd9e8f6d62b9d51af5592b1243",
-   "bytes": 1049862
-  },
-  "assets/voice/L15.wav": {
-   "id": "L15",
-   "why": "voice line L15 (Hadi, published master recording)",
-   "sha256": "2ccfd32925fd7e7aa1c353ecea5cb842d472cbe5ec0a84ac70e5fa5303236b5a",
-   "bytes": 671146
-  },
-  "assets/voice/L16.wav": {
-   "id": "L16",
-   "why": "voice line L16 (Hadi, published master recording)",
-   "sha256": "b8d68804c4bf3b806d670704e285786fa50aaee190acf022aaed533542c80ffb",
-   "bytes": 201702
-  },
-  "assets/voice/L17.wav": {
-   "id": "L17",
-   "why": "voice line L17 (Hadi, published master recording)",
-   "sha256": "93271c6086d2f5f531787cae027e5b676f8be0fc53272c2e93423ac5b32b9f47",
-   "bytes": 1101706
-  },
-  "assets/voice/L18.wav": {
-   "id": "L18",
-   "why": "voice line L18 (Hadi, published master recording)",
-   "sha256": "dc37c33d7973977c5db4b2e5914865eb5ef815c790293482e9584020ce76a574",
-   "bytes": 1025382
-  },
-  "assets/voice/L19.wav": {
-   "id": "L19",
-   "why": "voice line L19 (Hadi, published master recording)",
-   "sha256": "ea8fff184b42632fafc869e77067fba804ff17616d263757d5e894510b3ac3ec",
-   "bytes": 976422
-  },
-  "assets/voice/L20.wav": {
-   "id": "L20",
-   "why": "voice line L20 (Hadi, published master recording)",
-   "sha256": "7517086d9027c3d262e659069701b5c0d190e97ca4c72cbb7d7bc2a3470ed5b2",
-   "bytes": 712902
-  },
-  "assets/voice/L21.wav": {
-   "id": "L21",
-   "why": "voice line L21 (Hadi, published master recording)",
-   "sha256": "06473f1fe4f95b393a6776069fb48ca63cebfae035ae38935512e72af26e2abe",
-   "bytes": 573226
-  },
-  "assets/voice/L22.wav": {
-   "id": "L22",
-   "why": "voice line L22 (Hadi, published master recording)",
-   "sha256": "6670c000d45df244cbfad7f690f3a1204e7a1a6e5e0c57eccfd5d9cb045a2ee4",
-   "bytes": 950502
-  },
-  "assets/voice/L23.wav": {
-   "id": "L23",
-   "why": "voice line L23 (Hadi, published master recording (stray \"a\" removed))",
-   "sha256": "dc73dc5fed1e1c4f1c33ce211b8f81006090954400f82db75a79ec32c8bad5f6",
-   "bytes": 879798
-  },
-  "assets/voice/L24.wav": {
-   "id": "L24",
-   "why": "voice line L24 (Hadi, published master recording)",
-   "sha256": "be021fd665d90c7c7ecbfc0f21a24996e3763651d4dfbbc79f8c0fb75bf118c6",
-   "bytes": 1209702
-  },
-  "assets/voice/L25.wav": {
-   "id": "L25",
-   "why": "voice line L25 (Hadi, published master recording)",
-   "sha256": "361f27fe262b869a84395c7a7281693c25c86184cfa8a3d8ec12c22bedf84e5f",
-   "bytes": 1444422
-  },
-  "assets/voice/N02.wav": {
-   "id": "N02",
-   "why": "voice line N02 (Hadi, cloned voice (ChatGPT/Codex delivery Dec 7, take N02))",
-   "sha256": "f6bf3265801ca8dcc83e32dab2a9b16f14824924e2ac9c5d3626ff81889ffb32",
-   "bytes": 920262
-  },
-  "assets/voice/N03.wav": {
-   "id": "N03",
-   "why": "voice line N03 (Hadi, cloned voice (ChatGPT/Codex delivery Dec 7, take N03))",
-   "sha256": "47a82dea1b2cc218e6ad4dfb0534a260a97d4d30428e8fb5a811244d06757113",
-   "bytes": 540102
-  },
-  "assets/voice/N10.wav": {
-   "id": "N10",
-   "why": "voice line N10 (Hadi, cloned voice (ChatGPT/Codex delivery Dec 7, take N10))",
-   "sha256": "7999951bf2e238853bb6e4074b0ff5690eb66f2c5c51c8ec49ce74e481f69588",
-   "bytes": 1064262
-  },
-  "assets/voice/N29.wav": {
-   "id": "N29",
-   "why": "voice line N29 (Hadi, cloned voice (ChatGPT/Codex delivery Dec 7, take N29))",
-   "sha256": "364632d8679ee47bc2a7a031bca620dd906cff65573d55331d77dedf87d2f897",
-   "bytes": 1260102
-  },
-  "assets/voice/N30.wav": {
-   "id": "N30",
-   "why": "voice line N30 (Hadi, cloned voice (ChatGPT/Codex delivery Dec 7, take N30))",
-   "sha256": "09cb54f6f69683a786f9fa632fe1f469574138cf110586000303619a1496c576",
-   "bytes": 854022
-  },
-  "assets/voice/N32.wav": {
-   "id": "N32",
-   "why": "voice line N32 (Hadi, cloned voice (ChatGPT/Codex delivery Dec 7, take N32))",
-   "sha256": "c4109e45a71e6f1ccf8866913cc0c1105bde65352cf8bb9ae4c950f3cdf9a20e",
-   "bytes": 960582
-  },
-  "assets/world/skyline.webp": {
-   "id": "skyline",
-   "why": "the place: the night city seen low across its roofs (tools/blender/horizon.py); the far plane of every sky shot",
-   "sha256": "44dded38bf6bf4806f735a268fff744522f69648e67db1ea8de9e76908a2f22b",
-   "bytes": 448274
+  "assets/fonts/Lora-Medium.ttf": {
+   "id": "font:Lora 500",
+   "why": "type (IBM Plex, OFL 1.1)",
+   "sha256": "703e4e170cd69c400a1a39b7734540f1b806bfb11973641110ffc7a4bc82060e",
+   "bytes": 135348
+  },
+  "assets/fonts/Lora-SemiBold.ttf": {
+   "id": "font:Lora 600",
+   "why": "type (IBM Plex, OFL 1.1)",
+   "sha256": "9fabf70406ae380bf5e6373e600829a5ccd20c176768456075a8b32697fc3558",
+   "bytes": 135444
+  },
+  "assets/voice/Quadrillion-v4-take01.flac": {
+   "id": "question",
+   "why": "voice line question ()",
+   "sha256": "20e3f043663aa52bb300be24340ce20d7693b9d7a12a620895e342c4e30b799b",
+   "bytes": 3899609
+  },
+  "assets/world/facade_2017.png": {
+   "id": "facade_2017",
+   "why": "",
+   "sha256": "122aaf2e8266be826c69a55139bfd0db27a78d3835a44d8cad9d4dca108eb0a3",
+   "bytes": 31653
+  },
+  "assets/world/facade_2017_soft.png": {
+   "id": "facade_2017_soft",
+   "why": "",
+   "sha256": "b7680ac61356c426c589790088bfa073035ee2a661a3db6e3a99059fdc4aa13d",
+   "bytes": 30773
+  },
+  "assets/world/hero_facade.png": {
+   "id": "hero_facade",
+   "why": "",
+   "sha256": "79575a4c8771360e84b2d1ac85de1ce001dfc469b9eb2c0a29fbe2f96a957f77",
+   "bytes": 64663
+  },
+  "assets/world/hero_facade_soft.png": {
+   "id": "hero_facade_soft",
+   "why": "",
+   "sha256": "5787ca3720667c4a2c0c9a4065d025ed5af605fd54c97b1a035e65f49bfc8886",
+   "bytes": 62997
+  },
+  "assets/world/room_2017.webp": {
+   "id": "room_2017",
+   "why": "",
+   "sha256": "55699528d22069e50f3c11372de54285201ef81e269e45ff375b149634f05170",
+   "bytes": 17076
+  },
+  "assets/world/room_2017_sharp.webp": {
+   "id": "room_2017_sharp",
+   "why": "",
+   "sha256": "4c5ecf005981b212994a847a42a38c355a8986c714862877ac51f202066e8efa",
+   "bytes": 46778
+  },
+  "assets/world/room_2017_sharp_soft.webp": {
+   "id": "room_2017_sharp_soft",
+   "why": "",
+   "sha256": "69d53d804d1bf49c9e103bdca20c2007393b5918ad946a4a62295cb282978118",
+   "bytes": 49270
+  },
+  "assets/world/room_2017_soft.webp": {
+   "id": "room_2017_soft",
+   "why": "",
+   "sha256": "d133a61c37eb825e09ee1718110df90e1e9e8f60017b7d35001489f25b6cd453",
+   "bytes": 20370
+  },
+  "assets/world/room_document.webp": {
+   "id": "room_document",
+   "why": "",
+   "sha256": "3373c357daa063574f0e8680bb7a42202482eadb16fdc115c97e4e2d5e6bdcef",
+   "bytes": 13258
+  },
+  "assets/world/room_document_soft.webp": {
+   "id": "room_document_soft",
+   "why": "",
+   "sha256": "c64f142f1709926152b2d514511c05d6e2644d8be9e3c6af7fa0e3d3ac09d160",
+   "bytes": 20300
+  },
+  "assets/world/room_language.webp": {
+   "id": "room_language",
+   "why": "",
+   "sha256": "dfbf47ae82a7267a98f593bbcf76561a948a75e83282e1749386e65d9f327cc9",
+   "bytes": 12876
+  },
+  "assets/world/room_language_soft.webp": {
+   "id": "room_language_soft",
+   "why": "",
+   "sha256": "7971a387d8f03e97a50b075b596a75665420156c09c54f79bc1cdbb956e73000",
+   "bytes": 18698
+  },
+  "assets/world/room_search.webp": {
+   "id": "room_search",
+   "why": "",
+   "sha256": "59ab4413dc54c9e2e19911e69fd1c24798bce1962149eb7b855c6a45ec942629",
+   "bytes": 14060
+  },
+  "assets/world/room_search_soft.webp": {
+   "id": "room_search_soft",
+   "why": "",
+   "sha256": "114cbeafde25022cfd2dd717d6441eef51528acf6b6fcda9dbe995368ce6ddb3",
+   "bytes": 21824
+  },
+  "assets/world/room_voice.webp": {
+   "id": "room_voice",
+   "why": "",
+   "sha256": "280842b5f080f2f416cfdff78f32e4c781335b41030ba4bbf918d059d89821df",
+   "bytes": 13070
+  },
+  "assets/world/room_voice_soft.webp": {
+   "id": "room_voice_soft",
+   "why": "",
+   "sha256": "f60b49c27eb6a71f1f105e3d77cbf917af9fc3e87315ad7558a5de988d85f5e8",
+   "bytes": 20244
+  },
+  "assets/world/window_frame.png": {
+   "id": "window_frame",
+   "why": "",
+   "sha256": "00aceab8979e1321966d151d475e2efa8be7628be3c107c55b5d4a036100196f",
+   "bytes": 5175
+  },
+  "assets/world/window_frame_soft.png": {
+   "id": "window_frame_soft",
+   "why": "",
+   "sha256": "34cdb10f75a0dec253d7d9ea194570fc46decfdc4a21e9c56f60e96b326e96ed",
+   "bytes": 5182
   }
  }
 }

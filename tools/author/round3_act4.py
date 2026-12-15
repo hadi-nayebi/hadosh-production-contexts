@@ -32,11 +32,11 @@ def key(lst, t, v, e=None, *extra): lst.append([t, r2(v)] + ([e] if e else []) +
 # Transformer' the film cuts to over the river just east of 2017, seen from the south side of the avenue 55 degrees above, so the river
 # runs across the frame from 2017 (left, west, the past) toward today (right, east): the film's one rule of direction. Matched on the river:
 # the last frame of act 3 has the stream leaving the 2017 window, the first of act 4 has that stream running east.
-# Then one orbit-dolly out (260 m to 1100 m, the look sliding east along the river to its middle) so the whole line is in frame by
+# Then one orbit-dolly out (260 m to 1200 m, the look sliding east along the river to its middle) so the whole line is in frame by
 # 'from predicting a word', with room right of today for the last stage's words.
-EL, DIST = math.radians(55), 1100.0
-SIDEt = [300.0, RIVER_Y, -90.0]
-SIDEp = [300.0, RIVER_Y + DIST*math.sin(EL), -90.0 + DIST*math.cos(EL)]
+EL, DIST = math.radians(55), 1200.0
+SIDEt = [276.0, RIVER_Y, -90.0]   # 1.2 km and 24 m west of the river's middle: at 1.1 km, centred on it, '2017' and 'predicting a word' sat 37 to 51 px from the left edge (text check; title-safe starts at 96)
+SIDEp = [SIDEt[0], RIVER_Y + DIST*math.sin(EL), -90.0 + DIST*math.cos(EL)]
 A4t = [-200.0, RIVER_Y, -40.0]
 A4p = [A4t[0], RIVER_Y + 260*math.sin(EL), A4t[2] + 260*math.cos(EL)]
 def dist(a, b): return math.sqrt(sum((a[i]-b[i])**2 for i in range(3)))
@@ -63,7 +63,7 @@ win['gain_why'] += "; act 4: the city's rooms brighten on 'how to live alongside
 
 riv = next(p for p in world['populations'] if p['id'] == 'river')
 riv['gain'] = riv['gain'] + [["@series.In", 0.4], ["@series.predicting", 0.8, "inout"], ["@along:end", 0.8], ["@question.how", 0.4, "inout"]]
-riv['gain_why'] += "; act 4: seen from 1.1 km it is drawn twice as bright while it stands for the series' time line, then quietens for the last question"
+riv['gain_why'] += "; act 4: seen from 1.2 km it is drawn twice as bright while it stands for the series' time line, then quietens for the last question"
 
 # ---------------- the last token ----------------
 last = {"id": "last", "count": 1, "color": "#f2a64a", "hot": "#ffcf7a", "size": 0.8, "streak": 0.12, "maxStreak": 5, "gain": 0.65,
@@ -103,9 +103,9 @@ for id, yr, txt in [("y17", 2017, "2017"), ("y26", 2026, "today")]:
                  "pinned": [{"type": "text", "tier": "source", "at": [0, 70], "text": txt, "style": {"align": "center"}, "backing": "rgba(6,8,14,0.6)"}],
                  "why": "the two ends of the river, under it: where the stages are placed means a year, so the line says which way time runs"})
 kids += [
-  screen("al1", "mustL", 150, 170, "how it works", "@along.how", "@simple.And", "S27: what the series gives the viewer, each part as it is said, upper left (the river and its stages fill the lower frame)"),
-  screen("al2", "mustL", 150, 260, "how to use it well", "@along.how#2", "@simple.And", "S27: the second part, under the first"),
-  screen("al3", "mustL", 150, 350, "how to live alongside it", "@along.how#3", "@simple.And", "S27: the third part, under the second"),
+  screen("al1", "mustL", 150, 140, "how it works", "@along.how", "@simple.And", "S27: what the series gives the viewer, each part as it is said, upper left (the river and its stages fill the lower frame)"),
+  screen("al2", "mustL", 150, 225, "how to use it well", "@along.how#2", "@simple.And", "S27: the second part, under the first"),
+  screen("al3", "mustL", 150, 310, "how to live alongside it", "@along.how#3", "@simple.And", "S27: the third part, under the second"),
 ]
 Q = "How could a computer turn a word into numbers, and still keep its meaning?"
 qw = Q.split(); spoken = [w['w'] for w in LT['question']['words']]

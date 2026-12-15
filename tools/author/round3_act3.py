@@ -214,7 +214,7 @@ kids.append(gpin("trans", (0, 0), [
   {"type": "text", "tier": "source", "at": [0, -15], "text": "28.4 BLEU · a new record", "in": {"at": "@tested.records", "dur": "std", "preset": "fade"}},
   {"type": "text", "tier": "amber", "at": [0, 120], "text": FR, "words": [{"text": w, "t": round(s('tested', 'french') + 0.07*i, 3)} for i, w in enumerate(FR.split())], "wrap": 1400, "backing": BACK},
   {"type": "text", "tier": "source", "at": [0, 185], "text": "41.8 BLEU · a new single-model record", "in": {"at": "@tested.records+0.25", "dur": "std", "preset": "fade"}}],
-  "@named.They-0.2", "S23: S19's sentence, now written in German and French as each is named; the paper's two scores (arXiv 1706.03762 abstract: 28.4 BLEU English-German, 41.8 English-French single model) on 'set new records'"))
+  "@named.They-0.4", "S23: S19's sentence, now written in German and French as each is named; the paper's two scores (arXiv 1706.03762 abstract: 28.4 BLEU English-German, 41.8 English-French single model) on 'set new records'"))
 
 # ---------------- attention motes ----------------
 ATT_N = 1200
@@ -296,13 +296,13 @@ cam = world['camera']; pos, tgt = cam['pos'], cam['target']
 def key(lst, t, v, e=None, *extra): lst.append([t, r1(v) if max(abs(x) for x in v) > 50 else r3(v)] + ([e] if e else []) + list(extra))
 # S18 (round 4, soft): acts are joined by a cut on the paragraph break, each act one continuous shot. From the widest frame to
 # the 2017 window is about 2.8 km; one move in the 6.5 s before the paper is named would cross 1.4 times its depth per second.
-# So: cut after 'minds' to low over the river at 2019, looking west along it to the 2017 building (the trail), and come down the
+# So: cut after 'minds' to low over the river near 2019, looking west along it to the 2017 building (the trail), and come down the
 # trail to the paper on the desk in one orbit-dolly about the paper (227 m to 5.9 m, under 0.8 of its depth per second), arriving as
 # 'People had long hoped' begins; the title is in reading size while 'Attention Is All You Need' is said (5 m out).
 PAPp = [PAPER[0], PAPER[1] + 0.1, GLASS_Z + 4.3]      # 4.3 m from the glass: the paper's title reads at 68 px
 W17p, W17t = [X17, WIN_Y + 0.4, GLASS_Z + CAM_D], [X17, WIN_Y, GLASS_Z]
 CUT3 = "@minds:end+0.4"
-R3 = add(PAPER, [XY(2019.0) - PAPER[0], 35.0, 30.0])
+R3 = add(PAPER, [XY(2018.8) - PAPER[0], 35.0, 30.0])
 key(pos, CUT3, R3, "hold"); key(tgt, CUT3, PAPER, "hold")
 key(pos, "@hope.People", PAPp, "sine", "dolly", r3(PAPER)); key(tgt, "@hope.People", PAPER, "sine")
 # reading the glass: the camera holds with a slow push (0.3 m per beat) so the frame is never frozen
@@ -320,10 +320,11 @@ key(pos, "@tested.Tested", W17p, "sine"); key(tgt, "@tested.Tested", W17t, "sine
 key(pos, "@tested.records", add(W17p, [0, 0, -0.3]), "sine"); key(tgt, "@tested.records", W17t, "sine")
 # S24-S25: back and to the right, so the window and the Transformer beside it share the frame (11 m from the glass)
 TWOp, TWOt = [X17 + 3.0, WIN_Y + 0.9, GLASS_Z + 11.0], [X17 + 3.0, WIN_Y + 0.3, GLASS_Z]
-key(pos, "@named.the", TWOp, "sine", "dolly"); key(tgt, "@named.the", TWOt, "sine")     # 2 s, as 'records. They called it the' is said
+key(pos, "@named.They-0.2", add(W17p, [0, 0, -0.3]), "sine"); key(tgt, "@named.They-0.2", W17t, "sine")   # held until the translations have gone (the text check found them shrinking to 45 px when the step back began on 'records')
+key(pos, "@named.learn", TWOp, "sine", "dolly"); key(tgt, "@named.learn", TWOt, "sine")     # 2.1 s, as 'They called it the Transformer, and it could learn' is said
 key(pos, "@tee.The-0.4", add(TWOp, [0, 0, -0.5]), "sine"); key(tgt, "@tee.The-0.4", TWOt, "sine")
 key(pos, "@tee.Transformer:end+0.4", add(TWOp, [0, 0, -0.8]), "sine"); key(tgt, "@tee.Transformer:end+0.4", TWOt, "sine")
-cam['why'] += (" Act 3: a cut on the paragraph break to low over the river at 2019, looking west along it to 2017 (the trail); it comes down the trail "
+cam['why'] += (" Act 3: a cut on the paragraph break to low over the river near 2019, looking west along it to 2017 (the trail); it comes down the trail "
   "to the paper on the desk as it is named (L18); it reads the glass with a slow push, refocuses on it when its authors are named (L21), "
   "comes back to the glass for attention (L22, N29) and the translations (N30), then steps back so the Transformer forming beside the window shares the frame (L23, N32).")
 
@@ -348,14 +349,15 @@ kids.append(gpin("gpt", (x0, -40), [
   {"type": "text", "tier": "titleL", "at": [0, 0], "text": "ChatGP", "words": [{"text": "ChatGP", "t": round(s('tee', 'the'), 3)}], "wrap": 1400, "backing": BACK},
   {"type": "text", "tier": "titleAmberL", "at": [round(ct1, 1), 0], "text": "T", "words": [{"text": "T", "t": round(s('tee', 't'), 3)}], "wrap": 300}],
   "@series.In-0.3", "S25: 'the T in ChatGPT': the name, with its T in the token colour", ref=REF2))
-g1 = "Generative Pre-trained"; gw1, gw2 = tw(g1 + " ", 50), tw("Transformer", 50)
-xg = -(gw1 + gw2)/2
-kids.append(gpin("gptx", (xg, 60), [
-  {"type": "text", "tier": "sourceL", "at": [0, 0], "text": g1, "in": {"at": "@tee.stands", "dur": "std", "preset": "fade"}},
-  {"type": "text", "tier": "sourceAmberL", "at": [round(gw1, 1), 0], "text": "Transformer", "in": {"at": "@tee.Transformer", "dur": "std", "preset": "fade"}}],
+g1 = "Generative Pre-trained"
+# two centred lines inside the glass: on one line the three words ran past the window's frame and out of title-safe (text check);
+# 'Transformer' is the word the narration lands on, so it takes the reading size in amber, under the source-sized expansion
+kids.append(gpin("gptx", (0, 60), [
+  {"type": "text", "tier": "source", "at": [0, 0], "text": g1, "style": {"align": "center"}, "in": {"at": "@tee.stands", "dur": "std", "preset": "fade"}},
+  {"type": "text", "tier": "amber", "at": [0, 85], "text": "Transformer", "style": {"align": "center"}, "in": {"at": "@tee.Transformer", "dur": "std", "preset": "fade"}}],
   "@series.In-0.3", "S25: what GPT stands for; 'Transformer' in amber as it is said", ref=REF2))
 
-a3 = {"type": "group", "id": "a3", "chapter": "Origin", "time": ["@minds:end", "@series:start"], "children": kids,
+a3 = {"type": "group", "id": "a3", "chapter": "Origin", "time": ["@minds:end", "@tee:end+0.6"], "children": kids,
   "why": "Act 3 words: the year markers, then what is written on the 2017 window's glass (cream: people's text; amber: what the model writes)."}
 json.dump(world, open(ROOT + 'units/world.json', 'w'), indent=1)
 json.dump(a3, open(ROOT + 'units/a3.json', 'w'), indent=1, ensure_ascii=False)

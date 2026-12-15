@@ -1,0 +1,7 @@
+{
+ "title": "3.2 quadrillion tokens a month",
+ "video": "../../../../video.json",
+ "engine": "../../../../engine/",
+ "assets": {},
+ "why": "The Section Zero launcher reads a scene from this fixed folder. For this branch the scene only points at the film's own video JSON and engine, so there is one source of truth: video.json, units/, cues.json and assets/ at the branch root."
+}
