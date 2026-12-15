@@ -1,0 +1,29 @@
+[
+ {
+  "job_id": "FIX-1755a",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1755a.md",
+   "core/jobs/asset_checks.py",
+   "core/jobs/pdf_segment_check.py",
+   "job_types/_claims/locks/PDF-SEGMENT.fix.v9.lock",
+   "job_types/_writer/specs_ravi_pdf-segment_fix3a_r10.json",
+   "job_types/pdf/PDF-SEGMENT.md",
+   "jobs/ctx/FIX-1755a.md"
+  ],
+  "deletes": [],
+  "lines_added": 169,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "FIX-1755a.md": [
+    0,
+    165
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "PDF-SEGMENT v10: r10 owner fix",
+  "enqueued_at": 1797375365.558432
+ }
+]

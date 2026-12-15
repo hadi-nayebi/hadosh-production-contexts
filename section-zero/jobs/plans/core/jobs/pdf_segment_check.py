@@ -25,7 +25,7 @@ Refuses (exit 1, one line per finding):
 Balloons per panel are not in segments.json; they are checked downstream at draft time (reviewer-only here).
 Exit 0 = pass. --selftest plants every refusal above plus one good file.
 """
-import sys, re, json, argparse, os, tempfile
+import sys, re, json, argparse, os, tempfile, unicodedata
 
 BEAT_ID = r"B\d{3}(?:\.\d+)?[a-z]?(?:\s?s\d)?"
 BEAT_LINE = re.compile(r"^(" + BEAT_ID + r")\s+(\S.*)$")
@@ -33,7 +33,9 @@ BEAT_LINE = re.compile(r"^(" + BEAT_ID + r")\s+(\S.*)$")
 BEAT_ROW = re.compile(r"^\|\s*(" + BEAT_ID + r")(?:\s+[A-Z][A-Z ]*)?\s*\|\s*([^|]*\S)\s*\|")
 # r8 lowercase b005; r9 markdown forms (bullet/heading/blockquote/bold/
 # bracket/checkbox/indented table row) hid a B005 assigned to no segment.
-BEAT_CAND = re.compile(r"^\s*(?:>\s*)*(?:#{1,6}\s+)?(?:[-*+]\s+(?:\[[ xX]\]\s+)?|\[[ xX]\]\s+|\d+[.)]\s+)?(?:\*\*|__|~~|\*|_|\[|\()?\s*\|?\s*[Bb]\d")
+# r10: code-span, html, bold-table-cell and footnote forms hid one too;
+# any run of those wrappers before a beat id is a beat-like line.
+BEAT_CAND = re.compile(r"^\s*(?:\s*(?:>\s*|#{1,6}\s+|[-*+]\s+(?:\[[ xX]\]\s+)?|\d+[.)]\s+|\[[ xX]\]\s+|\[\^[^\]]+\]:\s*|<[^>]+>|\*\*|__|~~|\*|_|`+|\[|\(|\|))*\s*[Bb]\d|^\s*\[\^[Bb]\d")
 WORD = re.compile(r"[A-Za-z][A-Za-z']+")
 
 
@@ -41,7 +43,7 @@ def distinct_words(t):
     return len({w.lower() for w in WORD.findall(str(t))})
 END_SENT = re.compile(r"[.!?\u2026][\"'\u201d\u2019)\]*_]*\s*$")
 # PDF-SEGMENT r6: a boundary after "Mr." passed as a sentence end.
-ABBREV_END = re.compile(r"(?:\b(?:Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|vs|etc|approx|Fig|Figs|No|Nos|Vol|Vols|pp|ed|eds|al|cf|viz|Dept|Univ|Assn|Bros|Inc|Ltd|Corp|Co|Capt|Lt|ca|ibid|p|Gen|Sen|Rep|Gov|Rev|Hon|Sgt|Col|Maj|Adm|Eq|Ref|Sec|Ch|Art|est|incl|cont|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|Mon|Tue|Tues|Wed|Thu|Thur|Thurs|Fri|Sat|Sun|a\.m|p\.m|e\.g|i\.e|U\.S|U\.K|Ph\.D|M\.D|B\.A|M\.A)|\b[A-Za-z])\.[\"\'\u201d\u2019)\]*_]*\s*$", re.I)  # r8: fig./no./mr./dr./j. split sentences
+ABBREV_END = re.compile(r"(?:\b(?:Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|vs|etc|approx|Fig|Figs|No|Nos|Vol|Vols|pp|ed|eds|al|cf|viz|Dept|Univ|Assn|Bros|Inc|Ltd|Corp|Co|Capt|Lt|ca|ibid|p|Gen|Sen|Rep|Gov|Rev|Hon|Sgt|Col|Maj|Adm|Eq|Ref|Sec|Ch|Art|est|incl|cont|Ave|Mt|Ft|min|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|Mon|Tue|Tues|Wed|Thu|Thur|Thurs|Fri|Sat|Sun|a\.m|p\.m|e\.g|i\.e|U\.S|U\.K|Ph\.D|M\.D|B\.A|M\.A)|\b[A-Za-z])\.[\"\'\u201d\u2019)\]*_]*\s*$", re.I)  # r8: fig./no./mr./dr./j. split sentences
 BEAT_ID_EXACT = re.compile(r"^B\d{3}(?:\.\d+)?[a-z]?(?:s\d)?$")
 # r9: zero-width/space/newline ids passed; ids are a plain charset only.
 PLAIN_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
@@ -107,15 +109,23 @@ def std_panels(path):
     # panels_per_page defined exactly once, in the visual group (r7: duplicate keys/list entries passed).
     # r9: capitalised Panels_Per_Page beside panels_per_page defined the
     # cap twice; count definitions case/hyphen-insensitively, dict+list.
+    def canon_key(k):
+        # r10: camelCase panelsPerPage, zero-width and fullwidth
+        # spellings defined the cap twice beside panels_per_page.
+        t = unicodedata.normalize("NFKC", str(k))
+        t = "".join(c for c in t if unicodedata.category(c) != "Cf")
+        t = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "_", t)
+        t = re.sub(r"(?<=[A-Z])(?=[A-Z][a-z])", "_", t)
+        return re.sub(r"[- ]+", "_", t.casefold())
     defs = []
     for g, gv in d.items():
         if isinstance(gv, dict):
             for k, v in gv.items():
-                if re.sub(r"[- ]+", "_", str(k).casefold()) == "panels_per_page":
+                if canon_key(k) == "panels_per_page":
                     defs.append((g, v))
         elif isinstance(gv, list):
             for x in gv:
-                if isinstance(x, dict) and re.sub(r"[- ]+", "_", str(x.get("key", "")).casefold()) == "panels_per_page":
+                if isinstance(x, dict) and canon_key(x.get("key", "")) == "panels_per_page":
                     defs.append((g, x.get("value")))
     if len(defs) != 1 or defs[0][0] != "visual":
         return None, f"standard_missing: panels_per_page must be defined exactly once in the visual group, found {[(g, v) for g, v in defs]} — job must STOP"
@@ -295,8 +305,11 @@ def check(seg_path, tx_path, std_path, note=None, unit=None):
                 errs.append(f"submit note bound key {m.group(1)!r} repeated/capitalised/indented/markdown (exactly one column-0 lowercase {k}: line)")
             seen_keys[k] = m.group(2)
             if k == "result":
-                val = m.group(2)
-                neg = re.search(r"(?i)\b(not|no|never|nothing|none|without|isn'?t|wasn'?t|aren'?t|weren'?t|hasn'?t|haven'?t|didn'?t|doesn'?t|don'?t|cannot|can'?t)\s+(?:\w+\s+){0,3}?(written|segmented|checked|done|complete|completed|submitted|created|added|sealed|verified|ready|ok|passed|success)\b", val)
+                # r10: hardly / written?-no / curly wasn\u2019t sealed.
+                val = m.group(2).replace("\u2019", "'").replace("\u2018", "'")
+                pos = r"(written|segmented|checked|done|complete|completed|submitted|created|added|sealed|verified|ready|ok|passed|success)"
+                neg = re.search(r"(?i)\b(not|no|never|nothing|none|without|hardly|scarcely|barely|isn't|wasn't|aren't|weren't|hasn't|haven't|didn't|doesn't|don't|cannot|can't)\b[\s,]+(?:\w+\s+){0,3}?" + pos + r"\b", val) or \
+                    re.search(r"(?i)\b" + pos + r"\s*\?\s*(no|not|never)\b", val)
                 if re.search(r"(?i)\b(failed|fail|failure|blocked)\b|\b(missing entirely|segments? missing|\w+ (is|are|was|were) missing)\b", val) or neg:
                     errs.append(f"submit note result {val!r} reports failure/negation on a submit note")
         if len(counts) != 1:
@@ -496,6 +509,31 @@ def selftest():
                                 "Eq.", "Ref.", "Sec.", "Ch.", "Art.", "est.", "incl.", "cont."]):
         txa = j(f"r9ab{k}.md", f"B001  It ended {ending}\nB002  Smith at dawn.\nB003  More words\nB004  end of it.\n")
         bad(f"r9ab{k}.json", seg2, "splits a sentence", txp=txa)
+    # Noema PDF-SEGMENT r10 plants
+    for k, ending in enumerate(["Ave.", "Mt.", "Ft.", "min."]):
+        txa = j(f"r10ab{k}.md", f"B001  It ended {ending}\nB002  Smith at dawn.\nB003  More words\nB004  end of it.\n")
+        bad(f"r10ab{k}.json", seg2, "splits a sentence", txp=txa)
+    for k, hidden in enumerate(["`B005` Hidden beat.\n", "<p>B005 Hidden beat.</p>\n",
+                                "| **B005** | Hidden beat. |\n", "[^1]: B005 Hidden beat.\n"]):
+        bad(f"r10tx{k}.json", good, "do not parse",
+            txp=j(f"r10tx{k}.md", "B001  Hello there.\nB002  World is big.\n" + hidden + "B003  More words\nB004  end of it.\n"))
+    for k, dupkey in enumerate(["panelsPerPage", "panels\u200b_per_page",
+                                "\uff50\uff41\uff4e\uff45\uff4c\uff53\uff3f\uff50\uff45\uff52\uff3f\uff50\uff41\uff47\uff45"]):
+        bad(f"r10std{k}.json", good, "exactly once", stp=j(f"r10std{k}s.json",
+            {"standards": {"transcript": {"locked": True},
+                           "visual": {"panels_per_page": 4, dupkey: 1},
+                           "structure": {"segmentation": "x"}}}))
+        bad(f"r10stdl{k}.json", good, "exactly once", stp=j(f"r10stdl{k}s.json",
+            {"standards": {"transcript": {"locked": True},
+                           "visual": [{"key": "panels_per_page", "value": 4},
+                                      {"key": dupkey, "value": 1}],
+                           "structure": {"segmentation": "x"}}}))
+    for k, res in enumerate(["hardly written, segments checked today",
+                             "written? no, segments checked today",
+                             "wasn\u2019t written, segments checked today"]):
+        e = check(gpath, tx, st, note=j(f"r10neg{k}.md",
+                  honest_note.replace("segments written and checked", res)))
+        assert any("failure/negation" in x for x in e), (res, e); n += 1
     print(f"pdf_segment_check selftest PASS {n}/{n}")
 
 

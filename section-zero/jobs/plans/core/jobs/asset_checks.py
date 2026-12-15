@@ -1858,6 +1858,22 @@ def selftest_adhoc_r9(t, d):
         t(note(submit, "I-1", ["verdict", "sha", "score", "result"],
                [("result", 3)], no_failed=True)[0],
           f"fix2-3: honest {_verd} verdict note accepted --no-failed (PDF-STAMP80 r8 edge)")
+    # PDF-STAMP80 r9: deliverable 5 asset half with --exact-keys
+    # refuses link/html/zero-width verdict duplicates and extra
+    # winner/approved keys beside the honest STAMP note.
+    _stamp_note = ("instance: I-1\nverdict: STAMP\nsha: abc\nscore: 85\n"
+                   "result: STAMP recorded and sealed done\n")
+    open(submit, "w").write(_stamp_note)
+    t(note(submit, "I-1", ["verdict", "sha", "score", "result"],
+           [("result", 3)], no_failed=True, exact_keys=True)[0],
+      "r9: honest STAMP note accepted --exact-keys (PDF-STAMP80 r9)")
+    for _extra in ("[verdict](url): REJECT\n", "<b>verdict</b>: REJECT\n",
+                   "ver\u200bdict: REJECT\n", "winner: banana\n",
+                   "approved: maker\n"):
+        open(submit, "w").write(_stamp_note + _extra)
+        t(not note(submit, "I-1", ["verdict", "sha", "score", "result"],
+                   [("result", 3)], no_failed=True, exact_keys=True)[0],
+          f"r9: note extra {_extra.strip()!r} refused --exact-keys (PDF-STAMP80 r9)")
     open(submit, "w").write("instance: I-1\nverdict: STAMP\nsha: abc\nscore: 85\n"
                             "result: STAMP FAILED completely today\n")
     t(not note(submit, "I-1", ["verdict", "sha", "score", "result"],
