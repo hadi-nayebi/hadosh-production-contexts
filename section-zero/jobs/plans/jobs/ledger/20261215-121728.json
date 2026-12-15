@@ -1,0 +1,87 @@
+[
+ {
+  "job_id": "TLDR-1210",
+  "author": "ravi",
+  "files": [
+   "job_types/_reviews/BL-ANIMATE-ravi-r1.md",
+   "job_types/_reviews/BL-MATERIAL-ravi-r1.md",
+   "jobs/ctx/TLDR-1210.md"
+  ],
+  "lines_added": 92,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "BL-MATERIAL + BL-ANIMATE deep reviews r1",
+  "enqueued_at": 1797354648.6600661
+ },
+ {
+  "job_id": "TLDR-1211",
+  "author": "ravi",
+  "files": [
+   "job_types/_reviews/BL-STILL-ravi-r1.md",
+   "job_types/_reviews/MG-LABEL-ravi-r1.md",
+   "jobs/ctx/TLDR-1211.md"
+  ],
+  "lines_added": 97,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "BL-STILL + MG-LABEL deep reviews r1",
+  "enqueued_at": 1797354703.639305
+ },
+ {
+  "job_id": "TLDR-1213",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-769.md",
+   "job_types/_reviews/FINAL-CAPTURE-ravi-r1.md",
+   "job_types/_reviews/MG-ELEMENT-ravi-r1.md",
+   "job_types/_reviews/TX-AMEND-ravi-r2.md",
+   "jobs/ctx/TLDR-1213.md"
+  ],
+  "lines_added": 157,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: MG-ELEMENT + FINAL-CAPTURE deep reviews r1"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "TX-AMEND r2 (change), r-769",
+  "enqueued_at": 1797354793.650524
+ },
+ {
+  "job_id": "TLDR-1214b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-770.md",
+   "jobs/ctx/TLDR-1214b.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "r-770 stream partition + GitHub budget",
+  "enqueued_at": 1797354847.9461553
+ },
+ {
+  "job_id": "SWEEP-1217",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261215-1215__liaison__1215.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
