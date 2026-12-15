@@ -111,6 +111,16 @@ def resolve_placeholders(tid, fm, resolve):
         fm["review_method"] = sub(fm["review_method"]); left += re.findall(r"<([^<>]+)>", fm["review_method"])
     if left:
         raise SystemExit(f"mint {tid}: unresolved placeholders {sorted(set(left))} — add them to fill.resolve")
+    # n-1654: the fill proves itself — every file a check READS as input (--config X, --equal LIST) exists at mint
+    gone = []
+    for d in fm.get("deliverables") or []:
+        c = d.get("check", "") if isinstance(d, dict) else ""
+        for flag in ("--config", "--equal"):
+            m = re.search(re.escape(flag) + r"\s+(\S+)", c)
+            if m and not m.group(1).isdigit() and not os.path.exists(m.group(1)):
+                gone.append(m.group(1))
+    if gone:
+        raise SystemExit(f"mint {tid}: check input files do not exist {sorted(set(gone))} — fix fill.resolve")
     fm.pop("resolve", None)
 
 # ---------- mint ----------
@@ -347,7 +357,9 @@ def selftest():
     base = {"objective": "p", "source": [{"path": os.path.join(d, "src", "t.md")}], "target_files": ["p.json"], "target_paths": ["/x"]}
     ok += expect_fail(mint, "T-PH", dict(base, instance_id="P1"))                                       # unresolved refused
     ok += expect_fail(mint, "T-PH", dict(base, instance_id="P2", resolve={"unit file": "u.json"}))         # partial refused
-    mint("T-PH", dict(base, instance_id="P3", resolve={"unit file": "u.json", "video config": "v.json"}))
+    ok += expect_fail(mint, "T-PH", dict(base, instance_id="P4", resolve={"unit file": "u.json", "video config": "/nope/v.json"}))  # n-1654: config absent at mint refused
+    open(os.path.join(d, "v.json"), "w").write("{}")
+    mint("T-PH", dict(base, instance_id="P3", resolve={"unit file": "u.json", "video config": os.path.join(d, "v.json")}))
     pf = read(inst_path("P3"))[0]; c = pf["deliverables"][0]["check"]
     assert "<" not in c and "--i P3" in c and "$BEFORE_DIR" in c and "resolve" not in pf; ok += 1     # resolved verbatim
     shutil.rmtree(d); print(f"selftest PASS {ok}/{ok}")

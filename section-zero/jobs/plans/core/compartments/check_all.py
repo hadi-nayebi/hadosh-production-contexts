@@ -4,7 +4,7 @@
 Usage:
   python3 plans/core/compartments/check_all.py --config <video config.json> [--summary]
   python3 plans/core/compartments/check_all.py --config <video config.json> --selftest
-  --allow-missing   exit 0 instead of 3 when the present files are clean but later unit files do not exist yet
+  --allow-missing U1,U2   exit 0 instead of 3 only when every missing unit file is in this named list and no file is legacy
 Paths in the config are relative to the config's "base" (default: the directory holding the config).
 
 Config (per video; the ONLY video-specific input):
@@ -41,6 +41,9 @@ def load_config(path):
     def P(p):
         return None if not p else (p if os.path.isabs(p) else os.path.join(base, p))
     return cfg, P
+
+
+LAST = {'missing': [], 'legacy': []}
 
 
 def run(cfg, P, summary=False):
@@ -82,6 +85,7 @@ def run(cfg, P, summary=False):
              'by_unit': dict(collections.Counter(str(f['unit']) for f in findings)),
              'checked_units': sorted(docs), 'missing_units': missing, 'not_compartments3': legacy}
         print(json.dumps({'summary': s}), file=sys.stderr)
+    LAST['missing'], LAST['legacy'] = list(missing), list(legacy)
     if findings:
         return 1
     return 3 if (missing or legacy) else 0
@@ -115,7 +119,14 @@ def main(argv):
         if '--selftest' in argv:
             return selftest(cfg, P)
         rc = run(cfg, P, '--summary' in argv)
-        return 0 if (rc == 3 and '--allow-missing' in argv) else rc   # unit files not yet created count as ok only when asked
+        if rc == 3 and '--allow-missing' in argv:      # n-1654: only the NAMED unit ids may be missing; a legacy file never passes
+            allowed = set(argv[argv.index('--allow-missing') + 1].split(','))
+            extra = [u for u in LAST['missing'] if u not in allowed]
+            if LAST['legacy'] or extra:
+                print(f'check_all: missing beyond --allow-missing {extra} · not compartments/3 {LAST["legacy"]}', file=sys.stderr)
+                return 3
+            return 0
+        return rc
     except (OSError, ValueError, KeyError) as e:
         print(f'check_all: {type(e).__name__}: {e}', file=sys.stderr)
         return 2

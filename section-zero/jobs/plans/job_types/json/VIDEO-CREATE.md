@@ -3,7 +3,7 @@ type_id: VIDEO-CREATE
 title: "Create the video root file"
 group: json
 subgroup: containers-A0
-version: 2
+version: 3
 status: draft-for-review
 kind: atomic
 children: []
@@ -24,10 +24,10 @@ review_method: "python3 plans/core/compartments/check_all.py --config <video con
 film_or_system: system
 skills_to_load: []
 standards_groups: ["structure"]
-instance_fill: ["scope.video", "target_files=[<video_dir>/video.json]", "may_create_paths=[/]", "source=[per-video config @sha]", "resolve={video config, unit file, video json, lead inbox, beat map list, and every index token}"]
-info_flow: "transcript"
+instance_fill: ["scope.video", "target_files=[<video_dir>/video.json]", "may_create_paths=[/]", "source=[per-video config @sha]", "resolve={video config, unit file, video json, lead inbox, beat map list, all unit ids, and every index token}"]
+info_flow: "conversation->standards"
 compartment: video
-deliverables: [{kind: json_path, path: "<video json>#/units", check: "python3 plans/core/jobs/json_checks.py ptr <video json> /video/units"}, {kind: file, path: "<video json>", check: "python3 plans/core/compartments/check_all.py --config <video config> --allow-missing"}, {kind: hq_note, path: "plans/hq/<lead inbox>/<instance_id>-submit.md", check: "test -f plans/hq/<lead inbox>/<instance_id>-submit.md"}]
+deliverables: [{kind: json_path, path: "<video json>#/video/units", check: "python3 plans/core/jobs/json_checks.py len <video json> /video/units --equal 0"}, {kind: json_path, path: "<video json>#/video/standards", check: "python3 plans/core/jobs/json_checks.py len <video json> /video/standards --min 1"}, {kind: file, path: "<video json>", check: "python3 plans/core/compartments/check_all.py --config <video config> --allow-missing <all unit ids>"}, {kind: hq_note, path: "plans/hq/<lead inbox>/<instance_id>-submit.md", check: "test -f plans/hq/<lead inbox>/<instance_id>-submit.md"}]
 hadi_verdict: false
 git_schema: {submit: {requires: [may_create_paths], refuses: [unit_files_created]}}  # overrides TEMPLATE default; creates the video file + empty unit pointer list only
 written_by: Ravi

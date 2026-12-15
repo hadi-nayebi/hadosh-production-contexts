@@ -4,6 +4,8 @@
 Usage:
   json_checks.py ptr   FILE POINTER               exit 0 if the JSON pointer resolves (RFC 6901, '#' optional)
   json_checks.py ids   FILE POINTER --equal LIST  exit 0 if [x.id for x in FILE@POINTER] == ids in LIST (one per line, order kept)
+  json_checks.py len   FILE POINTER --equal N | --min N   exit 0 if the list/object/string length matches
+  json_checks.py eq    FILE POINTER VALUE         exit 0 if the value (JSON-parsed, else string) equals VALUE
   json_checks.py selftest
 Exit: 0 ok · 1 finding (printed) · 2 usage/unreadable.
 """
@@ -50,6 +52,27 @@ def cmd_ids(f, p, listfile):
     return 0
 
 
+def cmd_len(f, p, op, n):
+    try:
+        k = len(resolve(json.load(open(f)), p))
+    except (KeyError, TypeError) as e:
+        print(f'len {f}#{p}: {e}'); return 1
+    ok = (k == n) if op == '--equal' else (k >= n)
+    if not ok: print(f'len {f}#{p}: {k}, want {op[2:]} {n}')
+    return 0 if ok else 1
+
+
+def cmd_eq(f, p, v):
+    try:
+        got = resolve(json.load(open(f)), p)
+    except KeyError as e:
+        print(f'eq {f}#{p}: {e}'); return 1
+    try: want = json.loads(v)
+    except ValueError: want = v
+    if got != want: print(f'eq {f}#{p}: {got!r} != {want!r}')
+    return 0 if got == want else 1
+
+
 def selftest():
     d = tempfile.mkdtemp(); f = os.path.join(d, 'u.json'); L = os.path.join(d, 'l.txt')
     json.dump({'unit': {'beats': [{'id': 'a'}, {'id': 'b'}], 'a/b': 1}}, open(f, 'w'))
@@ -61,6 +84,14 @@ def selftest():
     open(L, 'w').write('a\nb\n'); assert cmd_ids(f, '/unit/beats', L) == 0; ok += 1
     open(L, 'w').write('b\na\n'); assert cmd_ids(f, '/unit/beats', L) == 1; ok += 1   # planted: wrong order
     open(L, 'w').write('a\nb\nc\n'); assert cmd_ids(f, '/unit/beats', L) == 1; ok += 1  # planted: missing id
+    assert cmd_len(f, '/unit/beats', '--min', 1) == 0; ok += 1
+    json.dump({'video': {'units': [], 'standards': {}}}, open(f, 'w'))
+    assert cmd_ptr(f, '/video/units') == 0; ok += 1                       # the gap: ptr alone passes an empty list
+    assert cmd_len(f, '/video/standards', '--min', 1) == 1; ok += 1       # planted: empty standards refused
+    assert cmd_len(f, '/video/units', '--equal', 0) == 0; ok += 1
+    json.dump({'video': {'units': ['unit-01.json']}}, open(f, 'w'))
+    assert cmd_eq(f, '/video/units/0', 'unit-01.json') == 0; ok += 1
+    assert cmd_eq(f, '/video/units/0', 'unit-02.json') == 1; ok += 1      # planted: wrong pointer value
     print(f'json_checks selftest PASS {ok}/{ok}'); return 0
 
 
@@ -69,6 +100,8 @@ def main(a):
         if a[:1] == ['selftest']: return selftest()
         if len(a) == 3 and a[0] == 'ptr': return cmd_ptr(a[1], a[2])
         if len(a) == 5 and a[0] == 'ids' and a[3] == '--equal': return cmd_ids(a[1], a[2], a[4])
+        if len(a) == 5 and a[0] == 'len' and a[3] in ('--equal', '--min'): return cmd_len(a[1], a[2], a[3], int(a[4]))
+        if len(a) == 4 and a[0] == 'eq': return cmd_eq(a[1], a[2], a[3])
     except (OSError, ValueError) as e:
         print(f'json_checks: {e}', file=sys.stderr); return 2
     print(__doc__); return 2
