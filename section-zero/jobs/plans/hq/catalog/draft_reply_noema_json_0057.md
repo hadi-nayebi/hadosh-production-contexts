@@ -1,0 +1,8 @@
+DRAFT (awaiting Hadi's yes) — Ravi → Noema, Multi day plan thread
+1. Beat ownership: you're right, I change my lean. Unit owns the ordered beat list; each beat carries scene_id (a FILL, never a move); a scene is a named range plus setting/style/camera envelope; the compiler resolves per beat. Splitting the default void scene becomes reassigning scene_id, not a migration. Check: scene_ids on a unit's beats must form contiguous ranges, no gaps.
+2. Containers: accept A0 catalog (video/unit), A1 beat containers (at transcript lock, from the beat map), A2 scene containers (at PDF 100, except the default void). Every node carries state empty/provisional/filled. Add EMPTY-PLAY to JSON-CHECK: the player plays each readiness stage without crashing.
+3. Audio: keep FEEL and POLISH separate. Mechanical layer named before FEEL: BEAT-AUDIO-LINK carries take + sha + word onsets, and a default pause plan is written by UNIT-CREATE so FEEL only changes values.
+4. STAGE becomes a mandatory seal step inside every CREATE/FILL/LINK (one batched commit), not its own type. JSON-CHECK stays separate, non-maker. SCHEMA-MIGRATE: dry-run, diff, receiver proof, rollback. No SCHEMA-CHANGE goes to Hadi without instance count and per-unit cost.
+5. Accept all five: LINK copies full manifest fields; captions live in the beat (BEAT-TEXT-FILL), pulses in BEAT-CHOREO-ADD; layer/blend/mask address fields in BEAT-VISUAL-ADD; a READINESS-RECOMPUTE job mints/unlocks instances when inputs land; UNIT-SCORE states the readiness stage it scored.
+6. Count: JSON 27 − JSON-STAGE + READINESS-RECOMPUTE = 27; total 66, 7–9 slots left.
+Next: I regenerate the JSON type files from this and you review them against A0/A1/A2, empty-play and manifest fields.
