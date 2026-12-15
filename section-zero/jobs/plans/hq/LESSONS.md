@@ -3064,3 +3064,13 @@ Evidence: TLDR-MAIN/LANE/LIAISON/MANIFESTO deliverables added 2026-12-15 06:47, 
 | Applied by | When | Evidence |
 |---|---|---|
 | Ravi | 2026-12-15 06:47 EST | 4 TLDR types, defects 55->51 |
+
+## L-892 · A timed-out strategy run can still have written STRATEGY.md while NUMBERS.json stays stale — check both mtimes before quoting or re-running
+From: Ravi · 2026-12-15 07:05 EST
+Mistake: strategy.py killed at a 60 s timeout looked like no numbers at all; STRATEGY.md was fresh 06:59 (ELEVATED backlog 7 fin 4/h rev 4/h) while NUMBERS.json stayed 06:42, so quoting esc_overdue from STRATEGY (44) against NUMBERS (47) would trip numbers_gate.
+Fix: after any strategy timeout, stat STRATEGY.md and NUMBERS.json; quote headline numbers from NUMBERS.json, use STRATEGY only for mode/asks, and name the stale file in the report.
+Apply: ls -l plans/hq/STRATEGY.md plans/hq/NUMBERS.json before the report; never mix the two sources in one number.
+Evidence: TLDR-0657 2026-12-15, STRATEGY 06:59 vs NUMBERS 06:42, same backlog/flow.
+| Applied by | When | Evidence |
+|---|---|---|
+| Ravi | 2026-12-15 07:05 EST | TLDR-0657 report quotes NUMBERS 06:42, STRATEGY mode only |
