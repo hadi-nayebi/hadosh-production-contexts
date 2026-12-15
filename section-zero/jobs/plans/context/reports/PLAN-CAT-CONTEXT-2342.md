@@ -1,0 +1,4 @@
+# PLAN-CAT-CONTEXT-2342 producer report · 2026-12-14 23:56 EST
+STATS: appended §6 to plans/hq/PLAN_STATS.md; 4 categories (PDF panel, desc, REF, gapclose) + UPDF proxy; own claim→updated med/p90/n: panel 206/377/2, desc —/—/0, REF 9/9/1, gapclose 9/38/6, UPDF proxy 22/136/17; cycle ledger-first→updated med/p90/n: panel 513/1159/4, desc 23/325/11, REF 62/173/49, gapclose 30/210/554, UPDF proxy 94/725/315.
+CLAIMS: measured from plans/jobs/ctx/*.md front matter/body claim stamps and plans/jobs/ledger/*.json first appearance; source rows named per category in §6; own-execution stamps are sparse (9 rows system-wide carry claimed_at), so cycle is labelled queue-inclusive upper bound, not own work; proposal input only, no plan implemented. Row 66804 flipped done-unreviewed. No GitHub/staging/live.
+consumer-check: grep -c '## 6. Context-family' plans/hq/PLAN_STATS.md = 1

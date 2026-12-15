@@ -1,0 +1,49 @@
+[
+ {
+  "job_id": "PLAN-CAT-CONTEXT-2342",
+  "author": "ravi",
+  "files": [
+   "context/reports/PLAN-CAT-CONTEXT-2342.md",
+   "hq/PLAN_STATS.md",
+   "jobs/ctx/66804.md",
+   "jobs/ctx/66844.md",
+   "jobs/ctx/66884.md",
+   "jobs/ctx/66924.md",
+   "jobs/ctx/PLAN-FIRST.md"
+  ],
+  "lines_added": 121,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "PLAN-CAT-CONTEXT-2342.md": [
+    0,
+    887
+   ]
+  },
+  "steps": [
+   "?/pending: TLDR-2342 F0 plan-first gate classified, planning rows minted, 2400 not released"
+  ],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "context-family durations appended to PLAN_STATS \u00a76 (panel/desc/REF/gapclose med/p90/n + source rows)",
+  "enqueued_at": 1797310383.3298151
+ },
+ {
+  "job_id": "SWEEP-2359",
+  "author": "ravi",
+  "files": [
+   "context/units/PDF_IMAGE_PROMPT.md"
+  ],
+  "lines_added": 144,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "PDF_IMAGE_PROMPT.md": [
+    0,
+    8316
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

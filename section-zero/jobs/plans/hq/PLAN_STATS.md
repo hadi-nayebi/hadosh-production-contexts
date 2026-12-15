@@ -75,3 +75,22 @@ What this means:
 - Element-layer build time. No element layer has been built yet. Background (void) layer time is also unknown: rows 20555/20595 are not landed.
 - True work time vs queue time per row. Rows don't record a claimed-at time consistently (`review_claimed_at` exists only for reviews).
 - Noema's own numbers. Her answer to r-642 was not in inbox_noema when this was written.
+
+## 6. Context-family atomic jobs by category (row 66804, 2026-12-14 23:56 EST)
+Proposal input for the F0 plan thread only; no plan implemented. Categories named for the catalog: **PDF panel, desc, REF, gapclose**.
+Method: done rows (`status` starts `done`) in `plans/jobs/ctx/*.md`. "Own" = explicit claim stamp (front-matter `claimed_at`, or a body line starting `claimed`/`claim` with a full date) → front-matter `updated`, 0–720 min kept. "Cycle" = first ledger appearance of the row file (`plans/jobs/ledger/*.json` filename stamp, NY) → `updated`, 0–4320 min kept; cycle includes queue wait, so it is an upper bound, not own execution. p90 = nearest-rank. Minutes.
+
+| category (definition) | rows / done | own claim→updated med / p90 (n) | cycle ledger→updated med / p90 (n) | source rows |
+|---|---|---|---|---|
+| PDF panel (id contains `PANEL`, or family `UPDF-PANELS`) | 10 / 4 | 206 / 377 (2) | 513 / 1159 (4) | own 10081, 12750; cycle 9448, 10081, 23963, 12750 |
+| PDF panel proxy: all `UPDF*` family (panel work mostly lives inside these) | — / 358 | 22 / 136 (17) | 94 / 725 (315) | cycle e.g. 6997, 6998, 7091, 7078, 7167, 7169–7173 |
+| desc (id contains `DESC`, or family `DESC`/`UPDF-DESC`) | 20 / 19 | not measured (0) | 23 / 325 (11) | cycle 6998, 9511, 9431, 9651, 9565, 65823, 65863, 65903, 65943, 65983, 66023 |
+| REF (family `REF`, or id starts `REF-`) | 64 / 62 | 9 / 9 (1) | 62 / 173 (49) | own 50574; cycle e.g. 12978, 13008, 13018, 13033, 13048, 13058 |
+| gapclose (family `GAPCLOSE`, or id starts `GAPCLOSE`) | 906 / 864 | 9 / 38 (6) | 30 / 210 (554) | own 6291, 6293, 6296, 6875, 10082, 10174; cycle e.g. 5657–5669 |
+
+What this means for the catalog:
+- **Own execution is barely recorded.** Only 9 rows in the whole job system carry front-matter `claimed_at`; explicit body claim stamps give n=2/0/1/6 in the four categories. Claim→updated also includes any wait after claiming, so even those are upper bounds. No category except gapclose can be honestly sized at ≤10 min own work from stamps alone.
+- **gapclose** is the one measured atomic type: own med 9 min (n=6), cycle med 30 min (n=554). It fits a ≤10-min type at the median; p90 (38 own / 210 cycle) is queue and outliers, not the type's size.
+- **PDF panel** literal rows were composite jobs (own med 206 min, n=2), not atomic panel jobs; the UPDF proxy (own med 22, cycle med 94) mixes whole-PDF pieces. A ≤10-min panel type (one panel image, one panel fix) is a new, smaller type with no measured history yet — size it by splitting, then measure.
+- **desc** cycle med 23 min (n=11, p90 325) and **REF** cycle med 62 min (n=49, p90 173) are queue-inclusive; their own-work size is unmeasured (desc n=0, REF n=1 at 9 min).
+- Catalog consequence: every new job type should stamp `claimed_at` at claim and flip `updated` at done, or the next plan round will again have cycle times instead of own-execution times.
