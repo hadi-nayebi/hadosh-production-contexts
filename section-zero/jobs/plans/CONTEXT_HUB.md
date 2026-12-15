@@ -1,12 +1,12 @@
 # CONTEXT HUB — Section Zero (load this first)
 
-Updated 2026-12-14 21:15 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-13 01:07 EST.
+Updated 2026-12-14 21:28 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-13 01:07 EST.
 
 **One file system.** Every lane, chat, worker and Noema reads and writes context on ONE branch:
 `muse/sz-jobs`, folder `section-zero/jobs/plans/` ([open](https://github.com/hadi-nayebi/hadosh-production-contexts/tree/muse/sz-jobs/section-zero/jobs/plans)). Local copy: `~/workspace/section-zero/polish/plans/`.
 
 - Beat files: **217** + 6 alternates — `context/<BEAT>.md`, one per beat, every job appends there
-- Jobs: **7560** files — done 5204 · to review 1 · running 1 · claimed 9 · pending 150 · deferred 1134 · blocked 2 · done-partial 1 · done-skip 1 · duplicate 146 · ineffective 1 · machine-checked 16 · no-change 1 · parked 297 · pending-redo 5 · redo 3 · retired 6 · review-failed 93 · reviewed-effective 11 · reviewed-ineffective 12 · reviewed-ineffective (redo row 6485 CTX-STYLE-ORPHAN-AUDIT-B056-B080-R) 1 · skipped 362 · superseded 90 · waiting-context 1 · withdrawn 12
+- Jobs: **7575** files — done 5205 · to review 6 · claimed 5 · pending 164 · deferred 1134 · blocked 2 · done-partial 1 · done-skip 1 · duplicate 146 · ineffective 1 · machine-checked 16 · no-change 1 · parked 297 · pending-redo 5 · redo 3 · retired 6 · review-failed 93 · reviewed-effective 11 · reviewed-ineffective 12 · reviewed-ineffective (redo row 6485 CTX-STYLE-ORPHAN-AUDIT-B056-B080-R) 1 · skipped 362 · superseded 90 · waiting-context 1 · withdrawn 12
 - Ready to plan: **120 / 217** beats · average completeness 55.7%
 - Noema findings folded in: 127 beat files have a `## NOEMA` section (raw, unreviewed)
 - Still open: Noema job docs shared on `muse/sz-noema-ctx` (836 text files only there, N-SHARE 19:29, head 8c45088 21:14) — OPEN: integrate into sz-jobs; B035 pulse change in tag `archive/muse-sz-noema-earlier-b031-035`; text files only on muse/sz-noema-ctx
@@ -87,14 +87,14 @@ Each lane writes ONLY to sz-jobs (via `context/jobcommit.py`), never to its own 
 |---|---|---|---|---|---|---|---|
 | 1 | Opening | B001–B008 | 8/8 | 91 | 8 | 0 | C3-MIGRATE-U01 (17:47) |
 | 2 | 1D | B009–B020 | 12/12 | 92 | 12 | 0 | C3-MIGRATE-U02 (17:01) |
-| 3 | 2D | B021–B035 | 15/15 | 92 | 15 | 0 | C3-MIGRATE-U03 (21:03) |
-| 4 | 3D | B036–B048 | 13/13 | 99 | 13 | 0 | FIX-U04-CONSOL-V4-2043 (20:47) |
-| 5 | Computer · local space | B049–B051 | 3/3 | 100 | 3 | 0 | FILM-U05-B051-ORBIT (20:03) |
+| 3 | 2D | B021–B035 | 15/15 | 92 | 15 | 0 | UPDF-U03-TRANSCRIPT-1913 (21:19) |
+| 4 | 3D | B036–B048 | 13/13 | 99 | 13 | 0 | FILM-U04-B048-DOT-LEGIBLE-R (21:29) |
+| 5 | Computer · local space | B049–B051 | 3/3 | 100 | 3 | 0 | LAYER-BG-U05 (21:19) |
 | 6 | Fan + 4th dimension | B052–B054 | 3/3 | 100 | 3 | 0 | FILM-U05-B052-SWING-ROOM (20:03) |
 | 7 | Boatness | B055–B055 | 1/1 | 100 | 1 | 0 | ESC-ANCHOR-ABSENT-0900 (09:32) |
 | 8 | Back to local space · purpose | B056–B064 | 9/9 | 100 | 9 | 0 | CONVERGE-2105-1214 (21:07) |
 | 9 | House tour | B065–B077 | 12/12 | 100 | 12 | 0 | DASH-TERM-2016 (21:07) |
-| 10 | Sphere | B078–B082c | 9/9 | 100 | 9 | 0 | UPDF-U07-V6-FRESH-2043 (21:15) |
+| 10 | Sphere | B078–B082c | 9/9 | 100 | 9 | 0 | UPDF-U07-V6-FRESH-2043 (21:20) |
 | 11 | Back to a 13-arrow view → another space | B082d–B082d | 1/1 | 100 | 1 | 0 | ATOM-B082D-PULSE (12:31) |
 | 12 | Language space | B083–B094 | 17/17 | 100 | 17 | 0 | TX-U10-LOCK (21:05) |
 | 13 | Back to the sphere · clusters | B094a–B094d | 4/4 | 100 | 4 | 0 | LAYER-B094c-5 (11:42) |
@@ -132,16 +132,16 @@ Last 20 commits on sz-jobs (cached 2026-12-13 01:07 EST):
 
 Recently finished locally:
 
+- 21:21 TLDR-2112-1214 (ALL, done)
+- 21:20 UPDF-U07-V6-FRESH-2043 (B079, done-unreviewed)
+- 21:20 REF-REFRESH-2043 (GEN, done-unreviewed)
+- 21:20 CTXREV-2113-1214 (ALL, done-unreviewed)
+- 21:20 GATE-ESCACK-GHOST-2043 (GEN, done-unreviewed)
+- 21:20 GATE-DUP-TERMINAL-2113 (GEN, done-unreviewed)
+- 21:19 LAYER-BG-U05 (B049, done)
+- 21:19 UPDF-U03-TRANSCRIPT-1913 (B034-B035, done)
 - 21:07 DASH-TERM-2016 (B067, done)
 - 21:07 MANIFESTO-2100-1214 (ALL, done)
-- 21:07 CONVERGE-2105-1214 (B062, done)
-- 21:06 SLOT-CAMERA-U06 (B059.1, done)
-- 21:05 TX-U10-LOCK (B087, done)
-- 21:03 C3-MIGRATE-U03 (B022, done)
-- 21:03 TX-U09-LOCK (B083, done)
-- 20:59 DASH-TERM-1927 (GEN, done)
-- 20:54 TLDR-2027-1214 (ALL, done)
-- 20:47 FIX-STAGE-CUE0-1938 (B040, done)
 
 ## Cross-project
 

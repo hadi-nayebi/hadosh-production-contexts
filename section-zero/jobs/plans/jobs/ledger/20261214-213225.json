@@ -1,0 +1,202 @@
+[
+ {
+  "job_id": "TLDR-2112-1214",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/NOEMA_NEXT.md",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "jobs/ctx/61223.md",
+   "jobs/ctx/62028.md",
+   "jobs/ctx/62075.md",
+   "jobs/ctx/62122.md",
+   "jobs/ctx/62242.md"
+  ],
+  "lines_added": 1599,
+  "lines_removed": 659,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "16 row repairs + 3 gate rows, backlog4 NORMAL",
+  "enqueued_at": 1797301310.495795
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-2045-N1610",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/62289.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-14 21:57 EST",
+  "enqueued_at": 1797301668.9308174
+ },
+ {
+  "job_id": "ESC-ALARM-DASH-FLAG-20261214-2044-2",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/62336.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane dispatcher dl 2026-12-14 21:57 EST",
+  "enqueued_at": 1797301669.9697168
+ },
+ {
+  "job_id": "ESC-ALARM-TLDR-20261214-2032",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/62383.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-14 21:57 EST",
+  "enqueued_at": 1797301670.960974
+ },
+ {
+  "job_id": "ESC-CLAIMED-PASTDL-ESC-ALARM-LIAISON-0910-1016",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/62430.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-14 21:57 EST",
+  "enqueued_at": 1797301671.971073
+ },
+ {
+  "job_id": "ESC-CLAIMED-PASTDL-ESC-ALARM-LEARNING-20261214-2019",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/62524.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-14 21:57 EST",
+  "enqueued_at": 1797301674.380043
+ },
+ {
+  "job_id": "ESC-CLAIMED-PASTDL-ESC-ALARM-TEAMWORK-ORCH-20261214-2016BB",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/62571.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-14 21:57 EST",
+  "enqueued_at": 1797301675.3850203
+ },
+ {
+  "job_id": "ESC-CLAIMED-PASTDL-ESC-ALARM-LIAISON-20261214-2014",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/62618.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-14 21:57 EST",
+  "enqueued_at": 1797301676.3729303
+ },
+ {
+  "job_id": "ESC-CLAIMED-PASTDL-ESC-ALARM-LIAISON-ESC-2014-N1605",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/62665.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-14 21:57 EST",
+  "enqueued_at": 1797301677.4777393
+ },
+ {
+  "job_id": "ESC-ALARM-TEAMWORK-ORCH-20261214-2016BB",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-ALARM-TEAMWORK-ORCH-20261214-2016BB.md",
+   "jobs/ctx/61626.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-ALARM-TEAMWORK-ORCH-20261214-2016BB.md": [
+    0,
+    520
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "row 61626 ESC ack verified already acked by main HQ.json:7859 hq-ack-tldr2057-1214 citing teamwork-orch-20261214-2016bb; done-unreviewed",
+  "enqueued_at": 1797301822.0420463
+ },
+ {
+  "job_id": "SYNC-MERGE-2132",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/32724.md",
+   "jobs/ctx/53008.md",
+   "jobs/ctx/56479.md",
+   "jobs/ctx/58946.md",
+   "jobs/ctx/61445.md",
+   "jobs/ctx/61532.md",
+   "jobs/ctx/61807.md"
+  ],
+  "lines_added": 47,
+  "lines_removed": 16,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 7 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2132",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json"
+  ],
+  "lines_added": 15,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
