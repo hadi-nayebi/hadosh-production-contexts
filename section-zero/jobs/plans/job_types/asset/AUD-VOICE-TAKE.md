@@ -22,6 +22,9 @@ reviewer: non-maker
 review_method: "sample 5 claims from report; pass only if <=1/5 wrong, with evidence"
 film_or_system: film
 skills_to_load: []
+requires_standards: []
+instance_fill: [objective, source, scope, target_files, target_paths]
+written_by: Noema
 instance_id: ""
 type_version: ""
 lifecycle: ""
@@ -47,9 +50,9 @@ reviewer_writer: Ravi
 # AUD-VOICE-TAKE — One beat voice take
 ## 1. Start
 One beat voice take. Ready when: transcript locked. Missing/sha-mismatch source: HELD held_on exact input, seal BLOCKED, take other work.
-## 2. Context gathering
+## 2. Context
 Instance front matter; producer outputs for depends_on; unit transcript/PDF context; Hadi ARC/walkthrough; standards; template/lifecycle. Nothing else needed.
-## 3. Steps (timed)
+## 3. Steps
 1. Claim fresh-head first-commit-wins, claimed_by/at commit before work. (~1 min)
 2. generate/record take; duration; voice identity check Ravi-only zero. (~4 min)
 3. Seal final commit, remote readback, one-line inbox note. (~1 min)

@@ -22,6 +22,9 @@ reviewer: non-maker
 review_method: "sample 5 claims; pass <=1/5 wrong with evidence"
 film_or_system: system
 skills_to_load: []
+requires_standards: []
+instance_fill: [objective, source, scope, target_files, target_paths]
+written_by: Noema
 instance_id: ""
 type_version: ""
 lifecycle: ""
@@ -47,9 +50,9 @@ reviewer_writer: Ravi
 # TLDR-NOEMA — Noema lead orchestrator wake
 ## 1. Start
 Noema lead orchestrator wake. Ready when clock wake. No quiet wake: minimal prefixed response always.
-## 2. Context gathering
+## 2. Context
 Previous TLDRs, owed list with ages, fresh lead inbox, lane queues/backlog/lag dials, assignment/template state.
-## 3. Steps (timed)
+## 3. Steps
 1. Run orch_wake/lane_wake scripts filter/pick/inject; kill-scan readiness. (~2 min)
 2. plan vs actual, exceptions, create/refill lane jobs to water marks, answer Ravi newest, allocate lanes seesaw. (~7 min)
 3. Report last: prefixed TLDR + newly generated audio spoken for listening, written links/ids. (~1 min)
