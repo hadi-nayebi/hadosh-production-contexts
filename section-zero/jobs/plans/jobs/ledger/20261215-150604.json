@@ -1,0 +1,221 @@
+[
+ {
+  "job_id": "REV-1502-w1g",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/FINAL-CAPTURE.review.v5.lock",
+   "job_types/_reviews/FINAL-CAPTURE-ravi-r5.md",
+   "jobs/ctx/REV-1502-w1g.md"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Ravi review FINAL-CAPTURE r5 v5: change",
+  "enqueued_at": 1797364959.4479492
+ },
+ {
+  "job_id": "TLDR-1449o",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-827.md",
+   "jobs/ctx/TLDR-1449o.md"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Ravi->Noema wake 1449 consolidated",
+  "enqueued_at": 1797364963.722867
+ },
+ {
+  "job_id": "REV-1502-w4g",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/OPS-PLAN-DAY.review.v5.lock",
+   "job_types/_reviews/OPS-PLAN-DAY-ravi-r5.md",
+   "jobs/ctx/REV-1502-w4g.md"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Ravi review OPS-PLAN-DAY r5 v5: accept",
+  "enqueued_at": 1797364969.033105
+ },
+ {
+  "job_id": "REV-1503-w2h",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PUBLISH-PACK.review.v6.lock",
+   "job_types/_reviews/PUBLISH-PACK-ravi-r5.md",
+   "jobs/ctx/REV-1503-w2h.md"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Ravi review PUBLISH-PACK r5 v6: accept",
+  "enqueued_at": 1797364996.4277241
+ },
+ {
+  "job_id": "REV-1503-w4h",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/OPS-INSTANCE-CREATE.review.v4.lock",
+   "job_types/_reviews/OPS-INSTANCE-CREATE-ravi-r4.md",
+   "jobs/ctx/REV-1503-w4h.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Ravi review OPS-INSTANCE-CREATE r4 v4: accept",
+  "enqueued_at": 1797365024.2835073
+ },
+ {
+  "job_id": "TOD-1503",
+  "author": "ravi",
+  "files": [
+   "hq/time_audit.py",
+   "hq/time_of_day.py",
+   "jobs/ctx/TOD-1503.md"
+  ],
+  "deletes": [],
+  "lines_added": 72,
+  "lines_removed": 22,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "time_audit: plan-first buckets CATALOG/SYSTEM; prep sprint is catalog work, not reporting (88% artifact)",
+  "enqueued_at": 1797365026.9760616
+ },
+ {
+  "job_id": "TLDR-1449p",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/BEAT-TEXT-FILL.review.v4.lock",
+   "job_types/_reviews/BEAT-TEXT-FILL-ravi-r4.md",
+   "jobs/ctx/TLDR-1449p.md"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "BEAT-TEXT-FILL v5 review r4 accept",
+  "enqueued_at": 1797365063.5908358
+ },
+ {
+  "job_id": "REV-1504-w4i",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/OPS-INFRA-REPAIR.review.v4.lock",
+   "job_types/_reviews/OPS-INFRA-REPAIR-ravi-r4.md",
+   "jobs/ctx/REV-1504-w4i.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Ravi review OPS-INFRA-REPAIR r4 v4: accept",
+  "enqueued_at": 1797365075.2844985
+ },
+ {
+  "job_id": "TLDR-1449q",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/UNIT-PDF.fix.v7.lock",
+   "job_types/_writer/specs_ravi_unitpdf_tldr1449_fix.json",
+   "job_types/pdf/UNIT-PDF.md",
+   "jobs/ctx/TLDR-1449q.md"
+  ],
+  "deletes": [],
+  "lines_added": 131,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "UNIT-PDF v8 expect-ids-from scene-lines",
+  "enqueued_at": 1797365080.3297124
+ },
+ {
+  "job_id": "REV-1504-w3l",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/VID-FIND.review.v5.lock",
+   "job_types/_reviews/VID-FIND-ravi-r5.md",
+   "jobs/ctx/REV-1504-w3l.md"
+  ],
+  "deletes": [],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Ravi review VID-FIND r5 v5: change",
+  "enqueued_at": 1797365098.1847603
+ },
+ {
+  "job_id": "REV-1505-w4j",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/OPS-LIAISON-SWEEP.review.v4.lock",
+   "job_types/_reviews/OPS-LIAISON-SWEEP-ravi-r4.md",
+   "jobs/ctx/REV-1505-w4j.md"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Ravi review OPS-LIAISON-SWEEP r4 v4: change",
+  "enqueued_at": 1797365117.8446631
+ },
+ {
+  "job_id": "TLDR-1449r",
+  "author": "ravi",
+  "files": [
+   "core/jobs/stamp_check.py",
+   "job_types/_claims/locks/PDF-STAMP80.fix.v4.lock",
+   "job_types/_plan_jobs/HARDENING.md",
+   "job_types/_writer/specs_ravi_pdfstamp80_tldr1449_fix.json",
+   "job_types/pdf/PDF-STAMP80.md",
+   "jobs/ctx/TLDR-1449r.md"
+  ],
+  "deletes": [],
+  "lines_added": 232,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "PDF-STAMP80 v5 packet pin + pdf-note",
+  "enqueued_at": 1797365122.979876
+ }
+]

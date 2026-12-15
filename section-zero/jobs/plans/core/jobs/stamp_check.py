@@ -479,6 +479,29 @@ def cmd_unit_note(path, instance, unit_file, sha, stage):
     return 0
 
 
+def cmd_pdf_note(path, instance, stamps, sha, stage):
+    # Noema PDF-STAMP80 r4 d5: note duplicate score -5/999 + rejected result
+    # passed; pdf side had no unit-note equivalent. Bind to the STAMPS row.
+    where = f"pdf-note {os.path.basename(path)}"
+    need(os.path.isfile(path) and os.path.getsize(path) > 0, f"{where}: missing or empty")
+    need(SHA_RE["pdf"].match(sha), f"{where}: sha {sha!r} not a full sha256")
+    text = open(path).read(); vals = {}
+    for k in ("instance", "verdict", "sha", "score"):
+        hits = re.findall(rf"^{k}:[ \t]*(\S.*?)\s*$", text, re.M)
+        need(len(hits) == 1, f"{where}: `{k}:` present {len(hits)} times, want exactly 1")
+        vals[k] = hits[0]
+    need(vals["instance"] == instance, f"{where}: instance {vals['instance']!r} != {instance!r}")
+    rows = [r for r in verdict_rows(open(stamps).read(), where)
+            if r.get("sha256") == sha and r.get("stage") == stage]
+    need(rows, f"{where}: no STAMPS row for sha stage {stage} (note announces a verdict that never happened)")
+    e = rows[-1]
+    need(vals["sha"] == sha, f"{where}: note sha != {sha}")
+    need(vals["verdict"] == e.get("verdict"), f"{where}: note verdict {vals['verdict']!r} != STAMPS verdict {e.get('verdict')!r}")
+    need(re.fullmatch(r"\d{1,3}", vals["score"]) and int(vals["score"]) == e.get("score"),
+         f"{where}: note score {vals['score']!r} != STAMPS score {e.get('score')!r}")
+    return 0
+
+
 def newest_ref(path):
     if path.endswith(".json"):
         log = approval_of(path).get("log") or []
@@ -626,6 +649,14 @@ def selftest():
         # duplicate header key refuses (score 3 then 85 last-wins)
         W("u/" + fbn, fbtext(S, 80, 85, "REJECT", ref).replace("score: 85", "score: 3\nscore: 85"))
         run(["feedback", "--file", os.path.join(T, "u/" + fbn)], 1)
+        # Noema PDF-STAMP80 r4: pdf-note binds score/verdict, duplicates refuse
+        W("u/STAMPS.md", hdr + rj85)
+        pn = W("u/pdf-note.md", f"instance: J-1\nverdict: REJECT\nsha: {S}\nscore: 85\nresult: rejected badly\n")
+        run(["pdf-note", "--file", pn, "--instance", "J-1", "--stamps", st, "--sha", S, "--stage", "80"], 0)
+        W("u/pdf-note.md", f"instance: J-1\nverdict: REJECT\nsha: {S}\nscore: -5\nscore: 999\nresult: rejected badly\n")
+        run(["pdf-note", "--file", pn, "--instance", "J-1", "--stamps", st, "--sha", S, "--stage", "80"], 1)
+        W("u/pdf-note.md", f"instance: J-1\nverdict: STAMP\nsha: {S}\nscore: 85\nresult: stamped ok\n")
+        run(["pdf-note", "--file", pn, "--instance", "J-1", "--stamps", st, "--sha", S, "--stage", "80"], 1)
         # trailer
         W("u/" + fbn, fbtext(S, 80, 82, "STAMP", ref)); W("u/STAMPS.md", hdr + row)
         sh("add", "-A"); sh("commit", "-q", "-m", "stamp\n\nJob-Type: PDF-STAMP80@v3\nHadi-Ref: wrong-ref-000001"); run(["trailer", "--base-rev", base, "--file", st], 1)
@@ -805,6 +836,9 @@ def main(argv):
     x = s.add_parser("unit-note"); x.add_argument("--file", required=True); x.add_argument("--instance", required=True)
     x.add_argument("--unit-file", required=True); x.add_argument("--sha", required=True)
     x.add_argument("--stage", type=int, choices=[80, 100], required=True)
+    x = s.add_parser("pdf-note"); x.add_argument("--file", required=True); x.add_argument("--instance", required=True)
+    x.add_argument("--stamps", required=True); x.add_argument("--sha", required=True)
+    x.add_argument("--stage", type=int, choices=[80, 100], required=True)
     x = s.add_parser("trailer"); x.add_argument("--base-rev", required=True); x.add_argument("--file", required=True)
     x = s.add_parser("shared-copy")
     for k in ("--src", "--dest", "--manifest", "--changelog", "--sha", "--base-rev", "--stamps"):
@@ -823,6 +857,7 @@ def main(argv):
         if a.cmd == "feedback": return cmd_feedback(a.file)
         if a.cmd == "packet": return cmd_packet(a.file, a.kind, a.sha, a.max_questions, a.stage, a.score_file)
         if a.cmd == "unit-note": return cmd_unit_note(a.file, a.instance, a.unit_file, a.sha, a.stage)
+        if a.cmd == "pdf-note": return cmd_pdf_note(a.file, a.instance, a.stamps, a.sha, a.stage)
         if a.cmd == "trailer": return cmd_trailer(a)
         if a.cmd == "shared-copy": return cmd_shared_copy(a)
         if a.cmd == "lock-guard": return cmd_lock_guard(a.before, a.after, a.allow)

@@ -8,7 +8,7 @@ Step 1  python3 hq/time_of_day.py sql --seq S --page N   -> prints a db-tool SEL
 Step 2  python3 hq/time_of_day.py report [--pages $G/time_audit/day_p*.json]
         -> appends 'Last hour' + 'Day 08:00→now' blocks to hq/TIME_LEDGER.md (history, never
         overwritten) + TIME_LEDGER_HISTORY.jsonl, and prints the short manifesto section.
-Classification = time_audit.py rules (unchanged). Main-chat wall clock only; workers are parallel.
+Classification = time_audit.py plan-first buckets (2026-12-15): CATALOG (types/reviews/fixes/gates/claims; prep sprint), SYSTEM (pusher/queue/cron/dashboard build), REPORTING (TLDR/manifesto/dashboard reports, notes, voice), FILM (live-film changes). Main-chat wall clock only; workers are parallel.
 """
 import sys, os, glob, json, subprocess
 from datetime import datetime, timedelta

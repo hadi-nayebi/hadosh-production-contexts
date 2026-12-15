@@ -25,19 +25,26 @@ except Exception:  # pragma: no cover
     TZ = timezone(timedelta(hours=-5))
 
 # ============================ RULES (printed into the ledger) ============================
-CATEGORIES = ["FILM", "SUPERVISE", "COMMS-PLUMBING", "REPORTING", "SIDE-QUEST", "SPIRAL", "IDLE"]
+# Plan-first stage (2026-12-15): catalog work is the critical path, not supervision/reporting.
+# CATALOG = job-type files, reviews, owner fixes, gate/checker scripts, claims, manifest.
+# SYSTEM = pusher/queue/cron repair, dashboard build. REPORTING = TLDR/manifesto/dashboard
+# reports, inbox notes, voice notes. FILM = live-film changes. Old names kept where unchanged.
+CATEGORIES = ["CATALOG", "FILM", "SYSTEM", "SUPERVISE", "COMMS-PLUMBING", "REPORTING", "SIDE-QUEST", "SPIRAL", "IDLE"]
 
 # Budget per 60-min hour from plans/hq/PLAN.md (45 critical path / 10 supervision / 5 side quests).
 # REPORTING is counted inside the supervision 10; COMMS-PLUMBING inside the side-quest 5;
 # SPIRAL and IDLE have no budget (any minute of SPIRAL is a deviation).
-BUDGET = {"FILM": 45, "SUPERVISE+REPORTING": 10, "SIDE-QUEST+COMMS-PLUMBING": 5, "SPIRAL": 0}
-BUDGET_GROUPS = {"FILM": ["FILM"], "SUPERVISE+REPORTING": ["SUPERVISE", "REPORTING"],
-                 "SIDE-QUEST+COMMS-PLUMBING": ["SIDE-QUEST", "COMMS-PLUMBING"], "SPIRAL": ["SPIRAL"]}
+BUDGET = {"CATALOG+FILM": 45, "SUPERVISE+REPORTING": 10, "SYSTEM+SIDE-QUEST+COMMS-PLUMBING": 5, "SPIRAL": 0}
+BUDGET_GROUPS = {"CATALOG+FILM": ["CATALOG", "FILM"], "SUPERVISE+REPORTING": ["SUPERVISE", "REPORTING"],
+                 "SYSTEM+SIDE-QUEST+COMMS-PLUMBING": ["SYSTEM", "SIDE-QUEST", "COMMS-PLUMBING"], "SPIRAL": ["SPIRAL"]}
 OFF_BUDGET_MIN = 15  # an hour whose |actual-plan| summed over groups exceeds this needs a named cause
 
 # Rule 1. Scheduled-job deliveries take the job's category (unless rule 3 makes them SPIRAL).
 CRON_CATEGORY = {
-    "sz-tldr-5min": "REPORTING", "sz-manifesto-hourly": "REPORTING",
+    # sz-tldr-5min is the prep sprint since 2026-12-15 11:57: ~25-min catalog work blocks,
+    # report is its last line. Bucketing it REPORTING made 88% of 2026-12-15 "reporting".
+    "sz-tldr-5min": "CATALOG", "sz-manifesto-hourly": "REPORTING",
+    "sz-dashboard-30min": "REPORTING",
     "sz-context-converge": "REPORTING", "sz-noema-liaison": "REPORTING",
     "sz-dispatch-5min": "SUPERVISE", "sz-noema-mailbox-switch-check": "COMMS-PLUMBING",
 }
@@ -46,14 +53,20 @@ CRON_CATEGORY = {
 # (trigger text + trigger body + reply + heads of subagents it spawned), lowercased.
 # Ties go to the earlier thread in this list. The thread decides the category.
 THREADS = [
-    ("Job-type catalog / deep review (plan-first critical path)", "SUPERVISE",
-     ["catalog", "job type", "job-type", "deep review", "review_check", "check_types", "asset_checks",
-      "type file", "_reviews", "round that changes nothing", "ready-for-planning"]),
+    ("Job-type catalog / deep review (plan-first critical path)", "CATALOG",
+     ["catalog", "job type", "job-type", "job_types", "deep review", "review_check", "check_types",
+      "producer_check", "review_census", "asset_checks", "type file", "_reviews", "claim.py",
+      "claims", "gate script", "checker", "planted", "verdict", "accepted", "convergence",
+      "manifest", "assignment.md", "standards", "round that changes nothing", "ready-for-planning",
+      "owner fix", "deliverable"]),
+    ("System: pusher / queue / cron repair / dashboard build", "SYSTEM",
+     ["pusher", "jobcommit", "queue repair", "cron body", "cron repair", "draw.py", "compute.py",
+      "dashboard panel", "burn-up", "work vs paperwork", "storage", "shared pack", "license"]),
     ("Noema channel (Drive/git/email/approval cards)", "COMMS-PLUMBING",
      ["mailbox", "drive limit", "email", "e-mail", "muse mail", "muse_mail", "approval card", "card",
-      "approve every reply", "reply approval", "always allow", "trusted", "inbox_ravi", "inbox_noema",
-      "git wording", "channel", "proactive", "bug report", "noema-hn", "ravi-hn", "append-only",
-      "talk to noema in git", "switch to git", "mail ", "communicat", "noima", "cannot pull", "in git",
+      "approve every reply", "reply approval", "always allow", "trusted",
+      "git wording", "proactive", "bug report", "noema-hn", "ravi-hn", "append-only",
+      "talk to noema in git", "switch to git", "mail ", "communicat", "noima", "cannot pull",
       "talk to noema", "liaison"]),
     ("Slot machine look / renders", "FILM",
      ["slot", "blender", "mock-up", "mockup", "collage", "render", "aesthetic", "8/10", "6 out of 10"]),
@@ -69,17 +82,18 @@ THREADS = [
      ["bottleneck", "parked", "hold", "time limit", "job limit", "timed out", "diagnos",
       "background jobs are parked", "my jobs"]),
     ("Noema queue / rows / lanes", "SUPERVISE",
-     ["queue", "lane", "row 2400", "2400", "claim", "takeover", "noema's lane", "rows to noema", "nudge",
+     ["queue", "lane", "row 2400", "2400", "takeover", "noema's lane", "rows to noema", "nudge",
       "side chat", "prefix", "supervisor", "dispatcher"]),
     ("Rule layers (soul/identity/stale instructions)", "SIDE-QUEST",
      ["soul", "identity", "stale instruction", "agents rule", "mistakes", "learned", "mature", "80"]),
     ("Planning / time allocation", "SIDE-QUEST",
      ["time allocation", "plan ahead", "multi day", "multi-day", "spiral", "allocate time", "consent",
       "plan for the week", "days ahead", "weird plan"]),
-    ("Pusher / storage / shared pack / misc", "SIDE-QUEST",
-     ["pusher", "storage", "shared pack", "license", "github"]),
-    ("TLDR / manifesto / charts", "REPORTING",
-     ["tldr", "manifesto", "chart", "legible", "image more", "report", "times of day", "minimal"]),
+    ("Misc / github", "SIDE-QUEST",
+     ["github"]),
+    ("TLDR / manifesto / notes / voice", "REPORTING",
+     ["tldr", "manifesto", "chart", "legible", "image more", "times of day", "minimal",
+      "voice note", "inbox note", "inbox_ravi", "inbox_noema", "time of day", "time_of_day"]),
 ]
 
 # Rule 3. SPIRAL = a turn that corrects or redoes an earlier turn's claim on the same topic:
@@ -404,7 +418,7 @@ def selftest():
         {"turn_no": 2, "start_epoch": T(20), "end_epoch": T(30), "trigger_role": "user",
          "trigger_text": "the slot render is wrong again", "reply_text": "you're right, slot redo"},   # SPIRAL 10
         {"turn_no": 3, "start_epoch": T(30), "end_epoch": T(36), "trigger_role": "developer",
-         "trigger_text": "job_id: sz-tldr-5min run", "trigger_body": "tldr done", "reply_text": "TLDR"},  # REPORTING 6
+         "trigger_text": "job_id: sz-tldr-5min run", "trigger_body": "tldr done", "reply_text": "TLDR"},  # CATALOG 6 (prep sprint)
         {"turn_no": 4, "start_epoch": T(36), "end_epoch": T(42), "trigger_role": "user",
          "trigger_text": "email approval card to noema", "reply_text": "mailbox fixed"},             # COMMS 6
         {"turn_no": 5, "start_epoch": T(42), "end_epoch": T(45), "trigger_role": "developer",
@@ -420,23 +434,47 @@ def selftest():
     spawns = [{"child": "x", "c_at": T(5), "done_at": T(65), "head": "slot machine render v2"}]
     classify(turns, spawns)
     cats = [t["category"] for t in turns]
-    assert cats == ["FILM", "SPIRAL", "REPORTING", "COMMS-PLUMBING", "SUPERVISE", "SUPERVISE", "SIDE-QUEST", "SPIRAL"], cats
+    assert cats == ["FILM", "SPIRAL", "CATALOG", "COMMS-PLUMBING", "SUPERVISE", "SUPERVISE", "SIDE-QUEST", "SPIRAL"], cats  # turn 3 = prep sprint -> CATALOG
     today, hours = ledger(turns, base, T(120), spawns)
     h10 = [h for h in hours if h["hour"].endswith("10:00")][0]
     h11 = [h for h in hours if h["hour"].endswith("11:00")][0]
-    exp10 = {"FILM": 33.3, "SPIRAL": 16.7, "REPORTING": 10.0, "COMMS-PLUMBING": 10.0, "SUPERVISE": 5.0, "IDLE": 25.0, "SIDE-QUEST": 0.0}
+    exp10 = {"FILM": 33.3, "SPIRAL": 16.7, "CATALOG": 10.0, "REPORTING": 0.0, "COMMS-PLUMBING": 10.0, "SUPERVISE": 5.0, "IDLE": 25.0, "SIDE-QUEST": 0.0}
     for c, v in exp10.items():
         assert h10["pct"][c] == v, (c, h10["pct"][c], v)
     exp11 = {"SUPERVISE": 50.0, "SIDE-QUEST": 5.0, "SPIRAL": 10.0, "IDLE": 35.0, "FILM": 0.0}
     for c, v in exp11.items():
         assert h11["pct"][c] == v, ("h11", c, h11["pct"][c], v)
-    assert h10["plan_vs_actual"]["FILM"]["delta_min"] == -25.0
+    assert h10["plan_vs_actual"]["CATALOG+FILM"]["delta_min"] == -19.0  # FILM 20 + CATALOG 6 vs plan 45
     assert h10["needs_named_cause"] is True
     assert h10["spiral_top3"][0]["thread"].startswith("Slot machine")
     assert today["spiral_min"] == 16.0, today["spiral_min"]
     assert today["minutes"]["IDLE"] == 36.0, today["minutes"]["IDLE"]   # 45-70 (25) + 109-120 (11)
     assert today["worker_min_by_category"]["FILM"] == 60.0
-    print("SELFTEST PASS: 8 planted turns, categories + hourly % + plan deltas + spiral threads + worker minutes asserted")
+    # Planted plan-first rows (2026-12-15 re-bucket): review commit, TLDR report,
+    # pusher fix, live-film commit, sprint delivery.
+    planted = [
+        {"turn_no": 101, "start_epoch": T(200), "end_epoch": T(210), "trigger_role": "developer",
+         "trigger_src": "runtime.subagent_progress",
+         "trigger_body": "review landed job_types/_reviews/PDF-ASSEMBLE-ravi-r6.md verdict change, claim.py lock, check_types 0 defects",
+         "reply_text": "catalog review committed"},                                            # CATALOG
+        {"turn_no": 102, "start_epoch": T(210), "end_epoch": T(215), "trigger_role": "developer",
+         "trigger_text": "job_id: sz-manifesto-hourly", "trigger_body": "manifesto",
+         "reply_text": "[TLDR] manifesto report, voice note attached"},                        # REPORTING
+        {"turn_no": 103, "start_epoch": T(215), "end_epoch": T(225), "trigger_role": "developer",
+         "trigger_src": "runtime.subagent_progress",
+         "trigger_body": "pusher repair: jobcommit queue wedged, cron body fixed",
+         "reply_text": "pusher draining again"},                                               # SYSTEM
+        {"turn_no": 104, "start_epoch": T(225), "end_epoch": T(240), "trigger_role": "user",
+         "trigger_text": "live film: slot machine render in the player",
+         "reply_text": "slot render live in player"},                                          # FILM
+        {"turn_no": 105, "start_epoch": T(240), "end_epoch": T(265), "trigger_role": "developer",
+         "trigger_text": "job_id: sz-tldr-5min", "trigger_body": "[TLDR] sprint report",
+         "reply_text": "reviews and owner fixes landed"},                                      # CATALOG (sprint)
+    ]
+    classify(planted, [])
+    pcats = [t["category"] for t in planted]
+    assert pcats == ["CATALOG", "REPORTING", "SYSTEM", "FILM", "CATALOG"], pcats
+    print("SELFTEST PASS: 8 planted turns + 5 plan-first rows (CATALOG/REPORTING/SYSTEM/FILM/sprint), categories + hourly % + plan deltas + spiral threads + worker minutes asserted")
 
 
 def main():
