@@ -3,7 +3,7 @@ type_id: PDF-FRESH-CHECK
 title: "Independently score one exact PDF sha against the standards"
 group: pdf
 subgroup: pdf-80-path
-version: 6
+version: 7
 status: draft-for-review
 kind: atomic
 children: []
@@ -67,25 +67,25 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 ## 2. Context gathering (before any change)
 1. the PDF itself, every page rendered with `pdftoppm -r 100 -png <pdf>` into scratch (never committed)
 2. the unit transcript at its pinned sha
-3. video standards{} transcript + visual + structure at the pinned sha: list every standard id of the three groups, each gets one verdict; structure fresh_standard_weight names the standard-verdict weight (missing or non-positive = STOP)
+3. video standards{} transcript + visual + structure at the pinned sha: list every standard id of the three groups, each gets one verdict; structure fresh_standard_weight names the standard-verdict weight (missing, non-positive or duplicated = STOP)
 
 ## 3. Steps (stamp each step's start time in the job file)
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
 2. Render every page; for each panel write `- <panel id> p<page> PASS|FAIL: <what you see, at least 3 distinct words; the truth of the description is reviewer judgment, format-checked only>` under `## Panels` (4 min; sized for pages × panels_per_page panels; a PDF that does not fit means the unit is mis-sized: seal BLOCKED with the page count).
-3. Under `## Standards` write `- <id> PASS|FAIL p<n>: <evidence, at least 3 distinct words; reviewer judgment, format-checked only>` for every standard id of the three groups; under `## Panels without a visual` list those panels (each FAIL above) or `none` (3 min).
+3. Under `## Standards` write `- <id> PASS|FAIL p<n>: <evidence, at least 3 distinct words; reviewer judgment, format-checked only>` for every standard id of the three groups; under `## Panels without a visual` list those panels (each FAIL above) or `none` alone, never both; the report is exactly sha256 first line then ## Standards, ## Panels, ## Panels without a visual — no extra section, no prose outside (3 min).
 4. Put `sha256: <full sha>` on the first line of fresh_check_<sha>.md; write fresh_status_<sha>.json with sha256_checked, done = weighted PASS share (standard verdicts weigh structure fresh_standard_weight, panel verdicts weigh 1, 3 decimals — many easy panel PASSes cannot dilute a standard FAIL), off = FAIL ids as `std:<id>` / `panel:<id>`; run the blind, report and status checks until all exit 0 (1 min).
 5. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Commit touches exactly `target_files`; the JSON diff stays inside `target_paths` plus `may_create_paths`.
-- blind check exit 0: chain_makers filled and verified complete against the job instance registry (every PDF-ASSEMBLE/PDF-RAISE10/PDF-APPLY maker for this unit is listed, sealed or unsealed (only dead lifecycles excluded); omitting an unsealed producer refuses), checker not in it, registry producer instances that are unreadable, maker-empty or scope.unit-mismatched refuse instead of being skipped, source exactly the minted pdf/transcript/video_json paths+shas
-- report check exit 0: full sha named, every standard id of the groups has one verdict with pages inside the PDF, sha256 exactly one line and first, no duplicate Standards/Panels/Panels-without-a-visual sections, duplicate standard ids across groups refuse, panel ids and pages exactly equal PDF-SEGMENT segments.json at the pinned segments_sha with positive-integer pages (invented panel_list refuses), every page has a described panel with a verdict, panels without a visual listed and FAIL, each description/evidence at least 3 distinct words (substance truth is reviewer-only, sampled by the lead)
-- status check exit 0: sha256_checked is the full PDF sha, strict JSON (duplicate keys and unknown keys refuse, shape sha256_checked/done/off), done a number 0..1 equal to the weighted PASS share (fresh_standard_weight per standard verdict, 1 per panel; missing weight = STOP), off equal to the FAIL ids, and pdfscore takes this file for this sha when it is the newest PDF
-- submit note bound by pdf_fresh_check note: instance, result and done exactly once, done equal to fresh_status done (done: banana refuses)
+- blind check exit 0: chain_makers filled (no duplicate entries) and verified complete against the job instance registry (every PDF-ASSEMBLE/PDF-RAISE10/PDF-APPLY maker for this unit is listed, sealed or unsealed (only dead lifecycles excluded), producer type_id read case-insensitively; omitting an unsealed or lowercase-typed producer refuses), checker not in it (identity case-insensitive: RUN-1 cannot check its own run-1 chain), duplicate YAML keys and capitalised or indented repeats of bound front-matter keys refuse, registry producer instances that are unreadable, maker-empty or scope.unit-mismatched (including naming variants u7/unit_07 for unit-07) refuse instead of being skipped, source exactly the minted pdf/transcript/video_json paths+shas and each minted sha is the actual sha256 of that file (banana shas refuse)
+- report check exit 0: exact shape only (sha256 exactly one line and first naming the full sha, then ## Standards, ## Panels, ## Panels without a visual in that order and case; extra sections and prose outside refuse), every standard id of the groups has one verdict with pages inside the PDF, duplicate standard ids across groups refuse, duplicate fresh_standard_weight entries refuse, panel ids and pages exactly equal PDF-SEGMENT segments.json at the pinned segments_sha parsed with strict duplicate-key refusal and positive-integer pages (invented panel_list refuses), every page has a described panel with a verdict, panels without a visual listed (each FAIL) or none alone (none-plus-list refuses), each description/evidence at least 3 distinct words (substance truth is reviewer-only, sampled by the lead)
+- status check exit 0: sha256_checked is the full PDF sha, strict JSON (duplicate keys and unknown keys refuse, shape sha256_checked/done/off), done a non-bool number 0..1 equal to the weighted PASS share (fresh_standard_weight per standard verdict, 1 per panel; missing or duplicate weight = STOP), off equal to the FAIL ids, and pdfscore takes this file for this sha when it is the newest PDF
+- submit note bound by pdf_fresh_check note: exact shape only — instance, result and done lines once each, exact case, no indent, no extra lines, result an exact sealed token (DONE but nothing was checked, Result: FAILED and indented repeats refuse), done equal to fresh_status done read strictly with non-bool done (done: banana, duplicate status done keys and status done true refuse)
 
 ## 5. Report + git stamp
 Subject: `<instance_id> fresh check pdf sha`
-Trailers: `Job-Type: PDF-FRESH-CHECK@v6` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: PDF-FRESH-CHECK@v7` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

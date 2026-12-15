@@ -1771,6 +1771,27 @@ def selftest():
     t(note(fn, "I-1", ["result"], [("result", 3)], no_failed=True,
            forbid=["reviewer_verdict", "reviewer_run"])[0],
       "tldr1544b: honest maker note accepted with --forbid/--no-failed")
+    # PDF-SEGMENT r8 plants: FAILED result + capitalised/indented bound-key
+    # repeats beside honest unit/segments/transcript_sha/result lines.
+    _seg = ("instance: I-1\nunit: U1\nsegments: 2\ntranscript_sha: abc123\n"
+            "result: segments written and checked\n")
+    _segkw = dict(words=[("result", 3)], no_failed=True)
+    open(fn, "w").write(_seg)
+    t(note(fn, "I-1", ["unit", "segments", "transcript_sha", "result"], **_segkw)[0],
+      "r8: honest segment submit note accepted --no-failed (PDF-SEGMENT r8)")
+    open(fn, "w").write(_seg.replace("segments written and checked", "FAILED nothing segmented today"))
+    t(not note(fn, "I-1", ["unit", "segments", "transcript_sha", "result"], **_segkw)[0],
+      "r8: result FAILED nothing segmented refused --no-failed (PDF-SEGMENT r8)")
+    for extra, label in [("Segments: 999\n", "capitalised Segments"),
+                         (" segments: 999\n", "indented segments"),
+                         ("Unit: WRONG\n", "capitalised Unit"),
+                         (" unit: WRONG\n", "indented unit"),
+                         ("Transcript_sha: wrong\n", "capitalised Transcript_sha"),
+                         ("Result: FAILED nothing segmented\n", "capitalised Result FAILED"),
+                         ("Instance: I-2\n", "capitalised Instance")]:
+        open(fn, "w").write(_seg + extra)
+        t(not note(fn, "I-1", ["unit", "segments", "transcript_sha", "result"], **_segkw)[0],
+          f"r8: segment note {label} duplicate refused (PDF-SEGMENT r8)")
     for res, label in [("FAILED nothing planned at all",
                         "r11: result FAILED nothing planned refused --no-failed (ASSET-PLAN r11)"),
                        ("FAILED nothing found at all",
@@ -1834,6 +1855,35 @@ def selftest():
         t(not note(fn, "I-1", ["result", "next"], [("result", 3), ("next", 3)],
                    no_failed=True)[0],
           f"r8: submit note {label} duplicate refused (AD-HOC r8)")
+    # ASSET-RELINK r11 plants: submit note binds result to the seal via
+    # --no-failed and duplicate detection folds case/indent. Honest note
+    # carries a positive result; every contradictory extra refuses.
+    _relink = ("instance: I-1\nunit: unit-07\nold_asset: old1\n"
+               "new_asset: new1\nelement_path: /unit/beats/0/visual/asset\n"
+               "result: swapped old1 for new1 at the leaf\n")
+    _rkw = dict(equal=[("unit", "unit-07"), ("old_asset", "old1"),
+                       ("new_asset", "new1"),
+                       ("element_path", "/unit/beats/0/visual/asset")],
+                no_failed=True)
+    open(fn, "w").write(_relink)
+    t(note(fn, "I-1", ["unit", "old_asset", "new_asset", "element_path"],
+           **_rkw)[0],
+      "r11: honest relink submit note accepted --no-failed (ASSET-RELINK r11)")
+    for extra, label in [("result: FAILED\n", "second result FAILED"),
+                         ("Result: FAILED\n", "capitalised Result FAILED"),
+                         ("  result: FAILED\n", "indented result FAILED"),
+                         ("Unit: unit-99\n", "capitalised Unit duplicate"),
+                         ("  unit: unit-99\n", "indented unit duplicate"),
+                         ("  new_asset: evil\n", "indented new_asset duplicate")]:
+        open(fn, "w").write(_relink + extra)
+        t(not note(fn, "I-1", ["unit", "old_asset", "new_asset", "element_path"],
+                   **_rkw)[0],
+          f"r11: relink note {label} refused (ASSET-RELINK r11)")
+    open(fn, "w").write(_relink.replace(
+        "result: swapped old1 for new1 at the leaf", "result: FAILED"))
+    t(not note(fn, "I-1", ["unit", "old_asset", "new_asset", "element_path"],
+               **_rkw)[0],
+      "r11: relink note sole result FAILED refused --no-failed (ASSET-RELINK r11)")
     inst = os.path.join(d, "inst.md")
     open(inst, "w").write("---\nlifecycle: FAILED\n---\nbody\n")
     t(frontmatter_lifecycle(inst) == (True, "FAILED"), "fix3: front-matter FAILED read exact (AUD-SFX-FIND r6)")

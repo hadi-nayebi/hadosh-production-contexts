@@ -1,0 +1,81 @@
+[
+ {
+  "job_id": "TLDR-1622e",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1622e.md",
+   "core/jobs/asset_checks.py",
+   "core/jobs/pdf_segment_check.py",
+   "job_types/_claims/locks/PDF-SEGMENT.fix.v7.lock",
+   "job_types/_writer/specs_ravi_pdf-segment_tldr1622_fix.json",
+   "job_types/pdf/PDF-SEGMENT.md",
+   "jobs/ctx/TLDR-1622e.md"
+  ],
+  "deletes": [],
+  "lines_added": 218,
+  "lines_removed": 13,
+  "beat_bytes": {
+   "TLDR-1622e.md": [
+    0,
+    240
+   ]
+  },
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "owner-fix PDF-SEGMENT v8 per n-1891 r8",
+  "enqueued_at": 1797370787.9144995
+ },
+ {
+  "job_id": "TLDR-1622f",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1622f.md",
+   "core/jobs/pdf_fresh_check.py",
+   "job_types/_claims/locks/PDF-FRESH-CHECK.fix.v6.lock",
+   "job_types/_writer/specs_ravi_pdf-fresh-check_tldr1622_fix.json",
+   "job_types/pdf/PDF-FRESH-CHECK.md",
+   "jobs/ctx/TLDR-1622f.md"
+  ],
+  "deletes": [],
+  "lines_added": 330,
+  "lines_removed": 51,
+  "beat_bytes": {
+   "TLDR-1622f.md": [
+    0,
+    220
+   ]
+  },
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "owner-fix PDF-FRESH-CHECK v7 per n-1891 r7",
+  "enqueued_at": 1797370876.7586288
+ },
+ {
+  "job_id": "TLDR-1622g",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1622g.md",
+   "core/jobs/composite_check.py",
+   "job_types/_claims/locks/ASSET-PACK.fix.v9.lock",
+   "job_types/_writer/specs_ravi_asset-pack_tldr1622_fix.json",
+   "job_types/asset/ASSET-PACK.md",
+   "jobs/ctx/TLDR-1622g.md"
+  ],
+  "deletes": [],
+  "lines_added": 373,
+  "lines_removed": 39,
+  "beat_bytes": {
+   "TLDR-1622g.md": [
+    0,
+    218
+   ]
+  },
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "owner-fix ASSET-PACK v10 per n-1890 r9",
+  "enqueued_at": 1797370913.7094662
+ }
+]

@@ -49,7 +49,41 @@ def read_inst(path):
     if not m:
         raise ValueError(f"{path}: no front matter")
     import yaml
+    # Noema ASSET-PACK r9: duplicate YAML keys were last-wins (child
+    # lifecycle RUNNING-then-DONE, second pack type_id ASSET-PACK-then-
+    # OTHER both passed). Refuse any duplicated mapping key, any depth.
+    def walk(node):
+        if isinstance(node, yaml.MappingNode):
+            seen = set()
+            for k, v in node.value:
+                kv = k.value if isinstance(k, yaml.ScalarNode) else None
+                if kv is not None:
+                    if kv in seen:
+                        raise ValueError(f"{path}: duplicate front-matter key {kv!r}")
+                    seen.add(kv)
+                walk(v)
+        elif isinstance(node, yaml.SequenceNode):
+            for v in node.value:
+                walk(v)
+    walk(yaml.compose(m.group(1)))
     return yaml.safe_load(m.group(1)) or {}
+
+
+def _strict_pairs(pairs):
+    out = {}
+    for k, v in pairs:
+        if k in out:
+            raise ValueError(f"duplicate JSON key {k!r}")
+        out[k] = v
+    return out
+
+
+def load_json_strict(path):
+    """Noema ASSET-PACK r9: duplicate JSON keys were last-wins (registry
+    status draft-then-approved, plan producer AUD-VOICE-TAKE-then-
+    AUD-MUSIC-FIND passed). Strict at every nesting level."""
+    with open(path) as f:
+        return json.load(f, object_pairs_hook=_strict_pairs)
 
 
 def all_inst():
@@ -97,7 +131,10 @@ def named_redo_dead(kids):
 
 
 def cmd_children(a):
-    kids = kids_of(a["instance"])
+    try:
+        kids = kids_of(a["instance"])
+    except ValueError as e:
+        return refuse(str(e))
     if not kids:
         return refuse(f"no children of {a['instance']}")
     err = check_scope_source(kids, a["unit"], a.get("source-sha"))
@@ -222,13 +259,15 @@ def note_text(path):
 
 def has_line(txt, key, val):
     """whole-line match `key: val` (Noema UNIT-PDF r3 d4 / ASSET-PACK r3 d3: substring passed unit: 70)."""
-    return re.search(r"^\s*" + re.escape(key) + r":\s*" + re.escape(str(val)) + r"\s*$", txt, re.M) is not None
+    # r9: key spelling canonicalised (case, indent, space before colon);
+    # Result:/unit :/Unit: beside the good lines escaped exact-lowercase.
+    return re.search(r"^\s*(?i:" + re.escape(key) + r")\s*:\s*" + re.escape(str(val)) + r"\s*$", txt, re.M) is not None
 
 
 def dup_keys(txt, keys):
     """r4 d4: note carrying both unit: 7 and unit: 70 passed (has_line found
     the good one). Any key: line repeated refuses, contradictory or not."""
-    return [k for k in keys if len(re.findall(r"^\s*" + re.escape(k) + r":", txt, re.M)) > 1]
+    return [k for k in keys if len(re.findall(r"^\s*(?i:" + re.escape(k) + r")\s*:", txt, re.M)) > 1]
 
 
 def cmd_note(a):
@@ -248,7 +287,7 @@ def cmd_note(a):
 
 
 def load_plan(path):
-    plan = json.load(open(path))
+    plan = load_json_strict(path)
     rows = plan.get("assets") if isinstance(plan, dict) else None
     if not isinstance(rows, list) or not rows:
         raise ValueError("plan assets is not a non-empty list")
@@ -351,8 +390,10 @@ def producers_of(type_file):
 
 
 def row_of(k):
-    m = re.search(r"plan_row:\s*(\S+)", str(k.get("objective", "")))
-    return m.group(1) if m else None
+    # r9: "plan_row: a1 plan_row: a2" passed on the first match; exactly
+    # one token or the child binds no row (expected-set mismatch refuses).
+    toks = re.findall(r"plan_row:\s*(\S+)", str(k.get("objective", "")))
+    return toks[0] if len(toks) == 1 else None
 
 
 def cmd_asset_children(a):
@@ -364,7 +405,10 @@ def cmd_asset_children(a):
         return refuse(f"plan unit {plan.get('unit')!r} != {a['unit']!r}")
     if a.get("plan-sha") and hashlib.sha256(open(a["plan"], "rb").read()).hexdigest() != a["plan-sha"]:
         return refuse("plan file sha256 != pinned plan-sha (plan moved since mint)")
-    kids = kids_of(a["instance"])
+    try:
+        kids = kids_of(a["instance"])
+    except ValueError as e:
+        return refuse(str(e))
     if not kids:
         return refuse(f"no children of {a['instance']}")
     # Noema r4: a producer child sourced from a stale plan (oldsha999) passed;
@@ -447,13 +491,16 @@ def cmd_asset_children(a):
             return refuse(f"ASSET-REGISTER {reg['instance_id']} done_at {reg.get('done_at')!r} "
                           f"is not after its producer {prod['instance_id']} {prod.get('done_at')!r} (plan_row {r['id']})")
     chain = ["BL-MODEL", "BL-MATERIAL", "BL-LIGHT-CAMERA", "BL-ANIMATE", "BL-STILL"]
-    bl = sorted((k for k in live if k.get("type_id") in chain),
-                key=lambda k: chain.index(k["type_id"]))
-    for x, y in zip(bl, bl[1:]):
-        if chain.index(x["type_id"]) < chain.index(y["type_id"]) and \
-                at[y["instance_id"]] <= at[x["instance_id"]]:
-            return refuse(f"Blender chain order: {y['type_id']} {y['instance_id']} done_at "
-                          f"{y.get('done_at')!r} is not after {x['type_id']} {x['instance_id']} {x.get('done_at')!r}")
+    # r9: consecutive pairs in a stage-sorted list skipped same-stage
+    # pairs, so a late BL-MODEL done after BL-MATERIAL passed whenever
+    # its filename sorted first. Compare every earlier/later stage pair.
+    bl = [k for k in live if k.get("type_id") in chain]
+    for x in bl:
+        for y in bl:
+            if chain.index(x["type_id"]) < chain.index(y["type_id"]) and \
+                    at[y["instance_id"]] <= at[x["instance_id"]]:
+                return refuse(f"Blender chain order: {y['type_id']} {y['instance_id']} done_at "
+                              f"{y.get('done_at')!r} is not after {x['type_id']} {x['instance_id']} {x.get('done_at')!r}")
     # Noema ASSET-PACK r7: empty producer maker_run/claimed_by made the
     # non-maker comparison vacuous, review sharing a REGISTER child's
     # maker passed, and done_at before claimed_at passed. Every child
@@ -490,11 +537,11 @@ def cmd_asset_children(a):
                               f"{base['instance_id']} {base.get('done_at')!r} of depends "
                               f"row {dep} (plan_row {r['id']})")
     for f in ("maker_run", "claimed_by"):  # review sharing a producer's maker passed
-        rv = str(review.get(f) or "").strip()
+        rv = str(review.get(f) or "").strip().casefold()  # r9: RUN-K1 escaped
         for k in live:
             if k is review:
                 continue
-            if str(k.get(f) or "").strip() == rv:
+            if str(k.get(f) or "").strip().casefold() == rv:
                 return refuse(f"ASSET-PACK-REVIEW {f} {rv!r} equals child "
                               f"{k['instance_id']} ({k.get('type_id')}) {f} "
                               "(reviewer must be non-maker)")
@@ -502,18 +549,36 @@ def cmd_asset_children(a):
     # maker_run/claimed_by passed (parent not in the compared child set);
     # the lead who minted the pack then approves its registry. The parent
     # instance must exist and differ on both fields.
-    parents = [fm for fm in all_inst()
-               if fm.get("instance_id") == a["instance"]]
+    try:
+        parents = [fm for fm in all_inst()
+                   if fm.get("instance_id") == a["instance"]]
+    except ValueError as e:
+        return refuse(str(e))
     if len(parents) != 1:
         return refuse(f"parent pack instance {a['instance']} found "
                       f"{len(parents)} times, want exactly 1 "
                       "(review non-maker vs parent unproved)")
+    # Noema ASSET-PACK r9: the parent record itself was unbound — type_id
+    # BANANA, scope.unit 8, lifecycle FAILED closed a unit-7 pack, so the
+    # non-maker-vs-parent proof could rest on an unrelated record. Bind
+    # canonical type, canonical unit, and a non-terminal lifecycle.
+    par = parents[0]
+    if canon_type(par.get("type_id")) != "asset-pack":
+        return refuse(f"parent instance {a['instance']} type_id "
+                      f"{par.get('type_id')!r} is not ASSET-PACK")
+    if canon_unit(unit_of(par)) != canon_unit(a["unit"]):
+        return refuse(f"parent pack {a['instance']} scope.unit "
+                      f"{unit_of(par)!r} != unit {a['unit']!r}")
+    if par.get("lifecycle") in ("FAILED", "KILLED", "ESCALATED") + TERMINAL_OK + DONE:
+        return refuse(f"parent pack {a['instance']} lifecycle "
+                      f"{par.get('lifecycle')!r} is failed/killed/terminal, "
+                      "it cannot close")
     for f in ("maker_run", "claimed_by"):
         pv = str(parents[0].get(f) or "").strip()
         if not pv:
             return refuse(f"parent pack {a['instance']} has no {f} "
                           "(provenance unproved)")
-        if pv == str(review.get(f) or "").strip():
+        if pv.casefold() == str(review.get(f) or "").strip().casefold():  # r9
             return refuse(f"ASSET-PACK-REVIEW {f} {pv!r} equals parent pack "
                           f"{a['instance']} {f} (reviewer must be non-maker "
                           "vs the parent too)")
@@ -525,7 +590,7 @@ def cmd_asset_children(a):
 def cmd_coverage(a):
     try:
         plan, rows = load_plan(a["plan"])
-        registry = json.load(open(a["registry"]))
+        registry = load_json_strict(a["registry"])
         plan_bytes = open(a["plan"], "rb").read()
     except (OSError, ValueError) as e:
         return refuse(str(e))
@@ -580,6 +645,13 @@ def cmd_coverage(a):
         if real is None:
             return refuse(f"plan row {r['id']}: registered asset {apath!r} does not exist")
         real = os.path.realpath(real)
+        # Noema ASSET-PACK r9: a data row whose registered asset was the
+        # plan file itself (sha = plan_sha) covered with no produced
+        # asset behind it; the registry file itself likewise refuses.
+        if real in (os.path.realpath(a["plan"]), os.path.realpath(a["registry"])):
+            return refuse(f"plan row {r['id']}: asset_path {apath!r} resolves "
+                          "to the plan or registry file itself, not a "
+                          "produced asset")
         # Noema r6: asset_path absolute outside the repo tree (in /tmp) passed.
         # Tree = cwd (checker runs from plans/ or repo root) or the registry's
         # own directory tree; anything else is outside.
@@ -664,10 +736,10 @@ def cmd_asset_note(a):
             return refuse(f"note missing line instance: {a['instance']} "
                           "(a note naming another pack is refused)")
     else:
-        others = re.findall(r"^\s*instance:\s*(\S+)\s*$", txt, re.M)
+        others = re.findall(r"^\s*(?i:instance)\s*:\s*(\S+)\s*$", txt, re.M)
         if len(others) > 1:
             return refuse("note names more than one instance")
-    res = re.findall(r"^\s*result:\s*(\S+)\s*$", txt, re.M)
+    res = re.findall(r"^\s*(?i:result)\s*:\s*(\S+)\s*$", txt, re.M)
     if res and res[0] not in ("DONE", "SUBMITTED", "COMPLETE", "OK", "PASS"):
         return refuse(f"note result {res[0]!r} contradicts a completed pack")
     print("COMPOSITE NOTE OK")
@@ -695,7 +767,11 @@ def canon_type(v):
 
 def cmd_one_open(a):
     want = canon_unit(a["unit"])
-    for fm in all_inst():
+    try:
+        insts = all_inst()
+    except ValueError as e:
+        return refuse(str(e))
+    for fm in insts:
         if (canon_type(fm.get("type_id")) == canon_type(a["type"])
                 and fm.get("instance_id") != a["instance"]
                 and fm.get("lifecycle") not in TERMINAL_OK):
@@ -834,6 +910,7 @@ def selftest():
     run(cmd_one_open, {"type": "UNIT-PDF", "unit": "7", "instance": "P1"}, 3, "second open parent")
     os.remove(os.path.join(INST, "P2.md"))
 
+    inst("P1", "ASSET-PACK", life="RUNNING", parent="")  # r9: parent binds
     # ASSET-PACK: plan 2 produced + 1 reuse
     plan = {"unit": "7", "pdf_sha": "pdfsha1", "registry_sha": "r",
             "assets": [{"id": "a1", "medium": "image", "role": "hero",
@@ -963,9 +1040,9 @@ def selftest():
         3, "asset note contradictory duplicate unit/coverage lines refused (r4)")
     # one-open: empty lifecycle counts as open
     inst("P3", "ASSET-PACK", life="''", parent="")
-    run(cmd_one_open, {"type": "ASSET-PACK", "unit": "7", "instance": "P9"}, 3, "half-minted pack (empty lifecycle) counts as open")
+    run(cmd_one_open, {"type": "ASSET-PACK", "unit": "7", "instance": "P1"}, 3, "half-minted pack (empty lifecycle) counts as open")
     os.remove(os.path.join(INST, "P3.md"))
-    run(cmd_one_open, {"type": "ASSET-PACK", "unit": "7", "instance": "P9"}, 0, "no other pack open")
+    run(cmd_one_open, {"type": "ASSET-PACK", "unit": "7", "instance": "P1"}, 0, "no other pack open")
     # UNIT-PDF children: exact @sha token
     for f in glob.glob(os.path.join(INST, "K*.md")):
         os.remove(f)
@@ -1115,10 +1192,10 @@ def selftest():
     # one-open r6 plants
     for life in ("ESCALATED", "KILLED", "FAILED", "running"):
         inst("P4", "ASSET-PACK", life=life, parent="")
-        run(cmd_one_open, {"type": "ASSET-PACK", "unit": "7", "instance": "P9"}, 3,
+        run(cmd_one_open, {"type": "ASSET-PACK", "unit": "7", "instance": "P1"}, 3,
             f"second pack lifecycle {life} refused by one-open (r6)")
     inst("P4", "ASSET-PACK", life="CANCELLED", parent="")
-    run(cmd_one_open, {"type": "ASSET-PACK", "unit": "7", "instance": "P9"}, 0,
+    run(cmd_one_open, {"type": "ASSET-PACK", "unit": "7", "instance": "P1"}, 0,
         "cancelled predecessor pack allowed by one-open (r6 terminal set)")
     os.remove(os.path.join(INST, "P4.md"))
     # ---- Noema ASSET-PACK r7 planted cases ----
@@ -1185,13 +1262,13 @@ def selftest():
     # one-open canonical unit spellings
     for unit in ("", "07", "7 ", "unit-07"):
         inst("P4", "ASSET-PACK", life="RUNNING", parent="", unit=unit)
-        run(cmd_one_open, {"type": "ASSET-PACK", "unit": "7", "instance": "P9"}, 3,
+        run(cmd_one_open, {"type": "ASSET-PACK", "unit": "7", "instance": "P1"}, 3,
             f"second RUNNING pack scope.unit {unit!r} refused by one-open (r7)")
     inst("P4", "ASSET-PACK", life="RUNNING", parent="", unit="8")
-    run(cmd_one_open, {"type": "ASSET-PACK", "unit": "7", "instance": "P9"}, 0,
+    run(cmd_one_open, {"type": "ASSET-PACK", "unit": "7", "instance": "P1"}, 0,
         "pack for unit 8 allowed beside unit 7 (r7)")
     inst("P4", "ASSET-PACK", life="CANCELLED", parent="", unit="")
-    run(cmd_one_open, {"type": "ASSET-PACK", "unit": "7", "instance": "P9"}, 0,
+    run(cmd_one_open, {"type": "ASSET-PACK", "unit": "7", "instance": "P1"}, 0,
         "cancelled empty-unit pack allowed by one-open (r7 terminal set)")
     os.remove(os.path.join(INST, "P4.md"))
     # ---- Noema ASSET-PACK r8 planted cases ----
@@ -1213,7 +1290,7 @@ def selftest():
             f"{prod} row refused in asset-children (r8)")
     for typ in ("asset-pack", "Asset_Pack", " ASSET-PACK "):
         inst("P4", typ, life="RUNNING", parent="", unit="7")
-        run(cmd_one_open, {"type": "ASSET-PACK", "unit": "7", "instance": "P9"}, 3,
+        run(cmd_one_open, {"type": "ASSET-PACK", "unit": "7", "instance": "P1"}, 3,
             f"second RUNNING pack type_id {typ!r} refused by one-open (r8)")
     os.remove(os.path.join(INST, "P4.md"))
     json.dump(reg, open(reg_p, "w"))
@@ -1232,6 +1309,132 @@ def selftest():
     run(cmd_coverage, ca, 3, "reuse row sharing produced row asset_path/sha refused (r8)")
     json.dump(reg, open(reg_p, "w"))
     run(cmd_coverage, ca, 0, "r8 good coverage after restore")
+    # ---- Noema ASSET-PACK r9 planted cases ----
+    run(cmd_asset_children, aa, 0, "r9 good asset children (bound parent)")
+    # duplicate JSON keys: plan producer, registry status/entries/medium
+    dup_p = os.path.join(t, "plan_dup.json")
+    open(dup_p, "w").write(json.dumps(plan).replace(
+        '"producer": "AUD-MUSIC-FIND"',
+        '"producer": "AUD-VOICE-TAKE", "producer": "AUD-MUSIC-FIND"'))
+    dup_sha = hashlib.sha256(open(dup_p, "rb").read()).hexdigest()
+    run(cmd_coverage, dict(ca, plan=dup_p, **{"plan-sha": dup_sha}), 3,
+        "plan duplicate producer key refused (r9 strict JSON)")
+    run(cmd_asset_children, dict(aa, plan=dup_p, **{"plan-sha": dup_sha}), 3,
+        "plan duplicate producer key refused in asset-children (r9)")
+    for label, raw in (
+            ("status draft-then-approved", json.dumps(reg).replace(
+                '"status": "approved"', '"status": "draft", "status": "approved"', 1)),
+            ("entries []-then-good", '{"entries": [], "entries": ' +
+                json.dumps(reg["entries"]) + "}"),
+            ("medium audio-then-image", json.dumps(reg).replace(
+                '"medium": "image"', '"medium": "audio", "medium": "image"', 1))):
+        open(reg_p, "w").write(raw)
+        run(cmd_coverage, ca, 3, f"registry duplicate key {label} refused (r9)")
+    json.dump(reg, open(reg_p, "w"))
+    run(cmd_coverage, ca, 0, "r9 good coverage after dup-key plants")
+    # duplicate YAML keys: child lifecycle, second-pack type_id
+    k1 = open(os.path.join(INST, "K1.md")).read()
+    open(os.path.join(INST, "K1.md"), "w").write(
+        k1.replace("\n---\n", "\nlifecycle: RUNNING\n---\n"))
+    run(cmd_asset_children, aa, 3,
+        "child duplicate YAML lifecycle RUNNING-then-DONE refused (r9)")
+    inst("K1", "IMG-FIND", obj="plan_row: a1", src=f"plan.json @{plan_sha}")
+    open(os.path.join(INST, "P4.md"), "w").write(
+        "---\ninstance_id: P4\ntype_id: ASSET-PACK\ntype_id: OTHER\n"
+        "lifecycle: RUNNING\nparent_instance: ''\nscope: {unit: '7'}\n---\n")
+    run(cmd_one_open, {"type": "ASSET-PACK", "unit": "7", "instance": "P1"}, 3,
+        "second pack duplicate YAML type_id ASSET-PACK-then-OTHER refused (r9)")
+    os.remove(os.path.join(INST, "P4.md"))
+    run(cmd_one_open, {"type": "ASSET-PACK", "unit": "7", "instance": "P1"}, 0,
+        "r9 one-open good after dup-YAML plant")
+    # parent binding: type, unit, lifecycle
+    for kw, label in ((dict(typ="BANANA"), "type_id BANANA"),
+                      (dict(unit="8"), "scope.unit 8"),
+                      (dict(life="FAILED"), "lifecycle FAILED"),
+                      (dict(life="KILLED"), "lifecycle KILLED"),
+                      (dict(life="DONE"), "lifecycle DONE terminal")):
+        inst("P1", kw.pop("typ", "ASSET-PACK"), parent="", **{"life": "RUNNING", **kw})
+        run(cmd_asset_children, aa, 3, f"parent {label} refused (r9 parent binding)")
+    inst("P1", "ASSET-PACK", life="RUNNING", parent="")
+    run(cmd_asset_children, aa, 0, "r9 good asset children after parent plants")
+    # Blender duplicate stage: late BL-MODEL (B0 sorts first) after material
+    plan_b3 = {"unit": "7", "pdf_sha": "pdfsha1", "assets": [
+        {"id": "b1", "medium": "blender", "role": "model", "cite": "p1.1", "producer": "BL-MODEL"},
+        {"id": "b2", "medium": "blender", "role": "material", "cite": "p1.1", "producer": "BL-MATERIAL"},
+        {"id": "b3", "medium": "blender", "role": "model2", "cite": "p1.2", "producer": "BL-MODEL"}]}
+    plan_b3p = os.path.join(t, "plan_b3.json"); json.dump(plan_b3, open(plan_b3p, "w"))
+    plan_b3_sha = hashlib.sha256(open(plan_b3p, "rb").read()).hexdigest()
+    inst("P7", "ASSET-PACK", life="RUNNING", parent="")
+    for iid, typ, obj, dat in (
+            ("B1", "BL-MODEL", "plan_row: b1", "2026-12-15T10:00:00+00:00"),
+            ("B2", "ASSET-REGISTER", "plan_row: b1", "2026-12-15T10:30:00+00:00"),
+            ("B3", "BL-MATERIAL", "plan_row: b2", "2026-12-15T10:10:00+00:00"),
+            ("B4", "ASSET-REGISTER", "plan_row: b2", "2026-12-15T10:40:00+00:00"),
+            ("B0", "BL-MODEL", "plan_row: b3", "2026-12-15T10:20:00+00:00"),
+            ("B6", "ASSET-REGISTER", "plan_row: b3", "2026-12-15T10:50:00+00:00"),
+            ("B5", "ASSET-PACK-REVIEW", "", "2026-12-15T11:00:00+00:00")):
+        inst(iid, typ, parent="P7", obj=obj,
+             src=f"plan_b3.json @{plan_b3_sha}", done_at=dat)
+    ba3 = {"instance": "P7", "unit": "7", "plan": plan_b3p,
+           "plan-sha": plan_b3_sha, "type-file": tf2}
+    run(cmd_asset_children, ba3, 3,
+        "late duplicate BL-MODEL after BL-MATERIAL refused (r9 pairwise chain)")
+    inst("B0", "BL-MODEL", parent="P7", obj="plan_row: b3",
+         src=f"plan_b3.json @{plan_b3_sha}", done_at="2026-12-15T09:55:00+00:00")
+    run(cmd_asset_children, ba3, 0,
+        "both BL-MODEL before BL-MATERIAL accepted (r9)")
+    os.remove(os.path.join(INST, "P7.md")); os.remove(os.path.join(INST, "B0.md"))
+    os.remove(os.path.join(INST, "B6.md"))
+    # asset-note key canonicalisation beside the good lines
+    good_note = (f"instance: P1\nunit: 7\ncoverage: 3/3\n"
+                 f"plan_sha256: {plan_sha}\n")
+    naa = {"note": note, "unit": "7", "plan": plan_p,
+           "plan-sha": plan_sha, "instance": "P1"}
+    open(note, "w").write(good_note)
+    run(cmd_asset_note, naa, 0, "r9 good asset note")
+    for extra in ("Result: FAILED\n", "result : FAILED\n", "Unit: 70\n",
+                  "UNIT: 70\n", "unit : 70\n", "Coverage: 0/3\n",
+                  "  result: FAILED\n"):
+        open(note, "w").write(good_note + extra)
+        run(cmd_asset_note, naa, 3,
+            f"asset note {extra.strip()!r} beside good lines refused (r9)")
+    open(note, "w").write(good_note)
+    run(cmd_asset_note, naa, 0, "r9 good asset note after plants")
+    # provenance casefold + exactly one plan_row token
+    inst("K5", "ASSET-PACK-REVIEW", src=f"plan.json @{plan_sha}",
+         claimed="WORKER-P1")
+    run(cmd_asset_children, aa, 3,
+        "review claimed_by case-variant of parent refused (r9 casefold)")
+    inst("K5", "ASSET-PACK-REVIEW", src=f"plan.json @{plan_sha}", maker="RUN-K1")
+    run(cmd_asset_children, aa, 3,
+        "review maker_run case-variant of producer refused (r9 casefold)")
+    inst("K5", "ASSET-PACK-REVIEW", src=f"plan.json @{plan_sha}")
+    inst("K1", "IMG-FIND", obj="plan_row: a1 plan_row: a2",
+         src=f"plan.json @{plan_sha}")
+    run(cmd_asset_children, aa, 3,
+        "objective with two plan_row tokens refused (r9 exactly one)")
+    inst("K1", "IMG-FIND", obj="plan_row: a1", src=f"plan.json @{plan_sha}")
+    run(cmd_asset_children, aa, 0, "r9 good asset children after provenance plants")
+    # coverage asset_path resolving to plan / registry itself
+    plan_d = {"unit": "7", "pdf_sha": "pdfsha1", "assets": [
+        {"id": "d1", "medium": "data", "role": "dataset", "cite": "p1.1",
+         "producer": "DATA-FIND"}]}
+    plan_dp2 = os.path.join(t, "plan_d.json"); json.dump(plan_d, open(plan_dp2, "w"))
+    plan_d_sha = hashlib.sha256(open(plan_dp2, "rb").read()).hexdigest()
+    reg_d = {"entries": [{"id": "d1", "status": "approved", "unit": "7",
+             "pdf_sha": "pdfsha1", "medium": "data", "role": "dataset",
+             "asset_path": plan_dp2, "asset_sha256": plan_d_sha}]}
+    reg_dp = os.path.join(t, "reg_d.json"); json.dump(reg_d, open(reg_dp, "w"))
+    da = {"plan": plan_dp2, "registry": reg_dp, "unit": "7",
+          "pdf-sha": "pdfsha1", "plan-sha": plan_d_sha}
+    run(cmd_coverage, da, 3, "data row asset is the plan file itself refused (r9)")
+    reg_d["entries"][0].update(asset_path=reg_dp, asset_sha256=plan_d_sha)
+    json.dump(reg_d, open(reg_dp, "w"))
+    run(cmd_coverage, da, 3, "data row asset is the registry file itself refused (r9)")
+    dp, ds = asset_file("d1.json")
+    reg_d["entries"][0].update(asset_path=dp, asset_sha256=ds)
+    json.dump(reg_d, open(reg_dp, "w"))
+    run(cmd_coverage, da, 0, "honest data asset accepted (r9)")
     shutil.rmtree(t)
     print(f"composite_check selftest {ok[0]}/{ok[1]}")
     return 0 if ok[0] == ok[1] else 1

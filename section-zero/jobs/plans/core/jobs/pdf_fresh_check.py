@@ -30,20 +30,58 @@ STD_LINE = re.compile(r"^-\s+(\S+)\s+(PASS|FAIL)\s+(p\d+(?:,\s*p\d+)*)\s*:\s*(\S
 PANEL_LINE = re.compile(r"^-\s+(\S+)\s+p(\d+)\s+(PASS|FAIL)\s*:\s*(\S.*)$")
 
 
+def _strict_hook(pairs):
+    out = {}
+    for k, v in pairs:
+        if k in out: raise ValueError(f"duplicate JSON key {k!r}")
+        out[k] = v
+    return out
+
+
 def load_json_strict(path):
-    def hook(pairs):
-        out = {}
-        for k, v in pairs:
-            if k in out: raise ValueError(f"duplicate JSON key {k!r}")
-            out[k] = v
-        return out
-    return json.load(open(path), object_pairs_hook=hook)
+    return json.load(open(path), object_pairs_hook=_strict_hook)
+
+
+BOUND_FM_KEYS = {"chain_makers", "claimed_by", "maker_run", "source", "scope",
+                 "type_id", "lifecycle", "instance_id"}
 
 
 def fm_of(path):
+    """Front matter refusing duplicate YAML keys at any level, capitalised
+    repeats of bound keys and indented bound keys (r7: duplicate
+    chain_makers last-wins, Claimed_by:/Chain_makers: beside the bound
+    keys all passed)."""
     import yaml
     m = re.match(r"^---\n(.*?)\n---", open(path).read(), re.S)
-    return (yaml.safe_load(m.group(1)) or {}) if m else {}
+    if not m: return {}
+    seen = {}
+    for line in m.group(1).splitlines():
+        km = re.match(r"^(\s*)([A-Za-z_][\w-]*)\s*:", line)
+        if not km: continue
+        indent, key = km.group(1), km.group(2)
+        cf = key.casefold()
+        if indent:
+            if cf in BOUND_FM_KEYS:
+                raise ValueError(f"indented repeat of bound front-matter key {key!r}")
+            continue
+        if cf in seen:
+            raise ValueError(f"duplicate YAML key {key!r} in front matter "
+                             f"(first written {seen[cf]!r}; case-insensitive, last-wins refused)")
+        seen[cf] = key
+        if cf in BOUND_FM_KEYS and key != cf:
+            raise ValueError(f"capitalised bound front-matter key {key!r} (bound key is {cf!r})")
+    class StrictLoader(yaml.SafeLoader): pass
+    def construct_mapping(loader, node, deep=False):
+        keys = []
+        for key_node, _ in node.value:
+            k = loader.construct_object(key_node, deep=deep)
+            if k in keys:
+                raise ValueError(f"duplicate YAML key {k!r} in front matter")
+            keys.append(k)
+        return yaml.SafeLoader.construct_mapping(loader, node, deep=deep)
+    StrictLoader.add_constructor(
+        yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, construct_mapping)
+    return yaml.load(m.group(1), Loader=StrictLoader) or {}
 
 
 def sha256(p):
@@ -59,12 +97,23 @@ def pages(p):
 
 
 def std_weight(path):
+    """structure fresh_standard_weight; duplicate entries refuse (r7:
+    weight 3-then-999 sealed report and status, first-wins)."""
     d = load_json_strict(path); d = d.get("standards", d) if isinstance(d, dict) else {}
     v = d.get("structure") if isinstance(d, dict) else None
-    if isinstance(v, dict): return v.get("fresh_standard_weight")
+    if isinstance(v, dict):
+        hits = [k for k in v if str(k).casefold() == "fresh_standard_weight"]
+        if len(hits) > 1:
+            raise ValueError(f"duplicate fresh_standard_weight keys {hits} in structure standards")
+        return v.get("fresh_standard_weight")
     if isinstance(v, list):
-        for x in v:
-            if isinstance(x, dict) and x.get("key") == "fresh_standard_weight": return x.get("value")
+        hits = [x for x in v if isinstance(x, dict)
+                and str(x.get("key") or "").casefold() == "fresh_standard_weight"]
+        if len(hits) > 1:
+            raise ValueError(f"duplicate fresh_standard_weight entries "
+                             f"{[x.get('value') for x in hits]} in structure standards")
+        if hits and hits[0].get("key") == "fresh_standard_weight":
+            return hits[0].get("value")
     return None
 
 
@@ -88,15 +137,23 @@ def sections(path):
 
 
 def blind(inst, instances_dir=None, minted=None):
-    fm = fm_of(inst); errs = []
+    errs = []
+    try:
+        fm = fm_of(inst)
+    except Exception as e:
+        return [f"instance front matter refused ({e}): blindness unprovable"]
     chain = fm.get("chain_makers")
     if not isinstance(chain, list) or not chain or not all(isinstance(x, str) and x.strip() for x in chain):
         errs.append("chain_makers missing or empty: the blindness bar cannot be enforced — instance not claimable")
         chain = []
+    chain_cf = [c.strip().casefold() for c in chain]
+    if len(set(chain_cf)) != len(chain_cf):
+        errs.append(f"chain_makers has duplicate entries {chain} (case-insensitive): chain record ambiguous")
     who = {str(fm.get("claimed_by") or "").strip(), str(fm.get("maker_run") or "").strip()} - {""}
     if not who: errs.append("claimed_by/maker_run empty")
-    hit = sorted(who & {c.strip() for c in chain})
-    if hit: errs.append(f"checker {hit} made or edited a sha of this raise chain")
+    # r7: checker RUN-1 against chain run-1 passed (case-sensitive identity).
+    hit = sorted(w for w in who if w.casefold() in set(chain_cf))
+    if hit: errs.append(f"checker {hit} made or edited a sha of this raise chain (identity case-insensitive)")
     # registry completeness: chain_makers must cover every sealed producer of this unit
     unit = str((fm.get("scope") or {}).get("unit") or "").strip() if isinstance(fm.get("scope"), dict) else ""
     reg_dir = instances_dir or os.path.dirname(os.path.abspath(inst))
@@ -109,18 +166,20 @@ def blind(inst, instances_dir=None, minted=None):
         # unsealed (RUNNING) producer's maker passed. Only dead lifecycles
         # are excluded now.
         dead = {"CANCELLED", "INVALIDATED", "REJECTED", "FAILED", "KILLED"}
-        registry = set()
+        registry = {}  # casefolded maker -> as written
         for f in sorted(os.listdir(reg_dir)):
             if not f.endswith(".md"): continue
             fp = os.path.join(reg_dir, f)
             raw = open(fp, errors="replace").read()
-            raw_producer = bool(re.search(r"^type_id:\s*(PDF-ASSEMBLE|PDF-RAISE10|PDF-APPLY)\s*$", raw, re.M))
+            # r7: type_id pdf-apply lowercase was silently skipped.
+            raw_producer = bool(re.search(
+                r"^type_id:\s*[\"']?(PDF-ASSEMBLE|PDF-RAISE10|PDF-APPLY)[\"']?\s*$", raw, re.M | re.I))
             try: ofm = fm_of(fp)
             except Exception as e:
                 if raw_producer:
                     errs.append(f"registry producer {f} unreadable ({e}): refusing instead of skipping it")
                 continue
-            if ofm.get("type_id") not in ("PDF-ASSEMBLE", "PDF-RAISE10", "PDF-APPLY"):
+            if str(ofm.get("type_id") or "").strip().upper() not in ("PDF-ASSEMBLE", "PDF-RAISE10", "PDF-APPLY"):
                 if raw_producer:
                     errs.append(f"registry producer {f} front matter unreadable/empty: refusing instead of skipping it")
                 continue
@@ -130,7 +189,8 @@ def blind(inst, instances_dir=None, minted=None):
             if ou != unit:
                 # r6: scope.unit `7` against unit-07 was silently skipped.
                 def _unum(x):
-                    m = re.fullmatch(r"(?:unit-?)?0*(\d+)", str(x).strip(), re.I)
+                    # r7: u7 / unit_07 naming variants were silently skipped.
+                    m = re.fullmatch(r"(?:(?:unit|u)[-_ ]?)?0*(\d+)", str(x).strip(), re.I)
                     return int(m.group(1)) if m else None
                 if not ou or (_unum(ou) is not None and _unum(ou) == _unum(unit)):
                     errs.append(f"registry producer {f} scope.unit {ou_raw!r} does not match unit naming {unit!r}: refusing instead of skipping it")
@@ -139,8 +199,8 @@ def blind(inst, instances_dir=None, minted=None):
             if not maker:
                 errs.append(f"registry producer {f} for unit {unit} has empty maker_run and claimed_by: refusing instead of skipping it")
             else:
-                registry.add(maker)
-        omitted = sorted(registry - {c.strip() for c in chain})
+                registry[maker.casefold()] = maker
+        omitted = sorted(m for cf, m in registry.items() if cf not in set(chain_cf))
         if omitted:
             errs.append(f"chain_makers omits registry makers {omitted} for unit {unit} (producer instances exist, sealed or not; blindness incomplete)")
     src = fm.get("source")
@@ -157,6 +217,15 @@ def blind(inst, instances_dir=None, minted=None):
             got_src = [re.sub(r"\s+", " ", str(x)).strip() for x in src]
             if got_src != want:
                 errs.append(f"source {got_src} != minted [pdf, transcript, video_json] {want}")
+            # r7: minted shas banana/potato/evil matching source passed;
+            # hash the actual pdf/transcript/video_json files.
+            for label, (path, sha) in zip(("pdf", "transcript", "video_json"), minted):
+                if not re.fullmatch(r"[0-9a-f]{64}", str(sha)):
+                    errs.append(f"minted {label} sha {sha!r} is not a full sha256: refusing unhashed binding")
+                elif not os.path.isfile(path):
+                    errs.append(f"minted {label} file {path} missing: sha binding unprovable")
+                elif sha256(path) != sha:
+                    errs.append(f"minted {label} sha {sha} != actual sha256 of {path} (hash mismatch)")
     return errs
 
 
@@ -167,9 +236,14 @@ def expected_panels(path):
     "P1 p1" / "P1". Returns {id: page-or-None}."""
     text = open(path).read()
     out = {}
-    try:
-        d = json.loads(text)
-    except ValueError:
+    if text.strip()[:1] in ("{", "["):
+        # r7: duplicate segments keys (banana first, real last) passed via
+        # plain json.loads last-wins; strict parse, no text fallback.
+        try:
+            d = json.loads(text, object_pairs_hook=_strict_hook)
+        except ValueError as e:
+            raise ValueError(f"panel list JSON refused (duplicate keys refuse): {e}")
+    else:
         d = None
     if d is not None:
         # PDF-SEGMENT segments.json: page = segment index + 1 (segment = one page).
@@ -230,11 +304,31 @@ def parse_report(path, pdf, stdp, groups, panels_file=None, panels_sha=None):
     for h in ("standards", "panels", "panels without a visual"):
         if heads.count(h) > 1:
             errs.append(f"duplicate ## {h} section ({heads.count(h)}): later section must not hide earlier FAILs")
+    # r7: extra ## Banana section with contradictory FAILs and prose before
+    # Standards passed; exact shape only, in order, exact case.
+    exact_heads = [h.strip() for h in re.findall(r"^##\s+(.+?)\s*$", text, re.M)]
+    want_heads = ["Standards", "Panels", "Panels without a visual"]
+    if exact_heads != want_heads:
+        errs.append(f"report sections {exact_heads} != exact shape {want_heads} "
+                    f"(extra, missing, duplicate, reordered or capitalised sections refuse)")
+    state = None
+    for i, l in enumerate(text.splitlines()):
+        if i == 0 or not l.strip(): continue
+        hm = re.match(r"^##\s+(.+?)\s*$", l)
+        if hm:
+            state = hm.group(1).strip() if hm.group(1).strip() in want_heads else "extra"
+            continue
+        if state is None:
+            errs.append(f"prose outside exact report shape before ## Standards: {l.strip()[:60]}")
     sec = sections(path)
     try:
         ids = std_ids(stdp, groups)
     except Exception as e:
         errs.append(f"standards unreadable (duplicate JSON keys refuse): {e}"); ids = []
+    try:
+        std_weight(stdp)  # duplicate fresh_standard_weight refuses in report too (r7)
+    except Exception as e:
+        errs.append(f"standards refused: {e}")
     dup_ids = sorted({i for i in ids if ids.count(i) > 1})
     if dup_ids: errs.append(f"duplicate standard ids across groups {dup_ids}: one verdict cannot cover two groups")
     if not ids: errs.append(f"standards: no ids in groups {groups} — job must STOP")
@@ -283,9 +377,20 @@ def parse_report(path, pdf, stdp, groups, panels_file=None, panels_sha=None):
     if "panels without a visual" not in sec:
         errs.append("section '## Panels without a visual' missing")
     else:
-        for l in sec["panels without a visual"]:
-            if l.strip().lower() in ("none", "- none"): continue
-            pid = re.sub(r"^-\s*", "", l.strip()).split()[0] if l.strip() else ""
+        entries = [l.strip() for l in sec["panels without a visual"]]
+        nones = [e for e in entries if e.lower() in ("none", "- none")]
+        # r7: none plus P3 listed together passed.
+        if nones and len(entries) > 1:
+            errs.append(f"panels without a visual lists none plus {entries}: none-plus-list contradiction refuses")
+        seen_novis = set()
+        for e in entries:
+            if e.lower() in ("none", "- none"): continue
+            m = re.fullmatch(r"-\s+(\S+)", e)
+            if not m:
+                errs.append(f"panels-without-a-visual line not '- <panel id>' or 'none': {e[:60]}"); continue
+            pid = m.group(1)
+            if pid in seen_novis: errs.append(f"panel without visual {pid} listed twice")
+            seen_novis.add(pid)
             if pid not in panels: errs.append(f"panel without visual {pid} is not a described panel")
             elif panels[pid] != "FAIL": errs.append(f"panel {pid} has no visual but is marked PASS")
     verdicts = {**{f"std:{k}": v for k, v in got.items()}, **{f"panel:{k}": v for k, v in panels.items()}}
@@ -312,10 +417,13 @@ def status(path, pdf, rep, stdp=None, groups=None, panels_file=None, panels_sha=
     if not isinstance(off, list): errs.append("off is not a list"); off = None
     if stdp:
         rerr, v = parse_report(rep, pdf, stdp, groups or ["transcript", "visual", "structure"], panels_file, panels_sha)
+        try:
+            w = std_weight(stdp)
+        except Exception as e:
+            errs.append(f"standards refused: {e}"); w = None
         if rerr: errs.append(f"report fails its own check ({len(rerr)} findings): status cannot be derived")
         elif v:
             fails = sorted(k for k, x in v.items() if x == "FAIL")
-            w = std_weight(stdp)
             if isinstance(w, bool) or not isinstance(w, (int, float)) or w <= 0:
                 errs.append(f"standard_missing: structure fresh_standard_weight={w!r} (positive number required) — job must STOP")
             else:
@@ -348,32 +456,47 @@ def status(path, pdf, rep, stdp=None, groups=None, panels_file=None, panels_sha=
 
 def note(path, instance, status_path):
     """Submit note bound to fresh_status (r5: done: banana passed
-    presence-only). instance/result/done exactly once; done equals the
-    status done number; result not FAILED."""
+    presence-only; r7: result DONE but nothing was checked, capitalised
+    Result: FAILED and indented result: FAILED repeats, duplicate status
+    done keys and status done true against note done 1 all passed).
+    Exact shape only: instance/result/done lines, exact case, no indent,
+    no extra lines, exact result token; status read strictly, done
+    non-bool."""
     errs = []
     try:
-        st = json.load(open(status_path))
+        st = load_json_strict(status_path)
     except Exception as e:
-        return [f"fresh_status unreadable: {e}"]
-    text = open(path).read()
+        return [f"fresh_status unreadable (duplicate JSON keys refuse): {e}"]
+    if not isinstance(st, dict):
+        return ["fresh_status not an object"]
     vals = {}
+    for l in open(path).read().splitlines():
+        if not l.strip(): continue
+        m = re.fullmatch(r"(instance|result|done):[ \t]+(\S+)", l)
+        if not m:
+            errs.append(f"note line outside exact instance/result/done shape "
+                        f"(extra, capitalised or indented lines refuse): {l.strip()[:60]}")
+            continue
+        if m.group(1) in vals:
+            errs.append(f"note `{m.group(1)}:` present more than once, want exactly 1")
+        vals[m.group(1)] = m.group(2)
     for k in ("instance", "result", "done"):
-        hits = re.findall(rf"^{k}:[ \t]*(\S.*?)\s*$", text, re.M)
-        if len(hits) != 1:
-            errs.append(f"note `{k}:` present {len(hits)} times, want exactly 1")
-        else:
-            vals[k] = hits[0]
+        if k not in vals:
+            errs.append(f"note `{k}:` missing, want exactly 1")
     if vals.get("instance") != instance:
         errs.append(f"note instance {vals.get('instance')!r} != {instance!r}")
-    if vals.get("result") and not re.match(r"(DONE|SUBMITTED|COMPLETE|OK|PASS)\b", vals["result"]):
-        errs.append(f"note result {vals['result']!r} contradicts a sealed fresh check")
+    if vals.get("result") not in ("DONE", "SUBMITTED", "COMPLETE", "OK", "PASS"):
+        errs.append(f"note result {vals.get('result')!r} is not an exact sealed result token")
     try:
         note_done = float(vals.get("done"))
     except (TypeError, ValueError):
         errs.append(f"note done {vals.get('done')!r} is not a number")
     else:
-        if not isinstance(st.get("done"), (int, float)) or abs(note_done - st["done"]) > 1e-9:
-            errs.append(f"note done {note_done} != fresh_status done {st.get('done')!r}")
+        sd = st.get("done")
+        if isinstance(sd, bool) or not isinstance(sd, (int, float)):
+            errs.append(f"fresh_status done {sd!r} is not a non-bool number")
+        elif abs(note_done - sd) > 1e-9:
+            errs.append(f"note done {note_done} != fresh_status done {sd!r}")
     return errs
 
 
@@ -436,8 +559,10 @@ def selftest():
     for iid, maker in (("A-1", "run-1"), ("R-1", "run-2")):
         w(os.path.join(REG, iid + ".md"),
           f"---\ninstance_id: {iid}\ntype_id: PDF-RAISE10\nlifecycle: DONE\nmaker_run: {maker}\nscope: {{unit: unit-07}}\n---\n")
-    MINTED = [("units/unit-07/unit-07-storyboard-v2.pdf", S), ("units/unit-07/TRANSCRIPT_LOCKED.md", "tsha"), ("video.json", "vsha")]
-    SRC = "source: [units/unit-07/unit-07-storyboard-v2.pdf @%s, units/unit-07/TRANSCRIPT_LOCKED.md @tsha, video.json @vsha]" % S
+    TR = w(os.path.join(U, "TRANSCRIPT_LOCKED.md"), "locked words here\n")
+    VJ = w(os.path.join(t, "video.json"), open(st).read())
+    MINTED = [(P, S), (TR, sha256(TR)), (VJ, sha256(VJ))]
+    SRC = f"source: [{P} @{S}, {TR} @{sha256(TR)}, {VJ} @{sha256(VJ)}]"
     ok = w(os.path.join(t, "i1.md"), "---\nclaimed_by: w9\nmaker_run: run-9\nscope: {unit: unit-07}\nchain_makers: [run-1, run-2]\n" + SRC + "\n---\n")
     assert blind(ok, REG, MINTED) == [], blind(ok, REG, MINTED); n += 1
     # Noema r2: chain_makers omitting a registry maker refuses
@@ -501,6 +626,46 @@ def selftest():
     # status strict JSON: duplicate keys + unknown key
     bad(status(w(os.path.join(t, "sdup.json"), '{"sha256_checked": "%s", "done": 0.0, "done": 0.667, "off": [], "banana": 1}' % S), P, R, st, G), "duplicate JSON key")
     bad(status(w(os.path.join(t, "sextra.json"), json.dumps({"sha256_checked": S, "done": round(8/12, 3), "off": fails, "banana": 1})), P, R, st, G), "unknown keys")
+    # Noema r7 plants — blind: casefold identity, duplicate chain/YAML,
+    # capitalised bound keys, lowercase producer, unit naming variants,
+    # banana minted shas / hash mismatch
+    bad(blind(w(os.path.join(t, "i9.md"), "---\nclaimed_by: w9\nmaker_run: RUN-1\nscope: {unit: unit-07}\nchain_makers: [run-1]\n" + SRC + "\n---\n"), REG2, MINTED), "made or edited")
+    bad(blind(w(os.path.join(t, "i10.md"), "---\nclaimed_by: w9\nmaker_run: run-9\nscope: {unit: unit-07}\nchain_makers: [run-1, run-1]\n" + SRC + "\n---\n"), REG2, MINTED), "duplicate entries")
+    bad(blind(w(os.path.join(t, "i11.md"), "---\nclaimed_by: w9\nmaker_run: run-9\nscope: {unit: unit-07}\nchain_makers: [run-7]\nchain_makers: [run-1]\n" + SRC + "\n---\n"), REG2, MINTED), "duplicate YAML key")
+    bad(blind(w(os.path.join(t, "i12.md"), "---\nclaimed_by: w9\nClaimed_by: run-1\nmaker_run: run-9\nscope: {unit: unit-07}\nchain_makers: [run-1]\nChain_makers: [banana]\n" + SRC + "\n---\n"), REG2, MINTED), "front matter refused")
+    w(os.path.join(REG2, "B-4.md"), "---\ninstance_id: B-4\ntype_id: pdf-apply\nlifecycle: DONE\nmaker_run: run-8\nscope: {unit: unit-07}\n---\n")
+    bad(blind(ok2, REG2, MINTED), "omits registry makers")
+    os.remove(os.path.join(REG2, "B-4.md"))
+    for nm, ou in (("B-5", "u7"), ("B-6", "unit_07")):
+        w(os.path.join(REG2, nm + ".md"), f"---\ninstance_id: {nm}\ntype_id: PDF-APPLY\nlifecycle: DONE\nmaker_run: run-8\nscope: {{unit: {ou}}}\n---\n")
+        bad(blind(ok2, REG2, MINTED), "does not match unit naming")
+        os.remove(os.path.join(REG2, nm + ".md"))
+    banana_minted = [(P, "banana"), (TR, "potato"), (VJ, "evil")]
+    banana_src = f"source: [{P} @banana, {TR} @potato, {VJ} @evil]"
+    bad(blind(w(os.path.join(t, "i13.md"), "---\nclaimed_by: w9\nmaker_run: run-9\nscope: {unit: unit-07}\nchain_makers: [run-1]\n" + banana_src + "\n---\n"), REG2, banana_minted), "not a full sha256")
+    wrong_minted = [(P, "0" * 64), (TR, sha256(TR)), (VJ, sha256(VJ))]
+    wrong_src = f"source: [{P} @{'0' * 64}, {TR} @{sha256(TR)}, {VJ} @{sha256(VJ)}]"
+    bad(blind(w(os.path.join(t, "i14.md"), "---\nclaimed_by: w9\nmaker_run: run-9\nscope: {unit: unit-07}\nchain_makers: [run-1]\n" + wrong_src + "\n---\n"), REG2, wrong_minted), "hash mismatch")
+    # r7 report: extra section, pre-section prose, none-plus-list,
+    # duplicate segments keys, duplicate fresh_standard_weight
+    bad(report(w(os.path.join(t, "r17.md"), good + "## Banana\n- T1 FAIL p1: contradictory verdict here now\n- P1 FAIL\n"), P, st, G), "exact shape")
+    bad(report(w(os.path.join(t, "r18.md"), good.replace("## Standards", "everything actually failed badly\n## Standards", 1)), P, st, G), "outside exact report shape")
+    bad(report(w(os.path.join(t, "r19.md"), good.replace("## Panels without a visual\n- P3\n", "## Panels without a visual\nnone\n- P3\n")), P, st, G), "none-plus-list")
+    segdup = w(os.path.join(t, "segdup.json"),
+               '{"segments": [{"panels": [{"id": "banana"}]}], "segments": [{"panels": [{"id": "P1"}, {"id": "P2"}]}, {"panels": [{"id": "P3"}]}]}')
+    bad(report(R, P, st, G, segdup, sha256(segdup)), "duplicate")
+    stdw = w(os.path.join(t, "stdw.json"), json.dumps({"standards": {"transcript": [{"id": "T1"}], "visual": [{"id": "V7"}], "structure": [{"id": "S1"}, {"key": "fresh_standard_weight", "value": 3}, {"key": "fresh_standard_weight", "value": 999}]}}))
+    bad(report(R, P, stdw, G), "duplicate fresh_standard_weight")
+    bad(status(SJ, P, R, stdw, G), "duplicate fresh_standard_weight")
+    # r7 note: exact result token, capitalised/indented repeats,
+    # duplicate status done keys, bool status done
+    bad(note(w(os.path.join(t, "note4.md"), f"instance: INST2\nresult: DONE but nothing was checked\ndone: {round(8 / 12, 3)}\n"), "INST2", SJ), "outside exact")
+    bad(note(w(os.path.join(t, "note5.md"), f"instance: INST2\nresult: DONE\nResult: FAILED\ndone: {round(8 / 12, 3)}\n"), "INST2", SJ), "outside exact")
+    bad(note(w(os.path.join(t, "note6.md"), f"instance: INST2\nresult: DONE\n  result: FAILED\ndone: {round(8 / 12, 3)}\n"), "INST2", SJ), "outside exact")
+    dup_status = w(os.path.join(t, "dupstatus.json"), '{"sha256_checked": "%s", "done": 0.0, "done": 0.667, "off": []}' % S)
+    bad(note(good_note, "INST2", dup_status), "duplicate JSON key")
+    bool_status = w(os.path.join(t, "boolstatus.json"), json.dumps({"sha256_checked": S, "done": True, "off": []}))
+    bad(note(w(os.path.join(t, "note7.md"), "instance: INST2\nresult: DONE\ndone: 1\n"), "INST2", bool_status), "non-bool")
     shutil.rmtree(t)
     print(f"pdf_fresh_check selftest PASS {n}/{n}")
 
