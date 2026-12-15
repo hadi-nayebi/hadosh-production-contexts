@@ -1,12 +1,12 @@
 # CONTEXT HUB — Section Zero (load this first)
 
-Updated 2026-12-14 23:28 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-13 01:07 EST.
+Updated 2026-12-14 23:36 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-13 01:07 EST.
 
 **One file system.** Every lane, chat, worker and Noema reads and writes context on ONE branch:
 `muse/sz-jobs`, folder `section-zero/jobs/plans/` ([open](https://github.com/hadi-nayebi/hadosh-production-contexts/tree/muse/sz-jobs/section-zero/jobs/plans)). Local copy: `~/workspace/section-zero/polish/plans/`.
 
 - Beat files: **217** + 6 alternates — `context/<BEAT>.md`, one per beat, every job appends there
-- Jobs: **7658** files — done 5270 · to review 6 · claimed 1 · pending 166 · deferred 1134 · blocked 2 · done-partial 1 · done-skip 1 · duplicate 146 · ineffective 1 · machine-checked 16 · no-change 1 · parked 302 · pending-redo 5 · redo 3 · retired 6 · review-failed 93 · reviewed-effective 11 · reviewed-ineffective 12 · reviewed-ineffective (redo row 6485 CTX-STYLE-ORPHAN-AUDIT-B056-B080-R) 1 · skipped 362 · superseded 105 · waiting-context 1 · withdrawn 12
+- Jobs: **7664** files — done 5272 · to review 5 · pending 172 · deferred 1134 · blocked 2 · done-partial 1 · done-skip 1 · duplicate 146 · ineffective 1 · machine-checked 16 · no-change 1 · parked 302 · pending-redo 5 · redo 3 · retired 6 · review-failed 93 · reviewed-effective 11 · reviewed-ineffective 12 · reviewed-ineffective (redo row 6485 CTX-STYLE-ORPHAN-AUDIT-B056-B080-R) 1 · skipped 362 · superseded 105 · waiting-context 1 · withdrawn 12
 - Ready to plan: **120 / 217** beats · average completeness 55.7%
 - Noema findings folded in: 127 beat files have a `## NOEMA` section (raw, unreviewed)
 - Still open: Noema job docs shared on `muse/sz-noema-ctx` (836 text files only there, N-SHARE 19:29, head 8c45088 21:14) — OPEN: integrate into sz-jobs; B035 pulse change in tag `archive/muse-sz-noema-earlier-b031-035`; text files only on muse/sz-noema-ctx
@@ -88,7 +88,7 @@ Each lane writes ONLY to sz-jobs (via `context/jobcommit.py`), never to its own 
 | 1 | Opening | B001–B008 | 8/8 | 91 | 8 | 0 | C3-MIGRATE-U01 (17:47) |
 | 2 | 1D | B009–B020 | 12/12 | 92 | 12 | 0 | FILM-U02-B009-CAMERA-P1 (23:17) |
 | 3 | 2D | B021–B035 | 15/15 | 92 | 15 | 0 | UPDF-U03-TRANSCRIPT-1913 (21:19) |
-| 4 | 3D | B036–B048 | 13/13 | 99 | 13 | 0 | FILM-U04-B048-DOT-LEGIBLE-R (23:21) |
+| 4 | 3D | B036–B048 | 13/13 | 99 | 13 | 0 | FILM-U04-TAGS-V7 (23:35) |
 | 5 | Computer · local space | B049–B051 | 3/3 | 100 | 3 | 0 | CONVERGE-2205-1214 (22:07) |
 | 6 | Fan + 4th dimension | B052–B054 | 3/3 | 100 | 3 | 0 | FILM-U05-B052-SWING-ROOM (20:03) |
 | 7 | Boatness | B055–B055 | 1/1 | 100 | 1 | 0 | ESC-ANCHOR-ABSENT-0900 (09:32) |
@@ -132,16 +132,16 @@ Last 20 commits on sz-jobs (cached 2026-12-13 01:07 EST):
 
 Recently finished locally:
 
+- 23:35 FILM-U04-TAGS-V7 (B040, done-unreviewed)
+- 23:34 SLOT-REGROUP-ANIM-U06 (B059.1, done)
+- 23:34 FILM-U04-B048-DOT-LEGIBLE-R (B048, done)
 - 23:25 CTXREV-2313-1214 (ALL, done)
 - 23:25 UPDF-U07-OCCPATH-P3P8-2243 (B067, done)
 - 23:25 UPDF-U07-V7-RECOUNT-OCC-2313 (B067, done)
 - 23:25 CTX-OCCPATH-GATE-2313 (B067, done)
 - 23:24 LAYER-B099-3 (B099, done-unreviewed)
-- 23:21 FILM-U04-B048-DOT-LEGIBLE-R (B048, done-unreviewed)
 - 23:21 DASH-TERM-2224 (GEN, done-unreviewed)
 - 23:18 CTX-U07-V7-RECOUNT-2242 (B066, done)
-- 23:18 DASH-FUTURE-STATUS-2246 (GEN, done)
-- 23:18 AUDIT-ACKDEBT-CONSUMERS-2242 (GEN, done)
 
 ## Cross-project
 

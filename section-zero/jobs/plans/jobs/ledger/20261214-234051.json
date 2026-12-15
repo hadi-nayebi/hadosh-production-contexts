@@ -1,0 +1,66 @@
+[
+ {
+  "job_id": "CONVERGE-2335-1214",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B041.md",
+   "context/B057.md",
+   "hq/team_ravi/converge-20261214-2336__converge__2336.md",
+   "jobs/ctx/66510.md"
+  ],
+  "lines_added": 37,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "B041.md": [
+    77898,
+    78477
+   ],
+   "B057.md": [
+    105818,
+    106250
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge n-1629/r-667: B041 2400 frozen dl23:35, B059 59567 png absent dl00:00, B057 53088 closed both sides",
+  "enqueued_at": 1797309445.7308264
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-233800.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch ca9c305 ledger (1 jobs)",
+  "enqueued_at": 1797309480.2517192
+ },
+ {
+  "job_id": "SYNC-MERGE-2340",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/57575.md",
+   "jobs/ctx/57615.md",
+   "jobs/ctx/57655.md",
+   "jobs/ctx/65823.md",
+   "jobs/ctx/65863.md",
+   "jobs/ctx/65903.md",
+   "jobs/ctx/65943.md",
+   "jobs/ctx/9936.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 17,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 8 files (branch+local merged / newest job state)"
+ }
+]
