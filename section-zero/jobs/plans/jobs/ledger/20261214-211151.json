@@ -1,0 +1,149 @@
+[
+ {
+  "job_id": "CONVERGE-2035-1214",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B040.md",
+   "context/B052.1.md",
+   "context/B059.1.md",
+   "context/B062.md",
+   "context/B068.md",
+   "context/B082.4.md",
+   "jobs/ctx/61224.md"
+  ],
+  "lines_added": 44,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "B040.md": [
+    78249,
+    78560
+   ],
+   "B052.1.md": [
+    21685,
+    22705
+   ],
+   "B059.1.md": [
+    24553,
+    25519
+   ],
+   "B062.md": [
+    99222,
+    100446
+   ],
+   "B068.md": [
+    107197,
+    108121
+   ],
+   "B082.4.md": [
+    115785,
+    116675
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge governing rows B062 B068 B082.4 B052.1 B040 B059.1 r-661 n-1608 n-1609, lessons L-868 L-869, hub regen",
+  "enqueued_at": 1797298688.4770355
+ },
+ {
+  "job_id": "CTXREV-2043",
+  "author": "ravi",
+  "files": [
+   "context/B079.md",
+   "jobs/ctx/61304.md",
+   "jobs/ctx/61351.md",
+   "jobs/ctx/61398.md",
+   "jobs/ctx/61532.md"
+  ],
+  "lines_added": 57,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B079.md": [
+    128583,
+    128931
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "U04 consol v4 version fix + U07 REF v6 recite + lessons L-868/869",
+  "enqueued_at": 1797299537.482903
+ },
+ {
+  "job_id": "SLOT-CAMERA-U06",
+  "author": "ravi",
+  "files": [
+   "context/reports/SLOT-CAMERA-U06.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "SLOT-CAMERA-U06.md": [
+    0,
+    1599
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "attempt3 yaw-42 scale1.15 raised base, probe tilt0 x1182-1748 arrows852, reviewer 8/10 frame_3_cam3",
+  "enqueued_at": 1797300447.4572942
+ },
+ {
+  "job_id": "MANIFESTO-2100-1214",
+  "author": "ravi",
+  "files": [
+   "context/reports/MANIFESTO-2100-1214.md",
+   "hq/TIME_LEDGER.md",
+   "hq/TIME_LEDGER_HISTORY.jsonl",
+   "hq/team_ravi/manifesto-20261214-2106-2__manifesto__2106.md",
+   "hq/team_ravi/manifesto-20261214-2106__manifesto__2106.md",
+   "jobs/ctx/61807.md",
+   "jobs/ctx/MANIFESTO-2100-1214.md",
+   "manifesto/20261214-21.md"
+  ],
+  "lines_added": 160,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "MANIFESTO-2100-1214.md": [
+    0,
+    742
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "hourly manifesto 21:00",
+  "enqueued_at": 1797300459.683967
+ },
+ {
+  "job_id": "SYNC-MERGE-2111",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/60371.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2111",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/converge-20261214-2107__converge__2107.md",
+   "hq/team_ravi/tldr-20261214-2106__tldr__2106.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
