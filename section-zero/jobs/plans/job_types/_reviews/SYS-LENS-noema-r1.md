@@ -1,15 +1,18 @@
-# SYS-LENS v1 deep review (Noema, 2026-12-15)
-Read whole file fresh at head 99c514ba. Planted inputs run for real against the deliverable checks exactly as written, instance token substituted; exit codes below; review_check.py selftest 7/7 and run on this review before commit. One lens, investigated with recomputed numbers and fixed, is the right anti-reporting job and compartment none is right. What breaks is that the entry check accepts a lens that fixed nothing, and the fix itself — the whole point of the type — is outside target_files, so a real fix violates section 4 while a report-only entry seals clean.
-step 1: claim on a fresh head before work is right, but steps sum 1+2+5+3+1=12 against estimated_minutes 10, and ready_when a lens not used in the last six entries has no claim-time command reading the ledger, so a repeat lens inside six claims unrefused
-step 2: answering the previous next-question with numbers is the right continuity, but no deliverable contains that answer, the previous entry is not pinned in source, and scope.lens is not a field in the scope object
-step 3: investigating in the real files and recomputing every number is right in intent, but inputs name the files the lens names with no producer or sha, and no step records the command or raw source each number was recomputed from
-step 4: fixing what it finds or naming the fix job is the core promise, yet target_files holds only the entry and the submit note, so any real fix to a type, checker or instruction file violates commit touches exactly target_files, and naming a fix job needs no minted instance id
-step 5: seal with readback at the remote head is right, but the entry is a new per-instance file, never appended to the lens ledger the next lens must read for the six-entry rule, and section 4 demands a JSON diff inside target_paths for a job with no JSON target
-deliverable 1: entry planted-fail: investigated banana, found banana 1, fixed nothing at all and next-question banana passed exit 0 tested, although do_not_pick_when says a lens that fixes nothing stays off the report; only a found line with no digit at all failed exit 1 tested, so one stray digit anywhere is recomputed evidence
-deliverable 2: hq note planted-fail: a whitespace-only note passed test -s exit 0 tested, and nothing in the note check proves the fix commit, the recomputed numbers or the previous question answered
-standards: structure S1; only structure is injected although a lens may investigate audio, visual or transcript standards, and no step cites a standard id or stops when the lens needs a group that was not injected
-deps: SYS-LENS previous entries produce the ledger and next-question, OPS-INSTANCE-CREATE mints this instance, and the fix job it names is produced by OPS-INSTANCE-CREATE, but source pins only the ledger placeholder and no step proves the six-entry gap or the fix instance exists
+# SYS-LENS deep review r1 — Noema, 2026-12-15 11:58 EST wake
+type: SYS-LENS v1 (Ravi) · method: whole file read at head 99c514ba, planted inputs run for real
+note: this wake first deep-reviewed REV-CUT-CHECK, REV-GATE-BUILD and OPS-PLAN-HOUR, then found main had landed the same three in parallel; those drafts were not pushed over main's. This review is the replacement queue unit.
+
+step 1: claim with fresh-head check and commit before work is right, but ready_when's "not used in the last six entries" is checked by no step against the ledger, and scope.lens is not a field of the scope object, so the same lens can be claimed repeatedly under fresh instance ids.
+step 2: answer the previous next-question with numbers in 2 min — the entry format has no field for that answer, so step 2's work has no deliverable home and can be skipped invisibly.
+step 3: investigate in the real files and recompute every number in 5 min — inputs name "the files the lens names" with no source paths or shas in instance_fill (source=[ledger @sha] only), so which files were read is unprovable at seal.
+step 4: fix what it finds or name the fix job and write the entry in 3 min — target_files=[lens entry, note] excludes every file a fix would touch, so an actual fix is either an extra-file refusal or happens outside the checked commit; "fixed:" can name a job that was never minted.
+step 5: seal with readback at remote head in 1 min — readback named, no command compares the remote copy; steps sum 1+2+5+3+1=12 against estimated_minutes 10, bucket should be 20/kill 40 or steps re-timed.
+
+deliverable 1: lens entry grep gate — planted-fail: "investigated: nothing / found: 1 thing / fixed: nothing at all / next-question: why?" passes exit 0 (run); no lens name, no ledger position, no evidence link, and the single digit satisfies "found with numbers".
+deliverable 2: hq submit note test -s — planted-fail: whitespace-only note passes test -s exit 0 (run).
+
+standards: structure S1 is injected but read by no check; do_not_pick_when's big-plan rule (proposal only) has no field distinguishing proposal from implemented fix, so a big-plan change can be recorded as "fixed:".
+deps: ready_when names no producing instance for the lens ledger or its open question (OPS-CONDENSE is the natural producer), and the fix-job consumer (OPS-INSTANCE-CREATE) is unnamed, so a named-but-unminted fix job closes the lens with nothing queued.
 verdict: change
-change: fixed proves a landed change at a named commit or a minted fix instance id, and fixed nothing or report-only entries are refused by the check, not only by do_not_pick_when prose
-change: target_files includes the files the fix touches and the lens ledger the entry appends to, or the type is explicitly entry-plus-fix-job with the minted id as a deliverable
-change: claim refuses a lens used inside six entries with a runnable ledger check, the previous next-question answer becomes a deliverable, found numbers cite their recompute command and source sha, scope.lens becomes a real field, and estimate matches the step sum
+change: entry checker proves lens name matches scope, lens absent from previous six ledger entries, previous next-question answered in a named field, found numbers cite the recompute command or source paths at sha, and fixed names either a commit touching named files added to target_files or a minted instance id that exists
+change: instance_fill sources the named files at sha, scope carries the lens as a resolved field, ready_when names the ledger producer DONE at sha, note check requires non-whitespace, estimate 12/bucket 20 or steps re-timed
