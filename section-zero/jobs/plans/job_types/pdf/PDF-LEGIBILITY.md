@@ -28,7 +28,7 @@ standards_groups: [transcript, visual]
 instance_fill: [objective, source, scope, target_files, target_paths]
 compartment: unit
 info_flow: "transcript->PDF"
-deliverables: [{name: output, prove: "check_types.py exit 0"}]
+deliverables: [{"kind": "file", "path": "<target>", "check": "python3 plans/core/jobs/pdf_checks.py segments <unit_dir>/segments.json --transcript <transcript>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 git_schema: {}
 written_by: Noema
 instance_id: ""

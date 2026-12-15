@@ -28,7 +28,7 @@ standards_groups: [structure, audio]
 instance_fill: [objective, source, scope, target_files, target_paths]
 compartment: beat
 info_flow: "assets+PDF->JSON"
-deliverables: [{name: output, prove: "check_types.py exit 0"}]
+deliverables: [{"kind": "file", "path": "<target>", "check": "python3 plans/core/compartments/check_all.py --config <video_config>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 git_schema: {}
 written_by: Noema
 instance_id: ""
