@@ -4,6 +4,7 @@ title: "Create the beat containers for one unit"
 group: json
 subgroup: containers-A1
 version: 3
+version: 2
 status: draft-for-review
 kind: atomic
 children: []
@@ -25,6 +26,10 @@ film_or_system: film
 skills_to_load: []
 standards_groups: ["structure"]
 instance_fill: ["scope.unit", "target_files=[unit-NN.json]", "may_create_paths=[/unit/beats/*]", "source=[unit file @sha, TRANSCRIPT_LOCKED @sha]", "resolve={video config, unit file, video json, lead inbox, beat map list, unit ids not yet created, and every index token}"]
+info_flow: "transcript"
+compartment: unit
+deliverables: [{kind: json_path, path: "<unit file>#/unit/beats", check: "python3 plans/core/jobs/json_checks.py ids <unit file> /unit/beats --equal <beat map list>"}, {kind: file, path: "<unit file>", check: "python3 plans/core/compartments/check_all.py --config <video config> --allow-missing <unit ids not yet created>"}, {kind: hq_note, path: "plans/hq/<lead inbox>/<instance_id>-submit.md", check: "test -f plans/hq/<lead inbox>/<instance_id>-submit.md"}]
+instance_fill: ["scope.unit", "target_files=[unit-NN.json]", "may_create_paths=[/unit/beats/*]", "source=[unit file @sha, TRANSCRIPT_LOCKED @sha]", "resolve={video config, unit file, video json, lead inbox, beat map list, and every index token}"]
 info_flow: "transcript"
 compartment: unit
 deliverables: [{kind: json_path, path: "<unit file>#/unit/beats", check: "python3 plans/core/jobs/json_checks.py ids <unit file> /unit/beats --equal <beat map list>"}, {kind: file, path: "<unit file>", check: "python3 plans/core/compartments/check_all.py --config <video config> --allow-missing <unit ids not yet created>"}, {kind: hq_note, path: "plans/hq/<lead inbox>/<instance_id>-submit.md", check: "test -f plans/hq/<lead inbox>/<instance_id>-submit.md"}]

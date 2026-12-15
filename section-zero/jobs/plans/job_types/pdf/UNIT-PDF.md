@@ -4,6 +4,7 @@ title: "Grow one unit's storyboard PDF from locked transcript to Hadi's 100"
 group: pdf
 subgroup: composite
 version: 2
+version: 1
 status: draft-for-review
 kind: composite
 children: ["PDF-SEGMENT", "PDF-SEG-CONTEXT", "PDF-SEG-DRAFT", "PDF-PANEL-IMAGE", "PDF-SEG-IMAGE", "PDF-ASSEMBLE", "PDF-LEGIBILITY", "PDF-RAISE10", "PDF-FRESH-CHECK", "PDF-STAMP80", "PDF-APPLY", "PDF-FINAL100"]
@@ -28,6 +29,7 @@ instance_fill: ["scope.unit", "source=[TRANSCRIPT_LOCKED.md @sha]", "target_file
 info_flow: "transcript->PDF"
 compartment: unit
 deliverables: [{"kind": "file", "path": "<unit_dir>/UNIT_PDF_STATUS.md", "check": "python3 plans/core/jobs/jobs.py children <instance_id> --all-done"}, {"kind": "file", "path": "<unit_dir>/<final pdf>", "check": "python3 plans/context/pdfscore.py <unit> | stamped_final == true"}, {"kind": "hq_note", "path": "plans/hq/<lead inbox>/<instance_id>-submit.md", "check": "test -f plans/hq/<lead inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "file", "path": "<unit_dir>/UNIT_PDF_STATUS.md", "check": "python3 plans/core/jobs/jobs.py children <instance_id> --all-done"}, {"kind": "file", "path": "<unit_dir>/<final pdf>", "check": "python3 plans/context/pdfscore.py <unit> | stamped_final == true"}, {"kind": "hq_note", "path": "plans/hq/<lead inbox>/<instance_id>-submit.md", "check": "test -f"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi

@@ -4,6 +4,7 @@ title: "Fill one scene: beat range, background state, camera and motion"
 group: json
 subgroup: visual-line-pdf-ready
 version: 2
+version: 1
 status: draft-for-review
 kind: atomic
 children: []
@@ -28,6 +29,7 @@ instance_fill: ["scope.unit", "scope.scene", "source=[final PDF @sha, unit file 
 info_flow: "assets+PDF->JSON"
 compartment: scene
 deliverables: [{"kind": "json_path", "path": "<unit file>#/unit/scenes/<k>", "check": "python3 plans/core/compartments/check_all.py --config <video config>"}, {"kind": "json_path", "path": "<unit file>#/unit/beats/<a..b>/scene_id", "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit file> --before-dir $BEFORE_DIR --after-dir $AFTER_DIR"}, {"kind": "hq_note", "path": "plans/hq/<lead inbox>/<instance_id>-submit.md", "check": "test -f plans/hq/<lead inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "json_path", "path": "<unit file>#/unit/scenes/<k>", "check": "python3 plans/core/compartments/check_all.py --config <video config>"}, {"kind": "json_path", "path": "<unit file>#/unit/beats/<a..b>/scene_id", "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit file> --before-dir $BEFORE_DIR --after-dir $AFTER_DIR"}, {"kind": "hq_note", "path": "plans/hq/<lead inbox>/<instance_id>-submit.md", "check": "test -f"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi

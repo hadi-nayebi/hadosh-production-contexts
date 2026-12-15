@@ -4,6 +4,7 @@ title: "Take a Hadi-stamped unit PDF to a real 99 and record his final 100"
 group: pdf
 subgroup: hadi-gate
 version: 2
+version: 1
 status: draft-for-review
 kind: atomic
 children: []
@@ -28,6 +29,7 @@ instance_fill: ["scope.unit", "source=[unit PDF @sha, STAMPS.md @sha]", "target_
 info_flow: "review"
 compartment: unit
 deliverables: [{"kind": "file", "path": "<unit_dir>/STAMPS.md", "check": "grep -q '<sha>.*100.*Hadi-Ref' <unit_dir>/STAMPS.md"}, {"kind": "file", "path": "plans/shared/<unit pdf>", "check": "test \"$(sha256sum plans/shared/<unit pdf> | cut -c1-64)\" = \"<sha>\""}, {"kind": "file", "path": "plans/shared/CHANGELOG.md", "check": "grep -q '<unit>.*<sha>' plans/shared/CHANGELOG.md"}, {"kind": "hq_note", "path": "plans/hq/<lead inbox>/<instance_id>-review.md", "check": "test -f plans/hq/<lead inbox>/<instance_id>-review.md"}]
+deliverables: [{"kind": "file", "path": "<unit_dir>/STAMPS.md", "check": "grep -q '<sha>.*100.*Hadi-Ref' STAMPS.md"}, {"kind": "file", "path": "plans/shared/<unit pdf>", "check": "sha256 equals stamped sha"}, {"kind": "file", "path": "plans/shared/CHANGELOG.md", "check": "grep -q '<unit>.*<sha>'"}, {"kind": "hq_note", "path": "plans/hq/<lead inbox>/<instance_id>-review.md", "check": "test -f"}]
 hadi_verdict: true
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi

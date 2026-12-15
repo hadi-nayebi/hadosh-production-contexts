@@ -4,6 +4,7 @@ title: "Create one empty unit file and point to it"
 group: json
 subgroup: containers-A0
 version: 3
+version: 2
 status: draft-for-review
 kind: atomic
 children: []
@@ -25,6 +26,10 @@ film_or_system: film
 skills_to_load: []
 standards_groups: ["structure"]
 instance_fill: ["scope.unit", "target_files=[video.json, unit-NN.json]", "target_paths=[/video/units/<n>]", "may_create_paths=[/ (unit file), /video/units/<n>]", "source=[video.json @sha, TRANSCRIPT_LOCKED unit list @sha]", "resolve={video config, unit file, video json, lead inbox, beat map list, unit file name, unit ids not yet created, and every index token}"]
+info_flow: "transcript"
+compartment: unit
+deliverables: [{kind: file, path: "<unit file>", check: "python3 plans/core/compartments/check_all.py --config <video config> --allow-missing <unit ids not yet created>"}, {kind: json_path, path: "<video json>#/video/units/<i>", check: "python3 plans/core/jobs/json_checks.py eq <video json> /video/units/<i> <unit file name>"}, {kind: hq_note, path: "plans/hq/<lead inbox>/<instance_id>-submit.md", check: "test -f plans/hq/<lead inbox>/<instance_id>-submit.md"}]
+instance_fill: ["scope.unit", "target_files=[video.json, unit-NN.json]", "target_paths=[/video/units/<n>]", "may_create_paths=[/ (unit file), /video/units/<n>]", "source=[video.json @sha]", "resolve={video config, unit file, video json, lead inbox, beat map list, and every index token}"]
 info_flow: "transcript"
 compartment: unit
 deliverables: [{kind: file, path: "<unit file>", check: "python3 plans/core/compartments/check_all.py --config <video config> --allow-missing <unit ids not yet created>"}, {kind: json_path, path: "<video json>#/video/units/<i>", check: "python3 plans/core/jobs/json_checks.py eq <video json> /video/units/<i> <unit file name>"}, {kind: hq_note, path: "plans/hq/<lead inbox>/<instance_id>-submit.md", check: "test -f plans/hq/<lead inbox>/<instance_id>-submit.md"}]

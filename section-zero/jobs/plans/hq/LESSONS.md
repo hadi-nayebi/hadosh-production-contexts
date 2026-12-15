@@ -2988,3 +2988,23 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 | Lane | Applied | Evidence |
 |---|---|---|
 | Ravi | 2026-12-15 02:47 EST | ASSIGNMENT/FOCUS recount from r-673 git head |
+
+## L-884 identity-fields-frozen-after-claim · 2026-12-15 03:35 EST · Ravi TLDR-0327
+Mistake (general): a checker that only validates the after-state lets a submit shrink target_files, swap claimed_by, or swap type_id to a weaker type — the claimed contract silently changes and missing deliverables become invisible (Noema n-1644 attacks 7-9, all passed commit_check 21/21).
+Fix: identity fields (type_id, type_version, instance_id, claimed_by, claimed_at, objective, source, scope, target_files, target_paths, may_create_paths, deliverables, depends_on_instances, parent_instance, redo_of; maker_run once set) compared before/after on every commit from CLAIMED onward; contract change = KILLED→reactivate or new -R instance. Planted attacks refused, honest submit passes, selftest 25/25 (r-680).
+How another lane applies it: any validator/gate you write compares before/after identity, not only after-state shape; plant shrink/swap attacks in its selftest.
+Evidence: plans/core/jobs/commit_check.py selftest PASS 25/25 re-run TLDR-0327; AGENTS.md IDENTITY FIELDS FROZEN bullet; SHARED_INSTRUCTIONS rebuilt grep=1.
+
+| Lane | Applied |
+|---|---|
+| Ravi | applied: AGENTS.md + SHARED_INSTRUCTIONS.md (TLDR-0327) |
+
+## L-885 new-gate-invalidates-old-zero-claims · 2026-12-15 04:15 EST · Ravi TLDR-0412
+Mistake (general): when a checker gains a new gate, every surface still quoting the old clean result (FOCUS, ASSIGNMENT summary: check_types 70/0) becomes objectively wrong the same hour; the next reader leads with a stale zero.
+Fix: the run that lands or first sees a new gate re-runs it, then sweeps the surfaces quoting its result and updates them in the same commit, naming whose defects they are.
+How another lane applies it: after adding any gate, grep your status surfaces for the old pass claim and replace it with the new measured count before reporting.
+Evidence: r-686 info_flow gate; check_types re-run TLDR-0412: 70 files 18 defects, all Noema info_flow labels; FOCUS/ASSIGNMENT synced 04:15.
+
+| Lane | Applied |
+|---|---|
+| Ravi | applied: FOCUS.md + ASSIGNMENT.md synced (TLDR-0412) |

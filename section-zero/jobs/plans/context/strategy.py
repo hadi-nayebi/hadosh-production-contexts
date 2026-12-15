@@ -389,7 +389,14 @@ def decide(m, hist):
     stuck = prev.get('stuck_runs', 0) + 1 if (prev and m['backlog'] >= prev.get('backlog', 0) and prev_mode != 'NORMAL') else 0
     mode, proj = review_mode(prev_mode, m['backlog'], slope, m['oldest_h'], stuck, m.get('finished_1h',0), m.get('reviewed_1h',0))
     acts = []
-    starve = [l for l, n in m['claimable'].items() if l != 'reviews' and n < 2]
+    # TLDR-0357: while FOCUS.md carries LANES PAUSED (Hadi 2026-12-14 23:44),
+    # paused lanes get no STARVE mint ask — minting into a paused lane is waste.
+    try:
+        _paused = 'LANES PAUSED' in open(os.path.join(HQ, 'FOCUS.md')).read()
+    except OSError:
+        _paused = False
+    _paused_lanes = {'context', 'learning', 'teamwork', 'reviews', 'dispatcher'} if _paused else set()
+    starve = [l for l, n in m['claimable'].items() if l != 'reviews' and l not in _paused_lanes and n < 2]
     flood = [l for l, n in m['claimable'].items() if n > LEASE[l] * 4 * 2]
     for l in starve: acts.append(f'STARVE {l}: claimable {m["claimable"][l]} → main mints ≥{LEASE[l]*2} atomic rows for {l} this run, or points {l} at reviews')
     for l in flood: acts.append(f'FLOOD {l}: claimable {m["claimable"][l]} > 2 h of work → no new {l} rows; dispatcher overflow takes oldest')

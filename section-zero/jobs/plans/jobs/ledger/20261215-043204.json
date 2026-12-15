@@ -1,0 +1,276 @@
+[
+ {
+  "job_id": "TLDR-0327-1215",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-0327-1215.md",
+   "hq/FOCUS.md",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md",
+   "hq/NUMBERS.json",
+   "hq/SHARED_INSTRUCTIONS.md",
+   "hq/team_ravi/tldr-20261215-0333__tldr__0333.md",
+   "jobs/ctx/TLDR-0327-1215.md"
+  ],
+  "lines_added": 562,
+  "lines_removed": 482,
+  "beat_bytes": {
+   "TLDR-0327-1215.md": [
+    0,
+    590
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "FOCUS dedupe+STATE, ASSIGNMENT sync, identity-freeze consolidation, L-884",
+  "enqueued_at": 1797323633.468574
+ },
+ {
+  "job_id": "ESC-LIAISON-0343",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261215-0344-2__liaison__0344.md",
+   "hq/team_ravi/liaison-20261215-0344__liaison__0344.md",
+   "jobs/ctx/67754.md"
+  ],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison sweep n-1644..n-1647 brief n-1646",
+  "enqueued_at": 1797324290.715775
+ },
+ {
+  "job_id": "TLDR-0342-1215",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-0342-1215.md",
+   "hq/FOCUS.md",
+   "hq/NOEMA_NEXT.md",
+   "hq/SHARED_INSTRUCTIONS.md",
+   "hq/team_ravi/tldr-20261215-0346__tldr__0346.md",
+   "jobs/ctx/TLDR-0342-1215.md"
+  ],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "TLDR-0342-1215.md": [
+    0,
+    657
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "catalog 60/93 synced, FOCUS 03:45, blind checker consolidated",
+  "enqueued_at": 1797324485.6850936
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-20261215-0315",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/67801.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-15 04:27 EST",
+  "enqueued_at": 1797325079.509897
+ },
+ {
+  "job_id": "ESC-ALARM-MANIFESTO-20261215-0303",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/67848.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-15 04:27 EST",
+  "enqueued_at": 1797325080.533424
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0013-1215",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/67326.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 04:27 EST (62028)",
+  "enqueued_at": 1797325081.5295672
+ },
+ {
+  "job_id": "ESC-ALARM-TLDR-20261215-0118",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/67500.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 04:27 EST (62028)",
+  "enqueued_at": 1797325082.6650481
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0113-1215",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/67547.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 04:27 EST (62028)",
+  "enqueued_at": 1797325083.7609785
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-20261215-0214",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/67674.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 04:27 EST (62028)",
+  "enqueued_at": 1797325084.804762
+ },
+ {
+  "job_id": "TLDR-0357-1215",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-0357-1215.md",
+   "context/strategy.py",
+   "hq/FOCUS.md",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "hq/team_ravi/tldr-20261215-0359__tldr__0359.md",
+   "jobs/ctx/TLDR-0357-1215.md"
+  ],
+  "lines_added": 578,
+  "lines_removed": 412,
+  "beat_bytes": {
+   "TLDR-0357-1215.md": [
+    0,
+    719
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "catalog 63/93 sync + paused-lane STARVE gate",
+  "enqueued_at": 1797325200.8348231
+ },
+ {
+  "job_id": "ESC-LIAISON-0413",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261215-0414__liaison__0414.md",
+   "hq/team_ravi/liaison-20261215-0415__liaison__0415.md",
+   "jobs/ctx/67888.md"
+  ],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison sweep n-1648..n-1653 brief n-1653",
+  "enqueued_at": 1797326114.3380034
+ },
+ {
+  "job_id": "TLDR-0412-1215",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-0412-1215.md",
+   "hq/FOCUS.md",
+   "hq/LESSONS.md",
+   "hq/SHARED_INSTRUCTIONS.md",
+   "hq/team_ravi/tldr-20261215-0415__tldr__0415.md",
+   "jobs/ctx/TLDR-0412-1215.md"
+  ],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "TLDR-0412-1215.md": [
+    0,
+    721
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "sync FOCUS/ASSIGNMENT to r-686 info_flow gate 18 defects, L-885",
+  "enqueued_at": 1797326149.8005943
+ },
+ {
+  "job_id": "SYNC-MERGE-0431",
+  "author": "ravi",
+  "files": [
+   "job_types/json/BEAT-CHOREO-ADD.md",
+   "job_types/json/BEAT-CREATE.md",
+   "job_types/json/BEAT-VISUAL-ADD.md",
+   "job_types/json/SCENE-FILL.md",
+   "job_types/json/UNIT-AUDIO-FEEL.md",
+   "job_types/json/UNIT-CREATE.md",
+   "job_types/json/VIDEO-CREATE.md",
+   "job_types/pdf/PDF-FINAL100.md",
+   "job_types/pdf/PDF-FRESH-CHECK.md",
+   "job_types/pdf/PDF-RAISE10.md",
+   "job_types/pdf/PDF-SEGMENT.md",
+   "job_types/pdf/PDF-STAMP80.md",
+   "job_types/pdf/UNIT-PDF.md"
+  ],
+  "lines_added": 36,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 13 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0432",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "hq/agents_archive/AGENTS-20261215-0345.md",
+   "hq/inbox_ravi/r-688-20261215-0435.md",
+   "hq/inbox_ravi/r-689-20261215-0455.md",
+   "hq/soul_archive/IDENTITY-20261215-0345.md",
+   "hq/soul_archive/SOUL-20261215-0345.md"
+  ],
+  "lines_added": 241,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]

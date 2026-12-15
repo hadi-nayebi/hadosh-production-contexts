@@ -4,6 +4,7 @@ title: "Set the unit's pauses by ear for rhythm"
 group: json
 subgroup: audio-line
 version: 3
+version: 2
 status: draft-for-review
 kind: atomic
 children: []
@@ -27,6 +28,7 @@ standards_groups: ["audio"]
 instance_fill: ["scope.unit", "target_files=[unit-NN.json]", "target_paths=[/unit/beats/*/audio/pause_after_s]", "source=[unit file @sha]", "resolve={video config, unit file, video json, lead inbox, beat map list, and every index token}"]
 info_flow: "assets->JSON"
 compartment: unit
+compartment: beat
 deliverables: [{kind: json_path, path: "<unit file>#/unit/beats/*/audio/pause_after_s", check: "python3 plans/core/compartments/check_all.py --config <video config>"}, {kind: json_path, path: "<unit file>#/unit/beats/*/audio/pause_after_s", check: "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit file> --before-dir $BEFORE_DIR --after-dir $AFTER_DIR"}, {kind: hq_note, path: "plans/hq/<lead inbox>/<instance_id>-submit.md", check: "test -f plans/hq/<lead inbox>/<instance_id>-submit.md"}]
 hadi_verdict: false
 git_schema: {}  # TEMPLATE default

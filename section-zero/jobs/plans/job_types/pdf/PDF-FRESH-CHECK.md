@@ -4,6 +4,7 @@ title: "Independently score one exact PDF sha against the standards"
 group: pdf
 subgroup: pdf-80-path
 version: 2
+version: 1
 status: draft-for-review
 kind: atomic
 children: []
@@ -28,6 +29,7 @@ instance_fill: ["scope.unit", "source=[unit PDF @sha]", "target_files=[<unit_dir
 info_flow: "review"
 compartment: unit
 deliverables: [{"kind": "file", "path": "<unit_dir>/fresh_check_<sha>.md", "check": "python3 plans/context/pdfscore.py <unit> | fresh_status present for <sha>"}, {"kind": "hq_note", "path": "plans/hq/<lead inbox>/<instance_id>-submit.md", "check": "test -f plans/hq/<lead inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "file", "path": "<unit_dir>/fresh_check_<sha>.md", "check": "python3 plans/context/pdfscore.py <unit> | fresh_status present for <sha>"}, {"kind": "hq_note", "path": "plans/hq/<lead inbox>/<instance_id>-submit.md", "check": "test -f"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
