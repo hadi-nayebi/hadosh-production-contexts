@@ -31,6 +31,7 @@ review:
   reviewer: "different worker, never the maker"
   sample: "5 claims from report file"
   verdict: "pass|fail with evidence"
+instance_targeting: {target_files: [], target_paths: [], may_create_paths: [], rule: 'instance fills target_files/target_paths; may_create_paths CREATE only; commit checker refuses unlisted files/paths; FILL/LINK never add/remove keys'}
 communication:
   hq_json: "only if Ravi/Hadi direct it; legacy HQ.json is archive unless reactivated"
   git_inbox: "seal completion/blocker to lead via git inbox create-only file same wake"

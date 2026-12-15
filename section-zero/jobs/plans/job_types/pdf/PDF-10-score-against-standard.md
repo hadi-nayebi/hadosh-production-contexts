@@ -21,16 +21,17 @@ outputs:
   shared_location: "section-zero/jobs/plans/job-instructions/pdf/PDF-10-score-against-standard.md"
 depends_on: []
 blocks: []
-estimated_minutes: {min: 5, peak: 8, max: 10}
+estimated_minutes: {min: 8, peak: 10, max: 15}
 timing:
-  target_minutes: 8
-  checkpoint_minutes: 10
-  split_if_over_minutes: 10
+  target_minutes: 10
+  checkpoint_minutes: 15
+  split_if_over_minutes: 15
   rule: "over max = stop, record cause in job file, split or escalate; never silently overrun"
 review:
   reviewer: "different worker, never the maker"
   sample: "5 claims from report file"
   verdict: "pass|fail with evidence"
+instance_targeting: {target_files: [], target_paths: [], may_create_paths: [], rule: 'instance fills target_files/target_paths; may_create_paths CREATE only; commit checker refuses unlisted files/paths; FILL/LINK never add/remove keys'}
 communication:
   hq_json: "only if Ravi/Hadi direct it; legacy HQ.json is archive unless reactivated"
   git_inbox: "seal completion/blocker to lead via git inbox create-only file same wake"
@@ -68,8 +69,7 @@ score, cap reason, defect list. Output lives in the shared location, never priva
 - Different-worker review samples 5 claims from the report file: pass only if wrong ≤1/5 with evidence.
 
 ## Timing
-One instance = ONE segment scored against the standard; the unit score is the parent roll-up of segment scores, so own execution stays ≤10 min (Hadi 2026-12-14 18:30/23:51).
-Estimated 5-10 own minutes, peak 8. Checkpoint at 10: if not landed, record cause (too broad / missing input / stale queue / unclear acceptance / tool block / collision / rework), split the job, and escalate the pattern — do not repeat the same oversized job.
+Estimated 8-15 minutes, peak 10. Checkpoint at 15: if not landed, record cause (too broad / missing input / stale queue / unclear acceptance / tool block / collision / rework), split the job, and escalate the pattern — do not repeat the same oversized job.
 
 ## Communication
 - Completion, blocker, or verdict is sealed to the lead in git inbox (create-only file) the same wake, with readback.
