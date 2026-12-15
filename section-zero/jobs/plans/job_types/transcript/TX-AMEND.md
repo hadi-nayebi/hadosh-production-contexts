@@ -3,19 +3,19 @@ type_id: TX-AMEND
 title: "Apply Hadi-approved wording change"
 group: transcript
 subgroup: readiness
-version: 1
+version: 2
 status: draft-for-review
 kind: atomic
 children: []
 owner: lane
 role: builder
 default_lane: builder
-ready_when: "Hadi approval"
+ready_when: "source carries Hadi approval message reference and exact approved text at sha; locked transcript present at sha"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on same scope"
 do_not_pick_when: "held_on input missing, frozen span, maker would review own work"
 filter_tags: [transcript, forward, transcript-or-pdf-ready]
-side_chats: [Forward, Reviews]
-inputs: ["Hadi approval"]
+side_chats: [builder, reviewer]
+inputs: ["Hadi approval message reference", "exact approved text", "locked transcript at sha", "dependents fan-out by source sha"]
 output: "locked text matches approval; changelog entry; dependents invalidated list"
 estimated_minutes: 8
 size_bucket: 10
@@ -25,10 +25,10 @@ review_method: "sample 5 claims from report; pass only if <=1/5 wrong, with evid
 film_or_system: film
 skills_to_load: []
 standards_groups: [transcript]
-instance_fill: [objective, source, scope, target_files, target_paths]
-compartment: video
+instance_fill: [objective, source, scope, target_files, target_paths, transcript_file, approved_text_file, changelog_file, hadi_ref]
+compartment: unit
 info_flow: "transcript"
-deliverables: [{"kind": "file", "path": "<target>", "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <target> --before-dir $BEFORE_DIR --after-dir $AFTER_DIR"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "approved_text", "path": "<transcript_file>", "check": "grep -F -f <approved_text_file> <transcript_file>"}, {"kind": "changelog", "path": "<changelog_file>", "check": "grep -q <hadi_ref> <changelog_file>"}, {"kind": "invalidated_list", "path": "plans/hq/inbox_noema/<instance_id>-submit.md", "check": "grep -q 'invalidated:' plans/hq/inbox_noema/<instance_id>-submit.md && grep -q '[^[:space:]]' plans/hq/inbox_noema/<instance_id>-submit.md"}]
 git_schema: {}
 written_by: Noema
 instance_id: ""
@@ -55,17 +55,17 @@ reviewer_writer: Ravi
 ---
 # TX-AMEND — Apply Hadi-approved wording change
 ## 1. Start
-Apply Hadi-approved wording change. Ready when: Hadi approval. Missing/sha-mismatch source: HELD held_on exact input, seal BLOCKED, take other work.
+Apply one Hadi-approved wording change to one unit. Ready only when source carries the Hadi approval message reference and exact approved text; without the reference HELD naming it. Locked words change only as A/B alternate unless the approval explicitly unlocks.
 ## 2. Context
 Instance front matter; producer outputs for depends_on; unit transcript/PDF context; Hadi ARC/walkthrough; standards; template/lifecycle. Nothing else needed.
 ## 3. Steps
 1. Claim fresh-head first-commit-wins, claimed_by/at commit before work. (~1 min)
-2. apply as alternate or into locked file; changelog; invalidate dependents by source sha. (~6 min)
+2. Apply approved text exactly as alternate, or into locked file only if approval unlocks; write changelog entry citing hadi_ref; list dependents invalidated by source-sha fan-out in submit note. (~6 min)
 3. Seal final commit, remote readback, one-line inbox note. (~1 min)
 ## 4. Done-check (deterministic)
 - Commit touches exactly target_files; JSON diff inside target_paths (+may_create_paths CREATE only); FILL/LINK no key add/remove.
-- locked text matches approval; changelog entry; dependents invalidated list.
+- Deliverable checks pass; planted unapproved wording, missing changelog ref and empty note refuse.
 ## 5. Report + git stamp
-Subject instance_id change. Trailers Job-Type:TX-AMEND@v1 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
+Subject instance_id change. Trailers Job-Type:TX-AMEND@v2 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
 ## 6. Failure
 Checker refusal fix once, second FAILED cause. Kill at 20 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.
