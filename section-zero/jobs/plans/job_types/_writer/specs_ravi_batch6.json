@@ -1,0 +1,402 @@
+[
+ {
+  "id": "OPS-DISPATCH",
+  "title": "Fill lanes from the claimable queue to the high-water mark",
+  "group": "ops",
+  "sub": "dispatch",
+  "kind": "atomic",
+  "children": [],
+  "lane": "lead",
+  "tags": [
+   "ops",
+   "dispatch",
+   "lanes"
+  ],
+  "ready": "an approved plan slice exists AND claimable instances exist AND at least one lane is below its high-water mark of claimed minutes",
+  "nopick": "lanes paused or no approved plan; a lane is above high-water (refill only under low-water); the oldest unreviewed instance is older than the review-age limit (reviews first)",
+  "inputs": [
+   "claimable queue",
+   "lane capacities and claimed minutes",
+   "approved plan slice"
+  ],
+  "output": "one dispatch record: instance -> lane assignments made this pass, with claimed minutes per lane before and after",
+  "est": 6,
+  "review": "the record format gate passes; the other lead spot-checks one lane total against capacity",
+  "fs": "system",
+  "std": [
+   "structure"
+  ],
+  "flow": "ops",
+  "comp": "none",
+  "fill": [
+   "scope.pass",
+   "source=[queue @sha, plan @sha]",
+   "target_files=[plans/hq/plan/<instance_id>-dispatch.json, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "resolve={lead_inbox}"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "plans/hq/plan/<instance_id>-dispatch.json",
+    "check": "jq -e '(.assignments|length>0) and all(.assignments[]; .instance and .lane and (.estimate_min>0)) and (.lanes|length>0)' plans/hq/plan/<instance_id>-dispatch.json"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"
+   }
+  ],
+  "start": "Fill to high-water, refill under low-water. Dependencies and the review-age limit outrank lane hunger.",
+  "context": [
+   "the claimable queue in dependency order",
+   "lane claimed minutes",
+   "the plan slice"
+  ],
+  "steps": [
+   "Read queue and lane minutes; drop instances whose dependencies are not DONE (2 min).",
+   "Assign in dependency order until each lane reaches high-water or the queue empties (3 min).",
+   "Write the dispatch record; run the format check (1 min)."
+  ],
+  "done": [
+   "every assignment names instance, lane, estimate",
+   "no lane assigned past high-water; no dependency-broken instance assigned"
+  ],
+  "stamp": "lanes filled",
+  "fail": [
+   "A lane cannot take its next dependency-ready instance: record the blocker by name; never assign around a gate to fill minutes."
+  ],
+  "version": 1
+ },
+ {
+  "id": "OPS-QUEUE-REPAIR",
+  "title": "Diagnose and repair one stuck queue state",
+  "group": "ops",
+  "sub": "queue",
+  "kind": "atomic",
+  "children": [],
+  "lane": "lead",
+  "tags": [
+   "ops",
+   "queue",
+   "repair"
+  ],
+  "ready": "a queue state is stuck with evidence: an instance claimed past its kill time, a dependency cycle, an orphan, or a commit the queue refused",
+  "nopick": "the state is merely slow inside its bucket; the repair would edit an identity field after claim (kill/reactivate or a -R instead); no evidence named",
+  "inputs": [
+   "stuck instance rows @sha",
+   "queue log",
+   "lifecycle rules"
+  ],
+  "output": "one repair record: exact step and cause, the change made, and the instance state after; never a rerun unchanged",
+  "est": 9,
+  "review": "the record format gate passes; a non-maker re-reads the instance state in git and confirms it matches",
+  "fs": "system",
+  "std": [
+   "structure"
+  ],
+  "flow": "ops",
+  "comp": "none",
+  "fill": [
+   "scope.instance",
+   "source=[instance @sha, queue log]",
+   "target_files=[plans/hq/plan/<instance_id>-repair.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "resolve={lead_inbox}"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "plans/hq/plan/<instance_id>-repair.md",
+    "check": "bash -c \"grep -Eq '^cause: .+' plans/hq/plan/<instance_id>-repair.md && grep -Eq '^change: .+' plans/hq/plan/<instance_id>-repair.md && grep -Eq '^state-after: (PENDING|HELD|FROZEN|CLAIMABLE|CANCELLED|INVALIDATED)$' plans/hq/plan/<instance_id>-repair.md\""
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"
+   }
+  ],
+  "start": "Diagnose before touching: exact step, exact cause, from the stamps. A bigger limit only when real work was running at the cutoff.",
+  "context": [
+   "the instance stamps and queue log",
+   "the lifecycle and kill rules"
+  ],
+  "steps": [
+   "Reconstruct the timeline from stamps; name the step where it stuck (3 min).",
+   "Apply the smallest change that removes the cause (4 min).",
+   "Write the repair record with state-after; verify in git (2 min)."
+  ],
+  "done": [
+   "cause and change named, state-after is a legal lifecycle state",
+   "no identity field edited after claim; partial work never merged"
+  ],
+  "stamp": "queue repaired",
+  "fail": [
+   "Cause is in the type, not the instance: escalate to a type fix with the evidence; never patch instances one by one."
+  ],
+  "version": 1
+ },
+ {
+  "id": "OPS-COMMS",
+  "title": "Answer the other lead inbox and keep the channel proven",
+  "group": "ops",
+  "sub": "comms",
+  "kind": "atomic",
+  "children": [],
+  "lane": "lead",
+  "tags": [
+   "ops",
+   "comms",
+   "inbox"
+  ],
+  "ready": "the other lead inbox has an unanswered note, or the channel proof (wake cadence, landing) is due",
+  "nopick": "nothing unanswered and proof current (a silent pass is not a job); the answer needs a Hadi ruling (name it and hold, never invent his answer)",
+  "inputs": [
+   "other lead inbox @sha",
+   "own queue state"
+  ],
+  "output": "one answer note in the own inbox naming what was decided, fixed or queued, with file/commit evidence",
+  "est": 5,
+  "review": "the note exists in git and answers every unanswered item by id; the other lead confirms receipt next wake",
+  "fs": "system",
+  "std": [
+   "structure"
+  ],
+  "flow": "ops",
+  "comp": "none",
+  "fill": [
+   "scope.wake",
+   "source=[inbox @sha]",
+   "target_files=[plans/hq/<lead_inbox>/<instance_id>-answer.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "resolve={lead_inbox}"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-answer.md",
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-answer.md"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"
+   }
+  ],
+  "start": "Communication never waits on Hadi and never waits for a reply: answer same wake, then do the next work chunk.",
+  "context": [
+   "unanswered inbox notes",
+   "own queue and last answers"
+  ],
+  "steps": [
+   "Read the inbox; list unanswered items by id (1 min).",
+   "Verify each claim from git before answering it (2 min).",
+   "Write the answer note with evidence; queue it (2 min)."
+  ],
+  "done": [
+   "every unanswered item answered by id with evidence",
+   "silence on a relayed channel reported neutrally until transport is checked"
+  ],
+  "stamp": "inbox answered",
+  "fail": [
+   "Channel broken (notes not landing): fix the transport in code and prove from the receiver side; never blame the teammate for silence."
+  ],
+  "version": 1
+ },
+ {
+  "id": "OPS-CONDENSE",
+  "title": "Condense finished work into lessons, standards and type fixes",
+  "group": "ops",
+  "sub": "condense",
+  "kind": "atomic",
+  "children": [],
+  "lane": "condenser",
+  "tags": [
+   "ops",
+   "condense",
+   "lessons"
+  ],
+  "ready": "instances reached DONE since the last condense, or a Hadi ruling landed that no standard carries yet",
+  "nopick": "nothing finished and no new ruling; the lesson would restate an existing one (add the Applied-by row instead)",
+  "inputs": [
+   "DONE instances since last condense",
+   "new Hadi rulings",
+   "lessons board"
+  ],
+  "output": "condensed record: minutes per type vs estimate, lessons added with Applied-by rows, standards updated, type fixes named",
+  "est": 9,
+  "review": "the record format gate passes; a non-maker checks one lesson row exists in the board tables",
+  "fs": "system",
+  "std": [
+   "structure"
+  ],
+  "flow": "ops",
+  "comp": "none",
+  "fill": [
+   "scope.window",
+   "source=[DONE instances @sha, rulings]",
+   "target_files=[plans/hq/plan/<instance_id>-condense.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "resolve={lead_inbox}"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "plans/hq/plan/<instance_id>-condense.md",
+    "check": "bash -c \"grep -Eq '^minutes: .+' plans/hq/plan/<instance_id>-condense.md && grep -Eq '^(lesson|standard|type-fix): .+' plans/hq/plan/<instance_id>-condense.md\""
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"
+   }
+  ],
+  "start": "What we consolidate stays consolidated: a ruling that lives only in chat is a ruling we will break.",
+  "context": [
+   "finished instances and their minutes",
+   "the lessons board and standards"
+  ],
+  "steps": [
+   "Collect DONE instances; compare minutes with estimates per type (3 min).",
+   "Write lessons with Applied-by rows in the board tables; fold rulings into standards (4 min).",
+   "Name type fixes for the next version; write the record (2 min)."
+  ],
+  "done": [
+   "minutes vs estimate recorded per type",
+   "every new lesson has its Applied-by row in the table, not an inbox list",
+   "rulings carried by a standard or named as owed"
+  ],
+  "stamp": "work condensed",
+  "fail": [
+   "A mistake class recurred: condense is not the fix; mint REV-GATE-BUILD for it and name it here."
+  ],
+  "version": 1
+ },
+ {
+  "id": "SYS-LENS",
+  "title": "Investigate one system lens and fix what it finds",
+  "group": "system",
+  "sub": "lens",
+  "kind": "atomic",
+  "children": [],
+  "lane": "reviewer",
+  "tags": [
+   "system",
+   "lens",
+   "audit"
+  ],
+  "ready": "a lens question is open in the lens ledger and not used in the last six entries",
+  "nopick": "the lens only reports (a lens that fixes nothing stays off the report); the same lens ran inside six entries; the fix needs a big-plan yes (proposal only)",
+  "inputs": [
+   "lens ledger",
+   "the files the lens names"
+  ],
+  "output": "one ledger entry: investigated, found with numbers, fixed with evidence, next question",
+  "est": 10,
+  "review": "the entry format gate passes; a non-maker re-runs one number in the entry",
+  "fs": "system",
+  "std": [
+   "structure"
+  ],
+  "flow": "review",
+  "comp": "none",
+  "fill": [
+   "scope.lens",
+   "source=[ledger @sha]",
+   "target_files=[plans/hq/plan/<instance_id>-lens.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "resolve={lead_inbox}"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "plans/hq/plan/<instance_id>-lens.md",
+    "check": "bash -c \"grep -Eq '^investigated: .+' plans/hq/plan/<instance_id>-lens.md && grep -Eq '^found: .*[0-9]' plans/hq/plan/<instance_id>-lens.md && grep -Eq '^fixed: .+' plans/hq/plan/<instance_id>-lens.md && grep -Eq '^next-question: .+' plans/hq/plan/<instance_id>-lens.md\""
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"
+   }
+  ],
+  "start": "Investigate for real, fix what it finds. Numbers in the entry are recomputed, never quoted.",
+  "context": [
+   "the lens ledger and its open question",
+   "the named files"
+  ],
+  "steps": [
+   "Answer the previous next-question with numbers (2 min).",
+   "Investigate the lens in the real files; recompute every number (5 min).",
+   "Fix what it finds or name the fix job; write the entry (3 min)."
+  ],
+  "done": [
+   "found carries recomputed numbers",
+   "fixed names the change or the fix job",
+   "next question is answerable with numbers"
+  ],
+  "stamp": "lens done",
+  "fail": [
+   "The lens finds a big-plan question: write the proposal, never implement without Hadi yes."
+  ],
+  "version": 1
+ },
+ {
+  "id": "AD-HOC",
+  "title": "One atomic job that fits no catalog type yet",
+  "group": "system",
+  "sub": "adhoc",
+  "kind": "atomic",
+  "children": [],
+  "lane": "builder",
+  "tags": [
+   "system",
+   "adhoc"
+  ],
+  "ready": "a concrete atomic outcome is needed and no catalog type covers its shape",
+  "nopick": "a catalog type covers it (use that type); the outcome is a plan about other jobs; the same ad-hoc shape already ran twice (promote it to a type through condense first)",
+  "inputs": [
+   "the outcome and its evidence",
+   "standards{}"
+  ],
+  "output": "the named deliverable with a proof command, plus a shape note so condense can promote repeats",
+  "est": 10,
+  "review": "the proof command passes; a non-maker confirms the outcome, not the effort",
+  "fs": "system",
+  "std": [
+   "structure"
+  ],
+  "flow": "ops",
+  "comp": "none",
+  "fill": [
+   "scope.outcome",
+   "source=[evidence @sha]",
+   "target_files=[<deliverable_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "resolve={deliverable_file, lead_inbox}"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "<deliverable_file>",
+    "check": "test -s <deliverable_file>"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"
+   }
+  ],
+  "start": "Atomic or it is not ad-hoc: one outcome, one proof. The shape note is how a repeat becomes a type.",
+  "context": [
+   "the outcome, its evidence, the catalog (confirm no type fits)"
+  ],
+  "steps": [
+   "Confirm no catalog type covers the shape; name the proof command (2 min).",
+   "Do the work (6 min).",
+   "Run the proof; write the shape note for condense (2 min)."
+  ],
+  "done": [
+   "deliverable exists and its proof command passes",
+   "shape note names input, output and proof so a repeat can be promoted"
+  ],
+  "stamp": "ad-hoc done",
+  "fail": [
+   "The work grows past one outcome: stop, split it, and name the catalog types or the new type it needs."
+  ],
+  "version": 1
+ }
+]

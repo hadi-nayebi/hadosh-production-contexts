@@ -1,0 +1,79 @@
+[
+ {
+  "job_id": "TLDR-0901",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-716.md",
+   "hq/team_ravi/tldr-20261215-0858__tldr__0858.md",
+   "job_types/ASSIGNMENT.md",
+   "job_types/_writer/specs_ravi_batch6.json",
+   "job_types/ops/OPS-COMMS.md",
+   "job_types/ops/OPS-CONDENSE.md",
+   "job_types/ops/OPS-DISPATCH.md",
+   "job_types/ops/OPS-QUEUE-REPAIR.md",
+   "job_types/system/AD-HOC.md",
+   "job_types/system/SYS-LENS.md",
+   "jobs/ctx/TLDR-0901.md"
+  ],
+  "lines_added": 986,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "r-716 + catalog 93/93",
+  "enqueued_at": 1797343323.6313262
+ },
+ {
+  "job_id": "TLDR-0910",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-717.md",
+   "job_types/_writer/specs_ravi_batch4.json",
+   "job_types/asset/BL-LIGHT-CAMERA.md",
+   "jobs/ctx/TLDR-0910.md"
+  ],
+  "lines_added": 56,
+  "lines_removed": 33,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "r-717 + BL-LIGHT-CAMERA v2",
+  "enqueued_at": 1797343358.7490087
+ },
+ {
+  "job_id": "TLDR-0918",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-718.md",
+   "hq/team_ravi/tldr-20261215-0900__tldr__0900.md",
+   "job_types/_reviews/PDF-SEG-CONTEXT-ravi-r1.md",
+   "jobs/ctx/TLDR-0918.md"
+  ],
+  "lines_added": 47,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: r-718 + first Ravi deep review"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "review standards ids T1 V7",
+  "enqueued_at": 1797343505.475098
+ },
+ {
+  "job_id": "SWEEP-0908",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/tldr-20261215-0904__tldr__0904.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

@@ -3,7 +3,7 @@ type_id: BL-LIGHT-CAMERA
 title: "Light one Blender scene and set its camera to the panel"
 group: asset
 subgroup: blender
-version: 1
+version: 2
 status: draft-for-review
 kind: atomic
 children: []
@@ -14,20 +14,20 @@ filter_tags: ["asset", "blender", "light", "camera"]
 ready_when: "BL-MODEL and BL-MATERIAL for this scene are DONE and registered AND the asset plan row names the panel, frame size and camera intent AND the visual standards carry image_min_px and image_min_std"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
 do_not_pick_when: "model or material not registered approved; the look needs new geometry (BL-MODEL) or a new material (BL-MATERIAL); motion is being set here (that is BL-ANIMATE)"
-inputs: ["registered .blend @sha (model + material done)", "asset plan row with panel cite", "visual standards{}"]
-output: "the same .blend with lights and camera set for the scene, one still at frame size proving the look, and a light/camera record naming the blend sha, lens and light setup"
+inputs: ["registered .blend @sha (model + material done)", "asset plan row @sha with panel cite", "visual standards{}"]
+output: "a NEW lit .blend file (the registered source is never edited in place; the lit file registers as its own asset), one still at exactly frame_w x frame_h proving the look, and a light/camera record naming the lit blend sha, lens, camera position/rotation and light count/type"
 estimated_minutes: 10
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: "non-maker"
-review_method: "every check passes; a non-maker puts the still beside its panel and scores it out of 10 with a one-line critique; below 8 the reviewer rejects; real 3D depth is the reviewer call (a flat fake passes content, not the eye)"
+review_method: "every check passes; a non-maker puts the still beside its panel and scores it out of 10 with a one-line critique recorded in the record; below 8 the reviewer rejects; real 3D depth is the reviewer call (a flat fake passes content, not the eye)"
 film_or_system: film
 skills_to_load: []
 standards_groups: ["visual", "structure"]
-instance_fill: ["scope.asset", "scope.scene", "source=[.blend @sha]", "target_files=[<blend_file>, <still_file>, <lc_record>, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "resolve={blend_file=asset_registry.blend.path, still_file=<video assets dir>/images/<asset_id>-lc.png, lc_record=<video assets dir>/video/<asset_id>.lightcamera.yaml, frame_w=asset_plan.row.frame_w, frame_h=asset_plan.row.frame_h, image_min_w=standards.visual.image_min_px[0], image_min_h=standards.visual.image_min_px[1], image_min_std=standards.visual.image_min_std, lead_inbox}"]
+instance_fill: ["scope.asset", "scope.scene", "source=[.blend @sha, asset plan row @sha]", "target_files=[<blend_file>, <still_file>, <lc_record>, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "resolve={blend_file=<video assets dir>/video/<asset_id>-lit.blend, still_file=<video assets dir>/images/<asset_id>-lc.png, lc_record=<video assets dir>/video/<asset_id>.lightcamera.yaml, frame_w=asset_plan.row.frame_w, frame_h=asset_plan.row.frame_h, image_min_std=standards.visual.image_min_std, lead_inbox}"]
 info_flow: "PDF->assets"
 compartment: scene
-deliverables: [{"kind": "file", "path": "<still_file>", "check": "python3 plans/core/jobs/asset_checks.py dims <still_file> --min-w <image_min_w> --min-h <image_min_h>"}, {"kind": "file", "path": "<still_file>", "check": "python3 plans/core/jobs/asset_checks.py content <still_file> --min-std <image_min_std>"}, {"kind": "file", "path": "<still_file>", "check": "python3 plans/core/jobs/asset_checks.py aspect <still_file> --w <frame_w> --h <frame_h>"}, {"kind": "file", "path": "<lc_record>", "check": "python3 plans/core/jobs/asset_checks.py provenance <lc_record> --require blend_sha,lens_mm,camera,lights"}, {"kind": "file", "path": "<lc_record>", "check": "python3 plans/core/jobs/asset_checks.py record-values <lc_record> --numeric lens_mm:10:300"}, {"kind": "file", "path": "<lc_record>", "check": "python3 plans/core/jobs/asset_checks.py record-sha <lc_record> blend_sha <blend_file>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "file", "path": "<blend_file>", "check": "bash -c \"head -c 7 <blend_file> | grep -q BLENDER && grep -Eq '^camera: .+' <lc_record> && grep -Eq '^light_count: [1-9][0-9]*$' <lc_record> && grep -Eq '^light_type: (point|sun|spot|area)$' <lc_record>\""}, {"kind": "file", "path": "<still_file>", "check": "python3 plans/core/jobs/asset_checks.py dims <still_file> --min-w <frame_w> --min-h <frame_h>"}, {"kind": "file", "path": "<still_file>", "check": "python3 plans/core/jobs/asset_checks.py aspect <still_file> --w <frame_w> --h <frame_h>"}, {"kind": "file", "path": "<still_file>", "check": "python3 plans/core/jobs/asset_checks.py content <still_file> --min-std <image_min_std>"}, {"kind": "file", "path": "<lc_record>", "check": "python3 plans/core/jobs/asset_checks.py provenance <lc_record> --require blend_sha,lens_mm,camera,camera_pos,camera_rot,light_count,light_type,reviewer_score,reviewer_critique"}, {"kind": "file", "path": "<lc_record>", "check": "python3 plans/core/jobs/asset_checks.py record-values <lc_record> --numeric lens_mm:10:300,reviewer_score:8:10"}, {"kind": "file", "path": "<lc_record>", "check": "python3 plans/core/jobs/asset_checks.py record-sha <lc_record> blend_sha <blend_file>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -71,21 +71,20 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 3. Steps (stamp each step's start time in the job file)
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
-2. Open with --disable-autoexec; read the panel camera intent (2 min).
-3. Set lights and camera; render one still at frame size, motion blur off (5 min).
+2. Open a copy with --disable-autoexec; read the panel camera intent (2 min).
+3. Set lights and camera; render one still at exactly frame_w x frame_h, motion blur off (5 min).
 4. Write the light/camera record; run every check; hand to ASSET-REGISTER (3 min).
 5. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Commit touches exactly `target_files`; the JSON diff stays inside `target_paths`; no key added or removed.
-- still at frame size and aspect (never stretched)
-- still has real content (std)
-- record names the blend sha, lens, camera and lights, and the sha matches the real .blend
-- no geometry, material or animation changed by this instance
+- lit blend is a new valid .blend file, source untouched
+- still at exactly frame size and aspect (frame size wins over the standards minimum)
+- record names lit blend sha, lens, camera position/rotation, light count and type, reviewer score at least 8 with critique
 
 ## 5. Report + git stamp
 Subject: `<instance_id> scene lit, camera set`
-Trailers: `Job-Type: BL-LIGHT-CAMERA@v1` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: BL-LIGHT-CAMERA@v2` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

@@ -17,12 +17,12 @@
   "nopick": "model or material not registered approved; the look needs new geometry (BL-MODEL) or a new material (BL-MATERIAL); motion is being set here (that is BL-ANIMATE)",
   "inputs": [
    "registered .blend @sha (model + material done)",
-   "asset plan row with panel cite",
+   "asset plan row @sha with panel cite",
    "visual standards{}"
   ],
-  "output": "the same .blend with lights and camera set for the scene, one still at frame size proving the look, and a light/camera record naming the blend sha, lens and light setup",
+  "output": "a NEW lit .blend file (the registered source is never edited in place; the lit file registers as its own asset), one still at exactly frame_w x frame_h proving the look, and a light/camera record naming the lit blend sha, lens, camera position/rotation and light count/type",
   "est": 10,
-  "review": "every check passes; a non-maker puts the still beside its panel and scores it out of 10 with a one-line critique; below 8 the reviewer rejects; real 3D depth is the reviewer call (a flat fake passes content, not the eye)",
+  "review": "every check passes; a non-maker puts the still beside its panel and scores it out of 10 with a one-line critique recorded in the record; below 8 the reviewer rejects; real 3D depth is the reviewer call (a flat fake passes content, not the eye)",
   "fs": "film",
   "std": [
    "visual",
@@ -33,20 +33,20 @@
   "fill": [
    "scope.asset",
    "scope.scene",
-   "source=[.blend @sha]",
+   "source=[.blend @sha, asset plan row @sha]",
    "target_files=[<blend_file>, <still_file>, <lc_record>, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
-   "resolve={blend_file=asset_registry.blend.path, still_file=<video assets dir>/images/<asset_id>-lc.png, lc_record=<video assets dir>/video/<asset_id>.lightcamera.yaml, frame_w=asset_plan.row.frame_w, frame_h=asset_plan.row.frame_h, image_min_w=standards.visual.image_min_px[0], image_min_h=standards.visual.image_min_px[1], image_min_std=standards.visual.image_min_std, lead_inbox}"
+   "resolve={blend_file=<video assets dir>/video/<asset_id>-lit.blend, still_file=<video assets dir>/images/<asset_id>-lc.png, lc_record=<video assets dir>/video/<asset_id>.lightcamera.yaml, frame_w=asset_plan.row.frame_w, frame_h=asset_plan.row.frame_h, image_min_std=standards.visual.image_min_std, lead_inbox}"
   ],
   "deliv": [
    {
     "kind": "file",
-    "path": "<still_file>",
-    "check": "python3 plans/core/jobs/asset_checks.py dims <still_file> --min-w <image_min_w> --min-h <image_min_h>"
+    "path": "<blend_file>",
+    "check": "bash -c \"head -c 7 <blend_file> | grep -q BLENDER && grep -Eq '^camera: .+' <lc_record> && grep -Eq '^light_count: [1-9][0-9]*$' <lc_record> && grep -Eq '^light_type: (point|sun|spot|area)$' <lc_record>\""
    },
    {
     "kind": "file",
     "path": "<still_file>",
-    "check": "python3 plans/core/jobs/asset_checks.py content <still_file> --min-std <image_min_std>"
+    "check": "python3 plans/core/jobs/asset_checks.py dims <still_file> --min-w <frame_w> --min-h <frame_h>"
    },
    {
     "kind": "file",
@@ -55,13 +55,18 @@
    },
    {
     "kind": "file",
-    "path": "<lc_record>",
-    "check": "python3 plans/core/jobs/asset_checks.py provenance <lc_record> --require blend_sha,lens_mm,camera,lights"
+    "path": "<still_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py content <still_file> --min-std <image_min_std>"
    },
    {
     "kind": "file",
     "path": "<lc_record>",
-    "check": "python3 plans/core/jobs/asset_checks.py record-values <lc_record> --numeric lens_mm:10:300"
+    "check": "python3 plans/core/jobs/asset_checks.py provenance <lc_record> --require blend_sha,lens_mm,camera,camera_pos,camera_rot,light_count,light_type,reviewer_score,reviewer_critique"
+   },
+   {
+    "kind": "file",
+    "path": "<lc_record>",
+    "check": "python3 plans/core/jobs/asset_checks.py record-values <lc_record> --numeric lens_mm:10:300,reviewer_score:8:10"
    },
    {
     "kind": "file",
@@ -81,21 +86,20 @@
    "visual standards"
   ],
   "steps": [
-   "Open with --disable-autoexec; read the panel camera intent (2 min).",
-   "Set lights and camera; render one still at frame size, motion blur off (5 min).",
+   "Open a copy with --disable-autoexec; read the panel camera intent (2 min).",
+   "Set lights and camera; render one still at exactly frame_w x frame_h, motion blur off (5 min).",
    "Write the light/camera record; run every check; hand to ASSET-REGISTER (3 min)."
   ],
   "done": [
-   "still at frame size and aspect (never stretched)",
-   "still has real content (std)",
-   "record names the blend sha, lens, camera and lights, and the sha matches the real .blend",
-   "no geometry, material or animation changed by this instance"
+   "lit blend is a new valid .blend file, source untouched",
+   "still at exactly frame size and aspect (frame size wins over the standards minimum)",
+   "record names lit blend sha, lens, camera position/rotation, light count and type, reviewer score at least 8 with critique"
   ],
   "stamp": "scene lit, camera set",
   "fail": [
    "Look cannot reach the panel with light/camera alone: HELD naming the BL-MODEL or BL-MATERIAL row it needs; never fake depth with a flat plane."
   ],
-  "version": 1
+  "version": 2
  },
  {
   "id": "REV-ROW",

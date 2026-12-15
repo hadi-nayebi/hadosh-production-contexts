@@ -92,17 +92,17 @@ Rules: every file follows TEMPLATE.md; existing drafts (Noema's PDF-01…13, Rav
 | 83 | OPS-PLAN-DAY | ops | Noema | Ravi | written |
 | 84 | OPS-PLAN-HOUR | ops | Ravi | Noema | written |
 | 85 | OPS-INSTANCE-CREATE | ops | Noema | Ravi | written |
-| 86 | OPS-DISPATCH | ops | Ravi | Noema | to write |
-| 87 | OPS-QUEUE-REPAIR | ops | Ravi | Noema | to write |
+| 86 | OPS-DISPATCH | ops | Ravi | Noema | written |
+| 87 | OPS-QUEUE-REPAIR | ops | Ravi | Noema | written |
 | 88 | OPS-TLDR | ops | Noema | Ravi | phase 2 (own TLDRs) |
 | 89 | OPS-MANIFESTO | ops | Ravi | Noema | phase 2 (own TLDRs) |
-| 90 | OPS-COMMS | ops | Ravi | Noema | to write |
+| 90 | OPS-COMMS | ops | Ravi | Noema | written |
 | 91 | OPS-LIAISON-SWEEP | ops | Noema | Ravi | phase 2 (own TLDRs) |
 | 92 | OPS-SELF-MAINT | ops | Noema | Ravi | written |
 | 93 | OPS-INFRA-REPAIR | ops | Noema | Ravi | written |
-| 94 | OPS-CONDENSE | ops | Ravi | Noema | to write |
-| 95 | SYS-LENS | system | Ravi | Noema | to write |
-| 96 | AD-HOC | system | Ravi | Noema | to write |
+| 94 | OPS-CONDENSE | ops | Ravi | Noema | written |
+| 95 | SYS-LENS | system | Ravi | Noema | written |
+| 96 | AD-HOC | system | Ravi | Noema | written |
 
 PHASE 2 (Hadi 01:45/01:53): TLDR jobs come AFTER the catalog. OPS-TLDR, OPS-MANIFESTO, OPS-LIAISON-SWEEP are not written in this split: each lead writes ITS OWN TLDR set (lead wake, hourly, liaison, lane wake) with its own scripts, because teams, side chats and workers differ; the other lead reviews them. Ravi's early drafts sit in tldr/ as phase-2 drafts. Catalog types are video-agnostic: video specifics (e.g. Section Zero's 13-arrow rule) live in per-video standards config and instance fill, never in a type file.
 
