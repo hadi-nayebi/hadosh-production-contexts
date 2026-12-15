@@ -4,6 +4,8 @@ between review waves, announced in the inbox first (Noema gate attack 2026-12-15
 
   review_check_v2.py <review.md> <type.md>   exit 0 = deep enough, 3 = refused (reasons named)
   review_check_v2.py --selftest
+  (f) round N>=2 change lines must be `change: (k) PRIOR r<M>-<j>: ...` or `change: (k) EDGE <TYPE>: ...`
+      with an exit code (r-821/r-828); new holes go to _plan_jobs/HARDENING.md
   review_check.py <review.md> <type.md> --require-claim   also refuse without a claim.py lock (opt-in)
   review_check_v2.py --impact [reviews_dir]  run over every current review vs its type (via ASSIGNMENT group)
 
@@ -157,6 +159,78 @@ def check(review, typ, catalog=None):
         errs.append(("v1-verdict", "verdict change/reject without a change: line"))
     elif v.group(1) == "accept" and not re.search(r"planted[^\n]*exit\s*\d|exit\s*\d[^\n]*planted", r, re.I):
         errs.append(("d-accept-exit", "verdict accept without a planted exit code recorded"))
+    errs += convergence_errors(review, r, tid, catalog)
+    return errs
+
+
+# ---------------------------------------------------------------- (f) convergence gate
+# Ravi decision 2026-12-15 14:32 (r-821) + edge exception 15:08 (r-828); gate 17:25.
+# Round N>=2 (an earlier review of the same type by the same reviewer exists next to this one):
+# a change verdict is valid only if EVERY change line is marked
+#   change: (k) PRIOR r<M>-<j>: ...   prior round M's j-th change line is still unfixed/regressed,
+#                                     with its planted command and exit code in the line
+#   change: (k) EDGE <TYPE>: ...      another catalog type's output/check breaks against this one,
+#                                     with the proving command and exit code in the line
+# Anything else is a new hole on an already-reviewed type: it goes to _plan_jobs/HARDENING.md
+# as a plan job, not into the verdict. Round 1 and accept verdicts are unaffected. Reviews that
+# existed when the gate landed are listed in _reviews/.convergence_baseline and grandfathered.
+REV_NAME = re.compile(r"^([A-Z0-9]+(?:-[A-Z0-9]+)+)-(ravi|noema)-r(\d+)\.md$")
+MARK = re.compile(r"^change:\s*(?:\(\d+\)\s*)?(?:PRIOR\s+r(\d+)-(\d+)\s*:|EDGE\s+([A-Z0-9]+(?:-[A-Z0-9]+)+)\s*:)(.*)$")
+EXIT = re.compile(r"\bexits?\s*\[?\d", re.I)
+
+
+def change_lines(text):
+    return re.findall(r"^change:.*$", text, re.M)
+
+
+def baseline(rdir):
+    try:
+        return set(x.strip() for x in open(os.path.join(rdir, ".convergence_baseline"), encoding="utf-8") if x.strip())
+    except OSError:
+        return set()
+
+
+def convergence_errors(review, text, tid, catalog=None):
+    name = os.path.basename(review)
+    m = REV_NAME.match(name)
+    if not m:
+        return []
+    rtid, who, n = m.group(1), m.group(2), int(m.group(3))
+    rdir = os.path.dirname(os.path.abspath(review))
+    priors = {}
+    for f in os.listdir(rdir):
+        pm = REV_NAME.match(f)
+        if pm and pm.group(1) == rtid and pm.group(2) == who and int(pm.group(3)) < n:
+            priors[int(pm.group(3))] = os.path.join(rdir, f)
+    if not priors or name in baseline(rdir):
+        return []
+    v = re.search(r"^verdict:\s*(accept|change|reject)\s*$", text, re.M)
+    if not v or v.group(1) == "accept":
+        return []
+    cat = catalog if catalog is not None else set(assignment())
+    errs = []
+    for i, line in enumerate(change_lines(text), 1):
+        mm = MARK.match(line)
+        if not mm:
+            errs.append(("f-converge", f"change line {i}: new hole in round {n} (not PRIOR r<M>-<j>: or EDGE <TYPE>:) "
+                                       f"— park it in _plan_jobs/HARDENING.md as a plan job (r-821)"))
+            continue
+        if not EXIT.search(mm.group(4)):
+            errs.append(("f-converge", f"change line {i}: marked line has no planted command exit code"))
+        if mm.group(3):
+            et = mm.group(3)
+            if et == (tid or rtid):
+                errs.append(("f-converge", f"change line {i}: EDGE must name another type, not {et}"))
+            elif cat and et not in cat:
+                errs.append(("f-converge", f"change line {i}: EDGE {et} is not a catalog type"))
+            continue
+        pm_, pj = int(mm.group(1)), int(mm.group(2))
+        if pm_ not in priors:
+            errs.append(("f-converge", f"change line {i}: PRIOR r{pm_} — no earlier {rtid}-{who}-r{pm_}.md"))
+            continue
+        plines = change_lines(open(priors[pm_], encoding="utf-8").read())
+        if not 1 <= pj <= len(plines):
+            errs.append(("f-converge", f"change line {i}: PRIOR r{pm_}-{pj} — r{pm_} has {len(plines)} change lines"))
     return errs
 
 
@@ -238,6 +312,35 @@ def selftest():
         got = not check(rp, typ, CAT)
         ok += got == want
         print(("PASS " if got == want else "FAIL ") + label)
+
+    # (f) convergence gate: round N>=2 by the same reviewer
+    cd = tempfile.mkdtemp()
+    r1 = GOOD.replace("# X-ONE deep review r2", "# X-ONE deep review r1")
+    open(os.path.join(cd, "X-ONE-noema-r1.md"), "w").write(r1)
+    def r2(change):
+        return GOOD.replace("change: deliverable 1 must parse the file\n", change)
+    fcases = [
+        ("f: round 2 new-hole line refused", r2("change: (1) zero-width key spelling passes, exit 0\n"), "X-ONE-noema-r2.md", False),
+        ("f: round 2 PRIOR unfixed line accepted", r2("change: (1) PRIOR r1-1: still unfixed, planted whitespace file exits 0\n"), "X-ONE-noema-r2.md", True),
+        ("f: round 2 EDGE line accepted", r2("change: (1) EDGE ASSET-PLAN: plan row it writes fails this check, exit 1\n"), "X-ONE-noema-r2.md", True),
+        ("f: round 2 PRIOR without exit code refused", r2("change: (1) PRIOR r1-1: still unfixed\n"), "X-ONE-noema-r2.md", False),
+        ("f: round 2 PRIOR to a missing line refused", r2("change: (1) PRIOR r1-5: still unfixed, exit 0\n"), "X-ONE-noema-r2.md", False),
+        ("f: round 2 EDGE naming itself refused", r2("change: (1) EDGE X-ONE: self, exit 0\n"), "X-ONE-noema-r2.md", False),
+        ("f: round 2 mixed prior + new hole refused", r2("change: (1) PRIOR r1-1: unfixed, exit 0\nchange: (2) fullwidth spelling passes, exit 0\n"), "X-ONE-noema-r2.md", False),
+        ("f: round 2 accept verdict unaffected", acc, "X-ONE-noema-r2.md", True),
+        ("f: round 1 unmarked change unaffected", GOOD, "X-ONE-ravi-r1.md", True),
+        ("f: grandfathered round 2 unaffected", r2("change: (1) zero-width key spelling passes, exit 0\n"), "X-ONE-noema-r3.md", "base"),
+    ]
+    for label, txt, fname, want in fcases:
+        rp = os.path.join(cd, fname); open(rp, "w").write(txt)
+        if want == "base":
+            open(os.path.join(cd, ".convergence_baseline"), "w").write(fname + "\n"); want = True
+        got = not check(rp, tp, CAT)
+        ok += got == want
+        print(("PASS " if got == want else "FAIL ") + label)
+        if fname != "X-ONE-noema-r1.md":
+            os.remove(rp)
+    cases = cases + fcases
     # Noema's generic fake against the real REV-ROW and SYS-LENS type files (must refuse both)
     real = assignment()
     for tid in ("REV-ROW", "SYS-LENS"):

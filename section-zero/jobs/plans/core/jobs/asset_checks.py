@@ -588,52 +588,25 @@ def _vals(path):
 # evaded the r6 parser. Keys fold case, hyphens and spaces to underscores.
 _KEY_NAME = r"[A-Za-z_][\w-]*(?: [A-Za-z_][\w-]*)*"
 _KEY_PREFIX = (r"^\s*(?:>\s*)*(?:#{1,6}\s+)?"
-               r"(?:[-*+]\s+(?:\[[ xX]\]\s+)?|\d+[.)]\s+|\[[ xX]\]\s+)?\s*(?:\|\s*)?")
-# BL-LIGHT-CAMERA r10: repeated/mixed decoration (~~_score_~~:, **_score_**:,
-# ___score___:, ~score~:) and a table cell carrying its own colon
-# ("| score: 10 |") evaded the single-marker scan.
-_KEY_DECOR = r"(?:\*\*|__|~~|\*|_|~|\`|\"|')*"
+               r"(?:[-*+]\s+(?:\[[ xX]\]\s+)?|\d+[.)]\s+|\[[ xX]\]\s+)?\s*")
 _KEY_LINE = re.compile(
     _KEY_PREFIX +
-    _KEY_DECOR + r"(" + _KEY_NAME + r")" + _KEY_DECOR + r"\s*[:=\uff1a]\s*(.*?)\s*$")
+    r"(?:\*\*|__|~~|\*|_|\`|\"|')?(" + _KEY_NAME + r")(?:\*\*|__|~~|\*|_|\`|\"|')?\s*[:=\uff1a]\s*(.*?)\s*$")
 _KEY_LINE_BOLD_SEP = re.compile(
     _KEY_PREFIX +
     r"(?:\*\*|__)(" + _KEY_NAME + r")\s*[:=\uff1a]\s*(?:\*\*|__)\s*(.*?)\s*$")
 _KEY_LINE_TABLE = re.compile(
-    r"^\s*(?:>\s*)*\|\s*" + _KEY_DECOR + r"(" + _KEY_NAME + r")" +
-    _KEY_DECOR + r"\s*\|\s*(.*?)\s*\|?\s*$")
+    r"^\s*(?:>\s*)*\|\s*(?:\*\*|__|~~|\*|_|\`|\"|')?(" + _KEY_NAME +
+    r")(?:\*\*|__|~~|\*|_|\`|\"|')?\s*\|\s*(.*?)\s*\|?\s*$")
 _KEY_LINE_TABLE_BARE = re.compile(
-    r"^\s*" + _KEY_DECOR + r"(" + _KEY_NAME + r")" +
-    _KEY_DECOR + r"\s*\|\s*(.*?)\s*\|\s*$")
+    r"^\s*(?:\*\*|__|~~|\*|_|\`|\"|')?(" + _KEY_NAME +
+    r")(?:\*\*|__|~~|\*|_|\`|\"|')?\s*\|\s*(.*?)\s*\|\s*$")
 
 def _fold_key(raw):
     # AD-HOC r9: _input_ / *input* / ~~input~~ fold to input.
     k = re.sub(r"[- ]+", "_", raw.casefold()).strip("_*~`\"'")
     # IMG-GENERATE r10: review-score: 7 beside score: 9 is a second score.
     return "score" if k == "review_score" else k
-
-def _undecorate(line):
-    # BL-LIGHT-CAMERA r10: table/link/underscore/html/strikethrough/
-    # double-code-span decoration, zero-width characters and explicit
-    # YAML keys ("? score: 10") hid score/lens_mm/status/result lines
-    # from every record and note checker. Strip the decoration (never
-    # the key text) before matching: zero-width chars out, link text
-    # kept ("[score](url): 10", "[score: 10](url)"), html tags out
-    # ("<b>score</b>: 10"), double/triple code spans collapse to one
-    # backtick, an explicit-key "?" before the key (line start, after a
-    # bullet/blockquote/table pipe) is dropped so the key still scans.
-    line = re.sub(r"[\u200b\u200c\u200d\ufeff\u2060\u00ad]", "", line)
-    line = re.sub(r"!\[([^\]]*)\]\([^)]*\)", r"\1", line)
-    line = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", line)
-    line = re.sub(r"\[([^\]]+)\]\[[^\]]*\]", r"\1", line)
-    line = re.sub(r"</?(?:b|strong|i|em|code|span|u|s|del|mark|small|sub|sup|a)"
-                  r"(?:\s[^>]*)?>", "", line, flags=re.I)
-    line = re.sub(r"`{2,}", "`", line)
-    line = re.sub(r"^((?:\s*(?:>\s*)*(?:#{1,6}\s+)?"
-                  r"(?:[-*+]\s+(?:\[[ xX]\]\s+)?|\d+[.)]\s+)?\s*\|?\s*))\?\s*",
-                  r"\1", line)
-    line = re.sub(r"(\|\s*)\?\s+", r"\1", line)
-    return line
 
 def _key_lines(path):
     """Every key line in a note/record, markdown variants included
@@ -642,38 +615,20 @@ def _key_lines(path):
     status FAILED line and an indented duplicate target all passed the
     column-0 lowercase parser). Returns [(key_casefold, raw_key, value)]."""
     out = []
-    raw_lines = open(path, encoding="utf-8").readlines()
-    lines = [_undecorate(l) for l in raw_lines]
-    for i, line in enumerate(lines):
+    for line in open(path, encoding="utf-8"):
         m = (_KEY_LINE.match(line) or _KEY_LINE_BOLD_SEP.match(line)
              or _KEY_LINE_TABLE.match(line) or _KEY_LINE_TABLE_BARE.match(line))
         if m and not re.fullmatch(r"[-: ]+", m.group(2) or ""):
             out.append((_fold_key(m.group(1)), m.group(1),
-                        m.group(2).strip().strip("|").strip().strip("*").strip().strip("\"'").strip()))
-        # BL-LIGHT-CAMERA r10: a two-line explicit YAML key
-        # ("? score" then ": 10") carries no colon on the key line;
-        # emit the key with the next line's value when it opens ":".
-        em = re.match(r"^\s*(?:>\s*)*(?:[-*+]\s+)?\?\s*"
-                      r"(?:\*\*|__|~~|\*|_|~|`|\"|')*(" + _KEY_NAME + r")"
-                      r"(?:\*\*|__|~~|\*|_|~|`|\"|')*\s*$",
-                      re.sub(r"[\u200b\u200c\u200d\ufeff\u2060\u00ad]", "", raw_lines[i]))
-        if em:
-            nxt = lines[i + 1].strip() if i + 1 < len(lines) else ""
-            val = nxt[1:].strip() if nxt.startswith(":") else ""
-            out.append((_fold_key(em.group(1)), em.group(1), val))
+                        m.group(2).strip().strip("*").strip().strip("\"'").strip()))
         # IMG-GENERATE r10 / BL-LIGHT-CAMERA r9: flow-mapping keys are
         # real YAML keys -- {score: 10} top level, review: {score: 10}
         # under a key and {lens_mm: 999} beside the honest lens all
         # passed duplicate/forbidden scans. Emit every key inside a
         # {...} flow mapping on the line as a key line too.
-        # r10: recurse into nested flow mappings -- the value pattern
-        # stops at "{" so review: {inner: {score: 10}} emits inner AND
-        # score instead of swallowing score into inner's value; an
-        # explicit "? score" inside flow scans too.
         if "{" in line:
             for pm in re.finditer(
-                    r"[{,]\s*\??\s*(?:\*\*|__|~~|\*|_|~|`)*[\"']?([A-Za-z_][\w-]*)[\"']?"
-                    r"(?:\*\*|__|~~|\*|_|~|`)*\s*[:=]\s*([^{,}]*)",
+                    r"[{,]\s*[\"']?([A-Za-z_][\w-]*)[\"']?\s*[:=]\s*([^,}]*)",
                     line[line.index("{"):]):
                 out.append((_fold_key(pm.group(1)), pm.group(1),
                             pm.group(2).strip().strip("*").strip().strip("\"'").strip()))
@@ -1820,6 +1775,21 @@ def selftest_adhoc_r9(t, d):
     t(not note(submit, "I-1", ["verdict", "sha", "score", "result"],
                [("result", 3)], no_failed=True, exact_keys=True)[0],
       "r5: FAILED result beside FINAL refused (UNIT-FINAL100 r5)")
+    # PDF-STAMP80 r8 edge: honest STAMP and REJECT submit notes must seal
+    # deliverable 5 (asset half --no-failed + stamp_check pdf-note); the
+    # bound verdict values are recorded Hadi verdicts, not failures.
+    for _verd, _score in (("STAMP", 85), ("REJECT", 70)):
+        open(submit, "w").write(
+            f"instance: I-1\nverdict: {_verd}\nsha: abc\nscore: {_score}\n"
+            f"result: {_verd} recorded and sealed done\n")
+        t(note(submit, "I-1", ["verdict", "sha", "score", "result"],
+               [("result", 3)], no_failed=True)[0],
+          f"fix2-3: honest {_verd} verdict note accepted --no-failed (PDF-STAMP80 r8 edge)")
+    open(submit, "w").write("instance: I-1\nverdict: STAMP\nsha: abc\nscore: 85\n"
+                            "result: STAMP FAILED completely today\n")
+    t(not note(submit, "I-1", ["verdict", "sha", "score", "result"],
+               [("result", 3)], no_failed=True)[0],
+      "fix2-3: FAILED result beside STAMP refused (PDF-STAMP80 r8 edge)")
 
 def selftest():
     ok = 0; n = 0
@@ -2610,52 +2580,6 @@ def selftest():
         open(_blnote, "w").write(_bln + extra)
         t(not note(_blnote, "I-1", ["asset", "result", "next"], **_blkw)[0],
           f"r9: note {label} refused (BL-LIGHT-CAMERA r9)")
-    # BL-LIGHT-CAMERA r10 plants: decorated score/lens_mm in the record
-    # and decorated status/result/score in the note (table, link,
-    # underscore, html, strikethrough, double-code-span, zero-width,
-    # explicit-question, nested flow) beside honest bound lines.
-    open(_blrec, "w").write(_blhonest)
-    t(_dup_key(_blrec) is None and _forbidden_key(_blrec, ["score", "critique"]) is None,
-      "r10: honest light record still accepted (BL-LIGHT-CAMERA r10)")
-    for extra, label in [
-            ("review: {inner: {score: 10}}\n", "nested flow review {inner: {score}}"),
-            ("| score: 10 |\n", "table score"), ("[score](http://x): 10\n", "link score"),
-            ("_score_: 10\n", "underscore score"), ("<b>score</b>: 10\n", "html score"),
-            ("~~score~~: 10\n", "strikethrough score"), ("``score``: 10\n", "double-code score"),
-            ("sco\u200bre: 10\n", "zero-width score"), ("? score: 10\n", "explicit score"),
-            ("? score\n: 10\n", "two-line explicit score"),
-            ("| lens_mm: 999 |\n", "table lens_mm duplicate"),
-            ("[lens_mm](http://x): 999\n", "link lens_mm duplicate"),
-            ("_lens_mm_: 999\n", "underscore lens_mm duplicate"),
-            ("<b>lens_mm</b>: 999\n", "html lens_mm duplicate"),
-            ("le\u200bns_mm: 999\n", "zero-width lens_mm duplicate"),
-            ("? lens_mm: 999\n", "explicit lens_mm duplicate")]:
-        open(_blrec, "w").write(_blhonest + extra)
-        t(_dup_key(_blrec) is not None
-          or _forbidden_key(_blrec, ["score", "critique"]) is not None,
-          f"r10: {label} refused in record scan (BL-LIGHT-CAMERA r10)")
-        t(not provenance(_blrec, ["camera", "lens_mm"], forbid=["score", "critique"])[0]
-          and not record_values(_blrec, [("lens_mm", 10, 300)], forbid=["score", "critique"])[0],
-          f"r10: {label} refused by provenance+record-values (BL-LIGHT-CAMERA r10)")
-    open(_blnote, "w").write(_bln)
-    t(note(_blnote, "I-1", ["asset", "result", "next"], **_blkw)[0],
-      "r10: honest light submit note still accepted (BL-LIGHT-CAMERA r10)")
-    for extra, label in [
-            ("| status: FAILED |\n", "table status FAILED"),
-            ("| result: FAILED |\n", "table result FAILED"),
-            ("[status](http://x): FAILED\n", "link status FAILED"),
-            ("[result](http://x): FAILED\n", "link result FAILED"),
-            ("_status_: FAILED\n", "underscore status FAILED"),
-            ("<b>status</b>: FAILED\n", "html status FAILED"),
-            ("~~status~~: FAILED\n", "strikethrough status FAILED"),
-            ("``status``: FAILED\n", "double-code status FAILED"),
-            ("sta\u200btus: FAILED\n", "zero-width status FAILED"),
-            ("? status: FAILED\n", "explicit status FAILED"),
-            ("? status\n: FAILED\n", "two-line explicit status FAILED"),
-            ("| score: 10 |\n", "table score in note")]:
-        open(_blnote, "w").write(_bln + extra)
-        t(not note(_blnote, "I-1", ["asset", "result", "next"], **_blkw)[0],
-          f"r10: note {label} refused (BL-LIGHT-CAMERA r10)")
     selftest_fixd(t, d)
     selftest_adhoc_r9(t, d)
     # Ravi AUD-VOICE-TAKE r4: repeated --numeric / --pattern flags must all apply

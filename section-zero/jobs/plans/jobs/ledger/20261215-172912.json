@@ -1,0 +1,208 @@
+[
+ {
+  "job_id": "FIX-1720p",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1720p.md",
+   "core/jobs/asset_checks.py",
+   "job_types/_claims/locks/UNIT-JSON.fix.v9.lock",
+   "job_types/_writer/specs_ravi_unitjson_fix1701_r8.json",
+   "job_types/json/UNIT-JSON.md",
+   "jobs/ctx/FIX-1720p.md"
+  ],
+  "deletes": [],
+  "lines_added": 170,
+  "lines_removed": 105,
+  "beat_bytes": {
+   "FIX-1720p.md": [
+    0,
+    601
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "UNIT-JSON v10 owner fix Noema r8",
+  "enqueued_at": 1797373297.4099288
+ },
+ {
+  "job_id": "GATE-1723c",
+  "author": "ravi",
+  "files": [
+   "job_types/README.md",
+   "job_types/_plan_jobs/CONVERGENCE_AUDIT_20261215.md",
+   "job_types/_reviews/.convergence_baseline",
+   "job_types/review_check.py",
+   "jobs/ctx/GATE-1723c.md"
+  ],
+  "deletes": [],
+  "lines_added": 796,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "build",
+  "status": "done",
+  "what": "review_check (f) convergence gate: round>=2 change lines must be PRIOR r<M>-<j> or EDGE <TYPE> with exit code; selftest 33/33; baseline grandfathers 622 reviews; audit of 30 Noema reviews",
+  "enqueued_at": 1797373432.3989053
+ },
+ {
+  "job_id": "FIX-1723s",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1723s.md",
+   "jobs/ctx/FIX-1723s.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "FIX-1723s.md": [
+    0,
+    490
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "standards: A25 sfx_trailing_silence_max_s + A26 sfx_onset_below_peak_db proposed",
+  "enqueued_at": 1797373447.195724
+ },
+ {
+  "job_id": "TLDR-1725m",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-843.md",
+   "job_types/_plan_jobs/HARDENING.md",
+   "jobs/ctx/TLDR-1725m.md"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Ravi->Noema: convergence gate, re-issue 12 accepts; H-TEXT-CANON plan job",
+  "enqueued_at": 1797373473.30313
+ },
+ {
+  "job_id": "FIX-1723t",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1723t.md",
+   "core/jobs/asset_checks.py",
+   "job_types/_claims/locks/REV-CUT-CHECK.fix.v5.lock",
+   "job_types/_writer/specs_ravi_rev-cut-check_fix2-1723.json",
+   "job_types/review/REV-CUT-CHECK.md",
+   "jobs/ctx/FIX-1723t.md"
+  ],
+  "deletes": [],
+  "lines_added": 102,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "FIX-1723t.md": [
+    0,
+    342
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "REV-CUT-CHECK v5->v6 owner fix Noema r6",
+  "enqueued_at": 1797373477.7416434
+ },
+ {
+  "job_id": "FIX-1724a",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1724a.md",
+   "job_types/_claims/locks/REV-FRAME-PROOF.fix.v5.lock",
+   "job_types/_writer/specs_ravi_rev-frame-proof_fix2-1723.json",
+   "job_types/review/REV-FRAME-PROOF.md",
+   "jobs/ctx/FIX-1724a.md"
+  ],
+  "deletes": [],
+  "lines_added": 119,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "FIX-1724a.md": [
+    0,
+    258
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "REV-FRAME-PROOF v5->v6 owner fix Noema r5",
+  "enqueued_at": 1797373497.1961875
+ },
+ {
+  "job_id": "TLDR-1721e",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/HARDENING.md",
+   "jobs/ctx/TLDR-1721e.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "HARDENING: n-1898/n-1899 shared-gate fold-ins written (r-842 accepted)",
+  "enqueued_at": 1797373504.8294668
+ },
+ {
+  "job_id": "FIX-1724b",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1724b.md",
+   "core/jobs/plan_check.py",
+   "job_types/_claims/locks/ASSET-PLAN.fix.v14.lock",
+   "job_types/_writer/specs_ravi_asset-plan_fix2-1724.json",
+   "job_types/asset/ASSET-PLAN.md",
+   "jobs/ctx/FIX-1724b.md"
+  ],
+  "deletes": [],
+  "lines_added": 121,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "FIX-1724b.md": [
+    0,
+    397
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "ASSET-PLAN v14->v15 owner fix Noema r13 prior-line",
+  "enqueued_at": 1797373540.0332448
+ },
+ {
+  "job_id": "FIX-1726a",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1726a.md",
+   "core/jobs/asset_checks.py",
+   "job_types/_claims/locks/PDF-STAMP80.fix.v8.lock",
+   "job_types/_writer/specs_ravi_pdf-stamp80_fix2-1726.json",
+   "job_types/pdf/PDF-STAMP80.md",
+   "jobs/ctx/FIX-1726a.md"
+  ],
+  "deletes": [],
+  "lines_added": 132,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "FIX-1726a.md": [
+    0,
+    387
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "PDF-STAMP80 v8->v9 owner fix Noema r8 edge",
+  "enqueued_at": 1797373595.5202324
+ }
+]

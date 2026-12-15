@@ -3,7 +3,7 @@ type_id: PDF-STAMP80
 title: "Bring an honest-80 unit PDF to Hadi and record his stamp"
 group: pdf
 subgroup: hadi-gate
-version: 8
+version: 9
 status: draft-for-review
 kind: atomic
 children: []
@@ -15,12 +15,12 @@ ready_when: "python3 plans/core/jobs/stamp_check.py ready-pdf --pdf <unit_pdf> -
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
 do_not_pick_when: "the ready-pdf command exits non-zero (it names the reason: below 80, stale or failed fresh check, previous unit unstamped, unit already stamped, sha already judged); another instance holds this unit"
 inputs: ["unit PDF @sha256 (PDF-RAISE10 or PDF-ASSEMBLE)", "fresh_check_<sha>.md + the fresh status pdfscore reads (PDF-FRESH-CHECK)", "pdfscore output for the unit", "this unit's STAMPS.md + the feedback files its rows name (earlier PDF-STAMP80 instances)", "previous unit's STAMPS.md (its PDF-STAMP80) or first_unit", "<unit_dir>/pdf_score_<sha>.md (OPS-INSTANCE-CREATE writes it at mint from pdfscore.py raw, with sha: <sha> pin + score: N; packet check refuses an unpinned or misnamed score file)"]
-output: "a packet file (what Hadi was sent), one new STAMPS.md row with his verdict on the exact sha, and his exact words in this instance's feedback file, all bound by his message id"
+output: "a packet file (what Hadi was sent), one new STAMPS.md row with his verdict on the exact sha, and his exact words in this instance's feedback file, all bound by his message id; r8 edge: deliverable 5 asset half (asset_checks note --no-failed) accepts the bound verdict values STAMP and REJECT with a positive result, so an honest STAMP/REJECT submit note seals both halves; a FAILED result beside STAMP still refuses"
 estimated_minutes: 6
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: "non-maker"
-review_method: "every deliverable check exits 0; the reviewer opens the hadi_ref message in the chat transcript and confirms the recorded score and verdict; review commit carries Hadi-Ref"
+review_method: "every deliverable check exits 0; the reviewer opens the hadi_ref message in the chat transcript and confirms the recorded score and verdict; review commit carries Hadi-Ref; r8 edge: deliverable 5 asset half (asset_checks note --no-failed) accepts the bound verdict values STAMP and REJECT with a positive result, so an honest STAMP/REJECT submit note seals both halves; a FAILED result beside STAMP still refuses"
 film_or_system: film
 skills_to_load: []
 standards_groups: ["transcript", "audio", "visual", "structure"]
@@ -87,7 +87,7 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 5. Report + git stamp
 Subject: `<instance_id> Hadi stamp unit PDF`
-Trailers: `Job-Type: PDF-STAMP80@v8` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: PDF-STAMP80@v9` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 Report line: seal commit adds trailer `Hadi-Ref: <hadi_ref>` equal to the recorded verdict (checked by stamp_check trailer); the review commit carries the same trailer (commit_check, hadi_verdict).
 
 ## 6. Failure

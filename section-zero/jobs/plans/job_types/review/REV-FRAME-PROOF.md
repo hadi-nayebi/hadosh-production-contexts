@@ -3,7 +3,7 @@ type_id: REV-FRAME-PROOF
 title: "Prove one rendered frame matches its approved still and panel"
 group: review
 subgroup: frame
-version: 5
+version: 6
 status: draft-for-review
 kind: atomic
 children: []
@@ -20,7 +20,7 @@ estimated_minutes: 9
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: "non-maker"
-review_method: "frame content and both ssim checks (frame vs reference, clip vs frame at frame_at_s) plus review_checks.py frame-proof pass (recorded ssim equals measured within 0.01, extract_cmd names clip_file, frame_at_s and frame_file as tokens, defect fixes are producing types only) and frame-note binds the note (strict known keys, positive negation-aware result, --no-failed); content check --require-opaque so a transparent frame refuses; a second non-maker opens the extracted frame beside the panel"
+review_method: "frame content and both ssim checks (frame vs reference, clip vs frame at frame_at_s) plus review_checks.py frame-proof pass (recorded ssim equals measured within 0.01, extract_cmd names clip_file, frame_at_s and frame_file as tokens, defect fixes are producing types only) and frame-note binds the note (strict known keys, positive negation-aware result, --no-failed); content check --require-opaque so a transparent frame refuses; a second non-maker opens the extracted frame beside the panel Honest verdict change exempt from note --no-failed positive list; result gate refuses distant/hardly/curly-apostrophe negation, rejected/killed/cancelled and embedded verdict/ssim/asset_id keys; maker compare folds fullwidth/dash/underscore/homoglyph respellings."
 film_or_system: film
 skills_to_load: []
 standards_groups: ["visual", "structure"]
@@ -80,11 +80,11 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 - Claim commit touches the job file only; submit commit touches exactly `target_files` (job file and inbox note included); no JSON file is written, so no `target_paths` apply.
 - extracted frame passes content --require-opaque (transparent frame refuses) and ssim against the reference still at the V12 threshold, and the clip itself ssim-matches the frame at frame_at_s — a copied reference or wrong-time frame refuses
 - review_checks.py frame-proof exit 0: strict known-key proof format, threshold/panel_min/image_min_std in sane ranges and exactly equal to standards.visual render_ref_min_ssim/panel_min_score/image_min_std loaded with a strict JSON parser (duplicate keys at any level, duplicate list-form key entries and boolean standard values refuse; zero bar refused), pins exact, recorded ssim equals measured within 0.01, extract_cmd parses as exact extraction argv (ffmpeg -i clip -ss frame_at_s ... frame_file for clip, at most one -i and one -ss, clip named once, reference still never an input; still names the registered still, never clip extraction; echo refused), proof/frame filenames match the exact frame_proof_<asset_id>_<clip_sha12>.md / frame_<asset_id>_<clip_sha12>.png patterns with clip_sha12 as its own segment (non-prefixed or substring names refuse, never skipped), defect fixes producing types only, reviewer not the maker (normalized case/format-character compare); clip_sha and ref_sha match the real files at full sha256
-- submit note verdict, ssim and asset_id equal the proof (frame-note strict known keys instance/asset_id/verdict/ssim/result; FAILED, negated or non-positive result refuses under frame-note and note --no-failed); presence-only never seals
+- submit note verdict, ssim and asset_id equal the proof (frame-note strict known keys instance/asset_id/verdict/ssim/result; FAILED, negated or non-positive result refuses under frame-note and note --no-failed); presence-only never seals Honest change note seals under --no-failed; negated/rejected/embedded-key results refuse.
 
 ## 5. Report + git stamp
 Subject: `<instance_id> frame proven`
-Trailers: `Job-Type: REV-FRAME-PROOF@v5` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: REV-FRAME-PROOF@v6` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

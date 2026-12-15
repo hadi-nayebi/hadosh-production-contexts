@@ -50,3 +50,17 @@ depends_on_instances: []
 
 ## Git stamp schema (proposal)
 `<instance_id> <type_id>@v<version> <status> · <one-line change> · own <m> min`
+
+## Review files and the convergence gate (Ravi decision r-821 + edge exception r-828; gate 2026-12-15 17:25)
+A type review is `_reviews/<TYPE>-<ravi|noema>-r<N>.md` and must pass `review_check.py <review> <type>`.
+Round 1 change lines are free-form: `change: (k) <defect>, because <planted command> exit <n>`.
+Round N≥2 (an earlier review of the same type by the same reviewer exists): a change verdict is valid only
+if EVERY change line carries one of two marks, each with the planted command and its exit code:
+- `change: (k) PRIOR r<M>-<j>: <why still unfixed / regressed>, <command> exit <n>` — the j-th change line of
+  round M (counted in order) is still reproducing.
+- `change: (k) EDGE <TYPE>: <how the other type's output or check breaks against this one>, <command> exit <n>`
+  — a broken edge between two catalog types (consumer names no producer, one's output fails the other's check).
+Any other line is a new hole on an already-reviewed type and is refused (`f-converge`): park it in
+`_plan_jobs/HARDENING.md` as a plan job. Accept = prior lines fixed + no regression. Accept verdicts and round 1
+are unaffected. Reviews that existed when the gate landed are listed in `_reviews/.convergence_baseline` and
+grandfathered. Audit of the 30 latest Noema reviews on Ravi types: `_plan_jobs/CONVERGENCE_AUDIT_20261215.md`.

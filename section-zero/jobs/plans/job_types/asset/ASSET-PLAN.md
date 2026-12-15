@@ -3,7 +3,7 @@ type_id: ASSET-PLAN
 title: "List every asset a stamped unit PDF needs, one row per asset with its producing type"
 group: asset
 subgroup: plan
-version: 14
+version: 15
 status: draft-for-review
 kind: atomic
 children: []
@@ -20,7 +20,7 @@ estimated_minutes: 14
 size_bucket: 20
 kill_at_minutes: 40
 reviewer: "non-maker"
-review_method: "plan_check passes with PDF bounds, beat_ids each present as a whole token in the sha-bound transcript file, panels_per_page defined exactly once in the visual group of the required standards file whose visual/audio/structure groups are group shapes (structure-only, banana-group, duplicate or nested definitions refused), equal to the claimed value, executed in the deliverable command (inflated mint bound and missing/unreadable standards file refused), header shas bound to the PDF/registry/transcript file bytes, claimed_head in job-file front matter (body line and blank quoted claimed_by/claimed_at refused) and proved parent/grandparent of the claim commit that introduces it (stale ancestor refused), claimed_by/claimed_at equal to that claim commit values with claimed_at a timezone-aware instant not in the future and not predating the claimed_head commit beyond 120 s skew (post-claim rewrite, claimed_at banana and claimed_at 2020 in the claim commit refused), capitalised/indented/heading bound-key lines in front matter and submit note refused, pdf_pages counted from distinct Kids leaves in the PDF page tree (Kids reachable from /Type/Pages cross-checked with /Count; duplicate kid and unresolved kid refused, root /Count never trusted, orphan page object outside Kids not counted, comments/stream content stripped), reuse approved in the canonical entries registry, and the submit note bound with --no-failed; result truth is reviewer-only, not checker-bound; a non-maker (reviewer lane, paid by the review instance, not this job) walks the PDF panel by panel and names any visible element with no plan row (miss = REJECTED)"
+review_method: "plan_check passes with PDF bounds, beat_ids each present as a whole token in the sha-bound transcript file, panels_per_page defined exactly once in the visual group of the required standards file whose visual/audio/structure groups are group shapes (structure-only, banana-group, duplicate or nested definitions refused), equal to the claimed value, executed in the deliverable command (inflated mint bound and missing/unreadable standards file refused), header shas bound to the PDF/registry/transcript file bytes, claimed_head in job-file front matter (body line and blank quoted claimed_by/claimed_at refused) and proved parent/grandparent of the claim commit that introduces it (stale ancestor refused), claimed_by/claimed_at equal to that claim commit values with claimed_at a timezone-aware instant not in the future and not predating the claimed_head commit beyond 120 s skew (post-claim rewrite, claimed_at banana and claimed_at 2020 in the claim commit refused), capitalised (any capitalisation)/indented/heading bound-key lines in front matter and submit note refused, pdf_pages counted from distinct Kids leaves in the PDF page tree (Kids reachable from /Type/Pages cross-checked with /Count; duplicate kid and unresolved kid refused, root /Count never trusted, orphan page object outside Kids not counted, comments/stream content stripped), reuse approved in the canonical entries registry, and the submit note bound with --no-failed; result truth is reviewer-only, not checker-bound; a non-maker (reviewer lane, paid by the review instance, not this job) walks the PDF panel by panel and names any visible element with no plan row (miss = REJECTED)"
 film_or_system: film
 skills_to_load: []
 standards_groups: ["visual", "audio", "structure"]
@@ -87,7 +87,7 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 5. Report + git stamp
 Subject: `<instance_id> asset plan written`
-Trailers: `Job-Type: ASSET-PLAN@v14` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: ASSET-PLAN@v15` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

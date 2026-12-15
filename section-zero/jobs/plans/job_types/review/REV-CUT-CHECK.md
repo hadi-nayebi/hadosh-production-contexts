@@ -3,7 +3,7 @@ type_id: REV-CUT-CHECK
 title: "Check one stretch against the reference cut, side by side"
 group: review
 subgroup: cut
-version: 5
+version: 6
 status: draft-for-review
 kind: atomic
 children: []
@@ -20,7 +20,7 @@ estimated_minutes: 10
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: "non-maker"
-review_method: "review_checks.py cut-check passes (pinned beat order, strictly increasing timestamps inside pinned durations, verdict consistency, gap-per-below-beat with producing-type fixes only, duplicate wrong_cut refused, non-maker) and cut-note binds the note to the verdict (FAILED, negated or non-positive result refuses under cut-note and note --no-failed); producer instances strictly DONE with structured scope/beat_ids and checked producer type; live/ref duration pins are mint-asserted reviewer-only; a second non-maker re-checks one below-cut beat or the pass"
+review_method: "review_checks.py cut-check passes (pinned beat order, strictly increasing timestamps inside pinned durations, verdict consistency, gap-per-below-beat with producing-type fixes only, duplicate wrong_cut refused, non-maker) and cut-note binds the note to the verdict (honest verdict below-cut/at-parity exempt from note --no-failed positive list while result gate refuses FAILED, distant/hardly/curly-apostrophe negation, rejected/killed/cancelled and embedded bound keys); producer instances strictly DONE with structured scope/beat_ids and checked producer type; live/ref duration pins are mint-asserted reviewer-only; a second non-maker re-checks one below-cut beat or the pass"
 film_or_system: film
 skills_to_load: []
 standards_groups: ["visual", "structure"]
@@ -78,13 +78,13 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Claim commit touches the job file only; submit commit touches exactly `target_files` (job file and inbox note included); no JSON file is written, so no `target_paths` apply.
-- review_checks.py cut-check exit 0: strict verdict format (unknown/indented/contradictory lines refuse), 1..4 pinned beats, full-length sha/reference_sha, score_cap exactly the type-fixed 79, present positive duration pins with timestamps strictly inside them, beat lines in pinned order, verdict agrees with the beat lines, one atomic producing-type gap per below-cut beat (composite/reviewer-lane fixes refuse), wrong_cut never on every beat, reference/pdf producer front matter strictly parsed (duplicate lifecycle/scope/unit keys in block/flow/quoted forms refuse), exactly one lifecycle DONE only, structured scope unit, producer type checked (UNIT-PDF for pdf, producing type for reference), span coverage from structured resolve.beat_ids never prose, reviewer not a maker (normalized case/format-character compare); live_duration_s/ref_duration_s and beat membership beyond that structured coverage are mint-asserted reviewer-only, verified by the reviewer against the real stretch, never mechanically bound
+- review_checks.py cut-check exit 0: strict verdict format (unknown/indented/contradictory lines refuse), 1..4 pinned beats, full-length sha/reference_sha, score_cap exactly the type-fixed 79, present positive duration pins with timestamps strictly inside them, beat lines in pinned order, verdict agrees with the beat lines, one atomic producing-type gap per below-cut beat (composite/reviewer-lane fixes refuse), wrong_cut never on every beat, reference/pdf producer front matter strictly parsed (duplicate lifecycle/scope/unit keys in block/flow/quoted forms refuse), exactly one lifecycle DONE only, structured scope unit, producer type checked (UNIT-PDF for pdf, producing type for reference), span coverage from structured resolve.beat_ids never prose, reviewer not a maker (folded fullwidth/dash/underscore/homoglyph/combining compare), producer folded-key/merge/body bound keys refuse, coverage exactly resolve.beat_ids, reference producer atomic builder-lane, gap/wrong_cut embedded bound keys refuse; live_duration_s/ref_duration_s and beat membership beyond that structured coverage are mint-asserted reviewer-only, verified by the reviewer against the real stretch, never mechanically bound
 - below-cut carries exactly the pinned score_cap; at-parity carries none
-- submit note verdict, gaps and score_cap equal the verdict file (cut-note, strict known keys only, extra contradictory fields refuse), sha pinned, 3+ word positive result (FAILED, negated or non-positive result refuses under cut-note and note --no-failed); presence-only note values never seal
+- submit note verdict, gaps and score_cap equal the verdict file (cut-note, strict known keys only, extra contradictory fields refuse), sha pinned, 3+ word positive result (honest verdict below-cut/at-parity seals under note --no-failed; FAILED, distant/hardly/curly negation, rejected/killed/cancelled or embedded verdict/gaps/score_cap keys in result refuse under cut-note and note --no-failed); presence-only note values never seal
 
 ## 5. Report + git stamp
 Subject: `<instance_id> cut checked`
-Trailers: `Job-Type: REV-CUT-CHECK@v5` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: REV-CUT-CHECK@v6` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

@@ -581,6 +581,15 @@ def selftest():
     open(job, "w").write(_honest_job)
     t(claimed_head_error(job, hb) is None,
       "honest claimed_head accepted after variant plant (r12)")
+    for _variant in ("CLAIMED_HEAD: " + "f" * 40, "claimed_HEAD: " + "f" * 40,
+                     "Claimed_By: mallory", "CLAIMED_AT: banana"):
+        open(job, "w").write(_honest_job.replace(
+            "---\n", "---\n" + _variant + "\n", 1))
+        t(claimed_head_error(job, hb) is not None,
+          f"capitalisation variant {_variant.split(':')[0]} refused (r12 line, r13)")
+    open(job, "w").write(_honest_job)
+    t(claimed_head_error(job, hb) is None,
+      "honest claimed_head accepted after capitalisation plants (r13)")
     open(note, "w").write("instance: I1\nrows: 2\n# rows: 999\n"
                           "# result: FAILED nothing planned\n"
                           "# instance: WRONG\nresult: plan written ok\n")
@@ -603,8 +612,8 @@ def selftest():
                 "role": "voice", "cite": "cue:B1", "producer": prod}]),
                 reg, catalog_ids(d)) is not None,
           f"plan row producer {prod} refused, pack never takes it (r12)")
-    print(f"plan_check selftest {ok}/100")
-    return 0 if ok == 100 else 3
+    print(f"plan_check selftest {ok}/105")
+    return 0 if ok == 105 else 3
 
 
 def note_rows(path, n):
@@ -650,6 +659,14 @@ def _front_matter_text(text):
             return fm
         m = re.match(r"^([A-Za-z_][A-Za-z0-9_]*):\s*(.*)$", x)
         if m:
+            # r13 (prior r12 line): CLAIMED_HEAD / claimed_HEAD / Claimed_By
+            # matched the exact-key branch as distinct keys and never
+            # reached the variant poison below; any capitalisation of a
+            # bound key other than the exact spelling poisons it.
+            if m.group(1).casefold() in ("claimed_by", "claimed_at", "claimed_head") \
+                    and m.group(1) != m.group(1).casefold():
+                fm[m.group(1).casefold()] = None
+                continue
             if m.group(1) in fm:
                 fm[m.group(1)] = None  # duplicate marker
             else:
