@@ -1,34 +1,94 @@
 ---
-id: UNIT-PDF
-title: Unit PDF parent composite
+type_id: UNIT-PDF
+title: "Grow one unit's storyboard PDF from locked transcript to Hadi's 100"
 group: pdf
-kind: composite
-status: draft-for-review
+subgroup: composite
 version: 1
-estimated_minutes: 8
+status: draft-for-review
+kind: composite
+children: ["PDF-SEGMENT", "PDF-SEG-CONTEXT", "PDF-SEG-DRAFT", "PDF-PANEL-IMAGE", "PDF-SEG-IMAGE", "PDF-ASSEMBLE", "PDF-LEGIBILITY", "PDF-RAISE10", "PDF-FRESH-CHECK", "PDF-STAMP80", "PDF-APPLY", "PDF-FINAL100"]
+owner: lane
+default_lane: lead
+side_chats: ["lead"]
+filter_tags: ["pdf", "composite", "unit", "transcript-ready"]
+ready_when: "the unit's transcript is locked (TRANSCRIPT_LOCKED.md at sha) and the previous unit in story order is stamped 80 or later"
+pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
+do_not_pick_when: "previous unit in story order not yet stamped; transcript unlocked"
+inputs: ["unit TRANSCRIPT_LOCKED.md @sha", "video standards{} (transcript, visual, structure)", "previous unit's approved PDF (carry-in)"]
+output: "the unit's PDF at Hadi's 100, its consolidation file and fresh checks, all child instances DONE"
+estimated_minutes: 10
 size_bucket: 10
 kill_at_minutes: 20
-depends_on: [transcript locked]
-inputs: [unit transcript, segment list]
-readiness: pickable only when depends_on inputs exist; else HELD held_on exact input
-instance_fields: {lifecycle: PLANNED, held_on: null, source: null, source_sha: null, target_files: [], target_paths: [], may_create_paths: [], attempts: 0, redo_of: null, claimed_by: null, claimed_at: null, done_at: null, readiness_stage: null}
-review: {different_worker: true, sample_claims: 5, pass: wrong<=1/5}
-communication: {seal_inbox_note: true, email: lead-to-lead planning/decisions only}
-commit_schema: {trailers: [Job-Type, Category, Film-Delta, System-Delta, Seal-Type, Seal-Output, Seal-Review, Schema-Version], checker: refuse unlisted target_files/paths; FILL/LINK never add/remove keys}
-shared_location: section-zero/jobs/plans/job_types/pdf/
+reviewer: "non-maker"
+review_method: "non-maker confirms every child instance is DONE with a seal, and pdfscore.py <unit> reports the stamped final"
+film_or_system: film
+skills_to_load: []
+standards_groups: ["transcript", "visual", "structure"]
+instance_fill: ["scope.unit", "source=[TRANSCRIPT_LOCKED.md @sha, previous unit PDF @sha]", "target_files=[<unit_dir>/UNIT_PDF_STATUS.md]", "depends_on_instances=[previous unit's PDF-STAMP80]"]
+info_flow: "transcript->PDF"
+compartment: unit
+deliverables: [{"kind": "file", "path": "<unit_dir>/UNIT_PDF_STATUS.md", "check": "python3 plans/core/jobs/jobs.py children <instance_id> --all-done"}, {"kind": "file", "path": "<unit_dir>/<final pdf>", "check": "python3 plans/context/pdfscore.py <unit> | stamped_final == true"}, {"kind": "hq_note", "path": "plans/hq/<lead inbox>/<instance_id>-submit.md", "check": "test -f"}]
+hadi_verdict: false
+git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
+written_by: Ravi
+reviewed_by: ""
+# ----- instance fields (empty in the type) -----
+instance_id: ""
+type_version: ""
+lifecycle: ""
+held_on: ""
+objective: ""
+source: []
+scope: {video: "", unit: "", segment: "", scene: "", beat: ""}
+target_files: []
+target_paths: []
+may_create_paths: []
+depends_on_instances: []
+parent_instance: ""
+redo_of: ""
+deadline: ""
+claimed_by: ""
+claimed_at: ""
+maker_run: ""
+held_since: ""
+held_minutes: 0
+done_at: ""
+own_minutes: ""
+attempts: 0
 ---
-# UNIT-PDF — Unit PDF parent composite
-## Start
-Objective: Unit PDF parent composite. Instance inputs: unit transcript, segment list. Claim first (git commit, first-commit-wins), claimed_at starts kill clock (20 min).
-## Context gathering
-Read instance front matter, depends_on producer outputs, unit transcript/PDF context as applicable, Hadi ARC/walkthrough for the beat, standards. Missing input: HELD held_on exact input, take other work same wake.
-## Steps (timed, own work 8 min)
-1. Verify inputs/source sha; invalidate dependents if sha changed. (~1 min)
-2. create segment instances at transcript lock; track ladder 80/99/100; own integration only. (~6 min)
-3. Self-check vs done-check; stage seal: validator/readback. (~1 min)
-## Done-check (deterministic vs instance front matter)
-all segment instances exist in dependency order; ladder state current. Commit touches only target_files/target_paths (may_create_paths CREATE only).
-## Report + git stamp
-Report lines: result, evidence, readiness_stage, durations claimed_at/done_at. Commit trailers Job-Type/Category/Film-Delta/System-Delta/Seal-*/Schema-Version. SEALED = remote readback + one-line inbox note.
-## Failure
-BLOCKED -> HELD with exact cause, worker takes other work. Killed at kill_at: partial never merged, exact step/cause, change something, reactivate; twice killed diagnose type vs input. REJECTED -> -R different worker.
+
+# UNIT-PDF — Grow one unit's storyboard PDF from locked transcript to Hadi's 100
+
+## 1. Start
+The parent of one unit's PDF line. Its own work is only minting the children in dependency order (all at once when the transcript locks), watching them, and closing when the final is stamped. It never draws, writes panels or scores.
+
+If any `source` path is missing or its sha differs: do not start; set `lifecycle: HELD`, `held_on: <exact input>`, seal a BLOCKED note, take other claimable work.
+
+## 2. Context gathering (before any change)
+1. plans/job_types/LIFECYCLE_PROPOSAL.md (children, composite close rule)
+2. the unit's TRANSCRIPT_LOCKED.md
+3. the video's standards{} groups transcript/visual/structure
+4. the previous unit's approved PDF (what carries in)
+
+## 3. Steps (stamp each step's start time in the job file)
+1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
+2. Mint the children with OPS-INSTANCE-CREATE in dependency order, filling source sha and targets for each (5 min).
+3. Write UNIT_PDF_STATUS.md: child ids, order, current lifecycle (2 min).
+4. On each child DONE, update the status file; close only when PDF-FINAL100 is DONE (1 min per visit).
+5. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
+
+## 4. Done-check (deterministic, against this instance's front matter)
+- Commit touches exactly `target_files`; the JSON diff stays inside `target_paths`; no key added or removed.
+- every child listed in UNIT_PDF_STATUS.md exists with lifecycle DONE, LANDED or CONDENSED
+- pdfscore.py <unit> reports the final stamp on the newest PDF sha
+- no child of this unit is open
+
+## 5. Report + git stamp
+Subject: `<instance_id> unit PDF line closed`
+Trailers: `Job-Type: UNIT-PDF@v1` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Report line: children done N/N; final PDF sha; own minutes vs sum of children
+
+## 6. Failure
+- Checker refusal: fix once with the same worker; second refusal → FAILED with cause.
+- Kill at 20 min from claim: stop, never merge partial work; OPS-QUEUE-REPAIR finds the step and cause, something changes, then reactivate (never unchanged). Killed twice → ESCALATED.
+- Review no → REJECTED, `<id>-R` for a different worker. Second failure → ESCALATED (type vs input).

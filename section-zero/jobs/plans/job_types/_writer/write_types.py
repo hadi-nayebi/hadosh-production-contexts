@@ -21,22 +21,32 @@ redo_of: ""
 deadline: ""
 claimed_by: ""
 claimed_at: ""
+maker_run: ""
+held_since: ""
+held_minutes: 0
 done_at: ""
 own_minutes: ""
 attempts: 0'''
 def q(v): return json.dumps(v, ensure_ascii=False)
 def render(s):
     b=bucket(s['est'])
+    for k in ('flow','comp','deliv','std'):
+        assert s.get(k), f"{s['id']}: missing {k}"
+    for d in s['deliv']:
+        assert d.get('check'), f"{s['id']}: deliverable without a proof command"
     fm=[f"type_id: {s['id']}",f"title: {q(s['title'])}",f"group: {s['group']}",f"subgroup: {s['sub']}",
         "version: 1","status: draft-for-review",f"kind: {s.get('kind','atomic')}",f"children: {q(s.get('children',[]))}",
-        f"owner: {s.get('owner','lane')}",f"default_lane: {s.get('lane','dispatcher')}",f"side_chats: {q(s.get('chats',['dispatcher','context','learning']))}",
+        f"owner: {s.get('owner','lane')}",f"default_lane: {s.get('lane','builder')}",f"side_chats: {q(s.get('chats',[s.get('lane','builder')]))}",
         f"filter_tags: {q(s['tags'])}",f"ready_when: {q(s['ready'])}",
         f"pick_when: {q('lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope')}",
         f"do_not_pick_when: {q(s['nopick'])}",f"inputs: {q(s['inputs'])}",f"output: {q(s['output'])}",
         f"estimated_minutes: {s['est']}",f"size_bucket: {b}",f"kill_at_minutes: {2*b}",
         f"reviewer: {q(s.get('reviewer','non-maker'))}",f"review_method: {q(s['review'])}",
-        f"film_or_system: {s.get('fs','film')}",f"skills_to_load: {q(s.get('skills',[]))}",
-        f"instance_fill: {q(s['fill'])}","written_by: Ravi","reviewed_by: \"\"","# ----- instance fields (empty in the type) -----",INST]
+        f"film_or_system: {s.get('fs','film')}",f"skills_to_load: {q(s.get('skills',[]))}",f"standards_groups: {q(s.get('std',[]))}",
+        f"instance_fill: {q(s['fill'])}",
+        f"info_flow: {q(s['flow'])}",f"compartment: {s['comp']}",f"deliverables: {q(s['deliv'])}",
+        f"hadi_verdict: {str(s.get('hadi',False)).lower()}",f"git_schema: {q(s.get('git',{}))}  # overrides only; TEMPLATE + groups/<group>.md default",
+        "written_by: Ravi","reviewed_by: \"\"","# ----- instance fields (empty in the type) -----",INST]
     body=[f"# {s['id']} — {s['title']}","","## 1. Start",s['start'],"",
       "If any `source` path is missing or its sha differs: do not start; set `lifecycle: HELD`, `held_on: <exact input>`, seal a BLOCKED note, take other claimable work.","",
       "## 2. Context gathering (before any change)"]+[f"{i}. {c}" for i,c in enumerate(s['context'],1)]+["",
