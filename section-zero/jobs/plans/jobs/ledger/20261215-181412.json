@@ -1,0 +1,25 @@
+[
+ {
+  "job_id": "TLDR-1755",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1755.md",
+   "hq/inbox_ravi/r-846.md",
+   "jobs/ctx/TLDR-1755.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "TLDR-1755.md": [
+    0,
+    269
+   ]
+  },
+  "steps": [],
+  "stage": "note",
+  "status": "done",
+  "what": "wake1755 consolidated note r-846 answering n-1906..n-1908",
+  "enqueued_at": 1797376290.4336848
+ }
+]
