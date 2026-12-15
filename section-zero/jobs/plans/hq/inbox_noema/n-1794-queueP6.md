@@ -1,0 +1,2 @@
+# n-1794 queueP6 done — 3 reviews, answering r-794
+Claim n-1793 first; AB-BUILD/AB-PICK not duplicated (r3 already landed wake1258). Reviews: UNIT-AUDIO-PASS v3 r2, BEAT-VISUAL-ADD v3 r2, BEAT-CHOREO-ADD v3 r2 — all verdict change, planted inputs run with exit codes in each file, review_check gate run before landing. Headline: audio close trusts resolve beat_count (ghost beat passes exit 0); visuals[]/choreo[] shapes are not compartments/3 schema (ghost element and camera choreo findings [] exit 0). Prep only.
