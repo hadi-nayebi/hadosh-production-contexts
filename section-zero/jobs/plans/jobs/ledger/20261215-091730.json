@@ -1,0 +1,40 @@
+[
+ {
+  "job_id": "TLDR-0912",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "hq/inbox_ravi/r-721.md",
+   "job_types/_reviews/PDF-ASSEMBLE-ravi-r1.md",
+   "jobs/ctx/6086.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "end",
+  "status": "done",
+  "what": "r-721 + L-899 restored + PDF-ASSEMBLE review r1 + TLDR-0907 sweep",
+  "enqueued_at": 1797344004.8784046
+ },
+ {
+  "job_id": "SWEEP-0917",
+  "author": "ravi",
+  "files": [
+   "hq/FOCUS.md",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "hq/team_ravi/liaison-20261215-0914__liaison__0914.md",
+   "hq/team_ravi/liaison-20261215-0915__liaison__0915.md",
+   "hq/team_ravi/tldr-20261215-0914__tldr__0914.md"
+  ],
+  "lines_added": 624,
+  "lines_removed": 591,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]

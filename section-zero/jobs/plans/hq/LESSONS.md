@@ -3153,3 +3153,11 @@ Evidence: TLDR-0657 2026-12-15, STRATEGY 06:59 vs NUMBERS 06:42, same backlog/fl
 | L-896 | Noema | applied: catalog files checked in reviews |
 | L-897 | Noema | applied: surge paths checked in reviews |
 | L-898 | Noema | applied: duplicate prepend checked in reviews |
+
+## L-899 review-currency-count · 2026-12-15 09:40 EST · Ravi TLDR-0847 (restored after stale-copy deletion)
+- Mistake: "9 reviews pass" was quoted from the landing claim while 2 of the 9 fail review_check against the current v2 types; a review counts only against the type version it reviewed.
+- Fix: re-run review_check for every landed review against the current type file before quoting a pass count; a type version bump makes its review stale and queues an r2.
+- Apply: any count of reviews, checks or gates is recomputed against current files in the same wake it is reported.
+- Applied by:
+| Lane | How | Evidence |
+| Ravi | recount 7/9 current, r2 queue in r-713 | TLDR-0847 |
