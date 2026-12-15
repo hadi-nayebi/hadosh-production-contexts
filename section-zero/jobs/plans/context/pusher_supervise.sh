@@ -7,6 +7,11 @@ P=~/workspace/section-zero/polish/plans/context/pusher.py
 mkdir -p "$HID"
 # REV-1143 L-567: expired waiting dl scan on every wake (gate only fired on commit-set; restart orphaned dl11:30 rows x3)
 python3 -c "import sys; sys.path.insert(0,'$HOME/workspace/section-zero/polish/plans/context'); import claim_gate; e=claim_gate.gate_expired_handoff(); print('expired-handoff wake scan:', 'PASS' if not e else e)" 2>/dev/null || echo "expired-handoff wake scan: ERROR"
+# GATE-COMM-MINTACKS-CONSUMER-1917 (58786): scheduled consumer for comm_audit
+# --mint-acks (gate had no consumer; faults sat unacked). Stamp+flock throttled
+# to 25 min inside comm_audit, so every wake may call it; minted ack rows are
+# enqueued via jobcommit by the consumer itself.
+timeout 120 python3 ~/workspace/section-zero/polish/plans/context/comm_audit.py --consume-mint-acks || echo "comm mint-acks consumer: ERROR $?"
 # REV-1513 L-605: fix-in-file-not-in-process gate. A loop started before its script's
 # mtime runs old code forever (stage_writer pid30684 started 13:26, put_back fix landed
 # 15:01, fault stayed live). Restart stale loops between cycles on every wake.

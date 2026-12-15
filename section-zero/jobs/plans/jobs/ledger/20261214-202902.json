@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "GATE-COMM-MINTACKS-CONSUMER-1917",
+  "author": "ravi",
+  "files": [
+   "context/pusher_supervise.sh",
+   "context/reports/GATE-COMM-MINTACKS-CONSUMER-1917.md",
+   "hq/HQ.json"
+  ],
+  "lines_added": 13,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "GATE-COMM-MINTACKS-CONSUMER-1917.md": [
+    0,
+    799
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "mint-acks consumer in pusher_supervise, faults10->10 ack rows, L-865",
+  "enqueued_at": 1797295800.9817634
+ },
+ {
+  "job_id": "SYNC-MERGE-2029",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/41731.md",
+   "jobs/ctx/52807.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2029",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/dispatcher-20261214-2024__dispatcher__2024.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
