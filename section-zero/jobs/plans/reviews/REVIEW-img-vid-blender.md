@@ -1,0 +1,4 @@
+# Deep review IMG-FIND VID-EDIT VID-BLENDER-RENDER 2026-12-15
+IMG-FIND steps claim/search allowlisted3/pick provenance/checks/seal standards visual inputs ASSET-PLAN PDF panel registry. Checks dims/content/provenance licences. Bad noisy wrong-subject image passes content std, licence host check helps. audio_provenance_keys reused for image naming defect.
+VID-EDIT steps claim in/out ffmpeg cut crop scale checks seal standards visual/structure inputs VID-FIND/VID-BLENDER-RENDER registry ASSET-PLAN. Bad clip black frames mid-clip content check first frame may pass, burned text subjective, audio track in clip unspecified.
+VID-BLENDER-RENDER steps claim disable-autoexec frame range render<=6 encode record checks seal standards visual inputs BL-MODEL/MATERIAL/LIGHT-CAMERA/ANIMATE ASSET-PLAN. Bad render wrong camera passes dims/content/duration, samples too low noise passes content, blend sha record not verified against file.
