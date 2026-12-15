@@ -47,7 +47,27 @@ def main():
         miss = [k for k in req if k not in std]
         if miss: print(f"STANDARDS MISSING in {vj}: {miss} — STOP, held_on standards"); sys.exit(4)
         print("PROJECT STANDARDS — defined for this project; apply them where relevant:")
-        for k in req: print(f"--- {k} ---\n" + _j.dumps(std[k], indent=1, ensure_ascii=False))
+        for k in req: print(f"--- video · {k} ---\n" + _j.dumps(std[k], indent=1, ensure_ascii=False))
+        # Unit (and rare beat) standards are APPENDED, never replace the video's (Hadi 2026-12-15 02:07).
+        import re as _re
+        vdir = os.path.dirname(os.path.abspath(vj))
+        for uf in [f for f in (fm.get("target_files") or []) if f.endswith(".json")]:
+            up = uf if os.path.isabs(uf) else os.path.join(vdir, uf)
+            try: unit = _j.load(open(up))
+            except Exception: continue
+            ustd = unit.get("standards") or {}
+            got = [k for k in req if ustd.get(k)]
+            if got: print(f"UNIT STANDARDS for {unit.get('id', uf)} (added for this unit; apply with the video's):")
+            for k in got: print(f"--- unit · {k} ---\n" + _j.dumps(ustd[k], indent=1, ensure_ascii=False))
+            for tp in fm.get("target_paths") or []:
+                m = _re.match(r"/beats/(\d+)", tp)
+                if not m: continue
+                beats = unit.get("beats") or []
+                i = int(m.group(1))
+                if i < len(beats):
+                    bstd = beats[i].get("standards") or {}
+                    for k in [k for k in req if bstd.get(k)]:
+                        print(f"--- beat {beats[i].get('id', i)} · {k} (rare, this beat only) ---\n" + _j.dumps(bstd[k], indent=1, ensure_ascii=False))
     print("TYPE INSTRUCTIONS:\n" + body)
 
 if __name__ == "__main__": main()
