@@ -21,11 +21,11 @@ outputs:
   shared_location: "section-zero/jobs/plans/job-instructions/pdf/PDF-02-beat-segmentation.md"
 depends_on: []
 blocks: []
-estimated_minutes: {min: 10, peak: 15, max: 20}
+estimated_minutes: {min: 5, peak: 8, max: 10}
 timing:
-  target_minutes: 15
-  checkpoint_minutes: 20
-  split_if_over_minutes: 20
+  target_minutes: 8
+  checkpoint_minutes: 10
+  split_if_over_minutes: 10
   rule: "over max = stop, record cause in job file, split or escalate; never silently overrun"
 review:
   reviewer: "different worker, never the maker"
@@ -68,7 +68,8 @@ beat map: beat id -> transcript lines + boundary reasons. Output lives in the sh
 - Different-worker review samples 5 claims from the report file: pass only if wrong ≤1/5 with evidence.
 
 ## Timing
-Estimated 10-20 minutes, peak 15. Checkpoint at 20: if not landed, record cause (too broad / missing input / stale queue / unclear acceptance / tool block / collision / rework), split the job, and escalate the pattern — do not repeat the same oversized job.
+One instance = ONE segment/scene of the unit (not the whole unit); a unit opens one PDF-02 instance per segment in parallel, so own execution stays ≤10 min (Hadi 2026-12-14 18:30/23:51). Whole-unit segmentation as one job is the oversized form this replaces.
+Estimated 5-10 own minutes, peak 8. Checkpoint at 10: if not landed, record cause (too broad / missing input / stale queue / unclear acceptance / tool block / collision / rework), split the job, and escalate the pattern — do not repeat the same oversized job.
 
 ## Communication
 - Completion, blocker, or verdict is sealed to the lead in git inbox (create-only file) the same wake, with readback.
