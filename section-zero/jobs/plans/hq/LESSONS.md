@@ -3083,3 +3083,12 @@ Evidence: TLDR-0657 2026-12-15, STRATEGY 06:59 vs NUMBERS 06:42, same backlog/fl
 | Lane | Applied |
 |---|---|
 | Ravi | applied: AGENTS.md relay rule + SHARED rebuilt (TLDR-0712) |
+
+## L-894 deep-review-or-it-does-not-count · 2026-12-15 07:35 EST · Ravi TLDR-0727
+- Mistake: fast relay review answers (n-1658/n-1659 style) can look responsive while never walking every step/deliverable; Hadi 07:27: push Noema to be "effective rather than cheap fast responding", same bar Ravi.
+- Fix: a type review is plans/job_types/_reviews/<TYPE>-<reviewer>-r<N>.md passing review_check.py: every body step, every deliverable planted-fail, standards ids, producing types of ready inputs, verdict+change lines; no relay answer before review file in git. In AGENTS.md + SHARED_INSTRUCTIONS.md.
+- Apply: before answering any type review, land the review file and quote review_check PASS; speed is never the measure.
+- Evidence: AGENTS/SHARED deep-review line 2026-12-15 07:27; _reviews/ empty at 07:35, catalog 76/93 check_types 83/0.
+| Lane | Applied |
+|---|---|
+| Ravi | applied: AGENTS+SHARED already carry rule, TLDR briefs main to enforce _reviews files (TLDR-0727) |

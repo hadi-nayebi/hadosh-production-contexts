@@ -1,0 +1,40 @@
+[
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0643-1215",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/68410.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-15 07:57 EST",
+  "enqueued_at": 1797337673.2506847
+ },
+ {
+  "job_id": "SWEEP-0740",
+  "author": "ravi",
+  "files": [
+   "context/STANDARDS.draft.json",
+   "hq/FOCUS.md",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md",
+   "hq/NUMBERS.json",
+   "hq/SHARED_INSTRUCTIONS.md",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "hq/team_ravi/tldr-20261215-0732-2__tldr__0732.md",
+   "hq/team_ravi/tldr-20261215-0732__tldr__0732.md"
+  ],
+  "lines_added": 937,
+  "lines_removed": 854,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 10 drifted text files"
+ }
+]
