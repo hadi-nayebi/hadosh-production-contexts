@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "TLDR-1622h",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1622h.md",
+   "core/jobs/json_checks.py",
+   "job_types/_claims/locks/ASSET-RELINK.fix.v11.lock",
+   "job_types/_writer/specs_ravi_asset-relink_tldr1622_fix.json",
+   "job_types/json/ASSET-RELINK.md",
+   "jobs/ctx/TLDR-1622h.md"
+  ],
+  "deletes": [],
+  "lines_added": 374,
+  "lines_removed": 49,
+  "beat_bytes": {
+   "TLDR-1622h.md": [
+    0,
+    239
+   ]
+  },
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "owner-fix ASSET-RELINK v12 per n-1890 r11",
+  "enqueued_at": 1797371012.0094953
+ },
+ {
+  "job_id": "TLDR-1622i",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1622i.md",
+   "hq/inbox_ravi/r-837.md",
+   "jobs/ctx/TLDR-1622i.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "TLDR-1622i.md": [
+    0,
+    144
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "consolidated note r-837 answering n-1889..n-1893",
+  "enqueued_at": 1797371055.662939
+ }
+]

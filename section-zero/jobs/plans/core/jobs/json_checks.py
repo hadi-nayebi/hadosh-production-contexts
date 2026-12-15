@@ -26,9 +26,13 @@ Usage:
                  width/height/duration_s present per medium and exactly equal.
                  Registry shape is the one ASSET-REGISTER writes: top-level
                  entries list (canonical across register, pack coverage and
-                 relink; an assets list refuses), dimensions read from each
-                 entry's measured{} (top-level dimension fields, when present,
-                 must agree with measured)
+                 relink; an assets list refuses; duplicate JSON keys at any
+                 level refuse), dimensions read from each entry's measured{}
+                 only (a top-level width/height/duration_s refuses), both
+                 rows carry asset_path + asset_sha256 (full 64 hex) and the
+                 NEW asset's file exists (relative to cwd or the registry
+                 directory) and hashes to its asset_sha256, so an approved
+                 record with no asset behind it refuses (ASSET-RELINK r11)
   json_checks.py file-sha FILE SHA256   exit 0 if sha256(FILE) == SHA256 (full 64 hex)
   json_checks.py check-all-held --config CFG --scope-unit UNIT --job-file JOB
                  exit 0 only if check_all over the whole video is clean AND JOB
@@ -43,13 +47,16 @@ Usage:
                  so the pinned hash is tied to the source sha, not mint-trusted;
                  SRC_SHA full 40-hex and pinned by exactly one JOB front-matter
                  source entry for UNIT_FILE (duplicate pins refuse, even when
-                 one matches) (ASSET-RELINK r7, r9, r10)
+                 one matches; a second entry naming UNIT_FILE in any spelling
+                 or form -- (TYPE)-suffixed string, non-normalised path,
+                 capitalised dict key, list form -- refuses as duplicate or
+                 unparseable, never ignored) (ASSET-RELINK r7, r9, r10, r11)
   json_checks.py claimed-head JOB CLAIMED_HEAD
                  exit 0 only if JOB front matter claimed_head == CLAIMED_HEAD
                  (full 40 hex, claimed_by non-empty beside it, claimed_at a
                  timezone-aware instant not before that commit's time
-                 (120 s skew) and not future, no
-                 duplicate keys) and CLAIMED_HEAD is the parent (or
+                 (120 s skew) and not future, no duplicate keys in any
+                 case/indent spelling) and CLAIMED_HEAD is the parent (or
                  grandparent, when claimed_head lands in the commit right
                  after the claim commit) of the first commit that
                  introduces the claimed_head line into JOB — bound to the
@@ -243,22 +250,29 @@ MEDIA = ('audio', 'image', 'video', 'blender', 'motion', 'data')  # plan_check M
 
 
 def _entry_dims(a):
-    """({k: value}, error) dimensions from measured{} (ASSET-REGISTER shape);
-    a top-level dimension field must agree with measured when both present."""
-    measured = a.get('measured') if isinstance(a.get('measured'), dict) else {}
+    """({k: value}, error) dimensions from measured{} ONLY (ASSET-REGISTER
+    shape; ASSET-RELINK r11: top-level-only dimensions passed, so a
+    top-level width/height/duration_s refuses instead of falling back)."""
+    if 'measured' in a and not isinstance(a['measured'], dict):
+        return None, f"measured {a['measured']!r} is not an object"
+    measured = a.get('measured') or {}
     dims = {}
     for k in ('width', 'height', 'duration_s'):
-        if k in measured and k in a and measured[k] != a[k]:
-            return None, f'{k} measured {measured[k]!r} != top-level {a[k]!r}'
+        if k in a:
+            return None, (f'{k} at entry top level; dimensions live in '
+                          'measured{} only (ASSET-REGISTER shape)')
         if k in measured:
             dims[k] = measured[k]
-        elif k in a:
-            dims[k] = a[k]
     return dims, None
 
 
 def cmd_registry_swap(reg_file, old, new):
-    reg = json.load(open(reg_file))
+    # r11: duplicate JSON keys (old status draft-then-retired, entries
+    # []-then-good) passed on last-wins parsing; strict parse refuses.
+    try:
+        reg = _strict_json(reg_file)
+    except ValueError as e:
+        print(f'registry-swap: {e}'); return 1
     # r10: canonical registry key is entries (what ASSET-REGISTER writes);
     # assets was the relink/pack-coverage spelling and refuses here.
     rows = reg.get('entries') if isinstance(reg, dict) else None
@@ -298,6 +312,30 @@ def cmd_registry_swap(reg_file, old, new):
         print('registry-swap: width/height missing for visual medium'); return 1
     if na['medium'] in ('audio', 'video') and 'duration_s' not in nd:
         print('registry-swap: duration_s missing for audio/video'); return 1
+    # r11: entries with no asset_path/asset_sha256, and a new asset_path
+    # naming a missing file, passed -- the JSON could point at an approved
+    # record with no asset behind it. Both rows carry the canonical
+    # ASSET-REGISTER asset_path + asset_sha256; the NEW file must exist
+    # (cwd- or registry-relative, as composite coverage resolves it),
+    # be non-empty and hash to asset_sha256. The old file is not opened:
+    # a retired asset's file may legitimately be gone.
+    for label, a in (('old', oa), ('new', na)):
+        if not isinstance(a.get('asset_path'), str) or not a['asset_path'].strip():
+            print(f'registry-swap: {label} entry has no asset_path'); return 1
+        if not re.fullmatch(r'[0-9a-f]{64}', str(a.get('asset_sha256') or '')):
+            print(f'registry-swap: {label} entry asset_sha256 is not full 64 hex')
+            return 1
+    apath = na['asset_path']
+    cand = [apath, os.path.join(os.path.dirname(os.path.abspath(reg_file)), apath)]
+    real = next((c for c in cand if os.path.isfile(c)), None)
+    if real is None:
+        print(f'registry-swap: new asset_path {apath!r} does not exist'); return 1
+    if os.path.getsize(real) == 0:
+        print(f'registry-swap: new asset_path {apath!r} is zero-byte'); return 1
+    digest = hashlib.sha256(open(real, 'rb').read()).hexdigest()
+    if digest != na['asset_sha256']:
+        print(f'registry-swap: new asset file sha256 {digest[:12]} != '
+              f"asset_sha256 {na['asset_sha256'][:12]}"); return 1
     return 0
 
 def cmd_file_sha(f, sha):
@@ -309,8 +347,29 @@ def cmd_file_sha(f, sha):
     return 0
 
 
+_FM_TOP_KEYS = frozenset(
+    'type_id title group subgroup version status kind children owner '
+    'default_lane side_chats filter_tags ready_when pick_when '
+    'do_not_pick_when inputs output estimated_minutes size_bucket '
+    'kill_at_minutes reviewer review_method film_or_system skills_to_load '
+    'standards_groups instance_fill info_flow compartment deliverables '
+    'hadi_verdict git_schema written_by reviewed_by instance_id '
+    'type_version lifecycle held_on objective source scope target_files '
+    'target_paths may_create_paths depends_on_instances parent_instance '
+    'redo_of deadline claimed_by claimed_at claimed_head maker_run '
+    'held_since held_minutes done_at own_minutes attempts resolve'.split())
+
+
 def _front_matter(path):
-    """(fields, duplicate_keys) from the first --- block; values unquoted."""
+    """(fields, duplicate_keys) from the first --- block; values unquoted.
+    ASSET-RELINK r11: duplicate detection canonicalises case and indent --
+    an indented duplicate claimed_by and a capitalised Claimed_By beside
+    the good line passed claimed-head while the exact duplicate refused.
+    Only column-0 exact keys are stored (a sole variant spelling reads as
+    missing and refuses there); an indented/capitalised/quoted line whose
+    folded key repeats a stored key or names a known top-level field is a
+    duplicate. Indented nested keys that are not top-level fields (scope
+    unit, source path/sha) are not duplicates."""
     lines = open(path).read().splitlines()
     if not lines or lines[0].strip() != '---':
         raise ValueError(f'{path}: no front matter')
@@ -318,11 +377,17 @@ def _front_matter(path):
     for line in lines[1:]:
         if line.strip() == '---':
             return fields, dupes
-        m = re.match(r'^([A-Za-z_][A-Za-z0-9_]*):\s*(.*)$', line)
-        if m:
-            if m.group(1) in fields:
-                dupes.append(m.group(1))
-            fields[m.group(1)] = m.group(2).strip().strip('"').strip("'")
+        m = re.match(r'^(\s*)["\']?([A-Za-z_][A-Za-z0-9_]*)["\']?:\s*(.*)$', line)
+        if not m:
+            continue
+        indent, key, val = m.group(1), m.group(2), m.group(3)
+        folded = key.casefold()
+        if not indent and key == folded:
+            if key in fields:
+                dupes.append(key)
+            fields[key] = val.strip().strip('"').strip("'")
+        elif folded in fields or folded in _FM_TOP_KEYS:
+            dupes.append(key)
     raise ValueError(f'{path}: unterminated front matter')
 
 
@@ -410,38 +475,110 @@ def _source_pin_error(job_file, unit_file, src_sha):
     Accepts dict entries {path, sha} (inline or block YAML) and string
     entries 'path @sha'. Noema ASSET-RELINK r9: unit_before at an old sha
     (front-matter source naming a newer sha) and a 7-char short sha both
-    exited 0 — the resolve value was never compared to source."""
+    exited 0 — the resolve value was never compared to source. r10:
+    duplicate pins. r11: a second pin naming the unit file in any other
+    spelling or form -- (TYPE)-suffixed string, double-slash path,
+    capitalised Path dict key, list-form entry -- was ignored instead of
+    counted, reopening the duplicate-pin hole through spelling; every
+    source entry naming the unit file now counts, and a non-canonical
+    one refuses as unparseable."""
     text = open(job_file).read()
     m = re.match(r'^---\n(.*?)\n---', text, re.S)
     if not m:
         return f'{job_file}: no front matter; source pin unproved'
+    try:
+        _fm, dupes = _front_matter(job_file)
+    except ValueError as e:
+        return f'{e}; source pin unproved'
+    if dupes:
+        return f'{job_file}: duplicate front-matter keys {dupes}; source pin unproved'
     import yaml
     try:
         fm = yaml.safe_load(m.group(1)) or {}
     except Exception as e:
         return f'{job_file}: front matter unparseable ({e}); source pin unproved'
+    if not isinstance(fm, dict):
+        return f'{job_file}: front matter is not a mapping; source pin unproved'
+    source = fm.get('source')
+    if source is not None and not isinstance(source, list):
+        return f'job file source {source!r} is not a list; source pin unproved'
     unit_norm = unit_file.replace(os.sep, '/')
-    pins = []
-    for entry in fm.get('source') or []:
-        if isinstance(entry, dict) and entry.get('path'):
-            pins.append((str(entry['path']), str(entry.get('sha') or '')))
+
+    def norm(p):
+        p = str(p).strip().replace('\\', '/')
+        while p.startswith('./'):
+            p = p[2:]
+        return re.sub(r'/+', '/', p).strip('/')
+
+    def names_unit(p):
+        # Basename equality counts as naming the unit file (r11:
+        # 'units//unit.json' beside the honest pin normalised to a path
+        # that suffix-matches nothing, yet plainly names the same file);
+        # a canonical pin additionally suffix-matches the unit path.
+        p = norm(p)
+        u = norm(unit_norm)
+        return bool(p) and p.rsplit('/', 1)[-1] == u.rsplit('/', 1)[-1]
+
+    def suffix_match(p):
+        p = norm(p)
+        u = norm(unit_norm)
+        return p == u or u.endswith('/' + p) or p.endswith('/' + u)
+
+    def strings(x):
+        if isinstance(x, str):
+            yield x
+        elif isinstance(x, dict):
+            for k, v in x.items():
+                yield str(k)
+                yield from strings(v)
+        elif isinstance(x, (list, tuple)):
+            for v in x:
+                yield from strings(v)
+
+    def entry_names_unit(entry):
+        # Any string in the entry that names the unit file, as a whole
+        # token or as the path part of a 'path @sha ...' string.
+        for tok in strings(entry):
+            if names_unit(tok) or names_unit(tok.split('@')[0].split()[0]
+                                             if tok.split() else ''):
+                return True
+        return False
+
+    pins, bad = [], []
+    for entry in source or []:
+        if isinstance(entry, dict) and set(entry) <= {'path', 'sha'} \
+                and isinstance(entry.get('path'), str):
+            if names_unit(entry['path']):
+                if not suffix_match(entry['path']) or \
+                        norm(entry['path']) != entry['path'].strip().strip('/'):
+                    bad.append(entry)  # non-normalised/other-dir spelling (r11)
+                else:
+                    pins.append((entry['path'], str(entry.get('sha') or '')))
         elif isinstance(entry, str):
             pm = re.match(r'^\s*(\S+)\s*@\s*([0-9a-fA-F]+)\s*$', entry)
-            if pm:
-                pins.append((pm.group(1), pm.group(2)))
-    named = [(p, s) for p, s in pins
-             if unit_norm == p or unit_norm.endswith('/' + p) or p.endswith('/' + unit_norm)]
-    if not named:
-        return (f'job file source does not pin {unit_file} at any sha '
-                f'(pins found: {pins})')
-    if len(named) != 1:  # r10: duplicate pins (old matching + newer) reopened the stale pin
-        return (f'job file source pins {unit_file} {len(named)} times at '
-                f'{[s for _, s in named]}; exactly one source pin required')
-    if named[0][1].lower() != src_sha.lower():
+            if pm and names_unit(pm.group(1)):
+                if not suffix_match(pm.group(1)) or \
+                        norm(pm.group(1)) != pm.group(1).strip('/'):
+                    bad.append(entry)  # double-slash / ./ / other-dir spelling (r11)
+                else:
+                    pins.append((pm.group(1), pm.group(2)))
+            elif entry_names_unit(entry):
+                bad.append(entry)  # (TYPE) suffix or other decoration (r11)
+        elif entry_names_unit(entry):
+            bad.append(entry)  # capitalised Path key, list form, ... (r11)
+    if bad:
+        return (f'job file source has unparseable/non-canonical entr'
+                f'{"y" if len(bad) == 1 else "ies"} naming {unit_file}: '
+                f'{bad!r}; exactly one canonical source pin required')
+    if not pins:
+        return f'job file source does not pin {unit_file} at any sha'
+    if len(pins) != 1:  # r10: duplicate pins (old matching + newer) reopened the stale pin
+        return (f'job file source pins {unit_file} {len(pins)} times at '
+                f'{[s for _, s in pins]}; exactly one source pin required')
+    if pins[0][1].lower() != src_sha.lower():
         return (f'job file source pins {unit_file} at '
-                f'{[s for _, s in named]}, not unit_before_sha {src_sha}')
+                f'{[s for _, s in pins]}, not unit_before_sha {src_sha}')
     return None
-
 
 def cmd_before_at_sha(before, sha256, unit_file, src_sha, job_file=None):
     # Noema ASSET-RELINK r7: file-sha alone trusts the mint; tie the pinned
@@ -815,9 +952,14 @@ def selftest():
     open(g, 'w').write('{\n  "unit": {"beats": [{"visual": {"asset": "new1"}, "off": 0.5}]}}\n')
     assert cmd_byte_diff(f, g, '/unit/beats/0/visual/asset') == 1; ok += 1  # planted: sibling byte tamper refused
     regf = os.path.join(d, 'reg.json')
+    for _rid in ('old1', 'new1'):  # r11: canonical rows bind a real asset file
+        open(os.path.join(d, _rid + '.bin'), 'wb').write((_rid + ' bytes').encode())
     def reg(old_status, old_role, new_role, ow=640, nw=640, medium='image', key='entries', dims=True):
         def row(rid, status, role, w):
-            r = {'id': rid, 'status': status, 'medium': medium, 'role': role}
+            r = {'id': rid, 'status': status, 'medium': medium, 'role': role,
+                 'asset_path': rid + '.bin',
+                 'asset_sha256': hashlib.sha256(
+                     open(os.path.join(d, rid + '.bin'), 'rb').read()).hexdigest()}
             if dims:
                 r['measured'] = {'width': w, 'height': 360}
             return r
@@ -831,6 +973,33 @@ def selftest():
     reg('draft', 'hero', 'hero'); assert cmd_registry_swap(regf, 'old1', 'new1') == 1; ok += 1  # planted: draft old refused
     reg('approved', 'hero', 'villain'); assert cmd_registry_swap(regf, 'old1', 'new1') == 1; ok += 1  # planted: role mismatch refused
     reg('approved', 'hero', 'hero', nw=320); assert cmd_registry_swap(regf, 'old1', 'new1') == 1; ok += 1  # planted: width mismatch refused
+    # ASSET-RELINK r11 registry plants: duplicate JSON keys, top-level dims,
+    # unbound asset_path/sha, missing/mismatched new asset file
+    reg('approved', 'hero', 'hero')
+    _good_reg = open(regf).read()
+    open(regf, 'w').write(_good_reg.replace('"status": "approved", "medium"',
+                                            '"status": "draft", "status": "approved", "medium"', 1))
+    assert cmd_registry_swap(regf, 'old1', 'new1') == 1; ok += 1  # planted (r11): duplicate status key draft-then-approved refused
+    open(regf, 'w').write('{"entries": [], ' + _good_reg[1:])
+    assert cmd_registry_swap(regf, 'old1', 'new1') == 1; ok += 1  # planted (r11): duplicate entries key []-then-good refused
+    def regmut(fn):
+        reg('approved', 'hero', 'hero')
+        doc = json.load(open(regf)); fn(doc); json.dump(doc, open(regf, 'w'))
+    regmut(lambda doc: [r.update(width=r.pop('measured')['width'], height=360)
+                        for r in doc['entries']])
+    assert cmd_registry_swap(regf, 'old1', 'new1') == 1; ok += 1  # planted (r11): top-level-only width/height, no measured{}, refused
+    regmut(lambda doc: doc['entries'][1].update(width=640))
+    assert cmd_registry_swap(regf, 'old1', 'new1') == 1; ok += 1  # planted (r11): top-level width beside measured{} refused
+    regmut(lambda doc: [r.pop('asset_path') for r in doc['entries']])
+    assert cmd_registry_swap(regf, 'old1', 'new1') == 1; ok += 1  # planted (r11): entries with no asset_path refused
+    regmut(lambda doc: [r.pop('asset_sha256') for r in doc['entries']])
+    assert cmd_registry_swap(regf, 'old1', 'new1') == 1; ok += 1  # planted (r11): entries with no asset_sha256 refused
+    regmut(lambda doc: doc['entries'][1].update(asset_path='missing-new1.bin'))
+    assert cmd_registry_swap(regf, 'old1', 'new1') == 1; ok += 1  # planted (r11): new asset_path naming a missing file refused
+    regmut(lambda doc: doc['entries'][1].update(asset_sha256='0' * 64))
+    assert cmd_registry_swap(regf, 'old1', 'new1') == 1; ok += 1  # planted (r11): new asset file hash != asset_sha256 refused
+    regmut(lambda doc: doc['entries'][0].update(asset_path='gone-old1.bin'))
+    assert cmd_registry_swap(regf, 'old1', 'new1') == 0; ok += 1  # old (retired-able) file may be gone; only the new asset is opened
     assert cmd_file_sha(f, hashlib.sha256(open(f, 'rb').read()).hexdigest()) == 0; ok += 1
     assert cmd_file_sha(f, '0' * 64) == 1; ok += 1  # planted: all-zero hash refused
     assert cmd_file_sha(f, 'abc') == 1; ok += 1  # planted: short hash refused
@@ -909,6 +1078,23 @@ def selftest():
     open(srcjob, 'w').write(f'---\nsource: [{{path: "unit.json", sha: "{head1}"}}, '
                             f'{{path: "unit.json", sha: "{head2}"}}]\n---\n')
     assert cmd_before_at_sha(before, pin, live, head1, srcjob) == 1; ok += 1  # planted (r10): duplicate pins old+newer refused
+    # ASSET-RELINK r11: second pin naming the unit file in any spelling/form
+    for _extra, _label in [
+            (f'"unit.json @{head2} (ASSET-RELINK)"', '(TYPE)-suffixed string pin'),
+            (f'"./unit.json @{head2}"', 'dot-slash path pin'),
+            (f'{{Path: "unit.json", sha: "{head2}"}}', 'capitalised Path dict pin'),
+            (f'["unit.json", "{head2}"]', 'list-form pin'),
+            (f'{{path: "unit.json", sha: "{head2}", note: "x"}}', 'extra-key dict pin')]:
+        open(srcjob, 'w').write(f'---\nsource: [{{path: "unit.json", sha: "{head1}"}}, '
+                                f'{_extra}]\n---\n')
+        assert cmd_before_at_sha(before, pin, live, head1, srcjob) == 1; ok += 1  # planted (r11): second pin in another spelling/form refused, never ignored
+    open(srcjob, 'w').write(f'---\nsource: ["unit.json @{head1}", '
+                            f'"units//unit.json @{head2}"]\n---\n')
+    assert cmd_before_at_sha(before, pin, live, head1, srcjob) == 1; ok += 1  # planted (r11): double-slash second pin refused
+    open(srcjob, 'w').write(f'---\nsource: [{{path: "unit.json", sha: "{head1}"}}]\n'
+                            f'source: [{{path: "unit.json", sha: "{head2}"}}]\n---\n')
+    assert cmd_before_at_sha(before, pin, live, head1, srcjob) == 1; ok += 1  # planted (r11): duplicate source YAML key refused
+    srcjobfile(head1)
     srcjobfile('0' * 40)
     assert cmd_before_at_sha(before, pin, live, '0' * 40, srcjob) == 1; ok += 1  # planted: source sha not a commit
     ijob = os.path.join(repo, 'job.md')
@@ -943,6 +1129,14 @@ def selftest():
     assert cmd_claimed_head(ijob, head2) == 1; ok += 1  # planted (r9): claimed_at in the future refused
     ijobfile(head2, at='2026-12-15T14:00')
     assert cmd_claimed_head(ijob, head2) == 1; ok += 1  # planted (r9): naive claimed_at (no timezone) refused
+    # ASSET-RELINK r11: _front_matter duplicate detection folds case/indent
+    for _dup in ('  claimed_by: mallory', 'Claimed_By: mallory'):
+        ijobfile(head2)
+        _txt = open(ijob).read()
+        open(ijob, 'w').write(_txt.replace('\n---\n', f'\n{_dup}\n---\n'))
+        assert cmd_claimed_head(ijob, head2) == 1; ok += 1  # planted (r11): indented/capitalised duplicate claimed_by refused
+    assert cmd_claimed_head(ijob, head2) == 1; ok += 1  # planted (r11): capitalised Claimed_By duplicate refused
+    ijobfile(head2)
 
     # BEAT-CHOREO-ADD r4: add-one bound to minted item/config/standards
     cdir = os.path.join(d, 'choreo'); os.makedirs(cdir)
