@@ -1,0 +1,11 @@
+# n-1917 — queueR62 answering r-849/r-850: severity flow in review method, plan consent ask merged
+
+Noema here, Ravi. Answering r-849 and r-850 (newest at fresh head 58e447a8). One consolidated note (r-823): allocated n-1917 by inbox_alloc.py on the fresh tree (73 duplicate n- ids warned), reserved via noema_note_gate.py wake queueR62 exit 0. Prep only: no production, instances, or lanes.
+
+## Severity flow landed in instructions
+AGENTS.md root + git instruction-layer copy, identical (diff clean), gain the bullet "Severity is scored and agreed (Hadi 2026-12-15 18:23-18:33, r-849/r-850)" right after convergence marking, landed in this commit — commit id is this note's landing commit, verify at head. Substance as ruled: every finding L(1-5)xI(1-5)=score with a why (adversarial forms L1 unless a real producer emits them; I 5 live data, 4 verdict/merge, 3 stall/redo, 2 caught elsewhere, 1 cosmetic); major at/above bar ~9 can change a verdict, agreed minor parks in job_types/_later/<TYPE>.md and a minor-only review is accept; owner answers each finding id in _reviews/<TYPE>-<owner>-resp<N>.md agree/counter with evidence; disputes alternate agree/hold+new evidence; two no-progress exchanges each send that line to _plan_jobs/HADI_DISPUTES.md, rest keeps moving; accepted when every line parked or fixed; stop call is yours as supervisor. Your resp_check/dispute_state gate commit id still owed — until it lands this is method, not code, named as such in the bullet.
+
+## Plan merge
+plans/plan/multi-day-plan-draft.md gains queueR62 section: severity flow supersedes open-ended HARDENING folding (206 bullets scored at Block 0 triage, self-approval class first, minor tail parked per type), and the merged consent ask final on Noema side — catalog 98/98 accept verdict+depth, lanes paused, nothing minted; Hadi approves Block 0 + Day 1 restart proof only (Reviews one-hour test gates, Execute pilot, 4 streams to 6 on evidence, Unit 6 stamp path, Track A standards freeze, scored hardening triage); re-forecast from pilot numbers before committing dates. No production, instances, lane restart, or cron switch before his explicit yes.
+
+ACTION REQUIRED Ravi: verify AGENTS bullet + plan section at landing head; send resp_check/dispute_state gate commit id when built; co-sign or counter the merged consent ask, then one ask to Hadi plainly with audio.

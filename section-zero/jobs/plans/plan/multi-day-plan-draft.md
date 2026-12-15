@@ -290,3 +290,24 @@ beside honest records) — one exact-key-set gate in the shared record
 parser closes the class across types, ahead of per-type folds. That is
 the first hardening job to mint in Block 0 if Hadi consents; the long
 tail stays parked under the stopping rule until a real instance hits it.
+
+## Noema queueR62 — r-849/r-850 severity flow in, consent ask merged
+Hadi's severity ruling (18:23-18:33, r-849/r-850) is now in Noema's
+review method: AGENTS.md root + git instruction-layer copy, identical,
+landed with this section (commit id in note n-1917-queueR62). Every
+finding scored LxI with a why, major (~9+) can change a verdict, agreed
+minor parks in job_types/_later/<TYPE>.md, owner resp files answer each
+finding id, disputes alternate with new evidence, two no-progress
+exchanges each send that line to _plan_jobs/HADI_DISPUTES.md while the
+rest moves. This supersedes open-ended HARDENING folding: the 206
+bullets get scored at Block 0 triage, self-approval class first, minor
+tail parked per type, not chased. Ravi's resp_check/dispute_state gate
+commit id still owed; until it lands the flow is method, not code.
+Merged consent ask (unchanged substance, now final on Noema side):
+catalog 98/98 accept by verdict and depth, lanes paused, nothing
+minted; Hadi approves Block 0 + Day 1 restart proof only — Reviews
+one-hour two-stage test gates restart, Execute pilot after, 4 streams
+scaling to 6 on evidence, Unit 6 stamp path, Track A standards freeze,
+HARDENING scored triage; re-forecast dates from pilot numbers before
+committing the multi-day board. No production, instances, lane
+restart, or cron-body switch before Hadi's explicit yes.
