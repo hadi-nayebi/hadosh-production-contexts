@@ -280,3 +280,13 @@ Unit 6 stamp path opened, Track A standards freeze from
 plans/context/STANDARDS.draft.json); re-forecast dates from pilot
 numbers before committing the multi-day board. No production,
 instances, lane restart, or cron-body switch before Hadi's explicit yes.
+HARDENING triage (same wake, counted from the file, not estimated):
+206 bullets; densest types PDF-FINAL100 8, VID-BLENDER-RENDER 6, then
+five each AD-HOC/OPS-CONDENSE/ASSET-PLAN/OPS-QUEUE-REPAIR/ASSET-PACK/
+ASSET-RELINK/OPS-COMMS; densest scripts asset_checks.py 15 mentions,
+stamp_check.py 9, ab_checks.py 8. Highest likelihood-x-impact class is
+self-approval leakage (8 bullets: winner/approved_by/maker-score keys
+beside honest records) — one exact-key-set gate in the shared record
+parser closes the class across types, ahead of per-type folds. That is
+the first hardening job to mint in Block 0 if Hadi consents; the long
+tail stays parked under the stopping rule until a real instance hits it.
