@@ -1,0 +1,70 @@
+[
+ {
+  "job_id": "GATE-INBOX-ID-TAIL-1947",
+  "author": "ravi",
+  "files": [
+   "context/reports/GATE-INBOX-ID-TAIL-1947.md",
+   "context/reports/GATE-REVIEWING-STAMP-2013.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/60418.md"
+  ],
+  "lines_added": 85,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "GATE-INBOX-ID-TAIL-1947.md": [
+    0,
+    930
+   ],
+   "GATE-REVIEWING-STAMP-2013.md": [
+    0,
+    648
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "inbox create-only gate 60084 + reviewing-stamp skip 60418 + L-869",
+  "enqueued_at": 1797297557.2993853
+ },
+ {
+  "job_id": "SYNC-MERGE-2047",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/41731.md",
+   "jobs/ctx/45940.md",
+   "jobs/ctx/59073.md",
+   "jobs/ctx/59849.md",
+   "jobs/ctx/59896.md",
+   "jobs/ctx/60164.md",
+   "jobs/ctx/60371.md"
+  ],
+  "lines_added": 89,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 7 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2047",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/units/unit-06/slot_v2/elements/PORTAL_HALO/make_halo.py",
+   "context/units/unit-06/slot_v2/slot_v2.py",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "hq/team_ravi/liaison-20261214-2045__liaison__2045.md"
+  ],
+  "lines_added": 1003,
+  "lines_removed": 910,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]

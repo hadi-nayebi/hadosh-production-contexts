@@ -380,12 +380,26 @@ WORDS = [
     ['comfort', 'speed', 'range', 'depth', 'noise', 'time aboard', 'ports', 'route', 'safety', 'storage'],
 ]
 REST_IDX, LAND_IDX = 1, 5      # rest row: size · age · speed ; landed: price · carrying · time aboard
-# iter7: one common word size = the largest size at which the longest word fits 0.88 of the reel width
+# SLOT-STICKER-U06 (row 57575, Hadi 18:30 stickers + 19:20 bigger/coloured): every reel word is a die-cut
+# sticker - dark drop-shadow copy, cream offset backing (the die-cut edge), raised face floating off the drum.
+# Per-word size fills the reel width (short words no longer shrink to the longest word's size). The chosen
+# words (rest size/age/speed and landed price/carrying/time aboard) take the X/Y/Z axis colours by reel,
+# taken from the slot arrow palette (red/green/blue); all other words stay white. SLOT_STICKER=0 = plain words.
 def _w(txt):
     bpy.ops.object.text_add(); t = bpy.context.object; t.data.body = txt; t.data.font = font; t.data.size = 1.0
     bpy.context.view_layer.update(); d = t.dimensions.x; bpy.data.objects.remove(t); return d
-WORD_SIZE = min(0.125, min(RWID * 0.90 / _w(w_) for col in WORDS for w_ in col))
-print('WORD_SIZE', round(WORD_SIZE, 4))
+_STICKER = os.environ.get('SLOT_STICKER', '1') == '1'
+_BORDER = float(os.environ.get('SLOT_STICKER_BORDER', 0.0065))   # cream edge, world units each side (~4 px at 1920)
+def _srgb(c):
+    return tuple((u / 12.92 if u <= 0.04045 else ((u + 0.055) / 1.055) ** 2.4) for u in c)
+_AXIS_COLS = [_srgb(PAL['slot_arrows']['colors'][k]) for k in (0, 1, 12)]   # X red, Y green, Z blue
+WORD_AXIS = [principled('word_axis%d' % i, c, rough=0.3, emit=0.9, ecol=c) for i, c in enumerate(_AXIS_COLS)]
+STICKER_CREAM = principled('sticker_cream', _srgb((1.0, 0.93, 0.76)), rough=0.35, emit=0.30, ecol=_srgb((1.0, 0.93, 0.76)))
+STICKER_SHADOW = principled('sticker_shadow', (0.004, 0.004, 0.005), rough=0.9)
+WORD_MATS = [WORD] + WORD_AXIS + [STICKER_CREAM]
+def _word_size(txt):
+    return min(float(os.environ.get('SLOT_WORD_MAX', 0.145)), (RWID * 0.80 - 2 * _BORDER) / _w(txt))
+print('WORD_SIZES', {w_: round(_word_size(w_), 3) for col in WORDS for w_ in col})
 reels = []
 for i in range(3):
     x = (i - 1) * (RWID + GAP)
@@ -395,27 +409,37 @@ for i in range(3):
         cylx('rim', (s * (RWID / 2 + 0.006), 0, 0), R + 0.012, 0.012, REELRIM, 96, parent=piv)
     for k, wtxt in enumerate(WORDS[i]):
         phi = k * STEP
-        bpy.ops.object.text_add(); t = bpy.context.object; t.name = 'w_%d_%d' % (i, k)
-        t.data.body = wtxt; t.data.font = font; t.data.align_x = 'CENTER'; t.data.align_y = 'CENTER'   # iter7: one line, common size
-        t.data.size = WORD_SIZE; t.data.extrude = 0.006; t.data.bevel_depth = 0.0015; t.data.bevel_resolution = 2
-        t.data.resolution_u = 6
-        link(t, WORD); t.parent = piv
         n = Vector((0, -math.cos(phi), math.sin(phi))); tv = Vector((0, math.sin(phi), math.cos(phi)))
         mtx = Matrix((Vector((1, 0, 0)), tv, n)).transposed().to_4x4()
-        mtx.translation = n * (R + 0.007)
-        t.matrix_parent_inverse = Matrix.Identity(4)
-        t.matrix_basis = mtx
+        chosen = k in (REST_IDX, LAND_IDX)
+        layers = [('shadow', STICKER_SHADOW, _BORDER + 0.003, R + 0.002, -0.008),
+                  ('cream', STICKER_CREAM, _BORDER, R + 0.005, 0.0),
+                  ('face', WORD_AXIS[i] if chosen else WORD, 0.0, R + 0.011, 0.0)] if _STICKER else \
+                 [('face', WORD, 0.0, R + 0.007, 0.0)]
+        for lname, mat, off, rad, drop in layers:
+            bpy.ops.object.text_add(); t = bpy.context.object; t.name = 'w_%d_%d_%s' % (i, k, lname)
+            t.data.body = wtxt; t.data.font = font; t.data.align_x = 'CENTER'; t.data.align_y = 'CENTER'
+            t.data.size = _word_size(wtxt); t.data.offset = off
+            t.data.extrude = 0.004 if lname == 'face' else 0.002
+            t.data.bevel_depth = 0.0012; t.data.bevel_resolution = 2; t.data.resolution_u = 6
+            link(t, mat); t.parent = piv
+            m = mtx.copy(); m.translation = n * rad + tv * drop
+            t.matrix_parent_inverse = Matrix.Identity(4); t.matrix_basis = m
     reels.append(piv)
-# iter8: payline focus - word glow falls off with height from the payline (off rows ~35%), like a lit payline on a real machine
-_wn = WORD.node_tree; _wb = _wn.nodes['Principled BSDF']
-_geo = _wn.nodes.new('ShaderNodeNewGeometry'); _sz = _wn.nodes.new('ShaderNodeSeparateXYZ'); _wn.links.new(_geo.outputs['Position'], _sz.inputs[0])
-_sub = _wn.nodes.new('ShaderNodeMath'); _sub.operation = 'SUBTRACT'; _wn.links.new(_sz.outputs['Z'], _sub.inputs[0])
-_PAYZ = _sub   # world z of the payline is set after the machine is placed
-_ab = _wn.nodes.new('ShaderNodeMath'); _ab.operation = 'ABSOLUTE'; _wn.links.new(_sub.outputs[0], _ab.inputs[0])
-_fr = _wn.nodes.new('ShaderNodeMapRange'); _fr.interpolation_type = 'SMOOTHSTEP'
-_fr.inputs['From Min'].default_value = 0.05; _fr.inputs['From Max'].default_value = 0.17
-_fr.inputs['To Min'].default_value = 2.4; _fr.inputs['To Max'].default_value = 0.35
-_wn.links.new(_ab.outputs[0], _fr.inputs['Value']); _wn.links.new(_fr.outputs['Result'], _wb.inputs['Emission Strength'])
+# iter8 payline focus, applied to every word face + cream edge: glow falls off with height from the payline
+_PAYZ_SUBS = []
+for _mat in WORD_MATS:
+    _wn = _mat.node_tree; _wb = _wn.nodes['Principled BSDF']
+    _geo = _wn.nodes.new('ShaderNodeNewGeometry'); _sz = _wn.nodes.new('ShaderNodeSeparateXYZ')
+    _wn.links.new(_geo.outputs['Position'], _sz.inputs[0])
+    _sub = _wn.nodes.new('ShaderNodeMath'); _sub.operation = 'SUBTRACT'; _wn.links.new(_sz.outputs['Z'], _sub.inputs[0])
+    _PAYZ_SUBS.append(_sub)   # world z of the payline is set on every mat after the machine is placed
+    _ab = _wn.nodes.new('ShaderNodeMath'); _ab.operation = 'ABSOLUTE'; _wn.links.new(_sub.outputs[0], _ab.inputs[0])
+    _fr = _wn.nodes.new('ShaderNodeMapRange'); _fr.interpolation_type = 'SMOOTHSTEP'
+    _fr.inputs['From Min'].default_value = 0.05; _fr.inputs['From Max'].default_value = 0.17
+    _fr.inputs['To Min'].default_value = (1.15 if _mat in WORD_AXIS else 1.5) if _mat is not STICKER_CREAM else 0.35
+    _fr.inputs['To Max'].default_value = 0.35 if _mat is not STICKER_CREAM else 0.10
+    _wn.links.new(_ab.outputs[0], _fr.inputs['Value']); _wn.links.new(_fr.outputs['Result'], _wb.inputs['Emission Strength'])
 # reel lamp: hidden strip light above the window lighting the reel faces, like real machines
 bpy.ops.object.light_add(type='AREA', location=(0, FY + 0.14, WIN_Z + WIN_H / 2 - 0.02), rotation=(math.radians(-50), 0, 0))
 lamp = bpy.context.object; lamp.data.shape = 'RECTANGLE'; lamp.data.size = WIN_W * 0.95; lamp.data.size_y = 0.04
@@ -480,10 +504,12 @@ bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, 0.0015)); cs_ = bpy.con
 cs_.scale = (W + 0.5, D + 0.5, 1); bpy.ops.object.transform_apply(scale=True); link(cs_, cm); cs_.parent = M
 
 # place machine: right third, front turned toward camera
-M.location = (float(os.environ.get('SLOT_MX', 2.55)), float(os.environ.get('SLOT_MY', 0.65)), -0.52)
-M.rotation_euler = (0, 0, math.radians(float(os.environ.get('SLOT_YAW', -30))))   # iter8: front square to the lens axis -> payline level; off-axis view shows the left side face
-_ms = float(os.environ.get('SLOT_MS', 1.0)); M.scale = (_ms, _ms, _ms)
-bpy.context.view_layer.update(); _PAYZ.inputs[1].default_value = (M.matrix_world @ Vector((0, 0, WIN_Z))).z; print("MSCALE", M.scale[:], "KEY")
+# SLOT-CAMERA attempt 3 (row 57495): attempt-2 framing (Hadi 19:16/19:20 closer) + reviewer fixes: yaw -36->-42
+# (side:front ~0.38, true ~30deg turn to arrows), scale 1.20->1.15, base raised 0.12 (SLOT_MZ) onto arrows' floor line.
+M.location = (float(os.environ.get('SLOT_MX', 2.10)), float(os.environ.get('SLOT_MY', 0.65)), float(os.environ.get('SLOT_MZ', -0.40)))
+M.rotation_euler = (0, 0, math.radians(float(os.environ.get('SLOT_YAW', -42))))   # SLOT-CAMERA: front turned toward arrows (left), payline level (level cam)
+_ms = float(os.environ.get('SLOT_MS', 1.15)); M.scale = (_ms, _ms, _ms)
+bpy.context.view_layer.update(); [_s.inputs.__getitem__(1).__setattr__('default_value', (M.matrix_world @ Vector((0, 0, WIN_Z))).z) for _s in _PAYZ_SUBS]; print("MSCALE", M.scale[:], "KEY")
 
 # ---------------- lights ----------------
 def area(name, loc, rot, size, energy, col=(1, 1, 1), shape='RECTANGLE', sy=None):

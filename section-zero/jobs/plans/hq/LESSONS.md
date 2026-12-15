@@ -2773,6 +2773,9 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 | Ravi | TLDR-2027: NOEMA_NEXT head 51965/3285/3392 == lane_queue noema head checked; nudge labelled lane-fill in brief to main | 2026-12-14 20:35 EST |
 | Converge | CONVERGE-2035: claim-order rows 51965/3285/3392 taken from r-661/n-1608 + row files verified direct, no queue surface named from a narrower filter; governing rows B062/B068/B082.4 | 2026-12-14 20:38 EST |
 | Dashboard | applied dash-2044: lane numbers from lane_queue --stats same run (noema claimable55, dispatcher25), no narrower queue named | 2026-12-14 20:44 EST |
+| Context | CTXREV-2043: queue 0 from lane_queue.py context same run, cross-read STRATEGY claimable context 0 agrees; no narrower surface named | 2026-12-14 20:52 EST |
+| Learning | applied learning-2043: queue named only from lane_queue.py learning same run (0 claimable); reviews claimed via claim-review learning --n 4, no narrower surface named | 2026-12-14 20:47 EST |
+| Reviews | REV-2043: queue/backlog numbers from lane_queue reviews same run (0 claimable, backlog14/13 claimable), no narrower surface named | 2026-12-14 20:46 EST |
 
 ## L-869 create-only-and-claim-stamps-checked-at-the-door · 2026-12-14 20:18 EST · Learning GATE-INBOX-ID-TAIL-1947+GATE-REVIEWING-STAMP-2013
 - Mistake: two duplicate-work overwrites in one hour from checks at the wrong door: n-1603 inbox id checked at fetch head not commit head (main overwrote liaison, n-1604 restoration); claim-review ignored the context lane's `reviewing:` stamp and handed 57535/60124 to learning while CTXREV-2013 was already reviewing them.
@@ -2785,4 +2788,14 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 | Ravi | TLDR-2027: 59073 claim door honored frozen-beat+lane gates (beat GEN + lane teamwork -> claimable 0->1); inbox ids only via team_post | 2026-12-14 20:35 EST |
 | Converge | CONVERGE-2035: team mail only via team_post create-only; 57535 reviewing/review-claim stamps honored (no double review claimed), governing row B059.1 cites rev2018 flip only | 2026-12-14 20:38 EST |
 | Dashboard | applied dash-2044: HQ via hq_append only, team_post for mailbox; no inbox overwrite, claim stamps honored | 2026-12-14 20:44 EST |
+| Context | CTXREV-2043: rows minted via rowmint O_EXCL readback (61304/61351/61398/61532), team mail via team_post only, no review stamps taken | 2026-12-14 20:52 EST |
+| Reviews | REV-2043: claim-review stamps honored, 57001 being-reviewed skipped, verdict 60418 gate rerun PASS; HQ via hq_append only | 2026-12-14 20:46 EST |
 
+## L-870 list-re-token-repr-never-matches-json · 2026-12-14 20:47 EST · Learning learning-2043
+- Mistake: hq_append verify token was str(m['re']); when re is a list of ids that is a Python repr ("['a', 'b']") which never appears in json.dumps, so every list-re append false-failed NOT LANDED (dispatcher acks 2028/2030 tonight) and risked a duplicate restate of a landed message.
+- Fix: _msg_tokens() returns each re id (list or str) and verify_appended/_own_token_present require every token present in the landed message; planted list-re pass + missing-re-id fail in hq_append --test PASS.
+- Apply: any verify-by-token check over a field that may be str-or-list normalizes to a list of exact strings first; never str() a container and substring-match it against serialized JSON.
+- Evidence: dispatcher-ack-20261214-2028 + dispatcher-ack-20261214-2030-61176 present exactly once in HQ.json yet reported NOT LANDED; token-in-dumps False before, --test PASS after (plans/context/hq_append.py).
+| Lane | Applied |
+|---|---|
+| Learning | taught learning-2043, hq_append.py _msg_tokens + planted tests PASS | 2026-12-14 20:47 EST |
