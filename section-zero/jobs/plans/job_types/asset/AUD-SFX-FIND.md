@@ -4,6 +4,7 @@ title: "Find one licensed sound effect for one planned cue"
 group: asset
 subgroup: audio
 version: 5
+version: 3
 status: draft-for-review
 kind: atomic
 children: []
@@ -25,6 +26,10 @@ film_or_system: film
 skills_to_load: []
 standards_groups: ["audio", "structure"]
 instance_fill: ["scope.asset", "scope.beat", "target_files=[<sfx_file>, <provenance_file>]", "resolve={sfx_file=<video assets dir>/audio/sfx/<asset_id>.<ext>, provenance_file=<video assets dir>/audio/sfx/<asset_id>.provenance.yaml, sfx_max_seconds=standards.audio.sfx_max_seconds, found_provenance_keys=standards.structure.found_provenance_keys, audio_min_mean_db=standards.audio.audio_min_mean_db, licence_allow=standards.structure.licence_allow, found_lufs_min=standards.audio.found_audio_lufs[0], found_lufs_max=standards.audio.found_audio_lufs[1], found_audio_tp_max=standards.audio.found_audio_tp_max, lead_inbox}"]
+info_flow: "PDF->assets"
+compartment: beat
+deliverables: [{"kind": "file", "path": "<sfx_file>", "check": "python3 plans/core/jobs/asset_checks.py duration <sfx_file> --max <sfx_max_seconds>"}, {"kind": "file", "path": "<sfx_file>", "check": "python3 plans/core/jobs/asset_checks.py signal <sfx_file> --min-db <audio_min_mean_db>"}, {"kind": "file", "path": "<sfx_file>", "check": "python3 plans/core/jobs/asset_checks.py loudness <sfx_file> --lufs-min <found_lufs_min> --lufs-max <found_lufs_max> --tp-max <found_audio_tp_max>"}, {"kind": "file", "path": "<provenance_file>", "check": "python3 plans/core/jobs/asset_checks.py provenance <provenance_file> --require <found_provenance_keys> --licences <licence_allow>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+instance_fill: ["scope.asset", "scope.beat", "target_files=[<sfx_file>, <provenance_file>]", "resolve={sfx_file=<video assets dir>/audio/sfx/<asset_id>.<ext>, provenance_file=<video assets dir>/audio/sfx/<asset_id>.provenance.yaml, sfx_max_seconds=standards.audio.sfx_max_seconds, found_provenance_keys=standards.structure.found_provenance_keys, audio_min_mean_db=standards.audio.audio_min_mean_db, licence_allow=standards.structure.licence_allow, lead_inbox}"]
 info_flow: "PDF->assets"
 compartment: beat
 deliverables: [{"kind": "file", "path": "<sfx_file>", "check": "python3 plans/core/jobs/asset_checks.py duration <sfx_file> --max <sfx_max_seconds>"}, {"kind": "file", "path": "<sfx_file>", "check": "python3 plans/core/jobs/asset_checks.py signal <sfx_file> --min-db <audio_min_mean_db>"}, {"kind": "file", "path": "<sfx_file>", "check": "python3 plans/core/jobs/asset_checks.py loudness <sfx_file> --lufs-min <found_lufs_min> --lufs-max <found_lufs_max> --tp-max <found_audio_tp_max>"}, {"kind": "file", "path": "<provenance_file>", "check": "python3 plans/core/jobs/asset_checks.py provenance <provenance_file> --require <found_provenance_keys> --licences <licence_allow>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}]

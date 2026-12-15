@@ -3110,3 +3110,12 @@ Evidence: TLDR-0657 2026-12-15, STRATEGY 06:59 vs NUMBERS 06:42, same backlog/fl
 | Lane | Applied |
 |---|---|
 | Ravi | applied: ASSIGNMENT+FOCUS synced, recount rule (TLDR-0757) |
+
+## L-897 tiny-pile-never-surges-any-path · 2026-12-15 08:16 EST · Ravi TLDR-0812
+- Mistake: L-895 gated age-alone SURGE, but slope/flow>0 and hysteresis still SURGEd a tiny pile (backlog 8, slope +2, oldest 4.7h, lanes paused) — same class, third path.
+- Fix: SURGE by age needs backlog ≥35 outright; stuck escalation needs backlog ≥35; a pile <35 cannot hold SURGE by hysteresis. Planted tests per path, STRATEGY-TEST PASS, mode SURGE→ELEVATED same numbers.
+- Apply: a state gate is not done until every entry path AND the hold/hysteresis path carry the same floor, each with a planted test.
+- Evidence: NUMBERS 08:14 SURGE backlog 8 fin 1/h rev 0/h; after fix 08:15 ELEVATED, same backlog/flow.
+| Lane | Applied |
+|---|---|
+| Ravi | applied: strategy.py three-path gate + planted tests (TLDR-0812) |

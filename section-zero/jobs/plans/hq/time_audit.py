@@ -46,6 +46,9 @@ CRON_CATEGORY = {
 # (trigger text + trigger body + reply + heads of subagents it spawned), lowercased.
 # Ties go to the earlier thread in this list. The thread decides the category.
 THREADS = [
+    ("Job-type catalog / deep review (plan-first critical path)", "SUPERVISE",
+     ["catalog", "job type", "job-type", "deep review", "review_check", "check_types", "asset_checks",
+      "type file", "_reviews", "round that changes nothing", "ready-for-planning"]),
     ("Noema channel (Drive/git/email/approval cards)", "COMMS-PLUMBING",
      ["mailbox", "drive limit", "email", "e-mail", "muse mail", "muse_mail", "approval card", "card",
       "approve every reply", "reply approval", "always allow", "trusted", "inbox_ravi", "inbox_noema",

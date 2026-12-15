@@ -29,8 +29,14 @@ def day_start():
 ANCHOR = os.path.join(G, "anchor_seq")
 
 
+def window_start():
+    # Cover the last hour even at the 08:00 day boundary (MANIFESTO-0800:
+    # day_start alone made the 07:00 hour invisible and reported 0.0 active).
+    return min(day_start(), datetime.now(TZ) - timedelta(minutes=65))
+
+
 def utc_start():
-    return day_start().astimezone(ZoneInfo("UTC")).strftime("%Y-%m-%d %H:%M:%S+00")
+    return window_start().astimezone(ZoneInfo("UTC")).strftime("%Y-%m-%d %H:%M:%S+00")
 
 
 def anchor_sql():

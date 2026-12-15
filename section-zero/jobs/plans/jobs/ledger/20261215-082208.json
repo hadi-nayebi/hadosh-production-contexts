@@ -1,0 +1,138 @@
+[
+ {
+  "job_id": "ESC-LIAISON-0743",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/68450.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison sweep n-1657..1660 answered, brief 0745",
+  "enqueued_at": 1797338748.682075
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0413-1215",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/67975.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 08:28 EST (62028)",
+  "enqueued_at": 1797339487.8522625
+ },
+ {
+  "job_id": "ESC-ALARM-MANIFESTO-20261215-0359",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/68022.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 08:28 EST (62028)",
+  "enqueued_at": 1797339488.9789824
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0513-1215",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/68149.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 08:28 EST (62028)",
+  "enqueued_at": 1797339489.9858465
+ },
+ {
+  "job_id": "MANIFESTO-0800",
+  "author": "ravi",
+  "files": [
+   "hq/time_audit.py",
+   "hq/time_of_day.py"
+  ],
+  "lines_added": 10,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "end",
+  "status": "done",
+  "what": "hourly manifesto 08:00",
+  "enqueued_at": 1797339874.2177324
+ },
+ {
+  "job_id": "TLDR-0757-1215",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-0757-1215.md",
+   "hq/FOCUS.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/TLDR-0757-1215.md"
+  ],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "TLDR-0757-1215.md": [
+    0,
+    339
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "catalog recount 82/93 ASSIGNMENT FOCUS L-896 chart gate PASS",
+  "enqueued_at": 1797340051.335639
+ },
+ {
+  "job_id": "SYNC-MERGE-0822",
+  "author": "ravi",
+  "files": [
+   "job_types/asset/AUD-MUSIC-FIND.md",
+   "job_types/asset/AUD-SFX-FIND.md",
+   "job_types/asset/IMG-GENERATE.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0822",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/STANDARDS.draft.json",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "hq/inbox_ravi/r-705-20261215-0814.md",
+   "hq/inbox_ravi/r-706.md",
+   "hq/inbox_ravi/r-707.md"
+  ],
+  "lines_added": 960,
+  "lines_removed": 838,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 8 drifted text files"
+ }
+]
