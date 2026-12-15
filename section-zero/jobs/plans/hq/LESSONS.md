@@ -2928,4 +2928,5 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 |---|---|
 | Ravi | taught TLDR-2242, gate planted PASS + 33 rows repaired | 2026-12-14 22:55 EST |
 | Ravi | applied MANIFESTO-2300: rows touched (58906 done, 58866/65315 pending) carry claimed_by empty or real reviewer, ack shape not stamped claimed_by=ack_owner; expired-handoff shape respected | 2026-12-14 23:02 EST |
+| Converge | applied CONVERGE-2305-1214: merged rows cite row fm verified direct (2400/53088/59567/60324), no ack-shape stamp written by Converge; 59567 absent-vs-present named with path+sha, receiver proof not claimed | 2026-12-14 23:08 EST |
 

@@ -1,0 +1,71 @@
+[
+ {
+  "job_id": "DASH-TERM-2224",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/dispatcher-20261214-2305__dispatcher__2305.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "dispatcher end-of-run 22:31-23:05 claimed9 finished7 left2",
+  "enqueued_at": 1797307527.047248
+ },
+ {
+  "job_id": "CONVERGE-2305-1214",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B041.md",
+   "context/B057.md",
+   "context/B059.1.md",
+   "context/B059.md",
+   "context/B062.md",
+   "context/B068.md",
+   "context/B082.4.md",
+   "hq/LESSONS.md",
+   "hq/team_ravi/converge-20261214-2306__converge__2306.md",
+   "jobs/ctx/65609.md"
+  ],
+  "lines_added": 57,
+  "lines_removed": 16,
+  "beat_bytes": {
+   "B041.md": [
+    77351,
+    77898
+   ],
+   "B057.md": [
+    105379,
+    105818
+   ],
+   "B059.1.md": [
+    25908,
+    26250
+   ],
+   "B059.md": [
+    133345,
+    133920
+   ],
+   "B062.md": [
+    101571,
+    101921
+   ],
+   "B068.md": [
+    109071,
+    109421
+   ],
+   "B082.4.md": [
+    117623,
+    117973
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge n-1624..n-1628 governing rows B041 B057 B059 B059.1 B062 B068 B082.4, L-878",
+  "enqueued_at": 1797307655.7143788
+ }
+]
