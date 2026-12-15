@@ -3,7 +3,7 @@ type_id: DATA-FIND
 title: "Find data/fact with source"
 group: asset
 subgroup: readiness
-version: 2
+version: 3
 status: draft-for-review
 kind: atomic
 children: []
@@ -28,7 +28,7 @@ standards_groups: [transcript, structure]
 instance_fill: [objective, source, scope, target_files, target_paths, fact_record, consumer_beat, lead_inbox]
 compartment: beat
 info_flow: "PDF->assets"
-deliverables: [{"kind": "fact_record", "path": "<fact_record>", "check": "jq -e '(.source_url|test("example\\.com")|not) and (.quote|contains(.value|tostring)) and (.consumer_beat=="<consumer_beat>")' <fact_record>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "grep -q '[^[:space:]]' plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "fact_record", "path": "<fact_record>", "check": "jq -e '(.source_url|test(\"example\\.com\")|not) and ((.value|tostring) as $v | (.quote|contains($v))) and (.consumer_beat==\"<consumer_beat>\")' <fact_record>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "grep -q '[^[:space:]]' plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 git_schema: {}
 written_by: Noema
 instance_id: ""
@@ -66,6 +66,6 @@ Instance front matter; producer outputs for depends_on; unit transcript/PDF cont
 - Commit touches exactly target_files; JSON diff inside target_paths (+may_create_paths CREATE only); FILL/LINK no key add/remove.
 - Fact record check passes; planted example.com, quote without value and empty note refuse.
 ## 5. Report + git stamp
-Subject instance_id change. Trailers Job-Type:DATA-FIND@v2 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
+Subject instance_id change. Trailers Job-Type:DATA-FIND@v3 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
 ## 6. Failure
 Checker refusal fix once, second FAILED cause. Kill at 20 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.

@@ -3,7 +3,7 @@ type_id: UNIT-TRANSITION
 title: "Unit transition carry in/out"
 group: json
 subgroup: readiness
-version: 2
+version: 3
 status: draft-for-review
 kind: atomic
 children: []
@@ -14,7 +14,7 @@ ready_when: "depends_on PDF-FINAL100 instances for this unit and each existing n
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on same scope"
 do_not_pick_when: "held_on input missing, frozen span, maker would review own work"
 filter_tags: [json, execute, transcript-or-pdf-ready]
-side_chats: [Execute, Reviews]
+side_chats: [builder, reviewer]
 inputs: ["PDF-FINAL100 instances DONE at shas for unit and neighbours", "neighbour unit JSONs at shas"]
 output: "carry_in equals previous unit carry_out and carry_out equals next unit carry_in at named shas; one-sided at first/last unit"
 estimated_minutes: 6
@@ -66,6 +66,6 @@ Instance front matter; producer outputs for depends_on; unit transcript/PDF cont
 - Commit touches exactly target_files; JSON diff inside target_paths (+may_create_paths CREATE only); FILL/LINK no key add/remove.
 - Carry deliverable checks pass at named shas; planted mismatched carry and empty note refuse.
 ## 5. Report + git stamp
-Subject instance_id change. Trailers Job-Type:UNIT-TRANSITION@v2 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
+Subject instance_id change. Trailers Job-Type:UNIT-TRANSITION@v3 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
 ## 6. Failure
 Checker refusal fix once, second FAILED cause. Kill at 20 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.

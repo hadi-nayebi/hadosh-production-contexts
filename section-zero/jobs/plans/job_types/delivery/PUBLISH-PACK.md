@@ -3,7 +3,7 @@ type_id: PUBLISH-PACK
 title: "Publish pack delivery"
 group: delivery
 subgroup: readiness
-version: 2
+version: 3
 status: draft-for-review
 kind: atomic
 children: []
@@ -28,7 +28,7 @@ standards_groups: [visual, audio]
 instance_fill: [objective, source, scope, target_files, target_paths, manifest_file, lead_inbox]
 compartment: video
 info_flow: "JSON->live"
-deliverables: [{"kind": "manifest", "path": "<manifest_file>", "check": "jq -e '([.files[]|select(.sha256|test("^[0-9a-f]{64}$")|not)]|length)==0 and (.files|length>0)' <manifest_file>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "grep -q '[^[:space:]]' plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "manifest", "path": "<manifest_file>", "check": "jq -e '([.files[]|select(.sha256|test(\"^[0-9a-f]{64}$\")|not)]|length)==0 and (.files|length>0)' <manifest_file>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "grep -q '[^[:space:]]' plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 git_schema: {}
 written_by: Noema
 instance_id: ""
@@ -66,6 +66,6 @@ Instance front matter; producer outputs for depends_on; unit transcript/PDF cont
 - Commit touches exactly target_files; JSON diff inside target_paths (+may_create_paths CREATE only); FILL/LINK no key add/remove.
 - pack complete links open.
 ## 5. Report + git stamp
-Subject instance_id change. Trailers Job-Type:PUBLISH-PACK@v2 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
+Subject instance_id change. Trailers Job-Type:PUBLISH-PACK@v3 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
 ## 6. Failure
 Checker refusal fix once, second FAILED cause. Kill at 20 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.

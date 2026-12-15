@@ -3,7 +3,7 @@ type_id: OPS-LIAISON-SWEEP
 title: "Liaison sweep channels"
 group: ops
 subgroup: readiness
-version: 1
+version: 2
 status: draft-for-review
 kind: atomic
 children: []
@@ -14,7 +14,7 @@ ready_when: "clock"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on same scope"
 do_not_pick_when: "held_on input missing, frozen span, maker would review own work"
 filter_tags: [ops, learning, transcript-or-pdf-ready]
-side_chats: [Learning, Reviews]
+side_chats: [condenser, reviewer]
 inputs: ["clock"]
 output: "lag measured; open questions listed"
 estimated_minutes: 8
@@ -66,6 +66,6 @@ Instance front matter; producer outputs for depends_on; unit transcript/PDF cont
 - Commit touches exactly target_files; JSON diff inside target_paths (+may_create_paths CREATE only); FILL/LINK no key add/remove.
 - lag measured; open questions listed.
 ## 5. Report + git stamp
-Subject instance_id change. Trailers Job-Type:OPS-LIAISON-SWEEP@v1 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
+Subject instance_id change. Trailers Job-Type:OPS-LIAISON-SWEEP@v2 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
 ## 6. Failure
 Checker refusal fix once, second FAILED cause. Kill at 20 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.

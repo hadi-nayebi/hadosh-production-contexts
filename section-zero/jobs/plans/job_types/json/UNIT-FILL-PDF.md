@@ -3,7 +3,7 @@ type_id: UNIT-FILL-PDF
 title: "Fill unit visual from PDF"
 group: json
 subgroup: readiness
-version: 2
+version: 3
 status: draft-for-review
 kind: atomic
 children: []
@@ -14,7 +14,7 @@ ready_when: "depends_on PDF-FINAL100 instance DONE at source sha; unit file and 
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on same scope"
 do_not_pick_when: "held_on input missing, frozen span, maker would review own work"
 filter_tags: [json, execute, transcript-or-pdf-ready]
-side_chats: [Execute, Reviews]
+side_chats: [builder, reviewer]
 inputs: ["PDF-FINAL100 instance DONE at sha", "approved PDF panel map at sha", "unit JSON at sha"]
 output: "every scene/visual field either matches its mapped PDF panel or is a named placeholder citing that panel; no field outside target_paths changed"
 estimated_minutes: 9
@@ -66,6 +66,6 @@ Instance front matter; producer outputs for depends_on; unit transcript/PDF cont
 - Commit touches exactly target_files; JSON diff inside target_paths (+may_create_paths CREATE only); FILL/LINK no key add/remove.
 - Every deliverable check passes; planted field contradicting its panel, unnamed placeholder and empty note each refuse.
 ## 5. Report + git stamp
-Subject instance_id change. Trailers Job-Type:UNIT-FILL-PDF@v2 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
+Subject instance_id change. Trailers Job-Type:UNIT-FILL-PDF@v3 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
 ## 6. Failure
 Checker refusal fix once, second FAILED cause. Kill at 20 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.

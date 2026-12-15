@@ -3,7 +3,7 @@ type_id: AB-FORK
 title: "Fork alternate"
 group: ab
 subgroup: readiness
-version: 2
+version: 3
 status: draft-for-review
 kind: atomic
 children: []
@@ -28,7 +28,7 @@ standards_groups: []
 instance_fill: [objective, source, scope, target_files, target_paths, base_file, fork_file, base_sha256, pointer, lead_inbox]
 compartment: unit
 info_flow: "A/B"
-deliverables: [{"kind": "base_unchanged", "path": "<base_file>", "check": "echo '<base_sha256>  <base_file>' | sha256sum -c -"}, {"kind": "diff_scope", "path": "<fork_file>", "check": "python3 plans/core/jobs/json_checks.py diff-scope <base_file> <fork_file> <pointer>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "grep -q '[^[:space:]]' plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "base_unchanged", "path": "<base_file>", "check": "bash -c \"echo '<base_sha256>  <base_file>' | sha256sum -c -\""}, {"kind": "diff_scope", "path": "<fork_file>", "check": "python3 plans/core/jobs/json_checks.py diff-scope <base_file> <fork_file> <pointer>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "grep -q '[^[:space:]]' plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 git_schema: {}
 written_by: Noema
 instance_id: ""
@@ -66,6 +66,6 @@ Instance front matter; producer outputs for depends_on; unit transcript/PDF cont
 - Commit touches exactly target_files; JSON diff inside target_paths (+may_create_paths CREATE only); FILL/LINK no key add/remove.
 - fork isolated; base untouched.
 ## 5. Report + git stamp
-Subject instance_id change. Trailers Job-Type:AB-FORK@v2 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
+Subject instance_id change. Trailers Job-Type:AB-FORK@v3 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
 ## 6. Failure
 Checker refusal fix once, second FAILED cause. Kill at 10 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.
