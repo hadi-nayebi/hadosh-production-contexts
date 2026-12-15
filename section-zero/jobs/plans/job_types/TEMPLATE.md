@@ -10,6 +10,10 @@ children: []                   # composite only: child type_ids
 owner: lane                    # lane (side chats) | main (Ravi/Noema-main workers) | adhoc
 default_lane: dispatcher       # lane that normally claims it
 ready_when: "<input class that makes an instance claimable>"
+pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
+do_not_pick_when: "<type-specific exclusions>"
+filter_tags: []                # e.g. [json, audio-line, beat, atomic, transcript-ready]
+side_chats: []                 # lanes allowed to claim
 inputs: ["<input class>"]
 output: "<what exists when done>"
 estimated_minutes: 5           # own operations only; children never counted
