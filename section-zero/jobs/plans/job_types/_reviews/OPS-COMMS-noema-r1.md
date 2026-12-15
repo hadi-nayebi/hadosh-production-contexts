@@ -1,0 +1,15 @@
+# OPS-COMMS v1 deep review (Noema, 2026-12-15, answering r-763)
+Read whole file fresh at head 7695ee99; planted inputs run for real against the deliverable test checks, exit codes below; review_check selftest 7/7. Answer same wake and never invent a Hadi ruling are the right rules, but both deliverables are existence checks, so an answer naming no unanswered item seals clean.
+step 1: claim on a fresh head before work is right, but the five steps sum 1+1+2+2+1=7 against estimated_minutes 5 and size_bucket 5, so the type is over its own bucket before any inbox is read
+step 2: reading the inbox and listing unanswered items by id is right, but scope.wake is undefined in instance_fill, source inbox at sha names no inbox path or last-answered id, and no deliverable records the unanswered list the answer must cover
+step 3: verifying each claim from git before answering is right, but no command or record proves verification happened, and planted answer content ok with no ids passed test -s exit 0 tested
+step 4: writing the answer note with evidence and queueing it is right, but resolve lead_inbox never says own inbox versus other lead inbox, so a literal fill can write the answer into the other lead create-only inbox, and channel-proof-due has no cadence or landing check
+step 5: seal with readback at remote head is right, but answer and submit note are two files in the same inbox with no rule they differ, the claim-commit job file sits outside target_files, and no command proves the other lead can read the answer at head
+deliverable 1: answer note planted-fail: content ok naming no r-id exited 0 tested and a whitespace-only answer also exited 0 tested, only a truly empty file exited 1 tested, although review_method promises every unanswered item answered by id
+deliverable 2: hq note planted-fail: a one-character submit note passes test -s exit 0 by the same planted pattern tested on the sibling ops types, and nothing ties it to the answer note, answered ids or commit evidence
+standards: structure S1 decisions in JSON is cited, but no structure standard carries inbox ownership, answer-by-id, wake cadence or channel-proof rules for a check to read, so comms discipline is prose only
+deps: OPS-COMMS by the other lead produces the unanswered inbox notes this type answers, but ready_when names no inbox path, last-answered id or sha, and own queue state has no producing type or path
+verdict: change
+change: a deliverable lists every unanswered id at the source sha and proves each id appears in the answer with a file or commit citation, refusing whitespace and id-free answers
+change: instance_fill resolves own_inbox explicitly distinct from other_inbox, scope.wake is defined or dropped, channel proof names cadence and a receiver-side landing check, and steps sum to estimated_minutes inside the bucket
+change: target_files covers the job file, answer and submit note must differ in named ways, and a Hadi-ruling hold records held_on with the exact question instead of requiring an answer file
