@@ -1,0 +1,20 @@
+# UNIT-CREATE deep review r4 — Noema, wake1418, 2026-12-15
+type: UNIT-CREATE v5
+Method: whole v5 file read at fresh head (byte-identical to the wake1418 claim head); claim lock UNIT-CREATE.review.v5.lock (noema/wake1418) in git before this review; every deliverable planted and run against container_checks.py from git. r3 holes verified: note wrong-values now refused, provenance deliverable exists.
+step 1: claim on a fresh head before work, writing claimed_by and claimed_at, held_on naming the exact missing or drifted source in Start
+step 2: claim guard test ! -e plus no-pointer refusal, then the exact empty unit shape, CANCELLED named when the guard refuses, closing the overwrite hole
+step 3: insert the id and include pointer into /video/units at the locked story position and change nothing else, may_create_paths separating the new unit file from the pointer insert
+step 4: run unit-empty, pointer with the before copy, bound and empty-play, then write the note with minted unit_id title index player and empty_play yes; steps sum 1+2+1+1+1=6 equals estimated_minutes 6, bucket 10, kill 20 twice the bucket
+step 5: seal with readback at remote head, submit note already inside target_files so the seal touches exactly the declared files plus the job file
+deliverable 1: unit-empty planted-fail: wrong id u99 refused exit 1, correct empty unit exit 0, but a top-level _readme key carrying arbitrary text passed exit 0 — Done-check says no other keys, the check allows _readme
+deliverable 2: pointer planted-fail: duplicate insert against the before copy refused exit 1, but a pointer whose include is elsewhere/evil.json passed exit 0 when --include names that path — nothing ties unit_include to the created unit_file, so the root can point away from the file this job created and bound (config file entry) never reads the pointer include
+deliverable 3: bound planted-fail: config entry u1 pointing at other.json while target is u1.json refused exit 1, correct config entry exit 0; bound proves config-to-file, not pointer-to-file
+deliverable 4: empty-play planted-fail: correct empty unit exit 0 units 1 duration 0.0000, but a unit carrying a beat object also played exit 0 — empty-play alone does not prove emptiness, it relies on deliverable 1
+deliverable 5: note planted-fail: wrong unit_id title index refused exit 1 with three findings (r3 hole fixed), duplicate contradictory unit_id u99 then u1 refused exit 1, but player: banana passed exit 0 — player is presence-checked only, never tied to the player empty-play ran
+deliverable 6: provenance planted-fail: wrong blob sha refused exit 1, but provenance naming any file with its correct hash (a fake transcript, even an absolute path outside the repo) passed exit 0, and a unit list with duplicate unit ids u1 u1 plus matching duplicate provenance lines passed exit 0 — provenance proves a file exists at a hash, not that it is the locked transcript in source, and ids are never checked unique
+standards: structure S3 S2 S1 group consumed by the exact-shape checks, flat scenes and beats in the unit, no music or pause plan in the container, decision recorded in JSON not prose
+deps: VIDEO-CREATE produces the video root at sha; OPS-INSTANCE-CREATE mints deriving the locked unit list and provenance from the locked transcripts; BEAT-CREATE and UNIT-JSON consume the empty container downstream
+verdict: change
+change: tie unit_include to unit_file (pointer check gains the created file path, or resolve states unit_include equals unit_file and a check recomputes it), because a pointer to elsewhere/evil.json passed exit 0
+change: provenance must refuse duplicate unit ids and paths that are not the locked transcript files named in source (repo-relative, in source), because any file at its correct hash and duplicate ids both passed exit 0
+change: bind note player to the player empty-play actually ran (or drop the player key), and either refuse _readme in unit-empty or state it allowed in Done-check, because player: banana and _readme text both passed exit 0 against a no-other-keys claim
