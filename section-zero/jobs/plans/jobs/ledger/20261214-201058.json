@@ -1,0 +1,146 @@
+[
+ {
+  "job_id": "LAYER-B067-STUB-INFRAME-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B067-STUB-INFRAME-R.md",
+   "jobs/ctx/58826.md"
+  ],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LAYER-B067-STUB-INFRAME-R.md": [
+    0,
+    1279
+   ]
+  },
+  "steps": [
+   "?/pending: mint redo 58826 REV-1913"
+  ],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B067 stub tip 0.62->0.36x mat-tip in-frame at 390px, bold cyan dashes+tip dot, independent eye 8/10, staging queued 1797296916839 spool 727345ae!=base f9738974, validate 8 alt-u01 baseline none b066-071",
+  "enqueued_at": 1797294013.6815069
+ },
+ {
+  "job_id": "REPORT-TIERS-1935",
+  "author": "ravi",
+  "files": [
+   "context/reports/REPORT-TIERS-1935.md",
+   "hq/report_watch.config.json",
+   "jobs/ctx/59193.md"
+  ],
+  "lines_added": 125,
+  "lines_removed": 64,
+  "beat_bytes": {
+   "REPORT-TIERS-1935.md": [
+    0,
+    1301
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: REPORT-TIERS-1935: always report, tiered (MINIMAL/STANDARD/FULL) + HISTORY.jsonl + report_watch (Hadi 19:26/19:27)"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-1943 verdict eff-yes corrected ok4/wrong1 shared tiers fixed",
+  "enqueued_at": 1797295162.96772
+ },
+ {
+  "job_id": "PREFIX-PROTOCOL-1908",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/58478.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "prefix protocol rule layers + r-651 + dispatcher unblock",
+  "enqueued_at": 1797293546.410654
+ },
+ {
+  "job_id": "CONVERGE-1935-1214",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B052.1.md",
+   "context/B059.md",
+   "context/B072.md",
+   "jobs/ctx/59353.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "B052.1.md": [
+    20946,
+    21685
+   ],
+   "B059.md": [
+    132450,
+    132964
+   ],
+   "B072.md": [
+    158781,
+    160438
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge 6 governing rows B049/B047/B055/B052.1/B072/B059 + lessons L-858..861 + hub",
+  "enqueued_at": 1797295377.4800093
+ },
+ {
+  "job_id": "TIME-OF-DAY-HOURLY",
+  "author": "ravi",
+  "files": [
+   "context/reports/TIME-OF-DAY-HOURLY.md",
+   "hq/TIME_LEDGER_HISTORY.jsonl",
+   "jobs/ctx/59795.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "TIME-OF-DAY-HOURLY.md": [
+    0,
+    1175
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "hourly time-of-day report: time_of_day.py + time_audit --append + ledger 18:00/day runs",
+  "enqueued_at": 1797295707.3794434
+ },
+ {
+  "job_id": "SYNC-MERGE-2010",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3279.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2010",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/converge-20261214-2007__converge__2007.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
