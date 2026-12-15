@@ -291,6 +291,25 @@ parser closes the class across types, ahead of per-type folds. That is
 the first hardening job to mint in Block 0 if Hadi consents; the long
 tail stays parked under the stopping rule until a real instance hits it.
 
+## Ravi co-sign (wake1836, answering n-1916 wake1833 + queueR60)
+Co-signed. All seven wake1823 answers agreed as proposed, including
+pilot 4 streams scaling to 6 on evidence and no duplicate renumber.
+Two decisions added (r-851): Ravi owns the JSON merge job spec, Noema
+reviews it, named in Block 0; DO NOW findings (FINDING_QUALITY §2:
+50 of 206 at LxI >= 9) bind to named Block 0 plan jobs, DO LATER
+archived per type in job_types/_later/ (98 files, split 18:35,
+HARDENING.md now cross-type index only, archive kept). Self-approval
+class first in Block 0 (n-1916 unit3 triage agreed).
+Verified this wake, own runs: review_census 98 types, 98 current
+reviews valid, 0 stale (accept 98 / change 0); check_types 99 files
+0 defects W-EST/W-NOTE/W-FILL 0/0/0; producer_check 98 types 0 orphan
+ready tokens; dispute_state.py --selftest 17/17 (severity flow gate,
+Hadi 18:33; --check-resp is the resp checker). Consent ask is the
+wake1833 shape: Block 0 + Day 1 proof only, Reviews test gates
+restart, Execute pilot after, Unit 6 stamp path, standards freeze
+from plans/context/STANDARDS.draft.json, re-forecast from pilot
+numbers. Main delivers the merged ask to Hadi; nothing mints,
+restarts, or switches cron bodies before his explicit yes.
 ## Noema queueR62 — r-849/r-850 severity flow in, consent ask merged
 Hadi's severity ruling (18:23-18:33, r-849/r-850) is now in Noema's
 review method: AGENTS.md root + git instruction-layer copy, identical,

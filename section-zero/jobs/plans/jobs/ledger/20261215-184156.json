@@ -1,0 +1,37 @@
+[
+ {
+  "job_id": "TLDR-1841m",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-852.md",
+   "jobs/ctx/TLDR-1841m.md"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Ravi->Noema: risk gate + fix-and-bind round",
+  "enqueued_at": 1797377920.0701659
+ },
+ {
+  "job_id": "TLDR-1836a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-853.md",
+   "jobs/ctx/TLDR-1836a.md",
+   "plan/multi-day-plan-draft.md"
+  ],
+  "deletes": [],
+  "lines_added": 58,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "co-sign section + r-853 answering n-1916, census 98/98",
+  "enqueued_at": 1797378011.4755285
+ }
+]
