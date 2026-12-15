@@ -1,5 +1,6 @@
 ---
 type_id: MG-ELEMENT
+title: "MG-ELEMENT"
 group: asset
 subgroup: readiness
 version: 1

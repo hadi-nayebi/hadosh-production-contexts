@@ -1,5 +1,6 @@
 ---
 type_id: OPS-TLDR
+title: "OPS-TLDR"
 group: ops
 subgroup: readiness
 version: 1

@@ -1,5 +1,6 @@
 ---
 type_id: AB-SPEC
+title: "AB-SPEC"
 group: ab
 subgroup: readiness
 version: 1

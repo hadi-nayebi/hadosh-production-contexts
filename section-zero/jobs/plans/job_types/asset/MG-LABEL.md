@@ -1,5 +1,6 @@
 ---
 type_id: MG-LABEL
+title: "MG-LABEL"
 group: asset
 subgroup: readiness
 version: 1

@@ -1,5 +1,6 @@
 ---
 type_id: OPS-SELF-MAINT
+title: "OPS-SELF-MAINT"
 group: ops
 subgroup: readiness
 version: 1

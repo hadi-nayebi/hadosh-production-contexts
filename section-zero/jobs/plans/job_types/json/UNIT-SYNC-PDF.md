@@ -1,5 +1,6 @@
 ---
 type_id: UNIT-SYNC-PDF
+title: "UNIT-SYNC-PDF"
 group: json
 subgroup: readiness
 version: 1

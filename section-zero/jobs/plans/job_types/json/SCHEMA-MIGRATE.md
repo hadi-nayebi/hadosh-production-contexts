@@ -1,5 +1,6 @@
 ---
 type_id: SCHEMA-MIGRATE
+title: "SCHEMA-MIGRATE"
 group: json
 subgroup: readiness
 version: 1

@@ -1,5 +1,6 @@
 ---
 type_id: LIVE-PROMOTE
+title: "LIVE-PROMOTE"
 group: delivery
 subgroup: readiness
 version: 1

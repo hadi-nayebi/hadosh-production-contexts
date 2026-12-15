@@ -1,5 +1,6 @@
 ---
 type_id: AUD-VOICE-TAKE
+title: "AUD-VOICE-TAKE"
 group: asset
 subgroup: readiness
 version: 1

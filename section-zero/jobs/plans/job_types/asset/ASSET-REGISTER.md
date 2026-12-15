@@ -1,5 +1,6 @@
 ---
 type_id: ASSET-REGISTER
+title: "ASSET-REGISTER"
 group: asset
 subgroup: readiness
 version: 1

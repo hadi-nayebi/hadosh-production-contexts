@@ -1,5 +1,6 @@
 ---
 type_id: OPS-INFRA-REPAIR
+title: "OPS-INFRA-REPAIR"
 group: ops
 subgroup: readiness
 version: 1

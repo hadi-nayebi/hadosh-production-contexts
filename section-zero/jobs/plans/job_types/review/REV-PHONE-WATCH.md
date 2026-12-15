@@ -1,5 +1,6 @@
 ---
 type_id: REV-PHONE-WATCH
+title: "REV-PHONE-WATCH"
 group: review
 subgroup: readiness
 version: 1

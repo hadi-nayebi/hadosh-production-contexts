@@ -1,5 +1,6 @@
 ---
 type_id: UNIT-AUDIO-POLISH
+title: "UNIT-AUDIO-POLISH"
 group: json
 subgroup: readiness
 version: 1

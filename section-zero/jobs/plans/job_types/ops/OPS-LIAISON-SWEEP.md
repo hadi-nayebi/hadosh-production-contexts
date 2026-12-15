@@ -1,5 +1,6 @@
 ---
 type_id: OPS-LIAISON-SWEEP
+title: "OPS-LIAISON-SWEEP"
 group: ops
 subgroup: readiness
 version: 1

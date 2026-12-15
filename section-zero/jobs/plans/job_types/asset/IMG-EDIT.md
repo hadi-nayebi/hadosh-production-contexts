@@ -1,5 +1,6 @@
 ---
 type_id: IMG-EDIT
+title: "IMG-EDIT"
 group: asset
 subgroup: readiness
 version: 1

@@ -1,5 +1,6 @@
 ---
 type_id: PUBLISH-PACK
+title: "PUBLISH-PACK"
 group: delivery
 subgroup: readiness
 version: 1

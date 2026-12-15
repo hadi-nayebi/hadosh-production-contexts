@@ -1,5 +1,6 @@
 ---
 type_id: FINAL-CAPTURE
+title: "FINAL-CAPTURE"
 group: delivery
 subgroup: readiness
 version: 1

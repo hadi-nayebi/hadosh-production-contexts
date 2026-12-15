@@ -1,5 +1,6 @@
 ---
 type_id: AB-RETIRE
+title: "AB-RETIRE"
 group: ab
 subgroup: tldr
 version: 1

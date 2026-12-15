@@ -1,5 +1,6 @@
 ---
 type_id: OPS-INSTANCE-CREATE
+title: "OPS-INSTANCE-CREATE"
 group: ops
 subgroup: readiness
 version: 1

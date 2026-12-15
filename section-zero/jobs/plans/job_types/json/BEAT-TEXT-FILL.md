@@ -1,5 +1,6 @@
 ---
 type_id: BEAT-TEXT-FILL
+title: "BEAT-TEXT-FILL"
 group: json
 subgroup: readiness
 version: 1

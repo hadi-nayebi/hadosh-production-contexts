@@ -1,5 +1,6 @@
 ---
 type_id: PDF-APPLY
+title: "PDF-APPLY"
 group: pdf
 subgroup: readiness
 version: 1

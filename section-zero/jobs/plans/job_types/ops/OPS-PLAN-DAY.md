@@ -1,5 +1,6 @@
 ---
 type_id: OPS-PLAN-DAY
+title: "OPS-PLAN-DAY"
 group: ops
 subgroup: readiness
 version: 1

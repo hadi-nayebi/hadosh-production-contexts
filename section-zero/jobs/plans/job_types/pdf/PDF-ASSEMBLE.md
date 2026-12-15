@@ -1,5 +1,6 @@
 ---
 type_id: PDF-ASSEMBLE
+title: "PDF-ASSEMBLE"
 group: pdf
 subgroup: readiness
 version: 1

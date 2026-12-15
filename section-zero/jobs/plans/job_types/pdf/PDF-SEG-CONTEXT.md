@@ -1,5 +1,6 @@
 ---
 type_id: PDF-SEG-CONTEXT
+title: "PDF-SEG-CONTEXT"
 group: pdf
 subgroup: readiness
 version: 1

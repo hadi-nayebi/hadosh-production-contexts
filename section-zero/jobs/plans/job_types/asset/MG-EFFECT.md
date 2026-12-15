@@ -1,5 +1,6 @@
 ---
 type_id: MG-EFFECT
+title: "MG-EFFECT"
 group: asset
 subgroup: tldr
 version: 1

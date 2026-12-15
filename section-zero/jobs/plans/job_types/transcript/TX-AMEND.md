@@ -1,5 +1,6 @@
 ---
 type_id: TX-AMEND
+title: "TX-AMEND"
 group: transcript
 subgroup: readiness
 version: 1

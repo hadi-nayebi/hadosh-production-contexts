@@ -1,5 +1,6 @@
 ---
 type_id: DATA-FIND
+title: "DATA-FIND"
 group: asset
 subgroup: readiness
 version: 1

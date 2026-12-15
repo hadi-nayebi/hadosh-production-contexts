@@ -1,5 +1,6 @@
 ---
 type_id: VID-FIND
+title: "VID-FIND"
 group: asset
 subgroup: readiness
 version: 1

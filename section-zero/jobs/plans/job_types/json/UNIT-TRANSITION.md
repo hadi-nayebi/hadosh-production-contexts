@@ -1,5 +1,6 @@
 ---
 type_id: UNIT-TRANSITION
+title: "UNIT-TRANSITION"
 group: json
 subgroup: readiness
 version: 1

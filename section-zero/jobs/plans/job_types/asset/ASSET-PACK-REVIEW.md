@@ -1,5 +1,6 @@
 ---
 type_id: ASSET-PACK-REVIEW
+title: "ASSET-PACK-REVIEW"
 group: asset
 subgroup: readiness
 version: 1

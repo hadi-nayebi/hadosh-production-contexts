@@ -1,5 +1,6 @@
 ---
 type_id: AUD-EDIT
+title: "AUD-EDIT"
 group: asset
 subgroup: readiness
 version: 1

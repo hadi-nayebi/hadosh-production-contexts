@@ -1,5 +1,6 @@
 ---
 type_id: BL-MATERIAL
+title: "BL-MATERIAL"
 group: asset
 subgroup: readiness
 version: 1

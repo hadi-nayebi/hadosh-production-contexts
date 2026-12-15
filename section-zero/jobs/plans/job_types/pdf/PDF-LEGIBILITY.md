@@ -1,5 +1,6 @@
 ---
 type_id: PDF-LEGIBILITY
+title: "PDF-LEGIBILITY"
 group: pdf
 subgroup: readiness
 version: 1

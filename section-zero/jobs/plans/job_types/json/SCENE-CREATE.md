@@ -1,5 +1,6 @@
 ---
 type_id: SCENE-CREATE
+title: "SCENE-CREATE"
 group: json
 subgroup: readiness
 version: 1

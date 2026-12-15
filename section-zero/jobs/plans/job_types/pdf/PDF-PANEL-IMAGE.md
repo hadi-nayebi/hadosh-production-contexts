@@ -1,5 +1,6 @@
 ---
 type_id: PDF-PANEL-IMAGE
+title: "PDF-PANEL-IMAGE"
 group: pdf
 subgroup: readiness
 version: 1

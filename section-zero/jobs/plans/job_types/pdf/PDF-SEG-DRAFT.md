@@ -1,5 +1,6 @@
 ---
 type_id: PDF-SEG-DRAFT
+title: "PDF-SEG-DRAFT"
 group: pdf
 subgroup: readiness
 version: 1

@@ -1,5 +1,6 @@
 ---
 type_id: REV-SAMPLE
+title: "REV-SAMPLE"
 group: review
 subgroup: readiness
 version: 1

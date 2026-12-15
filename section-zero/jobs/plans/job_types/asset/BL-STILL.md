@@ -1,5 +1,6 @@
 ---
 type_id: BL-STILL
+title: "BL-STILL"
 group: asset
 subgroup: readiness
 version: 1

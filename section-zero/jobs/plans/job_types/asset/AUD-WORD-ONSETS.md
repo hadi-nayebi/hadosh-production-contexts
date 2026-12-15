@@ -1,5 +1,6 @@
 ---
 type_id: AUD-WORD-ONSETS
+title: "AUD-WORD-ONSETS"
 group: asset
 subgroup: readiness
 version: 1

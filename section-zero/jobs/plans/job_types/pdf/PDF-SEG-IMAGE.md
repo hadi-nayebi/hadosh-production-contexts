@@ -1,5 +1,6 @@
 ---
 type_id: PDF-SEG-IMAGE
+title: "PDF-SEG-IMAGE"
 group: pdf
 subgroup: readiness
 version: 1

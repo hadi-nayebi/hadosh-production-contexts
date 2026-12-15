@@ -1,5 +1,6 @@
 ---
 type_id: SCHEMA-CHANGE
+title: "SCHEMA-CHANGE"
 group: json
 subgroup: readiness
 version: 1

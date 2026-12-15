@@ -1,5 +1,6 @@
 ---
 type_id: BL-ANIMATE
+title: "BL-ANIMATE"
 group: asset
 subgroup: readiness
 version: 1

@@ -1,5 +1,6 @@
 ---
 type_id: REV-CHECK-ALL
+title: "REV-CHECK-ALL"
 group: review
 subgroup: readiness
 version: 1

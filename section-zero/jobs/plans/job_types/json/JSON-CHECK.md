@@ -1,5 +1,6 @@
 ---
 type_id: JSON-CHECK
+title: "JSON-CHECK"
 group: json
 subgroup: readiness
 version: 1

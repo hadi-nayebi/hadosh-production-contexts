@@ -1,5 +1,6 @@
 ---
 type_id: RUNTIME-TRIM
+title: "RUNTIME-TRIM"
 group: delivery
 subgroup: readiness
 version: 1

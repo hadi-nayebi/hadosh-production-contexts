@@ -1,5 +1,6 @@
 ---
 type_id: BL-MODEL
+title: "BL-MODEL"
 group: asset
 subgroup: readiness
 version: 1
