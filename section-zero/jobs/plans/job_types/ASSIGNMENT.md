@@ -21,14 +21,14 @@ Rules: every file follows TEMPLATE.md; existing drafts (Noema's PDF-01…13, Rav
 | 12 | PDF-STAMP80 | pdf | Ravi | Noema | to write |
 | 13 | PDF-APPLY | pdf | Noema | Ravi | to write |
 | 14 | PDF-FINAL100 | pdf | Ravi | Noema | to write |
-| 15 | VIDEO-CREATE | json | Ravi | Noema | to write |
-| 16 | UNIT-CREATE | json | Ravi | Noema | to write |
-| 17 | BEAT-CREATE | json | Ravi | Noema | to write |
+| 15 | VIDEO-CREATE | json | Ravi | Noema | written |
+| 16 | UNIT-CREATE | json | Ravi | Noema | written |
+| 17 | BEAT-CREATE | json | Ravi | Noema | written |
 | 18 | SCENE-CREATE | json | Noema | Ravi | to write |
 | 19 | BEAT-TEXT-FILL | json | Noema | Ravi | to write |
-| 20 | BEAT-AUDIO-LINK | json | Ravi | Noema | to write |
-| 21 | UNIT-AUDIO-FEEL | json | Ravi | Noema | to write |
-| 22 | UNIT-AUDIO-PASS | json | Ravi | Noema | to write |
+| 20 | BEAT-AUDIO-LINK | json | Ravi | Noema | written |
+| 21 | UNIT-AUDIO-FEEL | json | Ravi | Noema | written |
+| 22 | UNIT-AUDIO-PASS | json | Ravi | Noema | written |
 | 23 | UNIT-FILL-PDF | json | Noema | Ravi | to write |
 | 24 | UNIT-TRANSITION | json | Noema | Ravi | to write |
 | 25 | SCENE-FILL | json | Ravi | Noema | to write |
@@ -71,13 +71,13 @@ Rules: every file follows TEMPLATE.md; existing drafts (Noema's PDF-01…13, Rav
 | 62 | MG-ELEMENT | asset | Noema | Ravi | to write |
 | 63 | MG-LABEL | asset | Noema | Ravi | to write |
 | 64 | MG-RIG | asset | Noema | Ravi | to write |
-| 65 | MG-EFFECT | asset | Ravi | Noema | to write |
+| 65 | MG-EFFECT | asset | Noema | Ravi | to write |
 | 66 | DATA-FIND | asset | Noema | Ravi | to write |
 | 67 | AB-SPEC | ab | Noema | Ravi | to write |
 | 68 | AB-BUILD | ab | Ravi | Noema | to write |
 | 69 | AB-FORK | ab | Noema | Ravi | to write |
 | 70 | AB-PICK | ab | Ravi | Noema | to write |
-| 71 | AB-RETIRE | ab | Ravi | Noema | to write |
+| 71 | AB-RETIRE | ab | Noema | Ravi | to write |
 | 72 | REV-ROW | review | Ravi | Noema | to write |
 | 73 | REV-SAMPLE | review | Noema | Ravi | to write |
 | 74 | REV-CHECK-ALL | review | Noema | Ravi | to write |
@@ -94,16 +94,21 @@ Rules: every file follows TEMPLATE.md; existing drafts (Noema's PDF-01…13, Rav
 | 85 | OPS-INSTANCE-CREATE | ops | Noema | Ravi | to write |
 | 86 | OPS-DISPATCH | ops | Ravi | Noema | to write |
 | 87 | OPS-QUEUE-REPAIR | ops | Ravi | Noema | to write |
-| 88 | OPS-TLDR | ops | Noema | Ravi | to write |
-| 89 | OPS-MANIFESTO | ops | Ravi | Noema | to write |
+| 88 | TLDR-MAIN | tldr | Ravi | Noema | written |
+| 89 | TLDR-MANIFESTO | tldr | Ravi | Noema | written |
 | 90 | OPS-COMMS | ops | Ravi | Noema | to write |
-| 91 | OPS-LIAISON-SWEEP | ops | Noema | Ravi | to write |
+| 91 | TLDR-LIAISON | tldr | Ravi | Noema | written |
 | 92 | OPS-SELF-MAINT | ops | Noema | Ravi | to write |
 | 93 | OPS-INFRA-REPAIR | ops | Noema | Ravi | to write |
 | 94 | OPS-CONDENSE | ops | Ravi | Noema | to write |
 | 95 | SYS-LENS | system | Ravi | Noema | to write |
 | 96 | AD-HOC | system | Ravi | Noema | to write |
+| 97 | TLDR-LANE | tldr | Ravi | Noema | written |
+| 98 | TLDR-NOEMA | tldr | Noema | Ravi | to write |
 
-Per writer by group:
+Update (Hadi 01:45): TLDR jobs join the catalog as group `tldr` (each agent writes its own TLDRs): OPS-TLDR→TLDR-MAIN, OPS-MANIFESTO→TLDR-MANIFESTO, OPS-LIAISON-SWEEP→TLDR-LIAISON (Ravi), new TLDR-LANE (Ravi, one type, every side chat runs it with its lane), new TLDR-NOEMA (Noema's own lead wake). To keep 49/49 Ravi hands AB-RETIRE and MG-EFFECT to Noema. Total 98.
+Scripts the TLDRs run: plans/core/jobs/jobs.py (engine + selftest), lane_wake.py (side chats), orch_wake.py (leads).
+
+Per writer by group (before the TLDR update):
 - Ravi (48): pdf 6, json 16, asset 11, ab 3, review 4, ops 6, system 2
 - Noema (48): transcript 1, pdf 7, json 10, asset 15, ab 2, review 3, delivery 4, ops 6
