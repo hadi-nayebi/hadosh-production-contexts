@@ -1,0 +1,88 @@
+[
+ {
+  "job_id": "TLDR-2227-1214",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-2227-1214.md",
+   "hq/HQ.json",
+   "jobs/ctx/TLDR-2227-1214.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "TLDR-2227-1214.md": [
+    0,
+    467
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "palette 8/10 gate cleared; ESC-ALARM depth-2 gate fix + L-877; rows 53008/58866/2400 dl23:00; 64731 superseded",
+  "enqueued_at": 1797305753.3879228
+ },
+ {
+  "job_id": "SYNC-MERGE-2245",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/33164.md",
+   "jobs/ctx/48419.md",
+   "jobs/ctx/53088.md",
+   "jobs/ctx/59567.md",
+   "jobs/ctx/60465.md",
+   "jobs/ctx/60518.md",
+   "jobs/ctx/60565.md",
+   "jobs/ctx/60612.md",
+   "jobs/ctx/60659.md",
+   "jobs/ctx/60753.md",
+   "jobs/ctx/60800.md",
+   "jobs/ctx/60847.md",
+   "jobs/ctx/60894.md",
+   "jobs/ctx/60941.md",
+   "jobs/ctx/60988.md",
+   "jobs/ctx/61035.md",
+   "jobs/ctx/61082.md",
+   "jobs/ctx/61579.md",
+   "jobs/ctx/61673.md",
+   "jobs/ctx/61720.md",
+   "jobs/ctx/62289.md",
+   "jobs/ctx/62383.md",
+   "jobs/ctx/62430.md",
+   "jobs/ctx/62524.md",
+   "jobs/ctx/62571.md",
+   "jobs/ctx/62618.md",
+   "jobs/ctx/62665.md",
+   "jobs/ctx/63202.md",
+   "jobs/ctx/63249.md",
+   "jobs/ctx/63302.md",
+   "jobs/ctx/63349.md",
+   "jobs/ctx/63396.md",
+   "jobs/ctx/63443.md",
+   "jobs/ctx/63866.md",
+   "jobs/ctx/63913.md",
+   "jobs/ctx/63960.md"
+  ],
+  "lines_added": 310,
+  "lines_removed": 171,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 36 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2245",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-06/slot_v2/slot_v2.py",
+   "hq/team_ravi/dispatcher-20261214-2240__dispatcher__2240.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
