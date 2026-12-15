@@ -1,0 +1,81 @@
+[
+ {
+  "job_id": "TLDR-1026",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-740.md",
+   "hq/team_ravi/tldr-20261215-1024__tldr__1024.md",
+   "hq/team_ravi/tldr-20261215-1025__tldr__1025.md",
+   "job_types/_reviews/BEAT-VISUAL-ADD-ravi-r1.md",
+   "jobs/ctx/TLDR-1026.md"
+  ],
+  "lines_added": 61,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "r-740 + review 19",
+  "enqueued_at": 1797348357.000843
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0943-1215",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/68718.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-15 10:57 EST",
+  "enqueued_at": 1797348468.8936274
+ },
+ {
+  "job_id": "ESC-ALARM-TLDR-20261215-0938",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/68765.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-15 10:57 EST",
+  "enqueued_at": 1797348469.9000676
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0643-1215",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/68410.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 10:57 EST (62028)",
+  "enqueued_at": 1797348470.8875062
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0843-1215",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/68624.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 10:57 EST (62028)",
+  "enqueued_at": 1797348471.9139535
+ }
+]
