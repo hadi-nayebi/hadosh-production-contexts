@@ -1,0 +1,88 @@
+[
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1613-1614",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/69288.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-15 17:18 EST",
+  "enqueued_at": 1797371351.5565693
+ },
+ {
+  "job_id": "TLDR-1650h",
+  "author": "ravi",
+  "files": [
+   "hq/FOCUS.md",
+   "hq/inbox_ravi/r-839.md",
+   "jobs/ctx/TLDR-1650h.md"
+  ],
+  "deletes": [],
+  "lines_added": 17,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Hadi 16:49: catalog open, 80/20 framing, no number",
+  "enqueued_at": 1797371399.3783808
+ },
+ {
+  "job_id": "FIX-1649m",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1649m.md",
+   "core/jobs/ops_checks.py",
+   "job_types/_claims/locks/OPS-COMMS.fix.v6.lock",
+   "job_types/_writer/specs_ravi_opscomms_fix4_r7.json",
+   "job_types/ops/OPS-COMMS.md",
+   "jobs/ctx/FIX-1649m.md"
+  ],
+  "deletes": [],
+  "lines_added": 161,
+  "lines_removed": 28,
+  "beat_bytes": {
+   "FIX-1649m.md": [
+    0,
+    390
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "OPS-COMMS v7 owner fix Noema r7: cadence mint forms + stale now, non-empty citations, exact-keys equals only",
+  "enqueued_at": 1797371449.320686
+ },
+ {
+  "job_id": "FIX-1650i",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1650i.md",
+   "core/jobs/asset_checks.py",
+   "job_types/_claims/locks/BEAT-CHOREO-ADD.fix.v7.lock",
+   "job_types/_writer/specs_ravi_beatchoreo_fix6_r7.json",
+   "job_types/json/BEAT-CHOREO-ADD.md",
+   "jobs/ctx/FIX-1650i.md"
+  ],
+  "deletes": [],
+  "lines_added": 458,
+  "lines_removed": 54,
+  "beat_bytes": {
+   "FIX-1650i.md": [
+    0,
+    430
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "BEAT-CHOREO-ADD v8 owner fix r7 note parsing",
+  "enqueued_at": 1797371486.2533789
+ }
+]

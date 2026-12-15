@@ -3,7 +3,7 @@ type_id: BEAT-CHOREO-ADD
 title: "Add one motion or pulse on an element, anchored to a word"
 group: json
 subgroup: visual-line-asset-ready
-version: 7
+version: 8
 status: draft-for-review
 kind: atomic
 children: []
@@ -20,7 +20,7 @@ estimated_minutes: 8
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: "non-maker"
-review_method: "non-maker reruns choreo-add + jobs.py check + note check; reviewer_verdict and reviewer_run are filled by the reviewer in the review step (never minted, never in the maker submit note), reviewer_run != maker_run checked there; maker note proves target/kind/anchor bound, and asset_checks note --forbid reviewer_verdict,reviewer_run --no-failed refuses duplicate keys, reviewer keys and contradictory result/status lines in bullet/blockquote/bold/equals-sign/case-variant/indented forms and requires a positive result line; jobs.py check lists target_files comma-joined after --changed"
+review_method: "non-maker reruns choreo-add + jobs.py check + note check; reviewer_verdict and reviewer_run are filled by the reviewer in the review step (never minted, never in the maker submit note), reviewer_run != maker_run checked there; maker note proves target/kind/anchor bound, and asset_checks note --forbid reviewer_verdict,reviewer_run --no-failed refuses duplicate keys, reviewer keys and contradictory result/status lines in bullet/blockquote/bold/equals-sign/case-variant/indented/heading/table/checkbox/hyphenated/spaced forms, refuses any verdict/lifecycle/state FAILED or non-positive status/outcome line and a negated positive result (NOT DONE, not completed), and requires a positive result line; jobs.py check lists target_files comma-joined after --changed"
 film_or_system: film
 skills_to_load: []
 standards_groups: ["visual", "structure"]
@@ -79,11 +79,11 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 - Commit touches exactly target_files; JSON diff inside target_paths plus may_create_paths.
 - choreo-add exit 0: count +1 append (only an absent choreo key counts as the empty list; present-but-not-a-list choreo on either side refuses), prior items/rest identical, item bound to minted target/kind/anchor, exact anchor {word,off}, finite inside-beat off/duration, NaN/Infinity/duplicate keys refused, config sha-pinned listing this unit, standards sha-pinned top-level flat positive (nested wrapper/non-positive refuse), non-negative beat/choreo indexes, check_all C29 exit 0
 - jobs.py check exit 0 with every target_file comma-joined after --changed (no spaces), including job instance file; may_create_paths covers creating choreo itself when absent
-- maker hq note passes asset_checks note --forbid reviewer_verdict,reviewer_run --no-failed (target/kind/anchor equal minted; duplicate keys, reviewer keys and contradictory result/status lines refused in bullet, blockquote, bold, equals-sign, case-variant and indented forms; result line positive); reviewer fields filled by reviewer in review
+- maker hq note passes asset_checks note --forbid reviewer_verdict,reviewer_run --no-failed (target/kind/anchor equal minted; duplicate keys, reviewer keys and contradictory result/status lines refused in bullet, blockquote, bold, equals-sign, case-variant, indented, heading, table, checkbox, hyphenated and spaced forms; verdict/lifecycle/state FAILED and non-positive status/outcome refused; negated positive result (NOT DONE, not completed) refused; result line positive); reviewer fields filled by reviewer in review
 
 ## 5. Report + git stamp
 Subject: `<instance_id> choreo added`
-Trailers: `Job-Type: BEAT-CHOREO-ADD@v7` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: BEAT-CHOREO-ADD@v8` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

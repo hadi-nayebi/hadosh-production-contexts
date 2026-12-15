@@ -1,0 +1,74 @@
+[
+ {
+  "id": "OPS-COMMS",
+  "title": "Answer the other lead inbox and keep the channel proven",
+  "group": "ops",
+  "sub": "comms",
+  "kind": "atomic",
+  "children": [],
+  "lane": "lead",
+  "tags": [
+   "ops",
+   "comms",
+   "inbox"
+  ],
+  "version": 7,
+  "ready": "the other lead inbox (path pinned at mint, holding only same-prefix notes) holds notes newer than the pinned last-answered id (which exists in other_inbox or is the pinned genesis id bound below the oldest note in other_inbox, same prefix), or the channel proof is computed due from the pinned proof_cadence (mint form 30m|1h|hourly|daily, at most daily), last_proof (timestamp, or plans file/inbox note whose mtime is the proof time, never a note being answered) and pinned now (fresh at check time, never older than the cadence); proof_due pinned yes or no at mint and equal to the computed due-ness, never empty",
+  "nopick": "nothing unanswered and channel proof not due (a silent pass is not a job); an id needs a Hadi ruling (hold ONLY that id on its own held_on line naming the exact question, answer every other id with a resolving citation, never invent his answer)",
+  "inputs": [
+   "other lead inbox @path + sha, last-answered id pinned at mint",
+   "own inbox @path (distinct from other inbox; answers are written only there)",
+   "own queue state @path",
+   "channel-proof cadence and last proof ref pinned at mint"
+  ],
+  "output": "one answer note <instance_id>-answer.md in own_inbox whose every non-empty line is an answer line, held_on line, channel-proof line or the watermark: every unanswered non-empty id answered on exactly one line starting with that id with distinct-word content citing a bare plans/ path to an existing non-empty file outside both inboxes (never a directory, URL, the note being answered or the submit note), held ids each only on their own held_on line with a distinct-word Hadi question and never also answered, exactly one channel-proof line citing a non-empty receiver-side file outside both inboxes when computed due, exactly one last_answered watermark that never advances past a held id, plus a distinct exact-key submit note <instance_id>-submit.md in own_inbox carrying only instance=/answer=/last_answered= in exact equals form (no colon or spaced separators)",
+  "est": 7,
+  "review": "ops_checks comms binds repo_root to the ancestor containing own/other inbox under plans/hq, refuses a genesis id not bound below the oldest other_inbox note, hidden/leading-zero/banana-suffix/duplicate-numeric/other-prefix note files, non-note claim files and subdirectories in other_inbox, empty unanswered notes, directory/URL/inbox/submit-note/zero-byte citations, duplicate or capitalised-duplicate answer/proof lines, extra prose, invented id lines, proof-cadence outside the mint forms 30m|1h|hourly|daily (at most daily), a pinned now older than the cadence, last_proof naming an answered note, proof_due unequal to due-ness computed from cadence+last_proof+pinned now, a held id also answered, a watermark past a held id, and an answer filename not bound to the instance; it proves each unanswered id answered on exactly one distinct-word cited line or held only on its own held_on line, exactly one last_answered watermark stopping before the first held id, and the submit note (ops_checks note --in-dir --key-lines-only --note-name --exact-keys) carries only instance=/answer=/last_answered= exactly once each in exact equals form (colon/spaced/indented forms refuse) in own_inbox; the other lead confirms receipt next wake (receiver-side landing)",
+  "fs": "system",
+  "std": [
+   "structure"
+  ],
+  "flow": "ops",
+  "comp": "none",
+  "fill": [
+   "source=[other_inbox @path+sha, last_answered_id, own queue state @path, channel-proof cadence + last proof + proof_due + now pinned at mint]",
+   "target_files=[plans/job_instances/<instance_id>.md, plans/hq/<own_inbox>/<instance_id>-answer.md, plans/hq/<own_inbox>/<instance_id>-submit.md] (the submit note is the seal/BLOCKED note; no other note file is written)",
+   "target_paths=[] and may_create_paths=[] (markdown only)",
+   "resolve={own_inbox, other_inbox, last_answered_id, genesis_id=<pinned genesis id bound below the oldest note in other_inbox, same prefix, or empty-inbox seed>, new_last_answered_id=<newest answered id before the first held id, newest unanswered id when none held, or last_answered_id on a proof-only pass; never past a held id>, proof_due=yes|no (required, empty refuses, must equal due-ness computed from cadence+last_proof+now), proof_cadence=<mint form 30m|1h|hourly|daily only, at most daily>, last_proof=<timestamp, or existing plans file/inbox note id whose mtime is the proof time; never an unanswered id>, now=<fresh mint timestamp, never older than proof_cadence at check time>, repo_root=<ancestor containing plans/hq/<own_inbox> and plans/hq/<other_inbox>>} with own_inbox explicitly distinct from other_inbox"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "plans/hq/<own_inbox>/<instance_id>-answer.md",
+    "check": "python3 plans/core/jobs/ops_checks.py comms plans/hq/<own_inbox>/<instance_id>-answer.md --instance <instance_id> --own-inbox plans/hq/<own_inbox> --other-inbox plans/hq/<other_inbox> --last-answered <last_answered_id> --genesis-id <genesis_id> --proof-due <proof_due> --proof-cadence <proof_cadence> --last-proof <last_proof> --now <now> --repo-root <repo_root>"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<own_inbox>/<instance_id>-submit.md",
+    "check": "python3 plans/core/jobs/ops_checks.py note plans/hq/<own_inbox>/<instance_id>-submit.md --instance <instance_id> --in-dir plans/hq/<own_inbox> --key-lines-only yes --note-name <instance_id>-submit.md --exact-keys instance,answer,last_answered --differs-from plans/hq/<own_inbox>/<instance_id>-answer.md --contains instance=<instance_id>,answer=plans/hq/<own_inbox>/<instance_id>-answer.md,last_answered=<new_last_answered_id>"
+   }
+  ],
+  "start": "Communication never waits on Hadi and never waits for a reply: answer same wake, then do the next work chunk. The answer is written in own_inbox only; the other lead inbox is create-only for its owner and is never written here.",
+  "context": [
+   "unanswered notes in other_inbox newer than the pinned last-answered id",
+   "own queue state, last answers, and proof_due/proof_cadence/last_proof pinned at mint"
+  ],
+  "steps": [
+   "List unanswered items by id from other_inbox past last_answered_id and open each note (empty refuses); hidden, malformed, duplicate-numeric, other-prefix note files, non-note claim files or subdirectories there refuse in the checker, never silently skipped (1 min).",
+   "Verify each claim from git before answering it; a claim with no file evidence is answered as unverified, never repeated as fact (2 min).",
+   "Write <instance_id>-answer.md in own_inbox with only answer/held_on/channel-proof/last_answered lines: every unanswered id on exactly one distinct-word line starting with that id and citing a bare plans/ path to a non-empty file outside both inboxes (never a directory, URL, zero-byte file, the note being answered or the submit note), exactly one channel-proof line citing a non-empty receiver-side file outside both inboxes when proof is computed due from cadence+last_proof+now, held ids only on their own `held_on: <id> <exact distinct-word Hadi question>` line and never also answered while every other id still gets its cited answer; run ops_checks comms with instance/proof-due/cadence/last-proof/now/repo-root; answer ends with exactly one `last_answered: <new_last_answered_id>` watermark stopping before the first held id; exact-key submit note <instance_id>-submit.md in own_inbox carrying only instance=, answer= and last_answered= exactly once each in exact equals form, no colon or spaced separators (2 min)."
+  ],
+  "done_scope": "Commit touches exactly `target_files` (own job file, answer note, submit note; the submit note is the seal note and, on HELD, the BLOCKED note — no lead-inbox note outside target_files); markdown only, `target_paths` and `may_create_paths` empty. Answer and submit note are distinct files with distinct content (ops_checks note --differs-from).",
+  "done": [
+   "every unanswered id past last_answered_id answered on exactly one distinct-word line starting with that id, citing a bare plans/ path to a non-empty file outside both inboxes, or held only on its own held_on line and never also answered; one hold never holds the other ids; duplicate, capitalised-duplicate or invented id lines and extra prose refuse",
+   "answer named <instance_id>-answer.md inside own_inbox, never other_inbox; whitespace-only, id-free, empty-unanswered-note, directory/URL/inbox/submit-note/zero-byte citation answers refused",
+   "channel proof due-ness computed in the checker from a mint-form cadence (30m|1h|hourly|daily, at most daily), last_proof (never an answered note) and a pinned now never older than the cadence, pinned proof_due equal to it; when due exactly one channel-proof line citing a non-empty receiver-side file outside both inboxes, even when unanswered notes exist; silence on a relayed channel reported neutrally until transport is checked",
+   "submit note <instance_id>-submit.md exact-key in own_inbox, only instance=/answer=/last_answered= exactly once each in exact equals form, colon/spaced/indented forms, duplicates and extra keys refuse; answer carries exactly one last_answered watermark never past a held id; genesis_id bound below the oldest other_inbox note, repo_root the ancestor containing both inboxes under plans/hq, anomalous/other-prefix/non-note files and subdirectories in other_inbox refuse"
+  ],
+  "stamp": "inbox answered",
+  "fail": [
+   "Channel broken (notes not landing): fix the transport in code and prove from the receiver side; never blame the teammate for silence."
+  ],
+  "seal": "final commit with the stamp → readback at remote head; the submit note in target_files is the one-line seal note and no second lead-inbox note is written"
+ }
+]

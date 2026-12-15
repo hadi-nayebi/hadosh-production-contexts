@@ -15,10 +15,12 @@
   asset_checks.py trailing-silence <audio> --max-s S [--relative-db R]
                                                            last audible sample within S seconds of EOF
                                                            (a short cue padded with silence refuses, r5)
-  asset_checks.py internal-silence <audio> --max-s S [--relative-db R]
+  asset_checks.py internal-silence <audio> --max-s S [--total-max-s T] [--relative-db R]
                                                            no silence span with audible audio on both
-                                                           sides longer than S (click + gap + cue and
-                                                           cue + gap + click refuse, AUD-SFX-FIND r7)
+                                                           sides longer than S, and summed internal
+                                                           spans at most T (click + gap + cue, cue + gap
+                                                           + click and tick-separated padding refuse,
+                                                           AUD-SFX-FIND r7/r8)
   asset_checks.py content <image> --min-std S              pixel std-dev at least S (refuses flat/black frames)
   content <video> --min-std S --samples N                   N evenly spaced frames, every one must pass
                                                            (content also refuses incompressible noise)
@@ -85,38 +87,68 @@ def duration(path, mn=None, mx=None):
     if mx is not None and s > mx: return False, f"{s:.2f}s > max {mx}"
     return True, f"{s:.2f}s ok"
 
-def _exif_orientation(path):
-    """JPEG EXIF orientation tag (274), or None. ffprobe reports stored
-    dims only, so an EXIF-rotated jpeg displayed 600x800 passed as
-    800x600 (Noema IMG-GENERATE r9)."""
-    try:
-        data = open(path, "rb").read(262144)
-    except OSError:
-        return None
-    if not data.startswith(b"\xff\xd8"):
-        return None
-    i = data.find(b"Exif\x00\x00")
-    if i < 0:
-        return None
-    t = data[i + 6:]
+def _tiff_orientation(t):
     try:
         endian = "<" if t[:2] == b"II" else ">" if t[:2] == b"MM" else None
-        if endian is None:
-            return None
+        if endian is None: return None
         import struct
-        if struct.unpack(endian + "H", t[2:4])[0] != 42:
-            return None
+        if struct.unpack(endian + "H", t[2:4])[0] != 42: return None
         ifd = struct.unpack(endian + "I", t[4:8])[0]
         count = struct.unpack(endian + "H", t[ifd:ifd + 2])[0]
         for k in range(count):
             e = t[ifd + 2 + 12 * k: ifd + 14 + 12 * k]
-            if len(e) < 12:
-                break
+            if len(e) < 12: break
             tag, typ = struct.unpack(endian + "HH", e[:4])
             if tag == 274 and typ == 3:
                 return struct.unpack(endian + "H", e[8:10])[0]
     except Exception:
         return None
+    return None
+
+def _png_chunks(data):
+    import struct
+    if not data.startswith(b"\x89PNG\r\n\x1a\n"): return
+    i = 8
+    while i + 8 <= len(data):
+        ln = struct.unpack(">I", data[i:i+4])[0]
+        yield data[i+4:i+8], data[i+8:i+8+ln]
+        i += 12 + ln
+
+def _exif_orientation(path):
+    """EXIF orientation (274) for every still codec dims accepts: JPEG
+    APP1, PNG eXIf (raw TIFF), WebP EXIF chunk. ffprobe reports stored
+    dims only, so a rotated still displayed portrait passed as
+    landscape (IMG-GENERATE r9 jpeg, r10 png/webp)."""
+    try: data = open(path, "rb").read()
+    except OSError: return None
+    if data.startswith(b"\xff\xd8"):
+        i = data.find(b"Exif\x00\x00")
+        return _tiff_orientation(data[i+6:]) if i >= 0 else None
+    if data.startswith(b"\x89PNG"):
+        for typ, chunk in _png_chunks(data):
+            if typ == b"eXIf": return _tiff_orientation(chunk)
+        return None
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        import struct
+        i = 12
+        while i + 8 <= len(data):
+            typ = data[i:i+4]; ln = struct.unpack("<I", data[i+4:i+8])[0]
+            chunk = data[i+8:i+8+ln]
+            if typ == b"EXIF":
+                if chunk.startswith(b"Exif\x00\x00"): chunk = chunk[6:]
+                return _tiff_orientation(chunk)
+            i += 8 + ln + (ln & 1)
+    return None
+
+def _png_sample_aspect(path):
+    """(ppu_x, ppu_y) from PNG pHYs or None; non-square pixels stretch
+    the displayed image (IMG-GENERATE r10: dpi 72x288 passed)."""
+    try: data = open(path, "rb").read()
+    except OSError: return None
+    import struct
+    for typ, chunk in _png_chunks(data):
+        if typ == b"pHYs" and len(chunk) >= 9:
+            return struct.unpack(">II", chunk[:8])
     return None
 
 def dims(path, w, h, exact=False, frame_aspect=False):
@@ -137,6 +169,10 @@ def dims(path, w, h, exact=False, frame_aspect=False):
         # (ratio resolved from image_min_px, 2% tolerance).
         if _exif_orientation(path) in (5, 6, 7, 8):
             W, H = H, W
+        pa = _png_sample_aspect(path)
+        if pa and pa[0] > 0 and pa[1] > 0 and abs(pa[0]/pa[1] - 1) > 0.02:
+            return False, (f"non-square sample aspect pHYs {pa[0]}:{pa[1]} "
+                           f"stretches the displayed image (IMG-GENERATE r10)")
         if W < w or H < h:
             return False, f"displayed {W}x{H} < frame minimum {w}x{h}"
         if abs(W / H - w / h) / (w / h) > 0.02:
@@ -298,7 +334,7 @@ def trailing_silence(path, max_s, threshold_db=-50.0, relative_db=None):
         return False, f"trailing silence {tail:.2f}s > {max_s}s (cue padded with silence)"
     return True, f"trailing silence {tail:.2f}s <= {max_s}s"
 
-def internal_silence(path, max_s, threshold_db=-50.0, relative_db=None):
+def internal_silence(path, max_s, threshold_db=-50.0, relative_db=None, total_max_s=None):
     # Noema AUD-SFX-FIND r7: click + 4.4s silence + cue (and cue + 4.4s +
     # click) passed leading/trailing/duration/signal/loudness; the padding
     # hid between the trimmed edges. An internal span has audible audio on
@@ -312,13 +348,18 @@ def internal_silence(path, max_s, threshold_db=-50.0, relative_db=None):
     try: dur = float(d["format"]["duration"])
     except Exception: return False, f"unreadable duration: {path}"
     starts, ends = _silence_spans(path, thr)
-    worst = 0.0
+    worst = 0.0; total = 0.0
     for st, en in zip(starts, ends):
         if st > 0.001 and en < dur - 0.02:
-            worst = max(worst, en - st)
+            worst = max(worst, en - st); total += en - st
     if worst > max_s:
         return False, f"internal silence {worst:.2f}s > {max_s}s (padding between audible edges)"
-    return True, f"longest internal silence {worst:.2f}s <= {max_s}s"
+    # AUD-SFX-FIND r8: eleven loud ticks separated by 0.35s spans before a
+    # 0.5s cue passed every deliverable at 4.9s; bounding only the longest
+    # span lets padding hide one under-bound span at a time. Bound the sum.
+    if total_max_s is not None and total > total_max_s:
+        return False, f"total internal silence {total:.2f}s > {total_max_s}s (tick-separated padding)"
+    return True, f"longest internal silence {worst:.2f}s <= {max_s}s, total {total:.2f}s"
 
 import zlib, hashlib
 
@@ -411,6 +452,12 @@ def provenance(path, keys, licences=None, track=None, forbid=None):
     # provenance; --forbid names keys that must not appear at all.
     bad = _forbidden_key(path, forbid or [])
     if bad: return False, f"forbidden key in record: {bad} (score lives in the reviewer verdict file)"
+    # IMG-GENERATE r10: verdict: FAILED / lifecycle: FAILED beside honest
+    # provenance lines sealed; a failure line refuses in any key form.
+    for folded, raw, val in _key_lines(path):
+        if folded in ("verdict", "lifecycle", "status", "outcome", "result") and \
+                re.search(r"(?i)\b(failed|fail|failure|blocked)\b", val):
+            return False, f"record {raw} {val!r} reports failure"
     for k in keys:
         v = vals.get(k, "")
         if not v or v.lower() in ("null", "none", "todo", "tbd", "?"):
@@ -535,12 +582,30 @@ def _vals(path):
         if m: vals[m.group(1)] = m.group(2).strip().strip('"\'').strip()
     return vals
 
+# BEAT-CHOREO-ADD r7: heading, table, checkbox, hyphenated and spaced key
+# forms ("## Result: FAILED", "| reviewer_verdict | pass |",
+# "- [ ] result: FAILED", reviewer-verdict:, "reviewer verdict:") all
+# evaded the r6 parser. Keys fold case, hyphens and spaces to underscores.
+_KEY_NAME = r"[A-Za-z_][\w-]*(?: [A-Za-z_][\w-]*)*"
+_KEY_PREFIX = (r"^\s*(?:>\s*)*(?:#{1,6}\s+)?"
+               r"(?:[-*+]\s+(?:\[[ xX]\]\s+)?|\d+[.)]\s+|\[[ xX]\]\s+)?\s*")
 _KEY_LINE = re.compile(
-    r"^\s*(?:>\s*)*(?:[-*+]\s+|\d+[.)]\s+)?\s*"
-    r"(?:\*\*|__|\`|\"|')?([A-Za-z_][\w-]*)(?:\*\*|__|\`|\"|')?\s*[:=]\s*(.*?)\s*$")
+    _KEY_PREFIX +
+    r"(?:\*\*|__|\`|\"|')?(" + _KEY_NAME + r")(?:\*\*|__|\`|\"|')?\s*[:=\uff1a]\s*(.*?)\s*$")
 _KEY_LINE_BOLD_SEP = re.compile(
-    r"^\s*(?:>\s*)*(?:[-*+]\s+|\d+[.)]\s+)?\s*"
-    r"(?:\*\*|__)([A-Za-z_][\w-]*)\s*[:=]\s*(?:\*\*|__)\s*(.*?)\s*$")
+    _KEY_PREFIX +
+    r"(?:\*\*|__)(" + _KEY_NAME + r")\s*[:=\uff1a]\s*(?:\*\*|__)\s*(.*?)\s*$")
+_KEY_LINE_TABLE = re.compile(
+    r"^\s*(?:>\s*)*\|\s*(?:\*\*|__|\`|\"|')?(" + _KEY_NAME +
+    r")(?:\*\*|__|\`|\"|')?\s*\|\s*(.*?)\s*\|?\s*$")
+_KEY_LINE_TABLE_BARE = re.compile(
+    r"^\s*(?:\*\*|__|\`|\"|')?(" + _KEY_NAME +
+    r")(?:\*\*|__|\`|\"|')?\s*\|\s*(.*?)\s*\|\s*$")
+
+def _fold_key(raw):
+    k = re.sub(r"[- ]+", "_", raw.casefold())
+    # IMG-GENERATE r10: review-score: 7 beside score: 9 is a second score.
+    return "score" if k == "review_score" else k
 
 def _key_lines(path):
     """Every key line in a note/record, markdown variants included
@@ -550,9 +615,20 @@ def _key_lines(path):
     column-0 lowercase parser). Returns [(key_casefold, raw_key, value)]."""
     out = []
     for line in open(path, encoding="utf-8"):
-        m = _KEY_LINE.match(line) or _KEY_LINE_BOLD_SEP.match(line)
-        if m:
-            out.append((m.group(1).casefold(), m.group(1),
+        # IMG-GENERATE r10: flow mapping {score: 7, result: FAILED} and
+        # {model: other, seed_or_id: 999} beside honest lines passed.
+        fm = re.match(r"^\s*(?:[-*+]\s+)?\{(.*)\}\s*$", line)
+        if fm:
+            for pair in fm.group(1).split(","):
+                pm = re.match(r"\s*[\"']?([A-Za-z_][\w-]*)[\"']?\s*[:=]\s*(.*?)\s*$", pair)
+                if pm:
+                    out.append((_fold_key(pm.group(1)), pm.group(1),
+                                pm.group(2).strip().strip("*").strip().strip("\"'").strip()))
+            continue
+        m = (_KEY_LINE.match(line) or _KEY_LINE_BOLD_SEP.match(line)
+             or _KEY_LINE_TABLE.match(line) or _KEY_LINE_TABLE_BARE.match(line))
+        if m and not re.fullmatch(r"[-: ]+", m.group(2) or ""):
+            out.append((_fold_key(m.group(1)), m.group(1),
                         m.group(2).strip().strip("*").strip().strip("\"'").strip()))
     return out
 
@@ -571,7 +647,7 @@ def _forbidden_key(path, keys):
     # record checker; the no-score claim was exact-lowercase column-0 only.
     # A forbidden key is refused in any case, indented or quoted, and
     # (BEAT-CHOREO-ADD r6) in bullet/blockquote/bold/equals-sign form too.
-    want = {k.casefold() for k in keys}
+    want = {_fold_key(k) for k in keys}
     if not want: return None
     for folded, raw, _v in _key_lines(path):
         if folded in want: return raw
@@ -597,6 +673,15 @@ def frontmatter_lifecycle(path):
         return False, f"lifecycle key present {len(vals)} times in front matter of {path}, want exactly 1"
     if not re.match(r"^[A-Z][A-Z _-]*$", vals[0]):
         return False, f"lifecycle {vals[0]!r} is not a plain lifecycle value"
+    # AUD-SFX-FIND r8: capitalised "Lifecycle: FAILED" and indented
+    # "  lifecycle: FAILED" beside front-matter SUBMITTED were silently
+    # ignored, a contradictory lifecycle a human reader sees. The exact
+    # front-matter line must be the only lifecycle-looking key line in
+    # the whole file (any case/indent/markdown form, body included).
+    extra = [raw for folded, raw, _v in _key_lines(path) if folded == "lifecycle"]
+    if len(extra) != 1:
+        return False, (f"lifecycle-looking key lines {extra} in {path}, want exactly "
+                       "the one exact front-matter line")
     return True, vals[0]
 
 def record_sha_full(record, key, path, forbid=None):
@@ -626,7 +711,7 @@ def record_eq(record, pairs):
     return True, f"{len(pairs)} values equal"
 
 def plan_row(record, plan_path, row, cite, producer, medium="image", content_words=None,
-             plan_sha=None):
+             plan_sha=None, asset_id=None):
     # Noema IMG-GENERATE r6 d6: grep presence passed plan_row banana /
     # cite nowhere. Resolve both against the asset plan instance: the
     # record names exactly one row, and that row's cite/medium/producer
@@ -690,11 +775,17 @@ def plan_row(record, plan_path, row, cite, producer, medium="image", content_wor
         return False, f"plan row {row} carries no content_words and none minted (content_words source missing)"
     if len(set(sources)) != 1:
         return False, f"plan row content_words {sources[0]!r} != minted content_words {sources[-1]!r}"
+    # IMG-GENERATE r10: asset: banana against plan_row row1 passed;
+    # asset_id resolves from the row id and is proven here.
+    if asset_id is not None and asset_id != row:
+        return False, f"asset_id {asset_id!r} != plan row id {row!r}"
+    if v.get("asset_id") is not None and v.get("asset_id") != row:
+        return False, f"provenance asset_id {v.get('asset_id')!r} != plan row id {row!r}"
     if _words(v.get("content_words")) != sources[0]:
         return False, f"provenance content_words {v.get('content_words')!r} != plan row content_words {sources[0]!r}"
     return True, f"plan_row {row} cite {cite} resolves in plan"
 
-def prompt_derived(record, stable_path, content_words):
+def prompt_derived(record, stable_path, content_words, stable_sha=None):
     # Noema IMG-GENERATE r9: a photorealistic cinematic oil-painting
     # prompt passed all 8 deliverables against a flat comic stable
     # prompt, because prompt_base_sha bound only the stable file, never
@@ -703,6 +794,16 @@ def prompt_derived(record, stable_path, content_words):
     # the content words substituted (whitespace-normalised).
     if not os.path.isfile(record): return False, f"missing {record}"
     if not os.path.isfile(stable_path): return False, f"missing stable prompt {stable_path}"
+    # IMG-GENERATE r10: maker-authored stable prompt bound to no source
+    # pin passed all deliverables; prove it against the minted full
+    # stable_prompt_sha resolved from its source pin at mint.
+    if stable_sha is not None:
+        if not re.match(r"^[0-9a-f]{64}$", stable_sha or ""):
+            return False, "stable_prompt_sha is not a full 64-hex sha256"
+        real = hashlib.sha256(open(stable_path, "rb").read()).hexdigest()
+        if real != stable_sha:
+            return False, (f"stable prompt sha256 {real[:12]} != pinned "
+                           f"stable_prompt_sha {stable_sha[:12]} (maker-authored stable prompt?)")
     dup = _dup_key(record)
     if dup: return False, f"duplicate key: {dup}"
     cw = " ".join(str(content_words or "").split())
@@ -752,12 +853,24 @@ def candidates(path, n, chosen_source=None, chosen_source_from=None, no_chosen=F
             # like a candidate/chosen line (indented, bulleted, capitalised,
             # space before the colon, malformed) but does not parse exactly
             # refuses, so no contradictory choice hides in the audited file.
-            if re.match(r"^\s*[>\-*\u2022]*\s*(candidate|chosen)(?=[\s:\-_])", line, re.I):
+            # r8: numbered "1. chosen:", heading "# chosen:", backtick,
+            # equals-sign, chosen2, fullwidth-colon and "the chosen:"
+            # second-chosen lines were silently ignored too.
+            if re.match(r"^\s*(?:>\s*)*(?:#{1,6}\s+)?(?:[-*+\u2022]\s+|\d+[.)]\s+)?\s*"
+                        r"(?:the\s+)?[`*_\"']?(candidate|chosen)\w*[`*_\"']?\s*[:=\uff1a]",
+                        line, re.I) or re.match(
+                        r"^\s*[>\-*\u2022]*\s*(candidate|chosen)(?=[\s:\-_])", line, re.I):
                 return False, f"unparsed candidate/chosen-looking line: {line.strip()!r}"
             continue
         kind, cid, src, lab, why = m.groups()
         if (kind == "candidate") != (lab == "reject"): return False, f"{kind} line needs {'reject' if kind == 'candidate' else 'fit'}:"
         if not re.match(r"^https?://[^/\s]+\.[^/\s]+/\S*$", src): return False, f"{cid}: source {src!r} is not a URL"
+        # AUD-SFX-FIND r8: a reject source carrying userinfo counted as a
+        # distinct candidate; userinfo disguises the real host.
+        from urllib.parse import urlparse as _upc
+        _uc = _upc(src)
+        if _uc.username or _uc.password or not _uc.hostname:
+            return False, f"{cid}: source {src!r} carries userinfo or no host"
         if len(why.split()) < 3: return False, f"{cid}: reason {why!r} has fewer than 3 words"
         (rej if kind == "candidate" else cho).append((cid, src, why))
     allc = rej + cho
@@ -770,11 +883,20 @@ def candidates(path, n, chosen_source=None, chosen_source_from=None, no_chosen=F
     if len({c[0] for c in allc}) != len(allc): return False, "candidate ids not distinct"
     # Noema IMG-FIND r8 d9: one source path with ?x=1/?x=2/?x=3 counted as three candidates.
     def _norm_source(u):
-        from urllib.parse import urlparse
+        # AUD-SFX-FIND r8: http vs https on the same host/path and a
+        # percent-encoded spelling of the same path counted as distinct
+        # candidates. Scheme is not identity; decode percent-escapes
+        # (repeatedly, so double-encoding cannot split one path either).
+        from urllib.parse import urlparse, unquote
         p = urlparse(u)
-        return f"{p.scheme.lower()}://{(p.hostname or '').lower()}{p.path.rstrip('/')}"
+        path = p.path
+        for _ in range(3):
+            dec = unquote(path)
+            if dec == path: break
+            path = dec
+        return f"{(p.hostname or '').lower()}{path.rstrip('/')}"
     if len({_norm_source(c[1]) for c in allc}) != len(allc):
-        return False, "candidate sources not distinct (query/fragment variants of one path count once)"
+        return False, "candidate sources not distinct (scheme/query/fragment/percent-encoding variants of one path count once)"
     if len({c[2].lower() for c in rej}) != len(rej): return False, "reject reasons repeated"
     if len(rej) < n: return False, f"{len(rej)} rejected candidates < {n}"
     if chosen_source_from is not None:
@@ -1178,14 +1300,26 @@ def note(path, instance, keys, words=None, equal=None, source_host_from=None, fi
     # any markdown form is checked, and the result must be positive.
     if no_failed:
         fail_re = r"(?i)\b(failed|fail|failure|failing|error|blocked|unsuccessful)\b|\bnothing\s+(was\s+)?(added|created|done)\b"
-        for folded, raw, val in _key_lines(path):
-            if folded in ("result", "status", "outcome") and re.search(fail_re, val):
-                return False, f"note {raw} {val!r} reports failure on a submit note"
-        positive = (r"(?i)\b(done|submitted|complete|completed|ok|pass|passed|success|successful|"
-                    r"added|appended|created|rendered|built|written|produced|registered|filled|"
+        positive = (r"(?i)\b(done|submitted|complete|completed|ok|okay|pass|passed|success|successful|"
+                    r"accepted|approved|added|appended|created|rendered|built|written|produced|registered|filled|"
                     r"linked|placed|inserted|assigned|applied|sealed|delivered|generated|exported|"
                     r"saved|updated|fixed|ready|verified|recorded|captured|composed|mixed|mastered|"
                     r"trimmed|swapped|replaced|copied|moved|renamed|uploaded|found|lit|set)\b")
+        # BEAT-CHOREO-ADD r7: verdict/lifecycle/state FAILED and a
+        # non-positive status ("banana orange grape") beside the bound
+        # honest lines passed; every outcome-shaped key line must itself
+        # be positive and failure-free, and a negated positive
+        # ("NOT DONE ...", "not completed ...") is a failure report,
+        # not a positive result.
+        negated = (r"(?i)\b(not|no|never|without|isn'?t|wasn'?t|aren'?t|weren'?t|"
+                   r"hasn'?t|haven'?t|didn'?t|doesn'?t|don'?t|cannot|can'?t)\s+"
+                   r"(?:\w+\s+){0,2}?" + positive[4:])
+        for folded, raw, val in _key_lines(path):
+            if folded in ("result", "status", "outcome", "verdict", "lifecycle", "state"):
+                if re.search(fail_re, val) or re.search(negated, val):
+                    return False, f"note {raw} {val!r} reports failure on a submit note"
+                if not re.search(positive, val):
+                    return False, f"note {raw} {val!r} is not a positive outcome line"
         if not re.search(positive, v.get("result", "")):
             return False, f"note result {v.get('result')!r} is not a positive result line"
     # Noema AUD-MUSIC-FIND r3: a note naming a different asset and a wrong
@@ -1283,6 +1417,31 @@ def selftest_fixd(t, d):
     open(c, "w").write("# candidates\n" + good)
     t(candidates(c, 3, "https://d.example.org/4")[0],
       "r7: plain heading line still accepted by candidates")
+    # Noema AUD-SFX-FIND r8: second-chosen lines in every visible form,
+    # scheme/percent-encoding source variants, userinfo reject source
+    for extra, label in [
+            ("1. chosen: c9 | source: https://z.example.org/9 | fit: hidden second choice here\n", "numbered chosen"),
+            ("# chosen: c9 | source: https://z.example.org/9 | fit: hidden second choice here\n", "heading chosen"),
+            ("`chosen`: c9 | source: https://z.example.org/9 | fit: hidden second choice here\n", "backtick chosen"),
+            ("chosen = c9 | source: https://z.example.org/9 | fit: hidden second choice here\n", "equals-sign chosen"),
+            ("chosen2: c9 | source: https://z.example.org/9 | fit: hidden second choice here\n", "chosen2"),
+            ("chosen\uff1a c9 | source: https://z.example.org/9 | fit: hidden second choice here\n", "fullwidth-colon chosen"),
+            ("the chosen: c9 | source: https://z.example.org/9 | fit: hidden second choice here\n", "the chosen"),
+            ("1. candidate: c9 | source: https://z.example.org/9 | reject: hidden extra reject here\n", "numbered candidate"),
+            ("# candidate: c9 | source: https://z.example.org/9 | reject: hidden extra reject here\n", "heading candidate")]:
+        open(c, "w").write(good + extra)
+        t(not candidates(c, 3, "https://d.example.org/4")[0],
+          f"r8: {label} second-choice line refused (AUD-SFX-FIND r8)")
+    for variant, label in [
+            (good.replace("https://b.example.org/2", "http://a.example.org/1"), "http vs https same host/path"),
+            (good.replace("https://b.example.org/2", "https://a.example.org/%31"), "percent-encoded same path"),
+            (good.replace("https://b.example.org/2", "https://user@b.example.org/2"), "userinfo reject source")]:
+        open(c, "w").write(variant)
+        t(not candidates(c, 3, "https://d.example.org/4")[0],
+          f"r8: candidates {label} refused (AUD-SFX-FIND r8)")
+    open(c, "w").write(good)
+    t(candidates(c, 3, "https://d.example.org/4")[0],
+      "r8: honest candidates still accepted (AUD-SFX-FIND r8)")
     open(c, "w").write(good)
     t(not frame_check(640, 360, 1920, 1080)[0], "w7: 640x360 frame below 1920x1080 image_min_px refused before claim (IMG-FIND r8 d1/d2)")
     t(frame_check(1920, 1080, 1920, 1080)[0], "w7: frame at image_min_px accepted")
@@ -1637,6 +1796,19 @@ def selftest():
       "r7: internal-silence CLI refuses click+gap+cue exit 3")
     t(main(["internal-silence", goodcue, "--max-s", "0.5", "--relative-db", "30"]) == 0,
       "r7: internal-silence CLI accepts honest cue exit 0")
+    # Noema AUD-SFX-FIND r8: eleven loud ticks separated by 0.35s spans
+    # before a 0.5s cue passed all eleven deliverables at 4.9s total.
+    ticking = os.path.join(d, "ticking.wav")
+    _mk_wav(ticking, [(0.05, 0.5), (0.35, 0.0)] * 11 + [(0.5, 0.5)])
+    t(internal_silence(ticking, 0.5, relative_db=30)[0],
+      "r8: ticking cue passes longest-span-only bound (the r8 hole, setup)")
+    t(not internal_silence(ticking, 0.5, relative_db=30, total_max_s=0.5)[0],
+      "r8: ticking cue refused by total internal silence bound (AUD-SFX-FIND r8)")
+    t(main(["internal-silence", ticking, "--max-s", "0.5", "--total-max-s", "0.5",
+            "--relative-db", "30"]) == 3,
+      "r8: internal-silence CLI --total-max-s refuses ticking cue exit 3")
+    t(internal_silence(goodcue, 0.5, relative_db=30, total_max_s=0.5)[0],
+      "r8: honest cue accepted under total internal silence bound")
     sp = os.path.join(d, "sp.yaml")
     open(sp, "w").write('source_url: https://s.example.org/1\nauthor: "   "\nlicence_name: cc0\n'
                         'licence_url: https://creativecommons.org/publicdomain/zero/1.0/\n'
@@ -1825,6 +1997,42 @@ def selftest():
     open(fn, "w").write(_honest.replace("DONE choreo pulse added", "banana orange grape"))
     t(not note(fn, "I-1", ["target", "kind", "anchor", "result"], **_kw)[0],
       "r6: result banana orange grape (not positive) refused")
+    # BEAT-CHOREO-ADD r7 plants: heading/table/checkbox/hyphenated/spaced
+    # key forms, verdict/lifecycle/state FAILED, non-positive status, and
+    # negated positive results beside the bound honest lines.
+    t(note(fn, "I-1", ["target", "kind", "anchor", "result"], **_kw)[0] is False,
+      "r7: (setup) banana note still refused before honest rewrite")
+    open(fn, "w").write(_honest)
+    t(note(fn, "I-1", ["target", "kind", "anchor", "result"], **_kw)[0],
+      "r7: honest maker note accepted (BEAT-CHOREO-ADD r7)")
+    for extra, label in [
+            ("## Result: FAILED\n", "heading Result FAILED"),
+            ("## reviewer_verdict: pass\n", "heading reviewer_verdict"),
+            ("## target: glow\n", "heading duplicate target"),
+            ("| result | FAILED |\n", "table result FAILED"),
+            ("| reviewer_verdict | pass |\n", "table reviewer_verdict"),
+            ("| target | glow |\n", "table duplicate target"),
+            ("- [ ] result: FAILED\n", "checkbox result FAILED"),
+            ("- [x] reviewer_verdict: pass\n", "checkbox reviewer_verdict"),
+            ("reviewer-verdict: pass\n", "hyphenated reviewer-verdict"),
+            ("reviewer verdict: pass\n", "spaced reviewer verdict"),
+            ("reviewer-run: maker-1\n", "hyphenated reviewer-run"),
+            ("verdict: FAILED\n", "verdict FAILED"),
+            ("lifecycle: FAILED\n", "lifecycle FAILED"),
+            ("state: FAILED\n", "state FAILED"),
+            ("status: banana orange grape\n", "status banana non-positive"),
+            ("verdict: banana orange grape\n", "verdict banana non-positive")]:
+        open(fn, "w").write(_honest + extra)
+        t(not note(fn, "I-1", ["target", "kind", "anchor", "result"], **_kw)[0],
+          f"r7: {label} refused in maker note (BEAT-CHOREO-ADD r7)")
+    for res, label in [
+            ("NOT DONE choreo absent entirely", "NOT DONE negated"),
+            ("not completed choreo absent entirely", "not completed negated"),
+            ("never added the choreo item", "never added negated"),
+            ("not yet done adding choreo", "not yet done negated")]:
+        open(fn, "w").write(_honest.replace("DONE choreo pulse added", res))
+        t(not note(fn, "I-1", ["target", "kind", "anchor", "result"], **_kw)[0],
+          f"r7: result {label} refused --no-failed (BEAT-CHOREO-ADD r7)")
     # AD-HOC r8 plants: capitalised/indented contradictory key lines beside
     # the bound honest lines evaded duplicate-key and --no-failed gates.
     _shape = ("instance: I-1\ninput: alpha beta gamma\n"
@@ -1892,7 +2100,17 @@ def selftest():
     open(inst, "w").write("---\nlifecycle: FAILEDXYZ\n---\n")
     t(frontmatter_lifecycle(inst) == (True, "FAILEDXYZ"), "fix3: FAILEDXYZ is not FAILED (AUD-SFX-FIND r6)")
     open(inst, "w").write("---\nlifecycle: SUBMITTED\n---\nquoted example:\nlifecycle: FAILED\n")
-    t(frontmatter_lifecycle(inst) == (True, "SUBMITTED"), "fix3: body lifecycle line ignored (AUD-SFX-FIND r6)")
+    t(not frontmatter_lifecycle(inst)[0],
+      "r8: body lifecycle line beside front-matter SUBMITTED refused (AUD-SFX-FIND r8)")
+    for extra, label in [("Lifecycle: FAILED\n", "capitalised Lifecycle FAILED"),
+                         ("  lifecycle: FAILED\n", "indented lifecycle FAILED"),
+                         ("# lifecycle: FAILED\n", "heading lifecycle FAILED")]:
+        open(inst, "w").write("---\nlifecycle: SUBMITTED\n" + extra + "---\nbody\n")
+        t(not frontmatter_lifecycle(inst)[0],
+          f"r8: {label} beside front-matter SUBMITTED refused (AUD-SFX-FIND r8)")
+    open(inst, "w").write("---\nlifecycle: SUBMITTED\n---\nbody text only\n")
+    t(frontmatter_lifecycle(inst) == (True, "SUBMITTED"),
+      "r8: sole exact lifecycle line still accepted (AUD-SFX-FIND r8)")
     open(inst, "w").write("---\nlifecycle: FAILED\nlifecycle: SUBMITTED\n---\n")
     t(not frontmatter_lifecycle(inst)[0], "fix3: duplicate lifecycle refused (AUD-SFX-FIND r6)")
     open(inst, "w").write("lifecycle: FAILED\n")
@@ -2020,6 +2238,84 @@ def selftest():
                [("asset", "A1"), ("score", "9")], no_failed=True,
                score_min=[("score", 8)])[0],
       "fix-2: indented capitalised duplicate score refused (IMG-GENERATE r9)")
+    # IMG-GENERATE r10 plants
+    import binascii as _ba
+    def _png_chunk(typ, data):
+        return (_st.pack(">I", len(data)) + typ + data +
+                _st.pack(">I", _ba.crc32(typ + data) & 0xffffffff))
+    pngb = open(frame, "rb").read()
+    exif_png = os.path.join(d, "exif.png")
+    open(exif_png, "wb").write(pngb[:33] + _png_chunk(b"eXIf", tiff) + pngb[33:])
+    t(not dims(exif_png, 800, 600, frame_aspect=True)[0],
+      "r10: PNG eXIf orientation 6 displaying 600x800 refused (IMG-GENERATE r10)")
+    phys_png = os.path.join(d, "phys.png")
+    open(phys_png, "wb").write(pngb[:33] + _png_chunk(b"pHYs", _st.pack(">IIB", 2835, 11339, 1)) + pngb[33:])
+    t(not dims(phys_png, 800, 600, frame_aspect=True)[0],
+      "r10: PNG pHYs 2835:11339 non-square sample aspect refused (IMG-GENERATE r10)")
+    sq_png = os.path.join(d, "sq.png")
+    open(sq_png, "wb").write(pngb[:33] + _png_chunk(b"pHYs", _st.pack(">IIB", 2835, 2835, 1)) + pngb[33:])
+    t(dims(sq_png, 800, 600, frame_aspect=True)[0],
+      "r10: PNG square pHYs accepted (IMG-GENERATE r10)")
+    webp = os.path.join(d, "rot.webp")
+    subprocess.run(["ffmpeg", "-v", "error", "-i", frame, "-frames:v", "1", webp], check=True)
+    wb = open(webp, "rb").read()
+    exif_chunk = b"EXIF" + _st.pack("<I", len(tiff)) + tiff + (b"\x00" if len(tiff) % 2 else b"")
+    wb2 = wb[:4] + _st.pack("<I", len(wb) - 8 + len(exif_chunk)) + wb[8:] + exif_chunk
+    open(webp, "wb").write(wb2)
+    t(not dims(webp, 800, 600, frame_aspect=True)[0],
+      "r10: WebP EXIF orientation 6 displaying 600x800 refused (IMG-GENERATE r10)")
+    honest_note = "instance: I-1\nasset: A1\nresult: red barn generated ok\nscore: 9\n"
+    _nkw = dict(words=[("result", 3)], equal=[("asset", "A1"), ("score", "9")],
+                no_failed=True, score_min=[("score", 8)])
+    for extra, label in [("## Score: 7\n", "heading score"), ("| score | 7 |\n", "table score"),
+                         ("- [ ] score: 7\n", "checkbox score"), ("review-score: 7\n", "hyphenated review-score"),
+                         ("{score: 7, result: FAILED}\n", "flow-mapping score/result"),
+                         ("## Result: FAILED\n", "heading result FAILED"),
+                         ("| result | FAILED |\n", "table result FAILED"),
+                         ("- [ ] result: FAILED\n", "checkbox result FAILED"),
+                         ("verdict: FAILED\n", "verdict FAILED"), ("lifecycle: FAILED\n", "lifecycle FAILED")]:
+        open(sn, "w").write(honest_note + extra)
+        t(not note(sn, "I-1", ["asset", "result", "score"], **_nkw)[0],
+          f"r10: note {label} beside honest lines refused (IMG-GENERATE r10)")
+    for res in ("image not generated at all", "no image generated yet today"):
+        open(sn, "w").write(f"instance: I-1\nasset: A1\nresult: {res}\nscore: 9\n")
+        t(not note(sn, "I-1", ["asset", "result", "score"], **_nkw)[0],
+          f"r10: negated result {res!r} refused (IMG-GENERATE r10)")
+    honest_prov = ("prompt: flat comic panel of red barn, bold outlines\ncontent_words: red barn\n"
+                   "model: m1\nseed_or_id: 7\nplan_row: r1\ncite: p1.1\n")
+    for extra, label in [("## Model: other\n", "heading model"), ("| model | other |\n", "table model"),
+                         ("- [ ] model: other\n", "checkbox model"), ("seed-or-id: 999\n", "hyphenated seed-or-id"),
+                         ("{model: other, seed_or_id: 999}\n", "flow-mapping model/seed"),
+                         ("verdict: FAILED\n", "verdict FAILED"), ("lifecycle: FAILED\n", "lifecycle FAILED")]:
+        open(prov, "w").write(honest_prov + extra)
+        t(not provenance(prov, hard[1:])[0],
+          f"r10: provenance {label} beside honest lines refused (IMG-GENERATE r10)")
+    open(prov, "w").write(honest_prov)
+    ssha = hashlib.sha256(open(stable, "rb").read()).hexdigest()
+    t(prompt_derived(prov, stable, "red barn", stable_sha=ssha)[0],
+      "r10: stable prompt matching pinned stable_prompt_sha accepted (IMG-GENERATE r10)")
+    maker = os.path.join(d, "maker-stable.txt")
+    open(maker, "w").write("photorealistic cinematic oil painting of {content_words} at night")
+    open(prov, "w").write("prompt: photorealistic cinematic oil painting of red barn at night\n"
+                          "content_words: red barn\n")
+    t(not prompt_derived(prov, maker, "red barn", stable_sha=ssha)[0],
+      "r10: maker-authored stable prompt vs pinned sha refused (IMG-GENERATE r10)")
+    t(not prompt_derived(prov, stable, "red barn", stable_sha=ssha[:12])[0],
+      "r10: 12-char stable_prompt_sha prefix refused (IMG-GENERATE r10)")
+    open(planf, "w").write(json.dumps({"assets": [{"id": "r1", "cite": "p1.1",
+        "medium": "image", "producer": "IMG-GENERATE", "content_words": "red barn"}]}))
+    psha = hashlib.sha256(open(planf, "rb").read()).hexdigest()
+    open(prov, "w").write("plan_row: r1\ncite: p1.1\ncontent_words: red barn\nasset_id: r1\n")
+    t(plan_row(prov, planf, "r1", "p1.1", "IMG-GENERATE", content_words="red barn",
+               plan_sha=psha, asset_id="r1")[0],
+      "r10: asset_id equal to plan row id accepted (IMG-GENERATE r10)")
+    t(not plan_row(prov, planf, "r1", "p1.1", "IMG-GENERATE", content_words="red barn",
+                   plan_sha=psha, asset_id="banana")[0],
+      "r10: minted asset_id banana vs plan_row r1 refused (IMG-GENERATE r10)")
+    open(prov, "w").write("plan_row: r1\ncite: p1.1\ncontent_words: red barn\nasset_id: banana\n")
+    t(not plan_row(prov, planf, "r1", "p1.1", "IMG-GENERATE", content_words="red barn",
+                   plan_sha=psha, asset_id="r1")[0],
+      "r10: provenance asset_id banana vs plan row r1 refused (IMG-GENERATE r10)")
     selftest_fixd(t, d)
     # Ravi AUD-VOICE-TAKE r4: repeated --numeric / --pattern flags must all apply
     rv = os.path.join(d, "take.rec")
@@ -2057,11 +2353,12 @@ def main(a):
     elif cmd == "trailing-silence":
         r = trailing_silence(f, arg(a, "--max-s"), arg(a, "--threshold-db") or -50.0, arg(a, "--relative-db"))
     elif cmd == "internal-silence":
-        r = internal_silence(f, arg(a, "--max-s"), arg(a, "--threshold-db") or -50.0, arg(a, "--relative-db"))
+        r = internal_silence(f, arg(a, "--max-s"), arg(a, "--threshold-db") or -50.0, arg(a, "--relative-db"), arg(a, "--total-max-s"))
     elif cmd == "loudness": r = loudness(f, arg(a, "--lufs-min"), arg(a, "--lufs-max"), arg(a, "--tp-max"))
     elif cmd == "content": r = content(f, arg(a, "--min-std"), arg(a, "--samples", int) or 1, "--require-opaque" in a)
     elif cmd == "prompt-derived":
-        r = prompt_derived(f, arg(a, "--stable", str), arg(a, "--content-words", str))
+        r = prompt_derived(f, arg(a, "--stable", str), arg(a, "--content-words", str),
+                           arg(a, "--stable-sha", str))
     elif cmd == "record-sha": r = record_sha(f, a[2], a[3])
     elif cmd == "ssim": r = ssim(f, a[2], arg(a, "--at") or 0.0, arg(a, "--min"))
     elif cmd == "motion": r = motion(f, arg(a, "--samples", int) or 8, arg(a, "--min-diff") or 2.0)
@@ -2093,7 +2390,8 @@ def main(a):
     elif cmd == "plan-row":
         r = plan_row(f, arg(a, "--plan", str), arg(a, "--row", str), arg(a, "--cite", str),
                      arg(a, "--producer", str), arg(a, "--medium", str) or "image",
-                     arg(a, "--content-words", str), arg(a, "--plan-sha", str))
+                     arg(a, "--content-words", str), arg(a, "--plan-sha", str),
+                     arg(a, "--asset-id", str))
     elif cmd == "provenance-strict":
         r = provenance_strict(f, arg(a, "--require", str).split(","), arg(a, "--licences", str).split(","))
     elif cmd == "edit-record-strict":

@@ -1049,6 +1049,14 @@ def citation_resolves(line, repo_root, exclude_dir=None, exclude_files=()):
     excl = {os.path.realpath(x) for x in exclude_files}
     for full in citation_files(line, repo_root):
         if full in excl: continue
+        # OPS-COMMS r7: a zero-byte (or whitespace-only) cited file is not
+        # evidence and not receiver-side channel proof; it must hold bytes.
+        try:
+            with open(full, "rb") as fh:
+                if not any(chunk.strip() for chunk in iter(lambda: fh.read(65536), b"")):
+                    continue
+        except OSError:
+            continue
         if exclude_dir:
             dirs = exclude_dir if isinstance(exclude_dir, (list, tuple)) else [exclude_dir]
             if any(os.path.commonpath([full, os.path.realpath(x)]) == os.path.realpath(x)
@@ -1112,22 +1120,24 @@ def cmd_comms(a):
     # refused). last_proof is a timestamp, or a plans file / inbox note id
     # whose mtime is the proof time.
     cadence = str(a.get("proof-cadence") or "")
-    cm = re.fullmatch(r"(\d+)(m|min|h|hour|hours|d|day|days)|(hourly|daily)", cadence)
-    if not cm:
-        return fail(f"proof-cadence {cadence!r} does not parse (want e.g. 30m, 1h, hourly, daily)")
-    if cm.group(3):
-        cadence_min = 60 if cm.group(3) == "hourly" else 1440
-    else:
-        cadence_min = int(cm.group(1)) * {"m": 1, "min": 1, "h": 60, "hour": 60,
-                                          "hours": 60, "d": 1440, "day": 1440,
-                                          "days": 1440}[cm.group(2)]
-    if cadence_min <= 0:
-        return fail(f"proof-cadence {cadence!r} is not positive")
+    # OPS-COMMS r7: cadence is a mint form only, at most daily; 36500d (or
+    # any longer/arbitrary span) defeats computed due-ness and refuses.
+    cadence_min = {"30m": 30, "1h": 60, "hourly": 60, "daily": 1440}.get(cadence)
+    if cadence_min is None:
+        return fail(f"proof-cadence {cadence!r} is not a mint form "
+                    "(want 30m, 1h, hourly or daily; at most daily)")
     now = parse_time(a.get("now"))
     if now is None:
         return fail(f"now {a.get('now')!r} is not a pinned timestamp; due-ness is computed, not asserted")
-    if now > dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=1):
+    wall_now = dt.datetime.now(dt.timezone.utc)
+    if now > wall_now + dt.timedelta(hours=1):
         return fail(f"now {a.get('now')!r} is in the future")
+    # OPS-COMMS r7: the pinned now is itself bound; a now older than the
+    # proof cadence (e.g. pinned in 2020, sealing proof_due no years
+    # later) is stale mint data, not a due-ness computation.
+    if now < wall_now - dt.timedelta(minutes=cadence_min):
+        return fail(f"now {a.get('now')!r} is stale: older than the proof "
+                    f"cadence {cadence} at check time; re-mint with a fresh now")
     lp = str(a.get("last-proof") or "")
     if not lp:
         return fail("last-proof not pinned to the checker")
@@ -1823,14 +1833,18 @@ def cmd_note(a):
     if a.get("exact-keys"):
         # r6: exact key set, each exactly once (leading whitespace counts, so
         # an indented duplicate refuses); extra status/banana keys refuse.
+        # OPS-COMMS r7: equals form only, no colon or spaced separators and
+        # no indentation (instance: OC-1 / instance = OC-1 refuse), the same
+        # shape the hour-plan and dispatch submit notes already enforce.
         want_keys = [k for k in a["exact-keys"].split(",") if k]
         got_keys = []
         for ln in text.splitlines():
             if not ln.strip():
                 continue
-            km = re.match(r"^\s*([a-z][a-z0-9_-]*)\s*[:=]\s*\S", ln)
+            km = re.fullmatch(r"([a-z][a-z0-9_-]*)=(\S+)", ln)
             if not km:
-                return fail(f"note line is not a key line: {ln.strip()!r}")
+                return fail(f"note line is not an exact equals-form key line: "
+                            f"{ln.strip()!r} (colon/spaced/indented forms refuse)")
             got_keys.append(km.group(1))
         if sorted(got_keys) != sorted(want_keys):
             return fail(f"note keys {got_keys} != exact key set {want_keys} "
@@ -3099,12 +3113,17 @@ def selftest():
     # comms: review planted ok / whitespace
     w("plans/hq/other/n-101.md", "question\n"); w("plans/hq/other/n-102.md", "question2\n")
     w("plans/hq/x.md", "evidence\n"); w("plans/job_instances/B-1.md", "job\n")
+    # r7: pinned now must be fresh (older than cadence refuses), so the
+    # honest fixtures pin now/last-proof relative to the real clock.
+    _cnow = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
     cbase = {"own-inbox": os.path.join(d, "plans/hq/own"),
              "other-inbox": os.path.join(d, "plans/hq/other"),
              "last-answered": "n-100", "genesis-id": "n-100", "proof-due": "no",
-             "proof-cadence": "hourly", "last-proof": "2026-01-01T00:00:00",
-             "now": "2026-01-01T00:30:00", "repo-root": d}
-    due = {"proof-due": "yes", "now": "2026-01-01T02:00:00"}
+             "proof-cadence": "hourly",
+             "last-proof": (_cnow - dt.timedelta(minutes=30)).isoformat(),
+             "now": _cnow.isoformat(), "repo-root": d}
+    due = {"proof-due": "yes",
+           "last-proof": (_cnow - dt.timedelta(hours=2)).isoformat()}
     os.makedirs(os.path.join(d, "plans/hq/own"), exist_ok=True)
     good_ans = ("n-101 fixed in plans/hq/x.md\nn-102 queued in plans/job_instances/B-1.md\n"
                 "last_answered: n-102\n")
@@ -3282,6 +3301,26 @@ def selftest():
           f"fix3: submit {label} refused (OPS-COMMS r6)")
     t(run(cmd_note, dict(nbase, record=w("plans/hq/own/banana.md", submit))) != 0,
       "fix3: submit banana.md filename unbound to instance refused (OPS-COMMS r6)")
+    # Noema OPS-COMMS r7 plants
+    t(run(cmd_comms, dict(cbase, record=w("plans/hq/own/r7a.md", good_ans),
+        **{"proof-cadence": "daily", "now": "2020-01-01T00:00:00",
+           "last-proof": "2019-12-31T12:00:00"})) != 0,
+      "fix4: stale pinned now 2020 with daily cadence proof_due no refused (OPS-COMMS r7)")
+    t(run(cmd_comms, dict(cbase, record=w("plans/hq/own/r7b.md", good_ans),
+        **{"proof-cadence": "36500d", "last-proof": "2020-01-01T00:00:00"})) != 0,
+      "fix4: cadence 36500d beyond daily mint forms refused (OPS-COMMS r7)")
+    w("plans/empty.md", "")
+    t(run(cmd_comms, dict(cbase, record=w("plans/hq/own/r7c.md",
+        "n-101 fixed and verified plans/empty.md\n"
+        "n-102 queued and verified plans/job_instances/B-1.md\nlast_answered: n-102\n"))) != 0,
+      "fix4: answer citing zero-byte plans/empty.md refused (OPS-COMMS r7)")
+    t(run(cmd_comms, dict(cbase, record=w("plans/hq/own/r7d.md",
+        good_ans + "channel-proof: landed plans/empty.md\n"), **due)) != 0,
+      "fix4: channel-proof citing zero-byte file refused (OPS-COMMS r7)")
+    for label, body in (("colon-form", submit.replace("=", ": ")),
+                        ("spaced-form", submit.replace("=", " = "))):
+        t(run(cmd_note, dict(nbase, record=w("plans/hq/own/OPS-C-1-submit.md", body))) != 0,
+          f"fix4: submit {label} key lines refused, equals only (OPS-COMMS r7)")
     # condense: review planted minutes: some / lesson: be careful
     inst_file("cinst", "C-1", lifecycle="DONE", own_minutes=7, estimated_minutes=5,
               done_at="2026-01-02T00:00:00")
