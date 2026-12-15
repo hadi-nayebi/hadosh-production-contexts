@@ -1,12 +1,12 @@
 # CONTEXT HUB — Section Zero (load this first)
 
-Updated 2026-12-14 20:12 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-13 01:07 EST.
+Updated 2026-12-14 20:28 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-13 01:07 EST.
 
 **One file system.** Every lane, chat, worker and Noema reads and writes context on ONE branch:
 `muse/sz-jobs`, folder `section-zero/jobs/plans/` ([open](https://github.com/hadi-nayebi/hadosh-production-contexts/tree/muse/sz-jobs/section-zero/jobs/plans)). Local copy: `~/workspace/section-zero/polish/plans/`.
 
 - Beat files: **217** + 6 alternates — `context/<BEAT>.md`, one per beat, every job appends there
-- Jobs: **7518** files — done 5169 · to review 11 · claimed 13 · pending 142 · deferred 1134 · blocked 2 · done-partial 1 · done-skip 1 · duplicate 146 · ineffective 1 · machine-checked 16 · no-change 1 · parked 295 · pending-redo 3 · redo 3 · retired 6 · review-failed 93 · reviewed-effective 11 · reviewed-ineffective 12 · reviewed-ineffective (redo row 6485 CTX-STYLE-ORPHAN-AUDIT-B056-B080-R) 1 · skipped 362 · superseded 82 · waiting-context 1 · withdrawn 12
+- Jobs: **7539** files — done 5176 · to review 12 · claimed 27 · pending 140 · deferred 1134 · blocked 2 · done-partial 1 · done-skip 1 · duplicate 146 · ineffective 1 · machine-checked 16 · no-change 1 · parked 295 · pending-redo 4 · redo 3 · retired 6 · review-failed 93 · reviewed-effective 11 · reviewed-ineffective 12 · reviewed-ineffective (redo row 6485 CTX-STYLE-ORPHAN-AUDIT-B056-B080-R) 1 · skipped 362 · superseded 82 · waiting-context 1 · withdrawn 12
 - Ready to plan: **120 / 217** beats · average completeness 55.7%
 - Noema findings folded in: 127 beat files have a `## NOEMA` section (raw, unreviewed)
 - Still open: Noema job docs shared on `muse/sz-noema-ctx` (836 text files only there, N-SHARE 19:29, head 8c45088 21:14) — OPEN: integrate into sz-jobs; B035 pulse change in tag `archive/muse-sz-noema-earlier-b031-035`; text files only on muse/sz-noema-ctx
@@ -87,13 +87,13 @@ Each lane writes ONLY to sz-jobs (via `context/jobcommit.py`), never to its own 
 |---|---|---|---|---|---|---|---|
 | 1 | Opening | B001–B008 | 8/8 | 91 | 8 | 0 | C3-MIGRATE-U01 (17:47) |
 | 2 | 1D | B009–B020 | 12/12 | 92 | 12 | 0 | C3-MIGRATE-U02 (17:01) |
-| 3 | 2D | B021–B035 | 15/15 | 92 | 15 | 0 | UPDF-U03-TRANSCRIPT-1913 (19:19) |
-| 4 | 3D | B036–B048 | 13/13 | 99 | 13 | 0 | FILM-U05-B049-PRINTS-RECALL (20:00) |
+| 3 | 2D | B021–B035 | 15/15 | 92 | 15 | 0 | C3-MIGRATE-U03 (20:26) |
+| 4 | 3D | B036–B048 | 13/13 | 99 | 13 | 0 | FILM-U04-PICTURE-B040-B042-R (20:17) |
 | 5 | Computer · local space | B049–B051 | 3/3 | 100 | 3 | 0 | FILM-U05-B051-ORBIT (20:03) |
 | 6 | Fan + 4th dimension | B052–B054 | 3/3 | 100 | 3 | 0 | FILM-U05-B052-SWING-ROOM (20:03) |
 | 7 | Boatness | B055–B055 | 1/1 | 100 | 1 | 0 | ESC-ANCHOR-ABSENT-0900 (09:32) |
-| 8 | Back to local space · purpose | B056–B064 | 9/9 | 100 | 9 | 0 | UPDF-U06-V5-SLOTCAM (19:15) |
-| 9 | House tour | B065–B077 | 12/12 | 100 | 12 | 0 | LAYER-B067-3 (20:10) |
+| 8 | Back to local space · purpose | B056–B064 | 9/9 | 100 | 9 | 0 | FILM-U05-B056-SECOND-PRINT (20:26) |
+| 9 | House tour | B065–B077 | 12/12 | 100 | 12 | 0 | LAYER-B067-3 (20:20) |
 | 10 | Sphere | B078–B082c | 9/9 | 100 | 9 | 0 | UPDF-NARR-U08-1843 (18:49) |
 | 11 | Back to a 13-arrow view → another space | B082d–B082d | 1/1 | 100 | 1 | 0 | ATOM-B082D-PULSE (12:31) |
 | 12 | Language space | B083–B094 | 17/17 | 100 | 17 | 0 | CAPTION-CPS-B0861-1843 (18:49) |
@@ -132,16 +132,16 @@ Last 20 commits on sz-jobs (cached 2026-12-13 01:07 EST):
 
 Recently finished locally:
 
-- 20:08 LAYER-B067-STUB-INFRAME-R (B067, done-unreviewed)
-- 20:07 CONVERGE-2005-1214 (B072, done)
-- 20:05 CTXREV-1943 (ALL, done)
-- 20:05 MANIFESTO-2000-1214 (ALL, done-unreviewed)
-- 20:03 FILM-U05-B051-ORBIT (B051, done)
-- 20:03 FILM-U05-B052-SWING-ROOM (B052, done)
-- 20:03 RENDER-STILL-U05-B052 (B052.1, done)
-- 20:02 GATE-COMM-MINTACKS-CONSUMER-1917 (ALL, done)
-- 20:02 ASSET-KIND-FIELD-1922 (GEN, done)
-- 20:01 SLOT-SCENE-CACHE-1950 (U06, done-unreviewed)
+- 20:28 ESC-ALARM-DASH-FLAG-20261214-1744-3 (ALL, done-unreviewed)
+- 20:27 ESC-ALARM-DASH-FLAG-20261214-1744-1 (ALL, done-unreviewed)
+- 20:21 FILM-STAGING-CUE-RENDER-2000 (B052.1, done-unreviewed)
+- 20:20 LAYER-B067-3 (B067, done-unreviewed)
+- 20:19 TLDR-2012-1214 (ALL, done-unreviewed)
+- 20:18 TLDR-1935-NOEMA-QUEUE (GEN, done-unreviewed)
+- 20:18 GATE-INBOX-ID-TAIL-1947 (ALL, done-unreviewed)
+- 20:18 GATE-REVIEWING-STAMP-2013 (ALL, done-unreviewed)
+- 20:17 FILM-U04-PICTURE-B040-B042-R (B040-B042, done-unreviewed)
+- 20:17 LAYER-B067-STUB-INFRAME-R (B067, done)
 
 ## Cross-project
 

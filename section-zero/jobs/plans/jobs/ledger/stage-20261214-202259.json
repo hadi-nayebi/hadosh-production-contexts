@@ -1,0 +1,29 @@
+[
+ {
+  "job_id": "LAYER-B067-3",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "LAYER-B067-3/done-unreviewed: B067 one continuous smooth camera move (close key 504.976->502.4, pull-back 1.32->3.9s, target centred so stub+origin in 390px frame)",
+  "files": [
+   "system/scenes/section-zero/b066-071.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "256a085681d49027e6c19449046ad2dc02cdbadc"
+ },
+ {
+  "job_id": "FILM-STAGING-CUE-RENDER-2000",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "FIX/done-unreviewed: cue anchor beat_end + text node + dict-form track keys + lazy variant build (row 60164)",
+  "files": [
+   "system/compiler/v2/player.js",
+   "system/capture/scene_sequence.py"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "256a085681d49027e6c19449046ad2dc02cdbadc"
+ }
+]

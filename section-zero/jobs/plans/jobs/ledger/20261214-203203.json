@@ -1,0 +1,147 @@
+[
+ {
+  "job_id": "FIX-STATS-LOSS-1827",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-STATS-LOSS-1827.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "FIX-STATS-LOSS-1827.md": [
+    0,
+    1266
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "restore C3 review block from STATS source; REFUSING names owner; jobstats surfaces refused regen; STATS 2377->2421 wrote both views",
+  "enqueued_at": 1797296526.8514028
+ },
+ {
+  "job_id": "CONVERGE-2005-1214",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B051.md",
+   "context/B052.md",
+   "context/B062.md",
+   "context/B068.md",
+   "context/B082.4.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/60204.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 16,
+  "beat_bytes": {
+   "B051.md": [
+    203421,
+    203873
+   ],
+   "B052.md": [
+    212703,
+    213169
+   ],
+   "B062.md": [
+    98507,
+    99222
+   ],
+   "B068.md": [
+    106589,
+    107197
+   ],
+   "B082.4.md": [
+    115252,
+    115785
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge 8 beat rows B072 closed, B050/B051/B052 eff-yes, B052.1 cue-blocked, B062/B068/B082.4 claim gate contradiction; lessons L-862/864-867; hub regen",
+  "enqueued_at": 1797296893.2647717
+ },
+ {
+  "job_id": "FILM-STAGING-CUE-RENDER-2000",
+  "author": "ravi",
+  "files": [
+   "context/reports/FILM-STAGING-CUE-RENDER-2000.md",
+   "jobs/ctx/59849.md",
+   "jobs/ctx/59896.md",
+   "jobs/ctx/60164.md"
+  ],
+  "lines_added": 90,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "FILM-STAGING-CUE-RENDER-2000.md": [
+    0,
+    1552
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: cue fix beat_end/text/dictkeys/lazy-variants + warm_png guard; B052.1+B040 frames rendered"
+  ],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "dispatcher end-of-run 20:24 mailbox + 59849/59896 re-claimed for next run",
+  "enqueued_at": 1797297747.263053
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-202259.json"
+  ],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 256a085 ledger (2 jobs)",
+  "enqueued_at": 1797297779.6898563
+ },
+ {
+  "job_id": "SYNC-MERGE-2032",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3279.md",
+   "jobs/ctx/39691.md",
+   "jobs/ctx/41731.md",
+   "jobs/ctx/45940.md",
+   "jobs/ctx/58358.md",
+   "jobs/ctx/58398.md",
+   "jobs/ctx/58906.md",
+   "jobs/ctx/59073.md",
+   "jobs/ctx/59153.md",
+   "jobs/ctx/59393.md",
+   "jobs/ctx/59567.md"
+  ],
+  "lines_added": 76,
+  "lines_removed": 31,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 11 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2032",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "hq/NOEMA_NEXT.md",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 916,
+  "lines_removed": 914,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
