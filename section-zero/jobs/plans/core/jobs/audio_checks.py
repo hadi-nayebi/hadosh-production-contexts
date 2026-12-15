@@ -63,8 +63,21 @@ class Usage(Exception):
 
 
 def load(path):
+    # UNIT-AUDIO-FEEL r6: duplicate JSON keys at every level sealed
+    # last-wins (pause 5.0 then 0.6, beat id banana then b1, listen
+    # render_sha256 zeros then real). Strict load everywhere.
+    def no_dup(pairs):
+        out = {}
+        for k, v in pairs:
+            if k in out:
+                raise ValueError(f"duplicate JSON key {k!r}")
+            out[k] = v
+        return out
+    def no_const(c):
+        raise ValueError(f"non-finite JSON constant {c}")
     try:
-        return json.load(open(path))
+        return json.load(open(path), object_pairs_hook=no_dup,
+                         parse_constant=no_const)
     except (OSError, ValueError) as e:
         raise Usage(f"unreadable {path}: {e}")
 
@@ -346,15 +359,99 @@ def cmd_link(unit, bid, manifest, eid, voice, take_root=None, lead=0.0, tail=0.0
     return errs
 
 
-def cmd_ready_unit(unit, silent_ok):
+TIME_KEYS_FEEL = {"starttime", "time", "at", "frame", "durationms", "t",
+                  "pauseafter", "timestamp", "start", "end"}
+# pauseAfterS is the renamed pause_after_s (r6); the exact legit key
+# pause_after_s itself is of course allowed.
+TIME_KEYS_EXACT = {"pauseAfterS", "pauseAfter", "startTime", "durationMs"}
+
+def _take_errs(b, take_root, label):
+    """Take identity/timing shape (UNIT-AUDIO-FEEL r6): relative take
+    inside take_root, non-zero real sha, unique timing agreement.
+    With take_root the real file hashes and probes to take_dur_s."""
     errs = []
-    for b in beats_of(load(unit)):
+    a = b.get("audio") if isinstance(b.get("audio"), dict) else {}
+    bid = b.get("id")
+    if "silent_s" in a:
+        if not num(a.get("silent_s")) or a["silent_s"] <= 0:
+            errs.append(f"beat {bid}: silent_s {a.get('silent_s')!r} not positive")
+        if num(b.get("dur_s")) and abs(b["dur_s"] - a.get("silent_s", -1)) > 0.15:
+            errs.append(f"beat {bid}: dur_s {b['dur_s']} != silent_s {a.get('silent_s')}")
+        return errs
+    take, sha, tdur = a.get("take"), a.get("take_sha256"), a.get("take_dur_s")
+    if not isinstance(take, str) or not take:
+        return [f"beat {bid}: no linked speech take"]
+    if os.path.isabs(take) or ".." in take.replace("\\", "/").split("/"):
+        errs.append(f"beat {bid}: take {take!r} escapes take_root")
+    if not SHA.match(str(sha or "")) or set(str(sha)) == {"0"}:
+        errs.append(f"beat {bid}: take_sha256 is not a real full sha256")
+    if not num(tdur) or tdur <= 0:
+        errs.append(f"beat {bid}: take_dur_s {tdur!r} not a positive number")
+    lead, tail = a.get("lead_s", 0), a.get("tail_s", 0)
+    if not num(lead) or not num(tail) or lead < 0 or tail < 0:
+        errs.append(f"beat {bid}: lead_s/tail_s not numbers >= 0")
+    elif num(tdur) and "dur_s" in b:
+        if not num(b["dur_s"]) or abs(b["dur_s"] - (lead + tdur + tail)) > 0.15:
+            errs.append(f"beat {bid}: dur_s {b.get('dur_s')!r} != lead+take_dur+tail "
+                        f"{lead + tdur + tail:.3f} (truncated/invented timing)")
+    if isinstance(b.get("text"), str) and b["text"].strip() \
+            and isinstance(a.get("transcript"), str) \
+            and a["transcript"] != b["text"]:
+        errs.append(f"beat {bid}: audio.transcript != beat text")
+    if take_root and not errs:
+        root = os.path.realpath(take_root)
+        tp = os.path.realpath(os.path.join(root, take))
+        if os.path.commonpath([root, tp]) != root:
+            errs.append(f"beat {bid}: take {take!r} escapes take_root")
+        elif not os.path.isfile(tp):
+            errs.append(f"beat {bid}: take file missing under take_root: {tp}")
+        elif hashlib.sha256(open(tp, "rb").read()).hexdigest() != sha:
+            errs.append(f"beat {bid}: real take file sha != take_sha256")
+        else:
+            measured = _probe_dur(tp)
+            if measured is None:
+                errs.append(f"beat {bid}: take does not probe as audio")
+            elif num(tdur) and abs(measured - tdur) > 0.15:
+                errs.append(f"beat {bid}: measured take duration {measured:.3f} != take_dur_s {tdur}")
+    return errs
+
+def _unit_shape_errs(doc, take_root=None):
+    errs = []
+    beats = beats_of(doc)
+    ids = [b.get("id") if isinstance(b, dict) else None for b in beats]
+    if len(set(ids)) != len(ids) or None in ids:
+        errs.append(f"duplicate or missing beat ids: {ids}")
+    def walk(x, path="unit"):
+        if isinstance(x, dict):
+            for k, v in x.items():
+                if k in TIME_KEYS_EXACT or \
+                        re.sub(r"[^a-z0-9]", "", k.lower()) in TIME_KEYS_FEEL:
+                    errs.append(f"{path}.{k} stores time under a renamed key")
+                walk(v, f"{path}.{k}")
+        elif isinstance(x, list):
+            for i, v in enumerate(x):
+                walk(v, f"{path}[{i}]")
+    walk(doc.get("unit") if isinstance(doc, dict) else {})
+    for b in beats:
+        if isinstance(b, dict):
+            errs += _take_errs(b, take_root, "unit")
+    return errs
+
+def cmd_ready_unit(unit, silent_ok, take_root=None):
+    doc = load(unit)
+    errs = []
+    ids = [b.get("id") if isinstance(b, dict) else None for b in beats_of(doc)]
+    for sid in sorted(silent_ok):
+        if sid not in ids:
+            errs.append(f"--silent-ok {sid!r} names no beat of this unit")
+    errs += _unit_shape_errs(doc, take_root)
+    for b in beats_of(doc):
         bid = b.get("id") if isinstance(b, dict) else None
-        if bid in silent_ok:
-            continue
         a = b.get("audio") if isinstance(b, dict) and isinstance(b.get("audio"), dict) else {}
-        if not a.get("take") or not SHA.match(str(a.get("take_sha256", ""))):
-            errs.append(f"beat {bid}: no linked speech take" + (" (silent_s, not named in --silent-ok)" if "silent_s" in a else ""))
+        if "silent_s" in a and bid not in silent_ok:
+            errs.append(f"beat {bid}: silent_s, not named in --silent-ok")
+        elif "silent_s" not in a and bid in silent_ok:
+            errs.append(f"beat {bid}: named silent-ok but carries a speech take")
     return errs
 
 
@@ -375,9 +472,18 @@ def _probe_dur(path):
         return None
 
 
-def cmd_pauses(before, after, lo, hi, listen):
+def cmd_pauses(before, after, lo, hi, listen, before_sha256=None,
+               instance=None, unit_id=None, take_root=None):
     B, A = load(before), load(after)
     errs = []
+    # r6: before snapshot binds to the minted source sha; a fabricated
+    # before file with invented old pauses sealed before.
+    if before_sha256:
+        real = hashlib.sha256(open(before, "rb").read()).hexdigest()
+        if real != before_sha256:
+            errs.append("before snapshot sha256 != minted source sha (fabricated before)")
+    errs += _unit_shape_errs(B, take_root)
+    errs += _unit_shape_errs(A, take_root)
     bb, ab = beats_of(B), beats_of(A)
     if [x.get("id") for x in bb] != [x.get("id") for x in ab]:
         return ["beat ids or order changed between before and after"]
@@ -401,6 +507,16 @@ def cmd_pauses(before, after, lo, hi, listen):
     L = load(listen)
     if not isinstance(L, dict):
         return errs + ["listen record is not an object"]
+    # r6: exact listen record bound to this instance and unit; extra
+    # banana/winner/wrong-instance/wrong-unit keys sealed before.
+    if set(L) != {"instance", "unit", "render", "render_sha256",
+                  "render_dur_s", "seams"}:
+        errs.append(f"listen keys {sorted(L)} != exact instance/unit/render/"
+                    "render_sha256/render_dur_s/seams")
+    if instance is not None and L.get("instance") != instance:
+        errs.append(f"listen instance {L.get('instance')!r} != {instance!r}")
+    if unit_id is not None and L.get("unit") != unit_id:
+        errs.append(f"listen unit {L.get('unit')!r} != {unit_id!r}")
     rp = L.get("render")
     if not isinstance(rp, str) or not os.path.isfile(rp):
         errs.append(f"listen: render file missing: {rp!r}")
@@ -421,14 +537,20 @@ def cmd_pauses(before, after, lo, hi, listen):
         bid = b.get("id"); s = by.pop(bid, None)
         if s is None:
             errs.append(f"listen: no seam recorded after {bid}"); continue
+        if set(s) != {"after", "verdict", "old", "new", "why"}:
+            errs.append(f"listen: seam {bid} keys {sorted(s)} != exact after/verdict/old/new/why")
         old, new = pv(bb[i]), pv(b)
-        if s.get("old") != old or s.get("new") != new:
+        # r6: strict numeric old/new; seam new true against pause 1.0
+        # sealed because bool equals 1.
+        if not (num(s.get("new")) and (s.get("old") is None or num(s.get("old")))):
+            errs.append(f"listen: seam {bid} old/new {s.get('old')!r}/{s.get('new')!r} not strict numbers")
+        elif s.get("old") != old or s.get("new") != new:
             errs.append(f"listen: seam {bid} old/new {s.get('old')!r}/{s.get('new')!r} != real {old!r}/{new!r}")
         want = "kept" if old == new else "changed"
         if s.get("verdict") != want:
             errs.append(f"listen: seam {bid} verdict {s.get('verdict')!r}, real diff says {want}")
-        if want == "changed" and distinct_words(s.get("why", "")) < 3:
-            errs.append(f"listen: seam {bid} changed without a why of >= 3 distinct words")
+        if distinct_words(s.get("why", "")) < 3:
+            errs.append(f"listen: seam {bid} without a why of >= 3 distinct words")
     for k in by:
         errs.append(f"listen: seam after {k!r} is not a non-last beat of this unit")
     return errs
@@ -438,7 +560,11 @@ def cmd_render(unit, take_root, out):
     """Audio-only unit render from compartments/3 timing (beat dur = dur_s or lead+take+tail, silent_s;
     open(next) = open + dur + pause_after_s). Prints the layout and the rendered duration."""
     t, inputs, filt, errs = 0.0, [], [], []
-    for b in beats_of(load(unit)):
+    doc = load(unit)
+    shape = _unit_shape_errs(doc, take_root)
+    if shape:
+        return shape
+    for b in beats_of(doc):
         a = b.get("audio") if isinstance(b.get("audio"), dict) else {}
         pause = a.get("pause_after_s", 0) or 0
         if not num(pause): return [f"beat {b.get('id')}: pause_after_s {pause!r} not a number"]
@@ -465,6 +591,62 @@ def cmd_render(unit, take_root, out):
                       "render_dur_s": round(_probe_dur(out) or 0, 3), "expected_dur_s": round(t, 3)}))
     return []
 
+
+def cmd_feel_note(note, instance, listen):
+    """Strict known-key submit note (UNIT-AUDIO-FEEL r6): heading/
+    table/checkbox/zero-width duplicate seams_changed, heading FAILED
+    result, table render_sha256, FAILED/negated/banana results,
+    status FAILED and extra banana sealed before. Counts and sha
+    bind to the listen record; filename binds to the instance."""
+    if not note or not os.path.isfile(note):
+        return [f"note {note!r} missing"]
+    if os.path.basename(note) != f"{instance}-submit.md":
+        return [f"note filename {os.path.basename(note)!r} != {instance}-submit.md"]
+    ls = [l.rstrip("\n") for l in open(note, encoding="utf-8")]
+    keys = ("instance", "seams_changed", "seams_kept", "render_sha256", "result")
+    errs, vals = [], {}
+    for l in ls:
+        if not l.strip():
+            continue
+        m = re.fullmatch(r"(instance|seams_changed|seams_kept|render_sha256|result): (\S.*)", l)
+        if not m:
+            errs.append(f"note carries unknown/contradictory line: {l!r}")
+        elif m.group(1) in vals:
+            errs.append(f"note duplicate key {m.group(1)}")
+        else:
+            vals[m.group(1)] = m.group(2).strip()
+    for k in keys:
+        if k not in vals:
+            errs.append(f"note {k}: line missing")
+    if errs:
+        return errs
+    if vals["instance"] != instance:
+        errs.append(f"note instance {vals['instance']!r} != {instance!r}")
+    try:
+        L = load(listen)
+        seams = L["seams"]
+        changed = sum(1 for x in seams if x.get("verdict") == "changed")
+        kept = sum(1 for x in seams if x.get("verdict") == "kept")
+    except Exception as e:
+        return errs + [f"listen record unreadable/strict JSON refused: {e}"]
+    if vals["seams_changed"] != str(changed):
+        errs.append(f"note seams_changed {vals['seams_changed']!r} != listen {changed}")
+    if vals["seams_kept"] != str(kept):
+        errs.append(f"note seams_kept {vals['seams_kept']!r} != listen {kept}")
+    if vals["render_sha256"] != L.get("render_sha256"):
+        errs.append("note render_sha256 != listen render_sha256")
+    res = vals["result"]
+    if re.search(r"(?i)\b(failed|fail|failure|error|blocked|nothing)\b", res):
+        errs.append(f"note result {res!r} reports failure on a submit note")
+    elif re.search(r"(?i)\b(not|no|never|without)\s+(?:\w+\s+)?"
+                   r"(tuned|listened|done|checked|sealed|submitted)\b", res):
+        errs.append(f"note result {res!r} is a negated result")
+    elif not re.search(r"(?i)\b(tuned|listened|done|checked|sealed|submitted|"
+                       r"complete|completed|passed|verified|recorded)\b", res):
+        errs.append(f"note result {res!r} is not a positive result line")
+    if distinct_words(res) < 3:
+        errs.append("note result has fewer than 3 distinct words")
+    return errs
 
 # ----------------------------------------------------------------- selftest
 def selftest():
@@ -618,9 +800,9 @@ def selftest():
     rsha = hashlib.sha256(open(rend, "rb").read()).hexdigest()
     def lis(seams, render=rend, rs=None, rd=3.0):
         p = os.path.join(d, f"l{next(seq)}.json")
-        json.dump({"render": render, "render_sha256": rs or rsha, "render_dur_s": rd, "seams": seams}, open(p, "w")); return p
+        json.dump({"instance": "I-1", "unit": "u1", "render": render, "render_sha256": rs or rsha, "render_dur_s": rd, "seams": seams}, open(p, "w")); return p
     bef = pu(0.3, 0.3)
-    S = lambda a, v, o, nw, why="": {"after": a, "verdict": v, "old": o, "new": nw, "why": why}
+    S = lambda a, v, o, nw, why="rhythm sits right here": {"after": a, "verdict": v, "old": o, "new": nw, "why": why}
     good_l = lis([S("b1", "changed", 0.3, 0.6, "lands too soon after question"), S("b2", "kept", 0.3, 0.3)])
     t(cmd_pauses(bef, pu(0.6, 0.3), 0.0, 2.0, good_l) == [], "good pause change with listen record accepted")
     t(cmd_pauses(bef, pu(30, 30), 0.0, 2.0, lis([S("b1", "changed", 0.3, 30, "a b c"), S("b2", "changed", 0.3, 30, "a b c")])) != [],
@@ -647,19 +829,95 @@ def selftest():
     last0 = pu(0.3, 0.3); dd = json.load(open(last0)); dd["unit"]["beats"][2]["audio"]["pause_after_s"] = 0; json.dump(dd, open(last0, "w"))
     t(cmd_pauses(bef, last0, 0.0, 2.0, lis([S("b1", "kept", 0.3, 0.3), S("b2", "kept", 0.3, 0.3)])) != [], "last-beat pause_after_s 0 refused (UNIT-AUDIO-FEEL r5)")
     ru = os.path.join(d, "ru.json")
-    json.dump({"unit": {"beats": [{"id": "b1", "audio": dict(good_audio, take="r.wav", take_dur_s=3.0, pause_after_s=0.5)},
+    json.dump({"unit": {"beats": [{"id": "b1", "audio": dict(good_audio, take="r.wav", take_sha256=rsha, take_dur_s=3.0, pause_after_s=0.5)},
                                   {"id": "b2", "audio": {"silent_s": 1.0}}]}}, open(ru, "w"))
     import contextlib, io
     with contextlib.redirect_stdout(io.StringIO()) as so:
         rr = cmd_render(ru, d, os.path.join(d, "out.wav"))
     t(rr == [] and abs(json.loads(so.getvalue())["render_dur_s"] - 4.7) < 0.05, "render lays out take + pause + silent beat (4.7 s)")
-    json.dump({"unit": {"beats": [{"id": "b1", "audio": dict(good_audio, take="r.wav", take_dur_s=3.0, pause_after_s=0.5)},
-                                  {"id": "b2", "audio": dict(good_audio, take="r.wav", take_dur_s=3.0)}]}}, open(ru, "w"))
+    json.dump({"unit": {"beats": [{"id": "b1", "audio": dict(good_audio, take="r.wav", take_sha256=rsha, take_dur_s=3.0, pause_after_s=0.5)},
+                                  {"id": "b2", "audio": dict(good_audio, take="r.wav", take_sha256=rsha, take_dur_s=3.0)}]}}, open(ru, "w"))
     with contextlib.redirect_stdout(io.StringIO()) as so:
         rr = cmd_render(ru, d, os.path.join(d, "out3.wav"))
     t(rr == [] and abs(json.loads(so.getvalue())["render_dur_s"] - 6.9) < 0.05, "render lays out two takes (+0.2 tail each) + pause (6.9 s)")
     json.dump({"unit": {"beats": [{"id": "b1", "audio": {"take": "none.wav"}}]}}, open(ru, "w"))
     t(cmd_render(ru, d, os.path.join(d, "out2.wav")) != [], "render refuses a missing take file")
+
+    # UNIT-AUDIO-FEEL r6 plants
+    dup_p = os.path.join(d, "dup.json")
+    open(dup_p, "w").write('{"unit": {"beats": [{"id": "b1", "audio": '
+                           '{"pause_after_s": 5.0, "pause_after_s": 0.6}}]}}')
+    try:
+        load(dup_p); dup_ok = False
+    except Usage:
+        dup_ok = True
+    t(dup_ok, "r6: duplicate JSON pause_after_s refused")
+    fab = pu(0.9, 0.9)
+    fab_l = lis([S("b1", "changed", 0.9, 0.6, "lands too soon here"), S("b2", "kept", 0.3, 0.3)])
+    bef_sha = hashlib.sha256(open(bef, "rb").read()).hexdigest()
+    t(cmd_pauses(fab, pu(0.6, 0.3), 0.0, 2.0, fab_l, before_sha256=bef_sha) != [],
+      "r6: fabricated before snapshot refused by minted source sha")
+    t(cmd_pauses(bef, pu(0.6, 0.3), 0.0, 2.0, good_l, before_sha256=bef_sha,
+                 instance="I-1", unit_id="u1") == [],
+      "r6: honest before-sha/instance/unit bound pauses accepted")
+    bad_l = lis([S("b1", "changed", 0.3, 0.6, "lands too soon here"), S("b2", "kept", 0.3, 0.3)])
+    lj = json.load(open(bad_l)); lj["banana"] = 1; json.dump(lj, open(bad_l, "w"))
+    t(cmd_pauses(bef, pu(0.6, 0.3), 0.0, 2.0, bad_l) != [],
+      "r6: listen extra banana key refused")
+    lj = json.load(open(good_l)); lj["instance"] = "WRONG"; json.dump(lj, open(bad_l, "w"))
+    t(cmd_pauses(bef, pu(0.6, 0.3), 0.0, 2.0, bad_l, instance="I-1") != [],
+      "r6: listen wrong instance refused")
+    seam_bool = lis([{"after": "b1", "verdict": "changed", "old": 0.3, "new": True,
+                      "why": "lands too soon here"}, S("b2", "kept", 0.3, 0.3)])
+    t(cmd_pauses(bef, pu(1.0, 0.3), 0.0, 2.0, seam_bool) != [],
+      "r6: seam new true against pause 1.0 refused")
+    seam_extra = lis([dict(S("b1", "changed", 0.3, 0.6, "lands too soon here"), banana=1),
+                      S("b2", "kept", 0.3, 0.3, why="banana")])
+    t(cmd_pauses(bef, pu(0.6, 0.3), 0.0, 2.0, seam_extra) != [],
+      "r6: seam extra key and kept why banana refused")
+    zero_u = unit(dict(good_audio, take_sha256="0" * 64,
+                       words={"take_sha256": "0" * 64, "items": items}))
+    t(cmd_ready_unit(zero_u, {"b0"}) != [], "r6: ready-unit all-zero take_sha256 refused")
+    esc_u = unit(dict(good_audio, take="../outside.wav"))
+    t(cmd_ready_unit(esc_u, {"b0"}) != [], "r6: ready-unit take escaping take_root refused")
+    t(cmd_ready_unit(unit(good_audio), {"banana"}) != [],
+      "r6: ready-unit silent-ok banana id refused")
+    dup_beat = pu(0.3, 0.3); dd = json.load(open(dup_beat))
+    dd["unit"]["beats"][1]["id"] = "b1"; json.dump(dd, open(dup_beat, "w"))
+    t(cmd_pauses(bef, dup_beat, 0.0, 2.0, good_l) != [],
+      "r6: duplicate beat id refused")
+    trunc = pu(0.6, 0.3); dd = json.load(open(trunc))
+    dd["unit"]["beats"][0]["dur_s"] = 0.01; json.dump(dd, open(trunc, "w"))
+    t(cmd_pauses(bef, trunc, 0.0, 2.0, good_l) != [],
+      "r6: dur_s 0.01 truncating the take refused")
+    baddur = pu(0.6, 0.3); dd = json.load(open(baddur))
+    dd["unit"]["beats"][0]["audio"]["take_dur_s"] = 999; json.dump(dd, open(baddur, "w"))
+    t(cmd_pauses(bef, baddur, 0.0, 2.0, good_l) != [],
+      "r6: take_dur_s 999 refused")
+    timed = pu(0.6, 0.3); dd = json.load(open(timed))
+    dd["unit"]["beats"][0]["start_time"] = 4; json.dump(dd, open(timed, "w"))
+    t(cmd_pauses(bef, timed, 0.0, 2.0, good_l) != [],
+      "r6: stored start_time refused")
+    fn = os.path.join(d, "I-1-submit.md")
+    note_ok = (f"instance: I-1\nseams_changed: 1\nseams_kept: 1\n"
+               f"render_sha256: {rsha}\nresult: pauses tuned by ear done\n")
+    open(fn, "w").write(note_ok)
+    t(cmd_feel_note(fn, "I-1", good_l) == [], "r6: honest feel-note accepted")
+    for extra in ("## seams_changed: 999\n", "| seams_changed | 999 |\n",
+                  "- [ ] seams_changed: 999\n", "seams_changed\u200b: 999\n",
+                  "## result: FAILED\n", "| render_sha256 | deadbeef |\n",
+                  "status: FAILED\n", "banana: split\n", "the work FAILED\n"):
+        open(fn, "w").write(note_ok + extra)
+        t(cmd_feel_note(fn, "I-1", good_l) != [],
+          f"r6: feel-note strict refuses {extra.strip()!r}")
+    for res in ("FAILED nothing tuned today", "banana orange grape",
+                "not tuned not listened not done"):
+        open(fn, "w").write(note_ok.replace("pauses tuned by ear done", res))
+        t(cmd_feel_note(fn, "I-1", good_l) != [],
+          f"r6: feel-note result {res!r} refused")
+    open(os.path.join(d, "banana.md"), "w").write(note_ok)
+    t(cmd_feel_note(os.path.join(d, "banana.md"), "I-1", good_l) != [],
+      "r6: feel-note banana.md refused")
     print(f"audio_checks selftest {ok}/{n}")
     return 0 if ok == n else 1
 
@@ -691,11 +949,17 @@ def main(a):
                             float(opt(a, "--lead-max")) if opt(a, "--lead-max") is not None else None,
                             float(opt(a, "--tail-max")) if opt(a, "--tail-max") is not None else None)
         elif len(a) >= 2 and a[0] == "ready-unit":
-            errs = cmd_ready_unit(a[1], set(filter(None, (opt(a, "--silent-ok", "") or "").split(","))))
+            errs = cmd_ready_unit(a[1], set(filter(None, (opt(a, "--silent-ok", "") or "").split(","))),
+                                  opt(a, "--take-root"))
         elif len(a) >= 2 and a[0] == "render":
             errs = cmd_render(a[1], opt(a, "--take-root"), opt(a, "--out"))
         elif len(a) >= 3 and a[0] == "pauses":
-            errs = cmd_pauses(a[1], a[2], float(opt(a, "--min")), float(opt(a, "--max")), opt(a, "--listen"))
+            errs = cmd_pauses(a[1], a[2], float(opt(a, "--min")), float(opt(a, "--max")),
+                              opt(a, "--listen"), opt(a, "--before-sha256"),
+                              opt(a, "--instance"), opt(a, "--unit"),
+                              opt(a, "--take-root"))
+        elif len(a) >= 2 and a[0] == "feel-note":
+            errs = cmd_feel_note(a[1], opt(a, "--instance"), opt(a, "--listen"))
         else:
             print(__doc__); return 2
     except (Usage, TypeError, ValueError) as e:

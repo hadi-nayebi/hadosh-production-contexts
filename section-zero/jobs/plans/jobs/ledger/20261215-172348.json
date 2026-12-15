@@ -1,0 +1,219 @@
+[
+ {
+  "job_id": "FIX-1719i",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1719i.md",
+   "core/jobs/asset_checks.py",
+   "core/jobs/review_checks.py",
+   "job_types/_claims/locks/REV-ROW.fix.v4.lock",
+   "job_types/_writer/specs_ravi_revrow_fix2_r5.json",
+   "job_types/review/REV-ROW.md",
+   "jobs/ctx/FIX-1719i.md"
+  ],
+  "deletes": [],
+  "lines_added": 850,
+  "lines_removed": 147,
+  "beat_bytes": {
+   "FIX-1719i.md": [
+    0,
+    101
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "REV-ROW v5 owner fix Noema r5",
+  "enqueued_at": 1797373202.4016607
+ },
+ {
+  "job_id": "FIX-1719j",
+  "author": "ravi",
+  "files": [
+   "context/STANDARDS.draft.json",
+   "context/reports/FIX-1719j.md",
+   "core/jobs/asset_checks.py",
+   "core/jobs/jobs.py",
+   "core/jobs/review_checks.py",
+   "core/jobs/scene_check.py",
+   "job_types/_claims/locks/SCENE-FILL.fix.v5.lock",
+   "job_types/_writer/specs_ravi_scenefill_fix3_r4.json",
+   "job_types/json/SCENE-FILL.md",
+   "jobs/ctx/FIX-1719j.md"
+  ],
+  "deletes": [],
+  "lines_added": 1009,
+  "lines_removed": 696,
+  "beat_bytes": {
+   "FIX-1719j.md": [
+    0,
+    100
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "SCENE-FILL v6 owner fix Noema r4",
+  "enqueued_at": 1797373212.482802
+ },
+ {
+  "job_id": "FIX-1719k",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1719k.md",
+   "core/jobs/asset_checks.py",
+   "core/jobs/review_checks.py",
+   "job_types/_claims/locks/SCHEMA-DIAGNOSE.fix.v5.lock",
+   "job_types/_writer/specs_ravi_schemadiagnose_fix4_r4.json",
+   "job_types/json/SCHEMA-DIAGNOSE.md",
+   "jobs/ctx/FIX-1719k.md"
+  ],
+  "deletes": [],
+  "lines_added": 104,
+  "lines_removed": 14,
+  "beat_bytes": {
+   "FIX-1719k.md": [
+    0,
+    101
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "SCHEMA-DIAGNOSE v6 owner fix Noema r4",
+  "enqueued_at": 1797373215.724833
+ },
+ {
+  "job_id": "TLDR-1702e",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1702e.md",
+   "hq/inbox_ravi/r-842.md",
+   "jobs/ctx/TLDR-1702e.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "TLDR-1702e.md": [
+    0,
+    58
+   ]
+  },
+  "steps": [],
+  "stage": "note",
+  "status": "done",
+  "what": "wake1702 consolidated note r-842",
+  "enqueued_at": 1797373219.6076272
+ },
+ {
+  "job_id": "FIX-1719l",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1719l.md",
+   "core/jobs/asset_checks.py",
+   "core/jobs/audio_checks.py",
+   "core/jobs/jobs.py",
+   "job_types/_claims/locks/UNIT-AUDIO-FEEL.fix.v7.lock",
+   "job_types/_writer/specs_ravi_audiofeel_fix5_r6.json",
+   "job_types/json/UNIT-AUDIO-FEEL.md",
+   "jobs/ctx/FIX-1719l.md"
+  ],
+  "deletes": [],
+  "lines_added": 416,
+  "lines_removed": 31,
+  "beat_bytes": {
+   "FIX-1719l.md": [
+    0,
+    97
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "UNIT-AUDIO-FEEL v8 owner fix Noema r6",
+  "enqueued_at": 1797373219.8017397
+ },
+ {
+  "job_id": "FIX-1720m",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1720m.md",
+   "core/jobs/asset_checks.py",
+   "core/jobs/container_checks.py",
+   "core/jobs/instance_checks.py",
+   "core/jobs/json_checks.py",
+   "job_types/_claims/locks/UNIT-AUDIO-PASS.fix.v6.lock",
+   "job_types/_writer/specs_ravi_unitaudiopass_fix1701_r4.json",
+   "job_types/json/UNIT-AUDIO-PASS.md",
+   "jobs/ctx/FIX-1720m.md"
+  ],
+  "deletes": [],
+  "lines_added": 787,
+  "lines_removed": 109,
+  "beat_bytes": {
+   "FIX-1720m.md": [
+    0,
+    685
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "UNIT-AUDIO-PASS v7 owner fix Noema r4",
+  "enqueued_at": 1797373284.5561314
+ },
+ {
+  "job_id": "FIX-1720n",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1720n.md",
+   "core/jobs/container_checks.py",
+   "job_types/_claims/locks/UNIT-CREATE.fix.v7.lock",
+   "job_types/_writer/specs_ravi_unitcreate_fix1701_r6.json",
+   "job_types/json/UNIT-CREATE.md",
+   "jobs/ctx/FIX-1720n.md"
+  ],
+  "deletes": [],
+  "lines_added": 159,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "FIX-1720n.md": [
+    0,
+    605
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "UNIT-CREATE v8 owner fix Noema r6",
+  "enqueued_at": 1797373292.2142327
+ },
+ {
+  "job_id": "FIX-1720o",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1720o.md",
+   "core/jobs/asset_checks.py",
+   "core/jobs/stamp_check.py",
+   "job_types/_claims/locks/UNIT-FINAL100.fix.v5.lock",
+   "job_types/_writer/specs_ravi_unitfinal100_fix1701_r5.json",
+   "job_types/json/UNIT-FINAL100.md",
+   "jobs/ctx/FIX-1720o.md"
+  ],
+  "deletes": [],
+  "lines_added": 384,
+  "lines_removed": 49,
+  "beat_bytes": {
+   "FIX-1720o.md": [
+    0,
+    617
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "UNIT-FINAL100 v6 owner fix Noema r5",
+  "enqueued_at": 1797373294.2315671
+ }
+]

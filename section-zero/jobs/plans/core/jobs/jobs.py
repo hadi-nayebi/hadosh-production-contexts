@@ -57,7 +57,35 @@ def read(path):
     t = open(path).read()
     m = re.match(r"^---\n(.*?)\n---\n?(.*)$", t, re.S)
     if not m: raise SystemExit(f"{path}: no front matter")
+    # SCENE-FILL r4 / UNIT-AUDIO-FEEL r6: duplicate YAML front-matter
+    # keys (target_files/target_paths narrow-then-wide) sealed
+    # last-wins. Refuse duplicates at any level, block/flow/quoted.
+    dupes = []
+    def walk(node):
+        if isinstance(node, yaml.MappingNode):
+            seen = set()
+            for k, v in node.value:
+                kv = getattr(k, "value", None)
+                if kv in seen: dupes.append(kv)
+                seen.add(kv); walk(k); walk(v)
+        elif isinstance(node, yaml.SequenceNode):
+            for v in node.value: walk(v)
+    node = yaml.compose(m.group(1))
+    if node is not None: walk(node)
+    if dupes: raise SystemExit(f"{path}: duplicate front-matter keys {dupes}")
     return yaml.safe_load(m.group(1)) or {}, m.group(2)
+
+def _strict_json(path):
+    """Duplicate keys at any level and non-finite constants refuse
+    (SCENE-FILL r4 / UNIT-AUDIO-FEEL r6 diff-scope last-wins)."""
+    def no_dup(pairs):
+        out = {}
+        for k, v in pairs:
+            if k in out: raise ValueError(f"duplicate JSON key {k!r} in {path}")
+            out[k] = v
+        return out
+    def no_const(c): raise ValueError(f"non-finite JSON constant {c} in {path}")
+    return json.load(open(path), object_pairs_hook=no_dup, parse_constant=no_const)
 
 def write(path, fm, body):
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -291,7 +319,10 @@ def _ptrs(a, b, base=""):
             if i >= len(a): yield q, "add"
             elif i >= len(b): yield q, "remove"
             else: yield from _ptrs(a[i], b[i], q)
-    elif a != b: yield base or "/", "change"
+    elif a != b or isinstance(a, bool) != isinstance(b, bool):
+        # UNIT-AUDIO-FEEL r6: before pause 1 -> after true was
+        # invisible because bool equals 1.
+        yield base or "/", "change"
 
 def _inside(ptr, allowed):
     for a in allowed:
@@ -309,8 +340,11 @@ def check(iid, changed, before_dir=None, after_dir=None):
         for f in want & got:
             if not f.endswith(".json"): continue
             bp, ap = os.path.join(before_dir, f), os.path.join(after_dir, f)
-            a = json.load(open(bp)) if os.path.exists(bp) else {}
-            b = json.load(open(ap))
+            try:
+                a = _strict_json(bp) if os.path.exists(bp) else {}
+                b = _strict_json(ap)
+            except ValueError as e:
+                errs.append(str(e)); continue
             for ptr, kind in _ptrs(a, b):
                 if kind == "change" and not _inside(ptr, allowed + create): errs.append(f"{f}{ptr}: changed outside target_paths")
                 if kind in ("add", "remove") and not _inside(ptr, create): errs.append(f"{f}{ptr}: key {kind} not allowed (FILL/LINK never add/remove keys)")
@@ -443,6 +477,18 @@ def selftest():
     pf = read(inst_path("P3"))[0]; c = pf["deliverables"][0]["check"]
     assert "<" not in c and "--i P3" in c and "$BEFORE_DIR" in c and "resolve" not in pf; ok += 1     # resolved verbatim
     ok += quoting_selftest(d, base)
+    # SCENE-FILL r4 / UNIT-AUDIO-FEEL r6: duplicate JSON/YAML, bool diff
+    json.dump({"beats": [{"text": "b", "audio": 1}]}, open(os.path.join(bd, "u.json"), "w"))
+    open(os.path.join(ad, "u.json"), "w").write(
+        '{"beats": [{"text": "x", "text": "b", "audio": 1}]}')
+    assert any("duplicate JSON key" in e for e in check("A", ["u.json"], bd, ad)); ok += 1
+    json.dump({"beats": [{"text": "b", "audio": 1}]}, open(os.path.join(bd, "u.json"), "w"))
+    json.dump({"beats": [{"text": "b", "audio": True}]}, open(os.path.join(ad, "u.json"), "w"))
+    assert any("outside" in e for e in check("A", ["u.json"], bd, ad)); ok += 1
+    dup_inst = os.path.join(INST, "DUP.md")
+    open(dup_inst, "w").write("---\ninstance_id: DUP\ntarget_paths: [/x]\n"
+                              "target_paths: [/]\n---\n")
+    ok += expect_fail(read, dup_inst)
     shutil.rmtree(d); print(f"selftest PASS {ok}/{ok}")
 
 def quoting_selftest(d, base):

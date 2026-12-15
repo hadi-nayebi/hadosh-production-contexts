@@ -129,14 +129,18 @@ def cmd_len(f, p, op, n):
 
 
 def cmd_eq(f, p, v):
+    # UNIT-AUDIO-PASS r4: duplicate audio_line_status/unit keys sealed
+    # last-wins through eq; strict load and type-sensitive equality
+    # (true != 1, 100.0 != 100).
     try:
-        got = resolve(json.load(open(f)), p)
-    except KeyError as e:
+        got = resolve(_strict_json(f), p)
+    except (KeyError, ValueError, OSError) as e:
         print(f'eq {f}#{p}: {e}'); return 1
     try: want = json.loads(v)
     except ValueError: want = v
-    if got != want: print(f'eq {f}#{p}: {got!r} != {want!r}')
-    return 0 if got == want else 1
+    same = type(got) is type(want) and got == want
+    if not same: print(f'eq {f}#{p}: {got!r} != {want!r}')
+    return 0 if same else 1
 
 
 def _diff_paths(a, b, path=''):
@@ -1073,6 +1077,11 @@ def selftest():
     json.dump({'video': {'units': ['unit-01.json']}}, open(f, 'w'))
     assert cmd_eq(f, '/video/units/0', 'unit-01.json') == 0; ok += 1
     assert cmd_eq(f, '/video/units/0', 'unit-02.json') == 1; ok += 1      # planted: wrong pointer value
+    _dup = os.path.join(d, 'dup_eq.json'); open(_dup, 'w').write('{"unit":{"audio_line_status":"failed","audio_line_status":"done"}}')
+    assert cmd_eq(_dup, '/unit/audio_line_status', 'done') == 1; ok += 1  # planted: duplicate keys last-wins
+    _bool = os.path.join(d, 'bool_eq.json'); open(_bool, 'w').write('{"unit":{"flag":true,"n":100.0}}')
+    assert cmd_eq(_bool, '/unit/flag', '1') == 1; ok += 1                 # planted: true == 1
+    assert cmd_eq(_bool, '/unit/n', '100') == 1; ok += 1                  # planted: 100.0 == 100
     g = os.path.join(d, 'g.json')
     json.dump({'beats': [{'asset': 'a1', 'off': -0.02}, {'asset': 'a2'}]}, open(f, 'w'))
     json.dump({'beats': [{'asset': 'a9', 'off': -0.02}, {'asset': 'a2'}]}, open(g, 'w'))

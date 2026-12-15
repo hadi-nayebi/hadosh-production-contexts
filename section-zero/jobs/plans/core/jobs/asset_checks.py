@@ -588,25 +588,52 @@ def _vals(path):
 # evaded the r6 parser. Keys fold case, hyphens and spaces to underscores.
 _KEY_NAME = r"[A-Za-z_][\w-]*(?: [A-Za-z_][\w-]*)*"
 _KEY_PREFIX = (r"^\s*(?:>\s*)*(?:#{1,6}\s+)?"
-               r"(?:[-*+]\s+(?:\[[ xX]\]\s+)?|\d+[.)]\s+|\[[ xX]\]\s+)?\s*")
+               r"(?:[-*+]\s+(?:\[[ xX]\]\s+)?|\d+[.)]\s+|\[[ xX]\]\s+)?\s*(?:\|\s*)?")
+# BL-LIGHT-CAMERA r10: repeated/mixed decoration (~~_score_~~:, **_score_**:,
+# ___score___:, ~score~:) and a table cell carrying its own colon
+# ("| score: 10 |") evaded the single-marker scan.
+_KEY_DECOR = r"(?:\*\*|__|~~|\*|_|~|\`|\"|')*"
 _KEY_LINE = re.compile(
     _KEY_PREFIX +
-    r"(?:\*\*|__|~~|\*|_|\`|\"|')?(" + _KEY_NAME + r")(?:\*\*|__|~~|\*|_|\`|\"|')?\s*[:=\uff1a]\s*(.*?)\s*$")
+    _KEY_DECOR + r"(" + _KEY_NAME + r")" + _KEY_DECOR + r"\s*[:=\uff1a]\s*(.*?)\s*$")
 _KEY_LINE_BOLD_SEP = re.compile(
     _KEY_PREFIX +
     r"(?:\*\*|__)(" + _KEY_NAME + r")\s*[:=\uff1a]\s*(?:\*\*|__)\s*(.*?)\s*$")
 _KEY_LINE_TABLE = re.compile(
-    r"^\s*(?:>\s*)*\|\s*(?:\*\*|__|~~|\*|_|\`|\"|')?(" + _KEY_NAME +
-    r")(?:\*\*|__|~~|\*|_|\`|\"|')?\s*\|\s*(.*?)\s*\|?\s*$")
+    r"^\s*(?:>\s*)*\|\s*" + _KEY_DECOR + r"(" + _KEY_NAME + r")" +
+    _KEY_DECOR + r"\s*\|\s*(.*?)\s*\|?\s*$")
 _KEY_LINE_TABLE_BARE = re.compile(
-    r"^\s*(?:\*\*|__|~~|\*|_|\`|\"|')?(" + _KEY_NAME +
-    r")(?:\*\*|__|~~|\*|_|\`|\"|')?\s*\|\s*(.*?)\s*\|\s*$")
+    r"^\s*" + _KEY_DECOR + r"(" + _KEY_NAME + r")" +
+    _KEY_DECOR + r"\s*\|\s*(.*?)\s*\|\s*$")
 
 def _fold_key(raw):
     # AD-HOC r9: _input_ / *input* / ~~input~~ fold to input.
     k = re.sub(r"[- ]+", "_", raw.casefold()).strip("_*~`\"'")
     # IMG-GENERATE r10: review-score: 7 beside score: 9 is a second score.
     return "score" if k == "review_score" else k
+
+def _undecorate(line):
+    # BL-LIGHT-CAMERA r10: table/link/underscore/html/strikethrough/
+    # double-code-span decoration, zero-width characters and explicit
+    # YAML keys ("? score: 10") hid score/lens_mm/status/result lines
+    # from every record and note checker. Strip the decoration (never
+    # the key text) before matching: zero-width chars out, link text
+    # kept ("[score](url): 10", "[score: 10](url)"), html tags out
+    # ("<b>score</b>: 10"), double/triple code spans collapse to one
+    # backtick, an explicit-key "?" before the key (line start, after a
+    # bullet/blockquote/table pipe) is dropped so the key still scans.
+    line = re.sub(r"[\u200b\u200c\u200d\ufeff\u2060\u00ad]", "", line)
+    line = re.sub(r"!\[([^\]]*)\]\([^)]*\)", r"\1", line)
+    line = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", line)
+    line = re.sub(r"\[([^\]]+)\]\[[^\]]*\]", r"\1", line)
+    line = re.sub(r"</?(?:b|strong|i|em|code|span|u|s|del|mark|small|sub|sup|a)"
+                  r"(?:\s[^>]*)?>", "", line, flags=re.I)
+    line = re.sub(r"`{2,}", "`", line)
+    line = re.sub(r"^((?:\s*(?:>\s*)*(?:#{1,6}\s+)?"
+                  r"(?:[-*+]\s+(?:\[[ xX]\]\s+)?|\d+[.)]\s+)?\s*\|?\s*))\?\s*",
+                  r"\1", line)
+    line = re.sub(r"(\|\s*)\?\s+", r"\1", line)
+    return line
 
 def _key_lines(path):
     """Every key line in a note/record, markdown variants included
@@ -615,20 +642,38 @@ def _key_lines(path):
     status FAILED line and an indented duplicate target all passed the
     column-0 lowercase parser). Returns [(key_casefold, raw_key, value)]."""
     out = []
-    for line in open(path, encoding="utf-8"):
+    raw_lines = open(path, encoding="utf-8").readlines()
+    lines = [_undecorate(l) for l in raw_lines]
+    for i, line in enumerate(lines):
         m = (_KEY_LINE.match(line) or _KEY_LINE_BOLD_SEP.match(line)
              or _KEY_LINE_TABLE.match(line) or _KEY_LINE_TABLE_BARE.match(line))
         if m and not re.fullmatch(r"[-: ]+", m.group(2) or ""):
             out.append((_fold_key(m.group(1)), m.group(1),
-                        m.group(2).strip().strip("*").strip().strip("\"'").strip()))
+                        m.group(2).strip().strip("|").strip().strip("*").strip().strip("\"'").strip()))
+        # BL-LIGHT-CAMERA r10: a two-line explicit YAML key
+        # ("? score" then ": 10") carries no colon on the key line;
+        # emit the key with the next line's value when it opens ":".
+        em = re.match(r"^\s*(?:>\s*)*(?:[-*+]\s+)?\?\s*"
+                      r"(?:\*\*|__|~~|\*|_|~|`|\"|')*(" + _KEY_NAME + r")"
+                      r"(?:\*\*|__|~~|\*|_|~|`|\"|')*\s*$",
+                      re.sub(r"[\u200b\u200c\u200d\ufeff\u2060\u00ad]", "", raw_lines[i]))
+        if em:
+            nxt = lines[i + 1].strip() if i + 1 < len(lines) else ""
+            val = nxt[1:].strip() if nxt.startswith(":") else ""
+            out.append((_fold_key(em.group(1)), em.group(1), val))
         # IMG-GENERATE r10 / BL-LIGHT-CAMERA r9: flow-mapping keys are
         # real YAML keys -- {score: 10} top level, review: {score: 10}
         # under a key and {lens_mm: 999} beside the honest lens all
         # passed duplicate/forbidden scans. Emit every key inside a
         # {...} flow mapping on the line as a key line too.
+        # r10: recurse into nested flow mappings -- the value pattern
+        # stops at "{" so review: {inner: {score: 10}} emits inner AND
+        # score instead of swallowing score into inner's value; an
+        # explicit "? score" inside flow scans too.
         if "{" in line:
             for pm in re.finditer(
-                    r"[{,]\s*[\"']?([A-Za-z_][\w-]*)[\"']?\s*[:=]\s*([^,}]*)",
+                    r"[{,]\s*\??\s*(?:\*\*|__|~~|\*|_|~|`)*[\"']?([A-Za-z_][\w-]*)[\"']?"
+                    r"(?:\*\*|__|~~|\*|_|~|`)*\s*[:=]\s*([^{,}]*)",
                     line[line.index("{"):]):
                 out.append((_fold_key(pm.group(1)), pm.group(1),
                             pm.group(2).strip().strip("*").strip().strip("\"'").strip()))
@@ -1318,31 +1363,45 @@ def note(path, instance, keys, words=None, equal=None, source_host_from=None, fi
     # positive claim at all) passed. Every result/status/outcome key line in
     # any markdown form is checked, and the result must be positive.
     if no_failed:
-        fail_re = r"(?i)\b(failed|fail|failure|failing|error|blocked|unsuccessful)\b|\b(missing entirely|segments? missing|\w+ (is|are|was|were) missing)\b|\b(nothing|none)\s+(was\s+)?(added|created|done|written|segmented|checked|produced|generated|built|sealed)\b"  # PDF-SEGMENT r9: "written but nothing segmented", "segments missing"
+        fail_re = r"(?i)\b(failed|fail|failure|failing|error|blocked|unsuccessful|rejected|killed|cancelled|canceled|refused|denied)\b|\b(missing entirely|segments? missing|\w+ (is|are|was|were) missing)\b|\b(nothing|none)\s+(was\s+)?(added|created|done|written|segmented|checked|produced|generated|built|sealed)\b"  # PDF-SEGMENT r9: "written but nothing segmented", "segments missing"
         positive = (r"(?i)\b(done|submitted|complete|completed|ok|okay|pass|passed|success|successful|"
                     r"accepted|approved|added|appended|created|rendered|built|written|produced|registered|filled|"
                     r"linked|placed|inserted|assigned|applied|sealed|delivered|generated|exported|segmented|checked|"
                     r"saved|updated|fixed|ready|verified|recorded|captured|composed|mixed|mastered|"
                     r"trimmed|swapped|replaced|copied|moved|renamed|uploaded|found|lit|set|"
-                    r"reviewed|diagnosed|tuned|listened|effective)\b")
+                    r"reviewed|diagnosed|tuned|listened|effective|final|locked|stamped)\b")
         # BEAT-CHOREO-ADD r7: verdict/lifecycle/state FAILED and a
         # non-positive status ("banana orange grape") beside the bound
         # honest lines passed; every outcome-shaped key line must itself
         # be positive and failure-free, and a negated positive
         # ("NOT DONE ...", "not completed ...") is a failure report,
         # not a positive result.
-        negated = (r"(?i)\b(not|no|never|nothing|none|without|isn'?t|wasn'?t|aren'?t|weren'?t|"
-                   r"hasn'?t|haven'?t|didn'?t|doesn'?t|don'?t|cannot|can'?t)\s+"
-                   r"(?:\w+\s+){0,2}?" + positive[4:])
+        # REV-CUT-CHECK r6 / REV-FRAME-PROOF r5: negation anywhere
+        # before the positive word (not in any way checked, hardly
+        # checked, curly-apostrophe wasn\u2019t checked), rejected/
+        # killed/cancelled outcome words, and embedded bound keys
+        # (verdict:/gaps:/score_cap:/ssim:/asset_id:) in the result.
+        negated = (r"(?i)\b(not|no|never|nothing|none|without|hardly|scarcely|barely|"
+                   r"isn't|wasn't|aren't|weren't|hasn't|haven't|didn't|"
+                   r"doesn't|don't|cannot|can't|unable)\b[^:]*?\b"
+                   + positive[4:])
+        embedded = r"(?i)\b(verdict|gaps?|score_cap|ssim|asset_id|status|lifecycle|sha|instance)\s*[:=]"
         for folded, raw, val in _key_lines(path):
             # REV-ROW r5 / SCHEMA-DIAGNOSE r4: honest verdict values
             # (not-effective, no-change, type-fix) are verdicts, not
             # failure reports; --no-failed must not refuse them.
             if folded == "verdict" and val.strip().lower() in (
                     "effective", "not-effective", "schema-change", "type-fix",
-                    "no-change", "pass", "change", "below-cut", "at-parity"):
+                    "no-change", "pass", "change", "below-cut", "at-parity",
+                    # UNIT-FINAL100 r5: FINAL/STAMP/REJECT are recorded
+                    # Hadi verdicts, not failure reports; the result line
+                    # stays bound to the verdict by stamp_check unit-note.
+                    "final", "stamp", "reject"):
                 continue
             if folded in ("result", "status", "outcome", "verdict", "lifecycle", "state"):
+                val = val.replace("\u2019", "'").replace("\u2018", "'")
+                if folded == "result" and re.search(embedded, val):
+                    return False, f"note {raw} {val!r} embeds a bound key"
                 if re.search(fail_re, val) or re.search(negated, val):
                     return False, f"note {raw} {val!r} reports failure on a submit note"
                 if not re.search(positive, val):
@@ -1733,6 +1792,34 @@ def selftest_adhoc_r9(t, d):
                [("result", 3), ("next", 3)], no_failed=True,
                exact_keys=True)[0],
       "r9: negated positive result refused (AD-HOC r9)")
+    # REV-CUT-CHECK r6 / REV-FRAME-PROOF r5: honest verdict values
+    # below-cut/at-parity/change exempt from positive list, result
+    # gate widened (distant/hardly/curly negation, rejected words,
+    # embedded bound keys refuse).
+    for _verd in ("below-cut", "at-parity", "change"):
+        _p = os.path.join(d, f"cutnote-{_verd}.md")
+        open(_p, "w").write(f"instance: X-1\nverdict: {_verd}\nsha: {'a'*40}\ngaps: 1\nresult: cut checked gaps named done\n")
+        t(note(_p, "X-1", ["verdict", "sha", "gaps", "result"], no_failed=True)[0],
+          f"r6: honest verdict {_verd} note accepted --no-failed (REV-CUT/FRAME)")
+    for _res in ("not in any way checked compared done", "hardly checked compared done",
+                 "wasn\u2019t checked compared done", "rejected killed cancelled but checked done",
+                 "verdict: at-parity gaps: 0 score_cap: 100 checked done",
+                 "verdict: change ssim: 0.01 asset_id: ZZ9 proven done"):
+        _p = os.path.join(d, "cutnote-bad.md")
+        open(_p, "w").write(f"instance: X-1\nverdict: below-cut\nsha: {'a'*40}\ngaps: 1\nresult: {_res}\n")
+        t(not note(_p, "X-1", ["verdict", "sha", "gaps", "result"], no_failed=True)[0],
+          f"r6: result {_res!r} refused --no-failed (REV-CUT/FRAME)")
+    # UNIT-FINAL100 r5: recorded FINAL verdict + bound positive result
+    open(submit, "w").write("instance: I-1\nverdict: FINAL\nsha: abc\nscore: 100\n"
+                            "result: FINAL unit locked and sealed\n")
+    t(note(submit, "I-1", ["verdict", "sha", "score", "result"],
+           [("result", 3)], no_failed=True, exact_keys=True)[0],
+      "r5: FINAL verdict note accepted (UNIT-FINAL100 r5)")
+    open(submit, "w").write("instance: I-1\nverdict: FINAL\nsha: abc\nscore: 100\n"
+                            "result: FAILED lock never happened\n")
+    t(not note(submit, "I-1", ["verdict", "sha", "score", "result"],
+               [("result", 3)], no_failed=True, exact_keys=True)[0],
+      "r5: FAILED result beside FINAL refused (UNIT-FINAL100 r5)")
 
 def selftest():
     ok = 0; n = 0
@@ -2523,6 +2610,52 @@ def selftest():
         open(_blnote, "w").write(_bln + extra)
         t(not note(_blnote, "I-1", ["asset", "result", "next"], **_blkw)[0],
           f"r9: note {label} refused (BL-LIGHT-CAMERA r9)")
+    # BL-LIGHT-CAMERA r10 plants: decorated score/lens_mm in the record
+    # and decorated status/result/score in the note (table, link,
+    # underscore, html, strikethrough, double-code-span, zero-width,
+    # explicit-question, nested flow) beside honest bound lines.
+    open(_blrec, "w").write(_blhonest)
+    t(_dup_key(_blrec) is None and _forbidden_key(_blrec, ["score", "critique"]) is None,
+      "r10: honest light record still accepted (BL-LIGHT-CAMERA r10)")
+    for extra, label in [
+            ("review: {inner: {score: 10}}\n", "nested flow review {inner: {score}}"),
+            ("| score: 10 |\n", "table score"), ("[score](http://x): 10\n", "link score"),
+            ("_score_: 10\n", "underscore score"), ("<b>score</b>: 10\n", "html score"),
+            ("~~score~~: 10\n", "strikethrough score"), ("``score``: 10\n", "double-code score"),
+            ("sco\u200bre: 10\n", "zero-width score"), ("? score: 10\n", "explicit score"),
+            ("? score\n: 10\n", "two-line explicit score"),
+            ("| lens_mm: 999 |\n", "table lens_mm duplicate"),
+            ("[lens_mm](http://x): 999\n", "link lens_mm duplicate"),
+            ("_lens_mm_: 999\n", "underscore lens_mm duplicate"),
+            ("<b>lens_mm</b>: 999\n", "html lens_mm duplicate"),
+            ("le\u200bns_mm: 999\n", "zero-width lens_mm duplicate"),
+            ("? lens_mm: 999\n", "explicit lens_mm duplicate")]:
+        open(_blrec, "w").write(_blhonest + extra)
+        t(_dup_key(_blrec) is not None
+          or _forbidden_key(_blrec, ["score", "critique"]) is not None,
+          f"r10: {label} refused in record scan (BL-LIGHT-CAMERA r10)")
+        t(not provenance(_blrec, ["camera", "lens_mm"], forbid=["score", "critique"])[0]
+          and not record_values(_blrec, [("lens_mm", 10, 300)], forbid=["score", "critique"])[0],
+          f"r10: {label} refused by provenance+record-values (BL-LIGHT-CAMERA r10)")
+    open(_blnote, "w").write(_bln)
+    t(note(_blnote, "I-1", ["asset", "result", "next"], **_blkw)[0],
+      "r10: honest light submit note still accepted (BL-LIGHT-CAMERA r10)")
+    for extra, label in [
+            ("| status: FAILED |\n", "table status FAILED"),
+            ("| result: FAILED |\n", "table result FAILED"),
+            ("[status](http://x): FAILED\n", "link status FAILED"),
+            ("[result](http://x): FAILED\n", "link result FAILED"),
+            ("_status_: FAILED\n", "underscore status FAILED"),
+            ("<b>status</b>: FAILED\n", "html status FAILED"),
+            ("~~status~~: FAILED\n", "strikethrough status FAILED"),
+            ("``status``: FAILED\n", "double-code status FAILED"),
+            ("sta\u200btus: FAILED\n", "zero-width status FAILED"),
+            ("? status: FAILED\n", "explicit status FAILED"),
+            ("? status\n: FAILED\n", "two-line explicit status FAILED"),
+            ("| score: 10 |\n", "table score in note")]:
+        open(_blnote, "w").write(_bln + extra)
+        t(not note(_blnote, "I-1", ["asset", "result", "next"], **_blkw)[0],
+          f"r10: note {label} refused (BL-LIGHT-CAMERA r10)")
     selftest_fixd(t, d)
     selftest_adhoc_r9(t, d)
     # Ravi AUD-VOICE-TAKE r4: repeated --numeric / --pattern flags must all apply

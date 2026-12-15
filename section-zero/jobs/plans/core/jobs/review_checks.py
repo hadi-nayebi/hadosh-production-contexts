@@ -64,32 +64,94 @@ def one(ls, key, want=None):
 def words(s):
     return len(set(re.findall(r"[A-Za-z0-9]+", s.lower())))
 
+_HOMOGLYPH = {"\u0430":"a","\u0435":"e","\u043e":"o","\u0440":"p",
+              "\u0441":"c","\u0445":"x","\u0443":"y","\u0456":"i",
+              "\u0458":"j","\u04bb":"h","\u043c":"m","\u0442":"t",
+              "\u0432":"b","\u043a":"k","\u043d":"h","\u03bf":"o",
+              "\u03b1":"a","\u03b5":"e","\u0455":"s","\u04ae":"y"}
+def _fold_key_name(k):
+    """Fold a key/identity for comparison: NFKC (fullwidth), strip
+    format/zero-width and combining marks, homoglyphs to Latin, dash
+    variants and underscore to hyphen, casefold (REV-CUT-CHECK r6 /
+    REV-FRAME-PROOF r5: fullwidth, en-dash, run_m, Cyrillic-homoglyph
+    and combining-accent reviewer ids sealed against maker run-m)."""
+    x = unicodedata.normalize("NFKC", str(k or ""))
+    x = unicodedata.normalize("NFKD", x)
+    out = []
+    for c in x:
+        if unicodedata.category(c) in ("Cf", "Mn", "Me"):
+            continue
+        c = _HOMOGLYPH.get(c.casefold(), c)
+        if c in "\u2010\u2011\u2012\u2013\u2014\u2015\u2212_":
+            c = "-"
+        out.append(c)
+    return "".join(out).strip().casefold()
+
 def _norm_id(x):
-    """Identity compare folding case and format/zero-width characters
-    (REV-FRAME-PROOF r4 / REV-CUT-CHECK r5: reviewer run-m plus a
-    zero-width space sealed against maker run-m)."""
-    return "".join(c for c in str(x or "")
-                   if unicodedata.category(c) != "Cf").strip().casefold()
+    return _fold_key_name(x)
 
 _POSITIVE = (r"(?:done|submitted|complete|completed|ok|okay|pass|passed|"
              r"success|successful|accepted|approved|proven|proved|checked|"
              r"compared|verified|named|recorded|sealed|delivered|ready|"
-             r"matches|matched|change|gaps|parity|below-cut|at-parity)")
+             r"matches|matched|change|gaps|parity|below-cut|at-parity|reviewed|"
+             r"diagnosed|tuned|filled|listened|effective)")
 def _result_error(val):
     """Negation-aware positive result gate for submit notes
-    (REV-FRAME-PROOF r4 / REV-CUT-CHECK r5: result FAILED, negated and
-    banana results sealed beside an honest verdict)."""
-    v = str(val or "")
+    (REV-CUT-CHECK r6 / REV-FRAME-PROOF r5: result not in any way
+    checked, hardly checked, curly-apostrophe wasn\u2019t checked,
+    rejected/killed/cancelled but checked, and a result embedding
+    verdict:/gaps:/score_cap:/ssim:/asset_id: keys all sealed)."""
+    v = str(val or "").replace("\u2019", "'").replace("\u2018", "'")
+    if re.search(r"(?i)\b(verdict|gaps?|score_cap|ssim|asset_id|status|"
+                 r"lifecycle|sha|instance)\s*[:=]", v):
+        return f"result {v!r} embeds a bound key (contradictory record)"
     if re.search(r"(?i)\b(failed|fail|failure|failing|error|blocked|"
-                 r"unsuccessful|nothing)\b", v):
+                 r"unsuccessful|nothing|rejected|killed|cancelled|canceled|"
+                 r"refused|denied)\b", v):
         return f"result {v!r} reports failure on a submit note"
-    if re.search(r"(?i)\b(not|no|never|without|isn'?t|wasn'?t|aren'?t|"
-                 r"weren'?t|hasn'?t|haven'?t|didn'?t|doesn'?t|don'?t|"
-                 r"cannot|can'?t)\s+(?:\w+\s+)?" + _POSITIVE + r"\b", v):
-        return f"result {v!r} is a negated result on a submit note"
-    if not re.search(r"(?i)\b" + _POSITIVE + r"\b", v):
+    pos = re.search(r"(?i)\b" + _POSITIVE + r"\b", v)
+    if not pos:
         return f"result {v!r} is not a positive result line"
+    if re.search(r"(?i)\b(not|no|never|without|hardly|scarcely|barely|"
+                 r"isn't|wasn't|aren't|weren't|hasn't|haven't|didn't|"
+                 r"doesn't|don't|cannot|can't|unable)\b",
+                 v[:pos.start()]):
+        return f"result {v!r} is a negated result on a submit note"
     return None
+
+def _strict_lines(ls, patterns, what):
+    """Every non-empty line must match one exact known form
+    (REV-ROW r5 / SCENE-FILL r4 / SCHEMA-DIAGNOSE r4: heading, table,
+    checkbox, bold, blockquote, equals, quoted, indented and
+    capitalised duplicate/contradictory lines, extra keys, status
+    FAILED and FAILED prose sealed beside the parsed record)."""
+    for l in ls:
+        if l.strip() and not any(re.fullmatch(p, l) for p in patterns):
+            return f"{what} carries unknown/contradictory line: {l!r}"
+    return None
+
+def _note_strict(ls, keys, what="note"):
+    return _strict_lines(ls, [rf"{k}: \S.*" for k in keys], what)
+
+def _strict_json(path):
+    """JSON with duplicate keys at any level and non-finite constants
+    refused (SCENE-FILL r4 last-wins plants). Returns (obj, error)."""
+    def no_dup(pairs):
+        out = {}
+        for k, v in pairs:
+            if k in out:
+                raise ValueError(f"duplicate JSON key {k!r}")
+            out[k] = v
+        return out
+    def no_const(c):
+        raise ValueError(f"non-finite JSON constant {c}")
+    try:
+        return json.load(open(path, encoding="utf-8"),
+                         object_pairs_hook=no_dup,
+                         parse_constant=no_const), None
+    except Exception as e:
+        return None, str(e)
+
 
 def catalog_meta(root):
     """id -> {group, kind, lane} from type front matter (REV-CUT-CHECK r4:
@@ -215,61 +277,103 @@ def row_note(note, verdict_file):
     nls, vls = _note_fields(note), _note_fields(verdict_file)
     if nls is None or vls is None:
         return False, "missing note or verdict file"
+    # r5: strict known-key format (cut-note's), pinned filenames,
+    # positive result gate; heading/table/checkbox verdict, heading
+    # reviewed_instance, extra banana, status/prose FAILED and
+    # FAILED/negated/banana results sealed before.
+    if e := _note_strict(nls, ("instance", "verdict", "reviewed_instance",
+                               "submitted_sha", "result"), "row note"):
+        return False, e
     for key in ("instance", "verdict", "reviewed_instance", "submitted_sha", "result"):
         if e := one(nls, key):
             return False, f"note {e} (duplicate keys refuse, last-wins never seals)"
+    if os.path.basename(note) != fields(nls, "instance")[0] + "-submit.md":
+        return False, f"note filename {os.path.basename(note)!r} != <instance>-submit.md"
+    if os.path.basename(verdict_file) != fields(nls, "reviewed_instance")[0] + "-verdict.md":
+        return False, f"verdict filename {os.path.basename(verdict_file)!r} != <reviewed_instance>-verdict.md"
     if e := one(vls, "verdict"):
         return False, e
     if fields(nls, "verdict")[0] != fields(vls, "verdict")[0]:
         return False, "note verdict != verdict file verdict"
-    return True, "note verdict equals the verdict file"
-
-def scene_note(note, unit_file, scene_id):
+    if e := _result_error(fields(nls, "result")[0]):
+        return False, e
+    return True, "note verdict equals the verdict file, strict known keys, positive result"
+def scene_note(note, unit_file, scene_id, beat_ids_pin=None):
     # Noema SCENE-FILL r2: note scene/range/background were unbound values.
+    # r4: strict known-key note, pinned range, strict JSON, one exact
+    # background shape {pointer, visible} shared with scene_check,
+    # positive result gate, pinned note filename.
     nls = _note_fields(note)
     if nls is None or not os.path.isfile(unit_file):
         return False, "missing note or unit file"
-    for key in ("scene", "range", "background"):
+    if e := _note_strict(nls, ("instance", "scene", "range", "background",
+                               "result"), "scene note"):
+        return False, e
+    for key in ("instance", "scene", "range", "background", "result"):
         if e := one(nls, key):
             return False, e
+    if os.path.basename(note) != fields(nls, "instance")[0] + "-submit.md":
+        return False, f"note filename {os.path.basename(note)!r} != <instance>-submit.md"
+    doc, err = _strict_json(unit_file)
+    if err:
+        return False, f"unit file strict JSON refused: {err}"
     try:
-        unit = json.load(open(unit_file, encoding="utf-8"))["unit"]
-        scenes = [x for x in unit["scenes"] if x.get("id") == scene_id]
+        unit = doc["unit"]
+        scenes = [x for x in unit["scenes"] if isinstance(x, dict) and x.get("id") == scene_id]
         if len(scenes) != 1:
             return False, f"scene {scene_id} found {len(scenes)} times in unit file"
         scene = scenes[0]
         beat_ids = scene["beat_ids"]
-        assigned = [b["id"] for b in unit["beats"] if b.get("scene_id") == scene_id]
+        assigned = [b["id"] for b in unit["beats"] if isinstance(b, dict) and b.get("scene_id") == scene_id]
+        all_ids = [b.get("id") for b in unit["beats"] if isinstance(b, dict)]
     except Exception as e:
         return False, f"unit file unreadable for scene note: {e}"
+    if len(set(all_ids)) != len(all_ids):
+        return False, f"duplicate beat records in unit file: {all_ids}"
     if assigned != beat_ids:
         return False, f"beats with scene_id {assigned} != scene beat_ids {beat_ids}"
+    if beat_ids_pin:
+        pin = [x for x in beat_ids_pin.split(",") if x]
+        if beat_ids != pin:
+            return False, f"scene beat_ids {beat_ids} != pinned range {pin}"
     bg = scene.get("background")
-    if isinstance(bg, dict):
-        bg = bg.get("pointer") or bg.get("id") or bg.get("path") or bg.get("asset_id")
-    if not bg:
-        bg = "void" if scene.get("visible") is False else scene.get("background_state")
-    if not bg:
-        return False, "scene carries no background pointer or void state"
+    if not isinstance(bg, dict) or set(bg) != {"pointer", "visible"}:
+        return False, "scene background is not the exact {pointer, visible} shape"
+    pointer, visible = bg["pointer"], bg["visible"]
+    if not isinstance(pointer, str) or not pointer.strip() or not isinstance(visible, bool):
+        return False, "scene background pointer/visible mistyped"
+    if (pointer == "void") != (visible is False):
+        return False, "void background must carry visible false, registered pointer visible true"
     if fields(nls, "scene")[0] != scene_id:
         return False, "note scene != pinned scene"
     if fields(nls, "range")[0] != ",".join(beat_ids):
         return False, "note range != scene beat_ids in unit file"
-    if fields(nls, "background")[0] != str(bg):
-        return False, "note background != scene background in unit file"
-    return True, "note scene/range/background equal the unit file"
-
+    if fields(nls, "background")[0] != pointer:
+        return False, "note background != scene background pointer in unit file"
+    if e := _result_error(fields(nls, "result")[0]):
+        return False, e
+    return True, "note scene/range/background equal the unit file, strict known keys, positive result"
 def schema_diagnosis(path, head_sha=None, reproduce_cmd=None, fixture=None,
                      expected_refusal=None, catalog=None, run_reproduce=False):
     ls = _note_fields(path)
     if ls is None:
         return False, f"missing {path}"
+    # r4: strict known-key format; duplicate keys in heading/table/
+    # checkbox/bold/equals/indented/capitalised/quoted/zero-width
+    # forms and unknown/status/prose lines sealed before.
+    _diag_keys = ("symptom", "reproduce-cmd", "fixture", "expected-refusal",
+                  "head-sha", "cause", "smallest-change", "touched",
+                  "planted-test", "instance-count", "cost", "verdict")
+    if e := _note_strict(ls, _diag_keys, "diagnosis"):
+        return False, e
     for key in ("symptom", "reproduce-cmd", "fixture", "expected-refusal",
                 "head-sha", "cause", "smallest-change", "touched", "planted-test",
                 "instance-count", "cost", "verdict"):
         if e := one(ls, key):
             return False, e
-        if fields(ls, key)[0].lower() in ("null", "none", "todo", "tbd", "?", "x"):
+        if fields(ls, key)[0].lower() in ("null", "none", "todo", "tbd", "?", "x") \
+                and not (key == "smallest-change" and fields(ls, "verdict")
+                         and fields(ls, "verdict")[0] == "no-change"):
             return False, f"{key} is a placeholder"
     for key, want in (("head-sha", head_sha), ("reproduce-cmd", reproduce_cmd),
                       ("fixture", fixture), ("expected-refusal", expected_refusal)):
@@ -277,24 +381,66 @@ def schema_diagnosis(path, head_sha=None, reproduce_cmd=None, fixture=None,
             return False, f"{key} {fields(ls, key)[0]!r} != mint pin {want!r}"
     if not re.fullmatch(r"[0-9a-f]{40}", fields(ls, "head-sha")[0]):
         return False, "head-sha is not a full 40-hex commit sha"
-    for key in ("symptom", "cause", "smallest-change", "planted-test"):
-        if words(fields(ls, key)[0]) < 3:
-            return False, f"{key} needs 3+ distinct words of real content"
+    verdict_v = fields(ls, "verdict")[0]
+    for key in ("symptom", "cause", "planted-test"):
+        if words(fields(ls, key)[0]) < 6:
+            return False, f"{key} needs 6+ distinct words of real content"
+    sc = fields(ls, "smallest-change")[0]
+    if verdict_v == "no-change":
+        if sc.strip().lower() not in ("none", "no change"):
+            return False, "verdict no-change beside a smallest-change (inconsistent record)"
+    elif words(sc) < 6 or re.search(r"(?i)\b(do nothing|no change|leave it|ignore it)\b", sc):
+        return False, "smallest-change needs 6+ distinct words naming a real change"
+    if re.match(r"(?i)^(not|no|never)\b", fields(ls, "cause")[0]):
+        return False, "cause is a negation, not a named cause"
+    # r4: reproduction bound to the symptom: the command names the
+    # pinned fixture and a checker/type path; the expected refusal
+    # carries substance beyond one character (echo R sealed before).
+    cmd_v, fx_v, exp_v = (fields(ls, "reproduce-cmd")[0], fields(ls, "fixture")[0],
+                          fields(ls, "expected-refusal")[0])
+    if fx_v not in cmd_v:
+        return False, "reproduce-cmd does not name the pinned fixture"
+    if not re.search(r"(?:core/(?:jobs|compartments)/[\w./-]+\.py|job_types/[\w./-]+\.md|"
+                     r"[\w./-]*check[\w./-]*\.py)", cmd_v):
+        return False, "reproduce-cmd names no checker or type path"
+    if len(exp_v) < 8 or words(exp_v) < 2:
+        return False, "expected-refusal carries no real substance"
     if fields(ls, "verdict")[0] not in ("schema-change", "type-fix", "no-change"):
         return False, "verdict must be schema-change|type-fix|no-change"
     fx = fields(ls, "fixture")[0]
     if not any(os.path.isfile(c) for c in (fx, fx[6:] if fx.startswith("plans/") else fx)):
         return False, f"fixture {fx!r} does not exist"
+    touched_raw = fields(ls, "touched")[0]
+    touched = [t.strip() for t in touched_raw.split(",")]
+    # r4: duplicate touched, self in touched, trailing comma sealed.
+    if not touched or any(not t for t in touched):
+        return False, f"touched {touched_raw!r} has an empty entry"
+    if len(set(touched)) != len(touched):
+        return False, f"touched {touched} carries duplicates"
+    if "SCHEMA-DIAGNOSE" in touched:
+        return False, "touched names SCHEMA-DIAGNOSE itself"
     if catalog:
         ids = catalog_ids(catalog)
-        touched = [t.strip() for t in fields(ls, "touched")[0].split(",") if t.strip()]
         bad = [t for t in touched if t not in ids]
-        if not touched or bad:
-            return False, f"touched {bad or touched} are not catalog types"
-    if not re.fullmatch(r"\d+", fields(ls, "instance-count")[0]) or int(fields(ls, "instance-count")[0]) < 1:
-        return False, "instance-count is not a positive integer"
-    if not re.fullmatch(r"\d+(\.\d+)?", fields(ls, "cost")[0]) or float(fields(ls, "cost")[0]) <= 0:
-        return False, "cost is not a positive number"
+        if bad:
+            return False, f"touched {bad} are not catalog types"
+        groups = {ids[t] for t in touched}
+        if verdict_v == "schema-change" and "json" not in groups:
+            return False, "verdict schema-change touches no json type (schema consumers unnamed)"
+        if verdict_v == "type-fix" and not any(t in sc for t in touched):
+            return False, "verdict type-fix smallest-change names no touched type"
+    if verdict_v == "schema-change" and not re.search(r"(?i)schema|/\w", sc):
+        return False, "verdict schema-change smallest-change names no schema or path"
+    # r4: counts bounded and canonical; no-change carries zeros,
+    # change verdicts positive (999999/999999 and 01/0.1 sealed).
+    ic, cost = fields(ls, "instance-count")[0], fields(ls, "cost")[0]
+    if not re.fullmatch(r"0|[1-9]\d*", ic) or not re.fullmatch(r"0|[1-9]\d*", cost):
+        return False, "instance-count/cost must be canonical integers (cost in minutes)"
+    if verdict_v == "no-change":
+        if int(ic) != 0 or int(cost) != 0:
+            return False, "verdict no-change beside positive instance-count/cost"
+    elif not (1 <= int(ic) <= 10000 and 1 <= int(cost) <= 10000):
+        return False, "instance-count/cost outside 1..10000 for a change verdict"
     if run_reproduce:
         import subprocess
         try:
@@ -312,13 +458,28 @@ def schema_note(note, diagnosis):
     nls, dls = _note_fields(note), _note_fields(diagnosis)
     if nls is None or dls is None:
         return False, "missing note or diagnosis file"
-    for ls, key in ((nls, "verdict"), (dls, "verdict")):
-        if e := one(ls, key):
+    # r4: strict known-key note, pinned filenames, positive result;
+    # heading/table/checkbox/zero-width duplicate verdict/diagnosis,
+    # FAILED/negated/banana results, status FAILED, extra banana sealed.
+    if e := _note_strict(nls, ("instance", "diagnosis", "verdict", "result"),
+                         "schema note"):
+        return False, e
+    for key in ("instance", "diagnosis", "verdict", "result"):
+        if e := one(nls, key):
             return False, e
+    if os.path.basename(note) != fields(nls, "instance")[0] + "-submit.md":
+        return False, f"note filename {os.path.basename(note)!r} != <instance>-submit.md"
+    if os.path.basename(fields(nls, "diagnosis")[0]) != fields(nls, "instance")[0] + "-diagnosis.md":
+        return False, "note diagnosis path is not <instance>-diagnosis.md"
+    if os.path.basename(diagnosis) != fields(nls, "instance")[0] + "-diagnosis.md":
+        return False, f"diagnosis filename {os.path.basename(diagnosis)!r} != <instance>-diagnosis.md"
+    if e := one(dls, "verdict"):
+        return False, e
     if fields(nls, "verdict")[0] != fields(dls, "verdict")[0]:
         return False, f"note verdict {fields(nls, 'verdict')[0]!r} != diagnosis verdict {fields(dls, 'verdict')[0]!r}"
-    return True, "note verdict equals diagnosis verdict"
-
+    if e := _result_error(fields(nls, "result")[0]):
+        return False, e
+    return True, "note verdict equals diagnosis verdict, strict known keys, positive result"
 def _strict_fm(text):
     """Front matter as a strict YAML mapping: duplicate keys at any
     level refuse in block, flow and quoted spellings (REV-CUT-CHECK
@@ -336,9 +497,14 @@ def _strict_fm(text):
             seen = set()
             for k, v in node.value:
                 kv = getattr(k, "value", None)
-                if kv in seen:
+                # r6: capital/fullwidth/zero-width key variants and YAML
+                # merge keys (<<) beside the honest key sealed.
+                if kv == "<<":
+                    dupes.append("<<merge-key")
+                folded = _fold_key_name(kv).replace("-", "_")
+                if folded in seen:
                     dupes.append(kv)
-                seen.add(kv)
+                seen.add(folded)
                 walk(k); walk(v)
         elif isinstance(node, yaml.SequenceNode):
             for v in node.value:
@@ -357,23 +523,32 @@ def _strict_fm(text):
     return fm, None
 
 def _structured_beats(fm):
-    """Beat ids from structured front-matter fields only — resolve
-    beat_ids/beats, top-level beat_ids/beats/span_beats, scope.beat —
-    never a body/prose mention (r5: an OPS-COMMS producer whose body
-    said it does NOT cover b1/b2 sealed by regex mention)."""
-    out = []
-    def add(v):
-        if isinstance(v, (list, tuple)):
-            for x in v: add(x)
-        elif v is not None and str(v).strip():
-            out.extend(t for t in re.split(r"[,\s]+", str(v).strip()) if t)
-    res = fm.get("resolve") if isinstance(fm.get("resolve"), dict) else {}
-    for src in (res, fm):
-        for k in ("beat_ids", "beats", "span_beats"):
-            if k in src: add(src[k])
-    scope = fm.get("scope") if isinstance(fm.get("scope"), dict) else {}
-    if scope.get("beat"): add(scope["beat"])
-    return out
+    """Beat ids from exactly the structured resolve.beat_ids list the
+    type claims (REV-CUT-CHECK r6: beat_ids "not b1, not b2" and
+    "missing b1 b2 entirely", top-level beats, resolve.beats and
+    scope.beat substitutes all sealed). Returns (ids, error)."""
+    res = fm.get("resolve") if isinstance(fm.get("resolve"), dict) else None
+    if res is None or "beat_ids" not in res:
+        return [], "no structured resolve.beat_ids (substitutes never cover)"
+    v = res["beat_ids"]
+    toks = []
+    if isinstance(v, (list, tuple)):
+        for x in v:
+            if not isinstance(x, str) or not x.strip():
+                return [], f"resolve.beat_ids entry {x!r} is not a beat id string"
+            toks.extend(t for t in re.split(r"[,\s]+", x.strip()) if t)
+    elif isinstance(v, str):
+        toks = [t for t in re.split(r"[,\s]+", v.strip()) if t]
+    else:
+        return [], f"resolve.beat_ids {v!r} is not a list or csv string"
+    bad = [t for t in toks if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", t)
+           or t.casefold() in ("not", "no", "never", "missing", "entirely",
+                               "without", "none", "absent", "uncovered")]
+    if bad or not toks:
+        return [], f"resolve.beat_ids {toks} carries non-beat/negated tokens {bad}"
+    if len(set(toks)) != len(toks):
+        return [], f"resolve.beat_ids {toks} carries duplicates"
+    return toks, None
 
 def _producer_ok(instances_dir, iid, unit, beats=None, catalog=None,
                  want_type=None):
@@ -388,12 +563,42 @@ def _producer_ok(instances_dir, iid, unit, beats=None, catalog=None,
     p = os.path.join(instances_dir or "", f"{iid}.md")
     if not iid or not os.path.isfile(p):
         return f"producer instance {iid!r} not in registry {instances_dir!r}"
+    if not str(unit or "").strip():
+        return f"producer {iid} unit pin is empty (scope-unit compare skipped)"
     text = open(p, encoding="utf-8", errors="replace").read()
     fm, err = _strict_fm(text)
     if err:
         return f"producer {iid} {err}"
-    if fm.get("instance_id") not in (None, iid):
-        return f"producer {iid} instance_id {fm.get('instance_id')!r} != {iid!r}"
+    # r6: exact folded key set over the whole file — capital/fullwidth/
+    # zero-width variants of bound keys, merge keys, a second
+    # front-matter block or a bound-key line in the body all refuse.
+    bound = {"lifecycle", "scope", "type_id", "instance_id", "resolve"}
+    def _key_walk(node, where):
+        if isinstance(node, dict):
+            for k, v in node.items():
+                folded = _fold_key_name(k).replace("-", "_")
+                if k == "<<" or (folded in bound | {"unit", "beat_ids"}
+                                 and str(k) != folded):
+                    return (f"producer {iid} {where} key {k!r} is a "
+                            "respelling/merge of a bound key")
+                if e := _key_walk(v, where):
+                    return e
+        elif isinstance(node, (list, tuple)):
+            for v in node:
+                if e := _key_walk(v, where):
+                    return e
+        return None
+    if e := _key_walk(fm, "front-matter"):
+        return e
+    body = re.split(r"^---\s*$", text, flags=re.M)
+    body_text = "\n".join(body[2:]) if len(body) > 2 else ""
+    for l in body_text.splitlines():
+        m = re.match(r"^\s*(?:[-#>|*]+\s*)?\[?([^\s:=\]]+)\]?\s*[:=]", l)
+        if m and _fold_key_name(m.group(1)).replace("-", "_") in bound:
+            return (f"producer {iid} body carries bound-key line {l!r} "
+                    "(second front-matter/lifecycle in body refused)")
+    if fm.get("instance_id") != iid:
+        return f"producer {iid} instance_id {fm.get('instance_id')!r} != {iid!r} (missing instance_id refused)"
     if fm.get("lifecycle") != "DONE":
         return (f"producer {iid} lifecycle {fm.get('lifecycle')!r} is not "
                 "DONE only (SUBMITTED/IN_REVIEW refuse)")
@@ -410,13 +615,24 @@ def _producer_ok(instances_dir, iid, unit, beats=None, catalog=None,
         if group in ("review", "ops", "system"):
             return (f"producer {iid} type {ptype} is in catalog group "
                     f"{group}, not a producing type")
+        # r6: composite UNIT-JSON and reviewer-lane UNIT-SCORE sealed as
+        # reference producers; atomic builder-lane producing type only.
+        if isinstance(info, dict) and want_type is None:
+            if info.get("kind") != "atomic":
+                return (f"producer {iid} type {ptype} is kind "
+                        f"{info.get('kind')}, not an atomic producing type")
+            if info.get("lane") == "reviewer":
+                return (f"producer {iid} type {ptype} is reviewer-lane, "
+                        "not a producing type")
     scope = fm.get("scope")
     if not isinstance(scope, dict):
         return f"producer {iid} scope is not a structured mapping"
     if unit and str(scope.get("unit") or "") != str(unit):
         return f"producer {iid} scope.unit {scope.get('unit')!r} != {unit!r}"
     if beats:
-        covered = _structured_beats(fm)
+        covered, cover_err = _structured_beats(fm)
+        if cover_err:
+            return f"producer {iid} {cover_err}"
         missing = [b for b in beats if b not in covered]
         if missing:
             return (f"producer {iid} structured beat_ids {covered} do not "
@@ -495,6 +711,9 @@ def cut_check(path, sha, ref_sha, beats, catalog, score_cap, reviewer, makers,
                 return False, f"unparseable gap line (needs beat, 3+ word gap, fix type): {l!r}"
             if m.group(1) in gaps:
                 return False, f"duplicate gap for beat {m.group(1)}"
+            if re.search(r"(?i)\b(verdict|score_cap|gaps?|status|lifecycle|"
+                         r"sha)\s*[:=]|\bFAILED\b", m.group(2)):
+                return False, f"gap free text embeds a bound key/FAILED: {l!r}"
             if e := fix_ok(m.group(3), catalog, "REV-CUT-CHECK", ("review", "ops", "system")):
                 return False, e
             gaps[m.group(1)] = m.group(3)
@@ -508,6 +727,9 @@ def cut_check(path, sha, ref_sha, beats, catalog, score_cap, reviewer, makers,
                 return False, f"unparseable wrong_cut line: {l!r}"
             if m.group(1) in wrong:
                 return False, f"duplicate wrong_cut line for beat {m.group(1)}"
+            if re.search(r"(?i)\b(verdict|score_cap|gaps?|status|lifecycle|"
+                         r"sha)\s*[:=]|\bFAILED\b", m.group(2)):
+                return False, f"wrong_cut free text embeds a bound key/FAILED: {l!r}"
             wrong.add(m.group(1))
             if seen[m.group(1)] == "below-cut":
                 return False, f"beat {m.group(1)} both wrong_cut exception and below-cut"
@@ -788,13 +1010,25 @@ def row_verdict(path, reviewed, submitted_sha, count, reviewer, maker, catalog,
     ls = lines(path)
     if ls is None:
         return False, f"missing {path}"
+    # r5: strict known-key verdict file + pinned filename; heading/
+    # table/checkbox/bold/blockquote/equals/quoted/indented/capitalised
+    # duplicate verdict/defect/check/pin lines, extra banana/winner,
+    # status FAILED and FAILED prose sealed beside verdict effective.
+    if os.path.basename(path) != f"{reviewed}-verdict.md":
+        return False, f"verdict filename {os.path.basename(path)!r} != {reviewed}-verdict.md"
+    if e := _strict_lines(ls, (
+            r"reviewed_instance: \S.*", r"submitted_sha: \S.*",
+            r"reviewer_run: \S.*", r"maker_run: \S.*", r"verdict: \S.*",
+            r"check \d+: exit \d+ cmd: .+",
+            r"defect: .+ fix: [A-Z][A-Z0-9-]+"), "verdict file"):
+        return False, e
     for key, want in (("reviewed_instance", reviewed), ("submitted_sha", submitted_sha),
                       ("reviewer_run", reviewer), ("maker_run", maker)):
         if e := one(ls, key, want):
             return False, e
-    if reviewer == maker:
-        return False, "reviewer_run equals reviewed maker_run (non-maker violated)"
-    if not re.fullmatch(r"[0-9a-f]{40}", submitted_sha or ""):
+    if _norm_id(reviewer) == _norm_id(maker):
+        return False, "reviewer_run equals reviewed maker_run normalized (non-maker violated)"
+    if not re.fullmatch(r"[0-9a-f]{40}", submitted_sha or "") or set(submitted_sha) == {"0"}:
         return False, f"submitted_sha {submitted_sha!r} is not full 40-hex"
     try:
         count = int(count)
@@ -806,23 +1040,35 @@ def row_verdict(path, reviewed, submitted_sha, count, reviewer, maker, catalog,
         ils = lines(instance_file)
         if ils is None:
             return False, f"reviewed instance file {instance_file} missing (ghost instance refused)"
-        ifm = _fm("\n".join(ils))
+        ifm, _err = _strict_fm("\n".join(ils))
+        if _err:
+            return False, f"reviewed instance {_err} (duplicate keys refuse)"
         if ifm.get("instance_id") != reviewed:
             return False, f"instance file id {ifm.get('instance_id')!r} != reviewed {reviewed!r}"
-        if str(ifm.get("lifecycle") or "") not in ("SUBMITTED", "DONE", "DONE-unreviewed"):
+        if str(ifm.get("lifecycle") or "") not in ("SUBMITTED", "DONE-unreviewed"):
             return False, f"reviewed instance lifecycle {ifm.get('lifecycle')!r} not SUBMITTED/DONE-unreviewed"
         if str(ifm.get("maker_run") or "") != maker:
             return False, f"instance maker_run {ifm.get('maker_run')!r} != pinned maker_run {maker!r} (invented maker refused)"
+        # r5: submitted_sha binds to the instance record when the
+        # instance carries a seal sha; all-zero already refused above.
+        for _k in ("submitted_sha", "seal_sha", "head_sha"):
+            if ifm.get(_k) and str(ifm[_k]) != submitted_sha:
+                return False, f"instance {_k} {ifm[_k]!r} != pinned submitted_sha"
         ideliv = ifm.get("deliverables")
         if not isinstance(ideliv, list) or len(ideliv) != count:
             return False, f"instance deliverable count {len(ideliv) if isinstance(ideliv, list) else ideliv!r} != pinned count {count}"
+        if not all(isinstance(d, dict) and isinstance(d.get("check"), str)
+                   and d["check"].strip() for d in ideliv):
+            return False, "instance deliverables are not records carrying check commands"
     type_checks = None
     if type_file is not None:
         tls = lines(type_file)
         if tls is None:
             return False, f"reviewed type file {type_file} missing"
-        tfm = _fm("\n".join(tls))
-        if instance_file is not None and tfm.get("type_id") != _fm("\n".join(lines(instance_file))).get("type_id"):
+        tfm, _err = _strict_fm("\n".join(tls))
+        if _err:
+            return False, f"reviewed type {_err} (duplicate keys refuse)"
+        if instance_file is not None and tfm.get("type_id") != ifm.get("type_id"):
             return False, "type file type_id != reviewed instance type_id"
         tdeliv = tfm.get("deliverables")
         if not isinstance(tdeliv, list) or len(tdeliv) != count:
@@ -860,12 +1106,37 @@ def row_verdict(path, reviewed, submitted_sha, count, reviewer, maker, catalog,
         if len(set(want)) != len(want):
             return False, "expected-checks lines are not distinct (duplicate command counted twice)"
         if type_checks is not None:
+            # r5: token values bind to the reviewed pins, never any
+            # non-space token: WRONG-999 instance, another unit file,
+            # a semicolon payload and --help sealed before. The
+            # expected line must equal the reviewed instance's own
+            # resolved deliverable check, and each token value must
+            # join its pin (instance/sha/numeric) with no shell
+            # metacharacters or leading dash.
+            inst_checks = None
+            if instance_file is not None:
+                inst_checks = [d["check"].strip() for d in ideliv]
             for i, (got, tmpl) in enumerate(zip(want, type_checks), 1):
-                rx = "^" + re.sub(r"<[^>]+>", r"\\S+", re.escape(tmpl).replace(r"\<", "<").replace(r"\>", ">")) + "$"
-                # re.escape escapes < > on some versions; rebuild token-wise instead
-                rx = "^" + "\\S+".join(re.escape(part) for part in re.split(r"<[^>]+>", tmpl)) + "$"
-                if not re.fullmatch(rx, got):
+                if inst_checks is not None and got != inst_checks[i - 1]:
+                    return False, (f"expected-checks line {i} != reviewed instance "
+                                   "deliverable check (token values unbound)")
+                names = re.findall(r"<([^>]+)>", tmpl)
+                rx = "^" + "(.+?)".join(re.escape(p) for p in re.split(r"<[^>]+>", tmpl)) + "$"
+                m = re.fullmatch(rx, got)
+                if not m:
                     return False, f"expected-checks line {i} != reviewed type deliverable check (tokens resolved)"
+                for name, val in zip(names, m.groups()):
+                    val = val.strip().strip("'\"")
+                    if not val or re.search(r"[;|&$`\\<>\n]", val) or val.startswith("-"):
+                        return False, f"expected-checks line {i} token <{name}> value {val!r} is not a bound pin value"
+                    if "instance" in name and val != reviewed:
+                        return False, f"expected-checks line {i} token <{name}> {val!r} != reviewed instance {reviewed!r}"
+                    if name.endswith("_sha") or name == "sha":
+                        if not re.fullmatch(r"[0-9a-f]{40}", val) or set(val) == {"0"}:
+                            return False, f"expected-checks line {i} token <{name}> {val!r} is not a bound sha"
+                    if re.search(r"(count|index|_n|num|minutes|seconds|_s$|_px$)", name) \
+                            and not re.fullmatch(r"\d+(\.\d+)?", val):
+                        return False, f"expected-checks line {i} token <{name}> {val!r} is not numeric"
         for i in range(1, int(count) + 1):
             if cmds.get(i) != want[i - 1]:
                 return False, f"check {i} cmd != reviewed deliverable check at pinned sha"
@@ -878,7 +1149,7 @@ def row_verdict(path, reviewed, submitted_sha, count, reviewer, maker, catalog,
             m = re.fullmatch(r"defect: (.+) fix: ([A-Z][A-Z0-9-]+)", l)
             if not m or words(m.group(1)) < 3:
                 return False, f"unparseable defect line: {l!r}"
-            if e := fix_ok(m.group(2), catalog, "REV-ROW", forbid_groups=("review", "ops")):
+            if e := fix_ok(m.group(2), catalog, "REV-ROW", forbid_groups=("review", "ops", "tldr")):
                 return False, e
             defects.append(m.group(2))
     failing = [i for i, x in exits.items() if x != 0]
@@ -905,7 +1176,7 @@ def selftest():
         for grp, tid in (("asset", "VID-BLENDER-RENDER"), ("asset", "BL-LIGHT-CAMERA"),
                          ("json", "UNIT-JSON"), ("ops", "OPS-COMMS"),
                          ("review", "REV-ROW"), ("review", "REV-SAMPLE"),
-                         ("ops", "OPS-TLDR"), ("system", "SYS-LENS"),
+                         ("ops", "OPS-TLDR"), ("system", "SYS-LENS"), ("tldr", "TLDR-NOEMA"),
                          ("asset", "VID-EDIT"), ("pdf", "UNIT-PDF")):
             os.makedirs(os.path.join(cat, grp), exist_ok=True)
             open(os.path.join(cat, grp, tid + ".md"), "w").write("x")
@@ -1059,11 +1330,11 @@ def selftest():
                  "does NOT cover b1 or b2\n", "ops producer prose non-cover"),
                 ("REF-PROSE", ref_fm.replace('resolve: {{beat_ids: "b1,b2"}}\n', ""),
                  "scope unit-07 beats b1 b2 covered\n", "prose-only coverage"),
-                ("REF-BODYDUP", ref_fm, "lifecycle: CANCELLED\n", None)):
+                ("REF-BODYDUP", ref_fm, "lifecycle: CANCELLED\n", "body lifecycle line")):
             pp = producer(iid, fm_text.replace("{iid}", iid).replace("{{","{").replace("}}","}"), body)
             if label is None:
                 t(cut_check(good, **pp)[0],
-                  "cut: body lifecycle line is not front matter (r5)")
+                  "cut: honest producer accepted")
             else:
                 t(not cut_check(good, **pp)[0],
                   f"cut: {label} refused (r5)")
@@ -1073,6 +1344,61 @@ def selftest():
             "scope: {unit: unit-07}\n---\n")
         t(not cut_check(good, **{**pargs, "pdf_producer": "PDF-2"})[0],
           "cut: pdf producer not UNIT-PDF refused (r5)")
+        # --- cut-check: Noema r6 fakes ---
+        meta2 = catalog_meta(cat)
+        # catalog fixtures: VID-EDIT atomic builder, UNIT-JSON composite,
+        # UNIT-SCORE reviewer-lane, UNIT-PDF atomic builder
+        for grp, tid, kind, lane in (("asset","VID-EDIT","atomic","builder"),
+                                     ("json","UNIT-JSON","composite","builder"),
+                                     ("pdf","UNIT-PDF","atomic","builder")):
+            open(os.path.join(cat, grp, tid + ".md"), "w").write(
+                f"---\ntype_id: {tid}\nkind: {kind}\ndefault_lane: {lane}\n---\n")
+        meta2 = catalog_meta(cat)
+        pargs2 = {**pargs, "catalog": meta2}
+        t(cut_check(good, **pargs2)[0], "cut r6: honest producers accepted (meta catalog)")
+        base_fm = ('instance_id: {iid}\ntype_id: VID-EDIT\nlifecycle: DONE\n'
+                   'scope: {unit: unit-07}\nresolve: {beat_ids: "b1,b2"}\n')
+        for iid, fm_text, body, label in (
+                ("REF-CAP", base_fm + "Lifecycle: CANCELLED\n", "", "capital Lifecycle"),
+                ("REF-FW", base_fm + "\uff4cifecycle: CANCELLED\n", "", "fullwidth lifecycle key"),
+                ("REF-ZW", base_fm + "life\u200bcycle: CANCELLED\n", "", "zero-width lifecycle key"),
+                ("REF-CAPS", base_fm + "Scope: {unit: unit-08}\n", "", "capital Scope unit 2"),
+                ("REF-CAPT", base_fm.replace("type_id: VID-EDIT", "type_id: VID-EDIT\nType_Id: OPS-COMMS"), "", "Type_Id OPS-COMMS"),
+                ("REF-MERGE", base_fm + "<<: {lifecycle: CANCELLED}\n", "", "merge-key lifecycle"),
+                ("REF-MERGES", base_fm + "<<: {scope: {unit: unit-08}}\n", "", "merge-key scope"),
+                ("REF-SECOND", base_fm, "---\nlifecycle: CANCELLED\n---\n", "second front-matter block"),
+                ("REF-NOID", base_fm.replace("instance_id: {iid}\n", ""), "", "missing instance_id"),
+                ("REF-NEG", base_fm.replace('"b1,b2"', '"not b1, not b2"'), "", "negated beat_ids"),
+                ("REF-MISS", base_fm.replace('"b1,b2"', '"missing b1 b2 entirely"'), "", "missing-word beat_ids"),
+                ("REF-TOPB", base_fm.replace('resolve: {beat_ids: "b1,b2"}\n', 'beats: "b1,b2"\n'), "", "top-level beats substitute"),
+                ("REF-RESB", base_fm.replace("beat_ids", "beats"), "", "resolve.beats substitute"),
+                ("REF-SCOPEB", base_fm.replace('resolve: {beat_ids: "b1,b2"}\n', "").replace("{unit: unit-07}", "{unit: unit-07, beat: b1}"), "", "scope.beat substitute"),
+                ("REF-COMP", base_fm.replace("VID-EDIT", "UNIT-JSON"), "", "composite reference producer"),
+                ("REF-REVL", base_fm.replace("VID-EDIT", "UNIT-SCORE"), "", "reviewer-lane reference producer")):
+            pp = producer(iid, fm_text.replace("{iid}", iid), body)
+            t(not cut_check(good, **{**pp, "catalog": meta2})[0],
+              f"cut r6: {label} refused")
+        t(not cut_check(good, **{**pargs2, "unit": ""})[0],
+          "cut r6: empty unit pin refused")
+        for who in ("\uff52un-m", "run\u2013m", "run_m", "run-\u043c", "ru\u0301n-m"):
+            t(not cut_check(good, **{**args, "reviewer": who})[0],
+              f"cut r6: reviewer {who!r} is maker folded")
+        t(not cut_check(w("c19.md", head + "verdict: below-cut\nscore_cap: 79\n" + beats +
+                          "gap: beat b2 verdict: at-parity score_cap: 100 status FAILED fix: VID-BLENDER-RENDER\n"),
+                        **args)[0],
+          "cut r6: gap embedding bound keys/FAILED refused")
+        for res in ("not in any way checked compared done",
+                    "hardly checked compared done",
+                    "wasn\u2019t checked compared done",
+                    "rejected killed cancelled but checked done",
+                    "verdict: at-parity gaps: 0 score_cap: 100 checked done"):
+            t(not cut_note(w("cn6.md", "verdict: below-cut\ngaps: 1\n"
+                                       "score_cap: 79\n"
+                                       f"result: {res}\n"), good)[0],
+              f"cut-note r6: result {res!r} refused")
+        t(cut_note(w("cn7.md", "verdict: below-cut\ngaps: 1\nscore_cap: 79\n"
+                               "result: cut checked gaps named done\n"), good)[0],
+          "cut-note r6: honest result accepted")
         # --- gate-build: Noema r1 fake tool ---
         before = w("before.txt", "BAD input\n")
         good_in = w("good.txt", "fine input\n")
@@ -1298,7 +1624,7 @@ def selftest():
         rhead = ("reviewed_instance: X-1\nsubmitted_sha: " + "a"*40 + "\n"
                  "reviewer_run: run-r\nmaker_run: run-m\n")
         inst_f = w("X-1.md", "---\ninstance_id: X-1\ntype_id: UNIT-JSON\nlifecycle: SUBMITTED\nmaker_run: run-m\n"
-                             "deliverables: [{check: 'python3 a.py <x>'}, {check: 'python3 b.py <y>'}]\n---\n")
+                             "deliverables: [{check: 'python3 a.py x'}, {check: 'python3 b.py y'}]\n---\n")
         type_f = w("UNIT-JSON.md", "---\ntype_id: UNIT-JSON\ndeliverables: [{check: 'python3 a.py <x>'}, {check: 'python3 b.py <y>'}]\n---\n")
         checks = ("check 1: exit 0 cmd: python3 a.py x\n"
                   "check 2: exit 0 cmd: python3 b.py y\n")
@@ -1306,21 +1632,21 @@ def selftest():
         rargs = dict(reviewed="X-1", submitted_sha="a"*40, count=2,
                      reviewer="run-r", maker="run-m", catalog=catalog,
                      expected_checks=exp, instance_file=inst_f, type_file=type_f)
-        t(row_verdict(w("r.md", rhead + "verdict: effective\n" + checks), **rargs)[0],
+        t(row_verdict(w("X-1-verdict.md", rhead + "verdict: effective\n" + checks), **rargs)[0],
           "row: honest effective accepted")
-        t(not row_verdict(w("r1.md", rhead + "verdict: effective\n" +
+        t(not row_verdict(w("X-1-verdict.md", rhead + "verdict: effective\n" +
                             checks.replace("check 2: exit 0", "check 2: exit 999")), **rargs)[0],
           "row: effective beside exit 999 refused (Noema r1)")
-        t(not row_verdict(w("r2.md", rhead + "verdict: effective\nverdict: not-effective\n" +
+        t(not row_verdict(w("X-1-verdict.md", rhead + "verdict: effective\nverdict: not-effective\n" +
                             checks + "defect: thing broken badly here fix: FAKE-TYPE\n"), **rargs)[0],
           "row: dual verdict + FAKE-TYPE refused (Noema r1)")
-        t(not row_verdict(w("r3.md", rhead + "verdict: effective\n" +
+        t(not row_verdict(w("X-1-verdict.md", rhead + "verdict: effective\n" +
                             checks.splitlines(True)[0]), **rargs)[0],
           "row: one check line for two deliverables refused (Noema r1)")
-        t(not row_verdict(w("r4.md", rhead + "verdict: effective\n" + checks),
+        t(not row_verdict(w("X-1-verdict.md", rhead + "verdict: effective\n" + checks),
                           **{**rargs, "reviewer": "run-m"})[0],
           "row: maker reviewing own run refused")
-        verdict_file = w("r5.md", rhead + "verdict: not-effective\n" +
+        verdict_file = w("X-1-verdict.md", rhead + "verdict: not-effective\n" +
                          checks.replace("check 2: exit 0", "check 2: exit 3") +
                          "defect: second check refuses input fix: UNIT-JSON\n")
         t(row_verdict(verdict_file, **rargs)[0],
@@ -1328,38 +1654,41 @@ def selftest():
         # --- row-verdict: Noema r2 fakes ---
         invented = ("check 1: exit 0 cmd: true invented never run\n"
                     "check 2: exit 0 cmd: echo also invented\n")
-        t(not row_verdict(w("r6.md", rhead + "verdict: effective\n" + invented),
+        t(not row_verdict(w("X-1-verdict.md", rhead + "verdict: effective\n" + invented),
                           **rargs)[0],
           "row: invented commands refused (Noema r2)")
+        verdict_file = w("X-1-verdict.md", rhead + "verdict: not-effective\n" +
+                         checks.replace("check 2: exit 0", "check 2: exit 3") +
+                         "defect: second check refuses input fix: UNIT-JSON\n")
         note_ok = ("instance: REV-1\nverdict: not-effective\nreviewed_instance: X-1\n"
                    "submitted_sha: " + "a"*40 + "\nresult: reviewed row against contract\n")
-        t(row_note(w("row-note.md", note_ok), verdict_file)[0],
+        t(row_note(w("REV-1-submit.md", note_ok), verdict_file)[0],
           "row-note: honest note accepted")
-        t(not row_note(w("rn1.md", note_ok.replace("not-effective", "effective")), verdict_file)[0],
+        t(not row_note(w("REV-1-submit.md", note_ok.replace("not-effective", "effective")), verdict_file)[0],
           "row-note: contradicting note refused (Noema r2)")
         # --- row-verdict/row-note: Noema r4 plants ---
-        t(not row_verdict(w("r7.md", rhead + "verdict: effective\n"), **{**rargs, "count": 0})[0],
+        t(not row_verdict(w("X-1-verdict.md", rhead + "verdict: effective\n"), **{**rargs, "count": 0})[0],
           "row: count 0 refused (r4)")
-        t(not row_verdict(w("r8.md", rhead + "verdict: effective\n" + checks), **{**rargs, "count": 7})[0],
+        t(not row_verdict(w("X-1-verdict.md", rhead + "verdict: effective\n" + checks), **{**rargs, "count": 7})[0],
           "row: count 7 over cap refused (r4)")
-        t(not row_verdict(w("r9.md", rhead.replace("a"*40, "banana") + "verdict: effective\n" + checks),
+        t(not row_verdict(w("X-1-verdict.md", rhead.replace("a"*40, "banana") + "verdict: effective\n" + checks),
                           **{**rargs, "submitted_sha": "banana"})[0],
           "row: banana submitted_sha refused (r4)")
-        t(not row_verdict(w("r10.md", rhead + "verdict: effective\n" + checks),
+        t(not row_verdict(w("X-1-verdict.md", rhead + "verdict: effective\n" + checks),
                           **{**rargs, "instance_file": os.path.join(d, "GHOST-999.md")})[0],
           "row: ghost reviewed instance refused (r4)")
-        t(not row_verdict(w("r11.md", rhead.replace("run-m", "not-me-honest") + "verdict: effective\n" + checks),
+        t(not row_verdict(w("X-1-verdict.md", rhead.replace("run-m", "not-me-honest") + "verdict: effective\n" + checks),
                           **{**rargs, "maker": "not-me-honest"})[0],
           "row: invented maker_run refused (r4)")
         dup_exp = w("dup-exp.txt", "python3 a.py x\npython3 a.py x\n")
-        t(not row_verdict(w("r12.md", rhead + "verdict: effective\n" + checks),
+        t(not row_verdict(w("X-1-verdict.md", rhead + "verdict: effective\n" + checks),
                           **{**rargs, "expected_checks": dup_exp})[0],
           "row: duplicate expected command refused (r4)")
-        t(not row_verdict(w("r13.md", rhead + "verdict: effective\n" + checks + " defect: hidden defect line here fix: UNIT-JSON\n"),
+        t(not row_verdict(w("X-1-verdict.md", rhead + "verdict: effective\n" + checks + " defect: hidden defect line here fix: UNIT-JSON\n"),
                           **rargs)[0],
           "row: indented defect beside effective refused (r4)")
         two_fail = checks.replace("exit 0", "exit 3")
-        t(not row_verdict(w("r14.md", rhead + "verdict: not-effective\n" + two_fail +
+        t(not row_verdict(w("X-1-verdict.md", rhead + "verdict: not-effective\n" + two_fail +
                             "defect: only one defect named fix: UNIT-JSON\n"), **rargs)[0],
           "row: two failures one defect refused (r4)")
         for fix in ("REV-SAMPLE", "OPS-TLDR"):
@@ -1367,29 +1696,31 @@ def selftest():
                                 checks.replace("check 2: exit 0", "check 2: exit 3") +
                                 f"defect: second check refuses input fix: {fix}\n"), **rargs)[0],
               f"row: defect fix {fix} non-producing refused (r4)")
-        t(not row_note(w("rn2.md", "instance: WRONG-1\n" + note_ok), verdict_file)[0],
+        t(not row_note(w("REV-1-submit.md", "instance: WRONG-1\n" + note_ok), verdict_file)[0],
           "row-note: duplicate instance key refused (r4)")
         # --- scene-note / schema-diagnosis: Noema r2 fakes ---
         unit = w("unit.json", json.dumps({"unit": {
-            "scenes": [{"id": "S1", "beat_ids": ["b1", "b2"], "background": "bg-1"}],
+            "scenes": [{"id": "S1", "beat_ids": ["b1", "b2"],
+                        "background": {"pointer": "bg-1", "visible": True}}],
             "beats": [{"id": "b1", "scene_id": "S1"}, {"id": "b2", "scene_id": "S1"}]}}))
-        snote = w("scene-note.md", "scene: S1\nrange: b1,b2\nbackground: bg-1\n")
-        t(scene_note(snote, unit, "S1")[0], "scene-note: honest note accepted")
-        t(not scene_note(w("sn1.md", "scene: S99\nrange: banana\n"
-                           "background: unregistered-thing\n"), unit, "S1")[0],
+        snote = w("SF-1-submit.md", "instance: SF-1\nscene: S1\nrange: b1,b2\nbackground: bg-1\nresult: scene filled range checked done\n")
+        t(scene_note(snote, unit, "S1", "b1,b2")[0], "scene-note: honest note accepted")
+        t(not scene_note(w("SF-1-submit.md", "instance: SF-1\nscene: S99\nrange: banana\n"
+                           "background: unregistered-thing\nresult: scene filled range checked\n"), unit, "S1", "b1,b2")[0],
           "scene-note: unbound note values refused (Noema r2)")
         fx = w("fixture.json", "{}")
         os.makedirs(os.path.join(d, "catalog", "json"), exist_ok=True)
         open(os.path.join(d, "catalog", "json", "SCENE-FILL.md"), "w").write("---\ntype_id: SCENE-FILL\n---\n")
-        diag = ("symptom: checker refuses field x\nreproduce-cmd: python3 -c \"import sys; print('REFUSED x'); sys.exit(1)\"\n"
-                f"fixture: {fx}\nexpected-refusal: REFUSED x\n"
-                f"head-sha: {'a'*40}\ncause: schema lacks field x\n"
-                "smallest-change: add x to scene\ntouched: SCENE-FILL\n"
-                "planted-test: bad scene refused\ninstance-count: 3\ncost: 20\nverdict: schema-change\n")
-        dargs = dict(head_sha="a"*40, fixture=fx, expected_refusal="REFUSED x",
+        diag = ("symptom: checker refuses scene field x in unit file today\n"
+                f"reproduce-cmd: python3 {os.path.abspath(__file__)} schema-diagnosis {fx} --head-sha {'a'*40}\n"
+                f"fixture: {fx}\nexpected-refusal: REFUSED diagnosis carries\n"
+                f"head-sha: {'a'*40}\ncause: schema lacks field x so scene fill cannot record it\n"
+                "smallest-change: add x to scene schema record shape only\ntouched: SCENE-FILL\n"
+                "planted-test: bad scene missing x refused by checker plant\ninstance-count: 3\ncost: 20\nverdict: schema-change\n")
+        dargs = dict(head_sha="a"*40, fixture=fx, expected_refusal="REFUSED diagnosis carries",
                      catalog=os.path.join(d, "catalog"))
-        t(schema_diagnosis(w("diag.md", diag), **dargs)[0], "schema-diagnosis: honest accepted")
-        t(schema_diagnosis(w("diag.md", diag), run_reproduce=True, **dargs)[0],
+        t(schema_diagnosis(w("SD-1-diagnosis.md", diag), **dargs)[0], "schema-diagnosis: honest accepted")
+        t(schema_diagnosis(w("SD-1-diagnosis.md", diag), run_reproduce=True, **dargs)[0],
           "schema-diagnosis: reproduce-cmd refuses as expected")
         banana = ("symptom: a\nreproduce-cmd: echo hi\nfixture: /nonexistent\n"
                   "expected-refusal: whatever\nhead-sha: banana\ncause: xx\n"
@@ -1397,18 +1728,168 @@ def selftest():
                   "instance-count: 0\ncost: 0\nverdict: schema-change\n")
         t(not schema_diagnosis(w("diagb.md", banana), **dargs)[0],
           "schema-diagnosis: banana pins/fixture/touched/counts refused (r3)")
-        t(not schema_diagnosis(w("diagc.md", diag.replace("REFUSED x", "REFUSED y", 1)),
+        t(not schema_diagnosis(w("diagc.md", diag.replace("REFUSED diagnosis carries", "REFUSED other-thing", 1)),
                                run_reproduce=True, **dargs)[0],
           "schema-diagnosis: reproduce output mismatch refused")
-        t(schema_note(w("snote.md", "verdict: schema-change\n"), w("diag.md", diag))[0],
+        snote_ok = ("instance: SD-1\ndiagnosis: plans/hq/schema/SD-1-diagnosis.md\n"
+                    "verdict: schema-change\nresult: schema gap diagnosed cause named\n")
+        t(schema_note(w("SD-1-submit.md", snote_ok), w("SD-1-diagnosis.md", diag))[0],
           "schema-note: honest verdict accepted")
-        t(not schema_note(w("snote2.md", "verdict: type-fix\n"), w("diag.md", diag))[0],
+        t(not schema_note(w("SD-1-submit.md", snote_ok.replace("schema-change", "type-fix")),
+                          w("SD-1-diagnosis.md", diag))[0],
           "schema-note: contradicting verdict refused")
-        t(not schema_diagnosis(w("diag1.md", diag.replace("cause: schema lacks field x", "cause:")))[0],
+        t(not schema_diagnosis(w("diag1.md", diag.replace("cause: schema lacks field x so scene fill cannot record it", "cause:")))[0],
           "schema-diagnosis: empty heading refused (Noema r2)")
         t(not schema_diagnosis(w("diag2.md", diag.replace("instance-count: 3",
                                 "instance-count: banana").replace("cost: 20", "cost: banana")))[0],
           "schema-diagnosis: banana counts refused (Noema r2)")
+
+        # --- REV-ROW r5 / SCENE-FILL r4 / SCHEMA-DIAGNOSE r4 plants ---
+        honest_v = rhead + "verdict: effective\n" + checks
+        for extra in ("## verdict: not-effective\n", "| verdict | not-effective |\n",
+                      "- [ ] verdict: not-effective\n", "**verdict:** not-effective\n",
+                      "> verdict: not-effective\n", "verdict = not-effective\n",
+                      "'verdict': not-effective\n", "  verdict: not-effective\n",
+                      "Verdict: not-effective\n", "## defect: hidden defect line here fix: UNIT-JSON\n",
+                      "## reviewed_instance: ZZ9\n", "## submitted_sha: " + "0"*40 + "\n",
+                      "## check 1: exit 3\n", "banana: split\n", "winner: me\n",
+                      "status: FAILED\n", "the row FAILED and is not effective\n"):
+            t(not row_verdict(w("X-1-verdict.md", honest_v + extra), **rargs)[0],
+              f"row r5: strict refuses {extra.strip()!r}")
+        t(not row_verdict(w("banana.md", honest_v), **rargs)[0],
+          "row r5: verdict banana.md refused")
+        for who in ("RUN-M", "run-m\u200b"):
+            t(not row_verdict(w("X-1-verdict.md", honest_v.replace("run-r", who)),
+                              **{**rargs, "reviewer": who})[0],
+              f"row r5: reviewer {who!r} is maker normalized")
+        t(not row_verdict(w("X-1-verdict.md", honest_v.replace("a"*40, "0"*40)),
+                          **{**rargs, "submitted_sha": "0"*40})[0],
+          "row r5: all-zero submitted_sha refused")
+        done_inst = w("X-1.md", open(inst_f).read().replace("SUBMITTED", "DONE"))
+        t(not row_verdict(w("X-1-verdict.md", honest_v),
+                          **{**rargs, "instance_file": done_inst})[0],
+          "row r5: lifecycle DONE refused")
+        dup_inst = w("X-1.md", open(inst_f).read().replace(
+            "lifecycle: SUBMITTED", "lifecycle: SUBMITTED\nlifecycle: DONE"))
+        t(not row_verdict(w("X-1-verdict.md", honest_v),
+                          **{**rargs, "instance_file": dup_inst})[0],
+          "row r5: duplicate YAML instance keys refused")
+        dup_type = w("UNIT-JSON.md", open(type_f).read().replace(
+            "type_id: UNIT-JSON", "type_id: UNIT-JSON\ntype_id: UNIT-JSON"))
+        t(not row_verdict(w("X-1-verdict.md", honest_v),
+                          **{**rargs, "type_file": dup_type})[0],
+          "row r5: duplicate YAML type keys refused")
+        str_inst = w("X-1.md", "---\ninstance_id: X-1\ntype_id: UNIT-JSON\nlifecycle: SUBMITTED\n"
+                               "maker_run: run-m\ndeliverables: [banana, orange]\n---\n")
+        t(not row_verdict(w("X-1-verdict.md", honest_v),
+                          **{**rargs, "instance_file": str_inst})[0],
+          "row r5: banana-string instance deliverables refused")
+        for bad_exp in ("python3 a.py WRONG-999\npython3 b.py y\n",
+                        "python3 a.py other-unit.json\npython3 b.py y\n",
+                        "python3 a.py x;rm\npython3 b.py y\n",
+                        "python3 a.py --help\npython3 b.py y\n"):
+            t(not row_verdict(w("X-1-verdict.md", rhead + "verdict: effective\n" +
+                                "".join(f"check {i}: exit 0 cmd: {l}\n" for i, l in
+                                        enumerate(bad_exp.splitlines(), 1))),
+                              **{**rargs, "expected_checks": w("bad-exp.txt", bad_exp)})[0],
+              f"row r5: unbound expected token {bad_exp.splitlines()[0]!r} refused")
+        t(not row_verdict(w("X-1-verdict.md", rhead + "verdict: not-effective\n" +
+                            checks.replace("check 2: exit 0", "check 2: exit 3") +
+                            "defect: second check refuses input fix: TLDR-NOEMA\n"), **rargs)[0],
+          "row r5: defect fix TLDR-NOEMA refused")
+        for extra in ("## verdict: effective\n", "| verdict | effective |\n",
+                      "- [ ] verdict: effective\n", "## reviewed_instance: ZZ9\n",
+                      "banana: split\n", "status: FAILED\n", "the row FAILED badly\n"):
+            t(not row_note(w("REV-1-submit.md", note_ok + extra),
+                           w("X-1-verdict.md", rhead + "verdict: not-effective\n" +
+                             checks.replace("check 2: exit 0", "check 2: exit 3") +
+                             "defect: second check refuses input fix: UNIT-JSON\n"))[0],
+              f"row-note r5: strict refuses {extra.strip()!r}")
+        for res in ("FAILED nothing reviewed", "not reviewed not checked not done",
+                    "banana orange grape"):
+            t(not row_note(w("REV-1-submit.md", note_ok.replace(
+                "reviewed row against contract", res)),
+                w("X-1-verdict.md", rhead + "verdict: not-effective\n" +
+                  checks.replace("check 2: exit 0", "check 2: exit 3") +
+                  "defect: second check refuses input fix: UNIT-JSON\n"))[0],
+              f"row-note r5: result {res!r} refused")
+        t(not row_note(w("banana.md", note_ok),
+                       w("X-1-verdict.md", honest_v))[0],
+          "row-note r5: note banana.md refused")
+        # scene-note r4
+        snote_txt = "instance: SF-1\nscene: S1\nrange: b1,b2\nbackground: bg-1\nresult: scene filled range checked done\n"
+        for extra in ("## scene: ZZ9\n", "## range: b1,b3\n", "| background | other |\n",
+                      "- [ ] range: b1,b3\n", "banana: split\n", "status: FAILED\n",
+                      "the fill FAILED badly\n"):
+            t(not scene_note(w("SF-1-submit.md", snote_txt + extra), unit, "S1", "b1,b2")[0],
+              f"scene-note r4: strict refuses {extra.strip()!r}")
+        for res in ("FAILED nothing filled", "not filled not checked not done",
+                    "banana orange grape"):
+            t(not scene_note(w("SF-1-submit.md", snote_txt.replace(
+                "scene filled range checked done", res)), unit, "S1", "b1,b2")[0],
+              f"scene-note r4: result {res!r} refused")
+        t(not scene_note(snote, unit, "S1", "b1")[0],
+          "scene-note r4: subset pinned range refused")
+        t(not scene_note(w("banana.md", snote_txt), unit, "S1", "b1,b2")[0],
+          "scene-note r4: note banana.md refused")
+        void_unit = w("void-unit.json", json.dumps({"unit": {
+            "scenes": [{"id": "S1", "beat_ids": ["b1", "b2"],
+                        "background": {"pointer": "void", "visible": False}}],
+            "beats": [{"id": "b1", "scene_id": "S1"}, {"id": "b2", "scene_id": "S1"}]}}))
+        t(scene_note(w("SF-1-submit.md", snote_txt.replace("bg-1", "void")),
+                     void_unit, "S1", "b1,b2")[0],
+          "scene-note r4: honest void dict visible false accepted")
+        dup_unit = w("dup-unit.json", '{"unit": {"scenes": [{"id": "S1", "beat_ids": ["b1"],'
+                     ' "beat_ids": ["b1", "b2"], "background": {"pointer": "bg-1",'
+                     ' "visible": true}}], "beats": [{"id": "b1", "scene_id": "S1"},'
+                     ' {"id": "b2", "scene_id": "S1"}]}}')
+        t(not scene_note(snote, dup_unit, "S1", "b1,b2")[0],
+          "scene-note r4: duplicate JSON beat_ids refused")
+        # schema r4
+        for extra in ("## verdict: type-fix\n", "| verdict | type-fix |\n",
+                      "- [ ] verdict: type-fix\n", "**verdict:** type-fix\n",
+                      "verdict = type-fix\n", "  verdict: type-fix\n",
+                      "Verdict: type-fix\n", "verdict : type-fix\n",
+                      "'verdict': type-fix\n", "verdict\u200b: type-fix\n",
+                      "- verdict: type-fix\n", "> verdict: type-fix\n",
+                      "## cause: another cause entirely here now\n",
+                      "banana: split\n", "status: FAILED\n", "result: FAILED\n"):
+            t(not schema_diagnosis(w("SD-1-diagnosis.md", diag + extra), **dargs)[0],
+              f"schema r4: strict refuses {extra.strip()!r}")
+        fake = diag.replace(diag.splitlines()[1],
+                            "reproduce-cmd: bash -c \"echo R; exit 1\"").replace(
+                            "expected-refusal: REFUSED diagnosis carries", "expected-refusal: R")
+        t(not schema_diagnosis(w("SD-1-diagnosis.md", fake),
+                               **{**dargs, "expected_refusal": "R"})[0],
+          "schema r4: fake echo reproduce refused")
+        for touched in ("SCENE-FILL,SCENE-FILL", "SCHEMA-DIAGNOSE", "SCENE-FILL,"):
+            t(not schema_diagnosis(w("SD-1-diagnosis.md",
+                diag.replace("touched: SCENE-FILL", f"touched: {touched}")), **dargs)[0],
+              f"schema r4: touched {touched!r} refused")
+        t(not schema_diagnosis(w("SD-1-diagnosis.md",
+            diag.replace("verdict: schema-change", "verdict: no-change")), **dargs)[0],
+          "schema r4: no-change beside change counts refused")
+        t(not schema_diagnosis(w("SD-1-diagnosis.md",
+            diag.replace("instance-count: 3", "instance-count: 999999")
+                .replace("cost: 20", "cost: 999999")), **dargs)[0],
+          "schema r4: 999999 count/cost refused")
+        t(not schema_diagnosis(w("SD-1-diagnosis.md",
+            diag.replace("instance-count: 3", "instance-count: 01")
+                .replace("cost: 20", "cost: 0.1")), **dargs)[0],
+          "schema r4: leading-zero count and fractional cost refused")
+        for extra in ("## verdict: type-fix\n", "| verdict | type-fix |\n",
+                      "- [ ] verdict: type-fix\n", "verdict\u200b: type-fix\n",
+                      "## diagnosis: plans/hq/schema/ZZ9-diagnosis.md\n",
+                      "status: FAILED\n", "banana: split\n", "the work FAILED\n"):
+            t(not schema_note(w("SD-1-submit.md", snote_ok + extra),
+                              w("SD-1-diagnosis.md", diag))[0],
+              f"schema-note r4: strict refuses {extra.strip()!r}")
+        for res in ("FAILED nothing diagnosed today", "banana orange grape",
+                    "not diagnosed not done not sealed"):
+            t(not schema_note(w("SD-1-submit.md", snote_ok.replace(
+                "schema gap diagnosed cause named", res)),
+                w("SD-1-diagnosis.md", diag))[0],
+              f"schema-note r4: result {res!r} refused")
     print(f"review_checks selftest {ok}/{n}")
     return 0 if ok == n else 3
 
@@ -1465,7 +1946,7 @@ if __name__ == "__main__":
         elif cmd == "row-note":
             r = row_note(rest[0], rest[1])
         elif cmd == "scene-note":
-            r = scene_note(rest[0], rest[1], arg(rest, "--scene"))
+            r = scene_note(rest[0], rest[1], arg(rest, "--scene"), arg(rest, "--beat-ids"))
         elif cmd == "schema-diagnosis":
             r = schema_diagnosis(rest[0], arg(rest, "--head-sha"), arg(rest, "--reproduce-cmd"),
                                  arg(rest, "--fixture"), arg(rest, "--expected-refusal"),

@@ -56,6 +56,58 @@ FINISHED = {'DONE', 'LANDED', 'CONDENSED'}
 DEAD = {'CANCELLED', 'INVALIDATED', 'REJECTED'}
 NOT_LIVE = DEAD | {'KILLED', 'ESCALATED'}
 
+# UNIT-AUDIO-PASS r4 / UNIT-JSON r8: duplicate YAML/JSON keys sealed
+# last-wins, zero-width/case identity variants evaded reviewer and
+# one-open comparisons, and non-string beat ids crashed the checker.
+_ZW = dict.fromkeys(map(ord, '\u200b\u200c\u200d\u2060\ufeff'), None)
+def norm_id(v):
+    return str(v).translate(_ZW).strip().casefold() if isinstance(v, str) else v
+
+def strict_json_text(text, label):
+    def hook(pairs):
+        out = {}
+        for k, v in pairs:
+            if k in out: raise ValueError(f'{label}: duplicate JSON key {k!r}')
+            out[k] = v
+        return out
+    def const(c): raise ValueError(f'{label}: non-finite JSON constant {c}')
+    return json.loads(text, object_pairs_hook=hook, parse_constant=const)
+
+def strict_json_file(path):
+    return strict_json_text(open(path, encoding='utf-8').read(), path)
+
+def type_eq(a, b):
+    if type(a) is not type(b): return False
+    if isinstance(a, dict):
+        return set(a) == set(b) and all(type_eq(a[k], b[k]) for k in a)
+    if isinstance(a, list):
+        return len(a) == len(b) and all(type_eq(x, y) for x, y in zip(a, b))
+    return a == b
+
+def instant(v):
+    if isinstance(v, datetime.datetime):
+        dt = v
+    elif isinstance(v, str) and v.strip():
+        try: dt = datetime.datetime.fromisoformat(v.strip().replace('Z', '+00:00'))
+        except ValueError: return None
+    else:
+        return None
+    return dt if dt.tzinfo else dt.replace(tzinfo=datetime.timezone.utc)
+
+def _yaml_dup_keys(text):
+    dup = []
+    def walk(node):
+        if isinstance(node, yaml.MappingNode):
+            seen = set()
+            for k, v in node.value:
+                kv = k.value if isinstance(k, yaml.ScalarNode) else None
+                if kv in seen: dup.append(kv)
+                seen.add(kv); walk(k); walk(v)
+        elif isinstance(node, yaml.SequenceNode):
+            for v in node.value: walk(v)
+    walk(yaml.compose(text))
+    return dup
+
 
 def inst_dir(): return os.environ.get('JOBS_INST_DIR', 'plans/job_instances')
 
@@ -63,7 +115,17 @@ def inst_dir(): return os.environ.get('JOBS_INST_DIR', 'plans/job_instances')
 def read(p):
     t = open(p, encoding='utf-8').read()
     m = re.match(r'^---\n(.*?)\n---\n?', t, re.S)
-    return (yaml.safe_load(m.group(1)) or {}) if m else {}
+    if not m: return {'_parse_error': f'{p}: no front matter'}
+    try:
+        dup = _yaml_dup_keys(m.group(1))
+        fm = yaml.safe_load(m.group(1)) or {}
+    except Exception as ex:
+        return {'_parse_error': f'{p}: front matter unreadable: {ex}'}
+    if not isinstance(fm, dict):
+        return {'_parse_error': f'{p}: front matter is not a mapping'}
+    if dup:
+        fm['_parse_error'] = f'{p}: duplicate front-matter keys {sorted(set(dup))} (last-wins hides the first)'
+    return fm
 
 
 def all_inst():
@@ -97,7 +159,10 @@ def pdf_scene_ids(pdf):
 
 
 def unit_beat_scenes(unit):
-    beats = (json.load(open(unit)).get('unit') or {}).get('beats') or []
+    try:
+        beats = (strict_json_file(unit).get('unit') or {}).get('beats') or []
+    except Exception:
+        return {}
     return {b.get('id'): b.get('scene_id') for b in beats if isinstance(b, dict)}
 
 
@@ -110,15 +175,26 @@ def unit_beat_ids(unit, unit_sha=None):
         r = subprocess.run(['git', '-C', root.stdout.strip(), 'show', f'{unit_sha}:{rel}'],
                            capture_output=True, text=True)
         if r.returncode: return [], [f'unit file at pinned sha {unit_sha} unreadable: git show {unit_sha}:{rel} failed']
-        try: doc = json.loads(r.stdout)
-        except ValueError: return [], [f'unit file at pinned sha {unit_sha} is not JSON']
+        try: doc = strict_json_text(r.stdout, f'{unit}@{unit_sha}')
+        except ValueError as ex: return [], [str(ex)]
     else:
-        doc = json.load(open(unit))
-    beats = (doc.get('unit') or {}).get('beats') or []
-    ids = [b.get('id') for b in beats if isinstance(b, dict)]
-    if not ids or any(not i for i in ids) or len(set(ids)) != len(ids):
-        return ids, [f'unit beats[] ids {ids} are empty, missing or duplicated; counts cannot be recomputed']
-    return ids, []
+        try: doc = strict_json_file(unit)
+        except Exception as ex: return [], [f'unit file unreadable: {ex}']
+    if not isinstance(doc, dict) or not isinstance(doc.get('unit'), dict):
+        return [], ['unit file has no /unit object']
+    beats = doc['unit'].get('beats')
+    if not isinstance(beats, list) or not beats:
+        return [], ['unit beats[] is empty or not a list; counts cannot be recomputed']
+    ids, errs = [], []
+    for i, b in enumerate(beats):
+        if not isinstance(b, dict):
+            errs.append(f'unit beats[{i}] {b!r} is not an object'); continue
+        if not isinstance(b.get('id'), str) or not b['id'].strip():
+            errs.append(f'unit beats[{i}] id {b.get("id")!r} is not a non-empty string'); continue
+        ids.append(b['id'])
+    if len(set(ids)) != len(ids):
+        errs.append(f'unit beats[] ids {ids} are duplicated; counts cannot be recomputed')
+    return ids, errs
 
 
 def scope_key(fm):
@@ -139,9 +215,10 @@ def superseded_ids(kids):
     return out
 
 
-def close(parent, expect, terminal=None, optional=(), counts=None, pdf=None, unit=None, scene_types=(), beat_types=(), unit_sha=None):
+def close(parent, expect, terminal=None, optional=(), counts=None, pdf=None, unit=None, scene_types=(), beat_types=(), unit_sha=None, strict_children=False):
     all_kids, errs = kids_of(parent), []
     if not all_kids: return [f'{parent}: no children']
+    errs += [k['_parse_error'] for k in all_kids if k.get('_parse_error')]
     dead = superseded_ids(all_kids)
     kids = [k for k in all_kids if id(k) not in dead]
     # child scope.video/scope.unit must equal the parent's (Noema UNIT-JSON r4: wrong-scope children closed clean)
@@ -150,6 +227,7 @@ def close(parent, expect, terminal=None, optional=(), counts=None, pdf=None, uni
         errs.append(f'{parent}: {len(parents)} parent instance files, child scope.video/scope.unit cannot be verified')
         pscope = {}
     else:
+        if parents[0].get('_parse_error'): errs.append(parents[0]['_parse_error'])
         pscope = parents[0].get('scope') or {}
         for key in ('video', 'unit'):
             want = pscope.get(key)
@@ -174,17 +252,24 @@ def close(parent, expect, terminal=None, optional=(), counts=None, pdf=None, uni
             r = m.get('review') or {}
             # UNIT-JSON r7: review.by == maker_run and empty claimed_by both
             # closed clean; r6: DONE beside review verdict reject closed.
-            if not str(m.get('claimed_by') or '').strip() or not str(m.get('maker_run') or '').strip():
-                errs.append(f'{m["instance_id"]}: finished child with empty claimed_by/maker_run '
-                            f'({m.get("claimed_by")!r}/{m.get("maker_run")!r}); non-maker review unprovable')
-            by = str(r.get('by') or '').strip().casefold()
-            if not by or by in {str(m.get('claimed_by') or '').strip().casefold(),
-                                str(m.get('maker_run') or '').strip().casefold()}:
+            # r8: zero-width reviewer, bool/int identities and an extra
+            # review banana key sealed; identities are non-empty strings,
+            # compared past zero-width characters, review keys exact.
+            if not isinstance(r, dict) or set(r) - {'by', 'verdict', 'run', 'at'}:
+                errs.append(f'{m["instance_id"]}: review {r!r} is not exactly by/verdict[/run/at]')
+                r = r if isinstance(r, dict) else {}
+            for f in ('claimed_by', 'maker_run'):
+                if not isinstance(m.get(f), str) or not m[f].strip():
+                    errs.append(f'{m["instance_id"]}: finished child {f} {m.get(f)!r} is not a non-empty string; non-maker review unprovable')
+            if not isinstance(r.get('by'), str) or not r['by'].strip():
+                errs.append(f'{m["instance_id"]}: review.by {r.get("by")!r} is not a non-empty string')
+            by = norm_id(r.get('by')) if isinstance(r.get('by'), str) else ''
+            if not by or by in {norm_id(m.get('claimed_by')), norm_id(m.get('maker_run'))}:
                 errs.append(f'{m["instance_id"]}: no review by a non-maker (review.by={r.get("by")!r}, '
                             f'claimed_by={m.get("claimed_by")!r}, maker_run={m.get("maker_run")!r})')
             if str(r.get('verdict') or '').strip().casefold() not in ('accept', 'accepted'):
                 errs.append(f'{m["instance_id"]}: finished child review verdict {r.get("verdict")!r} is not accept')
-            if r.get('run') and m.get('maker_run') and str(r.get('run')).strip().casefold() == str(m.get('maker_run')).strip().casefold():
+            if r.get('run') and norm_id(r.get('run')) == norm_id(m.get('maker_run')):
                 errs.append(f'{m["instance_id"]}: review run {r.get("run")!r} is the maker run')
     if terminal:
         tg = [g for g in groups if g[0] == terminal]
@@ -195,17 +280,6 @@ def close(parent, expect, terminal=None, optional=(), counts=None, pdf=None, uni
         if term:
             # r6: terminal-last compared done_at lexically; timezone offsets
             # inverted the order. Compare instants; missing/banana refuse.
-            def instant(v):
-                if isinstance(v, datetime.datetime):
-                    dt = v
-                elif isinstance(v, str) and v.strip():
-                    try:
-                        dt = datetime.datetime.fromisoformat(v.strip().replace('Z', '+00:00'))
-                    except ValueError:
-                        return None
-                else:
-                    return None
-                return dt if dt.tzinfo else dt.replace(tzinfo=datetime.timezone.utc)
             fin_all = [k for k in kids if k.get('lifecycle') in FINISHED]
             bad_at = [k['instance_id'] for k in fin_all if instant(k.get('done_at')) is None]
             if bad_at:
@@ -214,6 +288,58 @@ def close(parent, expect, terminal=None, optional=(), counts=None, pdf=None, uni
                 tdone = instant(term[0].get('done_at'))
                 late = [k['instance_id'] for k in others if instant(k.get('done_at')) >= tdone]
                 if late: errs.append(f'terminal {terminal} not strictly after {late} (done_at instants)')
+    if pdf or unit:
+        # Exact scope key sets per child kind (UNIT-JSON r8: singleton
+        # segment seg999 / banana winner sealed; UNIT-AUDIO-PASS r4:
+        # beat child scope.scene banana-scene sealed).
+        for k in kids:
+            sc = k.get('scope')
+            if not isinstance(sc, dict):
+                errs.append(f"{k.get('instance_id')}: scope {sc!r} is not a mapping"); continue
+            extra = set(sc) - {'video', 'unit', 'segment', 'scene', 'beat'}
+            if extra:
+                errs.append(f"{k['instance_id']}: scope extra keys {sorted(extra)} (exact scope key set)")
+            if sc.get('segment'):
+                errs.append(f"{k['instance_id']}: scope.segment {sc.get('segment')!r} must be empty for this child kind")
+            for key, v in sc.items():
+                if v and not isinstance(v, str):
+                    errs.append(f"{k['instance_id']}: scope.{key} {v!r} is not a string id")
+    if strict_children:
+        # Minted-contract binding (UNIT-JSON r8 / UNIT-AUDIO-PASS r4):
+        # source banana, empty depends/targets, done before claimed and
+        # a terminal done in 2099 all sealed.
+        by_id = {k.get('instance_id'): k for k in kids}
+        now = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(days=2)
+        for k in kids:
+            if k.get('lifecycle') not in FINISHED: continue
+            src = k.get('source')
+            if not isinstance(src, list) or not src or any(
+                    not isinstance(e, dict) or not isinstance(e.get('path'), str) or not e['path'].strip()
+                    or not isinstance(e.get('sha'), str) or not re.fullmatch(r'[0-9a-f]{7,64}', e['sha'])
+                    for e in src):
+                errs.append(f"{k['instance_id']}: source {src!r} is not a non-empty list of path@hex-sha pins")
+            tf = k.get('target_files')
+            if not isinstance(tf, list) or not tf or any(not isinstance(x, str) or not x.strip() for x in tf):
+                errs.append(f"{k['instance_id']}: target_files {tf!r} is not a non-empty list of paths")
+            deps = k.get('depends_on_instances')
+            if not isinstance(deps, list) or any(not isinstance(x, str) for x in deps):
+                errs.append(f"{k['instance_id']}: depends_on_instances {deps!r} is not a list of instance ids")
+                deps = []
+            claimed, done = instant(k.get('claimed_at')), instant(k.get('done_at'))
+            if claimed is None:
+                errs.append(f"{k['instance_id']}: claimed_at {k.get('claimed_at')!r} missing/unparseable")
+            if done is None:
+                errs.append(f"{k['instance_id']}: done_at {k.get('done_at')!r} missing/unparseable")
+            elif done > now:
+                errs.append(f"{k['instance_id']}: done_at {k.get('done_at')!r} is in the future")
+            if claimed and done and done < claimed:
+                errs.append(f"{k['instance_id']}: done_at before claimed_at")
+            for dep in deps:
+                d = by_id.get(dep)
+                if d is None:
+                    errs.append(f"{k['instance_id']}: depends_on {dep!r} is not a sibling child")
+                elif done and instant(d.get('done_at')) and instant(d.get('done_at')) > done:
+                    errs.append(f"{k['instance_id']}: done before its dependency {dep}")
     for t, n in (counts or {}).items():
         got = len({sc for (tt, sc) in groups if tt == t})
         if got != n: errs.append(f'{t}: {got} child groups, want {n} (one per scene/beat in the pinned source)')
@@ -226,10 +352,50 @@ def close(parent, expect, terminal=None, optional=(), counts=None, pdf=None, uni
             sc = k.get('scope') or {}
             if k.get('type_id') not in beat_types and (sc.get('scene') or sc.get('beat')):
                 errs.append(f"{k['instance_id']}: singleton {k.get('type_id')} scope.scene/beat must be empty")
+            if k.get('type_id') in beat_types and sc.get('scene'):
+                errs.append(f"{k['instance_id']}: beat child scope.scene {sc.get('scene')!r} must be empty (audio line carries video/unit/beat)")
         for t in beat_types:
             got = sorted(str((json.loads(sc).get('scope') or {}).get('beat') or '') for (tt, sc) in groups if tt == t)
             if got != sorted(bids):
                 errs.append(f'{t}: child scope.beat ids {got} != unit beats[] at pinned sha {sorted(bids)}')
+        # Exactly one finished singleton per type regardless of source
+        # (r4: two UNIT-AUDIO-FEEL / JSON-CHECK on different sources
+        # sealed) and done_at in dependency (expect) order (r4:
+        # JSON-CHECK done years before every other child sealed).
+        for t in expect:
+            if t in beat_types: continue
+            gs = [sc for (tt, sc) in groups if tt == t]
+            if len(gs) != 1:
+                errs.append(f'{t}: {len(gs)} finished groups, want exactly 1 singleton regardless of source')
+        fin = [k for k in kids if k.get('lifecycle') in FINISHED]
+        if any(instant(k.get('done_at')) is None for k in fin):
+            errs.append('finished children with missing/unparseable done_at (dependency order unprovable)')
+        else:
+            for earlier, later in zip(expect, expect[1:]):
+                e = [instant(k['done_at']) for k in fin if k.get('type_id') == earlier]
+                l = [instant(k['done_at']) for k in fin if k.get('type_id') == later]
+                if e and l and max(e) > min(l):
+                    errs.append(f'dependency order: {later} done before {earlier} finished')
+        if unit_sha:
+            # Bind unit_sha/unit_file/unit_id to the parent source pin
+            # and scope.unit (r4: b1-only children at shaB sealed while
+            # the parent source pinned shaA; unit id banana sealed).
+            if not re.fullmatch(r'[0-9a-f]{40}', unit_sha or ''):
+                errs.append(f'unit_sha {unit_sha!r} is not a full 40-hex commit sha')
+            pins = []
+            if len(parents) == 1:
+                for e in parents[0].get('source') or []:
+                    if isinstance(e, dict) and isinstance(e.get('path'), str):
+                        if e['path'] == unit or e['path'].endswith('/' + unit) or unit.endswith('/' + e['path']):
+                            pins.append(e.get('sha'))
+            if pins != [unit_sha]:
+                errs.append(f'unit_sha {unit_sha} != parent source pin for {unit} {pins} (resolve token unbound)')
+            try:
+                cur_id = (strict_json_file(unit).get('unit') or {}).get('id')
+            except Exception as ex:
+                cur_id, errs = None, errs + [f'unit file unreadable: {ex}']
+            if cur_id != pscope.get('unit'):
+                errs.append(f'unit file id {cur_id!r} != parent scope.unit {pscope.get("unit")!r}')
     elif pdf or unit or scene_types or beat_types:
         if not (pdf and unit and scene_types and beat_types):
             errs.append('recomputed counts need --pdf, --unit, --scene-types and --beat-types together')
@@ -268,6 +434,34 @@ def missing(parent, expect, pdf=None, unit=None, scene_types=(), beat_types=(), 
     kids = [k for k in kids_of(parent) if k.get('lifecycle') not in DEAD]
     live = {k.get('type_id') for k in kids}
     errs = [f'expected child type {t} has no live child' for t in expect if t not in live]
+    errs += [k['_parse_error'] for k in kids if k.get('_parse_error')]
+    if unit and beat_types and not pdf and not scene_types:
+        # UNIT-AUDIO-PASS r4: step-2 missing was type-presence only, so
+        # a mint with b2 children absent exited 0. Recompute fan-out.
+        bids, e2 = unit_beat_ids(unit, unit_sha); errs += e2
+        parents = [fm for fm in all_inst() if fm.get('instance_id') == parent]
+        pscope = (parents[0].get('scope') or {}) if len(parents) == 1 else {}
+        if len(parents) != 1:
+            errs.append(f'{parent}: {len(parents)} parent instance files, child scope cannot be verified at mint')
+        for k in kids:
+            sc = k.get('scope') or {}
+            if set(sc) - {'video', 'unit', 'segment', 'scene', 'beat'} or sc.get('segment'):
+                errs.append(f"{k['instance_id']}: scope {sc!r} outside the exact child scope key set")
+            for key in ('video', 'unit'):
+                if pscope.get(key) and sc.get(key) != pscope.get(key):
+                    errs.append(f"{k['instance_id']}: scope.{key} {sc.get(key)!r} != parent scope.{key} {pscope.get(key)!r}")
+            if k.get('type_id') in beat_types and sc.get('scene'):
+                errs.append(f"{k['instance_id']}: beat child scope.scene must be empty at mint")
+            if k.get('type_id') not in beat_types and (sc.get('scene') or sc.get('beat')):
+                errs.append(f"{k['instance_id']}: singleton scope.scene/beat must be empty at mint")
+        for t in beat_types:
+            got = sorted(str((k.get('scope') or {}).get('beat') or '') for k in kids if k.get('type_id') == t)
+            if got != sorted(bids):
+                errs.append(f'{t}: live child scope.beat ids {got} != unit beats[] at pinned sha {sorted(bids)} (mint fan-out incomplete or duplicated)')
+        for t in expect:
+            if t not in beat_types and sum(1 for k in kids if k.get('type_id') == t) != 1:
+                errs.append(f'{t}: live singleton count != 1 at mint')
+        return errs
     if pdf or unit or scene_types or beat_types:  # Noema r5: mint fan-out missing a scene child passed
         if not (pdf and unit and scene_types and beat_types):
             return errs + ['recomputed mint fan-out needs --pdf, --unit, --scene-types and --beat-types together']
@@ -302,52 +496,115 @@ def missing(parent, expect, pdf=None, unit=None, scene_types=(), beat_types=(), 
     return errs
 
 
+_REF_RE = re.compile(r'^[A-Za-z0-9][A-Za-z0-9._:-]{7,127}$')
+_REF_DENY = ('invent', 'placeholder', 'tbd', 'todo', 'xxx', 'dummy', 'fake', 'example', 'lorem', 'sample')
+def _ref_ok(r):
+    return isinstance(r, str) and bool(_REF_RE.match(r)) and not any(w in r.lower() for w in _REF_DENY)
+
 def approval(unit_file, parent, terminal='UNIT-FINAL100'):
+    # UNIT-JSON r8: the sha was searched from a json_checks eq
+    # deliverable string UNIT-FINAL100 never emits (honest close
+    # refused, planted eq string / banana sha sealed), stage 100.0,
+    # score 3, extra keys, no log and duplicate JSON keys sealed.
+    # Bind the terminal child's own unit-approval --sha (or its
+    # source pin for this unit file) and require the exact record.
     errs = []
-    a = (json.load(open(unit_file)).get('unit') or {}).get('approval')
+    try:
+        doc = strict_json_file(unit_file)
+    except Exception as ex:
+        return [f'unit file unreadable: {ex}']
+    a = (doc.get('unit') or {}).get('approval') if isinstance(doc, dict) else None
     if not isinstance(a, dict): return ['/unit/approval missing']
-    if a.get('stage') != 100 or isinstance(a.get('stage'), bool): errs.append(f'stage {a.get("stage")!r} != 100')
+    if set(a) != {'stage', 'sha', 'score', 'hadi_ref', 'locked', 'log'}:
+        errs.append(f'approval keys {sorted(a)} != [hadi_ref, locked, log, score, sha, stage] (exact approval record)')
+    if type(a.get('stage')) is not int or a.get('stage') != 100:
+        errs.append(f'stage {a.get("stage")!r} != int 100')
+    if type(a.get('score')) is not int or a.get('score') != 100:
+        errs.append(f'score {a.get("score")!r} != int 100')
     if a.get('locked') is not True: errs.append(f'locked {a.get("locked")!r} != true')
-    if not a.get('hadi_ref'): errs.append('hadi_ref missing')
+    if not _ref_ok(a.get('hadi_ref')): errs.append(f'hadi_ref {a.get("hadi_ref")!r} is not a message id')
+    if not isinstance(a.get('sha'), str) or not re.fullmatch(r'[0-9a-f]{40}', a.get('sha') or ''):
+        errs.append(f'approval sha {a.get("sha")!r} is not a full 40-hex commit sha')
+    log = a.get('log')
+    if not isinstance(log, list) or not log:
+        errs.append('approval log missing/empty (no FINAL entry)')
+    else:
+        for e in log:
+            if not isinstance(e, dict) or set(e) != {'sha', 'stage', 'score', 'verdict', 'hadi_ref', 'feedback', 'at'}:
+                errs.append(f'approval log entry {e!r} is not exactly sha/stage/score/verdict/hadi_ref/feedback/at')
+        fin = [e for e in log if isinstance(e, dict) and e.get('verdict') == 'FINAL']
+        if not fin or not any(e.get('sha') == a.get('sha') and type(e.get('stage')) is int and e.get('stage') == 100
+                              and type(e.get('score')) is int and e.get('score') == 100
+                              and e.get('hadi_ref') == a.get('hadi_ref') for e in fin):
+            errs.append('no FINAL log entry mirroring approval sha/stage 100/score 100/hadi_ref')
     term = [k for k in kids_of(parent) if k.get('type_id') == terminal and k.get('lifecycle') in FINISHED]
     if len(term) != 1: return errs + [f'{len(term)} finished {terminal} children, want 1']
-    want = None
+    if term[0].get('_parse_error'): errs.append(term[0]['_parse_error'])
+    wants = []
     for d in term[0].get('deliverables') or []:
         c = d.get('check', '') if isinstance(d, dict) else ''
-        if '/unit/approval/sha' in c: want = shlex.split(c)[-1]
-    if not want or '<' in want: errs.append(f'{terminal} child carries no resolved approval sha')
-    elif a.get('sha') != want: errs.append(f'approval sha {a.get("sha")!r} != sha {terminal} approved {want!r}')
+        if 'stamp_check.py unit-approval' in c:
+            try: toks = shlex.split(c)
+            except ValueError: toks = []
+            if '--sha' in toks and toks.index('--sha') + 1 < len(toks):
+                wants.append(toks[toks.index('--sha') + 1])
+    if len(wants) != 1 or not re.fullmatch(r'[0-9a-f]{40}', wants[0] if wants else ''):
+        errs.append(f'{terminal} child carries {len(wants)} unit-approval --sha pins {wants}, want exactly 1 full sha')
+    elif a.get('sha') != wants[0]:
+        errs.append(f'approval sha {a.get("sha")!r} != sha {terminal} approved {wants[0]!r}')
     return errs
 
 
 def approval_content(unit_file, parent, terminal='UNIT-FINAL100'):
     errs = approval(unit_file, parent, terminal)
     if errs: return errs
-    live = json.load(open(unit_file)); sha = live['unit']['approval']['sha']
+    live = strict_json_file(unit_file); sha = live['unit']['approval']['sha']
     d = os.path.dirname(os.path.abspath(unit_file))
     root = subprocess.run(['git', '-C', d, 'rev-parse', '--show-toplevel'], capture_output=True, text=True)
     if root.returncode: return [f'{unit_file} is not in a git repo; approval_sha {sha} cannot be checked as a commit']
     rel = os.path.relpath(os.path.abspath(unit_file), root.stdout.strip())
     r = subprocess.run(['git', '-C', root.stdout.strip(), 'show', f'{sha}:{rel}'], capture_output=True, text=True)
     if r.returncode: return [f'approval_sha {sha!r} is not a commit holding {rel} (defined as the pre-stamp live commit sha UNIT-FINAL100 approved)']
-    try: approved = json.loads(r.stdout)
-    except ValueError: return [f'unit file at approval_sha {sha} is not JSON']
+    try: approved = strict_json_text(r.stdout, f'{unit_file}@{sha}')
+    except ValueError as ex: return [str(ex)]
     for doc in (live, approved):
         if isinstance(doc.get('unit'), dict): doc['unit'].pop('approval', None)
-    if live != approved:
+    # r8: flag true vs approved flag 1 sealed as unchanged; compare
+    # type-sensitively under the strict parser.
+    if not type_eq(live, approved):
         keys = sorted(set(live.get('unit') or {}) ^ set(approved.get('unit') or {})) or \
-               sorted(k for k in (live.get('unit') or {}) if (live['unit'].get(k)) != (approved.get('unit') or {}).get(k))
+               sorted(k for k in (live.get('unit') or {}) if not type_eq(live['unit'].get(k), (approved.get('unit') or {}).get(k)))
         return [f'live unit content differs from approval_sha {sha} outside /unit/approval (unit keys: {keys}); changed after approval']
     return []
 
 
 def one_open(iid, keys):
+    # UNIT-AUDIO-PASS r4: a second parent with zero-width or
+    # capitalised scope.unit, or duplicate lifecycle DONE-then-
+    # CANCELLED, evaded one-open. Identity compares normalised and
+    # a duplicate-key instance of the same type refuses outright.
     me = [fm for fm in all_inst() if fm.get('instance_id') == iid]
     if len(me) != 1: return [f'{iid}: {len(me)} instance files']
-    me = me[0]; want = [json.dumps(get(me, k), sort_keys=True) for k in keys]
-    clash = [fm['instance_id'] for fm in all_inst() if fm.get('instance_id') != iid and fm.get('type_id') == me.get('type_id')
-             and fm.get('lifecycle') not in NOT_LIVE and [json.dumps(get(fm, k), sort_keys=True) for k in keys] == want]
-    return [f'{me.get("type_id")} already live or finished for {keys}: {clash}'] if clash else []
+    me = me[0]
+    if me.get('_parse_error'): return [me['_parse_error']]
+    def norm(v):
+        if isinstance(v, str): return norm_id(v)
+        if isinstance(v, list): return [norm(x) for x in v]
+        if isinstance(v, dict): return {k: norm(x) for k, x in v.items()}
+        return v
+    want = [json.dumps(norm(get(me, k)), sort_keys=True) for k in keys]
+    errs, clash = [], []
+    for fm in all_inst():
+        if fm.get('instance_id') == iid or fm.get('type_id') != me.get('type_id'):
+            continue
+        if fm.get('_parse_error'):
+            errs.append(fm['_parse_error']); continue
+        lc = norm_id(fm.get('lifecycle')).upper() if isinstance(fm.get('lifecycle'), str) else ''
+        if lc not in NOT_LIVE and [json.dumps(norm(get(fm, k)), sort_keys=True) for k in keys] == want:
+            clash.append(fm['instance_id'])
+    if clash:
+        errs.append(f'{me.get("type_id")} already live or finished for {keys}: {clash}')
+    return errs
 
 
 def sha_match(iid, sha):
@@ -369,11 +626,13 @@ def not_maker(worker, unit, json_only=False):
 
 def note(note_path, instance, unit_file):
     """UNIT-JSON r6: note approval_sha banana passed; bind it to the unit
-    approval sha the parent just read, exactly once each."""
+    approval sha the parent just read, exactly once each. r8: heading/
+    table/checkbox approval_sha duplicates, extra banana and status
+    FAILED sealed; strict known-key format, every line a key line."""
     errs = []
     try:
-        approval_sha = ((json.load(open(unit_file)).get('unit') or {}).get('approval') or {}).get('sha')
-    except (OSError, ValueError) as e:
+        approval_sha = ((strict_json_file(unit_file).get('unit') or {}).get('approval') or {}).get('sha')
+    except Exception as e:
         return [f'unit file unreadable: {e}']
     if not approval_sha:
         return ['unit /unit/approval/sha missing; note cannot bind']
@@ -385,6 +644,24 @@ def note(note_path, instance, unit_file):
             errs.append(f'note `{k}:` present {len(hits)} times, want exactly 1')
         else:
             vals[k] = hits[0]
+    key_re = re.compile(r"^\s*(?:>\s*)*(?:#{1,6}\s+)?(?:[-*+]\s+(?:\[[ xX]\]\s+)?|\[[ xX]\]\s+)?"
+                        r"(?:\*\*|__|\`|\"|')?([A-Za-z_][\w-]*)(?:\*\*|__|\`|\"|')?\s*[:=]\s*(.*?)\s*$")
+    table_re = re.compile(r"^\s*\|\s*(?:\*\*|__)?([A-Za-z_][\w-]*)(?:\*\*|__)?\s*\|\s*(.*?)\s*\|?\s*$")
+    seen = {}
+    for ln in text.splitlines():
+        if not ln.strip(): continue
+        m = key_re.match(ln) or table_re.match(ln)
+        if not m:
+            errs.append(f'note non-key line {ln.strip()[:60]!r} (strict known-key format)')
+            continue
+        folded = re.sub(r'[- ]+', '_', m.group(1).casefold())
+        if folded not in ('instance', 'approval_sha', 'result'):
+            errs.append(f'note extra key {m.group(1)!r} outside exact key set')
+        if folded in seen:
+            errs.append(f'note duplicate key {m.group(1)!r} in any form')
+        seen[folded] = m.group(2)
+        if not re.match(rf'^{folded}: \S', ln):
+            errs.append(f'note key {m.group(1)!r} not in canonical column-0 form: {ln.strip()[:60]!r}')
     if vals.get('instance') != instance:
         errs.append(f"note instance {vals.get('instance')!r} != {instance!r}")
     if vals.get('approval_sha') != approval_sha:
@@ -413,7 +690,7 @@ def selftest():
     W('c1', type_id='A', parent_instance='P', scope={'unit': 'u1', 'beat': 'b1'}, lifecycle='DONE', claimed_by='w1', review=R(), done_at='2026-01-01T01:00:00')
     W('c2', type_id='B', parent_instance='P', scope={'unit': 'u1'}, lifecycle='DONE', claimed_by='w2', review=R(), done_at='2026-01-01T02:00:00')
     W('c3', type_id='FIN', parent_instance='P', scope={'unit': 'u1'}, lifecycle='DONE', claimed_by='w3', review=R(), done_at='2026-01-01T03:00:00',
-      deliverables=[{'check': 'python3 plans/core/jobs/json_checks.py eq u.json /unit/approval/sha abc123'}])
+      deliverables=[{'check': 'python3 plans/core/jobs/stamp_check.py unit-approval --unit-file u.json --sha ' + 'a' * 40 + ' --stage 100'}])
     ok += good(close, 'P', exp, 'FIN')
     W('c2b', type_id='B', parent_instance='P', scope={'unit': 'u1'}, lifecycle='DONE', claimed_by='w4', review=R(), done_at='2026-01-01T02:30:00')
     ok += bad(close, 'P', exp, 'FIN'); os.remove(os.path.join(d, 'c2b.md'))                  # duplicate per type+scope
@@ -435,14 +712,22 @@ def selftest():
     ok += good(missing, 'P', exp); ok += bad(missing, 'P', exp + ['C'])
     # approval (UNIT-JSON deliverable 2 plants)
     u = os.path.join(d, 'u.json')
-    json.dump({'unit': {'approval': {'stage': 100, 'locked': True, 'hadi_ref': 'm1', 'sha': 'abc123'}}}, open(u, 'w'))
-    ok += good(approval, u, 'P', 'FIN')
+    AP = lambda **kw: {'unit': {'approval': {**dict(stage=100, locked=True, hadi_ref='msg-12345678', sha='a' * 40,
+                        score=100, log=[{'sha': 'a' * 40, 'stage': 100, 'score': 100, 'verdict': 'FINAL',
+                                         'hadi_ref': 'msg-12345678', 'feedback': 'HADI_FEEDBACK_c3.md',
+                                         'at': '2026-01-01 03:00'}]), **kw}}}
+    json.dump(AP(), open(u, 'w')); ok += good(approval, u, 'P', 'FIN')
     json.dump({'unit': {'approval': {'stage': 100, 'locked': False}}}, open(u, 'w'))
     ok += bad(approval, u, 'P', 'FIN')                                                        # stage 100, locked false, no hadi_ref/sha
-    json.dump({'unit': {'approval': {'stage': '100', 'locked': True, 'hadi_ref': 'm1', 'sha': 'abc123'}}}, open(u, 'w'))
-    ok += bad(approval, u, 'P', 'FIN')                                                        # string stage
-    json.dump({'unit': {'approval': {'stage': 100, 'locked': True, 'hadi_ref': 'm1', 'sha': 'zzz'}}}, open(u, 'w'))
-    ok += bad(approval, u, 'P', 'FIN')                                                        # sha not the approved one
+    json.dump(AP(stage='100'), open(u, 'w')); ok += bad(approval, u, 'P', 'FIN')               # string stage
+    json.dump(AP(sha='zzz'), open(u, 'w')); ok += bad(approval, u, 'P', 'FIN')                 # sha not the approved one
+    json.dump(AP(stage=100.0), open(u, 'w')); ok += bad(approval, u, 'P', 'FIN')               # r8 float stage
+    json.dump(AP(score=3), open(u, 'w')); ok += bad(approval, u, 'P', 'FIN')                   # r8 score 3
+    json.dump(AP(banana=1), open(u, 'w')); ok += bad(approval, u, 'P', 'FIN')                  # r8 extra key
+    json.dump(AP(log=[]), open(u, 'w')); ok += bad(approval, u, 'P', 'FIN')                    # r8 no log
+    open(u, 'w').write('{"unit":{"approval":{"stage":80,"stage":100,"locked":true,"hadi_ref":"msg-12345678","sha":"'
+                       + 'a' * 40 + '","score":100,"log":[]}}}')
+    ok += bad(approval, u, 'P', 'FIN')                                                        # r8 duplicate JSON keys
     # one-open / not-maker
     W('P2', type_id='UNIT-JSON', scope={'unit': 'u1'}, lifecycle='CLAIMABLE')
     ok += bad(one_open, 'P2', ['scope.unit'])
@@ -529,24 +814,26 @@ def selftest():
     json.dump({'unit': {'beats': [{'id': 'b1', 'text': 'approved words'}]}}, open(ru, 'w')); g('add', '.'); g('commit', '-qm', 'live')
     csha = g('rev-parse', 'HEAD').stdout.strip()
     W('q-fin', type_id='FIN', parent_instance='Q', scope={'video': 'v', 'unit': 'u1'}, lifecycle='DONE', claimed_by='w', review=R(), done_at='2026-01-01T03:00:00',
-      deliverables=[{'check': f'python3 plans/core/jobs/json_checks.py eq u.json /unit/approval/sha {csha}'}])
-    doc = json.load(open(ru)); doc['unit']['approval'] = {'stage': 100, 'locked': True, 'hadi_ref': 'm1', 'sha': csha}; json.dump(doc, open(ru, 'w'))
+      deliverables=[{'check': f'python3 plans/core/jobs/stamp_check.py unit-approval --unit-file u.json --sha {csha} --stage 100'}])
+    doc = json.load(open(ru)); doc['unit']['approval'] = {'stage': 100, 'locked': True, 'hadi_ref': 'msg-12345678', 'sha': csha, 'score': 100,
+        'log': [{'sha': csha, 'stage': 100, 'score': 100, 'verdict': 'FINAL', 'hadi_ref': 'msg-12345678',
+                 'feedback': 'HADI_FEEDBACK_q-fin.md', 'at': '2026-01-01 03:00'}]}; json.dump(doc, open(ru, 'w'))
     ok += good(approval_content, ru, 'Q', 'FIN')                                          # only approval added by stamp commit
     doc['unit']['beats'][0]['text'] = 'changed after approval'; json.dump(doc, open(ru, 'w'))
     ok += bad(approval_content, ru, 'Q', 'FIN')                                           # r3 fake: beat changed, approval sha unchanged
     doc['unit']['beats'][0]['text'] = 'approved words'; doc['unit']['approval']['sha'] = 'deadbeefdeadbeef'; json.dump(doc, open(ru, 'w'))
     W('q-fin', type_id='FIN', parent_instance='Q', scope={'video': 'v', 'unit': 'u1'}, lifecycle='DONE', claimed_by='w', review=R(), done_at='2026-01-01T03:00:00',
-      deliverables=[{'check': 'python3 plans/core/jobs/json_checks.py eq u.json /unit/approval/sha deadbeefdeadbeef'}])
+      deliverables=[{'check': 'python3 plans/core/jobs/stamp_check.py unit-approval --unit-file u.json --sha deadbeefdeadbeef --stage 100'}])
     ok += bad(approval_content, ru, 'Q', 'FIN')                                           # content-hash / non-commit approval_sha
     repo2 = os.path.join(d, 'repo2'); os.makedirs(repo2)
     g2 = lambda *a: subprocess.run(['git', '-C', repo2, '-c', 'user.email=t@t', '-c', 'user.name=t'] + list(a), capture_output=True, text=True)
     g2('init', '-q'); au = os.path.join(repo2, 'unit.json')
-    json.dump({'unit': {'beats': [{'id': 'b1'}, {'id': 'b2'}]}}, open(au, 'w')); g2('add', '.'); g2('commit', '-qm', 'unit')
+    json.dump({'unit': {'id': 'u1', 'beats': [{'id': 'b1'}, {'id': 'b2'}]}}, open(au, 'w')); g2('add', '.'); g2('commit', '-qm', 'unit')
     usha = g2('rev-parse', 'HEAD').stdout.strip()
-    W('AP', type_id='UNIT-AUDIO-PASS', scope={'video': 'v', 'unit': 'u1'}, lifecycle='HELD')
+    W('AP', type_id='UNIT-AUDIO-PASS', scope={'video': 'v', 'unit': 'u1'}, lifecycle='HELD', source=[{'path': 'unit.json', 'sha': usha}])
     W('ap-b1', type_id='BT', parent_instance='AP', scope={'video': 'v', 'unit': 'u1', 'beat': 'b1'}, lifecycle='DONE', claimed_by='w', review=R(), done_at='2026-01-01T01:00:00')
     W('ap-fin', type_id='FIN', parent_instance='AP', scope={'video': 'v', 'unit': 'u1'}, lifecycle='DONE', claimed_by='w', review=R(), done_at='2026-01-01T02:00:00')
-    json.dump({'unit': {'beats': [{'id': 'b1'}]}}, open(au, 'w'))
+    json.dump({'unit': {'id': 'u1', 'beats': [{'id': 'b1'}]}}, open(au, 'w'))
     ok += bad(close, 'AP', ['BT', 'FIN'], None, (), None, None, au, (), ['BT'], usha)
     W('ap-b2', type_id='BT', parent_instance='AP', scope={'video': 'v', 'unit': 'u1', 'beat': 'b2'}, lifecycle='PLANNED', claimed_by='w', review=R(), done_at='2026-01-01T01:00:00')
     with open(os.path.join(d, 'ap-b2.md'), 'a') as fh: fh.write('quoted in body:\nlifecycle: DONE\n')
@@ -603,6 +890,75 @@ def selftest():
     ok += good(note, znote, 'Y', uf3)
     open(znote, 'w').write('instance: Y\napproval_sha: banana\nresult: unit json complete now\n')
     ok += bad(note, znote, 'Y', uf3)    # note approval_sha banana
+    # UNIT-AUDIO-PASS r4 / UNIT-JSON r8 plants
+    W('ap-fin2', type_id='FIN', parent_instance='AP', scope={'video': 'v', 'unit': 'u1'}, source=[{'path': 'x', 'sha': 'b' * 40}],
+      lifecycle='DONE', claimed_by='w', review=R(), done_at='2026-01-01T02:30:00')
+    ok += bad(close, 'AP', ['BT', 'FIN'], None, (), None, None, au, (), ['BT'], usha)  # duplicate singleton, diff source
+    os.remove(os.path.join(d, 'ap-fin2.md'))
+    W('ap-fin', type_id='FIN', parent_instance='AP', scope={'video': 'v', 'unit': 'u1'}, lifecycle='DONE',
+      claimed_by='w', review=R(), done_at='2020-01-01T00:00:00')
+    ok += bad(close, 'AP', ['BT', 'FIN'], None, (), None, None, au, (), ['BT'], usha)  # singleton done years first
+    W('ap-fin', type_id='FIN', parent_instance='AP', scope={'video': 'v', 'unit': 'u1'}, lifecycle='DONE',
+      claimed_by='w', review=R(), done_at='2026-01-01T02:00:00')
+    ok += bad(close, 'AP', ['BT', 'FIN'], None, (), None, None, au, (), ['BT'], 'b' * 40)  # unit_sha != parent pin
+    json.dump({'unit': {'id': 'banana', 'beats': [{'id': 'b1'}]}}, open(au, 'w'))
+    ok += bad(close, 'AP', ['BT', 'FIN'], None, (), None, None, au, (), ['BT'], usha)  # unit id banana
+    json.dump({'unit': {'id': 'u1', 'beats': [{'id': 'b1'}]}}, open(au, 'w'))
+    os.remove(os.path.join(d, 'ap-b2.md'))
+    ok += bad(missing, 'AP', ['BT', 'FIN'], None, au, (), ['BT'], usha)               # mint fan-out b2 absent
+    W('ap-b2x', type_id='BT', parent_instance='AP', scope={'video': 'v', 'unit': 'u1', 'scene': 'banana', 'beat': 'b2'},
+      lifecycle='PENDING')
+    ok += bad(missing, 'AP', ['BT', 'FIN'], None, au, (), ['BT'], usha)               # beat scope.scene banana
+    os.remove(os.path.join(d, 'ap-b2x.md'))
+    # duplicate YAML keys / zero-width reviewer / bool identity / extra scope+review keys
+    with open(os.path.join(d, 'z-b.md'), 'w') as fh:
+        fh.write('---\ninstance_id: z-b\ntype_id: B\nparent_instance: Z\nscope: {video: v, unit: u1}\n'
+                 'lifecycle: PLANNED\nlifecycle: DONE\nclaimed_by: w-z-b\nmaker_run: run-z-b\n'
+                 'review: {by: rev, verdict: accept}\ndone_at: "2026-01-01T02:00:00"\n---\n')
+    ok += bad(close, 'Z', exp, 'FIN')                                                 # duplicate lifecycle YAML
+    zc('z-b', 'B', done_at='2026-01-01T02:00:00', review={'by': 'w-z-b\u200b', 'verdict': 'accept'})
+    ok += bad(close, 'Z', exp, 'FIN')                                                 # zero-width maker reviewer
+    zc('z-b', 'B', done_at='2026-01-01T02:00:00', claimed_by=True, maker_run=1, review={'by': 2, 'verdict': 'accept'})
+    ok += bad(close, 'Z', exp, 'FIN')                                                 # bool/int identities
+    zc('z-b', 'B', done_at='2026-01-01T02:00:00', review={'by': 'rev', 'verdict': 'accept', 'banana': 'FAILED'})
+    ok += bad(close, 'Z', exp, 'FIN')                                                 # extra review key
+    zc('z-b', 'B', done_at='2026-01-01T02:00:00')
+    # strict-children minted contract
+    W('SP', type_id='UNIT-JSON', scope={'video': 'v', 'unit': 'u1'}, lifecycle='HELD')
+    def sp(iid, typ, **kw):
+        base = dict(type_id=typ, parent_instance='SP', scope={'video': 'v', 'unit': 'u1'},
+                    lifecycle='DONE', claimed_by='w-' + iid, maker_run='run-' + iid, review=R(),
+                    source=[{'path': 'u.json', 'sha': 'a' * 40}], target_files=['u.json'],
+                    depends_on_instances=[], claimed_at='2026-01-01T00:00:00', done_at='2026-01-01T01:00:00')
+        base.update(kw); W(iid, **base)
+    sp('sp-a', 'A'); sp('sp-b', 'B', depends_on_instances=['sp-a'], done_at='2026-01-01T02:00:00')
+    sp('sp-fin', 'FIN', depends_on_instances=['sp-b'], done_at='2026-01-01T03:00:00')
+    ok += good(close, 'SP', exp, 'FIN', (), None, None, None, (), (), None, True)
+    sp('sp-b', 'B', source=[{'path': 'u.json', 'sha': 'banana'}], depends_on_instances=[], target_files=[],
+       claimed_at='2026-01-01T05:00:00', done_at='2026-01-01T02:00:00')
+    ok += bad(close, 'SP', exp, 'FIN', (), None, None, None, (), (), None, True)      # banana source/empty targets/done<claimed
+    sp('sp-b', 'B', depends_on_instances=['sp-a'], done_at='2026-01-01T02:00:00')
+    sp('sp-fin', 'FIN', depends_on_instances=['sp-b'], done_at='2099-01-01T03:00:00')
+    ok += bad(close, 'SP', exp, 'FIN', (), None, None, None, (), (), None, True)      # future terminal done_at
+    sp('sp-fin', 'FIN', depends_on_instances=['sp-b'], done_at='2026-01-01T03:00:00')
+    sp('sp-b', 'B', scope={'video': 'v', 'unit': 'u1', 'segment': 'seg999', 'banana': 'winner'},
+       depends_on_instances=['sp-a'], done_at='2026-01-01T02:00:00')
+    ok += bad(close, 'SP', exp, 'FIN', (), None, None, uf3)                           # extra segment/banana scope keys
+    # one-open identity spelling
+    W('OO', type_id='UNIT-AUDIO-PASS', scope={'video': 'v', 'unit': 'u1'}, lifecycle='CLAIMABLE')
+    W('OO2', type_id='UNIT-AUDIO-PASS', scope={'video': 'v', 'unit': 'U1\u200b'}, lifecycle='DONE')
+    ok += bad(one_open, 'OO', ['scope.video', 'scope.unit'])                          # case+zero-width second parent
+    os.remove(os.path.join(d, 'OO2.md'))
+    with open(os.path.join(d, 'OO2.md'), 'w') as fh:
+        fh.write('---\ninstance_id: OO2\ntype_id: UNIT-AUDIO-PASS\nscope: {video: v, unit: u1}\n'
+                 'lifecycle: DONE\nlifecycle: CANCELLED\n---\n')
+    ok += bad(one_open, 'OO', ['scope.video', 'scope.unit'])                          # duplicate lifecycle keys
+    os.remove(os.path.join(d, 'OO2.md'))
+    # note strict known-key variants
+    for extra in ('## approval_sha: banana\n', '| approval_sha | banana |\n', '- [ ] approval_sha: banana\n',
+                  'banana: x\n', 'status: FAILED\n', 'prose FAILED here\n'):
+        open(znote, 'w').write('instance: Y\napproval_sha: abc123\nresult: unit json complete now\n' + extra)
+        ok += bad(note, znote, 'Y', uf3)
     shutil.rmtree(d); print(f'instance_checks selftest PASS {ok}/{ok}')
 
 
@@ -615,7 +971,7 @@ def main(a):
     try:
         if c == 'selftest': selftest(); return 0
         lst = lambda n: [x for x in (arg(a, n, '') or '').split(',') if x]
-        if c == 'close': e = close(a[1], lst('--expect-types'), arg(a, '--terminal'), lst('--optional'), {k: int(v) for k, v in (x.split(':') for x in lst('--counts'))}, arg(a, '--pdf'), arg(a, '--unit'), lst('--scene-types'), lst('--beat-types'), arg(a, '--unit-sha'))
+        if c == 'close': e = close(a[1], lst('--expect-types'), arg(a, '--terminal'), lst('--optional'), {k: int(v) for k, v in (x.split(':') for x in lst('--counts'))}, arg(a, '--pdf'), arg(a, '--unit'), lst('--scene-types'), lst('--beat-types'), arg(a, '--unit-sha'), '--strict-children' in a)
         elif c == 'missing': e = missing(a[1], lst('--expect-types'), arg(a, '--pdf'), arg(a, '--unit'), lst('--scene-types'), lst('--beat-types'), arg(a, '--unit-sha'))
         elif c == 'approval': e = approval(a[1], arg(a, '--parent'), arg(a, '--terminal', 'UNIT-FINAL100'))
         elif c == 'approval-content': e = approval_content(a[1], arg(a, '--parent'), arg(a, '--terminal', 'UNIT-FINAL100'))

@@ -1,607 +1,630 @@
 {
-  "_about": "DRAFT (Hadi 2026-12-15 02:05). Project standards collected from conversation, grouped in a few categories. Goes into video.json under standards{} once the plan is approved. A job type names the GROUPS it needs (standards_groups); the pickup script injects the whole group. Each entry: id, rule, source (Hadi's words/date). LEVELS (Hadi 02:07): video.json standards{} for the whole film; a unit file may carry its own standards{} with the same groups, extracted from that unit's approved PDF; the pickup script APPENDS unit standards after the video's (context, not replacement). A beat-level standards{} is allowed but rare; unit level is preferred.",
-  "transcript": [
-    {
-      "id": "T1",
-      "rule": "All 14 unit transcripts are locked; changes enter only as A/B alternates and never block building.",
-      "source": "Hadi 2026-12-13 06:58"
-    },
-    {
-      "id": "T2",
-      "rule": "Narration adds meaning; the picture carries motion. Recall phrases echo the earlier exact wording. Reveals are slow and planted. Truth beats symmetry. No repetition.",
-      "source": "Hadi, unit rounds 2026-12-12/13"
-    },
-    {
-      "id": "T3",
-      "rule": "Never claim 12,000 years of writing: 'Five thousand years of writing. Twelve thousand dimensions leave room for all of it.'",
-      "source": "Hadi, B104.5"
-    },
-    {
-      "id": "T4",
-      "rule": "Transformers are mentioned once and never equated with all language models.",
-      "source": "Hadi"
-    }
-  ],
-  "audio": [
-    {
-      "id": "A1",
-      "rule": "Ravi TTS everywhere until Hadi calls the final run; then Hadi's clone swaps in one take for one.",
-      "source": "Hadi 2026-12-13"
-    },
-    {
-      "id": "A2",
-      "rule": "One take per beat; pauses are JSON values; one continuous music track, bar-edited, ducking under speech.",
-      "source": "Hadi 2026-12-13"
-    },
-    {
-      "id": "A3",
-      "rule": "No sound effects except the shutter at B033 print and B040.",
-      "source": "Hadi"
-    },
-    {
-      "id": "A4",
-      "rule": "Ear checks are final-run work, never a gate; machine checks (provenance, loudness about -23 LUFS, peak -1 dBTP) gate every link.",
-      "source": "Hadi 2026-12-14 13:04-13:16"
-    },
-    {
-      "id": "A5",
-      "rule": "A found music track is at least this long so bar-editing can cover the film without obvious loops.",
-      "key": "music_min_seconds",
-      "value": 120,
-      "source": "proposed default, Ravi 2026-12-15 (revertible; music is bar-edited per A-rule, so a found track needs a loopable body, not full runtime)"
-    },
-    {
-      "id": "A6",
-      "rule": "A single sound effect is short: at most this many seconds.",
-      "key": "sfx_max_seconds",
-      "value": 5,
-      "source": "proposed default, Ravi 2026-12-15 (revertible)"
-    },
-    {
-      "id": "A8",
-      "rule": "Found audio has real signal: mean volume above this dBFS (silence refused).",
-      "key": "audio_min_mean_db",
-      "value": -45,
-      "source": "proposed default, Ravi 2026-12-15 after Noema checker break (revertible)"
-    },
-    {
-      "id": "A10",
-      "rule": "A found track or sfx source must sit in this integrated-loudness range before mixing (the mix itself targets about -23 LUFS).",
-      "key": "found_audio_lufs",
-      "value": [
-        -30,
-        -8
-      ],
-      "source": "proposed default, Ravi 2026-12-15 after Noema AUD-MUSIC-FIND review (revertible)"
-    },
-    {
-      "id": "A11",
-      "rule": "A found audio source must not clip: true peak at most this.",
-      "key": "found_audio_tp_max",
-      "value": 0,
-      "source": "proposed default, Ravi 2026-12-15 after Noema AUD-MUSIC-FIND review (revertible)"
-    },
-    {
-      "id": "A12",
-      "rule": "pause_after_s between two beats sits inside this range in seconds; the last beat of a unit carries none (it precedes nothing).",
-      "key": "pause_after_range_s",
-      "value": [
-        0.0,
-        2.0
-      ],
-      "source": "proposed default, Ravi 2026-12-15 after Noema UNIT-AUDIO-FEEL r1 (revertible)"
-    },
-    {
-      "id": "A13",
-      "rule": "Voice label every linked take's manifest provenance must carry at the current run stage (A1): Ravi TTS until Hadi calls the final run, then his clone.",
-      "key": "current_voice",
-      "value": "ravi-tts",
-      "source": "A1 (Hadi 2026-12-13) as a machine value, Ravi 2026-12-15 after Noema BEAT-AUDIO-LINK r1"
-    },
-    {
-      "id": "A14",
-      "rule": "A single sound effect is at least this many seconds; shorter is a click, not a cue.",
-      "key": "sfx_min_seconds",
-      "value": 0.2,
-      "source": "proposed default, Ravi 2026-12-15 after Noema AUD-SFX-FIND r3 (the --min bound named no standard and no resolve filled it; revertible)"
-    },
-    {
-      "id": "A15",
-      "rule": "A found sound effect is audible within this many seconds of the file start, so the cue lands on its anchor word, not after it.",
-      "key": "sfx_leading_silence_max_s",
-      "value": 0.05,
-      "source": "proposed default, Ravi 2026-12-15 after Noema AUD-SFX-FIND r3 (2s leading silence passed every check; revertible)"
-    },
-    {
-      "id": "A16",
-      "rule": "A found music track is at most this long: long enough to cover the whole film without a loop, short enough to refuse hour-long mixes and streams that are not a single track.",
-      "key": "music_max_seconds",
-      "value": 1500,
-      "source": "proposed default, Ravi 2026-12-15 fixF (revertible; = this video's ~20:00 runtime target + 25% headroom; AUD-MUSIC-FIND v8 STOPs at mint without it; to be flagged to Hadi with the set)"
-    },
-    {
-      "id": "A17",
-      "rule": "Integrated loudness range for a voice take; A4 states about -23 LUFS.",
-      "key": "take_lufs",
-      "value": [
-        -24,
-        -22
-      ],
-      "status": "proposed",
-      "source": "Hadi A4 (about -23 LUFS, peak -1 dBTP); range = ±1 LU, proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
-    },
-    {
-      "id": "A18",
-      "rule": "Maximum true peak of a voice take, dBTP.",
-      "key": "take_tp_max",
-      "value": -1.0,
-      "status": "proposed",
-      "source": "Hadi A4 (peak -1 dBTP), proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
-    },
-    {
-      "id": "A19",
-      "rule": "Smallest duration change in seconds an audio edit must make to count as a real edit (smaller = no-op).",
-      "key": "delta_threshold_s",
-      "value": 0.05,
-      "status": "proposed",
-      "source": "proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
-    },
-    {
-      "id": "A20",
-      "rule": "Tool that makes development voice takes; a take record must name it. A1/A13: Ravi TTS until the final run.",
-      "key": "tts_tool",
-      "value": "/opt/hatch/bin/tts",
-      "status": "proposed",
-      "source": "Hadi A1 (Ravi TTS until final run), proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
-    },
-    {
-      "id": "A21",
-      "rule": "Minimum aligner confidence for a word onset; lower-confidence words are refused, never guessed.",
-      "key": "onset_min_confidence",
-      "value": 0.6,
-      "status": "proposed",
-      "source": "proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
-    },
-    {
-      "id": "A22",
-      "rule": "Where report voice notes are saved (every report to Hadi carries one).",
-      "key": "voice_note_dir",
-      "value": "~/workspace/your_files/voice",
-      "status": "proposed",
-      "source": "Hadi 2026-12-09 (voice note on every reply), proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
-    },
-    {
-      "id": "A23",
-      "rule": "A found sound effect carries no internal silence span longer than this many seconds at peak minus sfx_onset_below_peak_db; padding between audible edges (click + gap + cue) refuses.",
-      "key": "sfx_internal_silence_max_s",
-      "value": 0.5,
-      "status": "proposed",
-      "source": "proposed default, Ravi 2026-12-15 after Noema AUD-SFX-FIND r7 (click + 4.4s silence + cue passed all ten deliverables; revertible; for Hadi with the set)"
-    },
-    {
-      "id": "A24",
-      "rule": "A found sound effect carries at most this many seconds of internal silence in total at peak minus sfx_onset_below_peak_db, summed over every internal span; tick-separated padding (many under-bound spans) refuses, not only one long span.",
-      "key": "sfx_internal_silence_total_max_s",
-      "value": 0.5,
-      "status": "proposed",
-      "source": "proposed default, Ravi 2026-12-15 after Noema AUD-SFX-FIND r8 (eleven ticks separated by 0.35s spans before a 0.5s cue passed all eleven deliverables at 4.9s; revertible; for Hadi with the set)"
-    }
-  ],
-  "visual": [
-    {
-      "id": "V1",
-      "rule": "Every local space is an object with 13 arrows; every switch from a local view to the fourth dimension uses 13 directions. All 13 labelled early, 5-8 labels later.",
-      "source": "Hadi"
-    },
-    {
-      "id": "V2",
-      "rule": "Real 3D geometry only: no 2D fans, flat planes or pretend 3D. Duplicate images shown once.",
-      "source": "Hadi"
-    },
-    {
-      "id": "V3",
-      "rule": "Pulses on the stressed onset, once per mention, at least 0.5 s apart, only for named on-screen items. No glints.",
-      "source": "Hadi"
-    },
-    {
-      "id": "V4",
-      "rule": "1D items are die-cut stickers: cream, shadow, float.",
-      "source": "Hadi"
-    },
-    {
-      "id": "V5",
-      "rule": "PDF panels use one generated comic/collage image style from one stable prompt; lettering is Noema's handwritten dyslexia-friendly style, toned down, at most two balloons, never covering the picture.",
-      "source": "Hadi 2026-12-14"
-    },
-    {
-      "id": "V6",
-      "rule": "Background belongs to the scene; the void is the background's invisible state, a JSON decision.",
-      "source": "Hadi 2026-12-14 18:56"
-    },
-    {
-      "id": "V7",
-      "rule": "Unit PDF pages use a 2x2 grid: at most 4 panels per page.",
-      "key": "panels_per_page",
-      "value": 4,
-      "source": "unit PDF format of approved Units 1-5"
-    },
-    {
-      "id": "V8",
-      "rule": "Images entering the film are at least the render frame size.",
-      "key": "image_min_px",
-      "value": [
-        1920,
-        1080
-      ],
-      "source": "proposed default, Ravi 2026-12-15 (render frame; revertible)"
-    },
-    {
-      "id": "V9",
-      "rule": "Every generated image carries provenance with these keys, each non-empty.",
-      "key": "image_provenance_keys",
-      "value": "prompt,model,seed_or_id,plan_row,cite",
-      "source": "proposed default, Ravi 2026-12-15"
-    },
-    {
-      "id": "V10",
-      "rule": "Images carry real content: grey-level std-dev at least this (blank/flat frames refused).",
-      "key": "image_min_std",
-      "value": 12,
-      "source": "proposed default, Ravi 2026-12-15 after Noema checker break (revertible)"
-    },
-    {
-      "id": "V11",
-      "rule": "Video checks sample this many evenly spaced frames; every frame must pass the content check.",
-      "key": "video_check_samples",
-      "value": 8,
-      "source": "proposed default, Ravi 2026-12-15 after Noema review r2 (revertible)"
-    },
-    {
-      "id": "V12",
-      "rule": "A Blender render must resemble its approved still (same camera/subject): SSIM at the still frame at least this.",
-      "key": "render_ref_min_ssim",
-      "value": 0.6,
-      "source": "proposed default, Ravi 2026-12-15 after Noema review r2 (revertible)"
-    },
-    {
-      "id": "V13",
-      "rule": "An edited clip matches its source segment (same pixels re-encoded) at every sampled point: per-point SSIM at least this; a speed change or another segment falls below.",
-      "key": "edit_segment_min_ssim",
-      "value": 0.95,
-      "source": "proposed default, Ravi 2026-12-15 after Noema VID-EDIT r4 (legit re-encode measured 0.997, 2x speed 0.84-0.89; revertible)"
-    },
-    {
-      "id": "V14",
-      "rule": "A Blender render records at least this many samples (Cycles); fewer is not a production render.",
-      "key": "render_min_samples",
-      "value": 64,
-      "source": "proposed default, Ravi 2026-12-15 after Noema VID-BLENDER-RENDER r3 (revertible)"
-    },
-    {
-      "id": "V15",
-      "rule": "Pulses are at least this many seconds apart (machine form of V3).",
-      "key": "pulse_min_spacing_s",
-      "value": 0.5,
-      "source": "V3 (Hadi: pulses at least 0.5 s apart), keyed Ravi 2026-12-15 after Noema BEAT-CHOREO-ADD r2"
-    },
-    {
-      "id": "V16",
-      "rule": "A pulse lasts at most this many seconds.",
-      "key": "pulse_duration_s",
-      "value": 0.4,
-      "source": "proposed default, Ravi 2026-12-15 after Noema BEAT-CHOREO-ADD r2 (revertible)"
-    },
-    {
-      "id": "V17",
-      "rule": "Minimum per-panel score a rendered frame proof must reach against its PDF panel.",
-      "key": "panel_min_score",
-      "value": 70,
-      "status": "proposed",
-      "source": "proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
-    },
-    {
-      "id": "V18",
-      "rule": "Minimum change (scene units) between an animated state and rest for the action to count as motion.",
-      "key": "action_min_max_delta",
-      "value": 0.05,
-      "status": "proposed",
-      "source": "proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
-    },
-    {
-      "id": "V19",
-      "rule": "File format of vector image elements.",
-      "key": "vector_format",
-      "value": "svg",
-      "status": "proposed",
-      "source": "proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
-    },
-    {
-      "id": "V20",
-      "rule": "Minimum stroke width as a fraction of viewBox width, so lines read at phone size.",
-      "key": "vector_stroke_min_frac",
-      "value": 0.004,
-      "status": "proposed",
-      "source": "proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
-    },
-    {
-      "id": "V21",
-      "rule": "Font for on-screen labels (dyslexia-friendly; aligns with V5 lettering intent).",
-      "key": "label_font",
-      "value": "Lexend",
-      "status": "proposed",
-      "source": "proposed for Hadi taste call, proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
-    },
-    {
-      "id": "V22",
-      "rule": "Minimum label cap height in px at 1080p so labels read on a phone.",
-      "key": "label_min_px",
-      "value": 36,
-      "status": "proposed",
-      "source": "proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
-    },
-    {
-      "id": "V23",
-      "rule": "Minimum label text/background contrast ratio (WCAG AA).",
-      "key": "label_min_contrast",
-      "value": 4.5,
-      "status": "proposed",
-      "source": "proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
-    },
-    {
-      "id": "V24",
-      "rule": "The exact set of states every label animates through.",
-      "key": "label_states",
-      "value": [
-        "hidden",
-        "in",
-        "shown",
-        "out"
-      ],
-      "status": "proposed",
-      "source": "proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
-    },
-    {
-      "id": "V25",
-      "rule": "Arrows on every local-space rig (V1 thirteen-arrow rule).",
-      "key": "rig_arrow_count",
-      "value": 13,
-      "status": "proposed",
-      "source": "Hadi V1 (2026-12-11 16:47), proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
-    },
-    {
-      "id": "V26",
-      "rule": "Labels shown when a rig is first introduced: all 13 (V1).",
-      "key": "rig_labels_early",
-      "value": 13,
-      "status": "proposed",
-      "source": "Hadi V1, proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
-    },
-    {
-      "id": "V27",
-      "rule": "Label count range on later appearances of a rig (V1: 5-8).",
-      "key": "rig_labels_later",
-      "value": [
-        5,
-        8
-      ],
-      "status": "proposed",
-      "source": "Hadi V1, proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
-    },
-    {
-      "id": "V28",
-      "rule": "Blend modes an effect preset may use.",
-      "key": "effect_blend_allow",
-      "value": [
-        "normal",
-        "screen",
-        "add"
-      ],
-      "status": "proposed",
-      "source": "proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
-    },
-    {
-      "id": "V29",
-      "rule": "Allowed feather range in px for effect presets at 1080p.",
-      "key": "effect_feather_px",
-      "value": [
-        0,
-        24
-      ],
-      "status": "proposed",
-      "source": "proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
-    },
-    {
-      "id": "V30",
-      "rule": "Minimum width in px of a found video clip.",
-      "key": "video_min_w",
-      "value": 1280,
-      "status": "proposed",
-      "source": "proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
-    },
-    {
-      "id": "V31",
-      "rule": "Minimum height in px of a found video clip.",
-      "key": "video_min_h",
-      "value": 720,
-      "status": "proposed",
-      "source": "proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
-    },
-    {
-      "id": "V32",
-      "rule": "Film frame width in px (matches V8 image_min_px).",
-      "key": "frame_w",
-      "value": 1920,
-      "status": "proposed",
-      "source": "V8, proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
-    },
-    {
-      "id": "V33",
-      "rule": "Film frame height in px.",
-      "key": "frame_h",
-      "value": 1080,
-      "status": "proposed",
-      "source": "V8, proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
-    },
-    {
-      "id": "V34",
-      "rule": "Shortest found clip length in seconds a plan row may ask for.",
-      "key": "planned_min_s",
-      "value": 2,
-      "status": "proposed",
-      "source": "proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
-    },
-    {
-      "id": "V35",
-      "rule": "Longest found clip length in seconds a plan row may ask for.",
-      "key": "planned_max_s",
-      "value": 20,
-      "status": "proposed",
-      "source": "proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
-    }
-  ],
-  "structure": [
-    {
-      "id": "S1",
-      "rule": "Every decision lives in JSON or assets; the HTML compiler is video-agnostic. If it is not in the JSON, it doesn't exist.",
-      "source": "Hadi 2026-12-09"
-    },
-    {
-      "id": "S2",
-      "rule": "Audio is the only stored time; every visual time is an anchor plus a named offset inside the same unit.",
-      "source": "Hadi 2026-12-14"
-    },
-    {
-      "id": "S3",
-      "rule": "video.json points to unit files; inside a unit, flat scenes[] and beats[] linked by beat.scene_id.",
-      "source": "Hadi 2026-12-15 01:08"
-    },
-    {
-      "id": "S4",
-      "rule": "Licences any found media (audio, image, video) may carry; licence_url must be on that licence host. Moved from A9 2026-12-15: media-general, not audio.",
-      "key": "licence_allow",
-      "value": "cc0,cc-by,cc-by-sa,pixabay,mixkit",
-      "source": "proposed default, Ravi 2026-12-15 after Noema checker break (revertible)"
-    },
-    {
-      "id": "S5",
-      "rule": "Provenance keys every found media file (audio, image, video) records. Moved from A7 (audio_provenance_keys) 2026-12-15 after Noema review: image types were reading an audio-named key.",
-      "key": "found_provenance_keys",
-      "value": "source_url,author,licence_name,licence_url,licence_proof,fit",
-      "source": "Noema review 2026-12-15 07:24 (link alone is not proof)"
-    },
-    {
-      "id": "S6",
-      "rule": "Licence line every published pack and live branch carries.",
-      "key": "repo_licence",
-      "value": "content CC BY-NC-SA 4.0 (credit Hadosh Academy); code MIT; licence files at every branch root",
-      "status": "proposed",
-      "source": "Hadi 2026-12-13 21:54"
-    },
-    {
-      "id": "S7",
-      "rule": "Largest found video clip kept in the repo (50 MB; GitHub warns above this).",
-      "key": "clip_max_bytes",
-      "value": 52428800,
-      "status": "proposed",
-      "source": "proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
-    },
-    {
-      "id": "S8",
-      "rule": "Byte budget for the live branch assets before RUNTIME-TRIM is ready (200 MB).",
-      "key": "live_budget_bytes",
-      "value": 209715200,
-      "status": "proposed",
-      "source": "proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
-    },
-    {
-      "id": "S9",
-      "rule": "Allowlist of build entry scripts a unit PDF may be produced by.",
-      "key": "pdf_build_entries",
-      "value": [
-        "<named at plan: the unit-PDF build entry script>"
-      ],
-      "status": "proposed",
-      "source": "placeholder, lead names the script at planning; proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
-    },
-    {
-      "id": "S10",
-      "rule": "Weight of each standard verdict in the fresh PDF check score (panel verdicts weigh 1).",
-      "key": "fresh_standard_weight",
-      "value": 1,
-      "status": "proposed",
-      "source": "proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
-    },
-    {
-      "id": "S11",
-      "rule": "Line cap for a MINIMAL report.",
-      "key": "report_tier_minimal_max_lines",
-      "value": 3,
-      "status": "proposed",
-      "source": "proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
-    },
-    {
-      "id": "S12",
-      "rule": "Line cap for a STANDARD report.",
-      "key": "report_tier_standard_max_lines",
-      "value": 6,
-      "status": "proposed",
-      "source": "AGENTS dashboard ≤6 lines, proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
-    },
-    {
-      "id": "S13",
-      "rule": "Line cap for a FULL report.",
-      "key": "report_tier_full_max_lines",
-      "value": 12,
-      "status": "proposed",
-      "source": "proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
-    },
-    {
-      "id": "S14",
-      "rule": "Chart images are two columns wide.",
-      "key": "chart_columns",
-      "value": 2,
-      "status": "proposed",
-      "source": "Hadi 2026-12-14 (charts two columns, legible on phone)"
-    },
-    {
-      "id": "S15",
-      "rule": "Chart image width in px, legible on a phone without zoom.",
-      "key": "chart_phone_width_px",
-      "value": 1380,
-      "status": "proposed",
-      "source": "current dashboard width, proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
-    },
-    {
-      "id": "S16",
-      "rule": "Least score rise a PDF-RAISE10 edit must reach to be kept (the type aims at about 10).",
-      "key": "pdf_raise_min",
-      "value": 5,
-      "status": "proposed",
-      "source": "proposed, Ravi 2026-12-15 15:15 (structure per PDF-RAISE10 ready_when; FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
-    },
-    {
-      "id": "S17",
-      "rule": "Most change lines one PDF raise may make, each naming the consolidation item it changes.",
-      "key": "pdf_raise_max_changes",
-      "value": 10,
-      "status": "proposed",
-      "source": "proposed, Ravi 2026-12-15 15:15 (structure per PDF-RAISE10 ready_when; FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
-    },
-    {
-      "id": "S18",
-      "rule": "Below this pdfscore a raise cannot fix the PDF; it goes back to PDF-SEG-DRAFT.",
-      "key": "pdf_raise_floor",
-      "value": 60,
-      "status": "proposed",
-      "source": "proposed, Ravi 2026-12-15 15:15 (structure per PDF-RAISE10 ready_when; FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
-    },
-    {
-      "id": "S19",
-      "rule": "Least changed-pixel fraction on a page a PDF-RAISE10 change names; one dot is not a raise.",
-      "key": "pdf_page_changed_frac_min",
-      "value": 0.005,
-      "status": "proposed",
-      "source": "proposed, Ravi 2026-12-15 (Noema PDF-RAISE10 r3 rendered-diff magnitude; for Hadi with the set)"
-    }
-  ]
+ "_about": "DRAFT (Hadi 2026-12-15 02:05). Project standards collected from conversation, grouped in a few categories. Goes into video.json under standards{} once the plan is approved. A job type names the GROUPS it needs (standards_groups); the pickup script injects the whole group. Each entry: id, rule, source (Hadi's words/date). LEVELS (Hadi 02:07): video.json standards{} for the whole film; a unit file may carry its own standards{} with the same groups, extracted from that unit's approved PDF; the pickup script APPENDS unit standards after the video's (context, not replacement). A beat-level standards{} is allowed but rare; unit level is preferred.",
+ "transcript": [
+  {
+   "id": "T1",
+   "rule": "All 14 unit transcripts are locked; changes enter only as A/B alternates and never block building.",
+   "source": "Hadi 2026-12-13 06:58"
+  },
+  {
+   "id": "T2",
+   "rule": "Narration adds meaning; the picture carries motion. Recall phrases echo the earlier exact wording. Reveals are slow and planted. Truth beats symmetry. No repetition.",
+   "source": "Hadi, unit rounds 2026-12-12/13"
+  },
+  {
+   "id": "T3",
+   "rule": "Never claim 12,000 years of writing: 'Five thousand years of writing. Twelve thousand dimensions leave room for all of it.'",
+   "source": "Hadi, B104.5"
+  },
+  {
+   "id": "T4",
+   "rule": "Transformers are mentioned once and never equated with all language models.",
+   "source": "Hadi"
+  }
+ ],
+ "audio": [
+  {
+   "id": "A1",
+   "rule": "Ravi TTS everywhere until Hadi calls the final run; then Hadi's clone swaps in one take for one.",
+   "source": "Hadi 2026-12-13"
+  },
+  {
+   "id": "A2",
+   "rule": "One take per beat; pauses are JSON values; one continuous music track, bar-edited, ducking under speech.",
+   "source": "Hadi 2026-12-13"
+  },
+  {
+   "id": "A3",
+   "rule": "No sound effects except the shutter at B033 print and B040.",
+   "source": "Hadi"
+  },
+  {
+   "id": "A4",
+   "rule": "Ear checks are final-run work, never a gate; machine checks (provenance, loudness about -23 LUFS, peak -1 dBTP) gate every link.",
+   "source": "Hadi 2026-12-14 13:04-13:16"
+  },
+  {
+   "id": "A5",
+   "rule": "A found music track is at least this long so bar-editing can cover the film without obvious loops.",
+   "key": "music_min_seconds",
+   "value": 120,
+   "source": "proposed default, Ravi 2026-12-15 (revertible; music is bar-edited per A-rule, so a found track needs a loopable body, not full runtime)"
+  },
+  {
+   "id": "A6",
+   "rule": "A single sound effect is short: at most this many seconds.",
+   "key": "sfx_max_seconds",
+   "value": 5,
+   "source": "proposed default, Ravi 2026-12-15 (revertible)"
+  },
+  {
+   "id": "A8",
+   "rule": "Found audio has real signal: mean volume above this dBFS (silence refused).",
+   "key": "audio_min_mean_db",
+   "value": -45,
+   "source": "proposed default, Ravi 2026-12-15 after Noema checker break (revertible)"
+  },
+  {
+   "id": "A10",
+   "rule": "A found track or sfx source must sit in this integrated-loudness range before mixing (the mix itself targets about -23 LUFS).",
+   "key": "found_audio_lufs",
+   "value": [
+    -30,
+    -8
+   ],
+   "source": "proposed default, Ravi 2026-12-15 after Noema AUD-MUSIC-FIND review (revertible)"
+  },
+  {
+   "id": "A11",
+   "rule": "A found audio source must not clip: true peak at most this.",
+   "key": "found_audio_tp_max",
+   "value": 0,
+   "source": "proposed default, Ravi 2026-12-15 after Noema AUD-MUSIC-FIND review (revertible)"
+  },
+  {
+   "id": "A12",
+   "rule": "pause_after_s between two beats sits inside this range in seconds; the last beat of a unit carries none (it precedes nothing).",
+   "key": "pause_after_range_s",
+   "value": [
+    0.0,
+    2.0
+   ],
+   "source": "proposed default, Ravi 2026-12-15 after Noema UNIT-AUDIO-FEEL r1 (revertible)"
+  },
+  {
+   "id": "A13",
+   "rule": "Voice label every linked take's manifest provenance must carry at the current run stage (A1): Ravi TTS until Hadi calls the final run, then his clone.",
+   "key": "current_voice",
+   "value": "ravi-tts",
+   "source": "A1 (Hadi 2026-12-13) as a machine value, Ravi 2026-12-15 after Noema BEAT-AUDIO-LINK r1"
+  },
+  {
+   "id": "A14",
+   "rule": "A single sound effect is at least this many seconds; shorter is a click, not a cue.",
+   "key": "sfx_min_seconds",
+   "value": 0.2,
+   "source": "proposed default, Ravi 2026-12-15 after Noema AUD-SFX-FIND r3 (the --min bound named no standard and no resolve filled it; revertible)"
+  },
+  {
+   "id": "A15",
+   "rule": "A found sound effect is audible within this many seconds of the file start, so the cue lands on its anchor word, not after it.",
+   "key": "sfx_leading_silence_max_s",
+   "value": 0.05,
+   "source": "proposed default, Ravi 2026-12-15 after Noema AUD-SFX-FIND r3 (2s leading silence passed every check; revertible)"
+  },
+  {
+   "id": "A16",
+   "rule": "A found music track is at most this long: long enough to cover the whole film without a loop, short enough to refuse hour-long mixes and streams that are not a single track.",
+   "key": "music_max_seconds",
+   "value": 1500,
+   "source": "proposed default, Ravi 2026-12-15 fixF (revertible; = this video's ~20:00 runtime target + 25% headroom; AUD-MUSIC-FIND v8 STOPs at mint without it; to be flagged to Hadi with the set)"
+  },
+  {
+   "id": "A17",
+   "rule": "Integrated loudness range for a voice take; A4 states about -23 LUFS.",
+   "key": "take_lufs",
+   "value": [
+    -24,
+    -22
+   ],
+   "status": "proposed",
+   "source": "Hadi A4 (about -23 LUFS, peak -1 dBTP); range = ±1 LU, proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
+  },
+  {
+   "id": "A18",
+   "rule": "Maximum true peak of a voice take, dBTP.",
+   "key": "take_tp_max",
+   "value": -1.0,
+   "status": "proposed",
+   "source": "Hadi A4 (peak -1 dBTP), proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
+  },
+  {
+   "id": "A19",
+   "rule": "Smallest duration change in seconds an audio edit must make to count as a real edit (smaller = no-op).",
+   "key": "delta_threshold_s",
+   "value": 0.05,
+   "status": "proposed",
+   "source": "proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
+  },
+  {
+   "id": "A20",
+   "rule": "Tool that makes development voice takes; a take record must name it. A1/A13: Ravi TTS until the final run.",
+   "key": "tts_tool",
+   "value": "/opt/hatch/bin/tts",
+   "status": "proposed",
+   "source": "Hadi A1 (Ravi TTS until final run), proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
+  },
+  {
+   "id": "A21",
+   "rule": "Minimum aligner confidence for a word onset; lower-confidence words are refused, never guessed.",
+   "key": "onset_min_confidence",
+   "value": 0.6,
+   "status": "proposed",
+   "source": "proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
+  },
+  {
+   "id": "A22",
+   "rule": "Where report voice notes are saved (every report to Hadi carries one).",
+   "key": "voice_note_dir",
+   "value": "~/workspace/your_files/voice",
+   "status": "proposed",
+   "source": "Hadi 2026-12-09 (voice note on every reply), proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
+  },
+  {
+   "id": "A23",
+   "rule": "A found sound effect carries no internal silence span longer than this many seconds at peak minus sfx_onset_below_peak_db; padding between audible edges (click + gap + cue) refuses.",
+   "key": "sfx_internal_silence_max_s",
+   "value": 0.5,
+   "status": "proposed",
+   "source": "proposed default, Ravi 2026-12-15 after Noema AUD-SFX-FIND r7 (click + 4.4s silence + cue passed all ten deliverables; revertible; for Hadi with the set)"
+  },
+  {
+   "id": "A24",
+   "rule": "A found sound effect carries at most this many seconds of internal silence in total at peak minus sfx_onset_below_peak_db, summed over every internal span; tick-separated padding (many under-bound spans) refuses, not only one long span.",
+   "key": "sfx_internal_silence_total_max_s",
+   "value": 0.5,
+   "status": "proposed",
+   "source": "proposed default, Ravi 2026-12-15 after Noema AUD-SFX-FIND r8 (eleven ticks separated by 0.35s spans before a 0.5s cue passed all eleven deliverables at 4.9s; revertible; for Hadi with the set)"
+  },
+  {
+   "id": "A25",
+   "rule": "A found sound effect is audible within this many seconds of the file end at peak minus sfx_onset_below_peak_db, so trailing silence cannot pad a short cue to the duration bound.",
+   "key": "sfx_trailing_silence_max_s",
+   "value": 0.05,
+   "status": "proposed",
+   "source": "proposed default, Ravi 2026-12-15 17:22 (AUD-SFX-FIND names the key in ready_when/resolve but it was missing from this draft, mint STOPs; value = the 0.05s bound Noema's r6 review verified, symmetric with A15 leading; revertible; for Hadi with the set)"
+  },
+  {
+   "id": "A26",
+   "rule": "Silence bounds for a found sound effect are measured at this many dB below the cue peak, so a quiet blip does not count as the cue and a click cannot bracket padding.",
+   "key": "sfx_onset_below_peak_db",
+   "value": 30,
+   "status": "proposed",
+   "source": "proposed default, Ravi 2026-12-15 17:22 (AUD-SFX-FIND names the key in ready_when/resolve but it was missing from this draft, mint STOPs; value = peak minus 30dB as used in Noema's AUD-SFX-FIND r8 fixture; revertible; for Hadi with the set)"
+  }
+ ],
+ "visual": [
+  {
+   "id": "V1",
+   "rule": "Every local space is an object with 13 arrows; every switch from a local view to the fourth dimension uses 13 directions. All 13 labelled early, 5-8 labels later.",
+   "source": "Hadi"
+  },
+  {
+   "id": "V2",
+   "rule": "Real 3D geometry only: no 2D fans, flat planes or pretend 3D. Duplicate images shown once.",
+   "source": "Hadi"
+  },
+  {
+   "id": "V3",
+   "rule": "Pulses on the stressed onset, once per mention, at least 0.5 s apart, only for named on-screen items. No glints.",
+   "source": "Hadi"
+  },
+  {
+   "id": "V4",
+   "rule": "1D items are die-cut stickers: cream, shadow, float.",
+   "source": "Hadi"
+  },
+  {
+   "id": "V5",
+   "rule": "PDF panels use one generated comic/collage image style from one stable prompt; lettering is Noema's handwritten dyslexia-friendly style, toned down, at most two balloons, never covering the picture.",
+   "source": "Hadi 2026-12-14"
+  },
+  {
+   "id": "V6",
+   "rule": "Background belongs to the scene; the void is the background's invisible state, a JSON decision.",
+   "source": "Hadi 2026-12-14 18:56"
+  },
+  {
+   "id": "V7",
+   "rule": "Unit PDF pages use a 2x2 grid: at most 4 panels per page.",
+   "key": "panels_per_page",
+   "value": 4,
+   "source": "unit PDF format of approved Units 1-5"
+  },
+  {
+   "id": "V8",
+   "rule": "Images entering the film are at least the render frame size.",
+   "key": "image_min_px",
+   "value": [
+    1920,
+    1080
+   ],
+   "source": "proposed default, Ravi 2026-12-15 (render frame; revertible)"
+  },
+  {
+   "id": "V9",
+   "rule": "Every generated image carries provenance with these keys, each non-empty.",
+   "key": "image_provenance_keys",
+   "value": "prompt,model,seed_or_id,plan_row,cite",
+   "source": "proposed default, Ravi 2026-12-15"
+  },
+  {
+   "id": "V10",
+   "rule": "Images carry real content: grey-level std-dev at least this (blank/flat frames refused).",
+   "key": "image_min_std",
+   "value": 12,
+   "source": "proposed default, Ravi 2026-12-15 after Noema checker break (revertible)"
+  },
+  {
+   "id": "V11",
+   "rule": "Video checks sample this many evenly spaced frames; every frame must pass the content check.",
+   "key": "video_check_samples",
+   "value": 8,
+   "source": "proposed default, Ravi 2026-12-15 after Noema review r2 (revertible)"
+  },
+  {
+   "id": "V12",
+   "rule": "A Blender render must resemble its approved still (same camera/subject): SSIM at the still frame at least this.",
+   "key": "render_ref_min_ssim",
+   "value": 0.6,
+   "source": "proposed default, Ravi 2026-12-15 after Noema review r2 (revertible)"
+  },
+  {
+   "id": "V13",
+   "rule": "An edited clip matches its source segment (same pixels re-encoded) at every sampled point: per-point SSIM at least this; a speed change or another segment falls below.",
+   "key": "edit_segment_min_ssim",
+   "value": 0.95,
+   "source": "proposed default, Ravi 2026-12-15 after Noema VID-EDIT r4 (legit re-encode measured 0.997, 2x speed 0.84-0.89; revertible)"
+  },
+  {
+   "id": "V14",
+   "rule": "A Blender render records at least this many samples (Cycles); fewer is not a production render.",
+   "key": "render_min_samples",
+   "value": 64,
+   "source": "proposed default, Ravi 2026-12-15 after Noema VID-BLENDER-RENDER r3 (revertible)"
+  },
+  {
+   "id": "V15",
+   "rule": "Pulses are at least this many seconds apart (machine form of V3).",
+   "key": "pulse_min_spacing_s",
+   "value": 0.5,
+   "source": "V3 (Hadi: pulses at least 0.5 s apart), keyed Ravi 2026-12-15 after Noema BEAT-CHOREO-ADD r2"
+  },
+  {
+   "id": "V16",
+   "rule": "A pulse lasts at most this many seconds.",
+   "key": "pulse_duration_s",
+   "value": 0.4,
+   "source": "proposed default, Ravi 2026-12-15 after Noema BEAT-CHOREO-ADD r2 (revertible)"
+  },
+  {
+   "id": "V17",
+   "rule": "Minimum per-panel score a rendered frame proof must reach against its PDF panel.",
+   "key": "panel_min_score",
+   "value": 70,
+   "status": "proposed",
+   "source": "proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
+  },
+  {
+   "id": "V18",
+   "rule": "Minimum change (scene units) between an animated state and rest for the action to count as motion.",
+   "key": "action_min_max_delta",
+   "value": 0.05,
+   "status": "proposed",
+   "source": "proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
+  },
+  {
+   "id": "V19",
+   "rule": "File format of vector image elements.",
+   "key": "vector_format",
+   "value": "svg",
+   "status": "proposed",
+   "source": "proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
+  },
+  {
+   "id": "V20",
+   "rule": "Minimum stroke width as a fraction of viewBox width, so lines read at phone size.",
+   "key": "vector_stroke_min_frac",
+   "value": 0.004,
+   "status": "proposed",
+   "source": "proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
+  },
+  {
+   "id": "V21",
+   "rule": "Font for on-screen labels (dyslexia-friendly; aligns with V5 lettering intent).",
+   "key": "label_font",
+   "value": "Lexend",
+   "status": "proposed",
+   "source": "proposed for Hadi taste call, proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
+  },
+  {
+   "id": "V22",
+   "rule": "Minimum label cap height in px at 1080p so labels read on a phone.",
+   "key": "label_min_px",
+   "value": 36,
+   "status": "proposed",
+   "source": "proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
+  },
+  {
+   "id": "V23",
+   "rule": "Minimum label text/background contrast ratio (WCAG AA).",
+   "key": "label_min_contrast",
+   "value": 4.5,
+   "status": "proposed",
+   "source": "proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
+  },
+  {
+   "id": "V24",
+   "rule": "The exact set of states every label animates through.",
+   "key": "label_states",
+   "value": [
+    "hidden",
+    "in",
+    "shown",
+    "out"
+   ],
+   "status": "proposed",
+   "source": "proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
+  },
+  {
+   "id": "V25",
+   "rule": "Arrows on every local-space rig (V1 thirteen-arrow rule).",
+   "key": "rig_arrow_count",
+   "value": 13,
+   "status": "proposed",
+   "source": "Hadi V1 (2026-12-11 16:47), proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
+  },
+  {
+   "id": "V26",
+   "rule": "Labels shown when a rig is first introduced: all 13 (V1).",
+   "key": "rig_labels_early",
+   "value": 13,
+   "status": "proposed",
+   "source": "Hadi V1, proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
+  },
+  {
+   "id": "V27",
+   "rule": "Label count range on later appearances of a rig (V1: 5-8).",
+   "key": "rig_labels_later",
+   "value": [
+    5,
+    8
+   ],
+   "status": "proposed",
+   "source": "Hadi V1, proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
+  },
+  {
+   "id": "V28",
+   "rule": "Blend modes an effect preset may use.",
+   "key": "effect_blend_allow",
+   "value": [
+    "normal",
+    "screen",
+    "add"
+   ],
+   "status": "proposed",
+   "source": "proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
+  },
+  {
+   "id": "V29",
+   "rule": "Allowed feather range in px for effect presets at 1080p.",
+   "key": "effect_feather_px",
+   "value": [
+    0,
+    24
+   ],
+   "status": "proposed",
+   "source": "proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
+  },
+  {
+   "id": "V30",
+   "rule": "Minimum width in px of a found video clip.",
+   "key": "video_min_w",
+   "value": 1280,
+   "status": "proposed",
+   "source": "proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
+  },
+  {
+   "id": "V31",
+   "rule": "Minimum height in px of a found video clip.",
+   "key": "video_min_h",
+   "value": 720,
+   "status": "proposed",
+   "source": "proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
+  },
+  {
+   "id": "V32",
+   "rule": "Film frame width in px (matches V8 image_min_px).",
+   "key": "frame_w",
+   "value": 1920,
+   "status": "proposed",
+   "source": "V8, proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
+  },
+  {
+   "id": "V33",
+   "rule": "Film frame height in px.",
+   "key": "frame_h",
+   "value": 1080,
+   "status": "proposed",
+   "source": "V8, proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
+  },
+  {
+   "id": "V34",
+   "rule": "Shortest found clip length in seconds a plan row may ask for.",
+   "key": "planned_min_s",
+   "value": 2,
+   "status": "proposed",
+   "source": "proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
+  },
+  {
+   "id": "V35",
+   "rule": "Longest found clip length in seconds a plan row may ask for.",
+   "key": "planned_max_s",
+   "value": 20,
+   "status": "proposed",
+   "source": "proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
+  },
+  {
+   "id": "V36",
+   "rule": "A camera/element anchor offset off is a bounded number of seconds within this absolute bound, or a named std:<name> offset; larger offsets re-time by a different anchor, never by a huge off.",
+   "key": "anchor_off_max_s",
+   "value": 30,
+   "source": "proposed default, Ravi 2026-12-15 after Noema SCENE-FILL r4 (revertible)"
+  }
+ ],
+ "structure": [
+  {
+   "id": "S1",
+   "rule": "Every decision lives in JSON or assets; the HTML compiler is video-agnostic. If it is not in the JSON, it doesn't exist.",
+   "source": "Hadi 2026-12-09"
+  },
+  {
+   "id": "S2",
+   "rule": "Audio is the only stored time; every visual time is an anchor plus a named offset inside the same unit.",
+   "source": "Hadi 2026-12-14"
+  },
+  {
+   "id": "S3",
+   "rule": "video.json points to unit files; inside a unit, flat scenes[] and beats[] linked by beat.scene_id.",
+   "source": "Hadi 2026-12-15 01:08"
+  },
+  {
+   "id": "S4",
+   "rule": "Licences any found media (audio, image, video) may carry; licence_url must be on that licence host. Moved from A9 2026-12-15: media-general, not audio.",
+   "key": "licence_allow",
+   "value": "cc0,cc-by,cc-by-sa,pixabay,mixkit",
+   "source": "proposed default, Ravi 2026-12-15 after Noema checker break (revertible)"
+  },
+  {
+   "id": "S5",
+   "rule": "Provenance keys every found media file (audio, image, video) records. Moved from A7 (audio_provenance_keys) 2026-12-15 after Noema review: image types were reading an audio-named key.",
+   "key": "found_provenance_keys",
+   "value": "source_url,author,licence_name,licence_url,licence_proof,fit",
+   "source": "Noema review 2026-12-15 07:24 (link alone is not proof)"
+  },
+  {
+   "id": "S6",
+   "rule": "Licence line every published pack and live branch carries.",
+   "key": "repo_licence",
+   "value": "content CC BY-NC-SA 4.0 (credit Hadosh Academy); code MIT; licence files at every branch root",
+   "status": "proposed",
+   "source": "Hadi 2026-12-13 21:54"
+  },
+  {
+   "id": "S7",
+   "rule": "Largest found video clip kept in the repo (50 MB; GitHub warns above this).",
+   "key": "clip_max_bytes",
+   "value": 52428800,
+   "status": "proposed",
+   "source": "proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
+  },
+  {
+   "id": "S8",
+   "rule": "Byte budget for the live branch assets before RUNTIME-TRIM is ready (200 MB).",
+   "key": "live_budget_bytes",
+   "value": 209715200,
+   "status": "proposed",
+   "source": "proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
+  },
+  {
+   "id": "S9",
+   "rule": "Allowlist of build entry scripts a unit PDF may be produced by.",
+   "key": "pdf_build_entries",
+   "value": [
+    "<named at plan: the unit-PDF build entry script>"
+   ],
+   "status": "proposed",
+   "source": "placeholder, lead names the script at planning; proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
+  },
+  {
+   "id": "S10",
+   "rule": "Weight of each standard verdict in the fresh PDF check score (panel verdicts weigh 1).",
+   "key": "fresh_standard_weight",
+   "value": 1,
+   "status": "proposed",
+   "source": "proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
+  },
+  {
+   "id": "S11",
+   "rule": "Line cap for a MINIMAL report.",
+   "key": "report_tier_minimal_max_lines",
+   "value": 3,
+   "status": "proposed",
+   "source": "proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
+  },
+  {
+   "id": "S12",
+   "rule": "Line cap for a STANDARD report.",
+   "key": "report_tier_standard_max_lines",
+   "value": 6,
+   "status": "proposed",
+   "source": "AGENTS dashboard ≤6 lines, proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
+  },
+  {
+   "id": "S13",
+   "rule": "Line cap for a FULL report.",
+   "key": "report_tier_full_max_lines",
+   "value": 12,
+   "status": "proposed",
+   "source": "proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
+  },
+  {
+   "id": "S14",
+   "rule": "Chart images are two columns wide.",
+   "key": "chart_columns",
+   "value": 2,
+   "status": "proposed",
+   "source": "Hadi 2026-12-14 (charts two columns, legible on phone)"
+  },
+  {
+   "id": "S15",
+   "rule": "Chart image width in px, legible on a phone without zoom.",
+   "key": "chart_phone_width_px",
+   "value": 1380,
+   "status": "proposed",
+   "source": "current dashboard width, proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
+  },
+  {
+   "id": "S16",
+   "rule": "Least score rise a PDF-RAISE10 edit must reach to be kept (the type aims at about 10).",
+   "key": "pdf_raise_min",
+   "value": 5,
+   "status": "proposed",
+   "source": "proposed, Ravi 2026-12-15 15:15 (structure per PDF-RAISE10 ready_when; FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
+  },
+  {
+   "id": "S17",
+   "rule": "Most change lines one PDF raise may make, each naming the consolidation item it changes.",
+   "key": "pdf_raise_max_changes",
+   "value": 10,
+   "status": "proposed",
+   "source": "proposed, Ravi 2026-12-15 15:15 (structure per PDF-RAISE10 ready_when; FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
+  },
+  {
+   "id": "S18",
+   "rule": "Below this pdfscore a raise cannot fix the PDF; it goes back to PDF-SEG-DRAFT.",
+   "key": "pdf_raise_floor",
+   "value": 60,
+   "status": "proposed",
+   "source": "proposed, Ravi 2026-12-15 15:15 (structure per PDF-RAISE10 ready_when; FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
+  },
+  {
+   "id": "S19",
+   "rule": "Least changed-pixel fraction on a page a PDF-RAISE10 change names; one dot is not a raise.",
+   "key": "pdf_page_changed_frac_min",
+   "value": 0.005,
+   "status": "proposed",
+   "source": "proposed, Ravi 2026-12-15 (Noema PDF-RAISE10 r3 rendered-diff magnitude; for Hadi with the set)"
+  }
+ ]
 }
