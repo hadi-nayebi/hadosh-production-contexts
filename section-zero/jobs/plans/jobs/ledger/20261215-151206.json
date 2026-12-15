@@ -1,0 +1,94 @@
+[
+ {
+  "job_id": "TLDR-1508e",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-828.md",
+   "jobs/ctx/TLDR-1508e.md"
+  ],
+  "deletes": [],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Ravi->Noema: edge-defect rule + 12 change lines",
+  "enqueued_at": 1797365316.8849862
+ },
+ {
+  "job_id": "TLDR-1449s",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/CAPTURE-JOIN.review.v2.lock",
+   "job_types/_reviews/CAPTURE-JOIN-ravi-r2.md",
+   "jobs/ctx/TLDR-1449s.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "CAPTURE-JOIN v2 review r2 accept",
+  "enqueued_at": 1797365373.541172
+ },
+ {
+  "job_id": "TLDR-1449t",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/CAPTURE-UNIT.review.v2.lock",
+   "job_types/_reviews/CAPTURE-UNIT-ravi-r2.md",
+   "jobs/ctx/TLDR-1449t.md"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "CAPTURE-UNIT v2 review r2 accept",
+  "enqueued_at": 1797365410.1700594
+ },
+ {
+  "job_id": "FIX-1510a",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1510a.md",
+   "core/jobs/asset_checks.py",
+   "jobs/ctx/FIX-1510a.md"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "FIX-1510a.md": [
+    0,
+    266
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "asset_checks record-values: repeated --numeric/--pattern all apply (AUD-VOICE-TAKE r4), selftest 139/139",
+  "enqueued_at": 1797365435.3027518
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-20261215-1414",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/69147.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-15 15:41 EST",
+  "enqueued_at": 1797365474.7753756
+ }
+]

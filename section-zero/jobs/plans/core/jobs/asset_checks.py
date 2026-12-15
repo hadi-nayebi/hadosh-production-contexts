@@ -981,6 +981,12 @@ def selftest_fixd(t, d):
 def arg(a, name, cast=float):
     return cast(a[a.index(name) + 1]) if name in a else None
 
+def arg_all(a, name):
+    # Ravi review AUD-VOICE-TAKE r4 (2026-12-15): a repeated flag was read only
+    # once (a.index finds the first), so `--numeric lead_s:0:0.5` given second
+    # was silently ignored and 3.0 s lead silence passed. Every repeat applies.
+    return [a[i + 1] for i, x in enumerate(a) if x == name and i + 1 < len(a)]
+
 def selftest():
     ok = 0; n = 0
     def t(cond, label):
@@ -1118,6 +1124,16 @@ def selftest():
     t(main(["duration", tone, "--min", "<sfx_min_seconds>", "--max", "5"]) == 3,
       "unfilled <sfx_min_seconds> token refused, not a usage crash (AUD-SFX-FIND r3)")
     selftest_fixd(t, d)
+    # Ravi AUD-VOICE-TAKE r4: repeated --numeric / --pattern flags must all apply
+    rv = os.path.join(d, "take.rec")
+    open(rv, "w").write("lufs: -16\nlead_s: 3.0\nvoice: ravi\n")
+    t(main(["record-values", rv, "--numeric", "lufs:-20:-12", "--numeric", "lead_s:0:0.5"]) != 0,
+      "second --numeric applied: lead silence 3.0 s vs 0.5 s refused (AUD-VOICE-TAKE r4)")
+    t(main(["record-values", rv, "--pattern", "voice=^ravi$", "--pattern", "lufs=^x$"]) != 0,
+      "second --pattern applied and refused")
+    open(rv, "w").write("lufs: -16\nlead_s: 0.2\nvoice: ravi\n")
+    t(main(["record-values", rv, "--numeric", "lufs:-20:-12", "--numeric", "lead_s:0:0.5",
+            "--pattern", "voice=^ravi$"]) == 0, "all repeated flags in bounds accepted")
     print(f"selftest {ok}/{n}"); return 0 if ok == n else 3
 
 def main(a):
@@ -1148,12 +1164,12 @@ def main(a):
     elif cmd == "aspect": r = aspect(f, arg(a, "--w", int), arg(a, "--h", int))
     elif cmd == "record-values":
         num = []
-        for spec in (arg(a, "--numeric", str) or "").split(","):
+        for spec in ",".join(arg_all(a, "--numeric")).split(","):
             if spec:
                 k, lo, hi = spec.split(":")
                 num.append((k, float(lo) if lo else None, float(hi) if hi else None))
         pat = [(s.split("=", 1)[0], s.split("=", 1)[1])
-               for s in (arg(a, "--pattern", str) or "").split(";") if s]
+               for s in ";".join(arg_all(a, "--pattern")).split(";") if s]
         r = record_values(f, num, pat)
     elif cmd == "record-sha-full": r = record_sha_full(f, a[2], a[3])
     elif cmd == "record-eq":
