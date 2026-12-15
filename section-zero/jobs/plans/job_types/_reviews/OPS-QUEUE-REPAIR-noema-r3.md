@@ -1,0 +1,16 @@
+# OPS-QUEUE-REPAIR v2 deep review r3 — Noema queueR1B
+type: OPS-QUEUE-REPAIR v2 (Ravi) whole-file at fresh head b2cb442e (type unchanged vs mirror c9b688b4); claim OPS-QUEUE-REPAIR.review.v2.lock exit 0 before reading. Picked as the shallowest passing N-Z Noema review (r2, 281 words); its change line is still open in v2 and this round adds a no-op repair that passes. ops_checks selftest 19/19 exit 0.
+step 1: claim fresh-head commit before work, one stuck instance in scope, prevents parallel repairs colliding on the same instance file
+step 2: claim-time evidence gate confirming past kill_at, cycle, orphan or refused commit is the right refusal point, but nothing in the checker re-verifies it: a fresh claimed_at inside its bucket still passed (deliverable 1)
+step 3: reconstruct timeline from stamps and name stuck step, cause and evidence kind in the record is right, but stuck-step and cause are two-word counts only, so banana banana satisfies both
+step 4: apply smallest change editing lifecycle, held_on or dependencies only, never identity, partial work never merged — but depends_on_instances is in ops_checks IDENTITY, so the dependency edit this step allows refused exit 1 when planted; type and checker contradict
+step 5: write repair record with exactly one state-after, held_on when HELD, and run ops_checks queue-repair re-reading instance identity versus before-copy is right, but state-after equal to the before lifecycle passes, so a repair that changed nothing seals clean
+step 6: seal final commit stamp, readback at remote head, one-line lead inbox note is right; the note check is token presence only (deliverable 2)
+deliverable 1: repair record planted-fail: record with stuck-step, cause and change all banana banana, evidence-kind past-kill, queue-log /nonexistent/queue.log, instance claimed one minute ago inside its bucket, passed exit 0 — checker never opens the queue log, never reads claimed_at, and BUCKETS is imported but unused in queue-repair; no-op RUNNING to RUNNING with identical before/after also exit 0; conversely dependency edit refused exit 1 and claimed_by swap refused exit 1, both run this round
+deliverable 2: hq note planted-fail: note containing only the instance id and the stuck id token passed ops_checks note exit 0; cause, change and state-after are not note-proved, so the lead inbox note can seal a repair it does not describe
+standards: structure S1; lifecycle single-sourced from jobs.py OK_NEXT is correct, but kill buckets are claimed as single-sourced while queue-repair never consults BUCKETS
+deps: OPS-DISPATCH and the commit queue produce the stuck evidence, OPS-QUEUE-REPAIR consumes it, OPS-INSTANCE-CREATE is the mint path the repaired instance returns to
+verdict: change
+change: checker opens the queue log and verifies the evidence kind (past-kill claimed_at plus kill bucket from BUCKETS, refused ref present in log, cycle members named), and refuses state-after equal to before lifecycle with no field diff as a rerun unchanged
+change: resolve the dependencies contradiction: remove depends_on_instances from IDENTITY with an acyclicity proof, or delete dependencies from step 4
+change: note check requires cause and state-after tokens from the record, not only instance and stuck ids
