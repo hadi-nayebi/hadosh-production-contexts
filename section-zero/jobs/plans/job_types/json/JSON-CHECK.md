@@ -1,6 +1,6 @@
 ---
 type_id: JSON-CHECK
-title: "JSON-CHECK"
+title: "Independent JSON check incl empty-play"
 group: json
 subgroup: readiness
 version: 1
@@ -9,7 +9,7 @@ kind: atomic
 children: []
 owner: lane
 role: builder
-default_lane: Execute
+default_lane: builder
 ready_when: "submitted JSON write"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on same scope"
 do_not_pick_when: "held_on input missing, frozen span, maker would review own work"
@@ -26,7 +26,9 @@ film_or_system: film
 skills_to_load: []
 standards_groups: [structure, visual]
 instance_fill: [objective, source, scope, target_files, target_paths]
+compartment: video
 info_flow: "assets+PDF->JSON"
+deliverables: [{name: output, prove: "check_types.py exit 0"}]
 git_schema_override: {}
 written_by: Noema
 instance_id: ""

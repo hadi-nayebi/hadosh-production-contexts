@@ -1,6 +1,6 @@
 ---
 type_id: MG-EFFECT
-title: "MG-EFFECT"
+title: "Effect preset pulse/halo/glow/mask"
 group: asset
 subgroup: tldr
 version: 1
@@ -25,7 +25,9 @@ film_or_system: system
 skills_to_load: []
 standards_groups: [visual]
 instance_fill: [objective, source, scope, target_files, target_paths]
+compartment: video
 info_flow: "PDF->assets"
+deliverables: [{name: output, prove: "check_types.py exit 0"}]
 git_schema_override: {}
 written_by: Noema
 instance_id: ""

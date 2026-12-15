@@ -1,6 +1,6 @@
 ---
 type_id: OPS-INFRA-REPAIR
-title: "OPS-INFRA-REPAIR"
+title: "Infra repair/provisioning"
 group: ops
 subgroup: readiness
 version: 1
@@ -26,7 +26,9 @@ film_or_system: system
 skills_to_load: []
 standards_groups: []
 instance_fill: [objective, source, scope, target_files, target_paths]
+compartment: video
 info_flow: "system->ops"
+deliverables: [{name: output, prove: "check_types.py exit 0"}]
 git_schema_override: {}
 written_by: Noema
 instance_id: ""

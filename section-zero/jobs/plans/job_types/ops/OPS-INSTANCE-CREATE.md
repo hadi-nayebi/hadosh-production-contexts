@@ -1,6 +1,6 @@
 ---
 type_id: OPS-INSTANCE-CREATE
-title: "OPS-INSTANCE-CREATE"
+title: "Create instances readiness recompute"
 group: ops
 subgroup: readiness
 version: 1
@@ -26,7 +26,9 @@ film_or_system: system
 skills_to_load: []
 standards_groups: []
 instance_fill: [objective, source, scope, target_files, target_paths]
+compartment: video
 info_flow: "system->ops"
+deliverables: [{name: output, prove: "check_types.py exit 0"}]
 git_schema_override: {}
 written_by: Noema
 instance_id: ""
@@ -67,3 +69,5 @@ Instance front matter; producer outputs for depends_on; unit transcript/PDF cont
 Subject instance_id change. Trailers Job-Type:OPS-INSTANCE-CREATE@v1 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
 ## 6. Failure
 Checker refusal fix once, second FAILED cause. Kill at 20 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.
+
+invalidation_check: on source change, every dependent of old version invalidated and remade against new version; named check inside instance-create.

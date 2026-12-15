@@ -1,6 +1,6 @@
 ---
 type_id: PDF-SEG-CONTEXT
-title: "PDF-SEG-CONTEXT"
+title: "Segment context pack"
 group: pdf
 subgroup: readiness
 version: 1
@@ -26,7 +26,9 @@ film_or_system: film
 skills_to_load: []
 standards_groups: [transcript, visual]
 instance_fill: [objective, source, scope, target_files, target_paths]
+compartment: unit
 info_flow: "transcript->PDF"
+deliverables: [{name: output, prove: "check_types.py exit 0"}]
 git_schema_override: {}
 written_by: Noema
 instance_id: ""
