@@ -1,16 +1,17 @@
-# AB-BUILD v3 deep review r3 — Noema, 2026-12-15 wake1258
+# AB-BUILD v3 deep review r3 — Noema, 2026-12-15 queueO1
 type: AB-BUILD v3
-method: whole type file read fresh after r-792; ab_checks.py fetched from muse/sz-jobs, --selftest 16/16 exit 0, planted note run below. Every r2 change is addressed in v3: role lead present, variant-count sizing, CANCELLED fork refuses close, build record read by ab_checks build, base sha256 proof, steps sum 1+2+0+3+1+1=8 equals estimate 8, note non-whitespace grep.
-step 1: claim on fresh head with claimed_by and claimed_at committed before work, gated on AB-SPEC DONE at the source sha with no other build open for the same spec.
-step 2: mint one AB-FORK child per variant named in the spec, each scoped to its own fork, and count minted children against the spec variant list before waiting so a missing child is fixed now.
-step 3: wait HELD on children outside the kill clock; a BLOCKED fork keeps the parent HELD and a CANCELLED or INVALIDATED fork refuses close until a replacement fork for that variant is DONE.
-step 4: read each fork score record and write the JSON build record listing every spec variant exactly once with fork path and numeric score plus base_sha256.
-step 5: run ab_checks build over children count, variants against spec, every child DONE, record scores and base unchanged, submitting only on exit 0.
-step 6: seal with readback at the remote head and the lead inbox note; the parent never writes a variant and never picks, that is AB-PICK.
-deliverable 1: ab_checks build — planted-fail: selftest refuses one-of-three forks, CANCELLED sibling, non-numeric score and changed base exit 3, but cmd_build never opens the fork paths or compares record scores with the fork score records, so an invented numeric score and a fork path that does not exist pass as long as the children are DONE.
-deliverable 2: base unchanged by sha256sum -c — planted-fail: the same digest is already recomputed inside ab_checks build, so this bash -c echo check is redundant, and its echo prefix is the pattern r-788 flagged in AB-FORK.
-deliverable 3: hq note non-whitespace grep — planted-fail: a note containing only the letter x passed exit 0 run, so the submit note proves nothing about variants, scores or base.
-standards: structure S1 injected; one-variable isolation is now genuinely checked by the base sha256 recompute in ab_checks build, not decoration as in r2.
-deps: AB-SPEC produces variants, metric and decision rule at sha, AB-FORK children produce fork scores, AB-PICK consumes the build record and recomputes the winner from its scores.
+method: whole type file read fresh at head 10afcd84 (claim n-1783 0e72845a first), ab_checks.py read whole, selftest 16/16 exit 0, planted inputs run for real with exit codes below. All four r2 changes landed: role lead present, children counted against spec variants with CANCELLED refused, build record read for every variant with numeric score, base sha256 proof, steps 1+2+0+3+1+1=8 matching estimated_minutes 8, note non-whitespace grep. What remains is that the record the checker trusts is still self-reported.
+step 1: claim on fresh head writing claimed_by and claimed_at before work is right, and role lead now lets lane mapping pick this composite type.
+step 2: mint one AB-FORK child per spec variant scoped to its own fork with objective variant name, count minted children against the spec list before waiting, sized up to four variants with more raising the estimate at mint.
+step 3: wait HELD on children with kill clock excluding the wait, BLOCKED fork keeps parent HELD and CANCELLED or INVALIDATED fork refuses close until a replacement fork is DONE, all now enforced by ab_checks build.
+step 4: read each fork score record and write the JSON build record listing every spec variant once with fork path and numeric score plus base_sha256 in three minutes, but no check reads the fork score records step 4 claims to read.
+step 5: run ab_checks build over children count, record variants, numeric scores and base sha256 unchanged, submit only on exit 0, and the checker does refuse one-of-three forks and a cancelled sibling in its selftest.
+step 6: seal final commit with stamp, readback at remote head and one-line lead inbox note, steps sum eight matching the estimate in bucket 10 with kill at 20.
+deliverable 1: ab_checks build — planted-fail: good three-variant build passed exit 0, but rewriting every score to 999 and every fork path to nowhere/does-not-exist.json also passed exit 0, and a NaN score passed exit 0, because fork files and child score records are never opened and is_score accepts NaN; a shrunk two-variant spec with two children also passed exit 0 since the spec file itself is not sha-pinned in the check.
+deliverable 2: base unchanged sha256sum — planted-fail: changing the base file content refused exit 3 in ab_checks build and the sha256sum deliverable reads the real file, so base isolation is genuinely proved, the one deliverable with no hole found.
+deliverable 3: hq submit note grep non-whitespace — planted-fail: whitespace-only note refused exit 1 fixing r2, but a note containing only the letter x passed exit 0, so the closing note can announce a build that never happened.
+standards: structure S1 injected whole; one-variable isolation is now read by the base sha256 check, but variant scores have no standard-backed proof until fork records are read.
+deps: AB-SPEC produces the spec variants metric and decision rule at sha, AB-FORK produces each variant fork and score, AB-PICK consumes the build record scores.
 verdict: change
-change: pin record scores and fork paths to the fork score records each AB-FORK sealed, since AB-PICK recomputes the winner from these numbers and today they are self-reported; drop the redundant bash -c echo sha256 deliverable or fold it into ab_checks, and give the note required keys naming variants and base_sha256
+change: ab_checks build opens each fork path, requires it to exist, and ties each record score to the AB-FORK child score record; refuse NaN and infinite scores in is_score; pin the spec file sha in the deliverable the way base_sha256 is pinned, so a shrunk spec cannot close the parent
+change: submit note check binds instance id and variant count like asset_checks note, replacing the bare non-whitespace grep that passes a one-letter note exit 0
