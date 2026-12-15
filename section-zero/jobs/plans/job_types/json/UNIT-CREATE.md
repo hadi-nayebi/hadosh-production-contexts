@@ -8,8 +8,8 @@ status: draft-for-review
 kind: atomic
 children: []
 owner: lane
-default_lane: dispatcher
-side_chats: ["dispatcher", "context", "learning"]
+default_lane: builder
+side_chats: ["builder"]  # role; each lead's lanes.yaml maps roles to its own side chats
 filter_tags: ["json", "container", "unit", "atomic", "no-input"]
 ready_when: "video.json exists"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
@@ -23,6 +23,7 @@ reviewer: "non-maker"
 review_method: "non-maker: check_all exit 0 on both files; pointer order matches unit numbers; empty-play passes"
 film_or_system: film
 skills_to_load: []
+standards_groups: ["structure"]
 instance_fill: ["scope.unit", "target_files=[video.json, unit-NN.json]", "target_paths=[/units/<n>]", "may_create_paths=[/ (unit file), /units/<n>]", "source=[video.json @sha]"]
 written_by: Ravi
 reviewed_by: ""
