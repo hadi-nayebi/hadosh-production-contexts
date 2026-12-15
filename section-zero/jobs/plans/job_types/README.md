@@ -51,16 +51,23 @@ depends_on_instances: []
 ## Git stamp schema (proposal)
 `<instance_id> <type_id>@v<version> <status> · <one-line change> · own <m> min`
 
-## Review files and the convergence gate (Ravi decision r-821 + edge exception r-828; gate 2026-12-15 17:25)
+## Review files and the risk gate (Hadi 2026-12-15 18:23/18:25; supersedes the 17:25 PRIOR/EDGE-only gate)
 A type review is `_reviews/<TYPE>-<ravi|noema>-r<N>.md` and must pass `review_check.py <review> <type>`.
-Round 1 change lines are free-form: `change: (k) <defect>, because <planted command> exit <n>`.
-Round N≥2 (an earlier review of the same type by the same reviewer exists): a change verdict is valid only
-if EVERY change line carries one of two marks, each with the planted command and its exit code:
-- `change: (k) PRIOR r<M>-<j>: <why still unfixed / regressed>, <command> exit <n>` — the j-th change line of
-  round M (counted in order) is still reproducing.
-- `change: (k) EDGE <TYPE>: <how the other type's output or check breaks against this one>, <command> exit <n>`
-  — a broken edge between two catalog types (consumer names no producer, one's output fails the other's check).
-Any other line is a new hole on an already-reviewed type and is refused (`f-converge`): park it in
-`_plan_jobs/HARDENING.md` as a plan job. Accept = prior lines fixed + no regression. Accept verdicts and round 1
-are unaffected. Reviews that existed when the gate landed are listed in `_reviews/.convergence_baseline` and
-grandfathered. Audit of the 30 latest Noema reviews on Ravi types: `_plan_jobs/CONVERGENCE_AUDIT_20261215.md`.
+Hunting for problems is legitimate review work in every round. What decides whether a finding blocks is its value.
+Every `change:` line of a change/reject verdict, in any round, carries a risk score, a reason and the planted run:
+`change: (k) <defect>, <planted command> exit <n>, risk L<1-5>xI<1-5>=<score> why: <reason, 3+ words>`
+- **L (likelihood)** that a real instance hits it in normal production: honest workers, real files.
+  Adversarial unicode/decoration/forged-negation forms are **L1** unless a named real producer emits them.
+- **I (impact)** if it does: 5 wrong data reaches live/approved · 4 wrong verdict or merge · 3 job stalls or must
+  redo · 2 noisy failure caught by another check · 1 cosmetic.
+- **Bar: `RISK_BAR = 9`** in `review_check.py`. A change line below the bar is refused: park it in
+  `_plan_jobs/HARDENING.md` with its score. A change verdict therefore needs at least one line ≥ 9; an L1 finding can
+  never block (1×5=5). `L×I` must equal the written score.
+- `PRIOR r<M>-<j>:` / `EDGE <TYPE>:` marks are optional context and are validated when present (cited line must
+  exist; an EDGE names another catalog type).
+- Accept verdicts are unaffected. Reviews listed in `_reviews/.convergence_baseline` (files that existed when a gate
+  landed) are grandfathered. Selftest: `python3 review_check.py --selftest`.
+- **When to stop** is Ravi's supervisor call (Hadi 18:25): keep fixing while fixes are categorically useful; send
+  the set for approval when they become categorically less useful. The returns curve (above-bar share and mean
+  score per round) and the proposed stop signal are in `_plan_jobs/FINDING_QUALITY_20261215.md`; the earlier audit
+  is `_plan_jobs/CONVERGENCE_AUDIT_20261215.md`.

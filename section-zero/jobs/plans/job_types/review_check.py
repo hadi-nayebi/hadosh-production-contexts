@@ -4,8 +4,8 @@ between review waves, announced in the inbox first (Noema gate attack 2026-12-15
 
   review_check_v2.py <review.md> <type.md>   exit 0 = deep enough, 3 = refused (reasons named)
   review_check_v2.py --selftest
-  (f) round N>=2 change lines must be `change: (k) PRIOR r<M>-<j>: ...` or `change: (k) EDGE <TYPE>: ...`
-      with an exit code (r-821/r-828); new holes go to _plan_jobs/HARDENING.md
+  (f) every change line carries `risk L<1-5>xI<1-5>=<score>` >= RISK_BAR (9), `why:` and an exit code
+      (Hadi 18:23); lower-value findings go to _plan_jobs/HARDENING.md with their score
   review_check.py <review.md> <type.md> --require-claim   also refuse without a claim.py lock (opt-in)
   review_check_v2.py --impact [reviews_dir]  run over every current review vs its type (via ASSIGNMENT group)
 
@@ -163,19 +163,24 @@ def check(review, typ, catalog=None):
     return errs
 
 
-# ---------------------------------------------------------------- (f) convergence gate
-# Ravi decision 2026-12-15 14:32 (r-821) + edge exception 15:08 (r-828); gate 17:25.
-# Round N>=2 (an earlier review of the same type by the same reviewer exists next to this one):
-# a change verdict is valid only if EVERY change line is marked
-#   change: (k) PRIOR r<M>-<j>: ...   prior round M's j-th change line is still unfixed/regressed,
-#                                     with its planted command and exit code in the line
-#   change: (k) EDGE <TYPE>: ...      another catalog type's output/check breaks against this one,
-#                                     with the proving command and exit code in the line
-# Anything else is a new hole on an already-reviewed type: it goes to _plan_jobs/HARDENING.md
-# as a plan job, not into the verdict. Round 1 and accept verdicts are unaffected. Reviews that
-# existed when the gate landed are listed in _reviews/.convergence_baseline and grandfathered.
+# ---------------------------------------------------------------- (f) risk gate (supersedes the 17:25 PRIOR/EDGE-only gate)
+# Hadi 2026-12-15 18:23: hunting for problems is legitimate review work; what decides is each finding's value —
+# how likely it is to hit a real job and how bad it is. No hard stop on rounds; a bar on which problems get fixed.
+# Every change line of a change/reject verdict (any round) carries
+#   risk L<1-5>xI<1-5>=<score>  why: <short reason>     and the planted command's exit code.
+#   L = likelihood a real instance hits it in normal production (honest workers, real files).
+#       Adversarial unicode/decoration/negation forms are L1 unless a named real producer emits them.
+#   I = impact if it does: 5 wrong data reaches live/approved, 4 wrong verdict or merge,
+#       3 job stalls or must redo, 2 noisy failure caught by another check, 1 cosmetic.
+# A change line must score >= RISK_BAR; anything lower goes to _plan_jobs/HARDENING.md with its score
+# (so an L1 finding can never block, 1x5=5). PRIOR r<M>-<j>: / EDGE <TYPE>: marks stay optional context and are
+# validated when present. Reviews listed in _reviews/.convergence_baseline (files that existed when a gate
+# landed) are grandfathered.
+RISK_BAR = 9
 REV_NAME = re.compile(r"^([A-Z0-9]+(?:-[A-Z0-9]+)+)-(ravi|noema)-r(\d+)\.md$")
 MARK = re.compile(r"^change:\s*(?:\(\d+\)\s*)?(?:PRIOR\s+r(\d+)-(\d+)\s*:|EDGE\s+([A-Z0-9]+(?:-[A-Z0-9]+)+)\s*:)(.*)$")
+RISK = re.compile(r"\brisk\s+L([1-5])\s*[x\u00d7*]\s*I([1-5])\s*=\s*(\d+)", re.I)
+WHY = re.compile(r"\bwhy:\s*(\S+(?:\s+\S+){2,})", re.I)
 EXIT = re.compile(r"\bexits?\s*\[?\d", re.I)
 
 
@@ -190,6 +195,12 @@ def baseline(rdir):
         return set()
 
 
+def risk_of(line):
+    """(L, I, score) or None."""
+    m = RISK.search(line)
+    return (int(m.group(1)), int(m.group(2)), int(m.group(3))) if m else None
+
+
 def convergence_errors(review, text, tid, catalog=None):
     name = os.path.basename(review)
     m = REV_NAME.match(name)
@@ -197,40 +208,50 @@ def convergence_errors(review, text, tid, catalog=None):
         return []
     rtid, who, n = m.group(1), m.group(2), int(m.group(3))
     rdir = os.path.dirname(os.path.abspath(review))
+    if name in baseline(rdir):
+        return []
+    v = re.search(r"^verdict:\s*(accept|change|reject)\s*$", text, re.M)
+    if not v or v.group(1) == "accept":
+        return []
     priors = {}
     for f in os.listdir(rdir):
         pm = REV_NAME.match(f)
         if pm and pm.group(1) == rtid and pm.group(2) == who and int(pm.group(3)) < n:
             priors[int(pm.group(3))] = os.path.join(rdir, f)
-    if not priors or name in baseline(rdir):
-        return []
-    v = re.search(r"^verdict:\s*(accept|change|reject)\s*$", text, re.M)
-    if not v or v.group(1) == "accept":
-        return []
     cat = catalog if catalog is not None else set(assignment())
     errs = []
     for i, line in enumerate(change_lines(text), 1):
+        r = risk_of(line)
+        if not r:
+            errs.append(("f-risk", f"change line {i}: no `risk L<1-5>xI<1-5>=<score>` — score likelihood x impact"))
+        else:
+            L, I, sc = r
+            if L * I != sc:
+                errs.append(("f-risk", f"change line {i}: risk L{L}xI{I}={sc} — arithmetic is {L * I}"))
+            elif sc < RISK_BAR:
+                errs.append(("f-risk", f"change line {i}: risk {sc} < bar {RISK_BAR} — park it in "
+                                       f"_plan_jobs/HARDENING.md with its score, not a change line"))
+        if not WHY.search(line):
+            errs.append(("f-risk", f"change line {i}: no `why:` (>=3 words) explaining the likelihood and impact"))
+        if not EXIT.search(line):
+            errs.append(("f-risk", f"change line {i}: no planted command exit code"))
         mm = MARK.match(line)
         if not mm:
-            errs.append(("f-converge", f"change line {i}: new hole in round {n} (not PRIOR r<M>-<j>: or EDGE <TYPE>:) "
-                                       f"— park it in _plan_jobs/HARDENING.md as a plan job (r-821)"))
             continue
-        if not EXIT.search(mm.group(4)):
-            errs.append(("f-converge", f"change line {i}: marked line has no planted command exit code"))
         if mm.group(3):
             et = mm.group(3)
             if et == (tid or rtid):
-                errs.append(("f-converge", f"change line {i}: EDGE must name another type, not {et}"))
+                errs.append(("f-risk", f"change line {i}: EDGE must name another type, not {et}"))
             elif cat and et not in cat:
-                errs.append(("f-converge", f"change line {i}: EDGE {et} is not a catalog type"))
+                errs.append(("f-risk", f"change line {i}: EDGE {et} is not a catalog type"))
             continue
         pm_, pj = int(mm.group(1)), int(mm.group(2))
         if pm_ not in priors:
-            errs.append(("f-converge", f"change line {i}: PRIOR r{pm_} — no earlier {rtid}-{who}-r{pm_}.md"))
+            errs.append(("f-risk", f"change line {i}: PRIOR r{pm_} — no earlier {rtid}-{who}-r{pm_}.md"))
             continue
         plines = change_lines(open(priors[pm_], encoding="utf-8").read())
         if not 1 <= pj <= len(plines):
-            errs.append(("f-converge", f"change line {i}: PRIOR r{pm_}-{pj} — r{pm_} has {len(plines)} change lines"))
+            errs.append(("f-risk", f"change line {i}: PRIOR r{pm_}-{pj} — r{pm_} has {len(plines)} change lines"))
     return errs
 
 
@@ -258,7 +279,7 @@ deliverable 2: note path resolved at mint; planted-fail: note missing from the s
 standards: A5 S1
 deps: ASSET-PLAN produces the row
 verdict: change
-change: deliverable 1 must parse the file
+change: deliverable 1 must parse the file, whitespace file exit 0, risk L3xI3=9 why: honest empty render happens on crash
 """
 CAT = {"ASSET-PLAN", "REV-ROW", "SYS-LENS", "X-ONE"}
 
@@ -275,7 +296,8 @@ def selftest():
     d = tempfile.mkdtemp()
     tp = os.path.join(d, "t.md"); open(tp, "w").write(TYPE)
     ty = os.path.join(d, "ty.md"); open(ty, "w").write(TYPE_YAML)
-    acc = GOOD.replace("verdict: change\nchange: deliverable 1 must parse the file\n", "verdict: accept\n")
+    CHG = "change: deliverable 1 must parse the file, whitespace file exit 0, risk L3xI3=9 why: honest empty render happens on crash\n"
+    acc = GOOD.replace("verdict: change\n" + CHG, "verdict: accept\n")
     cases = [
         # the 7 original v1 cases
         ("good full review accepted", GOOD, tp, True),
@@ -284,7 +306,7 @@ def selftest():
         ("no planted-fail refused", GOOD.replace("planted-fail: note missing from the submit commit", "fine"), tp, False),
         ("missing structure standard refused", GOOD.replace("A5 S1", "A5"), tp, False),
         ("no deps type refused", GOOD.replace("ASSET-PLAN produces the row", "the plan"), tp, False),
-        ("change without change line refused", GOOD.replace("change: deliverable 1 must parse the file\n", ""), tp, False),
+        ("change without change line refused", GOOD.replace(CHG, ""), tp, False),
         # (a)
         ("a: wrong type_id in header refused", GOOD.replace("X-ONE", "Y-TWO"), tp, False),
         ("a: prefix-only type_id refused", GOOD.replace("X-ONE", "X-ONE-EXTRA"), tp, False),
@@ -318,18 +340,26 @@ def selftest():
     r1 = GOOD.replace("# X-ONE deep review r2", "# X-ONE deep review r1")
     open(os.path.join(cd, "X-ONE-noema-r1.md"), "w").write(r1)
     def r2(change):
-        return GOOD.replace("change: deliverable 1 must parse the file\n", change)
+        return GOOD.replace(CHG, change)
+    W = " why: real minted instance leaves it empty"
     fcases = [
-        ("f: round 2 new-hole line refused", r2("change: (1) zero-width key spelling passes, exit 0\n"), "X-ONE-noema-r2.md", False),
-        ("f: round 2 PRIOR unfixed line accepted", r2("change: (1) PRIOR r1-1: still unfixed, planted whitespace file exits 0\n"), "X-ONE-noema-r2.md", True),
-        ("f: round 2 EDGE line accepted", r2("change: (1) EDGE ASSET-PLAN: plan row it writes fails this check, exit 1\n"), "X-ONE-noema-r2.md", True),
-        ("f: round 2 PRIOR without exit code refused", r2("change: (1) PRIOR r1-1: still unfixed\n"), "X-ONE-noema-r2.md", False),
-        ("f: round 2 PRIOR to a missing line refused", r2("change: (1) PRIOR r1-5: still unfixed, exit 0\n"), "X-ONE-noema-r2.md", False),
-        ("f: round 2 EDGE naming itself refused", r2("change: (1) EDGE X-ONE: self, exit 0\n"), "X-ONE-noema-r2.md", False),
-        ("f: round 2 mixed prior + new hole refused", r2("change: (1) PRIOR r1-1: unfixed, exit 0\nchange: (2) fullwidth spelling passes, exit 0\n"), "X-ONE-noema-r2.md", False),
+        ("f: unscored change line refused", r2("change: (1) zero-width key spelling passes, exit 0\n"), "X-ONE-noema-r2.md", False),
+        ("f: round 1 unscored change line refused", GOOD.replace(CHG, "change: (1) parse the file, exit 0\n"), "X-ONE-ravi-r1.md", False),
+        ("f: score arithmetic mismatch refused", r2("change: (1) empty file passes, exit 0, risk L3xI4=9" + W + "\n"), "X-ONE-noema-r2.md", False),
+        ("f: all-below-bar change refused", r2("change: (1) fullwidth key passes, exit 0, risk L1xI4=4" + W + "\nchange: (2) curly apostrophe negation passes, exit 0, risk L2xI4=8" + W + "\n"), "X-ONE-noema-r2.md", False),
+        ("f: mixed >=9 and below-bar lines refused (low line must go to HARDENING)", r2("change: (1) empty file passes, exit 0, risk L3xI3=9" + W + "\nchange: (2) fullwidth key passes, exit 0, risk L1xI4=4" + W + "\n"), "X-ONE-noema-r2.md", False),
+        ("f: one >=9 new-hunt line accepted in round 2", r2("change: (1) empty render file passes, exit 0, risk L3xI4=12" + W + "\n"), "X-ONE-noema-r2.md", True),
+        ("f: L1 can never block (1x5=5)", r2("change: (1) homoglyph id passes, exit 0, risk L1xI5=5" + W + "\n"), "X-ONE-noema-r2.md", False),
+        ("f: scored line without why refused", r2("change: (1) empty render file passes, exit 0, risk L3xI4=12\n"), "X-ONE-noema-r2.md", False),
+        ("f: scored line without exit code refused", r2("change: (1) empty render file passes, risk L3xI4=12" + W + "\n"), "X-ONE-noema-r2.md", False),
+        ("f: x-sign variant accepted", r2("change: (1) empty render file passes, exit 0, risk L3\u00d7I4=12" + W + "\n"), "X-ONE-noema-r2.md", True),
+        ("f: PRIOR mark scored accepted", r2("change: (1) PRIOR r1-1: still unfixed, whitespace file exits 0, risk L3xI3=9" + W + "\n"), "X-ONE-noema-r2.md", True),
+        ("f: EDGE mark scored accepted", r2("change: (1) EDGE ASSET-PLAN: plan row fails this check, exit 1, risk L5xI3=15" + W + "\n"), "X-ONE-noema-r2.md", True),
+        ("f: PRIOR to a missing line refused", r2("change: (1) PRIOR r1-5: still unfixed, exit 0, risk L3xI3=9" + W + "\n"), "X-ONE-noema-r2.md", False),
+        ("f: EDGE naming itself refused", r2("change: (1) EDGE X-ONE: self, exit 0, risk L3xI3=9" + W + "\n"), "X-ONE-noema-r2.md", False),
         ("f: round 2 accept verdict unaffected", acc, "X-ONE-noema-r2.md", True),
-        ("f: round 1 unmarked change unaffected", GOOD, "X-ONE-ravi-r1.md", True),
-        ("f: grandfathered round 2 unaffected", r2("change: (1) zero-width key spelling passes, exit 0\n"), "X-ONE-noema-r3.md", "base"),
+        ("f: round 1 scored change accepted", GOOD, "X-ONE-ravi-r1.md", True),
+        ("f: grandfathered unscored review unaffected", r2("change: (1) zero-width key spelling passes, exit 0\n"), "X-ONE-noema-r3.md", "base"),
     ]
     for label, txt, fname, want in fcases:
         rp = os.path.join(cd, fname); open(rp, "w").write(txt)

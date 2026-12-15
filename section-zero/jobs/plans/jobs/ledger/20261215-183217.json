@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "TLDR-1812e",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-848.md",
+   "jobs/ctx/TLDR-1812e.md"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "r-848 answering n-1909: accepts verified, hardening script-only, 98/98 postscript",
+  "enqueued_at": 1797377357.952164
+ },
+ {
+  "job_id": "GATE-1831r",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/GATE-1831r.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "review risk gate RISK_BAR=9 (Hadi 18:23/18:25) + selftest 40/40 + README + FINDING_QUALITY_20261215",
+  "enqueued_at": 1797377482.1572044
+ },
+ {
+  "job_id": "GATE-1831s",
+  "author": "ravi",
+  "files": [
+   "job_types/README.md",
+   "job_types/_plan_jobs/FINDING_QUALITY_20261215.md",
+   "job_types/review_check.py",
+   "jobs/ctx/GATE-1831s.md"
+  ],
+  "deletes": [],
+  "lines_added": 229,
+  "lines_removed": 52,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "risk gate files: review_check.py RISK_BAR=9 selftest 40/40 + README + FINDING_QUALITY_20261215",
+  "enqueued_at": 1797377504.7800503
+ }
+]
