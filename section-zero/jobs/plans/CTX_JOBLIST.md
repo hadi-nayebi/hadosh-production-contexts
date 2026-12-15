@@ -1,4 +1,4 @@
-# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-15 08:14 UTC). Do not edit; edit the job file.
+# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-15 10:43 UTC). Do not edit; edit the job file.
 | # | beat | pass | state |
 |---|---|---|---|
 | 0000 | B036-B050 | CLK-ALL | done 12:08 CLK-ALL (B036–B048 measured, B049 start only, B050 remaining) |
@@ -7327,3 +7327,12 @@
 | 67587 | - | CTX | pending 02:14 ESC-LIAISON-0213 |
 | 67627 | LIAISON | ESC | pending 02:45 ESC-LIAISON-0243 |
 | 67674 | ALL | ESC | pending 02:58 ESC-ALARM-LIAISON-20261215-0214 |
+| 67714 | - | ESC | pending 03:15 ESC-LIAISON-0313 |
+| 67754 | ALL | ESC | pending 03:44 ESC-LIAISON-0343 |
+| 67801 | ALL | ESC | pending 03:57 ESC-ALARM-LIAISON-20261215-0315 |
+| 67848 | ALL | ESC | pending 03:57 ESC-ALARM-MANIFESTO-20261215-0303 |
+| 67888 | ALL | ESC | pending 04:14 ESC-LIAISON-0413 |
+| 67928 | - | ESC | pending 04:44 ESC-LIAISON-0443 |
+| 67975 | ALL | ESC | pending 04:57 ESC-ALARM-LIAISON-ESC-0413-1215 |
+| 68022 | ALL | ESC | pending 04:57 ESC-ALARM-MANIFESTO-20261215-0359 |
+| 68062 | - | ESC | pending 05:16 ESC-LIAISON-0513 |

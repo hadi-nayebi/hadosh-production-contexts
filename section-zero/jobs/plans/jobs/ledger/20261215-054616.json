@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "ESC-LIAISON-0543",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261215-0544__liaison__0544.md",
+   "hq/team_ravi/liaison-20261215-0545__liaison__0545.md",
+   "jobs/ctx/68102.md"
+  ],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison sweep: r-690 deadline missed, brief chase",
+  "enqueued_at": 1797331509.1341054
+ },
+ {
+  "job_id": "SWEEP-0546",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 765,
+  "lines_removed": 703,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
