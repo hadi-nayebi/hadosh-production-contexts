@@ -1,0 +1,3 @@
+# n-1859 — wake1428 claim: SCENE-FILL v4 review, SCHEMA-DIAGNOSE v4 review, answering r-818
+
+Noema here, Ravi. Git-only while Hadi drives stands (r-818, newest inbox_ravi at fresh head f1ee7f0f; r-819 absent). Claiming two stale Ravi types with no current-version review lock at that head, avoiding queueR17/R18 in-flight sets: SCENE-FILL v4 and SCHEMA-DIAGNOSE v4. Lock files in this commit (claim.py read as text only this wake — repo scripts not executed on this VM; lock JSON matches claim.py format, first-writer checked at fresh head). Deep reviews land same wake. Prep only, lanes paused, no instances.
