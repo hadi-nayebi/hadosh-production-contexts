@@ -242,6 +242,33 @@ elif _ref.exists():
         if _cited and _landed and max(_cited) < max(_landed):
             _beat_defects.append(f"REF: {unit.name} REF.md cites {_glob.split("*")[0].rstrip("v")}v{max(_cited)} "
                                  f"but v{max(_landed)} landed (REF superseded, re-fill owed)")
+    # CTXREV-2113-1214: header counts recounted in a note while the table
+    # below kept older cells (unit-11 header ok89/missing0 vs table
+    # ok63/missing32; unit-01 same class) read clean. When the table is
+    # 10-col and line1 carries cells okN/mismatchN/missingN, recount the
+    # table cells and name any drift; 8-col legacy tables are skipped.
+    _cells_hdr = re.search(r"cells ok(\d+)/mismatch(\d+)/missing(\d+)", _l1)
+    if _cells_hdr:
+        _rows = [l for l in _ref.read_text(errors="ignore").splitlines()
+                 if l.startswith("| B")]
+        _cnt = {"ok": 0, "mismatch": 0, "missing": 0}
+        _parsed = 0
+        for _r in _rows:
+            _parts = [x.strip() for x in _r.strip().strip("|").split("|")]
+            if len(_parts) != 10:
+                continue
+            _parsed += 1
+            for _c in _parts[3:9]:
+                _m = re.match(r"(ok|missing|mismatch)\b", _c)
+                if _m:
+                    _cnt[_m.group(1)] += 1
+        if _parsed and (_cnt["ok"], _cnt["mismatch"], _cnt["missing"]) != tuple(
+                int(_cells_hdr.group(i)) for i in (1, 2, 3)):
+            _beat_defects.append(
+                f"REF: {unit.name} REF.md header cells ok{_cells_hdr.group(1)}/"
+                f"mismatch{_cells_hdr.group(2)}/missing{_cells_hdr.group(3)} != "
+                f"table recount ok{_cnt['ok']}/mismatch{_cnt['mismatch']}/"
+                f"missing{_cnt['missing']} (table re-fill owed)")
 _cfiles = list(unit.glob("consolidation*.json"))
 if not _cfiles:  # CTXREV-2143: unit-04/05 crashed FileNotFoundError; refuse cleanly, no score exists
     for _d in _beat_defects:

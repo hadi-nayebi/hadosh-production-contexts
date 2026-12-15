@@ -587,11 +587,15 @@ def esc_claim_gate(text, now=None):
     pending ESC*/GATE-ESC* row whose deadline is <=15 min away (or past)
     with claimed_by empty refuses the commit -- stamping a new deadline
     on it is refused until claimed_by names who owns it. Claimed rows,
-    far-deadline rows and non-ESC rows pass. Returns refusal str or ''."""
+    far-deadline rows and non-ESC rows pass. GATE-ESCACK-GHOST-2043 (61492):
+    pending ack-debt rows with ack_owner==lane pass -- owner is named and the
+    row is queue-claimable; forcing claimed_by recreates the claimed-no-agent
+    ghost. Returns refusal str or ''."""
     rid = fmval(text, 'id')
     if not (rid.startswith('ESC-') or rid.startswith('GATE-ESC-')): return ''
     if fmval(text, 'status') != 'pending': return ''
     if fmval(text, 'claimed_by').strip(' "'): return ''
+    if fmval(text, 'ack_owner').strip(' "') and fmval(text, 'ack_owner').strip(' "') == fmval(text, 'lane').strip(' "'): return ''
     m = re.search(r'(\d{4}-\d{2}-\d{2} \d{2}:\d{2})', fmval(text, 'deadline'))
     if not m: return ''
     dl = datetime.datetime.strptime(m.group(1), '%Y-%m-%d %H:%M')
@@ -607,9 +611,12 @@ def test_esc_claim_gate():
     far = bad.replace('04:40', '06:40')
     past = bad.replace('04:40', '04:10')
     nonesc = bad.replace('ESC-X-1', 'FIX-X-1')
+    ack = bad.replace('status: pending', 'status: pending\nlane: main\nack_owner: main\nclaimed_by: ""')
+    ackbad = ack.replace('ack_owner: main', 'ack_owner: context')
     ok = bool(esc_claim_gate(bad, now)) and bool(esc_claim_gate(past, now)) \
         and not esc_claim_gate(claimed, now) and not esc_claim_gate(far, now) \
-        and not esc_claim_gate(nonesc, now)
+        and not esc_claim_gate(nonesc, now) and not esc_claim_gate(ack, now) \
+        and bool(esc_claim_gate(ackbad, now))
     print('ESC-CLAIM-GATE planted bad/past refused, claimed/far/nonesc pass:', 'PASS' if ok else 'FAIL')
     return ok
 
@@ -991,7 +998,7 @@ def main(argv):
     try:
         import claim_gate as _cg
         _scope_rows={int(os.path.basename(_f)[:-3]) for _f in files if re.match(r'\d+\.md$',os.path.basename(_f))}
-        _pend = _cg.gate_landed_pending(scope_rows=_scope_rows, scope_jobs={job_id}) + _cg.gate_verdict_pending(scope_rows=_scope_rows) + _cg.gate_dup_review() + _cg.gate_expired_handoff(scope_rows=_scope_rows)  # audit70: expired dl in commit set refuses (gate existed audit68, no commit path called it; 11772/13811/13864/14443/15108)
+        _pend = _cg.gate_landed_pending(scope_rows=_scope_rows, scope_jobs={job_id}) + _cg.gate_verdict_pending(scope_rows=_scope_rows) + _cg.gate_dup_review() + _cg.gate_expired_handoff(scope_rows=_scope_rows) + _cg.gate_dup_terminal(scope_rows=_scope_rows)  # audit70 + GATE-DUP-TERMINAL-2113 61981 scoped: expired dl in commit set refuses (gate existed audit68, no commit path called it; 11772/13811/13864/14443/15108)
     except Exception as _e:
         _pend = [f'landed/verdict-pending gate unreadable: {_e}']
     if _pend:

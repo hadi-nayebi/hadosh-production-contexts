@@ -246,6 +246,49 @@ def gate_dup_review(plans=None):
     return errs
 
 
+def _check_tokens(txt):
+    stop={'the','a','an','or','and','by','in','on','of','to','via','both','shows','show','named','cited','est'}
+    return {t for t in re.findall(r'[a-z][a-z0-9]*', (txt or '').lower()) if t not in stop and len(t)>1}
+
+def gate_dup_terminal(plans=None, scope_rows=None):
+    """GATE-DUP-TERMINAL-2113 (61981, audit138): 61223 DASH-TERM-2031 and
+    61767 DASH-TERM-1927-R carried the same terminal check for 59073 eff-no;
+    61223 beat B047 (frozen B041-B048) made it queue-invisible while STRATEGY
+    listed it ESC-UNCLAIMED. Refuse: (a) two OPEN terminal rows (TERM in id,
+    status pending/claimed/running; parked = merged, excluded) whose
+    normalized check tokens overlap Jaccard>=0.55 (61223/61767 pair = 0.68;
+    exact-normalized is the 1.0 case); (b) an open TERM row tagged with a
+    frozen beat B041-B048 (GEN work, queue-invisible). Scoped to the commit's
+    rows when scope_rows given, so unrelated pile dups never block a lane."""
+    import os, glob
+    plans = plans or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    rows=[]
+    for f in sorted(glob.glob(os.path.join(plans,'jobs','ctx','*.md'))):
+        if not re.match(r'\d+\.md$', os.path.basename(f)): continue
+        txt=open(f,errors='ignore').read(4000)
+        fm=txt.split('---')[1] if txt.startswith('---') and txt.count('---')>=2 else ''
+        rid=int(os.path.basename(f)[:-3])
+        def g(k):
+            m=re.search(rf'^{k}:\s*"?([^"\n]+)',fm,re.M); return m.group(1).strip() if m else ''
+        if 'TERM' not in g('id'): continue
+        if g('status') not in ('pending','claimed','running'): continue
+        rows.append(dict(row=rid,id=g('id'),beat=g('beat'),check=g('check'),target=g('target_file')))
+    errs=[]
+    for r in rows:
+        if scope_rows is not None and r['row'] not in scope_rows: continue
+        m=re.match(r'B0(4[1-8])\b', r['beat'] or '')
+        if m:
+            errs.append(f"dup-terminal REFUSED: row {r['row']} {r['id']} beat {r['beat']} is frozen B041-B048 (queue-invisible GEN/terminal work; retag beat GEN)")
+    for i,a in enumerate(rows):
+        for b in rows[i+1:]:
+            if scope_rows is not None and a['row'] not in scope_rows and b['row'] not in scope_rows: continue
+            ta,tb=_check_tokens(a['check']),_check_tokens(b['check'])
+            if not ta or not tb: continue
+            jac=len(ta&tb)/len(ta|tb)
+            if jac>=0.55:
+                errs.append(f"dup-terminal REFUSED: rows {a['row']} {a['id']} + {b['row']} {b['id']} same terminal check (token Jaccard {jac:.2f}>=0.55; park/merge one behind the other, one terminal row owns the check)")
+    return errs
+
 def gate_review_pick(rows, plans=None):
     """CTXREV-1313: proof-hold rows (L-488) stay done-unreviewed WITH a
     review effective block, so oldest-first review picking re-reviews the
@@ -808,5 +851,13 @@ if __name__=="__main__":
         e36=gate_history_fresh(_td5,now_str="2026-12-13 10:42")
         open(_td5+"/context/completeness_history.jsonl","a").write('{"t":"2026-12-13 10:13","overall":55.2}\n')
         e37=gate_history_fresh(_td5,now_str="2026-12-13 10:42")
+    with _tf.TemporaryDirectory() as _td6:
+        os.makedirs(_td6+"/jobs/ctx")
+        _chk='check: "Noema done60>=10 or overflow rows claimed by teamwork/dispatcher AND REF stale<7/14, both in a dashboard snapshot by 21:30 EST"\n'
+        open(_td6+"/jobs/ctx/61223.md","w").write('---\nid: DASH-TERM-2031\nstatus: pending\nbeat: B047\ntarget_file: "plans/hq/FLAGS.md"\n'+_chk+'---\n')
+        open(_td6+"/jobs/ctx/61767.md","w").write('---\nid: DASH-TERM-1927-R\nstatus: claimed\nbeat: GEN\ntarget_file: "plans/context/reports/DASH-TERM-1927.md"\ncheck: "dashboard snapshot shows Noema done60>=10 or named overflow rows claimed by teamwork/dispatcher, AND REF stale<7/14 (via 61445), both cited"\n---\n')
+        open(_td6+"/jobs/ctx/61999.md","w").write('---\nid: DASH-TERM-OTHER\nstatus: pending\nbeat: GEN\ncheck: "slot machine lever chrome render scores eight of ten on phone"\n---\n')
+        e38=gate_dup_terminal(_td6); e39=gate_dup_terminal(_td6,scope_rows={61999})
+    print("dup-terminal planted:", "FAIL as required" if len(e38)==2 and "61223" in str(e38) and "61767" in str(e38) else f"FAIL {e38}", "| distinct-check good:", "PASS" if not e39 else f"FAIL {e39}")
     print("history-fresh planted stale:", "FAIL as required" if e36 else "PASS BUG", e36, "| appended good:", "PASS" if not e37 else f"FAIL {e37}")
-    sys.exit(0 if e36 and not e37 and len(e34)==3 and not e35 and len(e32)==1 and not e33 and e30 and not e31 and e28 and not e29 and e26 and not e27 and not e27b and e27c and len(e27d)==1 and e21 and e22 and e23 and _partial and e24 and not e25 and e19 and not e20 and e15 and e17 and not e18 and not e16 and e13 and not e14 and e11 and not e12 and e and not e2 and e3 and not e4 and e5 and not e6 and not e9 and not e10 and e7 and not e8 and not id_ok('f"X"') else 1)
+    sys.exit(0 if len(e38)==2 and not e39 and e36 and not e37 and len(e34)==3 and not e35 and len(e32)==1 and not e33 and e30 and not e31 and e28 and not e29 and e26 and not e27 and not e27b and e27c and len(e27d)==1 and e21 and e22 and e23 and _partial and e24 and not e25 and e19 and not e20 and e15 and e17 and not e18 and not e16 and e13 and not e14 and e11 and not e12 and e and not e2 and e3 and not e4 and e5 and not e6 and not e9 and not e10 and e7 and not e8 and not id_ok('f"X"') else 1)

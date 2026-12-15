@@ -1,0 +1,75 @@
+[
+ {
+  "job_id": "FILM-U04-B048-DOT-LEGIBLE-R",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "lines_added": 2,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "TLDR-2057 5 row repairs backlog5",
+  "enqueued_at": 1797300425.1149096
+ },
+ {
+  "job_id": "ESC-LIAISON-2114",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/61934.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison 2113 sweep n-1611..1614 brief",
+  "enqueued_at": 1797300929.977321
+ },
+ {
+  "job_id": "SYNC-MERGE-2122",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/20595.md",
+   "jobs/ctx/48419.md",
+   "jobs/ctx/58659.md",
+   "jobs/ctx/61492.md"
+  ],
+  "lines_added": 52,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2122",
+  "author": "ravi",
+  "files": [
+   "context/CTX_RUN.md",
+   "context/claim_gate.py",
+   "context/consolidation_check.py",
+   "context/jobcommit.py",
+   "hq/team_ravi/context-20261214-2120__context__2120.md",
+   "hq/team_ravi/dispatcher-20261214-2120__dispatcher__2120.md",
+   "hq/team_ravi/learning-20261214-2120-2__learning__2120.md",
+   "hq/team_ravi/learning-20261214-2120__learning__2120.md"
+  ],
+  "lines_added": 137,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    69420,
+    70414
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 8 drifted text files"
+ }
+]
