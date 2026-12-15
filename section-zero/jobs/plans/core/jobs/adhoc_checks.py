@@ -63,8 +63,9 @@ VALUE_OPTS = {
 # ruby -e / perl -e / php -r are code; ruby -r and perl -m/-M load pinned-
 # by-name libraries, so they are inline-class too. php -R/-F/-B/-E take code.
 INLINE_OPTS = {
-    "python": set("mc"), "node": set("ep"), "bun": set("e"),
-    "ruby": set("er"), "perl": set("eE"), "php": set("rRFBE"),
+    "python": set("mc"),
+    "ruby": set("erI"), "perl": set("eEIMm"), "php": set("rRFBE"),
+    "node": set("ep" "r"), "bun": set("er"),
     "lua": set("e"), "rscript": set("e"), "osascript": set("e"),
     "groovy": set("e"), "tclsh": set(), "deno": set("e"),
     "pwsh": set("c"), "powershell": set("c"),
@@ -94,6 +95,30 @@ WRAPPER_VALUE = {
     "setsid": (set(), set(), None),
     "flock": (set("wE"), {"--timeout", "--conflict-exit-code"}, "lockfile"),
     "unbuffer": (set("p"), set(), None),
+    # r9: unshare/setpriv were outside the scan list and hid python3 -m.
+    "unshare": (set(), {"--map-user", "--map-group", "--map-users",
+                        "--map-groups", "--setuid", "--setgid",
+                        "--mount-proc", "--propagation"}, None),
+    "setpriv": (set(), {"--reuid", "--regid", "--groups", "--securebits",
+                        "--bounding-set", "--inh-caps", "--ambient-caps",
+                        "--pdeathsig", "--dumpable", "--selinux-label",
+                        "--apparmor-profile"}, None),
+    "nsenter": (set("t"), {"--target", "--wd", "--setuid", "--setgid"}, None),
+    "systemd-run": (set("pE"), {"--property", "--setenv", "--unit",
+                                "--description", "--working-directory",
+                                "--uid", "--gid"}, None),
+    "chroot": (set(), {"--userspec", "--groups"}, "lockfile"),
+    "fakeroot": (set("lib"), {"--lib"}, None),
+    "watch": (set("n"), {"--interval"}, None),
+    "bwrap": (set(), {"--bind", "--ro-bind", "--dev-bind", "--tmpfs",
+                      "--proc", "--dev", "--setenv", "--chdir", "--uid",
+                      "--gid", "--hostname", "--seccomp", "--file",
+                      "--bind-data", "--ro-bind-data", "--symlink",
+                      "--dir", "--remount-ro", "--perms", "--size"}, None),
+    "firejail": (set(), set(), None),
+    "proot": (set("bqRSw"), {"--bind", "--rootfs", "--cwd"}, None),
+    "capsh": (set(), {"--uid", "--gid", "--groups", "--caps", "--inh",
+                      "--addamb"}, None),
 }
 WRAPPERS = set(WRAPPER_VALUE) | {"busybox"}
 
@@ -115,10 +140,17 @@ def _skip_wrapper(name, argv, i):
         if tok == "--":
             j += 1
             break
-        if name == "env" and re.match(r"^[A-Za-z_][\w]*=", tok):
-            j += 1
-            continue
-        if name == "sudo" and re.match(r"^[A-Za-z_][\w]*=", tok):
+        if re.match(r"^[A-Za-z_][\w]*=", tok) and name in ("env", "sudo"):
+            # r9: env PYTHONPATH=evil shadowed a pinned script import.
+            # Code-search / loader / PATH assignments refuse outright.
+            var = tok.split("=", 1)[0]
+            if var in ("PYTHONPATH", "PYTHONHOME", "PYTHONSTARTUP",
+                       "NODE_PATH", "NODE_OPTIONS", "PERL5LIB", "PERLLIB",
+                       "PERL5OPT", "RUBYLIB", "RUBYOPT", "LD_PRELOAD",
+                       "LD_LIBRARY_PATH", "DYLD_INSERT_LIBRARIES",
+                       "DYLD_LIBRARY_PATH", "AWKPATH", "AWKLIBPATH",
+                       "LUA_PATH", "LUA_CPATH", "PATH", "BASH_ENV", "ENV"):
+                return f"{argv[i]} {var}= (code-search environment)"
             j += 1
             continue
         if tok.startswith("--"):
@@ -196,7 +228,8 @@ def _interpreter_form(name, argv, i):
         if tok.startswith("--"):
             opt = tok[2:].split("=", 1)[0]
             if opt in ("eval", "module", "command", "print", "source",
-                       "run", "execute"):
+                       "run", "execute", "require", "import", "loader",
+                       "experimental-loader", "preload"):
                 return f"{argv[i]} --{opt}"
             if "=" not in tok and opt in (
                     "require", "import", "loader", "input-type", "conditions",
@@ -311,6 +344,20 @@ def command_scan(argv):
             return _awk_form(argv, i), tokens
         if name in INTERPRETERS:
             return _interpreter_form(name, argv, i), tokens
+        # r9: close the whole command position beyond the named wrapper
+        # list — an unknown bare system command that takes a command
+        # (unshare/setpriv class) cannot hide an interpreter module/
+        # inline form later in argv. Scan any later interpreter/
+        # wrapper/awk/runner token that carries options.
+        for k in range(i + 1, len(argv)):
+            kn = _name(argv[k])
+            if kn in INTERPRETERS | AWKS | RUNNERS | WRAPPERS and \
+                    k + 1 < len(argv) and argv[k + 1].startswith("-"):
+                bad, sub = command_scan(argv[k:])
+                if bad:
+                    return bad, tokens + sub
+                tokens.append(argv[k])
+                break
         return None, tokens
     return "(empty command)", tokens
 
@@ -330,13 +377,22 @@ def file_sha(path):
 
 def referenced_files(cmd):
     """File paths CMD references: absolute/relative path tokens, known
-    file extensions, or tokens that exist as files. Bare command names
-    and plain pattern args (grep a/b) are not file references."""
+    file extensions, tokens that exist as files, and attached or
+    separate -f/--file/--exec references (r9: awk -fpatterns and
+    grep -q -fpatfile sealed with the pattern/program file unpinned;
+    a -f value is a file whatever its name). Bare command names and
+    plain pattern args (grep a/b) are not file references."""
     refs = []
-    for tok in shlex.split(cmd):
+    toks = shlex.split(cmd)
+    for idx, tok in enumerate(toks):
         t = tok
-        m = re.match(r"^--?[A-Za-z][\w-]*=(.+)$", tok) or \
+        if tok in ("-f", "--file", "--exec") and idx + 1 < len(toks):
+            refs.append(toks[idx + 1]); continue
+        m = re.match(r"^--(?:file|exec)=(.+)$", tok) or \
             re.match(r"^-f(.+)$", tok)
+        if m:
+            refs.append(m.group(1)); continue
+        m = re.match(r"^--?[A-Za-z][\w-]*=(.+)$", tok)
         if m and ("/" in m.group(1) or m.group(1).lower().endswith(FILE_EXT)):
             t = m.group(1)
         elif "=" in tok and "/" in tok and not re.match(r"^[A-Za-z_][\w]*=", tok):
@@ -349,7 +405,6 @@ def referenced_files(cmd):
                 or os.path.isfile(t)):
             refs.append(t)
     return refs
-
 
 def cmd_proof(a):
     deliverable, cmd, pin = a["deliverable"], a["proof_cmd"], a["proof_sha256"]
@@ -527,6 +582,35 @@ def selftest():
         open(awkprog, "w").write("/hello/{found=1} END{exit !found}\n")
         check("awk -f pinned program accepted (r8 honest)",
               run(f"awk -f {awkprog}", pinned=f"{awkprog}:{file_sha(awkprog)}"), 0)
+        # Noema AD-HOC r9: wrappers outside the list, preload/module
+        # load, code-search env, attached -f file references
+        for form in ("unshare -r python3 -m evilmod",
+                     "setpriv --clear-groups python3 -m evilmod",
+                     "nsenter -t 1 python3 -m evilmod",
+                     f"node --require evilmod {content}",
+                     f"node -r evilmod {content}",
+                     f"perl -Iperllib -MEvilmod {content}",
+                     f"env PYTHONPATH=evil python3 {content}",
+                     f"env NODE_PATH=evil node {content}",
+                     "awk -fpatterns",
+                     "grep -q -fpatfile",
+                     "grep -q --file=patfile",
+                     "grep -q -f patfile"):
+            check(f"r9 form refused: {form}",
+                  run(form, pinned=f"{content}:{file_sha(content)}",
+                      target=gibberish), 3)
+        check("unshare -r grep proof accepted (r9 honest)",
+              run("unshare -r grep -q hello"), 0)
+        check("setpriv grep proof accepted (r9 honest)",
+              run("setpriv --clear-groups grep -q hello"), 0)
+        patfile = os.path.join(d, "patfile")
+        open(patfile, "w").write("hello\n")
+        check("grep -f pinned pattern file accepted (r9 honest)",
+              run(f"grep -q -f{patfile}",
+                  pinned=f"{patfile}:{file_sha(patfile)}"), 0)
+        check("awk -fattached pinned program accepted (r9 honest)",
+              run(f"awk -f{awkprog}",
+                  pinned=f"{awkprog}:{file_sha(awkprog)}"), 0)
         check("size-only proof refused", run("test -s"), 3)
         check("bare true refused", run("true"), 3)
         check("shell operator refused", run("grep -q hello | cat"), 3)

@@ -591,19 +591,20 @@ _KEY_PREFIX = (r"^\s*(?:>\s*)*(?:#{1,6}\s+)?"
                r"(?:[-*+]\s+(?:\[[ xX]\]\s+)?|\d+[.)]\s+|\[[ xX]\]\s+)?\s*")
 _KEY_LINE = re.compile(
     _KEY_PREFIX +
-    r"(?:\*\*|__|\`|\"|')?(" + _KEY_NAME + r")(?:\*\*|__|\`|\"|')?\s*[:=\uff1a]\s*(.*?)\s*$")
+    r"(?:\*\*|__|~~|\*|_|\`|\"|')?(" + _KEY_NAME + r")(?:\*\*|__|~~|\*|_|\`|\"|')?\s*[:=\uff1a]\s*(.*?)\s*$")
 _KEY_LINE_BOLD_SEP = re.compile(
     _KEY_PREFIX +
     r"(?:\*\*|__)(" + _KEY_NAME + r")\s*[:=\uff1a]\s*(?:\*\*|__)\s*(.*?)\s*$")
 _KEY_LINE_TABLE = re.compile(
-    r"^\s*(?:>\s*)*\|\s*(?:\*\*|__|\`|\"|')?(" + _KEY_NAME +
-    r")(?:\*\*|__|\`|\"|')?\s*\|\s*(.*?)\s*\|?\s*$")
+    r"^\s*(?:>\s*)*\|\s*(?:\*\*|__|~~|\*|_|\`|\"|')?(" + _KEY_NAME +
+    r")(?:\*\*|__|~~|\*|_|\`|\"|')?\s*\|\s*(.*?)\s*\|?\s*$")
 _KEY_LINE_TABLE_BARE = re.compile(
-    r"^\s*(?:\*\*|__|\`|\"|')?(" + _KEY_NAME +
-    r")(?:\*\*|__|\`|\"|')?\s*\|\s*(.*?)\s*\|\s*$")
+    r"^\s*(?:\*\*|__|~~|\*|_|\`|\"|')?(" + _KEY_NAME +
+    r")(?:\*\*|__|~~|\*|_|\`|\"|')?\s*\|\s*(.*?)\s*\|\s*$")
 
 def _fold_key(raw):
-    k = re.sub(r"[- ]+", "_", raw.casefold())
+    # AD-HOC r9: _input_ / *input* / ~~input~~ fold to input.
+    k = re.sub(r"[- ]+", "_", raw.casefold()).strip("_*~`\"'")
     # IMG-GENERATE r10: review-score: 7 beside score: 9 is a second score.
     return "score" if k == "review_score" else k
 
@@ -1273,7 +1274,7 @@ def blend_header(path):
         return True, "blend header (plain or compressed) ok; object readback is the HELD blend_checks gate"
     return False, "not a .blend (no BLENDER header, not gzip/zstd-compressed)"
 
-def note(path, instance, keys, words=None, equal=None, source_host_from=None, fit_from=None, no_failed=False, forbid=None, score_min=None):
+def note(path, instance, keys, words=None, equal=None, source_host_from=None, fit_from=None, no_failed=False, forbid=None, score_min=None, exact_keys=False):
     # Noema r3-r5 (IMG-FIND, VID-EDIT, VID-BLENDER-RENDER): a one-letter or whitespace note passed.
     if not os.path.isfile(path) or os.path.getsize(path) == 0: return False, f"missing or empty {path}"
     # AD-HOC r8: a capitalised/indented line whose stripped lower-case key
@@ -1281,6 +1282,23 @@ def note(path, instance, keys, words=None, equal=None, source_host_from=None, fi
     # next) refuses; _dup_key folds case/indent/markdown for every key.
     dup = _dup_key(path)
     if dup: return False, f"duplicate key: {dup} (last-wins parsing hides the first value)"
+    if exact_keys:
+        # AD-HOC r9: extra winner/status/verdict/lifecycle lines sealed
+        # beside the bound shape_record/submit note. Exact key set:
+        # instance plus required/equal/score keys, every non-empty
+        # line a key line, nothing else.
+        allowed = {"instance"} | {_fold_key(k) for k in keys} | \
+            {_fold_key(k) for k, _v in (equal or [])} | \
+            {_fold_key(k) for k, _v in (score_min or [])}
+        if source_host_from is not None: allowed.add("source_host")
+        if fit_from is not None: allowed.add("fit")
+        key_lines = _key_lines(path)
+        raw_lines = [l for l in open(path, encoding="utf-8") if l.strip()]
+        if len(raw_lines) != len(key_lines):
+            return False, "note carries a non-key line (exact key set refused)"
+        extra = [raw for folded, raw, _v in key_lines if folded not in allowed]
+        if extra:
+            return False, f"note extra key {extra[0]!r} outside exact key set {sorted(allowed)}"
     # BEAT-CHOREO-ADD r5: reviewer_verdict/reviewer_run in the maker note
     # passed; --forbid names keys that must not appear (any case/indent).
     bad = _forbidden_key(path, forbid or [])
@@ -1655,6 +1673,58 @@ def arg_all(a, name):
     # once (a.index finds the first), so `--numeric lead_s:0:0.5` given second
     # was silently ignored and 3.0 s lead silence passed. Every repeat applies.
     return [a[i + 1] for i, x in enumerate(a) if x == name and i + 1 < len(a)]
+
+
+def selftest_adhoc_r9(t, d):
+    # AD-HOC r9: exact key set, markdown-variant duplicates, FAILED
+    # outcome lines, negated positive result.
+    shape = os.path.join(d, "shape_r9.md")
+    good_shape = ("instance: I-1\ninput: evidence file at sha\n"
+                  "output: deliverable file proven here\n"
+                  "proof: adhoc proof exit 0 corrupted refused\n")
+    open(shape, "w").write(good_shape)
+    t(note(shape, "I-1", ["input", "output", "proof"],
+           [("input", 3), ("output", 3), ("proof", 2)], exact_keys=True)[0],
+      "r9: honest shape_record exact keys accepted (AD-HOC r9)")
+    for extra in ("## input: FAILED nothing at all\n",
+                  "| input | FAILED nothing |\n",
+                  "- [ ] input: FAILED nothing\n",
+                  "*input*: FAILED nothing here\n",
+                  "_input_: FAILED nothing here\n",
+                  "~~input~~: FAILED nothing here\n",
+                  "input\uff1aFAILED nothing here\n",
+                  "winner: me\n", "status: FAILED\n",
+                  "verdict: FAILED\n", "lifecycle: FAILED\n",
+                  "prose saying FAILED nothing proven\n"):
+        open(shape, "w").write(good_shape + extra)
+        t(not note(shape, "I-1", ["input", "output", "proof"],
+                   [("input", 3), ("output", 3), ("proof", 2)],
+                   exact_keys=True)[0],
+          f"r9: shape_record extra {extra.strip()!r} refused (AD-HOC r9)")
+    submit = os.path.join(d, "submit_r9.md")
+    good_submit = ("instance: I-1\nresult: deliverable done built written\n"
+                   "next: promote shape when repeated\n")
+    open(submit, "w").write(good_submit)
+    t(note(submit, "I-1", ["result", "next"], [("result", 3), ("next", 3)],
+           no_failed=True, exact_keys=True)[0],
+      "r9: honest submit note exact keys accepted (AD-HOC r9)")
+    for extra in ("## result: FAILED nothing done\n",
+                  "| result | FAILED nothing |\n",
+                  "- [ ] result: FAILED nothing\n",
+                  "*result*: FAILED nothing here\n",
+                  "verdict: FAILED\n", "lifecycle: FAILED\n",
+                  "winner: me\n", "status: FAILED\n"):
+        open(submit, "w").write(good_submit + extra)
+        t(not note(submit, "I-1", ["result", "next"],
+                   [("result", 3), ("next", 3)], no_failed=True,
+                   exact_keys=True)[0],
+          f"r9: submit extra {extra.strip()!r} refused (AD-HOC r9)")
+    open(submit, "w").write(good_submit.replace(
+        "deliverable done built written", "not done not built not written"))
+    t(not note(submit, "I-1", ["result", "next"],
+               [("result", 3), ("next", 3)], no_failed=True,
+               exact_keys=True)[0],
+      "r9: negated positive result refused (AD-HOC r9)")
 
 def selftest():
     ok = 0; n = 0
@@ -2377,6 +2447,7 @@ def selftest():
         t(not note(_blnote, "I-1", ["asset", "result", "next"], **_blkw)[0],
           f"r9: note {label} refused (BL-LIGHT-CAMERA r9)")
     selftest_fixd(t, d)
+    selftest_adhoc_r9(t, d)
     # Ravi AUD-VOICE-TAKE r4: repeated --numeric / --pattern flags must all apply
     rv = os.path.join(d, "take.rec")
     open(rv, "w").write("lufs: -16\nlead_s: 3.0\nvoice: ravi\n")
@@ -2469,7 +2540,8 @@ def main(a):
                  [tuple(x.split("=", 1)) for x in (arg(a, "--equal", str) or "").split(";") if x],
                  arg(a, "--source-host-from", str), arg(a, "--fit-from", str), "--no-failed" in a,
                  [k for k in (arg(a, "--forbid", str) or "").split(",") if k],
-                 [(x.split(":")[0], float(x.split(":")[1])) for x in (arg(a, "--score-min", str) or "").split(",") if x])
+                 [(x.split(":")[0], float(x.split(":")[1])) for x in (arg(a, "--score-min", str) or "").split(",") if x],
+                 exact_keys="--exact-keys" in a)
     else: print(__doc__); return 2
     print(("OK " if r[0] else "REFUSED ") + r[1]); return 0 if r[0] else 3
 

@@ -1,0 +1,30 @@
+[
+ {
+  "job_id": "TLDR-1645w7c",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1645w7c.md",
+   "core/jobs/adhoc_checks.py",
+   "core/jobs/asset_checks.py",
+   "core/jobs/json_checks.py",
+   "job_types/_claims/locks/AD-HOC.fix.v7.lock",
+   "job_types/_writer/specs_ravi_ad-hoc_tldr1645_fix.json",
+   "job_types/system/AD-HOC.md",
+   "jobs/ctx/TLDR-1645w7c.md"
+  ],
+  "deletes": [],
+  "lines_added": 319,
+  "lines_removed": 31,
+  "beat_bytes": {
+   "TLDR-1645w7c.md": [
+    0,
+    267
+   ]
+  },
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "AD-HOC v8 owner fix r9: command-position closure, preload/env/attached-f refusals, note exact keys, strict YAML claimed-head",
+  "enqueued_at": 1797372222.8374634
+ }
+]

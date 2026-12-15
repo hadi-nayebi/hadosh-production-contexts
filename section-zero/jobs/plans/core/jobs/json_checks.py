@@ -374,6 +374,31 @@ def _front_matter(path):
     if not lines or lines[0].strip() != '---':
         raise ValueError(f'{path}: no front matter')
     fields, dupes = {}, []
+    # AD-HOC r9: quoted and space-before-colon duplicate claimed_head /
+    # claimed_by sealed while YAML last-wins read the bogus value.
+    # Strict YAML node walk: duplicate keys at any level, in quoted,
+    # space-before-colon, flow or nested spellings, are duplicates.
+    try:
+        import yaml as _yaml
+        _fm_text = "\n".join(lines[1:next(
+            i for i in range(1, len(lines)) if lines[i].strip() == '---')])
+        def _walk(node):
+            if isinstance(node, _yaml.MappingNode):
+                seen = set()
+                for k, v in node.value:
+                    kv = getattr(k, 'value', None)
+                    if kv in seen:
+                        dupes.append(str(kv))
+                    seen.add(kv)
+                    _walk(k); _walk(v)
+            elif isinstance(node, _yaml.SequenceNode):
+                for v in node.value:
+                    _walk(v)
+        _node = _yaml.compose(_fm_text)
+        if _node is not None:
+            _walk(_node)
+    except Exception:
+        pass  # unparseable front matter refuses at the field checks
     for line in lines[1:]:
         if line.strip() == '---':
             return fields, dupes
@@ -1130,7 +1155,12 @@ def selftest():
     ijobfile(head2, at='2026-12-15T14:00')
     assert cmd_claimed_head(ijob, head2) == 1; ok += 1  # planted (r9): naive claimed_at (no timezone) refused
     # ASSET-RELINK r11: _front_matter duplicate detection folds case/indent
-    for _dup in ('  claimed_by: mallory', 'Claimed_By: mallory'):
+    for _dup in ('  claimed_by: mallory', 'Claimed_By: mallory',
+                 '"claimed_by": mallory', 'claimed_by : mallory',
+                 '"claimed_head": ' + '0' * 40,
+                 'claimed_head : ' + '0' * 40,
+                 'resolve: {a: 1, a: 2}',
+                 'scope: {unit: u1, unit: u2}'):
         ijobfile(head2)
         _txt = open(ijob).read()
         open(ijob, 'w').write(_txt.replace('\n---\n', f'\n{_dup}\n---\n'))
