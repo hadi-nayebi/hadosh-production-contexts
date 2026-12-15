@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "TLDR-2157-1214",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-2157-1214.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/RAVI_MISTAKES.md",
+   "hq/team_ravi/tldr-20261214-2207__tldr__2207.md",
+   "hq/team_ravi/tldr-20261214-2209__tldr__2209.md",
+   "jobs/ctx/63490.md",
+   "jobs/ctx/63537.md",
+   "jobs/ctx/63584.md",
+   "jobs/ctx/63631.md",
+   "jobs/ctx/63678.md",
+   "jobs/ctx/63725.md",
+   "jobs/ctx/63772.md",
+   "jobs/ctx/63819.md",
+   "jobs/ctx/64007.md",
+   "jobs/ctx/64054.md",
+   "jobs/ctx/64101.md",
+   "jobs/ctx/64148.md",
+   "jobs/ctx/64195.md"
+  ],
+  "lines_added": 368,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "TLDR-2157-1214.md": [
+    0,
+    470
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "ESC recursion gate + ack-owner restore, 33 row repairs, L-876, chart2208",
+  "enqueued_at": 1797304231.7756386
+ },
+ {
+  "job_id": "SWEEP-2215",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-06/slot_v2/slot_v2.py",
+   "hq/team_ravi/converge-20261214-2207__converge__2207.md"
+  ],
+  "lines_added": 94,
+  "lines_removed": 23,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

@@ -115,14 +115,14 @@ def smoked(name, tint=(0.011, 0.011, 0.011), ecol=(0.60, 0.59, 0.57), edge=0.9, 
     nt.links.new(ad.outputs[0], b.inputs['Emission Strength'])
     return m
 
-CHROME = principled('chrome', (0.92, 0.93, 0.95), rough=0.06, metal=1.0)
-SATIN = brushed('satin', (0.66, 0.66, 0.66), rough=0.22)  # SLOT-PALETTE-U06  # SLOT-PALETTE-U06: neutral satin
-BODY = principled('body', (0.30, 0.30, 0.30), rough=0.30, metal=1.0, coat=0.6)  # SLOT-PALETTE-U06: neutral low-sat grey   # brushed/polished grey metal (iter5: reviewer said painted grey read as plastic)
-BODY_LT = principled('body_lt', (0.16, 0.16, 0.16), rough=0.36, metal=1.0, coat=0.5)  # SLOT-PALETTE-U06
+CHROME = principled('chrome', (0.68, 0.68, 0.68), rough=0.09, metal=1.0)  # SLOT-PALETTE-U06-R PALETTE-FIX-chrome-dark-bands-side-lift: neutral chrome, dark bands come from studio ramp below
+SATIN = brushed('satin', (0.48, 0.48, 0.48), rough=0.26)  # SLOT-PALETTE-U06  # SLOT-PALETTE-U06: neutral satin
+BODY = principled('body', (0.21, 0.21, 0.21), rough=0.34, metal=0.88, coat=0.5, emit=0.020, ecol=(0.50, 0.50, 0.50))  # SLOT-PALETTE-U06-R: top to mid light-grey; faint neutral lift so right side reads dark grey, not black  # SLOT-PALETTE-U06: neutral low-sat grey   # brushed/polished grey metal (iter5: reviewer said painted grey read as plastic)
+BODY_LT = principled('body_lt', (0.13, 0.13, 0.13), rough=0.38, metal=0.88, coat=0.4, emit=0.014, ecol=(0.50, 0.50, 0.50))  # SLOT-PALETTE-U06
 GRAPH = principled('graphite', (0.038, 0.038, 0.038), rough=0.45, metal=0.3)  # SLOT-PALETTE-U06
 CAV = principled('cavity', (0.012, 0.012, 0.014), rough=0.7)
-REEL = principled('reel', (0.048, 0.048, 0.048), rough=0.55, metal=0.0, coat=0.15)  # SLOT-PALETTE-U06
-REELRIM = principled('reelrim', (0.073, 0.073, 0.073), rough=0.35, metal=0.6)  # SLOT-PALETTE-U06
+REEL = principled('reel', (0.026, 0.026, 0.026), rough=0.55, metal=0.0, coat=0.15)  # SLOT-PALETTE-U06-R: deliberately dark drums, not washed mid-grey  # SLOT-PALETTE-U06
+REELRIM = principled('reelrim', (0.050, 0.050, 0.050), rough=0.35, metal=0.6)  # SLOT-PALETTE-U06
 WORD = principled('word', (0.95, 0.95, 0.95), rough=0.3, emit=0.9, ecol=(1, 1, 1))
 KNOB = principled('knob', (0.42, 0.012, 0.014), rough=0.10, coat=1.0, spec=0.7)   # iter8: glossy red ball like ref4
 GLASS = glass_mat()
@@ -132,10 +132,10 @@ def smoke_glass():
     m = bpy.data.materials.new('smokegl'); m.use_nodes = True; nt = m.node_tree
     for n in list(nt.nodes): nt.nodes.remove(n)
     out = nt.nodes.new('ShaderNodeOutputMaterial'); mix = nt.nodes.new('ShaderNodeMixShader')
-    tr = nt.nodes.new('ShaderNodeBsdfTransparent'); tr.inputs['Color'].default_value = (0.25, 0.25, 0.25, 1)  # SLOT-PALETTE-U06: neutral smoke tint
-    gl = nt.nodes.new('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value = 0.02
+    tr = nt.nodes.new('ShaderNodeBsdfTransparent'); tr.inputs['Color'].default_value = (0.40, 0.40, 0.40, 1)  # SLOT-PALETTE-U06-R: let the vertical smoked gradient read through  # SLOT-PALETTE-U06: neutral smoke tint
+    gl = nt.nodes.new('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value = 0.055  # SLOT-PALETTE-U06-R: softer smoked-glass reflection, no hard diagonal streak
     lw = nt.nodes.new('ShaderNodeLayerWeight'); lw.inputs['Blend'].default_value = 0.12
-    ad = nt.nodes.new('ShaderNodeMath'); ad.operation = 'ADD'; ad.inputs[1].default_value = 0.06
+    ad = nt.nodes.new('ShaderNodeMath'); ad.operation = 'ADD'; ad.inputs[1].default_value = 0.10  # faint edge reflection floor
     nt.links.new(lw.outputs['Fresnel'], ad.inputs[0]); nt.links.new(ad.outputs[0], mix.inputs['Fac'])
     nt.links.new(tr.outputs[0], mix.inputs[1]); nt.links.new(gl.outputs[0], mix.inputs[2]); nt.links.new(mix.outputs[0], out.inputs['Surface'])
     return m
@@ -150,18 +150,34 @@ def backglow(name, col=(0.62, 0.60, 0.56), strength=0.55):  # SLOT-PALETTE-U06: 
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree
     for n in list(nt.nodes): nt.nodes.remove(n)
     out = nt.nodes.new('ShaderNodeOutputMaterial'); em = nt.nodes.new('ShaderNodeEmission'); em.inputs['Color'].default_value = (*col, 1)
-    tc = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping')
-    mp.inputs['Location'].default_value = (-0.5, -0.62, 0); mp.inputs['Scale'].default_value = (1.0, 2.6, 1)
-    nt.links.new(tc.outputs['Generated'], mp.inputs['Vector'])
-    ln = nt.nodes.new('ShaderNodeVectorMath'); ln.operation = 'LENGTH'; nt.links.new(mp.outputs['Vector'], ln.inputs[0])
+    # SLOT-PALETTE-U06-R: soft VERTICAL smoked gradient (bright top -> deep bottom) + faint edge band;
+    # replaces the radial wedge whose hard diagonal split read as a CG gradient tell.
+    tc = nt.nodes.new('ShaderNodeTexCoord'); sp = nt.nodes.new('ShaderNodeSeparateXYZ')
+    nt.links.new(tc.outputs['Generated'], sp.inputs[0])
     mr = nt.nodes.new('ShaderNodeMapRange'); mr.interpolation_type = 'SMOOTHSTEP'
-    mr.inputs['From Min'].default_value = 0.0; mr.inputs['From Max'].default_value = 0.75
-    mr.inputs['To Min'].default_value = strength; mr.inputs['To Max'].default_value = 0.0
-    nt.links.new(ln.outputs['Value'], mr.inputs['Value']); nt.links.new(mr.outputs['Result'], em.inputs['Strength'])
+    mr.inputs['From Min'].default_value = 0.0; mr.inputs['From Max'].default_value = 1.0
+    mr.inputs['To Min'].default_value = strength * 0.30; mr.inputs['To Max'].default_value = strength
+    nt.links.new(sp.outputs['Z'], mr.inputs['Value'])
+    def _edge(out):
+        inv = nt.nodes.new('ShaderNodeMath'); inv.operation = 'SUBTRACT'; inv.inputs[0].default_value = 1.0
+        nt.links.new(out, inv.inputs[1])
+        mn = nt.nodes.new('ShaderNodeMath'); mn.operation = 'MINIMUM'
+        nt.links.new(out, mn.inputs[0]); nt.links.new(inv.outputs[0], mn.inputs[1]); return mn.outputs[0]
+    _ex = nt.nodes.new('ShaderNodeMath'); _ex.operation = 'MULTIPLY'; _ex.inputs[1].default_value = 3.0
+    nt.links.new(_edge(sp.outputs['X']), _ex.inputs[0])
+    _mn = nt.nodes.new('ShaderNodeMath'); _mn.operation = 'MINIMUM'
+    nt.links.new(_ex.outputs[0], _mn.inputs[0]); nt.links.new(_edge(sp.outputs['Z']), _mn.inputs[1])
+    _em = nt.nodes.new('ShaderNodeMapRange'); _em.interpolation_type = 'SMOOTHSTEP'
+    _em.inputs['From Min'].default_value = 0.0; _em.inputs['From Max'].default_value = 0.10
+    _em.inputs['To Min'].default_value = strength * 0.80; _em.inputs['To Max'].default_value = 0.0
+    nt.links.new(_mn.outputs[0], _em.inputs['Value'])
+    _ad = nt.nodes.new('ShaderNodeMath'); _ad.operation = 'ADD'
+    nt.links.new(mr.outputs['Result'], _ad.inputs[0]); nt.links.new(_em.outputs['Result'], _ad.inputs[1])
+    nt.links.new(_ad.outputs[0], em.inputs['Strength'])
     nt.links.new(em.outputs[0], out.inputs['Surface'])
     return m
-HDRGLOW = backglow('hdrglow', col=(0.62, 0.60, 0.56), strength=0.13)  # SLOT-PALETTE-U06
-BELLYGLOW = backglow('bellyglow', col=(0.62, 0.60, 0.56), strength=0.085)  # SLOT-PALETTE-U06  # SLOT-PALETTE-U06
+HDRGLOW = backglow('hdrglow', col=(0.60, 0.59, 0.58), strength=0.34)  # SLOT-PALETTE-U06
+BELLYGLOW = backglow('bellyglow', col=(0.60, 0.59, 0.58), strength=0.26)  # SLOT-PALETTE-U06-R: lower panel gains smoked depth, not a black void  # SLOT-PALETTE-U06  # SLOT-PALETTE-U06
 REDPTR = principled('redptr', (0.6, 0.02, 0.02), rough=0.2, emit=9.0, ecol=(1.0, 0.08, 0.04))   # iter7: brighter payline
 
 def link(o, m):
@@ -231,16 +247,19 @@ ramp = nt.nodes.new('ShaderNodeValToRGB')
 nt.links.new(tc.outputs['Generated'], sep.inputs[0]); nt.links.new(sep.outputs['Z'], ramp.inputs['Fac'])
 cr = ramp.color_ramp
 cr.elements[0].position = 0.0; cr.elements[0].color = (0.01, 0.01, 0.012, 1)
-cr.elements[1].position = 1.0; cr.elements[1].color = (0.38, 0.38, 0.38, 1)  # SLOT-PALETTE-U06: neutral studio
+cr.elements[1].position = 1.0; cr.elements[1].color = (0.20, 0.20, 0.20, 1)  # SLOT-PALETTE-U06-R: top reflection mid light-grey, not blown white
 e = cr.elements.new(0.52); e.color = (0.02, 0.022, 0.026, 1)
-e = cr.elements.new(0.60); e.color = (2.3, 2.3, 2.3, 1)  # SLOT-PALETTE-U06: neutral softbox band   # bright horizon softbox band -> long chrome highlight
-e = cr.elements.new(0.70); e.color = (0.12, 0.125, 0.14, 1)
+e = cr.elements.new(0.565); e.color = (0.008, 0.008, 0.008, 1)  # SLOT-PALETTE-U06-R: near-black reflection band below the softbox
+e = cr.elements.new(0.60); e.color = (2.0, 2.0, 2.0, 1)  # SLOT-PALETTE-U06-R: neutral softbox band -> long chrome highlight
+e = cr.elements.new(0.645); e.color = (0.010, 0.010, 0.010, 1)  # SLOT-PALETTE-U06-R: near-black reflection band above the softbox (chrome alternates bright/dark like refs 1/4)
+e = cr.elements.new(0.70); e.color = (0.16, 0.16, 0.16, 1)
+e = cr.elements.new(0.78); e.color = (0.025, 0.025, 0.025, 1)  # SLOT-PALETTE-U06-R: second dark band before the mid-grey top
 # iter8: Blender's bundled studio HDRI added to glossy rays so chrome reflects a real studio (long bevel highlights)
 hdri = nt.nodes.new('ShaderNodeTexEnvironment')
 hdri.image = bpy.data.images.load(os.path.join(os.path.dirname(bpy.app.binary_path), '4.2', 'datafiles', 'studiolights', 'world', 'studio.exr'))
 hmp = nt.nodes.new('ShaderNodeMapping'); hmp.inputs['Rotation'].default_value = (0, 0, math.radians(float(os.environ.get('SLOT_HDRI_ROT', 200))))
 nt.links.new(tc.outputs['Generated'], hmp.inputs['Vector']); nt.links.new(hmp.outputs['Vector'], hdri.inputs['Vector'])
-hmix = nt.nodes.new('ShaderNodeMixRGB'); hmix.blend_type = 'ADD'; hmix.inputs['Fac'].default_value = float(os.environ.get('SLOT_HDRI', 0.45))  # SLOT-PALETTE-U06: less HDRI colour cast, chrome highlights stay
+hmix = nt.nodes.new('ShaderNodeMixRGB'); hmix.blend_type = 'ADD'; hmix.inputs['Fac'].default_value = float(os.environ.get('SLOT_HDRI', 0.22))  # SLOT-PALETTE-U06-R: less HDRI wash so dark chrome bands survive  # SLOT-PALETTE-U06: less HDRI colour cast, chrome highlights stay
 nt.links.new(ramp.outputs['Color'], hmix.inputs['Color1']); nt.links.new(hdri.outputs['Color'], hmix.inputs['Color2'])
 nt.links.new(hmix.outputs['Color'], studio.inputs['Color']); studio.inputs['Strength'].default_value = 1.0
 mixw = nt.nodes.new('ShaderNodeMixShader')
@@ -259,8 +278,11 @@ def arrow(o, tip, r, m, head=3.0, hl=None):
     bpy.ops.mesh.primitive_cone_add(radius1=r * head, depth=hl, vertices=32, location=tip - d * hl / 2)
     c = bpy.context.object; c.rotation_mode = 'QUATERNION'; c.rotation_quaternion = d.to_track_quat('Z', 'Y'); link(c, m); smooth(c, 50)
 
+AXIS_OBJS = []
 for d in ((1, 0, 0), (0, 1, 0), (0, 0, 1)):
+    _before = set(bpy.data.objects)
     arrow(O, O + Vector(d) * 1.75, AXR, AXM, head=2.5, hl=0.07)
+    AXIS_OBJS.append([o for o in bpy.data.objects if o not in _before])
 
 # grid: one curve object, emission+alpha falloff by distance from origin (soft, monotonic)
 gm = bpy.data.materials.new('grid'); gm.use_nodes = True; g = gm.node_tree
@@ -483,7 +505,7 @@ fn.links.new(ftc.outputs['Object'], fsc.inputs['Vector']); fn.links.new(fsc.outp
 fn.links.new(fmr.outputs['Result'], fmx.inputs['Fac']); fn.links.new(ftr.outputs[0], fmx.inputs[1]); fn.links.new(fdf.outputs[0], fmx.inputs[2])
 fn.links.new(fmx.outputs[0], fo.inputs['Surface'])
 bpy.ops.mesh.primitive_plane_add(size=4.4, location=(0, 0.1, 0.0005)); fl = bpy.context.object; fl.name = 'floor'; link(fl, fm); fl.parent = M
-fdf.inputs['Color'].default_value = (0.011, 0.011, 0.011, 1)  # SLOT-PALETTE-U06: darker neutral floor, no bright pool   # iter8: floor just above the void so the contact shadow reads, no bright pool
+fdf.inputs['Color'].default_value = (0.028, 0.028, 0.028, 1)  # SLOT-PALETTE-U06-R: lit floor pool one step up (still dark) so black contact band reads/measures >=30% darker   # iter8: floor just above the void so the contact shadow reads, no bright pool
 # iter8: dark contact shadow hugging the plinth (ambient-occlusion blob), so the base sits ON the floor
 cm = bpy.data.materials.new('contact'); cm.use_nodes = True; cn = cm.node_tree
 for n in list(cn.nodes): cn.nodes.remove(n)
@@ -545,6 +567,44 @@ if os.environ.get('SLOT_LEVEL', '1') == '1':
     cam.constraints.clear(); _d = _TGT0 - cam.location; _hd = math.hypot(_d.x, _d.y)
     cam.rotation_euler = (math.radians(90), 0, math.atan2(_d.y, _d.x) - math.radians(90))
     cam.data.shift_y = (_LENS * (_d.z / _hd)) / 36.0 * (RW / RH if RW >= RH else 1) / (RW / RH)
+
+# SLOT-AXIS-LABELS-U06 (row 58906, Hadi 19:20 items 2-3 + 19:33 cumulative): each pull discovers ONE
+# axis and keeps it -- pull1 price (X), pull2 +carrying (Y), pull3 +time aboard (Z). A discovered axis
+# and its label take that axis colour (same sRGB values as the reel words _AXIS_COLS: X red, Y green,
+# Z blue; pairwise CIE76 dE 142/143/179, all >>20); undiscovered axes stay pale, unlabelled.
+# SLOT_AXIS_PULL=0..3 selects the accumulated state (default 3 = landed); the regroup/integration
+# row (58866) drives it per pull in the film. Palette dep 60324 is cabinet chrome/glass only and
+# explicitly keeps the slot_arrows palette, so these axis colours are already final.
+_AXIS_LABELS = [('price', (1, 0, 0), (0.92, 0.12, 0.10), 'LEFT'),
+                ('carrying', (0, 1, 0), (0.08, 0.80, 0.28), 'CENTER'),
+                ('time aboard', (0, 0, 1), (0.10, 0.32, 0.95), 'CENTER')]
+_PULL = max(0, min(3, int(os.environ.get('SLOT_AXIS_PULL', 3))))
+def _lin(c):
+    return tuple((u / 12.92 if u <= 0.04045 else ((u + 0.055) / 1.055) ** 2.4) for u in c)
+for _i, (_txt, _d, _col, _align) in enumerate(_AXIS_LABELS):
+    if _i >= _PULL:
+        continue
+    _lc = _lin(_col)
+    _am = principled('axis_%d' % _i, tuple(u * 0.25 for u in _lc), rough=0.4, emit=0.85, ecol=_lc)
+    for _o in AXIS_OBJS[_i]:
+        _o.data.materials.clear(); _o.data.materials.append(_am)
+    _tip = O + Vector(_d) * 1.75
+    # carrying (Y, depth axis): tip projects into the arrow fan, so its label sits camera-left of the tip, in front of the fan
+    _off = Vector((0.10, 0, 0.02)) if _i == 0 else Vector((0, 0, 0.14)) if _i == 2 else Vector((-1.10, -0.60, 1.00))
+    for _lname, _mat, _drop in (('shadow', principled('axis_label_shadow', (0.004, 0.004, 0.005), rough=0.9), Vector((0.012, 0, -0.012))),
+                                ('face', principled('axis_label_%d' % _i, tuple(u * 0.06 for u in _lc), rough=0.5, emit=1.1, ecol=_lc), Vector((0, 0, 0)))):
+        bpy.ops.object.text_add(); _t = bpy.context.object; _t.name = 'axis_label_%d_%s' % (_i, _lname)
+        _t.data.body = _txt; _t.data.font = font; _t.data.align_x = _align; _t.data.align_y = 'CENTER'
+        _t.data.size = float(os.environ.get('SLOT_AXIS_LABEL_SIZE', 0.28)); _t.data.extrude = 0.006
+        _t.data.bevel_depth = 0.0015; _t.data.bevel_resolution = 2; _t.data.resolution_u = 6
+        link(_t, _mat); _t.location = _tip + _off + _drop; _t.rotation_euler = cam.rotation_euler
+    if _i == 1 and _PULL >= 2:  # leader from the carrying label (void, upper-left) to the Y tip inside the fan
+        _cu = bpy.data.curves.new('axis_label_leader', 'CURVE'); _cu.dimensions = '3D'; _cu.bevel_depth = 0.008; _cu.bevel_resolution = 2
+        _sp = _cu.splines.new('POLY'); _sp.points.add(1)
+        _a = _tip + Vector((-1.10, -0.60, 1.00)) + Vector((0.62, 0, -0.02))
+        _sp.points[0].co = (*_a, 1); _sp.points[1].co = (*_tip, 1)
+        _lo = bpy.data.objects.new('axis_label_leader', _cu); sc.collection.objects.link(_lo); _cu.materials.append(_am)
+print('AXIS_LABELS pull', _PULL, [x[0] for x in _AXIS_LABELS[:_PULL]])
 
 # ---------------- animation: lever pull -> spin -> stop L to R ----------------
 sc.render.fps = 24; sc.frame_start = 1; sc.frame_end = 72
