@@ -4,6 +4,7 @@ between review waves, announced in the inbox first (Noema gate attack 2026-12-15
 
   review_check_v2.py <review.md> <type.md>   exit 0 = deep enough, 3 = refused (reasons named)
   review_check_v2.py --selftest
+  review_check.py <review.md> <type.md> --require-claim   also refuse without a claim.py lock (opt-in)
   review_check_v2.py --impact [reviews_dir]  run over every current review vs its type (via ASSIGNMENT group)
 
 Everything review_check.py v1 demanded, plus refusals that make a generic fake impossible:
@@ -256,6 +257,24 @@ def selftest():
     return 0 if ok == total else 3
 
 
+# ---------------------------------------------------------------- claim gate (opt-in)
+def claim_errors(review, typ):
+    """--require-claim: the reviewer must hold (or have released) job_types/_claims/locks/
+    <TYPE>.review.v<N>.lock, locally or in FETCH_HEAD (claim.py). Off by default."""
+    m = re.match(r"^(.+)-(ravi|noema)-r\d+\.md$", os.path.basename(review))
+    if not m:
+        return [("claim", "review filename does not name a reviewer (<TYPE>-<ravi|noema>-r<N>.md)")]
+    tid, who = m.group(1), m.group(2)
+    ver = re.search(r"^version:\s*(\d+)", open(typ, encoding="utf-8").read(), re.M)
+    ver = int(ver.group(1)) if ver else None
+    sys.path.insert(0, HERE)
+    import claim  # noqa
+    if not claim.holds(tid, "review", who, ver=ver, use_git=True, fetch=False):
+        return [("claim", f"no claim lock {tid}.review.v{ver} by {who} (local or FETCH_HEAD); "
+                          f"take it first: claim.py take {tid} review {who} <stream>")]
+    return []
+
+
 # ---------------------------------------------------------------- impact
 def impact(rdir=None):
     rdir = rdir or os.path.join(HERE, "_reviews")
@@ -297,8 +316,12 @@ if __name__ == "__main__":
         for tid, who, f, s1, e2 in res:
             print(f"{tid}\t{who}\t{f}\t{s1}\t{'PASS' if not e2 else 'FAIL'}\t" + " | ".join(f"{r}:{m}" for r, m in e2))
         sys.exit(0)
+    req = "--require-claim" in a
+    a = [x for x in a if x != "--require-claim"]
     if len(a) != 2:
         print(__doc__); sys.exit(2)
     e = check(a[0], a[1])
+    if req:
+        e += claim_errors(a[0], a[1])
     print("OK review deep enough" if not e else "REFUSED\n" + "\n".join(f"[{r}] {m}" for r, m in e))
     sys.exit(0 if not e else 3)

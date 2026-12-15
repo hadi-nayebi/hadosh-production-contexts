@@ -1,0 +1,304 @@
+#!/usr/bin/env python3
+"""Code-enforced claim gate for type work (Ravi + Noema streams wrote the same review/fix twice
+on 2026-12-15 even with prose claim files; Noema 13:08: "claim partition needs enforcement in code").
+
+  claim.py take    <TYPE> <review|fix> <ravi|noema> <stream> [--git] [--ttl MIN]
+  claim.py release <TYPE> <review|fix> <ravi|noema> <stream>
+  claim.py list    [--git]
+  claim.py holds   <TYPE> <review|fix> <ravi|noema> [--git]   exit 0 if that lead holds/held it at the current version
+  claim.py --selftest
+
+Lock = job_types/_claims/locks/<TYPE>.<kind>.v<N>.lock, N read from the type file's `version:` line,
+created with O_EXCL (first writer wins; no stream can overwrite another). Per type+kind+version, so a
+version bump frees the next round by itself.
+  exit 0 = yours   exit 3 = already held (holder printed)   exit 2 = usage / unknown type
+Expiry: a lock older than --ttl (default 30) minutes may be taken over: rename it to .expired-<ts>
+(atomic; only one contender's rename succeeds), then O_EXCL create. The takeover is printed.
+Release renames the lock to .released-<ts> (kept as the record of who did the round).
+--git: fetch muse/sz-jobs (depth 5) into ~/workspace/section-zero/repo and refuse if the OTHER lead
+holds the same lock in FETCH_HEAD (section-zero/jobs/plans/job_types/_claims/locks/) and it is not expired.
+Never calls the GitHub API. Locks reach git through context/jobcommit.py like any other file.
+"""
+import datetime as dt, json, os, re, subprocess, sys, tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+LOCKS = os.environ.get("CLAIM_LOCKS") or os.path.join(HERE, "_claims", "locks")
+REPO = os.environ.get("CLAIM_REPO") or os.path.expanduser("~/workspace/section-zero/repo")
+BRANCH = os.environ.get("CLAIM_BRANCH") or "muse/sz-jobs"
+GITDIR = os.environ.get("CLAIM_GIT_PREFIX") or "section-zero/jobs/plans/job_types/_claims/locks"
+TTL = 30
+KINDS, LEADS = ("review", "fix"), ("ravi", "noema")
+
+
+def now():
+    return dt.datetime.now(dt.timezone.utc).astimezone()
+
+
+def type_version(tid, root=None):
+    root = root or os.environ.get("CLAIM_TYPES") or HERE
+    for g in os.listdir(root):
+        p = os.path.join(root, g, f"{tid}.md")
+        if not g.startswith("_") and os.path.isfile(p):
+            m = re.search(r"^version:\s*(\d+)", open(p, encoding="utf-8").read(), re.M)
+            if m:
+                return int(m.group(1))
+    return None
+
+
+def lock_name(tid, kind, ver):
+    return f"{tid}.{kind}.v{ver}.lock"
+
+
+def parse(txt):
+    try:
+        return json.loads(txt)
+    except Exception:
+        return {}
+
+
+def age_min(info):
+    try:
+        return (now() - dt.datetime.fromisoformat(info["at"])).total_seconds() / 60
+    except Exception:
+        return 0.0
+
+
+def git_lock(name, fetch=True):
+    """Lock content held in FETCH_HEAD, or None."""
+    if fetch:
+        subprocess.run(["git", "-C", REPO, "fetch", "-q", "--depth", "5", "origin", BRANCH],
+                       capture_output=True, timeout=120)
+    r = subprocess.run(["git", "-C", REPO, "show", f"FETCH_HEAD:{GITDIR}/{name}"],
+                       capture_output=True, text=True)
+    return parse(r.stdout) if r.returncode == 0 else None
+
+
+def git_list(fetch=True):
+    if fetch:
+        subprocess.run(["git", "-C", REPO, "fetch", "-q", "--depth", "5", "origin", BRANCH],
+                       capture_output=True, timeout=120)
+    r = subprocess.run(["git", "-C", REPO, "ls-tree", "--name-only", f"FETCH_HEAD:{GITDIR}"],
+                       capture_output=True, text=True)
+    return [x for x in r.stdout.split() if x.endswith(".lock")] if r.returncode == 0 else []
+
+
+def take(tid, kind, lead, stream, use_git=False, ttl=TTL, fetch=True):
+    ver = type_version(tid)
+    if ver is None:
+        print(f"claim: unknown type {tid}"); return 2
+    name = lock_name(tid, kind, ver)
+    if use_git:
+        g = git_lock(name, fetch)
+        if g and g.get("lead") != lead and age_min(g) < ttl:
+            print(f"HELD in git {name} by {g.get('lead')}/{g.get('stream')} at {g.get('at')}"); return 3
+    os.makedirs(LOCKS, exist_ok=True)
+    path = os.path.join(LOCKS, name)
+    body = json.dumps({"type": tid, "kind": kind, "version": ver, "lead": lead, "stream": stream,
+                       "at": now().isoformat(timespec="seconds")})
+    for attempt in range(2):
+        try:
+            fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o660)
+        except FileExistsError:
+            try:
+                info = parse(open(path, encoding="utf-8").read())
+            except FileNotFoundError:
+                continue
+            if attempt == 0 and age_min(info) >= ttl:
+                # takeover under a create-only mutex, re-reading the lock inside it, so two
+                # contenders holding the same stale read can never both rename and both win
+                mtx = path + ".takeover"
+                try:
+                    if os.path.exists(mtx) and (now().timestamp() - os.path.getmtime(mtx)) > 120:
+                        os.rename(mtx, f"{mtx}.dead-{now().strftime('%Y%m%dT%H%M%S%f')}")
+                    mfd = os.open(mtx, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o660)
+                except (FileExistsError, FileNotFoundError):
+                    print(f"HELD {name} (another stream is taking it over)"); return 3
+                try:
+                    os.close(mfd)
+                    try:
+                        cur = parse(open(path, encoding="utf-8").read())
+                    except FileNotFoundError:
+                        cur = None
+                    if cur is not None:
+                        if age_min(cur) < ttl:
+                            print(f"HELD {name} by {cur.get('lead')}/{cur.get('stream')} at {cur.get('at')}")
+                            return 3
+                        os.rename(path, f"{path}.expired-{now().strftime('%Y%m%dT%H%M%S%f')}")
+                        print(f"TAKEOVER {name}: expired lock of {cur.get('lead')}/{cur.get('stream')} "
+                              f"({age_min(cur):.0f} min old)")
+                    try:
+                        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o660)
+                    except FileExistsError:
+                        print(f"HELD {name} (lost the takeover race)"); return 3
+                    with os.fdopen(fd, "w") as fh:
+                        fh.write(body + "\n")
+                    print(f"CLAIMED {path}"); return 0
+                finally:
+                    try:
+                        os.unlink(mtx)
+                    except FileNotFoundError:
+                        pass
+            print(f"HELD {name} by {info.get('lead')}/{info.get('stream')} at {info.get('at')}"); return 3
+        with os.fdopen(fd, "w") as fh:
+            fh.write(body + "\n")
+        print(f"CLAIMED {path}"); return 0
+    print(f"HELD {name} (lost the takeover race)"); return 3
+
+
+def release(tid, kind, lead, stream):
+    ver = type_version(tid)
+    path = os.path.join(LOCKS, lock_name(tid, kind, ver)) if ver else ""
+    if not path or not os.path.exists(path):
+        print("claim: nothing to release"); return 2
+    info = parse(open(path, encoding="utf-8").read())
+    if info.get("lead") != lead or info.get("stream") != stream:
+        print(f"claim: held by {info.get('lead')}/{info.get('stream')}, not yours"); return 3
+    dst = f"{path}.released-{now().strftime('%Y%m%dT%H%M%S')}"
+    os.rename(path, dst); print(f"RELEASED {dst}"); return 0
+
+
+def holds(tid, kind, lead, ver=None, use_git=True, fetch=False):
+    """True if `lead` holds (or held and released) the lock at version ver, locally or in FETCH_HEAD."""
+    ver = ver or type_version(tid)
+    if ver is None:
+        return False
+    name = lock_name(tid, kind, ver)
+    cands = []
+    if os.path.isdir(LOCKS):
+        for f in os.listdir(LOCKS):
+            if f == name or f.startswith(name + ".released-"):
+                cands.append(parse(open(os.path.join(LOCKS, f), encoding="utf-8").read()))
+    if use_git:
+        if fetch:
+            git_lock(name, fetch=True)
+        r = subprocess.run(["git", "-C", REPO, "ls-tree", "--name-only", f"FETCH_HEAD:{GITDIR}"],
+                           capture_output=True, text=True)
+        for f in r.stdout.split():
+            if f == name or f.startswith(name + ".released-"):
+                cands.append(git_lock(f, fetch=False) or {})
+    return any(c.get("lead") == lead for c in cands)
+
+
+def list_locks(use_git=False):
+    rows = []
+    if os.path.isdir(LOCKS):
+        for f in sorted(os.listdir(LOCKS)):
+            if f.endswith(".lock"):
+                i = parse(open(os.path.join(LOCKS, f), encoding="utf-8").read())
+                rows.append(("local", f, i))
+    if use_git:
+        for f in git_list(True):
+            rows.append(("git", f, git_lock(f, fetch=False) or {}))
+    for where, f, i in rows:
+        print(f"{where}\t{f}\t{i.get('lead')}/{i.get('stream')}\t{i.get('at')}\t{age_min(i):.0f}min")
+    return 0
+
+
+# ---------------------------------------------------------------- selftest
+def selftest():
+    global LOCKS, REPO, GITDIR
+    import multiprocessing as mp
+    d = tempfile.mkdtemp(dir=os.path.expanduser("~/workspace/scratch") if os.path.isdir(os.path.expanduser("~/workspace/scratch")) else None)
+    types = os.path.join(d, "types"); os.makedirs(os.path.join(types, "pdf"))
+    tf = os.path.join(types, "pdf", "X-ONE.md")
+    open(tf, "w").write("---\ntype_id: X-ONE\nversion: 2\n---\n")
+    os.environ["CLAIM_TYPES"] = types
+    LOCKS = os.path.join(d, "locks")
+    ok, total = 0, 0
+
+    def case(label, cond):
+        nonlocal ok, total
+        total += 1; ok += bool(cond); print(("PASS " if cond else "FAIL ") + label)
+
+    # 1. concurrent takes: exactly one wins (16 processes racing)
+    with mp.get_context("fork").Pool(16) as pool:
+        rcs = pool.starmap(_race, [(LOCKS, types, i) for i in range(16)])
+    case(f"16 concurrent takes -> exactly one exit 0 (got {rcs.count(0)} winners, {rcs.count(3)} held)",
+         rcs.count(0) == 1 and rcs.count(3) == 15)
+    case("second take of same type/kind/version refused exit 3",
+         take("X-ONE", "review", "noema", "s2", fetch=False) == 3)
+    case("other kind (fix) on same type is independent", take("X-ONE", "fix", "noema", "s2") == 0)
+    # 2. version bump frees
+    open(tf, "w").write("---\ntype_id: X-ONE\nversion: 3\n---\n")
+    case("version bump v2->v3 frees the next review round", take("X-ONE", "review", "noema", "s3") == 0)
+    case("v3 now held", take("X-ONE", "review", "ravi", "s4") == 3)
+    # 3. expiry takeover
+    p = os.path.join(LOCKS, lock_name("X-ONE", "review", 3))
+    info = parse(open(p).read()); info["at"] = (now() - dt.timedelta(minutes=45)).isoformat(timespec="seconds")
+    open(p, "w").write(json.dumps(info))
+    case("45-min-old lock taken over", take("X-ONE", "review", "ravi", "s5") == 0
+         and parse(open(p).read()).get("lead") == "ravi"
+         and any(".expired-" in f for f in os.listdir(LOCKS)))
+    case("fresh lock (0 min) not taken over", take("X-ONE", "review", "noema", "s6") == 3)
+    # release then holds
+    case("release by non-holder refused", release("X-ONE", "review", "noema", "s6") == 3)
+    case("release by holder ok", release("X-ONE", "review", "ravi", "s5") == 0)
+    case("released round still counts as ravi's (holds, local only)",
+         holds("X-ONE", "review", "ravi", use_git=False) and not holds("X-ONE", "review", "noema", use_git=False))
+    # 4. cross-lead git refusal (planted local git repo standing in for muse/sz-jobs FETCH_HEAD)
+    g = os.path.join(d, "git"); os.makedirs(g)
+    sub = "section-zero/jobs/plans/job_types/_claims/locks"
+    run = lambda *a: subprocess.run(["git", "-C", g, *a], capture_output=True, text=True)
+    run("init", "-q"); os.makedirs(os.path.join(g, sub))
+    open(os.path.join(g, sub, "Y-TWO.review.v1.lock"), "w").write(json.dumps(
+        {"type": "Y-TWO", "kind": "review", "version": 1, "lead": "noema", "stream": "qP3",
+         "at": now().isoformat(timespec="seconds")}))
+    run("add", "-A"); run("-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "x")
+    run("update-ref", "FETCH_HEAD", "HEAD")
+    open(os.path.join(types, "pdf", "Y-TWO.md"), "w").write("---\ntype_id: Y-TWO\nversion: 1\n---\n")
+    REPO = g
+    case("ravi take refused: noema holds it in git FETCH_HEAD",
+         take("Y-TWO", "review", "ravi", "s7", use_git=True, fetch=False) == 3)
+    case("refused git take left no local lock behind",
+         not os.path.exists(os.path.join(LOCKS, "Y-TWO.review.v1.lock")))
+    case("noema (the holder) is not refused by her own git lock",
+         take("Y-TWO", "review", "noema", "qP3", use_git=True, fetch=False) == 0)
+    case("holds() sees noema's lock in git, not ravi's",
+         holds("Y-TWO", "review", "noema", fetch=False) and not holds("Y-TWO", "review", "ravi", fetch=False))
+    # stale git lock (expired) does not block
+    open(os.path.join(g, sub, "Y-TWO.fix.v1.lock"), "w").write(json.dumps(
+        {"lead": "noema", "stream": "old", "at": (now() - dt.timedelta(minutes=90)).isoformat(timespec="seconds")}))
+    run("add", "-A"); run("-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "y")
+    run("update-ref", "FETCH_HEAD", "HEAD")
+    case("expired git lock of other lead does not block", take("Y-TWO", "fix", "ravi", "s8", use_git=True, fetch=False) == 0)
+    # concurrent takeover of one expired lock: exactly one contender wins
+    pz = os.path.join(LOCKS, lock_name("X-ONE", "fix", 3))
+    open(tf, "w").write("---\ntype_id: X-ONE\nversion: 3\n---\n")
+    open(pz, "w").write(json.dumps({"lead": "noema", "stream": "dead",
+                                    "at": (now() - dt.timedelta(minutes=60)).isoformat(timespec="seconds")}))
+    with mp.get_context("fork").Pool(12) as pool:
+        rcs = pool.starmap(_race, [(LOCKS, types, i, "fix") for i in range(12)])
+    case(f"12 concurrent takeovers of one expired lock -> exactly one winner (got {rcs.count(0)})",
+         rcs.count(0) == 1)
+    case("unknown type exit 2", take("NOPE-X", "review", "ravi", "s9") == 2)
+    print(f"claim selftest {ok}/{total}")
+    return 0 if ok == total else 1
+
+
+def _race(locks, types, i, kind="review"):
+    global LOCKS
+    LOCKS = locks; os.environ["CLAIM_TYPES"] = types
+    import io, contextlib
+    with contextlib.redirect_stdout(io.StringIO()):
+        return take("X-ONE", kind, "ravi" if i % 2 else "noema", f"s{i}", fetch=False)
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    use_git = "--git" in a
+    ttl = TTL
+    if "--ttl" in a:
+        ttl = float(a[a.index("--ttl") + 1]); del a[a.index("--ttl"):a.index("--ttl") + 2]
+    a = [x for x in a if x != "--git"]
+    if a[:1] == ["--selftest"]:
+        sys.exit(selftest())
+    if a[:1] == ["list"]:
+        sys.exit(list_locks(use_git))
+    if len(a) >= 4 and a[0] in ("take", "holds") and a[2] in KINDS and a[3] in LEADS:
+        if a[0] == "holds":
+            sys.exit(0 if holds(a[1], a[2], a[3], use_git=use_git, fetch=use_git) else 3)
+        if len(a) == 5:
+            sys.exit(take(a[1], a[2], a[3], a[4], use_git, ttl))
+    if len(a) == 5 and a[0] == "release" and a[2] in KINDS and a[3] in LEADS:
+        sys.exit(release(*a[1:5]))
+    print(__doc__); sys.exit(2)

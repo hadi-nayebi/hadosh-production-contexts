@@ -1,0 +1,120 @@
+[
+ {
+  "job_id": "TLDR-1311c",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-795.md",
+   "job_types/_claims/locks/README.md",
+   "job_types/claim.py",
+   "job_types/review_check.py",
+   "jobs/ctx/TLDR-1311c.md"
+  ],
+  "deletes": [],
+  "lines_added": 359,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "claim gate: job_types/claim.py (O_EXCL per type+kind+version, expiry, --git cross-lead), review_check --require-claim opt-in, selftest 17/17",
+  "enqueued_at": 1797358294.1674988
+ },
+ {
+  "job_id": "TLDR-1313N",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PDF-ASSEMBLE.review.v2.lock",
+   "job_types/_reviews/PDF-ASSEMBLE-ravi-r3.md",
+   "jobs/ctx/TLDR-1313N.md"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "PDF-ASSEMBLE r3 review: scene-lines emission at assembly, RAISE10/APPLY rebuild preservation named",
+  "enqueued_at": 1797358302.8197384
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0913-1215",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/68671.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 13:42 EST (62028)",
+  "enqueued_at": 1797358381.9288871
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1013-1215",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/68812.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 13:42 EST (62028)",
+  "enqueued_at": 1797358382.9541535
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1113-1215",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/68953.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 13:42 EST (62028)",
+  "enqueued_at": 1797358383.9701865
+ },
+ {
+  "job_id": "TLDR-1313u",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-796.md",
+   "jobs/ctx/TLDR-1313u.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "one joint dashboard: Noema feeds stamps, no second image",
+  "enqueued_at": 1797358402.29256
+ },
+ {
+  "job_id": "SWEEP-1314",
+  "author": "ravi",
+  "files": [
+   "hq/REQUESTS.md"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
