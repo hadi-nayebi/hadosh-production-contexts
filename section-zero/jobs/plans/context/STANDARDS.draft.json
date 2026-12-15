@@ -74,6 +74,13 @@
    "id": "V6",
    "rule": "Background belongs to the scene; the void is the background's invisible state, a JSON decision.",
    "source": "Hadi 2026-12-14 18:56"
+  },
+  {
+   "id": "V7",
+   "rule": "Unit PDF pages use a 2x2 grid: at most 4 panels per page.",
+   "key": "panels_per_page",
+   "value": 4,
+   "source": "unit PDF format of approved Units 1-5"
   }
  ],
  "structure": [

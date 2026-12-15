@@ -23,7 +23,7 @@ reviewer: "non-maker"
 review_method: "the review commit carries Hadi-Ref and the recorded score equals the one in his message"
 film_or_system: film
 skills_to_load: []
-standards_groups: ["structure"]
+standards_groups: ["transcript", "visual", "structure"]
 instance_fill: ["scope.unit", "source=[unit PDF @sha, fresh_check @sha]", "target_files=[<unit_dir>/STAMPS.md, <unit_dir>/HADI_FEEDBACK_<time>.md]"]
 info_flow: "review"
 compartment: unit

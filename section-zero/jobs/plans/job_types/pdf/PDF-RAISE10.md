@@ -20,7 +20,7 @@ estimated_minutes: 10
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: "non-maker"
-review_method: "PDF-FRESH-CHECK on the new sha by a different worker; pass if the score rose and no listed change is uncited"
+review_method: "PDF-FRESH-CHECK on the new sha by a different worker who sees neither the previous score, the target, nor RAISE10_<sha>.md; the lead compares scores afterwards"
 film_or_system: film
 skills_to_load: []
 standards_groups: ["transcript", "visual", "structure"]

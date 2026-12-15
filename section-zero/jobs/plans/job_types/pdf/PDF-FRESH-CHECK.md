@@ -13,7 +13,7 @@ side_chats: ["reviewer"]
 filter_tags: ["pdf", "review", "fresh", "atomic"]
 ready_when: "a PDF sha with no fresh check yet"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
-do_not_pick_when: "a fresh check already exists for this exact sha; checker made or edited this sha"
+do_not_pick_when: "a fresh check already exists for this exact sha; checker made or edited this sha or any earlier sha of this unit's current raise chain"
 inputs: ["unit PDF @sha", "video standards{}", "unit transcript"]
 output: "fresh_check_<sha>.md: PASS/FAIL per standard and per panel with page evidence, and the score inputs pdfscore reads"
 estimated_minutes: 9
@@ -60,7 +60,7 @@ attempts: 0
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards
 
 ## 1. Start
-Open the PDF cold, as Hadi would, and judge it only against the standards and the transcript. You did not make it and you do not read the maker's report first.
+Open the PDF cold, as Hadi would, and judge it only against the standards and the transcript. Blind: you do not read the maker's report, RAISE10 lists, the previous score or any target score; the instance gives you only the PDF sha, transcript and standards.
 
 If any `source` path is missing or its sha differs: do not start; set `lifecycle: HELD`, `held_on: <exact input>`, seal a BLOCKED note, take other claimable work.
 
@@ -81,6 +81,7 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 - file names the exact sha it judged
 - every standard in the transcript/visual/structure groups has a verdict with page evidence
 - pdfscore.py reads it without error
+- instance source lists only the PDF, transcript and standards (no RAISE10 file, no prior fresh check)
 
 ## 5. Report + git stamp
 Subject: `<instance_id> fresh check pdf sha`

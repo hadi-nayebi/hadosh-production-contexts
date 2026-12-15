@@ -11,10 +11,10 @@ owner: lane
 default_lane: lead
 side_chats: ["lead"]
 filter_tags: ["pdf", "composite", "unit", "transcript-ready"]
-ready_when: "the unit's transcript is locked (TRANSCRIPT_LOCKED.md at sha) and the previous unit in story order is stamped 80 or later"
+ready_when: "the unit's transcript is locked (TRANSCRIPT_LOCKED.md at sha); drafting never waits on another unit"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
-do_not_pick_when: "previous unit in story order not yet stamped; transcript unlocked"
-inputs: ["unit TRANSCRIPT_LOCKED.md @sha", "video standards{} (transcript, visual, structure)", "previous unit's approved PDF (carry-in)"]
+do_not_pick_when: "transcript unlocked"
+inputs: ["unit TRANSCRIPT_LOCKED.md @sha", "video standards{} (transcript, visual, structure)", "neighbour units' newest PDFs (carry-in/out context, read at whatever stage they are)"]
 output: "the unit's PDF at Hadi's 100, its consolidation file and fresh checks, all child instances DONE"
 estimated_minutes: 10
 size_bucket: 10
@@ -24,7 +24,7 @@ review_method: "non-maker confirms every child instance is DONE with a seal, and
 film_or_system: film
 skills_to_load: []
 standards_groups: ["transcript", "visual", "structure"]
-instance_fill: ["scope.unit", "source=[TRANSCRIPT_LOCKED.md @sha, previous unit PDF @sha]", "target_files=[<unit_dir>/UNIT_PDF_STATUS.md]", "depends_on_instances=[previous unit's PDF-STAMP80]"]
+instance_fill: ["scope.unit", "source=[TRANSCRIPT_LOCKED.md @sha]", "target_files=[<unit_dir>/UNIT_PDF_STATUS.md]"]
 info_flow: "transcript->PDF"
 compartment: unit
 deliverables: [{"kind": "file", "path": "<unit_dir>/UNIT_PDF_STATUS.md", "check": "python3 plans/core/jobs/jobs.py children <instance_id> --all-done"}, {"kind": "file", "path": "<unit_dir>/<final pdf>", "check": "python3 plans/context/pdfscore.py <unit> | stamped_final == true"}, {"kind": "hq_note", "path": "plans/hq/<lead inbox>/<instance_id>-submit.md", "check": "test -f"}]
@@ -60,7 +60,7 @@ attempts: 0
 # UNIT-PDF — Grow one unit's storyboard PDF from locked transcript to Hadi's 100
 
 ## 1. Start
-The parent of one unit's PDF line. Its own work is only minting the children in dependency order (all at once when the transcript locks), watching them, and closing when the final is stamped. It never draws, writes panels or scores.
+The parent of one unit's PDF line. Its own work is only minting the children in dependency order (all at once when the transcript locks), watching them, and closing when the final is stamped. It never draws, writes panels or scores. Drafting runs in parallel across units; only Hadi's stamps follow story order.
 
 If any `source` path is missing or its sha differs: do not start; set `lifecycle: HELD`, `held_on: <exact input>`, seal a BLOCKED note, take other claimable work.
 
@@ -68,7 +68,7 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 1. plans/job_types/LIFECYCLE_PROPOSAL.md (children, composite close rule)
 2. the unit's TRANSCRIPT_LOCKED.md
 3. the video's standards{} groups transcript/visual/structure
-4. the previous unit's approved PDF (what carries in)
+4. neighbour units' newest PDFs (what carries in and out); story order applies only at PDF-STAMP80
 
 ## 3. Steps (stamp each step's start time in the job file)
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.

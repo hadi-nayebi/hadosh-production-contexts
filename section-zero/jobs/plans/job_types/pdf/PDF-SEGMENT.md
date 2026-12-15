@@ -15,19 +15,19 @@ ready_when: "unit transcript locked"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
 do_not_pick_when: "segments file already exists for this transcript sha"
 inputs: ["unit TRANSCRIPT_LOCKED.md @sha", "beat list of the unit"]
-output: "segments.json: ordered segments, each a run of consecutive beats that fits one page (4 panels in a 2x2 grid), with the beats it consolidates and why"
+output: "segments.json: ordered segments, each a run of consecutive beats that fits one page (panels per page from the standards), with the beats it consolidates and why"
 estimated_minutes: 8
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: "non-maker"
-review_method: "non-maker checks every beat appears in exactly one segment, order matches the transcript, and no segment exceeds one page"
+review_method: "non-maker checks every beat appears in exactly one segment, order matches the transcript, and no segment exceeds the standards' panels per page"
 film_or_system: film
 skills_to_load: []
-standards_groups: ["transcript", "structure"]
+standards_groups: ["transcript", "visual", "structure"]
 instance_fill: ["scope.unit", "source=[TRANSCRIPT_LOCKED.md @sha]", "target_files=[<unit_dir>/segments.json]", "may_create_paths=[/]"]
 info_flow: "transcript->PDF"
-compartment: unit
-deliverables: [{"kind": "file", "path": "<unit_dir>/segments.json", "check": "python3 plans/core/jobs/pdf_checks.py segments <unit_dir>/segments.json --transcript <transcript>"}, {"kind": "hq_note", "path": "plans/hq/<lead inbox>/<instance_id>-submit.md", "check": "test -f"}]
+compartment: segment
+deliverables: [{"kind": "file", "path": "<unit_dir>/segments.json", "check": "python3 plans/core/jobs/pdf_checks.py segments <unit_dir>/segments.json --transcript <transcript> --standards <video_json>"}, {"kind": "hq_note", "path": "plans/hq/<lead inbox>/<instance_id>-submit.md", "check": "test -f"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -66,7 +66,7 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 2. Context gathering (before any change)
 1. the unit TRANSCRIPT_LOCKED.md (read straight, once, before cutting)
-2. video standards{} transcript + structure groups (consolidation rule, 2x2 grid, max 2 balloons)
+2. video standards{} transcript + structure + visual groups (consolidation rule, panels_per_page, balloons per panel)
 3. the previous unit's segments.json if it exists (granularity reference)
 
 ## 3. Steps (stamp each step's start time in the job file)
@@ -79,7 +79,7 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Commit touches exactly `target_files`; the JSON diff stays inside `target_paths` plus `may_create_paths`.
 - every beat of the unit is in exactly one segment, in transcript order
-- each segment is at most 4 panels
+- each segment has at most standards.visual.panels_per_page panels (missing standard = STOP)
 - each consolidation has a reason
 - pdf_checks.py segments exit 0
 
@@ -91,4 +91,3 @@ Trailers: `Job-Type: PDF-SEGMENT@v1` · `Lifecycle: SUBMITTED` · `Film-Delta: <
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.
 - Kill at 20 min from claim: stop, never merge partial work; OPS-QUEUE-REPAIR finds the step and cause, something changes, then reactivate (never unchanged). Killed twice → ESCALATED.
 - Review no → REJECTED, `<id>-R` for a different worker. Second failure → ESCALATED (type vs input).
-- If pdf_checks.py does not exist yet, the instance is HELD on REV-GATE-BUILD for it; never replace it with a prose check.

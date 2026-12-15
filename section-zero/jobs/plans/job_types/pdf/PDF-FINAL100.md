@@ -23,7 +23,7 @@ reviewer: "non-maker"
 review_method: "review commit carries Hadi-Ref; shared pack file sha equals the stamped sha"
 film_or_system: film
 skills_to_load: []
-standards_groups: ["structure"]
+standards_groups: ["transcript", "visual", "structure"]
 instance_fill: ["scope.unit", "source=[unit PDF @sha, STAMPS.md @sha]", "target_files=[<unit_dir>/STAMPS.md, plans/shared/<unit pdf>, plans/shared/CHANGELOG.md]"]
 info_flow: "review"
 compartment: unit

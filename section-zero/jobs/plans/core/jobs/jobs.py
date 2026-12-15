@@ -336,6 +336,7 @@ def main():
     x = s.add_parser("kill-scan"); x.add_argument("--now")
     x = s.add_parser("reactivate"); x.add_argument("instance"); x.add_argument("--change", required=True)
     x = s.add_parser("invalidate"); x.add_argument("instance"); x.add_argument("--reason", required=True)
+    x = s.add_parser("children"); x.add_argument("instance"); x.add_argument("--all-done", action="store_true")
     s.add_parser("selftest")
     a = ap.parse_args()
     if a.cmd == "mint": print(mint(a.type, json.load(open(a.fill))))
@@ -364,6 +365,13 @@ def main():
     elif a.cmd == "kill-scan": print("\n".join(kill_scan(a.now)) or "none")
     elif a.cmd == "reactivate": reactivate(a.instance, a.change); print("CLAIMABLE")
     elif a.cmd == "invalidate": print("\n".join(invalidate(a.instance, a.reason)))
+    elif a.cmd == "children":   # composite close proof: every child with parent_instance == instance is finished
+        kids = [(fm["instance_id"], fm.get("lifecycle", "")) for _, fm, _ in all_inst() if fm.get("parent_instance") == a.instance]
+        open_ = [k for k in kids if k[1] not in ("DONE", "LANDED", "CONDENSED", "CANCELLED", "INVALIDATED")]
+        for k in kids: print(f"{k[0]:<34} {k[1]}")
+        if a.all_done and (not kids or open_):
+            print(f"CHILDREN OPEN {len(open_)}/{len(kids)}" if kids else "NO CHILDREN"); sys.exit(1)
+        print(f"CHILDREN DONE {len(kids)-len(open_)}/{len(kids)}")
     elif a.cmd == "selftest": selftest()
 
 if __name__ == "__main__": main()
