@@ -26,7 +26,7 @@ film_or_system: film
 skills_to_load: []
 standards_groups: [visual]
 instance_fill: [objective, source, scope, target_files, target_paths]
-compartment: video
+compartment: unit
 info_flow: "PDF->assets"
 deliverables: [{"kind": "file", "path": "<target>", "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <target> --before-dir $BEFORE_DIR --after-dir $AFTER_DIR"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 git_schema: {}
