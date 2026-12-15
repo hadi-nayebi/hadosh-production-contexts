@@ -715,7 +715,30 @@
        }
       ]
      },
-     "layers": [],
+     "layers": [
+      {
+       "id": "axis-labels-slot@B059.1",
+       "role": "element",
+       "time": [
+        {
+         "word": "B059.1.w03",
+         "off": 0
+        },
+        {
+         "voice_end": true,
+         "off": 1.5
+        }
+       ],
+       "entry": {
+        "kind": "pop"
+       },
+       "exit": {
+        "kind": "carry"
+       },
+       "why": "SLOT-AXIS-LABELS-U06 row 58906 (Hadi 19:20 items 2-3 + 19:33 cumulative): axis labels accumulate per lever pull and stay: pull1 price on X axis, pull2 carrying on Y axis (price kept), pull3 time aboard on Z axis (price+carrying kept). Label, axis and reel-word colour match per axis: X price sRGB (0.92,0.12,0.10) red, Y carrying (0.08,0.80,0.28) green, Z time aboard (0.10,0.32,0.95) blue; pairwise CIE76 dE 142/143/179 (>=20). Undiscovered axes pale (0.75,0.80,0.90), unlabelled. Carrying label sits in void upper-left with green leader to Y tip (tip projects inside arrow fan). Element: slot_v2.py SLOT_AXIS_PULL=0..3, proof elements/AXIS_LABELS/frame_3_landed.png + _390; regroup row 58866 drives per-pull timing.",
+       "src": "plans/context/units/unit-06/HADI_FEEDBACK_20261214-1920.md items 2-3 + HADI_FEEDBACK_20261214-1933.md item 1 + slot_v2/elements/AXIS_LABELS/CRITIQUE.md"
+      }
+     ],
      "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
     },
     "arc": "ARC-8",
@@ -916,7 +939,27 @@
        }
       ]
      },
-     "layers": [],
+     "layers": [
+      {
+       "id": "axis-labels-slot@B060",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "exit": {
+        "kind": "carry"
+       },
+       "why": "SLOT-AXIS-LABELS-U06 row 58906 (Hadi 19:20 items 2-3 + 19:33 cumulative): axis labels accumulate per lever pull and stay: pull1 price on X axis, pull2 carrying on Y axis (price kept), pull3 time aboard on Z axis (price+carrying kept). Label, axis and reel-word colour match per axis: X price sRGB (0.92,0.12,0.10) red, Y carrying (0.08,0.80,0.28) green, Z time aboard (0.10,0.32,0.95) blue; pairwise CIE76 dE 142/143/179 (>=20). Undiscovered axes pale (0.75,0.80,0.90), unlabelled. Carrying label sits in void upper-left with green leader to Y tip (tip projects inside arrow fan). Element: slot_v2.py SLOT_AXIS_PULL=0..3, proof elements/AXIS_LABELS/frame_3_landed.png + _390; regroup row 58866 drives per-pull timing. All three labels held through B060 naming (price/carrying/time).",
+       "src": "plans/context/units/unit-06/HADI_FEEDBACK_20261214-1920.md items 2-3 + HADI_FEEDBACK_20261214-1933.md item 1 + slot_v2/elements/AXIS_LABELS/CRITIQUE.md"
+      }
+     ],
      "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF."
     },
     "arc": "ARC-8",
