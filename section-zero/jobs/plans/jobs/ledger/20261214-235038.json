@@ -1,0 +1,232 @@
+[
+ {
+  "job_id": "CTX-U06-DESC-MOVES-2312",
+  "author": "ravi",
+  "files": [
+   "context/reports/CTX-U06-DESC-MOVES-2312.md",
+   "context/units/unit-06/desc_v5.json"
+  ],
+  "lines_added": 76,
+  "lines_removed": 63,
+  "beat_bytes": {
+   "CTX-U06-DESC-MOVES-2312.md": [
+    0,
+    1669
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "U06 desc_v5: 16/20 was empty keepout not moves (moves 20/20 already); restore keepout from desc_v4, resize P10/P12/P13 to v5 subject bbox; empty 16/20->0, jobstats no longer lists unit-06, place_zones OK 20/20",
+  "enqueued_at": 1797310050.6654005
+ },
+ {
+  "job_id": "UPDF-U06-V5-CARRY",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-06/CARRY_CHECK_U5.md",
+   "hq/RAVI_MISTAKES.md",
+   "hq/team_ravi/reviews-20261214-2346__reviews__2346.md",
+   "jobs/ctx/30025.md",
+   "jobs/ctx/3585.md",
+   "jobs/ctx/53008.md",
+   "jobs/ctx/64496.md",
+   "jobs/ctx/65409.md"
+  ],
+  "lines_added": 147,
+  "lines_removed": 21,
+  "beat_bytes": {
+   "CARRY_CHECK_U5.md": [
+    8861,
+    8900
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-2343 reviews 53008 65409 64496 3585 30025 eff-yes x5 (3 corrected)",
+  "enqueued_at": 1797310061.4595747
+ },
+ {
+  "job_id": "UPDF-U04-OCCPATH-MIXED-2313",
+  "author": "ravi",
+  "files": [
+   "context/reports/UPDF-U04-OCCPATH-MIXED-2313.md",
+   "context/units/unit-04/desc_v7.json",
+   "jobs/ctx/66063.md"
+  ],
+  "lines_added": 55,
+  "lines_removed": 19,
+  "beat_bytes": {
+   "UPDF-U04-OCCPATH-MIXED-2313.md": [
+    0,
+    935
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "unit-04 desc_v7 occ_path 18/18 panels_v7 basename=img, 0 mixed-occ; approved v7 PDF not rebuilt, v8 rebuild+fresh check owed",
+  "enqueued_at": 1797310083.5881815
+ },
+ {
+  "job_id": "LEARN-U01-STALE-EVID-2327",
+  "author": "ravi",
+  "files": [
+   "context/reports/LEARN-U01-STALE-EVID-2327.md",
+   "context/units/unit-01/consolidation.json",
+   "jobs/ctx/66270.md"
+  ],
+  "lines_added": 18,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "LEARN-U01-STALE-EVID-2327.md": [
+    0,
+    542
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "stale-evidence0 narration check cited",
+  "enqueued_at": 1797310133.693283
+ },
+ {
+  "job_id": "CTX-U14-DESC-MOVES-2312",
+  "author": "ravi",
+  "files": [
+   "context/reports/CTX-U14-DESC-MOVES-2312.md",
+   "context/units/unit-14/desc_v4.json",
+   "context/units/unit-14/keepouts_v4.py",
+   "jobs/ctx/65983.md"
+  ],
+  "lines_added": 576,
+  "lines_removed": 17,
+  "beat_bytes": {
+   "CTX-U14-DESC-MOVES-2312.md": [
+    0,
+    1401
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "unit-14 desc_v4 keepout 0/13->13/13 measured (moves already 13/13 sourced, untouched); jobstats no longer lists unit-14",
+  "enqueued_at": 1797310165.2069166
+ },
+ {
+  "job_id": "CTXREV-2343-1214",
+  "author": "ravi",
+  "files": [
+   "context/B049.md",
+   "context/CTX_RUN.md",
+   "context/jobstats.py",
+   "context/units/unit-04/desc_v7.json",
+   "context/units/unit-05/desc_v7.json",
+   "hq/team_ravi/context-20261214-2347__context__2347.md",
+   "jobs/ctx/65983.md",
+   "jobs/ctx/66023.md",
+   "jobs/ctx/66063.md",
+   "jobs/ctx/66597.md",
+   "jobs/ctx/66724.md",
+   "jobs/ctx/66764.md"
+  ],
+  "lines_added": 1846,
+  "lines_removed": 77,
+  "beat_bytes": {
+   "B049.md": [
+    259339,
+    259758
+   ],
+   "CTX_RUN.md": [
+    74296,
+    75200
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "queue 3/3: U14 moves verified, U04 occ 18/18, U05 moves 53/53, jobstats split",
+  "enqueued_at": 1797310183.9245508
+ },
+ {
+  "job_id": "SYNC-MERGE-2350",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/48419.md",
+   "jobs/ctx/60465.md",
+   "jobs/ctx/60565.md",
+   "jobs/ctx/60612.md",
+   "jobs/ctx/60659.md",
+   "jobs/ctx/60753.md",
+   "jobs/ctx/60800.md",
+   "jobs/ctx/60847.md",
+   "jobs/ctx/60894.md",
+   "jobs/ctx/60941.md",
+   "jobs/ctx/60988.md",
+   "jobs/ctx/61035.md",
+   "jobs/ctx/61082.md",
+   "jobs/ctx/61579.md",
+   "jobs/ctx/61673.md",
+   "jobs/ctx/61720.md",
+   "jobs/ctx/62289.md",
+   "jobs/ctx/62336.md",
+   "jobs/ctx/62383.md",
+   "jobs/ctx/62430.md",
+   "jobs/ctx/62524.md",
+   "jobs/ctx/62571.md",
+   "jobs/ctx/62618.md",
+   "jobs/ctx/62665.md",
+   "jobs/ctx/63202.md",
+   "jobs/ctx/63249.md",
+   "jobs/ctx/63349.md",
+   "jobs/ctx/63396.md",
+   "jobs/ctx/63443.md",
+   "jobs/ctx/63866.md",
+   "jobs/ctx/63913.md",
+   "jobs/ctx/63960.md",
+   "jobs/ctx/64543.md",
+   "jobs/ctx/64590.md",
+   "jobs/ctx/64637.md",
+   "jobs/ctx/64684.md",
+   "jobs/ctx/65489.md",
+   "jobs/ctx/65656.md",
+   "jobs/ctx/66350.md"
+  ],
+  "lines_added": 237,
+  "lines_removed": 152,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 40 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2350",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "CTX_JOBLIST.md",
+   "context/COMPLETENESS.json",
+   "context/STATS.csv",
+   "context/bottleneck_audit.py",
+   "hq/BOTTLENECKS.md",
+   "hq/FOCUS.md",
+   "hq/NOEMA_NEXT.md",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "hq/TEAMWORK_AUDIT.md",
+   "hq/team_ravi/learning-20261214-2347__learning__2347.md",
+   "hq/team_ravi/teamwork-20261214-2347-2__teamwork__2347.md",
+   "hq/team_ravi/teamwork-20261214-2347__teamwork__2347.md"
+  ],
+  "lines_added": 1176,
+  "lines_removed": 918,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 15 drifted text files"
+ }
+]

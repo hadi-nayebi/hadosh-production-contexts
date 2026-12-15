@@ -39,6 +39,8 @@ Classes: SOURCE · STRUCTURAL · ATOMIC · END (FINAL-RUN = home of atomic end j
 | `HADI-EAR` | ATOMIC | ear / intonation / delivery verdict → one asset swap + timing polish, FINAL-RUN |
 | `HADI-AB-PICK` | ATOMIC | A/B pick → default plays; the pick is one job any time, even last |
 | `STAGING-BLOB` | ATOMIC | fetching a pristine staging copy is a tooling step inside the job, not a hold |
+| `PLAN-FIRST` | SOURCE | Hadi 2026-12-14 23:35: nothing continues until the multi-day plan of nested atomic jobs is agreed; asset polish parked, PDFs fast with generated images, asset lines after PDF approval |
+| `RECEIVER-PROOF` | STRUCTURAL | exact bytes must land in the receiver tree (sha-verified) before a verdict counts; sender-side claim is not delivery (59567) |
 | `FINAL-RUN` | END | clone swap and deferred ear/pick jobs live here; holds nothing |
 | `RETIRED-BEAT` | RETIRED | beat not in the locked transcript; row waits on nothing |
 | `PIPELINE_V2` | RETIRED | parked when PIPELINE V2 replaced the old queue (Hadi 2026-12-13 07:09); waits on nothing |
@@ -52,6 +54,8 @@ Classes: SOURCE · STRUCTURAL · ATOMIC · END (FINAL-RUN = home of atomic end j
 | `HADI-PDF-STAMP` | SOURCE | 29 | 29 | ravi | 23.7 | pending | - | push to Hadi at 80%/99% |
 | `PIPELINE_V2` | RETIRED | 125 | 125 | ? | 30.2 | - | - | none |
 | `RETIRED-BEAT` | RETIRED | 92 | 92 | ravi | 18.0 | parked | - | none |
+| `PLAN-FIRST` | SOURCE | Hadi 2026-12-14 23:35: nothing continues until the multi-day plan of nested atomic jobs is agreed; asset polish parked, PDFs fast with generated images, asset lines after PDF approval |
+| `RECEIVER-PROOF` | STRUCTURAL | exact bytes must land in the receiver tree (sha-verified) before a verdict counts; sender-side claim is not delivery (59567) |
 | `FINAL-RUN` | END | 25 | 25 | hadi | 19.9 | parked | - | final run, holds nothing |
 | `PLAN-READY` | STRUCTURAL | 20 | 20 | ? | 43.3 | - | - | we fix fast -> ESC row (>2 h) |
 | `row:20955` | STRUCTURAL | 3 | 8 | ravi | 0.1 | parked | - | we fix fast |

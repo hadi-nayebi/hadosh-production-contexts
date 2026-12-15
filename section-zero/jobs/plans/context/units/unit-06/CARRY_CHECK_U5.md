@@ -43,7 +43,7 @@ v4 predates two things: the Unit 5 approval (06:05 2026-12-14) and the grammar s
 
 Score rule for v5: capped at 79 until Hadi stamps. A fresh, producer-excluded check runs on the exact v5 sha, and the check now includes C1–C12.
 
-## v5 fixes (row 53008, 2026-12-14; unit-06-storyboard-v5.pdf, 17 pp., score 79 capped)
+## v5 fixes (row 53008, 2026-12-14; unit-06-storyboard-v5.pdf, 24 pp. (REV-2343 corrected from stale 17 pp.), score 79 capped)
 
 - C1 FIXED — P1 (collage 1/4, PDF p.2): second-photograph pattern, 13 cream boat tags at tips, average + boatness carried.
 - C2 FIXED — P1–P13 (PDF pp.2–4): ghosted local-origin marker at the origin in every local panel.

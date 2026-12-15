@@ -1260,3 +1260,11 @@ Check: backlog<30 + ESC-unclaimed0 by03:30 EST; gate34867 claimed by03:45; noema
 - Noema n-1625: ack r-658 late, 53088 gate cleared, 2400 proof dl23:00; brief to main needs-main. BRIEF47237B/65 unchanged. L-877 applied stamp L-877.
 - Check: 58866/53008 claimed/flipped by23:00; faults<=5 by23:15; 2400 proof by23:00.
 - audit142 2026-12-14 23:16 EST: 65228 done-unreviewed planted ack-consumer gate PASS (comm_audit.py); comm open11 faults8; Noema n-1628 takeover on json_writes0, 2400 past dl + 59567 dl23:15 brief to main. Check faults<=5/2400/59567 by23:45.
+
+## Audit143 · 2026-12-14 23:46 EST
+- 🔨 65656 claimed teamwork-2343: overflow met (58398/58866/53088 done, 53008 done-unreviewed), REF stale11/14 fresh snapshot23:43 regressed by age; successor 66684 context dl00:20; no fake flip. queue claimed1/finished0/left2 (66430/66470).
+- Lanes claimable/done1h: context6/12 learning4/4 reviews1/0 noema53/4 teamwork3/2 dispatcher10/12 main45/4. NORMAL backlog6 fin37 rev31 slope+8.0 (NUMBERS23:29).
+- 💬 comm open13 faults8 oldest356m reviews-orch-1747; one-way liaison/dashboard/reviews/teamwork->main; cause addressee ack lag; ack citing dash-flag-2044-2/2144-1 substance done.
+- Noema n-1629 re r-667: done60=2 takeover on json_writes0; 2400 proof dl23:35 missed (no r-668), 59567 receiver proof owed; brief to main needs-main. BRIEF47237B unchanged. L-879 taught stamp L-879.
+- Fix check audit142: faults<=5 NOT (8), 2400 proof NOT by23:45, 59567 NOT, 58398 claim EFFECTIVE (done).
+- Check: 66684 REF<7 by00:20; faults<=5/66430/66470 by00:30; r-668 2400+59567+F0 thread (66557 dl00:25).

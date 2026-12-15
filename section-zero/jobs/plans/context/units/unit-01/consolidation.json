@@ -23,7 +23,7 @@
    "label": "Panels vs frames: 0 content, 0 look issues",
    "weight": 14,
    "done": 1.0,
-   "evidence": "fresh_check_v9.md: P10 CONFIRMED 0 content 0 look (round 3; r1/r2 in fresh_check_v9_r1/_r2.md); P01-P09, P11-P14 CONFIRMED in fresh_check_v7c..v7k = 14/14"
+   "evidence": "fresh_check_v9.md: P10 CONFIRMED 0 content 0 look (round 3; r1/r2 in fresh_check_v9_r1/_r2.md); P01-P09, P11-P14 CONFIRMED in fresh_check_v7c..v7k = 14/14; newest check fresh_check_v9_narration.md (2026-12-13 narration appendix: 10 CONFIRMED, P2/P7/P10/P12 OFF wording, does not supersede panel check)"
   },
   {
    "id": "description",
@@ -44,7 +44,7 @@
    "label": "Comic-style restyle tested + applied",
    "weight": 15,
    "done": 1.0,
-   "evidence": "v7/v8: grade_v7.py colour-matches P01-P13 to their own frames + screen/book/card from the frame in light comic style; P02 base v6 (no ivy); newest check fresh_check_v9.md (P10 CONFIRMED 0/0, r1/r2 kept); asp_v7h; v9 P10 restyled whole from its frame (P9/P11 ink style), grade_v7.py colour-match, pillar repaint; asp_v9"
+   "evidence": "v7/v8: grade_v7.py colour-matches P01-P13 to their own frames + screen/book/card from the frame in light comic style; P02 base v6 (no ivy); panel check fresh_check_v9.md (P10 CONFIRMED 0/0, r1/r2 kept); newest check fresh_check_v9_narration.md (narration appendix, P2/P7/P10/P12 OFF wording); asp_v7h; v9 P10 restyled whole from its frame (P9/P11 ink style), grade_v7.py colour-match, pillar repaint; asp_v9"
   },
   {
    "id": "collage",

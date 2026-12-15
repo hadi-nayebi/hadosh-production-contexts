@@ -130,7 +130,46 @@
     "B 50px, min 50px, keywords 0, words 5, box (0.03, 0.03, 0.37, 0.14), hand-switch 0/25",
     "B 50px, min 50px, keywords 0, words 13, box (0.39, 0.03, 0.87, 0.21), hand-switch 6/67",
     "area 12%, keep-outs clear"
-   ]
+   ],
+   "keepout": [
+    [
+     0.875,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     0.375,
+     0.4
+    ],
+    [
+     0.875,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "keepout_src": "keepouts_v4.py: content-mask boxes from panels_v5/p01_v3.jpg, balloon_boxes masked out (desc_v4.json)"
   },
   {
    "panel": 2,
@@ -162,7 +201,40 @@
    "lettering": [
     "B 50px, min 50px, keywords 0, words 14, box (0.03, 0.03, 0.46, 0.21), hand-switch 5/58",
     "area 7%, keep-outs clear"
-   ]
+   ],
+   "keepout": [
+    [
+     0.5,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.5,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "keepout_src": "keepouts_v4.py: content-mask boxes from panels_v5/p02.jpg, balloon_boxes masked out (desc_v4.json)"
   },
   {
    "panel": 3,
@@ -205,7 +277,40 @@
     "B 50px, min 50px, keywords 0, words 3, box (0.03, 0.03, 0.25, 0.14), hand-switch 0/16",
     "B 50px, min 50px, keywords 0, words 10, box (0.25, 0.03, 0.79, 0.14), hand-switch 0/38",
     "area 8%, keep-outs clear"
-   ]
+   ],
+   "keepout": [
+    [
+     0.875,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "keepout_src": "keepouts_v4.py: content-mask boxes from panels_v5/p03.jpg, balloon_boxes masked out (desc_v4.json)"
   },
   {
    "panel": 4,
@@ -241,7 +346,40 @@
    "lettering": [
     "B 50px, min 50px, keywords 0, words 11, box (0.03, 0.03, 0.4, 0.21), hand-switch 5/52",
     "area 6%, keep-outs clear"
-   ]
+   ],
+   "keepout": [
+    [
+     0.5,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.5,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "keepout_src": "keepouts_v4.py: content-mask boxes from panels_v5/p04_v3.jpg, balloon_boxes masked out (desc_v4.json)"
   },
   {
    "panel": 5,
@@ -273,7 +411,40 @@
    "lettering": [
     "B 50px, min 50px, keywords 0, words 9, box (0.03, 0.03, 0.59, 0.14), hand-switch 2/43",
     "area 6%, keep-outs clear"
-   ]
+   ],
+   "keepout": [
+    [
+     0.625,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "keepout_src": "keepouts_v4.py: content-mask boxes from panels_v5/p05.jpg, balloon_boxes masked out (desc_v4.json)"
   },
   {
    "panel": 6,
@@ -314,7 +485,34 @@
    "lettering": [
     "B 50px, min 50px, keywords 0, words 10, box (0.03, 0.64, 0.61, 0.75), hand-switch 3/42",
     "area 6%, keep-outs clear"
-   ]
+   ],
+   "keepout": [
+    [
+     0.125,
+     0.2,
+     0.875,
+     0.4
+    ],
+    [
+     0.125,
+     0.4,
+     0.75,
+     0.6
+    ],
+    [
+     0.625,
+     0.6,
+     0.75,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     0.75,
+     1.0
+    ]
+   ],
+   "keepout_src": "keepouts_v4.py: content-mask boxes from panels_v5/p06_v3.jpg, balloon_boxes masked out (desc_v4.json)"
   },
   {
    "panel": 7,
@@ -346,7 +544,40 @@
    "lettering": [
     "B 50px, min 50px, keywords 0, words 8, box (0.03, 0.03, 0.59, 0.14), hand-switch 4/43",
     "area 6%, keep-outs clear"
-   ]
+   ],
+   "keepout": [
+    [
+     0.625,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "keepout_src": "keepouts_v4.py: content-mask boxes from panels_v5/p07_v3.jpg, balloon_boxes masked out (desc_v4.json)"
   },
   {
    "panel": 8,
@@ -380,7 +611,40 @@
    "lettering": [
     "B 50px, min 50px, keywords 0, words 13, box (0.03, 0.03, 0.65, 0.21), hand-switch 6/75",
     "area 11%, keep-outs clear"
-   ]
+   ],
+   "keepout": [
+    [
+     0.75,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.75,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "keepout_src": "keepouts_v4.py: content-mask boxes from panels_v5/p08_v3.jpg, balloon_boxes masked out (desc_v4.json)"
   },
   {
    "panel": 9,
@@ -414,7 +678,40 @@
    "lettering": [
     "B 50px, min 50px, keywords 0, words 14, box (0.03, 0.03, 0.68, 0.21), hand-switch 3/60",
     "area 11%, keep-outs clear"
-   ]
+   ],
+   "keepout": [
+    [
+     0.75,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.75,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "keepout_src": "keepouts_v4.py: content-mask boxes from panels_v5/p09.jpg, balloon_boxes masked out (desc_v4.json)"
   },
   {
    "panel": 10,
@@ -446,7 +743,40 @@
    "lettering": [
     "B 50px, min 50px, keywords 0, words 15, box (0.03, 0.03, 0.66, 0.21), hand-switch 2/59",
     "area 11%, keep-outs clear"
-   ]
+   ],
+   "keepout": [
+    [
+     0.75,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.75,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "keepout_src": "keepouts_v4.py: content-mask boxes from panels_v5/p10.jpg, balloon_boxes masked out (desc_v4.json)"
   },
   {
    "panel": 11,
@@ -478,7 +808,40 @@
    "lettering": [
     "B 50px, min 50px, keywords 0, words 10, box (0.03, 0.03, 0.64, 0.14), hand-switch 2/44",
     "area 7%, keep-outs clear"
-   ]
+   ],
+   "keepout": [
+    [
+     0.75,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "keepout_src": "keepouts_v4.py: content-mask boxes from panels_v5/p11_v5.jpg, balloon_boxes masked out (desc_v4.json)"
   },
   {
    "panel": 12,
@@ -519,7 +882,34 @@
     "B 50px, min 50px, keywords 0, words 6, box (0.03, 0.03, 0.44, 0.14), hand-switch 2/30",
     "B 50px, min 50px, keywords 0, words 9, box (0.45, 0.03, 0.9, 0.21), hand-switch 0/41",
     "area 12%, keep-outs clear"
-   ]
+   ],
+   "keepout": [
+    [
+     0.0,
+     0.2,
+     0.375,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "keepout_src": "keepouts_v4.py: content-mask boxes from panels_v5/p12.jpg, balloon_boxes masked out (desc_v4.json)"
   },
   {
    "panel": 13,
@@ -535,7 +925,7 @@
    "t0": 60.65,
    "t1": 66.51,
    "frame_t": 63.58,
-   "moves": "NEW VISUAL (not yet in film): The tray, small, glowing on the workshop table with three arrows standing in it; the frame darkens toward an end card (\u22653 s settled hold).",
+   "moves": "NEW VISUAL (not yet in film): The tray, small, glowing on the workshop table with three arrows standing in it; the frame darkens toward an end card (≥3 s settled hold).",
    "src": "units/unit-14/TRANSCRIPT_LOCKED.md:19",
    "source": "v2work/gen/media-generation-u14v2-p13-empty-0-f52079d3-3f88-4687-bd6d-3b6c5f213848.webp",
    "tags": [
@@ -553,9 +943,43 @@
    "lettering": [
     "B 50px, min 50px, keywords 0, words 9, box (0.03, 0.03, 0.58, 0.14), hand-switch 1/41",
     "area 6%, keep-outs clear"
-   ]
+   ],
+   "keepout": [
+    [
+     0.625,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "keepout_src": "keepouts_v4.py: content-mask boxes from panels_v5/p13_v3.jpg, balloon_boxes masked out (desc_v4.json)"
   }
  ],
  "total_s": 66.5,
- "merge_provenance": "UPDF-FIX2-U14P11-1214: desc_v3 panels, P11=p11_v5.jpg rebuilt from p11_v3; candidate fwd0353 rejected with reason; balloons/timing unchanged"
+ "merge_provenance": "UPDF-FIX2-U14P11-1214: desc_v3 panels, P11=p11_v5.jpg rebuilt from p11_v3; candidate fwd0353 rejected with reason; balloons/timing unchanged",
+ "keepout_method": "content boxes balloons must not cover, measured by keepouts_v4.py from panels_v5 images, balloon_boxes masked out; 0 overlaps with balloon_boxes (row 65983)"
 }

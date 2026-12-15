@@ -67,8 +67,10 @@ KEY_RULES = [  # (key, regex over hold text) — order matters only for readabil
     ('STAGING-BLOB', r'pristine (staging|root)|stage_writer _landed'),
     ('CAMERA-DECISION', r'decision on where'),
     ('LIVE-PROMOTION', r'LIVE-PROMOTION|curated live promotion|main curated live'),
+    ('PLAN-FIRST', r'PLAN-FIRST'),
+    ('RECEIVER-PROOF', r'receiver proof'),
 ]
-LITERAL_KEYS = ('LIVE-PROMOTION', 'HADI-PDF-STAMP', 'HADI-UNIT-BOUNDARY', 'PLAN-READY', 'PICTURE-NODES', 'CAMERA-DECISION', 'STAGING-BLOB', 'HADI-EAR', 'HADI-AB-PICK', 'AUDIO-ATOMIC')
+LITERAL_KEYS = ('PLAN-FIRST', 'RECEIVER-PROOF', 'LIVE-PROMOTION', 'HADI-PDF-STAMP', 'HADI-UNIT-BOUNDARY', 'PLAN-READY', 'PICTURE-NODES', 'CAMERA-DECISION', 'STAGING-BLOB', 'HADI-EAR', 'HADI-AB-PICK', 'AUDIO-ATOMIC')
 GATE_ROWS = {'HADI-PDF-STAMP', 'AUDIO-BASE-100', 'FINAL-RUN', 'RETIRED-BEAT', 'JSON-COMPARTMENTS'}
 ROW_RE = re.compile(r'\b(?:rows?|predecessors?|row:?)\s*(\d{3,5}(?:-R\d?)?)', re.I)
 
@@ -364,7 +366,7 @@ def selftest():
     tmp = tempfile.mkdtemp()
     ctx = os.path.join(tmp, 'ctx'); os.makedirs(ctx)
     reg = os.path.join(tmp, 'B.md')
-    open(reg, 'w').write('<!-- REGISTRY -->\n| `HADI-PDF-STAMP` | SOURCE | x |\n| `HADI-EAR` | ATOMIC | x |\n| `HADI-AB-PICK` | ATOMIC | x |\n| `FINAL-RUN` | END | x |\n| `row:*` | STRUCTURAL | x |\n| `AUDIO-ATOMIC` | ATOMIC | x |\n<!-- /REGISTRY -->\n')
+    open(reg, 'w').write('<!-- REGISTRY -->\n| `HADI-PDF-STAMP` | SOURCE | x |\n| `HADI-EAR` | ATOMIC | x |\n| `HADI-AB-PICK` | ATOMIC | x |\n| `FINAL-RUN` | END | x |\n| `row:*` | STRUCTURAL | x |\n| `AUDIO-ATOMIC` | ATOMIC | x |\n| `PLAN-FIRST` | SOURCE | x |\n| `RECEIVER-PROOF` | STRUCTURAL | x |\n<!-- /REGISTRY -->\n')
 
     def w(n, fm):
         open(os.path.join(ctx, n + '.md'), 'w').write('---\nid: R' + n + '\nrow: ' + n + '\nupdated: "2026-12-14 10:00 EST"\n' + fm + '\n---\nbody\n')
@@ -380,6 +382,8 @@ def selftest():
     w('9012', 'status: parked\nwaiting_for: "held by row 9002 (atomic HADI-EAR dropped per Hadi)"\ndepends_on: "row 9002 output"')  # dropped note != hold     # Hadi 13:13: machine-checkable but ATOMIC -> fault
     w('9009', 'status: parked\nwaiting_for: "row 9002 lands first (build order)"\ndepends_on: ""')   # 13:16 order-only hold -> fault
     w('9010', 'status: parked\nwaiting_for: "Hadi visual stamp on unit-09"\ndepends_on: "HADI-PDF-STAMP unit-09 panels P1-P4"')  # named input -> ok
+    w('9013', 'status: parked\nwaiting_for: "PLAN-FIRST (Hadi 23:35)"\ndepends_on: "PLAN-FIRST agreed multi-day plan"')
+    w('9014', 'status: parked\nwaiting_for: "receiver proof FAIL, exact bytes absent"\ndepends_on: "file:x.png sha256 abc"')
     w('9011', 'status: parked\nwaiting_for: "Hadi visual stamp on unit-09"\ndepends_on: "final ear-approved take of B040"')    # ATOMIC input -> fault
     ok = True
     res = audit(ctx, reg)
@@ -410,6 +414,8 @@ def selftest():
     t9 = not any(b['fault'] == 'FAKE-GATE' for b in res2['blockers'])
     print(('PASS ' if t8 else 'FAIL ') + 'release applied (9001 pending, 9004 FINAL-RUN)', rel); ok &= t8
     print(('PASS ' if t9 else 'FAIL ') + 'no FAKE-GATE after release'); ok &= t9
+    t11 = by.get('PLAN-FIRST', {}).get('class') == 'SOURCE' and by.get('PLAN-FIRST', {}).get('fault') is None and by.get('RECEIVER-PROOF', {}).get('class') == 'STRUCTURAL' and by.get('RECEIVER-PROOF', {}).get('fault') is None
+    print(('PASS ' if t11 else 'FAIL ') + 'PLAN-FIRST SOURCE + RECEIVER-PROOF STRUCTURAL classified (TLDR-2342)'); ok &= t11
     t10 = res2['faults'] == 1  # only the unclassified one remains
     print(('PASS ' if t10 else 'FAIL ') + 'exit-1 condition still on unclassified', res2['faults']); ok &= t10
     shutil.rmtree(tmp)

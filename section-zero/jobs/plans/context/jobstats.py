@@ -148,7 +148,7 @@ _selfcite=[]
 for _bf in sorted(glob.glob(os.path.join(os.path.dirname(os.path.dirname(D.rstrip('/'))),'context','B*.md'))):
     _bn=os.path.basename(_bf)[:-3]
     for _i,_l in enumerate(open(_bf,errors='ignore'),1):
-        if re.search(r'CLOSED (by )?\S+.*?src[: ]+plans/context/'+_bn+r'\.md',_l): _selfcite.append(os.path.basename(_bf)+':'+str(_i))
+        if re.search(r'CLOSED (by )?\S+.*?src[: ]+plans/context/'+_bn+r'\.md',_l) and not [x for x in re.findall(r'plans/[\w./-]+',_l) if x!='plans/context/'+_bn+'.md']: _selfcite.append(os.path.basename(_bf)+':'+str(_i))  # LEARN-2343 row66350: self+outside src (19/96, B010:188 std_full) is a valid cite; only self-only stamps count
 res['selfcite_stamp']=len(_selfcite); res['selfcite_stamp_ids']=_selfcite[:20]
 # REV-2113 RETURN: audit-row self-cites evaded selfcite_stamp (CLOSED-only regex; B099/B102 cycle2050 rows cited own file, citegate exit0). Count new audit passes (>=2050) citing own beat file; legacy 945 pre-2050 rows excluded.
 _sca=[]
@@ -197,8 +197,13 @@ for _df in sorted(glob.glob(os.path.join(os.path.dirname(os.path.dirname(D.rstri
 for _df in sorted(v[1] for v in _desc_by_unit.values()):
     try:
         _panels=json.load(open(_df)).get('panels',[])
+        # CTXREV-2343-1214: split moves vs keepout — combined count minted rows
+        # 65983/66023 as 'empty moves 13/13, 48/53' when moves were 0/13 and
+        # 26/53 (rest keepout); a moves-only row could never clear the gate.
+        _em=sum(1 for _pn in _panels if not _pn.get('moves'))
+        _ek=sum(1 for _pn in _panels if not _pn.get('keepout'))
         _e=sum(1 for _pn in _panels if not _pn.get('moves') or not _pn.get('keepout'))
-        if _e: _descempty.append(os.path.basename(os.path.dirname(_df))+'/'+os.path.basename(_df)+':'+str(_e)+'/'+str(len(_panels)))
+        if _e: _descempty.append(os.path.basename(os.path.dirname(_df))+'/'+os.path.basename(_df)+':moves'+str(_em)+'+keepout'+str(_ek)+'/'+str(len(_panels)))
     except Exception as _e: _descempty.append(os.path.basename(_df)+':error:'+str(_e)[:40])
 res['unit_desc_empty_moves']=len(_descempty); res['unit_desc_empty_move_ids']=_descempty[:20]
 # REV-0053 RETURN: desc panels without panel images (unit-06 desc_v1 21 panels vs panels_v1 8 images,

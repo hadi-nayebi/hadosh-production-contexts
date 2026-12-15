@@ -143,7 +143,42 @@
    "balloon_text": [],
    "target_for": "item 1",
    "img_v6": "v6work/panels/p100.jpg",
-   "src": "HADI_FEEDBACK_20261213-2141.md (+ 21:52 section for item 5); FLAGS_V5.md"
+   "src": "HADI_FEEDBACK_20261213-2141.md (+ 21:52 section for item 5); FLAGS_V5.md",
+   "moves": "TARGET (not yet in film): One continuous smooth camera move at one speed pushes into the computer, the screen fills with a single dot, and the dot grows/opens into the first captured photograph near full frame, with no long hold on the dot and no sudden pop-in [src: HADI_FEEDBACK_20261213-2141.md item 1; fresh_check_v6_independent.md P100].",
+   "keepout": [
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [],
+   "keepout_src": "desc_fill_v7.py: content-mask boxes from v6work/panels/p100.jpg, no balloons on panel"
   },
   {
    "panel": 104,
@@ -155,7 +190,42 @@
    "target_for": "Gemini V4 item 2 (both kept prints recalled, backgrounds stripped)",
    "img_v6": "v7work/panels/p104.jpg",
    "src": "HADI_FEEDBACK_20261213-2141.md; FLAGS_V5.md; plans/shared/REVIEWS/GEMINI_V4_20261214.md; plans/shared/VISUAL_REQUIREMENTS.md",
-   "v7": "new in v7 (UPDF-99-U05-V7)"
+   "v7": "new in v7 (UPDF-99-U05-V7)",
+   "moves": "TARGET (not yet in film): Both kept workshop prints are recalled as the computer space is entered and their physical backgrounds are stripped away, leaving only the arrows, and the boats at their tips, in a minimal void [src: plans/shared/REVIEWS/GEMINI_V4_20261214.md item 2; plans/shared/VISUAL_REQUIREMENTS.md backgrounds stripped B048-B049.1].",
+   "keepout": [
+    [
+     0.5,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.125,
+     0.2,
+     0.875,
+     0.4
+    ],
+    [
+     0.125,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.125,
+     0.6,
+     0.625,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [],
+   "keepout_src": "desc_fill_v7.py: content-mask boxes from v7work/panels/p104.jpg, no balloons on panel"
   },
   {
    "panel": 2,
@@ -174,7 +244,38 @@
    "frame": 9470,
    "audio_owed": false,
    "moves": "NEW VISUAL (not yet in film): the actual B033 shutter photograph of the tray (asset J0065-snapshot-6322.webp: 12 printed cream word tags plus one unlabelled dot (the 13th direction, cutter), \"Longer history\" / \"More recent designs\" / \"Size\" handwritten, thin arrows from one dot) hangs as a cream-bordered print in the dark void, slightly tilted, softly glowing.",
-   "keepout": [],
+   "keepout": [
+    [
+     0.125,
+     0.0,
+     0.25,
+     0.2
+    ],
+    [
+     0.125,
+     0.2,
+     0.875,
+     0.4
+    ],
+    [
+     0.125,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.125,
+     0.6,
+     0.875,
+     0.8
+    ],
+    [
+     0.5,
+     0.8,
+     0.875,
+     1.0
+    ]
+   ],
    "img": "p02.jpg",
    "words": 3,
    "visual": "new",
@@ -185,7 +286,16 @@
    "sens_thr": 12,
    "source": "v4work/render/p02.png + overlay_u05_v4.py",
    "v6": "v5 panel (lettered image unchanged)",
-   "img_v6": "out/lettered/p02.jpg"
+   "img_v6": "out/lettered/p02.jpg",
+   "balloon_boxes": [
+    [
+     0.338,
+     0.017,
+     0.759,
+     0.178
+    ]
+   ],
+   "keepout_src": "desc_fill_v7.py: content-mask boxes from panels_v5/p02.jpg, balloon_boxes (lettered-vs-raw diff) masked out"
   },
   {
    "panel": 3,
@@ -204,7 +314,26 @@
    "frame": 9593,
    "audio_owed": true,
    "moves": "NEW VISUAL: camera moves closer and tilts over the same print; two lit 3D tubes (shaded, with highlight) trace the photo's two axes — Size across, history up — over the tray grid, so the two numbers per boat word are visible.",
-   "keepout": [],
+   "keepout": [
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
    "img": "p03.jpg",
    "words": 14,
    "visual": "new",
@@ -215,7 +344,16 @@
    "sens_thr": 12,
    "source": "v4work/render/p03.png + overlay_u05_v4.py",
    "v6": "v5 panel (lettered image unchanged)",
-   "img_v6": "out/lettered/p03.jpg"
+   "img_v6": "out/lettered/p03.jpg",
+   "balloon_boxes": [
+    [
+     0.009,
+     0.017,
+     0.669,
+     0.261
+    ]
+   ],
+   "keepout_src": "desc_fill_v7.py: content-mask boxes from panels_v5/p03.jpg, balloon_boxes (lettered-vs-raw diff) masked out"
   },
   {
    "panel": 101,
@@ -228,7 +366,42 @@
    "img_v6": "v7work/panels/p101.jpg",
    "src": "HADI_FEEDBACK_20261213-2141.md (+ 21:52 section for item 5); FLAGS_V5.md",
    "v6b": "fixed in fix round 1",
-   "v7": "v7: re-rendered in the one colour map (F7)"
+   "v7": "v7: re-rendered in the one colour map (F7)",
+   "moves": "TARGET (not yet in film): Lit 3D tube arrows with cone heads are extracted/redrawn exactly on the first photograph's printed arrows, registered to the print (print origin = 3D origin, same scale, no flip), tags readable underneath [src: HADI_FEEDBACK_20261213-2141.md item 2; FLAGS_V5.md F1].",
+   "keepout": [
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [],
+   "keepout_src": "desc_fill_v7.py: content-mask boxes from v7work/panels/p101.jpg, no balloons on panel"
   },
   {
    "panel": 102,
@@ -240,7 +413,42 @@
    "target_for": "item 2",
    "img_v6": "v7work/panels/p102.jpg",
    "src": "HADI_FEEDBACK_20261213-2141.md (+ 21:52 section for item 5); FLAGS_V5.md",
-   "v7": "v7: re-rendered in the one colour map (F7)"
+   "v7": "v7: re-rendered in the one colour map (F7)",
+   "moves": "TARGET (not yet in film): From the same camera, the first print's background fades to about 25% while the extracted lit arrows stay unmoved in place and rise slightly, no flip [src: HADI_FEEDBACK_20261213-2141.md item 2].",
+   "keepout": [
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [],
+   "keepout_src": "desc_fill_v7.py: content-mask boxes from v7work/panels/p102.jpg, no balloons on panel"
   },
   {
    "panel": 4,
@@ -259,7 +467,38 @@
    "frame": 9670,
    "audio_owed": true,
    "moves": "NEW VISUAL (not yet in film) · real 3D render (Blender Cycles, v4work/scene_u05_v4.py, seeded data_u05_v4.json): the print is gone; the boat directions stand as lit, shaded 3D tube arrows with cone heads from one glowing origin, in the size × history plane seen from above in perspective (near arrows thicker); tips where the photo's tags were. No board, no rectangle.",
-   "keepout": [],
+   "keepout": [
+    [
+     0.125,
+     0.2,
+     0.375,
+     0.4
+    ],
+    [
+     0.5,
+     0.2,
+     0.75,
+     0.4
+    ],
+    [
+     0.25,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.25,
+     0.6,
+     0.375,
+     0.8
+    ],
+    [
+     0.5,
+     0.6,
+     0.875,
+     0.8
+    ]
+   ],
    "img": "p04.jpg",
    "words": 7,
    "visual": "new",
@@ -270,7 +509,16 @@
    "sens_thr": 12,
    "source": "v4work/render/p04.png + overlay_u05_v4.py",
    "v6": "v5 panel (lettered image unchanged)",
-   "img_v6": "out/lettered/p04.jpg"
+   "img_v6": "out/lettered/p04.jpg",
+   "balloon_boxes": [
+    [
+     0.009,
+     0.017,
+     0.619,
+     0.178
+    ]
+   ],
+   "keepout_src": "desc_fill_v7.py: content-mask boxes from panels_v5/p04.jpg, balloon_boxes (lettered-vs-raw diff) masked out"
   },
   {
    "panel": 103,
@@ -282,7 +530,48 @@
    "target_for": "item 2 + F3",
    "img_v6": "v7work/panels/p103.jpg",
    "src": "HADI_FEEDBACK_20261213-2141.md (+ 21:52 section for item 5); FLAGS_V5.md",
-   "v7": "v7: re-rendered in the one colour map (F7)"
+   "v7": "v7: re-rendered in the one colour map (F7)",
+   "moves": "TARGET (not yet in film): The print background disappears entirely, leaving only its arrows at the same screen positions, as the camera eases from top-down to oblique so depth becomes visible [src: HADI_FEEDBACK_20261213-2141.md item 2; FLAGS_V5.md F3].",
+   "keepout": [
+    [
+     0.625,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.25,
+     0.2,
+     0.375,
+     0.4
+    ],
+    [
+     0.5,
+     0.2,
+     0.75,
+     0.4
+    ],
+    [
+     0.25,
+     0.4,
+     0.75,
+     0.6
+    ],
+    [
+     0.5,
+     0.6,
+     0.75,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [],
+   "keepout_src": "desc_fill_v7.py: content-mask boxes from v7work/panels/p103.jpg, no balloons on panel"
   },
   {
    "panel": 107,
@@ -296,7 +585,48 @@
    "src": "fresh_check_v6_independent.md (fix round 1) + HADI_FEEDBACK_20261213-2141.md; FLAGS_V5.md",
    "v6b": "new in fix round 1",
    "v6e": "v6e: copy of v6d panel (byte-identical compose)",
-   "v7": "v7: re-rendered in the one colour map (F7)"
+   "v7": "v7: re-rendered in the one colour map (F7)",
+   "moves": "TARGET (not yet in film): Print gone, camera eased to low oblique, arrows stand as objects in space and the print's cream tags ride dimmed with their tips, cutter arrow untagged as on the print [src: FLAGS_V5.md F2+F3].",
+   "keepout": [
+    [
+     0.625,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.125,
+     0.2,
+     0.375,
+     0.4
+    ],
+    [
+     0.5,
+     0.2,
+     0.875,
+     0.4
+    ],
+    [
+     0.125,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.625,
+     0.6,
+     0.875,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     0.875,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [],
+   "keepout_src": "desc_fill_v7.py: content-mask boxes from v7work/panels/p107.jpg, no balloons on panel"
   },
   {
    "panel": 5,
@@ -311,7 +641,26 @@
    "frame": 9687,
    "audio_owed": true,
    "moves": "NEW VISUAL (not yet in film) · real 3D render (Blender Cycles, v4work/scene_u05_v4.py, seeded data_u05_v4.json): (silent) the camera tilts down to a clearly oblique, low view; the same arrows still lie flat in their plane — nothing under them, the plane is only implied by the arrows themselves.",
-   "keepout": [],
+   "keepout": [
+    [
+     0.25,
+     0.2,
+     0.375,
+     0.4
+    ],
+    [
+     0.125,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.5,
+     0.6,
+     1.0,
+     0.8
+    ]
+   ],
    "img": "p05.jpg",
    "words": 0,
    "visual": "new",
@@ -322,7 +671,9 @@
    "sens_thr": 12,
    "source": "v4work/render/p05.png + overlay_u05_v4.py",
    "v6": "v5 panel (lettered image unchanged)",
-   "img_v6": "out/lettered/p05.jpg"
+   "img_v6": "out/lettered/p05.jpg",
+   "balloon_boxes": [],
+   "keepout_src": "desc_fill_v7.py: content-mask boxes from panels_v5/p05.jpg, no balloons on panel"
   },
   {
    "panel": 6,
@@ -341,7 +692,38 @@
    "frame": 9741,
    "audio_owed": false,
    "moves": "NEW VISUAL (not yet in film) · real 3D render (Blender Cycles, v4work/scene_u05_v4.py, seeded data_u05_v4.json): a thin white speed axis rises perpendicular out of the origin; arrows still flat; handwritten \"speed\" label at its top. No shaded area.",
-   "keepout": [],
+   "keepout": [
+    [
+     0.5,
+     0.2,
+     0.625,
+     0.4
+    ],
+    [
+     0.25,
+     0.4,
+     0.375,
+     0.6
+    ],
+    [
+     0.5,
+     0.4,
+     0.625,
+     0.6
+    ],
+    [
+     0.25,
+     0.6,
+     0.75,
+     0.8
+    ],
+    [
+     0.5,
+     0.8,
+     0.875,
+     1.0
+    ]
+   ],
    "img": "p06.jpg",
    "words": 7,
    "visual": "new",
@@ -352,7 +734,16 @@
    "sens_thr": 12,
    "source": "v4work/render/p06.png + overlay_u05_v4.py",
    "v6": "v5 panel (lettered image unchanged)",
-   "img_v6": "out/lettered/p06.jpg"
+   "img_v6": "out/lettered/p06.jpg",
+   "balloon_boxes": [
+    [
+     0.009,
+     0.017,
+     0.5,
+     0.178
+    ]
+   ],
+   "keepout_src": "desc_fill_v7.py: content-mask boxes from panels_v5/p06.jpg, balloon_boxes (lettered-vs-raw diff) masked out"
   },
   {
    "panel": 108,
@@ -364,7 +755,54 @@
    "target_for": "F4 growth + F5",
    "img_v6": "v7work/panels/p108.jpg",
    "src": "HADI_FEEDBACK_20261213-2141.md; FLAGS_V5.md; plans/shared/REVIEWS/GEMINI_V4_20261214.md; plans/shared/VISUAL_REQUIREMENTS.md",
-   "v7": "new in v7 (UPDF-99-U05-V7)"
+   "v7": "new in v7 (UPDF-99-U05-V7)",
+   "moves": "TARGET (not yet in film): The speed axis grows out of the origin as a thin lit tube with shaded cone head, dimmer than boat arrows; low side camera, arrows rise and sink from flat positions, three fastest and three slowest keep a faint ghost, no plane drawn [src: FLAGS_V5.md F4+F5].",
+   "keepout": [
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.125,
+     0.8
+    ],
+    [
+     0.375,
+     0.6,
+     0.5,
+     0.8
+    ],
+    [
+     0.625,
+     0.6,
+     0.875,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [],
+   "keepout_src": "desc_fill_v7.py: content-mask boxes from v7work/panels/p108.jpg, no balloons on panel"
   },
   {
    "panel": 7,
@@ -383,7 +821,38 @@
    "frame": 9882,
    "audio_owed": false,
    "moves": "NEW VISUAL (not yet in film) · real 3D render (Blender Cycles, v4work/scene_u05_v4.py, seeded data_u05_v4.json): each arrow lifts or sinks by its speed number: fast designs (speedboat, hovercraft, runabout) rise above, slow/old ones (coracle, houseboat, canoe) sink below; for the three fastest and three slowest a faint ghost of the flat arrow and a dashed link show how far it moved; handwritten speed label on the axis. No plane drawn.",
-   "keepout": [],
+   "keepout": [
+    [
+     0.5,
+     0.0,
+     0.625,
+     0.2
+    ],
+    [
+     0.5,
+     0.2,
+     0.625,
+     0.4
+    ],
+    [
+     0.25,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.25,
+     0.6,
+     0.75,
+     0.8
+    ],
+    [
+     0.5,
+     0.8,
+     0.625,
+     1.0
+    ]
+   ],
    "img": "p07.jpg",
    "words": 14,
    "visual": "new",
@@ -394,7 +863,16 @@
    "sens_thr": 12,
    "source": "v4work/render/p07.png + overlay_u05_v4.py",
    "v6": "v5 panel (lettered image unchanged)",
-   "img_v6": "out/lettered/p07.jpg"
+   "img_v6": "out/lettered/p07.jpg",
+   "balloon_boxes": [
+    [
+     0.009,
+     0.017,
+     0.494,
+     0.339
+    ]
+   ],
+   "keepout_src": "desc_fill_v7.py: content-mask boxes from panels_v5/p07.jpg, balloon_boxes (lettered-vs-raw diff) masked out"
   },
   {
    "panel": 120,
@@ -408,7 +886,42 @@
    "src": "HADI_FEEDBACK_20261213-2141.md (+ 21:52 section for item 5); FLAGS_V5.md",
    "v6b": "fixed in fix round 1",
    "v6e": "v6e: on-panel text has no arrow-count digit or word (compose_v6e no13 guard)",
-   "v7": "v7: foot caption raised clear of the frame"
+   "v7": "v7: foot caption raised clear of the frame",
+   "moves": "TARGET (not yet in film): The second (speed) photograph appears, 3D oriented to match it so lit arrows sit registered on its printed arrows, then print fades to about 28% and disappears, no flip [src: HADI_FEEDBACK_20261213-2141.md item 2].",
+   "keepout": [
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [],
+   "keepout_src": "desc_fill_v7.py: content-mask boxes from v7work/panels/p120.jpg, no balloons on panel"
   },
   {
    "panel": 8,
@@ -427,7 +940,32 @@
    "frame": 9963,
    "audio_owed": true,
    "moves": "NEW VISUAL (not yet in film) · real 3D render (Blender Cycles, v5work/scene_u05_v5.py, seeded data_u05_v5.json (v4 photo colour map kept)): same 3D arrows; a cream word tag (the photo's tag style) sits just past every arrowhead, placed from the data (thin leader line where tags crowd), so each boat word is readable at its arrow's tip.",
-   "keepout": [],
+   "keepout": [
+    [
+     0.375,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.875,
+     0.8
+    ],
+    [
+     0.5,
+     0.8,
+     0.75,
+     1.0
+    ]
+   ],
    "img": "p08.jpg",
    "words": 10,
    "visual": "new",
@@ -438,7 +976,16 @@
    "sens_thr": 12,
    "source": "v5work/render/p08.png + overlay_u05_v5.py",
    "v6": "v5 panel (lettered image unchanged)",
-   "img_v6": "out/lettered/p08.jpg"
+   "img_v6": "out/lettered/p08.jpg",
+   "balloon_boxes": [
+    [
+     0.009,
+     0.017,
+     0.644,
+     0.178
+    ]
+   ],
+   "keepout_src": "desc_fill_v7.py: content-mask boxes from panels_v5/p08.jpg, balloon_boxes (lettered-vs-raw diff) masked out"
   },
   {
    "panel": 121,
@@ -451,7 +998,42 @@
    "img_v6": "v6ework/panels/p121.jpg",
    "src": "fresh_check_v6_independent.md (fix round 1) + HADI_FEEDBACK_20261213-2141.md; FLAGS_V5.md",
    "v6b": "new in fix round 1",
-   "v6e": "v6e: on-panel text has no arrow-count digit or word (compose_v6e no13 guard)"
+   "v6e": "v6e: on-panel text has no arrow-count digit or word (compose_v6e no13 guard)",
+   "moves": "TARGET (not yet in film): One continuous camera orbit, no cuts, carries the same arrows from speed view to three-quarter view, tags staying on their tips, ending with three thin dim lit tube axes labelled size, history, speed, speed vertical [src: FLAGS_V5.md F6+F4].",
+   "keepout": [
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     0.875,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.875,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     0.875,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [],
+   "keepout_src": "desc_fill_v7.py: content-mask boxes from v6ework/panels/p121.jpg, no balloons on panel"
   },
   {
    "panel": 9,
@@ -503,7 +1085,36 @@
    "target_for": "F7",
    "img_v6": "v7work/panels/p122.jpg",
    "src": "HADI_FEEDBACK_20261213-2141.md; FLAGS_V5.md; plans/shared/REVIEWS/GEMINI_V4_20261214.md; plans/shared/VISUAL_REQUIREMENTS.md",
-   "v7": "new in v7 (UPDF-99-U05-V7)"
+   "v7": "new in v7 (UPDF-99-U05-V7)",
+   "moves": "TARGET (not yet in film): In the one colour map for the whole unit, the same arrows from the speed photograph turn head-on, visibly the speed photo's arrows, not a recoloured rearranged object [src: FLAGS_V5.md F7].",
+   "keepout": [
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [],
+   "keepout_src": "desc_fill_v7.py: content-mask boxes from v7work/panels/p122.jpg, no balloons on panel"
   },
   {
    "panel": 10,
@@ -546,7 +1157,42 @@
    "target_for": "F8",
    "img_v6": "v7work/panels/p124.jpg",
    "src": "HADI_FEEDBACK_20261213-2141.md; FLAGS_V5.md; plans/shared/REVIEWS/GEMINI_V4_20261214.md; plans/shared/VISUAL_REQUIREMENTS.md",
-   "v7": "new in v7 (UPDF-99-U05-V7)"
+   "v7": "new in v7 (UPDF-99-U05-V7)",
+   "moves": "TARGET (not yet in film): A ghost of the photograph's print frame appears around the fan as the workshop's limit, and the fourth direction runs out through it toward the viewer as the frame dissolves outward [src: FLAGS_V5.md F8].",
+   "keepout": [
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [],
+   "keepout_src": "desc_fill_v7.py: content-mask boxes from v7work/panels/p124.jpg, no balloons on panel"
   },
   {
    "panel": 11,
@@ -600,7 +1246,44 @@
    "frame": 10170,
    "audio_owed": true,
    "moves": "NEW VISUAL (not yet in film) · real 3D render (Blender Cycles, v5work/scene_u05_v5.py, seeded data_u05_v5.json on the film's held-frame arrangement): the camera pushes in head-on on the SAME tips the film just held in P10/P11 (same arrangement and colours, about 1.3x closer, origin glow at the centre where the film's was), the shafts running straight back behind the tips toward a far origin hidden behind them: a closer look at the held picture, nothing jumps.",
-   "keepout": [],
+   "keepout": [
+    [
+     0.25,
+     0.2,
+     0.625,
+     0.4
+    ],
+    [
+     0.75,
+     0.2,
+     0.875,
+     0.4
+    ],
+    [
+     0.375,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.375,
+     0.6,
+     0.625,
+     0.8
+    ],
+    [
+     0.75,
+     0.6,
+     0.875,
+     0.8
+    ],
+    [
+     0.375,
+     0.8,
+     0.5,
+     1.0
+    ]
+   ],
    "img": "p12.jpg",
    "words": 2,
    "visual": "new",
@@ -610,7 +1293,16 @@
    "pad": 6,
    "source": "v5work/render/p12.png + overlay_u05_v5.py",
    "v6": "v5 panel (lettered image unchanged)",
-   "img_v6": "out/lettered/p12.jpg"
+   "img_v6": "out/lettered/p12.jpg",
+   "balloon_boxes": [
+    [
+     0.009,
+     0.017,
+     0.228,
+     0.178
+    ]
+   ],
+   "keepout_src": "desc_fill_v7.py: content-mask boxes from panels_v5/p12.jpg, balloon_boxes (lettered-vs-raw diff) masked out"
   },
   {
    "panel": 13,
@@ -629,7 +1321,32 @@
    "frame": 10194,
    "audio_owed": true,
    "moves": "NEW VISUAL (not yet in film) · real 3D render (Blender Cycles, v5work/scene_u05_v5.py, seeded data_u05_v5.json on the film's held-frame arrangement): slow reveal 1/4: the P12 arrangement held (tips stay where they are), camera eases just off the axis so the shafts begin to show depth, running back toward the far origin behind the tips.",
-   "keepout": [],
+   "keepout": [
+    [
+     0.25,
+     0.2,
+     0.375,
+     0.4
+    ],
+    [
+     0.375,
+     0.4,
+     0.75,
+     0.6
+    ],
+    [
+     0.375,
+     0.6,
+     0.5,
+     0.8
+    ],
+    [
+     0.375,
+     0.8,
+     0.5,
+     1.0
+    ]
+   ],
    "img": "p13.jpg",
    "words": 11,
    "visual": "new",
@@ -640,7 +1357,16 @@
    "sens_thr": 12,
    "source": "v5work/render/p13.png + overlay_u05_v5.py",
    "v6": "v5 panel (lettered image unchanged)",
-   "img_v6": "out/lettered/p13.jpg"
+   "img_v6": "out/lettered/p13.jpg",
+   "balloon_boxes": [
+    [
+     0.503,
+     0.017,
+     0.909,
+     0.339
+    ]
+   ],
+   "keepout_src": "desc_fill_v7.py: content-mask boxes from panels_v5/p13.jpg, balloon_boxes (lettered-vs-raw diff) masked out"
   },
   {
    "panel": 123,
@@ -653,7 +1379,48 @@
    "img_v6": "v6ework/panels/p123.jpg",
    "src": "fresh_check_v6_independent.md (fix round 1) + HADI_FEEDBACK_20261213-2141.md; FLAGS_V5.md",
    "v6b": "new in fix round 1",
-   "v6e": "v6e: copy of v6d panel (byte-identical compose)"
+   "v6e": "v6e: copy of v6d panel (byte-identical compose)",
+   "moves": "TARGET (not yet in film): From about 39 degrees off-axis so every cone shows its side, shafts run back behind the tips and fade toward the hidden far origin, no glow, no convergence meeting point [src: FLAGS_V5.md F10].",
+   "keepout": [
+    [
+     0.0,
+     0.0,
+     0.5,
+     0.2
+    ],
+    [
+     0.625,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     0.75,
+     0.4
+    ],
+    [
+     0.125,
+     0.4,
+     0.75,
+     0.6
+    ],
+    [
+     0.25,
+     0.6,
+     0.625,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [],
+   "keepout_src": "desc_fill_v7.py: content-mask boxes from v6ework/panels/p123.jpg, no balloons on panel"
   },
   {
    "panel": 14,
@@ -674,7 +1441,26 @@
    "frame": 10224,
    "audio_owed": true,
    "moves": "NEW VISUAL (not yet in film) · real 3D render (Blender Cycles, v5work/scene_u05_v5.py, seeded data_u05_v5.json on the film's held-frame arrangement): slow reveal 2/4: camera steps back and swings to a high 3/4 view from the tips side: the tips on the right, the shafts converging toward a small glowing far origin now visible on the left.",
-   "keepout": [],
+   "keepout": [
+    [
+     0.25,
+     0.2,
+     0.375,
+     0.4
+    ],
+    [
+     0.25,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.5,
+     0.6,
+     1.0,
+     0.8
+    ]
+   ],
    "img": "p14.jpg",
    "words": 11,
    "visual": "new",
@@ -685,7 +1471,22 @@
    "sens_thr": 12,
    "source": "v5work/render/p14.png + overlay_u05_v5.py",
    "v6": "v5 panel (lettered image unchanged)",
-   "img_v6": "out/lettered/p14.jpg"
+   "img_v6": "out/lettered/p14.jpg",
+   "balloon_boxes": [
+    [
+     0.009,
+     0.017,
+     0.359,
+     0.178
+    ],
+    [
+     0.362,
+     0.017,
+     0.959,
+     0.178
+    ]
+   ],
+   "keepout_src": "desc_fill_v7.py: content-mask boxes from panels_v5/p14.jpg, balloon_boxes (lettered-vs-raw diff) masked out"
   },
   {
    "panel": 105,
@@ -696,7 +1497,30 @@
    "balloon_text": [],
    "target_for": "item 4",
    "img_v6": "v6work/panels/p105.jpg",
-   "src": "HADI_FEEDBACK_20261213-2141.md (+ 21:52 section for item 5); FLAGS_V5.md"
+   "src": "HADI_FEEDBACK_20261213-2141.md (+ 21:52 section for item 5); FLAGS_V5.md",
+   "moves": "TARGET (not yet in film): Camera zooms way back to a far side view, origin glowing at left, bundle reads as one needle, deviations under 5% of its length [src: HADI_FEEDBACK_20261213-2141.md item 4].",
+   "keepout": [
+    [
+     0.625,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.8,
+     0.75,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [],
+   "keepout_src": "desc_fill_v7.py: content-mask boxes from v6work/panels/p105.jpg, no balloons on panel"
   },
   {
    "panel": 15,
@@ -715,7 +1539,20 @@
    "frame": 10414,
    "audio_owed": true,
    "moves": "NEW VISUAL (not yet in film) · real 3D render (Blender Cycles, v5work/scene_u05_v5.py, seeded data_u05_v5.json on the film's held-frame arrangement): slow reveal 3/4: side view from far away; the arrows run together from the distant origin almost as one line and separate only near their tips.",
-   "keepout": [],
+   "keepout": [
+    [
+     0.0,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.625,
+     0.6,
+     0.875,
+     0.8
+    ]
+   ],
    "img": "p15.jpg",
    "words": 9,
    "visual": "new",
@@ -726,7 +1563,16 @@
    "sens_thr": 12,
    "source": "v5work/render/p15.png + overlay_u05_v5.py",
    "v6": "v5 panel (lettered image unchanged)",
-   "img_v6": "out/lettered/p15.jpg"
+   "img_v6": "out/lettered/p15.jpg",
+   "balloon_boxes": [
+    [
+     0.009,
+     0.017,
+     0.591,
+     0.261
+    ]
+   ],
+   "keepout_src": "desc_fill_v7.py: content-mask boxes from panels_v5/p15.jpg, balloon_boxes (lettered-vs-raw diff) masked out"
   },
   {
    "panel": 106,
@@ -737,7 +1583,42 @@
    "balloon_text": [],
    "target_for": "item 4",
    "img_v6": "v6work/panels/p106.jpg",
-   "src": "HADI_FEEDBACK_20261213-2141.md (+ 21:52 section for item 5); FLAGS_V5.md"
+   "src": "HADI_FEEDBACK_20261213-2141.md (+ 21:52 section for item 5); FLAGS_V5.md",
+   "moves": "TARGET (not yet in film): Camera zooms back in from far side view to the tips, lit tube arrows with cone heads separate readably [src: HADI_FEEDBACK_20261213-2141.md item 4].",
+   "keepout": [
+    [
+     0.625,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     0.875,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.875,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     0.75,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [],
+   "keepout_src": "desc_fill_v7.py: content-mask boxes from v6work/panels/p106.jpg, no balloons on panel"
   },
   {
    "panel": 16,
@@ -758,7 +1639,26 @@
    "frame": 10470,
    "audio_owed": true,
    "moves": "NEW VISUAL (not yet in film) · real 3D render (Blender Cycles, v5work/scene_u05_v5.py, seeded data_u05_v5.json on the film's held-frame arrangement): slow reveal 4/4: camera drops low behind and below the far origin, looking up the whole length toward the tips — straight lines from the distant origin, a thin bundle that opens only at the tips.",
-   "keepout": [],
+   "keepout": [
+    [
+     0.375,
+     0.2,
+     0.5,
+     0.4
+    ],
+    [
+     0.375,
+     0.4,
+     0.625,
+     0.6
+    ],
+    [
+     0.375,
+     0.6,
+     0.625,
+     0.8
+    ]
+   ],
    "img": "p16.jpg",
    "words": 15,
    "visual": "new",
@@ -768,7 +1668,22 @@
    "pad": 6,
    "source": "v5work/render/p16.png + overlay_u05_v5.py",
    "v6": "v5 panel (lettered image unchanged)",
-   "img_v6": "out/lettered/p16.jpg"
+   "img_v6": "out/lettered/p16.jpg",
+   "balloon_boxes": [
+    [
+     0.009,
+     0.156,
+     0.294,
+     0.483
+    ],
+    [
+     0.381,
+     0.017,
+     0.988,
+     0.178
+    ]
+   ],
+   "keepout_src": "desc_fill_v7.py: content-mask boxes from panels_v5/p16.jpg, balloon_boxes (lettered-vs-raw diff) masked out"
   },
   {
    "panel": 110,
@@ -779,7 +1694,30 @@
    "balloon_text": [],
    "target_for": "item 5a",
    "img_v6": "v6work/panels/p110.jpg",
-   "src": "HADI_FEEDBACK_20261213-2141.md (+ 21:52 section for item 5); FLAGS_V5.md"
+   "src": "HADI_FEEDBACK_20261213-2141.md (+ 21:52 section for item 5); FLAGS_V5.md",
+   "moves": "TARGET (not yet in film): Far side shot, distant origin at left, every shaft one straight bundle from that origin, no second marker yet [src: HADI_FEEDBACK_20261213-2141.md 21:52 Design bullet 1].",
+   "keepout": [
+    [
+     0.625,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.0,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.0,
+     0.8,
+     0.75,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [],
+   "keepout_src": "desc_fill_v7.py: content-mask boxes from v6work/panels/p110.jpg, no balloons on panel"
   },
   {
    "panel": 111,
@@ -790,7 +1728,30 @@
    "balloon_text": [],
    "target_for": "item 5b",
    "img_v6": "v6work/panels/p111.jpg",
-   "src": "HADI_FEEDBACK_20261213-2141.md (+ 21:52 section for item 5); FLAGS_V5.md"
+   "src": "HADI_FEEDBACK_20261213-2141.md (+ 21:52 section for item 5); FLAGS_V5.md",
+   "moves": "TARGET (not yet in film): A second slightly ghosted marker splits off the distant origin and glides up the shared shaft toward the tips in one continuous move; behind it bundle stays straight, ahead arrows restart from it and fan out [src: HADI_FEEDBACK_20261213-2141.md 21:52 Design bullet 2].",
+   "keepout": [
+    [
+     0.625,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.0,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.0,
+     0.8,
+     0.875,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [],
+   "keepout_src": "desc_fill_v7.py: content-mask boxes from v6work/panels/p111.jpg, no balloons on panel"
   },
   {
    "panel": 17,
@@ -809,7 +1770,32 @@
    "frame": 10470,
    "audio_owed": true,
    "moves": "NEW VISUAL (not yet in film) · real 3D render (Blender Cycles, v5work/scene_u05_v5.py, seeded data_u05_v5.json on the film's held-frame arrangement): the bundle arrives from the left as one shared straight stem and bends only near a small glowing local origin, each arrow curving (cubic Hermite tangent blend, k0=0.3R, k1=0.9R; end direction = the word minus the shared mean, so the directions surround the origin) into its own 3D direction — curling back, down-back, up, forward toward the viewer, sideways — a small 3D ball of directions, no flat fan; \"local origin\" label.",
-   "keepout": [],
+   "keepout": [
+    [
+     0.0,
+     0.2,
+     0.75,
+     0.4
+    ],
+    [
+     0.375,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.375,
+     0.6,
+     0.875,
+     0.8
+    ],
+    [
+     0.5,
+     0.8,
+     0.75,
+     1.0
+    ]
+   ],
    "img": "p17.jpg",
    "words": 20,
    "visual": "new",
@@ -820,7 +1806,16 @@
    "sens_thr": 12,
    "source": "v5work/render/p17.png + overlay_u05_v5.py",
    "v6": "v5 panel (lettered image unchanged)",
-   "img_v6": "out/lettered/p17.jpg"
+   "img_v6": "out/lettered/p17.jpg",
+   "balloon_boxes": [
+    [
+     0.009,
+     0.456,
+     0.366,
+     0.906
+    ]
+   ],
+   "keepout_src": "desc_fill_v7.py: content-mask boxes from panels_v5/p17.jpg, balloon_boxes (lettered-vs-raw diff) masked out"
   },
   {
    "panel": 112,
@@ -832,7 +1827,42 @@
    "target_for": "item 5c",
    "img_v6": "v6ework/panels/p112.jpg",
    "src": "HADI_FEEDBACK_20261213-2141.md (+ 21:52 section for item 5); FLAGS_V5.md",
-   "v6e": "v6e: on-panel text has no arrow-count digit or word (compose_v6e no13 guard)"
+   "v6e": "v6e: on-panel text has no arrow-count digit or word (compose_v6e no13 guard)",
+   "moves": "TARGET (not yet in film): Camera settles close on the ghosted marker as short arrows fan out around it in three local directions, differing only at tips, faint dashed line keeping the straight shared run visible behind [src: HADI_FEEDBACK_20261213-2141.md 21:52 Design bullet 3].",
+   "keepout": [
+    [
+     0.625,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     0.75,
+     0.4
+    ],
+    [
+     0.125,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.375,
+     0.6,
+     0.75,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     0.875,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [],
+   "keepout_src": "desc_fill_v7.py: content-mask boxes from v6ework/panels/p112.jpg, no balloons on panel"
   },
   {
    "panel": 18,
@@ -851,7 +1881,32 @@
    "frame": 10488,
    "audio_owed": true,
    "moves": "NEW VISUAL (not yet in film) · real 3D render (Blender Cycles, v5work/scene_u05_v5.py, seeded data_u05_v5.json on the film's held-frame arrangement): back to the straight lines, seen high from behind the far origin: the bundle runs away from the viewer toward the tips.",
-   "keepout": [],
+   "keepout": [
+    [
+     0.625,
+     0.2,
+     0.75,
+     0.4
+    ],
+    [
+     0.375,
+     0.4,
+     0.625,
+     0.6
+    ],
+    [
+     0.25,
+     0.6,
+     0.5,
+     0.8
+    ],
+    [
+     0.125,
+     0.8,
+     0.375,
+     1.0
+    ]
+   ],
    "img": "p18.jpg",
    "words": 16,
    "visual": "new",
@@ -861,7 +1916,16 @@
    "pad": 6,
    "source": "v5work/render/p18.png + overlay_u05_v5.py",
    "v6": "v5 panel (lettered image unchanged)",
-   "img_v6": "out/lettered/p18.jpg"
+   "img_v6": "out/lettered/p18.jpg",
+   "balloon_boxes": [
+    [
+     0.009,
+     0.017,
+     0.512,
+     0.339
+    ]
+   ],
+   "keepout_src": "desc_fill_v7.py: content-mask boxes from panels_v5/p18.jpg, balloon_boxes (lettered-vs-raw diff) masked out"
   },
   {
    "panel": 113,
@@ -872,7 +1936,30 @@
    "balloon_text": [],
    "target_for": "item 5d",
    "img_v6": "v6work/panels/p113.jpg",
-   "src": "HADI_FEEDBACK_20261213-2141.md (+ 21:52 section for item 5); FLAGS_V5.md"
+   "src": "HADI_FEEDBACK_20261213-2141.md (+ 21:52 section for item 5); FLAGS_V5.md",
+   "moves": "TARGET (not yet in film): Marker slides back into the distant origin, fan collapses and narrows, bundle straight again in same far side shot [src: HADI_FEEDBACK_20261213-2141.md 21:52 Design bullet 4].",
+   "keepout": [
+    [
+     0.625,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.0,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.0,
+     0.8,
+     0.75,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [],
+   "keepout_src": "desc_fill_v7.py: content-mask boxes from v6work/panels/p113.jpg, no balloons on panel"
   },
   {
    "panel": 19,
@@ -891,7 +1978,44 @@
    "frame": 10528,
    "audio_owed": true,
    "moves": "NEW VISUAL (not yet in film) · real 3D render (Blender Cycles, v5work/scene_u05_v5.py, seeded data_u05_v5.json on the film's held-frame arrangement): near head-on view at the tips from the other side: with the word tags back on, the tips of the film's arrangement look far apart, each boat pointing its own way.",
-   "keepout": [],
+   "keepout": [
+    [
+     0.375,
+     0.0,
+     0.5,
+     0.2
+    ],
+    [
+     0.375,
+     0.2,
+     0.75,
+     0.4
+    ],
+    [
+     0.375,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.375,
+     0.6,
+     0.625,
+     0.8
+    ],
+    [
+     0.75,
+     0.6,
+     0.875,
+     0.8
+    ],
+    [
+     0.375,
+     0.8,
+     0.5,
+     1.0
+    ]
+   ],
    "img": "p19.jpg",
    "words": 16,
    "visual": "new",
@@ -901,7 +2025,16 @@
    "pad": 6,
    "source": "v5work/render/p19.png + overlay_u05_v5.py",
    "v6": "v5 panel (lettered image unchanged)",
-   "img_v6": "out/lettered/p19.jpg"
+   "img_v6": "out/lettered/p19.jpg",
+   "balloon_boxes": [
+    [
+     0.009,
+     0.289,
+     0.272,
+     0.933
+    ]
+   ],
+   "keepout_src": "desc_fill_v7.py: content-mask boxes from panels_v5/p19.jpg, balloon_boxes (lettered-vs-raw diff) masked out"
   },
   {
    "panel": 126,
@@ -913,7 +2046,42 @@
    "target_for": "F13 + F11",
    "img_v6": "v7work/panels/p126.jpg",
    "src": "HADI_FEEDBACK_20261213-2141.md; FLAGS_V5.md; plans/shared/REVIEWS/GEMINI_V4_20261214.md; plans/shared/VISUAL_REQUIREMENTS.md",
-   "v7": "new in v7 (UPDF-99-U05-V7)"
+   "v7": "new in v7 (UPDF-99-U05-V7)",
+   "moves": "TARGET (not yet in film): Faint ghost of first print behind head-on tips with tags in print positions for tray recall, then return to same far side shot, origin always at left [src: FLAGS_V5.md F13+F11].",
+   "keepout": [
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [],
+   "keepout_src": "desc_fill_v7.py: content-mask boxes from v7work/panels/p126.jpg, no balloons on panel"
   },
   {
    "panel": 20,
@@ -932,7 +2100,26 @@
    "frame": 10618,
    "audio_owed": true,
    "moves": "NEW VISUAL (not yet in film) · real 3D render (Blender Cycles, v5work/scene_u05_v5.py, seeded data_u05_v5.json on the film's held-frame arrangement): pull back to a view from above: the same arrows are one narrow bundle from the far origin on the left — pointing the same way all along.",
-   "keepout": [],
+   "keepout": [
+    [
+     0.375,
+     0.2,
+     0.875,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.625,
+     0.6,
+     0.875,
+     0.8
+    ]
+   ],
    "img": "p20.jpg",
    "words": 8,
    "visual": "new",
@@ -942,7 +2129,16 @@
    "pad": 6,
    "source": "v5work/render/p20.png + overlay_u05_v5.py",
    "v6": "v5 panel (lettered image unchanged)",
-   "img_v6": "out/lettered/p20.jpg"
+   "img_v6": "out/lettered/p20.jpg",
+   "balloon_boxes": [
+    [
+     0.009,
+     0.017,
+     0.669,
+     0.178
+    ]
+   ],
+   "keepout_src": "desc_fill_v7.py: content-mask boxes from panels_v5/p20.jpg, balloon_boxes (lettered-vs-raw diff) masked out"
   },
   {
    "panel": 21,
@@ -961,7 +2157,32 @@
    "frame": 10685,
    "audio_owed": false,
    "moves": "NEW VISUAL (not yet in film) · real 3D render (Blender Cycles, v5work/scene_u05_v5.py, seeded data_u05_v5.json on the film's held-frame arrangement): 3/4 side view of the bundle from the far origin; one thicker warm-white arrow runs through its middle = their average.",
-   "keepout": [],
+   "keepout": [
+    [
+     0.125,
+     0.2,
+     0.375,
+     0.4
+    ],
+    [
+     0.25,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.5,
+     0.6,
+     0.875,
+     0.8
+    ],
+    [
+     0.625,
+     0.8,
+     0.75,
+     1.0
+    ]
+   ],
    "img": "p21.jpg",
    "words": 6,
    "visual": "new",
@@ -972,7 +2193,16 @@
    "sens_thr": 12,
    "source": "v5work/render/p21.png + overlay_u05_v5.py",
    "v6": "v5 panel (lettered image unchanged)",
-   "img_v6": "out/lettered/p21.jpg"
+   "img_v6": "out/lettered/p21.jpg",
+   "balloon_boxes": [
+    [
+     0.009,
+     0.017,
+     0.528,
+     0.178
+    ]
+   ],
+   "keepout_src": "desc_fill_v7.py: content-mask boxes from panels_v5/p21.jpg, balloon_boxes (lettered-vs-raw diff) masked out"
   },
   {
    "panel": 134,
@@ -984,7 +2214,42 @@
    "target_for": "F14",
    "img_v6": "v7work/panels/p134.jpg",
    "src": "HADI_FEEDBACK_20261213-2141.md; FLAGS_V5.md; plans/shared/REVIEWS/GEMINI_V4_20261214.md; plans/shared/VISUAL_REQUIREMENTS.md",
-   "v7": "new in v7 (UPDF-99-U05-V7)"
+   "v7": "new in v7 (UPDF-99-U05-V7)",
+   "moves": "TARGET (not yet in film): From far side shot, average arrow grows from origin along middle of bundle, thicker warm-white, rest ease to 60%, visibly in the middle on arrival [src: FLAGS_V5.md F14].",
+   "keepout": [
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     0.875,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [],
+   "keepout_src": "desc_fill_v7.py: content-mask boxes from v7work/panels/p134.jpg, no balloons on panel"
   },
   {
    "panel": 131,
@@ -997,7 +2262,42 @@
    "img_v6": "v7work/panels/p131.jpg",
    "src": "HADI_FEEDBACK_20261213-2141.md (+ 21:52 section for item 5); FLAGS_V5.md",
    "v6e": "v6e: on-panel text has no arrow-count digit or word (compose_v6e no13 guard)",
-   "v7": "v7: full wire set incl. carrack + speedboat (row 30145)"
+   "v7": "v7: full wire set incl. carrack + speedboat (row 30145)",
+   "moves": "TARGET (not yet in film): Wire diagrams of different boats stream across top of frame while camera holds still on whole shaft in far side view, average through middle of bundle [src: HADI_FEEDBACK_20261213-2141.md item 3; FLAGS_V5.md H3].",
+   "keepout": [
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     0.125,
+     0.4
+    ],
+    [
+     0.25,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.8,
+     0.875,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [],
+   "keepout_src": "desc_fill_v7.py: content-mask boxes from v7work/panels/p131.jpg, no balloons on panel"
   },
   {
    "panel": 22,
@@ -1048,7 +2348,42 @@
    "target_for": "item 3",
    "img_v6": "v7work/panels/p132.jpg",
    "src": "HADI_FEEDBACK_20261213-2141.md (+ 21:52 section for item 5); FLAGS_V5.md",
-   "v7": "v7: full wire set incl. carrack + speedboat (row 30145)"
+   "v7": "v7: full wire set incl. carrack + speedboat (row 30145)",
+   "moves": "TARGET (not yet in film): Word 'boatness' lands as last wire diagram passes top-centre, tag under that last wire boat with dashed leader to tip end of bundle [src: HADI_FEEDBACK_20261213-2141.md item 3].",
+   "keepout": [
+    [
+     0.125,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     0.125,
+     0.4
+    ],
+    [
+     0.25,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.8,
+     0.875,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [],
+   "keepout_src": "desc_fill_v7.py: content-mask boxes from v7work/panels/p132.jpg, no balloons on panel"
   },
   {
    "panel": 23,
@@ -1069,7 +2404,38 @@
    "frame": 10869,
    "audio_owed": true,
    "moves": "NEW VISUAL (not yet in film) · real 3D render (Blender Cycles, v5work/scene_u05_v5.py, seeded data_u05_v5.json on the film's held-frame arrangement): same, closer: a handwritten \"a made-up word\" note beside the boatness tag.",
-   "keepout": [],
+   "keepout": [
+    [
+     0.0,
+     0.0,
+     0.25,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     0.25,
+     0.4
+    ],
+    [
+     0.125,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.25,
+     0.6,
+     0.625,
+     0.8
+    ],
+    [
+     0.5,
+     0.8,
+     0.625,
+     1.0
+    ]
+   ],
    "img": "p23.jpg",
    "words": 12,
    "visual": "new",
@@ -1080,7 +2446,16 @@
    "sens_thr": 12,
    "source": "v5work/render/p23.png + overlay_u05_v5.py",
    "v6": "v5 panel (lettered image unchanged)",
-   "img_v6": "out/lettered/p23.jpg"
+   "img_v6": "out/lettered/p23.jpg",
+   "balloon_boxes": [
+    [
+     0.294,
+     0.017,
+     0.897,
+     0.339
+    ]
+   ],
+   "keepout_src": "desc_fill_v7.py: content-mask boxes from panels_v5/p23.jpg, balloon_boxes (lettered-vs-raw diff) masked out"
   },
   {
    "panel": 24,
@@ -1099,7 +2474,38 @@
    "frame": 10875,
    "audio_owed": true,
    "moves": "NEW VISUAL (not yet in film) · real 3D render (Blender Cycles, v5work/scene_u05_v5.py, seeded data_u05_v5.json on the film's held-frame arrangement): closer: the tag splits \"boat · ness\"; handwritten kind·ness and dark·ness appear above and below as the usual home of -ness.",
-   "keepout": [],
+   "keepout": [
+    [
+     0.0,
+     0.0,
+     0.625,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     0.625,
+     0.4
+    ],
+    [
+     0.125,
+     0.4,
+     0.625,
+     0.6
+    ],
+    [
+     0.25,
+     0.6,
+     0.875,
+     0.8
+    ],
+    [
+     0.5,
+     0.8,
+     0.625,
+     1.0
+    ]
+   ],
    "img": "p24.jpg",
    "words": 14,
    "visual": "new",
@@ -1110,7 +2516,16 @@
    "sens_thr": 12,
    "source": "v5work/render/p24.png + overlay_u05_v5.py",
    "v6": "v5 panel (lettered image unchanged)",
-   "img_v6": "out/lettered/p24.jpg"
+   "img_v6": "out/lettered/p24.jpg",
+   "balloon_boxes": [
+    [
+     0.65,
+     0.017,
+     0.947,
+     0.5
+    ]
+   ],
+   "keepout_src": "desc_fill_v7.py: content-mask boxes from panels_v5/p24.jpg, balloon_boxes (lettered-vs-raw diff) masked out"
   },
   {
    "panel": 133,
@@ -1122,7 +2537,48 @@
    "target_for": "F15",
    "img_v6": "v6bwork/panels/p133.jpg",
    "src": "fresh_check_v6_independent.md (fix round 1) + HADI_FEEDBACK_20261213-2141.md; FLAGS_V5.md",
-   "v6b": "new in fix round 1"
+   "v6b": "new in fix round 1",
+   "moves": "TARGET (not yet in film): kind-ness, dark-ness and glowing cream boat-ness tags stack as a column with ness parts aligned, boat-ness the odd one, dashed leader to warm-white average tip, coloured arrows dimmer [src: FLAGS_V5.md F15].",
+   "keepout": [
+    [
+     0.0,
+     0.0,
+     0.5,
+     0.2
+    ],
+    [
+     0.625,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     0.875,
+     0.4
+    ],
+    [
+     0.25,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.375,
+     0.6,
+     0.625,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     0.875,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [],
+   "keepout_src": "desc_fill_v7.py: content-mask boxes from v6bwork/panels/p133.jpg, no balloons on panel"
   },
   {
    "panel": 25,
@@ -1143,7 +2599,38 @@
    "frame": 10884,
    "audio_owed": true,
    "moves": "NEW VISUAL (not yet in film) · real 3D render (Blender Cycles, v5work/scene_u05_v5.py, seeded data_u05_v5.json on the film's held-frame arrangement): the word tags return dimly at the tips; the boatness tag glows brightest on the average arrow.",
-   "keepout": [],
+   "keepout": [
+    [
+     0.0,
+     0.0,
+     0.75,
+     0.2
+    ],
+    [
+     0.625,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.625,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.625,
+     0.6,
+     0.875,
+     0.8
+    ],
+    [
+     0.625,
+     0.8,
+     0.875,
+     1.0
+    ]
+   ],
    "img": "p25.jpg",
    "words": 23,
    "visual": "new",
@@ -1154,7 +2641,16 @@
    "sens_thr": 12,
    "source": "v5work/render/p25.png + overlay_u05_v5.py",
    "v6": "v5 panel (lettered image unchanged)",
-   "img_v6": "out/lettered/p25.jpg"
+   "img_v6": "out/lettered/p25.jpg",
+   "balloon_boxes": [
+    [
+     0.009,
+     0.333,
+     0.55,
+     0.933
+    ]
+   ],
+   "keepout_src": "desc_fill_v7.py: content-mask boxes from panels_v5/p25.jpg, balloon_boxes (lettered-vs-raw diff) masked out"
   },
   {
    "panel": 135,
@@ -1166,7 +2662,42 @@
    "target_for": "F16",
    "img_v6": "v7work/panels/p135.jpg",
    "src": "HADI_FEEDBACK_20261213-2141.md; FLAGS_V5.md; plans/shared/REVIEWS/GEMINI_V4_20261214.md; plans/shared/VISUAL_REQUIREMENTS.md",
-   "v7": "new in v7 (UPDF-99-U05-V7)"
+   "v7": "new in v7 (UPDF-99-U05-V7)",
+   "moves": "TARGET (not yet in film): Other word tags dim while boatness tag gets small persistent glow and pulses once on 'Hold on to that word', same tag look reused in Unit 10 [src: FLAGS_V5.md F16].",
+   "keepout": [
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     0.875,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [],
+   "keepout_src": "desc_fill_v7.py: content-mask boxes from v7work/panels/p135.jpg, no balloons on panel"
   },
   {
    "panel": 26,
@@ -1185,7 +2716,38 @@
    "frame": 10929,
    "audio_owed": true,
    "moves": "NEW VISUAL (not yet in film) · real 3D render (Blender Cycles, v5work/scene_u05_v5.py, seeded data_u05_v5.json on the film's held-frame arrangement): camera just past the tips beside the white average arrow, looking back down it: strong perspective, the shafts recede to the far origin at the centre.",
-   "keepout": [],
+   "keepout": [
+    [
+     0.25,
+     0.2,
+     0.375,
+     0.4
+    ],
+    [
+     0.25,
+     0.4,
+     0.75,
+     0.6
+    ],
+    [
+     0.25,
+     0.6,
+     0.5,
+     0.8
+    ],
+    [
+     0.625,
+     0.6,
+     0.75,
+     0.8
+    ],
+    [
+     0.25,
+     0.8,
+     0.5,
+     1.0
+    ]
+   ],
    "img": "p26.jpg",
    "words": 10,
    "visual": "new",
@@ -1195,7 +2757,16 @@
    "pad": 6,
    "source": "v5work/render/p26.png + overlay_u05_v5.py",
    "v6": "v5 panel (lettered image unchanged)",
-   "img_v6": "out/lettered/p26.jpg"
+   "img_v6": "out/lettered/p26.jpg",
+   "balloon_boxes": [
+    [
+     0.428,
+     0.017,
+     0.9,
+     0.261
+    ]
+   ],
+   "keepout_src": "desc_fill_v7.py: content-mask boxes from panels_v5/p26.jpg, balloon_boxes (lettered-vs-raw diff) masked out"
   },
   {
    "panel": 114,
@@ -1207,7 +2778,42 @@
    "target_for": "item 5e",
    "img_v6": "v6bwork/panels/p114.jpg",
    "src": "HADI_FEEDBACK_20261213-2141.md (+ 21:52 section for item 5); FLAGS_V5.md",
-   "v6b": "fixed in fix round 1"
+   "v6b": "fixed in fix round 1",
+   "moves": "TARGET (not yet in film): Same ghosted marker reappears as one glow where fan opens, camera about 38 degrees off-axis so every head reads as cone, fan opens into second photograph's pattern with long single shaft running back [src: HADI_FEEDBACK_20261213-2141.md 21:52 Design bullet 5].",
+   "keepout": [
+    [
+     0.375,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.25,
+     0.2,
+     0.75,
+     0.4
+    ],
+    [
+     0.25,
+     0.4,
+     0.625,
+     0.6
+    ],
+    [
+     0.625,
+     0.6,
+     0.875,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [],
+   "keepout_src": "desc_fill_v7.py: content-mask boxes from v6bwork/panels/p114.jpg, no balloons on panel"
   },
   {
    "panel": 27,
@@ -1226,7 +2832,44 @@
    "frame": 11078,
    "audio_owed": true,
    "moves": "NEW VISUAL (not yet in film) · real 3D render (Blender Cycles, v5work/scene_u05_v5.py, seeded data_u05_v5.json on the film's held-frame arrangement): camera swings back onto the axis, head-on from beyond the tips: the shafts line up behind the tips and the tips with their word tags spread out again in exactly the arrangement the film held at P10/P11.",
-   "keepout": [],
+   "keepout": [
+    [
+     0.375,
+     0.0,
+     0.5,
+     0.2
+    ],
+    [
+     0.375,
+     0.2,
+     0.75,
+     0.4
+    ],
+    [
+     0.375,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.375,
+     0.6,
+     0.625,
+     0.8
+    ],
+    [
+     0.75,
+     0.6,
+     0.875,
+     0.8
+    ],
+    [
+     0.375,
+     0.8,
+     0.625,
+     1.0
+    ]
+   ],
    "img": "p27.jpg",
    "words": 15,
    "visual": "new",
@@ -1236,7 +2879,16 @@
    "pad": 6,
    "source": "v5work/render/p27.png + overlay_u05_v5.py",
    "v6": "v5 panel (lettered image unchanged)",
-   "img_v6": "out/lettered/p27.jpg"
+   "img_v6": "out/lettered/p27.jpg",
+   "balloon_boxes": [
+    [
+     0.009,
+     0.017,
+     0.284,
+     0.661
+    ]
+   ],
+   "keepout_src": "desc_fill_v7.py: content-mask boxes from panels_v5/p27.jpg, balloon_boxes (lettered-vs-raw diff) masked out"
   },
   {
    "panel": 141,
@@ -1248,7 +2900,54 @@
    "target_for": "F13",
    "img_v6": "v6bwork/panels/p141.jpg",
    "src": "HADI_FEEDBACK_20261213-2141.md (+ 21:52 section for item 5); FLAGS_V5.md",
-   "v6b": "fixed in fix round 1"
+   "v6b": "fixed in fix round 1",
+   "moves": "TARGET (not yet in film): Second photograph fades in as ghost at about 20%, registered under opened fan so printed arrows line up with 3D arrows, holds about a second, fades out [src: FLAGS_V5.md F13].",
+   "keepout": [
+    [
+     0.125,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.25,
+     0.2,
+     0.75,
+     0.4
+    ],
+    [
+     0.875,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.375,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.375,
+     0.6,
+     0.5,
+     0.8
+    ],
+    [
+     0.75,
+     0.6,
+     0.875,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [],
+   "keepout_src": "desc_fill_v7.py: content-mask boxes from v6bwork/panels/p141.jpg, no balloons on panel"
   }
  ],
  "beats": {
@@ -1423,5 +3122,6 @@
     369.52
    ]
   }
- }
+ },
+ "keepout_method": "content boxes balloons must not cover; hand-set on P1/P9/P10/P11, the rest measured by desc_fill_v7.py (Unit 9/11 pattern, balloon boxes masked, 0 overlaps)"
 }
