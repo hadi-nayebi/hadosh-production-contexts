@@ -21,7 +21,7 @@ SECTIONS = ["## 1. Start","## 2. Context","## 3. Steps","## 4. Done-check","## 5
 VIDEO_SPECIFIC = [r"section zero", r"\bB0\d\d\b", r"13[- ]arrow", r"slot[- ]machine"]
 BUCKETS = {5,10,20,30,60}
 LANE_ROLES = {"builder","reviewer","condenser","lead"}  # roles only; lanes.yaml maps role -> each lead's side chats (Noema review 2026-12-15)
-TEAM_LANES = {"context","learning","reviews","teamwork","dashboard","converge","dispatcher","storage","noema","ravi"}
+TEAM_LANES = {"execute","context","learning","reviews","teamwork","dashboard","converge","dispatcher","storage","noema","ravi"}
 GROUPS = {"transcript","audio","visual","structure"}
 FLOWS = {"conversation->standards","transcript","transcript->PDF","PDF->assets","assets->JSON","assets+PDF->JSON",
          "JSON->live","A/B","review","ops"}   # agreed list; assets+PDF->JSON added r-686 (Noema n-1651 agreed)
@@ -96,7 +96,7 @@ def check_text(name, text):
         lane = fields.get("default_lane","").strip().strip('"').split("#")[0].strip()
         if lane and lane not in LANE_ROLES:
             errs.append(f"{name}: default_lane '{lane}' is not a role {sorted(LANE_ROLES)}")
-        bad = TEAM_LANES & set(re.findall(r"[a-z_]+", fields.get("side_chats","")))
+        bad = TEAM_LANES & set(re.findall(r"[a-z_]+", fields.get("side_chats","").lower()))
         if bad:
             errs.append(f"{name}: side_chats names team lanes {sorted(bad)}; use roles")
     kinds = [k for k in ("claim","blocked","checkpoint","submit","review","killed",
