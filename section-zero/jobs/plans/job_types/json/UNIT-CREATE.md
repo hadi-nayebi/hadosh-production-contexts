@@ -25,6 +25,10 @@ film_or_system: film
 skills_to_load: []
 standards_groups: ["structure"]
 instance_fill: ["scope.unit", "target_files=[video.json, unit-NN.json]", "target_paths=[/units/<n>]", "may_create_paths=[/ (unit file), /units/<n>]", "source=[video.json @sha]"]
+info_flow: "JSON container"
+compartment: unit
+deliverables: [{kind: file, path: "<unit_json>", check: "check_all.py --file <unit_json>"}, {kind: json_path, path: "<video_json>#/units/<i>", check: "pointer resolves"}, {kind: hq_note, path: "<inbox>", check: "test -f"}]
+hadi_verdict: false
 git_schema: {submit: {commits: [job_file, unit_file, video_file, inbox_file], requires: [may_create_paths], refuses: [beats_or_scenes_filled]}}  # new unit file + one pointer in the video file, same commit
 written_by: Ravi
 reviewed_by: ""
