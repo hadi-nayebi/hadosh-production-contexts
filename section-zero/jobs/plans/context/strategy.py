@@ -77,6 +77,12 @@ def _stamp_entry(entry, now):
     entry['flipped_since'] = False
     entry['landed_since'] = False
     entry['state_at_generation'] = f"{entry.get('status')}@{entry.get('updated') or ''}"
+    # ESC-FLIP-UPDATED-2147 (row 62927): a review claim/flip landing in the
+    # generation minute leaves status+updated unchanged, so stamp the review
+    # fields too; annotate compares them (same-minute blind spot).
+    entry['review_state_at_generation'] = '|'.join(
+        str(entry.get(k) or '') for k in
+        ('reviewed_by', 'review_claimed_by', 'review_claimed_at'))
     return entry
 def annotate_stale_allocations(entries, fresh_rows, exclude_flipped=False):
     """Re-check a stamped snapshot against fresh row dicts (ESC-STALE-ALLOC-1240).
@@ -94,8 +100,16 @@ def annotate_stale_allocations(entries, fresh_rows, exclude_flipped=False):
         else:
             e['current_status'] = d.get('status')
             e['current_updated'] = str(d.get('updated') or '')
+            _rev_now = '|'.join(str(d.get(k) or '') for k in
+                ('reviewed_by', 'review_claimed_by', 'review_claimed_at'))
+            _rev_gen = e.get('review_state_at_generation')
+            if _rev_gen is None:  # pre-62927 snapshot: entry fields or empty
+                _rev_gen = '|'.join(str(e.get(k) or '') for k in
+                    ('reviewed_by', 'review_claimed_by', 'review_claimed_at'))
+            e['current_review_state'] = _rev_now
             e['flipped_since'] = (d.get('status') != e.get('status')
-                or (bool(e.get('updated')) and e['current_updated'] != str(e.get('updated'))))
+                or (bool(e.get('updated')) and e['current_updated'] != str(e.get('updated')))
+                or _rev_now != _rev_gen)
             e['landed_since'] = (d.get('status') == 'done' or any(
                 str(d.get(k) or '').strip() for k in ('effective', 'verdict', 'settled')))
             if e['flipped_since']:
@@ -226,6 +240,9 @@ def oldest_done_unreviewed(allr, now, n=10):
                     'beat': d.get('beat'), 'status': d.get('status'),
                     'family': d.get('family'), 'owner': d.get('owner'),
                     'claimed_by': d.get('claimed_by'),
+                    'reviewed_by': d.get('reviewed_by'),
+                    'review_claimed_by': d.get('review_claimed_by'),
+                    'review_claimed_at': d.get('review_claimed_at'),
                     'producer': sorted(x for x in lq._producer_lane(d) if x),
                     'target_file': d.get('target_file'),
                     'updated': str(d.get('updated') or ''),
@@ -660,6 +677,33 @@ def test():
                 and 'flipped_since/landed_since' in STALE_ALLOC_RULE)
     print('STALE-ALLOC-1240', 'PASS' if ok_stale else 'FAIL', ann, ann_esc, d_ask['allocation_asks'])
     ok &= ok_stale
+    # ESC-FLIP-UPDATED-2147 (row 62927) planted: same-minute review claim
+    # (status+updated identical to generation) must mark flipped-since;
+    # unchanged row with pre-existing review stamp stays clean; same-minute
+    # flip to done with reviewed_by set is flipped+landed.
+    _sm_t = datetime.datetime(2026, 12, 14, 21, 47)
+    _sm = oldest_done_unreviewed([
+        {'row': 7001, 'id': 'SAME-MIN-CLAIM', 'beat': 'B007', 'status': 'done-unreviewed',
+         'lane': 'context', 'target_file': 'x.md', 'updated': '2026-12-14 21:47 EST'},
+        {'row': 7002, 'id': 'UNCHANGED-STAMPED', 'beat': 'B008', 'status': 'done-unreviewed',
+         'lane': 'context', 'target_file': 'y.md', 'updated': '2026-12-14 21:47 EST',
+         'review_claimed_by': 'reviews', 'review_claimed_at': '2026-12-14 21:47 EST'},
+        {'row': 7003, 'id': 'SAME-MIN-FLIP', 'beat': 'B009', 'status': 'done-unreviewed',
+         'lane': 'context', 'target_file': 'z.md', 'updated': '2026-12-14 21:47 EST'}], _sm_t)
+    _sm_fresh = [
+        {'row': 7001, 'status': 'done-unreviewed', 'updated': '2026-12-14 21:47 EST',
+         'review_claimed_by': 'reviews', 'review_claimed_at': '2026-12-14 21:47 EST'},
+        {'row': 7002, 'status': 'done-unreviewed', 'updated': '2026-12-14 21:47 EST',
+         'review_claimed_by': 'reviews', 'review_claimed_at': '2026-12-14 21:47 EST'},
+        {'row': 7003, 'status': 'done', 'updated': '2026-12-14 21:47 EST',
+         'reviewed_by': 'reviews', 'effective': 'yes'}]
+    _sm_ann = annotate_stale_allocations(_sm, _sm_fresh)
+    _sm_kept = annotate_stale_allocations(_sm, _sm_fresh, exclude_flipped=True)
+    ok_sm = (_sm_ann[0]['flipped_since'] is True and _sm_ann[0]['landed_since'] is False
+             and _sm_ann[1]['flipped_since'] is False and _sm_ann[1]['landed_since'] is False
+             and _sm_ann[2]['flipped_since'] is True and _sm_ann[2]['landed_since'] is True
+             and [x['row'] for x in _sm_kept] == [7002])
+    print('FLIP-UPDATED-2147', 'PASS' if ok_sm else 'FAIL', _sm_ann); ok &= ok_sm
     # GATE-ELIGIBLE-DENOM-1243 (row 50708): eligible == claim-review handed
     # count on the SAME planted tree, producer dispatcher/noema backlog
     # (REV-1243: dry eligible all-0 while claim-review handed reviews 5).
