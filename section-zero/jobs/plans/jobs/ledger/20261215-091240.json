@@ -1,0 +1,34 @@
+[
+ {
+  "job_id": "TLDR-0932",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-720.md",
+   "job_types/_reviews/PDF-SEG-IMAGE-ravi-r1.md",
+   "jobs/ctx/TLDR-0932.md"
+  ],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "r-720 + review 3",
+  "enqueued_at": 1797343804.4258494
+ },
+ {
+  "job_id": "SWEEP-0912",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/tldr-20261215-0908-2__tldr__0908.md",
+   "hq/team_ravi/tldr-20261215-0908__tldr__0908.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
