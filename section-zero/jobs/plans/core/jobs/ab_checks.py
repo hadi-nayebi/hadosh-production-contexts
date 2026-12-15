@@ -139,10 +139,15 @@ def cmd_build(a):
         if k.get("lifecycle") not in DONE:
             return refuse(f"child {k.get('instance_id')} is {k.get('lifecycle')}, not DONE; "
                           "a CANCELLED/INVALIDATED/BLOCKED fork refuses close")
-        m = re.search(r"variant:\s*(\S+)", str(k.get("objective") or ""))
-        if not m:
+        # Noema AB-BUILD r8: honest spaced names "big red"/"small blue"
+        # minted as objective `variant: <name>` refused because the capture
+        # was one whitespace-free token (['big', 'small']). The variant is
+        # the exact rest of the `variant:` line, stripped of quotes/space.
+        m = re.search(r"variant:\s*(.+?)\s*$", str(k.get("objective") or "").strip())
+        if not m or not m.group(1).strip("\"' "):
             return refuse(f"child {k.get('instance_id')} objective names no variant")
-        seen.append(m.group(1)); child_of[m.group(1)] = k
+        name = m.group(1).strip().strip("\"'")
+        seen.append(name); child_of[name] = k
     if sorted(seen) != sorted(variants):
         return refuse(f"child variants {sorted(seen)} != spec variants {sorted(variants)}")
     # Noema r3: fork paths and scores were self-reported (nowhere/does-not-exist
@@ -198,15 +203,18 @@ def evidence_cites(evidence, scores):
     variant-score pair (Noema r3: 'banana' passed; r7: swapped scores
     'A 30 B 10 C 20' passed because variant and score presence were
     checked independently anywhere). A pair is the variant word-boundary
-    token, an optional separator (=, :, -, score/metric/value), then that
-    variant's own score. Returns the variants not cited as a pair."""
+    token, an optional separator (=, :, score/metric/value), then that
+    variant's own score. Noema AB-PICK r8: "-" is NOT a separator, it is
+    the score's sign — "A -10" cites -10 only and refuses for a true +10,
+    while an honest -10 passes on the literal signed score. Returns the
+    variants not cited as a pair."""
     ev = str(evidence or "")
     missing = []
     for v, s in scores.items():
         forms = {str(s), str(int(s)) if float(s).is_integer() else str(s)}
         paired = any(re.search(
             r"(?<![\w-])" + re.escape(v) + r"(?![\w-])"
-            r"(?:\s*(?:=|:|-|score|metric|value))*\s*"
+            r"(?:\s*(?:=|:|score|metric|value))*\s*"
             r"(?<![\w.])" + re.escape(f) + r"(?![\w.])", ev)
             for f in forms)
         if not paired:
@@ -264,19 +272,28 @@ def cmd_pick(a):
         if missing:
             return refuse(f"rule_evidence does not cite the metric values of {missing}; "
                           "cite every variant and its score, not a bare claim")
-        qm = re.search(r"\b(unless|except|provided|subject to|if|when|but)\b(.*)$", rule, re.I)
-        if qm:
-            stop = {"the", "a", "an", "is", "are", "to", "of", "than", "then", "it"}
-            qwords = [w for w in re.findall(r"[A-Za-z][\w-]*", qm.group(2).lower())
-                      if w not in stop and len(w) > 2]
-            # Noema AB-PICK r7: "costly undoubles" addressed qualifier
-            # "cost doubles" by substring; match whole words only.
-            unaddressed = [w for w in qwords
-                           if not re.search(r"(?<![\w-])" + re.escape(w) +
-                                            r"(?![\w-])", ev.lower())]
-            if unaddressed:
-                return refuse(f"rule_evidence does not address the rule qualifier "
-                              f"{qm.group(0)!r}: missing {unaddressed}")
+        # Noema AB-PICK r8: qualifier addressing only triggered on
+        # unless/except/if/when keywords, so "highest score, cost must not
+        # double" sealed a non-highest winner with evidence never
+        # mentioning cost. Address EVERY qualifier word in a non-pure
+        # rule: all rule words except the decision/metric words and
+        # function words below. Noema r7: whole words only, so "costly
+        # undoubles" does not address "cost doubles".
+        stop = {"the", "a", "an", "is", "are", "to", "of", "than", "then",
+                "it", "and", "or", "unless", "except", "provided", "subject",
+                "if", "when", "but", "must", "not", "no", "never", "highest",
+                "lowest", "max", "min", "best", "worst", "score", "metric",
+                "value", str(spec.get("metric") or "").lower()}
+        qwords = []
+        for w in re.findall(r"[A-Za-z][\w-]*", rule.lower()):
+            if w not in stop and len(w) > 2 and w not in qwords:
+                qwords.append(w)
+        unaddressed = [w for w in qwords
+                       if not re.search(r"(?<![\w-])" + re.escape(w) +
+                                        r"(?![\w-])", ev.lower())]
+        if unaddressed:
+            return refuse(f"rule_evidence does not address every qualifier "
+                          f"word of rule {rule!r}: missing {unaddressed}")
     ref = record.get("hadi_ref") or ""
     if ref != a["hadi_ref"]:
         return refuse("pick hadi_ref != instance hadi_ref")
@@ -411,6 +428,32 @@ def selftest():
         json.dump(rec, open(rp, "w")); open(base, "w").write('{"x":2}')
         check("base changed refused", cmd_build(b), 3)
         open(base, "w").write('{"x":1}')
+        # Noema AB-BUILD r8 planted: spaced variant names minted exactly as
+        # objective `variant: big red` must pass whole, never truncated;
+        # a truncated objective `variant: big` must refuse.
+        sspec = {"variants": ["big red", "small blue"], "metric": "score",
+                 "decision_rule": "highest score", "hadi_ref": "msg-12345678"}
+        json.dump(sspec, open(sp, "w"))
+        srec = {"maker": "maker-1", "base_sha256": sha, "variants": []}
+        for v, s in (("big red", 10), ("small blue", 30)):
+            fork = os.path.join(d, f"fork-{v}.json")
+            open(fork, "w").write(json.dumps({"variant": v}))
+            sr = os.path.join(d, f"score-{v}.json")
+            json.dump({"variant": v, "fork": fork, "score": s,
+                       "scorer": "reviewer-1", "fork_sha256": file_sha(fork)},
+                      open(sr, "w"))
+            srec["variants"].append({"variant": v, "fork": fork, "score": s,
+                                     "score_record": sr})
+        json.dump(srec, open(rp, "w"))
+        kid(0, "big red"); kid(1, "small blue")
+        os.remove(os.path.join(INST, "K2.md"))
+        sb = dict(b, spec_sha256=file_sha(sp))
+        check("spaced variant names accepted whole (r8)", cmd_build(sb), 0)
+        kid(0, "big")
+        check("truncated spaced variant objective refused (r8)", cmd_build(sb), 3)
+        json.dump(spec, open(sp, "w")); json.dump(rec, open(rp, "w"))
+        for i, v in enumerate("ABC"):
+            kid(i, v)
         pick = {"winner": "B", "losers": ["A", "C"],
                 "scores": {"A": 10, "B": 30, "C": 20},
                 "rule": "highest score", "hadi_ref": "msg-12345678"}
@@ -500,6 +543,38 @@ def selftest():
         q["rule_evidence"] = "A 10 B 30 C 20; costly undoubles checked"
         json.dump(q, open(pp, "w"))
         check("substring qualifier evidence refused (r7)", cmd_pick(p3), 3)
+        # Noema AB-PICK r8 planted (1): minus eaten as a pair separator, so
+        # "A -10" / "A = -10" cited a true +10; honest -10 must keep passing
+        for ev in ("A -10 B 30 C 20 cost doubles checked",
+                   "A = -10 B 30 C 20 cost doubles checked"):
+            q["rule_evidence"] = ev; json.dump(q, open(pp, "w"))
+            check(f"negative citation {ev.split(' B')[0]!r} for true +10 refused (r8)",
+                  cmd_pick(p3), 3)
+        neg = json.loads(json.dumps(rec)); neg["variants"][0]["score"] = -10
+        json.dump(neg, open(rp, "w"))
+        q = dict(pick, rule="highest score unless cost doubles",
+                 scores={"A": -10, "B": 30, "C": 20},
+                 rule_evidence="A -10 B 30 C 20 cost doubles checked")
+        json.dump(q, open(pp, "w"))
+        check("honest negative score citation accepted (r8)",
+              cmd_pick(dict(p3, build_sha256=file_sha(rp))), 0)
+        json.dump(rec, open(rp, "w"))
+        # Noema AB-PICK r8 planted (2): comma qualifier with no keyword
+        # ("highest score, cost must not double") sealed a non-highest
+        # winner with evidence never mentioning cost
+        spec4 = dict(spec, decision_rule="highest score, cost must not double")
+        json.dump(spec4, open(sp, "w"))
+        json.dump({"hadi_ref": "msg-12345678", "winner": "A",
+                   "writer": "lead-ravi"}, open(vp, "w"))
+        q = dict(pick, rule=spec4["decision_rule"], winner="A",
+                 losers=["B", "C"], rule_evidence="A 10 B 30 C 20")
+        json.dump(q, open(pp, "w"))
+        p4 = dict(p, spec_sha256=file_sha(sp), verdict_sha256=file_sha(vp),
+                  build_sha256=file_sha(rp))
+        check("comma qualifier unaddressed refused (r8)", cmd_pick(p4), 3)
+        q["rule_evidence"] = "A 10 B 30 C 20; cost checked, does not double"
+        json.dump(q, open(pp, "w"))
+        check("comma qualifier addressed accepted (r8)", cmd_pick(p4), 0)
         json.dump(spec, open(sp, "w")); json.dump(pick, open(pp, "w"))
         note = os.path.join(d, "note.md"); open(note, "w").write("x\n")
         check("one-letter submit note refused (r3)",

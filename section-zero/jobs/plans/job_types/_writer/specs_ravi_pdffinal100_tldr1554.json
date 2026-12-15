@@ -1,0 +1,119 @@
+[
+ {
+  "id": "PDF-FINAL100",
+  "title": "Take a Hadi-stamped unit PDF to a real 99 and record his final 100",
+  "group": "pdf",
+  "sub": "hadi-gate",
+  "lane": "lead",
+  "tags": [
+   "pdf",
+   "hadi",
+   "final",
+   "unit"
+  ],
+  "hadi": true,
+  "ready": "python3 plans/core/jobs/stamp_check.py ready-pdf --pdf <unit_pdf> --sha <sha> --stage 100 --stamps <unit_dir>/STAMPS.md --score-json - <prev_arg>, fed `python3 plans/context/pdfscore.py <unit_num>` on stdin, exits 0 (full sha256 of the newest PDF, fresh check pass on that same PDF, raw >= 99, a stamp-80 row exists, no final row, no stage-100 verdict on this sha, AND previous unit in story order stamped \u2014 <prev_arg> is --prev-stamps <prev_unit_dir>/STAMPS.md resolved at mint, or --first-unit only when this is the first unit; never hardcoded, stage 100 checks prev exactly as stage 80), AND `python3 plans/core/jobs/pdf_checks.py scene-lines <unit_pdf> --expect-ids-from <unit_dir>/segments.json` exits 0 (segments.json re-read at ready time, never a mint-time count: one scene per segment, scene id = the segment's scene_id else its id; the text layer carries exactly those whole lines `scene: <scene_id>` in segment order, no duplicates, no invented ids; missing/short lines = not ready, PDF-ASSEMBLE is the emission owner and the PDF is rebuilt upstream, never edited here) AND `python3 plans/core/jobs/jobs.py children <stamp_instance> --all-done` exits 0 (every PDF-APPLY minted from his notes is DONE) or the stamp-80 feedback file has no items",
+  "nopick": "either ready command exits non-zero; another instance holds this unit; the pack file name is already in approved_units/MANIFEST.md",
+  "inputs": [
+   "unit PDF @sha256 (PDF-RAISE10 after PDF-APPLY; text layer carries one `scene: <scene_id>` line per segment, emitted by PDF-ASSEMBLE and preserved by PDF-APPLY (PDF-RAISE10 owes no scene-line preservation; ready scene-lines gate refuses a line-less PDF))",
+   "<unit_dir>/segments.json @sha (PDF-SEGMENT; its segment scene ids, in order, are the expected scene list, re-read at ready and at check)",
+   "previous unit's STAMPS.md (story order; or first-unit fact) resolved at mint into prev_arg",
+   "STAMPS.md with the stamp-80 row + its feedback file (PDF-STAMP80)",
+   "PDF-APPLY instances under the stamp instance (jobs.py children)",
+   "fresh_check_<sha>.md + fresh status pdfscore reads (PDF-FRESH-CHECK)",
+   "plans/shared/approved_units/MANIFEST.md + plans/shared/CHANGELOG.md",
+   "<unit_dir>/pdf_score_<sha>.md (OPS-INSTANCE-CREATE writes it at mint from pdfscore.py raw, with `sha: <sha>` pin + `score: N`; packet check refuses an unpinned or misnamed score file)"
+  ],
+  "output": "a packet file (voice_note mp3 and link proven to exist), proof the sealed PDF text layer carries exactly the segment scene ids of segments.json as `scene: <scene_id>` lines in order (pdf_checks.py scene-lines --expect-ids-from), one STAMPS row with his verdict at stage 100 on the exact sha; on FINAL the byte-identical PDF in plans/shared/approved_units as unit-<NN>.pdf with a MANIFEST line and a changelog line in the same seal commit",
+  "est": 7,
+  "review": "every deliverable check exits 0; the reviewer opens the hadi_ref message and confirms his 100, confirms the packet voice_note is speech and the packet link host is really this PDF (both reviewer/Hadi-only; machine checks prove non-silence and full-sha naming only); the pack file sha256 equals the stamped sha and pdf_checks.py scene-lines --expect-ids-from <unit_dir>/segments.json passes on it (the list UNIT-JSON recomputes scene ids from); review commit carries Hadi-Ref",
+  "fs": "film",
+  "std": [
+   "transcript",
+   "audio",
+   "visual",
+   "structure"
+  ],
+  "flow": "review",
+  "comp": "unit",
+  "fill": [
+   "scope.unit",
+   "resolve={unit_dir, unit_pdf, unit_num, sha = full sha256 of unit_pdf (64 hex), stamp_instance = the unit's DONE PDF-STAMP80 instance with a STAMP row, prev_arg = --prev-stamps <prev_unit_dir>/STAMPS.md, or --first-unit only if unit_num is the first unit in story order, pack_file_name = unit-<NN>.pdf (NN zero-padded two-digit unit_num), pack_pdf = plans/shared/approved_units/<pack_file_name>, lead_inbox, instance_id, applied_notes = count of DONE PDF-APPLY children of stamp_instance (0 only when stamp-80 feedback has no items), pdf_score_file=<unit_dir>/pdf_score_<sha>.md written at mint by OPS-INSTANCE-CREATE from pdfscore.py raw for this sha, carrying exactly one sha: <sha> pin line and score: N}",
+   "source=[<unit_pdf> @<sha> (PDF-RAISE10), <unit_dir>/segments.json @<sha> (PDF-SEGMENT), <unit_dir>/STAMPS.md (PDF-STAMP80), <prev_unit_dir>/STAMPS.md when prev_arg names it, <unit_dir>/fresh_check_<sha>.md (PDF-FRESH-CHECK), PDF-APPLY instances with parent_instance <stamp_instance>, <unit_dir>/pdf_score_<sha>.md @<sha> (OPS-INSTANCE-CREATE at mint, from pdfscore.py raw)]",
+   "target_files=[<unit_dir>/HADI_PACKET_<instance_id>.md, <unit_dir>/STAMPS.md, <unit_dir>/HADI_FEEDBACK_<instance_id>.md, <pack_pdf>, plans/shared/approved_units/MANIFEST.md, plans/shared/CHANGELOG.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "target_paths=[] (no JSON written)",
+   "may_create_paths=[] (no JSON written)",
+   "conditional_targets=[{path: <pack_pdf>, evidence_file: <unit_dir>/STAMPS.md, present_if_regex: '\\| 100 \\| 100 \\| FINAL \\|', absent_if_regex: '\\| 100 \\| \\d+ \\| REJECT \\|'}, {path: plans/shared/approved_units/MANIFEST.md, evidence_file: <unit_dir>/STAMPS.md, present_if_regex: '\\| 100 \\| 100 \\| FINAL \\|', absent_if_regex: '\\| 100 \\| \\d+ \\| REJECT \\|'}, {path: plans/shared/CHANGELOG.md, evidence_file: <unit_dir>/STAMPS.md, present_if_regex: '\\| 100 \\| 100 \\| FINAL \\|', absent_if_regex: '\\| 100 \\| \\d+ \\| REJECT \\|'}] (commit_check outcome-conditional: REJECT seal seals with pack/MANIFEST/changelog untouched and absent from the commit; FINAL requires them)"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "<unit_dir>/HADI_PACKET_<instance_id>.md",
+    "check": "python3 plans/core/jobs/stamp_check.py packet --file <unit_dir>/HADI_PACKET_<instance_id>.md --kind pdf --sha <sha> --max-questions 1 --stage 100 --score-file <unit_dir>/pdf_score_<sha>.md --stamps <unit_dir>/STAMPS.md --expect-change-lines <applied_notes>"
+   },
+   {
+    "kind": "file",
+    "path": "<unit_dir>/STAMPS.md",
+    "check": "python3 plans/core/jobs/stamp_check.py pdf-row --stamps <unit_dir>/STAMPS.md --sha <sha> --stage 100 --base-rev seal:<instance_id> --feedback <unit_dir>/HADI_FEEDBACK_<instance_id>.md"
+   },
+   {
+    "kind": "file",
+    "path": "<unit_dir>/HADI_FEEDBACK_<instance_id>.md",
+    "check": "python3 plans/core/jobs/stamp_check.py feedback --file <unit_dir>/HADI_FEEDBACK_<instance_id>.md"
+   },
+   {
+    "kind": "file",
+    "path": "<pack_pdf>",
+    "check": "python3 plans/core/jobs/stamp_check.py shared-copy --src <unit_pdf> --dest <pack_pdf> --manifest plans/shared/approved_units/MANIFEST.md --changelog plans/shared/CHANGELOG.md --sha <sha> --base-rev seal:<instance_id> --stamps <unit_dir>/STAMPS.md"
+   },
+   {
+    "kind": "file",
+    "path": "<unit_pdf>",
+    "check": "python3 plans/core/jobs/pdf_checks.py scene-lines <unit_pdf> --expect-ids-from <unit_dir>/segments.json",
+    "input": true
+   },
+   {
+    "kind": "file",
+    "path": "<unit_dir>/STAMPS.md",
+    "check": "python3 plans/core/jobs/stamp_check.py trailer --base-rev seal:<instance_id> --file <unit_dir>/STAMPS.md"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "bash -c \"python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require verdict,sha,pack,score,result --words result:3 && python3 plans/core/jobs/stamp_check.py pdf-note --file plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --stamps <unit_dir>/STAMPS.md --sha <sha> --stage 100 --pack-file-name <pack_file_name>\""
+   }
+  ],
+  "start": "After Hadi's 80 and his notes are applied, show him the real 99 for his last 1%. On his 100 the PDF becomes a fixed source: it enters the shared pack byte-identical as unit-<NN>.pdf, so its text layer must already carry exactly one scene line per segment in segments.json, ids equal to the segment scene ids in order \u2014 pdf_checks.py scene-lines --expect-ids-from <unit_dir>/segments.json, gated in ready_when before Hadi sees the 99; emission belongs to PDF-ASSEMBLE at first assembly (its type owes that deliverable; PDF-APPLY owes preservation on rebuild; PDF-RAISE10 owes none and is not claimed), this type refuses a short or line-less PDF and never edits the sealed bytes. Before claiming, run every ready_when command including ready-pdf with the minted <prev_arg> (story order binds at stage 100, never hardcoded --first-unit); non-zero \u2192 do not claim, the instance stays HELD with `held_on` = the line printed. UNIT-FILL-PDF and ASSET-PLAN are not minted here: their own readiness keys on this instance DONE and OPS-INSTANCE-CREATE mints them on its next run (its own duplicate refusal).",
+  "context": [
+   "STAMPS.md and every feedback file its rows name (last_seen_sha = the newest row's sha)",
+   "fresh_check_<sha>.md and pdfscore output",
+   "PDF-APPLY reports under the stamp instance",
+   "plans/shared/README.md and approved_units/README.md (only 100% PDFs; MANIFEST and changelog in the same commit)",
+   "the injected standards groups"
+  ],
+  "steps": [
+   "Write the packet (sha, last_seen_sha, score = pdfscore raw, voice_note = an existing non-empty .mp3, link = a local file hashing to <sha> or a URL carrying the full <sha> (12-hex prefix on any host proves nothing; host truth reviewer/Hadi-only), exactly <applied_notes> `- [S:<id>|none]` change lines, one per applied PDF-APPLY note (stamp_check packet --expect-change-lines <applied_notes>), at most one `Q:`; voice_note mp3 exists non-silent and that it is speech is reviewer/Hadi-only (a sine tone passes the machine check)) and send the 99 with the voice note (audio A1) (2 min); then move RUNNING \u2192 BLOCKED \u2192 HELD with `held_on: Hadi verdict on <sha>` and `held_since` stamped, and commit the packet with a BLOCKED note. The wait is HELD, never RUNNING: it leaves the kill clock (queue-measured `held_minutes`), 0 own minutes.",
+   "On his answer: HELD \u2192 CLAIMABLE \u2192 the same lead re-claims the same instance (new kill_at). Append the stage-100 STAMPS row (FINAL at 100, else REJECT) and write the feedback file with the header equal to the row and his exact words (1 min).",
+   "On FINAL only: copy <unit_pdf> byte-for-byte to <pack_pdf> (never over an existing pack file), add `<sha>  <pack file name>  <bytes>  <one line>` to MANIFEST.md and a changelog entry naming the pack file, the first 12 characters of the sha and the hadi_ref; all in the seal commit (2 min). On REJECT the pack stays untouched."
+  ],
+  "done_scope": "Commit touches exactly `target_files` plus create-only inbox notes; no JSON is written, so `target_paths` and `may_create_paths` stay empty.",
+  "done": [
+   "packet as in PDF-STAMP80, on this sha: score pinned to pdf_score_<sha>.md (minted by OPS-INSTANCE-CREATE, `sha: <sha>` pin required), exactly <applied_notes> change lines, link a local file hashing to <sha> or URL with full <sha>, voice_note mp3 exists non-silent (speech reviewer/Hadi-only) (stamp_check packet; evil-host sha12 link, unpinned score file, generic single change line refused)",
+   "exactly one stage-100 STAMPS row added by the seal: this full sha, FINAL with score 100 or REJECT below 100 (REJECT at 100 refused), a real at date/time, a new message-id hadi_ref, an earlier stamp-80 row present, no earlier final (stamp_check pdf-row)",
+   "feedback header equals the row; his exact words quoted (stamp_check feedback)",
+   "FINAL: source PDF and pack file both hash to the sha, the pack file is new at the seal, exactly one new MANIFEST line `<sha>  <name>  <bytes>` with bytes = pack file size, changelog lines added by the seal name file, sha and hadi_ref; REJECT: pack dest bytes identical to base (tampered pre-existing dest refused), MANIFEST and changelog unchanged (stamp_check shared-copy)",
+   "scene list bound to this unit in the sealed bytes: pdf_checks.py scene-lines <unit_pdf> --expect-ids-from <unit_dir>/segments.json exits 0 (the whole `scene: <scene_id>` lines equal the segment scene ids of segments.json in order, unique; an invented id such as scene: banana fails even at the right count; the pack copy is byte-identical so the same list reaches UNIT-JSON)",
+   "seal commit carries Hadi-Ref equal to the row (stamp_check trailer)",
+   "submit note is bound, not id-only: stamp_check pdf-note --stage 100 --pack-file-name <pack_file_name> binds verdict/score/sha to the STAMPS row and pack = <pack_file_name> on FINAL or none on REJECT (banana verdict/pack refuse)"
+  ],
+  "stamp": "Hadi final unit PDF",
+  "report": "seal commit adds trailer `Hadi-Ref: <hadi_ref>` equal to the recorded verdict (checked by stamp_check trailer); the review commit carries the same trailer (commit_check, hadi_verdict).",
+  "fail": [
+   "Hadi does not answer: the instance stays HELD on his verdict; the kill clock does not run.",
+   "Hadi below 100: the REJECT row and itemised feedback are the sealed outcome; OPS-INSTANCE-CREATE mints one PDF-APPLY per item with parent_instance = this instance, then PDF-RAISE10 and PDF-FRESH-CHECK on the new sha, then a new PDF-FINAL100 instance through readiness. <pack_pdf>, MANIFEST and CHANGELOG are outcome-conditional targets declared in conditional_targets: commit_check accepts their absence exactly when the seal adds a stage-100 REJECT row (pack/MANIFEST/changelog untouched, absent from commit) and requires them on FINAL; a REJECT seal seals, never HELD on the checker.",
+   "hadi_ref is format-checked (stamp_check) and must agree across the record, the feedback header and the seal trailer; no git-side store of Hadi's messages exists, so the non-maker reviewer opens that message id in the chat transcript and confirms the score before DONE.",
+   "Scene lines missing, duplicated or not equal to the segment scene ids: do not claim and do not edit the PDF here (any edit breaks the stamped sha); held_on names the pdf_checks.py scene-lines finding and the emission owner PDF-ASSEMBLE (whose type owes scene-lines --expect-ids-from at assembly; PDF-APPLY owes preservation), OPS-INSTANCE-CREATE mints that upstream rebuild plus PDF-FRESH-CHECK on the new sha, then a new PDF-FINAL100 instance. A line-less PDF is never a rebuild loop with no obliged producer: the producer is named here and in PDF-ASSEMBLE's owed fix."
+  ],
+  "version": 9
+ }
+]

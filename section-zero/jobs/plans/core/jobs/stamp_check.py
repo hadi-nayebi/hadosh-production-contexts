@@ -55,7 +55,7 @@ Usage (exit 0 pass · 1 finding · 2 usage/unreadable):
                                                pointers (default /unit/approval/log, /unit/variants)
   --selftest
 """
-import sys, os, re, json, hashlib, subprocess, argparse, tempfile, shutil
+import sys, os, re, json, hashlib, subprocess, argparse, tempfile, shutil, datetime
 
 SHA_RE = {"pdf": re.compile(r"^[0-9a-f]{64}$"), "unit": re.compile(r"^[0-9a-f]{40}$")}
 REF_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]{7,127}$")
@@ -105,6 +105,19 @@ def check_verdict(stage, score, verdict, where):
     # UNIT-STAMP80 r5: REJECT seals at the honest score. Ready/packet require
     # >= gate, so score<stage made an 85 reject unsealable without falsifying.
     # Verdict is Hadi's call, separate from the machine score.
+    # PDF-FINAL100 r7: stage-100 REJECT at score 100 passed, against the
+    # type's own done-check (FINAL at 100, REJECT below 100). 100 is FINAL.
+    if verdict == "REJECT":
+        need(score < 100, f"{where}: REJECT at score 100 (100 is FINAL, REJECT is below 100)")
+
+
+def check_at(v, where):
+    # PDF-FINAL100 r7: at 2026-02-30 99:99 passed format-only. Real datetime.
+    need(isinstance(v, str) and AT_RE.match(v), f"{where}: at {v!r} not YYYY-MM-DD HH:MM")
+    try:
+        datetime.datetime.strptime(v, "%Y-%m-%d %H:%M")
+    except ValueError:
+        raise Finding(f"{where}: at {v!r} is not a real date/time")
 
 
 # ---------- git helpers ----------
@@ -210,7 +223,7 @@ def cmd_feedback(path, expect=None, kind=None):
     check_ref(h["hadi_ref"], where)
     if kind:
         need(SHA_RE[kind].match(h["sha"]), f"{where}: sha {h['sha']!r} is not a full {kind} sha")
-    need(AT_RE.match(h["received_at"]), f"{where}: received_at not YYYY-MM-DD HH:MM")
+    check_at(h["received_at"], f"{where} received_at")
     quote = "".join(ln[2:] for ln in body.splitlines() if ln.startswith("> "))
     need(len(re.sub(r"\s", "", quote)) >= 20, f"{where}: his exact words (> lines) shorter than 20 characters")
     need(not PLACEHOLDER.search(quote), f"{where}: his words contain a placeholder")
@@ -265,6 +278,15 @@ def cmd_packet(path, kind, sha, maxq, stage=None, score_file=None, stamps=None, 
         if kind == "unit":
             need(os.path.basename(score_file) == f"json_score_{sha}.md",
                  f"{where}: score file is not json_score_{sha}.md")
+        if kind == "pdf":
+            # PDF-FINAL100 r7: an invented pdf_score file carrying only
+            # `score: 100` passed; no producer or pin bound it to this sha.
+            # The minted file is pdf_score_<sha>.md with exactly one
+            # `sha: <sha>` line (written at mint from pdfscore raw).
+            need(os.path.basename(score_file) == f"pdf_score_{sha}.md",
+                 f"{where}: score file is not pdf_score_{sha}.md")
+            pins = re.findall(r"^sha: (\S+)$", open(score_file).read(), re.M)
+            need(pins == [sha], f"{where}: score file sha pin {pins} != [{sha}] (unbound score file)")
         scores = re.findall(r"^score: (\d{1,3})$", open(score_file).read(), re.M)
         need(len(scores) == 1, f"{where}: score file has {len(scores)} score: lines, want exactly 1")
         m = re.match(r"(\d{1,3})", scores[0])
@@ -292,8 +314,20 @@ def cmd_packet(path, kind, sha, maxq, stage=None, score_file=None, stamps=None, 
     # UNIT-STAMP80 r5: an unrelated real-host link passed. The link must name
     # this sha (full or 12-hex prefix) or the packet's live_ref.
     lr = h.get("live_ref", "")
-    need(sha in link or sha[:12] in link or (lr and lr in link),
-         f"{where}: link {link!r} names neither sha {sha[:12]} nor live_ref {lr!r}")
+    if kind == "pdf":
+        # PDF-FINAL100 r7: https://evil.com/<sha12> passed; a 12-hex prefix
+        # on any host proved nothing. PDF link = local file hashing to the
+        # full sha, or a URL carrying the full sha (host truth stays
+        # reviewer/Hadi-only, stated in the type).
+        if re.match(r"https?://", link):
+            need(sha in link, f"{where}: link {link!r} does not carry the full sha (12-hex prefix on any host proves nothing)")
+        else:
+            cand = [c for c in (link, os.path.join(base, link)) if os.path.isfile(c)]
+            need(cand and sha256(cand[0]) == sha,
+                 f"{where}: link {link!r} is not a local file hashing to {sha}")
+    else:
+        need(sha in link or sha[:12] in link or (lr and lr in link),
+             f"{where}: link {link!r} names neither sha {sha[:12]} nor live_ref {lr!r}")
     if re.match(r"https?://", link):
         host = re.match(r"https?://([^/:?#]+)", link).group(1)
         need(re.fullmatch(r"[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+", host)
@@ -391,7 +425,7 @@ def cmd_pdf_row(a):
     need(d["stage"] == a.stage, f"pdf-row: row stage {d['stage']} != {a.stage}")
     check_verdict(d["stage"], d["score"], d["verdict"], "pdf-row")
     check_ref(d["hadi_ref"], "pdf-row")
-    need(AT_RE.match(d["at"]), "pdf-row: at not YYYY-MM-DD HH:MM")
+    check_at(d["at"], "pdf-row")
     old = [row_dict(c, "pdf-row base") for _, c in parse_rows(base)]
     need(not any(o["hadi_ref"] == d["hadi_ref"] for o in old), "pdf-row: hadi_ref reused from an earlier row")
     if a.stage == 100:
@@ -458,7 +492,7 @@ def cmd_unit_approval(a):
              f"unit-approval: entry score {e.get('score')!r} != score file score {m.group(1)}")
     check_ref(e.get("hadi_ref"), "unit-approval")
     need(not any(b.get("hadi_ref") == e["hadi_ref"] for b in blog), "unit-approval: hadi_ref reused from an earlier entry")
-    need(AT_RE.match(str(e.get("at", ""))), "unit-approval: at not YYYY-MM-DD HH:MM")
+    check_at(str(e.get("at", "")), "unit-approval")
     need(bap.get("stage") != 100, "unit-approval: unit was already at stage 100 (no downgrade, no re-stamp)")
     if a.stage == 100:
         need(is_int(bap.get("stage")) and bap["stage"] == 80, f"unit-approval: base stage {bap.get('stage')!r} is not int 80")
@@ -571,7 +605,13 @@ def cmd_shared_copy(a):
             now = open(f).read() if os.path.exists(f) and not f.endswith(".pdf") else (sha256(f) if os.path.exists(f) else None)
             was = git_show(a.base_rev, f)
             if f.endswith(".pdf"):
-                need(now is None or was is not None, f"shared-copy: REJECT but {os.path.basename(f)} was added to the pack")
+                # PDF-FINAL100 r7: a pre-existing pack dest tampered to
+                # different bytes on REJECT passed; only newly-added was
+                # refused. Compare bytes with base, not mere existence.
+                top = repo_of(f); rel = os.path.relpath(os.path.abspath(f), top)
+                r2 = subprocess.run(["git", "cat-file", "-p", f"{a.base_rev}:{rel}"], cwd=top, capture_output=True)
+                was_sha = hashlib.sha256(r2.stdout).hexdigest() if r2.returncode == 0 else None
+                need(now == was_sha, f"shared-copy: REJECT but {os.path.basename(f)} bytes differ from base (added or tampered)")
             else:
                 need(now == was, f"shared-copy: REJECT but {os.path.basename(f)} changed")
         return 0
@@ -590,6 +630,10 @@ def cmd_shared_copy(a):
         return [x for x in c if x not in bs]
     man = [x for x in added(a.manifest) if name in x]
     need(len(man) == 1 and man[0].split()[0] == a.sha, f"shared-copy: MANIFEST needs exactly one new '{a.sha}  {name}' line (got {man})")
+    # PDF-FINAL100 r7: MANIFEST byte count 999999999 passed unchecked.
+    parts = man[0].split()
+    need(len(parts) >= 3 and parts[1] == name and parts[2].isdigit() and int(parts[2]) == os.path.getsize(a.dest),
+         f"shared-copy: MANIFEST bytes field {parts[2] if len(parts) > 2 else None!r} != pack file size {os.path.getsize(a.dest)}")
     allm = [x for x in open(a.manifest).read().splitlines() if re.search(rf"\s{re.escape(name)}\s", x + " ")]
     need(len(allm) == 1, f"shared-copy: MANIFEST lists {name} {len(allm)} times")
     cl = "\n".join(added(a.changelog))
@@ -678,6 +722,13 @@ def selftest():
         # UNIT-STAMP80 r5: honest REJECT above the gate (85) seals
         rj85 = row.replace("| 82 | STAMP", "| 85 | REJECT"); W("u/STAMPS.md", hdr + rj85)
         W("u/" + fbn, fbtext(S, 80, 85, "REJECT", ref)); run(["pdf-row", "--stamps", st, "--sha", S, "--stage", "80", "--base-rev", base, "--feedback", fbn], 0)
+        # PDF-FINAL100 r7: stage-100 REJECT at score 100 and invalid dates refuse
+        W("u/STAMPS.md", hdr + row + row.replace("| 80 | 82 | STAMP", "| 100 | 100 | REJECT").replace(ref, "msg-reject100-0006").replace(fbn, "HADI_FEEDBACK_PDF-FINAL100-u-001.md"))
+        W("u/HADI_FEEDBACK_PDF-FINAL100-u-001.md", fbtext(S, 100, 100, "REJECT", "msg-reject100-0006"))
+        run(["pdf-row", "--stamps", st, "--sha", S, "--stage", "100", "--base-rev", base, "--feedback", "HADI_FEEDBACK_PDF-FINAL100-u-001.md"], 1)
+        W("u/STAMPS.md", hdr + row.replace("2026-12-15 09:12", "2026-02-30 99:99"))
+        W("u/" + fbn, fbtext(S, 80, 82, "STAMP", ref))
+        run(["pdf-row", "--stamps", st, "--sha", S, "--stage", "80", "--base-rev", base, "--feedback", fbn], 1)  # not a real date
         # duplicate header key refuses (score 3 then 85 last-wins)
         W("u/" + fbn, fbtext(S, 80, 85, "REJECT", ref).replace("score: 85", "score: 3\nscore: 85"))
         run(["feedback", "--file", os.path.join(T, "u/" + fbn)], 1)
@@ -729,29 +780,29 @@ def selftest():
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=frequency=440:duration=1",
                         os.path.join(T, "u/voice/x.mp3")], check=True)
         W(f"u/packet-{S[:12]}.pdf", "%PDF-fake")
-        pk = W("u/HADI_PACKET.md", f"sha: {S}\nlast_seen_sha: none\nscore: 81\nvoice_note: voice/x.mp3\nlink: packet-{S[:12]}.pdf\n- [S:V7] grid fixed\nQ: colours ok?\n")
+        pk = W("u/HADI_PACKET.md", f"sha: {S}\nlast_seen_sha: none\nscore: 81\nvoice_note: voice/x.mp3\nlink: unit.pdf\n- [S:V7] grid fixed\nQ: colours ok?\n")
         run(["packet", "--file", pk, "--kind", "pdf", "--sha", S, "--max-questions", "1"], 0)
         # PDF-STAMP80 r4/r5 planted: invented last_seen_sha c*64 passed exit 0
         # (format-only, packet took no STAMPS argument). Bind to newest prior row.
-        sc81 = W(f"u/pdf_score_{S}.md", "score: 81\n")
+        sc81 = W(f"u/pdf_score_{S}.md", f"sha: {S}\nscore: 81\n")
         pst = W("u/STAMPS-packet.md", hdr + f"| {'b'*64} | 80 | 70 | REJECT | msg-prev-00000001 | HADI_FEEDBACK_x.md | 2026-12-15 10:00 |\n")
         pargs = ["packet", "--file", pk, "--kind", "pdf", "--sha", S, "--max-questions", "1",
                  "--stage", "80", "--score-file", sc81, "--stamps", pst]
         for ls, want in (("c" * 64, 1), ("none", 1), ("b" * 64, 0)):
-            W("u/HADI_PACKET.md", f"sha: {S}\nlast_seen_sha: {ls}\nscore: 81\nvoice_note: voice/x.mp3\nlink: packet-{S[:12]}.pdf\n- [S:V7] grid fixed\n")
+            W("u/HADI_PACKET.md", f"sha: {S}\nlast_seen_sha: {ls}\nscore: 81\nvoice_note: voice/x.mp3\nlink: unit.pdf\n- [S:V7] grid fixed\n")
             run(pargs, want)
         W("u/STAMPS-packet.md", hdr + f"| {'b'*64} | 80 | 70 | REJECT | msg-prev-00000001 | HADI_FEEDBACK_x.md | 2026-12-15 10:00 |\n" + row)
         run(pargs, 0)  # post-seal: own sha+stage row appended, ls still prior row
         W("u/STAMPS-packet.md", hdr)
-        W("u/HADI_PACKET.md", f"sha: {S}\nlast_seen_sha: none\nscore: 81\nvoice_note: voice/x.mp3\nlink: packet-{S[:12]}.pdf\n- [S:V7] grid fixed\n")
+        W("u/HADI_PACKET.md", f"sha: {S}\nlast_seen_sha: none\nscore: 81\nvoice_note: voice/x.mp3\nlink: unit.pdf\n- [S:V7] grid fixed\n")
         run(pargs, 0)  # no prior row: none is honest
-        W("u/HADI_PACKET.md", f"sha: {S}\nlast_seen_sha: {'b'*64}\nscore: 81\nvoice_note: voice/x.mp3\nlink: packet-{S[:12]}.pdf\n- [S:V7] grid fixed\n")
+        W("u/HADI_PACKET.md", f"sha: {S}\nlast_seen_sha: {'b'*64}\nscore: 81\nvoice_note: voice/x.mp3\nlink: unit.pdf\n- [S:V7] grid fixed\n")
         run(pargs, 1)  # no prior row: a named sha is invented
         W("u/HADI_PACKET.md", f"sha: {S}\nlast_seen_sha: none\nscore: 81\nvoice_note: /nonexistent/nope.mp3\nlink: https://example.invalid/x\n- [S:V7] grid fixed\n")
         run(["packet", "--file", pk, "--kind", "pdf", "--sha", S, "--max-questions", "1"], 1)  # r3 d1 planted
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono",
                         "-t", "1", os.path.join(T, "u/voice/silent.mp3")], check=True)
-        W("u/HADI_PACKET.md", f"sha: {S}\nlast_seen_sha: none\nscore: 81\nvoice_note: voice/silent.mp3\nlink: packet-{S[:12]}.pdf\n- [S:V7] grid fixed\n")
+        W("u/HADI_PACKET.md", f"sha: {S}\nlast_seen_sha: none\nscore: 81\nvoice_note: voice/silent.mp3\nlink: unit.pdf\n- [S:V7] grid fixed\n")
         run(["packet", "--file", pk, "--kind", "pdf", "--sha", S, "--max-questions", "1"], 1)  # STAMP80 r2: silent mp3 refused
         W("u/HADI_PACKET.md", f"sha: {S}\nlast_seen_sha: none\nscore: 81\nvoice_note: voice/x.mp3\nlink: https://example.invalid/x\n- [S:V7] grid fixed\n")
         run(["packet", "--file", pk, "--kind", "pdf", "--sha", S, "--max-questions", "1"], 1)  # invented link host
@@ -780,6 +831,17 @@ def selftest():
         W(f"u/json_score_{GU}.md", "score: 84\n")
         W("u/HADI_PACKET.md", f"sha: {GU}\nlast_seen_sha: none\nscore: 84\nvoice_note: voice/missing.mp3\nlive_ref: muse/section-zero-polish\nlink: https://github.com/x/y/blob/muse/section-zero-polish/player\n- [S:V7] grid fixed\n")
         run(["packet", "--file", pk, "--kind", "unit", "--sha", GU, "--max-questions", "2", "--stage", "80", "--score-file", sc84], 1)  # mp3 must exist
+        # PDF-FINAL100 r7 packet plants: evil host + sha12, unpinned score file
+        W("u/STAMPS-packet.md", hdr)
+        W(f"u/pdf_score_{S}.md", f"sha: {S}\nscore: 81\n")
+        W("u/HADI_PACKET.md", f"sha: {S}\nlast_seen_sha: none\nscore: 81\nvoice_note: voice/x.mp3\nlink: https://evil.com/{S[:12]}\n- [S:none] banana potato fixed\n")
+        run(pargs, 1)  # sha12 prefix on any host proves nothing
+        W("u/HADI_PACKET.md", f"sha: {S}\nlast_seen_sha: none\nscore: 81\nvoice_note: voice/x.mp3\nlink: https://evil.com/{S}\n- [S:none] banana potato fixed\n")
+        run(pargs + ["--expect-change-lines", "3"], 1)  # one generic line != applied count
+        W(f"u/pdf_score_{S}.md", "score: 81\n")
+        W("u/HADI_PACKET.md", f"sha: {S}\nlast_seen_sha: none\nscore: 81\nvoice_note: voice/x.mp3\nlink: unit.pdf\n- [S:V7] grid fixed\n")
+        run(pargs, 1)  # invented score file, no sha pin
+        W(f"u/pdf_score_{S}.md", f"sha: {S}\nscore: 81\n"); run(pargs, 0)
         # shared-copy
         W("shared/approved/MANIFEST.md", "# MANIFEST\n"); W("shared/CHANGELOG.md", "# log\n")
         W("u/STAMPS.md", hdr + row + row.replace("| 80 | 82 | STAMP", "| 100 | 100 | FINAL").replace(ref, "msg-final-00000002").replace(fbn, "HADI_FEEDBACK_PDF-FINAL100-u-001.md"))
@@ -790,6 +852,8 @@ def selftest():
         sc = ["shared-copy", "--src", pdf, "--dest", dest, "--manifest", os.path.join(T, "shared/approved/MANIFEST.md"),
               "--changelog", os.path.join(T, "shared/CHANGELOG.md"), "--sha", S, "--base-rev", b2, "--stamps", st]
         run(sc, 0)
+        W("shared/approved/MANIFEST.md", f"# MANIFEST\n{S}  unit-x.pdf  999999999 bytes\n"); run(sc, 1)  # r7: MANIFEST bytes unchecked
+        W("shared/approved/MANIFEST.md", f"# MANIFEST\n{S}  unit-x.pdf  8 bytes\n")
         W("shared/CHANGELOG.md", "# log\n- unit-x.pdf added\n"); run(sc, 1)           # planted: old/undistinguished changelog line
         W("shared/CHANGELOG.md", f"# log\n- unit-x.pdf added, sha {S[:12]}, Hadi msg-final-00000002\n")
         open(dest, "a").write("x"); run(sc, 1); shutil.copy(pdf, dest)                 # not byte-identical
@@ -877,6 +941,10 @@ def selftest():
         W("j/x", "x"); scr = ["shared-copy", "--src", pdf, "--dest", os.path.join(T, "shared/approved/unit-y.pdf"), "--manifest", os.path.join(T, "shared/approved/MANIFEST.md"),
                "--changelog", os.path.join(T, "shared/CHANGELOG.md"), "--sha", S, "--base-rev", b4, "--stamps", st]
         run(scr, 0)
+        # r7: pre-existing pack dest tampered on REJECT refuses (bytes vs base)
+        scr2 = ["shared-copy", "--src", pdf, "--dest", dest, "--manifest", os.path.join(T, "shared/approved/MANIFEST.md"),
+                "--changelog", os.path.join(T, "shared/CHANGELOG.md"), "--sha", S, "--base-rev", b4, "--stamps", st]
+        open(dest, "a").write("tamper"); run(scr2, 1); shutil.copy(pdf, dest); run(scr2, 0)
         W("shared/CHANGELOG.md", open(os.path.join(T, "shared/CHANGELOG.md")).read() + "- added anyway\n"); run(scr, 1)
         print(f"stamp_check selftest PASS ({ok[0]} cases: planted bad refused, good passed)")
         return 0

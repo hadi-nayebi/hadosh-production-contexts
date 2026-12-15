@@ -1,0 +1,137 @@
+[
+ {
+  "job_id": "MANIFESTO-1600-1215",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER.md",
+   "hq/team_ravi/manifesto-20261215-1601__manifesto__1601.md",
+   "job_types/_claims/locks/DATA-FIND.review.v6.lock",
+   "job_types/_plan_jobs/HARDENING.md",
+   "job_types/_reviews/DATA-FIND-ravi-r6.md",
+   "jobs/ctx/MANIFESTO-1600-1215.md",
+   "manifesto/20261215-16.md"
+  ],
+  "deletes": [],
+  "lines_added": 120,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "?/pending: manifesto 16:00 pending"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "manifesto 16:00 done DATA-FIND r6 accept",
+  "enqueued_at": 1797368519.2069535
+ },
+ {
+  "job_id": "TLDR-1554a",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1554a.md",
+   "job_types/_claims/locks/ASSET-PACK-REVIEW.review.v5.lock",
+   "job_types/_claims/locks/FINAL-CAPTURE.review.v7.lock",
+   "job_types/_claims/locks/IMG-EDIT.review.v6.lock",
+   "job_types/_claims/locks/LIVE-PROMOTE.review.v6.lock",
+   "job_types/_claims/locks/OPS-LIAISON-SWEEP.review.v6.lock",
+   "job_types/_claims/locks/REV-PHONE-WATCH.review.v6.lock",
+   "job_types/_claims/locks/UNIT-AUDIO-POLISH.review.v6.lock",
+   "job_types/_reviews/ASSET-PACK-REVIEW-ravi-r6.md",
+   "job_types/_reviews/FINAL-CAPTURE-ravi-r7.md",
+   "job_types/_reviews/IMG-EDIT-ravi-r6.md",
+   "job_types/_reviews/LIVE-PROMOTE-ravi-r6.md",
+   "job_types/_reviews/OPS-LIAISON-SWEEP-ravi-r6.md",
+   "job_types/_reviews/REV-PHONE-WATCH-ravi-r6.md",
+   "job_types/_reviews/UNIT-AUDIO-POLISH-ravi-r6.md",
+   "jobs/ctx/TLDR-1554a.md"
+  ],
+  "deletes": [],
+  "lines_added": 214,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "TLDR-1554a.md": [
+    0,
+    100
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "re-reviews x7 accept per n-1886",
+  "enqueued_at": 1797368555.427037
+ },
+ {
+  "job_id": "TLDR-1554b",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1554b.md",
+   "core/jobs/stamp_check.py",
+   "job_types/_claims/locks/PDF-FINAL100.fix.v8.lock",
+   "job_types/_writer/specs_ravi_pdffinal100_tldr1554.json",
+   "job_types/pdf/PDF-FINAL100.md",
+   "jobs/ctx/TLDR-1554b.md"
+  ],
+  "deletes": [],
+  "lines_added": 227,
+  "lines_removed": 23,
+  "beat_bytes": {
+   "TLDR-1554b.md": [
+    0,
+    139
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "owner-fix PDF-FINAL100 v9 + stamp_check r7 lines",
+  "enqueued_at": 1797368557.3285413
+ },
+ {
+  "job_id": "FIX-1600s",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1600s.md",
+   "core/jobs/ab_checks.py",
+   "job_types/_claims/locks/AB-BUILD.fix.v7.lock",
+   "job_types/_writer/specs_ravi_ab-build_fix1600w5.json",
+   "job_types/ab/AB-BUILD.md",
+   "jobs/ctx/FIX-1600s.md"
+  ],
+  "deletes": [],
+  "lines_added": 200,
+  "lines_removed": 24,
+  "beat_bytes": {
+   "FIX-1600s.md": [
+    0,
+    132
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "AB-BUILD v8 spaced variant names exact-rest parse (Noema r8)",
+  "enqueued_at": 1797368598.4055765
+ },
+ {
+  "job_id": "TLDR-1554c",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1554c.md",
+   "hq/inbox_ravi/r-835.md",
+   "jobs/ctx/TLDR-1554c.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "TLDR-1554c.md": [
+    0,
+    136
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "note r-835 answering n-1886",
+  "enqueued_at": 1797368605.1124566
+ }
+]
