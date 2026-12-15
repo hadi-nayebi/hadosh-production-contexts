@@ -775,6 +775,25 @@ def selftest():
     ok = ok and bool(validate_alarm_esc_row(dict(id='ESC-ALARM-WRONG-OWNER', lane='main',
                                                  ack_owner='context', claimed_by='', status='pending')))
     ok = ok and not validate_alarm_esc_row(auto[0])
+    # AUDIT-ACKDEBT-CONSUMERS-2242 (65228, L-878) planted cross-consumer:
+    # good ack shape (pending, lane=ack_owner, claimed_by empty, future dl)
+    # is untouched by reown_expired_esc and passes validate; stamped
+    # claimed_by=ack_owner is shape-bad and repaired (claimed_by cleared,
+    # dl kept). lane_queue reown agrees (ack branch claimed_by='' dl+30,
+    # shape-bad repair immediate); claim_gate expired-handoff is dl-only
+    # (named disagreement: it does not repair shape, it REFUSES past
+    # waiting_for dl+grace -- the backstop if both repair consumers miss).
+    import tempfile as _tf, os as _os
+    with _tf.TemporaryDirectory() as _td:
+        _good = "---\nid: ESC-ALARM-GOOD\nrow: 1\nfamily: ESC\nlane: main\nack_owner: main\nowner: main\nstatus: pending\nclaimed_by: \"\"\ndeadline: \"2026-12-13 13:00 EST\"\nwaiting_for: \"row 1 owner main dl 2026-12-13 13:00 EST: ack x\"\n---\nbody\n"
+        _bad = _good.replace("ESC-ALARM-GOOD", "ESC-ALARM-STAMPED").replace("row: 1", "row: 2").replace('claimed_by: ""', "claimed_by: main")
+        open(_os.path.join(_td, "1.md"), "w").write(_good)
+        open(_os.path.join(_td, "2.md"), "w").write(_bad)
+        _r = reown_expired_esc(ctx_dir=_td, now=t0)
+        _g2 = open(_os.path.join(_td, "1.md")).read(); _b2 = open(_os.path.join(_td, "2.md")).read()
+        ok = ok and _g2 == _good and [x['row'] for x in _r['reowned']] == ['2'] \
+            and 'claimed_by: ""' in _b2 and '2026-12-13 13:00' in _b2
+        print("GATE-ACKDEBT-CONSUMERS-2242", "PASS" if ok else "FAIL", _r)
     # GATE-ESC-CLAIMED-PASTDL-1115 (49140) planted: claimed past dl no ack ->
     # fault + auto-escalation spec; claimed before dl passes; acked past dl
     # passes; done past dl passes (flipped).

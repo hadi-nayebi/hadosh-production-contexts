@@ -146,6 +146,12 @@ if __name__ == '__main__':
             ny = now().strftime('%H:%M')
             assert f'STATUS slots=4 busy=3 at={ny}' in out, out
             assert f'at={utc}' not in out or utc == ny, out
+            # row 65275: typed check-time at= (+12m) corrected; cycle prefix == STATUS at
+            chk = (now() + dt.timedelta(minutes=12)).strftime('%H:%M')
+            out = cycle(p, 4, 4, f'dispatcher cron: x Check: refill by {chk} STATUS slots=4 busy=4 at={chk}')
+            m = re.match(r'- (\d\d:\d\d) ', out)
+            assert m and f'STATUS slots=4 busy=4 at={m.group(1)}' in out, out
+            assert f'at={chk}' not in out, out
             r = os.path.join(td, '1.md')
             open(r, 'w').write('---\nstatus: claimed\nupdated: "2026-12-14 10:25 EST"\n---\n')
             touch(r)

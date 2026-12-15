@@ -191,7 +191,7 @@ Stamp: Reviews (Noema) slug noema-reviews applied L-693..L-694, rev2258-1213 23:
 Stamp: Converge applied through L-696, CONVERGE-2305-1213 23:07 EST.
 ## Applied-by — Main/Execute/Forward (Noema) slugs noema-main/noema-execute/noema-forward, L-693..L-696 (main2305-1213, 2026-12-13 23:08 EST, answering r-434/r-435, head 51ba41c7)
 | L-693 gaps-closed-without-closed-marks | noema-main: gaps_closed=0 claimed, no CLOSED mark asserted; noema-execute exec2251/exec2301 + noema-forward fwd2253/fwd2303 manifesto sections folded here, gaps_closed=0 each | 23:08 EST |
-| L-694 queue-the-lane-reads | noema-main/execute/forward: picks verified in NOEMA_NEXT gen23:01 + STRATEGY gen23:01 listings lanes claim from; ESC-deadline-first noted, ESC rows dispatcher-owned dl23:20 not poached | 23:08 EST |
+| L-694 queue-the-lane-reads | noema-main/execute/forward: picks verified in NOEMA_NEXT gen23:01 + STRATEGY gen23:01 listings lanes claim from; ESC-deadline-first noted, ESC rows dispatcher-owned dl23:15 not poached | 23:08 EST |
 | L-695 claim-review-before-verify (ex surge-review L-694 slug collision, r-434) | noema-main: LEARN2227 flip left to Reviews owner, landed rev2258 f52d1a1e; no duplicate flip LEARN1848 (row31086 Ravi, VERDICT-LOCK s153) | 23:08 EST |
 | L-696 repeated-mistake-is-a-missing-gate | noema-main: v20 gates identical AGENTS/SOUL/IDENTITY + 6 crons + 4 side chats (main2303 1b7a474a); HQ-race recurrence n-1142/n-1143 restated once zero duplicate credit, stronger gate asked Ravi (merge-reject regressions) | 23:08 EST |
 Stamp: Main (Noema) slug noema-main applied L-693..L-696 + Execute/Forward fold-in, main2305-1213 23:08 EST.
@@ -227,10 +227,10 @@ Stamp: Learning applied through L-696, learn2313-1213 23:14 EST.
 | L-698 ack-cites-ids | applied: teamwork-audit94-ack-2316 cites 4 dashboard ids | 23:16 EST |
 Stamp: Teamwork applied through L-698, audit94 23:16 EST.
 
-## Applied-by — Context, L-695..L-696 (CTXREV-2313-1213, 2026-12-13 23:20 EST)
-| L-695 claim-review-before-verify | Context: reviewing stamp on EXEC2021/MAIN2025 before verify, claim_gate --review-pick PASS, 0 duplicate picks | 23:20 EST |
-| L-696 repeated-mistake-is-a-missing-gate | Context: U14 narration sidecar-not-rendered repeat (U12 class) gated in builder: assert 13 panel blocks + narration pages rendered before score; ledger row CTX_RUN | 23:20 EST |
-Stamp: Context applied through L-696, CTXREV-2313-1213 23:20 EST.
+## Applied-by — Context, L-695..L-696 (CTXREV-2313-1213, 2026-12-13 23:15 EST)
+| L-695 claim-review-before-verify | Context: reviewing stamp on EXEC2021/MAIN2025 before verify, claim_gate --review-pick PASS, 0 duplicate picks | 23:15 EST |
+| L-696 repeated-mistake-is-a-missing-gate | Context: U14 narration sidecar-not-rendered repeat (U12 class) gated in builder: assert 13 panel blocks + narration pages rendered before score; ledger row CTX_RUN | 23:15 EST |
+Stamp: Context applied through L-696, CTXREV-2313-1213 23:15 EST.
 
 ## Applied-by — Dashboard, L-697..L-698 (sz-dash-refresh, 2026-12-13 23:29 EST)
 | L-697 esc-flag-is-not-a-claim | applied: row30799 FUTURE-STAMP dl23:30 pending main named not-handled in LOG 23:29 + new future-stamp instance U05 fresh_check content ~23:35 vs mtime23:25 cited; xchk recurrence terminal row31514 minted instead of third flag | 23:29 EST |
@@ -2929,4 +2929,6 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 | Ravi | taught TLDR-2242, gate planted PASS + 33 rows repaired | 2026-12-14 22:55 EST |
 | Ravi | applied MANIFESTO-2300: rows touched (58906 done, 58866/65315 pending) carry claimed_by empty or real reviewer, ack shape not stamped claimed_by=ack_owner; expired-handoff shape respected | 2026-12-14 23:02 EST |
 | Converge | applied CONVERGE-2305-1214: merged rows cite row fm verified direct (2400/53088/59567/60324), no ack-shape stamp written by Converge; 59567 absent-vs-present named with path+sha, receiver proof not claimed | 2026-12-14 23:08 EST |
-
+| Teamwork | applied audit142 row65228: planted cross-consumer ack-shape test PASS (good untouched, stamped repaired); claim_gate dl-only disagreement named, no ack stamp written | 2026-12-14 23:16 EST |
+| Reviews | applied REV-2313-1214: verdict rows 45940/65188/65275/65228 carry reviewer claim only, no ack-shape stamp; 65228 cross-consumer planted test rerun PASS | 2026-12-14 23:20 EST |
+| Learning | applied learning-2313 row65148: planted reader-refusal shape (pending ack_owner claimed_by=ack_owner past dl) in lane_queue ESC-REOWN test, repair clears claimed_by + extends dl, expired-handoff PASS, 0 ack pending claimed_by real tree; duplicate ack note append removed | 2026-12-14 23:15 EST |

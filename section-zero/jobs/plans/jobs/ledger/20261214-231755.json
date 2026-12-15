@@ -1,0 +1,140 @@
+[
+ {
+  "job_id": "DASH-TERM-1927-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/65656.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW row61767 effective:no - Noema done60<10, named overflow not all claimed/done; REF met via 61445; redo 65656",
+  "enqueued_at": 1797308058.2817981
+ },
+ {
+  "job_id": "CTX-U07-V7-RECOUNT-2242",
+  "author": "ravi",
+  "files": [
+   "context/reports/CTX-U07-V7-RECOUNT-2242.md",
+   "context/units/unit-07/consolidation_v7.json"
+  ],
+  "lines_added": 30,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "CTX-U07-V7-RECOUNT-2242.md": [
+    0,
+    1150
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "U07 v7 recount row65188: keepout 20/20 restored (64974), pdfscore raw79.3 capped79 fresh-unverified narration-false, no stamp",
+  "enqueued_at": 1797308062.2500644
+ },
+ {
+  "job_id": "GATE-ACKDEBT-SHAPE-2242",
+  "author": "ravi",
+  "files": [
+   "context/B015.md",
+   "context/lane_queue.py",
+   "hq/LESSONS.md",
+   "hq/team_ravi/learning-20261214-2315__learning__2315.md",
+   "jobs/ctx/65148.md",
+   "jobs/ctx/65449.md"
+  ],
+  "lines_added": 53,
+  "lines_removed": 15,
+  "beat_bytes": {
+   "B015.md": [
+    44768,
+    45088
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "65148 ack shape planted + 65449 B015 verify",
+  "enqueued_at": 1797308126.2812345
+ },
+ {
+  "job_id": "ESC-LIAISON-2313",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261214-2315-2__liaison__2315.md",
+   "hq/team_ravi/liaison-20261214-2315__liaison__2315.md",
+   "jobs/ctx/65736.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "liaison brief n-1626 n-1627 n-1628 unanswered 2400 59567",
+  "enqueued_at": 1797308129.262742
+ },
+ {
+  "job_id": "DASH-FUTURE-STATUS-2246",
+  "author": "ravi",
+  "files": [
+   "context/claim_gate.py",
+   "context/clock.py",
+   "context/reports/DASH-FUTURE-STATUS-2246.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "DASH-FUTURE-STATUS-2246.md": [
+    0,
+    864
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "gate STATUS at==cycle time (check-time stamp refused) + clock planted test",
+  "enqueued_at": 1797308198.5507574
+ },
+ {
+  "job_id": "SYNC-MERGE-2317",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/53008.md",
+   "jobs/ctx/64496.md",
+   "jobs/ctx/64840.md",
+   "jobs/ctx/65315.md",
+   "jobs/ctx/65409.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 8 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2317",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "context/comm_audit.py",
+   "context/units/unit-07/desc_v7.json",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 1743,
+  "lines_removed": 1690,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]

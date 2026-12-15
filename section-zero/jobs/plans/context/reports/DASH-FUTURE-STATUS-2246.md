@@ -1,0 +1,4 @@
+# DASH-FUTURE-STATUS-2246 producer report 2026-12-14 23:15 EST
+STATS: claim_gate selftest exit0 incl. planted check-time 22:47 cycle/at=22:59 REFUSED (gated 23:05) + rollover PASS; clock.py --test PASS (planted +12m check-time at= corrected, cycle prefix == STATUS at); real dispatcher LOG --status-log PASS exit0, --status-age PASS exit0, newest STATUS at=23:12 <= now 23:15 EST.
+CLAIMS: root cause writer hand-typed STATUS at=check time bypassing clock.py cycle (22:32->22:36, 22:36->22:42, 22:47->22:59); future-only gate passed after clock caught up. Fix: gate_status_log refuses STATUS at != cycle prefix >1m. Owed: dispatcher cron body step5 line+hand-STATUS wording -> clock.py cycle (main); 3-cycle/snapshot measure next cycles.
+consumer-check: claim_gate.py --status-log LOG -> status-log gate: PASS exit0; --status-age LOG -> status-age gate: PASS exit0

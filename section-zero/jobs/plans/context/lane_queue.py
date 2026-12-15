@@ -590,8 +590,7 @@ def reown_esc_rows(dry_run=False, now=None):
                                      'reowned_at': stamp, 'updated': stamp})
                 note = (f"\n- ack-debt repair gate {stamp}: past-dl ack row -> lane {ack_owner}, "
                         f"claimed_by cleared (L-873), dl extended {new_dl} (TLDR-2242)\n")
-                with open(d['_path'], 'a') as f:
-                    f.write(note)
+                # appended once by the shared writer below (65148: inner append duplicated it)
             elif main_owned:
                 _set_fm(d['_path'], {'lane': ack_owner, 'claimed_by': ack_owner, 'reowned_by': 'gate-esc-reown',
                                      'reowned_at': stamp, 'updated': stamp})
@@ -1306,7 +1305,7 @@ def test_esc_reown():
     # only on it is NOT held and must reown; the old planted 968 used it as
     # the held example, so --test FAILed on correct code.
     w('975', f'id: ESC-AB100-PAST\nrow: 975\nfamily: FIX\nlane: reviews\nstatus: pending\ntarget_file: "x"\nwaiting_for: "AUDIO-BASE-100"\ndeadline: "{ts(-10)} EST"')
-    w('976', f'id: ESC-ALARM-ACKDEBT\nrow: 976\nfamily: ESC\nlane: dispatcher\nack_owner: main\nstatus: pending\ntarget_file: "x"\ndeadline: "{ts(-10)} EST"')
+    w('976', f'id: ESC-ALARM-ACKDEBT\nrow: 976\nfamily: ESC\nlane: dispatcher\nack_owner: main\nclaimed_by: main\nstatus: pending\ntarget_file: "x"\ndeadline: "{ts(-10)} EST"')  # 65148 planted shape: pending ack_owner claimed_by=ack_owner past dl
     w('969', f'id: ESC-MAIN-PAST\nrow: 969\nfamily: FIX\nlane: main\nstatus: pending\ntarget_file: "x"\ndeadline: "{ts(-10)} EST"')
     hm=lambda mins: (now + datetime.timedelta(minutes=mins)).strftime('%H:%M')
     w('971', f'id: AUDIO-EAR-REDATED\nrow: 971\nfamily: AUDIO\nlane: main\nstatus: pending\ntarget_file: "x"\ndeadline: "{ts(30)} EST"\nwaiting_for: "dl{hm(-60)} passed, re-owned dl{hm(30)}"')  # row 50661: live 45051 short-stamp format verbatim shape
@@ -1325,6 +1324,7 @@ def test_esc_reown():
     _ROWS_CACHE.clear()
     disp = [d['id'] for d in claimable('dispatcher')]
     ok = (ok_dry and len(got) == 9 and r['976'].get('lane') == 'main' and not str(r['976'].get('claimed_by') or '').strip() and r['976'].get('deadline','') > ts(0)
+          and open(os.path.join(tmp, '976.md')).read().count('ack-debt repair gate') == 1
           and r['975'].get('lane') == 'dispatcher' and r['975'].get('claimed_by') == 'dispatcher-auto'
           and r['971'].get('lane') == 'main' and r['971'].get('claimed_by') == 'main'
           and r['971'].get('reowned_by') == 'gate-esc-reown' and r['971'].get('status') == 'pending'

@@ -21,14 +21,14 @@
    "label": "Panels vs frames/transcript: 0 content, 0 look issues",
    "weight": 14,
    "done": 0.95,
-   "evidence": "fresh_check_v7.md row62162 producer-excluded 20 CONFIRMED/0 OFF vs desc_v7.json; held below 1.0: flat house props read as markers not 3D (P7 ~7.5/10 cheapness note) + desc_v7 keepout missing (row 64974)"
+   "evidence": "fresh_check_v7.md row62162 producer-excluded 20 CONFIRMED/0 OFF vs desc_v7.json; held below 1.0: flat house props read as markers not 3D (P7 ~7.5/10 cheapness note) + row64974 measured P3/P8 balloons cover panel content (stale nocap occupancy fallback), occ_path+re-place owed next PDF build"
   },
   {
    "id": "description",
    "label": "Every line: time + what moves",
    "weight": 15,
    "done": 0.9,
-   "evidence": "desc_v7.json 20 panels moves+balloons+slots + VISUAL_NARRATION_v4.md exists; times proposed, locked audio owed, keepout missing in desc_v7 (held 0.9)"
+   "evidence": "desc_v7.json 20 panels moves+balloons+slots, keepout restored 20/20 (row64974, consolidation_check 0 defects v7); VISUAL_NARRATION_v4.md exists but no v7 narration (pdfscore narration:false); times proposed, locked audio owed (held 0.9)"
   },
   {
    "id": "clock",
@@ -76,21 +76,22 @@
  "raw": 79.3,
  "total": 79,
  "score": 79,
- "gate": "v7 recount row 64927 CTXREV-2243-1214 2026-12-14: raw 79.3 capped 79 unstamped on unit-07-storyboard-v7.pdf SHA 006c40bf; Hadi look owed before any 80 stamp; no stamp/99/MATCH claim",
+ "gate": "v7 recount row 65188 CTX-U07-V7-RECOUNT-2242 2026-12-14 23:13 EST: raw 79.3 capped 79 unstamped on unit-07-storyboard-v7.pdf SHA 006c40bf; pdfscore.py 7 rerun: raw 79.3 score 79.0 label held<=79 fresh 'unverified (no fresh_status json with sha)' narration false stamped false; desc_v7 keepout restored 20/20 (row64974); Hadi look owed before any 80 stamp; no stamp/99/MATCH claim",
  "cap79": true,
  "eta_final_est": "staging 3D rebuild + row 10628 takes, Noema, Hadi 1% (est.)",
- "cover_note": "Transcript LOCKED \u00b7 20 panels CONFIRMED fresh_check_v7 \u00b7 REF cells ok76/mismatch2 of 78 \u00b7 capped 79, no stamp, Hadi look owed",
+ "cover_note": "Transcript LOCKED · 20 panels CONFIRMED fresh_check_v7 · keepout 20/20 restored · REF cells ok76/mismatch2 of 78 · capped 79, no stamp, Hadi look owed",
  "left": [
   "Hadi look / 80 stamp decision on v7 PDF SHA 006c40bf",
   "Player/staging frames (panels are Blender renders, not player frames)",
-  "desc_v7 keepout restore (row 64974)",
+  "P3/P8 occ_path + balloon re-place next PDF build (row64974 finding: balloons cover content)",
+  "v7 visual narration (only VISUAL_NARRATION_v4 exists; pdfscore narration:false); fresh_status json with sha (pdfscore fresh unverified)",
   "Noema cross-check (absent); locked-take clock; final collage hand-font lettering; Hadi approval"
  ],
- "changes_title": "What changed in v7 recount (row 64927, v6 -> v7)",
+ "changes_title": "What changed in v7 recount (row 65188, after row 64927 recount + row 64974 keepout restore)",
  "changes": [
-  "fresh_check 0.9 -> 0.95: fresh_check_v7.md 20 CONFIRMED/0 OFF producer-excluded (row62162), 7 v6-OFF panels fixed; not 1.0 (flat-prop look note + desc_v7 keepout defect row 64974)",
-  "All other items held at v6 done values: frames Blender-not-player 0.6, clock no locked take 0.6, noema 0, approval 0",
-  "Evidence refreshed to v7 files: PDF SHA 006c40bf 17pp, desc_v7.json 20 panels, REF.md cells ok76/mismatch2 of 78, VISUAL_NARRATION_v4.md exists",
-  "Score 78.6 -> raw 79.3, capped 79 unstamped; no 80 stamp claimed, Hadi look owed"
+  "desc_v7 keepout restored 20/20 panels (row64974 done/reviewed, 567 boxes, consolidation_check 0 defects v7) — removed from left/evidence; no done-value rise: fresh_check held 0.95 (flat-prop look + P3/P8 balloon-cover finding), description held 0.9 (proposed times, no v7 narration)",
+  "pdfscore.py 7 rerun 2026-12-14 23:13 EST quoted from tool: raw 79.3 score 79.0 label held<=79, fresh unverified (no fresh_status json with sha), narration false, stamped false, caps: visuals not stamped + no VISUAL_NARRATION for v7",
+  "All other items held: frames Blender-not-player 0.6, clock no locked take 0.6, words 1.0, comic 0.9, collage 0.9, noema 0, transcript 1.0, approval 0",
+  "Score unchanged raw 79.3 capped 79 unstamped; no 80 stamp claimed, Hadi look owed"
  ]
 }
