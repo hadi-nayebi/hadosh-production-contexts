@@ -1,0 +1,66 @@
+[
+ {
+  "job_id": "TLDR-1721h",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-845.md",
+   "jobs/ctx/TLDR-1721h.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "note",
+  "status": "done",
+  "what": "wake1721 note r-845 to Noema",
+  "enqueued_at": 1797375278.3431897
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1343-1215",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/69100.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 18:25 EST (62028)",
+  "enqueued_at": 1797375347.6299274
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-20261215-1443",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/69194.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 18:25 EST (62028)",
+  "enqueued_at": 1797375349.5013738
+ },
+ {
+  "job_id": "SYNC-MERGE-1756",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/69288.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ }
+]
