@@ -23,6 +23,10 @@ BUCKETS = {5,10,20,30,60}
 LANE_ROLES = {"builder","reviewer","condenser","lead"}  # roles only; lanes.yaml maps role -> each lead's side chats (Noema review 2026-12-15)
 TEAM_LANES = {"context","learning","reviews","teamwork","dashboard","converge","dispatcher","storage","noema","ravi"}
 GROUPS = {"transcript","audio","visual","structure"}
+FLOWS = {"conversation->standards","transcript","transcript->PDF","PDF->assets","assets->JSON","assets+PDF->JSON",
+         "JSON->live","A/B","review","ops"}   # agreed list; assets+PDF->JSON added r-686 (Noema n-1651 agreed)
+COMPARTMENTS = {"video","unit","segment","scene","beat","none"}
+CMD_PREFIX = ("python3 ","test ","bash ","sh ","jq ","git ","cmp ","diff ","ffprobe ")  # a check is a command, never prose
 
 def check_text(name, text):
     errs = []
@@ -46,6 +50,13 @@ def check_text(name, text):
         pass  # missing-field errors above already name it
     for g in re.findall(r'"([^"]+)"', fields.get("standards_groups","").split("#")[0]):
         if g not in GROUPS: errs.append(f"{name}: standards group '{g}' not in {sorted(GROUPS)}")
+    flow = fields.get("info_flow","").split("#")[0].strip().strip('"')
+    if flow and flow not in FLOWS: errs.append(f"{name}: info_flow '{flow}' not in agreed list")
+    comp = fields.get("compartment","").split("#")[0].strip().strip('"')
+    if comp and comp not in COMPARTMENTS: errs.append(f"{name}: compartment '{comp}' not in {sorted(COMPARTMENTS)}")
+    for chk in re.findall(r'check:\s*"([^"]*)"', fields.get("deliverables","")):
+        if not chk.strip().startswith(CMD_PREFIX):
+            errs.append(f"{name}: deliverable check is prose, not a command: '{chk[:50]}'")
     for s in SECTIONS:
         if s not in body: errs.append(f"{name}: missing section {s}")
     for f in ("instance_id","lifecycle","claimed_by"):
@@ -83,6 +94,9 @@ def main():
         assert check_text("good", good) == [], check_text("good", good)
         got = check_text("bad", bad)
         assert len(got) >= 3, got
+        b2 = good.replace("group: json", 'group: json\ninfo_flow: "JSON container"\ncompartment: scenes\ndeliverables: [{kind: file, path: "x", check: "pointer resolves"}, {kind: file, path: "y", check: "test -f"}]')
+        got2 = check_text("bad2", b2)
+        assert sum("info_flow" in e for e in got2) == 1 and sum("compartment" in e for e in got2) == 1 and sum("prose" in e for e in got2) == 1, got2
         print(f"check_types --test PASS (good clean, bad refused x{len(got)})")
         return 0
     files = sorted(p for p in ROOT.rglob("*.md") if "_writer" not in p.parts)

@@ -14,8 +14,8 @@
    "atomic",
    "pdf-approved"
   ],
-  "ready": "the unit's PDF is stamped final (pdfscore.py <unit> stamped_final == true) AND the unit file has beats[] AND the scene id exists in scenes[] (SCENE-CREATE DONE)",
-  "nopick": "unit PDF not stamped final; scene already filled at this PDF sha; another open claim whose target_paths overlap this one's on the same unit file (path-disjoint claims may run together once the queue's JSON path merge lands; until then the same unit file is serialized)",
+  "ready": "the unit's PDF is stamped final (pdfscore.py <unit> stamped_final == true) AND the unit file has beats[] AND the scene id exists in scenes[] (SCENE-CREATE DONE) AND the unit file is on the scene schema (SCHEMA-MIGRATE DONE: scenes[], beat.scene_id, beat visuals/choreo) whose scene checks exist in check_all (SCHEMA-CHANGE DONE)",
+  "nopick": "unit file still on the pre-scene schema; unit PDF not stamped final; scene already filled at this PDF sha; another open claim whose target_paths overlap this one's on the same unit file (path-disjoint claims may run together once the queue's JSON path merge lands; until then the same unit file is serialized)",
   "inputs": [
    "unit file @sha",
    "the unit's final PDF @sha (pages for this scene)",
@@ -37,20 +37,20 @@
    "scope.scene",
    "source=[final PDF @sha, unit file @sha]",
    "target_files=[<unit file>]",
-   "target_paths=[/scenes/<k>, /beats/<a..b>/scene_id]",
-   "may_create_paths=[/scenes/<k>/*]",
+   "target_paths=[/unit/scenes/<k>, /unit/beats/<a..b>/scene_id]",
+   "may_create_paths=[/unit/scenes/<k>/*]",
    "resolve={video config, unit file, lead inbox, and every index token in target_paths}"
   ],
   "deliv": [
    {
     "kind": "json_path",
-    "path": "<unit file>#/scenes/<k>",
-    "check": "python3 plans/core/compartments/check_all.py --config <video config> (exit 0: one scene per beat, contiguous ranges, no scene straddles units, background is a registered pointer or void)"
+    "path": "<unit file>#/unit/scenes/<k>",
+    "check": "python3 plans/core/compartments/check_all.py --config <video config>"
    },
    {
     "kind": "json_path",
-    "path": "<unit file>#/beats/<a..b>/scene_id",
-    "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit file> --before-dir $BEFORE_DIR --after-dir $AFTER_DIR (exit 0: diff inside target_paths only)"
+    "path": "<unit file>#/unit/beats/<a..b>/scene_id",
+    "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit file> --before-dir $BEFORE_DIR --after-dir $AFTER_DIR"
    },
    {
     "kind": "hq_note",
@@ -76,7 +76,9 @@
    "check_all.py exit 0",
    "jobs.py check exit 0 (diff inside target_paths)",
    "every value in scenes[<k>] cites a PDF panel or a named standard",
-   "no time value stored in the scene"
+   "no time value stored in the scene",
+   "check_all.py: exit 0: one scene per beat, contiguous ranges, no scene straddles units, background is a registered pointer or void",
+   "jobs.py: exit 0: diff inside target_paths only"
   ],
   "stamp": "fill scene from final PDF",
   "report": "scene k, beat range, background state, findings with no PDF source",
@@ -100,8 +102,8 @@
    "atomic",
    "asset-registered"
   ],
-  "ready": "the unit's PDF is stamped final AND the beat has a linked audio take with words (BEAT-AUDIO-LINK DONE) AND the asset is registered in the manifest (ASSET-REGISTER DONE) AND the beat's scene is filled (SCENE-FILL DONE)",
-  "nopick": "asset not registered; element with the same asset already on this beat; beat has no audio words (anchors cannot resolve); another open claim whose target_paths overlap this one's on the same unit file (path-disjoint claims may run together once the queue's JSON path merge lands; until then the same unit file is serialized)",
+  "ready": "the unit's PDF is stamped final AND the beat has a linked audio take with words (BEAT-AUDIO-LINK DONE) AND the asset is registered in the manifest (ASSET-REGISTER DONE) AND the beat's scene is filled (SCENE-FILL DONE) AND the unit file is on the scene schema (SCHEMA-MIGRATE DONE: scenes[], beat.scene_id, beat visuals/choreo) whose scene checks exist in check_all (SCHEMA-CHANGE DONE)",
+  "nopick": "unit file still on the pre-scene schema; asset not registered; element with the same asset already on this beat; beat has no audio words (anchors cannot resolve); another open claim whose target_paths overlap this one's on the same unit file (path-disjoint claims may run together once the queue's JSON path merge lands; until then the same unit file is serialized)",
   "inputs": [
    "unit file @sha",
    "registered asset (pointer, sha, metadata)",
@@ -123,20 +125,20 @@
    "scope.beat",
    "source=[final PDF @sha, asset manifest entry @sha, unit file @sha]",
    "target_files=[<unit file>]",
-   "target_paths=[/beats/<i>/visuals/<m>]",
-   "may_create_paths=[/beats/<i>/visuals/<m>]",
+   "target_paths=[/unit/beats/<i>/visuals/<m>]",
+   "may_create_paths=[/unit/beats/<i>/visuals/<m>]",
    "resolve={video config, unit file, lead inbox, and every index token in target_paths}"
   ],
   "deliv": [
    {
     "kind": "json_path",
-    "path": "<unit file>#/beats/<i>/visuals/<m>",
-    "check": "python3 plans/core/compartments/check_all.py --config <video config> (exit 0: anchors resolve in the same unit, offsets use key off with a named standard, pointer in the manifest, no absolute time)"
+    "path": "<unit file>#/unit/beats/<i>/visuals/<m>",
+    "check": "python3 plans/core/compartments/check_all.py --config <video config>"
    },
    {
     "kind": "json_path",
-    "path": "<unit file>#/beats/<i>/visuals/<m>",
-    "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit file> --before-dir $BEFORE_DIR --after-dir $AFTER_DIR (exit 0: exactly one element added, nothing else changed)"
+    "path": "<unit file>#/unit/beats/<i>/visuals/<m>",
+    "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit file> --before-dir $BEFORE_DIR --after-dir $AFTER_DIR"
    },
    {
     "kind": "hq_note",
@@ -161,7 +163,9 @@
    "check_all.py exit 0",
    "jobs.py check exit 0 (one element added)",
    "appear and leave anchors resolve to words in this unit",
-   "no bare number offset; every off names a standard"
+   "no bare number offset; every off names a standard",
+   "check_all.py: exit 0: anchors resolve in the same unit, offsets use key off with a named standard, pointer in the manifest, no absolute time",
+   "jobs.py: exit 0: exactly one element added, nothing else changed"
   ],
   "stamp": "add visual element to beat",
   "report": "beat, element, anchors used"
@@ -182,8 +186,8 @@
    "atomic",
    "elements-placed"
   ],
-  "ready": "the target element is on the beat (BEAT-VISUAL-ADD DONE for it) AND the anchor word is in beats[<i>].audio.words AND the unit's PDF is stamped final",
-  "nopick": "kind is a camera move (→ SCENE-FILL); target element absent; anchor word absent; same kind already defined for this element on this word; another open claim whose target_paths overlap this one's on the same unit file (path-disjoint claims may run together once the queue's JSON path merge lands; until then the same unit file is serialized)",
+  "ready": "the target element is on the beat (BEAT-VISUAL-ADD DONE for it) AND the anchor word is in beats[<i>].audio.words AND the unit's PDF is stamped final AND the unit file is on the scene schema (SCHEMA-MIGRATE DONE: scenes[], beat.scene_id, beat visuals/choreo) whose scene checks exist in check_all (SCHEMA-CHANGE DONE)",
+  "nopick": "unit file still on the pre-scene schema; kind is a camera move (→ SCENE-FILL); target element absent; anchor word absent; same kind already defined for this element on this word; another open claim whose target_paths overlap this one's on the same unit file (path-disjoint claims may run together once the queue's JSON path merge lands; until then the same unit file is serialized)",
   "inputs": [
    "unit file @sha",
    "the final PDF panel (motion intent, emphasis)",
@@ -204,20 +208,20 @@
    "scope.beat",
    "source=[final PDF @sha, unit file @sha]",
    "target_files=[<unit file>]",
-   "target_paths=[/beats/<i>/choreo/<m>]",
-   "may_create_paths=[/beats/<i>/choreo/<m>]",
+   "target_paths=[/unit/beats/<i>/choreo/<m>]",
+   "may_create_paths=[/unit/beats/<i>/choreo/<m>]",
    "resolve={video config, unit file, lead inbox, and every index token in target_paths}"
   ],
   "deliv": [
    {
     "kind": "json_path",
-    "path": "<unit file>#/beats/<i>/choreo/<m>",
-    "check": "python3 plans/core/compartments/check_all.py --config <video config> (exit 0: target exists, anchor word exists, off and duration name standards, pulse spacing ≥ standard)"
+    "path": "<unit file>#/unit/beats/<i>/choreo/<m>",
+    "check": "python3 plans/core/compartments/check_all.py --config <video config>"
    },
    {
     "kind": "json_path",
-    "path": "<unit file>#/beats/<i>/choreo/<m>",
-    "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit file> --before-dir $BEFORE_DIR --after-dir $AFTER_DIR (exit 0: exactly one item added)"
+    "path": "<unit file>#/unit/beats/<i>/choreo/<m>",
+    "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit file> --before-dir $BEFORE_DIR --after-dir $AFTER_DIR"
    },
    {
     "kind": "hq_note",
@@ -241,7 +245,9 @@
    "check_all.py exit 0",
    "jobs.py check exit 0 (one item added)",
    "off and duration name standards",
-   "pulse on a stressed onset, once, spacing ≥ standard"
+   "pulse on a stressed onset, once, spacing ≥ standard",
+   "check_all.py: exit 0: target exists, anchor word exists, off and duration name standards, pulse spacing ≥ standard",
+   "jobs.py: exit 0: exactly one item added"
   ],
   "stamp": "add choreography item to beat",
   "report": "beat, target, kind, anchor word"

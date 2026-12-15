@@ -11,9 +11,9 @@ owner: lane
 default_lane: builder
 side_chats: ["builder"]
 filter_tags: ["json", "visual-line", "beat", "choreo", "atomic", "elements-placed"]
-ready_when: "the target element is on the beat (BEAT-VISUAL-ADD DONE for it) AND the anchor word is in beats[<i>].audio.words AND the unit's PDF is stamped final"
+ready_when: "the target element is on the beat (BEAT-VISUAL-ADD DONE for it) AND the anchor word is in beats[<i>].audio.words AND the unit's PDF is stamped final AND the unit file is on the scene schema (SCHEMA-MIGRATE DONE: scenes[], beat.scene_id, beat visuals/choreo) whose scene checks exist in check_all (SCHEMA-CHANGE DONE)"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
-do_not_pick_when: "kind is a camera move (→ SCENE-FILL); target element absent; anchor word absent; same kind already defined for this element on this word; another open claim whose target_paths overlap this one's on the same unit file (path-disjoint claims may run together once the queue's JSON path merge lands; until then the same unit file is serialized)"
+do_not_pick_when: "unit file still on the pre-scene schema; kind is a camera move (→ SCENE-FILL); target element absent; anchor word absent; same kind already defined for this element on this word; another open claim whose target_paths overlap this one's on the same unit file (path-disjoint claims may run together once the queue's JSON path merge lands; until then the same unit file is serialized)"
 inputs: ["unit file @sha", "the final PDF panel (motion intent, emphasis)", "standards groups visual, structure"]
 output: "one item in beats[<i>].choreo[]: target element id, kind (motion|pulse), anchor word + named off, duration by named standard"
 estimated_minutes: 6
@@ -24,10 +24,10 @@ review_method: "python3 plans/core/compartments/check_all.py --config <video con
 film_or_system: film
 skills_to_load: []
 standards_groups: ["visual", "structure"]
-instance_fill: ["scope.unit", "scope.beat", "source=[final PDF @sha, unit file @sha]", "target_files=[<unit file>]", "target_paths=[/beats/<i>/choreo/<m>]", "may_create_paths=[/beats/<i>/choreo/<m>]", "resolve={video config, unit file, lead inbox, and every index token in target_paths}"]
+instance_fill: ["scope.unit", "scope.beat", "source=[final PDF @sha, unit file @sha]", "target_files=[<unit file>]", "target_paths=[/unit/beats/<i>/choreo/<m>]", "may_create_paths=[/unit/beats/<i>/choreo/<m>]", "resolve={video config, unit file, lead inbox, and every index token in target_paths}"]
 info_flow: "assets->JSON"
 compartment: beat
-deliverables: [{"kind": "json_path", "path": "<unit file>#/beats/<i>/choreo/<m>", "check": "python3 plans/core/compartments/check_all.py --config <video config> (exit 0: target exists, anchor word exists, off and duration name standards, pulse spacing ≥ standard)"}, {"kind": "json_path", "path": "<unit file>#/beats/<i>/choreo/<m>", "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit file> --before-dir $BEFORE_DIR --after-dir $AFTER_DIR (exit 0: exactly one item added)"}, {"kind": "hq_note", "path": "plans/hq/<lead inbox>/<instance_id>-submit.md", "check": "test -f"}]
+deliverables: [{"kind": "json_path", "path": "<unit file>#/unit/beats/<i>/choreo/<m>", "check": "python3 plans/core/compartments/check_all.py --config <video config>"}, {"kind": "json_path", "path": "<unit file>#/unit/beats/<i>/choreo/<m>", "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit file> --before-dir $BEFORE_DIR --after-dir $AFTER_DIR"}, {"kind": "hq_note", "path": "plans/hq/<lead inbox>/<instance_id>-submit.md", "check": "test -f"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -83,6 +83,8 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 - jobs.py check exit 0 (one item added)
 - off and duration name standards
 - pulse on a stressed onset, once, spacing ≥ standard
+- check_all.py: exit 0: target exists, anchor word exists, off and duration name standards, pulse spacing ≥ standard
+- jobs.py: exit 0: exactly one item added
 
 ## 5. Report + git stamp
 Subject: `<instance_id> add choreography item to beat`

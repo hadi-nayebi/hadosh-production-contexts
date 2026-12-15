@@ -11,9 +11,9 @@ owner: lane
 default_lane: builder
 side_chats: ["builder"]
 filter_tags: ["json", "visual-line", "scene", "atomic", "pdf-approved"]
-ready_when: "the unit's PDF is stamped final (pdfscore.py <unit> stamped_final == true) AND the unit file has beats[] AND the scene id exists in scenes[] (SCENE-CREATE DONE)"
+ready_when: "the unit's PDF is stamped final (pdfscore.py <unit> stamped_final == true) AND the unit file has beats[] AND the scene id exists in scenes[] (SCENE-CREATE DONE) AND the unit file is on the scene schema (SCHEMA-MIGRATE DONE: scenes[], beat.scene_id, beat visuals/choreo) whose scene checks exist in check_all (SCHEMA-CHANGE DONE)"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
-do_not_pick_when: "unit PDF not stamped final; scene already filled at this PDF sha; another open claim whose target_paths overlap this one's on the same unit file (path-disjoint claims may run together once the queue's JSON path merge lands; until then the same unit file is serialized)"
+do_not_pick_when: "unit file still on the pre-scene schema; unit PDF not stamped final; scene already filled at this PDF sha; another open claim whose target_paths overlap this one's on the same unit file (path-disjoint claims may run together once the queue's JSON path merge lands; until then the same unit file is serialized)"
 inputs: ["unit file @sha", "the unit's final PDF @sha (pages for this scene)", "video + unit standards{} groups visual, structure", "asset registry (background pointers)"]
 output: "one scenes[] entry filled: contiguous beat range, background pointer or void state with visible true|false, camera (with camera moves anchored {anchor, off} to words inside the range), light, material, grammar, background motion; scene_id set on every beat in the range"
 estimated_minutes: 9
@@ -24,10 +24,10 @@ review_method: "python3 plans/core/compartments/check_all.py --config <video con
 film_or_system: film
 skills_to_load: []
 standards_groups: ["visual", "structure"]
-instance_fill: ["scope.unit", "scope.scene", "source=[final PDF @sha, unit file @sha]", "target_files=[<unit file>]", "target_paths=[/scenes/<k>, /beats/<a..b>/scene_id]", "may_create_paths=[/scenes/<k>/*]", "resolve={video config, unit file, lead inbox, and every index token in target_paths}"]
+instance_fill: ["scope.unit", "scope.scene", "source=[final PDF @sha, unit file @sha]", "target_files=[<unit file>]", "target_paths=[/unit/scenes/<k>, /unit/beats/<a..b>/scene_id]", "may_create_paths=[/unit/scenes/<k>/*]", "resolve={video config, unit file, lead inbox, and every index token in target_paths}"]
 info_flow: "assets+PDF->JSON"
 compartment: scene
-deliverables: [{"kind": "json_path", "path": "<unit file>#/scenes/<k>", "check": "python3 plans/core/compartments/check_all.py --config <video config> (exit 0: one scene per beat, contiguous ranges, no scene straddles units, background is a registered pointer or void)"}, {"kind": "json_path", "path": "<unit file>#/beats/<a..b>/scene_id", "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit file> --before-dir $BEFORE_DIR --after-dir $AFTER_DIR (exit 0: diff inside target_paths only)"}, {"kind": "hq_note", "path": "plans/hq/<lead inbox>/<instance_id>-submit.md", "check": "test -f"}]
+deliverables: [{"kind": "json_path", "path": "<unit file>#/unit/scenes/<k>", "check": "python3 plans/core/compartments/check_all.py --config <video config>"}, {"kind": "json_path", "path": "<unit file>#/unit/beats/<a..b>/scene_id", "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit file> --before-dir $BEFORE_DIR --after-dir $AFTER_DIR"}, {"kind": "hq_note", "path": "plans/hq/<lead inbox>/<instance_id>-submit.md", "check": "test -f"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -85,6 +85,8 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 - jobs.py check exit 0 (diff inside target_paths)
 - every value in scenes[<k>] cites a PDF panel or a named standard
 - no time value stored in the scene
+- check_all.py: exit 0: one scene per beat, contiguous ranges, no scene straddles units, background is a registered pointer or void
+- jobs.py: exit 0: diff inside target_paths only
 
 ## 5. Report + git stamp
 Subject: `<instance_id> fill scene from final PDF`

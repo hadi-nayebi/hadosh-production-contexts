@@ -3,7 +3,7 @@ type_id: UNIT-AUDIO-PASS
 title: "Own one unit's audio line to an audio-only unit"
 group: json
 subgroup: audio-line
-version: 1
+version: 2
 status: draft-for-review
 kind: composite
 children: ["BEAT-TEXT-FILL", "BEAT-AUDIO-LINK", "UNIT-AUDIO-FEEL", "JSON-CHECK"]
@@ -20,14 +20,14 @@ estimated_minutes: 6
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: "non-maker"
-review_method: "non-maker plays the unit on the phone player end to end: every beat speaks, captions match the locked transcript"
+review_method: "python3 plans/core/jobs/jobs.py children <instance_id> --all-done and python3 plans/core/compartments/check_all.py --config <video config> both exit 0, then a non-maker plays the unit end to end and records yes/no"
 film_or_system: film
 skills_to_load: []
 standards_groups: ["audio", "structure"]
-instance_fill: ["scope.unit", "target_files=[unit-NN.json]", "target_paths=[/audio_line_status]  # parent writes only its own status; beat paths belong to the children", "depends_on_instances=<all children>"]
+instance_fill: ["scope.unit", "target_files=[unit-NN.json]", "target_paths=[/unit/audio_line_status]  # parent writes only its own status; beat paths belong to the children", "depends_on_instances=<all children>", "resolve={video config, unit file, video json, lead inbox, beat map list, and every index token}"]
 info_flow: "assets->JSON"
 compartment: unit
-deliverables: [{kind: json_path, path: "<unit_json>#/audio_line_status", check: "every child DONE; check_all.py 0 findings"}, {kind: hq_note, path: "<inbox>", check: "test -f"}]
+deliverables: [{kind: json_path, path: "<unit file>#/unit/audio_line_status", check: "python3 plans/core/jobs/jobs.py children <instance_id> --all-done"}, {kind: file, path: "<unit file>", check: "python3 plans/core/compartments/check_all.py --config <video config>"}, {kind: hq_note, path: "plans/hq/<lead inbox>/<instance_id>-submit.md", check: "test -f plans/hq/<lead inbox>/<instance_id>-submit.md"}]
 hadi_verdict: false
 git_schema: {submit: {after: every_child_DONE, refuses: [child_paths_written]}}  # composite: writes only its own /audio_line_status
 written_by: Ravi

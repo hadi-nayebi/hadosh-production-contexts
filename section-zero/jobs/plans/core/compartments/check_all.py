@@ -4,6 +4,7 @@
 Usage:
   python3 plans/core/compartments/check_all.py --config <video config.json> [--summary]
   python3 plans/core/compartments/check_all.py --config <video config.json> --selftest
+  --allow-missing   exit 0 instead of 3 when the present files are clean but later unit files do not exist yet
 Paths in the config are relative to the config's "base" (default: the directory holding the config).
 
 Config (per video; the ONLY video-specific input):
@@ -113,7 +114,8 @@ def main(argv):
         cfg, P = load_config(argv[argv.index('--config') + 1])
         if '--selftest' in argv:
             return selftest(cfg, P)
-        return run(cfg, P, '--summary' in argv)
+        rc = run(cfg, P, '--summary' in argv)
+        return 0 if (rc == 3 and '--allow-missing' in argv) else rc   # unit files not yet created count as ok only when asked
     except (OSError, ValueError, KeyError) as e:
         print(f'check_all: {type(e).__name__}: {e}', file=sys.stderr)
         return 2

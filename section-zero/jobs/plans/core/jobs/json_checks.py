@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""json_checks — generic, video-agnostic proof commands for job-type deliverables (r-686).
+
+Usage:
+  json_checks.py ptr   FILE POINTER               exit 0 if the JSON pointer resolves (RFC 6901, '#' optional)
+  json_checks.py ids   FILE POINTER --equal LIST  exit 0 if [x.id for x in FILE@POINTER] == ids in LIST (one per line, order kept)
+  json_checks.py selftest
+Exit: 0 ok · 1 finding (printed) · 2 usage/unreadable.
+"""
+import json, os, sys, tempfile
+
+
+def resolve(doc, ptr):
+    ptr = ptr.split('#', 1)[-1]
+    if ptr in ('', '/'):
+        return doc
+    cur = doc
+    for raw in ptr.lstrip('/').split('/'):
+        tok = raw.replace('~1', '/').replace('~0', '~')
+        if isinstance(cur, list):
+            if not tok.isdigit() or int(tok) >= len(cur):
+                raise KeyError(f'index {tok} not in list of {len(cur)}')
+            cur = cur[int(tok)]
+        elif isinstance(cur, dict):
+            if tok not in cur:
+                raise KeyError(f'key {tok!r} missing')
+            cur = cur[tok]
+        else:
+            raise KeyError(f'{tok!r} below a scalar')
+    return cur
+
+
+def cmd_ptr(f, p):
+    try:
+        resolve(json.load(open(f)), p); return 0
+    except KeyError as e:
+        print(f'ptr {f}#{p}: {e}'); return 1
+
+
+def cmd_ids(f, p, listfile):
+    want = [l.strip() for l in open(listfile) if l.strip()]
+    try:
+        got = [x.get('id') for x in resolve(json.load(open(f)), p)]
+    except (KeyError, AttributeError, TypeError) as e:
+        print(f'ids {f}#{p}: {e}'); return 1
+    if got != want:
+        extra = [i for i in got if i not in want]; miss = [i for i in want if i not in got]
+        print(f'ids {f}#{p}: order/content differs; missing {miss} extra {extra}' if (extra or miss) else f'ids {f}#{p}: same ids, wrong order')
+        return 1
+    return 0
+
+
+def selftest():
+    d = tempfile.mkdtemp(); f = os.path.join(d, 'u.json'); L = os.path.join(d, 'l.txt')
+    json.dump({'unit': {'beats': [{'id': 'a'}, {'id': 'b'}], 'a/b': 1}}, open(f, 'w'))
+    ok = 0
+    assert cmd_ptr(f, '#/unit/beats/1') == 0; ok += 1
+    assert cmd_ptr(f, '/unit/beats/2') == 1; ok += 1          # planted: index past end
+    assert cmd_ptr(f, '/unit/a~1b') == 0; ok += 1              # escaped slash
+    assert cmd_ptr(f, '/unit/nope') == 1; ok += 1              # planted: missing key
+    open(L, 'w').write('a\nb\n'); assert cmd_ids(f, '/unit/beats', L) == 0; ok += 1
+    open(L, 'w').write('b\na\n'); assert cmd_ids(f, '/unit/beats', L) == 1; ok += 1   # planted: wrong order
+    open(L, 'w').write('a\nb\nc\n'); assert cmd_ids(f, '/unit/beats', L) == 1; ok += 1  # planted: missing id
+    print(f'json_checks selftest PASS {ok}/{ok}'); return 0
+
+
+def main(a):
+    try:
+        if a[:1] == ['selftest']: return selftest()
+        if len(a) == 3 and a[0] == 'ptr': return cmd_ptr(a[1], a[2])
+        if len(a) == 5 and a[0] == 'ids' and a[3] == '--equal': return cmd_ids(a[1], a[2], a[4])
+    except (OSError, ValueError) as e:
+        print(f'json_checks: {e}', file=sys.stderr); return 2
+    print(__doc__); return 2
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))
