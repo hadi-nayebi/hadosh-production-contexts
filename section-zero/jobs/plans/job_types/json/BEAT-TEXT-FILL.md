@@ -3,20 +3,20 @@ type_id: BEAT-TEXT-FILL
 title: "Fill beat text+captions"
 group: json
 subgroup: readiness
-version: 1
+version: 2
 status: draft-for-review
 kind: atomic
 children: []
 owner: lane
 role: builder
 default_lane: builder
-ready_when: "transcript locked"
+ready_when: "depends_on BEAT-CREATE instance DONE at sha; locked transcript present at sha"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on same scope"
 do_not_pick_when: "held_on input missing, frozen span, maker would review own work"
 filter_tags: [json, execute, transcript-or-pdf-ready]
-side_chats: [Execute, Reviews]
-inputs: ["transcript locked"]
-output: "text exact; captions >=34px CPS<=20"
+side_chats: [builder, reviewer]
+inputs: ["BEAT-CREATE DONE at sha","locked transcript"]
+output: "beat text exact from transcript; captions word-for-word at most 20 chars per second"
 estimated_minutes: 5
 size_bucket: 5
 kill_at_minutes: 10
@@ -25,10 +25,10 @@ review_method: "sample 5 claims from report; pass only if <=1/5 wrong, with evid
 film_or_system: film
 skills_to_load: []
 standards_groups: [structure, audio]
-instance_fill: [objective, source, scope, target_files, target_paths]
+instance_fill: [objective, source, scope, target_files, target_paths, unit_file, beat_id, transcript_text, lead_inbox]
 compartment: beat
 info_flow: "assets+PDF->JSON"
-deliverables: [{"kind": "file", "path": "<target>", "check": "python3 plans/core/compartments/check_all.py --config <video_config>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "beat_text", "path": "<unit_file>", "check": "jq -e --arg id <beat_id> --arg text <transcript_text> '[.unit.beats[]|select(.id==$id)][0].text==$text' <unit_file>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "grep -q '[^[:space:]]' plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 git_schema: {}
 written_by: Noema
 instance_id: ""
@@ -66,6 +66,6 @@ Instance front matter; producer outputs for depends_on; unit transcript/PDF cont
 - Commit touches exactly target_files; JSON diff inside target_paths (+may_create_paths CREATE only); FILL/LINK no key add/remove.
 - text exact; captions >=34px CPS<=20.
 ## 5. Report + git stamp
-Subject instance_id change. Trailers Job-Type:BEAT-TEXT-FILL@v1 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
+Subject instance_id change. Trailers Job-Type:BEAT-TEXT-FILL@v2 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
 ## 6. Failure
 Checker refusal fix once, second FAILED cause. Kill at 10 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.
