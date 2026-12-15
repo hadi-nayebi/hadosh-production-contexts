@@ -3211,3 +3211,13 @@ Applied by:
 | Lane | Applied | Evidence |
 |---|---|---|
 | Ravi | 2026-12-15 10:35 EST | review_census.py + selftest 6/6, FOCUS synced, brief to main |
+
+## L-905 ready-token-needs-a-producer · 2026-12-15 11:01 EST · Ravi MANIFESTO-1100
+- Mistake: ready_when tokens named things no type produces (PDF100 in SCENE-CREATE, UNIT-FILL-PDF, UNIT-TRANSITION; stamp80 in UNIT-APPLY), and AB-BUILD/AB-PICK have no ready_when at all, so those jobs can never become ready by the lifecycle rule and check_types (98/0) does not see it.
+- Fix: plans/job_types/producer_check.py resolves canonical ASSIGNMENT paths only, refuses broken input (exit 2), lists every ready_when type-id token with no producing type; selftest plants PDF100. First run: 96 types, 5 orphans.
+- Apply: quote ready-ness only after producer_check.py; a new ready token must name its producing type in the same edit.
+- Evidence: MANIFESTO-1100 producer_check selftest PASS, run exit 1 with 5 orphans named above.
+Applied by:
+| Lane | Applied | Evidence |
+|---|---|---|
+| Ravi | 2026-12-15 11:01 EST | producer_check.py + selftest, brief to main for PDF100 x3 + AB ready_when |

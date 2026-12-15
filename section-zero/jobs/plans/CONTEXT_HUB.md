@@ -1,12 +1,12 @@
 # CONTEXT HUB — Section Zero (load this first)
 
-Updated 2026-12-15 03:28 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-13 01:07 EST.
+Updated 2026-12-15 11:05 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-13 01:07 EST.
 
 **One file system.** Every lane, chat, worker and Noema reads and writes context on ONE branch:
 `muse/sz-jobs`, folder `section-zero/jobs/plans/` ([open](https://github.com/hadi-nayebi/hadosh-production-contexts/tree/muse/sz-jobs/section-zero/jobs/plans)). Local copy: `~/workspace/section-zero/polish/plans/`.
 
 - Beat files: **217** + 6 alternates — `context/<BEAT>.md`, one per beat, every job appends there
-- Jobs: **7697** files — done 5311 · pending 166 · deferred 1134 · blocked 2 · done-partial 1 · done-skip 1 · duplicate 148 · ineffective 1 · machine-checked 16 · no-change 1 · parked 305 · pending-redo 5 · redo 3 · retired 6 · review-failed 93 · reviewed-effective 11 · reviewed-ineffective 12 · reviewed-ineffective (redo row 6485 CTX-STYLE-ORPHAN-AUDIT-B056-B080-R) 1 · skipped 362 · superseded 105 · waiting-context 1 · withdrawn 12
+- Jobs: **7799** files — done 5366 · to review 8 · running 14 · pending 191 · deferred 1134 · blocked 2 · done-partial 1 · done-skip 1 · duplicate 148 · ineffective 1 · machine-checked 16 · no-change 1 · parked 305 · pending-redo 5 · redo 3 · retired 6 · review-failed 93 · reviewed-effective 11 · reviewed-ineffective 12 · reviewed-ineffective (redo row 6485 CTX-STYLE-ORPHAN-AUDIT-B056-B080-R) 1 · skipped 362 · superseded 105 · waiting-context 1 · withdrawn 12
 - Ready to plan: **120 / 217** beats · average completeness 55.7%
 - Noema findings folded in: 127 beat files have a `## NOEMA` section (raw, unreviewed)
 - Still open: Noema job docs shared on `muse/sz-noema-ctx` (836 text files only there, N-SHARE 19:29, head 8c45088 21:14) — OPEN: integrate into sz-jobs; B035 pulse change in tag `archive/muse-sz-noema-earlier-b031-035`; text files only on muse/sz-noema-ctx
@@ -85,7 +85,7 @@ Each lane writes ONLY to sz-jobs (via `context/jobcommit.py`), never to its own 
 
 | ARC | name | beats | files | avg % | plan-ready | open gaps | latest job |
 |---|---|---|---|---|---|---|---|
-| 1 | Opening | B001–B008 | 8/8 | 91 | 8 | 0 | MANIFESTO-0200-1215 (02:04) |
+| 1 | Opening | B001–B008 | 8/8 | 91 | 8 | 0 | MANIFESTO-0600-1215 (06:03) |
 | 2 | 1D | B009–B020 | 12/12 | 92 | 12 | 0 | FILM-U02-B009-CAMERA-P1 (23:17) |
 | 3 | 2D | B021–B035 | 15/15 | 92 | 15 | 0 | UPDF-U03-TRANSCRIPT-1913 (21:19) |
 | 4 | 3D | B036–B048 | 13/13 | 99 | 13 | 0 | UPDF-U04-OCCPATH-MIXED-2313 (00:30) |
@@ -132,16 +132,16 @@ Last 20 commits on sz-jobs (cached 2026-12-13 01:07 EST):
 
 Recently finished locally:
 
-- 02:49 TLDR-0242-1215 (ALL, done)
-- 02:04 MANIFESTO-0200-1215 (B001, done)
-- 01:49 TLDR-0147-1215 (-, done)
-- 01:46 ESC-LIAISON-0143 (B059, done)
-- 01:17 ESC-ALARM-LIAISON-ESC-2213-1214 (ALL, done)
-- 01:17 DASH-TERM-1927-R2 (GEN, done)
-- 01:17 ESC-ALARM-LIAISON-ESC-2243-1214 (ALL, done)
-- 01:17 ESC-ALARM-TEAMWORK-20261214-2347 (ALL, done)
-- 01:17 ESC-ALARM-LIAISON-ESC-2343-1214 (ALL, done)
-- 01:17 ESC-ALARM-DASH-FLAG-20261214-2344-1 (ALL, done)
+- 11:04 MANIFESTO-1100-1215 (-, done)
+- 11:01 TLDR-1102 (, done)
+- 11:00 TLDR-1100 (, done)
+- 10:55 TLDR-1055 (, done)
+- 10:49 TLDR-1049 (, done)
+- 10:49 TLDR-1050 (, done)
+- 10:46 TLDR-1046 (, done)
+- 10:45 TLDR-1045 (, done)
+- 10:41 TLDR-1037 (, done)
+- 10:40 TLDR-1040 (, done)
 
 ## Cross-project
 
