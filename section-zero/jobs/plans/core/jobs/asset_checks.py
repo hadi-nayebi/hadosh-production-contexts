@@ -27,6 +27,8 @@
                                                            one source path); --no-chosen: FAILED shape (0 chosen)
   frame-check <frame_w> <frame_h> --min-w W --min-h H      plan-row frame at least the image_min_px
                                                            standard, so exact-frame and min-size can both pass
+  audio-ext <track>                                        audio codec matches the file extension
+                                                           (mp3 bytes named .wav refuse)
   still-ext <image>                                        still-format (decodes exactly one frame with
                                                            real dimensions; a one-byte .png refuses) +
                                                            codec matches the file extension
@@ -485,6 +487,22 @@ def still_ext(path):
     if nf != "1": return False, f"decoded {nf or '?'} frames: not one still"
     return True, f"still {codec} matches .{ext}"
 
+AUDIO_EXT_CODECS = {"mp3": {"mp3"}, "wav": {"pcm_s16le", "pcm_s24le", "pcm_f32le"},
+                    "ogg": {"vorbis", "opus"}, "m4a": {"aac"}, "flac": {"flac"}}
+
+def audio_ext(path):
+    # Noema AUD-MUSIC-FIND r6 d1: mp3 bytes named .wav passed streams.
+    ext = os.path.splitext(path)[1].lower().lstrip(".")
+    want = AUDIO_EXT_CODECS.get(ext)
+    if not want: return False, f"extension .{ext} not one of {sorted(AUDIO_EXT_CODECS)}"
+    d = probe(path, "stream=codec_name,codec_type")
+    if not d: return False, f"unreadable audio: {path}"
+    aud = [s for s in d.get("streams", []) if s.get("codec_type") == "audio"]
+    if len(aud) != 1: return False, f"{len(aud)} audio streams, want 1"
+    codec = aud[0].get("codec_name", "")
+    if codec not in want: return False, f"codec {codec} does not match extension .{ext}"
+    return True, f"audio {codec} matches .{ext}"
+
 CC_VERSIONS = ("1.0", "2.0", "2.5", "3.0", "4.0")
 STRICT_PATHS = {"pixabay": ("/service/license",), "mixkit": ("/license",)}
 
@@ -829,6 +847,11 @@ def selftest_fixd(t, d):
     t(not still_format(one)[0], "tldr1400: one-byte .png refused by still-format decode (Noema IMG-GENERATE r6 d3)")
     t(not still_ext(one)[0], "tldr1400: one-byte .png refused by still-ext")
     t(still_format(img)[0], "tldr1400: real png still accepted by still-format decode")
+    mp3f = os.path.join(d, "tone.mp3")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=frequency=440:duration=1", mp3f], check=True)
+    wav_named = os.path.join(d, "tone.wav"); shutil.copy(mp3f, wav_named)
+    t(audio_ext(mp3f)[0], "tldr1449: mp3 named .mp3 accepted by audio-ext")
+    t(not audio_ext(wav_named)[0], "tldr1449: mp3 bytes named .wav refused by audio-ext (Noema AUD-MUSIC-FIND r6 d1)")
     planf = os.path.join(d, "plan.json")
     open(planf, "w").write(json.dumps({"unit": "U1", "assets": [
         {"id": "a1", "medium": "image", "role": "hero", "cite": "p1.2", "producer": "IMG-GENERATE"},
@@ -1140,6 +1163,7 @@ def main(a):
     elif cmd == "candidates": r = candidates(f, arg(a, "--min", int) or 3, arg(a, "--chosen-source", str), arg(a, "--chosen-source-from", str), "--no-chosen" in a)
     elif cmd == "frame-check": r = frame_check(f, a[2] if len(a) > 2 else None, arg(a, "--min-w", int), arg(a, "--min-h", int))
     elif cmd == "still-ext": r = still_ext(f)
+    elif cmd == "audio-ext": r = audio_ext(f)
     elif cmd == "plan-row":
         r = plan_row(f, arg(a, "--plan", str), arg(a, "--row", str), arg(a, "--cite", str),
                      arg(a, "--producer", str), arg(a, "--medium", str) or "image")

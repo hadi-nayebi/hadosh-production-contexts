@@ -148,6 +148,12 @@ def cmd_build(a):
     # Noema r3: fork paths and scores were self-reported (nowhere/does-not-exist
     # and score 999 passed). Open every fork, tie it to its AB-FORK child's
     # target_files, and tie the score to the score record for those bytes.
+    # Noema AB-BUILD r5: one shared fork file closed two variants; invented
+    # scores with self-written records passed. Forks distinct in path and
+    # bytes, never byte-identical to base; score record names its scorer.
+    forks = [row["fork"] for row in record["variants"]]
+    if len(set(forks)) != len(forks):
+        return refuse(f"fork files not distinct per variant: {forks}")
     for row in record["variants"]:
         v, fork = row["variant"], row["fork"]
         targets = [str(t) for t in (child_of[v].get("target_files") or [])]
@@ -165,9 +171,18 @@ def cmd_build(a):
         if sr.get("fork_sha256") != file_sha(fork):
             return refuse(f"variant {v}: score record fork_sha256 != the fork file's sha256 "
                           "(score was not taken on these bytes)")
+        if file_sha(fork) == a["base_sha256"]:
+            return refuse(f"variant {v}: fork is byte-identical to base (no variant applied)")
+        if not isinstance(sr.get("scorer"), str) or not sr["scorer"].strip():
+            return refuse(f"variant {v}: score record names no scorer (parent self-score)")
+        if record.get("maker") and sr["scorer"] == record["maker"]:
+            return refuse(f"variant {v}: scorer {sr['scorer']!r} is the build maker")
         if not is_score(sr.get("score")) or sr["score"] != row["score"]:
             return refuse(f"variant {v}: build score {row['score']!r} != score record "
                           f"{sr.get('score')!r}")
+    shas = [file_sha(row["fork"]) for row in record["variants"]]
+    if len(set(shas)) != len(shas):
+        return refuse("two variant forks are byte-identical (one fork closes two variants)")
     print(f"AB BUILD OK {len(variants)} variants, base unchanged")
     return 0
 
@@ -309,7 +324,7 @@ def selftest():
             fork = os.path.join(d, f"fork-{v}.json")
             open(fork, "w").write(json.dumps({"variant": v}))
             sr = os.path.join(d, f"score-{v}.json")
-            json.dump({"variant": v, "fork": fork, "score": s,
+            json.dump({"variant": v, "fork": fork, "score": s, "scorer": "reviewer-1",
                        "fork_sha256": file_sha(fork)}, open(sr, "w"))
             rec["variants"].append({"variant": v, "fork": fork, "score": s,
                                     "score_record": sr})
@@ -325,6 +340,17 @@ def selftest():
         b = {"instance": "P1", "record": rp, "spec": sp, "spec_sha256": file_sha(sp),
              "base_file": base, "base_sha256": sha}
         check("build ok", cmd_build(b), 0)
+        # Noema AB-BUILD r5 planted: shared fork, identical fork bytes, no scorer
+        bad = json.loads(json.dumps(rec)); bad["variants"][1]["fork"] = bad["variants"][0]["fork"]
+        json.dump(bad, open(rp, "w")); check("shared fork file refused (r5)", cmd_build(b), 3)
+        json.dump(rec, open(rp, "w"))
+        fb = os.path.join(d, "fork-B.json"); orig_b = open(fb).read()
+        open(fb, "w").write(open(os.path.join(d, "fork-A.json")).read())
+        srb = os.path.join(d, "score-B.json"); srbj = json.load(open(srb)); srbj["fork_sha256"] = file_sha(fb)
+        json.dump(srbj, open(srb, "w")); check("byte-identical forks refused (r5)", cmd_build(b), 3)
+        open(fb, "w").write(orig_b); srbj["fork_sha256"] = file_sha(fb); del srbj["scorer"]
+        json.dump(srbj, open(srb, "w")); check("unnamed scorer refused (r5)", cmd_build(b), 3)
+        srbj["scorer"] = "reviewer-1"; json.dump(srbj, open(srb, "w"))
         kid(2, "C", "CANCELLED")
         check("cancelled sibling refused", cmd_build(b), 3)
         os.remove(os.path.join(INST, "K2.md"))

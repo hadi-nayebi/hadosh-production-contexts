@@ -28,6 +28,8 @@ info_flow: ""                  # one stage of: conversation->standards | transcr
 compartment: ""                # depth this type WRITES at: video | unit | segment (PDF layer: unit PDF segment) | scene | beat | none (planning/ops). Checker: target_paths must sit at this depth.
 deliverables: []               # every output the done-check proves, by kind; GROUP default in <group>/_GROUP.md, type overrides:
                                #   - {kind: file|json_path|asset_manifest|hq_note|standards, path: "<instance-filled>", check: "<command that exits 0>"}
+                               #   hq_note checks: python3 plans/core/jobs/note_check.py <note> --instance <instance_id> [--require k,..] [--words k:N] (never bare test -s/grep; check_types W-NOTE)
+                               #   every <placeholder> in a check or path is named in instance_fill (check_types W-FILL)
 hadi_verdict: false            # true for types whose verdict is Hadi's (stamps, A/B pick, final100): review commit needs trailer Hadi-Ref: <message id>, committer = a lead
 git_schema:                    # read by commit_check.py in the commit queue (never a hook). DEFAULT below; a type lists only keys it overrides.
   claim:    {commits: [job_file], status: CLAIMABLE->CLAIMED, trailers: [Job-Type, Instance, Lifecycle], requires: [claimed_by]}
@@ -77,11 +79,11 @@ Files to read, in order; research to do; skills to load. Nothing outside this li
 
 ## 3. Steps (timed; stamp each step's start time in the job file)
 1. Claim: fresh-head check (CLAIMABLE, unclaimed, sources present, not FROZEN) → write `claimed_by`, `claimed_at` → commit before work.
-2. … typed steps with minute targets …
+2. … typed steps, each line ending with its minute target "(N min)"; estimated_minutes = the sum of these (check_types W-EST) …
 n. Seal: final commit with the stamp below → readback at remote head → one-line note to the lead inbox.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
-- Commit touches exactly `target_files`; JSON diff stays inside `target_paths` (+ `may_create_paths` for CREATE). FILL/LINK add or remove no keys.
+- Commit touches exactly the job file + `target_files` + the inbox note (git_schema submit; the job file and note need not be listed in target_files); JSON diff stays inside `target_paths` (+ `may_create_paths` for CREATE). FILL/LINK add or remove no keys.
 - Type-specific checks with commands and expected results.
 
 ## 5. Report + git stamp

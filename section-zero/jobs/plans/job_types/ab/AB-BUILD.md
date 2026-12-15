@@ -3,7 +3,7 @@ type_id: AB-BUILD
 title: "Build every variant the spec names, isolated from the base"
 group: ab
 subgroup: build
-version: 4
+version: 5
 status: draft-for-review
 kind: composite
 children: ["AB-FORK"]
@@ -21,11 +21,11 @@ estimated_minutes: 8
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: "non-maker"
-review_method: "rerun ab_checks.py build; the other lead re-scores one variant against its fork"
+review_method: "rerun ab_checks.py build (forks distinct in path and bytes, never byte-identical to base or each other; each score record names a scorer who is not the build maker); the other lead re-scores one variant against its fork — metric application is reviewer-proved, the checker proves consistency and scorer naming only"
 film_or_system: film
 skills_to_load: []
 standards_groups: ["structure"]
-instance_fill: ["scope.spec_instance", "scope.variants=[<variant_name>, ...]", "source=[AB-SPEC @sha]", "target_files=[<build_record>, <score_record> per variant, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "resolve={build_record, score_record=<build_dir>/score-<variant>.json, spec_file, spec_sha256, base_file, base_sha256, lead_inbox}"]
+instance_fill: ["scope.spec_instance", "scope.variants=[<variant_name>, ...]", "source=[AB-SPEC @sha]", "target_files=[<build_record>, <score_record> per variant, plans/job_instances/<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "resolve={build_record, score_record=<build_dir>/score-<variant>.json, spec_file, spec_sha256, base_file, base_sha256, lead_inbox}"]
 info_flow: "A/B"
 compartment: video
 deliverables: [{"check": "python3 plans/core/jobs/ab_checks.py build --instance <instance_id> --record <build_record> --spec <spec_file> --spec-sha256 <spec_sha256> --base-file <base_file> --base-sha256 <base_sha256>", "kind": "file", "path": "<build_record>"}, {"check": "bash -c \"echo '<base_sha256>  <base_file>' | sha256sum -c -\"", "kind": "base_unchanged", "path": "<base_file>"}, {"check": "python3 plans/core/jobs/ab_checks.py note --note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --record <build_record>", "kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
@@ -80,13 +80,13 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Commit touches exactly `target_files`; the JSON diff stays inside `target_paths`; no key added or removed.
-- ab_checks.py build exits 0: spec file sha256 equals spec_sha256, exactly one DONE AB-FORK child per spec variant (child objective names the variant), no CANCELLED/INVALIDATED/BLOCKED child, build record lists every variant once with an existing fork in that child's target_files and a finite score equal to its score record (fork_sha256 = the fork file's sha256)
+- ab_checks.py build exits 0: spec file sha256 equals spec_sha256, exactly one DONE AB-FORK child per spec variant (child objective names the variant), no CANCELLED/INVALIDATED/BLOCKED child, build record lists every variant once with an existing fork in that child's target_files and a finite score equal to its score record (fork_sha256 = the fork file's sha256); forks distinct per variant in path and bytes, never byte-identical to base or each other, and each score record names a scorer who is not the build maker (shared/identical fork and unnamed scorer refuse)
 - the base file sha256 still equals base_sha256 (one-variable isolation: variants live only in their forks)
 - submit note passes ab_checks.py note: instance and variant_count lines equal the build record, result at least 3 distinct words (a one-letter note is refused)
 
 ## 5. Report + git stamp
 Subject: `<instance_id> ab-build done`
-Trailers: `Job-Type: AB-BUILD@v4` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: AB-BUILD@v5` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

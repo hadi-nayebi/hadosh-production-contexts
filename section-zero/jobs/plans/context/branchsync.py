@@ -24,7 +24,7 @@ line); anything else -> conflict log, skipped.
 Remote contents come from ONE codeload tarball per head (public repo, 0 API calls); blobs whose
 sha does not match the read tree fall back to the pusher's cache_get (1 blob GET each).
 """
-import os, re, io, json, time, tarfile, hashlib, difflib, subprocess, tempfile, datetime, urllib.request, urllib.error, http.client
+import os, re, io, json, base64, time, tarfile, hashlib, difflib, subprocess, tempfile, datetime, urllib.request, urllib.error, http.client
 
 HERE = os.path.dirname(os.path.realpath(__file__))
 L = os.path.realpath(os.path.expanduser('~/workspace/section-zero/polish/plans')) + '/'
@@ -34,6 +34,9 @@ CACHE = HID + 'cache/'
 BASE = HID + 'base.json'
 CONFLICTS = HID + 'CONFLICTS.jsonl'
 SNAP = HID + 'snapshot_head'
+REPO = '/repos/hadi-nayebi/hadosh-production-contexts'
+API_BUDGET = 30                 # PUSHER-API-SNAP-1500: blob GETs per cycle (shared 5,000/h pool with Noema)
+LAST = {}                       # stats of the last snapshot, logged by pusher
 TAR_URL = 'https://codeload.github.com/hadi-nayebi/hadosh-production-contexts/tar.gz/{}'
 
 
@@ -149,7 +152,91 @@ def _download(url, attempts=4, seed=b''):
     raise last
 
 
-def snapshot(head, rem):
+class SnapBehind(Exception):
+    """Pull-down incomplete this cycle (budget, missing or mismatched blob): the pusher refuses the cycle."""
+
+
+class _ApiDown(Exception): pass
+
+
+def read_tree(api, root_tree):
+    """PUSHER-API-SNAP-1500: path->blob sha under PRE from the REST tree API. A truncated recursive
+    tree is walked: descend to the PRE subtree, then recurse per directory until each part fits."""
+    code, t = api('GET', REPO + '/git/trees/' + root_tree + '?recursive=1')
+    if code != 200: raise SnapBehind(f'tree read failed ({code})')
+    if not t.get('truncated'):
+        return {e['path']: e['sha'] for e in t['tree'] if e['type'] == 'blob' and e['path'].startswith(PRE)}
+    sha, prefix = root_tree, ''
+    for comp in PRE.strip('/').split('/'):
+        code, t = api('GET', REPO + '/git/trees/' + sha)
+        if code != 200: raise SnapBehind(f'tree walk failed at {prefix or "/"} ({code})')
+        ent = next((e for e in t['tree'] if e['path'] == comp and e['type'] == 'tree'), None)
+        if ent is None: raise SnapBehind(f'tree walk: {prefix}{comp} missing')
+        sha, prefix = ent['sha'], prefix + comp + '/'
+    return _walk(api, sha, prefix)
+
+
+def _walk(api, sha, prefix):
+    code, t = api('GET', REPO + '/git/trees/' + sha + '?recursive=1')
+    if code != 200: raise SnapBehind(f'tree walk failed at {prefix} ({code})')
+    if not t.get('truncated'):
+        return {prefix + e['path']: e['sha'] for e in t['tree'] if e['type'] == 'blob'}
+    code, t = api('GET', REPO + '/git/trees/' + sha)
+    if code != 200 or t.get('truncated'): raise SnapBehind(f'tree walk: directory {prefix} too large or unreadable ({code})')
+    out = {}
+    for e in t['tree']:
+        if e['type'] == 'blob': out[prefix + e['path']] = e['sha']
+        elif e['type'] == 'tree': out.update(_walk(api, e['sha'], prefix + e['path'] + '/'))
+    return out
+
+
+def snapshot_api(head, rem, api, in_scope=lambda rel: True, budget=None):
+    """PUSHER-API-SNAP-1500 (2026-12-15): the codeload tarball (~96 MB) arrived truncated every cycle
+    from 14:22 (91.0/96.3 MB), so every cycle was refused and the queue stalled. Now only the blobs
+    the reconcile can need are read: remote blob not cached AND local file missing or different.
+    A local file equal to its remote blob seeds the cache for free. Each blob is checked against its
+    sha; a missing or mismatched blob, or more needed than the budget, refuses the cycle (fetched
+    blobs stay cached, so the next cycle continues). Returns blobs fetched."""
+    budget = API_BUDGET if budget is None else budget
+    LAST.clear(); LAST.update(mode='api', need=0, fetched=0, seeded=0, calls=0)
+    try:
+        if open(SNAP).read().strip() == head: LAST['mode'] = 'api-cached'; return 0
+    except Exception: pass
+    need = set()
+    for rp, rs in rem.items():
+        if cache_has(rs): continue
+        rel = rp[len(PRE):]
+        if not in_scope(rel): continue
+        p = L + rel
+        if os.path.isfile(p):
+            d = open(p, 'rb').read()
+            if blob_sha(d) == rs: cache_put(d); LAST['seeded'] += 1; continue
+        need.add(rs)
+    need = sorted(need); LAST['need'] = len(need)
+    for s in need[:budget]:
+        code, b = api('GET', REPO + '/git/blobs/' + s); LAST['calls'] += 1
+        if code >= 500: raise _ApiDown(f'blob GET {code}')
+        if code != 200 or not isinstance(b, dict) or 'content' not in b:
+            raise SnapBehind(f'remote blob {s[:10]} unreadable ({code}); cycle refused')
+        d = base64.b64decode(b['content'])
+        if blob_sha(d) != s: raise SnapBehind(f'remote blob {s[:10]} content does not match its sha; cycle refused')
+        cache_put(d); LAST['fetched'] += 1
+    if len(need) > budget:
+        raise SnapBehind(f'{len(need)} remote blobs needed, fetched {LAST["fetched"]} (budget {budget}/cycle); '
+                         f'cycle refused, rest next cycle')
+    open(SNAP, 'w').write(head)
+    return LAST['fetched']
+
+
+def snapshot(head, rem, api=None, in_scope=lambda rel: True):
+    """api given: REST blob path (snapshot_api). Tarball only as fallback (no api, or GitHub 5xx)."""
+    if api is not None:
+        try: return snapshot_api(head, rem, api, in_scope)
+        except _ApiDown: LAST['mode'] = 'tarball-fallback'
+    return snapshot_tar(head, rem)
+
+
+def snapshot_tar(head, rem):
     """ONE tarball of `head` -> every matching blob into the cache. Returns blobs added."""
     try:
         if open(SNAP).read().strip() == head: return 0

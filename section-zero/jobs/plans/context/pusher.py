@@ -63,7 +63,7 @@ SWEEP_NAME = ('Muse (Ravi)', 'ravi@muse.section-zero')
 class Stop(Exception): pass
 
 
-def snap_pull(branchsync, head, rem, attempts=2, sleep=time.sleep):
+def snap_pull(branchsync, head, rem, attempts=2, sleep=time.sleep, api=None, scope=None):
     """GATE-PUSHER-EOF-1045 (row 48813): the sync snapshot is the pull-down
     that keeps local from going stale (DIAGNOSIS-0226). The old code caught
     its EOFError, noted 'sync snap fail' and pushed anyway against stale
@@ -75,7 +75,10 @@ def snap_pull(branchsync, head, rem, attempts=2, sleep=time.sleep):
     last = None
     for attempt in range(attempts):
         try:
-            return branchsync.snapshot(head, rem)
+            if api is None: return branchsync.snapshot(head, rem)
+            return branchsync.snapshot(head, rem, api=api, in_scope=scope or (lambda r: True))
+        except getattr(branchsync, 'SnapBehind', ()) as ex:   # PUSHER-API-SNAP-1500: incomplete pull = refuse, no retry
+            raise Stop(f'sync snap REFUSED ({ex}); entries back in queue -- never push on unpulled tree')
         except (EOFError, OSError) as ex:
             last = ex
             if attempt + 1 < attempts: sleep(2 * 2 ** attempt)
@@ -290,9 +293,10 @@ def read_branch(api):
     head = ref['object']['sha']
     if BRC.get('head') == head: return head, BRC['tree'], BRC['rem']
     code, c = api('GET', R + '/git/commits/' + head)
-    code, t = api('GET', R + '/git/trees/' + c['tree']['sha'] + '?recursive=1')
-    if code != 200 or t.get('truncated'): raise Stop('tree read failed or truncated')
-    rem = {e['path']: e['sha'] for e in t['tree'] if e['type'] == 'blob' and e['path'].startswith(PRE)}
+    if code != 200: raise Stop(f'cannot read head commit ({code})')
+    import branchsync   # PUSHER-API-SNAP-1500: truncated recursive tree is walked, not refused
+    try: rem = branchsync.read_tree(api, c['tree']['sha'])
+    except branchsync.SnapBehind as ex: raise Stop(str(ex))
     BRC.update(head=head, tree=c['tree']['sha'], rem=rem)
     try: json.dump(rem, open(HID + 'remote_map.json', 'w'))   # FIX-2235: local map for readers/dry-run
     except Exception: pass
@@ -745,7 +749,7 @@ def cycle(dry=False):
             # SYNC-0231 (DIAGNOSIS-0226): merge-before-push + pull-down. Never upload a stale local
             # file over a teammate's newer branch edit.
             import branchsync
-            nsnap = snap_pull(branchsync, head, rem)   # GATE-PUSHER-EOF-1045: refuse, never silent pulled-0
+            nsnap = snap_pull(branchsync, head, rem, api=api, scope=in_scope)   # GATE-PUSHER-EOF-1045: refuse, never silent pulled-0
             gets = [0]
             def _gb(s):
                 if os.path.exists(CACHE + (s or '')): return open(CACHE + s, 'rb').read()
@@ -762,6 +766,7 @@ def cycle(dry=False):
             if extra:
                 groups.append((f'SYNC-MERGE-{now_ny():%H%M}', {'msgs': [f'sync/done: merge-before-push {len(extra)} files (branch+local merged / newest job state)'],
                                                              'author': 'ravi', 'entries': []}, extra))
+            notes.append(f"snapapi {getattr(branchsync, 'LAST', {})}")
             notes.append(f"sync snap {nsnap} pulled {sy['pulled']} created {sy['created']} merged {sy['merged']} "
                          f"localwins {sy['local_wins']} conflicts {sy['conflicts']} skipped {len(sy['skip'])} blobGET {gets[0]}")
             # NOEMA-ROW-SYNC-0108: branchsync's blob fallback caps at 20 GETs/cycle, so a burst of

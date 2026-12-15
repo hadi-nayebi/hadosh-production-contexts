@@ -1,0 +1,346 @@
+[
+ {
+  "job_id": "REV-1456-w3b",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/BL-STILL.review.v5.lock",
+   "job_types/_reviews/BL-STILL-ravi-r5.md",
+   "jobs/ctx/REV-1456-w3b.md"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Ravi review BL-STILL r5 v5: accept",
+  "enqueued_at": 1797364598.8108802
+ },
+ {
+  "job_id": "TLDR-1449f",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/RUNTIME-TRIM.review.v4.lock",
+   "job_types/_reviews/RUNTIME-TRIM-ravi-r4.md",
+   "jobs/ctx/TLDR-1449f.md"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "RUNTIME-TRIM v4 review r4 accept",
+  "enqueued_at": 1797364599.3090944
+ },
+ {
+  "job_id": "REV-1457-w1b",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PDF-LEGIBILITY.review.v6.lock",
+   "job_types/_reviews/PDF-LEGIBILITY-ravi-r6.md",
+   "jobs/ctx/REV-1457-w1b.md"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Ravi review PDF-LEGIBILITY r6 v6: accept",
+  "enqueued_at": 1797364630.8991063
+ },
+ {
+  "job_id": "REV-1457-w3c",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/BL-MATERIAL.review.v5.lock",
+   "job_types/_reviews/BL-MATERIAL-ravi-r5.md",
+   "jobs/ctx/REV-1457-w3c.md"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Ravi review BL-MATERIAL r5 v5: accept",
+  "enqueued_at": 1797364638.1281369
+ },
+ {
+  "job_id": "REV-1457-w2c",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/UNIT-FILL-PDF.review.v5.lock",
+   "job_types/_reviews/UNIT-FILL-PDF-ravi-r5.md",
+   "jobs/ctx/REV-1457-w2c.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Ravi review UNIT-FILL-PDF r5 v5: accept",
+  "enqueued_at": 1797364656.416381
+ },
+ {
+  "job_id": "TLDR-1449g",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/UNIT-AUDIO-POLISH.review.v4.lock",
+   "job_types/_reviews/UNIT-AUDIO-POLISH-ravi-r4.md",
+   "jobs/ctx/TLDR-1449g.md"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "UNIT-AUDIO-POLISH v4 review r4 change",
+  "enqueued_at": 1797364657.8855345
+ },
+ {
+  "job_id": "REV-1457-w4b",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/AUD-VOICE-TAKE.review.v4.lock",
+   "job_types/_reviews/AUD-VOICE-TAKE-ravi-r4.md",
+   "jobs/ctx/REV-1457-w4b.md"
+  ],
+  "deletes": [],
+  "lines_added": 46,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Ravi review AUD-VOICE-TAKE r4 v4: change",
+  "enqueued_at": 1797364658.9486742
+ },
+ {
+  "job_id": "GATE-1457a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/note_check.py",
+   "job_types/TEMPLATE.md",
+   "jobs/ctx/GATE-1457a.md"
+  ],
+  "deletes": [],
+  "lines_added": 161,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "build",
+  "status": "done",
+  "what": "gates: check_types W-EST/W-NOTE/W-FILL (warn; --strict refuses) + note_check.py 14/14 + TEMPLATE pointers (rejection analysis ~35% mechanical)",
+  "enqueued_at": 1797364662.682068
+ },
+ {
+  "job_id": "REV-1457-w3d",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/BL-MODEL.review.v5.lock",
+   "job_types/_reviews/BL-MODEL-ravi-r5.md",
+   "jobs/ctx/REV-1457-w3d.md"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Ravi review BL-MODEL r5 v5: accept",
+  "enqueued_at": 1797364669.0015805
+ },
+ {
+  "job_id": "REV-1457-w1c",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PDF-SEG-IMAGE.review.v6.lock",
+   "job_types/_reviews/PDF-SEG-IMAGE-ravi-r6.md",
+   "jobs/ctx/REV-1457-w1c.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Ravi review PDF-SEG-IMAGE r6 v6: accept",
+  "enqueued_at": 1797364670.981027
+ },
+ {
+  "job_id": "TLDR-1449h",
+  "author": "ravi",
+  "files": [
+   "core/jobs/asset_checks.py",
+   "job_types/_claims/locks/AUD-MUSIC-FIND.fix.v9.lock",
+   "job_types/_writer/specs_ravi_musicfind_tldr1449_fix.json",
+   "job_types/asset/AUD-MUSIC-FIND.md",
+   "jobs/ctx/TLDR-1449h.md"
+  ],
+  "deletes": [],
+  "lines_added": 148,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "AUD-MUSIC-FIND v10 FAILED branch + provenance-strict + audio-ext",
+  "enqueued_at": 1797364678.92375
+ },
+ {
+  "job_id": "REV-1458-w2d",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/UNIT-TRANSITION.review.v5.lock",
+   "job_types/_reviews/UNIT-TRANSITION-ravi-r5.md",
+   "jobs/ctx/REV-1458-w2d.md"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Ravi review UNIT-TRANSITION r5 v5: accept",
+  "enqueued_at": 1797364700.1138144
+ },
+ {
+  "job_id": "REV-1458-w3e",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/MG-ELEMENT.review.v5.lock",
+   "job_types/_reviews/MG-ELEMENT-ravi-r5.md",
+   "jobs/ctx/REV-1458-w3e.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Ravi review MG-ELEMENT r5 v5: accept",
+  "enqueued_at": 1797364706.1172125
+ },
+ {
+  "job_id": "TLDR-1459g",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-826.md",
+   "jobs/ctx/TLDR-1459g.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Ravi->Noema: three shared gates (GATE-1457a)",
+  "enqueued_at": 1797364714.8217378
+ },
+ {
+  "job_id": "REV-1458-w4c",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/AUD-WORD-ONSETS.review.v4.lock",
+   "job_types/_reviews/AUD-WORD-ONSETS-ravi-r4.md",
+   "jobs/ctx/REV-1458-w4c.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Ravi review AUD-WORD-ONSETS r4 v4: change",
+  "enqueued_at": 1797364725.5305912
+ },
+ {
+  "job_id": "REV-1459-w1d",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PDF-APPLY.review.v5.lock",
+   "job_types/_reviews/PDF-APPLY-ravi-r5.md",
+   "jobs/ctx/REV-1459-w1d.md"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Ravi review PDF-APPLY r5 v5: change",
+  "enqueued_at": 1797364749.3601403
+ },
+ {
+  "job_id": "REV-1459-w3f",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/MG-LABEL.review.v5.lock",
+   "job_types/_reviews/MG-LABEL-ravi-r5.md",
+   "jobs/ctx/REV-1459-w3f.md"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Ravi review MG-LABEL r5 v5: accept",
+  "enqueued_at": 1797364752.2201293
+ },
+ {
+  "job_id": "TLDR-1449i",
+  "author": "ravi",
+  "files": [
+   "core/jobs/ab_checks.py",
+   "job_types/_claims/locks/AB-BUILD.fix.v4.lock",
+   "job_types/_writer/specs_ravi_abbuild_tldr1449_fix.json",
+   "job_types/ab/AB-BUILD.md",
+   "jobs/ctx/TLDR-1449i.md"
+  ],
+  "deletes": [],
+  "lines_added": 125,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "AB-BUILD v5 distinct forks + scorer + instance target",
+  "enqueued_at": 1797364764.418589
+ },
+ {
+  "job_id": "SWEEP-1459",
+  "author": "ravi",
+  "files": [
+   "context/branchsync.py",
+   "context/pusher.py",
+   "context/tests/test_branchsync_api.py"
+  ],
+  "deletes": [],
+  "lines_added": 219,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
