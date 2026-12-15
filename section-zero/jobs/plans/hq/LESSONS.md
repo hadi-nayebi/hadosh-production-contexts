@@ -3161,3 +3161,11 @@ Evidence: TLDR-0657 2026-12-15, STRATEGY 06:59 vs NUMBERS 06:42, same backlog/fl
 - Applied by:
 | Lane | How | Evidence |
 | Ravi | recount 7/9 current, r2 queue in r-713 | TLDR-0847 |
+
+## L-900 duplicate-type-tree · 2026-12-15 09:21 EST · Ravi TLDR-0917
+- Mistake: job_types/assets/ held 26 stale draft types with the same ids as the written job_types/asset/ types (byte-identical to _retired_drafts/assets__* copies); any find-by-name review target could resolve to the stale draft, and one was already miscounted into the catalog (TLDR-0757).
+- Fix: deleted the duplicate assets/ tree locally (retired copies preserved); check_types still 98 written files, 0 defects; resolve a type by its ASSIGNMENT group path, never by basename search.
+- Apply: before reviewing or counting a type, confirm exactly one file carries its type_id outside _retired_drafts/ and _reviews/.
+- Applied by:
+| Lane | How | Evidence |
+| Ravi | assets/ tree removed, check_types 98/0 re-verified | TLDR-0917 |
