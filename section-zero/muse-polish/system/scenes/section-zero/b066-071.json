@@ -90,7 +90,8 @@
      "LAYER-B067-2 main assets (carried 13-ray homes map + '?' chip)",
      "LAYER-B067-4 pulses ('property' chip 440.716, 'homes' cabin+manor 441.756; Speed/boats off-screen, third = chip still entering; explicit scale keys)",
      "LAYER-U07-3D row 12033: real 3D homes local space (space3d b066-homes-3d), flat fan retired",
-     "LAYER-B067-2R row 52045: dashed '?' stub 3D line in space b066 (origin->mat-tip), solidifies into B068 material arrow"
+     "LAYER-B067-2R row 52045: dashed '?' stub 3D line in space b066 (origin->mat-tip), solidifies into B068 material arrow",
+     "LAYER-B067-3 row 3279 camera: one continuous smooth move on space b066 - push to cabin/cottage close pose by node 502.4, then decelerating orbit/pull-back to wide pose at B068 boundary 506.300439 (was close at 504.976 + 1.32s snap-back); stub enters 504.776 in widening frame; target centred 1.81->1.35 close / 1.1->[0.45,0,0.1] wide so origin+stub sit in frame at 390px (independent eye 4/10 before centring)"
     ]
    },
    "timing": {
@@ -5741,7 +5742,7 @@
         "smooth"
        ],
        [
-        504.976,
+        502.4,
         [
          2.6674,
          -3.61657,
@@ -5797,9 +5798,9 @@
         ]
        ],
        [
-        504.976,
+        502.4,
         [
-         1.81098,
+         1.35,
          0.2023,
          -0.65325
         ],
@@ -5808,9 +5809,9 @@
        [
         506.300439,
         [
-         1.1,
+         0.45,
          0.0,
-         0.0
+         0.1
         ],
         "smooth"
        ],

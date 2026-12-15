@@ -1085,6 +1085,8 @@
       if (v && typeof v === 'object' && !Array.isArray(v) && v.keys !== undefined)
         return { keys: this.track(v.keys), interp: v.interp };
       if (!Array.isArray(v)) return v;
+      if (v.length && v.every(k => k && typeof k === 'object' && !Array.isArray(k) && 'at' in k && 'value' in k))
+        return v.map(k => [this.time(k.at), k.value, k.hold ? 'hold' : k.ease]);   // dict-form keys {at, value, hold?}
       if (v.length && !Array.isArray(v[0])) return v;     // constant vector
       return v.map(([w, val, mode]) => [this.time(w), val, mode]);
     }
@@ -1267,6 +1269,17 @@
         for (const pr of n.prims || []) if (pr.kind === 'plane') { const im = await this.image(pr.asset); (this.planeImgs = this.planeImgs || new Map()).set(pr.asset, im); }
         await this.loadSpaceData(n.space);
         content = buildSpace3D(this, n, el, w, h);
+      } else if (n.type === 'text') {
+        // text: n.text in the box; style {font, size, word_color [r,g,b], plate {fill [r,g,b,a?],
+        // outline [r,g,b], outline_px, radius, padding}} (generic label/plate node)
+        const st = n.style || {}, rgba = c => 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (c[3] === undefined ? 1 : c[3] / 255) + ')';
+        el.textContent = n.text || '';
+        Object.assign(el.style, { fontFamily: st.font || 'sans-serif', fontSize: (st.size || 16) + 'px',
+          color: st.word_color ? rgba(st.word_color) : '', whiteSpace: 'nowrap',
+          lineHeight: (h || st.size || 16) + 'px', boxSizing: 'border-box' });
+        if (st.plate) Object.assign(el.style, { background: st.plate.fill ? rgba(st.plate.fill) : '',
+          border: (st.plate.outline_px || 0) + 'px solid ' + (st.plate.outline ? rgba(st.plate.outline) : 'transparent'),
+          borderRadius: (st.plate.radius || 0) + 'px', padding: '0 ' + (st.plate.padding || 0) + 'px' });
       } else if (n.type !== 'group' && n.type !== undefined) throw Error('unknown node type ' + n.type);
       for (const g of [n.anchor, n.plane3d, n.clip3d]) if (g) await this.loadSpaceData(g.space);
       // anchor {space, point, offset?, scale?: false | {refDepth, min?, max?}}: the node's origin point sits on a
@@ -1604,10 +1617,10 @@
         const onodes = JSON.parse(JSON.stringify(o.nodes || []));
         const oanchors = (v, zero) => {
           if (Array.isArray(v)) {
-            if (v.length === 2 && typeof v[0] === 'string' && v[0][0] === '@' && typeof v[1] === 'number') {
+            if (v.length === 2 && typeof v[0] === 'string' && v[0][0] === '@' && (typeof v[1] === 'number' || v[1] === 'beat_end')) {
               const bb = obeat[v[0].slice(1)];
               if (!bb) throw Error('variant ' + gid + ' option ' + o.id + ' anchor ' + v[0] + ': beat does not exist in this option');
-              return R6(bb.start + v[1] - zero);
+              return R6((v[1] === 'beat_end' ? bb.end : bb.start + v[1]) - zero);
             }
             return v.map(x => oanchors(x, zero));
           }
@@ -1628,10 +1641,10 @@
       a._at_s = R6(index[a.at[0]].start + a.at[1]);
     const anchors = (v, zero) => {
       if (Array.isArray(v)) {
-        if (v.length === 2 && typeof v[0] === 'string' && v[0][0] === '@' && typeof v[1] === 'number') {
+        if (v.length === 2 && typeof v[0] === 'string' && v[0][0] === '@' && (typeof v[1] === 'number' || v[1] === 'beat_end')) {
           const bb = index[v[0].slice(1)];
           if (!bb) throw Error('anchor ' + v[0] + ': beat does not exist');
-          return R6(bb.start + v[1] - zero);
+          return R6((v[1] === 'beat_end' ? bb.end : bb.start + v[1]) - zero);
         }
         return v.map(x => anchors(x, zero));
       }
@@ -1808,10 +1821,12 @@
       const d = await scene.build({ id: 'layer-' + (L.beat || L.unit), children: L.nodes }, host);
       layerDraws.push({ draw: d, el: host.lastChild, S: L.S, dur: L.dur });
     }
-    // variant containers: every non-inline option is built once, on top of the film, on its own clock (hidden unless chosen)
+    // variant containers: built lazily, only when an option is actually chosen and on screen, on its own
+    // clock (hidden unless chosen). Building every A/B option at load makes the default film fail on an
+    // unchosen option's missing asset (row 60164: alt captions absent from the capture tree).
     const optDraws = [];
     for (const g of variantGroups(spec)) for (const o of g.options) if (!o.inline)
-      optDraws.push({ g: g.id, o: o.id, draw: await scene.build({ id: 'variant-' + g.id + '-' + o.id, type: 'group', time: [0, o.length], children: o._nodes || o.nodes || [] }, host) });
+      optDraws.push({ g: g.id, o: o.id, build: () => scene.build({ id: 'variant-' + g.id + '-' + o.id, type: 'group', time: [0, o.length], children: o._nodes || o.nodes || [] }, host) });
     const fps = spec.fps || 30;
     let P = variantPlan(spec, opt.alt), view = variantView(spec, P);
     const film = {
@@ -1838,7 +1853,9 @@
             if (on) await L.draw(t - L.S);
           }
         } else { scene.now = t; grade(t); await draw(t); }
-        for (const d of optDraws) { const s = P.act.find(x => x.g.id === d.g && x.o.id === d.o && v >= x.v0 && v < x.v1); const u = s ? v - s.v0 : -1; await d.draw(u, u); }
+        for (const d of optDraws) { const s = P.act.find(x => x.g.id === d.g && x.o.id === d.o && v >= x.v0 && v < x.v1);
+          if (s && !d.draw) d.draw = await d.build();
+          if (d.draw) { const u = s ? v - s.v0 : -1; await d.draw(u, u); } }
         for (const f of scene.post) f(); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); },
       async renderFrame(i) { await this.renderTime(i / fps); },
       // read-only debug export (probes): per space3d node its strokes in frame px; per anchored node its box

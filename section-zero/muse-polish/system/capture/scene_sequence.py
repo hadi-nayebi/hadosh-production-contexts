@@ -262,11 +262,11 @@ def resolve(spec):
 def resolve_anchors(v, index, zero):
     """["@B037", 1.2] -> beat start + 1.2 - zero (local seconds of the compartment)."""
     if isinstance(v, list):
-        if len(v) == 2 and isinstance(v[0], str) and v[0].startswith(ANCHOR) and isinstance(v[1], (int, float)):
+        if len(v) == 2 and isinstance(v[0], str) and v[0].startswith(ANCHOR) and (isinstance(v[1], (int, float)) or v[1] == 'beat_end'):
             bid = v[0][1:]
             if bid not in index:
                 raise SequenceError(f'anchor {v[0]}: beat does not exist')
-            return round(index[bid]['start'] + v[1] - zero, 6)
+            return round((index[bid]['end'] if v[1] == 'beat_end' else index[bid]['start'] + v[1]) - zero, 6)
         return [resolve_anchors(x, index, zero) for x in v]
     if isinstance(v, dict):
         return {k: resolve_anchors(x, index, zero) for k, x in v.items()}
