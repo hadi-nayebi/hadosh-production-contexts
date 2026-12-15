@@ -332,6 +332,22 @@ def find_near_duplicate(existing, m, threshold=0.95):
     return best
 
 
+def _msg_tokens(m):
+    """Tokens proving a landed message is ours. `re` may be a str or a
+    list of ids (learning-2043: str(list) is a Python repr that never
+    appears in json.dumps, so every list-re append false-failed
+    NOT LANDED and risked a duplicate restate)."""
+    re_ = m.get('re')
+    if isinstance(re_, list):
+        toks = [str(x) for x in re_ if x]
+        if toks:
+            return toks
+    elif re_:
+        return [str(re_)]
+    body = str(m.get('body') or '')[:60]
+    return [body] if body else []
+
+
 def verify_appended(messages, new):
     """L-717+: each appended message present exactly once, token-matched.
     Returns list of failure strings (empty = landed)."""
@@ -341,8 +357,8 @@ def verify_appended(messages, new):
         if len(hits) != 1:
             fails.append(f"{m.get('id')}: {len(hits)} hits (need exactly 1)")
             continue
-        token = str(m.get('re') or '') or str(m.get('body') or '')[:60]
-        if token and token not in json.dumps(hits[0], ensure_ascii=False):
+        toks = _msg_tokens(m)
+        if toks and not all(t in json.dumps(hits[0], ensure_ascii=False) for t in toks):
             fails.append(f"{m.get('id')}: id present but token absent (collision, L-717)")
     return fails
 
@@ -376,9 +392,9 @@ def _verify_delay_s(delay_s=None):
 
 
 def _own_token_present(messages, m):
-    token = str(m.get('re') or '') or str(m.get('body') or '')[:60]
-    return bool(token) and any(x.get('id') == m.get('id')
-                               and token in json.dumps(x, ensure_ascii=False)
+    toks = _msg_tokens(m)
+    return bool(toks) and any(x.get('id') == m.get('id')
+                               and all(t in json.dumps(x, ensure_ascii=False) for t in toks)
                                for x in messages)
 
 
@@ -587,6 +603,14 @@ if __name__ == '__main__':
         assert not verify_appended(mine, mine), 'own message must pass'
         assert verify_appended(mine + mine, mine), 'duplicate must fail'
         assert verify_appended([], mine), 'missing must fail'
+        # learning-2043 planted: list-re append must pass own verify
+        # (str(list) repr never in json.dumps -> false NOT LANDED);
+        # a same-id message missing one re id must still fail.
+        listre = [{'id': 'ack-1', 're': ['dash-flag-1', 'ack-0'], 'body': 'ack'}]
+        assert not verify_appended(listre, listre), 'list-re own message must pass'
+        assert _own_token_present(listre, listre[0]), 'list-re token present'
+        partial = [{'id': 'ack-1', 're': ['dash-flag-1'], 'body': 'ack'}]
+        assert verify_appended(partial, listre), 'missing re id must fail'
         # ESC-HQ-IDEMPOTENT-0330 planted body-idempotence (r-471=r-472 class):
         landed = [{'id': 'r-471', 'from': 'Ravi', 're': 'n-1203', 'body': 'gate the append path'}]
         retry = {'id': 'r-472', 'from': 'ravi', 're': 'n-1203', 'body': 'gate  the\nappend path'}

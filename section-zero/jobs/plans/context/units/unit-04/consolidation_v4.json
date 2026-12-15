@@ -1,6 +1,6 @@
 {
  "unit": "unit-04",
- "version": "v3",
+ "version": "v4",
  "items": [
   {
    "id": "frames",
@@ -21,7 +21,7 @@
    "label": "Panels vs frames: 0 content, 0 look issues",
    "weight": 14,
    "done": 1.0,
-   "evidence": "fresh_check_v6.md (different fresh worker, 2026-12-13 01:06): NEW VISUAL P11-P18 8/8 CONFIRMED, 0 OFF; balloons P1-P18 18/18 clear of drawn content (visual estimate) + code clearance (frame + comic edges, pad>=6 px); v4: P18 CONFIRMED (fresh_check_v7.md, vs cut 303.4 s), P17 OFF in v7 \u2192 redone \u2192 CONFIRMED (fresh_check_v8.md, different fresh workers), balloons clear, reading order as P16"
+   "evidence": "fresh_check_v6.md (different fresh worker, 2026-12-13 01:06): NEW VISUAL P11-P18 8/8 CONFIRMED, 0 OFF; balloons P1-P18 18/18 clear of drawn content (visual estimate) + code clearance (frame + comic edges, pad>=6 px); v4: P18 CONFIRMED (fresh_check_v7.md, vs cut 303.4 s), P17 OFF in v7 → redone → CONFIRMED (fresh_check_v8.md, different fresh workers), balloons clear, reading order as P16"
   },
   {
    "id": "description",
@@ -74,7 +74,7 @@
   }
  ],
  "eta_final_est": "after Hadi's v4 stamp (est.)",
- "cover_note": "Transcript LOCKED 21:03 \u00b7 frames = our staging player \u00b7 P11-P18 NEW VISUALS (film lacks them) \u00b7 B048 computer zoom = hinge into Unit 5",
+ "cover_note": "Transcript LOCKED 21:03 · frames = our staging player · P11-P18 NEW VISUALS (film lacks them) · B048 computer zoom = hinge into Unit 5",
  "left": [
   "Hadi: visual stamp of v4 (P17/P18 fixed per 01:48 review)",
   "Audio: locked takes for B036 s2, B038 s2-3, B044 (row 9551 TX-U04-LOCK), then re-time P2/P6/P13 from the new takes",
@@ -86,7 +86,7 @@
   "Unit 5 PDF P1 must open on the same computer push-in (it still shows the held flower: Unit 5 v3 worker to align)"
  ],
  "changed": [
-  "P17 (B047): the 3D map was shifted left and shrunk; now it is the approved P16 picture (tray, 13-arrow flower, tags and bracket exactly where our frames B045\u2013B047 put them) with a right-angle tick and three fading dashed orange trial arrows at the houseboat's corner; bracket back to \"[ size, history, speed ]\". Fresh check: OFF once, redone, CONFIRMED.",
+  "P17 (B047): the 3D map was shifted left and shrunk; now it is the approved P16 picture (tray, 13-arrow flower, tags and bracket exactly where our frames B045–B047 put them) with a right-angle tick and three fading dashed orange trial arrows at the houseboat's corner; bracket back to \"[ size, history, speed ]\". Fresh check: OFF once, redone, CONFIRMED.",
   "P18 (B048): removed the black glowing circle (not in our video). New panel = the real move from ChatGPT's cut (303.4 s): the camera leaves the tray and moves along the table toward the small retro computer, then zooms into its screen. Fresh check: CONFIRMED.",
   "HINGE: the computer zoom is the hinge into Unit 5 (same pattern as B009/B021/B036); Unit 5's PDF opens on the same move.",
   "Everything else unchanged from v3."

@@ -1,0 +1,104 @@
+[
+ {
+  "job_id": "CTXREV-2013",
+  "author": "ravi",
+  "files": [
+   "context/B060.md",
+   "context/CTX_RUN.md",
+   "context/reports/ALT-AXES-ARE-WORDS.md",
+   "context/reports/CTXREV-2013.md",
+   "hq/HQ.json",
+   "hq/RAVI_MISTAKES.md",
+   "hq/team_ravi/reviews-20261214-2047__reviews__2047.md",
+   "jobs/ctx/57535.md",
+   "jobs/ctx/60244.md",
+   "jobs/ctx/60324.md"
+  ],
+  "lines_added": 110,
+  "lines_removed": 22,
+  "beat_bytes": {
+   "B060.md": [
+    112661,
+    113218
+   ],
+   "CTX_RUN.md": [
+    68454,
+    69420
+   ],
+   "ALT-AXES-ARE-WORDS.md": [
+    0,
+    834
+   ],
+   "CTXREV-2013.md": [
+    0,
+    651
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: 59153 ALT axes-are-words B060; review 57749 eff-yes; 57535/60124 verdict notes for learning reviewer, redo60324"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-2043 verdict",
+  "enqueued_at": 1797297594.9565327
+ },
+ {
+  "job_id": "SYNC-MERGE-2050",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/2400.md",
+   "jobs/ctx/41731.md",
+   "jobs/ctx/53008.md",
+   "jobs/ctx/53088.md",
+   "jobs/ctx/58358.md",
+   "jobs/ctx/58866.md",
+   "jobs/ctx/58946.md",
+   "jobs/ctx/59073.md",
+   "jobs/ctx/59393.md",
+   "jobs/ctx/59849.md",
+   "jobs/ctx/59896.md",
+   "jobs/ctx/60371.md"
+  ],
+  "lines_added": 124,
+  "lines_removed": 24,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 12 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2050",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/hq_append.py",
+   "context/units/unit-02/VERIFY.md",
+   "context/units/unit-04/consolidation_v4.json",
+   "context/units/unit-07/REF.md",
+   "hq/NOEMA_NEXT.md",
+   "hq/team_ravi/context-20261214-2047__context__2047.md",
+   "hq/team_ravi/dashboard-20261214-2047__dashboard__2047.md",
+   "hq/team_ravi/learning-20261214-2047-2__learning__2047.md",
+   "hq/team_ravi/learning-20261214-2047__learning__2047.md",
+   "hq/team_ravi/liaison-20261214-2045-2__liaison__2045.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 106,
+  "lines_removed": 26,
+  "beat_bytes": {
+   "VERIFY.md": [
+    20957,
+    21968
+   ],
+   "REF.md": [
+    9820,
+    9979
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 12 drifted text files"
+ }
+]
