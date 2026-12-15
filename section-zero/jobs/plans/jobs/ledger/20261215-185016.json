@@ -1,0 +1,34 @@
+[
+ {
+  "job_id": "TLDR-1855m",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-855.md",
+   "jobs/ctx/TLDR-1855m.md"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Ravi->Noema: owner-first review flow (Hadi 18:48)",
+  "enqueued_at": 1797378567.1569507
+ },
+ {
+  "job_id": "SWEEP-1850",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261215-1845__liaison__1845.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
