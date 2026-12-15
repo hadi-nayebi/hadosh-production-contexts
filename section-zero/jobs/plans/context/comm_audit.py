@@ -517,6 +517,89 @@ def mint_ack_rows(specs, ctx_dir=None, now=None):
     return out
 
 
+def reown_expired_esc(ctx_dir=None, now=None, grace_min=15, extend_min=30, max_reowns=3):
+    """GATE-ESC-ALARM-REOWN-2112 (62028): expired ESC ack rows sat past dl with
+    ghost claimed_by / lane!=ack_owner and pusher expired-handoff REFUSED x14
+    with no consumer that could clear them. The scheduled consumer now re-owns
+    each expired ESC row to its ack_owner (lane=ack_owner=owner, claimed_by
+    cleared, status pending), extends dl by extend_min, stamps reown_count and
+    a cause line. Cap max_reowns: past it the row is left untouched and named
+    refused (needs main, not another silent extension). Future-dl and non-ESC
+    rows are byte-untouched."""
+    ctx_dir = ctx_dir or os.path.join(P, 'plans/jobs/ctx')
+    now = now or dt.datetime.now(dt.timezone(dt.timedelta(hours=-5))).replace(tzinfo=None)
+    new_dl = (now + dt.timedelta(minutes=extend_min)).strftime('%Y-%m-%d %H:%M EST')
+    stamp = now.strftime('%Y-%m-%d %H:%M EST')
+    reowned, refused = [], []
+    try:
+        names = sorted(os.listdir(ctx_dir))
+    except OSError:
+        return dict(reowned=[], refused=[])
+    for n in names:
+        if not re.match(r'^\d+\.md$', n):
+            continue
+        path = os.path.join(ctx_dir, n)
+        try:
+            txt = open(path, errors='ignore').read()
+        except OSError:
+            continue
+        if not txt.startswith('---') or txt.count('---') < 2:
+            continue
+        fm = txt.split('---')[1]
+        g = lambda k: (re.search(r'^' + k + r':\s*"?([^"\n]*)"?\s*$', fm, re.M) or [None, ''])[1].strip()
+        if g('family') != 'ESC' or not g('id').startswith('ESC-'):
+            continue
+        if g('status') not in ('pending', 'claimed', 'running'):
+            continue
+        dl = parse_at(g('deadline'))
+        expired = bool(dl) and (now - dl).total_seconds() / 60 > grace_min
+        shape_bad = bool(g('ack_owner')) and (g('lane') != g('ack_owner') or
+                                              (g('status') == 'pending' and g('claimed_by')))
+        if not expired and not shape_bad:
+            continue  # good row untouched
+        if not expired:
+            new_dl = g('deadline')  # shape fix only: keep the live deadline
+        owner = g('ack_owner') or g('lane')
+        if expired:
+            new_dl = (now + dt.timedelta(minutes=extend_min)).strftime('%Y-%m-%d %H:%M EST')
+        try:
+            count = int(g('reown_count') or 0)
+        except ValueError:
+            count = 0
+        if not owner or (expired and count >= max_reowns):
+            refused.append(dict(row=n[:-3], id=g('id'), lane=g('lane'),
+                                why=f'no ack_owner/lane' if not owner else f'reown cap {max_reowns} reached, needs main'))
+            continue
+        wait = g('waiting_for')
+        wait = re.sub(r'\d{4}-\d{2}-\d{2} \d{2}:\d{2} EST', new_dl, wait) if wait else \
+            f"row {n[:-3]} owner {owner} dl {new_dl}: ack {g('src_id') or g('id')} citing its exact id"
+        wait = re.sub(r'owner \S+ dl', f'owner {owner} dl', wait)
+        managed = dict(lane=owner, ack_owner=owner, owner=owner, status='pending',
+                       claimed_by='""', deadline=f'"{new_dl}"', updated=f'"{stamp}"',
+                       reown_count=str(count + 1 if expired else count), waiting_for=f'"{wait}"')
+        lines, seen = [], set()
+        for line in fm.strip('\n').splitlines():
+            k = line.split(':', 1)[0].strip() if ':' in line else ''
+            if k in managed:
+                if k in seen:
+                    continue
+                seen.add(k); lines.append(f'{k}: {managed[k]}')
+            else:
+                lines.append(line)
+        for k, v in managed.items():
+            if k not in seen:
+                lines.append(f'{k}: {v}')
+        body = txt.split('---', 2)[2]
+        cause = (f"\n- Reowned {stamp} GATE-ESC-ALARM-REOWN-2112: dl {g('deadline')} expired "
+                 f"unacked (lane {g('lane') or '?'} ack_owner {g('ack_owner') or '?'} "
+                 f"claimed_by {g('claimed_by') or 'empty'}); re-owned to {owner}, "
+                 f"claimed_by cleared, dl {'extended to' if expired else 'kept at'} {new_dl} "
+                 f"(reown {count + 1 if expired else count}/{max_reowns}).\n")
+        open(path, 'w').write('---\n' + '\n'.join(lines) + '\n---' + body.rstrip('\n') + '\n' + cause)
+        reowned.append(dict(row=n[:-3], id=g('id'), lane=owner, deadline=new_dl, reown_count=count + 1 if expired else count))
+    return dict(reowned=reowned, refused=refused)
+
+
 CONSUME_STAMP = os.path.expanduser(
     '~/workspace/goals/section-zero-polish-through-language-space/hidden_files/comm/mintacks.stamp')
 
@@ -552,6 +635,7 @@ def consume_mint_acks(specs=None, ctx_dir=None, stamp_path=None, throttle_s=1500
         specs = r['escalations'] + [f['escalation']
                                     for f in esc_claimed_past_dl(load_esc_rows(), msgs, now)]
     rows = mint_ack_rows(specs, ctx_dir=ctx_dir, now=now)
+    reown = reown_expired_esc(ctx_dir=ctx_dir, now=now)  # 62028: expired ESC handoffs re-owned, not REFUSED forever
     enqueued = []
     if enqueue:
         for m in rows:
@@ -565,8 +649,17 @@ def consume_mint_acks(specs=None, ctx_dir=None, stamp_path=None, throttle_s=1500
             enqueued.append(dict(row=m['row'], id=m['id'], exit=cp.returncode))
     with open(stamp_path, 'w') as f:
         f.write(now.strftime('%Y-%m-%d %H:%M:%S EST') + '\n')
+    if enqueue:
+        for m in reown['reowned']:
+            cp = subprocess.run(
+                [sys.executable, os.path.join(P, 'plans/context/jobcommit.py'), m['id'],
+                 f"reown expired ESC ack row to {m['lane']} dl {m['deadline']} (62028)",
+                 '--author', 'ravi', '--files', f"plans/jobs/ctx/{m['row']}.md"],
+                capture_output=True, text=True, timeout=120)
+            enqueued.append(dict(row=m['row'], id=m['id'], exit=cp.returncode))
     return dict(ran=True, faults=faults, minted=[m for m in rows if m['minted']],
-                existing=[m for m in rows if not m['minted']], enqueued=enqueued)
+                existing=[m for m in rows if not m['minted']], enqueued=enqueued,
+                reowned=reown['reowned'], reown_refused=reown['refused'])
 
 
 CARD_CLAIM = re.compile(r'card[- ]free|no (approval )?card|without (a|an|any) (approval )?card', re.I)
@@ -850,6 +943,31 @@ def selftest():
                 and 'REFUSED' in check_loaders([OURS]))
     ok = ok and _load_ok
     print('GATE-CHANNEL-LOADER-1827', 'PASS' if _load_ok else 'FAIL', check_loaders([DRIVE])[:80])
+    # GATE-ESC-ALARM-REOWN-2112 (62028) planted: expired ghost ESC row re-owned
+    # to ack_owner + dl extended + claimed cleared; future good row byte-untouched;
+    # capped row refused untouched.
+    with _tf.TemporaryDirectory() as _rd:
+        _bad = ('---\nid: ESC-ALARM-OLD\nrow: 1\nfamily: ESC\nstatus: claimed\n'
+                'lane: dispatcher\nack_owner: main\nclaimed_by: dispatcher-auto\n'
+                'deadline: "2026-12-13 11:00 EST"\nwaiting_for: "row 1 owner main dl 2026-12-13 11:00 EST: ack x-1"\n---\n# ESC-ALARM-OLD\n')
+        _good = ('---\nid: ESC-ALARM-GOOD\nrow: 2\nfamily: ESC\nstatus: pending\n'
+                 'lane: main\nack_owner: main\nclaimed_by: ""\ndeadline: "2026-12-13 13:00 EST"\n---\n# ESC-ALARM-GOOD\n')
+        _cap = _bad.replace('ESC-ALARM-OLD', 'ESC-ALARM-CAP').replace('row: 1', 'row: 3') + ''
+        _cap = _cap.replace('---\n# ESC-ALARM-CAP', 'reown_count: 3\n---\n# ESC-ALARM-CAP')
+        open(os.path.join(_rd, '1.md'), 'w').write(_bad)
+        open(os.path.join(_rd, '2.md'), 'w').write(_good)
+        open(os.path.join(_rd, '3.md'), 'w').write(_cap)
+        _rw = reown_expired_esc(ctx_dir=_rd, now=t0)
+        _after = open(os.path.join(_rd, '1.md')).read()
+        _reown_ok = ([m['id'] for m in _rw['reowned']] == ['ESC-ALARM-OLD']
+                     and [m['id'] for m in _rw['refused']] == ['ESC-ALARM-CAP']
+                     and 'lane: main' in _after and 'status: pending' in _after
+                     and 'claimed_by: ""' in _after and '2026-12-13 12:30 EST' in _after
+                     and 'reown_count: 1' in _after and 'Reowned' in _after
+                     and open(os.path.join(_rd, '2.md')).read() == _good
+                     and open(os.path.join(_rd, '3.md')).read() == _cap)
+    ok = ok and _reown_ok
+    print('GATE-ESC-ALARM-REOWN-2112', 'PASS' if _reown_ok else 'FAIL', _rw)
     print('SELFTEST', 'PASS' if ok else 'FAIL', 'unanswered=', ids, 'escalations=', [e['id'] for e in esc],
           'ack-owner=', [(e['id'], e['ack_owner']) for e in auto])
     return 0 if ok else 1
@@ -863,6 +981,9 @@ if __name__ == '__main__':
         _r = check_loaders()
         print(_r or 'PASS loaders cover HQ.json+team_ravi+inbox_ravi+inbox_noema, no legacy Drive')
         sys.exit(4 if _r else 0)
+    if '--reown-expired-esc' in a:
+        print(json.dumps(reown_expired_esc(), default=str))
+        sys.exit(0)
     if '--consume-mint-acks' in a:
         print(json.dumps(consume_mint_acks(), default=str))
         sys.exit(0)

@@ -1,0 +1,16 @@
+[
+ {
+  "job_id": "FILM-PLAYER-ARROWSET-2100",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "61807 done-unreviewed: generic player consumes beat visual camera/layer (off_axis_deg/eye_scale/hub_glow/origin_in_frame/shaft_fade) as geometry; B052.1 arrow-set node replaces skeleton card, P123 fra",
+  "files": [
+   "system/compiler/v2/player.js",
+   "system/scenes/section-zero/b051-055.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "9f340970ec0f777f9c8d62c69d70c8aaf732248b"
+ }
+]

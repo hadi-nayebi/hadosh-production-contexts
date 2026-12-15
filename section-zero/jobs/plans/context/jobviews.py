@@ -139,6 +139,61 @@ def build():
     w.writeheader(); w.writerows(stats)
     return jl, buf.getvalue(), rows, stats
 
+def _newer_verdict(text):
+    """Latest verdict a job file itself carries, structured or prose:
+    fm effective:/verdict:, '## REVIEW ... effective: yes', '- Review ... effective: no'.
+    Returns 'yes'/'no'/None. Used only to tell a superseded STATS row from a lost one."""
+    hits = []
+    for m in re.finditer(r'^(?:effective|verdict):\s*"?effective:?\s*(yes|no)\b', text, re.M | re.I):
+        hits.append((m.start(), m.group(1).lower()))
+    for m in re.finditer(r'^(?:## REVIEW|- Review)\b[^\n]*?effective:\s*(yes|no)\b', text, re.M | re.I):
+        hits.append((m.start(), m.group(1).lower()))
+    return max(hits)[1] if hits else None
+
+def lost_stats(old_stats, stats, text_by_id):
+    """GATE-JOBVIEWS-GHOST-2112 (62075): a STATS row is LOST only if its review
+    vanished. DASH-GHOST-1731 (56352) froze regen: old STATS eff-no (rev1808),
+    file later re-reviewed eff-yes in prose (rev1958) with an empty fm review:
+    block, so build() emits no row and the only-old key refused every regen.
+    A job file still present carrying a newer verdict (eff differs from the old
+    STATS row, or status done with that verdict) supersedes the old row: drop
+    it named, never refuse. No file / no newer verdict = still lost, refused.
+    Returns (lost_keys, superseded_keys)."""
+    key = lambda s: (s['job'], s['effective'], s['verified_ok'], s['verified_wrong'], s['minutes'])
+    _norm = lambda j: str(j).strip().strip('"\'').replace('>', '-')
+    new_jobs = {_norm(n['job']) for n in stats}
+    lost, superseded = [], []
+    for r in old_stats:
+        k = key(r)
+        if _norm(k[0]) in new_jobs:
+            continue
+        text = text_by_id.get(_norm(k[0]))
+        nv = _newer_verdict(text) if text else None
+        if text and nv and nv != str(r.get('effective', '')).strip().lower():
+            superseded.append(k)
+        else:
+            lost.append(k)
+    return lost, superseded
+
+def selftest():
+    old = [dict(job='DASH-GHOST-1731', effective='no', verified_ok='3', verified_wrong='2', minutes='0'),
+           dict(job='GONE-1', effective='yes', verified_ok='5', verified_wrong='0', minutes='3'),
+           dict(job='SAME-1', effective='no', verified_ok='3', verified_wrong='2', minutes='0')]
+    ghost = ('---\nid: DASH-GHOST-1731\nstatus: done\neffective: yes\nreview:\n---\n'
+             '## REVIEW rev1958 effective: yes (5 ok / 0 wrong)\n')
+    same = '---\nid: SAME-1\nstatus: done\n## REVIEW rev1 effective: no\n'
+    lost, sup = lost_stats(old, [], {'DASH-GHOST-1731': ghost, 'SAME-1': same})
+    ok = ([k[0] for k in sup] == ['DASH-GHOST-1731']
+          and sorted(k[0] for k in lost) == ['GONE-1', 'SAME-1'])
+    # good case: same job present in new stats -> neither lost nor superseded
+    lost2, sup2 = lost_stats(old[:1], [dict(job='DASH-GHOST-1731', effective='yes',
+                                           verified_ok='5', verified_wrong='0', minutes='3')],
+                             {'DASH-GHOST-1731': ghost})
+    ok = ok and lost2 == [] and sup2 == []
+    print('GATE-JOBVIEWS-GHOST-2112', 'PASS' if ok else 'FAIL', 'lost=', lost, 'superseded=', sup)
+    return 0 if ok else 1
+
+
 def main():
     # TRANSITION BRIDGE (remove once no worker briefed before 15:26 is alive): pull old-style
     # list flips and STATS rows into the job files before regenerating the views.
@@ -162,7 +217,15 @@ def main():
         return z(r.get('minutes')) and z(r.get('verified_ok')) and z(r.get('verified_wrong')) and z(r.get('new_items'))
     _phjobs = {r['job'] for r in old_stats if _ph(r)}
     _norm = lambda j: str(j).strip().strip('"\'').replace('>', '-')  # renamed id (B108>B109 -> B108-B109) is not a lost review
-    lost = [k for k in so if _norm(k[0]) not in {_norm(n[0]) for n in sn} and k[0] not in _phjobs]
+    _text_by_id = {}
+    for _p in sorted(glob.glob(D + '*.md')):
+        _fm0, _ = parse(_p)
+        if _fm0.get('id'):
+            _text_by_id[_norm(_fm0['id'])] = open(_p, errors='replace').read()
+    _lost_all, _superseded = lost_stats(old_stats, stats, _text_by_id)  # 62075 ghost: superseded verdict drops named, not refused
+    if _superseded:
+        print('dropping superseded STATS rows (newer verdict in job file):', _superseded[:10])
+    lost = [k for k in _lost_all if k[0] not in _phjobs]
     if _phjobs - {n[0] for n in sn}: print('dropping placeholder STATS rows:', sorted(_phjobs - {n[0] for n in sn})[:10])
     if lost or len(rows) < len(old_rows):
         # FIX-STATS-LOSS-1827: name the owner of each lost STATS row (from its job
@@ -189,4 +252,4 @@ def main():
     print('wrote both views')
 
 if __name__ == '__main__':
-    main()
+    sys.exit(selftest()) if '--test' in sys.argv else main()

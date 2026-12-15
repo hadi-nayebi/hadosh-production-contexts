@@ -1,0 +1,117 @@
+[
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-214759.json"
+  ],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 9f34097 ledger (1 jobs)",
+  "enqueued_at": 1797302879.3844545
+ },
+ {
+  "job_id": "ESC-LIAISON-2147",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261214-2147__liaison__2147.md",
+   "hq/team_ravi/liaison-20261214-2148__liaison__2148.md",
+   "jobs/ctx/62927.md",
+   "jobs/ctx/62974.md",
+   "jobs/ctx/63014.md"
+  ],
+  "lines_added": 79,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "liaison brief n-1615..n-1618; mint flip/void rows",
+  "enqueued_at": 1797302893.4870896
+ },
+ {
+  "job_id": "FILM-PLAYER-ARROWSET-2100",
+  "author": "ravi",
+  "files": [
+   "context/reports/FILM-PLAYER-ARROWSET-2100.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "FILM-PLAYER-ARROWSET-2100.md": [
+    0,
+    948
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "61807 done-unreviewed: player consumes visual camera/layer geometry, B052.1 P123 no hub frame 11017 scored 6/10, staged 1797302864264",
+  "enqueued_at": 1797302920.8694777
+ },
+ {
+  "job_id": "SYNC-MERGE-2150",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/32724.md",
+   "jobs/ctx/37837.md",
+   "jobs/ctx/48419.md",
+   "jobs/ctx/56479.md",
+   "jobs/ctx/58946.md",
+   "jobs/ctx/60941.md",
+   "jobs/ctx/61579.md",
+   "jobs/ctx/61626.md",
+   "jobs/ctx/61673.md",
+   "jobs/ctx/61720.md",
+   "jobs/ctx/62122.md",
+   "jobs/ctx/62162.md",
+   "jobs/ctx/62202.md",
+   "jobs/ctx/62289.md",
+   "jobs/ctx/62430.md",
+   "jobs/ctx/62477.md",
+   "jobs/ctx/62665.md"
+  ],
+  "lines_added": 241,
+  "lines_removed": 36,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 21 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2150",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/STATS.csv",
+   "context/comm_audit.py",
+   "context/jobviews.py",
+   "context/units/unit-01/REF.md",
+   "context/units/unit-11/REF.md",
+   "hq/NOEMA_NEXT.md",
+   "hq/NUMBERS.json",
+   "hq/RAVI_MISTAKES.md",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "hq/report_watch.py",
+   "hq/team_ravi/reviews-20261214-2147__reviews__2147.md"
+  ],
+  "lines_added": 1346,
+  "lines_removed": 1039,
+  "beat_bytes": {
+   "REF.md": [
+    12717,
+    11682
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 13 drifted text files"
+ }
+]

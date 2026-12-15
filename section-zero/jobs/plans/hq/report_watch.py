@@ -72,6 +72,7 @@ def watch(hist, cfg, now, claimable_fn, window_h=24):
     for r in hist:
         by_job.setdefault(r["job"], []).append(r)
     names = sorted(set(jobs) | set(by_job))
+    hist_start = hist[0]["_at"] if hist else now  # report history began 2026-12-14 19:37 EST
     for job in names:
         runs = by_job.get(job, [])
         jc = jobs.get(job, {})
@@ -79,7 +80,20 @@ def watch(hist, cfg, now, claimable_fn, window_h=24):
         # (c) silent
         if iv:
             if not runs:
-                flags.append(f"SILENT {job}: no history line ever (interval {iv} min)")
+                # Grace: a job whose interval exceeds the age of report
+                # history may simply not have run since logging began
+                # (sz-storage-audit-4h: last run 18:11, rule 19:27, next
+                # 21:56 -- SILENT-never was a false alarm, row 62122).
+                # Flag never-logged only once 2x interval of history exists
+                # (or since the job's optional watch_since, if earlier).
+                since = hist_start
+                if jc.get("watch_since"):
+                    try:
+                        since = min(since, parse_at(jc["watch_since"]))
+                    except Exception:
+                        pass
+                if (now - since).total_seconds() / 60 > 2 * iv:
+                    flags.append(f"SILENT {job}: no history line ever (interval {iv} min)")
             else:
                 age = (now - runs[-1]["_at"]).total_seconds() / 60
                 if age > 2 * iv:
@@ -147,6 +161,8 @@ def run_test():
         "j-silent": {"interval_min": 15}, "j-fresh": {"interval_min": 15},
         "j-full0": {"interval_min": 30}, "j-fullok": {"interval_min": 30},
         "j-never": {"interval_min": 30},
+        # never logged but interval 240 > history age 90m -> grace, no flag
+        "j-never-young": {"interval_min": 240},
     }}
     flags = watch(load_history(tmp.name), cfg, now, lambda lane: {"busy": 7, "empty": 0}.get(lane, 0))
     os.unlink(tmp.name)
@@ -161,7 +177,7 @@ def run_test():
     for g in sorted(got - expect):
         ok = False
         print(f"FAIL unexpected flag {g[0]} {g[1]}")
-    for clean in ("j-idle", "j-broken", "j-aba", "j-fresh", "j-fullok"):
+    for clean in ("j-idle", "j-broken", "j-aba", "j-fresh", "j-fullok", "j-never-young"):
         hit = any(g[1] == clean for g in got)
         ok &= not hit
         print(f"{'FAIL' if hit else 'PASS'} clean case {clean} not flagged")

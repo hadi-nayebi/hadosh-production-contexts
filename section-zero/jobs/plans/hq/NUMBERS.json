@@ -1,199 +1,213 @@
 {
- "t": "2026-12-14 21:43",
- "generated_at": "2026-12-14 21:43 EST",
+ "t": "2026-12-14 21:47",
+ "generated_at": "2026-12-14 21:47 EST",
  "stale_alloc_rule": "STALE-ALLOCATION STAMP (ESC-STALE-ALLOC-1240): every oldest10 / ESC-UNCLAIMED entry and TLDR allocation ask carries generated_at plus flipped_since/landed_since and state_at_generation (row status@updated read at generation, both False then). Before claiming/acting, re-read the row: status or updated differing from state_at_generation = flipped-since (skip / re-run strategy.py); status done or effective/settled present = landed-since. annotate_stale_allocations(entries, fresh_rows) computes both.",
  "allocation_asks": [
   {
-   "ask": "FLOOD noema: claimable 54 > 2 h of work → no new noema rows; dispatcher overflow takes oldest",
-   "generated_at": "2026-12-14 21:43 EST",
+   "ask": "STARVE context: claimable 0 → main mints ≥6 atomic rows for context this run, or points context at reviews",
+   "generated_at": "2026-12-14 21:47 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=7 esc_unclaimed=['58398', '53088', '59567', '60465', '60518', '60565', '60612', '60659', '60753', '60800', '60847', '60894', '60941', '60988', '61035', '61082', '62289', '62336', '62383', '62430', '62524', '62571', '62618', '62665', '60324', '62028', '62075', '62122'] oldest10=['61626', '56479', '62477', '32724', '58946', '60706']"
+   "state_at_generation": "backlog=4 esc_unclaimed=['58398', '60465', '60518', '60565', '60612', '60659', '60753', '60800', '60847', '60894', '60988', '61035', '61082', '62289', '62336', '62383', '62430', '62524', '62571', '62618', '62665', '60324', '53088', '58866', '59567', '61579', '61673', '61720', '48419', '62927', '62974'] oldest10=['62202', '62122', '62752']"
   },
   {
-   "ask": "ESC-UNCLAIMED 28 deadline rows due ≤30 min with no claim: 58398(dispatcher dl21:30), 53088(dispatcher dl21:45), 59567(dispatcher dl21:45), 60465(main dl21:50), 60518(noema dl21:50), 60565(main dl21:50), 60612(main dl21:50), 60659(main dl21:50), 60753(main dl21:50), 60800(main dl21:50) → they lead lane_queue.py overflow (ESC-CLAIM-BEFORE-DL-0235): dispatcher claims the dispatcher-claimable ones NOW, other-lane ones are named there for their lane/main to claim or re-lane before dl; main promises no time to Hadi on an unclaimed row (M-04)",
-   "generated_at": "2026-12-14 21:43 EST",
+   "ask": "STARVE learning: claimable 1 → main mints ≥4 atomic rows for learning this run, or points learning at reviews",
+   "generated_at": "2026-12-14 21:47 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=7 esc_unclaimed=['58398', '53088', '59567', '60465', '60518', '60565', '60612', '60659', '60753', '60800', '60847', '60894', '60941', '60988', '61035', '61082', '62289', '62336', '62383', '62430', '62524', '62571', '62618', '62665', '60324', '62028', '62075', '62122'] oldest10=['61626', '56479', '62477', '32724', '58946', '60706']"
+   "state_at_generation": "backlog=4 esc_unclaimed=['58398', '60465', '60518', '60565', '60612', '60659', '60753', '60800', '60847', '60894', '60988', '61035', '61082', '62289', '62336', '62383', '62430', '62524', '62571', '62618', '62665', '60324', '53088', '58866', '59567', '61579', '61673', '61720', '48419', '62927', '62974'] oldest10=['62202', '62122', '62752']"
+  },
+  {
+   "ask": "STARVE teamwork: claimable 0 → main mints ≥2 atomic rows for teamwork this run, or points teamwork at reviews",
+   "generated_at": "2026-12-14 21:47 EST",
+   "flipped_since": false,
+   "landed_since": false,
+   "state_at_generation": "backlog=4 esc_unclaimed=['58398', '60465', '60518', '60565', '60612', '60659', '60753', '60800', '60847', '60894', '60988', '61035', '61082', '62289', '62336', '62383', '62430', '62524', '62571', '62618', '62665', '60324', '53088', '58866', '59567', '61579', '61673', '61720', '48419', '62927', '62974'] oldest10=['62202', '62122', '62752']"
+  },
+  {
+   "ask": "FLOOD noema: claimable 54 > 2 h of work → no new noema rows; dispatcher overflow takes oldest",
+   "generated_at": "2026-12-14 21:47 EST",
+   "flipped_since": false,
+   "landed_since": false,
+   "state_at_generation": "backlog=4 esc_unclaimed=['58398', '60465', '60518', '60565', '60612', '60659', '60753', '60800', '60847', '60894', '60988', '61035', '61082', '62289', '62336', '62383', '62430', '62524', '62571', '62618', '62665', '60324', '53088', '58866', '59567', '61579', '61673', '61720', '48419', '62927', '62974'] oldest10=['62202', '62122', '62752']"
+  },
+  {
+   "ask": "LOAD 3.6× CPUs → spawn cap 1, renders serialized, reviews (cheap) before builds",
+   "generated_at": "2026-12-14 21:47 EST",
+   "flipped_since": false,
+   "landed_since": false,
+   "state_at_generation": "backlog=4 esc_unclaimed=['58398', '60465', '60518', '60565', '60612', '60659', '60753', '60800', '60847', '60894', '60988', '61035', '61082', '62289', '62336', '62383', '62430', '62524', '62571', '62618', '62665', '60324', '53088', '58866', '59567', '61579', '61673', '61720', '48419', '62927', '62974'] oldest10=['62202', '62122', '62752']"
+  },
+  {
+   "ask": "ESC-UNCLAIMED 31 deadline rows due ≤30 min with no claim: 58398(dispatcher dl21:30), 60465(main dl21:50), 60518(noema dl21:50), 60565(main dl21:50), 60612(main dl21:50), 60659(main dl21:50), 60753(main dl21:50), 60800(main dl21:50), 60847(main dl21:50), 60894(main dl21:50) → they lead lane_queue.py overflow (ESC-CLAIM-BEFORE-DL-0235): dispatcher claims the dispatcher-claimable ones NOW, other-lane ones are named there for their lane/main to claim or re-lane before dl; main promises no time to Hadi on an unclaimed row (M-04)",
+   "generated_at": "2026-12-14 21:47 EST",
+   "flipped_since": false,
+   "landed_since": false,
+   "state_at_generation": "backlog=4 esc_unclaimed=['58398', '60465', '60518', '60565', '60612', '60659', '60753', '60800', '60847', '60894', '60988', '61035', '61082', '62289', '62336', '62383', '62430', '62524', '62571', '62618', '62665', '60324', '53088', '58866', '59567', '61579', '61673', '61720', '48419', '62927', '62974'] oldest10=['62202', '62122', '62752']"
   },
   {
    "ask": "ESC-FROZEN-PROOF 1 frozen/not-released rows due ≤30 min: 2400(context dl22:00) → main owes proof/release decision by dl; do NOT claim the row (GATE-ESC-FROZEN-PROOF-1213)",
-   "generated_at": "2026-12-14 21:43 EST",
+   "generated_at": "2026-12-14 21:47 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=7 esc_unclaimed=['58398', '53088', '59567', '60465', '60518', '60565', '60612', '60659', '60753', '60800', '60847', '60894', '60941', '60988', '61035', '61082', '62289', '62336', '62383', '62430', '62524', '62571', '62618', '62665', '60324', '62028', '62075', '62122'] oldest10=['61626', '56479', '62477', '32724', '58946', '60706']"
+   "state_at_generation": "backlog=4 esc_unclaimed=['58398', '60465', '60518', '60565', '60612', '60659', '60753', '60800', '60847', '60894', '60988', '61035', '61082', '62289', '62336', '62383', '62430', '62524', '62571', '62618', '62665', '60324', '53088', '58866', '59567', '61579', '61673', '61720', '48419', '62927', '62974'] oldest10=['62202', '62122', '62752']"
   },
   {
-   "ask": "ESC 4 escalation rows past deadline → dispatcher takes them first; main checks why same run",
-   "generated_at": "2026-12-14 21:43 EST",
+   "ask": "SOURCE-GATE HADI-PDF-STAMP fan-out 39 owner ravi age 32.0h → push to Hadi (80%/99%)",
+   "generated_at": "2026-12-14 21:47 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=7 esc_unclaimed=['58398', '53088', '59567', '60465', '60518', '60565', '60612', '60659', '60753', '60800', '60847', '60894', '60941', '60988', '61035', '61082', '62289', '62336', '62383', '62430', '62524', '62571', '62618', '62665', '60324', '62028', '62075', '62122'] oldest10=['61626', '56479', '62477', '32724', '58946', '60706']"
+   "state_at_generation": "backlog=4 esc_unclaimed=['58398', '60465', '60518', '60565', '60612', '60659', '60753', '60800', '60847', '60894', '60988', '61035', '61082', '62289', '62336', '62383', '62430', '62524', '62571', '62618', '62665', '60324', '53088', '58866', '59567', '61579', '61673', '61720', '48419', '62927', '62974'] oldest10=['62202', '62122', '62752']"
   },
   {
-   "ask": "REVIEW-ALLOC dispatcher eligible 0/7 (producer-lane backlog) → dispatcher review slots 0, overflow only; reviews/context/learning/teamwork/noema must take the producer-lane backlog oldest-first (claim-review)",
-   "generated_at": "2026-12-14 21:43 EST",
+   "ask": "STRUCTURAL-OLD PLAN-READY fan-out 10 age 8.3h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
+   "generated_at": "2026-12-14 21:47 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=7 esc_unclaimed=['58398', '53088', '59567', '60465', '60518', '60565', '60612', '60659', '60753', '60800', '60847', '60894', '60941', '60988', '61035', '61082', '62289', '62336', '62383', '62430', '62524', '62571', '62618', '62665', '60324', '62028', '62075', '62122'] oldest10=['61626', '56479', '62477', '32724', '58946', '60706']"
+   "state_at_generation": "backlog=4 esc_unclaimed=['58398', '60465', '60518', '60565', '60612', '60659', '60753', '60800', '60847', '60894', '60988', '61035', '61082', '62289', '62336', '62383', '62430', '62524', '62571', '62618', '62665', '60324', '53088', '58866', '59567', '61579', '61673', '61720', '48419', '62927', '62974'] oldest10=['62202', '62122', '62752']"
   },
   {
-   "ask": "SOURCE-GATE HADI-PDF-STAMP fan-out 39 owner ravi age 31.9h → push to Hadi (80%/99%)",
-   "generated_at": "2026-12-14 21:43 EST",
+   "ask": "STRUCTURAL-OLD row:20955 fan-out 3 age 8.3h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
+   "generated_at": "2026-12-14 21:47 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=7 esc_unclaimed=['58398', '53088', '59567', '60465', '60518', '60565', '60612', '60659', '60753', '60800', '60847', '60894', '60941', '60988', '61035', '61082', '62289', '62336', '62383', '62430', '62524', '62571', '62618', '62665', '60324', '62028', '62075', '62122'] oldest10=['61626', '56479', '62477', '32724', '58946', '60706']"
+   "state_at_generation": "backlog=4 esc_unclaimed=['58398', '60465', '60518', '60565', '60612', '60659', '60753', '60800', '60847', '60894', '60988', '61035', '61082', '62289', '62336', '62383', '62430', '62524', '62571', '62618', '62665', '60324', '53088', '58866', '59567', '61579', '61673', '61720', '48419', '62927', '62974'] oldest10=['62202', '62122', '62752']"
   },
   {
-   "ask": "STRUCTURAL-OLD PLAN-READY fan-out 10 age 8.2h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
-   "generated_at": "2026-12-14 21:43 EST",
+   "ask": "STRUCTURAL-OLD row:3601 fan-out 5 age 8.3h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
+   "generated_at": "2026-12-14 21:47 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=7 esc_unclaimed=['58398', '53088', '59567', '60465', '60518', '60565', '60612', '60659', '60753', '60800', '60847', '60894', '60941', '60988', '61035', '61082', '62289', '62336', '62383', '62430', '62524', '62571', '62618', '62665', '60324', '62028', '62075', '62122'] oldest10=['61626', '56479', '62477', '32724', '58946', '60706']"
+   "state_at_generation": "backlog=4 esc_unclaimed=['58398', '60465', '60518', '60565', '60612', '60659', '60753', '60800', '60847', '60894', '60988', '61035', '61082', '62289', '62336', '62383', '62430', '62524', '62571', '62618', '62665', '60324', '53088', '58866', '59567', '61579', '61673', '61720', '48419', '62927', '62974'] oldest10=['62202', '62122', '62752']"
   },
   {
-   "ask": "STRUCTURAL-OLD row:20955 fan-out 3 age 8.2h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
-   "generated_at": "2026-12-14 21:43 EST",
+   "ask": "STRUCTURAL-OLD row:3373 fan-out 3 age 8.5h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
+   "generated_at": "2026-12-14 21:47 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=7 esc_unclaimed=['58398', '53088', '59567', '60465', '60518', '60565', '60612', '60659', '60753', '60800', '60847', '60894', '60941', '60988', '61035', '61082', '62289', '62336', '62383', '62430', '62524', '62571', '62618', '62665', '60324', '62028', '62075', '62122'] oldest10=['61626', '56479', '62477', '32724', '58946', '60706']"
+   "state_at_generation": "backlog=4 esc_unclaimed=['58398', '60465', '60518', '60565', '60612', '60659', '60753', '60800', '60847', '60894', '60988', '61035', '61082', '62289', '62336', '62383', '62430', '62524', '62571', '62618', '62665', '60324', '53088', '58866', '59567', '61579', '61673', '61720', '48419', '62927', '62974'] oldest10=['62202', '62122', '62752']"
   },
   {
-   "ask": "STRUCTURAL-OLD row:3601 fan-out 5 age 8.2h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
-   "generated_at": "2026-12-14 21:43 EST",
+   "ask": "STRUCTURAL-OLD row:3379 fan-out 3 age 8.3h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
+   "generated_at": "2026-12-14 21:47 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=7 esc_unclaimed=['58398', '53088', '59567', '60465', '60518', '60565', '60612', '60659', '60753', '60800', '60847', '60894', '60941', '60988', '61035', '61082', '62289', '62336', '62383', '62430', '62524', '62571', '62618', '62665', '60324', '62028', '62075', '62122'] oldest10=['61626', '56479', '62477', '32724', '58946', '60706']"
+   "state_at_generation": "backlog=4 esc_unclaimed=['58398', '60465', '60518', '60565', '60612', '60659', '60753', '60800', '60847', '60894', '60988', '61035', '61082', '62289', '62336', '62383', '62430', '62524', '62571', '62618', '62665', '60324', '53088', '58866', '59567', '61579', '61673', '61720', '48419', '62927', '62974'] oldest10=['62202', '62122', '62752']"
   },
   {
-   "ask": "STRUCTURAL-OLD row:3373 fan-out 3 age 8.4h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
-   "generated_at": "2026-12-14 21:43 EST",
+   "ask": "STRUCTURAL-OLD row:3607 fan-out 3 age 8.3h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
+   "generated_at": "2026-12-14 21:47 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=7 esc_unclaimed=['58398', '53088', '59567', '60465', '60518', '60565', '60612', '60659', '60753', '60800', '60847', '60894', '60941', '60988', '61035', '61082', '62289', '62336', '62383', '62430', '62524', '62571', '62618', '62665', '60324', '62028', '62075', '62122'] oldest10=['61626', '56479', '62477', '32724', '58946', '60706']"
-  },
-  {
-   "ask": "STRUCTURAL-OLD row:3379 fan-out 3 age 8.2h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
-   "generated_at": "2026-12-14 21:43 EST",
-   "flipped_since": false,
-   "landed_since": false,
-   "state_at_generation": "backlog=7 esc_unclaimed=['58398', '53088', '59567', '60465', '60518', '60565', '60612', '60659', '60753', '60800', '60847', '60894', '60941', '60988', '61035', '61082', '62289', '62336', '62383', '62430', '62524', '62571', '62618', '62665', '60324', '62028', '62075', '62122'] oldest10=['61626', '56479', '62477', '32724', '58946', '60706']"
-  },
-  {
-   "ask": "STRUCTURAL-OLD row:3607 fan-out 3 age 8.2h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
-   "generated_at": "2026-12-14 21:43 EST",
-   "flipped_since": false,
-   "landed_since": false,
-   "state_at_generation": "backlog=7 esc_unclaimed=['58398', '53088', '59567', '60465', '60518', '60565', '60612', '60659', '60753', '60800', '60847', '60894', '60941', '60988', '61035', '61082', '62289', '62336', '62383', '62430', '62524', '62571', '62618', '62665', '60324', '62028', '62075', '62122'] oldest10=['61626', '56479', '62477', '32724', '58946', '60706']"
+   "state_at_generation": "backlog=4 esc_unclaimed=['58398', '60465', '60518', '60565', '60612', '60659', '60753', '60800', '60847', '60894', '60988', '61035', '61082', '62289', '62336', '62383', '62430', '62524', '62571', '62618', '62665', '60324', '53088', '58866', '59567', '61579', '61673', '61720', '48419', '62927', '62974'] oldest10=['62202', '62122', '62752']"
   },
   {
    "ask": "STRUCTURAL-OLD LIVE-PROMOTION fan-out 3 age 4.9h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
-   "generated_at": "2026-12-14 21:43 EST",
+   "generated_at": "2026-12-14 21:47 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=7 esc_unclaimed=['58398', '53088', '59567', '60465', '60518', '60565', '60612', '60659', '60753', '60800', '60847', '60894', '60941', '60988', '61035', '61082', '62289', '62336', '62383', '62430', '62524', '62571', '62618', '62665', '60324', '62028', '62075', '62122'] oldest10=['61626', '56479', '62477', '32724', '58946', '60706']"
+   "state_at_generation": "backlog=4 esc_unclaimed=['58398', '60465', '60518', '60565', '60612', '60659', '60753', '60800', '60847', '60894', '60988', '61035', '61082', '62289', '62336', '62383', '62430', '62524', '62571', '62618', '62665', '60324', '53088', '58866', '59567', '61579', '61673', '61720', '48419', '62927', '62974'] oldest10=['62202', '62122', '62752']"
   },
   {
-   "ask": "STRUCTURAL-OLD row:3391 fan-out 2 age 8.2h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
-   "generated_at": "2026-12-14 21:43 EST",
+   "ask": "STRUCTURAL-OLD row:3391 fan-out 2 age 8.3h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
+   "generated_at": "2026-12-14 21:47 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=7 esc_unclaimed=['58398', '53088', '59567', '60465', '60518', '60565', '60612', '60659', '60753', '60800', '60847', '60894', '60941', '60988', '61035', '61082', '62289', '62336', '62383', '62430', '62524', '62571', '62618', '62665', '60324', '62028', '62075', '62122'] oldest10=['61626', '56479', '62477', '32724', '58946', '60706']"
+   "state_at_generation": "backlog=4 esc_unclaimed=['58398', '60465', '60518', '60565', '60612', '60659', '60753', '60800', '60847', '60894', '60988', '61035', '61082', '62289', '62336', '62383', '62430', '62524', '62571', '62618', '62665', '60324', '53088', '58866', '59567', '61579', '61673', '61720', '48419', '62927', '62974'] oldest10=['62202', '62122', '62752']"
   },
   {
-   "ask": "STRUCTURAL-OLD row:21595 fan-out 2 age 8.2h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
-   "generated_at": "2026-12-14 21:43 EST",
+   "ask": "STRUCTURAL-OLD row:21595 fan-out 2 age 8.3h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
+   "generated_at": "2026-12-14 21:47 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=7 esc_unclaimed=['58398', '53088', '59567', '60465', '60518', '60565', '60612', '60659', '60753', '60800', '60847', '60894', '60941', '60988', '61035', '61082', '62289', '62336', '62383', '62430', '62524', '62571', '62618', '62665', '60324', '62028', '62075', '62122'] oldest10=['61626', '56479', '62477', '32724', '58946', '60706']"
+   "state_at_generation": "backlog=4 esc_unclaimed=['58398', '60465', '60518', '60565', '60612', '60659', '60753', '60800', '60847', '60894', '60988', '61035', '61082', '62289', '62336', '62383', '62430', '62524', '62571', '62618', '62665', '60324', '53088', '58866', '59567', '61579', '61673', '61720', '48419', '62927', '62974'] oldest10=['62202', '62122', '62752']"
   },
   {
-   "ask": "STRUCTURAL-OLD row:3608 fan-out 2 age 8.2h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
-   "generated_at": "2026-12-14 21:43 EST",
+   "ask": "STRUCTURAL-OLD row:3608 fan-out 2 age 8.3h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
+   "generated_at": "2026-12-14 21:47 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=7 esc_unclaimed=['58398', '53088', '59567', '60465', '60518', '60565', '60612', '60659', '60753', '60800', '60847', '60894', '60941', '60988', '61035', '61082', '62289', '62336', '62383', '62430', '62524', '62571', '62618', '62665', '60324', '62028', '62075', '62122'] oldest10=['61626', '56479', '62477', '32724', '58946', '60706']"
+   "state_at_generation": "backlog=4 esc_unclaimed=['58398', '60465', '60518', '60565', '60612', '60659', '60753', '60800', '60847', '60894', '60988', '61035', '61082', '62289', '62336', '62383', '62430', '62524', '62571', '62618', '62665', '60324', '53088', '58866', '59567', '61579', '61673', '61720', '48419', '62927', '62974'] oldest10=['62202', '62122', '62752']"
   },
   {
-   "ask": "STRUCTURAL-OLD PICTURE-NODES fan-out 2 age 8.7h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
-   "generated_at": "2026-12-14 21:43 EST",
+   "ask": "STRUCTURAL-OLD PICTURE-NODES fan-out 2 age 8.8h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
+   "generated_at": "2026-12-14 21:47 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=7 esc_unclaimed=['58398', '53088', '59567', '60465', '60518', '60565', '60612', '60659', '60753', '60800', '60847', '60894', '60941', '60988', '61035', '61082', '62289', '62336', '62383', '62430', '62524', '62571', '62618', '62665', '60324', '62028', '62075', '62122'] oldest10=['61626', '56479', '62477', '32724', '58946', '60706']"
+   "state_at_generation": "backlog=4 esc_unclaimed=['58398', '60465', '60518', '60565', '60612', '60659', '60753', '60800', '60847', '60894', '60988', '61035', '61082', '62289', '62336', '62383', '62430', '62524', '62571', '62618', '62665', '60324', '53088', '58866', '59567', '61579', '61673', '61720', '48419', '62927', '62974'] oldest10=['62202', '62122', '62752']"
   },
   {
    "ask": "STRUCTURAL-OLD row:20555 fan-out 2 age 4.2h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
-   "generated_at": "2026-12-14 21:43 EST",
+   "generated_at": "2026-12-14 21:47 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=7 esc_unclaimed=['58398', '53088', '59567', '60465', '60518', '60565', '60612', '60659', '60753', '60800', '60847', '60894', '60941', '60988', '61035', '61082', '62289', '62336', '62383', '62430', '62524', '62571', '62618', '62665', '60324', '62028', '62075', '62122'] oldest10=['61626', '56479', '62477', '32724', '58946', '60706']"
+   "state_at_generation": "backlog=4 esc_unclaimed=['58398', '60465', '60518', '60565', '60612', '60659', '60753', '60800', '60847', '60894', '60988', '61035', '61082', '62289', '62336', '62383', '62430', '62524', '62571', '62618', '62665', '60324', '53088', '58866', '59567', '61579', '61673', '61720', '48419', '62927', '62974'] oldest10=['62202', '62122', '62752']"
   },
   {
-   "ask": "STRUCTURAL-OLD row:3421 fan-out 1 age 8.2h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
-   "generated_at": "2026-12-14 21:43 EST",
+   "ask": "STRUCTURAL-OLD row:3421 fan-out 1 age 8.3h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
+   "generated_at": "2026-12-14 21:47 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=7 esc_unclaimed=['58398', '53088', '59567', '60465', '60518', '60565', '60612', '60659', '60753', '60800', '60847', '60894', '60941', '60988', '61035', '61082', '62289', '62336', '62383', '62430', '62524', '62571', '62618', '62665', '60324', '62028', '62075', '62122'] oldest10=['61626', '56479', '62477', '32724', '58946', '60706']"
+   "state_at_generation": "backlog=4 esc_unclaimed=['58398', '60465', '60518', '60565', '60612', '60659', '60753', '60800', '60847', '60894', '60988', '61035', '61082', '62289', '62336', '62383', '62430', '62524', '62571', '62618', '62665', '60324', '53088', '58866', '59567', '61579', '61673', '61720', '48419', '62927', '62974'] oldest10=['62202', '62122', '62752']"
   },
   {
-   "ask": "STRUCTURAL-OLD row:3609 fan-out 1 age 8.2h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
-   "generated_at": "2026-12-14 21:43 EST",
+   "ask": "STRUCTURAL-OLD row:3609 fan-out 1 age 8.3h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
+   "generated_at": "2026-12-14 21:47 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=7 esc_unclaimed=['58398', '53088', '59567', '60465', '60518', '60565', '60612', '60659', '60753', '60800', '60847', '60894', '60941', '60988', '61035', '61082', '62289', '62336', '62383', '62430', '62524', '62571', '62618', '62665', '60324', '62028', '62075', '62122'] oldest10=['61626', '56479', '62477', '32724', '58946', '60706']"
+   "state_at_generation": "backlog=4 esc_unclaimed=['58398', '60465', '60518', '60565', '60612', '60659', '60753', '60800', '60847', '60894', '60988', '61035', '61082', '62289', '62336', '62383', '62430', '62524', '62571', '62618', '62665', '60324', '53088', '58866', '59567', '61579', '61673', '61720', '48419', '62927', '62974'] oldest10=['62202', '62122', '62752']"
   },
   {
-   "ask": "STRUCTURAL-OLD row:51965 fan-out 1 age 8.2h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
-   "generated_at": "2026-12-14 21:43 EST",
+   "ask": "STRUCTURAL-OLD row:51965 fan-out 1 age 8.3h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
+   "generated_at": "2026-12-14 21:47 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=7 esc_unclaimed=['58398', '53088', '59567', '60465', '60518', '60565', '60612', '60659', '60753', '60800', '60847', '60894', '60941', '60988', '61035', '61082', '62289', '62336', '62383', '62430', '62524', '62571', '62618', '62665', '60324', '62028', '62075', '62122'] oldest10=['61626', '56479', '62477', '32724', '58946', '60706']"
+   "state_at_generation": "backlog=4 esc_unclaimed=['58398', '60465', '60518', '60565', '60612', '60659', '60753', '60800', '60847', '60894', '60988', '61035', '61082', '62289', '62336', '62383', '62430', '62524', '62571', '62618', '62665', '60324', '53088', '58866', '59567', '61579', '61673', '61720', '48419', '62927', '62974'] oldest10=['62202', '62122', '62752']"
   },
   {
-   "ask": "STRUCTURAL-OLD row:37837 fan-out 1 age 7.1h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
-   "generated_at": "2026-12-14 21:43 EST",
+   "ask": "STRUCTURAL-OLD row:37837 fan-out 1 age 7.2h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
+   "generated_at": "2026-12-14 21:47 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=7 esc_unclaimed=['58398', '53088', '59567', '60465', '60518', '60565', '60612', '60659', '60753', '60800', '60847', '60894', '60941', '60988', '61035', '61082', '62289', '62336', '62383', '62430', '62524', '62571', '62618', '62665', '60324', '62028', '62075', '62122'] oldest10=['61626', '56479', '62477', '32724', '58946', '60706']"
+   "state_at_generation": "backlog=4 esc_unclaimed=['58398', '60465', '60518', '60565', '60612', '60659', '60753', '60800', '60847', '60894', '60988', '61035', '61082', '62289', '62336', '62383', '62430', '62524', '62571', '62618', '62665', '60324', '53088', '58866', '59567', '61579', '61673', '61720', '48419', '62927', '62974'] oldest10=['62202', '62122', '62752']"
   },
   {
-   "ask": "STRUCTURAL-OLD row:54496 fan-out 1 age 3.4h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
-   "generated_at": "2026-12-14 21:43 EST",
+   "ask": "STRUCTURAL-OLD row:54496 fan-out 1 age 3.5h → we fix it now; ESC row (lane dispatcher, dl ≤30 min) if none open",
+   "generated_at": "2026-12-14 21:47 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "backlog=7 esc_unclaimed=['58398', '53088', '59567', '60465', '60518', '60565', '60612', '60659', '60753', '60800', '60847', '60894', '60941', '60988', '61035', '61082', '62289', '62336', '62383', '62430', '62524', '62571', '62618', '62665', '60324', '62028', '62075', '62122'] oldest10=['61626', '56479', '62477', '32724', '58946', '60706']"
+   "state_at_generation": "backlog=4 esc_unclaimed=['58398', '60465', '60518', '60565', '60612', '60659', '60753', '60800', '60847', '60894', '60988', '61035', '61082', '62289', '62336', '62383', '62430', '62524', '62571', '62618', '62665', '60324', '53088', '58866', '59567', '61579', '61673', '61720', '48419', '62927', '62974'] oldest10=['62202', '62122', '62752']"
   }
  ],
  "tz": "America/New_York",
  "source": "strategy.py measure() + pdfscore.py",
- "backlog": 7,
- "backlog_flippable": 6,
+ "backlog": 4,
+ "backlog_flippable": 3,
  "backlog_frozen": 1,
  "backlog_settled": 0,
  "backlog_rule": "ALL rows status done-unreviewed (front matter)",
- "oldest_h": 1.4,
- "finished_1h": 34,
- "reviewed_1h": 28,
- "slope_per_h": 2.8,
+ "oldest_h": 1.5,
+ "finished_1h": 29,
+ "reviewed_1h": 26,
+ "slope_per_h": 0.0,
  "review_mode": "NORMAL",
  "claimable": {
-  "context": 2,
-  "learning": 2,
+  "context": 0,
+  "learning": 1,
   "reviews": 0,
   "noema": 54,
-  "teamwork": 2,
-  "dispatcher": 24
+  "teamwork": 0,
+  "dispatcher": 23
  },
  "review_eligible": {
-  "context": 6,
-  "learning": 6,
-  "reviews": 6,
-  "noema": 6,
-  "teamwork": 6,
-  "dispatcher": 0
+  "context": 2,
+  "learning": 3,
+  "reviews": 3,
+  "noema": 3,
+  "teamwork": 1,
+  "dispatcher": 3
  },
- "esc_overdue": 4,
+ "esc_overdue": 0,
  "esc_unclaimed": [
   {
    "row": "58398",
@@ -203,39 +217,11 @@
    "status": "pending",
    "updated": "2026-12-14 21:36 EST",
    "claimed_by": null,
-   "mins": -14,
-   "generated_at": "2026-12-14 21:43 EST",
+   "mins": -18,
+   "generated_at": "2026-12-14 21:47 EST",
    "flipped_since": false,
    "landed_since": false,
    "state_at_generation": "pending@2026-12-14 21:36 EST"
-  },
-  {
-   "row": "53088",
-   "id": "UPDF-U06-V5-NARRATION",
-   "lane": "dispatcher",
-   "dl": "21:45",
-   "status": "pending",
-   "updated": "2026-12-14 21:05 EST",
-   "claimed_by": "",
-   "mins": 1,
-   "generated_at": "2026-12-14 21:43 EST",
-   "flipped_since": false,
-   "landed_since": false,
-   "state_at_generation": "pending@2026-12-14 21:05 EST"
-  },
-  {
-   "row": "59567",
-   "id": "REV-U06-PHONE390-LAND-R",
-   "lane": "dispatcher",
-   "dl": "21:45",
-   "status": "pending",
-   "updated": "2026-12-14 21:05 EST",
-   "claimed_by": "",
-   "mins": 1,
-   "generated_at": "2026-12-14 21:43 EST",
-   "flipped_since": false,
-   "landed_since": false,
-   "state_at_generation": "pending@2026-12-14 21:05 EST"
   },
   {
    "row": "60465",
@@ -245,8 +231,8 @@
    "status": "pending",
    "updated": "2026-12-14 21:20 EST",
    "claimed_by": "",
-   "mins": 6,
-   "generated_at": "2026-12-14 21:43 EST",
+   "mins": 2,
+   "generated_at": "2026-12-14 21:47 EST",
    "flipped_since": false,
    "landed_since": false,
    "state_at_generation": "pending@2026-12-14 21:20 EST"
@@ -259,8 +245,8 @@
    "status": "pending",
    "updated": "2026-12-14 21:20 EST",
    "claimed_by": "",
-   "mins": 6,
-   "generated_at": "2026-12-14 21:43 EST",
+   "mins": 2,
+   "generated_at": "2026-12-14 21:47 EST",
    "flipped_since": false,
    "landed_since": false,
    "state_at_generation": "pending@2026-12-14 21:20 EST"
@@ -273,8 +259,8 @@
    "status": "pending",
    "updated": "2026-12-14 21:39 EST",
    "claimed_by": "",
-   "mins": 6,
-   "generated_at": "2026-12-14 21:43 EST",
+   "mins": 2,
+   "generated_at": "2026-12-14 21:47 EST",
    "flipped_since": false,
    "landed_since": false,
    "state_at_generation": "pending@2026-12-14 21:39 EST"
@@ -287,8 +273,8 @@
    "status": "pending",
    "updated": "2026-12-14 21:20 EST",
    "claimed_by": "",
-   "mins": 6,
-   "generated_at": "2026-12-14 21:43 EST",
+   "mins": 2,
+   "generated_at": "2026-12-14 21:47 EST",
    "flipped_since": false,
    "landed_since": false,
    "state_at_generation": "pending@2026-12-14 21:20 EST"
@@ -301,8 +287,8 @@
    "status": "pending",
    "updated": "2026-12-14 21:42 EST",
    "claimed_by": "",
-   "mins": 6,
-   "generated_at": "2026-12-14 21:43 EST",
+   "mins": 2,
+   "generated_at": "2026-12-14 21:47 EST",
    "flipped_since": false,
    "landed_since": false,
    "state_at_generation": "pending@2026-12-14 21:42 EST"
@@ -315,8 +301,8 @@
    "status": "pending",
    "updated": "2026-12-14 21:20 EST",
    "claimed_by": "",
-   "mins": 6,
-   "generated_at": "2026-12-14 21:43 EST",
+   "mins": 2,
+   "generated_at": "2026-12-14 21:47 EST",
    "flipped_since": false,
    "landed_since": false,
    "state_at_generation": "pending@2026-12-14 21:20 EST"
@@ -327,13 +313,13 @@
    "lane": "main",
    "dl": "21:50",
    "status": "pending",
-   "updated": "2026-12-14 21:20 EST",
+   "updated": "2026-12-14 21:45 EST",
    "claimed_by": "",
-   "mins": 6,
-   "generated_at": "2026-12-14 21:43 EST",
+   "mins": 2,
+   "generated_at": "2026-12-14 21:47 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "pending@2026-12-14 21:20 EST"
+   "state_at_generation": "pending@2026-12-14 21:45 EST"
   },
   {
    "row": "60847",
@@ -341,13 +327,13 @@
    "lane": "main",
    "dl": "21:50",
    "status": "pending",
-   "updated": "2026-12-14 21:20 EST",
+   "updated": "2026-12-14 21:47 EST",
    "claimed_by": "",
-   "mins": 6,
-   "generated_at": "2026-12-14 21:43 EST",
+   "mins": 2,
+   "generated_at": "2026-12-14 21:47 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "pending@2026-12-14 21:20 EST"
+   "state_at_generation": "pending@2026-12-14 21:47 EST"
   },
   {
    "row": "60894",
@@ -355,27 +341,13 @@
    "lane": "main",
    "dl": "21:50",
    "status": "pending",
-   "updated": "2026-12-14 21:20 EST",
+   "updated": "2026-12-14 21:46 EST",
    "claimed_by": "",
-   "mins": 6,
-   "generated_at": "2026-12-14 21:43 EST",
+   "mins": 2,
+   "generated_at": "2026-12-14 21:47 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "pending@2026-12-14 21:20 EST"
-  },
-  {
-   "row": "60941",
-   "id": "ESC-CLAIMED-PASTDL-ESC-ALARM-REVIEWS-ORCH-20261214-1747",
-   "lane": "main",
-   "dl": "21:50",
-   "status": "pending",
-   "updated": "2026-12-14 21:20 EST",
-   "claimed_by": "",
-   "mins": 6,
-   "generated_at": "2026-12-14 21:43 EST",
-   "flipped_since": false,
-   "landed_since": false,
-   "state_at_generation": "pending@2026-12-14 21:20 EST"
+   "state_at_generation": "pending@2026-12-14 21:46 EST"
   },
   {
    "row": "60988",
@@ -385,8 +357,8 @@
    "status": "pending",
    "updated": "2026-12-14 21:20 EST",
    "claimed_by": "",
-   "mins": 6,
-   "generated_at": "2026-12-14 21:43 EST",
+   "mins": 2,
+   "generated_at": "2026-12-14 21:47 EST",
    "flipped_since": false,
    "landed_since": false,
    "state_at_generation": "pending@2026-12-14 21:20 EST"
@@ -399,8 +371,8 @@
    "status": "pending",
    "updated": "2026-12-14 21:20 EST",
    "claimed_by": "",
-   "mins": 6,
-   "generated_at": "2026-12-14 21:43 EST",
+   "mins": 2,
+   "generated_at": "2026-12-14 21:47 EST",
    "flipped_since": false,
    "landed_since": false,
    "state_at_generation": "pending@2026-12-14 21:20 EST"
@@ -413,8 +385,8 @@
    "status": "pending",
    "updated": "2026-12-14 21:20 EST",
    "claimed_by": "",
-   "mins": 6,
-   "generated_at": "2026-12-14 21:43 EST",
+   "mins": 2,
+   "generated_at": "2026-12-14 21:47 EST",
    "flipped_since": false,
    "landed_since": false,
    "state_at_generation": "pending@2026-12-14 21:20 EST"
@@ -427,8 +399,8 @@
    "status": "pending",
    "updated": "2026-12-14 21:27",
    "claimed_by": "",
-   "mins": 13,
-   "generated_at": "2026-12-14 21:43 EST",
+   "mins": 9,
+   "generated_at": "2026-12-14 21:47 EST",
    "flipped_since": false,
    "landed_since": false,
    "state_at_generation": "pending@2026-12-14 21:27"
@@ -441,8 +413,8 @@
    "status": "pending",
    "updated": "2026-12-14 21:27",
    "claimed_by": "",
-   "mins": 13,
-   "generated_at": "2026-12-14 21:43 EST",
+   "mins": 9,
+   "generated_at": "2026-12-14 21:47 EST",
    "flipped_since": false,
    "landed_since": false,
    "state_at_generation": "pending@2026-12-14 21:27"
@@ -455,8 +427,8 @@
    "status": "pending",
    "updated": "2026-12-14 21:27",
    "claimed_by": "",
-   "mins": 13,
-   "generated_at": "2026-12-14 21:43 EST",
+   "mins": 9,
+   "generated_at": "2026-12-14 21:47 EST",
    "flipped_since": false,
    "landed_since": false,
    "state_at_generation": "pending@2026-12-14 21:27"
@@ -469,8 +441,8 @@
    "status": "pending",
    "updated": "2026-12-14 21:27",
    "claimed_by": "",
-   "mins": 13,
-   "generated_at": "2026-12-14 21:43 EST",
+   "mins": 9,
+   "generated_at": "2026-12-14 21:47 EST",
    "flipped_since": false,
    "landed_since": false,
    "state_at_generation": "pending@2026-12-14 21:27"
@@ -483,8 +455,8 @@
    "status": "pending",
    "updated": "2026-12-14 21:27",
    "claimed_by": "",
-   "mins": 13,
-   "generated_at": "2026-12-14 21:43 EST",
+   "mins": 9,
+   "generated_at": "2026-12-14 21:47 EST",
    "flipped_since": false,
    "landed_since": false,
    "state_at_generation": "pending@2026-12-14 21:27"
@@ -497,8 +469,8 @@
    "status": "pending",
    "updated": "2026-12-14 21:27",
    "claimed_by": "",
-   "mins": 13,
-   "generated_at": "2026-12-14 21:43 EST",
+   "mins": 9,
+   "generated_at": "2026-12-14 21:47 EST",
    "flipped_since": false,
    "landed_since": false,
    "state_at_generation": "pending@2026-12-14 21:27"
@@ -511,8 +483,8 @@
    "status": "pending",
    "updated": "2026-12-14 21:27",
    "claimed_by": "",
-   "mins": 13,
-   "generated_at": "2026-12-14 21:43 EST",
+   "mins": 9,
+   "generated_at": "2026-12-14 21:47 EST",
    "flipped_since": false,
    "landed_since": false,
    "state_at_generation": "pending@2026-12-14 21:27"
@@ -525,8 +497,8 @@
    "status": "pending",
    "updated": "2026-12-14 21:27",
    "claimed_by": "",
-   "mins": 13,
-   "generated_at": "2026-12-14 21:43 EST",
+   "mins": 9,
+   "generated_at": "2026-12-14 21:47 EST",
    "flipped_since": false,
    "landed_since": false,
    "state_at_generation": "pending@2026-12-14 21:27"
@@ -539,53 +511,137 @@
    "status": "pending",
    "updated": "2026-12-14 20:17 EST",
    "claimed_by": null,
-   "mins": 16,
-   "generated_at": "2026-12-14 21:43 EST",
+   "mins": 12,
+   "generated_at": "2026-12-14 21:47 EST",
    "flipped_since": false,
    "landed_since": false,
    "state_at_generation": "pending@2026-12-14 20:17 EST"
   },
   {
-   "row": "62028",
-   "id": "GATE-ESC-ALARM-REOWN-2112",
-   "lane": "learning",
-   "dl": "22:00",
+   "row": "53088",
+   "id": "UPDF-U06-V5-NARRATION",
+   "lane": "dispatcher",
+   "dl": "22:15",
    "status": "pending",
-   "updated": "2026-12-14 21:21 EST",
-   "claimed_by": null,
-   "mins": 16,
-   "generated_at": "2026-12-14 21:43 EST",
+   "updated": "2026-12-14 21:47 EST",
+   "claimed_by": "",
+   "mins": 27,
+   "generated_at": "2026-12-14 21:47 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "pending@2026-12-14 21:21 EST"
+   "state_at_generation": "pending@2026-12-14 21:47 EST"
   },
   {
-   "row": "62075",
-   "id": "GATE-JOBVIEWS-GHOST-2112",
-   "lane": "learning",
-   "dl": "22:00",
+   "row": "58866",
+   "id": "SLOT-REGROUP-ANIM-U06",
+   "lane": "dispatcher",
+   "dl": "22:15",
    "status": "pending",
-   "updated": "2026-12-14 21:21 EST",
+   "updated": "2026-12-14 20:50 EST",
    "claimed_by": null,
-   "mins": 16,
-   "generated_at": "2026-12-14 21:43 EST",
+   "mins": 27,
+   "generated_at": "2026-12-14 21:47 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "pending@2026-12-14 21:21 EST"
+   "state_at_generation": "pending@2026-12-14 20:50 EST"
   },
   {
-   "row": "62122",
-   "id": "TEAMWORK-REPORTWATCH-2112",
-   "lane": "teamwork",
-   "dl": "22:00",
+   "row": "59567",
+   "id": "REV-U06-PHONE390-LAND-R",
+   "lane": "dispatcher",
+   "dl": "22:15",
    "status": "pending",
-   "updated": "2026-12-14 21:21 EST",
-   "claimed_by": null,
-   "mins": 16,
-   "generated_at": "2026-12-14 21:43 EST",
+   "updated": "2026-12-14 21:47 EST",
+   "claimed_by": "",
+   "mins": 27,
+   "generated_at": "2026-12-14 21:47 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "pending@2026-12-14 21:21 EST"
+   "state_at_generation": "pending@2026-12-14 21:47 EST"
+  },
+  {
+   "row": "61579",
+   "id": "ESC-ALARM-LEARNING-20261214-2019",
+   "lane": "main",
+   "dl": "22:15",
+   "status": "pending",
+   "updated": "2026-12-14 21:47 EST",
+   "claimed_by": "",
+   "mins": 27,
+   "generated_at": "2026-12-14 21:47 EST",
+   "flipped_since": false,
+   "landed_since": false,
+   "state_at_generation": "pending@2026-12-14 21:47 EST"
+  },
+  {
+   "row": "61673",
+   "id": "ESC-ALARM-LIAISON-20261214-2014",
+   "lane": "main",
+   "dl": "22:15",
+   "status": "pending",
+   "updated": "2026-12-14 21:47 EST",
+   "claimed_by": "",
+   "mins": 27,
+   "generated_at": "2026-12-14 21:47 EST",
+   "flipped_since": false,
+   "landed_since": false,
+   "state_at_generation": "pending@2026-12-14 21:47 EST"
+  },
+  {
+   "row": "61720",
+   "id": "ESC-ALARM-LIAISON-ESC-2014-N1605",
+   "lane": "main",
+   "dl": "22:15",
+   "status": "pending",
+   "updated": "2026-12-14 21:47 EST",
+   "claimed_by": "",
+   "mins": 27,
+   "generated_at": "2026-12-14 21:47 EST",
+   "flipped_since": false,
+   "landed_since": false,
+   "state_at_generation": "pending@2026-12-14 21:47 EST"
+  },
+  {
+   "row": "48419",
+   "id": "ESC-ALARM-LIAISON-0910-1016",
+   "lane": "main",
+   "dl": "22:17",
+   "status": "pending",
+   "updated": "2026-12-14 21:47 EST",
+   "claimed_by": "",
+   "mins": 29,
+   "generated_at": "2026-12-14 21:47 EST",
+   "flipped_since": false,
+   "landed_since": false,
+   "state_at_generation": "pending@2026-12-14 21:47 EST"
+  },
+  {
+   "row": "62927",
+   "id": "ESC-FLIP-UPDATED-2147",
+   "lane": "learning",
+   "dl": "22:17",
+   "status": "pending",
+   "updated": "2026-12-14 21:47 EST",
+   "claimed_by": null,
+   "mins": 29,
+   "generated_at": "2026-12-14 21:47 EST",
+   "flipped_since": false,
+   "landed_since": false,
+   "state_at_generation": "pending@2026-12-14 21:47 EST"
+  },
+  {
+   "row": "62974",
+   "id": "ESC-VOID-RECIPE-2147",
+   "lane": "dispatcher",
+   "dl": "22:17",
+   "status": "pending",
+   "updated": "2026-12-14 21:47 EST",
+   "claimed_by": null,
+   "mins": 29,
+   "generated_at": "2026-12-14 21:47 EST",
+   "flipped_since": false,
+   "landed_since": false,
+   "state_at_generation": "pending@2026-12-14 21:47 EST"
   }
  ],
  "esc_frozen_proof": [
@@ -597,8 +653,8 @@
    "status": "pending",
    "updated": "2026-12-14 21:20 EST",
    "claimed_by": null,
-   "mins": 16,
-   "generated_at": "2026-12-14 21:43 EST",
+   "mins": 12,
+   "generated_at": "2026-12-14 21:47 EST",
    "flipped_since": false,
    "landed_since": false,
    "state_at_generation": "pending@2026-12-14 21:20 EST"
@@ -606,132 +662,69 @@
  ],
  "oldest10": [
   {
-   "row": "61626",
-   "id": "ESC-ALARM-TEAMWORK-ORCH-20261214-2016BB",
-   "lane": "dispatcher",
-   "beat": "ALL",
+   "row": "62202",
+   "id": "REF-TABLE-REFILL-U11-2113",
+   "lane": null,
+   "beat": "B083",
    "status": "done-unreviewed",
-   "family": "ESC",
-   "owner": "main",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher",
-    "main"
-   ],
-   "target_file": "plans/hq/HQ.json",
-   "updated": "2026-12-14 21:29 EST",
-   "age_h": 0.2,
-   "generated_at": "2026-12-14 21:43 EST",
-   "flipped_since": false,
-   "landed_since": false,
-   "state_at_generation": "done-unreviewed@2026-12-14 21:29 EST"
-  },
-  {
-   "row": "56479",
-   "id": "DASH-NOEMA-OVERFLOW-1632-R",
-   "lane": "dispatcher",
-   "beat": "ALL",
-   "status": "done-unreviewed",
-   "family": "ESC",
-   "owner": "dispatcher",
-   "claimed_by": "dispatcher-auto",
-   "producer": [
-    "dispatcher",
-    "dispatcher-auto"
-   ],
-   "target_file": "plans/hq/NOEMA_NEXT.md",
-   "updated": "2026-12-14 21:30 EST",
-   "age_h": 0.2,
-   "generated_at": "2026-12-14 21:43 EST",
-   "flipped_since": false,
-   "landed_since": false,
-   "state_at_generation": "done-unreviewed@2026-12-14 21:30 EST"
-  },
-  {
-   "row": "62477",
-   "id": "ESC-CLAIMED-PASTDL-DASH-NOEMA-OVERFLOW-1632-R",
-   "lane": "dispatcher",
-   "beat": "ALL",
-   "status": "done-unreviewed",
-   "family": "ESC",
-   "owner": "dispatcher",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher"
-   ],
-   "target_file": "plans/hq/HQ.json",
-   "updated": "2026-12-14 21:30 EST",
-   "age_h": 0.2,
-   "generated_at": "2026-12-14 21:43 EST",
-   "flipped_since": false,
-   "landed_since": false,
-   "state_at_generation": "done-unreviewed@2026-12-14 21:30 EST"
-  },
-  {
-   "row": "32724",
-   "id": "ATOM-B071-1-X",
-   "lane": "dispatcher",
-   "beat": "B071",
-   "status": "done-unreviewed",
-   "family": "EXEC-ATOM",
+   "family": "REF",
    "owner": "ravi",
-   "claimed_by": null,
+   "claimed_by": "ravi-ctxrev",
    "producer": [
-    "dispatcher",
-    "ravi"
+    "context",
+    "ravi",
+    "ravi-ctxrev"
    ],
-   "target_file": "system/scenes/section-zero/b066-071.json (muse/sz-next)",
-   "updated": "2026-12-14 21:37 EST",
-   "age_h": 0.1,
-   "generated_at": "2026-12-14 21:43 EST",
-   "flipped_since": false,
-   "landed_since": false,
-   "state_at_generation": "done-unreviewed@2026-12-14 21:37 EST"
-  },
-  {
-   "row": "58946",
-   "id": "SLOT-PORTAL-HALO-U06",
-   "lane": "dispatcher",
-   "beat": "B059.1",
-   "status": "done-unreviewed",
-   "family": "SLOT",
-   "owner": "ravi",
-   "claimed_by": null,
-   "producer": [
-    "dispatcher",
-    "ravi"
-   ],
-   "target_file": "assets/computer/slot_portal_halo.*",
-   "updated": "2026-12-14 21:40 EST",
-   "age_h": 0.1,
-   "generated_at": "2026-12-14 21:43 EST",
-   "flipped_since": false,
-   "landed_since": false,
-   "state_at_generation": "done-unreviewed@2026-12-14 21:40 EST"
-  },
-  {
-   "row": "60706",
-   "id": "ESC-ALARM-REVIEWS-ORCH-20261214-1913",
-   "lane": "main",
-   "beat": "ALL",
-   "status": "done-unreviewed",
-   "family": "ESC",
-   "owner": "main",
-   "claimed_by": "dispatcher",
-   "producer": [
-    "dispatcher",
-    "main"
-   ],
-   "target_file": "plans/hq/HQ.json",
-   "updated": "2026-12-14 21:42 EST",
+   "target_file": "plans/context/units/unit-11/REF.md",
+   "updated": "2026-12-14 21:47 EST",
    "age_h": 0.0,
-   "generated_at": "2026-12-14 21:43 EST",
+   "generated_at": "2026-12-14 21:47 EST",
    "flipped_since": false,
    "landed_since": false,
-   "state_at_generation": "done-unreviewed@2026-12-14 21:42 EST"
+   "state_at_generation": "done-unreviewed@2026-12-14 21:47 EST"
+  },
+  {
+   "row": "62122",
+   "id": "TEAMWORK-REPORTWATCH-2112",
+   "lane": "teamwork",
+   "beat": "GEN",
+   "status": "done-unreviewed",
+   "family": "FIX",
+   "owner": "teamwork",
+   "claimed_by": "teamwork",
+   "producer": [
+    "teamwork"
+   ],
+   "target_file": "plans/hq/report_watch.py",
+   "updated": "2026-12-14 21:47 EST",
+   "age_h": 0.0,
+   "generated_at": "2026-12-14 21:47 EST",
+   "flipped_since": false,
+   "landed_since": false,
+   "state_at_generation": "done-unreviewed@2026-12-14 21:47 EST"
+  },
+  {
+   "row": "62752",
+   "id": "TEAMWORK-APPLIED-2127",
+   "lane": "teamwork",
+   "beat": "GEN",
+   "status": "done-unreviewed",
+   "family": "FIX",
+   "owner": "teamwork",
+   "claimed_by": "teamwork",
+   "producer": [
+    "teamwork"
+   ],
+   "target_file": "plans/hq/LESSONS.md",
+   "updated": "2026-12-14 21:47 EST",
+   "age_h": 0.0,
+   "generated_at": "2026-12-14 21:47 EST",
+   "flipped_since": false,
+   "landed_since": false,
+   "state_at_generation": "done-unreviewed@2026-12-14 21:47 EST"
   }
  ],
- "load_ratio": 2.21,
+ "load_ratio": 3.6,
  "pdf": {
   "U01": {
    "ver": "v9",
@@ -833,7 +826,7 @@
   }
  },
  "bottlenecks": {
-  "generated_at": "2026-12-14 21:43 EST",
+  "generated_at": "2026-12-14 21:48 EST",
   "held_rows": 299,
   "blockers": 22,
   "faults": 0,
@@ -849,7 +842,7 @@
     "fanout": 39,
     "transitive": 48,
     "owner": "ravi",
-    "age_h": 31.9,
+    "age_h": 32.0,
     "rows": [
      "18428",
      "18468",
@@ -873,7 +866,7 @@
     "fanout": 10,
     "transitive": 10,
     "owner": "?",
-    "age_h": 8.2,
+    "age_h": 8.3,
     "rows": [
      "3584",
      "3586",
@@ -893,7 +886,7 @@
     "fanout": 3,
     "transitive": 8,
     "owner": "ravi",
-    "age_h": 8.2,
+    "age_h": 8.3,
     "rows": [
      "3601",
      "3607",
@@ -906,7 +899,7 @@
     "fanout": 5,
     "transitive": 7,
     "owner": "ravi",
-    "age_h": 8.2,
+    "age_h": 8.3,
     "rows": [
      "3602",
      "3603",
@@ -921,7 +914,7 @@
     "fanout": 3,
     "transitive": 3,
     "owner": "ravi",
-    "age_h": 8.4,
+    "age_h": 8.5,
     "rows": [
      "3374",
      "3375",
@@ -934,7 +927,7 @@
     "fanout": 3,
     "transitive": 3,
     "owner": "ravi",
-    "age_h": 8.2,
+    "age_h": 8.3,
     "rows": [
      "3380",
      "3381",
@@ -947,7 +940,7 @@
     "fanout": 3,
     "transitive": 3,
     "owner": "ravi",
-    "age_h": 8.2,
+    "age_h": 8.3,
     "rows": [
      "3608",
      "3609",
@@ -973,7 +966,7 @@
     "fanout": 2,
     "transitive": 2,
     "owner": "ravi",
-    "age_h": 8.2,
+    "age_h": 8.3,
     "rows": [
      "3393",
      "3394"
@@ -985,7 +978,7 @@
     "fanout": 2,
     "transitive": 2,
     "owner": "ravi",
-    "age_h": 8.2,
+    "age_h": 8.3,
     "rows": [
      "3584",
      "3586"
@@ -997,7 +990,7 @@
     "fanout": 2,
     "transitive": 2,
     "owner": "ravi",
-    "age_h": 8.2,
+    "age_h": 8.3,
     "rows": [
      "3609",
      "3610"
@@ -1009,7 +1002,7 @@
     "fanout": 2,
     "transitive": 2,
     "owner": "?",
-    "age_h": 8.7,
+    "age_h": 8.8,
     "rows": [
      "6057",
      "9936"
@@ -1033,7 +1026,7 @@
     "fanout": 1,
     "transitive": 1,
     "owner": "ravi",
-    "age_h": 8.2,
+    "age_h": 8.3,
     "rows": [
      "3424"
     ]
@@ -1044,7 +1037,7 @@
     "fanout": 1,
     "transitive": 1,
     "owner": "ravi",
-    "age_h": 8.2,
+    "age_h": 8.3,
     "rows": [
      "3610"
     ]
@@ -1055,7 +1048,7 @@
     "fanout": 1,
     "transitive": 1,
     "owner": "ravi",
-    "age_h": 8.2,
+    "age_h": 8.3,
     "rows": [
      "3249"
     ]
@@ -1066,7 +1059,7 @@
     "fanout": 1,
     "transitive": 1,
     "owner": "ravi",
-    "age_h": 7.1,
+    "age_h": 7.2,
     "rows": [
      "3165"
     ]
@@ -1077,7 +1070,7 @@
     "fanout": 1,
     "transitive": 1,
     "owner": "ravi",
-    "age_h": 3.4,
+    "age_h": 3.5,
     "rows": [
      "53129"
     ]

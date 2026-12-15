@@ -244,3 +244,7 @@ Gate: plans/context/visual_show_gate.py <image> - refuses unless a CRITIQUE.md b
 | M-13 recurrence 21:15 REV-2113-1214: comm_audit faults16 oldest329m (dash-flag-1544-3), up from 13; addressee acks absent. Check faults<=5 by21:45 |
 | M-04 recurrence 2026-12-14 21:16 EST audit138: 58398 dl21:00 passed unclaimed re-dated21:30 still pending (NUMBERS21:14); 61223 ESC-UNCLAIMED was queue-invisible duplicate terminal beat B047 beside redo61767, merged parked/GEN + gate61981. Check 58398 claimed_by by21:30 |
 | M-13 recurrence 2026-12-14 21:16 EST audit138: comm faults15 oldest329m addressee acks absent; teamwork acked own dash-flag-2044-1 exact-id. Check faults<=5 by21:45 |
+
+| M-04 recurrence 21:52 REV-2143-1214: 58398 dl21:30, 59567/53088 dl21:45 all pending claimed_by empty/absent past dl; re-dating != claim, ESC auto-claim gate still not consuming dispatcher ESC rows. Check real claimed_by or flip by 22:15 |
+| M-13 recurrence 2026-12-14 21:44 EST audit139: comm faults14 (15->14) oldest358m dash-flag-1544-3/dash-promo, addressee acks absent; gate61492 landed, leak is ack-or-flip by addressee. Check faults<=5 by22:15 |
+| M-04 recurrence 2026-12-14 21:44 EST audit139: 58398 claimed dispatcher21:29 dl21:30 EFFECTIVE, but 53088+59567 pending claimed_by empty dl21:45 (STRATEGY21:43); surfacing/re-dating != claim, ESC auto-claim gate still owed. Check claimed_by non-empty by21:45 |
