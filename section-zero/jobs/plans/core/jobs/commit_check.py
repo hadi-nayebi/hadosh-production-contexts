@@ -47,14 +47,20 @@ def fm_of(path):
 
 def schema_for(type_id, types_dir=TYPES):
     base = fm_of(os.path.join(types_dir, "TEMPLATE.md")).get("git_schema") or {}
-    ov = {}
-    for g in os.listdir(types_dir):
+    layers, tfm = [], {}
+    for g in sorted(os.listdir(types_dir)):
         p = os.path.join(types_dir, g, type_id + ".md")
-        if os.path.isfile(p): ov = fm_of(p).get("git_schema") or {}
+        if os.path.isfile(p):
+            gp = os.path.join(types_dir, g, "_GROUP.md")
+            if os.path.isfile(gp): gfm = fm_of(gp); layers.append(gfm.get("git_schema") or gfm.get("git_schema_override") or {})
+            tfm = fm_of(p); layers.append(tfm.get("git_schema") or tfm.get("git_schema_override") or {})
     out = {k: dict(v) if isinstance(v, dict) else v for k, v in base.items()}
-    for k, v in ov.items():
-        if isinstance(v, dict) and isinstance(out.get(k), dict): out[k].update(v)
-        else: out[k] = v
+    for ov in layers:
+        for k, v in ov.items():
+            if isinstance(v, dict) and isinstance(out.get(k), dict): out[k].update(v)
+            else: out[k] = v
+    if tfm.get("hadi_verdict"):
+        out.setdefault("review", {}); out["review"] = dict(out["review"]); out["review"]["trailers_add"] = list(out["review"].get("trailers_add", [])) + ["Hadi-Ref"]
     return out
 
 def trailers(msg):
@@ -164,7 +170,11 @@ def selftest():
         tree("CLAIMABLE", "CLAIMED", u0, u0)
         assert any("queue receipt" in x for x in check(["job_instances/J1.md"], "Job-Type: T\nInstance: J1\nLifecycle: CLAIMED\n", B, A, now, T)); ok += 1  # hand-dated claim
         assert check(["plans_file.md"], "x", B, A, now, T) == []; ok += 1  # planning commit, no live target: untouched
-        print(f"commit_check selftest PASS {ok}/12")
+        open(os.path.join(T, "json", "_GROUP.md"), "w").write("---\ngit_schema: {submit: {trailers_add: [Unit]}}\n---\n")
+        open(os.path.join(T, "json", "T-STAMP.md"), "w").write("---\ntype_id: T-STAMP\nhadi_verdict: true\ngit_schema_override: {}\n---\n")
+        assert "Unit" in schema_for("T-STAMP", T)["submit"].get("trailers_add", []); ok += 1          # group layer merges
+        assert "Hadi-Ref" in schema_for("T-STAMP", T)["review"]["trailers_add"]; ok += 1             # G4 Hadi verdict
+        print(f"commit_check selftest PASS {ok}/14")
     finally:
         shutil.rmtree(td, True)
 
