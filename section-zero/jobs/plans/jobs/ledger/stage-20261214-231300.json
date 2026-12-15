@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "45940",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: FILM-U02-B009-CAMERA-P1 clock-align cameras.push+warps [38.733333,36.6],[41.1,38.9667] P1 meanabs 22.962->2.008 (0.79%) MATCH",
+  "files": [
+   "system/scenes/section-zero-b001-035.final.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "d5ac519ec05cccf71eb3f853c227dcf9867de99d"
+ }
+]

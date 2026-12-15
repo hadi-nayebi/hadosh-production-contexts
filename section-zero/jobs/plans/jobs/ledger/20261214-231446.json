@@ -1,0 +1,93 @@
+[
+ {
+  "job_id": "FILM-U02-B009-CAMERA-P1",
+  "author": "ravi",
+  "files": [
+   "context/reports/FILM-U02-B009-CAMERA-P1.md",
+   "context/units/unit-02/VERIFY.md",
+   "jobs/ctx/45940.md"
+  ],
+  "lines_added": 36,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "FILM-U02-B009-CAMERA-P1.md": [
+    0,
+    1998
+   ],
+   "VERIFY.md": [
+    21968,
+    23164
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B009 P1 MATCH: clock-align cameras.push+warps, meanabs 9.00%->0.79%, VERIFY P1 MATCH, staging spool 1797307808525-45940",
+  "enqueued_at": 1797307870.1994298
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-231300.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch d5ac519 ledger (1 jobs)",
+  "enqueued_at": 1797307980.9584174
+ },
+ {
+  "job_id": "SYNC-MERGE-2314",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/48419.md",
+   "jobs/ctx/60465.md",
+   "jobs/ctx/60518.md",
+   "jobs/ctx/60565.md",
+   "jobs/ctx/60612.md",
+   "jobs/ctx/60659.md",
+   "jobs/ctx/60753.md",
+   "jobs/ctx/60800.md",
+   "jobs/ctx/60847.md",
+   "jobs/ctx/60894.md",
+   "jobs/ctx/60941.md",
+   "jobs/ctx/60988.md",
+   "jobs/ctx/61035.md",
+   "jobs/ctx/61082.md",
+   "jobs/ctx/61579.md",
+   "jobs/ctx/61673.md",
+   "jobs/ctx/61720.md",
+   "jobs/ctx/61767.md",
+   "jobs/ctx/62289.md",
+   "jobs/ctx/62383.md",
+   "jobs/ctx/62430.md",
+   "jobs/ctx/62524.md",
+   "jobs/ctx/62571.md",
+   "jobs/ctx/62618.md",
+   "jobs/ctx/62665.md",
+   "jobs/ctx/63202.md",
+   "jobs/ctx/63249.md",
+   "jobs/ctx/63302.md",
+   "jobs/ctx/63349.md",
+   "jobs/ctx/63396.md",
+   "jobs/ctx/63443.md",
+   "jobs/ctx/63866.md",
+   "jobs/ctx/63913.md",
+   "jobs/ctx/63960.md",
+   "jobs/ctx/65148.md",
+   "jobs/ctx/65188.md",
+   "jobs/ctx/65449.md"
+  ],
+  "lines_added": 272,
+  "lines_removed": 171,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 37 files (branch+local merged / newest job state)"
+ }
+]
