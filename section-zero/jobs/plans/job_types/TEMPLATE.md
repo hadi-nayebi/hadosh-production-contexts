@@ -25,7 +25,7 @@ film_or_system: film           # film | system  (v38 credit)
 skills_to_load: []
 standards_groups: []           # whole standard GROUPS injected at claim: transcript | audio | visual | structure (Hadi 02:05). Never per-job standards; never values in the type
 info_flow: ""                  # one stage of: conversation->standards | transcript | transcript->PDF | PDF->assets | assets->JSON | JSON->live | A/B | review | ops  (Noema r1)
-compartment: ""                # depth this type WRITES at: video | unit | scene | beat | none (planning/ops). Checker: target_paths must sit at this depth.
+compartment: ""                # depth this type WRITES at: video | unit | segment (PDF layer: unit PDF segment) | scene | beat | none (planning/ops). Checker: target_paths must sit at this depth.
 deliverables: []               # every output the done-check proves, by kind; GROUP default in <group>/_GROUP.md, type overrides:
                                #   - {kind: file|json_path|asset_manifest|hq_note|standards, path: "<instance-filled>", check: "<command that exits 0>"}
 hadi_verdict: false            # true for types whose verdict is Hadi's (stamps, A/B pick, final100): review commit needs trailer Hadi-Ref: <message id>, committer = a lead
