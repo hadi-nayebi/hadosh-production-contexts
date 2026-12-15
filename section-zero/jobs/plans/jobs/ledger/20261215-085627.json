@@ -1,0 +1,45 @@
+[
+ {
+  "job_id": "TLDR-0905",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py",
+   "hq/inbox_ravi/r-711.md",
+   "job_types/ASSIGNMENT.md",
+   "job_types/_writer/specs_ravi_batch4.json",
+   "job_types/asset/BL-LIGHT-CAMERA.md",
+   "job_types/review/REV-FRAME-PROOF.md",
+   "job_types/review/REV-ROW.md",
+   "jobs/ctx/TLDR-0905.md"
+  ],
+  "lines_added": 555,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: r-711 + BL-LIGHT-CAMERA REV-ROW REV-FRAME-PROOF catalog 84/93"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "jobcommit standing row carries target_file",
+  "enqueued_at": 1797342659.7881527
+ },
+ {
+  "job_id": "TLDR-0915",
+  "author": "ravi",
+  "files": [
+   "core/jobs/plan_check.py",
+   "hq/inbox_ravi/r-712.md",
+   "job_types/_writer/specs_ravi_asset1.json",
+   "job_types/asset/ASSET-PLAN.md",
+   "jobs/ctx/TLDR-0915.md"
+  ],
+  "lines_added": 195,
+  "lines_removed": 43,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "r-712 + plan_check.py + ASSET-PLAN v3 from Noema review 10",
+  "enqueued_at": 1797342833.5887194
+ }
+]

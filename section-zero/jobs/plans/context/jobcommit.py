@@ -867,7 +867,8 @@ def main(argv):
         now = datetime.datetime.now(ZoneInfo('America/New_York')).strftime('%Y-%m-%d %H:%M')
         with open(jp, 'w') as fh:
             fh.write('---\nid: %s\nfamily: %s\nstage: report\nstatus: running\n'
-                     'owner: ravi\nupdated: "%s"\nattempts: 1\n---\n'
+                     'owner: ravi\nupdated: "%s"\nattempts: 1\n'
+                     'target_file: plans/hq/FOCUS.md\n---\n'
                      'Standing report run; row minted by jobcommit itself.\n'
                      % (job_id, job_id.split('-')[0], now))
         hits = [jp]

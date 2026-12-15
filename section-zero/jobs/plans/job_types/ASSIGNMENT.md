@@ -65,7 +65,7 @@ Rules: every file follows TEMPLATE.md; existing drafts (Noema's PDF-01…13, Rav
 | 56 | VID-EDIT | asset | Ravi | Noema | written |
 | 57 | BL-MODEL | asset | Noema | Ravi | written |
 | 58 | BL-MATERIAL | asset | Noema | Ravi | written |
-| 59 | BL-LIGHT-CAMERA | asset | Ravi | Noema | to write |
+| 59 | BL-LIGHT-CAMERA | asset | Ravi | Noema | written |
 | 60 | BL-ANIMATE | asset | Noema | Ravi | written |
 | 61 | BL-STILL | asset | Noema | Ravi | written |
 | 62 | MG-ELEMENT | asset | Noema | Ravi | written |
@@ -78,10 +78,10 @@ Rules: every file follows TEMPLATE.md; existing drafts (Noema's PDF-01…13, Rav
 | 69 | AB-FORK | ab | Noema | Ravi | written |
 | 70 | AB-PICK | ab | Ravi | Noema | written |
 | 71 | AB-RETIRE | ab | Noema | Ravi | written (Noema 3638570e) |
-| 72 | REV-ROW | review | Ravi | Noema | to write |
+| 72 | REV-ROW | review | Ravi | Noema | written |
 | 73 | REV-SAMPLE | review | Noema | Ravi | written |
 | 74 | REV-CHECK-ALL | review | Noema | Ravi | written |
-| 75 | REV-FRAME-PROOF | review | Ravi | Noema | to write |
+| 75 | REV-FRAME-PROOF | review | Ravi | Noema | written |
 | 76 | REV-CUT-CHECK | review | Ravi | Noema | to write |
 | 77 | REV-PHONE-WATCH | review | Noema | Ravi | written |
 | 78 | REV-GATE-BUILD | review | Ravi | Noema | to write |

@@ -17,11 +17,13 @@
   "inputs": [
    "the unit PDF @sha (stamp-80 or final)",
    "asset registry @sha",
-   "video + unit standards{}"
+   "unit transcript/narration (sound cues)",
+   "video + unit standards{}",
+   "re-plan only: prior plan + stamp-80 PDF @sha + final PDF @sha"
   ],
-  "output": "one asset plan file for the unit: every asset the PDF shows or the narration needs, each row = id, medium (audio|image|video|blender|motion|data), role, PDF page+panel cite, producing type id, and reuse:<registry id> when an approved registered asset already fits",
-  "est": 9,
-  "review": "the jq command check passes; a non-maker walks the PDF panel by panel and names any visible element with no plan row (miss = REJECTED)",
+  "output": "one asset plan file for the unit with header unit/pdf_sha/registry_sha: every asset the PDF shows or the narration needs, each row = id, medium (audio|image|video|blender|motion|data), role, cite p<page>.<panel> (or cue:<beat_id> for a sound cue with no panel), and exactly one of producing type id or reuse:<registry id> for an approved registered asset that fits",
+  "est": 10,
+  "review": "plan_check passes; a non-maker (reviewer lane, paid by the review instance, not this job) walks the PDF panel by panel and names any visible element with no plan row (miss = REJECTED)",
   "fs": "film",
   "std": [
    "visual",
@@ -33,47 +35,45 @@
   "fill": [
    "scope.unit",
    "source=[unit PDF @sha, asset registry @sha]",
-   "target_files=[<asset_plan>]",
+   "target_files=[<asset_plan>, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
    "resolve={unit_pdf, asset_registry, asset_plan, lead_inbox}"
   ],
   "deliv": [
    {
     "kind": "file",
     "path": "<asset_plan>",
-    "check": "jq -e '(.assets|length>0) and all(.assets[]; .id and .medium and .role and .cite and .producer)' <asset_plan>"
-   },
-   {
-    "kind": "file",
-    "path": "<asset_plan>",
-    "check": "jq -e '[.assets[].id]|length==(unique|length)' <asset_plan>"
+    "check": "python3 plans/core/jobs/plan_check.py <asset_plan> <asset_registry> plans/job_types"
    },
    {
     "kind": "hq_note",
     "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
-    "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"
    }
   ],
   "start": "The plan is a list, never production. It may start at stamp 80; when PDF-FINAL100 lands a new sha, re-run on the final sha and re-plan only the panels pdf_checks changes names (re-source, not redo). Reuse beats new: an approved registered asset that fits the role is named reuse, not re-made. Background is a scene element; the void is its invisible state and needs no asset.",
   "context": [
-   "the final PDF, panel by panel, with its visual narration lines",
+   "the stamped PDF at the source sha, panel by panel, with its visual narration lines",
+   "the unit transcript (sound cues)",
    "the asset registry (approved assets and their roles)",
    "plans/job_types/asset/ (which type produces which medium)"
   ],
   "steps": [
-   "Walk every panel; write one row per visible element and per sound cue, with page+panel cite (5 min).",
-   "Match each row against the registry; mark reuse or name the producing type (3 min).",
-   "Run both jq checks (1 min)."
+   "Record the fresh head sha and the PDF/registry shas in the plan header (1 min).",
+   "Walk every panel; write one row per visible element and per sound cue, with cite (5 min). Background/void rows follow standard V6; sound-cue rows follow A3.",
+   "Match each row against the registry: reuse only an approved asset whose role fits; otherwise name the producing type (3 min).",
+   "Run plan_check; hand to the lead (1 min)."
   ],
   "done": [
-   "every panel element has a row",
+   "header names unit, pdf_sha, registry_sha",
+   "every panel element and sound cue has a row",
    "ids unique",
-   "every row names a producer or a reuse id"
+   "every row: valid medium, cite shape, producer XOR approved reuse"
   ],
   "stamp": "asset plan written",
   "fail": [
    "A PDF panel is ambiguous about what is shown: HELD on PDF-APPLY for that panel, never guess the asset."
   ],
-  "version": 2
+  "version": 3
  },
  {
   "id": "ASSET-PACK",
@@ -119,7 +119,7 @@
   ],
   "output": "one producing child per non-reuse plan row (minted in dependency order, each naming its exact input) plus one ASSET-REGISTER per produced asset and one ASSET-PACK-REVIEW last; closes when every plan id is in the registry as approved",
   "est": 6,
-  "review": "children --all-done exits 0 and the jq coverage check proves every plan id is registered; ASSET-PACK-REVIEW (non-maker) is the terminal child",
+  "review": "children --all-done exits 0 and the jq coverage check proves every plan row is covered (produced approved, or reuse approved); ASSET-PACK-REVIEW (non-maker) is the terminal child",
   "fs": "film",
   "std": [
    "visual",
@@ -131,7 +131,7 @@
   "fill": [
    "scope.unit",
    "source=[asset plan @sha, asset registry @sha]",
-   "target_files=[plans/job_instances/]",
+   "target_files=[plans/job_instances/, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
    "resolve={asset_plan, asset_registry, lead_inbox}"
   ],
   "deliv": [
@@ -143,12 +143,12 @@
    {
     "kind": "file",
     "path": "<asset_registry>",
-    "check": "jq -e --slurpfile p <asset_plan> '([$p[0].assets[].id] - [.assets[]|select(.approved==true)|.id])|length==0' <asset_registry>"
+    "check": "jq -e --slurpfile p <asset_plan> '([.assets[]|select(.approved==true)|.id]) as $ok | all($p[0].assets[]; (.reuse // .id) as $want | $ok|index($want))' <asset_registry>"
    },
    {
     "kind": "hq_note",
     "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
-    "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"
    }
   ],
   "start": "Own minutes cover minting and closing only; production is in the children. Close order is explicit: ASSET-PACK-REVIEW is the terminal child; this parent writes nothing to the registry and closes by reading it.",
@@ -163,7 +163,7 @@
   ],
   "done": [
    "every child DONE, ASSET-PACK-REVIEW last",
-   "every plan id registered and approved",
+   "every plan row covered: produced id registered approved, or reuse id approved in the registry",
    "superseded assets left registered; retirement only via AB-RETIRE"
   ],
   "stamp": "unit asset pack complete",
@@ -171,7 +171,7 @@
    "A child ESCALATED: the composite holds naming that child; it never closes around a hole.",
    "Plan changed (PDF sha moved): INVALIDATED, a new ASSET-PLAN first."
   ],
-  "version": 2
+  "version": 3
  },
  {
   "id": "AUD-MUSIC-FIND",

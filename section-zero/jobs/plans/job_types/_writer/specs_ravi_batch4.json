@@ -1,0 +1,250 @@
+[
+ {
+  "id": "BL-LIGHT-CAMERA",
+  "title": "Light one Blender scene and set its camera to the panel",
+  "group": "asset",
+  "sub": "blender",
+  "kind": "atomic",
+  "children": [],
+  "lane": "builder",
+  "tags": [
+   "asset",
+   "blender",
+   "light",
+   "camera"
+  ],
+  "ready": "BL-MODEL and BL-MATERIAL for this scene are DONE and registered AND the asset plan row names the panel, frame size and camera intent AND the visual standards carry image_min_px and image_min_std",
+  "nopick": "model or material not registered approved; the look needs new geometry (BL-MODEL) or a new material (BL-MATERIAL); motion is being set here (that is BL-ANIMATE)",
+  "inputs": [
+   "registered .blend @sha (model + material done)",
+   "asset plan row with panel cite",
+   "visual standards{}"
+  ],
+  "output": "the same .blend with lights and camera set for the scene, one still at frame size proving the look, and a light/camera record naming the blend sha, lens and light setup",
+  "est": 10,
+  "review": "every check passes; a non-maker puts the still beside its panel and scores it out of 10 with a one-line critique; below 8 the reviewer rejects; real 3D depth is the reviewer call (a flat fake passes content, not the eye)",
+  "fs": "film",
+  "std": [
+   "visual",
+   "structure"
+  ],
+  "flow": "PDF->assets",
+  "comp": "scene",
+  "fill": [
+   "scope.asset",
+   "scope.scene",
+   "source=[.blend @sha]",
+   "target_files=[<blend_file>, <still_file>, <lc_record>, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "resolve={blend_file=asset_registry.blend.path, still_file=<video assets dir>/images/<asset_id>-lc.png, lc_record=<video assets dir>/video/<asset_id>.lightcamera.yaml, frame_w=asset_plan.row.frame_w, frame_h=asset_plan.row.frame_h, image_min_w=standards.visual.image_min_px[0], image_min_h=standards.visual.image_min_px[1], image_min_std=standards.visual.image_min_std, lead_inbox}"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "<still_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py dims <still_file> --min-w <image_min_w> --min-h <image_min_h>"
+   },
+   {
+    "kind": "file",
+    "path": "<still_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py content <still_file> --min-std <image_min_std>"
+   },
+   {
+    "kind": "file",
+    "path": "<still_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py aspect <still_file> --w <frame_w> --h <frame_h>"
+   },
+   {
+    "kind": "file",
+    "path": "<lc_record>",
+    "check": "python3 plans/core/jobs/asset_checks.py provenance <lc_record> --require blend_sha,lens_mm,camera,lights"
+   },
+   {
+    "kind": "file",
+    "path": "<lc_record>",
+    "check": "python3 plans/core/jobs/asset_checks.py record-values <lc_record> --numeric lens_mm:10:300"
+   },
+   {
+    "kind": "file",
+    "path": "<lc_record>",
+    "check": "python3 plans/core/jobs/asset_checks.py record-sha <lc_record> blend_sha <blend_file>"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"
+   }
+  ],
+  "start": "Lights and camera only. Geometry, materials and motion belong to their own types; never fix them here.",
+  "context": [
+   "the registered .blend and its registry row",
+   "the plan row and panel",
+   "visual standards"
+  ],
+  "steps": [
+   "Open with --disable-autoexec; read the panel camera intent (2 min).",
+   "Set lights and camera; render one still at frame size, motion blur off (5 min).",
+   "Write the light/camera record; run every check; hand to ASSET-REGISTER (3 min)."
+  ],
+  "done": [
+   "still at frame size and aspect (never stretched)",
+   "still has real content (std)",
+   "record names the blend sha, lens, camera and lights, and the sha matches the real .blend",
+   "no geometry, material or animation changed by this instance"
+  ],
+  "stamp": "scene lit, camera set",
+  "fail": [
+   "Look cannot reach the panel with light/camera alone: HELD naming the BL-MODEL or BL-MATERIAL row it needs; never fake depth with a flat plane."
+  ],
+  "version": 1
+ },
+ {
+  "id": "REV-ROW",
+  "title": "Review one finished job row against its own contract",
+  "group": "review",
+  "sub": "row",
+  "kind": "atomic",
+  "children": [],
+  "lane": "reviewer",
+  "tags": [
+   "review",
+   "row"
+  ],
+  "ready": "a job instance is SUBMITTED (or DONE-unreviewed) with its deliverables in git AND the reviewer is not the maker of that run",
+  "nopick": "the reviewer made or co-made the run; the row is still RUNNING; the review would need a render or a watch (that is REV-FRAME-PROOF or REV-PHONE-WATCH)",
+  "inputs": [
+   "submitted instance @sha",
+   "its type file",
+   "the deliverable files at the submitted sha"
+  ],
+  "output": "one verdict file: effective yes/no, every deliverable check re-run with its exit code, defects named with the fixing type",
+  "est": 8,
+  "review": "the verdict format gate passes; a second non-maker spot-checks one re-run exit code or the pass",
+  "fs": "system",
+  "std": [
+   "structure"
+  ],
+  "flow": "review",
+  "comp": "none",
+  "fill": [
+   "scope.instance",
+   "source=[instance @sha, type file @sha]",
+   "target_files=[plans/hq/reviews/<instance_id>-verdict.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "resolve={reviewed_instance, lead_inbox}"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "plans/hq/reviews/<instance_id>-verdict.md",
+    "check": "bash -c \"grep -Eq '^verdict: (effective|not-effective)$' plans/hq/reviews/<instance_id>-verdict.md && grep -Eq '^check [0-9]+: exit [0-9]+$' plans/hq/reviews/<instance_id>-verdict.md && { grep -q '^verdict: effective$' plans/hq/reviews/<instance_id>-verdict.md || grep -Eq '^defect: .+ fix: [A-Z][A-Z-]+$' plans/hq/reviews/<instance_id>-verdict.md; }\""
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"
+   }
+  ],
+  "start": "Re-run the contract, never trust the claim. A done row whose checks do not re-run clean is not effective.",
+  "context": [
+   "the instance front matter (deliverables, targets, maker_run)",
+   "the type file",
+   "structure standards"
+  ],
+  "steps": [
+   "Record the fresh head sha; confirm reviewer is not the maker (1 min).",
+   "Re-run every deliverable check at the submitted sha; record each exit code (4 min).",
+   "Write verdict effective/not-effective with one defect: line per failure naming the fixing type (3 min)."
+  ],
+  "done": [
+   "every deliverable check re-run with its exit code recorded",
+   "not-effective names at least one defect with its fixing type",
+   "reviewer is not the maker of the run"
+  ],
+  "stamp": "row reviewed",
+  "fail": [
+   "Deliverable missing at the submitted sha: verdict not-effective, defect names the producing type; never review from the working tree."
+  ],
+  "version": 1
+ },
+ {
+  "id": "REV-FRAME-PROOF",
+  "title": "Prove one rendered frame matches its approved still and panel",
+  "group": "review",
+  "sub": "frame",
+  "kind": "atomic",
+  "children": [],
+  "lane": "reviewer",
+  "tags": [
+   "review",
+   "frame",
+   "proof"
+  ],
+  "ready": "a clip or still is registered with its approved reference still AND the plan row names the frame time and panel AND the visual standards carry render_ref_min_ssim and image_min_std",
+  "nopick": "no approved reference still exists (BL-STILL first); the question is motion or story (REV-PHONE-WATCH); the reviewer made the render",
+  "inputs": [
+   "registered clip/still @sha",
+   "approved reference still @sha",
+   "asset plan row",
+   "visual standards{}"
+  ],
+  "output": "one proof file: extracted frame, ssim value, content result, verdict pass/change with defects named",
+  "est": 7,
+  "review": "the proof format gate passes; a second non-maker opens the extracted frame beside the panel",
+  "fs": "film",
+  "std": [
+   "visual",
+   "structure"
+  ],
+  "flow": "review",
+  "comp": "scene",
+  "fill": [
+   "scope.asset",
+   "scope.scene",
+   "source=[clip @sha, reference still @sha]",
+   "target_files=[<proof_file>, <frame_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "resolve={proof_file=<unit_dir>/frame_proof_<asset_id>.md, frame_file=<unit_dir>/frame_<asset_id>.png, clip_file=asset_registry.clip.path, ref_still=asset_registry.still.path, ref_still_at_s=asset_registry.still.frame_s, render_ref_min_ssim=standards.visual.render_ref_min_ssim, image_min_std=standards.visual.image_min_std, lead_inbox}"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "<frame_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py content <frame_file> --min-std <image_min_std>"
+   },
+   {
+    "kind": "file",
+    "path": "<clip_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py ssim <clip_file> <ref_still> --at <ref_still_at_s> --min <render_ref_min_ssim>"
+   },
+   {
+    "kind": "file",
+    "path": "<proof_file>",
+    "check": "bash -c \"grep -Eq '^ssim: [0-9.]+$' <proof_file> && grep -Eq '^verdict: (pass|change)$' <proof_file> && { grep -q '^verdict: pass$' <proof_file> || grep -Eq '^defect: .+ fix: [A-Z][A-Z-]+$' <proof_file>; }\""
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"
+   }
+  ],
+  "start": "One frame, proven. The frame is extracted from the registered file, never re-rendered for the proof.",
+  "context": [
+   "the registered clip and reference still",
+   "the plan row and panel",
+   "visual standards"
+  ],
+  "steps": [
+   "Record the fresh head sha; extract the frame at the still time (2 min).",
+   "Run content and ssim checks; put the frame beside its panel (3 min).",
+   "Write the proof file with ssim value and verdict (2 min)."
+  ],
+  "done": [
+   "frame extracted from the registered file at the named time",
+   "ssim at or above render_ref_min_ssim, value recorded",
+   "change verdict names each defect with its fixing type"
+  ],
+  "stamp": "frame proven",
+  "fail": [
+   "Frame does not resemble the approved still: verdict change, defect names VID-BLENDER-RENDER or BL-LIGHT-CAMERA; never lower the ssim bar to pass."
+  ],
+  "version": 1
+ }
+]
