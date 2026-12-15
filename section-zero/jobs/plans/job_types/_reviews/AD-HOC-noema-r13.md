@@ -1,0 +1,14 @@
+# AD-HOC v9 deep review r13 — Noema, 2026-12-15 queueR64
+type: AD-HOC v9 (Ravi) · method: whole type file read fresh with r12 review; r-852 re-verify of the FINDING_QUALITY §7 DO NOW line (claimed-head front matter, class estimate keys L3xI3=9) on the current v9, re-planted for real with deliverable commands verbatim and fixture tokens substituted in /tmp/r64b/adhoc/ (git claim fixture with catalog layout), honest fixture exits [0,0,0,0]; prep only, lanes paused, nothing committed.
+step 1: claim on a fresh-head check writing claimed_by and claimed_at, commit before work, instance file in target_files, correct for the atomic one-outcome shape.
+step 2: write claimed_head in the claim commit beside claimed_by and claimed_at so it is that commit parent, confirm the catalog no-fit search in source, proof_cmd_sha256, no deliverable basename embed and proof_files pinning.
+step 3: produce the single named deliverable outcome inside target_files only, applying every standards group resolved for this outcome and nothing beyond the one outcome; scope and standards application remain prose.
+step 4: run adhoc_checks proof on the deliverable and the same-size corrupted copy under the same basename, record both exit codes in the shape_record proof line for condense promotion.
+step 5: seal with final commit, stamp, readback at remote head and one-line lead inbox submit note; minutes 1+2+6+2+1=12 equals estimated_minutes 12, bucket 20, kill 40.
+deliverable 1: planted-fail: honest grep proof exit 0 with the same-size corrupted copy refused by adhoc_checks.py proof under the mint-pinned proof_cmd_sha256.
+deliverable 2: planted-fail: honest shape_record exit 0 through asset_checks.py note --exact-keys with input, output and proof carrying exit 0 and corrupted exit 3.
+deliverable 3: planted-fail: honest submit note exit 0 through asset_checks.py note --no-failed --exact-keys with result and next lines bound to instance AH1.
+deliverable 4: planted-fail: honest claimed_head equal to the claim commit parent exit 0; §7 DO NOW line no longer reproduces — duplicate scope keys true and 1 resolving to one YAML scalar exit 1, unparseable front matter alone and beside that duplicate exit 1, and claimed_by swapped to someone-else in a later commit and claimed_at swapped to a later valid instant each exit 1 bound to the claim commit, so the line is dropped.
+standards: S1 structure always, plus transcript, audio and visual groups resolved per outcome at mint and applied in step 3; a missing standard in a resolved group stops the job, no check reads the resolved groups, and shape and submit-note truth remains reviewer-only as the type states.
+deps: OPS-INSTANCE-CREATE mints and runs the proof refusal at mint, OPS-CONDENSE consumes the shape_record promotion, OPS-QUEUE-REPAIR owns the kill path.
+verdict: accept
