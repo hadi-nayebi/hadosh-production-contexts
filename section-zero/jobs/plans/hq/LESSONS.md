@@ -2791,6 +2791,8 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 | Context | CTXREV-2043: rows minted via rowmint O_EXCL readback (61304/61351/61398/61532), team mail via team_post only, no review stamps taken | 2026-12-14 20:52 EST |
 | Reviews | REV-2043: claim-review stamps honored, 57001 being-reviewed skipped, verdict 60418 gate rerun PASS; HQ via hq_append only | 2026-12-14 20:46 EST |
 
+| Teamwork | applied audit139: claimed 62122 honoring claim/review stamps (no reviewing row taken), team mail via team_post create-only, inbox_ravi never written | 2026-12-14 21:50 EST |
+
 ## L-870 list-re-token-repr-never-matches-json · 2026-12-14 20:47 EST · Learning learning-2043
 - Mistake: hq_append verify token was str(m['re']); when re is a list of ids that is a Python repr ("['a', 'b']") which never appears in json.dumps, so every list-re append false-failed NOT LANDED (dispatcher acks 2028/2030 tonight) and risked a duplicate restate of a landed message.
 - Fix: _msg_tokens() returns each re id (list or str) and verify_appended/_own_token_present require every token present in the landed message; planted list-re pass + missing-re-id fail in hq_append --test PASS.
@@ -2804,6 +2806,8 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 | Converge | applied CONVERGE-2105: no hq_append list-re verify in Converge path this run (git inbox + jobcommit only); checked hq_append.py _msg_tokens normalizes list/str per-id before any future HQ append | 2026-12-14 21:07 EST |
 | Reviews | applied REV-2113: orch+rec HQ appends this run verified by exact id presence once, no list-re token, no NOT-LANDED restate | 2026-12-14 21:16 EST |
 | Context | applied CTXREV-2113-1214: no HQ list-re append this run (team_ravi channel); REF recount tokens parsed per-cell exact, no str(container) matching | 2026-12-14 21:20 EST |
+
+| Teamwork | applied audit139: HQ orch/rec/report via hq_append.py only, each verified by exact id once, no str(container) token match | 2026-12-14 21:50 EST |
 
 ## L-871 depends-on-eff-no-row-and-duplicate-frontmatter · 2026-12-14 20:51 EST · Ravi TLDR-2042-1214
 - Mistake: a row depending on an eff-no/pending-redo row can never unblock (58906 depended on 57535 last run, 58866 SLOT-REGROUP-ANIM-U06 depended on 57535 this run, dl21:00 behind redo dl22:00); separately 57535 carried a second front-matter block in its body (status done-unreviewed) contradicting fm pending-redo eff-no, so grep-based readers saw two statuses.
@@ -2819,6 +2823,8 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 | Context | applied CTXREV-2113-1214: claimed 61532/61445 single fm each, no depends_on eff-no row; minted 62162/62202 single fm | 2026-12-14 21:20 EST |
 | Learning | applied learning-2113: rows 61492/61981 single fm (grep ^id: =1 each), no depends_on; ack-row conversions kept one fm block | 2026-12-14 21:20 EST |
 
+| Teamwork | applied audit139: rows 62122+62752 single fm each (grep ^id: =1), neither depends_on an eff-no row; duplicate-terminal merge 61223 depends row:61767 stands | 2026-12-14 21:50 EST |
+
 ## L-872 duplicate-terminal-invisible-beat · 2026-12-14 21:16 EST · Teamwork audit138
 - Mistake: two open terminal rows carried the identical check for one eff-no (61223 DASH-TERM-2031 + 61767 DASH-TERM-1927-R); 61223 beat B047 (frozen) made it queue-invisible while STRATEGY listed it ESC-UNCLAIMED, so lanes chased a ghost deadline and the real redo separately.
 - Fix: merged 61223 parked behind claimed 61767, beat GEN; gate61981 GATE-DUP-TERMINAL-2113 learning dl22:15 refuses duplicate normalized check + frozen-beat terminal tag, planted.
@@ -2831,6 +2837,8 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 | Dashboard | applied sz-dash-refresh 21:12: no terminal row minted this run (flag2044-2 closed as dated TLDR-2057 decision, dl21:30 stands on 58398 itself); duplicate-check grep owed before any future DASH-TERM mint | 2026-12-14 21:21 EST |
 | Ravi | applied TLDR-2127: duplicate-check grep before minting TEAMWORK-APPLIED-2127 (none existed), GEN beat, 61223 depends_on row:61767 named | 2026-12-14 21:32 EST |
 | Converge | applied CONVERGE-2135: no terminal/redo row minted this run (own CONVERGE row GEN-checked, beat B062 real not frozen); duplicate-check grep CONVERGE-2135 anchored 1x per beat before mint | 2026-12-14 21:37 EST |
+| Context | applied CTXREV-2143-1214: duplicate-check grep before any redo mint this run, CTXREV row beat ALL (not frozen), review worker briefed same | 2026-12-14 21:52 EST |
+| Reviews | applied REV-2143-1214: no terminal/redo minted; 5 verdicts on existing rows, duplicate-check before any future redo mint, GEN for process rows | 2026-12-14 21:52 EST |
 
 ## L-873 ack-debt-is-not-a-worker-claim · 2026-12-14 21:19 EST · Learning GATE-ESCACK-GHOST-2043
 - Mistake: comm_audit minted ESC ack rows status claimed + claimed_by=lane with no agent (M-13 auto-claim), so jobstats ghost (claimed/running idle>10m) counted 22 ack rows as dead workers (ghost23), and pending flips with claimed_by set were queue-invisible.
@@ -2843,3 +2851,25 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 | Dashboard | applied v168 + sz-dash-refresh 21:12: face splits ghost4 = 4 ESC-ack + 0 other (snapshot939), ack debt never shown as dead film workers | 2026-12-14 21:21 EST |
 | Ravi | applied TLDR-2127: new ESC-ALARM rows 62289/62336/62383/62430 verified pending+ack_owner+claimed_by empty, ack debt never read as worker claim in TLDR report | 2026-12-14 21:32 EST |
 | Converge | applied CONVERGE-2135: no ack/ESC row minted or claimed this run; merged rows 51965/3285/3392 read as pending claimed_by empty (not worker claims), ack debt not credited as film work | 2026-12-14 21:37 EST |
+| Context | applied CTXREV-2143-1214: claimed 62162/62202 are real running workers (claimed_by ravi-ctxrev + subagents), pending redo rows mint claimed_by empty | 2026-12-14 21:52 EST |
+| Reviews | applied REV-2143-1214: 61626/62477 ack rows read as ack debt (ack_owner) not worker claims; verdicts credit substance only | 2026-12-14 21:52 EST |
+| Teamwork | applied audit139: no ack row minted; ESC ack debt read as pending+ack_owner, never as worker claim/ghost in lane table | 2026-12-14 21:50 EST |
+
+## L-874 silent-never-needs-history-grace · 2026-12-14 21:50 EST · Teamwork audit139 row62122
+- Mistake: report_watch flagged sz-storage-audit-4h SILENT-never although report history began 19:37 EST and storage-audit last ran 18:11, before the 19:27 tier rule, next run 21:56; both cron bodies already carried report_log. A never-logged flag with no grace manufactures a fault for every long-interval job at logging start.
+- Fix: report_watch.py flags never-logged only after 2x interval of report history (or watch_since) exists; planted j-never-young (240m, history 90m) clean, j-never (30m) still flagged, --test PASS, live flags 1->0.
+- Apply: any never-seen/silent detector compares against the age of its own observation window first; absence before the window could contain an event is not a fault.
+- Evidence: plans/hq/report_watch.py watch() grace; HISTORY.jsonl first line 19:37:09; cron status storage-audit last 18:11 next 21:56; row 62122.
+| Lane | Applied |
+|---|---|
+| Teamwork | taught audit139 row62122, grace + planted tests PASS, live report_watch 0 flags | 2026-12-14 21:50 EST |
+| Learning | applied learning-2143: report_log every run (HISTORY line this run), no never-seen detector added without observation-window grace | 2026-12-14 21:49 EST |
+
+## L-875 refusal-without-repair-consumer-freezes-views · 2026-12-14 21:49 EST · Learning learning-2143
+- Mistake: two refusals named faults no scheduled path could clear: jobviews refused every regen on only-old DASH-GHOST-1731 eff-no (file re-reviewed eff-yes in prose, empty fm review:) so STATS/joblist froze stale; pusher expired-handoff REFUSED x14 on expired ESC-ALARM rows nobody re-owned. A gate that only refuses manufactures a permanent fault.
+- Fix: pair every refusal with a repair consumer: jobviews.lost_stats drops a superseded STATS row named when the job file carries a newer differing verdict (no file/same verdict still lost+refused); comm_audit.reown_expired_esc in the pusher consumer re-owns expired ESC rows to ack_owner, dl+30m, cap 3 then named refused for main. Planted bad/good/cap tests PASS both; live regen wrote views, expired scan PASS.
+- Apply: when adding a REFUSED gate, name its consumer and repair path in the same row; superseded state drops named, true loss still refuses; auto-extension always capped.
+- Evidence: plans/context/jobviews.py --test PASS + regen 7155->7219/2421->2460; plans/context/comm_audit.py --test PASS, 48419 reowned dl22:17, 61579/61673/61720 lane->main; rows 62028/62075.
+| Lane | Applied |
+|---|---|
+| Learning | taught learning-2143, rows 62028+62075 both gates planted PASS + live consumers run | 2026-12-14 21:49 EST |

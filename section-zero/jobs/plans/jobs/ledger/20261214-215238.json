@@ -1,0 +1,84 @@
+[
+ {
+  "job_id": "SLOT-PORTAL-HALO-U06",
+  "author": "ravi",
+  "files": [
+   "context/reports/REVIEW-ATOM-B071-1-X.md",
+   "context/reports/REVIEW-DASH-NOEMA-OVERFLOW-1632-R.md",
+   "context/reports/REVIEW-ESC-ALARM-TEAMWORK-ORCH-20261214-2016BB.md",
+   "context/reports/REVIEW-ESC-CLAIMED-PASTDL-DASH-NOEMA-OVERFLOW-1632-R.md",
+   "context/reports/REVIEW-SLOT-PORTAL-HALO-U06.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 66,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "REVIEW-ATOM-B071-1-X.md": [
+    0,
+    388
+   ],
+   "REVIEW-DASH-NOEMA-OVERFLOW-1632-R.md": [
+    0,
+    313
+   ],
+   "REVIEW-ESC-ALARM-TEAMWORK-ORCH-20261214-2016BB.md": [
+    0,
+    378
+   ],
+   "REVIEW-ESC-CLAIMED-PASTDL-DASH-NOEMA-OVERFLOW-1632-R.md": [
+    0,
+    297
+   ],
+   "REVIEW-SLOT-PORTAL-HALO-U06.md": [
+    0,
+    401
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review 61626 56479 62477 32724 58946 (REV-2143-1214)",
+  "enqueued_at": 1797302886.0002592
+ },
+ {
+  "job_id": "SYNC-MERGE-2152",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/18812.md",
+   "jobs/ctx/58906.md",
+   "jobs/ctx/62289.md",
+   "jobs/ctx/62430.md",
+   "jobs/ctx/62840.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 10 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2152",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-07/compose_u07_v7_offfix.py",
+   "context/units/unit-07/desc_v7.json",
+   "hq/TEAMWORK_AUDIT.md",
+   "hq/team_ravi/learning-20261214-2149-2__learning__2149.md",
+   "hq/team_ravi/learning-20261214-2149__learning__2149.md",
+   "hq/team_ravi/teamwork-20261214-2148-2__teamwork__2148.md",
+   "hq/team_ravi/teamwork-20261214-2148__teamwork__2148.md",
+   "hq/team_ravi/tldr-20261214-2149__tldr__2149.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 1064,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 9 drifted text files"
+ }
+]
