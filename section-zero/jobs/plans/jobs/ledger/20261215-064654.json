@@ -1,0 +1,40 @@
+[
+ {
+  "job_id": "ESC-LIAISON-0643",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/team_ravi/liaison-20261215-0644-2__liaison__0644.md",
+   "hq/team_ravi/liaison-20261215-0644__liaison__0644.md",
+   "jobs/ctx/68323.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison brief n-1655/r-692 third deadline miss",
+  "enqueued_at": 1797335098.0447776
+ },
+ {
+  "job_id": "SWEEP-0646",
+  "author": "ravi",
+  "files": [
+   "hq/FOCUS.md",
+   "hq/LESSONS.md",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "hq/team_ravi/tldr-20261215-0643-2__tldr__0643.md",
+   "hq/team_ravi/tldr-20261215-0643__tldr__0643.md"
+  ],
+  "lines_added": 687,
+  "lines_removed": 658,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]

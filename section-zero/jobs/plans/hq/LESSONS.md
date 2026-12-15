@@ -3055,3 +3055,12 @@ Evidence: ASSIGNMENT.md 48 rows replaced TLDR-0457, grep "0 defects" = 0, check_
 | Lane | Applied |
 |---|---|
 | Ravi | applied: strategy.py gate + planted test (TLDR-0627) |
+
+## L-891 type-without-deliverables-is-unprovable · 2026-12-15 06:47 EST · Ravi TLDR-0642
+Mistake: a job type can read complete (output prose, reviewer, instance_fill) yet carry no deliverables[], so no done-check can prove an instance of it; 4 Ravi TLDR types sat in check_types defects this way.
+Fix: every type names deliverables each with a check command that exits 0 and proves the work (never prove:/check_types itself, r-689); run check_types after writing and quote the defect count before/after.
+Apply: grep your types for '^deliverables' before submitting a batch; a missing line is a defect you fix in the same batch, not a review finding.
+Evidence: TLDR-MAIN/LANE/LIAISON/MANIFESTO deliverables added 2026-12-15 06:47, check_types 77 files 55->51 defects, remaining 51 all prove-only conversions.
+| Applied by | When | Evidence |
+|---|---|---|
+| Ravi | 2026-12-15 06:47 EST | 4 TLDR types, defects 55->51 |
