@@ -8,8 +8,8 @@ status: draft-for-review
 kind: atomic
 children: []
 owner: lane
-default_lane: dispatcher
-side_chats: ["dispatcher", "context", "learning"]
+default_lane: builder
+side_chats: ["builder"]  # role; each lead's lanes.yaml maps roles to its own side chats
 filter_tags: ["json", "container", "beat", "atomic", "transcript-ready"]
 ready_when: "unit file exists AND the unit's beat map at transcript lock"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
@@ -23,6 +23,7 @@ reviewer: "non-maker"
 review_method: "non-maker: beat ids and order equal the beat map exactly; check_all exit 0; empty-play passes"
 film_or_system: film
 skills_to_load: []
+standards_groups: ["structure"]
 instance_fill: ["scope.unit", "target_files=[unit-NN.json]", "may_create_paths=[/beats/*]", "source=[unit file @sha, TRANSCRIPT_LOCKED @sha]"]
 written_by: Ravi
 reviewed_by: ""
