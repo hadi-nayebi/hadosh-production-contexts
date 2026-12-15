@@ -1,0 +1,73 @@
+[
+ {
+  "job_id": "ESC-CLAIMED-PASTDL-ESC-ALARM-LIAISON-ESC-1913-1214",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/60800.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "row60800 needs-main blocker: no main ack for ESC-ALARM-LIAISON-ESC-1913-1214, flipped pending claimed_by cleared",
+  "enqueued_at": 1797302721.4544716
+ },
+ {
+  "job_id": "ESC-CLAIMED-PASTDL-ESC-ALARM-REVIEWS-20261214-1818",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/60894.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "row60894 checked not acked: src59755 superseded substance-not-acked, HQ 0 hits ESC id, needs-main blocker, pending claimed_by cleared",
+  "enqueued_at": 1797302776.586191
+ },
+ {
+  "job_id": "SYNC-MERGE-2147",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/53088.md",
+   "jobs/ctx/59567.md",
+   "jobs/ctx/60847.md",
+   "jobs/ctx/60941.md",
+   "jobs/ctx/61579.md",
+   "jobs/ctx/61673.md",
+   "jobs/ctx/61720.md",
+   "jobs/ctx/62122.md",
+   "jobs/ctx/62162.md",
+   "jobs/ctx/62202.md",
+   "jobs/ctx/62752.md"
+  ],
+  "lines_added": 61,
+  "lines_removed": 35,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 19 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2147",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 742,
+  "lines_removed": 723,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
