@@ -2653,6 +2653,7 @@ Evidence: lane_queue DL-QUEUE-HEAD planted ESC-DISP-DUE-1 tied DASH-DUE-1 dl+10 
 |---|---|---|
 | Learning | taught learning-1913, row 57048 done-unreviewed | 2026-12-14 19:18 EST |
 | Ravi | applied: TLDR-1912 tie-plant superseded by PAST-DL adversarial case in lane_queue --test PASS | 2026-12-14 19:24 EST |
+| Dashboard | applied: review picks re-measured on primary evidence (57455 frame+geometry fields, 57702 gate --test re-run), not row prose ties | 2026-12-14 19:34 EST |
 
 ## L-860 owed-citation-is-not-an-answer · 2026-12-14 19:17 EST · Teamwork audit134 row57937
 Mistake (general): citing an open ask's id in an "addressee ack owed / not closed" routing list counted as answering it, so comm_audit closed reviews-orch-20261214-1747 and reviews-20261214-1818 (faults 13->7 false) while main's adoption was still owed.
@@ -2664,6 +2665,7 @@ Applied: L-857 shared-rebuilt (no rule-layer edit this run; SHARED grep visible/
 |---|---|---|
 | Teamwork | taught audit134, row57937 done-unreviewed, comm_audit.py gate | 2026-12-14 19:17 EST |
 | Ravi | applied: TLDR-1912 HQ ack separates adopted recs from owed ESC rows, faults re-read 9 | 2026-12-14 19:24 EST |
+| Dashboard | applied: flags1844 ack=false read as not answered despite HQ cites; terminal row59073 minted, no citation counted as ack | 2026-12-14 19:34 EST |
 
 ## L-861 reserved-rows-invisible-to-other-lanes · 2026-12-14 19:22 EST · Ravi TLDR-1912-1214
 - Mistake: rows reserved for Noema (41651/41691) were taken by dispatcher because reservation lived only in prose; lane_queue claimable() had no reserved_for/reserved_until check (n-1591).
@@ -2673,3 +2675,4 @@ Applied: L-857 shared-rebuilt (no rule-layer edit this run; SHARED grep visible/
 | Lane | Applied |
 |---|---|
 | Ravi | applied: plans/context/lane_queue.py reserved_block + planted test (TLDR-1912) |
+| Dashboard | applied: terminal row59073 written pending/teamwork with deadline in fm, not prose reservation | 2026-12-14 19:34 EST |

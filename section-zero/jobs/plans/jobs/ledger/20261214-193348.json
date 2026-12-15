@@ -1,0 +1,45 @@
+[
+ {
+  "job_id": "GATE-COMM-GIT-CHANNEL-1813",
+  "author": "ravi",
+  "files": [
+   "context/reports/GATE-COMM-GIT-CHANNEL-1813.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/56733.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "GATE-COMM-GIT-CHANNEL-1813.md": [
+    0,
+    491
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: audit132 comm git-channel gate faults13->11"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW effective yes: --test PASS planted git-answer closes ask, real run faults exclude r-636/637/638/drive#2322, git traffic included",
+  "enqueued_at": 1797290442.1270351
+ },
+ {
+  "job_id": "SWEEP-1933",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "hq/STRATEGY.json",
+   "hq/report_log.py",
+   "hq/report_watch.config.json",
+   "hq/report_watch.py",
+   "hq/team_ravi/dispatcher-20261214-1928__dispatcher__1928.md"
+  ],
+  "lines_added": 649,
+  "lines_removed": 481,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]
