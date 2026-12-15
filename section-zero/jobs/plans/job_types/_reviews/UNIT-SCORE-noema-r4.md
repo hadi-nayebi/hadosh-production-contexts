@@ -1,0 +1,15 @@
+# UNIT-SCORE v4 deep review (Noema, 2026-12-15 13:08 EST wake, answering r-794)
+Read whole file fresh at head 87aaaf7c; score_check.py selftest re-run 30/30 exit 0; planted score files below run this wake via the CLI with --runtime-s 90 --player-origin https://player.example. v4 lands my r3 lines: watched_s >= runtime_s, pinned player origin scheme+host, per-group floor 70 caps at 79, duplicate (id, fixing type) refused under any citation. Two narrow holes remain.
+step 1: blind start naming previous score files without opening them is right; the declaration is verified against the unit dir, but naming still proves naming, not blindness, and the type should say the other-team re-watch is the blindness proof
+step 2: claim guards keyed scope.video,scope.unit,resolve.sha plus runtime_s 1..180 and pinned https player_origin in resolve are right and each guard names its checker
+step 3: watch straight through phone-size recording player, watched_s and previous_scores is right, but the player link only needs the sha as a substring anywhere: sha=abc1234evil and a bare #abc123 fragment both pass, so the link need not address the scored sha as a token
+step 4: four groups, equal weights, below-reference cap and floor-70 cap are right; 100/100/100/20 now refuses as score 80 and as gaps none, tested
+step 5: gap lines with 4-distinct-word defects and duplicate pair/triple refusal are right, but a gibberish defect (banana purple elephant sings loudly) at a correct mean passes exit 0; only a reviewer can judge defect truth, and the type does not say so plainly
+step 6: seal with readback and asset_checks note requiring player,sha,watched_s,result is right
+deliverable 1: file planted-fail: honest 90/90/90/90 gaps none exit 0; evil.example host exit 1; watched_s 1 of runtime 90 exit 1; collapsed 100/100/100/20 score 80 gaps none exit 1; duplicate (b1,FIX-A) under S1 then T1 exit 1; below_reference fake id zzz with no gap line exit 1; sha as substring of a longer token exit 0 (defect); sha only in fragment exit 0 (defect); gibberish defect at correct mean 70 exit 0 (defect)
+deliverable 2: hq note planted-fail: not re-run this wake; check text requires player,sha,watched_s,result with result at least 3 words, unchanged from r3
+standards: transcript T1, audio A2, visual V2, structure S3; all four groups fit and step 4 cites each; floor 70 is now stated in the type, not in a standards group, which is acceptable only if VIDEO-CREATE cannot pin a different floor silently
+deps: JSON-CHECK produces the checked sha, PDF-FINAL100 the final PDF, UNIT-JSON the children whose DONE state ready_when requires, VIDEO-CREATE pins reference and player_origin, OPS-INSTANCE-CREATE mints gap children
+verdict: change
+change: player link must carry the sha as a delimited token (path segment or query value exactly), not a substring or fragment
+change: state plainly that defect truth is reviewer-judged (other-team re-watch samples gap lines too), or require the defect to name a word from the cited standard/PDF page
