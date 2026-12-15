@@ -22,6 +22,7 @@ kill_at_minutes: 10
 reviewer: "non-maker"
 review_method: "Ravi-main reads the lane report and lifecycle numbers each orchestrator wake; report_watch flags silent or identical lane reports"
 film_or_system: system
+standards_groups: [structure]
 skills_to_load: []
 instance_fill: ["scope: lane", "target_files=[the claimed instance's files]", "source=[claimed instance @sha]"]
 written_by: Ravi
