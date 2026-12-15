@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "SYNC-MERGE-2238",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/59567.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 24,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2239",
+  "author": "ravi",
+  "files": [
+   "context/comm_audit.py",
+   "context/units/unit-07/out/boxes_v7.json",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.md",
+   "hq/team_ravi/tldr-20261214-2234__tldr__2234.md",
+   "hq/team_ravi/tldr-20261214-2235__tldr__2235.md"
+  ],
+  "lines_added": 761,
+  "lines_removed": 364,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]

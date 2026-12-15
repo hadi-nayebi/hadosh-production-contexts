@@ -449,8 +449,8 @@ def esc_claimed_past_dl(rows, msgs, now):
         if not dl or now <= dl:
             continue
         rid = str(row.get('id') or '')
-        if not rid or rid.startswith('ESC-CLAIMED-PASTDL-'):
-            continue  # TLDR-2157: an escalation of an escalation recurses (id grows each cycle, 21:58 x22 minted); the parent ack row is the debt
+        if not rid or rid.startswith('ESC-CLAIMED-PASTDL-') or rid.startswith('ESC-ALARM-'):
+            continue  # TLDR-2157 + TLDR-2227: an escalation of an escalation recurses (21:58 x22; 22:28 row64731 about ESC-ALARM-REVIEWS-REC-1543); the ESC-ALARM row itself is the ack debt, reown consumer (62028) re-dates it
         idpat = re.compile(r'(?<![\w-])' + re.escape(rid) + r'(?![\w])')
         lane_ = str(row.get('lane') or row.get('claimed_by') or '')
         acked = any(idpat.search(cited_text(m)) and
@@ -787,6 +787,8 @@ def selftest():
              dict(id='ESC-D', row=4, family='ESC', status='done', lane='main',
                   claimed_by='main', deadline='2026-12-13 11:10 EST'),
              dict(id='ESC-CLAIMED-PASTDL-ESC-A', row=5, family='ESC', status='pending', lane='main',
+                  claimed_by='', deadline='2026-12-13 11:10 EST'),
+             dict(id='ESC-ALARM-OLD-1', row=6, family='ESC', status='pending', lane='main',
                   claimed_by='', deadline='2026-12-13 11:10 EST')]
     _msgs = [dict(src='x', i=0, id='ack-9', frm='reviews', to='main', kind='ack',
                   re='ESC-C', body='on ESC-C', at=t0)]
