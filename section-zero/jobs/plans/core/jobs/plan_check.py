@@ -590,6 +590,26 @@ def selftest():
     open(job, "w").write(_honest_job)
     t(claimed_head_error(job, hb) is None,
       "honest claimed_head accepted after capitalisation plants (r13)")
+    for _variant in ("- claimed_head: " + "f" * 40,
+                     "**claimed_head**: " + "f" * 40,
+                     "**claimed_head:** " + "f" * 40,
+                     "| claimed_head | " + "f" * 40 + " |",
+                     "> claimed_by: mallory",
+                     "- [ ] claimed_head: " + "f" * 40,
+                     "`claimed_head`: " + "f" * 40,
+                     "`claimed_head: " + "f" * 40 + "`",
+                     "claimed-head: " + "f" * 40,
+                     "claimed-by: mallory",
+                     "claimed\u200b_head: " + "f" * 40,
+                     "\u200bclaimed_by: mallory",
+                     "claimed_at\u200b: banana"):
+        open(job, "w").write(_honest_job.replace(
+            "---\n", "---\n" + _variant + "\n", 1))
+        t(claimed_head_error(job, hb) is not None,
+          f"markdown/zero-width bound-key variant {_variant[:24]!r} refused (r14)")
+    open(job, "w").write(_honest_job)
+    t(claimed_head_error(job, hb) is None,
+      "honest claimed_head accepted after markdown variant plants (r14)")
     open(note, "w").write("instance: I1\nrows: 2\n# rows: 999\n"
                           "# result: FAILED nothing planned\n"
                           "# instance: WRONG\nresult: plan written ok\n")
@@ -597,6 +617,19 @@ def selftest():
       "heading # rows: 999 beside bound rows refused (r12)")
     open(note, "w").write("instance: I1\nrows: 2\nresult: plan written ok\n")
     t(note_rows(note, 2) is None, "honest note rows accepted after heading plant (r12)")
+    _honest_note = "instance: I1\nrows: 2\nresult: plan written ok\n"
+    for _extra in ("ro\u200bws: 999\n", "\u200brows: 999\n",
+                   "result\u200b: FAILED nothing planned\n",
+                   "inst\u200bance: WRONG\n",
+                   "[rows](x): 999\n",
+                   "[result](x): FAILED nothing planned\n",
+                   "[instance](x): WRONG\n"):
+        open(note, "w").write(_honest_note + _extra)
+        t(note_rows(note, 2) is not None,
+          f"zero-width/link note variant {_extra.strip()[:24]!r} refused (r14)")
+    open(note, "w").write(_honest_note)
+    t(note_rows(note, 2) is None,
+      "honest note accepted after zero-width/link plants (r14)")
     _chair = {"id": "c1", "medium": "image", "role": "chair", "cite": "p1.1",
               "producer": "IMG-GENERATE", "occurrence": None}
     t(check(dict(base, assets=[_chair,
@@ -612,8 +645,8 @@ def selftest():
                 "role": "voice", "cite": "cue:B1", "producer": prod}]),
                 reg, catalog_ids(d)) is not None,
           f"plan row producer {prod} refused, pack never takes it (r12)")
-    print(f"plan_check selftest {ok}/105")
-    return 0 if ok == 105 else 3
+    print(f"plan_check selftest {ok}/127")
+    return 0 if ok == 127 else 3
 
 
 def note_rows(path, n):
@@ -626,12 +659,27 @@ def note_rows(path, n):
         return f"note rows line {rows!r} != exactly 'rows: {n}'"
     # r12: a heading/capitalised/indented rows line beside the bound one
     # ("# rows: 999") was ignored while a human reads two counts.
+    # r14 (prior r13-2): zero-width and link-form rows/result/instance
+    # lines beside the bound honest note were ignored by this parser
+    # too. One exact plain line per bound key; every other spelling
+    # (zero-width stripped before matching, [key](url) link form,
+    # markdown wrappers) is a contradictory second claim.
+    seen = set()
     for x in lines:
-        if x == f"rows: {n}":
+        exact = re.match(r"^(rows|result|instance): ", x)
+        if exact and exact.group(1) not in seen:
+            seen.add(exact.group(1))
             continue
-        if re.match(r"^\s*(?:#{1,6}\s+|[-*+]\s+|>\s*)?\**rows\**\s*[:=]",
-                    x, re.I):
-            return f"note carries a contradictory variant rows line {x!r}"
+        clean = re.sub(r"[\u200b\u200c\u200d\ufeff\u00ad]", "", x)
+        if re.match(
+                r"^\s*(?:>\s*)*(?:#{1,6}\s+)?"
+                r"(?:[-*+]\s+(?:\[[ xX]\]\s+)?|\[[ xX]\]\s+|\|\s*)?\s*"
+                r"(?:\*\*|__|~~|\*|_|`|\"|')?\[?"
+                r"(rows|result|instance)"
+                r"(?:\]\([^)]*\)|\]\[[^\]]*\])?"
+                r"(?:\*\*|__|~~|\*|_|`|\"|')?\s*[:=|]",
+                clean, re.I):
+            return f"note carries a contradictory variant bound-key line {x!r}"
     return None
 
 
@@ -675,11 +723,21 @@ def _front_matter_text(text):
         # r12: capitalised/indented/heading bound-key lines beside the
         # bound ones (Claimed_head: <fake>, indented claimed_by: mallory)
         # were ignored; any variant spelling of a bound key poisons it.
-        v = re.match(r"^\s*(?:#{1,6}\s+)?[\"']?"
-                     r"(claimed_by|claimed_at|claimed_head)[\"']?\s*[:=]",
-                     x, re.I)
+        # r14 (prior r13-1): bullet, bold, table, blockquote, checkbox,
+        # code-span, hyphenated and zero-width bound-key lines beside
+        # the bound ones were still ignored. Strip zero-width/format
+        # chars, then match every markdown wrapper around the key.
+        clean = re.sub(r"[\u200b\u200c\u200d\ufeff\u00ad]", "", x)
+        v = re.match(
+            r"^\s*(?:>\s*)*(?:#{1,6}\s+)?"
+            r"(?:[-*+]\s+(?:\[[ xX]\]\s+)?|\[[ xX]\]\s+|\|\s*)?\s*"
+            r"(?:\*\*|__|~~|\*|_|`|\"|')?"
+            r"(claimed[-_](?:by|at|head))"
+            r"(?:\*\*|__|~~|\*|_|`|\"|')?\s*[:=|]",
+            clean, re.I)
         if v:
-            fm[v.group(1).casefold()] = None
+            fm["claimed_" + v.group(1).casefold().rsplit("-", 1)[-1]
+               .rsplit("_", 1)[-1]] = None
     return None
 
 

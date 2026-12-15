@@ -1,0 +1,49 @@
+[
+ {
+  "job_id": "MANIFESTO-1800-1215",
+  "author": "ravi",
+  "files": [
+   "context/reports/MANIFESTO-1800-1215.md",
+   "hq/TIME_LEDGER_HISTORY.jsonl",
+   "hq/team_ravi/manifesto-20261215-1808__manifesto__1808.md",
+   "jobs/ctx/MANIFESTO-1800-1215.md",
+   "manifesto/20261215-18.md"
+  ],
+  "deletes": [],
+  "lines_added": 62,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "MANIFESTO-1800-1215.md": [
+    0,
+    156
+   ]
+  },
+  "steps": [
+   "report/pending: manifesto 18:00"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 18:00 done",
+  "enqueued_at": 1797376116.584212
+ },
+ {
+  "job_id": "TLDR-1755w6",
+  "author": "ravi",
+  "files": [
+   "core/jobs/plan_check.py",
+   "job_types/_claims/locks/ASSET-PLAN.fix.v15.lock",
+   "job_types/_writer/specs_ravi_asset-plan_fix1755w6_r14.json",
+   "job_types/asset/ASSET-PLAN.md",
+   "jobs/ctx/TLDR-1755w6.md"
+  ],
+  "deletes": [],
+  "lines_added": 166,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "note",
+  "status": "done",
+  "what": "ASSET-PLAN v16 owner fix r14 prior lines: markdown/zero-width bound keys, zero-width/link note keys, trailing-negated result",
+  "enqueued_at": 1797376151.9596171
+ }
+]
