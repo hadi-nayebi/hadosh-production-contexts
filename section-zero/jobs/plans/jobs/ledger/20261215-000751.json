@@ -1,0 +1,133 @@
+[
+ {
+  "job_id": "PLAN-ATOMIC-GATE-2342",
+  "author": "ravi",
+  "files": [
+   "context/plan_atomic_check.py",
+   "context/reports/PLAN-ATOMIC-GATE-2342.md"
+  ],
+  "lines_added": 151,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "PLAN-ATOMIC-GATE-2342.md": [
+    0,
+    903
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "plan_atomic_check.py: refuses plan row >10min own execution or missing target/check/estimate; planted 9/9, own row PASS, planted bad REFUSE exit1",
+  "enqueued_at": 1797311090.1467686
+ },
+ {
+  "job_id": "MANIFESTO-0000-1215",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER_HISTORY.jsonl",
+   "hq/team_ravi/manifesto-20261215-0004-2__manifesto__0004.md",
+   "hq/team_ravi/manifesto-20261215-0004__manifesto__0004.md",
+   "jobs/ctx/67058.md",
+   "manifesto/20261215-00.md"
+  ],
+  "lines_added": 98,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "hourly manifesto",
+  "enqueued_at": 1797311155.4388924
+ },
+ {
+  "job_id": "PLAN-CAT-CONTEXT-2342",
+  "author": "ravi",
+  "files": [
+   "hq/NOEMA_NEXT.md",
+   "hq/team_ravi/tldr-20261215-0005__tldr__0005.md",
+   "jobs/ctx/66804.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-0001 F0 review/closure/park",
+  "enqueued_at": 1797311220.2795224
+ },
+ {
+  "job_id": "PLAN-PDF-PROMPT-2342",
+  "author": "ravi",
+  "files": [
+   "hq/NOEMA_NEXT.md",
+   "hq/team_ravi/tldr-20261215-0005__tldr__0005.md",
+   "jobs/ctx/66844.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-0001 F0 review/closure/park",
+  "enqueued_at": 1797311222.4806
+ },
+ {
+  "job_id": "DASH-F0-THREAD-2344",
+  "author": "ravi",
+  "files": [
+   "context/reports/66557.md",
+   "context/reports/DASH-F0-THREAD-2344.md",
+   "hq/team_ravi/tldr-20261215-0006__tldr__0006.md",
+   "jobs/ctx/66557.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "66557.md": [
+    0,
+    414
+   ],
+   "DASH-F0-THREAD-2344.md": [
+    0,
+    414
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "TLDR-0001 thread started git, email blocker named",
+  "enqueued_at": 1797311255.971445
+ },
+ {
+  "job_id": "SYNC-MERGE-0007",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/59567.md",
+   "jobs/ctx/66390.md",
+   "jobs/ctx/66924.md"
+  ],
+  "lines_added": 16,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0007",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

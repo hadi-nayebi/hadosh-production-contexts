@@ -1,0 +1,4 @@
+# PLAN-ATOMIC-GATE-2342 producer report · 2026-12-15 00:04 EST
+STATS: built plans/context/plan_atomic_check.py (new file); planted self-test 9/9 correct; own row 66884 PASS exit 0; planted bad row REFUSE exit 1.
+CLAIMS: checker refuses (exit 1, reasons printed) a plan row with own execution >10 min, missing target_file, missing check, or no estimate stated (<=10 min unverifiable from silence). Reads job front matter (est_min/target_file/check + aliases), body "<=10 min own execution" fallback, or .json row lists. Planted: good 8 min and exactly-10 min PASS; 25 min, 10.5 min, missing target, missing check, no estimate, empty target/check all REFUSE; own-row shape (body estimate, check text mentioning >10 min) PASS. Row 66884 flipped done-unreviewed. No GitHub/staging/live.
+consumer-check: python3 plans/context/plan_atomic_check.py --self-test -> self-test: 9/9 planted cases correct, exit 0
