@@ -3,7 +3,7 @@ type_id: OPS-DISPATCH
 title: "Fill lanes from the claimable queue to the high-water mark"
 group: ops
 subgroup: dispatch
-version: 4
+version: 5
 status: draft-for-review
 kind: atomic
 children: []
@@ -20,7 +20,7 @@ estimated_minutes: 8
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: "non-maker"
-review_method: "ops_checks dispatch: approved:true plan only, ids only from instances shape honouring plan-row lane, assignment lane = instance lane/default_lane (missing refuses), paused exactly false, finite review-age, capacity 0<=low<=high, strict JSON (NaN/Infinity/duplicate keys refuse), every below-low lane accounted, positive estimates = instance = catalog type estimate, total queue join (duplicate ids/unparseable/claimed bad estimates refuse), extra keys refuse, scope overlap by shared non-empty values; note lane_totals bound to record after_min, duplicate key lines refuse, exact instance= line"
+review_method: "ops_checks dispatch: approved:true plan only, ids only from instances shape honouring plan-row lane, assignment lane = instance lane/default_lane (missing refuses), paused exactly false, finite review-age, capacity 0<=low<=high, strict JSON (NaN/Infinity/duplicate keys refuse), every below-low lane accounted, positive estimates = instance = catalog type estimate, total queue join (duplicate ids/unparseable/claimed bad estimates refuse), extra keys refuse, scope overlap by shared non-empty values; note lane_totals bound to record after_min, duplicate key lines refuse, exact instance= line r5: queue join parses instance front matter strictly (duplicate YAML keys refuse) and normalizes scope values before overlap; an empty, missing or absent catalog directory refuses instead of skipping the catalog estimate join; the queue join is total over the instances directory (non-.md instance files refuse, a .MD file cannot hide claimed work) and the pick gate refuses frozen:true and claimed_by already set on a CLAIMABLE row; the note duplicate key scan tolerates leading whitespace, so leading-space duplicate plan_sha, blockers and instance lines refuse."
 film_or_system: system
 skills_to_load: []
 standards_groups: ["structure"]
@@ -80,10 +80,11 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 - every assignment is named in the pinned plan slice, exists in the queue, is CLAIMABLE, dependencies DONE, not FROZEN, unique, scope-disjoint (empty scope collides without scope_disjoint); invented, absent-from-plan or duplicate instances refused
 - lane in the pinned capacity file, estimate numeric and equal to the instance estimate; string estimates refused
 - per lane before_min equals the CLAIMED/RUNNING minutes ops_checks computes, before under low-water, before+assigned equals after, after at or under high-water and not below it while a fitting dependency-ready claimable instance in the plan remains unassigned; negative before/after, paused true, missing review-age fields and short sha pins refused
+- r5: strict instance front matter (duplicate YAML keys refuse), scope values normalized before overlap, catalog directory present and non-empty, every file in the instances directory is a .md instance in the join, assigned rows not frozen and claimed_by unset, note key lines counted with leading whitespace tolerated
 
 ## 5. Report + git stamp
 Subject: `<instance_id> lanes filled`
-Trailers: `Job-Type: OPS-DISPATCH@v4` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: OPS-DISPATCH@v5` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

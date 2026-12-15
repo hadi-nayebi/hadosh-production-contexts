@@ -1,0 +1,106 @@
+[
+ {
+  "job_id": "FIX-1554b",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1554b.md",
+   "core/jobs/pdf_raise10_check.py",
+   "job_types/_claims/locks/PDF-RAISE10.fix.v5.lock",
+   "job_types/_writer/specs_ravi_pdf-raise10_fix1545w1.json",
+   "job_types/pdf/PDF-RAISE10.md",
+   "jobs/ctx/FIX-1554b.md"
+  ],
+  "deletes": [],
+  "lines_added": 282,
+  "lines_removed": 45,
+  "beat_bytes": {
+   "FIX-1554b.md": [
+    0,
+    173
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "PDF-RAISE10 v6 owner fix r4: exact/live maker, ink floor/extra pages/unnamed fall, one item+group/unshared page proof, bound finite note rise, unit/item-set/structure keys/self-reported build log",
+  "enqueued_at": 1797368089.6843147
+ },
+ {
+  "job_id": "FIX-1555f",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1555f.md",
+   "core/jobs/ops_checks.py",
+   "job_types/_claims/locks/OPS-DISPATCH.fix.v4.lock",
+   "job_types/_writer/specs_ravi_ops-dispatch_fix1545w2.json",
+   "job_types/ops/OPS-DISPATCH.md",
+   "jobs/ctx/FIX-1555f.md"
+  ],
+  "deletes": [],
+  "lines_added": 232,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "FIX-1555f.md": [
+    0,
+    140
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "OPS-DISPATCH v5 owner fix Noema r5",
+  "enqueued_at": 1797368144.5061512
+ },
+ {
+  "job_id": "FIX-1556l",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1556l.md",
+   "core/jobs/asset_checks.py",
+   "job_types/_claims/locks/IMG-GENERATE.fix.v11.lock",
+   "job_types/_writer/specs_ravi_img-generate_fix1545w3.json",
+   "job_types/asset/IMG-GENERATE.md",
+   "jobs/ctx/FIX-1556l.md"
+  ],
+  "deletes": [],
+  "lines_added": 141,
+  "lines_removed": 12,
+  "beat_bytes": {
+   "FIX-1556l.md": [
+    0,
+    132
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "IMG-GENERATE v12 fix r8: image-bound provenance, score-min 8, literal content words, positive standards, strict plan JSON (asset_checks 209/209)",
+  "enqueued_at": 1797368199.9559226
+ },
+ {
+  "job_id": "FIX-1556c",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1556c.md",
+   "core/jobs/pdf_fresh_check.py",
+   "job_types/_claims/locks/PDF-FRESH-CHECK.fix.v5.lock",
+   "job_types/_writer/specs_ravi_pdf-fresh-check_fix1545w1.json",
+   "job_types/pdf/PDF-FRESH-CHECK.md",
+   "jobs/ctx/FIX-1556c.md"
+  ],
+  "deletes": [],
+  "lines_added": 288,
+  "lines_removed": 49,
+  "beat_bytes": {
+   "FIX-1556c.md": [
+    0,
+    173
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "PDF-FRESH-CHECK v6 owner fix r6: panel_list=PDF-SEGMENT segments.json sha-pinned, blind minted source binding, registry refuse-not-skip, duplicate sections/sha/std-ids, strict status JSON",
+  "enqueued_at": 1797368222.7222056
+ }
+]

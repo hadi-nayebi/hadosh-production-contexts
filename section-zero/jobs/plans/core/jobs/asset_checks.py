@@ -1102,8 +1102,8 @@ def selftest_fixd(t, d):
     t(not audio_ext(wav_named)[0], "tldr1449: mp3 bytes named .wav refused by audio-ext (Noema AUD-MUSIC-FIND r6 d1)")
     planf = os.path.join(d, "plan.json")
     open(planf, "w").write(json.dumps({"unit": "U1", "assets": [
-        {"id": "a1", "medium": "image", "role": "hero", "cite": "p1.2", "producer": "IMG-GENERATE"},
-        {"id": "a2", "medium": "image", "role": "bg", "cite": "p1.3", "producer": "IMG-FIND"}]}))
+        {"id": "a1", "medium": "image", "role": "hero", "cite": "p1.2", "producer": "IMG-GENERATE", "content_words": "hero"},
+        {"id": "a2", "medium": "image", "role": "bg", "cite": "p1.3", "producer": "IMG-FIND", "content_words": "bg"}]}))
     prov = os.path.join(d, "prov.yaml")
     open(prov, "w").write("plan_row: banana\ncite: nowhere\ncontent_words: banana\n")
     t(not plan_row(prov, planf, "banana", "nowhere", "IMG-GENERATE")[0],

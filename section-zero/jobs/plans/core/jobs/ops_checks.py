@@ -259,6 +259,12 @@ def verify_evidence(rec, before, a):
         if len(rec.get("evidence-ref", [])) != 1 or not rec["evidence-ref"][0].split():
             return "refused-commit needs exactly one evidence-ref: token"
         ref = rec["evidence-ref"][0].split()[0]
+        generic = {"refused", "refusal", "commit", "refused-commit", "instance",
+                   "queue", "log", "error", "failed", "failure", "rejected"}
+        if ref == iid or ref.lower() in generic or \
+                not re.fullmatch(r"(?=.*\d)[A-Za-z0-9][A-Za-z0-9._-]*", ref):
+            return (f"refused-commit evidence-ref {ref!r} is not a commit/ref token "
+                    "distinct from the instance id and generic log words")
         if not any(token_in(line, ref) and token_in(line, iid) for line in log.splitlines()):
             return f"refused-commit ref {ref!r} not on any queue-log line naming {iid}"
     elif kind in ("dependency-cycle", "orphan"):
@@ -269,6 +275,8 @@ def verify_evidence(rec, before, a):
             parent = before.get("parent_instance")
             if not parent:
                 return "orphan but before parent_instance is empty"
+            if str(parent) == str(iid):
+                return "orphan parent_instance is the instance itself (self-parent refused)"
             if parent in inst:
                 return f"orphan claimed but parent {parent} exists in instances dir"
             if not any(token_in(line, parent) and token_in(line, iid) for line in log.splitlines()):
@@ -282,6 +290,9 @@ def verify_evidence(rec, before, a):
             for m in members:
                 if m not in inst and m != iid:
                     return f"cycle member {m} not in instances dir"
+                mstate = before.get("lifecycle") if m == iid else (inst.get(m) or {}).get("lifecycle")
+                if mstate in ("DONE", "CONDENSED"):
+                    return f"cycle member {m} is {mstate} (terminal members cannot be stuck in a cycle)"
             graph = {i: (fm.get("depends_on_instances") or []) for i, fm in inst.items()}
             graph[iid] = before.get("depends_on_instances") or graph.get(iid, [])
             # every member must reach the next, closing back to the first: a real cycle, not a list
@@ -319,12 +330,20 @@ def cmd_queue_repair(a):
         return fail("before-copy sha not pinned to the checker (--before-sha full sha256 required)")
     if sha_of(a["before"]) != a["before-sha"]:
         return fail("before-copy sha != mint-pinned source sha (fabricated before refused)")
-    # r5: past-kill / refused-commit repairs return to the queue, never
-    # SUBMITTED or DONE without work.
-    if rec["evidence-kind"][0] in ("past-kill", "refused-commit") and \
-            state not in ("CLAIMABLE", "HELD", "KILLED", "ESCALATED", "CANCELLED"):
+    # r5/r6: every repair kind returns to the queue, never SUBMITTED,
+    # SEALED, IN_REVIEW or DONE without work.
+    if state not in ("CLAIMABLE", "HELD", "KILLED", "ESCALATED", "CANCELLED"):
         return fail(f"{rec['evidence-kind'][0]} repair state-after {state} not in "
-                    "CLAIMABLE/HELD/KILLED/ESCALATED/CANCELLED (never SUBMITTED/DONE)")
+                    "CLAIMABLE/HELD/KILLED/ESCALATED/CANCELLED (never SUBMITTED/SEALED/IN_REVIEW/DONE)")
+    allowed_keys = {"instance", "evidence-kind", "stuck-step", "cause", "change",
+                    "state-after", "queue-log"}
+    allowed_keys |= {"past-kill": {"evidence-at"}, "refused-commit": {"evidence-ref"},
+                     "dependency-cycle": {"cycle"}, "orphan": set()}[rec["evidence-kind"][0]]
+    if state == "HELD": allowed_keys.add("held_on")
+    extra_keys = sorted(set(rec) - allowed_keys)
+    if extra_keys:
+        return fail(f"repair record keys {extra_keys} outside the allowed set for "
+                    f"{rec['evidence-kind'][0]} state-after {state}")
     after, before = front_matter(a["instance"]), front_matter(a["before"])
     if after.get("instance_id") != a["instance-id"]:
         return fail("repaired instance file id does not match record")
@@ -334,6 +353,18 @@ def cmd_queue_repair(a):
     err = verify_evidence(rec, before, a)
     if err: return fail(err)
     diff = [k for k in set(before) | set(after) if before.get(k) != after.get(k)]
+    # r6: diff allowlist -- only lifecycle and held_on may change, plus
+    # held_since as the one named stamp exception when state-after is HELD;
+    # the instance body must be byte-identical to the before-copy.
+    allowed_diff = {"lifecycle", "held_on"} | ({"held_since"} if state == "HELD" else set())
+    if set(diff) - allowed_diff:
+        return fail(f"repair diff {sorted(set(diff) - allowed_diff)} outside the allowlist "
+                    f"{sorted(allowed_diff)} (kill_at/deadline/approved/seal edits refuse)")
+    def body_of(path):
+        m = re.match(r"^---\n.*?\n---\n?(.*)$", read(path), re.S)
+        return m.group(1) if m else None
+    if body_of(a["instance"]) != body_of(a["before"]):
+        return fail("instance body differs from the before-copy (body rewrite refused)")
     # r4/r5: stamp-only RUNNING->RUNNING with claimed_at bumped and
     # held_minutes forged passed; stamps alone are not a repair.
     if not diff or (state == prev and set(diff) <= {"history", "updated", "claimed_at",
@@ -349,7 +380,11 @@ def cmd_queue_repair(a):
             return fail("state-after HELD needs exactly one held_on: naming the exact input")
         if str(after.get("held_on", "")).strip() != held[0]:
             return fail("instance held_on does not match record held_on")
+        if parse_time(after.get("held_since")) is None:
+            return fail("state-after HELD needs held_since stamped on the instance "
+                        "(the one named stamp exception)")
     for k in IDENTITY:  # union of keys: absent-in-before added-in-after also refuses (r5)
+        if k == "held_since" and state == "HELD": continue  # r6 named exception
         if (k in before or k in after) and before.get(k) != after.get(k):
             return fail(f"identity field {k} changed by repair (kill/reactivate or -R instead)")
     print(f"queue-repair OK: {a['instance-id']} {prev}->{state}")
@@ -1149,6 +1184,13 @@ def cmd_note(a):
             if vals != [rec[k][0]]:
                 return fail(f"note needs exactly one labelled line '{k}: {rec[k][0]}' (got {vals}); "
                             "substring presence does not assert the repair")
+        # r6: prose asserting a different state-after beside the honest
+        # labelled line refuses; other prose is reviewer-read (type states it).
+        want_state = (rec.get("state-after") or [None])[0]
+        for m in re.finditer(r"state-after\s*(?::|=|is)\s*([A-Z][A-Z_]*)", text):
+            if want_state and m.group(1) != want_state:
+                return fail(f"note prose asserts state-after {m.group(1)} contradicting "
+                            f"the record state-after {want_state}")
     if a.get("hour-plan"):
         # OPS-PLAN-HOUR r5: strict hour-plan JSON; exactly one hour/day_plan_sha/
         # blockers/lane_totals key line; no duplicate lane; blockers names exactly
@@ -1746,7 +1788,7 @@ def selftest():
         {"instance_id": "X-1", "type_id": "IMG-FIND", "lifecycle": "CLAIMABLE",
          "objective": "fix it", "scope": {"unit": "X-1"}, "estimated_minutes": 5,
          "own_minutes": 4, "claimed_at": "2026-01-01T00:00:00", "kill_at": "2026-01-01T00:10:00",
-         "depends_on_instances": []}) + "---\n")
+         "depends_on_instances": []}) + "---\nbody\n")
     good = ("instance: X-1\nevidence-kind: past-kill\nstuck-step: step 3 render wait\n"
             "cause: worker died mid render\nchange: smaller bucket and fresh worker\n"
             "state-after: CLAIMABLE\nqueue-log: " + qlog + " line 1\n"
@@ -1813,9 +1855,10 @@ def selftest():
                            depends_on_instances=["Y-1"])
     cyc_after = w("cycb/X-1-after.md", "---\n" + yaml.safe_dump(
         {"instance_id": "X-1", "type_id": "IMG-FIND", "lifecycle": "HELD",
-         "held_on": "cycle broken by lead", "objective": "fix it",
+         "held_on": "cycle broken by lead", "held_since": "2026-01-01T00:30:00",
+         "objective": "fix it",
          "scope": {"unit": "X-1"}, "estimated_minutes": 5, "own_minutes": 4,
-         "depends_on_instances": ["Y-1"]}) + "---\n")
+         "depends_on_instances": ["Y-1"]}) + "---\nbody\n")
     cyc_rec = good.replace("evidence-kind: past-kill", "evidence-kind: dependency-cycle") \
         .replace("evidence-at: 2026-01-01T00:30:00", "cycle: X-1,Y-1") \
         .replace("state-after: CLAIMABLE", "state-after: HELD\nheld_on: cycle broken by lead")
@@ -1867,6 +1910,90 @@ def selftest():
         "OPS-X-1 X-1 not the cause: worker died mid render UNCLAIMABLE\n"),
         "instance": "OPS-X-1", "contains": "X-1", "repair-record": w("repair-note2.md", good)}) != 0,
       "fix2: negated cause + UNCLAIMABLE note refused (OPS-QUEUE-REPAIR r5)")
+    # OPS-QUEUE-REPAIR r6 plants
+    kill_after = w("q/X-1-kill.md", read(after).replace(
+        "kill_at: '2026-01-01T00:10:00'", "kill_at: '2999-01-01T00:00:00'\ndeadline: '2999-01-01'"))
+    t(run(cmd_queue_repair, dict(base, instance=kill_after,
+          record=w("r21.md", good))) != 0,
+      "queue-repair r6 kill_at/deadline edit refused (diff allowlist)")
+    seal_after = w("q/X-1-seal.md", read(after).replace(
+        "lifecycle: CLAIMABLE", "lifecycle: CLAIMABLE\napproved: true\nseal: yes\nreview_verdict: pass"))
+    t(run(cmd_queue_repair, dict(base, instance=seal_after,
+          record=w("r22.md", good))) != 0,
+      "queue-repair r6 added approved/seal/review_verdict refused")
+    body_after = w("q/X-1-body.md", read(after).replace("body\n", "rewritten wholesale\n"))
+    t(run(cmd_queue_repair, dict(base, instance=body_after,
+          record=w("r23.md", good))) != 0,
+      "queue-repair r6 body rewrite refused")
+    t(run(cmd_queue_repair, dict(base, record=w("r24.md",
+          good + "held_on: something else entirely\ncycle: X-1,Y-1\napproved: false\n"))) != 0,
+      "queue-repair r6 extra record keys refused")
+    for label, ref in (("instance-id", "X-1"), ("generic", "refused")):
+        t(run(cmd_queue_repair, dict(base, record=w(f"r25-{label}.md", good
+              .replace("evidence-kind: past-kill", "evidence-kind: refused-commit")
+              .replace("evidence-at: 2026-01-01T00:30:00", f"evidence-ref: {ref}")))) != 0,
+          f"queue-repair r6 evidence-ref {label} refused")
+    cyc_done_after = w("cycb/X-1-done.md", read(cyc_after).replace("lifecycle: HELD", "lifecycle: DONE"))
+    t(run(cmd_queue_repair, {"record": w("r26.md", cyc_rec.replace(
+          "state-after: HELD\nheld_on: cycle broken by lead", "state-after: DONE")),
+          "instance": cyc_done_after, "before": cyc_before, "instance-id": "X-1",
+          "queue-log": qlog, "before-sha": sha_of(cyc_before),
+          "instances-dir": os.path.join(d, "cyc")}) != 0,
+      "queue-repair r6 cycle to DONE refused")
+    inst_file("cycdone", "X-1", lifecycle="DONE", depends_on_instances=["Y-1"])
+    inst_file("cycdone", "Y-1", lifecycle="DONE", depends_on_instances=["X-1"])
+    t(run(cmd_queue_repair, {"record": w("r27.md", cyc_rec),
+          "instance": cyc_after, "before": cyc_before, "instance-id": "X-1",
+          "queue-log": qlog, "before-sha": sha_of(cyc_before),
+          "instances-dir": os.path.join(d, "cycdone")}) != 0,
+      "queue-repair r6 cycle of DONE members refused")
+    olog = w("q/orphan.log", "2026-01-01T00:30:00 X-1 parent PARENT-9 missing\n")
+    orph_before = inst_file("orph", "X-1", lifecycle="CLAIMED", objective="fix it",
+                            parent_instance="PARENT-9")
+    orph_rec = good.replace(qlog, olog).replace("evidence-kind: past-kill", "evidence-kind: orphan") \
+        .replace("evidence-at: 2026-01-01T00:30:00\n", "")
+    orph_after = w("orph/X-1-after.md", read(orph_before).replace(
+        "lifecycle: CLAIMED", "lifecycle: SUBMITTED"))
+    os.makedirs(os.path.join(d, "empty-inst"), exist_ok=True)
+    t(run(cmd_queue_repair, {"record": w("r28.md", orph_rec.replace(
+          "state-after: CLAIMABLE", "state-after: SUBMITTED")),
+          "instance": orph_after, "before": orph_before, "instance-id": "X-1",
+          "queue-log": olog, "before-sha": sha_of(orph_before),
+          "instances-dir": os.path.join(d, "empty-inst")}) != 0,
+      "queue-repair r6 orphan to SUBMITTED refused")
+    self_before = inst_file("orph2", "X-1", lifecycle="CLAIMED", objective="fix it",
+                            parent_instance="X-1")
+    self_after = w("orph2/X-1-after.md", read(self_before).replace(
+        "lifecycle: CLAIMED", "lifecycle: CLAIMABLE"))
+    t(run(cmd_queue_repair, {"record": w("r29.md", orph_rec.replace(olog, qlog)),
+          "instance": self_after, "before": self_before, "instance-id": "X-1",
+          "queue-log": qlog, "before-sha": sha_of(self_before),
+          "instances-dir": os.path.join(d, "empty-inst")}) != 0,
+      "queue-repair r6 self-parent orphan refused")
+    held_no_stamp = w("cycb/X-1-held.md", read(cyc_after).replace(
+        "held_since: '2026-01-01T00:30:00'\n", ""))
+    t(run(cmd_queue_repair, {"record": w("r30.md", cyc_rec),
+          "instance": held_no_stamp, "before": cyc_before, "instance-id": "X-1",
+          "queue-log": qlog, "before-sha": sha_of(cyc_before),
+          "instances-dir": os.path.join(d, "cyc")}) != 0,
+      "queue-repair r6 HELD without held_since refused")
+    orph_pend = inst_file("orph3", "X-1", lifecycle="PENDING", objective="fix it",
+                          parent_instance="PARENT-9")
+    orph_held = w("orph3/X-1-after.md", read(orph_pend).replace(
+        "lifecycle: PENDING",
+        "lifecycle: HELD\nheld_on: exact missing input\nheld_since: '2026-01-01T00:30:00'"))
+    t(run(cmd_queue_repair, {"record": w("r31.md", orph_rec.replace(
+          "state-after: CLAIMABLE", "state-after: HELD\nheld_on: exact missing input")),
+          "instance": orph_held, "before": orph_pend, "instance-id": "X-1",
+          "queue-log": olog, "before-sha": sha_of(orph_pend),
+          "instances-dir": os.path.join(d, "empty-inst")}) == 0,
+      "queue-repair r6 HELD with held_since accepted")
+    t(run(cmd_note, {"record": w("n21.md",
+          "OPS-X-1\ncause: worker died mid render\nstate-after: CLAIMABLE\n"
+          "but really the cause is false and state-after is DONE\n"),
+        "instance": "OPS-X-1", "contains": "X-1",
+        "repair-record": w("repair-note3.md", good)}) != 0,
+      "queue-repair r6 note prose state contradiction refused")
     # dispatch: review planted FAKE-999 / banana / 9999
     inst_file("inst", "A-1", default_lane="builder"); inst_file("inst", "D-1", lifecycle="DONE")
     inst_file("inst", "B-1", depends_on_instances=["D-1"], default_lane="builder")
