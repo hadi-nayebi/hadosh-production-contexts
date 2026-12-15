@@ -1,0 +1,104 @@
+[
+{
+ "id": "SCENE-FILL",
+ "title": "Fill one scene: beat range, background state, camera and motion",
+ "group": "json", "sub": "visual-line-pdf-ready", "kind": "atomic", "children": [],
+ "lane": "builder",
+ "tags": ["json", "visual-line", "scene", "atomic", "pdf-approved"],
+ "ready": "the unit's PDF is stamped final (pdfscore.py <unit> stamped_final == true) AND the unit file has beats[] AND the scene id exists in scenes[] (SCENE-CREATE DONE)",
+ "nopick": "unit PDF not stamped final; scene already filled at this PDF sha; another open claim on the same unit file (same-unit writes are serialized)",
+ "inputs": ["unit file @sha", "the unit's final PDF @sha (pages for this scene)", "video + unit standards{} groups visual, structure", "asset registry (background pointers)"],
+ "output": "one scenes[] entry filled: contiguous beat range, background pointer or void state with visible true|false, camera, light, material, grammar, background motion; scene_id set on every beat in the range",
+ "est": 8,
+ "review": "non-maker re-reads the PDF pages for this scene and confirms range, background state and camera match; check_all exit 0",
+ "fs": "film",
+ "std": ["visual", "structure"],
+ "flow": "assets+PDF->JSON",
+ "comp": "scene",
+ "fill": ["scope.unit", "scope.scene", "source=[final PDF @sha, unit file @sha]", "target_files=[<unit file>]", "target_paths=[/scenes/<k>, /beats/*/scene_id]", "may_create_paths=[/scenes/<k>/*]"],
+ "deliv": [
+  {"kind": "json_path", "path": "<unit file>#/scenes/<k>", "check": "python3 plans/core/compartments/check_all.py --config <video config> (exit 0: one scene per beat, contiguous ranges, no scene straddles units, background is a registered pointer or void)"},
+  {"kind": "json_path", "path": "<unit file>#/beats/*/scene_id", "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit file> --before-dir <B> --after-dir <A> (exit 0: diff inside target_paths only)"},
+  {"kind": "hq_note", "path": "plans/hq/<lead inbox>/<instance_id>-submit.md", "check": "test -f"}
+ ],
+ "start": "Fill one scene of one unit from its final PDF. A scene is the visual compartment over a contiguous beat range: it owns background, camera, light, material and grammar. The background is an element with a visible/invisible state; the void is that state, never an image. A scene stores no time: its edges are the beats it covers, so an audio swap re-times it by calculation.",
+ "context": ["the unit's final PDF pages for this scene (visual narration beside each panel)", "unit file scenes[] and beats[] (ids, order, current scene_id)", "plans/context/COMPARTMENT_HIERARCHY.md (scene and background rules)", "injected standards groups visual, structure (video first, unit appended)", "asset registry entries named by the PDF"],
+ "steps": [
+  "From the PDF pages list the first and last beat id of this scene and the background, camera, light, material, grammar and motion the panels describe; a value with no PDF source is written as a finding, not guessed (2 min).",
+  "Write scenes[<k>]: range, background pointer or {visible:false}, camera, light, material, grammar, motion, each referencing a named standard where one exists (3 min).",
+  "Set scene_id on every beat in the range and on no other beat (1 min).",
+  "Run check_all.py and jobs.py check; expect exit 0 on both (1 min)."
+ ],
+ "done": ["check_all.py exit 0", "jobs.py check exit 0 (diff inside target_paths)", "every value in scenes[<k>] cites a PDF panel or a named standard", "no time value stored in the scene"],
+ "stamp": "fill scene from final PDF",
+ "report": "scene k, beat range, background state, findings with no PDF source",
+ "fail": ["PDF does not show a value the scene needs → finding in the submit note naming the panel; the field stays empty and check_all flags it; never invent."]
+},
+{
+ "id": "BEAT-VISUAL-ADD",
+ "title": "Add one visual element to one beat",
+ "group": "json", "sub": "visual-line-asset-ready", "kind": "atomic", "children": [],
+ "lane": "builder",
+ "tags": ["json", "visual-line", "beat", "element", "atomic", "asset-registered"],
+ "ready": "the unit's PDF is stamped final AND the beat has a linked audio take with words (BEAT-AUDIO-LINK DONE) AND the asset is registered in the manifest (ASSET-REGISTER DONE) AND the beat's scene is filled (SCENE-FILL DONE)",
+ "nopick": "asset not registered; element with the same asset already on this beat; beat has no audio words (anchors cannot resolve); another open claim on the same unit file",
+ "inputs": ["unit file @sha", "registered asset (pointer, sha, metadata)", "the final PDF panel for this beat", "standards groups visual"],
+ "output": "one element in beats[<i>].visuals[]: asset pointer, layer, position, appear {anchor, off}, leave {anchor, off}",
+ "est": 5,
+ "review": "non-maker compares the element with the PDF panel (asset, position, entry/exit words) and confirms every anchor resolves inside the unit",
+ "fs": "film",
+ "std": ["visual"],
+ "flow": "assets->JSON",
+ "comp": "beat",
+ "fill": ["scope.unit", "scope.beat", "source=[final PDF @sha, asset manifest entry @sha, unit file @sha]", "target_files=[<unit file>]", "target_paths=[/beats/<i>/visuals/<m>]", "may_create_paths=[/beats/<i>/visuals/<m>]"],
+ "deliv": [
+  {"kind": "json_path", "path": "<unit file>#/beats/<i>/visuals/<m>", "check": "python3 plans/core/compartments/check_all.py --config <video config> (exit 0: anchors resolve in the same unit, offsets use key off with a named standard, pointer in the manifest, no absolute time)"},
+  {"kind": "json_path", "path": "<unit file>#/beats/<i>/visuals/<m>", "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit file> --before-dir <B> --after-dir <A> (exit 0: exactly one element added, nothing else changed)"},
+  {"kind": "hq_note", "path": "plans/hq/<lead inbox>/<instance_id>-submit.md", "check": "test -f"}
+ ],
+ "start": "Add exactly one visual element to one beat. Its timing is two anchors (a word, the beat opening, the voice end or another element) plus named offsets; audio is the only stored time, so a take swap re-times this element by calculation. The element points at an asset; the decision of where and when lives here, never in the asset.",
+ "context": ["the final PDF panel and visual narration for this beat", "beats[<i>].audio.words (anchor candidates)", "asset manifest entry for the pointer", "injected standards group visual (named offsets: land-on-word, cut-on-word, anticipate-lead…)"],
+ "steps": [
+  "Read the panel: which asset, layer, position, on which word it enters and leaves (1 min).",
+  "Pick anchors from the beat's words and offsets by standard name (1 min).",
+  "Write the one element; nothing else in the beat changes (2 min).",
+  "Run check_all.py and jobs.py check; expect exit 0 on both (1 min)."
+ ],
+ "done": ["check_all.py exit 0", "jobs.py check exit 0 (one element added)", "appear and leave anchors resolve to words in this unit", "no bare number offset; every off names a standard"],
+ "stamp": "add visual element to beat",
+ "report": "beat, element, anchors used"
+},
+{
+ "id": "BEAT-CHOREO-ADD",
+ "title": "Add one motion, pulse or camera move anchored to a word",
+ "group": "json", "sub": "visual-line-asset-ready", "kind": "atomic", "children": [],
+ "lane": "builder",
+ "tags": ["json", "visual-line", "beat", "choreo", "atomic", "elements-placed"],
+ "ready": "the target element is on the beat (BEAT-VISUAL-ADD DONE for it) AND the anchor word is in beats[<i>].audio.words AND the unit's PDF is stamped final",
+ "nopick": "target element absent; anchor word absent; same kind already defined for this element on this word; another open claim on the same unit file",
+ "inputs": ["unit file @sha", "the final PDF panel (motion intent, emphasis)", "standards groups visual, structure"],
+ "output": "one item in beats[<i>].choreo[]: target element id, kind (motion|pulse|camera), anchor word + named off, duration by named standard",
+ "est": 6,
+ "review": "non-maker confirms the motion matches the panel's intent, the anchor word exists, and pulse spacing holds (stressed onset, once, ≥ the standard gap from the previous pulse)",
+ "fs": "film",
+ "std": ["visual", "structure"],
+ "flow": "assets->JSON",
+ "comp": "beat",
+ "fill": ["scope.unit", "scope.beat", "source=[final PDF @sha, unit file @sha]", "target_files=[<unit file>]", "target_paths=[/beats/<i>/choreo/<m>]", "may_create_paths=[/beats/<i>/choreo/<m>]"],
+ "deliv": [
+  {"kind": "json_path", "path": "<unit file>#/beats/<i>/choreo/<m>", "check": "python3 plans/core/compartments/check_all.py --config <video config> (exit 0: target exists, anchor word exists, off and duration name standards, pulse spacing ≥ standard)"},
+  {"kind": "json_path", "path": "<unit file>#/beats/<i>/choreo/<m>", "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit file> --before-dir <B> --after-dir <A> (exit 0: exactly one item added)"},
+  {"kind": "hq_note", "path": "plans/hq/<lead inbox>/<instance_id>-submit.md", "check": "test -f"}
+ ],
+ "start": "Add exactly one motion, pulse or camera item to one beat, anchored to a spoken word. Choreography is a decision in JSON that the compiler renders; the asset never carries it. Narration adds meaning, the picture carries motion: the move should show what the words do not say.",
+ "context": ["the final PDF panel (motion intent)", "beats[<i>].audio.words", "elements already on the beat", "injected standards groups visual, structure (pulse rules, named offsets and durations)"],
+ "steps": [
+  "Choose target, kind and anchor word from the panel; check the pulse spacing against the previous pulse in the unit (2 min).",
+  "Write the item with off and duration by standard name; no element or audio field changes (2 min).",
+  "Run check_all.py and jobs.py check; expect exit 0 on both (1 min)."
+ ],
+ "done": ["check_all.py exit 0", "jobs.py check exit 0 (one item added)", "off and duration name standards", "pulse on a stressed onset, once, spacing ≥ standard"],
+ "stamp": "add choreography item to beat",
+ "report": "beat, target, kind, anchor word"
+}
+]
