@@ -25,6 +25,7 @@ film_or_system: system
 skills_to_load: []
 standards_groups: ["structure"]
 instance_fill: ["scope.video", "target_files=[<video_dir>/video.json]", "may_create_paths=[/]", "source=[per-video config @sha]"]
+git_schema: {submit: {requires: [may_create_paths], refuses: [unit_files_created]}}  # overrides TEMPLATE default; creates the video file + empty unit pointer list only
 written_by: Ravi
 reviewed_by: ""
 # ----- instance fields (empty in the type) -----
