@@ -3,14 +3,14 @@ type_id: OPS-LIAISON-SWEEP
 title: "Noema liaison sweep (measure and list; OPS-COMMS answers, OPS-INFRA-REPAIR repairs)"
 group: ops
 subgroup: comms
-version: 3
+version: 4
 status: draft-for-review
 kind: atomic
 children: []
 owner: lane
 role: condenser
 default_lane: condenser
-ready_when: "schedule: every N min (lead cron, N in instance objective)"
+ready_when: "schedule: every N min (lead cron, N in instance objective); HELD on liaison_check.py (lag-vs-git-log) until built — sweep may measure/list, lag proof is reviewer-recomputed until then"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on same scope"
 do_not_pick_when: "held_on input missing, frozen span, maker would review own work"
 filter_tags: [ops, comms, liaison]
@@ -25,10 +25,10 @@ review_method: "reviewer recomputes one channel lag from git log (now minus olde
 film_or_system: system
 skills_to_load: []
 standards_groups: [structure]
-instance_fill: [objective, source, scope, target_files, target_paths, may_create_paths, sweep_file, channels, lead_inbox]
+instance_fill: [objective, source, scope, target_files, target_paths, may_create_paths, sweep_file, channels, lead_inbox, sweep_stamp]
 compartment: none
 info_flow: "ops"
-deliverables: [{"kind": "sweep", "path": "<sweep_file>", "check": "jq -e '(.channels|length>=2) and (.channels|all(.[];(.channel|length>0) and (.lag_minutes|type==\"number\" and .>=0) and (.open_questions|type==\"array\"))) and ([.channels[].open_questions[].note_id]|length)==([.channels[].open_questions[].note_id]|unique|length)' <sweep_file>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "grep -q '[^[:space:]]' plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "sweep", "path": "<sweep_file>", "check": "jq -e --argjson want '<channels>' '([.channels[].channel]|sort)==($want|sort) and (.channels|all(.[];(.lag_minutes|type==\"number\" and .>=0) and ((.oldest_unanswered==null and .lag_minutes==0) or (.oldest_unanswered|type==\"string\" and length>0)) and (.open_questions|type==\"array\") and (.minted_rows|type==\"array\"))) and ([.channels[].open_questions[].note_id]|length)==([.channels[].open_questions[].note_id]|unique|length) and ([.channels[].minted_rows[]]|length)==(([.channels[].open_questions[]]|length)+([.channels[].faults[]?]|length))' <sweep_file>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/ops_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --contains result && grep -Eq '^result: ([^ ]+ ){4,}[^ ]+' plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 git_schema: {}
 written_by: Noema
 instance_id: ""
@@ -60,14 +60,14 @@ Noema liaison sweep (measure and list; OPS-COMMS answers, OPS-INFRA-REPAIR repai
 Instance front matter; channel files at sha; last sweep stamp; standards [structure]; template/lifecycle. Email is paused — never a swept channel.
 ## 3. Steps
 1. Claim via python3 plans/core/jobs/jobs.py claim <instance_id> --by <worker>; target_files = [<sweep_file>, hq note]. (~1 min)
-2. Read channel files since last sweep stamp. (~2 min)
+2. Read channel files since last sweep stamp at <sweep_stamp> (plans/hq/liaison-stamp.json: {last_sweep_at, head_sha}); unanswered = a note with no later reply note referencing its note_id. (~2 min)
 3. Per channel compute lag_minutes = now minus commit time of oldest unanswered note; list open questions (note_id, asker, owed, owner); record no-relay neutrally. (~3 min)
-4. Mint OPS-COMMS row per open question and OPS-INFRA-REPAIR row per transport fault (dedupe by note_id). Sweep never answers or repairs itself. (~2 min)
+4. Mint OPS-COMMS row per open question and OPS-INFRA-REPAIR row per transport fault (dedupe by note_id); record every minted row id in minted_rows[] and oldest_unanswered note id per channel in the sweep; update <sweep_stamp>. Sweep never answers or repairs itself. (~2 min)
 5. Run checks, seal, read back <sweep_file> at remote head (git show FETCH_HEAD:<sweep_file>), hq note. (~1 min)
 ## 4. Done-check (deterministic)
 - Commit touches exactly target_files; JSON diff inside target_paths (+may_create_paths CREATE only); FILL/LINK no key add/remove.
 - every channel in <channels> present with numeric lag_minutes >=0; open-question note_ids unique; no email channel; minted rows named. HELD: lag-vs-git-log proof until liaison_check.py exists.
 ## 5. Report + git stamp
-Subject instance_id change. Trailers Job-Type:OPS-LIAISON-SWEEP@v3 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
+Subject instance_id change. Trailers Job-Type:OPS-LIAISON-SWEEP@v4 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
 ## 6. Failure
 Checker refusal fix once, second FAILED cause. Kill at 20 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.

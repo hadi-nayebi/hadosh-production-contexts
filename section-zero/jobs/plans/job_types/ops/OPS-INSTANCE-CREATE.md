@@ -3,7 +3,7 @@ type_id: OPS-INSTANCE-CREATE
 title: "Create instances readiness recompute"
 group: ops
 subgroup: readiness
-version: 3
+version: 4
 status: draft-for-review
 kind: atomic
 children: []
@@ -28,7 +28,7 @@ standards_groups: [structure]
 instance_fill: [objective, source, scope, target_files, target_paths, may_create_paths, minted_record, trigger_ref, lead_inbox]
 compartment: none
 info_flow: "ops"
-deliverables: [{"kind": "minted", "path": "<minted_record>", "check": "jq -e '(.trigger_ref==\"<trigger_ref>\") and (.scanned|type==\"number\") and (.newly_ready|type==\"number\") and ((.minted|length)==.newly_ready) and ([.minted[].dedupe_key]|all(.[];type==\"string\" and length>0)) and (([.minted[].dedupe_key]|length)==([.minted[].dedupe_key]|unique|length)) and (.minted|all(.[];(.instance_file|length>0) and (.target_files|length>0) and (if .blocked then (.held_on|type==\"string\" and length>0) else (.held_on==\"\" or .held_on==null) end))) and (.invalidated|type==\"array\")' <minted_record>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/ops_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --contains result"}]
+deliverables: [{"kind": "minted", "path": "<minted_record>", "check": "jq -e '. as $root | (.trigger_ref==\"<trigger_ref>\") and (.scanned|type==\"number\" and .>=0 and .==floor) and (.newly_ready|type==\"number\" and .>=0 and .==floor) and ((.minted|length)==.newly_ready) and (.target_files|type==\"array\" and length>0) and (.minted|all(.[];(.dedupe_key|test(\"^[A-Z0-9-]+[+][^+]+[+][0-9a-f]{7,64}$\")) and (.instance_file as $f|$root.target_files|index($f)) and (.target_files|length>0) and (if .blocked then (.held_on|length>0) else (.held_on==\"\" or .held_on==null) end))) and (([.minted[].dedupe_key]|length)==([.minted[].dedupe_key]|unique|length)) and (.invalidated|type==\"array\" and all(.[];(.instance_id|length>0) and (.old_sha|test(\"^[0-9a-f]{7,64}$\")) and (.new_sha|test(\"^[0-9a-f]{7,64}$\")) and (.state_after==\"INVALIDATED\")))' <minted_record>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/ops_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --contains result && grep -Eq '^result: ([^ ]+ ){4,}[^ ]+' plans/hq/<lead_inbox>/<instance_id>-submit.md && grep -Eq '^minted: [0-9]+$' plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 git_schema: {}
 written_by: Noema
 instance_id: ""
@@ -60,13 +60,13 @@ Create instances readiness recompute. Ready when: producer instance DONE at sha 
 Instance front matter; catalog at sha (ASSIGNMENT, TEMPLATE, type files); lifecycle state; trigger record. No transcript/PDF/ARC.
 ## 3. Steps
 1. Claim via python3 plans/core/jobs/jobs.py claim <instance_id> --by <worker> (first commit wins; second minter stops). target_files must list <minted_record>, every minted instance_file, and the hq note. (~1 min)
-2. Scan set = all PENDING/HELD instances plus types whose ready_when the trigger satisfies; run python3 plans/core/jobs/jobs.py readiness; mint each newly-ready type+scope+source-sha exactly once (dedupe_key = type+scope+source sha) via jobs.py mint --fill, filling target_files/target_paths and scope compartment matching the minted type; blocked instances get held_on naming the exact missing input. Record scanned/newly_ready/minted[] in <minted_record>. (~4 min)
-3. Invalidation: HELD — jobs.py locally has no invalidate mode (verified mode list). Until that mode exists, record every transitive dependent of a changed source sha in invalidated[] with old/new sha and STOP short of claiming fan-out done; do not invent a command.
+2. Scan set = all PENDING/HELD instances plus types whose ready_when the trigger satisfies; run python3 plans/core/jobs/jobs.py readiness (prints one row per scanned instance with ready/blocked + held_on; newly_ready = count of ready rows with no existing dedupe_key, scanned = row count); mint each newly-ready type+scope+source-sha exactly once (dedupe_key = type+scope+source sha) via jobs.py mint --fill, filling target_files/target_paths and scope compartment matching the minted type; blocked instances get held_on naming the exact missing input. Record scanned/newly_ready/minted[] in <minted_record>. (~4 min)
+3. Invalidation: run python3 plans/core/jobs/jobs.py invalidate for every transitive dependent of a changed source sha (mode exists, verified in jobs.py mode list); record each in invalidated[] {instance_id, old_sha, new_sha, state_after: INVALIDATED} and mint remakes via step 2. (~2 min)
 4. Seal; read back <minted_record> and each minted instance_file at remote head; hq note naming instance_id and result. (~1 min)
 ## 4. Done-check (deterministic)
 - Commit touches exactly target_files; JSON diff inside target_paths (+may_create_paths CREATE only); FILL/LINK no key add/remove.
-- minted count == newly_ready (empty only if newly_ready==0 and scanned recorded); dedupe_key non-null unique; held_on non-empty exactly when blocked; every minted instance_file + hq note in target_files. HELD: transitive INVALIDATED fan-out unproven until jobs.py invalidate exists.
+- minted count == newly_ready (empty only if newly_ready==0 and scanned recorded); dedupe_key non-null unique; held_on non-empty exactly when blocked; every minted instance_file + hq note in target_files. invalidated[] entries carry old/new sha and state_after INVALIDATED.
 ## 5. Report + git stamp
-Subject instance_id change. Trailers Job-Type:OPS-INSTANCE-CREATE@v3 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
+Subject instance_id change. Trailers Job-Type:OPS-INSTANCE-CREATE@v4 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
 ## 6. Failure
 Checker refusal fix once, second FAILED cause. Kill at 20 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.

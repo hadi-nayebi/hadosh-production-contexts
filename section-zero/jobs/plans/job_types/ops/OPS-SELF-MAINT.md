@@ -3,14 +3,14 @@ type_id: OPS-SELF-MAINT
 title: "Self maintenance of own instruction layer"
 group: ops
 subgroup: instruction-layer
-version: 3
+version: 4
 status: draft-for-review
 kind: atomic
 children: []
 owner: main
 role: lead
 default_lane: lead
-ready_when: "producer named in source: OPS-CONDENSE instance DONE at sha, RAVI_MISTAKES/LESSONS row id with recurrence count, SYS-LENS finding, or dated Hadi message id; mistake class at 2+ recurrences routes to a gate-build job, this type records only the rule pointing at the gate"
+ready_when: "producer named in source: OPS-CONDENSE instance DONE at sha, RAVI_MISTAKES/LESSONS row id with recurrence count, SYS-LENS finding, or dated Hadi message id; HELD on maint checker script (live-layer grep) until built — interim deliverable greps the live layer directly; mistake class at 2+ recurrences routes to a gate-build job, this type records only the rule pointing at the gate"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on same scope"
 do_not_pick_when: "held_on input missing, frozen span, maker would review own work"
 filter_tags: [ops, lead, instruction-layer]
@@ -25,10 +25,10 @@ review_method: "reviewer greps live target layer: every added line present verba
 film_or_system: system
 skills_to_load: []
 standards_groups: [structure]
-instance_fill: [objective, source, scope, target_files, target_paths, may_create_paths, maint_record, target_layer, producer_ref, lead_inbox]
+instance_fill: [objective, source, scope, target_files, target_paths, may_create_paths, maint_record, target_layer, producer_ref, lead_inbox, live_layer_file, ledger_file, archive_path]
 compartment: none
 info_flow: "ops"
-deliverables: [{"kind": "maint", "path": "<maint_record>", "check": "jq -e '(.added|type==\"array\" and length>0 and all(.[];type==\"string\" and length>0)) and (.removed|type==\"array\" and all(.[];type==\"string\" and length>0)) and (.recurrence_measure|type==\"string\" and test(\"^[A-Za-z0-9_-]+:[0-9]+$\")) and (.producer_ref==\"<producer_ref>\") and (.target_layer==\"<target_layer>\") and (.layer==\"own\")' <maint_record>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/ops_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --contains result"}]
+deliverables: [{"kind": "maint", "path": "<maint_record>", "check": "jq -e '(.added|type==\"array\" and length>0 and all(.[];type==\"string\" and length>0)) and (.removed|type==\"array\" and all(.[];type==\"string\" and length>0)) and (.recurrence_measure|test(\"^[A-Za-z0-9_-]+:[0-9]+$\")) and (.producer_ref==\"<producer_ref>\") and (.target_layer==\"<target_layer>\") and (.layer==\"own\")' <maint_record> && jq -r '.added[]' <maint_record> | while IFS= read -r line; do grep -qF \"$line\" <live_layer_file> || exit 1; done && jq -r '.removed[]' <maint_record> | while IFS= read -r line; do ! grep -qF \"$line\" <live_layer_file> || exit 1; done && test $(wc -c < <live_layer_file>) -lt 20000 && ! grep -Eiq '^(status|version|updated):' <live_layer_file> && grep -qF \"$(jq -r .recurrence_measure <maint_record> | cut -d: -f1)\" <ledger_file>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/ops_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --contains result && grep -Eq '^result: ([^ ]+ ){4,}[^ ]+' plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 git_schema: {}
 written_by: Noema
 instance_id: ""
@@ -61,14 +61,14 @@ Instance front matter; producer record; Hadi messages; mistakes/lessons ledger; 
 ## 3. Steps
 1. Claim fresh-head first-commit-wins, claimed_by/at commit before work. (~1 min)
 2. Pick one layer (<target_layer>, own only). (~1 min)
-3. Archive before any multi-bullet rewrite. (~1 min)
+3. Archive before any multi-bullet rewrite to <archive_path> (plans/instruction-layer/noema/archive/<layer>-<date>.md); when producer is a superseding ruling, removed[] must be non-empty. (~1 min)
 4. Add rule with date + producer_ref via file edit tool; remove the superseded line in the same edit — appending beside a contradicting rule is a defect. (~3 min)
-5. Rebuild shared instructions; forward change to teammate inbox same run. (~2 min)
+5. Rebuild shared instructions via the layer sync command named in the record (rebuild_cmd); forward change to teammate inbox same run. (~2 min)
 6. Write <maint_record> with verbatim added/removed lines; target_files = [<maint_record>, hq note] (root edit itself is outside git — say so); seal, read back record at remote head, re-grep live layer. (~1 min)
 ## 4. Done-check (deterministic)
 - Commit touches exactly target_files; JSON diff inside target_paths (+may_create_paths CREATE only); FILL/LINK no key add/remove.
 - added non-empty verbatim, removed lines absent from live layer, recurrence_measure is ledger-id:count string, layer=own. HELD: live-layer proof until maint checker exists.
 ## 5. Report + git stamp
-Subject instance_id change. Trailers Job-Type:OPS-SELF-MAINT@v3 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
+Subject instance_id change. Trailers Job-Type:OPS-SELF-MAINT@v4 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
 ## 6. Failure
 Checker refusal fix once, second FAILED cause. Kill at 20 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.
