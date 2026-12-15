@@ -1,0 +1,72 @@
+[
+ {
+  "job_id": "TLDR-1159",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-764.md",
+   "jobs/ctx/TLDR-1159.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "r-764 Hadi 80% active rule; TLDR prep sprint",
+  "enqueued_at": 1797353979.832653
+ },
+ {
+  "job_id": "TLDR-1201",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-765.md",
+   "jobs/ctx/TLDR-1201.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "r-765 AB-BUILD/AB-PICK r1 reviewed superseded v1; review v2 as r2",
+  "enqueued_at": 1797354080.3427575
+ },
+ {
+  "job_id": "MANIFESTO-1200",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "hq/TIME_LEDGER.md",
+   "hq/TIME_LEDGER_HISTORY.jsonl",
+   "hq/team_ravi/manifesto-20261215-1203-2__manifesto__1203.md",
+   "hq/team_ravi/manifesto-20261215-1203__manifesto__1203.md",
+   "job_types/_reviews/OPS-INSTANCE-CREATE-ravi-r1.md",
+   "manifesto/20261215-12.md"
+  ],
+  "lines_added": 133,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "pending",
+  "status": "pending",
+  "what": "hourly manifesto 12:00",
+  "enqueued_at": 1797354260.6649315
+ },
+ {
+  "job_id": "SWEEP-1205",
+  "author": "ravi",
+  "files": [
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "hq/team_ravi/tldr-20261215-1200__tldr__1200.md"
+  ],
+  "lines_added": 847,
+  "lines_removed": 806,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

@@ -3221,3 +3221,13 @@ Applied by:
 | Lane | Applied | Evidence |
 |---|---|---|
 | Ravi | 2026-12-15 11:01 EST | producer_check.py + selftest, brief to main for PDF100 x3 + AB ready_when |
+
+## L-906 deletion-landed-in-git-is-not-landed-locally · 2026-12-15 12:04 EST · Ravi MANIFESTO-1200
+- Mistake: shadow deletion landed in git (744f2609, verified fresh fetch 0 left, r-763) while the local tree still held job_types/assets/ 17 + job_types/reviews/ 2, so local census kept quoting 3 shadows git no longer had and the debt looked open after it closed.
+- Fix: once git verifies a deletion, delete the same paths locally in the same wake and re-run the census; quote shadow counts with their source (git vs local tree), never bare.
+- Apply: before quoting any file count, name which tree it came from; a landed deletion with local copies remaining is sync debt owned by the quoter.
+- Evidence: MANIFESTO-1200 local rm of assets/ + reviews/, census shadows 3→0, check_types 100/0.
+Applied by:
+| Lane | Applied | Evidence |
+|---|---|---|
+| Ravi | 2026-12-15 12:04 EST | local shadows deleted, census re-run shadows 0 |
