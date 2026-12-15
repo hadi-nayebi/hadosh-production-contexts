@@ -1,0 +1,69 @@
+[
+ {
+  "job_id": "TLDR-2027-1214",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-STAGE-CUE0-1938.md",
+   "context/reports/TLDR-2027-1214.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/TLDR-2027-1214.md"
+  ],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "FIX-STAGE-CUE0-1938.md": [
+    0,
+    491
+   ],
+   "TLDR-2027-1214.md": [
+    0,
+    444
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: 59393 flip, 59073 claimable, 58906 repoint, 58358/58398 dl21:00, lessons L-868/869, Noema brief"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW effective yes: 6/6 check items re-measured (60164/59393 eff-yes, 59073 teamwork claimable, 58906 depends 60324, 58358/58398 dl21:00)",
+  "enqueued_at": 1797298483.5833442
+ },
+ {
+  "job_id": "SYNC-MERGE-2108",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11236.md",
+   "jobs/ctx/11762.md",
+   "jobs/ctx/52807.md",
+   "jobs/ctx/57495.md"
+  ],
+  "lines_added": 45,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2108",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-06/slot_v2/elements/CAMERA/CRITIQUE.md",
+   "context/units/unit-06/slot_v2/slot_v2.py",
+   "hq/team_ravi/tldr-20261214-2105__tldr__2105.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "CRITIQUE.md": [
+    4828,
+    7960
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

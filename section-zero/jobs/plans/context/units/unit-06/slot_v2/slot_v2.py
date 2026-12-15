@@ -392,8 +392,8 @@ _STICKER = os.environ.get('SLOT_STICKER', '1') == '1'
 _BORDER = float(os.environ.get('SLOT_STICKER_BORDER', 0.0065))   # cream edge, world units each side (~4 px at 1920)
 def _srgb(c):
     return tuple((u / 12.92 if u <= 0.04045 else ((u + 0.055) / 1.055) ** 2.4) for u in c)
-_AXIS_COLS = [_srgb(PAL['slot_arrows']['colors'][k]) for k in (0, 1, 12)]   # X red, Y green, Z blue
-WORD_AXIS = [principled('word_axis%d' % i, c, rough=0.3, emit=0.9, ecol=c) for i, c in enumerate(_AXIS_COLS)]
+_AXIS_COLS = [_srgb(c) for c in ((0.92, 0.12, 0.10), (0.08, 0.80, 0.28), (0.10, 0.32, 0.95))]   # X red, Y green, Z blue (deepened from palette hues so AgX+emission does not wash them pastel)
+WORD_AXIS = [principled('word_axis%d' % i, tuple(u * 0.22 for u in c), rough=0.55, emit=0.9, ecol=c) for i, c in enumerate(_AXIS_COLS)]   # dark diffuse base: the white reel lamp must not wash the colour pastel; emission carries it
 STICKER_CREAM = principled('sticker_cream', _srgb((1.0, 0.93, 0.76)), rough=0.35, emit=0.30, ecol=_srgb((1.0, 0.93, 0.76)))
 STICKER_SHADOW = principled('sticker_shadow', (0.004, 0.004, 0.005), rough=0.9)
 WORD_MATS = [WORD] + WORD_AXIS + [STICKER_CREAM]
@@ -437,7 +437,7 @@ for _mat in WORD_MATS:
     _ab = _wn.nodes.new('ShaderNodeMath'); _ab.operation = 'ABSOLUTE'; _wn.links.new(_sub.outputs[0], _ab.inputs[0])
     _fr = _wn.nodes.new('ShaderNodeMapRange'); _fr.interpolation_type = 'SMOOTHSTEP'
     _fr.inputs['From Min'].default_value = 0.05; _fr.inputs['From Max'].default_value = 0.17
-    _fr.inputs['To Min'].default_value = (1.15 if _mat in WORD_AXIS else 1.5) if _mat is not STICKER_CREAM else 0.35
+    _fr.inputs['To Min'].default_value = (0.95 if _mat in WORD_AXIS else 1.5) if _mat is not STICKER_CREAM else 0.35
     _fr.inputs['To Max'].default_value = 0.35 if _mat is not STICKER_CREAM else 0.10
     _wn.links.new(_ab.outputs[0], _fr.inputs['Value']); _wn.links.new(_fr.outputs['Result'], _wb.inputs['Emission Strength'])
 # reel lamp: hidden strip light above the window lighting the reel faces, like real machines

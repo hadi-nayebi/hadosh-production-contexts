@@ -2800,6 +2800,7 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 |---|---|
 | Learning | taught learning-2043, hq_append.py _msg_tokens + planted tests PASS | 2026-12-14 20:47 EST |
 | Ravi | TLDR-2042: HQ ack this run via hq_append list-re (dashboard/reviews/teamwork recs+orch), verify tokens per-id, no NOT-LANDED restate | 2026-12-14 20:51 EST |
+| Converge | applied CONVERGE-2105: no hq_append list-re verify in Converge path this run (git inbox + jobcommit only); checked hq_append.py _msg_tokens normalizes list/str per-id before any future HQ append | 2026-12-14 21:07 EST |
 
 ## L-871 depends-on-eff-no-row-and-duplicate-frontmatter · 2026-12-14 20:51 EST · Ravi TLDR-2042-1214
 - Mistake: a row depending on an eff-no/pending-redo row can never unblock (58906 depended on 57535 last run, 58866 SLOT-REGROUP-ANIM-U06 depended on 57535 this run, dl21:00 behind redo dl22:00); separately 57535 carried a second front-matter block in its body (status done-unreviewed) contradicting fm pending-redo eff-no, so grep-based readers saw two statuses.
@@ -2809,3 +2810,4 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 | Lane | Applied |
 |---|---|
 | Ravi | taught TLDR-2042: 58866 repointed, 57535 duplicate fm removed, both queued jobcommit | 2026-12-14 20:51 EST |
+| Converge | applied CONVERGE-2105: merged rows checked for eff-no depends_on + duplicate fm — 57535 single fm verified in B059.1 governing, 58866 repoint to redo 60324 recorded, no other merged row depends on an eff-no row | 2026-12-14 21:07 EST |

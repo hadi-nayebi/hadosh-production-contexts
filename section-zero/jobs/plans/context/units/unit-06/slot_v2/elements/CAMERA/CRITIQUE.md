@@ -31,3 +31,17 @@ refs: refs/ref1.jpg, refs/ref3.jpg, refs/refs_sheet.jpg; before = frame_1_rest.p
 - Out of scope: the blank black marquee/belly panels dominate now. The right reel's words are clipped. Words are still blobs at 390 px.
 score: 7.5/10
 fixes: turn 5–8° more (side:front ≈0.38); raise the machine/lower the camera target 40–60 px so the floors agree; add a rim light on the plinth; keep the ≈165 px right margin; optionally shrink 3–5%.
+
+## frame_3_cam3.png (attempt 3, row 57495, 2026-12-14)
+producer: dispatcher-worker-57495-attempt3
+reviewer: reviewer-cam3-32c3351f
+values: SLOT_YAW=-42 (was -36) SLOT_MS=1.15 (was 1.20) SLOT_MX=2.10 SLOT_MZ=-0.40 (raised 0.12) SLOT_LENS=80 level · probe 1920: machine x 1182..1748 y 106..957, arrows x max 852, front vertical tilt 0.00/0.00 deg
+refs: refs/refs_sheet.jpg, refs/ref3.jpg; before = frame_2_cam2.png (attempt 2, 7.5/10)
+- What I see: a chrome slot machine on the right of a near-black stage, turned in a clear three-quarter view toward the coloured arrow fan on its floor grid at left; top lid visible, red lever knob proud of the dark right side plane, three reel drums behind the front window. It reads as a level, product-photo camera, in the family of ref3's three-quarter view but far less side-on than ref3 (whose wooden side is nearly as wide as its front), and far from the front-on machines on the refs sheet.
+- Turn: the extra yaw landed. Measuring the front chrome corner (≈x1556) against the cabinet edges, front ≈355 px and side plane ≈165 px, side:front ≈0.45 — past the ≈0.38 target from attempt 2, so the turn toward the arrows is now unmistakable rather than suggested. Cost: the front is more foreshortened and the right reel is clipped harder than in attempt 2; any more yaw would start eating the reel read, so this is the ceiling, not a step toward more.
+- Framing/margins: machine x 1182..1748 leaves ≈172 px right margin (the ≈165 px asked for, kept), top 106 px and bottom 123 px are balanced, and the 330 px gap to the arrows (x max 852) means no overlap and no crowding. The 3–5% shrink (height 851 px, 79% of frame, down from ≈880) takes the tower edge off attempt 2 without losing presence.
+- Perspective: verticals stay parallel (0.00° tilt both sides), horizontals converge gently, top lid shows a believable amount of surface — no keystone, no looking-down-into-a-box read. The 80 mm lens still flattens a touch (the dark side plane reads as one flat slab), but that is now a lighting/palette matter for other rows, not a camera fault.
+- Floor agreement: improved, not solved. The base now ends at y≈957 (attempt 2 ≈986), so the raise plus shrink moved it ≈30 px toward the arrows' floor, short of the 40–60 px asked. The grid still stops mid-frame and the machine stands on its own soft shadow with no shared floor plane, so the two groups still read as neighbours on one stage rather than objects on one floor. This is the one remaining camera-adjacent fault.
+- 390 px read: instant. Chrome cabinet, dark side plane, red knob, three drums and the turn toward the arrows all survive at phone size; the composition (fan left, machine right, void between) is legible in one glance. Reel words are blobs, out of scope.
+score: 8/10
+fixes: none required for the camera element — do not add yaw (side:front ≈0.45 already overshoots the 0.38 target and the right reel is clipping); optional polish only: raise ≈20 px more or fade/extend the floor grid under the plinth so both groups share one floor, keeping the ≈172 px right margin and current scale.
