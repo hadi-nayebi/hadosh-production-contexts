@@ -1,20 +1,20 @@
 ---
 type_id: FINAL-CAPTURE
-title: "Final capture render/record"
+title: "Capture final MP4 from live build (composite)"
 group: delivery
-subgroup: readiness
-version: 2
+subgroup: delivery
+version: 3
 status: draft-for-review
-kind: atomic
+kind: composite
 children: []
 owner: lane
 role: builder
 default_lane: builder
-ready_when: "depends_on LIVE-PROMOTE instance DONE at sha; Hadi final run called"
+ready_when: "every UNIT-FINAL100 DONE and LIVE-PROMOTE DONE at live_sha and clone-voice swap DONE (swap type is a named catalog gap until written)"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on same scope"
-do_not_pick_when: "held_on input missing, frozen span, maker would review own work"
-filter_tags: [delivery, execute, transcript-or-pdf-ready]
-side_chats: [builder, reviewer]
+do_not_pick_when: "held_on input missing, frozen span, maker would review own work, checker plan job not DONE where ready_when names it"
+filter_tags: [asset, builder]
+side_chats: [builder]
 inputs: ["LIVE-PROMOTE DONE at sha"]
 output: "captured MP4 from live player at reviewed sha; duration and signal checks pass"
 estimated_minutes: 10
@@ -24,11 +24,11 @@ reviewer: non-maker
 review_method: "sample 5 claims from report; pass only if <=1/5 wrong, with evidence"
 film_or_system: film
 skills_to_load: []
-standards_groups: [visual, audio]
-instance_fill: [objective, source, scope, target_files, target_paths, capture_file, record_file, reviewed_sha, lead_inbox]
+standards_groups: [visual, audio, structure]
+instance_fill: [objective, source, scope, target_files, target_paths, may_create_paths, capture_file, capture_record, live_sha, voice_mode, storage_location, total_s, frame_w, frame_h, image_min_std, lufs_min, lufs_max, tp_max, lead_inbox]
 compartment: video
 info_flow: "JSON->live"
-deliverables: [{"kind": "capture", "path": "<capture_file>", "check": "python3 plans/core/jobs/asset_checks.py video <capture_file>"}, {"kind": "record", "path": "<record_file>", "check": "jq -e --arg sha <reviewed_sha> '.live_sha==$sha' <record_file>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "grep -q '[^[:space:]]' plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "capture", "path": "<capture_file>", "check": "python3 plans/core/jobs/asset_checks.py duration <capture_file> --min <total_s> --max <total_s> && python3 plans/core/jobs/asset_checks.py dims <capture_file> --min-w <frame_w> --min-h <frame_h> --exact && python3 plans/core/jobs/asset_checks.py content <capture_file> --min-std <image_min_std> --samples 8 && python3 plans/core/jobs/asset_checks.py loudness <capture_file> --lufs-min <lufs_min> --lufs-max <lufs_max> --tp-max <tp_max> && python3 plans/core/jobs/asset_checks.py streams <capture_file> --video 1 --audio 1 --other 0"}, {"kind": "record", "path": "<capture_record>", "check": "python3 plans/core/jobs/asset_checks.py record-sha-full <capture_record> capture_sha256 <capture_file> && python3 plans/core/jobs/asset_checks.py record-eq <capture_record> --equal 'live_sha=<live_sha>;voice_mode=<voice_mode>'"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require result"}]
 git_schema: {}
 written_by: Noema
 instance_id: ""
@@ -52,20 +52,24 @@ own_minutes: ""
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
+hadi_verdict: true
+maker_run: ""
+held_since: ""
+held_minutes: 0
 ---
-# FINAL-CAPTURE — Final capture render/record
+# FINAL-CAPTURE — Capture final MP4 from live build (composite)
 ## 1. Start
-Final capture render/record. Ready when: final100. Missing/sha-mismatch source: HELD held_on exact input, seal BLOCKED, take other work.
+Capture final MP4 from live build (composite). Ready when: every UNIT-FINAL100 DONE and LIVE-PROMOTE DONE at live_sha and clone-voice swap DONE (swap type is a named catalog gap until written). Missing/sha-mismatch source: HELD held_on exact input, seal BLOCKED, take other work. Composite: one capture child per unit at reviewed sha + join child, own buckets; closes only when last child checked. MP4 at storage_location outside jobs branch, only record committed.
 ## 2. Context
-Instance front matter; producer outputs for depends_on; unit transcript/PDF context; Hadi ARC/walkthrough; standards; template/lifecycle. Nothing else needed.
+Instance front matter; producer outputs at sha named in ready_when; standards groups [visual, audio, structure] injected whole; template/lifecycle.
 ## 3. Steps
-1. Claim fresh-head first-commit-wins, claimed_by/at commit before work. (~1 min)
-2. capture final video/audio proof files. (~8 min)
-3. Seal final commit, remote readback, one-line inbox note. (~1 min)
+1. Claim fresh-head first-commit-wins, claimed_by/at commit before work; resolve placeholders, target_files includes hq note. (~1 min)
+2. Per-unit capture children at live_sha plus join child; MP4 stored at storage_location outside jobs branch, record committed; duration vs JSON-computed total, dims exact, content samples, loudness tokens. (~8 min own)
+3. Run checks, seal, readback, note; review plays capture vs live at sampled timestamps. (~1 min)
 ## 4. Done-check (deterministic)
-- Commit touches exactly target_files; JSON diff inside target_paths (+may_create_paths CREATE only); FILL/LINK no key add/remove.
-- capture exists duration sha.
+- Commit touches exactly target_files; JSON diff inside target_paths (+may_create_paths CREATE only).
+- Record sha is 64-hex, live_sha matches, duration/dims/loudness present; check_all is a ready pre-condition, never the deliverable.
 ## 5. Report + git stamp
-Subject instance_id change. Trailers Job-Type:FINAL-CAPTURE@v2 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
+Subject instance_id change. Trailers Job-Type:FINAL-CAPTURE@v3 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report evidence and which fix-pack lines landed.
 ## 6. Failure
-Checker refusal fix once, second FAILED cause. Kill at 20 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.
+Checker refusal fix once, second FAILED cause. Kill at 2x bucket: never merge partial, step+cause, change something, reactivate; twice ESCALATED. Review reject makes -R for a different worker.
