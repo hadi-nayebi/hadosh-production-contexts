@@ -13,10 +13,6 @@
     "ease": "smooth"
    },
    "assets": {
-    "computer-void": {
-     "path": "assets/computer/void.png",
-     "sha256": "afc5c7a8a1a63ab3cedccf2c85ad266f529cb99475e588e247da0b6d53046d77"
-    },
     "ravi-b049": {
      "src": "assets/audio/voice/placeholder-ravi/B049_ravi.wav",
      "sha256": "0c9a8ebde6931aa2fcd8d65f1a3b7724de696909d6361991e56f54dc1049156a",
@@ -172,8 +168,52 @@
     }
    ],
    "background": {
-    "asset": "computer-void",
-    "src": "LAYER1_BACKGROUND.md unit 5 (B049-B056 computer void)"
+    "asset": null,
+    "state": "invisible",
+    "kind": "none",
+    "track": [
+     {
+      "at": [
+       "@B049",
+       0.0
+      ],
+      "state": "invisible"
+     },
+     {
+      "at": [
+       "@B056",
+       0.0
+      ],
+      "state": "invisible"
+     }
+    ],
+    "fade_in": {
+     "span": [
+      [
+       "@B049",
+       0.0
+      ],
+      [
+       "@B049",
+       1.0
+      ]
+     ]
+    },
+    "fade_out": {
+     "span": [
+      [
+       "@B056",
+       0.0
+      ],
+      [
+       "@B056",
+       1.0
+      ]
+     ]
+    },
+    "halo": null,
+    "why": "computer void: no background image; the background slot is invisible for the whole unit (B049-B056), so the compiler paints no background node over the root void. A halo look, if wanted later, is a separate image asset layer, not this slot.",
+    "src": "plans/context/reports/VOID-RECIPE-1844.md ADDENDUM 2026-12-14 18:58 EST (Hadi 18:56 visible/invisible background; void = invisible/none)"
    }
   },
   "beats": [

@@ -33,6 +33,14 @@
     "screen-dot": {
      "path": "system/scenes/assets/unit-04/screen-dot.png",
      "sha256": "4dd870ac9743a326865c68fc4e50b2e237eb37175abd37443b2aaae4789e58e7"
+    },
+    "bracket-three-names": {
+     "path": "system/scenes/assets/unit-04/bracket-three-names.png",
+     "sha256": "51518a035fed05d01ecd4db9ed145f96c9e66162fb29987cc4e1e09439ee49dc"
+    },
+    "trial-3": {
+     "path": "system/scenes/assets/unit-04/trial-3.png",
+     "sha256": "07fbb0b4f721377af1039efa9487f6464c9af89df6a67b06d82587988b010bd7"
     }
    },
    "carry_in": [
@@ -2348,6 +2356,29 @@
        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P17",
        "exit": {
         "kind": "fade"
+       },
+       "asset": "bracket-three-names",
+       "box": [
+        196,
+        546,
+        354,
+        46
+       ],
+       "text": "[ size, history, speed ]",
+       "geometry": {
+        "master": [
+         1280,
+         720
+        ],
+        "box": [
+         196,
+         546,
+         354,
+         46
+        ],
+        "right_edge": 550,
+        "houseboat_left_edge": 568,
+        "clearance_px": 18
        }
       },
       {
@@ -2364,6 +2395,35 @@
        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P17",
        "exit": {
         "kind": "fade"
+       },
+       "asset": "trial-3",
+       "box": [
+        688,
+        612,
+        112,
+        33
+       ],
+       "geometry": {
+        "master": [
+         1280,
+         720
+        ],
+        "trial_3_from": [
+         800,
+         645
+        ],
+        "trial_3_tip": [
+         688,
+         612
+        ],
+        "subtitle_band_top": 628,
+        "tip_above_band_px": 16,
+        "box": [
+         688,
+         612,
+         112,
+         33
+        ]
        }
       }
      ]
