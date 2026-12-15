@@ -6,6 +6,10 @@
   asset_checks.py provenance <file> --require k1,k2,...    every key present with a non-empty value;
                                                            *_url keys must be http(s) URLs
   asset_checks.py signal <audio> --min-db D                mean volume above D dBFS (refuses silence)
+  asset_checks.py leading-silence <audio> --max-s S [--threshold-db D]
+                                                           first audible sample within S seconds of
+                                                           the file start (a cue lands on its anchor,
+                                                           not seconds after it; Noema AUD-SFX-FIND r3)
   asset_checks.py content <image> --min-std S              pixel std-dev at least S (refuses flat/black frames)
   content <video> --min-std S --samples N                   N evenly spaced frames, every one must pass
                                                            (content also refuses incompressible noise)
@@ -147,6 +151,22 @@ def signal(path, min_db):
     v = float("-inf") if m.group(1) == "-inf" else float(m.group(1))
     if v < min_db: return False, f"mean {v} dB < {min_db} (silent or near-silent)"
     return True, f"mean {v} dB ok"
+
+def leading_silence(path, max_s, threshold_db=-50.0):
+    # Noema AUD-SFX-FIND r3: 2.0s leading silence + 0.5s tone passed duration,
+    # signal and loudness; the cue would land two seconds after its anchor.
+    if not os.path.isfile(path): return False, f"missing {path}"
+    r = subprocess.run(["ffmpeg", "-v", "info", "-i", path, "-af",
+                        f"silencedetect=noise={threshold_db}dB:d=0.01", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    starts = [float(x) for x in re.findall(r"silence_start:\s*([\d.]+)", r.stderr)]
+    ends = [float(x) for x in re.findall(r"silence_end:\s*([\d.]+)", r.stderr)]
+    if not starts or starts[0] > 0.01:
+        return True, "audible from the file start"
+    if not ends: return False, f"silent throughout: {path}"
+    if ends[0] > max_s:
+        return False, f"first audible sample at {ends[0]:.2f}s > {max_s}s (leading silence untrimmed)"
+    return True, f"first audible sample at {ends[0]:.2f}s <= {max_s}s"
 
 import zlib, hashlib
 
@@ -587,19 +607,29 @@ def render_record(record, clip, rng, fps, min_samples):
 
 def range_disjoint(record, folder):
     # Noema VID-BLENDER-RENDER r3 step 3: two split instances could render the same frames.
+    # r5: a camera-less record let an overlapping sibling with camera camA escape
+    # exit 0, and two cameras on one blend were indistinguishable. Camera is
+    # required (plain object name, as in light_record); an overlapping sibling
+    # on the same blend with no/invalid camera cannot prove a different camera.
     if not os.path.isfile(record): return False, f"missing {record}"
     me = _vals(record); m = re.match(r"^(\d+)-(\d+)$", me.get("frame_range", ""))
     if not m: return False, "frame_range not N-M"
+    if not re.match(r"^[A-Za-z][\w.-]*$", me.get("camera", "")):
+        return False, f"camera {me.get('camera')!r} missing or not a plain object name (render record must name its camera)"
     s, e = int(m.group(1)), int(m.group(2))
     for f in sorted(os.listdir(folder)):
         p = os.path.join(folder, f)
         if not f.endswith(".render.yaml") or os.path.abspath(p) == os.path.abspath(record): continue
         o = _vals(p)
-        if o.get("blend_sha") != me.get("blend_sha") or o.get("camera", "") != me.get("camera", ""): continue
+        if o.get("blend_sha") != me.get("blend_sha"): continue
         mm = re.match(r"^(\d+)-(\d+)$", o.get("frame_range", ""))
-        if mm and int(mm.group(1)) <= e and s <= int(mm.group(2)):
-            return False, f"frames {s}-{e} overlap {f} ({o.get('frame_range')}) on the same blend"
-    return True, f"frames {s}-{e} disjoint from sibling renders"
+        if not (mm and int(mm.group(1)) <= e and s <= int(mm.group(2))): continue
+        oc = o.get("camera", "")
+        if not re.match(r"^[A-Za-z][\w.-]*$", oc):
+            return False, f"frames {s}-{e} overlap {f} ({o.get('frame_range')}) on the same blend and {f} names no camera, so a different camera cannot be proven"
+        if oc == me["camera"]:
+            return False, f"frames {s}-{e} overlap {f} ({o.get('frame_range')}) on the same blend and camera {oc}"
+    return True, f"frames {s}-{e} disjoint from sibling renders on camera {me['camera']}"
 
 def blend_file(path, sha):
     # Noema VID-BLENDER-RENDER r3 d8/step 5: a ten-byte text file passed as the blend; nothing re-hashed at seal.
@@ -818,13 +848,22 @@ def selftest_fixd(t, d):
     t(not render_record(rr, legit, "250-1", 25, 64)[0], "fixD: reversed range / samples 1 / render 0 refused")
     open(rr, "w").write("blend_sha: aa\nframe_range: 1-9999\nfps: 25\nsamples: 128\nrender_seconds: 40\n")
     t(not render_record(rr, legit, "1-9999", 25, 64)[0], "fixD: range 1-9999 on a 3s clip refused")
-    open(rr, "w").write("blend_sha: aa\nframe_range: 1-75\nfps: 25\nsamples: 128\nrender_seconds: 40\n")
+    open(rr, "w").write("blend_sha: aa\ncamera: camA\nframe_range: 1-75\nfps: 25\nsamples: 128\nrender_seconds: 40\n")
     t(render_record(rr, legit, "1-75", 25, 64)[0], "fixD: 75 frames at 25 fps == 3s clip accepted")
     t(not render_record(rr, legit, "76-150", 25, 64)[0], "fixD: range not the minted range refused")
-    r3 = os.path.join(d, "y.render.yaml"); open(r3, "w").write("blend_sha: aa\nframe_range: 50-120\n")
-    t(not range_disjoint(rr, d)[0], "fixD: overlapping sibling range refused")
-    open(r3, "w").write("blend_sha: aa\nframe_range: 76-150\n")
+    r3 = os.path.join(d, "y.render.yaml"); open(r3, "w").write("blend_sha: aa\ncamera: camA\nframe_range: 50-120\n")
+    t(not range_disjoint(rr, d)[0], "fixD: overlapping sibling range same camera refused")
+    open(r3, "w").write("blend_sha: aa\ncamera: camA\nframe_range: 76-150\n")
     t(range_disjoint(rr, d)[0], "fixD: disjoint sibling range accepted")
+    # VID-BLENDER-RENDER r5 planted: camera-less own record, sibling camA overlaps
+    open(rr, "w").write("blend_sha: aa\nframe_range: 1-75\n")
+    open(r3, "w").write("blend_sha: aa\ncamera: camA\nframe_range: 50-120\n")
+    t(not range_disjoint(rr, d)[0], "batchH: camera-less render record refused")
+    open(rr, "w").write("blend_sha: aa\ncamera: camA\nframe_range: 1-75\n")
+    open(r3, "w").write("blend_sha: aa\nframe_range: 50-120\n")
+    t(not range_disjoint(rr, d)[0], "batchH: overlapping camera-less sibling refused")
+    open(r3, "w").write("blend_sha: aa\ncamera: camB\nframe_range: 50-120\n")
+    t(range_disjoint(rr, d)[0], "batchH: overlapping sibling on a different named camera accepted")
     fb = os.path.join(d, "fake.blend"); open(fb, "wb").write(b"0123456789")
     t(not blend_file(fb, hashlib.sha256(b"0123456789").hexdigest())[0], "fixD: ten-byte text blend refused")
     gb = os.path.join(d, "g.blend"); open(gb, "wb").write(b"BLENDER-v402" + b"\0" * 64)
@@ -966,12 +1005,30 @@ def selftest():
     open(mn, "w").write("instance: I-9\nasset: MUSIC-1\nsource_host: music.example.org\nfit: calm piano under narration\nresult: track found and checked\n")
     t(note(mn, "I-9", ["asset", "source_host", "fit", "result"], [("fit", 4), ("result", 3)],
            [("asset", "MUSIC-1")], mp)[0], "note asset + source_host bound to plan row and provenance accepted")
+    # Noema AUD-SFX-FIND r3: leading silence + unfilled resolve token
+    lead = os.path.join(d, "lead.wav")
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "anullsrc=r=8000:cl=mono",
+                    "-f", "lavfi", "-i", "sine=f=440:r=8000", "-filter_complex",
+                    "[0]atrim=0:2[s];[1]atrim=0:0.5[t];[s][t]concat=n=2:v=0:a=1",
+                    lead], check=True)
+    t(not leading_silence(lead, 0.05)[0], "2s leading silence refused (AUD-SFX-FIND r3)")
+    t(leading_silence(tone, 0.05)[0], "tone from the start accepted by leading-silence")
+    t(not leading_silence(wav, 0.05)[0], "all-silent file refused by leading-silence")
+    t(main(["duration", tone, "--min", "<sfx_min_seconds>", "--max", "5"]) == 3,
+      "unfilled <sfx_min_seconds> token refused, not a usage crash (AUD-SFX-FIND r3)")
     selftest_fixd(t, d)
     print(f"selftest {ok}/{n}"); return 0 if ok == n else 3
 
 def main(a):
     if not a: print(__doc__); return 2
     if a[0] == "--selftest": return selftest()
+    # Noema AUD-SFX-FIND r3: a bound no standard supplied and no resolve filled
+    # reached the checker as a literal <token>. Refuse it by name (exit 3),
+    # never crash or silently pass.
+    unfilled = [x for x in a if re.search(r"<[A-Za-z_][\w]*>", x)]
+    if unfilled:
+        print(f"REFUSED unfilled resolve token(s) {unfilled}: instance_fill did not supply a value")
+        return 3
     cmd, f = a[0], (a[1] if len(a) > 1 else None)
     if cmd == "duration": r = duration(f, arg(a, "--min"), arg(a, "--max"))
     elif cmd == "dims": r = dims(f, arg(a, "--min-w", int), arg(a, "--min-h", int), "--exact" in a)
@@ -980,6 +1037,8 @@ def main(a):
     elif cmd == "provenance" and "--require" in a:
         lic = arg(a, "--licences", str); r = provenance(f, arg(a, "--require", str).split(","), lic.split(",") if lic else None, arg(a, "--track", str))
     elif cmd == "signal": r = signal(f, arg(a, "--min-db"))
+    elif cmd == "leading-silence":
+        r = leading_silence(f, arg(a, "--max-s"), arg(a, "--threshold-db") or -50.0)
     elif cmd == "loudness": r = loudness(f, arg(a, "--lufs-min"), arg(a, "--lufs-max"), arg(a, "--tp-max"))
     elif cmd == "content": r = content(f, arg(a, "--min-std"), arg(a, "--samples", int) or 1)
     elif cmd == "record-sha": r = record_sha(f, a[2], a[3])

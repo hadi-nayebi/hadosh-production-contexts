@@ -1,0 +1,446 @@
+[
+ {
+  "id": "UNIT-STAMP80",
+  "title": "Show Hadi one live unit at an honest 80 and record his stamp in the unit file",
+  "group": "json",
+  "sub": "hadi-gate",
+  "kind": "atomic",
+  "children": [],
+  "lane": "lead",
+  "tags": [
+   "json",
+   "unit",
+   "hadi",
+   "checkpoint"
+  ],
+  "hadi": true,
+  "ready": "python3 plans/core/jobs/stamp_check.py ready-unit --unit-file <unit_file> --sha <sha> --stage 80 --score-file <unit_dir>/json_score_<sha>.md (--prev-unit-file <prev_unit_file> | --first-unit) --live-ref <live_ref> exits 0: UNIT-SCORE wrote score >= 80 for this exact 40-hex live sha, the sha is on the live branch, the previous unit in story order has integer approval stage >= 80, this unit is not already stamped 80 or locked at 100 and has no verdict on this sha",
+  "nopick": "the ready-unit command exits non-zero (it names the reason); another instance holds this unit",
+  "inputs": [
+   "live unit file at the 40-hex live sha (UNIT-JSON, LIVE-PROMOTE)",
+   "json_score_<sha>.md (UNIT-SCORE)",
+   "previous unit file /unit/approval (its UNIT-STAMP80 or UNIT-FINAL100) or first_unit",
+   "earlier HADI_FEEDBACK files for this unit"
+  ],
+  "output": "a packet file, one new /unit/approval/log entry with Hadi's verdict on the pre-stamp live sha (stage/sha/score/hadi_ref mirrored on STAMP), and his exact words in this instance's feedback file",
+  "est": 7,
+  "review": "every deliverable check exits 0 (packet score pinned to the score file and 80 floor, submit note pinned to the log entry); the reviewer opens the hadi_ref message and confirms the score; review commit carries Hadi-Ref",
+  "fs": "film",
+  "std": [
+   "transcript",
+   "audio",
+   "visual",
+   "structure"
+  ],
+  "flow": "review",
+  "comp": "unit",
+  "fill": [
+   "scope.unit",
+   "resolve={unit_file, unit_dir, prev_unit_file or first_unit, sha = the 40-hex live-branch commit Hadi watches, taken before the stamp commit, live_ref, lead_inbox, instance_id}",
+   "source=[<unit_file> @<sha> (UNIT-JSON), <unit_dir>/json_score_<sha>.md (UNIT-SCORE), <prev_unit_file> (UNIT-STAMP80|UNIT-FINAL100) unless first_unit]",
+   "target_files=[<unit_file>, <unit_dir>/HADI_PACKET_<instance_id>.md, <unit_dir>/HADI_FEEDBACK_<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "target_paths=[/unit/approval]",
+   "may_create_paths=[/unit/approval]"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "<unit_dir>/HADI_PACKET_<instance_id>.md",
+    "check": "python3 plans/core/jobs/stamp_check.py packet --file <unit_dir>/HADI_PACKET_<instance_id>.md --kind unit --sha <sha> --max-questions 2 --stage 80 --score-file <unit_dir>/json_score_<sha>.md"
+   },
+   {
+    "kind": "json_path",
+    "path": "<unit_file>#/unit/approval",
+    "check": "python3 plans/core/jobs/stamp_check.py unit-approval --unit-file <unit_file> --sha <sha> --stage 80 --base-rev seal:<instance_id> --feedback <unit_dir>/HADI_FEEDBACK_<instance_id>.md --live-ref <live_ref>"
+   },
+   {
+    "kind": "file",
+    "path": "<unit_dir>/HADI_FEEDBACK_<instance_id>.md",
+    "check": "python3 plans/core/jobs/stamp_check.py feedback --file <unit_dir>/HADI_FEEDBACK_<instance_id>.md"
+   },
+   {
+    "kind": "file",
+    "path": "<unit_file>",
+    "check": "python3 plans/core/jobs/stamp_check.py trailer --base-rev seal:<instance_id> --file <unit_file>"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require verdict,sha,score,result --words result:3 && python3 plans/core/jobs/stamp_check.py unit-note --file plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --unit-file <unit_file> --sha <sha> --stage 80"
+   }
+  ],
+  "start": "Only a lead runs this. Hadi watches the live link, never a clip. The approval lives in the unit file because if it is not in the JSON it does not exist. approval/sha is the pre-stamp live sha he watched: the stamp commit changes the file, so it can never be the sha of the file that holds it. Before claiming, run the ready_when command; non-zero → do not claim, the instance stays HELD with `held_on` = the line printed. Formats are defined in plans/core/jobs/stamp_check.py.",
+  "context": [
+   "json_score_<sha>.md (score, gaps)",
+   "/unit/approval/log and the feedback files it names (last_seen_sha = the newest entry's sha, else none)",
+   "the live link at the sha",
+   "the injected standards groups (each change line and feedback item cites the id it touches)"
+  ],
+  "steps": [
+   "Write the packet (sha, last_seen_sha, score exactly the json_score_<sha>.md score (>= 80, stamp_check packet --stage 80 --score-file pins it; a score-3 packet refuses), voice_note naming an existing non-empty .mp3, live link, one `- [S:<id>|none]` line per change, at most two `Q:` lines) and send the live link with the voice note (audio A1) (2 min); then move RUNNING → BLOCKED → HELD with `held_on: Hadi verdict on <sha>` and `held_since` stamped, and commit the packet with a BLOCKED note. The wait is HELD, never RUNNING: it leaves the kill clock (queue-measured `held_minutes`), 0 own minutes.",
+   "On his answer: HELD → CLAIMABLE → the same lead re-claims the same instance (new kill_at). Append one /unit/approval/log entry {sha, stage 80, score, verdict STAMP|REJECT, hadi_ref, feedback: HADI_FEEDBACK_<instance_id>.md, at}; on STAMP set /unit/approval stage 80 (integer), sha, score, hadi_ref (2 min).",
+   "Write the feedback file: header equal to the entry, his exact words as `>` lines, one `- [S:<id>|none]` item per note (1 min)."
+  ],
+  "done_scope": "Commit touches exactly `target_files` plus create-only inbox notes; in the unit file only /unit/approval changes (diff-scope inside stamp_check unit-approval), where keys may be created.",
+  "done": [
+   "packet: 40-hex sha, last_seen_sha, score == json_score_<sha>.md score and >= 80 (packet --stage 80 --score-file), existing non-empty .mp3 voice note, live link with a real host, tagged change lines, at most two questions (stamp_check packet)",
+   "the seal adds exactly one log entry (earlier entries untouched): this sha, integer stage 80, integer score, STAMP (>= 80) or REJECT (< 80), a new message-id hadi_ref, this instance's feedback file; STAMP mirrors stage/sha/score/hadi_ref, REJECT leaves them unchanged; nothing outside /unit/approval changed; a stage-100 unit is never touched; sha is on the live branch (stamp_check unit-approval)",
+   "feedback header equals the entry; his exact words quoted; every item tagged (stamp_check feedback)",
+   "seal commit carries Hadi-Ref equal to the entry (stamp_check trailer)",
+   "submit note verdict/sha/score exactly one line each and equal to the stage-80 /unit/approval/log entry for this sha (stamp_check unit-note; sha deadbeef / score 999 refuse)"
+  ],
+  "stamp": "Hadi stamp unit JSON",
+  "report": "seal commit adds trailer `Hadi-Ref: <hadi_ref>` equal to the recorded verdict (checked by stamp_check trailer); the review commit carries the same trailer (commit_check, hadi_verdict).",
+  "fail": [
+   "Hadi does not answer: the instance stays HELD on his verdict; the kill clock does not run.",
+   "Hadi scores below 80: the REJECT log entry and itemised feedback are the sealed outcome (DONE); OPS-INSTANCE-CREATE mints one UNIT-APPLY per item with parent_instance = this instance, then UNIT-SCORE on the new live sha and a new UNIT-STAMP80 instance through readiness.",
+   "hadi_ref is format-checked (stamp_check) and must agree across the record, the feedback header and the seal trailer; no git-side store of Hadi's messages exists, so the non-maker reviewer opens that message id in the chat transcript and confirms the score before DONE."
+  ],
+  "version": 4
+ },
+ {
+  "id": "UNIT-FINAL100",
+  "title": "Bring a stamped unit to a real 99, record Hadi's 100 and lock the unit",
+  "group": "json",
+  "sub": "hadi-gate",
+  "kind": "atomic",
+  "children": [],
+  "lane": "lead",
+  "tags": [
+   "json",
+   "unit",
+   "hadi",
+   "final",
+   "lock"
+  ],
+  "hadi": true,
+  "ready": "python3 plans/core/jobs/stamp_check.py ready-unit --unit-file <unit_file> --sha <sha> --stage 100 --score-file <unit_dir>/json_score_<sha>.md (--prev-unit-file <prev_unit_file> | --first-unit) --live-ref <live_ref> exits 0 (integer approval stage 80, not at 100, UNIT-SCORE >= 99 on this exact live sha, sha on the live branch, no stage-100 verdict on it, previous unit in story order read at stage 100 too with integer approval stage >= 80 unless first_unit) AND `python3 plans/core/jobs/jobs.py children <stamp_instance> --all-done --expect-types UNIT-APPLY,UNIT-AUDIO-POLISH` exits 0 (every UNIT-APPLY from his notes and the UNIT-AUDIO-POLISH are DONE)",
+  "nopick": "either ready command exits non-zero (it names the reason); another instance holds this unit",
+  "inputs": [
+   "live unit file at the 40-hex live sha (UNIT-APPLY, UNIT-AUDIO-POLISH)",
+   "/unit/approval at stage 80 + its feedback file (UNIT-STAMP80)",
+   "json_score_<sha>.md >= 99 (UNIT-SCORE)",
+   "UNIT-APPLY and UNIT-AUDIO-POLISH instances under the stamp instance (jobs.py children)",
+   "previous unit file /unit/approval (its UNIT-STAMP80 or UNIT-FINAL100) or first_unit"
+  ],
+  "output": "a packet file and one new /unit/approval/log entry with his stage-100 verdict on the pre-stamp live sha; on FINAL /unit/approval stage 100 (integer), sha, score, hadi_ref and locked true",
+  "est": 7,
+  "review": "every deliverable check exits 0 (packet score pinned to the score file and 99 floor, submit note pinned to the stage-100 log entry, ready-unit reads prev-unit-file at stage 100); the reviewer opens the hadi_ref message and confirms his 100; review commit carries Hadi-Ref",
+  "fs": "film",
+  "std": [
+   "transcript",
+   "audio",
+   "visual",
+   "structure"
+  ],
+  "flow": "review",
+  "comp": "unit",
+  "fill": [
+   "scope.unit",
+   "resolve={prev_unit_file or first_unit, unit_file, unit_dir, sha = the 40-hex live-branch commit Hadi watches, taken before the stamp commit, live_ref, stamp_instance = the unit's DONE UNIT-STAMP80 instance with a STAMP entry, lead_inbox, instance_id}",
+   "source=[<unit_file> @<sha> (UNIT-APPLY|UNIT-AUDIO-POLISH), <unit_dir>/json_score_<sha>.md (UNIT-SCORE), children of <stamp_instance> (UNIT-APPLY, UNIT-AUDIO-POLISH), <prev_unit_file> (UNIT-STAMP80|UNIT-FINAL100) unless first_unit]",
+   "target_files=[<unit_file>, <unit_dir>/HADI_PACKET_<instance_id>.md, <unit_dir>/HADI_FEEDBACK_<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "target_paths=[/unit/approval]",
+   "may_create_paths=[/unit/approval]"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "<unit_dir>/HADI_PACKET_<instance_id>.md",
+    "check": "python3 plans/core/jobs/stamp_check.py packet --file <unit_dir>/HADI_PACKET_<instance_id>.md --kind unit --sha <sha> --max-questions 2 --stage 100 --score-file <unit_dir>/json_score_<sha>.md"
+   },
+   {
+    "kind": "json_path",
+    "path": "<unit_file>#/unit/approval",
+    "check": "python3 plans/core/jobs/stamp_check.py unit-approval --unit-file <unit_file> --sha <sha> --stage 100 --base-rev seal:<instance_id> --feedback <unit_dir>/HADI_FEEDBACK_<instance_id>.md --live-ref <live_ref>"
+   },
+   {
+    "kind": "file",
+    "path": "<unit_dir>/HADI_FEEDBACK_<instance_id>.md",
+    "check": "python3 plans/core/jobs/stamp_check.py feedback --file <unit_dir>/HADI_FEEDBACK_<instance_id>.md"
+   },
+   {
+    "kind": "file",
+    "path": "<unit_file>",
+    "check": "python3 plans/core/jobs/stamp_check.py trailer --base-rev seal:<instance_id> --file <unit_file>"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require verdict,sha,score,result --words result:3 && python3 plans/core/jobs/stamp_check.py unit-note --file plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --unit-file <unit_file> --sha <sha> --stage 100"
+   }
+  ],
+  "start": "After his 80 and every note applied, show Hadi the real 99 on the live link for his last 1%. On his 100 the unit is locked: later changes enter only as A/B variants. approval/sha is the pre-stamp live sha he watched. Before claiming, run both ready_when commands; non-zero → do not claim, the instance stays HELD with `held_on` = the line printed. The next unit's UNIT-STAMP80 and LIVE-PROMOTE read the lock through their own readiness; nothing is fired from here.",
+  "context": [
+   "/unit/approval/log and every feedback file it names",
+   "json_score_<sha>.md (>= 99)",
+   "UNIT-APPLY and UNIT-AUDIO-POLISH reports under the stamp instance",
+   "the injected standards groups"
+  ],
+  "steps": [
+   "Write the packet (sha, last_seen_sha = the stamp-80 sha, score exactly the json_score_<sha>.md score (>= 99, stamp_check packet --stage 100 --score-file pins it; a score-3 packet refuses), voice_note naming an existing non-empty .mp3, live link, one `- [S:<id>|none]` line per applied note, at most two `Q:`) and send the live link with the voice note (audio A1) (2 min); then move RUNNING → BLOCKED → HELD with `held_on: Hadi verdict on <sha>` and `held_since` stamped, and commit the packet with a BLOCKED note. The wait is HELD, never RUNNING: it leaves the kill clock (queue-measured `held_minutes`), 0 own minutes.",
+   "On his answer: HELD → CLAIMABLE → the same lead re-claims the same instance (new kill_at). Append one /unit/approval/log entry {sha, stage 100, score, verdict FINAL|REJECT, hadi_ref, feedback, at}; on FINAL set stage 100 (integer), sha, score, hadi_ref and locked true (JSON boolean) (2 min).",
+   "Write the feedback file: header equal to the entry and his exact words (1 min)."
+  ],
+  "done_scope": "Commit touches exactly `target_files` plus create-only inbox notes; in the unit file only /unit/approval changes (diff-scope inside stamp_check unit-approval), where keys may be created.",
+  "done": [
+   "packet on this sha: score == json_score_<sha>.md score and >= 99, existing non-empty .mp3 voice note, real-host live link (stamp_check packet --stage 100 --score-file)",
+   "the seal adds exactly one log entry: this sha, integer stage 100, FINAL with score 100 or REJECT below 100, a new message-id hadi_ref; base stage was integer 80; FINAL mirrors stage 100/sha/score/hadi_ref with locked exactly true (100.0, 1 and \"true\" refused); REJECT leaves the mirror unchanged; nothing outside /unit/approval changed; sha on the live branch (stamp_check unit-approval)",
+   "feedback header equals the entry; his exact words quoted (stamp_check feedback)",
+   "seal commit carries Hadi-Ref equal to the entry (stamp_check trailer)",
+   "submit note verdict/sha/score exactly one line each and equal to the stage-100 /unit/approval/log entry for this sha (stamp_check unit-note; a note announcing a lock that never happened refuses)"
+  ],
+  "stamp": "Hadi final unit JSON",
+  "report": "seal commit adds trailer `Hadi-Ref: <hadi_ref>` equal to the recorded verdict (checked by stamp_check trailer); the review commit carries the same trailer (commit_check, hadi_verdict).",
+  "fail": [
+   "Hadi does not answer: the instance stays HELD on his verdict; the kill clock does not run.",
+   "Hadi below 100: the REJECT entry and itemised feedback are the sealed outcome; stage stays 80; OPS-INSTANCE-CREATE mints one UNIT-APPLY per item with parent_instance = this instance, then UNIT-SCORE and a new UNIT-FINAL100 instance through readiness.",
+   "Lock enforcement: `stamp_check.py lock-guard BEFORE AFTER` refuses any change to a locked unit outside /unit/approval/log and /unit/variants (selftested); wiring it into commit_check for every commit is owed (Ravi). Until wired, the lock is checked by the reviewer of every later commit on that unit file, and LIVE-PROMOTE treats a lock-guard refusal as BLOCKED.",
+   "hadi_ref is format-checked (stamp_check) and must agree across the record, the feedback header and the seal trailer; no git-side store of Hadi's messages exists, so the non-maker reviewer opens that message id in the chat transcript and confirms the score before DONE."
+  ],
+  "version": 4
+ },
+ {
+  "id": "VID-BLENDER-RENDER",
+  "title": "Render one approved Blender scene setup to a clip",
+  "group": "asset",
+  "sub": "video",
+  "kind": "atomic",
+  "children": [],
+  "lane": "builder",
+  "tags": [
+   "asset",
+   "video",
+   "blender",
+   "render"
+  ],
+  "ready": "the Blender scene file is registered approved at its full sha with its model, material, light-camera and animation children DONE at sha (BL-MODEL, BL-MATERIAL, BL-LIGHT-CAMERA, BL-ANIMATE, BL-STILL) and the approved reference still from BL-STILL is registered with path, sha, frame_s and camera (the BL-STILL record camera, a plain object name) AND the plan row names length, frame size frame_w x frame_h, fps and the frame range AND the visual standards carry image_min_std, video_check_samples, render_ref_min_ssim (V12) and render_min_samples (V14)",
+  "nopick": "any BL child not DONE; the render would change the scene (that is a BL-* job); render time estimate over the bucket (split into frame ranges, one instance per range, each range its own scope); another instance holds an overlapping range on the same blend and camera; the still/registry names no camera (mint HELD, never invent one)",
+  "inputs": [
+   "approved .blend @sha",
+   "asset plan row",
+   "visual standards{}",
+   "approved reference still from BL-STILL (same camera; its record names the camera)"
+  ],
+  "output": "one rendered clip at exactly the plan frame size with real content plus a render record (blend sha, still sha, camera, frame range, engine, samples, time); the .blend is never modified",
+  "est": 12,
+  "review": "the checks pass; that the clip was rendered from this blend is proven mechanically only at the still's instant (ssim) and through the record ties; everything else about origin is reviewer-only: a non-maker plays it beside the panel and against the cut's camera and motion; below the cut never registers",
+  "fs": "film",
+  "std": [
+   "visual"
+  ],
+  "flow": "PDF->assets",
+  "comp": "scene",
+  "fill": [
+   "scope.asset",
+   "scope.scene",
+   "scope.segment=frames <frame_start>-<frame_end> (the range is the claim scope)",
+   "source=[.blend @full sha, reference still @sha, asset plan row @sha]",
+   "target_files=[<clip_file>, <render_record>, plans/job_instances/<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "resolve={asset_id=asset_plan.row.asset_id, frame_start, frame_end (from the plan row or the split), fps=asset_plan.row.fps, frame_w=asset_plan.row.frame_w, frame_h=asset_plan.row.frame_h, camera=asset_registry.still.camera (the BL-STILL record camera; mint HELD if absent or not a plain object name), render_dir=<video assets dir>/video, clip_file=<render_dir>/<asset_id>.f<frame_start>-<frame_end>.mp4, render_record=<render_dir>/<asset_id>.f<frame_start>-<frame_end>.render.yaml, clip_min_s=asset_plan.row.min_s, clip_max_s=asset_plan.row.max_s, image_min_w=standards.visual.image_min_px[0], image_min_h=standards.visual.image_min_px[1], image_min_std=standards.visual.image_min_std, video_check_samples=standards.visual.video_check_samples, blend_file=asset_registry.blend.path, blend_sha=source sha of the .blend (full 64 hex), ref_still=asset_registry.still.path, ref_still_at_s=asset_registry.still.frame_s, render_ref_min_ssim=standards.visual.render_ref_min_ssim, render_min_samples=standards.visual.render_min_samples, lead_inbox}"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "<clip_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py duration <clip_file> --min <clip_min_s> --max <clip_max_s>"
+   },
+   {
+    "kind": "file",
+    "path": "<clip_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py dims <clip_file> --min-w <image_min_w> --min-h <image_min_h>"
+   },
+   {
+    "kind": "file",
+    "path": "<clip_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py dims <clip_file> --min-w <frame_w> --min-h <frame_h> --exact"
+   },
+   {
+    "kind": "file",
+    "path": "<clip_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py content <clip_file> --min-std <image_min_std> --samples <video_check_samples>"
+   },
+   {
+    "kind": "file",
+    "path": "<clip_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py motion <clip_file> --samples <video_check_samples>"
+   },
+   {
+    "kind": "file",
+    "path": "<render_record>",
+    "check": "python3 plans/core/jobs/asset_checks.py provenance <render_record> --require blend_sha,still_sha,camera,frame_range,fps,engine,samples,render_seconds && python3 plans/core/jobs/asset_checks.py record-eq <render_record> --equal 'camera=<camera>'"
+   },
+   {
+    "kind": "file",
+    "path": "<render_record>",
+    "check": "python3 plans/core/jobs/asset_checks.py record-values <render_record> --numeric samples:1:4096,render_seconds:0:3600 --pattern engine=^(CYCLES|BLENDER_EEVEE_NEXT)$;frame_range=^[0-9]+-[0-9]+$;camera=^[A-Za-z][\\w.-]*$"
+   },
+   {
+    "kind": "file",
+    "path": "<render_record>",
+    "check": "python3 plans/core/jobs/asset_checks.py render-record <render_record> <clip_file> --range <frame_start>-<frame_end> --fps <fps> --min-samples <render_min_samples>"
+   },
+   {
+    "kind": "file",
+    "path": "<render_record>",
+    "check": "python3 plans/core/jobs/asset_checks.py range-disjoint <render_record> --dir <render_dir>"
+   },
+   {
+    "kind": "file",
+    "path": "<render_record>",
+    "check": "python3 plans/core/jobs/asset_checks.py record-sha-full <render_record> blend_sha <blend_file>"
+   },
+   {
+    "kind": "file",
+    "path": "<blend_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py blend-file <blend_file> --sha <blend_sha>"
+   },
+   {
+    "kind": "file",
+    "path": "<render_record>",
+    "check": "python3 plans/core/jobs/asset_checks.py record-sha-full <render_record> still_sha <ref_still>"
+   },
+   {
+    "kind": "file",
+    "path": "<clip_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py ssim <clip_file> <ref_still> --at <ref_still_at_s> --min <render_ref_min_ssim>"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require result,next --words result:3 && python3 plans/core/jobs/asset_checks.py record-eq plans/hq/<lead_inbox>/<instance_id>-submit.md --equal 'next=ASSET-REGISTER'"
+   }
+  ],
+  "start": "Render only; the scene is already approved. Blender runs with --disable-autoexec. Motion blur off for stills.",
+  "context": [
+   "the .blend and its BL children's records",
+   "the plan row",
+   "visual standards",
+   "the tools note for the Blender path"
+  ],
+  "steps": [
+   "Open with --disable-autoexec, confirm the scene's frame range covers <frame_start>-<frame_end>, fps == <fps> and output size (2 min).",
+   "Render frames <frame_start>-<frame_end> only (≤6 min; longer = split into ranges before claiming).",
+   "Encode at <fps>, write the render record (full blend_sha and still_sha, camera == <camera> from the BL-STILL record, frame_range, fps, engine, samples, render_seconds), run checks; the note names `next: ASSET-REGISTER` (2 min)."
+  ],
+  "done": [
+   "length within bounds; size at least image_min_px AND exactly the plan row frame frame_w x frame_h (aspect follows; a minimum-size clip against a larger plan frame fails)",
+   "real content in every sampled frame; real motion (not a frozen render)",
+   "render record: camera == <camera> (provenance + record-eq, plain object name), engine named, samples at least render_min_samples, render_seconds above 0, frame_range == the minted range with start below end, fps == minted fps == clip fps, (end-start+1)/fps == clip duration",
+   "no sibling render of the same blend and camera overlaps this range; a camera-less record, and an overlapping same-blend sibling naming no camera, both refuse (range-disjoint)",
+   "record carries the full blend and still shas; the blend is a real .blend and still hashes to the source sha at seal (never modified)",
+   "frame at the still's time resembles the approved still (camera/subject); origin beyond that instant is reviewer-only",
+   "inbox note names the instance, the result and next: ASSET-REGISTER"
+  ],
+  "stamp": "rendered",
+  "fail": [
+   "Render would exceed the bucket: kill, split by frame range, never raise the limit without a diagnosed reason."
+  ],
+  "version": 7,
+  "nojson": true
+ },
+ {
+  "id": "VIDEO-CREATE",
+  "title": "Create the video root file",
+  "group": "json",
+  "sub": "containers-A0",
+  "version": 7,
+  "kind": "atomic",
+  "lane": "builder",
+  "chats": [
+   "builder"
+  ],
+  "create": true,
+  "tags": [
+   "json",
+   "container",
+   "video",
+   "atomic",
+   "no-input"
+  ],
+  "ready": "the per-video config and the standards source exist at sha (OPS-PLAN-DAY DONE for this video) AND the config top-level pins reference as <name>@<sha> and player_origin as a strict https://<host> origin (valid host labels, no empty label or trailing dot, port 1-65535 if present, no path) for resolve at mint AND resolve.player = plans/context/compartment_player.js exists (the player empty-play will run) AND no video root file exists for this video",
+  "nopick": "the video root file already exists (claim guard `test ! -e` refuses); the config root does not point at the target file; resolve.reference/player_origin differ from the config top-level reference/player_origin, or reference is not <name>@<7-64 hex> or player_origin is not a strict https origin (UNIT-SCORE resolve requires both pinned here, bound to config not resolve alone); resolve.player is not plans/context/compartment_player.js or that file is missing/empty (video-note binds the note player line to it; /etc/passwd and nonexistent paths refuse)",
+  "inputs": [
+   "per-video config @sha (paths, unit list, root pointer, timing standards file, top-level reference <name>@<sha>, top-level player_origin strict https://<host>)",
+   "standards source @sha (the four groups transcript, audio, visual, structure)",
+   "compartment player plans/context/compartment_player.js and core plans/core/compartments/compartments_core.py (both resolved relative to container_checks.py, never cwd)"
+  ],
+  "output": "<video_json> = {schema: compartments/3, video: {units: [], standards: <the four groups copied whole>, music: null}}; nothing else in the root; resolve.reference and resolve.player_origin equal the config top-level pins, recorded exactly once each in the submit note with created_sha/config_sha as full git blob sha1 of the created root/config bytes (container_checks video-note), with player exactly resolve.player (plans/context/compartment_player.js, the file empty-play ran), for downstream minting (UNIT-SCORE)",
+  "est": 8,
+  "review": "python3 plans/core/jobs/container_checks.py video-root <video_json> --standards <standards_file> exits 0, bound exits 0 (core plans/core/compartments/compartments_core.py resolved relative to container_checks.py, never cwd), empty-play --player <player> prints EMPTY-PLAY yes and container_checks.py video-note <note> --instance <instance_id> --config <video_config> --created <video_json> --reference <reference> --player-origin <player_origin> --player <player> exits 0 (exactly one pin/sha/player line each; shas are the full git blob sha1 of root/config; pins equal resolve AND config; strict https origin; player == resolve.player, existing .js defining resolveCompartments + compartmentsToScene); the non-maker reruns all from fresh git",
+  "fs": "system",
+  "std": [
+   "structure"
+  ],
+  "fill": [
+   "scope.video",
+   "source=[per-video config @sha, standards source @sha]",
+   "target_files=[<video_json>, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "target_paths=[]",
+   "may_create_paths=[/schema, /video, /video/units, /video/standards, /video/music]",
+   "resolve={video_json, video_config, standards_file, timing_standards, lead_inbox, reference (= config top-level reference <name>@<sha>), player_origin (= config top-level player_origin strict https://<host>), player=plans/context/compartment_player.js}"
+  ],
+  "flow": "conversation->standards",
+  "comp": "video",
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "<video_json>",
+    "check": "python3 plans/core/jobs/container_checks.py video-root <video_json> --standards <standards_file>"
+   },
+   {
+    "kind": "file",
+    "path": "<video_json>",
+    "check": "python3 plans/core/jobs/container_checks.py bound --config <video_config> --target <video_json> --root"
+   },
+   {
+    "kind": "file",
+    "path": "<video_json>",
+    "check": "python3 plans/core/jobs/container_checks.py empty-play <video_json> --standards <timing_standards> --player <player>"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "grep -q '[^[:space:]]' plans/hq/<lead_inbox>/<instance_id>-submit.md"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "python3 plans/core/jobs/container_checks.py video-note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --config <video_config> --created <video_json> --reference <reference> --player-origin <player_origin> --player <player>"
+   }
+  ],
+  "start": "Create the root JSON for one video (S3: video.json points to unit files). It holds only the empty pointer list, the four standards groups and an empty music slot; never beats, scenes or film time (S2: audio is the only stored time). This instance also pins, at mint in resolve and exactly once each in the submit note, the comparison reference <name>@<sha> and beside it player_origin https://<host>, both equal to the config top-level pins (never resolve alone), which UNIT-SCORE resolve requires pinned by VIDEO-CREATE; neither value goes inside the root JSON.",
+  "context": [
+   "plans/context/COMPARTMENT_HIERARCHY.md (root rules) at head",
+   "plans/job_types/json/STRUCTURE_OPTIONS_PROPOSAL.md (option C) at head",
+   "<video_config> at the source sha (root pointer, unit list, timing standards file, top-level reference <name>@<sha>, top-level player_origin strict https://<host>)",
+   "plans/core/compartments/README.md (generic core; no video names in core)",
+   "plans/context/compartment_player.js (resolve.player) and plans/core/compartments/compartments_core.py (bound core), both script-relative to container_checks.py"
+  ],
+  "steps": [
+   "Claim guard (0.5 min): `test ! -e <video_json>` exits 0, the config root resolves to <video_json>, resolve.reference/player_origin equal the config top-level reference/player_origin, reference matches <name>@<7-64 hex> and player_origin is a strict https origin (valid host labels, no empty label/trailing dot, port 1-65535, no path); a root existing or the config pointing elsewhere → CANCELLED, a missing/malformed/mismatched pin → HELD naming it (never invent or repair a pin here).",
+   "Write <video_json> exactly as {\"schema\": \"compartments/3\", \"video\": {\"units\": [], \"standards\": <the transcript, audio, visual and structure groups copied whole from the standards source at sha>, \"music\": null}} — no schema_version key; timing offsets stay in the timing standards file the config names, never copied into the root (3 min).",
+   "Run video-root and bound (bound imports plans/core/compartments/compartments_core.py resolved relative to container_checks.py, never cwd, and names that path if missing; check_all core on this file, config root proven equal to the target, a missing root refused) until both exit 0 (1 min).",
+   "Run empty-play --player <player> through plans/context/compartment_player.js (resolve.player, the exact file the note must name); write the note with exactly one line each: `instance: <instance_id>`, `empty_play: yes`, `player: <player>`, `created_sha: <full git blob sha1 of <video_json> bytes>`, `config_sha: <full git blob sha1 of <video_config> bytes>`, `reference: <reference>` and `player_origin: <player_origin>`; run container_checks video-note --player <player> until exit 0 (1.5 min)."
+  ],
+  "done_scope": "The submit commit touches exactly `target_files` plus this instance's own job file; the new root's keys are inside `may_create_paths`; no unit file is created.",
+  "done": [
+   "video-root exit 0: schema compartments/3, units an empty list, standards equal to the source groups, music null, no beats/scenes/time/schema_version anywhere",
+   "bound exit 0: the config root is this file and the core (plans/core/compartments/compartments_core.py, script-relative) finds 0 findings on it",
+   "empty-play --player <player> yes through plans/context/compartment_player.js, recorded in the note as player exactly <player>",
+   "video-note exit 0: exactly one instance/empty_play/player/created_sha/config_sha/reference/player_origin line each (duplicate contradictory pins refuse); created_sha and config_sha are full 40-hex git blob sha1 matching the created root and config bytes (fake shas refuse); reference/player_origin equal resolve AND the config top-level pins (an evil origin in note+resolve alone refuses); player_origin is a strict https origin (a..b, trailing dot and port 99999 refuse); player == resolve.player and that existing .js defines resolveCompartments + compartmentsToScene (/etc/passwd and nonexistent/player.js refuse)",
+   "the `Schema-Version` trailer is the commit-stamp schema, not a JSON version; the JSON schema is only `schema: compartments/3`"
+  ],
+  "stamp": "create video root",
+  "git": {
+   "submit": {
+    "requires": [
+     "may_create_paths"
+    ],
+    "refuses": [
+     "unit_files_created"
+    ]
+   }
+  }
+ }
+]

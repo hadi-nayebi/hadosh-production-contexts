@@ -111,6 +111,13 @@
       "key": "sfx_leading_silence_max_s",
       "value": 0.05,
       "source": "proposed default, Ravi 2026-12-15 after Noema AUD-SFX-FIND r3 (2s leading silence passed every check; revertible)"
+    },
+    {
+      "id": "A16",
+      "rule": "A found music track is at most this long: long enough to cover the whole film without a loop, short enough to refuse hour-long mixes and streams that are not a single track.",
+      "key": "music_max_seconds",
+      "value": 1500,
+      "source": "proposed default, Ravi 2026-12-15 fixF (revertible; = this video's ~20:00 runtime target + 25% headroom; AUD-MUSIC-FIND v8 STOPs at mint without it; to be flagged to Hadi with the set)"
     }
   ],
   "visual": [

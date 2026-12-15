@@ -10,7 +10,8 @@ import json
 
 import compartments_core as core
 
-STDS = {'lead-in': -0.25, 'land': -0.02, 'gap': 0.3}
+STDS = {'lead-in': -0.25, 'land': -0.02, 'gap': 0.3,
+        'pulse_min_spacing_s': 0.5, 'pulse_duration_s': 0.4}
 SHA_A1, SHA_A2, SHA_B1 = 'a' * 64, 'b' * 64, 'c' * 64
 
 
@@ -141,6 +142,29 @@ PLANTS = [
     P('C28', 'root registered asset without kind', lambda d: d['video']['assets']['m1'].pop('kind'), base=root),
     P('C27', 'word tokens != transcript tokens (duplicated word)',
       lambda d: words(d, 0).insert(3, dict(words(d, 0)[2], id='a1.w3b', t0=1.1, t1=1.15))),
+    # Noema BEAT-CHOREO-ADD r2: ghost target, kind camera, banana off/duration sealed clean
+    P('C29', 'choreo ghost target + camera kind + banana off/duration',
+      lambda d: bt(d, 0).update(choreo=[{"target": "ghost", "kind": "camera",
+                                         "anchor": {"word": "nosuch", "off": "banana"},
+                                         "duration": "banana"}])),
+    P('C29', 'choreo target not a layer on the beat',
+      lambda d: bt(d, 0).update(choreo=[{"target": "bar", "kind": "motion",
+                                         "anchor": {"word": "a1.w2", "off": 0.0}, "duration": 0.3}])),
+    P('C29', 'pulse on an unstressed onset',
+      lambda d: bt(d, 0).update(choreo=[{"target": "dot", "kind": "pulse",
+                                         "anchor": {"word": "a1.w2", "off": 0.0}, "duration": 0.3}])),
+    P('C29', 'two pulses closer than pulse_min_spacing_s',
+      lambda d: (words(d, 0)[1].update(stressed=True), words(d, 0)[2].update(stressed=True),
+                 bt(d, 0).update(choreo=[
+                     {"target": "dot", "kind": "pulse",
+                      "anchor": {"word": "a1.w2", "off": 0.0}, "duration": 0.3},
+                     {"target": "glow", "kind": "pulse",
+                      "anchor": {"word": "a1.w3", "off": 0.0}, "duration": 0.3}]))),
+    P('C29', 'pulse longer than pulse_duration_s',
+      lambda d: (words(d, 0)[1].update(stressed=True),
+                 bt(d, 0).update(choreo=[{"target": "dot", "kind": "pulse",
+                                           "anchor": {"word": "a1.w2", "off": 0.0},
+                                           "duration": 0.9}]))),
 ]
 
 
@@ -188,6 +212,18 @@ def run():
     hy = not f4
     print(f'{"PASSED " if hy else "FAILED "} hyphen/case/punctuation normalization passes C27: {f4[:2]}')
     ok &= hy
+    # a legal pulse + motion pass C29 (stressed onset, spacing, duration)
+    d5 = unit_a()
+    words(d5, 0)[1].update(stressed=True)
+    bt(d5, 0).update(choreo=[{"target": "dot", "kind": "pulse",
+                              "anchor": {"word": "a1.w2", "off": 0.0},
+                              "duration": "std:pulse_duration_s"},
+                             {"target": "glow", "kind": "motion",
+                              "anchor": {"word": "a1.w4", "off": "std:land"}, "duration": 0.6}])
+    f5 = core.check_unit(d5, STDS)
+    ch = not f5
+    print(f'{"PASSED " if ch else "FAILED "} legal choreo pulse+motion pass C29: {f5[:2]}')
+    ok &= ch
     covered, hit = set(), 0
     for cid, name, d, kw in PLANTS:
         f = check(d, **kw)

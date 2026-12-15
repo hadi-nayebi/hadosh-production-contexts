@@ -1,0 +1,107 @@
+[
+ {
+  "id": "IMG-GENERATE",
+  "title": "Generate one image for one planned asset from the stable prompt",
+  "group": "asset",
+  "sub": "image",
+  "kind": "atomic",
+  "children": [],
+  "lane": "builder",
+  "tags": [
+   "asset",
+   "image",
+   "generate"
+  ],
+  "ready": "the ASSET-PLAN instance DONE at its sha carries a row of medium image with its PDF panel cite AND the visual standards carry image_min_px, image_min_std and image_provenance_keys AND the stable prompt file exists at sha",
+  "nopick": "standard or stable prompt missing (STOP); a registered approved image already fits (reuse); the row needs real 3D geometry (that is BL-* work, never a flat image)",
+  "inputs": [
+   "asset plan row",
+   "the PDF panel it cites",
+   "stable style prompt",
+   "visual standards{}"
+  ],
+  "output": "one image file at least render-frame size plus provenance (prompt, model, seed or id, plan row, panel cite) under the video assets folder",
+  "est": 14,
+  "review": "every asset_check passes; a non-maker puts the image beside its PDF panel, scores it out of 10 with a one-line critique, and the image is attached to any report at whatever score; below 8 the reviewer rejects and the job redoes with the critique (three tries, then escalate) Reviewer proves the recorded prompt was the prompt sent and the subject matches panel_cite.",
+  "fs": "film",
+  "std": [
+   "visual"
+  ],
+  "flow": "PDF->assets",
+  "comp": "scene",
+  "fill": [
+   "scope.asset",
+   "scope.scene",
+   "source=[ASSET-PLAN row @sha, cited PDF panel @sha, stable prompt file @sha]",
+   "target_files=[plans/job_instances/<instance_id>.md, <image_file>, <provenance_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "target_files=[<image_file>, <provenance_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md]"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "<image_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py dims <image_file> --min-w <image_min_w> --min-h <image_min_h>"
+   },
+   {
+    "kind": "file",
+    "path": "<image_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py content <image_file> --min-std <image_min_std>"
+   },
+   {
+    "kind": "file",
+    "path": "<image_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py still-ext <image_file>"
+   },
+   {
+    "kind": "file",
+    "path": "<provenance_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py record-sha <provenance_file> prompt_base_sha <stable_prompt_file>"
+   },
+   {
+    "kind": "file",
+    "path": "<provenance_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py provenance <provenance_file> --require <image_provenance_keys>"
+   },
+   {
+    "kind": "file",
+    "path": "<provenance_file>",
+    "check": "bash -c \"grep -qF 'plan_row: <plan_row>' <provenance_file> && grep -qF 'cite: <panel_cite>' <provenance_file> && grep -Eq '^content_words: [^[:space:]]' <provenance_file>\""
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "bash -c \"grep -qw '<instance_id>' plans/hq/<lead_inbox>/<instance_id>-submit.md && grep -qw '<asset_id>' plans/hq/<lead_inbox>/<instance_id>-submit.md\""
+   },
+   {
+    "kind": "file",
+    "path": "<provenance_file>",
+    "check": "bash -c \"p=\\$(grep -m1 '^prompt:' <provenance_file>) && for w in <content_words>; do echo \\\"\\$p\\\" | grep -qiw \\\"\\$w\\\" || exit 1; done\""
+   }
+  ],
+  "start": "One stable prompt per style; change only the content words for this row. A flat image never stands in for 3D geometry.",
+  "context": [
+   "the plan row and its PDF panel",
+   "the stable prompt file",
+   "visual standards"
+  ],
+  "steps": [
+   "Write the content words from the panel into the stable prompt (2 min).",
+   "Generate; pick the best of up to 3; save at frame size (5 min).",
+   "Write provenance tied to plan row and panel cite, recording the exact prompt sent in its `prompt:` field; run every check (dims, content, still-ext so codec matches the .png extension, prompt sha, provenance, content words inside the recorded prompt field); hand to ASSET-REGISTER (5 min)."
+  ],
+  "done": [
+   "size at least image_min_px",
+   "every provenance key non-empty",
+   "stable prompt unchanged except content words (prompt_base_sha matches the stable prompt file)",
+   "image has real content (std \u2265 image_min_std)",
+   "codec matches the .png extension (still-ext; png bytes named .mp4 refuse)",
+   "every content word appears in the recorded `prompt:` field itself, not merely somewhere in provenance"
+  ],
+  "stamp": "image generated",
+  "fail": [
+   "Three tries miss the panel: ESCALATE with the best try, its honest score and critique; never submit below 8."
+  ],
+  "version": 8,
+  "nojson": true
+ }
+]

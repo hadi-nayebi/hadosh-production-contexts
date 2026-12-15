@@ -8,20 +8,29 @@ all passed). This checker binds the records to the spec and to each other:
 
 Usage (exit 0 ok, 3 refused with reason, 2 usage/unreadable):
   ab_checks.py build --instance ID --record build_record.json
-      --spec spec.json --base-file F --base-sha256 HEX
+      --spec spec.json --spec-sha256 HEX --base-file F --base-sha256 HEX
   ab_checks.py pick --record pick_record.json --build-record build_record.json
-      --spec spec.json --hadi-ref REF
+      --build-sha256 HEX --spec spec.json --spec-sha256 HEX --hadi-ref REF
+      --verdict-record verdict.json --verdict-sha256 HEX
+  ab_checks.py note --note NOTE --instance ID --record build_or_pick.json
   ab_checks.py --selftest
 
 Spec JSON (AB-SPEC): {variants: [name | {name|id|variant}], metric,
 decision_rule, hadi_ref}. Build record JSON: {base_sha256, variants:
-[{variant, fork, score}]}. Pick record JSON: {winner, losers: [name],
-scores: {name: score}, rule, hadi_ref, rule_evidence?}. AB-FORK children
-name their variant in objective as `variant: <name>` (AB-BUILD mints them
-so). Instances: $JOBS_INST_DIR or plans/job_instances (jobs.py convention).
-hadi_ref format is stamp_check.py's: a message id, never a placeholder.
+[{variant, fork, score, score_record}]}; each score_record is a JSON file
+{variant, fork, fork_sha256, score} written when that fork was scored, so a
+score is tied to the exact fork bytes and to the AB-FORK child whose
+target_files name that fork. Pick record JSON: {winner, losers: [name],
+scores: {name: score}, rule, hadi_ref, rule_evidence?}. The verdict record
+{hadi_ref, winner} is written by the lead from Hadi's verdict and sha-pinned
+at mint, before the pick runs. AB-FORK children name their variant in
+objective as `variant: <name>` (AB-BUILD mints them so). Instances:
+$JOBS_INST_DIR or plans/job_instances (jobs.py convention). hadi_ref format
+is stamp_check.py's: a message id, never a placeholder. Noema r3: scores,
+fork paths, spec/build files and hadi_ref were all maker-supplied and
+unopened; every one is now opened or sha-pinned.
 """
-import glob, hashlib, json, os, re, sys
+import glob, hashlib, json, math, os, re, sys
 
 INST = os.environ.get("JOBS_INST_DIR", "plans/job_instances")
 DONE = ("DONE", "LANDED", "CONDENSED")
@@ -53,7 +62,24 @@ def spec_variants(spec):
 
 
 def is_score(x):
-    return isinstance(x, (int, float)) and not isinstance(x, bool)
+    # Noema r3: NaN passed (isinstance float) and poisoned every comparison.
+    return (isinstance(x, (int, float)) and not isinstance(x, bool)
+            and math.isfinite(x))
+
+
+def file_sha(path):
+    return hashlib.sha256(open(path, "rb").read()).hexdigest()
+
+
+def check_pin(path, pin, what):
+    """None if the file's sha256 equals the mint-time pin, else a refusal."""
+    if not HEX64.match(pin or ""):
+        return f"--{what}-sha256 is not a sha256"
+    digest = file_sha(path)
+    if digest != pin:
+        return (f"{what} file sha256 {digest[:12]} != pinned {pin[:12]} "
+                "(file moved or doctored since mint)")
+    return None
 
 
 def build_scores(record):
@@ -83,6 +109,9 @@ def read_inst(path):
 
 
 def cmd_build(a):
+    err = check_pin(a["spec"], a["spec_sha256"], "spec")
+    if err:
+        return refuse(err)
     spec, record = load_json(a["spec"]), load_json(a["record"])
     variants = spec_variants(spec)
     if len(variants) < 2 or "" in variants or len(set(variants)) != len(variants):
@@ -96,14 +125,14 @@ def cmd_build(a):
         return refuse("--base-sha256 is not a sha256")
     if record.get("base_sha256") != a["base_sha256"]:
         return refuse("build record base_sha256 != instance base_sha256")
-    digest = hashlib.sha256(open(a["base_file"], "rb").read()).hexdigest()
+    digest = file_sha(a["base_file"])
     if digest != a["base_sha256"]:
         return refuse(f"base file changed: sha256 {digest[:12]} != {a['base_sha256'][:12]}")
     kids = [fm for fm in (read_inst(p) for p in sorted(glob.glob(os.path.join(INST, "*.md"))))
             if fm.get("parent_instance") == a["instance"]]
     if len(kids) != len(variants):
         return refuse(f"{len(kids)} AB-FORK children for {len(variants)} spec variants")
-    seen = []
+    seen, child_of = [], {}
     for k in kids:
         if k.get("type_id") != "AB-FORK":
             return refuse(f"child {k.get('instance_id')} is {k.get('type_id')}, not AB-FORK")
@@ -113,14 +142,56 @@ def cmd_build(a):
         m = re.search(r"variant:\s*(\S+)", str(k.get("objective") or ""))
         if not m:
             return refuse(f"child {k.get('instance_id')} objective names no variant")
-        seen.append(m.group(1))
+        seen.append(m.group(1)); child_of[m.group(1)] = k
     if sorted(seen) != sorted(variants):
         return refuse(f"child variants {sorted(seen)} != spec variants {sorted(variants)}")
+    # Noema r3: fork paths and scores were self-reported (nowhere/does-not-exist
+    # and score 999 passed). Open every fork, tie it to its AB-FORK child's
+    # target_files, and tie the score to the score record for those bytes.
+    for row in record["variants"]:
+        v, fork = row["variant"], row["fork"]
+        targets = [str(t) for t in (child_of[v].get("target_files") or [])]
+        if fork not in targets:
+            return refuse(f"variant {v}: fork {fork!r} is not in AB-FORK child "
+                          f"{child_of[v].get('instance_id')} target_files {targets}")
+        if not os.path.isfile(fork):
+            return refuse(f"variant {v}: fork file {fork!r} does not exist")
+        sr_path = row.get("score_record")
+        if not isinstance(sr_path, str) or not os.path.isfile(sr_path):
+            return refuse(f"variant {v}: score_record {sr_path!r} does not exist")
+        sr = load_json(sr_path)
+        if sr.get("variant") != v or sr.get("fork") != fork:
+            return refuse(f"variant {v}: score record names {sr.get('variant')!r}/{sr.get('fork')!r}")
+        if sr.get("fork_sha256") != file_sha(fork):
+            return refuse(f"variant {v}: score record fork_sha256 != the fork file's sha256 "
+                          "(score was not taken on these bytes)")
+        if not is_score(sr.get("score")) or sr["score"] != row["score"]:
+            return refuse(f"variant {v}: build score {row['score']!r} != score record "
+                          f"{sr.get('score')!r}")
     print(f"AB BUILD OK {len(variants)} variants, base unchanged")
     return 0
 
 
+def evidence_cites(evidence, scores):
+    """rule_evidence must cite every variant's metric value (Noema r3:
+    rule_evidence 'banana' passed). Returns the variants not cited."""
+    ev = str(evidence or "")
+    missing = []
+    for v, s in scores.items():
+        forms = {str(s), str(int(s)) if float(s).is_integer() else str(s)}
+        if v not in ev or not any(re.search(r"(?<![\w.])" + re.escape(f) + r"(?![\w.])", ev)
+                                  for f in forms):
+            missing.append(v)
+    return missing
+
+
 def cmd_pick(a):
+    for path, pin, what in ((a["build_record"], a["build_sha256"], "build"),
+                            (a["spec"], a["spec_sha256"], "spec"),
+                            (a["verdict_record"], a["verdict_sha256"], "verdict")):
+        err = check_pin(path, pin, what)
+        if err:
+            return refuse(err)
     spec = load_json(a["spec"])
     build, record = load_json(a["build_record"]), load_json(a["record"])
     scores = build_scores(build)
@@ -138,22 +209,80 @@ def cmd_pick(a):
     if not rule.strip() or record.get("rule") != rule:
         return refuse("pick rule is not the spec decision_rule verbatim")
     m = re.match(r"\s*(highest|max|lowest|min)\b", rule, re.I)
+    # A pure rule is "highest score"; anything more ("highest score unless
+    # cost doubles") is qualified and must carry evidence addressing it
+    # (Noema r3: the qualifier was silently ignored, plain highest applied).
+    pure = re.match(r"\s*(highest|max|lowest|min)(\s+[A-Za-z][\w-]*)?\s*\.?\s*$", rule, re.I)
     if m:
         best = (max if m.group(1).lower() in ("highest", "max") else min)(scores.values())
         top = [v for v, s in scores.items() if s == best]
         if len(top) != 1:
             return refuse(f"tie at {best} among {sorted(top)}; HELD on Hadi, never pick by taste")
-        if winner != top[0]:
+        if winner != top[0] and pure:
             return refuse(f"rule {rule!r} recomputes winner {top[0]}, not {winner}")
-    elif not str(record.get("rule_evidence") or "").strip():
-        return refuse("decision rule is not highest/lowest and pick record has no rule_evidence; "
-                      "the reviewer re-applies it from that evidence")
+    if not pure:
+        ev = str(record.get("rule_evidence") or "")
+        if not ev.strip():
+            return refuse(f"decision rule {rule!r} is not a pure highest/lowest rule and the "
+                          "pick record has no rule_evidence; the reviewer re-applies it "
+                          "from that evidence")
+        missing = evidence_cites(ev, scores)
+        if missing:
+            return refuse(f"rule_evidence does not cite the metric values of {missing}; "
+                          "cite every variant and its score, not a bare claim")
+        qm = re.search(r"\b(unless|except|provided|subject to|if|when|but)\b(.*)$", rule, re.I)
+        if qm:
+            stop = {"the", "a", "an", "is", "are", "to", "of", "than", "then", "it"}
+            qwords = [w for w in re.findall(r"[A-Za-z][\w-]*", qm.group(2).lower())
+                      if w not in stop and len(w) > 2]
+            unaddressed = [w for w in qwords if w not in ev.lower()]
+            if unaddressed:
+                return refuse(f"rule_evidence does not address the rule qualifier "
+                              f"{qm.group(0)!r}: missing {unaddressed}")
     ref = record.get("hadi_ref") or ""
     if ref != a["hadi_ref"]:
         return refuse("pick hadi_ref != instance hadi_ref")
     if not REF_RE.match(ref) or any(w in ref.lower() for w in REF_DENY):
         return refuse(f"hadi_ref {ref!r} is not a message id (stamp_check format)")
+    # Noema r3: a plausible invented hadi_ref passed when the instance fill
+    # carried the same string. The verdict record, sha-pinned at mint, is the
+    # recorded source: it must name this hadi_ref and this winner.
+    verdict = load_json(a["verdict_record"])
+    if verdict.get("hadi_ref") != ref:
+        return refuse(f"verdict record hadi_ref {verdict.get('hadi_ref')!r} != pick hadi_ref "
+                      f"{ref!r} (no recorded Hadi verdict for this ref)")
+    if verdict.get("winner") != winner:
+        return refuse(f"verdict record winner {verdict.get('winner')!r} != pick winner {winner!r}")
     print(f"AB PICK OK winner {winner} by {rule!r}")
+    return 0
+
+
+def cmd_note(a):
+    """Submit note bound to the record it announces (Noema r3: a one-letter
+    note passed the bare non-whitespace grep). Build note lines: instance,
+    variant_count, result (>=3 distinct words). Pick note: instance, winner,
+    hadi_ref, result. Values must equal the record's."""
+    txt = open(a["note"]).read()
+    vals = {}
+    for line in txt.splitlines():
+        m = re.match(r"^([A-Za-z_][\w]*):\s*(.*?)\s*$", line)
+        if m:
+            if m.group(1) in vals:
+                return refuse(f"note repeats key {m.group(1)} (contradictory duplicates refused)")
+            vals[m.group(1)] = m.group(2).strip("\"'")
+    record = load_json(a["record"])
+    want = {"instance": a["instance"]}
+    if "winner" in record:
+        want.update(winner=str(record.get("winner")), hadi_ref=str(record.get("hadi_ref")))
+    else:
+        want["variant_count"] = str(len(record.get("variants") or []))
+    for k, v in want.items():
+        if vals.get(k) != v:
+            return refuse(f"note {k} {vals.get(k)!r} != record {v!r}")
+    words = {w.lower() for w in re.findall(r"[A-Za-z0-9][A-Za-z0-9'.-]*", vals.get("result", ""))}
+    if len(words) < 3:
+        return refuse("note result has fewer than 3 distinct words")
+    print(f"AB NOTE OK instance {a['instance']} bound to record")
     return 0
 
 
@@ -175,17 +304,25 @@ def selftest():
         spec = {"variants": ["A", "B", "C"], "metric": "score",
                 "decision_rule": "highest score", "hadi_ref": "msg-12345678"}
         sp = os.path.join(d, "spec.json"); json.dump(spec, open(sp, "w"))
-        rec = {"base_sha256": sha, "variants": [
-            {"variant": v, "fork": f"fork-{v}.json", "score": s}
-            for v, s in (("A", 10), ("B", 30), ("C", 20))]}
+        rec = {"base_sha256": sha, "variants": []}
+        for v, s in (("A", 10), ("B", 30), ("C", 20)):
+            fork = os.path.join(d, f"fork-{v}.json")
+            open(fork, "w").write(json.dumps({"variant": v}))
+            sr = os.path.join(d, f"score-{v}.json")
+            json.dump({"variant": v, "fork": fork, "score": s,
+                       "fork_sha256": file_sha(fork)}, open(sr, "w"))
+            rec["variants"].append({"variant": v, "fork": fork, "score": s,
+                                    "score_record": sr})
         rp = os.path.join(d, "build.json"); json.dump(rec, open(rp, "w"))
         def kid(i, variant, lifecycle="DONE"):
+            fork = os.path.join(d, f"fork-{variant}.json")
             open(os.path.join(INST, f"K{i}.md"), "w").write(
                 f"---\ninstance_id: K{i}\ntype_id: AB-FORK\nlifecycle: {lifecycle}\n"
-                f"parent_instance: P1\nobjective: \"variant: {variant}\"\n---\n")
+                f"parent_instance: P1\nobjective: \"variant: {variant}\"\n"
+                f"target_files: ['{fork}']\n---\n")
         for i, v in enumerate("ABC"):
             kid(i, v)
-        b = {"instance": "P1", "record": rp, "spec": sp,
+        b = {"instance": "P1", "record": rp, "spec": sp, "spec_sha256": file_sha(sp),
              "base_file": base, "base_sha256": sha}
         check("build ok", cmd_build(b), 0)
         kid(2, "C", "CANCELLED")
@@ -197,6 +334,19 @@ def selftest():
         json.dump(bad, open(rp, "w")); check("record missing variant refused", cmd_build(b), 3)
         bad = json.loads(json.dumps(rec)); bad["variants"][0]["score"] = "high"
         json.dump(bad, open(rp, "w")); check("non-numeric score refused", cmd_build(b), 3)
+        # Noema r3 planted: self-reported scores/forks, NaN, shrunk spec
+        bad = json.loads(json.dumps(rec))
+        for row in bad["variants"]:
+            row["score"] = 999; row["fork"] = "nowhere/does-not-exist.json"
+        json.dump(bad, open(rp, "w"))
+        check("score 999 + nowhere fork refused (r3)", cmd_build(b), 3)
+        bad = json.loads(json.dumps(rec)); bad["variants"][0]["score"] = float("nan")
+        json.dump(bad, open(rp, "w")); check("NaN score refused (r3)", cmd_build(b), 3)
+        bad = json.loads(json.dumps(rec)); bad["variants"][1]["score"] = float("inf")
+        json.dump(bad, open(rp, "w")); check("infinite score refused (r3)", cmd_build(b), 3)
+        json.dump({"variants": ["A", "B"], "decision_rule": "highest score"}, open(sp, "w"))
+        check("shrunk spec refused by spec sha pin (r3)", cmd_build(b), 3)
+        json.dump(spec, open(sp, "w"))
         json.dump(rec, open(rp, "w")); open(base, "w").write('{"x":2}')
         check("base changed refused", cmd_build(b), 3)
         open(base, "w").write('{"x":1}')
@@ -204,7 +354,11 @@ def selftest():
                 "scores": {"A": 10, "B": 30, "C": 20},
                 "rule": "highest score", "hadi_ref": "msg-12345678"}
         pp = os.path.join(d, "pick.json"); json.dump(pick, open(pp, "w"))
-        p = {"record": pp, "build_record": rp, "spec": sp, "hadi_ref": "msg-12345678"}
+        vp = os.path.join(d, "verdict.json")
+        json.dump({"hadi_ref": "msg-12345678", "winner": "B"}, open(vp, "w"))
+        p = {"record": pp, "build_record": rp, "build_sha256": file_sha(rp),
+             "spec": sp, "spec_sha256": file_sha(sp), "hadi_ref": "msg-12345678",
+             "verdict_record": vp, "verdict_sha256": file_sha(vp)}
         check("pick ok", cmd_pick(p), 0)
         for name, mut in [
                 ("empty winner", {"winner": ""}),
@@ -222,7 +376,55 @@ def selftest():
         tie = json.loads(json.dumps(rec)); tie["variants"][2]["score"] = 30
         json.dump(tie, open(rp, "w"))
         q = dict(pick); q["scores"] = {"A": 10, "B": 30, "C": 30}
-        json.dump(q, open(pp, "w")); check("tie refused", cmd_pick(p), 3)
+        json.dump(q, open(pp, "w"))
+        check("tie refused", cmd_pick(dict(p, build_sha256=file_sha(rp))), 3)
+        json.dump(rec, open(rp, "w")); json.dump(pick, open(pp, "w"))
+        # Noema r3 planted: doctored build record, invented hadi_ref in both
+        # fill and pick, banana evidence, ignored qualifier, one-letter note
+        doctored = json.loads(json.dumps(rec))
+        doctored["variants"][0]["score"], doctored["variants"][1]["score"] = 30, 10
+        json.dump(doctored, open(rp, "w"))
+        check("doctored build record refused by sha pin (r3)", cmd_pick(p), 3)
+        json.dump(rec, open(rp, "w"))
+        q = dict(pick); q["hadi_ref"] = "msg-99999999"; json.dump(q, open(pp, "w"))
+        check("invented hadi_ref refused vs verdict record (r3)",
+              cmd_pick(dict(p, hadi_ref="msg-99999999")), 3)
+        json.dump(pick, open(pp, "w"))
+        spec2 = dict(spec, decision_rule="best clarity and cost")
+        json.dump(spec2, open(sp, "w"))
+        q = dict(pick, rule="best clarity and cost", rule_evidence="banana", winner="A",
+                 losers=["B", "C"])
+        json.dump(q, open(pp, "w"))
+        p2 = dict(p, spec_sha256=file_sha(sp))
+        check("banana rule_evidence refused (r3)", cmd_pick(p2), 3)
+        q["rule_evidence"] = "A 10 B 30 C 20 on clarity and cost, A clearest cheapest"
+        json.dump({"hadi_ref": "msg-12345678", "winner": "A"}, open(vp, "w"))
+        json.dump(q, open(pp, "w"))
+        check("evidence citing every metric value accepted (r3)",
+              cmd_pick(dict(p2, verdict_sha256=file_sha(vp))), 0)
+        spec3 = dict(spec, decision_rule="highest score unless cost doubles")
+        json.dump(spec3, open(sp, "w"))
+        q = dict(pick, rule="highest score unless cost doubles",
+                 rule_evidence="A 10 B 30 C 20 highest is B")
+        json.dump({"hadi_ref": "msg-12345678", "winner": "B"}, open(vp, "w"))
+        json.dump(q, open(pp, "w"))
+        p3 = dict(p, spec_sha256=file_sha(sp), verdict_sha256=file_sha(vp))
+        check("qualifier unaddressed in evidence refused (r3)", cmd_pick(p3), 3)
+        q["rule_evidence"] = "A 10 B 30 C 20; B cost does not doubles, qualifier checked"
+        json.dump(q, open(pp, "w"))
+        check("qualifier addressed in evidence accepted (r3)", cmd_pick(p3), 0)
+        json.dump(spec, open(sp, "w")); json.dump(pick, open(pp, "w"))
+        note = os.path.join(d, "note.md"); open(note, "w").write("x\n")
+        check("one-letter submit note refused (r3)",
+              cmd_note({"note": note, "instance": "P1", "record": pp}), 3)
+        open(note, "w").write("instance: P1\nwinner: B\nhadi_ref: msg-12345678\n"
+                              "result: winner picked by rule\n")
+        check("note bound to pick record accepted (r3)",
+              cmd_note({"note": note, "instance": "P1", "record": pp}), 0)
+        open(note, "w").write("instance: P1\nvariant_count: 3\n"
+                              "result: three variants built scored\n")
+        check("note bound to build record accepted (r3)",
+              cmd_note({"note": note, "instance": "P1", "record": rp}), 0)
     print(f"ab_checks selftest {ok}/{total}")
     return 0 if ok == total else 1
 
@@ -231,7 +433,7 @@ if __name__ == "__main__":
     args = sys.argv[1:]
     if args == ["--selftest"]:
         sys.exit(selftest())
-    if not args or args[0] not in ("build", "pick"):
+    if not args or args[0] not in ("build", "pick", "note"):
         print(__doc__); sys.exit(2)
     a = {}
     it = iter(args[1:])
@@ -239,11 +441,13 @@ if __name__ == "__main__":
         if not flag.startswith("--"):
             print(__doc__); sys.exit(2)
         a[flag[2:].replace("-", "_")] = next(it, "")
-    need = ({"instance", "record", "spec", "base_file", "base_sha256"}
-            if args[0] == "build" else {"record", "build_record", "spec", "hadi_ref"})
+    need = {"build": {"instance", "record", "spec", "spec_sha256", "base_file", "base_sha256"},
+            "pick": {"record", "build_record", "build_sha256", "spec", "spec_sha256",
+                     "hadi_ref", "verdict_record", "verdict_sha256"},
+            "note": {"note", "instance", "record"}}[args[0]]
     if set(a) != need or not all(a.values()):
         print(__doc__); sys.exit(2)
     try:
-        sys.exit(cmd_build(a) if args[0] == "build" else cmd_pick(a))
+        sys.exit({"build": cmd_build, "pick": cmd_pick, "note": cmd_note}[args[0]](a))
     except (OSError, ValueError, KeyError) as e:
         print(f"AB UNREADABLE: {e}"); sys.exit(2)

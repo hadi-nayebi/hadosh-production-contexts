@@ -14,7 +14,7 @@ Usage (exit 0 ok, 3 refused with reason, 2 usage/unreadable):
   composite_check.py status --instance ID --unit U --status FILE
   composite_check.py pdf-final --unit U --status FILE   (pdfscore JSON on stdin)
   composite_check.py note --note FILE --unit U --children N/N --status FILE
-  composite_check.py asset-children --instance ID --unit U --plan FILE [--type-file ASSET-PACK.md]
+  composite_check.py asset-children --instance ID --unit U --plan FILE --plan-sha S [--type-file ASSET-PACK.md]
   composite_check.py coverage --plan FILE --registry FILE --unit U
       --pdf-sha S --plan-sha S [--max-rows 12]
   composite_check.py asset-note --note FILE --unit U --plan FILE --plan-sha S
@@ -24,9 +24,13 @@ Instances: $JOBS_INST_DIR or plans/job_instances (same convention as jobs.py).
 Status file lines: `- <child_id> <TYPE> <LIFECYCLE>`, header `unit: U`,
 `final_pdf_sha256: <64hex>`. Producer/register children name their plan row
 in objective as `plan_row: <id>`. Registry entry: {id, status: approved,
-unit, pdf_sha, asset_sha256} (+ reuse_approved_for: [plan_sha] for reuse).
+unit, pdf_sha, asset_path, asset_sha256} (+ reuse_approved_for: [plan_sha]
+for reuse); coverage opens asset_path and hashes it (Noema ASSET-PACK r4:
+sixty-four repeated letters passed as asset_sha256). done_at values are
+compared as instants, never strings (r4: 10:30+02:00 passed as after 09:30Z).
 """
 import glob, hashlib, json, os, re, sys
+from datetime import datetime, timezone
 
 INST = os.environ.get("JOBS_INST_DIR", "plans/job_instances")
 DONE = ("DONE", "LANDED", "CONDENSED")
@@ -254,7 +258,25 @@ def load_plan(path):
         raise ValueError(f"plan row ids not unique: {dup}")
     if None in ids or "" in ids:
         raise ValueError("plan row without id")
+    for r in rows:  # producer XOR reuse (Noema ASSET-PACK r4: both set passed, no producer child)
+        if bool(r.get("producer")) == bool(r.get("reuse")):
+            raise ValueError(f"plan row {r['id']}: producer XOR reuse, got "
+                             f"producer={r.get('producer')!r} reuse={r.get('reuse')!r}")
     return plan, rows
+
+
+def parse_instant(v):
+    """done_at as an instant; naive or unparseable refuses (returns None)."""
+    if isinstance(v, datetime):
+        dt = v
+    elif isinstance(v, str) and v.strip():
+        try:
+            dt = datetime.fromisoformat(v.strip().replace("Z", "+00:00"))
+        except ValueError:
+            return None
+    else:
+        return None
+    return dt if dt.tzinfo is not None else None
 
 
 def producers_of(type_file):
@@ -278,10 +300,14 @@ def cmd_asset_children(a):
         return refuse(str(e))
     if str(plan.get("unit")) != str(a["unit"]):
         return refuse(f"plan unit {plan.get('unit')!r} != {a['unit']!r}")
+    if a.get("plan-sha") and hashlib.sha256(open(a["plan"], "rb").read()).hexdigest() != a["plan-sha"]:
+        return refuse("plan file sha256 != pinned plan-sha (plan moved since mint)")
     kids = kids_of(a["instance"])
     if not kids:
         return refuse(f"no children of {a['instance']}")
-    err = check_scope_source(kids, a["unit"])
+    # Noema r4: a producer child sourced from a stale plan (oldsha999) passed;
+    # every child source must pin this plan sha.
+    err = check_scope_source(kids, a["unit"], a.get("plan-sha"))
     if err:
         return refuse(err)
     dead, err = named_redo_dead(kids)
@@ -314,11 +340,22 @@ def cmd_asset_children(a):
             return refuse(f"child {k['instance_id']} ({k.get('type_id')}) "
                           f"is {k.get('lifecycle')}, not DONE")
     review = [k for k in live if k.get("type_id") == "ASSET-PACK-REVIEW"][0]
-    others = [str(k.get("done_at", "")) for k in live if k is not review]
-    # strictly after every other child (Noema ASSET-PACK r3 d1: a tie passed as last)
-    if not review.get("done_at") or (others and str(review["done_at"]) <= max(others)):
-        return refuse(f"ASSET-PACK-REVIEW done_at {review.get('done_at')!r} is not strictly "
-                      f"last (latest other {max(others) if others else None!r})")
+    # strictly after every other child, as INSTANTS (r3: a tie passed as last;
+    # r4: string compare let 10:30+02:00 = 08:30Z pass as after 09:30Z)
+    r_at = parse_instant(review.get("done_at"))
+    if r_at is None:
+        return refuse(f"ASSET-PACK-REVIEW done_at {review.get('done_at')!r} is not an "
+                      "ISO instant with a timezone offset")
+    for k in live:
+        if k is review:
+            continue
+        k_at = parse_instant(k.get("done_at"))
+        if k_at is None:
+            return refuse(f"child {k['instance_id']} done_at {k.get('done_at')!r} is not an "
+                          "ISO instant with a timezone offset")
+        if r_at <= k_at:
+            return refuse(f"ASSET-PACK-REVIEW done_at {review.get('done_at')!r} is not strictly "
+                          f"last (child {k['instance_id']} done_at {k.get('done_at')!r})")
     print(f"COMPOSITE ASSET-CHILDREN OK {len(live)}/{len(live)} "
           f"({len(produced)} produced rows), review last")
     return 0
@@ -356,6 +393,18 @@ def cmd_coverage(a):
                           f"{e.get('status')!r} != approved")
         if not HEX64.match(str(e.get("asset_sha256", ""))):
             return refuse(f"plan row {r['id']}: registry {want} has no asset_sha256")
+        # Noema r4: asset_sha256 of 64 repeated letters passed, no file opened.
+        apath = e.get("asset_path") or e.get("path")
+        if not apath:
+            return refuse(f"plan row {r['id']}: registry {want} has no asset_path to open")
+        cand = [apath, os.path.join(os.path.dirname(os.path.abspath(a["registry"])), apath)]
+        real = next((c for c in cand if os.path.isfile(c)), None)
+        if real is None:
+            return refuse(f"plan row {r['id']}: registered asset {apath!r} does not exist")
+        digest = hashlib.sha256(open(real, "rb").read()).hexdigest()
+        if digest != e["asset_sha256"]:
+            return refuse(f"plan row {r['id']}: asset file sha256 {digest[:12]} != registry "
+                          f"asset_sha256 {e['asset_sha256'][:12]}")
         if r.get("reuse"):
             bound = (str(e.get("unit")) == str(a["unit"])
                      and e.get("pdf_sha") == a["pdf-sha"]) or \
@@ -415,7 +464,7 @@ REQUIRED = {"children": ("instance", "unit", "source-sha", "expect-types"),
             "status": ("instance", "unit", "status"),
             "pdf-final": ("unit", "status"),
             "note": ("note", "unit", "children", "status"),
-            "asset-children": ("instance", "unit", "plan"),
+            "asset-children": ("instance", "unit", "plan", "plan-sha"),
             "coverage": ("plan", "registry", "unit", "pdf-sha", "plan-sha"),
             "asset-note": ("note", "unit", "plan", "plan-sha"),
             "one-open": ("type", "unit", "instance")}
@@ -536,28 +585,36 @@ def selftest():
     inst("K5", "ASSET-PACK-REVIEW", done_at="2026-12-15T11:00:00+00:00")
     tf = os.path.join(t, "ASSET-PACK.md")
     open(tf, "w").write('---\nkind: composite\nchildren: ["ASSET-REGISTER", "ASSET-PACK-REVIEW", "IMG-FIND", "AUD-MUSIC-FIND", "VID-FIND"]\n---\n')
-    aa = {"instance": "P1", "unit": "7", "plan": plan_p, "type-file": tf}
+    for iid, typ, obj in (("K1", "IMG-FIND", "plan_row: a1"), ("K2", "ASSET-REGISTER", "plan_row: a1"),
+                          ("K3", "AUD-MUSIC-FIND", "plan_row: a2"), ("K4", "ASSET-REGISTER", "plan_row: a2")):
+        inst(iid, typ, obj=obj, src=f"plan.json @{plan_sha}")
+    inst("K5", "ASSET-PACK-REVIEW", done_at="2026-12-15T11:00:00+00:00", src=f"plan.json @{plan_sha}")
+    aa = {"instance": "P1", "unit": "7", "plan": plan_p, "plan-sha": plan_sha, "type-file": tf}
     run(cmd_asset_children, aa, 0, "good asset children")
-    inst("K1", "IMG-FIND", life="CANCELLED", obj="plan_row: a1")  # r2: 1/1 pass
+    inst("K1", "IMG-FIND", life="CANCELLED", obj="plan_row: a1", src=f"plan.json @{plan_sha}")  # r2: 1/1 pass
     run(cmd_asset_children, aa, 3, "cancelled producer")
-    inst("K1", "IMG-FIND", obj="plan_row: a1")
+    inst("K1", "IMG-FIND", obj="plan_row: a1", src=f"plan.json @{plan_sha}")
     os.remove(os.path.join(INST, "K4.md"))
     run(cmd_asset_children, aa, 3, "missing register child")
-    inst("K4", "ASSET-REGISTER", obj="plan_row: a2")
-    inst("K5", "ASSET-PACK-REVIEW", done_at="2026-12-15T09:00:00+00:00")
+    inst("K4", "ASSET-REGISTER", obj="plan_row: a2", src=f"plan.json @{plan_sha}")
+    inst("K5", "ASSET-PACK-REVIEW", done_at="2026-12-15T09:00:00+00:00", src=f"plan.json @{plan_sha}")
     run(cmd_asset_children, aa, 3, "review done first")
-    inst("K5", "ASSET-PACK-REVIEW", done_at="2026-12-15T11:00:00+00:00")
-    inst("K9", "VID-FIND", obj="plan_row: a1")
+    inst("K5", "ASSET-PACK-REVIEW", done_at="2026-12-15T11:00:00+00:00", src=f"plan.json @{plan_sha}")
+    inst("K9", "VID-FIND", obj="plan_row: a1", src=f"plan.json @{plan_sha}")
     run(cmd_asset_children, aa, 3, "extra producer")
     os.remove(os.path.join(INST, "K9.md"))
 
+    def asset_file(name):
+        fp = os.path.join(t, name); open(fp, "wb").write(name.encode())
+        return fp, hashlib.sha256(name.encode()).hexdigest()
+    a1p, a1s = asset_file("a1.bin"); a2p, a2s = asset_file("a2.bin"); oldp, olds = asset_file("old1.bin")
     reg = {"assets": [
         {"id": "a1", "status": "approved", "unit": "7", "pdf_sha": "pdfsha1",
-         "asset_sha256": "c" * 64},
+         "asset_path": a1p, "asset_sha256": a1s},
         {"id": "a2", "status": "approved", "unit": "7", "pdf_sha": "pdfsha1",
-         "asset_sha256": "d" * 64},
+         "asset_path": a2p, "asset_sha256": a2s},
         {"id": "old1", "status": "approved", "unit": "3", "pdf_sha": "old",
-         "asset_sha256": "e" * 64, "reuse_approved_for": [plan_sha]}]}
+         "asset_path": oldp, "asset_sha256": olds, "reuse_approved_for": [plan_sha]}]}
     reg_p = os.path.join(t, "reg.json"); json.dump(reg, open(reg_p, "w"))
     ca = {"plan": plan_p, "registry": reg_p, "unit": "7",
           "pdf-sha": "pdfsha1", "plan-sha": plan_sha}
@@ -596,12 +653,12 @@ def selftest():
     # producer outside the ASSET-PACK children list (UNIT-PDF as a plan producer)
     bp = json.loads(json.dumps(plan)); bp["assets"][0]["producer"] = "UNIT-PDF"
     bp_p = os.path.join(t, "bp.json"); json.dump(bp, open(bp_p, "w"))
-    inst("K1", "UNIT-PDF", obj="plan_row: a1")
+    inst("K1", "UNIT-PDF", obj="plan_row: a1", src=f"plan.json @{plan_sha}")
     run(cmd_asset_children, dict(aa, plan=bp_p), 3, "plan producer UNIT-PDF refused (not an ASSET-PACK child)")
-    inst("K1", "IMG-FIND", obj="plan_row: a1")
-    inst("K5", "ASSET-PACK-REVIEW", done_at="2026-12-15T10:00:00+00:00")
+    inst("K1", "IMG-FIND", obj="plan_row: a1", src=f"plan.json @{plan_sha}")
+    inst("K5", "ASSET-PACK-REVIEW", done_at="2026-12-15T10:00:00+00:00", src=f"plan.json @{plan_sha}")
     run(cmd_asset_children, aa, 3, "review done_at tied with a producer refused (strictly last)")
-    inst("K5", "ASSET-PACK-REVIEW", done_at="2026-12-15T11:00:00+00:00")
+    inst("K5", "ASSET-PACK-REVIEW", done_at="2026-12-15T11:00:00+00:00", src=f"plan.json @{plan_sha}")
     run(cmd_asset_children, aa, 0, "good asset children after restore")
     big = {"unit": "7", "pdf_sha": "pdfsha1", "assets": [
         {"id": f"r{i}", "medium": "image", "role": "x", "cite": "p", "producer": "IMG-FIND"} for i in range(13)]}
@@ -612,6 +669,27 @@ def selftest():
     dp_p = os.path.join(t, "dp.json"); json.dump(dp, open(dp_p, "w"))
     run(cmd_coverage, dict(ca, plan=dp_p, **{"plan-sha": hashlib.sha256(open(dp_p, "rb").read()).hexdigest()}),
         3, "duplicate plan row id refused")
+    # ---- Noema ASSET-PACK r4 planted cases ----
+    inst("K5", "ASSET-PACK-REVIEW", done_at="2026-12-15T10:30:00+02:00", src=f"plan.json @{plan_sha}")
+    run(cmd_asset_children, aa, 3, "review 10:30+02:00 (=08:30Z) before 10:00Z children refused (r4 instant compare)")
+    inst("K5", "ASSET-PACK-REVIEW", done_at="2026-12-15T11:00:00+00:00", src=f"plan.json @{plan_sha}")
+    inst("K1", "IMG-FIND", obj="plan_row: a1", src="plan.json @oldsha999")
+    run(cmd_asset_children, aa, 3, "producer child sourced from stale plan sha refused (r4)")
+    inst("K1", "IMG-FIND", obj="plan_row: a1", src=f"plan.json @{plan_sha}")
+    both = json.loads(json.dumps(plan)); both["assets"][2]["producer"] = "IMG-FIND"
+    both_p = os.path.join(t, "both.json"); json.dump(both, open(both_p, "w"))
+    run(cmd_asset_children, dict(aa, plan=both_p,
+        **{"plan-sha": hashlib.sha256(open(both_p, "rb").read()).hexdigest()}),
+        3, "plan row with both reuse and producer refused (r4)")
+    fake = json.loads(json.dumps(reg))
+    for e, ch in zip(fake["assets"], "abc"):
+        e["asset_sha256"] = ch * 64
+    json.dump(fake, open(reg_p, "w"))
+    run(cmd_coverage, ca, 3, "registry asset_sha256 of 64 repeated letters refused, file opened (r4)")
+    json.dump(reg, open(reg_p, "w"))
+    open(note, "w").write(f"unit: 7\ncoverage: 3/3\nplan_sha256: {plan_sha}\ncoverage: 0/3\nunit: 99\n")
+    run(cmd_asset_note, {"note": note, "unit": "7", "plan": plan_p, "plan-sha": plan_sha},
+        3, "asset note contradictory duplicate unit/coverage lines refused (r4)")
     # one-open: empty lifecycle counts as open
     inst("P3", "ASSET-PACK", life="''", parent="")
     run(cmd_one_open, {"type": "ASSET-PACK", "unit": "7", "instance": "P9"}, 3, "half-minted pack (empty lifecycle) counts as open")

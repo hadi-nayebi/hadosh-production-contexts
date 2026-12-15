@@ -3,7 +3,7 @@ type_id: AB-BUILD
 title: "Build every variant the spec names, isolated from the base"
 group: ab
 subgroup: build
-version: 3
+version: 4
 status: draft-for-review
 kind: composite
 children: ["AB-FORK"]
@@ -15,8 +15,8 @@ filter_tags: ["ab", "build", "composite"]
 ready_when: "AB-SPEC DONE at the source sha and no AB-BUILD instance open for the same spec"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
 do_not_pick_when: "the spec is not DONE at this sha; another AB-BUILD is open for the same spec; a variant would write outside its fork"
-inputs: ["AB-SPEC instance DONE @sha: spec file with variants, metric, decision rule", "base file at sha with its sha256"]
-output: "JSON build record {base_sha256, variants:[{variant, fork, score}]}: one DONE AB-FORK per spec variant, each scored; the base untouched"
+inputs: ["AB-SPEC instance DONE @sha: spec file with variants, metric, decision rule, and its sha256 spec_sha256 pinned at mint", "base file at sha with its sha256"]
+output: "JSON build record {base_sha256, variants:[{variant, fork, score, score_record}]}: one DONE AB-FORK per spec variant, each fork opened and scored into a score record {variant, fork, fork_sha256, score} tied to the fork bytes; the base untouched"
 estimated_minutes: 8
 size_bucket: 10
 kill_at_minutes: 20
@@ -25,10 +25,10 @@ review_method: "rerun ab_checks.py build; the other lead re-scores one variant a
 film_or_system: film
 skills_to_load: []
 standards_groups: ["structure"]
-instance_fill: ["scope.spec_instance", "scope.variants=[<variant_name>, ...]", "source=[AB-SPEC @sha]", "target_files=[<build_record>, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "resolve={build_record, spec_file, base_file, base_sha256, lead_inbox}"]
+instance_fill: ["scope.spec_instance", "scope.variants=[<variant_name>, ...]", "source=[AB-SPEC @sha]", "target_files=[<build_record>, <score_record> per variant, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "resolve={build_record, score_record=<build_dir>/score-<variant>.json, spec_file, spec_sha256, base_file, base_sha256, lead_inbox}"]
 info_flow: "A/B"
 compartment: video
-deliverables: [{"check": "python3 plans/core/jobs/ab_checks.py build --instance <instance_id> --record <build_record> --spec <spec_file> --base-file <base_file> --base-sha256 <base_sha256>", "kind": "file", "path": "<build_record>"}, {"check": "bash -c \"echo '<base_sha256>  <base_file>' | sha256sum -c -\"", "kind": "base_unchanged", "path": "<base_file>"}, {"check": "grep -q '[^[:space:]]' plans/hq/<lead_inbox>/<instance_id>-submit.md", "kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"check": "python3 plans/core/jobs/ab_checks.py build --instance <instance_id> --record <build_record> --spec <spec_file> --spec-sha256 <spec_sha256> --base-file <base_file> --base-sha256 <base_sha256>", "kind": "file", "path": "<build_record>"}, {"check": "bash -c \"echo '<base_sha256>  <base_file>' | sha256sum -c -\"", "kind": "base_unchanged", "path": "<base_file>"}, {"check": "python3 plans/core/jobs/ab_checks.py note --note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --record <build_record>", "kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -61,31 +61,32 @@ attempts: 0
 # AB-BUILD — Build every variant the spec names, isolated from the base
 
 ## 1. Start
-The parent never writes a variant and never picks: it forks, waits, and closes after the last fork by reading the scores. The pick is AB-PICK. Build record is JSON {base_sha256, variants:[{variant, fork, score}]}; ab_checks.py build is the close proof, not the maker's word.
+The parent never writes a variant and never picks: it forks, waits, and closes after the last fork by reading the scores. The pick is AB-PICK. Build record is JSON {base_sha256, variants:[{variant, fork, score, score_record}]}; ab_checks.py build opens every fork, ties it to its AB-FORK child's target_files and ties each score to the score record taken on those exact fork bytes (fork_sha256), with the spec file sha-pinned — a self-reported score or a shrunk spec cannot close the parent.
 
 If any `source` path is missing or its sha differs: do not start; set `lifecycle: HELD`, `held_on: <exact input>`, seal a BLOCKED note, take other claimable work.
 
 ## 2. Context gathering (before any change)
-1. the AB-SPEC spec file at sha: variant list, metric, decision rule
+1. the AB-SPEC spec file at sha: variant list, metric, decision rule; its sha256 equals spec_sha256
 2. the base file and its sha256 from the instance fill
 3. standards{} structure group
 
 ## 3. Steps (stamp each step's start time in the job file)
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
-2. Mint one AB-FORK child per variant named in the spec, each scoped to its own fork with objective `variant: <name>`; count the minted children against the spec variant list before waiting — a missing or extra child is fixed now, never at close (2 min, up to 4 variants; more variants raise the estimate at mint).
+2. Mint one AB-FORK child per variant named in the spec, each scoped to its own fork with objective `variant: <name>` and the fork path in its target_files; count the minted children against the spec variant list before waiting — a missing or extra child is fixed now, never at close (2 min, up to 4 variants; more variants raise the estimate at mint).
 3. Wait HELD on children; the kill clock excludes the wait (0 own min). A BLOCKED fork keeps the parent HELD; a CANCELLED or INVALIDATED fork refuses close until a replacement fork for that variant is DONE.
-4. Read each fork score record; write the JSON build record listing every spec variant exactly once with its fork path and numeric score, plus base_sha256 (3 min).
-5. Run ab_checks.py build (children count and variants against the spec, every child DONE, record variants and numeric scores, base sha256 unchanged); submit only on exit 0 (1 min).
+4. Score each fork; write one score record per variant {variant, fork, fork_sha256, score} and the JSON build record listing every spec variant exactly once with its fork path, finite numeric score and score_record, plus base_sha256 (3 min).
+5. Run ab_checks.py build (spec sha pin, children count and variants against the spec, every child DONE, every fork opened and in its child's target_files, every score finite and equal to its score record on the fork bytes, base sha256 unchanged); submit only on exit 0 (1 min).
 6. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Commit touches exactly `target_files`; the JSON diff stays inside `target_paths`; no key added or removed.
-- ab_checks.py build exits 0: exactly one DONE AB-FORK child per spec variant (child objective names the variant), no CANCELLED/INVALIDATED/BLOCKED child, build record lists every variant once with fork path and numeric score
+- ab_checks.py build exits 0: spec file sha256 equals spec_sha256, exactly one DONE AB-FORK child per spec variant (child objective names the variant), no CANCELLED/INVALIDATED/BLOCKED child, build record lists every variant once with an existing fork in that child's target_files and a finite score equal to its score record (fork_sha256 = the fork file's sha256)
 - the base file sha256 still equals base_sha256 (one-variable isolation: variants live only in their forks)
+- submit note passes ab_checks.py note: instance and variant_count lines equal the build record, result at least 3 distinct words (a one-letter note is refused)
 
 ## 5. Report + git stamp
 Subject: `<instance_id> ab-build done`
-Trailers: `Job-Type: AB-BUILD@v3` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: AB-BUILD@v4` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

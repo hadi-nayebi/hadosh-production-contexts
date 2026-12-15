@@ -23,7 +23,8 @@ Nothing else. Film time is never stored; it is derived:
 
 Unit file:  {"schema": "compartments/3", "unit": {"id", "visual": {"background", ...}, "sfx": [...],
              "nodes"?: [...], "beats": [{"id", "audio": {...words inline...}, "sfx": [...],
-             "visual": {"background"? (override only), "camera": {"keys"}, "layers": [...]}}]}}
+             "visual": {"background"? (override only), "camera": {"keys"}, "layers": [...]},
+             "choreo": [{"target", "kind": "motion"|"pulse", "anchor": {"word", "off"}, "duration"}]}}]}}
 Root:       {"schema": "compartments/3", "video": {"units": [{"id", "include"}], "music": {...}, ...}}
 
 Every finding is one JSON object: {"unit", "beat", "element", "check", "value", "expected"}.
@@ -73,6 +74,10 @@ CHECKS = {
            '(lowercase, punctuation stripped, hyphens split)',
     'C28': 'asset-kind: a registered asset (an "assets" registry entry) without a "kind" in '
            'audio|video|image|background|3d|sfx|music',
+    'C29': 'choreo: beat choreo[] item malformed, kind not motion|pulse (camera is scene depth), '
+           'target not a visual.layers id on the beat, anchor word not in the beat, off/duration '
+           'not a number or std:<name>, pulse not on a stressed onset / repeated / closer than '
+           'std pulse_min_spacing_s / longer than std pulse_duration_s',
 }
 
 # Asset registry: any "assets" dict maps asset id -> entry; every entry declares its kind so
@@ -499,6 +504,86 @@ def placement_checks(doc, F):
                   'override only when it differs from the unit background')
 
 
+def choreo_checks(doc, U, F):
+    """beat.choreo[] (Noema BEAT-CHOREO-ADD r2: choreo was a schema nothing
+    read; ghost target + kind camera + banana off/duration sealed clean).
+    Exact shape {target, kind: motion|pulse, anchor: {word, off}, duration};
+    target is a visual.layers id on the SAME beat; anchor word is in the beat
+    audio words; off/duration are numbers or "std:<name>"; a pulse sits on a
+    stressed onset (word item stressed: true), once per target+word, pulses
+    at least std pulse_min_spacing_s apart and at most std pulse_duration_s
+    long. Missing pulse standards refuse (C14): a named standard or STOP."""
+    pulses = []  # (unit-relative onset, beat id, target)
+    for b in U.beats:
+        bid = b.get('id')
+        layers = {l.get('id') for l in (b.get('visual') or {}).get('layers', []) or []}
+        items = (((b.get('audio') or {}).get('words') or {}).get('items') or [])
+        wmap = {w.get('id'): w for w in items}
+        choreo = b.get('choreo') or []
+        if not isinstance(choreo, list):
+            F.add('C29', bid, f'{bid}.choreo', type(choreo).__name__, 'choreo: list of items')
+            continue
+        seen_pulse = set()
+        for i, c in enumerate(choreo):
+            el = f'{bid}.choreo[{i}]'
+            if not isinstance(c, dict) or set(c) != {'target', 'kind', 'anchor', 'duration'}:
+                F.add('C29', bid, el, sorted(c) if isinstance(c, dict) else type(c).__name__,
+                      'exact shape {target, kind, anchor, duration}')
+                continue
+            if c['kind'] not in ('motion', 'pulse'):
+                F.add('C29', bid, el, c['kind'],
+                      'kind motion|pulse (camera is scene depth, refused here)')
+                continue
+            if c['target'] not in layers:
+                F.add('C29', bid, el, c['target'],
+                      f'a visual.layers id on beat {bid}: {sorted(x for x in layers if x)}')
+            anchor = c['anchor'] if isinstance(c['anchor'], dict) else {}
+            word = anchor.get('word')
+            if word not in wmap:
+                F.add('C29', bid, el, word, f'an anchor word in beat {bid} audio words')
+                continue
+            def num(v, what):
+                if isinstance(v, str) and v.startswith('std:'):
+                    if v[4:] in U.stds:
+                        return float(U.stds[v[4:]])
+                    F.add('C14', bid, el, v, 'std:<name> from the standards file')
+                    return None
+                if isinstance(v, bool) or not isinstance(v, (int, float)):
+                    F.add('C29', bid, el, v, f'{what} = number or "std:<name>"')
+                    return None
+                return float(v)
+            off = num(anchor.get('off', 0.0), 'anchor.off')
+            dur = num(c['duration'], 'duration')
+            if dur is not None and dur <= 0:
+                F.add('C29', bid, el, dur, 'duration > 0')
+            if c['kind'] == 'pulse':
+                if wmap[word].get('stressed') is not True:
+                    F.add('C29', bid, el, word,
+                          'pulse on a stressed onset (word item stressed: true)')
+                if (c['target'], word) in seen_pulse:
+                    F.add('C29', bid, el, (c['target'], word),
+                          'pulse once per target and mention')
+                seen_pulse.add((c['target'], word))
+                for key in ('pulse_min_spacing_s', 'pulse_duration_s'):
+                    if key not in U.stds:
+                        F.add('C14', bid, el, f'std:{key}',
+                              'pulse standards pulse_min_spacing_s + pulse_duration_s '
+                              'in the standards file (missing standard = STOP)')
+                if dur is not None and 'pulse_duration_s' in U.stds \
+                        and dur > float(U.stds['pulse_duration_s']) + EPS:
+                    F.add('C29', bid, el, dur,
+                          f"pulse duration <= std pulse_duration_s {U.stds['pulse_duration_s']}")
+                if off is not None:
+                    pulses.append((U.open[bid] + U.audio[bid]['words'][word][0] + off, bid, c['target']))
+    if 'pulse_min_spacing_s' in U.stds:
+        pulses.sort()
+        for (t1, b1, _), (t2, b2, _) in zip(pulses, pulses[1:]):
+            if t2 - t1 < float(U.stds['pulse_min_spacing_s']) - EPS:
+                F.add('C29', b2, f'{b2}.choreo', round(t2 - t1, 4),
+                      f"pulses at least std pulse_min_spacing_s "
+                      f"{U.stds['pulse_min_spacing_s']}s apart (previous pulse in {b1})")
+
+
 def check_unit(doc, stds=None, take_root=None, foreign_ids=None, prev_carry_out=None, want_resolved=False):
     u = doc.get('unit') if isinstance(doc.get('unit'), dict) else {}
     F = Findings(u.get('id'))
@@ -513,6 +598,7 @@ def check_unit(doc, stds=None, take_root=None, foreign_ids=None, prev_carry_out=
         b_start = U.open[b] + B['lead']
         if b_start < a_end - EPS:
             F.add('C06', b, f'{b}.audio.take', round(b_start, 6), f'>= previous take end {round(a_end, 6)} ({a})')
+    choreo_checks(doc, U, F)
     res = U.resolve_all()
     if prev_carry_out is not None:
         cin = {c.get('node'): c.get('state') for c in (u.get('visual') or {}).get('carry_in', []) or []}

@@ -24,7 +24,9 @@ Formats this tool defines (the contract the four gate types write to):
               then a line `---`, then his exact words as `> ` quote lines (>= 20 non-space chars),
               then items `- [S:<standard id>|none] <his item>`; a REJECT needs >= 1 item.
   packet      header `sha:`, `last_seen_sha:` (same kind or `none`), `score:`, `voice_note:` (*.mp3
-              that EXISTS non-empty, path relative to cwd or the packet dir), `link:` (existing local
+              that EXISTS, is non-empty and non-silent: ffmpeg volumedetect mean above -40 dBFS,
+              path relative to cwd or the packet dir; Noema PDF-STAMP80 r2: a packet naming a
+              nonexistent or silent mp3 satisfied every textual field), `link:` (existing local
               path, or http(s) URL with a real host — example.invalid refused), then change lines
               `- [S:<id>|none] ...` (>= 1) and
               question lines `Q: ...` (<= --max-questions).
@@ -36,7 +38,12 @@ Usage (exit 0 pass · 1 finding · 2 usage/unreadable):
   pdf-row    --stamps F --sha S --stage 80|100 --base-rev REV --feedback F
   unit-approval --unit-file U --sha S --stage 80|100 --base-rev REV --feedback F [--live-ref R]
   feedback   --file F
-  packet     --file F --kind pdf|unit --sha S --max-questions N
+  packet     --file F --kind pdf|unit --sha S --max-questions N [--stage 80|100 --score-file F]
+             with --stage/--score-file (UNIT-STAMP80/UNIT-FINAL100): packet score == the score
+             file's `score:` and >= the stage floor (80 / 99); voice_note mp3 must exist non-empty
+  unit-note  --file NOTE --instance ID --unit-file U --sha S --stage 80|100
+             submit note verdict/sha/score (exactly one line each) == the newest /unit/approval/log
+             entry for this sha+stage; a note announcing a stamp/lock that never happened is refused
   trailer    --base-rev REV --file F           every commit REV..HEAD touching F carries Hadi-Ref equal to
                                                the hadi_ref of the newest verdict F records
   shared-copy --src P --dest D --manifest M --changelog C --sha S --base-rev REV --stamps F
@@ -212,7 +219,7 @@ def cmd_feedback(path, expect=None, kind=None):
     return 0
 
 
-def cmd_packet(path, kind, sha, maxq):
+def cmd_packet(path, kind, sha, maxq, stage=None, score_file=None):
     where = f"packet {os.path.basename(path)}"
     need(os.path.isfile(path), f"{where}: missing")
     text = open(path).read()
@@ -227,6 +234,21 @@ def cmd_packet(path, kind, sha, maxq):
     need(ls == "none" or SHA_RE[kind].match(ls), f"{where}: last_seen_sha {ls!r} not a full {kind} sha or 'none'")
     need(ls != sha, f"{where}: last_seen_sha equals sha (nothing changed)")
     need(re.fullmatch(r"\d{1,3}", h.get("score", "")) and int(h["score"]) <= 100, f"{where}: score not an int 0..100")
+    # UNIT-STAMP80/FINAL100 r3 d1: packet score 3 sealed exit 0; the packet was
+    # never tied to the score file or the stage floor. Pin both when named.
+    need((stage is None) == (score_file is None), f"{where}: --stage and --score-file must be given together")
+    if stage is not None:
+        need(stage in (80, 100), f"{where}: stage {stage!r} not 80|100")
+        need(os.path.isfile(score_file), f"{where}: score file {score_file!r} missing")
+        if kind == "unit":
+            need(os.path.basename(score_file) == f"json_score_{sha}.md",
+                 f"{where}: score file is not json_score_{sha}.md")
+        m = re.search(r"^score: (\d{1,3})$", open(score_file).read(), re.M)
+        need(m, f"{where}: score file has no `score: N` line")
+        floor = 80 if stage == 80 else 99
+        need(int(m.group(1)) >= floor, f"{where}: score file score {m.group(1)} < stage-{stage} floor {floor}")
+        need(int(h["score"]) == int(m.group(1)),
+             f"{where}: packet score {h['score']} != score file score {m.group(1)}")
     need(h.get("voice_note", "").endswith(".mp3"), f"{where}: voice_note is not an .mp3 path")
     # PDF-FINAL100 r3 d1: /nonexistent/nope.mp3 + example.invalid link passed.
     base = os.path.dirname(os.path.abspath(path))
@@ -234,6 +256,14 @@ def cmd_packet(path, kind, sha, maxq):
         return any(os.path.isfile(c) and os.path.getsize(c) > 0
                    for c in (p, os.path.join(base, p)))
     need(exists(h["voice_note"]), f"{where}: voice_note {h['voice_note']!r} does not exist (or is empty)")
+    vn = next(c for c in (h["voice_note"], os.path.join(base, h["voice_note"]))
+              if os.path.isfile(c) and os.path.getsize(c) > 0)
+    r = subprocess.run(["ffmpeg", "-v", "info", "-i", vn, "-af", "volumedetect", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    m = re.search(r"mean_volume:\s*(-?[\d.]+|-inf) dB", r.stderr)
+    need(m is not None, f"{where}: voice_note {h['voice_note']!r} is not readable audio")
+    mean_db = float("-inf") if m.group(1) == "-inf" else float(m.group(1))
+    need(mean_db > -40, f"{where}: voice_note mean {mean_db} dBFS <= -40 (silent or near-silent: Hadi heard nothing)")
     need(h.get("link"), f"{where}: link missing")
     link = h["link"]
     if re.match(r"https?://", link):
@@ -296,12 +326,15 @@ def cmd_ready_unit(a):
     need(not any(e.get("sha") == a.sha and e.get("stage") == a.stage for e in ap.get("log", [])), f"ready-unit: sha already judged at stage {a.stage}")
     if a.stage == 80:
         need(ap.get("stage") != 80, "ready-unit: unit already stamped 80; next is the final-100 gate")
-        if not a.first_unit:
-            need(a.prev_unit_file, "ready-unit: --prev-unit-file or --first-unit required")
-            ps = approval_of(a.prev_unit_file).get("stage")
-            need(is_int(ps) and ps >= 80, f"ready-unit: previous unit approval stage {ps!r} < 80")
     else:
         need(is_int(ap.get("stage")) and ap.get("stage") == 80, f"ready-unit: approval stage {ap.get('stage')!r} is not int 80")
+    # UNIT-FINAL100 r3 d2: stage 100 accepted --prev-unit-file but never read
+    # it, so story order rested only on the earlier stamp. Read it at both
+    # stages (mirrors ready-pdf).
+    if not a.first_unit:
+        need(a.prev_unit_file, "ready-unit: --prev-unit-file or --first-unit required (both stages)")
+        ps = approval_of(a.prev_unit_file).get("stage")
+        need(is_int(ps) and ps >= 80, f"ready-unit: previous unit approval stage {ps!r} < 80")
     if a.live_ref:
         top = repo_of(a.unit_file)
         need(git(["merge-base", "--is-ancestor", a.sha, a.live_ref], top).returncode == 0, f"ready-unit: {a.sha} is not on {a.live_ref}")
@@ -403,6 +436,31 @@ def cmd_unit_approval(a):
     fb = os.path.join(os.path.dirname(os.path.abspath(a.unit_file)), str(e.get("feedback", "")))
     need(e.get("feedback") == os.path.basename(a.feedback), f"unit-approval: entry feedback {e.get('feedback')!r} is not this instance's {os.path.basename(a.feedback)!r}")
     return cmd_feedback(fb, {"sha": e["sha"], "stage": e["stage"], "score": e["score"], "verdict": e["verdict"], "hadi_ref": e["hadi_ref"]}, "unit")
+
+
+def cmd_unit_note(path, instance, unit_file, sha, stage):
+    # UNIT-STAMP80/FINAL100 r3 d5: submit note verdict STAMP, sha deadbeef,
+    # score 999 passed exit 0; note values were never compared with the
+    # approval entry they announce. Pin verdict/sha/score to that entry.
+    where = f"unit-note {os.path.basename(path)}"
+    need(os.path.isfile(path) and os.path.getsize(path) > 0, f"{where}: missing or empty")
+    need(SHA_RE["unit"].match(sha), f"{where}: sha {sha!r} not a full 40-hex git sha")
+    text = open(path).read()
+    vals = {}
+    for k in ("instance", "verdict", "sha", "score"):
+        hits = re.findall(rf"^{k}:[ \t]*(\S.*?)\s*$", text, re.M)
+        need(len(hits) == 1, f"{where}: `{k}:` present {len(hits)} times, want exactly 1")
+        vals[k] = hits[0]
+    need(vals["instance"] == instance, f"{where}: instance {vals['instance']!r} != {instance!r}")
+    log = approval_of(unit_file).get("log") or []
+    entries = [e for e in log if isinstance(e, dict) and e.get("sha") == sha and e.get("stage") == stage]
+    need(entries, f"{where}: no /unit/approval/log entry for sha {sha} stage {stage} (note announces a verdict that never happened)")
+    e = entries[-1]
+    need(vals["sha"] == e.get("sha"), f"{where}: note sha {vals['sha']!r} != log entry sha {e.get('sha')!r}")
+    need(vals["verdict"] == e.get("verdict"), f"{where}: note verdict {vals['verdict']!r} != log entry verdict {e.get('verdict')!r}")
+    need(re.fullmatch(r"\d{1,3}", vals["score"]) and int(vals["score"]) == e.get("score"),
+         f"{where}: note score {vals['score']!r} != log entry score {e.get('score')!r}")
+    return 0
 
 
 def newest_ref(path):
@@ -572,17 +630,33 @@ def selftest():
         run(["ready-pdf", "--pdf", pdf, "--sha", S, "--stage", "100", "--stamps", st, "--score-json", "-", "--prev-stamps", empty_prev], 1, good99)  # prev never stamped
         run(["ready-pdf", "--pdf", pdf, "--sha", S, "--stage", "100", "--stamps", st, "--score-json", "-", "--prev-stamps", pv], 0, good99)  # prev stamped
         # packet
-        W("u/voice/x.mp3", "mp3bytes"); W("u/packet-link.pdf", "%PDF-fake")
+        os.makedirs(os.path.join(T, "u/voice"), exist_ok=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=frequency=440:duration=1",
+                        os.path.join(T, "u/voice/x.mp3")], check=True)
+        W("u/packet-link.pdf", "%PDF-fake")
         pk = W("u/HADI_PACKET.md", f"sha: {S}\nlast_seen_sha: none\nscore: 81\nvoice_note: voice/x.mp3\nlink: packet-link.pdf\n- [S:V7] grid fixed\nQ: colours ok?\n")
         run(["packet", "--file", pk, "--kind", "pdf", "--sha", S, "--max-questions", "1"], 0)
         W("u/HADI_PACKET.md", f"sha: {S}\nlast_seen_sha: none\nscore: 81\nvoice_note: /nonexistent/nope.mp3\nlink: https://example.invalid/x\n- [S:V7] grid fixed\n")
         run(["packet", "--file", pk, "--kind", "pdf", "--sha", S, "--max-questions", "1"], 1)  # r3 d1 planted
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono",
+                        "-t", "1", os.path.join(T, "u/voice/silent.mp3")], check=True)
+        W("u/HADI_PACKET.md", f"sha: {S}\nlast_seen_sha: none\nscore: 81\nvoice_note: voice/silent.mp3\nlink: packet-link.pdf\n- [S:V7] grid fixed\n")
+        run(["packet", "--file", pk, "--kind", "pdf", "--sha", S, "--max-questions", "1"], 1)  # STAMP80 r2: silent mp3 refused
         W("u/HADI_PACKET.md", f"sha: {S}\nlast_seen_sha: none\nscore: 81\nvoice_note: voice/x.mp3\nlink: https://example.invalid/x\n- [S:V7] grid fixed\n")
         run(["packet", "--file", pk, "--kind", "pdf", "--sha", S, "--max-questions", "1"], 1)  # invented link host
         W("u/HADI_PACKET.md", f"sha: {S}\nlast_seen_sha: none\nscore: 81\nvoice_note: voice/x.mp3\nlink: missing.pdf\n- [S:V7] grid fixed\n")
         run(["packet", "--file", pk, "--kind", "pdf", "--sha", S, "--max-questions", "1"], 1)  # link file missing
         W("u/HADI_PACKET.md", f"sha: {S}\nlast_seen_sha: none\nscore: 81\nlink: u/unit.pdf\n- [S:V7] grid fixed\nQ: a?\nQ: b?\n")
         run(["packet", "--file", pk, "--kind", "pdf", "--sha", S, "--max-questions", "1"], 1)
+        # UNIT-STAMP80/FINAL100 r3 d1 planted: score-3 packet + score file 84
+        GU = "f" * 40; sc84 = W(f"u/json_score_{GU}.md", "score: 84\n")
+        W("u/HADI_PACKET.md", f"sha: {GU}\nlast_seen_sha: none\nscore: 3\nvoice_note: voice/x.mp3\nlink: packet-link.pdf\n- [S:V7] grid fixed\n")
+        run(["packet", "--file", pk, "--kind", "unit", "--sha", GU, "--max-questions", "2", "--stage", "80", "--score-file", sc84], 1)
+        W("u/HADI_PACKET.md", f"sha: {GU}\nlast_seen_sha: none\nscore: 84\nvoice_note: voice/x.mp3\nlink: packet-link.pdf\n- [S:V7] grid fixed\n")
+        run(["packet", "--file", pk, "--kind", "unit", "--sha", GU, "--max-questions", "2", "--stage", "80", "--score-file", sc84], 0)
+        run(["packet", "--file", pk, "--kind", "unit", "--sha", GU, "--max-questions", "2", "--stage", "100", "--score-file", sc84], 1)  # 84 < 99 floor
+        W("u/HADI_PACKET.md", f"sha: {GU}\nlast_seen_sha: none\nscore: 84\nvoice_note: voice/missing.mp3\nlink: packet-link.pdf\n- [S:V7] grid fixed\n")
+        run(["packet", "--file", pk, "--kind", "unit", "--sha", GU, "--max-questions", "2", "--stage", "80", "--score-file", sc84], 1)  # mp3 must exist
         # shared-copy
         W("shared/approved/MANIFEST.md", "# MANIFEST\n"); W("shared/CHANGELOG.md", "# log\n")
         W("u/STAMPS.md", hdr + row + row.replace("| 80 | 82 | STAMP", "| 100 | 100 | FINAL").replace(ref, "msg-final-00000002").replace(fbn, "HADI_FEEDBACK_PDF-FINAL100-u-001.md"))
@@ -636,6 +710,21 @@ def selftest():
         W(f"j/json_score_{G1}.md", "score: 84\n"); W("j/prev.json", {"unit": {"approval": {"stage": "80"}}}); run(ru, 1)  # prev unstamped/string
         W("j/prev.json", {"unit": {"approval": {"stage": 80}}})
         W("j/unit.json", {"unit": {"approval": {"stage": 100}}}); run(ru, 1)             # already 100
+        # UNIT-FINAL100 r3 d2 planted: stage 100 must read prev-unit-file
+        W(f"j/json_score_{G1}.md", "score: 99\n"); W("j/unit.json", {"unit": {"approval": {"stage": 80, "log": []}}})
+        ru100 = ["ready-unit", "--unit-file", uf, "--sha", G1, "--stage", "100", "--score-file", scf]
+        run(ru100, 1)                                                                     # no prev flag at 100
+        W("j/prev.json", {"unit": {"approval": {"stage": 0}}})
+        run(ru100 + ["--prev-unit-file", os.path.join(T, "j/prev.json")], 1)              # prev unstamped
+        W("j/prev.json", {"unit": {"approval": {"stage": 80}}})
+        run(ru100 + ["--prev-unit-file", os.path.join(T, "j/prev.json")], 0)
+        # UNIT-STAMP80/FINAL100 r3 d5 planted: note deadbeef/999 vs log entry
+        W("j/unit.json", {"unit": {"approval": {"stage": 80, "sha": G1, "score": 84, "hadi_ref": ref, "log": [ent]}}})
+        note = W("j/submit.md", f"instance: I-1\nverdict: STAMP\nsha: deadbeef\nscore: 999\nresult: unit stamped and sealed ok\n")
+        run(["unit-note", "--file", note, "--instance", "I-1", "--unit-file", uf, "--sha", G1, "--stage", "80"], 1)
+        W("j/submit.md", f"instance: I-1\nverdict: STAMP\nsha: {G1}\nscore: 84\nresult: unit stamped and sealed ok\n")
+        run(["unit-note", "--file", note, "--instance", "I-1", "--unit-file", uf, "--sha", G1, "--stage", "80"], 0)
+        run(["unit-note", "--file", note, "--instance", "I-1", "--unit-file", uf, "--sha", G1, "--stage", "100"], 1)  # no stage-100 entry
         # lock guard
         lb = W("j/lb.json", {"unit": {"approval": {"locked": True, "log": []}, "scenes": [1]}})
         la = W("j/la.json", {"unit": {"approval": {"locked": True, "log": []}, "scenes": [2]}})
@@ -690,6 +779,10 @@ def main(argv):
     x = s.add_parser("feedback"); x.add_argument("--file", required=True)
     x = s.add_parser("packet"); x.add_argument("--file", required=True); x.add_argument("--kind", choices=["pdf", "unit"], required=True)
     x.add_argument("--sha", required=True); x.add_argument("--max-questions", type=int, required=True)
+    x.add_argument("--stage", type=int, choices=[80, 100]); x.add_argument("--score-file")
+    x = s.add_parser("unit-note"); x.add_argument("--file", required=True); x.add_argument("--instance", required=True)
+    x.add_argument("--unit-file", required=True); x.add_argument("--sha", required=True)
+    x.add_argument("--stage", type=int, choices=[80, 100], required=True)
     x = s.add_parser("trailer"); x.add_argument("--base-rev", required=True); x.add_argument("--file", required=True)
     x = s.add_parser("shared-copy")
     for k in ("--src", "--dest", "--manifest", "--changelog", "--sha", "--base-rev", "--stamps"):
@@ -706,7 +799,8 @@ def main(argv):
         if a.cmd == "pdf-row": return cmd_pdf_row(a)
         if a.cmd == "unit-approval": return cmd_unit_approval(a)
         if a.cmd == "feedback": return cmd_feedback(a.file)
-        if a.cmd == "packet": return cmd_packet(a.file, a.kind, a.sha, a.max_questions)
+        if a.cmd == "packet": return cmd_packet(a.file, a.kind, a.sha, a.max_questions, a.stage, a.score_file)
+        if a.cmd == "unit-note": return cmd_unit_note(a.file, a.instance, a.unit_file, a.sha, a.stage)
         if a.cmd == "trailer": return cmd_trailer(a)
         if a.cmd == "shared-copy": return cmd_shared_copy(a)
         if a.cmd == "lock-guard": return cmd_lock_guard(a.before, a.after, a.allow)

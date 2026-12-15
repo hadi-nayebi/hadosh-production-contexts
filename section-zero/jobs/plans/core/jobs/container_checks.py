@@ -26,19 +26,29 @@ Usage (paths relative to cwd; exit 0 ok · 1 finding · 2 usage/unreadable):
         before /unit/beats was [] and nothing outside /unit/beats changed.
   beat-map    LOCKED_MD [--out LIST]   print/write the beat ids of the locked transcript table (one per line)
   bound       --config CFG --target FILE (--root | --unit-id ID) [--defer C17,...]
-        check_all bound to the created file: the config root (or the config entry for ID) must resolve to
+        check_all bound to the created file (core = plans/core/compartments/compartments_core.py,
+        resolved relative to this script, never cwd): the config root (or the config entry for ID) must resolve to
         FILE and FILE must exist; then the compartments core runs on FILE itself (root: check_root; unit:
         check_unit with foreign ids from the other present units). Findings whose check id is in --defer
         are reported as deferred, not failed (name the producing type in the job). Other units' missing or
         legacy state is not this job's output and is listed, never excused by a worker-filled list.
   empty-play  FILE --standards TIMING_JSON [--player JS]
-        load FILE through the compartment player (default plans/context/compartment_player.js):
+        load FILE through the compartment player (default plans/context/compartment_player.js,
+        resolved relative to this script, never cwd; --player names the exact file run):
         resolveCompartments + compartmentsToScene must not throw. Root includes resolve relative to FILE.
   note        FILE --instance ID [--keys k1,k2] [--expect k=v,...]
         hq note non-empty, names ID, each key has a non-empty `key: value` line, expected values match.
-  video-note  FILE --instance ID --config CFG --created ROOT --reference REF --player-origin ORIGIN
+  beat-note   FILE --instance ID --unit UNIT --transcript LOCKED_MD --config CFG --player PLAYER
+        BEAT-CREATE submit note bound to reality (Noema r3): exactly one line each of instance/
+        beat_ids/player/created_sha/source_shas/empty_play; beat_ids == beat-map of the locked
+        transcript (comma-joined, in order) and == the unit's beat ids; player == PLAYER and that
+        file exists; created_sha == git blob sha1 of UNIT bytes; source_shas ==
+        <blob sha1 of LOCKED_MD>,<blob sha1 of CFG>; empty_play yes. An all-x note refuses.
+  video-note  FILE --instance ID --config CFG --created ROOT --reference REF --player-origin ORIGIN --player JS
         VIDEO-CREATE submit note bound to proof (Noema r4 + n-1808): exactly one line each of
         instance/empty_play/player/created_sha/config_sha/reference/player_origin; empty_play yes;
+        player == JS (the player empty-play actually ran), that file exists non-empty, is .js and
+        defines resolveCompartments + compartmentsToScene (/etc/passwd / nonexistent refused, r5);
         created_sha/config_sha are the full git blob sha1 of ROOT/CFG bytes; reference and
         player_origin equal both the resolve values given and the config's top-level
         reference/player_origin; reference is <name>@<7-64 hex>; player_origin is a strict https
@@ -205,8 +215,17 @@ def _cfg(cfgp):
 
 
 def bound(cfgp, target, root=False, unit_id=None, defer=()):
-    sys.path.insert(0, os.path.join(HERE, '..', 'compartments'))
-    import compartments_core as core
+    # VIDEO-CREATE r5: name + resolve the core relative to this script
+    # (plans/core/compartments/compartments_core.py), never cwd; a missing
+    # core is a finding naming the path, not a traceback on a good root.
+    core_dir = os.path.normpath(os.path.join(HERE, '..', 'compartments'))
+    if not os.path.isfile(os.path.join(core_dir, 'compartments_core.py')):
+        return [f'compartments core missing: {os.path.join(core_dir, "compartments_core.py")} (resolved relative to container_checks.py)']
+    if core_dir not in sys.path: sys.path.insert(0, core_dir)
+    try:
+        import compartments_core as core
+    except Exception as ex:
+        return [f'compartments core {os.path.join(core_dir, "compartments_core.py")} unimportable: {type(ex).__name__}: {ex}']
     cfg, P = _cfg(cfgp); t = os.path.abspath(target); errs, notes = [], []
     if root:
         if P(cfg.get('root')) != t: return [f'config root {cfg.get("root")!r} does not resolve to the created file {target}']
@@ -253,7 +272,12 @@ catch(e){console.log('EMPTY-PLAY no:',e.message);process.exit(1);}
 
 
 def empty_play(f, std, player=None):
-    player = player or os.path.join(HERE, '..', '..', 'context', 'compartment_player.js')
+    # Default player plans/context/compartment_player.js resolved relative to
+    # this script, never cwd (VIDEO-CREATE r5).
+    player = player or os.path.normpath(os.path.join(HERE, '..', '..', 'context', 'compartment_player.js'))
+    if not os.path.isfile(player) or os.path.getsize(player) == 0:
+        print(f'EMPTY-PLAY no: player {player} missing or empty')
+        return [f'empty-play player {player!r} missing or empty']
     r = subprocess.run(['node', '-e', PLAY_JS, player, f, std], capture_output=True, text=True)
     print((r.stdout + r.stderr).strip())
     return [] if r.returncode == 0 else ['empty-play failed']
@@ -284,7 +308,7 @@ def _origin_ok(v):
         return False
     return m.group(2) is None or 1 <= int(m.group(2)) <= 65535
 
-def video_note(f, iid, cfgp, created, reference, player_origin):
+def video_note(f, iid, cfgp, created, reference, player_origin, player=None):
     # Noema VIDEO-CREATE r4/n-1808: fake created/config shas and duplicate contradictory
     # reference/player_origin lines passed presence-only note+grep; evil origin bound to resolve
     # only. Bind every value to the created file, the config bytes and the config pins, once each.
@@ -299,6 +323,22 @@ def video_note(f, iid, cfgp, created, reference, player_origin):
     if vals.get('empty_play') != 'yes': errs.append(f"note empty_play {vals.get('empty_play')!r} != 'yes'")
     if vals.get('player', '').lower() in ('', 'x', 'null', 'none', 'todo', 'tbd', '?'):
         errs.append('note player empty/placeholder')
+    # VIDEO-CREATE r5 d3/d5: player /etc/passwd and nonexistent/player.js
+    # passed exit 0 while empty_play yes was asserted. Bind the note line to
+    # the resolve player empty-play ran: equal, existing, .js, real player.
+    if not player:
+        errs.append('resolve player not given (--player required: the player empty-play actually ran)')
+    else:
+        if vals.get('player') != player:
+            errs.append(f"note player {vals.get('player')!r} != resolve player {player!r} (the player empty-play ran)")
+        if not os.path.isfile(player) or os.path.getsize(player) == 0:
+            errs.append(f'player file {player!r} does not exist or is empty')
+        elif not player.endswith('.js'):
+            errs.append(f'player file {player!r} is not a .js player')
+        else:
+            src = open(player, encoding='utf-8', errors='replace').read()
+            for fn in ('resolveCompartments', 'compartmentsToScene'):
+                if fn not in src: errs.append(f'player file {player!r} does not define {fn} (not the compartment player)')
     for k, path in (('created_sha', created), ('config_sha', cfgp)):
         if not path or not os.path.isfile(path): errs.append(f'{k}: file {path!r} missing'); continue
         want = _blob_sha(path)
@@ -316,6 +356,46 @@ def video_note(f, iid, cfgp, created, reference, player_origin):
     for k, want in (('reference', reference), ('player_origin', player_origin)):
         if vals.get(k) != want: errs.append(f'note {k} {vals.get(k)!r} != resolve {want!r}')
         if cfg.get(k) != want: errs.append(f'config {k} {cfg.get(k)!r} != resolve {want!r} (pin bound to config, not resolve alone)')
+    return errs
+
+
+def beat_note(f, iid, unit, transcript, config, player):
+    # BEAT-CREATE Noema r3: a note whose every value was x passed presence-only note.
+    # Bind each value to the locked table, the created unit bytes, the source bytes
+    # and an existing player file, exactly once each.
+    if not f or not os.path.exists(f) or os.path.getsize(f) == 0:
+        return [f'note {f} missing or empty']
+    t = open(f, encoding='utf-8').read(); errs = []; vals = {}
+    for k in ('instance', 'beat_ids', 'player', 'created_sha', 'source_shas', 'empty_play'):
+        hits = re.findall(rf'^{k}:[ \t]*(\S.*?)\s*$', t, re.M)
+        if len(hits) != 1: errs.append(f'note `{k}:` present {len(hits)} times, want exactly 1')
+        else: vals[k] = hits[0]
+    if vals.get('instance') != iid: errs.append(f"note instance {vals.get('instance')!r} != {iid!r}")
+    if vals.get('empty_play') != 'yes': errs.append(f"note empty_play {vals.get('empty_play')!r} != 'yes'")
+    try: want_ids = beat_map(transcript)
+    except Exception as ex: want_ids = []; errs.append(f'transcript unreadable: {ex}')
+    if vals.get('beat_ids') != ','.join(want_ids):
+        errs.append(f"note beat_ids {vals.get('beat_ids')!r} != beat-map output {','.join(want_ids)!r}")
+    try:
+        unit_ids = [b.get('id') for b in load(unit)['unit']['beats']]
+    except Exception as ex:
+        unit_ids = []; errs.append(f'unit unreadable: {ex}')
+    if unit_ids != want_ids:
+        errs.append(f'unit beat ids {unit_ids} != locked table {want_ids}')
+    if vals.get('player') != player:
+        errs.append(f"note player {vals.get('player')!r} != resolve player {player!r}")
+    if not player or not os.path.isfile(player):
+        errs.append(f'player file {player!r} does not exist')
+    for k, path in (('created_sha', unit),):
+        if not path or not os.path.isfile(path): errs.append(f'{k}: file {path!r} missing'); continue
+        if vals.get(k) != _blob_sha(path):
+            errs.append(f'note {k} {vals.get(k)!r} != git blob sha of {path} {_blob_sha(path)}')
+    src = []
+    for path in (transcript, config):
+        if not path or not os.path.isfile(path): errs.append(f'source file {path!r} missing')
+        else: src.append(_blob_sha(path))
+    if len(src) == 2 and vals.get('source_shas') != ','.join(src):
+        errs.append(f"note source_shas {vals.get('source_shas')!r} != transcript,config blob shas {','.join(src)!r}")
     return errs
 
 
@@ -399,21 +479,42 @@ def selftest():
     # VIDEO-CREATE r4/n-1808 plants: fake shas, duplicate pins, evil origin, malformed hosts
     cfgp = J('vcfg.json', {'root': 'r.json', 'reference': 'ref@abcdef1', 'player_origin': 'https://player.example'})
     vn = os.path.join(d, 'vn.md')
+    vplayer = os.path.join(d, 'compartment_player.js')
+    open(vplayer, 'w').write('function resolveCompartments(){} function compartmentsToScene(){}\n')
     def vnote(**over):
-        v = {'instance': 'I-1', 'empty_play': 'yes', 'player': 'p.js', 'created_sha': _blob_sha(os.path.join(d, 'r.json')),
+        v = {'instance': 'I-1', 'empty_play': 'yes', 'player': vplayer, 'created_sha': _blob_sha(os.path.join(d, 'r.json')),
              'config_sha': _blob_sha(cfgp), 'reference': 'ref@abcdef1', 'player_origin': 'https://player.example'}
         v.update(over); open(vn, 'w').write(''.join(f'{k}: {x}\n' for k, x in v.items())); return vn
-    A = ('I-1', cfgp, os.path.join(d, 'r.json'), 'ref@abcdef1', 'https://player.example')
+    A = ('I-1', cfgp, os.path.join(d, 'r.json'), 'ref@abcdef1', 'https://player.example', vplayer)
+    ok += bad(video_note, vnote(player='/etc/passwd'), 'I-1', cfgp, A[2], A[3], A[4], '/etc/passwd')  # r5 planted
+    ok += bad(video_note, vnote(player='nonexistent/player.js'), 'I-1', cfgp, A[2], A[3], A[4], 'nonexistent/player.js')  # r5 planted
+    ok += bad(video_note, vnote(player='/etc/passwd'), *A)                    # note player != resolve player
     ok += good(video_note, vnote(), *A)
     ok += bad(video_note, vnote(created_sha='not-a-sha', config_sha='also-not'), *A)
     ok += bad(video_note, vnote(created_sha='0' * 40), *A)
     ok += bad(video_note, vnote(config_sha='0' * 40), *A)
     vnote(); open(vn, 'a').write('reference: other@1234567\nplayer_origin: https://evil.example\n')
     ok += bad(video_note, vn, *A)                                   # duplicate contradictory pins
-    ok += bad(video_note, vnote(player_origin='https://evil.example'), 'I-1', cfgp, A[2], A[3], 'https://evil.example')  # resolve+note evil, config disagrees
+    ok += bad(video_note, vnote(player_origin='https://evil.example'), 'I-1', cfgp, A[2], A[3], 'https://evil.example', vplayer)  # resolve+note evil, config disagrees
     for host in ('https://a..b', 'https://player.example.', 'https://player.example:99999', 'https://-bad.example', 'https://player.example/path'):
         cfgh = J('vcfgh.json', {'reference': 'ref@abcdef1', 'player_origin': host})
-        ok += bad(video_note, vnote(player_origin=host, config_sha=_blob_sha(cfgh)), 'I-1', cfgh, A[2], A[3], host)
+        ok += bad(video_note, vnote(player_origin=host, config_sha=_blob_sha(cfgh)), 'I-1', cfgh, A[2], A[3], host, vplayer)
+    # BEAT-CREATE r3 plants: all-x note, fake shas, wrong beat_ids, missing player
+    player = os.path.join(d, 'player.js'); open(player, 'w').write('// player\n')
+    bn = os.path.join(d, 'bn.md')
+    def bnote(**over):
+        v = {'instance': 'I-1', 'beat_ids': 'b1,b2', 'player': player,
+             'created_sha': _blob_sha(ub), 'source_shas': _blob_sha(md) + ',' + _blob_sha(cfg),
+             'empty_play': 'yes'}
+        v.update(over); open(bn, 'w').write(''.join(f'{k}: {x}\n' for k, x in v.items())); return bn
+    BA = ('I-1', ub, md, cfg, player)
+    ok += good(beat_note, bnote(), *BA)
+    ok += bad(beat_note, bnote(beat_ids='x', player='x', created_sha='x', source_shas='x'), *BA)
+    ok += bad(beat_note, bnote(beat_ids='b2,b1'), *BA)
+    ok += bad(beat_note, bnote(created_sha='0' * 40), *BA)
+    ok += bad(beat_note, bnote(source_shas=_blob_sha(md) + ',' + '0' * 40), *BA)
+    ok += bad(beat_note, bnote(player=os.path.join(d, 'nope.js')), 'I-1', ub, md, cfg,
+              os.path.join(d, 'nope.js'))
     shutil.rmtree(d); print(f'container_checks selftest PASS {ok}/{ok}')
 
 
@@ -441,7 +542,9 @@ def main(a):
         elif c == 'note': e = note(a[1], arg(a, '--instance'), [k for k in (arg(a, '--keys', '') or '').split(',') if k],
                                    [k for k in (arg(a, '--expect', '') or '').split(',') if k])
         elif c == 'video-note': e = video_note(a[1], arg(a, '--instance'), arg(a, '--config'), arg(a, '--created'),
-                                               arg(a, '--reference'), arg(a, '--player-origin'))
+                                               arg(a, '--reference'), arg(a, '--player-origin'), arg(a, '--player'))
+        elif c == 'beat-note': e = beat_note(a[1], arg(a, '--instance'), arg(a, '--unit'),
+                                             arg(a, '--transcript'), arg(a, '--config'), arg(a, '--player'))
         else: print(__doc__); return 2
     except (OSError, ValueError, TypeError, IndexError) as ex:
         print(f'{c}: {type(ex).__name__}: {ex}'); return 2

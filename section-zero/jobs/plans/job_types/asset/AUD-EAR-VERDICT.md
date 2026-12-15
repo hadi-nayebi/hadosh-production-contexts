@@ -3,7 +3,7 @@ type_id: AUD-EAR-VERDICT
 title: "Final-run ear check of one beat's audio: keep or swap, never a hold"
 group: asset
 subgroup: audio
-version: 4
+version: 5
 status: draft-for-review
 kind: atomic
 children: []
@@ -24,10 +24,10 @@ review_method: "the deterministic verdict check passes; a swap is accepted only 
 film_or_system: film
 skills_to_load: []
 standards_groups: ["audio", "transcript"]
-instance_fill: ["scope.beat", "source=[take @sha, locked words @sha, take maker_run, take duration]", "target_files=[<verdict_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "resolve={verdict_file=<unit_dir>/ear/<beat_id>_<take_sha>.md, take_sha, take_duration_s, lead_inbox}"]
+instance_fill: ["scope.beat", "source=[take @sha, locked words @sha, take maker_run, take duration]", "target_files=[<verdict_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "resolve={verdict_file=<unit_dir>/ear/<beat_id>_<take_sha>.md, beat_id, take_sha, take_duration_s, words_file, claimed_by, take_maker_run, lead_inbox}"]
 info_flow: "review"
 compartment: beat
-deliverables: [{"kind": "file", "path": "<verdict_file>", "check": "bash -c \"f=<verdict_file>; test \\\"\\$(grep -c '^verdict:' \\$f)\\\" = 1 && grep -q '^take_sha: <take_sha>\\$' \\$f && { { grep -q '^verdict: keep\\$' \\$f && ! grep -q '^fix_type:' \\$f; } || { grep -q '^verdict: swap\\$' \\$f && grep -Eq '^fix_type: (AUD-VOICE-TAKE|AUD-EDIT)\\$' \\$f && grep -Eq '^problem: .+' \\$f && t=\\$(sed -n 's/^timestamp_s: //p' \\$f) && awk -v t=\\$t -v d=<take_duration_s> 'BEGIN{exit !(t>=0 && t<=d)}'; }; }\""}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "bash -c \"grep -qw '<instance_id>' plans/hq/<lead_inbox>/<instance_id>-submit.md && grep -qwE 'keep|swap' plans/hq/<lead_inbox>/<instance_id>-submit.md\""}]
+deliverables: [{"kind": "file", "path": "<verdict_file>", "check": "bash -c \"f=<verdict_file>; test -n '<claimed_by>' && test '<claimed_by>' != '<take_maker_run>' && test \\\"\\$(grep -c '^verdict:' \\$f)\\\" = 1 && grep -q '^take_sha: <take_sha>\\$' \\$f && { { grep -q '^verdict: keep\\$' \\$f && ! grep -Eq '^(problem|timestamp_s|fix_type):' \\$f; } || { grep -q '^verdict: swap\\$' \\$f && grep -Eq '^fix_type: (AUD-VOICE-TAKE|AUD-EDIT)\\$' \\$f && grep -Eq '^problem: .+' \\$f && t=\\$(sed -n 's/^timestamp_s: //p' \\$f) && awk -v t=\\$t -v d=<take_duration_s> 'BEGIN{exit !(t>=0 && t<=d)}' && p=\\$(sed -n 's/^problem: //p' \\$f) && ok=0 && for w in \\$p; do if grep -qiw \\\"\\$w\\\" <words_file>; then ok=1; fi; done && test \\$ok = 1; }; }\""}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require beat,take_sha,verdict,result --equal 'beat=<beat_id>;take_sha=<take_sha>' --words result:3"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -71,19 +71,19 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 ## 3. Steps (stamp each step's start time in the job file)
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
 2. Confirm the claimer is not the take maker; listen once with the words; note any timestamp where it is wrong (5 min).
-3. Write the verdict: exactly one verdict line; swap adds timestamp_s, problem words and fix type (3 min).
-4. Non-maker gate: listener claimed_by differs from take maker_run in source; equal refuses at claim (record both in the note).
+3. Write the verdict: exactly one verdict line; keep carries no problem, timestamp_s or fix_type line; swap adds timestamp_s, problem words (at least one word from the locked words) and fix type (3 min).
+4. Non-maker gate is a check, not prose: deliverable 1 compares claimed_by against take_maker_run from source and refuses equality (a self-judged verdict cannot seal); record both in the note.
 5. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Commit touches exactly `target_files`; the JSON diff stays inside `target_paths`; no key added or removed.
-- exactly one verdict line, keep or swap, naming the take sha
-- swap carries timestamp_s inside the take, problem words and one fix type; keep carries no fix_type
-- listener is not the take maker; nothing downstream ever waits on this verdict
+- exactly one verdict line, keep or swap, naming the take sha; claimed_by is non-empty and differs from take_maker_run (checked, not just stated)
+- swap carries timestamp_s inside the take, problem words with at least one word appearing in the locked words file, and one fix type; keep carries no problem, timestamp_s or fix_type line
+- submit note passes asset_checks.py note with beat and take_sha bound to this instance, verdict and a result of at least 3 distinct words; listener is not the take maker; nothing downstream ever waits on this verdict
 
 ## 5. Report + git stamp
 Subject: `<instance_id> ear verdict`
-Trailers: `Job-Type: AUD-EAR-VERDICT@v4` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: AUD-EAR-VERDICT@v5` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

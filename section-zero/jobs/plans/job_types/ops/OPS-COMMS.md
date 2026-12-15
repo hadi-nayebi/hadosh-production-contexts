@@ -3,7 +3,7 @@ type_id: OPS-COMMS
 title: "Answer the other lead inbox and keep the channel proven"
 group: ops
 subgroup: comms
-version: 2
+version: 3
 status: draft-for-review
 kind: atomic
 children: []
@@ -13,21 +13,21 @@ side_chats: ["lead"]
 filter_tags: ["ops", "comms", "inbox"]
 ready_when: "the other lead inbox (path pinned at mint) holds notes newer than the pinned last-answered id, or the channel proof is due at the pinned cadence"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
-do_not_pick_when: "nothing unanswered and channel proof current (a silent pass is not a job); the answer needs a Hadi ruling (write the held_on hold naming the exact question, never invent his answer)"
+do_not_pick_when: "nothing unanswered and channel proof not due (a silent pass is not a job); an id needs a Hadi ruling (hold ONLY that id on its own held_on line naming the exact question, answer every other id with a resolving citation, never invent his answer)"
 inputs: ["other lead inbox @path + sha, last-answered id pinned at mint", "own inbox @path (distinct from other inbox; answers are written only there)", "own queue state @path", "channel-proof cadence and last proof ref pinned at mint"]
-output: "one answer note in own_inbox answering every unanswered id with a file/commit citation on its line (or a held_on hold naming the exact Hadi question), plus a distinct submit note"
+output: "one answer note in own_inbox answering every unanswered id on its own line with a citation that resolves (existing plans path or existing commit), held ids each on their own held_on line, channel-proof line with resolving citation when due at the pinned cadence, plus a distinct submit note in own_inbox naming the answer path"
 estimated_minutes: 7
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: "non-maker"
-review_method: "ops_checks comms lists every unanswered id newer than last-answered at the source inbox and proves each id is answered with a citation (or held with the exact question), answer inside own_inbox, whitespace/id-free refused; the other lead confirms receipt next wake (receiver-side landing)"
+review_method: "ops_checks comms lists every unanswered id newer than last-answered at the source inbox and proves each id is answered on its own line with a citation that resolves (path exists under repo_root or commit exists there; invented n-999.md/fffffffffff/deadbeef refuse) or held on its own held_on line, channel proof present with resolving citation when due, answer inside own_inbox; the other lead confirms receipt next wake (receiver-side landing)"
 film_or_system: system
 skills_to_load: []
 standards_groups: ["structure"]
-instance_fill: ["source=[other_inbox @path+sha, last_answered_id, own queue state @path, channel-proof cadence + last proof]", "target_files=[plans/job_instances/<instance_id>.md, plans/hq/<own_inbox>/<instance_id>-answer.md, plans/hq/<own_inbox>/<instance_id>-submit.md]", "target_paths=[] and may_create_paths=[] (markdown only)", "resolve={own_inbox, other_inbox, last_answered_id} with own_inbox explicitly distinct from other_inbox"]
+instance_fill: ["source=[other_inbox @path+sha, last_answered_id, own queue state @path, channel-proof cadence + last proof + proof_due]", "target_files=[plans/job_instances/<instance_id>.md, plans/hq/<own_inbox>/<instance_id>-answer.md, plans/hq/<own_inbox>/<instance_id>-submit.md]", "target_paths=[] and may_create_paths=[] (markdown only)", "resolve={own_inbox, other_inbox, last_answered_id, proof_due, proof_cadence, last_proof, repo_root} with own_inbox explicitly distinct from other_inbox"]
 info_flow: "ops"
 compartment: none
-deliverables: [{"kind": "file", "path": "plans/hq/<own_inbox>/<instance_id>-answer.md", "check": "python3 plans/core/jobs/ops_checks.py comms plans/hq/<own_inbox>/<instance_id>-answer.md --own-inbox plans/hq/<own_inbox> --other-inbox plans/hq/<other_inbox> --last-answered <last_answered_id>"}, {"kind": "hq_note", "path": "plans/hq/<own_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/ops_checks.py note plans/hq/<own_inbox>/<instance_id>-submit.md --instance <instance_id> --differs-from plans/hq/<own_inbox>/<instance_id>-answer.md --contains <last_answered_id>"}]
+deliverables: [{"kind": "file", "path": "plans/hq/<own_inbox>/<instance_id>-answer.md", "check": "python3 plans/core/jobs/ops_checks.py comms plans/hq/<own_inbox>/<instance_id>-answer.md --own-inbox plans/hq/<own_inbox> --other-inbox plans/hq/<other_inbox> --last-answered <last_answered_id> --proof-due <proof_due> --proof-cadence <proof_cadence> --last-proof <last_proof> --repo-root <repo_root>"}, {"kind": "hq_note", "path": "plans/hq/<own_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/ops_checks.py note plans/hq/<own_inbox>/<instance_id>-submit.md --instance <instance_id> --differs-from plans/hq/<own_inbox>/<instance_id>-answer.md --contains answer=plans/hq/<own_inbox>/<instance_id>-answer.md"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -66,24 +66,25 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 2. Context gathering (before any change)
 1. unanswered notes in other_inbox newer than the pinned last-answered id
-2. own queue state, last answers, and whether channel proof is due at the pinned cadence
+2. own queue state, last answers, and proof_due/proof_cadence/last_proof pinned at mint
 
 ## 3. Steps (stamp each step's start time in the job file)
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
 2. List unanswered items by id from other_inbox past last_answered_id (1 min).
 3. Verify each claim from git before answering it; a claim with no file/commit evidence is answered as unverified, never repeated as fact (2 min).
-4. Write the answer in own_inbox: every unanswered id on a line with its file/commit citation, channel-proof line with receiver-side landing citation when due, or a held_on line naming the exact Hadi question instead of an invented answer; run ops_checks comms (2 min).
+4. Write the answer in own_inbox: every unanswered id on its own line with a citation that resolves (existing plans path or existing commit), channel-proof line with resolving receiver-side citation when proof_due is yes, held ids each on their own `held_on: <id> <exact Hadi question>` line while every other id still gets its cited answer; run ops_checks comms with proof-due/cadence/last-proof; submit note in own_inbox (not a lead inbox) naming answer=<answer path> (2 min).
 5. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Commit touches exactly `target_files` (own job file, answer note, submit note); markdown only, `target_paths` and `may_create_paths` empty. Answer and submit note are distinct files with distinct content (ops_checks note --differs-from).
-- every unanswered id past last_answered_id answered by id with a citation on its line, or held with the exact Hadi question in held_on
-- answer inside own_inbox, never other_inbox; whitespace-only and id-free answers refused
-- channel proof, when due, carries a receiver-side landing citation; silence on a relayed channel reported neutrally until transport is checked
+- every unanswered id past last_answered_id answered by id on its own line with a resolving citation, or held on its own held_on line; one hold never holds the other ids
+- answer inside own_inbox, never other_inbox; whitespace-only, id-free and invented-citation answers refused
+- channel proof, when due at the pinned cadence, present with a resolving receiver-side citation even when unanswered notes exist; silence on a relayed channel reported neutrally until transport is checked
+- submit note in own_inbox names the answer path; contains matches on word boundaries
 
 ## 5. Report + git stamp
 Subject: `<instance_id> inbox answered`
-Trailers: `Job-Type: OPS-COMMS@v2` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: OPS-COMMS@v3` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.
