@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "TLDR-1622c",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1622c.md",
+   "core/jobs/adhoc_checks.py",
+   "job_types/_claims/locks/AD-HOC.fix.v6.lock",
+   "job_types/_writer/specs_ravi_adhoc_tldr1622_fix.json",
+   "job_types/system/AD-HOC.md",
+   "jobs/ctx/TLDR-1622c.md"
+  ],
+  "deletes": [],
+  "lines_added": 462,
+  "lines_removed": 36,
+  "beat_bytes": {
+   "TLDR-1622c.md": [
+    0,
+    230
+   ]
+  },
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "owner-fix AD-HOC v7 per n-1890 r8",
+  "enqueued_at": 1797370511.6667566
+ },
+ {
+  "job_id": "TLDR-1622d",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1622d.md",
+   "job_types/_claims/locks/OPS-PLAN-HOUR.fix.v5.lock",
+   "job_types/_writer/specs_ravi_ops-plan-hour_tldr1622_fix.json",
+   "job_types/ops/OPS-PLAN-HOUR.md",
+   "jobs/ctx/TLDR-1622d.md"
+  ],
+  "deletes": [],
+  "lines_added": 111,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "TLDR-1622d.md": [
+    0,
+    215
+   ]
+  },
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "owner-fix OPS-PLAN-HOUR v6 per n-1890 r6",
+  "enqueued_at": 1797370531.374557
+ }
+]

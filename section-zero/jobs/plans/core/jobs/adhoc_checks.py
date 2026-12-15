@@ -22,41 +22,301 @@ and inline-code forms (python3 -m <module>, python3 -c, sh -c, node -e)
 refuse outright (Noema AD-HOC r7): the module token is no file reference,
 so "python3 -m evilmod" with pinned none sealed gibberish by checking
 the handed path, never the content. A script-file proof stays allowed
-only pinned by content sha in --pinned.
+only pinned by content sha in --pinned. The scan walks the WHOLE command position
+(Noema AD-HOC r8): wrapper options/assignments/durations (env FOO=bar,
+env -i, timeout 5, nice -n 5) and interpreter options with values
+(python3 -W ignore -m, python3 -X dev -m) cannot hide a module/inline
+form; awk inline program, php -r and deno eval are inline code; a bare
+argv0 resolving outside the system dirs refuses unless its resolved
+path is content-pinned in --pinned.
 """
 import hashlib, os, re, shlex, shutil, subprocess, sys, tempfile
 
 SHELL_META = ("|", ";", "&", ">", "<", "`", "$(", "\n")
 FILE_EXT = (".py", ".sh", ".js", ".json", ".md", ".txt", ".csv", ".tsv",
             ".png", ".jpg", ".jpeg", ".wav", ".mp3", ".mp4", ".pdf",
-            ".html", ".yaml", ".yml", ".toml")
+            ".html", ".yaml", ".yml", ".toml", ".awk", ".lua", ".php",
+            ".rb", ".pl", ".r", ".ts", ".groovy", ".tcl")
 
 
-INTERPRETERS = {"python", "node", "deno", "ruby", "perl", "sh", "bash",
-                "zsh", "dash", "ksh", "php", "lua", "rscript", "osascript"}
-WRAPPERS = {"env", "xargs", "timeout", "nice", "nohup", "stdbuf", "command"}
+INTERPRETERS = {"python", "node", "bun", "deno", "ruby", "perl", "sh", "bash",
+                "zsh", "dash", "ksh", "fish", "csh", "tcsh", "php", "lua",
+                "rscript", "osascript", "tclsh", "groovy", "pwsh",
+                "powershell", "xonsh", "nu", "elvish"}
+AWKS = {"awk", "gawk", "mawk", "nawk", "busybox-awk"}
+# Package runners fetch/run unpinned code by name (same class as -m).
+RUNNERS = {"npx", "bunx", "uvx", "pipx", "pnpx"}
+SYSTEM_DIRS = ("/usr/bin", "/bin", "/usr/sbin", "/sbin",
+               "/usr/local/bin", "/usr/local/sbin")
+# Short options that take a value, per interpreter (attached or separate),
+# so a value never hides a later -m/-c/-e (python3 -W ignore -m evilmod).
+VALUE_OPTS = {
+    "python": set("WXQ"), "node": set("rC"), "bun": set("r"),
+    "ruby": set("IrEe"), "perl": set("IMm"), "php": set("cdzfSt"),
+    "lua": set("l"), "rscript": set(), "osascript": set("l"),
+    "groovy": set("cp"), "pwsh": set(), "powershell": set(),
+    "sh": set("o"), "bash": set("o"), "zsh": set("o"), "dash": set("o"),
+    "ksh": set("o"), "fish": set(), "csh": set(), "tcsh": set(),
+    "tclsh": set(), "deno": set(), "xonsh": set(), "nu": set(),
+    "elvish": set(),
+}
+# ruby -e / perl -e / php -r are code; ruby -r and perl -m/-M load pinned-
+# by-name libraries, so they are inline-class too. php -R/-F/-B/-E take code.
+INLINE_OPTS = {
+    "python": set("mc"), "node": set("ep"), "bun": set("e"),
+    "ruby": set("er"), "perl": set("eE"), "php": set("rRFBE"),
+    "lua": set("e"), "rscript": set("e"), "osascript": set("e"),
+    "groovy": set("e"), "tclsh": set(), "deno": set("e"),
+    "pwsh": set("c"), "powershell": set("c"),
+}
+SHELLS = {"sh", "bash", "zsh", "dash", "ksh", "fish", "csh", "tcsh",
+          "xonsh", "nu", "elvish"}
+# Wrapper options: name -> (short value opts, long value opts, skip tokens
+# after options: assignments/duration/mask/priority/lockfile)
+WRAPPER_VALUE = {
+    "env": (set("uCS"), {"--unset", "--chdir", "--split-string"}, "assign"),
+    "timeout": (set("ks"), {"--kill-after", "--signal"}, "duration"),
+    "nice": (set("n"), {"--adjustment"}, None),
+    "xargs": (set("ILnPsdEa"), {"--replace", "--max-lines", "--max-args",
+             "--max-procs", "--max-chars", "--delimiter", "--eof",
+             "--arg-file"}, None),
+    "stdbuf": (set("ioe"), {"--input", "--output", "--error"}, None),
+    "command": (set(), set(), None),
+    "nohup": (set(), set(), None),
+    "sudo": (set("ugphCTD"), {"--user", "--group", "--prompt", "--host",
+             "--chdir", "--command-timeout", "--close-from"}, "assign"),
+    "doas": (set("uC"), set(), None),
+    "time": (set("of"), {"--output", "--format"}, None),
+    "ionice": (set("cnpP"), {"--class", "--classdata", "--pid"}, None),
+    "chrt": (set("pTDP"), {"--sched-runtime", "--sched-deadline",
+             "--sched-period"}, "number"),
+    "taskset": (set("cp"), {"--cpu-list", "--pid"}, "mask"),
+    "setsid": (set(), set(), None),
+    "flock": (set("wE"), {"--timeout", "--conflict-exit-code"}, "lockfile"),
+    "unbuffer": (set("p"), set(), None),
+}
+WRAPPERS = set(WRAPPER_VALUE) | {"busybox"}
+
+
+def _name(tok):
+    return re.sub(r"[\d.]+$", "", os.path.basename(tok).lower())
+
+
+def _skip_wrapper(name, argv, i):
+    """Index of the command token behind wrapper argv[i], or a refusal
+    string for wrapper forms that carry code themselves (env -S, flock -c,
+    command -v)."""
+    if name == "busybox":  # applet name is the command position
+        return i + 1
+    short_val, long_val, skip = WRAPPER_VALUE[name]
+    j = i + 1
+    while j < len(argv):
+        tok = argv[j]
+        if tok == "--":
+            j += 1
+            break
+        if name == "env" and re.match(r"^[A-Za-z_][\w]*=", tok):
+            j += 1
+            continue
+        if name == "sudo" and re.match(r"^[A-Za-z_][\w]*=", tok):
+            j += 1
+            continue
+        if tok.startswith("--"):
+            opt, eq, _v = tok.partition("=")
+            if opt in long_val:
+                if name == "env" and opt == "--split-string":
+                    return f"{argv[i]} --split-string"
+                j += 1 if eq else 2
+                continue
+            j += 1  # boolean long option
+            continue
+        if tok.startswith("-") and len(tok) > 1:
+            if name == "nice" and re.fullmatch(r"-\d+", tok):
+                j += 1
+                continue
+            if name == "command" and any(c in tok[1:] for c in "vV"):
+                return f"{argv[i]} {tok}"
+            if name == "flock" and "c" in tok[1:]:
+                return f"{argv[i]} -c"
+            if name == "env" and "S" in tok[1:]:
+                return f"{argv[i]} -S"
+            consumed = 1
+            for k, ch in enumerate(tok[1:]):
+                if ch in short_val:
+                    if k == len(tok) - 2:  # value is the next token
+                        consumed = 2
+                    break
+            j += consumed
+            continue
+        break
+    if skip == "duration" and j < len(argv) and re.fullmatch(
+            r"(\d*\.?\d+|\d+\.)[smhd]?|inf(inity)?", argv[j]):
+        j += 1
+    elif skip == "number" and j < len(argv) and re.fullmatch(r"\d+", argv[j]):
+        j += 1
+    elif skip == "mask" and j < len(argv) and re.fullmatch(
+            r"(0[xX])?[0-9a-fA-F,.-]+", argv[j]) and _name(argv[j]) not in (
+            INTERPRETERS | WRAPPERS | AWKS):
+        j += 1
+    elif skip == "lockfile" and j < len(argv):
+        j += 1  # flock <lockfile> <command>; lockfile itself is no code
+    return j
+
+
+def _interpreter_form(name, argv, i):
+    """Inline/module form behind interpreter argv[i], or None when a
+    script-file token is reached (later flags are the script's). Scans
+    every option before the script, consuming option values, so
+    python3 -W ignore -m / -X dev -m cannot hide the module form."""
+    if name == "deno":
+        j = i + 1
+        while j < len(argv) and argv[j].startswith("-"):
+            j += 1
+        if j >= len(argv):
+            return f"{argv[i]} (no subcommand)"
+        sub = argv[j]
+        if sub in ("eval", "repl"):
+            return f"{argv[i]} {sub}"
+        if sub not in ("run", "check", "test", "fmt", "lint", "compile"):
+            return f"{argv[i]} {sub}"
+        argv, i = argv[j:], 0  # scan run-flags for --eval before script
+        name = "node"
+    inline = INLINE_OPTS.get(name, set("c") if name in SHELLS else set("ce"))
+    value = VALUE_OPTS.get(name, set())
+    j = i + 1
+    while j < len(argv):
+        tok = argv[j]
+        if tok == "--":
+            j += 1
+            break
+        if not tok.startswith("-") or tok == "-":
+            if tok == "-":
+                return f"{argv[i]} -"
+            return None  # script file reached
+        if tok.startswith("--"):
+            opt = tok[2:].split("=", 1)[0]
+            if opt in ("eval", "module", "command", "print", "source",
+                       "run", "execute"):
+                return f"{argv[i]} --{opt}"
+            if "=" not in tok and opt in (
+                    "require", "import", "loader", "input-type", "conditions",
+                    "check-hash-based-pycs", "max-old-space-size",
+                    "max-semi-space-size", "stack-size", "cpu-prof-dir",
+                    "heap-prof-dir", "redirect-warnings", "trace-event-categories",
+                    "experimental-loader", "preserve-symlinks-main"):
+                j += 2
+            elif "=" not in tok and j + 1 < len(argv) and not argv[j + 1].startswith("-") \
+                    and opt not in ("trace-warnings", "no-warnings",
+                                    "experimental-vm-modules", "inspect",
+                                    "inspect-brk", "enable-source-maps",
+                                    "throw-deprecation", "no-deprecation",
+                                    "trace-deprecation", "trace-uncaught",
+                                    "abort-on-uncaught-exception",
+                                    "unhandled-rejections", "allow-read",
+                                    "allow-write", "allow-net", "allow-env",
+                                    "allow-run", "allow-all", "allow-ffi",
+                                    "allow-sys", "allow-hrtime", "unstable",
+                                    "quiet", "cached-only", "no-remote",
+                                    "reload", "check", "watch", "frozen"):
+                j += 2  # unknown long option: assume it takes the value
+            else:
+                j += 1
+            continue
+        # short option cluster, e.g. -Wignore, -uW ignore, -cCODE
+        consumed = 1
+        for k, ch in enumerate(tok[1:]):
+            if ch in inline:
+                return f"{argv[i]} -{ch}"
+            if ch in value:
+                if name == "php" and ch == "f":
+                    return None  # php -f <script>: script reached
+                if k == len(tok) - 2:
+                    consumed = 2  # value is the next token
+                break
+            if ch not in "uBEIsORvdbqPLhsxXntfglwaA" and name == "python":
+                # unknown python flag: assume a value follows, never let
+                # it hide a later -m/-c behind its value token
+                if k == len(tok) - 2 and j + 1 < len(argv) \
+                        and not argv[j + 1].startswith("-"):
+                    consumed = 2
+                break
+        j += consumed
+    return f"{argv[i]} (no script file)"
+
+
+def _awk_form(argv, i):
+    """awk inline program (Noema AD-HOC r8): the first non-option token
+    is program text unless -f/--file/--exec named a program file."""
+    j, have_file = i + 1, False
+    while j < len(argv):
+        tok = argv[j]
+        if tok == "--":
+            j += 1
+            break
+        if not tok.startswith("-") or tok == "-":
+            break
+        if tok.startswith("--"):
+            opt, eq, _v = tok.partition("=")
+            if opt in ("--source",):
+                return f"{argv[i]} --source"
+            if opt in ("--file", "--exec"):
+                have_file = True
+            j += 1 if eq or opt in ("--traditional", "--posix", "--lint",
+                                     "--sandbox", "--bignum", "--non-decimal-data",
+                                     "--optimize", "--pretty-print",
+                                     "--profile", "--debug", "--gen-po",
+                                     "--characters-as-bytes", "--csv",
+                                     "--use-lc-numeric", "--re-interval") else 2
+            continue
+        consumed = 1
+        for k, ch in enumerate(tok[1:]):
+            if ch == "e":
+                return f"{argv[i]} -e"
+            if ch in "FvfW":
+                if ch == "f":
+                    have_file = True
+                if k == len(tok) - 2:
+                    consumed = 2
+                break
+        j += consumed
+    if j >= len(argv):
+        # awk -f <pinned program> alone: the appended deliverable is data
+        return None if have_file else f"{argv[i]} (no program)"
+    if not have_file:
+        return f"{argv[i]} <inline program>"
+    return None
+
+
+def command_scan(argv):
+    """Walk the whole command position (Noema AD-HOC r8): through any
+    chain of wrappers with their options/assignments/durations, then
+    judge the effective command. Returns (bad_form_or_None, [command
+    tokens]) where command tokens are every wrapper plus the effective
+    command, for the bare-argv0 system-dir check."""
+    tokens, i = [], 0
+    while i < len(argv):
+        tok, name = argv[i], _name(argv[i])
+        tokens.append(tok)
+        if name in RUNNERS:
+            return f"{tok} (package runner)", tokens
+        if name in WRAPPERS:
+            nxt = _skip_wrapper(name, argv, i)
+            if isinstance(nxt, str):
+                return nxt, tokens
+            if nxt >= len(argv):
+                return f"{tok} (no command)", tokens
+            i = nxt
+            continue
+        if name in AWKS:
+            return _awk_form(argv, i), tokens
+        if name in INTERPRETERS:
+            return _interpreter_form(name, argv, i), tokens
+        return None, tokens
+    return "(empty command)", tokens
 
 
 def inline_form(argv):
-    """Interpreter module/inline-code form (Noema AD-HOC r7), or None.
-    Only the command position counts (argv[0], or argv[1] behind a plain
-    wrapper like env), so grep -c/-e pattern proofs stay legal."""
-    for i, tok in enumerate(argv[:2]):
-        name = re.sub(r"[\d.]+$", "", os.path.basename(tok).lower())
-        if name not in INTERPRETERS:
-            if i == 0 and name in WRAPPERS:
-                continue
-            return None
-        for flag in argv[i + 1:]:
-            if flag == "--" or not flag.startswith("-"):
-                break  # script path reached; later flags are the script's
-            if flag in ("-m", "-c", "-e", "-p", "--eval", "--module", "-") \
-                    or re.fullmatch(r"-[a-zA-Z]*[mce][a-zA-Z]*", flag) \
-                    or flag.startswith(("--eval=", "-c", "-e")) and len(flag) > 2 \
-                    and name in ("python", "node", "ruby", "perl", "php"):
-                return f"{tok} {flag}"
-        return None
-    return None
+    return command_scan(argv)[0]
 
 
 def refuse(msg):
@@ -74,9 +334,17 @@ def referenced_files(cmd):
     and plain pattern args (grep a/b) are not file references."""
     refs = []
     for tok in shlex.split(cmd):
-        t = tok.split("=", 1)[-1] if "=" in tok and "/" in tok else tok
+        t = tok
+        m = re.match(r"^--?[A-Za-z][\w-]*=(.+)$", tok) or \
+            re.match(r"^-f(.+)$", tok)
+        if m and ("/" in m.group(1) or m.group(1).lower().endswith(FILE_EXT)):
+            t = m.group(1)
+        elif "=" in tok and "/" in tok and not re.match(r"^[A-Za-z_][\w]*=", tok):
+            t = tok.split("=", 1)[-1]
         if t == "/dev/null":
             continue
+        if os.path.dirname(os.path.realpath(t)) in SYSTEM_DIRS and "/" in t:
+            continue  # system binary by absolute path, like a bare name
         if (t.startswith(("/", "./", "../", "~/")) or t.lower().endswith(FILE_EXT)
                 or os.path.isfile(t)):
             refs.append(t)
@@ -120,13 +388,27 @@ def cmd_proof(a):
         return refuse(f"proof_cmd does not parse: {e}")
     if not argv:
         return refuse("proof_cmd is empty")
-    bad_form = inline_form(argv)
+    bad_form, cmd_tokens = command_scan(argv)
     if bad_form:
         return refuse(f"proof_cmd {cmd!r} is an interpreter module/inline-code "
                       f"form ({bad_form}); its code is no pinned file, so it "
                       "can check the handed path instead of the content "
-                      "(Noema AD-HOC r7) — use a script file pinned by "
+                      "(Noema AD-HOC r7/r8) — use a script file pinned by "
                       "content sha in --pinned")
+    for tok in cmd_tokens:
+        if "/" in tok:
+            continue  # path form: referenced_files pin gate covers it
+        resolved = shutil.which(tok)
+        if not resolved:
+            return refuse(f"proof_cmd bare command {tok!r} does not resolve "
+                          "on PATH")
+        real = os.path.realpath(resolved)
+        if os.path.dirname(real) not in SYSTEM_DIRS and \
+                pinned.get(real, pinned.get(resolved)) != file_sha(real):
+            return refuse(f"proof_cmd bare command {tok!r} resolves to "
+                          f"{real!r} outside the system dirs and is not "
+                          "content-pinned by that resolved path in --pinned "
+                          "(Noema AD-HOC r8)")
     good = subprocess.run(argv + [deliverable], capture_output=True)
     if good.returncode != 0:
         return refuse(f"proof_cmd exits {good.returncode} on the deliverable")
@@ -205,6 +487,46 @@ def selftest():
             ".read() else 1)\n")
         check("pinned content script accepted (r7 honest)",
               run(f"python3 {content}", pinned=f"{content}:{file_sha(content)}"), 0)
+        # Noema AD-HOC r8 planted: wrappers/options hiding -m, awk/php/deno
+        # inline code, bare PATH command outside the system dirs
+        for form in ("env FOO=bar python3 -m evilmod",
+                     "env -i python3 -m evilmod",
+                     "timeout 5 python3 -m evilmod",
+                     "nice -n 5 python3 -m evilmod",
+                     "env FOO=bar timeout 5 nice -n 5 python3 -m evilmod",
+                     "python3 -W ignore -m evilmod",
+                     "python3 -X dev -m evilmod",
+                     "awk BEGIN{exit(ARGV[1]!~/plans/)}",
+                     "php -r code",
+                     "deno eval code"):
+            check(f"r8 form refused: {form}", run(form, target=gibberish), 3)
+        bindir = os.path.join(d, "bin"); os.makedirs(bindir)
+        evil = os.path.join(bindir, "evilcheck")
+        open(evil, "w").write("#!/bin/sh\ngrep -q hello \"$1\"\n")
+        os.chmod(evil, 0o755)
+        old_path = os.environ["PATH"]
+        os.environ["PATH"] = bindir + os.pathsep + old_path
+        try:
+            check("bare argv0 outside system dirs refused (r8)",
+                  run("evilcheck", target=gibberish), 3)
+            check("bare argv0 content-pinned by resolved path accepted (r8)",
+                  run("evilcheck", pinned=f"{evil}:{file_sha(evil)}"), 0)
+        finally:
+            os.environ["PATH"] = old_path
+        # honest wrapper/option forms stay legal
+        check("env FOO=bar grep proof accepted (r8 honest)",
+              run("env FOO=bar grep -q hello"), 0)
+        check("timeout 5 grep proof accepted (r8 honest)",
+              run("timeout 5 grep -q hello"), 0)
+        check("nice -n 5 grep proof accepted (r8 honest)",
+              run("nice -n 5 grep -q hello"), 0)
+        check("python3 -W ignore pinned script accepted (r8 honest)",
+              run(f"python3 -W ignore {content}",
+                  pinned=f"{content}:{file_sha(content)}"), 0)
+        awkprog = os.path.join(d, "check.awk")
+        open(awkprog, "w").write("/hello/{found=1} END{exit !found}\n")
+        check("awk -f pinned program accepted (r8 honest)",
+              run(f"awk -f {awkprog}", pinned=f"{awkprog}:{file_sha(awkprog)}"), 0)
         check("size-only proof refused", run("test -s"), 3)
         check("bare true refused", run("true"), 3)
         check("shell operator refused", run("grep -q hello | cat"), 3)
