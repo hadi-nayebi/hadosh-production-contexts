@@ -6,7 +6,16 @@ jobs.py, never copied. Lane names, water marks, capacities and review-age
 limits come from the pinned capacity file named at mint, never from prose.
 
 Subcommands (exit 0 pass, 1 refused with reason, 2 usage/unreadable):
-  queue-repair RECORD --instance FILE --before FILE --instance-id ID
+  queue-repair RECORD --instance FILE --before FILE --instance-id ID [--instances-dir DIR]
+          opens the record's queue-log (must exist, name the instance) and verifies the evidence
+          kind: past-kill needs evidence-at past claimed_at + 2x kill bucket (BUCKETS, from
+          estimated_minutes) and past kill_at when stamped; refused-commit needs evidence-ref on
+          a queue-log line with the instance; dependency-cycle needs cycle: members forming a
+          real depends_on cycle in --instances-dir; orphan needs a parent_instance absent there.
+          stuck-step/cause/change each need 3+ distinct words; a no-op (state-after == before
+          lifecycle and no field diff) refuses. depends_on_instances is identity: never edited.
+  note NOTE --instance ID [--contains a,b] [--repair-record REPAIR.md]  --repair-record also requires the
+          record's cause and state-after verbatim in the note
   dispatch RECORD.json --instances-dir DIR --plan FILE --plan-sha SHA --lanes FILE
   plan-hour HOUR.json --day-plan FILE --day-plan-sha SHA --catalog ASSIGNMENT.md
             --lanes FILE --instances-dir DIR --queue-manifest FILE --hour H
@@ -16,7 +25,7 @@ Subcommands (exit 0 pass, 1 refused with reason, 2 usage/unreadable):
   note NOTE --instance ID [--contains a,b] [--differs-from FILE]
   --selftest   planted good/bad cases for every subcommand
 """
-import hashlib, json, os, re, sys
+import datetime as dt, hashlib, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from jobs import OK_NEXT, BUCKETS  # single source: lifecycle + kill buckets
 import yaml
@@ -54,6 +63,94 @@ def is_num(x): return isinstance(x, (int, float)) and not isinstance(x, bool)
 def words(s): return len([w for w in re.split(r"\s+", s or "") if w.strip(" .,:;")])
 
 # ---------------------------------------------------------------- queue-repair
+def distinct_words(s):
+    return {w.strip(" .,:;").lower() for w in re.split(r"\s+", s or "") if w.strip(" .,:;")}
+
+def parse_time(v):
+    if isinstance(v, dt.datetime): return v.replace(tzinfo=None)
+    try: return dt.datetime.fromisoformat(str(v).strip().replace("Z", "+00:00")).replace(tzinfo=None)
+    except ValueError: return None
+
+def open_queue_log(rec):
+    """Record queue-log: first token is the path (rest may cite a line). It must exist and
+    name the instance — Noema r3: /nonexistent/queue.log passed, the log was never opened."""
+    raw = rec["queue-log"][0].split()[0] if rec["queue-log"][0].split() else ""
+    cands = [raw, raw[len("plans/"):] if raw.startswith("plans/") else raw]
+    for c in cands:
+        if c and os.path.isfile(c):
+            text = read(c)
+            return text if text.strip() else None
+    return None
+
+def verify_evidence(rec, before, a):
+    """Return a refusal string or None. Evidence is re-derived, never trusted from the record."""
+    kind, iid = rec["evidence-kind"][0], a["instance-id"]
+    log = open_queue_log(rec)
+    if log is None:
+        return f"queue-log {rec['queue-log'][0]!r} does not exist or is empty (opened and checked)"
+    if iid not in log:
+        return f"queue log never names instance {iid}"
+    if kind == "past-kill":
+        if before.get("lifecycle") not in ("CLAIMED", "RUNNING", "KILLED"):
+            return f"past-kill but before lifecycle is {before.get('lifecycle')!r}, not CLAIMED/RUNNING/KILLED"
+        claimed = parse_time(before.get("claimed_at"))
+        if claimed is None:
+            return "past-kill but before claimed_at missing/unparseable"
+        est = before.get("estimated_minutes")
+        if not is_num(est):
+            return "past-kill but before estimated_minutes not numeric; kill bucket cannot be derived"
+        bucket = next((b for b in BUCKETS if est <= b), None)
+        if bucket is None:
+            return f"estimate {est} past largest kill bucket {BUCKETS}"
+        if len(rec.get("evidence-at", [])) != 1:
+            return "past-kill needs exactly one evidence-at: ISO timestamp"
+        at = parse_time(rec["evidence-at"][0])
+        if at is None:
+            return f"evidence-at {rec['evidence-at'][0]!r} not an ISO timestamp"
+        kill = claimed + dt.timedelta(minutes=2 * bucket)
+        stamped = parse_time(before.get("kill_at"))
+        if stamped and stamped > kill: kill = stamped  # held pause extends kill_at (jobs.py move)
+        if at <= kill:
+            return (f"not past kill: evidence-at {at} <= kill {kill} "
+                    f"(claimed_at {claimed} + 2x bucket {bucket}); merely slow inside its bucket")
+    elif kind == "refused-commit":
+        if len(rec.get("evidence-ref", [])) != 1 or not rec["evidence-ref"][0].split():
+            return "refused-commit needs exactly one evidence-ref: token"
+        ref = rec["evidence-ref"][0].split()[0]
+        if not any(ref in line and iid in line for line in log.splitlines()):
+            return f"refused-commit ref {ref!r} not on any queue-log line naming {iid}"
+    elif kind in ("dependency-cycle", "orphan"):
+        if not a.get("instances-dir"):
+            return f"{kind} needs --instances-dir to verify against the queue"
+        inst = instances_in(a["instances-dir"])
+        if kind == "orphan":
+            parent = before.get("parent_instance")
+            if not parent:
+                return "orphan but before parent_instance is empty"
+            if parent in inst:
+                return f"orphan claimed but parent {parent} exists in instances dir"
+            if not any(parent in line and iid in line for line in log.splitlines()):
+                return f"queue log has no line naming orphan {iid} and missing parent {parent}"
+        else:
+            if len(rec.get("cycle", [])) != 1:
+                return "dependency-cycle needs exactly one cycle: id,id,... line"
+            members = [x.strip() for x in rec["cycle"][0].split(",") if x.strip()]
+            if len(members) < 2 or iid not in members or len(set(members)) != len(members):
+                return f"cycle {members} must name {iid} plus distinct others"
+            for m in members:
+                if m not in inst and m != iid:
+                    return f"cycle member {m} not in instances dir"
+            graph = {i: (fm.get("depends_on_instances") or []) for i, fm in inst.items()}
+            graph[iid] = before.get("depends_on_instances") or graph.get(iid, [])
+            # every member must reach the next, closing back to the first: a real cycle, not a list
+            for x, y in zip(members, members[1:] + members[:1]):
+                seen, stack = set(), list(graph.get(x, []))
+                while stack and y not in seen:
+                    n = stack.pop(); seen.add(n); stack += graph.get(n, [])
+                if y not in seen:
+                    return f"no dependency path {x} -> {y}; named cycle is not a cycle"
+    return None
+
 def cmd_queue_repair(a):
     rec_text = read(a["record"]); rec = record_lines(rec_text)
     for k in ("instance", "evidence-kind", "stuck-step", "cause", "change",
@@ -64,9 +161,11 @@ def cmd_queue_repair(a):
         return fail(f"record instance {rec['instance'][0]!r} != {a['instance-id']!r}")
     if rec["evidence-kind"][0] not in ("past-kill", "dependency-cycle", "orphan", "refused-commit"):
         return fail(f"evidence-kind {rec['evidence-kind'][0]!r} not a stuck kind")
-    for k in ("stuck-step", "cause", "change", "queue-log"):
-        if words(rec[k][0]) < 2 and k != "queue-log":
-            return fail(f"'{k}:' has no real content: {rec[k][0]!r}")
+    for k in ("stuck-step", "cause", "change"):  # Noema r3: banana banana satisfied all three
+        if len(distinct_words(rec[k][0])) < 3:
+            return fail(f"'{k}:' needs 3+ distinct words of real content: {rec[k][0]!r}")
+    if len({rec[k][0].strip().lower() for k in ("stuck-step", "cause", "change")}) < 3:
+        return fail("stuck-step, cause and change must differ from each other")
     if re.search(r"rerun unchanged|no change|nothing changed", rec["change"][0], re.I):
         return fail("change is a rerun unchanged; never reactivate unchanged")
     state = rec["state-after"][0]
@@ -78,6 +177,12 @@ def cmd_queue_repair(a):
     if after.get("lifecycle") != state:
         return fail(f"instance lifecycle {after.get('lifecycle')!r} != state-after {state!r} (re-read at head)")
     prev = before.get("lifecycle")
+    err = verify_evidence(rec, before, a)
+    if err: return fail(err)
+    diff = [k for k in set(before) | set(after) if before.get(k) != after.get(k)]
+    if not diff or (state == prev and set(diff) <= {"history"}):
+        return fail(f"no-op repair: state-after {state} equals before lifecycle with no field diff "
+                    f"(diff={diff}); never reactivate unchanged")
     reactivated = state == "CLAIMABLE" and prev in ("CLAIMED", "RUNNING", "KILLED", "ESCALATED", "FAILED")
     if state != prev and state not in OK_NEXT.get(prev, set()) and not reactivated:
         return fail(f"illegal repair transition {prev} -> {state}")
@@ -87,7 +192,7 @@ def cmd_queue_repair(a):
             return fail("state-after HELD needs exactly one held_on: naming the exact input")
         if str(after.get("held_on", "")).strip() != held[0]:
             return fail("instance held_on does not match record held_on")
-    for k in IDENTITY:
+    for k in IDENTITY:  # includes depends_on_instances: identity, re-pointed only by fan-out mint
         if k in before and before.get(k) != after.get(k):
             return fail(f"identity field {k} changed by repair (kill/reactivate or -R instead)")
     print(f"queue-repair OK: {a['instance-id']} {prev}->{state}")
@@ -331,6 +436,13 @@ def cmd_note(a):
         return fail(f"note does not name instance {a['instance']}")
     for tok in [t for t in (a.get("contains") or "").split(",") if t]:
         if tok not in text: return fail(f"note missing required token {tok!r}")
+    if a.get("repair-record"):  # Noema r3: note with only ids sealed a repair it did not describe
+        rec = record_lines(read(a["repair-record"]))
+        for k in ("cause", "state-after"):
+            if len(rec.get(k, [])) != 1:
+                return fail(f"repair record needs exactly one '{k}:' line for the note check")
+            if rec[k][0] not in text:
+                return fail(f"note does not carry the record {k} {rec[k][0]!r} verbatim")
     if a.get("differs-from") and text.strip() == read(a["differs-from"]).strip():
         return fail("submit note is identical to the answer/record it submits")
     print("note OK"); return 0
@@ -371,14 +483,17 @@ def selftest():
         fm.update(kw)
         return w(f"{dirn}/{iid}.md", "---\n" + yaml.safe_dump(fm) + "---\nbody\n")
     # queue-repair: review planted cases
-    before = inst_file("q", "X-1", lifecycle="CLAIMED", objective="fix it")
+    before = inst_file("q", "X-1", lifecycle="CLAIMED", objective="fix it",
+                       claimed_at="2026-01-01T00:00:00", kill_at="2026-01-01T00:10:00")
+    qlog = w("q/queue.log", "X-1 claimed worker died\nX-1 refused commit abc1234 identity\n")
     after = w("q/X-1-after.md", "---\n" + yaml.safe_dump(
         {"instance_id": "X-1", "type_id": "IMG-FIND", "lifecycle": "CLAIMABLE",
          "objective": "fix it", "scope": {"unit": "X-1"}, "estimated_minutes": 5,
          "depends_on_instances": []}) + "---\n")
     good = ("instance: X-1\nevidence-kind: past-kill\nstuck-step: step 3 render wait\n"
             "cause: worker died mid render\nchange: smaller bucket and fresh worker\n"
-            "state-after: CLAIMABLE\nqueue-log: plans/hq/queue.log line 9\n")
+            "state-after: CLAIMABLE\nqueue-log: " + qlog + " line 1\n"
+            "evidence-at: 2026-01-01T00:30:00\n")
     base = {"instance": after, "before": before, "instance-id": "X-1"}
     t(run(cmd_queue_repair, dict(base, record=w("r.md", good))) == 0, "queue-repair good")
     t(run(cmd_queue_repair, dict(base, record=w("r2.md",
@@ -392,9 +507,65 @@ def selftest():
          "objective": "fix it", "scope": {"unit": "X-1"}, "estimated_minutes": 5,
          "depends_on_instances": []}) + "---\n")
     inrev = inst_file("q2", "X-1", lifecycle="IN_REVIEW", objective="fix it")
-    t(run(cmd_queue_repair, {"record": w("r4.md", good.replace("CLAIMABLE", "DONE")),
+    t(run(cmd_queue_repair, {"record": w("r4.md", good.replace("CLAIMABLE", "DONE")
+          .replace("evidence-kind: past-kill", "evidence-kind: refused-commit")
+          .replace("evidence-at: 2026-01-01T00:30:00", "evidence-ref: abc1234")),
           "instance": done_after, "before": inrev, "instance-id": "X-1"}) == 0,
       "queue-repair legitimate DONE accepted (full lifecycle)")
+
+    # Noema r3 plants: banana record, nonexistent log, fresh claimed_at, no-op, dependency edit
+    banana = ("instance: X-1\nevidence-kind: past-kill\nstuck-step: banana banana\n"
+              "cause: banana banana\nchange: banana banana\nstate-after: CLAIMABLE\n"
+              "queue-log: /nonexistent/queue.log\nevidence-at: 2026-01-01T00:30:00\n")
+    t(run(cmd_queue_repair, dict(base, record=w("r5.md", banana))) != 0,
+      "queue-repair planted banana record refused")
+    t(run(cmd_queue_repair, dict(base, record=w("r6.md",
+        good.replace(qlog, "/nonexistent/queue.log")))) != 0,
+      "queue-repair nonexistent queue log refused")
+    fresh = inst_file("q3", "X-1", lifecycle="CLAIMED", objective="fix it",
+                      claimed_at="2026-01-01T00:29:00")
+    t(run(cmd_queue_repair, {"record": w("r7.md", good), "instance": after,
+          "before": fresh, "instance-id": "X-1"}) != 0,
+      "queue-repair fresh claimed_at inside bucket refused")
+    noop_before = inst_file("q4", "X-1", lifecycle="RUNNING", objective="fix it",
+                            claimed_at="2026-01-01T00:00:00")
+    noop_after = w("q4/X-1-after.md", read(noop_before))
+    t(run(cmd_queue_repair, {"record": w("r8.md",
+        good.replace("state-after: CLAIMABLE", "state-after: RUNNING")),
+        "instance": noop_after, "before": noop_before, "instance-id": "X-1"}) != 0,
+      "queue-repair no-op RUNNING->RUNNING refused")
+    dep_after = w("q/X-1-dep.md", "---\n" + yaml.safe_dump(
+        {"instance_id": "X-1", "type_id": "IMG-FIND", "lifecycle": "CLAIMABLE",
+         "objective": "fix it", "scope": {"unit": "X-1"}, "estimated_minutes": 5,
+         "depends_on_instances": ["Y-9"]}) + "---\n")
+    t(run(cmd_queue_repair, {"record": w("r9.md", good), "instance": dep_after,
+          "before": before, "instance-id": "X-1"}) != 0,
+      "queue-repair dependency edit refused (identity)")
+    t(run(cmd_queue_repair, {"record": w("r10.md", good
+          .replace("evidence-kind: past-kill", "evidence-kind: refused-commit")
+          .replace("evidence-at: 2026-01-01T00:30:00", "evidence-ref: deadbeef")),
+        "instance": after, "before": before, "instance-id": "X-1"}) != 0,
+      "queue-repair refused-commit ref absent from log refused")
+    inst_file("cyc", "X-1", lifecycle="PENDING", depends_on_instances=["Y-1"])
+    inst_file("cyc", "Y-1", lifecycle="PENDING", depends_on_instances=["X-1"])
+    cyc_before = inst_file("cycb", "X-1", lifecycle="PENDING", objective="fix it",
+                           depends_on_instances=["Y-1"])
+    cyc_after = w("cycb/X-1-after.md", "---\n" + yaml.safe_dump(
+        {"instance_id": "X-1", "type_id": "IMG-FIND", "lifecycle": "HELD",
+         "held_on": "cycle broken by lead", "objective": "fix it",
+         "scope": {"unit": "X-1"}, "estimated_minutes": 5,
+         "depends_on_instances": ["Y-1"]}) + "---\n")
+    cyc_rec = good.replace("evidence-kind: past-kill", "evidence-kind: dependency-cycle") \
+        .replace("evidence-at: 2026-01-01T00:30:00", "cycle: X-1,Y-1") \
+        .replace("state-after: CLAIMABLE", "state-after: HELD\nheld_on: cycle broken by lead")
+    t(run(cmd_queue_repair, {"record": w("r11.md", cyc_rec), "instance": cyc_after,
+          "before": cyc_before, "instance-id": "X-1",
+          "instances-dir": os.path.join(d, "cyc")}) == 0,
+      "queue-repair real dependency cycle accepted")
+    t(run(cmd_queue_repair, {"record": w("r12.md", cyc_rec.replace("cycle: X-1,Y-1", "cycle: X-1,Z-9")),
+          "instance": cyc_after, "before": cyc_before, "instance-id": "X-1",
+          "instances-dir": os.path.join(d, "cyc")}) != 0,
+      "queue-repair invented cycle member refused")
     # dispatch: review planted FAKE-999 / banana / 9999
     inst_file("inst", "A-1"); inst_file("inst", "D-1", lifecycle="DONE")
     inst_file("inst", "B-1", depends_on_instances=["D-1"])
@@ -479,6 +650,14 @@ def selftest():
                      "instance": "OPS-X-1", "contains": "builder"}) == 0, "note good")
     t(run(cmd_note, {"record": w("n2.md", " \n"), "instance": "OPS-X-1"}) != 0,
       "note whitespace refused")
+    recp = w("repair-note.md", good)
+    t(run(cmd_note, {"record": w("n4.md", "OPS-X-1 X-1\n"), "instance": "OPS-X-1",
+                     "contains": "X-1", "repair-record": recp}) != 0,
+      "note without record cause/state-after refused")
+    t(run(cmd_note, {"record": w("n5.md",
+        "OPS-X-1 X-1 worker died mid render CLAIMABLE\n"), "instance": "OPS-X-1",
+        "contains": "X-1", "repair-record": recp}) == 0,
+      "note carrying cause and state-after accepted")
     print(f"ops_checks selftest {ok[0]}/{ok[1]}")
     return 0 if ok[0] == ok[1] else 1
 

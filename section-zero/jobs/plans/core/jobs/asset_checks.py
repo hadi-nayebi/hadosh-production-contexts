@@ -17,7 +17,12 @@
   record-sha-full <record> <key> <file>                    full 64-hex sha equality (no prefix)
   record-eq <record> --equal 'k=v;k=v'                     exact value equality (no prefix match)
   min-words <record> --words k:n,k:n                       value has at least n distinct words
-  candidates <file> --min N [--chosen-source URL]          N distinct rejected candidates + exactly one chosen
+  candidates <file> --min N [--chosen-source URL | --chosen-source-from <provenance>] [--no-chosen]
+                                                           N distinct rejected candidates + exactly one chosen
+                                                           (distinctness ignores query/fragment variants of
+                                                           one source path); --no-chosen: FAILED shape (0 chosen)
+  frame-check <frame_w> <frame_h> --min-w W --min-h H      plan-row frame at least the image_min_px
+                                                           standard, so exact-frame and min-size can both pass
   still-ext <image>                                        still-format + codec matches the file extension
   provenance-strict <rec> --require k,.. --licences a,..   provenance + cc version/path, pixabay/mixkit pages,
                                                            public-domain proof on the source host, no own-generated
@@ -30,7 +35,7 @@
   blend-file <file> --sha SHA                              real .blend header, unmodified at the source sha
   light-record <record>                                    light count/types/energies tied, strict camera pos/rot
   note <file> --instance ID --require k,.. [--words k:n] [--equal k=v;k=v]
-                                                           [--source-host-from <provenance>]
+                                                           [--source-host-from <provenance>] [--fit-from <provenance>]
                                                            submit note names the instance and its result;
                                                            --equal binds note values exactly (e.g. asset to the
                                                            plan row); --source-host-from binds note source_host
@@ -331,7 +336,7 @@ def min_words(record, specs):
 def distinct_words(t):
     return len({w.lower() for w in re.findall(r"[A-Za-z0-9][A-Za-z0-9'.-]*", str(t))})
 
-def candidates(path, n, chosen_source=None):
+def candidates(path, n, chosen_source=None, chosen_source_from=None, no_chosen=False):
     # Noema IMG-FIND r5 d8: three identical 'candidate: x reject: y' lines passed.
     # Line shape: 'candidate: <id> | source: <url> | reject: <reason>' (>= n distinct rejects)
     #             'chosen: <id> | source: <url> | fit: <reason>'          (exactly one)
@@ -346,13 +351,41 @@ def candidates(path, n, chosen_source=None):
         if len(why.split()) < 3: return False, f"{cid}: reason {why!r} has fewer than 3 words"
         (rej if kind == "candidate" else cho).append((cid, src, why))
     allc = rej + cho
-    if len(cho) != 1: return False, f"{len(cho)} chosen lines, want exactly 1"
+    # Noema AUD-MUSIC-FIND r4: the no-candidate Failure path said SUBMIT three
+    # candidates, but candidates demanded exactly one chosen and every
+    # deliverable demanded a track, so that path could never seal. --no-chosen
+    # is its shape: >= n distinct rejects, zero chosen.
+    if no_chosen and cho: return False, f"{len(cho)} chosen lines, want 0 on the no-candidate path"
+    if not no_chosen and len(cho) != 1: return False, f"{len(cho)} chosen lines, want exactly 1"
     if len({c[0] for c in allc}) != len(allc): return False, "candidate ids not distinct"
-    if len({c[1] for c in allc}) != len(allc): return False, "candidate sources not distinct"
+    # Noema IMG-FIND r8 d9: one source path with ?x=1/?x=2/?x=3 counted as three candidates.
+    def _norm_source(u):
+        from urllib.parse import urlparse
+        p = urlparse(u)
+        return f"{p.scheme.lower()}://{(p.hostname or '').lower()}{p.path.rstrip('/')}"
+    if len({_norm_source(c[1]) for c in allc}) != len(allc):
+        return False, "candidate sources not distinct (query/fragment variants of one path count once)"
     if len({c[2].lower() for c in rej}) != len(rej): return False, "reject reasons repeated"
     if len(rej) < n: return False, f"{len(rej)} rejected candidates < {n}"
-    if chosen_source is not None and cho[0][1] != chosen_source: return False, f"chosen source {cho[0][1]} != record source_url"
-    return True, f"{len(rej)} rejected + 1 chosen, all distinct"
+    if chosen_source_from is not None:
+        # Parse provenance the same way provenance() does (quotes stripped),
+        # so a quoted YAML source_url is not refused by a sed extraction.
+        if not os.path.isfile(chosen_source_from): return False, f"missing {chosen_source_from}"
+        chosen_source = _vals(chosen_source_from).get("source_url", "")
+        if not chosen_source: return False, f"no source_url in {chosen_source_from}"
+    if chosen_source is not None and cho and cho[0][1] != chosen_source: return False, f"chosen source {cho[0][1]} != record source_url"
+    return True, f"{len(rej)} rejected + {len(cho)} chosen, all distinct"
+
+def frame_check(frame_w, frame_h, min_w, min_h):
+    # Noema IMG-FIND r8 d1/d2: a 640x360 frame under a 1920x1080 image_min_px was claimable
+    # and unsealable (exact-frame and min-size refused opposite files). Refuse the row itself.
+    try:
+        fw, fh, mw, mh = int(frame_w), int(frame_h), int(min_w), int(min_h)
+    except (TypeError, ValueError):
+        return False, f"frame {frame_w}x{frame_h} / minimum {min_w}x{min_h} not integers"
+    if fw < mw or fh < mh:
+        return False, f"plan frame {fw}x{fh} below image_min_px {mw}x{mh}: no file passes exact-frame and min-size together (re-plan the row)"
+    return True, f"plan frame {fw}x{fh} >= image_min_px {mw}x{mh}"
 
 EXT_CODECS = {"png": {"png"}, "jpg": {"mjpeg", "jpeg"}, "jpeg": {"mjpeg", "jpeg"}, "webp": {"webp"}}
 
@@ -609,7 +642,7 @@ def light_record(record):
         return False, f"camera {v.get('camera')!r} is not a plain object name"
     return True, f"{n} lights {types} energies {raw_e}, camera pos/rot strict"
 
-def note(path, instance, keys, words=None, equal=None, source_host_from=None):
+def note(path, instance, keys, words=None, equal=None, source_host_from=None, fit_from=None):
     # Noema r3-r5 (IMG-FIND, VID-EDIT, VID-BLENDER-RENDER): a one-letter or whitespace note passed.
     if not os.path.isfile(path) or os.path.getsize(path) == 0: return False, f"missing or empty {path}"
     v = _vals(path)
@@ -631,6 +664,15 @@ def note(path, instance, keys, words=None, equal=None, source_host_from=None):
         if not host: return False, f"provenance source_url in {source_host_from} has no host"
         if v.get("source_host", "").strip().lower() != host:
             return False, f"note source_host {v.get('source_host')!r} != provenance source_url host {host!r}"
+    if fit_from is not None:
+        # Noema AUD-MUSIC-FIND r4 d5: note fit 'calm warm slow piano' against
+        # provenance fit 'banana' passed; note and provenance described
+        # different fits. --fit-from binds note fit to provenance fit.
+        if not os.path.isfile(fit_from): return False, f"missing {fit_from}"
+        want = " ".join(_vals(fit_from).get("fit", "").split()).casefold()
+        got = " ".join(v.get("fit", "").split()).casefold()
+        if not want: return False, f"no fit in {fit_from}"
+        if got != want: return False, f"note fit {v.get('fit')!r} != provenance fit {_vals(fit_from).get('fit')!r}"
     return True, f"note names {instance} with {len(keys)} keys"
 
 def selftest_fixd(t, d):
@@ -661,6 +703,33 @@ def selftest_fixd(t, d):
     t(not candidates(c, 3)[0], "fixD: repeated candidate source refused")
     open(c, "w").write(good.replace("chosen: c4", "candidate: c4").replace("fit: matches", "reject: matches"))
     t(not candidates(c, 3)[0], "fixD: no chosen line refused")
+    # Noema AUD-MUSIC-FIND r4: no-candidate FAILED shape + chosen-source-from + note fit tie
+    open(c, "w").write(good.replace("chosen: c4", "candidate: c4").replace("fit: matches", "reject: matches"))
+    t(candidates(c, 3, no_chosen=True)[0], "w10: three rejects, no chosen accepted on no-candidate path (AUD-MUSIC-FIND r4)")
+    open(c, "w").write(good)
+    t(not candidates(c, 2, no_chosen=True)[0], "w10: chosen line refused on no-candidate path")
+    pv = os.path.join(d, "w10pv.yaml")
+    open(pv, "w").write('source_url: "https://d.example.org/4"\nfit: calm warm slow piano\n')
+    t(candidates(c, 3, chosen_source_from=pv)[0], "w10: chosen source tied to quoted provenance source_url accepted")
+    open(pv, "w").write('source_url: "https://z.example.org/9"\nfit: calm warm slow piano\n')
+    t(not candidates(c, 3, chosen_source_from=pv)[0], "w10: chosen source != provenance source_url refused")
+    # Noema IMG-FIND r8 plants
+    open(c, "w").write(
+        "candidate: c1 | source: https://a.example.org/p?x=1 | reject: banana split sundae\n"
+        "candidate: c2 | source: https://a.example.org/p?x=2 | reject: purple monkey dishwasher\n"
+        "candidate: c3 | source: https://a.example.org/p?x=3 | reject: quantum teapot orbit\n"
+        "chosen: c4 | source: https://d.example.org/4 | fit: matches panel subject closely\n")
+    t(not candidates(c, 3)[0], "w7: query-string variants of one source path refused as three candidates (IMG-FIND r8 d9)")
+    open(c, "w").write(good)
+    t(not frame_check(640, 360, 1920, 1080)[0], "w7: 640x360 frame below 1920x1080 image_min_px refused before claim (IMG-FIND r8 d1/d2)")
+    t(frame_check(1920, 1080, 1920, 1080)[0], "w7: frame at image_min_px accepted")
+    t(frame_check(2560, 1440, 1920, 1080)[0], "w7: frame above image_min_px accepted")
+    nt = os.path.join(d, "w10note.md")
+    open(nt, "w").write("instance: X-1\nfit: calm warm slow piano\nresult: track found ok\n")
+    open(pv, "w").write("fit: banana\n")
+    t(not note(nt, "X-1", ["fit", "result"], [("fit", 4)], fit_from=pv)[0], "w10: note fit contradicting provenance fit refused (AUD-MUSIC-FIND r4 d5)")
+    open(pv, "w").write("fit: Calm  warm slow piano\n")
+    t(note(nt, "X-1", ["fit", "result"], [("fit", 4)], fit_from=pv)[0], "w10: note fit matching provenance fit accepted")
     jpg_named_png = os.path.join(d, "fake.png"); shutil.copy(img, os.path.join(d, "fake.jpg"))
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", img, "-f", "mjpeg", jpg_named_png], check=True)
     t(not still_ext(os.path.join(d, "fake.jpg"))[0], "fixD: png bytes named .jpg refused")
@@ -931,7 +1000,8 @@ def main(a):
         r = record_eq(f, [tuple(x.split("=", 1)) for x in (arg(a, "--equal", str) or "").split(";") if x])
     elif cmd == "min-words":
         r = min_words(f, [(x.split(":")[0], int(x.split(":")[1])) for x in (arg(a, "--words", str) or "").split(",") if x])
-    elif cmd == "candidates": r = candidates(f, arg(a, "--min", int) or 3, arg(a, "--chosen-source", str))
+    elif cmd == "candidates": r = candidates(f, arg(a, "--min", int) or 3, arg(a, "--chosen-source", str), arg(a, "--chosen-source-from", str), "--no-chosen" in a)
+    elif cmd == "frame-check": r = frame_check(f, a[2] if len(a) > 2 else None, arg(a, "--min-w", int), arg(a, "--min-h", int))
     elif cmd == "still-ext": r = still_ext(f)
     elif cmd == "provenance-strict":
         r = provenance_strict(f, arg(a, "--require", str).split(","), arg(a, "--licences", str).split(","))
@@ -947,7 +1017,7 @@ def main(a):
         r = note(f, arg(a, "--instance", str), [k for k in (arg(a, "--require", str) or "").split(",") if k],
                  [(x.split(":")[0], int(x.split(":")[1])) for x in (arg(a, "--words", str) or "").split(",") if x],
                  [tuple(x.split("=", 1)) for x in (arg(a, "--equal", str) or "").split(";") if x],
-                 arg(a, "--source-host-from", str))
+                 arg(a, "--source-host-from", str), arg(a, "--fit-from", str))
     else: print(__doc__); return 2
     print(("OK " if r[0] else "REFUSED ") + r[1]); return 0 if r[0] else 3
 

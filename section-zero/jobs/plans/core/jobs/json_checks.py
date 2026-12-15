@@ -14,10 +14,20 @@ Usage:
                  fewer than N segments ('/' has 0); --leaf refuses any pointer resolving to a non-scalar
                  (object/list) in before or after, so a parent pointer cannot widen the diff scope
                  (Noema ASSET-RELINK r5).
+  json_checks.py diff-scope ... --byte   (single pointer) exit 0 only if AFTER is
+                 BEFORE with just that leaf's raw token replaced: every sibling
+                 byte-identical, reformatting refused (Noema ASSET-RELINK r6)
+  json_checks.py registry-swap REGISTRY OLD NEW
+                 exit 0 if NEW is the one approved registry row, OLD is one row
+                 approved or retired (relinking away from a retired asset is the
+                 point; draft/rejected refuse), same medium, role equal after
+                 case/space normalization (as plan_check), width/height/
+                 duration_s present per medium and exactly equal
+  json_checks.py file-sha FILE SHA256   exit 0 if sha256(FILE) == SHA256 (full 64 hex)
   json_checks.py selftest
 Exit: 0 ok · 1 finding (printed) · 2 usage/unreadable.
 """
-import json, os, sys, tempfile
+import hashlib, json, os, sys, tempfile
 
 
 def resolve(doc, ptr):
@@ -127,11 +137,119 @@ def _depth(ptr):
     return len([x for x in ptr.split('/') if x != '']) if ptr else 0
 
 
-def cmd_diff_scope(before, after, ptr, require_change=False, min_depth=None, leaf=False):
+def _leaf_span(text, ptr):
+    """(start, end) raw span of the scalar token at RFC6901 ptr, or None."""
+    toks = [t.replace('~1', '/').replace('~0', '~') for t in ptr.lstrip('/').split('/')] if ptr.strip('/') else []
+    dec = json.JSONDecoder()
+    def skip(i):
+        while i < len(text) and text[i] in ' \t\r\n': i += 1
+        return i
+    def walk(i, path):
+        i = skip(i)
+        if path == toks:
+            _, end = dec.raw_decode(text, i); return (i, end)
+        if text[i] == '{':
+            i = skip(i + 1)
+            if text[i] == '}': return None
+            while True:
+                i = skip(i); key, i = dec.raw_decode(text, i); i = skip(i)
+                assert text[i] == ':'; i += 1
+                r = walk(i, path + [key])
+                if r: return r
+                # advance past this member value
+                _, vend = dec.raw_decode(text, skip(i)); i = skip(vend)
+                if text[i] == ',': i += 1; continue
+                return None
+        if text[i] == '[':
+            i = skip(i + 1); idx = 0
+            if text[i] == ']': return None
+            while True:
+                r = walk(i, path + [str(idx)])
+                if r: return r
+                _, vend = dec.raw_decode(text, skip(i)); i = skip(vend)
+                if text[i] == ',': i += 1; idx += 1; continue
+                return None
+        return None
+    return walk(0, [])
+
+
+def cmd_byte_diff(before, after, ptr):
+    btext, atext = open(before).read(), open(after).read()
+    span = _leaf_span(btext, ptr)
+    if not span:
+        print(f'diff-scope --byte: pointer {ptr} unresolved in before'); return 1
+    lo, hi = span
+    if not (atext.startswith(btext[:lo]) and atext.endswith(btext[hi:])
+            and len(atext) >= lo + len(btext[hi:])):
+        print('diff-scope --byte: bytes outside the leaf token differ (siblings not byte-identical)')
+        return 1
+    mid = atext[lo:len(atext) - len(btext[hi:])] if len(btext[hi:]) else atext[lo:]
+    try:
+        new_val = json.loads(mid)
+    except ValueError:
+        print(f'diff-scope --byte: replacement token {mid!r} is not one JSON value'); return 1
+    if isinstance(new_val, (dict, list)):
+        print('diff-scope --byte: replacement is not a scalar leaf'); return 1
+    if new_val == json.loads(btext[lo:hi]):
+        print('diff-scope --byte: leaf unchanged (no-op refused)'); return 1
+    return 0
+
+
+def _norm_role(x): return ' '.join(str(x).strip().casefold().split())
+
+
+def cmd_registry_swap(reg_file, old, new):
+    reg = json.load(open(reg_file))
+    rows = reg.get('assets') if isinstance(reg, dict) else None
+    if not isinstance(rows, list):
+        print('registry-swap: registry has no assets list'); return 1
+    if old == new:
+        print('registry-swap: old and new asset identical'); return 1
+    olds = [a for a in rows if isinstance(a, dict) and a.get('id') == old]
+    news = [a for a in rows if isinstance(a, dict) and a.get('id') == new]
+    if len(olds) != 1 or len(news) != 1:
+        print(f'registry-swap: want exactly one row each, old={len(olds)} new={len(news)}'); return 1
+    oa, na = olds[0], news[0]
+    if na.get('status') != 'approved':
+        print(f"registry-swap: new asset status {na.get('status')!r} != approved"); return 1
+    if oa.get('status') not in ('approved', 'retired'):
+        print(f"registry-swap: old asset status {oa.get('status')!r} not approved/retired"); return 1
+    if oa.get('medium') != na.get('medium'):
+        print('registry-swap: medium differs'); return 1
+    if _norm_role(oa.get('role', '')) != _norm_role(na.get('role', '')) or not _norm_role(na.get('role', '')):
+        print('registry-swap: role differs after normalization'); return 1
+    for k in ('width', 'height', 'duration_s'):
+        if (k in oa) != (k in na):
+            print(f'registry-swap: {k} present on one asset only'); return 1
+        if k in oa and not (isinstance(oa[k], (int, float)) and not isinstance(oa[k], bool)
+                            and oa[k] > 0 and oa[k] == na[k]):
+            print(f'registry-swap: {k} {oa.get(k)!r} != {na.get(k)!r} or not positive number'); return 1
+    if na.get('medium') in ('image', 'video', 'blender', 'motion') and not ('width' in na and 'height' in na):
+        print('registry-swap: width/height missing for visual medium'); return 1
+    if na.get('medium') in ('audio', 'video') and 'duration_s' not in na:
+        print('registry-swap: duration_s missing for audio/video'); return 1
+    return 0
+
+
+def cmd_file_sha(f, sha):
+    if len(sha) != 64 or any(c not in '0123456789abcdef' for c in sha.lower()):
+        print('file-sha: expected sha is not full 64 hex'); return 1
+    real = hashlib.sha256(open(f, 'rb').read()).hexdigest()
+    if real != sha.lower():
+        print(f'file-sha: {real[:12]} != {sha[:12]}'); return 1
+    return 0
+
+
+def cmd_diff_scope(before, after, ptr, require_change=False, min_depth=None, leaf=False, byte=False):
     # Noema ASSET-RELINK r1: an eq check on the swapped value passed while an
     # anchor offset and a sibling asset were tampered in the same commit.
     # Ravi SCENE-CREATE r3 / UNIT-APPLY r2: several target pointers per instance.
     ptrs = _parse_ptrs(ptr if isinstance(ptr, list) else [ptr])
+    if byte:
+        if len(ptrs) != 1:
+            print('diff-scope --byte: exactly one pointer required'); return 1
+        rc = cmd_byte_diff(before, after, ptrs[0])
+        if rc: return rc
     if min_depth is not None:
         shallow = [p or '/' for p in ptrs if _depth(p) < min_depth]
         if shallow:
@@ -159,7 +277,7 @@ def _diff_scope_args(a):
     """diff-scope argv after the subcommand; positional or flag form."""
     if len(a) == 3 and not any(x.startswith('--') for x in a):
         return dict(before=a[0], after=a[1], ptr=[a[2]])
-    kw = dict(before=None, after=None, ptr=[], require_change=False, min_depth=None, leaf=False)
+    kw = dict(before=None, after=None, ptr=[], require_change=False, min_depth=None, leaf=False, byte=False)
     i = 0; pos = []
     while i < len(a):
         x = a[i]
@@ -168,6 +286,7 @@ def _diff_scope_args(a):
         elif x == '--require-change': kw['require_change'] = True; i += 1
         elif x == '--min-depth': kw['min_depth'] = int(a[i + 1]); i += 2
         elif x == '--leaf': kw['leaf'] = True; i += 1
+        elif x == '--byte': kw['byte'] = True; i += 1
         elif x == '--paths':
             i += 1
             while i < len(a) and not a[i].startswith('--'): kw['ptr'].append(a[i]); i += 1
@@ -230,6 +349,26 @@ def selftest():
     assert main(['diff-scope', '--before', f, '--after', g, '--paths', '/unit/beats/0/visual/asset', '--require-change', '--leaf']) == 0; ok += 1  # leaf pointer, one-path swap accepted
     assert main(['diff-scope', '--before', f, '--after', g, '--paths']) == 2; ok += 1            # planted: no pointers → usage
     assert main(['diff-scope', '--before', f, '--after', g, '--paths', '[1,2]']) == 2; ok += 1   # planted: non-string list
+    # ASSET-RELINK r6: byte-identical siblings, retired old, role normalization
+    open(f, 'w').write('{\n  "unit": {"beats": [{"visual": {"asset": "old1"}, "off": -0.02}]}}\n')
+    open(g, 'w').write('{\n  "unit": {"beats": [{"visual": {"asset": "new1"}, "off": -0.02}]}}\n')
+    assert main(['diff-scope', '--before', f, '--after', g, '--paths', '/unit/beats/0/visual/asset', '--require-change', '--leaf', '--byte']) == 0; ok += 1  # in-place token swap, siblings byte-identical
+    json.dump(json.load(open(g)), open(g, 'w'), indent=4, sort_keys=True)
+    assert main(['diff-scope', '--before', f, '--after', g, '--paths', '/unit/beats/0/visual/asset', '--require-change', '--leaf', '--byte']) == 1; ok += 1  # planted: whole-file reformat refused (r6)
+    open(g, 'w').write('{\n  "unit": {"beats": [{"visual": {"asset": "new1"}, "off": 0.5}]}}\n')
+    assert cmd_byte_diff(f, g, '/unit/beats/0/visual/asset') == 1; ok += 1  # planted: sibling byte tamper refused
+    regf = os.path.join(d, 'reg.json')
+    def reg(old_status, old_role, new_role, ow=640, nw=640):
+        json.dump({'assets': [
+            {'id': 'old1', 'status': old_status, 'medium': 'image', 'role': old_role, 'width': ow, 'height': 360},
+            {'id': 'new1', 'status': 'approved', 'medium': 'image', 'role': new_role, 'width': nw, 'height': 360}]}, open(regf, 'w'))
+    reg('retired', 'Hero', ' hero '); assert cmd_registry_swap(regf, 'old1', 'new1') == 0; ok += 1  # retired old + role case/space normalized (r6)
+    reg('draft', 'hero', 'hero'); assert cmd_registry_swap(regf, 'old1', 'new1') == 1; ok += 1  # planted: draft old refused
+    reg('approved', 'hero', 'villain'); assert cmd_registry_swap(regf, 'old1', 'new1') == 1; ok += 1  # planted: role mismatch refused
+    reg('approved', 'hero', 'hero', nw=320); assert cmd_registry_swap(regf, 'old1', 'new1') == 1; ok += 1  # planted: width mismatch refused
+    assert cmd_file_sha(f, hashlib.sha256(open(f, 'rb').read()).hexdigest()) == 0; ok += 1
+    assert cmd_file_sha(f, '0' * 64) == 1; ok += 1  # planted: all-zero hash refused
+    assert cmd_file_sha(f, 'abc') == 1; ok += 1  # planted: short hash refused
     print(f'json_checks selftest PASS {ok}/{ok}'); return 0
 
 
@@ -241,6 +380,8 @@ def main(a):
         if len(a) == 5 and a[0] == 'len' and a[3] in ('--equal', '--min'): return cmd_len(a[1], a[2], a[3], int(a[4]))
         if len(a) == 4 and a[0] == 'eq': return cmd_eq(a[1], a[2], a[3])
         if a[:1] == ['diff-scope']: return cmd_diff_scope(**_diff_scope_args(a[1:]))
+        if len(a) == 4 and a[0] == 'registry-swap': return cmd_registry_swap(a[1], a[2], a[3])
+        if len(a) == 3 and a[0] == 'file-sha': return cmd_file_sha(a[1], a[2])
     except IndexError:
         print('json_checks: missing value after a flag', file=sys.stderr); return 2
     except (OSError, ValueError) as e:

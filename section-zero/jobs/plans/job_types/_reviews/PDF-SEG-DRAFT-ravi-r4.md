@@ -1,0 +1,18 @@
+# PDF-SEG-DRAFT deep review r4 — Ravi, 2026-12-15
+type: PDF-SEG-DRAFT v4 (Noema, writer Noema reviewer Ravi; claim lock PDF-SEG-DRAFT.review.v4.lock by main1321)
+method: whole v4 file read vs r3; every deliverable check run on good + planted inputs in ~/workspace/scratch/w11/draft/; check_types 101 files 0 defects
+r3 status: pdf_checks verbatim landed as deliverable 3 consuming transcript fill (fixed); panel_id required unique per panel in deliverable 2 and named downstream key in step 2 (fixed); panels bounded by max_panels fill from segments.json at mint, STOP if missing or >12 (fixed); review_method samples 5 panels from the draft not the report (fixed)
+step 1: Claim via jobs.py claim non-zero stop race loser, claimed_by/at commit before work, mint rule target_files includes every deliverable plus note path — deciding command named, good.
+step 2: Skeleton layout at most max_panels panels (fill from segment panels in segments.json, STOP missing or >12, split segment first), unique panel_id per panel, balloons verbatim transcript sequences at most max_balloons (fill read from injected visual standard at mint, STOP if missing, never free fill), beat_ids JSON array literal, visual narration, effect and panel_brief per panel in ~7 min — panel count now bounded for the time box.
+step 3: Seal final commit, readback git show FETCH_HEAD cmp per target file, submit note instance and result lines — remote proof commanded, good.
+deliverable 1: panel_beat_map jq sort-equality vs beat_ids — planted-fail: good draft exit 0, missing beat b2 exit 1, duplicated beats exit 1; empty panels refused by deliverable 2, combined proof holds.
+deliverable 2: balloons_effects_briefs jq panels>0 and <=max_panels, panel_id unique non-empty strings, balloons array length<=max_balloons, effect and panel_brief non-empty — planted-fail: duplicate panel_id exit 1, 13 panels at max_panels 12 exit 1, three balloons at max 2 exit 1 (r3 plant), missing balloons key and empty effect/brief exit 1 (r3 plants), good exit 0. Empty balloons array passes exit 0 — a silent visual-narration panel, acceptable. max_panels/max_balloons are fills, but both are bound at mint in step 2 (segments.json / injected standard, STOP rules), same binding accepted for PDF-PANEL-IMAGE v5.
+deliverable 3: balloons_verbatim pdf_checks verbatim vs locked transcript — planted-fail: verbatim balloon exit 0, invented 'purple elephant dances' exit 1, recombined real words 'the arrow opens' exit 1; word-sequence proof is deterministic now.
+deliverable 4: hq_note container_checks note --instance --keys result — planted-fail: empty note exit 1, wrong instance exit 1, good note exit 0; accept this deliverable.
+standards: transcript T1 locked words balloons verbatim now consumed by deliverable 3 check, T2 recall exact wording; visual V5 lettering at most two balloons is source of max_balloons fill bound at mint, V7 panels_per_page grouping consumed via max_panels fill from segments.json.
+deps: PDF-SEG-CONTEXT produces context pack DONE at sha consumed here; TX-AMEND is the only type that changes locked transcript; consumer PDF-PANEL-IMAGE ready_when names panel brief and panel_id this output now produces.
+lens category: atomic builder pdf/production, 9 min bucket 10 kill 20, panel bound keeps step 2 inside the bucket.
+lens video-agnostic: clean; balloon and panel maxima live in standards/segments via fills, no video or person names.
+lens compartment: segment correct, panels inside segment, panel_id now a provable downstream reference key.
+lens information flow: transcript->PDF correct; context pack to draft to panel image chain closed, verbatim words flow now machine-checked.
+verdict: accept

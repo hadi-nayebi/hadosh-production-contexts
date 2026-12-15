@@ -1,0 +1,178 @@
+[
+ {
+  "id": "ASSET-PLAN",
+  "title": "List every asset a stamped unit PDF needs, one row per asset with its producing type",
+  "group": "asset",
+  "sub": "plan",
+  "kind": "atomic",
+  "children": [],
+  "lane": "lead",
+  "tags": [
+   "asset",
+   "plan",
+   "pdf-approved"
+  ],
+  "ready": "the unit PDF has Hadi's stamp 80 (PDF-STAMP80 DONE for this unit) AND the asset registry and unit transcript exist at sha; planning runs in parallel with the 80->99 cleanup",
+  "nopick": "unit PDF not stamped 80; an asset plan for this unit on this PDF sha already exists; unit locked at stage 100 and this is not an A/B instance",
+  "inputs": [
+   "the unit PDF @sha (stamp-80 or final)",
+   "asset registry @sha",
+   "unit transcript/narration (sound cues)",
+   "video + unit standards{}",
+   "re-plan only: prior plan + stamp-80 PDF @sha + final PDF @sha"
+  ],
+  "output": "one asset plan JSON file for the unit with header unit/pdf_sha/registry_sha/transcript_sha (each sha 12-64 hex chars): one row per element occurrence the PDF shows or narration needs (repeated identical elements are separate rows distinguished by a positive-integer occurrence field; downstream dedupes by medium+role), each row = id ([A-Za-z0-9_-]+), medium, role, cite p<page>.<panel> canonical within the PDF bounds in resolve or cue:<beat_id> naming a transcript beat in resolve, exactly one of producer or reuse:<registry id>, depends:<row id> only when the producer is a modifier (AUD-WORD-ONSETS, BL-MATERIAL, BL-LIGHT-CAMERA, BL-ANIMATE, VID-EDIT, MG-RIG), never on a reuse row, depends graph acyclic; no extra row keys; completeness is reviewer-only",
+  "est": 14,
+  "review": "plan_check passes with PDF bounds, transcript beat ids and the submit note bound; a non-maker (reviewer lane, paid by the review instance, not this job) walks the PDF panel by panel and names any visible element with no plan row (miss = REJECTED)",
+  "fs": "film",
+  "std": [
+   "visual",
+   "audio",
+   "structure"
+  ],
+  "flow": "PDF->assets",
+  "comp": "unit",
+  "fill": [
+   "scope.unit",
+   "source=[unit PDF @sha, asset registry @sha, unit transcript @sha; re-plan adds prior plan + stamp-80 and final PDF shas]",
+   "target_files=[<asset_plan>, plans/job_instances/<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "target_paths=[] may_create_paths=[/assets] (plan JSON newly created; no existing JSON edited)",
+   "resolve={unit_pdf, asset_registry, asset_plan, lead_inbox, unit, pdf_sha, registry_sha, transcript_sha, pdf_pages=<page count of the unit PDF at pdf_sha, counted at mint>, panels_per_page=<structure standard>, beat_ids=<comma-separated transcript beat ids at transcript_sha, or none>, claimed_head=<fresh head sha checked at claim, written by step 2 into job-file front-matter field claimed_head beside claimed_by/claimed_at>}"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "<asset_plan>",
+    "check": "python3 plans/core/jobs/plan_check.py <asset_plan> <asset_registry> plans/job_types --pdf-pages <pdf_pages> --panels-per-page <panels_per_page> --beat-ids <beat_ids> --expect-unit <unit> --expect-pdf-sha <pdf_sha> --expect-registry-sha <registry_sha> --expect-transcript-sha <transcript_sha> --note plans/hq/<lead_inbox>/<instance_id>-submit.md"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require rows,result --words result:3"
+   }
+  ],
+  "start": "The plan is a list, never production. It may start at stamp 80; when PDF-FINAL100 lands a new sha, re-run on the final sha and re-plan only the panels pdf_checks changes names (re-source, not redo). Reuse beats new: an approved registered asset that fits the role is named reuse, not re-made. Background is a scene element; the void is its invisible state and needs no asset. Claim records the checked fresh head in the job-file front-matter field claimed_head, beside claimed_by/claimed_at.",
+  "context": [
+   "the stamped PDF at the source sha, panel by panel, with its visual narration lines",
+   "the unit transcript (sound cues)",
+   "the asset registry (approved assets and their roles)",
+   "plans/job_types/asset/ (which type produces which medium)"
+  ],
+  "steps": [
+   "Write claimed_head (the fresh head checked at claim) into the job file beside claimed_by/claimed_at; record the PDF/registry/transcript shas (12-64 hex each) in the plan header (1 min).",
+   "Walk every panel; write one row per visible element and per sound cue, with cite inside the resolve PDF bounds / beat ids. Background/void rows follow standard V6; sound-cue rows follow A3. Repeated identical elements get separate rows with distinct occurrence values (dedupe downstream by medium+role); modifier producers name depends:<source row>, acyclic (6 min).",
+   "Match each row against the registry: reuse only an approved asset whose medium and role fit; otherwise name the producing type (3 min).",
+   "Run plan_check with the expected header, bounds, beat ids and submit note (note rows line exactly `rows: <count>`); hand to the lead (2 min)."
+  ],
+  "done": [
+   "header names unit, pdf_sha, registry_sha, transcript_sha (12-64 hex each); claimed_head written in the job file",
+   "every panel element and sound cue has a row; repeated identical elements carry distinct occurrence",
+   "ids unique; depends graph acyclic",
+   "every row: valid medium, cite exists within PDF bounds / transcript beats, producer XOR approved reuse"
+  ],
+  "stamp": "asset plan written",
+  "fail": [
+   "A PDF panel is ambiguous about what is shown: HELD on PDF-APPLY for that panel, never guess the asset."
+  ],
+  "version": 9
+ },
+ {
+  "id": "ASSET-RELINK",
+  "title": "Point one JSON element at a replaced asset, nothing else moves",
+  "group": "json",
+  "sub": "assets",
+  "kind": "atomic",
+  "children": [],
+  "lane": "builder",
+  "tags": [
+   "json",
+   "asset",
+   "relink"
+  ],
+  "ready": "the replacement asset is registered and approved (ASSET-REGISTER DONE) AND the element naming the old asset is identified by unit + JSON path",
+  "nopick": "replacement not registered; more than one element in scope (one instance per element); unit locked at stage 100 and this is not an A/B instance",
+  "inputs": [
+   "unit file @sha",
+   "asset registry entry for old and new asset",
+   "the element's JSON path"
+  ],
+  "output": "the element references the new asset id/path; the unit file differs from unit_before only in that leaf's raw token, every anchor, offset and sibling element byte-identical (diff-scope --byte); old asset left registered, approved or retired (retirement is ASSET-PACK's call; relinking away from a retired asset is allowed)",
+  "est": 10,
+  "review": "the eq, before-eq and diff-scope --leaf --byte checks prove the diff is exactly the one reference leaf token; check_all over the whole video exits 0, or its only findings/missing units are outside scope.unit and named HELD; reviewer confirms the new asset is the approved replacement, not a lookalike",
+  "fs": "film",
+  "std": [
+   "visual",
+   "structure"
+  ],
+  "flow": "assets->JSON",
+  "comp": "beat",
+  "fill": [
+   "scope.unit",
+   "scope.path (element_path = RFC6901 JSON pointer to the asset-reference leaf, e.g. /unit/beats/0/visual/asset; never dotted syntax, never a parent pointer)",
+   "source=[unit file @sha, registry @sha]",
+   "target_files=[<unit_file>, plans/job_instances/<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "target_paths=[<element_path>]",
+   "resolve={video_config, unit_before_sha256=<full sha256 of unit_before at mint>, unit_file, element_path, old_asset, new_asset, registry_file, lead_inbox, unit_before=<unit file extracted by OPS-INSTANCE-CREATE at the source sha, never worker-supplied>, unit_before_sha=<source sha the extraction came from>, unit=scope.unit, claimed_head=<fresh head sha checked at claim, written by step 2 into job-file front-matter field claimed_head beside claimed_by/claimed_at>}"
+  ],
+  "deliv": [
+   {
+    "kind": "json_path",
+    "path": "<unit_file>#<element_path>",
+    "check": "python3 plans/core/jobs/json_checks.py eq <unit_file> <element_path> <new_asset>"
+   },
+   {
+    "kind": "json_path",
+    "path": "<unit_file>#<element_path>",
+    "check": "python3 plans/core/jobs/json_checks.py diff-scope --before <unit_before> --after <unit_file> --paths <element_path> --require-change --leaf --byte"
+   },
+   {
+    "kind": "json_path",
+    "path": "<unit_before>#<element_path>",
+    "check": "python3 plans/core/jobs/json_checks.py eq <unit_before> <element_path> <old_asset>"
+   },
+   {
+    "kind": "file",
+    "path": "<registry_file>",
+    "check": "python3 plans/core/jobs/json_checks.py registry-swap <registry_file> <old_asset> <new_asset>"
+   },
+   {
+    "kind": "file",
+    "path": "<unit_file>",
+    "check": "python3 plans/core/compartments/check_all.py --config <video_config>"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require unit,old_asset,new_asset,element_path --equal 'unit=<unit>;old_asset=<old_asset>;new_asset=<new_asset>;element_path=<element_path>'"
+   },
+   {
+    "kind": "file",
+    "path": "<unit_before>",
+    "check": "python3 plans/core/jobs/json_checks.py file-sha <unit_before> <unit_before_sha256>"
+   }
+  ],
+  "start": "A relink changes one reference. If timing, size or position must change with the new asset, that is BEAT-VISUAL-ADD / BEAT-CHOREO-ADD work, not this job.",
+  "context": [
+   "the registry entries for old and new asset (same role, approved)",
+   "the element and its anchors in the unit file"
+  ],
+  "steps": [
+   "Write claimed_head (the fresh head checked at claim) into the job file beside claimed_by/claimed_at; verify unit_before is the mint extraction at unit_before_sha; re-verify the new asset registered approved, old approved or retired, same medium and role after case/space normalization (2 min).",
+   "Swap the reference at the one RFC6901 leaf pointer element_path in place, touching no other byte; old_asset must differ from new_asset (2 min).",
+   "Run check_all with the video config (whole video); confirm the byte diff is exactly the one leaf token. Findings or missing units outside scope.unit are HELD naming that unit, never sealed over (3 min).",
+   "Write the submit note with instance, unit, old_asset, new_asset and element_path exactly as in resolve (1 min)."
+  ],
+  "done": [
+   "diff is exactly the one reference leaf token, siblings byte-identical (diff-scope --leaf --byte check)",
+   "check_all exits 0, or only out-of-scope units finding/missing and named HELD",
+   "new asset re-verified registered approved at swap time; old asset approved or retired; claimed_head written in the job file"
+  ],
+  "stamp": "asset relinked",
+  "fail": [
+   "new asset dimensions/duration break the element: stop, HELD on a visual-add instance; never stretch here.",
+   "Registry schema is status: approved everywhere (plan_check and here); approved:true rows refuse. Role equality is after case/space normalization, as plan_check. Dimensions/duration must match the old asset exactly in registry-swap, and absent width/height (image/video/blender/motion) or duration_s (audio/video) on either asset refuses instead of defaulting to zero; dimensions never recorded, or a different fit, is HELD naming the tolerance decision, never silently relinked.",
+   "check_all routing: exit 2 (usage/config/unreadable) is a mint defect, fix resolve and re-mint, never seal; exit 3 (missing or legacy unit files) is HELD naming the missing units; exit 1 findings in scope.unit are this job's to fix or HELD, findings only in other units are HELD naming that unit. Never seal over any of them."
+  ],
+  "version": 7
+ }
+]

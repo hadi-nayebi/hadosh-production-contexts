@@ -3,7 +3,7 @@ type_id: ASSET-PLAN
 title: "List every asset a stamped unit PDF needs, one row per asset with its producing type"
 group: asset
 subgroup: plan
-version: 8
+version: 9
 status: draft-for-review
 kind: atomic
 children: []
@@ -15,19 +15,19 @@ ready_when: "the unit PDF has Hadi's stamp 80 (PDF-STAMP80 DONE for this unit) A
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
 do_not_pick_when: "unit PDF not stamped 80; an asset plan for this unit on this PDF sha already exists; unit locked at stage 100 and this is not an A/B instance"
 inputs: ["the unit PDF @sha (stamp-80 or final)", "asset registry @sha", "unit transcript/narration (sound cues)", "video + unit standards{}", "re-plan only: prior plan + stamp-80 PDF @sha + final PDF @sha"]
-output: "one asset plan JSON file for the unit with header unit/pdf_sha/registry_sha/transcript_sha: one row per element occurrence the PDF shows or narration needs (repeated elements are separate rows; downstream dedupes by medium+role), each row = id ([A-Za-z0-9_-]+), medium, role, cite p<page>.<panel> canonical or cue:<beat_id>, exactly one of producer or reuse:<registry id>, and depends:<row id> only when the producer is a modifier (AUD-WORD-ONSETS, BL-MATERIAL, BL-LIGHT-CAMERA, BL-ANIMATE, VID-EDIT, MG-RIG), never on a reuse row; no extra row keys; cite existence within PDF bounds is reviewer-checked, completeness is reviewer-only"
+output: "one asset plan JSON file for the unit with header unit/pdf_sha/registry_sha/transcript_sha (each sha 12-64 hex chars): one row per element occurrence the PDF shows or narration needs (repeated identical elements are separate rows distinguished by a positive-integer occurrence field; downstream dedupes by medium+role), each row = id ([A-Za-z0-9_-]+), medium, role, cite p<page>.<panel> canonical within the PDF bounds in resolve or cue:<beat_id> naming a transcript beat in resolve, exactly one of producer or reuse:<registry id>, depends:<row id> only when the producer is a modifier (AUD-WORD-ONSETS, BL-MATERIAL, BL-LIGHT-CAMERA, BL-ANIMATE, VID-EDIT, MG-RIG), never on a reuse row, depends graph acyclic; no extra row keys; completeness is reviewer-only"
 estimated_minutes: 14
 size_bucket: 20
 kill_at_minutes: 40
 reviewer: "non-maker"
-review_method: "plan_check passes; a non-maker (reviewer lane, paid by the review instance, not this job) walks the PDF panel by panel and names any visible element with no plan row (miss = REJECTED)"
+review_method: "plan_check passes with PDF bounds, transcript beat ids and the submit note bound; a non-maker (reviewer lane, paid by the review instance, not this job) walks the PDF panel by panel and names any visible element with no plan row (miss = REJECTED)"
 film_or_system: film
 skills_to_load: []
 standards_groups: ["visual", "audio", "structure"]
-instance_fill: ["scope.unit", "source=[unit PDF @sha, asset registry @sha, unit transcript @sha; re-plan adds prior plan + stamp-80 and final PDF shas]", "target_files=[<asset_plan>, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "target_paths=[] may_create_paths=[/assets] (plan JSON newly created; no existing JSON edited)", "resolve={unit_pdf, asset_registry, asset_plan, lead_inbox, unit, pdf_sha, registry_sha, transcript_sha, claimed_head=<fresh head sha checked at claim, recorded in job-file front-matter field claimed_head beside claimed_by/claimed_at>}"]
+instance_fill: ["scope.unit", "source=[unit PDF @sha, asset registry @sha, unit transcript @sha; re-plan adds prior plan + stamp-80 and final PDF shas]", "target_files=[<asset_plan>, plans/job_instances/<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "target_paths=[] may_create_paths=[/assets] (plan JSON newly created; no existing JSON edited)", "resolve={unit_pdf, asset_registry, asset_plan, lead_inbox, unit, pdf_sha, registry_sha, transcript_sha, pdf_pages=<page count of the unit PDF at pdf_sha, counted at mint>, panels_per_page=<structure standard>, beat_ids=<comma-separated transcript beat ids at transcript_sha, or none>, claimed_head=<fresh head sha checked at claim, written by step 2 into job-file front-matter field claimed_head beside claimed_by/claimed_at>}"]
 info_flow: "PDF->assets"
 compartment: unit
-deliverables: [{"kind": "file", "path": "<asset_plan>", "check": "python3 plans/core/jobs/plan_check.py <asset_plan> <asset_registry> plans/job_types --expect-unit <unit> --expect-pdf-sha <pdf_sha> --expect-registry-sha <registry_sha> --expect-transcript-sha <transcript_sha>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require rows,result --words result:3 && bash -c \"test \\\"\\$(grep -E '^rows:' plans/hq/<lead_inbox>/<instance_id>-submit.md | awk '{print \\$2}')\\\" = \\\"\\$(jq '.assets|length' <asset_plan>)\\\"\""}]
+deliverables: [{"kind": "file", "path": "<asset_plan>", "check": "python3 plans/core/jobs/plan_check.py <asset_plan> <asset_registry> plans/job_types --pdf-pages <pdf_pages> --panels-per-page <panels_per_page> --beat-ids <beat_ids> --expect-unit <unit> --expect-pdf-sha <pdf_sha> --expect-registry-sha <registry_sha> --expect-transcript-sha <transcript_sha> --note plans/hq/<lead_inbox>/<instance_id>-submit.md"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require rows,result --words result:3"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -72,22 +72,22 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 3. Steps (stamp each step's start time in the job file)
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
-2. Record the PDF/registry/transcript shas in the plan header (1 min).
-3. Walk every panel; write one row per visible element and per sound cue, with cite (6 min). Background/void rows follow standard V6; sound-cue rows follow A3. Repeated elements get separate rows (dedupe downstream by medium+role); modifier producers name depends:<source row>.
-4. Match each row against the registry: reuse only an approved asset whose medium and role fit; otherwise name the producing type (3 min). Repeated elements get separate rows (dedupe downstream by medium+role); modifier producers name depends:<source row>.
-5. Run plan_check with the expected header; hand to the lead (2 min).
+2. Write claimed_head (the fresh head checked at claim) into the job file beside claimed_by/claimed_at; record the PDF/registry/transcript shas (12-64 hex each) in the plan header (1 min).
+3. Walk every panel; write one row per visible element and per sound cue, with cite inside the resolve PDF bounds / beat ids. Background/void rows follow standard V6; sound-cue rows follow A3. Repeated identical elements get separate rows with distinct occurrence values (dedupe downstream by medium+role); modifier producers name depends:<source row>, acyclic (6 min).
+4. Match each row against the registry: reuse only an approved asset whose medium and role fit; otherwise name the producing type (3 min).
+5. Run plan_check with the expected header, bounds, beat ids and submit note (note rows line exactly `rows: <count>`); hand to the lead (2 min).
 6. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Commit touches exactly `target_files`; the JSON diff stays inside `target_paths`; no key added or removed.
-- header names unit, pdf_sha, registry_sha, transcript_sha
-- every panel element and sound cue has a row
-- ids unique
-- every row: valid medium, cite shape, producer XOR approved reuse
+- header names unit, pdf_sha, registry_sha, transcript_sha (12-64 hex each); claimed_head written in the job file
+- every panel element and sound cue has a row; repeated identical elements carry distinct occurrence
+- ids unique; depends graph acyclic
+- every row: valid medium, cite exists within PDF bounds / transcript beats, producer XOR approved reuse
 
 ## 5. Report + git stamp
 Subject: `<instance_id> asset plan written`
-Trailers: `Job-Type: ASSET-PLAN@v8` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: ASSET-PLAN@v9` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

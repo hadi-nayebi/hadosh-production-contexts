@@ -7,9 +7,12 @@ Exit 0 = proven · 1 = finding (printed, one per line) · 2 = usage / unreadable
       prints the beats[] index of beat_id (the named lookup that fills <i> in target_paths);
       exit 1 if the id is missing or appears twice.
   audio_checks.py ready-link <unit_file> <beat_id> --manifest <manifest.json> --entry <entry_id>
-      claim-time gate: the beat exists with non-empty text, and the manifest entry exists with a take,
-      a full sha256, a positive duration, word items and provenance {source, generator, voice};
-      the entry transcript equals the beat text at claim (Noema BEAT-AUDIO-LINK r3).
+      claim-time gate: the beat exists with non-empty beat text (an old audio.transcript never
+      substitutes for missing beat text, Noema r4), and the manifest entry exists with a relative
+      take path, a full sha256, a positive duration, a transcript, word items that themselves join
+      to that transcript with distinct ids and ordered non-overlapping spans t1 > t0 inside the
+      duration, words.take_sha256 == take_sha256, and provenance {source, generator, voice};
+      the entry transcript equals the beat text at claim (Noema BEAT-AUDIO-LINK r3/r4).
   audio_checks.py link-note <note> --instance ID --manifest <manifest.json> --entry <entry_id> --voice <label>
       submit note bound to proof (Noema r3): exactly one line each of instance/take_sha256/
       manifest_entry/provenance/voice/result; take_sha256 and manifest_entry equal the manifest
@@ -17,12 +20,17 @@ Exit 0 = proven · 1 = finding (printed, one per line) · 2 = usage / unreadable
       --voice (current_voice) and the entry provenance voice, result >= 3 distinct words.
   audio_checks.py link <unit_file> <beat_id> --manifest <manifest.json> --entry <entry_id> --voice <label>
                   [--take-root <dir>] [--lead S] [--tail S]
+                  [--pause-min S --pause-max S] [--pause <S|none>]
       beat.audio is exactly the compartments/3 speech shape {take, take_sha256, take_dur_s, lead_s, tail_s,
       transcript, words:{take_sha256, items}} (+ optional pause_after_s), never silent_s; take, sha, duration,
-      transcript and every word item equal the manifest entry; the entry carries provenance source, generator
-      and voice, and voice == --voice (the current-stage voice standard); every word inside [0, take_dur_s];
-      with --take-root the real take file hashes to take_sha256; lead_s/tail_s equal --lead/--tail (the minted
-      plan values, default 0/0; Noema BEAT-AUDIO-LINK r2).
+      transcript and every word item equal the manifest entry, and the word items themselves are valid
+      (join to the transcript, distinct ids, ordered non-overlapping spans t1 > t0, Noema r4); the entry
+      carries provenance source, generator and voice, and voice == --voice (the current-stage voice
+      standard); with --take-root the take must resolve inside take_root (no ../, absolute or symlink
+      escape) and the real take file hashes to take_sha256; lead_s/tail_s equal --lead/--tail (the minted
+      plan values, default 0/0; Noema r2); pause_after_s, when present, sits inside
+      [--pause-min, --pause-max] (the A12 range) and --pause pins it to the value the beat carried at
+      mint ('none' = the key must be absent), so a re-link neither drops nor invents a pause (Noema r4).
   audio_checks.py ready-unit <unit_file> [--silent-ok id1,id2]
       claim-time gate for unit audio work: every beat carries a linked speech take (take + full sha256),
       except beats named in --silent-ok (silent by the approved plan).
@@ -91,17 +99,67 @@ def num(v):
     return isinstance(v, (int, float)) and not isinstance(v, bool)
 
 
+def _tokens(t):
+    return re.findall(r"[a-z0-9']+", str(t).lower())
+
+
+def word_items_errs(items, transcript, dur, label):
+    # Noema BEAT-AUDIO-LINK r4: items were only compared to the manifest and bounded by
+    # duration, so banana/split/empty words with duplicate ids and zero-length spans sealed
+    # when the manifest itself was wrong in exactly the way the link copies it.
+    errs = []
+    if not isinstance(items, list) or not items:
+        return [f"{label}: words.items missing or empty"]
+    ids, prev_t1 = [], None
+    for it in items:
+        if not isinstance(it, dict):
+            errs.append(f"{label}: word item {it!r} is not an object")
+            continue
+        wid, w, t0, t1 = it.get("id"), it.get("w"), it.get("t0"), it.get("t1")
+        if not isinstance(wid, str) or not wid.strip():
+            errs.append(f"{label}: word item id missing")
+        ids.append(wid)
+        if not isinstance(w, str) or not w.strip():
+            errs.append(f"{label}: word {wid!r} has empty w")
+        if not (num(t0) and num(t1)):
+            errs.append(f"{label}: word {wid!r} t0/t1 not numbers")
+            continue
+        if t1 <= t0:
+            errs.append(f"{label}: word {wid!r} span [{t0}, {t1}] is zero-length or reversed (t1 must exceed t0)")
+        if t0 < -EPS or (num(dur) and t1 > dur + EPS):
+            errs.append(f"{label}: word {wid!r} [{t0}, {t1}] outside [0, {dur}] (words_past_duration)")
+        if prev_t1 is not None and t0 < prev_t1 - EPS:
+            errs.append(f"{label}: word {wid!r} starts {t0} before the previous word ends {prev_t1} (unordered/overlapping spans)")
+        prev_t1 = t1 if prev_t1 is None else max(prev_t1, t1)
+    if len(set(map(str, ids))) != len(ids):
+        errs.append(f"{label}: word ids not distinct: {ids}")
+    joined = _tokens(" ".join(str(it.get("w", "")) for it in items if isinstance(it, dict)))
+    if joined != _tokens(transcript):
+        errs.append(f"{label}: word items join to {joined} != transcript tokens {_tokens(transcript)}")
+    return errs
+
+
 def entry_errs(e):
     errs = []
-    if not isinstance(e.get("take"), str) or not e.get("take"):
+    take = e.get("take")
+    if not isinstance(take, str) or not take:
         errs.append("manifest entry: take path missing")
+    elif os.path.isabs(take) or ".." in take.replace("\\", "/").split("/"):
+        # Noema r4: ../outside/evil.wav and an absolute path to the same bytes passed link.
+        errs.append(f"manifest entry: take {take!r} escapes take_root (must be a relative path inside it)")
     if not SHA.match(str(e.get("take_sha256", ""))):
         errs.append("manifest entry: take_sha256 not a full sha256")
     if not num(e.get("take_dur_s")) or e["take_dur_s"] <= 0:
         errs.append("manifest entry: take_dur_s not a positive number")
+    if not isinstance(e.get("transcript"), str) or not e["transcript"].strip():
+        errs.append("manifest entry: transcript missing (Noema r4: a transcript-less entry passed ready-link)")
     w = e.get("words")
     if not isinstance(w, dict) or not isinstance(w.get("items"), list) or not w["items"]:
         errs.append("manifest entry: words.items missing or empty")
+    else:
+        if w.get("take_sha256") != e.get("take_sha256"):
+            errs.append("manifest entry: words.take_sha256 != take_sha256 (Noema r4)")
+        errs += word_items_errs(w["items"], e.get("transcript", ""), e.get("take_dur_s"), "manifest entry")
     p = e.get("provenance") if isinstance(e.get("provenance"), dict) else {}
     for k in ("source", "generator", "voice"):
         v = str(p.get(k, "")).strip()
@@ -111,11 +169,9 @@ def entry_errs(e):
 
 
 def beat_text(b):
+    # Noema r4: empty beat text fell back to a pre-existing audio.transcript, so the
+    # text-fill producer could be missing and ready-link still passed at claim.
     t = b.get("text")
-    if isinstance(t, str) and t.strip():
-        return t
-    a = b.get("audio") if isinstance(b.get("audio"), dict) else {}
-    t = a.get("transcript")
     return t if isinstance(t, str) and t.strip() else ""
 
 
@@ -174,7 +230,8 @@ def distinct_words(t):
     return len({w.lower() for w in re.findall(r"[A-Za-z][A-Za-z']+", str(t))})
 
 
-def cmd_link(unit, bid, manifest, eid, voice, take_root=None, lead=0.0, tail=0.0):
+def cmd_link(unit, bid, manifest, eid, voice, take_root=None, lead=0.0, tail=0.0,
+             pause_min=None, pause_max=None, pause=None):
     doc = load(unit); idx = find_beat(doc, bid)
     if len(idx) != 1:
         return [f"beat {bid!r}: found {len(idx)} times, want exactly 1"]
@@ -208,11 +265,31 @@ def cmd_link(unit, bid, manifest, eid, voice, take_root=None, lead=0.0, tail=0.0
         errs.append(f"beat {bid}: take_sha256 not a full sha256")
     if num(a.get("take_dur_s")) and num(e.get("take_dur_s")) and abs(a["take_dur_s"] - e["take_dur_s"]) > 0.002:
         errs.append(f"beat {bid}: take_dur_s {a['take_dur_s']} != manifest {e['take_dur_s']}")
-    if "transcript" in e and a.get("transcript") != e.get("transcript"):
+    if a.get("transcript") != e.get("transcript"):
         errs.append(f"beat {bid}: transcript != manifest transcript")
-    bt = b.get("text")
-    if isinstance(bt, str) and bt.strip() and a.get("transcript") != bt:
+    bt = beat_text(b)
+    if not bt:
+        errs.append(f"beat {bid}: no beat text (BEAT-TEXT-FILL not landed; an old audio.transcript does not substitute)")
+    elif a.get("transcript") != bt:
         errs.append(f"beat {bid}: audio.transcript != beat text")
+    # Noema r4: pause_after_s was an unbounded optional key (999 and -5 sealed); bound it by
+    # the A12 range and pin it to the minted pre-link value so a re-link preserves it exactly.
+    if "pause_after_s" in a:
+        pv = a["pause_after_s"]
+        if not num(pv):
+            errs.append(f"beat {bid}: pause_after_s {pv!r} not a number")
+        elif pause_min is not None and pause_max is not None and not (pause_min - EPS <= pv <= pause_max + EPS):
+            errs.append(f"beat {bid}: pause_after_s {pv} outside A12 range [{pause_min}, {pause_max}]")
+        elif pv < 0:
+            errs.append(f"beat {bid}: pause_after_s {pv} is negative")
+    if pause is not None:
+        if str(pause).lower() == "none":
+            if "pause_after_s" in a:
+                errs.append(f"beat {bid}: pause_after_s {a['pause_after_s']!r} invented by the link (beat carried none at mint)")
+        elif "pause_after_s" not in a:
+            errs.append(f"beat {bid}: pause_after_s dropped by the link (beat carried {pause} at mint)")
+        elif not num(a["pause_after_s"]) or abs(a["pause_after_s"] - float(pause)) > 0.001:
+            errs.append(f"beat {bid}: pause_after_s {a['pause_after_s']!r} != minted pre-link value {pause}")
     w = a.get("words") if isinstance(a.get("words"), dict) else None
     if w is None:
         errs.append(f"beat {bid}: words is not an object {{take_sha256, items}}")
@@ -226,17 +303,20 @@ def cmd_link(unit, bid, manifest, eid, voice, take_root=None, lead=0.0, tail=0.0
         else:
             if items != mi:
                 errs.append(f"beat {bid}: word items differ from manifest (shifted or invented onsets)")
-            td = a.get("take_dur_s") if num(a.get("take_dur_s")) else 0
-            for it in items:
-                t0, t1 = (it or {}).get("t0"), (it or {}).get("t1")
-                if not (num(t0) and num(t1)) or t0 < -EPS or t1 > td + EPS or t1 < t0:
-                    errs.append(f"beat {bid}: word {(it or {}).get('id')} [{t0}, {t1}] outside [0, {td}] (words_past_duration)")
+            # Noema r4: equality with a wrong manifest is not validity; validate the items
+            # themselves against the linked transcript and duration.
+            errs += word_items_errs(items, a.get("transcript", ""), a.get("take_dur_s"), f"beat {bid}")
     pv = str(((e.get("provenance") or {}) if isinstance(e.get("provenance"), dict) else {}).get("voice", ""))
     if pv and pv != voice:
         errs.append(f"beat {bid}: provenance voice {pv!r} != current voice standard {voice!r}")
     if take_root:
-        tp = os.path.join(take_root, str(a.get("take", "")))
-        if not os.path.isfile(tp):
+        # Noema r4: ../outside/evil.wav and an absolute path to the same bytes passed because
+        # only the hash was compared; the resolved path must stay inside take_root.
+        root = os.path.realpath(take_root)
+        tp = os.path.realpath(os.path.join(root, str(a.get("take", ""))))
+        if os.path.commonpath([root, tp]) != root:
+            errs.append(f"beat {bid}: take {a.get('take')!r} escapes take_root")
+        elif not os.path.isfile(tp):
             errs.append(f"beat {bid}: take file missing under take_root: {tp}")
         elif hashlib.sha256(open(tp, "rb").read()).hexdigest() != a.get("take_sha256"):
             errs.append(f"beat {bid}: real take file sha != take_sha256")
@@ -409,7 +489,7 @@ def selftest():
     open(take, "ab").write(b"tamper")
     t(cmd_link(unit(good_audio), "b1", man, "e1", "stage-voice", tr, 0.0, 0.2) != [], "take file not matching sha refused")
     t(cmd_ready_link(unit(good_audio), "b1", man, "e1") == [], "ready-link accepts filled beat + registered take")
-    t(cmd_ready_link(unit(good_audio, text=""), "b1", man, "e1") == [], "ready-link: empty beat.text falls back to audio.transcript")
+    t(cmd_ready_link(unit(good_audio, text=""), "b1", man, "e1") != [], "ready-link: empty beat.text refused even with an old audio.transcript (Noema r4)")
     t(cmd_ready_link(unit({}, text=""), "b1", man, "e1") != [], "ready-link refuses a beat with no text (Noema r1 step 1)")
     t(cmd_ready_link(unit(good_audio), "b1", man, "nope") != [], "ready-link refuses an unregistered take (Noema r1 step 1)")
     # Noema BEAT-AUDIO-LINK r3 plants
@@ -428,6 +508,59 @@ def selftest():
     t(cmd_link_note(lnote(voice="clone-voice"), "I-1", man, "e1", "stage-voice") != [], "link-note voice != current_voice refused (r3)")
     lnote(); open(ln, "a").write("voice: clone-voice\n")
     t(cmd_link_note(ln, "I-1", man, "e1", "stage-voice") != [], "link-note duplicate voice line refused (r3)")
+    # Noema BEAT-AUDIO-LINK r4 plants
+    def man_of(ent, name):
+        p = os.path.join(d, name); json.dump({"entries": [ent]}, open(p, "w")); return p
+    banana = [{"id": "w1", "w": "banana", "t0": 1.9, "t1": 1.9},
+              {"id": "w1", "w": "split", "t0": 1.9, "t1": 1.9},
+              {"id": "w1", "w": "empty", "t0": 0, "t1": 0}]
+    bent = dict(entry, words={"take_sha256": sha, "items": banana})
+    baud = dict(good_audio, words={"take_sha256": sha, "items": banana})
+    t(cmd_link(unit(baud), "b1", man_of(bent, "mb.json"), "e1", "stage-voice", None, 0.0, 0.2) != [],
+      "banana/split/empty duplicate-id zero-span items copied from manifest refused (r4 d1)")
+    t(cmd_ready_link(unit(baud), "b1", man_of(bent, "mb.json"), "e1") != [],
+      "ready-link refuses the banana manifest at claim (r4)")
+    over = [{"id": "w1", "w": "hello", "t0": 0.1, "t1": 0.9}, {"id": "w2", "w": "world", "t0": 0.7, "t1": 1.4}]
+    oent = dict(entry, words={"take_sha256": sha, "items": over})
+    oaud = dict(good_audio, words={"take_sha256": sha, "items": over})
+    t(cmd_link(unit(oaud), "b1", man_of(oent, "mo.json"), "e1", "stage-voice", None, 0.0, 0.2) != [],
+      "overlapping word spans refused (r4)")
+    notr = dict(entry); del notr["transcript"]
+    t(cmd_ready_link(unit(good_audio), "b1", man_of(notr, "mnt.json"), "e1") != [],
+      "ready-link refuses a manifest entry with no transcript (r4)")
+    t(cmd_link(unit(good_audio), "b1", man_of(notr, "mnt.json"), "e1", "stage-voice", None, 0.0, 0.2) != [],
+      "link refuses a manifest entry with no transcript (r4)")
+    wsha = dict(entry, words={"take_sha256": "f" * 64, "items": items})
+    t(cmd_ready_link(unit(good_audio), "b1", man_of(wsha, "mws.json"), "e1") != [],
+      "ready-link refuses words.take_sha256 != take_sha256 (r4)")
+    # take escaping take_root: same bytes outside the root, three spellings
+    outside = os.path.join(d, "outside.wav")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=f=440:r=8000", "-t", "2", outside], check=True)
+    osha = hashlib.sha256(open(outside, "rb").read()).hexdigest()
+    for label, tpath in (("../outside.wav", "../outside.wav"), ("absolute path", outside)):
+        eent = dict(entry, take=tpath, take_sha256=osha, words={"take_sha256": osha, "items": items})
+        eaud = dict(good_audio, take=tpath, take_sha256=osha, words={"take_sha256": osha, "items": items})
+        t(cmd_link(unit(eaud), "b1", man_of(eent, "me.json"), "e1", "stage-voice", tr, 0.0, 0.2) != [],
+          f"take escaping take_root via {label} refused (r4)")
+    link_in = os.path.join(tr, "link.wav")
+    if os.path.lexists(link_in): os.remove(link_in)
+    os.symlink(outside, link_in)
+    sent = dict(entry, take="link.wav", take_sha256=osha, words={"take_sha256": osha, "items": items})
+    saud = dict(good_audio, take="link.wav", take_sha256=osha, words={"take_sha256": osha, "items": items})
+    t(cmd_link(unit(saud), "b1", man_of(sent, "msy.json"), "e1", "stage-voice", tr, 0.0, 0.2) != [],
+      "take escaping take_root via symlink refused (r4)")
+    # pause_after_s bounds + preservation
+    for pv in (999, -5):
+        paud = dict(good_audio, pause_after_s=pv)
+        t(cmd_link(unit(paud), "b1", man, "e1", "stage-voice", None, 0.0, 0.2, 0.0, 2.0, str(pv)) != [],
+          f"pause_after_s {pv} outside the A12 range refused (r4)")
+    paud = dict(good_audio, pause_after_s=0.4)
+    t(cmd_link(unit(paud), "b1", man, "e1", "stage-voice", None, 0.0, 0.2, 0.0, 2.0, "0.4") == [],
+      "pause_after_s inside A12 and preserved from mint accepted (r4)")
+    t(cmd_link(unit(good_audio), "b1", man, "e1", "stage-voice", None, 0.0, 0.2, 0.0, 2.0, "0.4") != [],
+      "pause_after_s dropped by a re-link refused (r4)")
+    t(cmd_link(unit(paud), "b1", man, "e1", "stage-voice", None, 0.0, 0.2, 0.0, 2.0, "none") != [],
+      "pause_after_s invented by a link refused (r4)")
     t(cmd_ready_unit(unit(good_audio), set()) != [], "ready-unit refuses a silent_s beat not named silent (Noema feel r1 step 1)")
     t(cmd_ready_unit(unit(good_audio), {"b0"}) == [], "ready-unit accepts when the silent beat is named")
     # pauses
@@ -509,7 +642,10 @@ def main(a):
         elif len(a) >= 3 and a[0] == "link":
             if not opt(a, "--voice"): raise Usage("link needs --voice <current voice standard>")
             errs = cmd_link(a[1], a[2], opt(a, "--manifest"), opt(a, "--entry"), opt(a, "--voice"), opt(a, "--take-root"),
-                            float(opt(a, "--lead", 0)), float(opt(a, "--tail", 0)))
+                            float(opt(a, "--lead", 0)), float(opt(a, "--tail", 0)),
+                            float(opt(a, "--pause-min")) if opt(a, "--pause-min") is not None else None,
+                            float(opt(a, "--pause-max")) if opt(a, "--pause-max") is not None else None,
+                            opt(a, "--pause"))
         elif len(a) >= 2 and a[0] == "ready-unit":
             errs = cmd_ready_unit(a[1], set(filter(None, (opt(a, "--silent-ok", "") or "").split(","))))
         elif len(a) >= 2 and a[0] == "render":

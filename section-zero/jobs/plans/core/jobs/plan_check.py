@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """plan_check — validate one asset plan against registry + catalog (Noema ASSET-PLAN r1).
 
-Usage: plan_check.py PLAN REGISTRY CATALOG_DIR [--expect-unit U]
+Usage: plan_check.py PLAN REGISTRY CATALOG_DIR --pdf-pages N
+  --panels-per-page M --beat-ids id,id,...|none [--expect-unit U]
   [--expect-pdf-sha S] [--expect-registry-sha S] [--expect-transcript-sha S]
+  [--note SUBMIT_NOTE]  (note rows line must be exactly `rows: <plan rows>`)
 Plan JSON: {unit, pdf_sha, registry_sha, transcript_sha, assets:[{id, medium,
   role, cite, producer XOR reuse}]}. depends is modifier-producer-only, never
   on a reuse row (Noema ASSET-PLAN r6). Medium: audio|image|video|blender|motion|data.
@@ -11,7 +13,11 @@ for a sound cue with no panel. Producer must be on the explicit per-medium
 whitelist below (asset-group producing types only). Reuse must name a
 registry asset with status approved and matching medium and role.
 Registry JSON: {assets:[{id, status, medium, role}]}. The registry file's
-sha256 must start with the plan header registry_sha (Noema ASSET-PLAN r4).
+sha256 must start with the plan header registry_sha (Noema ASSET-PLAN r4);
+header shas are 12-64 hex chars, so a 1-char prefix cannot bind (r7).
+Repeated identical elements are separate rows distinguished by an integer
+occurrence field (r7); depends cycles refuse (r7); cites must exist inside
+the PDF page/panel bounds and transcript beat ids given on the CLI (r7).
 Exit: 0 ok · 3 refused (printed) · 2 usage/unreadable.
 """
 import hashlib, json, os, re, sys
@@ -30,12 +36,12 @@ PRODUCERS = {  # explicit whitelist per medium (Noema ASSET-PLAN r3):
     "data": {"DATA-FIND"}}
 NON_TYPES = {"TEMPLATE", "ASSIGNMENT", "README", "LIFECYCLE"}
 CITE = re.compile(r"^(p[1-9]\d*\.[1-9]\d*|cue:[A-Za-z0-9_.-]+)$")  # canonical: p3.2, never p03.02
-ROW_KEYS = {"id", "medium", "role", "cite", "producer", "reuse", "depends"}
+ROW_KEYS = {"id", "medium", "role", "cite", "producer", "reuse", "depends", "occurrence"}
 MODIFIERS = {"AUD-WORD-ONSETS", "BL-MATERIAL", "BL-LIGHT-CAMERA", "BL-ANIMATE", "VID-EDIT", "MG-RIG"}
 def norm_role(x): return " ".join(str(x).strip().casefold().split())
 
 
-def check(plan, registry, catalog_ids, expect=None):
+def check(plan, registry, catalog_ids, expect=None, bounds=None):
     if not isinstance(plan, dict):
         return "plan is not an object"
     for k in ("unit", "pdf_sha", "registry_sha", "transcript_sha"):
@@ -43,6 +49,8 @@ def check(plan, registry, catalog_ids, expect=None):
             return f"plan header missing {k}"
         if expect and expect.get(k) and plan[k] != expect[k]:
             return f"plan header {k} {plan[k]!r} != expected {expect[k]!r}"
+        if k.endswith("_sha") and not re.fullmatch(r"[0-9a-f]{12,64}", str(plan[k])):
+            return f"plan header {k} {plan[k]!r} is not 12-64 hex chars"
     rows = plan.get("assets")
     if not isinstance(rows, list) or not rows:
         return "plan assets is not a non-empty list"
@@ -77,11 +85,19 @@ def check(plan, registry, catalog_ids, expect=None):
             page, panel = cite[1:].split(".")
             if int(page) < 1 or int(panel) < 1:
                 return f"{rid}: cite {cite} has a zero page or panel"
+            if bounds and (int(page) > bounds["pdf_pages"]
+                           or int(panel) > bounds["panels_per_page"]):
+                return f"{rid}: cite {cite} outside PDF bounds {bounds['pdf_pages']} pages x {bounds['panels_per_page']} panels"
         elif r["medium"] != "audio":
             return f"{rid}: cue cite on a {r['medium']} row (cue is audio-only)"
-        key = (cite, norm_role(r["role"]), r["medium"])
+        elif bounds is not None and cite[4:] not in bounds["beat_ids"]:
+            return f"{rid}: cue cite {cite} names no transcript beat"
+        occ = r.get("occurrence")
+        if occ is not None and (not isinstance(occ, int) or isinstance(occ, bool) or occ < 1):
+            return f"{rid}: occurrence {occ!r} is not a positive integer"
+        key = (cite, norm_role(r["role"]), r["medium"], occ)
         if key in seen_cites:
-            return f"{rid}: duplicate cite+role+medium row {key}"
+            return f"{rid}: duplicate cite+role+medium+occurrence row {key} (repeated identical elements need distinct occurrence)"
         seen_cites.add(key)
         prod, reuse = r.get("producer"), r.get("reuse")
         if prod is not None and not isinstance(prod, str):
@@ -111,6 +127,13 @@ def check(plan, registry, catalog_ids, expect=None):
             if a.get("medium") != r["medium"] or norm_role(a.get("role","")) != norm_role(r["role"]):
                 return (f"{rid}: reuse {reuse!r} is {a.get('medium')}/"
                         f"{a.get('role')}, row needs {r['medium']}/{r['role']}")
+    graph = {r["id"]: r["depends"] for r in rows if r.get("depends")}
+    for start in graph:
+        path, cur = [], start
+        while cur in graph:
+            if cur in path:
+                return f"depends cycle: {' -> '.join(path + [cur])}"
+            path.append(cur); cur = graph[cur]
     return None
 
 
@@ -132,12 +155,13 @@ def selftest():
     d = tempfile.mkdtemp()
     cat = os.path.join(d, "asset"); os.makedirs(cat)
     open(os.path.join(cat, "IMG-GENERATE.md"), "w").write("x")
+    open(os.path.join(cat, "VID-EDIT.md"), "w").write("x")
     reg = {"assets": [{"id": "a1", "status": "approved",
                        "medium": "audio", "role": "cue"},
                       {"id": "a2", "status": "draft",
                        "medium": "image", "role": "x"}]}
-    base = {"unit": "unit-06", "pdf_sha": "abc123", "registry_sha": "def456",
-            "transcript_sha": "ghi789"}
+    base = {"unit": "unit-06", "pdf_sha": "abc123abc123", "registry_sha": "def456def456",
+            "transcript_sha": "789abc789abc"}
     ok = 0
     def t(cond, label):
         nonlocal ok; ok += bool(cond)
@@ -178,8 +202,8 @@ def selftest():
         t(check(dict(base, assets=rows), reg, catalog_ids(d)) is not None, label)
     t(check({"assets": good["assets"]}, reg, catalog_ids(d)) is not None,
       "missing header refused")
-    exp = {"unit": "unit-06", "pdf_sha": "abc123", "registry_sha": "def456",
-           "transcript_sha": "ghi789"}
+    exp = {"unit": "unit-06", "pdf_sha": "abc123abc123", "registry_sha": "def456def456",
+           "transcript_sha": "789abc789abc"}
     t(check(dict(good, unit="unit-99", pdf_sha="fake"), reg,
             catalog_ids(d), exp) is not None,
       "wrong unit / fake sha refused (Noema ASSET-PLAN r2)")
@@ -265,22 +289,82 @@ def selftest():
     t(check({k: v for k, v in good.items() if k != "transcript_sha"},
             reg, catalog_ids(d)) is not None,
       "missing transcript_sha header refused (Noema ASSET-PLAN r6)")
-    print(f"plan_check selftest {ok}/35")
-    return 0 if ok == 35 else 3
+    chairs = [{"id": "c1", "medium": "image", "role": "chair", "cite": "p1.1",
+               "producer": "IMG-GENERATE", "occurrence": 1},
+              {"id": "c2", "medium": "image", "role": "chair", "cite": "p1.1",
+               "producer": "IMG-GENERATE", "occurrence": 2}]
+    t(check(dict(base, assets=chairs), reg, catalog_ids(d)) is None,
+      "two identical chairs with occurrence 1/2 accepted (Noema ASSET-PLAN r7)")
+    t(check(dict(base, assets=[dict(chairs[0]), dict(chairs[1], occurrence=1)]),
+            reg, catalog_ids(d)) is not None,
+      "two identical chairs same occurrence refused (r7)")
+    t(check(dict(base, assets=[dict(chairs[0], occurrence=0)]),
+            reg, catalog_ids(d)) is not None, "occurrence 0 refused (r7)")
+    cyc = [{"id": "a1", "medium": "video", "role": "x", "cite": "p1.1",
+            "producer": "VID-EDIT", "depends": "a2"},
+           {"id": "a2", "medium": "video", "role": "y", "cite": "p1.2",
+            "producer": "VID-EDIT", "depends": "a1"}]
+    t(check(dict(base, assets=cyc), reg, catalog_ids(d)) is not None,
+      "modifier depends cycle a1<->a2 refused (r7)")
+    t(check(dict(good, registry_sha="d"), reg, catalog_ids(d)) is not None,
+      "one-character registry_sha prefix refused (r7)")
+    bnd = {"pdf_pages": 4, "panels_per_page": 6, "beat_ids": {"B057"}}
+    t(check(dict(base, assets=[{"id": "r1", "medium": "image", "role": "x",
+            "cite": "p999.999", "producer": "IMG-GENERATE"}]),
+            reg, catalog_ids(d), bounds=bnd) is not None,
+      "cite p999.999 outside PDF bounds refused (r7)")
+    t(check(dict(base, assets=[{"id": "r1", "medium": "audio", "role": "cue",
+            "cite": "cue:no-such-beat", "reuse": "a1"}]),
+            reg, catalog_ids(d), bounds=bnd) is not None,
+      "cue:no-such-beat refused (r7)")
+    t(check(good, reg, catalog_ids(d), bounds=bnd) is None,
+      "cites inside bounds accepted (r7)")
+    note = os.path.join(d, "note.md")
+    open(note, "w").write("instance: I1\nrows: 2\nresult: plan written ok\n")
+    t(note_rows(note, 2) is None, "note rows exact accepted (r7)")
+    open(note, "w").write("instance: I1\nrows: 2 extra\nresult: plan written ok\n")
+    t(note_rows(note, 2) is not None, "note rows 2 extra refused (r7)")
+    open(note, "w").write("instance: I1\nrows: 999\nresult: plan written ok\n")
+    t(note_rows(note, 2) is not None, "note rows 999 refused (r7)")
+    print(f"plan_check selftest {ok}/46")
+    return 0 if ok == 46 else 3
+
+
+def note_rows(path, n):
+    try:
+        lines = open(path).read().splitlines()
+    except OSError as e:
+        return str(e)
+    rows = [x for x in lines if x.startswith("rows:")]
+    if rows != [f"rows: {n}"]:
+        return f"note rows line {rows!r} != exactly 'rows: {n}'"
+    return None
 
 
 def main(a):
     if a[:1] == ["--selftest"]:
         return selftest()
-    expect, pos = {}, []
+    expect, pos, opts = {}, [], {}
     it = iter(a)
     for x in it:
         if x.startswith("--expect-"):
             expect[x[9:].replace("-", "_")] = next(it, "")
+        elif x in ("--pdf-pages", "--panels-per-page", "--beat-ids", "--note"):
+            opts[x] = next(it, "")
         else:
             pos.append(x)
-    if len(pos) != 3:
+    if len(pos) != 3 or not all(k in opts for k in
+                                ("--pdf-pages", "--panels-per-page", "--beat-ids")):
         print(__doc__); return 2
+    try:
+        bounds = {"pdf_pages": int(opts["--pdf-pages"]),
+                  "panels_per_page": int(opts["--panels-per-page"]),
+                  "beat_ids": set() if opts["--beat-ids"] == "none"
+                  else set(opts["--beat-ids"].split(","))}
+        if bounds["pdf_pages"] < 1 or bounds["panels_per_page"] < 1:
+            raise ValueError("bounds must be positive")
+    except ValueError as e:
+        print(f"plan_check: {e}"); return 2
     try:
         plan = json.load(open(pos[0])); registry = json.load(open(pos[1]))
     except (OSError, ValueError) as e:
@@ -289,7 +373,9 @@ def main(a):
     if not reg_sha.startswith(str(plan.get("registry_sha", ""))):
         print("REFUSED registry file sha does not match plan registry_sha")
         return 3
-    bad = check(plan, registry, catalog_ids(pos[2]), expect or None)
+    bad = check(plan, registry, catalog_ids(pos[2]), expect or None, bounds)
+    if not bad and "--note" in opts:
+        bad = note_rows(opts["--note"], len(plan["assets"]))
     print(("REFUSED " + bad) if bad else
           f"OK plan {plan.get('unit')} {len(plan['assets'])} rows")
     return 3 if bad else 0

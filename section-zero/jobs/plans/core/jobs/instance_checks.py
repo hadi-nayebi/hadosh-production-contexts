@@ -22,7 +22,14 @@ Usage (exit 0 ok · 1 finding · 2 usage):
           --terminal, that type is exactly one group and its done_at is the latest of all finished children.
           --optional T,...: types that may have zero children (e.g. minted only from feedback).
   sha-match INSTANCE --sha SHA   the instance is finished and one of its source entries carries SHA
-  missing PARENT --expect-types T1,...   expected types with no live child yet (run while waiting HELD)
+  missing PARENT --expect-types T1,... [--pdf FINAL_PDF --unit UNIT_JSON --scene-types T,... --beat-types T,...]
+          expected types with no live child yet; with --pdf/--unit (mint time) also recomputes the
+          per-scene/per-beat fan-out: exactly one live child per PDF scene id / unit beat id for each
+          scene/beat type, singleton types carry empty scope.scene/scope.beat, scene types empty
+          scope.beat, beat scope.scene in the PDF list — type-presence alone never passes a mint.
+          Close likewise refuses non-empty singleton scope.scene/scope.beat, and ignores a
+          CANCELLED/INVALIDATED/REJECTED-only group superseded by a finished group of the same
+          type+scope on a new source (invalidate-and-remint can close; the dead group alone cannot).
   approval UNIT_FILE --parent PARENT [--terminal UNIT-FINAL100]
           /unit/approval: stage == 100 (int), locked is true, hadi_ref non-empty, sha non-empty and equal to the
           sha the terminal child was minted to approve (its resolved `/unit/approval/sha <sha>` check), and the
@@ -97,9 +104,29 @@ def unit_beat_ids(unit):
     return ids, []
 
 
+def scope_key(fm):
+    return (fm.get('type_id'), json.dumps(fm.get('scope') or {}, sort_keys=True, default=str))
+
+
+def superseded_ids(kids):
+    """Members of a dead-only group (all CANCELLED/INVALIDATED/REJECTED) that a finished group of
+    the same type+scope on a different source supersedes: invalidate-and-remint must be able to
+    close (Noema UNIT-JSON r5). A dead group with no finished replacement stays and refuses."""
+    groups = {}
+    for k in kids: groups.setdefault(skey(k), []).append(k)
+    finished_scopes = {scope_key(m) for ms in groups.values() for m in ms if m.get('lifecycle') in FINISHED}
+    out = set()
+    for ms in groups.values():
+        if all(m.get('lifecycle') in DEAD for m in ms) and scope_key(ms[0]) in finished_scopes:
+            out.update(id(m) for m in ms)
+    return out
+
+
 def close(parent, expect, terminal=None, optional=(), counts=None, pdf=None, unit=None, scene_types=(), beat_types=()):
-    kids, errs = kids_of(parent), []
-    if not kids: return [f'{parent}: no children']
+    all_kids, errs = kids_of(parent), []
+    if not all_kids: return [f'{parent}: no children']
+    dead = superseded_ids(all_kids)
+    kids = [k for k in all_kids if id(k) not in dead]
     # child scope.video/scope.unit must equal the parent's (Noema UNIT-JSON r4: wrong-scope children closed clean)
     parents = [fm for fm in all_inst() if fm.get('instance_id') == parent]
     if len(parents) != 1:
@@ -153,6 +180,14 @@ def close(parent, expect, terminal=None, optional=(), counts=None, pdf=None, uni
             for key in ('video', 'unit'):
                 if not pscope.get(key):
                     errs.append(f'{parent}: parent scope.{key} empty, child scope.{key} cannot be verified against it')
+            for k in kids:  # Noema r5: singleton terminal scope.scene s999/scope.beat b999 closed clean
+                sc = k.get('scope') or {}
+                if k.get('type_id') in scene_types and sc.get('beat'):
+                    errs.append(f"{k['instance_id']}: scene child scope.beat {sc.get('beat')!r} must be empty")
+                if k.get('type_id') not in scene_types and k.get('type_id') not in beat_types:
+                    for key in ('scene', 'beat'):
+                        if sc.get(key):
+                            errs.append(f"{k['instance_id']}: singleton {k.get('type_id')} scope.{key} {sc.get(key)!r} must be empty")
             if sids:
                 for k in kids:
                     if k.get('type_id') in beat_types:
@@ -168,9 +203,38 @@ def close(parent, expect, terminal=None, optional=(), counts=None, pdf=None, uni
     return errs
 
 
-def missing(parent, expect):
-    live = {k.get('type_id') for k in kids_of(parent) if k.get('lifecycle') not in DEAD}
-    return [f'expected child type {t} has no live child' for t in expect if t not in live]
+def missing(parent, expect, pdf=None, unit=None, scene_types=(), beat_types=()):
+    kids = [k for k in kids_of(parent) if k.get('lifecycle') not in DEAD]
+    live = {k.get('type_id') for k in kids}
+    errs = [f'expected child type {t} has no live child' for t in expect if t not in live]
+    if pdf or unit or scene_types or beat_types:  # Noema r5: mint fan-out missing a scene child passed
+        if not (pdf and unit and scene_types and beat_types):
+            return errs + ['recomputed mint fan-out needs --pdf, --unit, --scene-types and --beat-types together']
+        sids, e1 = pdf_scene_ids(pdf); bids, e2 = unit_beat_ids(unit); errs += e1 + e2
+        parents = [fm for fm in all_inst() if fm.get('instance_id') == parent]
+        pscope = (parents[0].get('scope') or {}) if len(parents) == 1 else {}
+        if len(parents) != 1:
+            errs.append(f'{parent}: {len(parents)} parent instance files, child scope cannot be verified at mint')
+        for k in kids:
+            sc = k.get('scope') or {}
+            for key in ('video', 'unit'):
+                if pscope.get(key) and sc.get(key) != pscope.get(key):
+                    errs.append(f"{k['instance_id']}: scope.{key} {sc.get(key)!r} != parent scope.{key} {pscope.get(key)!r}")
+            if k.get('type_id') in scene_types and sc.get('beat'):
+                errs.append(f"{k['instance_id']}: scene child scope.beat {sc.get('beat')!r} must be empty")
+            if k.get('type_id') not in scene_types and k.get('type_id') not in beat_types:
+                for key in ('scene', 'beat'):
+                    if sc.get(key):
+                        errs.append(f"{k['instance_id']}: singleton {k.get('type_id')} scope.{key} {sc.get(key)!r} must be empty")
+            if k.get('type_id') in beat_types and sids and sc.get('scene') not in sids:
+                errs.append(f"{k['instance_id']}: beat scope.scene {sc.get('scene')!r} not in pinned PDF scene list {sorted(sids)}")
+        for types, want, key, src in ((scene_types, sids, 'scene', 'pinned PDF scene list'),
+                                      (beat_types, bids, 'beat', 'unit beats[]')):
+            for t in types:
+                got = sorted(str((k.get('scope') or {}).get(key) or '') for k in kids if k.get('type_id') == t)
+                if got != sorted(want):
+                    errs.append(f'{t}: live child scope.{key} ids {got} != {src} {sorted(want)} (mint fan-out incomplete or duplicated)')
+    return errs
 
 
 def approval(unit_file, parent, terminal='UNIT-FINAL100'):
@@ -342,6 +406,28 @@ def selftest():
     W('q-s5', type_id='SC', parent_instance='Q', scope={'video': 'v', 'unit': 'u1', 'scene': 'sX'}, lifecycle='DONE', claimed_by='w', review=R(), done_at='2026-01-01T01:00:00')
     ok += bad(close, 'Q', ['SC', 'BT', 'FIN'], 'FIN', (), None, pdf, uf, ['SC'], ['BT'])   # right count, wrong scene id
     W('q-s5', type_id='SC', parent_instance='Q', scope={'video': 'v', 'unit': 'u1', 'scene': 's5'}, lifecycle='DONE', claimed_by='w', review=R(), done_at='2026-01-01T01:00:00')
+    # Noema r5 plants: singleton scope, invalidate-and-remint, mint fan-out completeness
+    W('q-fin', type_id='FIN', parent_instance='Q', scope={'video': 'v', 'unit': 'u1', 'scene': 's999', 'beat': 'b999'}, lifecycle='DONE', claimed_by='w', review=R(), done_at='2026-01-01T03:00:00')
+    ok += bad(close, 'Q', ['SC', 'BT', 'FIN'], 'FIN', (), None, pdf, uf, ['SC'], ['BT'])   # singleton terminal s999/b999
+    W('q-fin', type_id='FIN', parent_instance='Q', scope={'video': 'v', 'unit': 'u1'}, lifecycle='DONE', claimed_by='w', review=R(), done_at='2026-01-01T03:00:00')
+    W('q-s1', type_id='SC', parent_instance='Q', scope={'video': 'v', 'unit': 'u1', 'scene': 's1'}, source=[{'path': 'pdf', 'sha': 'new'}], lifecycle='DONE', claimed_by='w', review=R(), done_at='2026-01-01T01:00:00')
+    W('q-s1-old', type_id='SC', parent_instance='Q', scope={'video': 'v', 'unit': 'u1', 'scene': 's1'}, source=[{'path': 'pdf', 'sha': 'old'}], lifecycle='INVALIDATED', claimed_by='w', review=R(), done_at='2026-01-01T00:30:00')
+    ok += good(close, 'Q', ['SC', 'BT', 'FIN'], 'FIN', (), None, pdf, uf, ['SC'], ['BT'])  # invalidated old source + finished replacement closes
+    os.remove(os.path.join(d, 'q-s1-old.md'))
+    W('q-s1-old', type_id='SC', parent_instance='Q', scope={'video': 'v', 'unit': 'u1', 'scene': 's1'}, source=[{'path': 'pdf', 'sha': 'old'}], lifecycle='CANCELLED', claimed_by='w', review=R(), done_at='2026-01-01T00:30:00')
+    ok += good(close, 'Q', ['SC', 'BT', 'FIN'], 'FIN', (), None, pdf, uf, ['SC'], ['BT'])  # cancelled superseded group likewise
+    os.remove(os.path.join(d, 'q-s1-old.md'))
+    pdf2 = os.path.join(d, 'final2.pdf'); mkpdf(pdf2, ['scene: s1', 'scene: s2'])
+    uf2 = os.path.join(d, 'unit2.json'); json.dump({'unit': {'beats': [{'id': 'b1'}]}}, open(uf2, 'w'))
+    W('M', type_id='UNIT-JSON', scope={'video': 'v', 'unit': 'u1'}, lifecycle='HELD')
+    W('m-s1', type_id='SC', parent_instance='M', scope={'video': 'v', 'unit': 'u1', 'scene': 's1'}, lifecycle='PENDING')
+    W('m-b1', type_id='BT', parent_instance='M', scope={'video': 'v', 'unit': 'u1', 'scene': 's1', 'beat': 'b1'}, lifecycle='PENDING')
+    W('m-fin', type_id='FIN', parent_instance='M', scope={'video': 'v', 'unit': 'u1'}, lifecycle='PENDING')
+    ok += bad(missing, 'M', ['SC', 'BT', 'FIN'], pdf2, uf2, ['SC'], ['BT'])                # mint missing s2 scene child
+    W('m-s2', type_id='SC', parent_instance='M', scope={'video': 'v', 'unit': 'u1', 'scene': 's2'}, lifecycle='PENDING')
+    ok += good(missing, 'M', ['SC', 'BT', 'FIN'], pdf2, uf2, ['SC'], ['BT'])               # complete fan-out at mint
+    W('m-fin', type_id='FIN', parent_instance='M', scope={'video': 'v', 'unit': 'u1', 'scene': 's999'}, lifecycle='PENDING')
+    ok += bad(missing, 'M', ['SC', 'BT', 'FIN'], pdf2, uf2, ['SC'], ['BT'])                # singleton scope refused at mint too
     mkpdf(pdf, ['no scene list here'])
     ok += bad(close, 'Q', ['SC', 'BT', 'FIN'], 'FIN', (), None, pdf, uf, ['SC'], ['BT'])   # PDF without scene list: fail closed
     # Noema r3: approval_sha = pre-stamp live commit; live content compared against it
@@ -373,7 +459,7 @@ def main(a):
         if c == 'selftest': selftest(); return 0
         lst = lambda n: [x for x in (arg(a, n, '') or '').split(',') if x]
         if c == 'close': e = close(a[1], lst('--expect-types'), arg(a, '--terminal'), lst('--optional'), {k: int(v) for k, v in (x.split(':') for x in lst('--counts'))}, arg(a, '--pdf'), arg(a, '--unit'), lst('--scene-types'), lst('--beat-types'))
-        elif c == 'missing': e = missing(a[1], lst('--expect-types'))
+        elif c == 'missing': e = missing(a[1], lst('--expect-types'), arg(a, '--pdf'), arg(a, '--unit'), lst('--scene-types'), lst('--beat-types'))
         elif c == 'approval': e = approval(a[1], arg(a, '--parent'), arg(a, '--terminal', 'UNIT-FINAL100'))
         elif c == 'approval-content': e = approval_content(a[1], arg(a, '--parent'), arg(a, '--terminal', 'UNIT-FINAL100'))
         elif c == 'one-open': e = one_open(a[1], lst('--key'))

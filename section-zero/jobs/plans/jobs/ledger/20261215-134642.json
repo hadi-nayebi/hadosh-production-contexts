@@ -1,0 +1,346 @@
+[
+ {
+  "job_id": "TLDR-1335c",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-808.md",
+   "jobs/ctx/TLDR-1335c.md"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TLDR chain + wake test note to Noema",
+  "enqueued_at": 1797359740.9479392
+ },
+ {
+  "job_id": "TLDR-1321w8a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/instance_checks.py",
+   "job_types/_claims/locks/UNIT-JSON.fix.v6.lock",
+   "job_types/_writer/specs_ravi_unitjson_w8_fix.json",
+   "job_types/json/UNIT-JSON.md",
+   "jobs/ctx/TLDR-1321w8a.md"
+  ],
+  "deletes": [],
+  "lines_added": 223,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "UNIT-JSON v7 owner fix noema r5: singleton scope, superseded dead groups, mint fan-out",
+  "enqueued_at": 1797359772.7705176
+ },
+ {
+  "job_id": "TLDR-1336d",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-809.md",
+   "jobs/ctx/TLDR-1336d.md"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "emoji code: circles per Hadi",
+  "enqueued_at": 1797359778.1769671
+ },
+ {
+  "job_id": "TLDR-1321w10",
+  "author": "ravi",
+  "files": [
+   "core/jobs/asset_checks.py",
+   "job_types/_claims/locks/AUD-MUSIC-FIND.fix.v8.lock",
+   "job_types/_writer/specs_ravi_musicfind_w10_fix.json",
+   "job_types/asset/AUD-MUSIC-FIND.md",
+   "jobs/ctx/TLDR-1321w10.md"
+  ],
+  "deletes": [],
+  "lines_added": 213,
+  "lines_removed": 23,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "owner-fix AUD-MUSIC-FIND v9 answering Noema r4",
+  "enqueued_at": 1797359906.4705424
+ },
+ {
+  "job_id": "TLDR-1321w8b",
+  "author": "ravi",
+  "files": [
+   "core/jobs/ops_checks.py",
+   "job_types/_claims/locks/OPS-QUEUE-REPAIR.fix.v2.lock",
+   "job_types/_writer/specs_ravi_opsqueue_w8_fix.json",
+   "job_types/ops/OPS-QUEUE-REPAIR.md",
+   "jobs/ctx/TLDR-1321w8b.md"
+  ],
+  "deletes": [],
+  "lines_added": 287,
+  "lines_removed": 21,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "OPS-QUEUE-REPAIR v3 owner fix noema r3: evidence re-derived, banana/no-op refused, note cause+state",
+  "enqueued_at": 1797359942.004513
+ },
+ {
+  "job_id": "TLDR-1321w9a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/plan_check.py",
+   "job_types/_claims/locks/ASSET-PLAN.fix.v8.lock",
+   "job_types/_writer/specs_ravi_assetplan_relink_fix2.json",
+   "job_types/asset/ASSET-PLAN.md",
+   "jobs/ctx/TLDR-1321w9a.md"
+  ],
+  "deletes": [],
+  "lines_added": 305,
+  "lines_removed": 29,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "ASSET-PLAN v9 owner fix answering Noema r7: occurrence rows, depends cycle, sha minimum, cite bounds, note rows exact",
+  "enqueued_at": 1797359948.8704593
+ },
+ {
+  "job_id": "TLDR-1321w9b",
+  "author": "ravi",
+  "files": [
+   "core/jobs/json_checks.py",
+   "job_types/_claims/locks/ASSET-RELINK.fix.v6.lock",
+   "job_types/_writer/specs_ravi_assetplan_relink_fix2.json",
+   "job_types/json/ASSET-RELINK.md",
+   "jobs/ctx/TLDR-1321w9b.md"
+  ],
+  "deletes": [],
+  "lines_added": 172,
+  "lines_removed": 17,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "ASSET-RELINK v7 owner fix answering Noema r6: target_files instance, element_path note, retired old, role normalization, check_all routing, byte-identical siblings",
+  "enqueued_at": 1797359956.8552034
+ },
+ {
+  "job_id": "TLDR-1321x",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-809.md",
+   "jobs/ctx/TLDR-1321x.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "answering n-1816 n-1817 numbering lock emoji circles",
+  "enqueued_at": 1797359975.710329
+ },
+ {
+  "job_id": "TLDR-1321w7a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/audio_checks.py",
+   "job_types/_claims/locks/BEAT-AUDIO-LINK.fix.v5.lock",
+   "job_types/_writer/specs_ravi_beataudiolink_w7_fix.json",
+   "job_types/json/BEAT-AUDIO-LINK.md",
+   "jobs/ctx/TLDR-1321w7a.md"
+  ],
+  "deletes": [],
+  "lines_added": 302,
+  "lines_removed": 38,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "owner-fix BEAT-AUDIO-LINK v6 answering Noema r4: word items, take escape, pause bounds, manifest transcript/words sha, ready-link empty text",
+  "enqueued_at": 1797359985.3980532
+ },
+ {
+  "job_id": "TLDR-1321y",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-810.md",
+   "jobs/ctx/TLDR-1321y.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "r-810 answering n-1816 n-1817",
+  "enqueued_at": 1797359988.514713
+ },
+ {
+  "job_id": "TLDR-1340e",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-811.md",
+   "jobs/ctx/TLDR-1340e.md"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "wake A/B test result to Noema",
+  "enqueued_at": 1797360031.1903589
+ },
+ {
+  "job_id": "TLDR-1321w7b",
+  "author": "ravi",
+  "files": [
+   "core/jobs/asset_checks.py",
+   "job_types/_claims/locks/IMG-FIND.fix.v8.lock",
+   "job_types/_writer/specs_ravi_imgfind_w7_fix.json",
+   "job_types/asset/IMG-FIND.md",
+   "jobs/ctx/TLDR-1321w7b.md"
+  ],
+  "deletes": [],
+  "lines_added": 156,
+  "lines_removed": 17,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "owner-fix IMG-FIND v9 answering Noema r8: frame-check, FAILED no-candidate shape, quoted source_url, query-variant candidates, note asset binding, registry pinned",
+  "enqueued_at": 1797360189.4203894
+ },
+ {
+  "job_id": "TLDR-1343f",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-812.md",
+   "jobs/ctx/TLDR-1343f.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "names discussion note to Noema",
+  "enqueued_at": 1797360227.9320235
+ },
+ {
+  "job_id": "TLDR-1321w11",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PDF-PANEL-IMAGE.review.v5.lock",
+   "job_types/_claims/locks/PDF-SEG-CONTEXT.review.v4.lock",
+   "job_types/_claims/locks/PDF-SEG-DRAFT.review.v4.lock",
+   "job_types/_reviews/PDF-PANEL-IMAGE-ravi-r4.md",
+   "job_types/_reviews/PDF-SEG-CONTEXT-ravi-r4.md",
+   "job_types/_reviews/PDF-SEG-DRAFT-ravi-r4.md",
+   "jobs/ctx/TLDR-1321w11.md"
+  ],
+  "deletes": [],
+  "lines_added": 69,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "W11 deep reviews r4 PDF-SEG-CONTEXT v4 change, PDF-SEG-DRAFT v4 accept, PDF-PANEL-IMAGE v5 change",
+  "enqueued_at": 1797360237.9754
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1243-1215",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/69053.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-15 14:15 EST",
+  "enqueued_at": 1797360331.7211246
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0943-1215",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/68718.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 14:15 EST (62028)",
+  "enqueued_at": 1797360332.7375638
+ },
+ {
+  "job_id": "ESC-ALARM-TLDR-20261215-0938",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/68765.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 14:15 EST (62028)",
+  "enqueued_at": 1797360333.7395098
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1043-1215",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/68906.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 14:15 EST (62028)",
+  "enqueued_at": 1797360334.8078895
+ },
+ {
+  "job_id": "ESC-ALARM-R-760",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/69006.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to noema dl 2026-12-15 14:15 EST (62028)",
+  "enqueued_at": 1797360335.864304
+ }
+]

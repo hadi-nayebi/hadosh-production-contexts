@@ -3,7 +3,7 @@ type_id: AUD-MUSIC-FIND
 title: "Find one licensed music track that fits the brief and the runtime"
 group: asset
 subgroup: audio
-version: 8
+version: 9
 status: draft-for-review
 kind: atomic
 children: []
@@ -15,19 +15,19 @@ ready_when: "ASSET-PLAN instance DONE at the pinned plan sha with a row medium a
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
 do_not_pick_when: "no music brief in standards (STOP, missing standard); a registered approved track already fills this row"
 inputs: ["asset plan row", "audio standards{}", "target length from the video runtime: music_min_seconds..music_max_seconds"]
-output: "one track file under the asset folder plus a provenance file: source URL, author, licence name and URL, proof the licence allows a public non-commercial repo and a published video, duration_s matching the measured track duration, and why it fits the brief"
+output: "one audio-only track file under the asset folder plus a provenance file (source URL, author, licence name and URL, licence_proof and fit each at least 4 distinct words, duration_s matching the measured track duration) and a candidates file recording the three searched candidates (two rejected with reasons, one chosen whose source equals the provenance source_url)"
 estimated_minutes: 12
 size_bucket: 20
 kill_at_minutes: 40
 reviewer: "non-maker"
-review_method: "every deliverable command exits 0 (duration between music_min_seconds and music_max_seconds, signal, loudness, provenance with licence allow-list, host and duration_s compared with the measured track, note asset bound to the plan row and note source_host bound to the provenance source_url host); then a non-maker opens licence_url and confirms it permits this use, and judges fit to the plan row's mood; licence unclear = REJECTED. Reviewer-only, not checker-bound to the download: source_url host and author (the reviewer opens source_url and confirms the host is the actual download source and the author matches that page; a mismatch is REJECTED), fit, and ducking under voice (no voice mix exists in this job, so ducking is named reviewer-only here and is measured only at the mix, never claimed as proven by these checks); fit reason at least 4 distinct words (note check)."
+review_method: "every deliverable command exits 0 (audio-only streams video 0/audio 1/other 0, duration between music_min_seconds and music_max_seconds, signal, loudness, provenance with licence allow-list, host and duration_s compared with the measured track, provenance fit and licence_proof each at least 4 distinct words, candidates two distinct rejects plus one chosen tied to the provenance source_url, note asset bound to the plan row, note source_host bound to the provenance source_url host and note fit bound to the provenance fit); then a non-maker opens licence_url and confirms it permits this use, and judges fit to the plan row's mood; licence unclear = REJECTED. Reviewer-only, not checker-bound to the download: source_url host and author (the reviewer opens source_url and confirms the host is the actual download source and the author matches that page; a mismatch is REJECTED), fit quality beyond the word bound and the note/provenance tie, and ducking under voice (no voice mix exists in this job, so ducking is named reviewer-only here and is measured only at the mix, never claimed as proven by these checks)."
 film_or_system: film
 skills_to_load: []
 standards_groups: ["audio", "structure"]
-instance_fill: ["scope.asset", "target_files=[<track_file>, <provenance_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "resolve={asset_id=<plan row asset id for scope.asset>, track_file=<video assets dir>/audio/music/<asset_id>.<ext>, provenance_file=<video assets dir>/audio/music/<asset_id>.provenance.yaml, music_min_seconds=standards.audio.music_min_seconds, music_max_seconds=standards.audio.music_max_seconds, found_provenance_keys=standards.structure.found_provenance_keys, audio_min_mean_db=standards.audio.audio_min_mean_db, licence_allow=standards.structure.licence_allow, found_lufs_min=standards.audio.found_audio_lufs[0], found_lufs_max=standards.audio.found_audio_lufs[1], found_audio_tp_max=standards.audio.found_audio_tp_max, lead_inbox}"]
+instance_fill: ["scope.asset", "target_files=[<track_file>, <provenance_file>, <candidates_file>, plans/job_instances/<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "resolve={asset_id=<plan row asset id for scope.asset>, track_file=<video assets dir>/audio/music/<asset_id>.<ext>, provenance_file=<video assets dir>/audio/music/<asset_id>.provenance.yaml, candidates_file=<video assets dir>/audio/music/<asset_id>.candidates.md, music_min_seconds=standards.audio.music_min_seconds, music_max_seconds=standards.audio.music_max_seconds, found_provenance_keys=standards.structure.found_provenance_keys, audio_min_mean_db=standards.audio.audio_min_mean_db, licence_allow=standards.structure.licence_allow, found_lufs_min=standards.audio.found_audio_lufs[0], found_lufs_max=standards.audio.found_audio_lufs[1], found_audio_tp_max=standards.audio.found_audio_tp_max, lead_inbox}"]
 info_flow: "PDF->assets"
 compartment: video
-deliverables: [{"kind": "file", "path": "<track_file>", "check": "python3 plans/core/jobs/asset_checks.py duration <track_file> --min <music_min_seconds> --max <music_max_seconds>"}, {"kind": "file", "path": "<track_file>", "check": "python3 plans/core/jobs/asset_checks.py signal <track_file> --min-db <audio_min_mean_db>"}, {"kind": "file", "path": "<track_file>", "check": "python3 plans/core/jobs/asset_checks.py loudness <track_file> --lufs-min <found_lufs_min> --lufs-max <found_lufs_max> --tp-max <found_audio_tp_max>"}, {"kind": "file", "path": "<provenance_file>", "check": "python3 plans/core/jobs/asset_checks.py provenance <provenance_file> --require <found_provenance_keys> --licences <licence_allow> --track <track_file>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require asset,source_host,fit,result --words fit:4,result:3 --equal 'asset=<asset_id>' --source-host-from <provenance_file>"}]
+deliverables: [{"kind": "file", "path": "<track_file>", "check": "python3 plans/core/jobs/asset_checks.py streams <track_file> --video 0 --audio 1 --other 0"}, {"kind": "file", "path": "<track_file>", "check": "python3 plans/core/jobs/asset_checks.py duration <track_file> --min <music_min_seconds> --max <music_max_seconds>"}, {"kind": "file", "path": "<track_file>", "check": "python3 plans/core/jobs/asset_checks.py signal <track_file> --min-db <audio_min_mean_db>"}, {"kind": "file", "path": "<track_file>", "check": "python3 plans/core/jobs/asset_checks.py loudness <track_file> --lufs-min <found_lufs_min> --lufs-max <found_lufs_max> --tp-max <found_audio_tp_max>"}, {"kind": "file", "path": "<provenance_file>", "check": "python3 plans/core/jobs/asset_checks.py provenance <provenance_file> --require <found_provenance_keys> --licences <licence_allow> --track <track_file>"}, {"kind": "file", "path": "<provenance_file>", "check": "python3 plans/core/jobs/asset_checks.py min-words <provenance_file> --words fit:4,licence_proof:4"}, {"kind": "file", "path": "<candidates_file>", "check": "python3 plans/core/jobs/asset_checks.py candidates <candidates_file> --min 2 --chosen-source-from <provenance_file>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require asset,source_host,fit,result --words fit:4,result:3 --equal 'asset=<asset_id>' --source-host-from <provenance_file> --fit-from <provenance_file>"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -70,25 +70,27 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 3. Steps (stamp each step's start time in the job file)
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
-2. Search licensed libraries for 3 candidates matching mood and a length between music_min_seconds and music_max_seconds (5 min).
-3. Pick one inside that length (a track over music_max_seconds refuses: choose a shorter track, never submit the overlong one for a later trim); download; write provenance with licence URL and duration_s from the measured track (3 min).
-4. Run the checks; hand to ASSET-REGISTER (2 min).
+2. Search licensed libraries for 3 candidates matching mood and a length between music_min_seconds and music_max_seconds; record each in the candidates file as `candidate: <id> | source: <url> | reject: <reason, 3+ words>` for the two not picked (5 min).
+3. Pick one inside that length (a track over music_max_seconds refuses: choose a shorter track, never submit the overlong one for a later trim); download; write provenance with licence URL, duration_s from the measured track, and fit and licence_proof each at least 4 distinct words; add the `chosen: <id> | source: <provenance source_url> | fit: <reason>` line to the candidates file; the submit note's fit copies the provenance fit (3 min).
+4. Run the checks (audio-only streams first: a renamed video must refuse); hand to ASSET-REGISTER (2 min).
 5. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Commit touches exactly `target_files`; the JSON diff stays inside `target_paths`; no key added or removed.
+- track is audio-only: streams video 0, audio 1, other 0 (a renamed video refuses)
 - length between music_min_seconds and music_max_seconds (asserted, not printed)
-- provenance carries every found_provenance_keys value: licence name, URL and proof, author, source, fit; and duration_s compared with the measured track duration by provenance --track
-- note asset equals the plan row asset_id and note source_host equals the provenance source_url host (note --equal / --source-host-from), not merely present
-- fit reason written; source_url host, author, fit and ducking under voice are reviewer-only, not checker-proven
+- provenance carries every found_provenance_keys value: licence name, URL and proof, author, source, fit; duration_s compared with the measured track duration by provenance --track; fit and licence_proof each at least 4 distinct words (min-words), not presence-only
+- candidates file proves the three-candidate search: two distinct rejected candidates with reasons plus exactly one chosen whose source equals the provenance source_url (candidates --min 2 --chosen-source-from)
+- note asset equals the plan row asset_id, note source_host equals the provenance source_url host and note fit equals the provenance fit (note --equal / --source-host-from / --fit-from), not merely present
+- source_url host, author, fit quality and ducking under voice are reviewer-only, not checker-proven
 - integrated loudness and true peak inside the found-audio standards
 
 ## 5. Report + git stamp
 Subject: `<instance_id> music track found`
-Trailers: `Job-Type: AUD-MUSIC-FIND@v8` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: AUD-MUSIC-FIND@v9` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.
 - Kill at 40 min from claim: stop, never merge partial work; OPS-QUEUE-REPAIR finds the step and cause, something changes, then reactivate (never unchanged). Killed twice → ESCALATED.
 - Review no → REJECTED, `<id>-R` for a different worker. Second failure → ESCALATED (type vs input).
-- No candidate with a clear licence in the time box: SUBMIT the three candidates and why each failed, never a doubtful track.
+- No candidate with a clear licence in the time box: `lifecycle: FAILED` with cause no-candidate, never a doubtful track and never SUBMITTED without one; seal only the candidates file (the three searched candidates as distinct `candidate:` reject lines, no chosen line) and the lead note, proven by `python3 plans/core/jobs/asset_checks.py candidates <candidates_file> --min 3 --no-chosen` exit 0; the track and provenance deliverables are not required on FAILED, and the lead re-plans the row.
