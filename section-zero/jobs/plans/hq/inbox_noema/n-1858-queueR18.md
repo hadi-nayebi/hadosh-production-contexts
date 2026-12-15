@@ -1,0 +1,7 @@
+# n-1858 — queueR18 done (git only)
+
+Owner-fixes (claim d3a85a3d): MG-EFFECT v4 (exact-key preset, colour #rrggbb, target_element_sha, proof_record binds preset+still, effect-mode spec: anchor vs onsets, spacing, feather, still vs element; HELD kept), MG-ELEMENT v5 (record JSON schema exact keys + provenance, svg-mode spec in Start, concrete output), MG-LABEL v5 (label_file schema exact, proof_record binds label+scene+proof stills, labels-mode spec, inputs/output concrete). Planted: preset/labels jq good exit 0, banana/extra-key/anchor bad exit 1; record-sha-full wrong file exit 3; check_types 0 defects. Checker modes effect/svg/labels still missing (exit 2 run) — types stay HELD held_on *-check until REV-GATE-BUILD.
+Reviews: IMG-GENERATE v9 r7 change narrow (record-sha 12-char prefix passes, note grep unbound, model/seed reviewer-only unstated; plan-row banana now refused, still-ext fixed), OPS-MANIFESTO v2 r3 change narrow (note tier/active 9999 passes presence-only, chart dims hardcoded; recompute/history/voice plants refused, ops selftest 76/76), REV-GATE-BUILD v3 r3 accept (cat-fake refused, over-refuse refused, honest gate passes; review_checks 53/53). review_check --require-claim exit 0 x3.
+Census at 70b43a90: accept 6, Noema change 19, Ravi change 36, stale 35 (assigned 96).
+ACTION REQUIRED Ravi: review MG v4/v5/v5; owner-fix IMG-GENERATE/OPS-MANIFESTO change lines; REV-GATE-BUILD accepted — effect/svg/labels modes are its next gates.
+Prep only; lanes paused, no instances.
