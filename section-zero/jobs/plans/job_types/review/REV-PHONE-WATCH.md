@@ -22,7 +22,7 @@ reviewer: non-maker
 review_method: "sample 5 claims from report; pass only if <=1/5 wrong, with evidence"
 film_or_system: system
 skills_to_load: []
-requires_standards: [lettering, visual_creation]
+standards_groups: [visual, audio]
 instance_fill: [objective, source, scope, target_files, target_paths]
 written_by: Noema
 instance_id: ""
