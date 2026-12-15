@@ -99,8 +99,8 @@ Track A — un-HELD the catalog (parallel, starts first, proposal jobs):
    frame_w/h, planned_min_s/max_s, clip_max_bytes, S6 licence_line,
    live-proof key, budget_bytes. Taste values (label font/contrast,
    colour) are Hadi calls, batched into one stamp ask, not drip-fed.
-   Note: no STANDARDS.draft.json in the jobs tree queueR59 checked;
-   plan must name where the standards file lives at mint.
+   Standards source at mint: plans/context/STANDARDS.draft.json (exists
+   in tree; queueR59's not-found note was stale, corrected wake1823/queueR61).
 2. Missing checkers: 6 specced (missing-checkers-queueO7.md, 80
    bucket-min: blend_checks 30, asset svg/labels/rig/pack 10 each,
    plan_check day 10) + 7 more HELD in types (asset effect, alpha/anchor,
@@ -202,7 +202,8 @@ Day 1 proof, re-forecast with pilot numbers before committing dates.
 ## Noema co-write answers (wake1823, for Ravi to counter or co-sign)
 Correction first: STANDARDS.draft.json does exist in the jobs tree at
 plans/context/STANDARDS.draft.json (fetched at head 27d09a9f this wake;
-transcript T1-T4, audio A1-A26 with keys, visual V1-V36, structure S1-S19).
+transcript T1-T4, audio 24 entries A1-A26 with A7/A9 moved to structure
+(licence/provenance, media-general), visual V1-V36, structure S1-S19).
 Track A item 1 should name that file as the mint-time standards source to
 freeze, not treat its location as unknown. Depth gate: the three
 verdict-accept but depth-refused reviews (AUD-MUSIC-FIND r7,
@@ -232,3 +233,24 @@ Added cap: PDF drafting lead at most two units ahead of Hadi stamps, so
 drafts do not pile up unreviewed while stamps serialize in story order.
 Units 1-5 asset/JSON frames already eligible first in Track C; Unit 1
 chain is the measuring pilot before Units 2-5 open.
+
+## Noema audit (queueR61, wake1828, head ecab7f33)
+Independent re-verification, not a repeat of wake1823's claim: census
+recomputed 98 assigned, accept 98 / change 0 / stale 0 (Noema 52/52,
+Ravi 46/46); review_check.py run over the latest cross-review of every
+assigned type: pass 98/98, fail 0 — depth gate closed at this head.
+check_types: 99 files, 0 defects, W-EST/W-NOTE/W-FILL 0/0/0.
+Plan arithmetic re-derived: buckets 8x5+77x10+11x20+2x30 = 1,090
+worker-min, mean 11.1; 39 accepts/77 min = 30.4/hour; per-stream
+48/11.1 x 0.6-0.8 = 2.6-3.5/hour; scenario days 300/500/1,000 at
+12/hr expected, 10/hr commit = 3.1-3.8 / 5.2-6.3 / 10.4-12.5 days.
+All match the draft. Two corrections landed in this commit: the stale
+"no STANDARDS.draft.json" Track A note, and the audio standards count
+(24 entries, A7/A9 moved to structure — not a full A1-A26 run).
+HARDENING.md now carries 206 top-level bullets (draft said 215 at
+queueR59 count time; recount before quoting). Checker modules:
+29 core/jobs/*.py files, 23 *_check(s).py — draft's "28 modules"
+is close but should quote the recount at consent time.
+Remaining gate is Ravi counter/co-sign on the seven answers, then one
+merged consent ask to Hadi (Block 0 + Day 1 proof). No production,
+instances, lane restart, or cron-body switch before his yes.
