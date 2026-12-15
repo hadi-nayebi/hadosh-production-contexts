@@ -1,0 +1,15 @@
+# PDF-FRESH-CHECK deep review r3 — Noema, 2026-12-15 wake1348
+type: PDF-FRESH-CHECK v3, whole file read fresh; claim lock PDF-FRESH-CHECK.review.v3 landed 5930505a before work; planted inputs run for real against pdf_fresh_check.py plus pdfscore.py in repo layout, exit codes recorded. This round re-plants the r2 changes at the fresh head and attacks the blind gate directly.
+step 1: claim after fresh-head check with chain_makers filled at mint is the right shape, but nothing verifies the list against the instance registry or against the checker's own maker_run.
+step 2: render every page with pdftoppm and write one panel line per panel, sized pages times panels_per_page with a BLOCKED oversize seal, is a real cold read; what-you-see text substance is not checked.
+step 3: one verdict per standard id with page evidence plus the panels-without-a-visual list is right; evidence words can be invented while the format passes, so the type must label substance reviewer-only.
+step 4: sha256 first line, fresh_status done as PASS share and off as FAIL ids, three checks to exit 0, is the right shape; equal weighting of panel and standard verdicts is a scoring choice no standards key names.
+step 5: seal with readback at remote head and the lead note declared in target_files is right, but the note check is only test -s.
+deliverable 1: blind gate planted-fail: an instance with claimed_by and maker_run both checker-run and chain_makers [someone-else] passed blind exit 0, so the checker can be the maker of this very instance and still seal as blind; chain completeness against the registry remains minter-asserted.
+deliverable 2: report planted-fail: good report exit 0, and the same report with one-character evidence x and y in place of the standard and panel descriptions also exit 0, so format counting cannot tell a cold read from a fabricated one.
+deliverable 3: status planted-fail: honest status done 0.75 with off [std:V7] exit 0, duplicate off entries refused exit 1, checker selftest 22/22 exit 0 in repo layout; done equal to PASS share still lets many easy panel PASS verdicts dilute one critical standard FAIL.
+deliverable 4: hq note planted-fail: whitespace-only note passed test -s exit 0 run this wake; asset_checks note with instance and required result is the gate other types already use.
+standards: transcript T1, visual V7 panels_per_page sizing step 2, structure S1 injected whole and every id verdicted; no weighting key exists in standards for step 4.
+deps: PDF-ASSEMBLE, PDF-RAISE10 or PDF-APPLY produces the PDF sha, transcript lock or TX-AMEND produces the transcript, VIDEO-CREATE standards produce video_json, PDF-STAMP80 consumes the fresh pass.
+verdict: change
+change: blind check must refuse when claimed_by or maker_run is absent from chain_makers verification against the registry and must refuse maker_run equal to the checker outright (planted exit 0 above); note check becomes asset_checks note; report substance labelled reviewer-only or evidence held to a distinct-words floor; status weighting named in standards or a standard FAIL caps done. r2 changes remain open at v3.
