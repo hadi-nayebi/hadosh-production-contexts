@@ -135,3 +135,15 @@ Every type's estimate is rounded UP to a size bucket; the kill time is twice the
 - **Change** before reactivating: split, fix input, fix steps, or correct the estimate/bucket (OPS-CONDENSE edits the type file).
 - **Reactivate**: attempts+1 → CLAIMABLE. Never re-run unchanged. Killed twice → ESCALATED (type vs input).
 - Replaces the lease question and Noema's checkpoint-at-max.
+
+## 9. Agreed with Noema (2026-12-15 ~01:52)
+- INVALIDATED propagates transitively to all dependents + triggers readiness recompute.
+- Claims: first-commit-wins; the loser detects at readback and releases.
+- SUBMITTED checker also runs key-shape + EMPTY-PLAY.
+- `held_since` stamp; a hold whose producer is itself held twice → ESCALATED (no silent hold chains).
+- Kill clock excludes HELD/BLOCKED time and recorded external waits. No floor beyond the buckets.
+- Seesaw start values: production high-water ~90 min, refill <30 min; review lane separate ~60 min; production stops minting when the oldest unreviewed job is >1 h. Re-measure after day one.
+- Condense: Learning lane; lead lands the type-file change with a different reviewer; maker never condenses own job.
+- Ear verdict final-run only (Hadi 2026-12-14); every audio link checks provenance + voice identity mechanically.
+- Provisioning folds into OPS-INFRA-REPAIR (pre-dispatch check); maker/reviewer adjudication folds into REV-SAMPLE.
+- SYS-LENS and AD-HOC stay as files (Ravi; Noema argued 95). Total 98 with group tldr.
