@@ -101,6 +101,12 @@ def names_from_tree(path, lead):
     with open(path) as f:
         data = json.load(f)
     entries = data.get("entries", data.get("tree", [])) if isinstance(data, dict) else data
+    # wake1748: the API tree dump streams actually save is
+    # {"head": ..., "tree": {"sha": ..., "tree": [entries]}} — the
+    # nested GitHub shape refused exit 2 and forced a names-file
+    # workaround. Unwrap one dict level; a non-list still refuses.
+    if isinstance(entries, dict):
+        entries = entries.get("tree", entries.get("entries", []))
     if not isinstance(entries, list):
         raise ValueError("tree file: no entries/tree list")
     marker = f"/hq/inbox_{lead}/"
@@ -213,6 +219,13 @@ def selftest():
                           "--tree-file": tree}) == 0
                  and run("noema", "queueR54", names_from_tree(tree, "noema"))
                  == (0, "plans/hq/inbox_noema/n-1905-queueR54.md")),
+                ("CLI nested GitHub tree shape -> n-1905 (wake1748)",
+                 (lambda nt: run("noema", "wake1748", names_from_tree(nt, "noema"))
+                  == (0, "plans/hq/inbox_noema/n-1905-wake1748.md"))(
+                     (lambda f: (json.dump({"head": "abc", "tree": {"sha": "x", "tree": [
+                         {"path": "section-zero/jobs/plans/hq/inbox_noema/n-1904-queueR53.md"},
+                         {"path": "section-zero/jobs/plans/hq/inbox_ravi/r-9999.md"}]}}, f),
+                         f.close(), f.name)[2])(open(os.path.join(d, "nested.json"), "w")))),
                 ("CLI --names-file -> r-844 path",
                  reserve({"--lead": "ravi", "--slug": "reply",
                           "--names-file": names}) == 0
