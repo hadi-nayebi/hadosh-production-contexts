@@ -1,0 +1,294 @@
+[
+ {
+  "job_id": "CTXREV-2143-1214",
+  "author": "ravi",
+  "files": [
+   "context/B068.1.md",
+   "context/reports/CTXREV-2143-1214.md",
+   "context/reports/REVIEW-ESC-ALARM-REVIEWS-ORCH-20261214-1913.md",
+   "context/reports/REVIEW-FILM-PLAYER-ARROWSET-2100.md",
+   "context/reports/REVIEW-GATE-ESC-ALARM-REOWN-2112.md",
+   "context/reports/REVIEW-GATE-JOBVIEWS-GHOST-2112.md",
+   "context/reports/REVIEW-TEAMWORK-APPLIED-2127.md",
+   "jobs/ctx/60706.md",
+   "jobs/ctx/61807.md",
+   "jobs/ctx/62028.md",
+   "jobs/ctx/62075.md",
+   "jobs/ctx/62752.md",
+   "jobs/ctx/62880.md"
+  ],
+  "lines_added": 213,
+  "lines_removed": 39,
+  "beat_bytes": {
+   "B068.1.md": [
+    13945,
+    14507
+   ],
+   "CTXREV-2143-1214.md": [
+    0,
+    898
+   ],
+   "REVIEW-ESC-ALARM-REVIEWS-ORCH-20261214-1913.md": [
+    0,
+    800
+   ],
+   "REVIEW-FILM-PLAYER-ARROWSET-2100.md": [
+    0,
+    924
+   ],
+   "REVIEW-GATE-ESC-ALARM-REOWN-2112.md": [
+    0,
+    741
+   ],
+   "REVIEW-GATE-JOBVIEWS-GHOST-2112.md": [
+    0,
+    822
+   ],
+   "REVIEW-TEAMWORK-APPLIED-2127.md": [
+    0,
+    750
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: 62202 REF refill U11/U01, U07 OFF panels recomposed, 5 reviews eff-yes, lessons L-872/873, CTX_RUN gap-picks"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review effective yes: REF U11 ok89/mis7 U01 ok44/mis1/miss9 checker0 both, U07 7 panels present PDF owed disclosed, plan-ready120/217 gen21:44, L-872/873 applied, 5 reviews done",
+  "enqueued_at": 1797303322.7524679
+ },
+ {
+  "job_id": "ESC-ALARM-REVIEWS-REC-20261214-1543",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/63202.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-14 22:27 EST",
+  "enqueued_at": 1797303495.8238204
+ },
+ {
+  "job_id": "ESC-CLAIMED-PASTDL-ESC-ALARM-TEAMWORK-20261214-1949",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/63249.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-14 22:27 EST",
+  "enqueued_at": 1797303497.4820008
+ },
+ {
+  "job_id": "ESC-CLAIMED-PASTDL-ESC-ALARM-R-658",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/63302.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane noema dl 2026-12-14 22:27 EST",
+  "enqueued_at": 1797303499.5867524
+ },
+ {
+  "job_id": "ESC-CLAIMED-PASTDL-ESC-ALARM-LIAISON-ESC-1943-1214",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/63349.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-14 22:27 EST",
+  "enqueued_at": 1797303500.8897982
+ },
+ {
+  "job_id": "ESC-CLAIMED-PASTDL-ESC-ALARM-TLDR-20261214-1940",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/63396.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-14 22:27 EST",
+  "enqueued_at": 1797303501.9131346
+ },
+ {
+  "job_id": "ESC-CLAIMED-PASTDL-ESC-ALARM-REVIEWS-REC-20261214-1913",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/63443.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-14 22:27 EST",
+  "enqueued_at": 1797303502.962304
+ },
+ {
+  "job_id": "ESC-CLAIMED-PASTDL-ESC-ALARM-LIAISON-ESC-2045-N1610",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/63866.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-14 22:27 EST",
+  "enqueued_at": 1797303507.0593963
+ },
+ {
+  "job_id": "ESC-CLAIMED-PASTDL-ESC-ALARM-DASH-FLAG-20261214-2044-2",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/63913.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane dispatcher dl 2026-12-14 22:27 EST",
+  "enqueued_at": 1797303508.1028764
+ },
+ {
+  "job_id": "ESC-CLAIMED-PASTDL-ESC-ALARM-TLDR-20261214-2032",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/63960.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-14 22:27 EST",
+  "enqueued_at": 1797303509.2529593
+ },
+ {
+  "job_id": "ATOM-B071-1-V",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B071-1-V.md",
+   "jobs/ctx/62840.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "ATOM-B071-1-V.md": [
+    0,
+    789
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "verify 32724 effective yes: spool landed 413b6db rem=spool sha, validators 0 new, 390px still + identity pair",
+  "enqueued_at": 1797303511.403711
+ },
+ {
+  "job_id": "CAPTION-HOLD-B052-1",
+  "author": "ravi",
+  "files": [
+   "context/reports/CAPTION-HOLD-B052-1.md",
+   "jobs/ctx/18812.md"
+  ],
+  "lines_added": 58,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "CAPTION-HOLD-B052-1.md": [
+    6987,
+    10318
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "spec.words enqueued spool 1797303540356; Keep caption 363.451->366.241, 0 words in 3.0s hold; measured report",
+  "enqueued_at": 1797303674.554917
+ },
+ {
+  "job_id": "SYNC-MERGE-2202",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/53088.md",
+   "jobs/ctx/59567.md",
+   "jobs/ctx/60324.md",
+   "jobs/ctx/60465.md",
+   "jobs/ctx/60518.md",
+   "jobs/ctx/60565.md",
+   "jobs/ctx/60612.md",
+   "jobs/ctx/60659.md",
+   "jobs/ctx/60753.md",
+   "jobs/ctx/60800.md",
+   "jobs/ctx/60847.md",
+   "jobs/ctx/60894.md",
+   "jobs/ctx/60941.md",
+   "jobs/ctx/60988.md",
+   "jobs/ctx/61035.md",
+   "jobs/ctx/61082.md",
+   "jobs/ctx/62289.md",
+   "jobs/ctx/62336.md",
+   "jobs/ctx/62383.md",
+   "jobs/ctx/62430.md",
+   "jobs/ctx/62524.md",
+   "jobs/ctx/62571.md",
+   "jobs/ctx/62618.md",
+   "jobs/ctx/62665.md",
+   "jobs/ctx/62927.md",
+   "jobs/ctx/62974.md"
+  ],
+  "lines_added": 178,
+  "lines_removed": 75,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 26 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2202",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 1480,
+  "lines_removed": 765,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

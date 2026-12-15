@@ -89,3 +89,55 @@ copy matching rem is on disk, land the ready timings above (re-derive if
 layout moved) via stage_writer --base-from that tree, spool!=base checked.
 
 STATS new_items=1 sourced_items=4 events_added=0 gaps_closed=0 duplicates=0 playbook_defects=0 json_writes=0 plan_ready=no
+
+## Landed 2026-12-14 21:52 EST (dispatcher claim, row 18812) — spec.words enqueued
+
+Audio is no longer a gate (Hadi 2026-12-14 13:04/13:13), and a base-correct
+two-file fix now exists, so the fix landed via stage_writer instead of
+blocking again. Note the structure moved since the 02:20 re-check: B052.1's
+beat/clip live in `system/scenes/section-zero/b051-055.json` (not unit-05),
+and the root had no `words` key at all.
+
+Measured on current staging (head 9f340970ec0f777f9c8d62c69d70c8aaf732248b,
+queue 0 at enqueue; pristine copies in work/61807/root matching rem blobs
+root 9eecf8c7c02a53b338e81ca02dc3f2fe44775b24,
+b051-055 f37a395626d904e901b400c98573de7ed291afc2; merged spec via
+scene_include.load + scene_sequence.resolve):
+
+- Beat B052.1 film 362.241129–372.656962 s; clip voice-b052.1
+  362.491129–372.456962 s (9.965833 s, at 0.25 beat-local).
+- Take B052.1_ravi.wav sha256 6514b5a3… (matches asset), ffprobe 9.965833 s,
+  ffmpeg silencedetect (-35 dB, d=0.05): hold silence in-take
+  0.750104–3.750125 s (3.000021 s) = film 363.241233–366.241254 s.
+- Before: no spec.words, so live.js captions() length-spread over the whole
+  clip: "Keep" captioned 363.450802 s, 2.790 s before speech resumes
+  (366.241254 s), inside the hold; 8 words fell in the hold.
+- Fix (two files, nothing else changed; JSON round-trip indent=1 exact):
+  b051-055.json gains top-level `words` = {_note, "B052.1": [24 words]},
+  root gains `"words": {"$include": ["section-zero/b051-055.json#/words"]}`.
+  Word times = the captions() word-length spread applied per speech
+  segment: "Look closer." over 362.491129–363.241233, the rest over
+  366.241254–372.456962. "Look" 362.491129, "closer." ends 363.241233,
+  "Keep" 366.241254–366.495996 (= speech restart), "away." ends 372.456962.
+  Absolute film seconds (spec.words format): the _note in the JSON says
+  re-derive if B052.1 or any earlier beat is re-timed.
+- Verified on the edited tree (work/18812/valtree): merged spec.words keys
+  [_note, B052.1], 24/24 words inside the clip, 0 word intervals intersect
+  the hold, beat/clip times unchanged. tools/validate_scene.py crashes
+  identically before and after (pre-existing KeyError 'layer', unrelated);
+  no new validator finding from this change.
+- Enqueued: stage_writer spool 1797303540356-CAPTION-HOLD-B052-1, 2 files,
+  --base-from work/61807/root (pristine), spool != base both files
+  (root spool 26a045c8d6c2dc4e0030e4de4a5a169d9fc32947 vs base 9eecf8c7…;
+  b051-055 spool 5a3b0114e5e9006c8040a562b3751d944e47ca60 vs base
+  f37a3956…). Queue 1 after enqueue; staging writer lands it in its next
+  batch. No GitHub, no live edit. Ear/phone check still Ravi/Hadi at the
+  live move.
+
+STATS new_items=1 sourced_items=5 events_added=0 gaps_closed=1 duplicates=0 playbook_defects=0 json_writes=2 plan_ready=no
+
+consumer-check: python3 -c "import sys; sys.path.insert(0,'work/18812/valtree/system/capture'); import scene_include; s=scene_include.load('work/18812/valtree/system/scenes/section-zero-b001-035.final.json'); w=s['words']['B052.1']; print(len(w), w[2], sum(1 for x in w if x['t']<366.241254 and x['end']>363.241233))"
+24 {'word': 'Keep', 't': 366.241254, 'end': 366.495996} 0
+
+consumer-check: python3 work/18812/check_words.py
+24 {'word': 'Keep', 't': 366.241254, 'end': 366.495996} words-in-hold 0
