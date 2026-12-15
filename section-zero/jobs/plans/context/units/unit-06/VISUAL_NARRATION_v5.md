@@ -66,3 +66,24 @@ v5 NEW VISUAL (C10): closer still; the 13 house arrows spread around the thick w
 
 ## CARRY IN / CARRY OUT — B056 to B066
 Carry in (P1): approved Unit 5 v7 end state exactly — second-photograph pattern, 13 cream boat tags, ghosted local-origin marker, warm-white average and boatness tag, history card relabelling to age on the spoken word; nothing fades in. Carry out (P20 to Unit 7 B066): 13 thin gold house arrows around their thick warm-white average, camera pushed in along the house arrow, marker/tag look unchanged; Unit 7 opens inside the cluster and inherits arrow set, colours, marker look and camera.
+
+## AMENDMENT 2026-12-14 19:46 EST — cumulative slot pulls (rows 58986 + 59313, CTXREV-1943)
+Supersedes the P8–P10 single-pull staging above (one pull landing all three at once) and the "two random selections" regroup in HADI_FEEDBACK_20261214-1920.md item 4. Source: HADI_FEEDBACK_20261214-1933.md item 1 (cumulative discovery) + HADI_FEEDBACK_20261214-1920.md items 2,3,5,6. Locked transcript unchanged (TRANSCRIPT_LOCKED.md B059.1/B060).
+
+Visual story, B059.1 → B060: on "So let's choose a different three" the slot machine is already closer than the v5 P8 staging, sitting right-of-centre inside a soft portal halo — we are still in the void, imagining it; the halo is a separate asset, never a room. The camera pushes in slowly toward the machine across the whole stretch so the reel words read at phone size, while the thirteen arrows stay visible left of it. Each lever pull discovers ONE axis and keeps it. Pull 1 lands **price** plus two other property words: the price reel word takes the X-axis colour, a "price" label appears on that axis, and the arrow tips only partly separate — still visibly tangled on the two undiscovered axes. Pull 2 keeps price (reel, colour and axis label all stay locked) and lands **carrying** plus one other word: carrying takes the Y-axis colour and label, and the tips separate further, purpose bundles starting to be guessable but not yet clean. Pull 3 keeps price and carrying and lands **time aboard** (Z-axis colour + label): now the three that separate the boats best are on the axes, the arrows are seen pointing apart, and on B060's second sentence the tips regroup into the four purpose bundles of P10 (Patrol blue, Sport pink, Transport green, two yellow Staying-aboard). Reel words are big, raised, and coloured to match their axis; the two non-landing words on each pull stay dim and uncoloured so "discovered and kept" reads by colour alone. Arrows regroup in real 3D directions at every pull (never the flat pastel half-fan of slot-camera1).
+
+Why it works: discovery is cumulative, so the viewer watches separation improve as each right dimension is added — the picture proves "looking through the right dimensions, the arrows point apart" instead of asserting it in one jump. Keeping a landed axis coloured and labelled across later pulls makes "kept" visible without a word of narration, and the push-in plus halo keep the machine an imagined instrument inside the void, not a new location.
+
+### Timing table (row 59313) — beat-relative, because B059.1 has no clock window yet
+Measured anchors: CLOCK_TABLE.md — B059 speech 382.87–388.85, B060 window 389.35–396.06 with the PRE-LOCK take (AUDIO OWED), B059.1 "(none: new beat, row 10372) (no take)". The v5 panel times P8 389.4–391.4 / P9 389.6–392.6 overlap, so they cannot both be screen times; the table below is relative to B059.1 speech start (t=0) and the insertion shifts B060 later. Speech estimates at the locked-transcript rate (~5.0 syl/s, TRANSCRIPT_LOCKED.md): B059.1 line 8 syl ≈ 1.6 s; B060 sentence 1 = P9's 3.0 s; sentence 2 regroup = P10's 2.6 s.
+
+| segment | t (s) | dur (s) | what moves |
+|---|---|---|---|
+| B059.1 line | 0.0–1.6 | 1.6 | machine closer in halo, push-in starts |
+| pull 1 | 1.6–3.0 | 1.4 | lever 0.3 + spin 0.7 + land price+2 / part-separate 0.4 |
+| pull 2 | 3.0–4.4 | 1.4 | price kept; carrying+1 lands, better separation |
+| pull 3 | 4.4–5.8 | 1.4 | price+carrying kept; time aboard lands, arrows point apart |
+| B060 s1 | 5.8–8.8 | 3.0 | three names spoken over locked reels/labels, push-in completes |
+| B060 s2 | 8.8–11.4 | 2.6 | regroup into four purpose bundles (P10), hold |
+
+Check: pulls 1.4+1.4+1.4 = 4.2 s silent dial time vs the ~2 s dial window in the locked B059.1 line — cumulative discovery does NOT fit 2 s at readable speed (0.67 s/pull cannot show spin, land and regroup). PLAN decides (revertible): extend the B059.1 silent window by +2.2 s (runtime is a ~20:00 target, not a hard limit; logged here per RUNTIME_BUDGET) rather than compress pulls below readability. Animation sum pulls+regroup = 6.8 s ≤ 11.4 s stretch. If Hadi rejects +2.2 s, the fallback is pulls overlapping B060 s1's naming, which weakens "discover then name" — his call at the Unit 6 checkpoint, not a blocker for building the asset.

@@ -4,11 +4,11 @@ row: B072-PICTURE-NODES
 beat: "B072"
 family: EXEC-ATOM
 stage: execute
-status: claimed
+status: done-unreviewed
 claimed_by: dispatcher
 owner: ravi
 lane: dispatcher
-updated: "2026-12-14 19:43 EST"
+updated: "2026-12-14 19:48 EST"
 attempts: 0
 tier: T1
 gate: AUDIO-BASE-100
@@ -20,10 +20,12 @@ depends_on: "row 52967 output (C3-MIGRATE-U07 lands system/scenes/section-zero/u
 waiting_for: "row 52967 owner dispatcher: C3-MIGRATE-U07 must land unit-07 compartment first (NOEMA-QUEUE-CLEAN-1702)"
 ---
 
-pending 2026-12-14 13:03 EST B072-PICTURE-NODES: minted by dispatcher takeover check of row 9936 ATOM-B072-1-X. Evidence: staging b072-075a.json blob 72921e4a66574bdbd635d36453ca53dd738deb2d (head b7b3f19f) B072 = skel-cap-b072 + label-house-b072 + label-boatness-b072 only, skeleton maturity, no picture nodes, no cues/signals. Locked B072 narration: "From here, boats and houses trace back to one origin." (Unit 5 approved). Row 9936 (pulses) is parked waiting_for this gate; its 4-pulse plan must also be re-planned to locked words boats/houses/origin before EXEC. Background row ATOM-B072-2-X (32644) is separate, parked AUDIO-BASE-100.
+done-partial 8 EST B072-PICTURE-NODES
 Done-when: picture nodes above landed on staging (spool!=base, validators 0 errors, ?t=B072 still), then flip done-unreviewed and un-park 9936 after pulse re-plan. Never GitHub, never live branch.
 
 - NOEMA-QUEUE-CLEAN-1702 2026-12-14 17:05 EST: retargeted 'system/scenes/section-zero/b072-075a.json (muse/sz-next)' -> plans/context/compartments/unit-07.json beat B072 (compartments/3 one file per unit, Hadi 2026-12-14 14:12; stretch files are wrong targets). Intent unchanged. Held behind row 52967 C3-MIGRATE-U07 (compartment file does not exist yet). STALE? flag was false-positive: cited done ATOM-B072-1 is a different layer/atom on the same target+beat; this row's work is not in the file (checked row bodies 2026-12-14 17:05 EST).
 - NOEMA-QUEUE-CLEAN-1702 correction: target is the staging unit compartment file system/scenes/section-zero/unit-07.json (where C3-MIGRATE lands it via stage_writer; plans/context/compartments/ is the landed mirror for U01/02/03/05 only, compartments.config.json). Previous note's path superseded.
 
 - 2026-12-14 19:43 EST reassigned noema -> dispatcher (owner ravi): Noema n-1601 (19:25 EST) — her VM has no polish worktree or stage spool, build gate unreachable there (verified at fresh head). Claimed by dispatcher same run; dependency 52967 C3-MIGRATE-U07 is done, staging unit-07.json blob 33560012 == local compartments mirror.
+
+- done-unreviewed 2026-12-14 19:48 EST dispatcher: B072 gains 4 picture nodes in staging unit-07.json (base blob 33560012 == local compartments mirror): boat-bundle@B072 from 0.588 (word boats), house-shaft-bundle@B072 from 1.088 (houses), common-origin@B072 from 2.148 (one origin, grow/halo), trace-to-origin@B072 from 1.288 (trace back, draw); all beat-local, voice_end+0.2, src = unit-07 TRANSCRIPT_LOCKED#B072 + VISUAL_NARRATION_v4 P15. Checks: scene_load exit 0, B072 nodes group:4 (pristine 0), MAPPED duration unchanged 79.4749; check_all 14/14 units 0 findings edited == pristine; validator 14e/14w edited == pristine (first enqueue had 1 new layer-order error, fixed by reorder + second enqueue). Stage queue: 1797295488146-B072-PICTURE-NODES (spool 5b551e12 != base 33560012) + 1797295506668-B072-PICTURE-NODES (order fix, base 5b551e12); queued, not yet landed at write time. Independent review spawned.

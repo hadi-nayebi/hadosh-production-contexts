@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""time_of_day.py: hourly TIME OF DAY section for the manifesto (Hadi 2026-12-14 19:39).
+
+Step 0  python3 hq/time_of_day.py anchor-sql   -> prints a db-tool SELECT; run it, take its `seq` (S).
+Step 1  python3 hq/time_of_day.py sql --seq S --page N   -> prints a db-tool SELECT (turns of Ravi-main since
+        today 08:00 EST, 100 per page, page 0,1,2… until a page returns <100 rows).
+        Run each with the db tool and save the JSON result to $G/time_audit/day_pN.json.
+Step 2  python3 hq/time_of_day.py report [--pages $G/time_audit/day_p*.json]
+        -> appends 'Last hour' + 'Day 08:00→now' blocks to hq/TIME_LEDGER.md (history, never
+        overwritten) + TIME_LEDGER_HISTORY.jsonl, and prints the short manifesto section.
+Classification = time_audit.py rules (unchanged). Main-chat wall clock only; workers are parallel.
+"""
+import sys, os, glob, json, subprocess
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import time_audit as ta
+TZ = ZoneInfo("America/New_York")
+AGENT = "8b453bfa-0d92-41e4-b99d-d16f7f710d59"
+G = os.path.expanduser("~/workspace/goals/section-zero-polish-through-language-space/hidden_files/time_audit")
+SQL = open(os.path.expanduser("~/workspace/goals/section-zero-polish-through-language-space/tldr/dash/time_turns.sql")).read()
+
+
+def day_start():
+    n = datetime.now(TZ); s = n.replace(hour=8, minute=0, second=0, microsecond=0)
+    return s if n >= s else s - timedelta(days=1)
+
+
+ANCHOR = os.path.join(G, "anchor_seq")
+
+
+def utc_start():
+    return day_start().astimezone(ZoneInfo("UTC")).strftime("%Y-%m-%d %H:%M:%S+00")
+
+
+def anchor_sql():
+    last = int(open(ANCHOR).read().strip()) if os.path.exists(ANCHOR) else 18471
+    return (f"SELECT seq, created_at FROM agent.context_items WHERE agent_id='{AGENT}' AND seq >= {last} "
+            f"AND created_at >= '{utc_start()}' ORDER BY seq LIMIT 1")
+
+
+def sql(page, seq):
+    # a seq floor is required: without it the db tool times out (3 s statement limit)
+    os.makedirs(G, exist_ok=True); open(ANCHOR, "w").write(str(seq))
+    q = SQL.replace("AND seq >= 18471 AND seq < 999999999 AND created_at >= '2026-12-14 13:00:00+00'",
+                    f"AND seq >= {seq} AND seq < 999999999 AND created_at >= '{utc_start()}'")
+    assert "AND seq >= 18471 AND seq < 999999999 AND created_at >= '2026-12-14 13:00:00+00'" in SQL, "time_turns.sql anchor changed"
+    for a, b in (("'g'), 400) AS trigger_text", "'g'), 250) AS trigger_text"), ("'g'), 400) AS reply_text", "'g'), 250) AS reply_text"),
+                 ("'g'), 500) AS trigger_body", "'g'), 250) AS trigger_body")):
+        q = q.replace(a, b)
+    q = q.replace("LIMIT 200", "LIMIT 100")
+    return q.replace("WHERE tu.turn_no BETWEEN 0 AND 100000", f"WHERE tu.turn_no BETWEEN {page*100} AND {page*100+99}")
+
+
+def report(pages, tag="manifesto"):
+    rows = ta.load_rows(pages)
+    now = datetime.now(TZ)
+    now_s = now.strftime("%Y-%m-%d %H:%M"); hr_s = (now - timedelta(hours=1)).strftime("%Y-%m-%d %H:%M")
+    turns = ta.classify(rows, [])
+    md = os.path.join(HERE, "TIME_LEDGER.md")
+    out = {}
+    for label, frm in (("Last hour", hr_s), ("Day", day_start().strftime("%Y-%m-%d %H:%M"))):
+        today, hours = ta.ledger([dict(t) for t in turns], ta.parse_local(frm), ta.parse_local(now_s), [])
+        ta.append_history(today, md, f"{label} ({tag} {now_s})", hours)
+        out[label] = today
+    h, d = out["Last hour"], out["Day"]
+    cats = [c for c in ta.CATEGORIES if c != "IDLE"]
+    L = ["⏱ TIME OF DAY (main chat, active minutes · % of active)",
+         "| | " + " | ".join(cats) + " | active |", "|---|" + "---:|" * (len(cats) + 1)]
+    for lab, t in (("last hour", h), ("day so far", d)):
+        L.append(f"| {lab} | " + " | ".join(f"{t['minutes'][c]} · {t['pct_of_active'].get(c, 0)}%" for c in cats)
+                 + f" | {t['active_min']} |")
+    sp = list(h["spiral_by_thread_min"].items())[:1] or [("none", 0)]
+    L.append(f"Biggest spiral last hour: {sp[0][0]} {sp[0][1]} min · biggest sink: "
+             + (h["top3_sinks"][0]["sink"] + f" {h['top3_sinks'][0]['min']} min" if h["top3_sinks"] else "none"))
+    L.append("Change I make because of it: <fill in: one concrete change this run>")
+    print("\n".join(L))
+
+
+if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "sql":
+        p = int(sys.argv[sys.argv.index("--page") + 1]) if "--page" in sys.argv else 0
+        print(sql(p, int(sys.argv[sys.argv.index("--seq") + 1])))
+    elif len(sys.argv) > 1 and sys.argv[1] == "anchor-sql":
+        print(anchor_sql())
+    elif len(sys.argv) > 1 and sys.argv[1] == "report":
+        pages = sys.argv[sys.argv.index("--pages") + 1:] if "--pages" in sys.argv else sorted(glob.glob(os.path.join(G, "day_p*.json")))
+        tag = sys.argv[sys.argv.index("--tag") + 1] if "--tag" in sys.argv else "manifesto"
+        if "--tag" in pages:
+            pages = pages[:pages.index("--tag")]
+        report(pages, tag)
+    else:
+        print(__doc__)

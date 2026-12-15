@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "B072-PICTURE-NODES",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "stage/done-unreviewed: B072 picture nodes (boat bundle, house shaft bundle, trace, common origin) unit-07",
+  "files": [
+   "system/scenes/section-zero/unit-07.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "0ae99520a082d7f0e077fd5afd9eda6e0086633a"
+ }
+]

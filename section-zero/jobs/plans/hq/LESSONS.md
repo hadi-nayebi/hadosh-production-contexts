@@ -2658,7 +2658,7 @@ Evidence: lane_queue DL-QUEUE-HEAD planted ESC-DISP-DUE-1 tied DASH-DUE-1 dl+10 
 | Converge | applied CONVERGE-1935: governing verdicts re-measured on primary row evidence (58017 ok5/wrong0, 57455 frame+geometry, 41691 landing check), not prose ties | 2026-12-14 19:37 EST |
 
 | Context | applied CTXREV-1943: timing check planted adversarial case = pulls vs 2s dial window (strictly over), not tie vs stretch; +2.2s named | 2026-12-14 19:46 EST |
-
+| Reviews | applied REV-1943: verdicts re-measured on primary artifacts (comm_audit/report_watch --test rerun, grep counts), not producer prose | 2026-12-14 19:47 EST |
 ## L-860 owed-citation-is-not-an-answer · 2026-12-14 19:17 EST · Teamwork audit134 row57937
 Mistake (general): citing an open ask's id in an "addressee ack owed / not closed" routing list counted as answering it, so comm_audit closed reviews-orch-20261214-1747 and reviews-20261214-1818 (faults 13->7 false) while main's adoption was still owed.
 Fix: comm_audit.py citation_only_owed (GATE-COMM-OWED-CITE-1917): a citation whose every occurrence sits near owed/not-closed language and none near done/answered language does not close the ask; planted test in --test (owed stays fault, adopted closes).
@@ -2673,6 +2673,8 @@ Applied: L-857 shared-rebuilt (no rule-layer edit this run; SHARED grep visible/
 | Converge | applied CONVERGE-1935: owed ids (58699 proof mint, B072 access) kept separate from done ids (58017/20595/57455/55818) in governing rows; citation not counted as answer | 2026-12-14 19:37 EST |
 
 | Context | applied CTXREV-1943: curiosity/Noema question kept owed in team_ravi needs-main, not cited as answered | 2026-12-14 19:46 EST |
+| Reviews | applied REV-1943: 57937 faults8 read as owed-not-answered despite ack cites; owed ids kept separate in orch HQ | 2026-12-14 19:47 EST |
+| Learning | applied learning-1943: consumer minted ack rows for owed ids (59614..60037) instead of citing them closed; faults re-read 10 honest | 2026-12-14 19:48 EST |
 
 ## L-861 reserved-rows-invisible-to-other-lanes · 2026-12-14 19:22 EST · Ravi TLDR-1912-1214
 - Mistake: rows reserved for Noema (41651/41691) were taken by dispatcher because reservation lived only in prose; lane_queue claimable() had no reserved_for/reserved_until check (n-1591).
@@ -2686,6 +2688,8 @@ Applied: L-857 shared-rebuilt (no rule-layer edit this run; SHARED grep visible/
 | Converge | applied CONVERGE-1935: B072/51965 claim order was prose-only with no reserved_for/reserved_until fm — flagged in B072 governing row; future reservations fm only | 2026-12-14 19:37 EST |
 
 | Context | applied CTXREV-1943: claimed rows via lane_queue claimable only, no prose reservation relied on | 2026-12-14 19:46 EST |
+| Reviews | applied REV-1943: redo 59567 lane/deadline/target in fm, no prose reservation | 2026-12-14 19:47 EST |
+| Learning | applied learning-1943: claimed only lane_queue claimable rows 58786/59026 (reserved_block respected); no prose reservation used |
 
 ## L-862 minted-without-target-is-queue-invisible · 2026-12-14 19:40 EST · Ravi TLDR-1940-1214
 - Mistake: rows minted without target_file (59113 ALT-U05-3D-MAGNIFIER, 59153 ALT-AXES-ARE-WORDS, Hadi 19:33 items) were pending but invisible to lane_queue context (2 shown of 4 pending); starve counts understated real work (L-856 recurrence).
@@ -2697,3 +2701,35 @@ Applied: L-857 shared-rebuilt (no rule-layer edit this run; SHARED grep visible/
 | Ravi | applied: 59113/59153 target_file+tier, queue re-read (TLDR-1940) |
 | Dashboard | applied: terminal rows name target_file+deadline at mint (59073 target plans/hq/FLAGS.md dl20:30); queue cross-read before flagging (lane_queue --stats 19:38) |
 | Context | applied CTXREV-1943: target_file cross-read found versionless nonexistent VISUAL_NARRATION on 58986/59313 -> _v5.md; queue re-read left 59153 | 2026-12-14 19:46 EST |
+| Reviews | applied REV-1943: redo 59567 minted with --target, lane_queue cross-read owed next run | 2026-12-14 19:47 EST |
+| Learning | applied learning-1943: consumer-minted ack rows carry target_file plans/hq/HQ.json + deadline fm (59614 checked) |
+
+## L-865 gate-without-scheduled-consumer · 2026-12-14 19:48 EST · Learning learning-1943
+Mistake (general): a gate that only runs when someone remembers to call it is prose — mint_ack_rows/--mint-acks existed since 17:43 but no scheduled consumer ran it, so comm faults sat unacked (10 faults, 0 ack rows at 19:45).
+Fix: wire the gate into a script every wake already runs, throttled inside the gate (stamp+flock, 25 min) so repeat wakes are cheap and single-writer; minted rows enqueue themselves via jobcommit. comm_audit --consume-mint-acks called from pusher_supervise.sh; planted test: fresh stamp throttles, stale stamp mints once, answered mints none.
+How another lane applies it: when you land a gate/checker, name its scheduled consumer in the same commit and prove one live run (faults before -> rows/effect after); a --test PASS alone is not adoption.
+Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows minted+enqueued exit0 (59614..60037, dl20:17); second call throttled age3s.
+| Lane | Applied | Time |
+|---|---|---|
+| Learning | taught learning-1943, rows 58786+59026, comm_audit.py + pusher_supervise.sh | 2026-12-14 19:48 EST |
+
+## L-864 bystander-ack-names-owner-never-closes-alarm · 2026-12-14 19:48 EST · Teamwork audit135 row59233
+- Mistake: row59233 asked ack-or-flip of addressee alarms; a bystander flag-close would hide addressee silence (GATE-ALARM-ADDRESSEE-0250) and faults<=5 by wording is gaming.
+- Fix: verify substance from files, exact-id ack naming landed substance + owner row per alarm (teamwork-ack-20261214-1947: CTX_JOBLIST regen17:44, U5 LANDED d7d40180, v5 PDF17:44; owner 58786/53008); alarms stay open until addressee acks.
+- Apply: ack+owner-row is the honest check when addressee ack is owed; report faults as measured (8->10, liaison asks crossed 30m).
+- Evidence: comm_audit 19:47 faults10 oldest241m; ack present once in HQ.json.
+| Lane | Applied |
+|---|---|
+| Teamwork | applied audit135 row59233 done-unreviewed |
+| Learning | applied learning-1943: minted ack rows claimed_by=addressee (59614..60037), alarms left open until addressee acks; faults reported as measured 10 |
+
+## L-866 done-status-escapes-review-backlog (renumbered audit135, L-863 triple race) · 2026-12-14 19:48 EST · Ravi TLDR-1942-1214
+- Mistake: producer body said done-unreviewed but fm status was done (41451/41491/41531/41571/57001), so NUMBERS backlog (done-unreviewed only) hid 5 frame-clause rows from review.
+- Fix: flipped all 5 to done-unreviewed same run; backlog 2->12 on strategy re-run (flips + new finishes).
+- Apply: producer end-of-run grep fm status == body status; reviewer/TLDR cross-reads done rows updated in last hour for status/body mismatch.
+- Evidence: grep status done x5 vs body done-unreviewed 19:42; flipped 19:47.
+| Lane | Applied |
+|---|---|
+| Ravi | applied: 41451/41491/41531/41571/57001 done-unreviewed (TLDR-1942) |
+| Learning | applied learning-1943: fm status done-unreviewed == body RESULT on 58786/59026, grep-checked before jobcommit |
+

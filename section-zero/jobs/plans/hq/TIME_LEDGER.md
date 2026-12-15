@@ -271,3 +271,77 @@ Worker minutes: FILM 22.5, SIDE-QUEST 15.6
 | 17:59 | 1.3 | SPIRAL | Planning / time allocation | rule3 | Hadi: And explain to me what that is after you discuss and get my  |
 
 (Empty acknowledgement turns under 20 s are counted in the totals but not listed.)
+
+## Time-of-day reports (appended, newest last; never overwritten)
+
+### Since 18:00 (run 2026-12-14 19:42) — 2026-12-14 18:00 – 19:42 EST
+
+Wall clock 102.0 min · main active 61.4 min · 54 turns.
+
+| Category | min | % of wall clock | % of active |
+|---|---:|---:|---:|
+| FILM | 17.1 | 16.8 | 27.9 |
+| SUPERVISE | 8.1 | 7.9 | 13.1 |
+| COMMS-PLUMBING | 0.0 | 0.0 | 0.0 |
+| REPORTING | 22.3 | 21.9 | 36.4 |
+| SIDE-QUEST | 5.5 | 5.4 | 8.9 |
+| SPIRAL | 8.4 | 8.2 | 13.7 |
+| IDLE | 40.6 | 39.8 | — |
+
+Spiral 8.4 min; top: Compartments / timing chain 3.6 min, Slot machine look / renders 2.1 min, Unit PDFs (Unit 6/7 panels, arrows) 0.9 min.
+Biggest sinks: REPORTING · delivery: sz-tldr-5min 11.2 min; FILM · Compartments / timing chain 7.2 min; SUPERVISE · Noema queue / rows / lanes 5.6 min.
+Worker minutes (parallel, not main time): SIDE-QUEST 330.2, FILM 188.8, SUPERVISE 26.0, REPORTING 15.6.
+
+### Day 08:00→now (run 2026-12-14 19:42) — 2026-12-14 08:00 – 19:42 EST
+
+Wall clock 702.0 min · main active 281.2 min · 257 turns.
+
+| Category | min | % of wall clock | % of active |
+|---|---:|---:|---:|
+| FILM | 52.9 | 7.5 | 18.8 |
+| SUPERVISE | 20.7 | 2.9 | 7.4 |
+| COMMS-PLUMBING | 45.3 | 6.5 | 16.1 |
+| REPORTING | 91.5 | 13.0 | 32.6 |
+| SIDE-QUEST | 17.0 | 2.4 | 6.0 |
+| SPIRAL | 53.8 | 7.7 | 19.1 |
+| IDLE | 420.8 | 59.9 | — |
+
+Spiral 53.8 min; top: Noema channel (Drive/git/email/approval cards) 19.2 min, Bottlenecks / holds / job limits 10.0 min, Audio gate / ear checks / live audio 9.4 min.
+Biggest sinks: REPORTING · delivery: sz-tldr-5min 56.1 min; COMMS-PLUMBING · Noema channel (Drive/git/email/approval cards) 45.0 min; FILM · Compartments / timing chain 26.6 min.
+Worker minutes (parallel, not main time): FILM 497.1, SIDE-QUEST 375.2, SUPERVISE 106.9, COMMS-PLUMBING 54.1, REPORTING 15.6.
+
+### Last hour (e2e test of time_of_day.py 2026-12-14 19:46) — 2026-12-14 18:46 – 19:46 EST
+
+Wall clock 60.0 min · main active 31.9 min · 33 turns.
+
+| Category | min | % of wall clock | % of active |
+|---|---:|---:|---:|
+| FILM | 12.9 | 21.4 | 40.4 |
+| SUPERVISE | 3.9 | 6.6 | 12.3 |
+| COMMS-PLUMBING | 0.0 | 0.0 | 0.0 |
+| REPORTING | 9.4 | 15.6 | 29.4 |
+| SIDE-QUEST | 0.0 | 0.0 | 0.0 |
+| SPIRAL | 5.7 | 9.5 | 17.9 |
+| IDLE | 28.1 | 46.9 | — |
+
+Spiral 5.7 min; top: Compartments / timing chain 3.6 min, Slot machine look / renders 2.1 min.
+Biggest sinks: FILM · Compartments / timing chain 7.8 min; SPIRAL · Compartments / timing chain 3.6 min; FILM · Unit PDFs (Unit 6/7 panels, arrows) 3.5 min.
+Worker minutes (parallel, not main time): none.
+
+### Day (e2e test of time_of_day.py 2026-12-14 19:46) — 2026-12-14 08:00 – 19:46 EST
+
+Wall clock 706.0 min · main active 282.4 min · 261 turns.
+
+| Category | min | % of wall clock | % of active |
+|---|---:|---:|---:|
+| FILM | 57.5 | 8.1 | 20.4 |
+| SUPERVISE | 18.2 | 2.6 | 6.5 |
+| COMMS-PLUMBING | 45.1 | 6.4 | 16.0 |
+| REPORTING | 93.1 | 13.2 | 33.0 |
+| SIDE-QUEST | 19.6 | 2.8 | 7.0 |
+| SPIRAL | 48.7 | 6.9 | 17.3 |
+| IDLE | 423.6 | 60.0 | — |
+
+Spiral 48.7 min; top: Noema channel (Drive/git/email/approval cards) 16.6 min, Audio gate / ear checks / live audio 9.4 min, Bottlenecks / holds / job limits 8.5 min.
+Biggest sinks: REPORTING · delivery: sz-tldr-5min 56.6 min; COMMS-PLUMBING · Noema channel (Drive/git/email/approval cards) 44.9 min; FILM · Compartments / timing chain 28.8 min.
+Worker minutes (parallel, not main time): none.

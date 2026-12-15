@@ -1,0 +1,243 @@
+[
+ {
+  "job_id": "CONVERGE-1835-1214",
+  "author": "ravi",
+  "files": [
+   "context/B047.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/57977.md"
+  ],
+  "lines_added": 55,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B047.md": [
+    60251,
+    61689
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge n-1590..n-1591/L-852..L-854 governing rows B047 B049 B052.1 B054 B055 + lessons + hub",
+  "enqueued_at": 1797291675.8995335
+ },
+ {
+  "job_id": "V38-MIRROR-1844",
+  "author": "ravi",
+  "files": [
+   "context/reports/V38-MIRROR-1844.md",
+   "hq/SHARED_INSTRUCTIONS.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "V38-MIRROR-1844.md": [
+    0,
+    1509
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: mirror v38 system-health credit: CORE_RULES R60 + rebuilt SHARED_INSTRUCTIONS; home AGENTS/SOUL/IDENTITY edited in place"
+  ],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "correct consumer-check SHARED v38 count 3->5",
+  "enqueued_at": 1797291928.627001
+ },
+ {
+  "job_id": "UPDF-NARR-U08-1843",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "jobs/ctx/58144.md"
+  ],
+  "lines_added": 56,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797292222.1234074
+ },
+ {
+  "job_id": "CAPTION-CPS-B0861-1843",
+  "author": "ravi",
+  "files": [
+   "context/B086.1.md",
+   "jobs/ctx/58238.md"
+  ],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B086.1.md": [
+    73920,
+    76471
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797292229.6212885
+ },
+ {
+  "job_id": "UPDF-NARR-U11-1843",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/58191.md"
+  ],
+  "lines_added": 48,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797293117.1008706
+ },
+ {
+  "job_id": "SLOT-CAMERA-U06",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/57495.md",
+   "jobs/ctx/57535.md",
+   "jobs/ctx/57615.md",
+   "jobs/ctx/57655.md"
+  ],
+  "lines_added": 131,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "?/pending: SLOT-CAMERA-1907: U06 slot re-scope 8 element rows into 5 categorical rows (57495 CAMERA, 57535 PALETTE, 57575 STICKER, 57615 LEVER2, 57655 CLOSEUP2; 8 superseded); CAMERA attempt 1 level 80mm yaw-30, reviewer 7/10"
+  ],
+  "stage": "?",
+  "status": "pending",
+  "what": "slot camera attempt 2 (row 57495)",
+  "enqueued_at": 1797293216.3162057
+ },
+ {
+  "job_id": "GATE-DL-QUEUE-HEAD-1813-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/57048.md"
+  ],
+  "lines_added": 55,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "?/pending: REV-1813-1214 review/redo",
+   "?/done: review: effective yes",
+   "?/done: 57048 ESC-before-dl queue head + PAST-DL plant"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-1912 ESC-id planted queue head",
+  "enqueued_at": 1797290357.0987482
+ },
+ {
+  "job_id": "TLDR-1935-COMM-ACK",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/59233.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "TLDR starve row + fake-claim clear",
+  "enqueued_at": 1797295062.8684309
+ },
+ {
+  "job_id": "REV-U06-PHONE390-LAND-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/59567.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "redo 55818 landing absent receiver proof",
+  "enqueued_at": 1797295667.3566983
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-194800.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 0ae9952 ledger (1 jobs)",
+  "enqueued_at": 1797295680.409801
+ },
+ {
+  "job_id": "SYNC-MERGE-1950",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/41451.md",
+   "jobs/ctx/41491.md",
+   "jobs/ctx/41531.md",
+   "jobs/ctx/41571.md",
+   "jobs/ctx/53008.md",
+   "jobs/ctx/53088.md",
+   "jobs/ctx/54496.md",
+   "jobs/ctx/56352.md",
+   "jobs/ctx/57001.md",
+   "jobs/ctx/59026.md",
+   "jobs/ctx/B072-PICTURE-NODES.md"
+  ],
+  "lines_added": 60,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 11 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1950",
+  "author": "ravi",
+  "files": [
+   "context/CTX_RUN.md",
+   "context/units/unit-05/ALT_3D_MAGNIFIER.md",
+   "context/units/unit-06/VISUAL_NARRATION_v5.md",
+   "hq/TIME_LEDGER.md",
+   "hq/build_shared_instructions.py",
+   "hq/team_ravi/context-20261214-1946__context__1946.md",
+   "hq/team_ravi/liaison-20261214-1945__liaison__1945.md",
+   "hq/team_ravi/reviews-20261214-1947-2__reviews__1947.md",
+   "hq/team_ravi/reviews-20261214-1947__reviews__1947.md",
+   "hq/time_of_day.py"
+  ],
+  "lines_added": 263,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    66791,
+    67528
+   ],
+   "ALT_3D_MAGNIFIER.md": [
+    0,
+    3041
+   ],
+   "VISUAL_NARRATION_v5.md": [
+    9418,
+    13733
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 10 drifted text files"
+ }
+]

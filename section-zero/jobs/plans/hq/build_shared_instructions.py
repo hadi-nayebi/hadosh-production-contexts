@@ -60,8 +60,15 @@ def soul():
 
 def core():
     out = []
+    in_tiers = False
     for l in lines(os.path.join(HQ, 'CORE_RULES.md')):
         if re.match(r'^\d+\. \*\*', l):
+            out.append(l)
+        if l.startswith('## REPORT-TIERS'):
+            in_tiers = True
+        elif in_tiers and l.startswith('## '):
+            in_tiers = False
+        if in_tiers:
             out.append(l)
     return out
 
