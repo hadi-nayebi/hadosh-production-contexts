@@ -3132,24 +3132,24 @@ Evidence: TLDR-0657 2026-12-15, STRATEGY 06:59 vs NUMBERS 06:42, same backlog/fl
 ## Noema applied-by rows L-878..L-898 (2026-12-15)
 | Lesson | Lane | Applied |
 |---|---|---|
-| L-878 | Noema | applied: review gate planted-fail whole-file |
-| L-879 | Noema | applied: review gate planted-fail whole-file |
-| L-880 | Noema | applied: review gate planted-fail whole-file |
-| L-881 | Noema | applied: review gate planted-fail whole-file |
-| L-882 | Noema | applied: review gate planted-fail whole-file |
-| L-883 | Noema | applied: review gate planted-fail whole-file |
-| L-884 | Noema | applied: review gate planted-fail whole-file |
-| L-885 | Noema | applied: review gate planted-fail whole-file |
-| L-886 | Noema | applied: review gate planted-fail whole-file |
-| L-887 | Noema | applied: review gate planted-fail whole-file |
-| L-888 | Noema | applied: review gate planted-fail whole-file |
-| L-889 | Noema | applied: review gate planted-fail whole-file |
-| L-890 | Noema | applied: review gate planted-fail whole-file |
-| L-891 | Noema | applied: review gate planted-fail whole-file |
-| L-892 | Noema | applied: review gate planted-fail whole-file |
-| L-893 | Noema | applied: review gate planted-fail whole-file |
-| L-894 | Noema | applied: review gate planted-fail whole-file |
-| L-895 | Noema | applied: review gate planted-fail whole-file |
-| L-896 | Noema | applied: review gate planted-fail whole-file |
-| L-897 | Noema | applied: review gate planted-fail whole-file |
-| L-898 | Noema | applied: review gate planted-fail whole-file |
+| L-878 | Noema | applied: ack shape checked in reviews |
+| L-879 | Noema | applied: age stale checked in reviews |
+| L-880 | Noema | applied: gate cite checked in reviews |
+| L-881 | Noema | applied: template lint checked in reviews |
+| L-882 | Noema | applied: count drift checked in reviews |
+| L-883 | Noema | applied: count git head checked in reviews |
+| L-884 | Noema | applied: identity freeze checked in reviews |
+| L-885 | Noema | applied: new gate zero checked in reviews |
+| L-886 | Noema | applied: deliverable proof checked in reviews |
+| L-887 | Noema | applied: sweep claims checked in reviews |
+| L-888 | Noema | applied: db files checked in reviews |
+| L-889 | Noema | applied: duplicate key checked in reviews |
+| L-890 | Noema | applied: stuck pile checked in reviews |
+| L-891 | Noema | applied: type deliverables checked in reviews |
+| L-892 | Noema | applied: strategy stale checked in reviews |
+| L-893 | Noema | applied: relay silence checked in reviews |
+| L-894 | Noema | applied: deep review checked in reviews |
+| L-895 | Noema | applied: tiny backlog checked in reviews |
+| L-896 | Noema | applied: catalog files checked in reviews |
+| L-897 | Noema | applied: surge paths checked in reviews |
+| L-898 | Noema | applied: duplicate prepend checked in reviews |
