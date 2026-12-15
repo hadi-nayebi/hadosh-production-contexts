@@ -8,6 +8,10 @@
   assembled <file.pdf> --pages N [--require-page1 score,changes,gaps]
       file is a real PDF (header + parseable page tree), page count == N, page-1 text
       contains each required marker word.
+  scene-lines <file.pdf> [--expect-count N]
+      text layer carries the scene list UNIT-JSON recomputes from: one whole line
+      `scene: <scene_id>` per scene, at least one, no duplicate ids (same line rule as
+      instance_checks.pdf_scene_ids); --expect-count pins the exact scene count.
   apply-diff <file.pdf> --before-sha SHA --item ID [--before-file old.pdf --allowed-pages 2,3]
       file is a real PDF whose sha256 differs from --before-sha (the apply changed
       something); with --before-file, every page outside --allowed-pages must be
@@ -85,6 +89,18 @@ def assembled(path, pages, require_page1):
         if w.lower() not in texts[0].lower(): errs.append(f"page 1 missing marker: {w}")
     return errs
 
+SCENE_LINE = re.compile(r"^\s*scene:\s*(\S+)\s*$", re.M)
+def scene_lines(path, expect_count=None):
+    texts, errs = pdf_pages(path)
+    if errs: return errs
+    ids = SCENE_LINE.findall("\n".join(texts))
+    if not ids: return ["text layer has no `scene: <scene_id>` scene-list lines (one whole line per scene required)"]
+    dup = sorted({i for i in ids if ids.count(i) > 1})
+    if dup: return [f"duplicate scene ids in scene list: {dup}"]
+    if expect_count is not None and len(ids) != expect_count:
+        return [f"scene list has {len(ids)} scene lines, expected {expect_count}"]
+    return []
+
 def apply_diff(path, before_sha, item, before_file=None, allowed_pages=""):
     texts, errs = pdf_pages(path)
     if errs: return errs
@@ -146,7 +162,12 @@ def selftest():
     assert apply_diff(pdf2, sha, "i1", pdf, "2") == []; ok += 1
     pdf3 = mkpdf("c.pdf", ["score 99 changes gaps", "panel two"])
     assert apply_diff(pdf3, sha, "i1", pdf, "2") != []; ok += 1
-    print(f"pdf_checks selftest PASS {ok}/15")
+    sp = mkpdf("s.pdf", ["scene: s1", "scene: s2"])
+    assert scene_lines(sp) == [] and scene_lines(sp, 2) == []; ok += 1
+    assert any("no `scene:" in e for e in scene_lines(mkpdf("n.pdf", ["panel one", "panel two"]))); ok += 1
+    assert any("duplicate" in e for e in scene_lines(mkpdf("dup.pdf", ["scene: s1", "scene: s1"]))); ok += 1
+    assert any("expected 3" in e for e in scene_lines(sp, 3)); ok += 1
+    print(f"pdf_checks selftest PASS {ok}/19")
 
 if __name__ == "__main__":
     if "--selftest" in sys.argv: selftest(); sys.exit(0)
@@ -154,11 +175,13 @@ if __name__ == "__main__":
     x = s.add_parser("segments"); x.add_argument("file"); x.add_argument("--transcript", required=True); x.add_argument("--standards", required=True)
     x = s.add_parser("changes"); x.add_argument("file"); x.add_argument("--each-cited", action="store_true")
     x = s.add_parser("assembled"); x.add_argument("file"); x.add_argument("--pages", type=int, required=True); x.add_argument("--require-page1", default="")
+    x = s.add_parser("scene-lines"); x.add_argument("file"); x.add_argument("--expect-count", type=int, default=None)
     x = s.add_parser("apply-diff"); x.add_argument("file"); x.add_argument("--before-sha", required=True); x.add_argument("--item", required=True)
     x.add_argument("--before-file", default=None); x.add_argument("--allowed-pages", default="")
     a = ap.parse_args()
     e = (segments(a.file, a.transcript, a.standards) if a.cmd == "segments" else
          changes(a.file) if a.cmd == "changes" else
          assembled(a.file, a.pages, a.require_page1) if a.cmd == "assembled" else
+         scene_lines(a.file, a.expect_count) if a.cmd == "scene-lines" else
          apply_diff(a.file, a.before_sha, a.item, a.before_file, a.allowed_pages))
     print("\n".join(e) or "PASS"); sys.exit(1 if e else 0)

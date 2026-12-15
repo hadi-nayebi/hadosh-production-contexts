@@ -1,0 +1,222 @@
+[
+ {
+  "id": "PDF-FINAL100",
+  "title": "Take a Hadi-stamped unit PDF to a real 99 and record his final 100",
+  "group": "pdf",
+  "sub": "hadi-gate",
+  "lane": "lead",
+  "tags": [
+   "pdf",
+   "hadi",
+   "final",
+   "unit"
+  ],
+  "hadi": true,
+  "ready": "python3 plans/core/jobs/stamp_check.py ready-pdf --pdf <unit_pdf> --sha <sha> --stage 100 --stamps <unit_dir>/STAMPS.md --score-json - --first-unit, fed `python3 plans/context/pdfscore.py <unit_num>` on stdin, exits 0 (full sha256 of the newest PDF, fresh check pass on that same PDF, raw >= 99, a stamp-80 row exists, no final row, no stage-100 verdict on this sha), AND `python3 plans/core/jobs/pdf_checks.py scene-lines <unit_pdf>` exits 0 (text layer carries the scene list UNIT-JSON recomputes from: one whole line `scene: <scene_id>` per scene, no duplicates; missing lines = not ready, the PDF is rebuilt upstream, never edited here) AND `python3 plans/core/jobs/jobs.py children <stamp_instance> --all-done` exits 0 (every PDF-APPLY minted from his notes is DONE) or the stamp-80 feedback file has no items; story order is already enforced at the PDF-STAMP80 gate",
+  "nopick": "either ready command exits non-zero; another instance holds this unit; the pack file name is already in approved_units/MANIFEST.md",
+  "inputs": [
+   "unit PDF @sha256 (PDF-RAISE10 after PDF-APPLY; text layer carries one `scene: <scene_id>` line per scene)",
+   "STAMPS.md with the stamp-80 row + its feedback file (PDF-STAMP80)",
+   "PDF-APPLY instances under the stamp instance (jobs.py children)",
+   "fresh_check_<sha>.md + fresh status pdfscore reads (PDF-FRESH-CHECK)",
+   "plans/shared/approved_units/MANIFEST.md + plans/shared/CHANGELOG.md"
+  ],
+  "output": "a packet file, proof the sealed PDF text layer carries the `scene: <scene_id>` scene list (pdf_checks.py scene-lines), one STAMPS row with his verdict at stage 100 on the exact sha; on FINAL the byte-identical PDF in plans/shared/approved_units with a MANIFEST line and a changelog line in the same seal commit",
+  "est": 7,
+  "review": "every deliverable check exits 0; the reviewer opens the hadi_ref message and confirms his 100; the pack file sha256 equals the stamped sha and pdf_checks.py scene-lines passes on it (one `scene: <scene_id>` line per scene, no duplicates — the list UNIT-JSON recomputes scene ids from); review commit carries Hadi-Ref",
+  "fs": "film",
+  "std": [
+   "transcript",
+   "audio",
+   "visual",
+   "structure"
+  ],
+  "flow": "review",
+  "comp": "unit",
+  "fill": [
+   "scope.unit",
+   "resolve={unit_dir, unit_pdf, unit_num, sha = full sha256 of unit_pdf (64 hex), stamp_instance = the unit's DONE PDF-STAMP80 instance with a STAMP row, pack_pdf = plans/shared/approved_units/<pack file name>, lead_inbox, instance_id}",
+   "source=[<unit_pdf> @<sha> (PDF-RAISE10), <unit_dir>/STAMPS.md (PDF-STAMP80), <unit_dir>/fresh_check_<sha>.md (PDF-FRESH-CHECK), PDF-APPLY instances with parent_instance <stamp_instance>]",
+   "target_files=[<unit_dir>/HADI_PACKET_<instance_id>.md, <unit_dir>/STAMPS.md, <unit_dir>/HADI_FEEDBACK_<instance_id>.md, <pack_pdf>, plans/shared/approved_units/MANIFEST.md, plans/shared/CHANGELOG.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "target_paths=[] (no JSON written)",
+   "may_create_paths=[] (no JSON written)"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "<unit_dir>/HADI_PACKET_<instance_id>.md",
+    "check": "python3 plans/core/jobs/stamp_check.py packet --file <unit_dir>/HADI_PACKET_<instance_id>.md --kind pdf --sha <sha> --max-questions 1"
+   },
+   {
+    "kind": "file",
+    "path": "<unit_dir>/STAMPS.md",
+    "check": "python3 plans/core/jobs/stamp_check.py pdf-row --stamps <unit_dir>/STAMPS.md --sha <sha> --stage 100 --base-rev seal:<instance_id> --feedback <unit_dir>/HADI_FEEDBACK_<instance_id>.md"
+   },
+   {
+    "kind": "file",
+    "path": "<unit_dir>/HADI_FEEDBACK_<instance_id>.md",
+    "check": "python3 plans/core/jobs/stamp_check.py feedback --file <unit_dir>/HADI_FEEDBACK_<instance_id>.md"
+   },
+   {
+    "kind": "file",
+    "path": "<pack_pdf>",
+    "check": "python3 plans/core/jobs/stamp_check.py shared-copy --src <unit_pdf> --dest <pack_pdf> --manifest plans/shared/approved_units/MANIFEST.md --changelog plans/shared/CHANGELOG.md --sha <sha> --base-rev seal:<instance_id> --stamps <unit_dir>/STAMPS.md"
+   },
+   {
+    "kind": "file",
+    "path": "<unit_pdf>",
+    "check": "python3 plans/core/jobs/pdf_checks.py scene-lines <unit_pdf>"
+   },
+   {
+    "kind": "file",
+    "path": "<unit_dir>/STAMPS.md",
+    "check": "python3 plans/core/jobs/stamp_check.py trailer --base-rev seal:<instance_id> --file <unit_dir>/STAMPS.md"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && grep -q '<instance_id>' plans/hq/<lead_inbox>/<instance_id>-submit.md"
+   }
+  ],
+  "start": "After Hadi's 80 and his notes are applied, show him the real 99 for his last 1%. On his 100 the PDF becomes a fixed source: it enters the shared pack byte-identical, so its text layer must already carry the scene list UNIT-JSON recomputes scene ids from — one whole line `scene: <scene_id>` per scene, no duplicates (pdf_checks.py scene-lines, gated in ready_when before Hadi sees the 99; emission belongs to the PDF build upstream, this type refuses a PDF without the lines and never edits the sealed bytes). Before claiming, run both ready_when commands; non-zero → do not claim, the instance stays HELD with `held_on` = the line printed. UNIT-FILL-PDF and ASSET-PLAN are not minted here: their own readiness keys on this instance DONE and OPS-INSTANCE-CREATE mints them on its next run (its own duplicate refusal).",
+  "context": [
+   "STAMPS.md and every feedback file its rows name (last_seen_sha = the newest row's sha)",
+   "fresh_check_<sha>.md and pdfscore output",
+   "PDF-APPLY reports under the stamp instance",
+   "plans/shared/README.md and approved_units/README.md (only 100% PDFs; MANIFEST and changelog in the same commit)",
+   "the injected standards groups"
+  ],
+  "steps": [
+   "Write the packet (sha, last_seen_sha, score = pdfscore raw, voice_note, link, one `- [S:<id>|none]` line per applied note, at most one `Q:`) and send the 99 with the voice note (audio A1) (2 min); then move RUNNING → BLOCKED → HELD with `held_on: Hadi verdict on <sha>` and `held_since` stamped, and commit the packet with a BLOCKED note. The wait is HELD, never RUNNING: it leaves the kill clock (queue-measured `held_minutes`), 0 own minutes.",
+   "On his answer: HELD → CLAIMABLE → the same lead re-claims the same instance (new kill_at). Append the stage-100 STAMPS row (FINAL at 100, else REJECT) and write the feedback file with the header equal to the row and his exact words (1 min).",
+   "On FINAL only: copy <unit_pdf> byte-for-byte to <pack_pdf> (never over an existing pack file), add `<sha>  <pack file name>  <bytes>  <one line>` to MANIFEST.md and a changelog entry naming the pack file, the first 12 characters of the sha and the hadi_ref; all in the seal commit (2 min). On REJECT the pack stays untouched."
+  ],
+  "done_scope": "Commit touches exactly `target_files` plus create-only inbox notes; no JSON is written, so `target_paths` and `may_create_paths` stay empty.",
+  "done": [
+   "packet as in PDF-STAMP80, on this sha (stamp_check packet)",
+   "exactly one stage-100 STAMPS row added by the seal: this full sha, FINAL with score 100 or REJECT below 100, a new message-id hadi_ref, an earlier stamp-80 row present, no earlier final (stamp_check pdf-row)",
+   "feedback header equals the row; his exact words quoted (stamp_check feedback)",
+   "FINAL: source PDF and pack file both hash to the sha, the pack file is new at the seal, exactly one new MANIFEST line `<sha>  <name>`, changelog lines added by the seal name file, sha and hadi_ref; REJECT: pack, MANIFEST and changelog unchanged (stamp_check shared-copy)",
+   "scene list present in the sealed bytes: pdf_checks.py scene-lines on <unit_pdf> exits 0 (≥1 whole line `scene: <scene_id>`, ids unique; the pack copy is byte-identical so the same lines reach UNIT-JSON, whose close checker fails closed without them)",
+   "seal commit carries Hadi-Ref equal to the row (stamp_check trailer)"
+  ],
+  "stamp": "Hadi final unit PDF",
+  "report": "seal commit adds trailer `Hadi-Ref: <hadi_ref>` equal to the recorded verdict (checked by stamp_check trailer); the review commit carries the same trailer (commit_check, hadi_verdict).",
+  "fail": [
+   "Hadi does not answer: the instance stays HELD on his verdict; the kill clock does not run.",
+   "Hadi below 100: the REJECT row and itemised feedback are the sealed outcome; OPS-INSTANCE-CREATE mints one PDF-APPLY per item with parent_instance = this instance, then PDF-RAISE10 and PDF-FRESH-CHECK on the new sha, then a new PDF-FINAL100 instance through readiness. Open contract point: <pack_pdf> is a target that a REJECT seal does not create, and commit_check refuses a missing target at submit; until commit_check accepts outcome-conditional targets the lead seals a REJECT with `jobs.py invalidate` citing the REJECT row, and a new instance follows.",
+   "hadi_ref is format-checked (stamp_check) and must agree across the record, the feedback header and the seal trailer; no git-side store of Hadi's messages exists, so the non-maker reviewer opens that message id in the chat transcript and confirms the score before DONE.",
+   "Scene lines missing or duplicated: do not claim and do not edit the PDF here (any edit breaks the stamped sha); held_on names the pdf_checks.py scene-lines finding, OPS-INSTANCE-CREATE mints the upstream rebuild (PDF-ASSEMBLE/PDF-RAISE10 emitting one `scene: <scene_id>` text line per scene) plus PDF-FRESH-CHECK on the new sha, then a new PDF-FINAL100 instance."
+  ],
+  "version": 4
+ },
+ {
+  "id": "UNIT-PDF",
+  "title": "Grow one unit's storyboard PDF from locked transcript to Hadi's 100",
+  "group": "pdf",
+  "sub": "composite",
+  "kind": "composite",
+  "children": [
+   "PDF-SEGMENT",
+   "PDF-SEG-CONTEXT",
+   "PDF-SEG-DRAFT",
+   "PDF-PANEL-IMAGE",
+   "PDF-SEG-IMAGE",
+   "PDF-ASSEMBLE",
+   "PDF-LEGIBILITY",
+   "PDF-RAISE10",
+   "PDF-FRESH-CHECK",
+   "PDF-STAMP80",
+   "PDF-APPLY",
+   "PDF-FINAL100"
+  ],
+  "lane": "lead",
+  "tags": [
+   "pdf",
+   "composite",
+   "unit",
+   "transcript-ready"
+  ],
+  "ready": "depends_on TX-AMEND instance DONE at source sha recording the transcript lock (or the lock predates the catalog: TRANSCRIPT_LOCKED.md pinned in source at sha); drafting never waits on another unit; neighbour PDFs pinned in source at sha",
+  "nopick": "transcript unlocked; another UNIT-PDF for this unit already open (composite_check.py one-open at claim)",
+  "inputs": [
+   "unit TRANSCRIPT_LOCKED.md @sha (transcript_sha)",
+   "video standards{} (transcript, visual, structure)",
+   "neighbour units' newest PDFs @sha (carry-in/out context, pinned)"
+  ],
+  "output": "the unit's PDF at Hadi's 100 bound by final_pdf_sha256 in UNIT_PDF_STATUS.md, its consolidation file and fresh checks, the final PDF text layer carrying one `scene: <scene_id>` line per scene for UNIT-JSON, all twelve child instances DONE",
+  "est": 10,
+  "review": "non-maker re-runs composite_check.py children/status/pdf-final: exactly the twelve types DONE in this unit on the locked transcript sha, status matches instances, pdfscore label approved (or stamped + fresh PASS on the same PDF) at score 100 with pdf_sha256 equal to the status final_pdf_sha256 and pdf_checks.py scene-lines passes on the final pack PDF",
+  "fs": "film",
+  "std": [
+   "transcript",
+   "visual",
+   "structure"
+  ],
+  "flow": "transcript->PDF",
+  "comp": "unit",
+  "fill": [
+   "scope.unit",
+   "source=[TRANSCRIPT_LOCKED.md @sha, neighbour PDFs @sha]",
+   "target_files=[<unit_dir>/UNIT_PDF_STATUS.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "resolve={unit, unit_dir, lead_inbox, transcript_sha, final_pdf = plans/shared/approved_units/<pack file name> (the PDF-FINAL100 pack_pdf)}"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "<unit_dir>/UNIT_PDF_STATUS.md",
+    "check": "python3 plans/core/jobs/composite_check.py children --instance <instance_id> --unit <unit> --source-sha <transcript_sha> --expect-types PDF-SEGMENT,PDF-SEG-CONTEXT,PDF-SEG-DRAFT,PDF-PANEL-IMAGE,PDF-SEG-IMAGE,PDF-ASSEMBLE,PDF-LEGIBILITY,PDF-RAISE10,PDF-FRESH-CHECK,PDF-STAMP80,PDF-APPLY,PDF-FINAL100"
+   },
+   {
+    "kind": "file",
+    "path": "<unit_dir>/UNIT_PDF_STATUS.md",
+    "check": "bash -c \"python3 plans/context/pdfscore.py <unit> | python3 plans/core/jobs/composite_check.py pdf-final --unit <unit> --status <unit_dir>/UNIT_PDF_STATUS.md\""
+   },
+   {
+    "kind": "file",
+    "path": "<unit_dir>/UNIT_PDF_STATUS.md",
+    "check": "python3 plans/core/jobs/composite_check.py status --instance <instance_id> --unit <unit> --status <unit_dir>/UNIT_PDF_STATUS.md"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "python3 plans/core/jobs/composite_check.py note --note plans/hq/<lead_inbox>/<instance_id>-submit.md --unit <unit> --children 12/12 --status <unit_dir>/UNIT_PDF_STATUS.md"
+   },
+   {
+    "kind": "file",
+    "path": "plans/job_instances/<instance_id>.md",
+    "check": "python3 plans/core/jobs/composite_check.py one-open --type UNIT-PDF --unit <unit> --instance <instance_id>"
+   },
+   {
+    "kind": "file",
+    "path": "<final_pdf>",
+    "check": "python3 plans/core/jobs/pdf_checks.py scene-lines <final_pdf>"
+   }
+  ],
+  "start": "The parent of one unit's PDF line. Its own work is only minting the children in dependency order (all at once when the transcript locks), one batched close visit, and closing when the final is stamped. It never draws, writes panels or scores. Drafting runs in parallel across units; only Hadi's stamps follow story order. Own minutes: claim 1 + mint 5 + status 2 + one batched close visit 1 + seal 1 = 10.",
+  "context": [
+   "plans/job_types/LIFECYCLE_PROPOSAL.md (children, composite close rule)",
+   "the unit's TRANSCRIPT_LOCKED.md at transcript_sha (standard T1: locked, changes only as alternates)",
+   "the video's standards{} groups transcript/visual/structure (V2 real 3D, V8 image size; S1 decisions in JSON/assets, S2 audio-only stored time)",
+   "neighbour units' newest PDFs pinned @sha in source (carry-in/out); story order applies only at PDF-STAMP80",
+   "claim-time: composite_check.py one-open --type UNIT-PDF --unit <unit> --instance <instance_id> must exit 0"
+  ],
+  "steps": [
+   "Mint the twelve children with OPS-INSTANCE-CREATE in dependency order, each scope.unit this unit and source pinning transcript_sha; then verify the minted set with composite_check.py children --stage mint (same args as deliverable 1) (5 min).",
+   "Write UNIT_PDF_STATUS.md: header unit + final_pdf_sha256 placeholder, one '- <child_id> <TYPE> <LIFECYCLE>' line per child (2 min).",
+   "Wait HELD (excluded from the kill clock) with NO per-child visits; one batched close visit when PDF-FINAL100 is DONE: refresh every status lifecycle line, write the real final_pdf_sha256, run all six deliverable checks (including pdf_checks.py scene-lines on <final_pdf>), close (1 min)."
+  ],
+  "done": [
+   "exactly the twelve expected types DONE, each scoped to this unit with source pinning transcript_sha as an exact `@<sha>` token (a longer sha or prose mentioning it is refused); extras/duplicates refused, CANCELLED only as a named redo with a DONE replacement (composite_check.py children)",
+   "pdfscore label approved at score 100, or stamped with fresh PASS on the same PDF; pdf_sha256 equals status final_pdf_sha256 in both branches. Approved SUPERSEDES fresh by decision: approved exists only as the unit's APPROVED PDF written by PDF-FINAL100 under Hadi's verdict, and its sha is the bound final sha, so Hadi's verdict on those exact bytes outranks the internal fresh checker; the fresh gate binds only the stamped branch (composite_check.py pdf-final)",
+   "UNIT_PDF_STATUS.md matches the child instances exactly, each child listed once, no omission, duplicate row or stale lifecycle (composite_check.py status)",
+   "submit note carries the whole lines unit: <unit>, children: 12/12 and final_pdf_sha256: <same sha> (unit: 70 or 12/120 refused); whitespace-only refused",
+   "one-open re-proved at close: no other UNIT-PDF for this unit is open or half-minted (two parents that both claimed before either instance landed fail here)",
+   "final PDF carries the scene list UNIT-JSON consumes: pdf_checks.py scene-lines on <final_pdf> exits 0 (one whole line `scene: <scene_id>` per scene, ids unique; PDF-FINAL100 gated emission before Hadi's 100, the parent re-proves it at close so a line-less final can never close this composite)",
+   "no child of this unit is open; Hadi stamp verdict is carried by PDF-FINAL100, never the parent"
+  ],
+  "stamp": "unit PDF line closed",
+  "report": "children done N/N; final PDF sha; own minutes vs sum of children",
+  "version": 6
+ }
+]

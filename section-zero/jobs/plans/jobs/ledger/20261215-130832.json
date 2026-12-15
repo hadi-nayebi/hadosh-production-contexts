@@ -1,0 +1,24 @@
+[
+ {
+  "job_id": "TLDR-1306s8",
+  "author": "ravi",
+  "files": [
+   "core/jobs/pdf_checks.py",
+   "job_types/_writer/specs_ravi_pdffinal_fix.json",
+   "job_types/_writer/specs_ravi_videocreate_fix.json",
+   "job_types/json/VIDEO-CREATE.md",
+   "job_types/pdf/PDF-FINAL100.md",
+   "job_types/pdf/UNIT-PDF.md",
+   "jobs/ctx/TLDR-1306s8.md"
+  ],
+  "deletes": [],
+  "lines_added": 397,
+  "lines_removed": 29,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "VIDEO-CREATE v5 pins reference+player_origin; PDF-FINAL100 v4 + UNIT-PDF v6 scene-lines gate pdf_checks 19/19",
+  "enqueued_at": 1797358020.5592628
+ }
+]
