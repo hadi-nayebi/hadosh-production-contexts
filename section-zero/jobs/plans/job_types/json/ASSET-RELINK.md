@@ -3,7 +3,7 @@ type_id: ASSET-RELINK
 title: "Point one JSON element at a replaced asset, nothing else moves"
 group: json
 subgroup: assets
-version: 2
+version: 3
 status: draft-for-review
 kind: atomic
 children: []
@@ -16,7 +16,7 @@ pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other cl
 do_not_pick_when: "replacement not registered; more than one element in scope (one instance per element); unit locked at stage 100 and this is not an A/B instance"
 inputs: ["unit file @sha", "asset registry entry for old and new asset", "the element's JSON path"]
 output: "the element references the new asset id/path; every anchor, offset and sibling element byte-identical; old asset left registered (retirement is ASSET-PACK's call)"
-estimated_minutes: 6
+estimated_minutes: 8
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: "non-maker"
@@ -24,10 +24,10 @@ review_method: "the eq and diff-scope checks prove the diff is exactly the one r
 film_or_system: film
 skills_to_load: []
 standards_groups: ["visual", "structure"]
-instance_fill: ["scope.unit", "scope.path", "source=[unit file @sha, registry @sha]", "target_files=[<unit_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "target_paths=[<element_path>]", "resolve={unit_file, element_path, old_asset, new_asset, lead_inbox, unit_before=<unit file at claim sha>}"]
+instance_fill: ["scope.unit", "scope.path (element_path = the asset-reference leaf)", "source=[unit file @sha, registry @sha]", "target_files=[<unit_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "target_paths=[<element_path>]", "resolve={unit_file, element_path, old_asset, new_asset, registry_file, lead_inbox, unit_before=<unit file extracted at the source sha, never worker-supplied>, unit_before_sha=<source sha>}"]
 info_flow: "assets->JSON"
 compartment: beat
-deliverables: [{"kind": "json_path", "path": "<unit_file>#<element_path>", "check": "python3 plans/core/jobs/json_checks.py eq <unit_file> <element_path> <new_asset>"}, {"kind": "json_path", "path": "<unit_file>#<element_path>", "check": "python3 plans/core/jobs/json_checks.py diff-scope <unit_before> <unit_file> <element_path>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "json_path", "path": "<unit_file>#<element_path>", "check": "python3 plans/core/jobs/json_checks.py eq <unit_file> <element_path> <new_asset>"}, {"kind": "json_path", "path": "<unit_file>#<element_path>", "check": "python3 plans/core/jobs/json_checks.py diff-scope <unit_before> <unit_file> <element_path>"}, {"kind": "file", "path": "<registry_file>", "check": "jq -e --arg n <new_asset> --arg o <old_asset> '([.assets[]|select(.id==$n and .approved==true)]|length==1) and ([.assets[]|select(.id==$n)|.role]==[.assets[]|select(.id==$o)|.role]) and ($n!=$o)' <registry_file>"}, {"kind": "file", "path": "<unit_file>", "check": "python3 plans/core/compartments/check_all.py <unit_file>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "bash -c \"grep -q '<instance_id>' plans/hq/<lead_inbox>/<instance_id>-submit.md && grep -q '<old_asset>' plans/hq/<lead_inbox>/<instance_id>-submit.md && grep -q '<new_asset>' plans/hq/<lead_inbox>/<instance_id>-submit.md\""}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -70,10 +70,11 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 3. Steps (stamp each step's start time in the job file)
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
-2. Record the fresh head sha; re-verify the new asset is still registered approved (1 min).
-3. Swap the reference at the one path (2 min).
-4. Run python3 plans/core/compartments/check_all.py for the unit; confirm the diff is exactly the one path (3 min).
-5. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
+2. Record the fresh head sha; extract unit_before at the source sha; re-verify the new asset is registered approved with the same role (2 min).
+3. Swap the reference at the one path; old_asset must differ from new_asset (2 min).
+4. Run python3 plans/core/compartments/check_all.py <unit_file>; confirm the diff is exactly the one path (3 min).
+5. Write the submit note naming instance, old and new asset (1 min).
+6. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Commit touches exactly `target_files`; the JSON diff stays inside `target_paths`; no key added or removed.
@@ -83,7 +84,7 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 5. Report + git stamp
 Subject: `<instance_id> asset relinked`
-Trailers: `Job-Type: ASSET-RELINK@v2` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: ASSET-RELINK@v3` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

@@ -1,0 +1,66 @@
+[
+ {
+  "job_id": "TLDR-0906",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/TLDR-0906.md",
+   "manifesto/20261215-09.md"
+  ],
+  "lines_added": 64,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 09 sweep",
+  "enqueued_at": 1797343597.929388
+ },
+ {
+  "job_id": "TLDR-0925",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-719.md",
+   "job_types/_reviews/PDF-SEG-DRAFT-ravi-r1.md",
+   "job_types/json/ASSET-RELINK.md",
+   "jobs/ctx/TLDR-0925.md"
+  ],
+  "lines_added": 47,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "r-719 + fixes",
+  "enqueued_at": 1797343720.4282982
+ },
+ {
+  "job_id": "SYNC-MERGE-0910",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/6072.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0910",
+  "author": "ravi",
+  "files": [
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 504,
+  "lines_removed": 504,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
