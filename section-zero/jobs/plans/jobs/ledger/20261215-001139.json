@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "PLAN-DUR-MEASURE-2342",
+  "author": "ravi",
+  "files": [
+   "context/reports/PLAN-DUR-MEASURE-2342.md",
+   "context/reports/PLAN_DURATIONS.md"
+  ],
+  "lines_added": 119,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "PLAN-DUR-MEASURE-2342.md": [
+    0,
+    737
+   ],
+   "PLAN_DURATIONS.md": [
+    0,
+    7344
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "duration table by family median/p90/n from finished rows, snapshot+expiry (L-879), proposal input",
+  "enqueued_at": 1797311300.141159
+ },
+ {
+  "job_id": "SYNC-MERGE-0011",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/66390.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0011",
+  "author": "ravi",
+  "files": [
+   "hq/PLAN_BLOCKS_DRAFT_PROPOSAL.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
