@@ -387,31 +387,81 @@
      "gain": 0.891
     },
     "visual": {
-     "src": "unit-05 PDF v7 P101-P103 + CHOREOGRAPHY_v7 B049",
+     "src": "unit-05 PDF v7 P104, P101-P103 + CHOREOGRAPHY_v7 B049",
      "camera": {
       "move": "push",
-      "src": "unit-05 PDF v7 P101-P103 + CHOREOGRAPHY_v7 B049",
+      "src": "unit-05 PDF v7 P104, P101-P102 + CHOREOGRAPHY_v7 B049",
       "keys": [
        {
         "at": 0.0,
-        "pose": "top-down"
+        "pose": "P104 void: both kept prints recalled, first print bright centre-left slightly tilted toward camera, speed print dimmed behind upper right waiting for B050"
        },
        {
         "at": {
          "word": "B049.w03",
          "off": -0.02
         },
-        "pose": "low-oblique"
+        "pose": "P2/P101 first print settles full size then squares up close to camera, never mirrors; printed arrows traced by lit tubes with cone heads lifting a hair off paper, cream tags above tubes"
+       },
+       {
+        "at": {
+         "word": "B049.w18",
+         "off": -0.02
+        },
+        "pose": "P102 same camera, print background fades to about a quarter, thirteen arrows stay registered where print drew them"
        }
       ]
      },
      "choreography": {
-      "idea": "first kept print comes close in the void",
+      "idea": "both kept prints recalled in void, first print background stripped",
       "move": "push",
-      "why": "print recalled, arrows about to lift",
+      "why": "remember this photograph: evidence recalled before arrows become characters",
       "src": "plans/context/units/unit-05/CHOREOGRAPHY_v7.md"
      },
      "layers": [
+      {
+       "id": "first-print-recall@B049",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "word": "B049.w18",
+         "off": 0.0
+        }
+       ],
+       "entry": {
+        "kind": "fade"
+       },
+       "exit": {
+        "kind": "fade"
+       },
+       "why": "B033 size x history tray photograph bright centre-left, slight tilt; background fades to ~0.25 on Together",
+       "src": "unit-05 PDF v7 P104, P101, P102",
+       "opacity": 1.0,
+       "background_fade_to": 0.25,
+       "position": "centre-left"
+      },
+      {
+       "id": "speed-print-recall@B049",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "word": "B049.w03",
+         "off": 0.0
+        }
+       ],
+       "entry": {
+        "kind": "fade"
+       },
+       "exit": {
+        "kind": "fade"
+       },
+       "why": "B040 speed print dimmed behind upper right, waiting for B050; recalled with first print, backgrounds stripped later",
+       "src": "unit-05 PDF v7 P104",
+       "opacity": 0.35,
+       "position": "upper-right"
+      },
       {
        "id": "arrow-set-boats@B049",
        "role": "element",
@@ -429,7 +479,9 @@
         "kind": "carry"
        },
        "why": "same arrow set, same colours, persists B049-B056 (CHOREOGRAPHY_v7 persist)",
-       "src": "unit-05 PDF v7 P101-P103 + CHOREOGRAPHY_v7 B049"
+       "src": "unit-05 PDF v7 P101-P103 + CHOREOGRAPHY_v7 B049",
+       "tags": "twelve cream tags ride above arrow tips, no head covers a word; cutter untagged",
+       "colour_map": "one colour per boat word, same map P101-P107 whole unit"
       }
      ]
     },
@@ -448,16 +500,20 @@
     "visual": {
      "src": "unit-05 PDF v7 P101-P103, P107 + CHOREOGRAPHY_v7 B049.1",
      "camera": {
-      "move": "push",
-      "src": "unit-05 PDF v7 P101-P103, P107 + CHOREOGRAPHY_v7 B049.1",
+      "move": "orbit",
+      "src": "unit-05 PDF v7 P103, P107 + CHOREOGRAPHY_v7 B049.1",
       "keys": [
        {
         "at": 0.0,
-        "pose": "low-oblique"
+        "pose": "P103 top-down, print gone, thirteen arrows remain same place and orientation"
+       },
+       {
+        "at": 1.2,
+        "pose": "camera easing from top-down to low oblique, arrows stand in space"
        },
        {
         "at": 2.0,
-        "pose": "low-oblique"
+        "pose": "P107 low oblique held, twelve cream tags riding tips dimmed about half, cutter untagged"
        }
       ]
      },
@@ -482,7 +538,11 @@
         "kind": "carry"
        },
        "why": "same arrow set, same colours, persists B049-B056 (CHOREOGRAPHY_v7 persist)",
-       "src": "unit-05 PDF v7 P101-P103, P107 + CHOREOGRAPHY_v7 B049.1"
+       "src": "unit-05 PDF v7 P101-P103, P107 + CHOREOGRAPHY_v7 B049.1",
+       "tags": "twelve cream tags riding tips dimmed about half; cutter untagged as on print",
+       "tag_opacity": 0.5,
+       "colour_map": "one colour per boat word, same map whole unit",
+       "print_state": "gone, background stripped"
       }
      ]
     },
@@ -643,31 +703,92 @@
      "gain": 0.891
     },
     "visual": {
-     "src": "unit-05 PDF v7 P120, P108 + CHOREOGRAPHY_v7 B050",
+     "src": "unit-05 PDF v7 P108, P120 + CHOREOGRAPHY_v7 B050",
      "camera": {
-      "move": "hold",
-      "src": "unit-05 PDF v7 P120, P108 + CHOREOGRAPHY_v7 B050",
+      "move": "hold-then-rise",
+      "src": "unit-05 PDF v7 P108, P120 + CHOREOGRAPHY_v7 B050",
       "keys": [
        {
         "at": 0.0,
-        "pose": "speed-print viewpoint"
+        "pose": "P108 low level side camera at origin, coloured arrows flat"
        },
        {
         "at": {
-         "word": "B050.w03",
+         "word": "B050.w08",
          "off": -0.02
         },
-        "pose": "low side"
+        "pose": "same low level side camera; screen up is above plane, screen down below, no plane drawn"
+       },
+       {
+        "at": {
+         "word": "B050.w17",
+         "off": -0.02
+        },
+        "pose": "camera rises toward speed-print viewpoint for P120, preset before print appears, no flip"
        }
       ]
      },
      "choreography": {
-      "idea": "speed print same treatment, rise and sink",
-      "move": "hold",
-      "why": "no flip: camera preset to print viewpoint",
+      "idea": "speed axis grows, arrows lift and sink from low side camera",
+      "move": "hold-then-rise",
+      "why": "above/below plane reads literally up/down",
       "src": "plans/context/units/unit-05/CHOREOGRAPHY_v7.md"
      },
      "layers": [
+      {
+       "id": "speed-axis@B050",
+       "role": "element",
+       "time": [
+        {
+         "word": "B050.w04",
+         "off": 0.0
+        },
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "fade"
+       },
+       "exit": {
+        "kind": "fade"
+       },
+       "why": "thin lit tube with shaded cone head grows straight up out of origin on speed/its own axis, handwritten speed label beside head",
+       "src": "unit-05 PDF v7 P108 frame 1",
+       "label": "speed",
+       "form": "lit tube + cone head"
+      },
+      {
+       "id": "speed-ghosts@B050",
+       "role": "element",
+       "time": [
+        {
+         "word": "B050.w11",
+         "off": 0.0
+        },
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "fade"
+       },
+       "exit": {
+        "kind": "fade"
+       },
+       "why": "faint flat ghosts with dashed drop lines only on three fastest and three slowest; no other ghosts, no plane drawn",
+       "src": "unit-05 PDF v7 P108 frame 3",
+       "ghosts": [
+        "speedboat",
+        "hovercraft",
+        "runabout",
+        "houseboat",
+        "coracle",
+        "canoe"
+       ]
+      },
       {
        "id": "arrow-set-boats@B050",
        "role": "element",
@@ -685,7 +806,9 @@
         "kind": "carry"
        },
        "why": "same arrow set, same colours, persists B049-B056 (CHOREOGRAPHY_v7 persist)",
-       "src": "unit-05 PDF v7 P120, P108 + CHOREOGRAPHY_v7 B050"
+       "src": "unit-05 PDF v7 P120, P108 + CHOREOGRAPHY_v7 B050",
+       "motion": "every arrow rises or sinks smoothly by its speed value from lifted onward, complete by below it",
+       "colour_map": "one colour per boat word unchanged"
       }
      ]
     },
@@ -888,24 +1011,65 @@
       "keys": [
        {
         "at": 0.0,
-        "pose": "low side"
+        "pose": "P121 frame 1 speed-print view where P120 ended, cream tags just past cone heads"
        },
        {
         "at": {
          "word": "B051.w03",
          "off": -0.02
         },
-        "pose": "three-quarter"
+        "pose": "P121 frame 2 one continuous orbit about origin, about 35 degrees round, tags ride own tips never jump or reshuffle"
+       },
+       {
+        "at": {
+         "word": "B051.w10",
+         "off": -0.02
+        },
+        "pose": "P121 frame 3 three-quarter view about 70 degrees round and slightly higher; three dim lit axes with cone heads, handwritten size/history/speed, speed vertical"
+       },
+       {
+        "at": {
+         "word": "B051.w22",
+         "off": -0.02
+        },
+        "pose": "whole set held, tags dimming on But what makes them all boats"
        }
       ]
      },
      "choreography": {
-      "idea": "orbit to three-quarter view of the arrow set",
+      "idea": "one continuous orbit speed-print view to three-quarter",
       "move": "orbit",
-      "why": "differences seen close before pull-back",
+      "why": "each boat at tip of its arrow, differences seen before question",
       "src": "plans/context/units/unit-05/CHOREOGRAPHY_v7.md"
      },
      "layers": [
+      {
+       "id": "axes-size-history-speed@B051",
+       "role": "element",
+       "time": [
+        {
+         "word": "B051.w10",
+         "off": 0.0
+        },
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "fade"
+       },
+       "exit": {
+        "kind": "fade"
+       },
+       "why": "three dim lit tubes with shaded cone heads, handwritten size, history, speed labels; speed axis vertical label beside cone",
+       "src": "unit-05 PDF v7 P121 frame 3",
+       "labels": [
+        "size",
+        "history",
+        "speed"
+       ]
+      },
       {
        "id": "arrow-set-boats@B051",
        "role": "element",
@@ -923,7 +1087,9 @@
         "kind": "carry"
        },
        "why": "same arrow set, same colours, persists B049-B056 (CHOREOGRAPHY_v7 persist)",
-       "src": "unit-05 PDF v7 P121 + CHOREOGRAPHY_v7 B051"
+       "src": "unit-05 PDF v7 P121 + CHOREOGRAPHY_v7 B051",
+       "tags": "cream tag just past every cone head, rides own tip through orbit, never jumps/reshuffles; dims on But",
+       "colour_map": "print colours, one colour per boat word unchanged"
       }
      ]
     },
@@ -1109,24 +1275,84 @@
       "keys": [
        {
         "at": 0.0,
-        "pose": "three-quarter"
+        "pose": "P122 P121 three-quarter view, axes fading out"
        },
        {
         "at": {
-         "word": "B052.w03",
+         "word": "B052.w11",
          "off": -0.02
         },
-        "pose": "head-on, easing off-axis"
+        "pose": "one smooth swing round to head-on along new direction at P120 print camera bearing; same arrows same colours, head-on fan"
+       },
+       {
+        "at": {
+         "word": "B052.w12",
+         "off": -0.02
+        },
+        "pose": "P124 frame 1 head-on fan held inside ghost print frame"
+       },
+       {
+        "at": {
+         "word": "B052.w21",
+         "off": -0.02
+        },
+        "pose": "P124 frame 2 camera eases about 30 degrees aside, frame widens tilts and fades, fourth direction out of frame plane"
        }
       ]
      },
      "choreography": {
-      "idea": "swing back head-on; fourth direction past workshop frame",
+      "idea": "swing head-on, workshop frame ghost, room beyond it",
       "move": "orbit",
-      "why": "in here there is room",
+      "why": "no room in workshop, in here there is",
       "src": "plans/context/units/unit-05/CHOREOGRAPHY_v7.md"
      },
      "layers": [
+      {
+       "id": "print-frame-ghost@B052",
+       "role": "element",
+       "time": [
+        {
+         "word": "B052.w12",
+         "off": 0.0
+        },
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "fade"
+       },
+       "exit": {
+        "kind": "fade"
+       },
+       "why": "ghost rectangular print frame thin warm lit lines around head-on fan on In the workshop no room; widens tilts fades on In here there is",
+       "src": "unit-05 PDF v7 P124",
+       "form": "thin warm lit lines"
+      },
+      {
+       "id": "fourth-direction@B052",
+       "role": "element",
+       "time": [
+        {
+         "word": "B052.w21",
+         "off": 0.0
+        },
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "fade"
+       },
+       "exit": {
+        "kind": "fade"
+       },
+       "why": "thicker warm-white fourth direction runs out of frame plane from origin, shared shaft from B052.1 on",
+       "src": "unit-05 PDF v7 P124 frame 2",
+       "colour": "warm-white"
+      },
       {
        "id": "arrow-set-boats@B052",
        "role": "element",
@@ -1144,7 +1370,8 @@
         "kind": "carry"
        },
        "why": "same arrow set, same colours, persists B049-B056 (CHOREOGRAPHY_v7 persist)",
-       "src": "unit-05 PDF v7 P122, P124 + CHOREOGRAPHY_v7 B052"
+       "src": "unit-05 PDF v7 P122, P124 + CHOREOGRAPHY_v7 B052",
+       "colour_map": "film colour map unchanged through swing, one colour per boat word"
       }
      ]
     },
