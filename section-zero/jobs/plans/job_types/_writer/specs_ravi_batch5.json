@@ -1,0 +1,212 @@
+[
+ {
+  "id": "REV-CUT-CHECK",
+  "title": "Check one stretch against the reference cut, side by side",
+  "group": "review",
+  "sub": "cut",
+  "kind": "atomic",
+  "children": [],
+  "lane": "reviewer",
+  "tags": [
+   "review",
+   "cut",
+   "parity"
+  ],
+  "ready": "a unit or beat range is built in the live player AND the reference cut covers the same transcript span AND the reviewer is not a maker on this stretch",
+  "nopick": "the stretch is not in the live player yet; the reference cut has no matching span; the question is one frame (REV-FRAME-PROOF) or the whole phone watch (REV-PHONE-WATCH)",
+  "inputs": [
+   "live player at a named sha",
+   "reference cut span",
+   "unit PDF",
+   "visual standards{}"
+  ],
+  "output": "one verdict file: at-parity or below-cut per beat, each gap named with the fixing type; below-cut caps the unit score at 79",
+  "est": 10,
+  "review": "the verdict format gate passes; a second non-maker re-checks one below-cut beat or the pass",
+  "fs": "film",
+  "std": [
+   "visual",
+   "structure"
+  ],
+  "flow": "review",
+  "comp": "unit",
+  "fill": [
+   "scope.unit",
+   "source=[live sha, reference cut @sha]",
+   "target_files=[<unit_dir>/cut_check_<sha>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "resolve={unit_dir, sha, lead_inbox}"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "<unit_dir>/cut_check_<sha>.md",
+    "check": "bash -c \"grep -q '^sha: <sha>' <unit_dir>/cut_check_<sha>.md && grep -Eq '^verdict: (at-parity|below-cut)$' <unit_dir>/cut_check_<sha>.md && grep -Eq '^beat [A-Za-z0-9.]+: (at-parity|below-cut)' <unit_dir>/cut_check_<sha>.md && { grep -q '^verdict: at-parity$' <unit_dir>/cut_check_<sha>.md || grep -Eq '^gap: .+ fix: [A-Z][A-Z-]+$' <unit_dir>/cut_check_<sha>.md; }\""
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"
+   }
+  ],
+  "start": "The cut is the floor for camera, look and 3D, never a ceiling and never copied where it is objectively wrong. Below-cut work never goes live.",
+  "context": [
+   "the live stretch and the reference span",
+   "the unit PDF",
+   "visual standards"
+  ],
+  "steps": [
+   "Record the fresh head sha; line up live and reference on the same transcript span (2 min).",
+   "Walk beat by beat: camera, look, real 3D, motion; mark at-parity or below-cut per beat (5 min).",
+   "Write the verdict with one gap: line per below-cut beat naming the fixing type (3 min)."
+  ],
+  "done": [
+   "every beat in the span marked at-parity or below-cut",
+   "below-cut verdict names each gap with its fixing type",
+   "objectively wrong cut choices are named as such, never demanded as parity"
+  ],
+  "stamp": "cut checked",
+  "fail": [
+   "Live stretch missing a beat the cut has: verdict below-cut, gap names the producing type; never average the stretch into a pass."
+  ],
+  "version": 1
+ },
+ {
+  "id": "REV-GATE-BUILD",
+  "title": "Build one executable gate for a mistake class seen twice",
+  "group": "review",
+  "sub": "gate",
+  "kind": "atomic",
+  "children": [],
+  "lane": "builder",
+  "tags": [
+   "review",
+   "gate",
+   "checker"
+  ],
+  "ready": "a mistake class has recurred at least twice with evidence (lesson or mistakes ledger) AND no existing checker refuses it",
+  "nopick": "first occurrence (a lesson row is enough); an existing checker already refuses it (fix the wiring instead); the gate would need a taste judgement (that stays reviewer work)",
+  "inputs": [
+   "mistake evidence (lesson/ledger ids)",
+   "the tool the gate belongs in"
+  ],
+  "output": "one checker rule with a planted bad case refused and a good case passing, wired into the tool selftest",
+  "est": 10,
+  "review": "the selftest passes with the planted cases; a non-maker runs one fresh bad input of the same class and confirms refusal",
+  "fs": "system",
+  "std": [
+   "structure"
+  ],
+  "flow": "review",
+  "comp": "none",
+  "fill": [
+   "scope.tool",
+   "source=[lesson ids, tool @sha]",
+   "target_files=[<tool_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "resolve={tool_file, lead_inbox}"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "<tool_file>",
+    "check": "python3 <tool_file> --selftest"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"
+   }
+  ],
+  "start": "A rule written twice is a gate not built. The gate refuses the mistake, it does not warn about it.",
+  "context": [
+   "the mistake evidence",
+   "the tool and its selftest",
+   "structure standards"
+  ],
+  "steps": [
+   "Reproduce the mistake on the current tool; capture the passing bad input (2 min).",
+   "Add the refusal rule in the tool that owns the check (4 min).",
+   "Plant the bad case and a good case in the selftest; run it (3 min).",
+   "Name the gate in the lesson row; hand to the lead (1 min)."
+  ],
+  "done": [
+   "planted bad case refused, good case passes, selftest green",
+   "gate lives in the owning tool, not a new script per mistake",
+   "lesson row names the gate"
+  ],
+  "stamp": "gate built",
+  "fail": [
+   "The class cannot be decided mechanically: say so in the note with the evidence and keep it reviewer work; never build a gate that guesses."
+  ],
+  "version": 1
+ },
+ {
+  "id": "OPS-PLAN-HOUR",
+  "title": "Plan the next hour of instances from the approved day plan",
+  "group": "ops",
+  "sub": "plan",
+  "kind": "atomic",
+  "children": [],
+  "lane": "lead",
+  "tags": [
+   "ops",
+   "plan",
+   "hour"
+  ],
+  "ready": "an approved day plan exists (OPS-PLAN-DAY DONE, Hadi yes recorded) AND the queue state and lane capacities are readable",
+  "nopick": "no approved day plan (planning ahead of consent); the hour would mint production instances the day plan does not name; a lane is mid-kill-diagnosis (diagnose first)",
+  "inputs": [
+   "approved day plan @sha",
+   "queue state",
+   "lane capacities",
+   "standards{}"
+  ],
+  "output": "one hour plan: instances to mint in order with lane, estimate and dependency, sized to lane capacity; nothing minted by this job",
+  "est": 8,
+  "review": "the plan format gate passes; the other lead spot-checks one lane total against capacity",
+  "fs": "system",
+  "std": [
+   "structure"
+  ],
+  "flow": "ops",
+  "comp": "none",
+  "fill": [
+   "scope.hour",
+   "source=[day plan @sha]",
+   "target_files=[plans/hq/plan/<instance_id>-hour.json, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "resolve={lead_inbox}"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "plans/hq/plan/<instance_id>-hour.json",
+    "check": "jq -e '(.day_plan_sha|length>0) and (.instances|length>0) and all(.instances[]; .type and .lane and (.estimate_min>0) and (.estimate_min<=10))' plans/hq/plan/<instance_id>-hour.json"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"
+   }
+  ],
+  "start": "Plan the hour, mint nothing. OPS-INSTANCE-CREATE turns this plan into instances; a plan is not production.",
+  "context": [
+   "the approved day plan",
+   "queue state and oldest unreviewed age",
+   "lane capacities"
+  ],
+  "steps": [
+   "Read the day plan hour slice and the queue state (2 min).",
+   "Size instances to lane capacity, dependencies first, review capacity reserved (4 min).",
+   "Write the hour plan JSON; run the format check (2 min)."
+  ],
+  "done": [
+   "every instance names type, lane, estimate at most 10, dependency",
+   "lane totals fit capacity with review room reserved",
+   "nothing minted by this job"
+  ],
+  "stamp": "hour planned",
+  "fail": [
+   "Day plan slice cannot fill the hour without breaking a dependency: plan the shorter hour and name the blocker; never mint around a gate."
+  ],
+  "version": 1
+ }
+]

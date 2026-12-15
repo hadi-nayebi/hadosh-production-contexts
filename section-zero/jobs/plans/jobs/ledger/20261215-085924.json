@@ -1,0 +1,61 @@
+[
+ {
+  "job_id": "TLDR-0928",
+  "author": "ravi",
+  "files": [
+   "hq/FOCUS.md",
+   "hq/LESSONS.md",
+   "hq/inbox_ravi/r-713.md",
+   "hq/team_ravi/tldr-20261215-0851__tldr__0851.md",
+   "hq/team_ravi/tldr-20261215-0853__tldr__0853.md",
+   "job_types/asset/ASSET-PACK.md",
+   "jobs/ctx/TLDR-0928.md"
+  ],
+  "lines_added": 57,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "r-713 + ASSET-PACK v3 + TLDR-0847 sweep",
+  "enqueued_at": 1797342970.1537127
+ },
+ {
+  "job_id": "TLDR-0938",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-714.md",
+   "job_types/ASSIGNMENT.md",
+   "job_types/_writer/specs_ravi_batch5.json",
+   "job_types/ops/OPS-PLAN-HOUR.md",
+   "job_types/review/REV-CUT-CHECK.md",
+   "job_types/review/REV-GATE-BUILD.md",
+   "jobs/ctx/TLDR-0938.md"
+  ],
+  "lines_added": 514,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "r-714 + batch 5 catalog 87/93",
+  "enqueued_at": 1797343086.2020643
+ },
+ {
+  "job_id": "SWEEP-0859",
+  "author": "ravi",
+  "files": [
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "hq/team_ravi/tldr-20261215-0857__tldr__0857.md"
+  ],
+  "lines_added": 680,
+  "lines_removed": 669,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

@@ -82,15 +82,15 @@ Rules: every file follows TEMPLATE.md; existing drafts (Noema's PDF-01…13, Rav
 | 73 | REV-SAMPLE | review | Noema | Ravi | written |
 | 74 | REV-CHECK-ALL | review | Noema | Ravi | written |
 | 75 | REV-FRAME-PROOF | review | Ravi | Noema | written |
-| 76 | REV-CUT-CHECK | review | Ravi | Noema | to write |
+| 76 | REV-CUT-CHECK | review | Ravi | Noema | written |
 | 77 | REV-PHONE-WATCH | review | Noema | Ravi | written |
-| 78 | REV-GATE-BUILD | review | Ravi | Noema | to write |
+| 78 | REV-GATE-BUILD | review | Ravi | Noema | written |
 | 79 | LIVE-PROMOTE | delivery | Noema | Ravi | written |
 | 80 | RUNTIME-TRIM | delivery | Noema | Ravi | written |
 | 81 | FINAL-CAPTURE | delivery | Noema | Ravi | written |
 | 82 | PUBLISH-PACK | delivery | Noema | Ravi | written |
 | 83 | OPS-PLAN-DAY | ops | Noema | Ravi | written |
-| 84 | OPS-PLAN-HOUR | ops | Ravi | Noema | to write |
+| 84 | OPS-PLAN-HOUR | ops | Ravi | Noema | written |
 | 85 | OPS-INSTANCE-CREATE | ops | Noema | Ravi | written |
 | 86 | OPS-DISPATCH | ops | Ravi | Noema | to write |
 | 87 | OPS-QUEUE-REPAIR | ops | Ravi | Noema | to write |

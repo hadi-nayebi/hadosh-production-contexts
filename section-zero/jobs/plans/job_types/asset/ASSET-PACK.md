@@ -3,7 +3,7 @@ type_id: ASSET-PACK
 title: "Composite: produce and register every planned asset for one unit"
 group: asset
 subgroup: pack
-version: 2
+version: 3
 status: draft-for-review
 kind: composite
 children: ["ASSET-REGISTER", "ASSET-PACK-REVIEW", "AUD-MUSIC-FIND", "AUD-SFX-FIND", "AUD-EDIT", "IMG-GENERATE", "IMG-EDIT", "IMG-FIND", "VID-BLENDER-RENDER", "VID-FIND", "VID-EDIT", "BL-MODEL", "BL-MATERIAL", "BL-LIGHT-CAMERA", "BL-ANIMATE", "BL-STILL", "MG-ELEMENT", "MG-LABEL", "MG-RIG", "MG-EFFECT", "DATA-FIND"]
@@ -20,14 +20,14 @@ estimated_minutes: 6
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: "non-maker"
-review_method: "children --all-done exits 0 and the jq coverage check proves every plan id is registered; ASSET-PACK-REVIEW (non-maker) is the terminal child"
+review_method: "children --all-done exits 0 and the jq coverage check proves every plan row is covered (produced approved, or reuse approved); ASSET-PACK-REVIEW (non-maker) is the terminal child"
 film_or_system: film
 skills_to_load: []
 standards_groups: ["visual", "audio", "structure"]
-instance_fill: ["scope.unit", "source=[asset plan @sha, asset registry @sha]", "target_files=[plans/job_instances/]", "resolve={asset_plan, asset_registry, lead_inbox}"]
+instance_fill: ["scope.unit", "source=[asset plan @sha, asset registry @sha]", "target_files=[plans/job_instances/, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "resolve={asset_plan, asset_registry, lead_inbox}"]
 info_flow: "PDF->assets"
 compartment: unit
-deliverables: [{"kind": "file", "path": "plans/job_instances/", "check": "python3 plans/core/jobs/jobs.py children <instance_id> --all-done"}, {"kind": "file", "path": "<asset_registry>", "check": "jq -e --slurpfile p <asset_plan> '([$p[0].assets[].id] - [.assets[]|select(.approved==true)|.id])|length==0' <asset_registry>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "file", "path": "plans/job_instances/", "check": "python3 plans/core/jobs/jobs.py children <instance_id> --all-done"}, {"kind": "file", "path": "<asset_registry>", "check": "jq -e --slurpfile p <asset_plan> '([.assets[]|select(.approved==true)|.id]) as $ok | all($p[0].assets[]; (.reuse // .id) as $want | $ok|index($want))' <asset_registry>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -78,12 +78,12 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Commit touches exactly `target_files`; the JSON diff stays inside `target_paths`; no key added or removed.
 - every child DONE, ASSET-PACK-REVIEW last
-- every plan id registered and approved
+- every plan row covered: produced id registered approved, or reuse id approved in the registry
 - superseded assets left registered; retirement only via AB-RETIRE
 
 ## 5. Report + git stamp
 Subject: `<instance_id> unit asset pack complete`
-Trailers: `Job-Type: ASSET-PACK@v2` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: ASSET-PACK@v3` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.
