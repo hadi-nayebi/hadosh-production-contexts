@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "TLDR-1140",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-758.md",
+   "hq/team_ravi/tldr-20261215-1137__tldr__1137.md",
+   "job_types/_reviews/REV-PHONE-WATCH-ravi-r1.md",
+   "jobs/ctx/TLDR-1140.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "r-758 + review 36",
+  "enqueued_at": 1797352754.6061459
+ },
+ {
+  "job_id": "SWEEP-1140",
+  "author": "ravi",
+  "files": [
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 749,
+  "lines_removed": 719,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
