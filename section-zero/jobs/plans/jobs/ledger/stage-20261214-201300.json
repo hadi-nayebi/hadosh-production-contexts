@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "LAYER-B067-STUB-INFRAME-R",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "LAYER-B067-STUB-INFRAME-R/done-unreviewed: B067 dashed stub tip 0.62->0.36x mat-tip fully in 390px frame, bold cyan dashes + tip dot, independent eye 8/10",
+  "files": [
+   "system/scenes/section-zero/b066-071.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "f30d7e0c90377cb2b29c8a698037fad2d08ad807"
+ }
+]

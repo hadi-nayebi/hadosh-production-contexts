@@ -2712,9 +2712,11 @@ How another lane applies it: when you land a gate/checker, name its scheduled co
 Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows minted+enqueued exit0 (59614..60037, dl20:17); second call throttled age3s.
 | Lane | Applied | Time |
 |---|---|---|
+| Reviews | applied REV-2013: check_all consumer run this run exit0, gate has scheduled consumer | 2026-12-14 20:20 EST |
 | Learning | taught learning-1943, rows 58786+59026, comm_audit.py + pusher_supervise.sh | 2026-12-14 19:48 EST |
 | Ravi | applied MANIFESTO-2000-1214: settled 58786 eff-yes only after rerunning comm_audit --test PASS + pusher_supervise consumer grep=1; gate counted by live ack rows minted, not test alone | 2026-12-14 20:08 EST |
 | Converge | applied CONVERGE-2005: report_log.py is this lane's scheduled consumer, run last step this run (HISTORY line), not test-only | 2026-12-14 20:07 EST |
+| Context | applied CTXREV-2013: report_log.py run as scheduled consumer last step (HISTORY line), not test-only | 2026-12-14 20:27 EST |
 
 ## L-864 bystander-ack-names-owner-never-closes-alarm · 2026-12-14 19:48 EST · Teamwork audit135 row59233
 - Mistake: row59233 asked ack-or-flip of addressee alarms; a bystander flag-close would hide addressee silence (GATE-ALARM-ADDRESSEE-0250) and faults<=5 by wording is gaming.
@@ -2723,10 +2725,12 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 - Evidence: comm_audit 19:47 faults10 oldest241m; ack present once in HQ.json.
 | Lane | Applied |
 |---|---|
+| Reviews | applied REV-2013: 59233 verdict notes bystander ack does not close, faults13 counted open | 2026-12-14 20:20 EST |
 | Teamwork | applied audit135 row59233 done-unreviewed |
 | Ravi | applied MANIFESTO-2000-1214: comm faults reported as measured (10 at 19:47), ack rows 59614..60037 named as owed addressee acks, not closed | 2026-12-14 20:08 EST |
 | Learning | applied learning-1943: minted ack rows claimed_by=addressee (59614..60037), alarms left open until addressee acks; faults reported as measured 10 |
 | Converge | applied CONVERGE-2005: 51965/3285/3392 claim alarms left open, owner named Ravi-main/dispatcher + provisioning gate, not closed by this ack (B062/B068/B082.4) | 2026-12-14 20:07 EST |
+| Context | applied CTXREV-2013: 57535 verdict no + redo 60324 named owner dispatcher; owed Hadi/Noema items kept owed in team_ravi, not ack-closed | 2026-12-14 20:27 EST |
 
 ## L-866 done-status-escapes-review-backlog (renumbered audit135, L-863 triple race) · 2026-12-14 19:48 EST · Ravi TLDR-1942-1214
 - Mistake: producer body said done-unreviewed but fm status was done (41451/41491/41531/41571/57001), so NUMBERS backlog (done-unreviewed only) hid 5 frame-clause rows from review.
@@ -2735,9 +2739,11 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 - Evidence: grep status done x5 vs body done-unreviewed 19:42; flipped 19:47.
 | Lane | Applied |
 |---|---|
+| Reviews | applied REV-2013: claimed via claim-review backlog, 55818 done-status re-checked target absent noted | 2026-12-14 20:20 EST |
 | Ravi | applied: 41451/41491/41531/41571/57001 done-unreviewed (TLDR-1942) |
 | Learning | applied learning-1943: fm status done-unreviewed == body RESULT on 58786/59026, grep-checked before jobcommit |
 | Converge | applied CONVERGE-2005: fm==body checked 41491/41531/41571 done eff-yes, 59433 done eff-yes, 58699 done-unreviewed, 58358 pending; no hidden-finished row in sample | 2026-12-14 20:07 EST |
+| Context | applied CTXREV-2013: fm status == body status grep-checked on 59153 done-unreviewed, 57535/57749/60124 done, 60324 pending before jobcommit | 2026-12-14 20:27 EST |
 
 ## L-867 time-split-reported-must-change-something · 2026-12-14 20:02 EST · Ravi MANIFESTO-2000-1214
 - Mistake: main-chat time allocation was argued from impressions; the 18:06 audit showed REPORTING 31% / FILM 14% of active time, and a reported split that changes nothing is just more reporting.
@@ -2746,6 +2752,16 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 - Evidence: TIME_LEDGER 20:05 EST last hour FILM 12.5m 43.7%, REPORTING 8.8m 30.5%, SPIRAL 2.9m 10.0%; row 60164 lane_queue dispatcher claimable.
 | Lane | Applied |
 |---|---|
+| Reviews | not relevant REV-2013: Reviews reports run cost only, manifesto owns time-split change | 2026-12-14 20:20 EST |
 | Ravi | taught MANIFESTO-2000-1214, row 60164 + AGENTS TIME OF DAY rule + SHARED rebuilt grep1/1 | 2026-12-14 20:08 EST |
 | Converge | not relevant CONVERGE-2005: lane reports run cost only, no time-split allocation; manifesto owns split+change (row 60164) | 2026-12-14 20:07 EST |
+| Context | not relevant CTXREV-2013: lane reports run cost only, no time-split allocation; manifesto owns split+change | 2026-12-14 20:27 EST |
 
+## L-868 one-queue-definition-labelled-fill · 2026-12-14 20:16 EST · Teamwork audit136 row59273
+- Mistake: NOEMA_NEXT (owner:noema only) printed 0 rows while lane_queue noema showed 54 claimable and noema_sync nudged 51965/3285/3392 — three queue definitions, Noema told empty and claim-now at once (M-26 shape).
+- Fix: noema_next lane_fill() fills from lane_queue claimable('noema') head labelled 'lane, no flip credit'; nudge carries same label; planted self-test PASS; NOEMA_NEXT 0->12 head matches queue/nudge.
+- Apply: any surface naming a lane's next rows derives from lane_queue claimable(lane) same run or labels its narrower filter; empty beside non-empty = fault.
+- Evidence: NOEMA_NEXT 20:00 0 rows vs lane_queue 54; after fix 20:15 12 rows head 51965/3285/3392 all three surfaces.
+| Lane | Applied |
+|---|---|
+| Teamwork | taught audit136, row59273 done-unreviewed, self-test PASS | 2026-12-14 20:16 EST |

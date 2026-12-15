@@ -1,0 +1,76 @@
+[
+ {
+  "job_id": "TLDR-1935-NOEMA-QUEUE",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.md",
+   "jobs/ctx/59273.md"
+  ],
+  "lines_added": 451,
+  "lines_removed": 417,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "TLDR end-of-run + lesson + brief",
+  "enqueued_at": 1797295298.4763243
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-201300.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch f30d7e0 ledger (1 jobs)",
+  "enqueued_at": 1797297180.1134303
+ },
+ {
+  "job_id": "SYNC-MERGE-2017",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/57001.md",
+   "jobs/ctx/57749.md",
+   "jobs/ctx/58699.md",
+   "jobs/ctx/58826.md",
+   "jobs/ctx/58986.md",
+   "jobs/ctx/59113.md",
+   "jobs/ctx/59153.md",
+   "jobs/ctx/59233.md",
+   "jobs/ctx/59313.md"
+  ],
+  "lines_added": 219,
+  "lines_removed": 19,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 10 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2017",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "hq/STRATEGY.json",
+   "hq/team_ravi/liaison-20261214-2014__liaison__2014.md",
+   "hq/team_ravi/liaison-20261214-2015__liaison__2015.md"
+  ],
+  "lines_added": 418,
+  "lines_removed": 403,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
