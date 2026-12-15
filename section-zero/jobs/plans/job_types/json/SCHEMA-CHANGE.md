@@ -31,6 +31,7 @@ git_schema:
   blocked: {commits: [job_file, inbox_file], requires: [held_on, blocker_owner]}
   submit: {commits: [job_file, target_files, inbox_file], refuses: [extra_files, missing_targets, illegal_status_jump], timing: submit_minus_claim_minus_held}
   review: {commits: [job_file, inbox_file], reviewer: non_maker}
+  guards: [target_without_job_scoped_to_live_instances, inbox_seal_allowlisted, minutes_from_queue_receipt_time, warn_only_planning_until_clean_round]
   conditional: {if_depends_on: depends_on_instances_done, if_hq_required: inbox_file_in_submit}
 written_by: Noema
 instance_id: ""
