@@ -1,0 +1,33 @@
+[
+ {
+  "job_id": "ESC-LIAISON-0513",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261215-0516-2__liaison__0516.md",
+   "hq/team_ravi/liaison-20261215-0516__liaison__0516.md",
+   "jobs/ctx/68062.md"
+  ],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison sweep 0513 no new Noema r-690 due0525",
+  "enqueued_at": 1797329830.1865246
+ },
+ {
+  "job_id": "SWEEP-0519",
+  "author": "ravi",
+  "files": [
+   "hq/FOCUS.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
