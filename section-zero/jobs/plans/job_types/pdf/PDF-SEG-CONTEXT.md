@@ -9,7 +9,7 @@ kind: atomic
 children: []
 owner: lane
 role: builder
-default_lane: Forward
+default_lane: builder
 ready_when: "PDF-SEGMENT"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on same scope"
 do_not_pick_when: "held_on input missing, frozen span, maker would review own work"

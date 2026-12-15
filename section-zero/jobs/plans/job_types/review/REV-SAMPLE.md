@@ -9,12 +9,12 @@ kind: atomic
 children: []
 owner: lane
 role: reviewer
-default_lane: Reviews
+default_lane: builder
 ready_when: "done jobs sample"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on same scope"
 do_not_pick_when: "held_on input missing, frozen span, maker would review own work"
 filter_tags: [review, reviews, transcript-or-pdf-ready]
-side_chats: [Reviews]
+side_chats: [builder]
 inputs: ["done jobs sample"]
 output: "agreement rate; disputes decided"
 estimated_minutes: 9

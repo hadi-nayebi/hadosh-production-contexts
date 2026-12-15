@@ -8,12 +8,12 @@ status: draft-for-review
 kind: atomic
 children: []
 owner: main
-default_lane: main
+default_lane: builder
 ready_when: "clock wake"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN"
 do_not_pick_when: "production paused without Hadi consent to implement plan"
 filter_tags: [tldr, main]
-side_chats: [main]
+side_chats: [builder]
 inputs: ["clock wake"]
 output: "jobs created/refilled or exact blocker; TLDR+audio delivered"
 estimated_minutes: 10
