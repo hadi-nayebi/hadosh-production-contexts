@@ -29,7 +29,7 @@ for reuse); coverage opens asset_path and hashes it (Noema ASSET-PACK r4:
 sixty-four repeated letters passed as asset_sha256). done_at values are
 compared as instants, never strings (r4: 10:30+02:00 passed as after 09:30Z).
 """
-import glob, hashlib, json, os, re, sys
+import glob, hashlib, json, os, re, sys, unicodedata
 from datetime import datetime, timezone
 
 INST = os.environ.get("JOBS_INST_DIR", "plans/job_instances")
@@ -86,8 +86,71 @@ def load_json_strict(path):
         return json.load(f, object_pairs_hook=_strict_pairs)
 
 
+def _norm_id(v):
+    """Identity normalisation (r10): strip zero-width/format chars, casefold."""
+    return "".join(c for c in str(v or "")
+                   if unicodedata.category(c) != "Cf").strip().casefold()
+
+
+# Instance front-matter keys (template); a spelling variant of one of
+# these (Lifecycle, claimed-by, TYPE_ID) is a contradictory duplicate
+# the YAML engine reads as a different key (r10).
+KNOWN_INST_KEYS = {
+    "type_id", "title", "group", "subgroup", "version", "status", "kind",
+    "children", "owner", "default_lane", "side_chats", "filter_tags",
+    "ready_when", "pick_when", "do_not_pick_when", "inputs", "output",
+    "estimated_minutes", "size_bucket", "kill_at_minutes", "reviewer",
+    "review_method", "film_or_system", "skills_to_load", "standards_groups",
+    "instance_fill", "info_flow", "compartment", "deliverables",
+    "hadi_verdict", "git_schema", "written_by", "reviewed_by",
+    "instance_id", "type_version", "lifecycle", "held_on", "objective",
+    "source", "scope", "target_files", "target_paths", "may_create_paths",
+    "depends_on_instances", "parent_instance", "redo_of", "deadline",
+    "claimed_by", "claimed_at", "claimed_head", "maker_run", "held_since",
+    "held_minutes", "done_at", "own_minutes", "attempts", "lane",
+    "shape_record", "resolve", "frozen", "blockers"}
+
+
+def _key_norm(k):
+    return re.sub(r"[^a-z0-9]", "", _norm_id(k))
+
+
+def record_key_error(fm, label):
+    """r10: case-variant/extra contradictory keys beside the bound ones
+    (child Lifecycle: FAILED / status: FAILED beside lifecycle DONE, a
+    CANCELLED pack carrying Lifecycle: RUNNING) sealed exit 0."""
+    known = {_key_norm(k): k for k in KNOWN_INST_KEYS}
+    for k, v in fm.items():
+        if not isinstance(k, str):
+            return f"{label}: non-string front-matter key {k!r}"
+        if _key_norm(k) in ("status", "verdict", "winner", "result") and \
+                k != "status":
+            return f"{label}: contradictory extra key {k!r}: {v!r}"
+        if k == "status" and _norm_id(v) in (
+                "failed", "failure", "rejected", "killed", "banana"):
+            return f"{label}: status {v!r} contradicts lifecycle {fm.get('lifecycle')!r}"
+        want = known.get(_key_norm(k))
+        if want is not None and k != want:
+            return (f"{label}: key {k!r} is a spelling variant of {want!r} "
+                    f"({v!r} beside {fm.get(want)!r})")
+    return None
+
+
 def all_inst():
-    return [read_inst(p) for p in sorted(glob.glob(os.path.join(INST, "*.md")))]
+    # r10: discovery was top-level *.md only; a second pack as P2.MD or
+    # inst/sub/P2.md and an extra BANANA child in K9.MD / inst/sub/K9.md
+    # were invisible. Walk recursively, any .md case, follow symlinks,
+    # dedupe by realpath so a symlinked alias is not a second instance.
+    paths, seen = [], set()
+    for root, dirs, files in os.walk(INST, followlinks=True):
+        dirs.sort()
+        for fn in sorted(files):
+            if fn.casefold().endswith((".md", ".markdown")):
+                fp = os.path.join(root, fn)
+                rp = os.path.realpath(fp)
+                if rp not in seen:
+                    seen.add(rp); paths.append(fp)
+    return [read_inst(p) for p in sorted(paths)]
 
 
 def kids_of(iid):
@@ -392,8 +455,16 @@ def producers_of(type_file):
 def row_of(k):
     # r9: "plan_row: a1 plan_row: a2" passed on the first match; exactly
     # one token or the child binds no row (expected-set mismatch refuses).
-    toks = re.findall(r"plan_row:\s*(\S+)", str(k.get("objective", "")))
-    return toks[0] if len(toks) == 1 else None
+    obj = str(k.get("objective", ""))
+    toks = list(re.finditer(r"plan_row:\s*(\S+)", obj))
+    if len(toks) != 1:
+        return None
+    # r10: objective "not plan_row: a1" bound row a1; a negated token is
+    # not a positive claim on the row.
+    if re.search(r"\b(not|no|never|without|isn't|isnt|don't|dont|non)\b[^.;]*$",
+                 obj[:toks[0].start()], re.I):
+        return None
+    return toks[0].group(1)
 
 
 def cmd_asset_children(a):
@@ -411,6 +482,10 @@ def cmd_asset_children(a):
         return refuse(str(e))
     if not kids:
         return refuse(f"no children of {a['instance']}")
+    for k in kids:  # r10 contradictory extra keys on child records
+        err = record_key_error(k, f"child {k.get('instance_id')}")
+        if err:
+            return refuse(err)
     # Noema r4: a producer child sourced from a stale plan (oldsha999) passed;
     # every child source must pin this plan sha.
     err = check_scope_source(kids, a["unit"], a.get("plan-sha"))
@@ -537,11 +612,11 @@ def cmd_asset_children(a):
                               f"{base['instance_id']} {base.get('done_at')!r} of depends "
                               f"row {dep} (plan_row {r['id']})")
     for f in ("maker_run", "claimed_by"):  # review sharing a producer's maker passed
-        rv = str(review.get(f) or "").strip().casefold()  # r9: RUN-K1 escaped
+        rv = _norm_id(review.get(f))  # r9 casefold; r10 zero-width strip
         for k in live:
             if k is review:
                 continue
-            if str(k.get(f) or "").strip().casefold() == rv:
+            if _norm_id(k.get(f)) == rv:
                 return refuse(f"ASSET-PACK-REVIEW {f} {rv!r} equals child "
                               f"{k['instance_id']} ({k.get('type_id')}) {f} "
                               "(reviewer must be non-maker)")
@@ -563,22 +638,27 @@ def cmd_asset_children(a):
     # non-maker-vs-parent proof could rest on an unrelated record. Bind
     # canonical type, canonical unit, and a non-terminal lifecycle.
     par = parents[0]
-    if canon_type(par.get("type_id")) != "asset-pack":
+    err = record_key_error(par, f"parent pack {a['instance']}")
+    if err:
+        return refuse(err)
+    if canon_type(par.get("type_id")) != canon_type("ASSET-PACK"):
         return refuse(f"parent instance {a['instance']} type_id "
                       f"{par.get('type_id')!r} is not ASSET-PACK")
     if canon_unit(unit_of(par)) != canon_unit(a["unit"]):
         return refuse(f"parent pack {a['instance']} scope.unit "
                       f"{unit_of(par)!r} != unit {a['unit']!r}")
-    if par.get("lifecycle") in ("FAILED", "KILLED", "ESCALATED") + TERMINAL_OK + DONE:
+    # r10: parent lifecycle BANANA / lowercase running closed; only a
+    # known non-terminal lifecycle can close.
+    if par.get("lifecycle") not in OPEN:
         return refuse(f"parent pack {a['instance']} lifecycle "
-                      f"{par.get('lifecycle')!r} is failed/killed/terminal, "
-                      "it cannot close")
+                      f"{par.get('lifecycle')!r} is not a known non-terminal "
+                      f"lifecycle {OPEN}, it cannot close")
     for f in ("maker_run", "claimed_by"):
         pv = str(parents[0].get(f) or "").strip()
         if not pv:
             return refuse(f"parent pack {a['instance']} has no {f} "
                           "(provenance unproved)")
-        if pv.casefold() == str(review.get(f) or "").strip().casefold():  # r9
+        if _norm_id(pv) == _norm_id(review.get(f)):  # r9 casefold, r10 Cf
             return refuse(f"ASSET-PACK-REVIEW {f} {pv!r} equals parent pack "
                           f"{a['instance']} {f} (reviewer must be non-maker "
                           "vs the parent too)")
@@ -611,16 +691,36 @@ def cmd_coverage(a):
         return refuse("registry is not the canonical entries shape "
                       "{entries: [...]} written by ASSET-REGISTER/"
                       "ASSET-PACK-REVIEW")
+    # r10: exact registry record — banana top-level key, entry extra
+    # approved: false / status2: draft, case-variant duplicate id A1
+    # draft entry all sealed. Known key sets only, every entry checked.
+    if set(registry) != {"entries"}:
+        return refuse(f"registry top-level keys {sorted(registry)} != "
+                      "['entries'] (unknown/extra keys refused)")
+    ENTRY_KEYS = {"id", "plan_row", "status", "medium", "role", "unit",
+                  "pdf_sha", "plan_sha", "asset_path", "asset_sha256",
+                  "producer_instance", "register_instance", "provenance",
+                  "measured", "reason", "reuse_approved_for"}
     reg = {}
     for e in registry.get("entries") or []:
-        if isinstance(e, dict) and e.get("id"):
-            if e["id"] in reg:
-                return refuse(f"duplicate registry id {e['id']}")
-            reg[e["id"]] = e
+        if not isinstance(e, dict) or not isinstance(e.get("id"), str) \
+                or not e["id"].strip():
+            return refuse(f"registry entry without a string id: {e!r}")
+        extra = set(e) - ENTRY_KEYS
+        if extra:
+            return refuse(f"registry entry {e['id']} has unknown keys "
+                          f"{sorted(extra)} (exact entry key set refused)")
+        if _norm_id(e["id"]) in reg:
+            return refuse(f"duplicate registry id {e['id']} "
+                          "(case/format-insensitive)")
+        reg[_norm_id(e["id"])] = e
     seen_path, seen_sha = {}, {}  # Noema r6: one file covered two produced rows
     for r in rows:
         want = r.get("reuse") or r["id"]
-        e = reg.get(want)
+        e = reg.get(_norm_id(want))
+        if e is not None and e["id"] != want:
+            return refuse(f"plan row {r['id']}: registry id {e['id']!r} "
+                          f"is only a case/format variant of {want!r}")
         if e is None:
             return refuse(f"plan row {r['id']}: {want} not in registry")
         if e.get("status") != "approved":
@@ -637,7 +737,7 @@ def cmd_coverage(a):
         if not HEX64.match(str(e.get("asset_sha256", ""))):
             return refuse(f"plan row {r['id']}: registry {want} has no asset_sha256")
         # Noema r4: asset_sha256 of 64 repeated letters passed, no file opened.
-        apath = e.get("asset_path") or e.get("path")
+        apath = e.get("asset_path")  # r10: path fallback sealed
         if not apath:
             return refuse(f"plan row {r['id']}: registry {want} has no asset_path to open")
         cand = [apath, os.path.join(os.path.dirname(os.path.abspath(a["registry"])), apath)]
@@ -648,7 +748,11 @@ def cmd_coverage(a):
         # Noema ASSET-PACK r9: a data row whose registered asset was the
         # plan file itself (sha = plan_sha) covered with no produced
         # asset behind it; the registry file itself likewise refuses.
-        if real in (os.path.realpath(a["plan"]), os.path.realpath(a["registry"])):
+        # r10: a hardlink to the plan file has a different realpath but
+        # the same inode; samefile catches it.
+        if real in (os.path.realpath(a["plan"]), os.path.realpath(a["registry"])) or \
+                os.path.samefile(real, a["plan"]) or \
+                os.path.samefile(real, a["registry"]):
             return refuse(f"plan row {r['id']}: asset_path {apath!r} resolves "
                           "to the plan or registry file itself, not a "
                           "produced asset")
@@ -695,6 +799,13 @@ def cmd_coverage(a):
             # by substring; it must be a list containing plan_sha exactly.
             if raf is not None and not isinstance(raf, list):
                 return refuse(f"reuse row {r['id']}: reuse_approved_for is not a list")
+            # r10: reuse_approved_for naming another plan sealed when
+            # unit/pdf happened to match; a present list that does not
+            # name this plan is an approval for elsewhere, full stop.
+            if raf is not None and a["plan-sha"] not in raf:
+                return refuse(f"reuse row {r['id']}: reuse_approved_for "
+                              f"{raf!r} does not name this plan "
+                              f"{a['plan-sha'][:12]} (approved for another plan)")
             bound = (str(e.get("unit")) == str(a["unit"])
                      and e.get("pdf_sha") == a["pdf-sha"]) or \
                     a["plan-sha"] in (raf or [])
@@ -720,28 +831,41 @@ def cmd_asset_note(a):
         plan_bytes = open(a["plan"], "rb").read()
     except (OSError, ValueError) as e:
         return refuse(str(e))
-    # Noema r6: a bogus plan_sha256 of repeated f passed — asset-note never
-    # hashed the plan file. Hash it like coverage/asset-children do.
     if hashlib.sha256(plan_bytes).hexdigest() != a["plan-sha"]:
         return refuse("plan file sha256 != pinned plan-sha (plan moved since mint)")
-    dup = dup_keys(txt, ("unit", "coverage", "plan_sha256", "instance", "result"))
-    if dup:
-        return refuse(f"note repeats key line(s) {dup} (contradictory duplicates refused)")
-    for k, v in (("unit", a["unit"]), ("coverage", f"{len(rows)}/{len(rows)}"), ("plan_sha256", a["plan-sha"])):
-        if not has_line(txt, k, v):
-            return refuse(f"note missing line {k}: {v}")
-    # Noema r6: a note naming OTHER-PACK-99 with result FAILED passed.
+    # r10 strict known-key note: heading/table/checkbox/bold/blockquote/
+    # equals/quoted/hyphenated duplicates, status: FAILED, extra banana
+    # keys and FAILED prose all sealed beside the good lines, and a
+    # multi-token or negated result passed the single-token gate. Every
+    # non-empty line must be exactly `key: value` with a known key.
+    allowed = {"instance", "unit", "coverage", "plan_sha256", "result"}
+    seen = {}
+    for ln in txt.splitlines():
+        if not ln.strip():
+            continue
+        m = re.fullmatch(r"([a-z][a-z0-9_]*): (\S+)", ln)
+        if not m or m.group(1) not in allowed:
+            return refuse(f"note line {ln.strip()[:80]!r} is not an exact "
+                          f"known-key line {sorted(allowed)} (strict note "
+                          "format; markdown-variant/extra/FAILED lines refused)")
+        if m.group(1) in seen:
+            return refuse(f"note repeats key line {m.group(1)!r} "
+                          "(contradictory duplicates refused)")
+        seen[m.group(1)] = m.group(2)
+    for k, v in (("unit", str(a["unit"])),
+                 ("coverage", f"{len(rows)}/{len(rows)}"),
+                 ("plan_sha256", a["plan-sha"])):
+        if seen.get(k) != v:
+            return refuse(f"note {k} {seen.get(k)!r} != {v!r}")
     if a.get("instance"):
-        if not has_line(txt, "instance", a["instance"]):
-            return refuse(f"note missing line instance: {a['instance']} "
-                          "(a note naming another pack is refused)")
-    else:
-        others = re.findall(r"^\s*(?i:instance)\s*:\s*(\S+)\s*$", txt, re.M)
-        if len(others) > 1:
-            return refuse("note names more than one instance")
-    res = re.findall(r"^\s*(?i:result)\s*:\s*(\S+)\s*$", txt, re.M)
-    if res and res[0] not in ("DONE", "SUBMITTED", "COMPLETE", "OK", "PASS"):
-        return refuse(f"note result {res[0]!r} contradicts a completed pack")
+        if seen.get("instance") != a["instance"]:
+            return refuse(f"note instance {seen.get('instance')!r} != "
+                          f"{a['instance']!r} (a note naming another pack "
+                          "is refused)")
+    if "result" in seen and seen["result"] not in (
+            "DONE", "SUBMITTED", "COMPLETE", "OK", "PASS"):
+        return refuse(f"note result {seen['result']!r} is not a positive "
+                      "single-token result for a completed pack")
     print("COMPOSITE NOTE OK")
     return 0
 
@@ -762,7 +886,9 @@ def canon_type(v):
     """Canonical type spelling: 'asset-pack', 'Asset_Pack', ' ASSET-PACK '
     are one type (Noema ASSET-PACK r8: lowercase type_id escaped one-open
     beside the real pack, as scope.unit spellings did at r7)."""
-    return re.sub(r"[\s_]+", "-", str(v or "").strip().casefold())
+    # r10: ASSET.PACK / ASSET--PACK / ASSETPACK escaped; every
+    # separator spelling is one type.
+    return re.sub(r"[^a-z0-9]", "", _norm_id(v))
 
 
 def cmd_one_open(a):
@@ -771,7 +897,20 @@ def cmd_one_open(a):
         insts = all_inst()
     except ValueError as e:
         return refuse(str(e))
+    # r10: a second pack reusing instance_id P1 was excluded by the
+    # != instance filter; duplicate identity refuses outright.
+    same_id = [fm for fm in insts if fm.get("instance_id") == a["instance"]]
+    if len(same_id) > 1:
+        return refuse(f"instance_id {a['instance']} found {len(same_id)} "
+                      "times (a second pack reusing the closing "
+                      "instance_id is refused)")
     for fm in insts:
+        if canon_type(fm.get("type_id")) == canon_type(a["type"]) and \
+                fm.get("instance_id") != a["instance"]:
+            # r10: CANCELLED pack carrying Lifecycle: RUNNING beside it
+            err = record_key_error(fm, f"instance {fm.get('instance_id')}")
+            if err and canon_unit(unit_of(fm)) in (want, ""):
+                return refuse(err)
         if (canon_type(fm.get("type_id")) == canon_type(a["type"])
                 and fm.get("instance_id") != a["instance"]
                 and fm.get("lifecycle") not in TERMINAL_OK):
@@ -1435,6 +1574,107 @@ def selftest():
     reg_d["entries"][0].update(asset_path=dp, asset_sha256=ds)
     json.dump(reg_d, open(reg_dp, "w"))
     run(cmd_coverage, da, 0, "honest data asset accepted (r9)")
+    # ---- Noema ASSET-PACK r10 planted cases ----
+    run(cmd_asset_children, aa, 0, "r10 good asset children")
+    json.dump(reg, open(reg_p, "w")); run(cmd_coverage, ca, 0, "r10 good coverage")
+    open(note, "w").write(good_note); run(cmd_asset_note, naa, 0, "r10 good asset note")
+    for extra in ("# unit: 70\n", "| unit | 70 |\n", "- [ ] unit: 70\n",
+                  "status: FAILED\n", "**result: FAILED**\n",
+                  "> result: FAILED\n", "result = FAILED\n",
+                  "'result: FAILED'\n", "# instance: OTHER-PACK\n",
+                  "plan-sha256: " + "f" * 64 + "\n", "banana: yes\n",
+                  "the pack FAILED\n"):
+        open(note, "w").write(good_note + extra)
+        run(cmd_asset_note, naa, 3, f"asset note {extra.strip()!r} refused (r10 strict)")
+    for res in ("FAILED nothing packed", "banana orange grape",
+                "not done, never submitted"):
+        open(note, "w").write(good_note + f"result: {res}\n")
+        run(cmd_asset_note, naa, 3, f"asset note result {res!r} refused (r10)")
+    open(note, "w").write(good_note + "result: DONE\n")
+    run(cmd_asset_note, naa, 0, "asset note positive result accepted (r10)")
+    # discovery: .MD, subdirectory, separator type spellings, reused id
+    def pack_file(path, iid="P2", typ="ASSET-PACK", life="RUNNING", extra=""):
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        open(path, "w").write(
+            f"---\ninstance_id: {iid}\ntype_id: {typ}\nlifecycle: {life}\n"
+            f"parent_instance: ''\nscope: {{unit: '7'}}\n{extra}---\n")
+    oo = {"type": "ASSET-PACK", "unit": "7", "instance": "P1"}
+    pack_file(os.path.join(INST, "P2.MD"))
+    run(cmd_one_open, oo, 3, "second pack P2.MD refused (r10 discovery)")
+    os.remove(os.path.join(INST, "P2.MD"))
+    pack_file(os.path.join(INST, "sub", "P2.md"))
+    run(cmd_one_open, oo, 3, "second pack inst/sub/P2.md refused (r10)")
+    os.remove(os.path.join(INST, "sub", "P2.md"))
+    for typ in ("ASSET.PACK", "ASSET--PACK", "ASSETPACK"):
+        pack_file(os.path.join(INST, "P2.md"), typ=typ)
+        run(cmd_one_open, oo, 3, f"second pack type_id {typ} refused (r10)")
+    pack_file(os.path.join(INST, "P2.md"), iid="P1")
+    run(cmd_one_open, oo, 3, "second pack reusing instance_id P1 refused (r10)")
+    pack_file(os.path.join(INST, "P2.md"), life="CANCELLED",
+              extra="Lifecycle: RUNNING\n")
+    run(cmd_one_open, oo, 3, "CANCELLED pack with Lifecycle RUNNING refused (r10)")
+    os.remove(os.path.join(INST, "P2.md"))
+    run(cmd_one_open, oo, 0, "r10 one-open good after plants")
+    # extra BANANA child discovery + negated plan_row + contradictory keys
+    pack_file(os.path.join(INST, "K9.MD"), iid="K9", typ="BANANA", life="DONE")
+    k9 = open(os.path.join(INST, "K9.MD")).read().replace(
+        "parent_instance: ''", "parent_instance: P1")
+    open(os.path.join(INST, "K9.MD"), "w").write(k9)
+    run(cmd_asset_children, aa, 3, "extra BANANA child K9.MD refused (r10)")
+    os.remove(os.path.join(INST, "K9.MD"))
+    pack_file(os.path.join(INST, "sub", "K9.md"), iid="K9", typ="BANANA",
+              life="DONE")
+    k9 = open(os.path.join(INST, "sub", "K9.md")).read().replace(
+        "parent_instance: ''", "parent_instance: P1")
+    open(os.path.join(INST, "sub", "K9.md"), "w").write(k9)
+    run(cmd_asset_children, aa, 3, "extra BANANA child inst/sub/K9.md refused (r10)")
+    os.remove(os.path.join(INST, "sub", "K9.md"))
+    inst("K1", "IMG-FIND", obj="not plan_row: a1", src=f"plan.json @{plan_sha}")
+    run(cmd_asset_children, aa, 3, "objective not plan_row: a1 refused (r10)")
+    inst("K1", "IMG-FIND", obj="plan_row: a1", src=f"plan.json @{plan_sha}")
+    for extra in ("Lifecycle: FAILED\n", "status: FAILED\n"):
+        k1 = open(os.path.join(INST, "K1.md")).read()
+        open(os.path.join(INST, "K1.md"), "w").write(
+            k1.replace("\n---\n", "\n" + extra + "---\n"))
+        run(cmd_asset_children, aa, 3,
+            f"child {extra.strip()} beside DONE refused (r10)")
+        inst("K1", "IMG-FIND", obj="plan_row: a1", src=f"plan.json @{plan_sha}")
+    inst("K5", "ASSET-PACK-REVIEW", src=f"plan.json @{plan_sha}",
+         maker="run-\u200bK1")
+    run(cmd_asset_children, aa, 3, "review maker zero-width variant refused (r10)")
+    inst("K5", "ASSET-PACK-REVIEW", src=f"plan.json @{plan_sha}",
+         claimed="worker-\u200bP1")
+    run(cmd_asset_children, aa, 3, "review claimed_by zero-width variant refused (r10)")
+    inst("K5", "ASSET-PACK-REVIEW", src=f"plan.json @{plan_sha}")
+    for life in ("BANANA", "running"):
+        inst("P1", "ASSET-PACK", life=life, parent="")
+        run(cmd_asset_children, aa, 3, f"parent lifecycle {life} refused (r10)")
+    inst("P1", "ASSET-PACK", life="RUNNING", parent="")
+    run(cmd_asset_children, aa, 0, "r10 good asset children after plants")
+    # coverage exact registry record
+    for label, mutate in (
+            ("entry approved false", lambda r: r["entries"][0].update(approved=False)),
+            ("entry status2 draft", lambda r: r["entries"][0].update(status2="draft")),
+            ("banana top-level key", lambda r: r.update(banana=1)),
+            ("case-variant duplicate A1", lambda r: r["entries"].append(
+                dict(r["entries"][0], id="A1", status="draft"))),
+            ("banana entry", lambda r: r["entries"].append({"banana": 1})),
+            ("path fallback no asset_path", lambda r: r["entries"][0].update(
+                path=r["entries"][0].pop("asset_path"))),
+            ("reuse approved for another plan", lambda r:
+                r["entries"][2].update(unit="7", pdf_sha="pdfsha1",
+                                       reuse_approved_for=["e" * 64]))):
+        reg2 = json.loads(json.dumps(reg)); mutate(reg2)
+        json.dump(reg2, open(reg_p, "w"))
+        run(cmd_coverage, ca, 3, f"coverage {label} refused (r10)")
+    json.dump(reg, open(reg_p, "w")); run(cmd_coverage, ca, 0, "r10 good coverage after plants")
+    hl = os.path.join(t, "hardlinked-plan.json")
+    if os.path.exists(hl):
+        os.remove(hl)
+    os.link(plan_dp2, hl)
+    reg_d["entries"][0].update(asset_path=hl, asset_sha256=plan_d_sha)
+    json.dump(reg_d, open(reg_dp, "w"))
+    run(cmd_coverage, da, 3, "data asset hardlinked to plan file refused (r10)")
     shutil.rmtree(t)
     print(f"composite_check selftest {ok[0]}/{ok[1]}")
     return 0 if ok[0] == ok[1] else 1

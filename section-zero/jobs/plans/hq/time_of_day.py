@@ -59,6 +59,17 @@ def sql(page, seq):
 
 
 def report(pages, tag="manifesto"):
+    # MANIFESTO-1700: stale/duplicated pages (p1 saved as p2, turns
+    # 200+ missing) silently zeroed the last hour. Refuse when the
+    # newest turn in the pages is over 65 min old: paging failure.
+    raw=[]
+    for pg in pages:
+        d=json.load(open(pg)); raw += d.get("result",d).get("rows",d.get("rows",[])) if isinstance(d,dict) else d
+    if raw:
+        newest=max(r.get("end_epoch",0) for r in raw)
+        if newest < datetime.now(TZ).timestamp()-65*60:
+            print("time_of_day: REFUSED stale day pages (newest turn >65min old); ledger untouched", file=sys.stderr)
+            sys.exit(2)
     rows = ta.load_rows(pages)
     if not rows:
         # MANIFESTO-1000: a wrong day_p file silently appended 0.0-active

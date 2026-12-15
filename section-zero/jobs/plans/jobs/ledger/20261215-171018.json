@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "FIX-1707b",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1707b.md",
+   "core/jobs/composite_check.py",
+   "job_types/_claims/locks/ASSET-PACK.fix.v10.lock",
+   "job_types/_writer/specs_ravi_asset-pack_fix1701a_r10.json",
+   "job_types/asset/ASSET-PACK.md",
+   "jobs/ctx/FIX-1707b.md"
+  ],
+  "deletes": [],
+  "lines_added": 416,
+  "lines_removed": 45,
+  "beat_bytes": {
+   "FIX-1707b.md": [
+    0,
+    698
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "ASSET-PACK v10->v11 owner fix Noema r10 composite_check strict note/discovery/registry",
+  "enqueued_at": 1797372485.1995814
+ },
+ {
+  "job_id": "MANIFESTO-1700-1215",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER.md",
+   "hq/TIME_LEDGER_HISTORY.jsonl",
+   "hq/team_ravi/manifesto-20261215-1708__manifesto__1708.md",
+   "hq/time_of_day.py",
+   "job_types/_claims/locks/CAPTURE-JOIN.review.v2.lock",
+   "job_types/_reviews/CAPTURE-JOIN-ravi-r3.md",
+   "jobs/ctx/MANIFESTO-1700-1215.md",
+   "manifesto/20261215-17.md"
+  ],
+  "deletes": [],
+  "lines_added": 139,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "CAPTURE-JOIN r3 change review + time_of_day stale guard + manifesto 17:00",
+  "enqueued_at": 1797372524.015454
+ }
+]
