@@ -3,31 +3,32 @@ type_id: AB-PICK
 title: "Pick the A/B winner by the spec decision rule and Hadi verdict"
 group: ab
 subgroup: pick
-version: 2
+version: 3
 status: draft-for-review
 kind: atomic
 children: []
 owner: lane
+role: lead
 default_lane: lead
 side_chats: ["lead"]
 filter_tags: ["ab", "pick", "verdict"]
 ready_when: "AB-BUILD DONE at the source sha with every variant scored"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
 do_not_pick_when: "any variant unscored or BLOCKED; the decision rule in the spec does not cover the scores; Hadi verdict not yet given (HELD on Hadi)"
-inputs: ["AB-BUILD build record @sha", "AB-SPEC decision rule @sha", "Hadi verdict"]
-output: "pick record: winner path, loser paths, both scores, the decision rule applied, Hadi verdict reference"
-estimated_minutes: 5
-size_bucket: 5
-kill_at_minutes: 10
+inputs: ["AB-BUILD JSON build record @sha: every variant scored", "AB-SPEC spec file @sha: decision rule", "Hadi verdict with message-id hadi_ref"]
+output: "JSON pick record {winner, losers, scores, rule, hadi_ref}: winner and losers partition the build variants, scores copied from the build record, rule verbatim from the spec"
+estimated_minutes: 7
+size_bucket: 10
+kill_at_minutes: 20
 reviewer: "non-maker"
-review_method: "the pick record names the rule and both scores; the other lead re-applies the rule to the scores"
+review_method: "rerun ab_checks.py pick; the other lead re-applies the spec decision rule to the build scores and records the evidence; Hadi-Ref trailer equals the pick hadi_ref"
 film_or_system: film
 skills_to_load: []
 standards_groups: ["structure"]
-instance_fill: ["scope.spec_instance", "source=[AB-BUILD @sha, AB-SPEC @sha]", "target_files=[<pick_record>, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "resolve={pick_record, lead_inbox}"]
+instance_fill: ["scope.spec_instance", "source=[AB-BUILD @sha, AB-SPEC @sha]", "target_files=[<pick_record>, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "resolve={pick_record, build_record, spec_file, hadi_ref, lead_inbox}"]
 info_flow: "A/B"
 compartment: video
-deliverables: [{"check": "grep -q '^winner: ' <pick_record> && grep -q '^rule: ' <pick_record> && grep -q '^hadi_ref: ' <pick_record>", "kind": "file", "path": "<pick_record>"}, {"check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md", "kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"check": "python3 plans/core/jobs/ab_checks.py pick --record <pick_record> --build-record <build_record> --spec <spec_file> --hadi-ref <hadi_ref>", "kind": "file", "path": "<pick_record>"}, {"check": "grep -q '[^[:space:]]' plans/hq/<lead_inbox>/<instance_id>-submit.md", "kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 hadi_verdict: true
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -60,33 +61,33 @@ attempts: 0
 # AB-PICK — Pick the A/B winner by the spec decision rule and Hadi verdict
 
 ## 1. Start
-The rule decides, Hadi confirms. A pick that cannot cite the rule and both scores is not a pick.
+The rule decides, Hadi confirms. A pick that cannot cite the rule and both scores is not a pick. Pick record is JSON {winner, losers, scores, rule, hadi_ref}; ab_checks.py pick recomputes a highest/lowest rule from the build scores, so picking by taste cannot seal.
 
 If any `source` path is missing or its sha differs: do not start; set `lifecycle: HELD`, `held_on: <exact input>`, seal a BLOCKED note, take other claimable work.
 
 ## 2. Context gathering (before any change)
-1. the build record scores
-2. the spec decision rule at sha
-3. Hadi verdict on the variants
+1. the AB-BUILD build record at sha: variants and scores
+2. the AB-SPEC spec file at sha: metric and decision rule
+3. Hadi verdict on the variants, as a message-id hadi_ref
 
 ## 3. Steps (stamp each step's start time in the job file)
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
-2. Apply the spec decision rule to the scores; name the winner and losers (2 min).
+2. Apply the spec decision rule to the build-record scores; name the winner and every loser. A highest/lowest rule is recomputed by ab_checks.py; any other rule needs rule_evidence in the record for the reviewer to re-apply (2 min).
 3. Wait HELD on Hadi verdict; the kill clock excludes the wait (0 own min).
-4. Write the pick record with winner, losers, scores, rule and hadi_ref; submit (3 min).
+4. Write the JSON pick record: winner, losers (every other variant), scores copied exactly from the build record, rule verbatim from the spec, hadi_ref as Hadi's message id; run ab_checks.py pick and submit only on exit 0 (3 min).
 5. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Commit touches exactly `target_files`; the JSON diff stays inside `target_paths`; no key added or removed.
-- pick record names winner, every loser, both scores, the rule applied and the Hadi reference
-- AB-RETIRE is claimable for the losers
+- ab_checks.py pick exits 0: winner and losers exactly partition the build-record variants, pick scores equal build scores, rule is the spec decision_rule verbatim and recomputes to the winner (highest/lowest) or carries rule_evidence, hadi_ref equals the instance hadi_ref in message-id format
+- every loser is named exactly once, so AB-RETIRE can be minted per loser from this record
 
 ## 5. Report + git stamp
 Subject: `<instance_id> ab-pick done`
-Trailers: `Job-Type: AB-PICK@v2` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: AB-PICK@v3` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.
-- Kill at 10 min from claim: stop, never merge partial work; OPS-QUEUE-REPAIR finds the step and cause, something changes, then reactivate (never unchanged). Killed twice → ESCALATED.
+- Kill at 20 min from claim: stop, never merge partial work; OPS-QUEUE-REPAIR finds the step and cause, something changes, then reactivate (never unchanged). Killed twice → ESCALATED.
 - Review no → REJECTED, `<id>-R` for a different worker. Second failure → ESCALATED (type vs input).
-- Scores tie or the rule does not cover them: HELD on Hadi with both scores named; never pick by taste.
+- Scores tie or the rule does not cover them: HELD on Hadi with both scores named; never pick by taste. ab_checks.py refuses a tie under a highest/lowest rule.

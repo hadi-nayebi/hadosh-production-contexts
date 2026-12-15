@@ -14,7 +14,6 @@ ready_when: "BL-LIGHT-CAMERA DONE and lit blend registered at sha, BL-ANIMATE DO
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on same scope"
 do_not_pick_when: "held_on input missing, frozen span, maker would review own work, checker plan job not DONE where ready_when names it"
 filter_tags: [asset, builder]
-side_chats: [builder, reviewer]
 side_chats: [builder]
 inputs: ["ASSET-PLAN DONE at sha"]
 output: "still image dimensions and content pass"
@@ -26,10 +25,6 @@ review_method: "sample 5 claims from report; pass only if <=1/5 wrong, with evid
 film_or_system: film
 skills_to_load: []
 standards_groups: [visual, structure]
-instance_fill: [objective, source, scope, target_files, target_paths, may_create_paths, still_file, record_file, blend_file, frame_w, frame_h, frame, lead_inbox]
-compartment: scene
-info_flow: "PDF->assets"
-deliverables: [{"kind": "image", "path": "<still_file>", "check": "python3 plans/core/jobs/asset_checks.py image <still_file> --width <frame_w> --height <frame_h>"}, {"kind": "record", "path": "<record_file>", "check": "jq -e '(.blend_sha|test(\"^[0-9a-f]{7,64}$\")) and (.frame==<frame>) and (.width==<frame_w>) and (.height==<frame_h>)' <record_file>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "grep -q <instance_id> plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 instance_fill: [objective, source, scope, target_files, target_paths, may_create_paths, still_file, record_file, blend_file, lc_still, frame_w, frame_h, frame, image_min_std, render_ref_min_ssim, lead_inbox]
 compartment: scene
 info_flow: "PDF->assets"

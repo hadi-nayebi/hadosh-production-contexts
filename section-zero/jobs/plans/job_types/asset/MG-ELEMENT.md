@@ -14,7 +14,6 @@ ready_when: "ASSET-PLAN row DONE at sha (medium motion, producer MG-ELEMENT) nam
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on same scope"
 do_not_pick_when: "held_on input missing, frozen span, maker would review own work, checker plan job not DONE where ready_when names it"
 filter_tags: [asset, builder]
-side_chats: [builder, reviewer]
 side_chats: [builder]
 inputs: ["ASSET-PLAN DONE at sha"]
 output: "element record with provenance"
@@ -29,7 +28,6 @@ standards_groups: [visual, structure]
 instance_fill: [objective, source, scope, target_files, target_paths, may_create_paths, svg_file, record_file, asset_id, stroke_min_frac, lead_inbox]
 compartment: scene
 info_flow: "PDF->assets"
-deliverables: [{"kind": "svg", "path": "<svg_file>", "check": "grep -q viewBox <svg_file>"}, {"kind": "record", "path": "<record_file>", "check": "jq -e '(.asset_id==\"<asset_id>\") and (.ids|length>0) and (.stroke_frac>=<stroke_min_frac>) and (.raster==false)' <record_file>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "grep -q <instance_id> plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 deliverables: [{"kind": "svg", "path": "<svg_file>", "check": "grep -q viewBox <svg_file>"}, {"kind": "record", "path": "<record_file>", "check": "jq -e '(.asset_id==\"<asset_id>\") and (.ids|length>0) and (.stroke_frac>=<stroke_min_frac>) and (.raster==false)' <record_file>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require result"}]
 git_schema: {}
 written_by: Noema

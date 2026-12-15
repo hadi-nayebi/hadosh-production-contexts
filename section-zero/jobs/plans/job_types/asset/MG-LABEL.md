@@ -14,7 +14,6 @@ ready_when: "ASSET-PLAN row DONE at sha (medium motion, producer MG-LABEL) lists
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on same scope"
 do_not_pick_when: "held_on input missing, frozen span, maker would review own work, checker plan job not DONE where ready_when names it"
 filter_tags: [asset, builder]
-side_chats: [builder, reviewer]
 side_chats: [builder]
 inputs: ["ASSET-PLAN DONE at sha"]
 output: "label record text exact"
@@ -29,7 +28,6 @@ standards_groups: [visual, transcript, structure]
 instance_fill: [objective, source, scope, target_files, target_paths, may_create_paths, label_file, transcript_sha, label_min_px, max_labels, lead_inbox]
 compartment: scene
 info_flow: "PDF->assets"
-deliverables: [{"kind": "labels", "path": "<label_file>", "check": "jq -e '(.labels|length>0 and length<=<max_labels>) and ([.labels[].id]|length==(unique|length)) and (.labels|all(.[];(.size_px>=<label_min_px>) and (.states|length>0))) and (.transcript_sha==\"<transcript_sha>\")' <label_file>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "grep -q <instance_id> plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 deliverables: [{"kind": "labels", "path": "<label_file>", "check": "jq -e '(.labels|length>0 and length<=<max_labels>) and ([.labels[].id]|length==(unique|length)) and (.labels|all(.[];(.size_px>=<label_min_px>) and (.states|length>0))) and (.transcript_sha==\"<transcript_sha>\")' <label_file>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require result"}]
 git_schema: {}
 written_by: Noema

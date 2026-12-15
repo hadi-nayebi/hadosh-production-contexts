@@ -14,6 +14,14 @@ Exit 0 means the census ran; stale latest reviews are data in the output.
 Exit 2 means the census input itself is broken (missing assignment/review
 directory, an unparseable review name, or a reviewed type with no canonical
 assignment row/file).
+
+A file in `_reviews/` whose name carries a delimited `attack` or `probe`
+token (e.g. `REVIEW-CHECK-GATE-noema-attack-1213.md`) is a gate
+attack/probe note, not a canonical `<TYPE>-<ravi|noema>-r<N>.md` review:
+it is listed separately as non-canonical and never counted or refused on.
+Any other unparseable name (e.g. `X-ONE-noema-rX.md`, a canonical-looking
+name with a broken round) is still an error: silently ignoring it would
+hide a review that was meant to count.
 """
 import json
 import re
@@ -24,6 +32,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 REVIEW_RE = re.compile(r"^(.+)-(ravi|noema)-r(\d+)\.md$")
+NONCANONICAL_RE = re.compile(r"(?:^|-)(?:attack|probe)(?:-|$)")
 ASSIGNMENT_RE = re.compile(
     r"^\|\s*\d+\s*\|\s*([A-Z0-9]+(?:-[A-Z0-9]+)+)\s*\|\s*([a-z]+)\s*\|",
     re.M,
@@ -39,12 +48,16 @@ def assignment_map(root):
 def latest_reviews(root):
     reviews = []
     errors = []
+    noncanonical = []
     for path in sorted((root / "_reviews").glob("*.md")):
         if path.name == "README.md":
             continue
         match = REVIEW_RE.match(path.name)
         if not match:
-            errors.append(f"unparseable review filename: {path.name}")
+            if NONCANONICAL_RE.search(path.stem):
+                noncanonical.append(path.name)
+            else:
+                errors.append(f"unparseable review filename: {path.name}")
             continue
         reviews.append(
             {
@@ -59,7 +72,7 @@ def latest_reviews(root):
         current = latest.get(review["type"])
         if current is None or review["round"] > current["round"]:
             latest[review["type"]] = review
-    return reviews, latest, errors
+    return reviews, latest, errors, noncanonical
 
 
 def shadow_files(root, reviewed_types, canonical):
@@ -76,10 +89,10 @@ def shadow_files(root, reviewed_types, canonical):
 def run_census(root=ROOT, checker=None):
     root = Path(root)
     if not (root / "ASSIGNMENT.md").exists() or not (root / "_reviews").is_dir():
-        return {"errors": ["ASSIGNMENT.md or _reviews/ missing"]}
+        return {"errors": ["ASSIGNMENT.md or _reviews/ missing"], "noncanonical_files": []}
 
     groups = assignment_map(root)
-    reviews, latest, errors = latest_reviews(root)
+    reviews, latest, errors, noncanonical = latest_reviews(root)
     canonical = {}
     results = []
 
@@ -128,8 +141,17 @@ def run_census(root=ROOT, checker=None):
         "stale": [item for item in results if not item["pass"]],
         "results": results,
         "shadow_files": shadow_files(root, set(latest), canonical),
+        "noncanonical_files": noncanonical,
         "errors": errors,
     }
+
+
+def print_noncanonical(census):
+    files = census.get("noncanonical_files") or []
+    if files:
+        print(f"  non-canonical attack/probe files ignored ({len(files)}):")
+        for name in files:
+            print(f"    {name}")
 
 
 def print_text(census):
@@ -137,6 +159,7 @@ def print_text(census):
         print("review_census: REFUSED")
         for error in census["errors"]:
             print(f"  {error}")
+        print_noncanonical(census)
         return
     print(
         "review_census: "
@@ -152,6 +175,7 @@ def print_text(census):
         print(f"  shadow files ignored ({len(census['shadow_files'])}):")
         for path in census["shadow_files"]:
             print(f"    {path}")
+    print_noncanonical(census)
 
 
 def selftest():
@@ -169,6 +193,12 @@ def selftest():
         (root / "reviews" / "X-ONE.md").write_text("superseded review\n", encoding="utf-8")
         (root / "_reviews" / "X-ONE-noema-r1.md").write_text("old\n", encoding="utf-8")
         (root / "_reviews" / "X-ONE-noema-r2.md").write_text("new\n", encoding="utf-8")
+        # Planted non-canonical gate notes: must be listed, never counted,
+        # and must not refuse the census.
+        (root / "_reviews" / "REVIEW-CHECK-GATE-noema-attack-1213.md").write_text(
+            "attack\n", encoding="utf-8"
+        )
+        (root / "_reviews" / "X-ONE-ravi-probe-1.md").write_text("probe\n", encoding="utf-8")
 
         seen = []
 
@@ -184,6 +214,19 @@ def selftest():
             census["pass"] == 1,
             seen == [("X-ONE-noema-r2.md", "asset/X-ONE.md")],
             census["shadow_files"] == ["assets/X-ONE.md", "reviews/X-ONE.md"],
+            census["noncanonical_files"]
+            == ["REVIEW-CHECK-GATE-noema-attack-1213.md", "X-ONE-ravi-probe-1.md"],
+        ]
+
+        # Planted malformed canonical-looking name (broken round): still
+        # flagged as an error, canonical counts unchanged.
+        (root / "_reviews" / "X-ONE-noema-rX.md").write_text("broken\n", encoding="utf-8")
+        broken = run_census(root, checker=checker)
+        checks += [
+            broken["errors"] == ["unparseable review filename: X-ONE-noema-rX.md"],
+            broken["review_files"] == 2,
+            broken["types_reviewed"] == 1,
+            broken["noncanonical_files"] == census["noncanonical_files"],
         ]
         print(f"review_census selftest {sum(checks)}/{len(checks)}")
         return 0 if all(checks) else 3

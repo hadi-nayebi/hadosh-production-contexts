@@ -14,7 +14,6 @@ ready_when: "every UNIT-FINAL100 DONE and LIVE-PROMOTE DONE at live_sha and clon
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on same scope"
 do_not_pick_when: "held_on input missing, frozen span, maker would review own work, checker plan job not DONE where ready_when names it"
 filter_tags: [asset, builder]
-side_chats: [builder, reviewer]
 side_chats: [builder]
 inputs: ["LIVE-PROMOTE DONE at sha"]
 output: "captured MP4 from live player at reviewed sha; duration and signal checks pass"
@@ -26,10 +25,6 @@ review_method: "sample 5 claims from report; pass only if <=1/5 wrong, with evid
 film_or_system: film
 skills_to_load: []
 standards_groups: [visual, audio, structure]
-instance_fill: [objective, source, scope, target_files, target_paths, may_create_paths, capture_record, live_sha, voice_mode, storage_location, lead_inbox]
-compartment: video
-info_flow: "JSON->live"
-deliverables: [{"kind": "record", "path": "<capture_record>", "check": "jq -e '(.capture_sha256|test(\"^[0-9a-f]{64}$\")) and (.live_sha==\"<live_sha>\") and (.duration_s>0) and (.width>0) and (.height>0) and (.loudness_lufs!=null)' <capture_record>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "grep -q <instance_id> plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 instance_fill: [objective, source, scope, target_files, target_paths, may_create_paths, capture_file, capture_record, live_sha, voice_mode, storage_location, total_s, frame_w, frame_h, image_min_std, lufs_min, lufs_max, tp_max, lead_inbox]
 compartment: video
 info_flow: "JSON->live"

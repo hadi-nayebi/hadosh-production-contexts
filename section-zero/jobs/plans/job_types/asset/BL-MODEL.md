@@ -14,7 +14,6 @@ ready_when: "ASSET-PLAN DONE at sha for this unit with a blender row whose produ
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on same scope"
 do_not_pick_when: "held_on input missing, frozen span, maker would review own work, checker plan job not DONE where ready_when names it"
 filter_tags: [asset, builder]
-side_chats: [builder, reviewer]
 side_chats: [builder]
 inputs: ["ASSET-PLAN DONE at sha"]
 output: "model file with provenance record"
@@ -29,7 +28,6 @@ standards_groups: [visual, structure]
 instance_fill: [objective, source, scope, target_files, target_paths, may_create_paths, blend_file, record_file, object_name, panel_cite, lead_inbox]
 compartment: scene
 info_flow: "PDF->assets"
-deliverables: [{"kind": "blend", "path": "<blend_file>", "check": "test -s <blend_file>"}, {"kind": "record", "path": "<record_file>", "check": "jq -e '(.blend_sha|test(\"^[0-9a-f]{7,64}$\")) and (.object==\"<object_name>\") and (.dims|length==3 and all(.[];.>0)) and (.parts|length>0) and (.origin!=null)' <record_file>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "grep -q <instance_id> plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 deliverables: [{"kind": "blend", "path": "<blend_file>", "check": "test -s <blend_file>"}, {"kind": "record", "path": "<record_file>", "check": "jq -e '(.blend_sha|test(\"^[0-9a-f]{7,64}$\")) and (.object==\"<object_name>\") and (.dims|length==3 and all(.[];.>0)) and (.parts|length>0) and (.origin!=null)' <record_file>"}, {"kind": "record_sha", "path": "<record_file>", "check": "python3 plans/core/jobs/asset_checks.py record-sha-full <record_file> blend_sha <blend_file>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require result"}]
 git_schema: {}
 written_by: Noema

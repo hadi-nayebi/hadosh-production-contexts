@@ -14,7 +14,6 @@ ready_when: "FINAL-CAPTURE DONE at sha AND LIVE-PROMOTE DONE with live sha == ca
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on same scope"
 do_not_pick_when: "held_on input missing, frozen span, maker would review own work, checker plan job not DONE where ready_when names it"
 filter_tags: [asset, builder]
-side_chats: [builder, reviewer]
 side_chats: [builder]
 inputs: ["FINAL-CAPTURE DONE at sha"]
 output: "publish pack manifest lists every file with sha256; no missing or extra"
@@ -29,7 +28,6 @@ standards_groups: [structure, audio, visual]
 instance_fill: [objective, source, scope, target_files, target_paths, may_create_paths, manifest_file, capture_sha256, lead_inbox]
 compartment: video
 info_flow: "JSON->live"
-deliverables: [{"kind": "manifest", "path": "<manifest_file>", "check": "jq -e '(.files|length>0 and all(.[];(.sha256|test(\"^[0-9a-f]{64}$\")))) and (.licence_files|length==4) and (.capture_sha256==\"<capture_sha256>\") and (.credits|length>0)' <manifest_file>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "grep -q <instance_id> plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 deliverables: [{"kind": "manifest", "path": "<manifest_file>", "check": "jq -e '(.files|length>0 and all(.[];(.sha256|test(\"^[0-9a-f]{64}$\")))) and (.licence_files|length==4) and (.capture_sha256==\"<capture_sha256>\") and (.credits|length>0)' <manifest_file>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require result"}]
 git_schema: {}
 written_by: Noema

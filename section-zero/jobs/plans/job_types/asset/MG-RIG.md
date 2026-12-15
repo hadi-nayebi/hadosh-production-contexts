@@ -14,7 +14,6 @@ ready_when: "ASSET-PLAN row DONE at sha (medium motion, producer MG-RIG) names p
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on same scope"
 do_not_pick_when: "held_on input missing, frozen span, maker would review own work, checker plan job not DONE where ready_when names it"
 filter_tags: [asset, builder]
-side_chats: [builder, reviewer]
 side_chats: [builder]
 inputs: ["ASSET-PLAN DONE at sha"]
 output: "rig record with invariant checks"
@@ -29,7 +28,6 @@ standards_groups: [visual, structure]
 instance_fill: [objective, source, scope, target_files, target_paths, may_create_paths, rig_file, rig_arrow_count, rig_labels_max, lead_inbox]
 compartment: unit
 info_flow: "PDF->assets"
-deliverables: [{"kind": "rig", "path": "<rig_file>", "check": "jq -e '(.kind|IN(\"arrows\",\"fan\",\"sphere\")) and (.arrow_count==<rig_arrow_count>) and (.labels|length<=<rig_labels_max>) and (has(\"times\")|not)' <rig_file>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "grep -q <instance_id> plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 deliverables: [{"kind": "rig", "path": "<rig_file>", "check": "jq -e '(.kind|IN(\"arrows\",\"fan\",\"sphere\")) and (.arrow_count==<rig_arrow_count>) and (.labels|length<=<rig_labels_max>) and (has(\"times\")|not)' <rig_file>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require result"}]
 git_schema: {}
 written_by: Noema

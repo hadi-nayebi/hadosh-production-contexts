@@ -1,0 +1,356 @@
+[
+ {
+  "id": "OPS-QUEUE-REPAIR",
+  "title": "Diagnose and repair one stuck queue state",
+  "group": "ops",
+  "sub": "queue",
+  "kind": "atomic",
+  "children": [],
+  "lane": "lead",
+  "tags": [
+   "ops",
+   "queue",
+   "repair"
+  ],
+  "version": 2,
+  "ready": "OPS-DISPATCH or the commit queue produced stuck evidence for one named instance: claimed past kill_at, a dependency cycle, an orphan, or a refused commit, with the instance path, its sha and the queue-log path pinned at mint",
+  "nopick": "the state is merely slow inside its bucket (claim-time evidence check refuses); the repair would edit an identity field after claim (kill/reactivate or a -R instead); no evidence kind named",
+  "inputs": [
+   "stuck instance file @sha (path pinned at mint)",
+   "queue log @path pinned at mint",
+   "lifecycle + kill buckets from plans/core/jobs/jobs.py OK_NEXT/BUCKETS (the one named source, imported by ops_checks, never copied)"
+  ],
+  "output": "one repair record (instance, evidence-kind, stuck-step, cause, change, exactly one state-after from the full lifecycle, held_on when HELD) plus the repaired instance file itself; never a rerun unchanged",
+  "est": 10,
+  "review": "ops_checks queue-repair re-reads the repaired instance and its before-copy: state equals state-after, transition legal, no identity field changed; a non-maker confirms the cause against the queue log",
+  "fs": "system",
+  "std": [
+   "structure"
+  ],
+  "flow": "ops",
+  "comp": "none",
+  "fill": [
+   "scope.instance",
+   "source=[stuck instance file @sha, queue log @path, evidence kind, kill_at or refused-commit ref]",
+   "target_files=[plans/job_instances/<instance_id>.md, <stuck_instance_file>, plans/hq/plan/<instance_id>-repair.md, plans/hq/<own_inbox>/<instance_id>-submit.md]",
+   "target_paths=[] and may_create_paths=[] (markdown only, no JSON compartment written)",
+   "resolve={stuck_instance_file, stuck_instance_id, stuck_instance_before=<before-copy path pinned at mint>, evidence_kind, queue_log, own_inbox}"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "plans/hq/plan/<instance_id>-repair.md",
+    "check": "python3 plans/core/jobs/ops_checks.py queue-repair plans/hq/plan/<instance_id>-repair.md --instance <stuck_instance_file> --before <stuck_instance_before> --instance-id <stuck_instance_id>"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<own_inbox>/<instance_id>-submit.md",
+    "check": "python3 plans/core/jobs/ops_checks.py note plans/hq/<own_inbox>/<instance_id>-submit.md --instance <instance_id> --contains <stuck_instance_id>"
+   }
+  ],
+  "start": "Diagnose before touching: exact step, exact cause, from the stamps. A bigger limit only when real work was running at the cutoff. Lifecycle states and kill buckets come from jobs.py OK_NEXT/BUCKETS via ops_checks; no second copy of the lifecycle exists in this type.",
+  "context": [
+   "the stuck instance file and its before-copy at the pinned sha",
+   "the queue log at the pinned path; the evidence kind (past-kill, dependency-cycle, orphan, refused-commit)"
+  ],
+  "steps": [
+   "Claim-time evidence gate: confirm the pinned evidence (claimed_at past kill_at, cycle members, orphan parent, or refused commit ref in the queue log); merely slow inside its bucket refuses here (2 min).",
+   "Reconstruct the timeline from stamps; name the stuck step, cause and evidence kind in the record (3 min).",
+   "Apply the smallest change that removes the cause by editing the stuck instance file (it is in target_files): lifecycle, held_on or dependencies only, never an identity field; partial work is never merged (2 min).",
+   "Write the repair record with exactly one state-after from the full lifecycle (held_on naming the exact input when HELD); run ops_checks queue-repair, which re-reads the instance proving state equals state-after and no identity field changed vs the before-copy (1 min)."
+  ],
+  "done_scope": "Commit touches exactly `target_files` (own job file, repaired instance file, repair record, submit note); markdown only, so `target_paths` and `may_create_paths` stay empty and any JSON in the diff refuses.",
+  "done": [
+   "record carries instance, evidence-kind, stuck-step, cause, change, queue-log and exactly one state-after; whitespace-only or rerun-unchanged refused by ops_checks",
+   "repaired instance lifecycle equals state-after on re-read; transition legal in jobs.py OK_NEXT (or a documented reactivation to CLAIMABLE); HELD carries matching held_on",
+   "no identity field changed vs the before-copy; partial work never merged"
+  ],
+  "stamp": "queue repaired",
+  "fail": [
+   "Cause is in the type, not the instance: escalate to a type fix with the evidence; never patch instances one by one."
+  ]
+ },
+ {
+  "id": "OPS-DISPATCH",
+  "title": "Fill lanes from the claimable queue to the high-water mark",
+  "group": "ops",
+  "sub": "dispatch",
+  "kind": "atomic",
+  "children": [],
+  "lane": "lead",
+  "tags": [
+   "ops",
+   "dispatch",
+   "lanes"
+  ],
+  "version": 2,
+  "ready": "OPS-PLAN-DAY or OPS-PLAN-HOUR produced an approved plan slice (path and sha pinned at mint) AND OPS-INSTANCE-CREATE produced CLAIMABLE instances AND at least one lane is below its low-water mark in the pinned capacity file",
+  "nopick": "lanes paused or no approved plan pinned; every lane at or above low-water (refill only under low-water, fill to high-water); oldest unreviewed older than the review-age limit in the capacity file (reviews first)",
+  "inputs": [
+   "approved plan slice @sha (OPS-PLAN-DAY or OPS-PLAN-HOUR output)",
+   "claimable queue: plans/job_instances/ at the pinned sha",
+   "lane capacity file @path pinned at mint: lane names, high/low-water minutes, review-age limit and oldest-unreviewed age (the one source ops_checks reads)"
+  ],
+  "output": "one dispatch record JSON: plan_sha, assignments (instance, lane, estimate_min) joined to the real queue, and per-lane before/after claimed minutes",
+  "est": 8,
+  "review": "ops_checks dispatch joins every assignment to the queue at sha (exists, CLAIMABLE, dependencies DONE, not FROZEN, unique, scope-disjoint), lane in the pinned capacity file, estimate numeric and equal to the instance estimate, before+assigned=after at or under high-water; the other lead spot-checks one lane total",
+  "fs": "system",
+  "std": [
+   "structure"
+  ],
+  "flow": "ops",
+  "comp": "none",
+  "fill": [
+   "scope.pass",
+   "source=[plan slice @sha from OPS-PLAN-DAY/OPS-PLAN-HOUR, queue sha, capacity file @path]",
+   "target_files=[plans/job_instances/<instance_id>.md, plans/hq/plan/<instance_id>-dispatch.json, plans/hq/<own_inbox>/<instance_id>-submit.md]",
+   "may_create_paths=[/plan_sha, /assignments, /lanes] for the new dispatch record; target_paths=[]",
+   "resolve={plan_file, plan_sha, capacity_file, own_inbox}"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "plans/hq/plan/<instance_id>-dispatch.json",
+    "check": "python3 plans/core/jobs/ops_checks.py dispatch plans/hq/plan/<instance_id>-dispatch.json --instances-dir plans/job_instances --plan <plan_file> --plan-sha <plan_sha> --lanes <capacity_file>"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<own_inbox>/<instance_id>-submit.md",
+    "check": "python3 plans/core/jobs/ops_checks.py note plans/hq/<own_inbox>/<instance_id>-submit.md --instance <instance_id> --contains <plan_sha>"
+   }
+  ],
+  "start": "Fill to high-water, refill only under low-water. Dependencies and the review-age limit outrank lane hunger. Lane names, water marks and the review-age limit live only in the pinned capacity file; this type carries no numbers.",
+  "context": [
+   "the approved plan slice at its pinned sha and the claimable queue in dependency order",
+   "the pinned capacity file: lanes, high/low-water minutes, review-age limit, oldest-unreviewed age"
+  ],
+  "steps": [
+   "Claim-time gate: plan file sha matches the pin, at least one lane below low-water, oldest unreviewed inside the review-age limit; lanes paused or no plan refuses here (2 min).",
+   "Assign in dependency order until each receiving lane reaches high-water or the queue empties: only CLAIMABLE instances with dependencies DONE, unique and scope-disjoint (also against already-claimed work), estimate copied from the instance (3 min).",
+   "Write the dispatch record (plan_sha, assignments, per-lane before/after) and run ops_checks dispatch, which re-joins every assignment to the queue and capacity file (1 min)."
+  ],
+  "done_scope": "Commit touches exactly `target_files` (own job file, dispatch record, submit note); the new record JSON keys stay inside `may_create_paths` (/plan_sha, /assignments, /lanes), `target_paths` empty.",
+  "done": [
+   "every assignment exists in the queue, is CLAIMABLE, dependencies DONE, not FROZEN, unique, scope-disjoint; invented or duplicate instances refused",
+   "lane in the pinned capacity file, estimate numeric and equal to the instance estimate; string estimates refused",
+   "per lane before is under low-water, before+assigned equals after, after at or under high-water"
+  ],
+  "stamp": "lanes filled",
+  "fail": [
+   "A lane cannot take its next dependency-ready instance: record the blocker by name; never assign around a gate to fill minutes."
+  ]
+ },
+ {
+  "id": "OPS-PLAN-HOUR",
+  "title": "Plan the next hour of instances from the approved day plan",
+  "group": "ops",
+  "sub": "plan",
+  "kind": "atomic",
+  "children": [],
+  "lane": "lead",
+  "tags": [
+   "ops",
+   "plan",
+   "hour"
+  ],
+  "version": 2,
+  "ready": "OPS-PLAN-DAY is DONE with the Hadi yes recorded (day plan path, sha and verdict ref pinned at mint) AND the queue state and lane capacity file are pinned and readable",
+  "nopick": "no approved day plan pinned (planning ahead of consent); the hour would plan instances the day plan slice does not name; a lane is mid-kill-diagnosis (diagnose first)",
+  "inputs": [
+   "approved day plan @sha from OPS-PLAN-DAY with Hadi verdict ref",
+   "queue state: plans/job_instances/ plus a queue manifest of instance ids pinned at mint",
+   "lane capacity file @path pinned at mint: per-lane capacity_min and review_reserve_min",
+   "catalog plans/job_types/ASSIGNMENT.md for type validation",
+   "structure standards{} (estimate cap 10 and dependency-first ordering are enforced by ops_checks, not prose)"
+  ],
+  "output": "one hour plan JSON: hour slice, day_plan_sha, instances (id, type, lane, estimate_min, depends_on, day_plan_row) sized to pinned lane capacity with review reserve; nothing minted by this job",
+  "est": 10,
+  "review": "ops_checks plan-hour validates types against the catalog, lanes and totals against the pinned capacity file with review reserve, dependencies present and acyclic, instances a subset of the day-plan slice, day_plan_sha equal to the source sha, and no instance minted vs the queue manifest; the other lead spot-checks one lane total",
+  "fs": "system",
+  "std": [
+   "structure"
+  ],
+  "flow": "ops",
+  "comp": "none",
+  "fill": [
+   "scope.hour",
+   "source=[day plan @sha + Hadi verdict ref, queue manifest @path, capacity file @path, hour slice]",
+   "target_files=[plans/job_instances/<instance_id>.md, plans/hq/plan/<instance_id>-hour.json, plans/hq/<own_inbox>/<instance_id>-submit.md]",
+   "may_create_paths=[/hour, /day_plan_sha, /instances] for the new hour plan; target_paths=[]",
+   "resolve={day_plan_file, day_plan_sha, capacity_file, queue_manifest, hour_slice, own_inbox}"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "plans/hq/plan/<instance_id>-hour.json",
+    "check": "python3 plans/core/jobs/ops_checks.py plan-hour plans/hq/plan/<instance_id>-hour.json --day-plan <day_plan_file> --day-plan-sha <day_plan_sha> --catalog plans/job_types/ASSIGNMENT.md --lanes <capacity_file> --instances-dir plans/job_instances --queue-manifest <queue_manifest> --hour <hour_slice>"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<own_inbox>/<instance_id>-submit.md",
+    "check": "python3 plans/core/jobs/ops_checks.py note plans/hq/<own_inbox>/<instance_id>-submit.md --instance <instance_id> --contains <hour_slice>,<day_plan_sha>"
+   }
+  ],
+  "start": "Plan the hour, mint nothing. OPS-INSTANCE-CREATE turns this plan into instances; a plan is not production. Capacities, review reserve and the estimate cap are read from the pinned capacity file and enforced by ops_checks.",
+  "context": [
+   "the approved day plan hour slice at its pinned sha, with the Hadi verdict ref",
+   "queue state, oldest unreviewed age, the queue manifest, and the pinned capacity file"
+  ],
+  "steps": [
+   "Claim-time gate: day plan file sha matches the pin and the Hadi verdict ref is recorded; no approved day plan refuses here (2 min).",
+   "Size instances to pinned lane capacity minus review reserve, dependencies first: every instance names a catalog type, a capacity lane, estimate at most 10, depends_on list, and its day_plan_row in the approved slice (3 min).",
+   "Write the hour plan JSON and run ops_checks plan-hour (catalog, lane totals, dependency acyclicity, day-plan subset, sha pin) (2 min).",
+   "Prove nothing was minted: ops_checks compares plans/job_instances/ against the pinned queue manifest; name blockers in the submit note with hour and lane totals (1 min)."
+  ],
+  "done_scope": "Commit touches exactly `target_files` (own job file, hour plan, submit note); the new plan JSON keys stay inside `may_create_paths` (/hour, /day_plan_sha, /instances), `target_paths` empty.",
+  "done": [
+   "every instance type in the catalog, lane in the pinned capacity file, estimate numeric in (0,10], depends_on present and acyclic",
+   "instances are a subset of the approved day-plan slice (day_plan_row and type match); day_plan_sha equals the pinned source sha",
+   "lane totals fit capacity minus review reserve; nothing minted vs the queue manifest"
+  ],
+  "stamp": "hour planned",
+  "fail": [
+   "Day plan slice cannot fill the hour without breaking a dependency: plan the shorter hour and name the blocker; never mint around a gate."
+  ]
+ },
+ {
+  "id": "OPS-COMMS",
+  "title": "Answer the other lead inbox and keep the channel proven",
+  "group": "ops",
+  "sub": "comms",
+  "kind": "atomic",
+  "children": [],
+  "lane": "lead",
+  "tags": [
+   "ops",
+   "comms",
+   "inbox"
+  ],
+  "version": 2,
+  "ready": "the other lead inbox (path pinned at mint) holds notes newer than the pinned last-answered id, or the channel proof is due at the pinned cadence",
+  "nopick": "nothing unanswered and channel proof current (a silent pass is not a job); the answer needs a Hadi ruling (write the held_on hold naming the exact question, never invent his answer)",
+  "inputs": [
+   "other lead inbox @path + sha, last-answered id pinned at mint",
+   "own inbox @path (distinct from other inbox; answers are written only there)",
+   "own queue state @path",
+   "channel-proof cadence and last proof ref pinned at mint"
+  ],
+  "output": "one answer note in own_inbox answering every unanswered id with a file/commit citation on its line (or a held_on hold naming the exact Hadi question), plus a distinct submit note",
+  "est": 7,
+  "review": "ops_checks comms lists every unanswered id newer than last-answered at the source inbox and proves each id is answered with a citation (or held with the exact question), answer inside own_inbox, whitespace/id-free refused; the other lead confirms receipt next wake (receiver-side landing)",
+  "fs": "system",
+  "std": [
+   "structure"
+  ],
+  "flow": "ops",
+  "comp": "none",
+  "fill": [
+   "source=[other_inbox @path+sha, last_answered_id, own queue state @path, channel-proof cadence + last proof]",
+   "target_files=[plans/job_instances/<instance_id>.md, plans/hq/<own_inbox>/<instance_id>-answer.md, plans/hq/<own_inbox>/<instance_id>-submit.md]",
+   "target_paths=[] and may_create_paths=[] (markdown only)",
+   "resolve={own_inbox, other_inbox, last_answered_id} with own_inbox explicitly distinct from other_inbox"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "plans/hq/<own_inbox>/<instance_id>-answer.md",
+    "check": "python3 plans/core/jobs/ops_checks.py comms plans/hq/<own_inbox>/<instance_id>-answer.md --own-inbox plans/hq/<own_inbox> --other-inbox plans/hq/<other_inbox> --last-answered <last_answered_id>"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<own_inbox>/<instance_id>-submit.md",
+    "check": "python3 plans/core/jobs/ops_checks.py note plans/hq/<own_inbox>/<instance_id>-submit.md --instance <instance_id> --differs-from plans/hq/<own_inbox>/<instance_id>-answer.md --contains <last_answered_id>"
+   }
+  ],
+  "start": "Communication never waits on Hadi and never waits for a reply: answer same wake, then do the next work chunk. The answer is written in own_inbox only; the other lead inbox is create-only for its owner and is never written here.",
+  "context": [
+   "unanswered notes in other_inbox newer than the pinned last-answered id",
+   "own queue state, last answers, and whether channel proof is due at the pinned cadence"
+  ],
+  "steps": [
+   "List unanswered items by id from other_inbox past last_answered_id (1 min).",
+   "Verify each claim from git before answering it; a claim with no file/commit evidence is answered as unverified, never repeated as fact (2 min).",
+   "Write the answer in own_inbox: every unanswered id on a line with its file/commit citation, channel-proof line with receiver-side landing citation when due, or a held_on line naming the exact Hadi question instead of an invented answer; run ops_checks comms (2 min)."
+  ],
+  "done_scope": "Commit touches exactly `target_files` (own job file, answer note, submit note); markdown only, `target_paths` and `may_create_paths` empty. Answer and submit note are distinct files with distinct content (ops_checks note --differs-from).",
+  "done": [
+   "every unanswered id past last_answered_id answered by id with a citation on its line, or held with the exact Hadi question in held_on",
+   "answer inside own_inbox, never other_inbox; whitespace-only and id-free answers refused",
+   "channel proof, when due, carries a receiver-side landing citation; silence on a relayed channel reported neutrally until transport is checked"
+  ],
+  "stamp": "inbox answered",
+  "fail": [
+   "Channel broken (notes not landing): fix the transport in code and prove from the receiver side; never blame the teammate for silence."
+  ]
+ },
+ {
+  "id": "OPS-CONDENSE",
+  "title": "Condense finished work into lessons, standards and type fixes",
+  "group": "ops",
+  "sub": "condense",
+  "kind": "atomic",
+  "children": [],
+  "lane": "condenser",
+  "tags": [
+   "ops",
+   "condense",
+   "lessons"
+  ],
+  "version": 2,
+  "ready": "instances reached DONE since the pinned condense watermark (last condense instance and sha), or a Hadi ruling landed in the pinned ruling source that no standard carries yet",
+  "nopick": "nothing finished since the watermark and no new ruling; the lesson would restate an existing one (add the Applied-by row instead)",
+  "inputs": [
+   "DONE instance ids since the watermark, pinned at mint, in plans/job_instances/",
+   "Hadi rulings source @path+sha pinned at mint",
+   "lessons board @path and standards file @path, both resolved at mint and in target_files"
+  ],
+  "output": "condensed record: watermark, per-type minutes re-derived from the DONE instances, lessons with Applied-by rows in the board, rulings carried by a named standard or listed owed, type fixes and REV-GATE-BUILD mints as named instances with owners",
+  "est": 10,
+  "review": "ops_checks condense re-derives per-type minutes from the named DONE instances, proves each lesson id has an Applied-by row in the board table, each ruling is carried by a standard present in the standards file or listed owed, and each type-fix/gate-build instance is minted with an owner role; a non-maker checks one lesson row",
+  "fs": "system",
+  "std": [
+   "structure"
+  ],
+  "flow": "ops",
+  "comp": "none",
+  "fill": [
+   "source=[watermark=<last_condense_id>@<sha>, DONE instance ids @sha, rulings source @path+sha]",
+   "target_files=[plans/job_instances/<instance_id>.md, plans/hq/plan/<instance_id>-condense.md, <lessons_board>, <standards_file>, plans/hq/<own_inbox>/<instance_id>-submit.md]",
+   "target_paths=[] and may_create_paths=[] (record and board are markdown; standards edits stay inside the named standards file)",
+   "resolve={watermark, done_instance_ids, lessons_board, standards_file, own_inbox}"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "plans/hq/plan/<instance_id>-condense.md",
+    "check": "python3 plans/core/jobs/ops_checks.py condense plans/hq/plan/<instance_id>-condense.md --instances-dir plans/job_instances --done-ids <done_instance_ids> --lessons-board <lessons_board> --standards <standards_file> --watermark <watermark>"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<own_inbox>/<instance_id>-submit.md",
+    "check": "python3 plans/core/jobs/ops_checks.py note plans/hq/<own_inbox>/<instance_id>-submit.md --instance <instance_id> --contains <watermark>"
+   }
+  ],
+  "start": "What we consolidate stays consolidated: a ruling that lives only in chat is a ruling we will break. The watermark pins the window so two condense instances never cover it twice; minutes are re-derived from the DONE instances, never self-reported into the record.",
+  "context": [
+   "the DONE instances since the pinned watermark and their own/estimated minutes",
+   "the lessons board and standards file named in target_files; the pinned ruling source"
+  ],
+  "steps": [
+   "Collect the pinned DONE instances; compute minutes vs estimate per type from their front matter (2 min).",
+   "Write lessons with Applied-by rows in the lessons board table (board is in target_files) and fold rulings into the named standards file, or list each ruling owed (3 min).",
+   "Mint each named type fix and any REV-GATE-BUILD as an instance with an owner role; write the record (watermark, minutes rows, lesson/ruling/type-fix/gate-build lines) (2 min).",
+   "Run ops_checks condense: minutes re-derived, Applied-by rows present, standards carry the rulings, fix instances minted (1 min)."
+  ],
+  "done_scope": "Commit touches exactly `target_files` (own job file, condense record, lessons board, standards file, submit note); `target_paths` and `may_create_paths` empty.",
+  "done": [
+   "minutes rows cover exactly the DONE types in the window and equal the re-derived own/estimate/count; invented minutes refused",
+   "every new lesson id has its Applied-by row in the board table, not an inbox list",
+   "every ruling carried by a named standard present in the standards file or listed owed; type fixes and REV-GATE-BUILD are minted instances with owner roles"
+  ],
+  "stamp": "work condensed",
+  "fail": [
+   "A mistake class recurred: condense is not the fix; mint REV-GATE-BUILD for it and name it in the record as a gate-build line."
+  ]
+ }
+]

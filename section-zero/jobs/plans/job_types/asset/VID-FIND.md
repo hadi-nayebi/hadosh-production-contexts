@@ -10,11 +10,6 @@ children: []
 owner: lane
 role: builder
 default_lane: builder
-ready_when: "ASSET-PLAN DONE at sha row medium video source find names panel cite, planned length, visual image_min_px/image_min_std/video_check_samples and structure licence_allow/found_provenance_keys; video checker plan job DONE (else HELD held_on video-check)"
-pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on same scope"
-do_not_pick_when: "held_on input missing, frozen span, maker would review own work, checker plan job not DONE where ready_when names it"
-filter_tags: [asset, builder]
-side_chats: [builder, reviewer]
 ready_when: "ASSET-PLAN DONE at sha row medium video source find names panel cite, planned length, visual image_min_px/image_min_std/video_check_samples and structure licence_allow/found_provenance_keys; standards video_min_w/video_min_h/frame_w/frame_h/planned_min_s/planned_max_s present (missing STOP)"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on same scope"
 do_not_pick_when: "held_on input missing, frozen span, maker would review own work, checker plan job not DONE where ready_when names it"
@@ -30,10 +25,6 @@ review_method: "sample 5 claims from report; pass only if <=1/5 wrong, with evid
 film_or_system: film
 skills_to_load: []
 standards_groups: [visual, structure]
-instance_fill: [objective, source, scope, target_files, target_paths, may_create_paths, clip_file, provenance_file, candidates_file, clip_min_s, clip_max_s, lead_inbox]
-compartment: scene
-info_flow: "PDF->assets"
-deliverables: [{"kind": "clip", "path": "<clip_file>", "check": "test -s <clip_file>"}, {"kind": "provenance", "path": "<provenance_file>", "check": "jq -e '(.licence_host|IN(\"pixabay.com\",\"pexels.com\")) and (.clip_sha|test(\"^[0-9a-f]{7,64}$\")) and (.duration_s>=<clip_min_s>) and (.duration_s<=<clip_max_s>) and (.candidates_rejected>=3)' <provenance_file>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "grep -q <instance_id> plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 instance_fill: [objective, source, scope, target_files, target_paths, may_create_paths, clip_file, provenance_file, candidates_file, video_min_w, video_min_h, frame_w, frame_h, planned_min_s, planned_max_s, image_min_std, licence_allow, source_url, lead_inbox]
 compartment: scene
 info_flow: "PDF->assets"

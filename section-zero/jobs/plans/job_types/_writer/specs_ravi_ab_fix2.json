@@ -1,0 +1,150 @@
+[
+ {
+  "children": [
+   "AB-FORK"
+  ],
+  "comp": "video",
+  "context": [
+   "the AB-SPEC spec file at sha: variant list, metric, decision rule",
+   "the base file and its sha256 from the instance fill",
+   "standards{} structure group"
+  ],
+  "deliv": [
+   {
+    "check": "python3 plans/core/jobs/ab_checks.py build --instance <instance_id> --record <build_record> --spec <spec_file> --base-file <base_file> --base-sha256 <base_sha256>",
+    "kind": "file",
+    "path": "<build_record>"
+   },
+   {
+    "check": "bash -c \"echo '<base_sha256>  <base_file>' | sha256sum -c -\"",
+    "kind": "base_unchanged",
+    "path": "<base_file>"
+   },
+   {
+    "check": "grep -q '[^[:space:]]' plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md"
+   }
+  ],
+  "done": [
+   "ab_checks.py build exits 0: exactly one DONE AB-FORK child per spec variant (child objective names the variant), no CANCELLED/INVALIDATED/BLOCKED child, build record lists every variant once with fork path and numeric score",
+   "the base file sha256 still equals base_sha256 (one-variable isolation: variants live only in their forks)"
+  ],
+  "est": 8,
+  "fail": [
+   "A variant cannot be built inside its fork: that fork seals BLOCKED with the exact cause; the parent stays HELD, never picks from a partial set.",
+   "A fork is CANCELLED or INVALIDATED: close is refused; mint a replacement AB-FORK for that variant or escalate \u2014 never close over the gap."
+  ],
+  "fill": [
+   "scope.spec_instance",
+   "scope.variants=[<variant_name>, ...]",
+   "source=[AB-SPEC @sha]",
+   "target_files=[<build_record>, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "resolve={build_record, spec_file, base_file, base_sha256, lead_inbox}"
+  ],
+  "flow": "A/B",
+  "fs": "film",
+  "group": "ab",
+  "id": "AB-BUILD",
+  "inputs": [
+   "AB-SPEC instance DONE @sha: spec file with variants, metric, decision rule",
+   "base file at sha with its sha256"
+  ],
+  "kind": "composite",
+  "lane": "lead",
+  "nopick": "the spec is not DONE at this sha; another AB-BUILD is open for the same spec; a variant would write outside its fork",
+  "output": "JSON build record {base_sha256, variants:[{variant, fork, score}]}: one DONE AB-FORK per spec variant, each scored; the base untouched",
+  "ready": "AB-SPEC DONE at the source sha and no AB-BUILD instance open for the same spec",
+  "review": "rerun ab_checks.py build; the other lead re-scores one variant against its fork",
+  "role": "lead",
+  "stamp": "ab-build done",
+  "start": "The parent never writes a variant and never picks: it forks, waits, and closes after the last fork by reading the scores. The pick is AB-PICK. Build record is JSON {base_sha256, variants:[{variant, fork, score}]}; ab_checks.py build is the close proof, not the maker's word.",
+  "std": [
+   "structure"
+  ],
+  "steps": [
+   "Mint one AB-FORK child per variant named in the spec, each scoped to its own fork with objective `variant: <name>`; count the minted children against the spec variant list before waiting \u2014 a missing or extra child is fixed now, never at close (2 min, up to 4 variants; more variants raise the estimate at mint).",
+   "Wait HELD on children; the kill clock excludes the wait (0 own min). A BLOCKED fork keeps the parent HELD; a CANCELLED or INVALIDATED fork refuses close until a replacement fork for that variant is DONE.",
+   "Read each fork score record; write the JSON build record listing every spec variant exactly once with its fork path and numeric score, plus base_sha256 (3 min).",
+   "Run ab_checks.py build (children count and variants against the spec, every child DONE, record variants and numeric scores, base sha256 unchanged); submit only on exit 0 (1 min)."
+  ],
+  "sub": "build",
+  "tags": [
+   "ab",
+   "build",
+   "composite"
+  ],
+  "title": "Build every variant the spec names, isolated from the base",
+  "version": 3
+ },
+ {
+  "children": [],
+  "comp": "video",
+  "context": [
+   "the AB-BUILD build record at sha: variants and scores",
+   "the AB-SPEC spec file at sha: metric and decision rule",
+   "Hadi verdict on the variants, as a message-id hadi_ref"
+  ],
+  "deliv": [
+   {
+    "check": "python3 plans/core/jobs/ab_checks.py pick --record <pick_record> --build-record <build_record> --spec <spec_file> --hadi-ref <hadi_ref>",
+    "kind": "file",
+    "path": "<pick_record>"
+   },
+   {
+    "check": "grep -q '[^[:space:]]' plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md"
+   }
+  ],
+  "done": [
+   "ab_checks.py pick exits 0: winner and losers exactly partition the build-record variants, pick scores equal build scores, rule is the spec decision_rule verbatim and recomputes to the winner (highest/lowest) or carries rule_evidence, hadi_ref equals the instance hadi_ref in message-id format",
+   "every loser is named exactly once, so AB-RETIRE can be minted per loser from this record"
+  ],
+  "est": 7,
+  "fail": [
+   "Scores tie or the rule does not cover them: HELD on Hadi with both scores named; never pick by taste. ab_checks.py refuses a tie under a highest/lowest rule."
+  ],
+  "fill": [
+   "scope.spec_instance",
+   "source=[AB-BUILD @sha, AB-SPEC @sha]",
+   "target_files=[<pick_record>, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "resolve={pick_record, build_record, spec_file, hadi_ref, lead_inbox}"
+  ],
+  "flow": "A/B",
+  "fs": "film",
+  "group": "ab",
+  "hadi": true,
+  "id": "AB-PICK",
+  "inputs": [
+   "AB-BUILD JSON build record @sha: every variant scored",
+   "AB-SPEC spec file @sha: decision rule",
+   "Hadi verdict with message-id hadi_ref"
+  ],
+  "kind": "atomic",
+  "lane": "lead",
+  "nopick": "any variant unscored or BLOCKED; the decision rule in the spec does not cover the scores; Hadi verdict not yet given (HELD on Hadi)",
+  "output": "JSON pick record {winner, losers, scores, rule, hadi_ref}: winner and losers partition the build variants, scores copied from the build record, rule verbatim from the spec",
+  "ready": "AB-BUILD DONE at the source sha with every variant scored",
+  "review": "rerun ab_checks.py pick; the other lead re-applies the spec decision rule to the build scores and records the evidence; Hadi-Ref trailer equals the pick hadi_ref",
+  "role": "lead",
+  "stamp": "ab-pick done",
+  "start": "The rule decides, Hadi confirms. A pick that cannot cite the rule and both scores is not a pick. Pick record is JSON {winner, losers, scores, rule, hadi_ref}; ab_checks.py pick recomputes a highest/lowest rule from the build scores, so picking by taste cannot seal.",
+  "std": [
+   "structure"
+  ],
+  "steps": [
+   "Apply the spec decision rule to the build-record scores; name the winner and every loser. A highest/lowest rule is recomputed by ab_checks.py; any other rule needs rule_evidence in the record for the reviewer to re-apply (2 min).",
+   "Wait HELD on Hadi verdict; the kill clock excludes the wait (0 own min).",
+   "Write the JSON pick record: winner, losers (every other variant), scores copied exactly from the build record, rule verbatim from the spec, hadi_ref as Hadi's message id; run ab_checks.py pick and submit only on exit 0 (3 min)."
+  ],
+  "sub": "pick",
+  "tags": [
+   "ab",
+   "pick",
+   "verdict"
+  ],
+  "title": "Pick the A/B winner by the spec decision rule and Hadi verdict",
+  "version": 3
+ }
+]

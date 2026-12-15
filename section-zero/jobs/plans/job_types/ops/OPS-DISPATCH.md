@@ -3,7 +3,7 @@ type_id: OPS-DISPATCH
 title: "Fill lanes from the claimable queue to the high-water mark"
 group: ops
 subgroup: dispatch
-version: 1
+version: 2
 status: draft-for-review
 kind: atomic
 children: []
@@ -11,23 +11,23 @@ owner: lane
 default_lane: lead
 side_chats: ["lead"]
 filter_tags: ["ops", "dispatch", "lanes"]
-ready_when: "an approved plan slice exists AND claimable instances exist AND at least one lane is below its high-water mark of claimed minutes"
+ready_when: "OPS-PLAN-DAY or OPS-PLAN-HOUR produced an approved plan slice (path and sha pinned at mint) AND OPS-INSTANCE-CREATE produced CLAIMABLE instances AND at least one lane is below its low-water mark in the pinned capacity file"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
-do_not_pick_when: "lanes paused or no approved plan; a lane is above high-water (refill only under low-water); the oldest unreviewed instance is older than the review-age limit (reviews first)"
-inputs: ["claimable queue", "lane capacities and claimed minutes", "approved plan slice"]
-output: "one dispatch record: instance -> lane assignments made this pass, with claimed minutes per lane before and after"
-estimated_minutes: 6
+do_not_pick_when: "lanes paused or no approved plan pinned; every lane at or above low-water (refill only under low-water, fill to high-water); oldest unreviewed older than the review-age limit in the capacity file (reviews first)"
+inputs: ["approved plan slice @sha (OPS-PLAN-DAY or OPS-PLAN-HOUR output)", "claimable queue: plans/job_instances/ at the pinned sha", "lane capacity file @path pinned at mint: lane names, high/low-water minutes, review-age limit and oldest-unreviewed age (the one source ops_checks reads)"]
+output: "one dispatch record JSON: plan_sha, assignments (instance, lane, estimate_min) joined to the real queue, and per-lane before/after claimed minutes"
+estimated_minutes: 8
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: "non-maker"
-review_method: "the record format gate passes; the other lead spot-checks one lane total against capacity"
+review_method: "ops_checks dispatch joins every assignment to the queue at sha (exists, CLAIMABLE, dependencies DONE, not FROZEN, unique, scope-disjoint), lane in the pinned capacity file, estimate numeric and equal to the instance estimate, before+assigned=after at or under high-water; the other lead spot-checks one lane total"
 film_or_system: system
 skills_to_load: []
 standards_groups: ["structure"]
-instance_fill: ["scope.pass", "source=[queue @sha, plan @sha]", "target_files=[plans/hq/plan/<instance_id>-dispatch.json, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "resolve={lead_inbox}"]
+instance_fill: ["scope.pass", "source=[plan slice @sha from OPS-PLAN-DAY/OPS-PLAN-HOUR, queue sha, capacity file @path]", "target_files=[plans/job_instances/<instance_id>.md, plans/hq/plan/<instance_id>-dispatch.json, plans/hq/<own_inbox>/<instance_id>-submit.md]", "may_create_paths=[/plan_sha, /assignments, /lanes] for the new dispatch record; target_paths=[]", "resolve={plan_file, plan_sha, capacity_file, own_inbox}"]
 info_flow: "ops"
 compartment: none
-deliverables: [{"kind": "file", "path": "plans/hq/plan/<instance_id>-dispatch.json", "check": "jq -e '(.assignments|length>0) and all(.assignments[]; .instance and .lane and (.estimate_min>0)) and (.lanes|length>0)' plans/hq/plan/<instance_id>-dispatch.json"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "file", "path": "plans/hq/plan/<instance_id>-dispatch.json", "check": "python3 plans/core/jobs/ops_checks.py dispatch plans/hq/plan/<instance_id>-dispatch.json --instances-dir plans/job_instances --plan <plan_file> --plan-sha <plan_sha> --lanes <capacity_file>"}, {"kind": "hq_note", "path": "plans/hq/<own_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/ops_checks.py note plans/hq/<own_inbox>/<instance_id>-submit.md --instance <instance_id> --contains <plan_sha>"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -60,30 +60,30 @@ attempts: 0
 # OPS-DISPATCH — Fill lanes from the claimable queue to the high-water mark
 
 ## 1. Start
-Fill to high-water, refill under low-water. Dependencies and the review-age limit outrank lane hunger.
+Fill to high-water, refill only under low-water. Dependencies and the review-age limit outrank lane hunger. Lane names, water marks and the review-age limit live only in the pinned capacity file; this type carries no numbers.
 
 If any `source` path is missing or its sha differs: do not start; set `lifecycle: HELD`, `held_on: <exact input>`, seal a BLOCKED note, take other claimable work.
 
 ## 2. Context gathering (before any change)
-1. the claimable queue in dependency order
-2. lane claimed minutes
-3. the plan slice
+1. the approved plan slice at its pinned sha and the claimable queue in dependency order
+2. the pinned capacity file: lanes, high/low-water minutes, review-age limit, oldest-unreviewed age
 
 ## 3. Steps (stamp each step's start time in the job file)
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
-2. Read queue and lane minutes; drop instances whose dependencies are not DONE (2 min).
-3. Assign in dependency order until each lane reaches high-water or the queue empties (3 min).
-4. Write the dispatch record; run the format check (1 min).
+2. Claim-time gate: plan file sha matches the pin, at least one lane below low-water, oldest unreviewed inside the review-age limit; lanes paused or no plan refuses here (2 min).
+3. Assign in dependency order until each receiving lane reaches high-water or the queue empties: only CLAIMABLE instances with dependencies DONE, unique and scope-disjoint (also against already-claimed work), estimate copied from the instance (3 min).
+4. Write the dispatch record (plan_sha, assignments, per-lane before/after) and run ops_checks dispatch, which re-joins every assignment to the queue and capacity file (1 min).
 5. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
-- Commit touches exactly `target_files`; the JSON diff stays inside `target_paths`; no key added or removed.
-- every assignment names instance, lane, estimate
-- no lane assigned past high-water; no dependency-broken instance assigned
+- Commit touches exactly `target_files` (own job file, dispatch record, submit note); the new record JSON keys stay inside `may_create_paths` (/plan_sha, /assignments, /lanes), `target_paths` empty.
+- every assignment exists in the queue, is CLAIMABLE, dependencies DONE, not FROZEN, unique, scope-disjoint; invented or duplicate instances refused
+- lane in the pinned capacity file, estimate numeric and equal to the instance estimate; string estimates refused
+- per lane before is under low-water, before+assigned equals after, after at or under high-water
 
 ## 5. Report + git stamp
 Subject: `<instance_id> lanes filled`
-Trailers: `Job-Type: OPS-DISPATCH@v1` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: OPS-DISPATCH@v2` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.
