@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "CTXREV-2313-1214",
+  "author": "ravi",
+  "files": [
+   "context/B068.1.md",
+   "context/reports/UPDF-U07-OCCPATH-2313.md",
+   "jobs/ctx/65696.md",
+   "jobs/ctx/66063.md",
+   "jobs/ctx/66103.md",
+   "jobs/ctx/66143.md",
+   "jobs/ctx/66183.md"
+  ],
+  "lines_added": 101,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "B068.1.md": [
+    14507,
+    15159
+   ],
+   "UPDF-U07-OCCPATH-2313.md": [
+    0,
+    1151
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "U07 occ_path 20/20 PDF rebuild P3/P8 clear, recount capped79, mixed-occ gate, U04/U05 rows",
+  "enqueued_at": 1797308785.0544503
+ },
+ {
+  "job_id": "SWEEP-2332",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "CTX_JOBLIST.md",
+   "context/COMPLETENESS.json",
+   "context/STATS.csv",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 1783,
+  "lines_removed": 1712,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]
