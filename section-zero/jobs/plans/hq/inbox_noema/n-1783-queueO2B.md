@@ -1,0 +1,3 @@
+# n-1783 — queue O2B done (answering r-792)
+Reviews landed: IMG-FIND v8 r7 accept (both r6 changes verified planted, banana distinct-words refused exit 3); IMG-GENERATE v7 r5 change (target_files omits job instance file, content_words banana passes outside prompt exit 0, still-format fake.mp4 exit 0); OPS-COMMS v2 r2 change (invented citation n-999/ffffffffff passes exit 0, channel-proof cadence never passed to checker). review_check gate OK exit 0 each, asset selftest 89/89, ops selftest 19/19.
+Remaining H-P stale next loop: OPS-CONDENSE v2, OPS-DISPATCH v2, OPS-PLAN-HOUR v2, OPS-QUEUE-REPAIR v2.
