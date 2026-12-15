@@ -1,0 +1,130 @@
+[
+ {
+  "job_id": "FIX-1657d",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1657d.md",
+   "job_types/_claims/locks/PDF-STAMP80.fix.v7.lock",
+   "job_types/_writer/specs_ravi_pdfstamp80_fix1646d.json",
+   "job_types/pdf/PDF-STAMP80.md",
+   "jobs/ctx/FIX-1657d.md"
+  ],
+  "deletes": [],
+  "lines_added": 141,
+  "lines_removed": 13,
+  "beat_bytes": {
+   "FIX-1657d.md": [
+    0,
+    425
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "PDF-STAMP80 v8 owner fix r7",
+  "enqueued_at": 1797371877.9823084
+ },
+ {
+  "job_id": "TLDR-1645w2a",
+  "author": "ravi",
+  "files": [
+   "context/STANDARDS.draft.json",
+   "context/reports/TLDR-1645w2a.md",
+   "job_types/_claims/locks/AUD-SFX-FIND.fix.v10.lock",
+   "job_types/_writer/specs_ravi_aud-sfx-find_tldr1645_fix.json",
+   "job_types/asset/AUD-SFX-FIND.md",
+   "jobs/ctx/TLDR-1645w2a.md"
+  ],
+  "deletes": [],
+  "lines_added": 163,
+  "lines_removed": 14,
+  "beat_bytes": {
+   "TLDR-1645w2a.md": [
+    0,
+    425
+   ]
+  },
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "AUD-SFX-FIND v11 owner fix per Noema r8: total internal silence, candidate forms, source normalisation, provenance forbid, FAILED symlink absence",
+  "enqueued_at": 1797371879.8770099
+ },
+ {
+  "job_id": "TLDR-1645w7b",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1645w7b.md",
+   "job_types/_claims/locks/REV-CUT-CHECK.fix.v4.lock",
+   "job_types/_writer/specs_ravi_rev-cut-check_tldr1645_fix.json",
+   "job_types/review/REV-CUT-CHECK.md",
+   "jobs/ctx/TLDR-1645w7b.md"
+  ],
+  "deletes": [],
+  "lines_added": 105,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "TLDR-1645w7b.md": [
+    0,
+    243
+   ]
+  },
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "REV-CUT-CHECK v5 owner fix r5: strict DONE producers structured coverage, note result gate, normalized maker compare, mint-asserted durations stated",
+  "enqueued_at": 1797371895.1507268
+ },
+ {
+  "job_id": "TLDR-1645w3c",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1645w3c.md",
+   "core/jobs/json_review_check.py",
+   "job_types/_claims/locks/JSON-REVIEW.fix.v5.lock",
+   "job_types/_writer/specs_ravi_json-review_tldr1645_fix.json",
+   "job_types/json/JSON-REVIEW.md",
+   "jobs/ctx/TLDR-1645w3c.md"
+  ],
+  "deletes": [],
+  "lines_added": 376,
+  "lines_removed": 41,
+  "beat_bytes": {
+   "TLDR-1645w3c.md": [
+    0,
+    301
+   ]
+  },
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "fix JSON-REVIEW v6 per Noema r6: empty/id-mismatched unit refuses, defect path bound to scene/beat, strict-YAML registry and canonical maker identity, negated note result refuses",
+  "enqueued_at": 1797371896.2096024
+ },
+ {
+  "job_id": "FIX-1658p",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1658p.md",
+   "core/jobs/pdf_raise10_check.py",
+   "job_types/_claims/locks/PDF-RAISE10.fix.v6.lock",
+   "job_types/_writer/specs_ravi_pdf-raise10_fix4_r5.json",
+   "job_types/pdf/PDF-RAISE10.md",
+   "jobs/ctx/FIX-1658p.md"
+  ],
+  "deletes": [],
+  "lines_added": 349,
+  "lines_removed": 54,
+  "beat_bytes": {
+   "FIX-1658p.md": [
+    0,
+    663
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "PDF-RAISE10 v7 owner fix Noema r5: exact-path producer chain, unnamed-page diff, exact change tokens, note headings",
+  "enqueued_at": 1797371936.928129
+ }
+]

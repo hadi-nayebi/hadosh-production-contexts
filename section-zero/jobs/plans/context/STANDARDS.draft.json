@@ -177,6 +177,14 @@
       "value": 0.5,
       "status": "proposed",
       "source": "proposed default, Ravi 2026-12-15 after Noema AUD-SFX-FIND r7 (click + 4.4s silence + cue passed all ten deliverables; revertible; for Hadi with the set)"
+    },
+    {
+      "id": "A24",
+      "rule": "A found sound effect carries at most this many seconds of internal silence in total at peak minus sfx_onset_below_peak_db, summed over every internal span; tick-separated padding (many under-bound spans) refuses, not only one long span.",
+      "key": "sfx_internal_silence_total_max_s",
+      "value": 0.5,
+      "status": "proposed",
+      "source": "proposed default, Ravi 2026-12-15 after Noema AUD-SFX-FIND r8 (eleven ticks separated by 0.35s spans before a 0.5s cue passed all eleven deliverables at 4.9s; revertible; for Hadi with the set)"
     }
   ],
   "visual": [

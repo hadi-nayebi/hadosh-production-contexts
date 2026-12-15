@@ -102,6 +102,23 @@ def _vk(p):
 def maker(inst, instances_dir=None, source_pdf=None):
     fm = fm_of(inst); errs = []
     raw = open(inst).read()
+    # r5: capitalised repeats of bound keys (Claimed_by:, Chain_makers:)
+    # beside the bound lowercase keys refuse; any front-matter key spelled
+    # two ways case-insensitively refuses, as do indented bound keys.
+    fm_block = re.match(r"^---\n(.*?)\n---", raw, re.S)
+    seen_keys = {}
+    for ln in (fm_block.group(1).splitlines() if fm_block else []):
+        km = re.match(r"^([ \t]*)([A-Za-z][A-Za-z0-9_]*):", ln)
+        if not km: continue
+        indent, key = km.group(1), km.group(2)
+        if key.casefold() in seen_keys and seen_keys[key.casefold()] != key:
+            errs.append(f"front-matter key {key} is a capitalised repeat of "
+                        f"{seen_keys[key.casefold()]} (bound keys are exact lowercase)")
+        seen_keys.setdefault(key.casefold(), key)
+        if key.casefold() in ("chain_makers", "claimed_by", "maker_run") and \
+                (key != key.casefold() or indent):
+            errs.append(f"bound front-matter key {key!r} must be exact lowercase "
+                        "at column 0 (capitalised/indented repeats refuse)")
     for k in ("chain_makers", "claimed_by", "maker_run"):
         if len(re.findall(rf"^{k}:", raw, re.M)) > 1:
             errs.append(f"duplicate front-matter key {k} (last-wins refused)")
@@ -115,50 +132,94 @@ def maker(inst, instances_dir=None, source_pdf=None):
     if not who: errs.append("claimed_by/maker_run empty: nobody to compare with the chain")
     if norm(chain[-1]) in who: errs.append(f"maker of the last edit ({chain[-1]}) is raising its own sha")
     if instances_dir:
-        makers, producers = set(), []
-        # r4: basename-endswith over every instance let a KILLED later producer and a
-        # same-basename producer in another directory pose as last producer.
+        # r5: producer binding is by exact path and produced-version order,
+        # never by self-reported done_at string sorting (zzz-banana and
+        # equal-done_at ties sorted a fake producer last). The last chain
+        # maker is the ONE live producing instance targeting the exact
+        # source_pdf path (suffix/unit-a/... paths do not match); every
+        # earlier chain entry is the maker_run of a live producing-type
+        # instance (PDF-ASSEMBLE/PDF-RAISE10/PDF-APPLY) that targeted an
+        # earlier-version PDF in the same directory, in version order.
+        # Unreadable registry instances refuse instead of being skipped
+        # (a broken-YAML real last producer was invisible).
         LIVE = {"DONE", "SUBMITTED", "SEALED", "IN REVIEW", "IN_REVIEW"}
+        PRODUCER_TYPES = {"PDF-ASSEMBLE", "PDF-RAISE10", "PDF-APPLY"}
         def _norm_path(x):
             x = str(x).strip().replace("\\", "/")
-            return x[2:] if x.startswith("./") else x
-        def _exact_target(t, src):
-            t, src = _norm_path(t), _norm_path(src)
-            if t == src: return True
-            # same full path modulo a leading plans/ or repo prefix: directory components must match
-            tt, ss = t.split("/"), src.split("/")
-            return len(tt) >= 2 and len(ss) >= 2 and (ss[-len(tt):] == tt or tt[-len(ss):] == ss)
+            if x.startswith("./"): x = x[2:]
+            if x.startswith("plans/"): x = x[len("plans/"):]
+            return x
+        src_norm = _norm_path(source_pdf) if source_pdf else ""
+        src_dir = os.path.dirname(src_norm)
+        src_ver = _vk(src_norm)[0] if src_norm else -1
+        exact_producers, earlier = [], {}
         for f in sorted(glob.glob(os.path.join(instances_dir, "*.md"))):
             if os.path.abspath(f) == os.path.abspath(inst): continue
-            try: ofm = fm_of(f)
-            except Exception: continue
+            try:
+                ofm = fm_of(f)
+                if not ofm or not ofm.get("instance_id"):
+                    raise ValueError("no instance front matter")
+            except Exception as e:
+                errs.append(f"registry instance {os.path.basename(f)} unreadable "
+                            f"({e}); it is not skipped — fix or remove it")
+                continue
             if str(ofm.get("lifecycle") or "").strip().upper() not in LIVE: continue
-            for k in ("maker_run", "claimed_by"):
-                if ofm.get(k): makers.add(norm(ofm[k]))
-            targets = ofm.get("target_files") or []
-            if source_pdf and any(_exact_target(t, source_pdf) for t in targets if isinstance(t, str)):
-                producers.append((str(ofm.get("done_at") or ofm.get("claimed_at") or ""),
-                                    norm(ofm.get("maker_run") or ofm.get("claimed_by") or "")))
-        for c in chain:
-            if norm(c) not in makers:
-                errs.append(f"chain_makers entry {c!r} resolves to no producing instance in {instances_dir} (fabricated chain refused)")
+            if str(ofm.get("type_id") or "").strip() not in PRODUCER_TYPES: continue
+            maker_run = norm(ofm.get("maker_run") or "")
+            if not maker_run: continue
+            for t in ofm.get("target_files") or []:
+                if not isinstance(t, str): continue
+                tn = _norm_path(t)
+                if src_norm and tn == src_norm:
+                    exact_producers.append((maker_run, os.path.basename(f)))
+                elif src_norm and os.path.dirname(tn) == src_dir and \
+                        tn.lower().endswith(".pdf"):
+                    ver = _vk(tn)[0]
+                    if ver >= 0 and (src_ver < 0 or ver < src_ver):
+                        earlier.setdefault(maker_run, []).append(ver)
         if source_pdf:
-            if not producers:
-                errs.append(f"no producing instance targets {os.path.basename(source_pdf)} in {instances_dir}: chain unresolvable")
-            elif sorted(producers)[-1][1] != norm(chain[-1]):
-                errs.append(f"last chain maker {chain[-1]!r} != producing instance maker {sorted(producers)[-1][1]!r} for the source PDF")
+            if not exact_producers:
+                errs.append(f"no producing instance targets the exact source path "
+                            f"{source_pdf} in {instances_dir}: chain unresolvable "
+                            "(suffix/basename matches do not count)")
+            elif len({m for m, _ in exact_producers}) > 1:
+                errs.append(f"multiple live producing instances target the exact "
+                            f"source path {source_pdf} {sorted(exact_producers)}: "
+                            "last producer is ambiguous (done_at never breaks the tie)")
+            elif exact_producers[0][0] != norm(chain[-1]):
+                errs.append(f"last chain maker {chain[-1]!r} != producing instance "
+                            f"maker {exact_producers[0][0]!r} for the exact source PDF path")
+            vers = []
+            for c in chain[:-1]:
+                if norm(c) not in earlier:
+                    errs.append(f"chain_makers entry {c!r} resolves to no producing "
+                                f"instance (PDF-ASSEMBLE/PDF-RAISE10/PDF-APPLY targeting "
+                                f"an earlier-version PDF in {src_dir or 'the unit dir'}); "
+                                "non-producer chain entries refuse")
+                else:
+                    vers.append(min(earlier[norm(c)]))
+            if vers != sorted(vers) or len(set(vers)) != len(vers):
+                errs.append(f"chain_makers earlier entries are not in produced-version "
+                            f"order (versions {vers}); chain order is bound to the "
+                            "producing instances, not asserted")
     return errs
 
 
+CLAIM_TOKEN = re.compile(r"\b(item|page|group):|\[(STD|HADI|NB):|\bsource_sha\s*:", re.I)
+
 def change_lines(path):
     """Every claim line counts: list, blockquote, table row or prose. Only
-    blank lines, headings and the source_sha line are not change claims."""
+    blank lines, claim-free headings and the exact source_sha line are not
+    change claims (r5: a heading carrying a whole hidden change claim and
+    an indented duplicate source_sha line were invisible)."""
     out = []
     for l in open(path):
         t = l.strip()
-        if not t or t.startswith("#") or re.match(r"^source_sha:", t): continue
+        if not t: continue
+        if re.match(r"^source_sha:", l): continue
+        if t.startswith("#") and not CLAIM_TOKEN.search(t): continue
         m = LIST_LINE.match(l)
-        out.append((m.group(1) if m else t.lstrip("> ").strip()).strip())
+        out.append((m.group(1) if m else t.lstrip("#> ").strip()).strip())
     return out
 
 
@@ -177,15 +238,23 @@ def changes(path, src_sha, unit_dir, stdp, source_pdf=None, neighbours=None, sou
         except Exception as e:
             errs.append(f"source consolidation unreadable for item check: {e}")
     text = open(path).read()
+    # r5: indented/capitalised duplicate source_sha lines and heading-carried
+    # claims refuse; exactly one exact unindented source_sha line stands.
+    sha_like = [l for l in text.splitlines() if re.search(r"\bsource_sha\s*:", l, re.I)]
     sha_lines = re.findall(r"^source_sha:.*$", text, re.M)
-    if len(sha_lines) != 1 or not re.fullmatch(rf"source_sha:\s*{re.escape(src_sha)}\s*", sha_lines[0] if sha_lines else ""):
-        errs.append(f"file must carry exactly one 'source_sha: {src_sha[:12]}…' line, found {len(sha_lines)}")
+    if len(sha_lines) != 1 or len(sha_like) != 1 or not re.fullmatch(rf"source_sha:\s*{re.escape(src_sha)}\s*", sha_lines[0] if sha_lines else ""):
+        errs.append(f"file must carry exactly one 'source_sha: {src_sha[:12]}…' line, found {len(sha_like)} source_sha lines (indented duplicates refuse)")
+    for l in text.splitlines():
+        if l.strip().startswith("#") and CLAIM_TOKEN.search(l):
+            errs.append(f"heading carries a change claim (headings are not exempt): {l.strip()[:70]}")
     src_pages = pages(source_pdf) if source_pdf else None
     nb = {}
     for spec in (neighbours or "").split(","):
         if not spec.strip(): continue
         m = re.fullmatch(r"([\w.-]+)=(.+)@([0-9a-f]{64})", spec.strip())
         if not m: errs.append(f"neighbour pin {spec!r} is not <unit dir>=<pdf>@<full sha>"); continue
+        if m.group(1) in nb:
+            errs.append(f"duplicate neighbour pin for {m.group(1)} (last-wins refused)"); continue
         nb[m.group(1)] = (m.group(2), m.group(3))
     lines = change_lines(path)
     if not lines: return errs + ["no change lines"]
@@ -195,12 +264,22 @@ def changes(path, src_sha, unit_dir, stdp, source_pdf=None, neighbours=None, sou
         short = l[:70]
         if len(re.findall(r"[A-Za-z]{3,}", re.sub(r"\[[^\]]*\]|\b(item|page|group):\S+", "", l))) < 3:
             errs.append(f"change text too thin (3+ real words required): {short}")
+        # r5: capitalised Item:/Page:/Group: repeats beside the bound
+        # lowercase tokens refuse; exactly one page token per line
+        # (page:1 page:2 read only the first).
+        for tok in ("item", "page", "group"):
+            for hit in re.findall(rf"\b({tok}):", l, re.I):
+                if hit != tok:
+                    errs.append(f"change carries capitalised {hit}: beside bound {tok}: (exact lowercase tokens only): {short}")
         item_hits = re.findall(r"\bitem:([\w.-]+)", l)
         if len(item_hits) != 1: errs.append(f"change names {len(item_hits)} item:<id> (exactly one item per change line): {short}")
         elif known_items is not None and item_hits[0] not in known_items:
             errs.append(f"change names unknown item:{item_hits[0]} (not in source consolidation): {short}")
+        page_hits = re.findall(r"\bpage:(\S+)", l)
         pm = re.search(r"\bpage:(\d+)\b", l)
-        if not pm: errs.append(f"change names no page:<n> (rendered-diff proof needs the page): {short}")
+        if len(page_hits) != 1:
+            errs.append(f"change names {len(page_hits)} page:<n> tokens (exactly one page per change line): {short}")
+        elif not pm: errs.append(f"change names no page:<n> (rendered-diff proof needs the page): {short}")
         elif src_pages is not None and not 1 <= int(pm.group(1)) <= src_pages:
             errs.append(f"change page:{pm.group(1)} outside source PDF ({src_pages} pages): {short}")
         group_hits = re.findall(r"\bgroup:(transcript|visual|structure)\b", l)
@@ -215,8 +294,14 @@ def changes(path, src_sha, unit_dir, stdp, source_pdf=None, neighbours=None, sou
                 elif gm and id_group.get(val) != gm.group(1):
                     errs.append(f"citation STD:{val} is {id_group.get(val)} group, change touches {gm.group(1)}: {short}")
             if kind == "HADI":
+                # r5: [HADI:/../../outside] traversed out of the unit dir;
+                # the time token carries no path separators, ever.
+                if not re.fullmatch(r"[\w][\w.-]*", val) or ".." in val:
+                    errs.append(f"citation HADI:{val} contains path separators (time token only): {short}")
+                    continue
                 hp = os.path.join(unit_dir, f"HADI_FEEDBACK_{val}.md")
-                if not (val and os.path.isfile(hp) and open(hp).read().strip()):
+                if os.path.dirname(os.path.realpath(hp)) != os.path.realpath(unit_dir) or \
+                        not (os.path.isfile(hp) and open(hp).read().strip()):
                     errs.append(f"citation HADI:{val} has no non-empty HADI_FEEDBACK_{val}.md in the unit dir: {short}")
             if kind == "NB":
                 m = re.fullmatch(r"([\w.-]+):p(\d+)", val)
@@ -282,7 +367,9 @@ def note(path, instance, stdp, source_cons=None, new_cons=None):
     if vals.get("instance") != instance: errs.append(f"note instance {vals.get('instance')!r} != {instance!r}")
     if vals.get("result") != "submitted":
         errs.append(f"note result {vals.get('result')!r} != submitted (FAILED/banana cannot seal)")
-    extra = [l.strip() for l in text.splitlines() if l.strip() and not l.strip().startswith("#")
+    # r5: no heading exemption — '# result: FAILED nothing done' beside
+    # result: submitted is a line outside the exact three-line shape.
+    extra = [l.strip() for l in text.splitlines() if l.strip()
              and not re.match(r"^(instance|result|score_rise):", l.strip())]
     if extra: errs.append(f"note has lines outside instance/result/score_rise: {extra[:3]}")
     try:
@@ -341,8 +428,11 @@ def score(unit_dir, src_pdf, src_sha, src_cons, raise_file, stdp, build_entry=No
             errs.append("build log does not record exactly one command actually run starting with the allowlisted build_entry")
         if len(nsha) != 1 or nsha[0] != sha256(new):
             errs.append("build log new_pdf_sha does not equal the new PDF sha (log not bound to output)")
+        # r5: an indented second 'command: evil.sh' line was invisible to
+        # the anchored count and exempt in the extra-line scan; log lines
+        # are exact unindented command:/new_pdf_sha: only.
         extra_log = [l.strip() for l in log.splitlines() if l.strip()
-                     and not re.match(r"^(command|new_pdf_sha):", l.strip())]
+                     and not re.match(r"^(command|new_pdf_sha):", l)]
         if extra_log: errs.append(f"build log has lines outside command/new_pdf_sha (self-reported log, exact shape): {extra_log[:3]}")
     else:
         errs.append("no --build-log: build_entry is a claimed name, not a recorded command")
@@ -366,6 +456,13 @@ def score(unit_dir, src_pdf, src_sha, src_cons, raise_file, stdp, build_entry=No
             out[i["id"]] = i
         return out
     oi, ni = item_map(old, "source"), item_map(nw, "new")
+    # r5: item page 1.9 truncated to 1; an item page is a positive integer.
+    for label, mp in (("source", oi), ("new", ni)):
+        for k, i in mp.items():
+            if "page" in i and i["page"] is not None and \
+                    (isinstance(i["page"], bool) or not isinstance(i["page"], int)
+                     or i["page"] < 1):
+                errs.append(f"{label} item {k}: page {i['page']!r} is not a positive integer")
     if not isinstance(old.get("unit"), str) or not old.get("unit") or nw.get("unit") != old.get("unit"):
         errs.append(f"consolidation unit changed or missing: source {old.get('unit')!r} -> new {nw.get('unit')!r}")
     for k in ("hadi_score", "hadi_score_sha", "hadi_score_at"):
@@ -375,9 +472,10 @@ def score(unit_dir, src_pdf, src_sha, src_cons, raise_file, stdp, build_entry=No
     lines = change_lines(raise_file) if os.path.isfile(raise_file) else []
     named = {m for l in lines for m in re.findall(r"\bitem:([\w.-]+)", l)}
     def f(x):
-        if isinstance(x, bool): return None
-        try: return float(x)
-        except (TypeError, ValueError): return None
+        # r5: done as string "0.7" sealed; done/weight are JSON numbers,
+        # never strings or bools.
+        if isinstance(x, bool) or not isinstance(x, (int, float)): return None
+        return float(x) if math.isfinite(x) else None
     work_o = work_n = 0.0; risen = []
     for k, o in oi.items():
         n = ni.get(k)
@@ -445,6 +543,25 @@ def score(unit_dir, src_pdf, src_sha, src_cons, raise_file, stdp, build_entry=No
                 elif frac_min is not None and frac < frac_min:
                     errs.append(f"item {k}: page {pg} changed-pixel fraction {frac:.4f} < pdf_page_changed_frac_min {frac_min} (one dot is not a raise)")
     named_pages = {pg for pgs in item_pages.values() for pg in pgs}
+    # r5: page 3 wholly replaced at similar ink with no change line naming
+    # it sealed (unnamed pages had only an ink floor). A rendered change
+    # at/above pdf_page_changed_frac_min on any page no change line names
+    # refuses; unnamed pages stay as rendered.
+    all_named_pages = {int(m) for l in lines for m in re.findall(r"\bpage:(\d+)\b", l)}
+    if po and pn and pn == po:
+        for pg in range(1, po + 1):
+            if pg in all_named_pages: continue
+            ho, hn = ph(src_pdf, pg), ph(new, pg)
+            if ho is None or hn is None:
+                errs.append(f"unnamed page {pg} unrenderable (pdftoppm)")
+            elif ho != hn:
+                frac = _changed_frac(_page_pixels(src_pdf, pg), _page_pixels(new, pg))
+                if frac is None:
+                    errs.append(f"unnamed page {pg} pixel diff unreadable")
+                elif frac_min is not None and frac >= frac_min:
+                    errs.append(f"page {pg} rendered change (changed-pixel fraction "
+                                f"{frac:.4f}) on a page no change line names "
+                                "(unnamed pages stay as rendered)")
     if po and pn and pn >= po:
         for pg in range(1, po + 1):
             oi_px, ni_px = _ink_frac(_page_pixels(src_pdf, pg)), _ink_frac(_page_pixels(new, pg))
@@ -469,7 +586,8 @@ def selftest():
                 f"<< /Type /Pages /Kids [{kids}] /Count {npages} >>"]
         for i in range(npages):
             objs.append(f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 100 100] /Contents {4+2*i} 0 R >>")
-            stream = f"{shade} g 0 0 100 100 re f"
+            sh = shade[min(i, len(shade) - 1)] if isinstance(shade, list) else shade
+            stream = f"{sh} g 0 0 100 100 re f"
             objs.append(f"<< /Length {len(stream)} >>\nstream\n{stream}\nendstream")
         out = "%PDF-1.4\n%" + (tag or os.path.basename(p)) + "\n"; offs = []
         for i, o in enumerate(objs): offs.append(len(out)); out += f"{i+1} 0 obj\n{o}\nendobj\n"
@@ -487,7 +605,7 @@ def selftest():
     oc = w(os.path.join(U, "consolidation_v1.json"), json.dumps({"unit": "unit-a", "items": items}))
     NBp = os.path.join(NB, "unit-b-APPROVED-v3.pdf")
     good_r = w(os.path.join(U, f"RAISE10_{S}.md"), f"source_sha: {S}\n- item:words page:1 group:visual balloons cut to fit panels [STD:V7]\n- item:look page:2 group:visual carry-in colour from neighbour page [NB:unit-b:p4] [HADI:20260101-1200]\n")
-    def newver(words=0.7, look=0.6, fresh=0.0, pages=3, wt=50, ev="a2", shade=0.2):
+    def newver(words=0.7, look=0.6, fresh=0.0, pages=3, wt=50, ev="a2", shade=[0.2, 0.2, 0.8]):
         for p in glob.glob(os.path.join(U, "*v2*")): os.remove(p)
         pdf(os.path.join(U, "unit-a-storyboard-v2.pdf"), pages, shade=shade)
         it = json.loads(json.dumps(items)); it[0].update(done=words, weight=wt, evidence=ev); it[1].update(done=look, evidence="b2"); it[2]["done"] = fresh
@@ -527,7 +645,7 @@ def selftest():
     newver(shade=0.8); bad(sc(), "trivial rebuild")
     newver(); bad(sc(e="evil.sh"), "not in pdf_build_entries allowlist")
     r3 = w(os.path.join(t, "r3.md"), f"source_sha: {S}\n- item:words group:visual balloons cut fit [STD:V7]\n- item:look group:visual colour carry neighbour [STD:V7]\n")
-    bad(ch(r3), "names no page:<n>")
+    bad(ch(r3), "page:<n> tokens")
     # maker bar
     i_ok = w(os.path.join(t, "i1.md"), "---\nclaimed_by: w2\nmaker_run: run-2\nchain_makers: [run-0, run-1]\n---\n")
     assert maker(i_ok) == []; n += 1
@@ -554,9 +672,9 @@ def selftest():
     bad(ch(w(os.path.join(t, "c13.md"), f"source_sha: {S}\n- item:words page:1 group:visual balloons cut fit [HADI:20260102-1200]\n")), "non-empty HADI")
     # maker chain resolution
     inst_dir = os.path.join(t, "inst"); os.makedirs(inst_dir, exist_ok=True)
-    w(os.path.join(inst_dir, "P-1.md"), f"---\ninstance_id: P-1\nlifecycle: DONE\nmaker_run: run-1\nclaimed_by: w1\ndone_at: '2026-12-15 10:00'\ntarget_files: [{src}]\n---\n")
+    w(os.path.join(inst_dir, "P-1.md"), f"---\ninstance_id: P-1\ntype_id: PDF-ASSEMBLE\nlifecycle: DONE\nmaker_run: run-1\nclaimed_by: w1\ndone_at: '2026-12-15 10:00'\ntarget_files: [{src}]\n---\n")
     i_fab = w(os.path.join(t, "i4.md"), "---\nclaimed_by: w2\nmaker_run: run-2\nchain_makers: [banana]\n---\n")
-    bad(maker(i_fab, inst_dir, src), "fabricated chain")
+    bad(maker(i_fab, inst_dir, src), "last chain maker")
     i_case = w(os.path.join(t, "i5.md"), "---\nclaimed_by: w9\nmaker_run: RUN-1\nchain_makers: [run-1]\n---\n")
     bad(maker(i_case, inst_dir, src), "raising its own sha")
     i_dup = w(os.path.join(t, "i6.md"), "---\nclaimed_by: w2\nmaker_run: run-2\nchain_makers: [run-1]\nchain_makers: [run-1]\n---\n")
@@ -576,10 +694,10 @@ def selftest():
     bad(nt("instance: X-1\nresult: submitted\nscore_rise: 9999\nnothing was done here\n", "nn6.md"), "computed rise")
     bad(nt("instance: X-1\nresult: submitted\n  result: FAILED\nscore_rise: 13.6\n", "nn7.md"), "exactly 1")
     # Noema r4 maker plants: KILLED later producer / same basename other dir / duplicate chain
-    w(os.path.join(inst_dir, "P-2.md"), f"---\ninstance_id: P-2\nlifecycle: KILLED\nmaker_run: run-9\nclaimed_by: w9\ndone_at: '2026-12-15 11:00'\ntarget_files: [{src}]\n---\n")
-    w(os.path.join(inst_dir, "P-3.md"), f"---\ninstance_id: P-3\nlifecycle: DONE\nmaker_run: run-8\nclaimed_by: w8\ndone_at: '2026-12-15 12:00'\ntarget_files: [other-dir/{os.path.basename(src)}]\n---\n")
+    w(os.path.join(inst_dir, "P-2.md"), f"---\ninstance_id: P-2\ntype_id: PDF-RAISE10\nlifecycle: KILLED\nmaker_run: run-9\nclaimed_by: w9\ndone_at: '2026-12-15 11:00'\ntarget_files: [{src}]\n---\n")
+    w(os.path.join(inst_dir, "P-3.md"), f"---\ninstance_id: P-3\ntype_id: PDF-RAISE10\nlifecycle: DONE\nmaker_run: run-8\nclaimed_by: w8\ndone_at: '2026-12-15 12:00'\ntarget_files: [other-dir/{os.path.basename(src)}]\n---\n")
     i_self = w(os.path.join(t, "i8.md"), "---\nclaimed_by: w1\nmaker_run: run-1\nchain_makers: [run-9]\n---\n")
-    bad(maker(i_self, inst_dir, src), "fabricated chain")
+    bad(maker(i_self, inst_dir, src), "last chain maker")
     i_dupc = w(os.path.join(t, "i9.md"), "---\nclaimed_by: w2\nmaker_run: run-2\nchain_makers: [run-1, run-1, run-1]\n---\n")
     bad(maker(i_dupc, inst_dir, src), "duplicate entries")
     # r4 score plants
@@ -610,6 +728,63 @@ def selftest():
     bad(ch(w(os.path.join(t, "c14.md"), f"source_sha: {S}\n- item:words item:look page:1 group:visual balloons cut fit [STD:V7]\n")), "exactly one item")
     bad(ch(w(os.path.join(t, "c15.md"), f"source_sha: {S}\n- item:words page:1 group:visual group:transcript balloons cut fit [STD:V7]\n")), "exactly one group")
     bad(ch(w(os.path.join(t, "c16.md"), f"source_sha: {S}\n- item:banana page:1 group:visual balloons cut fit [STD:V7]\n")), "unknown item:banana")
+    # Noema r5 maker plants: suffix path / done_at zzz / tie / broken YAML /
+    # capitalised bound keys / OPS-only prior chain entry; honest chain order
+    def reg(name, files):
+        d = os.path.join(t, name); os.makedirs(d, exist_ok=True)
+        for fn, body in files.items(): w(os.path.join(d, fn), body)
+        return d
+    def prod(iid, run, target, done="2026-12-15 10:00", typ="PDF-RAISE10"):
+        return (f"---\ninstance_id: {iid}\ntype_id: {typ}\nlifecycle: DONE\n"
+                f"maker_run: {run}\nclaimed_by: w-{run}\ndone_at: '{done}'\n"
+                f"target_files: [{target}]\n---\n")
+    base1 = {"P-1.md": prod("P-1", "run-1", src, typ="PDF-ASSEMBLE")}
+    d_suf = reg("inst-suf", {**base1, "P-8.md": prod("P-8", "run-8", f"unit-a/{os.path.basename(src)}")})
+    bad(maker(w(os.path.join(t, "i10.md"), "---\nclaimed_by: w1\nmaker_run: run-1\nchain_makers: [run-8]\n---\n"), d_suf, src), "last chain maker")
+    d_zzz = reg("inst-zzz", {**base1, "P-8.md": prod("P-8", "run-8", src, done="zzz-banana")})
+    bad(maker(w(os.path.join(t, "i11.md"), "---\nclaimed_by: w1\nmaker_run: run-1\nchain_makers: [run-8]\n---\n"), d_zzz, src), "ambiguous")
+    d_tie = reg("inst-tie", {**base1, "P-8.md": prod("P-8", "run-8", src)})
+    bad(maker(w(os.path.join(t, "i12.md"), "---\nclaimed_by: w1\nmaker_run: run-1\nchain_makers: [run-8]\n---\n"), d_tie, src), "ambiguous")
+    d_broken = reg("inst-broken", {**base1, "P-9.md": "---\nfoo: [unclosed\n---\n"})
+    bad(maker(w(os.path.join(t, "i13.md"), "---\nclaimed_by: w2\nmaker_run: run-2\nchain_makers: [run-1]\n---\n"), d_broken, src), "unreadable")
+    bad(maker(w(os.path.join(t, "i14.md"), "---\nclaimed_by: w2\nClaimed_by: run-1\nmaker_run: run-2\nchain_makers: [run-1]\nChain_makers: [banana]\n---\n"), inst_dir, src), "capitalised repeat")
+    d_ops = reg("inst-ops", {**base1, "OPS-1.md": prod("OPS-1", "run-7", "plans/hq/plan/hour.json", typ="OPS-PLAN-HOUR")})
+    bad(maker(w(os.path.join(t, "i15.md"), "---\nclaimed_by: w2\nmaker_run: run-2\nchain_makers: [run-7, run-1]\n---\n"), d_ops, src), "no producing instance")
+    v0 = os.path.join(os.path.dirname(src), "unit-a-storyboard-v0.pdf")
+    d_chain = reg("inst-chain", {"P-0.md": prod("P-0", "run-0", v0, typ="PDF-ASSEMBLE"), **base1})
+    assert maker(w(os.path.join(t, "i16.md"), "---\nclaimed_by: w2\nmaker_run: run-2\nchain_makers: [run-0, run-1]\n---\n"), d_chain, src) == []; n += 1
+    v2 = os.path.join(os.path.dirname(src), "unit-a-storyboard-v2.pdf")
+    d_order = reg("inst-order", {"P-0.md": prod("P-0", "run-0", v0, typ="PDF-ASSEMBLE"),
+                                 "P-1.md": prod("P-1", "run-1", src),
+                                 "P-2.md": prod("P-2", "run-2", v2)})
+    bad(maker(w(os.path.join(t, "i17.md"), "---\nclaimed_by: w3\nmaker_run: run-3\nchain_makers: [run-1, run-0, run-2]\n---\n"), d_order, v2), "produced-version order")
+    # r5 score plants: unnamed page replaced / string done+weight / page 1.9 /
+    # indented duplicate build-log command
+    newver(shade=[0.2, 0.2, 0.5]); bad(sc(), "no change line names")
+    newver()
+    _nc = json.load(open(os.path.join(U, "consolidation_v2.json"))); _nc["items"][0]["done"] = "0.7"
+    w(os.path.join(U, "consolidation_v2.json"), json.dumps(_nc)); bad(sc(), "not a number 0..1")
+    newver()
+    _nc = json.load(open(os.path.join(U, "consolidation_v2.json"))); _nc["items"][0]["weight"] = "50"
+    w(os.path.join(U, "consolidation_v2.json"), json.dumps(_nc)); bad(sc(), "weight not a number")
+    newver()
+    _nc = json.load(open(os.path.join(U, "consolidation_v2.json"))); _nc["items"][0]["page"] = 1.9
+    w(os.path.join(U, "consolidation_v2.json"), json.dumps(_nc)); bad(sc(), "not a positive integer")
+    newver()
+    w(os.path.join(U, "build.log"), f"command: build_pdf.py --unit unit-a\n  command: evil.sh\nnew_pdf_sha: {sha256(os.path.join(U, 'unit-a-storyboard-v2.pdf'))}\n")
+    bad(sc(), "build log has lines outside")
+    # r5 changes plants: two page tokens / capitalised tokens / indented
+    # source_sha / heading claim / HADI traversal / duplicate neighbour pins
+    bad(ch(w(os.path.join(t, "c17.md"), f"source_sha: {S}\n- item:words page:1 page:2 group:visual balloons cut fit [STD:V7]\n")), "exactly one page")
+    for j, extra in enumerate(("Item:look", "Page:2", "Group:transcript")):
+        bad(ch(w(os.path.join(t, f"c18{j}.md"), f"source_sha: {S}\n- item:words page:1 group:visual {extra} balloons cut fit [STD:V7]\n")), "capitalised")
+    bad(ch(w(os.path.join(t, "c19.md"), f"source_sha: {S}\n  source_sha: banana\n- item:words page:1 group:visual balloons cut fit [STD:V7]\n")), "source_sha lines")
+    bad(ch(w(os.path.join(t, "c20.md"), f"source_sha: {S}\n# item:look page:2 group:visual hidden heading claim here [STD:V7]\n- item:words page:1 group:visual balloons cut fit [STD:V7]\n")), "heading carries")
+    bad(ch(w(os.path.join(t, "c21.md"), f"source_sha: {S}\n- item:words page:1 group:visual balloons cut fit [HADI:/../../outside]\n")), "path separators")
+    bad(ch(good_r, neighbours=f"unit-b={NBp}@{'0'*64},unit-b={NBp}@{sha256(NBp)}"), "duplicate neighbour pin")
+    # r5 note plant: heading result FAILED beside submitted
+    newver()
+    bad(nt("# result: FAILED nothing done\ninstance: X-1\nresult: submitted\nscore_rise: 13.6\n", "nn8.md"), "lines outside")
     newver(); assert sc() == [], sc(); n += 1
     shutil.rmtree(t)
     print(f"pdf_raise10_check selftest PASS {n}/{n}")

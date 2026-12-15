@@ -10,28 +10,38 @@ verdict matching either of two review verdicts).
       Exactly one `sha: <sha>` line (exact, anchored), exactly one
       `verdict: pass|change|reject`, exactly one `coverage: scenes A/A
       beats B/B` recomputed from the unit file (every scene and beat
-      walked), exactly one `standards: ID,...` naming real ids from the
+      walked; a non-empty unit whose internal id equals unit-id, r6:
+      coverage 0/0 on an empty or id-mismatched unit sealed a pass),
+      exactly one `standards: ID,...` naming real ids from the
       injected groups and including S2 (audio is the only stored time).
       pass = zero defect lines; change/reject = >=1 defect and EVERY
       defect line is `defect: scene=<id|none> beat=<id|none>
       path=/unit/<pointer> cite: p<page> <3+ words> fix: <TYPE>` with the
       scene/beat existing in the unit file (beat's scene_id matching),
-      the JSON pointer resolving, the page inside the final PDF, and
-      TYPE a catalog type other than JSON-REVIEW. The config must list
-      unit-id pointing at unit-file, so check_all gates this unit.
+      the JSON pointer resolving AND bound to the scene/beat it names
+      (r6: a path into the other scene sealed), the page inside the
+      final PDF, and TYPE a catalog type other than JSON-REVIEW. The
+      config must list unit-id pointing at unit-file, so check_all
+      gates this unit.
   note <instance-review.md> --review <json_review_<sha>.md>
        --instance <id> --sha <40-hex>
       Exactly one instance/sha/verdict/result line each (duplicates
       refuse, no first/last-wins), sha exact, verdict in the set and
       exactly equal to the review file's sole verdict, result 3+
-      distinct words and not a FAILED result. Run note_check.py first
-      for header/body proof; this binds the keys.
+      distinct words and not a FAILED or negated result (r6: "review
+      not done at all" / "nothing reviewed here today" sealed). Run
+      note_check.py first for header/body proof; this binds the keys.
   claim <instance.md> --worker <worker> [--instances-dir plans/job_instances]
       Reviewer-not-maker at claim: chain_makers is a non-empty list,
       worker/claimed_by/maker_run is none of them, and the registry
       check refuses omission: every non-dead JSON-maker instance for the
       same scope.unit must have its maker_run/claimed_by in chain_makers.
-Exit 0 = pass, 1 = refused with reason. --selftest plants the r4+r5 cases.
+      Registry front matter is parsed with a strict YAML loader refusing
+      duplicate keys at any level in any spelling (quoted, space-before-
+      colon, nested, flow-mapping; r6), .markdown instances count, and
+      non-canonical maker identity (lowercase type_id, case-variant
+      worker) refuses instead of hiding the maker.
+Exit 0 = pass, 1 = refused with reason. --selftest plants the r4+r5+r6 cases.
 """
 import json, os, re, subprocess, sys, tempfile
 
@@ -197,22 +207,37 @@ def verdict(path, sha, unit_file, unit_id, config, pdf, standards_file, catalog,
     except Exception as e:
         return errs + [f"unit file unreadable/strict-JSON refused: {e}"]
     unit = doc.get("unit", doc) if isinstance(doc, dict) else {}
-    scenes = unit.get("scenes") or []
-    beats = unit.get("beats") or []
-    if not isinstance(scenes, list) or not isinstance(beats, list) or \
-            not all(isinstance(x, dict) and str(x.get("id") or "").strip()
-                    for x in scenes + beats):
-        errs.append("unit scenes/beats must be lists of objects each with an id")
-        scenes = [x for x in scenes if isinstance(x, dict)] if isinstance(scenes, list) else []
-        beats = [x for x in beats if isinstance(x, dict)] if isinstance(beats, list) else []
+    if not isinstance(unit, dict):
+        errs.append("unit file has no /unit object")
+        unit = {}
+    # r6: an empty unit (scenes [] beats [], or no scenes/beats keys at
+    # all) with coverage 0/0 sealed verdict pass, and internal id banana
+    # against unit_id unit-07 sealed: walking nothing is not a review.
+    if unit.get("id") != unit_id:
+        errs.append(f"unit internal id {unit.get('id')!r} != unit_id {unit_id!r}")
+    scenes = unit.get("scenes")
+    beats = unit.get("beats")
+    if not isinstance(scenes, list) or not scenes:
+        errs.append("unit scenes missing or empty: at least one scene must be walked")
+    if not isinstance(beats, list) or not beats:
+        errs.append("unit beats missing or empty: at least one beat must be walked")
+    scenes = scenes if isinstance(scenes, list) else []
+    beats = beats if isinstance(beats, list) else []
+    if not all(isinstance(x, dict) and isinstance(x.get("id"), str)
+               and x["id"].strip() for x in scenes + beats):
+        # r6: bool/int scene ids 1 and true (bool==int) sealed.
+        errs.append("unit scenes/beats must be lists of objects each with a "
+                    "non-empty string id (bool/int ids refuse)")
+        scenes = [x for x in scenes if isinstance(x, dict)]
+        beats = [x for x in beats if isinstance(x, dict)]
     for name, rows in (("scene", scenes), ("beat", beats)):
         ids = [str(x.get("id")) for x in rows]
         if len(ids) != len(set(ids)):
             errs.append(f"duplicate {name} ids in unit file: "
                         f"{sorted({i for i in ids if ids.count(i) > 1})}")
-    scene_id_set = {str(x.get("id")) for x in scenes}
+    scene_id_set = {x.get("id") for x in scenes if isinstance(x.get("id"), str)}
     for b in beats:
-        if str(b.get("scene_id") or "") not in scene_id_set:
+        if not isinstance(b.get("scene_id"), str) or b["scene_id"] not in scene_id_set:
             errs.append(f"beat {b.get('id')} scene_id {b.get('scene_id')!r} "
                         f"is a ghost (no such scene)")
     cov = one(ls, "coverage", errs)
@@ -227,6 +252,13 @@ def verdict(path, sha, unit_file, unit_id, config, pdf, standards_file, catalog,
         except Exception as e:
             by_group, errs = {}, errs + [f"standards file unreadable: {e}"]
         real = set().union(*by_group.values()) if by_group else set()
+        # r6: one id planted in every group satisfied the group test;
+        # an id belongs to exactly one injected group.
+        for sid in sorted(real):
+            where = [g for g in STD_GROUPS if sid in by_group.get(g, set())]
+            if len(where) > 1:
+                errs.append(f"standards id {sid} planted in groups {where}: "
+                            "an id belongs to exactly one injected group")
         if not real:
             errs.append("standards file names no ids in the injected groups (STOP)")
         for g in STD_GROUPS:
@@ -235,8 +267,9 @@ def verdict(path, sha, unit_file, unit_id, config, pdf, standards_file, catalog,
         bad = [s for s in named if s not in real]
         if bad:
             errs.append(f"standards ids not in injected groups: {bad}")
-        if "S2" not in named:
-            errs.append("standards must include S2 (audio is the only stored time)")
+        if "S2" not in named or "S2" not in by_group.get("structure", set()):
+            errs.append("standards must include S2 from the structure group "
+                        "(audio is the only stored time)")
         if len(named) != len(set(named)):
             errs.append("standards ids duplicated")
     try:
@@ -291,6 +324,37 @@ def verdict(path, sha, unit_file, unit_id, config, pdf, standards_file, catalog,
                 errs.append(f"defect path {ptr} pinpoints nothing below /unit")
             elif not resolve_ptr(doc, ptr):
                 errs.append(f"defect path {ptr} does not resolve in unit file")
+            else:
+                # r6: defect scene=S1 beat=B001 path=/unit/scenes/1/id
+                # pointing into the other scene sealed. A scenes/beats
+                # pointer must pinpoint the named scene/beat (and the
+                # other named side must agree with it).
+                parts = ptr.split("/")[1:]
+                if len(parts) >= 2 and parts[1] in ("scenes", "beats"):
+                    rows = scenes if parts[1] == "scenes" else beats
+                    named = scene if parts[1] == "scenes" else beat
+                    if len(parts) < 3 or not parts[2].isdigit() \
+                            or int(parts[2]) >= len(rows):
+                        errs.append(f"defect path {ptr} pinpoints no "
+                                    f"{parts[1][:-1]} element (index required)")
+                    else:
+                        el = rows[int(parts[2])]
+                        el_id = el.get("id") if isinstance(el, dict) else None
+                        if named == "none" or el_id != named:
+                            errs.append(f"defect path {ptr} is {parts[1][:-1]} "
+                                        f"{el_id!r}, not the named {parts[1][:-1]} "
+                                        f"{named!r} (path bound to scene/beat)")
+                        if parts[1] == "scenes" and beat != "none" \
+                                and beat in beat_by_id \
+                                and beat_by_id[beat].get("scene_id") != el_id:
+                            errs.append(f"defect path {ptr} scene {el_id!r} does "
+                                        f"not contain named beat {beat!r}")
+                        if parts[1] == "beats" and scene != "none" \
+                                and isinstance(el, dict) \
+                                and el.get("scene_id") != scene:
+                            errs.append(f"defect path {ptr} beat {el_id!r} is in "
+                                        f"scene {el.get('scene_id')!r}, not the "
+                                        f"named scene {scene!r}")
             if pages is not None and not (1 <= int(page) <= pages):
                 errs.append(f"defect cite p{page} outside final PDF 1..{pages}")
             if len({w.lower() for w in re.findall(r"[A-Za-z][A-Za-z'-]+", cite_words)}) < 3:
@@ -326,8 +390,22 @@ def note(path, review, instance, sha):
     if vals["result"] is not None:
         if len({w.lower() for w in vals["result"].split()}) < 3:
             errs.append("result needs 3+ distinct words")
-        if re.search(r"\bfailed\b", vals["result"], re.I):
-            errs.append("result is a FAILED result on a submit note")
+        # r6: "review not done at all" and "nothing reviewed here today"
+        # sealed; only the word failed was refused. A negated or failed
+        # result on a submit note refuses ("no defects found" stays
+        # honest: the negation must govern the reviewing itself).
+        neg = (r"\b(failed|fail|failure|failing|error|blocked|aborted|"
+               r"incomplete|unfinished|unsuccessful)\b"
+               r"|\b(not|never|n't|n’t)\s+(?:\w+\s+){0,2}?"
+               r"(done|reviewed|complete|completed|finished|checked|"
+               r"performed|started|walked)\b"
+               r"|\bnothing\s+(?:was\s+|has\s+been\s+|is\s+)?"
+               r"(reviewed|done|checked|walked|completed)\b"
+               r"|\bno\s+review\s+(happened|was|done|performed)\b"
+               r"|\breview\s+(not|never)\b")
+        if re.search(neg, vals["result"], re.I):
+            errs.append("result is a FAILED or negated result on a submit note "
+                        "(no review happened)")
     return errs
 
 
@@ -336,14 +414,35 @@ def fm_of(path):
     m = re.match(r"^---\n(.*?)\n---", text, re.S)
     if not m:
         return {}, ["no front matter"]
-    keys = re.findall(r"^([A-Za-z_][A-Za-z0-9_]*):", m.group(1), re.M)
-    dup = sorted({k for k in keys if keys.count(k) > 1})
     try:
         import yaml
-        fm = yaml.safe_load(m.group(1)) or {}
+
+        class StrictLoader(yaml.SafeLoader):
+            """r6: duplicate detection scanned only plain column-0 keys,
+            so quoted "type_id":, space-before-colon type_id :, quoted
+            "lifecycle":, nested scope duplicates and flow-mapping scope
+            duplicates hid a maker under YAML last-wins. Refuse duplicate
+            keys at any mapping level in any spelling."""
+
+            def construct_mapping(self, node, deep=False):
+                self.flatten_mapping(node)
+                seen = []
+                for key_node, _ in node.value:
+                    key = self.construct_object(key_node, deep=True)
+                    if any(key == s and type(key) is type(s) or key is s
+                           for s in seen) or key in seen:
+                        raise ValueError(
+                            f"duplicate front-matter key {key!r} "
+                            "(any spelling, any level)")
+                    seen.append(key)
+                return super().construct_mapping(node, deep=deep)
+
+        fm = yaml.load(m.group(1), Loader=StrictLoader) or {}
     except Exception as e:
         return {}, [f"front matter unreadable: {e}"]
-    return fm, ([f"duplicate front-matter keys {dup}"] if dup else [])
+    if not isinstance(fm, dict):
+        return {}, ["front matter is not a mapping"]
+    return fm, []
 
 
 def claim(path, worker, instances_dir=None):
@@ -354,6 +453,12 @@ def claim(path, worker, instances_dir=None):
         errs.append("chain_makers missing or empty: reviewer-not-maker cannot be enforced")
         chain = []
     chain = {c.strip() for c in chain}
+    if len({c.casefold() for c in chain}) != len(chain):
+        errs.append("chain_makers carries case-variant duplicates "
+                    "(non-canonical maker identity refuses)")
+    for k in ("claimed_by", "maker_run"):
+        if fm.get(k) not in (None, "") and not isinstance(fm.get(k), str):
+            errs.append(f"{k} {fm.get(k)!r} is not a string maker identity")
     who = {worker.strip(), str(fm.get("claimed_by") or "").strip(),
            str(fm.get("maker_run") or "").strip()} - {""}
     if not worker.strip():
@@ -361,6 +466,14 @@ def claim(path, worker, instances_dir=None):
     hit = sorted(who & chain)
     if hit:
         errs.append(f"reviewer {hit} made part of this unit's JSON (chain_makers)")
+    # r6: worker RUN-MAKER against chain_makers run-maker sealed; a case
+    # variant of a maker is the maker, non-canonical identity refuses.
+    folded = {c.casefold(): c for c in chain}
+    variant = sorted(w for w in who if w.casefold() in folded and w not in chain)
+    if variant:
+        errs.append(f"reviewer {variant} is a case variant of chain_makers "
+                    f"{[folded[w.casefold()] for w in variant]} "
+                    "(non-canonical maker identity refuses)")
     unit = str((fm.get("scope") or {}).get("unit") or "").strip() \
         if isinstance(fm.get("scope"), dict) else ""
     reg = instances_dir or os.path.dirname(os.path.abspath(path))
@@ -373,7 +486,8 @@ def claim(path, worker, instances_dir=None):
         registry = set()
         for dirpath, _dirs, files in os.walk(reg):
             for f in sorted(files):
-                if not f.lower().endswith(".md"):
+                # r6: a maker instance named .markdown was invisible.
+                if not f.lower().endswith((".md", ".markdown")):
                     continue
                 opath = os.path.join(dirpath, f)
                 if os.path.abspath(opath) == os.path.abspath(path):
@@ -385,14 +499,36 @@ def claim(path, worker, instances_dir=None):
                     errs.append(f"registry instance {f} front matter refused "
                                 f"{oerrs}: maker cannot be ruled out")
                     continue
-                if ofm.get("type_id") not in MAKER_TYPES:
+                tid = ofm.get("type_id")
+                if isinstance(tid, str) and tid.upper() in MAKER_TYPES \
+                        and tid not in MAKER_TYPES:
+                    # r6: lowercase beat-create hid the maker.
+                    errs.append(f"registry instance {f} type_id {tid!r} is a "
+                                "non-canonical maker type (case variant refuses)")
                     continue
-                if str(ofm.get("lifecycle") or "").strip() in dead:
+                if tid not in MAKER_TYPES:
+                    continue
+                life = ofm.get("lifecycle")
+                if isinstance(life, str) and life.strip().upper() in dead \
+                        and life.strip() not in dead:
+                    errs.append(f"registry instance {f} lifecycle {life!r} is "
+                                "non-canonical (case variant refuses)")
+                    continue
+                if str(life or "").strip() in dead:
                     continue
                 ou = str((ofm.get("scope") or {}).get("unit") or "").strip() \
                     if isinstance(ofm.get("scope"), dict) else ""
                 if ou != unit:
+                    if ou.casefold() == unit.casefold():
+                        errs.append(f"registry instance {f} scope.unit {ou!r} "
+                                    f"is a case variant of {unit!r} "
+                                    "(non-canonical identity refuses)")
                     continue
+                for k in ("maker_run", "claimed_by"):
+                    if ofm.get(k) not in (None, "") \
+                            and not isinstance(ofm.get(k), str):
+                        errs.append(f"registry instance {f} {k} {ofm.get(k)!r} "
+                                    "is not a string maker identity")
                 maker = str(ofm.get("maker_run") or ofm.get("claimed_by") or "").strip()
                 if not maker:
                     errs.append(f"anonymous maker instance {f} ({ofm.get('type_id')}) "
@@ -580,9 +716,10 @@ def selftest():
     json.dump(swapped, open(os.path.join(repo, "unit-07.json"), "w"))
     cases.append(("swapped unit bytes under same sha", VR("r5n.md"), False))
     # claim r5 plants, each in its own registry
-    def regcase(name, maker_text, chain="[run-maker]", worker="run-reviewer"):
+    def regcase(name, maker_text, chain="[run-maker]", worker="run-reviewer",
+                fname="maker.md"):
         rd = os.path.join(d, "reg_" + name); os.makedirs(rd)
-        open(os.path.join(rd, "maker.md"), "w").write(maker_text)
+        open(os.path.join(rd, fname), "w").write(maker_text)
         return claim(I("i_" + name + ".md", chain), worker, rd)
     cases += [
         ("UNIT-AUDIO-FEEL maker is reviewer",
@@ -604,6 +741,99 @@ def selftest():
         ("anonymous maker",
          regcase("anon", "---\ntype_id: BEAT-CREATE\nlifecycle: DONE\n"
                  "maker_run: \nclaimed_by: \nscope: {unit: unit-07}\n---\n"), False),
+    ]
+    # ---- r6 plants ----
+    def unit_case(name, doc, cov, extra=()):
+        p = os.path.join(d, name + ".json"); json.dump(doc, open(p, "w"))
+        c = os.path.join(d, name + "_cfg.json")
+        json.dump({"units": [{"id": "unit-07", "file": p}]}, open(c, "w"))
+        ls = [base[0], cov, base[2], "verdict: pass" if not extra else "verdict: change"] + list(extra)
+        return verdict(w(name + ".md", "\n".join(ls) + "\n"),
+                       sha, p, "unit-07", c, pdf, std, cat)
+    two = json.loads(json.dumps(unit))
+    two["unit"]["scenes"].append({"id": "S2", "background": None})
+    boolids = {"schema": "compartments/3", "unit": {"id": "unit-07",
+               "scenes": [{"id": 1}, {"id": True}],
+               "beats": [{"id": "B001", "scene_id": 1},
+                         {"id": "B002", "scene_id": True}]}}
+    std_planted = os.path.join(d, "standards_planted.json")
+    json.dump({g: [{"id": "T1"}] for g in
+               ("transcript", "audio", "visual")} |
+              {"structure": [{"id": "T1"}, {"id": "S2"}]},
+              open(std_planted, "w"))
+    cases += [
+        ("empty unit coverage 0/0 pass",
+         unit_case("r6empty", {"schema": "compartments/3", "unit":
+                   {"id": "unit-07", "scenes": [], "beats": []}},
+                   "coverage: scenes 0/0 beats 0/0"), False),
+        ("unit with no scenes/beats keys",
+         unit_case("r6nokeys", {"schema": "compartments/3",
+                   "unit": {"id": "unit-07"}},
+                   "coverage: scenes 0/0 beats 0/0"), False),
+        ("internal unit id banana",
+         unit_case("r6banana", {"schema": "compartments/3", "unit":
+                   {"id": "banana", "scenes": [{"id": "S1"}],
+                    "beats": [{"id": "B001", "scene_id": "S1"}]}},
+                   "coverage: scenes 1/1 beats 1/1"), False),
+        ("bool/int scene ids",
+         unit_case("r6bool", boolids, "coverage: scenes 2/2 beats 2/2"), False),
+        ("defect path into other scene",
+         unit_case("r6other", two, "coverage: scenes 2/2 beats 2/2",
+                   [good_defect.replace("/unit/beats/0/scene_id",
+                                        "/unit/scenes/1/id")]), False),
+        ("defect path into other beat",
+         unit_case("r6otherbeat", two, "coverage: scenes 2/2 beats 2/2",
+                   [good_defect.replace("/unit/beats/0/scene_id",
+                                        "/unit/beats/1/scene_id")]), False),
+        ("defect scene path naming no scene",
+         unit_case("r6noscene", two, "coverage: scenes 2/2 beats 2/2",
+                   [good_defect.replace("scene=S1", "scene=none")
+                    .replace("/unit/beats/0/scene_id", "/unit/scenes/0/id")]), False),
+        ("defect path bound to named scene passes",
+         unit_case("r6bound", two, "coverage: scenes 2/2 beats 2/2",
+                   [good_defect.replace("/unit/beats/0/scene_id",
+                                        "/unit/scenes/0/id")]), True),
+        ("standards id planted in all groups",
+         verdict(w("r6std.md", "\n".join(
+             [base[0], base[1], "standards: T1,S2", "verdict: pass"]) + "\n"),
+             sha, uf, "unit-07", cfg, pdf, std_planted, cat), False),
+        ("note result review not done",
+         N("r6a.md", nb[:-1] + ["result: review not done at all"]), False),
+        ("note result nothing reviewed",
+         N("r6b.md", nb[:-1] + ["result: nothing reviewed here today"]), False),
+        ("note result no defects found passes",
+         N("r6c.md", nb[:-1] + ["result: no defects found reviewing unit"]), True),
+        ("quoted duplicate type_id hides maker",
+         regcase("qtype", '---\ntype_id: BEAT-CREATE\n"type_id": OPS-COMMS\n'
+                 "lifecycle: DONE\nmaker_run: run-beat\n"
+                 "scope: {unit: unit-07}\n---\n"), False),
+        ("space-before-colon duplicate type_id",
+         regcase("stype", "---\ntype_id: BEAT-CREATE\ntype_id : OPS-COMMS\n"
+                 "lifecycle: DONE\nmaker_run: run-beat\n"
+                 "scope: {unit: unit-07}\n---\n"), False),
+        ("quoted duplicate lifecycle KILLED",
+         regcase("qlife", '---\ntype_id: BEAT-CREATE\nlifecycle: DONE\n'
+                 '"lifecycle": KILLED\nmaker_run: run-beat\n'
+                 "scope: {unit: unit-07}\n---\n"), False),
+        ("nested scope unit duplicate",
+         regcase("nscope", "---\ntype_id: BEAT-CREATE\nlifecycle: DONE\n"
+                 "maker_run: run-beat\nscope:\n  unit: unit-07\n"
+                 "  unit: other-unit\n---\n"), False),
+        ("flow-mapping scope unit duplicate",
+         regcase("fscope", "---\ntype_id: BEAT-CREATE\nlifecycle: DONE\n"
+                 "maker_run: run-beat\n"
+                 "scope: {unit: unit-07, unit: other-unit}\n---\n"), False),
+        ("lowercase maker type_id",
+         regcase("lowtype", "---\ntype_id: beat-create\nlifecycle: DONE\n"
+                 "maker_run: run-beat\nscope: {unit: unit-07}\n---\n"), False),
+        ("maker instance .markdown extension",
+         regcase("mdext", "---\ntype_id: BEAT-CREATE\nlifecycle: DONE\n"
+                 "maker_run: run-beat\nscope: {unit: unit-07}\n---\n",
+                 fname="maker.markdown"), False),
+        ("worker case variant of maker",
+         regcase("wcase", "---\ntype_id: SCENE-FILL\nlifecycle: DONE\n"
+                 "maker_run: run-maker\nscope: {unit: unit-07}\n---\n",
+                 worker="RUN-MAKER"), False),
     ]
     ok = 0
     for name, errs, want_pass in cases:
