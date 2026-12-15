@@ -36,7 +36,7 @@
   verbatim <draft.json> --transcript <TRANSCRIPT_LOCKED.md>
       every panel balloon's word sequence occurs contiguously in the transcript.
 Exit 0 = pass, 1 = findings (printed). --selftest plants failures."""
-import sys, re, json, argparse, os, tempfile, hashlib, subprocess
+import sys, re, json, argparse, os, tempfile, hashlib, subprocess, unicodedata
 BEAT = re.compile(r"\bB\d{3}(?:\.\d+)?(?:s\d)?\b")
 
 def std_panels(path):
@@ -204,7 +204,27 @@ def scene_lines(path, expect_count=None, expect_count_from=None, status=None, ex
     if status is not None:
         try: lines = open(status, encoding="utf-8", errors="replace").read().splitlines()
         except OSError as e: return errs + [f"status unreadable: {status}: {e}"]
+        # UNIT-PDF r8: decorated duplicate final_pdf_sha256 status lines
+        # (**final_pdf_sha256:**, > final_pdf_sha256:) were invisible.
+        for l in lines:
+            if re.match(r"^\s*[>#\-*+~\s]*[*_~`]*final_pdf_sha256[*_~`]*\s*[:=]", l) \
+                    and not re.fullmatch(r"final_pdf_sha256: [0-9a-f]{64}", l):
+                errs.append(f"decorated/malformed final_pdf_sha256 status line refused: {l.strip()[:60]!r}")
         hits = [l.split(":", 1)[1].strip() for l in lines if re.match(r"^final_pdf_sha256\s*:", l)]
+        # r8: status unit vs segments unit unbound (segments unit: 8 sealed)
+        seg_unit = None
+        for src in (expect_ids_from, expect_count_from):
+            if src:
+                try:
+                    S = _strict_json(src)
+                    if isinstance(S, dict) and "unit" in S: seg_unit = S["unit"]
+                except Exception:
+                    pass
+        st_unit = [l.split(":", 1)[1].strip() for l in lines
+                   if re.fullmatch(r"unit: \S+", l)]
+        if seg_unit is not None and st_unit and \
+                str(seg_unit).lstrip("0") != st_unit[0].lstrip("0"):
+            errs.append(f"segments unit {seg_unit!r} != status unit {st_unit[0]!r}")
         if len(hits) != 1:
             errs.append(f"status must carry exactly one final_pdf_sha256: line, found {len(hits)}")
         elif not re.fullmatch(r"[0-9a-f]{64}", hits[0]):
@@ -215,7 +235,23 @@ def scene_lines(path, expect_count=None, expect_count_from=None, status=None, ex
     # lowercase regex. Any scene-key line that is not the exact lowercase
     # form refuses.
     for ln in "\n".join(texts).splitlines():
-        if re.match(r"^\s*scene\s*:", ln, re.I) and not SCENE_LINE.match(ln):
+        # UNIT-PDF r8: **scene:** banana, - scene: potato, not scene: zebra
+        # beside the exact list sealed; decorated/list/negated scene-key
+        # lines refuse, only exact 'scene: <id>' may name a scene.
+        if SCENE_LINE.match(ln):
+            continue
+        # PDF-FINAL100 r9: table/checkbox/link/flow scene claims and
+        # colon-less Scene banana were still invisible. Normalise
+        # (NFKC + zero-width strip) and see through the wrappers.
+        _zw = dict.fromkeys(map(ord, "\ufeff\u200b\u200c\u200d\u2060\u00ad"), None)
+        _c = unicodedata.normalize("NFKC", ln).translate(_zw)
+        _c = re.sub(r"^\s*(?:>\s*)*(?:#{1,6}\s+)?"
+                    r"(?:[-*+]\s+(?:\[[ xX]\]\s+)?|\d+[.)]\s+|\[[ xX]\]\s+)?\s*"
+                    r"(?:\{\s*|\|\s*|\[\s*|(?:<[^>]+>\s*)+)?"
+                    r"(?:\*\*|__|~~|\*|_|\"|'|`)?", "", _c)
+        if re.match(r"scene(?:\s*[:=]|\s+\S|\s*\||\s*\])", _c, re.I) or \
+                re.match(r"^\s*[>#\-*+~\s]*?(?:not|no|never)?\s*[*_~`]*scene[*_~`]*\s*[:=]",
+                    ln, re.I):
             errs.append(f"capitalised/malformed scene line refused (exact 'scene: <id>' only): {ln.strip()[:60]!r}")
     ids = SCENE_LINE.findall("\n".join(texts))
     if not ids: return errs + ["text layer has no `scene: <scene_id>` scene-list lines (one whole line per scene required)"]
@@ -443,6 +479,40 @@ def selftest():
                expect_ids_from=j("numid.json", {"segments": [{"id": 1}, {"id": "S2"}]}))); ok += 1
     assert any("not a non-empty string" in e for e in scene_lines(two,
                expect_ids_from=j("emptyid.json", {"segments": [{"id": ""}, {"id": "S2"}]}))); ok += 1
+
+    # UNIT-PDF r8 plants: decorated/list/negated scene lines, decorated
+    # status sha, segments unit mismatch
+    dec = mkpdf("dec.pdf", [["scene: S1", "scene: S2", "**scene:** banana",
+                             "- scene: potato", "not scene: zebra"]])
+    assert any("capitalised" in e for e in scene_lines(dec, expect_ids_from=sids)); ok += 1
+    assert scene_lines(two, expect_ids_from=sids) == []; ok += 1
+    twosha = hashlib.sha256(open(two, "rb").read()).hexdigest()
+    assert any("decorated" in e for e in scene_lines(
+        two, expect_ids_from=sids,
+        status=statusf("stdec.md", f"unit: 7\nfinal_pdf_sha256: {twosha}\n"
+                                   f"**final_pdf_sha256:** {'b' * 64}\n"))); ok += 1
+    assert any("segments unit" in e for e in scene_lines(
+        two, status=statusf("stu.md", f"unit: 7\nfinal_pdf_sha256: {twosha}\n"),
+        expect_ids_from=j("segu8.json", {"unit": 8, "segments":
+                                         [{"id": "S1"}, {"id": "S2"}]}))); ok += 1
+    assert scene_lines(two, status=statusf(
+        "stu7.md", f"unit: 7\nfinal_pdf_sha256: {twosha}\n"),
+        expect_ids_from=j("segu7.json", {"unit": 7, "segments":
+                                         [{"id": "S1"}, {"id": "S2"}]})) == []; ok += 1
+
+
+    # PDF-FINAL100 r9 plants: wrapped/colon-less scene claims beside
+    # the honest list refuse (bold/heading/table/checkbox/code/
+    # italic/link/flow, scene=, Scene without colon)
+    for i, form in enumerate(("**scene: banana**", "# scene: banana",
+            "| scene: banana |", "| scene | banana |", "- [ ] scene: banana",
+            "`scene: banana`", "*scene: banana*", "[scene: banana] x",
+            "{scene: banana}", "scene=banana", "Scene banana")):
+        assert any("capitalised" in e for e in scene_lines(
+            mkpdf(f"wrap{i}.pdf", [["scene: S1", "scene: S2", form]]),
+            expect_ids_from=sids)), form
+        ok += 1
+    assert scene_lines(two, expect_ids_from=sids) == []; ok += 1  # honest still passes
 
     # context + verbatim plants (r3 fake/uncited/CRLF/invented)
     g = os.path.join(d, "gitroot"); os.makedirs(g)

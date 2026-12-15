@@ -1,0 +1,63 @@
+[
+ {
+  "job_id": "TLDR-1721a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/score_check.py",
+   "job_types/_claims/locks/UNIT-SCORE.fix.v7.lock",
+   "job_types/_writer/specs_ravi_unitscore_tldr1721_fix_r9.json",
+   "job_types/json/UNIT-SCORE.md",
+   "jobs/ctx/TLDR-1721a.md"
+  ],
+  "deletes": [],
+  "lines_added": 348,
+  "lines_removed": 61,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "UNIT-SCORE v8 owner fix r9: score_check identity/strict-JSON/note/player bindings, selftest 84/84",
+  "enqueued_at": 1797373752.3026645
+ },
+ {
+  "job_id": "TLDR-1721c",
+  "author": "ravi",
+  "files": [
+   "core/jobs/ops_checks.py",
+   "job_types/_claims/locks/OPS-QUEUE-REPAIR.fix.v6.lock",
+   "job_types/_writer/specs_ravi_ops-queue-repair_tldr1721_fix.json",
+   "job_types/ops/OPS-QUEUE-REPAIR.md",
+   "jobs/ctx/TLDR-1721c.md"
+  ],
+  "deletes": [],
+  "lines_added": 280,
+  "lines_removed": 21,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "fix/done: OPS-QUEUE-REPAIR v7 owner fix r8: note bound-key normalisation, negated failure forms, embedded record assertions, queue-log binding, held_since freshness window, cycle lifecycle validity, ops_checks selftest 504/504",
+  "enqueued_at": 1797373783.1842084
+ },
+ {
+  "job_id": "TLDR-1721b",
+  "author": "ravi",
+  "files": [
+   "core/jobs/composite_check.py",
+   "core/jobs/pdf_checks.py",
+   "job_types/_claims/locks/UNIT-PDF.fix.v9.lock",
+   "job_types/_writer/specs_ravi_unitpdf_tldr1721_fix.json",
+   "job_types/pdf/UNIT-PDF.md",
+   "jobs/ctx/TLDR-1721b.md"
+  ],
+  "deletes": [],
+  "lines_added": 409,
+  "lines_removed": 44,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "UNIT-PDF v9->v10 owner fix Noema r8: parent/child identity, strict status/note, pdf-final unit-bound strict JSON, one-open spelling folds, transcript-path pin, decorated scene lines refused",
+  "enqueued_at": 1797373786.7747076
+ }
+]

@@ -3,7 +3,7 @@ type_id: UNIT-PDF
 title: "Grow one unit's storyboard PDF from locked transcript to Hadi's 100"
 group: pdf
 subgroup: composite
-version: 9
+version: 10
 status: draft-for-review
 kind: composite
 children: ["PDF-SEGMENT", "PDF-SEG-CONTEXT", "PDF-SEG-DRAFT", "PDF-PANEL-IMAGE", "PDF-SEG-IMAGE", "PDF-ASSEMBLE", "PDF-LEGIBILITY", "PDF-RAISE10", "PDF-FRESH-CHECK", "PDF-STAMP80", "PDF-APPLY", "PDF-FINAL100"]
@@ -20,7 +20,7 @@ estimated_minutes: 10
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: "non-maker"
-review_method: "non-maker re-runs composite_check.py children/status/pdf-final/one-open: exactly the twelve types DONE in this unit on the locked transcript sha (source entry ending in the exact @sha pin), status matches instances with single header lines and no malformed rows, pdfscore label approved (or stamped + fresh PASS on the same PDF) at score 100 with pdf_sha256 equal to the status final_pdf_sha256, no second open-or-DONE parent, and pdf_checks.py scene-lines --expect-count-from <unit_dir>/segments.json --expect-ids-from <unit_dir>/segments.json --status <unit_dir>/UNIT_PDF_STATUS.md passes on the final pack PDF"
+review_method: "non-maker re-runs composite_check.py children/status/pdf-final/one-open: named parent instance proved (exists once, type UNIT-PDF, this unit, non-terminal, no variant keys), exactly the twelve types DONE with unique child instance_ids in this unit, each source pinning TRANSCRIPT_LOCKED.md at the exact @transcript_sha, status strict-format matching instances (rows equal child set, single exact headers, no decorated/FAILED lines), pdfscore strict-JSON (duplicate keys refused) bound to this unit at integral score 100 label approved (or stamped + fresh PASS on the same PDF) with pdf_sha256 equal to the status final_pdf_sha256, no second open-or-DONE parent under any type/unit spelling (zero-width, fullwidth, dash/dot folded), note strict exact key set, and pdf_checks.py scene-lines --expect-count-from <unit_dir>/segments.json --expect-ids-from <unit_dir>/segments.json --status <unit_dir>/UNIT_PDF_STATUS.md passes on the final pack PDF (decorated/list/negated scene lines and decorated status sha refused, segments unit bound to status unit)"
 film_or_system: film
 skills_to_load: []
 standards_groups: ["transcript", "visual", "structure"]
@@ -80,17 +80,17 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Commit touches exactly `target_files`; the JSON diff stays inside `target_paths`; no key added or removed.
-- exactly the twelve expected types DONE, each scoped to this unit with a source entry ENDING in the exact `@<transcript_sha>` pin (optional (TYPE) tag; a longer sha, hyphen/dot-suffixed ref like tx@<sha>-evil, or prose @token is refused); extras/duplicates refused, CANCELLED only as a named redo with a DONE replacement (composite_check.py children)
-- pdfscore label approved at score 100, or stamped with fresh PASS on the same PDF; pdf_sha256 equals status final_pdf_sha256 in both branches. Approved SUPERSEDES fresh by decision: approved exists only as the unit's APPROVED PDF written by PDF-FINAL100 under Hadi's verdict, and its sha is the bound final sha, so Hadi's verdict on those exact bytes outranks the internal fresh checker; the fresh gate binds only the stamped branch (composite_check.py pdf-final)
-- UNIT_PDF_STATUS.md matches the child instances exactly, each child listed once, exactly one unit: line and one final_pdf_sha256: line, no malformed '- ' row, no omission, duplicate row or stale lifecycle (composite_check.py status)
-- submit note carries exactly one each of the whole lines unit: <unit>, children: 12/12 and final_pdf_sha256: <same sha> (unit: 70, 12/120, or contradictory duplicate lines refused); whitespace-only refused (composite_check.py note)
-- one-open re-proved at close: no other UNIT-PDF for this unit is open, half-minted or DONE (two parents that both claimed, or both closed, fail here; CANCELLED/INVALIDATED predecessor allowed)
-- final PDF carries this unit's scene list on the approved bytes: pdf_checks.py scene-lines <final_pdf> --expect-count-from <unit_dir>/segments.json --expect-ids-from <unit_dir>/segments.json --status <unit_dir>/UNIT_PDF_STATUS.md exits 0 (one whole line `scene: <scene_id>` per segment, ids unique, count equal to the segment count, sha256(<final_pdf>) equal to the single status final_pdf_sha256; PDF-ASSEMBLE is the emission owner — its type owes the scene-lines --expect-count deliverable at first assembly, PDF-RAISE10/PDF-APPLY owe preservation on rebuild — PDF-FINAL100 gated it before Hadi's 100 and the parent re-proves it bound at close, so a fake, short or wrong-bytes scene list can never close this composite)
+- named parent proved live UNIT-PDF for this unit; exactly the twelve expected types DONE with unique child instance_ids, no case-variant/decorated duplicate front-matter keys, each scoped to this unit with a source entry pinning TRANSCRIPT_LOCKED.md ENDING in the exact `@<transcript_sha>` pin (optional (TYPE) tag; banana @sha, longer sha, hyphen/dot-suffixed ref like tx@<sha>-evil, or prose @token refused); extras/duplicates refused, CANCELLED only as a named redo with a DONE replacement (composite_check.py children)
+- pdfscore strict-JSON (duplicate keys refused) bound to this unit, integral score 100 (pdfscore honestly emits 100.0 approved), label approved, or stamped with fresh PASS on the same PDF; verdict/result contradictions refused; pdf_sha256 equals status final_pdf_sha256 in both branches. Approved SUPERSEDES fresh by decision: approved exists only as the unit's APPROVED PDF written by PDF-FINAL100 under Hadi's verdict, and its sha is the bound final sha, so Hadi's verdict on those exact bytes outranks the internal fresh checker; the fresh gate binds only the stamped branch (composite_check.py pdf-final)
+- UNIT_PDF_STATUS.md strict format (every line an exact header or child row; decorated duplicates, result: FAILED, score/approved_by extra lines refused) matches the child instances exactly, rows equal the child set, exactly one unit: line and one final_pdf_sha256: line, no omission, duplicate row or stale lifecycle (composite_check.py status)
+- submit note strict format, exact key set unit/children/final_pdf_sha256 each once with whole-line values unit: <unit>, children: 12/12 and final_pdf_sha256: <same sha> (decorated **unit:**, ## children:, unit=70, result: FAILED, contradictory duplicates refused); whitespace-only refused (composite_check.py note)
+- one-open re-proved at close: named parent proved live, and no other UNIT-PDF for this unit is open, half-minted or DONE under any spelling (zero-width/fullwidth/dash/dot type and unit variants folded; two parents that both claimed, or both closed, fail here; CANCELLED/INVALIDATED predecessor allowed)
+- final PDF carries this unit's scene list on the approved bytes: pdf_checks.py scene-lines <final_pdf> --expect-count-from <unit_dir>/segments.json --expect-ids-from <unit_dir>/segments.json --status <unit_dir>/UNIT_PDF_STATUS.md exits 0 (one whole line `scene: <scene_id>` per segment, decorated/list/negated scene lines refused, ids unique, count equal to the segment count, segments unit bound to status unit, sha256(<final_pdf>) equal to the single exact status final_pdf_sha256 with decorated duplicates refused; PDF-ASSEMBLE is the emission owner — its type owes the scene-lines --expect-count deliverable at first assembly, PDF-RAISE10/PDF-APPLY owe preservation on rebuild — PDF-FINAL100 gated it before Hadi's 100 and the parent re-proves it bound at close, so a fake, short or wrong-bytes scene list can never close this composite)
 - no child of this unit is open; Hadi stamp verdict is carried by PDF-FINAL100, never the parent
 
 ## 5. Report + git stamp
 Subject: `<instance_id> unit PDF line closed`
-Trailers: `Job-Type: UNIT-PDF@v9` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: UNIT-PDF@v10` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 Report line: children done N/N; final PDF sha; own minutes vs sum of children
 
 ## 6. Failure

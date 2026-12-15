@@ -161,7 +161,53 @@ def unit_of(fm):
     return str((fm.get("scope") or {}).get("unit", ""))
 
 
-def check_scope_source(kids, unit, source_sha=None):
+TERMINAL_ALL = ("DONE", "LANDED", "CONDENSED", "CANCELLED", "INVALIDATED",
+                "REJECTED", "FAILED", "KILLED", "ESCALATED")
+
+
+def prove_parent(insts, instance, typ, unit):
+    """UNIT-PDF r8: children/status/one-open never read the named parent,
+    so a missing parent and a BANANA FAILED parent sealed exit 0. The
+    named instance must exist once (normalised id too), be this type and
+    unit, carry no contradictory variant keys, and be non-terminal."""
+    same = [fm for fm in insts
+            if _norm_id(fm.get("instance_id")) == _norm_id(instance)]
+    if not same:
+        return f"parent instance {instance} does not exist"
+    if len(same) > 1:
+        return (f"instance_id {instance} found {len(same)} times "
+                "(duplicate parent identity refused)")
+    par = same[0]
+    err = record_key_error(par, f"parent {instance}")
+    if err:
+        return err
+    if canon_type(par.get("type_id")) != canon_type(typ):
+        return (f"parent {instance} type {par.get('type_id')!r} "
+                f"!= {typ!r}")
+    if canon_unit(unit_of(par)) != canon_unit(unit):
+        return (f"parent {instance} scope.unit {unit_of(par)!r} "
+                f"!= {unit!r}")
+    if par.get("lifecycle") in TERMINAL_ALL or not par.get("lifecycle"):
+        return (f"parent {instance} lifecycle {par.get('lifecycle')!r} "
+                "is terminal/empty, not a live parent")
+    return None
+
+
+def unique_kid_error(kids):
+    """UNIT-PDF r8: twelve children sharing instance_id C1 collapsed in
+    the status dict and sealed with a one-row status."""
+    ids = [_norm_id(k.get("instance_id")) for k in kids]
+    dup = sorted({i for i in ids if ids.count(i) > 1})
+    if dup or "" in ids:
+        return f"child instance_ids not unique/non-empty: {dup or ['<empty>']}"
+    for k in kids:
+        err = record_key_error(k, f"child {k.get('instance_id')}")
+        if err:
+            return err
+    return None
+
+
+def check_scope_source(kids, unit, source_sha=None, source_name=None):
     for k in kids:
         if unit_of(k) != str(unit):
             return f"child {k.get('instance_id')} scope.unit {unit_of(k)!r} != {unit!r}"
@@ -170,10 +216,15 @@ def check_scope_source(kids, unit, source_sha=None):
         # ("notes @abc123 not-a-source-pin") passed. A pin is a source entry
         # ENDING in @<sha> (optional " (TYPE)" producer tag), sha followed by
         # no word/hyphen/dot char.
-        if source_sha and not any(re.search(r"@\s*" + re.escape(source_sha) +
+        # UNIT-PDF r8: banana @<sha> pinned the sha on no transcript at
+        # all; when source_name is named the pin must sit on that file.
+        named = (r"(?:^|[\s'\"])(?:\S*/)?" + re.escape(source_name) + r"\s*"
+                 if source_name else r"")
+        if source_sha and not any(re.search(named + r"@\s*" + re.escape(source_sha) +
                                   r"(?![0-9A-Za-z_.-])(\s+\([A-Z0-9-]+\))?\s*$", str(s))
                                   for s in (k.get("source") or [])):
-            return f"child {k.get('instance_id')} source does not pin sha {source_sha}"
+            return (f"child {k.get('instance_id')} source does not pin "
+                    f"{source_name or 'sha'} @{source_sha}")
     return None
 
 
@@ -195,12 +246,20 @@ def named_redo_dead(kids):
 
 def cmd_children(a):
     try:
-        kids = kids_of(a["instance"])
+        insts = all_inst()
     except ValueError as e:
         return refuse(str(e))
+    err = prove_parent(insts, a["instance"], "UNIT-PDF", a["unit"])
+    if err:
+        return refuse(err)
+    kids = [fm for fm in insts if fm.get("parent_instance") == a["instance"]]
     if not kids:
         return refuse(f"no children of {a['instance']}")
-    err = check_scope_source(kids, a["unit"], a.get("source-sha"))
+    err = unique_kid_error(kids)
+    if err:
+        return refuse(err)
+    err = check_scope_source(kids, a["unit"], a.get("source-sha"),
+                             source_name="TRANSCRIPT_LOCKED.md")
     if err:
         return refuse(err)
     expect = [t for t in a["expect-types"].split(",") if t]
@@ -241,13 +300,24 @@ def parse_status(path):
         raise ValueError("status unit: line malformed")
     if re.search(r"^final_pdf_sha256:", txt, re.M) and not sha:
         raise ValueError("status final_pdf_sha256: line malformed (want 64 hex)")
+    # UNIT-PDF r8: decorated duplicate headers (**unit:** 8, _unit_: 8,
+    # ## unit: 8, blockquote sha) and result: FAILED / verdict: REJECTED /
+    # score: 0 / approved_by: maker sealed beside the honest header.
+    # Strict format: every non-empty line is an exact header or child row.
     rows = []
     for ln in txt.splitlines():
-        if ln.startswith("- "):
-            m = re.match(r"^-\s+(\S+)\s+(\S+)\s+(\S+)\s*$", ln)
-            if not m:
-                raise ValueError(f"status row malformed: {ln.strip()[:80]!r}")
-            rows.append(m.groups())
+        if not ln.strip():
+            continue
+        if re.fullmatch(r"unit: \S+", ln) or \
+                re.fullmatch(r"final_pdf_sha256: [0-9a-f]{64}", ln):
+            continue
+        m = re.fullmatch(r"- (\S+) (\S+) (\S+)", ln)
+        if not m:
+            raise ValueError(
+                f"status line {ln.strip()[:80]!r} is not an exact header "
+                "or '- <child> <TYPE> <LIFECYCLE>' row (strict status "
+                "format; decorated/extra/FAILED lines refused)")
+        rows.append(m.groups())
     return (unit.group(1) if unit else None,
             sha.group(1) if sha else None, rows, txt)
 
@@ -261,7 +331,22 @@ def cmd_status(a):
         return refuse(f"status unit {unit!r} != {a['unit']!r}")
     if not sha:
         return refuse("status has no final_pdf_sha256 (64 hex)")
-    kids = {k["instance_id"]: k for k in kids_of(a["instance"])}
+    try:
+        insts = all_inst()
+    except ValueError as e:
+        return refuse(str(e))
+    err = prove_parent(insts, a["instance"], "UNIT-PDF", a["unit"])
+    if err:
+        return refuse(err)
+    kid_list = [fm for fm in insts
+                if fm.get("parent_instance") == a["instance"]]
+    err = unique_kid_error(kid_list)
+    if err:
+        return refuse(err)
+    kids = {k["instance_id"]: k for k in kid_list}
+    if len(rows) != len(kids):
+        return refuse(f"status lists {len(rows)} rows for {len(kids)} "
+                      "children (rows must equal the child set)")
     if not rows:
         return refuse("status lists no children")
     seen = set()
@@ -285,7 +370,9 @@ def cmd_status(a):
 
 def cmd_pdf_final(a):
     try:
-        score = json.load(sys.stdin)
+        # UNIT-PDF r8: duplicate JSON keys last-wins (label rejected-then-
+        # approved, score 0-then-100) sealed; strict at every level.
+        score = json.load(sys.stdin, object_pairs_hook=_strict_pairs)
         unit, sha, _, _ = parse_status(a["status"])
     except (OSError, ValueError) as e:
         return refuse(f"unreadable score/status: {e}")
@@ -296,8 +383,21 @@ def cmd_pdf_final(a):
     if score.get("pdf_sha256") != sha:
         return refuse(f"status final_pdf_sha256 {sha} != pdfscore pdf_sha256 "
                       f"{score.get('pdf_sha256')!r} (score is for another PDF)")
-    if score.get("score") != 100:
-        return refuse(f"score {score.get('score')!r} != 100 (label {score.get('label')!r})")
+    if not isinstance(score, dict):
+        return refuse("pdfscore stdin is not a JSON object")
+    # r8: score record bound to this unit (unit: 8 sealed); verdict/result
+    # contradictions refuse. Score must be integral 100: pdfscore honestly
+    # emits 100.0 for approved, so int-only would refuse the honest gate.
+    if canon_unit(score.get("unit")) != canon_unit(a["unit"]):
+        return refuse(f"pdfscore unit {score.get('unit')!r} != {a['unit']!r} "
+                      "(score record is for another unit)")
+    for k in ("verdict", "result"):
+        if k in score and _norm_id(score[k]) not in (
+                "approved", "pass", "done", "ok", "complete"):
+            return refuse(f"pdfscore {k} {score[k]!r} contradicts the final gate")
+    sc = score.get("score")
+    if isinstance(sc, bool) or not isinstance(sc, (int, float)) or sc != 100:
+        return refuse(f"score {sc!r} != 100 (label {score.get('label')!r})")
     # Decision (Noema UNIT-PDF r3 d2): label approved SUPERSEDES fresh. pdfscore labels approved only when the
     # unit's APPROVED-v*.pdf exists (Hadi's 100, written by PDF-FINAL100 under his verdict), and pdf_sha256 is
     # that file's sha, already required equal to the status final_pdf_sha256 above. Hadi's own verdict on these
@@ -339,12 +439,26 @@ def cmd_note(a):
         _, sha, _, _ = parse_status(a["status"])
     except (OSError, ValueError) as e:
         return refuse(str(e))
-    dup = dup_keys(txt, ("unit", "children", "final_pdf_sha256"))
-    if dup:
-        return refuse(f"note repeats key line(s) {dup} (contradictory duplicates refused)")
-    for k, v in (("unit", a["unit"]), ("children", a["children"]), ("final_pdf_sha256", sha)):
-        if not has_line(txt, k, v):
-            return refuse(f"note missing line {k}: {v}")
+    # UNIT-PDF r8: **unit:** 70, ## children: 0/12, [unit](x): 70,
+    # unit=70, ~~children~~: 0/12, result: FAILED sealed beside the honest
+    # lines. Strict format, exact key set, each key once (as asset-note).
+    seen = {}
+    for ln in txt.splitlines():
+        if not ln.strip():
+            continue
+        m = re.fullmatch(r"([a-z][a-z0-9_]*): (\S+)", ln)
+        if not m or m.group(1) not in ("unit", "children", "final_pdf_sha256"):
+            return refuse(f"note line {ln.strip()[:80]!r} is not an exact "
+                          "known-key line (strict note format; markdown-"
+                          "variant/extra/FAILED lines refused)")
+        if m.group(1) in seen:
+            return refuse(f"note repeats key line {m.group(1)!r} "
+                          "(contradictory duplicates refused)")
+        seen[m.group(1)] = m.group(2)
+    for k, v in (("unit", str(a["unit"])), ("children", a["children"]),
+                 ("final_pdf_sha256", sha)):
+        if seen.get(k) != v:
+            return refuse(f"note {k} {seen.get(k)!r} != {v!r}")
     print("COMPOSITE NOTE OK")
     return 0
 
@@ -877,8 +991,12 @@ def canon_unit(v):
     """Canonical unit spelling: '7', '07', '7 ', 'unit-07', 7 and '7.0'
     are one unit (Noema ASSET-PACK r7: a second RUNNING pack with unit
     empty, 07 or '7 ' escaped one-open). Empty -> '' (unbound)."""
-    s = str(v if v is not None else "").strip().casefold()
-    m = re.fullmatch(r"(?:unit[-_ ]?)?0*(\d+)(?:\.0+)?", s)
+    # UNIT-PDF r8: fullwidth unit and zero-width-suffixed unit escaped
+    # one-open; NFKC folds fullwidth, Cf strip removes zero-width.
+    s = unicodedata.normalize("NFKC", str(v if v is not None else ""))
+    s = "".join(c for c in s
+                if unicodedata.category(c) != "Cf").strip().casefold()
+    m = re.fullmatch(r"(?:unit[-_ \u2010-\u2015]?)?0*(\d+)(?:\.0+)?", s)
     return m.group(1) if m else s
 
 
@@ -899,11 +1017,11 @@ def cmd_one_open(a):
         return refuse(str(e))
     # r10: a second pack reusing instance_id P1 was excluded by the
     # != instance filter; duplicate identity refuses outright.
-    same_id = [fm for fm in insts if fm.get("instance_id") == a["instance"]]
-    if len(same_id) > 1:
-        return refuse(f"instance_id {a['instance']} found {len(same_id)} "
-                      "times (a second pack reusing the closing "
-                      "instance_id is refused)")
+    # UNIT-PDF r8: the named instance itself was never read (missing /
+    # BANANA FAILED parent passed); prove it exists, typed, bound, live.
+    err = prove_parent(insts, a["instance"], a["type"], a["unit"])
+    if err:
+        return refuse(err)
     for fm in insts:
         if canon_type(fm.get("type_id")) == canon_type(a["type"]) and \
                 fm.get("instance_id") != a["instance"]:
@@ -951,7 +1069,8 @@ def selftest():
     t = tempfile.mkdtemp(); INST = os.path.join(t, "inst"); os.makedirs(INST)
     ok = [0, 0]
 
-    def inst(iid, typ, life="DONE", parent="P1", unit="7", src="tx@abc123",
+    def inst(iid, typ, life="DONE", parent="P1", unit="7",
+             src="plans/context/units/unit-07/TRANSCRIPT_LOCKED.md @abc123",
               obj="", redo="", done_at=None, maker=None, claimed=None,
               claimed_at="2026-12-15T09:00:00+00:00"):
         if done_at is None:  # register after producer, review last (r6 sequence)
@@ -981,6 +1100,7 @@ def selftest():
         else:
             print(f"SELFTEST FAIL {label}: exit {got} want {want}")
 
+    inst("P1", "UNIT-PDF", life="RUNNING", parent="")  # r8: parent proved
     TYPES = "PDF-SEGMENT,PDF-FINAL100"
     base = {"instance": "P1", "unit": "7", "source-sha": "abc123",
             "expect-types": TYPES}
@@ -1021,18 +1141,18 @@ def selftest():
 
     fa = {"unit": "7", "status": status}
     run(cmd_pdf_final, fa, 0, "approved final (r2 genuine case)",
-        stdin=json.dumps({"label": "approved", "score": 100, "stamped": False,
+        stdin=json.dumps({"unit": 7, "label": "approved", "score": 100, "stamped": False,
                           "fresh": None, "pdf_sha256": sha}))
     run(cmd_pdf_final, fa, 3, "stamped stale (r2 planted pass)",
-        stdin=json.dumps({"label": "stamped", "score": 100, "stamped": True,
+        stdin=json.dumps({"unit": 7, "label": "stamped", "score": 100, "stamped": True,
                           "fresh": "stale (other PDF)", "fresh_same_pdf": False,
                           "pdf_sha256": sha}))
     run(cmd_pdf_final, fa, 0, "stamped fresh same pdf",
-        stdin=json.dumps({"label": "real-99", "score": 100, "stamped": True,
+        stdin=json.dumps({"unit": 7, "label": "real-99", "score": 100, "stamped": True,
                           "fresh": "PASS", "fresh_same_pdf": True,
                           "pdf_sha256": sha}))
     run(cmd_pdf_final, fa, 3, "score for another pdf sha",
-        stdin=json.dumps({"label": "approved", "score": 100, "pdf_sha256": "b" * 64}))
+        stdin=json.dumps({"unit": 7, "label": "approved", "score": 100, "pdf_sha256": "b" * 64}))
 
     note = os.path.join(t, "note.md")
     na = {"note": note, "unit": "7", "children": "2/2", "status": status}
@@ -1183,6 +1303,7 @@ def selftest():
     os.remove(os.path.join(INST, "P3.md"))
     run(cmd_one_open, {"type": "ASSET-PACK", "unit": "7", "instance": "P1"}, 0, "no other pack open")
     # UNIT-PDF children: exact @sha token
+    inst("P1", "UNIT-PDF", life="RUNNING", parent="")  # r8: parent proved
     for f in glob.glob(os.path.join(INST, "K*.md")):
         os.remove(f)
     inst("C1", "PDF-SEGMENT", src="tx@abc1234evil"); inst("C2", "PDF-FINAL100")
@@ -1201,10 +1322,10 @@ def selftest():
     run(cmd_status, sa, 0, "status with each child once accepted")
     # documented decision: approved supersedes fresh (Hadi's verdict on the same bytes)
     run(cmd_pdf_final, fa, 0, "approved + stale fresh on the same pdf sha passes by decision (approved supersedes fresh)",
-        stdin=json.dumps({"label": "approved", "score": 100, "stamped": True, "fresh": "stale",
+        stdin=json.dumps({"unit": 7, "label": "approved", "score": 100, "stamped": True, "fresh": "stale",
                           "fresh_same_pdf": False, "pdf_sha256": sha}))
     run(cmd_pdf_final, fa, 3, "approved label for another pdf sha still refused",
-        stdin=json.dumps({"label": "approved", "score": 100, "stamped": True, "pdf_sha256": "c" * 64}))
+        stdin=json.dumps({"unit": 7, "label": "approved", "score": 100, "stamped": True, "pdf_sha256": "c" * 64}))
     # ---- Noema UNIT-PDF r4 planted cases ----
     inst("C1", "PDF-SEGMENT", src="tx@abc123-evil")
     run(cmd_children, base, 3, "source tx@abc123-evil refused (hyphen-suffixed ref, r4 d1)")
@@ -1235,6 +1356,75 @@ def selftest():
     run(cmd_one_open, {"type": "UNIT-PDF", "unit": "7", "instance": "P1"}, 0,
         "cancelled predecessor parent allowed (redo path)")
     os.remove(os.path.join(INST, "P2.md"))
+    # ---- Noema UNIT-PDF r8 planted cases ----
+    run(cmd_children, dict(base, instance="NOPE"), 3,
+        "missing parent instance refused (r8)")
+    inst("P1", "BANANA", life="FAILED", parent="")
+    run(cmd_children, base, 3, "BANANA FAILED parent refused (r8)")
+    run(cmd_status, sa, 3, "BANANA FAILED parent refused in status (r8)")
+    run(cmd_one_open, {"type": "UNIT-PDF", "unit": "7", "instance": "P1"}, 3,
+        "BANANA FAILED named parent refused in one-open (r8)")
+    run(cmd_one_open, {"type": "UNIT-PDF", "unit": "7", "instance": "NOPE"}, 3,
+        "missing named parent refused in one-open (r8)")
+    inst("P1", "UNIT-PDF", life="RUNNING", parent="")
+    inst("C1dup", "PDF-FINAL100")  # file C1dup.md, instance_id rewritten below
+    dup_p = os.path.join(INST, "C1dup.md")
+    dup_txt = open(dup_p).read().replace("instance_id: C1dup", "instance_id: C1")
+    open(dup_p, "w").write(dup_txt)
+    run(cmd_children, base, 3, "duplicate child instance_id C1 refused (r8)")
+    run(cmd_status, sa, 3, "duplicate child instance_id refused in status (r8)")
+    os.remove(dup_p)
+    c1_p = os.path.join(INST, "C1.md")
+    c1_txt = open(c1_p).read().replace(
+        "\n---\n", "\nLifecycle: FAILED\nverdict: REJECTED\n---\n")
+    open(c1_p, "w").write(c1_txt)
+    run(cmd_children, base, 3,
+        "child Lifecycle: FAILED beside lifecycle DONE refused (r8)")
+    inst("C1", "PDF-SEGMENT")
+    inst("C1", "PDF-SEGMENT", src="banana @abc123")
+    run(cmd_children, base, 3, "banana source pin (no transcript path) refused (r8)")
+    inst("C1", "PDF-SEGMENT")
+    run(cmd_children, base, 0, "r8 good children after plants")
+    open(status, "w").write(good_status + "**unit:** 8\n_unit_: 8\n"
+                            "## unit: 8\nresult: FAILED\nverdict: REJECTED\n"
+                            "score: 0\napproved_by: maker\n")
+    run(cmd_status, sa, 3, "decorated/FAILED status lines refused (r8)")
+    open(status, "w").write(good_status + f"> final_pdf_sha256: {'b' * 64}\n")
+    run(cmd_status, sa, 3, "blockquote duplicate sha status line refused (r8)")
+    open(status, "w").write(good_status)
+    run(cmd_status, sa, 0, "r8 good status after plants")
+    open(note, "w").write(f"unit: 7\nchildren: 2/2\nfinal_pdf_sha256: {sha}\n"
+                          "**unit:** 70\n## children: 0/12\nunit=70\n"
+                          "result: FAILED\nverdict: REJECTED\nscore: 0\n")
+    run(cmd_note, na, 3, "decorated/FAILED note lines refused (r8)")
+    open(note, "w").write(f"unit: 7\nchildren: 2/2\nfinal_pdf_sha256: {sha}\n")
+    run(cmd_note, na, 0, "r8 good note after plants")
+    run(cmd_pdf_final, fa, 3, "duplicate JSON keys in pdfscore stdin refused (r8)",
+        stdin='{"unit": 7, "label": "rejected", "label": "approved", '
+              '"score": 0, "score": 100, "pdf_sha256": "' + "b" * 64 +
+              '", "pdf_sha256": "' + sha + '"}')
+    run(cmd_pdf_final, fa, 3, "pdfscore unit 8 refused (r8)",
+        stdin=json.dumps({"unit": 8, "label": "approved", "score": 100,
+                          "pdf_sha256": sha}))
+    run(cmd_pdf_final, fa, 3, "pdfscore 100.0 for unit 8 refused (r8)",
+        stdin=json.dumps({"unit": 8, "label": "approved", "score": 100.0,
+                          "pdf_sha256": sha}))
+    run(cmd_pdf_final, fa, 3, "pdfscore verdict REJECTED refused (r8)",
+        stdin=json.dumps({"unit": 7, "label": "approved", "score": 100,
+                          "verdict": "REJECTED", "pdf_sha256": sha}))
+    run(cmd_pdf_final, fa, 0, "honest pdfscore 100.0 approved unit 7 passes (r8)",
+        stdin=json.dumps({"unit": 7, "label": "approved", "score": 100.0,
+                          "pdf_sha256": sha}))
+    for typ, unt in (("UNIT\u200b-PDF", "7"), ("UNIT\u2013PDF", "7"),
+                     ("UNIT.PDF", "7"), ("UNIT-PDF", "\uff17"),
+                     ("UNIT-PDF", "7\u200b")):
+        inst("P2", typ, life="DONE", parent="", unit=unt)
+        run(cmd_one_open, {"type": "UNIT-PDF", "unit": "7", "instance": "P1"},
+            3, f"second DONE parent {typ!r} unit {unt!r} refused (r8)")
+    os.remove(os.path.join(INST, "P2.md"))
+    run(cmd_one_open, {"type": "UNIT-PDF", "unit": "7", "instance": "P1"}, 0,
+        "r8 one-open good after plants")
+    inst("P1", "ASSET-PACK", life="RUNNING", parent="")  # restore for r6+
     # ---- Noema ASSET-PACK r6 planted cases ----
     for f in glob.glob(os.path.join(INST, "C*.md")):
         os.remove(f)

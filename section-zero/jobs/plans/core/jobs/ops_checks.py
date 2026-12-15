@@ -171,6 +171,28 @@ def strict_json(text, what):
 def words(s): return len([w for w in re.split(r"\s+", s or "") if w.strip(" .,:;")])
 
 # ---------------------------------------------------------------- queue-repair
+def _normalize_bound_line(ln):
+    """OPS-QUEUE-REPAIR r8: normalise a note/record line before bound-key
+    matching -- strip BOM/zero-width (Cf), fold fullwidth colon/equals,
+    unwrap markdown link/table/checkbox/code-span/flow-mapping/quoted
+    keys, so a disguised bound-key line matches as the key it names."""
+    import unicodedata
+    s = "".join(c for c in (ln or "") if unicodedata.category(c) != "Cf")
+    s = s.replace("\ufeff", "").replace("\uff1a", ":").replace("\uff1d", "=")
+    s = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", s)
+    s = s.replace("`", "").strip()
+    s = re.sub(r"^[-*+]\s*\[[ xX]\]\s*", "", s)
+    s = re.sub(r"^[-*+]\s+", "", s)
+    s = s.strip().strip("#>*").strip()
+    if s.startswith("{") and s.endswith("}"):
+        s = s[1:-1].strip().replace('"', "").replace("'", "")
+    s = s.strip("*_ ").strip()
+    if "|" in s:
+        s = s.strip("|").strip()
+        s = re.sub(r"\s*\|\s*", ": ", s, count=1).replace("|", " ")
+    s = re.sub(r'^[\"\']+', "", s)
+    s = re.sub(r'[\"\']\s*:', ":", s)
+    return s.strip()
 def distinct_words(s):
     return {w.strip(" .,:;").lower() for w in re.split(r"\s+", s or "") if w.strip(" .,:;")}
 
@@ -217,6 +239,14 @@ def verify_evidence(rec, before, a):
         return "queue-log not pinned to the checker (--queue-log required, mint source)"
     if log_path != os.path.realpath(pinned):
         return f"record queue-log {log_path} != mint-pinned queue log {pinned}"
+    # r8: the queue-log value is the pinned path plus at most a line
+    # reference; trailing assertions (state-after: DONE approved: true
+    # after the path) refuse instead of riding the allowed line.
+    _ql = rec["queue-log"][0].strip()
+    _rest = _ql[len(_ql.split()[0]):].strip() if _ql.split() else ""
+    if _rest and not re.fullmatch(r"(?:line\s+\d+|:\d+|#L?\d+|L\d+)", _rest, re.I):
+        return (f"record queue-log value {_ql!r} is not the pinned path plus "
+                "at most a line reference (trailing assertions refuse)")
     for label, path in (("record", a.get("record")), ("instance", a.get("instance")),
                         ("before", a.get("before")), ("submit", a.get("submit"))):
         if path and log_path == os.path.realpath(path):
@@ -305,6 +335,11 @@ def verify_evidence(rec, before, a):
                 if m not in inst and m != iid:
                     return f"cycle member {m} not in instances dir"
                 mstate = before.get("lifecycle") if m == iid else (inst.get(m) or {}).get("lifecycle")
+                # r8: a member lifecycle outside the jobs.py set (lowercase
+                # done, banana) refuses before the terminal-state check.
+                if mstate not in LIFECYCLES:
+                    return (f"cycle member {m} lifecycle {mstate!r} not in the "
+                            "jobs.py lifecycle set (invalid members cannot be stuck)")
                 # r7: every terminal/dead state refuses, not only DONE/CONDENSED.
                 if mstate in ("DONE", "CONDENSED", "KILLED", "FAILED", "CANCELLED"):
                     return f"cycle member {m} is {mstate} (terminal/dead members cannot be stuck in a cycle)"
@@ -354,8 +389,27 @@ def cmd_queue_repair(a):
             return fail(f"'{k}:' needs 3+ distinct words of real content: {rec[k][0]!r}")
     if len({rec[k][0].strip().lower() for k in ("stuck-step", "cause", "change")}) < 3:
         return fail("stuck-step, cause and change must differ from each other")
-    if re.search(r"rerun unchanged|no change|nothing changed", rec["change"][0], re.I):
+    if re.search(r"re-?run[\s_-]+unchanged|no change|nothing changed",
+                 _normalize_bound_line(rec["change"][0]), re.I):
         return fail("change is a rerun unchanged; never reactivate unchanged")
+    # r8: allowed free values (stuck-step/cause/change/held_on) may not
+    # embed a bound-key, approved or FAILED assertion inside the value
+    # line (cause "... state-after: DONE approved true", change "repair
+    # failed completed unsuccessfully", stuck-step "result FAILED ...").
+    for k in ("stuck-step", "cause", "change", "held_on"):
+        for val in rec.get(k, []):
+            nv = _normalize_bound_line(val)
+            if re.search(r"\b(state[-_ ]after|evidence[-_ ](?:kind|at|ref)|"
+                         r"instance[-_ ]id|held[-_ ]on|queue[-_ ]log|"
+                         r"stuck[-_ ]step|cause|change|instance|approved|"
+                         r"result|outcome|status)\s*[:=]", nv, re.I) or \
+                    re.search(r"\bstate[-_ ]after\b", nv, re.I) or \
+                    re.search(r"\bapproved\b", nv, re.I) or \
+                    re.search(r"\b(failed|failure|unsuccessful\w*|"
+                              r"did not happen|not done|not completed)\b", nv, re.I):
+                return fail(f"record '{k}:' value embeds a bound-key/approved/"
+                            f"FAILED assertion: {val!r} (contradictions inside "
+                            "allowed value lines refuse)")
     state = rec["state-after"][0]
     if state not in LIFECYCLES:
         return fail(f"state-after {state!r} not in lifecycle (jobs.py OK_NEXT)")
@@ -443,6 +497,29 @@ def cmd_queue_repair(a):
                  parse_time(before.get("held_since")) == held_since):
             return fail("held_since is unchanged from the before-copy "
                         "(stale stamp); stamp it fresh at the repair")
+        # r8: fresh within a bounded window of the repair evidence, not
+        # merely changed-and-not-future (2020-01 moved to stale 2020-06
+        # passed). Anchor: evidence-at, else the latest queue-log
+        # timestamp naming the instance, else checker now. Window
+        # [anchor-1d, anchor+7d] keeps sealed repairs re-checkable.
+        anchor = parse_time((rec.get("evidence-at") or [None])[0])
+        if anchor is None:
+            try:
+                _log = read(a["queue-log"]) if a.get("queue-log") else ""
+            except OSError:
+                _log = ""
+            _stamps = [parse_time(ts.replace(" ", "T")) for line in _log.splitlines()
+                       if token_in(line, a["instance-id"])
+                       for ts in re.findall(
+                           r"\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(?::\d{2})?"
+                           r"(?:Z|[+-]\d{2}:?\d{2})?", line)]
+            _stamps = [t for t in _stamps if t]
+            anchor = max(_stamps) if _stamps else dt.datetime.now(dt.timezone.utc)
+        if not (anchor - dt.timedelta(days=1) <= held_since
+                <= anchor + dt.timedelta(days=7)):
+            return fail(f"held_since {after.get('held_since')!r} is not fresh "
+                        f"within [evidence-1d, evidence+7d] of {anchor} "
+                        "(stale-but-changed stamp refuses); stamp it at the repair")
     for k in IDENTITY:  # union of keys: absent-in-before added-in-after also refuses (r5)
         if k == "held_since" and state == "HELD": continue  # r6 named exception
         if (k in before or k in after) and not _exact_eq(before.get(k), after.get(k)):
@@ -1886,32 +1963,52 @@ def cmd_note(a):
         # cause contradiction (the cause is false) and a FAILED result
         # all refuse.
         want_state = (rec.get("state-after") or [None])[0]
+        # r8: normalise every line before bound-key matching (BOM/zero-width
+        # stripped, fullwidth colon folded, markdown link/table/checkbox/
+        # code-span/flow-mapping/quoted keys unwrapped, underscore/hyphen
+        # variants state_after/instance_id/evidence_kind/held-on treated as
+        # the bound keys they name, with or without a colon); labelled
+        # failure assertions refuse in negated/synonymous forms too
+        # (result DONE? no, completed unsuccessfully, unsuccessful, and
+        # outcome/status/repair FAILED).
+        _fail_val = (r"\b(failed|failure|unsuccessful\w*|not[- ]done|"
+                     r"did not happen|done\s*\?\s*no)\b")
+        norm_text = "\n".join(_normalize_bound_line(ln)
+                               for ln in text.splitlines())
         for ln in text.splitlines():
-            stripped = ln.strip().strip("#>*").strip().strip("*").strip()
-            km = re.match(r"(instance|evidence-kind|cause|change|state-after|"
-                          r"held_on|approved|result)\b\s*[:=]\s*(.*)$",
+            stripped = _normalize_bound_line(ln)
+            km = re.match(r"(instance(?:[-_ ]id)?|evidence[-_ ](?:kind|at|ref)|"
+                          r"cause|change|state[-_ ]after|held[-_ ]on|"
+                          r"stuck[-_ ]step|queue[-_ ]log|approved|result|"
+                          r"outcome|status|repair)\b\s*[:=]\s*(.*)$",
+                          stripped, re.I) or re.match(
+                          r"(state[-_ ]after|instance[-_ ]id|"
+                          r"evidence[-_ ](?:kind|at|ref)|held[-_ ]on|"
+                          r"stuck[-_ ]step|queue[-_ ]log)\s+(?:is\s+)?(.*)$",
                           stripped, re.I)
             if km:
-                key = km.group(1).lower()
+                key = re.sub(r"[-_ ]", "-", km.group(1).lower())
                 exact = re.fullmatch(rf"{re.escape(key)}: .*", ln) and \
                     key in ("cause", "state-after")
-                if key == "result" and re.search(r"\b(failed|failure|not[- ]done)\b",
-                                                 km.group(2), re.I):
+                if key in ("result", "outcome", "status", "repair") and \
+                        re.search(_fail_val, km.group(2), re.I):
                     return fail(f"note carries a FAILED result: {ln.strip()!r} "
                                 "(a failed repair does not seal)")
-                if not exact and key != "result":
+                if not exact and key not in ("result", "outcome", "status",
+                                             "repair"):
                     return fail(f"note line repeats/contradicts bound key "
                                 f"{key}: {ln.strip()!r} (capitalised/indented/"
-                                "extra key lines refuse; only the exact "
-                                "cause:/state-after: labelled lines stand)")
-            if re.search(r"\bresult\b[^\n]*\bFAILED\b", ln, re.I):
+                                "disguised/extra key lines refuse; only the "
+                                "exact cause:/state-after: labelled lines stand)")
+            if re.search(r"\b(result|outcome|status|repair)\b[^\n]*" +
+                         _fail_val, stripped, re.I):
                 return fail(f"note carries a FAILED result: {ln.strip()!r}")
-        for m in re.finditer(r"state[- ]after\s*(?::|=|is)\s*([A-Za-z][A-Za-z_]*)",
-                             text, re.I):
+        for m in re.finditer(r"state[-_ ]after\s*(?::|=|is)?\s*([A-Za-z][A-Za-z_]*)",
+                             norm_text, re.I):
             if want_state and m.group(1).upper() != want_state:
                 return fail(f"note prose asserts state-after {m.group(1)} contradicting "
                             f"the record state-after {want_state}")
-        for m in re.finditer(r"\bcause\s+(?:is|was)\s+([^\n.]+)", text, re.I):
+        for m in re.finditer(r"\bcause\s+(?:is|was)\s+([^\n.]+)", norm_text, re.I):
             if m.group(1).strip().lower() != rec["cause"][0].strip().lower():
                 return fail(f"note prose asserts cause {m.group(1).strip()!r} "
                             f"contradicting the record cause {rec['cause'][0]!r}")
@@ -3204,6 +3301,77 @@ def selftest():
             "instance": "OPS-X-1", "contains": "X-1",
             "repair-record": w("repair-note4.md", good)}) != 0,
           f"queue-repair r7 note {label} refused")
+    # OPS-QUEUE-REPAIR r8 plants: embedded record assertions, queue-log
+    # trailing assertion, rerun-unchanged hyphen, stale-but-changed
+    # held_since, invalid cycle-member lifecycle, disguised note bound
+    # keys, negated/synonymous labelled failure forms. Honest note passes.
+    for label, rec_text in (
+            ("cause embeds state-after/approved", good.replace(
+                "cause: worker died mid render",
+                "cause: worker died mid render state-after: DONE approved true")),
+            ("change embeds failed/unsuccessfully", good.replace(
+                "change: smaller bucket and fresh worker",
+                "change: repair failed completed unsuccessfully today")),
+            ("stuck-step embeds result FAILED", good.replace(
+                "stuck-step: step 3 render wait",
+                "stuck-step: result FAILED repair did not happen")),
+            ("queue-log trailing assertion", good.replace(
+                " line 1", " state-after: DONE approved: true")),
+            ("change rerun-unchanged hyphen", good.replace(
+                "change: smaller bucket and fresh worker",
+                "change: rerun-unchanged with fresh worker"))):
+        t(run(cmd_queue_repair, dict(base, record=w(
+            f"r43-{label}.md", rec_text))) != 0,
+          f"queue-repair r8 record {label} refused")
+    stale_moved = w("orph3/X-1-stalemoved.md", read(orph_held).replace(
+        "held_since: '2026-01-01T00:30:00'", "held_since: '2020-06-01T00:00:00'"))
+    t(run(cmd_queue_repair, {"record": w("r44.md", orph_rec.replace(
+          "state-after: CLAIMABLE", "state-after: HELD\nheld_on: exact missing input")),
+          "instance": stale_moved, "before": stale_before, "instance-id": "X-1",
+          "queue-log": olog, "before-sha": sha_of(stale_before),
+          "instances-dir": os.path.join(d, "empty-inst")}) != 0,
+      "queue-repair r8 HELD held_since stale-but-changed 2020-06 refused")
+    for dead in ("done", "banana"):
+        inst_file(f"cycinv{dead}", "X-1", lifecycle="PENDING",
+                  depends_on_instances=["Y-1"])
+        inst_file(f"cycinv{dead}", "Y-1", lifecycle=dead,
+                  depends_on_instances=["X-1"])
+        t(run(cmd_queue_repair, {"record": w(f"r45-{dead}.md", cyc_rec),
+              "instance": cyc_after, "before": cyc_before, "instance-id": "X-1",
+              "queue-log": qlog, "before-sha": sha_of(cyc_before),
+              "instances-dir": os.path.join(d, f"cycinv{dead}")}) != 0,
+          f"queue-repair r8 cycle member lifecycle {dead} refused")
+    honest_note = ("OPS-X-1 X-1\ncause: worker died mid render\n"
+                   "state-after: CLAIMABLE\n")
+    t(run(cmd_note, {"record": w("n23-honest.md", honest_note),
+        "instance": "OPS-X-1", "contains": "X-1",
+        "repair-record": w("repair-note5.md", good)}) == 0,
+      "queue-repair r8 honest note accepted")
+    for label, extra in (
+            ("zero-width in key", "state\u200b-after: DONE\n"),
+            ("zero-width before colon", "state-after\u200b: DONE\n"),
+            ("fullwidth colon", "state-after\uff1aDONE\n"),
+            ("link with colon", "[state-after: DONE](https://example.invalid)\n"),
+            ("link without colon", "[state-after](https://example.invalid) DONE\n"),
+            ("table row", "| state-after | DONE |\n"),
+            ("checkbox no colon", "- [ ] state-after DONE\n"),
+            ("code-span no colon", "`state-after DONE`\n"),
+            ("quoted flow mapping", '{"state-after": "DONE"}\n'),
+            ("underscore state_after", "state_after: DONE\n"),
+            ("instance_id contradiction", "instance_id: X-99\n"),
+            ("evidence_kind contradiction", "evidence_kind: orphan\n"),
+            ("held-on contradiction", "held-on: banana potato\n"),
+            ("result DONE question no", "result: DONE? no\n"),
+            ("result completed unsuccessfully",
+             "result: completed unsuccessfully\n"),
+            ("result unsuccessful", "result: unsuccessful\n"),
+            ("outcome FAILED", "outcome: FAILED\n"),
+            ("status FAILED", "status: FAILED\n"),
+            ("repair FAILED", "repair: FAILED\n")):
+        t(run(cmd_note, {"record": w("n23.md", honest_note + extra),
+            "instance": "OPS-X-1", "contains": "X-1",
+            "repair-record": w("repair-note5.md", good)}) != 0,
+          f"queue-repair r8 note {label} refused")
     # dispatch: review planted FAKE-999 / banana / 9999
     inst_file("inst", "A-1", default_lane="builder", type_version=1); inst_file("inst", "D-1", lifecycle="DONE")
     inst_file("inst", "B-1", depends_on_instances=["D-1"], default_lane="builder", type_version=1)

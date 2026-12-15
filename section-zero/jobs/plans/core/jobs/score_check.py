@@ -6,7 +6,9 @@ accepted [S:banana] with fixing type NOT-A-TYPE and refused a clean 100 with no 
 Usage:
   score_check.py FILE --sha SHA --unit UNIT_JSON --standards STD_JSON --catalog TYPES_DIR
                  --reference REF --stage STAGE --runtime-s N --player-origin ORIGIN
-                 --pdf PDF --unit-dir DIR   (both required: existing dir, existing PDF with pages)
+                 --pdf PDF --unit-dir DIR --unit-id UNIT_ID
+                 (pdf/unit-dir/unit-id required: existing dir, existing PDF with pages, unit file
+                  bound to --unit-id; unit/standards JSON parsed with duplicate-key refusal)
   score_check.py selftest
 Exit 0 ok · 1 finding · 2 usage/unreadable.
 
@@ -18,8 +20,9 @@ Score file format (every key exactly once, `key: value`; nothing else except bla
                               origin, carrying the sha as an exact path segment or exact query
                               value; a substring of a longer token or a #fragment refuses)
   watched_s: N                (seconds watched straight through; runtime_s <= watched_s <= 180)
-  previous_scores: none | <json_score_*.md>,...  (blind declaration: must exactly name the other
-                              json_score_*.md files in --unit-dir; undeclared previous scores refuse)
+  previous_scores: none | <path>,...  (blind declaration: must exactly name, by unit-dir-relative
+                              path, every other json_score_*.md under --unit-dir recursively and
+                              case-insensitively; undeclared previous scores refuse)
   transcript: N   audio: N   visual: N   structure: N      (integers 0..100, no leading zeros)
   weights: transcript=25,audio=25,visual=25,structure=25   (stated, equal; anything else refuses)
   below_reference: none | <id>,<id>                         (stretches below the reference)
@@ -27,8 +30,14 @@ Score file format (every key exactly once, `key: value`; nothing else except bla
                   group is under the per-group floor 70 (a collapsed group cannot hide in the mean)
   gaps: none      (only when score >= 80) | gaps: <count> followed by exactly <count> gap lines:
   - <beat or scene id> | <what is wrong> | [<cite>] | <FIXING-TYPE>
-     cite = S/T/A/V standard id present in STD_JSON, H:<feedback file in --unit-dir>, or P:<page of --pdf>
-     FIXING-TYPE = an existing catalog type (TYPES_DIR/*/<ID>.md) with kind: atomic
+     cite = S/T/A/V standard id present in its own group in STD_JSON (each group carries only
+            ids of its T/A/V/S prefix, as {id: ...} objects), H:<non-empty feedback file in
+            --unit-dir>, or P:<page of --pdf>
+     FIXING-TYPE = a producing catalog type by identity: TYPES_DIR/*/<ID>.md whose front matter
+            parses strictly (no duplicate keys), type_id equals <ID>, kind atomic, builder lane,
+            content group, and not a reporting/routing/lead type (TLDR-*, UNIT-STAMP80,
+            UNIT-FINAL100, VIDEO-CREATE, UNIT-SCORE, ops/review/system/tldr groups, review/A-B/
+            JSON->live/conversation->standards flows refuse)
 Rules: score >= 80 with gaps refuses; score < 80 with no gaps refuses; gaps: none therefore also
 requires every group >= 70; every below_reference id also has a gap line; duplicate (id, fixing type)
 pairs refuse (one fixing child per beat/scene and type, whatever the citation); numbered, prose or
@@ -36,7 +45,7 @@ malformed gap lines refuse. --runtime-s and --player-origin come from resolve (p
 VIDEO-CREATE), never from the score file itself.
 """
 import glob, json, os, re, subprocess, sys, tempfile, shutil
-from urllib.parse import urlparse, parse_qs, unquote
+from urllib.parse import urlparse, parse_qs, parse_qsl, unquote
 
 KEYS = ['sha', 'stage', 'reference', 'player', 'watched_s', 'previous_scores', 'transcript', 'audio', 'visual', 'structure', 'weights', 'below_reference', 'score', 'gaps']
 STAGES = {'stamp80', 'final100'}
@@ -52,9 +61,40 @@ def pages(pdf):
 
 
 FLOOR = 70
+PREFIX = {'transcript': 'T', 'audio': 'A', 'visual': 'V', 'structure': 'S'}
+NONPRODUCING = {'UNIT-SCORE', 'UNIT-STAMP80', 'UNIT-FINAL100', 'VIDEO-CREATE'}
+NONPRODUCING_GROUPS = {'ops', 'review', 'system', 'tldr', 'delivery', 'ab'}
+NONPRODUCING_FLOWS = {'review', 'ops', 'A/B', 'JSON->live', 'conversation->standards'}
 
 
-def check(f, sha, unit, std, catalog, reference, stage, pdf=None, unit_dir=None, runtime_s=None, player_origin=None):
+def strict_json(path):
+    """json.load that refuses duplicate object keys at any depth (last-wins hides a plant)."""
+    def hook(pairs):
+        out = {}
+        for k, v in pairs:
+            if k in out: raise ValueError(f'duplicate JSON key {k!r}')
+            out[k] = v
+        return out
+    with open(path, encoding='utf-8') as fh:
+        return json.load(fh, object_pairs_hook=hook)
+
+
+def front_matter(text):
+    """Strict type front matter: --- fences, one `key: value` per line, duplicate keys refuse."""
+    lines = text.splitlines()
+    if not lines or lines[0].strip() != '---': return None, 'no front matter fence'
+    fm, seen = {}, set()
+    for line in lines[1:]:
+        if line.strip() == '---': return fm, None
+        if not line.strip() or line.lstrip().startswith('#'): continue
+        m = re.match(r'^([A-Za-z_][A-Za-z0-9_]*):\s*(.*?)\s*$', line)
+        if not m: continue  # nested/list lines carry no identity fields
+        if m.group(1) in seen: return None, f'duplicate front-matter key {m.group(1)}'
+        seen.add(m.group(1)); fm[m.group(1)] = m.group(2).strip(' \'"')
+    return None, 'unterminated front matter'
+
+
+def check(f, sha, unit, std, catalog, reference, stage, pdf=None, unit_dir=None, runtime_s=None, player_origin=None, unit_id=None):
     errs, vals, gaps = [], {}, []
     for n, line in enumerate(open(f, encoding='utf-8'), 1):
         s = line.rstrip('\n')
@@ -74,9 +114,10 @@ def check(f, sha, unit, std, catalog, reference, stage, pdf=None, unit_dir=None,
     pu, ou = urlparse(vals['player']), urlparse(player_origin or '')
     if not player_origin or ou.scheme != 'https' or not ou.netloc or ou.path not in ('', '/'):
         errs.append(f'player origin {player_origin!r} is not a pinned https origin (scheme://host)')
-    elif len(parse_qs(pu.query).get('sha', [])) > 1 or any(
+    elif len([k for k, _ in parse_qsl(pu.query, keep_blank_values=True)]) != len(
+            {k for k, _ in parse_qsl(pu.query, keep_blank_values=True)}) or any(
             unquote(seg) in ('.', '..') for seg in pu.path.split('/')):
-        errs.append(f"player {vals['player']!r} has duplicated sha query values or dot-segment path (watch proof ambiguous)")
+        errs.append(f"player {vals['player']!r} has duplicated query keys or dot-segment path (watch proof ambiguous)")
     elif (pu.scheme, pu.netloc) != (ou.scheme, ou.netloc) or not (
             sha in [unquote(s) for s in pu.path.split('/') if s]
             or sha in [v for vs in parse_qs(pu.query).values() for v in vs]):
@@ -92,8 +133,10 @@ def check(f, sha, unit, std, catalog, reference, stage, pdf=None, unit_dir=None,
     if not unit_dir or not os.path.isdir(unit_dir):
         errs.append(f'--unit-dir {unit_dir!r} omitted or not an existing directory (blind declaration unprovable)')
     else:
-        others = sorted(x for x in os.listdir(unit_dir) if x.startswith('json_score_') and x.endswith('.md')
-                        and os.path.abspath(os.path.join(unit_dir, x)) != os.path.abspath(f))
+        others = sorted(os.path.relpath(os.path.join(root, x), unit_dir)
+                        for root, _dirs, files in os.walk(unit_dir) for x in files
+                        if x.lower().startswith('json_score_') and x.lower().endswith('.md')
+                        and os.path.abspath(os.path.join(root, x)) != os.path.abspath(f))
         declared = [] if vals['previous_scores'] == 'none' else sorted(x.strip() for x in vals['previous_scores'].split(',') if x.strip())
         if declared != others: errs.append(f'previous_scores {declared} != other score files in unit dir {others} (blind declaration)')
     if not pdf or not os.path.isfile(pdf) or pages(pdf) < 1:
@@ -112,18 +155,51 @@ def check(f, sha, unit, std, catalog, reference, stage, pdf=None, unit_dir=None,
         want = min(mean, 79) if below or low else mean
         if nums['score'] != want: errs.append(f'score {nums["score"]} != {want} (mean {mean}{", capped 79: below reference" if below else ""}{f", capped 79: {low} under per-group floor {FLOOR}" if low else ""})')
     try:
-        u = json.load(open(unit)).get('unit') or {}
+        doc = strict_json(unit)
+        u = doc.get('unit') if isinstance(doc, dict) else None
+        if not isinstance(u, dict): raise ValueError('no unit object')
     except (OSError, ValueError) as e:
-        return errs + [f'unit file unreadable: {e}']
-    ids = {b.get('id') for b in u.get('beats') or [] if isinstance(b, dict)} | {s.get('id') for s in u.get('scenes') or [] if isinstance(s, dict)}
-    ids.discard(None)
+        return errs + [f'unit file unreadable or duplicate keys: {e}']
+    uid = u.get('id') or u.get('unit_id')
+    if not isinstance(uid, str) or not uid.strip():
+        errs.append('unit file has no non-empty string unit id (unbound unit cannot score)')
+    elif not unit_id:
+        errs.append('--unit-id omitted (unit file unbound to this unit)')
+    elif uid != unit_id:
+        errs.append(f'unit file id {uid!r} != --unit-id {unit_id!r} (scoring a different unit)')
+    ids = set()
+    for coll in ('beats', 'scenes'):
+        entries = u.get(coll)
+        if entries is None: continue
+        if not isinstance(entries, list):
+            errs.append(f'unit {coll} is not a list'); continue
+        for b in entries:
+            bid = b.get('id') if isinstance(b, dict) else None
+            if not isinstance(bid, str) or not bid.strip():
+                errs.append(f'unit {coll} entry id {bid!r} is not a non-empty string')
+            elif bid in ids:
+                errs.append(f'unit beat/scene id {bid!r} duplicated')
+            else: ids.add(bid)
     if not ids: errs.append('unit file has no beat/scene ids (empty unit cannot score)')
-    stds = json.load(open(std))
+    try:
+        stds = strict_json(std)
+    except (OSError, ValueError) as e:
+        return errs + [f'standards file unreadable or duplicate keys: {e}']
     if isinstance(stds, dict) and isinstance(stds.get('standards'), dict): stds = stds['standards']
+    if not isinstance(stds, dict): stds = {}
+    sids = {}
     for g in GROUPS:
-        if not isinstance(stds.get(g), list) or not stds[g]:
-            errs.append(f'standards missing/empty group {g} (all four groups must be injected)')
-    sids = {x.get('id') for g in GROUPS for x in (stds.get(g) or []) if isinstance(x, dict)}
+        grp = stds.get(g)
+        if not isinstance(grp, list) or not grp:
+            errs.append(f'standards missing/empty group {g} (all four groups must be injected)'); sids[g] = set(); continue
+        sids[g] = set()
+        for x in grp:
+            xid = x.get('id') if isinstance(x, dict) else None
+            if not isinstance(xid, str) or not re.fullmatch(PREFIX[g] + r'\d+', xid):
+                errs.append(f'standards group {g} entry {x!r} is not an object with a {PREFIX[g]}<n> id')
+            elif xid in sids[g] or any(xid in sids[o] for o in sids if o != g):
+                errs.append(f'standard id {xid} duplicated across groups')
+            else: sids[g].add(xid)
     npages = pages(pdf) if pdf else 0
     gap_floor = 99 if stage == 'final100' else 80
     if vals['gaps'] == 'none':
@@ -149,23 +225,38 @@ def check(f, sha, unit, std, catalog, reference, stage, pdf=None, unit_dir=None,
         triples.add(triple); pairs.add(pair)
         if gid not in ids: errs.append(f'line {n}: {gid!r} is no beat or scene id in the unit file')
         if re.fullmatch(r'[TAVS]\d+', cite):
-            if cite not in sids: errs.append(f'line {n}: standard {cite} not in the injected standards')
+            grp = next(g for g in GROUPS if PREFIX[g] == cite[0])
+            if cite not in sids.get(grp, set()):
+                errs.append(f'line {n}: standard {cite} not in the injected {grp} standards group')
         elif cite.startswith('H:'):
-            if not unit_dir or not cite[2:] or '/' in cite[2:] or not os.path.isfile(os.path.join(unit_dir, cite[2:])):
-                errs.append(f'line {n}: Hadi citation {cite} is no feedback file in the unit dir')
+            hp = os.path.join(unit_dir, cite[2:]) if unit_dir and cite[2:] else ''
+            if (not unit_dir or not cite[2:] or '/' in cite[2:] or cite[2:] in ('.', '..')
+                    or not os.path.isfile(hp) or not open(hp, encoding='utf-8', errors='replace').read().strip()):
+                errs.append(f'line {n}: Hadi citation {cite} is no non-empty feedback file in the unit dir')
         elif cite.startswith('P:'):
             if not cite[2:].isdigit() or not (1 <= int(cite[2:]) <= npages): errs.append(f'line {n}: page {cite} not in the final PDF ({npages} pages)')
         else: errs.append(f'line {n}: citation [{cite}] is not a standard id, H:<file> or P:<page>')
         tp = glob.glob(os.path.join(catalog, '*', typ + '.md'))
         if len(tp) != 1: errs.append(f'line {n}: fixing type {typ} not in the catalog')
         else:
-            group = os.path.basename(os.path.dirname(tp[0])); text = open(tp[0], encoding='utf-8').read()
-            if typ == 'UNIT-SCORE' or group in ('ops', 'review', 'system'):
-                errs.append(f'line {n}: fixing type {typ} ({group}) is not a producing type')
-            elif not re.search(r'^kind:\s*atomic\s*$', text, re.M):
+            group = os.path.basename(os.path.dirname(tp[0]))
+            fm, fm_err = front_matter(open(tp[0], encoding='utf-8').read())
+            if fm_err:
+                errs.append(f'line {n}: fixing type {typ} front matter refuses: {fm_err}')
+            elif fm.get('type_id') != typ:
+                errs.append(f"line {n}: fixing type file {typ}.md declares type_id {fm.get('type_id')!r} (identity, not filename)")
+            elif fm.get('group') not in (None, group):
+                errs.append(f"line {n}: fixing type {typ} declares group {fm.get('group')!r} but sits in {group}")
+            elif typ in NONPRODUCING or typ.startswith('TLDR-') or group in NONPRODUCING_GROUPS:
+                errs.append(f'line {n}: fixing type {typ} ({group}) is reporting/routing, not producing')
+            elif fm.get('kind') != 'atomic':
                 errs.append(f'line {n}: fixing type {typ} is not atomic')
-            elif re.search(r'^default_lane:\s*reviewer\s*$', text, re.M):
-                errs.append(f'line {n}: fixing type {typ} is reviewer-lane, not producing')
+            elif fm.get('default_lane') != 'builder':
+                errs.append(f"line {n}: fixing type {typ} is {fm.get('default_lane')!r}-lane, not a producing builder type")
+            elif fm.get('info_flow') in NONPRODUCING_FLOWS and not (group == 'json' and fm.get('info_flow') == 'ops'):
+                # json-group ops-flow types (UNIT-APPLY, UNIT-AUDIO-POLISH) do change the unit;
+                # ops-group/reporting types already refused above.
+                errs.append(f"line {n}: fixing type {typ} flow {fm.get('info_flow')!r} is not producing")
     for b in below:
         if b not in gap_ids: errs.append(f'below_reference {b} has no gap line')
     return errs
@@ -174,11 +265,22 @@ def check(f, sha, unit, std, catalog, reference, stage, pdf=None, unit_dir=None,
 def selftest():
     d = tempfile.mkdtemp(); ok = 0
     os.makedirs(os.path.join(d, 'types', 'json'))
-    open(os.path.join(d, 'types', 'json', 'FIX-A.md'), 'w').write('---\ntype_id: FIX-A\nkind: atomic\n---\n')
-    open(os.path.join(d, 'types', 'json', 'COMP-B.md'), 'w').write('---\ntype_id: COMP-B\nkind: composite\n---\n')
-    os.makedirs(os.path.join(d, 'types', 'ops'), exist_ok=True)
-    open(os.path.join(d, 'types', 'ops', 'OPS-COMMS.md'), 'w').write('---\ntype_id: OPS-COMMS\nkind: atomic\ndefault_lane: lead\n---\n')
-    open(os.path.join(d, 'types', 'json', 'UNIT-SCORE.md'), 'w').write('---\ntype_id: UNIT-SCORE\nkind: atomic\ndefault_lane: reviewer\n---\n')
+    def _type(group, tid, kind='atomic', lane='builder', flow='assets->JSON', extra=''):
+        os.makedirs(os.path.join(d, 'types', group), exist_ok=True)
+        open(os.path.join(d, 'types', group, tid + '.md'), 'w').write(
+            f'---\ntype_id: {tid}\ngroup: {group}\nkind: {kind}\ndefault_lane: {lane}\ninfo_flow: "{flow}"\ncompartment: beat\n{extra}---\n')
+    _type('json', 'FIX-A')
+    _type('json', 'COMP-B', kind='composite')
+    _type('ops', 'OPS-COMMS', lane='lead', flow='ops')
+    _type('json', 'UNIT-SCORE', lane='reviewer', flow='review')
+    _type('tldr', 'TLDR-NOEMA', lane='lead', flow='ops')
+    _type('json', 'UNIT-STAMP80', lane='lead', flow='review')
+    _type('json', 'UNIT-FINAL100', lane='lead', flow='review')
+    _type('json', 'VIDEO-CREATE', flow='conversation->standards')
+    open(os.path.join(d, 'types', 'json', 'FIX-BADID.md'), 'w').write(
+        '---\ntype_id: UNIT-SCORE\ngroup: json\nkind: atomic\ndefault_lane: builder\ninfo_flow: "assets->JSON"\n---\n')
+    open(os.path.join(d, 'types', 'json', 'FIX-DUP.md'), 'w').write(
+        '---\ntype_id: FIX-DUP\ngroup: json\nkind: composite\nkind: atomic\ndefault_lane: builder\ninfo_flow: "assets->JSON"\n---\n')
     pdfp = os.path.join(d, 'final.pdf')
     _objs = [b'<< /Type /Catalog /Pages 2 0 R >>', b'<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
              b'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 100 100] >>']
@@ -186,10 +288,10 @@ def selftest():
     for _i, _o in enumerate(_objs, 1): _offs.append(len(_out)); _out += b'%d 0 obj\n' % _i + _o + b'\nendobj\n'
     _x = len(_out); _out += b'xref\n0 4\n0000000000 65535 f \n' + b''.join(b'%010d 00000 n \n' % _o for _o in _offs)
     open(pdfp, 'wb').write(_out + b'trailer\n<< /Size 4 /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n' % _x)
-    unit = os.path.join(d, 'u.json'); json.dump({'unit': {'beats': [{'id': 'b1'}, {'id': 'b2'}], 'scenes': [{'id': 's1'}]}}, open(unit, 'w'))
+    unit = os.path.join(d, 'u.json'); json.dump({'unit': {'id': 'unit-01', 'beats': [{'id': 'b1'}, {'id': 'b2'}], 'scenes': [{'id': 's1'}]}}, open(unit, 'w'))
     std = os.path.join(d, 'std.json'); json.dump({g: [{'id': g[0].upper() + '1'}] for g in GROUPS}, open(std, 'w'))
     open(os.path.join(d, 'HADI_FEEDBACK_1.md'), 'w').write('x')
-    A = dict(sha='abc', unit=unit, std=std, catalog=os.path.join(d, 'types'), reference='ref@r1', stage='stamp80', unit_dir=d, runtime_s=90, player_origin='https://player.example', pdf=pdfp)
+    A = dict(sha='abc', unit=unit, std=std, catalog=os.path.join(d, 'types'), reference='ref@r1', stage='stamp80', unit_dir=d, runtime_s=90, player_origin='https://player.example', pdf=pdfp, unit_id='unit-01')
     def run(text):
         p = os.path.join(d, 's.md'); open(p, 'w').write(text); return check(p, **A)
     head = 'sha: abc\nstage: stamp80\nreference: ref@r1\nplayer: https://player.example/watch?sha=abc\nwatched_s: 90\nprevious_scores: none\ntranscript: {}\naudio: {}\nvisual: {}\nstructure: {}\nweights: transcript=25,audio=25,visual=25,structure=25\nbelow_reference: {}\nscore: {}\n'
@@ -265,7 +367,7 @@ def selftest():
                         ('pdf nonexistent', dict(pdf=os.path.join(d, 'nope.pdf'))),
                         ('pdf omitted', dict(pdf=None))]:
         assert check(p, **dict(A, **over)), label; ok += 1
-    empty_u = os.path.join(d, 'empty.json'); json.dump({'unit': {}}, open(empty_u, 'w'))
+    empty_u = os.path.join(d, 'empty.json'); json.dump({'unit': {'id': 'unit-01'}}, open(empty_u, 'w'))
     assert check(p, **dict(A, unit=empty_u)), 'empty unit passed'; ok += 1
     empty_s = os.path.join(d, 'empty-std.json'); json.dump({}, open(empty_s, 'w'))
     assert check(p, **dict(A, std=empty_s)), 'empty standards passed'; ok += 1
@@ -278,31 +380,113 @@ def selftest():
         assert run(text.replace('previous_scores: none', 'previous_scores: json_score_old.md')), label; ok += 1
     open(np_, 'w').write('instance: I1\nplayer: https://player.example/watch?sha=abc\nsha: abc\nwatched_s: 90\nscore: 1\nstage: final100\ngaps: 99\nresult: banana potato zebra\n')
     assert check_note(p, np_, 'I1'), 'note contradicting score/stage/gaps passed'; ok += 1
+    # Noema r9 (1): reporting/routing/lead fixing types + identity/duplicate front matter
+    for typ in ('TLDR-NOEMA', 'UNIT-STAMP80', 'UNIT-FINAL100', 'VIDEO-CREATE', 'FIX-BADID', 'FIX-DUP'):
+        t = head.format(70, 70, 70, 70, 'none', 70) + f'gaps: 1\n- b1 | caption arrives after word | [S1] | {typ}\n'
+        assert run(t.replace('previous_scores: none', 'previous_scores: json_score_old.md')), f'r9 fixing type {typ} passed'; ok += 1
+    # Noema r9 (2): strict JSON, unit binding, string ids, standards group/prefix binding
+    dup_u = os.path.join(d, 'dup-unit.json')
+    open(dup_u, 'w').write('{"unit": {"id": "unit-99", "beats": []}, "unit": {"id": "unit-01", "beats": [{"id": "b1"}]}}')
+    assert check(p, **dict(A, unit=dup_u)), 'r9 duplicate unit JSON keys passed'; ok += 1
+    dup_s = os.path.join(d, 'dup-std.json')
+    open(dup_s, 'w').write('{"transcript": [], "transcript": [{"id": "T1"}], "audio": [{"id": "A1"}], "visual": [{"id": "V1"}], "structure": [{"id": "S1"}]}')
+    assert check(p, **dict(A, std=dup_s)), 'r9 duplicate standards JSON keys passed'; ok += 1
+    wrong_u = os.path.join(d, 'wrong-unit.json')
+    json.dump({'unit': {'id': 'unit-99', 'beats': [{'id': 123}, {'id': True}]}}, open(wrong_u, 'w'))
+    assert check(p, **dict(A, unit=wrong_u)), 'r9 unit-99 numeric/bool ids passed'; ok += 1
+    json.dump({'unit': {'id': 'unit-01', 'beats': [{'id': 123}, {'id': True}]}}, open(wrong_u, 'w'))
+    assert check(p, **dict(A, unit=wrong_u)), 'r9 numeric/bool beat ids passed'; ok += 1
+    for label, stdobj in [
+            ('S1 in every group', {g: [{'id': 'S1'}] for g in GROUPS}),
+            ('S1 only in transcript', {'transcript': [{'id': 'S1'}, {'id': 'T1'}], 'audio': [{'id': 'A1'}], 'visual': [{'id': 'V1'}], 'structure': [{'id': 'S2'}]}),
+            ('bare-string standards', {g: [g[0].upper() + '1'] for g in GROUPS})]:
+        sp = os.path.join(d, 'bad-std.json'); json.dump(stdobj, open(sp, 'w'))
+        assert check(p, **dict(A, std=sp)), f'r9 standards {label} passed'; ok += 1
+    gap_s1 = head.format(70, 70, 70, 70, 'none', 70) + 'gaps: 1\n- b1 | caption arrives after word | [S1] | FIX-A\n'
+    sp = os.path.join(d, 'bad-std.json')
+    json.dump({'transcript': [{'id': 'T1'}], 'audio': [{'id': 'A1'}], 'visual': [{'id': 'V1'}], 'structure': [{'id': 'S2'}]}, open(sp, 'w'))
+    open(p, 'w').write(gap_s1.replace('previous_scores: none', 'previous_scores: json_score_old.md'))
+    assert check(p, **dict(A, std=sp)), 'r9 S1 cited but absent from structure group passed'; ok += 1
+    open(p, 'w').write(clean.replace('previous_scores: none', 'previous_scores: json_score_old.md'))
+    # Noema r9 (3): decorated/unknown/FAILED note lines beside the honest note
+    honest_note = 'instance: I1\nplayer: https://player.example/watch?sha=abc\nsha: abc\nwatched_s: 90\nresult: scored eighty clean pass\n'
+    for extra in ('**score:** 1\n', '_score_: 1\n', '## stage: final100\n', '> gaps: 99\n', 'Score: 1\n',
+                  'score=1\n', '[score](x): 1\n', 'verdict: REJECTED\n', 'winner: banana\n', 'approved_by: maker\n'):
+        open(np_, 'w').write(honest_note + extra)
+        assert check_note(p, np_, 'I1'), f'r9 note extra {extra.strip()!r} passed'; ok += 1
+    open(np_, 'w').write(honest_note.replace('result: scored eighty clean pass', 'result: FAILED not landed today'))
+    assert check_note(p, np_, 'I1'), 'r9 FAILED result passed'; ok += 1
+    open(np_, 'w').write(honest_note)
+    assert check_note(p, np_, 'I1') == [], check_note(p, np_, 'I1'); ok += 1
+    # Noema r9 (4): duplicated query under any key, case/subdir previous scores, empty H file
+    for label, text in [
+            ('dup non-sha query', clean.replace('watch?sha=abc', 'watch?x=abc&x=evil')),
+            ('dup query beside sha', clean.replace('watch?sha=abc', 'watch?sha=abc&x=1&x=2'))]:
+        assert run(text.replace('previous_scores: none', 'previous_scores: json_score_old.md')), f'r9 {label} passed'; ok += 1
+    open(os.path.join(d, 'JSON_SCORE_old.md'), 'w').write('old')
+    assert run(clean.replace('previous_scores: none', 'previous_scores: json_score_old.md')), 'r9 case-variant previous score passed'; ok += 1
+    os.remove(os.path.join(d, 'JSON_SCORE_old.md'))
+    os.makedirs(os.path.join(d, 'sub'), exist_ok=True)
+    open(os.path.join(d, 'sub', 'json_score_old.md'), 'w').write('old')
+    assert run(clean.replace('previous_scores: none', 'previous_scores: json_score_old.md')), 'r9 subdir previous score passed'; ok += 1
+    assert run(clean.replace('previous_scores: none', 'previous_scores: json_score_old.md,sub/json_score_old.md')) == []; ok += 1
+    os.remove(os.path.join(d, 'sub', 'json_score_old.md'))
+    open(os.path.join(d, 'HADI_FEEDBACK_2.md'), 'w').write('')
+    t = head.format(70, 70, 70, 70, 'none', 70) + 'gaps: 1\n- b1 | caption arrives after word | [H:HADI_FEEDBACK_2.md] | FIX-A\n'
+    assert run(t.replace('previous_scores: none', 'previous_scores: json_score_old.md')), 'r9 empty H citation passed'; ok += 1
     shutil.rmtree(d); print(f'score_check selftest PASS {ok}/{ok}')
 
 
+NOTE_KEYS = {'instance', 'player', 'sha', 'watched_s', 'result', 'score', 'stage', 'gaps'}
+NOTE_REQUIRED = ('instance', 'player', 'sha', 'watched_s', 'result')
+RESULT_REFUSE = {'failed', 'failure', 'failing', 'rejected', 'blocked', 'error', 'not', 'never',
+                 'no', 'unlanded', 'didnt', 'cannot', 'cant'}
+
+
+def _note_kv(path, strict):
+    """Key/value lines with markdown decoration stripped before matching, so a decorated
+    contradictory line (**score:** 1, ## stage: x, > gaps: 99, Score: 1, score=1,
+    [score](x): 1) cannot hide beside the honest line. Strict mode (the note) also
+    enforces the exact key set: unknown keys and non-key lines refuse."""
+    out, errs = {}, []
+    for n, line in enumerate(open(path, encoding='utf-8'), 1):
+        t = line.strip()
+        if not t: continue
+        t = re.sub(r'^(>+\s*)+', '', t)                 # blockquote
+        t = re.sub(r'^#{1,6}\s+', '', t)                # heading
+        t = re.sub(r'^[-*+]\s+', '', t)                 # list marker
+        m = re.match(r'^(?:\*\*|__|_|`|\[)?([A-Za-z][A-Za-z0-9_]*)(?:\]\([^)]*\))?(?:\*\*|__|_|`)?\s*[:=]\s*(.*?)\s*$', t)
+        if not m:
+            if strict: errs.append(f'note line {n}: not a key line: {t[:60]!r}')
+            continue
+        key, val = m.group(1).lower(), m.group(2).strip().strip('*_`').strip()
+        if strict and key not in NOTE_KEYS:
+            errs.append(f'note line {n}: unknown key {key!r} (exact key set {sorted(NOTE_KEYS)})'); continue
+        if key in out:
+            errs.append(f'note duplicate {key} line (line {n})'); out[key] = None
+        else: out[key] = val
+    return out, errs
+
+
 def check_note(score_file, note_file, instance):
-    # Noema UNIT-SCORE r6: note player/sha/watched_s were presence-only and could
-    # contradict the score file it submits (evil host, sha zzz, watched_s 1 passed).
-    def kv(path):
-        out = {}
-        for line in open(path, encoding='utf-8'):
-            m = re.match(r'^([a-z_]+):\s*(.*?)\s*$', line.rstrip('\n'))
-            if m:
-                if m.group(1) in out: out[m.group(1)] = None
-                else: out[m.group(1)] = m.group(2)
-        return out
-    s, n, errs = kv(score_file), kv(note_file), []
+    # Noema UNIT-SCORE r6/r9: note values were presence-only, then exact-lowercase-only, so
+    # decorated contradictions and result: FAILED sealed beside the honest lines.
+    s, _ = _note_kv(score_file, strict=False)
+    n, errs = _note_kv(note_file, strict=True)
+    for k in NOTE_REQUIRED:
+        if k not in n: errs.append(f'note missing {k} line')
     if n.get('instance') != instance: errs.append(f"note instance {n.get('instance')!r} != {instance!r}")
     for k in ('player', 'sha', 'watched_s'):
         if n.get(k) != s.get(k): errs.append(f'note {k} {n.get(k)!r} != score file {s.get(k)!r}')
     for k in ('score', 'stage', 'gaps'):
         if k in n and n.get(k) != s.get(k):
             errs.append(f'note {k} {n.get(k)!r} contradicts score file {s.get(k)!r}')
-    if len(set(re.findall(r'[a-z0-9]+', (n.get('result') or '').lower()))) < 3:
+    words = re.findall(r'[a-z0-9]+', (n.get('result') or '').lower().replace("'", ''))
+    if len(set(words)) < 3:
         errs.append('note result has fewer than 3 distinct words')
+    bad = sorted(set(words) & RESULT_REFUSE)
+    if bad: errs.append(f'note result {n.get("result")!r} carries failure/negation {bad} (not a landed result)')
     return errs
-
 
 def arg(a, n, dflt=None): return a[a.index(n) + 1] if n in a else dflt
 
@@ -317,11 +501,11 @@ def main(a):
         for x in e: print('FINDING', x)
         print('score_check note:', 'PASS' if not e else f'{len(e)} finding(s)')
         return 1 if e else 0
-    need = ['--sha', '--unit', '--standards', '--catalog', '--reference', '--stage', '--runtime-s', '--player-origin', '--pdf', '--unit-dir']
+    need = ['--sha', '--unit', '--standards', '--catalog', '--reference', '--stage', '--runtime-s', '--player-origin', '--pdf', '--unit-dir', '--unit-id']
     if any(n not in a for n in need): print(__doc__); return 2
     try:
         e = check(a[0], arg(a, '--sha'), arg(a, '--unit'), arg(a, '--standards'), arg(a, '--catalog'), arg(a, '--reference'),
-                  arg(a, '--stage'), arg(a, '--pdf'), arg(a, '--unit-dir'), arg(a, '--runtime-s'), arg(a, '--player-origin'))
+                  arg(a, '--stage'), arg(a, '--pdf'), arg(a, '--unit-dir'), arg(a, '--runtime-s'), arg(a, '--player-origin'), arg(a, '--unit-id'))
     except (OSError, ValueError) as ex:
         print(f'score_check: {type(ex).__name__}: {ex}'); return 2
     for x in e: print('FINDING', x)
