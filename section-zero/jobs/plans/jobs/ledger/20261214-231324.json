@@ -1,0 +1,42 @@
+[
+ {
+  "job_id": "SYNC-MERGE-2313",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/37837.md",
+   "jobs/ctx/45940.md",
+   "jobs/ctx/58866.md",
+   "jobs/ctx/61767.md",
+   "jobs/ctx/62336.md",
+   "jobs/ctx/64235.md",
+   "jobs/ctx/64543.md",
+   "jobs/ctx/64590.md",
+   "jobs/ctx/64637.md",
+   "jobs/ctx/64684.md",
+   "jobs/ctx/65188.md",
+   "jobs/ctx/65275.md"
+  ],
+  "lines_added": 81,
+  "lines_removed": 41,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 12 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2313",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/STATS.csv"
+  ],
+  "lines_added": 59,
+  "lines_removed": 19,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
