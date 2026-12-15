@@ -1,0 +1,105 @@
+[
+ {
+  "job_id": "FIX-1530b",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1530b.md",
+   "core/jobs/pdf_segment_check.py",
+   "job_types/_claims/locks/PDF-SEGMENT.fix.v5.lock",
+   "job_types/_writer/specs_ravi_segment_fix2_1532.json",
+   "job_types/pdf/PDF-SEGMENT.md",
+   "jobs/ctx/FIX-1530b.md"
+  ],
+  "deletes": [],
+  "lines_added": 177,
+  "lines_removed": 29,
+  "beat_bytes": {
+   "FIX-1530b.md": [
+    0,
+    455
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "PDF-SEGMENT v6 fix: duplicate/single-beat/reversed consolidations refuse, exact beat ids, unknown top-level keys + unit disagreement refuse (--unit), panels_per_page visual-only integer-only, abbreviation sentence ends refuse (pdf_segment_check selftest 41/41)",
+  "enqueued_at": 1797366662.1712472
+ },
+ {
+  "job_id": "FIX-1531m",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1531m.md",
+   "core/jobs/commit_check.py",
+   "core/jobs/stamp_check.py",
+   "job_types/_claims/locks/PDF-FINAL100.fix.v7.lock",
+   "job_types/_writer/specs_ravi_pdffinal100_fix3.json",
+   "job_types/pdf/PDF-FINAL100.md",
+   "jobs/ctx/FIX-1531m.md"
+  ],
+  "deletes": [],
+  "lines_added": 222,
+  "lines_removed": 15,
+  "beat_bytes": {
+   "FIX-1531m.md": [
+    0,
+    342
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "PDF-FINAL100 v8 fix: no RAISE10 scene claim, packet stage100 score-file, pdf-note verdict/pack bound, commit_check conditional targets REJECT seals",
+  "enqueued_at": 1797366669.2754748
+ },
+ {
+  "job_id": "FIX-1531x",
+  "author": "ravi",
+  "files": [
+   "context/STANDARDS.draft.json",
+   "context/reports/FIX-1531x.md",
+   "core/jobs/pdf_raise10_check.py",
+   "job_types/_claims/locks/PDF-RAISE10.fix.v4.lock",
+   "job_types/_writer/specs_ravi_raise10_fix1_r3.json",
+   "job_types/pdf/PDF-RAISE10.md",
+   "jobs/ctx/FIX-1531x.md"
+  ],
+  "deletes": [],
+  "lines_added": 418,
+  "lines_removed": 69,
+  "beat_bytes": {
+   "FIX-1531x.md": [
+    0,
+    680
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "PDF-RAISE10 v5 fix: exact score inputs, pixel-fraction diff, maker chain, strict changes/note (Noema r3)",
+  "enqueued_at": 1797366690.7168136
+ },
+ {
+  "job_id": "FIX-1531n",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1531n.md",
+   "job_types/_claims/locks/PDF-STAMP80.fix.v6.lock",
+   "jobs/ctx/FIX-1531n.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "FIX-1531n.md": [
+    0,
+    348
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "PDF-STAMP80 v6 no-edit proof: packet --stamps binds last_seen_sha to newest prior STAMPS row, invented c*64 planted refused in stamp_check selftest 81/81",
+  "enqueued_at": 1797366711.083952
+ }
+]

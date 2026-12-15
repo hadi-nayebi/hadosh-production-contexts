@@ -38,6 +38,12 @@ WORD = re.compile(r"[A-Za-z][A-Za-z']+")
 def distinct_words(t):
     return len({w.lower() for w in WORD.findall(str(t))})
 END_SENT = re.compile(r"[.!?\u2026][\"'\u201d\u2019)\]*_]*\s*$")
+# PDF-SEGMENT r6: a boundary after "Mr." passed as a sentence end.
+ABBREV_END = re.compile(r"\b(?:Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|vs|etc|e\.g|i\.e|U\.S|U\.K)\.[\"'\u201d\u2019)\]*_]*\s*$")
+BEAT_ID_EXACT = re.compile(r"^B\d{3}(?:\.\d+)?[a-z]?(?:s\d)?$")
+
+def ends_sentence(text):
+    return bool(END_SENT.search(text)) and not ABBREV_END.search(text)
 
 
 def norm(b):
@@ -69,25 +75,24 @@ def std_panels(path):
     if not isinstance(d, dict):
         return None, "standards not an object"
     d = d.get("standards", d)
+    # PDF-SEGMENT r6: panels_per_page in the structure group only, and
+    # float 4.0, both passed; the type names the visual group, integer only.
     val = None
-    for g in ("visual", "structure"):
-        v = d.get(g) if isinstance(d, dict) else None
-        if isinstance(v, dict) and "panels_per_page" in v:
-            val = v["panels_per_page"]; break
-        if isinstance(v, list):
-            for x in v:
-                if isinstance(x, dict) and x.get("key") == "panels_per_page":
-                    val = x.get("value"); break
-            if val is not None:
-                break
+    v = d.get("visual") if isinstance(d, dict) else None
+    if isinstance(v, dict) and "panels_per_page" in v:
+        val = v["panels_per_page"]
+    elif isinstance(v, list):
+        for x in v:
+            if isinstance(x, dict) and x.get("key") == "panels_per_page":
+                val = x.get("value"); break
     if val is None:
-        return None, "standard_missing: panels_per_page (visual/structure group) — job must STOP"
-    if isinstance(val, bool) or not isinstance(val, (int, float)) or int(val) != val or val < 1:
+        return None, "standard_missing: panels_per_page (visual group only) — job must STOP"
+    if isinstance(val, bool) or not isinstance(val, int) or val < 1:
         return None, f"standard_missing: panels_per_page={val!r} is not a positive integer — job must STOP"
-    return int(val), None
+    return val, None
 
 
-def check(seg_path, tx_path, std_path, note=None):
+def check(seg_path, tx_path, std_path, note=None, unit=None):
     errs = []
     cap, e = std_panels(std_path)
     if e: errs.append(e)
@@ -104,6 +109,12 @@ def check(seg_path, tx_path, std_path, note=None):
         S = json.load(open(seg_path))
     except Exception as e:
         return errs + [f"segments file unreadable: {e}"]
+    # r6: extra top-level keys including unit 999 were ignored.
+    if isinstance(S, dict):
+        extra = sorted(set(S) - {"transcript_sha", "segments", "unit"})
+        if extra: errs.append(f"unknown top-level keys {extra} (shape is transcript_sha/segments/unit)")
+        if unit is not None and str(S.get("unit", unit)) != str(unit):
+            errs.append(f"unit field {S.get('unit')!r} disagrees with minted unit {unit!r}")
     segs = S.get("segments") if isinstance(S, dict) else S
     if not isinstance(segs, list) or not segs:
         return errs + ["segments is not a non-empty list"]
@@ -119,7 +130,8 @@ def check(seg_path, tx_path, std_path, note=None):
         beats = s.get("beats")
         if not isinstance(beats, list) or not all(isinstance(b, str) for b in beats):
             errs.append(f"{tag}: beats is not a list of beat ids"); continue
-        beats = [norm(b) for b in beats]
+        bad_ids = [b for b in beats if not BEAT_ID_EXACT.match(b)]
+        if bad_ids: errs.append(f"{tag}: beat ids not exact (whitespace-normalized ids refuse): {bad_ids}")
         if not beats:
             errs.append(f"{tag}: empty segment"); continue
         unknown = [b for b in beats if b not in text]
@@ -139,7 +151,9 @@ def check(seg_path, tx_path, std_path, note=None):
             if not pid: errs.append(f"{tag} panel {j}: no id")
             elif pid in panel_ids: errs.append(f"{tag} panel {pid}: duplicate panel id")
             panel_ids.add(pid)
-            pb = [norm(b) for b in p["beats"]]
+            pb = list(p["beats"])
+            bad_pb = [b for b in pb if not isinstance(b, str) or not BEAT_ID_EXACT.match(b)]
+            if bad_pb: errs.append(f"{tag} panel {pid or j}: beat ids not exact: {bad_pb}")
             if not pb: errs.append(f"{tag} panel {pid or j}: no beats")
             out = [b for b in pb if b not in beats]
             if out: errs.append(f"{tag} panel {pid or j}: beats outside its segment {out}")
@@ -158,10 +172,16 @@ def check(seg_path, tx_path, std_path, note=None):
             if not isinstance(c, dict):
                 errs.append(f"{tag}: consolidation not an object"); continue
             pid = str(c.get("panel", "")).strip()
-            cb = [norm(b) for b in c.get("beats", [])] if isinstance(c.get("beats"), list) else None
+            cb = list(c.get("beats", [])) if isinstance(c.get("beats"), list) else None
             if pid not in pmap: errs.append(f"{tag}: consolidation names unknown panel {pid!r}"); continue
-            if cb is None or sorted(cb) != sorted(pmap[pid]):
-                errs.append(f"{tag}: consolidation for {pid} beats {cb} differ from the panel's {pmap[pid]}")
+            # r6: duplicate consolidation, single-beat consolidation and
+            # reversed beats all passed (sorted-set comparison).
+            if pid in covered:
+                errs.append(f"{tag}: second consolidation naming panel {pid} (duplicate refuses)")
+            if len(pmap[pid]) < 2:
+                errs.append(f"{tag}: consolidation on single-beat panel {pid} (spurious refuses)")
+            if cb is None or cb != pmap[pid]:
+                errs.append(f"{tag}: consolidation for {pid} beats {cb} differ from the panel's {pmap[pid]} in panel order")
             if not str(c.get("why", "")).strip(): errs.append(f"{tag}: consolidation for {pid} without why")
             elif distinct_words(c.get("why")) < 3:
                 errs.append(f"{tag}: consolidation for {pid} why has <3 distinct words (not a reason)")
@@ -177,7 +197,7 @@ def check(seg_path, tx_path, std_path, note=None):
     if not dup and known != [b for b in order if b in known]:
         errs.append("segment order differs from transcript order")
     for tag, last in seg_last[:-1]:
-        if last in text and not END_SENT.search(text[last]):
+        if last in text and not ends_sentence(text[last]):
             errs.append(f"{tag}: boundary after {last} splits a sentence (beat text does not end a sentence)")
     if note is not None:
         try:
@@ -265,6 +285,28 @@ def selftest():
     assert any("!= real segment count 2" in x for x in e), e; n += 1
     e = check(gpath, tx, st, note=j("n-none.md", "instance: X\n"))
     assert any("exactly one 'segments: N'" in x for x in e), e; n += 1
+    # Noema PDF-SEGMENT r6 plants
+    gd = json.loads(json.dumps(good))
+    gd["segments"][0]["consolidations"].append({"panel": "P1", "beats": ["B001", "B002"], "why": "contradictory second reason here"})
+    bad("r6a.json", gd, "second consolidation")
+    gr = json.loads(json.dumps(good)); gr["segments"][0]["consolidations"][0]["beats"] = ["B002", "B001"]
+    bad("r6b.json", gr, "in panel order")
+    gs = json.loads(json.dumps(good))
+    gs["segments"][1]["consolidations"] = [{"panel": "P2", "beats": ["B003"], "why": "spurious single beat reason"}]
+    bad("r6c.json", gs, "single-beat panel")
+    gw = json.loads(json.dumps(good)); gw["segments"][0]["beats"] = ["B 001", "B002"]
+    bad("r6d.json", gw, "not exact")
+    gx = json.loads(json.dumps(good)); gx["unit"] = 999; gx["surprise"] = True
+    e = check(j("r6e.json", gx), tx, st, unit="U1")
+    assert any("unknown top-level" in x for x in e) and any("disagrees" in x for x in e), e; n += 1
+    bad("r6f.json", good, "standard_missing", stp=j("struct.json", {"standards": {"structure": {"panels_per_page": 4}}}))
+    bad("r6g.json", good, "not a positive integer", stp=j("float.json", {"standards": {"visual": {"panels_per_page": 4.0}}}))
+    txmr = j("tmr.md", "B001  He met Mr.\nB002  Smith at dawn.\nB003  More words\nB004  end of it.\n")
+    bad("r6h.json", {"segments": [
+        {"id": "S1", "beats": ["B001"], "panels": [{"id": "P1", "beats": ["B001"]}]},
+        {"id": "S2", "beats": ["B002", "B003", "B004"],
+         "panels": [{"id": "P2", "beats": ["B002"]}, {"id": "P3", "beats": ["B003"]}, {"id": "P4", "beats": ["B004"]}]}]},
+        "splits a sentence", txp=txmr)
     print(f"pdf_segment_check selftest PASS {n}/{n}")
 
 
@@ -273,7 +315,7 @@ if __name__ == "__main__":
         selftest(); sys.exit(0)
     ap = argparse.ArgumentParser()
     ap.add_argument("file"); ap.add_argument("--transcript", required=True); ap.add_argument("--standards", required=True)
-    ap.add_argument("--note")
+    ap.add_argument("--note"); ap.add_argument("--unit")
     a = ap.parse_args()
-    e = check(a.file, a.transcript, a.standards, note=a.note)
+    e = check(a.file, a.transcript, a.standards, note=a.note, unit=a.unit)
     print("\n".join(e) or "PASS"); sys.exit(1 if e else 0)

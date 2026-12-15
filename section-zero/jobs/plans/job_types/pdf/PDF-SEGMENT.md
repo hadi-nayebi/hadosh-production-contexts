@@ -3,7 +3,7 @@ type_id: PDF-SEGMENT
 title: "Split a unit's locked transcript into page-sized segments"
 group: pdf
 subgroup: transcript-ready
-version: 5
+version: 6
 status: draft-for-review
 kind: atomic
 children: []
@@ -15,19 +15,19 @@ ready_when: "the unit's TRANSCRIPT_LOCKED.md is present at the source sha with b
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
 do_not_pick_when: "segments.json already exists for this transcript sha; a TX-AMEND instance is open on the transcript"
 inputs: ["unit TRANSCRIPT_LOCKED.md @sha (beat ids are read from its beat-id lines or table rows `| <beat_id> | <text> | ... |`; no separate beat list; the original lock is Hadi's, no catalog type produces it, TX-AMEND produces an amended lock)", "video standards{} @sha (visual panels_per_page, transcript + structure groups)"]
-output: "segments.json: transcript_sha read, ordered segments (each a run of consecutive beats ending on a sentence end), each with 1..panels_per_page named panels, every beat assigned to exactly one panel, and a consolidation with a why for every panel holding two or more beats"
+output: "segments.json with top-level keys transcript_sha, unit and segments only (unknown keys refuse, unit must equal the minted unit): transcript_sha read, ordered segments (each a run of consecutive beats ending on a sentence end, abbreviation endings like Mr. are not sentence ends), each with 1..panels_per_page named panels, every beat assigned to exactly one panel by its exact beat id, and exactly one consolidation with a why for every panel holding two or more beats (none for single-beat panels, beats in panel order)"
 estimated_minutes: 9
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: "non-maker"
-review_method: "non-maker reruns pdf_segment_check.py, then reads each boundary and consolidation against the transcript: does each segment read as one page and each consolidated panel say one thing; balloons per panel are not in segments.json and are judged at draft time (reviewer-only here)"
+review_method: "non-maker reruns pdf_segment_check.py --unit <unit> (panels_per_page from the visual group only, integer only; duplicate or single-beat consolidations, reversed consolidation beats, whitespace-normalized beat ids, unknown top-level keys and a disagreeing unit field all refuse; abbreviation endings are not sentence boundaries; duplicate note keys refuse in the note check), then reads each boundary and consolidation against the transcript: does each segment read as one page and each consolidated panel say one thing; balloons per panel are not in segments.json and are judged at draft time (reviewer-only here)"
 film_or_system: film
 skills_to_load: []
 standards_groups: ["transcript", "visual", "structure"]
 instance_fill: ["scope.unit", "source=[<transcript> @sha, <video_json> @sha]", "target_files=[<unit_dir>/segments.json, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "may_create_paths=[<unit_dir>/segments.json]", "resolve={unit, unit_dir, transcript, video_json, lead_inbox, instance_id, transcript_sha=blob sha of <transcript> pinned at mint (`git rev-parse HEAD:<transcript>` once, at mint; never re-read at seal)}"]
 info_flow: "transcript->PDF"
 compartment: segment
-deliverables: [{"kind": "file", "path": "<unit_dir>/segments.json", "check": "python3 plans/core/jobs/pdf_segment_check.py <unit_dir>/segments.json --transcript <transcript> --standards <video_json> --note plans/hq/<lead_inbox>/<instance_id>-submit.md"}, {"kind": "file", "path": "<unit_dir>/segments.json", "check": "bash -c \"test $(git hash-object <transcript>) = <transcript_sha> && jq -e --arg s <transcript_sha> '.transcript_sha == \\$s' <unit_dir>/segments.json\""}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require unit,segments,transcript_sha,result --words result:3 && python3 plans/core/jobs/asset_checks.py record-eq plans/hq/<lead_inbox>/<instance_id>-submit.md --equal 'unit=<unit>;transcript_sha=<transcript_sha>'"}]
+deliverables: [{"kind": "file", "path": "<unit_dir>/segments.json", "check": "python3 plans/core/jobs/pdf_segment_check.py <unit_dir>/segments.json --transcript <transcript> --standards <video_json> --note plans/hq/<lead_inbox>/<instance_id>-submit.md --unit <unit>"}, {"kind": "file", "path": "<unit_dir>/segments.json", "check": "bash -c \"test $(git hash-object <transcript>) = <transcript_sha> && jq -e --arg s <transcript_sha> '.transcript_sha == \\$s' <unit_dir>/segments.json\""}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require unit,segments,transcript_sha,result --words result:3 && python3 plans/core/jobs/asset_checks.py record-eq plans/hq/<lead_inbox>/<instance_id>-submit.md --equal 'unit=<unit>;transcript_sha=<transcript_sha>'"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -84,7 +84,7 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 5. Report + git stamp
 Subject: `<instance_id> segments for unit`
-Trailers: `Job-Type: PDF-SEGMENT@v5` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: PDF-SEGMENT@v6` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

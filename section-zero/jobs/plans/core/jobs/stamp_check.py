@@ -494,7 +494,7 @@ def cmd_unit_note(path, instance, unit_file, sha, stage):
     return 0
 
 
-def cmd_pdf_note(path, instance, stamps, sha, stage):
+def cmd_pdf_note(path, instance, stamps, sha, stage, pack_file_name=None):
     # Noema PDF-STAMP80 r4 d5: note duplicate score -5/999 + rejected result
     # passed; pdf side had no unit-note equivalent. Bind to the STAMPS row.
     where = f"pdf-note {os.path.basename(path)}"
@@ -514,6 +514,11 @@ def cmd_pdf_note(path, instance, stamps, sha, stage):
     need(vals["verdict"] == e.get("verdict"), f"{where}: note verdict {vals['verdict']!r} != STAMPS verdict {e.get('verdict')!r}")
     need(re.fullmatch(r"\d{1,3}", vals["score"]) and int(vals["score"]) == e.get("score"),
          f"{where}: note score {vals['score']!r} != STAMPS score {e.get('score')!r}")
+    if pack_file_name is not None:
+        hits = re.findall(r"^pack:[ \t]*(\S.*?)\s*$", text, re.M)
+        need(len(hits) == 1, f"{where}: `pack:` present {len(hits)} times, want exactly 1")
+        want = pack_file_name if e.get("verdict") in ("FINAL", "STAMP") else "none"
+        need(hits[0] == want, f"{where}: note pack {hits[0]!r} != {want!r} for verdict {e.get('verdict')!r}")
     return 0
 
 
@@ -672,6 +677,16 @@ def selftest():
         run(["pdf-note", "--file", pn, "--instance", "J-1", "--stamps", st, "--sha", S, "--stage", "80"], 1)
         W("u/pdf-note.md", f"instance: J-1\nverdict: STAMP\nsha: {S}\nscore: 85\nresult: stamped ok\n")
         run(["pdf-note", "--file", pn, "--instance", "J-1", "--stamps", st, "--sha", S, "--stage", "80"], 1)
+        # PDF-FINAL100 r6: verdict/pack bound to STAMPS outcome, banana refuses
+        W("u/pdf-note.md", f"instance: J-1\nverdict: banana\nsha: {S}\nscore: 85\npack: banana\nresult: x y z\n")
+        run(["pdf-note", "--file", pn, "--instance", "J-1", "--stamps", st, "--sha", S, "--stage", "80",
+             "--pack-file-name", "unit-07.pdf"], 1)
+        W("u/pdf-note.md", f"instance: J-1\nverdict: REJECT\nsha: {S}\nscore: 85\npack: unit-07.pdf\nresult: x y z\n")
+        run(["pdf-note", "--file", pn, "--instance", "J-1", "--stamps", st, "--sha", S, "--stage", "80",
+             "--pack-file-name", "unit-07.pdf"], 1)  # REJECT pack must be none
+        W("u/pdf-note.md", f"instance: J-1\nverdict: REJECT\nsha: {S}\nscore: 85\npack: none\nresult: x y z\n")
+        run(["pdf-note", "--file", pn, "--instance", "J-1", "--stamps", st, "--sha", S, "--stage", "80",
+             "--pack-file-name", "unit-07.pdf"], 0)
         # trailer
         W("u/" + fbn, fbtext(S, 80, 82, "STAMP", ref)); W("u/STAMPS.md", hdr + row)
         sh("add", "-A"); sh("commit", "-q", "-m", "stamp\n\nJob-Type: PDF-STAMP80@v3\nHadi-Ref: wrong-ref-000001"); run(["trailer", "--base-rev", base, "--file", st], 1)
@@ -871,6 +886,7 @@ def main(argv):
     x = s.add_parser("pdf-note"); x.add_argument("--file", required=True); x.add_argument("--instance", required=True)
     x.add_argument("--stamps", required=True); x.add_argument("--sha", required=True)
     x.add_argument("--stage", type=int, choices=[80, 100], required=True)
+    x.add_argument("--pack-file-name")
     x = s.add_parser("trailer"); x.add_argument("--base-rev", required=True); x.add_argument("--file", required=True)
     x = s.add_parser("shared-copy")
     for k in ("--src", "--dest", "--manifest", "--changelog", "--sha", "--base-rev", "--stamps"):
@@ -889,7 +905,7 @@ def main(argv):
         if a.cmd == "feedback": return cmd_feedback(a.file)
         if a.cmd == "packet": return cmd_packet(a.file, a.kind, a.sha, a.max_questions, a.stage, a.score_file, a.stamps)
         if a.cmd == "unit-note": return cmd_unit_note(a.file, a.instance, a.unit_file, a.sha, a.stage)
-        if a.cmd == "pdf-note": return cmd_pdf_note(a.file, a.instance, a.stamps, a.sha, a.stage)
+        if a.cmd == "pdf-note": return cmd_pdf_note(a.file, a.instance, a.stamps, a.sha, a.stage, a.pack_file_name)
         if a.cmd == "trailer": return cmd_trailer(a)
         if a.cmd == "shared-copy": return cmd_shared_copy(a)
         if a.cmd == "lock-guard": return cmd_lock_guard(a.before, a.after, a.allow)

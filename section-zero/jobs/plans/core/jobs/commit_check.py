@@ -81,7 +81,7 @@ def held_minutes(fm):
 
 POST_CLAIM = {"CLAIMED", "RUNNING", "BLOCKED", "SUBMITTED", "SEALED", "IN_REVIEW", "DONE", "LANDED", "REJECTED"}
 IDENTITY = ["type_id", "type_version", "instance_id", "claimed_by", "claimed_at", "objective", "source", "scope",
-            "target_files", "target_paths", "may_create_paths", "deliverables", "depends_on_instances", "parent_instance", "redo_of"]
+            "target_files", "target_paths", "may_create_paths", "deliverables", "depends_on_instances", "conditional_targets", "parent_instance", "redo_of"]
 
 def check(files, msg, before, after, now, types_dir=TYPES):
     errs = []; files = set(files); tr = trailers(msg)
@@ -120,17 +120,43 @@ def check(files, msg, before, after, now, types_dir=TYPES):
         k = kind_of(sa, sb); sch = schema_for(b.get("type_id", ""), types_dir).get(k) or {}
         if k == "other" or not sch: continue
         targets = set(b.get("target_files") or [])
+        # outcome-conditional targets (PDF-FINAL100 r6): instance declares
+        # conditional_targets [{path, evidence_file, present_if_regex, absent_if_regex}];
+        # the seal's newly added evidence lines decide: present outcome -> path must
+        # be in the commit; absent outcome -> path must NOT be touched (REJECT seal
+        # seals with pack/MANIFEST/changelog untouched); neither/both -> refuse.
+        cond_absent = set()
+        if k == "submit":
+            for ct in b.get("conditional_targets") or []:
+                if not isinstance(ct, dict) or not ct.get("path") or not ct.get("evidence_file"):
+                    errs.append(f"submit: malformed conditional_target {ct!r}"); continue
+                path = ct["path"]
+                if path not in targets:
+                    errs.append(f"submit: conditional target {path} not in target_files"); continue
+                ev_b = open(os.path.join(before, ct["evidence_file"])).read().splitlines() if os.path.exists(os.path.join(before, ct["evidence_file"])) else []
+                ev_a = open(os.path.join(after, ct["evidence_file"])).read().splitlines() if os.path.exists(os.path.join(after, ct["evidence_file"])) else []
+                new_lines = [ln for ln in ev_a if ln not in ev_b]
+                present = any(re.search(ct.get("present_if_regex") or "(?!)", ln) for ln in new_lines)
+                absent = any(re.search(ct.get("absent_if_regex") or "(?!)", ln) for ln in new_lines)
+                if present == absent:
+                    errs.append(f"submit: conditional target {path} outcome unproven in {ct['evidence_file']} (present={present} absent={absent})")
+                elif absent:
+                    cond_absent.add(path)
+                    if path in files:
+                        errs.append(f"submit: conditional target {path} touched on absent outcome (must stay untouched)")
+                elif path not in files:
+                    errs.append(f"submit: conditional target {path} missing on present outcome")
         want = set()
         for c in sch.get("commits", []):
             if c == "job_file": want.add(jf)
-            elif c == "target_files": want |= targets
+            elif c == "target_files": want |= (targets - cond_absent)
         inbox = [f for f in files if INBOX_RX.match(f)]
         for f in inbox:
             if os.path.exists(os.path.join(before, f)): errs.append(f"{k}: inbox note {f} already existed (reused note; create-only)")
             elif not os.path.exists(os.path.join(after, f)): errs.append(f"{k}: inbox note {f} not in the commit tree")
             elif b.get("instance_id") and b["instance_id"] not in open(os.path.join(after, f)).read(): errs.append(f"{k}: inbox note {f} does not name {b['instance_id']}")
         if k == "submit":
-            for t in targets:
+            for t in targets - cond_absent:
                 if not os.path.exists(os.path.join(after, t)): errs.append(f"submit: target {t} missing after commit (renamed or deleted, not edited)")
         if "inbox_file" in sch.get("commits", []) and not inbox: errs.append(f"{k}: missing inbox_file (HQ/inbox note must land in the same commit)")
         for f in want - files: errs.append(f"{k}: missing {f}")
@@ -262,7 +288,33 @@ def selftest():
         assert any("identity_changed_after_claim: type_id" in x for x in check(F, good, B, A, now, T)); ok += 1        # 9 weaker type
         tree("RUNNING", "SUBMITTED", u0, u1)
         assert check(F, good, B, A, now, T) == []; ok += 1                                                              # honest submit still passes
-        print(f"commit_check selftest PASS {ok}/25")
+
+        # PDF-FINAL100 r6: outcome-conditional target (REJECT seals, pack untouched)
+        ct = [{"path": "pack.pdf", "evidence_file": "STAMPS.md",
+               "present_if_regex": r"\\| 100 \\| FINAL", "absent_if_regex": r"\\| 100 \\| REJECT"}]
+        def cond_tree(verdict, with_pack):
+            shutil.rmtree(B, True); shutil.rmtree(A, True)
+            for d, lc, row in ((B, "RUNNING", "| 80 | STAMP |"), (A, "SUBMITTED", f"| 80 | STAMP |\n| 100 | {verdict} |")):
+                os.makedirs(os.path.join(d, "job_instances"), exist_ok=True)
+                fm = {"type_id": "T-FILL", "instance_id": "J1", "maker_run": "run-maker",
+                      "target_files": ["STAMPS.md", "pack.pdf"], "target_paths": [],
+                      "conditional_targets": ct, "claimed_by": "w1",
+                      "claimed_at": "2026-12-15T07:00:00+00:00", "lifecycle": lc}
+                open(os.path.join(d, "job_instances/J1.md"), "w").write("---\n" + yaml.safe_dump(fm) + "---\n")
+                open(os.path.join(d, "STAMPS.md"), "w").write(row + "\n")
+            os.makedirs(os.path.join(A, "hq/inbox_ravi"), exist_ok=True)
+            open(os.path.join(A, "hq/inbox_ravi/J1-submit.md"), "w").write("J1 note")
+            if with_pack: open(os.path.join(A, "pack.pdf"), "w").write("pdf")
+        CF = ["job_instances/J1.md", "STAMPS.md", "hq/inbox_ravi/J1-submit.md"]
+        cond_tree("REJECT", False)
+        assert check(CF, good, B, A, now, T) == [], check(CF, good, B, A, now, T); ok += 1  # REJECT seals pack-absent
+        cond_tree("FINAL", False)
+        assert any("conditional target pack.pdf missing" in x for x in check(CF, good, B, A, now, T)); ok += 1
+        cond_tree("REJECT", True)
+        assert any("touched on absent outcome" in x for x in check(CF + ["pack.pdf"], good, B, A, now, T)); ok += 1
+        cond_tree("FINAL", True)
+        assert check(CF + ["pack.pdf"], good, B, A, now, T) == [], check(CF + ["pack.pdf"], good, B, A, now, T); ok += 1
+        print(f"commit_check selftest PASS {ok}/29")
     finally:
         shutil.rmtree(td, True)
 

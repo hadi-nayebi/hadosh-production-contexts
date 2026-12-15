@@ -578,6 +578,14 @@
       "value": 60,
       "status": "proposed",
       "source": "proposed, Ravi 2026-12-15 15:15 (structure per PDF-RAISE10 ready_when; FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
+    },
+    {
+      "id": "S19",
+      "rule": "Least changed-pixel fraction on a page a PDF-RAISE10 change names; one dot is not a raise.",
+      "key": "pdf_page_changed_frac_min",
+      "value": 0.005,
+      "status": "proposed",
+      "source": "proposed, Ravi 2026-12-15 (Noema PDF-RAISE10 r3 rendered-diff magnitude; for Hadi with the set)"
     }
   ]
 }

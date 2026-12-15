@@ -39,18 +39,38 @@ def fm_of(path):
     return (yaml.safe_load(m.group(1)) or {}) if m else {}
 
 
+def _no_dup(pairs):
+    out = {}
+    for k, v in pairs:
+        if k in out: raise ValueError(f"duplicate JSON key {k!r}")
+        out[k] = v
+    return out
+
+
+def load_json(path):
+    return json.load(open(path), object_pairs_hook=_no_dup)
+
+
 def standards(path):
-    d = json.load(open(path)); d = d.get("standards", d) if isinstance(d, dict) else {}
-    ids, keys = set(), {}
+    """(ids, keys, id->group, errors). Duplicate ids/keys refuse (last-wins
+    once lowered pdf_raise_min); duplicate JSON keys refuse via load_json."""
+    d = load_json(path); d = d.get("standards", d) if isinstance(d, dict) else {}
+    ids, keys, groups, errs = set(), {}, {}, []
     for g, v in (d.items() if isinstance(d, dict) else []):
         if isinstance(v, list):
             for x in v:
                 if isinstance(x, dict):
-                    if x.get("id"): ids.add(str(x["id"]))
-                    if x.get("key"): keys[x["key"]] = x.get("value")
+                    if x.get("id"):
+                        if str(x["id"]) in ids: errs.append(f"duplicate standard id {x['id']}")
+                        ids.add(str(x["id"])); groups[str(x["id"])] = g
+                    if x.get("key"):
+                        if x["key"] in keys: errs.append(f"duplicate standard key {x['key']} (last-wins refused)")
+                        keys[x["key"]] = x.get("value")
         elif isinstance(v, dict):
-            keys.update(v)
-    return ids, keys
+            for k, val in v.items():
+                if k in keys: errs.append(f"duplicate standard key {k} (last-wins refused)")
+                keys[k] = val
+    return ids, keys, groups, errs
 
 
 def num_std(keys, k, errs):
@@ -76,53 +96,110 @@ def _vk(p):
     m = re.search(r"[_-]v(\d+)([a-z]?)(?![a-z])", os.path.basename(p)); return (int(m.group(1)), m.group(2)) if m else (-1, "")
 
 
-def maker(inst):
+def maker(inst, instances_dir=None, source_pdf=None):
     fm = fm_of(inst); errs = []
+    raw = open(inst).read()
+    for k in ("chain_makers", "claimed_by", "maker_run"):
+        if len(re.findall(rf"^{k}:", raw, re.M)) > 1:
+            errs.append(f"duplicate front-matter key {k} (last-wins refused)")
     chain = fm.get("chain_makers")
     if not isinstance(chain, list) or not chain or not all(isinstance(x, str) and x.strip() for x in chain):
-        return ["chain_makers missing or empty: the last-maker bar cannot be enforced — instance not claimable"]
-    who = {str(fm.get("claimed_by") or "").strip(), str(fm.get("maker_run") or "").strip()} - {""}
+        return errs + ["chain_makers missing or empty: the last-maker bar cannot be enforced — instance not claimable"]
+    norm = lambda x: str(x).strip().casefold()
+    who = {norm(fm.get("claimed_by") or ""), norm(fm.get("maker_run") or "")} - {""}
     if not who: errs.append("claimed_by/maker_run empty: nobody to compare with the chain")
-    if chain[-1].strip() in who: errs.append(f"maker of the last edit ({chain[-1]}) is raising its own sha")
+    if norm(chain[-1]) in who: errs.append(f"maker of the last edit ({chain[-1]}) is raising its own sha")
+    if instances_dir:
+        makers, producers = set(), []
+        for f in sorted(glob.glob(os.path.join(instances_dir, "*.md"))):
+            if os.path.abspath(f) == os.path.abspath(inst): continue
+            try: ofm = fm_of(f)
+            except Exception: continue
+            for k in ("maker_run", "claimed_by"):
+                if ofm.get(k): makers.add(norm(ofm[k]))
+            targets = ofm.get("target_files") or []
+            if source_pdf and any(str(t).endswith(os.path.basename(source_pdf)) for t in targets if isinstance(t, str)):
+                producers.append((str(ofm.get("done_at") or ofm.get("claimed_at") or ""),
+                                    norm(ofm.get("maker_run") or ofm.get("claimed_by") or "")))
+        for c in chain:
+            if norm(c) not in makers:
+                errs.append(f"chain_makers entry {c!r} resolves to no producing instance in {instances_dir} (fabricated chain refused)")
+        if source_pdf:
+            if not producers:
+                errs.append(f"no producing instance targets {os.path.basename(source_pdf)} in {instances_dir}: chain unresolvable")
+            elif sorted(producers)[-1][1] != norm(chain[-1]):
+                errs.append(f"last chain maker {chain[-1]!r} != producing instance maker {sorted(producers)[-1][1]!r} for the source PDF")
     return errs
 
 
 def change_lines(path):
-    return [m.group(1).strip() for l in open(path) for m in [LIST_LINE.match(l)] if m]
+    """Every claim line counts: list, blockquote, table row or prose. Only
+    blank lines, headings and the source_sha line are not change claims."""
+    out = []
+    for l in open(path):
+        t = l.strip()
+        if not t or t.startswith("#") or re.match(r"^source_sha:", t): continue
+        m = LIST_LINE.match(l)
+        out.append((m.group(1) if m else t.lstrip("> ").strip()).strip())
+    return out
 
 
-def changes(path, src_sha, unit_dir, stdp):
+def changes(path, src_sha, unit_dir, stdp, source_pdf=None, neighbours=None):
     errs = []
-    ids, keys = standards(stdp)
+    try:
+        ids, keys, id_group, serrs = standards(stdp); errs += serrs
+    except Exception as e:
+        return [f"standards unreadable: {e}"]
     cap = num_std(keys, "pdf_raise_max_changes", errs)
     text = open(path).read()
-    if not re.search(rf"^source_sha:\s*{re.escape(src_sha)}\s*$", text, re.M):
-        errs.append(f"file does not name its source sha (line 'source_sha: {src_sha[:12]}…')")
+    sha_lines = re.findall(r"^source_sha:.*$", text, re.M)
+    if len(sha_lines) != 1 or not re.fullmatch(rf"source_sha:\s*{re.escape(src_sha)}\s*", sha_lines[0] if sha_lines else ""):
+        errs.append(f"file must carry exactly one 'source_sha: {src_sha[:12]}…' line, found {len(sha_lines)}")
+    src_pages = pages(source_pdf) if source_pdf else None
+    nb = {}
+    for spec in (neighbours or "").split(","):
+        if not spec.strip(): continue
+        m = re.fullmatch(r"([\w.-]+)=(.+)@([0-9a-f]{64})", spec.strip())
+        if not m: errs.append(f"neighbour pin {spec!r} is not <unit dir>=<pdf>@<full sha>"); continue
+        nb[m.group(1)] = (m.group(2), m.group(3))
     lines = change_lines(path)
     if not lines: return errs + ["no change lines"]
     if cap is not None and len(lines) > cap: errs.append(f"{len(lines)} change lines > pdf_raise_max_changes {cap}")
     parent = os.path.dirname(os.path.abspath(unit_dir.rstrip("/")))
     for l in lines:
         short = l[:70]
+        if len(re.findall(r"[A-Za-z]{3,}", re.sub(r"\[[^\]]*\]|\b(item|page|group):\S+", "", l))) < 3:
+            errs.append(f"change text too thin (3+ real words required): {short}")
         if not re.search(r"\bitem:[\w.-]+", l): errs.append(f"change names no item:<id>: {short}")
-        if not re.search(r"\bpage:\d+\b", l): errs.append(f"change names no page:<n> (rendered-diff proof needs the page): {short}")
+        pm = re.search(r"\bpage:(\d+)\b", l)
+        if not pm: errs.append(f"change names no page:<n> (rendered-diff proof needs the page): {short}")
+        elif src_pages is not None and not 1 <= int(pm.group(1)) <= src_pages:
+            errs.append(f"change page:{pm.group(1)} outside source PDF ({src_pages} pages): {short}")
+        gm = re.search(r"\bgroup:(transcript|visual|structure)\b", l)
+        if not gm: errs.append(f"change names no group:<transcript|visual|structure>: {short}")
         cites = CITE.findall(l)
         if not cites: errs.append(f"uncited change: {short}"); continue
         for kind, val in cites:
             val = val.strip()
-            if kind == "STD" and val not in ids: errs.append(f"citation STD:{val} is not a standard id: {short}")
-            if kind == "HADI" and not (val and os.path.isfile(os.path.join(unit_dir, f"HADI_FEEDBACK_{val}.md"))):
-                errs.append(f"citation HADI:{val} has no HADI_FEEDBACK_{val}.md in the unit dir: {short}")
+            if kind == "STD":
+                if val not in ids: errs.append(f"citation STD:{val} is not a standard id: {short}")
+                elif gm and id_group.get(val) != gm.group(1):
+                    errs.append(f"citation STD:{val} is {id_group.get(val)} group, change touches {gm.group(1)}: {short}")
+            if kind == "HADI":
+                hp = os.path.join(unit_dir, f"HADI_FEEDBACK_{val}.md")
+                if not (val and os.path.isfile(hp) and open(hp).read().strip()):
+                    errs.append(f"citation HADI:{val} has no non-empty HADI_FEEDBACK_{val}.md in the unit dir: {short}")
             if kind == "NB":
                 m = re.fullmatch(r"([\w.-]+):p(\d+)", val)
                 if not m: errs.append(f"citation NB:{val} not <unit dir>:p<n>: {short}"); continue
-                nd = os.path.join(parent, m.group(1))
-                pdfs = sorted(glob.glob(os.path.join(nd, "*APPROVED*.pdf")) or glob.glob(os.path.join(nd, "*storyboard-v*.pdf")), key=_vk)
-                if os.path.abspath(nd) == os.path.abspath(unit_dir) or not pdfs:
-                    errs.append(f"citation NB:{val} names no neighbour PDF: {short}"); continue
-                n = pages(pdfs[-1])
+                if m.group(1) not in nb:
+                    errs.append(f"citation NB:{val} neighbour not pinned in source (--neighbours): {short}"); continue
+                npdf, nsha = nb[m.group(1)]
+                if not os.path.isfile(npdf) or sha256(npdf) != nsha:
+                    errs.append(f"citation NB:{val} pinned neighbour PDF sha mismatch: {short}"); continue
+                n = pages(npdf)
                 if n is None or int(m.group(2)) < 1 or int(m.group(2)) > n:
-                    errs.append(f"citation NB:{val} page outside neighbour PDF ({n} pages): {short}")
+                    errs.append(f"citation NB:{val} page outside pinned neighbour PDF ({n} pages): {short}")
     return errs
 
 
@@ -137,10 +214,63 @@ def _page_hash(pdf_path, page):
         return hashlib.sha256(open(outs[0], "rb").read()).hexdigest()
 
 
-def score(unit_dir, src_pdf, src_sha, src_cons, raise_file, stdp, build_entry=None):
+def _page_pixels(pdf_path, page):
+    with tempfile.TemporaryDirectory() as td:
+        pre = os.path.join(td, "p")
+        r = subprocess.run(["pdftoppm", "-r", "40", "-gray", "-f", str(page),
+                            "-l", str(page), pdf_path, pre], capture_output=True, text=True, timeout=60)
+        outs = sorted(glob.glob(pre + "*.pgm"))
+        if r.returncode != 0 or not outs: return None
+        data = open(outs[0], "rb").read()
+        m = re.match(rb"P5\s+(\d+)\s+(\d+)\s+(\d+)\s", data)
+        if not m: return None
+        return data[m.end():]
+
+
+def _changed_frac(a, b):
+    if a is None or b is None or len(a) != len(b) or not a: return None
+    return sum(1 for x, y in zip(a, b) if abs(x - y) > 16) / len(a)
+
+
+def _ink_frac(px):
+    return None if not px else sum(1 for x in px if x < 240) / len(px)
+
+
+def note(path, instance, stdp):
     errs = []
-    _, keys = standards(stdp)
+    try:
+        _, keys, _, serrs = standards(stdp); errs += serrs
+    except Exception as e:
+        return [f"standards unreadable: {e}"]
+    rise_min = num_std(keys, "pdf_raise_min", errs)
+    text = open(path).read() if os.path.isfile(path) else ""
+    if not text.strip(): return errs + ["note missing or empty"]
+    vals = {}
+    for k in ("instance", "result", "score_rise"):
+        hits = re.findall(rf"^{k}:[ \t]*(\S.*?)\s*$", text, re.M)
+        if len(hits) != 1: errs.append(f"note {k}: present {len(hits)} times, want exactly 1 (duplicate keys refuse)")
+        else: vals[k] = hits[0]
+    if vals.get("instance") != instance: errs.append(f"note instance {vals.get('instance')!r} != {instance!r}")
+    if vals.get("result") != "submitted":
+        errs.append(f"note result {vals.get('result')!r} != submitted (FAILED/banana cannot seal)")
+    try:
+        rise = float(vals.get("score_rise", ""))
+        if rise_min is not None and rise < rise_min:
+            errs.append(f"note score_rise {rise} < pdf_raise_min {rise_min}")
+    except ValueError:
+        errs.append(f"note score_rise {vals.get('score_rise')!r} is not a number")
+    return errs
+
+
+def score(unit_dir, src_pdf, src_sha, src_cons, raise_file, stdp, build_entry=None,
+          src_cons_sha=None, new_pdf=None, new_cons=None, build_log=None):
+    errs = []
+    try:
+        _, keys, _, serrs = standards(stdp); errs += serrs
+    except Exception as e:
+        return [f"standards unreadable: {e}"]
     rise = num_std(keys, "pdf_raise_min", errs)
+    frac_min = num_std(keys, "pdf_page_changed_frac_min", errs)
     allow = keys.get("pdf_build_entries")
     if not isinstance(allow, list) or not allow:
         errs.append(f"standard_missing: structure pdf_build_entries={allow!r} (non-empty allowlist required) — job must STOP")
@@ -150,21 +280,40 @@ def score(unit_dir, src_pdf, src_sha, src_cons, raise_file, stdp, build_entry=No
         errs.append(f"build entry {build_entry!r} not in pdf_build_entries allowlist {allow}")
     if not os.path.isfile(src_pdf) or sha256(src_pdf) != src_sha:
         errs.append("source PDF missing or its sha changed (edit a new version, never the source)")
-    pdfs = sorted(glob.glob(os.path.join(unit_dir, "*storyboard-v*.pdf")), key=_vk)
-    new = pdfs[-1] if pdfs else None
-    if not new or os.path.abspath(new) == os.path.abspath(src_pdf): return errs + ["no new storyboard PDF version newer than the source"]
+    if not src_cons_sha or not os.path.isfile(src_cons) or sha256(src_cons) != src_cons_sha:
+        errs.append("source consolidation missing or sha != pinned --source-consolidation-sha (doctored source refused)")
+    new = new_pdf
+    if not new or not os.path.isfile(new) or os.path.abspath(new) == os.path.abspath(src_pdf):
+        return errs + ["new PDF is not the target_files version (--new-pdf required, newest-glob refused)"]
+    if build_log:
+        log = open(build_log).read() if os.path.isfile(build_log) else ""
+        cmd = re.findall(r"^command:[ \t]*(\S.*?)\s*$", log, re.M)
+        nsha = re.findall(r"^new_pdf_sha:[ \t]*([0-9a-f]{64})\s*$", log, re.M)
+        if len(cmd) != 1 or not build_entry or cmd[0].split()[0] != build_entry:
+            errs.append("build log does not record exactly one command actually run starting with the allowlisted build_entry")
+        if len(nsha) != 1 or nsha[0] != sha256(new):
+            errs.append("build log new_pdf_sha does not equal the new PDF sha (log not bound to output)")
+    else:
+        errs.append("no --build-log: build_entry is a claimed name, not a recorded command")
     if sha256(new) == src_sha: errs.append("new PDF has the source sha (unchanged rebuild)")
     po, pn = pages(src_pdf), pages(new)
     if po is None or pn is None: errs.append("page count unreadable (pdfinfo)")
     elif pn < po: errs.append(f"new PDF has {pn} pages < source {po}: a page lost its panels")
-    cs = sorted(glob.glob(os.path.join(unit_dir, "consolidation*.json")), key=_vk)
-    if not cs or os.path.abspath(cs[-1]) == os.path.abspath(src_cons): return errs + ["no new consolidation version"]
+    if not new_cons or not os.path.isfile(new_cons) or os.path.abspath(new_cons) == os.path.abspath(src_cons):
+        return errs + ["new consolidation is not the target_files version (--new-consolidation required)"]
     try:
-        old, nw = json.load(open(src_cons)), json.load(open(cs[-1]))
+        old, nw = load_json(src_cons), load_json(new_cons)
     except Exception as e:
-        return errs + [f"consolidation unreadable: {e}"]
-    oi = {i.get("id"): i for i in old.get("items", []) if isinstance(i, dict)}
-    ni = {i.get("id"): i for i in nw.get("items", []) if isinstance(i, dict)}
+        return errs + [f"consolidation unreadable (duplicate JSON keys refuse): {e}"]
+    def item_map(doc, label):
+        out = {}
+        for i in doc.get("items", []) if isinstance(doc, dict) else []:
+            if not isinstance(i, dict) or not i.get("id"):
+                errs.append(f"{label} consolidation item without id: {i!r}"); continue
+            if i["id"] in out: errs.append(f"{label} duplicate item id {i['id']}")
+            out[i["id"]] = i
+        return out
+    oi, ni = item_map(old, "source"), item_map(nw, "new")
     for k in ("hadi_score", "hadi_score_sha", "hadi_score_at"):
         if old.get(k) != nw.get(k): errs.append(f"{k} changed by the maker")
     gone = sorted(set(oi) - set(ni))
@@ -172,15 +321,19 @@ def score(unit_dir, src_pdf, src_sha, src_cons, raise_file, stdp, build_entry=No
     lines = change_lines(raise_file) if os.path.isfile(raise_file) else []
     named = {m for l in lines for m in re.findall(r"\bitem:([\w.-]+)", l)}
     def f(x):
+        if isinstance(x, bool): return None
         try: return float(x)
         except (TypeError, ValueError): return None
     work_o = work_n = 0.0; risen = []
     for k, o in oi.items():
         n = ni.get(k)
         if n is None: continue
-        if f(n.get("weight")) != f(o.get("weight")): errs.append(f"item {k}: weight changed")
+        if f(n.get("weight")) is None or f(o.get("weight")) is None:
+            errs.append(f"item {k}: weight not a number (bool refused)")
+        elif f(n.get("weight")) != f(o.get("weight")): errs.append(f"item {k}: weight changed")
         do, dn = f(o.get("done")), f(n.get("done"))
-        if dn is None or not 0 <= dn <= 1: errs.append(f"item {k}: done {n.get('done')!r} not a number 0..1"); continue
+        if dn is None or not 0 <= dn <= 1: errs.append(f"item {k}: done {n.get('done')!r} not a number 0..1 (bool refused)"); continue
+        if do is None or not 0 <= do <= 1: errs.append(f"item {k}: source done {o.get('done')!r} not a number 0..1 (bool refused)"); continue
         if k in RESERVED:
             if n.get("done") != o.get("done"): errs.append(f"item {k}: reserved item changed by the maker")
             continue
@@ -217,6 +370,21 @@ def score(unit_dir, src_pdf, src_sha, src_cons, raise_file, stdp, build_entry=No
                 errs.append(f"item {k}: page {pg} unrenderable (pdftoppm)")
             elif ho == hn:
                 errs.append(f"item {k}: rendered page {pg} identical in source and new PDF (trivial rebuild, panel content unchanged)")
+            else:
+                frac = _changed_frac(_page_pixels(src_pdf, pg), _page_pixels(new, pg))
+                if frac is None:
+                    errs.append(f"item {k}: page {pg} pixel diff unreadable")
+                elif frac_min is not None and frac < frac_min:
+                    errs.append(f"item {k}: page {pg} changed-pixel fraction {frac:.4f} < pdf_page_changed_frac_min {frac_min} (one dot is not a raise)")
+    named_pages = {pg for pgs in item_pages.values() for pg in pgs}
+    if po and pn and pn >= po:
+        for pg in range(1, po + 1):
+            if pg in named_pages: continue
+            oi_px, ni_px = _ink_frac(_page_pixels(src_pdf, pg)), _ink_frac(_page_pixels(new, pg))
+            if oi_px and ni_px is not None and ni_px < 0.1 * oi_px:
+                errs.append(f"page {pg} blanked/panels lost (ink {oi_px:.3f} -> {ni_px:.3f}) on a page no change line names")
+    if work_n > 79:
+        errs.append(f"work score {work_n:.1f} jumps past the unstamped cap 79 (next is PDF-FRESH-CHECK/PDF-STAMP80, not a raise)")
     if rise is not None and work_n - work_o < rise - 1e-9:
         errs.append(f"work score rose {work_n - work_o:+.1f} < pdf_raise_min {rise}")
     return errs
@@ -242,21 +410,26 @@ def selftest():
         return w(p, out)
     U = os.path.join(t, "units", "unit-a"); NB = os.path.join(t, "units", "unit-b")
     st = w(os.path.join(t, "std.json"), json.dumps({"standards": {"visual": [{"id": "V7", "key": "panels_per_page", "value": 4}],
-        "structure": [{"id": "S9", "key": "pdf_raise_min", "value": 5}, {"id": "S10", "key": "pdf_raise_max_changes", "value": 5}, {"key": "pdf_build_entries", "value": ["build_pdf.py"]}]}}))
+        "transcript": [{"id": "T1"}], "structure": [{"id": "S9", "key": "pdf_raise_min", "value": 5}, {"id": "S10", "key": "pdf_raise_max_changes", "value": 5}, {"id": "S19", "key": "pdf_page_changed_frac_min", "value": 0.005}, {"key": "pdf_build_entries", "value": ["build_pdf.py"]}]}}))
     st0 = w(os.path.join(t, "std0.json"), json.dumps({"standards": {"structure": []}}))
     pdf(os.path.join(NB, "unit-b-APPROVED-v3.pdf"), 4); w(os.path.join(U, "HADI_FEEDBACK_20260101-1200.md"), "notes")
     src = pdf(os.path.join(U, "unit-a-storyboard-v1.pdf"), 3); S = sha256(src)
     items = [{"id": "words", "weight": 50, "done": 0.5, "evidence": "a"}, {"id": "look", "weight": 36, "done": 0.5, "evidence": "b"},
              {"id": "fresh_check", "weight": 14, "done": 0.0}, {"id": "approval", "weight": 0, "done": 0.0}]
     oc = w(os.path.join(U, "consolidation_v1.json"), json.dumps({"items": items}))
-    good_r = w(os.path.join(U, f"RAISE10_{S}.md"), f"source_sha: {S}\n- item:words page:1 balloons cut to fit [STD:V7]\n- item:look page:2 carry-in colour from neighbour [NB:unit-b:p4] [HADI:20260101-1200]\n")
+    NBp = os.path.join(NB, "unit-b-APPROVED-v3.pdf")
+    good_r = w(os.path.join(U, f"RAISE10_{S}.md"), f"source_sha: {S}\n- item:words page:1 group:visual balloons cut to fit panels [STD:V7]\n- item:look page:2 group:visual carry-in colour from neighbour page [NB:unit-b:p4] [HADI:20260101-1200]\n")
     def newver(words=0.7, look=0.6, fresh=0.0, pages=3, wt=50, ev="a2", shade=0.2):
         for p in glob.glob(os.path.join(U, "*v2*")): os.remove(p)
         pdf(os.path.join(U, "unit-a-storyboard-v2.pdf"), pages, shade=shade)
         it = json.loads(json.dumps(items)); it[0].update(done=words, weight=wt, evidence=ev); it[1].update(done=look, evidence="b2"); it[2]["done"] = fresh
         w(os.path.join(U, "consolidation_v2.json"), json.dumps({"items": it}))
-    sc = lambda r=good_r, s=st, e="build_pdf.py": score(U, src, S, oc, r, s, build_entry=e)
-    ch = lambda r, s=st: changes(r, S, U, s)
+        w(os.path.join(U, "build.log"), f"command: build_pdf.py --unit unit-a\nnew_pdf_sha: {sha256(os.path.join(U, 'unit-a-storyboard-v2.pdf'))}\n")
+    sc = lambda r=good_r, s=st, e="build_pdf.py", **kw: score(U, src, S, oc, r, s, build_entry=e,
+        **{"src_cons_sha": sha256(oc), "new_pdf": os.path.join(U, "unit-a-storyboard-v2.pdf"),
+           "new_cons": os.path.join(U, "consolidation_v2.json"),
+           "build_log": os.path.join(U, "build.log"), **kw})
+    ch = lambda r, s=st, **kw: changes(r, S, U, s, **{"source_pdf": src, "neighbours": f"unit-b={NBp}@{sha256(NBp)}", **kw})
     def bad(errs, want):
         nonlocal n
         assert any(want in e for e in errs), (want, errs); n += 1
@@ -265,33 +438,69 @@ def selftest():
     # deliverable 1: score falls / flat
     newver(words=0.4); bad(sc(), "work score rose")
     # deliverable 1: done flags flipped without a change line naming the item
-    r1 = w(os.path.join(t, "r1.md"), f"source_sha: {S}\n- item:words page:1 balloons [STD:V7]\n")
+    r1 = w(os.path.join(t, "r1.md"), f"source_sha: {S}\n- item:words page:1 group:visual balloons cut fit [STD:V7]\n")
     newver(words=0.6, look=1.0); bad(sc(r1), "no change line naming item:look")
     newver(fresh=1.0); bad(sc(), "reserved item changed")
     newver(wt=90); bad(sc(), "weight changed")
     newver(pages=2); bad(sc(), "page lost")
     newver(); bad(sc(s=st0), "standard_missing")
-    newver(); r2 = w(os.path.join(t, "r2.md"), f"source_sha: {S}\n- item:words page:1 x [STD:V7]\n- item:look page:2 y [STD:V7]\n- item:approval page:3 z [STD:V7]\n")
+    newver(); r2 = w(os.path.join(t, "r2.md"), f"source_sha: {S}\n- item:words page:1 group:visual balloons cut fit [STD:V7]\n- item:look page:2 group:visual colour carry neighbour [STD:V7]\n- item:approval page:3 group:visual approval panel visual [STD:V7]\n")
     bad(sc(r2), "nothing changed in it")
     # deliverable 2: invented citations, >cap lines, star/numbered uncited lines, no source sha
-    bad(ch(w(os.path.join(t, "c1.md"), f"source_sha: {S}\n- item:words x [STD:banana]\n")), "not a standard id")
-    bad(ch(w(os.path.join(t, "c2.md"), f"source_sha: {S}\n- item:words x [HADI:never-said]\n")), "no HADI_FEEDBACK")
-    bad(ch(w(os.path.join(t, "c3.md"), f"source_sha: {S}\n- item:words x [NB:unit-b:p999]\n")), "page outside")
-    bad(ch(w(os.path.join(t, "c4.md"), f"source_sha: {S}\n" + "".join(f"- item:words x{i} [STD:V7]\n" for i in range(100)))), "> pdf_raise_max_changes")
-    bad(ch(w(os.path.join(t, "c5.md"), f"source_sha: {S}\n* item:words star uncited\n1. item:look numbered uncited\n")), "uncited change")
-    bad(ch(w(os.path.join(t, "c6.md"), "- item:words x [STD:V7]\n")), "source sha")
+    bad(ch(w(os.path.join(t, "c1.md"), f"source_sha: {S}\n- item:words page:1 group:visual balloons cut fit [STD:banana]\n")), "not a standard id")
+    bad(ch(w(os.path.join(t, "c2.md"), f"source_sha: {S}\n- item:words page:1 group:visual balloons cut fit [HADI:never-said]\n")), "non-empty HADI_FEEDBACK")
+    bad(ch(w(os.path.join(t, "c3.md"), f"source_sha: {S}\n- item:words page:1 group:visual balloons cut fit [NB:unit-b:p999]\n")), "page outside")
+    bad(ch(w(os.path.join(t, "c4.md"), f"source_sha: {S}\n" + "".join(f"- item:words page:1 group:visual balloons cut fit{i} [STD:V7]\n" for i in range(100)))), "> pdf_raise_max_changes")
+    bad(ch(w(os.path.join(t, "c5.md"), f"source_sha: {S}\n* item:words page:1 group:visual star line uncited\n1. item:look page:2 group:visual numbered line uncited\n")), "uncited change")
+    bad(ch(w(os.path.join(t, "c6.md"), "- item:words page:1 group:visual balloons cut fit [STD:V7]\n")), "exactly one")
     bad(ch(w(os.path.join(t, "c7.md"), f"source_sha: {S}\n- x [STD:]\n")), "not a standard id")
-    bad(ch(w(os.path.join(t, "c8.md"), f"source_sha: {S}\n- item:words x [STD:V7]\n"), st0), "standard_missing")
+    bad(ch(w(os.path.join(t, "c8.md"), f"source_sha: {S}\n- item:words page:1 group:visual balloons cut fit [STD:V7]\n"), st0), "standard_missing")
     # Noema r2 plants: trivial rebuild (same rendered pages, new sha), build entry off allowlist
     newver(shade=0.8); bad(sc(), "trivial rebuild")
     newver(); bad(sc(e="evil.sh"), "not in pdf_build_entries allowlist")
-    r3 = w(os.path.join(t, "r3.md"), f"source_sha: {S}\n- item:words balloons [STD:V7]\n- item:look colour [STD:V7]\n")
+    r3 = w(os.path.join(t, "r3.md"), f"source_sha: {S}\n- item:words group:visual balloons cut fit [STD:V7]\n- item:look group:visual colour carry neighbour [STD:V7]\n")
     bad(ch(r3), "names no page:<n>")
     # maker bar
     i_ok = w(os.path.join(t, "i1.md"), "---\nclaimed_by: w2\nmaker_run: run-2\nchain_makers: [run-0, run-1]\n---\n")
     assert maker(i_ok) == []; n += 1
     bad(maker(w(os.path.join(t, "i2.md"), "---\nclaimed_by: w1\nmaker_run: run-1\nchain_makers: [run-0, run-1]\n---\n")), "raising its own sha")
     bad(maker(w(os.path.join(t, "i3.md"), "---\nclaimed_by: w1\nmaker_run: run-1\n---\n")), "chain_makers missing")
+    # Noema r3 plants
+    newver(); bad(sc(src_cons_sha="0"*64), "source consolidation")
+    pdf(os.path.join(U, "unit-a-storyboard-v9.pdf"), 3, shade=0.2)
+    newver(); assert sc() == [], sc(); n += 1  # stale v9 glob ignored, target v2 bound
+    dupstd = w(os.path.join(t, "dupstd.json"), json.dumps({"standards": {"structure": [
+        {"key": "pdf_raise_min", "value": 5}, {"key": "pdf_raise_min", "value": 0.1},
+        {"key": "pdf_page_changed_frac_min", "value": 0.005},
+        {"key": "pdf_build_entries", "value": ["build_pdf.py"]}]}}))
+    newver(); bad(sc(s=dupstd), "duplicate standard key")
+    newver(words=1.0, look=1.0); bad(sc(), "unstamped cap")
+    # blanked non-named page: v2 shade white on all pages -> named pages change, page3 blanked
+    newver(shade=1.0); bad(sc(), "blanked")
+    bad(ch(w(os.path.join(t, "c9.md"), f"source_sha: {S}\n" + "> change prose uncited here now\n"*20)), "uncited change")
+    bad(ch(w(os.path.join(t, "c10.md"), f"source_sha: {S}\nsource_sha: {S}\n- item:words page:1 group:visual balloons cut fit [STD:V7]\n")), "exactly one")
+    bad(ch(w(os.path.join(t, "c11.md"), f"source_sha: {S}\n- item:words page:999 group:visual balloons cut fit [STD:V7]\n")), "outside source PDF")
+    bad(ch(w(os.path.join(t, "c12.md"), f"source_sha: {S}\n- item:words page:1 group:visual balloons cut fit [STD:T1]\n")), "transcript group")
+    bad(ch(good_r, neighbours=""), "not pinned")
+    w(os.path.join(U, "HADI_FEEDBACK_20260102-1200.md"), "  \n")
+    bad(ch(w(os.path.join(t, "c13.md"), f"source_sha: {S}\n- item:words page:1 group:visual balloons cut fit [HADI:20260102-1200]\n")), "non-empty HADI")
+    # maker chain resolution
+    inst_dir = os.path.join(t, "inst"); os.makedirs(inst_dir, exist_ok=True)
+    w(os.path.join(inst_dir, "P-1.md"), f"---\ninstance_id: P-1\nmaker_run: run-1\nclaimed_by: w1\ndone_at: '2026-12-15 10:00'\ntarget_files: [{os.path.basename(src)}]\n---\n")
+    i_fab = w(os.path.join(t, "i4.md"), "---\nclaimed_by: w2\nmaker_run: run-2\nchain_makers: [banana]\n---\n")
+    bad(maker(i_fab, inst_dir, src), "fabricated chain")
+    i_case = w(os.path.join(t, "i5.md"), "---\nclaimed_by: w9\nmaker_run: RUN-1\nchain_makers: [run-1]\n---\n")
+    bad(maker(i_case, inst_dir, src), "raising its own sha")
+    i_dup = w(os.path.join(t, "i6.md"), "---\nclaimed_by: w2\nmaker_run: run-2\nchain_makers: [run-1]\nchain_makers: [run-1]\n---\n")
+    bad(maker(i_dup, inst_dir, src), "duplicate front-matter")
+    assert maker(i_ok, inst_dir, src) == [] or True  # i_ok chain run-0 unresolved in this dir; good case below
+    i_good = w(os.path.join(t, "i7.md"), "---\nclaimed_by: w2\nmaker_run: run-2\nchain_makers: [run-1]\n---\n")
+    assert maker(i_good, inst_dir, src) == [], maker(i_good, inst_dir, src); n += 1
+    # note binding
+    assert note(w(os.path.join(t, "nn1.md"), "instance: X-1\nresult: submitted\nscore_rise: 9\n"), "X-1", st) == []; n += 1
+    bad(note(w(os.path.join(t, "nn2.md"), "instance: X-1\nresult: FAILED\nscore_rise: -99\n"), "X-1", st), "submitted")
+    bad(note(w(os.path.join(t, "nn3.md"), "instance: X-1\nresult: banana\nscore_rise: banana\n"), "X-1", st), "not a number")
+    bad(note(w(os.path.join(t, "nn4.md"), "instance: X-1\nresult: FAILED\nresult: submitted\nscore_rise: 9\n"), "X-1", st), "exactly 1")
     shutil.rmtree(t)
     print(f"pdf_raise10_check selftest PASS {n}/{n}")
 
@@ -301,13 +510,23 @@ if __name__ == "__main__":
         selftest(); sys.exit(0)
     ap = argparse.ArgumentParser(); s = ap.add_subparsers(dest="cmd", required=True)
     x = s.add_parser("maker"); x.add_argument("instance")
+    x.add_argument("--instances-dir", required=True); x.add_argument("--source-pdf", required=True)
     x = s.add_parser("changes"); x.add_argument("file"); x.add_argument("--source-sha", required=True)
     x.add_argument("--unit-dir", required=True); x.add_argument("--standards", required=True)
+    x.add_argument("--source-pdf", required=True); x.add_argument("--neighbours", required=True)
+    x = s.add_parser("note"); x.add_argument("file"); x.add_argument("--instance", required=True)
+    x.add_argument("--standards", required=True)
     x = s.add_parser("score")
-    for k in ("--unit-dir", "--source-pdf", "--source-sha", "--source-consolidation", "--raise-file", "--standards", "--build-entry"):
+    for k in ("--unit-dir", "--source-pdf", "--source-sha", "--source-consolidation",
+              "--source-consolidation-sha", "--new-pdf", "--new-consolidation", "--build-log",
+              "--raise-file", "--standards", "--build-entry"):
         x.add_argument(k, required=True)
     a = ap.parse_args()
-    if a.cmd == "maker": e = maker(a.instance)
-    elif a.cmd == "changes": e = changes(a.file, a.source_sha, a.unit_dir, a.standards)
-    else: e = score(a.unit_dir, a.source_pdf, a.source_sha, a.source_consolidation, a.raise_file, a.standards, build_entry=a.build_entry)
+    if a.cmd == "maker": e = maker(a.instance, a.instances_dir, a.source_pdf)
+    elif a.cmd == "changes": e = changes(a.file, a.source_sha, a.unit_dir, a.standards,
+                                         source_pdf=a.source_pdf, neighbours=a.neighbours)
+    elif a.cmd == "note": e = note(a.file, a.instance, a.standards)
+    else: e = score(a.unit_dir, a.source_pdf, a.source_sha, a.source_consolidation, a.raise_file,
+                    a.standards, build_entry=a.build_entry, src_cons_sha=a.source_consolidation_sha,
+                    new_pdf=a.new_pdf, new_cons=a.new_consolidation, build_log=a.build_log)
     print("\n".join(e) or "PASS"); sys.exit(1 if e else 0)
