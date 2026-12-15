@@ -22,6 +22,7 @@ kill_at_minutes: 40
 reviewer: "non-maker"
 review_method: "Hadi + report_watch; next manifesto judges whether last hour's change worked"
 film_or_system: system
+standards_groups: [structure]
 skills_to_load: ["spoken_audio"]
 instance_fill: ["scope.video", "target_files=[plans/manifesto/<date>-<HH>.md, day plan]", "source=[day plan @sha, TIME_LEDGER @sha]"]
 written_by: Ravi
