@@ -3,7 +3,7 @@ type_id: AUD-MUSIC-FIND
 title: "Find one licensed music track that fits the brief and the runtime"
 group: asset
 subgroup: audio
-version: 1
+version: 2
 status: draft-for-review
 kind: atomic
 children: []
@@ -24,7 +24,7 @@ review_method: "ffprobe reads the file; a non-maker opens the licence URL and co
 film_or_system: film
 skills_to_load: []
 standards_groups: ["audio"]
-instance_fill: ["scope.asset", "target_files=[<track_file>, <provenance_file>]", "resolve={track_file, provenance_file, lead_inbox}"]
+instance_fill: ["scope.asset", "target_files=[<track_file>, <provenance_file>]", "resolve={track_file=<video assets dir>/audio/music/<asset_id>.<ext>, provenance_file=<video assets dir>/audio/music/<asset_id>.provenance.yaml, lead_inbox}"]
 info_flow: "PDF->assets"
 compartment: video
 deliverables: [{"kind": "file", "path": "<track_file>", "check": "ffprobe -v error -show_entries format=duration -of csv=p=0 <track_file>"}, {"kind": "file", "path": "<provenance_file>", "check": "grep -Eq '^licence_url: https?://' <provenance_file>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}]

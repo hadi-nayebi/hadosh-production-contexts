@@ -3,7 +3,7 @@ type_id: ASSET-PACK
 title: "Composite: produce and register every planned asset for one unit"
 group: asset
 subgroup: pack
-version: 1
+version: 2
 status: draft-for-review
 kind: composite
 children: ["ASSET-REGISTER", "ASSET-PACK-REVIEW", "AUD-MUSIC-FIND", "AUD-SFX-FIND", "AUD-EDIT", "IMG-GENERATE", "IMG-EDIT", "IMG-FIND", "VID-BLENDER-RENDER", "VID-FIND", "VID-EDIT", "BL-MODEL", "BL-MATERIAL", "BL-LIGHT-CAMERA", "BL-ANIMATE", "BL-STILL", "MG-ELEMENT", "MG-LABEL", "MG-RIG", "MG-EFFECT", "DATA-FIND"]
@@ -11,9 +11,9 @@ owner: lane
 default_lane: lead
 side_chats: ["lead"]
 filter_tags: ["asset", "pack", "composite"]
-ready_when: "ASSET-PLAN DONE for this unit on the current PDF sha"
+ready_when: "PDF-FINAL100 DONE for this unit AND ASSET-PLAN DONE with source sha equal to the final PDF sha (production never starts from a stamp-80 plan)"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
-do_not_pick_when: "no asset plan on the current PDF sha; an ASSET-PACK for this unit already open"
+do_not_pick_when: "no asset plan on the final PDF sha (a stamp-80 plan must be re-sourced first); an ASSET-PACK for this unit already open"
 inputs: ["asset plan @sha", "asset registry @sha", "video + unit standards{}"]
 output: "one producing child per non-reuse plan row (minted in dependency order, each naming its exact input) plus one ASSET-REGISTER per produced asset and one ASSET-PACK-REVIEW last; closes when every plan id is in the registry as approved"
 estimated_minutes: 6

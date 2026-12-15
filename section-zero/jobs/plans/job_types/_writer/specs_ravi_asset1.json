@@ -7,20 +7,32 @@
   "kind": "atomic",
   "children": [],
   "lane": "lead",
-  "tags": ["asset", "plan", "pdf-approved"],
-  "ready": "the unit PDF is stamped final (PDF-FINAL100 DONE for this unit) AND the asset registry exists",
-  "nopick": "unit PDF not stamped final; an asset plan for this unit and PDF sha already exists; unit locked at stage 100 and this is not an A/B instance",
-  "inputs": ["the unit's final PDF @sha", "asset registry @sha", "video + unit standards{}"],
+  "tags": [
+   "asset",
+   "plan",
+   "pdf-approved"
+  ],
+  "ready": "the unit PDF has Hadi's stamp 80 (PDF-STAMP80 DONE for this unit) AND the asset registry exists; planning runs in parallel with the 80->99 cleanup",
+  "nopick": "unit PDF not stamped 80; an asset plan for this unit on this PDF sha already exists; unit locked at stage 100 and this is not an A/B instance",
+  "inputs": [
+   "the unit PDF @sha (stamp-80 or final)",
+   "asset registry @sha",
+   "video + unit standards{}"
+  ],
   "output": "one asset plan file for the unit: every asset the PDF shows or the narration needs, each row = id, medium (audio|image|video|blender|motion|data), role, PDF page+panel cite, producing type id, and reuse:<registry id> when an approved registered asset already fits",
   "est": 9,
   "review": "the jq command check passes; a non-maker walks the PDF panel by panel and names any visible element with no plan row (miss = REJECTED)",
   "fs": "film",
-  "std": ["visual", "audio", "structure"],
+  "std": [
+   "visual",
+   "audio",
+   "structure"
+  ],
   "flow": "PDF->assets",
   "comp": "unit",
   "fill": [
    "scope.unit",
-   "source=[final PDF @sha, asset registry @sha]",
+   "source=[unit PDF @sha, asset registry @sha]",
    "target_files=[<asset_plan>]",
    "resolve={unit_pdf, asset_registry, asset_plan, lead_inbox}"
   ],
@@ -41,7 +53,7 @@
     "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"
    }
   ],
-  "start": "The plan is a list, never production. Reuse beats new: an approved registered asset that fits the role is named reuse, not re-made. Background is a scene element; the void is its invisible state and needs no asset.",
+  "start": "The plan is a list, never production. It may start at stamp 80; when PDF-FINAL100 lands a new sha, re-run on the final sha and re-plan only the panels pdf_checks changes names (re-source, not redo). Reuse beats new: an approved registered asset that fits the role is named reuse, not re-made. Background is a scene element; the void is its invisible state and needs no asset.",
   "context": [
    "the final PDF, panel by panel, with its visual narration lines",
    "the asset registry (approved assets and their roles)",
@@ -52,9 +64,16 @@
    "Match each row against the registry; mark reuse or name the producing type (3 min).",
    "Run both jq checks (1 min)."
   ],
-  "done": ["every panel element has a row", "ids unique", "every row names a producer or a reuse id"],
+  "done": [
+   "every panel element has a row",
+   "ids unique",
+   "every row names a producer or a reuse id"
+  ],
   "stamp": "asset plan written",
-  "fail": ["A PDF panel is ambiguous about what is shown: HELD on PDF-APPLY for that panel, never guess the asset."]
+  "fail": [
+   "A PDF panel is ambiguous about what is shown: HELD on PDF-APPLY for that panel, never guess the asset."
+  ],
+  "version": 2
  },
  {
   "id": "ASSET-PACK",
@@ -62,17 +81,51 @@
   "group": "asset",
   "sub": "pack",
   "kind": "composite",
-  "children": ["ASSET-REGISTER", "ASSET-PACK-REVIEW", "AUD-MUSIC-FIND", "AUD-SFX-FIND", "AUD-EDIT", "IMG-GENERATE", "IMG-EDIT", "IMG-FIND", "VID-BLENDER-RENDER", "VID-FIND", "VID-EDIT", "BL-MODEL", "BL-MATERIAL", "BL-LIGHT-CAMERA", "BL-ANIMATE", "BL-STILL", "MG-ELEMENT", "MG-LABEL", "MG-RIG", "MG-EFFECT", "DATA-FIND"],
+  "children": [
+   "ASSET-REGISTER",
+   "ASSET-PACK-REVIEW",
+   "AUD-MUSIC-FIND",
+   "AUD-SFX-FIND",
+   "AUD-EDIT",
+   "IMG-GENERATE",
+   "IMG-EDIT",
+   "IMG-FIND",
+   "VID-BLENDER-RENDER",
+   "VID-FIND",
+   "VID-EDIT",
+   "BL-MODEL",
+   "BL-MATERIAL",
+   "BL-LIGHT-CAMERA",
+   "BL-ANIMATE",
+   "BL-STILL",
+   "MG-ELEMENT",
+   "MG-LABEL",
+   "MG-RIG",
+   "MG-EFFECT",
+   "DATA-FIND"
+  ],
   "lane": "lead",
-  "tags": ["asset", "pack", "composite"],
-  "ready": "ASSET-PLAN DONE for this unit on the current PDF sha",
-  "nopick": "no asset plan on the current PDF sha; an ASSET-PACK for this unit already open",
-  "inputs": ["asset plan @sha", "asset registry @sha", "video + unit standards{}"],
+  "tags": [
+   "asset",
+   "pack",
+   "composite"
+  ],
+  "ready": "PDF-FINAL100 DONE for this unit AND ASSET-PLAN DONE with source sha equal to the final PDF sha (production never starts from a stamp-80 plan)",
+  "nopick": "no asset plan on the final PDF sha (a stamp-80 plan must be re-sourced first); an ASSET-PACK for this unit already open",
+  "inputs": [
+   "asset plan @sha",
+   "asset registry @sha",
+   "video + unit standards{}"
+  ],
   "output": "one producing child per non-reuse plan row (minted in dependency order, each naming its exact input) plus one ASSET-REGISTER per produced asset and one ASSET-PACK-REVIEW last; closes when every plan id is in the registry as approved",
   "est": 6,
   "review": "children --all-done exits 0 and the jq coverage check proves every plan id is registered; ASSET-PACK-REVIEW (non-maker) is the terminal child",
   "fs": "film",
-  "std": ["visual", "audio", "structure"],
+  "std": [
+   "visual",
+   "audio",
+   "structure"
+  ],
   "flow": "PDF->assets",
   "comp": "unit",
   "fill": [
@@ -108,9 +161,17 @@
    "As each produced asset lands, mint its ASSET-REGISTER (1 min).",
    "When every register is DONE, mint ASSET-PACK-REVIEW; after it is DONE run both checks and close (2 min)."
   ],
-  "done": ["every child DONE, ASSET-PACK-REVIEW last", "every plan id registered and approved", "superseded assets left registered; retirement only via AB-RETIRE"],
+  "done": [
+   "every child DONE, ASSET-PACK-REVIEW last",
+   "every plan id registered and approved",
+   "superseded assets left registered; retirement only via AB-RETIRE"
+  ],
   "stamp": "unit asset pack complete",
-  "fail": ["A child ESCALATED: the composite holds naming that child; it never closes around a hole.", "Plan changed (PDF sha moved): INVALIDATED, a new ASSET-PLAN first."]
+  "fail": [
+   "A child ESCALATED: the composite holds naming that child; it never closes around a hole.",
+   "Plan changed (PDF sha moved): INVALIDATED, a new ASSET-PLAN first."
+  ],
+  "version": 2
  },
  {
   "id": "AUD-MUSIC-FIND",
@@ -120,21 +181,32 @@
   "kind": "atomic",
   "children": [],
   "lane": "builder",
-  "tags": ["asset", "audio", "music", "find"],
+  "tags": [
+   "asset",
+   "audio",
+   "music",
+   "find"
+  ],
   "ready": "an asset plan row of medium audio, role music exists AND the audio standards group carries the music brief (mood, ducking, loudness)",
   "nopick": "no music brief in standards (STOP, missing standard); a registered approved track already fills this row",
-  "inputs": ["asset plan row", "audio standards{}", "target length from the video runtime"],
+  "inputs": [
+   "asset plan row",
+   "audio standards{}",
+   "target length from the video runtime"
+  ],
   "output": "one track file under the asset folder plus a provenance file: source URL, author, licence name and URL, proof the licence allows a public non-commercial repo and a published video, duration, and why it fits the brief",
   "est": 10,
   "review": "ffprobe reads the file; a non-maker opens the licence URL and confirms it permits this use; licence unclear = REJECTED",
   "fs": "film",
-  "std": ["audio"],
+  "std": [
+   "audio"
+  ],
   "flow": "PDF->assets",
   "comp": "video",
   "fill": [
    "scope.asset",
    "target_files=[<track_file>, <provenance_file>]",
-   "resolve={track_file, provenance_file, lead_inbox}"
+   "resolve={track_file=<video assets dir>/audio/music/<asset_id>.<ext>, provenance_file=<video assets dir>/audio/music/<asset_id>.provenance.yaml, lead_inbox}"
   ],
   "deliv": [
    {
@@ -163,8 +235,15 @@
    "Pick one; download; write provenance with licence URL (3 min).",
    "Run the checks; hand to ASSET-REGISTER (2 min)."
   ],
-  "done": ["file readable by ffprobe", "provenance carries licence URL", "fit reason written"],
+  "done": [
+   "file readable by ffprobe",
+   "provenance carries licence URL",
+   "fit reason written"
+  ],
   "stamp": "music track found",
-  "fail": ["No candidate with a clear licence in the time box: SUBMIT the three candidates and why each failed, never a doubtful track."]
+  "fail": [
+   "No candidate with a clear licence in the time box: SUBMIT the three candidates and why each failed, never a doubtful track."
+  ],
+  "version": 2
  }
 ]

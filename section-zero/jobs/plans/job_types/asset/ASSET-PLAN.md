@@ -3,7 +3,7 @@ type_id: ASSET-PLAN
 title: "List every asset a stamped unit PDF needs, one row per asset with its producing type"
 group: asset
 subgroup: plan
-version: 1
+version: 2
 status: draft-for-review
 kind: atomic
 children: []
@@ -11,10 +11,10 @@ owner: lane
 default_lane: lead
 side_chats: ["lead"]
 filter_tags: ["asset", "plan", "pdf-approved"]
-ready_when: "the unit PDF is stamped final (PDF-FINAL100 DONE for this unit) AND the asset registry exists"
+ready_when: "the unit PDF has Hadi's stamp 80 (PDF-STAMP80 DONE for this unit) AND the asset registry exists; planning runs in parallel with the 80->99 cleanup"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
-do_not_pick_when: "unit PDF not stamped final; an asset plan for this unit and PDF sha already exists; unit locked at stage 100 and this is not an A/B instance"
-inputs: ["the unit's final PDF @sha", "asset registry @sha", "video + unit standards{}"]
+do_not_pick_when: "unit PDF not stamped 80; an asset plan for this unit on this PDF sha already exists; unit locked at stage 100 and this is not an A/B instance"
+inputs: ["the unit PDF @sha (stamp-80 or final)", "asset registry @sha", "video + unit standards{}"]
 output: "one asset plan file for the unit: every asset the PDF shows or the narration needs, each row = id, medium (audio|image|video|blender|motion|data), role, PDF page+panel cite, producing type id, and reuse:<registry id> when an approved registered asset already fits"
 estimated_minutes: 9
 size_bucket: 10
@@ -24,7 +24,7 @@ review_method: "the jq command check passes; a non-maker walks the PDF panel by 
 film_or_system: film
 skills_to_load: []
 standards_groups: ["visual", "audio", "structure"]
-instance_fill: ["scope.unit", "source=[final PDF @sha, asset registry @sha]", "target_files=[<asset_plan>]", "resolve={unit_pdf, asset_registry, asset_plan, lead_inbox}"]
+instance_fill: ["scope.unit", "source=[unit PDF @sha, asset registry @sha]", "target_files=[<asset_plan>]", "resolve={unit_pdf, asset_registry, asset_plan, lead_inbox}"]
 info_flow: "PDF->assets"
 compartment: unit
 deliverables: [{"kind": "file", "path": "<asset_plan>", "check": "jq -e '(.assets|length>0) and all(.assets[]; .id and .medium and .role and .cite and .producer)' <asset_plan>"}, {"kind": "file", "path": "<asset_plan>", "check": "jq -e '[.assets[].id]|length==(unique|length)' <asset_plan>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
@@ -60,7 +60,7 @@ attempts: 0
 # ASSET-PLAN — List every asset a stamped unit PDF needs, one row per asset with its producing type
 
 ## 1. Start
-The plan is a list, never production. Reuse beats new: an approved registered asset that fits the role is named reuse, not re-made. Background is a scene element; the void is its invisible state and needs no asset.
+The plan is a list, never production. It may start at stamp 80; when PDF-FINAL100 lands a new sha, re-run on the final sha and re-plan only the panels pdf_checks changes names (re-source, not redo). Reuse beats new: an approved registered asset that fits the role is named reuse, not re-made. Background is a scene element; the void is its invisible state and needs no asset.
 
 If any `source` path is missing or its sha differs: do not start; set `lifecycle: HELD`, `held_on: <exact input>`, seal a BLOCKED note, take other claimable work.
 
