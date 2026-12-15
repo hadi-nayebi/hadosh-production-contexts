@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "TLDR-1750m",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-844.md",
+   "jobs/ctx/TLDR-1750m.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Ravi->Noema: 11 accepts credited",
+  "enqueued_at": 1797374866.63881
+ },
+ {
+  "job_id": "TLDR-1721g",
+  "author": "ravi",
+  "files": [
+   "core/jobs/asset_checks.py",
+   "core/jobs/review_checks.py",
+   "job_types/_claims/locks/REV-FRAME-PROOF.fix.v6.lock",
+   "job_types/_writer/specs_ravi_rev-frame-proof_tldr1721g_fix.json",
+   "job_types/review/REV-FRAME-PROOF.md",
+   "jobs/ctx/TLDR-1721g.md"
+  ],
+  "deletes": [],
+  "lines_added": 403,
+  "lines_removed": 42,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "REV-FRAME-PROOF v7: r5 exact extract argv, negative frame time refuse, producer/registry/plan bound",
+  "enqueued_at": 1797374936.3883157
+ },
+ {
+  "job_id": "SWEEP-1750",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261215-1745__liaison__1745.md",
+   "hq/team_ravi/liaison-20261215-1746__liaison__1746.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

@@ -427,6 +427,16 @@ def record_sha(record, key, path):
     return True, f"{key} matches file {real[:12]}"
 
 def ssim(path, ref, at, min_v):
+    # REV-FRAME-PROOF r5: ssim clip --at -1 exited 0 measuring outside
+    # the clip; negative time and a zero/over-1 bar refuse outright.
+    try:
+        at, min_v = float(at), float(min_v)
+    except (TypeError, ValueError):
+        return False, f"ssim --at {at!r} / --min {min_v!r} is not numeric"
+    if at < 0:
+        return False, f"ssim --at {at} is negative (outside the clip)"
+    if not 0 < min_v <= 1:
+        return False, f"ssim --min {min_v} outside sane range (0,1]"
     cmd = ["ffmpeg", "-v", "info", "-ss", f"{at:.3f}", "-i", path, "-i", ref, "-lavfi",
            "[0:v]scale=480:270,format=gray[a];[1:v]scale=480:270,format=gray[b];[a][b]ssim", "-frames:v", "1", "-f", "null", "-"]
     r = subprocess.run(cmd, capture_output=True, text=True)
@@ -601,6 +611,17 @@ _KEY_LINE_TABLE = re.compile(
 _KEY_LINE_TABLE_BARE = re.compile(
     r"^\s*(?:\*\*|__|~~|\*|_|\`|\"|')?(" + _KEY_NAME +
     r")(?:\*\*|__|~~|\*|_|\`|\"|')?\s*\|\s*(.*?)\s*\|\s*$")
+
+def _fold_text(s):
+    # AD-HOC r10: FAILED spelled with a zero-width joiner, fullwidth
+    # letters or a combining accent sealed under --no-failed beside a
+    # positive result. Fold unicode before any failure/positive scan:
+    # NFKD (fullwidth -> ascii), drop combining marks and zero-widths.
+    import unicodedata as _ud
+    s = _ud.normalize("NFKD", s or "")
+    return "".join(c for c in s
+                   if not _ud.combining(c)
+                   and c not in "\u200b\u200c\u200d\ufeff\u00ad")
 
 def _fold_key(raw):
     # AD-HOC r9: _input_ / *input* / ~~input~~ fold to input.
@@ -1310,6 +1331,18 @@ def note(path, instance, keys, words=None, equal=None, source_host_from=None, fi
         if not x or x.lower() in ("null", "none", "todo", "tbd", "?", "x"): return False, f"note key {k} empty"
     for k, n in (words or []):
         if distinct_words(v.get(k, "")) < n: return False, f"note {k} has fewer than {n} distinct words"
+    if exact_keys and "proof" in keys:
+        # AD-HOC r10: shape_record proof "FAILED exit three" and "banana
+        # orange" (no exit codes) sealed; the proof line must carry both
+        # proof exit codes (0 on the deliverable, nonzero on the
+        # corrupted copy) and not report FAILED.
+        _proof = _fold_text(v.get("proof", ""))
+        if re.search(r"(?i)\b(failed|fail|failure)\b", _proof):
+            return False, f"note proof {v.get('proof')!r} reports FAILED"
+        if not re.search(r"(?i)\bexit(?:ed|s)?\s*(?:code\s*)?[:=]?\s*0\b", _proof) or \
+                not re.search(r"(?i)\bexit(?:ed|s)?\s*(?:code\s*)?[:=]?\s*[1-9]\d*\b", _proof):
+            return False, (f"note proof {v.get('proof')!r} does not carry both "
+                           "proof exit codes (exit 0 and a nonzero exit)")
     # BL-LIGHT-CAMERA r6: result "FAILED nothing lit at all" passed a submit
     # note; --no-failed refuses a FAILED/FAIL result on a success submit.
     # r7: "it failed nothing lit today" passed (anchored at start); refuse anywhere.
@@ -1336,7 +1369,10 @@ def note(path, instance, keys, words=None, equal=None, source_host_from=None, fi
         # checked, curly-apostrophe wasn\u2019t checked), rejected/
         # killed/cancelled outcome words, and embedded bound keys
         # (verdict:/gaps:/score_cap:/ssim:/asset_id:) in the result.
+        # AD-HOC r10: pending forms sealed — "yet to be done", "almost
+        # done" (nothing/hardly/not/unable already refused above).
         negated = (r"(?i)\b(not|no|never|nothing|none|without|hardly|scarcely|barely|"
+                   r"yet|almost|nearly|pending|incomplete|unfinished|ongoing|"
                    r"isn't|wasn't|aren't|weren't|hasn't|haven't|didn't|"
                    r"doesn't|don't|cannot|can't|unable)\b[^:]*?\b"
                    + positive[4:])
@@ -1353,15 +1389,21 @@ def note(path, instance, keys, words=None, equal=None, source_host_from=None, fi
                     # stays bound to the verdict by stamp_check unit-note.
                     "final", "stamp", "reject"):
                 continue
+            if folded == "next":
+                # AD-HOC r10: "next: FAILED nothing remains today" sealed;
+                # a FAILED next line is a failure report too (no positive
+                # requirement: next names a future action).
+                if re.search(fail_re, _fold_text(val)):
+                    return False, f"note {raw} {val!r} reports failure on a submit note"
             if folded in ("result", "status", "outcome", "verdict", "lifecycle", "state"):
-                val = val.replace("\u2019", "'").replace("\u2018", "'")
+                val = _fold_text(val).replace("\u2019", "'").replace("\u2018", "'")
                 if folded == "result" and re.search(embedded, val):
                     return False, f"note {raw} {val!r} embeds a bound key"
                 if re.search(fail_re, val) or re.search(negated, val):
                     return False, f"note {raw} {val!r} reports failure on a submit note"
                 if not re.search(positive, val):
                     return False, f"note {raw} {val!r} is not a positive outcome line"
-        if not re.search(positive, v.get("result", "")):
+        if not re.search(positive, _fold_text(v.get("result", ""))):
             return False, f"note result {v.get('result')!r} is not a positive result line"
     # Noema AUD-MUSIC-FIND r3: a note naming a different asset and a wrong
     # source_host passed, because note values were never compared with the
@@ -1703,7 +1745,7 @@ def selftest_adhoc_r9(t, d):
     shape = os.path.join(d, "shape_r9.md")
     good_shape = ("instance: I-1\ninput: evidence file at sha\n"
                   "output: deliverable file proven here\n"
-                  "proof: adhoc proof exit 0 corrupted refused\n")
+                  "proof: adhoc proof exit 0 corrupted exit 3\n")
     open(shape, "w").write(good_shape)
     t(note(shape, "I-1", ["input", "output", "proof"],
            [("input", 3), ("output", 3), ("proof", 2)], exact_keys=True)[0],
@@ -1747,6 +1789,37 @@ def selftest_adhoc_r9(t, d):
                [("result", 3), ("next", 3)], no_failed=True,
                exact_keys=True)[0],
       "r9: negated positive result refused (AD-HOC r9)")
+    # AD-HOC r10: negated/pending/unicode-disguised failure results, a
+    # FAILED next line, and a proof line without both exit codes sealed.
+    for _res in ("nothing written done built claimed",
+                 "nothing built done written claimed",
+                 "yet to be done built written",
+                 "almost done built written",
+                 "hardly done built written",
+                 "not in any way a success done built",
+                 "unable to complete the build today",
+                 "FAI\u200dLED done built written",
+                 "\uff26\uff21\uff29\uff2c\uff25\uff24 done built written",
+                 "FA\u0301ILED done built written"):
+        open(submit, "w").write(good_submit.replace(
+            "deliverable done built written", _res))
+        t(not note(submit, "I-1", ["result", "next"],
+                   [("result", 3), ("next", 3)], no_failed=True,
+                   exact_keys=True)[0],
+          f"r10: result {_res!r} refused --no-failed (AD-HOC r10)")
+    open(submit, "w").write(good_submit.replace(
+        "promote shape when repeated", "FAILED nothing remains today"))
+    t(not note(submit, "I-1", ["result", "next"],
+               [("result", 3), ("next", 3)], no_failed=True,
+               exact_keys=True)[0],
+      "r10: FAILED next line refused --no-failed (AD-HOC r10)")
+    for _proof in ("FAILED exit three refused", "banana orange grape"):
+        open(shape, "w").write(good_shape.replace(
+            "adhoc proof exit 0 corrupted exit 3", _proof))
+        t(not note(shape, "I-1", ["input", "output", "proof"],
+                   [("input", 3), ("output", 3), ("proof", 2)],
+                   exact_keys=True)[0],
+          f"r10: proof {_proof!r} refused (AD-HOC r10)")
     # REV-CUT-CHECK r6 / REV-FRAME-PROOF r5: honest verdict values
     # below-cut/at-parity/change exempt from positive list, result
     # gate widened (distant/hardly/curly negation, rejected words,
@@ -1853,6 +1926,8 @@ def selftest():
     ref = os.path.join(d, "ref.png")
     subprocess.run(["ffmpeg", "-v", "error", "-ss", "1", "-i", good_clip, "-frames:v", "1", ref], check=True)
     t(ssim(good_clip, ref, 1.0, 0.8)[0], "same camera frame matches approved still")
+    t(not ssim(good_clip, ref, -1, 0.8)[0], "ssim --at -1 refused (REV-FRAME-PROOF r5)")
+    t(not ssim(good_clip, ref, 1.0, 0)[0], "ssim --min 0 refused (REV-FRAME-PROOF r5)")
     other = os.path.join(d, "o.mp4")
     subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "mandelbrot=s=640x360:r=10", "-t", "2", "-pix_fmt", "yuv420p", other], check=True)
     t(not ssim(other, ref, 1.0, 0.8)[0], "different view refused vs approved still")

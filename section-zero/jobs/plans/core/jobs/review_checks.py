@@ -848,7 +848,9 @@ def _visual_std(path):
 
 def frame_proof(path, asset_id, panel_cite, frame_at_s, threshold, panel_min,
                 reviewer, maker, catalog, frame=None, ref_still=None, clip_file=None,
-                standards=None, producer_kind=None, image_min_std=None):
+                standards=None, producer_kind=None, image_min_std=None,
+                producer_instance=None, instances_dir=None, registry=None,
+                plan=None, unit=None):
     ls = lines(path)
     if ls is None:
         return False, f"missing {path}"
@@ -879,7 +881,15 @@ def frame_proof(path, asset_id, panel_cite, frame_at_s, threshold, panel_min,
         score = float(fields(ls, "panel_score")[0])
     except ValueError:
         return False, "frame_at_s/threshold/ssim/panel_score not numeric"
-    if abs(at - float(frame_at_s)) > 1e-9:
+    # r5: frame_at_s -1 with -ss -1 sealed (ssim --at -1 measured a
+    # frame outside the clip). Negative frame time refuses outright.
+    try:
+        pin_at = float(frame_at_s)
+    except (TypeError, ValueError):
+        return False, f"frame_at_s pin {frame_at_s!r} is not numeric"
+    if at < 0 or pin_at < 0:
+        return False, f"frame_at_s {at} / pin {pin_at} is negative (outside the clip)"
+    if abs(at - pin_at) > 1e-9:
         return False, f"frame_at_s {at} != pinned {frame_at_s}"
     if abs(thr - float(threshold)) > 1e-9:
         return False, f"threshold {thr} != pinned {threshold}"
@@ -922,33 +932,61 @@ def frame_proof(path, asset_id, panel_cite, frame_at_s, threshold, panel_min,
         kind = producer_kind or "clip"
         if kind not in ("clip", "still"):
             return False, f"producer_kind {kind!r} not clip|still"
-        if not toks or os.path.basename(toks[0]) not in ("ffmpeg", "cp"):
-            return False, f"extract_cmd argv[0] {toks[:1]} is not an extraction command (ffmpeg/cp)"
-        if frame is not None and (not toks or toks[-1] != frame):
-            return False, f"extract_cmd output token {toks[-1:] } != frame_file {frame}"
-        # r4: a second -i reference input or second -ss sealed; only
-        # the first of each was parsed. Exact argv: at most one each,
-        # clip_file named once, reference still never an input.
-        if toks.count("-i") > 1 or toks.count("-ss") > 1:
-            return False, "extract_cmd carries a second -i input or second -ss (exact argv refused)"
-        if toks.count(clip_file) != 1:
-            return False, "extract_cmd does not name clip_file exactly once"
-        if ref_still is not None and ref_still in toks:
-            return False, "extract_cmd names the reference still as an input"
-        if kind == "clip":
-            if os.path.basename(toks[0]) != "ffmpeg":
-                return False, "clip extract_cmd is not ffmpeg"
-            if "-i" not in toks or toks[toks.index("-i") + 1] != clip_file:
-                return False, f"extract_cmd -i does not name clip_file {clip_file}"
-            if "-ss" not in toks or abs(float(toks[toks.index("-ss") + 1]) - float(frame_at_s)) > 1e-9:
-                return False, f"extract_cmd -ss does not name frame_at_s {frame_at_s}"
-        else:
-            if abs(float(frame_at_s)) > 1e-9:
+        # r5: the reference still re-entered as a filter input
+        # (-vf movie=ref, -filter_complex movie=ref overlay,
+        # -filter_complex_script), an extra output before frame_file
+        # and /tmp/evil/ffmpeg as argv0 all sealed. Exact allowlisted
+        # argv only: bare ffmpeg/cp on PATH, -ss/-i/-frames:v/-y in
+        # extraction positions, frame_file the sole output token.
+        if ref_still is not None and any(ref_still in t for t in toks):
+            return False, "extract_cmd names the reference still (filter input refused)"
+        if any("movie=" in t or "filter" in t for t in toks):
+            return False, "extract_cmd carries a filter input (exact argv refused)"
+        if toks and toks[0] == "cp":
+            if kind != "still":
+                return False, "cp extract_cmd for producer_kind clip refused"
+            if len(toks) != 3 or toks[1] != clip_file or \
+                    (frame is not None and toks[2] != frame):
+                return False, "still cp extract_cmd is not exactly cp <still> <frame_file>"
+        elif toks and toks[0] == "ffmpeg":
+            rest, seen = toks[1:], set()
+            if not rest:
+                return False, "extract_cmd ffmpeg carries no extraction argv"
+            out, i = rest[-1], 0
+            if frame is not None and out != frame:
+                return False, f"extract_cmd output token {out!r} != frame_file {frame}"
+            body = rest[:-1]
+            while i < len(body):
+                t = body[i]
+                if t == "-y":
+                    seen.add("y"); i += 1
+                elif t in ("-ss", "-i", "-frames:v", "-vframes") and t not in seen \
+                        and i + 1 < len(body):
+                    seen.add(t)
+                    val = body[i + 1]
+                    if t == "-i" and val != clip_file:
+                        return False, f"extract_cmd -i does not name clip_file {clip_file}"
+                    if t == "-ss":
+                        try:
+                            if abs(float(val) - pin_at) > 1e-9 or float(val) < 0:
+                                return False, f"extract_cmd -ss {val} != frame_at_s {frame_at_s}"
+                        except ValueError:
+                            return False, f"extract_cmd -ss {val!r} is not numeric"
+                    if t in ("-frames:v", "-vframes") and val != "1":
+                        return False, "extract_cmd frames count is not exactly 1"
+                    i += 2
+                else:
+                    return False, (f"extract_cmd token {t!r} is outside the exact "
+                                   "extraction argv allowlist (filter/extra-output refused)")
+            if "-i" not in seen:
+                return False, "extract_cmd carries no -i clip_file input"
+            if kind == "clip" and "-ss" not in seen:
+                return False, "clip extract_cmd carries no -ss frame_at_s"
+            if kind == "still" and pin_at != 0:
                 return False, f"producer_kind still with frame_at_s {frame_at_s} != 0"
-            if clip_file not in toks:
-                return False, f"still extract_cmd does not name the registered still {clip_file}"
-            if "-ss" in toks and abs(float(toks[toks.index("-ss") + 1])) > 1e-9:
-                return False, "still extract_cmd claims a clip extraction (-ss nonzero)"
+        else:
+            return False, (f"extract_cmd argv[0] {toks[:1]} is not bare ffmpeg/cp "
+                           "on PATH (path argv0 refused)")
     # r3: proof/frame filename clip_sha12 segment bound to recorded clip_sha
     clip_sha = fields(ls, "clip_sha")[0]
     # r4: non-prefixed names (banana.md/png) skipped the sha12 check and
@@ -961,6 +999,56 @@ def frame_proof(path, asset_id, panel_cite, frame_at_s, threshold, panel_min,
             return False, (f"{label} filename {os.path.basename(pth)} does not match "
                            f"the exact {label} pattern with clip_sha12 "
                            f"{clip_sha[:12]} as its own segment")
+    # r5: no deliverable read the producer instance, asset registry
+    # or plan row — the honest proof sealed with no producer instance
+    # file in existence. When the type pins them (it always does),
+    # all three bind: producer DONE of the kind's producing type in
+    # this unit with maker_run equal to the pin, registry entries
+    # registered for clip and reference still at the recorded shas
+    # naming that producer, plan row id/cite/producer equal to pins.
+    if producer_instance is not None or registry is not None or plan is not None:
+        if not (producer_instance and instances_dir and registry and plan and unit):
+            return False, "producer/registry/plan/unit pins incomplete (binding never skipped)"
+        want_type = ("VID-BLENDER-RENDER" if (producer_kind or "clip") == "clip"
+                     else "BL-STILL")
+        if e := _producer_ok(instances_dir, producer_instance, unit,
+                             catalog=catalog, want_type=want_type):
+            return False, f"producer binding: {e}"
+        pfm, _e = _strict_fm(open(os.path.join(
+            instances_dir, f"{producer_instance}.md"), encoding="utf-8").read())
+        if str((pfm or {}).get("maker_run") or "") != str(maker):
+            return False, (f"producer maker_run {(pfm or {}).get('maker_run')!r} "
+                           f"!= pinned maker_run {maker!r}")
+        reg, err = _strict_json(registry)
+        if err or not isinstance(reg, dict) or not isinstance(reg.get("entries"), list):
+            return False, f"asset registry unreadable/not entries-shaped: {err or registry}"
+        for label, want_id, want_path, want_sha in (
+                ("clip", str(asset_id), clip_file, fields(ls, "clip_sha")[0]),
+                ("reference still", None, ref_still, fields(ls, "ref_sha")[0])):
+            hits = [e for e in reg["entries"] if isinstance(e, dict) and
+                    (e.get("id") == want_id if want_id else e.get("asset_path") == want_path)]
+            if len(hits) != 1:
+                return False, f"registry {label} entry found {len(hits)} times (exactly one required)"
+            e0 = hits[0]
+            if e0.get("status") != "registered" or e0.get("asset_path") != want_path \
+                    or e0.get("asset_sha256") != want_sha:
+                return False, (f"registry {label} entry not registered at pinned "
+                               f"path/sha: {e0.get('status')!r} {e0.get('asset_path')!r}")
+            if label == "clip" and e0.get("producer_instance") != producer_instance:
+                return False, (f"registry clip producer_instance "
+                               f"{e0.get('producer_instance')!r} != {producer_instance!r}")
+        pl, err = _strict_json(plan)
+        if err or not isinstance(pl, dict) or not isinstance(pl.get("assets"), list):
+            return False, f"asset plan unreadable/not assets-shaped: {err or plan}"
+        if str(pl.get("unit") or "") != str(unit):
+            return False, f"plan unit {pl.get('unit')!r} != pinned unit {unit!r}"
+        rows = [r for r in pl["assets"] if isinstance(r, dict)
+                and r.get("id") == str(asset_id)]
+        if len(rows) != 1:
+            return False, f"plan row {asset_id!r} found {len(rows)} times (exactly one required)"
+        if rows[0].get("cite") != panel_cite or rows[0].get("producer") != want_type:
+            return False, (f"plan row cite/producer {rows[0].get('cite')!r}/"
+                           f"{rows[0].get('producer')!r} != {panel_cite!r}/{want_type!r}")
     if frame is not None and ref_still is not None:
         # Noema r2: recorded ssim was never compared with the measured one.
         got = measured_ssim(frame, ref_still)
@@ -1620,6 +1708,91 @@ def selftest():
             t(not frame_note(w("fn-bad.md", fnote_good.replace(
                 "frame proven matches panel", res)), proof)[0],
               f"frame-note: result {res!r} refused (r4)")
+        # --- frame-proof: Noema r5 fakes ---
+        honest_cmd = f"ffmpeg -ss 2.5 -i {clip} -frames:v 1 {frame_png}"
+        for cmd in (f"ffmpeg -i {clip} -ss 2.5 -vf movie={ref_png} {frame_png}",
+                    f"ffmpeg -i {clip} -ss 2.5 -filter_complex movie={ref_png} {frame_png}",
+                    f"ffmpeg -i {clip} -ss 2.5 -filter_complex_script script.txt {frame_png}",
+                    f"ffmpeg -ss 2.5 -i {clip} -frames:v 1 extra.png {frame_png}",
+                    f"/tmp/evil/ffmpeg -ss 2.5 -i {clip} -frames:v 1 {frame_png}",
+                    f"ffmpeg -ss 2.5 -i {clip} -frames:v 1 -vf scale=2:2 {frame_png}"):
+            t(not frame_proof(w(f"frame_proof_a1_{'a'*12}.md",
+                                honest_proof.replace(honest_cmd, cmd)), **f2)[0],
+              f"frame: extract argv outside allowlist refused (r5): {cmd.split()[1:3]}")
+        t(frame_proof(w(f"frame_proof_a1_{'a'*12}.md",
+                        honest_proof.replace(honest_cmd,
+                            f"ffmpeg -y -ss 2.5 -i {clip} -frames:v 1 -y {frame_png}")),
+                      **f2)[0],
+          "frame: honest ffmpeg -y extraction argv accepted (r5)")
+        neg = (honest_proof.replace("frame_at_s: 2.5", "frame_at_s: -1")
+               .replace(honest_cmd, f"ffmpeg -ss -1 -i {clip} -frames:v 1 {frame_png}"))
+        t(not frame_proof(w(f"frame_proof_a1_{'a'*12}.md", neg),
+                          **{**f2, "frame_at_s": "-1"})[0],
+          "frame: negative frame_at_s -1 refused (r5)")
+        for who in ("\uff52un-m", "run\u2013m", "run_m", "run-\u043c"):
+            t(not frame_proof(w(f"frame_proof_a1_{'a'*12}.md",
+                                honest_proof.replace("reviewer_run: run-r",
+                                                     f"reviewer_run: {who}")),
+                              **{**f2, "reviewer": who})[0],
+              f"frame: reviewer {who!r} is maker folded (r5)")
+        for res in ("not in any way proven checked done",
+                    "hardly proven checked done",
+                    "wasn\u2019t proven checked done",
+                    "rejected killed cancelled but proven done",
+                    "proven done verdict: change ssim: 0.01 asset_id: ZZ9"):
+            t(not frame_note(w("fn-bad.md", fnote_good.replace(
+                "frame proven matches panel", res)), proof)[0],
+              f"frame-note: result {res!r} refused (r5)")
+        os.makedirs(os.path.join(d, "chgdir"), exist_ok=True)
+        chg_proof = w(f"chgdir/frame_proof_a1_{'a'*12}.md",
+                      fhead2 + "ssim: 0.01\nverdict: change\n"
+                      "defect: camera wrong side entirely fix: BL-LIGHT-CAMERA\n")
+        t(frame_note(w("fn-chg.md", "instance: I-1\nasset_id: a1\n"
+                       "verdict: change\nssim: 0.01\n"
+                       "result: frame proven compared panel\n"), chg_proof)[0],
+          "frame-note: honest change note accepted (r5)")
+        inst_dir = os.path.join(d, "instances"); os.makedirs(inst_dir, exist_ok=True)
+        def prod_file(lifecycle="DONE", ptype="VID-BLENDER-RENDER", maker_run="run-m"):
+            return w("instances/PROD-1.md",
+                     f"---\ninstance_id: PROD-1\ntype_id: {ptype}\n"
+                     f"lifecycle: {lifecycle}\nmaker_run: {maker_run}\n"
+                     "scope: {unit: u1, scene: s1}\n---\n")
+        reg_f = w("registry.json", json.dumps({"entries": [
+            {"id": "a1", "status": "registered", "asset_path": clip,
+             "asset_sha256": "a" * 64, "producer_instance": "PROD-1"},
+            {"id": "ref1", "status": "registered", "asset_path": ref_png,
+             "asset_sha256": "b" * 64, "producer_instance": "PROD-2"}]}))
+        plan_f = w("plan.json", json.dumps({"unit": "u1", "assets": [
+            {"id": "a1", "medium": "video", "role": "hero", "cite": "p3.2",
+             "producer": "VID-BLENDER-RENDER"}]}))
+        bind = {**f2, "frame": None, "producer_kind": "clip",
+                "producer_instance": "PROD-1", "instances_dir": inst_dir,
+                "registry": reg_f, "plan": plan_f, "unit": "u1"}
+        prod_file()
+        t(frame_proof(proof, **bind)[0],
+          "frame: producer DONE + registry + plan bound accepted (r5)")
+        os.remove(os.path.join(inst_dir, "PROD-1.md"))
+        t(not frame_proof(proof, **bind)[0],
+          "frame: ghost producer instance refused (r5)")
+        prod_file(lifecycle="SUBMITTED")
+        t(not frame_proof(proof, **bind)[0],
+          "frame: producer not DONE refused (r5)")
+        prod_file(maker_run="run-other")
+        t(not frame_proof(proof, **bind)[0],
+          "frame: producer maker_run != pin refused (r5)")
+        prod_file()
+        bad_reg = w("registry_bad.json", json.dumps({"entries": [
+            {"id": "a1", "status": "registered", "asset_path": clip,
+             "asset_sha256": "c" * 64, "producer_instance": "PROD-9"},
+            {"id": "ref1", "status": "registered", "asset_path": ref_png,
+             "asset_sha256": "b" * 64, "producer_instance": "PROD-2"}]}))
+        t(not frame_proof(proof, **{**bind, "registry": bad_reg})[0],
+          "frame: registry sha/producer mismatch refused (r5)")
+        bad_plan = w("plan_bad.json", json.dumps({"unit": "u1", "assets": [
+            {"id": "a1", "medium": "video", "role": "hero", "cite": "p9.9",
+             "producer": "BL-STILL"}]}))
+        t(not frame_proof(proof, **{**bind, "plan": bad_plan})[0],
+          "frame: plan cite/producer mismatch refused (r5)")
         # --- row-verdict: Noema r1 fakes ---
         rhead = ("reviewed_instance: X-1\nsubmitted_sha: " + "a"*40 + "\n"
                  "reviewer_run: run-r\nmaker_run: run-m\n")
@@ -1930,7 +2103,10 @@ if __name__ == "__main__":
                             arg(rest, "--maker-run"), catalog_meta(arg(rest, "--catalog")),
                             arg(rest, "--frame"), arg(rest, "--ref-still"),
                             arg(rest, "--clip-file"), arg(rest, "--standards"),
-                            arg(rest, "--producer-kind"), arg(rest, "--image-min-std"))
+                            arg(rest, "--producer-kind"), arg(rest, "--image-min-std"),
+                            arg(rest, "--producer-instance"), arg(rest, "--instances-dir"),
+                            arg(rest, "--registry"), arg(rest, "--plan"),
+                            arg(rest, "--unit"))
         elif cmd == "row-verdict":
             r = row_verdict(rest[0], arg(rest, "--reviewed-instance"),
                             arg(rest, "--submitted-sha"), arg(rest, "--deliverable-count"),
