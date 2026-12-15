@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "TLDR-1204",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-766.md",
+   "job_types/_reviews/OPS-INFRA-REPAIR-ravi-r1.md",
+   "job_types/_reviews/OPS-SELF-MAINT-ravi-r1.md",
+   "jobs/ctx/TLDR-1204.md"
+  ],
+  "lines_added": 103,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "OPS-INFRA-REPAIR r1 + OPS-SELF-MAINT r1 (both change), r-766",
+  "enqueued_at": 1797354299.1166782
+ },
+ {
+  "job_id": "TLDR-1205",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-767.md",
+   "job_types/_reviews/ASSET-PACK-REVIEW-ravi-r1.md",
+   "job_types/_reviews/ASSET-REGISTER-ravi-r1.md",
+   "jobs/ctx/TLDR-1205.md"
+  ],
+  "lines_added": 70,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "ASSET-REGISTER + ASSET-PACK-REVIEW deep reviews r1, r-767",
+  "enqueued_at": 1797354360.991559
+ },
+ {
+  "job_id": "TLDR-1207",
+  "author": "ravi",
+  "files": [
+   "job_types/_reviews/AUD-VOICE-TAKE-ravi-r1.md",
+   "job_types/_reviews/AUD-WORD-ONSETS-ravi-r1.md",
+   "jobs/ctx/TLDR-1207.md"
+  ],
+  "lines_added": 60,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "AUD-VOICE-TAKE + AUD-WORD-ONSETS deep reviews r1",
+  "enqueued_at": 1797354434.7943866
+ }
+]
