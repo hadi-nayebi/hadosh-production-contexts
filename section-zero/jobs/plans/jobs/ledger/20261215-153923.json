@@ -1,0 +1,106 @@
+[
+ {
+  "job_id": "FIX-1535q",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1535q.md",
+   "core/jobs/audio_checks.py",
+   "job_types/_claims/locks/UNIT-AUDIO-FEEL.fix.v6.lock",
+   "job_types/_writer/specs_ravi_audiofeel_fix4.json",
+   "job_types/json/UNIT-AUDIO-FEEL.md",
+   "jobs/ctx/FIX-1535q.md"
+  ],
+  "deletes": [],
+  "lines_added": 136,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "FIX-1535q.md": [
+    0,
+    451
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "UNIT-AUDIO-FEEL v7 fix: pauses refuses any pause_after_s on last beat including 0 (Noema r5); duplicate note keys already refused by asset_checks _dup_key, proved: duplicate seams_changed 999-then-1 note exit 3 REFUSED duplicate key; audio_checks selftest 60/60",
+  "enqueued_at": 1797366958.6791456
+ },
+ {
+  "job_id": "FIX-1536b",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1536b.md",
+   "core/jobs/asset_checks.py",
+   "job_types/_claims/locks/VID-BLENDER-RENDER.fix.v8.lock",
+   "job_types/_writer/specs_ravi_vidblenderrender_fix2_1537.json",
+   "job_types/asset/VID-BLENDER-RENDER.md",
+   "jobs/ctx/FIX-1536b.md"
+  ],
+  "deletes": [],
+  "lines_added": 236,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "FIX-1536b.md": [
+    0,
+    370
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "VID-BLENDER-RENDER v9 fix: render_seconds bound 0:360 in deliverable 7 and render-record refuses >360, selftest 360 accepted / 361+3600 refused (asset_checks selftest 166/166)",
+  "enqueued_at": 1797366998.3023272
+ },
+ {
+  "job_id": "FIX-1536x",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1536x.md",
+   "core/jobs/instance_checks.py",
+   "job_types/_claims/locks/UNIT-AUDIO-PASS.fix.v5.lock",
+   "job_types/_writer/specs_ravi_unitaudiopass_fix1_r3.json",
+   "job_types/json/UNIT-AUDIO-PASS.md",
+   "jobs/ctx/FIX-1536x.md"
+  ],
+  "deletes": [],
+  "lines_added": 309,
+  "lines_removed": 25,
+  "beat_bytes": {
+   "FIX-1536x.md": [
+    0,
+    446
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "UNIT-AUDIO-PASS v6 fix: front-matter close at pinned unit_sha, bound config, instance in targets (Noema r3)",
+  "enqueued_at": 1797367026.4434044
+ },
+ {
+  "job_id": "FIX-1537m",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1537m.md",
+   "core/jobs/asset_checks.py",
+   "job_types/_claims/locks/VID-EDIT.fix.v8.lock",
+   "job_types/_writer/specs_ravi_videdit_fix3.json",
+   "job_types/asset/VID-EDIT.md",
+   "jobs/ctx/FIX-1537m.md"
+  ],
+  "deletes": [],
+  "lines_added": 148,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "FIX-1537m.md": [
+    0,
+    348
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "VID-EDIT v9 fix: command crop bound to record, exact numeric crop/scale args, resolved input/output paths, duplicate keys and out<=in refuse consistently",
+  "enqueued_at": 1797367049.828259
+ }
+]

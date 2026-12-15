@@ -3,7 +3,7 @@ type_id: VID-EDIT
 title: "Cut one video clip to the planned in/out and size"
 group: asset
 subgroup: video
-version: 8
+version: 9
 status: draft-for-review
 kind: atomic
 children: []
@@ -81,7 +81,7 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 - length within the plan row bounds
 - exact frame size (aspect follows; never stretched)
 - real content in every sampled frame; clip moves and never loops
-- edit record: in/out inside the source duration, out-in equals clip duration, crop none or inside the source frame, and the recorded ffmpeg argv is allowlisted whole: exactly one -i (the source), one -ss in_s, one -t/-to out_s, output is the clip, -vf holds only crop and scale (each at most once), -an; -pix_fmt refused unless equal to the source pixel format, and -stream_loop, -itsoffset, -map, a second -i, -filter_complex/-lavfi/-af and any other flag refused
+- edit record: in/out inside the source duration, out-in equals clip duration, crop none (then no command crop) or exactly the command crop, x/y non-negative, rectangle inside source frame; crop/scale args exactly numeric w:h:x:y / w:h, extra parameters (flags, out_range) refuse; recorded input/output resolved paths equal source/clip paths, not basenames; duplicate record keys and out_s<=in_s refuse in every record checker, and the recorded ffmpeg argv is allowlisted whole: exactly one -i (the source), one -ss in_s, one -t/-to out_s, output is the clip, -vf holds only crop and scale (each at most once), -an; -pix_fmt refused unless equal to the source pixel format, and -stream_loop, -itsoffset, -map, a second -i, -filter_complex/-lavfi/-af and any other flag refused
 - clip matches the source at in_s + t at every sampled point (segment-match): a speed change or another segment fails
 - exactly one video stream, no audio, no other stream
 - edit record carries the full source sha
@@ -89,7 +89,7 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 5. Report + git stamp
 Subject: `<instance_id> clip edited`
-Trailers: `Job-Type: VID-EDIT@v8` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: VID-EDIT@v9` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

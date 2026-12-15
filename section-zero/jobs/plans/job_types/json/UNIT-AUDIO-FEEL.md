@@ -3,7 +3,7 @@ type_id: UNIT-AUDIO-FEEL
 title: "Set the unit's pauses by ear for rhythm"
 group: json
 subgroup: audio-line
-version: 6
+version: 7
 status: draft-for-review
 kind: atomic
 children: []
@@ -80,15 +80,15 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Commit touches exactly `target_files`; the JSON diff stays inside `target_paths` plus `may_create_paths`.
-- audio_checks pauses exit 0 after re-rendering this unit to /tmp/<instance_id>/unit.wav in the same check: listen render equals that exact path and its recorded sha equals the re-rendered file's sha (an unrelated wav whose sha matches itself refuses), every non-last pause present, numeric and inside the A12 range, last beat none, nothing but pause_after_s changed, listen seams match the real before/after values, every changed seam has a why of at least three distinct words (a repeated word does not count; reviewer judgment decides whether the why is a real reason)
+- audio_checks pauses exit 0 after re-rendering this unit to /tmp/<instance_id>/unit.wav in the same check: listen render equals that exact path and its recorded sha equals the re-rendered file's sha (an unrelated wav whose sha matches itself refuses), every non-last pause present, numeric and inside the A12 range, last beat carries no pause_after_s key at all (including 0), nothing but pause_after_s changed, listen seams match the real before/after values, every changed seam has a why of at least three distinct words (a repeated word does not count; reviewer judgment decides whether the why is a real reason)
 - a no-change job passes only with every seam recorded listened-and-kept
 - check_all.py exit 0
 - jobs.py check exit 0 with the before/after snapshots
-- inbox note seams_changed/seams_kept/render_sha256 equal the listen record's recomputed counts and sha (999/999/deadbeef refuses)
+- inbox note seams_changed/seams_kept/render_sha256 equal the listen record's recomputed counts and sha (999/999/deadbeef refuses) (seams_changed, seams_kept and render_sha256 each exactly once in the note; duplicate contradictory keys refuse)
 
 ## 5. Report + git stamp
 Subject: `<instance_id> tune pauses unit-NN`
-Trailers: `Job-Type: UNIT-AUDIO-FEEL@v6` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: UNIT-AUDIO-FEEL@v7` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

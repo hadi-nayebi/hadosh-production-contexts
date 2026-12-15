@@ -140,7 +140,9 @@ def edit_record(record, clip, source_dur=None, tol=0.15):
     vals = {}
     for line in open(record, encoding="utf-8"):
         m = re.match(r"^([A-Za-z_][\w]*):\s*(.*?)\s*$", line)
-        if m: vals[m.group(1)] = m.group(2).strip('"\'')
+        if m:
+            if m.group(1) in vals: return False, f"duplicate key: {m.group(1)}"
+            vals[m.group(1)] = m.group(2).strip('"\'')
     try:
         i, o = float(vals["in_s"]), float(vals["out_s"])
     except Exception:
@@ -405,6 +407,12 @@ def record_values(path, numeric=None, patterns=None):
     for k, pat in (patterns or []):
         if not re.match(pat, vals.get(k, "")):
             return False, f"{k} '{vals.get(k, '')}' does not match {pat}"
+    if "in_s" in vals and "out_s" in vals:
+        try:
+            if float(vals["out_s"]) <= float(vals["in_s"]):
+                return False, f"out_s {vals['out_s']} <= in_s {vals['in_s']} (zero/negative length)"
+        except ValueError:
+            return False, "in_s/out_s not numbers"
     return True, "record values ok"
 
 # ---------------------------------------------------------------- owner-fix D additions (2026-12-15)
@@ -617,7 +625,7 @@ def edit_record_strict(record, clip, source, source_dur=None, sw=None, sh=None, 
     crop = v.get("crop", "")
     if crop != "none":
         w, h, x, y = (int(p) for p in crop.split(":"))
-        if w <= 0 or h <= 0: return False, f"crop {crop}: zero size"
+        if w <= 0 or h <= 0 or x < 0 or y < 0: return False, f"crop {crop}: zero size or negative origin"
         if sw is not None and (x + w > sw or y + h > sh): return False, f"crop {crop} outside source {sw}x{sh}"
     import shlex
     try: argv = shlex.split(v.get("ffmpeg_cmd", ""))
@@ -662,9 +670,13 @@ def edit_record_strict(record, clip, source, source_dur=None, sw=None, sh=None, 
         return False, f"ffmpeg_cmd positionals {pos} != exactly the output clip"
     if len(after("-ss")) != 1: return False, "ffmpeg_cmd needs exactly one -ss"
     if len(after("-t")) + len(after("-to")) != 1: return False, "ffmpeg_cmd needs exactly one of -t/-to"
-    if os.path.basename(source) not in [os.path.basename(p) for p in after("-i")]:
-        return False, f"ffmpeg_cmd input is not the source {os.path.basename(source)}"
-    if os.path.basename(argv[-1]) != os.path.basename(clip): return False, "ffmpeg_cmd output is not the clip file"
+    def resolved(p):
+        cands = [os.path.abspath(p), os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(record)), p))]
+        return cands
+    if os.path.abspath(source) not in resolved(after("-i")[0]):
+        return False, f"ffmpeg_cmd input {after('-i')[0]!r} resolved != source path {source!r} (basename is not identity)"
+    if os.path.abspath(clip) not in resolved(argv[-1]):
+        return False, f"ffmpeg_cmd output {argv[-1]!r} resolved != clip path {clip!r}"
     ss = after("-ss")
     if len(ss) != 1 or abs(float(ss[0]) - i) > 0.001: return False, f"ffmpeg_cmd -ss {ss} != in_s {i}"
     to, tt = after("-to"), after("-t")
@@ -682,9 +694,33 @@ def edit_record_strict(record, clip, source, source_dur=None, sw=None, sh=None, 
     if names.count("crop") > 1 or names.count("scale") > 1: return False, "ffmpeg_cmd repeats crop or scale"
     if re.search(r"setpts|minterpolate|fps=|framerate|tblend|loop|reverse", vf) or after("-r") or after("-itsscale"):
         return False, "ffmpeg_cmd changes speed/frames (timing belongs in JSON)"
-    if crop != "none" and f"crop={crop}" not in vf: return False, f"ffmpeg_cmd has no crop={crop}"
+    filters = {}
+    for f in re.split(r"[,;]", vf):
+        f = re.sub(r"\[[^\]]*\]", "", f).strip()
+        if f:
+            name, _, argstr = f.partition("=")
+            filters[name.strip()] = argstr.strip()
+    cmd_crop = filters.get("crop")
+    if crop == "none":
+        if cmd_crop is not None:
+            return False, f"ffmpeg_cmd crop={cmd_crop} but record crop is none (command crop bound to record)"
+    else:
+        if cmd_crop != crop:
+            return False, f"ffmpeg_cmd crop={cmd_crop!r} != record crop {crop!r}"
+    if cmd_crop is not None:
+        if not re.fullmatch(r"\d+:\d+:\d+:\d+", cmd_crop):
+            return False, f"ffmpeg_cmd crop={cmd_crop} is not exactly numeric w:h:x:y (extra parameters refuse)"
+        cw, chh, cx, cy = (int(p) for p in cmd_crop.split(":"))
+        if cw <= 0 or chh <= 0 or cx < 0 or cy < 0:
+            return False, f"ffmpeg_cmd crop={cmd_crop}: zero size or negative origin"
+        if sw is not None and (cx + cw > sw or cy + chh > sh):
+            return False, f"ffmpeg_cmd crop={cmd_crop} outside source frame {sw}x{sh}"
     sc = v.get("scale", "")
-    if sc and f"scale={sc.replace('x', ':')}" not in vf and f"scale={sc}" not in vf: return False, f"ffmpeg_cmd has no scale={sc}"
+    cmd_scale = filters.get("scale")
+    if cmd_scale is not None and not re.fullmatch(r"\d+:\d+", cmd_scale):
+        return False, f"ffmpeg_cmd scale={cmd_scale} is not exactly numeric w:h (flags/out_range extra parameters refuse)"
+    if sc and cmd_scale != sc.replace("x", ":"):
+        return False, f"ffmpeg_cmd scale={cmd_scale!r} != record scale {sc!r}"
     return True, msg + ", command tied to record"
 
 def _gray_crop(path, at, crop=None):
@@ -759,6 +795,10 @@ def render_record(record, clip, rng, fps, min_samples):
     try: rs = float(v.get("render_seconds", ""))
     except ValueError: return False, "render_seconds not a number"
     if rs <= 0: return False, f"render_seconds {rs}: no render happened"
+    # VID-BLENDER-RENDER r7: render_seconds 361 and 3600 passed inside a
+    # 12-min estimate / 40-min kill type; step 3 caps the render at 6 min,
+    # so the record refuses above 360 (split before claiming).
+    if rs > 360: return False, f"render_seconds {rs} > 360 cap (split the range before claiming)"
     return True, f"range {s}-{e} @ {fps} fps = clip {dur:.2f}s, samples {smp}"
 
 def range_disjoint(record, folder):
@@ -1040,6 +1080,21 @@ def selftest_fixd(t, d):
         t(not edit_record_strict(er, legit, src, 10, 640, 360)[0], f"fixW4b: recorded {label} refused (Noema VID-EDIT r6 d7)")
     open(er, "w").write("in_s: 4\nout_s: 7\ncrop: none\nscale: 640x360\nffmpeg_cmd: ffmpeg -ss 4 -i src.mp4 -t 3 -vf scale=640:360 -pix_fmt yuv420p -an legit.mp4\n")
     t(edit_record_strict(er, legit, src, 10, 640, 360)[0], "fixW4b: -pix_fmt equal to source format accepted")
+
+    # Noema VID-EDIT r8: crop binding, exact crop/scale args, resolved paths, dup/out<=in
+    for rec_text, label in [
+        ("in_s: 4\nout_s: 7\ncrop: none\nscale: 640x360\nffmpeg_cmd: ffmpeg -ss 4 -i src.mp4 -t 3 -vf crop=640:360:-10:-10,scale=640:360 -an legit.mp4\n", "command crop -10:-10 with record none"),
+        ("in_s: 4\nout_s: 7\ncrop: none\nscale: 640x360\nffmpeg_cmd: ffmpeg -ss 4 -i src.mp4 -t 3 -vf scale=640:360:flags=neighbor -an legit.mp4\n", "scale flags=neighbor"),
+        ("in_s: 4\nout_s: 7\ncrop: none\nscale: 640x360\nffmpeg_cmd: ffmpeg -ss 4 -i src.mp4 -t 3 -vf scale=640:360:out_range=full -an legit.mp4\n", "scale out_range"),
+        ("in_s: 4\nout_s: 7\ncrop: none\nscale: 640x360\nffmpeg_cmd: ffmpeg -ss 4 -i other/src.mp4 -t 3 -vf scale=640:360 -an legit.mp4\n", "other-dir same-basename input"),
+        ("in_s: 4\nin_s: 5\nout_s: 7\ncrop: none\nscale: 640x360\nffmpeg_cmd: ffmpeg -ss 4 -i src.mp4 -t 3 -vf scale=640:360 -an legit.mp4\n", "duplicate in_s"),
+    ]:
+        open(er, "w").write(rec_text)
+        t(not edit_record_strict(er, legit, src, 10, 640, 360)[0], f"r8: {label} refused")
+    open(er, "w").write("in_s: 4\nout_s: 4\ncrop: none\nscale: 640x360\n")
+    t(not record_values(er, [("in_s", 0, 10), ("out_s", 0, 10)])[0], "r8: record-values out==in refused")
+    open(er, "w").write("in_s: 4\nin_s: 5\nout_s: 7\n")
+    t(not record_values(er, [("in_s", 0, 10), ("out_s", 0, 10)])[0], "r8: record-values duplicate in_s refused")
     # Noema BL-LIGHT-CAMERA r4: light-record planted fails
     lr = os.path.join(d, "lc.yaml")
     open(lr, "w").write("camera: Camera\ncamera_pos: 1,0,5\ncamera_rot: 1.57,0,0\nlens_mm: 50\nlight_count: 2\nlight_types: sun,point\nlight_energies: 3,100\nrender_engine: CYCLES\nsamples: 128\ncolor_management: AgX\n")
@@ -1074,6 +1129,12 @@ def selftest_fixd(t, d):
     t(not render_record(rr, legit, "1-9999", 25, 64)[0], "fixD: range 1-9999 on a 3s clip refused")
     open(rr, "w").write("blend_sha: aa\ncamera: camA\nframe_range: 1-75\nfps: 25\nsamples: 128\nrender_seconds: 40\n")
     t(render_record(rr, legit, "1-75", 25, 64)[0], "fixD: 75 frames at 25 fps == 3s clip accepted")
+    open(rr, "w").write("blend_sha: aa\ncamera: camA\nframe_range: 1-75\nfps: 25\nsamples: 128\nrender_seconds: 360\n")
+    t(render_record(rr, legit, "1-75", 25, 64)[0], "fix2: render_seconds 360 accepted (VID-BLENDER-RENDER r7)")
+    for _rs in (361, 3600):
+        open(rr, "w").write(f"blend_sha: aa\ncamera: camA\nframe_range: 1-75\nfps: 25\nsamples: 128\nrender_seconds: {_rs}\n")
+        t(not render_record(rr, legit, "1-75", 25, 64)[0], f"fix2: render_seconds {_rs} refused (VID-BLENDER-RENDER r7)")
+    open(rr, "w").write("blend_sha: aa\ncamera: camA\nframe_range: 1-75\nfps: 25\nsamples: 128\nrender_seconds: 40\n")
     t(not render_record(rr, legit, "76-150", 25, 64)[0], "fixD: range not the minted range refused")
     r3 = os.path.join(d, "y.render.yaml"); open(r3, "w").write("blend_sha: aa\ncamera: camA\nframe_range: 50-120\n")
     t(not range_disjoint(rr, d)[0], "fixD: overlapping sibling range same camera refused")

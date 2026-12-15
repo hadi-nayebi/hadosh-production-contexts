@@ -35,7 +35,7 @@ Exit 0 = proven · 1 = finding (printed, one per line) · 2 = usage / unreadable
       claim-time gate for unit audio work: every beat carries a linked speech take (take + full sha256),
       except beats named in --silent-ok (silent by the approved plan).
   audio_checks.py pauses <before_unit> <after_unit> --min S --max S --listen <listen.json>
-      every beat except the last has a numeric pause_after_s inside [S, S]; the last beat has none or 0;
+      every beat except the last has a numeric pause_after_s inside [S, S]; the last beat has none (any pause_after_s key on it, including 0, refuses);
       nothing but pause_after_s differs between before and after; the listen record names the render file
       (exists, sha256 matches, ffprobe duration == render_dur_s +-0.1 s) and holds exactly one seam per
       non-last beat: {after, verdict: changed|kept, old, new, why}; old/new equal the real before/after
@@ -387,8 +387,10 @@ def cmd_pauses(before, after, lo, hi, listen):
     for i, b in enumerate(ab):
         v = pv(b)
         if i == len(ab) - 1:
-            if v not in (None, 0, 0.0):
-                errs.append(f"last beat {b.get('id')}: pause_after_s {v!r} precedes nothing (must be absent or 0)")
+            # UNIT-AUDIO-FEEL r5: last-beat pause_after_s 0 passed against
+            # the stated "last beat none" rule. Any key present refuses.
+            if isinstance(b.get("audio"), dict) and "pause_after_s" in b["audio"]:
+                errs.append(f"last beat {b.get('id')}: pause_after_s {v!r} precedes nothing (last beat none, including 0)")
             continue
         if v is None:
             errs.append(f"beat {b.get('id')}: pause_after_s missing")
@@ -642,6 +644,8 @@ def selftest():
     t(cmd_pauses(bef, pu(0.6, 0.3, junk="x"), 0.0, 2.0, good_l) != [], "a change outside pause_after_s refused")
     last = pu(0.3, 0.3); dd = json.load(open(last)); dd["unit"]["beats"][2]["audio"]["pause_after_s"] = 1.0; json.dump(dd, open(last, "w"))
     t(cmd_pauses(bef, last, 0.0, 2.0, lis([S("b1", "kept", 0.3, 0.3), S("b2", "kept", 0.3, 0.3)])) != [], "pause on the last beat refused")
+    last0 = pu(0.3, 0.3); dd = json.load(open(last0)); dd["unit"]["beats"][2]["audio"]["pause_after_s"] = 0; json.dump(dd, open(last0, "w"))
+    t(cmd_pauses(bef, last0, 0.0, 2.0, lis([S("b1", "kept", 0.3, 0.3), S("b2", "kept", 0.3, 0.3)])) != [], "last-beat pause_after_s 0 refused (UNIT-AUDIO-FEEL r5)")
     ru = os.path.join(d, "ru.json")
     json.dump({"unit": {"beats": [{"id": "b1", "audio": dict(good_audio, take="r.wav", take_dur_s=3.0, pause_after_s=0.5)},
                                   {"id": "b2", "audio": {"silent_s": 1.0}}]}}, open(ru, "w"))
