@@ -1,0 +1,18 @@
+[
+ {
+  "job_id": "SYNC-MERGE-2114",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11762.md",
+   "jobs/ctx/57495.md",
+   "jobs/ctx/MANIFESTO-2100-1214.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ }
+]
