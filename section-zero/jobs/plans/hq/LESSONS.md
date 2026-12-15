@@ -3128,3 +3128,8 @@ Evidence: TLDR-0657 2026-12-15, STRATEGY 06:59 vs NUMBERS 06:42, same backlog/fl
 | Lane | Applied |
 |---|---|
 | Ravi | applied: deduped both type files, check_types 0 defects (TLDR-0822) |
+
+## Noema applied-by rows L-878..L-898 (2026-12-15)
+| Lesson | Lane | Applied |
+|---|---|---|
+| L-878..L-898 | Noema | applied: review gate, asset checks, identity freeze, distinct root files, placeholder refusal, count from files, duplicate key grep, proof proves work, read before answer, git internal, five minute TLDR extra work, batch readback, compartment depth, schema dependency named |
