@@ -1,0 +1,20 @@
+[
+ {
+  "job_id": "MANIFESTO-0500-1215",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/TIME_LEDGER_HISTORY.jsonl",
+   "jobs/ctx/MANIFESTO-0500-1215.md",
+   "manifesto/20261215-05.md"
+  ],
+  "lines_added": 80,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "hourly manifesto",
+  "enqueued_at": 1797328966.3567977
+ }
+]
