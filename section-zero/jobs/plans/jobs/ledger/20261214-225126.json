@@ -1,0 +1,176 @@
+[
+ {
+  "job_id": "CONVERGE-2235-1214",
+  "author": "ravi",
+  "files": [
+   "context/B041.md",
+   "context/B052.1.md",
+   "context/B057.md",
+   "context/B059.md",
+   "context/B062.md",
+   "context/B068.md",
+   "context/B071.md",
+   "context/B082.4.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/64800.md"
+  ],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B041.md": [
+    76805,
+    77351
+   ],
+   "B052.1.md": [
+    22705,
+    23099
+   ],
+   "B057.md": [
+    105005,
+    105379
+   ],
+   "B059.md": [
+    132964,
+    133345
+   ],
+   "B062.md": [
+    101246,
+    101571
+   ],
+   "B068.md": [
+    108742,
+    109071
+   ],
+   "B071.md": [
+    126869,
+    127215
+   ],
+   "B082.4.md": [
+    117294,
+    117623
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge n-1622/n-1623/r-665 governing rows B041 B052.1 B057 B059 B062 B068 B071 B082.4 + L-876/L-877 applied + hub",
+  "enqueued_at": 1797305929.1770272
+ },
+ {
+  "job_id": "ATOM-B094a-1-X",
+  "author": "ravi",
+  "files": [
+   "context/reports/ATOM-B094a-1-X.md",
+   "jobs/ctx/33164.md",
+   "jobs/ctx/64840.md"
+  ],
+  "lines_added": 52,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "ATOM-B094a-1-X.md": [
+    0,
+    1139
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B094.1 space-void background layer enqueued spool 1797306060888, verify row 64840",
+  "enqueued_at": 1797306138.2710907
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-224300.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 50a81bf ledger (1 jobs)",
+  "enqueued_at": 1797306180.7475293
+ },
+ {
+  "job_id": "ESC-LIAISON-2243",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261214-2245__liaison__2245.md",
+   "hq/team_ravi/liaison-20261214-2246__liaison__2246.md",
+   "jobs/ctx/65014.md"
+  ],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "liaison brief n-1624/n-1625 unanswered, 59567 receiver-proof fail, manifesto-23 paste urgent",
+  "enqueued_at": 1797306378.5776346
+ },
+ {
+  "job_id": "TLDR-2227-1214",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "hq/RAVI_MISTAKES.md",
+   "hq/team_ravi/reviews-20261214-2248__reviews__2248.md",
+   "jobs/ctx/33164.md",
+   "jobs/ctx/53088.md",
+   "jobs/ctx/65061.md",
+   "jobs/ctx/65108.md",
+   "jobs/ctx/TLDR-2227-1214.md"
+  ],
+  "lines_added": 160,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review 5 rows REV-2243-1214",
+  "enqueued_at": 1797306530.183824
+ },
+ {
+  "job_id": "SYNC-MERGE-2251",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/61767.md",
+   "jobs/ctx/62162.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2251",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/lane_queue.py",
+   "context/units/unit-06/slot_v2/slot_v2.py",
+   "context/units/unit-07/consolidation_v7.json",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "hq/TEAMWORK_AUDIT.md",
+   "hq/team_ravi/learning-20261214-2246__learning__2246.md",
+   "hq/team_ravi/teamwork-20261214-2248-2__teamwork__2248.md",
+   "hq/team_ravi/teamwork-20261214-2248__teamwork__2248.md",
+   "knowledge/BREACHES.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 1997,
+  "lines_removed": 1710,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 13 drifted text files"
+ }
+]

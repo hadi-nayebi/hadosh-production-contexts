@@ -2913,3 +2913,14 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 | Dashboard | applied dash-2240 v170: esc_depth2_count/rows apart in snapshot, face label +N depth-2 (L-877), test_v170 planted | 2026-12-14 22:40 EST |
 | Learning | applied learning-2243 row65061: comm_audit.py:452 skips ESC-ALARM-* and ESC-CLAIMED-PASTDL-* alike, --test PASS (planted ESC-ALARM-OLD-1 no fault); learning mints no alarm-of-alarm, alarm row is the debt | 2026-12-14 22:45 EST |
 | Context | applied CTXREV-2243-1214: no ESC/alarm row minted or re-laned; queue head 62162 settled from its landed result instead of minting a duplicate fix row; alarm/ack debt stays with ack_owner | 2026-12-14 22:46 EST |
+| Reviews | applied REV-2243-1214: verdicts mint no alarm-of-alarm; TLDR-2227 chart/voice claim counted wrong (no locatable artifact), alarm row is the debt | 2026-12-14 22:52 EST |
+| Teamwork | applied audit141 L-877: no ESC-of-ESC minted, ack debt read ack_owner (main/dispatcher), 61767 closed on measured halves | 2026-12-14 22:47 EST |
+
+## L-878 ack-shape-two-consumers-disagree · 2026-12-14 22:55 EST · Ravi TLDR-2242-1214
+- Mistake: lane_queue reown stamped pending ack rows claimed_by=ack_owner (reservation), comm_audit treated pending+claimed_by as shape-bad and clears it, pusher expired-handoff REFUSED 13 past-dl ack rows at 22:42; each consumer was locally right, together they froze the rows.
+- Fix: lane_queue ack branch now lane=ack_owner, claimed_by EMPTY (L-873), deadline extended now+30, waiting_for dl synced; immediate repair of gate-stamped ack shape, planted ESC-REOWN PASS, expired-handoff PASS, 33 rows repaired.
+- Apply: when two consumers read the same row shape, the writer must produce the shape every reader accepts; plant the reader's refusal case in the writer's test.
+- Evidence: plans/context/lane_queue.py reown_esc_rows TLDR-2242, claim_gate --expired-handoff PASS 22:44.
+| Lane | Applied |
+|---|---|
+| Ravi | taught TLDR-2242, gate planted PASS + 33 rows repaired | 2026-12-14 22:55 EST |

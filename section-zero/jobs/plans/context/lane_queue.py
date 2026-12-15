@@ -304,6 +304,21 @@ def target_claimed_flag(d, all_rows):
             return f"TARGET-CLAIMED by {o.get('id')} row {os.path.basename(o.get('_path',''))[:-3]}: verify only, no duplicate producer"
     return ''
 
+def result_landed_flag(d):
+    # CTXREV-2243-1214: ghost-flip released 62162 claimed->pending 22:33,
+    # then the producer result landed 22:36 in the body while status stayed
+    # pending, so the queue re-served finished work as its only claimable
+    # row. A pending row whose body already carries a dated `result` line
+    # is settle-first (flip done citing it), never fresh production.
+    if d.get('status') != 'pending' or not d.get('_path'):
+        return ''
+    try:
+        body = open(d['_path'], errors='ignore').read()
+    except OSError:
+        return ''
+    m = re.search(r'^result (\d{4}-\d\d-\d\d \d\d:\d\d)', body, re.M)
+    return f"RESULT-LANDED {m.group(1)}: settle done citing body result, do not re-produce" if m else ''
+
 def held(d):
     w = (d.get('waiting_for') or '') + ' ' + (d.get('status') or '')
     return any(k in w for k in HOLD_KEYS) or d.get('status') in ('parked', 'waiting', 'waiting-context')
@@ -538,23 +553,46 @@ def reown_esc_rows(dry_run=False, now=None):
             if dl > now and not redated:
                 continue  # future first-dl untouched; past-dl or re-dated-main only (row 49807)
             claimed = str(d.get('claimed_by') or '').strip()
+            ack_pre = str(d.get('ack_owner') or '').strip()
             if claimed:
+                # TLDR-2242: ack debt is not a worker claim (L-873): a pending
+                # ack_owner row stamped claimed_by=ack_owner/dispatcher-auto by
+                # this gate is shape-bad (comm_audit clears it, pusher expired-
+                # handoff REFUSES past dl x13 22:42) -- repair immediately,
+                # do not wait for the 60m stale-refresh.
+                ack_shape_bad = bool(ack_pre) and claimed in (ack_pre, 'dispatcher-auto', 'main')
                 # refresh only our own stale gate stamp; a worker claim is untouched
-                if d.get('reowned_by') != 'gate-esc-reown' or claimed not in ('dispatcher-auto', 'main'):
+                if not ack_shape_bad and (d.get('reowned_by') != 'gate-esc-reown' or claimed not in ('dispatcher-auto', 'main')):
                     continue
                 m = re.search(r'(\d{4}-\d\d-\d\d \d\d:\d\d)', d.get('reowned_at') or '')
                 at = datetime.datetime.strptime(m.group(1), '%Y-%m-%d %H:%M') if m else None
-                if at and (now - at).total_seconds() <= 60 * 60:
+                if at and (now - at).total_seconds() <= 60 * 60 and not ack_shape_bad:
                     continue
             i = (d.get('id') or '').upper()
             lane = lane_of(d)
             ack = str(d.get('ack_owner') or '').strip()
-            main_owned = (lane == 'main' and not (i.startswith('ESC-') or i.startswith('GATE-ESC'))) or (ack and ack != 'dispatcher')
-            ack_owner = ack if (ack and ack != 'dispatcher') else 'main'
+            main_owned = (lane == 'main' and not (i.startswith('ESC-') or i.startswith('GATE-ESC'))) or bool(ack)
+            ack_owner = ack if ack else 'main'
             reowned.append(d['_path'])
             if dry_run:
                 continue
-            if main_owned:
+            if ack:
+                # TLDR-2242 / L-873: ack row = debt, not a claim. lane=ack_owner,
+                # claimed_by EMPTY, deadline extended now+30 and waiting_for dl
+                # synced, so pusher expired-handoff and comm_audit shape agree.
+                new_dl = (now + datetime.timedelta(minutes=30)).strftime('%Y-%m-%d %H:%M') + ' EST'
+                wait = str(d.get('waiting_for') or '')
+                wait = re.sub(r'\d{4}-\d{2}-\d{2} \d{2}:\d{2} EST', new_dl, wait) if wait else \
+                    f"row {os.path.basename(d['_path'])[:-3]} owner {ack_owner} dl {new_dl}: ack citing its exact id"
+                wait = re.sub(r'owner \S+ dl', f'owner {ack_owner} dl', wait)
+                _set_fm(d['_path'], {'lane': ack_owner, 'claimed_by': '', 'deadline': new_dl,
+                                     'waiting_for': wait, 'reowned_by': 'gate-esc-reown',
+                                     'reowned_at': stamp, 'updated': stamp})
+                note = (f"\n- ack-debt repair gate {stamp}: past-dl ack row -> lane {ack_owner}, "
+                        f"claimed_by cleared (L-873), dl extended {new_dl} (TLDR-2242)\n")
+                with open(d['_path'], 'a') as f:
+                    f.write(note)
+            elif main_owned:
                 _set_fm(d['_path'], {'lane': ack_owner, 'claimed_by': ack_owner, 'reowned_by': 'gate-esc-reown',
                                      'reowned_at': stamp, 'updated': stamp})
                 why = ("re-dated unclaimed lane main (earlier dl already past, latest future) -> "
@@ -997,6 +1035,13 @@ def test():
              and target_claimed_flag(by_id['COMP-OTHER-1'], allr) == ''
              and target_claimed_flag(by_id['COMP-PARENT-1'], allr) == '')
     print('TARGET-CLAIMED', 'PASS' if ok_tc else 'FAIL')
+    # CTXREV-2243 planted: pending row with dated body result = RESULT-LANDED
+    open(os.path.join(tmp, '50.md'), 'w').write('---\nid: RESULT-LANDED-1\nfamily: UPDF\nlane: context\nstatus: pending\ntarget_file: "x"\n---\nresult 2026-12-14 22:36 EST done thing\n')
+    open(os.path.join(tmp, '51.md'), 'w').write('---\nid: RESULT-NONE-1\nfamily: UPDF\nlane: context\nstatus: pending\ntarget_file: "x"\n---\nprogress only\n')
+    _ROWS_CACHE.clear(); _by50 = {d['id']: d for d in rows()}
+    ok_rl = ('RESULT-LANDED 2026-12-14 22:36' in result_landed_flag(_by50['RESULT-LANDED-1'])
+             and result_landed_flag(_by50['RESULT-NONE-1']) == '')
+    print('RESULT-LANDED', 'PASS' if ok_rl else 'FAIL')
     ok_redo_stale = (stale_flag(by_id['VERIFY-REDO-1-R'], allr) == '' and stale_flag(by_id['VERIFY-REDO-2-R'], allr) == '' and 'STALE?' in stale_flag(by_id['VERIFY-DUP-2'], allr))
     print('STALE-REDO-EXEMPT', 'PASS' if ok_redo_stale else 'FAIL')
     ok_stale = (ok_tc and ok_redo_stale and 'STALE?' in stale_flag(by_id['REVIEW-14'], allr) and stale_flag(by_id['UPDF-FIX-U99'], allr) == ''
@@ -1279,7 +1324,7 @@ def test_esc_reown():
          ('961', '962', '963', '964', '965', '966', '967', '968', '969', '971', '972', '973', '974', '975', '976')}
     _ROWS_CACHE.clear()
     disp = [d['id'] for d in claimable('dispatcher')]
-    ok = (ok_dry and len(got) == 9 and r['976'].get('lane') == 'main' and r['976'].get('claimed_by') == 'main'
+    ok = (ok_dry and len(got) == 9 and r['976'].get('lane') == 'main' and not str(r['976'].get('claimed_by') or '').strip() and r['976'].get('deadline','') > ts(0)
           and r['975'].get('lane') == 'dispatcher' and r['975'].get('claimed_by') == 'dispatcher-auto'
           and r['971'].get('lane') == 'main' and r['971'].get('claimed_by') == 'main'
           and r['971'].get('reowned_by') == 'gate-esc-reown' and r['971'].get('status') == 'pending'
@@ -1870,7 +1915,7 @@ if __name__ == '__main__':
     for d, age in stale_claims():
         if lane_of(d) == lane: print(f"# STALE-CLAIM {os.path.basename(d['_path'])[:-3]} {d.get('id','?')} claimed {age}m no update — requeue or finish")
     for d in q[:n]:
-        sf = stale_flag(d, allr) or target_claimed_flag(d, allr)
+        sf = result_landed_flag(d) or stale_flag(d, allr) or target_claimed_flag(d, allr)
         print(f"{os.path.basename(d['_path'])[:-3]:>8}  {d.get('tier','T?'):3} {d.get('id','?'):40} → {d.get('target_file','')[:70]}" + (f"  [{sf}]" if sf else ""))
     rb = review_backlog()
     try:

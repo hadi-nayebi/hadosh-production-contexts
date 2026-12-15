@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "ATOM-B094a-1-X",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/done-unreviewed: ATOM-B094a-1-X B094.1 space-void background layer under caption",
+  "files": [
+   "system/scenes/section-zero/b094e-094j.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "50a81bfd37a17a0155affd49e8cd9dbf39fc1b35"
+ }
+]

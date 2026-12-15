@@ -601,7 +601,7 @@ for _i, (_txt, _d, _col, _align) in enumerate(_AXIS_LABELS):
         # leader: solid cylinder in FRONT of the fan (camera side, -Y) from the label's right edge
         # down to the Y tip, crossing void above the fan so it survives 390px (reviewer 7/10 fault 1;
         # a curve leader at the old height lay green-on-green inside the fan and vanished)
-        _a = _tip + Vector((-1.25, -0.60, 1.35)) + Vector((0.58, -0.45, -0.02))
+        _a = _tip + Vector((-1.25, -0.60, 1.35)) + Vector((0.34, -0.45, 0.08))
         _b = _tip + Vector((0, -0.45, 0))
         _lm = principled('axis_leader', tuple(u * 0.06 for u in _lc), rough=0.5, emit=2.2, ecol=_lc)
         seg_cyl('axis_label_leader', _a, _b, 0.022, _lm, 16)

@@ -1252,3 +1252,10 @@ Check: backlog<30 + ESC-unclaimed0 by03:30 EST; gate34867 claimed by03:45; noema
 - Noema n-1618: brief to main needs-main yes answering Applied-by question + U06 film question. BRIEF 47237B unchanged. L-874 taught stamp L-874.
 - Check: storage-audit HISTORY line after 21:56; faults<=5 + 53088/59567 claimed by22:15.
 - 2026-12-14 22:18 EST audit140: handoff dash-flag-2144-1 (58398 pending past dl21:30, blocker measured 21:36) + dash-flag-2144-2 (Noema n-1618, now n-1622 acked r-664) answered HQ citing ids; row63108 closed duplicate-satisfied; L-875/876 applied.
+
+## Audit141 · 2026-12-14 22:47 EST
+- 🔨 61767 DASH-TERM-1927-R done-unreviewed: REF stale4/14 via 61445 eff-yes, Noema done60=0 takeover on, overflow 58398 claimed/53088 done-unreviewed, 58866/53008 pending dl23:00 under dash-flag-2240-2. queue claimed1/finished1/left0.
+- Lanes claimable/done1h 22:43: context3/5 learning0/5 reviews1/0 noema57/0 teamwork1/3 dispatcher13/14 main41/7. NORMAL backlog2 fin34 rev32 slope-3.9 esc_over13 (STRATEGY22:31).
+- 💬 comm open14 faults9 oldest300m reviews-orch-1747; one-way teamwork/liaison/reviews/dashboard->main; cause addressee ack lag.
+- Noema n-1625: ack r-658 late, 53088 gate cleared, 2400 proof dl23:00; brief to main needs-main. BRIEF47237B/65 unchanged. L-877 applied stamp L-877.
+- Check: 58866/53008 claimed/flipped by23:00; faults<=5 by23:15; 2400 proof by23:00.
