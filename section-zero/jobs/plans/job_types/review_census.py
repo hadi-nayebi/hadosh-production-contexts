@@ -1,0 +1,207 @@
+#!/usr/bin/env python3
+"""Latest-review census for the job-type catalog.
+
+The canonical type path comes from ASSIGNMENT.md (`<group>/<TYPE>.md`), never
+from a glob. Shadow files with the same stem elsewhere (for example the stale
+`assets/` duplicate tree or superseded reviews in `reviews/`) are reported as
+warnings and are never used as the type being checked.
+
+Usage:
+  review_census.py [--json]
+  review_census.py --selftest
+
+Exit 0 means the census ran; stale latest reviews are data in the output.
+Exit 2 means the census input itself is broken (missing assignment/review
+directory, an unparseable review name, or a reviewed type with no canonical
+assignment row/file).
+"""
+import json
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+REVIEW_RE = re.compile(r"^(.+)-(ravi|noema)-r(\d+)\.md$")
+ASSIGNMENT_RE = re.compile(
+    r"^\|\s*\d+\s*\|\s*([A-Z0-9]+(?:-[A-Z0-9]+)+)\s*\|\s*([a-z]+)\s*\|",
+    re.M,
+)
+SHADOW_EXCLUDE = {"_reviews", "_writer", "__pycache__"}
+
+
+def assignment_map(root):
+    text = (root / "ASSIGNMENT.md").read_text(encoding="utf-8")
+    return {type_id: group for type_id, group in ASSIGNMENT_RE.findall(text)}
+
+
+def latest_reviews(root):
+    reviews = []
+    errors = []
+    for path in sorted((root / "_reviews").glob("*.md")):
+        if path.name == "README.md":
+            continue
+        match = REVIEW_RE.match(path.name)
+        if not match:
+            errors.append(f"unparseable review filename: {path.name}")
+            continue
+        reviews.append(
+            {
+                "type": match.group(1),
+                "reviewer": match.group(2),
+                "round": int(match.group(3)),
+                "path": path,
+            }
+        )
+    latest = {}
+    for review in reviews:
+        current = latest.get(review["type"])
+        if current is None or review["round"] > current["round"]:
+            latest[review["type"]] = review
+    return reviews, latest, errors
+
+
+def shadow_files(root, reviewed_types, canonical):
+    shadows = []
+    for path in sorted(root.rglob("*.md")):
+        rel = path.relative_to(root)
+        if rel.parts[0] in SHADOW_EXCLUDE:
+            continue
+        if path.stem in reviewed_types and path != canonical.get(path.stem):
+            shadows.append(str(rel))
+    return shadows
+
+
+def run_census(root=ROOT, checker=None):
+    root = Path(root)
+    if not (root / "ASSIGNMENT.md").exists() or not (root / "_reviews").is_dir():
+        return {"errors": ["ASSIGNMENT.md or _reviews/ missing"]}
+
+    groups = assignment_map(root)
+    reviews, latest, errors = latest_reviews(root)
+    canonical = {}
+    results = []
+
+    for type_id in sorted(latest):
+        group = groups.get(type_id)
+        if group is None:
+            errors.append(f"{type_id}: no ASSIGNMENT.md row")
+            continue
+        type_path = root / group / f"{type_id}.md"
+        canonical[type_id] = type_path
+        if not type_path.exists():
+            errors.append(f"{type_id}: canonical type missing: {group}/{type_id}.md")
+            continue
+
+        review = latest[type_id]
+        if checker is None:
+            proc = subprocess.run(
+                [sys.executable, str(root / "review_check.py"), str(review["path"]), str(type_path)],
+                text=True,
+                capture_output=True,
+                check=False,
+            )
+            passed = proc.returncode == 0
+            detail = (proc.stdout + proc.stderr).strip().replace("\n", " | ")
+        else:
+            detail = checker(review["path"], type_path)
+            passed = not detail
+            detail = "OK review deep enough" if passed else detail
+
+        results.append(
+            {
+                "type": type_id,
+                "reviewer": review["reviewer"],
+                "round": review["round"],
+                "review": str(review["path"].relative_to(root)),
+                "canonical_type": str(type_path.relative_to(root)),
+                "pass": passed,
+                "detail": detail,
+            }
+        )
+
+    return {
+        "review_files": len(reviews),
+        "types_reviewed": len(latest),
+        "pass": sum(1 for item in results if item["pass"]),
+        "stale": [item for item in results if not item["pass"]],
+        "results": results,
+        "shadow_files": shadow_files(root, set(latest), canonical),
+        "errors": errors,
+    }
+
+
+def print_text(census):
+    if census["errors"]:
+        print("review_census: REFUSED")
+        for error in census["errors"]:
+            print(f"  {error}")
+        return
+    print(
+        "review_census: "
+        f"{census['review_files']} files, {census['types_reviewed']} types, "
+        f"{census['pass']} PASS, {len(census['stale'])} stale"
+    )
+    for item in census["stale"]:
+        print(
+            f"  STALE {item['type']} {item['reviewer']} r{item['round']} "
+            f"vs {item['canonical_type']}: {item['detail']}"
+        )
+    if census["shadow_files"]:
+        print(f"  shadow files ignored ({len(census['shadow_files'])}):")
+        for path in census["shadow_files"]:
+            print(f"    {path}")
+
+
+def selftest():
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        (root / "asset").mkdir()
+        (root / "assets").mkdir()
+        (root / "reviews").mkdir()
+        (root / "_reviews").mkdir()
+        (root / "ASSIGNMENT.md").write_text(
+            "| 1 | X-ONE | asset | Ravi | Noema | written |\n", encoding="utf-8"
+        )
+        (root / "asset" / "X-ONE.md").write_text("canonical\n", encoding="utf-8")
+        (root / "assets" / "X-ONE.md").write_text("stale duplicate\n", encoding="utf-8")
+        (root / "reviews" / "X-ONE.md").write_text("superseded review\n", encoding="utf-8")
+        (root / "_reviews" / "X-ONE-noema-r1.md").write_text("old\n", encoding="utf-8")
+        (root / "_reviews" / "X-ONE-noema-r2.md").write_text("new\n", encoding="utf-8")
+
+        seen = []
+
+        def checker(review, typ):
+            seen.append((review.name, str(typ.relative_to(root))))
+            return ""
+
+        census = run_census(root, checker=checker)
+        checks = [
+            census["errors"] == [],
+            census["review_files"] == 2,
+            census["types_reviewed"] == 1,
+            census["pass"] == 1,
+            seen == [("X-ONE-noema-r2.md", "asset/X-ONE.md")],
+            census["shadow_files"] == ["assets/X-ONE.md", "reviews/X-ONE.md"],
+        ]
+        print(f"review_census selftest {sum(checks)}/{len(checks)}")
+        return 0 if all(checks) else 3
+
+
+def main(argv):
+    if argv == ["--selftest"]:
+        return selftest()
+    if argv not in ([], ["--json"]):
+        print(__doc__)
+        return 2
+    census = run_census()
+    if argv == ["--json"]:
+        print(json.dumps(census, indent=2, sort_keys=True))
+    else:
+        print_text(census)
+    return 2 if census["errors"] else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

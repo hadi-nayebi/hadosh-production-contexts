@@ -1,0 +1,38 @@
+# ASSET-REGISTER deep review r2 — Ravi, 2026-12-15 12:5x EST
+type: ASSET-REGISTER v1
+method: type read whole from fresh git FETCH_HEAD a4e7277a (still v1, written_by Noema; r1 findings all still live). This round deepens r1 against the contract ASSET-PACK v4 now depends on (composite_check.py asset-children + coverage). Every check minted with the quote-aware jobs.py and run for real on planted and correct inputs. Script + log: ~/workspace/section-zero/review_evidence/r2/ASSET-REGISTER/run.sh, run.log.
+
+## What the pack needs from this type (ASSET-PACK v4, composite_check.py)
+- one ASSET-REGISTER child per non-reuse plan row, objective naming `plan_row: <id>` (asset-children counts (type, plan_row) pairs exactly once)
+- a registry entry per row: `{id, status, unit, pdf_sha, asset_sha256}` (+ `reuse_approved_for: [plan_sha]` for reuse); coverage refuses status other than `approved`, unit/pdf_sha not this unit + final PDF, asset_sha256 not 64 hex
+- plan_check.py reads the SAME registry with a different shape: `{id, status, medium, role}` (reuse must match medium and role). The type defines neither shape, so a register that satisfies one checker fails the other.
+- coverage never opens the asset file: any 64-hex string passes (run below). The only place the hash can be proven against bytes is this type (and the receiver review).
+
+## Steps
+step 1: claim fresh-head first-commit-wins is right, but the claim scope is unnamed; with one registry file per unit every register child edits the same JSON, so two claims on different plan rows still collide on one file — the claim must name `plan_row` and the queue must serialize same-registry commits (same-unit JSON serialization, already a plan job)
+step 2: the manifest fields anchor/scale/alpha/colour/variant/fallback/hash plus library id match neither checker: composite_check wants id/status/unit/pdf_sha/asset_sha256, plan_check wants id/status/medium/role, and nothing asks for path, plan_row, producer instance, provenance or measured size; anchor is a JSON placement decision (beat/scene, S2) that belongs to BEAT-VISUAL-ADD, not the registry; hash must be recomputed from the produced bytes, never copied from the producer note
+step 3: seal with remote readback and one-line inbox note is right in shape, but readback compares nothing: it must re-read the registry entry at remote head and recompute sha256 of the file at `path` to equal `asset_sha256`; the inbox note path is not in target_files, so the seal commit itself fails deliverable 1 (run below)
+
+## Deliverables (minted instance AR-7-a1: target registry.json, target_paths [/assets], resolve target+lead_inbox)
+deliverable 1: jobs.py check only compares changed files to target_files and JSON pointers to target_paths; planted-fail: a CORRECT new registry entry exits 1 ("key add not allowed") because instance_fill has no may_create_paths, so no honest register can pass; after hand-adding may_create_paths [/assets/*] the planted id-only entry, fake 64-hex asset_sha256, duplicate id a1 twice, wrong id zz9 + unit 3, and an unchanged registry (no-op) each exit 0 — the check proves nothing about the entry
+deliverable 2: bare test -f on the submit note; planted-fail: a 0-byte note exits 0, and putting the note in the commit makes deliverable 1 exit 1 ("unlisted file touched") because the note is not in target_files, so the two checks cannot both pass on one seal commit
+
+Downstream runs (same log): composite_check coverage on a registry whose asset_sha256 is 64 × "a" (not the file) → COMPOSITE COVERAGE OK exit 0; on status `registered` → refused exit 3. So whoever writes `approved` is the real gate; today that can only be this type (ASSET-PACK writes nothing to the registry), i.e. the maker self-approves before ASSET-PACK-REVIEW looks.
+
+standards: V8 (image at least render frame size — register records measured width/height and refuses below) V9 (generated-image provenance keys, copied from the producer's record and checked non-empty) V10 (grey-level std-dev floor — blank image never registered) V6 (background is a scene decision — no background/void field in an asset entry) A5 A6 (music min length / sfx max length — measured duration recorded for audio rows) A8 A10 A11 (found-audio signal/loudness/peak, recorded from the producer's asset_checks result, not re-decided) S4 S5 (licence host + found-media provenance keys) S2 (anchor is time in JSON, so it leaves the registry)
+deps: producers whose landed output this type registers, per plan_check whitelist: IMG-GENERATE IMG-EDIT IMG-FIND BL-STILL VID-BLENDER-RENDER VID-FIND VID-EDIT MG-ELEMENT MG-LABEL MG-RIG MG-EFFECT AUD-VOICE-TAKE AUD-WORD-ONSETS AUD-MUSIC-FIND AUD-SFX-FIND AUD-EDIT DATA-FIND; minted by ASSET-PACK (batched visits); row semantics from ASSET-PLAN; approval flips owned by ASSET-PACK-REVIEW. ready_when "asset produced" is prose producer_check cannot see.
+
+## Lenses
+- category: atomic is right, one row per instance; role builder is right (registration is building a record) as long as approval moves to the reviewer; output "sha verified receiver-side" claims a verification no check performs.
+- video-agnostic: clean, no names or numbers; thresholds come only from V/A/S ids.
+- compartment: unit is right — one registry per unit, entries bound to unit + final PDF sha; but anchor (beat/scene placement) is beat/scene-compartment JSON, so it must leave this type.
+- information flow: label PDF->assets is wrong for this step: input is a produced asset file, output a registry record; the closest allowed label is none — the missing assets->assets label (gap already listed in the catalog decisions) is owed; until decided use `assets->JSON` only if the registry is treated as JSON compartment data. Provenance flows producer record → registry, never re-derived.
+
+verdict: change
+change: define ONE registry entry shape in the type (and in composite_check + plan_check docstrings, same commit): `{id: <plan_row>, plan_row, status: registered, medium, role, unit, pdf_sha, plan_sha, path, asset_sha256, producer_instance, provenance{S5/V9 keys}, measured{width,height | duration_s}}` (+ reuse_approved_for for reuse rows); anchor/scale/alpha/colour/variant/fallback leave the registry (placement and look are JSON decisions)
+change: this type writes `status: registered`, never `approved`; only ASSET-PACK-REVIEW flips registered → approved|rejected, so a failing review leaves the row unapproved and ASSET-PACK coverage refuses
+change: deliverable 1 check becomes a content proof (new `composite_check.py register-entry --registry <registry> --id <plan_row> --unit <unit> --pdf-sha <final_pdf_sha> --plan <asset_plan>`, Ravi builds with planted tests): entry exists once, id == plan_row in objective, all fields non-empty, sha256(path) == asset_sha256, status registered, measured values meet V8/V10/A5/A6 from injected standards; keep jobs.py check as a second deliverable for diff scope
+change: instance_fill adds `may_create_paths: [/assets/<i>]` and `target_paths` for the one new entry; the submit note goes into target_files; deliverable 2 becomes test -s plus grep of instance_id and plan_row
+change: ready_when names the state machine-readably: "minted by ASSET-PACK parent; producer child for the same plan_row DONE at sha"; inputs list the producer instance, plan @plan_sha, registry @sha
+change: step 3 readback recomputes sha256 of `path` at remote head and compares to the entry; claim names plan_row; same-registry commits serialize (same-unit JSON rule)
+cross-type: composite_check coverage should also recompute sha256 of `path` (belt and braces) — Ravi's ASSET-PACK v5 item, not this type's
