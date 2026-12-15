@@ -25,6 +25,10 @@ film_or_system: film
 skills_to_load: ["spoken_audio"]
 standards_groups: ["audio"]
 instance_fill: ["scope.unit", "target_files=[unit-NN.json]", "target_paths=[/beats/*/pause_after_s]", "source=[unit file @sha]"]
+info_flow: "assets->JSON"
+compartment: beat
+deliverables: [{kind: json_path, path: "<unit_json>#/beats/*/pause_after_s", check: "check_all.py; pauses within audio standards"}, {kind: hq_note, path: "<inbox>", check: "test -f"}]
+hadi_verdict: false
 git_schema: {}  # TEMPLATE default
 written_by: Ravi
 reviewed_by: ""
