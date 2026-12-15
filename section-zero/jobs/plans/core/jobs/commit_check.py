@@ -79,6 +79,10 @@ def trailers(msg):
 def held_minutes(fm):
     return float(fm.get("held_minutes") or 0)
 
+POST_CLAIM = {"CLAIMED", "RUNNING", "BLOCKED", "SUBMITTED", "SEALED", "IN_REVIEW", "DONE", "LANDED", "REJECTED"}
+IDENTITY = ["type_id", "type_version", "instance_id", "claimed_by", "claimed_at", "objective", "source", "scope",
+            "target_files", "target_paths", "may_create_paths", "deliverables", "depends_on_instances", "parent_instance", "redo_of"]
+
 def check(files, msg, before, after, now, types_dir=TYPES):
     errs = []; files = set(files); tr = trailers(msg)
     jobfiles = [f for f in files if f.startswith(INST_PREFIX) and f.endswith(".md")]
@@ -100,6 +104,19 @@ def check(files, msg, before, after, now, types_dir=TYPES):
         sa, sb = a.get("lifecycle", ""), b.get("lifecycle", "")
         if sa and sb != sa and sb not in jobs.OK_NEXT.get(sa, set()):
             errs.append(f"illegal_status_jump: {sa}->{sb}"); continue
+        # IDENTITY FREEZE (Noema 03:20 attacks 7-9): after claim a job's identity and contract never change.
+        # Shrinking targets, swapping claimer, swapping to a weaker type = refused. Changing them = KILLED -> reactivate or a new -R instance.
+        if sa in POST_CLAIM:
+            for fld in IDENTITY:
+                if fld in a and a.get(fld) != b.get(fld):
+                    errs.append(f"identity_changed_after_claim: {fld} {a.get(fld)!r} -> {b.get(fld)!r}")
+        elif sa == "CLAIMABLE":   # the claim commit may only add claimed_by/claimed_at; the minted contract is fixed
+            for fld in IDENTITY:
+                if fld not in ("claimed_by", "claimed_at") and fld in a and a.get(fld) != b.get(fld):
+                    errs.append(f"identity_changed_at_claim: {fld}")
+        if sa in POST_CLAIM:
+            if a.get("maker_run") and a.get("maker_run") != b.get("maker_run"):
+                errs.append("identity_changed_after_claim: maker_run")
         k = kind_of(sa, sb); sch = schema_for(b.get("type_id", ""), types_dir).get(k) or {}
         if k == "other" or not sch: continue
         targets = set(b.get("target_files") or [])
@@ -236,7 +253,16 @@ def selftest():
         tree("RUNNING", "SUBMITTED", u0, {"beats": [{"text": {"en": "hi"}}]}, maker_run="run-maker")
         os.makedirs(os.path.join(A, "hq/inbox_ravi"), exist_ok=True); open(os.path.join(A, "hq/inbox_ravi/J1-submit.md"), "w").write("J1")
         assert any("shape changed" in x for x in check(F, good2, B, A, now, T)); ok += 1                # 6 key shape
-        print(f"commit_check selftest PASS {ok}/21")
+        # Noema 03:20 attacks 7-9: identity freeze
+        tree("RUNNING", "SUBMITTED", u0, u1, target_files=[])
+        assert any("identity_changed_after_claim: target_files" in x for x in check(F, good, B, A, now, T)); ok += 1   # 7 shrink targets
+        tree("RUNNING", "SUBMITTED", u0, u1, claimed_by="w2")
+        assert any("identity_changed_after_claim: claimed_by" in x for x in check(F, good, B, A, now, T)); ok += 1     # 8 swap claimer
+        tree("RUNNING", "SUBMITTED", u0, u1, type_id="T-WEAK")
+        assert any("identity_changed_after_claim: type_id" in x for x in check(F, good, B, A, now, T)); ok += 1        # 9 weaker type
+        tree("RUNNING", "SUBMITTED", u0, u1)
+        assert check(F, good, B, A, now, T) == []; ok += 1                                                              # honest submit still passes
+        print(f"commit_check selftest PASS {ok}/25")
     finally:
         shutil.rmtree(td, True)
 
