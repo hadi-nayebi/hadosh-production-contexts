@@ -26,7 +26,7 @@ occurrence field (r7); depends cycles refuse (r7); cites must exist inside
 the PDF page/panel bounds and transcript beat ids given on the CLI (r7).
 Exit: 0 ok · 3 refused (printed) · 2 usage/unreadable.
 """
-import hashlib, json, os, re, sys
+import hashlib, json, os, re, subprocess, sys
 
 MEDIA = {"audio", "image", "video", "blender", "motion", "data"}
 PRODUCERS = {  # explicit whitelist per medium (Noema ASSET-PLAN r3):
@@ -343,20 +343,40 @@ def selftest():
       "fake twelve-hex pdf_sha refused (Noema ASSET-PLAN r8)")
     t(bind_file_sha(tr, "bbbbbbbbbbbb", "transcript_sha") is not None,
       "fake twelve-hex transcript_sha refused (r8)")
+    # r9: claimed_head must be a real ancestor commit, pdf_pages the real count
+    subprocess.run(["git", "-C", d, "init", "-q"], capture_output=True)
+    subprocess.run(["git", "-C", d, "-c", "user.email=t@t", "-c", "user.name=t",
+                    "commit", "-q", "--allow-empty", "-m", "head"], capture_output=True)
+    head = subprocess.run(["git", "-C", d, "rev-parse", "HEAD"],
+                          capture_output=True, text=True).stdout.strip()
     job = os.path.join(d, "job.md")
-    open(job, "w").write('---\nclaimed_by: "w"\nclaimed_head: "abc123abc123"\n---\n')
-    t(claimed_head_error(job, "abc123abc123") is None,
-      "claimed_head exact in job file accepted (r8)")
+    open(job, "w").write(f'---\nclaimed_by: "w"\nclaimed_at: "2026-12-15T10:00:00-05:00"\n'
+                         f'claimed_head: "{head}"\n---\n')
+    t(claimed_head_error(job, head) is None,
+      "claimed_head real ancestor commit accepted (r9)")
+    fake = "a" * 40
+    open(job, "w").write(f'---\nclaimed_by: "w"\nclaimed_at: "2026-12-15T10:00:00-05:00"\n'
+                         f'claimed_head: "{fake}"\n---\n')
+    t(claimed_head_error(job, fake) is not None,
+      "fake claimed_head aaaa... equality refused, not a commit (r9)")
     t(claimed_head_error(job, "def456def456") is not None,
-      "claimed_head mismatch refused (r8)")
+      "claimed_head mismatch/short refused (r8)")
     open(job, "w").write('---\nclaimed_by: "w"\n---\n')
-    t(claimed_head_error(job, "abc123abc123") is not None,
+    t(claimed_head_error(job, head) is not None,
       "claimed_head missing from job file refused (r8)")
-    open(job, "w").write("claimed_head: abc123abc123\nclaimed_head: abc123abc123\n")
-    t(claimed_head_error(job, "abc123abc123") is not None,
+    open(job, "w").write(f"claimed_head: {head}\nclaimed_head: {head}\n")
+    t(claimed_head_error(job, head) is not None,
       "duplicate claimed_head lines refused (r8)")
-    print(f"plan_check selftest {ok}/53")
-    return 0 if ok == 53 else 3
+    pdf2 = os.path.join(d, "two.pdf")
+    open(pdf2, "wb").write(b"%PDF-1.4\n1 0 obj<</Type/Pages/Count 2>>endobj\n"
+                           b"2 0 obj<</Type/Page>>endobj\n3 0 obj<</Type/Page>>endobj\n")
+    t(pdf_pages_error(pdf2, 2) is None, "pdf_pages equals actual page count accepted (r9)")
+    t(pdf_pages_error(pdf2, 999) is not None,
+      "inflated mint pdf_pages refused against actual PDF (r9)")
+    t(pdf_pages_error(pdf, 1) is not None,
+      "pdf with no countable pages refused (r9)")
+    print(f"plan_check selftest {ok}/57")
+    return 0 if ok == 57 else 3
 
 
 def note_rows(path, n):
@@ -381,16 +401,64 @@ def bind_file_sha(path, header_sha, label):
 
 
 def claimed_head_error(path, expect):
-    """None if job file has exactly one claimed_head line == expect (r8)."""
-    if not re.fullmatch(r"[0-9a-f]{12,64}", str(expect)):
-        return f"claimed_head {expect!r} is not 12-64 hex chars"
-    lines = [x for x in open(path).read().splitlines()
-             if x.startswith("claimed_head:")]
+    """None if job file has exactly one claimed_head line == expect AND
+    expect is a real commit ancestor of HEAD (r9: fake aaaaaaaaaaaa written
+    in both job file and resolve passed equality; same proof as
+    json_checks claimed-head for ASSET-RELINK)."""
+    if not re.fullmatch(r"[0-9a-f]{40}", str(expect)):
+        return f"claimed_head {expect!r} is not a full 40-hex sha"
+    text = open(path).read().splitlines()
+    lines = [x for x in text if x.startswith("claimed_head:")]
     if len(lines) != 1:
         return f"job file claimed_head lines {lines!r} != exactly one"
-    m = re.fullmatch(r'claimed_head:\s*"?([0-9a-f]{12,64})"?\s*', lines[0])
+    m = re.fullmatch(r'claimed_head:\s*"?([0-9a-f]{40})"?\s*', lines[0])
     if not m or m.group(1) != expect:
         return f"job file {lines[0]!r} != claimed_head {expect!r}"
+    for k in ("claimed_by", "claimed_at"):
+        if not any(re.match(rf"{k}:\s*\S", x) and not re.match(rf'{k}:\s*""?\s*$', x)
+                   for x in text):
+            return f"{k} empty beside claimed_head in job file"
+    root, cur = None, os.path.dirname(os.path.abspath(path))
+    while True:
+        if os.path.exists(os.path.join(cur, ".git")):
+            root = cur; break
+        parent = os.path.dirname(cur)
+        if parent == cur:
+            break
+        cur = parent
+    if not root:
+        return "job file is not in a git repo; claimed_head cannot be verified"
+    if subprocess.run(["git", "-C", root, "cat-file", "-e", f"{expect}^{{commit}}"],
+                      capture_output=True).returncode:
+        return f"claimed_head {expect} is not a commit in {root}"
+    if subprocess.run(["git", "-C", root, "merge-base", "--is-ancestor",
+                       expect, "HEAD"], capture_output=True).returncode:
+        return (f"claimed_head {expect} is not an ancestor of HEAD in {root} "
+                "(not the head this history was claimed from)")
+    return None
+
+
+def pdf_page_count(path):
+    """Page count from the PDF bytes: /Type /Page objects, else the
+    /Type /Pages /Count. None if neither is present (r9: pdf_pages was
+    mint-counted, an inflated value widened cite bounds unchecked)."""
+    data = open(path, "rb").read()
+    if not data.startswith(b"%PDF"):
+        return None
+    n = len(re.findall(rb"/Type\s*/Page(?![a-zA-Z])", data))
+    if n:
+        return n
+    counts = [int(c) for c in re.findall(rb"/Type\s*/Pages\b[^>]*?/Count\s+(\d+)", data, re.S)]
+    counts += [int(c) for c in re.findall(rb"/Count\s+(\d+)[^>]*?/Type\s*/Pages\b", data, re.S)]
+    return max(counts) if counts else None
+
+
+def pdf_pages_error(path, claimed):
+    actual = pdf_page_count(path)
+    if actual is None:
+        return f"pdf file {path!r} has no countable pages (not a parseable PDF)"
+    if actual != claimed:
+        return f"pdf_pages {claimed} != actual PDF page count {actual}"
     return None
 
 
@@ -437,7 +505,12 @@ def main(a):
                 print("REFUSED " + bad); return 3
     except OSError as e:
         print(f"plan_check: {e}"); return 2
-    bad = check(plan, registry, catalog_ids(pos[2]), expect or None, bounds)
+    try:
+        bad = pdf_pages_error(opts["--pdf-file"], bounds["pdf_pages"])
+    except OSError as e:
+        print(f"plan_check: {e}"); return 2
+    if not bad:
+        bad = check(plan, registry, catalog_ids(pos[2]), expect or None, bounds)
     if not bad and "--note" in opts:
         bad = note_rows(opts["--note"], len(plan["assets"]))
     if not bad:

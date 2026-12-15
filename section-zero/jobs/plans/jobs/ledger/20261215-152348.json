@@ -1,0 +1,134 @@
+[
+ {
+  "job_id": "FIX-1521q",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1521q.md",
+   "core/jobs/plan_check.py",
+   "job_types/_claims/locks/ASSET-PLAN.fix.v10.lock",
+   "job_types/_writer/specs_ravi_assetplan_fix4.json",
+   "job_types/asset/ASSET-PLAN.md",
+   "jobs/ctx/FIX-1521q.md"
+  ],
+  "deletes": [],
+  "lines_added": 196,
+  "lines_removed": 22,
+  "beat_bytes": {
+   "FIX-1521q.md": [
+    0,
+    277
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "ASSET-PLAN v11 fix: claimed_head proved real ancestor commit, pdf_pages recounted from PDF bytes (Noema r9); plan_check selftest 57/57",
+  "enqueued_at": 1797366109.43603
+ },
+ {
+  "job_id": "FIX-1522x",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1522x.md",
+   "job_types/_claims/locks/IMG-GENERATE.fix.v10.lock",
+   "job_types/_writer/specs_ravi_imggenerate_fix1_r7.json",
+   "job_types/asset/IMG-GENERATE.md",
+   "jobs/ctx/FIX-1522x.md"
+  ],
+  "deletes": [],
+  "lines_added": 139,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "FIX-1522x.md": [
+    0,
+    498
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "IMG-GENERATE v11 fix: record-sha-full, note result+score bound to verdict, model/seed truth reviewer-only (Noema r7)",
+  "enqueued_at": 1797366130.877371
+ },
+ {
+  "job_id": "TLDR-1511p",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/JSON-CHECK.review.v5.lock",
+   "job_types/_plan_jobs/HARDENING.md",
+   "job_types/_reviews/JSON-CHECK-ravi-r5.md",
+   "jobs/ctx/TLDR-1511p.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "JSON-CHECK v5 r5 accept",
+  "enqueued_at": 1797366156.5029635
+ },
+ {
+  "job_id": "TLDR-1511q",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/LIVE-PROMOTE.review.v5.lock",
+   "job_types/_reviews/LIVE-PROMOTE-ravi-r5.md",
+   "jobs/ctx/TLDR-1511q.md"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "LIVE-PROMOTE v5 r5 accept",
+  "enqueued_at": 1797366158.3898928
+ },
+ {
+  "job_id": "TLDR-1511r",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/SCHEMA-MIGRATE.review.v5.lock",
+   "job_types/_reviews/SCHEMA-MIGRATE-ravi-r5.md",
+   "jobs/ctx/TLDR-1511r.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "SCHEMA-MIGRATE v5 r5 accept",
+  "enqueued_at": 1797366159.812535
+ },
+ {
+  "job_id": "FIX-1523b",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1523b.md",
+   "core/jobs/asset_checks.py",
+   "job_types/_claims/locks/BL-LIGHT-CAMERA.fix.v5.lock",
+   "job_types/_writer/specs_ravi_bllight_fix2_1520.json",
+   "job_types/asset/BL-LIGHT-CAMERA.md",
+   "jobs/ctx/FIX-1523b.md"
+  ],
+  "deletes": [],
+  "lines_added": 249,
+  "lines_removed": 28,
+  "beat_bytes": {
+   "FIX-1523b.md": [
+    0,
+    481
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "BL-LIGHT-CAMERA v6 fix: blend-header (gzip ok, HELD readback named), still-ext+dims exact (aspect dropped), render_engine/samples/color_management record checks, duplicate/score/nan refusals + camera bounds in asset_checks (selftest 163/163), note duplicate/FAILED refusal, claimed_head",
+  "enqueued_at": 1797366201.5680354
+ }
+]

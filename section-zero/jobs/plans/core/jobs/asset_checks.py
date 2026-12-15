@@ -291,7 +291,7 @@ def ssim(path, ref, at, min_v):
     if v < min_v: return False, f"ssim {v:.3f} < {min_v} (wrong camera/subject vs approved still)"
     return True, f"ssim {v:.3f} ok"
 
-def provenance(path, keys, licences=None, track=None):
+def provenance(path, keys, licences=None, track=None, forbid=None):
     if not os.path.isfile(path): return False, f"missing {path}"
     vals = {}
     for line in open(path, encoding="utf-8"):
@@ -299,6 +299,10 @@ def provenance(path, keys, licences=None, track=None):
         if m:
             if m.group(1) in vals: return False, f"duplicate key: {m.group(1)}"
             vals[m.group(1)] = m.group(2).strip().strip('"\'').strip()
+    # Noema BL-LIGHT-CAMERA r6: a maker score line in the record passed
+    # provenance; --forbid names keys that must not appear at all.
+    for k in (forbid or []):
+        if k in vals: return False, f"forbidden key in record: {k} (score lives in the reviewer verdict file)"
     for k in keys:
         v = vals.get(k, "")
         if not v or v.lower() in ("null", "none", "todo", "tbd", "?"):
@@ -387,10 +391,15 @@ def record_values(path, numeric=None, patterns=None):
     vals = {}
     for line in open(path, encoding="utf-8"):
         m = re.match(r"^([A-Za-z_][\w]*):\s*(.*?)\s*$", line)
-        if m: vals[m.group(1)] = m.group(2).strip('"\'')
+        if m:
+            if m.group(1) in vals: return False, f"duplicate key: {m.group(1)}"
+            vals[m.group(1)] = m.group(2).strip().strip('"\'').strip()
     for k, lo, hi in (numeric or []):
         try: v = float(vals[k])
         except Exception: return False, f"{k} '{vals.get(k, '')}' is not a number"
+        # BL-LIGHT-CAMERA r6: lens_mm nan passed (nan comparisons never trip).
+        import math as _m
+        if not _m.isfinite(v): return False, f"{k} {vals.get(k)} is not finite (nan/inf refused)"
         if lo is not None and v < lo: return False, f"{k} {v} < {lo}"
         if hi is not None and v > hi: return False, f"{k} {v} > {hi}"
     for k, pat in (patterns or []):
@@ -793,33 +802,69 @@ def blend_file(path, sha):
 def light_record(record):
     # Noema BL-LIGHT-CAMERA r4 d1/d6/d7: light_count 999, one light_type for a
     # mixed rig, no energies, camera_pos 1.2.3,0,5 and camera_rot ..,0,0 passed.
+    # r6: duplicate keys last-won, maker score passed, render_engine banana /
+    # samples -5 passed, camera_pos -999999999 / rot 99999 passed, trailing
+    # commas passed, sun energy 100000 passed.
     if not os.path.isfile(record): return False, f"missing {record}"
+    dup = _dup_key(record)
+    if dup: return False, f"duplicate key: {dup}"
     v = _vals(record)
+    for k in ("score", "critique"):
+        if k in v: return False, f"forbidden key in maker record: {k} (reviewer verdict file only)"
+    if v.get("render_engine") not in ("CYCLES", "BLENDER_EEVEE_NEXT", "BLENDER_EEVEE"):
+        return False, f"render_engine {v.get('render_engine')!r} not CYCLES/BLENDER_EEVEE_NEXT/BLENDER_EEVEE"
+    try: smp = int(v.get("samples", ""))
+    except Exception: return False, f"samples {v.get('samples')!r} not an integer"
+    if not 1 <= smp <= 4096: return False, f"samples {smp} outside 1..4096"
+    if v.get("color_management") not in ("AgX", "Filmic", "Standard", "Khronos PBR Neutral", "False Color", "Raw"):
+        return False, f"color_management {v.get('color_management')!r} not a Blender view transform"
     try: n = int(v.get("light_count", ""))
     except Exception: return False, f"light_count {v.get('light_count')!r} not an integer"
     if not 1 <= n <= 16: return False, f"light_count {n} outside 1..16"
-    types = [x.strip().lower() for x in v.get("light_types", "").split(",") if x.strip()]
+    types = [x.strip().lower() for x in v.get("light_types", "").split(",")]
+    if any(not x for x in types): return False, "light_types has an empty entry (trailing comma refused)"
     if len(types) != n: return False, f"light_types has {len(types)} entries, light_count is {n}"
     bad = [x for x in types if x not in ("point", "sun", "spot", "area")]
     if bad: return False, f"light_types {bad} not in point/sun/spot/area"
-    raw_e = [x.strip() for x in v.get("light_energies", "").split(",") if x.strip()]
+    raw_e = [x.strip() for x in v.get("light_energies", "").split(",")]
+    if any(not x for x in raw_e): return False, "light_energies has an empty entry (trailing comma refused)"
     if len(raw_e) != n: return False, f"light_energies has {len(raw_e)} entries, light_count is {n}"
-    for x in raw_e:
+    for ty, x in zip(types, raw_e):
         try: e = float(x)
         except Exception: return False, f"light energy {x!r} not a number"
-        if not 0 < e <= 100000: return False, f"light energy {e} outside (0,100000]"
+        import math as _m
+        cap = 20 if ty == "sun" else 100000  # sun strength is unitless ~0..20, others are watts
+        if not _m.isfinite(e) or not 0 < e <= cap: return False, f"{ty} energy {e} outside (0,{cap}]"
     num = r"-?\d+(?:\.\d+)?"
-    for key in ("camera_pos", "camera_rot"):
+    # Named bounds: camera within 1000 units of origin per axis, rotation
+    # within one full turn in radians per axis.
+    for key, bound in (("camera_pos", 1000.0), ("camera_rot", 6.2832)):
         if not re.match(rf"^{num},{num},{num}$", v.get(key, "")):
             return False, f"{key} {v.get(key)!r} is not three strict numbers x,y,z"
+        vals3 = [float(x) for x in v[key].split(",")]
+        if any(abs(x) > bound for x in vals3):
+            return False, f"{key} {v[key]} outside named bound +/-{bound} per axis"
     try: lens = float(v.get("lens_mm", ""))
     except Exception: return False, "lens_mm not a number"
-    if not 10 <= lens <= 300: return False, f"lens_mm {lens} outside 10..300"
+    import math as _m
+    if not _m.isfinite(lens) or not 10 <= lens <= 300: return False, f"lens_mm {lens} outside 10..300"
     if not re.match(r"^[A-Za-z][\w.-]*$", v.get("camera", "")):
         return False, f"camera {v.get('camera')!r} is not a plain object name"
-    return True, f"{n} lights {types} energies {raw_e}, camera pos/rot strict"
+    return True, f"{n} lights {types} energies {raw_e}, camera pos/rot bounded, {v['render_engine']} samples {smp} {v['color_management']}"
 
-def note(path, instance, keys, words=None, equal=None, source_host_from=None, fit_from=None):
+def blend_header(path):
+    # BL-LIGHT-CAMERA r6: head grep BLENDER refused a gzip blend (exit 1)
+    # while blend_file accepts compressed blends. Header-only proof until
+    # blend_checks readback lands (the type stays HELD on that plan job):
+    # BLENDER magic or gzip/zstd compression, non-trivial size.
+    if not os.path.isfile(path): return False, f"missing {path}"
+    raw = open(path, "rb").read(16)
+    if os.path.getsize(path) < 1024: return False, f"{path} too small to be a blend ({os.path.getsize(path)} bytes)"
+    if raw[:7] == b"BLENDER" or raw[:2] == b"\x1f\x8b" or raw[:4] == b"\x28\xb5\x2f\xfd":
+        return True, "blend header (plain or compressed) ok; object readback is the HELD blend_checks gate"
+    return False, "not a .blend (no BLENDER header, not gzip/zstd-compressed)"
+
+def note(path, instance, keys, words=None, equal=None, source_host_from=None, fit_from=None, no_failed=False):
     # Noema r3-r5 (IMG-FIND, VID-EDIT, VID-BLENDER-RENDER): a one-letter or whitespace note passed.
     if not os.path.isfile(path) or os.path.getsize(path) == 0: return False, f"missing or empty {path}"
     dup = _dup_key(path)
@@ -831,6 +876,10 @@ def note(path, instance, keys, words=None, equal=None, source_host_from=None, fi
         if not x or x.lower() in ("null", "none", "todo", "tbd", "?", "x"): return False, f"note key {k} empty"
     for k, n in (words or []):
         if distinct_words(v.get(k, "")) < n: return False, f"note {k} has fewer than {n} distinct words"
+    # BL-LIGHT-CAMERA r6: result "FAILED nothing lit at all" passed a submit
+    # note; --no-failed refuses a FAILED/FAIL result on a success submit.
+    if no_failed and re.match(r"(?i)(failed|fail|error|blocked)\b", v.get("result", "").strip()):
+        return False, f"note result {v.get('result')!r} reports failure on a submit note"
     # Noema AUD-MUSIC-FIND r3: a note naming a different asset and a wrong
     # source_host passed, because note values were never compared with the
     # plan row or the provenance file. --equal / --source-host-from bind them.
@@ -993,7 +1042,7 @@ def selftest_fixd(t, d):
     t(edit_record_strict(er, legit, src, 10, 640, 360)[0], "fixW4b: -pix_fmt equal to source format accepted")
     # Noema BL-LIGHT-CAMERA r4: light-record planted fails
     lr = os.path.join(d, "lc.yaml")
-    open(lr, "w").write("camera: Camera\ncamera_pos: 1,0,5\ncamera_rot: 1.57,0,0\nlens_mm: 50\nlight_count: 2\nlight_types: sun,point\nlight_energies: 3,100\n")
+    open(lr, "w").write("camera: Camera\ncamera_pos: 1,0,5\ncamera_rot: 1.57,0,0\nlens_mm: 50\nlight_count: 2\nlight_types: sun,point\nlight_energies: 3,100\nrender_engine: CYCLES\nsamples: 128\ncolor_management: AgX\n")
     t(light_record(lr)[0], "fixW4b: mixed rig sun+point with energies accepted")
     for bad_rec, label in [
         ("camera: banana\ncamera_pos: 1.2.3,0,5\ncamera_rot: 0,0,0\nlens_mm: 50\nlight_count: 1\nlight_types: sun\nlight_energies: 3\n", "camera_pos 1.2.3"),
@@ -1238,6 +1287,40 @@ def selftest():
     open(dn, "w").write("instance: I-1\nresult: FAILED no candidate found\nresult: sfx found and checked ok\nasset: A1\n")
     t(not note(dn, "I-1", ["asset", "result"], [("result", 3)])[0],
       "fix2: duplicate note result keys refused, no last-wins (AUD-SFX-FIND r5)")
+    # Noema BL-LIGHT-CAMERA r6 plants
+    lc = os.path.join(d, "lc2.yaml")
+    good_lc = ("camera: Camera\ncamera_pos: 1,0,5\ncamera_rot: 1.57,0,0\nlens_mm: 50\nlight_count: 1\n"
+               "light_types: sun\nlight_energies: 3\nrender_engine: CYCLES\nsamples: 128\ncolor_management: AgX\n")
+    open(lc, "w").write(good_lc)
+    t(light_record(lc)[0], "fix2: light record with render settings accepted")
+    for bad_lc, label in [
+        (good_lc + "lens_mm: 18\n", "duplicate lens_mm"),
+        (good_lc + "score: 10\n", "maker score key"),
+        (good_lc.replace("CYCLES", "banana"), "render_engine banana"),
+        (good_lc.replace("samples: 128", "samples: -5"), "samples -5"),
+        (good_lc.replace("color_management: AgX", "color_management: banana"), "color_management banana"),
+        (good_lc.replace("camera_pos: 1,0,5", "camera_pos: -999999999,0,5"), "camera_pos -999999999"),
+        (good_lc.replace("camera_rot: 1.57,0,0", "camera_rot: 99999,0,0"), "camera_rot 99999"),
+        (good_lc.replace("light_types: sun", "light_types: sun,"), "trailing comma types"),
+        (good_lc.replace("light_energies: 3", "light_energies: 100000"), "sun energy 100000"),
+    ]:
+        open(lc, "w").write(bad_lc)
+        t(not light_record(lc)[0], f"fix2: light-record {label} refused (BL-LIGHT-CAMERA r6)")
+    open(lc, "w").write("lens_mm: nan\nlight_count: 1\n")
+    t(not record_values(lc, [("lens_mm", 10, 300)])[0], "fix2: lens_mm nan refused by record-values (BL-LIGHT-CAMERA r6)")
+    open(lc, "w").write(good_lc + "score: 10\n")
+    t(not provenance(lc, ["camera", "lens_mm"], forbid=["score", "critique"])[0],
+      "fix2: provenance --forbid score refused (BL-LIGHT-CAMERA r6)")
+    fn = os.path.join(d, "fn.md")
+    open(fn, "w").write("instance: I-1\nresult: FAILED nothing lit at all\nnext: ASSET-REGISTER\n")
+    t(not note(fn, "I-1", ["result", "next"], [("result", 3)], no_failed=True)[0],
+      "fix2: FAILED result refused on submit note (BL-LIGHT-CAMERA r6)")
+    gz = os.path.join(d, "x.blend")
+    import gzip as _gz
+    open(gz, "wb").write(_gz.compress(b"BLENDER" + os.urandom(8192)))
+    t(blend_header(gz)[0], "fix2: gzip blend accepted by blend-header (BL-LIGHT-CAMERA r6)")
+    open(gz, "wb").write(b"BLENDER plus garbage")
+    t(not blend_header(gz)[0], "fix2: BLENDER-plus-garbage small file refused by blend-header")
     selftest_fixd(t, d)
     # Ravi AUD-VOICE-TAKE r4: repeated --numeric / --pattern flags must all apply
     rv = os.path.join(d, "take.rec")
@@ -1267,7 +1350,8 @@ def main(a):
     elif cmd == "edit-record": r = edit_record(f, a[2], arg(a, "--source-dur"))
     elif cmd == "still-format": r = still_format(f)
     elif cmd == "provenance" and "--require" in a:
-        lic = arg(a, "--licences", str); r = provenance(f, arg(a, "--require", str).split(","), lic.split(",") if lic else None, arg(a, "--track", str))
+        lic = arg(a, "--licences", str); fb = arg(a, "--forbid", str)
+        r = provenance(f, arg(a, "--require", str).split(","), lic.split(",") if lic else None, arg(a, "--track", str), fb.split(",") if fb else None)
     elif cmd == "signal": r = signal(f, arg(a, "--min-db"))
     elif cmd == "leading-silence":
         r = leading_silence(f, arg(a, "--max-s"), arg(a, "--threshold-db") or -50.0, arg(a, "--relative-db"))
@@ -1310,11 +1394,12 @@ def main(a):
     elif cmd == "range-disjoint": r = range_disjoint(f, arg(a, "--dir", str))
     elif cmd == "blend-file": r = blend_file(f, arg(a, "--sha", str))
     elif cmd == "light-record": r = light_record(f)
+    elif cmd == "blend-header": r = blend_header(f)
     elif cmd == "note":
         r = note(f, arg(a, "--instance", str), [k for k in (arg(a, "--require", str) or "").split(",") if k],
                  [(x.split(":")[0], int(x.split(":")[1])) for x in (arg(a, "--words", str) or "").split(",") if x],
                  [tuple(x.split("=", 1)) for x in (arg(a, "--equal", str) or "").split(";") if x],
-                 arg(a, "--source-host-from", str), arg(a, "--fit-from", str))
+                 arg(a, "--source-host-from", str), arg(a, "--fit-from", str), "--no-failed" in a)
     else: print(__doc__); return 2
     print(("OK " if r[0] else "REFUSED ") + r[1]); return 0 if r[0] else 3
 
