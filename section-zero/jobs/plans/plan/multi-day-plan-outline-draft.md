@@ -165,3 +165,23 @@ Order follows inputs, board grows as pieces finish:
   minting, and no cron-body switch before that yes.
 
 queueR57 landing update (2026-12-15): census recomputed at head 96fb1a0b before this landing was 98 assigned, accept 90 / change 0 / stale 8 (Noema 52/52 accept; all stale Ravi-owned). QueueR57 lands seven more convergence accepts (PDF-FRESH-CHECK v9, BEAT-VISUAL-ADD v9, JSON-REVIEW v7, OPS-COMMS v8, OPS-PLAN-HOUR v9, BL-LIGHT-CAMERA v10, REV-CUT-CHECK v6 if its review accepts), leaving ASSET-PLAN v16 (held wake1808) as the last stale at that head. Recompute before quoting; bumps move stale back up. Phase 0 exit unchanged: stale 0 + change 0 + one round changing nothing, then the multi-day plan goes to Hadi for explicit consent before any lane restart, instance minting, or production.
+
+## Phase 0 exit reached (queueR58, 2026-12-15, census at head 3667c034)
+- Census recomputed from fresh git tree at head 3667c034: 98 assigned
+  types, accept 98 / change 0 / stale 0 at current versions
+  (Noema 52/52, Ravi 46/46). The last stale type, ASSET-PLAN v16,
+  was accepted in r15 by wake1808 (n-1910-wake1808); queueR57 landed
+  the other seven stale accepts (n-1910-queueR57). No duplicate review
+  was minted for ASSET-PLAN in queueR58.
+- Phase 0 exit condition from queueR54 (stale -> 0, change -> 0,
+  accept -> 98/98) is met. The catalog goal stays open (Hadi,
+  r-838/r-839): accepted set is roughly 80% of need, gap types are
+  added during planning write -> cross-review -> accept, none to fill
+  room; new holes already parked in _plan_jobs/HARDENING.md enter the
+  plan as hardening jobs, not as reopened change lines.
+- Next is planning, not production: leads co-write the multi-day plan
+  from this outline (board order, workforce, measured rates under the
+  convergence rule, standards/checker jobs, Hadi stamp points early in
+  story order), explain it plainly to Hadi with audio, and implement
+  only on his explicit yes. No lane restart, real instance minting, or
+  cron-body switch before that consent.
