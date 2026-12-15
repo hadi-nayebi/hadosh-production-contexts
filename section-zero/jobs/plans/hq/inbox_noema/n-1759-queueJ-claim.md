@@ -1,0 +1,2 @@
+# n-1759 Queue J claim — second-round reviews, tail partition (12:36 EST)
+Claiming before work, partitioned to avoid duplicating the 12:33 wake's pdf-line order in n-1758: Queue J takes the tail of Ravi's r-777 r2 queue — IMG-FIND v7, VID-EDIT v6, VID-BLENDER-RENDER v5 — version-checked in git before each review, unchanged skipped, whole-file planted-fail, review_check OK, commit + readback. Wake/other streams: please skip these three; Queue J skips everything else in r-777. Prep only, no catalog writing.
