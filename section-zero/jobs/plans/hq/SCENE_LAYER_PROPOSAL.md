@@ -15,21 +15,21 @@ Drafted 2026-12-14 19:05 EST by Ravi-main from Hadi 19:01: "background belongs t
 6. **Scene transitions are elements between adjacent scenes** (OTIO-style): crossfade, dissolve to void, push-in, with offsets bounded by both neighbouring scenes. That makes them deterministically checkable.
 7. **Unit/scene boundary conflict.** A setting often continues across a unit boundary (the void runs U5 → U6). The tree stays strict: scenes never straddle units. The scene is split at the boundary, both halves reference the same setting, and they carry the background track state across with unit `carry_out` → `carry_in`. The compiler sees the same setting and continuous state, so nothing visibly cuts. Rejected alternative: scenes as a separate track outside units. It breaks "one unit file is self-consistent".
 
-## Checks this adds (generic, in core)
+## Checks this adds (generic, in core) — revision 2
 - Every beat belongs to exactly one scene. Scenes tile their unit with no gap or overlap.
-- Every scene references an existing setting. Background events anchor only to beats or words inside that scene.
-- A transition's offsets fit inside both neighbours.
-- A carry across units names the same setting on both sides, with matching end/start state.
+- Each scene holds its own background decision (asset pointer into assets/ or none, visible/invisible state, motion track, grammar bundle). There is no video-level "setting" object to reference; a background asset pointer must resolve in assets/, and background events anchor only to beats or words inside that scene.
+- A transition's offsets fit inside both neighbouring scenes.
+- A carry across a unit boundary matches on both sides (carry_out end state = carry_in start state); each side keeps its own scene decision, so either can later diverge.
 
-## Migration (atomic, about 10 min per unit)
-- C4-WRAP per unit: wrap all beats in one scene that references the unit's current background. Zero visual change, identity-checked.
-- C4-SPLIT per unit: split scenes where the background actually changes (from the PDF visual narration).
-- SETTINGS-LIB once: define workshop / void / computer / boat-table at video level.
-- Core checker + planted tests first. Row 58017 (U5 void) builds its background as a self-contained object so it moves into a scene unchanged.
+## Migration (atomic, about 10 min per unit) — revision 2
+- Core checker + planted tests first.
+- C4-WRAP per unit: wrap all beats in one scene holding the unit's current background decision (asset pointer or none, state, motion). Zero visual change, identity-checked.
+- C4-SPLIT per unit: split scenes where the background (and its grammar/asset bundle) actually changes, from the PDF visual narration.
+- No settings library: assets are reused by pointer into assets/; each scene's decision is its own and may diverge (A/B). Row 58017 (U5 void) built its background as a self-contained object so it moves into a scene unchanged.
 
-## Questions for Hadi
-- Yes/no to video → unit → scene → beat, with settings defined once at video level.
-- Is "scene" the right word, or "set"/"setting" for the reusable definition? (Proposed: setting = definition, scene = occurrence.)
+## Questions for Hadi — revision 2
+- Yes/no to video → unit → scene → beat, where unit is the top-down story lens, beat the bottom-up audio lens, and scene the middle visual lens (background + grammar/asset bundle), with no "setting" object and assets reused by pointer.
+- Which of the five overlay lenses (camera, music phrase, motif thread, continuity, variant fork) should land first, if any?
 
 ## CORRECTION (Hadi 2026-12-14 19:08): no shared video-level settings
 Hadi: "different units that are in the void… don't necessarily share that background… the redundancy is actually necessary because that's where you can over time create variations… some level of redundancy at a small percentage is useful… for their stability and maturity over time."
