@@ -115,7 +115,44 @@ def read_inst(path):
     if not m:
         raise ValueError(f"{path}: no front matter")
     import yaml
-    return yaml.safe_load(m.group(1)) or {}
+    # Noema AB-BUILD r10: duplicate YAML keys were last-wins, hiding a
+    # CANCELLED lifecycle / evil objective / base+other-fork target_files
+    # behind later DONE / honest values. Strict loader refuses duplicate
+    # keys at any level, block and flow-mapping alike.
+    class StrictLoader(yaml.SafeLoader):
+        pass
+    def _strict_mapping(loader, node, deep=False):
+        loader.flatten_mapping(node)
+        seen = []
+        for key_node, _value_node in node.value:
+            key = loader.construct_object(key_node, deep=deep)
+            if key in seen:
+                raise ValueError(f"{path}: duplicate YAML key {key!r} "
+                                 "in front matter (last-wins refused)")
+            seen.append(key)
+        return yaml.SafeLoader.construct_mapping(loader, node, deep=deep)
+    StrictLoader.add_constructor(
+        yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, _strict_mapping)
+    try:
+        return yaml.load(m.group(1), Loader=StrictLoader) or {}
+    except ValueError:
+        raise
+    except yaml.YAMLError as e:
+        raise ValueError(f"{path}: bad front matter YAML: {e}") from e
+
+
+def canon_paths(path, anchors=()):
+    """Canonical resolved spellings of a path (Noema AB-BUILD r10).
+    Absolute paths resolve through symlinks; a relative spelling also
+    resolves against the directories of the known files it could name
+    (base/forks), so `base.json`, `./base.json` and a symlink to the
+    base all compare equal to the base, not just its absolute spelling."""
+    out = {os.path.realpath(os.path.abspath(path))}
+    if not os.path.isabs(path):
+        for anchor in anchors:
+            out.add(os.path.realpath(os.path.join(
+                os.path.dirname(os.path.abspath(anchor)), path)))
+    return out
 
 
 def cmd_build(a):
@@ -155,8 +192,11 @@ def cmd_build(a):
     digest = file_sha(a["base_file"])
     if digest != a["base_sha256"]:
         return refuse(f"base file changed: sha256 {digest[:12]} != {a['base_sha256'][:12]}")
-    kids = [fm for fm in (read_inst(p) for p in sorted(glob.glob(os.path.join(INST, "*.md"))))
-            if fm.get("parent_instance") == a["instance"]]
+    try:
+        kids = [fm for fm in (read_inst(p) for p in sorted(glob.glob(os.path.join(INST, "*.md"))))
+                if fm.get("parent_instance") == a["instance"]]
+    except ValueError as e:
+        return refuse(str(e))
     if len(kids) != len(variants):
         return refuse(f"{len(kids)} AB-FORK children for {len(variants)} spec variants")
     seen, child_of = [], {}
@@ -194,18 +234,25 @@ def cmd_build(a):
     for row in record["variants"]:
         v, fork = row["variant"], row["fork"]
         targets = [str(t) for t in (child_of[v].get("target_files") or [])]
-        if fork not in targets:
+        # Noema AB-BUILD r10: compare by canonical resolved path, not
+        # normpath string — relative `base.json` / `fork-<other>.json`,
+        # `./base.json` and a symlink-to-base target all exited 0 while
+        # the same targets spelled absolute exited 3.
+        anchors = [a["base_file"]] + forks
+        target_canons = set()
+        for t in targets:
+            target_canons |= canon_paths(t, anchors)
+        if not (canon_paths(fork) & target_canons):
             return refuse(f"variant {v}: fork {fork!r} is not in AB-FORK child "
                           f"{child_of[v].get('instance_id')} target_files {targets}")
         # Noema AB-BUILD r9: both children naming both forks plus the
         # base in target_files passed; each child is scoped to its own
         # fork only, never the base or another variant's fork.
-        norm_targets = {os.path.normpath(t) for t in targets}
-        if os.path.normpath(a["base_file"]) in norm_targets:
+        if canon_paths(a["base_file"]) & target_canons:
             return refuse(f"variant {v}: AB-FORK child target_files name the "
                           f"base file {a['base_file']!r}")
         for other in forks:
-            if other != fork and os.path.normpath(other) in norm_targets:
+            if other != fork and canon_paths(other) & target_canons:
                 return refuse(f"variant {v}: AB-FORK child target_files name "
                               f"another variant's fork {other!r}")
         if not os.path.isfile(fork):
@@ -217,6 +264,14 @@ def cmd_build(a):
             sr = load_json(sr_path)
         except ValueError as e:
             return refuse(str(e))
+        # Noema AB-BUILD r10: extra winner/banana keys on a score record
+        # exited 0; its shape is exact like the build record's (r9).
+        if not isinstance(sr, dict) or set(sr) != {"variant", "fork",
+                "fork_sha256", "score", "scorer"}:
+            return refuse(f"variant {v}: score record keys "
+                          f"{sorted(sr) if isinstance(sr, dict) else sr!r} != "
+                          "['fork', 'fork_sha256', 'score', 'scorer', 'variant'] "
+                          "(extra keys refused)")
         if sr.get("variant") != v or sr.get("fork") != fork:
             return refuse(f"variant {v}: score record names {sr.get('variant')!r}/{sr.get('fork')!r}")
         if sr.get("fork_sha256") != file_sha(fork):
@@ -293,10 +348,23 @@ def cmd_pick(a):
     if len(set(svariants)) != len(svariants) or set(svariants) != set(scores):
         return refuse(f"spec variants {svariants} are not a duplicate-free set "
                       f"exactly equal to build variants {sorted(scores)}")
+    # Noema AB-PICK r10: extra actual_winner/banana keys sealed; the
+    # pick record shape is exact (rule_evidence the only optional key).
+    if not isinstance(record, dict) or set(record) not in (
+            {"winner", "losers", "scores", "rule", "hadi_ref"},
+            {"winner", "losers", "scores", "rule", "hadi_ref",
+             "rule_evidence"}):
+        return refuse(f"pick record keys {sorted(record) if isinstance(record, dict) else record!r} "
+                      "are not exactly winner/losers/scores/rule/hadi_ref "
+                      "plus optional rule_evidence (extra keys refused)")
     winner, losers = record.get("winner"), record.get("losers")
     if not isinstance(winner, str) or winner not in scores:
         return refuse(f"winner {winner!r} is not a build-record variant")
-    if (not isinstance(losers, list) or len(set(losers)) != len(losers)
+    # Noema AB-PICK r10: losers as a nested list crashed exit 1
+    # (unhashable) instead of a named refusal; validate strings first.
+    if (not isinstance(losers, list)
+            or any(not isinstance(x, str) for x in losers)
+            or len(set(losers)) != len(losers)
             or set(losers) | {winner} != set(scores) or winner in losers):
         return refuse(f"winner+losers {winner}+{losers} do not partition {sorted(scores)}")
     # Noema AB-PICK r9: scores {"A": true} sealed against build score 1
@@ -314,7 +382,10 @@ def cmd_pick(a):
     # A pure rule is "highest score"; anything more ("highest score unless
     # cost doubles") is qualified and must carry evidence addressing it
     # (Noema r3: the qualifier was silently ignored, plain highest applied).
-    pure = re.match(r"\s*(highest|max|lowest|min)(\s+([A-Za-z][\w-]*))?\s*\.?\s*$", rule, re.I)
+    # Noema AB-PICK r10: "highest score!"/"highest score," became a
+    # qualified rule with zero qualifier words, so a non-highest winner
+    # sealed on pair citations alone. Trailing punctuation only is pure.
+    pure = re.match(r"\s*(highest|max|lowest|min)(\s+([A-Za-z][\w-]*))?[\s.!?,;:'\")\]]*$", rule, re.I)
     if pure and pure.group(3):
         # Noema AB-PICK r5: "highest banana" recomputed as highest score.
         metric = str(spec.get("metric") or "")
@@ -349,13 +420,29 @@ def cmd_pick(a):
                 "if", "when", "but", "must", "not", "no", "never", "highest",
                 "lowest", "max", "min", "best", "worst", "score", "metric",
                 "value", str(spec.get("metric") or "").lower()}
+        # Noema AB-PICK r10: qualifier words of length <=2 were dropped,
+        # so "highest score but not B" / "unless A" sealed with the
+        # exclusion never addressed. Short words (incl. variant names)
+        # count; a variant-score pair citation alone does not address
+        # one, so strip the citations before checking.
         qwords = []
         for w in re.findall(r"[A-Za-z][\w-]*", rule.lower()):
-            if w not in stop and len(w) > 2 and w not in qwords:
+            # a variant named "A" is a qualifier word, not the article
+            if (w not in stop or w in {v.lower() for v in scores}) \
+                    and w not in qwords:
                 qwords.append(w)
+        ev_qual = ev
+        for v, sc in scores.items():
+            forms = {str(sc), str(int(sc)) if float(sc).is_integer() else str(sc)}
+            for f in forms:
+                ev_qual = re.sub(
+                    r"(?<![\w-])" + re.escape(v) + r"(?![\w-])"
+                    r"(?:\s*(?:=|:|score|metric|value))*\s*"
+                    r"(?<![\w.])" + re.escape(f) + r"(?![\w.])",
+                    " ", ev_qual)
         unaddressed = [w for w in qwords
                        if not re.search(r"(?<![\w-])" + re.escape(w) +
-                                        r"(?![\w-])", ev.lower())]
+                                        r"(?![\w-])", ev_qual.lower())]
         if unaddressed:
             return refuse(f"rule_evidence does not address every qualifier "
                           f"word of rule {rule!r}: missing {unaddressed}")
@@ -371,6 +458,11 @@ def cmd_pick(a):
         verdict = load_json(a["verdict_record"])
     except ValueError as e:
         return refuse(str(e))
+    # Noema AB-PICK r10: a verdict carrying extra loser/banana keys
+    # sealed; the verdict record shape is exact.
+    if not isinstance(verdict, dict) or set(verdict) != {"hadi_ref", "winner", "writer"}:
+        return refuse(f"verdict record keys {sorted(verdict) if isinstance(verdict, dict) else verdict!r} "
+                      "are not exactly hadi_ref/winner/writer (extra keys refused)")
     if verdict.get("hadi_ref") != ref:
         return refuse(f"verdict record hadi_ref {verdict.get('hadi_ref')!r} != pick hadi_ref "
                       f"{ref!r} (no recorded Hadi verdict for this ref)")
@@ -402,6 +494,31 @@ def cmd_note(a):
              else {"instance", "variant_count", "result"})
     vals = {}
     for line in txt.splitlines():
+        # Noema AB-PICK r10: heading/table/checkbox/bullet/bold/
+        # blockquote/equals-sign/hyphenated bound-key lines beside the
+        # canonical line were ignored while a human sees a second
+        # winner/ref/result; any status/verdict FAILED line likewise.
+        # Strip markdown decoration, then a line starting with a bound
+        # (or status/verdict) key must be the exact canonical form.
+        norm = line.strip()
+        for _ in range(6):
+            stripped = re.sub(r"^(?:>+\s*|#{1,6}\s+|[-*+]\s+|\[[ xX]\]\s+|\|\s*|\*\*|__)", "", norm)
+            if stripped == norm:
+                break
+            norm = stripped.strip()
+        km = re.match(r"\**([A-Za-z][A-Za-z_-]*)\**\s*(?:[:=|]|\s)\s*(.*)$", norm)
+        if km:
+            nkey = km.group(1).lower().replace("-", "_")
+            if nkey in ("status", "verdict", "lifecycle") and re.search(
+                    r"(?i)\b(failed|fail|failure)\b", km.group(2)):
+                return refuse(f"note line {line.strip()!r} reports "
+                              f"{nkey} FAILED on a submit note")
+            canonical = re.match(r"^([a-z_][\w]*):\s*(.*?)\s*$", line)
+            if nkey in bound | {"winner", "hadi_ref", "variant_count"} and not (
+                    canonical and canonical.group(1) == nkey and nkey in bound):
+                return refuse(f"note line {line.strip()!r} repeats bound key "
+                              f"{nkey} in non-canonical form "
+                              "(contradictory duplicates refused)")
         m = re.match(r"^(\s*)([A-Za-z_][\w]*)(\s*):\s*(.*?)\s*$", line)
         if m:
             indent, key, gap = m.group(1), m.group(2), m.group(3)
@@ -438,6 +555,17 @@ def cmd_note(a):
     if re.search(r"(?i)\b(failed|fail|failure|failing|error|blocked|"
                  r"unsuccessful)\b|\bnothing\s+(was\s+)?(built|done)\b", result):
         return refuse(f"note result {result!r} reports failure on a submit note")
+    # Noema AB-PICK r10: "result: not picked not chosen not done"
+    # passed the positive-word gate; a negated positive refuses.
+    _words = re.findall(r"[a-z']+", result.lower())
+    _pos = {"built", "scored", "done", "completed", "complete",
+            "submitted", "picked", "chosen", "generated", "created",
+            "written", "ready", "passed", "ok"}
+    if any(w in ("not", "never", "no") or w.endswith("n't")
+           for i, w in enumerate(_words)
+           if _pos & set(_words[i + 1:i + 3])):
+        return refuse(f"note result {result!r} negates its positive "
+                      "result word on a submit note")
     if a.get("no_failed"):
         if not re.search(r"(?i)\b(built|scored|done|completed|complete|submitted|"
                          r"picked|chosen|generated|created|written|ready|passed|ok)\b",
@@ -802,11 +930,147 @@ def selftest():
                                   "result: winner picked by rule\n" + dup)
             check(f"capitalised/indented duplicate {dup.strip()!r} refused (r9)",
                   cmd_note({"note": note, "instance": "P1", "record": pp}), 3)
+        # Noema AB-PICK r10 planted: pure-rule trailing punctuation,
+        # short qualifier words, extra pick/verdict keys, unhashable
+        # losers, markdown-form duplicate bound keys, status/verdict
+        # FAILED, negated positive result.
+        json.dump(spec, open(sp, "w")); json.dump(rec, open(rp, "w"))
+        json.dump({"hadi_ref": "msg-12345678", "winner": "A",
+                   "writer": "lead-ravi"}, open(vp, "w"))
+        for rule10 in ("highest score!", "highest score,",
+                       "highest score but not B",
+                       "highest score unless A"):
+            json.dump(dict(spec, decision_rule=rule10), open(sp, "w"))
+            q = dict(pick, rule=rule10, winner="A", losers=["B", "C"],
+                     rule_evidence="A 10 B 30 C 20")
+            json.dump(q, open(pp, "w"))
+            check(f"rule {rule10!r} non-highest/unaddressed refused (r10)",
+                  cmd_pick(dict(p9, spec_sha256=file_sha(sp),
+                                build_sha256=file_sha(rp),
+                                verdict_sha256=file_sha(vp))), 3)
+        json.dump(dict(spec, decision_rule="highest score but not B"),
+                  open(sp, "w"))
+        q = dict(pick, rule="highest score but not B", winner="A",
+                 losers=["B", "C"],
+                 rule_evidence="A 10 B 30 C 20; B excluded by the rule")
+        json.dump(q, open(pp, "w"))
+        check("short qualifier addressed beyond citations accepted (r10)",
+              cmd_pick(dict(p9, spec_sha256=file_sha(sp),
+                            build_sha256=file_sha(rp),
+                            verdict_sha256=file_sha(vp))), 0)
+        json.dump(dict(spec, decision_rule="highest score!"), open(sp, "w"))
+        json.dump({"hadi_ref": "msg-12345678", "winner": "B",
+                   "writer": "lead-ravi"}, open(vp, "w"))
+        q = dict(pick, rule="highest score!")
+        json.dump(q, open(pp, "w"))
+        check("pure rule trailing punctuation honest winner accepted (r10)",
+              cmd_pick(dict(p9, spec_sha256=file_sha(sp),
+                            build_sha256=file_sha(rp),
+                            verdict_sha256=file_sha(vp))), 0)
+        json.dump(spec, open(sp, "w")); json.dump(pick, open(pp, "w"))
+        p10 = dict(p9, spec_sha256=file_sha(sp),
+                   build_sha256=file_sha(rp), verdict_sha256=file_sha(vp))
+        for mut10 in ({"actual_winner": "A"}, {"banana": 1},
+                      {"losers": [["A"], "C"]}, {"losers": [True, "C"]}):
+            q = dict(pick); q.update(mut10); json.dump(q, open(pp, "w"))
+            check(f"pick {mut10} refused exit 3 (r10)", cmd_pick(p10), 3)
+        json.dump(pick, open(pp, "w"))
+        for vextra in ({"loser": "A"}, {"banana": 1}):
+            vd = {"hadi_ref": "msg-12345678", "winner": "B",
+                  "writer": "lead-ravi"}; vd.update(vextra)
+            json.dump(vd, open(vp, "w"))
+            check(f"verdict extra {vextra} refused (r10)",
+                  cmd_pick(dict(p10, verdict_sha256=file_sha(vp))), 3)
+        json.dump({"hadi_ref": "msg-12345678", "winner": "B",
+                   "writer": "lead-ravi"}, open(vp, "w"))
+        check("honest pick still accepted (r10)",
+              cmd_pick(dict(p10, verdict_sha256=file_sha(vp))), 0)
+        for dup10 in ("# winner: A\n", "| winner | A |\n",
+                      "- [ ] winner: A\n", "- winner: A\n",
+                      "**winner:** A\n", "**winner**: A\n",
+                      "> winner: A\n", "winner = A\n",
+                      "hadi-ref: msg-99999999\n", "status: FAILED\n",
+                      "verdict: FAILED\n", "# result: FAILED pick\n",
+                      "# winner A\n"):
+            open(note, "w").write("instance: P1\nwinner: B\n"
+                                  "hadi_ref: msg-12345678\n"
+                                  "result: winner picked by rule\n" + dup10)
+            check(f"markdown duplicate {dup10.strip()!r} refused (r10)",
+                  cmd_note({"note": note, "instance": "P1", "record": pp,
+                            "no_failed": "1"}), 3)
+        open(note, "w").write("instance: P1\nwinner: B\n"
+                              "hadi_ref: msg-12345678\n"
+                              "result: not picked not chosen not done\n")
+        check("negated positive result refused (r10)",
+              cmd_note({"note": note, "instance": "P1", "record": pp,
+                        "no_failed": "1"}), 3)
         open(note, "w").write("instance: P1\nwinner: B\n"
                               "hadi_ref: msg-12345678\n"
                               "result: winner picked by rule\n")
         check("honest pick note accepted --no-failed (r9)",
               cmd_note({"note": note, "instance": "P1", "record": pp,
+                        "no_failed": "1"}), 0)
+        # Noema AB-BUILD r10 planted: duplicate YAML keys in a child
+        # (block and flow), relative/./symlink target spellings naming
+        # base or another fork, extra score-record keys, markdown-form
+        # contradictory note lines, lifecycle FAILED, negated result.
+        json.dump(spec, open(sp, "w")); json.dump(rec, open(rp, "w"))
+        for i, v in enumerate("ABC"):
+            kid(i, v)
+        check("honest build accepted (r10)", cmd_build(b), 0)
+        fork_a = os.path.join(d, "fork-A.json")
+        open(os.path.join(INST, "K0.md"), "w").write(
+            "---\ninstance_id: K0\ntype_id: AB-FORK\nlifecycle: CANCELLED\n"
+            "lifecycle: DONE\nparent_instance: P1\n"
+            "objective: \"variant: evil\"\nobjective: \"variant: A\"\n"
+            f"target_files: ['{base}', '{os.path.join(d, 'fork-B.json')}']\n"
+            f"target_files: ['{fork_a}']\n---\n")
+        check("duplicate YAML keys block refused (r10)", cmd_build(b), 3)
+        open(os.path.join(INST, "K0.md"), "w").write(
+            "---\n{instance_id: K0, type_id: AB-FORK, lifecycle: CANCELLED, "
+            "lifecycle: DONE, parent_instance: P1, "
+            f"objective: 'variant: A', target_files: ['{fork_a}']}}\n---\n")
+        check("duplicate YAML keys flow refused (r10)", cmd_build(b), 3)
+        link = os.path.join(d, "link-to-base.json")
+        if not os.path.lexists(link):
+            os.symlink(base, link)
+        for extra_t in ("base.json", "./base.json", "fork-B.json", link):
+            open(os.path.join(INST, "K0.md"), "w").write(
+                "---\ninstance_id: K0\ntype_id: AB-FORK\nlifecycle: DONE\n"
+                "parent_instance: P1\nobjective: \"variant: A\"\n"
+                f"target_files: ['{fork_a}', '{extra_t}']\n---\n")
+            check(f"child target {extra_t!r} naming base/other fork refused (r10)",
+                  cmd_build(b), 3)
+        kid(0, "A")
+        sra = os.path.join(d, "score-A.json"); sra_orig = open(sra).read()
+        srj = json.loads(sra_orig); srj["winner"] = "A"; srj["banana"] = 1
+        json.dump(srj, open(sra, "w"))
+        check("score record extra winner/banana keys refused (r10)",
+              cmd_build(b), 3)
+        open(sra, "w").write(sra_orig)
+        check("honest build accepted again (r10)", cmd_build(b), 0)
+        for dup10 in ("# result FAILED\n", "| variant_count | 99 |\n",
+                      "- [ ] result: FAILED\n", "variant-count: 99\n",
+                      "- result: FAILED\n", "**result:** FAILED\n",
+                      "> result: FAILED\n", "result = FAILED\n",
+                      "# variant_count 99\n", "status: FAILED\n",
+                      "verdict: FAILED\n", "lifecycle: FAILED\n",
+                      "Winner: A\n"):
+            open(note, "w").write("instance: P1\nvariant_count: 3\n"
+                                  "result: three variants built scored\n"
+                                  + dup10)
+            check(f"build note duplicate {dup10.strip()!r} refused (r10)",
+                  cmd_note({"note": note, "instance": "P1", "record": rp,
+                            "no_failed": "1"}), 3)
+        open(note, "w").write("instance: P1\nvariant_count: 3\n"
+                              "result: not built not scored not done\n")
+        check("negated build result refused (r10)",
+              cmd_note({"note": note, "instance": "P1", "record": rp,
+                        "no_failed": "1"}), 3)
+        open(note, "w").write("instance: P1\nvariant_count: 3\n"
+                              "result: three variants built scored\n")
+        check("honest build note accepted (r10)",
+              cmd_note({"note": note, "instance": "P1", "record": rp,
                         "no_failed": "1"}), 0)
     print(f"ab_checks selftest {ok}/{total}")
     return 0 if ok == total else 1

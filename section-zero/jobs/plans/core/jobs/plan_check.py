@@ -36,8 +36,10 @@ MEDIA = {"audio", "image", "video", "blender", "motion", "data"}
 PRODUCERS = {  # explicit whitelist per medium (Noema ASSET-PLAN r3):
     # only asset-group producing types; plan/pack/register/review types
     # and every other group are refused, never passed by unknown prefix.
-    "audio": {"AUD-VOICE-TAKE", "AUD-WORD-ONSETS", "AUD-MUSIC-FIND",
-              "AUD-SFX-FIND", "AUD-EDIT"},
+    # r12: AUD-VOICE-TAKE/AUD-WORD-ONSETS removed -- ASSET-PACK refuses
+    # them (UNIT-AUDIO-PASS owns voice/onsets), so a plan row naming one
+    # could never be packed (broken edge plan->pack).
+    "audio": {"AUD-MUSIC-FIND", "AUD-SFX-FIND", "AUD-EDIT"},
     "image": {"IMG-GENERATE", "IMG-EDIT", "IMG-FIND", "BL-STILL"},
     "video": {"VID-BLENDER-RENDER", "VID-FIND", "VID-EDIT"},
     "blender": {"BL-MODEL", "BL-MATERIAL", "BL-LIGHT-CAMERA",
@@ -47,7 +49,7 @@ PRODUCERS = {  # explicit whitelist per medium (Noema ASSET-PLAN r3):
 NON_TYPES = {"TEMPLATE", "ASSIGNMENT", "README", "LIFECYCLE"}
 CITE = re.compile(r"^(p[1-9]\d*\.[1-9]\d*|cue:[A-Za-z0-9_.-]+)$")  # canonical: p3.2, never p03.02
 ROW_KEYS = {"id", "medium", "role", "cite", "producer", "reuse", "depends", "occurrence"}
-MODIFIERS = {"AUD-WORD-ONSETS", "BL-MATERIAL", "BL-LIGHT-CAMERA", "BL-ANIMATE", "VID-EDIT", "MG-RIG"}
+MODIFIERS = {"BL-MATERIAL", "BL-LIGHT-CAMERA", "BL-ANIMATE", "VID-EDIT", "MG-RIG"}
 def norm_role(x): return " ".join(str(x).strip().casefold().split())
 
 
@@ -96,7 +98,7 @@ def check(plan, registry, catalog_ids, expect=None, bounds=None):
         if a["id"] in reg:
             return f"duplicate registry id: {a['id']}"
         reg[a["id"]] = a
-    seen, seen_cites = set(), set()
+    seen, seen_cites, base_occs = set(), set(), {}
     for r in rows:
         if not isinstance(r, dict):
             return "asset row is not an object"
@@ -131,6 +133,15 @@ def check(plan, registry, catalog_ids, expect=None, bounds=None):
         if key in seen_cites:
             return f"{rid}: duplicate cite+role+medium+occurrence row {key} (repeated identical elements need distinct occurrence)"
         seen_cites.add(key)
+        # r12: identical rows distinguished only by occurrence null vs 1
+        # passed; null counts as no occurrence, so every repeated
+        # cite+role+medium row needs its own positive-integer occurrence.
+        base = key[:3]
+        if base in base_occs and (occ is None or None in base_occs[base]):
+            return (f"{rid}: repeated identical cite+role+medium row {base} "
+                    "needs a distinct positive-integer occurrence on every "
+                    "such row (occurrence null counts as no occurrence)")
+        base_occs.setdefault(base, []).append(occ)
         prod, reuse = r.get("producer"), r.get("reuse")
         if prod is not None and not isinstance(prod, str):
             return f"{rid}: producer is not a string"
@@ -382,7 +393,13 @@ def selftest():
                               capture_output=True, text=True).stdout.strip()
     root = commit("root"); commit("mid1"); head = commit("head")
     job = os.path.join(d, "job.md")
-    def write_job(head_sha, by='"w"', at='"2026-12-15T10:00:00-05:00"', body=""):
+    def write_job(head_sha, by='"w"', at=None, body=""):
+        # r12: claimed_at must not predate the claimed_head commit, so the
+        # honest fixture stamps now (after the head commit), never a fixed
+        # past time.
+        if at is None:
+            at = '"' + datetime.datetime.now(
+                datetime.timezone.utc).isoformat() + '"'
         open(job, "w").write(f'---\nclaimed_by: {by}\nclaimed_at: {at}\n'
                              f'claimed_head: "{head_sha}"\n---\n{body}')
     def commit_job(msg):
@@ -401,7 +418,8 @@ def selftest():
     open(job, "w").write('---\nclaimed_by: "w"\n---\n')
     t(claimed_head_error(job, head) is not None,
       "claimed_head missing from job file refused (r8)")
-    open(job, "w").write(f"---\nclaimed_by: w\nclaimed_at: 2026-12-15T10:00:00-05:00\nclaimed_head: {head}\nclaimed_head: {head}\n---\n")
+    _now = datetime.datetime.now(datetime.timezone.utc).isoformat()
+    open(job, "w").write(f"---\nclaimed_by: w\nclaimed_at: {_now}\nclaimed_head: {head}\nclaimed_head: {head}\n---\n")
     t(claimed_head_error(job, head) is not None,
       "duplicate claimed_head lines refused (r8)")
     # r10 plants: stale ancestor (root, claim commit parent is head)
@@ -409,7 +427,7 @@ def selftest():
     t(claimed_head_error(job, root) is not None,
       "stale root ancestor claimed_head refused (r10)")
     # body-line claimed_head (front matter has none)
-    open(job, "w").write(f'---\nclaimed_by: "w"\nclaimed_at: "2026-12-15T10:00:00-05:00"\n---\nclaimed_head: "{head}"\n')
+    open(job, "w").write(f'---\nclaimed_by: "w"\nclaimed_at: "{_now}"\n---\nclaimed_head: "{head}"\n')
     t(claimed_head_error(job, head) is not None,
       "body-line claimed_head refused, front matter only (r10)")
     write_job(head, by='" "', at='" "')
@@ -462,7 +480,9 @@ def selftest():
     t(beat_ids_error(tr2, {"B001", "FAKE99"}) is not None,
       "mint-invented beat FAKE99 absent from transcript refused (r10)")
     stdf = os.path.join(d, "std.json")
-    open(stdf, "w").write(json.dumps({"visual": [{"key": "panels_per_page", "value": 4}]}))
+    open(stdf, "w").write(json.dumps({
+        "visual": [{"key": "panels_per_page", "value": 4}],
+        "audio": [{"id": "A3"}], "structure": [{"id": "S1"}]}))
     t(panels_error(stdf, 4) is None, "panels_per_page equals standards value accepted (r10)")
     t(panels_error(stdf, 999) is not None,
       "inflated panels_per_page 999 vs standards refused (r10)")
@@ -507,8 +527,84 @@ def selftest():
       "main missing standards file refused (r11)")
     t(main(argv[:-4] + argv[-2:]) == 3,
       "main without --standards-file refused (r11)")
-    print(f"plan_check selftest {ok}/83")
-    return 0 if ok == 83 else 3
+    # r12 plants: panels group shape / exactly-once-visual, distinct
+    # Kids leaves, unresolved Kids, claimed_at predating head, heading /
+    # capitalised / indented bound lines, occurrence null, AUD producers.
+    for body, label in [
+        ({"structure": [{"key": "panels_per_page", "value": 4}],
+          "visual": [{"id": "V1"}], "audio": [{"id": "A3"}]},
+         "structure-only panels_per_page refused (r12)"),
+        ({"banana": [{"key": "panels_per_page", "value": 4}],
+          "visual": [{"id": "V1"}], "audio": [{"id": "A3"}],
+          "structure": [{"id": "S1"}]},
+         "banana-group panels_per_page refused (r12)"),
+        ({"visual": [{"key": "panels_per_page", "value": 4}],
+          "structure": [{"key": "panels_per_page", "value": 4}],
+          "audio": [{"id": "A3"}]},
+         "duplicate same-value visual+structure panels refused (r12)"),
+        ({"visual": "banana", "audio": 123, "structure": True,
+          "nested": {"panels_per_page": 4}},
+         "scalar groups + nested panels_per_page refused (r12)"),
+        ({"visual": [{"key": "panels_per_page", "value": 4}],
+          "audio": "banana", "structure": [{"id": "S1"}]},
+         "audio group not a group shape refused (r12)")]:
+        open(stdf, "w").write(json.dumps(body))
+        t(panels_error(stdf, 4) is not None, label)
+    open(stdf, "w").write(json.dumps({
+        "visual": [{"key": "panels_per_page", "value": 4}],
+        "audio": [{"id": "A3"}], "structure": [{"id": "S1"}]}))
+    t(panels_error(stdf, 4) is None,
+      "visual panels with audio/structure group shapes accepted (r12)")
+    pdfd = os.path.join(d, "dupkid.pdf")
+    open(pdfd, "wb").write(b"%PDF-1.4\n1 0 obj<</Type/Pages/Count 2/Kids[2 0 R 2 0 R]>>endobj\n"
+                           b"2 0 obj<</Type/Page>>endobj\n")
+    t(pdf_pages_error(pdfd, 2) is not None,
+      "Kids listing same page twice refused, distinct leaves only (r12)")
+    pdfu = os.path.join(d, "unresolved.pdf")
+    open(pdfu, "wb").write(b"%PDF-1.4\n1 0 obj<</Type/Pages/Count 999/Kids[2 0 R 9 0 R]>>endobj\n"
+                           b"2 0 obj<</Type/Page>>endobj\n")
+    t(pdf_pages_error(pdfu, 999) is not None
+      and pdf_pages_error(pdfu, 2) is not None,
+      "unresolved Kids ref refused, root /Count never trusted (r12)")
+    hb = commit("head for r12 claimed_at")
+    write_job(hb, at='"2020-01-01T00:00:00-05:00"'); commit_job("claim 2020")
+    t(claimed_head_error(job, hb) is not None,
+      "claimed_at 2020 inside claim commit predates head refused (r12)")
+    hb = commit("head for r12 variant lines"); write_job(hb); commit_job("claim variant")
+    with open(job) as fh:
+        _honest_job = fh.read()
+    open(job, "w").write(_honest_job.replace(
+        "---\n", "---\nClaimed_head: " + "f" * 40 +
+        "\n  claimed_by: mallory\n  claimed_at: banana\n", 1))
+    t(claimed_head_error(job, hb) is not None,
+      "capitalised Claimed_head + indented claimed_by/at refused (r12)")
+    open(job, "w").write(_honest_job)
+    t(claimed_head_error(job, hb) is None,
+      "honest claimed_head accepted after variant plant (r12)")
+    open(note, "w").write("instance: I1\nrows: 2\n# rows: 999\n"
+                          "# result: FAILED nothing planned\n"
+                          "# instance: WRONG\nresult: plan written ok\n")
+    t(note_rows(note, 2) is not None,
+      "heading # rows: 999 beside bound rows refused (r12)")
+    open(note, "w").write("instance: I1\nrows: 2\nresult: plan written ok\n")
+    t(note_rows(note, 2) is None, "honest note rows accepted after heading plant (r12)")
+    _chair = {"id": "c1", "medium": "image", "role": "chair", "cite": "p1.1",
+              "producer": "IMG-GENERATE", "occurrence": None}
+    t(check(dict(base, assets=[_chair,
+            dict(_chair, id="c2", occurrence=1)]),
+            reg, catalog_ids(d)) is not None,
+      "identical rows occurrence null vs 1 refused (r12)")
+    t(check(dict(base, assets=[dict(_chair, occurrence=1),
+            dict(_chair, id="c2")]),
+            reg, catalog_ids(d)) is not None,
+      "identical rows occurrence 1 vs null refused (r12)")
+    for prod in ("AUD-VOICE-TAKE", "AUD-WORD-ONSETS"):
+        t(check(dict(base, assets=[{"id": "r1", "medium": "audio",
+                "role": "voice", "cite": "cue:B1", "producer": prod}]),
+                reg, catalog_ids(d)) is not None,
+          f"plan row producer {prod} refused, pack never takes it (r12)")
+    print(f"plan_check selftest {ok}/100")
+    return 0 if ok == 100 else 3
 
 
 def note_rows(path, n):
@@ -519,6 +615,14 @@ def note_rows(path, n):
     rows = [x for x in lines if x.startswith("rows:")]
     if rows != [f"rows: {n}"]:
         return f"note rows line {rows!r} != exactly 'rows: {n}'"
+    # r12: a heading/capitalised/indented rows line beside the bound one
+    # ("# rows: 999") was ignored while a human reads two counts.
+    for x in lines:
+        if x == f"rows: {n}":
+            continue
+        if re.match(r"^\s*(?:#{1,6}\s+|[-*+]\s+|>\s*)?\**rows\**\s*[:=]",
+                    x, re.I):
+            return f"note carries a contradictory variant rows line {x!r}"
     return None
 
 
@@ -550,6 +654,15 @@ def _front_matter_text(text):
                 fm[m.group(1)] = None  # duplicate marker
             else:
                 fm[m.group(1)] = m.group(2).strip().strip('"').strip("'").strip()
+            continue
+        # r12: capitalised/indented/heading bound-key lines beside the
+        # bound ones (Claimed_head: <fake>, indented claimed_by: mallory)
+        # were ignored; any variant spelling of a bound key poisons it.
+        v = re.match(r"^\s*(?:#{1,6}\s+)?[\"']?"
+                     r"(claimed_by|claimed_at|claimed_head)[\"']?\s*[:=]",
+                     x, re.I)
+        if v:
+            fm[v.group(1).casefold()] = None
     return None
 
 
@@ -603,6 +716,22 @@ def claimed_head_error(path, expect):
                        expect, "HEAD"], capture_output=True).returncode:
         return (f"claimed_head {expect} is not an ancestor of HEAD in {root} "
                 "(not the head this history was claimed from)")
+    # r12: claimed_at 2020 inside the claim commit passed; it must not
+    # predate the claimed_head commit (120 s skew, as json_checks
+    # claimed-head applies).
+    head_time = subprocess.run(
+        ["git", "-C", root, "show", "-s", "--format=%cI", expect],
+        capture_output=True, text=True).stdout.strip()
+    try:
+        head_at = datetime.datetime.fromisoformat(
+            head_time.replace("Z", "+00:00"))
+        claimed_at = datetime.datetime.fromisoformat(
+            str(fm["claimed_at"]).replace("Z", "+00:00"))
+    except ValueError:
+        return f"cannot read claimed_head commit time {head_time!r}"
+    if claimed_at < head_at - datetime.timedelta(seconds=120):
+        return (f"claimed_at {fm['claimed_at']} predates the claimed_head "
+                f"commit {head_time} (claimed before that head existed)")
     rel = os.path.relpath(os.path.abspath(path), root)
     log = subprocess.run(["git", "-C", root, "log", "--reverse", "--format=%H",
                           f"-S{expect}", "--", rel], capture_output=True, text=True)
@@ -653,29 +782,51 @@ def beat_ids_error(transcript_path, beat_ids):
 
 
 def panels_error(standards_path, claimed):
-    """panels_per_page must equal the standards value (r10: inflated 999
-    widened cite bounds). Standards JSON: entries {key, value} in groups,
-    or a direct panels_per_page key; exactly one distinct value."""
+    """panels_per_page defined exactly once, in the visual group, of a
+    standards file whose named groups (visual/audio/structure, this
+    type's standards_groups) are group shapes (r12: structure-only,
+    banana-group, duplicate same-value and scalar-group files with a
+    nested panels_per_page all passed the anywhere-walk; r10: inflated
+    999 widened cite bounds). A group shape is a non-empty object or a
+    non-empty entry list of objects. Any panels_per_page definition
+    anywhere else (other group, nested, direct key) counts and refuses."""
     doc = load_strict(standards_path)
-    vals = []
-    def walk(x):
+    if isinstance(doc, dict) and isinstance(doc.get("standards"), dict):
+        doc = doc["standards"]
+    if not isinstance(doc, dict):
+        return "standards file is not an object of named groups (missing standard = STOP)"
+    for g in ("visual", "audio", "structure"):
+        gv = doc.get(g)
+        if not ((isinstance(gv, dict) and gv) or
+                (isinstance(gv, list) and gv and
+                 all(isinstance(x, dict) for x in gv))):
+            return (f"standards group {g!r} missing, empty or not a group "
+                    "shape (object/entry list) (missing standard = STOP)")
+    defs = []  # (path, value) for every definition anywhere
+    def walk(x, path):
         if isinstance(x, dict):
-            if x.get("key") == "panels_per_page" and "value" in x:
-                vals.append(x["value"])
-            if isinstance(x.get("panels_per_page"), int) and not isinstance(x.get("panels_per_page"), bool):
-                vals.append(x["panels_per_page"])
-            for v in x.values():
-                walk(v)
+            if "panels_per_page" in x:
+                defs.append((path, x["panels_per_page"]))
+            if x.get("key") == "panels_per_page":
+                defs.append((path, x.get("value")))
+            for k, v in x.items():
+                walk(v, path + (k,))
         elif isinstance(x, list):
-            for v in x:
-                walk(v)
-    walk(doc)
-    if not vals:
-        return "standards file carries no panels_per_page value (missing standard = STOP)"
-    if len(set(map(str, vals))) != 1 or not isinstance(vals[0], int) or isinstance(vals[0], bool):
-        return f"standards panels_per_page values {vals!r} are not one integer"
-    if vals[0] != claimed:
-        return f"panels_per_page {claimed} != standards value {vals[0]}"
+            for i, v in enumerate(x):
+                walk(v, path + (i,))
+    walk(doc, ())
+    def in_visual(path):
+        # direct visual definition only: visual.panels_per_page or a
+        # visual entry-list item {key: panels_per_page, value: N}
+        return path == ("visual",) or (len(path) == 2 and path[0] == "visual" and isinstance(path[1], int))
+    if len(defs) != 1 or not in_visual(defs[0][0]):
+        return ("panels_per_page must be defined exactly once in the "
+                f"visual group, found {defs!r} (missing standard = STOP)")
+    val = defs[0][1]
+    if isinstance(val, bool) or not isinstance(val, int) or val < 1:
+        return f"standards panels_per_page {val!r} is not a positive integer"
+    if val != claimed:
+        return f"panels_per_page {claimed} != standards value {val}"
     return None
 
 
@@ -716,26 +867,28 @@ def pdf_page_count(path):
         m = re.search(rb"/Count\s+(\d+)", body or b"")
         return int(m.group(1)) if m else None
     def walk(num, seen):
-        """Leaves under num; None on mismatch/cycle, 'unresolved' if a
-        Kids ref has no plain object (compressed object stream)."""
+        """Distinct leaves under num; None on mismatch/cycle/duplicate
+        kid/unresolved kid (r12: Kids listing the same page twice with
+        /Count 2 counted 2 on one distinct page, and one real kid plus
+        an unresolved kid trusted /Count 999; the root /Count is never
+        trusted over the Kids tree)."""
         if num in seen:
             return None
+        seen.add(num)
         body = objs.get(num)
         if body is None:
-            return "unresolved"
+            return None  # unresolved Kids ref: refuse, never trust /Count
         kids_m = re.search(rb"/Kids\s*\[(.*?)\]", body, re.S)
         if kids_m is None:
             return 1 if is_type(body, b"Page") else None
         kids = [int(x) for x in re.findall(rb"(\d+)\s+\d+\s+R", kids_m.group(1))]
-        if not kids:
+        if not kids or len(set(kids)) != len(kids):
             return None
         total = 0
         for k in kids:
-            sub = walk(k, seen | {num})
+            sub = walk(k, seen)
             if sub is None:
                 return None
-            if sub == "unresolved":
-                return "unresolved"
             total += sub
         declared = count_of(body)
         if declared is not None and declared != total:
@@ -744,9 +897,6 @@ def pdf_page_count(path):
     leaves = walk(root_pages, set())
     if isinstance(leaves, int):
         return leaves if leaves >= 1 else None
-    if leaves == "unresolved":
-        declared = count_of(objs[root_pages])
-        return declared if declared and declared >= 1 else None
     return None
 
 

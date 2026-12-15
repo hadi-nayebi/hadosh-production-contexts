@@ -114,20 +114,28 @@ def std_values(path):
     """
     doc = load(path)
     groups = doc.get("standards", doc) if isinstance(doc, dict) else {}
+    # BEAT-VISUAL-ADD r7: visual "banana", structure 123 and a missing
+    # structure group all passed when the other group carried the names.
+    # Both injected groups must be present as lists of row objects.
+    if not isinstance(groups, dict):
+        raise ValueError("standards groups are not an object with visual/structure lists")
     vals = {}
-    if isinstance(groups, dict):
-        for g in ("visual", "structure"):
-            rows = groups.get(g)
-            if isinstance(rows, list):
-                for r in rows:
-                    if isinstance(r, dict) and _num(r.get("value")):
-                        name = r.get("key") or r.get("id")
-                        if isinstance(name, str) and name:
-                            if name in vals:
-                                raise ValueError(
-                                    f"duplicate std name {name!r} in visual/structure "
-                                    f"standards groups (last-wins resolution refused)")
-                            vals[name] = float(r["value"])
+    for g in ("visual", "structure"):
+        rows = groups.get(g)
+        if not isinstance(rows, list) or not all(isinstance(r, dict) for r in rows):
+            raise ValueError(
+                f"standards group {g!r} is not a list of rows "
+                f"(got {type(rows).__name__}); both visual and structure groups "
+                f"must be present as lists of rows")
+        for r in rows:
+            if _num(r.get("value")):
+                name = r.get("key") or r.get("id")
+                if isinstance(name, str) and name:
+                    if name in vals:
+                        raise ValueError(
+                            f"duplicate std name {name!r} in visual/structure "
+                            f"standards groups (last-wins resolution refused)")
+                    vals[name] = float(r["value"])
     return vals
 
 
@@ -443,6 +451,26 @@ def cmd_note(a):
     for k in re.findall(r"^([A-Za-z][A-Za-z0-9_-]*):", text, re.M):
         if k not in allowed:
             errs.append(f"note extra key line `{k}:` (contradictory/unknown lines refuse)")
+    # BEAT-VISUAL-ADD r7: indented/list/quoted/bold/equals-sign duplicate
+    # result FAILED lines and an indented second asset passed the column-0
+    # scan. Re-scan with asset_checks._key_lines (heading/table/checkbox/
+    # hyphenated/spaced forms included): every allowed key exactly once in
+    # any form, no other key line at all.
+    sys.path.insert(0, HERE)
+    from asset_checks import _key_lines
+    seen = {}
+    for folded, raw, _v in _key_lines(a["record"]):
+        seen[folded] = seen.get(folded, 0) + 1
+        if folded not in allowed:
+            errs.append(f"note extra key line `{raw}` in markdown-variant form "
+                        f"(contradictory/unknown lines refuse)")
+    for k in allowed:
+        if seen.get(k, 0) != 1:
+            errs.append(f"note `{k}` present {seen.get(k, 0)} times across all "
+                        f"key-line forms, want exactly 1")
+    for line in text.splitlines():
+        if re.match(r"(?i)^\s*(?:[-*+]\s+)?(failed|failure|error|blocked)\b", line):
+            errs.append(f"note plain failure line {line.strip()!r} on a submit note")
     if vals.get("instance") != a["instance"]:
         errs.append(f"note instance {vals.get('instance')!r} != {a['instance']!r}")
     for k in ("beat", "element", "anchor"):
@@ -562,7 +590,8 @@ def probe():
     json.dump({"entries": [{"id": "asset-1", "kind": "image", "path": "a.png"}]},
               open(manifest, "w"))
     standards = os.path.join(d, "standards.json")
-    json.dump({"visual": [{"id": "lead-in", "value": 0.1}, {"id": "gap", "value": 0.2}]},
+    json.dump({"visual": [{"id": "lead-in", "value": 0.1}, {"id": "gap", "value": 0.2}],
+               "structure": []},
               open(standards, "w"))
     flat = os.path.join(d, "flat.json")
     json.dump({"banana": 1, "gap": 2}, open(flat, "w"))
@@ -619,7 +648,8 @@ def probe():
     checks.append(("unused frame_w 1920 standard not bounded as an off",
                    not errs(good, std=std_file(
                        {"visual": [{"id": "lead-in", "value": 0.1}, {"id": "gap", "value": 0.2},
-                                   {"key": "frame_w", "value": 1920}]}))))
+                                   {"key": "frame_w", "value": 1920}],
+                        "structure": []}))))
     checks.append(("leave self-ref el-1.end refused",
                    bool(errs(timed({"word": "b1.w1", "off": "std:lead-in"},
                                    {"ref": "el-1.end", "off": 0})))))
@@ -785,6 +815,47 @@ def probe():
                            "manifest": manifest, "beat": "b1", "element": "el-1",
                            "anchor": "b1.w1", "standards": std_arg})
         checks.append((label, rc == 1))
+    # BEAT-VISUAL-ADD r7 plants: standards group shape + note key forms
+    _rows = [{"id": "lead-in", "value": 0.1}, {"id": "gap", "value": 0.2}]
+    for label, std_doc in [
+            ("std visual banana group refused", {"visual": "banana", "structure": _rows}),
+            ("std structure banana group refused", {"visual": _rows, "structure": "banana"}),
+            ("std visual 123 group refused", {"visual": 123, "structure": _rows}),
+            ("std missing structure group refused", {"visual": _rows}),
+            ("std missing visual group refused", {"structure": _rows}),
+            ("std non-row group entry refused", {"visual": _rows, "structure": ["banana"]})]:
+        checks.append((label + " (r7)", bool(errs(good, std=std_file(std_doc)))))
+    checks.append(("std both groups as row lists accepted (r7)",
+                   not errs(good, std=std_file({"visual": _rows, "structure": []}))))
+    _honest_note = ("instance: X-1\nbeat: b1\nelement: el-1\nanchor: b1.w1\n"
+                    "asset: asset-1\nresult: visual layer added cleanly\n")
+    for label, extra in [
+            ("indented duplicate result FAILED", "  result: FAILED\n"),
+            ("list duplicate result FAILED", "- result: FAILED\n"),
+            ("quoted duplicate result FAILED", '"result": FAILED\n'),
+            ("bold duplicate result FAILED", "**result**: FAILED\n"),
+            ("equals duplicate result FAILED", "result = FAILED\n"),
+            ("heading duplicate result FAILED", "## Result: FAILED\n"),
+            ("table duplicate asset", "| asset | asset-9 |\n"),
+            ("checkbox duplicate result FAILED", "- [ ] result: FAILED\n"),
+            ("indented second asset", "  asset: asset-9\n"),
+            ("plain FAILED prose line", "FAILED\n")]:
+        open(note_p, "w").write(_honest_note + extra)
+        import contextlib
+        import io
+        with contextlib.redirect_stdout(io.StringIO()):
+            rc = cmd_note({"record": note_p, "instance": "X-1", "unit": unit_p,
+                           "manifest": manifest, "beat": "b1", "element": "el-1",
+                           "anchor": "b1.w1", "standards": standards})
+        checks.append((f"note {label} refused (r7)", rc == 1))
+    open(note_p, "w").write(_honest_note)
+    import contextlib
+    import io
+    with contextlib.redirect_stdout(io.StringIO()):
+        rc = cmd_note({"record": note_p, "instance": "X-1", "unit": unit_p,
+                       "manifest": manifest, "beat": "b1", "element": "el-1",
+                       "anchor": "b1.w1", "standards": standards})
+    checks.append(("note honest accepted (r7)", rc == 0))
     ok = 0
     for label, passed in checks:
         ok += bool(passed)

@@ -1,0 +1,132 @@
+[
+ {
+  "job_id": "TLDR-1645w1b",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1645w1b.md",
+   "core/jobs/ab_checks.py",
+   "job_types/_claims/locks/AB-PICK.fix.v9.lock",
+   "job_types/_writer/specs_ravi_ab-pick_tldr1645_fix.json",
+   "job_types/ab/AB-PICK.md",
+   "jobs/ctx/TLDR-1645w1b.md"
+  ],
+  "deletes": [],
+  "lines_added": 377,
+  "lines_removed": 20,
+  "beat_bytes": {
+   "TLDR-1645w1b.md": [
+    0,
+    400
+   ]
+  },
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "AB-PICK v10 owner fix r10: pure-rule punctuation, short qualifiers, exact pick/verdict keys, string losers, note markdown duplicates/FAILED/negated, instance target_file",
+  "enqueued_at": 1797371509.7613463
+ },
+ {
+  "job_id": "FIX-1651a",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1651a.md",
+   "core/jobs/ab_checks.py",
+   "job_types/_claims/locks/AB-BUILD.fix.v9.lock",
+   "job_types/_writer/specs_ravi_ab-build_fix1646a.json",
+   "job_types/ab/AB-BUILD.md",
+   "jobs/ctx/FIX-1651a.md"
+  ],
+  "deletes": [],
+  "lines_added": 108,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "FIX-1651a.md": [
+    0,
+    335
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "AB-BUILD v10 owner fix r10",
+  "enqueued_at": 1797371552.6785483
+ },
+ {
+  "job_id": "TLDR-1645w3a",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1645w3a.md",
+   "core/jobs/container_checks.py",
+   "job_types/_claims/locks/BEAT-CREATE.fix.v8.lock",
+   "job_types/_writer/specs_ravi_beat-create_tldr1645_fix.json",
+   "job_types/json/BEAT-CREATE.md",
+   "jobs/ctx/TLDR-1645w3a.md"
+  ],
+  "deletes": [],
+  "lines_added": 277,
+  "lines_removed": 28,
+  "beat_bytes": {
+   "TLDR-1645w3a.md": [
+    0,
+    302
+   ]
+  },
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "fix BEAT-CREATE v9 per Noema r8: second beat table refuses, empty-play probe defeats upgraded echo, beat-note markdown contradictions refuse",
+  "enqueued_at": 1797371565.982083
+ },
+ {
+  "job_id": "FIX-1651e",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1651e.md",
+   "core/jobs/plan_check.py",
+   "job_types/_claims/locks/ASSET-PLAN.fix.v13.lock",
+   "job_types/_writer/specs_ravi_asset-plan_fix1646e_r12.json",
+   "job_types/asset/ASSET-PLAN.md",
+   "jobs/ctx/FIX-1651e.md"
+  ],
+  "deletes": [],
+  "lines_added": 298,
+  "lines_removed": 48,
+  "beat_bytes": {
+   "FIX-1651e.md": [
+    0,
+    507
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "ASSET-PLAN v14 r12 fixes plan_check",
+  "enqueued_at": 1797371569.1934156
+ },
+ {
+  "job_id": "FIX-1653k",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1653k.md",
+   "core/jobs/visual_checks.py",
+   "job_types/_claims/locks/BEAT-VISUAL-ADD.fix.v7.lock",
+   "job_types/_writer/specs_ravi_beatvisualadd_fix4_r7.json",
+   "job_types/json/BEAT-VISUAL-ADD.md",
+   "jobs/ctx/FIX-1653k.md"
+  ],
+  "deletes": [],
+  "lines_added": 209,
+  "lines_removed": 22,
+  "beat_bytes": {
+   "FIX-1653k.md": [
+    0,
+    536
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "BEAT-VISUAL-ADD v8 owner fix r7",
+  "enqueued_at": 1797371621.7840748
+ }
+]
