@@ -2229,6 +2229,12 @@ def selftest():
         open(fn, "w").write(_seg.replace("segments written and checked", res))
         t(not note(fn, "I-1", _segkeys, **_segkw9)[0],
           f"r9: negated result {res!r} refused --no-failed (PDF-SEGMENT r9)")
+    for res in ["hardly written, segments checked today",
+                "written? no, segments checked today",
+                "wasn\u2019t written, segments checked today"]:
+        open(fn, "w").write(_seg.replace("segments written and checked", res))
+        t(not note(fn, "I-1", _segkeys, **_segkw9)[0],
+          f"r10: negated result {res!r} refused --no-failed (PDF-SEGMENT r10)")
     for res, label in [("FAILED nothing planned at all",
                         "r11: result FAILED nothing planned refused --no-failed (ASSET-PLAN r11)"),
                        ("FAILED nothing found at all",

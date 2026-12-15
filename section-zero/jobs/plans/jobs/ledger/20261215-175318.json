@@ -1,0 +1,24 @@
+[
+ {
+  "job_id": "TLDR-1721f",
+  "author": "ravi",
+  "files": [
+   "core/jobs/adhoc_checks.py",
+   "core/jobs/asset_checks.py",
+   "core/jobs/json_checks.py",
+   "job_types/_claims/locks/AD-HOC.fix.v8.lock",
+   "job_types/_writer/specs_ravi_adhoc_tldr1721_fix.json",
+   "job_types/system/AD-HOC.md",
+   "jobs/ctx/TLDR-1721f.md"
+  ],
+  "deletes": [],
+  "lines_added": 216,
+  "lines_removed": 17,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "AD-HOC v9 owner fix r10: unknown-wrapper scan + clustered -f (adhoc), negated/pending/unicode FAILED + proof exit codes (asset), unparseable/resolved-duplicate FM + claim identity bound (json); selftests 57/57 494/494 159/159",
+  "enqueued_at": 1797375082.0268729
+ }
+]

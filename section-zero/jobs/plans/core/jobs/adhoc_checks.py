@@ -349,10 +349,13 @@ def command_scan(argv):
         # (unshare/setpriv class) cannot hide an interpreter module/
         # inline form later in argv. Scan any later interpreter/
         # wrapper/awk/runner token that carries options.
+        # r10: whatever follows it, not only a dash — dbus-run-session /
+        # xvfb-run / runuser hid an awk inline program (next token is
+        # program text) and dbus-run-session hid env PYTHONPATH= behind
+        # the unknown wrapper, sealing gibberish.
         for k in range(i + 1, len(argv)):
             kn = _name(argv[k])
-            if kn in INTERPRETERS | AWKS | RUNNERS | WRAPPERS and \
-                    k + 1 < len(argv) and argv[k + 1].startswith("-"):
+            if kn in INTERPRETERS | AWKS | RUNNERS | WRAPPERS:
                 bad, sub = command_scan(argv[k:])
                 if bad:
                     return bad, tokens + sub
@@ -388,8 +391,12 @@ def referenced_files(cmd):
         t = tok
         if tok in ("-f", "--file", "--exec") and idx + 1 < len(toks):
             refs.append(toks[idx + 1]); continue
+        # r10: clustered attached -f anywhere in a short-option cluster
+        # (grep -qfpatfile, sed -nfscript) is a file reference too; only
+        # a token starting -f was treated as one, so the pattern/script
+        # file sealed unpinned.
         m = re.match(r"^--(?:file|exec)=(.+)$", tok) or \
-            re.match(r"^-f(.+)$", tok)
+            re.match(r"^-[A-Za-z]*?f(.+)$", tok)
         if m:
             refs.append(m.group(1)); continue
         m = re.match(r"^--?[A-Za-z][\w-]*=(.+)$", tok)
@@ -611,6 +618,21 @@ def selftest():
         check("awk -fattached pinned program accepted (r9 honest)",
               run(f"awk -f{awkprog}",
                   pinned=f"{awkprog}:{file_sha(awkprog)}"), 0)
+        # Noema AD-HOC r10: unknown command-taking wrappers hid an awk
+        # inline program / env code-search assignment (scan required a
+        # dash after the interpreter), clustered attached -f unpinned
+        for form in ("dbus-run-session -- awk BEGIN{exit(ARGV[1]!~/plans/)}",
+                     "xvfb-run -a awk BEGIN{exit(ARGV[1]!~/plans/)}",
+                     "runuser -u root -- awk BEGIN{exit(ARGV[1]!~/plans/)}",
+                     f"dbus-run-session -- env PYTHONPATH=evil python3 {content}",
+                     "grep -qfpatfile",
+                     "sed -nfscript"):
+            check(f"r10 form refused: {form}",
+                  run(form, pinned=f"{content}:{file_sha(content)}",
+                      target=gibberish), 3)
+        check("grep -qf pinned pattern file accepted (r10 honest)",
+              run(f"grep -qf{patfile}",
+                  pinned=f"{patfile}:{file_sha(patfile)}"), 0)
         check("size-only proof refused", run("test -s"), 3)
         check("bare true refused", run("true"), 3)
         check("shell operator refused", run("grep -q hello | cat"), 3)

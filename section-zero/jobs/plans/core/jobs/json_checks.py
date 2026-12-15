@@ -463,14 +463,48 @@ def _front_matter(path):
         import yaml as _yaml
         _fm_text = "\n".join(lines[1:next(
             i for i in range(1, len(lines)) if lines[i].strip() == '---')])
+        def _resolved(node):
+            # AD-HOC r10: duplicate identity is the RESOLVED YAML scalar,
+            # not its spelling — scope {true: first, 1: second} is one
+            # key (True == 1), as are 1/1.0/0x1/yes; '1' stays distinct.
+            if isinstance(node, _yaml.ScalarNode):
+                tag = node.tag.rsplit(':', 1)[-1]
+                val = node.value
+                if tag == 'bool':
+                    return ('num', 1 if val.lower() in (
+                        'true', 'yes', 'on', 'y') else 0)
+                if tag == 'int':
+                    s = val.replace('_', '')
+                    try:
+                        return ('num', int(s, 0))
+                    except ValueError:
+                        try:  # YAML 1.1 octal / sexagesimal spellings
+                            return ('num', int(s, 8))
+                        except ValueError:
+                            return ('int', val)
+                if tag == 'float':
+                    try:
+                        return ('num', float(val.replace('_', '')))
+                    except ValueError:
+                        return ('float', val.lower())
+                if tag == 'null':
+                    return ('null', None)
+                return (tag, val)
+            if isinstance(node, _yaml.SequenceNode):
+                return ('seq', tuple(_resolved(v) for v in node.value))
+            if isinstance(node, _yaml.MappingNode):
+                return ('map', tuple(sorted(
+                    ((_resolved(k), _resolved(v)) for k, v in node.value),
+                    key=repr)))
+            return ('node', repr(node))
         def _walk(node):
             if isinstance(node, _yaml.MappingNode):
                 seen = set()
                 for k, v in node.value:
-                    kv = getattr(k, 'value', None)
-                    if kv in seen:
-                        dupes.append(str(kv))
-                    seen.add(kv)
+                    ident = _resolved(k)
+                    if ident in seen:
+                        dupes.append(str(getattr(k, 'value', ident)))
+                    seen.add(ident)
                     _walk(k); _walk(v)
             elif isinstance(node, _yaml.SequenceNode):
                 for v in node.value:
@@ -479,7 +513,12 @@ def _front_matter(path):
         if _node is not None:
             _walk(_node)
     except Exception:
-        pass  # unparseable front matter refuses at the field checks
+        # AD-HOC r10: a YAML compose failure was swallowed, so a flow /
+        # complex-key duplicate claimed_head beside one tab-indented
+        # broken line sealed, and unparseable front matter alone passed.
+        # Unparseable front matter is itself a refusal (dupes channel:
+        # every caller refuses on a non-empty dupes list).
+        dupes.append('<unparseable front matter>')
     for line in lines[1:]:
         if line.strip() == '---':
             return fields, dupes
@@ -856,12 +895,14 @@ def cmd_claimed_head(job_file, claimed_head):
                           f'-S{claimed_head}', '--', rel],
                          capture_output=True, text=True)
     claim_commit = None
+    claim_blob = ''
     for commit in log.stdout.split():
         show = subprocess.run(['git', '-C', root, 'show', f'{commit}:{rel}'],
                               capture_output=True, text=True)
         if show.returncode == 0 and re.search(
                 rf'^claimed_head:\s*"?{claimed_head}"?\s*$', show.stdout, re.M):
             claim_commit = commit
+            claim_blob = show.stdout
             break
     if not claim_commit:
         print(f'claimed-head: no commit introduces claimed_head {claimed_head} '
@@ -881,6 +922,18 @@ def cmd_claimed_head(job_file, claimed_head):
               f'the claim commit {claim_commit[:12]} that introduces it '
               f'(stale ancestor, not the head checked at claim)')
         return 1
+    # AD-HOC r10: claimed_by swapped to someone-else in a later commit
+    # sealed; claim identity is bound to the claim commit that
+    # introduces claimed_head, where claimed_by/claimed_at were written
+    # beside it. A later swap (or absence there) refuses.
+    for k in ('claimed_by', 'claimed_at'):
+        m = re.search(rf'^{k}:\s*(.*?)\s*$', claim_blob, re.M)
+        at_claim = m.group(1).strip().strip('"').strip("'") if m else ''
+        if not at_claim or at_claim != fm.get(k):
+            print(f'claimed-head: {k} {fm.get(k)!r} != {at_claim!r} in the '
+                  f'claim commit {claim_commit[:12]} that introduces '
+                  'claimed_head (claim identity swapped after the claim)')
+            return 1
     return 0
 
 
@@ -1375,6 +1428,25 @@ def selftest():
     open(ijob, 'w').write(_t.replace('type_id: ASSET-RELINK', 'type_id: BANANA')
                           .replace('lifecycle: RUNNING', 'lifecycle: FAILED'))
     assert cmd_claimed_head(ijob, head2) == 1; ok += 1  # planted (r12): BANANA type, FAILED lifecycle
+    # AD-HOC r10: unparseable front matter swallowed the strict walk
+    # (flow/complex-key duplicate claimed_head beside a tab line, and
+    # unparseable alone, sealed); duplicate identity is the resolved
+    # YAML scalar (true == 1); claimed_by swapped after claim sealed.
+    for _extra in (f'extra: {{claimed_head: {head2}, claimed_head: {head2}}}\n\tbroken: [',
+                   '? [claimed_head, x]\n: 1\n? [claimed_head, x]\n: 2\n\tbroken: [',
+                   '\tbroken: [',
+                   'scope: {true: first, 1: second}'):
+        ijobfile(head2)
+        _t = open(ijob).read()
+        open(ijob, 'w').write(_t.replace('\n---\n', f'\n{_extra}\n---\n'))
+        assert cmd_claimed_head(ijob, head2) == 1; ok += 1  # planted (r10): unparseable/resolved-duplicate front matter
+    _claim_blob = git('show', 'HEAD:job.md').stdout
+    _claim_at = re.search(r'^claimed_at:\s*"?(.*?)"?\s*$', _claim_blob, re.M).group(1)
+    ijobfile(head2, by='someone-else', at=_claim_at)
+    git('add', 'job.md'); git('commit', '-qm', 'swap claimed_by')
+    assert cmd_claimed_head(ijob, head2) == 1; ok += 1  # planted (r10): claimed_by swapped after claim
+    ijobfile(head2, at=_claim_at)  # honest identity restored, uncommitted
+    assert cmd_claimed_head(ijob, head2) == 0; ok += 1  # r10 honest: identity bound to claim commit
     ijobfile(head2)
     jobfile('HELD', 'not unit-02, unit-02 is fine')
     assert cmd_check_all_held(missing, 'unit-01', job) == 1; ok += 1  # planted (r12): negated held_on
