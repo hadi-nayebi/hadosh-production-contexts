@@ -27,3 +27,37 @@ Landed crop (landed/crop_reels.png): same problems, worse for long words — "pr
 6. Keep the float/shadow but make it consistent — currently visible on "age", almost absent on "size".
 
 Verdict: the sticker concept is there in the crop, but at full frame it is small and pastel, at 390px it disappears, and a chosen word is clipped — 6/10, iterate on size, saturation, clipping and edge thickness before this is shown as done.
+
+---
+
+## Attempt 2 — independent re-review
+
+producer: dispatcher-worker-57575
+reviewer: reviewer-01eb9dab
+score: 7/10
+
+Scope: ONLY the reel sticker-words element (die-cut cream edge, shadow/float, crisp not blobs, bigger/obvious, chosen words in X/Y/Z red/green/blue). Per brief, right-reel truncation ("spee") is the camera-angle row (scored 8/10 separately) and 390px full-frame word legibility is owned by the push-in close-up row — neither is scored against the sticker here; the 390 observation is still reported below.
+
+### What I see, in words
+
+Full frame (frame_1_rest.png, 1920, camera attempt3 defaults yaw-42): chrome slot machine right of a dark void, coloured arrow fan left. In the reel window the payline row reads "size" (red), "age" (green), "spee" (blue, truncated by camera angle, not scored here), with cream unchosen words above ("length / weight / range", foreshortened on the drum curve) and below ("sails / cabins / com…"). At 1920 the two fully visible chosen words are legible without zooming, and the red/green/blue order registers.
+
+Crop (crop_reels.png, compared with draft4/crop_reels.png): the die-cut sticker read is now clear at crop scale. Each chosen word carries a continuous cream outline that follows the letterforms as one sticker shape, with a soft drop shadow underneath, so the words float off the dark drums rather than looking printed on. Chosen letterforms are crisp-edged, not melted. That part of the goal is met.
+
+What still holds it below 8: (1) Size — each chosen word fills only roughly 40–45% of its drum's width, leaving large empty drum around it; "age" in particular sits small and low-presence next to "size", so the three do not yet read as one bold matched set the way reel symbols fill their windows. Bigger/obvious is improved in the crop but not yet true at full frame, where the words are the smallest readable thing on the machine. (2) Colour — the fills are still pastel-leaning (salmon-red, mid mint-green, periwinkle blue), noticeably paler than the saturated red/green/blue arrows and the lever knob; the X/Y/Z colour match has to be inferred, it does not snap. (3) Edge thickness — the cream edge is still thick relative to the letter strokes: it bridges adjacent letters and squeezes the counters in "age" (a/g/e) and the e of "size", giving a puffy rather than crisp sticker. (4) Unchosen words — cream fill inside a cream edge on the curve still melts into soft blobs ("sails", "cabins", the top row), illegible even in the crop; they read as smudges, not de-emphasised stickers. (5) Shadow/float is present but uneven — clear under "age" and "spee", faint under "size".
+
+390px observation (frame_1_rest_390.png, reported, not scored here): machine and arrow fan read fine; the sticker words collapse to three tiny coloured marks in the window — no word legible, colour separation barely visible. As briefed, this is the push-in close-up row's problem to solve, but on the current full frame alone the words would not survive phone size.
+
+### What works
+- Die-cut cream edge + drop shadow genuinely reads as a floating sticker in the crop, consistently across all three chosen words.
+- Chosen words are crisp, correctly ordered red/green/blue, and legible at 1920 full frame.
+- Unchosen rows are correctly de-emphasised relative to the payline row.
+
+### Named fixes to reach 8/10
+1. Scale chosen words up to fill ~70–80% of drum width and equalise optical height across the three (condense long words rather than shrinking them), so the set reads bold at full frame, not only in crop.
+2. Saturate fills to true axis red/green/blue, matching the arrow fan / lever red, dropping the pastel wash.
+3. Thin the cream edge relative to letter stroke so counters in "age"/"size" stay open and letters stop bridging.
+4. Give unchosen words a darker fill or thinner edge so they read as dim stickers instead of cream blobs.
+5. Make the float shadow uniform across all three chosen words (match "size" to "age").
+
+Verdict: the sticker element itself works in crop — cream die-cut edge, float, crisp chosen words, correct colour order — but it is still small on the drum, pastel against the axes, puffy-edged, and the unchosen words blob. 7/10, one focused pass on scale, saturation and edge thickness from the 8 gate. (Right-reel truncation and 390px legibility excluded from this score per brief; both remain real observations for their owning rows.)

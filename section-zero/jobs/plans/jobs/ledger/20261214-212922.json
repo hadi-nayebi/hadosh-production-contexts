@@ -1,0 +1,37 @@
+[
+ {
+  "job_id": "SYNC-MERGE-2129",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/48419.md",
+   "jobs/ctx/57575.md",
+   "jobs/ctx/58398.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2129",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-06/slot_v2/elements/STICKER/CRITIQUE.md"
+  ],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "CRITIQUE.md": [
+    3953,
+    8391
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
