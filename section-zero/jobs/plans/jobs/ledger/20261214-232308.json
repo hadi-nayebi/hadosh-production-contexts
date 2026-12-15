@@ -1,0 +1,218 @@
+[
+ {
+  "job_id": "DASH-TERM-2301-U6",
+  "author": "ravi",
+  "files": [
+   "context/reports/DASH-TERM-2301-U6.md",
+   "context/reports/UPDF-U06-V5-CARRY.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "DASH-TERM-2301-U6.md": [
+    0,
+    615
+   ],
+   "UPDF-U06-V5-CARRY.md": [
+    0,
+    649
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "58866 claimed live verified; 53008 claimed dispatcher flipped done-unreviewed v5 PDF sha be18a76e check PASS",
+  "enqueued_at": 1797308256.863122
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-231800.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch f013ba8 ledger (1 jobs)",
+  "enqueued_at": 1797308280.1515322
+ },
+ {
+  "job_id": "SLOT-REGROUP-ANIM-U06",
+  "author": "ravi",
+  "files": [
+   "context/reports/SLOT-REGROUP-ANIM-U06.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "SLOT-REGROUP-ANIM-U06.md": [
+    0,
+    882
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: cumulative arrow regroup JSON B059.1-B060 row 58866, staging enqueued 1797308212773-58866",
+  "enqueued_at": 1797308303.561969
+ },
+ {
+  "job_id": "DASH-TERM-2315-DEPTH2",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/65783.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "terminal row flag2240-1 depth2",
+  "enqueued_at": 1797308328.1538808
+ },
+ {
+  "job_id": "DASH-TERM-2031",
+  "author": "ravi",
+  "files": [
+   "hq/NOEMA_NEXT.md",
+   "hq/team_ravi/tldr-20261214-2319__tldr__2319.md",
+   "hq/team_ravi/tldr-20261214-2320__tldr__2320.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "superseded",
+  "what": "TLDR-2312 row update/mint",
+  "enqueued_at": 1797308413.7622316
+ },
+ {
+  "job_id": "CTX-U06-DESC-MOVES-2312",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/65823.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "TLDR-2312 STARVE context desc-moves mint dl00:30",
+  "enqueued_at": 1797308436.8692956
+ },
+ {
+  "job_id": "CTX-U10-DESC-MOVES-2312",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/65863.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "TLDR-2312 STARVE context desc-moves mint dl00:30",
+  "enqueued_at": 1797308440.6854749
+ },
+ {
+  "job_id": "CTX-U12-DESC-MOVES-2312",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/65903.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "TLDR-2312 STARVE context desc-moves mint dl00:30",
+  "enqueued_at": 1797308444.7881198
+ },
+ {
+  "job_id": "CTX-U13-DESC-MOVES-2312",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/65943.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "TLDR-2312 STARVE context desc-moves mint dl00:30",
+  "enqueued_at": 1797308448.8915093
+ },
+ {
+  "job_id": "CTX-U14-DESC-MOVES-2312",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/65983.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "TLDR-2312 STARVE context desc-moves mint dl00:30",
+  "enqueued_at": 1797308452.8610518
+ },
+ {
+  "job_id": "CTX-U05-DESC-MOVES-2312",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/66023.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "TLDR-2312 STARVE context desc-moves mint dl00:30",
+  "enqueued_at": 1797308456.082697
+ },
+ {
+  "job_id": "SYNC-MERGE-2323",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/58398.md",
+   "jobs/ctx/64496.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2323",
+  "author": "ravi",
+  "files": [
+   "context/CTX_RUN.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    73196,
+    74296
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

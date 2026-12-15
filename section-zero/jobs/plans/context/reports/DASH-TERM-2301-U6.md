@@ -1,0 +1,3 @@
+# DASH-TERM-2301-U6 producer report 2026-12-14 23:16 EST
+STATS: 58866 claimed_by dispatcher updated 23:12 EST, dispatch_busy own age 3m at 23:15, busy 3/4 refill_cap 1 load5 4.4; 53008 claimed dispatcher and flipped done-unreviewed, v5 PDF 24pp 15797292B sha256 be18a76ebd1f095ed713cf54b0a20c11c14d7e6e2d39778d7858c3284f6e9abc mtime 22:43 EST > latest panel p19 17:53 EST; check_v5.py ALL CHECKS PASS, balloon diff [].
+CLAIMS: both terminal rows claimed/flipped before dl23:45, 58866 work not duplicated. Owed: fresh producer-excluded check of 53008 on sha be18a76e (reviewer); 58866 completion by its live worker.

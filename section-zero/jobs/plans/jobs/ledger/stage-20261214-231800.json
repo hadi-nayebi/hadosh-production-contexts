@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "58866",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "SLOT/done-unreviewed: arrow regroup animation B059.1-B060 cumulative pulls",
+  "files": [
+   "system/scenes/section-zero/unit-06.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "f013ba87299f507c17a198a3e79fe4294ff4029b"
+ }
+]

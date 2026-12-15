@@ -1,0 +1,3 @@
+# UPDF-U06-V5-CARRY producer report 2026-12-14 23:16 EST
+STATS: unit-06-storyboard-v5.pdf 24pp 15797292B sha256 be18a76ebd1f095ed713cf54b0a20c11c14d7e6e2d39778d7858c3284f6e9abc mtime 2026-12-14 22:43 EST, newer than every panels_v5/p*.jpg (latest p19 17:53 EST) and VISUAL_NARRATION_v5.md 22:03 EST; check_v5.py re-run ALL CHECKS PASS, balloon sentences not in locked transcript []; CARRY_CHECK_U5.md C1-C10+C12 FIXED lines 48-58.
+CLAIMS: eff-no cause (PDF stale vs panels) cured on this sha; row claimed dispatcher via DASH-TERM-2301-U6 (65409) and flipped done-unreviewed. Owed: fresh producer-excluded check on sha be18a76e before effective yes.
