@@ -65,7 +65,12 @@ def check_scope_source(kids, unit, source_sha=None):
         if unit_of(k) != str(unit):
             return f"child {k.get('instance_id')} scope.unit {unit_of(k)!r} != {unit!r}"
         # Noema UNIT-PDF r3 d1: substring `in` passed tx@abc1234evil and prose mentioning the sha; exact @sha token only
-        if source_sha and not any(re.search(r"@\s*" + re.escape(source_sha) + r"(?![0-9A-Za-z_])", str(s))
+        # r4 d1: hyphen/dot-suffixed ref (tx@abc123-evil) and prose @token
+        # ("notes @abc123 not-a-source-pin") passed. A pin is a source entry
+        # ENDING in @<sha> (optional " (TYPE)" producer tag), sha followed by
+        # no word/hyphen/dot char.
+        if source_sha and not any(re.search(r"@\s*" + re.escape(source_sha) +
+                                  r"(?![0-9A-Za-z_.-])(\s+\([A-Z0-9-]+\))?\s*$", str(s))
                                   for s in (k.get("source") or [])):
             return f"child {k.get('instance_id')} source does not pin sha {source_sha}"
     return None
@@ -120,9 +125,25 @@ def parse_status(path):
     txt = open(path).read()
     if not txt.strip():
         raise ValueError("status file empty")
+    # r4 d3: duplicate contradictory header lines read first-match only and
+    # malformed rows were ignored. Any duplicate/malformed header or row refuses.
+    for key in ("unit", "final_pdf_sha256"):
+        hits = re.findall(r"^" + key + r":.*$", txt, re.M)
+        if len(hits) > 1:
+            raise ValueError(f"status has {len(hits)} {key}: lines, want exactly 1")
     unit = re.search(r"^unit:\s*(\S+)\s*$", txt, re.M)
     sha = re.search(r"^final_pdf_sha256:\s*([0-9a-f]{64})\s*$", txt, re.M)
-    rows = re.findall(r"^-\s+(\S+)\s+(\S+)\s+(\S+)\s*$", txt, re.M)
+    if re.search(r"^unit:", txt, re.M) and not unit:
+        raise ValueError("status unit: line malformed")
+    if re.search(r"^final_pdf_sha256:", txt, re.M) and not sha:
+        raise ValueError("status final_pdf_sha256: line malformed (want 64 hex)")
+    rows = []
+    for ln in txt.splitlines():
+        if ln.startswith("- "):
+            m = re.match(r"^-\s+(\S+)\s+(\S+)\s+(\S+)\s*$", ln)
+            if not m:
+                raise ValueError(f"status row malformed: {ln.strip()[:80]!r}")
+            rows.append(m.groups())
     return (unit.group(1) if unit else None,
             sha.group(1) if sha else None, rows, txt)
 
@@ -200,12 +221,21 @@ def has_line(txt, key, val):
     return re.search(r"^\s*" + re.escape(key) + r":\s*" + re.escape(str(val)) + r"\s*$", txt, re.M) is not None
 
 
+def dup_keys(txt, keys):
+    """r4 d4: note carrying both unit: 7 and unit: 70 passed (has_line found
+    the good one). Any key: line repeated refuses, contradictory or not."""
+    return [k for k in keys if len(re.findall(r"^\s*" + re.escape(k) + r":", txt, re.M)) > 1]
+
+
 def cmd_note(a):
     try:
         txt = note_text(a["note"])
         _, sha, _, _ = parse_status(a["status"])
     except (OSError, ValueError) as e:
         return refuse(str(e))
+    dup = dup_keys(txt, ("unit", "children", "final_pdf_sha256"))
+    if dup:
+        return refuse(f"note repeats key line(s) {dup} (contradictory duplicates refused)")
     for k, v in (("unit", a["unit"]), ("children", a["children"]), ("final_pdf_sha256", sha)):
         if not has_line(txt, k, v):
             return refuse(f"note missing line {k}: {v}")
@@ -351,6 +381,9 @@ def cmd_asset_note(a):
         _, rows = load_plan(a["plan"])
     except (OSError, ValueError) as e:
         return refuse(str(e))
+    dup = dup_keys(txt, ("unit", "coverage", "plan_sha256"))
+    if dup:
+        return refuse(f"note repeats key line(s) {dup} (contradictory duplicates refused)")
     for k, v in (("unit", a["unit"]), ("coverage", f"{len(rows)}/{len(rows)}"), ("plan_sha256", a["plan-sha"])):
         if not has_line(txt, k, v):
             return refuse(f"note missing line {k}: {v}")
@@ -362,9 +395,13 @@ def cmd_one_open(a):
     for fm in all_inst():
         if (fm.get("type_id") == a["type"] and unit_of(fm) == str(a["unit"])
                 and fm.get("instance_id") != a["instance"]
-                and (fm.get("lifecycle") in OPEN or not str(fm.get("lifecycle") or "").strip())):
+                and (fm.get("lifecycle") in OPEN or fm.get("lifecycle") in DONE
+                     or not str(fm.get("lifecycle") or "").strip())):
             # empty lifecycle = half-minted, counts as open (Noema ASSET-PACK r3 step 1)
-            return refuse(f"another open {a['type']} for unit {a['unit']}: "
+            # r4 d5: a second parent already DONE also refuses — two parents
+            # that both closed for one unit must not pass the close re-proof.
+            # CANCELLED/INVALIDATED/REJECTED predecessors stay allowed (redo).
+            return refuse(f"another open-or-done {a['type']} for unit {a['unit']}: "
                           f"{fm['instance_id']} ({fm.get('lifecycle')})")
     print(f"COMPOSITE ONE-OPEN OK {a['type']} unit {a['unit']}")
     return 0
@@ -603,6 +640,36 @@ def selftest():
                           "fresh_same_pdf": False, "pdf_sha256": sha}))
     run(cmd_pdf_final, fa, 3, "approved label for another pdf sha still refused",
         stdin=json.dumps({"label": "approved", "score": 100, "stamped": True, "pdf_sha256": "c" * 64}))
+    # ---- Noema UNIT-PDF r4 planted cases ----
+    inst("C1", "PDF-SEGMENT", src="tx@abc123-evil")
+    run(cmd_children, base, 3, "source tx@abc123-evil refused (hyphen-suffixed ref, r4 d1)")
+    inst("C1", "PDF-SEGMENT", src="tx@abc123.txt")
+    run(cmd_children, base, 3, "source tx@abc123.txt refused (dot-suffixed ref, r4 d1)")
+    inst("C1", "PDF-SEGMENT", src="notes @abc123 not-a-source-pin")
+    run(cmd_children, base, 3, "prose @abc123 entry refused, pin must end the entry (r4 d1)")
+    inst("C1", "PDF-SEGMENT", src="plans/x/TRANSCRIPT_LOCKED.md @abc123 (TX-AMEND)")
+    run(cmd_children, base, 0, "source 'path @abc123 (TX-AMEND)' accepted")
+    inst("C1", "PDF-SEGMENT")
+    good_status = f"unit: 7\nfinal_pdf_sha256: {sha}\n- C1 PDF-SEGMENT DONE\n- C2 PDF-FINAL100 DONE\n"
+    open(status, "w").write(good_status + "unit: 70\n")
+    run(cmd_status, sa, 3, "status duplicate unit: 7 + unit: 70 refused (r4 d3)")
+    open(status, "w").write(good_status + f"final_pdf_sha256: {'b' * 64}\n")
+    run(cmd_status, sa, 3, "status two final_pdf_sha256 lines refused (r4 d3)")
+    open(status, "w").write(good_status + "- C99\n")
+    run(cmd_status, sa, 3, "status malformed extra row - C99 refused (r4 d3)")
+    open(status, "w").write(good_status)
+    run(cmd_status, sa, 0, "status clean again accepted")
+    open(note, "w").write(f"unit: 7\nunit: 70\nchildren: 2/2\nchildren: 0/2\nfinal_pdf_sha256: {sha}\nfinal_pdf_sha256: {'b' * 64}\n")
+    run(cmd_note, na, 3, "note contradictory duplicate unit/children/sha lines refused (r4 d4)")
+    open(note, "w").write(f"unit: 7\nchildren: 2/2\nfinal_pdf_sha256: {sha}\n")
+    run(cmd_note, na, 0, "note single lines accepted again")
+    inst("P2", "UNIT-PDF", life="DONE", parent="")
+    run(cmd_one_open, {"type": "UNIT-PDF", "unit": "7", "instance": "P1"}, 3,
+        "second DONE parent refused at close re-proof (r4 d5)")
+    inst("P2", "UNIT-PDF", life="CANCELLED", parent="")
+    run(cmd_one_open, {"type": "UNIT-PDF", "unit": "7", "instance": "P1"}, 0,
+        "cancelled predecessor parent allowed (redo path)")
+    os.remove(os.path.join(INST, "P2.md"))
     shutil.rmtree(t)
     print(f"composite_check selftest {ok[0]}/{ok[1]}")
     return 0 if ok[0] == ok[1] else 1

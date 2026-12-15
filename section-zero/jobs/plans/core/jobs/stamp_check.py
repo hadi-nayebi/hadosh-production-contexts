@@ -23,8 +23,10 @@ Formats this tool defines (the contract the four gate types write to):
   feedback    header lines `sha:`, `stage:`, `score:`, `verdict:`, `hadi_ref:`, `received_at:`,
               then a line `---`, then his exact words as `> ` quote lines (>= 20 non-space chars),
               then items `- [S:<standard id>|none] <his item>`; a REJECT needs >= 1 item.
-  packet      header `sha:`, `last_seen_sha:` (same kind or `none`), `score:`, `voice_note:` (*.mp3),
-              `link:` (the PDF path or live link), then change lines `- [S:<id>|none] ...` (>= 1) and
+  packet      header `sha:`, `last_seen_sha:` (same kind or `none`), `score:`, `voice_note:` (*.mp3
+              that EXISTS non-empty, path relative to cwd or the packet dir), `link:` (existing local
+              path, or http(s) URL with a real host — example.invalid refused), then change lines
+              `- [S:<id>|none] ...` (>= 1) and
               question lines `Q: ...` (<= --max-questions).
 
 Usage (exit 0 pass · 1 finding · 2 usage/unreadable):
@@ -226,7 +228,22 @@ def cmd_packet(path, kind, sha, maxq):
     need(ls != sha, f"{where}: last_seen_sha equals sha (nothing changed)")
     need(re.fullmatch(r"\d{1,3}", h.get("score", "")) and int(h["score"]) <= 100, f"{where}: score not an int 0..100")
     need(h.get("voice_note", "").endswith(".mp3"), f"{where}: voice_note is not an .mp3 path")
+    # PDF-FINAL100 r3 d1: /nonexistent/nope.mp3 + example.invalid link passed.
+    base = os.path.dirname(os.path.abspath(path))
+    def exists(p):
+        return any(os.path.isfile(c) and os.path.getsize(c) > 0
+                   for c in (p, os.path.join(base, p)))
+    need(exists(h["voice_note"]), f"{where}: voice_note {h['voice_note']!r} does not exist (or is empty)")
     need(h.get("link"), f"{where}: link missing")
+    link = h["link"]
+    if re.match(r"https?://", link):
+        host = re.match(r"https?://([^/:?#]+)", link).group(1)
+        need(re.fullmatch(r"[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+", host)
+             and not host.endswith((".invalid", ".example", ".test", ".localhost"))
+             and not host.startswith("example."),
+             f"{where}: link host {host!r} is not a real host")
+    else:
+        need(exists(link), f"{where}: link {link!r} is not an existing file")
     ch = [ln for ln in text.splitlines() if ln.startswith("- ")]
     need(ch, f"{where}: no change lines")
     for c in ch:
@@ -250,12 +267,15 @@ def cmd_ready_pdf(a):
     need(not any(r["verdict"] == "FINAL" for r in rows), "ready-pdf: unit already FINAL 100")
     if a.stage == 80:
         need(not any(r["verdict"] == "STAMP" for r in rows), "ready-pdf: unit already stamped 80; next is the final-100 gate")
-        if not a.first_unit:
-            need(a.prev_stamps, "ready-pdf: --prev-stamps or --first-unit required")
-            prev = verdict_rows(open(a.prev_stamps).read() if os.path.exists(a.prev_stamps) else "", "prev STAMPS")
-            need(any(r["verdict"] in ("STAMP", "FINAL") for r in prev), "ready-pdf: previous unit in story order is not stamped")
     else:
         need(any(r["verdict"] == "STAMP" for r in rows), "ready-pdf: no stamp-80 row for this unit")
+    # PDF-FINAL100 r3 step1: story order binds at BOTH stages — stage 100
+    # previously ignored prev-stamps entirely (planted: prev never stamped
+    # exit 0, no flag at all exit 0).
+    if not a.first_unit:
+        need(a.prev_stamps, "ready-pdf: --prev-stamps or --first-unit required (both stages)")
+        prev = verdict_rows(open(a.prev_stamps).read() if os.path.exists(a.prev_stamps) else "", "prev STAMPS")
+        need(any(r["verdict"] in ("STAMP", "FINAL") for r in prev), "ready-pdf: previous unit in story order is not stamped")
     return 0
 
 
@@ -546,9 +566,21 @@ def selftest():
         run(["ready-pdf", "--pdf", pdf, "--sha", S, "--stage", "100", "--stamps", st, "--score-json", "-", "--first-unit"], 1, good_score)  # raw < 99
         run(["ready-pdf", "--pdf", pdf, "--sha", S, "--stage", "100", "--stamps", st, "--score-json", "-", "--first-unit"], 0,
             json.dumps({"raw": 99.0, "fresh": "PASS", "fresh_same_pdf": True}))
+        good99 = json.dumps({"raw": 99.0, "fresh": "PASS", "fresh_same_pdf": True})
+        run(["ready-pdf", "--pdf", pdf, "--sha", S, "--stage", "100", "--stamps", st, "--score-json", "-"], 1, good99)  # r3: no prev flag at 100
+        empty_prev = W("q/STAMPS.md", hdr)
+        run(["ready-pdf", "--pdf", pdf, "--sha", S, "--stage", "100", "--stamps", st, "--score-json", "-", "--prev-stamps", empty_prev], 1, good99)  # prev never stamped
+        run(["ready-pdf", "--pdf", pdf, "--sha", S, "--stage", "100", "--stamps", st, "--score-json", "-", "--prev-stamps", pv], 0, good99)  # prev stamped
         # packet
-        pk = W("u/HADI_PACKET.md", f"sha: {S}\nlast_seen_sha: none\nscore: 81\nvoice_note: voice/x.mp3\nlink: u/unit.pdf\n- [S:V7] grid fixed\nQ: colours ok?\n")
+        W("u/voice/x.mp3", "mp3bytes"); W("u/packet-link.pdf", "%PDF-fake")
+        pk = W("u/HADI_PACKET.md", f"sha: {S}\nlast_seen_sha: none\nscore: 81\nvoice_note: voice/x.mp3\nlink: packet-link.pdf\n- [S:V7] grid fixed\nQ: colours ok?\n")
         run(["packet", "--file", pk, "--kind", "pdf", "--sha", S, "--max-questions", "1"], 0)
+        W("u/HADI_PACKET.md", f"sha: {S}\nlast_seen_sha: none\nscore: 81\nvoice_note: /nonexistent/nope.mp3\nlink: https://example.invalid/x\n- [S:V7] grid fixed\n")
+        run(["packet", "--file", pk, "--kind", "pdf", "--sha", S, "--max-questions", "1"], 1)  # r3 d1 planted
+        W("u/HADI_PACKET.md", f"sha: {S}\nlast_seen_sha: none\nscore: 81\nvoice_note: voice/x.mp3\nlink: https://example.invalid/x\n- [S:V7] grid fixed\n")
+        run(["packet", "--file", pk, "--kind", "pdf", "--sha", S, "--max-questions", "1"], 1)  # invented link host
+        W("u/HADI_PACKET.md", f"sha: {S}\nlast_seen_sha: none\nscore: 81\nvoice_note: voice/x.mp3\nlink: missing.pdf\n- [S:V7] grid fixed\n")
+        run(["packet", "--file", pk, "--kind", "pdf", "--sha", S, "--max-questions", "1"], 1)  # link file missing
         W("u/HADI_PACKET.md", f"sha: {S}\nlast_seen_sha: none\nscore: 81\nlink: u/unit.pdf\n- [S:V7] grid fixed\nQ: a?\nQ: b?\n")
         run(["packet", "--file", pk, "--kind", "pdf", "--sha", S, "--max-questions", "1"], 1)
         # shared-copy

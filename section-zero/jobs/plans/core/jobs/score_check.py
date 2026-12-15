@@ -88,7 +88,7 @@ def check(f, sha, unit, std, catalog, reference, stage, pdf=None, unit_dir=None,
         errs.append(f"watched_s {vals['watched_s']} < runtime_s {runtime_s}: the watch is shorter than the unit")
     if unit_dir:
         others = sorted(x for x in os.listdir(unit_dir) if x.startswith('json_score_') and x.endswith('.md')
-                        and os.path.join(unit_dir, x) != os.path.abspath(f)) if os.path.isdir(unit_dir) else []
+                        and os.path.abspath(os.path.join(unit_dir, x)) != os.path.abspath(f)) if os.path.isdir(unit_dir) else []
         declared = [] if vals['previous_scores'] == 'none' else sorted(x.strip() for x in vals['previous_scores'].split(',') if x.strip())
         if declared != others: errs.append(f'previous_scores {declared} != other score files in unit dir {others} (blind declaration)')
     nums = {}
@@ -110,16 +110,17 @@ def check(f, sha, unit, std, catalog, reference, stage, pdf=None, unit_dir=None,
     ids = {b.get('id') for b in u.get('beats') or [] if isinstance(b, dict)} | {s.get('id') for s in u.get('scenes') or [] if isinstance(s, dict)}
     stds = json.load(open(std)); sids = {x.get('id') for g in GROUPS for x in stds.get(g) or [] if isinstance(x, dict)}
     npages = pages(pdf) if pdf else 0
+    gap_floor = 99 if stage == 'final100' else 80
     if vals['gaps'] == 'none':
         if gaps: errs.append('gaps: none but gap lines present')
-        if nums.get('score', 0) < 80: errs.append(f'score {nums.get("score")} < 80 with no gaps')
+        if nums.get('score', 0) < gap_floor: errs.append(f'score {nums.get("score")} < {gap_floor} with no gaps at stage {stage} (final100 under 99 must mint gap children)')
         low = [g for g in GROUPS if nums.get(g, 0) < FLOOR]
         if low: errs.append(f'gaps: none but {low} under per-group floor {FLOOR}')
     elif not NUM.match(vals['gaps']) or int(vals['gaps']) < 1:
         errs.append(f'gaps {vals["gaps"]!r} is neither none nor a positive count')
     else:
         if int(vals['gaps']) != len(gaps): errs.append(f'gaps: {vals["gaps"]} but {len(gaps)} gap lines')
-        if nums.get('score', 0) >= 80: errs.append(f'score {nums.get("score")} >= 80 with gaps open')
+        if nums.get('score', 0) >= gap_floor: errs.append(f'score {nums.get("score")} >= {gap_floor} with gaps open at stage {stage}')
     gap_ids, triples, pairs = set(), set(), set()
     for n, s in gaps:
         m = GAP.match(s)
@@ -204,7 +205,48 @@ def selftest():
     open(os.path.join(d, 'json_score_old.md'), 'w').write('old')
     assert run(clean), 'undeclared previous score passed'; ok += 1
     assert run(clean.replace('previous_scores: none', 'previous_scores: json_score_old.md')) == []; ok += 1
+    # Noema r6: relative --unit-dir must not count the score file itself
+    cwd = os.getcwd(); os.chdir(os.path.dirname(d))
+    try:
+        rel = os.path.relpath(d)
+        p = os.path.join(d, 'json_score_abc.md'); open(p, 'w').write(clean.replace('previous_scores: none', 'previous_scores: json_score_old.md'))
+        assert check(p, **dict(A, unit_dir=rel)) == [], check(p, **dict(A, unit_dir=rel)); ok += 1
+    finally: os.chdir(cwd)
+    os.remove(os.path.join(d, 'json_score_abc.md'))
+    # Noema r6: final100 score 80 gaps none refuses; with gaps passes; 99 gaps none passes
+    fin = head.format(80, 80, 80, 80, 'none', 80).replace('stage: stamp80', 'stage: final100').replace('previous_scores: none', 'previous_scores: json_score_old.md')
+    p = os.path.join(d, 's.md'); open(p, 'w').write(fin + 'gaps: none\n')
+    assert check(p, **dict(A, stage='final100')), 'final100 80 gaps none passed'; ok += 1
+    open(p, 'w').write(fin + 'gaps: 1\n- b1 | caption arrives after word | [S1] | FIX-A\n')
+    assert check(p, **dict(A, stage='final100')) == [], check(p, **dict(A, stage='final100')); ok += 1
+    # Noema r6: note contradicting score refuses, matching note passes
+    open(p, 'w').write(clean.replace('previous_scores: none', 'previous_scores: json_score_old.md'))
+    np_ = os.path.join(d, 'note.md')
+    open(np_, 'w').write('instance: I1\nplayer: https://evil.example/?x=abc\nsha: zzz\nwatched_s: 1\nresult: banana purple elephant\n')
+    assert check_note(p, np_, 'I1'), 'contradicting note passed'; ok += 1
+    open(np_, 'w').write('instance: I1\nplayer: https://player.example/watch?sha=abc\nsha: abc\nwatched_s: 90\nresult: scored eighty clean pass\n')
+    assert check_note(p, np_, 'I1') == [], check_note(p, np_, 'I1'); ok += 1
     shutil.rmtree(d); print(f'score_check selftest PASS {ok}/{ok}')
+
+
+def check_note(score_file, note_file, instance):
+    # Noema UNIT-SCORE r6: note player/sha/watched_s were presence-only and could
+    # contradict the score file it submits (evil host, sha zzz, watched_s 1 passed).
+    def kv(path):
+        out = {}
+        for line in open(path, encoding='utf-8'):
+            m = re.match(r'^([a-z_]+):\s*(.*?)\s*$', line.rstrip('\n'))
+            if m:
+                if m.group(1) in out: out[m.group(1)] = None
+                else: out[m.group(1)] = m.group(2)
+        return out
+    s, n, errs = kv(score_file), kv(note_file), []
+    if n.get('instance') != instance: errs.append(f"note instance {n.get('instance')!r} != {instance!r}")
+    for k in ('player', 'sha', 'watched_s'):
+        if n.get(k) != s.get(k): errs.append(f'note {k} {n.get(k)!r} != score file {s.get(k)!r}')
+    if len(set(re.findall(r'[a-z0-9]+', (n.get('result') or '').lower()))) < 3:
+        errs.append('note result has fewer than 3 distinct words')
+    return errs
 
 
 def arg(a, n, dflt=None): return a[a.index(n) + 1] if n in a else dflt
@@ -213,6 +255,13 @@ def arg(a, n, dflt=None): return a[a.index(n) + 1] if n in a else dflt
 def main(a):
     if not a or a[0] in ('-h', '--help'): print(__doc__); return 2
     if a[0] == 'selftest': selftest(); return 0
+    if a[0] == 'note':
+        if len(a) < 3 or '--instance' not in a: print(__doc__); return 2
+        try: e = check_note(a[1], a[2], arg(a, '--instance'))
+        except (OSError, ValueError) as ex: print(f'score_check: {type(ex).__name__}: {ex}'); return 2
+        for x in e: print('FINDING', x)
+        print('score_check note:', 'PASS' if not e else f'{len(e)} finding(s)')
+        return 1 if e else 0
     need = ['--sha', '--unit', '--standards', '--catalog', '--reference', '--stage', '--runtime-s', '--player-origin']
     if any(n not in a for n in need): print(__doc__); return 2
     try:

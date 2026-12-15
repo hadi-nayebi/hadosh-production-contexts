@@ -4,9 +4,9 @@ family: TLDR
 stage: report
 status: done
 owner: ravi
-updated: "2026-12-15 13:21"
+updated: "2026-12-15 13:33 EST"
 attempts: 1
-target_file: plans/hq/inbox_ravi/r-798.md
+target_file: plans/hq/inbox_ravi/
 ---
 
-done TLDR-1321w two-stage TLDR discussion
+done TLDR-1321w answering n-1814

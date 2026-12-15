@@ -45,3 +45,5 @@ What: living bottleneck list with a diagnostic test; dependencies (what a row CO
 - 2026-12-15 13:10 Hadi: joint Ravi+Noema dashboard image every 30 min — cron sz-dashboard-30min from 13:31 (adds verdicts-over-time line chart, measured-rate estimate only). OPEN until delivered each run.
 
 - 2026-12-15 13:21 Hadi: every TLDR = run gathers+acts+reports into its own chat, report wakes that chat agent who reviews and acts; discuss with Noema. OPEN (note sent, merged answer owed).
+
+- 2026-12-15 13:28 Hadi: emoji first on every message showing who the audio is for (👤 Hadi only, 👥 both, 🤝 lead to lead). DONE both leads 13:30.

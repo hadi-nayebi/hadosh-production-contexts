@@ -3,7 +3,7 @@ type_id: UNIT-SCORE
 title: "Score one live unit out of 100, blind, and turn gaps into child jobs"
 group: json
 subgroup: unit-readiness
-version: 5
+version: 6
 status: draft-for-review
 kind: atomic
 children: []
@@ -15,7 +15,7 @@ ready_when: "every visual/choreo/sync child of the unit's UNIT-JSON is DONE (ins
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
 do_not_pick_when: "scorer claimed any JSON-writing instance on this unit (instance_checks not-maker --unit <unit_id> refuses at claim); a UNIT-SCORE already live or DONE for this scope.video, scope.unit and resolve.sha (one-open --key scope.video,scope.unit,resolve.sha refuses); the JSON-CHECK sha differs from the live sha (sha-match refuses)"
 inputs: ["live unit at the live sha (player link on the pinned resolve.player_origin carrying the sha as an exact path segment or exact query value) with runtime_s and player_origin recorded in resolve", "JSON-CHECK instance DONE on that sha", "the unit's final PDF @sha", "video + unit standards{} @sha", "the comparison reference <name>@<sha> and player origin pinned by VIDEO-CREATE (the cut the film must not fall below); previous score files are NOT inputs and must not be opened"]
-output: "<unit_dir>/json_score_<sha>.md in the strict score format: sha, stage (stamp80|final100), reference <name>@<sha>, player link on the pinned player_origin carrying the sha as an exact path segment or exact query value (a substring of a longer token or a #fragment refuses), watched_s at least runtime_s and at most 180, previous_scores blind declaration naming every other json_score_*.md in the unit dir (or none), four group subscores, the stated equal weights, below_reference stretches, score = rounded mean (capped 79 when any stretch is below the reference OR any group is under the per-group floor 70), and either `gaps: none` (score 80+ and every group at or above 70) or one line per gap naming the beat/scene id, a defect of at least 4 distinct words, a resolvable citation and the atomic fixing type; duplicate (id, fixing type) pairs refuse whatever the citation, as do duplicate (id, citation, fixing type) triples"
+output: "<unit_dir>/json_score_<sha>.md in the strict score format: sha, stage (stamp80|final100), reference <name>@<sha>, player link on the pinned player_origin carrying the sha as an exact path segment or exact query value (a substring of a longer token or a #fragment refuses), watched_s at least runtime_s and at most 180, previous_scores blind declaration naming every other json_score_*.md in the unit dir (or none), four group subscores, the stated equal weights, below_reference stretches, score = rounded mean (capped 79 when any stretch is below the reference OR any group is under the per-group floor 70), and either `gaps: none` (stamp80 score 80+, final100 score 99+, every group at or above 70; final100 under 99 must mint gap children toward UNIT-FINAL100) or one line per gap naming the beat/scene id, a defect of at least 4 distinct words, a resolvable citation and the atomic fixing type; duplicate (id, fixing type) pairs refuse whatever the citation, as do duplicate (id, citation, fixing type) triples"
 estimated_minutes: 10
 size_bucket: 10
 kill_at_minutes: 20
@@ -27,7 +27,7 @@ standards_groups: ["transcript", "audio", "visual", "structure"]
 instance_fill: ["scope.video, scope.unit", "source=[unit file @live sha, JSON-CHECK instance id + sha, final PDF @sha, standards @sha, reference <name>@<sha>, player_origin]", "target_files=[<unit_dir>/json_score_<sha>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "target_paths=[] (markdown only)", "may_create_paths=[]", "resolve={unit_id, unit_dir, sha, unit_file, standards_file, reference, stage, final_pdf, lead_inbox, runtime_s, player_origin (https://<host> pinned by VIDEO-CREATE), unit_json_instance, unit_json_children}"]
 info_flow: "review"
 compartment: unit
-deliverables: [{"kind": "file", "path": "<unit_dir>/json_score_<sha>.md", "check": "python3 plans/core/jobs/score_check.py <unit_dir>/json_score_<sha>.md --sha <sha> --unit <unit_file> --standards <standards_file> --catalog plans/job_types --reference <reference> --stage <stage> --runtime-s <runtime_s> --player-origin <player_origin> --pdf <final_pdf> --unit-dir <unit_dir>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require player,sha,watched_s,result --words result:3"}]
+deliverables: [{"kind": "file", "path": "<unit_dir>/json_score_<sha>.md", "check": "python3 plans/core/jobs/score_check.py <unit_dir>/json_score_<sha>.md --sha <sha> --unit <unit_file> --standards <standards_file> --catalog plans/job_types --reference <reference> --stage <stage> --runtime-s <runtime_s> --player-origin <player_origin> --pdf <final_pdf> --unit-dir <unit_dir>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/score_check.py note <unit_dir>/json_score_<sha>.md plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id>"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -79,14 +79,14 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - The submit commit touches exactly `target_files` plus this instance's own job file; it writes markdown only, so `target_paths` and `may_create_paths` are empty and any JSON in the diff refuses.
-- score_check exit 0 with --runtime-s and --player-origin from resolve: exact sha, enumerated stage, reference <name>@<sha>, player link on the pinned player_origin carrying the sha as an exact path segment or exact query value (substring/fragment refuses), runtime_s <= watched_s <= 180, previous_scores declaration matching the unit dir; four integer subscores; stated weights; score equals the mean capped at 79 by below_reference or any group under floor 70; gaps none only at 80+ with every group >= 70, gaps present below 80; every gap id exists, defect at least 4 distinct words, no duplicate (id, fixing type) pair or triple, every citation resolves, every fixing type is atomic and in the catalog
+- score_check exit 0 with --runtime-s and --player-origin from resolve: exact sha, enumerated stage, reference <name>@<sha>, player link on the pinned player_origin carrying the sha as an exact path segment or exact query value (substring/fragment refuses), runtime_s <= watched_s <= 180, previous_scores declaration matching the unit dir; four integer subscores; stated weights; score equals the mean capped at 79 by below_reference or any group under floor 70; gaps none only at stamp80 80+ / final100 99+ with every group >= 70, gaps present below that stage floor; every gap id exists, defect at least 4 distinct words, no duplicate (id, fixing type) pair or triple, every citation resolves, every fixing type is atomic and in the catalog
 - claim guards passed: scorer is not a maker on this unit; one score per video+unit+sha; JSON-CHECK ran on this sha; UNIT-JSON children DONE (close check)
-- hq note passes asset_checks note --instance with player, sha, watched_s and a result of at least 3 distinct words
+- hq note passes score_check note cross-check (player/sha/watched_s equal score file) --instance with player, sha, watched_s and a result of at least 3 distinct words
 - defect truth is reviewer-judged, not checker-proven: the other-team re-watch samples gap lines as well as scoring a group
 
 ## 5. Report + git stamp
 Subject: `<instance_id> unit scored`
-Trailers: `Job-Type: UNIT-SCORE@v5` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: UNIT-SCORE@v6` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

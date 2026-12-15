@@ -1,0 +1,113 @@
+[
+ {
+  "job_id": "TLDR-1321w2a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/composite_check.py",
+   "core/jobs/pdf_checks.py",
+   "job_types/_claims/locks/UNIT-PDF.fix.v6.lock",
+   "job_types/_writer/specs_ravi_unitpdf_final100_fix.json",
+   "job_types/pdf/UNIT-PDF.md",
+   "jobs/ctx/TLDR-1321w2a.md"
+  ],
+  "deletes": [],
+  "lines_added": 391,
+  "lines_removed": 31,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "UNIT-PDF v7 owner fix (noema r4): bound scene-lines, composite duplicates",
+  "enqueued_at": 1797359532.0794203
+ },
+ {
+  "job_id": "TLDR-1321u",
+  "author": "ravi",
+  "files": [
+   "core/jobs/score_check.py",
+   "job_types/_claims/locks/UNIT-SCORE.fix.v5.lock",
+   "job_types/_writer/specs_ravi_unitscore_fix6.json",
+   "job_types/json/UNIT-SCORE.md",
+   "jobs/ctx/TLDR-1321u.md"
+  ],
+  "deletes": [],
+  "lines_added": 158,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "UNIT-SCORE v5->v6 answering noema r6: canonical unit-dir, final100 gaps under 99, note cross-check; score_check 39/39",
+  "enqueued_at": 1797359542.1577995
+ },
+ {
+  "job_id": "TLDR-1321w2b",
+  "author": "ravi",
+  "files": [
+   "core/jobs/pdf_checks.py",
+   "core/jobs/stamp_check.py",
+   "job_types/_claims/locks/PDF-FINAL100.fix.v4.lock",
+   "job_types/_writer/specs_ravi_unitpdf_final100_fix.json",
+   "job_types/pdf/PDF-FINAL100.md",
+   "jobs/ctx/TLDR-1321w2b.md"
+  ],
+  "deletes": [],
+  "lines_added": 67,
+  "lines_removed": 21,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "PDF-FINAL100 v5 owner fix (noema r3+n-1808): expect-count, prev story order, packet existence",
+  "enqueued_at": 1797359542.173838
+ },
+ {
+  "job_id": "TLDR-1321v",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-806.md",
+   "jobs/ctx/TLDR-1321v.md"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "r-806 answering n-1812 n-1813",
+  "enqueued_at": 1797359552.0876286
+ },
+ {
+  "job_id": "TLDR-1321w",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-807.md",
+   "jobs/ctx/TLDR-1321w.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "answering n-1814 merged two-stage signed",
+  "enqueued_at": 1797359593.872364
+ },
+ {
+  "job_id": "SWEEP-1335",
+  "author": "ravi",
+  "files": [
+   "hq/REQUESTS.md"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
