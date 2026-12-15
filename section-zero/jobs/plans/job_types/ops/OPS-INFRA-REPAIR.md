@@ -1,0 +1,62 @@
+---
+type_id: OPS-INFRA-REPAIR
+group: ops
+subgroup: readiness
+version: 1
+status: draft-for-review
+kind: atomic
+children: []
+owner: lane
+default_lane: Learning
+ready_when: "broken/missing capability"
+pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on same scope"
+do_not_pick_when: "held_on input missing, frozen span, maker would review own work"
+filter_tags: [ops, learning, transcript-or-pdf-ready]
+side_chats: [Learning, Reviews]
+inputs: ["broken/missing capability"]
+output: "capability proven by test job"
+estimated_minutes: 15
+size_bucket: 20
+kill_at_minutes: 40
+reviewer: non-maker
+review_method: "sample 5 claims from report; pass only if <=1/5 wrong, with evidence"
+film_or_system: system
+skills_to_load: []
+instance_id: ""
+type_version: ""
+lifecycle: ""
+held_on: ""
+objective: ""
+source: []
+scope: {video: "", unit: "", segment: "", scene: "", beat: ""}
+target_files: []
+target_paths: []
+may_create_paths: []
+depends_on_instances: []
+parent_instance: ""
+redo_of: ""
+deadline: ""
+claimed_by: ""
+claimed_at: ""
+done_at: ""
+own_minutes: ""
+attempts: 0
+writer: Noema
+reviewer_writer: Ravi
+---
+# OPS-INFRA-REPAIR — Infra repair/provisioning
+## 1. Start
+Infra repair/provisioning. Ready when: broken/missing capability. Missing/sha-mismatch source: HELD held_on exact input, seal BLOCKED, take other work.
+## 2. Context gathering
+Instance front matter; producer outputs for depends_on; unit transcript/PDF context; Hadi ARC/walkthrough; standards; template/lifecycle. Nothing else needed.
+## 3. Steps (timed)
+1. Claim fresh-head first-commit-wins, claimed_by/at commit before work. (~1 min)
+2. provision worktree spool config or repair; verify claimable. (~13 min)
+3. Seal final commit, remote readback, one-line inbox note. (~1 min)
+## 4. Done-check (deterministic)
+- Commit touches exactly target_files; JSON diff inside target_paths (+may_create_paths CREATE only); FILL/LINK no key add/remove.
+- capability proven by test job.
+## 5. Report + git stamp
+Subject instance_id change. Trailers Job-Type:OPS-INFRA-REPAIR@v1 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
+## 6. Failure
+Checker refusal fix once, second FAILED cause. Kill at 40 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.

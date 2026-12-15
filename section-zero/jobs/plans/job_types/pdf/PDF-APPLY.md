@@ -1,34 +1,62 @@
 ---
-id: PDF-APPLY
-title: Apply one feedback item
+type_id: PDF-APPLY
 group: pdf
-kind: leaf
-status: draft-for-review
+subgroup: readiness
 version: 1
+status: draft-for-review
+kind: atomic
+children: []
+owner: lane
+default_lane: Forward
+ready_when: "PDF-STAMP80"
+pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on same scope"
+do_not_pick_when: "held_on input missing, frozen span, maker would review own work"
+filter_tags: [pdf, forward, transcript-or-pdf-ready]
+side_chats: [Forward, Reviews]
+inputs: ["PDF-STAMP80"]
+output: "item closed with before/after; no other changes"
 estimated_minutes: 5
 size_bucket: 5
 kill_at_minutes: 10
-depends_on: [PDF-STAMP80]
-inputs: [one Hadi feedback item]
-readiness: pickable only when depends_on inputs exist; else HELD held_on exact input
-instance_fields: {lifecycle: PLANNED, held_on: null, source: null, source_sha: null, target_files: [], target_paths: [], may_create_paths: [], attempts: 0, redo_of: null, claimed_by: null, claimed_at: null, done_at: null, readiness_stage: null}
-review: {different_worker: true, sample_claims: 5, pass: wrong<=1/5}
-communication: {seal_inbox_note: true, email: lead-to-lead planning/decisions only}
-commit_schema: {trailers: [Job-Type, Category, Film-Delta, System-Delta, Seal-Type, Seal-Output, Seal-Review, Schema-Version], checker: refuse unlisted target_files/paths; FILL/LINK never add/remove keys}
-shared_location: section-zero/jobs/plans/job_types/pdf/
+reviewer: non-maker
+review_method: "sample 5 claims from report; pass only if <=1/5 wrong, with evidence"
+film_or_system: film
+skills_to_load: []
+instance_id: ""
+type_version: ""
+lifecycle: ""
+held_on: ""
+objective: ""
+source: []
+scope: {video: "", unit: "", segment: "", scene: "", beat: ""}
+target_files: []
+target_paths: []
+may_create_paths: []
+depends_on_instances: []
+parent_instance: ""
+redo_of: ""
+deadline: ""
+claimed_by: ""
+claimed_at: ""
+done_at: ""
+own_minutes: ""
+attempts: 0
+writer: Noema
+reviewer_writer: Ravi
 ---
 # PDF-APPLY — Apply one feedback item
-## Start
-Objective: Apply one feedback item. Instance inputs: one Hadi feedback item. Claim first (git commit, first-commit-wins), claimed_at starts kill clock (10 min).
-## Context gathering
-Read instance front matter, depends_on producer outputs, unit transcript/PDF context as applicable, Hadi ARC/walkthrough for the beat, standards. Missing input: HELD held_on exact input, take other work same wake.
-## Steps (timed, own work 5 min)
-1. Verify inputs/source sha; invalidate dependents if sha changed. (~1 min)
+## 1. Start
+Apply one feedback item. Ready when: PDF-STAMP80. Missing/sha-mismatch source: HELD held_on exact input, seal BLOCKED, take other work.
+## 2. Context gathering
+Instance front matter; producer outputs for depends_on; unit transcript/PDF context; Hadi ARC/walkthrough; standards; template/lifecycle. Nothing else needed.
+## 3. Steps (timed)
+1. Claim fresh-head first-commit-wins, claimed_by/at commit before work. (~1 min)
 2. apply one item; re-render affected pages. (~3 min)
-3. Self-check vs done-check; stage seal: validator/readback. (~1 min)
-## Done-check (deterministic vs instance front matter)
-item closed with before/after; no other changes. Commit touches only target_files/target_paths (may_create_paths CREATE only).
-## Report + git stamp
-Report lines: result, evidence, readiness_stage, durations claimed_at/done_at. Commit trailers Job-Type/Category/Film-Delta/System-Delta/Seal-*/Schema-Version. SEALED = remote readback + one-line inbox note.
-## Failure
-BLOCKED -> HELD with exact cause, worker takes other work. Killed at kill_at: partial never merged, exact step/cause, change something, reactivate; twice killed diagnose type vs input. REJECTED -> -R different worker.
+3. Seal final commit, remote readback, one-line inbox note. (~1 min)
+## 4. Done-check (deterministic)
+- Commit touches exactly target_files; JSON diff inside target_paths (+may_create_paths CREATE only); FILL/LINK no key add/remove.
+- item closed with before/after; no other changes.
+## 5. Report + git stamp
+Subject instance_id change. Trailers Job-Type:PDF-APPLY@v1 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
+## 6. Failure
+Checker refusal fix once, second FAILED cause. Kill at 10 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.
