@@ -23,8 +23,8 @@ Usage (exit 0 ok, 3 refused with reason, 2 usage/unreadable):
 Instances: $JOBS_INST_DIR or plans/job_instances (same convention as jobs.py).
 Status file lines: `- <child_id> <TYPE> <LIFECYCLE>`, header `unit: U`,
 `final_pdf_sha256: <64hex>`. Producer/register children name their plan row
-in objective as `plan_row: <id>`. Registry entry: {id, status: approved,
-unit, pdf_sha, asset_path, asset_sha256} (+ reuse_approved_for: [plan_sha]
+in objective as `plan_row: <id>`. Registry: canonical {entries: [{id, status: approved, medium, role,
+unit, pdf_sha, asset_path, asset_sha256}]} (+ reuse_approved_for: [plan_sha]
 for reuse); coverage opens asset_path and hashes it (Noema ASSET-PACK r4:
 sixty-four repeated letters passed as asset_sha256). done_at values are
 compared as instants, never strings (r4: 10:30+02:00 passed as after 09:30Z).
@@ -273,8 +273,11 @@ def load_plan(path):
         # checked non-empty only. Mirror plan_check.py PRODUCERS/CITE
         # exactly (per-medium whitelist, canonical cite, cue audio-only).
         if r.get("producer") and r["producer"] not in PRODUCERS[r["medium"]]:
+            extra = (" (voice/onsets rows belong to UNIT-AUDIO-PASS, never "
+                     "an ASSET-PACK child)" if r["producer"] in
+                     ("AUD-VOICE-TAKE", "AUD-WORD-ONSETS") else "")
             raise ValueError(f"plan row {r['id']}: producer {r['producer']!r} is not a "
-                             f"whitelisted {r['medium']} producing type {sorted(PRODUCERS[r['medium']])}")
+                             f"whitelisted {r['medium']} producing type {sorted(PRODUCERS[r['medium']])}{extra}")
         if not CITE.match(str(r["cite"])):
             raise ValueError(f"plan row {r['id']}: cite {r['cite']!r} is not "
                              "p<page>.<panel> (canonical) or cue:<beat>")
@@ -296,12 +299,14 @@ def load_plan(path):
     return plan, rows
 
 
-# Per-medium producer whitelist + cite shape, mirrored from plan_check.py
-# (Noema ASSET-PACK r7). Keep in sync: plan_check is the plan-time gate,
-# this is the pack close-time re-proof on the same plan bytes.
+# Per-medium producer whitelist + cite shape (Noema ASSET-PACK r7/r8).
+# AUD-VOICE-TAKE and AUD-WORD-ONSETS are NOT pack producers: they require
+# a UNIT-AUDIO-PASS parent and are not ASSET-PACK children, so a voice or
+# onsets row refuses in load_plan — coverage and asset-children alike,
+# never coverage exit 0 on a pack that can never close (r8). plan_check.py
+# still whitelists them at plan time; the pack ready/close gate refuses.
 PRODUCERS = {
-    "audio": {"AUD-VOICE-TAKE", "AUD-WORD-ONSETS", "AUD-MUSIC-FIND",
-              "AUD-SFX-FIND", "AUD-EDIT"},
+    "audio": {"AUD-MUSIC-FIND", "AUD-SFX-FIND", "AUD-EDIT"},
     "image": {"IMG-GENERATE", "IMG-EDIT", "IMG-FIND", "BL-STILL"},
     "video": {"VID-BLENDER-RENDER", "VID-FIND", "VID-EDIT"},
     "blender": {"BL-MODEL", "BL-MATERIAL", "BL-LIGHT-CAMERA",
@@ -493,6 +498,25 @@ def cmd_asset_children(a):
                 return refuse(f"ASSET-PACK-REVIEW {f} {rv!r} equals child "
                               f"{k['instance_id']} ({k.get('type_id')}) {f} "
                               "(reviewer must be non-maker)")
+    # Noema ASSET-PACK r8: review sharing the parent pack's own
+    # maker_run/claimed_by passed (parent not in the compared child set);
+    # the lead who minted the pack then approves its registry. The parent
+    # instance must exist and differ on both fields.
+    parents = [fm for fm in all_inst()
+               if fm.get("instance_id") == a["instance"]]
+    if len(parents) != 1:
+        return refuse(f"parent pack instance {a['instance']} found "
+                      f"{len(parents)} times, want exactly 1 "
+                      "(review non-maker vs parent unproved)")
+    for f in ("maker_run", "claimed_by"):
+        pv = str(parents[0].get(f) or "").strip()
+        if not pv:
+            return refuse(f"parent pack {a['instance']} has no {f} "
+                          "(provenance unproved)")
+        if pv == str(review.get(f) or "").strip():
+            return refuse(f"ASSET-PACK-REVIEW {f} {pv!r} equals parent pack "
+                          f"{a['instance']} {f} (reviewer must be non-maker "
+                          "vs the parent too)")
     print(f"COMPOSITE ASSET-CHILDREN OK {len(live)}/{len(live)} "
           f"({len(produced)} produced rows), review last")
     return 0
@@ -514,8 +538,16 @@ def cmd_coverage(a):
         return refuse(f"plan has {len(rows)} rows > {cap} (split into two packs)")
     if plan.get("pdf_sha") != a["pdf-sha"]:
         return refuse(f"plan pdf_sha {plan.get('pdf_sha')!r} != final PDF sha {a['pdf-sha']!r}")
+    # Noema ASSET-PACK r8: canonical registry key is entries (the shape
+    # ASSET-REGISTER writes and ASSET-PACK-REVIEW flips to approved);
+    # coverage read assets, so an entries registry refused every row.
+    if not isinstance(registry, dict) or not isinstance(registry.get("entries"), list) \
+            or "assets" in registry:
+        return refuse("registry is not the canonical entries shape "
+                      "{entries: [...]} written by ASSET-REGISTER/"
+                      "ASSET-PACK-REVIEW")
     reg = {}
-    for e in registry.get("assets") or []:
+    for e in registry.get("entries") or []:
         if isinstance(e, dict) and e.get("id"):
             if e["id"] in reg:
                 return refuse(f"duplicate registry id {e['id']}")
@@ -529,6 +561,14 @@ def cmd_coverage(a):
         if e.get("status") != "approved":
             return refuse(f"plan row {r['id']}: registry {want} status "
                           f"{e.get('status')!r} != approved")
+        # Noema ASSET-PACK r8: registry medium/role were unbound to the
+        # plan row (medium audio role banana approved the image hero row).
+        if e.get("medium") != r["medium"] or \
+                " ".join(str(e.get("role") or "").strip().casefold().split()) != \
+                " ".join(str(r["role"]).strip().casefold().split()):
+            return refuse(f"plan row {r['id']}: registry {want} medium/role "
+                          f"{e.get('medium')!r}/{e.get('role')!r} != plan row "
+                          f"{r['medium']!r}/{r['role']!r}")
         if not HEX64.match(str(e.get("asset_sha256", ""))):
             return refuse(f"plan row {r['id']}: registry {want} has no asset_sha256")
         # Noema r4: asset_sha256 of 64 repeated letters passed, no file opened.
@@ -563,14 +603,16 @@ def cmd_coverage(a):
         if ext not in MEDIA_EXT[r["medium"]]:  # r6: image file covered an audio row
             return refuse(f"plan row {r['id']}: asset {apath!r} extension {ext!r} "
                           f"does not match medium {r['medium']!r}")
-        if not r.get("reuse"):
-            if real in seen_path:
-                return refuse(f"plan rows {seen_path[real]} and {r['id']} share the same "
-                              f"asset_path {apath!r}")
-            if e["asset_sha256"] in seen_sha:
-                return refuse(f"plan rows {seen_sha[e['asset_sha256']]} and {r['id']} share "
-                              "the same asset_sha256")
-            seen_path[real] = r["id"]; seen_sha[e["asset_sha256"]] = r["id"]
+        # Noema ASSET-PACK r8: a reuse row sharing a produced row's
+        # asset_path/sha passed (uniqueness was produced-only). One file,
+        # one row, reuse included.
+        if real in seen_path:
+            return refuse(f"plan rows {seen_path[real]} and {r['id']} share the same "
+                          f"asset_path {apath!r}")
+        if e["asset_sha256"] in seen_sha:
+            return refuse(f"plan rows {seen_sha[e['asset_sha256']]} and {r['id']} share "
+                          "the same asset_sha256")
+        seen_path[real] = r["id"]; seen_sha[e["asset_sha256"]] = r["id"]
         digest = hashlib.sha256(open(real, "rb").read()).hexdigest()
         if digest != e["asset_sha256"]:
             return refuse(f"plan row {r['id']}: asset file sha256 {digest[:12]} != registry "
@@ -644,10 +686,17 @@ def canon_unit(v):
     return m.group(1) if m else s
 
 
+def canon_type(v):
+    """Canonical type spelling: 'asset-pack', 'Asset_Pack', ' ASSET-PACK '
+    are one type (Noema ASSET-PACK r8: lowercase type_id escaped one-open
+    beside the real pack, as scope.unit spellings did at r7)."""
+    return re.sub(r"[\s_]+", "-", str(v or "").strip().casefold())
+
+
 def cmd_one_open(a):
     want = canon_unit(a["unit"])
     for fm in all_inst():
-        if (fm.get("type_id") == a["type"]
+        if (canon_type(fm.get("type_id")) == canon_type(a["type"])
                 and fm.get("instance_id") != a["instance"]
                 and fm.get("lifecycle") not in TERMINAL_OK):
             # empty lifecycle = half-minted, counts as open (Noema ASSET-PACK r3 step 1)
@@ -827,12 +876,15 @@ def selftest():
         fp = os.path.join(t, name); open(fp, "wb").write(name.encode())
         return fp, hashlib.sha256(name.encode()).hexdigest()
     a1p, a1s = asset_file("a1.png"); a2p, a2s = asset_file("a2.mp3"); oldp, olds = asset_file("old1.png")
-    reg = {"assets": [
+    reg = {"entries": [
         {"id": "a1", "status": "approved", "unit": "7", "pdf_sha": "pdfsha1",
+         "medium": "image", "role": "hero",
          "asset_path": a1p, "asset_sha256": a1s},
         {"id": "a2", "status": "approved", "unit": "7", "pdf_sha": "pdfsha1",
+         "medium": "audio", "role": "music",
          "asset_path": a2p, "asset_sha256": a2s},
         {"id": "old1", "status": "approved", "unit": "3", "pdf_sha": "old",
+         "medium": "image", "role": "bg",
          "asset_path": oldp, "asset_sha256": olds, "reuse_approved_for": [plan_sha]}]}
     reg_p = os.path.join(t, "reg.json"); json.dump(reg, open(reg_p, "w"))
     ca = {"plan": plan_p, "registry": reg_p, "unit": "7",
@@ -843,17 +895,17 @@ def selftest():
     run(cmd_coverage, dict(ca, plan=empty_p,
         **{"plan-sha": hashlib.sha256(open(empty_p, "rb").read()).hexdigest()}),
         3, "empty plan + registry (r2 planted pass)")
-    reg["assets"][2].pop("reuse_approved_for")
+    reg["entries"][2].pop("reuse_approved_for")
     json.dump(reg, open(reg_p, "w"))
     run(cmd_coverage, ca, 3, "reuse approved in another unit, stale sha (r2)")
-    reg["assets"][2]["reuse_approved_for"] = [plan_sha]
-    reg["assets"][0]["pdf_sha"] = "stale"
+    reg["entries"][2]["reuse_approved_for"] = [plan_sha]
+    reg["entries"][0]["pdf_sha"] = "stale"
     json.dump(reg, open(reg_p, "w"))
     run(cmd_coverage, ca, 3, "produced entry stale pdf sha")
-    reg["assets"][0]["pdf_sha"] = "pdfsha1"; reg["assets"][0]["status"] = "pending"
+    reg["entries"][0]["pdf_sha"] = "pdfsha1"; reg["entries"][0]["status"] = "pending"
     json.dump(reg, open(reg_p, "w"))
     run(cmd_coverage, ca, 3, "produced entry not approved")
-    reg["assets"][0]["status"] = "approved"
+    reg["entries"][0]["status"] = "approved"
     json.dump(reg, open(reg_p, "w"))
     run(cmd_coverage, dict(ca, **{"plan-sha": "f" * 64}), 3, "plan sha moved")
 
@@ -901,7 +953,7 @@ def selftest():
         **{"plan-sha": hashlib.sha256(open(both_p, "rb").read()).hexdigest()}),
         3, "plan row with both reuse and producer refused (r4)")
     fake = json.loads(json.dumps(reg))
-    for e, ch in zip(fake["assets"], "abc"):
+    for e, ch in zip(fake["entries"], "abc"):
         e["asset_sha256"] = ch * 64
     json.dump(fake, open(reg_p, "w"))
     run(cmd_coverage, ca, 3, "registry asset_sha256 of 64 repeated letters refused, file opened (r4)")
@@ -1004,35 +1056,37 @@ def selftest():
                                ("B4", "ASSET-REGISTER", "plan_row: b2", "2026-12-15T10:30:00+00:00"),
                                ("B5", "ASSET-PACK-REVIEW", "", "2026-12-15T11:00:00+00:00")):
         inst(iid, typ, parent="P7", obj=obj, src=f"plan_b.json @{plan_b_sha}", done_at=dat)
+    inst("P7", "ASSET-PACK", life="RUNNING", parent="")
     ba = {"instance": "P7", "unit": "7", "plan": plan_bp, "plan-sha": plan_b_sha, "type-file": tf2}
     run(cmd_asset_children, ba, 3, "Blender material DONE before model refused (r6 chain order)")
     inst("B3", "BL-MATERIAL", parent="P7", obj="plan_row: b2",
          src=f"plan_b.json @{plan_b_sha}", done_at="2026-12-15T10:15:00+00:00")
     run(cmd_asset_children, ba, 0, "Blender chain in order accepted (r6)")
+    os.remove(os.path.join(INST, "P7.md"))
     # coverage r6 plants
     json.dump(reg, open(reg_p, "w"))
     run(cmd_coverage, ca, 0, "r6 good coverage")
     plan_c = json.loads(json.dumps(plan)); plan_c["assets"][1]["medium"] = "image"
     plan_cp = os.path.join(t, "plan_c.json"); json.dump(plan_c, open(plan_cp, "w"))
     reg2 = json.loads(json.dumps(reg))
-    reg2["assets"][1]["asset_path"] = a1p; reg2["assets"][1]["asset_sha256"] = a1s
+    reg2["entries"][1]["asset_path"] = a1p; reg2["entries"][1]["asset_sha256"] = a1s
     json.dump(reg2, open(reg_p, "w"))
     run(cmd_coverage, dict(ca, plan=plan_cp,
         **{"plan-sha": hashlib.sha256(open(plan_cp, "rb").read()).hexdigest()}),
         3, "same asset_path/sha covering two produced rows refused (r6)")
-    reg2 = json.loads(json.dumps(reg)); reg2["assets"][1]["asset_path"] = a1p
-    reg2["assets"][1]["asset_sha256"] = a1s
+    reg2 = json.loads(json.dumps(reg)); reg2["entries"][1]["asset_path"] = a1p
+    reg2["entries"][1]["asset_sha256"] = a1s
     json.dump(reg2, open(reg_p, "w"))
     run(cmd_coverage, ca, 3, "image file covering an audio row refused by medium (r6)")
     zp = os.path.join(t, "zero.png"); open(zp, "wb").write(b"")
-    reg2 = json.loads(json.dumps(reg)); reg2["assets"][0]["asset_path"] = zp
-    reg2["assets"][0]["asset_sha256"] = hashlib.sha256(b"").hexdigest()
+    reg2 = json.loads(json.dumps(reg)); reg2["entries"][0]["asset_path"] = zp
+    reg2["entries"][0]["asset_sha256"] = hashlib.sha256(b"").hexdigest()
     json.dump(reg2, open(reg_p, "w"))
     run(cmd_coverage, ca, 3, "zero-byte asset refused (r6)")
     outside = os.path.join(os.path.dirname(t), f"composite-outside-{os.getpid()}.png")
     open(outside, "wb").write(b"outside")
-    reg2 = json.loads(json.dumps(reg)); reg2["assets"][0]["asset_path"] = outside
-    reg2["assets"][0]["asset_sha256"] = hashlib.sha256(b"outside").hexdigest()
+    reg2 = json.loads(json.dumps(reg)); reg2["entries"][0]["asset_path"] = outside
+    reg2["entries"][0]["asset_sha256"] = hashlib.sha256(b"outside").hexdigest()
     json.dump(reg2, open(reg_p, "w"))
     run(cmd_coverage, ca, 3, "asset_path outside the repo tree refused (r6)")
     os.remove(outside)
@@ -1043,7 +1097,7 @@ def selftest():
         **{"plan-sha": hashlib.sha256(open(plan_dp, "rb").read()).hexdigest()}),
         3, "plan row without role refused (r6)")
     reg2 = json.loads(json.dumps(reg))
-    reg2["assets"][2]["reuse_approved_for"] = f"NOT-approved {plan_sha}"
+    reg2["entries"][2]["reuse_approved_for"] = f"NOT-approved {plan_sha}"
     json.dump(reg2, open(reg_p, "w"))
     run(cmd_coverage, ca, 3, "reuse_approved_for string containing plan sha refused (r6)")
     json.dump(reg, open(reg_p, "w"))
@@ -1101,11 +1155,13 @@ def selftest():
                                ("E4", "ASSET-REGISTER", "plan_row: a2", "2026-12-15T10:30:00+00:00"),
                                ("E5", "ASSET-PACK-REVIEW", "", "2026-12-15T11:00:00+00:00")):
         inst(iid, typ, parent="P8", obj=obj, src=f"plan_e.json @{plan_e_sha}", done_at=dat)
+    inst("P8", "ASSET-PACK", life="RUNNING", parent="")
     ea = {"instance": "P8", "unit": "7", "plan": plan_ep, "plan-sha": plan_e_sha, "type-file": tf3}
     run(cmd_asset_children, ea, 3, "IMG-EDIT DONE before depends base producer refused (r7)")
     inst("E3", "IMG-EDIT", parent="P8", obj="plan_row: a2",
          src=f"plan_e.json @{plan_e_sha}", done_at="2026-12-15T10:15:00+00:00")
     run(cmd_asset_children, ea, 0, "IMG-EDIT DONE after depends base producer accepted (r7)")
+    os.remove(os.path.join(INST, "P8.md"))
     # producer whitelist + cite shape in load_plan (children and coverage)
     plan_f = json.loads(json.dumps(plan))
     plan_f["assets"][1].update(producer="IMG-FIND", role="banana", cite="banana")
@@ -1138,6 +1194,44 @@ def selftest():
     run(cmd_one_open, {"type": "ASSET-PACK", "unit": "7", "instance": "P9"}, 0,
         "cancelled empty-unit pack allowed by one-open (r7 terminal set)")
     os.remove(os.path.join(INST, "P4.md"))
+    # ---- Noema ASSET-PACK r8 planted cases ----
+    run(cmd_asset_children, aa, 0, "r8 good asset children (parent P1 differs)")
+    inst("K5", "ASSET-PACK-REVIEW", src=f"plan.json @{plan_sha}", maker="run-P1")
+    run(cmd_asset_children, aa, 3, "review sharing parent pack maker_run refused (r8)")
+    inst("K5", "ASSET-PACK-REVIEW", src=f"plan.json @{plan_sha}", claimed="worker-P1")
+    run(cmd_asset_children, aa, 3, "review sharing parent pack claimed_by refused (r8)")
+    inst("K5", "ASSET-PACK-REVIEW", src=f"plan.json @{plan_sha}")
+    run(cmd_asset_children, aa, 0, "r8 good asset children after restore")
+    for prod in ("AUD-VOICE-TAKE", "AUD-WORD-ONSETS"):
+        plan_v = json.loads(json.dumps(plan)); plan_v["assets"][1]["producer"] = prod
+        plan_vp = os.path.join(t, "plan_v.json"); json.dump(plan_v, open(plan_vp, "w"))
+        plan_v_sha = hashlib.sha256(open(plan_vp, "rb").read()).hexdigest()
+        json.dump(reg, open(reg_p, "w"))
+        run(cmd_coverage, dict(ca, plan=plan_vp, **{"plan-sha": plan_v_sha}), 3,
+            f"{prod} row refused in coverage (r8 UNIT-AUDIO-PASS, not pack)")
+        run(cmd_asset_children, dict(aa, plan=plan_vp, **{"plan-sha": plan_v_sha}), 3,
+            f"{prod} row refused in asset-children (r8)")
+    for typ in ("asset-pack", "Asset_Pack", " ASSET-PACK "):
+        inst("P4", typ, life="RUNNING", parent="", unit="7")
+        run(cmd_one_open, {"type": "ASSET-PACK", "unit": "7", "instance": "P9"}, 3,
+            f"second RUNNING pack type_id {typ!r} refused by one-open (r8)")
+    os.remove(os.path.join(INST, "P4.md"))
+    json.dump(reg, open(reg_p, "w"))
+    run(cmd_coverage, ca, 0, "r8 good coverage (entries registry)")
+    json.dump({"assets": reg["entries"]}, open(reg_p, "w"))
+    run(cmd_coverage, ca, 3, "assets-shaped registry refused, canonical entries (r8)")
+    reg2 = json.loads(json.dumps(reg)); reg2["entries"][0].update(medium="audio", role="banana")
+    json.dump(reg2, open(reg_p, "w"))
+    run(cmd_coverage, ca, 3, "registry medium audio role banana on image hero row refused (r8)")
+    reg2 = json.loads(json.dumps(reg)); reg2["entries"][0]["role"] = "banana"
+    json.dump(reg2, open(reg_p, "w"))
+    run(cmd_coverage, ca, 3, "registry role mismatch with plan row refused (r8)")
+    reg2 = json.loads(json.dumps(reg))
+    reg2["entries"][2]["asset_path"] = a1p; reg2["entries"][2]["asset_sha256"] = a1s
+    json.dump(reg2, open(reg_p, "w"))
+    run(cmd_coverage, ca, 3, "reuse row sharing produced row asset_path/sha refused (r8)")
+    json.dump(reg, open(reg_p, "w"))
+    run(cmd_coverage, ca, 0, "r8 good coverage after restore")
     shutil.rmtree(t)
     print(f"composite_check selftest {ok[0]}/{ok[1]}")
     return 0 if ok[0] == ok[1] else 1

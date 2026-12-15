@@ -3,7 +3,7 @@ type_id: AB-PICK
 title: "Pick the A/B winner by the spec decision rule and Hadi verdict"
 group: ab
 subgroup: pick
-version: 7
+version: 8
 status: draft-for-review
 kind: atomic
 children: []
@@ -21,7 +21,7 @@ estimated_minutes: 7
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: "non-maker"
-review_method: "rerun ab_checks.py pick (pure-rule metric word must equal the spec metric — highest banana refuses; evidence cites each variant-score pair bound together, not variant and score present independently, and qualifier words whole-word, not substring); qualified-rule judgement is reviewer-only: the reviewer re-applies the qualifier from rule_evidence, no checker proves it; ab_checks.py pick refuses a verdict record naming no writer; the writer is the lead recording Hadi verdict, provenance beyond the pinned sha is reviewer-checked"
+review_method: "rerun ab_checks.py pick (pure-rule metric word must equal the spec metric — highest banana refuses; evidence cites each variant-score pair bound together, not variant and score present independently, and every qualifier word addressed whole-word, not only keyword-introduced qualifiers and not substring; minus sign is a score sign, never an evidence separator); qualified-rule judgement is reviewer-only: the reviewer re-applies the qualifier from rule_evidence, no checker proves it; ab_checks.py pick refuses a verdict record naming no writer; the writer is the lead recording Hadi verdict, provenance beyond the pinned sha is reviewer-checked"
 film_or_system: film
 skills_to_load: []
 standards_groups: ["structure"]
@@ -72,20 +72,20 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 3. Steps (stamp each step's start time in the job file)
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
-2. Apply the spec decision rule to the build-record scores; name the winner and every loser. A pure highest/lowest rule is recomputed by ab_checks.py; any qualified or judgement rule needs rule_evidence citing every variant-score pair as `<variant> <score>` (swapped scores refuse) and addressing the qualifier in whole words (substring words refuse), for the reviewer to re-apply (2 min).
+2. Apply the spec decision rule to the build-record scores; name the winner and every loser. A pure highest/lowest rule is recomputed by ab_checks.py; any qualified or judgement rule needs rule_evidence citing every variant-score pair as `<variant> <score>` (swapped scores refuse; a minus sign is part of the score, never a separator, so `A -10` cites -10 only and refuses for a true +10, while an honest -10 passes) and addressing every qualifier word in the rule in whole words, not only keyword-introduced qualifiers (a comma qualifier like "highest score, cost must not double" must be addressed; substring words refuse), for the reviewer to re-apply (2 min).
 3. Wait HELD on Hadi verdict; the kill clock excludes the wait (0 own min). The lead records the verdict {hadi_ref, winner, writer} naming themselves as writer and pins its sha before this pick is minted claimable.
 4. Write the JSON pick record: winner, losers (every other variant), scores copied exactly from the build record, rule verbatim from the spec, hadi_ref as Hadi's message id, rule_evidence where the rule is not pure highest/lowest; run ab_checks.py pick and submit only on exit 0 (3 min).
 5. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Commit touches exactly `target_files`; the JSON diff stays inside `target_paths`; no key added or removed.
-- ab_checks.py pick exits 0: build record, spec and verdict record sha256 equal their mint-time pins, winner and losers exactly partition the build-record variants, pick scores equal build scores, rule is the spec decision_rule verbatim and recomputes to the winner (pure highest/lowest) or carries rule_evidence citing every variant-score pair bound together (`<variant> <score>`; swapped-score evidence refuses) and addressing any qualifier in whole words (substring qualifier words refuse), hadi_ref and winner equal the verdict record's and the verdict record names its writer (no-writer verdict refuses); pure rule metric word equals spec metric and evidence variant-score citations are paired and qualifier words are word-boundary
+- ab_checks.py pick exits 0: build record, spec and verdict record sha256 equal their mint-time pins, winner and losers exactly partition the build-record variants, pick scores equal build scores, rule is the spec decision_rule verbatim and recomputes to the winner (pure highest/lowest) or carries rule_evidence citing every variant-score pair bound together (`<variant> <score>`; swapped-score evidence refuses) and addressing every qualifier word in the rule in whole words, not only unless/if-introduced ones ("highest score, cost must not double" with evidence never mentioning cost refuses; substring qualifier words refuse); a minus sign is the score's sign, never a pair separator (`A -10`/`A = -10` refuse for a true +10, honest -10 passes), hadi_ref and winner equal the verdict record's and the verdict record names its writer (no-writer verdict refuses); pure rule metric word equals spec metric and evidence variant-score citations are paired and qualifier words are word-boundary
 - every loser is named exactly once, so AB-RETIRE can be minted per loser from this record
 - submit note passes ab_checks.py note: instance, winner and hadi_ref lines equal the pick record, result at least 3 distinct words
 
 ## 5. Report + git stamp
 Subject: `<instance_id> ab-pick done`
-Trailers: `Job-Type: AB-PICK@v7` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: AB-PICK@v8` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

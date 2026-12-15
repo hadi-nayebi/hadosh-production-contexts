@@ -1,0 +1,111 @@
+[
+ {
+  "id": "ASSET-RELINK",
+  "title": "Point one JSON element at a replaced asset, nothing else moves",
+  "group": "json",
+  "sub": "assets",
+  "kind": "atomic",
+  "children": [],
+  "lane": "builder",
+  "tags": [
+   "json",
+   "asset",
+   "relink"
+  ],
+  "ready": "the replacement asset is registered and approved (ASSET-REGISTER DONE) AND the element naming the old asset is identified by unit + JSON path",
+  "nopick": "replacement not registered; more than one element in scope (one instance per element); unit locked at stage 100 and this is not an A/B instance",
+  "inputs": [
+   "unit file @sha",
+   "asset registry entry for old and new asset (registry_file deliverable is kind input_proof only, outside target_files: read-only, never written or committed by this job)",
+   "the element's JSON path",
+   "unit_before mint extraction at unit_before_sha (kind input_proof only, outside target_files: never worker-supplied, never edited or committed by this job)"
+  ],
+  "output": "the element references the new asset id/path; the unit file differs from unit_before only in that leaf's raw token, every anchor, offset and sibling element byte-identical (diff-scope --byte); old asset left registered, approved or retired (retirement is ASSET-PACK's call; relinking away from a retired asset is allowed)",
+  "est": 10,
+  "review": "the eq, before-eq and diff-scope --leaf --byte checks prove the diff is exactly the one reference leaf token; check-all-held over the whole video exits 0 only clean with lifecycle SUBMITTED, or with every finding/missing/legacy unit outside scope.unit and the job file lifecycle HELD naming each in held_on (never a SUBMITTED seal over them, never a HELD seal over a clean video, root findings refuse; the HELD seal lands RUNNING -> BLOCKED -> HELD with a Lifecycle: HELD trailer, commit_check.py refusing a mismatched or missing trailer on that path); before-at-sha ties unit_before byte-for-byte to git show unit_before_sha:<unit_file> with unit_before_sha a full 40-hex sha pinned in the job file front-matter source for the unit file, so the pinned hash is not mint-trusted; claimed-head reads claimed_head back from the job file, verifies it is the parent/grandparent of the claim commit, and binds claimed_at as a timezone-aware instant not before that commit's time and not in the future; reviewer confirms the new asset is the approved replacement, not a lookalike; registry-swap reads only the canonical top-level entries list ASSET-REGISTER writes (one key across register, pack coverage and relink; an assets-shaped registry refuses), refuses a medium outside audio|image|video|blender|motion|data, and reads width/height/duration_s from each entry's measured{} with the per-medium requirements applied; before-at-sha requires exactly one source pin for the unit file, duplicate pins at different shas refusing even when one matches unit_before_sha",
+  "fs": "film",
+  "std": [
+   "visual",
+   "structure"
+  ],
+  "flow": "assets->JSON",
+  "comp": "beat",
+  "fill": [
+   "scope.unit",
+   "scope.path (element_path = RFC6901 JSON pointer to the asset-reference leaf, e.g. /unit/beats/0/visual/asset; never dotted syntax, never a parent pointer)",
+   "source=[unit file @<full 40-hex sha> (this pin is unit_before_sha; before-at-sha refuses a short sha, a source pin naming a different sha, or duplicate source pins for the unit file (exactly one pin)), registry @sha]",
+   "target_files=[<unit_file>, plans/job_instances/<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]; <registry_file> and <unit_before> are input proofs only (deliverable kind input_proof), outside target_files and exempt from the commit-touches-exactly-target_files check",
+   "target_paths=[<element_path>]",
+   "resolve={video_config, unit_before_sha256=<full sha256 of the unit file bytes at unit_before_sha, verified by before-at-sha against git, never mint-trusted>, unit_file, element_path, old_asset, new_asset, registry_file, lead_inbox, unit_before=<unit file extracted by OPS-INSTANCE-CREATE at the source sha, never worker-supplied>, unit_before_sha=<source sha the extraction came from>, unit=scope.unit (must equal the video_config units[].id for that unit, check-all-held refuses otherwise), claimed_head=<full 40-hex fresh head sha checked at claim, written by step 2 into job-file front-matter field claimed_head beside claimed_by/claimed_at, read back by the claimed-head deliverable check>}"
+  ],
+  "deliv": [
+   {
+    "kind": "json_path",
+    "path": "<unit_file>#<element_path>",
+    "check": "python3 plans/core/jobs/json_checks.py eq <unit_file> <element_path> <new_asset>"
+   },
+   {
+    "kind": "json_path",
+    "path": "<unit_file>#<element_path>",
+    "check": "python3 plans/core/jobs/json_checks.py diff-scope --before <unit_before> --after <unit_file> --paths <element_path> --require-change --leaf --byte"
+   },
+   {
+    "kind": "json_path",
+    "path": "<unit_before>#<element_path>",
+    "check": "python3 plans/core/jobs/json_checks.py eq <unit_before> <element_path> <old_asset>"
+   },
+   {
+    "kind": "input_proof",
+    "path": "<registry_file>",
+    "check": "python3 plans/core/jobs/json_checks.py registry-swap <registry_file> <old_asset> <new_asset>"
+   },
+   {
+    "kind": "file",
+    "path": "<unit_file>",
+    "check": "python3 plans/core/jobs/json_checks.py check-all-held --config <video_config> --scope-unit <unit> --job-file plans/job_instances/<instance_id>.md"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require unit,old_asset,new_asset,element_path --equal 'unit=<unit>;old_asset=<old_asset>;new_asset=<new_asset>;element_path=<element_path>'"
+   },
+   {
+    "kind": "input_proof",
+    "path": "<unit_before>",
+    "check": "python3 plans/core/jobs/json_checks.py before-at-sha <unit_before> <unit_before_sha256> --unit-file <unit_file> --sha <unit_before_sha> --job-file plans/job_instances/<instance_id>.md"
+   },
+   {
+    "kind": "file",
+    "path": "plans/job_instances/<instance_id>.md",
+    "check": "python3 plans/core/jobs/json_checks.py claimed-head plans/job_instances/<instance_id>.md <claimed_head>"
+   }
+  ],
+  "start": "A relink changes one reference. If timing, size or position must change with the new asset, that is BEAT-VISUAL-ADD / BEAT-CHOREO-ADD work, not this job.",
+  "context": [
+   "the registry entries for old and new asset (same role, approved)",
+   "the element and its anchors in the unit file"
+  ],
+  "steps": [
+   "Write claimed_head (the full 40-hex fresh head checked at claim) into the job file beside claimed_by/claimed_at (claimed_at a timezone-aware ISO instant, not before the claimed head's commit time); verify unit_before is the mint extraction at unit_before_sha with before-at-sha (full 40-hex sha pinned by exactly one front-matter source entry for the unit file; duplicate pins refuse, bytes equal git show unit_before_sha:<unit_file>, pinned hash recomputed from git, never mint-trusted); re-verify the new asset registered approved, old approved or retired, same known medium (audio|image|video|blender|motion|data; unknown refuses) and role after case/space normalization, in the canonical entries registry ASSET-REGISTER writes (assets-shaped refuses), dimensions from measured{} (2 min).",
+   "Swap the reference at the one RFC6901 leaf pointer element_path in place, touching no other byte; old_asset must differ from new_asset (2 min).",
+   "Run check-all-held with the video config (whole video), scope unit and job file; confirm the byte diff is exactly the one leaf token. The seal binds to its outcome both ways: clean seals lifecycle SUBMITTED with a Lifecycle: SUBMITTED trailer; findings/missing/legacy only outside scope.unit seal only as the HELD shape — RUNNING -> BLOCKED (held_on naming each such unit) -> HELD, never RUNNING -> HELD directly (illegal jump) and never a SUBMITTED trailer on the HELD seal (commit_check.py refuses both); a HELD seal over a clean video refuses in check-all-held (3 min).",
+   "Write the submit note with instance, unit, old_asset, new_asset and element_path exactly as in resolve (1 min)."
+  ],
+  "done": [
+   "diff is exactly the one reference leaf token, siblings byte-identical (diff-scope --leaf --byte check)",
+   "check-all-held exits 0: clean with lifecycle SUBMITTED, or only out-of-scope units finding/missing/legacy with lifecycle HELD and held_on naming each, sealed RUNNING -> BLOCKED -> HELD with a Lifecycle: HELD trailer; in-scope or root findings refuse, and clean + HELD refuses",
+   "new asset re-verified registered approved at swap time; old asset approved or retired; claimed_head in the job file equals resolve claimed_head, is the parent/grandparent of the claim commit, and claimed_at parses as a timezone-aware instant not before that commit's time (120 s skew) and not in the future (claimed-head check); unit_before bytes equal the unit file at unit_before_sha in git, unit_before_sha full 40-hex and pinned in front-matter source for the unit file (before-at-sha check)",
+   "<registry_file> (registry-swap) and <unit_before> (before-at-sha) deliverables are kind input_proof: read-only inputs outside target_files, exempt from the commit-touches-exactly-target_files check; this job never writes or commits either",
+   "registry-swap exits 0 only on the canonical entries registry with a known medium and per-medium measured dimensions/duration equal; before-at-sha exits 0 only with exactly one source pin for the unit file"
+  ],
+  "stamp": "asset relinked",
+  "fail": [
+   "new asset dimensions/duration break the element: stop, HELD on a visual-add instance; never stretch here.",
+   "Registry schema is the canonical top-level entries list ASSET-REGISTER writes (one key across register, pack coverage and relink; an assets list refuses) with status: approved; approved:true rows refuse. Medium must be a known audio|image|video|blender|motion|data value; an unknown medium refuses instead of escaping the dimension proof, and dimensions are read from measured{}. Role equality is after case/space normalization, as plan_check. Dimensions/duration must match the old asset exactly in registry-swap, and absent width/height (image/video/blender/motion) or duration_s (audio/video) on either asset refuses instead of defaulting to zero; dimensions never recorded, or a different fit, is HELD naming the tolerance decision, never silently relinked.",
+   "check_all routing via check-all-held: check_all exit 2 (usage/config/unreadable) is a mint defect, fix resolve and re-mint, never seal; missing/legacy units or findings only outside scope.unit are HELD naming each such unit in held_on, and check-all-held passes only in that HELD shape, sealed RUNNING -> BLOCKED -> HELD with a Lifecycle: HELD trailer (RUNNING -> HELD is an illegal jump; commit_check.py refuses a SUBMITTED or missing trailer on the HELD seal); findings in scope.unit or root are this job's to fix or HELD on the named input. A SUBMITTED seal over any of them, and a HELD seal over a clean video, refuse in the deliverable check.",
+   "before-at-sha or claimed-head refusal: the mint pinned a before file that is not the unit file at unit_before_sha, unit_before_sha is short or not the sha front-matter source pins for the unit file, claimed_head is missing, short, invented or not bound to the claim commit, or claimed_at is unparseable, timezone-naive, before the claimed head's commit or in the future: fix the mint/claim record and re-mint or re-claim, never edit unit_before, claimed_head or claimed_at to match by hand."
+  ],
+  "version": 11,
+  "lifecycle_trailer": "<SUBMITTED if check-all-held clean | HELD if HELD shape>"
+ }
+]

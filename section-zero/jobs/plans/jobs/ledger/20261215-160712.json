@@ -1,0 +1,131 @@
+[
+ {
+  "job_id": "FIX-1600t",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1600t.md",
+   "job_types/_claims/locks/AB-PICK.fix.v7.lock",
+   "job_types/_writer/specs_ravi_ab-pick_fix1600w5.json",
+   "job_types/ab/AB-PICK.md",
+   "jobs/ctx/FIX-1600t.md"
+  ],
+  "deletes": [],
+  "lines_added": 98,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "FIX-1600t.md": [
+    0,
+    131
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "AB-PICK v8 minus-sign evidence + every qualifier word (Noema r8)",
+  "enqueued_at": 1797368646.0049672
+ },
+ {
+  "job_id": "FIX-1603u",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1603u.md",
+   "core/jobs/adhoc_checks.py",
+   "job_types/_claims/locks/AD-HOC.fix.v5.lock",
+   "job_types/_writer/specs_ravi_adhoc_fix1600w6.json",
+   "job_types/system/AD-HOC.md",
+   "jobs/ctx/FIX-1603u.md"
+  ],
+  "deletes": [],
+  "lines_added": 171,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "FIX-1603u.md": [
+    0,
+    136
+   ]
+  },
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "AD-HOC v6 owner fix r7: adhoc_checks refuses interpreter module/inline proof forms",
+  "enqueued_at": 1797368647.1110454
+ },
+ {
+  "job_id": "FIX-1603w",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1603w.md",
+   "core/jobs/json_checks.py",
+   "job_types/_claims/locks/ASSET-RELINK.fix.v10.lock",
+   "job_types/_writer/specs_ravi_asset-relink_fix1600w7.json",
+   "job_types/json/ASSET-RELINK.md",
+   "jobs/ctx/FIX-1603w.md"
+  ],
+  "deletes": [],
+  "lines_added": 208,
+  "lines_removed": 27,
+  "beat_bytes": {
+   "FIX-1603w.md": [
+    0,
+    193
+   ]
+  },
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "ASSET-RELINK v11 r10 fix: one source pin, known medium, entries registry",
+  "enqueued_at": 1797368662.0248306
+ },
+ {
+  "job_id": "FIX-1605v",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1605v.md",
+   "core/jobs/composite_check.py",
+   "job_types/_claims/locks/ASSET-PACK.fix.v8.lock",
+   "job_types/_writer/specs_ravi_asset-pack_fix1600w6.json",
+   "job_types/asset/ASSET-PACK.md",
+   "jobs/ctx/FIX-1605v.md"
+  ],
+  "deletes": [],
+  "lines_added": 265,
+  "lines_removed": 40,
+  "beat_bytes": {
+   "FIX-1605v.md": [
+    0,
+    148
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "ASSET-PACK v9 owner fix r8: voice rows refused, entries registry, medium/role bound, parent non-maker, type_id canon",
+  "enqueued_at": 1797368736.376606
+ },
+ {
+  "job_id": "TLDR-1554d",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1554d.md",
+   "core/jobs/stamp_check.py",
+   "job_types/_claims/locks/PDF-STAMP80.fix.v6.lock",
+   "job_types/_writer/specs_ravi_pdfstamp80_tldr1554.json",
+   "job_types/pdf/PDF-STAMP80.md",
+   "jobs/ctx/TLDR-1554d.md"
+  ],
+  "deletes": [],
+  "lines_added": 203,
+  "lines_removed": 17,
+  "beat_bytes": {
+   "TLDR-1554d.md": [
+    0,
+    139
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "owner-fix PDF-STAMP80 v7 + stamp_check r6 lines",
+  "enqueued_at": 1797368762.5140004
+ }
+]

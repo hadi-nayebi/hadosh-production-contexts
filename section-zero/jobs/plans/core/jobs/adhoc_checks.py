@@ -17,7 +17,12 @@ under the SAME basename in a temp dir (the old mktemp path let proofs
 refuse the copy for path/identity reasons, never content).
 Mint runs this same command on a good example deliverable before minting,
 so an embedding or unpinned-file proof refuses the mint; the deliverable
-check reruns it, so a skipped mint still cannot seal.
+check reruns it, so a skipped mint still cannot seal. Interpreter module
+and inline-code forms (python3 -m <module>, python3 -c, sh -c, node -e)
+refuse outright (Noema AD-HOC r7): the module token is no file reference,
+so "python3 -m evilmod" with pinned none sealed gibberish by checking
+the handed path, never the content. A script-file proof stays allowed
+only pinned by content sha in --pinned.
 """
 import hashlib, os, re, shlex, shutil, subprocess, sys, tempfile
 
@@ -25,6 +30,33 @@ SHELL_META = ("|", ";", "&", ">", "<", "`", "$(", "\n")
 FILE_EXT = (".py", ".sh", ".js", ".json", ".md", ".txt", ".csv", ".tsv",
             ".png", ".jpg", ".jpeg", ".wav", ".mp3", ".mp4", ".pdf",
             ".html", ".yaml", ".yml", ".toml")
+
+
+INTERPRETERS = {"python", "node", "deno", "ruby", "perl", "sh", "bash",
+                "zsh", "dash", "ksh", "php", "lua", "rscript", "osascript"}
+WRAPPERS = {"env", "xargs", "timeout", "nice", "nohup", "stdbuf", "command"}
+
+
+def inline_form(argv):
+    """Interpreter module/inline-code form (Noema AD-HOC r7), or None.
+    Only the command position counts (argv[0], or argv[1] behind a plain
+    wrapper like env), so grep -c/-e pattern proofs stay legal."""
+    for i, tok in enumerate(argv[:2]):
+        name = re.sub(r"[\d.]+$", "", os.path.basename(tok).lower())
+        if name not in INTERPRETERS:
+            if i == 0 and name in WRAPPERS:
+                continue
+            return None
+        for flag in argv[i + 1:]:
+            if flag == "--" or not flag.startswith("-"):
+                break  # script path reached; later flags are the script's
+            if flag in ("-m", "-c", "-e", "-p", "--eval", "--module", "-") \
+                    or re.fullmatch(r"-[a-zA-Z]*[mce][a-zA-Z]*", flag) \
+                    or flag.startswith(("--eval=", "-c", "-e")) and len(flag) > 2 \
+                    and name in ("python", "node", "ruby", "perl", "php"):
+                return f"{tok} {flag}"
+        return None
+    return None
 
 
 def refuse(msg):
@@ -88,6 +120,13 @@ def cmd_proof(a):
         return refuse(f"proof_cmd does not parse: {e}")
     if not argv:
         return refuse("proof_cmd is empty")
+    bad_form = inline_form(argv)
+    if bad_form:
+        return refuse(f"proof_cmd {cmd!r} is an interpreter module/inline-code "
+                      f"form ({bad_form}); its code is no pinned file, so it "
+                      "can check the handed path instead of the content "
+                      "(Noema AD-HOC r7) — use a script file pinned by "
+                      "content sha in --pinned")
     good = subprocess.run(argv + [deliverable], capture_output=True)
     if good.returncode != 0:
         return refuse(f"proof_cmd exits {good.returncode} on the deliverable")
@@ -145,6 +184,27 @@ def selftest():
         check("pinned sha mismatch refused",
               run(f"python3 {script}", pinned=f"{script}:{'0'*64}",
                   target=gibberish), 3)
+        # Noema AD-HOC r7 planted: interpreter module/inline forms sealed
+        # gibberish (module token is no file reference, pinned none)
+        check("python3 -m module proof refused (r7)",
+              run("python3 -m evilmod", target=gibberish), 3)
+        check("python3 -c inline proof refused (r7)",
+              run("python3 -c pass", target=gibberish), 3)
+        check("sh -c inline proof refused (r7)",
+              run("sh -c true", target=gibberish), 3)
+        check("node -e inline proof refused (r7)",
+              run("node -e 1", target=gibberish), 3)
+        check("env python3 -m module proof refused (r7)",
+              run("env python3 -m evilmod", target=gibberish), 3)
+        # honest forms stay legal: grep flags, pinned content script
+        check("grep -c proof accepted (r7 honest)",
+              run("grep -c hello"), 0)
+        content = os.path.join(d, "contentcheck.py")
+        open(content, "w").write(
+            "import sys; sys.exit(0 if b'hello' in open(sys.argv[1],'rb')"
+            ".read() else 1)\n")
+        check("pinned content script accepted (r7 honest)",
+              run(f"python3 {content}", pinned=f"{content}:{file_sha(content)}"), 0)
         check("size-only proof refused", run("test -s"), 3)
         check("bare true refused", run("true"), 3)
         check("shell operator refused", run("grep -q hello | cat"), 3)

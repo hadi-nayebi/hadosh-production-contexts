@@ -20,9 +20,15 @@ Usage:
   json_checks.py registry-swap REGISTRY OLD NEW
                  exit 0 if NEW is the one approved registry row, OLD is one row
                  approved or retired (relinking away from a retired asset is the
-                 point; draft/rejected refuse), same medium, role equal after
-                 case/space normalization (as plan_check), width/height/
-                 duration_s present per medium and exactly equal
+                 point; draft/rejected refuse), same known medium (audio|image|
+                 video|blender|motion|data, as plan_check; unknown refuses),
+                 role equal after case/space normalization (as plan_check),
+                 width/height/duration_s present per medium and exactly equal.
+                 Registry shape is the one ASSET-REGISTER writes: top-level
+                 entries list (canonical across register, pack coverage and
+                 relink; an assets list refuses), dimensions read from each
+                 entry's measured{} (top-level dimension fields, when present,
+                 must agree with measured)
   json_checks.py file-sha FILE SHA256   exit 0 if sha256(FILE) == SHA256 (full 64 hex)
   json_checks.py check-all-held --config CFG --scope-unit UNIT --job-file JOB
                  exit 0 only if check_all over the whole video is clean AND JOB
@@ -35,8 +41,9 @@ Usage:
                  exit 0 only if BEFORE's bytes equal `git show SRC_SHA:<UNIT_FILE
                  in its repo>` byte for byte and sha256 of those bytes == SHA256,
                  so the pinned hash is tied to the source sha, not mint-trusted;
-                 SRC_SHA full 40-hex and pinned in JOB front-matter source
-                 for UNIT_FILE (ASSET-RELINK r7, r9)
+                 SRC_SHA full 40-hex and pinned by exactly one JOB front-matter
+                 source entry for UNIT_FILE (duplicate pins refuse, even when
+                 one matches) (ASSET-RELINK r7, r9, r10)
   json_checks.py claimed-head JOB CLAIMED_HEAD
                  exit 0 only if JOB front matter claimed_head == CLAIMED_HEAD
                  (full 40 hex, claimed_by non-empty beside it, claimed_at a
@@ -232,11 +239,32 @@ def cmd_byte_diff(before, after, ptr):
 def _norm_role(x): return ' '.join(str(x).strip().casefold().split())
 
 
+MEDIA = ('audio', 'image', 'video', 'blender', 'motion', 'data')  # plan_check MEDIA
+
+
+def _entry_dims(a):
+    """({k: value}, error) dimensions from measured{} (ASSET-REGISTER shape);
+    a top-level dimension field must agree with measured when both present."""
+    measured = a.get('measured') if isinstance(a.get('measured'), dict) else {}
+    dims = {}
+    for k in ('width', 'height', 'duration_s'):
+        if k in measured and k in a and measured[k] != a[k]:
+            return None, f'{k} measured {measured[k]!r} != top-level {a[k]!r}'
+        if k in measured:
+            dims[k] = measured[k]
+        elif k in a:
+            dims[k] = a[k]
+    return dims, None
+
+
 def cmd_registry_swap(reg_file, old, new):
     reg = json.load(open(reg_file))
-    rows = reg.get('assets') if isinstance(reg, dict) else None
-    if not isinstance(rows, list):
-        print('registry-swap: registry has no assets list'); return 1
+    # r10: canonical registry key is entries (what ASSET-REGISTER writes);
+    # assets was the relink/pack-coverage spelling and refuses here.
+    rows = reg.get('entries') if isinstance(reg, dict) else None
+    if not isinstance(rows, list) or (isinstance(reg, dict) and 'assets' in reg):
+        print('registry-swap: registry has no canonical entries list '
+              '(ASSET-REGISTER shape; assets list refuses)'); return 1
     if old == new:
         print('registry-swap: old and new asset identical'); return 1
     olds = [a for a in rows if isinstance(a, dict) and a.get('id') == old]
@@ -250,20 +278,27 @@ def cmd_registry_swap(reg_file, old, new):
         print(f"registry-swap: old asset status {oa.get('status')!r} not approved/retired"); return 1
     if oa.get('medium') != na.get('medium'):
         print('registry-swap: medium differs'); return 1
+    if na.get('medium') not in MEDIA:  # r10: banana medium escaped every dimension proof
+        print(f"registry-swap: medium {na.get('medium')!r} not in known media {list(MEDIA)}"); return 1
     if _norm_role(oa.get('role', '')) != _norm_role(na.get('role', '')) or not _norm_role(na.get('role', '')):
         print('registry-swap: role differs after normalization'); return 1
+    od, oerr = _entry_dims(oa)
+    nd, nerr = _entry_dims(na)
+    if oerr or nerr:
+        print(f'registry-swap: {oerr or nerr}'); return 1
     for k in ('width', 'height', 'duration_s'):
-        if (k in oa) != (k in na):
+        if (k in od) != (k in nd):
             print(f'registry-swap: {k} present on one asset only'); return 1
-        if k in oa and not (isinstance(oa[k], (int, float)) and not isinstance(oa[k], bool)
-                            and oa[k] > 0 and oa[k] == na[k]):
-            print(f'registry-swap: {k} {oa.get(k)!r} != {na.get(k)!r} or not positive number'); return 1
-    if na.get('medium') in ('image', 'video', 'blender', 'motion') and not ('width' in na and 'height' in na):
+        if k in od and not (isinstance(od[k], (int, float)) and not isinstance(od[k], bool)
+                            and isinstance(nd[k], (int, float)) and not isinstance(nd[k], bool)
+                            and math.isfinite(od[k]) and math.isfinite(nd[k])
+                            and od[k] > 0 and od[k] == nd[k]):
+            print(f'registry-swap: {k} {od.get(k)!r} != {nd.get(k)!r} or not positive number'); return 1
+    if na['medium'] in ('image', 'video', 'blender', 'motion') and not ('width' in nd and 'height' in nd):
         print('registry-swap: width/height missing for visual medium'); return 1
-    if na.get('medium') in ('audio', 'video') and 'duration_s' not in na:
+    if na['medium'] in ('audio', 'video') and 'duration_s' not in nd:
         print('registry-swap: duration_s missing for audio/video'); return 1
     return 0
-
 
 def cmd_file_sha(f, sha):
     if len(sha) != 64 or any(c not in '0123456789abcdef' for c in sha.lower()):
@@ -399,7 +434,10 @@ def _source_pin_error(job_file, unit_file, src_sha):
     if not named:
         return (f'job file source does not pin {unit_file} at any sha '
                 f'(pins found: {pins})')
-    if not any(s.lower() == src_sha.lower() for _, s in named):
+    if len(named) != 1:  # r10: duplicate pins (old matching + newer) reopened the stale pin
+        return (f'job file source pins {unit_file} {len(named)} times at '
+                f'{[s for _, s in named]}; exactly one source pin required')
+    if named[0][1].lower() != src_sha.lower():
         return (f'job file source pins {unit_file} at '
                 f'{[s for _, s in named]}, not unit_before_sha {src_sha}')
     return None
@@ -768,11 +806,19 @@ def selftest():
     open(g, 'w').write('{\n  "unit": {"beats": [{"visual": {"asset": "new1"}, "off": 0.5}]}}\n')
     assert cmd_byte_diff(f, g, '/unit/beats/0/visual/asset') == 1; ok += 1  # planted: sibling byte tamper refused
     regf = os.path.join(d, 'reg.json')
-    def reg(old_status, old_role, new_role, ow=640, nw=640):
-        json.dump({'assets': [
-            {'id': 'old1', 'status': old_status, 'medium': 'image', 'role': old_role, 'width': ow, 'height': 360},
-            {'id': 'new1', 'status': 'approved', 'medium': 'image', 'role': new_role, 'width': nw, 'height': 360}]}, open(regf, 'w'))
-    reg('retired', 'Hero', ' hero '); assert cmd_registry_swap(regf, 'old1', 'new1') == 0; ok += 1  # retired old + role case/space normalized (r6)
+    def reg(old_status, old_role, new_role, ow=640, nw=640, medium='image', key='entries', dims=True):
+        def row(rid, status, role, w):
+            r = {'id': rid, 'status': status, 'medium': medium, 'role': role}
+            if dims:
+                r['measured'] = {'width': w, 'height': 360}
+            return r
+        json.dump({key: [row('old1', old_status, old_role, ow),
+                         row('new1', 'approved', new_role, nw)]}, open(regf, 'w'))
+    reg('retired', 'Hero', ' hero '); assert cmd_registry_swap(regf, 'old1', 'new1') == 0; ok += 1  # entries+measured honest; retired old + role normalized (r6, r10)
+    reg('approved', 'hero', 'hero', key='assets'); assert cmd_registry_swap(regf, 'old1', 'new1') == 1; ok += 1  # planted (r10): assets-shaped registry refused, entries canonical
+    reg('approved', 'hero', 'hero', medium='banana', dims=False); assert cmd_registry_swap(regf, 'old1', 'new1') == 1; ok += 1  # planted (r10): unknown medium, no dimensions, refused
+    reg('approved', 'hero', 'hero', medium='audio'); assert cmd_registry_swap(regf, 'old1', 'new1') == 1; ok += 1  # planted (r10): audio without duration_s refused
+    reg('approved', 'hero', 'hero', medium='data', dims=False); assert cmd_registry_swap(regf, 'old1', 'new1') == 0; ok += 1  # known data medium needs no frame/duration
     reg('draft', 'hero', 'hero'); assert cmd_registry_swap(regf, 'old1', 'new1') == 1; ok += 1  # planted: draft old refused
     reg('approved', 'hero', 'villain'); assert cmd_registry_swap(regf, 'old1', 'new1') == 1; ok += 1  # planted: role mismatch refused
     reg('approved', 'hero', 'hero', nw=320); assert cmd_registry_swap(regf, 'old1', 'new1') == 1; ok += 1  # planted: width mismatch refused
@@ -851,6 +897,9 @@ def selftest():
     srcjobfile(head2)
     assert cmd_before_at_sha(before, pin, live, head2, srcjob) == 1; ok += 1  # planted: before not the file at that sha
     assert cmd_before_at_sha(before, pin, live, head1, srcjob) == 1; ok += 1  # planted (r9): before at old sha, source pins newer sha, refused
+    open(srcjob, 'w').write(f'---\nsource: [{{path: "unit.json", sha: "{head1}"}}, '
+                            f'{{path: "unit.json", sha: "{head2}"}}]\n---\n')
+    assert cmd_before_at_sha(before, pin, live, head1, srcjob) == 1; ok += 1  # planted (r10): duplicate pins old+newer refused
     srcjobfile('0' * 40)
     assert cmd_before_at_sha(before, pin, live, '0' * 40, srcjob) == 1; ok += 1  # planted: source sha not a commit
     ijob = os.path.join(repo, 'job.md')

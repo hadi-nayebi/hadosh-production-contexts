@@ -264,8 +264,21 @@ def cmd_packet(path, kind, sha, maxq, stage=None, score_file=None, stamps=None, 
         # the honest packet still passes the done-check after sealing).
         need(kind == "pdf", f"{where}: --stamps only binds kind pdf packets")
         need(os.path.isfile(stamps), f"{where}: STAMPS file {stamps!r} missing (last_seen_sha unbound)")
-        prior = [r for r in verdict_rows(open(stamps).read(), f"{where} STAMPS")
-                 if not (r["sha256"] == sha and (stage is None or r["stage"] == stage))]
+        rows = verdict_rows(open(stamps).read(), f"{where} STAMPS")
+        # PDF-STAMP80 r6: excluding every same-sha+stage row hid a prior
+        # REJECT on this sha behind last_seen_sha none, and a later verdict
+        # row broke honest re-runs. Bind to this instance's own row: prior
+        # = rows before the first sha+stage row (all rows before sealing).
+        # Own row is named by the packet's instance (feedback file), so a
+        # prior same-sha REJECT by another instance stays in prior and
+        # last_seen_sha none cannot hide it.
+        im = re.match(r"HADI_PACKET_(.+)\.md$", os.path.basename(path))
+        own = next((i for i, r in enumerate(rows)
+                    if im and r["feedback"] == f"HADI_FEEDBACK_{im.group(1)}.md"), None)
+        if own is None and not im:
+            own = next((i for i, r in enumerate(rows)
+                        if r["sha256"] == sha and (stage is None or r["stage"] == stage)), None)
+        prior = rows[:own] if own is not None else rows
         want = prior[-1]["sha256"] if prior else "none"
         need(ls == want, f"{where}: last_seen_sha {ls!r} != newest prior STAMPS row {want!r}")
     need(re.fullmatch(r"\d{1,3}", h.get("score", "")) and int(h["score"]) <= 100, f"{where}: score not an int 0..100")
@@ -428,6 +441,13 @@ def cmd_pdf_row(a):
     check_at(d["at"], "pdf-row")
     old = [row_dict(c, "pdf-row base") for _, c in parse_rows(base)]
     need(not any(o["hadi_ref"] == d["hadi_ref"] for o in old), "pdf-row: hadi_ref reused from an earlier row")
+    # PDF-STAMP80 r6: pdf-row never re-proved ready state; a second STAMP
+    # and a same-sha re-judge sealed exit 0. Re-prove at seal.
+    need(not any(o["sha256"] == a.sha and o["stage"] == a.stage for o in old),
+         f"pdf-row: sha already judged at stage {a.stage} in base (re-judge refused)")
+    if a.stage == 80:
+        need(not any(o["verdict"] in ("STAMP", "FINAL") for o in old),
+             "pdf-row: unit already stamped in base (second stamp refused)")
     if a.stage == 100:
         need(any(o["verdict"] == "STAMP" for o in old), "pdf-row: no earlier stamp-80 row for this unit")
         need(not any(o["verdict"] == "FINAL" for o in old), "pdf-row: unit already FINAL")
@@ -558,6 +578,12 @@ def cmd_pdf_note(path, instance, stamps, sha, stage, pack_file_name=None):
     e = rows[-1]
     need(vals["sha"] == sha, f"{where}: note sha != {sha}")
     need(vals["verdict"] == e.get("verdict"), f"{where}: note verdict {vals['verdict']!r} != STAMPS verdict {e.get('verdict')!r}")
+    # PDF-STAMP80 r6: result "REJECTED by Hadi completely" beside verdict
+    # STAMP passed; result words were counted, never bound.
+    rhits = re.findall(r"^result:[ \t]*(\S.*?)\s*$", text, re.M)
+    need(len(rhits) == 1, f"{where}: `result:` present {len(rhits)} times, want exactly 1")
+    need(rhits[0].split()[0] == e.get("verdict") and len(rhits[0].split()) >= 3,
+         f"{where}: result {rhits[0]!r} does not start with recorded verdict {e.get('verdict')!r} (3+ words)")
     need(re.fullmatch(r"\d{1,3}", vals["score"]) and int(vals["score"]) == e.get("score"),
          f"{where}: note score {vals['score']!r} != STAMPS score {e.get('score')!r}")
     if pack_file_name is not None:
@@ -577,7 +603,23 @@ def newest_ref(path):
 
 
 def cmd_trailer(a):
-    ref = newest_ref(a.file)
+    ref = None
+    if a.base_rev.startswith("seal:"):
+        # PDF-STAMP80 r6: comparing to the newest row broke honest re-runs
+        # after a later verdict row. Bind to the row this seal appended.
+        btxt, ctxt = before_after(a.base_rev, a.file)
+        if a.file.endswith(".json"):
+            blog = (json.loads(btxt).get("unit") or {}).get("approval", {}).get("log", []) if btxt else []
+            log = (json.loads(ctxt).get("unit") or {}).get("approval", {}).get("log", []) if ctxt else []
+            new = log[len(blog):]
+            ref = new[-1].get("hadi_ref") if new else None
+        else:
+            brows = verdict_rows(btxt or "", "trailer base")
+            rows = verdict_rows(ctxt or "", "trailer")
+            new = rows[len(brows):]
+            ref = new[-1]["hadi_ref"] if new else None
+    if not ref:
+        ref = newest_ref(a.file)
     need(ref, f"trailer: {a.file} records no verdict")
     top = repo_of(a.file)
     rel = os.path.relpath(os.path.abspath(a.file), top)
@@ -734,11 +776,11 @@ def selftest():
         run(["feedback", "--file", os.path.join(T, "u/" + fbn)], 1)
         # Noema PDF-STAMP80 r4: pdf-note binds score/verdict, duplicates refuse
         W("u/STAMPS.md", hdr + rj85)
-        pn = W("u/pdf-note.md", f"instance: J-1\nverdict: REJECT\nsha: {S}\nscore: 85\nresult: rejected badly\n")
+        pn = W("u/pdf-note.md", f"instance: J-1\nverdict: REJECT\nsha: {S}\nscore: 85\nresult: REJECT rejected badly\n")
         run(["pdf-note", "--file", pn, "--instance", "J-1", "--stamps", st, "--sha", S, "--stage", "80"], 0)
-        W("u/pdf-note.md", f"instance: J-1\nverdict: REJECT\nsha: {S}\nscore: -5\nscore: 999\nresult: rejected badly\n")
+        W("u/pdf-note.md", f"instance: J-1\nverdict: REJECT\nsha: {S}\nscore: -5\nscore: 999\nresult: REJECT rejected badly\n")
         run(["pdf-note", "--file", pn, "--instance", "J-1", "--stamps", st, "--sha", S, "--stage", "80"], 1)
-        W("u/pdf-note.md", f"instance: J-1\nverdict: STAMP\nsha: {S}\nscore: 85\nresult: stamped ok\n")
+        W("u/pdf-note.md", f"instance: J-1\nverdict: STAMP\nsha: {S}\nscore: 85\nresult: STAMP stamped ok now\n")
         run(["pdf-note", "--file", pn, "--instance", "J-1", "--stamps", st, "--sha", S, "--stage", "80"], 1)
         # PDF-FINAL100 r6: verdict/pack bound to STAMPS outcome, banana refuses
         W("u/pdf-note.md", f"instance: J-1\nverdict: banana\nsha: {S}\nscore: 85\npack: banana\nresult: x y z\n")
@@ -747,9 +789,12 @@ def selftest():
         W("u/pdf-note.md", f"instance: J-1\nverdict: REJECT\nsha: {S}\nscore: 85\npack: unit-07.pdf\nresult: x y z\n")
         run(["pdf-note", "--file", pn, "--instance", "J-1", "--stamps", st, "--sha", S, "--stage", "80",
              "--pack-file-name", "unit-07.pdf"], 1)  # REJECT pack must be none
-        W("u/pdf-note.md", f"instance: J-1\nverdict: REJECT\nsha: {S}\nscore: 85\npack: none\nresult: x y z\n")
+        W("u/pdf-note.md", f"instance: J-1\nverdict: REJECT\nsha: {S}\nscore: 85\npack: none\nresult: REJECT x y\n")
         run(["pdf-note", "--file", pn, "--instance", "J-1", "--stamps", st, "--sha", S, "--stage", "80",
              "--pack-file-name", "unit-07.pdf"], 0)
+        W("u/pdf-note.md", f"instance: J-1\nverdict: REJECT\nsha: {S}\nscore: 85\npack: none\nresult: STAMP approved by Hadi completely\n")
+        run(["pdf-note", "--file", pn, "--instance", "J-1", "--stamps", st, "--sha", S, "--stage", "80",
+             "--pack-file-name", "unit-07.pdf"], 1)  # r6: result contradicts verdict
         # trailer
         W("u/" + fbn, fbtext(S, 80, 82, "STAMP", ref)); W("u/STAMPS.md", hdr + row)
         sh("add", "-A"); sh("commit", "-q", "-m", "stamp\n\nJob-Type: PDF-STAMP80@v3\nHadi-Ref: wrong-ref-000001"); run(["trailer", "--base-rev", base, "--file", st], 1)
@@ -842,6 +887,18 @@ def selftest():
         W("u/HADI_PACKET.md", f"sha: {S}\nlast_seen_sha: none\nscore: 81\nvoice_note: voice/x.mp3\nlink: unit.pdf\n- [S:V7] grid fixed\n")
         run(pargs, 1)  # invented score file, no sha pin
         W(f"u/pdf_score_{S}.md", f"sha: {S}\nscore: 81\n"); run(pargs, 0)
+        # PDF-STAMP80 r6 plants: second stamp, same-sha re-judge, hidden prior REJECT
+        row2 = row.replace(S, "d"*64).replace(ref, "msg-second-stamp-07").replace(fbn, "HADI_FEEDBACK_J-2.md")
+        W("u/HADI_FEEDBACK_J-2.md", fbtext("d"*64, 80, 82, "STAMP", "msg-second-stamp-07"))
+        W("u/STAMPS.md", hdr + row + row2)
+        run(["pdf-row", "--stamps", st, "--sha", "d"*64, "--stage", "80", "--base-rev", stamped, "--feedback", "HADI_FEEDBACK_J-2.md"], 1)
+        W("u/STAMPS.md", hdr + row + row.replace(ref, "msg-rejudge-000008").replace(fbn, "HADI_FEEDBACK_J-2.md"))
+        W("u/HADI_FEEDBACK_J-2.md", fbtext(S, 80, 82, "STAMP", "msg-rejudge-000008"))
+        run(["pdf-row", "--stamps", st, "--sha", S, "--stage", "80", "--base-rev", stamped, "--feedback", "HADI_FEEDBACK_J-2.md"], 1)
+        W("u/STAMPS-packet.md", hdr + f"| {S} | 80 | 70 | REJECT | msg-prior-reject-9 | HADI_FEEDBACK_J-1.md | 2026-12-15 10:00 |\n")
+        pk9 = W("u/HADI_PACKET_J-9.md", f"sha: {S}\nlast_seen_sha: none\nscore: 81\nvoice_note: voice/x.mp3\nlink: unit.pdf\n- [S:V7] grid fixed\n")
+        run(["packet", "--file", pk9, "--kind", "pdf", "--sha", S, "--max-questions", "1",
+             "--stage", "80", "--score-file", sc81, "--stamps", pst], 1)  # prior same-sha REJECT hidden
         # shared-copy
         W("shared/approved/MANIFEST.md", "# MANIFEST\n"); W("shared/CHANGELOG.md", "# log\n")
         W("u/STAMPS.md", hdr + row + row.replace("| 80 | 82 | STAMP", "| 100 | 100 | FINAL").replace(ref, "msg-final-00000002").replace(fbn, "HADI_FEEDBACK_PDF-FINAL100-u-001.md"))
@@ -933,6 +990,11 @@ def selftest():
         commit("J-OTHER-2 later scene edit")
         sv = ["unit-approval", "--unit-file", vf, "--sha", G3, "--stage", "80", "--base-rev", "seal:J-V-1", "--feedback", ufn3]
         run(sv, 0); run(["trailer", "--base-rev", "seal:J-V-1", "--file", vf], 0)
+        # PDF-STAMP80 r6: trailer re-run after a later verdict row still binds own row
+        e4 = dict(e3, sha="a"*40, score=90, hadi_ref="msg-later-row-0010", feedback="HADI_FEEDBACK_J-4.md")
+        W("j/v.json", {"unit": {"id": "v", "scenes": [9], "approval": {"stage": 80, "sha": "a"*40, "score": 90, "hadi_ref": "msg-later-row-0010", "log": [e3, e4]}}})
+        commit("J-OTHER-3 later verdict row")
+        run(["trailer", "--base-rev", "seal:J-V-1", "--file", vf], 0)
         run(sv[:-1] + ["HADI_FEEDBACK_someone-else.md"], 1)                              # row names another instance's feedback
         run(["unit-approval", "--unit-file", vf, "--sha", G3, "--stage", "80", "--base-rev", "seal:J-NOPE-9", "--feedback", ufn3], 1)
         # shared-copy REJECT branch: below 100 leaves the pack untouched
