@@ -1,7 +1,7 @@
 {
  "unit": "unit-07",
  "version": "v7",
- "clock_note": "Screen seconds. Locked order has no staging slots yet: proposed slots back to back from 433.12 s at 5.0 syl/s; stg_win = window of the old (pre-lock) take on staging. v4 (fwd0743-1214, CAPTION-P15-SPEC rev0738 eff-yes): P15 slot 2.60->3.12s (+0.52, P16+ shift +0.52); B081 P17 2.80->3.47s cues 27+32ch, P18 4.00->5.59s cues 49+46ch (per-cue <=17 CPS, governing sum 154/17=9.06s); B079 P20 4.00->4.76s cues 50+31ch (81/17=4.76s); downstream shifts preserve original inter-panel gaps; locked balloon text byte-identical; P15 moves enumerate 3 material + 4 purpose step heads, clearance >=15px target >=20px, one origin. Binaries still 0/20 shared - desc only, no 99 claim.",
+ "clock_note": "Screen seconds. Locked order has no staging slots yet: proposed slots back to back from 433.12 s at 5.0 syl/s; stg_win = window of the old (pre-lock) take on staging. v4 (fwd0743-1214, CAPTION-P15-SPEC rev0738 eff-yes): P15 slot 2.60->3.12s (+0.52, P16+ shift +0.52); B081 P17 2.80->3.47s cues 27+32ch, P18 4.00->5.59s cues 49+46ch (per-cue <=17 CPS, governing sum 154/17=9.06s); B079 P20 4.00->4.76s cues 50+31ch (81/17=4.76s); downstream shifts preserve original inter-panel gaps; locked balloon text byte-identical; P15 moves enumerate 3 material + 4 purpose step heads, clearance >=15px target >=20px, one origin. Panel images wired 20/20: occ_path panels_v7/pNN.jpg (copies of panels_v7off renders, LEARN-U07-PANELIMG-2327); binaries local only, not shared, no 99 claim.",
  "panels": [
   {
    "panel": 1,
@@ -28,7 +28,7 @@
    "camera_move": "arrive at house tip, one continuous move, single speed",
    "extraction": "house prop sheds background, roof+walls simplify to house arrow",
    "material_stage": "refined shaded tube, wireframe ghost of house outline behind tip",
-   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-07/panels_v7off/p01.jpg"
+   "occ_path": "panels_v7/p01.jpg"
   },
   {
    "panel": 2,
@@ -55,7 +55,7 @@
    "camera_move": "ease closer from house tip, one continuous move, single speed",
    "extraction": "house prop sheds background, roof+walls simplify to house arrow",
    "material_stage": "refined shaded tube, wireframe ghost of house outline behind tip",
-   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-07/panels_v7off/p02.jpg"
+   "occ_path": "panels_v7/p02.jpg"
   },
   {
    "panel": 3,
@@ -83,7 +83,7 @@
    "camera_move": "slow push-in on pair, one continuous move, single speed",
    "extraction": "second prop drops background, simplifies to its arrow beside first",
    "material_stage": "refined, wireframe ghost outlines both",
-   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-07/panels_v7off/p03.jpg"
+   "occ_path": "panels_v7/p03.jpg"
   },
   {
    "panel": 4,
@@ -109,7 +109,7 @@
    "camera_move": "slow push-in on pair, one continuous move, single speed",
    "extraction": "second prop drops background, simplifies to its arrow beside first",
    "material_stage": "refined, wireframe ghost outlines both",
-   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-07/panels_v7off/p04.jpg"
+   "occ_path": "panels_v7/p04.jpg"
   },
   {
    "panel": 5,
@@ -135,7 +135,7 @@
    "camera_move": "lateral track keeping both tips framed, one continuous move, single speed",
    "extraction": "props fade to bundle shafts, background void",
    "material_stage": "refined shafts, wireframe bundle underlay",
-   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-07/panels_v7off/p05.jpg"
+   "occ_path": "panels_v7/p05.jpg"
   },
   {
    "panel": 6,
@@ -162,7 +162,7 @@
    "camera_move": "lateral track keeping both tips framed, one continuous move, single speed",
    "extraction": "props fade to bundle shafts, background void",
    "material_stage": "refined shafts, wireframe bundle underlay",
-   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-07/panels_v7off/p06.jpg"
+   "occ_path": "panels_v7/p06.jpg"
   },
   {
    "panel": 7,
@@ -188,7 +188,7 @@
    "camera_move": "pull back to shared origin, one continuous move, single speed",
    "extraction": "remaining detail drops, arrows only",
    "material_stage": "wireframe shafts brightening to refined heads at origin halo",
-   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-07/panels_v7off/p07.jpg"
+   "occ_path": "panels_v7/p07.jpg"
   },
   {
    "panel": 8,
@@ -214,7 +214,7 @@
    "camera_move": "pull back to shared origin, one continuous move, single speed",
    "extraction": "remaining detail drops, arrows only",
    "material_stage": "wireframe shafts brightening to refined heads at origin halo",
-   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-07/panels_v7off/p08.jpg"
+   "occ_path": "panels_v7/p08.jpg"
   },
   {
    "panel": 9,
@@ -240,7 +240,7 @@
    "camera_move": "pull back to shared origin, one continuous move, single speed",
    "extraction": "13 faint home shafts draw together into one thick house arrow, no pre-formed bundle; v5 fan: 13 shafts spread +-10 deg about house direction with staggered lengths so all 13 heads are separable in the render",
    "material_stage": "wireframe 13 shafts -> refined thick arrow",
-   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-07/panels_v7off/p09.jpg"
+   "occ_path": "panels_v7/p09.jpg"
   },
   {
    "panel": 10,
@@ -266,7 +266,7 @@
    "camera_move": "push in from origin to house tip, one continuous move, single speed",
    "extraction": "wood/brick/stone props drop background into three material sub-bundles (3 short arrows each)",
    "material_stage": "refined material heads, wireframe sub-bundle shafts",
-   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-07/panels_v7off/p10.jpg"
+   "occ_path": "panels_v7/p10.jpg"
   },
   {
    "panel": 11,
@@ -292,7 +292,7 @@
    "camera_move": "push in from origin to house tip, one continuous move, single speed",
    "extraction": "wood/brick/stone props drop background into three material sub-bundles (3 short arrows each)",
    "material_stage": "refined material heads, wireframe sub-bundle shafts",
-   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-07/panels_v7off/p11.jpg"
+   "occ_path": "panels_v7/p11.jpg"
   },
   {
    "panel": 12,
@@ -320,7 +320,7 @@
    "camera_move": "track origin->boat tip, one continuous move, single speed",
    "extraction": "boat props simplify to purpose steps home/patrol/sport/transport",
    "material_stage": "refined purpose heads, wireframe boat-bundle underlay",
-   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-07/panels_v7off/p12.jpg"
+   "occ_path": "panels_v7/p12.jpg"
   },
   {
    "panel": 13,
@@ -346,7 +346,7 @@
    "camera_move": "track origin->boat tip, one continuous move, single speed",
    "extraction": "boat props simplify to purpose steps home/patrol/sport/transport",
    "material_stage": "refined purpose heads, wireframe boat-bundle underlay",
-   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-07/panels_v7off/p13.jpg"
+   "occ_path": "panels_v7/p13.jpg"
   },
   {
    "panel": 14,
@@ -372,7 +372,7 @@
    "camera_move": "slow push-in on step heads, one continuous move, single speed",
    "extraction": "step labels stay, prop detail drops",
    "material_stage": "refined heads, wireframe stubs",
-   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-07/panels_v7off/p14.jpg"
+   "occ_path": "panels_v7/p14.jpg"
   },
   {
    "panel": 15,
@@ -398,7 +398,7 @@
    "camera_move": "pull back then push in, paired move, single speed each leg",
    "extraction": "exactly 3 material + 4 purpose heads from one origin; v6: sport/boatness label clearance 10px->22px at 1606x903 (sport label left 12px), purpose mini-arrows x1.6 shaft/x1.5 head toward labels, balloon clearance >=15px, labels <=3 words",
    "material_stage": "refined heads, wireframe shafts, origin halo",
-   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-07/panels_v7off/p15.jpg"
+   "occ_path": "panels_v7/p15.jpg"
   },
   {
    "panel": 16,
@@ -424,7 +424,7 @@
    "camera_move": "ease closer to regrouped bundle, one continuous move, single speed",
    "extraction": "regrouping shown as shafts re-collecting, background stays void",
    "material_stage": "wireframe->refined regroup",
-   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-07/panels_v7off/p16.jpg"
+   "occ_path": "panels_v7/p16.jpg"
   },
   {
    "panel": 17,
@@ -452,7 +452,7 @@
    "camera_move": "push in on caption idea, one continuous move, single speed, cue holds desc_v4 preserved",
    "extraction": "words land with picture, object detail drops behind balloon",
    "material_stage": "refined, wireframe ghost only",
-   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-07/panels_v7off/p17.jpg"
+   "occ_path": "panels_v7/p17.jpg"
   },
   {
    "panel": 18,
@@ -480,7 +480,7 @@
    "camera_move": "push in on caption idea, one continuous move, single speed, cue holds desc_v4 preserved",
    "extraction": "words land with picture, object detail drops behind balloon",
    "material_stage": "refined, wireframe ghost only",
-   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-07/panels_v7off/p18.jpg"
+   "occ_path": "panels_v7/p18.jpg"
   },
   {
    "panel": 19,
@@ -508,7 +508,7 @@
    "camera_move": "pull back to origin, one continuous move, single speed",
    "extraction": "abstraction only, no new prop",
    "material_stage": "wireframe shafts, refined origin halo",
-   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-07/panels_v7off/p19.jpg"
+   "occ_path": "panels_v7/p19.jpg"
   },
   {
    "panel": 20,
@@ -536,7 +536,7 @@
    "camera_move": "closing push-in then hold, one continuous move, single speed, cue holds desc_v4 preserved",
    "extraction": "final arrow abstraction, background void",
    "material_stage": "refined closing arrow over wireframe underlay",
-   "occ_path": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-07/panels_v7off/p20.jpg"
+   "occ_path": "panels_v7/p20.jpg"
   }
  ],
  "beats": {
