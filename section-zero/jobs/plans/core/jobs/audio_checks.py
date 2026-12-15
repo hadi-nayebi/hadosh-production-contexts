@@ -8,7 +8,13 @@ Exit 0 = proven · 1 = finding (printed, one per line) · 2 = usage / unreadable
       exit 1 if the id is missing or appears twice.
   audio_checks.py ready-link <unit_file> <beat_id> --manifest <manifest.json> --entry <entry_id>
       claim-time gate: the beat exists with non-empty text, and the manifest entry exists with a take,
-      a full sha256, a positive duration, word items and provenance {source, generator, voice}.
+      a full sha256, a positive duration, word items and provenance {source, generator, voice};
+      the entry transcript equals the beat text at claim (Noema BEAT-AUDIO-LINK r3).
+  audio_checks.py link-note <note> --instance ID --manifest <manifest.json> --entry <entry_id> --voice <label>
+      submit note bound to proof (Noema r3): exactly one line each of instance/take_sha256/
+      manifest_entry/provenance/voice/result; take_sha256 and manifest_entry equal the manifest
+      entry, provenance is exactly "<source> / <generator>" from the entry, voice equals both
+      --voice (current_voice) and the entry provenance voice, result >= 3 distinct words.
   audio_checks.py link <unit_file> <beat_id> --manifest <manifest.json> --entry <entry_id> --voice <label>
                   [--take-root <dir>] [--lead S] [--tail S]
       beat.audio is exactly the compartments/3 speech shape {take, take_sha256, take_dur_s, lead_s, tail_s,
@@ -129,7 +135,39 @@ def cmd_ready_link(unit, bid, manifest, eid):
     if not beat_text(beats_of(doc)[idx[0]]):
         errs.append(f"beat {bid}: no text (BEAT-TEXT-FILL not landed)")
     e, ee = entry_of(manifest, eid)
-    return errs + (ee or entry_errs(e))
+    if ee:
+        return errs + ee
+    errs += entry_errs(e)
+    # Noema BEAT-AUDIO-LINK r3: mismatched locked words passed ready-link and only failed
+    # after work in link; compare manifest transcript to beat text at claim.
+    bt = beat_text(beats_of(doc)[idx[0]])
+    if bt and e.get("transcript") != bt:
+        errs.append(f"beat {bid}: manifest transcript {e.get('transcript')!r} != beat text {bt!r} (ready-link, at claim)")
+    return errs
+
+
+def cmd_link_note(note, iid, manifest, eid, voice):
+    # Noema BEAT-AUDIO-LINK r3: fake take_sha256/manifest_entry/provenance/voice passed presence-only note.
+    if not note or not os.path.isfile(note) or os.path.getsize(note) == 0:
+        return [f"note {note!r} missing or empty"]
+    t = open(note, encoding="utf-8").read(); errs = []; vals = {}
+    for k in ("instance", "take_sha256", "manifest_entry", "provenance", "voice", "result"):
+        hits = re.findall(rf"^{k}:[ \t]*(\S.*?)\s*$", t, re.M)
+        if len(hits) != 1: errs.append(f"note `{k}:` present {len(hits)} times, want exactly 1")
+        else: vals[k] = hits[0]
+    e, ee = entry_of(manifest, eid)
+    if ee: return errs + ee
+    errs += entry_errs(e)
+    prov = e.get("provenance") if isinstance(e.get("provenance"), dict) else {}
+    want = {"instance": iid, "take_sha256": e.get("take_sha256"), "manifest_entry": eid,
+            "provenance": f"{prov.get('source')} / {prov.get('generator')}", "voice": voice}
+    for k, w in want.items():
+        if vals.get(k) != w: errs.append(f"note {k} {vals.get(k)!r} != {w!r}")
+    if prov.get("voice") != voice:
+        errs.append(f"manifest provenance voice {prov.get('voice')!r} != current voice {voice!r}")
+    if distinct_words(vals.get("result", "")) < 3:
+        errs.append("note result has fewer than 3 distinct words")
+    return errs
 
 
 def distinct_words(t):
@@ -374,6 +412,22 @@ def selftest():
     t(cmd_ready_link(unit(good_audio, text=""), "b1", man, "e1") == [], "ready-link: empty beat.text falls back to audio.transcript")
     t(cmd_ready_link(unit({}, text=""), "b1", man, "e1") != [], "ready-link refuses a beat with no text (Noema r1 step 1)")
     t(cmd_ready_link(unit(good_audio), "b1", man, "nope") != [], "ready-link refuses an unregistered take (Noema r1 step 1)")
+    # Noema BEAT-AUDIO-LINK r3 plants
+    t(cmd_ready_link(unit(good_audio, text="completely different words"), "b1", man, "e1") != [], "ready-link refuses manifest transcript != beat text at claim (r3)")
+    badentry = dict(entry); badentry["transcript"] = "other words"
+    man3 = os.path.join(d, "m3.json"); json.dump({"entries": [badentry]}, open(man3, "w"))
+    t(cmd_ready_link(unit(good_audio), "b1", man3, "e1") != [], "ready-link refuses wrong manifest transcript (r3)")
+    ln = os.path.join(d, "link-note.md")
+    def lnote(**over):
+        v = {"instance": "I-1", "take_sha256": sha, "manifest_entry": "e1",
+             "provenance": "tts run 7 / tts-x", "voice": "stage-voice", "result": "linked take words proven"}
+        v.update(over); open(ln, "w").write("".join(f"{k}: {x}\n" for k, x in v.items())); return ln
+    t(cmd_link_note(lnote(), "I-1", man, "e1", "stage-voice") == [], "link-note good note accepted (r3)")
+    t(cmd_link_note(lnote(take_sha256="0" * 64, manifest_entry="WRONG", provenance="banana", voice="clone-voice"),
+                    "I-1", man, "e1", "stage-voice") != [], "link-note fake sha/entry/provenance/voice refused (r3 plant)")
+    t(cmd_link_note(lnote(voice="clone-voice"), "I-1", man, "e1", "stage-voice") != [], "link-note voice != current_voice refused (r3)")
+    lnote(); open(ln, "a").write("voice: clone-voice\n")
+    t(cmd_link_note(ln, "I-1", man, "e1", "stage-voice") != [], "link-note duplicate voice line refused (r3)")
     t(cmd_ready_unit(unit(good_audio), set()) != [], "ready-unit refuses a silent_s beat not named silent (Noema feel r1 step 1)")
     t(cmd_ready_unit(unit(good_audio), {"b0"}) == [], "ready-unit accepts when the silent beat is named")
     # pauses
@@ -449,6 +503,9 @@ def main(a):
         if len(a) >= 3 and a[0] == "beat-index": errs = cmd_beat_index(a[1], a[2])
         elif len(a) >= 3 and a[0] == "ready-link":
             errs = cmd_ready_link(a[1], a[2], opt(a, "--manifest"), opt(a, "--entry"))
+        elif len(a) >= 2 and a[0] == "link-note":
+            if not opt(a, "--voice"): raise Usage("link-note needs --voice <current voice standard>")
+            errs = cmd_link_note(a[1], opt(a, "--instance"), opt(a, "--manifest"), opt(a, "--entry"), opt(a, "--voice"))
         elif len(a) >= 3 and a[0] == "link":
             if not opt(a, "--voice"): raise Usage("link needs --voice <current voice standard>")
             errs = cmd_link(a[1], a[2], opt(a, "--manifest"), opt(a, "--entry"), opt(a, "--voice"), opt(a, "--take-root"),

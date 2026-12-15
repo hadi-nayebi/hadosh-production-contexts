@@ -1,0 +1,73 @@
+[
+ {
+  "id": "AD-HOC",
+  "title": "One atomic job that fits no catalog type yet",
+  "group": "system",
+  "sub": "adhoc",
+  "kind": "atomic",
+  "children": [],
+  "lane": "builder",
+  "tags": [
+   "system",
+   "adhoc"
+  ],
+  "ready": "a concrete atomic outcome is needed, no catalog type covers its shape (catalog search recorded in source), and proof_cmd is resolved at mint to a command that refuses a planted bad deliverable",
+  "nopick": "a catalog type covers it (use that type); the outcome is a plan about other jobs; the same ad-hoc shape already ran twice (promote it to a type through condense first)",
+  "inputs": [
+   "the outcome and its evidence @sha",
+   "catalog at sha (ASSIGNMENT + type files, no-fit search)",
+   "standards{} structure group"
+  ],
+  "output": "deliverable_file proven by proof_cmd exiting 0, shape_record naming input/output/proof_cmd for condense promotion, submit note bound to instance",
+  "est": 10,
+  "review": "non-maker reruns proof_cmd on the deliverable and on a planted bad copy (must refuse), confirms no catalog type covered the shape, checks shape_record input/output/proof lines",
+  "fs": "system",
+  "std": [
+   "structure"
+  ],
+  "flow": "ops",
+  "comp": "none",
+  "fill": [
+   "scope.outcome",
+   "source=[evidence @sha, catalog @sha]",
+   "target_files=[<deliverable_file>, <shape_record>, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "resolve={deliverable_file, shape_record, proof_cmd, lead_inbox}"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "<deliverable_file>",
+    "check": "test -s <deliverable_file> && <proof_cmd> <deliverable_file>"
+   },
+   {
+    "kind": "shape_record",
+    "path": "<shape_record>",
+    "check": "python3 plans/core/jobs/asset_checks.py note <shape_record> --instance <instance_id> --require input,output,proof --words input:3,output:3,proof:2"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require result,next --words result:3,next:3"
+   }
+  ],
+  "start": "Atomic or it is not ad-hoc: one outcome, one proof. The shape note is how a repeat becomes a type.",
+  "context": [
+   "the outcome, its evidence, the catalog (confirm no type fits)"
+  ],
+  "steps": [
+   "Confirm no catalog type covers the shape by searching ASSIGNMENT and type files at sha; record the search and name proof_cmd that refuses a planted bad deliverable (2 min).",
+   "Produce the single named deliverable outcome inside target_files only, applying the resolved standards and nothing beyond the one outcome (6 min).",
+   "Run proof_cmd on the deliverable and on a planted bad copy; write shape_record input/output/proof lines for condense promotion (2 min)."
+  ],
+  "done": [
+   "deliverable exists, proof_cmd exits 0 on it and refuses the planted bad copy",
+   "shape_record names input, output and proof so a repeat can be promoted",
+   "catalog no-fit search recorded in source"
+  ],
+  "stamp": "ad-hoc done",
+  "fail": [
+   "The work grows past one outcome: stop, split it, and name the catalog types or the new type it needs."
+  ],
+  "version": 2
+ }
+]

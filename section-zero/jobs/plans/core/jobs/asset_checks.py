@@ -28,6 +28,7 @@
   render-record <rec> <clip> --range S-E --fps F --min-samples N  range/fps tied to minted values and clip length
   range-disjoint <rec> --dir D                             no sibling render of the same blend overlaps this range
   blend-file <file> --sha SHA                              real .blend header, unmodified at the source sha
+  light-record <record>                                    light count/types/energies tied, strict camera pos/rot
   note <file> --instance ID --require k,.. [--words k:n] [--equal k=v;k=v]
                                                            [--source-host-from <provenance>]
                                                            submit note names the instance and its result;
@@ -414,6 +415,44 @@ def edit_record_strict(record, clip, source, source_dur=None, sw=None, sh=None, 
     except ValueError: return False, "ffmpeg_cmd does not parse"
     def after(flag):
         return [argv[k + 1] for k, a in enumerate(argv[:-1]) if a == flag]
+    # Noema VID-EDIT r6 d7: whole argv allowlist, not only -vf. A recorded
+    # -pix_fmt gray / -stream_loop sealed a wrong clip through every gate.
+    if not argv or os.path.basename(argv[0]) != "ffmpeg": return False, "ffmpeg_cmd does not start with ffmpeg"
+    if len(after("-i")) != 1: return False, f"ffmpeg_cmd has {len(after('-i'))} -i inputs, want exactly 1 (second -i refused)"
+    for flag in ("-stream_loop", "-itsoffset", "-map", "-map_metadata", "-filter_complex",
+                 "-lavfi", "-af", "-filter:a", "-vf:0", "-filter", "-r", "-itsscale",
+                 "-shortest", "-loop", "-f", "-c", "-codec", "-c:a", "-ac", "-ar"):
+        if flag in argv: return False, f"ffmpeg_cmd uses {flag} (argv allowlist: -ss/-i/-t|-to/-vf crop,scale/-an only)"
+    src_fmt = None
+    d = probe(source, "stream=codec_type,pix_fmt")
+    if d:
+        for st in d.get("streams", []):
+            if st.get("codec_type") == "video": src_fmt = st.get("pix_fmt"); break
+    for flag in ("-pix_fmt", "-pix_fmt:v"):
+        for val in after(flag):
+            if src_fmt is None or val != src_fmt:
+                return False, f"ffmpeg_cmd {flag} {val} != source pix_fmt {src_fmt} (colour/format change refused)"
+    VALUE_FLAGS = {"-ss", "-i", "-t", "-to", "-vf", "-filter:v", "-pix_fmt", "-pix_fmt:v",
+                   "-v", "-loglevel", "-c:v", "-vcodec", "-codec:v"}
+    BARE_FLAGS = {"-an", "-y", "-n", "-hide_banner", "-nostdin"}
+    pos, k = [], 1
+    while k < len(argv):
+        a = argv[k]
+        if a in VALUE_FLAGS:
+            if k + 1 >= len(argv): return False, f"ffmpeg_cmd {a} has no value"
+            if a in ("-c:v", "-vcodec", "-codec:v") and argv[k + 1] not in ("libx264", "libx265", "mpeg4"):
+                return False, f"ffmpeg_cmd codec {argv[k+1]} not allowlisted"
+            k += 2
+        elif a in BARE_FLAGS:
+            k += 1
+        elif a.startswith("-"):
+            return False, f"ffmpeg_cmd flag {a} not in argv allowlist (-ss/-i/-t|-to/-vf crop,scale/-an/-pix_fmt=source only)"
+        else:
+            pos.append(a); k += 1
+    if pos != [argv[-1]] or len(pos) != 1:
+        return False, f"ffmpeg_cmd positionals {pos} != exactly the output clip"
+    if len(after("-ss")) != 1: return False, "ffmpeg_cmd needs exactly one -ss"
+    if len(after("-t")) + len(after("-to")) != 1: return False, "ffmpeg_cmd needs exactly one of -t/-to"
     if os.path.basename(source) not in [os.path.basename(p) for p in after("-i")]:
         return False, f"ffmpeg_cmd input is not the source {os.path.basename(source)}"
     if os.path.basename(argv[-1]) != os.path.basename(clip): return False, "ffmpeg_cmd output is not the clip file"
@@ -541,6 +580,35 @@ def blend_file(path, sha):
     if real != sha: return False, f"blend sha {real[:12]} != source {sha[:12]} (modified or wrong file)"
     return True, f"blend unmodified {real[:12]}"
 
+def light_record(record):
+    # Noema BL-LIGHT-CAMERA r4 d1/d6/d7: light_count 999, one light_type for a
+    # mixed rig, no energies, camera_pos 1.2.3,0,5 and camera_rot ..,0,0 passed.
+    if not os.path.isfile(record): return False, f"missing {record}"
+    v = _vals(record)
+    try: n = int(v.get("light_count", ""))
+    except Exception: return False, f"light_count {v.get('light_count')!r} not an integer"
+    if not 1 <= n <= 16: return False, f"light_count {n} outside 1..16"
+    types = [x.strip().lower() for x in v.get("light_types", "").split(",") if x.strip()]
+    if len(types) != n: return False, f"light_types has {len(types)} entries, light_count is {n}"
+    bad = [x for x in types if x not in ("point", "sun", "spot", "area")]
+    if bad: return False, f"light_types {bad} not in point/sun/spot/area"
+    raw_e = [x.strip() for x in v.get("light_energies", "").split(",") if x.strip()]
+    if len(raw_e) != n: return False, f"light_energies has {len(raw_e)} entries, light_count is {n}"
+    for x in raw_e:
+        try: e = float(x)
+        except Exception: return False, f"light energy {x!r} not a number"
+        if not 0 < e <= 100000: return False, f"light energy {e} outside (0,100000]"
+    num = r"-?\d+(?:\.\d+)?"
+    for key in ("camera_pos", "camera_rot"):
+        if not re.match(rf"^{num},{num},{num}$", v.get(key, "")):
+            return False, f"{key} {v.get(key)!r} is not three strict numbers x,y,z"
+    try: lens = float(v.get("lens_mm", ""))
+    except Exception: return False, "lens_mm not a number"
+    if not 10 <= lens <= 300: return False, f"lens_mm {lens} outside 10..300"
+    if not re.match(r"^[A-Za-z][\w.-]*$", v.get("camera", "")):
+        return False, f"camera {v.get('camera')!r} is not a plain object name"
+    return True, f"{n} lights {types} energies {raw_e}, camera pos/rot strict"
+
 def note(path, instance, keys, words=None, equal=None, source_host_from=None):
     # Noema r3-r5 (IMG-FIND, VID-EDIT, VID-BLENDER-RENDER): a one-letter or whitespace note passed.
     if not os.path.isfile(path) or os.path.getsize(path) == 0: return False, f"missing or empty {path}"
@@ -635,6 +703,34 @@ def selftest_fixd(t, d):
     t(not edit_record_strict(er, legit, src, 10, 640, 360)[0], "fixE: repeated scale refused")
     open(er, "w").write("in_s: 4\nout_s: 7\ncrop: 600:340:10:10\nscale: 640x360\nffmpeg_cmd: ffmpeg -ss 4 -i src.mp4 -t 3 -vf crop=600:340:10:10,scale=640:360 -an legit.mp4\n")
     t(edit_record_strict(er, legit, src, 10, 640, 360)[0], "fixE: crop + scale command accepted")
+    # Noema VID-EDIT r6 d7: argv allowlist planted fails
+    for bad_cmd, label in [
+        ("ffmpeg -ss 4 -i src.mp4 -t 3 -vf scale=640:360 -pix_fmt gray -an legit.mp4", "-pix_fmt gray"),
+        ("ffmpeg -stream_loop 2 -ss 4 -i src.mp4 -t 3 -vf scale=640:360 -an legit.mp4", "-stream_loop 2"),
+        ("ffmpeg -ss 4 -itsoffset 2 -i src.mp4 -t 3 -vf scale=640:360 -an legit.mp4", "-itsoffset"),
+        ("ffmpeg -ss 4 -i src.mp4 -t 3 -vf scale=640:360 -map 0:v -an legit.mp4", "-map"),
+        ("ffmpeg -ss 4 -i src.mp4 -i src.mp4 -t 3 -vf scale=640:360 -an legit.mp4", "second -i"),
+        ("ffmpeg -ss 4 -i src.mp4 -t 3 -vf scale=640:360 -vf eq=brightness=0.1 -an legit.mp4", "second -vf eq"),
+        ("ffmpeg -ss 4 -i src.mp4 -t 3 -vf scale=640:360 -an -metadata title=x legit.mp4", "unknown flag -metadata"),
+    ]:
+        open(er, "w").write(f"in_s: 4\nout_s: 7\ncrop: none\nscale: 640x360\nffmpeg_cmd: {bad_cmd}\n")
+        t(not edit_record_strict(er, legit, src, 10, 640, 360)[0], f"fixW4b: recorded {label} refused (Noema VID-EDIT r6 d7)")
+    open(er, "w").write("in_s: 4\nout_s: 7\ncrop: none\nscale: 640x360\nffmpeg_cmd: ffmpeg -ss 4 -i src.mp4 -t 3 -vf scale=640:360 -pix_fmt yuv420p -an legit.mp4\n")
+    t(edit_record_strict(er, legit, src, 10, 640, 360)[0], "fixW4b: -pix_fmt equal to source format accepted")
+    # Noema BL-LIGHT-CAMERA r4: light-record planted fails
+    lr = os.path.join(d, "lc.yaml")
+    open(lr, "w").write("camera: Camera\ncamera_pos: 1,0,5\ncamera_rot: 1.57,0,0\nlens_mm: 50\nlight_count: 2\nlight_types: sun,point\nlight_energies: 3,100\n")
+    t(light_record(lr)[0], "fixW4b: mixed rig sun+point with energies accepted")
+    for bad_rec, label in [
+        ("camera: banana\ncamera_pos: 1.2.3,0,5\ncamera_rot: 0,0,0\nlens_mm: 50\nlight_count: 1\nlight_types: sun\nlight_energies: 3\n", "camera_pos 1.2.3"),
+        ("camera: Camera\ncamera_pos: 1,0,5\ncamera_rot: ..,0,0\nlens_mm: 50\nlight_count: 1\nlight_types: sun\nlight_energies: 3\n", "camera_rot .."),
+        ("camera: Camera\ncamera_pos: 1,0,5\ncamera_rot: 0,0,0\nlens_mm: 50\nlight_count: 999\nlight_types: sun\nlight_energies: 3\n", "light_count 999"),
+        ("camera: Camera\ncamera_pos: 1,0,5\ncamera_rot: 0,0,0\nlens_mm: 50\nlight_count: 2\nlight_types: sun\nlight_energies: 3,100\n", "types shorter than count"),
+        ("camera: Camera\ncamera_pos: 1,0,5\ncamera_rot: 0,0,0\nlens_mm: 50\nlight_count: 2\nlight_types: sun,point\nlight_energies: 3\n", "energies shorter than count"),
+        ("camera: Camera\ncamera_pos: 1,0,5\ncamera_rot: 0,0,0\nlens_mm: 50\nlight_count: 1\nlight_types: laser\nlight_energies: 0\n", "bad type / zero energy"),
+    ]:
+        open(lr, "w").write(bad_rec)
+        t(not light_record(lr)[0], f"fixW4b: light-record {label} refused (Noema BL-LIGHT-CAMERA r4)")
     open(er, "w").write("in_s: 4\nout_s: 7\ncrop: none\nscale: 640x360\nffmpeg_cmd: ffmpeg -ss 4 -i src.mp4 -t 3 -vf scale=640:360 -an legit.mp4\n")
     # Noema IMG-FIND r6 d6: distinct words
     r6 = os.path.join(d, "fd6.yaml"); open(r6, "w").write("fit: banana banana banana banana\nlicence_proof: banana banana banana banana\n")
@@ -846,6 +942,7 @@ def main(a):
     elif cmd == "render-record": r = render_record(f, a[2], arg(a, "--range", str), arg(a, "--fps"), arg(a, "--min-samples", int))
     elif cmd == "range-disjoint": r = range_disjoint(f, arg(a, "--dir", str))
     elif cmd == "blend-file": r = blend_file(f, arg(a, "--sha", str))
+    elif cmd == "light-record": r = light_record(f)
     elif cmd == "note":
         r = note(f, arg(a, "--instance", str), [k for k in (arg(a, "--require", str) or "").split(",") if k],
                  [(x.split(":")[0], int(x.split(":")[1])) for x in (arg(a, "--words", str) or "").split(",") if x],

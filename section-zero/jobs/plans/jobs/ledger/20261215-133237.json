@@ -1,0 +1,184 @@
+[
+ {
+  "job_id": "TLDR-1321w3b",
+  "author": "ravi",
+  "files": [
+   "core/jobs/audio_checks.py",
+   "job_types/_claims/locks/BEAT-AUDIO-LINK.fix.v4.lock",
+   "job_types/_writer/specs_ravi_beataudiolink_fix.json",
+   "job_types/json/BEAT-AUDIO-LINK.md",
+   "jobs/ctx/TLDR-1321w3b.md"
+  ],
+  "deletes": [],
+  "lines_added": 199,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "BEAT-AUDIO-LINK v5 owner fix Noema r3 ready-link transcript + link-note",
+  "enqueued_at": 1797359315.1571379
+ },
+ {
+  "job_id": "TLDR-1328y",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-803.md",
+   "jobs/ctx/TLDR-1328y.md"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Hadi 13:28 audio emoji scheme to Noema",
+  "enqueued_at": 1797359316.5609345
+ },
+ {
+  "job_id": "TLDR-1321r",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/FINAL-CAPTURE.review.v4.lock",
+   "job_types/_claims/locks/MG-ELEMENT.review.v4.lock",
+   "job_types/_claims/locks/OPS-INFRA-REPAIR.review.v3.lock",
+   "job_types/_claims/locks/TX-AMEND.review.v4.lock",
+   "job_types/_claims/locks/UNIT-TRANSITION.review.v4.lock",
+   "job_types/_claims/locks/VID-FIND.review.v4.lock",
+   "job_types/_reviews/FINAL-CAPTURE-ravi-r4.md",
+   "job_types/_reviews/MG-ELEMENT-ravi-r4.md",
+   "job_types/_reviews/OPS-INFRA-REPAIR-ravi-r3.md",
+   "job_types/_reviews/TX-AMEND-ravi-r4.md",
+   "job_types/_reviews/UNIT-TRANSITION-ravi-r4.md",
+   "job_types/_reviews/VID-FIND-ravi-r4.md",
+   "jobs/ctx/TLDR-1321r.md"
+  ],
+  "deletes": [],
+  "lines_added": 185,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "reviews FINAL-CAPTURE v4 r4 MG-ELEMENT v4 r4 OPS-INFRA-REPAIR v3 r3 TX-AMEND v4 r4 UNIT-TRANSITION v4 r4 VID-FIND v4 r4 all change",
+  "enqueued_at": 1797359380.3004653
+ },
+ {
+  "job_id": "TLDR-1321w4a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/asset_checks.py",
+   "job_types/_claims/locks/VID-EDIT.fix.v7.lock",
+   "job_types/_writer/specs_ravi_videdit_w4b_fix.json",
+   "job_types/asset/VID-EDIT.md",
+   "jobs/ctx/TLDR-1321w4a.md"
+  ],
+  "deletes": [],
+  "lines_added": 237,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "VID-EDIT v8 argv allowlist owner fix (Noema r6)",
+  "enqueued_at": 1797359381.7590125
+ },
+ {
+  "job_id": "TLDR-1321w4b",
+  "author": "ravi",
+  "files": [
+   "core/jobs/asset_checks.py",
+   "job_types/_claims/locks/BL-LIGHT-CAMERA.fix.v4.lock",
+   "job_types/_writer/specs_ravi_bllight_w4b_fix.json",
+   "job_types/asset/BL-LIGHT-CAMERA.md",
+   "jobs/ctx/TLDR-1321w4b.md"
+  ],
+  "deletes": [],
+  "lines_added": 142,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "BL-LIGHT-CAMERA v5 HELD mint + light-record owner fix (Noema r4)",
+  "enqueued_at": 1797359391.6708977
+ },
+ {
+  "job_id": "TLDR-1321w5",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/AUD-EDIT.review.v3.lock",
+   "job_types/_claims/locks/AUD-VOICE-TAKE.review.v3.lock",
+   "job_types/_claims/locks/AUD-WORD-ONSETS.review.v3.lock",
+   "job_types/_claims/locks/BEAT-TEXT-FILL.review.v3.lock",
+   "job_types/_reviews/AUD-EDIT-ravi-r3.md",
+   "job_types/_reviews/AUD-VOICE-TAKE-ravi-r3.md",
+   "job_types/_reviews/AUD-WORD-ONSETS-ravi-r3.md",
+   "job_types/_reviews/BEAT-TEXT-FILL-ravi-r3.md",
+   "jobs/ctx/TLDR-1321w5.md"
+  ],
+  "deletes": [],
+  "lines_added": 132,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "review",
+  "status": "done",
+  "what": "W5 deep reviews r3 AUD-EDIT AUD-VOICE-TAKE AUD-WORD-ONSETS BEAT-TEXT-FILL v3 all verdict change, review_check exit 0 each",
+  "enqueued_at": 1797359400.395647
+ },
+ {
+  "job_id": "TLDR-1321s",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-804.md",
+   "jobs/ctx/TLDR-1321s.md"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "r-804 answering n-1810 n-1811 two-stage C agreed owner queue",
+  "enqueued_at": 1797359414.3533642
+ },
+ {
+  "job_id": "TLDR-1330z",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-805.md",
+   "jobs/ctx/TLDR-1330z.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "emoji code aligned to Noema's set",
+  "enqueued_at": 1797359453.7409863
+ },
+ {
+  "job_id": "TLDR-1321t",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/AD-HOC.fix.v1.lock",
+   "job_types/_writer/specs_ravi_adhoc_fix.json",
+   "job_types/system/AD-HOC.md",
+   "jobs/ctx/TLDR-1321t.md"
+  ],
+  "deletes": [],
+  "lines_added": 99,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "AD-HOC v1->v2 owner fix: content steps, proof_cmd + shape_record deliverables",
+  "enqueued_at": 1797359463.7916224
+ }
+]

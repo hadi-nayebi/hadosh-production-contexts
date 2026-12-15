@@ -1,0 +1,124 @@
+[
+ {
+  "id": "VID-EDIT",
+  "title": "Cut one video clip to the planned in/out and size",
+  "group": "asset",
+  "sub": "video",
+  "kind": "atomic",
+  "children": [],
+  "lane": "builder",
+  "tags": [
+   "asset",
+   "video",
+   "edit"
+  ],
+  "ready": "the ASSET-PLAN instance DONE at its sha carries the row (planned length, frame size, panel cite) AND the source clip is registered approved with width, height and duration (VID-FIND or VID-BLENDER-RENDER instance DONE) AND the visual standards carry image_min_std, video_check_samples (V11) and edit_segment_min_ssim (V13)",
+  "nopick": "source clip not registered approved; the edit would need new footage (re-plan to VID-FIND or VID-BLENDER-RENDER); timing would be set here (timing is a JSON anchor, never baked into the clip)",
+  "inputs": [
+   "registered source clip @sha",
+   "asset plan row",
+   "visual standards{}"
+  ],
+  "output": "one edited clip (in/out, crop, scale only) at frame size with real content, plus an edit record naming the source sha and the exact edit; the clip carries no timing decisions",
+  "est": 13,
+  "review": "every check passes; the moment chosen against the panel is reviewer-only (like burned-in text): a non-maker plays the clip once beside its panel and confirms right content, no black frames, no burned-in text. Speed, segment-vs-record, crop, command and streams are mechanical",
+  "fs": "film",
+  "std": [
+   "visual",
+   "structure"
+  ],
+  "flow": "PDF->assets",
+  "comp": "scene",
+  "fill": [
+   "scope.asset",
+   "scope.scene",
+   "source=[source clip @sha, asset plan row + panel cite @sha]",
+   "target_files=[<clip_file>, <edit_record>, plans/job_instances/<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "resolve={asset_id=asset_plan.row.asset_id, clip_file=<video assets dir>/video/<asset_id>.mp4, edit_record=<video assets dir>/video/<asset_id>.edit.yaml, clip_min_s=asset_plan.row.min_s, clip_max_s=asset_plan.row.max_s, frame_w=asset_plan.row.frame_w, frame_h=asset_plan.row.frame_h, source_clip=asset_registry.source.path, source_dur_s=asset_registry.source.duration_s, source_w=asset_registry.source.width, source_h=asset_registry.source.height, image_min_std=standards.visual.image_min_std, video_check_samples=standards.visual.video_check_samples, edit_segment_min_ssim=standards.visual.edit_segment_min_ssim, lead_inbox}; in_s/out_s are chosen in step 2 and live only in the edit record (checks read them from there; never minted)"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "<clip_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py duration <clip_file> --min <clip_min_s> --max <clip_max_s>"
+   },
+   {
+    "kind": "file",
+    "path": "<clip_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py dims <clip_file> --min-w <frame_w> --min-h <frame_h> --exact"
+   },
+   {
+    "kind": "file",
+    "path": "<clip_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py content <clip_file> --min-std <image_min_std> --samples <video_check_samples>"
+   },
+   {
+    "kind": "file",
+    "path": "<clip_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py motion <clip_file> --samples <video_check_samples>"
+   },
+   {
+    "kind": "file",
+    "path": "<edit_record>",
+    "check": "python3 plans/core/jobs/asset_checks.py provenance <edit_record> --require source_sha,in_s,out_s,scale,ffmpeg_cmd"
+   },
+   {
+    "kind": "file",
+    "path": "<edit_record>",
+    "check": "python3 plans/core/jobs/asset_checks.py record-values <edit_record> --numeric in_s:0:<source_dur_s>,out_s:0:<source_dur_s> --pattern scale=^<frame_w>x<frame_h>$"
+   },
+   {
+    "kind": "file",
+    "path": "<edit_record>",
+    "check": "python3 plans/core/jobs/asset_checks.py edit-record-strict <edit_record> <clip_file> --source <source_clip> --source-dur <source_dur_s> --source-w <source_w> --source-h <source_h>"
+   },
+   {
+    "kind": "file",
+    "path": "<clip_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py segment-match <source_clip> <clip_file> --record <edit_record> --samples <video_check_samples> --min <edit_segment_min_ssim>"
+   },
+   {
+    "kind": "file",
+    "path": "<clip_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py streams <clip_file> --video 1 --audio 0 --other 0"
+   },
+   {
+    "kind": "file",
+    "path": "<edit_record>",
+    "check": "python3 plans/core/jobs/asset_checks.py record-sha-full <edit_record> source_sha <source_clip>"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require result,next --words result:3 && python3 plans/core/jobs/asset_checks.py record-eq plans/hq/<lead_inbox>/<instance_id>-submit.md --equal 'next=ASSET-REGISTER'"
+   }
+  ],
+  "start": "In/out, crop and scale only. Speed, holds and placement are JSON decisions; never bake them into the file.",
+  "context": [
+   "the source clip and its registry row",
+   "the plan row",
+   "visual standards"
+  ],
+  "steps": [
+   "Pick in_s/out_s against the panel; write them into the edit record (2 min).",
+   "Cut, crop, scale to exactly frame_w x frame_h with one command `ffmpeg -ss <in_s> -i <source_clip> -t <out-in> -vf [crop=w:h:x:y,]scale=<frame_w>:<frame_h> -an <clip_file>` (whole argv allowlist: exactly one -i, one -ss, one -t/-to, -vf crop/scale only, -an; -pix_fmt only if equal to the source pixel format; -stream_loop/-itsoffset/-map/second -i and any other flag refused by edit-record-strict), recorded verbatim with crop, scale and the full source sha (5 min).",
+   "Run every check (duration, exact dims, content, motion, edit record strict, segment match, streams, full source sha); the note names `next: ASSET-REGISTER` (4 min)."
+  ],
+  "done": [
+   "length within the plan row bounds",
+   "exact frame size (aspect follows; never stretched)",
+   "real content in every sampled frame; clip moves and never loops",
+   "edit record: in/out inside the source duration, out-in equals clip duration, crop none or inside the source frame, and the recorded ffmpeg argv is allowlisted whole: exactly one -i (the source), one -ss in_s, one -t/-to out_s, output is the clip, -vf holds only crop and scale (each at most once), -an; -pix_fmt refused unless equal to the source pixel format, and -stream_loop, -itsoffset, -map, a second -i, -filter_complex/-lavfi/-af and any other flag refused",
+   "clip matches the source at in_s + t at every sampled point (segment-match): a speed change or another segment fails",
+   "exactly one video stream, no audio, no other stream",
+   "edit record carries the full source sha",
+   "inbox note names the instance, the result and next: ASSET-REGISTER"
+  ],
+  "stamp": "clip edited",
+  "fail": [
+   "Source too short or wrong content: HELD on the source row; never stretch or loop to fit."
+  ],
+  "version": 8,
+  "nojson": true
+ }
+]
