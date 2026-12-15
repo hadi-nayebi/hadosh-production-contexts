@@ -25,6 +25,7 @@ film_or_system: film
 skills_to_load: []
 standards_groups: ["audio", "structure"]
 instance_fill: ["scope.unit", "target_files=[unit-NN.json]", "target_paths=[/audio_line_status]  # parent writes only its own status; beat paths belong to the children", "depends_on_instances=<all children>"]
+git_schema: {submit: {after: every_child_DONE, refuses: [child_paths_written]}}  # composite: writes only its own /audio_line_status
 written_by: Ravi
 reviewed_by: ""
 # ----- instance fields (empty in the type) -----
