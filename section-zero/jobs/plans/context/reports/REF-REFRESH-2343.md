@@ -1,0 +1,3 @@
+# REF-REFRESH-2343 producer report · 2026-12-14 23:51 EST
+STATS: snapshot23:43 REF stale11/14 ages146-472m; pre-refresh stale13/14 >120m (U01 124m, U02 153m, U03 153m, U04 153m, U05 153m, U06 153m, U07 75m, U08 153m, U09 153m, U10 153m, U11 124m, U12 274m, U13 480m, U14 153m); post-refresh stale0/14 by mtime (~0m at write), dashboard snapshot pending row65656 citation.
+CLAIMS: all 14 plans/context/units/unit-*/REF.md refresh notes 2026-12-14 23:51 EST (newest desc/panels + PDF SHA verified, table recount vs header, exceptions named U04/U06); line1 drift fixed U06 SHA be18a76e + U07 SHA 2745c885; per-unit ages in unit-13/REF.md and plans/context/reports/DASH-TERM-1927.md. Plan-first context upkeep, no asset/PDF rebuild, no GitHub/staging/live.

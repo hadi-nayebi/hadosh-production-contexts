@@ -1,0 +1,50 @@
+[
+ {
+  "job_id": "REF-REFRESH-2343",
+  "author": "ravi",
+  "files": [
+   "context/reports/DASH-TERM-1927.md",
+   "context/reports/REF-REFRESH-2343.md",
+   "context/units/unit-02/REF.md",
+   "context/units/unit-03/REF.md",
+   "jobs/ctx/66684.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "DASH-TERM-1927.md": [
+    1079,
+    2518
+   ],
+   "REF-REFRESH-2343.md": [
+    0,
+    754
+   ],
+   "REF.md": [
+    13872,
+    14374
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "REF refresh all14 stale13/14->0/14 mtime, U06/U07 PDF SHA drift fixed, ages cited unit13+DASH",
+  "enqueued_at": 1797310335.4860718
+ },
+ {
+  "job_id": "SWEEP-2356",
+  "author": "ravi",
+  "files": [
+   "hq/SHARED_INSTRUCTIONS.md",
+   "hq/team_ravi/tldr-20261214-2351-2__tldr__2351.md",
+   "hq/team_ravi/tldr-20261214-2351__tldr__2351.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
