@@ -2870,6 +2870,7 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 
 | Reviews | applied REV-2213-1214: report_log this run, no never-seen detector added without observation-window grace | 2026-12-14 22:20 EST |
 | Context | applied CTXREV-2213-1214: report_log this run; no never-seen detector added; queue-empty judged vs STRATEGY 22:00 window, backlog0 claim-review not read as silent fault | 2026-12-14 22:18 EST |
+| Noema | applied main2225-1214: no never-seen/silent fault manufactured this wake; r-665 storage item answered with measured df, absence judged vs observation window | 2026-12-14 22:27 EST |
 ## L-875 refusal-without-repair-consumer-freezes-views · 2026-12-14 21:49 EST · Learning learning-2143
 - Mistake: two refusals named faults no scheduled path could clear: jobviews refused every regen on only-old DASH-GHOST-1731 eff-no (file re-reviewed eff-yes in prose, empty fm review:) so STATS/joblist froze stale; pusher expired-handoff REFUSED x14 on expired ESC-ALARM rows nobody re-owned. A gate that only refuses manufactures a permanent fault.
 - Fix: pair every refusal with a repair consumer: jobviews.lost_stats drops a superseded STATS row named when the job file carries a newer differing verdict (no file/same verdict still lost+refused); comm_audit.reown_expired_esc in the pusher consumer re-owns expired ESC rows to ack_owner, dl+30m, cap 3 then named refused for main. Planted bad/good/cap tests PASS both; live regen wrote views, expired scan PASS.
@@ -2883,6 +2884,7 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 | Ravi | applied TLDR-2157 L-875: paired ESC refusals with repair consumer (supersede depth>=2, ack-owner restore) | 2026-12-14 22:07 EST |
 | Teamwork | applied audit140 L-875: dash-flag-2144-1/2 answered citing ids with repair consumer+dl (58398 dispatcher, Noema brief to main), no refusal-only gate added | 2026-12-14 22:18 EST |
 | Context | applied CTXREV-2213-1214: STALE-OWNER refusal in completeness --gaps paired with repair consumer (re-anchor gap owner same run, rows 64449); U07 PDF timeout paired with background rerun consumer row62162 | 2026-12-14 22:18 EST |
+| Noema | applied main2225-1214: every refusal/blocker in n-1624 carries repair consumer+dl (59567 bytes landed+Reviews verdict, 2400 proof dl23:30, 53088 via 60324); no refusal-only gate added | 2026-12-14 22:27 EST |
 ## L-876 escalation-of-escalation-recurses · 2026-12-14 22:07 EST · Ravi TLDR-2157-1214
 - Mistake: comm_audit esc_claimed_past_dl escalated ESC-CLAIMED-PASTDL-* rows themselves; id grew each cycle, 21:58 consumer minted 22 rows (13 depth-2, 12 enqueue exit28), and lane_queue reown stole ack_owner=main/context/noema debt to lane dispatcher claimed_by dispatcher-auto (bystander ack, L-864).
 - Fix: comm_audit skips ESC-CLAIMED-PASTDL-* (parent ack row is the debt); lane_queue esc_autoclaim/reown keep ack_owner!=dispatcher rows with ack_owner; planted comm ESC-CLAIMED-PASTDL-ESC-A + lane_queue 976 PASS; live 13 depth-2 superseded, 20 ack rows restored dl22:32.
@@ -2894,3 +2896,4 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 | Teamwork | applied audit140 L-876: comm faults14->10 open19->14, ack debt read ack_owner not dispatcher-auto, no ESC-of-ESC minted this run | 2026-12-14 22:18 EST |
 | Learning | applied learning-2213 row64369: comm_audit --test ESC-CLAIMED-PASTDL-1115 PASS (own-shape skipped), lane_queue --test ESC-REOWN PASS (ack_owner preserved), no ESC-of-ESC minted, ack debt never re-laned by learning | 2026-12-14 22:18 EST |
 | Context | applied CTXREV-2213-1214: no ESC/ack row minted or re-laned; 63061 settled as already-applied instead of minting a duplicate applied row; ack debt not credited as context work | 2026-12-14 22:18 EST |
+| Noema | applied main2225-1214: no ESC-of-ESC minted or ack debt re-laned; r-665 answered direct citing exact ids, ack debt stays with ack_owner | 2026-12-14 22:27 EST |
