@@ -95,21 +95,24 @@ def blind(inst, instances_dir=None):
     elif not os.path.isdir(reg_dir):
         errs.append(f"instances registry {reg_dir} missing: chain_makers completeness unverifiable")
     else:
-        sealed = {"DONE", "SUBMITTED", "IN_REVIEW", "CONDENSED"}
+        # r5: completeness covered sealed lifecycles only; omitting an
+        # unsealed (RUNNING) producer's maker passed. Only dead lifecycles
+        # are excluded now.
+        dead = {"CANCELLED", "INVALIDATED", "REJECTED", "FAILED", "KILLED"}
         registry = set()
         for f in sorted(os.listdir(reg_dir)):
             if not f.endswith(".md"): continue
             try: ofm = fm_of(os.path.join(reg_dir, f))
             except Exception: continue
             if ofm.get("type_id") not in ("PDF-ASSEMBLE", "PDF-RAISE10", "PDF-APPLY"): continue
-            if ofm.get("lifecycle") not in sealed: continue
+            if str(ofm.get("lifecycle") or "").strip() in dead: continue
             ou = str((ofm.get("scope") or {}).get("unit") or "").strip() if isinstance(ofm.get("scope"), dict) else ""
             if ou != unit: continue
             maker = str(ofm.get("maker_run") or ofm.get("claimed_by") or "").strip()
             if maker: registry.add(maker)
         omitted = sorted(registry - {c.strip() for c in chain})
         if omitted:
-            errs.append(f"chain_makers omits registry makers {omitted} for unit {unit} (sealed producer instances exist; blindness incomplete)")
+            errs.append(f"chain_makers omits registry makers {omitted} for unit {unit} (producer instances exist, sealed or not; blindness incomplete)")
     src = fm.get("source")
     if not isinstance(src, list) or len(src) != 3:
         errs.append(f"source must be exactly [PDF, transcript, standards], got {src!r}")
@@ -119,7 +122,41 @@ def blind(inst, instances_dir=None):
     return errs
 
 
-def parse_report(path, pdf, stdp, groups):
+def expected_panels(path):
+    """Expected panel list from the segments/consolidation producer (r5:
+    invented banana/potato one-panel-per-page reports passed). JSON
+    {"panels": [{"id", "page"}]} / [{"id"}] / ["P1", ...], or text lines
+    "P1 p1" / "P1". Returns {id: page-or-None}."""
+    text = open(path).read()
+    out = {}
+    try:
+        d = json.loads(text)
+    except ValueError:
+        d = None
+    if d is not None:
+        rows = d.get("panels") if isinstance(d, dict) else d
+        if not isinstance(rows, list):
+            raise ValueError("panel list JSON is not a list / {panels: [...]}")
+        for r in rows:
+            if isinstance(r, dict) and r.get("id"):
+                out[str(r["id"])] = int(r["page"]) if r.get("page") else None
+            elif isinstance(r, str) and r.strip():
+                out[r.strip()] = None
+            else:
+                raise ValueError(f"panel list row {r!r} has no id")
+    else:
+        for ln in text.splitlines():
+            m = re.match(r"^-?\s*(\S+)(?:\s+p(\d+))?\s*$", ln.strip())
+            if ln.strip() and m:
+                out[m.group(1)] = int(m.group(2)) if m.group(2) else None
+            elif ln.strip():
+                raise ValueError(f"panel list line {ln!r} is not '<id> [p<n>]'")
+    if not out:
+        raise ValueError("panel list is empty")
+    return out
+
+
+def parse_report(path, pdf, stdp, groups, panels_file=None):
     errs = []; verdicts = {}
     text = open(path).read(); n = pages(pdf)
     if n is None: return ["PDF page count unreadable (pdfinfo)"], verdicts
@@ -141,7 +178,7 @@ def parse_report(path, pdf, stdp, groups):
         got[sid] = v
     miss = [i for i in ids if i not in got]
     if miss: errs.append(f"standards without a verdict: {miss}")
-    panels, pp = {}, set()
+    panels, pp, panel_pages = {}, set(), {}
     for l in sec.get("panels", []):
         m = PANEL_LINE.match(l)
         if not m: errs.append(f"panel line not '- <id> p<n> PASS|FAIL: what is seen': {l[:60]}"); continue
@@ -150,8 +187,20 @@ def parse_report(path, pdf, stdp, groups):
             errs.append(f"panel {pid}: description under 3 distinct words (substance floor; truth of the words is reviewer-only)")
         if pid in panels: errs.append(f"panel {pid} described twice")
         if pg < 1 or pg > n: errs.append(f"panel {pid}: page {pg} outside 1..{n}")
-        panels[pid] = v; pp.add(pg)
+        panels[pid] = v; pp.add(pg); panel_pages[pid] = pg
     if not panels: errs.append("no panel lines in ## Panels")
+    if panels_file:
+        try:
+            want_panels = expected_panels(panels_file)
+        except (OSError, ValueError) as ex:
+            errs.append(f"expected panel list unreadable: {ex}"); want_panels = None
+        if want_panels is not None:
+            if set(panels) != set(want_panels):
+                errs.append(f"panel ids {sorted(panels)} != expected panel list "
+                            f"{sorted(want_panels)} (segments/consolidation producer)")
+            for pid, pg in want_panels.items():
+                if pg is not None and pid in panel_pages and panel_pages[pid] != pg:
+                    errs.append(f"panel {pid}: page {panel_pages[pid]} != expected page {pg}")
     nop = [p for p in range(1, n + 1) if p not in pp]
     if panels and nop: errs.append(f"pages with no panel described: {nop}")
     if "panels without a visual" not in sec:
@@ -166,11 +215,11 @@ def parse_report(path, pdf, stdp, groups):
     return errs, verdicts
 
 
-def report(path, pdf, stdp, groups):
-    return parse_report(path, pdf, stdp, groups)[0]
+def report(path, pdf, stdp, groups, panels_file=None):
+    return parse_report(path, pdf, stdp, groups, panels_file)[0]
 
 
-def status(path, pdf, rep, stdp=None, groups=None):
+def status(path, pdf, rep, stdp=None, groups=None, panels_file=None):
     errs = []
     try: st = json.load(open(path))
     except Exception as e: return [f"fresh_status unreadable: {e}"]
@@ -183,7 +232,7 @@ def status(path, pdf, rep, stdp=None, groups=None):
     off = st.get("off")
     if not isinstance(off, list): errs.append("off is not a list"); off = None
     if stdp:
-        rerr, v = parse_report(rep, pdf, stdp, groups or ["transcript", "visual", "structure"])
+        rerr, v = parse_report(rep, pdf, stdp, groups or ["transcript", "visual", "structure"], panels_file)
         if rerr: errs.append(f"report fails its own check ({len(rerr)} findings): status cannot be derived")
         elif v:
             fails = sorted(k for k, x in v.items() if x == "FAIL")
@@ -214,6 +263,38 @@ def status(path, pdf, rep, stdp=None, groups=None):
                 errs.append(f"pdfscore does not take this check for this sha (fresh {r.get('fresh')})")
     except ImportError:
         errs.append("pdfscore.py not importable from plans/context")
+    return errs
+
+
+
+def note(path, instance, status_path):
+    """Submit note bound to fresh_status (r5: done: banana passed
+    presence-only). instance/result/done exactly once; done equals the
+    status done number; result not FAILED."""
+    errs = []
+    try:
+        st = json.load(open(status_path))
+    except Exception as e:
+        return [f"fresh_status unreadable: {e}"]
+    text = open(path).read()
+    vals = {}
+    for k in ("instance", "result", "done"):
+        hits = re.findall(rf"^{k}:[ \t]*(\S.*?)\s*$", text, re.M)
+        if len(hits) != 1:
+            errs.append(f"note `{k}:` present {len(hits)} times, want exactly 1")
+        else:
+            vals[k] = hits[0]
+    if vals.get("instance") != instance:
+        errs.append(f"note instance {vals.get('instance')!r} != {instance!r}")
+    if vals.get("result") and not re.match(r"(DONE|SUBMITTED|COMPLETE|OK|PASS)\b", vals["result"]):
+        errs.append(f"note result {vals['result']!r} contradicts a sealed fresh check")
+    try:
+        note_done = float(vals.get("done"))
+    except (TypeError, ValueError):
+        errs.append(f"note done {vals.get('done')!r} is not a number")
+    else:
+        if not isinstance(st.get("done"), (int, float)) or abs(note_done - st["done"]) > 1e-9:
+            errs.append(f"note done {note_done} != fresh_status done {st.get('done')!r}")
     return errs
 
 
@@ -284,6 +365,25 @@ def selftest():
     bad(blind(w(os.path.join(t, "i3.md"), "---\nclaimed_by: w9\nmaker_run: run-9\nscope: {unit: unit-07}\nsource: [pdf@a, transcript@b, video.json@c]\n---\n"), REG), "chain_makers missing")
     bad(blind(w(os.path.join(t, "i4.md"), "---\nclaimed_by: w9\nmaker_run: run-9\nscope: {unit: unit-07}\nchain_makers: [run-1, run-2]\nsource: [pdf@a, RAISE10_a.md@x, video.json@c]\n---\n"), REG), "leaks")
     bad(blind(w(os.path.join(t, "i5.md"), "---\nclaimed_by: w9\nmaker_run: run-9\nscope: {unit: unit-07}\nchain_makers: [run-1, run-2]\nsource: [pdf@a]\n---\n"), REG), "exactly")
+    # r5 plants: unsealed producer omission, invented panels, note done banana
+    w(os.path.join(REG, "A-2.md"),
+      "---\ninstance_id: A-2\ntype_id: PDF-APPLY\nlifecycle: RUNNING\nmaker_run: run-3\nscope: {unit: unit-07}\n---\n")
+    bad(blind(ok, REG), "omits registry makers")  # run-3 unsealed, chain [run-1, run-2]
+    plist = w(os.path.join(t, "panels.json"), json.dumps({"panels": [
+        {"id": "P1", "page": 1}, {"id": "P2", "page": 1}, {"id": "P3", "page": 2}]}))
+    assert report(R, P, st, G, plist) == [], report(R, P, st, G, plist); n += 1
+    inv = good.replace("- P1 p1 PASS: tray with small boats\n- P2 p1 PASS: arrows pointing rightwards clearly\n- P3 p2 FAIL: blank empty frame shown",
+                       "- banana p1 PASS: tray with small boats\n- potato p2 PASS: arrows pointing rightwards clearly")
+    inv = inv.replace("## Panels without a visual\n- P3\n", "## Panels without a visual\nnone\n")
+    bad(report(w(os.path.join(t, "r11.md"), inv), P, st, G, plist), "expected panel list")
+    bad(report(w(os.path.join(t, "r12.md"), good.replace("- P3 p2 FAIL", "- P3 p1 FAIL")), P, st, G, plist),
+        "expected page")
+    good_note = w(os.path.join(t, "note.md"), f"instance: INST2\nresult: DONE\ndone: {round(8 / 12, 3)}\n")
+    assert note(good_note, "INST2", SJ) == [], note(good_note, "INST2", SJ); n += 1
+    bad(note(w(os.path.join(t, "note2.md"), "instance: INST2\nresult: DONE\ndone: banana\n"), "INST2", SJ),
+        "not a number")
+    bad(note(w(os.path.join(t, "note3.md"), "instance: INST2\nresult: DONE\ndone: 0.999\n"), "INST2", SJ),
+        "!= fresh_status done")
     shutil.rmtree(t)
     print(f"pdf_fresh_check selftest PASS {n}/{n}")
 
@@ -293,12 +393,14 @@ if __name__ == "__main__":
         selftest(); sys.exit(0)
     ap = argparse.ArgumentParser(); s = ap.add_subparsers(dest="cmd", required=True)
     x = s.add_parser("blind"); x.add_argument("instance"); x.add_argument("--instances-dir")
-    x = s.add_parser("report"); x.add_argument("file"); x.add_argument("--pdf", required=True); x.add_argument("--standards", required=True)
+    x = s.add_parser("report"); x.add_argument("file"); x.add_argument("--pdf", required=True); x.add_argument("--standards", required=True); x.add_argument("--panels", required=True)
     x.add_argument("--groups", default="transcript,visual,structure")
     x = s.add_parser("status"); x.add_argument("file"); x.add_argument("--pdf", required=True); x.add_argument("--report", required=True)
-    x.add_argument("--standards", required=True); x.add_argument("--groups", default="transcript,visual,structure")
+    x.add_argument("--standards", required=True); x.add_argument("--groups", default="transcript,visual,structure"); x.add_argument("--panels", required=True)
+    x = s.add_parser("note"); x.add_argument("file"); x.add_argument("--instance", required=True); x.add_argument("--status", required=True)
     a = ap.parse_args()
     if a.cmd == "blind": e = blind(a.instance, a.instances_dir)
-    elif a.cmd == "report": e = report(a.file, a.pdf, a.standards, a.groups.split(","))
-    else: e = status(a.file, a.pdf, a.report, a.standards, a.groups.split(","))
+    elif a.cmd == "report": e = report(a.file, a.pdf, a.standards, a.groups.split(","), a.panels)
+    elif a.cmd == "note": e = note(a.file, a.instance, a.status)
+    else: e = status(a.file, a.pdf, a.report, a.standards, a.groups.split(","), a.panels)
     print("\n".join(e) or "PASS"); sys.exit(1 if e else 0)

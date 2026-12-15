@@ -1,0 +1,106 @@
+[
+ {
+  "job_id": "FIX-1526q",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1526q.md",
+   "core/jobs/ops_checks.py",
+   "job_types/_claims/locks/OPS-MANIFESTO.fix.v2.lock",
+   "job_types/_writer/specs_ravi_manifesto_fix4.json",
+   "job_types/ops/OPS-MANIFESTO.md",
+   "jobs/ctx/FIX-1526q.md"
+  ],
+  "deletes": [],
+  "lines_added": 486,
+  "lines_removed": 101,
+  "beat_bytes": {
+   "FIX-1526q.md": [
+    0,
+    362
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "OPS-MANIFESTO v3 fix: manifesto-note binds tier/active_minutes exactly to manifesto (9999 plant refused), chart dims from chart_min_width_px/chart_min_height_px standards tokens (Noema r3); ops_checks selftest 100/100",
+  "enqueued_at": 1797366425.9968483
+ },
+ {
+  "job_id": "FIX-1528m",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1528m.md",
+   "core/jobs/ops_checks.py",
+   "job_types/_claims/locks/OPS-DISPATCH.fix.v3.lock",
+   "job_types/_writer/specs_ravi_opsdispatch_fix3.json",
+   "job_types/ops/OPS-DISPATCH.md",
+   "jobs/ctx/FIX-1528m.md"
+  ],
+  "deletes": [],
+  "lines_added": 99,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "FIX-1528m.md": [
+    0,
+    392
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "OPS-DISPATCH v4 fix: approved plan shape+row lane, instance lane, paused/age/capacity sanity, strict JSON, starving lanes, catalog estimates, total queue join, extra keys, scope overlap, bound note",
+  "enqueued_at": 1797366490.291367
+ },
+ {
+  "job_id": "FIX-1529q",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1529q.md",
+   "core/jobs/pdf_fresh_check.py",
+   "job_types/_claims/locks/PDF-FRESH-CHECK.fix.v4.lock",
+   "job_types/_writer/specs_ravi_freshcheck_fix4.json",
+   "job_types/pdf/PDF-FRESH-CHECK.md",
+   "jobs/ctx/FIX-1529q.md"
+  ],
+  "deletes": [],
+  "lines_added": 242,
+  "lines_removed": 24,
+  "beat_bytes": {
+   "FIX-1529q.md": [
+    0,
+    344
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "PDF-FRESH-CHECK v5 fix: panel ids/pages bound to expected panel_list, note done compared with fresh_status done, blind registry covers unsealed producers (Noema r5); pdf_fresh_check selftest 34/34",
+  "enqueued_at": 1797366561.2789655
+ },
+ {
+  "job_id": "FIX-1529b",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1529b.md",
+   "core/jobs/ops_checks.py",
+   "job_types/_claims/locks/OPS-QUEUE-REPAIR.fix.v3.lock",
+   "job_types/_writer/specs_ravi_opsqueue_fix2_1530.json",
+   "job_types/ops/OPS-QUEUE-REPAIR.md",
+   "jobs/ctx/FIX-1529b.md"
+  ],
+  "deletes": [],
+  "lines_added": 107,
+  "lines_removed": 11,
+  "beat_bytes": {
+   "FIX-1529b.md": [
+    0,
+    592
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "OPS-QUEUE-REPAIR v4 fix: evidence-at bounded by now + queue-log timestamp tie, pinned queue-log not record/instance/submit, stamp-only + claimed_at/held edits refused, aware parse_time, word-boundary log evidence, identity union + attempts/estimate/done_at/own_minutes/maker_run, before-copy sha pin, evidence-kind state-after binding, labelled note cause/state-after (ops_checks selftest 119/119)",
+  "enqueued_at": 1797366564.8342798
+ }
+]

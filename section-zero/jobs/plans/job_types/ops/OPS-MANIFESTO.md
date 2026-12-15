@@ -3,7 +3,7 @@ type_id: OPS-MANIFESTO
 title: "Hourly manifesto: time-of-day account, chart, voice"
 group: ops
 subgroup: reporting
-version: 2
+version: 3
 status: draft-for-review
 kind: atomic
 children: []
@@ -11,10 +11,10 @@ owner: lead
 default_lane: lead
 side_chats: ["lead"]
 filter_tags: ["ops", "reporting", "hourly"]
-ready_when: "clock hour boundary reached AND the previous hour's report history and activity stamps are present at their source shas AND ops_checks manifesto-history --absent proves no manifesto for this hour_slice already sealed; missing standard key (structure report_tier_minimal_max_lines / report_tier_standard_max_lines / report_tier_full_max_lines / chart_columns / chart_phone_width_px, audio voice_note_dir) = STOP"
+ready_when: "clock hour boundary reached AND the previous hour's report history and activity stamps are present at their source shas AND ops_checks manifesto-history --absent proves no manifesto for this hour_slice already sealed; missing standard key (structure report_tier_minimal_max_lines / report_tier_standard_max_lines / report_tier_full_max_lines / chart_columns / chart_phone_width_px / chart_min_width_px / chart_min_height_px, audio voice_note_dir) = STOP"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
 do_not_pick_when: "the hour has no activity stamps and no report history (nothing to account for is itself reported by OPS-TLDR, not a manifesto); a manifesto for this hour_slice already sealed (ops_checks manifesto-history --absent exits non-zero)"
-inputs: ["report history @sha (report_log lines for the hour; produced by OPS-TLDR and every reporting type through report_log.py)", "activity stamps @sha (start/end per run; produced by OPS-TLDR lead wakes)", "focus file @sha (current critical path; lead-maintained, no producing catalog type — stated plainly)", "structure standards (report_tier_*_max_lines, chart_columns, chart_phone_width_px) and audio voice_note_dir, named keys, missing = STOP", "empty-hour report is OPS-TLDR's, killed-job diagnosis is OPS-QUEUE-REPAIR's; this type only accounts"]
+inputs: ["report history @sha (report_log lines for the hour; produced by OPS-TLDR and every reporting type through report_log.py)", "activity stamps @sha (start/end per run; produced by OPS-TLDR lead wakes)", "focus file @sha (current critical path; lead-maintained, no producing catalog type — stated plainly)", "structure standards (report_tier_*_max_lines, chart_columns, chart_phone_width_px, chart_min_width_px, chart_min_height_px) and audio voice_note_dir, named keys, missing = STOP", "empty-hour report is OPS-TLDR's, killed-job diagnosis is OPS-QUEUE-REPAIR's; this type only accounts"]
 output: "manifesto report file: tier header first, links line second, exact hour/active_minutes/runs/reports/items key lines recomputed from pinned stamps and history, ## Account time-of-day account, idle gaps with causes citing a stamps/history field, two-column chart legible at phone width, voice note + spoken script attached; one history line appended keyed by hour and instance"
 estimated_minutes: 25
 size_bucket: 30
@@ -24,10 +24,10 @@ review_method: "non-maker reruns ops_checks manifesto-report (recomputes the hou
 film_or_system: system
 skills_to_load: []
 standards_groups: ["structure", "audio"]
-instance_fill: ["hour_slice=<YYYY-MM-DDTHH America/New_York> (declared instance field, outside the video scope schema; the exact hour token everywhere)", "source=[<report_history> @sha, <activity_stamps> @sha, <focus_file> @sha, <standards_file> @sha]", "target_files=[plans/job_instances/<instance_id>.md, <manifesto_file>, <chart_file>, <voice_file>, <voice_script>, <report_history>, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "target_paths=[] and may_create_paths=[] (no JSON written)", "resolve={report_history, activity_stamps, focus_file, standards_file, manifesto_file, chart_file, voice_file, voice_script, lead_inbox, hour_slice, chart_columns, chart_phone_width_px}"]
+instance_fill: ["hour_slice=<YYYY-MM-DDTHH America/New_York> (declared instance field, outside the video scope schema; the exact hour token everywhere)", "source=[<report_history> @sha, <activity_stamps> @sha, <focus_file> @sha, <standards_file> @sha]", "target_files=[plans/job_instances/<instance_id>.md, <manifesto_file>, <chart_file>, <voice_file>, <voice_script>, <report_history>, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "target_paths=[] and may_create_paths=[] (no JSON written)", "resolve={report_history, activity_stamps, focus_file, standards_file, manifesto_file, chart_file, voice_file, voice_script, lead_inbox, hour_slice, chart_columns, chart_phone_width_px, chart_min_width_px, chart_min_height_px}"]
 info_flow: "ops"
 compartment: none
-deliverables: [{"kind": "report", "path": "<manifesto_file>", "check": "python3 plans/core/jobs/ops_checks.py manifesto-report <manifesto_file> --hour <hour_slice> --stamps <activity_stamps> --history <report_history> --standards <standards_file> --instance <instance_id>"}, {"kind": "record", "path": "<report_history>", "check": "python3 plans/core/jobs/ops_checks.py manifesto-history <report_history> --hour <hour_slice> --instance <instance_id>"}, {"kind": "chart", "path": "<chart_file>", "check": "bash -c \"python3 plans/core/jobs/asset_checks.py dims <chart_file> --min-w 800 --min-h 400 && python3 plans/core/jobs/asset_checks.py content <chart_file> --min-std 8 && python3 plans/core/jobs/ops_checks.py chart-columns <chart_file> --columns <chart_columns> --phone-width <chart_phone_width_px>\""}, {"kind": "voice", "path": "<voice_file>", "check": "bash -c \"python3 plans/core/jobs/asset_checks.py duration <voice_file> --min 5 --max 600 && python3 plans/core/jobs/asset_checks.py signal <voice_file> --min-db -40 && python3 plans/core/jobs/ops_checks.py spoken-script <voice_script> --voice <voice_file>\""}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require hour,tier,active_minutes --equal 'hour=<hour_slice>'"}]
+deliverables: [{"kind": "report", "path": "<manifesto_file>", "check": "python3 plans/core/jobs/ops_checks.py manifesto-report <manifesto_file> --hour <hour_slice> --stamps <activity_stamps> --history <report_history> --standards <standards_file> --instance <instance_id>"}, {"kind": "record", "path": "<report_history>", "check": "python3 plans/core/jobs/ops_checks.py manifesto-history <report_history> --hour <hour_slice> --instance <instance_id>"}, {"kind": "chart", "path": "<chart_file>", "check": "bash -c \"python3 plans/core/jobs/asset_checks.py dims <chart_file> --min-w <chart_min_width_px> --min-h <chart_min_height_px> && python3 plans/core/jobs/asset_checks.py content <chart_file> --min-std 8 && python3 plans/core/jobs/ops_checks.py chart-columns <chart_file> --columns <chart_columns> --phone-width <chart_phone_width_px>\""}, {"kind": "voice", "path": "<voice_file>", "check": "bash -c \"python3 plans/core/jobs/asset_checks.py duration <voice_file> --min 5 --max 600 && python3 plans/core/jobs/asset_checks.py signal <voice_file> --min-db -40 && python3 plans/core/jobs/ops_checks.py spoken-script <voice_script> --voice <voice_file>\""}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/ops_checks.py manifesto-note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --hour <hour_slice> --manifesto <manifesto_file>"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -81,13 +81,13 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 - Commit touches exactly `target_files` (job file, manifesto, chart, voice, voice script, report history, inbox note); no JSON is written, so `target_paths` and `may_create_paths` stay empty.
 - manifesto-report exit 0: tier header first, links line second, tier within its line cap and bound, hour/active_minutes/runs/reports/items exactly equal to the recompute from pinned stamps and history (active = union of run intervals capped at the hour), ## Account present, idle gaps exactly the recomputed 5+ minute gaps with field-cited causes
 - manifesto-history exit 0: exactly one history line keyed by this hour_slice and instance (the append is a declared target, never an undeclared edit, never duplicated)
-- chart dims + content + chart-columns exit 0: at least 800x400, non-flat, chart_columns content-bearing columns with a clean gutter, legible at chart_phone_width_px
+- chart dims + content + chart-columns exit 0: at least chart_min_width_px x chart_min_height_px (structure standard keys, never a hardcoded size), non-flat, chart_columns content-bearing columns with a clean gutter, legible at chart_phone_width_px
 - voice duration + signal + spoken-script exit 0: 5..600s, non-silent, script free of URLs/paths/ids with a word count matching the spoken duration
-- submit note is a bound note (asset_checks note): instance, hour (exact), tier and active_minutes keys present
+- submit note bound by manifesto-note: instance, hour, tier and active_minutes exactly equal the manifesto header/key lines (tier FULL or active_minutes 9999 presence-only refused)
 
 ## 5. Report + git stamp
 Subject: `<instance_id> manifesto sealed`
-Trailers: `Job-Type: OPS-MANIFESTO@v2` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: OPS-MANIFESTO@v3` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 Report line: [MANIFESTO · <tier>] hour <hour_slice>: active <m> min, items <n>
 
 ## 6. Failure

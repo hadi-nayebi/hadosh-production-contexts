@@ -3,7 +3,7 @@ type_id: PDF-FRESH-CHECK
 title: "Independently score one exact PDF sha against the standards"
 group: pdf
 subgroup: pdf-80-path
-version: 4
+version: 5
 status: draft-for-review
 kind: atomic
 children: []
@@ -11,7 +11,7 @@ owner: lane
 default_lane: reviewer
 side_chats: ["reviewer"]
 filter_tags: ["pdf", "review", "fresh", "atomic"]
-ready_when: "a unit PDF sha made by a DONE PDF-ASSEMBLE, PDF-RAISE10 or PDF-APPLY instance AND no fresh_status*.json in the unit dir carries that sha256 (the unit dir is the registry) AND the instance's chain_makers is filled AND the transcript and standards are pinned at sha"
+ready_when: "a unit PDF sha made by a DONE PDF-ASSEMBLE, PDF-RAISE10 or PDF-APPLY instance AND no fresh_status*.json in the unit dir carries that sha256 (the unit dir is the registry) AND the instance's chain_makers is filled AND the transcript and standards are pinned at sha AND the expected panel list (segments/consolidation producer) for this PDF sha is pinned as panel_list"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
 do_not_pick_when: "a fresh_status*.json for this exact sha256 already exists; the worker is in chain_makers (made or edited this sha or any earlier sha of the unit's current raise chain)"
 inputs: ["unit PDF @sha (made by PDF-ASSEMBLE, PDF-RAISE10 or PDF-APPLY)", "unit TRANSCRIPT_LOCKED.md @sha (Hadi's lock or the newest TX-AMEND DONE)", "video standards{} @sha (transcript, visual, structure groups)"]
@@ -24,10 +24,10 @@ review_method: "lead samples 5 verdicts (standards or panels) against the PDF pa
 film_or_system: film
 skills_to_load: []
 standards_groups: ["transcript", "visual", "structure"]
-instance_fill: ["scope.unit", "source=[<pdf> @sha, <transcript> @sha, <video_json> @sha]", "chain_makers=[maker_run of every instance that made or edited a PDF sha of this unit's current raise chain; verified at check time against plans/job_instances registry, omission refuses]", "target_files=[<unit_dir>/fresh_check_<sha>.md, <unit_dir>/fresh_status_<sha>.json, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "may_create_paths=[<unit_dir>/fresh_check_<sha>.md, <unit_dir>/fresh_status_<sha>.json]", "resolve={unit, unit_dir, pdf, sha, transcript, video_json, lead_inbox, instance_id, chain_makers}"]
+instance_fill: ["scope.unit", "source=[<pdf> @sha, <transcript> @sha, <video_json> @sha]", "chain_makers=[maker_run of every instance that made or edited a PDF sha of this unit's current raise chain; verified at check time against plans/job_instances registry, omission refuses]", "target_files=[<unit_dir>/fresh_check_<sha>.md, <unit_dir>/fresh_status_<sha>.json, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "may_create_paths=[<unit_dir>/fresh_check_<sha>.md, <unit_dir>/fresh_status_<sha>.json]", "resolve={unit, unit_dir, pdf, sha, transcript, video_json, panel_list=<expected panel ids+pages from the segments/consolidation producer for this PDF sha>, lead_inbox, instance_id, chain_makers}"]
 info_flow: "review"
 compartment: unit
-deliverables: [{"kind": "gate", "path": "plans/job_instances/<instance_id>.md", "check": "python3 plans/core/jobs/pdf_fresh_check.py blind plans/job_instances/<instance_id>.md --instances-dir plans/job_instances"}, {"kind": "file", "path": "<unit_dir>/fresh_check_<sha>.md", "check": "python3 plans/core/jobs/pdf_fresh_check.py report <unit_dir>/fresh_check_<sha>.md --pdf <pdf> --standards <video_json>"}, {"kind": "file", "path": "<unit_dir>/fresh_status_<sha>.json", "check": "python3 plans/core/jobs/pdf_fresh_check.py status <unit_dir>/fresh_status_<sha>.json --pdf <pdf> --report <unit_dir>/fresh_check_<sha>.md --standards <video_json>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require result,done"}]
+deliverables: [{"kind": "gate", "path": "plans/job_instances/<instance_id>.md", "check": "python3 plans/core/jobs/pdf_fresh_check.py blind plans/job_instances/<instance_id>.md --instances-dir plans/job_instances"}, {"kind": "file", "path": "<unit_dir>/fresh_check_<sha>.md", "check": "python3 plans/core/jobs/pdf_fresh_check.py report <unit_dir>/fresh_check_<sha>.md --pdf <pdf> --standards <video_json> --panels <panel_list>"}, {"kind": "file", "path": "<unit_dir>/fresh_status_<sha>.json", "check": "python3 plans/core/jobs/pdf_fresh_check.py status <unit_dir>/fresh_status_<sha>.json --pdf <pdf> --report <unit_dir>/fresh_check_<sha>.md --standards <video_json> --panels <panel_list>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/pdf_fresh_check.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --status <unit_dir>/fresh_status_<sha>.json"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -78,14 +78,14 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Commit touches exactly `target_files`; the JSON diff stays inside `target_paths` plus `may_create_paths`.
-- blind check exit 0: chain_makers filled and verified complete against the job instance registry (every sealed PDF-ASSEMBLE/PDF-RAISE10/PDF-APPLY maker for this unit is listed; an omission refuses), checker not in it, source exactly PDF + transcript + standards
-- report check exit 0: full sha named, every standard id of the groups has one verdict with pages inside the PDF, every page has a described panel with a verdict, panels without a visual listed and FAIL, each description/evidence at least 3 distinct words (substance truth is reviewer-only, sampled by the lead)
+- blind check exit 0: chain_makers filled and verified complete against the job instance registry (every PDF-ASSEMBLE/PDF-RAISE10/PDF-APPLY maker for this unit is listed, sealed or unsealed (only dead lifecycles excluded); omitting an unsealed producer refuses), checker not in it, source exactly PDF + transcript + standards
+- report check exit 0: full sha named, every standard id of the groups has one verdict with pages inside the PDF, panel ids and pages exactly equal the expected panel_list from the segments/consolidation producer (invented one-panel-per-page ids refuse), every page has a described panel with a verdict, panels without a visual listed and FAIL, each description/evidence at least 3 distinct words (substance truth is reviewer-only, sampled by the lead)
 - status check exit 0: sha256_checked is the full PDF sha, done a number 0..1 equal to the weighted PASS share (fresh_standard_weight per standard verdict, 1 per panel; missing weight = STOP), off equal to the FAIL ids, and pdfscore takes this file for this sha when it is the newest PDF
-- submit note is a bound note (asset_checks note): instance, result and done keys present; whitespace-only refuses
+- submit note bound by pdf_fresh_check note: instance, result and done exactly once, done equal to fresh_status done (done: banana refuses)
 
 ## 5. Report + git stamp
 Subject: `<instance_id> fresh check pdf sha`
-Trailers: `Job-Type: PDF-FRESH-CHECK@v4` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: PDF-FRESH-CHECK@v5` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

@@ -65,7 +65,7 @@ Subcommands (exit 0 pass, 1 refused with reason, 2 usage/unreadable):
             no URLs/paths/ids read aloud; word count matches the voice duration (80..230 wpm)
   --selftest   planted good/bad cases for every subcommand
 """
-import datetime as dt, hashlib, json, os, re, sys
+import datetime as dt, hashlib, json, math, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from jobs import OK_NEXT, BUCKETS  # single source: lifecycle + kill buckets
 import yaml
@@ -74,7 +74,11 @@ LIFECYCLES = set(OK_NEXT) | {s for v in OK_NEXT.values() for s in v}
 IDENTITY = ["type_id", "type_version", "version", "instance_id", "claimed_by",
             "objective", "source", "scope", "target_files", "target_paths",
             "may_create_paths", "deliverables", "depends_on_instances",
-            "parent_instance", "redo_of"]
+            "parent_instance", "redo_of",
+            # OPS-QUEUE-REPAIR r5: attempts reset, estimate inflated, done_at
+            # forged, claimed_at bumped, held_minutes forged all passed.
+            "attempts", "estimated_minutes", "done_at", "own_minutes",
+            "maker_run", "claimed_at", "held_minutes", "held_since"]
 ROLES = {"builder", "reviewer", "condenser", "lead"}
 
 def fail(msg): print(f"REFUSED: {msg}"); return 1
@@ -99,7 +103,16 @@ def instances_in(d):
             except Exception: continue
             if fm.get("instance_id"): out[fm["instance_id"]] = fm
     return out
-def is_num(x): return isinstance(x, (int, float)) and not isinstance(x, bool)
+def is_num(x): return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
+def strict_json(text, what):
+    def hook(pairs):
+        out = {}
+        for k, v in pairs:
+            if k in out: raise ValueError(f"{what}: duplicate JSON key {k!r}")
+            out[k] = v
+        return out
+    def bad(x): raise ValueError(f"{what}: non-finite JSON constant {x}")
+    return json.loads(text, object_pairs_hook=hook, parse_constant=bad)
 def words(s): return len([w for w in re.split(r"\s+", s or "") if w.strip(" .,:;")])
 
 # ---------------------------------------------------------------- queue-repair
@@ -107,9 +120,21 @@ def distinct_words(s):
     return {w.strip(" .,:;").lower() for w in re.split(r"\s+", s or "") if w.strip(" .,:;")}
 
 def parse_time(v):
-    if isinstance(v, dt.datetime): return v.replace(tzinfo=None)
-    try: return dt.datetime.fromisoformat(str(v).strip().replace("Z", "+00:00")).replace(tzinfo=None)
-    except ValueError: return None
+    # OPS-QUEUE-REPAIR r5: offsets were stripped without converting, so
+    # 14:00-12:00 vs 14:30Z compared as if both were wall-clock. Compare
+    # aware instants in UTC; a naive stamp is read as UTC.
+    if isinstance(v, dt.datetime):
+        t = v
+    else:
+        try: t = dt.datetime.fromisoformat(str(v).strip().replace("Z", "+00:00"))
+        except ValueError: return None
+    if t.tzinfo is None: t = t.replace(tzinfo=dt.timezone.utc)
+    return t.astimezone(dt.timezone.utc)
+
+def token_in(line, tok):
+    # Word boundaries at word-char/hyphen edges: X-100 must not certify X-1,
+    # and a ref inside a longer token does not count (OPS-QUEUE-REPAIR r5).
+    return re.search(r"(?<![\w-])" + re.escape(tok) + r"(?![\w-])", line) is not None
 
 def open_queue_log(rec):
     """Record queue-log: first token is the path (rest may cite a line). It must exist and
@@ -119,17 +144,30 @@ def open_queue_log(rec):
     for c in cands:
         if c and os.path.isfile(c):
             text = read(c)
-            return text if text.strip() else None
+            return (text, os.path.realpath(c)) if text.strip() else None
     return None
 
 def verify_evidence(rec, before, a):
     """Return a refusal string or None. Evidence is re-derived, never trusted from the record."""
     kind, iid = rec["evidence-kind"][0], a["instance-id"]
-    log = open_queue_log(rec)
-    if log is None:
+    opened = open_queue_log(rec)
+    if opened is None:
         return f"queue-log {rec['queue-log'][0]!r} does not exist or is empty (opened and checked)"
-    if iid not in log:
-        return f"queue log never names instance {iid}"
+    log, log_path = opened
+    # OPS-QUEUE-REPAIR r4/r5: a self-certifying queue-log equal to the
+    # record passed; the log is pinned at mint and never the record,
+    # instance, before-copy or submit note.
+    pinned = a.get("queue-log")
+    if not pinned:
+        return "queue-log not pinned to the checker (--queue-log required, mint source)"
+    if log_path != os.path.realpath(pinned):
+        return f"record queue-log {log_path} != mint-pinned queue log {pinned}"
+    for label, path in (("record", a.get("record")), ("instance", a.get("instance")),
+                        ("before", a.get("before")), ("submit", a.get("submit"))):
+        if path and log_path == os.path.realpath(path):
+            return f"queue-log is the {label} file itself (self-certifying evidence refused)"
+    if not any(token_in(line, iid) for line in log.splitlines()):
+        return f"queue log never names instance {iid} on a word boundary"
     if kind == "past-kill":
         if before.get("lifecycle") not in ("CLAIMED", "RUNNING", "KILLED"):
             return f"past-kill but before lifecycle is {before.get('lifecycle')!r}, not CLAIMED/RUNNING/KILLED"
@@ -153,11 +191,27 @@ def verify_evidence(rec, before, a):
         if at <= kill:
             return (f"not past kill: evidence-at {at} <= kill {kill} "
                     f"(claimed_at {claimed} + 2x bucket {bucket}); merely slow inside its bucket")
+        # r4/r5: future evidence-at 2999 on a fresh claim passed.
+        now = dt.datetime.now(dt.timezone.utc)
+        if at > now:
+            return f"evidence-at {at} is in the future (checker now {now}); evidence cannot postdate the check"
+        # Tie evidence-at to a queue-log timestamp on a line naming the
+        # instance: the log must show the stuck state after kill, at or
+        # before evidence-at.
+        stamps = []
+        for line in log.splitlines():
+            if not token_in(line, iid): continue
+            for ts in re.findall(r"\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(?::\d{2})?(?:Z|[+-]\d{2}:?\d{2})?", line):
+                t = parse_time(ts.replace(" ", "T"))
+                if t: stamps.append(t)
+        if not any(kill < t <= at for t in stamps):
+            return (f"no queue-log timestamp naming {iid} in (kill {kill}, evidence-at {at}]; "
+                    "evidence-at is not tied to the queue log")
     elif kind == "refused-commit":
         if len(rec.get("evidence-ref", [])) != 1 or not rec["evidence-ref"][0].split():
             return "refused-commit needs exactly one evidence-ref: token"
         ref = rec["evidence-ref"][0].split()[0]
-        if not any(ref in line and iid in line for line in log.splitlines()):
+        if not any(token_in(line, ref) and token_in(line, iid) for line in log.splitlines()):
             return f"refused-commit ref {ref!r} not on any queue-log line naming {iid}"
     elif kind in ("dependency-cycle", "orphan"):
         if not a.get("instances-dir"):
@@ -169,7 +223,7 @@ def verify_evidence(rec, before, a):
                 return "orphan but before parent_instance is empty"
             if parent in inst:
                 return f"orphan claimed but parent {parent} exists in instances dir"
-            if not any(parent in line and iid in line for line in log.splitlines()):
+            if not any(token_in(line, parent) and token_in(line, iid) for line in log.splitlines()):
                 return f"queue log has no line naming orphan {iid} and missing parent {parent}"
         else:
             if len(rec.get("cycle", [])) != 1:
@@ -211,6 +265,18 @@ def cmd_queue_repair(a):
     state = rec["state-after"][0]
     if state not in LIFECYCLES:
         return fail(f"state-after {state!r} not in lifecycle (jobs.py OK_NEXT)")
+    # r5: a fabricated before-copy already carrying the edit passed; the
+    # before-copy is verified by sha against the mint-pinned source.
+    if not a.get("before-sha") or not re.fullmatch(r"[0-9a-f]{64}", a["before-sha"]):
+        return fail("before-copy sha not pinned to the checker (--before-sha full sha256 required)")
+    if sha_of(a["before"]) != a["before-sha"]:
+        return fail("before-copy sha != mint-pinned source sha (fabricated before refused)")
+    # r5: past-kill / refused-commit repairs return to the queue, never
+    # SUBMITTED or DONE without work.
+    if rec["evidence-kind"][0] in ("past-kill", "refused-commit") and \
+            state not in ("CLAIMABLE", "HELD", "KILLED", "ESCALATED", "CANCELLED"):
+        return fail(f"{rec['evidence-kind'][0]} repair state-after {state} not in "
+                    "CLAIMABLE/HELD/KILLED/ESCALATED/CANCELLED (never SUBMITTED/DONE)")
     after, before = front_matter(a["instance"]), front_matter(a["before"])
     if after.get("instance_id") != a["instance-id"]:
         return fail("repaired instance file id does not match record")
@@ -220,7 +286,10 @@ def cmd_queue_repair(a):
     err = verify_evidence(rec, before, a)
     if err: return fail(err)
     diff = [k for k in set(before) | set(after) if before.get(k) != after.get(k)]
-    if not diff or (state == prev and set(diff) <= {"history"}):
+    # r4/r5: stamp-only RUNNING->RUNNING with claimed_at bumped and
+    # held_minutes forged passed; stamps alone are not a repair.
+    if not diff or (state == prev and set(diff) <= {"history", "updated", "claimed_at",
+                                                     "held_minutes", "held_since", "lifecycle"}):
         return fail(f"no-op repair: state-after {state} equals before lifecycle with no field diff "
                     f"(diff={diff}); never reactivate unchanged")
     reactivated = state == "CLAIMABLE" and prev in ("CLAIMED", "RUNNING", "KILLED", "ESCALATED", "FAILED")
@@ -232,18 +301,24 @@ def cmd_queue_repair(a):
             return fail("state-after HELD needs exactly one held_on: naming the exact input")
         if str(after.get("held_on", "")).strip() != held[0]:
             return fail("instance held_on does not match record held_on")
-    for k in IDENTITY:  # includes depends_on_instances: identity, re-pointed only by fan-out mint
-        if k in before and before.get(k) != after.get(k):
+    for k in IDENTITY:  # union of keys: absent-in-before added-in-after also refuses (r5)
+        if (k in before or k in after) and before.get(k) != after.get(k):
             return fail(f"identity field {k} changed by repair (kill/reactivate or -R instead)")
     print(f"queue-repair OK: {a['instance-id']} {prev}->{state}")
     return 0
 
 # ---------------------------------------------------------------- dispatch
 def cmd_dispatch(a):
-    rec = json.loads(read(a["record"])); lanes_doc = json.loads(read(a["lanes"]))
-    lanes = lanes_doc.get("lanes", {})
-    if not lanes: return fail("capacity file has no lanes")
-    # Noema r2: full-length sha pins for plan AND capacity, equal to the files.
+    try:
+        rec = strict_json(read(a["record"]), "dispatch record")
+        lanes_doc = strict_json(read(a["lanes"]), "capacity file")
+        plan = strict_json(read(a["plan"]), "plan")
+    except ValueError as e:
+        return fail(str(e))
+    if not isinstance(rec, dict) or set(rec) != {"plan_sha", "assignments", "lanes"}:
+        return fail(f"dispatch record keys {sorted(rec) if isinstance(rec, dict) else type(rec).__name__} != plan_sha/assignments/lanes (extra keys refuse)")
+    lanes = lanes_doc.get("lanes", {}) if isinstance(lanes_doc, dict) else {}
+    if not isinstance(lanes, dict) or not lanes: return fail("capacity file has no lanes")
     for label, pin, path in (("plan", a.get("plan-sha"), a["plan"]),
                              ("capacity", a.get("capacity-sha"), a["lanes"])):
         if not pin or not re.fullmatch(r"[0-9a-f]{64}", pin):
@@ -252,85 +327,142 @@ def cmd_dispatch(a):
             return fail(f"{label} file sha does not match pinned {label} sha")
     if rec.get("plan_sha") != a["plan-sha"]:
         return fail("record plan_sha != pinned plan sha")
-    if lanes_doc.get("paused") is True:
-        return fail("capacity file paused=true: lanes paused, no dispatch")
-    if "paused" not in lanes_doc:
-        return fail("capacity file lacks the paused flag (missing fields refuse)")
+    if lanes_doc.get("paused") is not False:
+        return fail(f"capacity paused {lanes_doc.get('paused')!r} is not exactly false")
     limit, age = lanes_doc.get("review_age_limit_min"), lanes_doc.get("oldest_unreviewed_age_min")
-    if not (is_num(limit) and is_num(age)):
-        return fail("capacity file lacks review-age fields (review_age_limit_min/oldest_unreviewed_age_min)")
+    if not (is_num(limit) and is_num(age)) or limit <= 0 or age < 0:
+        return fail("capacity review-age fields must be finite, limit > 0, age >= 0")
     if age > limit:
         return fail(f"oldest unreviewed {age} > review-age limit {limit}: reviews first")
-    # Noema r2: parse the plan; assignments absent from it refuse.
-    plan = json.loads(read(a["plan"]))
-    plan_ids = set()
-    for key in ("instances", "assignments", "blocks", "rows", "plan"):
-        for r in plan.get(key) or []:
-            if isinstance(r, dict):
-                for k in ("instance", "id", "instance_id"):
-                    if r.get(k): plan_ids.add(r[k])
-    if not plan_ids:
-        return fail("plan slice names no instance ids (dispatch needs the hour slice)")
-    inst = instances_in(a["instances-dir"])
+    for lane, cap in lanes.items():
+        if not isinstance(cap, dict) or set(cap) != {"high_water_min", "low_water_min"}:
+            return fail(f"lane {lane} capacity keys != high_water_min/low_water_min")
+        high, low = cap["high_water_min"], cap["low_water_min"]
+        if not (is_num(high) and is_num(low)) or not (0 <= low <= high) or high <= 0:
+            return fail(f"lane {lane} water marks low={low!r} high={high!r}: need finite 0 <= low <= high, high > 0")
+    if not isinstance(plan, dict) or plan.get("approved") is not True:
+        return fail("plan is not approved:true (unapproved plan refuses)")
+    rows = plan.get("instances")
+    if not isinstance(rows, list) or not rows:
+        return fail("approved plan slice has no instances list (ids read only from approved instances shape)")
+    plan_lane = {}
+    for r in rows:
+        if not isinstance(r, dict): return fail("plan instances row is not an object")
+        iid = r.get("instance") or r.get("id") or r.get("instance_id")
+        if not iid: return fail("plan instances row names no instance id")
+        if iid in plan_lane: return fail(f"duplicate plan instance {iid}")
+        plan_lane[iid] = r.get("lane")
+    plan_ids = set(plan_lane)
+    # total queue join: duplicate ids / unparseable front matter refuse, never skip
+    inst = {}
+    for f in sorted(os.listdir(a["instances-dir"])):
+        if not f.endswith(".md"): continue
+        try:
+            fm = front_matter(os.path.join(a["instances-dir"], f))
+        except Exception as e:
+            return fail(f"instance file {f} front matter unparseable: {e}")
+        iid = fm.get("instance_id")
+        if not iid: return fail(f"instance file {f} has no instance_id")
+        if iid in inst: return fail(f"duplicate instance_id {iid} in queue ({f})")
+        inst[iid] = fm
+    catalog_est = {}
+    if a.get("catalog"):
+        for root, _dirs, files in os.walk(a["catalog"]):
+            if "_reviews" in root or "_claims" in root or "_writer" in root: continue
+            for f in files:
+                if not f.endswith(".md"): continue
+                try: fm = front_matter(os.path.join(root, f))
+                except Exception: continue
+                if fm.get("type_id") and is_num(fm.get("estimated_minutes")):
+                    catalog_est[fm["type_id"]] = fm["estimated_minutes"]
     assigns = rec.get("assignments")
     if not isinstance(assigns, list) or not assigns:
         return fail("assignments is not a non-empty list")
-    def scope_key(fm):
+    def scope_pairs(fm):
         scope = fm.get("scope") or {}
-        vals = [v for v in scope.values() if str(v or "").strip()] if isinstance(scope, dict) else []
-        if not vals:
-            dk = str(fm.get("scope_disjoint") or "").strip()
-            return f"disjoint:{dk}" if dk else "empty-scope"
-        return json.dumps(scope, sort_keys=True)
+        if isinstance(scope, dict):
+            pairs = {(k, str(v)) for k, v in scope.items() if str(v or "").strip()}
+            if pairs: return pairs
+        dk = str(fm.get("scope_disjoint") or "").strip()
+        return {("scope_disjoint", dk)} if dk else {("empty-scope", "")}
     def lane_of(fm):
         return fm.get("lane") or fm.get("default_lane")
-    seen, scopes, per_lane = set(), {}, {}
+    seen, scope_owner, per_lane = set(), {}, {}
+    def claim_scope(iid, fm):
+        for pair in scope_pairs(fm):
+            if pair in scope_owner and scope_owner[pair] != iid:
+                return f"scope overlap: {iid} and {scope_owner[pair]} share {pair[0]}={pair[1]}"
+            scope_owner[pair] = iid
+        return None
     for asg in assigns:
-        iid, lane, est = asg.get("instance"), asg.get("lane"), asg.get("estimate_min")
+        if not isinstance(asg, dict) or set(asg) != {"instance", "lane", "estimate_min"}:
+            return fail(f"assignment keys {sorted(asg) if isinstance(asg, dict) else type(asg).__name__} != instance/lane/estimate_min")
+        iid, lane, est = asg["instance"], asg["lane"], asg["estimate_min"]
         if iid in seen: return fail(f"duplicate assignment {iid}")
         seen.add(iid)
         if iid not in plan_ids:
-            return fail(f"assigned instance {iid!r} is absent from the pinned plan slice")
+            return fail(f"assigned instance {iid!r} is absent from the approved plan instances")
+        if plan_lane.get(iid) and plan_lane[iid] != lane:
+            return fail(f"{iid} plan row lane {plan_lane[iid]!r} != assignment lane {lane!r}")
         if lane not in lanes: return fail(f"lane {lane!r} not in pinned capacity file {sorted(lanes)}")
         fm = inst.get(iid)
         if fm is None: return fail(f"assigned instance {iid!r} does not exist in queue")
+        if not lane_of(fm):
+            return fail(f"{iid} has no lane/default_lane (missing instance lane refuses)")
+        if lane_of(fm) != lane:
+            return fail(f"{iid} instance lane {lane_of(fm)!r} != assignment lane {lane!r}")
         if fm.get("lifecycle") != "CLAIMABLE":
             return fail(f"{iid} is {fm.get('lifecycle')}, not CLAIMABLE (FROZEN/claimed refused)")
         for dep in fm.get("depends_on_instances") or []:
             if (inst.get(dep) or {}).get("lifecycle") != "DONE":
                 return fail(f"{iid} dependency {dep} is not DONE")
-        if not is_num(est) or est != fm.get("estimated_minutes"):
-            return fail(f"{iid} estimate {est!r} != instance estimate {fm.get('estimated_minutes')!r}")
-        scope = scope_key(fm)
-        if scope in scopes:
-            return fail(f"scope collision: {iid} and {scopes[scope]} share scope {scope} "
-                        "(empty scope collides unless scope_disjoint declares it disjoint)")
-        scopes[scope] = iid
+        if not is_num(est) or est <= 0 or est != fm.get("estimated_minutes"):
+            return fail(f"{iid} estimate {est!r} must be positive and equal instance estimate {fm.get('estimated_minutes')!r}")
+        if catalog_est:
+            cest = catalog_est.get(fm.get("type_id"))
+            if cest is None or est != cest:
+                return fail(f"{iid} estimate {est} != catalog estimate {cest!r} for type {fm.get('type_id')!r}")
+        err = claim_scope(iid, fm)
+        if err: return fail(err + " (empty scope collides unless scope_disjoint)")
         per_lane[lane] = per_lane.get(lane, 0) + est
-    # Noema r2: before_min computed here from CLAIMED/RUNNING work per lane.
     computed_before = {}
     for iid, fm in inst.items():
         if fm.get("lifecycle") in ("CLAIMED", "RUNNING") and iid not in seen:
-            scope = scope_key(fm)
-            if scope in scopes:
-                return fail(f"scope collision with claimed {iid}: {scope}")
-            ln = lane_of(fm)
-            if ln in lanes and is_num(fm.get("estimated_minutes")):
-                computed_before[ln] = computed_before.get(ln, 0) + fm["estimated_minutes"]
+            err = claim_scope(iid, fm)
+            if err: return fail(err + " (claimed work)")
+            ln, est = lane_of(fm), fm.get("estimated_minutes")
+            if ln not in lanes:
+                return fail(f"claimed {iid} lane {ln!r} not in capacity file")
+            if not is_num(est) or est <= 0:
+                return fail(f"claimed {iid} estimate {est!r} missing/non-numeric/non-positive (never silently skipped)")
+            computed_before[ln] = computed_before.get(ln, 0) + est
     rec_lanes = rec.get("lanes")
     if not isinstance(rec_lanes, dict) or set(rec_lanes) != set(per_lane):
         return fail("record lanes must be exactly the lanes receiving assignments")
+    def fitting_unassigned(lane, after):
+        high = lanes[lane]["high_water_min"]
+        for iid in sorted(plan_ids):
+            if iid in seen: continue
+            fm = inst.get(iid)
+            if not fm or fm.get("lifecycle") != "CLAIMABLE" or lane_of(fm) != lane: continue
+            if plan_lane.get(iid) and plan_lane[iid] != lane: continue
+            if any((inst.get(dep) or {}).get("lifecycle") != "DONE"
+                   for dep in fm.get("depends_on_instances") or []): continue
+            est = fm.get("estimated_minutes")
+            if is_num(est) and est > 0 and after + est <= high and \
+                    not any(pair in scope_owner for pair in scope_pairs(fm)):
+                return iid, est
+        return None
     for lane, total in per_lane.items():
         row, cap = rec_lanes[lane], lanes[lane]
+        if not isinstance(row, dict) or set(row) != {"before_min", "after_min"}:
+            return fail(f"lane {lane} record keys != before_min/after_min (extra keys refuse)")
         for k in ("before_min", "after_min"):
-            if not is_num(row.get(k)): return fail(f"lane {lane} {k} not numeric")
-            if row[k] < 0: return fail(f"lane {lane} {k} {row[k]} is negative")
-        high, low = cap.get("high_water_min"), cap.get("low_water_min")
-        if not (is_num(high) and is_num(low)):
-            return fail(f"lane {lane} capacity file lacks high/low water marks")
+            if not is_num(row.get(k)) or row[k] < 0:
+                return fail(f"lane {lane} {k} {row.get(k)!r} not a finite non-negative number")
+        high, low = cap["high_water_min"], cap["low_water_min"]
         if row["before_min"] != computed_before.get(lane, 0):
-            return fail(f"lane {lane} before_min {row['before_min']} != computed from "
-                        f"CLAIMED/RUNNING instances {computed_before.get(lane, 0)}")
+            return fail(f"lane {lane} before_min {row['before_min']} != computed from CLAIMED/RUNNING {computed_before.get(lane, 0)}")
         if row["before_min"] >= low:
             return fail(f"lane {lane} before {row['before_min']} not under low-water {low}: no refill")
         if row["before_min"] + total != row["after_min"]:
@@ -338,15 +470,17 @@ def cmd_dispatch(a):
         if row["after_min"] > high:
             return fail(f"lane {lane} after {row['after_min']} past high-water {high}")
         if row["after_min"] < high:
-            for iid, fm in inst.items():
-                if iid in seen or iid not in plan_ids: continue
-                if fm.get("lifecycle") != "CLAIMABLE" or lane_of(fm) != lane: continue
-                if any((inst.get(dep) or {}).get("lifecycle") != "DONE"
-                       for dep in fm.get("depends_on_instances") or []): continue
-                est = fm.get("estimated_minutes")
-                if is_num(est) and row["after_min"] + est <= high and scope_key(fm) not in scopes:
-                    return fail(f"lane {lane} after {row['after_min']} below high-water {high} while "
-                                f"dependency-ready claimable {iid} (est {est}) fitting the lane is unassigned")
+            fit = fitting_unassigned(lane, row["after_min"])
+            if fit:
+                return fail(f"lane {lane} after {row['after_min']} below high-water {high} while fitting claimable {fit[0]} (est {fit[1]}) is unassigned")
+    # every starving lane accounted, not only receiving lanes
+    for lane, cap in lanes.items():
+        if lane in per_lane: continue
+        before = computed_before.get(lane, 0)
+        if before < cap["low_water_min"]:
+            fit = fitting_unassigned(lane, before)
+            if fit:
+                return fail(f"lane {lane} below low-water {cap['low_water_min']} (before {before}) with fitting claimable {fit[0]} (est {fit[1]}) unassigned: starving lane ignored")
     print(f"dispatch OK: {len(assigns)} assignments, lanes {sorted(per_lane)}")
     return 0
 
@@ -787,8 +921,13 @@ def cmd_note(a):
         for k in ("cause", "state-after"):
             if len(rec.get(k, [])) != 1:
                 return fail(f"repair record needs exactly one '{k}:' line for the note check")
-            if rec[k][0] not in text:
-                return fail(f"note does not carry the record {k} {rec[k][0]!r} verbatim")
+            # OPS-QUEUE-REPAIR r5: "not the cause" and UNCLAIMABLE passed as
+            # bare substrings. The note carries its own labelled lines.
+            vals = [m.group(1).strip() for m in
+                    (re.match(rf"^{re.escape(k)}\s*[:=]\s*(.*?)\s*$", ln) for ln in text.splitlines()) if m]
+            if vals != [rec[k][0]]:
+                return fail(f"note needs exactly one labelled line '{k}: {rec[k][0]}' (got {vals}); "
+                            "substring presence does not assert the repair")
     if a.get("hour-plan"):
         plan = json.loads(read(a["hour-plan"]))
         totals = {}
@@ -806,6 +945,33 @@ def cmd_note(a):
         want = {k: float(v) for k, v in totals.items()}
         if got != want:
             return fail(f"note lane_totals {got} != hour plan lane totals {want}")
+    if a.get("dispatch-record"):
+        # OPS-DISPATCH r4: exact instance key line, duplicate key lines refuse,
+        # lane_totals bound to dispatch record per-lane after_min
+        inst_vals = [m.group(1).strip() for m in
+                     (re.match(r"^instance\s*[:=]\s*(.*?)\s*$", ln) for ln in text.splitlines()) if m]
+        if inst_vals != [a["instance"]]:
+            return fail(f"note needs exactly one exact instance={a['instance']} key line, has {inst_vals} (prose mention refuses)")
+        for tok in [t for t in (a.get("contains") or "").split(",") if "=" in t]:
+            key = tok.partition("=")[0]
+            vals = [ln for ln in text.splitlines() if re.match(rf"^{re.escape(key)}\s*[:=]", ln)]
+            if len(vals) != 1:
+                return fail(f"note key {key} present {len(vals)} times, want exactly 1 (duplicate contradictory lines refuse)")
+        try:
+            drec = strict_json(read(a["dispatch-record"]), "dispatch record")
+        except ValueError as e:
+            return fail(str(e))
+        want = {k: float(v["after_min"]) for k, v in (drec.get("lanes") or {}).items()}
+        vals = [m.group(1).strip() for m in
+                (re.match(r"^lane_totals\s*[:=]\s*(.*?)\s*$", ln) for ln in text.splitlines()) if m]
+        got = {}
+        for part in (vals[0].split(",") if vals else []):
+            m = re.fullmatch(r"([A-Za-z0-9_-]+):(\d+(?:\.\d+)?)", part.strip())
+            if not m: return fail(f"note lane_totals {vals} is not lane:minutes,...")
+            if m.group(1) in got: return fail("note lane_totals duplicate lane")
+            got[m.group(1)] = float(m.group(2))
+        if got != want:
+            return fail(f"note lane_totals {got} != dispatch record after_min {want}")
     if a.get("differs-from") and text.strip() == read(a["differs-from"]).strip():
         return fail("submit note is identical to the answer/record it submits")
     print("note OK"); return 0
@@ -818,7 +984,7 @@ def _hour_bounds(hour_slice):
     m = re.fullmatch(r"(\d{4}-\d{2}-\d{2})T(\d{2})", hour_slice or "")
     if not m:
         return None, None
-    start = dt.datetime.fromisoformat(f"{m.group(1)}T{m.group(2)}:00:00")
+    start = dt.datetime.fromisoformat(f"{m.group(1)}T{m.group(2)}:00:00").replace(tzinfo=dt.timezone.utc)
     return start, start + dt.timedelta(hours=1)
 
 def _stamp_intervals(path, start, end):
@@ -1127,16 +1293,18 @@ def selftest():
     # queue-repair: review planted cases
     before = inst_file("q", "X-1", lifecycle="CLAIMED", objective="fix it",
                        claimed_at="2026-01-01T00:00:00", kill_at="2026-01-01T00:10:00")
-    qlog = w("q/queue.log", "X-1 claimed worker died\nX-1 refused commit abc1234 identity\n")
+    qlog = w("q/queue.log", "2026-01-01T00:30:00 X-1 claimed worker died\nX-1 refused commit abc1234 identity\n")
     after = w("q/X-1-after.md", "---\n" + yaml.safe_dump(
         {"instance_id": "X-1", "type_id": "IMG-FIND", "lifecycle": "CLAIMABLE",
          "objective": "fix it", "scope": {"unit": "X-1"}, "estimated_minutes": 5,
+         "own_minutes": 4, "claimed_at": "2026-01-01T00:00:00", "kill_at": "2026-01-01T00:10:00",
          "depends_on_instances": []}) + "---\n")
     good = ("instance: X-1\nevidence-kind: past-kill\nstuck-step: step 3 render wait\n"
             "cause: worker died mid render\nchange: smaller bucket and fresh worker\n"
             "state-after: CLAIMABLE\nqueue-log: " + qlog + " line 1\n"
             "evidence-at: 2026-01-01T00:30:00\n")
-    base = {"instance": after, "before": before, "instance-id": "X-1"}
+    base = {"instance": after, "before": before, "instance-id": "X-1",
+            "queue-log": qlog, "before-sha": sha_of(before)}
     t(run(cmd_queue_repair, dict(base, record=w("r.md", good))) == 0, "queue-repair good")
     t(run(cmd_queue_repair, dict(base, record=w("r2.md",
         "cause: x\nchange: rerun unchanged\nstate-after: CLAIMABLE\nstate-after: DONE-INVENTED\n"))) != 0,
@@ -1152,8 +1320,9 @@ def selftest():
     t(run(cmd_queue_repair, {"record": w("r4.md", good.replace("CLAIMABLE", "DONE")
           .replace("evidence-kind: past-kill", "evidence-kind: refused-commit")
           .replace("evidence-at: 2026-01-01T00:30:00", "evidence-ref: abc1234")),
-          "instance": done_after, "before": inrev, "instance-id": "X-1"}) == 0,
-      "queue-repair legitimate DONE accepted (full lifecycle)")
+          "instance": done_after, "before": inrev, "instance-id": "X-1",
+          "queue-log": qlog, "before-sha": sha_of(inrev)}) != 0,
+      "fix2: refused-commit repair to DONE refused (OPS-QUEUE-REPAIR r5)")
 
     # Noema r3 plants: banana record, nonexistent log, fresh claimed_at, no-op, dependency edit
     banana = ("instance: X-1\nevidence-kind: past-kill\nstuck-step: banana banana\n"
@@ -1167,14 +1336,16 @@ def selftest():
     fresh = inst_file("q3", "X-1", lifecycle="CLAIMED", objective="fix it",
                       claimed_at="2026-01-01T00:29:00")
     t(run(cmd_queue_repair, {"record": w("r7.md", good), "instance": after,
-          "before": fresh, "instance-id": "X-1"}) != 0,
+          "before": fresh, "instance-id": "X-1", "queue-log": qlog,
+          "before-sha": sha_of(fresh)}) != 0,
       "queue-repair fresh claimed_at inside bucket refused")
     noop_before = inst_file("q4", "X-1", lifecycle="RUNNING", objective="fix it",
                             claimed_at="2026-01-01T00:00:00")
     noop_after = w("q4/X-1-after.md", read(noop_before))
     t(run(cmd_queue_repair, {"record": w("r8.md",
         good.replace("state-after: CLAIMABLE", "state-after: RUNNING")),
-        "instance": noop_after, "before": noop_before, "instance-id": "X-1"}) != 0,
+        "instance": noop_after, "before": noop_before, "instance-id": "X-1",
+        "queue-log": qlog, "before-sha": sha_of(noop_before)}) != 0,
       "queue-repair no-op RUNNING->RUNNING refused")
     dep_after = w("q/X-1-dep.md", "---\n" + yaml.safe_dump(
         {"instance_id": "X-1", "type_id": "IMG-FIND", "lifecycle": "CLAIMABLE",
@@ -1195,27 +1366,67 @@ def selftest():
     cyc_after = w("cycb/X-1-after.md", "---\n" + yaml.safe_dump(
         {"instance_id": "X-1", "type_id": "IMG-FIND", "lifecycle": "HELD",
          "held_on": "cycle broken by lead", "objective": "fix it",
-         "scope": {"unit": "X-1"}, "estimated_minutes": 5,
+         "scope": {"unit": "X-1"}, "estimated_minutes": 5, "own_minutes": 4,
          "depends_on_instances": ["Y-1"]}) + "---\n")
     cyc_rec = good.replace("evidence-kind: past-kill", "evidence-kind: dependency-cycle") \
         .replace("evidence-at: 2026-01-01T00:30:00", "cycle: X-1,Y-1") \
         .replace("state-after: CLAIMABLE", "state-after: HELD\nheld_on: cycle broken by lead")
     t(run(cmd_queue_repair, {"record": w("r11.md", cyc_rec), "instance": cyc_after,
-          "before": cyc_before, "instance-id": "X-1",
+          "before": cyc_before, "instance-id": "X-1", "queue-log": qlog,
+          "before-sha": sha_of(cyc_before),
           "instances-dir": os.path.join(d, "cyc")}) == 0,
       "queue-repair real dependency cycle accepted")
     t(run(cmd_queue_repair, {"record": w("r12.md", cyc_rec.replace("cycle: X-1,Y-1", "cycle: X-1,Z-9")),
           "instance": cyc_after, "before": cyc_before, "instance-id": "X-1",
           "instances-dir": os.path.join(d, "cyc")}) != 0,
       "queue-repair invented cycle member refused")
+    # Noema OPS-QUEUE-REPAIR r4/r5 plants
+    t(run(cmd_queue_repair, dict(base, record=w("r13.md",
+        good.replace("evidence-at: 2026-01-01T00:30:00", "evidence-at: 2999-01-01T00:00:00")))) != 0,
+      "fix2: future evidence-at refused (OPS-QUEUE-REPAIR r5)")
+    t(run(cmd_queue_repair, dict(base, record=w("r14.md",
+        good.replace(qlog, os.path.join(d, "r14.md"))))) != 0,
+      "fix2: self-certifying queue-log equal to record refused (OPS-QUEUE-REPAIR r5)")
+    stamp_after = w("q/X-1-stamp.md", read(before).replace(
+        "claimed_at: '2026-01-01T00:00:00'", "claimed_at: '2026-01-01T00:20:00'"))
+    t(run(cmd_queue_repair, dict(base, instance=stamp_after, record=w("r15.md",
+        good.replace("state-after: CLAIMABLE", "state-after: CLAIMED")))) != 0,
+      "fix2: stamp-only claimed_at bump refused (OPS-QUEUE-REPAIR r5)")
+    tz_before = inst_file("q5", "X-1", lifecycle="CLAIMED", objective="fix it",
+                          claimed_at="2026-01-01T14:00:00-12:00")
+    t(run(cmd_queue_repair, {"record": w("r16.md", good.replace(
+          "evidence-at: 2026-01-01T00:30:00", "evidence-at: 2026-01-01T14:30:00Z")),
+          "instance": after, "before": tz_before, "instance-id": "X-1",
+          "queue-log": qlog, "before-sha": sha_of(tz_before)}) != 0,
+      "fix2: timezone-stripped evidence before claim instant refused (OPS-QUEUE-REPAIR r5)")
+    w("q/queue2.log", "X-100 refused commit xabc1234y identity\n")
+    t(run(cmd_queue_repair, dict(base, **{"queue-log": os.path.join(d, "q/queue2.log")},
+        record=w("r17.md", good.replace(qlog, os.path.join(d, "q/queue2.log"))
+          .replace("evidence-kind: past-kill", "evidence-kind: refused-commit")
+          .replace("evidence-at: 2026-01-01T00:30:00", "evidence-ref: abc1234")))) != 0,
+      "fix2: X-100 log line with ref in longer token cannot certify X-1 (OPS-QUEUE-REPAIR r5)")
+    add_after = w("q/X-1-add.md", read(after).replace("lifecycle: CLAIMABLE",
+        "lifecycle: CLAIMABLE\nattempts: 0"))
+    t(run(cmd_queue_repair, dict(base, instance=add_after, record=w("r18.md", good))) != 0,
+      "fix2: identity field added absent-in-before refused (OPS-QUEUE-REPAIR r5)")
+    t(run(cmd_queue_repair, dict(base, record=w("r19.md",
+        good.replace("state-after: CLAIMABLE", "state-after: SUBMITTED")))) != 0,
+      "fix2: past-kill CLAIMED to SUBMITTED refused (OPS-QUEUE-REPAIR r5)")
+    fab_before = w("q/X-1-fab.md", read(before) + "fabricated\n")
+    t(run(cmd_queue_repair, dict(base, before=fab_before, record=w("r20.md", good))) != 0,
+      "fix2: before-copy sha mismatch vs mint pin refused (OPS-QUEUE-REPAIR r5)")
+    t(run(cmd_note, {"record": w("n20.md",
+        "OPS-X-1 X-1 not the cause: worker died mid render UNCLAIMABLE\n"),
+        "instance": "OPS-X-1", "contains": "X-1", "repair-record": w("repair-note2.md", good)}) != 0,
+      "fix2: negated cause + UNCLAIMABLE note refused (OPS-QUEUE-REPAIR r5)")
     # dispatch: review planted FAKE-999 / banana / 9999
     inst_file("inst", "A-1", default_lane="builder"); inst_file("inst", "D-1", lifecycle="DONE")
     inst_file("inst", "B-1", depends_on_instances=["D-1"], default_lane="builder")
-    plan = w("plan.json", json.dumps({"instances": [{"id": "A-1"}, {"id": "B-1"}]}))
+    plan = w("plan.json", json.dumps({"approved": True, "instances": [{"id": "A-1"}, {"id": "B-1"}]}))
     psha = sha_of(plan)
     lanes = w("lanes.json", json.dumps({"review_age_limit_min": 60,
         "oldest_unreviewed_age_min": 10, "paused": False,
-        "lanes": {"builder": {"high_water_min": 10, "low_water_min": 20}}}))
+        "lanes": {"builder": {"high_water_min": 20, "low_water_min": 10}}}))
     dbase = {"instances-dir": os.path.join(d, "inst"), "plan": plan,
              "plan-sha": psha, "lanes": lanes, "capacity-sha": sha_of(lanes)}
     good_d = {"plan_sha": psha, "assignments": [
@@ -1238,7 +1449,7 @@ def selftest():
     inst_file("inst2", "B-1", default_lane="builder")
     inst_file("inst2", "E-1", default_lane="builder", scope={})
     inst_file("inst2", "E-2", default_lane="builder", scope={})
-    plan2 = w("plan2.json", json.dumps({"instances": [{"id": "A-1"}, {"id": "B-1"},
+    plan2 = w("plan2.json", json.dumps({"approved": True, "instances": [{"id": "A-1"}, {"id": "B-1"},
                                                       {"id": "E-1"}, {"id": "E-2"}]}))
     dbase2 = dict(dbase, plan=plan2, **{"plan-sha": sha_of(plan2), "instances-dir": os.path.join(d, "inst2")})
     absent_d = json.loads(json.dumps(good_d)); absent_d["plan_sha"] = sha_of(plan2)
@@ -1272,15 +1483,66 @@ def selftest():
       "dispatch assignment absent from plan slice refused")
     paused = w("lanes-paused.json", json.dumps({"review_age_limit_min": 60,
         "oldest_unreviewed_age_min": 10, "paused": True,
-        "lanes": {"builder": {"high_water_min": 10, "low_water_min": 20}}}))
+        "lanes": {"builder": {"high_water_min": 20, "low_water_min": 10}}}))
     t(run(cmd_dispatch, dict(dbase, record=w("d8.json", json.dumps(good_d)),
                              lanes=paused, **{"capacity-sha": sha_of(paused)})) != 0,
       "dispatch paused capacity refused")
     noage = w("lanes-noage.json", json.dumps({"paused": False,
-        "lanes": {"builder": {"high_water_min": 10, "low_water_min": 20}}}))
+        "lanes": {"builder": {"high_water_min": 20, "low_water_min": 10}}}))
     t(run(cmd_dispatch, dict(dbase, record=w("d9.json", json.dumps(good_d)),
                              lanes=noage, **{"capacity-sha": sha_of(noage)})) != 0,
       "dispatch missing review-age fields refused")
+
+    # Noema OPS-DISPATCH r4 plants
+    unapp = w("plan-unapp.json", json.dumps({"approved": False, "instances": [{"id": "A-1"}, {"id": "B-1"}]}))
+    t(run(cmd_dispatch, dict(dbase, record=w("d12.json", json.dumps(dict(good_d, plan_sha=sha_of(unapp)))),
+                             plan=unapp, **{"plan-sha": sha_of(unapp)})) != 0,
+      "dispatch unapproved plan refused")
+    wrong_lane = json.loads(json.dumps(good_d)); wrong_lane["assignments"][0]["lane"] = "reviewer"
+    lanes2 = w("lanes2.json", json.dumps({"review_age_limit_min": 60, "oldest_unreviewed_age_min": 10,
+        "paused": False, "lanes": {"builder": {"high_water_min": 20, "low_water_min": 10},
+                                   "reviewer": {"high_water_min": 20, "low_water_min": 10}}}))
+    t(run(cmd_dispatch, dict(dbase, record=w("d13.json", json.dumps(wrong_lane)),
+                             lanes=lanes2, **{"capacity-sha": sha_of(lanes2)})) != 0,
+      "dispatch wrong-lane refused")
+    banana_paused = w("lanes-bp.json", json.dumps({"review_age_limit_min": 60,
+        "oldest_unreviewed_age_min": -5, "paused": "banana",
+        "lanes": {"builder": {"high_water_min": 20, "low_water_min": 10}}}))
+    t(run(cmd_dispatch, dict(dbase, record=w("d14.json", json.dumps(good_d)),
+                             lanes=banana_paused, **{"capacity-sha": sha_of(banana_paused)})) != 0,
+      "dispatch paused banana / negative age refused")
+    nan_lanes = w("lanes-nan.json", '{"review_age_limit_min": 60, "oldest_unreviewed_age_min": 10,'
+                  ' "paused": false, "lanes": {"builder": {"high_water_min": NaN, "low_water_min": 10}}}')
+    t(run(cmd_dispatch, dict(dbase, record=w("d15.json", json.dumps(good_d)),
+                             lanes=nan_lanes, **{"capacity-sha": sha_of(nan_lanes)})) != 0,
+      "dispatch NaN water mark refused")
+    inv_lanes = w("lanes-inv.json", json.dumps({"review_age_limit_min": 60,
+        "oldest_unreviewed_age_min": 10, "paused": False,
+        "lanes": {"builder": {"high_water_min": 10, "low_water_min": 100}}}))
+    t(run(cmd_dispatch, dict(dbase, record=w("d16.json", json.dumps(good_d)),
+                             lanes=inv_lanes, **{"capacity-sha": sha_of(inv_lanes)})) != 0,
+      "dispatch inverted water marks refused")
+    extra_d = json.loads(json.dumps(good_d)); extra_d["evil"] = 1
+    t(run(cmd_dispatch, dict(dbase, record=w("d17.json", json.dumps(extra_d)))) != 0,
+      "dispatch extra record key refused")
+    inst_file("inst", "C-9", lifecycle="CLAIMED", default_lane="builder",
+              estimated_minutes="banana", scope={"unit": "C-9"})
+    t(run(cmd_dispatch, dict(dbase, record=w("d18.json", json.dumps(good_d)))) != 0,
+      "dispatch claimed banana estimate refused")
+    os.remove(os.path.join(d, "inst", "C-9.md"))
+    # note bound to dispatch record
+    drec = w("drec.json", json.dumps(good_d))
+    good_note = f"instance=OPS-D-1\nplan_sha={psha}\nlane_totals=builder:10\nblockers=none\n"
+    t(run(cmd_note, {"record": w("dn1.md", good_note), "instance": "OPS-D-1",
+                     "contains": f"plan_sha={psha},lane_totals=,blockers=",
+                     "dispatch-record": drec}) == 0, "dispatch note good")
+    t(run(cmd_note, {"record": w("dn2.md", good_note.replace("builder:10", "banana:999")),
+                     "instance": "OPS-D-1", "contains": f"plan_sha={psha},lane_totals=,blockers=",
+                     "dispatch-record": drec}) != 0, "dispatch note banana lane_totals refused")
+    t(run(cmd_note, {"record": w("dn3.md", "this is not OPS-D-1 at all\n" + good_note.split("\n", 1)[1]
+                                 + "lane_totals=builder:99\n"),
+                     "instance": "OPS-D-1", "contains": f"plan_sha={psha},lane_totals=,blockers=",
+                     "dispatch-record": drec}) != 0, "dispatch note prose instance + duplicate lane_totals refused")
     # plan-hour: review planted 100 fake instances; r2 plants below
     def day_doc(**kw):
         doc = {"approved": True, "hadi_verdict_ref": "msg-123", "day": "2026-12-16", "blocks": [
@@ -1496,7 +1758,7 @@ def selftest():
                      "contains": "X-1", "repair-record": recp}) != 0,
       "note without record cause/state-after refused")
     t(run(cmd_note, {"record": w("n5.md",
-        "OPS-X-1 X-1 worker died mid render CLAIMABLE\n"), "instance": "OPS-X-1",
+        "OPS-X-1 X-1\ncause: worker died mid render\nstate-after: CLAIMABLE\n"), "instance": "OPS-X-1",
         "contains": "X-1", "repair-record": recp}) == 0,
       "note carrying cause and state-after accepted")
     # Noema OPS-PLAN-HOUR r2: lane_totals/blockers are key lines, not substrings
