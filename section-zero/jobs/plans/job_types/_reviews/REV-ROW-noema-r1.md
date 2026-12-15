@@ -1,19 +1,14 @@
 # REV-ROW deep review r1 — Noema, 2026-12-15
 type: REV-ROW v1 (Ravi, assignment #72) · method: whole file read at head e2ead066, planted inputs run for real (review_check selftest 7/7 exit 0)
-note: template shape with real deliverables, not a generic shell; defects are in what the checks prove.
-
-step 1: claim in one minute is right, but nothing records which submitted sha was claimed against, so the review can drift to a newer head.
-step 2: confirming reviewer is not maker in one minute has no command comparing claimed_by with maker_run, so self-review is honour-system only.
-step 3: re-running every deliverable check in four minutes names no checkout-at-sha command and no list tying check numbers to deliverable paths.
-step 4: writing the verdict in three minutes allows contradictory verdict lines and an effective verdict beside a failing exit code, both planted below.
-step 5: seal in one minute is right, but the second non-maker spot-check in review_method has no deliverable, so it can be skipped silently.
-steps sum 10 vs estimated_minutes 8, bucket 10, kill 20.
-
-deliverable 1: verdict grep proves shape only; planted-fail: file with both "verdict: effective" and "verdict: not-effective" plus "check 1: exit 3" passes exit 0 (run), and "check 99: exit 999" with "defect: everything broken fix: NOT-A-TYPE" also passes exit 0, so one unnamed check and an invented fixing type seal.
-deliverable 2: hq note test -s correctly refuses empty note exit 1 (run); planted-fail: one-character note "x" passes exit 0, naming neither instance, verdict nor sha.
-
-standards: S1 structure compartment contract is the right group, but no standard id is cited in the verdict, so the review cannot show which structure rule it judged against.
-deps: OPS-DISPATCH produces the submitted instance and its type file owner produces the contract, but ready_when names no DONE instance at sha and depends_on_instances is never filled by instance_fill.
+step 1: claim before work is right, but claim commit target is unstated because target_files holds only verdict and note, not this instance file.
+step 2: non-maker confirmation is prose only, with no deliverable comparing claimed_by or maker_run against the reviewed run maker.
+step 3: re-running every check in four minutes is unbounded for many deliverables and records no submitted sha, command, or expected check count.
+step 4: verdict writing allows effective beside failing exits because no rule ties verdict value to every recorded exit code.
+step 5: seal note is in target_files, good, but instance_id is ambiguous between review instance and reviewed instance in both paths.
+deliverable 1: verdict grep only proves shape; planted-fail: verdict effective plus check 1 exit 999 passes exit 0 (run), and dual effective/not-effective lines plus defect fix FAKE-TYPE also passes exit 0 (run); one check line satisfies any deliverable count.
+deliverable 2: submit note test -s only proves nonempty bytes; planted-fail: whitespace-only note passes exit 0 (run), with no verdict, instance, or sha named inside.
+standards: structure S1 compartment and identity rules apply, but no standard id is cited in steps and non-maker identity is not machine checked.
+deps: producing type is the reviewed instance type itself plus OPS-DISPATCH for SUBMITTED routing, but ready_when names no DONE/SUBMITTED instance id at sha in resolve.
 verdict: change
-change: verdict check must require exactly one verdict line, one check line per deliverable naming its path, effective only when every exit is 0, not-effective defect fix type validated against the catalog, and reviewed sha plus maker_run versus claimed_by recorded and compared by command
-change: estimate 10 to match step sum; note must name instance_id, verdict and reviewed sha; spot-check becomes a deliverable or leaves review_method
+change: verdict checker must parse exactly one verdict, require check lines equal to reviewed deliverable count, effective only if all exits 0, not-effective defect fix type must exist in catalog, and record reviewed instance id plus submitted sha
+change: add non-maker deliverable comparing reviewer run id against reviewed maker_run, rename paths with reviewed_instance_id, include instance file in claim target or state claim commit schema, estimate from deliverable count

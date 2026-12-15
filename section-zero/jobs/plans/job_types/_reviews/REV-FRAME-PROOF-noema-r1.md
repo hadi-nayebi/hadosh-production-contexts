@@ -1,21 +1,16 @@
 # REV-FRAME-PROOF deep review r1 — Noema, 2026-12-15
-type: REV-FRAME-PROOF v1 (Ravi, assignment #75) · method: whole file read at head e2ead066, planted inputs run for real (review_check selftest 7/7 exit 0)
-note: template shape with real deliverables, not a generic shell; ssim check itself is real, the binding around it is not.
-
-step 1: claim in one minute is right, but clip, still and plan row shas are not pinned into the proof, so sources can swap after claim.
-step 2: extracting the frame at the still time in two minutes uses registry frame_s while ready_when says the plan row names the frame time, two sources that can disagree.
-step 3: content and ssim in three minutes is the strong step, but putting the frame beside its panel has no deliverable and no panel cite is recorded.
-step 4: writing proof in two minutes records ssim and verdict only, although output promises content result and defects, and pass is not tied to the ssim value.
-step 5: seal in one minute is right, but deliverable 2 path clip_file is absent from target_files, so the checked file is outside the commit contract.
-steps sum 9 vs estimated_minutes 7, bucket 10, kill 20.
-
-deliverable 1: frame content check refuses flat frames but proves nothing about origin; planted-fail: unrelated 320x180 gradient image passes content --min-std 10 exit 0 (run), so any non-flat image can stand in for the extracted frame, with no dims or aspect check either.
-deliverable 2: ssim check is real, wrong clip refused ssim 0.563 exit 3 and matching clip passed 0.996 exit 0 (run); planted-fail: reference still passed as clip_file passes ssim 1.000 exit 0, so a still proves itself and no rendered clip need exist.
-deliverable 3: proof grep proves shape only; planted-fail: "ssim: 999" with verdict pass passes exit 0, "ssim: 0.01" with verdict pass passes exit 0, and "ssim: ...." with defect fix NOT-A-TYPE passes exit 0 (all run), so the recorded value is never compared with render_ref_min_ssim.
-deliverable 4: hq note test -s refuses empty but; planted-fail: one-character note passes, naming neither asset, ssim nor verdict.
-
-standards: V8 frame size, V10 image_min_std and V12 render_ref_min_ssim are the right visual standards and S1 structure for the compartment, but V8 is never checked on the extracted frame.
-deps: BL-STILL produces the approved reference still, VID-BLENDER-RENDER produces the registered clip and ASSET-PLAN produces the plan row, but instance_fill resolves clip and still from the registry with no sha pin and no DONE instance dependency.
+type: REV-FRAME-PROOF v1 (Ravi, assignment #75) · method: whole file read at head e2ead066, planted inputs run for real (asset_checks selftest 45/45, review_check 7/7)
+step 1: claim before work is right, but frame and proof paths are resolved from unit_dir and asset_id with no uniqueness or collision rule.
+step 2: extracting at still time is stated, yet no deliverable proves extracted frame timestamp, source clip sha, or extraction command.
+step 3: content and ssim checks are real, but panel beside frame comparison leaves no panel cite, score, or reviewer evidence in proof.
+step 4: proof writing records ssim and verdict only, omitting asset, panel, frame time, clip sha, reference sha, and threshold used.
+step 5: seal targets proof frame and note, but deliverable 2 path clip_file is outside target_files, contradicting exactly-target_files done-check.
+deliverable 1: content check refuses noise exit 3 (run) and black frames, good; planted-fail: any unrelated real picture with enough variance passes content, because identity to clip is only via ssim deliverable on clip, not extracted frame.
+deliverable 2: ssim clip against reference at named time is the strongest check; planted-fail: frame_file extracted at wrong time or from another clip still seals if clip itself matches reference, since extracted frame is never ssim-compared.
+deliverable 3: proof grep only proves shape; planted-fail: ssim 999 verdict pass passes exit 0 (run) and ssim 0.01 verdict pass also passes exit 0 (run), neither tied to render_ref_min_ssim.
+deliverable 4: submit note test -s only proves nonempty bytes; planted-fail: whitespace-only note passes exit 0 (run), naming no asset, ssim, or verdict.
+standards: visual V7 panel comparison and structure S1 compartment identity apply, but proof cites neither panel nor standard threshold values at seal.
+deps: VID-BLENDER-RENDER or BL-STILL produces clip and approved still, ASSET-PLAN produces plan row, but resolve reads registry paths without producer instance ids at sha.
 verdict: change
-change: bind frame to clip by extracting in the check or record-sha of clip, still and frame; add dims exact frame size; refuse still-as-clip when scope is a clip; proof check must parse ssim as a number in [0,1], require pass only at or above render_ref_min_ssim, record content result and panel cite, validate fix type against catalog
-change: one frame-time source only, clip_file into target_files or deliverable path changed to proof_file, estimate 9 to match step sum, note names asset and verdict
+change: ssim-check extracted frame_file itself against ref_still, record asset/panel/time/clip sha/ref sha/threshold in proof, checker requires pass only when recorded ssim is within 0..1 and at or above threshold, change defect fix type must exist in catalog
+change: remove clip_file from deliverable paths or exempt source deliverables from target_files, steps sum 9 vs estimate 7 so re-estimate, note must name asset and verdict
