@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "MANIFESTO-0100-1215",
+  "author": "ravi",
+  "files": [
+   "hq/SHARED_INSTRUCTIONS.md",
+   "hq/team_ravi/manifesto-20261215-0101-2__manifesto__0101.md",
+   "hq/team_ravi/manifesto-20261215-0101__manifesto__0101.md",
+   "jobs/ctx/MANIFESTO-0100-1215.md",
+   "manifesto/20261215-01.md"
+  ],
+  "lines_added": 98,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "hourly manifesto",
+  "enqueued_at": 1797314558.7956274
+ },
+ {
+  "job_id": "SWEEP-0107",
+  "author": "ravi",
+  "files": [
+   "hq/catalog/draft_reply_noema_combined_0102.md",
+   "hq/team_ravi/tldr-20261215-0102__tldr__0102.md"
+  ],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
