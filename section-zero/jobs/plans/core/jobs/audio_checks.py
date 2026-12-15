@@ -10,12 +10,13 @@ Exit 0 = proven · 1 = finding (printed, one per line) · 2 = usage / unreadable
       claim-time gate: the beat exists with non-empty text, and the manifest entry exists with a take,
       a full sha256, a positive duration, word items and provenance {source, generator, voice}.
   audio_checks.py link <unit_file> <beat_id> --manifest <manifest.json> --entry <entry_id> --voice <label>
-                  [--take-root <dir>]
+                  [--take-root <dir>] [--lead S] [--tail S]
       beat.audio is exactly the compartments/3 speech shape {take, take_sha256, take_dur_s, lead_s, tail_s,
       transcript, words:{take_sha256, items}} (+ optional pause_after_s), never silent_s; take, sha, duration,
       transcript and every word item equal the manifest entry; the entry carries provenance source, generator
       and voice, and voice == --voice (the current-stage voice standard); every word inside [0, take_dur_s];
-      with --take-root the real take file hashes to take_sha256.
+      with --take-root the real take file hashes to take_sha256; lead_s/tail_s equal --lead/--tail (the minted
+      plan values, default 0/0; Noema BEAT-AUDIO-LINK r2).
   audio_checks.py ready-unit <unit_file> [--silent-ok id1,id2]
       claim-time gate for unit audio work: every beat carries a linked speech take (take + full sha256),
       except beats named in --silent-ok (silent by the approved plan).
@@ -24,7 +25,7 @@ Exit 0 = proven · 1 = finding (printed, one per line) · 2 = usage / unreadable
       nothing but pause_after_s differs between before and after; the listen record names the render file
       (exists, sha256 matches, ffprobe duration == render_dur_s +-0.1 s) and holds exactly one seam per
       non-last beat: {after, verdict: changed|kept, old, new, why}; old/new equal the real before/after
-      values, verdict matches whether the value changed, and every changed seam has a why of >= 3 words.
+      values, verdict matches whether the value changed, and every changed seam has a why of >= 3 distinct words.
       A no-change diff passes only when every seam is recorded as listened-and-kept.
   audio_checks.py render <unit_file> --take-root <dir> --out <file.wav>
       audio-only render of the unit from compartments/3 timing; prints {render, render_sha256, render_dur_s,
@@ -131,7 +132,11 @@ def cmd_ready_link(unit, bid, manifest, eid):
     return errs + (ee or entry_errs(e))
 
 
-def cmd_link(unit, bid, manifest, eid, voice, take_root=None):
+def distinct_words(t):
+    return len({w.lower() for w in re.findall(r"[A-Za-z][A-Za-z']+", str(t))})
+
+
+def cmd_link(unit, bid, manifest, eid, voice, take_root=None, lead=0.0, tail=0.0):
     doc = load(unit); idx = find_beat(doc, bid)
     if len(idx) != 1:
         return [f"beat {bid!r}: found {len(idx)} times, want exactly 1"]
@@ -153,6 +158,10 @@ def cmd_link(unit, bid, manifest, eid, voice, take_root=None):
     for k in ("take_dur_s", "lead_s", "tail_s"):
         if k in a and (not num(a[k]) or a[k] < 0):
             errs.append(f"beat {bid}: {k} {a[k]!r} not a number >= 0")
+    # Noema BEAT-AUDIO-LINK r2: lead_s 999 passed and re-timed the beat; lead/tail must equal the minted plan values (default 0/0)
+    for k, want in (("lead_s", lead), ("tail_s", tail)):
+        if k in a and num(a[k]) and abs(a[k] - float(want)) > 0.001:
+            errs.append(f"beat {bid}: {k} {a[k]} != minted plan value {want}")
     if a.get("take") != e.get("take"):
         errs.append(f"beat {bid}: take {a.get('take')!r} != manifest {e.get('take')!r}")
     if a.get("take_sha256") != e.get("take_sha256"):
@@ -275,8 +284,8 @@ def cmd_pauses(before, after, lo, hi, listen):
         want = "kept" if old == new else "changed"
         if s.get("verdict") != want:
             errs.append(f"listen: seam {bid} verdict {s.get('verdict')!r}, real diff says {want}")
-        if want == "changed" and len(str(s.get("why", "")).split()) < 3:
-            errs.append(f"listen: seam {bid} changed without a why of >= 3 words")
+        if want == "changed" and distinct_words(s.get("why", "")) < 3:
+            errs.append(f"listen: seam {bid} changed without a why of >= 3 distinct words")
     for k in by:
         errs.append(f"listen: seam after {k!r} is not a non-last beat of this unit")
     return errs
@@ -336,7 +345,10 @@ def selftest():
         if extra: bs += extra
         p = os.path.join(d, f"u{next(seq)}.json"); json.dump({"schema": "compartments/3", "unit": {"id": "u", "beats": bs}}, open(p, "w")); return p
     tr = os.path.join(d, "takes")
-    t(cmd_link(unit(good_audio), "b1", man, "e1", "stage-voice", tr) == [], "good link accepted")
+    t(cmd_link(unit(good_audio), "b1", man, "e1", "stage-voice", tr, 0.0, 0.2) == [], "good link accepted (lead/tail equal the minted plan values)")
+    big = dict(good_audio, lead_s=999.0)
+    t(cmd_link(unit(big), "b1", man, "e1", "stage-voice", tr, 0.0, 0.2) != [], "lead_s 999 vs minted 0 refused (Noema link r2 d1)")
+    t(cmd_link(unit(good_audio), "b1", man, "e1", "stage-voice", tr) != [], "tail_s 0.2 with no plan value (default 0/0) refused")
     import contextlib, io
     with contextlib.redirect_stdout(io.StringIO()) as so:
         r = cmd_beat_index(unit(good_audio), "b1")
@@ -354,10 +366,10 @@ def selftest():
     t(cmd_link(unit(past), "b1", man, "e1", "stage-voice") != [], "word past take end refused")
     noprov = dict(entry); noprov["provenance"] = {}
     man2 = os.path.join(d, "m2.json"); json.dump({"entries": [noprov]}, open(man2, "w"))
-    t(cmd_link(unit(good_audio), "b1", man2, "e1", "stage-voice") != [], "manifest entry without provenance refused (Noema r1 d5)")
-    t(cmd_link(unit(good_audio), "b1", man, "e1", "final-clone") != [], "wrong-stage voice refused (Noema r1 standards)")
+    t(cmd_link(unit(good_audio), "b1", man2, "e1", "stage-voice", None, 0.0, 0.2) != [], "manifest entry without provenance refused (Noema r1 d5)")
+    t(cmd_link(unit(good_audio), "b1", man, "e1", "final-clone", None, 0.0, 0.2) != [], "wrong-stage voice refused (Noema r1 standards)")
     open(take, "ab").write(b"tamper")
-    t(cmd_link(unit(good_audio), "b1", man, "e1", "stage-voice", tr) != [], "take file not matching sha refused")
+    t(cmd_link(unit(good_audio), "b1", man, "e1", "stage-voice", tr, 0.0, 0.2) != [], "take file not matching sha refused")
     t(cmd_ready_link(unit(good_audio), "b1", man, "e1") == [], "ready-link accepts filled beat + registered take")
     t(cmd_ready_link(unit(good_audio, text=""), "b1", man, "e1") == [], "ready-link: empty beat.text falls back to audio.transcript")
     t(cmd_ready_link(unit({}, text=""), "b1", man, "e1") != [], "ready-link refuses a beat with no text (Noema r1 step 1)")
@@ -394,6 +406,8 @@ def selftest():
       "no-change diff with every seam listened-and-kept accepted")
     t(cmd_pauses(bef, pu(0.6, 0.3), 0.0, 2.0, lis([S("b1", "changed", 0.3, 0.6, "x"), S("b2", "kept", 0.3, 0.3)])) != [],
       "changed seam without a real why refused")
+    t(cmd_pauses(bef, pu(0.6, 0.3), 0.0, 2.0, lis([S("b1", "changed", 0.3, 0.6, "banana banana banana"), S("b2", "kept", 0.3, 0.3)])) != [],
+      "changed seam why 'banana banana banana' refused: distinct words (Noema feel r2 d1)")
     t(cmd_pauses(bef, pu(0.6, 0.3), 0.0, 2.0, lis([S("b1", "kept", 0.3, 0.3), S("b2", "kept", 0.3, 0.3)])) != [],
       "listen record lying about a change refused")
     t(cmd_pauses(bef, pu(0.6, 0.3), 0.0, 2.0, lis([S("b1", "changed", 0.3, 0.6, "lands too soon here"), S("b2", "kept", 0.3, 0.3)], rs="f" * 64)) != [],
@@ -437,7 +451,8 @@ def main(a):
             errs = cmd_ready_link(a[1], a[2], opt(a, "--manifest"), opt(a, "--entry"))
         elif len(a) >= 3 and a[0] == "link":
             if not opt(a, "--voice"): raise Usage("link needs --voice <current voice standard>")
-            errs = cmd_link(a[1], a[2], opt(a, "--manifest"), opt(a, "--entry"), opt(a, "--voice"), opt(a, "--take-root"))
+            errs = cmd_link(a[1], a[2], opt(a, "--manifest"), opt(a, "--entry"), opt(a, "--voice"), opt(a, "--take-root"),
+                            float(opt(a, "--lead", 0)), float(opt(a, "--tail", 0)))
         elif len(a) >= 2 and a[0] == "ready-unit":
             errs = cmd_ready_unit(a[1], set(filter(None, (opt(a, "--silent-ok", "") or "").split(","))))
         elif len(a) >= 2 and a[0] == "render":

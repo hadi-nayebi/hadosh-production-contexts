@@ -3,7 +3,7 @@ type_id: UNIT-FINAL100
 title: "Bring a stamped unit to a real 99, record Hadi's 100 and lock the unit"
 group: json
 subgroup: hadi-gate
-version: 2
+version: 3
 status: draft-for-review
 kind: atomic
 children: []
@@ -11,7 +11,7 @@ owner: lane
 default_lane: lead
 side_chats: ["lead"]
 filter_tags: ["json", "unit", "hadi", "final", "lock"]
-ready_when: "python3 plans/core/jobs/stamp_check.py ready-unit --unit-file <unit_file> --sha <sha> --stage 100 --score-file <unit_dir>/json_score_<sha>.md --first-unit --live-ref <live_ref> exits 0 (integer approval stage 80, not at 100, UNIT-SCORE >= 99 on this exact live sha, sha on the live branch, no stage-100 verdict on it) AND `python3 plans/core/jobs/jobs.py children <stamp_instance> --all-done --expect-types UNIT-AUDIO-POLISH` exits 0 (every UNIT-APPLY from his notes and the UNIT-AUDIO-POLISH are DONE)"
+ready_when: "python3 plans/core/jobs/stamp_check.py ready-unit --unit-file <unit_file> --sha <sha> --stage 100 --score-file <unit_dir>/json_score_<sha>.md (--prev-unit-file <prev_unit_file> | --first-unit) --live-ref <live_ref> exits 0 (integer approval stage 80, not at 100, UNIT-SCORE >= 99 on this exact live sha, sha on the live branch, no stage-100 verdict on it) AND `python3 plans/core/jobs/jobs.py children <stamp_instance> --all-done --expect-types UNIT-APPLY,UNIT-AUDIO-POLISH` exits 0 (every UNIT-APPLY from his notes and the UNIT-AUDIO-POLISH are DONE)"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
 do_not_pick_when: "either ready command exits non-zero (it names the reason); another instance holds this unit"
 inputs: ["live unit file at the 40-hex live sha (UNIT-APPLY, UNIT-AUDIO-POLISH)", "/unit/approval at stage 80 + its feedback file (UNIT-STAMP80)", "json_score_<sha>.md >= 99 (UNIT-SCORE)", "UNIT-APPLY and UNIT-AUDIO-POLISH instances under the stamp instance (jobs.py children)"]
@@ -24,10 +24,10 @@ review_method: "every deliverable check exits 0; the reviewer opens the hadi_ref
 film_or_system: film
 skills_to_load: []
 standards_groups: ["transcript", "audio", "visual", "structure"]
-instance_fill: ["scope.unit", "resolve={unit_file, unit_dir, sha = the 40-hex live-branch commit Hadi watches, taken before the stamp commit, live_ref, stamp_instance = the unit's DONE UNIT-STAMP80 instance with a STAMP entry, lead_inbox, instance_id}", "source=[<unit_file> @<sha> (UNIT-APPLY|UNIT-AUDIO-POLISH), <unit_dir>/json_score_<sha>.md (UNIT-SCORE), children of <stamp_instance> (UNIT-APPLY, UNIT-AUDIO-POLISH)]", "target_files=[<unit_file>, <unit_dir>/HADI_PACKET_<instance_id>.md, <unit_dir>/HADI_FEEDBACK_<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "target_paths=[/unit/approval]", "may_create_paths=[/unit/approval]"]
+instance_fill: ["scope.unit", "resolve={prev_unit_file, unit_file, unit_dir, sha = the 40-hex live-branch commit Hadi watches, taken before the stamp commit, live_ref, stamp_instance = the unit's DONE UNIT-STAMP80 instance with a STAMP entry, lead_inbox, instance_id}", "source=[<unit_file> @<sha> (UNIT-APPLY|UNIT-AUDIO-POLISH), <unit_dir>/json_score_<sha>.md (UNIT-SCORE), children of <stamp_instance> (UNIT-APPLY, UNIT-AUDIO-POLISH)]", "target_files=[<unit_file>, <unit_dir>/HADI_PACKET_<instance_id>.md, <unit_dir>/HADI_FEEDBACK_<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "target_paths=[/unit/approval]", "may_create_paths=[/unit/approval]"]
 info_flow: "review"
 compartment: unit
-deliverables: [{"kind": "file", "path": "<unit_dir>/HADI_PACKET_<instance_id>.md", "check": "python3 plans/core/jobs/stamp_check.py packet --file <unit_dir>/HADI_PACKET_<instance_id>.md --kind unit --sha <sha> --max-questions 2"}, {"kind": "json_path", "path": "<unit_file>#/unit/approval", "check": "python3 plans/core/jobs/stamp_check.py unit-approval --unit-file <unit_file> --sha <sha> --stage 100 --base-rev seal:<instance_id> --feedback <unit_dir>/HADI_FEEDBACK_<instance_id>.md --live-ref <live_ref>"}, {"kind": "file", "path": "<unit_dir>/HADI_FEEDBACK_<instance_id>.md", "check": "python3 plans/core/jobs/stamp_check.py feedback --file <unit_dir>/HADI_FEEDBACK_<instance_id>.md"}, {"kind": "file", "path": "<unit_file>", "check": "python3 plans/core/jobs/stamp_check.py trailer --base-rev seal:<instance_id> --file <unit_file>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && grep -q '<instance_id>' plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "file", "path": "<unit_dir>/HADI_PACKET_<instance_id>.md", "check": "python3 plans/core/jobs/stamp_check.py packet --file <unit_dir>/HADI_PACKET_<instance_id>.md --kind unit --sha <sha> --max-questions 2"}, {"kind": "json_path", "path": "<unit_file>#/unit/approval", "check": "python3 plans/core/jobs/stamp_check.py unit-approval --unit-file <unit_file> --sha <sha> --stage 100 --base-rev seal:<instance_id> --feedback <unit_dir>/HADI_FEEDBACK_<instance_id>.md --live-ref <live_ref>"}, {"kind": "file", "path": "<unit_dir>/HADI_FEEDBACK_<instance_id>.md", "check": "python3 plans/core/jobs/stamp_check.py feedback --file <unit_dir>/HADI_FEEDBACK_<instance_id>.md"}, {"kind": "file", "path": "<unit_file>", "check": "python3 plans/core/jobs/stamp_check.py trailer --base-rev seal:<instance_id> --file <unit_file>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require verdict,sha,score,result --words result:3"}]
 hadi_verdict: true
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -86,7 +86,7 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 5. Report + git stamp
 Subject: `<instance_id> Hadi final unit JSON`
-Trailers: `Job-Type: UNIT-FINAL100@v2` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: UNIT-FINAL100@v3` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 Report line: seal commit adds trailer `Hadi-Ref: <hadi_ref>` equal to the recorded verdict (checked by stamp_check trailer); the review commit carries the same trailer (commit_check, hadi_verdict).
 
 ## 6. Failure

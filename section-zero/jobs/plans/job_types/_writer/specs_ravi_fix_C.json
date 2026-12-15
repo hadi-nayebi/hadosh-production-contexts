@@ -4,7 +4,7 @@
   "title": "Carry one unit's JSON from final PDF to Hadi's 100",
   "group": "json",
   "sub": "unit-readiness",
-  "version": 3,
+  "version": 4,
   "kind": "composite",
   "children": [
    "UNIT-FILL-PDF",
@@ -34,8 +34,8 @@
    "composite",
    "pdf-approved"
   ],
-  "ready": "the unit's PDF is stamped final (PDF-FINAL100 DONE for this unit) AND the unit file exists with beats[] (UNIT-CREATE and BEAT-CREATE DONE) AND no other UNIT-JSON is live or DONE for this unit",
-  "nopick": "unit PDF not stamped final; another UNIT-JSON live or DONE for this unit (instance_checks one-open refuses at claim); unit already at approval stage 100",
+  "ready": "the unit's PDF is stamped final (PDF-FINAL100 DONE for this unit) AND the unit file exists with beats[] (UNIT-CREATE and BEAT-CREATE DONE) AND no other UNIT-JSON is live or DONE for this scope.video,scope.unit (instance_checks one-open --key scope.video,scope.unit refuses)",
+  "nopick": "unit PDF not stamped final; another UNIT-JSON live or DONE for this video+unit (one-open --key scope.video,scope.unit refuses at claim); unit already at approval stage 100",
   "inputs": [
    "unit file @sha (beats[] present)",
    "the unit's final PDF @sha (scene list)",
@@ -44,18 +44,18 @@
   ],
   "output": "every child instance minted once, in dependency order, each naming its exact inputs; this parent writes no JSON. UNIT-FINAL100 is the terminal child and the ONLY writer of /unit/approval stage 100; the parent closes after it is DONE by reading (never writing) the approval",
   "est": 8,
-  "review": "python3 plans/core/jobs/instance_checks.py close <instance_id> --expect-types UNIT-FILL-PDF,SCENE-CREATE,SCENE-FILL,BEAT-TEXT-FILL,BEAT-AUDIO-LINK,UNIT-AUDIO-FEEL,BEAT-VISUAL-ADD,BEAT-CHOREO-ADD,UNIT-TRANSITION,UNIT-SYNC-PDF,JSON-CHECK,UNIT-SCORE,UNIT-STAMP80,UNIT-AUDIO-POLISH,UNIT-FINAL100 --optional UNIT-APPLY --terminal UNIT-FINAL100 exits 0 (it also refuses any finished child whose review.by is its maker), then the non-maker reviewer reads the approval check output",
+  "review": "python3 plans/core/jobs/instance_checks.py close <instance_id> --expect-types UNIT-FILL-PDF,SCENE-CREATE,SCENE-FILL,BEAT-TEXT-FILL,BEAT-AUDIO-LINK,UNIT-AUDIO-FEEL,BEAT-VISUAL-ADD,BEAT-CHOREO-ADD,UNIT-TRANSITION,UNIT-SYNC-PDF,JSON-CHECK,UNIT-SCORE,UNIT-STAMP80,UNIT-AUDIO-POLISH,UNIT-FINAL100 --optional UNIT-APPLY --terminal UNIT-FINAL100 --counts SCENE-CREATE:<scene_count>,SCENE-FILL:<scene_count>,BEAT-TEXT-FILL:<beat_count>,BEAT-AUDIO-LINK:<beat_count>,BEAT-VISUAL-ADD:<beat_count>,BEAT-CHOREO-ADD:<beat_count> exits 0 (counts computed from the pinned PDF scene list and beats[]; terminal strictly after siblings; review maker_run refused) (it also refuses any finished child whose review.by is its maker), then the non-maker reviewer reads the approval check output",
   "fs": "film",
   "std": [
    "structure"
   ],
   "fill": [
-   "scope.unit",
-   "source=[final PDF @sha, unit file @sha, asset registry @sha, standards @sha]",
-   "target_files=[the exact child instance files plans/job_instances/<instance_id>-<CHILD-TYPE>-<scope>.md computed at mint from the PDF scene list and the unit beats[], plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "scope.video, scope.unit",
+   "source=[final PDF @sha (scene list), unit file @sha (beats[]), asset registry @sha, standards @sha]",
+   "target_files=[the exact child instance files plans/job_instances/<instance_id>-<CHILD-TYPE>-<scope>.md computed at mint from the PDF scene list and the unit beats[], plans/hq/<lead_inbox>/<instance_id>-submit.md]; later UNIT-APPLY/gap-fix children minted by OPS-INSTANCE-CREATE declare their own files in their own instances and are added to this parent's target_files by a mint commit before they claim",
    "target_paths=[] (this parent writes no JSON)",
    "may_create_paths=[]",
-   "resolve={unit_file, lead_inbox}"
+   "resolve={unit_file, lead_inbox, scene_count (PDF scene list), beat_count (unit beats[]), approval_sha}"
   ],
   "flow": "assets+PDF->JSON",
   "comp": "unit",
@@ -63,7 +63,7 @@
    {
     "kind": "children",
     "path": "plans/job_instances/<instance_id>.md",
-    "check": "python3 plans/core/jobs/instance_checks.py close <instance_id> --expect-types UNIT-FILL-PDF,SCENE-CREATE,SCENE-FILL,BEAT-TEXT-FILL,BEAT-AUDIO-LINK,UNIT-AUDIO-FEEL,BEAT-VISUAL-ADD,BEAT-CHOREO-ADD,UNIT-TRANSITION,UNIT-SYNC-PDF,JSON-CHECK,UNIT-SCORE,UNIT-STAMP80,UNIT-AUDIO-POLISH,UNIT-FINAL100 --optional UNIT-APPLY --terminal UNIT-FINAL100"
+    "check": "python3 plans/core/jobs/instance_checks.py close <instance_id> --expect-types UNIT-FILL-PDF,SCENE-CREATE,SCENE-FILL,BEAT-TEXT-FILL,BEAT-AUDIO-LINK,UNIT-AUDIO-FEEL,BEAT-VISUAL-ADD,BEAT-CHOREO-ADD,UNIT-TRANSITION,UNIT-SYNC-PDF,JSON-CHECK,UNIT-SCORE,UNIT-STAMP80,UNIT-AUDIO-POLISH,UNIT-FINAL100 --optional UNIT-APPLY --terminal UNIT-FINAL100 --counts SCENE-CREATE:<scene_count>,SCENE-FILL:<scene_count>,BEAT-TEXT-FILL:<beat_count>,BEAT-AUDIO-LINK:<beat_count>,BEAT-VISUAL-ADD:<beat_count>,BEAT-CHOREO-ADD:<beat_count>"
    },
    {
     "kind": "json_path",
@@ -73,7 +73,12 @@
    {
     "kind": "hq_note",
     "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
-    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require approval_sha,result --words result:3"
+   },
+   {
+    "kind": "file",
+    "path": "<unit_file>",
+    "check": "bash -c \"git diff --quiet <approval_sha> -- <unit_file>\""
    }
   ],
   "start": "Own minutes cover only minting and closing; the work is in the children, and each child carries its own standards groups (this parent carries structure only: S1 every decision in JSON, S3 unit owns flat scenes[] and beats[]). The child wait is a HELD state, never own time.",
@@ -83,14 +88,15 @@
    "open instances for this unit: python3 plans/core/jobs/jobs.py list, filtered by scope.unit"
   ],
   "steps": [
-   "Claim guard (0.5 min): `python3 plans/core/jobs/instance_checks.py one-open <instance_id> --key scope.unit` must exit 0; non-zero → CANCELLED as duplicate, take other work.",
+   "Claim guard (0.5 min): `python3 plans/core/jobs/instance_checks.py one-open <instance_id> --key scope.video,scope.unit` must exit 0; non-zero → CANCELLED as duplicate, take other work.",
    "Mint every known child in one commit (3 min), each with parent_instance = this instance, source = the PDF/registry/standards shas pinned here plus the unit file at the head its depends_on producers leave, and depends_on_instances in this order: UNIT-FILL-PDF → SCENE-CREATE (one per PDF scene) → SCENE-FILL (its scene) · BEAT-TEXT-FILL (one per beat, after UNIT-FILL-PDF) → BEAT-AUDIO-LINK (its beat's text) → UNIT-AUDIO-FEEL (all audio links) → BEAT-VISUAL-ADD (its beat's scene fill + audio link) → BEAT-CHOREO-ADD (its visual) → UNIT-TRANSITION (all choreo + audio feel) → UNIT-SYNC-PDF → JSON-CHECK → UNIT-SCORE → UNIT-STAMP80 → UNIT-AUDIO-POLISH → UNIT-FINAL100 (depends on every other child). Run `instance_checks.py missing <instance_id> --expect-types UNIT-FILL-PDF,SCENE-CREATE,SCENE-FILL,BEAT-TEXT-FILL,BEAT-AUDIO-LINK,UNIT-AUDIO-FEEL,BEAT-VISUAL-ADD,BEAT-CHOREO-ADD,UNIT-TRANSITION,UNIT-SYNC-PDF,JSON-CHECK,UNIT-SCORE,UNIT-STAMP80,UNIT-AUDIO-POLISH,UNIT-FINAL100` → exit 0 before going on; jobs.py mint refuses an existing id, so no child is minted twice.",
    "Wait HELD on children (0 own min): `jobs.py state <instance_id> BLOCKED --note children` then `HELD --note children:<UNIT-FINAL100 child id>`; held_since is stamped and the wait never counts toward own minutes or the kill clock. Readiness is the engine (`jobs.py readiness`), not this parent: each child turns CLAIMABLE when its depends_on are DONE. Later children are minted by OPS-INSTANCE-CREATE with parent_instance = this instance: one UNIT-APPLY per Hadi feedback item after UNIT-STAMP80, and a new JSON-CHECK + UNIT-SCORE on the new sha after gap fixes (gap-fix children take the UNIT-SCORE as parent); it re-points the still-unclaimed UNIT-STAMP80/UNIT-FINAL100 depends_on in the same fan-out commit.",
-   "Resume and close (1.5 min): when the terminal child is DONE, move HELD → CLAIMABLE and re-claim this same instance; run the close check and the approval check (stage 100 int, locked true, hadi_ref, sha equal to the sha UNIT-FINAL100 approved); this parent never writes approval, so the close cannot depend on itself."
+   "Resume and close (1.5 min): when the terminal child is DONE, move HELD → CLAIMABLE and re-claim this same instance; run the close check and the approval check (stage 100 int, locked true, hadi_ref, sha equal to the sha UNIT-FINAL100 approved); this parent never writes approval, so the close cannot depend on itself.",
+   "Child scope keys (at mint): every SCENE-* child carries scope.video,scope.unit,scope.scene=<scene id>; every BEAT-* child carries scope.video,scope.unit,scope.scene,scope.beat=<beat id>; counts in the close check come from the pinned PDF scene list and beats[]. Gap-fix JSON-CHECK/UNIT-SCORE children keep parent_instance = this instance (UNIT-SCORE named in depends_on), so this close sees them; re-pointing depends_on is refused for any child already claimed (lifecycle not CLAIMABLE)."
   ],
   "done_scope": "The mint commit and the close commit touch exactly `target_files` plus this instance's own job file; this parent writes no JSON, so `target_paths` and `may_create_paths` are empty and any JSON in either diff refuses.",
   "done": [
-   "close check exit 0: every expected child type finished once per scope and source, none open, no cancelled/invalidated/rejected child counted as done, every finished child reviewed by a non-maker, UNIT-FINAL100 finished last",
+   "close check exit 0: every expected child type finished once per scope and source, none open, no cancelled/invalidated/rejected child counted as done, every finished child reviewed by a non-maker, UNIT-FINAL100 finished last ; close counts prove one group per scene/beat, terminal strictly last, no review by maker_run",
    "approval check exit 0: stage 100, locked true, hadi_ref present, sha == the sha UNIT-FINAL100 approved, written by UNIT-FINAL100 only",
    "hq note non-empty"
   ],
@@ -105,7 +111,7 @@
   "title": "Score one live unit out of 100, blind, and turn gaps into child jobs",
   "group": "json",
   "sub": "unit-readiness",
-  "version": 2,
+  "version": 3,
   "kind": "atomic",
   "children": [],
   "lane": "reviewer",
@@ -119,16 +125,16 @@
    "review",
    "blind"
   ],
-  "ready": "every visual/choreo/sync child of the unit's UNIT-JSON is DONE AND a JSON-CHECK DONE on the unit file sha that is on the live branch (pinned in source) AND the unit runtime is at most 180 s (longer units are minted per segment)",
-  "nopick": "scorer claimed any JSON-writing instance on this unit (instance_checks not-maker refuses at claim); a UNIT-SCORE already live or DONE for this unit and source sha (one-open refuses); the JSON-CHECK sha differs from the live sha (sha-match refuses)",
+  "ready": "every visual/choreo/sync child of the unit's UNIT-JSON is DONE (instance_checks.py close <unit_json_instance> --expect-types <unit_json_children> exits 0) AND a JSON-CHECK DONE on the unit file sha that is on the live branch (pinned in source) AND runtime_s at most 180 (longer units are minted per segment) AND the comparison reference pinned as <name>@<sha> by VIDEO-CREATE",
+  "nopick": "scorer claimed any JSON-writing instance on this unit (instance_checks not-maker --unit <unit_id> refuses at claim); a UNIT-SCORE already live or DONE for this scope.video, scope.unit and resolve.sha (one-open --key scope.video,scope.unit,resolve.sha refuses); the JSON-CHECK sha differs from the live sha (sha-match refuses)",
   "inputs": [
-   "live unit at the live sha (player link) with runtime_s recorded in the instance",
+   "live unit at the live sha (player link carrying the sha) with runtime_s recorded in resolve",
    "JSON-CHECK instance DONE on that sha",
    "the unit's final PDF @sha",
    "video + unit standards{} @sha",
-   "the comparison reference @sha (the cut the film must not fall below)"
+   "the comparison reference <name>@<sha> pinned by VIDEO-CREATE (the cut the film must not fall below); previous score files are NOT inputs and must not be opened"
   ],
-  "output": "<unit_dir>/json_score_<sha>.md in the strict score format: sha, stage, reference, four group subscores, the stated equal weights, below_reference stretches, score = rounded mean (capped 79 when any stretch is below the reference), and either `gaps: none` (score 80+) or one line per gap naming the beat/scene id, defect, a resolvable citation and the atomic fixing type",
+  "output": "<unit_dir>/json_score_<sha>.md in the strict score format: sha, stage (stamp80|final100), reference <name>@<sha>, player link carrying the sha, watched_s 1..180, previous_scores blind declaration naming every other json_score_*.md in the unit dir (or none), four group subscores, the stated equal weights, below_reference stretches, score = rounded mean (capped 79 when any stretch is below the reference), and either `gaps: none` (score 80+) or one line per gap naming the beat/scene id, a defect of at least 4 distinct words, a resolvable citation and the atomic fixing type; duplicate (id, citation, fixing type) triples refuse",
   "est": 10,
   "review": "python3 plans/core/jobs/score_check.py <unit_dir>/json_score_<sha>.md --sha <sha> --unit <unit_file> --standards <standards_file> --catalog plans/job_types --reference <reference> --stage <stage> --pdf <final_pdf> --unit-dir <unit_dir> exits 0; then the lead of the other team (not the scorer's lead) re-watches one stretch blind and scores its group; a divergence over 10 points on that group → REJECTED and a -R redo for a different scorer",
   "fs": "film",
@@ -139,13 +145,12 @@
    "structure"
   ],
   "fill": [
-   "scope.unit",
-   "runtime_s (from the unit's beat audio at the live sha)",
-   "source=[unit file @live sha, JSON-CHECK instance id + sha, final PDF @sha, standards @sha, reference @sha]",
+   "scope.video, scope.unit",
+   "source=[unit file @live sha, JSON-CHECK instance id + sha, final PDF @sha, standards @sha, reference <name>@<sha>]",
    "target_files=[<unit_dir>/json_score_<sha>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
    "target_paths=[] (markdown only)",
    "may_create_paths=[]",
-   "resolve={unit_dir, sha, unit_file, standards_file, reference, stage, final_pdf, lead_inbox}"
+   "resolve={unit_id, unit_dir, sha, unit_file, standards_file, reference, stage, final_pdf, lead_inbox, runtime_s, unit_json_instance, unit_json_children}"
   ],
   "flow": "review",
   "comp": "unit",
@@ -158,26 +163,26 @@
    {
     "kind": "hq_note",
     "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
-    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require player,sha,watched_s,result --words result:3"
    }
   ],
-  "start": "Blind like the PDF fresh check: the scorer sees only the live unit at the pinned sha, the final PDF, the standards and the reference — never a previous score, a target or the maker's notes. Watch the live link on a phone-size window, not a clip.",
+  "start": "Blind like the PDF fresh check: the scorer sees only the live unit at the pinned sha, the final PDF, the standards and the reference — never a previous score, a target or the maker's notes. Previous json_score_*.md files in the unit dir are named in previous_scores (score_check verifies the declaration against the directory) and must not be opened. Watch the live link on a phone-size window, not a clip.",
   "context": [
    "the final PDF for the unit (what each scene and beat should do; page numbers are citations)",
    "standards groups transcript (T*), audio (A*), visual (V*), structure (S*) — every standard citation must be one of these ids",
    "the live player at the exact sha and the comparison reference"
   ],
   "steps": [
-   "Claim guards (1 min): `instance_checks.py not-maker <claimed_by> --unit <unit> --json-only`, `instance_checks.py one-open <instance_id> --key scope.unit,source` and `instance_checks.py sha-match <JSON-CHECK id> --sha <sha>` each exit 0; any non-zero → release the claim (CANCELLED with the guard output).",
-   "Watch the unit once straight through, phone-size, for runtime_s (≤3 min); record the player link and sha watched in the note (3 min).",
-   "Score each group 0–100 against the PDF and its standards (transcript T*, audio A* such as A2 one take per beat, visual V* such as V2 real 3D, structure S* such as S3); list every stretch below the reference under below_reference; score = rounded mean of the four (equal weights 25), capped at 79 when below_reference is not none (2 min).",
-   "Write the gaps (2 min): `gaps: none` only when the score is 80+, otherwise `gaps: N` and N lines `- <beat or scene id> | <defect> | [<S/T/A/V id> | H:<feedback file> | P:<page>] | <ATOMIC-TYPE>`; every below_reference id gets a gap line; run score_check until exit 0."
+   "Claim guards (1 min): `instance_checks.py not-maker <claimed_by> --unit <unit_id> --json-only`, `instance_checks.py one-open <instance_id> --key scope.video,scope.unit,resolve.sha`, `instance_checks.py sha-match <JSON-CHECK id> --sha <sha>` and `instance_checks.py close <unit_json_instance> --expect-types <unit_json_children>` each exit 0; runtime_s in resolve is at most 180; any non-zero → release the claim (CANCELLED with the guard output).",
+   "Watch the unit once straight through, phone-size, for runtime_s (≤3 min); record player (https link carrying <sha>), watched_s and previous_scores in the score file and player/sha/watched_s/result in the note (3 min).",
+   "Score each group 0–100 against the PDF and its standards (transcript T*, audio A* such as A2 one take per beat, visual V* such as V2 real 3D, structure S* such as S3); stage is stamp80 or final100, reference is <name>@<sha>; list every stretch below the reference under below_reference; score = rounded mean of the four (equal weights 25), capped at 79 when below_reference is not none (2 min).",
+   "Write the gaps (2 min): `gaps: none` only when the score is 80+, otherwise `gaps: N` and N lines `- <beat or scene id> | <defect, at least 4 distinct words> | [<S/T/A/V id> | H:<feedback file> | P:<page>] | <ATOMIC-TYPE>`; no duplicate (id, citation, fixing type) triple; every below_reference id gets a gap line; run score_check until exit 0."
   ],
   "done_scope": "The submit commit touches exactly `target_files` plus this instance's own job file; it writes markdown only, so `target_paths` and `may_create_paths` are empty and any JSON in the diff refuses.",
   "done": [
-   "score_check exit 0: exact sha, stage and reference; four integer subscores; stated weights; score equals the capped mean; gaps none only at 80+, gaps present below 80; every gap id exists, every citation resolves, every fixing type is atomic and in the catalog",
-   "claim guards passed: scorer is not a maker on this unit; one score per unit and sha; JSON-CHECK ran on this sha",
-   "hq note non-empty, naming the player link and sha watched"
+   "score_check exit 0: exact sha, enumerated stage, reference <name>@<sha>, player link carrying the sha, watched_s 1..180, previous_scores declaration matching the unit dir; four integer subscores; stated weights; score equals the capped mean; gaps none only at 80+, gaps present below 80; every gap id exists, defect at least 4 distinct words, no duplicate triple, every citation resolves, every fixing type is atomic and in the catalog",
+   "claim guards passed: scorer is not a maker on this unit; one score per video+unit+sha; JSON-CHECK ran on this sha; UNIT-JSON children DONE (close check)",
+   "hq note passes asset_checks note --instance with player, sha, watched_s and a result of at least 3 distinct words"
   ],
   "stamp": "unit scored",
   "fail": [

@@ -3,7 +3,7 @@ type_id: BEAT-AUDIO-LINK
 title: "Link one beat's voice take and word timings"
 group: json
 subgroup: audio-line
-version: 3
+version: 4
 status: draft-for-review
 kind: atomic
 children: []
@@ -24,10 +24,10 @@ review_method: "every deliverable exits 0; a non-maker reruns the audio_checks l
 film_or_system: film
 skills_to_load: []
 standards_groups: ["audio", "structure", "transcript"]
-instance_fill: ["scope.unit", "scope.beat", "source=[<take_manifest> @sha, <unit_file> @sha]", "target_files=[<unit_file>, plans/job_instances/<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "target_paths=[/unit/beats/<beat_index>/audio]", "may_create_paths=[/unit/beats/<beat_index>/audio]", "resolve={video_config, unit_file, take_manifest, take_entry=manifest entry id of this beat's take, take_root=video config take_root, beat_id=scope.beat, beat_index=stdout of `python3 plans/core/jobs/audio_checks.py beat-index <unit_file> <beat_id>` at mint (never typed by hand), current_voice=standards.audio.current_voice (A13), lead_inbox}"]
+instance_fill: ["scope.unit", "scope.beat", "source=[<take_manifest> @sha, <unit_file> @sha]", "target_files=[<unit_file>, plans/job_instances/<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "target_paths=[/unit/beats/<beat_index>/audio]", "may_create_paths=[/unit/beats/<beat_index>/audio]", "resolve={video_config, unit_file, take_manifest, take_entry=manifest entry id of this beat's take, take_root=video config take_root, beat_id=scope.beat, beat_index=stdout of `python3 plans/core/jobs/audio_checks.py beat-index <unit_file> <beat_id>` at mint (never typed by hand), current_voice=standards.audio.current_voice (A13), lead_s=lead named for this beat on the minting UNIT-AUDIO-PASS row else 0, tail_s=tail named on that row else 0 (default 0/0, never chosen by the worker), lead_inbox}"]
 info_flow: "assets->JSON"
 compartment: beat
-deliverables: [{"kind": "json_path", "path": "<unit_file>#/unit/beats/<beat_index>/audio", "check": "python3 plans/core/jobs/audio_checks.py link <unit_file> <beat_id> --manifest <take_manifest> --entry <take_entry> --voice <current_voice> --take-root <take_root>"}, {"kind": "json_path", "path": "<unit_file>#/unit/beats/<beat_index>", "check": "bash -c \"test \\\"$(python3 plans/core/jobs/audio_checks.py beat-index <unit_file> <beat_id>)\\\" = <beat_index>\""}, {"kind": "json_path", "path": "<unit_file>", "check": "python3 plans/core/compartments/check_all.py --config <video_config>"}, {"kind": "json_path", "path": "<unit_file>#/unit/beats/<beat_index>/audio", "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit_file>,plans/job_instances/<instance_id>.md,plans/hq/<lead_inbox>/<instance_id>-submit.md --before-dir /tmp/<instance_id>/before --after-dir /tmp/<instance_id>/after"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require take_sha256,manifest_entry,provenance,voice,result --words result:3"}]
+deliverables: [{"kind": "json_path", "path": "<unit_file>#/unit/beats/<beat_index>/audio", "check": "python3 plans/core/jobs/audio_checks.py link <unit_file> <beat_id> --manifest <take_manifest> --entry <take_entry> --voice <current_voice> --take-root <take_root> --lead <lead_s> --tail <tail_s>"}, {"kind": "json_path", "path": "<unit_file>#/unit/beats/<beat_index>", "check": "bash -c \"test \\\"$(python3 plans/core/jobs/audio_checks.py beat-index <unit_file> <beat_id>)\\\" = <beat_index>\""}, {"kind": "json_path", "path": "<unit_file>", "check": "python3 plans/core/compartments/check_all.py --config <video_config>"}, {"kind": "json_path", "path": "<unit_file>#/unit/beats/<beat_index>/audio", "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit_file>,plans/job_instances/<instance_id>.md,plans/hq/<lead_inbox>/<instance_id>-submit.md --before-dir /tmp/<instance_id>/before --after-dir /tmp/<instance_id>/after"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require take_sha256,manifest_entry,provenance,voice,result --words result:3"}]
 hadi_verdict: false
 git_schema: {"submit": {"trailers_add": ["Source-Sha"], "refuses": ["manifest_sha_mismatch", "missing_provenance", "words_past_duration"]}}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -72,13 +72,13 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 ## 3. Steps (stamp each step's start time in the job file)
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
 2. Ready + snapshot (1 min): run the ready-link command from ready_when (non-zero → `lifecycle: HELD`, held_on names the missing producer); `install -D <unit_file> /tmp/<instance_id>/before/<unit_file>`.
-3. Copy take, take_sha256, take_dur_s, transcript and words {take_sha256, items} from the manifest entry into beats[<beat_index>].audio; lead_s/tail_s 0 unless the plan names them; remove silent_s (2 min).
+3. Copy take, take_sha256, take_dur_s, transcript and words {take_sha256, items} from the manifest entry into beats[<beat_index>].audio; lead_s/tail_s exactly the minted <lead_s>/<tail_s> (0/0 unless the minting row names them); remove silent_s (2 min).
 4. Prove (1 min): `install -D <unit_file> /tmp/<instance_id>/after/<unit_file>`; run every deliverable check; write the inbox note (instance, take_sha256, manifest_entry, provenance, voice, result).
 5. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Commit touches exactly `target_files`; the JSON diff stays inside `target_paths` plus `may_create_paths`.
-- audio_checks link exit 0: exact compartments/3 shape, take/sha/duration/transcript/word items equal the manifest entry, provenance source+generator+voice present, voice == current_voice, every word inside [0, take_dur_s], real take file hashes to take_sha256; silent_s refused
+- audio_checks link exit 0: exact compartments/3 shape, take/sha/duration/transcript/word items equal the manifest entry, provenance source+generator+voice present, voice == current_voice, every word inside [0, take_dur_s], real take file hashes to take_sha256; lead_s/tail_s equal the minted plan values (default 0/0; lead 999 refused); silent_s refused
 - beat-index of beat_id equals the minted beat_index (the right beat, not any index)
 - check_all.py exit 0
 - jobs.py check exit 0 with the before/after snapshots from steps 2 and 4
@@ -86,7 +86,7 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 5. Report + git stamp
 Subject: `<instance_id> link take for <beat>`
-Trailers: `Job-Type: BEAT-AUDIO-LINK@v3` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: BEAT-AUDIO-LINK@v4` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 Report line: add trailer `Source-Sha: <take_manifest sha>` (git_schema override)
 
 ## 6. Failure

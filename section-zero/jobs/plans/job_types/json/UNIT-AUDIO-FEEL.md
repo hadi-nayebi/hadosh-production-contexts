@@ -3,7 +3,7 @@ type_id: UNIT-AUDIO-FEEL
 title: "Set the unit's pauses by ear for rhythm"
 group: json
 subgroup: audio-line
-version: 4
+version: 5
 status: draft-for-review
 kind: atomic
 children: []
@@ -74,13 +74,13 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 2. Ready + snapshot (1 min): ready-unit from ready_when (non-zero → `lifecycle: HELD` on the unlinked beat); `install -D <unit_file> /tmp/<instance_id>/before/<unit_file>`.
 3. Render (1 min): `python3 plans/core/jobs/audio_checks.py render <unit_file> --take-root <take_root> --out /tmp/<instance_id>/unit.wav`.
 4. Listen straight through (3 min; a render over 3 min is a do_not_pick case).
-5. Change pause_after_s where a beat lands too soon or drags, inside [pause_min, pause_max], last beat none; write <listen_record> seam by seam: changed with old/new/why, or kept (2 min).
+5. Change pause_after_s where a beat lands too soon or drags, inside [pause_min, pause_max], last beat none; write <listen_record> seam by seam: changed with old/new/why (at least three distinct words), or kept (2 min).
 6. Re-render with the same command, listen to the changed seams, copy render/render_sha256/render_dur_s from its printed line into <listen_record>; `install -D <unit_file> /tmp/<instance_id>/after/<unit_file>`; run every check; write the note (1 min).
 7. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Commit touches exactly `target_files`; the JSON diff stays inside `target_paths` plus `may_create_paths`.
-- audio_checks pauses exit 0: every non-last pause present, numeric and inside the A12 range, last beat none, nothing but pause_after_s changed, listen record seams match the real before/after values, every changed seam has a why, the render file re-renders to the recorded sha and duration
+- audio_checks pauses exit 0: every non-last pause present, numeric and inside the A12 range, last beat none, nothing but pause_after_s changed, listen record seams match the real before/after values, every changed seam has a why of at least three distinct words (a repeated word does not count), the render file re-renders to the recorded sha and duration
 - a no-change job passes only with every seam recorded listened-and-kept
 - check_all.py exit 0
 - jobs.py check exit 0 with the before/after snapshots
@@ -88,7 +88,7 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 5. Report + git stamp
 Subject: `<instance_id> tune pauses unit-NN`
-Trailers: `Job-Type: UNIT-AUDIO-FEEL@v4` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: UNIT-AUDIO-FEEL@v5` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

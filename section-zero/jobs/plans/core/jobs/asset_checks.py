@@ -16,7 +16,7 @@
   owner-fix D (2026-12-15), new subcommands:
   record-sha-full <record> <key> <file>                    full 64-hex sha equality (no prefix)
   record-eq <record> --equal 'k=v;k=v'                     exact value equality (no prefix match)
-  min-words <record> --words k:n,k:n                       value has at least n words
+  min-words <record> --words k:n,k:n                       value has at least n distinct words
   candidates <file> --min N [--chosen-source URL]          N distinct rejected candidates + exactly one chosen
   still-ext <image>                                        still-format + codec matches the file extension
   provenance-strict <rec> --require k,.. --licences a,..   provenance + cc version/path, pixabay/mixkit pages,
@@ -302,8 +302,12 @@ def min_words(record, specs):
     if not os.path.isfile(record): return False, f"missing {record}"
     v = _vals(record)
     for k, n in specs:
-        if len(v.get(k, "").split()) < n: return False, f"{k} {v.get(k, '')!r} has fewer than {n} words"
-    return True, "word minimums ok"
+        # Noema IMG-FIND r6 d6: 'banana banana banana banana' passed a 4-word minimum; count distinct words
+        if distinct_words(v.get(k, "")) < n: return False, f"{k} {v.get(k, '')!r} has fewer than {n} distinct words"
+    return True, "distinct-word minimums ok"
+
+def distinct_words(t):
+    return len({w.lower() for w in re.findall(r"[A-Za-z0-9][A-Za-z0-9'.-]*", str(t))})
 
 def candidates(path, n, chosen_source=None):
     # Noema IMG-FIND r5 d8: three identical 'candidate: x reject: y' lines passed.
@@ -398,6 +402,15 @@ def edit_record_strict(record, clip, source, source_dur=None, sw=None, sh=None, 
     if not ((to and abs(float(to[0]) - o) < 0.001) or (tt and abs(float(tt[0]) - (o - i)) < 0.001)):
         return False, "ffmpeg_cmd -to/-t does not match out_s"
     vf = ",".join(after("-vf") + after("-filter:v") + after("-filter_complex"))
+    # Noema VID-EDIT r5 d7/d8: eq=brightness passed strict + segment-match; the type allows crop and scale only.
+    for flag in ("-filter_complex", "-lavfi", "-af", "-filter:a", "-vf:0", "-filter"):
+        if after(flag): return False, f"ffmpeg_cmd uses {flag} (only -vf crop/scale allowed)"
+    for f in re.split(r"[,;]", vf):
+        f = re.sub(r"\[[^\]]*\]", "", f).strip()
+        if f and f.split("=", 1)[0].strip() not in ("crop", "scale"):
+            return False, f"ffmpeg_cmd filter {f!r} not allowed (crop and scale only)"
+    names = [re.sub(r"\[[^\]]*\]", "", f).strip().split("=", 1)[0] for f in re.split(r"[,;]", vf) if f.strip()]
+    if names.count("crop") > 1 or names.count("scale") > 1: return False, "ffmpeg_cmd repeats crop or scale"
     if re.search(r"setpts|minterpolate|fps=|framerate|tblend|loop|reverse", vf) or after("-r") or after("-itsscale"):
         return False, "ffmpeg_cmd changes speed/frames (timing belongs in JSON)"
     if crop != "none" and f"crop={crop}" not in vf: return False, f"ffmpeg_cmd has no crop={crop}"
@@ -516,7 +529,7 @@ def note(path, instance, keys, words=None):
         x = v.get(k, "").strip()
         if not x or x.lower() in ("null", "none", "todo", "tbd", "?", "x"): return False, f"note key {k} empty"
     for k, n in (words or []):
-        if len(v.get(k, "").split()) < n: return False, f"note {k} has fewer than {n} words"
+        if distinct_words(v.get(k, "")) < n: return False, f"note {k} has fewer than {n} distinct words"
     return True, f"note names {instance} with {len(keys)} keys"
 
 def selftest_fixd(t, d):
@@ -580,6 +593,24 @@ def selftest_fixd(t, d):
     t(not edit_record_strict(er, legit, src, 10, 640, 360)[0], "fixD: fake crop + trust-me command refused")
     open(er, "w").write("in_s: 4\nout_s: 7\ncrop: none\nscale: 640x360\nffmpeg_cmd: ffmpeg -ss 4 -i src.mp4 -t 3 -vf setpts=0.5*PTS,scale=640:360 legit.mp4\n")
     t(not edit_record_strict(er, legit, src, 10, 640, 360)[0], "fixD: setpts in the recorded command refused")
+    # Noema VID-EDIT r5 d7/d8: vf allowlist crop/scale only
+    open(er, "w").write("in_s: 4\nout_s: 7\ncrop: none\nscale: 640x360\nffmpeg_cmd: ffmpeg -ss 4 -i src.mp4 -t 3 -vf eq=brightness=0.05,scale=640:360 -an legit.mp4\n")
+    t(not edit_record_strict(er, legit, src, 10, 640, 360)[0], "fixE: eq=brightness in the recorded command refused (Noema VID-EDIT r5 d7)")
+    open(er, "w").write("in_s: 4\nout_s: 7\ncrop: none\nscale: 640x360\nffmpeg_cmd: ffmpeg -ss 4 -i src.mp4 -t 3 -vf scale=640:360 -filter_complex hflip -an legit.mp4\n")
+    t(not edit_record_strict(er, legit, src, 10, 640, 360)[0], "fixE: -filter_complex refused")
+    open(er, "w").write("in_s: 4\nout_s: 7\ncrop: none\nscale: 640x360\nffmpeg_cmd: ffmpeg -ss 4 -i src.mp4 -t 3 -vf scale=640:360,scale=640:360 -an legit.mp4\n")
+    t(not edit_record_strict(er, legit, src, 10, 640, 360)[0], "fixE: repeated scale refused")
+    open(er, "w").write("in_s: 4\nout_s: 7\ncrop: 600:340:10:10\nscale: 640x360\nffmpeg_cmd: ffmpeg -ss 4 -i src.mp4 -t 3 -vf crop=600:340:10:10,scale=640:360 -an legit.mp4\n")
+    t(edit_record_strict(er, legit, src, 10, 640, 360)[0], "fixE: crop + scale command accepted")
+    open(er, "w").write("in_s: 4\nout_s: 7\ncrop: none\nscale: 640x360\nffmpeg_cmd: ffmpeg -ss 4 -i src.mp4 -t 3 -vf scale=640:360 -an legit.mp4\n")
+    # Noema IMG-FIND r6 d6: distinct words
+    r6 = os.path.join(d, "fd6.yaml"); open(r6, "w").write("fit: banana banana banana banana\nlicence_proof: banana banana banana banana\n")
+    t(not min_words(r6, [("fit", 4)])[0], "fixE: fit 'banana x4' refused by distinct-word min-words (Noema IMG-FIND r6 d6)")
+    t(not min_words(r6, [("licence_proof", 4)])[0], "fixE: licence_proof 'banana x4' refused")
+    nt = os.path.join(d, "n6.md"); open(nt, "w").write("instance: I1\nresult: ok ok ok ok\nnext: ASSET-REGISTER\n")
+    t(not note(nt, "I1", ["result", "next"], [("result", 3)])[0], "fixE: note result 'ok ok ok ok' refused (distinct words)")
+    open(nt, "w").write("instance: I1\nresult: clip cut and registered\nnext: ASSET-REGISTER\n")
+    t(note(nt, "I1", ["result", "next"], [("result", 3)])[0], "fixE: note with real result accepted")
     two = os.path.join(d, "two.mkv")
     subprocess.run(["ffmpeg", "-v", "error", "-i", legit, "-i", legit, "-map", "0:v", "-map", "1:v", "-c", "copy", two], check=True)
     t(streams(legit, 1, 0, 0)[0], "fixD: one video, no audio accepted")

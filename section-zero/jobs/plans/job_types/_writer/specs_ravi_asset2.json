@@ -13,14 +13,14 @@
    "sfx",
    "find"
   ],
-  "ready": "an asset plan row of medium audio, role sfx exists with its beat and anchor word cited AND the audio standards carry sfx_max_seconds and found_provenance_keys",
+  "ready": "ASSET-PLAN instance DONE at the pinned plan sha with a row medium audio, role sfx citing beat and anchor word AND audio standards carry sfx_min_seconds, sfx_max_seconds and found_provenance_keys",
   "nopick": "standard missing (STOP); a registered approved sfx already fills this row (reuse); the cue is not cited to a beat",
   "inputs": [
    "asset plan row",
    "audio standards{}"
   ],
   "output": "one short sfx file plus provenance (source, author, licence name/URL/proof, fit) under the video assets folder; the beat link itself is a JSON job, not this one",
-  "est": 8,
+  "est": 10,
   "review": "every deliverable command exits 0 (duration, signal, loudness, provenance with licence allow-list and host); then a non-maker opens licence_url and confirms it permits this use, and judges fit to the plan row's mood; licence unclear = REJECTED",
   "fs": "film",
   "std": [
@@ -32,14 +32,14 @@
   "fill": [
    "scope.asset",
    "scope.beat",
-   "target_files=[<sfx_file>, <provenance_file>]",
+   "target_files=[<sfx_file>, <provenance_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
    "resolve={sfx_file=<video assets dir>/audio/sfx/<asset_id>.<ext>, provenance_file=<video assets dir>/audio/sfx/<asset_id>.provenance.yaml, sfx_max_seconds=standards.audio.sfx_max_seconds, found_provenance_keys=standards.structure.found_provenance_keys, audio_min_mean_db=standards.audio.audio_min_mean_db, licence_allow=standards.structure.licence_allow, found_lufs_min=standards.audio.found_audio_lufs[0], found_lufs_max=standards.audio.found_audio_lufs[1], found_audio_tp_max=standards.audio.found_audio_tp_max, lead_inbox}"
   ],
   "deliv": [
    {
     "kind": "file",
     "path": "<sfx_file>",
-    "check": "python3 plans/core/jobs/asset_checks.py duration <sfx_file> --max <sfx_max_seconds>"
+    "check": "python3 plans/core/jobs/asset_checks.py duration <sfx_file> --min <sfx_min_seconds> --max <sfx_max_seconds>"
    },
    {
     "kind": "file",
@@ -59,7 +59,7 @@
    {
     "kind": "hq_note",
     "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
-    "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require asset,beat,anchor,result --words result:3"
    }
   ],
   "start": "One cue, one file. Sound effects are sparse by standard; if the plan row looks like a second cue on the same beat, check the standards before finding anything.",
@@ -70,7 +70,7 @@
   ],
   "steps": [
    "Search licensed libraries for 3 candidates (4 min).",
-   "Pick one, trim silence, write provenance (3 min).",
+   "Pick one, trim leading silence and prove it with the duration bounds, write provenance (3 min).",
    "Run every deliverable check (duration, signal, loudness, provenance); hand to ASSET-REGISTER (1 min)."
   ],
   "done": [
@@ -83,7 +83,7 @@
   "fail": [
    "No clearly licensed candidate in the time box: SUBMIT the candidates and why each failed, never a doubtful file."
   ],
-  "version": 5
+  "version": 6
  },
  {
   "id": "AUD-EAR-VERDICT",
@@ -108,7 +108,7 @@
    "audio + transcript standards{}"
   ],
   "output": "one verdict file: verdict keep|swap, the timestamp and words of any problem, and for swap the exact one-swap fix type (AUD-VOICE-TAKE or AUD-EDIT); nothing downstream ever waits on it",
-  "est": 8,
+  "est": 10,
   "review": "the deterministic verdict check passes; a swap is accepted only with a timestamp inside the take, problem words and a named fix type",
   "fs": "film",
   "std": [
@@ -127,12 +127,12 @@
    {
     "kind": "file",
     "path": "<verdict_file>",
-    "check": "bash -c \"f=<verdict_file>; test \\\"$(grep -c '^verdict:' $f)\\\" = 1 && grep -q '^take_sha: <take_sha>$' $f && { grep -q '^verdict: keep$' $f && ! grep -q '^fix_type:' $f; } || { grep -q '^verdict: swap$' $f && grep -Eq '^fix_type: (AUD-VOICE-TAKE|AUD-EDIT)$' $f && grep -Eq '^problem: .+' $f && t=$(sed -n 's/^timestamp_s: //p' $f) && awk -v t=$t -v d=<take_duration_s> 'BEGIN{exit !(t>=0 && t<=d)}'; }\""
+    "check": "bash -c \"f=<verdict_file>; test \\\"$(grep -c '^verdict:' $f)\\\" = 1 && grep -q '^take_sha: <take_sha>$' $f && { { grep -q '^verdict: keep$' $f && ! grep -q '^fix_type:' $f; } || { grep -q '^verdict: swap$' $f && grep -Eq '^fix_type: (AUD-VOICE-TAKE|AUD-EDIT)$' $f && grep -Eq '^problem: .+' $f && t=$(sed -n 's/^timestamp_s: //p' $f) && awk -v t=$t -v d=<take_duration_s> 'BEGIN{exit !(t>=0 && t<=d)}'; }; }\""
    },
    {
     "kind": "hq_note",
     "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
-    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"
+    "check": "bash -c \"grep -qw '<instance_id>' plans/hq/<lead_inbox>/<instance_id>-submit.md && grep -qwE 'keep|swap' plans/hq/<lead_inbox>/<instance_id>-submit.md\""
    }
   ],
   "start": "Hadi's ear is never a gate: this runs only at the final run, and any problem is one atomic swap. Listen once at normal speed with the words in front of you.",
@@ -142,7 +142,8 @@
   ],
   "steps": [
    "Confirm the claimer is not the take maker; listen once with the words; note any timestamp where it is wrong (5 min).",
-   "Write the verdict: exactly one verdict line; swap adds timestamp_s, problem words and fix type (3 min)."
+   "Write the verdict: exactly one verdict line; swap adds timestamp_s, problem words and fix type (3 min).",
+   "Non-maker gate: listener claimed_by differs from take maker_run in source; equal refuses at claim (record both in the note)."
   ],
   "done": [
    "exactly one verdict line, keep or swap, naming the take sha",
@@ -153,7 +154,7 @@
   "fail": [
    "Take missing or not the final one: HELD on that take; never judge a draft take."
   ],
-  "version": 2
+  "version": 3
  },
  {
   "id": "IMG-GENERATE",
@@ -178,7 +179,7 @@
   ],
   "output": "one image file at least render-frame size plus provenance (prompt, model, seed or id, plan row, panel cite) under the video assets folder",
   "est": 14,
-  "review": "every asset_check passes; a non-maker puts the image beside its PDF panel, scores it out of 10 with a one-line critique, and the image is attached to any report at whatever score; below 8 the reviewer rejects and the job redoes with the critique (three tries, then escalate)",
+  "review": "every asset_check passes; a non-maker puts the image beside its PDF panel, scores it out of 10 with a one-line critique, and the image is attached to any report at whatever score; below 8 the reviewer rejects and the job redoes with the critique (three tries, then escalate) Reviewer proves the recorded prompt was the prompt sent and the subject matches panel_cite.",
   "fs": "film",
   "std": [
    "visual"
@@ -189,7 +190,7 @@
    "scope.asset",
    "scope.scene",
    "target_files=[<image_file>, <provenance_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
-   "resolve={image_file=<video assets dir>/images/<asset_id>.png, provenance_file=<video assets dir>/images/<asset_id>.provenance.yaml, image_min_w=standards.visual.image_min_px[0], image_min_h=standards.visual.image_min_px[1], image_provenance_keys=standards.visual.image_provenance_keys, image_min_std=standards.visual.image_min_std, prompt_diff=<provenance_file>, stable_prompt_file, lead_inbox}"
+   "resolve={image_file=<video assets dir>/images/<asset_id>.png, provenance_file=<video assets dir>/images/<asset_id>.provenance.yaml, image_min_w=standards.visual.image_min_px[0], image_min_h=standards.visual.image_min_px[1], image_provenance_keys=standards.visual.image_provenance_keys, image_min_std=standards.visual.image_min_std, plan_row, panel_cite, content_words, stable_prompt_file, lead_inbox}"
   ],
   "deliv": [
    {
@@ -225,7 +226,12 @@
    {
     "kind": "hq_note",
     "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
-    "check": "bash -c \"grep -q '[^[:space:]]' plans/hq/<lead_inbox>/<instance_id>-submit.md\""
+    "check": "bash -c \"grep -qw '<instance_id>' plans/hq/<lead_inbox>/<instance_id>-submit.md && grep -qw '<asset_id>' plans/hq/<lead_inbox>/<instance_id>-submit.md\""
+   },
+   {
+    "kind": "file",
+    "path": "<provenance_file>",
+    "check": "bash -c \"for w in <content_words>; do grep -qiw \\\"$w\\\" <provenance_file> || exit 1; done\""
    }
   ],
   "start": "One stable prompt per style; change only the content words for this row. A flat image never stands in for 3D geometry.",
@@ -249,6 +255,7 @@
   "fail": [
    "Three tries miss the panel: ESCALATE with the best try, its honest score and critique; never submit below 8."
   ],
-  "version": 5
+  "version": 6,
+  "nojson": true
  }
 ]

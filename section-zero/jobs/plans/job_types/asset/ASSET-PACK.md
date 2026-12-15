@@ -3,7 +3,7 @@ type_id: ASSET-PACK
 title: "Composite: produce and register every planned asset for one unit"
 group: asset
 subgroup: pack
-version: 4
+version: 5
 status: draft-for-review
 kind: composite
 children: ["ASSET-REGISTER", "ASSET-PACK-REVIEW", "AUD-MUSIC-FIND", "AUD-SFX-FIND", "AUD-EDIT", "IMG-GENERATE", "IMG-EDIT", "IMG-FIND", "VID-BLENDER-RENDER", "VID-FIND", "VID-EDIT", "BL-MODEL", "BL-MATERIAL", "BL-LIGHT-CAMERA", "BL-ANIMATE", "BL-STILL", "MG-ELEMENT", "MG-LABEL", "MG-RIG", "MG-EFFECT", "DATA-FIND"]
@@ -27,7 +27,7 @@ standards_groups: ["visual", "audio", "structure"]
 instance_fill: ["scope.unit", "source=[asset plan @sha, asset registry @sha, final PDF @sha]", "target_files=[plans/job_instances/<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "resolve={unit, asset_plan, asset_registry, lead_inbox, plan_sha, final_pdf_sha}"]
 info_flow: "PDF->assets"
 compartment: unit
-deliverables: [{"kind": "file", "path": "plans/job_instances/<instance_id>.md", "check": "python3 plans/core/jobs/composite_check.py asset-children --instance <instance_id> --unit <unit> --plan <asset_plan>"}, {"kind": "file", "path": "<asset_registry>", "check": "python3 plans/core/jobs/composite_check.py coverage --plan <asset_plan> --registry <asset_registry> --unit <unit> --pdf-sha <final_pdf_sha> --plan-sha <plan_sha>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/composite_check.py asset-note --note plans/hq/<lead_inbox>/<instance_id>-submit.md --unit <unit> --plan <asset_plan> --plan-sha <plan_sha>"}]
+deliverables: [{"kind": "file", "path": "plans/job_instances/<instance_id>.md", "check": "python3 plans/core/jobs/composite_check.py asset-children --instance <instance_id> --unit <unit> --plan <asset_plan> --type-file plans/job_types/asset/ASSET-PACK.md"}, {"kind": "file", "path": "<asset_registry>", "check": "python3 plans/core/jobs/composite_check.py coverage --plan <asset_plan> --registry <asset_registry> --unit <unit> --pdf-sha <final_pdf_sha> --plan-sha <plan_sha>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/composite_check.py asset-note --note plans/hq/<lead_inbox>/<instance_id>-submit.md --unit <unit> --plan <asset_plan> --plan-sha <plan_sha>"}, {"kind": "file", "path": "plans/job_instances/<instance_id>.md", "check": "python3 plans/core/jobs/composite_check.py one-open --type ASSET-PACK --unit <unit> --instance <instance_id>"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -68,25 +68,26 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 1. the asset plan rows and their producers (plan_check.py shape: id, medium, role, cite, producer XOR reuse)
 2. the asset registry shape: entries {id, status, unit, pdf_sha, asset_sha256}; reuse entries carry reuse_approved_for [plan_sha] when approved for this plan
 3. standards groups visual/audio/structure (V8 image size, A5 music length, S4 licences) as injected; approved means status approved in the registry, never a boolean
-4. open instances for this unit; claim-time composite_check.py one-open --type ASSET-PACK --unit <unit> --instance <instance_id> must exit 0
+4. open instances for this unit; claim-time composite_check.py one-open --type ASSET-PACK --unit <unit> --instance <instance_id> must exit 0 (an instance with an empty lifecycle counts as open)
 
 ## 3. Steps (stamp each step's start time in the job file)
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
-2. Mint one producing child per non-reuse row (at most 12 rows), objective naming plan_row: <id>, inputs named; Blender chains model -> material -> light-camera -> animate/still in that order (2 min).
+2. Mint one producing child per non-reuse row (at most 12 rows, unique ids; a producer outside the children list stops the pack: HELD on ASSET-PLAN), objective naming plan_row: <id>, inputs named; Blender chains model -> material -> light-camera -> animate/still in that order (2 min).
 3. Wait HELD between batched visits (at most 3, excluded from the kill clock): mint ASSET-REGISTER (objective plan_row: <id>) for every asset landed since the last visit, never one visit per asset (3 min).
 4. When every register is DONE, mint ASSET-PACK-REVIEW; after it is DONE run both composite checks and close (2 min).
 5. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Commit touches exactly `target_files`; the JSON diff stays inside `target_paths`; no key added or removed.
-- child set equals the plan-derived set exactly: one producer + one ASSET-REGISTER per non-reuse row, one ASSET-PACK-REVIEW DONE last by done_at; CANCELLED/INVALIDATED refused unless a named redo is DONE; extras refused (composite_check.py asset-children)
-- plan non-empty, plan file sha256 equals plan_sha, plan pdf_sha equals final_pdf_sha; every row registry-approved bound to this unit + final PDF sha + asset_sha256; reuse approved for this unit/plan, not merely somewhere (composite_check.py coverage)
-- submit note names unit, coverage N/N and plan_sha256; whitespace-only refused
+- child set equals the plan-derived set exactly: every plan producer is a type in this type's children list (a composite or PDF type as producer is refused), one producer + one ASSET-REGISTER per non-reuse row, one ASSET-PACK-REVIEW DONE strictly after every other child by done_at (a tie fails); CANCELLED/INVALIDATED refused unless a named redo is DONE; extras refused (composite_check.py asset-children)
+- plan non-empty, at most 12 rows, unique row ids, plan file sha256 equals plan_sha, plan pdf_sha equals final_pdf_sha; every row registry-approved bound to this unit + final PDF sha + asset_sha256; reuse approved for this unit/plan, not merely somewhere (composite_check.py coverage)
+- submit note carries the whole lines unit: <unit>, coverage: N/N and plan_sha256: <plan_sha> (unit: 70 or 2/20 refused); whitespace-only refused
+- one-open re-proved at close: no other ASSET-PACK for this unit open, including a half-minted one with an empty lifecycle
 - superseded assets left registered; retirement only via AB-RETIRE
 
 ## 5. Report + git stamp
 Subject: `<instance_id> unit asset pack complete`
-Trailers: `Job-Type: ASSET-PACK@v4` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: ASSET-PACK@v5` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

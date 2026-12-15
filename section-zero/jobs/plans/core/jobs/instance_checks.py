@@ -66,7 +66,7 @@ def skey(fm):
     return (fm.get('type_id'), json.dumps({'scope': fm.get('scope') or {}, 'source': fm.get('source') or []}, sort_keys=True, default=str))
 
 
-def close(parent, expect, terminal=None, optional=()):
+def close(parent, expect, terminal=None, optional=(), counts=None):
     kids, errs = kids_of(parent), []
     if not kids: return [f'{parent}: no children']
     types = {k.get('type_id') for k in kids}
@@ -85,6 +85,8 @@ def close(parent, expect, terminal=None, optional=()):
             r = m.get('review') or {}
             if not r.get('by') or r.get('by') == m.get('claimed_by'):
                 errs.append(f'{m["instance_id"]}: no review by a non-maker (review.by={r.get("by")!r}, maker={m.get("claimed_by")!r})')
+            if r.get('run') and m.get('maker_run') and r.get('run') == m.get('maker_run'):
+                errs.append(f'{m["instance_id"]}: review run {r.get("run")!r} is the maker run')
     if terminal:
         tg = [g for g in groups if g[0] == terminal]
         if len(tg) != 1: errs.append(f'terminal {terminal}: {len(tg)} groups, want exactly 1')
@@ -93,8 +95,11 @@ def close(parent, expect, terminal=None, optional=()):
         others = [k for k in fin if k.get('type_id') != terminal]
         if term and others:
             tdone = str(term[0].get('done_at') or '')
-            late = [k['instance_id'] for k in others if str(k.get('done_at') or '') > tdone or not k.get('done_at')]
-            if late or not tdone: errs.append(f'terminal {terminal} finished before {late or "(no done_at)"}')
+            late = [k['instance_id'] for k in others if str(k.get('done_at') or '') >= tdone or not k.get('done_at')]
+            if late or not tdone: errs.append(f'terminal {terminal} not strictly after {late or "(no done_at)"}')
+    for t, n in (counts or {}).items():
+        got = len({sc for (tt, sc) in groups if tt == t})
+        if got != n: errs.append(f'{t}: {got} child groups, want {n} (one per scene/beat in the pinned source)')
     return errs
 
 
@@ -207,6 +212,13 @@ def selftest():
     ok += bad(one_open, 'S2', ['scope.unit', 'source']); ok += good(one_open, 'S3', ['scope.unit', 'source'])
     W('J1', type_id='BEAT-TEXT-FILL', scope={'unit': 'u1'}, claimed_by='scorer', target_files=['u.json'], lifecycle='DONE')
     ok += bad(not_maker, 'scorer', 'u1', True); ok += good(not_maker, 'other', 'u1', True); ok += good(not_maker, 'scorer', 'u2', True)
+    # UNIT-JSON r2 plants: counts, terminal tie, review maker_run
+    ok += bad(close, 'P', ['A', 'B', 'FIN'], 'FIN', (), {'A': 2})  # one A group, want 2 (per scene/beat)
+    ok += good(close, 'P', ['A', 'B', 'FIN'], 'FIN', (), {'A': 1, 'B': 1})
+    W('c3', type_id='FIN', parent_instance='P', scope={'unit': 'u1'}, lifecycle='DONE', claimed_by='w3', review=R(), done_at='2026-01-01T02:00:00')
+    ok += bad(close, 'P', ['A', 'B', 'FIN'], 'FIN')  # terminal tied with B
+    W('c3', type_id='FIN', parent_instance='P', scope={'unit': 'u1'}, lifecycle='DONE', claimed_by='w3', maker_run='run9', review={'by': 'rev', 'run': 'run9'}, done_at='2026-01-01T03:00:00')
+    ok += bad(close, 'P', ['A', 'B', 'FIN'], 'FIN')  # review by maker run, different name
     shutil.rmtree(d); print(f'instance_checks selftest PASS {ok}/{ok}')
 
 
@@ -219,7 +231,7 @@ def main(a):
     try:
         if c == 'selftest': selftest(); return 0
         lst = lambda n: [x for x in (arg(a, n, '') or '').split(',') if x]
-        if c == 'close': e = close(a[1], lst('--expect-types'), arg(a, '--terminal'), lst('--optional'))
+        if c == 'close': e = close(a[1], lst('--expect-types'), arg(a, '--terminal'), lst('--optional'), {k: int(v) for k, v in (x.split(':') for x in lst('--counts'))})
         elif c == 'missing': e = missing(a[1], lst('--expect-types'))
         elif c == 'approval': e = approval(a[1], arg(a, '--parent'), arg(a, '--terminal', 'UNIT-FINAL100'))
         elif c == 'one-open': e = one_open(a[1], lst('--key'))

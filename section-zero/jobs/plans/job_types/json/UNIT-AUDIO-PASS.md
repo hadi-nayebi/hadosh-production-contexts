@@ -3,33 +3,33 @@ type_id: UNIT-AUDIO-PASS
 title: "Own one unit's audio line to an audio-only unit"
 group: json
 subgroup: audio-line
-version: 2
+version: 3
 status: draft-for-review
 kind: composite
 children: ["BEAT-TEXT-FILL", "BEAT-AUDIO-LINK", "UNIT-AUDIO-FEEL", "JSON-CHECK"]
-owner: main
+owner: lead
 default_lane: builder
-side_chats: ["builder"]  # role; each lead's lanes.yaml maps roles to its own side chats
+side_chats: ["builder"]
 filter_tags: ["json", "audio-line", "unit", "composite", "transcript-ready"]
-ready_when: "unit beats created and transcript locked"
+ready_when: "BEAT-CREATE DONE for this scope.video,scope.unit at the pinned unit sha AND transcript locked (TX instance DONE at sha in source) AND no other UNIT-AUDIO-PASS live or DONE for this video+unit (instance_checks one-open --key scope.video,scope.unit refuses)"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
-do_not_pick_when: "children still open"
-inputs: ["unit file with beat containers"]
-output: "a playable audio-only unit (text, takes, onsets, pauses) staged"
-estimated_minutes: 6
+do_not_pick_when: "transcript not locked; another UNIT-AUDIO-PASS live or DONE for this video+unit; unit already approval stage 100"
+inputs: ["unit file @sha with beat containers (BEAT-CREATE)", "locked transcript @sha", "video + unit standards{} @sha"]
+output: "audio line complete: every beat text-filled and audio-linked, pauses felt, JSON-CHECK green, /unit/audio_line_status = done; staging/playable is LIVE-PROMOTE's promise, not this type's"
+estimated_minutes: 7
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: "non-maker"
-review_method: "python3 plans/core/jobs/jobs.py children <instance_id> --all-done and python3 plans/core/compartments/check_all.py --config <video_config> both exit 0, then a non-maker plays the unit end to end and records yes/no"
+review_method: "python3 plans/core/jobs/instance_checks.py close <instance_id> --expect-types BEAT-TEXT-FILL,BEAT-AUDIO-LINK,UNIT-AUDIO-FEEL,JSON-CHECK --counts BEAT-TEXT-FILL:<beat_count>,BEAT-AUDIO-LINK:<beat_count> exits 0 and check_all exits 0, then a non-maker plays the unit end to end and records yes/no"
 film_or_system: film
 skills_to_load: []
 standards_groups: ["audio", "structure"]
-instance_fill: ["scope.unit", "target_files=[unit-NN.json]", "target_paths=[/unit/audio_line_status]  # parent writes only its own status; beat paths belong to the children", "depends_on_instances=<all children>", "resolve={video config, unit file, video json, lead inbox, beat map list, and every index token}"]
+instance_fill: ["scope.video, scope.unit", "source=[unit file @sha, locked transcript @sha, standards @sha]", "target_files=[<unit_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md] plus child instance files minted at claim", "target_paths=[/unit/audio_line_status] (parent writes only its own status; beat paths belong to children)", "may_create_paths=[/unit/audio_line_status]", "resolve={video_config, unit_file, lead_inbox, beat_count}"]
 info_flow: "assets->JSON"
 compartment: unit
-deliverables: [{kind: json_path, path: "<unit_file>#/unit/audio_line_status", check: "python3 plans/core/jobs/jobs.py children <instance_id> --all-done"}, {kind: file, path: "<unit_file>", check: "python3 plans/core/compartments/check_all.py --config <video_config>"}, {kind: hq_note, path: "plans/hq/<lead_inbox>/<instance_id>-submit.md", check: "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "children", "path": "plans/job_instances/<instance_id>.md", "check": "python3 plans/core/jobs/instance_checks.py close <instance_id> --expect-types BEAT-TEXT-FILL,BEAT-AUDIO-LINK,UNIT-AUDIO-FEEL,JSON-CHECK --counts BEAT-TEXT-FILL:<beat_count>,BEAT-AUDIO-LINK:<beat_count>"}, {"kind": "json_path", "path": "<unit_file>#/unit/audio_line_status", "check": "python3 plans/core/jobs/json_checks.py eq <unit_file> /unit/audio_line_status done"}, {"kind": "file", "path": "<unit_file>", "check": "python3 plans/core/compartments/check_all.py --config <video_config>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require audio_line_status,result --words result:3"}]
 hadi_verdict: false
-git_schema: {submit: {after: every_child_DONE, refuses: [child_paths_written]}}  # composite: writes only its own /audio_line_status
+git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
 reviewed_by: ""
 # ----- instance fields (empty in the type) -----
@@ -49,6 +49,9 @@ redo_of: ""
 deadline: ""
 claimed_by: ""
 claimed_at: ""
+maker_run: ""
+held_since: ""
+held_minutes: 0
 done_at: ""
 own_minutes: ""
 attempts: 0
@@ -57,31 +60,34 @@ attempts: 0
 # UNIT-AUDIO-PASS — Own one unit's audio line to an audio-only unit
 
 ## 1. Start
-Parent for one unit's audio line. Creates the children at transcript lock and closes when all are DONE. Own work is only the wrap-up.
+Parent for one unit's audio line. This parent mints the children at claim (OPS-INSTANCE-CREATE is the minter of record for later gap children); own work is only minting and wrap-up. Children carry scope.video,scope.unit,scope.beat so close counts are per beat.
 
 If any `source` path is missing or its sha differs: do not start; set `lifecycle: HELD`, `held_on: <exact input>`, seal a BLOCKED note, take other claimable work.
 
 ## 2. Context gathering (before any change)
-1. children's instance files and their review verdicts
-2. unit-NN.json at head
+1. unit file beats[] at the pinned sha (beat_count)
+2. locked transcript
+3. injected standards audio, structure
 
 ## 3. Steps (stamp each step's start time in the job file)
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
-2. Confirm every child is DONE with a review yes (2 min).
-3. Stage the unit via stage_writer and confirm the staging head plays it (3 min).
-4. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
+2. Mint children (2 min): BEAT-TEXT-FILL and BEAT-AUDIO-LINK one per beat id, UNIT-AUDIO-FEEL, JSON-CHECK, parent_instance = this instance, dependency order text -> link -> feel -> check; instance_checks missing --expect-types BEAT-TEXT-FILL,BEAT-AUDIO-LINK,UNIT-AUDIO-FEEL,JSON-CHECK exits 0.
+3. Wait HELD on children (0 own min): held_on names the open children; held time leaves the kill clock.
+4. Close (3 min): instance_checks close with --counts per beat exits 0, check_all exits 0, write /unit/audio_line_status = done (the only parent write), note via asset_checks.
+5. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
-- Commit touches exactly `target_files`; the JSON diff stays inside `target_paths`; no key added or removed.
-- all children DONE
-- staging head contains the unit sha
-- player loads the unit
+- Commit touches exactly target_files; JSON diff inside /unit/audio_line_status only.
+- close counts prove one BEAT-TEXT-FILL and one BEAT-AUDIO-LINK group per beat, all finished with non-maker review
+- audio_line_status equals done by json_checks eq
+- hq note passes asset_checks note --instance
 
 ## 5. Report + git stamp
-Subject: `<instance_id> audio line done unit-NN`
-Trailers: `Job-Type: UNIT-AUDIO-PASS@v2` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Subject: `<instance_id> audio line done`
+Trailers: `Job-Type: UNIT-AUDIO-PASS@v3` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.
 - Kill at 20 min from claim: stop, never merge partial work; OPS-QUEUE-REPAIR finds the step and cause, something changes, then reactivate (never unchanged). Killed twice → ESCALATED.
 - Review no → REJECTED, `<id>-R` for a different worker. Second failure → ESCALATED (type vs input).
+- A child REJECTED twice: ESCALATED, parent stays HELD naming the child.

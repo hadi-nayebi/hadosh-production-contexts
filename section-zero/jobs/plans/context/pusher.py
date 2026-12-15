@@ -457,6 +457,7 @@ def parse_msg(m):
 FUTURE_REFUSED = []  # row 10618: job files skipped by plan_batch's future-stamp gate this cycle
 REVIEW_REFUSED = []  # row 47437-R: done flips skipped by plan_batch's review-claim gate this cycle
 INBOX_REFUSED = []  # row 60084: inbox files skipped by plan_batch's create-only gate this cycle
+RESURRECTED_REMOVED = []  # DELETE-LANDING-1250: sync-resurrected queued deletions removed again + landed
 DELETES_REFUSED = []  # DELETE-QUEUE: queued deletions skipped this cycle (recreated locally / also queued with content), named in the cycle log
 INBOX_RE = re.compile(r'^hq/inbox_(?:ravi|noema)/[^/]+\.md$')
 
@@ -528,13 +529,17 @@ def selftest_delete():
             os.makedirs(L + 'job_types/tldr')
             open(L + 'keep.md', 'w').write('# keep v2\n')
             open(L + 'recreated.md', 'w').write('# back\n')
+            # DELETE-LANDING-1250 planted: rm + queue, then a sync pull-down wrote the
+            # branch bytes back before this cycle (the 12:42 -> 12:45 sequence)
+            open(L + 'job_types/tldr/TLDR-LANE.md', 'w').write('# lane draft\n')
             # job_types/tldr/TLDR-MAIN.md and gone.md stay missing locally
             rem = {PRE + 'keep.md': blob_sha(b'# keep v1\n'),
                    PRE + 'job_types/tldr/TLDR-MAIN.md': blob_sha(b'# draft\nline2\n'),
-                   PRE + 'recreated.md': blob_sha(b'# old\n')}
+                   PRE + 'recreated.md': blob_sha(b'# old\n'),
+                   PRE + 'job_types/tldr/TLDR-LANE.md': blob_sha(b'# lane draft\n')}
             groups = [('PLANTED-DELETE',
                        {'msgs': ['report/done: planted'], 'author': 'ravi', 'entries': [],
-                        'deletes': ['job_types/tldr/TLDR-MAIN.md', 'recreated.md', 'gone.md', 'keep.md']},
+                        'deletes': ['job_types/tldr/TLDR-MAIN.md', 'job_types/tldr/TLDR-LANE.md', 'recreated.md', 'gone.md', 'keep.md']},
                        ['keep.md'])]
             items, ledger, (ta, td), _ = plan_batch(groups, [], rem)
             calls = []
@@ -550,7 +555,11 @@ def selftest_delete():
                   and del_entry.get('sha') is None and 'content' not in del_entry
                   and items.get(PRE + 'keep.md') == '# keep v2\n'
                   and PRE + 'recreated.md' not in items and PRE + 'gone.md' not in items
-                  and ledger and ledger[0]['deletes'] == ['job_types/tldr/TLDR-MAIN.md']
+                  and items.get(PRE + 'job_types/tldr/TLDR-LANE.md', 'x') is None
+                  and tree_entries.get(PRE + 'job_types/tldr/TLDR-LANE.md', {}).get('sha', 'x') is None
+                  and not os.path.exists(L + 'job_types/tldr/TLDR-LANE.md')
+                  and RESURRECTED_REMOVED == ['job_types/tldr/TLDR-LANE.md']
+                  and ledger and ledger[0]['deletes'] == ['job_types/tldr/TLDR-LANE.md', 'job_types/tldr/TLDR-MAIN.md']
                   and any('recreated.md' in r for r in DELETES_REFUSED)
                   and any('keep.md' in r for r in DELETES_REFUSED))
             print('pusher delete selftest', 'PASS' if ok else
@@ -575,7 +584,7 @@ def plan_batch(groups, sweep, rem):
     enqueued) is re-checked here and skipped, never landed; the rest of the
     batch still pushes. Skipped files are named in FUTURE_REFUSED for the log."""
     items, ledger, seen, ta, td, size = {}, [], set(), 0, 0, 0
-    FUTURE_REFUSED.clear(); REVIEW_REFUSED.clear(); INBOX_REFUSED.clear(); DELETES_REFUSED.clear()
+    FUTURE_REFUSED.clear(); REVIEW_REFUSED.clear(); INBOX_REFUSED.clear(); DELETES_REFUSED.clear(); RESURRECTED_REMOVED.clear()
     todo = list(groups)
     if sweep:
         todo.append((f'SWEEP-{now_ny():%H%M}', {'msgs': [f'sync/done: push {len(sweep)} drifted text files'],
@@ -619,7 +628,16 @@ def plan_batch(groups, sweep, rem):
             if rel in content_rels:
                 DELETES_REFUSED.append(rel + ' (also queued with content; content wins)'); continue
             if os.path.exists(L + rel):
-                DELETES_REFUSED.append(rel + ' (recreated locally since queueing)'); continue
+                # DELETE-LANDING-1250: a pull-down that ran between enqueue and this
+                # cycle (reconcile of an earlier cycle that drained the queue before
+                # the deletion was enqueued) writes the BRANCH bytes back locally.
+                # Bytes == branch blob -> sync resurrection, not an author's edit:
+                # remove it again and land the deletion. Different bytes -> a real
+                # recreation -> refuse (content wins).
+                if rp in rem and blob_sha(open(L + rel, 'rb').read()) == rem[rp]:
+                    os.remove(L + rel); RESURRECTED_REMOVED.append(rel)
+                else:
+                    DELETES_REFUSED.append(rel + ' (recreated locally since queueing)'); continue
             if rp not in rem:
                 continue   # already gone on the branch: goal state holds, no-op
             e['files'].append(rel); e['deletes'].append(rel)
@@ -735,6 +753,9 @@ def cycle(dry=False):
                 gets[0] += 1; return cache_get(api, s)
             queued_rels = {r for _, _, rels in groups for r in rels}
             queued_deletes = {r for _, g, _ in groups for r in g.get('deletes', [])}
+            # DELETE-LANDING-1250: deletions enqueued after this cycle drained the queue
+            # must also be protected from pull-down resurrection.
+            queued_deletes |= gitq.queued_deletes()
             sy = branchsync.reconcile(rem, queued_rels, _gb, in_scope, deletes=queued_deletes)
             groups = [(j, g, [r for r in rels if r not in sy['skip']]) for j, g, rels in groups]
             extra = sorted(sy['push'] - queued_rels - sy['skip'])[:300]   # payload cap: rest next cycle
@@ -778,6 +799,9 @@ def cycle(dry=False):
         if INBOX_REFUSED:
             notes.append('inbox create-only gate refused (row 60084, id already at commit head; renumber to next free id, never overwrite): '
                          + ', '.join(sorted(set(INBOX_REFUSED))))
+        if RESURRECTED_REMOVED:
+            notes.append('queued deletion re-removed after sync resurrection (bytes == branch blob): '
+                         + ', '.join(sorted(set(RESURRECTED_REMOVED))))
         if DELETES_REFUSED:
             notes.append('queued deletion skipped (recreated locally or also queued with content; requeue if still wanted): '
                          + ', '.join(sorted(set(DELETES_REFUSED))))

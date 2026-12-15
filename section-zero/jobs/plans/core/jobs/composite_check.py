@@ -14,9 +14,9 @@ Usage (exit 0 ok, 3 refused with reason, 2 usage/unreadable):
   composite_check.py status --instance ID --unit U --status FILE
   composite_check.py pdf-final --unit U --status FILE   (pdfscore JSON on stdin)
   composite_check.py note --note FILE --unit U --children N/N --status FILE
-  composite_check.py asset-children --instance ID --unit U --plan FILE
+  composite_check.py asset-children --instance ID --unit U --plan FILE [--type-file ASSET-PACK.md]
   composite_check.py coverage --plan FILE --registry FILE --unit U
-      --pdf-sha S --plan-sha S
+      --pdf-sha S --plan-sha S [--max-rows 12]
   composite_check.py asset-note --note FILE --unit U --plan FILE --plan-sha S
   composite_check.py one-open --type T --unit U --instance ID
   composite_check.py --selftest
@@ -64,7 +64,9 @@ def check_scope_source(kids, unit, source_sha=None):
     for k in kids:
         if unit_of(k) != str(unit):
             return f"child {k.get('instance_id')} scope.unit {unit_of(k)!r} != {unit!r}"
-        if source_sha and not any(source_sha in str(s) for s in (k.get("source") or [])):
+        # Noema UNIT-PDF r3 d1: substring `in` passed tx@abc1234evil and prose mentioning the sha; exact @sha token only
+        if source_sha and not any(re.search(r"@\s*" + re.escape(source_sha) + r"(?![0-9A-Za-z_])", str(s))
+                                  for s in (k.get("source") or [])):
             return f"child {k.get('instance_id')} source does not pin sha {source_sha}"
     return None
 
@@ -138,6 +140,9 @@ def cmd_status(a):
     if not rows:
         return refuse("status lists no children")
     seen = set()
+    dup = sorted({r[0] for r in rows if [x[0] for x in rows].count(r[0]) > 1})
+    if dup:  # Noema UNIT-PDF r3 d3: C1 listed twice sealed as "3 children for two instances"
+        return refuse(f"status lists children more than once: {dup}")
     for cid, typ, life in rows:
         k = kids.get(cid)
         if k is None:
@@ -168,6 +173,10 @@ def cmd_pdf_final(a):
                       f"{score.get('pdf_sha256')!r} (score is for another PDF)")
     if score.get("score") != 100:
         return refuse(f"score {score.get('score')!r} != 100 (label {score.get('label')!r})")
+    # Decision (Noema UNIT-PDF r3 d2): label approved SUPERSEDES fresh. pdfscore labels approved only when the
+    # unit's APPROVED-v*.pdf exists (Hadi's 100, written by PDF-FINAL100 under his verdict), and pdf_sha256 is
+    # that file's sha, already required equal to the status final_pdf_sha256 above. Hadi's own verdict on these
+    # exact bytes outranks the internal fresh checker; the fresh gate applies only to the stamped (non-approved) branch.
     approved = score.get("label") == "approved"
     stamped_fresh = (score.get("stamped") is True and score.get("fresh") == "PASS"
                      and score.get("fresh_same_pdf") is True)
@@ -186,16 +195,20 @@ def note_text(path):
     return txt
 
 
+def has_line(txt, key, val):
+    """whole-line match `key: val` (Noema UNIT-PDF r3 d4 / ASSET-PACK r3 d3: substring passed unit: 70)."""
+    return re.search(r"^\s*" + re.escape(key) + r":\s*" + re.escape(str(val)) + r"\s*$", txt, re.M) is not None
+
+
 def cmd_note(a):
     try:
         txt = note_text(a["note"])
         _, sha, _, _ = parse_status(a["status"])
     except (OSError, ValueError) as e:
         return refuse(str(e))
-    for want in (f"unit: {a['unit']}", f"children: {a['children']}",
-                 f"final_pdf_sha256: {sha}"):
-        if want not in txt:
-            return refuse(f"note missing {want!r}")
+    for k, v in (("unit", a["unit"]), ("children", a["children"]), ("final_pdf_sha256", sha)):
+        if not has_line(txt, k, v):
+            return refuse(f"note missing line {k}: {v}")
     print("COMPOSITE NOTE OK")
     return 0
 
@@ -205,7 +218,22 @@ def load_plan(path):
     rows = plan.get("assets") if isinstance(plan, dict) else None
     if not isinstance(rows, list) or not rows:
         raise ValueError("plan assets is not a non-empty list")
+    ids = [r.get("id") if isinstance(r, dict) else None for r in rows]
+    dup = sorted({i for i in ids if ids.count(i) > 1}, key=str)
+    if dup:  # Noema ASSET-PACK r3 d2: one registry entry satisfied two rows with the same id
+        raise ValueError(f"plan row ids not unique: {dup}")
+    if None in ids or "" in ids:
+        raise ValueError("plan row without id")
     return plan, rows
+
+
+def producers_of(type_file):
+    """ASSET-PACK children list minus register/review = the allowed producer types (Noema ASSET-PACK r3 d1)."""
+    t = open(type_file).read()
+    m = re.search(r"^children:\s*(\[.*\])\s*$", t, re.M)
+    if not m:
+        raise ValueError(f"{type_file}: no children list")
+    return [c for c in json.loads(m.group(1)) if c not in ("ASSET-REGISTER", "ASSET-PACK-REVIEW")]
 
 
 def row_of(k):
@@ -231,6 +259,13 @@ def cmd_asset_children(a):
         return refuse(err)
     live = [k for k in kids if k["instance_id"] not in dead]
     produced = [r for r in rows if not r.get("reuse")]
+    try:
+        allowed = producers_of(a.get("type-file", "plans/job_types/asset/ASSET-PACK.md"))
+    except (OSError, ValueError) as e:
+        return refuse(f"cannot read the ASSET-PACK children list: {e}")
+    bad = [(r["id"], r.get("producer")) for r in produced if r.get("producer") not in allowed]
+    if bad:
+        return refuse(f"plan rows name producers outside the ASSET-PACK children list: {bad}")
     expected = []  # (type, plan_row or None)
     for r in produced:
         expected.append((r.get("producer"), r["id"]))
@@ -250,8 +285,9 @@ def cmd_asset_children(a):
                           f"is {k.get('lifecycle')}, not DONE")
     review = [k for k in live if k.get("type_id") == "ASSET-PACK-REVIEW"][0]
     others = [str(k.get("done_at", "")) for k in live if k is not review]
-    if not review.get("done_at") or (others and str(review["done_at"]) < max(others)):
-        return refuse(f"ASSET-PACK-REVIEW done_at {review.get('done_at')!r} is not "
+    # strictly after every other child (Noema ASSET-PACK r3 d1: a tie passed as last)
+    if not review.get("done_at") or (others and str(review["done_at"]) <= max(others)):
+        return refuse(f"ASSET-PACK-REVIEW done_at {review.get('done_at')!r} is not strictly "
                       f"last (latest other {max(others) if others else None!r})")
     print(f"COMPOSITE ASSET-CHILDREN OK {len(live)}/{len(live)} "
           f"({len(produced)} produced rows), review last")
@@ -269,6 +305,9 @@ def cmd_coverage(a):
         return refuse("plan file sha256 != pinned plan-sha (plan moved since mint)")
     if str(plan.get("unit")) != str(a["unit"]):
         return refuse(f"plan unit {plan.get('unit')!r} != {a['unit']!r}")
+    cap = int(a.get("max-rows", 12))
+    if len(rows) > cap:  # Noema ASSET-PACK r3 d2: 13-row plan passed; ready_when caps a pack at 12 rows
+        return refuse(f"plan has {len(rows)} rows > {cap} (split into two packs)")
     if plan.get("pdf_sha") != a["pdf-sha"]:
         return refuse(f"plan pdf_sha {plan.get('pdf_sha')!r} != final PDF sha {a['pdf-sha']!r}")
     reg = {}
@@ -312,10 +351,9 @@ def cmd_asset_note(a):
         _, rows = load_plan(a["plan"])
     except (OSError, ValueError) as e:
         return refuse(str(e))
-    for want in (f"unit: {a['unit']}", f"coverage: {len(rows)}/{len(rows)}",
-                 f"plan_sha256: {a['plan-sha']}"):
-        if want not in txt:
-            return refuse(f"note missing {want!r}")
+    for k, v in (("unit", a["unit"]), ("coverage", f"{len(rows)}/{len(rows)}"), ("plan_sha256", a["plan-sha"])):
+        if not has_line(txt, k, v):
+            return refuse(f"note missing line {k}: {v}")
     print("COMPOSITE NOTE OK")
     return 0
 
@@ -324,7 +362,8 @@ def cmd_one_open(a):
     for fm in all_inst():
         if (fm.get("type_id") == a["type"] and unit_of(fm) == str(a["unit"])
                 and fm.get("instance_id") != a["instance"]
-                and fm.get("lifecycle") in OPEN):
+                and (fm.get("lifecycle") in OPEN or not str(fm.get("lifecycle") or "").strip())):
+            # empty lifecycle = half-minted, counts as open (Noema ASSET-PACK r3 step 1)
             return refuse(f"another open {a['type']} for unit {a['unit']}: "
                           f"{fm['instance_id']} ({fm.get('lifecycle')})")
     print(f"COMPOSITE ONE-OPEN OK {a['type']} unit {a['unit']}")
@@ -458,7 +497,9 @@ def selftest():
     inst("K3", "AUD-MUSIC-FIND", obj="plan_row: a2")
     inst("K4", "ASSET-REGISTER", obj="plan_row: a2")
     inst("K5", "ASSET-PACK-REVIEW", done_at="2026-12-15T11:00:00+00:00")
-    aa = {"instance": "P1", "unit": "7", "plan": plan_p}
+    tf = os.path.join(t, "ASSET-PACK.md")
+    open(tf, "w").write('---\nkind: composite\nchildren: ["ASSET-REGISTER", "ASSET-PACK-REVIEW", "IMG-FIND", "AUD-MUSIC-FIND", "VID-FIND"]\n---\n')
+    aa = {"instance": "P1", "unit": "7", "plan": plan_p, "type-file": tf}
     run(cmd_asset_children, aa, 0, "good asset children")
     inst("K1", "IMG-FIND", life="CANCELLED", obj="plan_row: a1")  # r2: 1/1 pass
     run(cmd_asset_children, aa, 3, "cancelled producer")
@@ -509,6 +550,59 @@ def selftest():
     open(note, "w").write(" \n")
     run(cmd_asset_note, {"note": note, "unit": "7", "plan": plan_p,
                          "plan-sha": plan_sha}, 3, "whitespace asset note (r2)")
+    # ---- Noema r3 planted cases (UNIT-PDF r3, ASSET-PACK r3) ----
+    open(note, "w").write(f"unit: 70\ncoverage: 3/30\nplan_sha256: {plan_sha}\n")
+    run(cmd_asset_note, {"note": note, "unit": "7", "plan": plan_p,
+                         "plan-sha": plan_sha}, 3, "asset note unit: 70 / coverage 3/30 refused (whole-line)")
+    open(note, "w").write(f"unit: 70\nchildren: 2/20\nfinal_pdf_sha256: {sha}\n")
+    run(cmd_note, na, 3, "pdf note unit: 70 / children 2/20 refused (whole-line)")
+    # producer outside the ASSET-PACK children list (UNIT-PDF as a plan producer)
+    bp = json.loads(json.dumps(plan)); bp["assets"][0]["producer"] = "UNIT-PDF"
+    bp_p = os.path.join(t, "bp.json"); json.dump(bp, open(bp_p, "w"))
+    inst("K1", "UNIT-PDF", obj="plan_row: a1")
+    run(cmd_asset_children, dict(aa, plan=bp_p), 3, "plan producer UNIT-PDF refused (not an ASSET-PACK child)")
+    inst("K1", "IMG-FIND", obj="plan_row: a1")
+    inst("K5", "ASSET-PACK-REVIEW", done_at="2026-12-15T10:00:00+00:00")
+    run(cmd_asset_children, aa, 3, "review done_at tied with a producer refused (strictly last)")
+    inst("K5", "ASSET-PACK-REVIEW", done_at="2026-12-15T11:00:00+00:00")
+    run(cmd_asset_children, aa, 0, "good asset children after restore")
+    big = {"unit": "7", "pdf_sha": "pdfsha1", "assets": [
+        {"id": f"r{i}", "medium": "image", "role": "x", "cite": "p", "producer": "IMG-FIND"} for i in range(13)]}
+    big_p = os.path.join(t, "big.json"); json.dump(big, open(big_p, "w"))
+    run(cmd_coverage, dict(ca, plan=big_p, **{"plan-sha": hashlib.sha256(open(big_p, "rb").read()).hexdigest()}),
+        3, "13-row plan refused (cap 12)")
+    dp = json.loads(json.dumps(plan)); dp["assets"][1]["id"] = "a1"; dp["assets"][1]["producer"] = "IMG-FIND"
+    dp_p = os.path.join(t, "dp.json"); json.dump(dp, open(dp_p, "w"))
+    run(cmd_coverage, dict(ca, plan=dp_p, **{"plan-sha": hashlib.sha256(open(dp_p, "rb").read()).hexdigest()}),
+        3, "duplicate plan row id refused")
+    # one-open: empty lifecycle counts as open
+    inst("P3", "ASSET-PACK", life="''", parent="")
+    run(cmd_one_open, {"type": "ASSET-PACK", "unit": "7", "instance": "P9"}, 3, "half-minted pack (empty lifecycle) counts as open")
+    os.remove(os.path.join(INST, "P3.md"))
+    run(cmd_one_open, {"type": "ASSET-PACK", "unit": "7", "instance": "P9"}, 0, "no other pack open")
+    # UNIT-PDF children: exact @sha token
+    for f in glob.glob(os.path.join(INST, "K*.md")):
+        os.remove(f)
+    inst("C1", "PDF-SEGMENT", src="tx@abc1234evil"); inst("C2", "PDF-FINAL100")
+    run(cmd_children, base, 3, "source tx@abc1234evil refused for pin abc123 (exact token)")
+    inst("C1", "PDF-SEGMENT", src="transcript locked, see abc123 in prose")
+    run(cmd_children, base, 3, "source merely mentioning abc123 refused")
+    inst("C1", "PDF-SEGMENT", src="plans/context/units/unit-07/TRANSCRIPT_LOCKED.md @abc123")
+    run(cmd_children, base, 0, "source 'path @abc123' accepted")
+    # status duplicate row
+    inst("C1R", "PDF-SEGMENT"); inst("C3", "PDF-SEGMENT", life="CANCELLED")
+    open(status, "w").write(f"unit: 7\nfinal_pdf_sha256: {sha}\n- C1 PDF-SEGMENT DONE\n- C1 PDF-SEGMENT DONE\n- C2 PDF-FINAL100 DONE\n")
+    for f in ("C1R", "C3"):
+        os.remove(os.path.join(INST, f + ".md"))
+    run(cmd_status, sa, 3, "status listing C1 twice refused")
+    open(status, "w").write(f"unit: 7\nfinal_pdf_sha256: {sha}\n- C1 PDF-SEGMENT DONE\n- C2 PDF-FINAL100 DONE\n")
+    run(cmd_status, sa, 0, "status with each child once accepted")
+    # documented decision: approved supersedes fresh (Hadi's verdict on the same bytes)
+    run(cmd_pdf_final, fa, 0, "approved + stale fresh on the same pdf sha passes by decision (approved supersedes fresh)",
+        stdin=json.dumps({"label": "approved", "score": 100, "stamped": True, "fresh": "stale",
+                          "fresh_same_pdf": False, "pdf_sha256": sha}))
+    run(cmd_pdf_final, fa, 3, "approved label for another pdf sha still refused",
+        stdin=json.dumps({"label": "approved", "score": 100, "stamped": True, "pdf_sha256": "c" * 64}))
     shutil.rmtree(t)
     print(f"composite_check selftest {ok[0]}/{ok[1]}")
     return 0 if ok[0] == ok[1] else 1

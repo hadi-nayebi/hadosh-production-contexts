@@ -3,7 +3,7 @@ type_id: BL-LIGHT-CAMERA
 title: "Light one Blender scene and set its camera to the panel"
 group: asset
 subgroup: blender
-version: 3
+version: 4
 status: draft-for-review
 kind: atomic
 children: []
@@ -11,7 +11,7 @@ owner: lane
 default_lane: builder
 side_chats: ["builder"]
 filter_tags: ["asset", "blender", "light", "camera"]
-ready_when: "BL-MODEL and BL-MATERIAL for this scene are DONE and registered AND the asset plan row names the panel, frame size and camera intent AND the visual standards carry image_min_px and image_min_std"
+ready_when: "HELD until headless blend readback check exists with planted tests (blend_checks plan job): then BL-MODEL/BL-MATERIAL DONE at sha and asset plan row pinned"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
 do_not_pick_when: "model or material not registered approved; the look needs new geometry (BL-MODEL) or a new material (BL-MATERIAL); motion is being set here (that is BL-ANIMATE)"
 inputs: ["registered .blend @sha (model + material done)", "asset plan row @sha with panel cite", "visual standards{}"]
@@ -24,10 +24,10 @@ review_method: "every check passes; a non-maker puts the still beside its panel 
 film_or_system: film
 skills_to_load: []
 standards_groups: ["visual", "structure"]
-instance_fill: ["scope.asset", "scope.scene", "source=[.blend @sha, asset plan row @sha]", "target_files=[<blend_file>, <still_file>, <lc_record>, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "resolve={blend_file=<video assets dir>/video/<asset_id>-lit.blend, still_file=<video assets dir>/images/<asset_id>-lc.png, lc_record=<video assets dir>/video/<asset_id>.lightcamera.yaml, frame_w=asset_plan.row.frame_w, frame_h=asset_plan.row.frame_h, image_min_std=standards.visual.image_min_std, lead_inbox}"]
+instance_fill: ["scope.asset", "scope.scene", "source=[.blend @sha, asset plan row @sha]", "target_paths=[] may_create_paths=[] (blend/still/record files, no JSON) target_files=[<blend_file>, <still_file>, <lc_record>, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "resolve={blend_file=<video assets dir>/video/<asset_id>-lit.blend, still_file=<video assets dir>/images/<asset_id>-lc.png, lc_record=<video assets dir>/video/<asset_id>.lightcamera.yaml, frame_w=asset_plan.row.frame_w, frame_h=asset_plan.row.frame_h, image_min_std=standards.visual.image_min_std, lead_inbox}"]
 info_flow: "PDF->assets"
 compartment: scene
-deliverables: [{"kind": "file", "path": "<blend_file>", "check": "bash -c \"head -c 7 <blend_file> | grep -q BLENDER && grep -Eq '^camera: .+' <lc_record> && grep -Eq '^light_count: [1-9][0-9]*$' <lc_record> && grep -Eq '^light_type: (point|sun|spot|area)$' <lc_record>\""}, {"kind": "file", "path": "<still_file>", "check": "python3 plans/core/jobs/asset_checks.py dims <still_file> --min-w <frame_w> --min-h <frame_h> --exact"}, {"kind": "file", "path": "<still_file>", "check": "python3 plans/core/jobs/asset_checks.py aspect <still_file> --w <frame_w> --h <frame_h>"}, {"kind": "file", "path": "<still_file>", "check": "python3 plans/core/jobs/asset_checks.py content <still_file> --min-std <image_min_std>"}, {"kind": "file", "path": "<lc_record>", "check": "python3 plans/core/jobs/asset_checks.py provenance <lc_record> --require blend_sha,lens_mm,camera,camera_pos,camera_rot,light_count,light_type"}, {"kind": "file", "path": "<lc_record>", "check": "python3 plans/core/jobs/asset_checks.py record-values <lc_record> --numeric lens_mm:10:300"}, {"kind": "file", "path": "<lc_record>", "check": "bash -c \"grep -Eq '^camera_pos: -?[0-9.]+,-?[0-9.]+,-?[0-9.]+$' <lc_record> && grep -Eq '^camera_rot: -?[0-9.]+,-?[0-9.]+,-?[0-9.]+$' <lc_record>\""}, {"kind": "file", "path": "<lc_record>", "check": "python3 plans/core/jobs/asset_checks.py record-sha <lc_record> blend_sha <blend_file>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "bash -c \"grep -q '[^[:space:]]' plans/hq/<lead_inbox>/<instance_id>-submit.md\""}]
+deliverables: [{"kind": "file", "path": "<blend_file>", "check": "bash -c \"head -c 7 <blend_file> | grep -q BLENDER && grep -Eq '^camera: .+' <lc_record> && grep -Eq '^light_count: [1-9][0-9]*$' <lc_record> && grep -Eq '^light_type: (point|sun|spot|area)$' <lc_record>\""}, {"kind": "file", "path": "<still_file>", "check": "python3 plans/core/jobs/asset_checks.py dims <still_file> --min-w <frame_w> --min-h <frame_h> --exact"}, {"kind": "file", "path": "<still_file>", "check": "python3 plans/core/jobs/asset_checks.py aspect <still_file> --w <frame_w> --h <frame_h>"}, {"kind": "file", "path": "<still_file>", "check": "python3 plans/core/jobs/asset_checks.py content <still_file> --min-std <image_min_std>"}, {"kind": "file", "path": "<lc_record>", "check": "python3 plans/core/jobs/asset_checks.py provenance <lc_record> --require blend_sha,lens_mm,camera,camera_pos,camera_rot,light_count,light_type"}, {"kind": "file", "path": "<lc_record>", "check": "python3 plans/core/jobs/asset_checks.py record-values <lc_record> --numeric lens_mm:10:300"}, {"kind": "file", "path": "<lc_record>", "check": "bash -c \"grep -Eq '^camera_pos: -?[0-9.]+,-?[0-9.]+,-?[0-9.]+$' <lc_record> && grep -Eq '^camera_rot: -?[0-9.]+,-?[0-9.]+,-?[0-9.]+$' <lc_record>\""}, {"kind": "file", "path": "<lc_record>", "check": "python3 plans/core/jobs/asset_checks.py record-sha <lc_record> blend_sha <blend_file>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "bash -c \"grep -qw '<instance_id>' plans/hq/<lead_inbox>/<instance_id>-submit.md && grep -qw '<asset_id>' plans/hq/<lead_inbox>/<instance_id>-submit.md\""}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -84,7 +84,7 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 5. Report + git stamp
 Subject: `<instance_id> scene lit, camera set`
-Trailers: `Job-Type: BL-LIGHT-CAMERA@v3` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: BL-LIGHT-CAMERA@v4` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

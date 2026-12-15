@@ -3,7 +3,7 @@ type_id: AUD-MUSIC-FIND
 title: "Find one licensed music track that fits the brief and the runtime"
 group: asset
 subgroup: audio
-version: 6
+version: 7
 status: draft-for-review
 kind: atomic
 children: []
@@ -11,23 +11,23 @@ owner: lane
 default_lane: builder
 side_chats: ["builder"]
 filter_tags: ["asset", "audio", "music", "find"]
-ready_when: "an asset plan row of medium audio, role music exists AND the audio standards group carries the music brief (mood, ducking, loudness)"
+ready_when: "ASSET-PLAN instance DONE at the pinned plan sha with a row medium audio, role music for scope.asset AND audio standards carry the music brief (mood, ducking, loudness)"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
 do_not_pick_when: "no music brief in standards (STOP, missing standard); a registered approved track already fills this row"
 inputs: ["asset plan row", "audio standards{}", "target length from the video runtime"]
 output: "one track file under the asset folder plus a provenance file: source URL, author, licence name and URL, proof the licence allows a public non-commercial repo and a published video, duration, and why it fits the brief"
-estimated_minutes: 10
-size_bucket: 10
-kill_at_minutes: 20
+estimated_minutes: 12
+size_bucket: 20
+kill_at_minutes: 40
 reviewer: "non-maker"
-review_method: "every deliverable command exits 0 (duration, signal, loudness, provenance with licence allow-list and host); then a non-maker opens licence_url and confirms it permits this use, and judges fit to the plan row's mood; licence unclear = REJECTED"
+review_method: "every deliverable command exits 0 (duration, signal, loudness, provenance with licence allow-list and host); then a non-maker opens licence_url and confirms it permits this use, and judges fit to the plan row's mood; licence unclear = REJECTED Reviewer confirms source_url host matches the actual download source; fit reason at least 4 distinct words (note check)."
 film_or_system: film
 skills_to_load: []
 standards_groups: ["audio", "structure"]
-instance_fill: ["scope.asset", "target_files=[<track_file>, <provenance_file>]", "resolve={track_file=<video assets dir>/audio/music/<asset_id>.<ext>, provenance_file=<video assets dir>/audio/music/<asset_id>.provenance.yaml, music_min_seconds=standards.audio.music_min_seconds, found_provenance_keys=standards.structure.found_provenance_keys, audio_min_mean_db=standards.audio.audio_min_mean_db, licence_allow=standards.structure.licence_allow, found_lufs_min=standards.audio.found_audio_lufs[0], found_lufs_max=standards.audio.found_audio_lufs[1], found_audio_tp_max=standards.audio.found_audio_tp_max, lead_inbox}"]
+instance_fill: ["scope.asset", "target_files=[<track_file>, <provenance_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "resolve={track_file=<video assets dir>/audio/music/<asset_id>.<ext>, provenance_file=<video assets dir>/audio/music/<asset_id>.provenance.yaml, music_min_seconds=standards.audio.music_min_seconds, found_provenance_keys=standards.structure.found_provenance_keys, audio_min_mean_db=standards.audio.audio_min_mean_db, licence_allow=standards.structure.licence_allow, found_lufs_min=standards.audio.found_audio_lufs[0], found_lufs_max=standards.audio.found_audio_lufs[1], found_audio_tp_max=standards.audio.found_audio_tp_max, lead_inbox}"]
 info_flow: "PDF->assets"
 compartment: video
-deliverables: [{"kind": "file", "path": "<track_file>", "check": "python3 plans/core/jobs/asset_checks.py duration <track_file> --min <music_min_seconds>"}, {"kind": "file", "path": "<track_file>", "check": "python3 plans/core/jobs/asset_checks.py signal <track_file> --min-db <audio_min_mean_db>"}, {"kind": "file", "path": "<track_file>", "check": "python3 plans/core/jobs/asset_checks.py loudness <track_file> --lufs-min <found_lufs_min> --lufs-max <found_lufs_max> --tp-max <found_audio_tp_max>"}, {"kind": "file", "path": "<provenance_file>", "check": "python3 plans/core/jobs/asset_checks.py provenance <provenance_file> --require <found_provenance_keys> --licences <licence_allow>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "file", "path": "<track_file>", "check": "python3 plans/core/jobs/asset_checks.py duration <track_file> --min <music_min_seconds>"}, {"kind": "file", "path": "<track_file>", "check": "python3 plans/core/jobs/asset_checks.py signal <track_file> --min-db <audio_min_mean_db>"}, {"kind": "file", "path": "<track_file>", "check": "python3 plans/core/jobs/asset_checks.py loudness <track_file> --lufs-min <found_lufs_min> --lufs-max <found_lufs_max> --tp-max <found_audio_tp_max>"}, {"kind": "file", "path": "<provenance_file>", "check": "python3 plans/core/jobs/asset_checks.py provenance <provenance_file> --require <found_provenance_keys> --licences <licence_allow>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require asset,source_host,fit,result --words fit:4,result:3"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -84,10 +84,10 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 5. Report + git stamp
 Subject: `<instance_id> music track found`
-Trailers: `Job-Type: AUD-MUSIC-FIND@v6` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: AUD-MUSIC-FIND@v7` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.
-- Kill at 20 min from claim: stop, never merge partial work; OPS-QUEUE-REPAIR finds the step and cause, something changes, then reactivate (never unchanged). Killed twice → ESCALATED.
+- Kill at 40 min from claim: stop, never merge partial work; OPS-QUEUE-REPAIR finds the step and cause, something changes, then reactivate (never unchanged). Killed twice → ESCALATED.
 - Review no → REJECTED, `<id>-R` for a different worker. Second failure → ESCALATED (type vs input).
 - No candidate with a clear licence in the time box: SUBMIT the three candidates and why each failed, never a doubtful track.

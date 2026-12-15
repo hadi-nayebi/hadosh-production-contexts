@@ -232,6 +232,18 @@ def queued_paths():
     return s
 
 
+def queued_deletes():
+    """DELETE-LANDING-1250: rels with a queued deletion in unpushed entries, so a
+    pull-down never resurrects a deletion enqueued after the cycle drained."""
+    s = set()
+    with locked():
+        if os.path.exists(QUEUE):
+            for l in open(QUEUE):
+                try: s.update(json.loads(l).get('deletes', []))
+                except Exception: pass
+    return s
+
+
 def depth():
     if not os.path.exists(QUEUE): return 0
     return sum(1 for _ in open(QUEUE))

@@ -24,7 +24,16 @@ Exit 0 = pass. --selftest plants every refusal above plus one good file.
 """
 import sys, re, json, argparse, os, tempfile
 
-BEAT_LINE = re.compile(r"^(B\d{3}(?:\.\d+)?[a-z]?(?:\s?s\d)?)\s+(\S.*)$")
+BEAT_ID = r"B\d{3}(?:\.\d+)?[a-z]?(?:\s?s\d)?"
+BEAT_LINE = re.compile(r"^(" + BEAT_ID + r")\s+(\S.*)$")
+# table row form used by locked transcripts: | B057 | text | ... |  (id cell may carry an upper-case tag: "B049a NEW")
+BEAT_ROW = re.compile(r"^\|\s*(" + BEAT_ID + r")(?:\s+[A-Z][A-Z ]*)?\s*\|\s*([^|]*\S)\s*\|")
+BEAT_CAND = re.compile(r"^\|?\s*B\d")   # any line that looks like a beat line must parse, never vanish (Noema r2 1b)
+WORD = re.compile(r"[A-Za-z][A-Za-z']+")
+
+
+def distinct_words(t):
+    return len({w.lower() for w in WORD.findall(str(t))})
 END_SENT = re.compile(r"[.!?\u2026][\"'\u201d\u2019)\]*_]*\s*$")
 
 
@@ -32,13 +41,20 @@ def norm(b):
     return re.sub(r"\s+", "", str(b))
 
 
+UNPARSED = []
+
+
 def transcript_beats(path):
-    """ordered [(beat_id, text)] from lines that start with a beat id."""
-    out = []
-    for line in open(path, encoding="utf-8", errors="replace"):
-        m = BEAT_LINE.match(line.rstrip("\n"))
+    """ordered [(beat_id, text)] from lines that start with a beat id or table rows whose first cell is a beat id.
+    A line that looks like a beat line but does not parse is recorded in UNPARSED (refused by check)."""
+    out = []; UNPARSED.clear()
+    for n, line in enumerate(open(path, encoding="utf-8", errors="replace"), 1):
+        line = line.rstrip("\n")
+        m = BEAT_LINE.match(line) or BEAT_ROW.match(line)
         if m:
             out.append((norm(m.group(1)), m.group(2).strip()))
+        elif BEAT_CAND.match(line):
+            UNPARSED.append(f"line {n}: {line[:40]!r}")
     return out
 
 
@@ -76,7 +92,11 @@ def check(seg_path, tx_path, std_path):
     if not tx:
         errs.append("transcript has no beat-id lines: nothing to segment (refused, not vacuous pass)")
         return errs
+    if UNPARSED:
+        errs.append(f"transcript beat lines that do not parse as a beat id (refused, never ignored): {UNPARSED[:5]}")
     order = [b for b, _ in tx]; text = dict(tx)
+    dtx = sorted({b for b in order if order.count(b) > 1})
+    if dtx: errs.append(f"transcript has duplicate beat lines: {dtx}")
     try:
         S = json.load(open(seg_path))
     except Exception as e:
@@ -84,11 +104,15 @@ def check(seg_path, tx_path, std_path):
     segs = S.get("segments") if isinstance(S, dict) else S
     if not isinstance(segs, list) or not segs:
         return errs + ["segments is not a non-empty list"]
-    seen, panel_ids, seg_last = [], set(), []
+    seen, panel_ids, seg_last, seg_ids = [], set(), [], set()
     for i, s in enumerate(segs):
         tag = f"segment {i}" + (f" ({s.get('id')})" if isinstance(s, dict) and s.get("id") else "")
         if not isinstance(s, dict):
             errs.append(f"{tag}: not an object"); continue
+        sid = str(s.get("id", "")).strip()
+        if not sid: errs.append(f"{tag}: no segment id")
+        elif sid in seg_ids: errs.append(f"{tag}: duplicate segment id {sid}")
+        seg_ids.add(sid)
         beats = s.get("beats")
         if not isinstance(beats, list) or not all(isinstance(b, str) for b in beats):
             errs.append(f"{tag}: beats is not a list of beat ids"); continue
@@ -121,6 +145,8 @@ def check(seg_path, tx_path, std_path):
         if dupp: errs.append(f"{tag}: beats in more than one panel {dupp}")
         nop = [b for b in beats if b not in in_panel]
         if nop: errs.append(f"{tag}: beats in no panel {nop}")
+        if not dupp and not nop and in_panel != beats:
+            errs.append(f"{tag}: panel order {in_panel} differs from segment beat order {beats}")
         cons = s.get("consolidations", [])
         if not isinstance(cons, list):
             errs.append(f"{tag}: consolidations is not a list"); cons = []
@@ -134,6 +160,8 @@ def check(seg_path, tx_path, std_path):
             if cb is None or sorted(cb) != sorted(pmap[pid]):
                 errs.append(f"{tag}: consolidation for {pid} beats {cb} differ from the panel's {pmap[pid]}")
             if not str(c.get("why", "")).strip(): errs.append(f"{tag}: consolidation for {pid} without why")
+            elif distinct_words(c.get("why")) < 3:
+                errs.append(f"{tag}: consolidation for {pid} why has <3 distinct words (not a reason)")
             covered.add(pid)
         for pid, pb in pmap.items():
             if len(pb) >= 2 and pid not in covered:
@@ -159,7 +187,7 @@ def selftest():
     st = j("std.json", {"standards": {"visual": {"panels_per_page": 4}}})
     good = {"segments": [
         {"id": "S1", "beats": ["B001", "B002"], "panels": [{"id": "P1", "beats": ["B001", "B002"]}],
-         "consolidations": [{"panel": "P1", "beats": ["B001", "B002"], "why": "one idea"}]},
+         "consolidations": [{"panel": "P1", "beats": ["B001", "B002"], "why": "one idea carried across both lines"}]},
         {"id": "S2", "beats": ["B003", "B004"], "panels": [{"id": "P2", "beats": ["B003"]}, {"id": "P3", "beats": ["B004"]}]}]}
     assert check(j("g.json", good), tx, st) == [], check(j("g.json", good), tx, st); n += 1
     assert check(j("g.json", good), tx, j("l.json", {"visual": [{"id": "V7", "key": "panels_per_page", "value": 4}]})) == []; n += 1
@@ -199,6 +227,25 @@ def selftest():
     split = one([{"beats": ["B001", "B002", "B003"], "panels": [{"id": "P%d" % i, "beats": [b]} for i, b in enumerate(["B001", "B002", "B003"])]},
                  {"beats": ["B004"], "panels": [{"id": "P9", "beats": ["B004"]}]}])
     bad("s.json", split, "splits a sentence")
+    # Noema PDF-SEGMENT r2 planted cases
+    rev = one([{"id": "S1", "beats": ["B001", "B002"], "panels": [{"id": "P1", "beats": ["B002"]}, {"id": "P2", "beats": ["B001"]}]},
+               good["segments"][1]])
+    bad("r2a.json", rev, "panel order")
+    dsid = json.loads(json.dumps(good)); dsid["segments"][1]["id"] = "S1"
+    bad("r2b.json", dsid, "duplicate segment id")
+    nosid = json.loads(json.dumps(good)); del nosid["segments"][1]["id"]
+    bad("r2c.json", nosid, "no segment id")
+    w1 = json.loads(json.dumps(good)); w1["segments"][0]["consolidations"][0]["why"] = "x"
+    bad("r2d.json", w1, "distinct words")
+    w2 = json.loads(json.dumps(good)); w2["segments"][0]["consolidations"][0]["why"] = "banana banana banana banana"
+    bad("r2e.json", w2, "distinct words")
+    tx4 = j("t4.md", "B001  Hello there.\nB0010  Hidden four digit beat.\nB002  World is big.\nB003  More words\nB004  end of it.\n")
+    bad("r2f.json", good, "do not parse", txp=tx4)
+    bad("r2g.json", good, "duplicate beat lines", txp=j("tdup.md", "B001  Hello there.\nB001  Hello there.\nB002  World is big.\nB003  More words\nB004  end of it.\n"))
+    # table-row transcripts (the locked-transcript format of later units) parse; tagged id cells parse
+    ttab = j("ttab.md", "| Beat | Line | Note |\n|---|---|---|\n| B001 | Hello there. | kept |\n| B002 NEW | World is big. | new |\n| B003 | More words | kept |\n| B004 | end of it. | kept |\n")
+    assert check(j("gt.json", good), ttab, st) == [], check(j("gt.json", good), ttab, st); n += 1
+    bad("r2h.json", good, "do not parse", txp=j("tbad.md", "| B001 | Hello there. |\n| B0010 | four digits |\n| B002 | World is big. |\n| B003 | More words |\n| B004 | end of it. |\n"))
     print(f"pdf_segment_check selftest PASS {n}/{n}")
 
 

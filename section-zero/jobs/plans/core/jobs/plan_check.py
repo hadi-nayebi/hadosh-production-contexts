@@ -28,7 +28,10 @@ PRODUCERS = {  # explicit whitelist per medium (Noema ASSET-PLAN r3):
     "motion": {"MG-ELEMENT", "MG-LABEL", "MG-RIG", "MG-EFFECT"},
     "data": {"DATA-FIND"}}
 NON_TYPES = {"TEMPLATE", "ASSIGNMENT", "README", "LIFECYCLE"}
-CITE = re.compile(r"^(p\d+\.\d+|cue:[A-Za-z0-9_.-]+)$")
+CITE = re.compile(r"^(p[1-9]\d*\.[1-9]\d*|cue:[A-Za-z0-9_.-]+)$")  # canonical: p3.2, never p03.02
+ROW_KEYS = {"id", "medium", "role", "cite", "producer", "reuse", "depends"}
+MODIFIERS = {"AUD-WORD-ONSETS", "BL-MATERIAL", "BL-LIGHT-CAMERA", "BL-ANIMATE", "VID-EDIT", "MG-RIG"}
+def norm_role(x): return " ".join(str(x).strip().casefold().split())
 
 
 def check(plan, registry, catalog_ids, expect=None):
@@ -57,7 +60,9 @@ def check(plan, registry, catalog_ids, expect=None):
         if not isinstance(r, dict):
             return "asset row is not an object"
         rid = r.get("id", "")
-        if not isinstance(rid, str) or not rid or rid in seen:
+        if set(r) - ROW_KEYS:
+            return f"{rid}: extra row keys {sorted(set(r) - ROW_KEYS)}"
+        if not isinstance(rid, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", rid or "") or rid in seen:
             return f"row id empty, non-string or duplicate: {rid!r}"
         seen.add(rid)
         if r.get("medium") not in MEDIA:
@@ -73,7 +78,7 @@ def check(plan, registry, catalog_ids, expect=None):
                 return f"{rid}: cite {cite} has a zero page or panel"
         elif r["medium"] != "audio":
             return f"{rid}: cue cite on a {r['medium']} row (cue is audio-only)"
-        key = (cite, r["role"], r["medium"])
+        key = (cite, norm_role(r["role"]), r["medium"])
         if key in seen_cites:
             return f"{rid}: duplicate cite+role+medium row {key}"
         seen_cites.add(key)
@@ -90,11 +95,17 @@ def check(plan, registry, catalog_ids, expect=None):
                         f"{r['medium']} producing type")
             if prod not in catalog_ids:
                 return f"{rid}: producer {prod!r} has no catalog file"
+            dep = r.get("depends")
+            if prod in MODIFIERS and (not isinstance(dep, str) or dep == rid
+                    or dep not in {x.get("id") for x in rows if isinstance(x, dict)}):
+                return f"{rid}: modifier producer {prod} needs depends naming another plan row"
+            if dep is not None and prod not in MODIFIERS:
+                return f"{rid}: depends only for modifier producers"
         if reuse:
             a = reg.get(reuse)
             if not a or a.get("status") != "approved":
                 return f"{rid}: reuse {reuse!r} is not an approved registry asset"
-            if a.get("medium") != r["medium"] or a.get("role") != r["role"]:
+            if a.get("medium") != r["medium"] or norm_role(a.get("role","")) != norm_role(r["role"]):
                 return (f"{rid}: reuse {reuse!r} is {a.get('medium')}/"
                         f"{a.get('role')}, row needs {r['medium']}/{r['role']}")
     return None
@@ -215,6 +226,22 @@ def selftest():
     ]:
         t(check(dict(base, assets=rows), reg, catalog_ids(d)) is not None,
           label)
+    for label, rows in [
+        ("cite p01.01 refused (canonical, Noema r5)",
+         [{"id": "r1", "medium": "image", "role": "x", "cite": "p01.01", "producer": "IMG-GENERATE"}]),
+        ("id with space/slash refused",
+         [{"id": "r 1/x", "medium": "image", "role": "x", "cite": "p1.1", "producer": "IMG-GENERATE"}]),
+        ("extra row key refused",
+         [{"id": "r1", "medium": "image", "role": "x", "cite": "p1.1", "producer": "IMG-GENERATE", "banana": 1}]),
+        ("role case/space duplicate refused",
+         [{"id": "r1", "medium": "image", "role": "Hero", "cite": "p1.1", "producer": "IMG-GENERATE"},
+          {"id": "r2", "medium": "image", "role": " hero ", "cite": "p1.1", "producer": "IMG-GENERATE"}]),
+        ("modifier producer without depends refused",
+         [{"id": "r1", "medium": "video", "role": "x", "cite": "p1.1", "producer": "VID-EDIT"}]),
+        ("depends on non-modifier refused",
+         [{"id": "r1", "medium": "image", "role": "x", "cite": "p1.1", "producer": "IMG-GENERATE", "depends": "r1"}]),
+    ]:
+        t(check(dict(base, assets=rows), reg, catalog_ids(d)) is not None, label)
     t(check(good, "nope", catalog_ids(d)) is not None,
       "registry not an object refused, no crash")
     dup = {"assets": [{"id": "a1", "status": "approved",
@@ -223,7 +250,7 @@ def selftest():
                        "medium": "audio", "role": "cue"}]}
     t(check(good, dup, catalog_ids(d)) is not None,
       "duplicate registry id refused")
-    print(f"plan_check selftest {ok}/27")
+    print(f"plan_check selftest {ok}/33")
     return 0 if ok == 27 else 3
 
 

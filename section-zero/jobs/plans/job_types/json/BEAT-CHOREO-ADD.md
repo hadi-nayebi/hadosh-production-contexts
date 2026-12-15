@@ -3,31 +3,31 @@ type_id: BEAT-CHOREO-ADD
 title: "Add one motion or pulse on an element, anchored to a word"
 group: json
 subgroup: visual-line-asset-ready
-version: 2
+version: 3
 status: draft-for-review
 kind: atomic
 children: []
 owner: lane
 default_lane: builder
 side_chats: ["builder"]
-filter_tags: ["json", "visual-line", "beat", "choreo", "atomic", "elements-placed"]
-ready_when: "the target element is on the beat (BEAT-VISUAL-ADD DONE for it) AND the anchor word is in beats[<i>].audio.words AND the unit's PDF is stamped final AND the unit file is on the scene schema (SCHEMA-MIGRATE DONE: scenes[], beat.scene_id, beat visuals/choreo) whose scene checks exist in check_all (SCHEMA-CHANGE DONE)"
+filter_tags: ["json", "visual-line", "beat", "atomic", "asset-ready"]
+ready_when: "HELD until compartments_core choreo checks land with planted tests (SCHEMA-CHANGE plan job): then BEAT-VISUAL-ADD DONE for the target element and PDF-FINAL100 DONE at pinned shas"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
-do_not_pick_when: "unit file still on the pre-scene schema; kind is a camera move (→ SCENE-FILL); target element absent; anchor word absent; same kind already defined for this element on this word; another open claim whose target_paths overlap this one's on the same unit file (path-disjoint claims may run together once the queue's JSON path merge lands; until then the same unit file is serialized)"
-inputs: ["unit file @sha", "the final PDF panel (motion intent, emphasis)", "standards groups visual, structure"]
-output: "one item in beats[<i>].choreo[]: target element id, kind (motion|pulse), anchor word + named off, duration by named standard"
-estimated_minutes: 6
+do_not_pick_when: "choreo checks absent (HELD naming SCHEMA-CHANGE); target element not on beat; anchor word not in beat audio words; kind camera (camera is scene depth)"
+inputs: ["unit file @sha", "final PDF @sha", "standards visual, structure (spacing, onset, duration)"]
+output: "one item in beats[<beat_index>].choreo[] with exact shape {target, kind: motion|pulse, anchor:{word,off}, duration}: target is an element id from BEAT-VISUAL-ADD on this beat, off/duration name standards, pulse only on a stressed onset, once, spacing at least the standard"
+estimated_minutes: 8
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: "non-maker"
-review_method: "python3 plans/core/compartments/check_all.py --config <video_config> exits 0, then a non-maker confirms the motion matches the panel's intent and pulse spacing holds, and records yes/no"
+review_method: "check_all exits 0 with choreo checks (target exists, kind motion|pulse camera refused, anchor word in beat, off/duration standards, pulse stressed-onset once with spacing, malformed shape refused), then non-maker yes/no recorded in note"
 film_or_system: film
 skills_to_load: []
 standards_groups: ["visual", "structure"]
-instance_fill: ["scope.unit", "scope.beat", "source=[final PDF @sha, unit file @sha]", "target_files=[<unit_file>]", "target_paths=[/unit/beats/<i>/choreo/<m>]", "may_create_paths=[/unit/beats/<i>/choreo/<m>]", "resolve={video config, unit file, lead inbox, and every index token in target_paths}"]
+instance_fill: ["scope.video, scope.unit, scope.scene, scope.beat", "source=[final PDF @sha, unit file @sha]", "target_files=[<unit_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "target_paths=[/unit/beats/<beat_index>/choreo/<choreo_index>]", "may_create_paths=[/unit/beats/<beat_index>/choreo/<choreo_index>]", "resolve={video_config, unit_file, lead_inbox, beat_index, choreo_index, target_element, before_dir, after_dir}"]
 info_flow: "assets->JSON"
 compartment: beat
-deliverables: [{"kind": "json_path", "path": "<unit_file>#/unit/beats/<i>/choreo/<m>", "check": "python3 plans/core/compartments/check_all.py --config <video_config>"}, {"kind": "json_path", "path": "<unit_file>#/unit/beats/<i>/choreo/<m>", "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit_file> --before-dir $BEFORE_DIR --after-dir $AFTER_DIR"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "json_path", "path": "<unit_file>#/unit/beats/<beat_index>/choreo/<choreo_index>", "check": "python3 plans/core/compartments/check_all.py --config <video_config>"}, {"kind": "json_path", "path": "<unit_file>#/unit/beats/<beat_index>/choreo/<choreo_index>", "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit_file> --before-dir <before_dir> --after-dir <after_dir>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require target,kind,anchor,reviewer_verdict,result --words result:3"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -60,38 +60,34 @@ attempts: 0
 # BEAT-CHOREO-ADD — Add one motion or pulse on an element, anchored to a word
 
 ## 1. Start
-Add exactly one motion or pulse on one element of one beat, anchored to a spoken word. Camera moves are scene depth and belong to SCENE-FILL, never here. Choreography is a decision in JSON that the compiler renders; the asset never carries it. Narration adds meaning, the picture carries motion.
+Add exactly one choreo item. Camera moves are scene depth and refused here. HELD naming SCHEMA-CHANGE until choreo checks exist.
 
 If any `source` path is missing or its sha differs: do not start; set `lifecycle: HELD`, `held_on: <exact input>`, seal a BLOCKED note, take other claimable work.
 
 ## 2. Context gathering (before any change)
-1. the final PDF panel (motion intent)
-2. beats[<i>].audio.words
-3. elements already on the beat
-4. injected standards groups visual, structure (pulse rules, named offsets and durations)
+1. beat visuals[] element ids
+2. beat audio words with stressed onsets
+3. standards visual, structure
 
 ## 3. Steps (stamp each step's start time in the job file)
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
-2. Choose target, kind and anchor word from the panel; check the pulse spacing against the previous pulse in the unit (2 min).
-3. Write the item with off and duration by standard name; no element or audio field changes (2 min).
-4. Run check_all.py and jobs.py check; expect exit 0 on both (1 min).
+2. Snapshot before_dir (1 min).
+3. Write the choreo item exact shape (4 min).
+4. check_all + jobs.py check exit 0 (2 min); note via asset_checks including reviewer_verdict yes/no.
 5. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
-- Commit touches exactly `target_files`; the JSON diff stays inside `target_paths`; no key added or removed.
-- check_all.py exit 0
-- jobs.py check exit 0 (one item added)
-- off and duration name standards
-- pulse on a stressed onset, once, spacing ≥ standard
-- check_all.py: exit 0: target exists, anchor word exists, off and duration name standards, pulse spacing ≥ standard
-- jobs.py: exit 0: exactly one item added
+- Commit touches exactly target_files; JSON diff inside target_paths plus may_create_paths.
+- check_all choreo checks exit 0
+- diff-scope exit 0 with resolved dirs
+- hq note passes asset_checks with target, kind, anchor, reviewer_verdict
 
 ## 5. Report + git stamp
-Subject: `<instance_id> add choreography item to beat`
-Trailers: `Job-Type: BEAT-CHOREO-ADD@v2` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
-Report line: beat, target, kind, anchor word
+Subject: `<instance_id> choreo added`
+Trailers: `Job-Type: BEAT-CHOREO-ADD@v3` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.
 - Kill at 20 min from claim: stop, never merge partial work; OPS-QUEUE-REPAIR finds the step and cause, something changes, then reactivate (never unchanged). Killed twice → ESCALATED.
 - Review no → REJECTED, `<id>-R` for a different worker. Second failure → ESCALATED (type vs input).
+- Choreo checks missing at claim: HELD naming SCHEMA-CHANGE.

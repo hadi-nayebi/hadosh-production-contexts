@@ -21,7 +21,7 @@
    "video + unit standards{}",
    "re-plan only: prior plan + stamp-80 PDF @sha + final PDF @sha"
   ],
-  "output": "one asset plan file for the unit with header unit/pdf_sha/registry_sha: every asset the PDF shows or the narration needs, each row = id, medium (audio|image|video|blender|motion|data), role, cite p<page>.<panel> (or cue:<beat_id> for a sound cue with no panel), and exactly one of producing type id or reuse:<registry id> for an approved registered asset that fits",
+  "output": "one asset plan JSON file for the unit with header unit/pdf_sha/registry_sha: one row per element occurrence the PDF shows or narration needs (repeated elements are separate rows; downstream dedupes by medium+role), each row = id ([A-Za-z0-9_-]+), medium, role, cite p<page>.<panel> canonical or cue:<beat_id>, exactly one of producer or reuse:<registry id>, and depends:<row id> when the producer is a modifier (AUD-WORD-ONSETS, BL-MATERIAL, BL-LIGHT-CAMERA, BL-ANIMATE, VID-EDIT, MG-RIG); no extra row keys; cite existence within PDF bounds is reviewer-checked, completeness is reviewer-only",
   "est": 14,
   "review": "plan_check passes; a non-maker (reviewer lane, paid by the review instance, not this job) walks the PDF panel by panel and names any visible element with no plan row (miss = REJECTED)",
   "fs": "film",
@@ -36,7 +36,7 @@
    "scope.unit",
    "source=[unit PDF @sha, asset registry @sha, unit transcript @sha; re-plan adds prior plan + stamp-80 and final PDF shas]",
    "target_files=[<asset_plan>, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
-   "target_paths=[] (empty by design: the plan file is newly created)",
+   "target_paths=[] may_create_paths=[/assets] (plan JSON newly created; no existing JSON edited)",
    "resolve={unit_pdf, asset_registry, asset_plan, lead_inbox, unit, pdf_sha, registry_sha}"
   ],
   "deliv": [
@@ -48,7 +48,7 @@
    {
     "kind": "hq_note",
     "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
-    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require rows,result --words result:3"
    }
   ],
   "start": "The plan is a list, never production. It may start at stamp 80; when PDF-FINAL100 lands a new sha, re-run on the final sha and re-plan only the panels pdf_checks changes names (re-source, not redo). Reuse beats new: an approved registered asset that fits the role is named reuse, not re-made. Background is a scene element; the void is its invisible state and needs no asset.",
@@ -60,8 +60,8 @@
   ],
   "steps": [
    "Record the PDF/registry shas in the plan header (1 min).",
-   "Walk every panel; write one row per visible element and per sound cue, with cite (6 min). Background/void rows follow standard V6; sound-cue rows follow A3.",
-   "Match each row against the registry: reuse only an approved asset whose medium and role fit; otherwise name the producing type (3 min).",
+   "Walk every panel; write one row per visible element and per sound cue, with cite (6 min). Background/void rows follow standard V6; sound-cue rows follow A3. Repeated elements get separate rows (dedupe downstream by medium+role); modifier producers name depends:<source row>.",
+   "Match each row against the registry: reuse only an approved asset whose medium and role fit; otherwise name the producing type (3 min). Repeated elements get separate rows (dedupe downstream by medium+role); modifier producers name depends:<source row>.",
    "Run plan_check with the expected header; hand to the lead (2 min)."
   ],
   "done": [
@@ -74,7 +74,7 @@
   "fail": [
    "A PDF panel is ambiguous about what is shown: HELD on PDF-APPLY for that panel, never guess the asset."
   ],
-  "version": 6
+  "version": 7
  },
  {
   "id": "ASSET-PACK",
@@ -192,7 +192,7 @@
    "music",
    "find"
   ],
-  "ready": "an asset plan row of medium audio, role music exists AND the audio standards group carries the music brief (mood, ducking, loudness)",
+  "ready": "ASSET-PLAN instance DONE at the pinned plan sha with a row medium audio, role music for scope.asset AND audio standards carry the music brief (mood, ducking, loudness)",
   "nopick": "no music brief in standards (STOP, missing standard); a registered approved track already fills this row",
   "inputs": [
    "asset plan row",
@@ -200,8 +200,8 @@
    "target length from the video runtime"
   ],
   "output": "one track file under the asset folder plus a provenance file: source URL, author, licence name and URL, proof the licence allows a public non-commercial repo and a published video, duration, and why it fits the brief",
-  "est": 10,
-  "review": "every deliverable command exits 0 (duration, signal, loudness, provenance with licence allow-list and host); then a non-maker opens licence_url and confirms it permits this use, and judges fit to the plan row's mood; licence unclear = REJECTED",
+  "est": 12,
+  "review": "every deliverable command exits 0 (duration, signal, loudness, provenance with licence allow-list and host); then a non-maker opens licence_url and confirms it permits this use, and judges fit to the plan row's mood; licence unclear = REJECTED Reviewer confirms source_url host matches the actual download source; fit reason at least 4 distinct words (note check).",
   "fs": "film",
   "std": [
    "audio",
@@ -211,7 +211,7 @@
   "comp": "video",
   "fill": [
    "scope.asset",
-   "target_files=[<track_file>, <provenance_file>]",
+   "target_files=[<track_file>, <provenance_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
    "resolve={track_file=<video assets dir>/audio/music/<asset_id>.<ext>, provenance_file=<video assets dir>/audio/music/<asset_id>.provenance.yaml, music_min_seconds=standards.audio.music_min_seconds, found_provenance_keys=standards.structure.found_provenance_keys, audio_min_mean_db=standards.audio.audio_min_mean_db, licence_allow=standards.structure.licence_allow, found_lufs_min=standards.audio.found_audio_lufs[0], found_lufs_max=standards.audio.found_audio_lufs[1], found_audio_tp_max=standards.audio.found_audio_tp_max, lead_inbox}"
   ],
   "deliv": [
@@ -238,7 +238,7 @@
    {
     "kind": "hq_note",
     "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
-    "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require asset,source_host,fit,result --words fit:4,result:3"
    }
   ],
   "start": "One music track carries the video, ducked under voice. A track without a verifiable licence never enters the repo.",
@@ -261,6 +261,6 @@
   "fail": [
    "No candidate with a clear licence in the time box: SUBMIT the three candidates and why each failed, never a doubtful track."
   ],
-  "version": 6
+  "version": 7
  }
 ]

@@ -13,7 +13,7 @@
    "light",
    "camera"
   ],
-  "ready": "BL-MODEL and BL-MATERIAL for this scene are DONE and registered AND the asset plan row names the panel, frame size and camera intent AND the visual standards carry image_min_px and image_min_std",
+  "ready": "HELD until headless blend readback check exists with planted tests (blend_checks plan job): then BL-MODEL/BL-MATERIAL DONE at sha and asset plan row pinned",
   "nopick": "model or material not registered approved; the look needs new geometry (BL-MODEL) or a new material (BL-MATERIAL); motion is being set here (that is BL-ANIMATE)",
   "inputs": [
    "registered .blend @sha (model + material done)",
@@ -34,7 +34,7 @@
    "scope.asset",
    "scope.scene",
    "source=[.blend @sha, asset plan row @sha]",
-   "target_files=[<blend_file>, <still_file>, <lc_record>, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "target_paths=[] may_create_paths=[] (blend/still/record files, no JSON) target_files=[<blend_file>, <still_file>, <lc_record>, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
    "resolve={blend_file=<video assets dir>/video/<asset_id>-lit.blend, still_file=<video assets dir>/images/<asset_id>-lc.png, lc_record=<video assets dir>/video/<asset_id>.lightcamera.yaml, frame_w=asset_plan.row.frame_w, frame_h=asset_plan.row.frame_h, image_min_std=standards.visual.image_min_std, lead_inbox}"
   ],
   "deliv": [
@@ -81,7 +81,7 @@
    {
     "kind": "hq_note",
     "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
-    "check": "bash -c \"grep -q '[^[:space:]]' plans/hq/<lead_inbox>/<instance_id>-submit.md\""
+    "check": "bash -c \"grep -qw '<instance_id>' plans/hq/<lead_inbox>/<instance_id>-submit.md && grep -qw '<asset_id>' plans/hq/<lead_inbox>/<instance_id>-submit.md\""
    }
   ],
   "start": "Lights and camera only. Geometry, materials and motion belong to their own types; never fix them here.",
@@ -104,7 +104,7 @@
   "fail": [
    "Look cannot reach the panel with light/camera alone: HELD naming the BL-MODEL or BL-MATERIAL row it needs; never fake depth with a flat plane."
   ],
-  "version": 3
+  "version": 4
  },
  {
   "id": "REV-ROW",

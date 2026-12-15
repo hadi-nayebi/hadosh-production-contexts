@@ -3,7 +3,7 @@ type_id: ASSET-RELINK
 title: "Point one JSON element at a replaced asset, nothing else moves"
 group: json
 subgroup: assets
-version: 4
+version: 5
 status: draft-for-review
 kind: atomic
 children: []
@@ -24,10 +24,10 @@ review_method: "the eq and diff-scope checks prove the diff is exactly the one r
 film_or_system: film
 skills_to_load: []
 standards_groups: ["visual", "structure"]
-instance_fill: ["scope.unit", "scope.path (element_path = the asset-reference leaf)", "source=[unit file @sha, registry @sha]", "target_files=[<unit_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "target_paths=[<element_path>]", "resolve={unit_file, element_path, old_asset, new_asset, registry_file, lead_inbox, unit_before=<unit file extracted at the source sha, never worker-supplied>, unit_before_sha=<source sha>}"]
+instance_fill: ["scope.unit", "scope.path (element_path = the asset-reference leaf)", "source=[unit file @sha, registry @sha]", "target_files=[<unit_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "target_paths=[<element_path>]", "resolve={video_config, unit_before_sha256=<sha256 of unit_before at mint>, unit_file, element_path, old_asset, new_asset, registry_file, lead_inbox, unit_before=<unit file extracted at the source sha, never worker-supplied>, unit_before_sha=<source sha>}"]
 info_flow: "assets->JSON"
 compartment: beat
-deliverables: [{"kind": "json_path", "path": "<unit_file>#<element_path>", "check": "python3 plans/core/jobs/json_checks.py eq <unit_file> <element_path> <new_asset>"}, {"kind": "json_path", "path": "<unit_file>#<element_path>", "check": "python3 plans/core/jobs/json_checks.py diff-scope <unit_before> <unit_file> <element_path>"}, {"kind": "json_path", "path": "<unit_before>#<element_path>", "check": "python3 plans/core/jobs/json_checks.py eq <unit_before> <element_path> <old_asset>"}, {"kind": "file", "path": "<registry_file>", "check": "jq -e --arg n <new_asset> --arg o <old_asset> '([.assets[]|select(.id==$n and .approved==true)]|length==1) and ([.assets[]|select(.id==$n)|.role]==[.assets[]|select(.id==$o)|.role]) and ($n!=$o)' <registry_file>"}, {"kind": "file", "path": "<unit_file>", "check": "python3 plans/core/compartments/check_all.py --config <video_config>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "bash -c \"grep -qw '<instance_id>' plans/hq/<lead_inbox>/<instance_id>-submit.md && grep -qw '<old_asset>' plans/hq/<lead_inbox>/<instance_id>-submit.md && grep -qw '<new_asset>' plans/hq/<lead_inbox>/<instance_id>-submit.md\""}]
+deliverables: [{"kind": "json_path", "path": "<unit_file>#<element_path>", "check": "python3 plans/core/jobs/json_checks.py eq <unit_file> <element_path> <new_asset>"}, {"kind": "json_path", "path": "<unit_file>#<element_path>", "check": "python3 plans/core/jobs/json_checks.py diff-scope --before <unit_before> --after <unit_file> --paths <element_path> --require-change"}, {"kind": "json_path", "path": "<unit_before>#<element_path>", "check": "python3 plans/core/jobs/json_checks.py eq <unit_before> <element_path> <old_asset>"}, {"kind": "file", "path": "<registry_file>", "check": "jq -e --arg n <new_asset> --arg o <old_asset> '([.assets[]|select(.id==$n and .status==\"approved\")]|length==1) and ([.assets[]|select(.id==$n)|.role]==[.assets[]|select(.id==$o)|.role]) and ([.assets[]|select(.id==$n)|.medium]==[.assets[]|select(.id==$o)|.medium]) and ([.assets[]|select(.id==$n)|(.width//0)]==[.assets[]|select(.id==$o)|(.width//0)]) and ([.assets[]|select(.id==$n)|(.height//0)]==[.assets[]|select(.id==$o)|(.height//0)]) and ([.assets[]|select(.id==$n)|(.duration_s//0)]==[.assets[]|select(.id==$o)|(.duration_s//0)]) and ($n!=$o)' <registry_file>"}, {"kind": "file", "path": "<unit_file>", "check": "python3 plans/core/compartments/check_all.py --config <video_config>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "bash -c \"grep -qw '<instance_id>' plans/hq/<lead_inbox>/<instance_id>-submit.md && grep -qw '<old_asset>' plans/hq/<lead_inbox>/<instance_id>-submit.md && grep -qw '<new_asset>' plans/hq/<lead_inbox>/<instance_id>-submit.md\""}, {"kind": "file", "path": "<unit_before>", "check": "bash -c \"echo '<unit_before_sha256>  <unit_before>' | sha256sum -c -\""}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -84,10 +84,11 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 5. Report + git stamp
 Subject: `<instance_id> asset relinked`
-Trailers: `Job-Type: ASSET-RELINK@v4` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: ASSET-RELINK@v5` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.
 - Kill at 20 min from claim: stop, never merge partial work; OPS-QUEUE-REPAIR finds the step and cause, something changes, then reactivate (never unchanged). Killed twice → ESCALATED.
 - Review no → REJECTED, `<id>-R` for a different worker. Second failure → ESCALATED (type vs input).
 - new asset dimensions/duration break the element: stop, HELD on a visual-add instance; never stretch here.
+- Registry schema is status: approved everywhere (plan_check and here); approved:true rows refuse. Dimensions/duration must match the old asset exactly in the registry check; a different fit is HELD naming the tolerance decision, never silently relinked. check_all exit 3 (usage/unreadable) is a mint defect: fix resolve and re-mint, never seal.

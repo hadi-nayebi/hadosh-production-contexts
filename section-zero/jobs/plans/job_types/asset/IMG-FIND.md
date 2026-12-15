@@ -3,7 +3,7 @@ type_id: IMG-FIND
 title: "Find one licensed existing image for one planned asset"
 group: asset
 subgroup: image
-version: 7
+version: 8
 status: draft-for-review
 kind: atomic
 children: []
@@ -82,13 +82,14 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 - still format proven by codec and the codec matches the file extension (not a renamed video or mislabelled still)
 - real content (std)
 - allow-listed licence, strict tie: cc name+version path, cc0 public-domain path, pixabay/mixkit licence page on the source host, public-domain proof on the source host, no own-generated
-- fit and licence_proof carry real words; provenance tied by exact equality to asset id and plan row and by full sha to the image
+- author and source existence are reviewer-only: no check can prove a URL path or author name is real (a well-formed fake such as a host's /photos/<slug>-<n> passes every shape test), so the non-maker reviewer opens source_url and licence_url and confirms author, image and licence before ASSET-REGISTER accepts the asset
+- fit and licence_proof carry at least four distinct words each (a repeated word does not count); provenance tied by exact equality to asset id and plan row and by full sha to the image
 - three distinct rejected candidates with distinct sources and reasons, plus exactly one chosen whose source is the provenance source_url
 - inbox note names the instance, the result and next: ASSET-REGISTER
 
 ## 5. Report + git stamp
 Subject: `<instance_id> image found`
-Trailers: `Job-Type: IMG-FIND@v7` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: IMG-FIND@v8` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

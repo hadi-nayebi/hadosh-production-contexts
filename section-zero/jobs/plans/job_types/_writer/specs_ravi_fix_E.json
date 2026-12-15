@@ -1,0 +1,348 @@
+[
+ {
+  "id": "UNIT-AUDIO-PASS",
+  "title": "Own one unit's audio line to an audio-only unit",
+  "group": "json",
+  "sub": "audio-line",
+  "version": 3,
+  "kind": "composite",
+  "children": [
+   "BEAT-TEXT-FILL",
+   "BEAT-AUDIO-LINK",
+   "UNIT-AUDIO-FEEL",
+   "JSON-CHECK"
+  ],
+  "owner": "lead",
+  "lane": "builder",
+  "chats": [
+   "builder"
+  ],
+  "tags": [
+   "json",
+   "audio-line",
+   "unit",
+   "composite",
+   "transcript-ready"
+  ],
+  "ready": "BEAT-CREATE DONE for this scope.video,scope.unit at the pinned unit sha AND transcript locked (TX instance DONE at sha in source) AND no other UNIT-AUDIO-PASS live or DONE for this video+unit (instance_checks one-open --key scope.video,scope.unit refuses)",
+  "nopick": "transcript not locked; another UNIT-AUDIO-PASS live or DONE for this video+unit; unit already approval stage 100",
+  "inputs": [
+   "unit file @sha with beat containers (BEAT-CREATE)",
+   "locked transcript @sha",
+   "video + unit standards{} @sha"
+  ],
+  "output": "audio line complete: every beat text-filled and audio-linked, pauses felt, JSON-CHECK green, /unit/audio_line_status = done; staging/playable is LIVE-PROMOTE's promise, not this type's",
+  "est": 7,
+  "review": "python3 plans/core/jobs/instance_checks.py close <instance_id> --expect-types BEAT-TEXT-FILL,BEAT-AUDIO-LINK,UNIT-AUDIO-FEEL,JSON-CHECK --counts BEAT-TEXT-FILL:<beat_count>,BEAT-AUDIO-LINK:<beat_count> exits 0 and check_all exits 0, then a non-maker plays the unit end to end and records yes/no",
+  "fs": "film",
+  "std": [
+   "audio",
+   "structure"
+  ],
+  "fill": [
+   "scope.video, scope.unit",
+   "source=[unit file @sha, locked transcript @sha, standards @sha]",
+   "target_files=[<unit_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md] plus child instance files minted at claim",
+   "target_paths=[/unit/audio_line_status] (parent writes only its own status; beat paths belong to children)",
+   "may_create_paths=[/unit/audio_line_status]",
+   "resolve={video_config, unit_file, lead_inbox, beat_count}"
+  ],
+  "flow": "assets->JSON",
+  "comp": "unit",
+  "deliv": [
+   {
+    "kind": "children",
+    "path": "plans/job_instances/<instance_id>.md",
+    "check": "python3 plans/core/jobs/instance_checks.py close <instance_id> --expect-types BEAT-TEXT-FILL,BEAT-AUDIO-LINK,UNIT-AUDIO-FEEL,JSON-CHECK --counts BEAT-TEXT-FILL:<beat_count>,BEAT-AUDIO-LINK:<beat_count>"
+   },
+   {
+    "kind": "json_path",
+    "path": "<unit_file>#/unit/audio_line_status",
+    "check": "python3 plans/core/jobs/json_checks.py eq <unit_file> /unit/audio_line_status done"
+   },
+   {
+    "kind": "file",
+    "path": "<unit_file>",
+    "check": "python3 plans/core/compartments/check_all.py --config <video_config>"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require audio_line_status,result --words result:3"
+   }
+  ],
+  "start": "Parent for one unit's audio line. This parent mints the children at claim (OPS-INSTANCE-CREATE is the minter of record for later gap children); own work is only minting and wrap-up. Children carry scope.video,scope.unit,scope.beat so close counts are per beat.",
+  "context": [
+   "unit file beats[] at the pinned sha (beat_count)",
+   "locked transcript",
+   "injected standards audio, structure"
+  ],
+  "steps": [
+   "Mint children (2 min): BEAT-TEXT-FILL and BEAT-AUDIO-LINK one per beat id, UNIT-AUDIO-FEEL, JSON-CHECK, parent_instance = this instance, dependency order text -> link -> feel -> check; instance_checks missing --expect-types BEAT-TEXT-FILL,BEAT-AUDIO-LINK,UNIT-AUDIO-FEEL,JSON-CHECK exits 0.",
+   "Wait HELD on children (0 own min): held_on names the open children; held time leaves the kill clock.",
+   "Close (3 min): instance_checks close with --counts per beat exits 0, check_all exits 0, write /unit/audio_line_status = done (the only parent write), note via asset_checks."
+  ],
+  "done_scope": "Commit touches exactly target_files; JSON diff inside /unit/audio_line_status only.",
+  "done": [
+   "close counts prove one BEAT-TEXT-FILL and one BEAT-AUDIO-LINK group per beat, all finished with non-maker review",
+   "audio_line_status equals done by json_checks eq",
+   "hq note passes asset_checks note --instance"
+  ],
+  "stamp": "audio line done",
+  "fail": [
+   "A child REJECTED twice: ESCALATED, parent stays HELD naming the child."
+  ]
+ },
+ {
+  "id": "SCENE-FILL",
+  "title": "Fill one scene: beat range, background state, camera and motion",
+  "group": "json",
+  "sub": "visual-line-pdf-ready",
+  "version": 3,
+  "lane": "builder",
+  "chats": [
+   "builder"
+  ],
+  "tags": [
+   "json",
+   "visual-line",
+   "scene",
+   "atomic",
+   "pdf-approved"
+  ],
+  "ready": "HELD until plans/core/jobs/scene_check.py exists with planted tests (SCHEMA-CHANGE plan job): then PDF-FINAL100 DONE at sha AND SCENE-CREATE DONE for scope.scene AND SCHEMA-MIGRATE DONE; ready_when names those producing instances DONE at the pinned shas",
+  "nopick": "scene_check.py absent (HELD naming SCHEMA-CHANGE); unit PDF not stamped final; scene already filled at this PDF sha; overlapping target_paths claim on the same unit file",
+  "inputs": [
+   "unit file @sha",
+   "final PDF @sha (pages for this scene)",
+   "standards visual, structure",
+   "asset registry @sha (background pointers)"
+  ],
+  "output": "one scenes[] entry filled: contiguous beat range, background pointer or void state visible true|false, camera moves anchored {anchor, off} to words inside the range, light, material, grammar, background motion; scene_id set on exactly the beats in the range; no stored time",
+  "est": 9,
+  "review": "python3 plans/core/jobs/scene_check.py <unit_file> --scene <scene_id> --registry <asset_registry> exits 0 (contiguous range, scene_id on exactly those beats, anchors inside range, background registered or visible false, no stored time) and check_all exits 0, then a non-maker re-reads the PDF pages and records yes/no per field",
+  "fs": "film",
+  "std": [
+   "visual",
+   "structure"
+  ],
+  "fill": [
+   "scope.video, scope.unit, scope.scene",
+   "source=[final PDF @sha, unit file @sha, asset registry @sha]",
+   "target_files=[<unit_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "target_paths=[/unit/scenes/<scene_index>, /unit/beats/<beat_index>/scene_id for each named beat index in the range, expanded at mint]",
+   "may_create_paths=[/unit/scenes/<scene_index>/*]",
+   "resolve={video_config, unit_file, lead_inbox, scene_id, scene_index, beat_indices, asset_registry, before_dir, after_dir}"
+  ],
+  "flow": "assets+PDF->JSON",
+  "comp": "scene",
+  "deliv": [
+   {
+    "kind": "json_path",
+    "path": "<unit_file>#/unit/scenes/<scene_index>",
+    "check": "python3 plans/core/jobs/scene_check.py <unit_file> --scene <scene_id> --registry <asset_registry>"
+   },
+   {
+    "kind": "json_path",
+    "path": "<unit_file>#/unit/beats",
+    "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit_file> --before-dir <before_dir> --after-dir <after_dir>"
+   },
+   {
+    "kind": "file",
+    "path": "<unit_file>",
+    "check": "python3 plans/core/compartments/check_all.py --config <video_config>"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require scene,range,background,result --words result:3"
+   }
+  ],
+  "start": "Fill one scene from its final PDF. Background is an element with visible/invisible state; the void is that state, never an image. A scene stores no time. HELD naming SCHEMA-CHANGE until scene_check.py lands with planted tests; a named check that cannot run never ships as ready.",
+  "context": [
+   "final PDF pages for this scene",
+   "unit file scenes[] and beats[]",
+   "injected standards visual, structure",
+   "asset registry entries named by the PDF"
+  ],
+  "steps": [
+   "Snapshot before_dir/after_dir from resolve (1 min): copy unit file to <before_dir> before any edit.",
+   "Fill scenes[<scene_index>] and scene_id on exactly the named beat indices (5 min); anchors {anchor, off} name words inside the range and standards for offsets.",
+   "Run scene_check and check_all until exit 0 (2 min); note via asset_checks."
+  ],
+  "done_scope": "Commit touches exactly target_files; JSON diff inside target_paths plus may_create_paths.",
+  "done": [
+   "scene_check exit 0: contiguous range, scene_id exactly on range beats, anchors inside, background registered or visible false, no stored time",
+   "jobs.py check diff-scope exit 0 with resolved before/after dirs",
+   "hq note passes asset_checks note --instance"
+  ],
+  "stamp": "scene filled",
+  "fail": [
+   "scene_check.py missing at claim: HELD naming SCHEMA-CHANGE, take other work."
+  ]
+ },
+ {
+  "id": "BEAT-VISUAL-ADD",
+  "title": "Add one visual element to one beat",
+  "group": "json",
+  "sub": "visual-line-asset-ready",
+  "version": 3,
+  "lane": "builder",
+  "chats": [
+   "builder"
+  ],
+  "tags": [
+   "json",
+   "visual-line",
+   "beat",
+   "atomic",
+   "asset-ready"
+  ],
+  "ready": "HELD until compartments_core visuals checks land with planted tests (SCHEMA-CHANGE plan job): then PDF-FINAL100, BEAT-AUDIO-LINK, ASSET-REGISTER and SCENE-FILL DONE at pinned shas for scope.video,scope.unit,scope.beat",
+  "nopick": "visuals checks absent (HELD naming SCHEMA-CHANGE); asset not registered; beat scene not filled; duplicate asset already on beat",
+  "inputs": [
+   "unit file @sha",
+   "final PDF @sha",
+   "asset manifest entry @sha",
+   "standards visual, structure"
+  ],
+  "output": "one element in beats[<beat_index>].visuals[] with exact shape {id, asset, layer, position, appear:{anchor,off}, leave:{anchor,off}}: id unique in unit, asset in manifest, anchor a word in this unit, off a named standard, layer/position enumerated by standards",
+  "est": 8,
+  "review": "check_all exits 0 with visuals checks (asset in manifest, anchor resolves, off names a standard, layer/position enumerated, id unique, no duplicate asset on beat, malformed shape refused), then non-maker yes/no per field",
+  "fs": "film",
+  "std": [
+   "visual",
+   "structure"
+  ],
+  "fill": [
+   "scope.video, scope.unit, scope.scene, scope.beat",
+   "source=[final PDF @sha, asset manifest entry @sha, unit file @sha]",
+   "target_files=[<unit_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "target_paths=[/unit/beats/<beat_index>/visuals/<element_index>]",
+   "may_create_paths=[/unit/beats/<beat_index>/visuals/<element_index>]",
+   "resolve={video_config, unit_file, lead_inbox, beat_index, element_index, element_id, before_dir, after_dir}"
+  ],
+  "flow": "assets->JSON",
+  "comp": "beat",
+  "deliv": [
+   {
+    "kind": "json_path",
+    "path": "<unit_file>#/unit/beats/<beat_index>/visuals/<element_index>",
+    "check": "python3 plans/core/compartments/check_all.py --config <video_config>"
+   },
+   {
+    "kind": "json_path",
+    "path": "<unit_file>#/unit/beats/<beat_index>/visuals/<element_index>",
+    "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit_file> --before-dir <before_dir> --after-dir <after_dir>"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require beat,element,anchor,result --words result:3"
+   }
+  ],
+  "start": "Add exactly one visual element. Element shape is fixed above; every field validates against visual/structure standards cited in the note. HELD naming SCHEMA-CHANGE until visuals checks exist; never a named check that cannot run.",
+  "context": [
+   "final PDF panel for this beat",
+   "asset manifest entry",
+   "beat audio words (anchors)",
+   "standards visual, structure"
+  ],
+  "steps": [
+   "Snapshot before_dir (1 min).",
+   "Write the element with exact shape (4 min); appear/leave anchors name words in this unit, offs name standards.",
+   "check_all + jobs.py check exit 0 (2 min); note via asset_checks."
+  ],
+  "done_scope": "Commit touches exactly target_files; JSON diff inside target_paths plus may_create_paths.",
+  "done": [
+   "check_all visuals checks exit 0",
+   "diff-scope exit 0 with resolved dirs",
+   "hq note passes asset_checks note --instance with beat, element, anchor"
+  ],
+  "stamp": "visual added",
+  "fail": [
+   "Visuals checks missing at claim: HELD naming SCHEMA-CHANGE."
+  ]
+ },
+ {
+  "id": "BEAT-CHOREO-ADD",
+  "title": "Add one motion or pulse on an element, anchored to a word",
+  "group": "json",
+  "sub": "visual-line-asset-ready",
+  "version": 3,
+  "lane": "builder",
+  "chats": [
+   "builder"
+  ],
+  "tags": [
+   "json",
+   "visual-line",
+   "beat",
+   "atomic",
+   "asset-ready"
+  ],
+  "ready": "HELD until compartments_core choreo checks land with planted tests (SCHEMA-CHANGE plan job): then BEAT-VISUAL-ADD DONE for the target element and PDF-FINAL100 DONE at pinned shas",
+  "nopick": "choreo checks absent (HELD naming SCHEMA-CHANGE); target element not on beat; anchor word not in beat audio words; kind camera (camera is scene depth)",
+  "inputs": [
+   "unit file @sha",
+   "final PDF @sha",
+   "standards visual, structure (spacing, onset, duration)"
+  ],
+  "output": "one item in beats[<beat_index>].choreo[] with exact shape {target, kind: motion|pulse, anchor:{word,off}, duration}: target is an element id from BEAT-VISUAL-ADD on this beat, off/duration name standards, pulse only on a stressed onset, once, spacing at least the standard",
+  "est": 8,
+  "review": "check_all exits 0 with choreo checks (target exists, kind motion|pulse camera refused, anchor word in beat, off/duration standards, pulse stressed-onset once with spacing, malformed shape refused), then non-maker yes/no recorded in note",
+  "fs": "film",
+  "std": [
+   "visual",
+   "structure"
+  ],
+  "fill": [
+   "scope.video, scope.unit, scope.scene, scope.beat",
+   "source=[final PDF @sha, unit file @sha]",
+   "target_files=[<unit_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "target_paths=[/unit/beats/<beat_index>/choreo/<choreo_index>]",
+   "may_create_paths=[/unit/beats/<beat_index>/choreo/<choreo_index>]",
+   "resolve={video_config, unit_file, lead_inbox, beat_index, choreo_index, target_element, before_dir, after_dir}"
+  ],
+  "flow": "assets->JSON",
+  "comp": "beat",
+  "deliv": [
+   {
+    "kind": "json_path",
+    "path": "<unit_file>#/unit/beats/<beat_index>/choreo/<choreo_index>",
+    "check": "python3 plans/core/compartments/check_all.py --config <video_config>"
+   },
+   {
+    "kind": "json_path",
+    "path": "<unit_file>#/unit/beats/<beat_index>/choreo/<choreo_index>",
+    "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit_file> --before-dir <before_dir> --after-dir <after_dir>"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require target,kind,anchor,reviewer_verdict,result --words result:3"
+   }
+  ],
+  "start": "Add exactly one choreo item. Camera moves are scene depth and refused here. HELD naming SCHEMA-CHANGE until choreo checks exist.",
+  "context": [
+   "beat visuals[] element ids",
+   "beat audio words with stressed onsets",
+   "standards visual, structure"
+  ],
+  "steps": [
+   "Snapshot before_dir (1 min).",
+   "Write the choreo item exact shape (4 min).",
+   "check_all + jobs.py check exit 0 (2 min); note via asset_checks including reviewer_verdict yes/no."
+  ],
+  "done_scope": "Commit touches exactly target_files; JSON diff inside target_paths plus may_create_paths.",
+  "done": [
+   "check_all choreo checks exit 0",
+   "diff-scope exit 0 with resolved dirs",
+   "hq note passes asset_checks with target, kind, anchor, reviewer_verdict"
+  ],
+  "stamp": "choreo added",
+  "fail": [
+   "Choreo checks missing at claim: HELD naming SCHEMA-CHANGE."
+  ]
+ }
+]

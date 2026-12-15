@@ -11,8 +11,12 @@ Exit 0 ok · 1 finding · 2 usage/unreadable.
 
 Score file format (every key exactly once, `key: value`; nothing else except blank lines and gap lines):
   sha: <the live sha scored; must equal --sha>
-  stage: <readiness stage scored; must equal --stage>
-  reference: <the comparison reference scored against; must equal --reference>
+  stage: stamp80 | final100   (enumerated; must equal --stage)
+  reference: <name>@<sha>     (must equal --reference; bare names refuse)
+  player: https://...<sha>... (watch proof: the player link watched, carrying the scored sha)
+  watched_s: N                (seconds watched straight through, 1..180)
+  previous_scores: none | <json_score_*.md>,...  (blind declaration: must exactly name the other
+                              json_score_*.md files in --unit-dir; undeclared previous scores refuse)
   transcript: N   audio: N   visual: N   structure: N      (integers 0..100, no leading zeros)
   weights: transcript=25,audio=25,visual=25,structure=25   (stated, equal; anything else refuses)
   below_reference: none | <id>,<id>                         (stretches below the reference)
@@ -26,7 +30,8 @@ gap line; numbered, prose or malformed gap lines refuse.
 """
 import glob, json, os, re, subprocess, sys, tempfile, shutil
 
-KEYS = ['sha', 'stage', 'reference', 'transcript', 'audio', 'visual', 'structure', 'weights', 'below_reference', 'score', 'gaps']
+KEYS = ['sha', 'stage', 'reference', 'player', 'watched_s', 'previous_scores', 'transcript', 'audio', 'visual', 'structure', 'weights', 'below_reference', 'score', 'gaps']
+STAGES = {'stamp80', 'final100'}
 GROUPS = ['transcript', 'audio', 'visual', 'structure']
 NUM = re.compile(r'^(0|[1-9][0-9]?|100)$')
 GAP = re.compile(r'^- ([^|]+?) \| ([^|]+?) \| \[([^\]]+)\] \| ([A-Z0-9-]+)\s*$')
@@ -53,6 +58,17 @@ def check(f, sha, unit, std, catalog, reference, stage, pdf=None, unit_dir=None)
     if errs: return errs
     for k, want in (('sha', sha), ('stage', stage), ('reference', reference)):
         if vals[k] != want: errs.append(f'{k} {vals[k]!r} != {want!r}')
+    if vals['stage'] not in STAGES: errs.append(f"stage {vals['stage']!r} not in {sorted(STAGES)}")
+    if not re.fullmatch(r'[^@\s]+@[^@\s]+', vals['reference']): errs.append(f"reference {vals['reference']!r} is not <name>@<sha>")
+    if not vals['player'].startswith('https://') or sha not in vals['player']:
+        errs.append('player is not an https link carrying the scored sha (watch proof)')
+    if not re.fullmatch(r'[1-9][0-9]*', vals['watched_s']) or not (1 <= int(vals['watched_s']) <= 180):
+        errs.append(f"watched_s {vals['watched_s']!r} is not 1..180")
+    if unit_dir:
+        others = sorted(x for x in os.listdir(unit_dir) if x.startswith('json_score_') and x.endswith('.md')
+                        and os.path.join(unit_dir, x) != os.path.abspath(f)) if os.path.isdir(unit_dir) else []
+        declared = [] if vals['previous_scores'] == 'none' else sorted(x.strip() for x in vals['previous_scores'].split(',') if x.strip())
+        if declared != others: errs.append(f'previous_scores {declared} != other score files in unit dir {others} (blind declaration)')
     nums = {}
     for k in GROUPS + ['score']:
         if not NUM.match(vals[k]): errs.append(f'{k} {vals[k]!r} is not an integer 0..100 without leading zeros')
@@ -79,11 +95,16 @@ def check(f, sha, unit, std, catalog, reference, stage, pdf=None, unit_dir=None)
     else:
         if int(vals['gaps']) != len(gaps): errs.append(f'gaps: {vals["gaps"]} but {len(gaps)} gap lines')
         if nums.get('score', 0) >= 80: errs.append(f'score {nums.get("score")} >= 80 with gaps open')
-    gap_ids = set()
+    gap_ids, triples = set(), set()
     for n, s in gaps:
         m = GAP.match(s)
         if not m: errs.append(f'line {n}: gap line malformed (want "- id | defect | [cite] | TYPE"): {s[:60]!r}'); continue
-        gid, _, cite, typ = (x.strip() for x in m.groups()); gap_ids.add(gid)
+        gid, defect, cite, typ = (x.strip() for x in m.groups()); gap_ids.add(gid)
+        if len(set(re.findall(r'[a-z0-9]+', defect.lower()))) < 4:
+            errs.append(f'line {n}: defect {defect!r} has fewer than 4 distinct words')
+        triple = (gid, cite, typ)
+        if triple in triples: errs.append(f'line {n}: duplicate gap (id, citation, fixing type) {triple}')
+        triples.add(triple)
         if gid not in ids: errs.append(f'line {n}: {gid!r} is no beat or scene id in the unit file')
         if re.fullmatch(r'[TAVS]\d+', cite):
             if cite not in sids: errs.append(f'line {n}: standard {cite} not in the injected standards')
@@ -113,10 +134,10 @@ def selftest():
     A = dict(sha='abc', unit=unit, std=std, catalog=os.path.join(d, 'types'), reference='ref@r1', stage='stamp80', unit_dir=d)
     def run(text):
         p = os.path.join(d, 's.md'); open(p, 'w').write(text); return check(p, **A)
-    head = 'sha: abc\nstage: stamp80\nreference: ref@r1\ntranscript: {}\naudio: {}\nvisual: {}\nstructure: {}\nweights: transcript=25,audio=25,visual=25,structure=25\nbelow_reference: {}\nscore: {}\n'
+    head = 'sha: abc\nstage: stamp80\nreference: ref@r1\nplayer: https://player.example/watch?sha=abc\nwatched_s: 90\nprevious_scores: none\ntranscript: {}\naudio: {}\nvisual: {}\nstructure: {}\nweights: transcript=25,audio=25,visual=25,structure=25\nbelow_reference: {}\nscore: {}\n'
     clean = head.format(100, 100, 100, 100, 'none', 100) + 'gaps: none\n'
     assert run(clean) == [], run(clean); ok += 1                                                           # clean 100 passes
-    gapped = head.format(70, 70, 70, 70, 'none', 70) + 'gaps: 2\n- b1 | caption late | [S1] | FIX-A\n- s1 | void too long | [H:HADI_FEEDBACK_1.md] | FIX-A\n'
+    gapped = head.format(70, 70, 70, 70, 'none', 70) + 'gaps: 2\n- b1 | caption arrives after the word | [S1] | FIX-A\n- s1 | void held far too long | [H:HADI_FEEDBACK_1.md] | FIX-A\n'
     assert run(gapped) == [], run(gapped); ok += 1
     plants = [
         clean.replace('score: 100', 'score: 999'),                                                         # 999
@@ -133,9 +154,19 @@ def selftest():
         clean.replace('sha: abc', 'sha: other'),                                                           # wrong sha
         clean.replace('weights: transcript=25,audio=25,visual=25,structure=25', 'weights: visual=100'),    # weights changed
         head.format(100, 100, 100, 60, 'none', 100) + 'gaps: none\n',                                     # score != mean
+        head.format(70, 70, 70, 70, 'none', 70) + 'gaps: 2\n- b1 | caption arrives after word | [S1] | FIX-A\n- b1 | caption arrives after word | [S1] | FIX-A\n',  # duplicate triple (Noema r2)
+        head.format(70, 70, 70, 70, 'none', 70) + 'gaps: 1\n- b1 | banana | [S1] | FIX-A\n',              # one-word defect (Noema r2)
+        clean.replace('player: https://player.example/watch?sha=abc\n', ''),                              # no watch proof
+        clean.replace('sha=abc', 'sha=other'),                                                             # watched a different sha
+        clean.replace('watched_s: 90', 'watched_s: 999'),                                                  # runtime bound
+        clean.replace('stage: stamp80', 'stage: banana'),                                                  # stage not enumerated
+        clean.replace('reference: ref@r1', 'reference: ref'),                                              # reference without sha
     ]
     for i, p in enumerate(plants):
         assert run(p), f'plant {i} passed'; ok += 1
+    open(os.path.join(d, 'json_score_old.md'), 'w').write('old')
+    assert run(clean), 'undeclared previous score passed'; ok += 1
+    assert run(clean.replace('previous_scores: none', 'previous_scores: json_score_old.md')) == []; ok += 1
     shutil.rmtree(d); print(f'score_check selftest PASS {ok}/{ok}')
 
 

@@ -266,7 +266,7 @@
    {
     "kind": "hq_note",
     "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
-    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && grep -q '<instance_id>' plans/hq/<lead_inbox>/<instance_id>-submit.md"
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require verdict,sha,score,result --words result:3"
    }
   ],
   "start": "Only a lead runs this. Hadi watches the live link, never a clip. The approval lives in the unit file because if it is not in the JSON it does not exist. approval/sha is the pre-stamp live sha he watched: the stamp commit changes the file, so it can never be the sha of the file that holds it. Before claiming, run the ready_when command; non-zero → do not claim, the instance stays HELD with `held_on` = the line printed. Formats are defined in plans/core/jobs/stamp_check.py.",
@@ -295,7 +295,7 @@
    "Hadi scores below 80: the REJECT log entry and itemised feedback are the sealed outcome (DONE); OPS-INSTANCE-CREATE mints one UNIT-APPLY per item with parent_instance = this instance, then UNIT-SCORE on the new live sha and a new UNIT-STAMP80 instance through readiness.",
    "hadi_ref is format-checked (stamp_check) and must agree across the record, the feedback header and the seal trailer; no git-side store of Hadi's messages exists, so the non-maker reviewer opens that message id in the chat transcript and confirms the score before DONE."
   ],
-  "version": 2
+  "version": 3
  },
  {
   "id": "UNIT-FINAL100",
@@ -313,7 +313,7 @@
    "lock"
   ],
   "hadi": true,
-  "ready": "python3 plans/core/jobs/stamp_check.py ready-unit --unit-file <unit_file> --sha <sha> --stage 100 --score-file <unit_dir>/json_score_<sha>.md --first-unit --live-ref <live_ref> exits 0 (integer approval stage 80, not at 100, UNIT-SCORE >= 99 on this exact live sha, sha on the live branch, no stage-100 verdict on it) AND `python3 plans/core/jobs/jobs.py children <stamp_instance> --all-done --expect-types UNIT-AUDIO-POLISH` exits 0 (every UNIT-APPLY from his notes and the UNIT-AUDIO-POLISH are DONE)",
+  "ready": "python3 plans/core/jobs/stamp_check.py ready-unit --unit-file <unit_file> --sha <sha> --stage 100 --score-file <unit_dir>/json_score_<sha>.md (--prev-unit-file <prev_unit_file> | --first-unit) --live-ref <live_ref> exits 0 (integer approval stage 80, not at 100, UNIT-SCORE >= 99 on this exact live sha, sha on the live branch, no stage-100 verdict on it) AND `python3 plans/core/jobs/jobs.py children <stamp_instance> --all-done --expect-types UNIT-APPLY,UNIT-AUDIO-POLISH` exits 0 (every UNIT-APPLY from his notes and the UNIT-AUDIO-POLISH are DONE)",
   "nopick": "either ready command exits non-zero (it names the reason); another instance holds this unit",
   "inputs": [
    "live unit file at the 40-hex live sha (UNIT-APPLY, UNIT-AUDIO-POLISH)",
@@ -335,7 +335,7 @@
   "comp": "unit",
   "fill": [
    "scope.unit",
-   "resolve={unit_file, unit_dir, sha = the 40-hex live-branch commit Hadi watches, taken before the stamp commit, live_ref, stamp_instance = the unit's DONE UNIT-STAMP80 instance with a STAMP entry, lead_inbox, instance_id}",
+   "resolve={prev_unit_file, unit_file, unit_dir, sha = the 40-hex live-branch commit Hadi watches, taken before the stamp commit, live_ref, stamp_instance = the unit's DONE UNIT-STAMP80 instance with a STAMP entry, lead_inbox, instance_id}",
    "source=[<unit_file> @<sha> (UNIT-APPLY|UNIT-AUDIO-POLISH), <unit_dir>/json_score_<sha>.md (UNIT-SCORE), children of <stamp_instance> (UNIT-APPLY, UNIT-AUDIO-POLISH)]",
    "target_files=[<unit_file>, <unit_dir>/HADI_PACKET_<instance_id>.md, <unit_dir>/HADI_FEEDBACK_<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
    "target_paths=[/unit/approval]",
@@ -365,7 +365,7 @@
    {
     "kind": "hq_note",
     "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
-    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && grep -q '<instance_id>' plans/hq/<lead_inbox>/<instance_id>-submit.md"
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require verdict,sha,score,result --words result:3"
    }
   ],
   "start": "After his 80 and every note applied, show Hadi the real 99 on the live link for his last 1%. On his 100 the unit is locked: later changes enter only as A/B variants. approval/sha is the pre-stamp live sha he watched. Before claiming, run both ready_when commands; non-zero → do not claim, the instance stays HELD with `held_on` = the line printed. The next unit's UNIT-STAMP80 and LIVE-PROMOTE read the lock through their own readiness; nothing is fired from here.",
@@ -395,6 +395,6 @@
    "Lock enforcement: `stamp_check.py lock-guard BEFORE AFTER` refuses any change to a locked unit outside /unit/approval/log and /unit/variants (selftested); wiring it into commit_check for every commit is owed (Ravi). Until wired, the lock is checked by the reviewer of every later commit on that unit file, and LIVE-PROMOTE treats a lock-guard refusal as BLOCKED.",
    "hadi_ref is format-checked (stamp_check) and must agree across the record, the feedback header and the seal trailer; no git-side store of Hadi's messages exists, so the non-maker reviewer opens that message id in the chat transcript and confirms the score before DONE."
   ],
-  "version": 2
+  "version": 3
  }
 ]
