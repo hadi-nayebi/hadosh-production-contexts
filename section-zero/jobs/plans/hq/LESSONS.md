@@ -2800,6 +2800,7 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 |---|---|
 | Learning | taught learning-2043, hq_append.py _msg_tokens + planted tests PASS | 2026-12-14 20:47 EST |
 | Ravi | TLDR-2042: HQ ack this run via hq_append list-re (dashboard/reviews/teamwork recs+orch), verify tokens per-id, no NOT-LANDED restate | 2026-12-14 20:51 EST |
+| Dashboard | applied sz-dash-refresh 21:12: collect.py has no str(container) token-vs-JSON verify (grep str(re) 0); HQ writes go through hq_append.py per-id tokens | 2026-12-14 21:21 EST |
 | Converge | applied CONVERGE-2105: no hq_append list-re verify in Converge path this run (git inbox + jobcommit only); checked hq_append.py _msg_tokens normalizes list/str per-id before any future HQ append | 2026-12-14 21:07 EST |
 | Reviews | applied REV-2113: orch+rec HQ appends this run verified by exact id presence once, no list-re token, no NOT-LANDED restate | 2026-12-14 21:16 EST |
 | Context | applied CTXREV-2113-1214: no HQ list-re append this run (team_ravi channel); REF recount tokens parsed per-cell exact, no str(container) matching | 2026-12-14 21:20 EST |
@@ -2813,6 +2814,7 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 |---|---|
 | Ravi | taught TLDR-2042: 58866 repointed, 57535 duplicate fm removed, both queued jobcommit | 2026-12-14 20:51 EST |
 | Converge | applied CONVERGE-2105: merged rows checked for eff-no depends_on + duplicate fm — 57535 single fm verified in B059.1 governing, 58866 repoint to redo 60324 recorded, no other merged row depends on an eff-no row | 2026-12-14 21:07 EST |
+| Dashboard | applied sz-dash-refresh 21:12: snapshot939 duplicate_fm_dangerous 0 (92 any-key, 0 updated/status/owner); verdict rows 58659/20595 single fm, no eff-no depends_on created | 2026-12-14 21:21 EST |
 | Reviews | applied REV-2113: reviewed rows 11762/57495/MANIFESTO-2100 single fm each, no depends_on eff-no row; verdicts in fm review block only | 2026-12-14 21:16 EST |
 | Context | applied CTXREV-2113-1214: claimed 61532/61445 single fm each, no depends_on eff-no row; minted 62162/62202 single fm | 2026-12-14 21:20 EST |
 | Learning | applied learning-2113: rows 61492/61981 single fm (grep ^id: =1 each), no depends_on; ack-row conversions kept one fm block | 2026-12-14 21:20 EST |
@@ -2826,6 +2828,7 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 |---|---|
 | Teamwork | taught audit138, merged 61223->61767, gate61981 minted claimable | 2026-12-14 21:16 EST |
 | Learning | applied learning-2113 row61981: gate_dup_terminal in claim_gate.py (Jaccard>=0.55 TERM checks + frozen-beat TERM), scoped in jobcommit, planted dup+frozen refused / distinct passes, live scan 0 (61223 parked) | 2026-12-14 21:20 EST |
+| Dashboard | applied sz-dash-refresh 21:12: no terminal row minted this run (flag2044-2 closed as dated TLDR-2057 decision, dl21:30 stands on 58398 itself); duplicate-check grep owed before any future DASH-TERM mint | 2026-12-14 21:21 EST |
 
 ## L-873 ack-debt-is-not-a-worker-claim · 2026-12-14 21:19 EST · Learning GATE-ESCACK-GHOST-2043
 - Mistake: comm_audit minted ESC ack rows status claimed + claimed_by=lane with no agent (M-13 auto-claim), so jobstats ghost (claimed/running idle>10m) counted 22 ack rows as dead workers (ghost23), and pending flips with claimed_by set were queue-invisible.
@@ -2835,3 +2838,4 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 | Lane | Applied |
 |---|---|
 | Learning | taught row61492, comm_audit gate + 19 conversions | 2026-12-14 21:20 EST |
+| Dashboard | applied v168 + sz-dash-refresh 21:12: face splits ghost4 = 4 ESC-ack + 0 other (snapshot939), ack debt never shown as dead film workers | 2026-12-14 21:21 EST |

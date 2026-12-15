@@ -1,0 +1,129 @@
+[
+ {
+  "job_id": "CONVERGE-2105-1214",
+  "author": "ravi",
+  "files": [
+   "context/B041.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/61854.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B041.md": [
+    75286,
+    75771
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge 7 governing rows B062/B068/B082.4/B052.1/B040/B041/B059.1 r-662 n-1612 n-1613, lessons L-870/L-871, hub regen",
+  "enqueued_at": 1797300501.8911502
+ },
+ {
+  "job_id": "TX-U10-LOCK",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review REV-2113 eff-yes 11762/57495/MANIFESTO-2100",
+  "enqueued_at": 1797301047.2478826
+ },
+ {
+  "job_id": "CTXREV-2113-1214",
+  "author": "ravi",
+  "files": [
+   "context/B066.md",
+   "context/reports/CTXREV-2113-1214.md",
+   "context/reports/REF-REFRESH-2043.md",
+   "context/reports/UPDF-U07-V6-FRESH-2043.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/61894.md",
+   "jobs/ctx/62162.md",
+   "jobs/ctx/62202.md"
+  ],
+  "lines_added": 52,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "B066.md": [
+    109192,
+    109482
+   ],
+   "CTXREV-2113-1214.md": [
+    0,
+    516
+   ],
+   "REF-REFRESH-2043.md": [
+    0,
+    516
+   ],
+   "UPDF-U07-V6-FRESH-2043.md": [
+    0,
+    522
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "U07 fresh 13/7 REF ok71/7/0, REF stale 13->4/14, header-vs-table gate",
+  "enqueued_at": 1797301330.1811647
+ },
+ {
+  "job_id": "UPDF-U03-TRANSCRIPT-1913",
+  "author": "ravi",
+  "files": [
+   "context/B034.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B034.md": [
+    43639,
+    43639
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797301352.4722786
+ },
+ {
+  "job_id": "SYNC-MERGE-2126",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/48419.md",
+   "jobs/ctx/61492.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2126",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/tldr-20261214-2121-2__tldr__2121.md",
+   "hq/team_ravi/tldr-20261214-2121__tldr__2121.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
