@@ -17,8 +17,9 @@
       per segment, read at check time), --status binds the PDF bytes to the single
       final_pdf_sha256: line in the status file. Both flags together must agree.
   apply-diff <file.pdf> --before-sha SHA --item ID [--before-file old.pdf --allowed-pages 2,3]
-      file is a real PDF whose sha256 differs from --before-sha (the apply changed
-      something); with --before-file, every page outside --allowed-pages must be
+      file is a real PDF whose sha256 differs from --before-sha (full 64-hex, the apply
+      changed something) and --item is non-empty; with --before-file, sha256(before-file)
+      must equal --before-sha (same producer record) and every page outside --allowed-pages must be
       byte-identical in extracted text to the before PDF (only allowed panels moved).
   context <pack.md> --unit U --segment S --segment-index N [--prev-segment S0] [--root DIR]
       header unit/segment/segment_index equals scope; every "- " claim line ends
@@ -137,7 +138,14 @@ def apply_diff(path, before_sha, item, before_file=None, allowed_pages=""):
     if errs: return errs
     sha = hashlib.sha256(open(path, "rb").read()).hexdigest()
     if sha == before_sha: errs.append("sha256 unchanged from before-sha: apply changed nothing")
+    if not re.fullmatch(r"[0-9a-f]{64}", before_sha or ""):
+        errs.append("before-sha is not a full 64-hex sha256")
+    if not (item or "").strip():
+        errs.append("item id empty: apply is not bound to a feedback item")
     if before_file:
+        bsha = hashlib.sha256(open(before_file, "rb").read()).hexdigest()
+        if bsha != before_sha:
+            errs.append(f"sha256(before-file) {bsha} != --before-sha {before_sha}: before file is not the producer record's PDF")
         old, oerrs = pdf_pages(before_file)
         if oerrs: return errs + [f"before-file: {e}" for e in oerrs]
         if len(old) != len(texts): errs.append(f"page count changed {len(old)} -> {len(texts)}")
@@ -239,6 +247,9 @@ def selftest():
     assert apply_diff(pdf2, sha, "i1", pdf, "2") == []; ok += 1
     pdf3 = mkpdf("c.pdf", ["score 99 changes gaps", "panel two"])
     assert apply_diff(pdf3, sha, "i1", pdf, "2") != []; ok += 1
+    assert any("before-file" in e for e in apply_diff(pdf2, "0" * 64, "i1", pdf2, "2")); ok += 1  # copy-of-after + fake sha
+    assert any("64-hex" in e for e in apply_diff(pdf2, "deadbeef", "i1", pdf, "2")); ok += 1
+    assert any("item" in e for e in apply_diff(pdf2, sha, "", pdf, "2")); ok += 1
     sp = mkpdf("s.pdf", ["scene: s1", "scene: s2"])
     assert scene_lines(sp) == [] and scene_lines(sp, 2) == []; ok += 1
     assert any("no `scene:" in e for e in scene_lines(mkpdf("n.pdf", ["panel one", "panel two"]))); ok += 1

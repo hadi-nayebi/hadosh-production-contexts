@@ -3,7 +3,7 @@ type_id: PDF-PANEL-IMAGE
 title: "One generated panel image"
 group: pdf
 subgroup: production
-version: 5
+version: 6
 status: draft-for-review
 kind: atomic
 children: []
@@ -28,7 +28,7 @@ standards_groups: [transcript, visual]
 instance_fill: [objective, source, scope, target_files, target_paths, image_file, provenance_file, prompt_file, brief_file, panel_id, width, height, std_min, lead_inbox]
 compartment: segment
 info_flow: "transcript->PDF"
-deliverables: [{"kind": "image", "path": "<image_file>", "check": "python3 plans/core/jobs/asset_checks.py dims <image_file> --min-w <width> --min-h <height> && python3 plans/core/jobs/asset_checks.py content <image_file> --min-std <std_min> && python3 plans/core/jobs/asset_checks.py still-ext <image_file>"}, {"kind": "provenance", "path": "<provenance_file>", "check": "python3 plans/core/jobs/asset_checks.py record-sha-full <provenance_file> prompt_sha <prompt_file> && python3 plans/core/jobs/asset_checks.py provenance <provenance_file> --require prompt,model,seed_or_id,plan_row,cite && grep -qF \"<prompt_file>\" <brief_file> && grep -qF \"<panel_id>\" <brief_file>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/container_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --keys result"}]
+deliverables: [{"kind": "image", "path": "<image_file>", "check": "python3 plans/core/jobs/asset_checks.py dims <image_file> --min-w <width> --min-h <height> && python3 plans/core/jobs/asset_checks.py content <image_file> --min-std <std_min> && python3 plans/core/jobs/asset_checks.py still-ext <image_file>"}, {"kind": "provenance", "path": "<provenance_file>", "check": "python3 plans/core/jobs/asset_checks.py record-sha-full <provenance_file> prompt_sha <prompt_file> && python3 plans/core/jobs/asset_checks.py provenance <provenance_file> --require prompt,model,seed_or_id,plan_row,cite && awk -v t='<prompt_file>' '{for(i=1;i<=NF;i++) if($i==t) f=1} END{exit !f}' <brief_file> && awk -v t='<panel_id>' '{for(i=1;i<=NF;i++) if($i==t) f=1} END{exit !f}' <brief_file>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/container_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --keys result"}]
 git_schema: {}
 written_by: Noema
 instance_id: ""
@@ -60,12 +60,12 @@ Generate one panel image from brief. Ready only when PDF-SEG-DRAFT DONE at sha; 
 Instance front matter; producer outputs for depends_on; locked transcript + injected standards; template/lifecycle. Nothing else needed.
 ## 3. Steps
 1. Claim: `python3 plans/core/jobs/jobs.py claim <instance_id> --by <worker>` (non-zero = stop, race loser); claimed_by/at commit before work. Mint rule: target_files must include every deliverable path + note path, mint refuses otherwise. width/height fills are read at mint from injected V8 image_min_px and std_min from V10 image_min_std, STOP if either standard missing, never free fills (a 64x48 image with tiny fills must refuse because fills cannot be minted below the standard). (~1 min)
-2. Generate one comic/collage panel for <panel_id> from the stable prompt in <prompt_file>, which must be the stable-prompt file named in <brief_file> (the PDF-SEG-DRAFT brief), never a worker-invented prompt file; write provenance record as key: value lines carrying V9 keys prompt, model, seed_or_id, plan_row, cite plus prompt_sha: full sha256 of prompt file. (~2 min)
+2. Generate one comic/collage panel for <panel_id> from the stable prompt in <prompt_file>, which must be named in <brief_file> (the PDF-SEG-DRAFT brief) as an exact whitespace token, as must <panel_id> — awk exact-token check, never substring grep (p1 must not match p10, prompt.txt must not match prompt.txt.bak), never a worker-invented prompt file; write provenance record as key: value lines carrying V9 keys prompt, model, seed_or_id, plan_row, cite plus prompt_sha: full sha256 of prompt file. (~2 min)
 3. Seal final commit; readback `git show FETCH_HEAD:<path> | cmp - <path>` per target file; submit note carries `instance: <instance_id>` and `result: <...>` lines. (~1 min)
 ## 4. Done-check (deterministic)
 - Commit touches exactly target_files; JSON diff inside target_paths (+may_create_paths CREATE only); FILL/LINK no key add/remove.
-- Deliverable checks pass; planted undersized (incl. tiny-fill mint refused by V8/V10 binding rule), flat/black, wrong-extension image, prompt_sha not matching prompt file, missing V9 provenance key, prompt_file or panel_id absent from brief, and empty note refuse. No asset_checks image mode exists; dims+content+still-ext are the proof.
+- Deliverable checks pass; planted undersized (incl. tiny-fill mint refused by V8/V10 binding rule), flat/black, wrong-extension image, prompt_sha not matching prompt file, missing V9 provenance key, prompt_file/panel_id absent or only as substring of a longer token (p10, prompt.txt.bak) in brief, and empty note refuse. No asset_checks image mode exists; dims+content+still-ext are the proof.
 ## 5. Report + git stamp
-Subject instance_id change. Trailers Job-Type:PDF-PANEL-IMAGE@v5 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
+Subject instance_id change. Trailers Job-Type:PDF-PANEL-IMAGE@v6 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
 ## 6. Failure
 Checker refusal fix once, second FAILED cause. Kill at 10 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.
