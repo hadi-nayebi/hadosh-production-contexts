@@ -3,7 +3,7 @@ type_id: FINAL-CAPTURE
 title: "Capture final MP4 from live build (composite)"
 group: delivery
 subgroup: delivery
-version: 6
+version: 7
 status: draft-for-review
 kind: composite
 children: [CAPTURE-UNIT, CAPTURE-JOIN]  # written v1 queue-video-capture; each own bucket (20/10); mint only after Ravi review
@@ -28,7 +28,7 @@ standards_groups: [visual, audio, structure]
 instance_fill: [objective, source, scope, target_files, target_paths, may_create_paths, capture_file, capture_record, capture_tool, live_url_or_ref, live_sha, storage_location, total_s, total_min_s, total_max_s, frame_w, frame_h, image_min_std, lufs_min, lufs_max, tp_max, hadi_final_run_ref, ref_still, ref_still_sha256, ssim_at_s, ssim_min, lead_inbox]
 compartment: video
 info_flow: "JSON->live"
-deliverables: [{"kind": "capture", "path": "<capture_file>", "check": "python3 plans/core/jobs/asset_checks.py duration <capture_file> --min <total_min_s> --max <total_max_s> && python3 plans/core/jobs/asset_checks.py dims <capture_file> --min-w <frame_w> --min-h <frame_h> --exact && python3 plans/core/jobs/asset_checks.py content <capture_file> --min-std <image_min_std> --samples 8 && python3 plans/core/jobs/asset_checks.py loudness <capture_file> --lufs-min <lufs_min> --lufs-max <lufs_max> --tp-max <tp_max> && python3 plans/core/jobs/asset_checks.py streams <capture_file> --video 1 --audio 1 --other 0 && test \"$(sha256sum <ref_still> | cut -d' ' -f1)\" = \"<ref_still_sha256>\" && python3 plans/core/jobs/asset_checks.py ssim <capture_file> <ref_still> --at <ssim_at_s> --min <ssim_min>"}, {"kind": "record", "path": "<capture_record>", "check": "python3 plans/core/jobs/asset_checks.py record-sha-full <capture_record> capture_sha256 <capture_file> && python3 plans/core/jobs/asset_checks.py record-eq <capture_record> --equal 'live_sha=<live_sha>;voice_mode=clone;hadi_ref=<hadi_final_run_ref>'"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require result"}]
+deliverables: [{"kind": "capture", "path": "<capture_file>", "check": "python3 plans/core/jobs/asset_checks.py duration <capture_file> --min <total_min_s> --max <total_max_s> && python3 plans/core/jobs/asset_checks.py dims <capture_file> --min-w <frame_w> --min-h <frame_h> --exact && python3 plans/core/jobs/asset_checks.py content <capture_file> --min-std <image_min_std> --samples 8 && python3 plans/core/jobs/asset_checks.py loudness <capture_file> --lufs-min <lufs_min> --lufs-max <lufs_max> --tp-max <tp_max> && python3 plans/core/jobs/asset_checks.py streams <capture_file> --video 1 --audio 1 --other 0 && test \"$(sha256sum <ref_still> | cut -d' ' -f1)\" = \"<ref_still_sha256>\" && python3 plans/core/jobs/asset_checks.py ssim <capture_file> <ref_still> --at <ssim_at_s> --min <ssim_min>"}, {"kind": "record", "path": "<capture_record>", "check": "python3 plans/core/jobs/asset_checks.py record-sha-full <capture_record> capture_sha256 <capture_file> && python3 plans/core/jobs/asset_checks.py record-eq <capture_record> --equal 'live_sha=<live_sha>;voice_mode=clone;hadi_ref=<hadi_final_run_ref>;ref_still=<ref_still>;ref_still_sha256=<ref_still_sha256>;storage_location=<storage_location>'"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require result"}]
 git_schema: {}
 written_by: Noema
 instance_id: ""
@@ -71,6 +71,6 @@ Instance front matter; producer outputs at sha named in ready_when; standards gr
 - Record sha is 64-hex, live_sha matches, duration/dims/loudness present; check_all is a ready pre-condition, never the deliverable.
 - capture_record is key: value lines (capture_sha256/live_sha/voice_mode/hadi_ref/storage_location/ref_still/ref_still_sha256); ref_still bytes are sha-pinned to the LIVE-PROMOTE record value (ref_still_sha256) in the capture check, so a still cut from the capture itself refuses unless the live record itself named those bytes, never JSON — asset_checks record modes parse key: value only and a JSON record refuses exit 3 (planted). total_min_s/total_max_s = JSON-computed total_s ± tolerance from structure standard at mint; missing tolerance key = STOP. frame_w/frame_h/image_min_std/lufs_*/tp_max copied from visual/audio standards at mint; missing key = STOP, never maker-chosen.
 ## 5. Report + git stamp
-Subject instance_id change. Trailers Job-Type:FINAL-CAPTURE@v6 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report evidence and which fix-pack lines landed.
+Subject instance_id change. Trailers Job-Type:FINAL-CAPTURE@v7 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report evidence and which fix-pack lines landed.
 ## 6. Failure
 Checker refusal fix once, second FAILED cause. Kill at 2x bucket: never merge partial, step+cause, change something, reactivate; twice ESCALATED. Review reject makes -R for a different worker.

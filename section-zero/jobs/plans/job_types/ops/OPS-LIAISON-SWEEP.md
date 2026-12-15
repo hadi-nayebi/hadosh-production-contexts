@@ -3,7 +3,7 @@ type_id: OPS-LIAISON-SWEEP
 title: "Noema liaison sweep (measure and list; OPS-COMMS answers, OPS-INFRA-REPAIR repairs)"
 group: ops
 subgroup: comms
-version: 5
+version: 6
 status: draft-for-review
 kind: atomic
 children: []
@@ -59,15 +59,15 @@ Noema liaison sweep (measure and list; OPS-COMMS answers, OPS-INFRA-REPAIR repai
 ## 2. Context
 Instance front matter; channel files at sha; last sweep stamp; standards [structure]; template/lifecycle. Email is paused — never a swept channel.
 ## 3. Steps
-1. Claim via python3 plans/core/jobs/jobs.py claim <instance_id> --by <worker>; target_files = [<sweep_file>, hq note]. (~1 min)
+1. Claim via python3 plans/core/jobs/jobs.py claim <instance_id> --by <worker>; target_files = [<sweep_file>, <sweep_stamp>, plans/job_instances/<instance_id>.md, hq note] (exactly the files steps 4-5 write; minted instance files are NOT written by this type). (~1 min)
 2. Read channel files since last sweep stamp at <sweep_stamp> (plans/hq/liaison-stamp.json: {last_sweep_at, head_sha}); unanswered = a note with no later reply note referencing its note_id. (~2 min)
 3. Per channel compute lag_minutes = now minus commit time of oldest unanswered note; list open questions (note_id, asker, owed, owner); record no-relay neutrally. (~3 min)
-4. Mint OPS-COMMS row per open question and OPS-INFRA-REPAIR row per transport fault (dedupe by note_id); record every minted row id in minted_rows[] and oldest_unanswered note id per channel in the sweep; update <sweep_stamp>. Sweep never answers or repairs itself. (~2 min)
+4. Record one mint request per open question (OPS-COMMS) and per transport fault (OPS-INFRA-REPAIR), dedupe by note_id, in minted_rows[] as {type,note_id,trigger_ref:<instance_id>}; minting itself is handed to OPS-INSTANCE-CREATE with trigger_ref=<instance_id> (its instance files land in its own target_files, never this sweep commit); record oldest_unanswered note id per channel; update <sweep_stamp>. Sweep never answers, repairs, or writes instance files itself. (~2 min)
 5. Run checks, seal, read back <sweep_file> at remote head (git show FETCH_HEAD:<sweep_file>), hq note. (~1 min)
 ## 4. Done-check (deterministic)
 - Commit touches exactly target_files; JSON diff inside target_paths (+may_create_paths CREATE only); FILL/LINK no key add/remove.
-- every channel in <channels> present with numeric lag_minutes >=0; open-question note_ids unique; no email channel; minted rows named. HELD: lag-vs-git-log proof until liaison_check.py exists.
+- every channel in <channels> present with numeric lag_minutes >=0; open-question note_ids unique; no email channel; mint requests named with trigger_ref, stamp inside target_files, no instance file written by this type. HELD: lag-vs-git-log proof until liaison_check.py exists.
 ## 5. Report + git stamp
-Subject instance_id change. Trailers Job-Type:OPS-LIAISON-SWEEP@v5 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
+Subject instance_id change. Trailers Job-Type:OPS-LIAISON-SWEEP@v6 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
 ## 6. Failure
 Checker refusal fix once, second FAILED cause. Kill at 20 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.
