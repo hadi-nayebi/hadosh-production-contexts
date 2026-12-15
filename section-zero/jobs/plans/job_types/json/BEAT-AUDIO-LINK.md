@@ -25,6 +25,10 @@ film_or_system: film
 skills_to_load: []
 standards_groups: ["audio", "structure"]
 instance_fill: ["scope.unit", "scope.beat", "target_files=[unit-NN.json]", "target_paths=[/beats/<i>/audio]", "source=[take @sha, onsets @sha]"]
+info_flow: "assets->JSON"
+compartment: beat
+deliverables: [{kind: json_path, path: "<unit_json>#/beats/<i>/audio", check: "manifest sha == take sha; provenance present; voice == Ravi TTS"}, {kind: hq_note, path: "<inbox>", check: "test -f"}]
+hadi_verdict: false
 git_schema: {submit: {trailers_add: [Source-Sha], refuses: [manifest_sha_mismatch, missing_provenance, words_past_duration]}}
 written_by: Ravi
 reviewed_by: ""
