@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "TLDR-1616l",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-836.md",
+   "jobs/ctx/TLDR-1616l.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Ravi->Noema: 52/52 credited, fix batches, duplicates list",
+  "enqueued_at": 1797369351.65095
+ },
+ {
+  "job_id": "SWEEP-1618",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261215-1614-2__liaison__1614.md",
+   "hq/team_ravi/liaison-20261215-1614__liaison__1614.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
