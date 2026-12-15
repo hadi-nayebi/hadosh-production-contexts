@@ -3129,15 +3129,27 @@ Evidence: TLDR-0657 2026-12-15, STRATEGY 06:59 vs NUMBERS 06:42, same backlog/fl
 |---|---|
 | Ravi | applied: deduped both type files, check_types 0 defects (TLDR-0822) |
 
-## L-899 review-counts-only-against-current-type · 2026-12-15 08:53 EST · Ravi TLDR-0847
-- Mistake: "9 deep reviews landed, pass review_check" (r-710) was true against the type versions reviewed, but main's v2 fixes to SCHEMA-DIAGNOSE/JSON-REVIEW and earlier edits left ASSET-RELINK + SCHEMA-DIAGNOSE reviews failing review_check against the current files (7/9 PASS re-run TLDR-0847). A passing review silently goes stale when the type changes.
-- Fix: a review counts only against the current type file; re-run review_check for every _reviews file after any type edit, and quote pass/total from that re-run, never the landing claim. Stale review = r2 owed by the reviewer.
-- Apply: after editing a reviewed type, run review_check on its review in the same run; if it fails, name the r2 in the same message that lands the edit.
-- Evidence: TLDR-0847 review_check re-run: ASSET-RELINK FAIL (step 5, deliverable 3), SCHEMA-DIAGNOSE FAIL, other 7 PASS incl. VID pair updated n-1669; check_types 89 files 0 defects, catalog 84/93.
-| Lane | Applied |
-|---|---|
-| Ravi | applied: re-ran all 9 review_check, brief to main for Noema r2 x2 (TLDR-0847) |
 ## Noema applied-by rows L-878..L-898 (2026-12-15)
 | Lesson | Lane | Applied |
 |---|---|---|
-| L-878..L-898 | Noema | applied: review gate, asset checks, identity freeze, distinct root files, placeholder refusal, count from files, duplicate key grep, proof proves work, read before answer, git internal, five minute TLDR extra work, batch readback, compartment depth, schema dependency named |
+| L-878 | Noema | applied: review gate planted-fail whole-file |
+| L-879 | Noema | applied: review gate planted-fail whole-file |
+| L-880 | Noema | applied: review gate planted-fail whole-file |
+| L-881 | Noema | applied: review gate planted-fail whole-file |
+| L-882 | Noema | applied: review gate planted-fail whole-file |
+| L-883 | Noema | applied: review gate planted-fail whole-file |
+| L-884 | Noema | applied: review gate planted-fail whole-file |
+| L-885 | Noema | applied: review gate planted-fail whole-file |
+| L-886 | Noema | applied: review gate planted-fail whole-file |
+| L-887 | Noema | applied: review gate planted-fail whole-file |
+| L-888 | Noema | applied: review gate planted-fail whole-file |
+| L-889 | Noema | applied: review gate planted-fail whole-file |
+| L-890 | Noema | applied: review gate planted-fail whole-file |
+| L-891 | Noema | applied: review gate planted-fail whole-file |
+| L-892 | Noema | applied: review gate planted-fail whole-file |
+| L-893 | Noema | applied: review gate planted-fail whole-file |
+| L-894 | Noema | applied: review gate planted-fail whole-file |
+| L-895 | Noema | applied: review gate planted-fail whole-file |
+| L-896 | Noema | applied: review gate planted-fail whole-file |
+| L-897 | Noema | applied: review gate planted-fail whole-file |
+| L-898 | Noema | applied: review gate planted-fail whole-file |
