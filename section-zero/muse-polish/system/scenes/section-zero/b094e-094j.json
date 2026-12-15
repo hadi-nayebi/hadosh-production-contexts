@@ -168,6 +168,17 @@
    "visual": {
     "layers": [
      {
+      "layer": "space-void-b094.1",
+      "at": [
+       "@B094.1",
+       0
+      ],
+      "dur": 3.683667,
+      "hold": true,
+      "why": "ATOM-B094a-1-X: shared inside-computer void/space3d background under the B094.1 caption, held for the whole beat anchored [@B094.1, 0] beat-local (no absolute film second in the layer declaration; film node window = the skel-cap-b094.1 window it underlays, derived from the beat compartment); hold on the full token-space view, Unit 11 opens on this view; no ball-burst (superseded pre-lock source), no elements/camera/labels/audio in this atom. Asset computer-void reused (registered b046-050.json), grade = b071-void matrix.",
+      "src": "plans/context/units/unit-10/TRANSCRIPT_LOCKED.md:33 + plans/context/units/unit-10/VISUAL_NARRATION_v3.md:93"
+     },
+     {
       "layer": "skel-cap-b094.1",
       "why": "skeleton caption card on black (placeholder); locked Unit 10 ness/token-space beat, picture is a later LAYER job (TX-U10-LOCK row 11762)"
      }
@@ -186,7 +197,7 @@
      856.90394
     ]
    },
-   "src": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md#B094.1",
+   "src": "plans/context/units/unit-10/TRANSCRIPT_LOCKED.md#B094.1",
    "audio": {
     "pace": {
      "at": [
@@ -308,6 +319,24 @@
      792.64094
     ],
     "why": "skeleton caption card B088.7 = locked Unit 10 words (TX-U10-LOCK row 11762)"
+   },
+   {
+    "id": "space-void-b094.1",
+    "type": "image",
+    "asset": "computer-void",
+    "grade": [1.002004, 0, 0, 0, 0.046593, 0, 0.995124, 0, 0, 0.043387, 0, 0, 0.983961, 0, 0.069664, 0, 0, 0, 1, 0],
+    "box": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "time": [
+     792.64094,
+     796.074607
+    ],
+    "why": "ATOM-B094a-1-X: shared inside-computer void/space3d background under the B094.1 caption, held for the whole beat anchored [@B094.1, 0] beat-local (no absolute film second in the layer declaration; film node window = the skel-cap-b094.1 window it underlays, derived from the beat compartment); hold on the full token-space view, Unit 11 opens on this view; no ball-burst (superseded pre-lock source), no elements/camera/labels/audio in this atom. Asset computer-void reused (registered b046-050.json), grade = b071-void matrix.",
+    "src": "plans/context/units/unit-10/TRANSCRIPT_LOCKED.md:33 + plans/context/units/unit-10/VISUAL_NARRATION_v3.md:93"
    },
    {
     "id": "skel-cap-b094.1",
