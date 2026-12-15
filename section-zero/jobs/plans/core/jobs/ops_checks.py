@@ -52,14 +52,22 @@ Subcommands (exit 0 pass, 1 refused with reason, 2 usage/unreadable):
           match inside r-1000).
   manifesto-report REPORT --hour YYYY-MM-DDTHH --stamps ACTIVE.jsonl --history HISTORY.jsonl
             --standards VIDEO.json --instance ID
-            recomputes active (union of run intervals), runs, reports, items from the pinned
-            stamps/history; exact hour token, links line, tier line cap + bound, idle gaps
-  manifesto-history HISTORY --hour H --instance ID [--absent yes]
-            exactly one history line keyed by hour+instance; --absent = already-sealed refusal
+            hour is an America/New_York slice converted DST-aware to instants (r4); naive
+            stamps read as NY wall time, offset-aware stamps as instants; stamps/history
+            parse strictly (garbage, duplicate keys/lines, negative or non-integer
+            output_count, unclosed in-hour runs refuse); all named chart/audio/tier
+            standard keys must be present; recomputes active (union of run intervals),
+            runs, reports, items; exact hour token, links line, tier cap + bound, idle gaps
+  manifesto-history HISTORY --hour H --instance ID [--absent yes] [--manifesto REPORT]
+            strict lines; exactly one manifesto line for the hour under any instance,
+            tier/active_minutes/items/at shape-valid and bound to --manifesto (required
+            for the sealing check); --absent = already-sealed refusal
   manifesto-note NOTE --instance ID --hour H --manifesto REPORT
             note instance/hour/tier/active_minutes exactly equal the manifesto
             header + key lines (tier FULL / active 9999 presence-only refused, r3)
-  chart-columns CHART --columns 2 --phone-width 390
+  chart-columns CHART --columns 2 --phone-width 390 [--standards VIDEO.json
+            --min-w W --min-h H]
+            tokens positive and, with --standards, exactly the standards values (r4);
             every column carries content, clean gutter, still legible scaled to phone width
   spoken-script SCRIPT --voice VOICE.mp3
             no URLs/paths/ids read aloud; word count matches the voice duration (80..230 wpm)
@@ -89,11 +97,51 @@ def front_matter(p):
     m = re.match(r"^---\n(.*?)\n---\n?(.*)$", read(p), re.S)
     if not m: raise ValueError(f"{p}: no front matter")
     return yaml.safe_load(m.group(1)) or {}
+def strict_front_matter(p):
+    """Front matter refusing duplicate YAML keys at any mapping level
+    (OPS-DISPATCH r5: lifecycle RUNNING-then-CLAIMABLE last-value-wins)."""
+    m = re.match(r"^---\n(.*?)\n---\n?(.*)$", read(p), re.S)
+    if not m: raise ValueError(f"{p}: no front matter")
+    class StrictLoader(yaml.SafeLoader): pass
+    def construct_mapping(loader, node, deep=False):
+        keys = []
+        for key_node, _ in node.value:
+            k = loader.construct_object(key_node, deep=deep)
+            if k in keys:
+                raise ValueError(f"{p}: duplicate YAML key {k!r} in front matter")
+            keys.append(k)
+        return yaml.SafeLoader.construct_mapping(loader, node, deep=deep)
+    StrictLoader.add_constructor(
+        yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, construct_mapping)
+    return yaml.load(m.group(1), Loader=StrictLoader) or {}
 def record_lines(text):
     out = {}
     for line in text.splitlines():
         m = re.match(r"^([a-z][a-z0-9_-]*):\s*(.*)$", line.strip())
         if m: out.setdefault(m.group(1), []).append(m.group(2).strip())
+    return out
+def front_matter_strict(p):
+    text = read(p)
+    m = re.match(r"^---\n(.*?)\n---\n?(.*)$", text, re.S)
+    if not m: raise ValueError(f"{p}: no front matter")
+    node = yaml.compose(m.group(1))
+    if isinstance(node, yaml.MappingNode):
+        keys = [k.value for k, v in node.value]
+        dups = sorted({k for k in keys if keys.count(k) > 1})
+        if dups: raise ValueError(f"{p}: duplicate front-matter keys {dups}")
+    return yaml.safe_load(m.group(1)) or {}
+def instances_strict(d):
+    """{instance_id: (front_matter, path)}; duplicate ids/keys refuse, never shadow."""
+    out = {}
+    for f in sorted(os.listdir(d)):
+        if not f.endswith(".md"): continue
+        path = os.path.join(d, f)
+        fm = front_matter_strict(path)
+        iid = fm.get("instance_id")
+        if not iid: continue
+        if iid in out:
+            raise ValueError(f"duplicate instance_id {iid}: {out[iid][1]} and {path}")
+        out[iid] = (fm, path)
     return out
 def instances_in(d):
     out = {}
@@ -356,9 +404,12 @@ def cmd_dispatch(a):
     # total queue join: duplicate ids / unparseable front matter refuse, never skip
     inst = {}
     for f in sorted(os.listdir(a["instances-dir"])):
-        if not f.endswith(".md"): continue
+        if not os.path.isfile(os.path.join(a["instances-dir"], f)): continue
+        if not f.endswith(".md"):
+            return fail(f"instance file {f} is not .md (queue join is total; "
+                        "a .MD instance must not hide from dispatch)")
         try:
-            fm = front_matter(os.path.join(a["instances-dir"], f))
+            fm = strict_front_matter(os.path.join(a["instances-dir"], f))
         except Exception as e:
             return fail(f"instance file {f} front matter unparseable: {e}")
         iid = fm.get("instance_id")
@@ -366,7 +417,9 @@ def cmd_dispatch(a):
         if iid in inst: return fail(f"duplicate instance_id {iid} in queue ({f})")
         inst[iid] = fm
     catalog_est = {}
-    if a.get("catalog"):
+    if not a.get("catalog") or not os.path.isdir(a["catalog"]):
+        return fail(f"catalog directory {a.get('catalog')!r} missing (catalog estimate join never skips)")
+    if True:
         for root, _dirs, files in os.walk(a["catalog"]):
             if "_reviews" in root or "_claims" in root or "_writer" in root: continue
             for f in files:
@@ -375,15 +428,18 @@ def cmd_dispatch(a):
                 except Exception: continue
                 if fm.get("type_id") and is_num(fm.get("estimated_minutes")):
                     catalog_est[fm["type_id"]] = fm["estimated_minutes"]
+    if not catalog_est:
+        return fail(f"catalog directory {a['catalog']} has no type estimates (empty catalog refused)")
     assigns = rec.get("assignments")
     if not isinstance(assigns, list) or not assigns:
         return fail("assignments is not a non-empty list")
     def scope_pairs(fm):
         scope = fm.get("scope") or {}
         if isinstance(scope, dict):
-            pairs = {(k, str(v)) for k, v in scope.items() if str(v or "").strip()}
+            pairs = {(str(k).strip(), " ".join(str(v).split()))
+                     for k, v in scope.items() if str(v or "").strip()}
             if pairs: return pairs
-        dk = str(fm.get("scope_disjoint") or "").strip()
+        dk = " ".join(str(fm.get("scope_disjoint") or "").split())
         return {("scope_disjoint", dk)} if dk else {("empty-scope", "")}
     def lane_of(fm):
         return fm.get("lane") or fm.get("default_lane")
@@ -413,15 +469,18 @@ def cmd_dispatch(a):
             return fail(f"{iid} instance lane {lane_of(fm)!r} != assignment lane {lane!r}")
         if fm.get("lifecycle") != "CLAIMABLE":
             return fail(f"{iid} is {fm.get('lifecycle')}, not CLAIMABLE (FROZEN/claimed refused)")
+        if fm.get("frozen") is True or str(fm.get("frozen") or "").strip().lower() in ("true", "yes"):
+            return fail(f"{iid} is frozen:true (pick gate refuses frozen CLAIMABLE rows)")
+        if str(fm.get("claimed_by") or "").strip():
+            return fail(f"{iid} CLAIMABLE but claimed_by already set to {fm.get('claimed_by')!r}")
         for dep in fm.get("depends_on_instances") or []:
             if (inst.get(dep) or {}).get("lifecycle") != "DONE":
                 return fail(f"{iid} dependency {dep} is not DONE")
         if not is_num(est) or est <= 0 or est != fm.get("estimated_minutes"):
             return fail(f"{iid} estimate {est!r} must be positive and equal instance estimate {fm.get('estimated_minutes')!r}")
-        if catalog_est:
-            cest = catalog_est.get(fm.get("type_id"))
-            if cest is None or est != cest:
-                return fail(f"{iid} estimate {est} != catalog estimate {cest!r} for type {fm.get('type_id')!r}")
+        cest = catalog_est.get(fm.get("type_id"))
+        if cest is None or est != cest:
+            return fail(f"{iid} estimate {est} != catalog estimate {cest!r} for type {fm.get('type_id')!r}")
         err = claim_scope(iid, fm)
         if err: return fail(err + " (empty scope collides unless scope_disjoint)")
         per_lane[lane] = per_lane.get(lane, 0) + est
@@ -445,6 +504,8 @@ def cmd_dispatch(a):
             if iid in seen: continue
             fm = inst.get(iid)
             if not fm or fm.get("lifecycle") != "CLAIMABLE" or lane_of(fm) != lane: continue
+            if fm.get("frozen") is True or str(fm.get("frozen") or "").strip().lower() in ("true", "yes"): continue
+            if str(fm.get("claimed_by") or "").strip(): continue
             if plan_lane.get(iid) and plan_lane[iid] != lane: continue
             if any((inst.get(dep) or {}).get("lifecycle") != "DONE"
                    for dep in fm.get("depends_on_instances") or []): continue
@@ -489,14 +550,23 @@ def cmd_plan_hour(a):
     # Noema OPS-PLAN-HOUR r2: approved flag + verdict ref, row type/hour, duplicate
     # rows, already-queued ids, reserve/capacity sanity, catalog estimates, extra
     # keys, full-length sha pins (day plan and capacity file).
-    hour = json.loads(read(a["record"]))
-    lanes_doc = json.loads(read(a["lanes"])); lanes = lanes_doc.get("lanes", {})
+    # OPS-PLAN-HOUR r5: strict JSON (duplicate keys refuse, never last-value-wins)
+    # in hour plan, day plan and capacity file; queue manifest sha-pinned at mint.
+    try:
+        hour = strict_json(read(a["record"]), "hour plan")
+        lanes_doc = strict_json(read(a["lanes"]), "capacity file")
+    except ValueError as e:
+        return fail(str(e))
+    lanes = lanes_doc.get("lanes", {}) if isinstance(lanes_doc, dict) else {}
     if not isinstance(hour, dict):
         return fail("hour plan is not a JSON object")
     extra = sorted(set(hour) - {"hour", "day_plan_sha", "instances"})
     if extra:
         return fail(f"hour plan extra top-level keys {extra} (only hour, day_plan_sha, instances)")
-    for pin, path in (("day-plan-sha", a["day-plan"]), ("capacity-sha", a["lanes"])):
+    pins = [("day-plan-sha", a["day-plan"]), ("capacity-sha", a["lanes"])]
+    if a.get("queue-manifest"):
+        pins.append(("queue-manifest-sha", a["queue-manifest"]))
+    for pin, path in pins:
         v = a.get(pin) or ""
         if not re.fullmatch(r"[0-9a-f]{64}", v):
             return fail(f"--{pin} {v!r} is not a full-length sha256 pin (prefix pins refused)")
@@ -513,7 +583,14 @@ def cmd_plan_hour(a):
         _hd = None
     if _hd is None or not 0 <= int(_hm.group(2)) <= 23:
         return fail(f"hour slice {a['hour']!r} is not YYYY-MM-DDTHH with a real date and hour 00-23")
-    day = json.loads(read(a["day-plan"]))
+    if _hour_bounds(a["hour"])[0] is None:
+        return fail(f"hour slice {a['hour']!r} does not exist in America/New_York (DST gap)")
+    try:
+        day = strict_json(read(a["day-plan"]), "day plan")
+    except ValueError as e:
+        return fail(str(e))
+    if not isinstance(day, dict):
+        return fail("day plan is not a JSON object")
     if day.get("approved") is not True:
         return fail(f"day plan approved={day.get('approved')!r} is not true (unapproved day plan refused)")
     verdict = day.get("hadi_verdict_ref") or day.get("hadi_ref")
@@ -568,7 +645,9 @@ def cmd_plan_hour(a):
         if pextra:
             return fail(f"planned instance extra keys {pextra}")
         pid = p.get("id")
-        if not pid or pid in ids: return fail(f"plan id missing/duplicate: {pid!r}")
+        if not isinstance(pid, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", pid):
+            return fail(f"plan id {pid!r} is not a string instance id (no path separators)")
+        if pid in ids: return fail(f"plan id duplicate: {pid!r}")
         ids.add(pid)
         if pid in inst or pid in before_ids:
             return fail(f"planned id {pid} already exists in the queue (planning mints nothing, ids are new)")
@@ -589,8 +668,10 @@ def cmd_plan_hour(a):
             return fail(f"{pid} type {p['type']} estimate unreadable from catalog type file")
         if est != cest:
             return fail(f"{pid} estimate {est} != catalog type {p['type']} estimated_minutes {cest:g}")
-        if not isinstance(p.get("depends_on"), list):
-            return fail(f"{pid} depends_on missing (must be a list, possibly empty)")
+        if not isinstance(p.get("depends_on"), list) or \
+                any(not isinstance(d, str) or not d for d in p["depends_on"]) or \
+                len(set(p["depends_on"])) != len(p["depends_on"]):
+            return fail(f"{pid} depends_on must be distinct non-empty strings")
         row_id = p.get("day_plan_row")
         if row_id in used_rows:
             return fail(f"day_plan_row {row_id!r} planned twice (one row, one instance)")
@@ -608,6 +689,12 @@ def cmd_plan_hour(a):
             rhour = f"{day.get('day') or day.get('date')}T{str(row['start'])[:2]}"
         if str(rhour) != a["hour"]:
             return fail(f"{pid} day plan row {row_id!r} hour {rhour!r} != pinned hour slice {a['hour']!r}")
+        rdeps = row.get("depends_on") or []
+        if not isinstance(rdeps, list) or any(not isinstance(d, str) for d in rdeps):
+            return fail(f"{pid} day plan row {row_id!r} depends_on is not a list of strings")
+        missing_deps = [d for d in rdeps if d not in p["depends_on"]]
+        if missing_deps:
+            return fail(f"{pid} depends_on drops approved day-plan row dependencies {missing_deps}")
         per_lane[p["lane"]] = per_lane.get(p["lane"], 0) + est
     graph = {p["id"]: p["depends_on"] for p in planned}
     for pid, deps in graph.items():
@@ -658,52 +745,63 @@ def cmd_plan_hour(a):
     return 0
 
 # ---------------------------------------------------------------- comms
+NOTE_RE = re.compile(r"^([a-z])-(0|[1-9]\d*)(?:-[\w-]+)?\.md$")
 def note_ids(d):
     out = []
     for f in os.listdir(d):
-        m = re.match(r"^([a-z])-(\d+).*\.md$", f)
+        m = NOTE_RE.match(f)
         if m: out.append((m.group(1), int(m.group(2)), f"{m.group(1)}-{int(m.group(2))}"))
     return sorted(out)
 
 def inbox_anomalies(d):
-    # Noema OPS-COMMS r4: R-820.md in other_inbox was invisible to note_ids,
-    # silence the checker called done. Note-like names that miss the id
-    # pattern refuse; other files (README etc.) are surfaced, not ignored.
-    bad, other = [], []
+    # Noema OPS-COMMS r4/r5: uppercase, hidden (.r-821.md), leading-zero
+    # (r-0820.md), banana-suffix (r-820banana.md) note-like files, duplicate
+    # numeric ids and subdirectories were invisible/collapsed; all refuse.
+    # Other plain files (README etc.) are surfaced, not ignored.
+    bad, other, seen = [], [], {}
     for f in sorted(os.listdir(d)):
-        if re.match(r"^[a-z]-\d+.*\.md$", f): continue
-        if re.match(r"^[A-Za-z]-\d+", f): bad.append(f)
-        elif os.path.isfile(os.path.join(d, f)): other.append(f)
+        full = os.path.join(d, f)
+        if os.path.isdir(full):
+            bad.append(f + "/ (subdirectory hides notes)"); continue
+        m = NOTE_RE.match(f)
+        if m:
+            key = (m.group(1), int(m.group(2)))
+            if key in seen: bad.append(f"{f} (duplicate numeric id of {seen[key]})")
+            seen[key] = f
+            continue
+        if re.match(r"^\.?[A-Za-z]-\d", f): bad.append(f)
+        elif os.path.isfile(full): other.append(f)
     return bad, other
-def citation_resolves(line, repo_root, exclude_dir=None):
-    """A citation resolves iff a plans/... path on the line exists under
-    repo_root, or a hex token on the line is a commit in that repo.
-    Invented paths (n-999.md) and shas (fffffffffff, deadbeef) refuse."""
-    import subprocess
+
+def citation_files(line, repo_root):
+    """Existing FILES (never directories) cited as plans/... under repo_root."""
+    out = []
     for path in re.findall(r"plans/[\w./-]+", line):
         path = path.rstrip(".,;:")
-        # OPS-COMMS r4: plans/../secret.md resolved outside plans/.
         norm = os.path.normpath(path)
-        if norm.startswith("..") or not (norm == "plans" or norm.startswith("plans" + os.sep)):
+        if norm.startswith("..") or not norm.startswith("plans" + os.sep):
             continue
         full = os.path.realpath(os.path.join(repo_root, norm))
         plans_root = os.path.realpath(os.path.join(repo_root, "plans"))
         if os.path.commonpath([full, plans_root]) != plans_root:
             continue
-        # OPS-COMMS r4: channel-proof citing the answer in own_inbox is
-        # self-proof; receiver-side citations must resolve outside own_inbox.
-        if exclude_dir and os.path.commonpath([full, os.path.realpath(exclude_dir)]) == os.path.realpath(exclude_dir):
-            continue
-        if os.path.exists(full):
-            return True
-    for sha in re.findall(r"\b[0-9a-f]{7,40}\b", line):
-        try:
-            r = subprocess.run(["git", "-C", repo_root, "cat-file", "-e", sha + "^{commit}"],
-                               capture_output=True, timeout=10)
-            if r.returncode == 0:
-                return True
-        except Exception:
-            pass
+        if os.path.isfile(full):
+            out.append(full)
+    return out
+
+def citation_resolves(line, repo_root, exclude_dir=None, exclude_files=()):
+    # OPS-COMMS r5: a citation is evidence only as an existing file that is
+    # neither a directory, nor the note being answered, nor (for channel
+    # proof) inside either inbox; a bare commit sha proves nothing here.
+    excl = {os.path.realpath(x) for x in exclude_files}
+    for full in citation_files(line, repo_root):
+        if full in excl: continue
+        if exclude_dir:
+            dirs = exclude_dir if isinstance(exclude_dir, (list, tuple)) else [exclude_dir]
+            if any(os.path.commonpath([full, os.path.realpath(x)]) == os.path.realpath(x)
+                   for x in dirs):
+                continue
+        return True
     return False
 
 def cmd_comms(a):
@@ -711,47 +809,79 @@ def cmd_comms(a):
     if own == other: return fail("own_inbox and other_inbox are the same directory")
     if os.path.dirname(os.path.realpath(a["record"])) != own:
         return fail("answer note is not in own_inbox (never write the other lead's create-only inbox)")
+    if a.get("instance") and os.path.basename(a["record"]) != f"{a['instance']}-answer.md":
+        return fail(f"answer filename {os.path.basename(a['record'])!r} is not "
+                    f"{a['instance']}-answer.md (bound to the instance)")
+    # OPS-COMMS r5: repo_root is the ancestor that actually contains both
+    # inboxes under plans/hq; a fabricated root cannot mint evidence.
+    repo_root = os.path.realpath(a.get("repo-root") or os.getcwd())
+    hq = os.path.join(repo_root, "plans", "hq")
+    if os.path.dirname(own) != hq or os.path.dirname(other) != hq:
+        return fail(f"repo-root {repo_root} does not contain own/other inbox under "
+                    "plans/hq (fabricated root refuses)")
     text = read(a["record"])
     if not text.strip(): return fail("answer is whitespace only")
-    m = re.match(r"^([a-z])-(\d+)$", a["last-answered"])
+    m = re.match(r"^([a-z])-(0|[1-9]\d*)$", a["last-answered"])
     if not m: return fail(f"last-answered {a['last-answered']!r} is not an inbox id")
     prefix, last = m.group(1), int(m.group(2))
     bad_files, other_files = inbox_anomalies(other)
     if bad_files:
-        return fail(f"other_inbox holds note-like files outside the id pattern {bad_files}; "
+        return fail(f"other_inbox holds anomalous note files {bad_files}; "
                     "rename or remove them, they are not silently ignored")
     ids = note_ids(other)
     prefixes = {p for p, n, i in ids}
     if prefixes and prefix not in prefixes:
         return fail(f"last-answered prefix {prefix!r} does not match other_inbox note prefixes {sorted(prefixes)}")
-    # OPS-COMMS r4: --last-answered r-9999 with r-819 unanswered passed and
-    # would skip every real note forever. It must exist in other_inbox, or
-    # be the pinned genesis id.
+    # OPS-COMMS r4/r5: last-answered must exist in other_inbox, or be the
+    # pinned genesis id bound BELOW the inbox it seeds (same prefix, numeric
+    # id under the oldest note, or an empty inbox). genesis r-9999 skipping
+    # unanswered r-820 refuses.
     genesis = a.get("genesis-id") or ""
+    if genesis:
+        gm = re.match(r"^([a-z])-(0|[1-9]\d*)$", genesis)
+        oldest = min((n for p, n, i in ids if p == prefix), default=None)
+        if not gm or gm.group(1) != prefix or (oldest is not None and int(gm.group(2)) >= oldest):
+            return fail(f"genesis-id {genesis!r} is not bound below other_inbox "
+                        f"(prefix {prefix!r}, oldest note {oldest}); it cannot seed a skip")
     if a["last-answered"] != genesis and a["last-answered"] not in {i for p, n, i in ids}:
         newest = max((n for p, n, i in ids if p == prefix), default=None)
         return fail(f"last-answered {a['last-answered']} does not exist in other_inbox "
                     f"(newest {prefix}-* is {newest}) and is not the pinned genesis id {genesis!r}")
     unanswered = [i for p, n, i in ids if p == prefix and n > last]
-    repo_root = a.get("repo-root") or os.getcwd()
     rec = record_lines(text)
     proof_due = str(a.get("proof-due") or "").lower()
     if proof_due not in ("yes", "no"):
         return fail(f"proof-due {proof_due!r} is not yes|no (required; empty mint fill refuses)")
-    if proof_due == "yes" and not (a.get("proof-cadence") and a.get("last-proof")):
+    # OPS-COMMS r5: cadence parses, last-proof resolves (banana/banana refuses).
+    cadence = str(a.get("proof-cadence") or "")
+    if proof_due == "yes" and not (cadence and a.get("last-proof")):
         return fail("proof due but cadence/last-proof not pinned to the checker")
+    if cadence and not re.fullmatch(r"(\d+(m|min|h|hour|hours|d|day|days)|hourly|daily)", cadence):
+        return fail(f"proof-cadence {cadence!r} does not parse (want e.g. 30m, 1h, hourly, daily)")
+    if a.get("last-proof"):
+        lp = str(a["last-proof"])
+        lp_ok = bool(citation_files(lp, repo_root)) or \
+            lp in {i for p, n, i in ids} or \
+            lp in {i for p, n, i in note_ids(own)} or parse_time(lp) is not None
+        if not lp_ok:
+            return fail(f"last-proof {lp!r} does not resolve to an existing plans file, "
+                        "an inbox note id, or a timestamp")
     if not unanswered and "channel-proof:" not in text:
         return fail("nothing unanswered and no channel-proof: line (a silent pass is not a job)")
     if proof_due == "yes" and "channel-proof:" not in text:
         return fail("channel proof due at the pinned cadence but no channel-proof: line, "
                     "even though unanswered notes exist")
+    answered_files = [os.path.join(other, f) for f in os.listdir(other)
+                      if (mm := NOTE_RE.match(f)) and f"{mm.group(1)}-{int(mm.group(2))}" in unanswered]
     if "channel-proof:" in text:
-        proof = rec.get("channel-proof", [""])[0]
-        if not citation_resolves(proof, repo_root, exclude_dir=own):
-            return fail("channel-proof citation does not resolve: cited plans path must exist "
-                        "or cited commit must exist in the repo (receiver-side landing)")
-    # Noema r2: held_on holds ONLY the ids on their own held_on lines; every
-    # other unanswered id still requires its own cited answer line.
+        proofs = rec.get("channel-proof", [])
+        if len(proofs) != 1:
+            return fail(f"channel-proof present {len(proofs)} times, want exactly 1 "
+                        "(duplicate contradictory proof lines refuse)")
+        if not citation_resolves(proofs[0], repo_root, exclude_dir=[own, other],
+                                 exclude_files=answered_files + [a["record"]]):
+            return fail("channel-proof citation is not a receiver-side landing: it must cite "
+                        "an existing file outside both inboxes, never an answered note")
     held_ids = []
     for line in rec.get("held_on", []):
         hm = re.match(r"^([a-z]-\d+)\b\s*(.*)$", line)
@@ -762,22 +892,30 @@ def cmd_comms(a):
         if hm.group(1) in held_ids:
             return fail(f"held_on names {hm.group(1)} twice")
         held_ids.append(hm.group(1))
+    # Answer lines start with the id they answer; an invented id line refuses,
+    # and exactly one answer line per id may stand (r5 duplicates refuse).
+    for line in text.splitlines():
+        lm = re.match(rf"^\s*({prefix}-\d+)\b", line)
+        if lm and lm.group(1) not in unanswered:
+            return fail(f"answer line names {lm.group(1)}, not an unanswered id {unanswered}")
     for i in unanswered:
         if i in held_ids:
             continue
         lines = [l for l in text.splitlines()
-                 if re.search(rf"\b{re.escape(i)}\b", l) and not l.strip().startswith("held_on:")]
+                 if re.match(rf"^\s*{re.escape(i)}\b", l)]
         if not lines: return fail(f"unanswered {i} not answered by id (and not held on its own held_on line)")
-        own_lines = [l for l in lines
-                     if not any(j != i and re.search(rf"\b{re.escape(j)}\b", l) for j in unanswered)]
-        if not own_lines:
+        if len(lines) != 1:
+            return fail(f"answer to {i} present {len(lines)} times, want exactly 1 "
+                        "(duplicate contradictory answer lines refuse)")
+        line = lines[0]
+        if any(j != i and re.search(rf"\b{re.escape(j)}\b", line) for j in unanswered):
             return fail(f"answer to {i} shares its line with another unanswered id; one id, one cited line")
-        if not any(citation_resolves(l, repo_root) for l in own_lines):
-            return fail(f"answer to {i} citation does not resolve: cited plans path must exist "
-                        "or cited commit must exist in the repo")
-    # OPS-COMMS r4: seal proved a file landed, never that last_answered
-    # advanced. The answer carries exactly one new watermark line: the
-    # newest unanswered id, or the pinned id on a proof-only pass.
+        if words(re.sub(r"plans/[\w./-]+", " ", line)) < 3:
+            return fail(f"answer to {i} has no real content beyond the id and citation")
+        if not citation_resolves(line, repo_root,
+                                 exclude_files=answered_files + [a["record"]]):
+            return fail(f"answer to {i} citation is not evidence: cite an existing file "
+                        "under plans/, never a directory or the note being answered")
     new_last = unanswered[-1] if unanswered else a["last-answered"]
     if rec.get("last_answered", []) != [new_last]:
         return fail(f"answer last_answered {rec.get('last_answered')} != new watermark {new_last!r} "
@@ -787,17 +925,36 @@ def cmd_comms(a):
     return 0
 
 # ---------------------------------------------------------------- condense
+STD_GROUPS = {"transcript", "audio", "visual", "structure"}
+def catalog_types(path):
+    if not path: return set()
+    return set(re.findall(r"^\|\s*\d+\s*\|\s*([A-Z][A-Z0-9-]+)\s*\|", read(path), re.M))
+
 def cmd_condense(a):
     text = read(a["record"]); rec = record_lines(text)
     if rec.get("watermark", []) != [a["watermark"]]:
         return fail(f"record watermark {rec.get('watermark')} != pinned {a['watermark']!r}")
-    inst = instances_in(a["instances-dir"])
+    try:
+        inst = instances_strict(a["instances-dir"])
+    except ValueError as e:
+        return fail(str(e))
     wm = re.fullmatch(r"([\w-]+)@([0-9a-f]{7,64})", a["watermark"] or "")
     if not wm:
         return fail(f"watermark {a['watermark']!r} is not <prior-condense-instance>@<sha 7-64 hex>")
-    prior = inst.get(wm.group(1))
-    if prior is None or prior.get("type_id") != "OPS-CONDENSE" or prior.get("lifecycle") not in ("DONE", "CONDENSED"):
-        return fail(f"watermark {wm.group(1)} does not resolve to a DONE/CONDENSED OPS-CONDENSE instance in instances dir")
+    prior_entry = inst.get(wm.group(1))
+    if prior_entry is None:
+        return fail(f"watermark {wm.group(1)} does not resolve in instances dir")
+    prior, prior_path = prior_entry
+    if prior.get("type_id") != "OPS-CONDENSE" or prior.get("lifecycle") not in ("DONE", "CONDENSED"):
+        return fail(f"watermark {wm.group(1)} is not a DONE/CONDENSED OPS-CONDENSE instance")
+    # OPS-CONDENSE r5: the watermark sha binds to the prior instance file
+    # bytes (deadbeef format-only refused).
+    if not sha_of(prior_path).startswith(wm.group(2)):
+        return fail(f"watermark sha {wm.group(2)} does not bind to {prior_path} bytes "
+                    f"(sha256 {sha_of(prior_path)[:12]}...)")
+    prior_done = parse_time(prior.get("done_at"))
+    if prior_done is None:
+        return fail(f"watermark instance {wm.group(1)} has no parseable done_at to date the window")
     done_ids = [x for x in a["done-ids"].split(",") if x]
     if not done_ids: return fail("no DONE instance ids pinned")
     if wm.group(1) in done_ids: return fail("watermark instance itself in done-ids")
@@ -805,12 +962,20 @@ def cmd_condense(a):
         return fail(f"duplicate done-ids {done_ids}: each DONE instance counted once")
     per_type = {}
     for iid in done_ids:
-        fm = inst.get(iid)
-        if fm is None: return fail(f"DONE instance {iid} not in instances dir")
-        if fm.get("lifecycle") not in ("DONE", "LANDED"):  # CONDENSED = already covered by a prior condense, recount refused
-            return fail(f"{iid} is {fm.get('lifecycle')}, not DONE (CONDENSED already covered)")
+        entry = inst.get(iid)
+        if entry is None: return fail(f"DONE instance {iid} not in instances dir")
+        fm = entry[0]
+        if fm.get("lifecycle") != "DONE":  # r5: DONE exactly; LANDED/CONDENSED refuse
+            return fail(f"{iid} is {fm.get('lifecycle')}, not DONE exactly")
+        done_at = parse_time(fm.get("done_at"))
+        if done_at is None or done_at <= prior_done:
+            return fail(f"{iid} done_at {fm.get('done_at')!r} is not after the watermark "
+                        f"done_at {prior.get('done_at')!r}")
         if not is_num(fm.get("own_minutes")) or not is_num(fm.get("estimated_minutes")):
             return fail(f"{iid} own/estimated minutes not numeric; cannot re-derive")
+        if fm["own_minutes"] < 0 or fm["estimated_minutes"] < 0:
+            return fail(f"{iid} negative minutes own={fm['own_minutes']} "
+                        f"estimate={fm['estimated_minutes']} refuse, even inside a positive sum")
         t = per_type.setdefault(fm["type_id"], [0, 0, 0])
         t[0] += fm["own_minutes"]; t[1] += fm["estimated_minutes"]; t[2] += 1
     seen_types = set()
@@ -818,6 +983,8 @@ def cmd_condense(a):
         m = re.match(r"^([A-Z0-9-]+) own=(\d+(?:\.\d+)?) estimate=(\d+(?:\.\d+)?) count=(\d+)$", line)
         if not m: return fail(f"minutes line malformed: {line!r} (want 'TYPE own=N estimate=N count=N')")
         t, own, est, cnt = m.group(1), float(m.group(2)), float(m.group(3)), int(m.group(4))
+        if t in seen_types:
+            return fail(f"duplicate minutes line for {t} (contradictory rows refuse)")
         if t not in per_type: return fail(f"minutes row for {t}: no such DONE type in window")
         if [own, est, cnt] != [float(per_type[t][0]), float(per_type[t][1]), per_type[t][2]]:
             return fail(f"minutes {t} own={own} estimate={est} count={cnt} != re-derived {per_type[t]}")
@@ -825,32 +992,35 @@ def cmd_condense(a):
     if seen_types != set(per_type):
         return fail(f"minutes rows {sorted(seen_types)} != DONE types {sorted(per_type)}")
     board = read(a["lessons-board"]); standards = read(a["standards"])
-    # Noema r2: carried-by must EQUAL a standard id parsed from the standards
-    # file (JSON groups of {id,...} rows, or markdown headings/table ids),
-    # never a substring of it.
-    std_ids = set()
+    catalog = catalog_types(a.get("catalog"))
+    # OPS-CONDENSE r5: standard ids only from the standards collection of a
+    # strict-JSON file: known groups (transcript/audio/visual/structure) at
+    # top level or under standards{}, each a list of {id,...} rows. Invented
+    # top-level groups, flat numeric standards, markdown headings and
+    # duplicate JSON keys all refuse.
     try:
-        doc = json.loads(standards)
-        # only the standards collection: top-level group lists (or standards{})
-        # of {id,...} rows; meta/_about and nested ids never count
-        groups = []
-        if isinstance(doc, dict):
-            src = doc.get("standards", doc)
-            if isinstance(src, dict):
-                groups = [v for k, v in src.items() if k not in ("meta", "_about") and isinstance(v, list)]
-                if not groups and all(isinstance(v, (int, float)) for v in src.values()):
-                    std_ids = set(src)  # flat standards {name: value}
-            elif isinstance(src, list):
-                groups = [src]
-        elif isinstance(doc, list):
-            groups = [doc]
-        for g in groups:
-            for row in g:
-                if isinstance(row, dict) and isinstance(row.get("id"), str):
-                    std_ids.add(row["id"])
-    except Exception:
-        std_ids = set(re.findall(r"^#{1,6}\s+([A-Za-z][\w.-]*)\b", standards, re.M))
-        std_ids |= set(re.findall(r"^\|\s*([A-Za-z][\w.-]*)\s*\|", standards, re.M))
+        doc = strict_json(standards, "standards")
+    except ValueError as e:
+        return fail(str(e))
+    std_ids = set()
+    src = doc.get("standards", doc) if isinstance(doc, dict) else None
+    if not isinstance(src, dict):
+        return fail("standards file is not a JSON object of standard groups")
+    for group, rows in src.items():
+        if group in ("meta", "_about"): continue
+        if group not in STD_GROUPS:
+            return fail(f"standards group {group!r} is not one of {sorted(STD_GROUPS)} "
+                        "(invented top-level group refuses)")
+        if not isinstance(rows, list) or not rows or \
+                not all(isinstance(r, dict) and isinstance(r.get("id"), str) for r in rows):
+            return fail(f"standards group {group!r} is not a list of {{id,...}} rows "
+                        "(flat numeric standards refuse)")
+        std_ids |= {r["id"] for r in rows}
+    if not std_ids: return fail("standards collection holds no standard ids")
+    # Pinned ruling source: lesson/ruling citations resolve there (r5).
+    ruling_ids = set()
+    if a.get("rulings"):
+        ruling_ids = set(re.findall(r"(?<![\w-])([A-Za-z][\w.-]*)(?![\w-])", read(a["rulings"])))
     seen_lessons = set()
     for line in rec.get("lesson", []):
         m = re.match(r"^(L-\d+)\b", line)
@@ -858,35 +1028,81 @@ def cmd_condense(a):
         lid = m.group(1)
         if lid in seen_lessons: return fail(f"duplicate lesson id {lid} in record")
         seen_lessons.add(lid)
-        if not any(lid in bl and re.search(r"[Aa]pplied[-_ ]by:\s*[A-Za-z][\w-]*", bl) for bl in board.splitlines()):
-            return fail(f"lesson {lid} has no Applied-by row naming who applied it in the lessons board")
+        # Exact board table row: first cell is the lesson id (L-10 prose does
+        # not satisfy L-1), an Applied-by cell names a role or catalog type.
+        applied = None
+        for bl in board.splitlines():
+            cells = [c.strip() for c in bl.strip().strip("|").split("|")]
+            if cells and cells[0] == lid:
+                for c in cells[1:]:
+                    am = re.fullmatch(r"[Aa]pplied[-_ ]by:\s*([A-Za-z][\w-]*)", c)
+                    if am: applied = am.group(1)
+        if applied is None:
+            return fail(f"lesson {lid} has no exact board table row with an Applied-by cell")
+        if applied not in ROLES and catalog and applied not in catalog:
+            return fail(f"lesson {lid} Applied-by {applied!r} is neither a role nor a catalog type")
+        if applied not in ROLES and not catalog and len(applied) < 3:
+            return fail(f"lesson {lid} Applied-by {applied!r} names nobody real")
         cites_done = any(re.search(rf"\b{re.escape(i)}\b", line) for i in done_ids)
-        cites_ruling = bool(re.search(r"\bruling[:=]\s*\S+", line)) and bool(rec.get("ruling"))
+        rm = re.search(r"\bruling[:=]\s*([A-Za-z][\w.-]*)", line)
+        cites_ruling = bool(rm) and rm.group(1) in ruling_ids and \
+            any(re.match(rf"^{re.escape(rm.group(1))}\b", rl) for rl in rec.get("ruling", []))
         if not (cites_done or cites_ruling):
-            return fail(f"lesson {lid} cites no DONE instance from the window and no ruling: {line!r}")
+            return fail(f"lesson {lid} cites no DONE instance from the window and no ruling "
+                        f"resolving in the pinned ruling source: {line!r}")
+    seen_rulings = set()
     for line in rec.get("ruling", []):
+        rm = re.match(r"^([A-Za-z][\w.-]*)\b", line)
+        if not rm: return fail(f"ruling line malformed: {line!r}")
+        rid = rm.group(1)
+        if rid in seen_rulings:
+            return fail(f"duplicate ruling line for {rid} (contradictory rows refuse)")
+        seen_rulings.add(rid)
+        if ruling_ids and rid not in ruling_ids:
+            return fail(f"ruling {rid} does not resolve in the pinned ruling source")
         m = re.search(r"carried-by:\s*([A-Za-z][\w.-]*)", line)
         if m:
             if m.group(1) not in std_ids:
                 return fail(f"ruling carried-by {m.group(1)} is not a standard id parsed from the "
-                            f"standards file {sorted(std_ids)} (substring is not equality)")
+                            f"standards collection {sorted(std_ids)} (substring is not equality)")
         elif not re.search(r"\bowed\b", line):
             return fail(f"ruling neither carried by a named standard nor listed owed: {line!r}")
+    # Minted fix/gate instances: catalog type, freshly minted pre-work
+    # lifecycle, not a done-id, owner bound to the instance, file inside
+    # this instance's target_files (r5).
+    target_files = None
+    if a.get("instance-file"):
+        target_files = front_matter_strict(a["instance-file"]).get("target_files") or []
     seen_fix_instances = set()
     for kind in ("type-fix", "gate-build"):
         for line in rec.get(kind, []):
-            m = re.match(r"^([A-Z0-9-]+) instance=([\w-]+) owner=(\w+)", line)
+            m = re.match(r"^([A-Z0-9-]+) instance=([\w-]+) owner=(\w+)$", line)
             if not m: return fail(f"{kind} line malformed: {line!r} (want 'TYPE instance=ID owner=ROLE')")
             typ, iid, owner = m.groups()
             if kind == "gate-build" and typ != "REV-GATE-BUILD":
                 return fail("gate-build must mint REV-GATE-BUILD")
+            if catalog and typ not in catalog:
+                return fail(f"{kind} type {typ} is not in the catalog (invented type refuses)")
             if owner not in ROLES: return fail(f"{kind} owner {owner!r} not a role {sorted(ROLES)}")
             if iid in seen_fix_instances:
                 return fail(f"{kind} instance {iid} reused: each fix/gate-build line needs a distinct minted instance")
             seen_fix_instances.add(iid)
-            fm = inst.get(iid)
-            if fm is None or fm.get("type_id") != typ:
+            if iid in done_ids or iid == wm.group(1):
+                return fail(f"{kind} instance {iid} is a done/watermark id, not freshly minted")
+            entry = inst.get(iid)
+            if entry is None or entry[0].get("type_id") != typ:
                 return fail(f"{kind} instance {iid} not minted as {typ} in instances dir")
+            fm = entry[0]
+            if fm.get("lifecycle") not in ("PLANNED", "PENDING", "CLAIMABLE"):
+                return fail(f"{kind} instance {iid} lifecycle {fm.get('lifecycle')!r} is not "
+                            "freshly minted pre-work (PLANNED/PENDING/CLAIMABLE)")
+            if owner not in (fm.get("owner"), fm.get("default_lane")):
+                return fail(f"{kind} owner {owner!r} is not bound to instance {iid} "
+                            f"(owner={fm.get('owner')!r} default_lane={fm.get('default_lane')!r})")
+            if target_files is not None:
+                want = f"plans/job_instances/{iid}.md"
+                if want not in target_files and entry[1] not in target_files:
+                    return fail(f"{kind} instance file {want} is outside target_files {target_files}")
     if not (rec.get("lesson") or rec.get("type-fix") or rec.get("gate-build")):
         return fail("condense record needs at least one lesson or type-fix/gate-build line (owed-only refuses)")
     print(f"condense OK: types {sorted(per_type)}")
@@ -894,6 +1110,8 @@ def cmd_condense(a):
 
 # ---------------------------------------------------------------- note
 def cmd_note(a):
+    if a.get("in-dir") and os.path.dirname(os.path.realpath(a["record"])) != os.path.realpath(a["in-dir"]):
+        return fail(f"note is not in {a['in-dir']} (location is checked, other_inbox refuses)")
     text = read(a["record"])
     if not text.strip(): return fail("note is whitespace only")
     if not re.search(rf"\b{re.escape(a['instance'])}\b", text):
@@ -906,6 +1124,9 @@ def cmd_note(a):
             key, _, want = tok.partition("=")
             vals = [m.group(1).strip() for m in
                     (re.match(rf"^{re.escape(key)}\s*[:=]\s*(.*?)\s*$", ln) for ln in text.splitlines()) if m]
+            if len(vals) > 1:
+                return fail(f"note key {key} present {len(vals)} times, want exactly 1 "
+                            "(duplicate contradictory key lines refuse)")
             if want:
                 if want not in vals:
                     return fail(f"note missing key line {key}={want} (exact value, own line)")
@@ -929,32 +1150,102 @@ def cmd_note(a):
                 return fail(f"note needs exactly one labelled line '{k}: {rec[k][0]}' (got {vals}); "
                             "substring presence does not assert the repair")
     if a.get("hour-plan"):
-        plan = json.loads(read(a["hour-plan"]))
+        # OPS-PLAN-HOUR r5: strict hour-plan JSON; exactly one hour/day_plan_sha/
+        # blockers/lane_totals key line; no duplicate lane; blockers names exactly
+        # the unplanned approved rows for the hour that cannot plan (type missing/
+        # not in catalog, catalog estimate >10 or unreadable, lane without pinned
+        # capacity, dependencies unmet) -- none when there are none.
+        try:
+            plan = strict_json(read(a["hour-plan"]), "hour plan")
+        except ValueError as e:
+            return fail(str(e))
+        def key_vals(key):
+            return [m.group(1).strip() for m in
+                    (re.match(rf"^\s*{key}\s*[:=]\s*(.*?)\s*$", ln) for ln in text.splitlines()) if m]
+        for key in ("hour", "day_plan_sha", "blockers", "lane_totals"):
+            if len(key_vals(key)) != 1:
+                return fail(f"note {key} present {len(key_vals(key))} times, want exactly 1")
+        if key_vals("hour") != [str(plan.get("hour"))]:
+            return fail(f"note hour {key_vals('hour')} != hour plan hour {plan.get('hour')!r}")
+        if key_vals("day_plan_sha") != [str(plan.get("day_plan_sha"))]:
+            return fail("note day_plan_sha != hour plan day_plan_sha")
         totals = {}
         for p in plan.get("instances") or []:
             totals[p["lane"]] = totals.get(p["lane"], 0) + p["estimate_min"]
-        vals = [m.group(1).strip() for m in
-                (re.match(r"^lane_totals\s*[:=]\s*(.*?)\s*$", ln) for ln in text.splitlines()) if m]
-        if len(vals) != 1:
-            return fail(f"note lane_totals present {len(vals)} times, want exactly 1")
+        vals = key_vals("lane_totals")
         got = {}
         for part in vals[0].split(","):
             m = re.fullmatch(r"([A-Za-z0-9_-]+):(\d+(?:\.\d+)?)", part.strip())
             if not m: return fail(f"note lane_totals {vals[0]!r} is not lane:minutes,...")
+            if m.group(1) in got:
+                return fail(f"note lane_totals duplicate lane {m.group(1)!r}")
             got[m.group(1)] = float(m.group(2))
         want = {k: float(v) for k, v in totals.items()}
         if got != want:
             return fail(f"note lane_totals {got} != hour plan lane totals {want}")
+        blockers_raw = key_vals("blockers")[0]
+        if blockers_raw == "none":
+            named_blockers = []
+        else:
+            named_blockers = [b.strip() for b in blockers_raw.split(",")]
+            if any(not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", b) for b in named_blockers) or \
+                    len(set(named_blockers)) != len(named_blockers):
+                return fail(f"note blockers {blockers_raw!r} is not none or distinct row ids")
+        for need in ("day-plan", "catalog", "lanes"):
+            if not a.get(need):
+                return fail(f"note hour-plan check needs --{need} to account for unplanned rows")
+        try:
+            day = strict_json(read(a["day-plan"]), "day plan")
+            lanes_doc = strict_json(read(a["lanes"]), "capacity file")
+        except ValueError as e:
+            return fail(str(e))
+        lanes = lanes_doc.get("lanes", {}) if isinstance(lanes_doc, dict) else {}
+        catalog, groups = set(), {}
+        for m in re.finditer(r"^\| \d+ \| ([A-Z0-9-]+) \| ([a-z]+) \|", read(a["catalog"]), re.M):
+            catalog.add(m.group(1)); groups[m.group(1)] = m.group(2)
+        def cat_field(type_id, field):
+            path = os.path.join(os.path.dirname(os.path.abspath(a["catalog"])),
+                                groups.get(type_id, ""), str(type_id) + ".md")
+            if not os.path.isfile(path): return None
+            m = re.search(rf"^{field}:\s*(\S+)", read(path), re.M)
+            return m.group(1) if m else None
+        planned_rows = {p.get("day_plan_row") for p in plan.get("instances") or []}
+        planned_ids = {p.get("id") for p in plan.get("instances") or []}
+        inst = instances_in(a["instances-dir"]) if a.get("instances-dir") else {}
+        must_name = []
+        for key in ("blocks", "instances", "rows", "plan"):
+            for row in day.get(key) or []:
+                if not isinstance(row, dict) or not row.get("id") or row["id"] in planned_rows:
+                    continue
+                rhour = row.get("hour")
+                if not rhour and row.get("start") and (day.get("day") or day.get("date")):
+                    rhour = f"{day.get('day') or day.get('date')}T{str(row['start'])[:2]}"
+                if str(rhour) != str(plan.get("hour")): continue
+                rtype = row.get("type") or row.get("type_id")
+                est_raw = cat_field(rtype, "estimated_minutes") if rtype in catalog else None
+                try: est = float(est_raw) if est_raw is not None else None
+                except ValueError: est = None
+                rlane = cat_field(rtype, "default_lane") if rtype in catalog else None
+                rdeps = row.get("depends_on") or []
+                deps_unmet = not isinstance(rdeps, list) or any(
+                    d not in planned_ids and (inst.get(d) or {}).get("lifecycle") != "DONE"
+                    for d in rdeps if isinstance(d, str)) or \
+                    any(not isinstance(d, str) for d in rdeps if isinstance(rdeps, list))
+                if rtype not in catalog or est is None or est > 10 or rlane not in lanes or deps_unmet:
+                    must_name.append(row["id"])
+        if sorted(named_blockers) != sorted(must_name):
+            return fail(f"note blockers {named_blockers} != unplannable approved rows {must_name} "
+                        "for the hour (every such row planned or named)")
     if a.get("dispatch-record"):
         # OPS-DISPATCH r4: exact instance key line, duplicate key lines refuse,
         # lane_totals bound to dispatch record per-lane after_min
         inst_vals = [m.group(1).strip() for m in
-                     (re.match(r"^instance\s*[:=]\s*(.*?)\s*$", ln) for ln in text.splitlines()) if m]
+                     (re.match(r"^\s*instance\s*[:=]\s*(.*?)\s*$", ln) for ln in text.splitlines()) if m]
         if inst_vals != [a["instance"]]:
             return fail(f"note needs exactly one exact instance={a['instance']} key line, has {inst_vals} (prose mention refuses)")
         for tok in [t for t in (a.get("contains") or "").split(",") if "=" in t]:
             key = tok.partition("=")[0]
-            vals = [ln for ln in text.splitlines() if re.match(rf"^{re.escape(key)}\s*[:=]", ln)]
+            vals = [ln for ln in text.splitlines() if re.match(rf"^\s*{re.escape(key)}\s*[:=]", ln)]
             if len(vals) != 1:
                 return fail(f"note key {key} present {len(vals)} times, want exactly 1 (duplicate contradictory lines refuse)")
         try:
@@ -963,7 +1254,7 @@ def cmd_note(a):
             return fail(str(e))
         want = {k: float(v["after_min"]) for k, v in (drec.get("lanes") or {}).items()}
         vals = [m.group(1).strip() for m in
-                (re.match(r"^lane_totals\s*[:=]\s*(.*?)\s*$", ln) for ln in text.splitlines()) if m]
+                (re.match(r"^\s*lane_totals\s*[:=]\s*(.*?)\s*$", ln) for ln in text.splitlines()) if m]
         got = {}
         for part in (vals[0].split(",") if vals else []):
             m = re.fullmatch(r"([A-Za-z0-9_-]+):(\d+(?:\.\d+)?)", part.strip())
@@ -972,6 +1263,24 @@ def cmd_note(a):
             got[m.group(1)] = float(m.group(2))
         if got != want:
             return fail(f"note lane_totals {got} != dispatch record after_min {want}")
+    if a.get("key-lines-only"):
+        # Submit notes are key lines only: gibberish around the tokens refuses.
+        for ln in text.splitlines():
+            if ln.strip() and not re.match(r"^[a-z][a-z0-9_-]*\s*[:=]\s*\S", ln.strip()):
+                return fail(f"note line is not a key line: {ln.strip()!r} (gibberish refuses)")
+    if a.get("condense-record"):
+        # OPS-CONDENSE r5: the submit note carries record-bound counts.
+        crec = record_lines(read(a["condense-record"]))
+        want = {"watermark": (crec.get("watermark") or [""])[0],
+                "lessons": str(len(crec.get("lesson", []))),
+                "rulings": str(len(crec.get("ruling", []))),
+                "fixes": str(len(crec.get("type-fix", [])) + len(crec.get("gate-build", [])))}
+        for key, val in want.items():
+            vals = [m.group(1).strip() for m in
+                    (re.match(rf"^\s*{key}\s*[:=]\s*(.*?)\s*$", ln) for ln in text.splitlines()) if m]
+            if vals != [val]:
+                return fail(f"note needs exactly one {key}={val} line bound to the condense "
+                            f"record, has {vals}")
     if a.get("differs-from") and text.strip() == read(a["differs-from"]).strip():
         return fail("submit note is identical to the answer/record it submits")
     print("note OK"); return 0
@@ -980,36 +1289,100 @@ def cmd_note(a):
 # Noema OPS-MANIFESTO r2: numbers recomputed from pinned stamps/history, never
 # trusted from the report; exact hour token; links + tier bound; chart content
 # + two columns at phone width; voice signal + spoken script; history once.
+def _ny():
+    from zoneinfo import ZoneInfo
+    return ZoneInfo("America/New_York")
+
 def _hour_bounds(hour_slice):
+    """hour_slice is an America/New_York wall hour (OPS-MANIFESTO r4: bounds
+    were built as UTC, so offset-aware NY stamps fell outside their own hour
+    and a zero-activity MINIMAL sealed over a worked hour). Convert the NY
+    hour to instants (DST-aware); a nonexistent spring-forward hour refuses."""
     m = re.fullmatch(r"(\d{4}-\d{2}-\d{2})T(\d{2})", hour_slice or "")
     if not m:
         return None, None
-    start = dt.datetime.fromisoformat(f"{m.group(1)}T{m.group(2)}:00:00").replace(tzinfo=dt.timezone.utc)
+    try:
+        wall = dt.datetime.fromisoformat(f"{m.group(1)}T{m.group(2)}:00:00")
+    except ValueError:
+        return None, None
+    start = wall.replace(tzinfo=_ny())
+    if start.astimezone(dt.timezone.utc).astimezone(_ny()).replace(tzinfo=None) != wall:
+        return None, None  # wall hour does not exist in America/New_York (DST gap)
+    start = start.astimezone(dt.timezone.utc)
     return start, start + dt.timedelta(hours=1)
+
+def _parse_stamp_time(v):
+    """Activity stamps are naive America/New_York wall time (date +%FT%T under
+    TZ=America/New_York); report history `at` is offset-aware. Naive reads as
+    NY, aware converts to the instant. None when unparseable."""
+    if not isinstance(v, str) or not v.strip():
+        return None
+    try:
+        t = dt.datetime.fromisoformat(v.strip().replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if t.tzinfo is None:
+        t = t.replace(tzinfo=_ny())
+    return t.astimezone(dt.timezone.utc)
+
+def _strict_jsonl(path, what):
+    """Every non-blank line must be one strict JSON object: garbage lines,
+    concatenated objects and duplicate keys refuse (r4), never skip silently.
+    Exact duplicate lines refuse too (duplicated stamps inflated runs)."""
+    recs, seen = [], set()
+    for i, ln in enumerate(read(path).splitlines(), 1):
+        if not ln.strip():
+            continue
+        if ln.strip() in seen:
+            raise ValueError(f"{what} line {i}: exact duplicate line (duplicated record inflates counts)")
+        seen.add(ln.strip())
+        rec = strict_json(ln, f"{what} line {i}")
+        if not isinstance(rec, dict):
+            raise ValueError(f"{what} line {i}: not a JSON object")
+        recs.append(rec)
+    return recs
+
+def _nonneg_int(v):
+    return isinstance(v, int) and not isinstance(v, bool) and v >= 0
 
 def _stamp_intervals(path, start, end):
     """(union_minutes, run_count, idle_gaps[(s,e)]) from ACTIVE.jsonl-style stamps:
     paired {run,start}/{run,end} lines or single {start,end} lines, clipped to
     the hour; active = union of intervals (parallel runs never double-count)."""
     open_runs, intervals = {}, []
-    for ln in read(path).splitlines():
-        ln = ln.strip()
-        if not ln:
-            continue
-        try:
-            rec = json.loads(ln)
-        except Exception:
-            continue
-        if not isinstance(rec, dict):
-            continue
-        run = str(rec.get("run") or "run")
-        s, e = parse_time(rec.get("start")), parse_time(rec.get("end"))
+    for rec in _strict_jsonl(path, "activity stamps"):
+        run = rec.get("run")
+        if not isinstance(run, str) or not run.strip():
+            raise ValueError(f"activity stamp without a run name: {rec!r}")
+        if "items" in rec and not _nonneg_int(rec["items"]):
+            raise ValueError(f"activity stamp items {rec['items']!r} is not a non-negative integer")
+        if "start" not in rec and "end" not in rec:
+            raise ValueError(f"activity stamp with neither start nor end: {rec!r}")
+        s = _parse_stamp_time(rec["start"]) if "start" in rec else None
+        e = _parse_stamp_time(rec["end"]) if "end" in rec else None
+        if ("start" in rec and s is None) or ("end" in rec and e is None):
+            raise ValueError(f"activity stamp with unparseable start/end: {rec!r}")
         if s and e:
+            if e <= s:
+                raise ValueError(f"activity stamp end <= start: {rec!r}")
             intervals.append((s, e))
         elif s:
             open_runs.setdefault(run, []).append(s)
-        elif e and open_runs.get(run):
-            intervals.append((open_runs[run].pop(0), e))
+        elif open_runs.get(run):
+            s0 = open_runs[run].pop(0)
+            if e <= s0:
+                raise ValueError(f"activity stamp end <= its start for run {run!r}")
+            intervals.append((s0, e))
+        elif e > start:
+            # an end that could overlap this hour with no start anywhere:
+            # the interval is unknowable, never silently dropped (r4)
+            raise ValueError(f"activity stamp end with no matching start for run {run!r}: {rec!r}")
+    for run, starts in open_runs.items():
+        for s0 in starts:
+            if s0 < end:
+                # unclosed run that could overlap this hour (a later start is
+                # the currently-running wake, not this hour's defect)
+                raise ValueError(f"unclosed activity run {run!r} started {s0.isoformat()}: no end stamp")
     clipped = []
     for s, e in intervals:
         s2, e2 = max(s, start), min(e, end)
@@ -1038,34 +1411,43 @@ def _stamp_intervals(path, start, end):
 
 def _history_counts(path, start, end, instance):
     reports, items = 0, 0
-    for ln in read(path).splitlines():
-        ln = ln.strip()
-        if not ln:
-            continue
-        try:
-            rec = json.loads(ln)
-        except Exception:
-            continue
-        if not isinstance(rec, dict) or rec.get("instance") == instance:
-            continue
-        at = parse_time(rec.get("at"))
+    for rec in _strict_jsonl(path, "report history"):
+        if "output_count" in rec and not _nonneg_int(rec["output_count"]):
+            raise ValueError(f"report history output_count {rec['output_count']!r} "
+                             f"is not a non-negative integer (r4: -5 and 2.9 sealed)")
+        at = _parse_stamp_time(rec["at"]) if "at" in rec else None
+        if "at" in rec and at is None:
+            raise ValueError(f"report history line with unparseable at: {rec!r}")
+        if rec.get("instance") == instance or "hour" in rec:
+            continue  # own append / manifesto accounting lines are not work reports
         if at and start <= at < end:
+            if "output_count" not in rec:
+                raise ValueError(f"report history line in the hour without output_count: {rec!r}")
             reports += 1
-            if is_num(rec.get("output_count")):
-                items += int(rec["output_count"])
+            items += rec["output_count"]
     return reports, items
 
 def _std_keys(path):
-    d = json.loads(read(path)); d = d.get("standards", d) if isinstance(d, dict) else {}
+    d = strict_json(read(path), "standards file")
+    d = d.get("standards", d) if isinstance(d, dict) else {}
     keys = {}
     for g, v in (d.items() if isinstance(d, dict) else []):
         if isinstance(v, list):
             for x in v:
                 if isinstance(x, dict) and x.get("key"):
+                    if x["key"] in keys:
+                        raise ValueError(f"standards file: duplicate standard key {x['key']!r}")
                     keys[x["key"]] = x.get("value")
         elif isinstance(v, dict):
-            keys.update(v)
+            for k, val in v.items():
+                if k in keys:
+                    raise ValueError(f"standards file: duplicate standard key {k!r}")
+                keys[k] = val
     return keys
+
+MANIFESTO_STD_KEYS = ("report_tier_minimal_max_lines", "report_tier_standard_max_lines",
+                      "report_tier_full_max_lines", "chart_columns", "chart_phone_width_px",
+                      "chart_min_width_px", "chart_min_height_px")
 
 def cmd_manifesto_report(a):
     start, end = _hour_bounds(a.get("hour"))
@@ -1083,9 +1465,14 @@ def cmd_manifesto_report(a):
             for label in ("Scene JSON", "Player", "Live video")):
         return fail("second line is not the links line [Scene JSON](https://…) · [Player](https://…) · [Live video](https://…)")
     keys = _std_keys(a["standards"])
-    cap = keys.get(f"report_tier_{tier.lower()}_max_lines")
-    if not is_num(cap) or cap <= 0:
-        return fail(f"standard_missing: structure report_tier_{tier.lower()}_max_lines={cap!r} — job must STOP")
+    # r4: a standards file missing every chart/audio key sealed; every named
+    # key must be present and usable, missing = STOP, never a silent default
+    for k in MANIFESTO_STD_KEYS:
+        if not _nonneg_int(keys.get(k)) or keys[k] <= 0:
+            return fail(f"standard_missing: structure {k}={keys.get(k)!r} — job must STOP")
+    if not isinstance(keys.get("voice_note_dir"), str) or not keys["voice_note_dir"].strip():
+        return fail(f"standard_missing: audio voice_note_dir={keys.get('voice_note_dir')!r} — job must STOP")
+    cap = keys[f"report_tier_{tier.lower()}_max_lines"]
     if len(lines) > cap:
         return fail(f"tier {tier} allows at most {cap:g} lines, manifesto has {len(lines)}")
     active, runs, gaps = _stamp_intervals(a["stamps"], start, end)
@@ -1107,7 +1494,8 @@ def cmd_manifesto_report(a):
     acct = re.search(r"^## Account\s*$\n(.*?)(?=^## |\Z)", text, re.S | re.M)
     if not acct or not any(len(distinct_words(l)) >= 5 for l in acct.group(1).splitlines() if l.strip()):
         return fail("no ## Account section with a real time-of-day account line (5+ distinct words)")
-    idle_want = {(s.strftime("%H:%M"), e.strftime("%H:%M")) for s, e in gaps}
+    idle_want = {(s.astimezone(_ny()).strftime("%H:%M"),
+                  e.astimezone(_ny()).strftime("%H:%M")) for s, e in gaps}
     idle_got = set()
     for ln in rec.get("idle", []):
         im = re.match(r"^(\d{2}:\d{2})-(\d{2}:\d{2}) cause=(.+?) source=(\w+)$", ln)
@@ -1147,34 +1535,68 @@ def cmd_manifesto_note(a):
     return 0
 
 def cmd_manifesto_history(a):
+    """r4: a bare hour+instance line, banana tier/active/items/at, garbage
+    lines and a second same-hour manifesto under another instance all sealed.
+    Strict-parse every line, validate every manifesto (hour-keyed) line's
+    shape, allow exactly one line for the hour under any instance, and bind
+    tier/active_minutes/items to the manifesto (--manifesto, sealing check)."""
     hour, instance = a.get("hour"), a.get("instance")
     if _hour_bounds(hour)[0] is None:
-        return fail(f"hour {hour!r} is not YYYY-MM-DDTHH")
-    hits, hour_hits = 0, 0
-    for ln in read(a["record"]).splitlines():
-        if not ln.strip():
+        return fail(f"hour {hour!r} is not YYYY-MM-DDTHH (America/New_York slice)")
+    hour_lines = []
+    for rec in _strict_jsonl(a["record"], "report history"):
+        if "output_count" in rec and not _nonneg_int(rec["output_count"]):
+            raise ValueError(f"report history output_count {rec['output_count']!r} "
+                             f"is not a non-negative integer")
+        if "hour" not in rec:
             continue
-        try:
-            rec = json.loads(ln)
-        except Exception:
-            rec = None
-        if isinstance(rec, dict) and ("hour" in rec or "instance" in rec):
-            if rec.get("hour") == hour:
-                hour_hits += 1
-                if rec.get("instance") == instance:
-                    hits += 1
-        elif re.search(rf"(?<![\w-]){re.escape(hour)}(?![\w-])", ln):
-            hour_hits += 1
-            if instance and re.search(rf"(?<![\w-]){re.escape(instance)}(?![\w-])", ln):
-                hits += 1
+        if _hour_bounds(rec.get("hour"))[0] is None:
+            return fail(f"history manifesto line hour {rec.get('hour')!r} is not YYYY-MM-DDTHH")
+        if not isinstance(rec.get("instance"), str) or not rec["instance"].strip():
+            return fail(f"history manifesto line for {rec['hour']} without an instance")
+        if rec.get("tier") not in ("MINIMAL", "STANDARD", "FULL"):
+            return fail(f"history manifesto line for {rec['hour']} tier {rec.get('tier')!r} "
+                        f"is not MINIMAL|STANDARD|FULL")
+        if not _nonneg_int(rec.get("active_minutes")) or rec["active_minutes"] > 60:
+            return fail(f"history manifesto line for {rec['hour']} active_minutes "
+                        f"{rec.get('active_minutes')!r} is not an integer 0..60")
+        if not _nonneg_int(rec.get("items")):
+            return fail(f"history manifesto line for {rec['hour']} items {rec.get('items')!r} "
+                        f"is not a non-negative integer")
+        if _parse_stamp_time(rec.get("at")) is None:
+            return fail(f"history manifesto line for {rec['hour']} at {rec.get('at')!r} unparseable")
+        if rec["hour"] == hour:
+            hour_lines.append(rec)
     if a.get("absent"):
-        if hour_hits:
-            return fail(f"a manifesto for {hour} already sealed ({hour_hits} history line(s)); do not pick")
+        if hour_lines:
+            return fail(f"a manifesto for {hour} already sealed "
+                        f"({len(hour_lines)} history line(s)); do not pick")
         print(f"manifesto-history OK: no sealed manifesto for {hour}")
         return 0
-    if hits != 1:
-        return fail(f"history has {hits} line(s) keyed hour={hour} instance={instance}, want exactly 1")
-    print(f"manifesto-history OK: exactly one line for {hour} {instance}")
+    if len(hour_lines) != 1:
+        return fail(f"history has {len(hour_lines)} manifesto line(s) for hour={hour} "
+                    f"(any instance), want exactly 1")
+    line = hour_lines[0]
+    if line["instance"] != instance:
+        return fail(f"history manifesto line for {hour} is instance {line['instance']!r}, "
+                    f"not {instance!r} (second same-hour manifesto refuses)")
+    if not a.get("manifesto"):
+        return fail("manifesto-history sealing check needs --manifesto to bind "
+                    "tier/active_minutes/items (presence-only refused, r4)")
+    text = read(a["manifesto"]); lines = [l for l in text.splitlines() if l.strip()]
+    m = re.match(r"^\[MANIFESTO [·-] (MINIMAL|STANDARD|FULL)\]", lines[0]) if lines else None
+    rec = record_lines(text)
+    if not m or rec.get("hour") != [hour] or len(rec.get("active_minutes") or []) != 1 \
+            or len(rec.get("items") or []) != 1:
+        return fail("manifesto header/hour/active_minutes/items key lines missing or duplicated")
+    want = {"tier": m.group(1), "active_minutes": int(rec["active_minutes"][0])
+            if rec["active_minutes"][0].isdigit() else None,
+            "items": int(rec["items"][0]) if rec["items"][0].isdigit() else None}
+    for k, v in want.items():
+        if line[k] != v:
+            return fail(f"history line {k}={line[k]!r} != manifesto value {v!r} (bound, r4)")
+    print(f"manifesto-history OK: exactly one line for {hour} {instance}, "
+          f"tier/active/items bound to the manifesto")
     return 0
 
 def _gray_raw(path, width):
@@ -1191,8 +1613,32 @@ def _std_of(b):
 
 def cmd_chart_columns(a):
     import subprocess
-    cols = int(a.get("columns") or 2)
-    phone = int(a.get("phone-width") or 390)
+    # r4: resolve tokens were bound to nothing — columns 0, phone-width 0 and
+    # min tokens 0/0 on an 80x40 chart sealed. Tokens must be positive and,
+    # with --standards, exactly equal the standards-file values.
+    def pos_int(name):
+        v = a.get(name)
+        return int(v) if isinstance(v, str) and re.fullmatch(r"[0-9]+", v) and int(v) > 0 else None
+    cols, phone = pos_int("columns"), pos_int("phone-width")
+    if cols is None or phone is None:
+        return fail(f"chart-columns tokens columns={a.get('columns')!r} "
+                    f"phone-width={a.get('phone-width')!r} must be positive integers")
+    min_w = min_h = None
+    if a.get("standards"):
+        keys = _std_keys(a["standards"])
+        for tok, key in (("columns", "chart_columns"), ("phone-width", "chart_phone_width_px"),
+                         ("min-w", "chart_min_width_px"), ("min-h", "chart_min_height_px")):
+            if not _nonneg_int(keys.get(key)) or keys[key] <= 0:
+                return fail(f"standard_missing: structure {key}={keys.get(key)!r} — job must STOP")
+            if pos_int(tok) != keys[key]:
+                return fail(f"chart token {tok}={a.get(tok)!r} != standards {key}={keys[key]} "
+                            f"(resolve tokens are bound to the standards file, r4)")
+        min_w, min_h = keys["chart_min_width_px"], keys["chart_min_height_px"]
+    elif a.get("min-w") or a.get("min-h"):
+        min_w, min_h = pos_int("min-w"), pos_int("min-h")
+        if min_w is None or min_h is None:
+            return fail(f"chart min tokens min-w={a.get('min-w')!r} min-h={a.get('min-h')!r} "
+                        f"must be positive integers")
     probe = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=width,height",
                             "-of", "json", a["record"]], capture_output=True, text=True)
     try:
@@ -1200,6 +1646,8 @@ def cmd_chart_columns(a):
         w0, h0 = int(st["width"]), int(st["height"])
     except Exception:
         return fail(f"chart unreadable: {a['record']}")
+    if min_w is not None and (w0 < min_w or h0 < min_h):
+        return fail(f"chart {w0}x{h0} under standards minimum {min_w}x{min_h}")
     W = 800
     raw = _gray_raw(a["record"], W)
     if not raw:
@@ -1427,8 +1875,10 @@ def selftest():
     lanes = w("lanes.json", json.dumps({"review_age_limit_min": 60,
         "oldest_unreviewed_age_min": 10, "paused": False,
         "lanes": {"builder": {"high_water_min": 20, "low_water_min": 10}}}))
+    w("dcatalog/IMG-FIND.md", "---\ntype_id: IMG-FIND\nestimated_minutes: 5\ndefault_lane: builder\n---\n")
     dbase = {"instances-dir": os.path.join(d, "inst"), "plan": plan,
-             "plan-sha": psha, "lanes": lanes, "capacity-sha": sha_of(lanes)}
+             "plan-sha": psha, "lanes": lanes, "capacity-sha": sha_of(lanes),
+             "catalog": os.path.join(d, "dcatalog")}
     good_d = {"plan_sha": psha, "assignments": [
         {"instance": "A-1", "lane": "builder", "estimate_min": 5},
         {"instance": "B-1", "lane": "builder", "estimate_min": 5}],
@@ -1543,6 +1993,53 @@ def selftest():
                                  + "lane_totals=builder:99\n"),
                      "instance": "OPS-D-1", "contains": f"plan_sha={psha},lane_totals=,blockers=",
                      "dispatch-record": drec}) != 0, "dispatch note prose instance + duplicate lane_totals refused")
+    # OPS-DISPATCH r5 plants
+    def dinst(dirn, **over):
+        inst_file(dirn, "A-1", default_lane="builder", **over.get("A-1", {}))
+        inst_file(dirn, "B-1", depends_on_instances=["D-1"], default_lane="builder",
+                  **over.get("B-1", {}))
+        inst_file(dirn, "D-1", lifecycle="DONE")
+        return os.path.join(d, dirn)
+    dup_yaml_dir = dinst("inst-dupyaml")
+    w("inst-dupyaml/A-1.md", "---\ninstance_id: A-1\ntype_id: IMG-FIND\n"
+      "lifecycle: RUNNING\nlifecycle: CLAIMABLE\nestimated_minutes: 60\n"
+      "estimated_minutes: 5\ndefault_lane: builder\nscope: {unit: A-1}\n"
+      "depends_on_instances: []\n---\nbody\n")
+    t(run(cmd_dispatch, dict(dbase, record=w("dr5a.json", json.dumps(good_d)),
+          **{"instances-dir": dup_yaml_dir})) != 0,
+      "dispatch duplicate YAML lifecycle/estimate refused")
+    scope_dir = dinst("inst-scope", **{"A-1": {"scope": {"unit": " 6 "}},
+                                       "B-1": {"scope": {"unit": "6"}}})
+    t(run(cmd_dispatch, dict(dbase, record=w("dr5b.json", json.dumps(good_d)),
+          **{"instances-dir": scope_dir})) != 0,
+      "dispatch scope whitespace-normalized overlap refused")
+    os.makedirs(os.path.join(d, "empty-catalog"), exist_ok=True)
+    for label, cat in (("empty", os.path.join(d, "empty-catalog")),
+                       ("missing", os.path.join(d, "no-such-catalog")), ("absent", "")):
+        t(run(cmd_dispatch, dict(dbase, record=w(f"dr5cat-{label}.json", json.dumps(good_d)),
+              catalog=cat)) != 0, f"dispatch {label} catalog refused")
+    md_dir = dinst("inst-md")
+    w("inst-md/Z-1.MD", "---\ninstance_id: Z-1\ntype_id: IMG-FIND\nlifecycle: CLAIMED\n"
+      "estimated_minutes: 60\ndefault_lane: builder\nscope: {unit: A-1}\n---\nbody\n")
+    t(run(cmd_dispatch, dict(dbase, record=w("dr5c.json", json.dumps(good_d)),
+          **{"instances-dir": md_dir})) != 0,
+      "dispatch .MD instance file refused (total queue join)")
+    frozen_dir = dinst("inst-frozen", **{"A-1": {"frozen": True}})
+    t(run(cmd_dispatch, dict(dbase, record=w("dr5d.json", json.dumps(good_d)),
+          **{"instances-dir": frozen_dir})) != 0,
+      "dispatch frozen:true CLAIMABLE refused")
+    claimed_dir = dinst("inst-claimedby", **{"A-1": {"claimed_by": "someone"}})
+    t(run(cmd_dispatch, dict(dbase, record=w("dr5e.json", json.dumps(good_d)),
+          **{"instances-dir": claimed_dir})) != 0,
+      "dispatch CLAIMABLE with claimed_by set refused")
+    for label, extra in (("plan_sha", f" plan_sha={'0' * 64}\n"),
+                         ("blockers", " blockers=banana\n"),
+                         ("instance", " instance=OPS-OTHER\n")):
+        t(run(cmd_note, {"record": w(f"dn-r5-{label}.md", good_note + extra),
+                         "instance": "OPS-D-1",
+                         "contains": f"plan_sha={psha},lane_totals=,blockers=",
+                         "dispatch-record": drec}) != 0,
+          f"dispatch note leading-space duplicate {label} refused")
     # plan-hour: review planted 100 fake instances; r2 plants below
     def day_doc(**kw):
         doc = {"approved": True, "hadi_verdict_ref": "msg-123", "day": "2026-12-16", "blocks": [
@@ -1560,7 +2057,8 @@ def selftest():
     hbase = {"day-plan": day, "day-plan-sha": dsha, "hadi-verdict-ref": "msg-123",
              "catalog": catalog, "lanes": hlanes, "capacity-sha": sha_of(hlanes),
              "instances-dir": os.path.join(d, "inst"),
-             "queue-manifest": manifest, "hour": "2026-12-16T09"}
+             "queue-manifest": manifest, "queue-manifest-sha": sha_of(manifest),
+             "hour": "2026-12-16T09"}
     good_h = {"hour": "2026-12-16T09", "day_plan_sha": dsha, "instances": [
         {"id": "h1", "type": "IMG-FIND", "lane": "builder", "estimate_min": 5,
          "depends_on": [], "day_plan_row": "row1"},
@@ -1621,88 +2119,230 @@ def selftest():
     under = day_doc(); under["blocks"].append({"id": "row3", "type": "IMG-FIND", "hour": "2026-12-16T09"})
     hbad("underfill", day_over=under)
     hp = w("hour-plan.json", json.dumps(good_h))
-    t(run(cmd_note, {"record": w("n10.md", "OPS-X-1\nlane_totals=builder:10\n"),
-                     "instance": "OPS-X-1", "hour-plan": hp}) == 0,
+    note_base = {"instance": "OPS-X-1", "hour-plan": hp, "day-plan": day,
+                 "catalog": catalog, "lanes": hlanes,
+                 "instances-dir": os.path.join(d, "inst")}
+    good_note_h = (f"OPS-X-1\nhour=2026-12-16T09\nday_plan_sha={dsha}\n"
+                   "lane_totals=builder:10\nblockers=none\n")
+    t(run(cmd_note, dict(note_base, record=w("n10.md", good_note_h))) == 0,
       "note lane_totals bound to hour plan accepted")
-    t(run(cmd_note, {"record": w("n11.md", "OPS-X-1\nlane_totals=banana:999\n"),
-                     "instance": "OPS-X-1", "hour-plan": hp}) != 0,
+    t(run(cmd_note, dict(note_base, record=w("n11.md",
+          good_note_h.replace("builder:10", "banana:999")))) != 0,
       "note lane_totals banana:999 refused")
+    # OPS-PLAN-HOUR r5 plants
+    depdrop = day_doc(); depdrop["blocks"][0]["depends_on"] = ["GHOST-9"]
+    hbad("row-dep-dropped", day_over=depdrop)
+    for label, pid in (("evil-id", "../../evil"), ("numeric-id", 123)):
+        doc = json.loads(json.dumps(good_h)); doc["instances"][0]["id"] = pid
+        doc["instances"][1]["depends_on"] = []
+        hbad(label, hour_doc=doc)
+    dupdep = json.loads(json.dumps(good_h)); dupdep["instances"][1]["depends_on"] = ["h1", "h1"]
+    hbad("dup-depends", hour_doc=dupdep)
+    hbad("manifest-unpinned", base_over={"queue-manifest-sha": ""})
+    ghost_manifest = w("manifest-ghost.txt", "A-1\nB-1\nD-1\nGHOST-9\n")
+    hbad("manifest-sha-mismatch", base_over={"queue-manifest": ghost_manifest})
+    spring = json.loads(json.dumps(good_h)); spring["hour"] = "2026-03-08T02"
+    sday = day_doc(); sday["blocks"] = [dict(r, hour="2026-03-08T02") for r in sday["blocks"]]
+    hbad("nonexistent-ny-hour", hour_doc=spring, base_over={"hour": "2026-03-08T02"}, day_over=sday)
+    def hraw(label, hour_text=None, day_text=None, lanes_text=None):
+        over = {}
+        if day_text is not None:
+            dp = w(f"dayraw-{label}.json", day_text)
+            over.update({"day-plan": dp, "day-plan-sha": sha_of(dp)})
+            if hour_text is None:
+                doc = json.loads(json.dumps(good_h)); doc["day_plan_sha"] = sha_of(dp)
+                hour_text = json.dumps(doc)
+        if lanes_text is not None:
+            lp = w(f"lanesraw-{label}.json", lanes_text)
+            over.update({"lanes": lp, "capacity-sha": sha_of(lp)})
+        rec = w(f"hraw-{label}.json", hour_text or json.dumps(good_h))
+        t(run(cmd_plan_hour, dict(hbase, record=rec, **over)) != 0,
+          f"plan-hour r5 dup-json {label} refused")
+    day_text = json.dumps(day_doc()).replace('"approved": true', '"approved": false, "approved": true')
+    hraw("day-approved", day_text=day_text)
+    hraw("capacity", lanes_text='{"lanes": {"builder": {"capacity_min": 0, "capacity_min": 60,'
+         ' "review_reserve_min": 10}}}')
+    hraw("hour", hour_text=json.dumps(good_h).replace(
+        '"hour": "2026-12-16T09"', '"hour": "banana", "hour": "2026-12-16T09"'))
+    # note r5: duplicate contradictory key lines, duplicate lane, blockers accounting
+    t(run(cmd_note, dict(note_base, record=w("n12.md",
+          good_note_h + "hour=banana\nday_plan_sha=" + "0" * 64 + "\n"))) != 0,
+      "note duplicate hour/day_plan_sha lines refused")
+    t(run(cmd_note, dict(note_base, record=w("n13.md",
+          good_note_h.replace("builder:10", "lead:999,builder:10")))) != 0,
+      "note lane_totals extra lane refused")
+    t(run(cmd_note, dict(note_base, record=w("n13b.md",
+          good_note_h.replace("builder:10", "builder:999,builder:10")))) != 0,
+      "note lane_totals duplicate lane refused")
+    t(run(cmd_note, dict(note_base, record=w("n14.md",
+          good_note_h.replace("blockers=none", "blockers=banana purple elephant")))) != 0,
+      "note blockers gibberish refused")
+    w("ops/TYPE-1.md", "---\ntype_id: TYPE-1\nestimated_minutes: 14\ndefault_lane: builder\n---\n")
+    w("ops/TYPE-2.md", "---\ntype_id: TYPE-2\nestimated_minutes: 5\ndefault_lane: reviewer\n---\n")
+    unplannable = day_doc(); unplannable["blocks"] += [
+        {"id": "row-big", "type": "TYPE-1", "hour": "2026-12-16T09"},
+        {"id": "row-nolane", "type": "TYPE-2", "hour": "2026-12-16T09"},
+        {"id": "row-banana", "type": "BANANA-TYPE", "hour": "2026-12-16T09"},
+        {"id": "row-notype", "hour": "2026-12-16T09"},
+        {"id": "row-dep", "type": "IMG-FIND", "hour": "2026-12-16T09", "depends_on": ["GHOST-9"]}]
+    uday = w("day-unplannable.json", json.dumps(unplannable))
+    t(run(cmd_note, dict(note_base, record=w("n15.md", good_note_h),
+                         **{"day-plan": uday})) != 0,
+      "note unplannable rows unnamed in blockers refused")
+    t(run(cmd_note, dict(note_base, record=w("n16.md", good_note_h.replace(
+          "blockers=none", "blockers=row-banana,row-notype,row-dep,row-big,row-nolane")),
+          **{"day-plan": uday})) == 0,
+      "note unplannable rows named in blockers accepted")
+    dup_hour_plan = w("hour-plan-dup.json", json.dumps(good_h).replace(
+        '"hour": "2026-12-16T09"', '"hour": "banana", "hour": "2026-12-16T09"'))
+    t(run(cmd_note, dict(note_base, record=w("n17.md", good_note_h),
+                         **{"hour-plan": dup_hour_plan})) != 0,
+      "note hour-plan duplicate JSON key refused")
     # comms: review planted ok / whitespace
-    w("other/n-101.md", "question\n"); w("other/n-102.md", "question2\n")
+    w("plans/hq/other/n-101.md", "question\n"); w("plans/hq/other/n-102.md", "question2\n")
     w("plans/hq/x.md", "evidence\n"); w("plans/job_instances/B-1.md", "job\n")
-    cbase = {"own-inbox": os.path.join(d, "own"), "other-inbox": os.path.join(d, "other"),
-             "last-answered": "n-100", "genesis-id": "n-100", "proof-due": "no", "repo-root": d}
-    os.makedirs(os.path.join(d, "own"), exist_ok=True)
-    t(run(cmd_comms, dict(cbase, record=w("own/a.md",
-        "n-101 fixed in plans/hq/x.md\nn-102 queued plans/job_instances/B-1.md\nlast_answered: n-102\n"))) == 0,
+    cbase = {"own-inbox": os.path.join(d, "plans/hq/own"),
+             "other-inbox": os.path.join(d, "plans/hq/other"),
+             "last-answered": "n-100", "genesis-id": "n-100", "proof-due": "no",
+             "proof-cadence": "hourly", "last-proof": "plans/hq/x.md", "repo-root": d}
+    os.makedirs(os.path.join(d, "plans/hq/own"), exist_ok=True)
+    good_ans = ("n-101 fixed in plans/hq/x.md\nn-102 queued in plans/job_instances/B-1.md\n"
+                "last_answered: n-102\n")
+    t(run(cmd_comms, dict(cbase, record=w("plans/hq/own/a.md", good_ans))) == 0,
       "comms good")
-    t(run(cmd_comms, dict(cbase, record=w("own/b.md", "ok\n"))) != 0, "comms planted ok refused")
-    t(run(cmd_comms, dict(cbase, record=w("own/c.md", "  \n"))) != 0, "comms whitespace refused")
-    t(run(cmd_comms, dict(cbase, record=w("own/d.md",
+    t(run(cmd_comms, dict(cbase, record=w("plans/hq/own/b.md", "ok\n"))) != 0, "comms planted ok refused")
+    t(run(cmd_comms, dict(cbase, record=w("plans/hq/own/c.md", "  \n"))) != 0, "comms whitespace refused")
+    t(run(cmd_comms, dict(cbase, record=w("plans/hq/own/d.md",
         "held_on: n-101 may the hour plan mint before the day plan stamp\n"
         "held_on: n-102 may the hour plan mint before the day plan stamp\nlast_answered: n-102\n"))) == 0,
       "comms Hadi-ruling hold accepted (per-id held_on lines)")
-    # Noema OPS-COMMS r2 plants: invented citations, proof omitted when due,
-    # one hold hostage-taking every id, shared answer line
-    t(run(cmd_comms, dict(cbase, record=w("own/e.md",
-        "n-101 fixed in plans/hq/inbox_noema/n-999.md ffffffffff\n"
-        "n-102 done deadbeef\n"))) != 0,
+    # Noema OPS-COMMS r2 plants
+    t(run(cmd_comms, dict(cbase, record=w("plans/hq/own/e.md",
+        "n-101 fixed in plans/hq/other/n-999.md ffffffffff\n"
+        "n-102 done deadbeef\nlast_answered: n-102\n"))) != 0,
       "comms invented path/commit citations refused")
-    t(run(cmd_comms, dict(cbase, record=w("own/f.md",
-        "n-101 fixed in plans/hq/x.md\nn-102 queued plans/job_instances/B-1.md\nlast_answered: n-102\n"),
-        **{"proof-due": "yes", "proof-cadence": "hourly", "last-proof": "r-1"})) != 0,
+    t(run(cmd_comms, dict(cbase, record=w("plans/hq/own/f.md", good_ans),
+        **{"proof-due": "yes"})) != 0,
       "comms channel proof omitted when due refused")
-    t(run(cmd_comms, dict(cbase, record=w("own/g.md",
-        "n-101 fixed in plans/hq/x.md\nn-102 queued plans/job_instances/B-1.md\nlast_answered: n-102\n"
+    t(run(cmd_comms, dict(cbase, record=w("plans/hq/own/g.md", good_ans +
         "channel-proof: landed plans/hq/x.md\n"),
-        **{"proof-due": "yes", "proof-cadence": "hourly", "last-proof": "r-1"})) == 0,
+        **{"proof-due": "yes"})) == 0,
       "comms channel proof present when due accepted")
-    t(run(cmd_comms, dict(cbase, record=w("own/h.md",
+    t(run(cmd_comms, dict(cbase, record=w("plans/hq/own/h.md",
         "held_on: n-101 may the hour plan mint before the day plan stamp\n"))) != 0,
       "comms one held_on does not hold the other id")
-    t(run(cmd_comms, dict(cbase, record=w("own/i.md",
-        "n-101 n-102 fixed in plans/hq/x.md\n"))) != 0,
+    t(run(cmd_comms, dict(cbase, record=w("plans/hq/own/i.md",
+        "n-101 n-102 fixed in plans/hq/x.md\nlast_answered: n-102\n"))) != 0,
       "comms shared answer line refused")
     # Noema OPS-COMMS r4 plants
-    good_ans = ("n-101 fixed in plans/hq/x.md\nn-102 queued plans/job_instances/B-1.md\n"
-                "last_answered: n-102\n")
-    t(run(cmd_comms, dict(cbase, record=w("own/j.md", good_ans),
-        **{"last-answered": "n-9999"})) != 0,
+    t(run(cmd_comms, dict(cbase, record=w("plans/hq/own/j.md", good_ans),
+        **{"last-answered": "n-9999", "genesis-id": "n-100"})) != 0,
       "fix2: last-answered ahead of inbox refused (OPS-COMMS r4)")
-    t(run(cmd_comms, dict(cbase, record=w("own/k.md", good_ans),
-        **{"last-answered": "r-100"})) != 0,
+    t(run(cmd_comms, dict(cbase, record=w("plans/hq/own/k.md", good_ans),
+        **{"last-answered": "r-100", "genesis-id": "r-100"})) != 0,
       "fix2: last-answered prefix mismatch refused (OPS-COMMS r4)")
-    t(run(cmd_comms, dict(cbase, record=w("own/l.md", good_ans),
+    t(run(cmd_comms, dict(cbase, record=w("plans/hq/own/l.md", good_ans),
         **{"proof-due": ""})) != 0,
       "fix2: empty proof-due refused (OPS-COMMS r4)")
     w("secret.md", "outside plans\n")
-    t(run(cmd_comms, dict(cbase, record=w("own/m.md",
-        "n-101 fixed plans/../secret.md\nn-102 queued plans/job_instances/B-1.md\nlast_answered: n-102\n"))) != 0,
+    t(run(cmd_comms, dict(cbase, record=w("plans/hq/own/m.md",
+        "n-101 fixed plans/../secret.md\nn-102 queued in plans/job_instances/B-1.md\nlast_answered: n-102\n"))) != 0,
       "fix2: traversal citation plans/../secret.md refused (OPS-COMMS r4)")
     t(run(cmd_comms, dict(cbase, record=w("plans/hq/own/n.md", good_ans +
         "channel-proof: landed plans/hq/own/n.md\n"),
-        **{"own-inbox": os.path.join(d, "plans/hq/own"),
-           "proof-due": "yes", "proof-cadence": "hourly", "last-proof": "r-1"})) != 0,
+        **{"proof-due": "yes"})) != 0,
       "fix2: channel-proof citing own_inbox self-proof refused (OPS-COMMS r4)")
-    w("other/N-103.md", "uppercase note\n")
-    t(run(cmd_comms, dict(cbase, record=w("own/o.md", good_ans))) != 0,
+    w("plans/hq/other/N-103.md", "uppercase note\n")
+    t(run(cmd_comms, dict(cbase, record=w("plans/hq/own/o.md", good_ans))) != 0,
       "fix2: uppercase N-103.md in other_inbox refused, not invisible (OPS-COMMS r4)")
-    os.remove(os.path.join(d, "other/N-103.md"))
-    t(run(cmd_comms, dict(cbase, record=w("own/p.md",
-        "n-101 fixed in plans/hq/x.md\nn-102 queued plans/job_instances/B-1.md\n"))) != 0,
+    os.remove(os.path.join(d, "plans/hq/other/N-103.md"))
+    t(run(cmd_comms, dict(cbase, record=w("plans/hq/own/p.md",
+        "n-101 fixed in plans/hq/x.md\nn-102 queued in plans/job_instances/B-1.md\n"))) != 0,
       "fix2: answer without new last_answered watermark refused (OPS-COMMS r4)")
+    # Noema OPS-COMMS r5 plants
+    t(run(cmd_comms, dict(cbase, record=w("plans/hq/own/q.md", "last_answered: n-9999\n"),
+        **{"last-answered": "n-9999", "genesis-id": "n-9999"})) != 0,
+      "fix3: genesis-ahead n-9999 skipping unanswered refused (OPS-COMMS r5)")
+    t(run(cmd_comms, dict(cbase, record=w("plans/hq/own/r.md",
+        "n-101 banana plans/hq/other/n-101.md\nn-102 banana plans/hq/other/n-102.md\n"
+        "last_answered: n-102\nchannel-proof: plans/hq/other/n-101.md\n"),
+        **{"proof-due": "yes"})) != 0,
+      "fix3: gibberish self-citing answer + proof citing answered note refused (OPS-COMMS r5)")
+    t(run(cmd_comms, dict(cbase, record=w("plans/hq/own/s.md",
+        "n-101 fixed plans/hq\nn-102 queued in plans/job_instances/B-1.md\nlast_answered: n-102\n"))) != 0,
+      "fix3: directory citation refused (OPS-COMMS r5)")
+    t(run(cmd_comms, dict(cbase, record=w("plans/hq/own/t.md", good_ans +
+        "n-101 contradictory other answer plans/hq/x.md\n"))) != 0,
+      "fix3: duplicate contradictory answer line refused (OPS-COMMS r5)")
+    t(run(cmd_comms, dict(cbase, record=w("plans/hq/own/u.md", good_ans +
+        "channel-proof: landed plans/hq/x.md\nchannel-proof: landed plans/job_instances/B-1.md\n"),
+        **{"proof-due": "yes"})) != 0,
+      "fix3: duplicate channel-proof lines refused (OPS-COMMS r5)")
+    t(run(cmd_comms, dict(cbase, record=w("plans/hq/own/v.md", good_ans),
+        **{"repo-root": os.path.join(d, "fabricated")})) != 0,
+      "fix3: fabricated repo_root refused (OPS-COMMS r5)")
+    t(run(cmd_comms, dict(cbase, record=w("plans/hq/own/w.md", good_ans +
+        "channel-proof: landed plans/hq/x.md\n"),
+        **{"proof-due": "yes", "proof-cadence": "banana", "last-proof": "banana"})) != 0,
+      "fix3: banana proof-cadence/last-proof refused (OPS-COMMS r5)")
+    t(run(cmd_comms, dict(cbase, record=w("plans/hq/own/banana.md", good_ans),
+        instance="OPS-C-1")) != 0,
+      "fix3: answer filename banana.md unbound to instance refused (OPS-COMMS r5)")
+    t(run(cmd_comms, dict(cbase, record=w("plans/hq/own/OPS-C-1-answer.md", good_ans),
+        instance="OPS-C-1")) == 0,
+      "fix3: instance-bound answer filename accepted (OPS-COMMS r5)")
+    for anomaly in (".n-103.md", "n-0101.md", "n-101banana.md", "n-101-again.md"):
+        w(f"plans/hq/other/{anomaly}", "hidden or duplicate\n")
+        t(run(cmd_comms, dict(cbase, record=w("plans/hq/own/x.md", good_ans))) != 0,
+          f"fix3: other_inbox anomaly {anomaly} refused (OPS-COMMS r5)")
+        os.remove(os.path.join(d, "plans/hq/other", anomaly))
+    os.makedirs(os.path.join(d, "plans/hq/other/notes"), exist_ok=True)
+    w("plans/hq/other/notes/n-103.md", "hidden in subdir\n")
+    t(run(cmd_comms, dict(cbase, record=w("plans/hq/own/y.md", good_ans))) != 0,
+      "fix3: notes/ subdirectory in other_inbox refused (OPS-COMMS r5)")
+    import shutil as _sh; _sh.rmtree(os.path.join(d, "plans/hq/other/notes"))
+    t(run(cmd_comms, dict(cbase, record=w("plans/hq/own/z.md", good_ans +
+        "n-999 invented answer plans/hq/x.md\n"))) != 0,
+      "fix3: invented n-999 answer line refused (OPS-COMMS r5)")
+    # submit note binding (OPS-COMMS r5)
+    submit = "instance=OPS-C-1\nanswer=plans/hq/own/OPS-C-1-answer.md\nlast_answered=n-102\n"
+    nbase = {"instance": "OPS-C-1", "in-dir": os.path.join(d, "plans/hq/own"),
+             "key-lines-only": "yes",
+             "contains": "instance=OPS-C-1,answer=plans/hq/own/OPS-C-1-answer.md,last_answered=n-102"}
+    t(run(cmd_note, dict(nbase, record=w("plans/hq/own/OPS-C-1-submit.md", submit))) == 0,
+      "fix3: comms submit note good (OPS-COMMS r5)")
+    t(run(cmd_note, dict(nbase, record=w("plans/hq/own/dup.md",
+        submit + "answer=banana\nlast_answered=n-999\n"))) != 0,
+      "fix3: submit duplicate contradictory key lines refused (OPS-COMMS r5)")
+    t(run(cmd_note, dict(nbase, record=w("plans/hq/other/OPS-C-1-submit.md", submit))) != 0,
+      "fix3: submit note in other_inbox refused (OPS-COMMS r5)")
+    t(run(cmd_note, dict(nbase, record=w("plans/hq/own/gib.md",
+        "gibberish around tokens\n" + submit))) != 0,
+      "fix3: submit gibberish around tokens refused (OPS-COMMS r5)")
     # condense: review planted minutes: some / lesson: be careful
-    inst_file("cinst", "C-1", lifecycle="DONE", own_minutes=7, estimated_minutes=5)
-    inst_file("cinst", "C-2", lifecycle="DONE", own_minutes=3, estimated_minutes=5)
-    inst_file("cinst", "FIX-1", type_id="REV-GATE-BUILD", lifecycle="CLAIMABLE")
-    inst_file("cinst", "COND-0", type_id="OPS-CONDENSE", lifecycle="DONE", own_minutes=5, estimated_minutes=10)
-    inst_file("cinst", "C-3", lifecycle="CONDENSED", own_minutes=1, estimated_minutes=5)
-    inst_file("cinst", "FIX-2", type_id="IMG-FIND", lifecycle="CLAIMABLE")
+    inst_file("cinst", "C-1", lifecycle="DONE", own_minutes=7, estimated_minutes=5,
+              done_at="2026-01-02T00:00:00")
+    inst_file("cinst", "C-2", lifecycle="DONE", own_minutes=3, estimated_minutes=5,
+              done_at="2026-01-02T01:00:00")
+    inst_file("cinst", "FIX-1", type_id="REV-GATE-BUILD", lifecycle="CLAIMABLE", owner="reviewer")
+    cond0 = inst_file("cinst", "COND-0", type_id="OPS-CONDENSE", lifecycle="DONE",
+                      own_minutes=5, estimated_minutes=10, done_at="2026-01-01T00:00:00")
+    inst_file("cinst", "C-3", lifecycle="CONDENSED", own_minutes=1, estimated_minutes=5,
+              done_at="2026-01-02T00:00:00")
+    inst_file("cinst", "FIX-2", type_id="IMG-FIND", lifecycle="CLAIMABLE", owner="builder")
+    wm_sha = sha_of(cond0)[:12]
     board = w("LESSONS.md", "| L-101 | applied | Applied-by: IMG-FIND |\n")
     std = w("STANDARDS.json", '{"structure":[{"id":"S9"}]}')
+    catalog = w("ASSIGNMENT.md", "| 1 | IMG-FIND | asset |\n| 2 | REV-GATE-BUILD | review |\n")
+    rulings = w("RULINGS.md", "estimates: cap every estimate\n")
+    self_inst = inst_file("cself", "COND-1", type_id="OPS-CONDENSE", lifecycle="CLAIMED",
+                          target_files=["plans/job_instances/FIX-1.md",
+                                        "plans/job_instances/FIX-2.md"])
     kbase = {"instances-dir": os.path.join(d, "cinst"), "done-ids": "C-1,C-2",
-             "lessons-board": board, "standards": std, "watermark": "COND-0@abc1234"}
-    good_k = ("watermark: COND-0@abc1234\nminutes: IMG-FIND own=10 estimate=10 count=2\n"
+             "lessons-board": board, "standards": std, "catalog": catalog,
+             "rulings": rulings, "instance-file": self_inst,
+             "watermark": f"COND-0@{wm_sha}"}
+    good_k = (f"watermark: COND-0@{wm_sha}\nminutes: IMG-FIND own=10 estimate=10 count=2\n"
               "lesson: L-101 from C-1 check the board row exists\n"
               "ruling: estimates cap carried-by: S9\n"
               "gate-build: REV-GATE-BUILD instance=FIX-1 owner=reviewer\n")
@@ -1711,8 +2351,7 @@ def selftest():
         "minutes: some\nlesson: be careful\n"))) != 0, "condense planted vague record refused")
     t(run(cmd_condense, dict(kbase, record=w("k3.md",
         good_k.replace("own=10", "own=99")))) != 0, "condense invented minutes refused")
-    # Noema OPS-CONDENSE r2 plants: duplicate done-ids, substring carried-by,
-    # lesson citing nothing it came from
+    # Noema OPS-CONDENSE r2 plants
     t(run(cmd_condense, dict(kbase, record=w("k4.md", good_k),
                              **{"done-ids": "C-1,C-1"})) != 0,
       "condense duplicate done-ids refused")
@@ -1723,9 +2362,8 @@ def selftest():
         good_k.replace("lesson: L-101 from C-1 check the board row exists",
                        "lesson: L-101 banana banana banana")))) != 0,
       "condense lesson citing no DONE instance/ruling refused")
-
     # Noema OPS-CONDENSE r4 plants
-    t(run(cmd_condense, dict(kbase, record=w("k7.md", good_k.replace("COND-0@abc1234", "banana")),
+    t(run(cmd_condense, dict(kbase, record=w("k7.md", good_k.replace(f"COND-0@{wm_sha}", "banana")),
                              watermark="banana")) != 0, "condense banana watermark refused")
     t(run(cmd_condense, dict(kbase, record=w("k8.md", good_k), **{"done-ids": "C-1,C-3"})) != 0,
       "condense CONDENSED instance recounted refused")
@@ -1739,8 +2377,86 @@ def selftest():
     std2 = w("STANDARDS2.json", '{"meta":{"id":"banana"},"standards":[]}')
     t(run(cmd_condense, dict(kbase, record=w("k12.md", good_k.replace("carried-by: S9", "carried-by: banana")),
                              standards=std2)) != 0, "condense metadata-id carried-by refused")
-    owed = "watermark: COND-0@abc1234\nminutes: IMG-FIND own=10 estimate=10 count=2\nruling: something owed\n"
+    owed = (f"watermark: COND-0@{wm_sha}\nminutes: IMG-FIND own=10 estimate=10 count=2\n"
+            "ruling: estimates owed\n")
     t(run(cmd_condense, dict(kbase, record=w("k13.md", owed))) != 0, "condense owed-only refused")
+    # Noema OPS-CONDENSE r5 plants
+    t(run(cmd_condense, dict(kbase, record=w("k14.md", good_k.replace(wm_sha, "deadbeef")),
+                             watermark="COND-0@deadbeef")) != 0,
+      "fix3: watermark sha deadbeef unbound to prior file refused (OPS-CONDENSE r5)")
+    inst_file("cinst", "C-4", lifecycle="LANDED", own_minutes=1, estimated_minutes=5,
+              done_at="2026-01-02T00:00:00")
+    t(run(cmd_condense, dict(kbase, record=w("k15.md", good_k), **{"done-ids": "C-1,C-4"})) != 0,
+      "fix3: LANDED instance counted refused, DONE exactly (OPS-CONDENSE r5)")
+    inst_file("cinst", "C-5", lifecycle="DONE", own_minutes=-5, estimated_minutes=5,
+              done_at="2026-01-02T00:00:00")
+    t(run(cmd_condense, dict(kbase, record=w("k16.md", good_k), **{"done-ids": "C-1,C-5"})) != 0,
+      "fix3: negative own_minutes inside positive sum refused (OPS-CONDENSE r5)")
+    inst_file("cinst", "C-6", lifecycle="DONE", own_minutes=1, estimated_minutes=5,
+              done_at="2025-12-31T00:00:00")
+    t(run(cmd_condense, dict(kbase, record=w("k17.md", good_k), **{"done-ids": "C-1,C-6"})) != 0,
+      "fix3: done-id dated before watermark refused (OPS-CONDENSE r5)")
+    t(run(cmd_condense, dict(kbase, record=w("k18.md", good_k +
+        "minutes: IMG-FIND own=10 estimate=10 count=2\n"))) != 0,
+      "fix3: duplicate minutes line refused (OPS-CONDENSE r5)")
+    board3 = w("LESSONS3.md", "not L-1010 Applied-by: IMG-FIND\n")
+    t(run(cmd_condense, dict(kbase, record=w("k19.md", good_k), **{"lessons-board": board3})) != 0,
+      "fix3: L-1010 substring board prose does not satisfy L-101 (OPS-CONDENSE r5)")
+    board4 = w("LESSONS4.md", "| L-101 | Applied-by: x |\n")
+    t(run(cmd_condense, dict(kbase, record=w("k20.md", good_k), **{"lessons-board": board4})) != 0,
+      "fix3: Applied-by x names nobody real refused (OPS-CONDENSE r5)")
+    t(run(cmd_condense, dict(kbase, record=w("k21.md", good_k.replace(
+        "lesson: L-101 from C-1 check the board row exists",
+        "lesson: L-101 ruling:banana gibberish lesson text")))) != 0,
+      "fix3: lesson citing invented ruling:banana refused (OPS-CONDENSE r5)")
+    t(run(cmd_condense, dict(kbase, record=w("k22.md", good_k +
+        "ruling: estimates other carried-by: S9\n"))) != 0,
+      "fix3: duplicate contradictory ruling line refused (OPS-CONDENSE r5)")
+    for label, std_text in (("invented-group", '{"banana":[{"id":"S9"}]}'),
+                            ("flat-numeric", '{"structure": 9}'),
+                            ("heading", '# S9\n'),
+                            ("dup-json-key", '{"structure":[{"id":"S9"}],"structure":[{"id":"S8"}]}')):
+        stdx = w(f"STD-{label}.json", std_text)
+        t(run(cmd_condense, dict(kbase, record=w(f"k-{label}.md", good_k), standards=stdx)) != 0,
+          f"fix3: standards {label} refused (OPS-CONDENSE r5)")
+    t(run(cmd_condense, dict(kbase, record=w("k23.md", good_k +
+        "type-fix: BANANA-TYPE instance=FIX-2 owner=builder\n"))) != 0,
+      "fix3: invented BANANA-TYPE fix refused (OPS-CONDENSE r5)")
+    inst_file("cinst", "FIX-3", type_id="IMG-FIND", lifecycle="CANCELLED", owner="builder")
+    inst_file("cinst", "FIX-4", type_id="IMG-FIND", lifecycle="DONE", owner="builder",
+              done_at="2026-01-02T00:00:00")
+    for fid in ("FIX-3", "FIX-4", "C-1"):
+        t(run(cmd_condense, dict(kbase, record=w(f"k-{fid}.md", good_k +
+            f"type-fix: IMG-FIND instance={fid} owner=builder\n"))) != 0,
+          f"fix3: fix instance {fid} not freshly minted refused (OPS-CONDENSE r5)")
+    t(run(cmd_condense, dict(kbase, record=w("k24.md", good_k.replace(
+        "owner=reviewer", "owner=lead")))) != 0,
+      "fix3: owner=lead unbound to minted instance refused (OPS-CONDENSE r5)")
+    inst_file("cinst", "FIX-5", type_id="IMG-FIND", lifecycle="CLAIMABLE", owner="builder")
+    t(run(cmd_condense, dict(kbase, record=w("k25.md", good_k +
+        "type-fix: IMG-FIND instance=FIX-5 owner=builder\n"))) != 0,
+      "fix3: minted fix file outside target_files refused (OPS-CONDENSE r5)")
+    w("cinst/C-1-copy.md", read(os.path.join(d, "cinst/C-1.md")).replace("DONE", "CONDENSED"))
+    t(run(cmd_condense, dict(kbase, record=w("k26.md", good_k))) != 0,
+      "fix3: duplicate instance_id file shadowing refused (OPS-CONDENSE r5)")
+    os.remove(os.path.join(d, "cinst/C-1-copy.md"))
+    w("cinst/C-7.md", "---\ninstance_id: C-7\ntype_id: IMG-FIND\nlifecycle: CONDENSED\n"
+      "lifecycle: DONE\nown_minutes: 1\nestimated_minutes: 5\n"
+      "done_at: '2026-01-02T00:00:00'\n---\nbody\n")
+    t(run(cmd_condense, dict(kbase, record=w("k27.md", good_k), **{"done-ids": "C-1,C-7"})) != 0,
+      "fix3: duplicate YAML lifecycle key refused (OPS-CONDENSE r5)")
+    os.remove(os.path.join(d, "cinst/C-7.md"))
+    # condense submit note counts (OPS-CONDENSE r5)
+    krec = w("krec.md", good_k)
+    ksubmit = (f"instance=COND-1\nwatermark=COND-0@{wm_sha}\n"
+               "lessons=1\nrulings=1\nfixes=1\n")
+    knbase = {"instance": "COND-1", "key-lines-only": "yes", "condense-record": krec,
+              "differs-from": krec, "contains": "instance=COND-1"}
+    t(run(cmd_note, dict(knbase, record=w("ksubmit.md", ksubmit))) == 0,
+      "fix3: condense submit note with record-bound counts accepted (OPS-CONDENSE r5)")
+    t(run(cmd_note, dict(knbase, record=w("ksubmit2.md",
+        f"COND-1 COND-0@{wm_sha} gibberish token only\n"))) != 0,
+      "fix3: gibberish token-only condense submit refused (OPS-CONDENSE r5)")
     # note
     t(run(cmd_note, {"record": w("n.md", "OPS-X-1 done builder 10\n"),
                      "instance": "OPS-X-1", "contains": "builder"}) == 0, "note good")
@@ -1783,7 +2499,12 @@ def selftest():
     mstd = w("mstd.json", json.dumps({"standards": {"structure": [
         {"key": "report_tier_minimal_max_lines", "value": 12},
         {"key": "report_tier_standard_max_lines", "value": 30},
-        {"key": "report_tier_full_max_lines", "value": 60}]}}))
+        {"key": "report_tier_full_max_lines", "value": 60},
+        {"key": "chart_columns", "value": 2},
+        {"key": "chart_phone_width_px", "value": 390},
+        {"key": "chart_min_width_px", "value": 800},
+        {"key": "chart_min_height_px", "value": 400}],
+        "audio": [{"key": "voice_note_dir", "value": "voice"}]}}))
     # union 09:00-09:30 = 30 active (not 20+20), runs 2, reports 2, items 5, idle 09:30-10:00
     good_m = ("[MANIFESTO · STANDARD]\n"
               "[Scene JSON](https://example.com/s.json) · [Player](https://example.com/p.js) · [Live video](https://example.com/)\n"
@@ -1805,12 +2526,83 @@ def selftest():
       "manifesto missing links line refused")
     t(run(cmd_manifesto_report, dict(mbase, record=w("m6.md", good_m.replace("idle: 09:30-10:00", "idle: 09:40-10:00")))) != 0,
       "manifesto invented idle gap refused")
-    mh = w("mh.jsonl", json.dumps({"hour": "2026-12-16T09", "instance": "OPS-MANIFESTO-1", "tier": "STANDARD"}) + "\n")
-    t(run(cmd_manifesto_history, {"record": mh, "hour": "2026-12-16T09", "instance": "OPS-MANIFESTO-1"}) == 0,
-      "manifesto-history exactly once accepted")
+    mh = w("mh.jsonl", json.dumps({"hour": "2026-12-16T09", "instance": "OPS-MANIFESTO-1",
+           "tier": "STANDARD", "active_minutes": 30, "items": 5,
+           "at": "2026-12-16T10:01:00-05:00"}) + "\n")
+    mhbase = {"hour": "2026-12-16T09", "instance": "OPS-MANIFESTO-1",
+              "manifesto": os.path.join(d, "m.md")}
+    t(run(cmd_manifesto_history, dict(mhbase, record=mh)) == 0,
+      "manifesto-history exactly once, bound to manifesto, accepted")
     mh2 = w("mh2.jsonl", read(mh) + read(mh))
-    t(run(cmd_manifesto_history, {"record": mh2, "hour": "2026-12-16T09", "instance": "OPS-MANIFESTO-1"}) != 0,
+    t(run(cmd_manifesto_history, dict(mhbase, record=mh2)) != 0,
       "manifesto-history duplicate append refused")
+    # OPS-MANIFESTO r4 plants
+    t(run(cmd_manifesto_history, dict(mhbase, record=w("mh3.jsonl",
+        json.dumps({"hour": "2026-12-16T09", "instance": "OPS-MANIFESTO-1"}) + "\n"))) != 0,
+      "manifesto-history bare hour+instance line refused (r4)")
+    t(run(cmd_manifesto_history, dict(mhbase, record=w("mh4.jsonl", json.dumps(
+        {"hour": "2026-12-16T09", "instance": "OPS-MANIFESTO-1", "tier": "banana",
+         "active_minutes": 9999, "items": -5, "at": "banana"}) + "\n"))) != 0,
+      "manifesto-history banana tier/active/items/at refused (r4)")
+    t(run(cmd_manifesto_history, dict(mhbase, record=w("mh5.jsonl", read(mh) + json.dumps(
+        {"hour": "2026-12-16T09", "instance": "OPS-MANIFESTO-2", "tier": "STANDARD",
+         "active_minutes": 30, "items": 5, "at": "2026-12-16T10:02:00-05:00"}) + "\n"))) != 0,
+      "manifesto-history second same-hour manifesto, other instance, refused (r4)")
+    t(run(cmd_manifesto_history, dict(mhbase, record=w("mh6.jsonl",
+        '{"hour": "2026-12-16T08", "hour": "2026-12-16T09", "instance": "OPS-MANIFESTO-1",'
+        ' "tier": "STANDARD", "active_minutes": 30, "items": 5,'
+        ' "at": "2026-12-16T10:01:00-05:00"}\n'))) != 0,
+      "manifesto-history duplicate JSON hour keys refused (r4)")
+    t(run(cmd_manifesto_history, dict(mhbase, record=w("mh7.jsonl",
+        "garbage line\n" + read(mh)))) != 0,
+      "manifesto-history garbage line around append refused (r4)")
+    t(run(cmd_manifesto_history, dict(mhbase, record=w("mh8.jsonl", json.dumps(
+        {"hour": "2026-12-16T09", "instance": "OPS-MANIFESTO-1", "tier": "FULL",
+         "active_minutes": 30, "items": 5, "at": "2026-12-16T10:01:00-05:00"}) + "\n"))) != 0,
+      "manifesto-history tier not bound to manifesto refused (r4)")
+    # r4 timezone: offset-aware NY stamps inside their NY hour; honest seals,
+    # zero-activity MINIMAL over the worked hour refuses
+    ostamps = w("ostamps.jsonl", "\n".join(json.dumps(x) for x in [
+        {"run": "tldr", "start": "2026-12-16T09:00:00-05:00"},
+        {"run": "tldr", "end": "2026-12-16T09:30:00-05:00", "items": 3}]) + "\n")
+    ohist = w("ohist.jsonl", json.dumps(
+        {"at": "2026-12-16T09:05:00-05:00", "job": "sz-tldr-5min",
+         "tier": "STANDARD", "output_count": 3}) + "\n")
+    obase = {"hour": "2026-12-16T09", "stamps": ostamps, "history": ohist,
+             "standards": mstd, "instance": "OPS-MANIFESTO-1"}
+    good_o = good_m.replace("runs: 2", "runs: 1").replace("reports: 2", "reports: 1") \
+                   .replace("items: 5", "items: 3")
+    t(run(cmd_manifesto_report, dict(obase, record=w("mo.md", good_o))) == 0,
+      "manifesto offset-aware NY stamps honest active 30 accepted (r4)")
+    zero_m = ("[MANIFESTO · MINIMAL]\n" + good_m.splitlines()[1] + "\n"
+              "hour: 2026-12-16T09\nactive_minutes: 0\nruns: 0\nreports: 0\nitems: 0\n"
+              "## Account\nNothing at all happened during this quiet hour today.\n"
+              "idle: 09:00-10:00 cause=waiting on reviewer verdicts source=blocker\n")
+    t(run(cmd_manifesto_report, dict(obase, record=w("mz.md", zero_m))) != 0,
+      "manifesto zero-activity MINIMAL over worked NY hour refused (r4)")
+    # r4 strict stamps/history
+    for label, stamps, hist in [
+        ("negative output_count", ostamps, w("hneg.jsonl", json.dumps(
+            {"at": "2026-12-16T09:05:00-05:00", "output_count": -5}) + "\n")),
+        ("float output_count 2.9", ostamps, w("hfloat.jsonl", json.dumps(
+            {"at": "2026-12-16T09:05:00-05:00", "output_count": 2.9}) + "\n")),
+        ("duplicate output_count keys", ostamps, w("hdup.jsonl",
+            '{"at": "2026-12-16T09:05:00-05:00", "output_count": 999, "output_count": 3}\n')),
+        ("garbage history line", ostamps, w("hgarb.jsonl", "garbage\n" + read(ohist))),
+        ("duplicated stamps", w("sdup.jsonl", read(ostamps) + read(ostamps)), ohist),
+        ("unclosed run", w("sopen.jsonl", json.dumps(
+            {"run": "tldr", "start": "2026-12-16T09:00:00-05:00"}) + "\n"), ohist),
+        ("garbage stamp line", w("sgarb.jsonl", "garbage\n" + read(ostamps)), ohist)]:
+        t(run(cmd_manifesto_report, dict(obase, stamps=stamps, history=hist,
+              record=os.path.join(d, "mo.md"))) != 0,
+          f"manifesto strict parse: {label} refused (r4)")
+    t(run(cmd_manifesto_report, dict(obase, standards=w("mstd2.json", json.dumps(
+        {"standards": {"structure": [
+            {"key": "report_tier_minimal_max_lines", "value": 12},
+            {"key": "report_tier_standard_max_lines", "value": 30},
+            {"key": "report_tier_full_max_lines", "value": 60}]}})),
+        record=os.path.join(d, "mo.md"))) != 0,
+      "manifesto standards missing chart/audio keys refused (r4)")
     t(run(cmd_manifesto_history, {"record": mh, "hour": "2026-12-16T09", "instance": "X", "absent": "yes"}) != 0,
       "manifesto-history already-sealed refused")
     t(run(cmd_manifesto_history, {"record": mh, "hour": "2026-12-16T10", "instance": "X", "absent": "yes"}) == 0,
@@ -1840,6 +2632,19 @@ def selftest():
     black = ppm("black.ppm", lambda x, y: 0)
     t(run(cmd_chart_columns, {"record": black, "columns": "2", "phone-width": "390"}) != 0,
       "chart solid black refused")
+    # OPS-MANIFESTO r4: chart tokens bound to standards, positive
+    cbase = {"record": chart, "columns": "2", "phone-width": "390",
+             "standards": mstd, "min-w": "800", "min-h": "400"}
+    t(run(cmd_chart_columns, cbase) == 0,
+      "chart tokens equal to standards accepted (r4)")
+    for label, over in [("columns 0", {"columns": "0"}),
+                        ("phone-width 0", {"phone-width": "0"}),
+                        ("min tokens 0/0", {"min-w": "0", "min-h": "0"}),
+                        ("columns token != standards", {"columns": "3"}),
+                        ("phone token != standards", {"phone-width": "100"}),
+                        ("min-w token != standards", {"min-w": "80"})]:
+        t(run(cmd_chart_columns, dict(cbase, **over)) != 0,
+          f"chart {label} refused (r4)")
     # voice + spoken script
     import subprocess as _sp
     voice = os.path.join(d, "voice.mp3")

@@ -3,7 +3,7 @@ type_id: BEAT-CREATE
 title: "Create the beat containers for one unit"
 group: json
 subgroup: containers-A1
-version: 6
+version: 7
 status: draft-for-review
 kind: atomic
 children: []
@@ -20,14 +20,14 @@ estimated_minutes: 6
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: "non-maker"
-review_method: "beats-empty, bound and empty-play exit 0; beat-note pins the submit note to reality (beat_ids = beat-map output, created_sha = unit blob sha, source_shas = transcript+config blob shas, player = existing player_file); the non-maker reruns all four from fresh git"
+review_method: "beats-empty, bound and empty-play exit 0; empty-play/beat-note sha256-pin player_file and timing_standards bytes from resolve (empty/mismatched pin refuses, fake no-op player and fabricated timing standards refuse, player must resolve this unit's beats); beat-note pins the submit note to reality (beat_ids = beat-map output, created_sha = unit blob sha, source_shas = transcript+config blob shas, player = pinned player_file); empty/missing transcript_sha refuses in beats-empty and beat-note; bound refuses duplicate config keys; the non-maker reruns all four from fresh git"
 film_or_system: film
 skills_to_load: []
 standards_groups: ["structure", "transcript"]
-instance_fill: ["scope.unit", "source=[unit file @sha, TRANSCRIPT_LOCKED.md @sha, video_config @sha, timing_standards @sha, player_file @sha]", "target_files=[plans/job_instances/<instance_id>.md, <unit_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "target_paths=[/unit/beats]", "may_create_paths=[/unit/beats/*]", "resolve={unit_file, unit_id, transcript_locked, transcript_sha=<git blob sha of TRANSCRIPT_LOCKED.md at the source pin>, video_config, timing_standards, player_file, lead_inbox}"]
+instance_fill: ["scope.unit", "source=[unit file @sha, TRANSCRIPT_LOCKED.md @sha, video_config @sha, timing_standards @sha, player_file @sha]", "target_files=[plans/job_instances/<instance_id>.md, <unit_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "target_paths=[/unit/beats]", "may_create_paths=[/unit/beats/*]", "resolve={unit_file, unit_id, transcript_locked, transcript_sha=<git blob sha of TRANSCRIPT_LOCKED.md at the source pin>, video_config, timing_standards, timing_standards_sha256=<full sha256 of timing_standards bytes at mint>, player_file, player_sha256=<full sha256 of player_file bytes at mint>, before_dir=<directory holding the before copy of unit_file at the source sha, extracted by OPS-INSTANCE-CREATE, never worker-supplied>, lead_inbox}"]
 info_flow: "transcript"
 compartment: unit
-deliverables: [{"kind": "json_path", "path": "<unit_file>#/unit/beats", "check": "python3 plans/core/jobs/container_checks.py beats-empty <unit_file> --transcript <transcript_locked> --transcript-sha <transcript_sha> --unit-id <unit_id> --before \\$BEFORE_DIR/<unit_file>"}, {"kind": "file", "path": "<unit_file>", "check": "python3 plans/core/jobs/container_checks.py bound --config <video_config> --target <unit_file> --unit-id <unit_id> --defer C17"}, {"kind": "file", "path": "<unit_file>", "check": "python3 plans/core/jobs/container_checks.py empty-play <unit_file> --standards <timing_standards> --player <player_file>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/container_checks.py beat-note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --unit <unit_file> --transcript <transcript_locked> --config <video_config> --player <player_file> --transcript-sha <transcript_sha>"}]
+deliverables: [{"kind": "json_path", "path": "<unit_file>#/unit/beats", "check": "python3 plans/core/jobs/container_checks.py beats-empty <unit_file> --transcript <transcript_locked> --transcript-sha <transcript_sha> --unit-id <unit_id> --before <before_dir>/<unit_file>"}, {"kind": "file", "path": "<unit_file>", "check": "python3 plans/core/jobs/container_checks.py bound --config <video_config> --target <unit_file> --unit-id <unit_id> --defer C17"}, {"kind": "file", "path": "<unit_file>", "check": "python3 plans/core/jobs/container_checks.py empty-play <unit_file> --standards <timing_standards> --player <player_file> --player-sha256 <player_sha256> --standards-sha256 <timing_standards_sha256>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/container_checks.py beat-note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --unit <unit_file> --transcript <transcript_locked> --config <video_config> --player <player_file> --transcript-sha <transcript_sha> --player-sha256 <player_sha256> --standards <timing_standards> --standards-sha256 <timing_standards_sha256>"}]
 hadi_verdict: false
 git_schema: {"submit": {"requires": ["may_create_paths"], "refuses": ["audio_or_visual_filled"]}}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -74,19 +74,19 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
 2. Claim guard + ids (1 min): `python3 plans/core/jobs/json_checks.py len <unit_file> /unit/beats --equal 0` exits 0 (else CANCELLED: beats exist, never append); `container_checks.py beat-map <transcript_locked>` prints the ordered ids.
 3. Write /unit/beats as one container per id: {"id", "scene_id": null, "state": "empty", "text": {}, "audio": {}, "visual": {}, "choreo": [], "meta": {}} (2 min).
-4. Run beats-empty (with the before copy), bound (C17 unit background deferred to SCENE-FILL, which sets the background or void state) and empty-play; write the note with instance, beat_ids (beat-map output, comma-joined), player (<player_file>), created_sha (git blob sha of <unit_file>), source_shas (<transcript_locked> blob sha,<video_config> blob sha) and `empty_play: yes`; beat-note must exit 0, an all-x note refuses (1 min).
+4. Run beats-empty (before copy at <before_dir>/<unit_file>), bound (C17 unit background deferred to SCENE-FILL, which sets the background or void state; duplicate config keys refuse) and empty-play with --player-sha256 <player_sha256> --standards-sha256 <timing_standards_sha256> (the pinned bytes are the ones that ran; a fake player or fabricated timing standards refuse); write the note with instance, beat_ids (beat-map output, comma-joined), player (<player_file>), created_sha (git blob sha of <unit_file>), source_shas (<transcript_locked> blob sha,<video_config> blob sha) and `empty_play: yes`; beat-note with the same sha256 pins must exit 0, an all-x note refuses (1 min).
 5. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - The submit commit touches exactly `target_files` plus this instance's own job file; the unit diff stays inside /unit/beats (was empty, now the containers).
-- beats-empty exit 0: schema compartments/3 and /unit/id equals scope.unit, duplicate JSON keys refused, transcript argument is TRANSCRIPT_LOCKED.md at the pinned transcript_sha, beat ids plain (no comma, no surrounding whitespace) equal the locked table in order and unique, every container exactly the empty shape with scene_id null, nothing outside /unit/beats changed, beats were empty before
-- bound exit 0 on the created file (document /unit/id bound to unit_id) with only the missing-background C17 (value null) deferred to SCENE-FILL; a two-background C17 is never deferred
-- empty-play ran the pinned --player <player_file> (never the default) and empty_play: yes recorded in the note
-- beat-note exit 0: one submit note, one check; beat_ids/created_sha/source_shas/player pinned to the locked table at transcript_sha, the unit bytes, the source bytes and a player file that resolves (symlinks followed) to a non-empty .js defining resolveCompartments and compartmentsToScene; a contradictory result: FAILED line refuses
+- beats-empty exit 0: schema compartments/3 and /unit/id equals scope.unit, duplicate JSON keys refused, transcript argument is TRANSCRIPT_LOCKED.md at the pinned transcript_sha (empty/missing transcript_sha refuses, never disables the pin), beat ids plain (no comma, no surrounding whitespace) equal the locked table in order and unique, every container exactly the empty shape with scene_id null, nothing outside /unit/beats changed, beats were empty before (before copy at <before_dir>/<unit_file> from resolve)
+- bound exit 0 on the created file (document /unit/id bound to unit_id, config loaded with duplicate keys refused) with only the missing-background C17 (value null) deferred to SCENE-FILL; a two-background C17 is never deferred
+- empty-play ran the pinned --player <player_file> (never the default) with --player-sha256 <player_sha256> and --standards-sha256 <timing_standards_sha256> matching those files' bytes (empty/mismatched pin, fake no-op player and fabricated timing standards refuse; the player must resolve this unit and its beat ids) and empty_play: yes recorded in the note
+- beat-note exit 0 with --player-sha256/--standards-sha256 pins matching player_file/timing_standards bytes and a non-empty transcript_sha: one submit note, one check; beat_ids/created_sha/source_shas/player pinned to the locked table at transcript_sha, the unit bytes, the source bytes and a player file that resolves (symlinks followed) to a non-empty .js defining resolveCompartments and compartmentsToScene; a contradictory result: FAILED line refuses
 
 ## 5. Report + git stamp
 Subject: `<instance_id> create beats for one unit`
-Trailers: `Job-Type: BEAT-CREATE@v6` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: BEAT-CREATE@v7` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

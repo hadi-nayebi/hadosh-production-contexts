@@ -4,7 +4,7 @@
 Usage: plan_check.py PLAN REGISTRY CATALOG_DIR --pdf-pages N
   --panels-per-page M --beat-ids id,id,...|none --pdf-file UNIT_PDF
   --transcript-file UNIT_TRANSCRIPT --job-file JOB_INSTANCE_MD
-  --claimed-head SHA [--expect-unit U]
+  --claimed-head SHA --standards-file STANDARDS_JSON [--expect-unit U]
   [--expect-pdf-sha S] [--expect-registry-sha S] [--expect-transcript-sha S]
   [--note SUBMIT_NOTE]  (note rows line must be exactly `rows: <plan rows>`)
 Plan JSON: {unit, pdf_sha, registry_sha, transcript_sha, assets:[{id, medium,
@@ -343,20 +343,27 @@ def selftest():
       "fake twelve-hex pdf_sha refused (Noema ASSET-PLAN r8)")
     t(bind_file_sha(tr, "bbbbbbbbbbbb", "transcript_sha") is not None,
       "fake twelve-hex transcript_sha refused (r8)")
-    # r9: claimed_head must be a real ancestor commit, pdf_pages the real count
+    # r9/r10: claimed_head bound to claim commit; front matter only
     subprocess.run(["git", "-C", d, "init", "-q"], capture_output=True)
-    subprocess.run(["git", "-C", d, "-c", "user.email=t@t", "-c", "user.name=t",
-                    "commit", "-q", "--allow-empty", "-m", "head"], capture_output=True)
-    head = subprocess.run(["git", "-C", d, "rev-parse", "HEAD"],
-                          capture_output=True, text=True).stdout.strip()
+    def commit(msg):
+        subprocess.run(["git", "-C", d, "-c", "user.email=t@t", "-c", "user.name=t",
+                        "commit", "-q", "--allow-empty", "-m", msg], capture_output=True)
+        return subprocess.run(["git", "-C", d, "rev-parse", "HEAD"],
+                              capture_output=True, text=True).stdout.strip()
+    root = commit("root"); commit("mid1"); head = commit("head")
     job = os.path.join(d, "job.md")
-    open(job, "w").write(f'---\nclaimed_by: "w"\nclaimed_at: "2026-12-15T10:00:00-05:00"\n'
-                         f'claimed_head: "{head}"\n---\n')
+    def write_job(head_sha, by='"w"', at='"2026-12-15T10:00:00-05:00"', body=""):
+        open(job, "w").write(f'---\nclaimed_by: {by}\nclaimed_at: {at}\n'
+                             f'claimed_head: "{head_sha}"\n---\n{body}')
+    def commit_job(msg):
+        subprocess.run(["git", "-C", d, "add", "job.md"], capture_output=True)
+        subprocess.run(["git", "-C", d, "-c", "user.email=t@t", "-c", "user.name=t",
+                        "commit", "-q", "-m", msg], capture_output=True)
+    write_job(head); commit_job("claim")
     t(claimed_head_error(job, head) is None,
-      "claimed_head real ancestor commit accepted (r9)")
+      "claimed_head parent of claim commit accepted (r9/r10)")
     fake = "a" * 40
-    open(job, "w").write(f'---\nclaimed_by: "w"\nclaimed_at: "2026-12-15T10:00:00-05:00"\n'
-                         f'claimed_head: "{fake}"\n---\n')
+    write_job(fake)
     t(claimed_head_error(job, fake) is not None,
       "fake claimed_head aaaa... equality refused, not a commit (r9)")
     t(claimed_head_error(job, "def456def456") is not None,
@@ -364,9 +371,20 @@ def selftest():
     open(job, "w").write('---\nclaimed_by: "w"\n---\n')
     t(claimed_head_error(job, head) is not None,
       "claimed_head missing from job file refused (r8)")
-    open(job, "w").write(f"claimed_head: {head}\nclaimed_head: {head}\n")
+    open(job, "w").write(f"---\nclaimed_by: w\nclaimed_at: 2026-12-15T10:00:00-05:00\nclaimed_head: {head}\nclaimed_head: {head}\n---\n")
     t(claimed_head_error(job, head) is not None,
       "duplicate claimed_head lines refused (r8)")
+    # r10 plants: stale ancestor (root, claim commit parent is head)
+    write_job(root); commit_job("stale claim")
+    t(claimed_head_error(job, root) is not None,
+      "stale root ancestor claimed_head refused (r10)")
+    # body-line claimed_head (front matter has none)
+    open(job, "w").write(f'---\nclaimed_by: "w"\nclaimed_at: "2026-12-15T10:00:00-05:00"\n---\nclaimed_head: "{head}"\n')
+    t(claimed_head_error(job, head) is not None,
+      "body-line claimed_head refused, front matter only (r10)")
+    write_job(head, by='" "', at='" "')
+    t(claimed_head_error(job, head) is not None,
+      "quoted-space claimed_by/claimed_at refused (r10)")
     pdf2 = os.path.join(d, "two.pdf")
     open(pdf2, "wb").write(b"%PDF-1.4\n1 0 obj<</Type/Pages/Count 2>>endobj\n"
                            b"2 0 obj<</Type/Page>>endobj\n3 0 obj<</Type/Page>>endobj\n")
@@ -375,8 +393,25 @@ def selftest():
       "inflated mint pdf_pages refused against actual PDF (r9)")
     t(pdf_pages_error(pdf, 1) is not None,
       "pdf with no countable pages refused (r9)")
-    print(f"plan_check selftest {ok}/57")
-    return 0 if ok == 57 else 3
+    pdfc = os.path.join(d, "comment.pdf")
+    open(pdfc, "wb").write(b"%PDF-1.4\n% /Type /Page comment plant\n"
+                           b"1 0 obj<</Type/Pages/Count 2>>endobj\n"
+                           b"2 0 obj<</Type/Page>>endobj\n3 0 obj<</Type/Page>>endobj\n"
+                           b"4 0 obj<</Length 20>>stream\n/Type /Page content\nendstream endobj\n")
+    t(pdf_pages_error(pdfc, 2) is None and pdf_pages_error(pdfc, 3) is not None,
+      "PDF comment/content /Type /Page not counted as page (r10)")
+    # r10: beat_ids bound to transcript, panels bound to standards
+    tr2 = os.path.join(d, "tr.txt"); open(tr2, "w").write("| B001 | hello |\n")
+    t(beat_ids_error(tr2, {"B001"}) is None, "beat id present in transcript accepted (r10)")
+    t(beat_ids_error(tr2, {"B001", "FAKE99"}) is not None,
+      "mint-invented beat FAKE99 absent from transcript refused (r10)")
+    stdf = os.path.join(d, "std.json")
+    open(stdf, "w").write(json.dumps({"visual": [{"key": "panels_per_page", "value": 4}]}))
+    t(panels_error(stdf, 4) is None, "panels_per_page equals standards value accepted (r10)")
+    t(panels_error(stdf, 999) is not None,
+      "inflated panels_per_page 999 vs standards refused (r10)")
+    print(f"plan_check selftest {ok}/65")
+    return 0 if ok == 65 else 3
 
 
 def note_rows(path, n):
@@ -400,24 +435,39 @@ def bind_file_sha(path, header_sha, label):
     return None
 
 
+def _front_matter(path):
+    lines = open(path).read().splitlines()
+    if not lines or lines[0].strip() != "---":
+        return None
+    fm = {}
+    for x in lines[1:]:
+        if x.strip() == "---":
+            return fm
+        m = re.match(r"^([A-Za-z_][A-Za-z0-9_]*):\s*(.*)$", x)
+        if m:
+            if m.group(1) in fm:
+                fm[m.group(1)] = None  # duplicate marker
+            else:
+                fm[m.group(1)] = m.group(2).strip().strip('"').strip("'").strip()
+    return None
+
+
 def claimed_head_error(path, expect):
-    """None if job file has exactly one claimed_head line == expect AND
-    expect is a real commit ancestor of HEAD (r9: fake aaaaaaaaaaaa written
-    in both job file and resolve passed equality; same proof as
-    json_checks claimed-head for ASSET-RELINK)."""
+    """None iff front-matter claimed_head == expect, claimed_by/at are
+    non-blank, expect is a real ancestor commit AND parent/grandparent of
+    the first commit introducing that claimed_head line (r10: stale root
+    ancestor, body-line claimed_head and quoted-space claim fields all
+    passed r9; same claim-commit binding as json_checks claimed-head)."""
     if not re.fullmatch(r"[0-9a-f]{40}", str(expect)):
         return f"claimed_head {expect!r} is not a full 40-hex sha"
-    text = open(path).read().splitlines()
-    lines = [x for x in text if x.startswith("claimed_head:")]
-    if len(lines) != 1:
-        return f"job file claimed_head lines {lines!r} != exactly one"
-    m = re.fullmatch(r'claimed_head:\s*"?([0-9a-f]{40})"?\s*', lines[0])
-    if not m or m.group(1) != expect:
-        return f"job file {lines[0]!r} != claimed_head {expect!r}"
+    fm = _front_matter(path)
+    if fm is None:
+        return "job file has no closed front matter; claimed_head must be a front-matter field"
+    if fm.get("claimed_head") != expect:
+        return f"job file front-matter claimed_head {fm.get('claimed_head')!r} != claimed_head {expect!r}"
     for k in ("claimed_by", "claimed_at"):
-        if not any(re.match(rf"{k}:\s*\S", x) and not re.match(rf'{k}:\s*""?\s*$', x)
-                   for x in text):
-            return f"{k} empty beside claimed_head in job file"
+        if not fm.get(k):
+            return f"{k} empty/blank beside claimed_head in job file front matter"
     root, cur = None, os.path.dirname(os.path.abspath(path))
     while True:
         if os.path.exists(os.path.join(cur, ".git")):
@@ -435,16 +485,81 @@ def claimed_head_error(path, expect):
                        expect, "HEAD"], capture_output=True).returncode:
         return (f"claimed_head {expect} is not an ancestor of HEAD in {root} "
                 "(not the head this history was claimed from)")
+    rel = os.path.relpath(os.path.abspath(path), root)
+    log = subprocess.run(["git", "-C", root, "log", "--reverse", "--format=%H",
+                          f"-S{expect}", "--", rel], capture_output=True, text=True)
+    claim_commit = None
+    for commit in log.stdout.split():
+        show = subprocess.run(["git", "-C", root, "show", f"{commit}:{rel}"],
+                              capture_output=True, text=True)
+        if show.returncode == 0 and re.search(
+                rf'^claimed_head:\s*"?{expect}"?\s*$', show.stdout, re.M):
+            claim_commit = commit; break
+    if not claim_commit:
+        return (f"no commit introduces claimed_head {expect} into {rel}; "
+                "the claim is not committed, so claimed_head is unbound")
+    parents = subprocess.run(["git", "-C", root, "rev-list", "--parents",
+                              "-n", "1", claim_commit],
+                             capture_output=True, text=True).stdout.split()[1:]
+    bound = set(parents)
+    for parent in parents:
+        bound.update(subprocess.run(
+            ["git", "-C", root, "rev-list", "--parents", "-n", "1", parent],
+            capture_output=True, text=True).stdout.split()[1:])
+    if expect not in bound:
+        return (f"claimed_head {expect} is not the parent/grandparent of the "
+                f"claim commit {claim_commit[:12]} (stale ancestor, not the "
+                "fresh head checked at claim)")
+    return None
+
+
+def beat_ids_error(transcript_path, beat_ids):
+    """Every mint beat_id must appear as a whole token in the sha-bound
+    transcript file (r10: cue:FAKE99 with FAKE99 added at mint passed)."""
+    text = open(transcript_path, encoding="utf-8", errors="replace").read()
+    for b in sorted(beat_ids):
+        if not re.search(r"(?<![A-Za-z0-9_-])" + re.escape(b) + r"(?![A-Za-z0-9_-])", text):
+            return f"beat_id {b!r} does not appear in the transcript file"
+    return None
+
+
+def panels_error(standards_path, claimed):
+    """panels_per_page must equal the standards value (r10: inflated 999
+    widened cite bounds). Standards JSON: entries {key, value} in groups,
+    or a direct panels_per_page key; exactly one distinct value."""
+    doc = json.load(open(standards_path))
+    vals = []
+    def walk(x):
+        if isinstance(x, dict):
+            if x.get("key") == "panels_per_page" and "value" in x:
+                vals.append(x["value"])
+            if isinstance(x.get("panels_per_page"), int) and not isinstance(x.get("panels_per_page"), bool):
+                vals.append(x["panels_per_page"])
+            for v in x.values():
+                walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+    walk(doc)
+    if not vals:
+        return "standards file carries no panels_per_page value (missing standard = STOP)"
+    if len(set(map(str, vals))) != 1 or not isinstance(vals[0], int) or isinstance(vals[0], bool):
+        return f"standards panels_per_page values {vals!r} are not one integer"
+    if vals[0] != claimed:
+        return f"panels_per_page {claimed} != standards value {vals[0]}"
     return None
 
 
 def pdf_page_count(path):
-    """Page count from the PDF bytes: /Type /Page objects, else the
-    /Type /Pages /Count. None if neither is present (r9: pdf_pages was
-    mint-counted, an inflated value widened cite bounds unchecked)."""
+    """Page count from PDF objects only: stream content, % comments and
+    literal strings are stripped first (r10: a comment /Type /Page was
+    counted as a third page). Else /Type /Pages /Count. None if neither."""
     data = open(path, "rb").read()
     if not data.startswith(b"%PDF"):
         return None
+    data = re.sub(rb"stream\r?\n.*?endstream", b"stream endstream", data, flags=re.S)
+    data = re.sub(rb"%[^\r\n]*", b"", data)
+    data = re.sub(rb"\((?:\\.|[^\\()])*\)", b"()", data)
     n = len(re.findall(rb"/Type\s*/Page(?![a-zA-Z])", data))
     if n:
         return n
@@ -472,7 +587,7 @@ def main(a):
             expect[x[9:].replace("-", "_")] = next(it, "")
         elif x in ("--pdf-pages", "--panels-per-page", "--beat-ids", "--note",
                    "--pdf-file", "--transcript-file", "--job-file",
-                   "--claimed-head"):
+                   "--claimed-head", "--standards-file"):
             opts[x] = next(it, "")
         else:
             pos.append(x)

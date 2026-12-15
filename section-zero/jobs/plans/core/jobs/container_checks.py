@@ -19,7 +19,7 @@ Usage (paths relative to cwd; exit 0 ok · 1 finding · 2 usage/unreadable):
         the after list minus the new entry equals the before list (shifted indices, nothing else changed)
         and nothing outside /video/units changed.
   no-pointer  VIDEO --id ID        claim refusal: exit 1 if /video/units already holds ID
-  beats-empty UNIT --transcript LOCKED_MD [--before BEFORE_UNIT]
+  beats-empty UNIT --transcript LOCKED_MD --transcript-sha BLOB_SHA [--before BEFORE_UNIT]
         beat ids == the first-column ids of the locked transcript beat table, in order, unique; every beat
         has exactly id, scene_id, state, text, audio, visual, choreo, meta with scene_id null (unassigned;
         SCENE-CREATE assigns it), state "empty", text/audio/visual/meta {} and choreo []; with --before,
@@ -32,18 +32,28 @@ Usage (paths relative to cwd; exit 0 ok · 1 finding · 2 usage/unreadable):
         check_unit with foreign ids from the other present units). Findings whose check id is in --defer
         are reported as deferred, not failed (name the producing type in the job). Other units' missing or
         legacy state is not this job's output and is listed, never excused by a worker-filled list.
-  empty-play  FILE --standards TIMING_JSON [--player JS]
+  empty-play  FILE --standards TIMING_JSON [--player JS] [--player-sha256 HEX64]
+              [--standards-sha256 HEX64]
         load FILE through the compartment player (default plans/context/compartment_player.js,
         resolved relative to this script, never cwd; --player names the exact file run):
-        resolveCompartments + compartmentsToScene must not throw. Root includes resolve relative to FILE.
+        resolveCompartments + compartmentsToScene must not throw AND the resolved result must
+        actually contain this unit (id + beat ids) or, for a root, every listed unit (BEAT-CREATE
+        r6: a fake no-op player exiting units 0 passed). When a sha256 pin is given (BEAT-CREATE
+        resolve pins player_file/timing_standards bytes) it must be a full lower-case 64-hex
+        equal to the file bytes; an empty/mismatched pin refuses, so fabricated timing
+        standards {} / {banana:999} cannot seal. Root includes resolve relative to FILE.
   note        FILE --instance ID [--keys k1,k2] [--expect k=v,...]
         hq note non-empty, names ID, each key has a non-empty `key: value` line, expected values match.
-  beat-note   FILE --instance ID --unit UNIT --transcript LOCKED_MD --config CFG --player PLAYER
+  beat-note   FILE --instance ID --unit UNIT --transcript LOCKED_MD --transcript-sha BLOB_SHA
+              --config CFG --player PLAYER [--player-sha256 HEX64]
+              [--standards TIMING_JSON --standards-sha256 HEX64]
         BEAT-CREATE submit note bound to reality (Noema r3): exactly one line each of instance/
         beat_ids/player/created_sha/source_shas/empty_play; beat_ids == beat-map of the locked
         transcript (comma-joined, in order) and == the unit's beat ids; player == PLAYER and that
         file exists; created_sha == git blob sha1 of UNIT bytes; source_shas ==
         <blob sha1 of LOCKED_MD>,<blob sha1 of CFG>; empty_play yes. An all-x note refuses.
+        --transcript-sha is required (empty/missing refuses, r6); player/standards sha256 pins,
+        when given, must match those files' bytes exactly (empty pin refuses).
   video-note  FILE --instance ID --config CFG --created ROOT --reference REF --player-origin ORIGIN --player JS
         VIDEO-CREATE submit note bound to proof (Noema r4 + n-1808): exactly one line each of
         instance/empty_play/player/created_sha/config_sha/reference/player_origin; empty_play yes;
@@ -103,6 +113,25 @@ def player_errs(player):
     src = open(real, encoding='utf-8', errors='replace').read()
     return [f'player file {player!r} does not define {fn} (not the compartment player)'
             for fn in ('resolveCompartments', 'compartmentsToScene') if fn not in src]
+
+
+def _sha256(path):
+    return hashlib.sha256(open(path, 'rb').read()).hexdigest()
+
+
+def pin_errs(path, want, label):
+    """BEAT-CREATE r6: sha-pin player/timing-standards bytes from resolve.
+    A pin argument present but empty/malformed/mismatched refuses; callers
+    that pass no pin (other types) keep their existing contract, and the
+    BEAT-CREATE deliverables always pass both pins."""
+    if want is None:
+        return []
+    if not re.fullmatch(r'[0-9a-f]{64}', want or ''):
+        return [f'{label} sha256 pin {want!r} is not a full lower-case 64-hex sha256 (empty pin refuses)']
+    if not path or not os.path.isfile(path):
+        return [f'{label} file {path!r} missing for sha256 pin']
+    got = _sha256(path)
+    return [] if got == want else [f'{label} sha256 {got} != pinned resolve sha256 {want}']
 
 
 def walk(x, path=()):
@@ -229,7 +258,10 @@ def transcript_errs(md, sha):
     """Bind the transcript argument to the pinned TRANSCRIPT_LOCKED.md source
     sha (BEAT-CREATE r5: an unlocked fake table at no sha passed)."""
     if not sha:
-        return []
+        # BEAT-CREATE r6: --transcript-sha "" silently disabled the pin and a
+        # fake TRANSCRIPT_LOCKED.md sealed in beats-empty and beat-note.
+        return ['transcript sha not given (--transcript-sha required: the pinned '
+                'TRANSCRIPT_LOCKED.md blob sha; empty/missing refuses)']
     errs = []
     if os.path.basename(md or '') != 'TRANSCRIPT_LOCKED.md':
         errs.append(f'transcript {md!r} is not TRANSCRIPT_LOCKED.md')
@@ -286,7 +318,9 @@ def beats_empty(unit, md, before=None, unit_id=None, transcript_sha=None):
 
 
 def _cfg(cfgp):
-    cfg = load(cfgp)
+    # BEAT-CREATE r6: bound loaded the config non-strict, so duplicate units
+    # keys empty-then-good sealed; duplicate keys refuse everywhere here.
+    cfg = load_strict(cfgp)
     base = cfg.get('base') or '.'
     base = base if os.path.isabs(base) else os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(cfgp)), base))
     return cfg, (lambda p: None if not p else os.path.abspath(p if os.path.isabs(p) else os.path.join(base, p)))
@@ -304,7 +338,11 @@ def bound(cfgp, target, root=False, unit_id=None, defer=()):
         import compartments_core as core
     except Exception as ex:
         return [f'compartments core {os.path.join(core_dir, "compartments_core.py")} unimportable: {type(ex).__name__}: {ex}']
-    cfg, P = _cfg(cfgp); t = os.path.abspath(target); errs, notes = [], []
+    try:
+        cfg, P = _cfg(cfgp)
+    except ValueError as ex:
+        return [str(ex)]
+    t = os.path.abspath(target); errs, notes = [], []
     if root:
         if P(cfg.get('root')) != t: return [f'config root {cfg.get("root")!r} does not resolve to the created file {target}']
     else:
@@ -326,7 +364,7 @@ def bound(cfgp, target, root=False, unit_id=None, defer=()):
         if p == t: continue
         if p and os.path.exists(p):
             try:
-                dd = load(p)
+                dd = load_strict(p)
                 if dd.get('schema') == SCHEMA: docs[u['id']] = dd
             except ValueError: pass
         else: other_missing.append(u['id'])
@@ -357,17 +395,24 @@ const P=require(path.resolve(pj)); const doc=JSON.parse(fs.readFileSync(f,'utf8'
 const stds=JSON.parse(fs.readFileSync(sf,'utf8')); const dir=path.dirname(path.resolve(f));
 const load=e=>JSON.parse(fs.readFileSync(path.resolve(dir,e.include),'utf8'));
 if(!(doc.video&&Array.isArray(doc.video.units))&&!(doc.unit&&Array.isArray(doc.unit.beats))){console.log('EMPTY-PLAY no: not a compartments root or unit');process.exit(1);}
-try{const r=P.resolveCompartments(doc,stds,load);P.compartmentsToScene(doc,stds,load);
+try{const r=P.resolveCompartments(doc,stds,load);const sc=P.compartmentsToScene(doc,stds,load);
+if(!r||!Array.isArray(r.units)||typeof r.duration!=='number'||!sc)throw Error('player did not resolve this document');
+if(doc.unit){const u=r.units[0];
+ if(r.units.length!==1||!u||u.id!==doc.unit.id)throw Error('player did not resolve this unit');
+ const want=(doc.unit.beats||[]).map(b=>b.id),got=Object.keys(u.beats||{});
+ if(JSON.stringify(got)!==JSON.stringify(want))throw Error('player resolved beats '+got+' != unit beats '+want);}
+else if(r.units.length!==doc.video.units.length)throw Error('player resolved '+r.units.length+' units, root lists '+doc.video.units.length);
 console.log('EMPTY-PLAY yes: units',r.units.length,'duration',r.duration.toFixed(4));}
 catch(e){console.log('EMPTY-PLAY no:',e.message);process.exit(1);}
 """
 
 
-def empty_play(f, std, player=None):
+def empty_play(f, std, player=None, player_sha256=None, standards_sha256=None):
     # Default player plans/context/compartment_player.js resolved relative to
     # this script, never cwd (VIDEO-CREATE r5).
     player = player or os.path.normpath(os.path.join(HERE, '..', '..', 'context', 'compartment_player.js'))
-    perrs = player_errs(player)
+    perrs = player_errs(player) + pin_errs(player, player_sha256, 'player') \
+        + pin_errs(std, standards_sha256, 'timing standards')
     if perrs:
         print(f'EMPTY-PLAY no: {perrs[0]}')
         return perrs
@@ -489,7 +534,8 @@ def video_note(f, iid, cfgp, created, reference, player_origin, player=None):
     return errs
 
 
-def beat_note(f, iid, unit, transcript, config, player, transcript_sha=None):
+def beat_note(f, iid, unit, transcript, config, player, transcript_sha=None,
+              player_sha256=None, standards=None, standards_sha256=None):
     # BEAT-CREATE Noema r3: a note whose every value was x passed presence-only note.
     # Bind each value to the locked table, the created unit bytes, the source bytes
     # and an existing player file, exactly once each.
@@ -515,6 +561,10 @@ def beat_note(f, iid, unit, transcript, config, player, transcript_sha=None):
     if vals.get('player') != player:
         errs.append(f"note player {vals.get('player')!r} != resolve player {player!r}")
     errs += player_errs(player)  # r5: /etc/passwd, empty player.js, symlink to /etc/passwd sealed
+    errs += pin_errs(player, player_sha256, 'player')  # r6: fake no-op player sealed
+    if standards_sha256 is not None and not standards:
+        errs.append('timing standards not given (--standards required with --standards-sha256)')
+    errs += pin_errs(standards, standards_sha256, 'timing standards')
     errs += transcript_errs(transcript, transcript_sha)
     # r5: an appended result FAILED line still passed.
     res = re.findall(r'^result:[ \t]*(\S.*?)\s*$', t, re.M)
@@ -592,18 +642,23 @@ def selftest():
     ok += bad(unit_list_provenance, lst, prov, '0', 'u-1', [rel]); os.chdir(_cwd)
     # BEAT-CREATE r1 plants
     md = os.path.join(d, 'T.md'); open(md, 'w').write('# t\n\n| beat | narration |\n|---|---|\n| b1 | one |\n| b2 | two |\n\nafter\n')
+    os.makedirs(os.path.join(d, 'sub'))
+    locked_md = os.path.join(d, 'sub', 'TRANSCRIPT_LOCKED.md')
+    open(locked_md, 'w').write(open(md).read()); LS = _blob_sha(locked_md)
     assert beat_map(md) == ['b1', 'b2']; ok += 1
     E = lambda i: {'id': i, 'scene_id': None, 'state': 'empty', 'text': {}, 'audio': {}, 'visual': {}, 'choreo': [], 'meta': {}}
     ub = J('ub.json', {'schema': SCHEMA, 'unit': {'id': 'u-1', 'title': 'One', 'scenes': [], 'beats': [E('b1'), E('b2')]}})
-    ok += good(beats_empty, ub, md, gu)
+    ok += good(beats_empty, ub, locked_md, gu, 'u-1', LS)
     filled = dict(E('b1'), state='filled', text={'t': 'x'}, choreo=['junk'], meta={'m': 1}, audio={'silent_s': 1}, scene_id='no-such')
-    ok += bad(beats_empty, J('ub1.json', {'schema': SCHEMA, 'unit': {'id': 'u-1', 'beats': [filled, E('b2')]}}), md)
+    ok += bad(beats_empty, J('ub1.json', {'schema': SCHEMA, 'unit': {'id': 'u-1', 'beats': [filled, E('b2')]}}), locked_md, None, 'u-1', LS)
     nos = E('b1'); nos.pop('scene_id')
-    ok += bad(beats_empty, J('ub2.json', {'schema': SCHEMA, 'unit': {'id': 'u-1', 'beats': [nos, E('b2')]}}), md)
-    ok += bad(beats_empty, J('ub3.json', {'schema': SCHEMA, 'unit': {'id': 'u-1', 'beats': [E('b2'), E('b1')]}}), md)       # order
-    md2 = os.path.join(d, 'T2.md'); open(md2, 'w').write('| beat | n |\n|---|---|\n| b1 | x |\n| b1 | y |\n')
-    ok += bad(beats_empty, J('ub4.json', {'schema': SCHEMA, 'unit': {'id': 'u-1', 'beats': [E('b1'), E('b1')]}}), md2)     # duplicated map + beats
-    ok += bad(beats_empty, ub, md, J('ub5.json', {'schema': SCHEMA, 'unit': {'id': 'u-1', 'title': 'One', 'scenes': [], 'beats': [E('b0')]}}))  # beats already present
+    ok += bad(beats_empty, J('ub2.json', {'schema': SCHEMA, 'unit': {'id': 'u-1', 'beats': [nos, E('b2')]}}), locked_md, None, 'u-1', LS)
+    ok += bad(beats_empty, J('ub3.json', {'schema': SCHEMA, 'unit': {'id': 'u-1', 'beats': [E('b2'), E('b1')]}}), locked_md, None, 'u-1', LS)       # order
+    os.makedirs(os.path.join(d, 'sub2'))
+    md2 = os.path.join(d, 'sub2', 'TRANSCRIPT_LOCKED.md')
+    open(md2, 'w').write('| beat | n |\n|---|---|\n| b1 | x |\n| b1 | y |\n')
+    ok += bad(beats_empty, J('ub4.json', {'schema': SCHEMA, 'unit': {'id': 'u-1', 'beats': [E('b1'), E('b1')]}}), md2, None, 'u-1', _blob_sha(md2))     # duplicated map + beats
+    ok += bad(beats_empty, ub, locked_md, J('ub5.json', {'schema': SCHEMA, 'unit': {'id': 'u-1', 'title': 'One', 'scenes': [], 'beats': [E('b0')]}}), 'u-1', LS)  # beats already present
     # bound check_all
     cfg = J('cfg.json', {'video': 'v', 'base': '.', 'root': 'r.json', 'standards': None, 'units': [{'id': 'u-1', 'file': 'u.json'}, {'id': 'u-2', 'file': 'missing.json'}]})
     ok += good(bound, cfg, os.path.join(d, 'r.json'), True)
@@ -660,41 +715,42 @@ def selftest():
     bn = os.path.join(d, 'bn.md')
     def bnote(**over):
         v = {'instance': 'I-1', 'beat_ids': 'b1,b2', 'player': player,
-             'created_sha': _blob_sha(ub), 'source_shas': _blob_sha(md) + ',' + _blob_sha(cfg),
+             'created_sha': _blob_sha(ub), 'source_shas': _blob_sha(locked_md) + ',' + _blob_sha(cfg),
              'empty_play': 'yes'}
         v.update(over); open(bn, 'w').write(''.join(f'{k}: {x}\n' for k, x in v.items())); return bn
-    BA = ('I-1', ub, md, cfg, player)
+    BA = ('I-1', ub, locked_md, cfg, player, LS)
     ok += good(beat_note, bnote(), *BA)
     ok += bad(beat_note, bnote(beat_ids='x', player='x', created_sha='x', source_shas='x'), *BA)
     ok += bad(beat_note, bnote(beat_ids='b2,b1'), *BA)
     ok += bad(beat_note, bnote(created_sha='0' * 40), *BA)
-    ok += bad(beat_note, bnote(source_shas=_blob_sha(md) + ',' + '0' * 40), *BA)
-    ok += bad(beat_note, bnote(player=os.path.join(d, 'nope.js')), 'I-1', ub, md, cfg,
-              os.path.join(d, 'nope.js'))
+    ok += bad(beat_note, bnote(source_shas=_blob_sha(locked_md) + ',' + '0' * 40), *BA)
+    ok += bad(beat_note, bnote(player=os.path.join(d, 'nope.js')), 'I-1', ub, locked_md, cfg,
+              os.path.join(d, 'nope.js'), LS)
     # BEAT-CREATE r5 plants
-    ok += bad(beat_note, bnote(player='/etc/passwd'), 'I-1', ub, md, cfg, '/etc/passwd')
+    ok += bad(beat_note, bnote(player='/etc/passwd'), 'I-1', ub, locked_md, cfg, '/etc/passwd', LS)
     empty_js = os.path.join(d, 'empty.js'); open(empty_js, 'w').write('')
-    ok += bad(beat_note, bnote(player=empty_js), 'I-1', ub, md, cfg, empty_js)
+    ok += bad(beat_note, bnote(player=empty_js), 'I-1', ub, locked_md, cfg, empty_js, LS)
     link_js = os.path.join(d, 'link.js'); os.symlink('/etc/passwd', link_js)
-    ok += bad(beat_note, bnote(player=link_js), 'I-1', ub, md, cfg, link_js)
+    ok += bad(beat_note, bnote(player=link_js), 'I-1', ub, locked_md, cfg, link_js, LS)
     bnote(); open(bn, 'a').write('result: FAILED nothing created\n')
     ok += bad(beat_note, bn, *BA)                                   # contradictory result line
-    ok += bad(beats_empty, J('ub6.json', {'schema': 'banana/9', 'unit': {'id': 'u-99', 'title': 'One', 'scenes': [], 'beats': [E('b1'), E('b2')]}}), md, None, 'u-1')
+    ok += bad(beats_empty, J('ub6.json', {'schema': 'banana/9', 'unit': {'id': 'u-99', 'title': 'One', 'scenes': [], 'beats': [E('b1'), E('b2')]}}), locked_md, None, 'u-1', LS)
     dup_p = os.path.join(d, 'dup.json')
     open(dup_p, 'w').write('{"schema": "%s", "unit": {"id": "u-1", "title": "One", "scenes": [], '
                            '"beats": [%s], "beats": [%s, %s]}}' % (
                                SCHEMA, json.dumps(dict(E('b1'), state='filled')),
                                json.dumps(E('b1')), json.dumps(E('b2'))))
-    ok += bad(beats_empty, dup_p, md, None, 'u-1')                  # duplicate beats keys last-wins
+    ok += bad(beats_empty, dup_p, locked_md, None, 'u-1', LS)                  # duplicate beats keys last-wins
     locked = os.path.join(d, 'TRANSCRIPT_LOCKED.md')
     open(locked, 'w').write(open(md).read())
     ok += good(beats_empty, ub, locked, gu, 'u-1', _blob_sha(locked))
     ok += bad(beats_empty, ub, md, gu, 'u-1', _blob_sha(md))        # fake table, not TRANSCRIPT_LOCKED.md
     ok += bad(beats_empty, ub, locked, gu, 'u-1', '0' * 40)         # transcript not at pinned sha
     for cell in ('  b1  ', 'b,1', 'b 1'):
-        md_bad = os.path.join(d, 'Tbad.md')
+        os.makedirs(os.path.join(d, 'subbad'), exist_ok=True)
+        md_bad = os.path.join(d, 'subbad', 'TRANSCRIPT_LOCKED.md')
         open(md_bad, 'w').write(f'| beat | n |\n|---|---|\n|{cell}| x |\n| b2 | y |\n')
-        ok += bad(beats_empty, ub, md_bad)                          # padded/comma/space beat id
+        ok += bad(beats_empty, ub, md_bad, None, 'u-1', _blob_sha(md_bad))                          # padded/comma/space beat id
     # bound: document id vs config entry, C17 defer narrowing
     cfg99 = J('cfg99.json', {'video': 'v', 'base': '.', 'root': None,
                              'units': [{'id': 'u-1', 'file': 'u99.json'}]})
@@ -707,6 +763,32 @@ def selftest():
                                'units': [{'id': 'u-1', 'file': 'u2bg.json'}]})
     J('u2bg.json', two_bg)
     ok += bad(bound, cfg2bg, os.path.join(d, 'u2bg.json'), False, 'u-1', ('C17',))  # two backgrounds not deferrable
+    # BEAT-CREATE r6 plants
+    ok += bad(beats_empty, ub, locked_md, gu, 'u-1', '')            # empty transcript-sha unpinned the fake
+    ok += bad(beats_empty, ub, locked_md, gu, 'u-1', None)          # missing transcript-sha
+    ok += bad(beat_note, bnote(), 'I-1', ub, locked_md, cfg, player, '')
+    ok += bad(beat_note, bnote(), 'I-1', ub, locked_md, cfg, player, None)
+    dupcfg = os.path.join(d, 'dupcfg.json')
+    open(dupcfg, 'w').write('{"video": "v", "base": ".", "root": null, "units": [], '
+                            '"units": [{"id": "u-1", "file": "ub.json"}]}')
+    ok += bad(bound, dupcfg, ub, False, 'u-1', ('C17',))            # duplicate config units key empty-then-good
+    fake_js = os.path.join(d, 'fake_player.js')
+    open(fake_js, 'w').write('// resolveCompartments compartmentsToScene\n'
+                             'module.exports={resolveCompartments:()=>({units:[],duration:0}),'
+                             'compartmentsToScene:()=>({})};\n')
+    real_player = os.path.normpath(os.path.join(HERE, '..', '..', 'context', 'compartment_player.js'))
+    ok += bad(empty_play, ub, tim, fake_js)                          # no-op player resolves no unit/beats
+    ok += bad(empty_play, ub, tim, fake_js, _sha256(real_player), _sha256(tim))   # fake bytes != pinned player
+    ok += bad(empty_play, ub, J('tim0.json', {}), real_player, _sha256(real_player), _sha256(tim))  # standards {} != pin
+    ok += bad(empty_play, ub, J('timb.json', {'banana': 999}), real_player, _sha256(real_player), _sha256(tim))
+    ok += bad(empty_play, ub, tim, real_player, '', _sha256(tim))    # empty player pin
+    ok += bad(empty_play, ub, tim, real_player, _sha256(real_player), '')  # empty standards pin
+    ok += good(empty_play, ub, tim, real_player, _sha256(real_player), _sha256(tim))
+    ok += bad(beat_note, bnote(player=fake_js), 'I-1', ub, locked_md, cfg, fake_js, LS,
+              _sha256(real_player), tim, _sha256(tim))               # fake player != pinned bytes
+    ok += bad(beat_note, bnote(), *BA, _sha256(player), J('tim0b.json', {}), _sha256(tim))
+    ok += bad(beat_note, bnote(), *BA, '', tim, _sha256(tim))        # empty player pin in note check
+    ok += good(beat_note, bnote(), *BA, _sha256(player), tim, _sha256(tim))
     shutil.rmtree(d); print(f'container_checks selftest PASS {ok}/{ok}')
 
 
@@ -731,13 +813,16 @@ def main(a):
         elif c == 'bound':
             e = bound(arg(a, '--config'), arg(a, '--target'), '--root' in a, arg(a, '--unit-id'),
                       tuple(x for x in (arg(a, '--defer', '') or '').split(',') if x))
-        elif c == 'empty-play': e = empty_play(a[1], arg(a, '--standards'), arg(a, '--player'))
+        elif c == 'empty-play': e = empty_play(a[1], arg(a, '--standards'), arg(a, '--player'),
+                                               arg(a, '--player-sha256'), arg(a, '--standards-sha256'))
         elif c == 'note': e = note(a[1], arg(a, '--instance'), [k for k in (arg(a, '--keys', '') or '').split(',') if k],
                                    [k for k in (arg(a, '--expect', '') or '').split(',') if k])
         elif c == 'video-note': e = video_note(a[1], arg(a, '--instance'), arg(a, '--config'), arg(a, '--created'),
                                                arg(a, '--reference'), arg(a, '--player-origin'), arg(a, '--player'))
         elif c == 'beat-note': e = beat_note(a[1], arg(a, '--instance'), arg(a, '--unit'),
-                                             arg(a, '--transcript'), arg(a, '--config'), arg(a, '--player'), arg(a, '--transcript-sha'))
+                                             arg(a, '--transcript'), arg(a, '--config'), arg(a, '--player'),
+                                             arg(a, '--transcript-sha'), arg(a, '--player-sha256'),
+                                             arg(a, '--standards'), arg(a, '--standards-sha256'))
         else: print(__doc__); return 2
     except (OSError, ValueError, TypeError, IndexError) as ex:
         print(f'{c}: {type(ex).__name__}: {ex}'); return 2

@@ -3,7 +3,7 @@ type_id: ASSET-PLAN
 title: "List every asset a stamped unit PDF needs, one row per asset with its producing type"
 group: asset
 subgroup: plan
-version: 11
+version: 12
 status: draft-for-review
 kind: atomic
 children: []
@@ -20,14 +20,14 @@ estimated_minutes: 14
 size_bucket: 20
 kill_at_minutes: 40
 reviewer: "non-maker"
-review_method: "plan_check passes with PDF bounds, transcript beat ids, header shas bound to the PDF/registry/transcript file bytes, claimed_head read back from the job file and proved a real ancestor commit, pdf_pages recounted from the PDF bytes, and the submit note bound; a non-maker (reviewer lane, paid by the review instance, not this job) walks the PDF panel by panel and names any visible element with no plan row (miss = REJECTED)"
+review_method: "plan_check passes with PDF bounds, beat_ids each present as a whole token in the sha-bound transcript file, panels_per_page equal to the panels_per_page value in the standards file (inflated mint bound refused), header shas bound to the PDF/registry/transcript file bytes, claimed_head in job-file front matter (body line and blank quoted claimed_by/claimed_at refused) and proved parent/grandparent of the claim commit that introduces it (stale ancestor refused), pdf_pages recounted from PDF objects with comments/stream content stripped, and the submit note bound; a non-maker (reviewer lane, paid by the review instance, not this job) walks the PDF panel by panel and names any visible element with no plan row (miss = REJECTED)"
 film_or_system: film
 skills_to_load: []
 standards_groups: ["visual", "audio", "structure"]
-instance_fill: ["scope.unit", "source=[unit PDF @sha, asset registry @sha, unit transcript @sha; re-plan adds prior plan + stamp-80 and final PDF shas]", "target_files=[<asset_plan>, plans/job_instances/<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "target_paths=[] may_create_paths=[/assets] (plan JSON newly created; no existing JSON edited)", "resolve={unit_pdf, unit_transcript, asset_registry, asset_plan, lead_inbox, unit, pdf_sha, registry_sha, transcript_sha, pdf_pages=<page count of the unit PDF at pdf_sha, counted at mint; plan_check recounts the PDF bytes and refuses any mismatch>, panels_per_page=<structure standard>, beat_ids=<comma-separated transcript beat ids at transcript_sha, or none>, claimed_head=<full 40-hex fresh head sha checked at claim, written by step 2 into job-file front-matter field claimed_head beside claimed_by/claimed_at; plan_check refuses unless exactly one claimed_head line equals it AND it is a real commit ancestor of HEAD>}"]
+instance_fill: ["scope.unit", "source=[unit PDF @sha, asset registry @sha, unit transcript @sha; re-plan adds prior plan + stamp-80 and final PDF shas]", "target_files=[<asset_plan>, plans/job_instances/<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "target_paths=[] may_create_paths=[/assets] (plan JSON newly created; no existing JSON edited)", "resolve={unit_pdf, unit_transcript, asset_registry, asset_plan, lead_inbox, unit, pdf_sha, registry_sha, transcript_sha, pdf_pages=<page count of the unit PDF at pdf_sha, counted at mint; plan_check recounts the PDF bytes and refuses any mismatch>, standards_file=<standards JSON carrying panels_per_page>, panels_per_page=<value read from standards_file; plan_check refuses any mismatch>, beat_ids=<comma-separated transcript beat ids at transcript_sha, or none; plan_check refuses any id absent from the transcript file>, claimed_head=<full 40-hex fresh head sha checked at claim, written by step 2 into job-file front-matter field claimed_head beside non-blank claimed_by/claimed_at and committed in the claim commit; plan_check refuses a body-line claimed_head, blank claim fields, and any claimed_head that is not parent/grandparent of the claim commit introducing it>}"]
 info_flow: "PDF->assets"
 compartment: unit
-deliverables: [{"kind": "file", "path": "<asset_plan>", "check": "python3 plans/core/jobs/plan_check.py <asset_plan> <asset_registry> plans/job_types --pdf-pages <pdf_pages> --panels-per-page <panels_per_page> --beat-ids <beat_ids> --pdf-file <unit_pdf> --transcript-file <unit_transcript> --job-file plans/job_instances/<instance_id>.md --claimed-head <claimed_head> --expect-unit <unit> --expect-pdf-sha <pdf_sha> --expect-registry-sha <registry_sha> --expect-transcript-sha <transcript_sha> --note plans/hq/<lead_inbox>/<instance_id>-submit.md"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require rows,result --words result:3"}]
+deliverables: [{"kind": "file", "path": "<asset_plan>", "check": "python3 plans/core/jobs/plan_check.py <asset_plan> <asset_registry> plans/job_types --pdf-pages <pdf_pages> --panels-per-page <panels_per_page> --beat-ids <beat_ids> --pdf-file <unit_pdf> --transcript-file <unit_transcript> --job-file plans/job_instances/<instance_id>.md --claimed-head <claimed_head> --standards-file <standards_file> --expect-unit <unit> --expect-pdf-sha <pdf_sha> --expect-registry-sha <registry_sha> --expect-transcript-sha <transcript_sha> --note plans/hq/<lead_inbox>/<instance_id>-submit.md"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require rows,result --words result:3"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -80,14 +80,14 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Commit touches exactly `target_files`; the JSON diff stays inside `target_paths`; no key added or removed.
-- header names unit, pdf_sha, registry_sha, transcript_sha (12-64 hex each, bound by plan_check to the source file bytes); exactly one claimed_head line in the job file, equal to resolve claimed_head (full 40-hex) and proved by plan_check a real commit ancestor of HEAD (a fake sha written in both places refused); pdf_pages equals the page count plan_check recounts from the unit PDF bytes (an inflated mint count refused)
+- header names unit, pdf_sha, registry_sha, transcript_sha (12-64 hex each, bound by plan_check to the source file bytes); front-matter claimed_head equal to resolve claimed_head (full 40-hex), non-blank claimed_by/claimed_at, proved by plan_check parent/grandparent of the claim commit introducing it (fake sha, stale ancestor and body-line claimed_head refused); pdf_pages equals the page count plan_check recounts from PDF objects, comments/stream content stripped (inflated mint count refused); every beat_id present in the transcript file and panels_per_page equal to the standards-file value
 - every panel element and sound cue has a row; repeated identical elements carry distinct occurrence
 - ids unique; depends graph acyclic
 - every row: valid medium, cite exists within PDF bounds / transcript beats, producer XOR approved reuse
 
 ## 5. Report + git stamp
 Subject: `<instance_id> asset plan written`
-Trailers: `Job-Type: ASSET-PLAN@v11` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: ASSET-PLAN@v12` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

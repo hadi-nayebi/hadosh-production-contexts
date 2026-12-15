@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""visual_checks — deterministic proofs for BEAT-VISUAL-ADD (Noema r2, r4).
+"""visual_checks — deterministic proofs for BEAT-VISUAL-ADD (Noema r2, r4, r5).
 
 Element schema is compartments/3 beat.visual.layers[]; beats[].visuals[] is
 refused by name. Exact layer shape {id, asset, time:[appear, leave]}:
@@ -15,11 +15,15 @@ Usage (exit 0 ok, 1 refused, 2 usage/unreadable):
   probe / --selftest   planted good/bad cases for every rule above
   element UNIT --beat ID --element ID --asset ID --manifest M --anchor W --standards S
   note NOTE --instance ID --unit UNIT --manifest M --beat ID --element ID --anchor W
+        [--standards S]
         exactly one instance/beat/element/anchor/asset/result line, no other
         key: lines (status:/instance2: contradictions refuse), result refuses
-        FAILED/fail/error/nothing-added and needs 3+ distinct words of 3+
-        letters; element/leave/anchor bound to the unit. Result truth beyond
-        that is reviewer-only (stated in the type).
+        the named failure phrasings (FAILED/fail/error/blocked/unsuccessful/
+        unable/could-not/did-not-add/nothing-added/not-added/no-layer-added)
+        and needs 3+ distinct words of 3+ letters; element/leave/anchor bound
+        to the unit, and with --standards the resolved leave must be after
+        the resolved appear. Result truth beyond the named phrasings is
+        reviewer-only (stated in the type).
   add-one --before-dir D --after-dir D --unit-file F --beat ID --element ID --asset ID
         both dirs required and present, unit snapshot present in both;
         element id and asset absent from the beat before, present after,
@@ -29,6 +33,7 @@ Usage (exit 0 ok, 1 refused, 2 usage/unreadable):
 """
 import copy
 import json
+import math
 import os
 import re
 import sys
@@ -96,22 +101,25 @@ def manifest_entry(manifest, eid):
     return entry, errs
 
 
-def std_names(path):
-    """Only visual/structure group rows with numeric value; name = key or id."""
+def std_values(path):
+    """Only visual/structure group rows with finite numeric value: name -> value."""
     doc = load(path)
     groups = doc.get("standards", doc) if isinstance(doc, dict) else {}
-    names = set()
+    vals = {}
     if isinstance(groups, dict):
         for g in ("visual", "structure"):
             rows = groups.get(g)
             if isinstance(rows, list):
                 for r in rows:
-                    if isinstance(r, dict) and isinstance(r.get("value"), (int, float)) \
-                            and not isinstance(r.get("value"), bool):
+                    if isinstance(r, dict) and _num(r.get("value")):
                         name = r.get("key") or r.get("id")
                         if isinstance(name, str) and name:
-                            names.add(name)
-    return names
+                            vals[name] = float(r["value"])
+    return vals
+
+
+def std_names(path):
+    return set(std_values(path))
 
 
 def has_visuals_key(x):
@@ -123,7 +131,7 @@ def has_visuals_key(x):
 
 
 def _num(v):
-    return isinstance(v, (int, float)) and not isinstance(v, bool)
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
 
 
 def beat_dur(beat):
@@ -193,7 +201,102 @@ def _pointer_errs(doc, beat, ptr, names, where):
     return errs
 
 
-def time_errs(doc, beat, el, anchor, names):
+def _beat_open(doc):
+    """Unit-relative beat opens, mirroring compartments_core (dur + pause)."""
+    opens, t = {}, 0.0
+    for b in beats_of(doc):
+        if not isinstance(b, dict) or not b.get("id"):
+            continue
+        opens[b["id"]] = t
+        a = b.get("audio") or {}
+        if _num(b.get("dur_s")):
+            dur = float(b["dur_s"])
+        elif _num(a.get("silent_s")):
+            dur = float(a["silent_s"])
+        else:
+            dur = float(a.get("lead_s") or 0) + float(a.get("take_dur_s") or 0) \
+                + float(a.get("tail_s") or 0)
+        t += dur + float(a.get("pause_after_s") or 0)
+    return opens
+
+
+def _resolve(doc, beat, expr, values, seen=()):
+    """Resolve a time expr to unit-relative seconds, or None if unresolvable
+    here (unknown std/word/ref/cycle/non-finite; other checks name those)."""
+    opens = _beat_open(doc)
+    beats = {b.get("id"): b for b in beats_of(doc) if isinstance(b, dict)}
+
+    def off(v):
+        o = v.get("off") if isinstance(v, dict) else None
+        if _num(o):
+            return float(o)
+        if isinstance(o, str) and o.startswith("std:") and values and o[4:] in values:
+            return values[o[4:]]
+        return None
+
+    def go(v, own, seen):
+        if _num(v):
+            return opens.get(own.get("id"), 0.0) + float(v) if own else None
+        if isinstance(v, list):
+            if len(v) == 2 and isinstance(v[0], str) and v[0].startswith("@"):
+                v = {"open": v[0][1:], "off": v[1]}
+            else:
+                return None
+        if not isinstance(v, dict):
+            return None
+        o = off(v)
+        if o is None:
+            return None
+        if "word" in v:
+            for b in beats_of(doc):
+                for w in word_items(b):
+                    if isinstance(w, dict) and w.get("id") == v["word"] \
+                            and _num(w.get("t0")) and _num(w.get("t1")):
+                        lead = float((b.get("audio") or {}).get("lead_s") or 0)
+                        base = w["t1"] if v.get("edge") == "end" else w["t0"]
+                        return opens[b["id"]] + lead + float(base) + o
+            return None
+        if "open" in v or "take" in v:
+            kind = "open" if "open" in v else "take"
+            b = beats.get(v[kind])
+            if b is None:
+                return None
+            a = b.get("audio") or {}
+            lead = float(a.get("lead_s") or 0)
+            t = 0.0 if kind == "open" else lead + (float(a.get("take_dur_s") or 0)
+                                                   if v.get("edge") == "end" else 0.0)
+            return opens[b["id"]] + t + o
+        if v.get("voice_end") is True:
+            if own is None:
+                return None
+            items = [w for w in word_items(own) if isinstance(w, dict) and _num(w.get("t1"))]
+            if not items:
+                return None
+            lead = float((own.get("audio") or {}).get("lead_s") or 0)
+            return opens[own["id"]] + lead + max(float(w["t1"]) for w in items) + o
+        if "ref" in v and isinstance(v["ref"], str) and "." in v["ref"]:
+            base, pt = v["ref"].rsplit(".", 1)
+            if base in seen:
+                return None
+            for b in beats_of(doc):
+                for l in layers_of(b):
+                    if isinstance(l, dict) and l.get("id") == base:
+                        if pt in ("start", "end") and isinstance(l.get("time"), list) \
+                                and len(l["time"]) == 2:
+                            inner = go(l["time"][0 if pt == "start" else 1], b,
+                                       seen + (base,))
+                        elif pt in ("at", "peak") and "at" in l:
+                            inner = go(l["at"], b, seen + (base,))
+                        else:
+                            return None
+                        return None if inner is None else inner + o
+            return None
+        return None
+
+    return go(expr, beat, seen)
+
+
+def time_errs(doc, beat, el, anchor, names, values=None):
     errs = []
     t = el.get("time")
     if not (isinstance(t, list) and len(t) == 2):
@@ -206,6 +309,13 @@ def time_errs(doc, beat, el, anchor, names):
             errs.append(f"element appear word {appear['word']!r} != anchor {anchor!r}")
         errs += _off_errs(appear["off"], names, "appear", std_only=True)
     errs += _pointer_errs(doc, beat, leave, names, "leave")
+    # Noema r5: leave at/before the resolved appear seals a visual that is
+    # never on screen (anchor b1.w2 t0 0.6, leave 0.0 passed element+bound).
+    appear_t = _resolve(doc, beat, appear, values)
+    leave_t = _resolve(doc, beat, leave, values)
+    if appear_t is not None and leave_t is not None and leave_t <= appear_t + 1e-9:
+        errs.append(f"element leave resolves at {leave_t:g}s, at/before appear "
+                    f"{appear_t:g}s: visual would never be on screen")
     return errs
 
 
@@ -257,8 +367,9 @@ def element_errs(doc, beat_id, element_id, asset_id, manifest, anchor, standards
     if ids.count(element_id) != 1:
         errs.append(f"element id {element_id!r} defined {ids.count(element_id)} times in unit")
     errs += anchor_errs(doc, beat, anchor)
-    names = std_names(standards) if standards else None
-    errs += time_errs(doc, beat, el, anchor, names)
+    values = std_values(standards) if standards else None
+    names = set(values) if values is not None else None
+    errs += time_errs(doc, beat, el, anchor, names, values)
     return errs
 
 
@@ -297,7 +408,11 @@ def cmd_note(a):
         if vals.get(k) != a[k]:
             errs.append(f"note {k} {vals.get(k)!r} != resolve {a[k]!r}")
     result = vals.get("result", "")
-    if re.search(r"\b(failed|failure|fail|error|blocked|nothing was added|not added)\b",
+    if re.search(r"\b(failed|failure|fail|error|blocked|unsuccessful|unable)\b"
+                 r"|\bnothing\s+(was\s+)?(added|created|done|changed|written)\b"
+                 r"|\bnot\s+(added|created|done)\b"
+                 r"|\bno\s+(element|layer|visual|change)\s+(was\s+)?(added|created|made)\b"
+                 r"|\bcould\s+not\b|\bdid\s+not\s+(add|create)\b",
                  result, re.I):
         errs.append(f"note result {result!r} claims failure; a submit note cannot seal it")
     words = {w.lower() for w in re.findall(r"[A-Za-z]{3,}", result)}
@@ -317,7 +432,9 @@ def cmd_note(a):
         _, merrs = manifest_entry(a["manifest"], hit[0].get("asset"))
         errs += merrs
         errs += anchor_errs(doc, beat[0], a["anchor"])
-        errs += time_errs(doc, beat[0], hit[0], a["anchor"], None)
+        values = std_values(a["standards"]) if a.get("standards") else None
+        errs += time_errs(doc, beat[0], hit[0], a["anchor"],
+                          set(values) if values is not None else None, values)
     return _report("note", errs)
 
 
@@ -423,6 +540,19 @@ def probe():
         return variant(time=[appear, leave])
 
     checks = [("good layer passes", not errs(good))]
+    # Noema r5: leave at/before resolved appear (numeric, equal, pointer)
+    for label, layer, anchor in [
+            ("leave 0.0 before anchor b1.w2 appear refused",
+             timed({ "word": "b1.w2", "off": "std:lead-in"}, 0.0), "b1.w2"),
+            ("leave equal to resolved appear refused",
+             timed({"word": "b1.w1", "off": "std:lead-in"}, 0.1), "b1.w1"),
+            ("leave pointer before appear refused",
+             timed({"word": "b1.w2", "off": "std:lead-in"},
+                   {"word": "b1.w1", "off": 0}), "b1.w2"),
+            ("leave NaN off refused",
+             timed({"word": "b1.w1", "off": "std:lead-in"},
+                   {"voice_end": True, "off": float("nan")}), "b1.w1")]:
+        checks.append((label, bool(errs(layer, anchor=anchor))))
     ghost = timed({"word": "nosuchword", "off": "std:lead-in"}, {"voice_end": True, "off": 0})
     checks.append(("ghost anchor refused", bool(errs(ghost, anchor="nosuchword"))))
     core_findings = core.check_unit(_synthetic(ghost), {"lead-in": 0.1, "gap": 0.2})
@@ -535,7 +665,9 @@ def probe():
             ("note FAILED result refused", "FAILED nothing was added", "", 1),
             ("note contradictory status refused", "visual layer added cleanly",
              "status: FAILED\ninstance2: OTHER-99\n", 1),
-            ("note single-letter result refused", "a. b. c.", "", 1)]:
+            ("note single-letter result refused", "a. b. c.", "", 1),
+            ("note nothing-added result refused", "nothing added here today", "", 1),
+            ("note unsuccessful result refused", "unsuccessful attempt made today", "", 1)]:
         note_p = os.path.join(d, "note.md")
         open(note_p, "w").write(
             f"instance: X-1\nbeat: b1\nelement: el-1\nanchor: b1.w1\nasset: asset-1\n"

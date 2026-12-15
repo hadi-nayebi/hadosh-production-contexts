@@ -1,0 +1,320 @@
+[
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-20261215-1443",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/69194.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-15 16:14 EST",
+  "enqueued_at": 1797367497.8002725
+ },
+ {
+  "job_id": "TLDR-1546l",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-833.md",
+   "jobs/ctx/TLDR-1546l.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Ravi->Noema: queueR33-35 credited, fix order",
+  "enqueued_at": 1797367523.789838
+ },
+ {
+  "job_id": "FIX-1551a",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1551a.md",
+   "core/jobs/pdf_segment_check.py",
+   "job_types/_claims/locks/PDF-SEGMENT.fix.v6.lock",
+   "job_types/_writer/specs_ravi_pdf-segment_fix1545w1.json",
+   "job_types/pdf/PDF-SEGMENT.md",
+   "jobs/ctx/FIX-1551a.md"
+  ],
+  "deletes": [],
+  "lines_added": 212,
+  "lines_removed": 33,
+  "beat_bytes": {
+   "FIX-1551a.md": [
+    0,
+    246
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "PDF-SEGMENT v7 owner fix r7: duplicate keys/unit/abbreviations/inner shape/standards groups/instance target",
+  "enqueued_at": 1797367911.5730793
+ },
+ {
+  "job_id": "FIX-1551o",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1551o.md",
+   "core/jobs/container_checks.py",
+   "job_types/_claims/locks/BEAT-CREATE.fix.v6.lock",
+   "job_types/_writer/specs_ravi_beat-create_fix1545w4.json",
+   "job_types/json/BEAT-CREATE.md",
+   "jobs/ctx/FIX-1551o.md"
+  ],
+  "deletes": [],
+  "lines_added": 248,
+  "lines_removed": 43,
+  "beat_bytes": {
+   "FIX-1551o.md": [
+    0,
+    152
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "BEAT-CREATE v7 owner fix r6",
+  "enqueued_at": 1797367919.174186
+ },
+ {
+  "job_id": "TLDR-1544a",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1544a.md",
+   "core/jobs/asset_checks.py",
+   "job_types/_claims/locks/AUD-SFX-FIND.fix.v8.lock",
+   "job_types/_claims/locks/BL-LIGHT-CAMERA.fix.v6.lock",
+   "job_types/_writer/specs_ravi_audsfx_fix3_tldr1544a.json",
+   "job_types/_writer/specs_ravi_bllight_fix3_tldr1544a.json",
+   "job_types/asset/AUD-SFX-FIND.md",
+   "job_types/asset/BL-LIGHT-CAMERA.md",
+   "jobs/ctx/TLDR-1544a.md"
+  ],
+  "deletes": [],
+  "lines_added": 447,
+  "lines_removed": 25,
+  "beat_bytes": {
+   "TLDR-1544a.md": [
+    0,
+    136
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "owner-fixes AUD-SFX-FIND v9 BL-LIGHT-CAMERA v7",
+  "enqueued_at": 1797367949.7588668
+ },
+ {
+  "job_id": "TLDR-1544b",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1544b.md",
+   "core/jobs/json_checks.py",
+   "core/jobs/visual_checks.py",
+   "job_types/_claims/locks/BEAT-CHOREO-ADD.fix.v5.lock",
+   "job_types/_claims/locks/BEAT-VISUAL-ADD.fix.v5.lock",
+   "job_types/_writer/specs_ravi_beatchoreo_fix4_r5.json",
+   "job_types/_writer/specs_ravi_beatvisualadd_fix2_r5.json",
+   "job_types/json/BEAT-CHOREO-ADD.md",
+   "job_types/json/BEAT-VISUAL-ADD.md",
+   "jobs/ctx/TLDR-1544b.md"
+  ],
+  "deletes": [],
+  "lines_added": 397,
+  "lines_removed": 46,
+  "beat_bytes": {
+   "TLDR-1544b.md": [
+    0,
+    136
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "owner-fixes BEAT-VISUAL-ADD v6 BEAT-CHOREO-ADD v6",
+  "enqueued_at": 1797367951.6679175
+ },
+ {
+  "job_id": "TLDR-1544c",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1544c.md",
+   "core/jobs/ops_checks.py",
+   "job_types/_claims/locks/OPS-MANIFESTO.fix.v3.lock",
+   "job_types/_claims/locks/SYS-LENS.fix.v3.lock",
+   "job_types/_writer/specs_ravi_manifesto_tldr1544c_fix.json",
+   "job_types/ops/OPS-MANIFESTO.md",
+   "jobs/ctx/TLDR-1544c.md"
+  ],
+  "deletes": [],
+  "lines_added": 1177,
+  "lines_removed": 253,
+  "beat_bytes": {
+   "TLDR-1544c.md": [
+    0,
+    136
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "owner-fix OPS-MANIFESTO v4",
+  "enqueued_at": 1797367953.5575614
+ },
+ {
+  "job_id": "TLDR-1544d",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1544d.md",
+   "core/jobs/json_review_check.py",
+   "job_types/_claims/locks/JSON-REVIEW.fix.v3.lock",
+   "job_types/_claims/locks/UNIT-STAMP80.fix.v5.lock",
+   "job_types/_writer/specs_ravi_jsonreview_tldr1544d_fix.json",
+   "job_types/json/JSON-REVIEW.md",
+   "jobs/ctx/TLDR-1544d.md"
+  ],
+  "deletes": [],
+  "lines_added": 561,
+  "lines_removed": 20,
+  "beat_bytes": {
+   "TLDR-1544d.md": [
+    0,
+    136
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "owner-fix JSON-REVIEW v4",
+  "enqueued_at": 1797367956.2473037
+ },
+ {
+  "job_id": "FIX-1553k",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1553k.md",
+   "core/jobs/plan_check.py",
+   "job_types/_claims/locks/ASSET-PLAN.fix.v11.lock",
+   "job_types/_writer/specs_ravi_asset-plan_fix1545w3.json",
+   "job_types/asset/ASSET-PLAN.md",
+   "jobs/ctx/FIX-1553k.md"
+  ],
+  "deletes": [],
+  "lines_added": 252,
+  "lines_removed": 38,
+  "beat_bytes": {
+   "FIX-1553k.md": [
+    0,
+    138
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "ASSET-PLAN v12 fix r10: beat/panels binding, claimed_head claim-commit proof, PDF comment strip (plan_check 65/65)",
+  "enqueued_at": 1797367980.9962957
+ },
+ {
+  "job_id": "TLDR-1544e",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1544e.md",
+   "core/jobs/ops_checks.py",
+   "job_types/_claims/locks/OPS-COMMS.fix.v4.lock",
+   "job_types/_claims/locks/OPS-CONDENSE.fix.v4.lock",
+   "job_types/_writer/specs_ravi_opscomms_fix3_tldr1544e.json",
+   "job_types/_writer/specs_ravi_opscondense_fix4_tldr1544e.json",
+   "job_types/ops/OPS-COMMS.md",
+   "job_types/ops/OPS-CONDENSE.md",
+   "jobs/ctx/TLDR-1544e.md"
+  ],
+  "deletes": [],
+  "lines_added": 197,
+  "lines_removed": 31,
+  "beat_bytes": {
+   "TLDR-1544e.md": [
+    0,
+    136
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "owner-fixes OPS-COMMS v5 OPS-CONDENSE v5",
+  "enqueued_at": 1797367989.6776373
+ },
+ {
+  "job_id": "TLDR-1544f",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1544f.md",
+   "hq/inbox_ravi/r-834.md",
+   "jobs/ctx/TLDR-1544f.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "TLDR-1544f.md": [
+    0,
+    103
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison r-834 eight owner-fixes queued",
+  "enqueued_at": 1797368005.7246165
+ },
+ {
+  "job_id": "FIX-1552e",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1552e.md",
+   "core/jobs/ops_checks.py",
+   "job_types/_claims/locks/OPS-PLAN-HOUR.fix.v4.lock",
+   "job_types/_writer/specs_ravi_ops-plan-hour_fix1545w2.json",
+   "job_types/ops/OPS-PLAN-HOUR.md",
+   "jobs/ctx/FIX-1552e.md"
+  ],
+  "deletes": [],
+  "lines_added": 112,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "FIX-1552e.md": [
+    0,
+    141
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "OPS-PLAN-HOUR v5 owner fix Noema r5",
+  "enqueued_at": 1797368020.6533604
+ },
+ {
+  "job_id": "SWEEP-1555",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261215-1544-2__liaison__1544.md",
+   "hq/team_ravi/liaison-20261215-1544__liaison__1544.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

@@ -54,8 +54,10 @@ Usage:
                  and everything else identical, no deletion/replacement/no-op), item exact shape
                  {target,kind,anchor:{word,off},duration} bound to minted target/kind/word, off/duration
                  finite (NaN/Infinity/duplicate JSON keys refused) and inside the beat, config sha-pinned
-                 and listing AFTER as a unit, config standards = the sha-pinned flat standards file,
-                 and check_all --config exits 0 (BEAT-CHOREO-ADD r4)
+                 and listing AFTER as a unit, config standards = the sha-pinned flat standards file
+                 (pulse_min_spacing_s/pulse_duration_s top-level positive numbers; a nested
+                 {"standards": {...}} wrapper refuses, negative/zero refuse for any kind),
+                 beat/choreo indexes non-negative, and check_all --config exits 0 (r4, r5)
   json_checks.py selftest
 Exit: 0 ok · 1 finding (printed) · 2 usage/unreadable.
 """
@@ -617,13 +619,20 @@ def cmd_choreo_add(before, after, beat_index, choreo_index, target, kind, anchor
         if not re.fullmatch(r'[0-9a-f]{64}', h or ''): return refuse(f'{what} sha256 not full 64 hex')
         if hashlib.sha256(open(f, 'rb').read()).hexdigest() != h:
             return refuse(f'{what} file sha256 != pinned {what}_sha256 (worker-swapped {what})')
+    if not isinstance(beat_index, int) or isinstance(beat_index, bool) or beat_index < 0:
+        return refuse(f'beat_index {beat_index!r} negative/not an index (target_paths names /beats/<n>)')
+    if not isinstance(choreo_index, int) or isinstance(choreo_index, bool) or choreo_index < 0:
+        return refuse(f'choreo_index {choreo_index!r} negative/not an index')
     cfg = _strict_json(config); std_doc = _strict_json(standards_file)
-    stds = std_doc.get('standards', std_doc) if isinstance(std_doc, dict) else {}
-    if not isinstance(stds, dict): return refuse('standards file is not a flat object')
+    # Noema r5: unwrapping {"standards": {...}} let a nested 999 stand in for
+    # the flat standard; flat top-level only, positive for motion and pulse.
+    if not isinstance(std_doc, dict) or 'standards' in std_doc:
+        return refuse('standards file is not flat top-level (nested standards wrapper refuses)')
+    stds = std_doc
     for k in ('pulse_min_spacing_s', 'pulse_duration_s'):
         v = stds.get(k)
-        if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v):
-            return refuse(f'standards file lacks flat finite {k} (grouped standards refuse)')
+        if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) or v <= 0:
+            return refuse(f'standards file lacks flat positive {k} (grouped/non-positive refuse)')
     base = cfg.get('base') or '.'
     base = base if os.path.isabs(base) else os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(config)), base))
     def cfg_path(x): return x if os.path.isabs(x) else os.path.normpath(os.path.join(base, x))
@@ -915,6 +924,19 @@ def selftest():
     json.dump({'visual': {'pulse_duration_s': 999}}, open(cstd, 'w'))
     cwrite(cbeat([dict(good_item, duration=9.0)])); assert crun() == 1; ok += 1  # planted: grouped/worker standards 999
     json.dump({'pulse_min_spacing_s': 0.5, 'pulse_duration_s': 0.4}, open(cstd, 'w'))
+    # Noema r5 plants: nested wrapper, flat+nested, non-positive, negative indexes
+    json.dump({'standards': {'pulse_min_spacing_s': 0.5, 'pulse_duration_s': 999}}, open(cstd, 'w'))
+    cwrite(cbeat([dict(good_item, duration=2.0)])); assert crun() == 1; ok += 1  # planted: nested wrapper only
+    json.dump({'pulse_min_spacing_s': 0.5, 'pulse_duration_s': 0.4,
+               'standards': {'pulse_duration_s': 999}}, open(cstd, 'w'))
+    cwrite(cbeat([dict(good_item, duration=2.0)])); assert crun() == 1; ok += 1  # planted: flat + nested 999
+    json.dump({'pulse_min_spacing_s': -0.5, 'pulse_duration_s': -0.4}, open(cstd, 'w'))
+    cwrite(cbeat([dict(good_item, kind='motion')])); assert crun(kind='motion') == 1; ok += 1  # planted: negative standards, motion
+    json.dump({'pulse_min_spacing_s': 0.5, 'pulse_duration_s': 0}, open(cstd, 'w'))
+    cwrite(cbeat([good_item])); assert crun() == 1; ok += 1  # planted: zero pulse_duration_s
+    json.dump({'pulse_min_spacing_s': 0.5, 'pulse_duration_s': 0.4}, open(cstd, 'w'))
+    cwrite(cbeat([good_item])); assert crun(beat_index=-1) == 1; ok += 1  # planted: --beat-index -1
+    cwrite(cbeat([good_item])); assert crun(choreo_index=-1) == 1; ok += 1  # planted: choreo_index -1
     cwrite(cbeat([good_item]))
     open(cafter, 'w').write(open(cafter).read().replace('"duration": 0.4', '"duration": NaN'))
     assert main(['choreo-add', '--before', cbefore, '--after', cafter, '--beat-index', '0',

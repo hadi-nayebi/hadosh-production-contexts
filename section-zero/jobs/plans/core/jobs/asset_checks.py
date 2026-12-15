@@ -82,6 +82,10 @@ def duration(path, mn=None, mx=None):
     return True, f"{s:.2f}s ok"
 
 def dims(path, w, h, exact=False):
+    # Noema IMG-GENERATE r8: min 0x0 let a 100x100 image pass; a zero or
+    # negative image_min_px standard must refuse, never disable the proof.
+    if not isinstance(w, int) or not isinstance(h, int) or w <= 0 or h <= 0:
+        return False, f"minimum size {w}x{h} is not positive (zero/negative image_min_px refused)"
     d = probe(path, "stream=width,height")
     try:
         st = [x for x in d["streams"] if "width" in x][0]
@@ -259,6 +263,10 @@ def _frame_ok(b, min_std, label):
     return True, f"{label}: std {sd:.1f} ratio {ratio:.2f}"
 
 def content(path, min_std, samples=1):
+    # Noema IMG-GENERATE r8: min-std 0/-5 let a flat image pass.
+    import math as _m
+    if min_std is None or not _m.isfinite(min_std) or min_std <= 0:
+        return False, f"min-std {min_std} is not positive (zero/negative image_min_std refused)"
     d = probe(path, "format=duration")
     try: dur = float(d["format"]["duration"])
     except Exception: dur = 0
@@ -303,8 +311,8 @@ def provenance(path, keys, licences=None, track=None, forbid=None):
             vals[m.group(1)] = m.group(2).strip().strip('"\'').strip()
     # Noema BL-LIGHT-CAMERA r6: a maker score line in the record passed
     # provenance; --forbid names keys that must not appear at all.
-    for k in (forbid or []):
-        if k in vals: return False, f"forbidden key in record: {k} (score lives in the reviewer verdict file)"
+    bad = _forbidden_key(path, forbid or [])
+    if bad: return False, f"forbidden key in record: {bad} (score lives in the reviewer verdict file)"
     for k in keys:
         v = vals.get(k, "")
         if not v or v.lower() in ("null", "none", "todo", "tbd", "?"):
@@ -386,10 +394,12 @@ def aspect(path, w, h, tol=0.02):
         return False, f"aspect {aw}x{ah} ({got:.3f}) != frame {w}x{h} ({want:.3f}): stretched"
     return True, f"aspect {aw}x{ah} ok"
 
-def record_values(path, numeric=None, patterns=None):
+def record_values(path, numeric=None, patterns=None, forbid=None):
     # Noema VID-EDIT/BLENDER r1: provenance keys existed but values were
     # nonsense (in_s 99 out_s 1, scale banana, samples fake) and passed.
     if not os.path.isfile(path): return False, f"missing {path}"
+    bad = _forbidden_key(path, forbid or [])
+    if bad: return False, f"forbidden key in record: {bad} (score lives in the reviewer verdict file)"
     vals = {}
     for line in open(path, encoding="utf-8"):
         m = re.match(r"^([A-Za-z_][\w]*):\s*(.*?)\s*$", line)
@@ -436,9 +446,44 @@ def _dup_key(path):
             seen.add(m.group(1))
     return None
 
-def record_sha_full(record, key, path):
+def _forbidden_key(path, keys):
+    # Noema BL-LIGHT-CAMERA r7: "Score:" and indented "  score:" passed every
+    # record checker; the no-score claim was exact-lowercase column-0 only.
+    # A forbidden key is refused in any case, indented or quoted.
+    want = {k.casefold() for k in keys}
+    if not want: return None
+    for line in open(path, encoding="utf-8"):
+        m = re.match(r"^\s*[\"']?([A-Za-z_][\w]*)[\"']?\s*:", line)
+        if m and m.group(1).casefold() in want: return m.group(1)
+    return None
+
+def frontmatter_lifecycle(path):
+    # Noema AUD-SFX-FIND r6: grep '^lifecycle: FAILED' took the FAILED branch
+    # for lifecycle FAILEDXYZ and for a quoted body line, and missed a
+    # two-space value. Print the exact front-matter lifecycle value; refuse
+    # a missing/duplicate/malformed key so neither branch seals on a guess.
+    if not os.path.isfile(path): return False, f"missing {path}"
+    lines = open(path, encoding="utf-8").read().splitlines()
+    if not lines or lines[0].strip() != "---":
+        return False, f"no front matter at top of {path}"
+    vals = []
+    for line in lines[1:]:
+        if line.strip() in ("---", "..."): break
+        m = re.match(r"^lifecycle:\s*(.*?)\s*$", line)
+        if m: vals.append(m.group(1).strip().strip("\"'").strip())
+    else:
+        return False, f"front matter not closed in {path}"
+    if len(vals) != 1:
+        return False, f"lifecycle key present {len(vals)} times in front matter of {path}, want exactly 1"
+    if not re.match(r"^[A-Z][A-Z _-]*$", vals[0]):
+        return False, f"lifecycle {vals[0]!r} is not a plain lifecycle value"
+    return True, vals[0]
+
+def record_sha_full(record, key, path, forbid=None):
     # Noema IMG-FIND r5 d6 / VID-BLENDER-RENDER r3 d8: a 12-char prefix passed record-sha.
     if not os.path.isfile(record): return False, f"missing {record}"
+    bad = _forbidden_key(record, forbid or [])
+    if bad: return False, f"forbidden key in record: {bad} (score lives in the reviewer verdict file)"
     if not os.path.isfile(path): return False, f"missing {path}"
     real = hashlib.sha256(open(path, "rb").read()).hexdigest()
     claimed = _vals(record).get(key, "").lower()
@@ -456,7 +501,7 @@ def record_eq(record, pairs):
         if v.get(k) != want: return False, f"{k} {v.get(k)!r} != {want!r}"
     return True, f"{len(pairs)} values equal"
 
-def plan_row(record, plan_path, row, cite, producer, medium="image"):
+def plan_row(record, plan_path, row, cite, producer, medium="image", content_words=None):
     # Noema IMG-GENERATE r6 d6: grep presence passed plan_row banana /
     # cite nowhere. Resolve both against the asset plan instance: the
     # record names exactly one row, and that row's cite/medium/producer
@@ -471,10 +516,19 @@ def plan_row(record, plan_path, row, cite, producer, medium="image"):
     if v.get("plan_row") != row: return False, f"plan_row {v.get('plan_row')!r} != {row!r}"
     if v.get("cite") != cite: return False, f"cite {v.get('cite')!r} != {cite!r}"
     if not v.get("content_words", "").strip(): return False, "content_words empty"
+    def _strict(pairs):
+        out = {}
+        for k, val in pairs:
+            if k in out:
+                raise ValueError(f"duplicate JSON key {k!r}")
+            out[k] = val
+        return out
     try:
-        plan = json.load(open(plan_path, encoding="utf-8"))
+        # Noema IMG-GENERATE r8: duplicate assets/id keys (empty-then-good)
+        # passed a non-strict load; duplicate keys at any level refuse.
+        plan = json.load(open(plan_path, encoding="utf-8"), object_pairs_hook=_strict)
     except Exception as e:
-        return False, f"plan {plan_path} unreadable JSON: {e}"
+        return False, f"plan {plan_path} unreadable/duplicate-key JSON: {e}"
     rows = plan.get("assets") if isinstance(plan, dict) else None
     if not isinstance(rows, list): return False, f"plan {plan_path} has no assets list"
     hits = [r for r in rows if isinstance(r, dict) and r.get("id") == row]
@@ -487,6 +541,20 @@ def plan_row(record, plan_path, row, cite, producer, medium="image"):
         return False, f"plan row {row} medium {r.get('medium')!r} != {medium!r}"
     if r.get("producer") != producer:
         return False, f"plan row {row} producer {r.get('producer')!r} != {producer!r}"
+    # Noema IMG-GENERATE r8: provenance content_words banana against plan
+    # red barn passed. Compare provenance words with the plan row's (or the
+    # minted --content-words read from that row); no source words = refuse.
+    def _words(x):
+        if isinstance(x, list):
+            x = " ".join(str(i) for i in x)
+        return " ".join(str(x or "").split()).casefold()
+    sources = [x for x in (_words(r.get("content_words")), _words(content_words)) if x]
+    if not sources:
+        return False, f"plan row {row} carries no content_words and none minted (content_words source missing)"
+    if len(set(sources)) != 1:
+        return False, f"plan row content_words {sources[0]!r} != minted content_words {sources[-1]!r}"
+    if _words(v.get("content_words")) != sources[0]:
+        return False, f"provenance content_words {v.get('content_words')!r} != plan row content_words {sources[0]!r}"
     return True, f"plan_row {row} cite {cite} resolves in plan"
 
 def min_words(record, specs):
@@ -551,6 +619,8 @@ def frame_check(frame_w, frame_h, min_w, min_h):
         fw, fh, mw, mh = int(frame_w), int(frame_h), int(min_w), int(min_h)
     except (TypeError, ValueError):
         return False, f"frame {frame_w}x{frame_h} / minimum {min_w}x{min_h} not integers"
+    if mw <= 0 or mh <= 0:
+        return False, f"image_min_px {mw}x{mh} is not positive (zero/negative standard refused)"
     if fw < mw or fh < mh:
         return False, f"plan frame {fw}x{fh} below image_min_px {mw}x{mh}: no file passes exact-frame and min-size together (re-plan the row)"
     return True, f"plan frame {fw}x{fh} >= image_min_px {mw}x{mh}"
@@ -849,8 +919,8 @@ def light_record(record):
     dup = _dup_key(record)
     if dup: return False, f"duplicate key: {dup}"
     v = _vals(record)
-    for k in ("score", "critique"):
-        if k in v: return False, f"forbidden key in maker record: {k} (reviewer verdict file only)"
+    bad = _forbidden_key(record, ("score", "critique"))
+    if bad: return False, f"forbidden key in maker record: {bad} (reviewer verdict file only)"
     if v.get("render_engine") not in ("CYCLES", "BLENDER_EEVEE_NEXT", "BLENDER_EEVEE"):
         return False, f"render_engine {v.get('render_engine')!r} not CYCLES/BLENDER_EEVEE_NEXT/BLENDER_EEVEE"
     try: smp = int(v.get("samples", ""))
@@ -904,11 +974,15 @@ def blend_header(path):
         return True, "blend header (plain or compressed) ok; object readback is the HELD blend_checks gate"
     return False, "not a .blend (no BLENDER header, not gzip/zstd-compressed)"
 
-def note(path, instance, keys, words=None, equal=None, source_host_from=None, fit_from=None, no_failed=False):
+def note(path, instance, keys, words=None, equal=None, source_host_from=None, fit_from=None, no_failed=False, forbid=None, score_min=None):
     # Noema r3-r5 (IMG-FIND, VID-EDIT, VID-BLENDER-RENDER): a one-letter or whitespace note passed.
     if not os.path.isfile(path) or os.path.getsize(path) == 0: return False, f"missing or empty {path}"
     dup = _dup_key(path)
     if dup: return False, f"duplicate key: {dup} (last-wins parsing hides the first value)"
+    # BEAT-CHOREO-ADD r5: reviewer_verdict/reviewer_run in the maker note
+    # passed; --forbid names keys that must not appear (any case/indent).
+    bad = _forbidden_key(path, forbid or [])
+    if bad: return False, f"forbidden key in maker note: {bad} (reviewer step only)"
     v = _vals(path)
     if v.get("instance") != instance: return False, f"instance {v.get('instance')!r} != {instance!r}"
     for k in keys:
@@ -918,13 +992,24 @@ def note(path, instance, keys, words=None, equal=None, source_host_from=None, fi
         if distinct_words(v.get(k, "")) < n: return False, f"note {k} has fewer than {n} distinct words"
     # BL-LIGHT-CAMERA r6: result "FAILED nothing lit at all" passed a submit
     # note; --no-failed refuses a FAILED/FAIL result on a success submit.
-    if no_failed and re.match(r"(?i)(failed|fail|error|blocked)\b", v.get("result", "").strip()):
+    # r7: "it failed nothing lit today" passed (anchored at start); refuse anywhere.
+    if no_failed and re.search(r"(?i)\b(failed|fail|failure|failing|error|blocked|unsuccessful)\b|\bnothing\s+(was\s+)?(added|created|done)\b", v.get("result", "")):
         return False, f"note result {v.get('result')!r} reports failure on a submit note"
     # Noema AUD-MUSIC-FIND r3: a note naming a different asset and a wrong
     # source_host passed, because note values were never compared with the
     # plan row or the provenance file. --equal / --source-host-from bind them.
     for k, want in (equal or []):
         if v.get(k) != want: return False, f"note {k} {v.get(k)!r} != {want!r}"
+    # Noema IMG-GENERATE r8: score 7 / score banana bound to review_score
+    # passed; --score-min enforces numeric >= bound (and <=10) in the check.
+    for k, lo in (score_min or []):
+        import math as _m
+        try:
+            sc = float(v.get(k, ""))
+        except ValueError:
+            return False, f"note {k} {v.get(k)!r} is not numeric"
+        if not _m.isfinite(sc) or sc < lo or sc > 10:
+            return False, f"note {k} {sc} outside {lo}..10 (below-8 submit refused)"
     if source_host_from is not None:
         if not os.path.isfile(source_host_from): return False, f"missing {source_host_from}"
         from urllib.parse import urlparse
@@ -1382,6 +1467,87 @@ def selftest():
     t(blend_header(gz)[0], "fix2: gzip blend accepted by blend-header (BL-LIGHT-CAMERA r6)")
     open(gz, "wb").write(b"BLENDER plus garbage")
     t(not blend_header(gz)[0], "fix2: BLENDER-plus-garbage small file refused by blend-header")
+    # Noema BL-LIGHT-CAMERA r7 + AUD-SFX-FIND r6 plants
+    for bad_lc, label in [(good_lc + "Score: 10\n", "capitalised Score"),
+                          (good_lc + "  score: 10\n", "indented score"),
+                          (good_lc + "CRITIQUE: nice\n", "capitalised CRITIQUE")]:
+        open(lc, "w").write(bad_lc)
+        t(not light_record(lc)[0], f"fix3: light-record {label} refused (BL-LIGHT-CAMERA r7)")
+        t(not provenance(lc, ["camera", "lens_mm"], forbid=["score", "critique"])[0],
+          f"fix3: provenance --forbid {label} refused (BL-LIGHT-CAMERA r7)")
+        t(not record_values(lc, [("lens_mm", 10, 300)], None, ["score", "critique"])[0],
+          f"fix3: record-values --forbid {label} refused (BL-LIGHT-CAMERA r7)")
+        t(not record_sha_full(lc, "blend_sha", gz, ["score", "critique"])[0],
+          f"fix3: record-sha-full --forbid {label} refused (BL-LIGHT-CAMERA r7)")
+    open(fn, "w").write("instance: I-1\nresult: it failed nothing lit today\nnext: ASSET-REGISTER\n")
+    t(not note(fn, "I-1", ["result", "next"], [("result", 3)], no_failed=True)[0],
+      "fix3: mid-result failure word refused on submit note (BL-LIGHT-CAMERA r7)")
+    open(fn, "w").write("instance: I-1\nresult: lit scene camera set still rendered\nnext: ASSET-REGISTER\n")
+    t(note(fn, "I-1", ["result", "next"], [("result", 3)], no_failed=True)[0],
+      "fix3: honest submit result accepted by note --no-failed")
+    open(fn, "w").write("instance: I-1\nresult: choreo item added cleanly\nreviewer_verdict: banana\nreviewer_run: maker-run-1\n")
+    t(not note(fn, "I-1", ["result"], [("result", 3)], forbid=["reviewer_verdict", "reviewer_run"])[0],
+      "tldr1544b: reviewer keys in maker note refused (BEAT-CHOREO-ADD r5)")
+    open(fn, "w").write("instance: I-1\nresult: FAILED nothing created\n")
+    t(not note(fn, "I-1", ["result"], [("result", 3)], no_failed=True)[0],
+      "tldr1544b: FAILED result refused with --no-failed (BEAT-CHOREO-ADD r5)")
+    open(fn, "w").write("instance: I-1\nresult: choreo pulse added cleanly\n")
+    t(note(fn, "I-1", ["result"], [("result", 3)], no_failed=True,
+           forbid=["reviewer_verdict", "reviewer_run"])[0],
+      "tldr1544b: honest maker note accepted with --forbid/--no-failed")
+    inst = os.path.join(d, "inst.md")
+    open(inst, "w").write("---\nlifecycle: FAILED\n---\nbody\n")
+    t(frontmatter_lifecycle(inst) == (True, "FAILED"), "fix3: front-matter FAILED read exact (AUD-SFX-FIND r6)")
+    open(inst, "w").write("---\nlifecycle:  FAILED\n---\n")
+    t(frontmatter_lifecycle(inst) == (True, "FAILED"), "fix3: two-space lifecycle FAILED read exact (AUD-SFX-FIND r6)")
+    open(inst, "w").write("---\nlifecycle: FAILEDXYZ\n---\n")
+    t(frontmatter_lifecycle(inst) == (True, "FAILEDXYZ"), "fix3: FAILEDXYZ is not FAILED (AUD-SFX-FIND r6)")
+    open(inst, "w").write("---\nlifecycle: SUBMITTED\n---\nquoted example:\nlifecycle: FAILED\n")
+    t(frontmatter_lifecycle(inst) == (True, "SUBMITTED"), "fix3: body lifecycle line ignored (AUD-SFX-FIND r6)")
+    open(inst, "w").write("---\nlifecycle: FAILED\nlifecycle: SUBMITTED\n---\n")
+    t(not frontmatter_lifecycle(inst)[0], "fix3: duplicate lifecycle refused (AUD-SFX-FIND r6)")
+    open(inst, "w").write("lifecycle: FAILED\n")
+    t(not frontmatter_lifecycle(inst)[0], "fix3: no front matter refused (AUD-SFX-FIND r6)")
+    # fix-3 IMG-GENERATE r8 plants
+    t(not dims(png, 0, 0)[0], "fix-3: dims min 0x0 refused (IMG-GENERATE r8)")
+    t(not dims(png, -5, 360)[0], "fix-3: dims negative min refused (IMG-GENERATE r8)")
+    t(not content(png, 0)[0], "fix-3: content min-std 0 refused on flat image (IMG-GENERATE r8)")
+    t(not content(png, -5)[0], "fix-3: content min-std -5 refused (IMG-GENERATE r8)")
+    t(content(noise, 10)[0], "fix-3: honest content still accepted (IMG-GENERATE r8)")
+    sn = os.path.join(d, "score.md")
+    open(sn, "w").write("instance: I-1\nasset: A1\nresult: red barn generated ok\nscore: 7\n")
+    t(not note(sn, "I-1", ["asset", "result", "score"], [("result", 3)],
+               [("asset", "A1"), ("score", "7")], score_min=[("score", 8)])[0],
+      "fix-3: note score 7 refused by --score-min (IMG-GENERATE r8)")
+    open(sn, "w").write("instance: I-1\nasset: A1\nresult: red barn generated ok\nscore: banana\n")
+    t(not note(sn, "I-1", ["asset", "result", "score"], [("result", 3)],
+               [("asset", "A1"), ("score", "banana")], score_min=[("score", 8)])[0],
+      "fix-3: note score banana refused by --score-min (IMG-GENERATE r8)")
+    open(sn, "w").write("instance: I-1\nasset: A1\nresult: red barn generated ok\nscore: 9\n")
+    t(note(sn, "I-1", ["asset", "result", "score"], [("result", 3)],
+           [("asset", "A1"), ("score", "9")], score_min=[("score", 8)])[0],
+      "fix-3: honest note score 9 accepted (IMG-GENERATE r8)")
+    prov = os.path.join(d, "prov.yaml"); planf = os.path.join(d, "plan.json")
+    open(planf, "w").write(json.dumps({"assets": [{"id": "r1", "cite": "p1.1",
+        "medium": "image", "producer": "IMG-GENERATE", "content_words": "red barn"}]}))
+    open(prov, "w").write("plan_row: r1\ncite: p1.1\ncontent_words: red barn\n")
+    t(plan_row(prov, planf, "r1", "p1.1", "IMG-GENERATE")[0],
+      "fix-3: plan-row honest content_words accepted (IMG-GENERATE r8)")
+    open(prov, "w").write("plan_row: r1\ncite: p1.1\ncontent_words: banana\n")
+    t(not plan_row(prov, planf, "r1", "p1.1", "IMG-GENERATE")[0],
+      "fix-3: provenance content_words banana vs plan red barn refused (IMG-GENERATE r8)")
+    open(prov, "w").write("plan_row: r1\ncite: p1.1\ncontent_words: red\n")
+    t(not plan_row(prov, planf, "r1", "p1.1", "IMG-GENERATE")[0],
+      "fix-3: provenance content_words subset refused (IMG-GENERATE r8)")
+    open(planf, "w").write('{"assets": [], "assets": [{"id": "r1", "cite": "p1.1",'
+        ' "medium": "image", "producer": "IMG-GENERATE", "content_words": "red barn"}]}')
+    open(prov, "w").write("plan_row: r1\ncite: p1.1\ncontent_words: red barn\n")
+    t(not plan_row(prov, planf, "r1", "p1.1", "IMG-GENERATE")[0],
+      "fix-3: duplicate assets JSON key refused in plan-row (IMG-GENERATE r8)")
+    open(planf, "w").write('{"assets": [{"id": "banana", "id": "r1", "cite": "p1.1",'
+        ' "medium": "image", "producer": "IMG-GENERATE", "content_words": "red barn"}]}')
+    t(not plan_row(prov, planf, "r1", "p1.1", "IMG-GENERATE")[0],
+      "fix-3: duplicate id JSON key refused in plan-row (IMG-GENERATE r8)")
     selftest_fixd(t, d)
     # Ravi AUD-VOICE-TAKE r4: repeated --numeric / --pattern flags must all apply
     rv = os.path.join(d, "take.rec")
@@ -1432,8 +1598,14 @@ def main(a):
                 num.append((k, float(lo) if lo else None, float(hi) if hi else None))
         pat = [(s.split("=", 1)[0], s.split("=", 1)[1])
                for s in ";".join(arg_all(a, "--pattern")).split(";") if s]
-        r = record_values(f, num, pat)
-    elif cmd == "record-sha-full": r = record_sha_full(f, a[2], a[3])
+        fb = arg(a, "--forbid", str)
+        r = record_values(f, num, pat, fb.split(",") if fb else None)
+    elif cmd == "record-sha-full":
+        fb = arg(a, "--forbid", str)
+        r = record_sha_full(f, a[2], a[3], fb.split(",") if fb else None)
+    elif cmd == "frontmatter-lifecycle":
+        ok, msg = frontmatter_lifecycle(f)
+        print(msg if ok else "REFUSED " + msg); return 0 if ok else 3
     elif cmd == "record-eq":
         r = record_eq(f, [tuple(x.split("=", 1)) for x in (arg(a, "--equal", str) or "").split(";") if x])
     elif cmd == "min-words":
@@ -1444,7 +1616,8 @@ def main(a):
     elif cmd == "audio-ext": r = audio_ext(f)
     elif cmd == "plan-row":
         r = plan_row(f, arg(a, "--plan", str), arg(a, "--row", str), arg(a, "--cite", str),
-                     arg(a, "--producer", str), arg(a, "--medium", str) or "image")
+                     arg(a, "--producer", str), arg(a, "--medium", str) or "image",
+                     arg(a, "--content-words", str))
     elif cmd == "provenance-strict":
         r = provenance_strict(f, arg(a, "--require", str).split(","), arg(a, "--licences", str).split(","))
     elif cmd == "edit-record-strict":
@@ -1460,7 +1633,9 @@ def main(a):
         r = note(f, arg(a, "--instance", str), [k for k in (arg(a, "--require", str) or "").split(",") if k],
                  [(x.split(":")[0], int(x.split(":")[1])) for x in (arg(a, "--words", str) or "").split(",") if x],
                  [tuple(x.split("=", 1)) for x in (arg(a, "--equal", str) or "").split(";") if x],
-                 arg(a, "--source-host-from", str), arg(a, "--fit-from", str), "--no-failed" in a)
+                 arg(a, "--source-host-from", str), arg(a, "--fit-from", str), "--no-failed" in a,
+                 [k for k in (arg(a, "--forbid", str) or "").split(",") if k],
+                 [(x.split(":")[0], float(x.split(":")[1])) for x in (arg(a, "--score-min", str) or "").split(",") if x])
     else: print(__doc__); return 2
     print(("OK " if r[0] else "REFUSED ") + r[1]); return 0 if r[0] else 3
 

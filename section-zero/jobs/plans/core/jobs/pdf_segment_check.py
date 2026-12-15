@@ -39,11 +39,24 @@ def distinct_words(t):
     return len({w.lower() for w in WORD.findall(str(t))})
 END_SENT = re.compile(r"[.!?\u2026][\"'\u201d\u2019)\]*_]*\s*$")
 # PDF-SEGMENT r6: a boundary after "Mr." passed as a sentence end.
-ABBREV_END = re.compile(r"\b(?:Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|vs|etc|e\.g|i\.e|U\.S|U\.K)\.[\"'\u201d\u2019)\]*_]*\s*$")
+ABBREV_END = re.compile(r"(?:\b(?:Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|vs|etc|approx|Fig|Figs|No|Nos|Vol|Vols|pp|ed|eds|al|cf|viz|Dept|Univ|Assn|Bros|Inc|Ltd|Corp|Co|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|Mon|Tue|Tues|Wed|Thu|Thur|Thurs|Fri|Sat|Sun|a\.m|p\.m|e\.g|i\.e|U\.S|U\.K|Ph\.D|M\.D|B\.A|M\.A)|\b[A-Z])\.[\"\'\u201d\u2019)\]*_]*\s*$")
 BEAT_ID_EXACT = re.compile(r"^B\d{3}(?:\.\d+)?[a-z]?(?:s\d)?$")
 
 def ends_sentence(text):
     return bool(END_SENT.search(text)) and not ABBREV_END.search(text)
+
+
+def load_json_no_dup(path):
+    """json.load refusing duplicate keys at every level (r7: last-wins hid a wrong first value)."""
+    dups = []
+    def hook(pairs):
+        seen = set(); out = {}
+        for k, v in pairs:
+            if k in seen: dups.append(k)
+            seen.add(k); out[k] = v
+        return out
+    with open(path, encoding="utf-8") as f:
+        return json.load(f, object_pairs_hook=hook), dups
 
 
 def norm(b):
@@ -69,28 +82,35 @@ def transcript_beats(path):
 
 def std_panels(path):
     try:
-        d = json.load(open(path))
+        d, dups = load_json_no_dup(path)
     except Exception as e:
         return None, f"standards unreadable: {e}"
+    if dups:
+        return None, f"standard_missing: duplicate JSON keys {sorted(set(dups))} in standards (defined exactly once) — job must STOP"
     if not isinstance(d, dict):
         return None, "standards not an object"
     d = d.get("standards", d)
-    # PDF-SEGMENT r6: panels_per_page in the structure group only, and
-    # float 4.0, both passed; the type names the visual group, integer only.
-    val = None
-    v = d.get("visual") if isinstance(d, dict) else None
-    if isinstance(v, dict) and "panels_per_page" in v:
-        val = v["panels_per_page"]
-    elif isinstance(v, list):
-        for x in v:
-            if isinstance(x, dict) and x.get("key") == "panels_per_page":
-                val = x.get("value"); break
-    if val is None:
-        return None, "standard_missing: panels_per_page (visual group only) — job must STOP"
+    if not isinstance(d, dict):
+        return None, "standards not an object"
+    # r7: a visual-only standards file passed; transcript+structure groups are named standards too.
+    for g in ("transcript", "visual", "structure"):
+        if g not in d or d[g] in (None, {}, [], ""):
+            return None, f"standard_missing: standards group {g!r} missing or empty — job must STOP"
+    # panels_per_page defined exactly once, in the visual group (r7: duplicate keys/list entries passed).
+    defs = []
+    for g, gv in d.items():
+        if isinstance(gv, dict) and "panels_per_page" in gv:
+            defs.append((g, gv["panels_per_page"]))
+        elif isinstance(gv, list):
+            for x in gv:
+                if isinstance(x, dict) and x.get("key") == "panels_per_page":
+                    defs.append((g, x.get("value")))
+    if len(defs) != 1 or defs[0][0] != "visual":
+        return None, f"standard_missing: panels_per_page must be defined exactly once in the visual group, found {[(g, v) for g, v in defs]} — job must STOP"
+    val = defs[0][1]
     if isinstance(val, bool) or not isinstance(val, int) or val < 1:
         return None, f"standard_missing: panels_per_page={val!r} is not a positive integer — job must STOP"
     return val, None
-
 
 def check(seg_path, tx_path, std_path, note=None, unit=None):
     errs = []
@@ -106,15 +126,23 @@ def check(seg_path, tx_path, std_path, note=None, unit=None):
     dtx = sorted({b for b in order if order.count(b) > 1})
     if dtx: errs.append(f"transcript has duplicate beat lines: {dtx}")
     try:
-        S = json.load(open(seg_path))
+        S, dups = load_json_no_dup(seg_path)
     except Exception as e:
         return errs + [f"segments file unreadable: {e}"]
+    if dups:
+        errs.append(f"duplicate JSON keys {sorted(set(dups))} in segments.json (refused at every level, never last-wins)")
     # r6: extra top-level keys including unit 999 were ignored.
+    # r7: missing unit and integer unit passed; unit is present and exactly the minted unit (string).
     if isinstance(S, dict):
         extra = sorted(set(S) - {"transcript_sha", "segments", "unit"})
         if extra: errs.append(f"unknown top-level keys {extra} (shape is transcript_sha/segments/unit)")
-        if unit is not None and str(S.get("unit", unit)) != str(unit):
-            errs.append(f"unit field {S.get('unit')!r} disagrees with minted unit {unit!r}")
+        for k in ("transcript_sha", "unit", "segments"):
+            if k not in S: errs.append(f"missing top-level key {k!r} (shape is transcript_sha/segments/unit)")
+        if "unit" in S and (not isinstance(S["unit"], str) or not S["unit"].strip()
+                            or (unit is not None and S["unit"] != unit)):
+            errs.append(f"unit field {S.get('unit')!r} is not exactly the minted unit {unit!r}")
+    else:
+        errs.append("segments.json top level is not an object (shape is transcript_sha/segments/unit)")
     segs = S.get("segments") if isinstance(S, dict) else S
     if not isinstance(segs, list) or not segs:
         return errs + ["segments is not a non-empty list"]
@@ -123,7 +151,12 @@ def check(seg_path, tx_path, std_path, note=None, unit=None):
         tag = f"segment {i}" + (f" ({s.get('id')})" if isinstance(s, dict) and s.get("id") else "")
         if not isinstance(s, dict):
             errs.append(f"{tag}: not an object"); continue
-        sid = str(s.get("id", "")).strip()
+        extra_s = sorted(set(s) - {"id", "beats", "panels", "consolidations"})
+        if extra_s: errs.append(f"{tag}: unknown segment keys {extra_s} (shape is id/beats/panels/consolidations)")
+        if not isinstance(s.get("id"), str):
+            errs.append(f"{tag}: segment id {s.get('id')!r} is not a string id"); sid = ""
+        else:
+            sid = s["id"].strip()
         if not sid: errs.append(f"{tag}: no segment id")
         elif sid in seg_ids: errs.append(f"{tag}: duplicate segment id {sid}")
         seg_ids.add(sid)
@@ -147,7 +180,12 @@ def check(seg_path, tx_path, std_path, note=None, unit=None):
         for j, p in enumerate(panels):
             if not isinstance(p, dict) or not isinstance(p.get("beats"), list):
                 errs.append(f"{tag} panel {j}: not an object with a beats list"); continue
-            pid = str(p.get("id", "")).strip()
+            extra_p = sorted(set(p) - {"id", "beats"})
+            if extra_p: errs.append(f"{tag} panel {j}: unknown panel keys {extra_p} (shape is id/beats)")
+            if not isinstance(p.get("id"), str):
+                errs.append(f"{tag} panel {j}: panel id {p.get('id')!r} is not a string id"); pid = ""
+            else:
+                pid = p["id"].strip()
             if not pid: errs.append(f"{tag} panel {j}: no id")
             elif pid in panel_ids: errs.append(f"{tag} panel {pid}: duplicate panel id")
             panel_ids.add(pid)
@@ -171,7 +209,11 @@ def check(seg_path, tx_path, std_path, note=None, unit=None):
         for c in cons:
             if not isinstance(c, dict):
                 errs.append(f"{tag}: consolidation not an object"); continue
-            pid = str(c.get("panel", "")).strip()
+            extra_c = sorted(set(c) - {"panel", "beats", "why"})
+            if extra_c: errs.append(f"{tag}: unknown consolidation keys {extra_c} (shape is panel/beats/why)")
+            if not isinstance(c.get("panel"), str):
+                errs.append(f"{tag}: consolidation panel {c.get('panel')!r} is not a string id")
+            pid = str(c.get("panel", "")).strip() if isinstance(c.get("panel"), str) else ""
             cb = list(c.get("beats", [])) if isinstance(c.get("beats"), list) else None
             if pid not in pmap: errs.append(f"{tag}: consolidation names unknown panel {pid!r}"); continue
             # r6: duplicate consolidation, single-beat consolidation and
@@ -216,13 +258,13 @@ def selftest():
     def j(name, o):
         p = os.path.join(d, name); open(p, "w").write(o if isinstance(o, str) else json.dumps(o)); return p
     tx = j("t.md", "# header mentions B999 in prose\nB001  Hello there.\nB002  World is big.\nB003  More words\nB004  end of it.\n")
-    st = j("std.json", {"standards": {"visual": {"panels_per_page": 4}}})
-    good = {"segments": [
+    st = j("std.json", {"standards": {"transcript": {"locked": True}, "visual": {"panels_per_page": 4}, "structure": {"segmentation": "segments.json"}}})
+    good = {"transcript_sha": "abc123", "unit": "U1", "segments": [
         {"id": "S1", "beats": ["B001", "B002"], "panels": [{"id": "P1", "beats": ["B001", "B002"]}],
          "consolidations": [{"panel": "P1", "beats": ["B001", "B002"], "why": "one idea carried across both lines"}]},
         {"id": "S2", "beats": ["B003", "B004"], "panels": [{"id": "P2", "beats": ["B003"]}, {"id": "P3", "beats": ["B004"]}]}]}
     assert check(j("g.json", good), tx, st) == [], check(j("g.json", good), tx, st); n += 1
-    assert check(j("g.json", good), tx, j("l.json", {"visual": [{"id": "V7", "key": "panels_per_page", "value": 4}]})) == []; n += 1
+    assert check(j("g.json", good), tx, j("l.json", {"transcript": [{"id": "T1", "key": "locked", "value": True}], "visual": [{"id": "V7", "key": "panels_per_page", "value": 4}], "structure": [{"id": "S1", "key": "segmentation", "value": "segments.json"}]}), unit="U1") == []; n += 1
     def bad(name, obj, want, txp=tx, stp=st):
         nonlocal n
         e = check(j(name, obj) if not isinstance(obj, str) or not obj.startswith("/") else obj, txp, stp)
@@ -251,7 +293,7 @@ def selftest():
     bad("c4.json", one([{"beats": allb, "panels": 5}]), "panels is not a list")
     bad("c5.json", {"segments": "S1"}, "not a non-empty list")
     bad("c6.json", one([{"beats": allb, "panels": [{"id": "P%d" % i, "beats": [b]} for i, b in enumerate(allb)]}]), "> 3",
-        stp=j("s3.json", {"standards": {"visual": {"panels_per_page": 3}}}))
+        stp=j("s3.json", {"standards": {"transcript": {"locked": True}, "visual": {"panels_per_page": 3}, "structure": {"segmentation": "x"}}}))
     # coverage / order / duplicates / sentence split
     bad("m.json", one([good["segments"][0]]), "beats missing")
     bad("o.json", {"segments": [good["segments"][1], good["segments"][0]]}, "order differs")
@@ -298,15 +340,45 @@ def selftest():
     bad("r6d.json", gw, "not exact")
     gx = json.loads(json.dumps(good)); gx["unit"] = 999; gx["surprise"] = True
     e = check(j("r6e.json", gx), tx, st, unit="U1")
-    assert any("unknown top-level" in x for x in e) and any("disagrees" in x for x in e), e; n += 1
+    assert any("unknown top-level" in x for x in e) and any("not exactly the minted unit" in x for x in e), e; n += 1
     bad("r6f.json", good, "standard_missing", stp=j("struct.json", {"standards": {"structure": {"panels_per_page": 4}}}))
-    bad("r6g.json", good, "not a positive integer", stp=j("float.json", {"standards": {"visual": {"panels_per_page": 4.0}}}))
+    bad("r6g.json", good, "not a positive integer", stp=j("float.json", {"standards": {"transcript": {"locked": True}, "visual": {"panels_per_page": 4.0}, "structure": {"segmentation": "x"}}}))
     txmr = j("tmr.md", "B001  He met Mr.\nB002  Smith at dawn.\nB003  More words\nB004  end of it.\n")
     bad("r6h.json", {"segments": [
         {"id": "S1", "beats": ["B001"], "panels": [{"id": "P1", "beats": ["B001"]}]},
         {"id": "S2", "beats": ["B002", "B003", "B004"],
          "panels": [{"id": "P2", "beats": ["B002"]}, {"id": "P3", "beats": ["B003"]}, {"id": "P4", "beats": ["B004"]}]}]},
         "splits a sentence", txp=txmr)
+    # Noema PDF-SEGMENT r7 plants
+    import copy as _cp
+    raw_dup_sha = json.dumps(good).replace('"transcript_sha": "abc123"', '"transcript_sha": "wrong", "transcript_sha": "abc123"')
+    bad("r7a.json", raw_dup_sha, "duplicate JSON keys")
+    raw_dup_seg = '{"transcript_sha": "abc123", "unit": "U1", "segments": [], "segments": ' + json.dumps(good["segments"]) + '}'
+    bad("r7b.json", raw_dup_seg, "duplicate JSON keys")
+    gmiss = _cp.deepcopy(good); del gmiss["unit"]
+    e = check(j("r7c.json", gmiss), tx, st, unit="U1"); assert any("missing top-level key 'unit'" in x for x in e), e; n += 1
+    gint = _cp.deepcopy(good); gint["unit"] = 1
+    e = check(j("r7d.json", gint), tx, st, unit="1"); assert any("not exactly the minted unit" in x for x in e), e; n += 1
+    for k, ending in enumerate(["approx.", "Fig.", "No.", "J."]):
+        txa = j(f"tab{k}.md", f"B001  It ended {ending}\nB002  Smith at dawn.\nB003  More words\nB004  end of it.\n")
+        bad(f"r7e{k}.json", {"transcript_sha": "x", "unit": "U1", "segments": [
+            {"id": "S1", "beats": ["B001"], "panels": [{"id": "P1", "beats": ["B001"]}]},
+            {"id": "S2", "beats": ["B002", "B003", "B004"],
+             "panels": [{"id": "P2", "beats": ["B002"]}, {"id": "P3", "beats": ["B003"]}, {"id": "P4", "beats": ["B004"]}]}]},
+            "splits a sentence", txp=txa)
+    gev = _cp.deepcopy(good); gev["segments"][0]["evil"] = 1
+    bad("r7f.json", gev, "unknown segment keys")
+    gba = _cp.deepcopy(good); gba["segments"][0]["panels"][0]["balloons"] = 3
+    bad("r7g.json", gba, "unknown panel keys")
+    gex = _cp.deepcopy(good); gex["segments"][0]["consolidations"][0]["extra"] = 1
+    bad("r7h.json", gex, "unknown consolidation keys")
+    gnum = _cp.deepcopy(good); gnum["segments"][0]["id"] = 7
+    bad("r7i.json", gnum, "not a string id")
+    gpnum = _cp.deepcopy(good); gpnum["segments"][0]["panels"][0]["id"] = 7; gpnum["segments"][0]["consolidations"][0]["panel"] = 7
+    bad("r7j.json", gpnum, "not a string id")
+    bad("r7k.json", good, "standards group 'transcript'", stp=j("visonly.json", {"standards": {"visual": {"panels_per_page": 4}}}))
+    bad("r7l.json", good, "duplicate JSON keys", stp=j("dupstd.json", '{"standards": {"transcript": {"locked": true}, "visual": {"panels_per_page": 1, "panels_per_page": 4}, "structure": {"segmentation": "x"}}}'))
+    bad("r7m.json", good, "exactly once", stp=j("duplist.json", {"standards": {"transcript": {"locked": True}, "visual": [{"key": "panels_per_page", "value": 1}, {"key": "panels_per_page", "value": 4}], "structure": {"segmentation": "x"}}}))
     print(f"pdf_segment_check selftest PASS {n}/{n}")
 
 
