@@ -25,6 +25,10 @@ film_or_system: film
 skills_to_load: []
 standards_groups: ["structure"]
 instance_fill: ["scope.unit", "target_files=[unit-NN.json]", "may_create_paths=[/beats/*]", "source=[unit file @sha, TRANSCRIPT_LOCKED @sha]"]
+info_flow: "transcript"
+compartment: beat
+deliverables: [{kind: json_path, path: "<unit_json>#/beats/<i>", check: "check_all.py: beat has id+scene_id, EMPTY-PLAY ok"}, {kind: hq_note, path: "<inbox>", check: "test -f"}]
+hadi_verdict: false
 git_schema: {submit: {requires: [may_create_paths], refuses: [audio_or_visual_filled]}}  # empty beat containers only
 written_by: Ravi
 reviewed_by: ""
