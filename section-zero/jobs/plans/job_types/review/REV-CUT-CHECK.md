@@ -3,7 +3,7 @@ type_id: REV-CUT-CHECK
 title: "Check one stretch against the reference cut, side by side"
 group: review
 subgroup: cut
-version: 3
+version: 4
 status: draft-for-review
 kind: atomic
 children: []
@@ -24,10 +24,10 @@ review_method: "review_checks.py cut-check passes (pinned beat order, strictly i
 film_or_system: film
 skills_to_load: []
 standards_groups: ["visual", "structure"]
-instance_fill: ["scope.unit", "source=[UNIT-JSON DONE instance @live_sha, reference cut @reference_sha with reference_producer instance id, unit PDF @sha with pdf_producer instance id, maker runs]", "target_files=[<unit_dir>/cut_check_<live_sha>.md, plans/job_instances/<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "resolve={unit_dir, live_sha, reference_cut, reference_sha, reference_producer=producer instance id of the reference cut, pdf_producer=producer instance id of the approved unit PDF, beat_ids=csv of at most 4 pinned beat ids in span order, live_duration_s=pinned at mint from the UNIT-JSON instance, ref_duration_s=pinned at mint from the reference cut, maker_runs=csv pinned at mint, score_cap=79 pinned at mint from the UNIT-SCORE below-cut cap rule (no standard id carries the cap; the mint pin is its source), reviewer_run=filled at claim, lead_inbox}"]
+instance_fill: ["scope.unit", "source=[UNIT-JSON DONE instance @live_sha, reference cut @reference_sha with reference_producer instance id, unit PDF @sha with pdf_producer instance id, maker runs]", "target_files=[<unit_dir>/cut_check_<live_sha>.md, plans/job_instances/<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "resolve={unit=<scope.unit>, unit_dir, live_sha, reference_cut, reference_sha, reference_producer=producer instance id of the reference cut, pdf_producer=producer instance id of the approved unit PDF, beat_ids=csv of at most 4 pinned beat ids in span order, live_duration_s=pinned at mint from the UNIT-JSON instance, ref_duration_s=pinned at mint from the reference cut, maker_runs=csv pinned at mint, score_cap=79 type-fixed below-cut cap (cut-check refuses any other value; no standard id carries it), reviewer_run=filled at claim, lead_inbox}"]
 info_flow: "review"
 compartment: unit
-deliverables: [{"kind": "file", "path": "<unit_dir>/cut_check_<live_sha>.md", "check": "python3 plans/core/jobs/review_checks.py cut-check <unit_dir>/cut_check_<live_sha>.md --sha <live_sha> --reference-sha <reference_sha> --beats <beat_ids> --catalog plans/job_types --score-cap <score_cap> --reviewer-run <reviewer_run> --maker-runs <maker_runs> --live-duration-s <live_duration_s> --ref-duration-s <ref_duration_s>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require verdict,sha,gaps,result --words result:3 && python3 plans/core/jobs/asset_checks.py record-eq plans/hq/<lead_inbox>/<instance_id>-submit.md --equal 'sha=<live_sha>' && python3 plans/core/jobs/review_checks.py cut-note plans/hq/<lead_inbox>/<instance_id>-submit.md <unit_dir>/cut_check_<live_sha>.md"}]
+deliverables: [{"kind": "file", "path": "<unit_dir>/cut_check_<live_sha>.md", "check": "python3 plans/core/jobs/review_checks.py cut-check <unit_dir>/cut_check_<live_sha>.md --sha <live_sha> --reference-sha <reference_sha> --beats <beat_ids> --catalog plans/job_types --score-cap <score_cap> --reviewer-run <reviewer_run> --maker-runs <maker_runs> --live-duration-s <live_duration_s> --ref-duration-s <ref_duration_s> --reference-producer <reference_producer> --pdf-producer <pdf_producer> --instances-dir plans/job_instances --unit <unit>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require verdict,sha,gaps,result --words result:3 && python3 plans/core/jobs/asset_checks.py record-eq plans/hq/<lead_inbox>/<instance_id>-submit.md --equal 'sha=<live_sha>' && python3 plans/core/jobs/review_checks.py cut-note plans/hq/<lead_inbox>/<instance_id>-submit.md <unit_dir>/cut_check_<live_sha>.md"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -78,13 +78,13 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Claim commit touches the job file only; submit commit touches exactly `target_files` (job file and inbox note included); no JSON file is written, so no `target_paths` apply.
-- review_checks.py cut-check exit 0: beat lines in pinned order with strictly increasing timestamps inside the pinned durations, verdict agrees with the beat lines, one producing-type gap per below-cut beat, no duplicate wrong_cut, sha and reference_sha exact, reviewer not a maker
+- review_checks.py cut-check exit 0: strict verdict format (unknown/indented/contradictory lines refuse), 1..4 pinned beats, full-length sha/reference_sha, score_cap exactly the type-fixed 79, present positive duration pins with timestamps strictly inside them, beat lines in pinned order, verdict agrees with the beat lines, one atomic producing-type gap per below-cut beat (composite/reviewer-lane fixes refuse), wrong_cut never on every beat, reference/pdf producer instances verified DONE in the registry covering span and unit, reviewer not a maker (normalized compare)
 - below-cut carries exactly the pinned score_cap; at-parity carries none
-- submit note verdict and gaps equal the verdict file (cut-note), sha pinned, 3+ word result; presence-only note values never seal
+- submit note verdict, gaps and score_cap equal the verdict file (cut-note, strict known keys only, extra contradictory fields refuse), sha pinned, 3+ word result; presence-only note values never seal
 
 ## 5. Report + git stamp
 Subject: `<instance_id> cut checked`
-Trailers: `Job-Type: REV-CUT-CHECK@v3` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: REV-CUT-CHECK@v4` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

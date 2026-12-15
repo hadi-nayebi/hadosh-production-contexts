@@ -1,0 +1,104 @@
+[
+ {
+  "id": "UNIT-FINAL100",
+  "title": "Bring a stamped unit to a real 99, record Hadi's 100 and lock the unit",
+  "group": "json",
+  "sub": "hadi-gate",
+  "kind": "atomic",
+  "children": [],
+  "lane": "lead",
+  "tags": [
+   "json",
+   "unit",
+   "hadi",
+   "final",
+   "lock"
+  ],
+  "hadi": true,
+  "ready": "python3 plans/core/jobs/stamp_check.py ready-unit --unit-file <unit_file> --sha <sha> --stage 100 --score-file <unit_dir>/json_score_<sha>.md (--prev-unit-file <prev_unit_file> | --first-unit) --live-ref <live_ref> exits 0 (integer approval stage 80, not at 100, UNIT-SCORE >= 99 on this exact live sha, sha on the live branch, no stage-100 verdict on it, previous unit in story order approval stage exactly integer 100 unless first_unit (prev at 80 refuses at the lock gate)) AND `python3 plans/core/jobs/jobs.py children <stamp_instance> --all-done --expect-types UNIT-APPLY,UNIT-AUDIO-POLISH` exits 0 (every UNIT-APPLY from his notes and the UNIT-AUDIO-POLISH are DONE)",
+  "nopick": "either ready command exits non-zero (it names the reason); another instance holds this unit",
+  "inputs": [
+   "live unit file at the 40-hex live sha (UNIT-APPLY, UNIT-AUDIO-POLISH)",
+   "/unit/approval at stage 80 + its feedback file (UNIT-STAMP80)",
+   "json_score_<sha>.md >= 99 (UNIT-SCORE)",
+   "UNIT-APPLY and UNIT-AUDIO-POLISH instances under the stamp instance (jobs.py children)",
+   "previous unit file /unit/approval (its UNIT-STAMP80 or UNIT-FINAL100) or first_unit"
+  ],
+  "output": "a packet file and one new /unit/approval/log entry with his stage-100 verdict on the pre-stamp live sha; on FINAL /unit/approval stage 100 (integer), sha, score, hadi_ref and locked true",
+  "est": 7,
+  "review": "every deliverable check exits 0 (packet score pinned to the score file and 99 floor, submit note pinned to the stage-100 log entry, ready-unit reads prev-unit-file at stage 100); the reviewer opens the hadi_ref message and confirms his 100; review commit carries Hadi-Ref",
+  "fs": "film",
+  "std": [
+   "transcript",
+   "audio",
+   "visual",
+   "structure"
+  ],
+  "flow": "review",
+  "comp": "unit",
+  "fill": [
+   "scope.unit",
+   "resolve={prev_unit_file or first_unit, unit_file, unit_dir, sha = the 40-hex live-branch commit Hadi watches, taken before the stamp commit, live_ref, stamp_instance = the unit's DONE UNIT-STAMP80 instance with a STAMP entry, lead_inbox, instance_id, last_seen_sha=<stamp-80 sha from /unit/approval, never none at stage 100>, applied_note_count=<count of applied UNIT-APPLY notes, one packet change line each>}",
+   "source=[<unit_file> @<sha> (UNIT-APPLY|UNIT-AUDIO-POLISH), <unit_dir>/json_score_<sha>.md (UNIT-SCORE), children of <stamp_instance> (UNIT-APPLY, UNIT-AUDIO-POLISH), <prev_unit_file> (UNIT-STAMP80|UNIT-FINAL100) unless first_unit]",
+   "target_files=[plans/job_instances/<instance_id>.md, <unit_file>, <unit_dir>/HADI_PACKET_<instance_id>.md, <unit_dir>/HADI_FEEDBACK_<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "target_paths=[/unit/approval]",
+   "may_create_paths=[/unit/approval]"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "<unit_dir>/HADI_PACKET_<instance_id>.md",
+    "check": "python3 plans/core/jobs/stamp_check.py packet --file <unit_dir>/HADI_PACKET_<instance_id>.md --kind unit --sha <sha> --max-questions 2 --stage 100 --score-file <unit_dir>/json_score_<sha>.md --last-seen-sha <last_seen_sha> --expect-change-lines <applied_note_count>"
+   },
+   {
+    "kind": "json_path",
+    "path": "<unit_file>#/unit/approval",
+    "check": "python3 plans/core/jobs/stamp_check.py unit-approval --unit-file <unit_file> --sha <sha> --stage 100 --base-rev seal:<instance_id> --feedback <unit_dir>/HADI_FEEDBACK_<instance_id>.md --live-ref <live_ref>"
+   },
+   {
+    "kind": "file",
+    "path": "<unit_dir>/HADI_FEEDBACK_<instance_id>.md",
+    "check": "python3 plans/core/jobs/stamp_check.py feedback --file <unit_dir>/HADI_FEEDBACK_<instance_id>.md"
+   },
+   {
+    "kind": "file",
+    "path": "<unit_file>",
+    "check": "python3 plans/core/jobs/stamp_check.py trailer --base-rev seal:<instance_id> --file <unit_file>"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require verdict,sha,score,result --words result:3 && python3 plans/core/jobs/stamp_check.py unit-note --file plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --unit-file <unit_file> --sha <sha> --stage 100"
+   }
+  ],
+  "start": "After his 80 and every note applied, show Hadi the real 99 on the live link for his last 1%. On his 100 the unit is locked: later changes enter only as A/B variants. approval/sha is the pre-stamp live sha he watched. Before claiming, run both ready_when commands; non-zero \u2192 do not claim, the instance stays HELD with `held_on` = the line printed. The next unit's UNIT-STAMP80 and LIVE-PROMOTE read the lock through their own readiness; nothing is fired from here.",
+  "context": [
+   "/unit/approval/log and every feedback file it names",
+   "json_score_<sha>.md (>= 99)",
+   "UNIT-APPLY and UNIT-AUDIO-POLISH reports under the stamp instance",
+   "the injected standards groups"
+  ],
+  "steps": [
+   "Write the packet (sha, last_seen_sha = the stamp-80 sha, score exactly the json_score_<sha>.md score (>= 99, stamp_check packet --stage 100 --score-file pins it; a score-3 packet refuses), voice_note naming an existing non-empty .mp3, live link, one `- [S:<id>|none]` line per applied note, at most two `Q:`) and send the live link with the voice note (audio A1) (2 min); then move RUNNING \u2192 BLOCKED \u2192 HELD with `held_on: Hadi verdict on <sha>` and `held_since` stamped, and commit the packet with a BLOCKED note. The wait is HELD, never RUNNING: it leaves the kill clock (queue-measured `held_minutes`), 0 own minutes.",
+   "On his answer: HELD \u2192 CLAIMABLE \u2192 the same lead re-claims the same instance (new kill_at). Append one /unit/approval/log entry {sha, stage 100, score, verdict FINAL|REJECT, hadi_ref, feedback, at}; on FINAL set stage 100 (integer), sha, score, hadi_ref and locked true (JSON boolean) (2 min).",
+   "Write the feedback file: header equal to the entry and his exact words (1 min)."
+  ],
+  "done_scope": "Commit touches exactly `target_files` plus create-only inbox notes; in the unit file only /unit/approval changes (diff-scope inside stamp_check unit-approval), where keys may be created.",
+  "done": [
+   "packet on this sha: score == json_score_<sha>.md score and >= 99, existing non-empty .mp3 voice note, real-host live link (stamp_check packet --stage 100 --score-file)",
+   "the seal adds exactly one log entry: this sha, integer stage 100, FINAL with score 100 or REJECT below 100, a new message-id hadi_ref; base stage was integer 80; FINAL mirrors stage 100/sha/score/hadi_ref with locked exactly true (100.0, 1 and \"true\" refused); REJECT leaves the mirror unchanged; nothing outside /unit/approval changed; sha on the live branch (stamp_check unit-approval)",
+   "feedback header equals the entry; his exact words quoted (stamp_check feedback)",
+   "seal commit carries Hadi-Ref equal to the entry (stamp_check trailer)",
+   "submit note verdict/sha/score exactly one line each and equal to the stage-100 /unit/approval/log entry for this sha (stamp_check unit-note; a note announcing a lock that never happened refuses)"
+  ],
+  "stamp": "Hadi final unit JSON",
+  "report": "seal commit adds trailer `Hadi-Ref: <hadi_ref>` equal to the recorded verdict (checked by stamp_check trailer); the review commit carries the same trailer (commit_check, hadi_verdict).",
+  "fail": [
+   "Hadi does not answer: the instance stays HELD on his verdict; the kill clock does not run.",
+   "Hadi below 100: the REJECT entry and itemised feedback are the sealed outcome; stage stays 80; OPS-INSTANCE-CREATE mints one UNIT-APPLY per item with parent_instance = this instance, then UNIT-SCORE and a new UNIT-FINAL100 instance through readiness.",
+   "Lock enforcement: `stamp_check.py lock-guard BEFORE AFTER` refuses any change to a locked unit outside /unit/approval/log and /unit/variants (selftested); wiring it into commit_check for every commit is owed (Ravi). Until wired, the lock is checked by the reviewer of every later commit on that unit file, and LIVE-PROMOTE treats a lock-guard refusal as BLOCKED.",
+   "hadi_ref is format-checked (stamp_check) and must agree across the record, the feedback header and the seal trailer; no git-side store of Hadi's messages exists, so the non-maker reviewer opens that message id in the chat transcript and confirms the score before DONE."
+  ],
+  "version": 5
+ }
+]

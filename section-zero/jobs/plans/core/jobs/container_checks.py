@@ -144,7 +144,7 @@ def video_root(f, std):
 def unit_empty(f, uid, title):
     d, errs = load(f), []
     if d.get('schema') != SCHEMA: errs.append(f'schema {d.get("schema")!r} != {SCHEMA}')
-    extra = set(d) - {'schema', 'unit', '_readme'}
+    extra = set(d) - {'schema', 'unit'}  # UNIT-CREATE r5: _readme arbitrary text passed a no-other-keys claim
     if extra: errs.append(f'top-level keys not allowed {sorted(extra)}')
     u = d.get('unit')
     if not isinstance(u, dict): return errs + ['no /unit object']
@@ -162,8 +162,12 @@ def read_list(p):
     return [l.strip() for l in open(p) if l.strip()]
 
 
-def pointer(video, uid, inc, order, before=None):
+def pointer(video, uid, inc, order, before=None, unit_file=None):
     d, errs = load(video), []
+    # UNIT-CREATE r5: a pointer to elsewhere/evil.json passed; the include
+    # must equal the created unit_file the checker is handed.
+    if unit_file is not None and inc != unit_file:
+        errs.append(f'pointer include {inc!r} != created unit_file {unit_file!r}')
     units = (d.get('video') or {}).get('units')
     if not isinstance(units, list): return ['/video/units is not a list']
     ids, incs = [], []
@@ -372,10 +376,54 @@ def empty_play(f, std, player=None):
     return [] if r.returncode == 0 else ['empty-play failed']
 
 
+def unit_list_provenance(list_file, prov_file, index, unit_id, source_paths):
+    """UNIT-CREATE r5: the provenance bash proved a file exists at a hash,
+    not that it is a locked transcript named in source, and duplicate unit
+    ids passed. Ids unique, provenance ids == list in order, each path
+    repo-relative and in the mint source set, blob sha recomputed."""
+    errs = []
+    ids = read_list(list_file)
+    dup = sorted({x for x in ids if ids.count(x) > 1})
+    if dup: errs.append(f'duplicate unit ids in locked list {dup}')
+    lines = [l for l in open(prov_file, encoding='utf-8') if l.strip()]
+    prov_ids = []
+    source = set(source_paths or [])
+    if not source:
+        errs.append('no locked transcript source paths pinned (--source-paths required)')
+    for line in lines:
+        parts = line.split()
+        if len(parts) != 2 or '@' not in parts[1]:
+            errs.append(f'provenance line {line.strip()!r} is not "<unit_id> <path>@<blob_sha>"'); continue
+        uid, ref = parts
+        path, _, sha = ref.rpartition('@')
+        prov_ids.append(uid)
+        if os.path.isabs(path) or '..' in path.split('/'):
+            errs.append(f'provenance path {path!r} is not repo-relative')
+            continue
+        if path not in source:
+            errs.append(f'provenance path {path!r} is not a locked transcript named in source {sorted(source)}')
+            continue
+        if not os.path.isfile(path):
+            errs.append(f'provenance path {path!r} does not exist')
+        elif _blob_sha(path) != sha:
+            errs.append(f'provenance blob sha for {path} does not recompute')
+    if prov_ids != ids:
+        errs.append(f'provenance ids {prov_ids} != locked list ids {ids} in order')
+    try:
+        idx = int(index)
+    except (TypeError, ValueError):
+        idx = -1
+    if not (0 <= idx < len(ids)) or ids[idx] != unit_id:
+        errs.append(f'locked list index {index} is not unit {unit_id!r}')
+    return errs
+
 def note(f, iid, keys=(), expect=()):
     if not os.path.exists(f) or os.path.getsize(f) == 0: return [f'note {f} missing or empty']
     t = open(f, encoding='utf-8').read(); errs = []
     if iid not in t: errs.append(f'note does not name {iid}')
+    for k in list(keys) + [kv.split('=', 1)[0] for kv in expect]:
+        if len(re.findall(rf'^{re.escape(k)}:', t, re.M)) > 1:
+            errs.append(f'note duplicate `{k}:` lines (last-wins hides the first)')
     for k in keys:
         m = re.search(rf'^{re.escape(k)}:[ \t]*(\S.*)$', t, re.M)
         if not m: errs.append(f'note has no non-empty `{k}:` line')
@@ -523,6 +571,24 @@ def selftest():
     ok += bad(pointer, J('p3.json', {'video': {'units': [{'id': 'u-2', 'include': 'u-2.json'}, {'id': 'u-1', 'include': 'u-1.json'}]}}), 'u-2', 'u-2.json', order)  # order
     ok += bad(pointer, J('p4.json', {'schema': SCHEMA, 'video': {'units': [{'id': 'u-2', 'include': 'u-2.json'}, {'id': 'u-3', 'include': 'u-3.json'}], 'standards': {}, 'music': None}}), 'u-2', 'u-2.json', order, vb)  # u-1 dropped
     ok += good(no_pointer, vb, 'u-2'); ok += bad(no_pointer, va, 'u-2')
+    # UNIT-CREATE r5 plants
+    ok += bad(unit_empty, J('ur.json', {'schema': SCHEMA, '_readme': 'arbitrary text',
+              'unit': {'id': 'u-1', 'title': 'One', 'scenes': [], 'beats': []}}), 'u-1', 'One')
+    ok += bad(pointer, J('pe.json', {'video': {'units': [{'id': 'u-2', 'include': 'elsewhere/evil.json'}]}}),
+              'u-2', 'elsewhere/evil.json', order, None, 'u-2.json')
+    ok += good(pointer, va, 'u-2', 'u-2.json', order, vb, 'u-2.json')
+    tx1 = os.path.join(d, 'TRANSCRIPT_LOCKED.md'); open(tx1, 'w').write('locked one\n')
+    lst = os.path.join(d, 'units.txt'); open(lst, 'w').write('u-1\nu-2\n')
+    prov = os.path.join(d, 'prov.txt')
+    open(prov, 'w').write(f'u-1 {tx1}@{_blob_sha(tx1)}\nu-2 {tx1}@{_blob_sha(tx1)}\n')
+    # absolute path + not in source set refuses even at correct hash
+    ok += bad(unit_list_provenance, lst, prov, '0', 'u-1', [tx1])
+    _cwd = os.getcwd(); os.chdir(d); rel = 'TRANSCRIPT_LOCKED.md'
+    open(prov, 'w').write(f'u-1 {rel}@{_blob_sha(tx1)}\nu-2 {rel}@{_blob_sha(tx1)}\n')
+    ok += good(unit_list_provenance, lst, prov, '1', 'u-2', [rel])
+    open(lst, 'w').write('u-1\nu-1\n')
+    open(prov, 'w').write(f'u-1 {rel}@{_blob_sha(tx1)}\nu-1 {rel}@{_blob_sha(tx1)}\n')
+    ok += bad(unit_list_provenance, lst, prov, '0', 'u-1', [rel]); os.chdir(_cwd)
     # BEAT-CREATE r1 plants
     md = os.path.join(d, 'T.md'); open(md, 'w').write('# t\n\n| beat | narration |\n|---|---|\n| b1 | one |\n| b2 | two |\n\nafter\n')
     assert beat_map(md) == ['b1', 'b2']; ok += 1
@@ -650,7 +716,8 @@ def main(a):
         if c == 'selftest': selftest(); return 0
         if c == 'video-root': e = video_root(a[1], arg(a, '--standards'))
         elif c == 'unit-empty': e = unit_empty(a[1], arg(a, '--id'), arg(a, '--title'))
-        elif c == 'pointer': e = pointer(a[1], arg(a, '--id'), arg(a, '--include'), arg(a, '--order'), arg(a, '--before'))
+        elif c == 'pointer': e = pointer(a[1], arg(a, '--id'), arg(a, '--include'), arg(a, '--order'), arg(a, '--before'), arg(a, '--unit-file'))
+        elif c == 'unit-list-provenance': e = unit_list_provenance(a[1], arg(a, '--provenance'), arg(a, '--index'), arg(a, '--unit-id'), [x for x in (arg(a, '--source-paths', '') or '').split(',') if x])
         elif c == 'no-pointer': e = no_pointer(a[1], arg(a, '--id'))
         elif c == 'beats-empty': e = beats_empty(a[1], arg(a, '--transcript'), arg(a, '--before'), arg(a, '--unit-id'), arg(a, '--transcript-sha'))
         elif c == 'beat-map':

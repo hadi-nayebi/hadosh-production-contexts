@@ -225,7 +225,7 @@ def cmd_feedback(path, expect=None, kind=None):
     return 0
 
 
-def cmd_packet(path, kind, sha, maxq, stage=None, score_file=None, stamps=None):
+def cmd_packet(path, kind, sha, maxq, stage=None, score_file=None, stamps=None, last_seen_sha=None, expect_change_lines=None):
     where = f"packet {os.path.basename(path)}"
     need(os.path.isfile(path), f"{where}: missing")
     text = open(path).read()
@@ -240,6 +240,10 @@ def cmd_packet(path, kind, sha, maxq, stage=None, score_file=None, stamps=None):
     ls = h.get("last_seen_sha", "")
     need(ls == "none" or SHA_RE[kind].match(ls), f"{where}: last_seen_sha {ls!r} not a full {kind} sha or 'none'")
     need(ls != sha, f"{where}: last_seen_sha equals sha (nothing changed)")
+    if stage == 100:
+        need(ls != "none", f"{where}: last_seen_sha none at stage 100 (Hadi saw the stamp-80 sha)")
+    if last_seen_sha is not None:
+        need(ls == last_seen_sha, f"{where}: last_seen_sha {ls!r} != pinned stamp-80 sha {last_seen_sha!r}")
     if stamps is not None:
         # PDF-STAMP80 r4/r5: invented last_seen_sha c*64 passed exit 0; it was
         # format-only. Bind it to the record: the newest STAMPS row before
@@ -261,8 +265,9 @@ def cmd_packet(path, kind, sha, maxq, stage=None, score_file=None, stamps=None):
         if kind == "unit":
             need(os.path.basename(score_file) == f"json_score_{sha}.md",
                  f"{where}: score file is not json_score_{sha}.md")
-        m = re.search(r"^score: (\d{1,3})$", open(score_file).read(), re.M)
-        need(m, f"{where}: score file has no `score: N` line")
+        scores = re.findall(r"^score: (\d{1,3})$", open(score_file).read(), re.M)
+        need(len(scores) == 1, f"{where}: score file has {len(scores)} score: lines, want exactly 1")
+        m = re.match(r"(\d{1,3})", scores[0])
         floor = 80 if stage == 80 else 99
         need(int(m.group(1)) >= floor, f"{where}: score file score {m.group(1)} < stage-{stage} floor {floor}")
         need(int(h["score"]) == int(m.group(1)),
@@ -299,6 +304,9 @@ def cmd_packet(path, kind, sha, maxq, stage=None, score_file=None, stamps=None):
         need(exists(link), f"{where}: link {link!r} is not an existing file")
     ch = [ln for ln in text.splitlines() if ln.startswith("- ")]
     need(ch, f"{where}: no change lines")
+    if expect_change_lines is not None:
+        need(len(ch) == expect_change_lines,
+             f"{where}: {len(ch)} change lines != applied-note count {expect_change_lines}")
     for c in ch:
         need(ITEM_RE.match(c), f"{where}: change line without [S:<id>|none] tag: {c[:60]!r}")
     q = [ln for ln in text.splitlines() if ln.startswith("Q: ")]
@@ -341,9 +349,10 @@ def cmd_ready_unit(a):
     need(SHA_RE["unit"].match(a.sha), f"ready-unit: sha {a.sha!r} not a full 40-hex git sha")
     need(os.path.basename(a.score_file) == f"json_score_{a.sha}.md", f"ready-unit: score file is not json_score_{a.sha}.md")
     need(os.path.isfile(a.score_file), "ready-unit: score file missing")
-    m = re.search(r"^score: (\d{1,3})$", open(a.score_file).read(), re.M)
+    scores = re.findall(r"^score: (\d{1,3})$", open(a.score_file).read(), re.M)
+    need(len(scores) == 1, f"ready-unit: score file has {len(scores)} score: lines, want exactly 1")
     floor = 80 if a.stage == 80 else 99
-    need(m and int(m.group(1)) >= floor, f"ready-unit: score {m and m.group(1)!r} < {floor}")
+    need(int(scores[0]) >= floor, f"ready-unit: score {scores[0]!r} < {floor}")
     ap = approval_of(a.unit_file)
     need(ap.get("stage") != 100, "ready-unit: unit already at stage 100")
     need(not any(e.get("sha") == a.sha and e.get("stage") == a.stage for e in ap.get("log", [])), f"ready-unit: sha already judged at stage {a.stage}")
@@ -357,7 +366,10 @@ def cmd_ready_unit(a):
     if not a.first_unit:
         need(a.prev_unit_file, "ready-unit: --prev-unit-file or --first-unit required (both stages)")
         ps = approval_of(a.prev_unit_file).get("stage")
-        need(is_int(ps) and ps >= 80, f"ready-unit: previous unit approval stage {ps!r} < 80")
+        if a.stage == 100:
+            need(is_int(ps) and ps == 100, f"ready-unit: previous unit approval stage {ps!r} is not int 100 (story order at the lock gate)")
+        else:
+            need(is_int(ps) and ps >= 80, f"ready-unit: previous unit approval stage {ps!r} < 80")
     if a.live_ref:
         top = repo_of(a.unit_file)
         need(git(["merge-base", "--is-ancestor", a.sha, a.live_ref], top).returncode == 0, f"ready-unit: {a.sha} is not on {a.live_ref}")
@@ -754,6 +766,18 @@ def selftest():
         W("u/HADI_PACKET.md", f"sha: {GU}\nlast_seen_sha: none\nscore: 84\nvoice_note: voice/x.mp3\nlive_ref: muse/section-zero-polish\nlink: https://github.com/x/y/blob/muse/section-zero-polish/player\n- [S:V7] grid fixed\n")
         run(["packet", "--file", pk, "--kind", "unit", "--sha", GU, "--max-questions", "2", "--stage", "80", "--score-file", sc84], 0)
         run(["packet", "--file", pk, "--kind", "unit", "--sha", GU, "--max-questions", "2", "--stage", "100", "--score-file", sc84], 1)  # 84 < 99 floor
+        # UNIT-FINAL100 r4: last_seen none / unbound, change-line count, dup score file
+        sc99 = W(f"u/json_score_{GU}.md", "score: 99\n")
+        W("u/HADI_PACKET.md", f"sha: {GU}\nlast_seen_sha: none\nscore: 99\nvoice_note: voice/x.mp3\nlive_ref: muse/section-zero-polish\nlink: https://github.com/x/y/blob/muse/section-zero-polish/player\n- [S:none] x\n")
+        run(["packet", "--file", pk, "--kind", "unit", "--sha", GU, "--max-questions", "2", "--stage", "100",
+             "--score-file", sc99, "--last-seen-sha", "e"*40, "--expect-change-lines", "3"], 1)
+        W("u/HADI_PACKET.md", f"sha: {GU}\nlast_seen_sha: {'e'*40}\nscore: 99\nvoice_note: voice/x.mp3\nlive_ref: muse/section-zero-polish\nlink: https://github.com/x/y/blob/muse/section-zero-polish/player\n- [S:V7] a fixed\n- [S:V8] b fixed\n- [S:none] c noted\n")
+        run(["packet", "--file", pk, "--kind", "unit", "--sha", GU, "--max-questions", "2", "--stage", "100",
+             "--score-file", sc99, "--last-seen-sha", "e"*40, "--expect-change-lines", "3"], 0)
+        W(f"u/json_score_{GU}.md", "score: 99\nscore: 3\n")
+        run(["packet", "--file", pk, "--kind", "unit", "--sha", GU, "--max-questions", "2", "--stage", "100",
+             "--score-file", sc99, "--last-seen-sha", "e"*40, "--expect-change-lines", "3"], 1)  # dup score lines
+        W(f"u/json_score_{GU}.md", "score: 84\n")
         W("u/HADI_PACKET.md", f"sha: {GU}\nlast_seen_sha: none\nscore: 84\nvoice_note: voice/missing.mp3\nlive_ref: muse/section-zero-polish\nlink: https://github.com/x/y/blob/muse/section-zero-polish/player\n- [S:V7] grid fixed\n")
         run(["packet", "--file", pk, "--kind", "unit", "--sha", GU, "--max-questions", "2", "--stage", "80", "--score-file", sc84], 1)  # mp3 must exist
         # shared-copy
@@ -816,6 +840,8 @@ def selftest():
         W("j/prev.json", {"unit": {"approval": {"stage": 0}}})
         run(ru100 + ["--prev-unit-file", os.path.join(T, "j/prev.json")], 1)              # prev unstamped
         W("j/prev.json", {"unit": {"approval": {"stage": 80}}})
+        run(ru100 + ["--prev-unit-file", os.path.join(T, "j/prev.json")], 1)              # prev only 80 at lock gate (r4)
+        W("j/prev.json", {"unit": {"approval": {"stage": 100}}})
         run(ru100 + ["--prev-unit-file", os.path.join(T, "j/prev.json")], 0)
         # UNIT-STAMP80/FINAL100 r3 d5 planted: note deadbeef/999 vs log entry
         W("j/unit.json", {"unit": {"approval": {"stage": 80, "sha": G1, "score": 84, "hadi_ref": ref, "log": [ent]}}})
@@ -879,7 +905,8 @@ def main(argv):
     x = s.add_parser("packet"); x.add_argument("--file", required=True); x.add_argument("--kind", choices=["pdf", "unit"], required=True)
     x.add_argument("--sha", required=True); x.add_argument("--max-questions", type=int, required=True)
     x.add_argument("--stage", type=int, choices=[80, 100]); x.add_argument("--score-file")
-    x.add_argument("--stamps")
+    x.add_argument("--stamps"); x.add_argument("--last-seen-sha")
+    x.add_argument("--expect-change-lines", type=int)
     x = s.add_parser("unit-note"); x.add_argument("--file", required=True); x.add_argument("--instance", required=True)
     x.add_argument("--unit-file", required=True); x.add_argument("--sha", required=True)
     x.add_argument("--stage", type=int, choices=[80, 100], required=True)
@@ -903,7 +930,7 @@ def main(argv):
         if a.cmd == "pdf-row": return cmd_pdf_row(a)
         if a.cmd == "unit-approval": return cmd_unit_approval(a)
         if a.cmd == "feedback": return cmd_feedback(a.file)
-        if a.cmd == "packet": return cmd_packet(a.file, a.kind, a.sha, a.max_questions, a.stage, a.score_file, a.stamps)
+        if a.cmd == "packet": return cmd_packet(a.file, a.kind, a.sha, a.max_questions, a.stage, a.score_file, a.stamps, a.last_seen_sha, a.expect_change_lines)
         if a.cmd == "unit-note": return cmd_unit_note(a.file, a.instance, a.unit_file, a.sha, a.stage)
         if a.cmd == "pdf-note": return cmd_pdf_note(a.file, a.instance, a.stamps, a.sha, a.stage, a.pack_file_name)
         if a.cmd == "trailer": return cmd_trailer(a)

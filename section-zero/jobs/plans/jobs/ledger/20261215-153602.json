@@ -1,0 +1,233 @@
+[
+ {
+  "job_id": "FIX-1532q",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1532q.md",
+   "core/jobs/review_checks.py",
+   "job_types/_claims/locks/REV-CUT-CHECK.fix.v3.lock",
+   "job_types/_writer/specs_ravi_revcut_fix4.json",
+   "job_types/review/REV-CUT-CHECK.md",
+   "jobs/ctx/FIX-1532q.md"
+  ],
+  "deletes": [],
+  "lines_added": 576,
+  "lines_removed": 57,
+  "beat_bytes": {
+   "FIX-1532q.md": [
+    0,
+    504
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "REV-CUT-CHECK v4 fix: score_cap type-fixed 79, full shas, timestamps strictly inside durations, 1..4 beats + positive duration pins, wrong_cut not all beats, atomic producing gap fixes, normalized maker compare, strict verdict/note format, producer instances verified DONE covering span/unit, cut-note binds score_cap (Noema r4); review_checks selftest 70/70",
+  "enqueued_at": 1797366769.4182727
+ },
+ {
+  "job_id": "FIX-1532b",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1532b.md",
+   "core/jobs/scene_check.py",
+   "job_types/_claims/locks/SCENE-FILL.fix.v4.lock",
+   "job_types/_writer/specs_ravi_scenefill_fix2_1533.json",
+   "job_types/json/SCENE-FILL.md",
+   "jobs/ctx/FIX-1532b.md"
+  ],
+  "deletes": [],
+  "lines_added": 246,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "FIX-1532b.md": [
+    0,
+    429
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "SCENE-FILL v5 fix: beat_ids named in output/step 3, scene-note not range/registry proof, scene_check.py landed with planted tests (noncontiguous b1,b3 + unregistered background refuse, selftest 9/9), HELD until SCHEMA-CHANGE adopts it",
+  "enqueued_at": 1797366791.7232754
+ },
+ {
+  "job_id": "FIX-1533m",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1533m.md",
+   "core/jobs/review_checks.py",
+   "job_types/_claims/locks/SCHEMA-DIAGNOSE.fix.v4.lock",
+   "job_types/_writer/specs_ravi_schemadiagnose_fix3.json",
+   "job_types/json/SCHEMA-DIAGNOSE.md",
+   "jobs/ctx/FIX-1533m.md"
+  ],
+  "deletes": [],
+  "lines_added": 100,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "FIX-1533m.md": [
+    0,
+    314
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "SCHEMA-DIAGNOSE v5 fix: diagnosis bound to mint pins, fixture/touched/verdict proven, reproduce run, note verdict bound",
+  "enqueued_at": 1797366812.3183813
+ },
+ {
+  "job_id": "FIX-1534x",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1534x.md",
+   "core/jobs/review_checks.py",
+   "job_types/_claims/locks/REV-ROW.fix.v3.lock",
+   "job_types/_writer/specs_ravi_revrow_fix1_r4.json",
+   "job_types/review/REV-ROW.md",
+   "jobs/ctx/FIX-1534x.md"
+  ],
+  "deletes": [],
+  "lines_added": 99,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "FIX-1534x.md": [
+    0,
+    517
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "REV-ROW v4 fix: count/sha bounds, provenance join, defect-per-failure, dup note keys (Noema r4)",
+  "enqueued_at": 1797366868.8776484
+ },
+ {
+  "job_id": "FIX-1534q",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1534q.md",
+   "core/jobs/review_checks.py",
+   "job_types/_claims/locks/REV-FRAME-PROOF.fix.v3.lock",
+   "job_types/_writer/specs_ravi_revframe_fix4.json",
+   "job_types/review/REV-FRAME-PROOF.md",
+   "jobs/ctx/FIX-1534q.md"
+  ],
+  "deletes": [],
+  "lines_added": 122,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "FIX-1534q.md": [
+    0,
+    367
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "REV-FRAME-PROOF v4 fix: threshold/panel_min/image_min_std sane ranges bound to standards file, extract_cmd extraction argv with producer_kind, proof/frame filename clip_sha12 bound (Noema r3); review_checks selftest 95/95",
+  "enqueued_at": 1797366875.5465996
+ },
+ {
+  "job_id": "TLDR-1522a",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1522a.md",
+   "hq/inbox_ravi/r-832.md",
+   "job_types/_claims/locks/ASSET-PACK-REVIEW.review.v4.lock",
+   "job_types/_claims/locks/DATA-FIND.review.v5.lock",
+   "job_types/_claims/locks/FINAL-CAPTURE.review.v6.lock",
+   "job_types/_claims/locks/IMG-EDIT.review.v5.lock",
+   "job_types/_claims/locks/OPS-LIAISON-SWEEP.review.v5.lock",
+   "job_types/_claims/locks/OPS-SELF-MAINT.review.v5.lock",
+   "job_types/_claims/locks/OPS-TLDR.review.v6.lock",
+   "job_types/_claims/locks/PDF-APPLY.review.v6.lock",
+   "job_types/_claims/locks/REV-PHONE-WATCH.review.v5.lock",
+   "job_types/_claims/locks/SCHEMA-CHANGE.review.v6.lock",
+   "job_types/_claims/locks/UNIT-AUDIO-POLISH.review.v5.lock",
+   "job_types/_claims/locks/UNIT-SYNC-PDF.review.v5.lock",
+   "job_types/_claims/locks/VID-FIND.review.v6.lock",
+   "job_types/_reviews/ASSET-PACK-REVIEW-ravi-r5.md",
+   "job_types/_reviews/DATA-FIND-ravi-r5.md",
+   "job_types/_reviews/FINAL-CAPTURE-ravi-r6.md",
+   "job_types/_reviews/IMG-EDIT-ravi-r5.md",
+   "job_types/_reviews/OPS-LIAISON-SWEEP-ravi-r5.md",
+   "job_types/_reviews/OPS-SELF-MAINT-ravi-r5.md",
+   "job_types/_reviews/OPS-TLDR-ravi-r5.md",
+   "job_types/_reviews/PDF-APPLY-ravi-r6.md",
+   "job_types/_reviews/REV-PHONE-WATCH-ravi-r5.md",
+   "job_types/_reviews/SCHEMA-CHANGE-ravi-r6.md",
+   "job_types/_reviews/UNIT-AUDIO-POLISH-ravi-r5.md",
+   "job_types/_reviews/UNIT-SYNC-PDF-ravi-r5.md",
+   "job_types/_reviews/VID-FIND-ravi-r6.md",
+   "jobs/ctx/TLDR-1522a.md"
+  ],
+  "deletes": [],
+  "lines_added": 424,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "TLDR-1522a.md": [
+    0,
+    228
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "13 Noema re-reviews 6 accept 7 change + r-832",
+  "enqueued_at": 1797366891.3942826
+ },
+ {
+  "job_id": "FIX-1535b",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1535b.md",
+   "core/jobs/container_checks.py",
+   "job_types/_claims/locks/UNIT-CREATE.fix.v6.lock",
+   "job_types/_writer/specs_ravi_unitcreate_fix2_1535.json",
+   "job_types/json/UNIT-CREATE.md",
+   "jobs/ctx/FIX-1535b.md"
+  ],
+  "deletes": [],
+  "lines_added": 220,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "FIX-1535b.md": [
+    0,
+    466
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "UNIT-CREATE v7 fix: pointer include tied to unit_file (--unit-file), unit-list-provenance refuses duplicate ids and non-source/absolute paths at recomputed blob sha, note player bound to empty-play --player, _readme refused in unit-empty (container_checks selftest 81/81)",
+  "enqueued_at": 1797366915.1387966
+ },
+ {
+  "job_id": "FIX-1535m",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1535m.md",
+   "core/jobs/stamp_check.py",
+   "job_types/_claims/locks/UNIT-FINAL100.fix.v4.lock",
+   "job_types/_writer/specs_ravi_unitfinal100_fix3.json",
+   "job_types/json/UNIT-FINAL100.md",
+   "jobs/ctx/FIX-1535m.md"
+  ],
+  "deletes": [],
+  "lines_added": 165,
+  "lines_removed": 13,
+  "beat_bytes": {
+   "FIX-1535m.md": [
+    0,
+    321
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "UNIT-FINAL100 v5 fix: prev stage exactly 100, packet last_seen/change-lines bound, dup score refused, job file in target_files",
+  "enqueued_at": 1797366924.2478623
+ }
+]

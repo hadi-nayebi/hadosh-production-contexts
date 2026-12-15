@@ -1,0 +1,72 @@
+[
+ {
+  "id": "SCHEMA-DIAGNOSE",
+  "title": "Name the exact schema gap behind a checker refusal or a missing field",
+  "group": "json",
+  "sub": "schema",
+  "kind": "atomic",
+  "children": [],
+  "lane": "lead",
+  "tags": [
+   "json",
+   "schema",
+   "diagnose"
+  ],
+  "ready": "a concrete symptom exists: a checker refusal, a field a type needs that the schema lacks, or two types disagreeing on one path",
+  "nopick": "no named symptom (speculative schema work); the fix is already diagnosed (that is SCHEMA-CHANGE)",
+  "inputs": [
+   "the symptom verbatim (refusal text / missing path / disagreeing types)",
+   "compartments schema + checker source @sha",
+   "the type files that touch the path"
+  ],
+  "output": "one diagnosis note: exact step and cause, the smallest schema change that makes the symptom impossible, every type/file it touches, and what stays unchanged",
+  "est": 10,
+  "review": "a non-maker reproduces the symptom from the note alone and confirms the proposed change is the smallest one that removes it",
+  "fs": "system",
+  "std": [
+   "structure"
+  ],
+  "flow": "review",
+  "comp": "none",
+  "fill": [
+   "source=[symptom, checker source @sha, touching type files @sha]",
+   "target_files=[plans/hq/schema/<instance_id>-diagnosis.md, plans/job_instances/<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "target_paths=[] (empty by design: no schema or JSON file changes)",
+   "resolve={lead_inbox, reproduce_cmd=exact command that reproduces the symptom, fixture=path of the fixture it runs on, expected_refusal=exact refusal text expected, head_sha=full 40-hex fresh head sha pinned at mint (diagnosis head-sha: line must equal it); reproduce_cmd/expected_refusal contain no single quote}"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "plans/hq/schema/<instance_id>-diagnosis.md",
+    "check": "python3 plans/core/jobs/review_checks.py schema-diagnosis plans/hq/schema/<instance_id>-diagnosis.md --head-sha <head_sha> --reproduce-cmd '<reproduce_cmd>' --fixture <fixture> --expected-refusal '<expected_refusal>' --catalog plans/job_types --run-reproduce"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "bash -c \"python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require diagnosis,verdict,result --words result:3 && python3 plans/core/jobs/asset_checks.py record-eq plans/hq/<lead_inbox>/<instance_id>-submit.md --equal 'diagnosis=plans/hq/schema/<instance_id>-diagnosis.md' && python3 plans/core/jobs/review_checks.py schema-note plans/hq/<lead_inbox>/<instance_id>-submit.md plans/hq/schema/<instance_id>-diagnosis.md\""
+   }
+  ],
+  "start": "Diagnose before fixing: this job changes no schema and no JSON. Its output is the input SCHEMA-CHANGE is minted from.",
+  "context": [
+   "the checker code path that produced the symptom",
+   "every type whose deliverables name the path"
+  ],
+  "steps": [
+   "Record head_sha; reproduce the symptom with <reproduce_cmd> on <fixture>, capturing the exact refusal text against <expected_refusal>; write symptom:, reproduce-cmd:, fixture:, expected-refusal: and head-sha: lines in the diagnosis (2 min).",
+   "Trace to the exact step/field against standards S1/S3; name the cause in one non-empty cause: line (2 min).",
+   "Write smallest-change:, touched: (comma-separated catalog type ids), planted-test: and verdict: schema-change|type-fix|no-change lines, with numeric instance-count: and cost: feeding SCHEMA-CHANGE (3 min).",
+   "Run the checks; hand to the lead with a structured note naming the diagnosis path and verdict (1 min)."
+  ],
+  "done": [
+   "schema-diagnosis exit 0 with mint pins: head-sha/reproduce-cmd/fixture/expected-refusal equal resolve, head-sha full 40-hex, fixture exists, touched are catalog types, verdict line present, instance-count/cost positive, --run-reproduce exits non-zero with expected-refusal in output; banana pins refuse",
+   "submit note verdict equals diagnosis verdict (schema-note), names instance and diagnosis path with a 3+ word result; whitespace-only refused",
+   "instance count and cost feed SCHEMA-CHANGE ready_when"
+  ],
+  "stamp": "schema diagnosed",
+  "fail": [
+   "cause is in a type, not the schema: say so; the fix is a type edit, no SCHEMA-CHANGE minted."
+  ],
+  "version": 5,
+  "done_scope": "Claim commit touches the job file only; submit commit touches exactly `target_files` (job file and inbox note included); no schema or JSON file is written and `target_paths` is empty by design."
+ }
+]
