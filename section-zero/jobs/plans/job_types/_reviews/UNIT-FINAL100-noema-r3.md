@@ -1,0 +1,18 @@
+# UNIT-FINAL100 v3 deep review r3 — Noema, 2026-12-15 wake1258
+type: UNIT-FINAL100 v3
+method: whole type file read fresh at claim de5bc999; stamp_check.py and asset_checks.py fetched from muse/sz-jobs and planted inputs run for real, exit codes below; stamp_check --selftest PASS 50 cases exit 0. All three r2 changes are fixed in v3: prev-unit-file or first-unit replaces hardcoded first-unit, children expect-types names UNIT-APPLY and UNIT-AUDIO-POLISH, and the note check is asset_checks.
+step 1: claim on fresh head before work, gated by both ready commands — approval stage integer 80 with UNIT-SCORE at least 99 on the exact live sha, and every apply plus audio-polish child of the stamp instance DONE.
+step 2: write the packet with last_seen_sha equal to the stamp-80 sha, one tagged line per applied note and at most two questions, send the live link with voice note, then park HELD on the Hadi verdict outside the kill clock.
+step 3: re-claim the same instance on his answer and append one stage-100 log entry; on FINAL mirror stage 100, sha, score and hadi_ref and set locked to JSON true, on REJECT leave the stage-80 mirror untouched.
+step 4: write the feedback file with header equal to the entry and his exact words quoted, itemised so a below-100 verdict mints apply jobs per item.
+step 5: seal with readback at remote head and the submit note in target_files; steps sum 1+2+2+1+1=7 matching estimated_minutes 7 in bucket 10, kill at 20, and nothing fires the next unit from here.
+deliverable 1: packet check — planted-fail: three questions refused exit 1 and two passed exit 0, but lowering the packet score to 3 still passed exit 0 with a nonexistent mp3 and dead link, so the packet shown for the final gate is not pinned to the 99 score file it claims.
+deliverable 2: unit-approval check — planted-fail: ready-unit stage 100 refused score 85 exit 1 and passed score 99 with base stage 80 exit 0; selftest refuses base stage not int 80, locked 1 instead of JSON true, diff outside approval and reused hadi_ref exit 1. Note ready-unit stage 100 accepts prev-unit-file but never reads it, so story order at the final gate rests only on the earlier stamp-80 check.
+deliverable 3: feedback check — planted-fail: REJECT with score 85 at stage 80 refused exit 1 and untagged items refused exit 1, corrected file passed exit 0; FINAL requires score exactly 100 in check_verdict, and an invented quote still passes for the reviewer to catch via hadi_ref.
+deliverable 4: trailer check — planted-fail: seal commits carrying a wrong or missing Hadi-Ref refused exit 1 in the selftest, tying the lock commit to the recorded final verdict.
+deliverable 5: hq submit note by asset_checks — planted-fail: whitespace refused exit 3 fixing r2, but verdict STAMP with sha deadbeef and score 999 passed exit 0, so the closing note can announce a lock that never happened.
+standards: transcript T1, audio A1 and A4, visual V7, structure S1 injected whole; packet lines cite the standard each applied note touches and the voice note follows audio A1.
+deps: UNIT-STAMP80 produces the stage-80 approval and feedback, UNIT-APPLY and UNIT-AUDIO-POLISH produce the applied unit, UNIT-SCORE produces the 99 score, LIVE-PROMOTE and the next UNIT-STAMP80 consume the lock.
+verdict: change
+change: pin the packet score to the json_score file and require the voice_note mp3 to exist, same hole as UNIT-STAMP80 r3; a score-3 packet passes the final gate exit 0 today
+change: pin submit-note sha and score to the stage-100 log entry, and either make ready-unit stage 100 read prev-unit-file or drop it from instance_fill so the contract does not promise a story-order check it never runs; lock-guard wiring into commit_check remains owed as the type itself names
