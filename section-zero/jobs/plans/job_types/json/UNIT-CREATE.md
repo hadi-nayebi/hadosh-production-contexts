@@ -4,7 +4,6 @@ title: "Create one empty unit file and point to it"
 group: json
 subgroup: containers-A0
 version: 3
-version: 2
 status: draft-for-review
 kind: atomic
 children: []
@@ -21,18 +20,14 @@ estimated_minutes: 5
 size_bucket: 5
 kill_at_minutes: 10
 reviewer: "non-maker"
-review_method: "python3 plans/core/compartments/check_all.py --config <video config> --allow-missing exits 0, then a non-maker confirms pointer order matches the unit order in the transcript and records yes/no"
+review_method: "python3 plans/core/compartments/check_all.py --config <video_config> --allow-missing exits 0, then a non-maker confirms pointer order matches the unit order in the transcript and records yes/no"
 film_or_system: film
 skills_to_load: []
 standards_groups: ["structure"]
 instance_fill: ["scope.unit", "target_files=[video.json, unit-NN.json]", "target_paths=[/video/units/<n>]", "may_create_paths=[/ (unit file), /video/units/<n>]", "source=[video.json @sha, TRANSCRIPT_LOCKED unit list @sha]", "resolve={video config, unit file, video json, lead inbox, beat map list, unit file name, unit ids not yet created, and every index token}"]
 info_flow: "transcript"
 compartment: unit
-deliverables: [{kind: file, path: "<unit file>", check: "python3 plans/core/compartments/check_all.py --config <video config> --allow-missing <unit ids not yet created>"}, {kind: json_path, path: "<video json>#/video/units/<i>", check: "python3 plans/core/jobs/json_checks.py eq <video json> /video/units/<i> <unit file name>"}, {kind: hq_note, path: "plans/hq/<lead inbox>/<instance_id>-submit.md", check: "test -f plans/hq/<lead inbox>/<instance_id>-submit.md"}]
-instance_fill: ["scope.unit", "target_files=[video.json, unit-NN.json]", "target_paths=[/video/units/<n>]", "may_create_paths=[/ (unit file), /video/units/<n>]", "source=[video.json @sha]", "resolve={video config, unit file, video json, lead inbox, beat map list, and every index token}"]
-info_flow: "transcript"
-compartment: unit
-deliverables: [{kind: file, path: "<unit file>", check: "python3 plans/core/compartments/check_all.py --config <video config> --allow-missing <unit ids not yet created>"}, {kind: json_path, path: "<video json>#/video/units/<i>", check: "python3 plans/core/jobs/json_checks.py eq <video json> /video/units/<i> <unit file name>"}, {kind: hq_note, path: "plans/hq/<lead inbox>/<instance_id>-submit.md", check: "test -f plans/hq/<lead inbox>/<instance_id>-submit.md"}]
+deliverables: [{kind: file, path: "<unit_file>", check: "python3 plans/core/compartments/check_all.py --config <video_config> --allow-missing <unit ids not yet created>"}, {kind: json_path, path: "<video json>#/video/units/<i>", check: "python3 plans/core/jobs/json_checks.py eq <video json> /video/units/<i> <unit file name>"}, {kind: hq_note, path: "plans/hq/<lead_inbox>/<instance_id>-submit.md", check: "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 hadi_verdict: false
 git_schema: {submit: {commits: [job_file, unit_file, video_file, inbox_file], requires: [may_create_paths], refuses: [beats_or_scenes_filled]}}  # new unit file + one pointer in the video file, same commit
 written_by: Ravi

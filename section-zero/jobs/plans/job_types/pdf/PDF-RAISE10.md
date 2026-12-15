@@ -4,7 +4,6 @@ title: "Review-edit a unit PDF to raise its honest score by about 10"
 group: pdf
 subgroup: pdf-80-path
 version: 2
-version: 1
 status: draft-for-review
 kind: atomic
 children: []
@@ -28,8 +27,7 @@ standards_groups: ["transcript", "visual", "structure"]
 instance_fill: ["scope.unit", "source=[unit PDF @sha, consolidation @sha]", "target_files=[<unit_dir>/<new pdf>, <unit_dir>/<consolidation file>]", "depends_on_instances=[PDF-LEGIBILITY of this sha]"]
 info_flow: "transcript->PDF"
 compartment: unit
-deliverables: [{"kind": "file", "path": "<unit_dir>/<new pdf>", "check": "python3 plans/context/pdfscore.py <unit> | newest sha == new pdf sha"}, {"kind": "file", "path": "<unit_dir>/RAISE10_<sha>.md", "check": "python3 plans/core/jobs/pdf_checks.py changes <file> --each-cited"}, {"kind": "hq_note", "path": "plans/hq/<lead inbox>/<instance_id>-submit.md", "check": "test -f plans/hq/<lead inbox>/<instance_id>-submit.md"}]
-deliverables: [{"kind": "file", "path": "<unit_dir>/<new pdf>", "check": "python3 plans/context/pdfscore.py <unit> | newest sha == new pdf sha"}, {"kind": "file", "path": "<unit_dir>/RAISE10_<sha>.md", "check": "python3 plans/core/jobs/pdf_checks.py changes <file> --each-cited"}, {"kind": "hq_note", "path": "plans/hq/<lead inbox>/<instance_id>-submit.md", "check": "test -f"}]
+deliverables: [{"kind": "file", "path": "<unit_dir>/<new pdf>", "check": "python3 plans/context/pdfscore.py <unit> | newest sha == new pdf sha"}, {"kind": "file", "path": "<unit_dir>/RAISE10_<sha>.md", "check": "python3 plans/core/jobs/pdf_checks.py changes <file> --each-cited"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi

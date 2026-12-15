@@ -64,13 +64,13 @@
    },
    {
     "kind": "json_path",
-    "path": "<unit file>#/unit/approval/stage",
-    "check": "python3 plans/core/jobs/json_checks.py eq <unit file> /unit/approval/stage 100"
+    "path": "<unit_file>#/unit/approval/stage",
+    "check": "python3 plans/core/jobs/json_checks.py eq <unit_file> /unit/approval/stage 100"
    },
    {
     "kind": "hq_note",
-    "path": "plans/hq/<lead inbox>/<instance_id>-submit.md",
-    "check": "test -f plans/hq/<lead inbox>/<instance_id>-submit.md"
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"
    }
   ],
   "start": "Own minutes cover only minting and closing; the work is in the children. One open UNIT-JSON per unit.",
@@ -147,8 +147,8 @@
    },
    {
     "kind": "hq_note",
-    "path": "plans/hq/<lead inbox>/<instance_id>-submit.md",
-    "check": "test -f plans/hq/<lead inbox>/<instance_id>-submit.md"
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"
    }
   ],
   "start": "Blind like the PDF fresh check: the scorer sees only the live unit, the final PDF and standards — never a previous score, a target, or the maker's notes. Watch the live link on a phone-size window, not a clip.",
@@ -197,7 +197,7 @@
   ],
   "output": "Hadi's score and verdict on the exact live sha recorded in /unit/approval (stage 80, sha, score, hadi_ref); his exact words saved as a feedback file",
   "est": 10,
-  "review": "python3 plans/core/jobs/json_checks.py eq <unit file> /unit/approval/sha <sha> exits 0 and the review commit carries Hadi-Ref; the score in the file equals the one in his message",
+  "review": "python3 plans/core/jobs/json_checks.py eq <unit_file> /unit/approval/sha <sha> exits 0 and the review commit carries Hadi-Ref; the score in the file equals the one in his message",
   "fs": "film",
   "std": [
    "transcript",
@@ -210,7 +210,7 @@
   "fill": [
    "scope.unit",
    "source=[unit file @sha, json_score_<sha>.md]",
-   "target_files=[<unit file>, <unit_dir>/HADI_FEEDBACK_<time>.md]",
+   "target_files=[<unit_file>, <unit_dir>/HADI_FEEDBACK_<time>.md]",
    "target_paths=[/unit/approval]",
    "may_create_paths=[/unit/approval/*]",
    "resolve={unit file, unit_dir, sha, time, lead inbox}"
@@ -218,18 +218,18 @@
   "deliv": [
    {
     "kind": "json_path",
-    "path": "<unit file>#/unit/approval/stage",
-    "check": "python3 plans/core/jobs/json_checks.py eq <unit file> /unit/approval/stage 80"
+    "path": "<unit_file>#/unit/approval/stage",
+    "check": "python3 plans/core/jobs/json_checks.py eq <unit_file> /unit/approval/stage 80"
    },
    {
     "kind": "json_path",
-    "path": "<unit file>#/unit/approval/sha",
-    "check": "python3 plans/core/jobs/json_checks.py eq <unit file> /unit/approval/sha <sha>"
+    "path": "<unit_file>#/unit/approval/sha",
+    "check": "python3 plans/core/jobs/json_checks.py eq <unit_file> /unit/approval/sha <sha>"
    },
    {
     "kind": "json_path",
-    "path": "<unit file>#/unit/approval/hadi_ref",
-    "check": "python3 plans/core/jobs/json_checks.py len <unit file> /unit/approval/hadi_ref --min 1"
+    "path": "<unit_file>#/unit/approval/hadi_ref",
+    "check": "python3 plans/core/jobs/json_checks.py len <unit_file> /unit/approval/hadi_ref --min 1"
    },
    {
     "kind": "file",
@@ -238,8 +238,8 @@
    },
    {
     "kind": "hq_note",
-    "path": "plans/hq/<lead inbox>/<instance_id>-review.md",
-    "check": "test -f plans/hq/<lead inbox>/<instance_id>-review.md"
+    "path": "plans/hq/<lead_inbox>/<instance_id>-review.md",
+    "check": "test -f plans/hq/<lead_inbox>/<instance_id>-review.md"
    }
   ],
   "start": "Only a lead runs this. Hadi watches the live link, never a clip. The approval lives in the unit file because if it is not in the JSON it does not exist. Nothing waits idle meanwhile.",
@@ -289,7 +289,7 @@
   ],
   "output": "/unit/approval updated to stage 100 with the exact sha and Hadi's message id, locked true; after this only A/B types change the unit",
   "est": 8,
-  "review": "python3 plans/core/jobs/json_checks.py eq <unit file> /unit/approval/locked true exits 0 and the review commit carries Hadi-Ref",
+  "review": "python3 plans/core/jobs/json_checks.py eq <unit_file> /unit/approval/locked true exits 0 and the review commit carries Hadi-Ref",
   "fs": "film",
   "std": [
    "transcript",
@@ -302,7 +302,7 @@
   "fill": [
    "scope.unit",
    "source=[unit file @sha, json_score_<sha>.md]",
-   "target_files=[<unit file>]",
+   "target_files=[<unit_file>]",
    "target_paths=[/unit/approval]",
    "may_create_paths=[/unit/approval/*]",
    "resolve={video config, unit file, sha, lead inbox}"
@@ -310,28 +310,28 @@
   "deliv": [
    {
     "kind": "json_path",
-    "path": "<unit file>#/unit/approval/stage",
-    "check": "python3 plans/core/jobs/json_checks.py eq <unit file> /unit/approval/stage 100"
+    "path": "<unit_file>#/unit/approval/stage",
+    "check": "python3 plans/core/jobs/json_checks.py eq <unit_file> /unit/approval/stage 100"
    },
    {
     "kind": "json_path",
-    "path": "<unit file>#/unit/approval/sha",
-    "check": "python3 plans/core/jobs/json_checks.py eq <unit file> /unit/approval/sha <sha>"
+    "path": "<unit_file>#/unit/approval/sha",
+    "check": "python3 plans/core/jobs/json_checks.py eq <unit_file> /unit/approval/sha <sha>"
    },
    {
     "kind": "json_path",
-    "path": "<unit file>#/unit/approval/locked",
-    "check": "python3 plans/core/jobs/json_checks.py eq <unit file> /unit/approval/locked true"
+    "path": "<unit_file>#/unit/approval/locked",
+    "check": "python3 plans/core/jobs/json_checks.py eq <unit_file> /unit/approval/locked true"
    },
    {
     "kind": "file",
-    "path": "<unit file>",
-    "check": "python3 plans/core/compartments/check_all.py --config <video config>"
+    "path": "<unit_file>",
+    "check": "python3 plans/core/compartments/check_all.py --config <video_config>"
    },
    {
     "kind": "hq_note",
-    "path": "plans/hq/<lead inbox>/<instance_id>-review.md",
-    "check": "test -f plans/hq/<lead inbox>/<instance_id>-review.md"
+    "path": "plans/hq/<lead_inbox>/<instance_id>-review.md",
+    "check": "test -f plans/hq/<lead_inbox>/<instance_id>-review.md"
    }
   ],
   "start": "After his 80 and every note applied, show Hadi the real 99 on the live link for his last 1%. On his 100 the unit is locked: later changes enter only as A/B variants.",

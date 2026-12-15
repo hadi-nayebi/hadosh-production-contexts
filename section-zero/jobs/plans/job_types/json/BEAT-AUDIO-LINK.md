@@ -20,14 +20,14 @@ estimated_minutes: 4
 size_bucket: 5
 kill_at_minutes: 10
 reviewer: "non-maker"
-review_method: "python3 plans/core/compartments/check_all.py --config <video config> exits 0, then a non-maker confirms the take provenance names the current voice standard and records yes/no"
+review_method: "python3 plans/core/compartments/check_all.py --config <video_config> exits 0, then a non-maker confirms the take provenance names the current voice standard and records yes/no"
 film_or_system: film
 skills_to_load: []
 standards_groups: ["audio", "structure"]
 instance_fill: ["scope.unit", "scope.beat", "target_files=[unit-NN.json]", "target_paths=[/unit/beats/<i>/audio]", "source=[take @sha, onsets @sha]", "resolve={video config, unit file, video json, lead inbox, beat map list, and every index token}"]
 info_flow: "assets->JSON"
 compartment: beat
-deliverables: [{kind: json_path, path: "<unit file>#/unit/beats/<i>/audio", check: "python3 plans/core/compartments/check_all.py --config <video config>"}, {kind: json_path, path: "<unit file>#/unit/beats/<i>/audio", check: "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit file> --before-dir $BEFORE_DIR --after-dir $AFTER_DIR"}, {kind: hq_note, path: "plans/hq/<lead inbox>/<instance_id>-submit.md", check: "test -f plans/hq/<lead inbox>/<instance_id>-submit.md"}]
+deliverables: [{kind: json_path, path: "<unit_file>#/unit/beats/<i>/audio", check: "python3 plans/core/compartments/check_all.py --config <video_config>"}, {kind: json_path, path: "<unit_file>#/unit/beats/<i>/audio", check: "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit_file> --before-dir $BEFORE_DIR --after-dir $AFTER_DIR"}, {kind: hq_note, path: "plans/hq/<lead_inbox>/<instance_id>-submit.md", check: "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 hadi_verdict: false
 git_schema: {submit: {trailers_add: [Source-Sha], refuses: [manifest_sha_mismatch, missing_provenance, words_past_duration]}}
 written_by: Ravi

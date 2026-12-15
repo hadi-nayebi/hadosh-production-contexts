@@ -4,7 +4,6 @@ title: "Bring an honest-80 unit PDF to Hadi and record his stamp"
 group: pdf
 subgroup: hadi-gate
 version: 2
-version: 1
 status: draft-for-review
 kind: atomic
 children: []
@@ -28,8 +27,7 @@ standards_groups: ["transcript", "visual", "structure"]
 instance_fill: ["scope.unit", "source=[unit PDF @sha, fresh_check @sha]", "target_files=[<unit_dir>/STAMPS.md, <unit_dir>/HADI_FEEDBACK_<time>.md]"]
 info_flow: "review"
 compartment: unit
-deliverables: [{"kind": "file", "path": "<unit_dir>/STAMPS.md", "check": "grep -q '<sha>.*Hadi-Ref' <unit_dir>/STAMPS.md"}, {"kind": "file", "path": "<unit_dir>/HADI_FEEDBACK_<time>.md", "check": "test -f <unit_dir>/HADI_FEEDBACK_<time>.md"}, {"kind": "hq_note", "path": "plans/hq/<lead inbox>/<instance_id>-review.md", "check": "test -f plans/hq/<lead inbox>/<instance_id>-review.md"}]
-deliverables: [{"kind": "file", "path": "<unit_dir>/STAMPS.md", "check": "grep -q '<sha>.*Hadi-Ref' STAMPS.md"}, {"kind": "file", "path": "<unit_dir>/HADI_FEEDBACK_<time>.md", "check": "test -f"}, {"kind": "hq_note", "path": "plans/hq/<lead inbox>/<instance_id>-review.md", "check": "test -f"}]
+deliverables: [{"kind": "file", "path": "<unit_dir>/STAMPS.md", "check": "grep -q '<sha>.*Hadi-Ref' <unit_dir>/STAMPS.md"}, {"kind": "file", "path": "<unit_dir>/HADI_FEEDBACK_<time>.md", "check": "test -f <unit_dir>/HADI_FEEDBACK_<time>.md"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-review.md", "check": "test -f plans/hq/<lead_inbox>/<instance_id>-review.md"}]
 hadi_verdict: true
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi

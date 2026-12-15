@@ -27,7 +27,7 @@ Runs the generic core and the Section Zero profile validator over one unit file,
 The instance front matter names the unit (and beat / scene / asset where the type needs it). Everything else comes from this file.
 
 ## Steps (own time 6 min)
-1. (2 min) Run `python3 plans/core/compartments/compartments_core.py check <unit file> --standards plans/context/standards/TIMING_STANDARDS.json` and `python3 plans/context/validate_visual_compartments.py <unit file>`; save the JSON lines.
+1. (2 min) Run `python3 plans/core/compartments/compartments_core.py check <unit_file> --standards plans/context/standards/TIMING_STANDARDS.json` and `python3 plans/context/validate_visual_compartments.py <unit_file>`; save the JSON lines.
 2. (3 min) Group findings by check id. A finding fixable in under 2 minutes (wrong pointer name, missing `src`) is fixed now; each other class becomes one fix instance of the type that owns that field (e.g. a C02 goes back to JSON-BEAT-AUDIO).
 3. (1 min) Re-run both; record the final count.
 

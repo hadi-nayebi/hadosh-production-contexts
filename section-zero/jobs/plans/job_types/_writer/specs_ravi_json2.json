@@ -24,7 +24,7 @@
   ],
   "output": "one scenes[] entry filled: contiguous beat range, background pointer or void state with visible true|false, camera (with camera moves anchored {anchor, off} to words inside the range), light, material, grammar, background motion; scene_id set on every beat in the range",
   "est": 9,
-  "review": "python3 plans/core/compartments/check_all.py --config <video config> exits 0, then a non-maker re-reads the PDF pages for this scene and records yes/no per field (range, background state, camera) in the review commit",
+  "review": "python3 plans/core/compartments/check_all.py --config <video_config> exits 0, then a non-maker re-reads the PDF pages for this scene and records yes/no per field (range, background state, camera) in the review commit",
   "fs": "film",
   "std": [
    "visual",
@@ -36,7 +36,7 @@
    "scope.unit",
    "scope.scene",
    "source=[final PDF @sha, unit file @sha]",
-   "target_files=[<unit file>]",
+   "target_files=[<unit_file>]",
    "target_paths=[/unit/scenes/<k>, /unit/beats/<a..b>/scene_id]",
    "may_create_paths=[/unit/scenes/<k>/*]",
    "resolve={video config, unit file, lead inbox, and every index token in target_paths}"
@@ -44,18 +44,18 @@
   "deliv": [
    {
     "kind": "json_path",
-    "path": "<unit file>#/unit/scenes/<k>",
-    "check": "python3 plans/core/compartments/check_all.py --config <video config>"
+    "path": "<unit_file>#/unit/scenes/<k>",
+    "check": "python3 plans/core/compartments/check_all.py --config <video_config>"
    },
    {
     "kind": "json_path",
-    "path": "<unit file>#/unit/beats/<a..b>/scene_id",
-    "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit file> --before-dir $BEFORE_DIR --after-dir $AFTER_DIR"
+    "path": "<unit_file>#/unit/beats/<a..b>/scene_id",
+    "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit_file> --before-dir $BEFORE_DIR --after-dir $AFTER_DIR"
    },
    {
     "kind": "hq_note",
-    "path": "plans/hq/<lead inbox>/<instance_id>-submit.md",
-    "check": "test -f plans/hq/<lead inbox>/<instance_id>-submit.md"
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"
    }
   ],
   "start": "Fill one scene of one unit from its final PDF. A scene is the visual compartment over a contiguous beat range: it owns background, camera, light, material and grammar. The background is an element with a visible/invisible state; the void is that state, never an image. A scene stores no time: its edges are the beats it covers, so an audio swap re-times it by calculation. Camera moves are scene depth: they live in scenes[<k>].camera, anchored to words of beats in the range.",
@@ -112,7 +112,7 @@
   ],
   "output": "one element in beats[<i>].visuals[]: asset pointer, layer, position, appear {anchor, off}, leave {anchor, off}",
   "est": 5,
-  "review": "python3 plans/core/compartments/check_all.py --config <video config> exits 0, then a non-maker compares the element with the PDF panel (asset, layer, position, entry/exit words) and records yes/no",
+  "review": "python3 plans/core/compartments/check_all.py --config <video_config> exits 0, then a non-maker compares the element with the PDF panel (asset, layer, position, entry/exit words) and records yes/no",
   "fs": "film",
   "std": [
    "visual",
@@ -124,7 +124,7 @@
    "scope.unit",
    "scope.beat",
    "source=[final PDF @sha, asset manifest entry @sha, unit file @sha]",
-   "target_files=[<unit file>]",
+   "target_files=[<unit_file>]",
    "target_paths=[/unit/beats/<i>/visuals/<m>]",
    "may_create_paths=[/unit/beats/<i>/visuals/<m>]",
    "resolve={video config, unit file, lead inbox, and every index token in target_paths}"
@@ -132,18 +132,18 @@
   "deliv": [
    {
     "kind": "json_path",
-    "path": "<unit file>#/unit/beats/<i>/visuals/<m>",
-    "check": "python3 plans/core/compartments/check_all.py --config <video config>"
+    "path": "<unit_file>#/unit/beats/<i>/visuals/<m>",
+    "check": "python3 plans/core/compartments/check_all.py --config <video_config>"
    },
    {
     "kind": "json_path",
-    "path": "<unit file>#/unit/beats/<i>/visuals/<m>",
-    "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit file> --before-dir $BEFORE_DIR --after-dir $AFTER_DIR"
+    "path": "<unit_file>#/unit/beats/<i>/visuals/<m>",
+    "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit_file> --before-dir $BEFORE_DIR --after-dir $AFTER_DIR"
    },
    {
     "kind": "hq_note",
-    "path": "plans/hq/<lead inbox>/<instance_id>-submit.md",
-    "check": "test -f plans/hq/<lead inbox>/<instance_id>-submit.md"
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"
    }
   ],
   "start": "Add exactly one visual element to one beat. Its timing is two anchors (a word, the beat opening, the voice end or another element) plus named offsets; audio is the only stored time, so a take swap re-times this element by calculation. The element points at an asset; the decision of where and when lives here, never in the asset.",
@@ -195,7 +195,7 @@
   ],
   "output": "one item in beats[<i>].choreo[]: target element id, kind (motion|pulse), anchor word + named off, duration by named standard",
   "est": 6,
-  "review": "python3 plans/core/compartments/check_all.py --config <video config> exits 0, then a non-maker confirms the motion matches the panel's intent and pulse spacing holds, and records yes/no",
+  "review": "python3 plans/core/compartments/check_all.py --config <video_config> exits 0, then a non-maker confirms the motion matches the panel's intent and pulse spacing holds, and records yes/no",
   "fs": "film",
   "std": [
    "visual",
@@ -207,7 +207,7 @@
    "scope.unit",
    "scope.beat",
    "source=[final PDF @sha, unit file @sha]",
-   "target_files=[<unit file>]",
+   "target_files=[<unit_file>]",
    "target_paths=[/unit/beats/<i>/choreo/<m>]",
    "may_create_paths=[/unit/beats/<i>/choreo/<m>]",
    "resolve={video config, unit file, lead inbox, and every index token in target_paths}"
@@ -215,18 +215,18 @@
   "deliv": [
    {
     "kind": "json_path",
-    "path": "<unit file>#/unit/beats/<i>/choreo/<m>",
-    "check": "python3 plans/core/compartments/check_all.py --config <video config>"
+    "path": "<unit_file>#/unit/beats/<i>/choreo/<m>",
+    "check": "python3 plans/core/compartments/check_all.py --config <video_config>"
    },
    {
     "kind": "json_path",
-    "path": "<unit file>#/unit/beats/<i>/choreo/<m>",
-    "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit file> --before-dir $BEFORE_DIR --after-dir $AFTER_DIR"
+    "path": "<unit_file>#/unit/beats/<i>/choreo/<m>",
+    "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit_file> --before-dir $BEFORE_DIR --after-dir $AFTER_DIR"
    },
    {
     "kind": "hq_note",
-    "path": "plans/hq/<lead inbox>/<instance_id>-submit.md",
-    "check": "test -f plans/hq/<lead inbox>/<instance_id>-submit.md"
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"
    }
   ],
   "start": "Add exactly one motion or pulse on one element of one beat, anchored to a spoken word. Camera moves are scene depth and belong to SCENE-FILL, never here. Choreography is a decision in JSON that the compiler renders; the asset never carries it. Narration adds meaning, the picture carries motion.",

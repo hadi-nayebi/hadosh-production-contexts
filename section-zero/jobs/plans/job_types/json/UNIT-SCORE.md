@@ -27,7 +27,7 @@ standards_groups: ["transcript", "audio", "visual", "structure"]
 instance_fill: ["scope.unit", "source=[unit file @sha, final PDF @sha, live sha]", "target_files=[<unit_dir>/json_score_<sha>.md]", "resolve={unit file, unit_dir, sha, lead inbox}"]
 info_flow: "review"
 compartment: unit
-deliverables: [{"kind": "file", "path": "<unit_dir>/json_score_<sha>.md", "check": "grep -qE '^score: [0-9]{1,3}$' <unit_dir>/json_score_<sha>.md"}, {"kind": "file", "path": "<unit_dir>/json_score_<sha>.md", "check": "python3 plans/core/jobs/pdf_checks.py changes <unit_dir>/json_score_<sha>.md --each-cited"}, {"kind": "hq_note", "path": "plans/hq/<lead inbox>/<instance_id>-submit.md", "check": "test -f plans/hq/<lead inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "file", "path": "<unit_dir>/json_score_<sha>.md", "check": "grep -qE '^score: [0-9]{1,3}$' <unit_dir>/json_score_<sha>.md"}, {"kind": "file", "path": "<unit_dir>/json_score_<sha>.md", "check": "python3 plans/core/jobs/pdf_checks.py changes <unit_dir>/json_score_<sha>.md --each-cited"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi

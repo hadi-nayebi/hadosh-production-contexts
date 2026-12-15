@@ -4,7 +4,6 @@ title: "Fill one scene: beat range, background state, camera and motion"
 group: json
 subgroup: visual-line-pdf-ready
 version: 2
-version: 1
 status: draft-for-review
 kind: atomic
 children: []
@@ -21,15 +20,14 @@ estimated_minutes: 9
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: "non-maker"
-review_method: "python3 plans/core/compartments/check_all.py --config <video config> exits 0, then a non-maker re-reads the PDF pages for this scene and records yes/no per field (range, background state, camera) in the review commit"
+review_method: "python3 plans/core/compartments/check_all.py --config <video_config> exits 0, then a non-maker re-reads the PDF pages for this scene and records yes/no per field (range, background state, camera) in the review commit"
 film_or_system: film
 skills_to_load: []
 standards_groups: ["visual", "structure"]
-instance_fill: ["scope.unit", "scope.scene", "source=[final PDF @sha, unit file @sha]", "target_files=[<unit file>]", "target_paths=[/unit/scenes/<k>, /unit/beats/<a..b>/scene_id]", "may_create_paths=[/unit/scenes/<k>/*]", "resolve={video config, unit file, lead inbox, and every index token in target_paths}"]
+instance_fill: ["scope.unit", "scope.scene", "source=[final PDF @sha, unit file @sha]", "target_files=[<unit_file>]", "target_paths=[/unit/scenes/<k>, /unit/beats/<a..b>/scene_id]", "may_create_paths=[/unit/scenes/<k>/*]", "resolve={video config, unit file, lead inbox, and every index token in target_paths}"]
 info_flow: "assets+PDF->JSON"
 compartment: scene
-deliverables: [{"kind": "json_path", "path": "<unit file>#/unit/scenes/<k>", "check": "python3 plans/core/compartments/check_all.py --config <video config>"}, {"kind": "json_path", "path": "<unit file>#/unit/beats/<a..b>/scene_id", "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit file> --before-dir $BEFORE_DIR --after-dir $AFTER_DIR"}, {"kind": "hq_note", "path": "plans/hq/<lead inbox>/<instance_id>-submit.md", "check": "test -f plans/hq/<lead inbox>/<instance_id>-submit.md"}]
-deliverables: [{"kind": "json_path", "path": "<unit file>#/unit/scenes/<k>", "check": "python3 plans/core/compartments/check_all.py --config <video config>"}, {"kind": "json_path", "path": "<unit file>#/unit/beats/<a..b>/scene_id", "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit file> --before-dir $BEFORE_DIR --after-dir $AFTER_DIR"}, {"kind": "hq_note", "path": "plans/hq/<lead inbox>/<instance_id>-submit.md", "check": "test -f"}]
+deliverables: [{"kind": "json_path", "path": "<unit_file>#/unit/scenes/<k>", "check": "python3 plans/core/compartments/check_all.py --config <video_config>"}, {"kind": "json_path", "path": "<unit_file>#/unit/beats/<a..b>/scene_id", "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit_file> --before-dir $BEFORE_DIR --after-dir $AFTER_DIR"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi

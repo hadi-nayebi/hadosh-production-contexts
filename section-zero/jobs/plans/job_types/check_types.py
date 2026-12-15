@@ -63,6 +63,9 @@ def check_text(name, text):
     if not m:
         return [f"{name}: no front matter"]
     fm, body = m.group(1), text[m.end():]
+    keys = re.findall(r"^([a-z_]+):", fm, re.M)
+    dup = sorted({k for k in keys if keys.count(k) > 1})
+    if dup: errs.append(f"{name}: duplicate front-matter keys {dup} (stale line beside its replacement)")
     fields = dict(re.findall(r"^([a-z_]+):\s*(.*)$", fm, re.M))
     if "type_id" not in fields:
         return []  # proposal/draft in another shape; not a written type yet
@@ -109,10 +112,10 @@ def check_text(name, text):
 def main():
     if "--test" in sys.argv:
         good = "---\n" + "\n".join(f"{f}: x" for f in REQUIRED) + \
-               "\nestimated_minutes: 4\nsize_bucket: 5\nkill_at_minutes: 10\n" + \
+               "\n" + \
                'instance_id: ""\nlifecycle: ""\nclaimed_by: ""\n---\n' + \
                "\n".join(SECTIONS) + "\n"
-        good = good.replace("default_lane: x","default_lane: builder").replace(
+        good = good.replace("estimated_minutes: x","estimated_minutes: 4").replace("size_bucket: x","size_bucket: 5").replace("kill_at_minutes: x","kill_at_minutes: 10").replace("default_lane: x","default_lane: builder").replace(
               "group: x","group: json")
         good = re.sub(r"^deliverables: .*$", 'deliverables: [{kind: file, path: "a", check: "test -f plans/a.md"}]', good, flags=re.M) if "deliverables: " in good else good.replace("group: json", 'group: json\ndeliverables: [{kind: file, path: "a", check: "test -f plans/a.md"}]')
         bad = good.replace('instance_id: ""',
@@ -120,6 +123,8 @@ def main():
               "kill_at_minutes: 10","kill_at_minutes: 15").replace(
               "default_lane: builder","default_lane: context") + "\nSection Zero B035\n"
         assert check_text("good", good) == [], check_text("good", good)
+        dup = good.replace("group: json", "group: json\ngroup: pdf")
+        assert any("duplicate" in e for e in check_text("dup", dup)), check_text("dup", dup)
         got = check_text("bad", bad)
         assert len(got) >= 3, got
         b2 = good.replace('deliverables: [{kind: file, path: "a", check: "test -f plans/a.md"}]', '').replace("group: json", 'group: json\ninfo_flow: "JSON container"\ncompartment: scenes\ndeliverables: [{kind: file, path: "x", check: "pointer resolves"}, {kind: file, path: "y", check: "test -f"}]')

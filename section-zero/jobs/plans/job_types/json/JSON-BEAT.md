@@ -34,7 +34,7 @@ The instance front matter names the unit (and beat / scene / asset where the typ
 2. (2 min) When the children are done: run the core check on the unit file and filter findings to this beat id; 0 findings for the beat → done.
 
 ## Done-check
-`python3 plans/core/compartments/compartments_core.py check <unit file> --standards plans/context/standards/TIMING_STANDARDS.json` shows 0 findings whose beat is this beat.
+`python3 plans/core/compartments/compartments_core.py check <unit_file> --standards plans/context/standards/TIMING_STANDARDS.json` shows 0 findings whose beat is this beat.
 
 ## Report
 Tier rule: MINIMAL = nothing changed (say why), STANDARD = normal, FULL = heavy run. MINIMAL unless something failed: beat id, children done 3/3, findings 0.

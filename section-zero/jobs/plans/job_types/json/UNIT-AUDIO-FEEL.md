@@ -4,7 +4,6 @@ title: "Set the unit's pauses by ear for rhythm"
 group: json
 subgroup: audio-line
 version: 3
-version: 2
 status: draft-for-review
 kind: atomic
 children: []
@@ -21,15 +20,14 @@ estimated_minutes: 9
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: "non-maker listens once start to end"
-review_method: "python3 plans/core/compartments/check_all.py --config <video config> exits 0, then a listener notes any pause that feels wrong; pass if at most 1 note per 10 beats"
+review_method: "python3 plans/core/compartments/check_all.py --config <video_config> exits 0, then a listener notes any pause that feels wrong; pass if at most 1 note per 10 beats"
 film_or_system: film
 skills_to_load: ["spoken_audio"]
 standards_groups: ["audio"]
 instance_fill: ["scope.unit", "target_files=[unit-NN.json]", "target_paths=[/unit/beats/*/audio/pause_after_s]", "source=[unit file @sha]", "resolve={video config, unit file, video json, lead inbox, beat map list, and every index token}"]
 info_flow: "assets->JSON"
 compartment: unit
-compartment: beat
-deliverables: [{kind: json_path, path: "<unit file>#/unit/beats/*/audio/pause_after_s", check: "python3 plans/core/compartments/check_all.py --config <video config>"}, {kind: json_path, path: "<unit file>#/unit/beats/*/audio/pause_after_s", check: "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit file> --before-dir $BEFORE_DIR --after-dir $AFTER_DIR"}, {kind: hq_note, path: "plans/hq/<lead inbox>/<instance_id>-submit.md", check: "test -f plans/hq/<lead inbox>/<instance_id>-submit.md"}]
+deliverables: [{kind: json_path, path: "<unit_file>#/unit/beats/*/audio/pause_after_s", check: "python3 plans/core/compartments/check_all.py --config <video_config>"}, {kind: json_path, path: "<unit_file>#/unit/beats/*/audio/pause_after_s", check: "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit_file> --before-dir $BEFORE_DIR --after-dir $AFTER_DIR"}, {kind: hq_note, path: "plans/hq/<lead_inbox>/<instance_id>-submit.md", check: "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 hadi_verdict: false
 git_schema: {}  # TEMPLATE default
 written_by: Ravi

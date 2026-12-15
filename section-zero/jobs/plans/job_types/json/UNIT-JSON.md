@@ -27,7 +27,7 @@ standards_groups: ["transcript", "audio", "visual", "structure"]
 instance_fill: ["scope.unit", "source=[final PDF @sha, unit file @sha]", "target_files=[plans/job_instances/]", "resolve={video config, unit file, lead inbox}"]
 info_flow: "assets+PDF->JSON"
 compartment: unit
-deliverables: [{"kind": "file", "path": "plans/job_instances/", "check": "python3 plans/core/jobs/jobs.py children <instance_id> --all-done"}, {"kind": "json_path", "path": "<unit file>#/unit/approval/stage", "check": "python3 plans/core/jobs/json_checks.py eq <unit file> /unit/approval/stage 100"}, {"kind": "hq_note", "path": "plans/hq/<lead inbox>/<instance_id>-submit.md", "check": "test -f plans/hq/<lead inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "file", "path": "plans/job_instances/", "check": "python3 plans/core/jobs/jobs.py children <instance_id> --all-done"}, {"kind": "json_path", "path": "<unit_file>#/unit/approval/stage", "check": "python3 plans/core/jobs/json_checks.py eq <unit_file> /unit/approval/stage 100"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi

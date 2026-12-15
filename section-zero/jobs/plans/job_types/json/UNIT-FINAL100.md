@@ -20,14 +20,14 @@ estimated_minutes: 8
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: "non-maker"
-review_method: "python3 plans/core/jobs/json_checks.py eq <unit file> /unit/approval/locked true exits 0 and the review commit carries Hadi-Ref"
+review_method: "python3 plans/core/jobs/json_checks.py eq <unit_file> /unit/approval/locked true exits 0 and the review commit carries Hadi-Ref"
 film_or_system: film
 skills_to_load: []
 standards_groups: ["transcript", "audio", "visual", "structure"]
-instance_fill: ["scope.unit", "source=[unit file @sha, json_score_<sha>.md]", "target_files=[<unit file>]", "target_paths=[/unit/approval]", "may_create_paths=[/unit/approval/*]", "resolve={video config, unit file, sha, lead inbox}"]
+instance_fill: ["scope.unit", "source=[unit file @sha, json_score_<sha>.md]", "target_files=[<unit_file>]", "target_paths=[/unit/approval]", "may_create_paths=[/unit/approval/*]", "resolve={video config, unit file, sha, lead inbox}"]
 info_flow: "review"
 compartment: unit
-deliverables: [{"kind": "json_path", "path": "<unit file>#/unit/approval/stage", "check": "python3 plans/core/jobs/json_checks.py eq <unit file> /unit/approval/stage 100"}, {"kind": "json_path", "path": "<unit file>#/unit/approval/sha", "check": "python3 plans/core/jobs/json_checks.py eq <unit file> /unit/approval/sha <sha>"}, {"kind": "json_path", "path": "<unit file>#/unit/approval/locked", "check": "python3 plans/core/jobs/json_checks.py eq <unit file> /unit/approval/locked true"}, {"kind": "file", "path": "<unit file>", "check": "python3 plans/core/compartments/check_all.py --config <video config>"}, {"kind": "hq_note", "path": "plans/hq/<lead inbox>/<instance_id>-review.md", "check": "test -f plans/hq/<lead inbox>/<instance_id>-review.md"}]
+deliverables: [{"kind": "json_path", "path": "<unit_file>#/unit/approval/stage", "check": "python3 plans/core/jobs/json_checks.py eq <unit_file> /unit/approval/stage 100"}, {"kind": "json_path", "path": "<unit_file>#/unit/approval/sha", "check": "python3 plans/core/jobs/json_checks.py eq <unit_file> /unit/approval/sha <sha>"}, {"kind": "json_path", "path": "<unit_file>#/unit/approval/locked", "check": "python3 plans/core/jobs/json_checks.py eq <unit_file> /unit/approval/locked true"}, {"kind": "file", "path": "<unit_file>", "check": "python3 plans/core/compartments/check_all.py --config <video_config>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-review.md", "check": "test -f plans/hq/<lead_inbox>/<instance_id>-review.md"}]
 hadi_verdict: true
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi

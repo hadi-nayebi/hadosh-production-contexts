@@ -20,14 +20,14 @@ estimated_minutes: 10
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: "non-maker"
-review_method: "python3 plans/core/jobs/json_checks.py eq <unit file> /unit/approval/sha <sha> exits 0 and the review commit carries Hadi-Ref; the score in the file equals the one in his message"
+review_method: "python3 plans/core/jobs/json_checks.py eq <unit_file> /unit/approval/sha <sha> exits 0 and the review commit carries Hadi-Ref; the score in the file equals the one in his message"
 film_or_system: film
 skills_to_load: []
 standards_groups: ["transcript", "audio", "visual", "structure"]
-instance_fill: ["scope.unit", "source=[unit file @sha, json_score_<sha>.md]", "target_files=[<unit file>, <unit_dir>/HADI_FEEDBACK_<time>.md]", "target_paths=[/unit/approval]", "may_create_paths=[/unit/approval/*]", "resolve={unit file, unit_dir, sha, time, lead inbox}"]
+instance_fill: ["scope.unit", "source=[unit file @sha, json_score_<sha>.md]", "target_files=[<unit_file>, <unit_dir>/HADI_FEEDBACK_<time>.md]", "target_paths=[/unit/approval]", "may_create_paths=[/unit/approval/*]", "resolve={unit file, unit_dir, sha, time, lead inbox}"]
 info_flow: "review"
 compartment: unit
-deliverables: [{"kind": "json_path", "path": "<unit file>#/unit/approval/stage", "check": "python3 plans/core/jobs/json_checks.py eq <unit file> /unit/approval/stage 80"}, {"kind": "json_path", "path": "<unit file>#/unit/approval/sha", "check": "python3 plans/core/jobs/json_checks.py eq <unit file> /unit/approval/sha <sha>"}, {"kind": "json_path", "path": "<unit file>#/unit/approval/hadi_ref", "check": "python3 plans/core/jobs/json_checks.py len <unit file> /unit/approval/hadi_ref --min 1"}, {"kind": "file", "path": "<unit_dir>/HADI_FEEDBACK_<time>.md", "check": "test -s <unit_dir>/HADI_FEEDBACK_<time>.md"}, {"kind": "hq_note", "path": "plans/hq/<lead inbox>/<instance_id>-review.md", "check": "test -f plans/hq/<lead inbox>/<instance_id>-review.md"}]
+deliverables: [{"kind": "json_path", "path": "<unit_file>#/unit/approval/stage", "check": "python3 plans/core/jobs/json_checks.py eq <unit_file> /unit/approval/stage 80"}, {"kind": "json_path", "path": "<unit_file>#/unit/approval/sha", "check": "python3 plans/core/jobs/json_checks.py eq <unit_file> /unit/approval/sha <sha>"}, {"kind": "json_path", "path": "<unit_file>#/unit/approval/hadi_ref", "check": "python3 plans/core/jobs/json_checks.py len <unit_file> /unit/approval/hadi_ref --min 1"}, {"kind": "file", "path": "<unit_dir>/HADI_FEEDBACK_<time>.md", "check": "test -s <unit_dir>/HADI_FEEDBACK_<time>.md"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-review.md", "check": "test -f plans/hq/<lead_inbox>/<instance_id>-review.md"}]
 hadi_verdict: true
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
