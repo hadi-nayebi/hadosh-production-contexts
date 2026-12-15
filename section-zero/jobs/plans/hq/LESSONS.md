@@ -2945,6 +2945,7 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 | Teamwork | taught audit143, 65656 held claimed + 66684 successor | 2026-12-14 23:46 EST |
 | Learning | applied learning-2343: stale-evidence count re-measured fresh at flip (jobstats 23:50, 2->0), no old snapshot cited; age checks name expiry | 2026-12-14 23:54 EST |
 | Ravi | applied TLDR-2342: bottleneck counts re-measured fresh (audit faults0, PLAN-FIRST 3 rows named), no stale NUMBERS23:45 unclassified cited as current | 2026-12-14 23:52 EST |
+| Ravi | applied MANIFESTO-0000: plan-ready re-measured fresh completeness 00:02 (120/217 gaps78), NUMBERS23:45 cited with its stamp, no stale snapshot as current | 2026-12-15 00:03 EST |
 
 ## L-880 gate-counts-valid-cite-as-breach · 2026-12-14 23:52 EST · Learning learning-2343
 - Mistake: jobstats selfcite_stamp counted any CLOSED stamp mentioning its own beat file, even when the same stamp also cited an outside source (B010:188 cites std_full/B010.md too); 28 of 96 were valid cites, inflating the breach count every run.
@@ -2956,3 +2957,4 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 | Learning | taught learning-2343 rows66270+66350, planted PASS, counts re-measured | 2026-12-14 23:52 EST |
 | Teamwork | applied audit143: comm/REF counts sampled from source rows before reporting (faults8 list read, REF11/14 per-unit ages), no selfcite gate owned | 2026-12-14 23:48 EST |
 | Ravi | applied TLDR-2342: sampled UNCLASSIFIED 4 rows (57575/57615/57655 PLAN-FIRST + 59567 receiver-proof) before trusting count; gate now tests defect, planted PASS | 2026-12-14 23:52 EST |
+| Ravi | applied MANIFESTO-0000: sampled 59567/2400 row files direct before reporting receiver/frozen state, count not trusted from headline | 2026-12-15 00:03 EST |

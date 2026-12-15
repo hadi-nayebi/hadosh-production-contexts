@@ -1,0 +1,73 @@
+[
+ {
+  "job_id": "ESC-ALARM-TLDR-20261214-2319",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/66971.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-15 00:31 EST",
+  "enqueued_at": 1797310908.9380956
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-2313-1214",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/67018.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-15 00:31 EST",
+  "enqueued_at": 1797310910.7429655
+ },
+ {
+  "job_id": "SYNC-MERGE-0005",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/59567.md",
+   "jobs/ctx/66557.md",
+   "jobs/ctx/66804.md",
+   "jobs/ctx/66844.md",
+   "jobs/ctx/66884.md",
+   "jobs/ctx/66924.md"
+  ],
+  "lines_added": 37,
+  "lines_removed": 16,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0005",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/COMPLETENESS.json",
+   "context/STATS.csv",
+   "hq/LESSONS.md",
+   "hq/NUMBERS.json",
+   "hq/SHARED_INSTRUCTIONS.md",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "hq/TIME_LEDGER.md"
+  ],
+  "lines_added": 2269,
+  "lines_removed": 2026,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 9 drifted text files"
+ }
+]
