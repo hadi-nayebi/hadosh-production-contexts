@@ -196,7 +196,7 @@
   ],
   "output": "one track file under the asset folder plus a provenance file: source URL, author, licence name and URL, proof the licence allows a public non-commercial repo and a published video, duration, and why it fits the brief",
   "est": 10,
-  "review": "ffprobe reads the file; a non-maker opens the licence URL and confirms it permits this use; licence unclear = REJECTED",
+  "review": "every deliverable command exits 0 (duration, signal, loudness, provenance with licence allow-list and host); then a non-maker opens licence_url and confirms it permits this use, and judges fit to the plan row's mood; licence unclear = REJECTED",
   "fs": "film",
   "std": [
    "audio",
@@ -207,7 +207,7 @@
   "fill": [
    "scope.asset",
    "target_files=[<track_file>, <provenance_file>]",
-   "resolve={track_file=<video assets dir>/audio/music/<asset_id>.<ext>, provenance_file=<video assets dir>/audio/music/<asset_id>.provenance.yaml, music_min_seconds=standards.audio.music_min_seconds, found_provenance_keys=standards.structure.found_provenance_keys, audio_min_mean_db=standards.audio.audio_min_mean_db, licence_allow=standards.structure.licence_allow, lead_inbox}"
+   "resolve={track_file=<video assets dir>/audio/music/<asset_id>.<ext>, provenance_file=<video assets dir>/audio/music/<asset_id>.provenance.yaml, music_min_seconds=standards.audio.music_min_seconds, found_provenance_keys=standards.structure.found_provenance_keys, audio_min_mean_db=standards.audio.audio_min_mean_db, licence_allow=standards.structure.licence_allow, found_lufs_min=standards.audio.found_audio_lufs[0], found_lufs_max=standards.audio.found_audio_lufs[1], found_audio_tp_max=standards.audio.found_audio_tp_max, lead_inbox}"
   ],
   "deliv": [
    {
@@ -219,6 +219,11 @@
     "kind": "file",
     "path": "<track_file>",
     "check": "python3 plans/core/jobs/asset_checks.py signal <track_file> --min-db <audio_min_mean_db>"
+   },
+   {
+    "kind": "file",
+    "path": "<track_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py loudness <track_file> --lufs-min <found_lufs_min> --lufs-max <found_lufs_max> --tp-max <found_audio_tp_max>"
    },
    {
     "kind": "file",
@@ -244,12 +249,13 @@
   "done": [
    "length at least music_min_seconds (asserted, not printed)",
    "provenance carries every found_provenance_keys value: licence name, URL and proof, author, source, fit",
-   "fit reason written"
+   "fit reason written",
+   "integrated loudness and true peak inside the found-audio standards"
   ],
   "stamp": "music track found",
   "fail": [
    "No candidate with a clear licence in the time box: SUBMIT the three candidates and why each failed, never a doubtful track."
   ],
-  "version": 5
+  "version": 6
  }
 ]

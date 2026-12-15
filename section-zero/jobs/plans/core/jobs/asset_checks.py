@@ -9,6 +9,7 @@
   asset_checks.py content <image> --min-std S              pixel std-dev at least S (refuses flat/black frames)
   content <video> --min-std S --samples N                   N evenly spaced frames, every one must pass
                                                            (content also refuses incompressible noise)
+  asset_checks.py loudness <audio> --lufs-min L --lufs-max H --tp-max P   EBU R128 integrated loudness + true peak
   asset_checks.py record-sha <record> <key> <file>          record's <key> sha must match the real file's sha256
   asset_checks.py ssim <clip> <ref_still> --at S --min V   frame at S resembles the approved still (camera/subject)
   provenance also: --licences a,b,c   licence_name must be in the allow-list; licence_url host must match it
@@ -46,6 +47,18 @@ def dims(path, w, h):
 
 LICENCE_HOSTS = {"cc0": "creativecommons.org", "cc-by": "creativecommons.org", "cc-by-sa": "creativecommons.org",
                  "pixabay": "pixabay.com", "mixkit": "mixkit.co", "own-generated": "", "public-domain": ""}
+
+def loudness(path, lufs_min, lufs_max, tp_max):
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", path, "-af", "ebur128=peak=true", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    tail = r.stderr[r.stderr.rfind("Summary:"):] if "Summary:" in r.stderr else ""
+    i = re.search(r"I:\s*(-?[\d.]+|-inf) LUFS", tail); tp = re.search(r"Peak:\s*(-?[\d.]+|-inf) dBFS", tail)
+    if not i or not tp: return False, f"loudness unreadable: {path}"
+    iv = float(i.group(1)) if i.group(1) != "-inf" else -999.0
+    tv = float(tp.group(1)) if tp.group(1) != "-inf" else -999.0
+    if not (lufs_min <= iv <= lufs_max): return False, f"integrated {iv:.1f} LUFS outside [{lufs_min}, {lufs_max}]"
+    if tv > tp_max: return False, f"true peak {tv:.1f} dBTP > {tp_max} (clipped)"
+    return True, f"integrated {iv:.1f} LUFS, true peak {tv:.1f} dBTP ok"
 
 def signal(path, min_db):
     r = subprocess.run(["ffmpeg", "-v", "info", "-i", path, "-af", "volumedetect", "-f", "null", "-"],
@@ -193,6 +206,13 @@ def selftest():
     other = os.path.join(d, "o.mp4")
     subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "mandelbrot=s=640x360:r=10", "-t", "2", "-pix_fmt", "yuv420p", other], check=True)
     t(not ssim(other, ref, 1.0, 0.8)[0], "different view refused vs approved still")
+    ok_tone = os.path.join(d, "lt.wav"); quiet = os.path.join(d, "lq.wav"); hot = os.path.join(d, "lh.wav")
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "sine=f=440:d=5", "-af", "volume=0dB", ok_tone], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "sine=f=440:d=5", "-af", "volume=-12dB", quiet], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "sine=f=440:d=5", "-af", "volume=24dB", hot], check=True)
+    t(loudness(ok_tone, -30, -8, 0)[0], "normal track loudness accepted")
+    t(not loudness(quiet, -30, -8, 0)[0], "too-quiet track refused by LUFS (Noema music r1)")
+    t(not loudness(hot, -30, 10, 0)[0] and "true peak" in loudness(hot, -30, 10, 0)[1], "clipped track refused by true peak (Noema music r1)")
     print(f"selftest {ok}/{n}"); return 0 if ok == n else 3
 
 def main(a):
@@ -204,6 +224,7 @@ def main(a):
     elif cmd == "provenance" and "--require" in a:
         lic = arg(a, "--licences", str); r = provenance(f, arg(a, "--require", str).split(","), lic.split(",") if lic else None)
     elif cmd == "signal": r = signal(f, arg(a, "--min-db"))
+    elif cmd == "loudness": r = loudness(f, arg(a, "--lufs-min"), arg(a, "--lufs-max"), arg(a, "--tp-max"))
     elif cmd == "content": r = content(f, arg(a, "--min-std"), arg(a, "--samples", int) or 1)
     elif cmd == "record-sha": r = record_sha(f, a[2], a[3])
     elif cmd == "ssim": r = ssim(f, a[2], arg(a, "--at") or 0.0, arg(a, "--min"))

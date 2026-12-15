@@ -21,7 +21,7 @@
   ],
   "output": "one short sfx file plus provenance (source, author, licence name/URL/proof, fit) under the video assets folder; the beat link itself is a JSON job, not this one",
   "est": 8,
-  "review": "both asset_checks pass; a non-maker opens the licence URL and confirms the use is allowed (unclear = REJECTED) and listens once that it is the planned sound, not a lookalike",
+  "review": "every deliverable command exits 0 (duration, signal, loudness, provenance with licence allow-list and host); then a non-maker opens licence_url and confirms it permits this use, and judges fit to the plan row's mood; licence unclear = REJECTED",
   "fs": "film",
   "std": [
    "audio",
@@ -33,7 +33,7 @@
    "scope.asset",
    "scope.beat",
    "target_files=[<sfx_file>, <provenance_file>]",
-   "resolve={sfx_file=<video assets dir>/audio/sfx/<asset_id>.<ext>, provenance_file=<video assets dir>/audio/sfx/<asset_id>.provenance.yaml, sfx_max_seconds=standards.audio.sfx_max_seconds, found_provenance_keys=standards.structure.found_provenance_keys, audio_min_mean_db=standards.audio.audio_min_mean_db, licence_allow=standards.structure.licence_allow, lead_inbox}"
+   "resolve={sfx_file=<video assets dir>/audio/sfx/<asset_id>.<ext>, provenance_file=<video assets dir>/audio/sfx/<asset_id>.provenance.yaml, sfx_max_seconds=standards.audio.sfx_max_seconds, found_provenance_keys=standards.structure.found_provenance_keys, audio_min_mean_db=standards.audio.audio_min_mean_db, licence_allow=standards.structure.licence_allow, found_lufs_min=standards.audio.found_audio_lufs[0], found_lufs_max=standards.audio.found_audio_lufs[1], found_audio_tp_max=standards.audio.found_audio_tp_max, lead_inbox}"
   ],
   "deliv": [
    {
@@ -45,6 +45,11 @@
     "kind": "file",
     "path": "<sfx_file>",
     "check": "python3 plans/core/jobs/asset_checks.py signal <sfx_file> --min-db <audio_min_mean_db>"
+   },
+   {
+    "kind": "file",
+    "path": "<sfx_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py loudness <sfx_file> --lufs-min <found_lufs_min> --lufs-max <found_lufs_max> --tp-max <found_audio_tp_max>"
    },
    {
     "kind": "file",
@@ -71,13 +76,14 @@
   "done": [
    "length at most sfx_max_seconds",
    "every provenance key non-empty",
-   "licence allows public repo + published video"
+   "licence allows public repo + published video",
+   "integrated loudness and true peak inside the found-audio standards"
   ],
   "stamp": "sfx found",
   "fail": [
    "No clearly licensed candidate in the time box: SUBMIT the candidates and why each failed, never a doubtful file."
   ],
-  "version": 3
+  "version": 4
  },
  {
   "id": "AUD-EAR-VERDICT",

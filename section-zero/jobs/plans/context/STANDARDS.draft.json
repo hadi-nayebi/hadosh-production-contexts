@@ -63,6 +63,23 @@
    "key": "audio_min_mean_db",
    "value": -45,
    "source": "proposed default, Ravi 2026-12-15 after Noema checker break (revertible)"
+  },
+  {
+   "id": "A10",
+   "rule": "A found track or sfx source must sit in this integrated-loudness range before mixing (the mix itself targets about -23 LUFS).",
+   "key": "found_audio_lufs",
+   "value": [
+    -30,
+    -8
+   ],
+   "source": "proposed default, Ravi 2026-12-15 after Noema AUD-MUSIC-FIND review (revertible)"
+  },
+  {
+   "id": "A11",
+   "rule": "A found audio source must not clip: true peak at most this.",
+   "key": "found_audio_tp_max",
+   "value": 0,
+   "source": "proposed default, Ravi 2026-12-15 after Noema AUD-MUSIC-FIND review (revertible)"
   }
  ],
  "visual": [
