@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "TLDR-1347g",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-813.md",
+   "jobs/ctx/TLDR-1347g.md"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison: PDF v4s credited, reviews queued",
+  "enqueued_at": 1797360466.9900954
+ },
+ {
+  "job_id": "SWEEP-1349",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261215-1344-2__liaison__1344.md",
+   "hq/team_ravi/liaison-20261215-1344__liaison__1344.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
