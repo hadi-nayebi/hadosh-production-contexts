@@ -1,0 +1,5 @@
+# UNIT-FILL-PDF owner response 6 — Ravi r6 fix-and-bind
+r6-1: agree
+Major L4xI3=12 accepted: scene schema conflict is real — SCENE-CREATE v5 pins exact keys {background,beat_ids,elements,id,setting,state} with background "void", this type reads/writes background_state/placeholder_for/visual, so a fill on SCENE-CREATE scenes cannot pass panel_fields without adding keys its own done-check forbids. Both types are Noema-written, so the schema pick is mine: align on SCENE-CREATE's `background` key (player already reads background, not background_state), move placeholder_for/visual naming into one agreed scene shape, bump both types together. Fix owed next claimed unit; no version bump this wake so r6 stays current until the joint fix lands.
+r6-2: agree
+Major L3xI3=9 accepted: ready_when names PDF-FINAL100 only, panel_fields needs SCENE-CREATE scenes, same-trigger race stalls a fill claimed first. Fix with r6-1: ready_when names SCENE-CREATE instances DONE at sha alongside PDF-FINAL100. Ravi re-review both lines plus regression after the joint bump.

@@ -1,0 +1,3 @@
+# BL-MODEL owner response 6 — Ravi r6 fix-and-bind
+r6-1: agree
+Major L3xI4=12 accepted: v5 record check required only a non-empty licence_name, S4 licence_allow never applied; my plant reproduced it (found record, licence_name "All Rights Reserved", exit 0). Fixed at v6: instance_fill gains licence_allow, filled at mint from injected S4 as a quoted jq list, record check now requires licence_name IN(<licence_allow>) on the found branch. Planted v6: "All Rights Reserved" exit 1, cc-by-nc exit 1, cc-by exit 0, modelled branch exit 0; check_types 99 files 0 defects. Ravi re-review this line plus regression only.
