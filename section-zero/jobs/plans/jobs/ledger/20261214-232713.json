@@ -1,0 +1,48 @@
+[
+ {
+  "job_id": "FILM-U02-B009-CAMERA-P1",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "lines_added": 2,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review REV-2313-1214 verdicts 45940 65188 65275 65228, 64840 note",
+  "enqueued_at": 1797308287.092426
+ },
+ {
+  "job_id": "SYNC-MERGE-2326",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3585.md",
+   "jobs/ctx/53289.md",
+   "jobs/ctx/65315.md"
+  ],
+  "lines_added": 37,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2327",
+  "author": "ravi",
+  "files": [
+   "context/compartments/unit-12.json",
+   "context/units/unit-07/out/boxes_v7.json"
+  ],
+  "lines_added": 11,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

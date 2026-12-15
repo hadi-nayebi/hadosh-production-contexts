@@ -315,18 +315,25 @@
      "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF.",
      "camera": {
       "move": "hold",
-      "src": "plans/context/units/unit-12/CHOREOGRAPHY_INTENT.md B099",
+      "src": "plans/context/units/unit-12/CHOREOGRAPHY_INTENT.md B099 (cross-unit callback; one continuous move per idea, single speed; VISUAL_GRAMMAR_STANDARD)",
       "keys": [
        {
         "at": 0.0,
-        "pose": "hold (audio layer; camera path declared in CHOREOGRAPHY_INTENT.md, built with visual layers)"
+        "pose": "held inside the computer, continuous from B098.3 window hold; money and river families faintly lit either side, no workshop, no tray, no cut"
+       },
+       {
+        "at": {
+         "word": "B099.w01",
+         "off": 0
+        },
+        "pose": "same held framing (single-speed hold, never broken into parts); catch lands on one word"
        },
        {
         "at": {
          "word": "B099.w15",
          "off": 0
         },
-        "pose": "bank arrow sits between money and river families (CHOREOGRAPHY_INTENT B099)"
+        "pose": "held settle: bank arrow sits between money and river families, both faintly lit (CHOREOGRAPHY_INTENT B099)"
        }
       ]
      }
