@@ -3,7 +3,7 @@ type_id: AUD-WORD-ONSETS
 title: "Word onset table for one beat take, forced-aligned to the locked text"
 group: asset
 subgroup: audio
-version: 3
+version: 4
 status: draft-for-review
 kind: atomic
 children: []
@@ -24,10 +24,10 @@ review_method: "every deliverable command exits 0; non-maker re-runs the aligner
 film_or_system: film
 skills_to_load: []
 standards_groups: ["audio", "transcript", "structure"]
-instance_fill: ["scope.unit", "scope.beat", "source=[<take_file> @sha, <unit_file> @sha]", "target_files=[<words_file>, plans/job_instances/<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "depends_on_instances=[<AUD-VOICE-TAKE instance>, <BEAT-TEXT-FILL instance>]", "resolve={unit_file, beat_id=scope.beat, take_file, take_name=basename of take_file, take_root=dir holding take_file, take_sha256=from take_record at mint, take_duration_s=from take_record at mint, words_file=<video assets dir>/audio/takes/<beat_id>.words.json, confidence_floor=standards.audio.onset_min_confidence, lead_inbox}"]
+instance_fill: ["scope.unit", "scope.beat", "source=[<take_file> @sha, <unit_file> @sha]", "target_files=[<words_file>, plans/job_instances/<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "depends_on_instances=[<AUD-VOICE-TAKE instance>, <BEAT-TEXT-FILL instance>]", "resolve={unit_file, beat_id=scope.beat, take_file, take_name=basename of take_file, take_root=dir holding take_file, take_sha256=from take_record at mint, take_duration_s=from take_record at mint, words_file=<video assets dir>/audio/takes/<beat_id>.words.json, confidence_floor=standards.audio.onset_min_confidence, aligner=<pinned aligner name/version from OPS-INFRA-REPAIR aligner job>, scratch_dir=<per-instance scratch path>, lead_inbox}"]
 info_flow: "transcript->assets"
 compartment: beat
-deliverables: [{"kind": "file", "path": "<words_file>", "check": "bash -c \"jq --slurpfile w <words_file> --arg bid <beat_id> --arg take <take_name> --arg sha <take_sha256> --argjson dur <take_duration_s> '{schema:\\\"compartments/3\\\",unit:{id:\\\"wrapper\\\",visual:{background:{asset:\\\"wrapper-bg\\\"}},scenes:[],beats:[{id:$bid,audio:{take:$take,take_sha256:$sha,take_dur_s:$dur,lead_s:0,tail_s:0,transcript:([.unit.beats[]|select(.id==$bid)][0].text),words:$w[0]}}]}}' <unit_file> > /tmp/<instance_id>-wrapper.json && python3 plans/core/compartments/compartments_core.py check /tmp/<instance_id>-wrapper.json --take-root <take_root>\""}, {"kind": "file", "path": "<words_file>", "check": "jq -e --argjson floor <confidence_floor> '(.items|length>0) and all(.items[]; (.conf>=$floor and .conf<=1 and (.id|type==\"string\") and (.w|type==\"string\")))' <words_file>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require aligner,result,next --words result:3,next:3"}]
+deliverables: [{"kind": "file", "path": "<words_file>", "check": "bash -c \"jq --slurpfile w <words_file> --arg bid <beat_id> --arg take <take_name> --arg sha <take_sha256> --argjson dur <take_duration_s> '{schema:\\\"compartments/3\\\",unit:{id:\\\"wrapper\\\",visual:{background:{asset:\\\"wrapper-bg\\\"}},scenes:[],beats:[{id:$bid,audio:{take:$take,take_sha256:$sha,take_dur_s:$dur,lead_s:0,tail_s:0,transcript:([.unit.beats[]|select(.id==$bid)][0].text),words:$w[0]}}]}}' <unit_file> > <scratch_dir>/<instance_id>-wrapper.json && python3 plans/core/compartments/compartments_core.py check <scratch_dir>/<instance_id>-wrapper.json --take-root <take_root>\""}, {"kind": "file", "path": "<words_file>", "check": "jq -e --argjson floor <confidence_floor> '(.items|length>0) and ([.items|to_entries[]|.value.id==(\"w\"+((.key+1)|tostring))]|all) and all(.items[]; (.conf>=$floor and .conf<=1 and (.id|type==\"string\") and (.w|type==\"string\")))' <words_file>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require aligner,result,next --words result:3,next:3 && grep -Fx 'aligner: <aligner>' plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Noema
@@ -82,7 +82,7 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 5. Report + git stamp
 Subject: `<instance_id> word onsets for <beat_id>`
-Trailers: `Job-Type: AUD-WORD-ONSETS@v3` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: AUD-WORD-ONSETS@v4` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

@@ -3,7 +3,7 @@ type_id: AUD-EDIT
 title: "Edit one audio asset: trim, bar-edit/loop (music only), loudness-match"
 group: asset
 subgroup: audio
-version: 3
+version: 4
 status: draft-for-review
 kind: atomic
 children: []
@@ -24,10 +24,10 @@ review_method: "every deliverable command exits 0; non-maker replays ffmpeg_cmd 
 film_or_system: film
 skills_to_load: []
 standards_groups: ["audio", "structure"]
-instance_fill: ["scope.asset", "source=[<source_file> @sha, <asset_plan> @sha]", "target_files=[<output_file>, <edit_record>, plans/job_instances/<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "resolve={audio_kind=voice|music|sfx from plan row, source_file, source_sha256, output_file, edit_record, lufs_min, lufs_max, tp_max (kind bounds: voice=standards.audio.take_lufs/take_tp_max, music/sfx=found_audio_lufs/found_audio_tp_max), audio_min_mean_db=standards.audio.audio_min_mean_db, dur_min_s, dur_max_s (brief target duration \u00b1 tolerance named at mint; sfx also <= standards.audio.sfx_max_seconds, music >= standards.audio.music_min_seconds), delta_threshold_s=standards.audio.delta_threshold_s, lead_inbox}"]
+instance_fill: ["scope.asset", "source=[<source_file> @sha, <asset_plan> @sha]", "target_files=[<output_file>, <edit_record>, plans/job_instances/<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "resolve={audio_kind=voice|music|sfx from plan row, source_file, source_sha256, output_file, edit_record, lufs_min, lufs_max, tp_max (kind bounds: voice=standards.audio.take_lufs/take_tp_max, music/sfx=found_audio_lufs/found_audio_tp_max), audio_min_mean_db=standards.audio.audio_min_mean_db, dur_min_s, dur_max_s (brief target duration \u00b1 tolerance named at mint; sfx also <= standards.audio.sfx_max_seconds, music >= standards.audio.music_min_seconds), delta_threshold_s=standards.audio.delta_threshold_s, dur_tol_s (named at mint), lead_inbox}"]
 info_flow: "assets->assets"
 compartment: beat
-deliverables: [{"kind": "file", "path": "<output_file>", "check": "python3 plans/core/jobs/asset_checks.py loudness <output_file> --lufs-min <lufs_min> --lufs-max <lufs_max> --tp-max <tp_max>"}, {"kind": "file", "path": "<output_file>", "check": "python3 plans/core/jobs/asset_checks.py signal <output_file> --min-db <audio_min_mean_db>"}, {"kind": "file", "path": "<output_file>", "check": "python3 plans/core/jobs/asset_checks.py duration <output_file> --min <dur_min_s> --max <dur_max_s>"}, {"kind": "file", "path": "<edit_record>", "check": "jq -e --arg src <source_sha256> --argjson thr <delta_threshold_s> --argjson dmin <dur_min_s> --argjson dmax <dur_max_s> '(.kind|IN(\"voice\",\"music\",\"sfx\")) and (.input_sha256==$src) and (((.duration_after-.duration_before)|fabs) as $d | ($d<=$thr or .delta_flag==true) and (.delta_flag==($d>$thr))) and (.duration_after>=$dmin and .duration_after<=$dmax) and (.kind!=\"voice\" or (.operations|index(\"loop\")|not)) and (.lead_s>=0 and .tail_s>=0) and (.ffmpeg_cmd|startswith(\"ffmpeg \"))' <edit_record>"}, {"kind": "file", "path": "<edit_record>", "check": "bash -c \"test \\\"$(sha256sum <output_file> | cut -d' ' -f1)\\\" = \\\"$(jq -r .output_sha256 <edit_record>)\\\"\""}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require result,next --words result:3,next:3"}]
+deliverables: [{"kind": "file", "path": "<output_file>", "check": "python3 plans/core/jobs/asset_checks.py loudness <output_file> --lufs-min <lufs_min> --lufs-max <lufs_max> --tp-max <tp_max>"}, {"kind": "file", "path": "<output_file>", "check": "python3 plans/core/jobs/asset_checks.py signal <output_file> --min-db <audio_min_mean_db>"}, {"kind": "file", "path": "<output_file>", "check": "python3 plans/core/jobs/asset_checks.py duration <output_file> --min <dur_min_s> --max <dur_max_s>"}, {"kind": "file", "path": "<edit_record>", "check": "jq -e --arg src <source_sha256> --argjson thr <delta_threshold_s> --argjson dmin <dur_min_s> --argjson dmax <dur_max_s> '(.kind|IN(\"voice\",\"music\",\"sfx\")) and (.input_sha256==$src) and (((.duration_after-.duration_before)|fabs) as $d | ($d<=$thr or .delta_flag==true) and (.delta_flag==($d>$thr))) and (.duration_after>=$dmin and .duration_after<=$dmax) and (.kind!=\"voice\" or (.operations|index(\"loop\")|not)) and (.operations|type==\"array\" and length>0) and (.lead_s>=0 and .tail_s>=0 and (.lead_s+.tail_s)<=.duration_after) and (.ffmpeg_cmd|startswith(\"ffmpeg \")) and (.kind!=\"voice\" or ((.dependents|length)>=2 and any(.dependents[];test(\"ONSETS\")) and any(.dependents[];test(\"AUDIO-LINK\"))))' <edit_record>"}, {"kind": "file", "path": "<edit_record>", "check": "bash -c \"test \\\"$(sha256sum <output_file> | cut -d' ' -f1)\\\" = \\\"$(jq -r .output_sha256 <edit_record>)\\\"\""}, {"kind": "file", "path": "<edit_record>", "check": "bash -c \"test \\\"$(sha256sum <source_file>|cut -d' ' -f1)\\\" = \\\"$(jq -r .input_sha256 <edit_record>)\\\" && awk -v a=$(ffprobe -v error -show_entries format=duration -of csv=p=0 <source_file>) -v b=$(jq -r .duration_before <edit_record>) -v c=$(ffprobe -v error -show_entries format=duration -of csv=p=0 <output_file>) -v d=$(jq -r .duration_after <edit_record>) -v tol=<dur_tol_s> 'BEGIN{exit !((a-b<tol&&b-a<tol)&&(c-d<tol&&d-c<tol))}'\""}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require result,next --words result:3,next:3"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Noema
@@ -60,7 +60,7 @@ attempts: 0
 # AUD-EDIT — Edit one audio asset: trim, bar-edit/loop (music only), loudness-match
 
 ## 1. Start
-One audio asset edited per brief, parameterised by kind. Compartment follows kind at mint (voice/sfx beat, music video) written into the instance copy; if commit_check forbids an instance compartment differing from the type, split AUD-EDIT-MUSIC instead (D4) — never silently ship beat-for-music. AUD-EAR-VERDICT retake is a trigger for a voice edit, named in the instance objective. delta_threshold_s (and voice take bounds, D2) must exist as standards keys before mint; music/sfx bounds already exist (A5/A6/A10/A11).
+One audio asset edited per brief, parameterised by kind. D4 decided: compartment is beat; music edits are HELD held_on AUD-EDIT-MUSIC split type (plan job) — beat-for-music never ships silently, and no instance compartment override is claimed. AUD-EAR-VERDICT retake is a trigger for a voice edit, named in the instance objective. delta_threshold_s (and voice take bounds, D2) must exist as standards keys before mint; music/sfx bounds already exist (A5/A6/A10/A11).
 
 If any `source` path is missing or its sha differs: do not start; set `lifecycle: HELD`, `held_on: <exact input>`, seal a BLOCKED note, take other claimable work.
 
@@ -82,7 +82,7 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 5. Report + git stamp
 Subject: `<instance_id> audio edit <scope.asset>`
-Trailers: `Job-Type: AUD-EDIT@v3` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: AUD-EDIT@v4` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.
