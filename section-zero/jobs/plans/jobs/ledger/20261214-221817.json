@@ -1,0 +1,86 @@
+[
+ {
+  "job_id": "CONVERGE-2205-1214",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B041.md",
+   "context/B049.md",
+   "context/B059.1.md",
+   "context/B062.md",
+   "context/B068.md",
+   "context/B082.4.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/64322.md"
+  ],
+  "lines_added": 43,
+  "lines_removed": 13,
+  "beat_bytes": {
+   "B041.md": [
+    76311,
+    76805
+   ],
+   "B049.md": [
+    258832,
+    259339
+   ],
+   "B059.1.md": [
+    25519,
+    25908
+   ],
+   "B062.md": [
+    100903,
+    101246
+   ],
+   "B068.md": [
+    108467,
+    108742
+   ],
+   "B082.4.md": [
+    117020,
+    117294
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "merge 6 governing rows B041/B049/B059.1/B062/B068/B082.4 n-1618..1621 r-664, lessons L-874/875, hub",
+  "enqueued_at": 1797304241.0734987
+ },
+ {
+  "job_id": "SYNC-MERGE-2217",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/18812.md",
+   "jobs/ctx/53088.md",
+   "jobs/ctx/58398.md",
+   "jobs/ctx/59567.md",
+   "jobs/ctx/62336.md",
+   "jobs/ctx/62927.md",
+   "jobs/ctx/63061.md",
+   "jobs/ctx/63108.md",
+   "jobs/ctx/63155.md"
+  ],
+  "lines_added": 83,
+  "lines_removed": 28,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 9 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2218",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

@@ -1,12 +1,12 @@
 # CONTEXT HUB — Section Zero (load this first)
 
-Updated 2026-12-14 21:59 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-13 01:07 EST.
+Updated 2026-12-14 22:13 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-13 01:07 EST.
 
 **One file system.** Every lane, chat, worker and Noema reads and writes context on ONE branch:
 `muse/sz-jobs`, folder `section-zero/jobs/plans/` ([open](https://github.com/hadi-nayebi/hadosh-production-contexts/tree/muse/sz-jobs/section-zero/jobs/plans)). Local copy: `~/workspace/section-zero/polish/plans/`.
 
 - Beat files: **217** + 6 alternates — `context/<BEAT>.md`, one per beat, every job appends there
-- Jobs: **7609** files — done 5227 · to review 3 · claimed 4 · pending 178 · deferred 1134 · blocked 2 · done-partial 1 · done-skip 1 · duplicate 146 · ineffective 1 · machine-checked 16 · no-change 1 · parked 299 · pending-redo 5 · redo 3 · retired 6 · review-failed 93 · reviewed-effective 11 · reviewed-ineffective 12 · reviewed-ineffective (redo row 6485 CTX-STYLE-ORPHAN-AUDIT-B056-B080-R) 1 · skipped 362 · superseded 90 · waiting-context 1 · withdrawn 12
+- Jobs: **7613** files — done 5231 · to review 3 · claimed 4 · pending 162 · deferred 1134 · blocked 2 · done-partial 1 · done-skip 1 · duplicate 146 · ineffective 1 · machine-checked 16 · no-change 1 · parked 301 · pending-redo 6 · redo 3 · retired 6 · review-failed 93 · reviewed-effective 11 · reviewed-ineffective 12 · reviewed-ineffective (redo row 6485 CTX-STYLE-ORPHAN-AUDIT-B056-B080-R) 1 · skipped 362 · superseded 103 · waiting-context 1 · withdrawn 12
 - Ready to plan: **120 / 217** beats · average completeness 55.7%
 - Noema findings folded in: 127 beat files have a `## NOEMA` section (raw, unreviewed)
 - Still open: Noema job docs shared on `muse/sz-noema-ctx` (836 text files only there, N-SHARE 19:29, head 8c45088 21:14) — OPEN: integrate into sz-jobs; B035 pulse change in tag `archive/muse-sz-noema-earlier-b031-035`; text files only on muse/sz-noema-ctx
@@ -89,11 +89,11 @@ Each lane writes ONLY to sz-jobs (via `context/jobcommit.py`), never to its own 
 | 2 | 1D | B009–B020 | 12/12 | 92 | 12 | 0 | C3-MIGRATE-U02 (17:01) |
 | 3 | 2D | B021–B035 | 15/15 | 92 | 15 | 0 | UPDF-U03-TRANSCRIPT-1913 (21:19) |
 | 4 | 3D | B036–B048 | 13/13 | 99 | 13 | 0 | FIX-U04-CONSOL-V4-2043 (20:47) |
-| 5 | Computer · local space | B049–B051 | 3/3 | 100 | 3 | 0 | ESC-VOID-RECIPE-2147 (21:52) |
+| 5 | Computer · local space | B049–B051 | 3/3 | 100 | 3 | 0 | CONVERGE-2205-1214 (22:07) |
 | 6 | Fan + 4th dimension | B052–B054 | 3/3 | 100 | 3 | 0 | FILM-U05-B052-SWING-ROOM (20:03) |
 | 7 | Boatness | B055–B055 | 1/1 | 100 | 1 | 0 | ESC-ANCHOR-ABSENT-0900 (09:32) |
 | 8 | Back to local space · purpose | B056–B064 | 9/9 | 100 | 9 | 0 | SLOT-AXIS-LABELS-U06 (21:56) |
-| 9 | House tour | B065–B077 | 12/12 | 100 | 12 | 0 | ATOM-B071-1-V (21:57) |
+| 9 | House tour | B065–B077 | 12/12 | 100 | 12 | 0 | ATOM-B071-1-V (22:01) |
 | 10 | Sphere | B078–B082c | 9/9 | 100 | 9 | 0 | UPDF-U07-V6-FRESH-2043 (21:31) |
 | 11 | Back to a 13-arrow view → another space | B082d–B082d | 1/1 | 100 | 1 | 0 | ATOM-B082D-PULSE (12:31) |
 | 12 | Language space | B083–B094 | 17/17 | 100 | 17 | 0 | REF-TABLE-REFILL-U11-2113 (21:48) |
@@ -132,16 +132,16 @@ Last 20 commits on sz-jobs (cached 2026-12-13 01:07 EST):
 
 Recently finished locally:
 
+- 22:13 ESC-FLIP-UPDATED-2147 (GEN, done-unreviewed)
+- 22:09 TLDR-2157-1214 (GEN, done-unreviewed)
+- 22:07 CONVERGE-2205-1214 (B049, done)
+- 22:05 MANIFESTO-2200-1214 (-, done)
+- 22:01 CAPTION-HOLD-B052-1 (B052.1, done-unreviewed)
+- 22:01 ATOM-B071-1-V (B071, done)
+- 22:01 ESC-VOID-RECIPE-2147 (B049, done)
+- 21:59 TEAMWORK-APPLIED-2127 (GEN, done)
 - 21:59 TLDR-2142-1214 (GEN, done)
-- 21:57 ATOM-B071-1-V (B071, done-unreviewed)
 - 21:56 CTXREV-2143-1214 (ALL, done)
-- 21:52 FILM-PLAYER-ARROWSET-2100 (B052.1, done)
-- 21:52 ESC-VOID-RECIPE-2147 (B049, done-unreviewed)
-- 21:50 GATE-ESC-ALARM-REOWN-2112 (ALL, done)
-- 21:50 GATE-JOBVIEWS-GHOST-2112 (ALL, done)
-- 21:49 TEAMWORK-REPORTWATCH-2112 (GEN, done)
-- 21:49 TEAMWORK-APPLIED-2127 (GEN, done)
-- 21:48 ESC-ALARM-REVIEWS-ORCH-20261214-1913 (ALL, done)
 
 ## Cross-project
 
