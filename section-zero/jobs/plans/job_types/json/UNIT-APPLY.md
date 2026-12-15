@@ -3,7 +3,7 @@ type_id: UNIT-APPLY
 title: "Apply one unit feedback item"
 group: json
 subgroup: production
-version: 4
+version: 5
 status: draft-for-review
 kind: atomic
 children: []
@@ -18,8 +18,8 @@ side_chats: [builder, reviewer]
 inputs: ["UNIT-STAMP80 DONE at sha with feedback entry {item_id,quote,pointer}"]
 output: "feedback item closed; diff only that change; before/after recorded"
 estimated_minutes: 6
-size_bucket: 5
-kill_at_minutes: 10
+size_bucket: 10
+kill_at_minutes: 20
 reviewer: non-maker
 review_method: "sample 5 claims from report; pass only if <=1/5 wrong, with evidence"
 film_or_system: film
@@ -67,6 +67,6 @@ Instance front matter; producer outputs for depends_on; locked transcript + inje
 - Commit touches exactly target_files; JSON diff inside target_paths (+may_create_paths CREATE only); FILL/LINK no key add/remove.
 - item_closed quote/before/after values verify against real files; diff equals that one pointer change; empty-play passes with standards_file token resolved; note passes asset_checks note gate (result: x refuses).
 ## 5. Report + git stamp
-Subject instance_id change. Trailers Job-Type:UNIT-APPLY@v4 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
+Subject instance_id change. Trailers Job-Type:UNIT-APPLY@v5 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
 ## 6. Failure
 Checker refusal fix once, second FAILED cause. Kill at 10 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.
