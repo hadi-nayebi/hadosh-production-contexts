@@ -1,0 +1,25 @@
+[
+ {
+  "job_id": "FIX-1515b",
+  "author": "ravi",
+  "files": [
+   "context/STANDARDS.draft.json",
+   "context/reports/FIX-1515b.md",
+   "jobs/ctx/FIX-1515b.md"
+  ],
+  "deletes": [],
+  "lines_added": 345,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "FIX-1515b.md": [
+    0,
+    215
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "STANDARDS.draft: 38 proposed keys named by types but missing (A17-A22, V17-V35, S6-S18), for Hadi with the set",
+  "enqueued_at": 1797365603.1228588
+ }
+]
