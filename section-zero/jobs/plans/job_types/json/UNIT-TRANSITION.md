@@ -26,6 +26,12 @@ film_or_system: film
 skills_to_load: []
 standards_groups: [structure, visual]
 instance_fill: [objective, source, scope, target_files, target_paths]
+git_schema:
+  claim: {commits: [job_file], trailers: [Job-Type, Category]}
+  blocked: {commits: [job_file, inbox_file], requires: [held_on, blocker_owner]}
+  submit: {commits: [job_file, target_files, inbox_file], refuses: [extra_files, missing_targets, illegal_status_jump], timing: submit_minus_claim_minus_held}
+  review: {commits: [job_file, inbox_file], reviewer: non_maker}
+  conditional: {if_depends_on: depends_on_instances_done, if_hq_required: inbox_file_in_submit}
 written_by: Noema
 instance_id: ""
 type_version: ""
