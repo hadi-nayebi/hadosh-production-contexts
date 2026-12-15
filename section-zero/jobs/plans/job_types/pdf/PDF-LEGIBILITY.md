@@ -3,7 +3,7 @@ type_id: PDF-LEGIBILITY
 title: "Legibility proof phone size"
 group: pdf
 subgroup: review
-version: 3
+version: 4
 status: draft-for-review
 kind: atomic
 children: []
@@ -25,10 +25,10 @@ review_method: "sample 5 claims from report; pass only if <=1/5 wrong, with evid
 film_or_system: film
 skills_to_load: []
 standards_groups: [transcript, visual]
-instance_fill: [objective, source, scope, target_files, target_paths, checklist_file, pdf_sha, panel_ids, maker_run, lead_inbox]
+instance_fill: [objective, source, scope, target_files, target_paths, checklist_file, pdf_file, pdf_sha, panel_ids, maker_run, lead_inbox]
 compartment: unit
 info_flow: "transcript->PDF"
-deliverables: [{"kind": "checklist", "path": "<checklist_file>", "check": "jq -e --arg sha <pdf_sha> --argjson ids <panel_ids> --arg maker <maker_run> '.pdf_sha==$sha and .reader_run!=$maker and ($ids|length)>0 and ([.panels[].panel_id]|sort)==($ids|sort) and ([.panels[]|select(.verdict!=\"pass\" and .verdict!=\"fail\")]|length==0) and ([.panels[]|select((.rule|type)!=\"string\" or (.rule|length)==0)]|length==0) and ([.panels[]|select(.verdict==\"fail\")|select((.fix_type|type)!=\"string\" or (.fix_type|length)==0)]|length==0)' <checklist_file>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/container_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --keys result"}]
+deliverables: [{"kind": "checklist", "path": "<checklist_file>", "check": "jq -e --arg sha <pdf_sha> --argjson ids <panel_ids> --arg maker <maker_run> '.pdf_sha==$sha and (.reader_run|type==\"string\" and length>0) and .reader_run!=$maker and ($ids|length)>0 and ($ids|unique|length)==($ids|length) and ([.panels[].panel_id]|sort)==($ids|sort) and (.render_width_px|type==\"number\" and .>=360 and .<=430) and ([.panels[]|select(.verdict!=\"pass\" and .verdict!=\"fail\")]|length==0) and ([.panels[]|select((.rule|type)!=\"string\" or (.rule|test(\"^[A-Z][A-Z0-9_-]{2,}$\")|not))]|length==0) and ([.panels[]|select(.verdict==\"fail\")|select((.fix_type|type)!=\"string\" or (.fix_type|test(\"^[A-Z][A-Z0-9_-]{2,}$\")|not))]|length==0)' <checklist_file>"}, {"kind": "pdf_binding", "path": "<pdf_file>", "check": "test \"$(sha256sum <pdf_file> | cut -d' ' -f1)\" = \"<pdf_sha>\""}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/container_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --keys result"}]
 git_schema: {}
 written_by: Noema
 instance_id: ""
@@ -60,12 +60,12 @@ Legibility proof phone size. Ready when: PDF-ASSEMBLE. Missing/sha-mismatch sour
 Instance front matter; producer outputs for depends_on; locked transcript + injected standards; template/lifecycle. Nothing else needed.
 ## 3. Steps
 1. Claim: `python3 plans/core/jobs/jobs.py claim <instance_id> --by <worker>` (non-zero = stop, race loser); claimed_by/at commit before work. Mint rule: target_files must include every deliverable path + note path, mint refuses otherwise. (~1 min)
-2. Render pages at phone size and read them; balloon coverage; contrast. Checklist schema: {pdf_sha, reader_run, panels:[{panel_id, verdict: pass|fail, rule: standard id cited, fix_type: required on fail}]}; pdf_sha fill is unquoted 64-hex, panel_ids fill is a JSON array literal, panel_id is segment-qualified. (~3 min)
+2. Render pages at phone size and read them; balloon coverage; contrast. Checklist schema: {pdf_sha, reader_run, render_width_px: phone width actually rendered at (360-430), panels:[{panel_id, verdict: pass|fail, rule: uppercase standard id cited, fix_type: job type id, required on fail}]}; pdf_sha is bound to the real pdf_file by the pdf_binding check, not only to the fill; pdf_sha fill is unquoted 64-hex, panel_ids fill is a JSON array literal, panel_id is segment-qualified. (~3 min)
 3. Seal final commit; readback `git show FETCH_HEAD:<path> | cmp - <path>` per target file; submit note carries `instance: <instance_id>` and `result: <...>` lines. (~1 min)
 ## 4. Done-check (deterministic)
 - Commit touches exactly target_files; JSON diff inside target_paths (+may_create_paths CREATE only); FILL/LINK no key add/remove.
-- Deliverable checks pass; planted verdict outside pass/fail, empty rule, fail without fix_type, empty panel_ids, reader_run == maker_run and empty note refuse.
+- Deliverable checks pass; planted verdict outside pass/fail, empty or prose rule, fail without a type-id fix_type, empty or duplicate panel_ids, empty reader_run, reader_run == maker_run, render_width_px outside phone range, pdf_sha not matching pdf_file and empty note refuse; planted banana rule + empty reader + duplicate panel passed v3 exit 0.
 ## 5. Report + git stamp
-Subject instance_id change. Trailers Job-Type:PDF-LEGIBILITY@v3 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
+Subject instance_id change. Trailers Job-Type:PDF-LEGIBILITY@v4 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
 ## 6. Failure
 Checker refusal fix once, second FAILED cause. Kill at 10 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.
