@@ -1,0 +1,21 @@
+[
+ {
+  "job_id": "SWEEP-1032",
+  "author": "ravi",
+  "files": [
+   "hq/FOCUS.md",
+   "hq/LESSONS.md",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "hq/team_ravi/tldr-20261215-1029__tldr__1029.md"
+  ],
+  "lines_added": 846,
+  "lines_removed": 765,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]

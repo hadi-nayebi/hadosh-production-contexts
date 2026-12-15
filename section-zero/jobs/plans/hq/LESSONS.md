@@ -3191,3 +3191,13 @@ Applied by:
 | Lane | Applied | Evidence |
 |---|---|---|
 | Ravi | 2026-12-15 10:17 EST | census re-run, FOCUS corrected, brief to main |
+
+## L-903 census-resolves-canonical-type-path · 2026-12-15 10:32 EST · Ravi TLDR-1027
+Mistake: review census resolved a type id by glob and picked the stale duplicate in job_types/assets/ (BL-LIGHT-CAMERA v1, fewer deliverables) instead of the canonical job_types/asset/ v3, so BL-LIGHT-CAMERA r2 was quoted PASS at 10:18/10:24 while it fails review_check against v3 deliverable 9; stale was understated 4 vs true 5.
+Fix: census excludes _reviews/, _retired_drafts/ and the duplicate assets/ tree when resolving type ids, and prints the resolved path for any FAIL; a PASS against a duplicate-tree file counts 0.
+How another lane applies it: before quoting review counts, resolve each type id to its canonical group folder only; if two files share a type id, name both and check against the canonical one.
+Evidence: TLDR-1027 census 47 files/33 types 28 PASS 5 FAIL; BL-LIGHT-CAMERA r2 REFUSED deliverable 9 vs asset/BL-LIGHT-CAMERA.md v3 (09:47), assets/BL-LIGHT-CAMERA.md is v1.
+Applied by:
+| Lane | Applied | Evidence |
+|---|---|---|
+| Ravi | 2026-12-15 10:32 EST | census re-run excluding assets/, FOCUS corrected, brief to main |
