@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "MANIFESTO-0300",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER.md",
+   "hq/TIME_LEDGER_HISTORY.jsonl",
+   "hq/team_ravi/manifesto-20261215-0303__manifesto__0303.md",
+   "hq/team_ravi/manifesto-20261215-0305__manifesto__0305.md",
+   "manifesto/20261215-03.md"
+  ],
+  "lines_added": 112,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "end",
+  "status": "review-failed",
+  "what": "hourly manifesto 03:00 + check_types git_schema gate",
+  "enqueued_at": 1797321919.7406664
+ },
+ {
+  "job_id": "SYNC-MERGE-0311",
+  "author": "ravi",
+  "files": [
+   "job_types/TEMPLATE.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ }
+]

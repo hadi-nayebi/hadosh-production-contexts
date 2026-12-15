@@ -33,8 +33,8 @@ git_schema:                    # read by commit_check.py in the commit queue (ne
   claim:    {commits: [job_file], status: CLAIMABLE->CLAIMED, trailers: [Job-Type, Instance, Lifecycle], requires: [claimed_by]}
   blocked:  {commits: [job_file, inbox_file], status: CLAIMED|RUNNING->BLOCKED, trailers: [Job-Type, Instance, Lifecycle, Held-On], requires: [held_on, blocker_owner]}
   checkpoint: {commits: [job_file], status: RUNNING->RUNNING, only_if: "size_bucket >= 30"}
-  submit:   {commits: [job_file, target_files, inbox_file], status: CLAIMED|RUNNING->SUBMITTED, trailers: [Job-Type, Instance, Lifecycle, Film-Delta, System-Delta, Seal-Output, Own-Minutes, Schema-Version], refuses: [extra_files, missing_targets, json_outside_target_paths, key_add_remove_outside_may_create, illegal_status_jump, orphan_target_edit], timing: "Own-Minutes = submit commit time - claim commit time - held/blocked minutes (computed by checker; a wrong trailer is refused)"}
-  review:   {commits: [job_file, inbox_file], status: SUBMITTED|SEALED|IN_REVIEW->DONE|REJECTED, trailers: [Job-Type, Instance, Lifecycle, Seal-Review, Evidence], reviewer: non_maker, on_reject: "same commit creates <id>-R job file"}
+  submit:   {commits: [job_file, target_files, inbox_file], status: CLAIMED|RUNNING->SUBMITTED, trailers: [Job-Type, Instance, Lifecycle, Film-Delta, System-Delta, Seal-Output, Own-Minutes, Schema-Version, Run-Id], refuses: [target_renamed_or_deleted, reused_inbox_note, json_shape_change, held_minutes_edited, extra_files, missing_targets, json_outside_target_paths, key_add_remove_outside_may_create, illegal_status_jump, orphan_target_edit], timing: "Own-Minutes = submit commit time - claim commit time - held/blocked minutes (computed by checker; a wrong trailer is refused)"}
+  review:   {commits: [job_file, inbox_file], status: SUBMITTED|SEALED|IN_REVIEW->DONE|REJECTED, trailers: [Job-Type, Instance, Lifecycle, Seal-Review, Evidence, Run-Id], reviewer: "non_maker (Run-Id != maker_run, not just a different lane name)", on_reject: "same commit creates <id>-R job file"}
   killed:   {commits: [job_file], status: CLAIMED|RUNNING->KILLED, trailers: [Job-Type, Instance, Lifecycle, Kill-Step], refuses: [target_files]}
   reactivate: {commits: [job_file], status: KILLED|ESCALATED->CLAIMABLE, requires: [change_note]}
   invalidate: {commits: [job_file, dependent_job_files], status: "*->INVALIDATED", requires: [source_sha_changed], trailers: [Source-Sha-Old, Source-Sha-New], made_by: "OPS-INSTANCE-CREATE trigger=source-sha (G3): one commit invalidates every transitive dependent of the changed source and mints fresh copies"}
@@ -58,6 +58,9 @@ parent_instance: ""
 redo_of: ""                    # set on -R and reactivated copies
 deadline: ""
 claimed_by: ""
+maker_run: ""                  # runtime run id of the maker, written at submit = trailer Run-Id; reviews must differ
+held_since: ""
+held_minutes: 0                # queue-measured only; changes only on a commit leaving BLOCKED/HELD
 claimed_at: ""
 done_at: ""
 own_minutes: ""

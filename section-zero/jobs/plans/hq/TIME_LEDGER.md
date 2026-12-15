@@ -561,3 +561,39 @@ Wall clock 1081.0 min · main active 410.8 min · 382 turns.
 Spiral 54.0 min; top: Noema channel (Drive/git/email/approval cards) 16.6 min, Audio gate / ear checks / live audio 13.6 min, Slot machine look / renders 7.5 min.
 Biggest sinks: REPORTING · delivery: sz-tldr-5min 75.8 min; FILM · Audio gate / ear checks / live audio 63.8 min; COMMS-PLUMBING · Noema channel (Drive/git/email/approval cards) 54.2 min.
 Worker minutes (parallel, not main time): none.
+
+### Last hour (manifesto 2026-12-15 03:03) — 2026-12-15 02:03 – 03:03 EST
+
+Wall clock 60.0 min · main active 35.8 min · 33 turns.
+
+| Category | min | % of wall clock | % of active |
+|---|---:|---:|---:|
+| FILM | 9.3 | 15.5 | 26.0 |
+| SUPERVISE | 1.3 | 2.2 | 3.6 |
+| COMMS-PLUMBING | 6.7 | 11.2 | 18.8 |
+| REPORTING | 10.7 | 17.8 | 29.9 |
+| SIDE-QUEST | 3.1 | 5.2 | 8.8 |
+| SPIRAL | 4.6 | 7.7 | 12.9 |
+| IDLE | 24.2 | 40.4 | — |
+
+Spiral 4.6 min; top: TLDR / manifesto / charts 2.3 min, Noema queue / rows / lanes 2.0 min, Noema channel (Drive/git/email/approval cards) 0.3 min.
+Biggest sinks: COMMS-PLUMBING · Noema channel (Drive/git/email/approval cards) 6.7 min; FILM · Compartments / timing chain 6.4 min; REPORTING · delivery: sz-tldr-5min 4.7 min.
+Worker minutes (parallel, not main time): none.
+
+### Day (manifesto 2026-12-15 03:03) — 2026-12-14 08:00 – 03:03 EST
+
+Wall clock 1143.0 min · main active 448.6 min · 415 turns.
+
+| Category | min | % of wall clock | % of active |
+|---|---:|---:|---:|
+| FILM | 131.7 | 11.5 | 29.4 |
+| SUPERVISE | 22.2 | 1.9 | 5.0 |
+| COMMS-PLUMBING | 62.8 | 5.5 | 14.0 |
+| REPORTING | 146.0 | 12.8 | 32.5 |
+| SIDE-QUEST | 27.2 | 2.4 | 6.1 |
+| SPIRAL | 58.6 | 5.1 | 13.1 |
+| IDLE | 694.4 | 60.8 | — |
+
+Spiral 58.6 min; top: Noema channel (Drive/git/email/approval cards) 16.8 min, Audio gate / ear checks / live audio 13.6 min, Slot machine look / renders 7.5 min.
+Biggest sinks: REPORTING · delivery: sz-tldr-5min 80.5 min; FILM · Audio gate / ear checks / live audio 63.8 min; COMMS-PLUMBING · Noema channel (Drive/git/email/approval cards) 62.5 min.
+Worker minutes (parallel, not main time): none.
