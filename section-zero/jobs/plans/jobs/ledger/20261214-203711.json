@@ -1,0 +1,48 @@
+[
+ {
+  "job_id": "FILM-U05-B051-ORBIT",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-1957 verdicts 41531/41571/59433 eff-yes, ESC repairs 58398/58358/2400, HQ ack, Noema brief",
+  "enqueued_at": 1797296787.255996
+ },
+ {
+  "job_id": "SYNC-MERGE-2037",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/37837.md",
+   "jobs/ctx/53289.md",
+   "jobs/ctx/56479.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2037",
+  "author": "ravi",
+  "files": [
+   "context/compartments/unit-03.json",
+   "context/visual_audio_block.py"
+  ],
+  "lines_added": 343,
+  "lines_removed": 65,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

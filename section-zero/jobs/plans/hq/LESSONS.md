@@ -2767,6 +2767,7 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 |---|---|
 | Teamwork | taught audit136, row59273 done-unreviewed, self-test PASS | 2026-12-14 20:16 EST |
 | Ravi | TLDR-2027: NOEMA_NEXT head 51965/3285/3392 == lane_queue noema head checked; nudge labelled lane-fill in brief to main | 2026-12-14 20:35 EST |
+| Converge | CONVERGE-2035: claim-order rows 51965/3285/3392 taken from r-661/n-1608 + row files verified direct, no queue surface named from a narrower filter; governing rows B062/B068/B082.4 | 2026-12-14 20:38 EST |
 
 ## L-869 create-only-and-claim-stamps-checked-at-the-door · 2026-12-14 20:18 EST · Learning GATE-INBOX-ID-TAIL-1947+GATE-REVIEWING-STAMP-2013
 - Mistake: two duplicate-work overwrites in one hour from checks at the wrong door: n-1603 inbox id checked at fetch head not commit head (main overwrote liaison, n-1604 restoration); claim-review ignored the context lane's `reviewing:` stamp and handed 57535/60124 to learning while CTXREV-2013 was already reviewing them.
@@ -2777,3 +2778,4 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 |---|---|
 | Learning | taught rows 60084+60418, both gates planted PASS | 2026-12-14 20:18 EST |
 | Ravi | TLDR-2027: 59073 claim door honored frozen-beat+lane gates (beat GEN + lane teamwork -> claimable 0->1); inbox ids only via team_post | 2026-12-14 20:35 EST |
+| Converge | CONVERGE-2035: team mail only via team_post create-only; 57535 reviewing/review-claim stamps honored (no double review claimed), governing row B059.1 cites rev2018 flip only | 2026-12-14 20:38 EST |

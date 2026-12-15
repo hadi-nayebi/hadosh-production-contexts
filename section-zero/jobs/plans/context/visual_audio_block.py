@@ -71,6 +71,12 @@ def fit_words(words, raw, dur):
 def block(bid, timing):
     p = os.path.join(ONSETS, bid + '.json')
     d = json.load(open(p))
+    if len(d.get('clips', [])) > 1:
+        # Row 52807: taking clips[0] silently truncated B032 (5 clips) / B033 (3 clips) to the
+        # first sentence, dropping 14.8 s of transcript from unit-03. A multi-clip beat needs a
+        # concatenated take (staging at/sourceStart/len) before a single-take block can exist.
+        raise ValueError(f"{bid}: {len(d['clips'])} voice clips; single-take block would truncate "
+                         f"the transcript -- concat the clips first (row 52807)")
     voices = [v for c in d.get('clips', []) for v in list((c.get('voices') or {}).values())[:1]]
     if not voices:
         return {"silent_s": timing.get('hold_s', timing.get('silent_s',
@@ -142,7 +148,20 @@ def selftest():
         ("suspect=0, bounds violation t1>dur -> exit 1",
          planted(1.0, [{"id": "w01", "w": "a", "t0": 0.1, "t1": 2.5}]), 1),
     ]
-    ok = True
+    _orig = globals()['ONSETS']
+    try:
+        with tempfile.TemporaryDirectory() as td:
+            globals()['ONSETS'] = td
+            json.dump({'clips': [{'voices': {}}, {'voices': {}}]},
+                      open(os.path.join(td, 'B998.json'), 'w'))
+            try:
+                block('B998', {}); multi_ok = False
+            except ValueError:
+                multi_ok = True
+    finally:
+        globals()['ONSETS'] = _orig
+    print(f"{'PASSED ' if multi_ok else 'FAILED '} multi-clip beat refused, not truncated")
+    ok = multi_ok
     for name, blk, want in cases:
         with tempfile.TemporaryDirectory() as td:
             open(os.path.join(td, 'B999.json'), 'w').write('{}')
