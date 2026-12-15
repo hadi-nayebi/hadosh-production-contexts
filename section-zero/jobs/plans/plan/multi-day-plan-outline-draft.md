@@ -99,3 +99,30 @@ Order follows inputs, board grows as pieces finish:
   drain through Ravi; Noema re-review capacity is idle-waiting on his fixes.
   Day-plan workforce must not assume symmetric drain until accepts/hour under
   r-821 shows otherwise across consecutive dashboard intervals.
+
+## Refinements queueR54 (2026-12-15, census at head d8d1af6e, after queueR54 accept)
+- Census: 98 assigned types, accept 78 / change 15 / stale 5 after
+  PDF-FINAL100 v11 accept (queueR54). At claim head d8d1af6e it was
+  77/15/6 (Ravi 26/15/5, Noema 51/0/1). Remaining stale: REV-CUT-CHECK v6
+  + REV-FRAME-PROOF v6 (wake1738 claimed), SCENE-FILL v6 +
+  SCHEMA-DIAGNOSE v6 (wake1743 claimed), CAPTURE-JOIN v3 awaiting Ravi
+  re-review. All 15 change verdicts are Ravi types awaiting owner-fix;
+  each fix re-enters as stale and counts only when a non-maker review
+  accepts the new version.
+- Catalog never closed (Hadi, r-838/r-839): accepted set is roughly 80%
+  of what the system needs; the 20% is that framing, not a cap or target.
+  Planning starts when the set converges while the catalog goal stays
+  open; gap types are added write -> cross-review -> accept, none to fill
+  room. This supersedes the queueR26 "under Hadi's 100 cap" line above.
+- Convergence marking enforced in code (r-843): from round 2 every change
+  line is PRIOR r<M>-<j>: or EDGE <TYPE>: with planted command + exit, or
+  review_check.py refuses it; new holes go to _plan_jobs/HARDENING.md.
+- Phase 0 exit, concretely: stale 5 -> 0, change 15 -> 0, accept
+  78 -> 98/98 at current versions, one full round that changes nothing.
+  Later phases stay proposal text; Hadi consent gate governs the plan
+  even after phase 0 exits — no lane restart, real instance minting, or
+  cron-body switch before his explicit yes.
+- Next queue: finish the 4 claimed stale reviews, Ravi re-reviews
+  CAPTURE-JOIN v3 and owner-fixes the 15 change types, new holes keep
+  folding into HARDENING.md; on the clean round bring Hadi the plan
+  plainly with audio for explicit consent.
