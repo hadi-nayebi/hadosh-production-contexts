@@ -586,7 +586,15 @@
         ctx.save(); ctx.globalAlpha = st.alpha * (ps.opacity === undefined ? 1 : ps.opacity); ctx.lineCap = ps.cap || st.cap || 'round'; ctx.lineJoin = 'round';
         ctx.setLineDash(ps.dash !== undefined ? dashArr(ps.dash) : dashArr(st.dash)); if (ps.blur) ctx.filter = 'blur(' + ps.blur * k + 'px)';
         ctx.beginPath(); ctx.moveTo(P[0][0] + (ps.dx || 0), P[0][1]); for (let i = 1; i < P.length; i++) ctx.lineTo(P[i][0] + (ps.dx || 0), P[i][1]);
-        ctx.strokeStyle = ps.color; ctx.lineWidth = wpx; ctx.stroke(); ctx.restore();
+        if (st.shaftFade && /^#[0-9a-f]{6}$/i.test(ps.color)) {  // smooth tip->origin alpha gradient
+          const [r, g, b] = hex(ps.color), sf = st.shaftFade;
+          const gr = ctx.createLinearGradient(sf.from[0], sf.from[1], sf.to[0], sf.to[1]);
+          const rgba = a => 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
+          gr.addColorStop(0, rgba(1)); gr.addColorStop(Math.min(1, sf.solid), rgba(1));
+          gr.addColorStop(Math.min(1, sf.end), rgba(0)); gr.addColorStop(1, rgba(0));
+          ctx.strokeStyle = gr;
+        } else ctx.strokeStyle = ps.color;
+        ctx.lineWidth = wpx; ctx.stroke(); ctx.restore();
       }
       geomOut.push({ kind: 'stroke', pts: pts2.map(p => [+p[0].toFixed(2), +p[1].toFixed(2)]), width: +wmax.toFixed(2) });
     }
@@ -704,7 +712,11 @@
       if (dash && q.tr.solid !== undefined) {  // R34: gaps close in place, pattern period constant
         const so = clamp01(val(q, 'solid', t, G, 0)); dash = so >= 1 ? null : [dash[0] + dash[1] * so, dash[1] * (1 - so)];
       }
-      const st = { color, width: val(q, 'width', t, G, p.width === undefined ? 1.5 : p.width), alpha, dash, edge: p.edge, cap: p.cap, minWidth: p.minWidth, glow: p.glow && typeof p.glow === 'object' ? p.glow : undefined,
+      const vst = visualAt(t);
+      if (vst && visLayer && p.kind === 'dots' && (p.names || []).includes(visLayer.origin)
+          && (vst.hub <= 0 || !vst.oif)) return out;  // no hub / origin out of frame: draw no origin dot
+      const st = { color, width: val(q, 'width', t, G, p.width === undefined ? 1.5 : p.width), alpha, dash, edge: p.edge, cap: p.cap, minWidth: p.minWidth,
+        glow: p.glow && typeof p.glow === 'object' && (!vst || vst.hub > 0) ? p.glow : undefined,
         strokes: p.strokes && dash !== p.dash ? p.strokes.map(x => Object.assign({}, x, x.dash ? { dash } : {})) : p.strokes };
       // widthMode "depth": thick 3D lines, widths scale by refDepth/depth at the prim's mean depth (clamped to [kMin, kMax])
       const kOf = P3 => { if (p.widthMode !== 'depth' || C.affine) return 1; const d = P3.reduce((a, P) => a + V3.dot(V3.sub(P, C.eye), C.view), 0) / P3.length;
@@ -724,7 +736,11 @@
               const a = shaft[shaft.length - 1], b = shaft[0], l = Math.hypot(a[0] - b[0], a[1] - b[1]), hl = (p.head.length || 14) * (pivot === 'tip' ? s : 1) * 0.6;
               if (l > hl) shaft[shaft.length - 1] = [a[0] + (b[0] - a[0]) * hl / l, a[1] + (b[1] - a[1]) * hl / l, a[2]];
             }
-            strokePath(shaft, st);
+            if (p.kind === 'arrow' && vst && vst.fade && vst.fade[1] < 1) {
+              // shaft fade: solid from the tip for fade[0] of tip->origin, gone by fade[1]
+              const tip = shaft[shaft.length - 1], org = shaft[0];
+              strokePath(shaft, Object.assign({}, st, { shaftFade: { from: tip, to: org, solid: vst.fade[0], end: vst.fade[1] } }));
+            } else strokePath(shaft, st);
           }
           if (p.kind === 'arrow') head(C, q, Bd, A, st, t, G, pivot === 'tip' ? s : 1);
         });
@@ -947,6 +963,49 @@
       return out;
     }
 
+    // Beat visual camera/layer values (generic): a space3d node in a beat may carry the beat's
+    // visual.camera {pivot:[x,y,z], keys:[{at, off_axis_deg, eye_scale, hub_glow, origin_in_frame,
+    // shaft_fade:[solid,fadeEnd]}]} and visual.layers; the layer whose id starts "arrow-set" may
+    // carry {origin:<point name>, shaft_fade:[solid,fadeEnd], hub_glow}. `at` is beat-local seconds
+    // or {word:<word id>, off:<s>} resolved from the beat word table. Geometry: off_axis_deg orbits
+    // the eye about the camera up axis through pivot (positive = origin side goes left), eye_scale
+    // dollies eye<->pivot, shaft_fade keeps arrow shafts solid for that fraction tip->origin then
+    // fades them to nothing by fadeEnd (no meeting point drawn), hub_glow 0 / origin_in_frame false
+    // suppress the origin dot prim (kind "dots" naming the layer origin) and any prim glow.
+    const vis = n._visual || null;
+    const visLayer = vis && (vis.layers || []).find(l => String(l.id || l.layer || '').startsWith('arrow-set'));
+    const visKeys = (vis && vis.camera && vis.camera.keys || []).map(k => ({
+      at: typeof k.at === 'number' ? k.at : ((vis.words || {})[k.at && k.at.word] || 0) + ((k.at && k.at.off) || 0),
+      off: k.off_axis_deg, eye: k.eye_scale, hub: k.hub_glow, oif: k.origin_in_frame, fade: k.shaft_fade,
+    })).sort((a, b) => a.at - b.at);
+    function visualAt(t) {
+      if (!vis) return null;
+      const out = { off: 0, eye: 1, hub: visLayer && visLayer.hub_glow !== undefined ? visLayer.hub_glow : 1,
+        oif: true, fade: visLayer && visLayer.shaft_fade };
+      if (!visKeys.length) return out;
+      let a = visKeys[0], b = visKeys[visKeys.length - 1];
+      if (t <= a.at) b = a; else if (t >= b.at) a = b;
+      else for (let i = 1; i < visKeys.length; i++) if (t <= visKeys[i].at) { a = visKeys[i - 1]; b = visKeys[i]; break; }
+      const u = a === b ? 0 : clamp01((t - a.at) / (b.at - a.at)), e = u * u * (3 - 2 * u);
+      const mix = (x, y, dflt) => x === undefined && y === undefined ? dflt
+        : (x === undefined ? y : y === undefined ? x : x + (y - x) * e);
+      out.off = mix(a.off, b.off, 0); out.eye = mix(a.eye, b.eye, 1); out.hub = mix(a.hub, b.hub, out.hub);
+      out.oif = (t < b.at ? a.oif : b.oif) !== false;
+      const fa = a.fade || out.fade, fb = b.fade || out.fade;
+      if (fa && fb) out.fade = [fa[0] + (fb[0] - fa[0]) * e, fa[1] + (fb[1] - fa[1]) * e];
+      return out;
+    }
+    function applyVisual(C, t) {
+      const v = visualAt(t); if (!v || C.affine) return C;
+      const pivot = (vis.camera && vis.camera.pivot) || [0, 0, 0];
+      let eye = V3.add(pivot, V3.mul(V3.sub(C.eye, pivot), v.eye));
+      const ang = -v.off * D2R;
+      if (!ang) return Object.assign({}, C, { eye });
+      const axis = V3.norm(C.up), c = Math.cos(ang), sn = Math.sin(ang);
+      const rot = x => V3.add(V3.add(V3.mul(x, c), V3.mul(V3.cross(axis, x), sn)), V3.mul(axis, V3.dot(axis, x) * (1 - c)));
+      return Object.assign({}, C, { eye: V3.add(pivot, rot(V3.sub(eye, pivot))),
+        right: rot(C.right), up: rot(C.up), view: rot(C.view) });
+    }
     // camera_turn (generic, video-agnostic): node.camera_turn.turn {keys:[{t,k}], yaw_to, tilt_deg, ease, pivot}
     // rotates the space camera about a fixed pivot so the bundle swings about that point (the pivot projects to
     // the same screen point at every k). k=1 is the space camera as authored; k=0 is tilted tilt_deg away from
@@ -990,7 +1049,7 @@
       });
     }
     function drawAt(G, t) {
-      const C = applyTurn(space.camera(G, scene.spec.size), t, G); let all = [];
+      const C = applyVisual(applyTurn(space.camera(G, scene.spec.size), t, G), t); let all = [];
       // T10: prims with layer:"ground" (e.g. a table/floor plane) draw first, in declaration order, under every depth-sorted prim
       for (const q of prims) { const gr = q.p.layer === 'ground' ? 1 : 0; all = all.concat(items(q, C, t, G).map((it, j) => Object.assign(it, { o: q.k * 1e6 + j, gr }))); }
       if (n.depthSort !== false && !C.affine) all.sort((a, b) => (b.gr - a.gr) || (a.gr ? a.o - b.o : 0) || (b.depth - a.depth) || (a.o - b.o));   // painter's order, stable
@@ -1015,7 +1074,10 @@
         mainCtx.setTransform(dpr, 0, 0, dpr, -bx * dpr, -by * dpr);
       }
       scene.geom[n.id || ('space3d#' + scene.geomCount)] = { space: n.space, box: [bx, by, w, h], strokes: geomOut.slice(),
-        ...(turn ? { cameraTurnK: +clamp01(turnK(t)).toFixed(6) } : {}) };
+        ...(turn ? { cameraTurnK: +clamp01(turnK(t)).toFixed(6) } : {}),
+        ...(vis ? { visual: (() => { const v = visualAt(t); return { offAxisDeg: +v.off.toFixed(3),
+          eyeScale: +v.eye.toFixed(4), hubGlow: +v.hub.toFixed(4), originInFrame: v.oif,
+          shaftFade: v.fade ? v.fade.map(x => +x.toFixed(4)) : null }; })() } : {}) };
     };
   }
 
@@ -1653,15 +1715,25 @@
       return v;
     };
     const layers = [];
+    const withVisual = (ns, vis, zero, words) => anchors(JSON.parse(JSON.stringify(ns)), zero).map(n => {
+      if (n.type === 'space3d' && vis && (vis.camera || vis.layers))
+        n._visual = { camera: vis.camera || null, layers: vis.layers || [], words: words || {} };
+      return n;
+    });
     for (const b of beats) {
       const ns = b.visual && b.visual.nodes;
-      if (ns && ns.length) layers.push({ beat: b.id, S: b.start, dur: R6(b.end - b.start),
-        nodes: anchors(JSON.parse(JSON.stringify(ns)), b.start) });
+      if (ns && ns.length) {
+        const words = {};
+        for (const w of b.words || (b.audio && b.audio.words && b.audio.words.items) || [])
+          if (w.id) words[w.id] = w.onset_s !== undefined ? w.onset_s : w.t0;
+        layers.push({ beat: b.id, S: b.start, dur: R6(b.end - b.start),
+          nodes: withVisual(ns, b.visual, b.start, words) });
+      }
     }
     for (const u of spec.units || []) {
       const ns = u.visual && u.visual.nodes;
       if (ns && ns.length && u.start !== undefined) layers.push({ unit: u.id, S: u.start,
-        dur: R6(u.end - u.start), nodes: anchors(JSON.parse(JSON.stringify(ns)), u.start) });
+        dur: R6(u.end - u.start), nodes: withVisual(ns, u.visual, u.start, {}) });
     }
     spec._layers = layers;
     return spec;
