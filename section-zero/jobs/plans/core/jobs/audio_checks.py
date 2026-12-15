@@ -115,6 +115,8 @@ def word_items_errs(items, transcript, dur, label):
         if not isinstance(it, dict):
             errs.append(f"{label}: word item {it!r} is not an object")
             continue
+        if set(it) != {"id", "w", "t0", "t1"}:
+            errs.append(f"{label}: word item keys {sorted(it)} != exact id/w/t0/t1 (Noema link r6)")
         wid, w, t0, t1 = it.get("id"), it.get("w"), it.get("t0"), it.get("t1")
         if not isinstance(wid, str) or not wid.strip():
             errs.append(f"{label}: word item id missing")
@@ -231,7 +233,7 @@ def distinct_words(t):
 
 
 def cmd_link(unit, bid, manifest, eid, voice, take_root=None, lead=0.0, tail=0.0,
-             pause_min=None, pause_max=None, pause=None):
+             pause_min=None, pause_max=None, pause=None, lead_max=None, tail_max=None):
     doc = load(unit); idx = find_beat(doc, bid)
     if len(idx) != 1:
         return [f"beat {bid!r}: found {len(idx)} times, want exactly 1"]
@@ -257,6 +259,11 @@ def cmd_link(unit, bid, manifest, eid, voice, take_root=None, lead=0.0, tail=0.0
     for k, want in (("lead_s", lead), ("tail_s", tail)):
         if k in a and num(a[k]) and abs(a[k] - float(want)) > 0.001:
             errs.append(f"beat {bid}: {k} {a[k]} != minted plan value {want}")
+    # Noema link r6: a minted 999 re-times unchecked; bound lead/tail by the
+    # standards range minted as --lead-max/--tail-max (A12 pause range).
+    for k, mx in (("lead_s", lead_max), ("tail_s", tail_max)):
+        if mx is not None and k in a and num(a[k]) and a[k] > float(mx) + EPS:
+            errs.append(f"beat {bid}: {k} {a[k]} above standards max {mx}")
     if a.get("take") != e.get("take"):
         errs.append(f"beat {bid}: take {a.get('take')!r} != manifest {e.get('take')!r}")
     if a.get("take_sha256") != e.get("take_sha256"):
@@ -320,6 +327,22 @@ def cmd_link(unit, bid, manifest, eid, voice, take_root=None, lead=0.0, tail=0.0
             errs.append(f"beat {bid}: take file missing under take_root: {tp}")
         elif hashlib.sha256(open(tp, "rb").read()).hexdigest() != a.get("take_sha256"):
             errs.append(f"beat {bid}: real take file sha != take_sha256")
+        else:
+            # Noema link r6: text bytes with a matching hash sealed; probe the
+            # real take as audio and tie measured duration to take_dur_s.
+            r = subprocess.run(["ffprobe", "-v", "error", "-show_entries",
+                                "stream=codec_type:format=duration", "-of", "json", tp],
+                               capture_output=True, text=True)
+            try:
+                pj = json.loads(r.stdout or "{}")
+                measured = float(pj["format"]["duration"])
+                has_audio = any(s.get("codec_type") == "audio" for s in pj.get("streams", []))
+            except Exception:
+                measured, has_audio = None, False
+            if not has_audio or measured is None:
+                errs.append(f"beat {bid}: take does not probe as audio (text bytes seal no more)")
+            elif num(a.get("take_dur_s")) and abs(measured - a["take_dur_s"]) > 0.15:
+                errs.append(f"beat {bid}: measured take duration {measured:.3f} != take_dur_s {a['take_dur_s']}")
     return errs
 
 
@@ -486,6 +509,21 @@ def selftest():
     man2 = os.path.join(d, "m2.json"); json.dump({"entries": [noprov]}, open(man2, "w"))
     t(cmd_link(unit(good_audio), "b1", man2, "e1", "stage-voice", None, 0.0, 0.2) != [], "manifest entry without provenance refused (Noema r1 d5)")
     t(cmd_link(unit(good_audio), "b1", man, "e1", "final-clone", None, 0.0, 0.2) != [], "wrong-stage voice refused (Noema r1 standards)")
+    # Noema link r6 plants
+    t(cmd_link(unit(dict(good_audio, lead_s=999.0)), "b1", man, "e1", "stage-voice", tr, 999.0, 0.2, lead_max=1.0, tail_max=1.0) != [],
+      "minted lead 999 above standards max refused (r6)")
+    extra_key = json.loads(json.dumps(good_audio)); extra_key["words"]["items"][0]["banana"] = 1
+    manx = json.loads(json.dumps(entry)); manx["words"]["items"][0]["banana"] = 1
+    man4 = os.path.join(d, "m4.json"); json.dump({"entries": [manx]}, open(man4, "w"))
+    t(cmd_link(unit(extra_key), "b1", man4, "e1", "stage-voice", tr, 0.0, 0.2) != [],
+      "word item extra key refused (r6)")
+    text_take = os.path.join(d, "takes", "text.wav"); open(text_take, "w").write("not audio at all")
+    tsha = hashlib.sha256(open(text_take, "rb").read()).hexdigest()
+    tentry = dict(entry, take="text.wav", take_sha256=tsha, words={"take_sha256": tsha, "items": items})
+    man5 = os.path.join(d, "m5.json"); json.dump({"entries": [tentry]}, open(man5, "w"))
+    taudio = dict(good_audio, take="text.wav", take_sha256=tsha, words={"take_sha256": tsha, "items": items})
+    t(cmd_link(unit(taudio), "b1", man5, "e1", "stage-voice", tr, 0.0, 0.2) != [],
+      "text-bytes take with matching hash refused by probe (r6)")
     open(take, "ab").write(b"tamper")
     t(cmd_link(unit(good_audio), "b1", man, "e1", "stage-voice", tr, 0.0, 0.2) != [], "take file not matching sha refused")
     t(cmd_ready_link(unit(good_audio), "b1", man, "e1") == [], "ready-link accepts filled beat + registered take")
@@ -645,7 +683,9 @@ def main(a):
                             float(opt(a, "--lead", 0)), float(opt(a, "--tail", 0)),
                             float(opt(a, "--pause-min")) if opt(a, "--pause-min") is not None else None,
                             float(opt(a, "--pause-max")) if opt(a, "--pause-max") is not None else None,
-                            opt(a, "--pause"))
+                            opt(a, "--pause"),
+                            float(opt(a, "--lead-max")) if opt(a, "--lead-max") is not None else None,
+                            float(opt(a, "--tail-max")) if opt(a, "--tail-max") is not None else None)
         elif len(a) >= 2 and a[0] == "ready-unit":
             errs = cmd_ready_unit(a[1], set(filter(None, (opt(a, "--silent-ok", "") or "").split(","))))
         elif len(a) >= 2 and a[0] == "render":

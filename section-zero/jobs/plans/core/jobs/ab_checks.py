@@ -194,7 +194,7 @@ def evidence_cites(evidence, scores):
     missing = []
     for v, s in scores.items():
         forms = {str(s), str(int(s)) if float(s).is_integer() else str(s)}
-        if v not in ev or not any(re.search(r"(?<![\w.])" + re.escape(f) + r"(?![\w.])", ev)
+        if not re.search(r"(?<![\w-])" + re.escape(v) + r"(?![\w-])", ev) or not any(re.search(r"(?<![\w.])" + re.escape(f) + r"(?![\w.])", ev)
                                   for f in forms):
             missing.append(v)
     return missing
@@ -227,7 +227,12 @@ def cmd_pick(a):
     # A pure rule is "highest score"; anything more ("highest score unless
     # cost doubles") is qualified and must carry evidence addressing it
     # (Noema r3: the qualifier was silently ignored, plain highest applied).
-    pure = re.match(r"\s*(highest|max|lowest|min)(\s+[A-Za-z][\w-]*)?\s*\.?\s*$", rule, re.I)
+    pure = re.match(r"\s*(highest|max|lowest|min)(\s+([A-Za-z][\w-]*))?\s*\.?\s*$", rule, re.I)
+    if pure and pure.group(3):
+        # Noema AB-PICK r5: "highest banana" recomputed as highest score.
+        metric = str(spec.get("metric") or "")
+        if pure.group(3).lower() != metric.lower():
+            return refuse(f"pure rule metric {pure.group(3)!r} != spec metric {metric!r}")
     if m:
         best = (max if m.group(1).lower() in ("highest", "max") else min)(scores.values())
         top = [v for v, s in scores.items() if s == best]
@@ -404,6 +409,18 @@ def selftest():
         q = dict(pick); q["scores"] = {"A": 10, "B": 30, "C": 30}
         json.dump(q, open(pp, "w"))
         check("tie refused", cmd_pick(dict(p, build_sha256=file_sha(rp))), 3)
+        # Noema AB-PICK r5: highest banana; evidence substring citation
+        json.dump(rec, open(rp, "w"))
+        spec2 = dict(spec); spec2["decision_rule"] = "highest banana"
+        json.dump(spec2, open(sp, "w"))
+        q = dict(pick); q["rule"] = "highest banana"; json.dump(q, open(pp, "w"))
+        check("highest banana refused (r5)", cmd_pick(dict(p, spec_sha256=file_sha(sp), build_sha256=file_sha(rp))), 3)
+        spec2["decision_rule"] = "highest score unless cost doubles"; json.dump(spec2, open(sp, "w"))
+        q = dict(pick); q["rule"] = spec2["decision_rule"]
+        q["rule_evidence"] = "banana 10 B 30 C 20 cost doubles checked"
+        json.dump(q, open(pp, "w"))
+        check("evidence substring variant refused (r5)", cmd_pick(dict(p, spec_sha256=file_sha(sp), build_sha256=file_sha(rp))), 3)
+        json.dump(spec, open(sp, "w")); json.dump(pick, open(pp, "w"))
         json.dump(rec, open(rp, "w")); json.dump(pick, open(pp, "w"))
         # Noema r3 planted: doctored build record, invented hadi_ref in both
         # fill and pick, banana evidence, ignored qualifier, one-letter note

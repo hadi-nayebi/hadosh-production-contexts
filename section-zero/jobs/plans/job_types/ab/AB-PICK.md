@@ -3,7 +3,7 @@ type_id: AB-PICK
 title: "Pick the A/B winner by the spec decision rule and Hadi verdict"
 group: ab
 subgroup: pick
-version: 4
+version: 5
 status: draft-for-review
 kind: atomic
 children: []
@@ -21,7 +21,7 @@ estimated_minutes: 7
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: "non-maker"
-review_method: "rerun ab_checks.py pick; the other lead re-applies the spec decision rule to the build scores and records the evidence; Hadi-Ref trailer equals the pick hadi_ref"
+review_method: "rerun ab_checks.py pick (pure-rule metric word must equal the spec metric — highest banana refuses; evidence cites each variant word-boundary, not substring); qualified-rule judgement is reviewer-only: the reviewer re-applies the qualifier from rule_evidence, no checker proves it; the verdict record writer is the lead recording Hadi verdict (named in the record), provenance beyond the pinned sha is reviewer-checked"
 film_or_system: film
 skills_to_load: []
 standards_groups: ["structure"]
@@ -79,13 +79,13 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Commit touches exactly `target_files`; the JSON diff stays inside `target_paths`; no key added or removed.
-- ab_checks.py pick exits 0: build record, spec and verdict record sha256 equal their mint-time pins, winner and losers exactly partition the build-record variants, pick scores equal build scores, rule is the spec decision_rule verbatim and recomputes to the winner (pure highest/lowest) or carries rule_evidence citing every metric value and addressing any qualifier, hadi_ref and winner equal the verdict record's
+- ab_checks.py pick exits 0: build record, spec and verdict record sha256 equal their mint-time pins, winner and losers exactly partition the build-record variants, pick scores equal build scores, rule is the spec decision_rule verbatim and recomputes to the winner (pure highest/lowest) or carries rule_evidence citing every metric value and addressing any qualifier, hadi_ref and winner equal the verdict record's; pure rule metric word equals spec metric and evidence variant citations are word-boundary
 - every loser is named exactly once, so AB-RETIRE can be minted per loser from this record
 - submit note passes ab_checks.py note: instance, winner and hadi_ref lines equal the pick record, result at least 3 distinct words
 
 ## 5. Report + git stamp
 Subject: `<instance_id> ab-pick done`
-Trailers: `Job-Type: AB-PICK@v4` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: AB-PICK@v5` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.
