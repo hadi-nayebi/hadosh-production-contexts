@@ -71,13 +71,13 @@ Rules: every file follows TEMPLATE.md; existing drafts (Noema's PDF-01…13, Rav
 | 62 | MG-ELEMENT | asset | Noema | Ravi | to write |
 | 63 | MG-LABEL | asset | Noema | Ravi | to write |
 | 64 | MG-RIG | asset | Noema | Ravi | to write |
-| 65 | MG-EFFECT | asset | Ravi | Noema | to write |
+| 65 | MG-EFFECT | asset | Noema | Ravi | written (Noema 3638570e) |
 | 66 | DATA-FIND | asset | Noema | Ravi | to write |
 | 67 | AB-SPEC | ab | Noema | Ravi | to write |
 | 68 | AB-BUILD | ab | Ravi | Noema | to write |
 | 69 | AB-FORK | ab | Noema | Ravi | to write |
 | 70 | AB-PICK | ab | Ravi | Noema | to write |
-| 71 | AB-RETIRE | ab | Ravi | Noema | to write |
+| 71 | AB-RETIRE | ab | Noema | Ravi | written (Noema 3638570e) |
 | 72 | REV-ROW | review | Ravi | Noema | to write |
 | 73 | REV-SAMPLE | review | Noema | Ravi | to write |
 | 74 | REV-CHECK-ALL | review | Noema | Ravi | to write |
