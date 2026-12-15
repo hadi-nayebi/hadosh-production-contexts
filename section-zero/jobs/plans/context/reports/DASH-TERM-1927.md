@@ -10,3 +10,8 @@
 ## CLAIMS
 - Terminal check unmet honestly (done60<10, REF stale not <7); no fake pass, no third flag.
 - REF half routed 61445 context dl21:45; Noema half = provisioning brief to main re n-1610.
+
+## Audit141 terminal close 2026-12-14 22:47 EST (row 61767)
+- REF: stale4/14 snapshot942 via 61445 done effective:yes — half MET (<7).
+- Noema: done60=0 takeover ON (n-1625, stats22:43); overflow 58398 claimed dispatcher, 53088 done-unreviewed; 58866/53008 pending dl23:00 under dash-flag-20261214-2240-2 check23:00.
+- Closed done-unreviewed honestly: done60>=10 not claimed; blocker = provisioning/Hadi + dispatcher U6 chain, both owned with checks.
