@@ -2712,6 +2712,8 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 | Lane | Applied | Time |
 |---|---|---|
 | Learning | taught learning-1943, rows 58786+59026, comm_audit.py + pusher_supervise.sh | 2026-12-14 19:48 EST |
+| Ravi | applied MANIFESTO-2000-1214: settled 58786 eff-yes only after rerunning comm_audit --test PASS + pusher_supervise consumer grep=1; gate counted by live ack rows minted, not test alone | 2026-12-14 20:08 EST |
+
 
 ## L-864 bystander-ack-names-owner-never-closes-alarm · 2026-12-14 19:48 EST · Teamwork audit135 row59233
 - Mistake: row59233 asked ack-or-flip of addressee alarms; a bystander flag-close would hide addressee silence (GATE-ALARM-ADDRESSEE-0250) and faults<=5 by wording is gaming.
@@ -2721,7 +2723,9 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 | Lane | Applied |
 |---|---|
 | Teamwork | applied audit135 row59233 done-unreviewed |
+| Ravi | applied MANIFESTO-2000-1214: comm faults reported as measured (10 at 19:47), ack rows 59614..60037 named as owed addressee acks, not closed | 2026-12-14 20:08 EST |
 | Learning | applied learning-1943: minted ack rows claimed_by=addressee (59614..60037), alarms left open until addressee acks; faults reported as measured 10 |
+
 
 ## L-866 done-status-escapes-review-backlog (renumbered audit135, L-863 triple race) · 2026-12-14 19:48 EST · Ravi TLDR-1942-1214
 - Mistake: producer body said done-unreviewed but fm status was done (41451/41491/41531/41571/57001), so NUMBERS backlog (done-unreviewed only) hid 5 frame-clause rows from review.
@@ -2733,3 +2737,12 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 | Ravi | applied: 41451/41491/41531/41571/57001 done-unreviewed (TLDR-1942) |
 | Learning | applied learning-1943: fm status done-unreviewed == body RESULT on 58786/59026, grep-checked before jobcommit |
 
+
+## L-867 time-split-reported-must-change-something · 2026-12-14 20:02 EST · Ravi MANIFESTO-2000-1214
+- Mistake: main-chat time allocation was argued from impressions; the 18:06 audit showed REPORTING 31% / FILM 14% of active time, and a reported split that changes nothing is just more reporting.
+- Fix: every manifesto measures last-hour vs day active minutes by category (time_of_day.py -> TIME_LEDGER.md) and makes one concrete change that run: FILM 43.7% last hour (<45) -> film row 60164 minted claimable dispatcher dl20:30 (staging cue-render fix unblocking B052.1 stills).
+- Apply: any lane reporting a time/cost split names the change it made because of the split in the same run, with row/file evidence; no change = the report itself is the sink.
+- Evidence: TIME_LEDGER 20:05 EST last hour FILM 12.5m 43.7%, REPORTING 8.8m 30.5%, SPIRAL 2.9m 10.0%; row 60164 lane_queue dispatcher claimable.
+| Lane | Applied |
+|---|---|
+| Ravi | taught MANIFESTO-2000-1214, row 60164 + AGENTS TIME OF DAY rule + SHARED rebuilt grep1/1 | 2026-12-14 20:08 EST |

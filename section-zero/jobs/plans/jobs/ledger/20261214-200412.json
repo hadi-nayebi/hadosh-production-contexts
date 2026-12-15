@@ -1,0 +1,72 @@
+[
+ {
+  "job_id": "ACK-OLDEST-HQ-1827",
+  "author": "ravi",
+  "files": [
+   "context/reports/ACK-OLDEST-HQ-1827.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/57937.md",
+   "jobs/ctx/58786.md"
+  ],
+  "lines_added": 109,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "ACK-OLDEST-HQ-1827.md": [
+    0,
+    950
+   ]
+  },
+  "steps": [
+   "?/pending: minted TLDR-1827 starve teamwork atomic gate",
+   "?/done-unreviewed: audit134 ack-oldest + owed-cite gate faults13->10"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-1943 verdict eff-yes ok5",
+  "enqueued_at": 1797291186.5425403
+ },
+ {
+  "job_id": "SYNC-MERGE-2004",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/2400.md",
+   "jobs/ctx/41531.md",
+   "jobs/ctx/41571.md",
+   "jobs/ctx/56018.md",
+   "jobs/ctx/58358.md",
+   "jobs/ctx/58398.md",
+   "jobs/ctx/59433.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 7 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2004",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "context/units/unit-06/slot_v2/README_CACHE.md",
+   "hq/NOEMA_NEXT.md",
+   "hq/TIME_LEDGER.md"
+  ],
+  "lines_added": 71,
+  "lines_removed": 18,
+  "beat_bytes": {
+   "README_CACHE.md": [
+    0,
+    1231
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
