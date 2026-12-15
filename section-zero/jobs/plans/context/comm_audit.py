@@ -391,14 +391,21 @@ def audit(msgs, now, max_age, window_h=6):
 
 
 def validate_alarm_esc_row(row):
-    """GATE-COMM-ALARM-AUTOCLAIM-0744 (M-13): an ESC alarm row is refused unless it
-    is claimed by its addressee lane at mint (row45900 sat pending past dl with
-    claimed_by empty: minting/surfacing != claim). Returns refusal or ''."""
+    """GATE-ESCACK-GHOST-2043 (61492, supersedes GATE-COMM-ALARM-AUTOCLAIM-0744
+    claimed-at-mint): an ack row is ack DEBT, not a worker claim. Mint shape is
+    status pending + ack_owner=addressee lane + claimed_by empty, so it is
+    lane-queue claimable (ESC leads, M-13 visibility) and never a ghost
+    (jobstats ghost = claimed/running idle>10m; 22 mint-stamped claimed rows
+    inflated ghost23 with no agent). Refused: ack_owner != lane, any
+    claimed_by stamp at mint, or claimed/running status. Returns refusal or ''."""
     lane_ = str(row.get('lane') or '').strip()
+    ack_owner = str(row.get('ack_owner') or '').strip()
     claimed = str(row.get('claimed_by') or '').strip()
-    if not lane_ or claimed != lane_:
-        return (f"ESC alarm row {row.get('id', '?')} refused: claimed_by={claimed or 'empty'} "
-                f"!= addressee lane {lane_ or '?'} (auto-claim at mint, M-13)")
+    status = str(row.get('status') or 'pending').strip()
+    if not lane_ or ack_owner != lane_ or claimed or status != 'pending':
+        return (f"ESC ack row {row.get('id', '?')} refused: ack_owner={ack_owner or 'empty'} "
+                f"lane={lane_ or '?'} claimed_by={claimed or 'empty'} status={status} "
+                f"(mint pending + ack_owner=lane + claimed_by empty; claimed-no-agent = ghost)")
     return ''
 
 
@@ -406,7 +413,7 @@ def alarm_escalations(faults, age_min=30):
     """GATE-ALARM-AGE-0520 + GATE-COMM-ALARM-AUTOCLAIM-0744 + GATE-COMM-AUTOMINT-0915
     (47738, M-13 recurrence): ANY fault unanswered >30m to a named lane
     auto-mints a laned ESC row spec for the ADDRESSEE, stamped
-    claimed_by=addressee lane + status claimed at mint (broadcast faults emit
+    ack_owner=addressee lane + status pending + claimed_by empty at mint (61492; broadcast faults emit
     none; acked alarms never reach faults,
     so they mint nothing). Caller mints via rowmint from this spec; audit stays
     read-only. Every spec passes validate_alarm_esc_row or it is not emitted."""
@@ -416,7 +423,7 @@ def alarm_escalations(faults, age_min=30):
         if o['age'] > thresh and o['to'] not in ('all', '?', ''):
             slug = re.sub(r'[^A-Za-z0-9]+', '-', o['id']).strip('-').upper()
             spec = dict(id=f'ESC-ALARM-{slug}', family='ESC', lane=o['to'], owner=o['to'],
-                        claimed_by=o['to'], status='claimed', age=o['age'],
+                        ack_owner=o['to'], claimed_by='', status='pending', age=o['age'],
                         src_id=o['id'], frm=o['frm'],
                         check=f"addressee {o['to']} acks/answers {o['id']} citing its id, or closes it terminal with cause")
             if not validate_alarm_esc_row(spec):
@@ -425,9 +432,10 @@ def alarm_escalations(faults, age_min=30):
 
 
 def esc_claimed_past_dl(rows, msgs, now):
-    """GATE-ESC-CLAIMED-PASTDL-1115 (49140): an ESC row status claimed/running
-    past its deadline with no exact-id ack in HQ and no flip is a fault, and
-    the consumer itself emits the auto-escalation spec (claimed_by=lane) --
+    """GATE-ESC-CLAIMED-PASTDL-1115 (49140) + 61492: an ESC row status
+    claimed/running/pending (ack-debt rows mint pending) past its deadline
+    with no exact-id ack in HQ and no flip is a fault, and
+    the consumer itself emits the auto-escalation spec (ack_owner=lane) --
     claimed != acked (48766 sat claimed past dl11:10, invisible). Acked =
     a later HQ message from the row's lane/claimer (or an ack/answer/
     adoption) citing the row id exactly. Before-dl and acked pass."""
@@ -435,7 +443,7 @@ def esc_claimed_past_dl(rows, msgs, now):
     for row in rows:
         if str(row.get('family') or '') != 'ESC':
             continue
-        if str(row.get('status') or '') not in ('claimed', 'running'):
+        if str(row.get('status') or '') not in ('claimed', 'running', 'pending'):
             continue
         dl = parse_at(row.get('deadline'))
         if not dl or now <= dl:
@@ -454,8 +462,8 @@ def esc_claimed_past_dl(rows, msgs, now):
         faults.append(dict(id=rid, row=row.get('row'), lane=lane_,
                            mins_past=int((now - dl).total_seconds() // 60),
                            escalation=dict(id=f'ESC-CLAIMED-PASTDL-{slug}', family='ESC',
-                                           lane=lane_, owner=lane_, claimed_by=lane_,
-                                           status='claimed', src_id=rid,
+                                           lane=lane_, owner=lane_, ack_owner=lane_,
+                                           claimed_by='', status='pending', src_id=rid,
                                            check=f"{lane_} acks {rid} citing its id or flips it; claimed past dl is a fault")))
     return faults
 
@@ -463,7 +471,8 @@ def esc_claimed_past_dl(rows, msgs, now):
 def mint_ack_rows(specs, ctx_dir=None, now=None):
     """GATE-COMM-ACK-1653 (55651, M-13): actually mint/assign the exact-id ack
     row for every fault spec (alarm_escalations / esc_claimed_past_dl), not
-    just print ESCALATE. Addressee lane owns it, claimed_by=lane at mint,
+    just print ESCALATE. Addressee lane owns it, ack_owner=lane + pending +
+    claimed_by empty at mint (61492, never a ghost claim),
     deadline now+30m. Dedupe by exact id: an existing row is assigned as-is
     (minted=False), never duplicated. Answered asks produce no spec, so they
     mint nothing. Caller opts in with --mint-acks; plain audit stays read-only."""
@@ -489,11 +498,11 @@ def mint_ack_rows(specs, ctx_dir=None, now=None):
                             deadline=dl, minted=False))
             continue
         import rowmint
-        n = rowmint.mint(spec['id'], 'ESC', 'ALL', spec['lane'], 'claimed',
+        n = rowmint.mint(spec['id'], 'ESC', 'ALL', spec['lane'], 'pending',
                          d=ctx_dir, target='plans/hq/HQ.json')
         path = os.path.join(ctx_dir, f'{n}.md')
         s = open(path).read()
-        extra = (f"lane: {spec['lane']}\nclaimed_by: {spec['lane']}\n"
+        extra = (f"lane: {spec['lane']}\nack_owner: {spec['lane']}\nclaimed_by: \"\"\n"
                  f"deadline: \"{dl}\"\nsrc_id: \"{spec.get('src_id', '')}\"\n"
                  f"check: \"{spec['check']}\"\n"
                  f"waiting_for: \"row {n} owner {spec['lane']} dl {dl}: ack {spec.get('src_id', '')} citing its exact id\"\n")
@@ -652,24 +661,26 @@ def selftest():
           and 'dash-5' not in ids and 'teamwork-rec-20261214-0317' not in ids
           and 'lia-1' not in ids and 'self-1' in ids and 'self-2' not in ids)
     # GATE-COMM-AUTOMINT-0915 (47738) planted: 31m named-lane fault (any kind)
-    # mints claimed_by addressee, 29m passes, broadcast never mints; acked
+    # mints ack_owner=addressee pending, 29m passes, broadcast never mints; acked
     # alarm below mints nothing (never reaches faults).
     esc = alarm_escalations([dict(id='dash-9', frm='dashboard', to='dispatcher', age=31, kind='flag'),
                              dict(id='dash-10', frm='dashboard', to='dispatcher', age=29, kind='flag'),
                              dict(id='dash-11', frm='dashboard', to='all', age=200, kind='flag')])
     ok = ok and [e['id'] for e in esc] == ['ESC-ALARM-DASH-9'] and esc[0]['lane'] == 'dispatcher'
-    # GATE-COMM-ALARM-AUTOCLAIM-0744 planted: alarm >30m to dispatcher auto-mints ESC
-    # stamped claimed_by=dispatcher; acked alarm mints nothing; unclaimed past-dl
-    # ESC row like 45900 is refused by the validator.
+    # GATE-ESCACK-GHOST-2043 (61492) planted: alarm >30m auto-mints ESC pending
+    # ack_owner=dispatcher claimed_by empty; acked alarm mints nothing; the old
+    # claimed-no-agent shape and ack_owner mismatch are refused.
     auto = audit([dict(src='x', i=0, id='dash-auto', frm='dashboard', to='dispatcher', kind='alarm',
                        re='', body='idle?', at=t0, status='open'),
                   dict(src='x', i=1, id='dash-acked', frm='dashboard', to='dispatcher', kind='alarm',
                        re='', body='idle?', at=t0, status='acked')],
                  t0 + dt.timedelta(minutes=45), 30)['escalations']
-    ok = ok and [(e['id'], e['lane'], e['claimed_by'], e['status']) for e in auto] == \
-        [('ESC-ALARM-DASH-AUTO', 'dispatcher', 'dispatcher', 'claimed')]
-    ok = ok and bool(validate_alarm_esc_row(dict(id='ESC-ALARM-DASH-0344-0652', lane='dispatcher',
-                                                 claimed_by='', status='pending')))
+    ok = ok and [(e['id'], e['lane'], e['ack_owner'], e['claimed_by'], e['status']) for e in auto] == \
+        [('ESC-ALARM-DASH-AUTO', 'dispatcher', 'dispatcher', '', 'pending')]
+    ok = ok and bool(validate_alarm_esc_row(dict(id='ESC-ALARM-OLD-GHOST', lane='main',
+                                                 claimed_by='main', status='claimed')))
+    ok = ok and bool(validate_alarm_esc_row(dict(id='ESC-ALARM-WRONG-OWNER', lane='main',
+                                                 ack_owner='context', claimed_by='', status='pending')))
     ok = ok and not validate_alarm_esc_row(auto[0])
     # GATE-ESC-CLAIMED-PASTDL-1115 (49140) planted: claimed past dl no ack ->
     # fault + auto-escalation spec; claimed before dl passes; acked past dl
@@ -686,7 +697,7 @@ def selftest():
                   re='ESC-C', body='on ESC-C', at=t0)]
     _f = esc_claimed_past_dl(_rows, _msgs, t0)
     ok = ok and [x['id'] for x in _f] == ['ESC-A'] and _f[0]['mins_past'] == 50 \
-        and _f[0]['escalation']['claimed_by'] == 'main' \
+        and _f[0]['escalation']['ack_owner'] == 'main' and _f[0]['escalation']['claimed_by'] == '' \
         and not validate_alarm_esc_row(_f[0]['escalation'])
     # GATE-COMM-SUPERSEDE-CLOSE-1414 (52607, L-819) planted t-119/t-120 pattern:
     # earlier collaboration alone faults 1; later same-sender collaboration to
@@ -732,7 +743,7 @@ def selftest():
     _ans=[_owed[0],dict(_owed[1],id='ack-ans',body='orch-9 adopted, gate row minted')]
     ok = ok and 'orch-9' in [f['id'] for f in audit(_owed,_now,30)['faults']] and 'orch-9' not in [f['id'] for f in audit(_ans,_now,30)['faults']]
     # GATE-COMM-ACK-1653 (55651) planted: dash-promo fault gets a real ack row
-    # (lane=addressee, claimed_by=lane, dl=now+30m); re-mint assigns the same
+    # (lane=ack_owner=addressee, pending, claimed_by empty, dl=now+30m); re-mint same
     # row (no duplicate); answered ask mints nothing.
     import tempfile as _tf
     with _tf.TemporaryDirectory() as _td:
@@ -748,7 +759,8 @@ def selftest():
                           t0 + dt.timedelta(minutes=45), 30)['escalations']
         _ack_ok = (len(_m1) == 1 and _m1[0]['minted'] and _m1[0]['lane'] == 'main'
                    and _m1[0]['deadline'] == '2026-12-13 12:30 EST'
-                   and 'claimed_by: main' in _rowfile and 'dash-promo-20261214-1544' in _rowfile
+                   and 'ack_owner: main' in _rowfile and 'claimed_by: ""' in _rowfile
+                   and 'status: pending' in _rowfile and 'dash-promo-20261214-1544' in _rowfile
                    and len(_m2) == 1 and not _m2[0]['minted'] and _m2[0]['row'] == _m1[0]['row']
                    and len(os.listdir(_td)) == 1 and _answered == []
                    and mint_ack_rows(_answered, ctx_dir=_td, now=t0) == [])
@@ -839,7 +851,7 @@ def selftest():
     ok = ok and _load_ok
     print('GATE-CHANNEL-LOADER-1827', 'PASS' if _load_ok else 'FAIL', check_loaders([DRIVE])[:80])
     print('SELFTEST', 'PASS' if ok else 'FAIL', 'unanswered=', ids, 'escalations=', [e['id'] for e in esc],
-          'auto-claim=', [(e['id'], e['claimed_by']) for e in auto])
+          'ack-owner=', [(e['id'], e['ack_owner']) for e in auto])
     return 0 if ok else 1
 
 
@@ -873,11 +885,11 @@ if __name__ == '__main__':
         for o in sorted(r['faults'], key=lambda o: -o['age'])[:25]:
             print(f"  OPEN {o['age']:>4}m {o['src']}:{o['id']} {o['frm']}->{o['to']} [{o['kind']}] {o['gist']}")
         for e in r['escalations']:
-            print(f"  ESCALATE {e['age']:>4}m mint {e['id']} lane:{e['lane']} claimed_by:{e['claimed_by']} for {e['src_id']} ({e['frm']}->{e['lane']})")
+            print(f"  ESCALATE {e['age']:>4}m mint {e['id']} lane:{e['lane']} ack_owner:{e['ack_owner']} for {e['src_id']} ({e['frm']}->{e['lane']})")
         for m in r.get('ack_rows', []):
             print(f"  ACK-ROW {'MINTED' if m['minted'] else 'EXISTS'} row{m['row']} {m['id']} lane:{m['lane']} dl {m['deadline']}")
         for f in r['esc_claimed_past_dl']:
-            print(f"  ESC-CLAIMED-PASTDL {f['mins_past']:>4}m {f['id']} lane:{f['lane']} mint {f['escalation']['id']} claimed_by:{f['escalation']['claimed_by']}")
+            print(f"  ESC-PASTDL {f['mins_past']:>4}m {f['id']} lane:{f['lane']} mint {f['escalation']['id']} ack_owner:{f['escalation']['ack_owner']}")
         print('  silent >90m:', r['silent'] or 'none')
         print('  one-way channels (asks, no reply traffic):', r['one_way'] or 'none')
         print('  noise last 3h:', r['noise'])

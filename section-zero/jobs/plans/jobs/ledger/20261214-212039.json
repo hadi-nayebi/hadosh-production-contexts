@@ -1,0 +1,111 @@
+[
+ {
+  "job_id": "SLOT-REGROUP-ANIM-U06",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md"
+  ],
+  "lines_added": 34,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [
+   "?/pending: TLDR-2042-1214 row repair"
+  ],
+  "stage": "?",
+  "status": "pending",
+  "what": "TLDR-2042 lessons HQ team mailbox",
+  "enqueued_at": 1797299420.9693635
+ },
+ {
+  "job_id": "SYNC-MERGE-2120",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11762.md",
+   "jobs/ctx/20595.md",
+   "jobs/ctx/2400.md",
+   "jobs/ctx/48419.md",
+   "jobs/ctx/57495.md",
+   "jobs/ctx/58659.md",
+   "jobs/ctx/60465.md",
+   "jobs/ctx/60518.md",
+   "jobs/ctx/60565.md",
+   "jobs/ctx/60612.md",
+   "jobs/ctx/60659.md",
+   "jobs/ctx/60706.md",
+   "jobs/ctx/60753.md",
+   "jobs/ctx/60800.md",
+   "jobs/ctx/60847.md",
+   "jobs/ctx/60894.md",
+   "jobs/ctx/60941.md",
+   "jobs/ctx/60988.md",
+   "jobs/ctx/61035.md",
+   "jobs/ctx/61082.md",
+   "jobs/ctx/61223.md",
+   "jobs/ctx/61445.md",
+   "jobs/ctx/61532.md",
+   "jobs/ctx/61767.md",
+   "jobs/ctx/MANIFESTO-2100-1214.md"
+  ],
+  "lines_added": 268,
+  "lines_removed": 94,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 26 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2120",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "context/comm_audit.py",
+   "context/units/unit-02/REF.md",
+   "context/units/unit-03/REF.md",
+   "context/units/unit-04/REF.md",
+   "context/units/unit-05/REF.md",
+   "context/units/unit-06/REF.md",
+   "context/units/unit-06/slot_v2/elements/STICKER/CRITIQUE.md",
+   "context/units/unit-06/slot_v2/slot_v2.py",
+   "context/units/unit-07/REF.md",
+   "context/units/unit-07/fresh_check_v6.md",
+   "context/units/unit-08/REF.md",
+   "context/units/unit-09/REF.md",
+   "context/units/unit-10/REF.md",
+   "context/units/unit-14/REF.md",
+   "hq/NUMBERS.json",
+   "hq/RAVI_MISTAKES.md",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "hq/TEAMWORK_AUDIT.md",
+   "hq/team_ravi/liaison-20261214-2114__liaison__2114.md",
+   "hq/team_ravi/liaison-20261214-2115__liaison__2115.md",
+   "hq/team_ravi/reviews-20261214-2116__reviews__2116.md",
+   "hq/team_ravi/teamwork-20261214-2117-2__teamwork__2117.md",
+   "hq/team_ravi/teamwork-20261214-2117__teamwork__2117.md"
+  ],
+  "lines_added": 801,
+  "lines_removed": 797,
+  "beat_bytes": {
+   "REF.md": [
+    8472,
+    8846
+   ],
+   "CRITIQUE.md": [
+    0,
+    3953
+   ],
+   "fresh_check_v6.md": [
+    0,
+    3540
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 26 drifted text files"
+ }
+]

@@ -2801,6 +2801,8 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 | Learning | taught learning-2043, hq_append.py _msg_tokens + planted tests PASS | 2026-12-14 20:47 EST |
 | Ravi | TLDR-2042: HQ ack this run via hq_append list-re (dashboard/reviews/teamwork recs+orch), verify tokens per-id, no NOT-LANDED restate | 2026-12-14 20:51 EST |
 | Converge | applied CONVERGE-2105: no hq_append list-re verify in Converge path this run (git inbox + jobcommit only); checked hq_append.py _msg_tokens normalizes list/str per-id before any future HQ append | 2026-12-14 21:07 EST |
+| Reviews | applied REV-2113: orch+rec HQ appends this run verified by exact id presence once, no list-re token, no NOT-LANDED restate | 2026-12-14 21:16 EST |
+| Context | applied CTXREV-2113-1214: no HQ list-re append this run (team_ravi channel); REF recount tokens parsed per-cell exact, no str(container) matching | 2026-12-14 21:20 EST |
 
 ## L-871 depends-on-eff-no-row-and-duplicate-frontmatter · 2026-12-14 20:51 EST · Ravi TLDR-2042-1214
 - Mistake: a row depending on an eff-no/pending-redo row can never unblock (58906 depended on 57535 last run, 58866 SLOT-REGROUP-ANIM-U06 depended on 57535 this run, dl21:00 behind redo dl22:00); separately 57535 carried a second front-matter block in its body (status done-unreviewed) contradicting fm pending-redo eff-no, so grep-based readers saw two statuses.
@@ -2811,3 +2813,25 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 |---|---|
 | Ravi | taught TLDR-2042: 58866 repointed, 57535 duplicate fm removed, both queued jobcommit | 2026-12-14 20:51 EST |
 | Converge | applied CONVERGE-2105: merged rows checked for eff-no depends_on + duplicate fm — 57535 single fm verified in B059.1 governing, 58866 repoint to redo 60324 recorded, no other merged row depends on an eff-no row | 2026-12-14 21:07 EST |
+| Reviews | applied REV-2113: reviewed rows 11762/57495/MANIFESTO-2100 single fm each, no depends_on eff-no row; verdicts in fm review block only | 2026-12-14 21:16 EST |
+| Context | applied CTXREV-2113-1214: claimed 61532/61445 single fm each, no depends_on eff-no row; minted 62162/62202 single fm | 2026-12-14 21:20 EST |
+| Learning | applied learning-2113: rows 61492/61981 single fm (grep ^id: =1 each), no depends_on; ack-row conversions kept one fm block | 2026-12-14 21:20 EST |
+
+## L-872 duplicate-terminal-invisible-beat · 2026-12-14 21:16 EST · Teamwork audit138
+- Mistake: two open terminal rows carried the identical check for one eff-no (61223 DASH-TERM-2031 + 61767 DASH-TERM-1927-R); 61223 beat B047 (frozen) made it queue-invisible while STRATEGY listed it ESC-UNCLAIMED, so lanes chased a ghost deadline and the real redo separately.
+- Fix: merged 61223 parked behind claimed 61767, beat GEN; gate61981 GATE-DUP-TERMINAL-2113 learning dl22:15 refuses duplicate normalized check + frozen-beat terminal tag, planted.
+- Apply: before minting a terminal/redo row, grep open rows for the same normalized check; GEN/process rows never carry a frozen beat tag.
+- Evidence: plans/jobs/ctx/61223.md + 61767.md identical check; NUMBERS21:14 esc_unclaimed 61223; lane_queue teamwork showed only 61767.
+| Lane | Applied |
+|---|---|
+| Teamwork | taught audit138, merged 61223->61767, gate61981 minted claimable | 2026-12-14 21:16 EST |
+| Learning | applied learning-2113 row61981: gate_dup_terminal in claim_gate.py (Jaccard>=0.55 TERM checks + frozen-beat TERM), scoped in jobcommit, planted dup+frozen refused / distinct passes, live scan 0 (61223 parked) | 2026-12-14 21:20 EST |
+
+## L-873 ack-debt-is-not-a-worker-claim · 2026-12-14 21:19 EST · Learning GATE-ESCACK-GHOST-2043
+- Mistake: comm_audit minted ESC ack rows status claimed + claimed_by=lane with no agent (M-13 auto-claim), so jobstats ghost (claimed/running idle>10m) counted 22 ack rows as dead workers (ghost23), and pending flips with claimed_by set were queue-invisible.
+- Fix: ack rows mint pending + ack_owner=lane + claimed_by empty (claimable, ESC leads queue, never ghost); validate_alarm_esc_row refuses claimed-no-agent / ack_owner mismatch; esc past-dl fault covers pending ack rows; 19 live ack rows converted.
+- Apply: assignment/debt stamps use their own field (ack_owner), never claimed_by/status claimed — claimed means a real agent is running it.
+- Evidence: comm_audit.py --test PASS planted old-ghost refused + good pending ack passes; lane_queue main 19 ack rows claimable after conversion; rows 61492, 48419..61720.
+| Lane | Applied |
+|---|---|
+| Learning | taught row61492, comm_audit gate + 19 conversions | 2026-12-14 21:20 EST |

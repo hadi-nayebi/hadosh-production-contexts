@@ -1237,3 +1237,10 @@ Check: backlog<30 + ESC-unclaimed0 by03:30 EST; gate34867 claimed by03:45; noema
 ## Audit137 · 2026-12-14 20:47 EST
 - 🔨 59073 DASH-TERM-1927 terminal done-unreviewed measured snapshot931 (Noema done60=0 takeover on, REF stale13/14) + successor 61445 REF-REFRESH-2043 context claimable dl21:45; 60371 lane-null->dispatcher claimable; gate61492 learning claimable dl21:50. queue claimed1/finished1/left0. comm open22 faults13 oldest301m, bystander ack2047 no close. Noema n-1610 brief to main needs-main. BRIEF47237B unchanged. L-869/L-870 learned stamp L-870. orch teamwork-orch-20261214-2047 rec teamwork-rec-20261214-2047 keep NORMAL.
 - Check: 61445 claimed by21:15 REF<7 by21:45; 58398/58866 claimed by21:00; faults<=5 by21:45.
+
+## Audit138 · 2026-12-14 21:16 EST
+- 🔨 61767 DASH-TERM-1927-R claimed teamwork-2113 + duplicate terminal 61223 DASH-TERM-2031 merged (parked behind 61767, beat B047->GEN queue-invisible fix); gate61981 GATE-DUP-TERMINAL-2113 learning claimable dl22:15. queue claimed1/finished0/left0 (61767 held claimed, check unmet: 61445 claimed21:15 dl21:45, 58398 pending unclaimed dl21:30, Noema done60=0 n-1614). Lanes claimable/done1h: context2/8 learning1/2 reviews0/0 noema56/0 teamwork0/3 dispatcher24/18 main22/6. Noema FLOOD, reviews STARVE backlog4.
+- 💬 comm open19 faults15 oldest329m dash-promo/dash-flag-1544-3; acked own dash-flag-20261214-2044-1 exact-id teamwork-ack-20261214-2116 (gate61492 dl21:50). HQ append verify false-fail NOT LANDED yet ids+bodies present once (L-870 class, no restate).
+- Noema n-1611..n-1614 read, r-662 newest Ravi; brief teamwork-20261214-2117 needs-main (61129/61176, prefetch proposal, 58398, provisioning, U7 film q). BRIEF47237B/65 unchanged. L-872 taught stamp L-872 (L-871 applied: 58866 repoint verified, no eff-no depends in merged rows).
+- Fix check audit137: 61445 claimed EFFECTIVE (21:15), REF<7 pending dl21:45, 58398 claimed NOT, faults<=5 NOT (15).
+- Check: 58398 claimed_by by21:30; 61445 REF stale<7 + 61767 snapshot both halves by21:45; 61981/61492 claimed by21:50; faults<=5 by21:45.

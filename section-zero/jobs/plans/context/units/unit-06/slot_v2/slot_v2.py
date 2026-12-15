@@ -389,16 +389,17 @@ def _w(txt):
     bpy.ops.object.text_add(); t = bpy.context.object; t.data.body = txt; t.data.font = font; t.data.size = 1.0
     bpy.context.view_layer.update(); d = t.dimensions.x; bpy.data.objects.remove(t); return d
 _STICKER = os.environ.get('SLOT_STICKER', '1') == '1'
-_BORDER = float(os.environ.get('SLOT_STICKER_BORDER', 0.0065))   # cream edge, world units each side (~4 px at 1920)
+_BORDER = float(os.environ.get('SLOT_STICKER_BORDER', 0.0045))   # cream edge, world units each side (~4 px at 1920)
 def _srgb(c):
     return tuple((u / 12.92 if u <= 0.04045 else ((u + 0.055) / 1.055) ** 2.4) for u in c)
 _AXIS_COLS = [_srgb(c) for c in ((0.92, 0.12, 0.10), (0.08, 0.80, 0.28), (0.10, 0.32, 0.95))]   # X red, Y green, Z blue (deepened from palette hues so AgX+emission does not wash them pastel)
-WORD_AXIS = [principled('word_axis%d' % i, tuple(u * 0.22 for u in c), rough=0.55, emit=0.9, ecol=c) for i, c in enumerate(_AXIS_COLS)]   # dark diffuse base: the white reel lamp must not wash the colour pastel; emission carries it
+WORD_AXIS = [principled('word_axis%d' % i, tuple(u * 0.06 for u in c), rough=0.55, emit=0.9, ecol=c) for i, c in enumerate(_AXIS_COLS)]   # dark diffuse base: the white reel lamp must not wash the colour pastel; emission carries it
 STICKER_CREAM = principled('sticker_cream', _srgb((1.0, 0.93, 0.76)), rough=0.35, emit=0.30, ecol=_srgb((1.0, 0.93, 0.76)))
 STICKER_SHADOW = principled('sticker_shadow', (0.004, 0.004, 0.005), rough=0.9)
-WORD_MATS = [WORD] + WORD_AXIS + [STICKER_CREAM]
+WORD_DIM = principled('word_dim', (0.32, 0.33, 0.36), rough=0.4, emit=0.55, ecol=(0.75, 0.78, 0.85))
+WORD_MATS = [WORD, WORD_DIM] + WORD_AXIS + [STICKER_CREAM]
 def _word_size(txt):
-    return min(float(os.environ.get('SLOT_WORD_MAX', 0.145)), (RWID * 0.80 - 2 * _BORDER) / _w(txt))
+    return min(float(os.environ.get('SLOT_WORD_MAX', 0.170)), (RWID * 0.92 - 2 * _BORDER) / _w(txt))
 print('WORD_SIZES', {w_: round(_word_size(w_), 3) for col in WORDS for w_ in col})
 reels = []
 for i in range(3):
@@ -414,7 +415,7 @@ for i in range(3):
         chosen = k in (REST_IDX, LAND_IDX)
         layers = [('shadow', STICKER_SHADOW, _BORDER + 0.003, R + 0.002, -0.008),
                   ('cream', STICKER_CREAM, _BORDER, R + 0.005, 0.0),
-                  ('face', WORD_AXIS[i] if chosen else WORD, 0.0, R + 0.011, 0.0)] if _STICKER else \
+                  ('face', WORD_AXIS[i] if chosen else WORD_DIM, 0.0, R + 0.011, 0.0)] if _STICKER else \
                  [('face', WORD, 0.0, R + 0.007, 0.0)]
         for lname, mat, off, rad, drop in layers:
             bpy.ops.object.text_add(); t = bpy.context.object; t.name = 'w_%d_%d_%s' % (i, k, lname)
@@ -423,7 +424,7 @@ for i in range(3):
             t.data.extrude = 0.004 if lname == 'face' else 0.002
             t.data.bevel_depth = 0.0012; t.data.bevel_resolution = 2; t.data.resolution_u = 6
             link(t, mat); t.parent = piv
-            m = mtx.copy(); m.translation = n * rad + tv * drop
+            m = mtx.copy(); m.translation = n * rad + tv * drop + Vector((-0.018, 0, 0))
             t.matrix_parent_inverse = Matrix.Identity(4); t.matrix_basis = m
     reels.append(piv)
 # iter8 payline focus, applied to every word face + cream edge: glow falls off with height from the payline
@@ -437,7 +438,7 @@ for _mat in WORD_MATS:
     _ab = _wn.nodes.new('ShaderNodeMath'); _ab.operation = 'ABSOLUTE'; _wn.links.new(_sub.outputs[0], _ab.inputs[0])
     _fr = _wn.nodes.new('ShaderNodeMapRange'); _fr.interpolation_type = 'SMOOTHSTEP'
     _fr.inputs['From Min'].default_value = 0.05; _fr.inputs['From Max'].default_value = 0.17
-    _fr.inputs['To Min'].default_value = (0.95 if _mat in WORD_AXIS else 1.5) if _mat is not STICKER_CREAM else 0.35
+    _fr.inputs['To Min'].default_value = (1.45 if _mat in WORD_AXIS else 1.5) if _mat is not STICKER_CREAM else 0.35
     _fr.inputs['To Max'].default_value = 0.35 if _mat is not STICKER_CREAM else 0.10
     _wn.links.new(_ab.outputs[0], _fr.inputs['Value']); _wn.links.new(_fr.outputs['Result'], _wb.inputs['Emission Strength'])
 # reel lamp: hidden strip light above the window lighting the reel faces, like real machines
