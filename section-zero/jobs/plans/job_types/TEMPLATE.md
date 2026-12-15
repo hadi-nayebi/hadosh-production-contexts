@@ -8,12 +8,12 @@ status: draft-for-review       # draft-for-review | agreed | retired
 kind: atomic                   # atomic | composite (composite = waits on children; own work only)
 children: []                   # composite only: child type_ids
 owner: lane                    # lane (side chats) | main (Ravi/Noema-main workers) | adhoc
-default_lane: dispatcher       # lane that normally claims it
+default_lane: builder          # ROLE, never a team lane name (Noema review 2026-12-15): builder | reviewer | condenser | lead; each lead's lanes.yaml maps roles to its own side chats
 ready_when: "<input class that makes an instance claimable>"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
 do_not_pick_when: "<type-specific exclusions>"
 filter_tags: []                # e.g. [json, audio-line, beat, atomic, transcript-ready]
-side_chats: []                 # lanes allowed to claim
+side_chats: ["builder"]        # roles allowed to claim (same role rule; team lane names like context/learning never appear in a catalog type)
 inputs: ["<input class>"]
 output: "<what exists when done>"
 estimated_minutes: 5           # own operations only; children never counted
@@ -24,6 +24,18 @@ review_method: "sample 5 claims from the report; pass only if ≤1/5 wrong, with
 film_or_system: film           # film | system  (v38 credit)
 skills_to_load: []
 standards_groups: []           # whole standard GROUPS injected at claim: transcript | audio | visual | structure (Hadi 02:05). Never per-job standards; never values in the type
+git_schema:                    # read by commit_check.py in the commit queue (never a hook). DEFAULT below; a type lists only keys it overrides.
+  claim:    {commits: [job_file], status: CLAIMABLE->CLAIMED, trailers: [Job-Type, Instance, Lifecycle], requires: [claimed_by]}
+  blocked:  {commits: [job_file, inbox_file], status: CLAIMED|RUNNING->BLOCKED, trailers: [Job-Type, Instance, Lifecycle, Held-On], requires: [held_on, blocker_owner]}
+  checkpoint: {commits: [job_file], status: RUNNING->RUNNING, only_if: "size_bucket >= 30"}
+  submit:   {commits: [job_file, target_files, inbox_file], status: CLAIMED|RUNNING->SUBMITTED, trailers: [Job-Type, Instance, Lifecycle, Film-Delta, System-Delta, Seal-Output, Own-Minutes, Schema-Version], refuses: [extra_files, missing_targets, json_outside_target_paths, key_add_remove_outside_may_create, illegal_status_jump, orphan_target_edit], timing: "Own-Minutes = submit commit time - claim commit time - held/blocked minutes (computed by checker; a wrong trailer is refused)"}
+  review:   {commits: [job_file, inbox_file], status: SUBMITTED|SEALED|IN_REVIEW->DONE|REJECTED, trailers: [Job-Type, Instance, Lifecycle, Seal-Review, Evidence], reviewer: non_maker, on_reject: "same commit creates <id>-R job file"}
+  killed:   {commits: [job_file], status: CLAIMED|RUNNING->KILLED, trailers: [Job-Type, Instance, Lifecycle, Kill-Step], refuses: [target_files]}
+  reactivate: {commits: [job_file], status: KILLED|ESCALATED->CLAIMABLE, requires: [change_note]}
+  invalidate: {commits: [job_file, dependent_job_files], status: "*->INVALIDATED", requires: [source_sha_changed]}
+  condense: {commits: [job_file], may_commit: [type_file, LESSONS], status: DONE|REJECTED->CONDENSED, trailers: [Job-Type, Instance, Lifecycle, Lesson], condenser: not_maker}
+  conditional: {if_depends_on: "every depends_on_instances is DONE before claim", if_hq_required: "inbox_file in submit", if_create: "may_create_paths only", if_composite: "parent submit after every child DONE; parent writes only its own paths"}
+  inbox_file: "plans/hq/<lead inbox>/<instance_id>-<kind>.md (create-only, same commit; jobs and comms share muse/sz-jobs)"
 # ===== INSTANCE FIELDS (empty in the type; filled by OPS-INSTANCE-CREATE) =====
 instance_id: ""                # <TYPE>-<unit>-<seg/beat/scene>-<n>[-R]
 type_version: ""
