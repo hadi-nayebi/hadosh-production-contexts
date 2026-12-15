@@ -1,0 +1,44 @@
+[
+ {
+  "job_id": "TLDR-1312f",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PDF-APPLY.review.v3.lock",
+   "job_types/_claims/locks/REV-CHECK-ALL.review.v3.lock",
+   "job_types/_claims/locks/REV-PHONE-WATCH.review.v3.lock",
+   "job_types/_reviews/PDF-APPLY-ravi-r3.md",
+   "job_types/_reviews/REV-CHECK-ALL-ravi-r3.md",
+   "job_types/_reviews/REV-PHONE-WATCH-ravi-r3.md",
+   "jobs/ctx/TLDR-1312f.md"
+  ],
+  "deletes": [],
+  "lines_added": 94,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "REV-CHECK-ALL v3 + REV-PHONE-WATCH v3 + PDF-APPLY v3 deep reviews r3, all change",
+  "enqueued_at": 1797358675.3078063
+ },
+ {
+  "job_id": "TLDR-1312i",
+  "author": "ravi",
+  "files": [
+   "core/jobs/instance_checks.py",
+   "job_types/_claims/locks/UNIT-JSON.fix.v5.lock",
+   "job_types/_writer/specs_ravi_unitjson_fix4.json",
+   "job_types/json/UNIT-JSON.md",
+   "jobs/ctx/TLDR-1312i.md"
+  ],
+  "deletes": [],
+  "lines_added": 167,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "UNIT-JSON v5->v6 owner fix answering noema r4: close checker child scope + parent sentence",
+  "enqueued_at": 1797358688.1821396
+ }
+]

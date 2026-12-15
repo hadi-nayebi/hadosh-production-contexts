@@ -10,8 +10,11 @@ Usage (exit 0 ok · 1 finding · 2 usage):
           With --pdf/--unit the counts are recomputed by the checker, never trusted from resolve or
           --counts arguments the minter filled: scene ids are the final PDF text layer's `scene: <id>`
           lines (one per scene; none or a duplicate refuses), beat ids are unit.beats[].id; each
-          scene/beat type must have exactly one child group per id, scope.scene/scope.beat equal to it.
-          children = instances with parent_instance == PARENT. Every child type is in the expected list and
+          scene/beat type must have exactly one child group per id, scope.scene/scope.beat equal to it,
+          and every beat child's scope.scene must be in that recomputed PDF scene list.
+          children = instances with parent_instance == PARENT. Every child's scope.video/scope.unit must
+          equal the parent's where the parent sets them (a video-level parent leaves unit to its children);
+          with --pdf/--unit the parent must set both. Every child type is in the expected list and
           every expected type has a child. Children group by (type, scope); each group needs exactly one
           finished member (DONE/LANDED/CONDENSED) — a CANCELLED/INVALIDATED/REJECTED member never counts as
           done, an open member refuses, two finished members of one group are duplicates. Every finished
@@ -97,6 +100,20 @@ def unit_beat_ids(unit):
 def close(parent, expect, terminal=None, optional=(), counts=None, pdf=None, unit=None, scene_types=(), beat_types=()):
     kids, errs = kids_of(parent), []
     if not kids: return [f'{parent}: no children']
+    # child scope.video/scope.unit must equal the parent's (Noema UNIT-JSON r4: wrong-scope children closed clean)
+    parents = [fm for fm in all_inst() if fm.get('instance_id') == parent]
+    if len(parents) != 1:
+        errs.append(f'{parent}: {len(parents)} parent instance files, child scope.video/scope.unit cannot be verified')
+        pscope = {}
+    else:
+        pscope = parents[0].get('scope') or {}
+        for key in ('video', 'unit'):
+            want = pscope.get(key)
+            if want:
+                for k in kids:
+                    got = (k.get('scope') or {}).get(key)
+                    if got != want:
+                        errs.append(f"{k['instance_id']}: scope.{key} {got!r} != parent {parent} scope.{key} {want!r}")
     types = {k.get('type_id') for k in kids}
     for t in sorted(types - set(expect) - set(optional)): errs.append(f'child type {t} not in the expected list')
     for t in expect:
@@ -133,6 +150,15 @@ def close(parent, expect, terminal=None, optional=(), counts=None, pdf=None, uni
             errs.append('recomputed counts need --pdf, --unit, --scene-types and --beat-types together')
         else:
             sids, e1 = pdf_scene_ids(pdf); bids, e2 = unit_beat_ids(unit); errs += e1 + e2
+            for key in ('video', 'unit'):
+                if not pscope.get(key):
+                    errs.append(f'{parent}: parent scope.{key} empty, child scope.{key} cannot be verified against it')
+            if sids:
+                for k in kids:
+                    if k.get('type_id') in beat_types:
+                        sc = (k.get('scope') or {}).get('scene')
+                        if sc not in sids:
+                            errs.append(f"{k['instance_id']}: beat scope.scene {sc!r} not in pinned PDF scene list {sorted(sids)}")
             for types, want, key, src in ((scene_types, sids, 'scene', 'pinned PDF scene list'),
                                           (beat_types, bids, 'beat', 'unit beats[]')):
                 for t in types:
@@ -303,6 +329,16 @@ def selftest():
     for i in range(2, 41):
         W(f'q-b{i}', type_id='BT', parent_instance='Q', scope={'video': 'v', 'unit': 'u1', 'scene': 's1', 'beat': f'b{i}'}, lifecycle='DONE', claimed_by='w', review=R(), done_at='2026-01-01T02:00:00')
     ok += good(close, 'Q', ['SC', 'BT', 'FIN'], 'FIN', (), None, pdf, uf, ['SC'], ['BT'])  # one group per PDF scene / beat id
+    # Noema r4 plant: wrong-scope children must refuse (scene child video, terminal unit, beat scene not in PDF list)
+    W('q-s1', type_id='SC', parent_instance='Q', scope={'video': 'WRONG', 'unit': 'u1', 'scene': 's1'}, lifecycle='DONE', claimed_by='w', review=R(), done_at='2026-01-01T01:00:00')
+    ok += bad(close, 'Q', ['SC', 'BT', 'FIN'], 'FIN', (), None, pdf, uf, ['SC'], ['BT'])   # child scope.video != parent
+    W('q-s1', type_id='SC', parent_instance='Q', scope={'video': 'v', 'unit': 'u1', 'scene': 's1'}, lifecycle='DONE', claimed_by='w', review=R(), done_at='2026-01-01T01:00:00')
+    W('q-fin', type_id='FIN', parent_instance='Q', scope={'video': 'v', 'unit': 'WRONG'}, lifecycle='DONE', claimed_by='w', review=R(), done_at='2026-01-01T03:00:00')
+    ok += bad(close, 'Q', ['SC', 'BT', 'FIN'], 'FIN', (), None, pdf, uf, ['SC'], ['BT'])   # child scope.unit != parent
+    W('q-fin', type_id='FIN', parent_instance='Q', scope={'video': 'v', 'unit': 'u1'}, lifecycle='DONE', claimed_by='w', review=R(), done_at='2026-01-01T03:00:00')
+    W('q-b1', type_id='BT', parent_instance='Q', scope={'video': 'v', 'unit': 'u1', 'scene': 's999', 'beat': 'b1'}, lifecycle='DONE', claimed_by='w', review=R(), done_at='2026-01-01T02:00:00')
+    ok += bad(close, 'Q', ['SC', 'BT', 'FIN'], 'FIN', (), None, pdf, uf, ['SC'], ['BT'])   # beat scope.scene not in PDF scene list
+    W('q-b1', type_id='BT', parent_instance='Q', scope={'video': 'v', 'unit': 'u1', 'scene': 's1', 'beat': 'b1'}, lifecycle='DONE', claimed_by='w', review=R(), done_at='2026-01-01T02:00:00')
     W('q-s5', type_id='SC', parent_instance='Q', scope={'video': 'v', 'unit': 'u1', 'scene': 'sX'}, lifecycle='DONE', claimed_by='w', review=R(), done_at='2026-01-01T01:00:00')
     ok += bad(close, 'Q', ['SC', 'BT', 'FIN'], 'FIN', (), None, pdf, uf, ['SC'], ['BT'])   # right count, wrong scene id
     W('q-s5', type_id='SC', parent_instance='Q', scope={'video': 'v', 'unit': 'u1', 'scene': 's5'}, lifecycle='DONE', claimed_by='w', review=R(), done_at='2026-01-01T01:00:00')
