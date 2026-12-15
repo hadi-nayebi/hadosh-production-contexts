@@ -1,0 +1,80 @@
+[
+ {
+  "job_id": "GATE-PROSE-GEOMETRY-1827",
+  "author": "ravi",
+  "files": [
+   "context/reports/GATE-DL-QUEUE-HEAD-1813-R.md",
+   "context/reports/GATE-PROSE-GEOMETRY-1827.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/57702.md"
+  ],
+  "lines_added": 69,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "GATE-DL-QUEUE-HEAD-1813-R.md": [
+    0,
+    495
+   ],
+   "GATE-PROSE-GEOMETRY-1827.md": [
+    0,
+    650
+   ]
+  },
+  "steps": [
+   "?/pending: minted TLDR-1827 starve learning atomic gate",
+   "?/pending: TLDR-1827 final: lessons/noema-next/shared/team mailbox",
+   "?/done-unreviewed: 57702 prose-geometry gate + L-859 + HQ/team + producer reports"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797291177.1637678
+ },
+ {
+  "job_id": "SYNC-MERGE-1944",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/41451.md",
+   "jobs/ctx/41491.md",
+   "jobs/ctx/41531.md",
+   "jobs/ctx/41571.md",
+   "jobs/ctx/57001.md",
+   "jobs/ctx/57455.md",
+   "jobs/ctx/B072-PICTURE-NODES.md"
+  ],
+  "lines_added": 47,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 7 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1944",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-06/palette_v5.json",
+   "context/units/unit-06/slot_v2/elements/CAMERA/refs/SOURCES.md",
+   "context/units/unit-06/slot_v2/slot_v2.py",
+   "hq/CORE_RULES.md",
+   "hq/team_ravi/dispatcher-20261214-1942__dispatcher__1942.md",
+   "hq/team_ravi/tldr-20261214-1940__tldr__1940.md",
+   "hq/team_ravi/tldr-20261214-1941__tldr__1941.md",
+   "hq/time_audit.py"
+  ],
+  "lines_added": 161,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "SOURCES.md": [
+    0,
+    592
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 8 drifted text files"
+ }
+]

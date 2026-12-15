@@ -122,5 +122,76 @@
     0.35
    ]
   }
- ]
+ ],
+ "slot_arrows": {
+  "_src": "row 57535 Hadi 2026-12-14 19:20 'arrow colours weird': sRGB display colours (HSV s=0.82, v 0.85/0.95, 13 hues stepped 5/13 so fan neighbours differ), converted to linear in slot_v2.py; replaces pastel concept colours for the SLOT render only (panels keep 'concepts' = U5 carry until B060 regroup)",
+  "space": "sRGB",
+  "colors": [
+   [
+    0.95,
+    0.218,
+    0.171
+   ],
+   [
+    0.153,
+    0.85,
+    0.409
+   ],
+   [
+    0.697,
+    0.171,
+    0.95
+   ],
+   [
+    0.85,
+    0.838,
+    0.153
+   ],
+   [
+    0.171,
+    0.723,
+    0.95
+   ],
+   [
+    0.85,
+    0.153,
+    0.433
+   ],
+   [
+    0.244,
+    0.95,
+    0.171
+   ],
+   [
+    0.302,
+    0.153,
+    0.85
+   ],
+   [
+    0.95,
+    0.577,
+    0.171
+   ],
+   [
+    0.153,
+    0.85,
+    0.731
+   ],
+   [
+    0.95,
+    0.171,
+    0.843
+   ],
+   [
+    0.54,
+    0.85,
+    0.153
+   ],
+   [
+    0.171,
+    0.364,
+    0.95
+   ]
+  ]
+ }
 }

@@ -4,10 +4,11 @@ row: B072-PICTURE-NODES
 beat: "B072"
 family: EXEC-ATOM
 stage: execute
-status: pending
+status: claimed
+claimed_by: dispatcher
 owner: ravi
-lane: noema
-updated: "2026-12-14 17:05 EST"
+lane: dispatcher
+updated: "2026-12-14 19:43 EST"
 attempts: 0
 tier: T1
 gate: AUDIO-BASE-100
@@ -24,3 +25,5 @@ Done-when: picture nodes above landed on staging (spool!=base, validators 0 erro
 
 - NOEMA-QUEUE-CLEAN-1702 2026-12-14 17:05 EST: retargeted 'system/scenes/section-zero/b072-075a.json (muse/sz-next)' -> plans/context/compartments/unit-07.json beat B072 (compartments/3 one file per unit, Hadi 2026-12-14 14:12; stretch files are wrong targets). Intent unchanged. Held behind row 52967 C3-MIGRATE-U07 (compartment file does not exist yet). STALE? flag was false-positive: cited done ATOM-B072-1 is a different layer/atom on the same target+beat; this row's work is not in the file (checked row bodies 2026-12-14 17:05 EST).
 - NOEMA-QUEUE-CLEAN-1702 correction: target is the staging unit compartment file system/scenes/section-zero/unit-07.json (where C3-MIGRATE lands it via stage_writer; plans/context/compartments/ is the landed mirror for U01/02/03/05 only, compartments.config.json). Previous note's path superseded.
+
+- 2026-12-14 19:43 EST reassigned noema -> dispatcher (owner ravi): Noema n-1601 (19:25 EST) — her VM has no polish worktree or stage spool, build gate unreachable there (verified at fresh head). Claimed by dispatcher same run; dependency 52967 C3-MIGRATE-U07 is done, staging unit-07.json blob 33560012 == local compartments mirror.

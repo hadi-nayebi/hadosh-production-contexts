@@ -287,8 +287,9 @@ for k in range(13):   # 3D spread (not a flat fan): azimuth all round, varied el
     az = math.radians(-35 + k * (300 / 13) + random.uniform(-8, 8)); el = math.radians(random.uniform(6, 52))
     dirs.append(Vector((math.cos(az) * math.cos(el), math.sin(az) * math.cos(el), math.sin(el))).normalized())
 for k, v in enumerate(dirs):
-    col = tuple(PAL['concepts'][k]['color'])
-    m = principled('c%d' % k, col, rough=0.3, emit=0.28)
+    # row 57535 (Hadi 19:20): saturated sRGB slot palette -> linear (old values were sRGB fed as linear = pastel); low emit keeps colour rich
+    col = tuple((u / 12.92 if u <= 0.04045 else ((u + 0.055) / 1.055) ** 2.4) for u in PAL['slot_arrows']['colors'][k])
+    m = principled('c%d' % k, col, rough=0.35, emit=0.08)
     arrow(O, O + v * random.uniform(1.05, 1.5), CR, m)
 sphere('origin', O, 0.055, principled('o', (1, 0.96, 0.88), emit=5))
 

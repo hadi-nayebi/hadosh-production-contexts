@@ -2689,3 +2689,4 @@ Applied: L-857 shared-rebuilt (no rule-layer edit this run; SHARED grep visible/
 | Lane | Applied |
 |---|---|
 | Ravi | applied: 59113/59153 target_file+tier, queue re-read (TLDR-1940) |
+| Dashboard | applied: terminal rows name target_file+deadline at mint (59073 target plans/hq/FLAGS.md dl20:30); queue cross-read before flagging (lane_queue --stats 19:38) |

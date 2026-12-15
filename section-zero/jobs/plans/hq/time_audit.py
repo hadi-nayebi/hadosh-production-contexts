@@ -58,7 +58,7 @@ THREADS = [
      ["unit 6", "unit six", "unit 7", "pdf", "panel", "arrows", "local origin", "approve uni"]),
     ("Compartments / timing chain", "FILM",
      ["compartment", "schema", "timing chain", "hierarchy", "internal consistency", "self-consistency",
-      "word table"]),
+      "word table", "void", "scene layer", "background", "lens"]),
     ("Audio gate / ear checks / live audio", "FILM",
      ["ear", "audio gate", "audio-base", "audio base", "pulse", "b005", "b103.4", "loudness", "voice mode",
       "pace", "take", "live video", "live film", "player", "cue", "staging audio"]),
@@ -66,7 +66,8 @@ THREADS = [
      ["bottleneck", "parked", "hold", "time limit", "job limit", "timed out", "diagnos",
       "background jobs are parked", "my jobs"]),
     ("Noema queue / rows / lanes", "SUPERVISE",
-     ["queue", "lane", "row 2400", "2400", "claim", "takeover", "noema's lane", "rows to noema", "nudge"]),
+     ["queue", "lane", "row 2400", "2400", "claim", "takeover", "noema's lane", "rows to noema", "nudge",
+      "side chat", "prefix", "supervisor", "dispatcher"]),
     ("Rule layers (soul/identity/stale instructions)", "SIDE-QUEST",
      ["soul", "identity", "stale instruction", "agents rule", "mistakes", "learned", "mature", "80"]),
     ("Planning / time allocation", "SIDE-QUEST",
@@ -75,7 +76,7 @@ THREADS = [
     ("Pusher / storage / shared pack / misc", "SIDE-QUEST",
      ["pusher", "storage", "shared pack", "license", "github"]),
     ("TLDR / manifesto / charts", "REPORTING",
-     ["tldr", "manifesto", "chart", "legible", "image more", "report"]),
+     ["tldr", "manifesto", "chart", "legible", "image more", "report", "times of day", "minimal"]),
 ]
 
 # Rule 3. SPIRAL = a turn that corrects or redoes an earlier turn's claim on the same topic:
@@ -334,7 +335,42 @@ def write_md(today, hours, turns, path, src_note):
         L.append(f"| {datetime.fromtimestamp(t['start_epoch'], TZ):%H:%M} | {round((t['end_epoch']-t['start_epoch'])/60,1)} | "
                  f"{t['category']} | {t['thread']} | {t['why'].split(':')[0]} | {trig} |")
     L.append("\n(Empty acknowledgement turns under 20 s are counted in the totals but not listed.)\n")
+    L.append(_history_section(path))
     open(path, "w").write("\n".join(L))
+
+
+HIST_HEAD = "## Time-of-day reports (appended, newest last; never overwritten)"
+
+
+def _history_section(path):
+    try:
+        old = open(path).read()
+    except OSError:
+        return HIST_HEAD + "\n"
+    i = old.find(HIST_HEAD)
+    return old[i:] if i >= 0 else HIST_HEAD + "\n"
+
+
+def append_history(today, path, label, hours=None):
+    """Append one compact time-of-day block to TIME_LEDGER.md (history section) + a JSONL line."""
+    L = [f"### {label} — {today['window']}", "",
+         f"Wall clock {today['span_min']} min · main active {today['active_min']} min · {today['turns']} turns.", "",
+         "| Category | min | % of wall clock | % of active |", "|---|---:|---:|---:|"]
+    for c in CATEGORIES:
+        L.append(f"| {c} | {today['minutes'][c]} | {today['pct_of_wallclock'][c]} | {today['pct_of_active'].get(c, '—')} |")
+    sp = list(today["spiral_by_thread_min"].items())[:3]
+    L += ["", f"Spiral {today['spiral_min']} min; top: " + (", ".join(f"{k} {v} min" for k, v in sp) or "none") + ".",
+          "Biggest sinks: " + ("; ".join(f"{s['sink']} {s['min']} min" for s in today["top3_sinks"]) or "none") + ".",
+          "Worker minutes (parallel, not main time): " + (", ".join(f"{k} {v}" for k, v in today["worker_min_by_category"].items()) or "none") + ".", ""]
+    try:
+        old = open(path).read()
+    except OSError:
+        old = ""
+    if HIST_HEAD not in old:
+        old = old.rstrip("\n") + "\n\n" + HIST_HEAD + "\n"
+    open(path, "w").write(old.rstrip("\n") + "\n\n" + "\n".join(L))
+    with open(os.path.join(os.path.dirname(path), "TIME_LEDGER_HISTORY.jsonl"), "a") as f:
+        f.write(json.dumps({"label": label, "today": today, "hours": hours or []}) + "\n")
 
 
 def parse_local(s):
@@ -408,6 +444,8 @@ def main():
     ap.add_argument("--until", dest="t_until")
     ap.add_argument("--out", default=os.path.dirname(os.path.abspath(__file__)))
     ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--append", metavar="LABEL",
+                    help="history mode: append a compact block for this window to TIME_LEDGER.md + TIME_LEDGER_HISTORY.jsonl; never rewrites the full ledger")
     a = ap.parse_args()
     if a.selftest:
         selftest(); return
@@ -418,6 +456,9 @@ def main():
     turns = classify(rows, spawns)
     today, hours = ledger(turns, t_from, t_until, spawns)
     md = os.path.join(a.out, "TIME_LEDGER.md")
+    if a.append:
+        append_history(today, md, a.append, hours)
+        print(json.dumps(today, indent=1)); return
     write_md(today, hours, turns, md, f"Inputs: {', '.join(os.path.basename(p) for p in a.turns)}"
              + (f" + {os.path.basename(a.spawns)}" if a.spawns else "") + ".")
     json.dump({"today": today, "hours": hours, "rules": rules_text(),
