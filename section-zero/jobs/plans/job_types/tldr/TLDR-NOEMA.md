@@ -28,7 +28,7 @@ instance_fill: [objective, source, scope, target_files, target_paths]
 compartment: video
 info_flow: "system->TLDR"
 deliverables: [{name: output, prove: "check_types.py exit 0"}]
-git_schema_override: {}
+git_schema: {}
 written_by: Noema
 instance_id: ""
 type_version: ""
