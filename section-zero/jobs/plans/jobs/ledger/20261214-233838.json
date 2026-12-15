@@ -1,0 +1,92 @@
+[
+ {
+  "job_id": "TEAM-ESCMAIN-TRIAGE-2327",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/NOEMA_NEXT.md",
+   "hq/team_ravi/tldr-20261214-2333__tldr__2333.md",
+   "hq/team_ravi/tldr-20261214-2335__tldr__2335.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "TLDR-2327 end-of-run + Noema brief + HQ adoption + numbers",
+  "enqueued_at": 1797309314.4576082
+ },
+ {
+  "job_id": "FILM-U04-TAGS-V7",
+  "author": "ravi",
+  "files": [
+   "context/reports/FILM-U04-TAGS-V7.md",
+   "jobs/ctx/30025.md"
+  ],
+  "lines_added": 71,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "FILM-U04-TAGS-V7.md": [
+    0,
+    2818
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: houseboat/cutter plates match Unit 4 v7 PDF, enqueued spool 1797309297642 base e571d244 spool f4c11481",
+  "enqueued_at": 1797309358.6590922
+ },
+ {
+  "job_id": "SLOT-REGROUP-ANIM-U06",
+  "author": "ravi",
+  "files": [
+   "context/B059.md",
+   "jobs/ctx/58866.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "B059.md": [
+    133920,
+    134671
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797309376.0529587
+ },
+ {
+  "job_id": "FILM-U04-B048-DOT-LEGIBLE-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/58398.md"
+  ],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797309377.35304
+ },
+ {
+  "job_id": "DASH-TERM-2224",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/dispatcher-20261214-2337__dispatcher__2337.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "dispatcher end-of-run 23:37 claimed9 finished8",
+  "enqueued_at": 1797309441.9745603
+ }
+]
