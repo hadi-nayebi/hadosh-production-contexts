@@ -3,7 +3,7 @@ type_id: OPS-LIAISON-SWEEP
 title: "Noema liaison sweep (measure and list; OPS-COMMS answers, OPS-INFRA-REPAIR repairs)"
 group: ops
 subgroup: comms
-version: 4
+version: 5
 status: draft-for-review
 kind: atomic
 children: []
@@ -17,7 +17,7 @@ filter_tags: [ops, comms, liaison]
 side_chats: [condenser, lead]
 inputs: ["plans/hq/inbox_ravi/ and plans/hq/inbox_noema/ at sha", "team briefs at sha", "last sweep stamp"]
 output: "sweep JSON: per-channel oldest unanswered note id + lag_minutes, open questions (note id, asker, owed, owner), minted OPS-COMMS/OPS-INFRA-REPAIR rows; relay silence recorded as no-relay, never fault"
-estimated_minutes: 8
+estimated_minutes: 9
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: non-maker
@@ -68,6 +68,6 @@ Instance front matter; channel files at sha; last sweep stamp; standards [struct
 - Commit touches exactly target_files; JSON diff inside target_paths (+may_create_paths CREATE only); FILL/LINK no key add/remove.
 - every channel in <channels> present with numeric lag_minutes >=0; open-question note_ids unique; no email channel; minted rows named. HELD: lag-vs-git-log proof until liaison_check.py exists.
 ## 5. Report + git stamp
-Subject instance_id change. Trailers Job-Type:OPS-LIAISON-SWEEP@v4 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
+Subject instance_id change. Trailers Job-Type:OPS-LIAISON-SWEEP@v5 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
 ## 6. Failure
 Checker refusal fix once, second FAILED cause. Kill at 20 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.

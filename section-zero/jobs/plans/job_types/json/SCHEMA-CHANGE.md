@@ -3,7 +3,7 @@ type_id: SCHEMA-CHANGE
 title: "Schema change after Hadi yes"
 group: json
 subgroup: production
-version: 5
+version: 6
 status: draft-for-review
 kind: atomic
 children: []
@@ -17,7 +17,7 @@ filter_tags: [json, execute, transcript-or-pdf-ready]
 side_chats: [builder, reviewer]
 inputs: ["SCHEMA-DIAGNOSE DONE at sha","Hadi approval ref"]
 output: "new schema accepts new shape and refuses planted old shape; migration instances counted; Hadi ref recorded"
-estimated_minutes: 18
+estimated_minutes: 17
 size_bucket: 20
 kill_at_minutes: 40
 reviewer: non-maker
@@ -69,6 +69,6 @@ Instance front matter; producer outputs for depends_on; locked transcript + inje
 - Commit touches exactly target_files; JSON diff inside target_paths (+may_create_paths CREATE only); FILL/LINK no key add/remove.
 - schema valid; migration instances counted.
 ## 5. Report + git stamp
-Subject instance_id change. Trailers Job-Type:SCHEMA-CHANGE@v5 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
+Subject instance_id change. Trailers Job-Type:SCHEMA-CHANGE@v6 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
 ## 6. Failure
 Checker refusal fix once, second FAILED cause. Kill at 40 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.

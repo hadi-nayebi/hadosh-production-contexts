@@ -3,7 +3,7 @@ type_id: IMG-EDIT
 title: "Edit one image: cutout, cleanup, or crop (one named operation)"
 group: asset
 subgroup: image
-version: 4
+version: 5
 status: draft-for-review
 kind: atomic
 children: []
@@ -24,7 +24,7 @@ review_method: "every deliverable command exits 0; anchor preservation is REVIEW
 film_or_system: film
 skills_to_load: []
 standards_groups: ["visual", "structure"]
-instance_fill: ["scope.asset", "source=[<source_file> @sha, <asset_plan> @sha]", "target_files=[<output_file>, <edit_record>, plans/job_instances/<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "resolve={operation=cutout|cleanup|crop from plan row, source_file, source_sha256, output_file, edit_record, frame_w=standards.visual.image_min_px[0], frame_h=standards.visual.image_min_px[1], min_std=standards.visual.image_min_std, provenance_keys=found_provenance_keys (S5) for IMG-FIND source | image_provenance_keys (V9) for IMG-GENERATE source (mint drops --licences for generated source and says so in the instance, D6), licence_allow=standards.structure.licence_allow, anchor_x, anchor_y, anchor_tol, anchor_x_min/max, anchor_y_min/max (anchor \u00b1 anchor_tol computed at mint), source_w, source_h, source_provenance_file, provenance_keys_csv, lead_inbox}"]
+instance_fill: ["scope.asset", "source=[<source_file> @sha, <asset_plan> @sha]", "target_files=[<output_file>, <edit_record>, plans/job_instances/<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "resolve={operation=cutout|cleanup|crop from plan row, source_file, source_sha256, output_file, edit_record, frame_w=standards.visual.image_min_px[0], frame_h=standards.visual.image_min_px[1], min_std=standards.visual.image_min_std, provenance_keys=found_provenance_keys (S5) for IMG-FIND source | image_provenance_keys (V9) for IMG-GENERATE source (mint drops --licences for generated source and says so in the instance, D6), licence_allow=standards.structure.licence_allow, anchor_x, anchor_y, anchor_tol, anchor_x_min, anchor_x_max, anchor_y_min, anchor_y_max (anchor \u00b1 anchor_tol computed at mint), source_w, source_h, source_provenance_file, provenance_keys_csv, lead_inbox}"]
 info_flow: "assets->assets"
 compartment: scene
 deliverables: [{"kind": "file", "path": "<output_file>", "check": "python3 plans/core/jobs/asset_checks.py dims <output_file> --min-w <frame_w> --min-h <frame_h>"}, {"kind": "file", "path": "<output_file>", "check": "python3 plans/core/jobs/asset_checks.py content <output_file> --min-std <min_std>"}, {"kind": "file", "path": "<output_file>", "check": "python3 plans/core/jobs/asset_checks.py still-ext <output_file>"}, {"kind": "file", "path": "<edit_record>", "check": "python3 plans/core/jobs/asset_checks.py provenance <edit_record> --require <provenance_keys> --licences <licence_allow>"}, {"kind": "file", "path": "<edit_record>", "check": "python3 plans/core/jobs/asset_checks.py record-sha-full <edit_record> output_sha256 <output_file>"}, {"kind": "file", "path": "<edit_record>", "check": "python3 plans/core/jobs/asset_checks.py record-eq <edit_record> --equal 'operation=<operation>;source_sha256=<source_sha256>'"}, {"kind": "file", "path": "<edit_record>", "check": "python3 plans/core/jobs/asset_checks.py record-values <edit_record> --numeric anchor_x:<anchor_x_min>:<anchor_x_max>,anchor_y:<anchor_y_min>:<anchor_y_max>"}, {"kind": "file", "path": "<edit_record>", "check": "bash -c 'test \"$(sha256sum <output_file>|cut -d\" \" -f1)\" != \"<source_sha256>\"'"}, {"kind": "file", "path": "<edit_record>", "check": "python3 plans/core/jobs/asset_checks.py record-values <edit_record> --numeric crop_x:0:<source_w>,crop_y:0:<source_h>,crop_w:1:<source_w>,crop_h:1:<source_h>"}, {"kind": "file", "path": "<edit_record>", "check": "bash -c 'for k in $(echo <provenance_keys_csv>|tr \",\" \" \"); do a=$(grep -E \"^$k:\" <edit_record>); b=$(grep -E \"^$k:\" <source_provenance_file>); test -n \"$b\" && test \"$a\" = \"$b\" || exit 1; done'"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require result,next --words result:3,next:3"}]
@@ -82,7 +82,7 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 5. Report + git stamp
 Subject: `<instance_id> image edit <scope.asset>`
-Trailers: `Job-Type: IMG-EDIT@v4` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: IMG-EDIT@v5` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

@@ -3,7 +3,7 @@ type_id: REV-PHONE-WATCH
 title: "Phone watch proof"
 group: review
 subgroup: playback
-version: 4
+version: 5
 status: draft-for-review
 kind: atomic
 children: []
@@ -60,12 +60,12 @@ Phone watch proof. Ready when: UNIT-SCORE DONE at sha and live_sha pinned from i
 Instance front matter; playable build at live_sha on live_branch; injected visual/audio standards (cite standard_id per defect; legibility and caption criteria are the minted phone_width_px/min_caption_px tokens); template/lifecycle. Nothing else needed.
 ## 3. Steps
 1. Claim: python3 plans/core/jobs/jobs.py claim <instance_id> --by <watcher_run> on fresh head; refuse if watcher_run == maker_run or live_branch head != live_sha. (~1 min)
-2. Watch the whole unit at phone_width_px: legibility, caption size (record caption_min_px), audio feel; record duration_watched_s and every defect as {timestamp_s, kind, note, standard_id}; on fail mint fix instances as children of <instance_id> and list them in repairs — a fail with no routed fix does not seal. (~unit_duration_s + 2 min)
+2. Watch the whole unit at phone_width_px: legibility, caption size (record caption_min_px), audio feel; record duration_watched_s and every defect as {timestamp_s, kind, note, standard_id}; on fail mint fix instances as children of <instance_id> and list them in repairs — a fail with no routed fix does not seal. (7 min assumed for a 5-minute unit: unit_duration_s/60 + 2; mint re-estimates per Start, estimate 9 = 1+7+1)
 3. Re-verify live_branch head still equals live_sha (moved head: HELD, verdict is stale); seal: python3 plans/core/jobs/jobs.py seal <instance_id> --output <verdict_file>; write hq note with exact lines 'instance: <instance_id>', 'verdict: <pass|fail>' matching the verdict file, and 'result: <words>'; read both files back at the new remote head before reporting. (~1 min)
 ## 4. Done-check (deterministic)
 - Commit touches exactly target_files, which must contain <verdict_file> and the hq note; JSON diff inside target_paths (+may_create_paths CREATE only); FILL/LINK no key add/remove.
 - Deliverable check exits 0: live_sha/watcher/maker pinned and distinct, ISO timestamp, phone width and caption criteria met on pass, full duration watched, defects empty only on pass and each defect timestamped inside the unit, fail repairs confirmed by jobs.py children <instance_id>.
 ## 5. Report + git stamp
-Subject instance_id change. Trailers Job-Type:REV-PHONE-WATCH@v4 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
+Subject instance_id change. Trailers Job-Type:REV-PHONE-WATCH@v5 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
 ## 6. Failure
 Checker refusal fix once, second FAILED cause. Kill at kill_at_minutes (= 2x the minted bucket from section 1, never a hardcoded 20): never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.

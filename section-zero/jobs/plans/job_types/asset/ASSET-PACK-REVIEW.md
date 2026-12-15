@@ -3,7 +3,7 @@ type_id: ASSET-PACK-REVIEW
 title: "Receiver review per unit pack"
 group: asset
 subgroup: readiness
-version: 3
+version: 4
 status: draft-for-review
 kind: atomic
 children: []
@@ -28,7 +28,7 @@ standards_groups: [visual]
 instance_fill: [objective, source, scope, target_files, target_paths, may_create_paths, registry_file, verdict_record, unit, pdf_sha, plan_sha, row_count, lead_inbox]
 compartment: unit
 info_flow: "PDF->assets"
-deliverables: [{"kind": "registry_status", "path": "<registry_file>", "check": "jq -e --arg unit <unit> --arg pdf <pdf_sha> --arg plan <plan_sha> --arg me <claimed_by> --argjson n <row_count> '(.entries|length)==$n and all(.entries[]; .unit==$unit and .pdf_sha==$pdf and .plan_sha==$plan and (.status==\"approved\" or .status==\"rejected\") and (.reason|type==\"string\" and length>0) and .producer_instance!=$me)' <registry_file> && jq -r '.entries[]|select(.status==\"approved\")|[.asset_path,.asset_sha256]|@tsv' <registry_file> | while IFS=$(printf '\\t') read -r p s; do test \"$(sha256sum \"$p\"|cut -d' ' -f1)\" = \"$s\" || exit 1; done"}, {"kind": "verdict_record", "path": "<verdict_record>", "check": "jq -e --slurpfile reg <registry_file> --arg inst <instance_id> --argjson n <row_count> '.instance==$inst and .total==$n and .approved==([$reg[0].entries[]|select(.status==\"approved\")]|length) and .rejected==[$reg[0].entries[]|select(.status==\"rejected\")|.id] and ((.verdict==\"pass\")==(.approved==.total))' <verdict_record>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "grep -Fx 'instance: <instance_id>' plans/hq/<lead_inbox>/<instance_id>-submit.md && grep -Eq '^verdict: (pass|fail)$' plans/hq/<lead_inbox>/<instance_id>-submit.md && grep -Eq '^coverage: [0-9]+/<row_count>$' plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "registry_status", "path": "<registry_file>", "check": "jq -e --arg unit <unit> --arg pdf <pdf_sha> --arg plan <plan_sha> --arg me <claimed_by> --argjson n <row_count> '(.entries|length)==$n and all(.entries[]; .unit==$unit and .pdf_sha==$pdf and .plan_sha==$plan and (.status==\"approved\" or .status==\"rejected\") and (.reason|type==\"string\" and length>0) and .producer_instance!=$me)' <registry_file> && jq -r '.entries[]|select(.status==\"approved\")|[.asset_path,.asset_sha256]|@tsv' <registry_file> | while IFS=$(printf '\\t') read -r p s; do test \"$(sha256sum \"$p\"|cut -d' ' -f1)\" = \"$s\" || exit 1; done"}, {"kind": "verdict_record", "path": "<verdict_record>", "check": "jq -e --slurpfile reg <registry_file> --arg inst <instance_id> --argjson n <row_count> '.instance==$inst and .total==$n and .approved==([$reg[0].entries[]|select(.status==\"approved\")]|length) and .rejected==[$reg[0].entries[]|select(.status==\"rejected\")|.id] and ((.verdict==\"pass\")==(.approved==.total))' <verdict_record>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/note_check.py plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require verdict,coverage && grep -Eq '^verdict: (pass|fail)$' plans/hq/<lead_inbox>/<instance_id>-submit.md && grep -Eq '^coverage: [0-9]+/<row_count>$' plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 git_schema: {}
 written_by: Noema
 instance_id: ""
@@ -66,6 +66,6 @@ Instance front matter; producer outputs for depends_on; unit transcript/PDF cont
 - Commit touches exactly target_files; JSON diff inside target_paths (+may_create_paths CREATE only); FILL/LINK no key add/remove.
 - verdict pass/fail evidence; hashes match.
 ## 5. Report + git stamp
-Subject instance_id change. Trailers Job-Type:ASSET-PACK-REVIEW@v3 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
+Subject instance_id change. Trailers Job-Type:ASSET-PACK-REVIEW@v4 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
 ## 6. Failure
 Checker refusal fix once, second FAILED cause. Kill at 20 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.
