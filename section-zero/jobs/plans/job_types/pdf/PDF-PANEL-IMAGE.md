@@ -3,20 +3,20 @@ type_id: PDF-PANEL-IMAGE
 title: "One generated panel image"
 group: pdf
 subgroup: readiness
-version: 1
+version: 2
 status: draft-for-review
 kind: atomic
 children: []
 owner: lane
 role: builder
 default_lane: builder
-ready_when: "PDF-SEG-DRAFT"
+ready_when: "depends_on PDF-SEG-DRAFT instance DONE at sha naming panel brief"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on same scope"
 do_not_pick_when: "held_on input missing, frozen span, maker would review own work"
 filter_tags: [pdf, forward, transcript-or-pdf-ready]
-side_chats: [Forward, Reviews]
-inputs: ["PDF-SEG-DRAFT"]
-output: "image matches brief; provenance recorded; phone-legible"
+side_chats: [builder, reviewer]
+inputs: ["PDF-SEG-DRAFT instance DONE at sha", "panel brief"]
+output: "panel image at brief dimensions with non-black content variance; provenance record with prompt sha and seed"
 estimated_minutes: 4
 size_bucket: 5
 kill_at_minutes: 10
@@ -25,10 +25,10 @@ review_method: "sample 5 claims from report; pass only if <=1/5 wrong, with evid
 film_or_system: film
 skills_to_load: []
 standards_groups: [transcript, visual]
-instance_fill: [objective, source, scope, target_files, target_paths]
-compartment: unit
+instance_fill: [objective, source, scope, target_files, target_paths, image_file, provenance_file, width, height, lead_inbox]
+compartment: segment
 info_flow: "transcript->PDF"
-deliverables: [{"kind": "file", "path": "<target>", "check": "python3 plans/core/jobs/pdf_checks.py segments <unit_dir>/segments.json --transcript <transcript>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "image", "path": "<image_file>", "check": "python3 plans/core/jobs/asset_checks.py image <image_file> --width <width> --height <height>"}, {"kind": "provenance", "path": "<provenance_file>", "check": "jq -e '(.prompt_sha|test("^[0-9a-f]{7,64}$")) and (.seed!=null)' <provenance_file>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "grep -q '[^[:space:]]' plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 git_schema: {}
 written_by: Noema
 instance_id: ""
@@ -55,7 +55,7 @@ reviewer_writer: Ravi
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start
-One generated panel image. Ready when: PDF-SEG-DRAFT. Missing/sha-mismatch source: HELD held_on exact input, seal BLOCKED, take other work.
+Generate one panel image from brief. Ready only when PDF-SEG-DRAFT DONE at sha; otherwise HELD naming it.
 ## 2. Context
 Instance front matter; producer outputs for depends_on; unit transcript/PDF context; Hadi ARC/walkthrough; standards; template/lifecycle. Nothing else needed.
 ## 3. Steps
@@ -66,6 +66,6 @@ Instance front matter; producer outputs for depends_on; unit transcript/PDF cont
 - Commit touches exactly target_files; JSON diff inside target_paths (+may_create_paths CREATE only); FILL/LINK no key add/remove.
 - image matches brief; provenance recorded; phone-legible.
 ## 5. Report + git stamp
-Subject instance_id change. Trailers Job-Type:PDF-PANEL-IMAGE@v1 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
+Subject instance_id change. Trailers Job-Type:PDF-PANEL-IMAGE@v2 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
 ## 6. Failure
 Checker refusal fix once, second FAILED cause. Kill at 10 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.
