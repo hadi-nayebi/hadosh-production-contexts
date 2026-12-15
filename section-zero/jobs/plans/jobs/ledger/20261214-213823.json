@@ -1,0 +1,75 @@
+[
+ {
+  "job_id": "ESC-CLAIMED-PASTDL-DASH-NOEMA-OVERFLOW-1632-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/DASH-NOEMA-OVERFLOW-1632-R.md",
+   "context/reports/ESC-CLAIMED-PASTDL-DASH-NOEMA-OVERFLOW-1632-R.md",
+   "jobs/ctx/62477.md"
+  ],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "DASH-NOEMA-OVERFLOW-1632-R.md": [
+    0,
+    480
+   ],
+   "ESC-CLAIMED-PASTDL-DASH-NOEMA-OVERFLOW-1632-R.md": [
+    0,
+    614
+   ]
+  },
+  "steps": [
+   "?/pending: mint-acks consumer: ack row for unanswered fault, lane dispatcher dl 2026-12-14 21:57 EST"
+  ],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "ack DASH-NOEMA-OVERFLOW-1632-R in HQ dispatcher-ack-62477-2131; 56479 terminal done-unreviewed, named rows all done claimed_by dispatcher",
+  "enqueued_at": 1797301673.1337774
+ },
+ {
+  "job_id": "FILM-U04-B048-DOT-LEGIBLE-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/58398.md"
+  ],
+  "lines_added": 34,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "pending: staging chain proved (543dfca5 landed 98f9e6b, rem unit-04 b11675fd via 57455) but player P18 frame dot 23px master/7px at 412 not claimed 50/16.1, double dot + rectangle overlay; evidence work/58398",
+  "enqueued_at": 1797302203.03552
+ },
+ {
+  "job_id": "SYNC-MERGE-2138",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/32724.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2138",
+  "author": "ravi",
+  "files": [
+   "hq/NUMBERS.json",
+   "hq/team_ravi/tldr-20261214-2132__tldr__2132.md",
+   "hq/team_ravi/tldr-20261214-2134__tldr__2134.md"
+  ],
+  "lines_added": 229,
+  "lines_removed": 235,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
