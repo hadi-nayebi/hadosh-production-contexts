@@ -7,6 +7,11 @@ Usage:
   json_checks.py len   FILE POINTER --equal N | --min N   exit 0 if the list/object/string length matches
   json_checks.py eq    FILE POINTER VALUE         exit 0 if the value (JSON-parsed, else string) equals VALUE
   json_checks.py diff-scope BEFORE AFTER POINTER  exit 0 if BEFORE and AFTER differ only at or below POINTER
+  json_checks.py diff-scope --before F --after F --paths P1 [P2 ...] [--require-change] [--min-depth N]
+                 POINTER / each --paths item may also be one JSON list '["/unit/beats/3","/unit/scenes/0"]'
+                 (a Python-repr list from an older mint is tolerated). Changes allowed only at or below a
+                 listed pointer; --require-change refuses a no-op; --min-depth N refuses pointers with
+                 fewer than N segments ('/' has 0).
   json_checks.py selftest
 Exit: 0 ok · 1 finding (printed) · 2 usage/unreadable.
 """
@@ -85,23 +90,81 @@ def _diff_paths(a, b, path=''):
             else: out += _diff_paths(a[k], b[k], p)
         return out
     if isinstance(a, list):
-        if len(a) != len(b): return [path]
         out = []
         for i, (x, y) in enumerate(zip(a, b)):
             out += _diff_paths(x, y, f'{path}/{i}')
+        # appended / removed tail items are reported per index, so a pointer at the
+        # new item (e.g. /unit/scenes/3) covers an append without opening the whole list
+        for i in range(min(len(a), len(b)), max(len(a), len(b))):
+            out.append(f'{path}/{i}')
         return out
     return [] if a == b else [path]
 
 
-def cmd_diff_scope(before, after, ptr):
+def _parse_ptrs(items):
+    """Flatten pointer arguments: plain pointers, JSON lists, or Python-repr lists."""
+    import ast
+    out = []
+    for it in items:
+        t = it.strip()
+        if t.startswith('['):
+            try: lst = json.loads(t)
+            except ValueError:
+                try: lst = ast.literal_eval(t)
+                except (ValueError, SyntaxError): raise ValueError(f'unparseable pointer list: {t!r}')
+            if not isinstance(lst, list) or not all(isinstance(x, str) for x in lst):
+                raise ValueError(f'pointer list must be a list of strings: {t!r}')
+            out += lst
+        else:
+            out.append(t)
+    if not out: raise ValueError('no pointers given')
+    return [p.split('#', 1)[-1].rstrip('/') for p in out]
+
+
+def _depth(ptr):
+    return len([x for x in ptr.split('/') if x != '']) if ptr else 0
+
+
+def cmd_diff_scope(before, after, ptr, require_change=False, min_depth=None):
     # Noema ASSET-RELINK r1: an eq check on the swapped value passed while an
     # anchor offset and a sibling asset were tampered in the same commit.
-    ptr = ptr.split('#', 1)[-1].rstrip('/')
-    bad = [p for p in _diff_paths(json.load(open(before)), json.load(open(after)))
-           if p != ptr and not p.startswith(ptr + '/')]
+    # Ravi SCENE-CREATE r3 / UNIT-APPLY r2: several target pointers per instance.
+    ptrs = _parse_ptrs(ptr if isinstance(ptr, list) else [ptr])
+    if min_depth is not None:
+        shallow = [p or '/' for p in ptrs if _depth(p) < min_depth]
+        if shallow:
+            print(f'diff-scope: pointer(s) shallower than {min_depth} segments refused: {shallow}'); return 1
+    diffs = _diff_paths(json.load(open(before)), json.load(open(after)))
+    inside = lambda p: any(p == q or p.startswith(q + '/') for q in ptrs)
+    bad = [p for p in diffs if not inside(p)]
     if bad:
-        print(f'diff-scope: changes outside {ptr}: {bad[:5]}'); return 1
+        print(f'diff-scope: changes outside {ptrs}: {bad[:5]}'); return 1
+    if require_change and not diffs:
+        print(f'diff-scope: no change under {ptrs} (no-op refused)'); return 1
     return 0
+
+
+def _diff_scope_args(a):
+    """diff-scope argv after the subcommand; positional or flag form."""
+    if len(a) == 3 and not any(x.startswith('--') for x in a):
+        return dict(before=a[0], after=a[1], ptr=[a[2]])
+    kw = dict(before=None, after=None, ptr=[], require_change=False, min_depth=None)
+    i = 0; pos = []
+    while i < len(a):
+        x = a[i]
+        if x == '--before': kw['before'] = a[i + 1]; i += 2
+        elif x == '--after': kw['after'] = a[i + 1]; i += 2
+        elif x == '--require-change': kw['require_change'] = True; i += 1
+        elif x == '--min-depth': kw['min_depth'] = int(a[i + 1]); i += 2
+        elif x == '--paths':
+            i += 1
+            while i < len(a) and not a[i].startswith('--'): kw['ptr'].append(a[i]); i += 1
+        else: pos.append(x); i += 1
+    if pos:  # positional BEFORE AFTER POINTER... mixed with flags
+        if len(pos) < 3 or kw['before'] or kw['after']: raise ValueError(f'diff-scope: unexpected args {pos}')
+        kw['before'], kw['after'] = pos[0], pos[1]; kw['ptr'] += pos[2:]
+    if not (kw['before'] and kw['after'] and kw['ptr']): raise ValueError('diff-scope needs BEFORE, AFTER and at least one pointer')
+    return kw
 
 
 def selftest():
@@ -131,6 +194,25 @@ def selftest():
     assert cmd_diff_scope(f, g, '/beats/0/asset') == 1; ok += 1          # planted: anchor tampered too (Noema ASSET-RELINK r1)
     json.dump({'beats': [{'asset': 'a9', 'off': -0.02}, {'asset': 'zz'}]}, open(g, 'w'))
     assert cmd_diff_scope(f, g, '/beats/0/asset') == 1; ok += 1          # planted: sibling tampered too
+    # multi-pointer diff-scope (Ravi SCENE-CREATE r3 / UNIT-APPLY r2)
+    u = {'unit': {'name': 'U', 'scenes': [{'id': 's1'}], 'beats': [{'id': 'B1', 'scene_id': None}, {'id': 'B2', 'scene_id': None}]}}
+    json.dump(u, open(f, 'w'))
+    v = json.loads(json.dumps(u)); v['unit']['scenes'].append({'id': 's2'}); v['unit']['beats'][1]['scene_id'] = 's2'
+    json.dump(v, open(g, 'w'))
+    assert cmd_diff_scope(f, g, ['/unit/scenes/1', '/unit/beats/1/scene_id']) == 0; ok += 1      # multi-path good (append covered by item pointer)
+    assert main(['diff-scope', '--before', f, '--after', g, '--paths', '/unit/scenes/1', '/unit/beats/1/scene_id', '--require-change', '--min-depth', '2']) == 0; ok += 1
+    assert cmd_diff_scope(f, g, ['["/unit/scenes/1","/unit/beats/1/scene_id"]']) == 0; ok += 1  # JSON-list form
+    assert main(['diff-scope', f, g, "['/unit/scenes/1', '/unit/beats/1/scene_id']"]) == 0; ok += 1  # Python-repr list from old mint
+    v['unit']['name'] = 'renamed'; json.dump(v, open(g, 'w'))
+    assert cmd_diff_scope(f, g, ['/unit/scenes/1', '/unit/beats/1/scene_id']) == 1; ok += 1      # planted: change outside all paths
+    assert cmd_diff_scope(f, g, ['/unit/scenes/1']) == 1; ok += 1                                # planted: second change not listed
+    json.dump(u, open(g, 'w'))
+    assert cmd_diff_scope(f, g, ['/unit/scenes/1'], require_change=True) == 1; ok += 1          # planted: no-op refused
+    assert cmd_diff_scope(f, g, ['/unit/scenes/1']) == 0; ok += 1                                # no-op allowed without flag
+    assert cmd_diff_scope(f, g, ['/'], min_depth=2) == 1; ok += 1                                 # planted: root pointer refused
+    assert cmd_diff_scope(f, g, ['/unit'], min_depth=2) == 1; ok += 1                             # planted: /unit too shallow
+    assert main(['diff-scope', '--before', f, '--after', g, '--paths']) == 2; ok += 1            # planted: no pointers → usage
+    assert main(['diff-scope', '--before', f, '--after', g, '--paths', '[1,2]']) == 2; ok += 1   # planted: non-string list
     print(f'json_checks selftest PASS {ok}/{ok}'); return 0
 
 
@@ -141,7 +223,9 @@ def main(a):
         if len(a) == 5 and a[0] == 'ids' and a[3] == '--equal': return cmd_ids(a[1], a[2], a[4])
         if len(a) == 5 and a[0] == 'len' and a[3] in ('--equal', '--min'): return cmd_len(a[1], a[2], a[3], int(a[4]))
         if len(a) == 4 and a[0] == 'eq': return cmd_eq(a[1], a[2], a[3])
-        if len(a) == 4 and a[0] == 'diff-scope': return cmd_diff_scope(a[1], a[2], a[3])
+        if a[:1] == ['diff-scope']: return cmd_diff_scope(**_diff_scope_args(a[1:]))
+    except IndexError:
+        print('json_checks: missing value after a flag', file=sys.stderr); return 2
     except (OSError, ValueError) as e:
         print(f'json_checks: {e}', file=sys.stderr); return 2
     print(__doc__); return 2

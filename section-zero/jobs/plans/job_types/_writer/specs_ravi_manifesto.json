@@ -1,0 +1,95 @@
+[
+ {
+  "id": "OPS-MANIFESTO",
+  "title": "Hourly manifesto: time-of-day account, chart, voice",
+  "group": "ops",
+  "sub": "reporting",
+  "version": 1,
+  "kind": "atomic",
+  "children": [],
+  "owner": "lead",
+  "lane": "lead",
+  "chats": [
+   "lead"
+  ],
+  "tags": [
+   "ops",
+   "reporting",
+   "hourly"
+  ],
+  "ready": "clock hour boundary reached AND the previous hour's report history and activity stamps are present at their source shas; missing standard (report tier rules, chart columns, voice path) = STOP",
+  "nopick": "the hour has no activity stamps and no report history (nothing to account for is itself reported by OPS-TLDR, not a manifesto); a manifesto for this hour already sealed",
+  "inputs": [
+   "report history @sha (report_log lines for the hour)",
+   "activity stamps @sha (start/end per run)",
+   "focus file @sha (current critical path)",
+   "structure standards (report tiers, chart columns)"
+  ],
+  "output": "manifesto report file: tier header first, links line, time-of-day account of where lead hours went, two-column chart legible without zoom, voice note attached; history line appended",
+  "est": 25,
+  "reviewer": "non-maker",
+  "review": "non-maker recomputes the hour's active minutes from the raw activity stamps and report history (never the manifesto's own numbers) and records match/mismatch; chart opened at phone width",
+  "fs": "system",
+  "std": [
+   "structure"
+  ],
+  "fill": [
+   "scope.hour",
+   "source=[<report_history> @sha, <activity_stamps> @sha, <focus_file> @sha]",
+   "target_files=[<manifesto_file>, <chart_file>, <voice_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "resolve={report_history, activity_stamps, focus_file, manifesto_file, chart_file, voice_file, lead_inbox, hour_start, hour_end}"
+  ],
+  "flow": "ops",
+  "comp": "none",
+  "deliv": [
+   {
+    "kind": "report",
+    "path": "<manifesto_file>",
+    "check": "bash -c \"head -1 <manifesto_file> | grep -qE '^\\\\[MANIFESTO.*(MINIMAL|STANDARD|FULL)\\\\]' && grep -q '[^[:space:]]' <manifesto_file>\""
+   },
+   {
+    "kind": "record",
+    "path": "<manifesto_file>",
+    "check": "bash -c \"grep -qE 'active_minutes: [0-9]+' <manifesto_file> && grep -qE 'hour: <hour_start>' <manifesto_file>\""
+   },
+   {
+    "kind": "chart",
+    "path": "<chart_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py dims <chart_file> --min-w 800 --min-h 400"
+   },
+   {
+    "kind": "voice",
+    "path": "<voice_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py duration <voice_file> --min 5 --max 600"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "grep -q '[^[:space:]]' plans/hq/<lead_inbox>/<instance_id>-submit.md"
+   }
+  ],
+  "start": "Hourly manifesto wake. The report is the last step, never the work: account for the hour that already happened, from raw stamps.",
+  "context": [
+   "Report history lines inside [hour_start, hour_end) at source sha; recompute counts from the lines, never from a previous report's totals.",
+   "Activity stamps for the same hour; active minutes = end-start per run, summed; idle gaps named with their cause.",
+   "Focus file: the current critical path the manifesto leads with."
+  ],
+  "steps": [
+   "Recompute (8 min): from raw stamps and history lines only \u2014 runs, items, active minutes, idle gaps with causes; a number that jumps vs the previous hour is rechecked before it is written.",
+   "Write (8 min): tier header first (tier from what the hour did), links line, time-of-day account, faults with fixes; at most the lines the tier allows, plain words.",
+   "Chart + voice (6 min): two-column chart legible on a phone without zoom; voice note in natural speech, no URLs or markdown read aloud.",
+   "History (1 min): append the report-history line with tier and output count; deliver, never silent."
+  ],
+  "done": [
+   "Manifesto header tier matches what the hour did; MINIMAL only when the queue was truly empty or blocked, blocker named.",
+   "Active minutes in the report equal the recomputed sum from raw stamps (reviewer recomputes).",
+   "Chart and voice files exist at the filled paths and pass their checks; history line appended exactly once."
+  ],
+  "stamp": "manifesto sealed",
+  "report": "[MANIFESTO \u00b7 <tier>] hour <hour_start>: active <m> min, items <n>",
+  "fail": [
+   "Numbers disagree with raw stamps: the manifesto is wrong, not the stamps; fix and re-seal, never adjust stamps."
+  ],
+  "nojson": true
+ }
+]

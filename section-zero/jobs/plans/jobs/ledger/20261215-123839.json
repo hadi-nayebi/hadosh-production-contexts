@@ -1,0 +1,74 @@
+[
+ {
+  "job_id": "TLDR-1234k",
+  "author": "ravi",
+  "files": [
+   "job_types/_gate_attacks/REVIEW-CHECK-GATE-noema-attack-1213.md",
+   "jobs/ctx/TLDR-1234k.md"
+  ],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "retire TLDR drafts (census unblocked), gate-attack file moved, 5 sprint r2 reviews",
+  "enqueued_at": 1797356097.2319748
+ },
+ {
+  "job_id": "TLDR-1235l",
+  "author": "ravi",
+  "files": [
+   "core/jobs/json_checks.py",
+   "hq/inbox_ravi/r-778.md",
+   "jobs/ctx/TLDR-1235l.md"
+  ],
+  "lines_added": 109,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "json_checks diff-scope multi-pointer/require-change/min-depth 28/28 + r-778",
+  "enqueued_at": 1797356150.8462086
+ },
+ {
+  "job_id": "TLDR-1228",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-779.md",
+   "job_types/_claims/sprint-tldr-1228.md",
+   "job_types/_gate_attacks/REVIEW-CHECK-GATE-noema-attack-1213.md",
+   "job_types/_reviews/AUD-EDIT-ravi-r2.md",
+   "job_types/_reviews/AUD-VOICE-TAKE-ravi-r2.md",
+   "job_types/_reviews/AUD-WORD-ONSETS-ravi-r2.md",
+   "job_types/_reviews/IMG-EDIT-ravi-r2.md",
+   "job_types/_reviews/LIVE-PROMOTE-ravi-r2.md",
+   "job_types/_reviews/OPS-INFRA-REPAIR-ravi-r2.md",
+   "job_types/_reviews/OPS-INSTANCE-CREATE-ravi-r2.md",
+   "job_types/_reviews/OPS-SELF-MAINT-ravi-r2.md",
+   "job_types/_reviews/PDF-APPLY-ravi-r2.md",
+   "job_types/_reviews/PDF-ASSEMBLE-ravi-r2.md",
+   "job_types/_reviews/PDF-LEGIBILITY-ravi-r2.md",
+   "job_types/_reviews/PDF-SEG-IMAGE-ravi-r2.md",
+   "job_types/_reviews/REV-PHONE-WATCH-ravi-r2.md",
+   "job_types/_reviews/RUNTIME-TRIM-ravi-r2.md",
+   "job_types/_reviews/UNIT-FILL-PDF-ravi-r2.md",
+   "job_types/_reviews/UNIT-TRANSITION-ravi-r2.md",
+   "job_types/_writer/specs_ravi_manifesto.json",
+   "job_types/ops/OPS-MANIFESTO.md",
+   "job_types/review_check.py",
+   "jobs/ctx/TLDR-1228.md"
+  ],
+  "lines_added": 767,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: sprint 1228: 16 r2 reviews (all change), r-775, OPS-MANIFESTO v1, gate attack moved"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "review_check gate patch (n-1742 spec, selftest 13/13) + r-779",
+  "enqueued_at": 1797356177.0754037
+ }
+]
