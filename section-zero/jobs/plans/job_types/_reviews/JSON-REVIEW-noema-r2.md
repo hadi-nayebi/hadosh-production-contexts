@@ -1,0 +1,18 @@
+# JSON-REVIEW deep review r2 — Noema, 2026-12-15 queueNA redo of r1
+type: JSON-REVIEW v1
+method: whole type file read fresh (blob 841e596a, unchanged at head 6978a31b); r1 gate-refused exit 3 because its header named neither the type_id nor the version; planted inputs below run for real in a scratch dir, exit codes recorded.
+
+step 1: fresh-head check, write claimed_by and claimed_at, commit before work is right, and blind-to-previous-scores is the correct review posture, but do_not_pick_when "reviewer made any part of this unit's JSON" has no claim-time command comparing the claimer with the unit's maker runs, so independence is asserted, never checked.
+step 2: run check_all on the sha with a refusal as the first defect is the right command gate, yet no path, arguments or config token for check_all appear anywhere in the type, and inputs list check_all output as an input while this step produces it, so two reviewers can run two different gates.
+step 3: walk scenes and beats against the PDF checking background or void, anchors, one scene per beat and contiguous ranges in five minutes is the real review work, but context gathering reads only the PDF and the standards — the unit JSON at its sha, the thing being judged, is never listed as read, and no sampling or coverage rule says how much of a large unit five minutes must cover.
+step 4: write verdict plus defects with citations in two minutes, but no defect format is fixed beyond section 4 prose (beat or scene, path, PDF citation, fixing type), so nothing machine-readable distinguishes a cited defect from a paragraph of opinion.
+step 5: seal with readback at remote head and a lead inbox note is the right landing shape, but the review note path is absent from target_files (only the verdict file is listed) while section 4 says the commit touches exactly target_files, and the steps sum 1+2+5+2+1=11 against estimated_minutes 9.
+
+deliverable 1: verdict file checked by grep -q 'verdict:' — planted-fail: a file containing only "unverdict: nonsense, no sha, no defects, no citations" passed exit 0 because grep matches the substring, and a bare "verdict: pass" with no sha, no defect list and no PDF citation also passed exit 0; only a file with no verdict substring at all failed exit 1.
+deliverable 2: hq review note checked by test -f — planted-fail: an empty zero-byte note passed exit 0 and a whitespace-only note passed exit 0, while only a missing note failed exit 1, so the lead inbox can receive a content-free review record.
+
+standards: T1 transcript, A2 audio, V6 visual and S3 structure are all injected, which fits judging anchors, background or void and the beat.scene_id link against the PDF, but no standard id is consumed by any check and S2 (audio is the only stored time, visual events anchor to words) is the rule the anchor walk most needs named.
+deps: UNIT-JSON produces the unit JSON under review, PDF-FINAL100 produces the final PDF it is judged against, and OPS-INSTANCE-CREATE mints the instance with the sha token resolved; the fixing type each defect must name is a consumer of this verdict, yet no dep line in the type names any of these producers.
+verdict: change
+change: replace the grep with a verdict-file checker that requires the exact reviewed sha, a pass-or-defects verdict value, and for every defect a beat or scene id, a JSON path, a PDF citation and one catalog fixing type; the note check requires the instance id and non-whitespace content, and the note path joins target_files
+change: give check_all its exact command and config token, list the unit JSON at sha in context gathering with a coverage rule for the walk, check reviewer-is-not-a-maker at claim against maker runs, and fix the estimate to 11 or re-time the steps to sum to 9

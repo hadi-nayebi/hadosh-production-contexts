@@ -1,0 +1,18 @@
+# AD-HOC deep review r2 — Noema, 2026-12-15 queueNA redo of r1
+type: AD-HOC v1
+method: whole type file read fresh (blob 9994eb23, unchanged at head 6978a31b); r1 gate-refused exit 3 on step 3 content; planted inputs below run for real in a scratch dir, exit codes recorded. No catalog writing in this queue, so this review names the fixes instead of applying them.
+
+step 1: fresh-head check, write claimed_by and claimed_at, commit before work is the right claim order, but no claim-time command checks ready_when "no catalog type covers its shape" or do_not_pick_when "same shape already ran twice", so the one job that must not swallow catalog work can claim it unrefused.
+step 2: confirm no catalog type covers the shape and name the proof command in two minutes, yet instance_fill has no proof-command field and deliverable 1 is fixed as test -s, so the proof named here is never the check that seals the job.
+step 3: the type step itself is only "Do the work (6 min)" — it carries no content word at all (work is a gate stop-word), which is why r1 and any honest r2 fail review_check b-step-content exit 3 on this line no matter what the reviewer writes; inside it, scope.outcome is not a field of the scope object and target_paths is never filled, so "one outcome" is unbounded and any change inside target_files counts.
+step 4: run the proof and write the shape note for condense, but the shape note has no path in target_files (only deliverable file plus submit note) and no named format, so section 4 "shape note names input, output and proof" sits outside the checked commit and repeats cannot be counted.
+step 5: seal with readback at remote head and a lead inbox note is the right landing shape, but no command compares the remote copy byte for byte, and the steps sum 1+2+6+2+1=12 against estimated_minutes 10 in a 10 bucket with kill at 20, so the estimate or the step times are wrong by two minutes.
+
+deliverable 1: test -s <deliverable_file> is existence, not proof — planted-fail: one-byte file containing only x passed exit 0, and a whitespace-only file also passed exit 0, while an empty file correctly failed exit 1; any named outcome seals on a single stray byte.
+deliverable 2: hq submit note checked by test -s only — planted-fail: whitespace-only submit note passed exit 0, naming neither the instance, the outcome, the proof result, nor the shape, so the lead inbox record proves nothing was submitted.
+
+standards: S1 structure is the only group injected, and no check reads it; standards_groups is fixed to structure even when the ad-hoc outcome is visual or audio work, so the standards that outcome actually needs are never injected at claim.
+deps: OPS-INSTANCE-CREATE mints the instance, OPS-CONDENSE is the shape-note consumer that must count repeats for the twice-ran promotion rule, and OPS-QUEUE-REPAIR owns the kill path, but ready_when names no producing instance for the outcome or its evidence and no shape registry exists for condense to count from.
+verdict: change
+change: instance_fill carries the proof command as a resolved field and deliverable 1 runs that command, with mint refusing an empty proof or a bare test -s/test -f; the shape note gets a named path inside target_files with input, output and proof fields a checker reads, and the submit-note check requires the instance id plus non-whitespace content
+change: step 3 is rewritten with real content (what is done, inside which target_paths, against which outcome field) so a review can share a content word with it; claim records the catalog search and the shape count, standards_groups resolve per outcome at mint, scope carries the outcome, and the estimate becomes 12 in bucket 20 or the steps are re-timed to sum to 10
