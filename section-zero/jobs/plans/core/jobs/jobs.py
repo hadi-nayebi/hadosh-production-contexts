@@ -1,0 +1,332 @@
+#!/usr/bin/env python3
+"""jobs.py — generic, video-agnostic job engine for type files + instance copies.
+
+Type files:     <types_dir>/<group>/<TYPE_ID>.md      (fixed; front matter + body)
+Instance files: <inst_dir>/<instance_id>.md           (copy of the type, instance fields filled)
+
+Subcommands (all local file operations; committing is left to the caller / pusher):
+  mint      TYPE --fill fill.json            create a PENDING/HELD instance; refuses empty source/target/objective
+  readiness                                  PENDING/HELD -> CLAIMABLE when every depends_on instance is DONE/LANDED and sources exist
+  list      [--lane L] [--state S] [--tag T] print instances as a table
+  next      --lane L [--tags a,b]            pick the next CLAIMABLE instance for a lane; prints it with the type body (instruction injection)
+  claim     INSTANCE --by WORKER             CLAIMABLE -> CLAIMED; stamps claimed_at, kill_at
+  state     INSTANCE STATE [--note TEXT]     move lifecycle (RUNNING, BLOCKED, ...); validates the transition
+  check     INSTANCE --changed f1,f2 [--before-dir D --after-dir D]
+                                             deterministic commit check: files == target_files, JSON diff inside target_paths
+  seal      INSTANCE --output PATH           CLAIMED/RUNNING -> SUBMITTED; stamps done_at, own_minutes; prints the git stamp
+  review    INSTANCE --by W --verdict yes|no --evidence TEXT
+                                             SUBMITTED/SEALED -> DONE, or REJECTED + mints <id>-R for a different worker
+  kill-scan [--now ISO]                      CLAIMED/RUNNING past kill_at -> KILLED (prints what to investigate)
+  reactivate INSTANCE --change TEXT          KILLED/ESCALATED -> CLAIMABLE as attempt+1; refuses without a stated change
+  selftest                                   planted cases for every rule above
+
+Config: env JOBS_TYPES_DIR, JOBS_INST_DIR (defaults: plans/job_types, plans/job_instances, relative to cwd).
+"""
+import sys, os, re, json, glob, argparse, datetime as dt, tempfile, shutil
+import yaml
+
+TYPES = os.environ.get("JOBS_TYPES_DIR", "plans/job_types")
+INST = os.environ.get("JOBS_INST_DIR", "plans/job_instances")
+BUCKETS = (5, 10, 20, 30, 60)
+OK_NEXT = {
+    "PLANNED": {"PENDING", "HELD", "CANCELLED"},
+    "PENDING": {"CLAIMABLE", "HELD", "FROZEN", "CANCELLED", "INVALIDATED"},
+    "HELD": {"CLAIMABLE", "PENDING", "CANCELLED", "INVALIDATED"},
+    "FROZEN": {"PENDING", "CANCELLED"},
+    "CLAIMABLE": {"CLAIMED", "HELD", "FROZEN", "CANCELLED", "INVALIDATED"},
+    "CLAIMED": {"RUNNING", "BLOCKED", "SUBMITTED", "KILLED", "CANCELLED"},
+    "RUNNING": {"BLOCKED", "SUBMITTED", "KILLED", "CANCELLED", "FAILED"},
+    "BLOCKED": {"HELD"},
+    "SUBMITTED": {"SEALED", "IN_REVIEW", "RUNNING", "FAILED"},
+    "SEALED": {"IN_REVIEW"},
+    "IN_REVIEW": {"DONE", "REJECTED"},
+    "DONE": {"LANDED", "CONDENSED", "INVALIDATED"},
+    "LANDED": {"CONDENSED", "INVALIDATED"},
+    "REJECTED": {"CONDENSED"},
+    "KILLED": {"CLAIMABLE", "ESCALATED"},
+    "ESCALATED": {"CLAIMABLE", "CANCELLED"},
+    "FAILED": {"ESCALATED", "CLAIMABLE"},
+    "INVALIDATED": {"CONDENSED"}, "CANCELLED": set(), "CONDENSED": set(),
+}
+
+def now(): return dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+def iso(t): return t.isoformat()
+def parse_t(s): return dt.datetime.fromisoformat(s)
+
+def read(path):
+    t = open(path).read()
+    m = re.match(r"^---\n(.*?)\n---\n?(.*)$", t, re.S)
+    if not m: raise SystemExit(f"{path}: no front matter")
+    return yaml.safe_load(m.group(1)) or {}, m.group(2)
+
+def write(path, fm, body):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w") as f:
+        f.write("---\n" + yaml.safe_dump(fm, sort_keys=False, allow_unicode=True, width=200) + "---\n" + body)
+
+def type_path(tid):
+    hits = glob.glob(os.path.join(TYPES, "*", tid + ".md"))
+    if len(hits) != 1: raise SystemExit(f"type {tid}: found {len(hits)} files")
+    return hits[0]
+
+def inst_path(iid): return os.path.join(INST, iid + ".md")
+def all_inst():
+    for p in sorted(glob.glob(os.path.join(INST, "*.md"))):
+        fm, body = read(p); yield p, fm, body
+
+def bucket(m):
+    for b in BUCKETS:
+        if m <= b: return b
+    raise SystemExit(f"estimate {m} min > 60: split the type first")
+
+def move(fm, new, note=""):
+    old = fm.get("lifecycle") or "PLANNED"
+    if new not in OK_NEXT.get(old, set()):
+        raise SystemExit(f"{fm.get('instance_id')}: {old} -> {new} not allowed")
+    fm["lifecycle"] = new
+    fm.setdefault("history", []).append(f"{iso(now())} {old}->{new}" + (f" {note}" if note else ""))
+
+# ---------- mint ----------
+def mint(tid, fill):
+    tfm, body = read(type_path(tid))
+    for k in ("objective", "source", "target_files"):
+        if not fill.get(k): raise SystemExit(f"mint {tid}: '{k}' empty — no instance queues without source/target/objective")
+    if tfm.get("subgroup", "").startswith("containers") is False and tfm.get("kind") == "atomic" and not (fill.get("target_paths") or fill.get("may_create_paths")) and any(f.endswith(".json") for f in fill["target_files"]):
+        raise SystemExit(f"mint {tid}: JSON target without target_paths/may_create_paths")
+    fm = dict(tfm)
+    fm.update(fill)
+    fm["type_version"] = tfm.get("version", 1)
+    fm.setdefault("attempts", 0)
+    est = tfm.get("estimated_minutes", 10); b = bucket(est)
+    fm["size_bucket"], fm["kill_at_minutes"] = b, 2 * b
+    fm["lifecycle"] = "PLANNED"
+    move(fm, "HELD" if fill.get("held_on") else "PENDING", "minted")
+    iid = fill.get("instance_id") or f"{tid}-{fill.get('scope',{}).get('unit','x')}-{now().strftime('%H%M%S')}"
+    fm["instance_id"] = iid
+    p = inst_path(iid)
+    if os.path.exists(p): raise SystemExit(f"{iid} exists")
+    write(p, fm, body); return iid
+
+# ---------- readiness ----------
+def readiness(root="."):
+    st = {fm["instance_id"]: fm.get("lifecycle") for _, fm, _ in all_inst()}
+    out = []
+    for p, fm, body in all_inst():
+        if fm.get("lifecycle") not in ("PENDING", "HELD"): continue
+        deps = fm.get("depends_on_instances") or []
+        missing = [d for d in deps if st.get(d) not in ("DONE", "LANDED", "CONDENSED")]
+        srcs = [s for s in fm.get("source") or [] if isinstance(s, dict) and not os.path.exists(os.path.join(root, s.get("path", "")))]
+        if missing or srcs:
+            if fm["lifecycle"] == "PENDING":
+                move(fm, "HELD", "waiting " + ",".join(missing + [s["path"] for s in srcs]))
+                fm["held_on"] = ",".join(missing + [s["path"] for s in srcs]); write(p, fm, body)
+            continue
+        fm["held_on"] = ""; move(fm, "CLAIMABLE", "inputs ready"); write(p, fm, body); out.append(fm["instance_id"])
+    return out
+
+# ---------- next / claim ----------
+def busy_scopes():
+    s = set()
+    for _, fm, _ in all_inst():
+        if fm.get("lifecycle") in ("CLAIMED", "RUNNING"):
+            sc = fm.get("scope") or {}; s.add((tuple(fm.get("target_files") or []), sc.get("beat") or sc.get("scene") or sc.get("segment") or sc.get("unit")))
+    return s
+
+def next_for(lane, tags=None):
+    busy = busy_scopes(); cands = []
+    for p, fm, body in all_inst():
+        if fm.get("lifecycle") != "CLAIMABLE": continue
+        if lane not in (fm.get("side_chats") or [fm.get("default_lane")]) and fm.get("default_lane") != lane: continue
+        if tags and not set(tags) <= set(fm.get("filter_tags") or []): continue
+        sc = fm.get("scope") or {}
+        if (tuple(fm.get("target_files") or []), sc.get("beat") or sc.get("scene") or sc.get("segment") or sc.get("unit")) in busy: continue
+        cands.append((fm.get("deadline") or "9999", fm.get("estimated_minutes", 10), fm["instance_id"], p, fm, body))
+    if not cands: return None
+    cands.sort(); return cands[0]
+
+def claim(iid, by):
+    p = inst_path(iid); fm, body = read(p)
+    if fm.get("lifecycle") != "CLAIMABLE": raise SystemExit(f"{iid} is {fm.get('lifecycle')}, not CLAIMABLE")
+    if fm.get("redo_of") and by in (fm.get("not_by") or []): raise SystemExit(f"{iid}: {by} may not redo this (maker/failed worker)")
+    t = now(); fm["claimed_by"], fm["claimed_at"] = by, iso(t)
+    fm["kill_at"] = iso(t + dt.timedelta(minutes=fm["kill_at_minutes"]))
+    move(fm, "CLAIMED", f"by {by}"); write(p, fm, body); return fm
+
+# ---------- check ----------
+def _ptrs(a, b, base=""):
+    """yield (pointer, kind) for every difference between a and b; kind in add/remove/change"""
+    if isinstance(a, dict) and isinstance(b, dict):
+        for k in set(a) | set(b):
+            q = f"{base}/{k}"
+            if k not in a: yield q, "add"
+            elif k not in b: yield q, "remove"
+            else: yield from _ptrs(a[k], b[k], q)
+    elif isinstance(a, list) and isinstance(b, list):
+        for i in range(max(len(a), len(b))):
+            q = f"{base}/{i}"
+            if i >= len(a): yield q, "add"
+            elif i >= len(b): yield q, "remove"
+            else: yield from _ptrs(a[i], b[i], q)
+    elif a != b: yield base or "/", "change"
+
+def _inside(ptr, allowed):
+    for a in allowed:
+        rx = "^" + re.escape(a).replace(r"\*", "[^/]+").replace("<i>", "[^/]+") + "(/.*)?$"
+        if a == "/" or re.match(rx, ptr): return True
+    return False
+
+def check(iid, changed, before_dir=None, after_dir=None):
+    fm, _ = read(inst_path(iid)); errs = []
+    want = set(fm.get("target_files") or []); got = set(changed)
+    for f in want - got: errs.append(f"listed file not touched: {f}")
+    for f in got - want: errs.append(f"unlisted file touched: {f}")
+    allowed = list(fm.get("target_paths") or []); create = list(fm.get("may_create_paths") or [])
+    if before_dir and after_dir:
+        for f in want & got:
+            if not f.endswith(".json"): continue
+            bp, ap = os.path.join(before_dir, f), os.path.join(after_dir, f)
+            a = json.load(open(bp)) if os.path.exists(bp) else {}
+            b = json.load(open(ap))
+            for ptr, kind in _ptrs(a, b):
+                if kind == "change" and not _inside(ptr, allowed + create): errs.append(f"{f}{ptr}: changed outside target_paths")
+                if kind in ("add", "remove") and not _inside(ptr, create): errs.append(f"{f}{ptr}: key {kind} not allowed (FILL/LINK never add/remove keys)")
+    return errs
+
+# ---------- seal / review / kill ----------
+def seal(iid, output):
+    p = inst_path(iid); fm, body = read(p)
+    if fm.get("lifecycle") == "CLAIMED": move(fm, "RUNNING")
+    t = now(); fm["done_at"] = iso(t)
+    fm["own_minutes"] = round((t - parse_t(fm["claimed_at"])).total_seconds() / 60, 1)
+    move(fm, "SUBMITTED", f"output {output}"); fm["seal_output"] = output; write(p, fm, body)
+    return (f"{iid} {fm.get('objective','')}\n\nJob-Type: {fm['type_id']}@v{fm.get('type_version',1)}\nLifecycle: SUBMITTED\n"
+            f"Film-Delta: <none|what>\nSystem-Delta: <none|what>\nSeal-Output: {output}\nSeal-Review: pending\n"
+            f"Own-Minutes: {fm['own_minutes']}\nSchema-Version: 1")
+
+def review(iid, by, verdict, evidence):
+    p = inst_path(iid); fm, body = read(p)
+    if by == fm.get("claimed_by"): raise SystemExit("reviewer is the maker")
+    if fm.get("lifecycle") in ("SUBMITTED", "SEALED"): move(fm, "IN_REVIEW", f"by {by}")
+    fm["review"] = {"by": by, "verdict": verdict, "evidence": evidence, "at": iso(now())}
+    if verdict == "yes":
+        move(fm, "DONE"); write(p, fm, body); return None
+    move(fm, "REJECTED", evidence); write(p, fm, body)
+    if iid.endswith("-R"):
+        return f"ESCALATE {iid}: second failure — diagnose type vs input, no third blind retry"
+    new = dict(fm); rid = iid + "-R"
+    for k in ("claimed_by", "claimed_at", "done_at", "own_minutes", "kill_at", "review", "history", "seal_output"): new.pop(k, None)
+    new.update(instance_id=rid, redo_of=iid, not_by=[fm.get("claimed_by")], reviewer_cause=evidence, lifecycle="PLANNED")
+    move(new, "PENDING", f"redo of {iid}"); write(inst_path(rid), new, body); return rid
+
+def kill_scan(at=None):
+    t = parse_t(at) if at else now(); out = []
+    for p, fm, body in all_inst():
+        if fm.get("lifecycle") in ("CLAIMED", "RUNNING") and fm.get("kill_at") and parse_t(fm["kill_at"]) <= t:
+            move(fm, "KILLED", f"passed kill_at {fm['kill_at']} ({fm['kill_at_minutes']} min)")
+            fm["killed_count"] = fm.get("killed_count", 0) + 1; write(p, fm, body); out.append(fm["instance_id"])
+    return out
+
+def reactivate(iid, change):
+    if not change or len(change) < 8: raise SystemExit("reactivate needs the change made (split/input/steps/estimate) — never re-run unchanged")
+    p = inst_path(iid); fm, body = read(p)
+    if fm.get("killed_count", 0) >= 2 and fm.get("lifecycle") == "KILLED":
+        move(fm, "ESCALATED", "killed twice"); write(p, fm, body); raise SystemExit(f"{iid} killed twice -> ESCALATED: diagnose type vs input")
+    for k in ("claimed_by", "claimed_at", "kill_at"): fm.pop(k, None)
+    fm["attempts"] = fm.get("attempts", 0) + 1; fm.setdefault("changes", []).append(change)
+    move(fm, "CLAIMABLE", f"attempt {fm['attempts']}: {change}"); write(p, fm, body)
+
+# ---------- selftest ----------
+def selftest():
+    global TYPES, INST
+    d = tempfile.mkdtemp(); TYPES = os.path.join(d, "types"); INST = os.path.join(d, "inst")
+    os.makedirs(os.path.join(TYPES, "json"))
+    write(os.path.join(TYPES, "json", "T-FILL.md"), {"type_id": "T-FILL", "version": 1, "kind": "atomic", "subgroup": "audio-line",
+          "default_lane": "context", "side_chats": ["context"], "filter_tags": ["json", "beat"], "estimated_minutes": 8}, "# body\n")
+    os.makedirs(os.path.join(d, "src")); open(os.path.join(d, "src", "t.md"), "w").write("x")
+    ok = 0
+    def expect_fail(fn, *a):
+        try: fn(*a)
+        except SystemExit: return 1
+        raise AssertionError(f"{fn.__name__} should fail")
+    ok += expect_fail(mint, "T-FILL", {"objective": "x", "source": [], "target_files": ["u.json"]})       # empty source refused
+    ok += expect_fail(mint, "T-FILL", {"objective": "x", "source": [{"path": "src/t.md"}], "target_files": ["u.json"]})  # json w/o paths
+    a = mint("T-FILL", {"instance_id": "A", "objective": "fill", "source": [{"path": os.path.join(d, "src", "t.md")}],
+                        "target_files": ["u.json"], "target_paths": ["/beats/*/text"], "scope": {"unit": "u1", "beat": "B1"}})
+    b = mint("T-FILL", {"instance_id": "B", "objective": "fill", "source": [{"path": os.path.join(d, "src", "t.md")}],
+                        "target_files": ["u.json"], "target_paths": ["/beats/*/text"], "depends_on_instances": ["A"], "scope": {"unit": "u1", "beat": "B2"}})
+    r = readiness("/"); assert r == ["A"], r; ok += 1                                        # B held on A
+    assert read(inst_path("A"))[0]["kill_at_minutes"] == 20; ok += 1                          # 8 min -> bucket 10 -> kill 20
+    n = next_for("context"); assert n and n[2] == "A"; ok += 1
+    assert next_for("reviews") is None; ok += 1                                              # wrong lane sees nothing
+    claim("A", "w1"); ok += expect_fail(claim, "A", "w2")                                    # double claim refused
+    bd, ad = os.path.join(d, "before"), os.path.join(d, "after"); os.makedirs(bd); os.makedirs(ad)
+    json.dump({"beats": [{"text": "a", "audio": 1}]}, open(os.path.join(bd, "u.json"), "w"))
+    json.dump({"beats": [{"text": "b", "audio": 1}]}, open(os.path.join(ad, "u.json"), "w"))
+    assert check("A", ["u.json"], bd, ad) == []; ok += 1                                      # inside paths
+    json.dump({"beats": [{"text": "b", "audio": 2}]}, open(os.path.join(ad, "u.json"), "w"))
+    assert any("outside" in e for e in check("A", ["u.json"], bd, ad)); ok += 1              # outside paths refused
+    json.dump({"beats": [{"text": "b", "audio": 1, "new": 1}]}, open(os.path.join(ad, "u.json"), "w"))
+    assert any("not allowed" in e for e in check("A", ["u.json"], bd, ad)); ok += 1          # key add refused
+    assert any("unlisted" in e for e in check("A", ["u.json", "x.md"])); ok += 1             # extra file refused
+    stamp = seal("A", "u.json"); assert "Job-Type: T-FILL@v1" in stamp; ok += 1
+    ok += expect_fail(review, "A", "w1", "yes", "self")                                      # maker can't review
+    rid = review("A", "w2", "no", "wrong text"); assert rid == "A-R"; ok += 1                 # redo minted
+    fm = read(inst_path("A-R"))[0]; assert fm["not_by"] == ["w1"] and fm["redo_of"] == "A"; ok += 1
+    readiness("/"); ok += expect_fail(claim, "A-R", "w1")                                    # failed worker can't redo
+    claim("A-R", "w3"); seal("A-R", "u.json")
+    assert review("A-R", "w2", "no", "still wrong").startswith("ESCALATE"); ok += 1          # 2nd failure escalates
+    # B now: A rejected so B stays held
+    assert read(inst_path("B"))[0]["lifecycle"] == "HELD"; ok += 1
+    c = mint("T-FILL", {"instance_id": "C", "objective": "k", "source": [{"path": os.path.join(d, "src", "t.md")}],
+                        "target_files": ["v.json"], "target_paths": ["/x"], "scope": {"unit": "u2"}})
+    readiness("/"); claim("C", "w1")
+    assert kill_scan(iso(now() + dt.timedelta(minutes=21))) == ["C"]; ok += 1                # killed at 2x bucket
+    ok += expect_fail(reactivate, "C", "")                                                   # no unchanged re-run
+    reactivate("C", "split into two beats"); claim("C", "w1"); kill_scan(iso(now() + dt.timedelta(minutes=21)))
+    ok += expect_fail(reactivate, "C", "estimate raised")                                     # killed twice -> escalated
+    assert read(inst_path("C"))[0]["lifecycle"] == "ESCALATED"; ok += 1
+    shutil.rmtree(d); print(f"selftest PASS {ok}/{ok}")
+
+def main():
+    ap = argparse.ArgumentParser(); s = ap.add_subparsers(dest="cmd", required=True)
+    x = s.add_parser("mint"); x.add_argument("type"); x.add_argument("--fill", required=True)
+    s.add_parser("readiness")
+    x = s.add_parser("list"); x.add_argument("--lane"); x.add_argument("--state"); x.add_argument("--tag")
+    x = s.add_parser("next"); x.add_argument("--lane", required=True); x.add_argument("--tags")
+    x = s.add_parser("claim"); x.add_argument("instance"); x.add_argument("--by", required=True)
+    x = s.add_parser("state"); x.add_argument("instance"); x.add_argument("new"); x.add_argument("--note", default="")
+    x = s.add_parser("check"); x.add_argument("instance"); x.add_argument("--changed", required=True); x.add_argument("--before-dir"); x.add_argument("--after-dir")
+    x = s.add_parser("seal"); x.add_argument("instance"); x.add_argument("--output", required=True)
+    x = s.add_parser("review"); x.add_argument("instance"); x.add_argument("--by", required=True); x.add_argument("--verdict", choices=["yes", "no"], required=True); x.add_argument("--evidence", required=True)
+    x = s.add_parser("kill-scan"); x.add_argument("--now")
+    x = s.add_parser("reactivate"); x.add_argument("instance"); x.add_argument("--change", required=True)
+    s.add_parser("selftest")
+    a = ap.parse_args()
+    if a.cmd == "mint": print(mint(a.type, json.load(open(a.fill))))
+    elif a.cmd == "readiness": print("\n".join(readiness()) or "none unlocked")
+    elif a.cmd == "list":
+        for _, fm, _ in all_inst():
+            if a.lane and fm.get("default_lane") != a.lane and a.lane not in (fm.get("side_chats") or []): continue
+            if a.state and fm.get("lifecycle") != a.state: continue
+            if a.tag and a.tag not in (fm.get("filter_tags") or []): continue
+            print(f"{fm['instance_id']:<34} {fm.get('lifecycle',''):<11} {fm.get('type_id',''):<20} {fm.get('estimated_minutes','')}m  {fm.get('objective','')[:60]}")
+    elif a.cmd == "next":
+        n = next_for(a.lane, a.tags.split(",") if a.tags else None)
+        if not n: print("NONE"); sys.exit(3)
+        _, _, iid, p, fm, body = n
+        print(f"NEXT {iid}\n# objective: {fm.get('objective')}\n# targets: {fm.get('target_files')} {fm.get('target_paths')}\n# kill after {fm['kill_at_minutes']} min\n{body}")
+    elif a.cmd == "claim": fm = claim(a.instance, a.by); print(f"CLAIMED {a.instance} kill_at {fm['kill_at']}")
+    elif a.cmd == "state":
+        p = inst_path(a.instance); fm, body = read(p); move(fm, a.new, a.note)
+        if a.new in ("BLOCKED", "HELD") and a.note: fm["held_on"] = a.note
+        write(p, fm, body); print(a.new)
+    elif a.cmd == "check":
+        e = check(a.instance, a.changed.split(","), a.before_dir, a.after_dir)
+        print("\n".join(e) or "CHECK PASS"); sys.exit(1 if e else 0)
+    elif a.cmd == "seal": print(seal(a.instance, a.output))
+    elif a.cmd == "review": print(review(a.instance, a.by, a.verdict, a.evidence) or "DONE")
+    elif a.cmd == "kill-scan": print("\n".join(kill_scan(a.now)) or "none")
+    elif a.cmd == "reactivate": reactivate(a.instance, a.change); print("CLAIMABLE")
+    elif a.cmd == "selftest": selftest()
+
+if __name__ == "__main__": main()
