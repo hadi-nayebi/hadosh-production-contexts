@@ -140,6 +140,20 @@
    "key": "image_min_std",
    "value": 12,
    "source": "proposed default, Ravi 2026-12-15 after Noema checker break (revertible)"
+  },
+  {
+   "id": "V11",
+   "rule": "Video checks sample this many evenly spaced frames; every frame must pass the content check.",
+   "key": "video_check_samples",
+   "value": 8,
+   "source": "proposed default, Ravi 2026-12-15 after Noema review r2 (revertible)"
+  },
+  {
+   "id": "V12",
+   "rule": "A Blender render must resemble its approved still (same camera/subject): SSIM at the still frame at least this.",
+   "key": "render_ref_min_ssim",
+   "value": 0.6,
+   "source": "proposed default, Ravi 2026-12-15 after Noema review r2 (revertible)"
   }
  ],
  "structure": [

@@ -7,6 +7,10 @@
                                                            *_url keys must be http(s) URLs
   asset_checks.py signal <audio> --min-db D                mean volume above D dBFS (refuses silence)
   asset_checks.py content <image> --min-std S              pixel std-dev at least S (refuses flat/black frames)
+  content <video> --min-std S --samples N                   N evenly spaced frames, every one must pass
+                                                           (content also refuses incompressible noise)
+  asset_checks.py record-sha <record> <key> <file>          record's <key> sha must match the real file's sha256
+  asset_checks.py ssim <clip> <ref_still> --at S --min V   frame at S resembles the approved still (camera/subject)
   provenance also: --licences a,b,c   licence_name must be in the allow-list; licence_url host must match it
   asset_checks.py --selftest                               planted good/bad cases
 Bounds come from the video's standards via mint-time tokens; a missing standard stops at mint.
@@ -52,14 +56,55 @@ def signal(path, min_db):
     if v < min_db: return False, f"mean {v} dB < {min_db} (silent or near-silent)"
     return True, f"mean {v} dB ok"
 
-def content(path, min_std):
-    r = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vf", "format=gray,scale=256:-1", "-frames:v", "1",
-                        "-f", "rawvideo", "-"], capture_output=True)
-    b = r.stdout
-    if r.returncode != 0 or not b: return False, f"unreadable image: {path}"
+import zlib, hashlib
+
+def _gray(path, at=None):
+    cmd = ["ffmpeg", "-v", "error"] + (["-ss", f"{at:.3f}"] if at is not None else []) + \
+          ["-i", path, "-vf", "format=gray,scale=256:144", "-frames:v", "1", "-f", "rawvideo", "-"]
+    r = subprocess.run(cmd, capture_output=True)
+    return r.stdout if r.returncode == 0 and r.stdout else None
+
+def _frame_ok(b, min_std, label):
     n = len(b); mean = sum(b) / n; sd = (sum((x - mean) ** 2 for x in b) / n) ** 0.5
-    if sd < min_std: return False, f"std {sd:.1f} < {min_std} (flat/blank frame)"
-    return True, f"std {sd:.1f} ok"
+    if sd < min_std: return False, f"{label}: std {sd:.1f} < {min_std} (flat/blank frame)"
+    ratio = len(zlib.compress(b, 9)) / n
+    if ratio > 0.85: return False, f"{label}: incompressible ({ratio:.2f}) = noise, not a picture"
+    return True, f"{label}: std {sd:.1f} ratio {ratio:.2f}"
+
+def content(path, min_std, samples=1):
+    d = probe(path, "format=duration")
+    try: dur = float(d["format"]["duration"])
+    except Exception: dur = 0
+    ats = [None] if samples <= 1 or dur <= 0 else [dur * (i + 0.5) / samples for i in range(samples)]
+    for at in ats:
+        b = _gray(path, at)
+        label = "frame" if at is None else f"t={at:.2f}s"
+        if b is None: return False, f"unreadable {label}: {path}"
+        ok, msg = _frame_ok(b, min_std, label)
+        if not ok: return False, msg
+    return True, f"{len(ats)} frame(s) ok"
+
+def record_sha(record, key, path):
+    vals = {}
+    for line in open(record, encoding="utf-8"):
+        m = re.match(r"^([A-Za-z_][\w]*):\s*(.*?)\s*$", line)
+        if m: vals[m.group(1)] = m.group(2).strip('"\'')
+    if not os.path.isfile(path): return False, f"missing {path}"
+    real = hashlib.sha256(open(path, "rb").read()).hexdigest()
+    claimed = vals.get(key, "")
+    if len(claimed) < 12 or not real.startswith(claimed.lower()):
+        return False, f"{key} {claimed[:12] or '(none)'} != real {real[:12]}"
+    return True, f"{key} matches file {real[:12]}"
+
+def ssim(path, ref, at, min_v):
+    cmd = ["ffmpeg", "-v", "info", "-ss", f"{at:.3f}", "-i", path, "-i", ref, "-lavfi",
+           "[0:v]scale=480:270,format=gray[a];[1:v]scale=480:270,format=gray[b];[a][b]ssim", "-frames:v", "1", "-f", "null", "-"]
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    m = re.search(r"All:([\d.]+)", r.stderr)
+    if not m: return False, f"ssim unreadable: {path} vs {ref}"
+    v = float(m.group(1))
+    if v < min_v: return False, f"ssim {v:.3f} < {min_v} (wrong camera/subject vs approved still)"
+    return True, f"ssim {v:.3f} ok"
 
 def provenance(path, keys, licences=None):
     if not os.path.isfile(path): return False, f"missing {path}"
@@ -125,6 +170,29 @@ def selftest():
     t(not provenance(spoof, keys, al)[0], "allow-listed name with wrong host refused")
     dup = os.path.join(d, "dup.yaml"); open(dup, "w").write(open(ok1).read() + "licence_name: cc0\n")
     t(not provenance(dup, keys, al)[0], "duplicate key refused")
+    nz = os.path.join(d, "nz.png")
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "nullsrc=s=640x360,geq=random(1)*255:128:128", "-frames:v", "1", nz], check=True)
+    t(not content(nz, 10)[0], "pure noise image refused (Noema r2 break 1)")
+    clip = os.path.join(d, "c.mp4")
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc=s=640x360:r=10:d=2", "-f", "lavfi", "-i", "color=c=black:s=640x360:r=10:d=2",
+                    "-f", "lavfi", "-i", "testsrc=s=640x360:r=10:d=2", "-filter_complex", "[0][1][2]concat=n=3:v=1", "-pix_fmt", "yuv420p", clip], check=True)
+    t(content(clip, 10)[0], "first-frame-only check misses mid black (shows the gap)")
+    t(not content(clip, 10, 5)[0], "sampled frames catch mid-clip black (Noema r2 break 2)")
+    good_clip = os.path.join(d, "g.mp4")
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc=s=640x360:r=10:d=4", "-pix_fmt", "yuv420p", good_clip], check=True)
+    t(content(good_clip, 10, 5)[0], "good clip passes sampled frames")
+    blend = os.path.join(d, "s.blend"); open(blend, "wb").write(b"scene-v1")
+    real = hashlib.sha256(b"scene-v1").hexdigest()
+    rr = os.path.join(d, "r.yaml"); open(rr, "w").write(f"blend_sha: {real[:16]}\n")
+    t(record_sha(rr, "blend_sha", blend)[0], "matching blend sha accepted")
+    open(blend, "wb").write(b"scene-v2-other-camera")
+    t(not record_sha(rr, "blend_sha", blend)[0], "record sha not matching the real .blend refused (Noema r2 break 3)")
+    ref = os.path.join(d, "ref.png")
+    subprocess.run(["ffmpeg", "-v", "error", "-ss", "1", "-i", good_clip, "-frames:v", "1", ref], check=True)
+    t(ssim(good_clip, ref, 1.0, 0.8)[0], "same camera frame matches approved still")
+    other = os.path.join(d, "o.mp4")
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "mandelbrot=s=640x360:r=10", "-t", "2", "-pix_fmt", "yuv420p", other], check=True)
+    t(not ssim(other, ref, 1.0, 0.8)[0], "different view refused vs approved still")
     print(f"selftest {ok}/{n}"); return 0 if ok == n else 3
 
 def main(a):
@@ -136,7 +204,9 @@ def main(a):
     elif cmd == "provenance" and "--require" in a:
         lic = arg(a, "--licences", str); r = provenance(f, arg(a, "--require", str).split(","), lic.split(",") if lic else None)
     elif cmd == "signal": r = signal(f, arg(a, "--min-db"))
-    elif cmd == "content": r = content(f, arg(a, "--min-std"))
+    elif cmd == "content": r = content(f, arg(a, "--min-std"), arg(a, "--samples", int) or 1)
+    elif cmd == "record-sha": r = record_sha(f, a[2], a[3])
+    elif cmd == "ssim": r = ssim(f, a[2], arg(a, "--at") or 0.0, arg(a, "--min"))
     else: print(__doc__); return 2
     print(("OK " if r[0] else "REFUSED ") + r[1]); return 0 if r[0] else 3
 

@@ -3,7 +3,7 @@ type_id: IMG-FIND
 title: "Find one licensed existing image for one planned asset"
 group: asset
 subgroup: image
-version: 1
+version: 2
 status: draft-for-review
 kind: atomic
 children: []
@@ -20,7 +20,7 @@ estimated_minutes: 8
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: "non-maker"
-review_method: "the four asset_checks pass; a non-maker opens the licence URL and confirms the use is allowed (unclear = REJECTED), puts the image beside its panel and scores it out of 10 with a one-line critique"
+review_method: "the four asset_checks pass; a non-maker opens the licence URL and confirms the use is allowed (unclear = REJECTED), puts the image beside its panel and scores it out of 10 with a one-line critique; wrong subject is the reviewer's call (content check now refuses blank and noise, not wrong subject)"
 film_or_system: film
 skills_to_load: []
 standards_groups: ["visual"]
