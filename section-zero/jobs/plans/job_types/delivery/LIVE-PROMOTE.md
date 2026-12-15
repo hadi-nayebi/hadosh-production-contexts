@@ -2,33 +2,33 @@
 type_id: LIVE-PROMOTE
 title: "Promote to live player"
 group: delivery
-subgroup: readiness
-version: 2
+subgroup: delivery
+version: 3
 status: draft-for-review
 kind: atomic
 children: []
 owner: lane
 role: builder
 default_lane: builder
-ready_when: "depends_on UNIT-FINAL100 instance DONE at sha"
+ready_when: "UNIT-FINAL100 DONE for every unit in scope; reviewed_sha copied at mint from that instance's approval log entry named in reviewed_sha_source (file + field/line), never typed by the maker; source_ref/live_ref/live_url/live_sha_url/promote_tool/rollback_ref all resolved; HELD held_on the first missing one"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on same scope"
 do_not_pick_when: "held_on input missing, frozen span, maker would review own work"
-filter_tags: [delivery, execute, transcript-or-pdf-ready]
-side_chats: [builder, reviewer]
-inputs: ["UNIT-FINAL100 DONE at sha"]
-output: "live sha equals reviewed sha; player plays proof recorded"
+filter_tags: [delivery, builder]
+side_chats: [builder]
+inputs: ["UNIT-FINAL100 DONE at sha (approval log supplies reviewed_sha)", "promote_tool + live_ref/live_sha_url tokens"]
+output: "served live sha fetched from <live_sha_url> equals reviewed_sha; fetch evidence recorded; REV-PHONE-WATCH owns player watching"
 estimated_minutes: 8
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: non-maker
-review_method: "sample 5 claims from report; pass only if <=1/5 wrong, with evidence"
+review_method: "non-maker re-fetches <live_sha_url> and <live_url>, compares served sha to reviewed_sha and to record_file fetched_sha/fetched_at, checks reviewed_sha_source approval entry; any mismatch rejects"
 film_or_system: film
 skills_to_load: []
-standards_groups: [visual, audio]
-instance_fill: [objective, source, scope, target_files, target_paths, record_file, reviewed_sha, lead_inbox]
-compartment: unit
+standards_groups: [visual, audio, structure]
+instance_fill: [objective, source, scope, target_files, target_paths, may_create_paths, record_file, reviewed_sha, reviewed_sha_source, source_ref, live_ref, live_url, live_sha_url, promote_tool, rollback_ref, lead_inbox]
+compartment: video
 info_flow: "JSON->live"
-deliverables: [{"kind": "live_sha", "path": "<record_file>", "check": "jq -e --arg sha <reviewed_sha> '.live_sha==$sha and .player_plays==true' <record_file>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "grep -q '[^[:space:]]' plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "live_served_sha", "path": "<record_file>", "check": "test \"$(curl -fsS <live_sha_url> | tr -d '[:space:]')\" = \"<reviewed_sha>\" && python3 plans/core/jobs/asset_checks.py record-eq <record_file> --equal 'live_sha=<reviewed_sha>;live_url=<live_url>;fetched_sha=<reviewed_sha>' && grep -Eq '^fetched_at: [0-9]{4}-[0-9]{2}-[0-9]{2}T' <record_file>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require result"}]
 git_schema: {}
 written_by: Noema
 instance_id: ""
@@ -52,20 +52,24 @@ own_minutes: ""
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
+hadi_verdict: false
+maker_run: ""
+held_since: ""
+held_minutes: 0
 ---
 # LIVE-PROMOTE — Promote to live player
 ## 1. Start
-Promote to live player. Ready when: unit reviewed. Missing/sha-mismatch source: HELD held_on exact input, seal BLOCKED, take other work.
+Promote the reviewed build to the live ref and prove the served sha. Ready when: ready_when above. Missing/sha-mismatch source: HELD held_on exact input, seal BLOCKED, take other work. target_files at mint must include <record_file> and the hq note; the promoted ref move itself is proven by ls-remote + served sha, not by target_files.
 ## 2. Context
-Instance front matter; producer outputs for depends_on; unit transcript/PDF context; Hadi ARC/walkthrough; standards; template/lifecycle. Nothing else needed.
+Instance front matter; UNIT-FINAL100 approval entry at reviewed_sha_source; standards groups [visual, audio, structure] injected whole (structure carries live-proof criteria; missing live-proof key = STOP at mint); template/lifecycle. Downstream consumer: REV-PHONE-WATCH watches the live sha this type sets; record_file live_sha is its input, so promote/watch disagreement is a defect in this job's record.
 ## 3. Steps
-1. Claim fresh-head first-commit-wins, claimed_by/at commit before work. (~1 min)
-2. promote fragment live link check player proof. (~6 min)
-3. Seal final commit, remote readback, one-line inbox note. (~1 min)
+1. Claim: python3 plans/core/jobs/instance_checks.py one-open <instance_id> --key scope.video must exit 0 (no other live/finished promote for this video), then claimed_by/at commit pinning reviewed_sha + live_ref before work; a second claim for a different sha is HELD, not raced. (~1 min)
+2. Promote <source_ref> to <live_ref> only via <promote_tool> named at mint (test -x at claim; absent = HELD held_on promote_tool). No mechanism is assumed: fast-forward, merge or curated-commit is whatever <promote_tool> enforces and its refusal is final. On served-sha proof failure, restore <rollback_ref> via the same tool and seal BLOCKED; never hand-edit the live ref. (~6 min)
+3. Fetch <live_sha_url> + <live_url> (HTTP 200), write fetch evidence to <record_file> (key: value lines: live_sha/live_url/fetched_sha/fetched_at), run deliverable checks, seal, read back the live ref (git ls-remote origin <live_ref> equals reviewed_sha), inbox note. Reading back only the job commit is not proof. (~1 min)
 ## 4. Done-check (deterministic)
 - Commit touches exactly target_files; JSON diff inside target_paths (+may_create_paths CREATE only); FILL/LINK no key add/remove.
-- live link plays; sha matches reviewed.
+- Served sha fetched live equals reviewed_sha (deliverable check re-run by reviewer); player_plays self-assertion is not evidence and the field is deleted. If the live build serves no sha endpoint, HELD held_on live_sha_url — do not substitute the record.
 ## 5. Report + git stamp
-Subject instance_id change. Trailers Job-Type:LIVE-PROMOTE@v2 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
+Subject instance_id change. Trailers Job-Type:LIVE-PROMOTE@v3 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
 ## 6. Failure
 Checker refusal fix once, second FAILED cause. Kill at 20 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.

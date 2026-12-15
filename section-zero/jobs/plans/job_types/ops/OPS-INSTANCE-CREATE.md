@@ -3,32 +3,32 @@ type_id: OPS-INSTANCE-CREATE
 title: "Create instances readiness recompute"
 group: ops
 subgroup: readiness
-version: 2
+version: 3
 status: draft-for-review
 kind: atomic
 children: []
 owner: lane
 role: builder
 default_lane: builder
-ready_when: "trigger named: producer DONE, clock, or manual order id in source"
+ready_when: "producer instance DONE at sha (type id + instance id in source), or OPS-PLAN-DAY/OPS-PLAN-HOUR plan sealed for the clock tick, or manual order id manual:<dated Hadi/Ravi message id> in source"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on same scope"
 do_not_pick_when: "held_on input missing, frozen span, maker would review own work"
-filter_tags: [ops, learning, transcript-or-pdf-ready]
+filter_tags: [ops, minting, readiness]
 side_chats: [builder, reviewer]
-inputs: ["trigger record"]
+inputs: ["trigger record (producer type+instance+sha, sealed plan file, or manual order id)", "catalog at sha (ASSIGNMENT + type files)", "lifecycle state via jobs.py list"]
 output: "minted set with dedupe key type+scope+source sha, no duplicates, held_on exact for blocked"
 estimated_minutes: 8
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: non-maker
-review_method: "sample 5 claims from report; pass only if <=1/5 wrong, with evidence"
+review_method: "reviewer samples 5 minted instances, re-evaluates each type ready_when against source at sha, and checks dedupe_key/held_on/target_files; pass only if <=1/5 wrong"
 film_or_system: system
 skills_to_load: []
-standards_groups: []
-instance_fill: [objective, source, scope, target_files, target_paths, minted_record, lead_inbox]
+standards_groups: [structure]
+instance_fill: [objective, source, scope, target_files, target_paths, may_create_paths, minted_record, trigger_ref, lead_inbox]
 compartment: none
 info_flow: "ops"
-deliverables: [{"kind": "minted", "path": "<minted_record>", "check": "jq -e '([.minted[].dedupe_key]|length)==([.minted[].dedupe_key]|unique|length)' <minted_record>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "grep -q '[^[:space:]]' plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "minted", "path": "<minted_record>", "check": "jq -e '(.trigger_ref==\"<trigger_ref>\") and (.scanned|type==\"number\") and (.newly_ready|type==\"number\") and ((.minted|length)==.newly_ready) and ([.minted[].dedupe_key]|all(.[];type==\"string\" and length>0)) and (([.minted[].dedupe_key]|length)==([.minted[].dedupe_key]|unique|length)) and (.minted|all(.[];(.instance_file|length>0) and (.target_files|length>0) and (if .blocked then (.held_on|type==\"string\" and length>0) else (.held_on==\"\" or .held_on==null) end))) and (.invalidated|type==\"array\")' <minted_record>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/ops_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --contains result"}]
 git_schema: {}
 written_by: Noema
 instance_id: ""
@@ -55,19 +55,18 @@ reviewer_writer: Ravi
 ---
 # OPS-INSTANCE-CREATE — Create instances readiness recompute
 ## 1. Start
-Create instances readiness recompute. Ready when: input landed/manual/clock. Missing/sha-mismatch source: HELD held_on exact input, seal BLOCKED, take other work.
+Create instances readiness recompute. Ready when: producer instance DONE at sha (type id + instance id in source), or OPS-PLAN-DAY/OPS-PLAN-HOUR plan sealed for the clock tick, or manual order id manual:<dated Hadi/Ravi message id> in source. Consumers: every catalog type (minted instances); producer edge named in trigger_ref. Missing/sha-mismatch source: HELD held_on exact input, seal BLOCKED, take other work.
 ## 2. Context
-Instance front matter; producer outputs for depends_on; unit transcript/PDF context; Hadi ARC/walkthrough; standards; template/lifecycle. Nothing else needed.
+Instance front matter; catalog at sha (ASSIGNMENT, TEMPLATE, type files); lifecycle state; trigger record. No transcript/PDF/ARC.
 ## 3. Steps
-1. Claim fresh-head first-commit-wins, claimed_by/at commit before work. (~1 min)
-2. mint/unlock newly pickable instances exactly once fill target fields. (~6 min)
-3. Seal final commit, remote readback, one-line inbox note. (~1 min)
+1. Claim via python3 plans/core/jobs/jobs.py claim <instance_id> --by <worker> (first commit wins; second minter stops). target_files must list <minted_record>, every minted instance_file, and the hq note. (~1 min)
+2. Scan set = all PENDING/HELD instances plus types whose ready_when the trigger satisfies; run python3 plans/core/jobs/jobs.py readiness; mint each newly-ready type+scope+source-sha exactly once (dedupe_key = type+scope+source sha) via jobs.py mint --fill, filling target_files/target_paths and scope compartment matching the minted type; blocked instances get held_on naming the exact missing input. Record scanned/newly_ready/minted[] in <minted_record>. (~4 min)
+3. Invalidation: HELD — jobs.py locally has no invalidate mode (verified mode list). Until that mode exists, record every transitive dependent of a changed source sha in invalidated[] with old/new sha and STOP short of claiming fan-out done; do not invent a command.
+4. Seal; read back <minted_record> and each minted instance_file at remote head; hq note naming instance_id and result. (~1 min)
 ## 4. Done-check (deterministic)
 - Commit touches exactly target_files; JSON diff inside target_paths (+may_create_paths CREATE only); FILL/LINK no key add/remove.
-- no duplicates; target_files filled; held_on exact.
+- minted count == newly_ready (empty only if newly_ready==0 and scanned recorded); dedupe_key non-null unique; held_on non-empty exactly when blocked; every minted instance_file + hq note in target_files. HELD: transitive INVALIDATED fan-out unproven until jobs.py invalidate exists.
 ## 5. Report + git stamp
-Subject instance_id change. Trailers Job-Type:OPS-INSTANCE-CREATE@v2 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
+Subject instance_id change. Trailers Job-Type:OPS-INSTANCE-CREATE@v3 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
 ## 6. Failure
 Checker refusal fix once, second FAILED cause. Kill at 20 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.
-
-invalidation_check: on source change, every dependent of old version invalidated and remade against new version; named check inside instance-create.

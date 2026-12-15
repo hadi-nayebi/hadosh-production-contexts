@@ -3,7 +3,7 @@ type_id: PUBLISH-PACK
 title: "Prepare publish pack (Hadi publishes)"
 group: delivery
 subgroup: delivery
-version: 4
+version: 5
 status: draft-for-review
 kind: atomic
 children: []
@@ -15,20 +15,20 @@ pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other cl
 do_not_pick_when: "held_on input missing, frozen span, maker would review own work, checker plan job not DONE where ready_when names it"
 filter_tags: [asset, builder]
 side_chats: [builder]
-inputs: ["FINAL-CAPTURE DONE at sha"]
-output: "publish pack manifest lists every file with sha256; no missing or extra"
+inputs: ["FINAL-CAPTURE DONE at sha (capture_sha256)", "LIVE-PROMOTE DONE live sha == captured sha", "UNIT-FINAL100 DONE every unit", "RUNTIME-TRIM DONE or no-trim decision", "ASSET-REGISTER registry at sha (credits source)", "Hadi publish decision by message id"]
+output: "publish pack manifest lists every file with recomputed sha256, four non-empty licence files, DESCRIPTION with live link/licence line/capture sha256, credits file; no-missing-or-extra claimed only when pack_list_file check is un-HELD"
 estimated_minutes: 8
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: non-maker
-review_method: "sample 5 claims from report; pass only if <=1/5 wrong, with evidence"
+review_method: "non-maker re-runs manifest sha256sum/licence/DESCRIPTION checks at pack_branch head, confirms capture_sha256 equals FINAL-CAPTURE record and live sha, checks no upload/post/send occurred; any mismatch rejects"
 film_or_system: film
 skills_to_load: []
 standards_groups: [structure, audio, visual]
-instance_fill: [objective, source, scope, target_files, target_paths, may_create_paths, manifest_file, capture_sha256, lead_inbox]
+instance_fill: [objective, source, scope, target_files, target_paths, may_create_paths, manifest_file, description_file, credits_file, registry_file, credits_script, video_config, live_link, licence_line, capture_sha256, pack_branch, pack_list_file, licence_standard_id, lead_inbox]
 compartment: video
 info_flow: "JSON->live"
-deliverables: [{"kind": "manifest", "path": "<manifest_file>", "check": "jq -e '(.files|length>0 and all(.[];(.sha256|test(\"^[0-9a-f]{64}$\")))) and (.licence_files|length==4) and (.capture_sha256==\"<capture_sha256>\") and (.credits|length>0)' <manifest_file>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require result"}]
+deliverables: [{"kind": "manifest", "path": "<manifest_file>", "check": "jq -e --arg cap <capture_sha256> '(.files|length>0 and all(.[];(.path|type==\"string\" and length>0) and (.sha256|test(\"^[0-9a-f]{64}$\")))) and (.licence_files|length==4) and (.capture_sha256==$cap) and (.credits|length>0)' <manifest_file> && jq -r '.files[] | \"\\(.sha256)  \\(.path)\"' <manifest_file> | sha256sum -c - && jq -r '.licence_files[]' <manifest_file> | while IFS= read -r f; do test -s \"$f\" || exit 1; done"}, {"kind": "description", "path": "<description_file>", "check": "grep -Fq '<live_link>' <description_file> && grep -Fq '<licence_line>' <description_file> && grep -Fq '<capture_sha256>' <description_file>"}, {"kind": "credits", "path": "<credits_file>", "check": "jq -e 'type==\"array\" and length>0 and all(.[];type==\"string\" and length>0)' <credits_file>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require result"}]
 git_schema: {}
 written_by: Noema
 instance_id: ""
@@ -61,15 +61,16 @@ held_minutes: 0
 ## 1. Start
 Prepare publish pack (Hadi publishes). Ready when: FINAL-CAPTURE DONE at sha AND LIVE-PROMOTE DONE with live sha == captured sha AND UNIT-FINAL100 DONE every unit AND registry at sha; Hadi publish decision by message id. Missing/sha-mismatch source: HELD held_on exact input, seal BLOCKED, take other work. hadi_verdict true (absent in v3, r-782).
 ## 2. Context
-Instance front matter; producer outputs at sha named in ready_when; standards groups [structure, audio, visual] injected whole; template/lifecycle.
+Instance front matter; producer outputs at sha named in ready_when; standards groups [structure, audio, visual] injected whole; template/lifecycle. Structure S6 repo-licence standard must be keyed as <licence_standard_id> in standards at mint, licence_line copied from it; S6 key absent/unreadable = STOP/HELD held_on S6 licence standard (key not verified locally in this pack). Audio A4/A1 and visual V8/V11 bind the referenced capture via FINAL-CAPTURE checks; this type re-verifies capture_sha256 identity only and must not re-assert loudness/dims.
 ## 3. Steps
-1. Claim fresh-head first-commit-wins, claimed_by/at commit before work; resolve placeholders, target_files includes hq note. (~1 min)
-2. Generate credits from registry by script (every found asset S4/S5), write DESCRIPTION from per-video config with live link, licence line and capture sha256, verify four root licence files non-empty; no upload/post/send anywhere. (~6 min)
-3. Run checks, seal, readback, note. (~1 min)
+1. Claim: instance_checks.py one-open <instance_id> --key scope.video exit 0; verify captured sha == live sha from FINAL-CAPTURE/LIVE-PROMOTE records before work (mismatch = HELD); claimed_by/at commit; target_files includes <manifest_file>, <description_file>, <credits_file> and hq note. (~1 min)
+2. Run <credits_script> <registry_file> <credits_file> (script named at mint, test -x at claim; absent = HELD held_on credits_script — no credits script exists in tree today). Credits must cover every found registry asset (S4/S5): coverage check is HELD held_on found-asset marker until the registry field/key that marks a found asset is named at mint; do not claim coverage from credits length>0. Write DESCRIPTION from <video_config> (named at mint, absent = HELD held_on video_config; live_link/licence_line copied from it, never hand-typed) with capture sha256; verify four root licence files non-empty; no upload/post/send anywhere. (~6 min)
+3. Run checks, seal, readback: git ls-remote origin <pack_branch> equals seal sha and manifest/description/credits read back at that head; note. (~1 min)
 ## 4. Done-check (deterministic)
 - Commit touches exactly target_files; JSON diff inside target_paths (+may_create_paths CREATE only).
-- Four licence files, capture sha matches FINAL-CAPTURE, credits cover found assets; type prepares, Hadi publishes.
+- Four licence files, capture sha matches FINAL-CAPTURE, credits cover found assets (coverage HELD per step 2 until found-asset marker named); type prepares, Hadi publishes.
+- Schema: manifest {files:[{path,sha256}], licence_files:[4 root paths], capture_sha256, credits:[asset_id…]}; credits_file is a JSON array of asset_id strings; every files[] path exists at pack_branch with recomputed sha256 (sha256sum -c), licence files non-empty, DESCRIPTION contains live_link + licence_line + capture_sha256 exactly. No missing/extra vs registry+pack list: HELD held_on pack_list_file until the pack-list source is named at mint (pack_list_file token) — until then output must not claim "no missing or extra".
 ## 5. Report + git stamp
-Subject instance_id change. Trailers Job-Type:PUBLISH-PACK@v4 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report evidence and which fix-pack lines landed.
+Subject instance_id change. Trailers Job-Type:PUBLISH-PACK@v5 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report evidence and which fix-pack lines landed.
 ## 6. Failure
 Checker refusal fix once, second FAILED cause. Kill at 2x bucket: never merge partial, step+cause, change something, reactivate; twice ESCALATED. Review reject makes -R for a different worker.

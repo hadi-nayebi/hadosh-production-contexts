@@ -1,34 +1,34 @@
 ---
 type_id: OPS-TLDR
-title: "Orchestrator TLDR wake"
+title: "Lead TLDR wake contract (work block, report last)"
 group: ops
-subgroup: readiness
-version: 2
+subgroup: wake
+version: 3
 status: draft-for-review
 kind: atomic
 children: []
-owner: lane
-role: builder
-default_lane: builder
-ready_when: "clock"
+owner: main
+role: lead
+default_lane: lead
+ready_when: "schedule: every 5 min (lead cron); previous run's queued commits landed at remote head"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on same scope"
 do_not_pick_when: "held_on input missing, frozen span, maker would review own work"
-filter_tags: [ops, learning, transcript-or-pdf-ready]
-side_chats: [condenser, reviewer]
-inputs: ["clock"]
-output: "TLDR prefixed audio; exceptions named"
-estimated_minutes: 9
-size_bucket: 10
-kill_at_minutes: 20
+filter_tags: [ops, lead, wake]
+side_chats: [lead]
+inputs: ["other lead inbox at sha (OPS-COMMS)", "review files (REV-*)", "queue state (OPS-INSTANCE-CREATE)", "approved plan files (OPS-PLAN-DAY/OPS-PLAN-HOUR)"]
+output: "work items finished and committed with start/end activity stamps; report <=5 lines with [TLDR · TIER] prefix and audio path last"
+estimated_minutes: 25
+size_bucket: 30
+kill_at_minutes: 60
 reviewer: non-maker
-review_method: "sample 5 claims from report; pass only if <=1/5 wrong, with evidence"
+review_method: "reviewer recomputes active/idle minutes from activity stamps and checks each claimed work item exists in git at remote head; pass only if active >=80% or queue was empty"
 film_or_system: system
 skills_to_load: []
-standards_groups: []
-instance_fill: [objective, source, scope, target_files, target_paths]
-compartment: video
+standards_groups: [structure]
+instance_fill: [objective, source, scope, target_files, target_paths, may_create_paths, activity_record, report_file, lead_inbox]
+compartment: none
 info_flow: "ops"
-deliverables: [{"kind": "file", "path": "<target>", "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <target> --before-dir $BEFORE_DIR --after-dir $AFTER_DIR"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "activity", "path": "<activity_record>", "check": "jq -e '(.elapsed_minutes>0) and ((.active_minutes/.elapsed_minutes)>=0.8 or .queue_remaining==0) and (.items|length>0) and (.items|all(.[];(.started_at|length>0) and (.ended_at|length>0) and (.commit|length>0))) and (.audio|length>0)' <activity_record>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "grep -q '^\\[TLDR · ' <report_file> && grep -q '[^[:space:]]' plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 git_schema: {}
 written_by: Noema
 instance_id: ""
@@ -53,19 +53,19 @@ attempts: 0
 writer: Noema
 reviewer_writer: Ravi
 ---
-# OPS-TLDR — Orchestrator TLDR wake
+# OPS-TLDR — Lead TLDR wake contract (work block, report last)
 ## 1. Start
-Orchestrator TLDR wake. Ready when: clock. Missing/sha-mismatch source: HELD held_on exact input, seal BLOCKED, take other work.
+Lead TLDR wake contract (work block, report last). Ready when: schedule: every 5 min (lead cron); previous run's queued commits landed at remote head. HELD decision (lead/Hadi): retire OPS-TLDR for each lead's own TLDR set vs keep as shared contract; this version assumes keep-as-contract. Missing/sha-mismatch source: HELD held_on exact input, seal BLOCKED, take other work.
 ## 2. Context
-Instance front matter; producer outputs for depends_on; unit transcript/PDF context; Hadi ARC/walkthrough; standards; template/lifecycle. Nothing else needed.
+Instance front matter; other lead inbox, review files, queue and approved plan at sha; standards [structure]; template/lifecycle.
 ## 3. Steps
-1. Claim fresh-head first-commit-wins, claimed_by/at commit before work. (~1 min)
-2. day plan plan-vs-actual exceptions create jobs report last audio. (~7 min)
-3. Seal final commit, remote readback, one-line inbox note. (~1 min)
+1. No claim race (one lead, one cron): write start stamp to <activity_record>; verify previous run's queued commits landed (git fetch, compare remote head). target_files = [<activity_record>, <report_file>, hq note]. (~1 min)
+2. Continuous work block >=20 min, loop until >=80% active or queue empty: answer other lead (OPS-COMMS), owner type fixes, deep reviews, claimable lane work — each item committed and stamped in <activity_record>. Ceremony (recounts, charts, acknowledgement) is not an item. (~22 min)
+3. Report last, <=5 lines, [TLDR · TIER] prefix, active/idle minutes stated; audio via tts speak to the path recorded in <activity_record>; seal and read back at remote head. (~2 min)
 ## 4. Done-check (deterministic)
 - Commit touches exactly target_files; JSON diff inside target_paths (+may_create_paths CREATE only); FILL/LINK no key add/remove.
-- TLDR prefixed audio; exceptions named.
+- active_minutes/elapsed >= 0.8 unless queue_remaining==0; every item has start/end stamps and a commit; report carries [TLDR · TIER] prefix; audio path exists. HELD: commit-existence recompute needs the missing ledger checker; jobs.py check stays a scope rule with resolved target_files, never a bare target placeholder.
 ## 5. Report + git stamp
-Subject instance_id change. Trailers Job-Type:OPS-TLDR@v2 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
+Subject instance_id change. Trailers Job-Type:OPS-TLDR@v3 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
 ## 6. Failure
-Checker refusal fix once, second FAILED cause. Kill at 20 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.
+Checker refusal fix once, second FAILED cause. Kill at 60 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.
