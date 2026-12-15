@@ -447,6 +447,9 @@ def esc_autoclaim_due(d, now=None):
     i=(d.get('id') or '').upper()
     if not (i.startswith('ESC-') or i.startswith('GATE-ESC')):
         return False
+    ack=str(d.get('ack_owner') or '').strip()
+    if ack and ack!='dispatcher':
+        return False  # TLDR-2157: ack debt belongs to ack_owner; dispatcher-auto steal = bystander ack (L-864/L-873)
     if d.get('status')!='pending' or str(d.get('claimed_by') or '').strip():
         return False
     dl=deadline_of(d)
@@ -545,12 +548,14 @@ def reown_esc_rows(dry_run=False, now=None):
                     continue
             i = (d.get('id') or '').upper()
             lane = lane_of(d)
-            main_owned = lane == 'main' and not (i.startswith('ESC-') or i.startswith('GATE-ESC'))
+            ack = str(d.get('ack_owner') or '').strip()
+            main_owned = (lane == 'main' and not (i.startswith('ESC-') or i.startswith('GATE-ESC'))) or (ack and ack != 'dispatcher')
+            ack_owner = ack if (ack and ack != 'dispatcher') else 'main'
             reowned.append(d['_path'])
             if dry_run:
                 continue
             if main_owned:
-                _set_fm(d['_path'], {'claimed_by': 'main', 'reowned_by': 'gate-esc-reown',
+                _set_fm(d['_path'], {'lane': ack_owner, 'claimed_by': ack_owner, 'reowned_by': 'gate-esc-reown',
                                      'reowned_at': stamp, 'updated': stamp})
                 why = ("re-dated unclaimed lane main (earlier dl already past, latest future) -> "
                        "claimed_by main before new dl, re-date does not defeat auto-claim "
@@ -1256,6 +1261,7 @@ def test_esc_reown():
     # only on it is NOT held and must reown; the old planted 968 used it as
     # the held example, so --test FAILed on correct code.
     w('975', f'id: ESC-AB100-PAST\nrow: 975\nfamily: FIX\nlane: reviews\nstatus: pending\ntarget_file: "x"\nwaiting_for: "AUDIO-BASE-100"\ndeadline: "{ts(-10)} EST"')
+    w('976', f'id: ESC-ALARM-ACKDEBT\nrow: 976\nfamily: ESC\nlane: dispatcher\nack_owner: main\nstatus: pending\ntarget_file: "x"\ndeadline: "{ts(-10)} EST"')
     w('969', f'id: ESC-MAIN-PAST\nrow: 969\nfamily: FIX\nlane: main\nstatus: pending\ntarget_file: "x"\ndeadline: "{ts(-10)} EST"')
     hm=lambda mins: (now + datetime.timedelta(minutes=mins)).strftime('%H:%M')
     w('971', f'id: AUDIO-EAR-REDATED\nrow: 971\nfamily: AUDIO\nlane: main\nstatus: pending\ntarget_file: "x"\ndeadline: "{ts(30)} EST"\nwaiting_for: "dl{hm(-60)} passed, re-owned dl{hm(30)}"')  # row 50661: live 45051 short-stamp format verbatim shape
@@ -1264,16 +1270,16 @@ def test_esc_reown():
     w('973', f'id: FIX-REDATED-NONMAIN\nrow: 973\nfamily: FIX\nlane: reviews\nstatus: pending\ntarget_file: "x"\ndeadline: "{ts(30)} EST"\nwaiting_for: "dl {ts(-60)} EST re-dated dl {ts(30)} EST"')
     _ROWS_CACHE.clear()
     dry = reown_esc_rows(dry_run=True, now=now)
-    ok_dry = (sorted(os.path.basename(p) for p in dry) == ['961.md', '964.md', '965.md', '966.md', '969.md', '971.md', '974.md', '975.md']
+    ok_dry = (sorted(os.path.basename(p) for p in dry) == ['961.md', '964.md', '965.md', '966.md', '969.md', '971.md', '974.md', '975.md', '976.md']
               and parse(os.path.join(tmp, '961.md')).get('lane') == 'reviews'
               and 'claimed_by' not in parse(os.path.join(tmp, '965.md')))
     _ROWS_CACHE.clear()
     got = reown_esc_rows(now=now)
     r = {n: parse(os.path.join(tmp, n + '.md')) for n in
-         ('961', '962', '963', '964', '965', '966', '967', '968', '969', '971', '972', '973', '974', '975')}
+         ('961', '962', '963', '964', '965', '966', '967', '968', '969', '971', '972', '973', '974', '975', '976')}
     _ROWS_CACHE.clear()
     disp = [d['id'] for d in claimable('dispatcher')]
-    ok = (ok_dry and len(got) == 8
+    ok = (ok_dry and len(got) == 9 and r['976'].get('lane') == 'main' and r['976'].get('claimed_by') == 'main'
           and r['975'].get('lane') == 'dispatcher' and r['975'].get('claimed_by') == 'dispatcher-auto'
           and r['971'].get('lane') == 'main' and r['971'].get('claimed_by') == 'main'
           and r['971'].get('reowned_by') == 'gate-esc-reown' and r['971'].get('status') == 'pending'

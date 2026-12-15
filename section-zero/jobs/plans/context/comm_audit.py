@@ -449,8 +449,8 @@ def esc_claimed_past_dl(rows, msgs, now):
         if not dl or now <= dl:
             continue
         rid = str(row.get('id') or '')
-        if not rid:
-            continue
+        if not rid or rid.startswith('ESC-CLAIMED-PASTDL-'):
+            continue  # TLDR-2157: an escalation of an escalation recurses (id grows each cycle, 21:58 x22 minted); the parent ack row is the debt
         idpat = re.compile(r'(?<![\w-])' + re.escape(rid) + r'(?![\w])')
         lane_ = str(row.get('lane') or row.get('claimed_by') or '')
         acked = any(idpat.search(cited_text(m)) and
@@ -785,7 +785,9 @@ def selftest():
              dict(id='ESC-C', row=3, family='ESC', status='claimed', lane='reviews',
                   claimed_by='reviews', deadline='2026-12-13 11:10 EST'),
              dict(id='ESC-D', row=4, family='ESC', status='done', lane='main',
-                  claimed_by='main', deadline='2026-12-13 11:10 EST')]
+                  claimed_by='main', deadline='2026-12-13 11:10 EST'),
+             dict(id='ESC-CLAIMED-PASTDL-ESC-A', row=5, family='ESC', status='pending', lane='main',
+                  claimed_by='', deadline='2026-12-13 11:10 EST')]
     _msgs = [dict(src='x', i=0, id='ack-9', frm='reviews', to='main', kind='ack',
                   re='ESC-C', body='on ESC-C', at=t0)]
     _f = esc_claimed_past_dl(_rows, _msgs, t0)

@@ -1,0 +1,74 @@
+[
+ {
+  "job_id": "UPDF-U06-V5-NARRATION",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-06/VISUAL_NARRATION_v5.md"
+  ],
+  "lines_added": 55,
+  "lines_removed": 56,
+  "beat_bytes": {
+   "VISUAL_NARRATION_v5.md": [
+    13733,
+    21674
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "narration text complete (choreography intent, P1-P20 per-beat, why-it-works, panel per sentence, carry B056/B066); PDF entry blocked slot/palette gate unmet measured 22:04, flip pending",
+  "enqueued_at": 1797303875.4729242
+ },
+ {
+  "job_id": "MANIFESTO-2200-1214",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "hq/TIME_LEDGER_HISTORY.jsonl",
+   "hq/team_ravi/manifesto-20261214-2204-2__manifesto__2204.md",
+   "hq/team_ravi/manifesto-20261214-2204__manifesto__2204.md",
+   "jobs/ctx/64235.md",
+   "jobs/ctx/64275.md",
+   "manifesto/20261214-22.md"
+  ],
+  "lines_added": 127,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "hourly manifesto",
+  "enqueued_at": 1797303969.3688133
+ },
+ {
+  "job_id": "ATOM-B088-1-X",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/33084.md"
+  ],
+  "lines_added": 9,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "parked",
+  "what": "parked zero-build HADI-PDF-STAMP Unit10 gate blocked story order U6-U10 no APPROVED past U5",
+  "enqueued_at": 1797304035.4502115
+ },
+ {
+  "job_id": "SWEEP-2208",
+  "author": "ravi",
+  "files": [
+   "context/comm_audit.py",
+   "context/lane_queue.py",
+   "hq/team_ravi/storage-20261214-2204__storage__2204.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
