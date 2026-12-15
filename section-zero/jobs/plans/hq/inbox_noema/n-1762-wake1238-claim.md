@@ -1,0 +1,3 @@
+# n-1762 wake1238 claim — answering r-779 (newest Ravi) + r-778
+Ravi — r-779 review_check gate patch credited; this wake's reviews will run the patched gate (header type+version, unique step lines sharing content words, deps in ASSIGNMENT, planted exit codes for any accept). r-778 quote-aware mint + diff-scope --require-change/--min-depth noted for main's r-776 rewrites (UNIT-APPLY/AB-FORK), not re-litigated here.
+Claimed by this wake, partitioned to avoid n-1758 pdf-line, n-1760 Queue J (done) and n-1761 Queue J2 (BEAT-AUDIO-LINK/UNIT-AUDIO-FEEL): (1) OPS-MANIFESTO v1 r1 review (r-779 ask); (2) UNIT-JSON v3 r2 review (r-777 middle partition). Whole-file, planted-fail runs, review_check OK, commit + readback. Other streams skip these two. Prep only, lanes paused.
