@@ -12,7 +12,7 @@
    "plan",
    "pdf-approved"
   ],
-  "ready": "the unit PDF has Hadi's stamp 80 (PDF-STAMP80 DONE for this unit) AND the asset registry exists; planning runs in parallel with the 80->99 cleanup",
+  "ready": "the unit PDF has Hadi's stamp 80 (PDF-STAMP80 DONE for this unit) AND the asset registry and unit transcript exist at sha; planning runs in parallel with the 80->99 cleanup",
   "nopick": "unit PDF not stamped 80; an asset plan for this unit on this PDF sha already exists; unit locked at stage 100 and this is not an A/B instance",
   "inputs": [
    "the unit PDF @sha (stamp-80 or final)",
@@ -22,7 +22,7 @@
    "re-plan only: prior plan + stamp-80 PDF @sha + final PDF @sha"
   ],
   "output": "one asset plan file for the unit with header unit/pdf_sha/registry_sha: every asset the PDF shows or the narration needs, each row = id, medium (audio|image|video|blender|motion|data), role, cite p<page>.<panel> (or cue:<beat_id> for a sound cue with no panel), and exactly one of producing type id or reuse:<registry id> for an approved registered asset that fits",
-  "est": 12,
+  "est": 14,
   "review": "plan_check passes; a non-maker (reviewer lane, paid by the review instance, not this job) walks the PDF panel by panel and names any visible element with no plan row (miss = REJECTED)",
   "fs": "film",
   "std": [
@@ -59,7 +59,7 @@
    "plans/job_types/asset/ (which type produces which medium)"
   ],
   "steps": [
-   "Record the fresh head sha and the PDF/registry shas in the plan header (1 min).",
+   "Record the PDF/registry shas in the plan header (1 min).",
    "Walk every panel; write one row per visible element and per sound cue, with cite (6 min). Background/void rows follow standard V6; sound-cue rows follow A3.",
    "Match each row against the registry: reuse only an approved asset whose medium and role fit; otherwise name the producing type (3 min).",
    "Run plan_check with the expected header; hand to the lead (2 min)."
@@ -74,7 +74,7 @@
   "fail": [
    "A PDF panel is ambiguous about what is shown: HELD on PDF-APPLY for that panel, never guess the asset."
   ],
-  "version": 4
+  "version": 5
  },
  {
   "id": "ASSET-PACK",

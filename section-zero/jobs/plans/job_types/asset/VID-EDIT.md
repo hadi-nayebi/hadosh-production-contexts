@@ -3,7 +3,7 @@ type_id: VID-EDIT
 title: "Cut one video clip to the planned in/out and size"
 group: asset
 subgroup: video
-version: 3
+version: 4
 status: draft-for-review
 kind: atomic
 children: []
@@ -11,23 +11,23 @@ owner: lane
 default_lane: builder
 side_chats: ["builder"]
 filter_tags: ["asset", "video", "edit"]
-ready_when: "a registered source clip (from VID-FIND or VID-BLENDER-RENDER) AND an asset plan row naming the planned length and frame size AND the visual standards carry image_min_px, image_min_std and video_check_samples (V11)"
+ready_when: "the ASSET-PLAN instance DONE at its sha carries the row (planned length, frame size, panel cite) AND the source clip is registered approved (VID-FIND or VID-BLENDER-RENDER instance DONE) AND the visual standards carry image_min_px, image_min_std and video_check_samples (V11)"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
 do_not_pick_when: "source clip not registered approved; the edit would need new footage (re-plan to VID-FIND or VID-BLENDER-RENDER); timing would be set here (timing is a JSON anchor, never baked into the clip)"
 inputs: ["registered source clip @sha", "asset plan row", "visual standards{}"]
 output: "one edited clip (in/out, crop, scale only) at frame size with real content, plus an edit record naming the source sha and the exact edit; the clip carries no timing decisions"
-estimated_minutes: 9
-size_bucket: 10
-kill_at_minutes: 20
+estimated_minutes: 11
+size_bucket: 20
+kill_at_minutes: 40
 reviewer: "non-maker"
 review_method: "every check passes; a non-maker plays the clip once beside its panel and confirms it is the planned segment of the source (segment identity is reviewer-only, like burned-in text): right content, no black frames, no burned-in text"
 film_or_system: film
 skills_to_load: []
 standards_groups: ["visual", "structure"]
-instance_fill: ["scope.asset", "scope.scene", "source=[source clip @sha]", "target_files=[<clip_file>, <edit_record>, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "resolve={clip_file=<video assets dir>/video/<asset_id>.mp4, edit_record=<video assets dir>/video/<asset_id>.edit.yaml, clip_min_s=asset_plan.row.min_s, clip_max_s=asset_plan.row.max_s, image_min_w=standards.visual.image_min_px[0], image_min_h=standards.visual.image_min_px[1], image_min_std=standards.visual.image_min_std, video_check_samples=standards.visual.video_check_samples, source_clip=asset_registry.source.path, frame_w=asset_plan.row.frame_w, frame_h=asset_plan.row.frame_h, lead_inbox}"]
+instance_fill: ["scope.asset", "scope.scene", "source=[source clip @sha, asset plan row + panel cite @sha]", "target_files=[<clip_file>, <edit_record>, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "resolve={clip_file=<video assets dir>/video/<asset_id>.mp4, edit_record=<video assets dir>/video/<asset_id>.edit.yaml, clip_min_s=asset_plan.row.min_s, clip_max_s=asset_plan.row.max_s, image_min_w=standards.visual.image_min_px[0], image_min_h=standards.visual.image_min_px[1], image_min_std=standards.visual.image_min_std, video_check_samples=standards.visual.video_check_samples, source_clip=asset_registry.source.path, frame_w=asset_plan.row.frame_w, frame_h=asset_plan.row.frame_h, lead_inbox}"]
 info_flow: "PDF->assets"
 compartment: scene
-deliverables: [{"kind": "file", "path": "<clip_file>", "check": "python3 plans/core/jobs/asset_checks.py duration <clip_file> --min <clip_min_s> --max <clip_max_s>"}, {"kind": "file", "path": "<clip_file>", "check": "python3 plans/core/jobs/asset_checks.py dims <clip_file> --min-w <image_min_w> --min-h <image_min_h>"}, {"kind": "file", "path": "<clip_file>", "check": "python3 plans/core/jobs/asset_checks.py aspect <clip_file> --w <frame_w> --h <frame_h>"}, {"kind": "file", "path": "<clip_file>", "check": "python3 plans/core/jobs/asset_checks.py content <clip_file> --min-std <image_min_std> --samples <video_check_samples>"}, {"kind": "file", "path": "<clip_file>", "check": "python3 plans/core/jobs/asset_checks.py motion <clip_file> --samples <video_check_samples>"}, {"kind": "file", "path": "<edit_record>", "check": "python3 plans/core/jobs/asset_checks.py provenance <edit_record> --require source_sha,in_s,out_s,crop,scale,ffmpeg_cmd"}, {"kind": "file", "path": "<edit_record>", "check": "python3 plans/core/jobs/asset_checks.py record-values <edit_record> --numeric in_s:0:<clip_max_s>,out_s:0: --pattern scale=^<frame_w>x<frame_h>$"}, {"kind": "file", "path": "<clip_file>", "check": "test -n \"$(ffprobe -v error -select_streams v -show_entries stream=index -of csv=p=0 <clip_file>)\" && test -z \"$(ffprobe -v error -select_streams a -show_entries stream=index -of csv=p=0 <clip_file>)\""}, {"kind": "file", "path": "<edit_record>", "check": "python3 plans/core/jobs/asset_checks.py record-sha <edit_record> source_sha <source_clip>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "file", "path": "<clip_file>", "check": "python3 plans/core/jobs/asset_checks.py duration <clip_file> --min <clip_min_s> --max <clip_max_s>"}, {"kind": "file", "path": "<clip_file>", "check": "python3 plans/core/jobs/asset_checks.py dims <clip_file> --min-w <frame_w> --min-h <frame_h> --exact"}, {"kind": "file", "path": "<clip_file>", "check": "python3 plans/core/jobs/asset_checks.py aspect <clip_file> --w <frame_w> --h <frame_h>"}, {"kind": "file", "path": "<clip_file>", "check": "python3 plans/core/jobs/asset_checks.py content <clip_file> --min-std <image_min_std> --samples <video_check_samples>"}, {"kind": "file", "path": "<clip_file>", "check": "python3 plans/core/jobs/asset_checks.py motion <clip_file> --samples <video_check_samples>"}, {"kind": "file", "path": "<edit_record>", "check": "python3 plans/core/jobs/asset_checks.py provenance <edit_record> --require source_sha,in_s,out_s,crop,scale,ffmpeg_cmd"}, {"kind": "file", "path": "<edit_record>", "check": "python3 plans/core/jobs/asset_checks.py record-values <edit_record> --numeric in_s:0:<clip_max_s>,out_s:0: --pattern scale=^<frame_w>x<frame_h>$"}, {"kind": "file", "path": "<edit_record>", "check": "python3 plans/core/jobs/asset_checks.py edit-record <edit_record> <clip_file>"}, {"kind": "file", "path": "<clip_file>", "check": "python3 plans/core/jobs/asset_checks.py ssim <clip_file> <source_clip> --at <in_s> --min 0.6"}, {"kind": "file", "path": "<clip_file>", "check": "test -n \"$(ffprobe -v error -select_streams v -show_entries stream=index -of csv=p=0 <clip_file>)\" && test -z \"$(ffprobe -v error -select_streams a -show_entries stream=index -of csv=p=0 <clip_file>)\""}, {"kind": "file", "path": "<edit_record>", "check": "python3 plans/core/jobs/asset_checks.py record-sha <edit_record> source_sha <source_clip>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -72,25 +72,26 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 ## 3. Steps (stamp each step's start time in the job file)
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
 2. Pick in/out against the panel (2 min).
-3. Cut, crop, scale with one ffmpeg command recorded in the edit record (4 min).
-4. Run every check (duration, dims, aspect, content, motion, record, no-audio); hand to ASSET-REGISTER (3 min).
+3. Cut, crop, scale to exact frame size with one ffmpeg command recorded in the edit record (5 min).
+4. Run every check (duration, exact dims, aspect, content, motion, edit record, ssim to source, no-audio); hand to ASSET-REGISTER (4 min).
 5. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Commit touches exactly `target_files`; the JSON diff stays inside `target_paths`; no key added or removed.
 - length within the plan row bounds
-- frame size and aspect (never stretched)
+- exact frame size and aspect (never stretched)
 - real content in every sampled frame
 - clip moves and never loops (motion check)
-- edit record names source sha, in/out inside bounds and the exact ffmpeg command
+- edit record: out>in inside source duration, out-in equals clip duration, crop shape, real ffmpeg command
+- clip frame 0 resembles source frame at in_s (ssim): segment identity mechanical, reviewer confirms
 - clip carries a video stream and no audio stream (sound lives in the audio layer, linked by JSON)
 
 ## 5. Report + git stamp
 Subject: `<instance_id> clip edited`
-Trailers: `Job-Type: VID-EDIT@v3` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: VID-EDIT@v4` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.
-- Kill at 20 min from claim: stop, never merge partial work; OPS-QUEUE-REPAIR finds the step and cause, something changes, then reactivate (never unchanged). Killed twice → ESCALATED.
+- Kill at 40 min from claim: stop, never merge partial work; OPS-QUEUE-REPAIR finds the step and cause, something changes, then reactivate (never unchanged). Killed twice → ESCALATED.
 - Review no → REJECTED, `<id>-R` for a different worker. Second failure → ESCALATED (type vs input).
 - Source too short or wrong content: HELD on the source row; never stretch or loop to fit.

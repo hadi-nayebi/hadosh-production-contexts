@@ -3,7 +3,7 @@ type_id: IMG-FIND
 title: "Find one licensed existing image for one planned asset"
 group: asset
 subgroup: image
-version: 4
+version: 5
 status: draft-for-review
 kind: atomic
 children: []
@@ -16,7 +16,7 @@ pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other cl
 do_not_pick_when: "standard missing (STOP); a registered approved image already fits (reuse); the row needs real 3D geometry (BL-* work) or a generated look (IMG-GENERATE)"
 inputs: ["asset plan row", "the PDF panel it cites", "visual standards{}"]
 output: "one found image at least frame size with real content, plus provenance (source, author, licence name/URL/proof, fit) under the video assets folder"
-estimated_minutes: 12
+estimated_minutes: 14
 size_bucket: 20
 kill_at_minutes: 40
 reviewer: "non-maker"
@@ -24,10 +24,10 @@ review_method: "every asset_check passes; a non-maker opens the licence URL and 
 film_or_system: film
 skills_to_load: []
 standards_groups: ["visual", "structure"]
-instance_fill: ["scope.asset", "scope.scene", "target_files=[<image_file>, <provenance_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "resolve={image_file=<video assets dir>/images/<asset_id>.<ext>, provenance_file=<video assets dir>/images/<asset_id>.provenance.yaml, image_min_w=standards.visual.image_min_px[0], image_min_h=standards.visual.image_min_px[1], image_min_std=standards.visual.image_min_std, found_provenance_keys=standards.structure.found_provenance_keys, licence_allow=standards.structure.licence_allow, lead_inbox}"]
+instance_fill: ["scope.asset", "scope.scene", "target_files=[<image_file>, <provenance_file>, <candidates_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "resolve={image_file=<video assets dir>/images/<asset_id>.<ext>, provenance_file=<video assets dir>/images/<asset_id>.provenance.yaml, image_min_w=standards.visual.image_min_px[0], image_min_h=standards.visual.image_min_px[1], image_min_std=standards.visual.image_min_std, found_provenance_keys=standards.structure.found_provenance_keys, licence_allow=standards.structure.licence_allow, lead_inbox, asset_id, plan_row=asset_plan.row.id, candidates_file=<video assets dir>/images/<asset_id>.candidates.md}"]
 info_flow: "PDF->assets"
 compartment: scene
-deliverables: [{"kind": "file", "path": "<image_file>", "check": "python3 plans/core/jobs/asset_checks.py dims <image_file> --min-w <image_min_w> --min-h <image_min_h>"}, {"kind": "file", "path": "<image_file>", "check": "python3 plans/core/jobs/asset_checks.py aspect <image_file> --w <image_min_w> --h <image_min_h>"}, {"kind": "file", "path": "<image_file>", "check": "python3 plans/core/jobs/asset_checks.py content <image_file> --min-std <image_min_std>"}, {"kind": "file", "path": "<provenance_file>", "check": "python3 plans/core/jobs/asset_checks.py provenance <provenance_file> --require <found_provenance_keys> --licences <licence_allow>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "file", "path": "<image_file>", "check": "python3 plans/core/jobs/asset_checks.py dims <image_file> --min-w <image_min_w> --min-h <image_min_h>"}, {"kind": "file", "path": "<image_file>", "check": "python3 plans/core/jobs/asset_checks.py aspect <image_file> --w <image_min_w> --h <image_min_h>"}, {"kind": "file", "path": "<image_file>", "check": "python3 plans/core/jobs/asset_checks.py still-format <image_file>"}, {"kind": "file", "path": "<image_file>", "check": "python3 plans/core/jobs/asset_checks.py content <image_file> --min-std <image_min_std>"}, {"kind": "file", "path": "<provenance_file>", "check": "python3 plans/core/jobs/asset_checks.py provenance <provenance_file> --require <found_provenance_keys> --licences <licence_allow>"}, {"kind": "file", "path": "<provenance_file>", "check": "python3 plans/core/jobs/asset_checks.py record-sha <provenance_file> image_sha <image_file>"}, {"kind": "file", "path": "<provenance_file>", "check": "bash -c \"grep -q '^asset_id: <asset_id>$' <provenance_file> && grep -q '^plan_row: <plan_row>$' <provenance_file>\""}, {"kind": "file", "path": "<candidates_file>", "check": "bash -c \"test $(grep -c '^candidate:' <candidates_file>) -ge 3\""}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "bash -c \"grep -q '[^[:space:]]' plans/hq/<lead_inbox>/<instance_id>-submit.md\""}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -79,13 +79,14 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Commit touches exactly `target_files`; the JSON diff stays inside `target_paths`; no key added or removed.
 - size at least image_min_px
-- frame aspect, still format (not a renamed video)
+- frame aspect, still format proven by codec (not a renamed video)
 - real content (std)
 - allow-listed licence on its own host, hostname parsed exactly
+- provenance tied to this asset id, plan row and image sha
 
 ## 5. Report + git stamp
 Subject: `<instance_id> image found`
-Trailers: `Job-Type: IMG-FIND@v4` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: IMG-FIND@v5` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

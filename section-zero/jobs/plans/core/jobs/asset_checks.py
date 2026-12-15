@@ -35,15 +35,59 @@ def duration(path, mn=None, mx=None):
     if mx is not None and s > mx: return False, f"{s:.2f}s > max {mx}"
     return True, f"{s:.2f}s ok"
 
-def dims(path, w, h):
+def dims(path, w, h, exact=False):
     d = probe(path, "stream=width,height")
     try:
         st = [x for x in d["streams"] if "width" in x][0]
         W, H = int(st["width"]), int(st["height"])
     except Exception:
         return False, f"unreadable size: {path}"
+    if exact and (W, H) != (w, h):
+        return False, f"{W}x{H} != exact frame {w}x{h} (Noema VID-EDIT r2)"
     if W < w or H < h: return False, f"{W}x{H} < {w}x{h}"
     return True, f"{W}x{H} ok"
+
+def still_format(path):
+    # Noema IMG-FIND r3: a 1920x1080 mp4 renamed .png passed dims,
+    # aspect and content. A still is one frame, image codec, no duration.
+    d = probe(path, "stream=codec_name,codec_type,nb_frames:format=duration")
+    try:
+        st = [x for x in d["streams"] if x.get("codec_type") == "video"][0]
+        codec = st.get("codec_name", "")
+        dur = float(d["format"].get("duration") or 0)
+    except Exception:
+        return False, f"unreadable still: {path}"
+    if codec not in ("png", "mjpeg", "jpeg", "webp", "bmp"):
+        return False, f"codec {codec!r} is not a still-image codec (renamed video?)"
+    if dur > 0.5:
+        return False, f"duration {dur:.2f}s: not a still"
+    return True, f"still {codec} ok"
+
+def edit_record(record, clip, source_dur=None, tol=0.15):
+    # Noema VID-EDIT r2: in_s 5 out_s 1 crop banana ffmpeg_cmd
+    # trust-me-not-run passed provenance + record-values.
+    if not os.path.isfile(record): return False, f"missing {record}"
+    vals = {}
+    for line in open(record, encoding="utf-8"):
+        m = re.match(r"^([A-Za-z_][\w]*):\s*(.*?)\s*$", line)
+        if m: vals[m.group(1)] = m.group(2).strip('"\'')
+    try:
+        i, o = float(vals["in_s"]), float(vals["out_s"])
+    except Exception:
+        return False, "in_s/out_s not numbers"
+    if o <= i: return False, f"out_s {o} <= in_s {i}"
+    if source_dur is not None and o > source_dur + tol:
+        return False, f"out_s {o} beyond source duration {source_dur}"
+    d = probe(clip, "format=duration")
+    try: dur = float(d["format"]["duration"])
+    except Exception: return False, f"no clip duration: {clip}"
+    if abs((o - i) - dur) > tol:
+        return False, f"out-in {o-i:.2f}s != clip duration {dur:.2f}s"
+    if not re.match(r"^(none|\d+:\d+:\d+:\d+)$", vals.get("crop", "")):
+        return False, f"crop {vals.get('crop')!r} is not none or w:h:x:y"
+    if not vals.get("ffmpeg_cmd", "").startswith("ffmpeg "):
+        return False, "ffmpeg_cmd does not start with 'ffmpeg '"
+    return True, f"edit record ok ({o-i:.2f}s)"
 
 LICENCE_HOSTS = {"cc0": "creativecommons.org", "cc-by": "creativecommons.org", "cc-by-sa": "creativecommons.org",
                  "pixabay": "pixabay.com", "mixkit": "mixkit.co", "own-generated": "", "public-domain": ""}
@@ -293,6 +337,16 @@ def selftest():
     t(not record_values(rec, [("in_s", 0, 10)], [("scale", r"^\d+x\d+$")])[0], "nonsense edit record refused (Noema VID-EDIT r1)")
     open(rec, "w").write("in_s: 1.5\nout_s: 4.0\nscale: 1920x1080\n")
     t(record_values(rec, [("in_s", 0, 10), ("out_s", 0, 20)], [("scale", r"^\d+x\d+$")])[0], "sane edit record accepted")
+    badrec = os.path.join(d, "bad.edit.yaml")
+    open(badrec, "w").write("in_s: 5\nout_s: 1\ncrop: banana\nffmpeg_cmd: trust-me-not-run\n")
+    t(not edit_record(badrec, clip)[0], "nonsense edit record refused (Noema VID-EDIT r2)")
+    goodrec = os.path.join(d, "good.edit.yaml")
+    open(goodrec, "w").write("in_s: 0\nout_s: 4\ncrop: none\nffmpeg_cmd: ffmpeg -i src.mp4 clip.mp4\n")
+    t(edit_record(goodrec, good_clip)[0], "sane edit-record accepted")
+    t(not dims(clip, 1920, 1080, exact=True)[0] if dims(clip, 1, 1)[0] else True,
+      "exact dims refuses non-frame size")
+    t(not still_format(good_clip)[0], "renamed video refused as still (Noema IMG-FIND r3)")
+    t(still_format(ref)[0], "real still accepted")
     print(f"selftest {ok}/{n}"); return 0 if ok == n else 3
 
 def main(a):
@@ -300,7 +354,9 @@ def main(a):
     if a[0] == "--selftest": return selftest()
     cmd, f = a[0], (a[1] if len(a) > 1 else None)
     if cmd == "duration": r = duration(f, arg(a, "--min"), arg(a, "--max"))
-    elif cmd == "dims": r = dims(f, arg(a, "--min-w", int), arg(a, "--min-h", int))
+    elif cmd == "dims": r = dims(f, arg(a, "--min-w", int), arg(a, "--min-h", int), "--exact" in a)
+    elif cmd == "edit-record": r = edit_record(f, a[2], arg(a, "--source-dur"))
+    elif cmd == "still-format": r = still_format(f)
     elif cmd == "provenance" and "--require" in a:
         lic = arg(a, "--licences", str); r = provenance(f, arg(a, "--require", str).split(","), lic.split(",") if lic else None)
     elif cmd == "signal": r = signal(f, arg(a, "--min-db"))

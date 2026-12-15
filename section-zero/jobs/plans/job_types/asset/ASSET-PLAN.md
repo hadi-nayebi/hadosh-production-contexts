@@ -3,7 +3,7 @@ type_id: ASSET-PLAN
 title: "List every asset a stamped unit PDF needs, one row per asset with its producing type"
 group: asset
 subgroup: plan
-version: 4
+version: 5
 status: draft-for-review
 kind: atomic
 children: []
@@ -11,12 +11,12 @@ owner: lane
 default_lane: lead
 side_chats: ["lead"]
 filter_tags: ["asset", "plan", "pdf-approved"]
-ready_when: "the unit PDF has Hadi's stamp 80 (PDF-STAMP80 DONE for this unit) AND the asset registry exists; planning runs in parallel with the 80->99 cleanup"
+ready_when: "the unit PDF has Hadi's stamp 80 (PDF-STAMP80 DONE for this unit) AND the asset registry and unit transcript exist at sha; planning runs in parallel with the 80->99 cleanup"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
 do_not_pick_when: "unit PDF not stamped 80; an asset plan for this unit on this PDF sha already exists; unit locked at stage 100 and this is not an A/B instance"
 inputs: ["the unit PDF @sha (stamp-80 or final)", "asset registry @sha", "unit transcript/narration (sound cues)", "video + unit standards{}", "re-plan only: prior plan + stamp-80 PDF @sha + final PDF @sha"]
 output: "one asset plan file for the unit with header unit/pdf_sha/registry_sha: every asset the PDF shows or the narration needs, each row = id, medium (audio|image|video|blender|motion|data), role, cite p<page>.<panel> (or cue:<beat_id> for a sound cue with no panel), and exactly one of producing type id or reuse:<registry id> for an approved registered asset that fits"
-estimated_minutes: 12
+estimated_minutes: 14
 size_bucket: 20
 kill_at_minutes: 40
 reviewer: "non-maker"
@@ -72,14 +72,14 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 3. Steps (stamp each step's start time in the job file)
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
-2. Record the fresh head sha and the PDF/registry shas in the plan header (1 min).
+2. Record the PDF/registry shas in the plan header (1 min).
 3. Walk every panel; write one row per visible element and per sound cue, with cite (6 min). Background/void rows follow standard V6; sound-cue rows follow A3.
 4. Match each row against the registry: reuse only an approved asset whose medium and role fit; otherwise name the producing type (3 min).
 5. Run plan_check with the expected header; hand to the lead (2 min).
 6. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
-- Commit touches exactly `target_files`; `target_paths` is empty by design (the plan file is newly created).
+- Commit touches exactly `target_files`; the JSON diff stays inside `target_paths`; no key added or removed.
 - header names unit, pdf_sha, registry_sha
 - every panel element and sound cue has a row
 - ids unique
@@ -87,7 +87,7 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 5. Report + git stamp
 Subject: `<instance_id> asset plan written`
-Trailers: `Job-Type: ASSET-PLAN@v4` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: ASSET-PLAN@v5` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

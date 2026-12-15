@@ -168,7 +168,7 @@
    "image",
    "generate"
   ],
-  "ready": "an asset plan row of medium image with its PDF panel cite exists AND the visual standards carry image_min_px and image_provenance_keys AND the stable prompt for this style exists",
+  "ready": "the ASSET-PLAN instance DONE at its sha carries a row of medium image with its PDF panel cite AND the visual standards carry image_min_px and image_provenance_keys AND the stable prompt file exists at sha",
   "nopick": "standard or stable prompt missing (STOP); a registered approved image already fits (reuse); the row needs real 3D geometry (that is BL-* work, never a flat image)",
   "inputs": [
    "asset plan row",
@@ -177,7 +177,7 @@
    "visual standards{}"
   ],
   "output": "one image file at least render-frame size plus provenance (prompt, model, seed or id, plan row, panel cite) under the video assets folder",
-  "est": 10,
+  "est": 12,
   "review": "every asset_check passes; a non-maker puts the image beside its PDF panel, scores it out of 10 with a one-line critique, and the image is attached to any report at whatever score; below 8 the reviewer rejects and the job redoes with the critique (three tries, then escalate)",
   "fs": "film",
   "std": [
@@ -213,9 +213,14 @@
     "check": "python3 plans/core/jobs/asset_checks.py provenance <provenance_file> --require <image_provenance_keys>"
    },
    {
+    "kind": "file",
+    "path": "<provenance_file>",
+    "check": "bash -c \"grep -q '^plan_row: <plan_row>$' <provenance_file> && grep -q '^cite: <panel_cite>$' <provenance_file> && grep -q '^content_words: .' <provenance_file>\""
+   },
+   {
     "kind": "hq_note",
     "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
-    "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"
    }
   ],
   "start": "One stable prompt per style; change only the content words for this row. A flat image never stands in for 3D geometry.",
@@ -227,7 +232,7 @@
   "steps": [
    "Write the content words from the panel into the stable prompt (2 min).",
    "Generate; pick the best of up to 3; save at frame size (5 min).",
-   "Write provenance; run every check (dims, content, prompt sha, provenance); hand to ASSET-REGISTER (3 min)."
+   "Write provenance tied to plan row and panel cite; run every check (dims, content, prompt sha, provenance); hand to ASSET-REGISTER (5 min)."
   ],
   "done": [
    "size at least image_min_px",
@@ -237,8 +242,8 @@
   ],
   "stamp": "image generated",
   "fail": [
-   "Three tries miss the panel: SUBMIT the best with its honest score and critique; the reviewer decides redo vs IMG-EDIT."
+   "Three tries miss the panel: ESCALATE with the best try, its honest score and critique; never submit below 8."
   ],
-  "version": 3
+  "version": 4
  }
 ]

@@ -14,10 +14,17 @@ Exit: 0 ok · 3 refused (printed) · 2 usage/unreadable.
 import json, os, re, sys
 
 MEDIA = {"audio", "image", "video", "blender", "motion", "data"}
-PRODUCER_MEDIUM = {  # producer type prefix -> row mediums it may produce
-    "AUD": {"audio"}, "IMG": {"image"}, "VID": {"video"},
-    "BL": {"blender", "video", "image"}, "MG": {"motion"},
-    "DATA": {"data"}}
+PRODUCERS = {  # explicit whitelist per medium (Noema ASSET-PLAN r3):
+    # only asset-group producing types; plan/pack/register/review types
+    # and every other group are refused, never passed by unknown prefix.
+    "audio": {"AUD-VOICE-TAKE", "AUD-WORD-ONSETS", "AUD-MUSIC-FIND",
+              "AUD-SFX-FIND", "AUD-EDIT"},
+    "image": {"IMG-GENERATE", "IMG-EDIT", "IMG-FIND", "BL-STILL"},
+    "video": {"VID-BLENDER-RENDER", "VID-FIND", "VID-EDIT"},
+    "blender": {"BL-MODEL", "BL-MATERIAL", "BL-LIGHT-CAMERA",
+                "BL-ANIMATE", "BL-STILL"},
+    "motion": {"MG-ELEMENT", "MG-LABEL", "MG-RIG", "MG-EFFECT"},
+    "data": {"DATA-FIND"}}
 NON_TYPES = {"TEMPLATE", "ASSIGNMENT", "README", "LIFECYCLE"}
 CITE = re.compile(r"^(p\d+\.\d+|cue:[A-Za-z0-9_.-]+)$")
 
@@ -33,9 +40,17 @@ def check(plan, registry, catalog_ids, expect=None):
     rows = plan.get("assets")
     if not isinstance(rows, list) or not rows:
         return "plan assets is not a non-empty list"
-    reg = {a["id"]: a for a in registry.get("assets", [])
-           if isinstance(a, dict) and isinstance(a.get("id"), str)}
-    seen = set()
+    if not isinstance(registry, dict) or not isinstance(
+            registry.get("assets"), list):
+        return "registry is not an object with an assets list"
+    reg = {}
+    for a in registry["assets"]:
+        if not isinstance(a, dict) or not isinstance(a.get("id"), str):
+            return "registry asset row malformed"
+        if a["id"] in reg:
+            return f"duplicate registry id: {a['id']}"
+        reg[a["id"]] = a
+    seen, seen_cites = set(), set()
     for r in rows:
         if not isinstance(r, dict):
             return "asset row is not an object"
@@ -45,22 +60,34 @@ def check(plan, registry, catalog_ids, expect=None):
         seen.add(rid)
         if r.get("medium") not in MEDIA:
             return f"{rid}: medium {r.get('medium')!r} not in {sorted(MEDIA)}"
-        if not str(r.get("role", "")).strip():
-            return f"{rid}: empty role"
-        if not CITE.match(str(r.get("cite", ""))):
-            return f"{rid}: cite {r.get('cite')!r} is not p<page>.<panel> or cue:<beat>"
+        if not isinstance(r.get("role"), str) or not r["role"].strip():
+            return f"{rid}: role is not a non-empty string"
+        cite = r.get("cite")
+        if not isinstance(cite, str) or not CITE.match(cite):
+            return f"{rid}: cite {cite!r} is not p<page>.<panel> or cue:<beat>"
+        if cite.startswith("p"):
+            page, panel = cite[1:].split(".")
+            if int(page) < 1 or int(panel) < 1:
+                return f"{rid}: cite {cite} has a zero page or panel"
+        elif r["medium"] != "audio":
+            return f"{rid}: cue cite on a {r['medium']} row (cue is audio-only)"
+        key = (cite, r["role"], r["medium"])
+        if key in seen_cites:
+            return f"{rid}: duplicate cite+role+medium row {key}"
+        seen_cites.add(key)
         prod, reuse = r.get("producer"), r.get("reuse")
+        if prod is not None and not isinstance(prod, str):
+            return f"{rid}: producer is not a string"
+        if reuse is not None and not isinstance(reuse, str):
+            return f"{rid}: reuse is not a string"
         if bool(prod) == bool(reuse):
             return f"{rid}: exactly one of producer / reuse required"
         if prod:
-            if prod not in catalog_ids or prod in NON_TYPES:
-                return f"{rid}: producer {prod!r} is not a catalog type"
-            if prod == "ASSET-PLAN":
-                return f"{rid}: a plan cannot produce itself"
-            allowed = PRODUCER_MEDIUM.get(prod.split("-")[0])
-            if allowed is not None and r["medium"] not in allowed:
-                return (f"{rid}: producer {prod} cannot make "
-                        f"medium {r['medium']}")
+            if prod not in PRODUCERS[r["medium"]]:
+                return (f"{rid}: producer {prod!r} is not a whitelisted "
+                        f"{r['medium']} producing type")
+            if prod not in catalog_ids:
+                return f"{rid}: producer {prod!r} has no catalog file"
         if reuse:
             a = reg.get(reuse)
             if not a or a.get("status") != "approved":
@@ -162,8 +189,40 @@ def selftest():
           label)
     t(check("nope", reg, catalog_ids(d)) is not None,
       "plan not an object refused")
-    print(f"plan_check selftest {ok}/19")
-    return 0 if ok == 19 else 3
+    for label, rows in [
+        ("audio row by UNIT-PDF refused (Noema ASSET-PLAN r3)",
+         [{"id": "r1", "medium": "audio", "role": "x", "cite": "cue:B1",
+           "producer": "UNIT-PDF"}]),
+        ("image row by ASSET-PACK refused",
+         [{"id": "r1", "medium": "image", "role": "x", "cite": "p1.1",
+           "producer": "ASSET-PACK"}]),
+        ("producer as list refused, no crash",
+         [{"id": "r1", "medium": "image", "role": "x", "cite": "p1.1",
+           "producer": ["IMG-GENERATE"]}]),
+        ("cite p0.0 refused",
+         [{"id": "r1", "medium": "image", "role": "x", "cite": "p0.0",
+           "producer": "IMG-GENERATE"}]),
+        ("cue cite on image row refused",
+         [{"id": "r1", "medium": "image", "role": "x", "cite": "cue:B1",
+           "producer": "IMG-GENERATE"}]),
+        ("duplicate cite+role+medium refused",
+         [{"id": "r1", "medium": "image", "role": "x", "cite": "p1.1",
+           "producer": "IMG-GENERATE"},
+          {"id": "r2", "medium": "image", "role": "x", "cite": "p1.1",
+           "producer": "IMG-GENERATE"}]),
+    ]:
+        t(check(dict(base, assets=rows), reg, catalog_ids(d)) is not None,
+          label)
+    t(check(good, "nope", catalog_ids(d)) is not None,
+      "registry not an object refused, no crash")
+    dup = {"assets": [{"id": "a1", "status": "approved",
+                       "medium": "audio", "role": "cue"},
+                      {"id": "a1", "status": "approved",
+                       "medium": "audio", "role": "cue"}]}
+    t(check(good, dup, catalog_ids(d)) is not None,
+      "duplicate registry id refused")
+    print(f"plan_check selftest {ok}/27")
+    return 0 if ok == 27 else 3
 
 
 def main(a):
