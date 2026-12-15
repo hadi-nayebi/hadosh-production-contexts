@@ -3,20 +3,20 @@ type_id: UNIT-TRANSITION
 title: "Unit transition carry in/out"
 group: json
 subgroup: readiness
-version: 1
+version: 2
 status: draft-for-review
 kind: atomic
 children: []
 owner: lane
 role: builder
 default_lane: builder
-ready_when: "PDF100 adjacent units"
+ready_when: "depends_on PDF-FINAL100 instances for this unit and each existing neighbour DONE at source shas; first unit has no carry_in neighbour, last unit has no carry_out neighbour, by rule"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on same scope"
 do_not_pick_when: "held_on input missing, frozen span, maker would review own work"
 filter_tags: [json, execute, transcript-or-pdf-ready]
 side_chats: [Execute, Reviews]
-inputs: ["PDF100 adjacent units"]
-output: "carry both sides match neighbour"
+inputs: ["PDF-FINAL100 instances DONE at shas for unit and neighbours", "neighbour unit JSONs at shas"]
+output: "carry_in equals previous unit carry_out and carry_out equals next unit carry_in at named shas; one-sided at first/last unit"
 estimated_minutes: 6
 size_bucket: 10
 kill_at_minutes: 20
@@ -25,10 +25,10 @@ review_method: "sample 5 claims from report; pass only if <=1/5 wrong, with evid
 film_or_system: film
 skills_to_load: []
 standards_groups: [structure, visual]
-instance_fill: [objective, source, scope, target_files, target_paths]
+instance_fill: [objective, source, scope, target_files, target_paths, unit_file, prev_unit_file, next_unit_file]
 compartment: unit
 info_flow: "assets+PDF->JSON"
-deliverables: [{"kind": "file", "path": "<target>", "check": "python3 plans/core/compartments/check_all.py --config <video_config>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "carry_in_matches", "path": "<unit_file>", "check": "jq -e --slurpfile prev <prev_unit_file> '.carry_in == $prev[0].carry_out' <unit_file>"}, {"kind": "carry_out_matches", "path": "<unit_file>", "check": "jq -e --slurpfile next <next_unit_file> '.carry_out == $next[0].carry_in' <unit_file>"}, {"kind": "hq_note", "path": "plans/hq/inbox_noema/<instance_id>-submit.md", "check": "test -s plans/hq/inbox_noema/<instance_id>-submit.md && grep -q '[^[:space:]]' plans/hq/inbox_noema/<instance_id>-submit.md"}]
 git_schema: {}
 written_by: Noema
 instance_id: ""
@@ -55,17 +55,17 @@ reviewer_writer: Ravi
 ---
 # UNIT-TRANSITION — Unit transition carry in/out
 ## 1. Start
-Unit transition carry in/out. Ready when: PDF100 adjacent units. Missing/sha-mismatch source: HELD held_on exact input, seal BLOCKED, take other work.
+Write this unit's carry_in and carry_out so each matches the neighbour at its named sha. Ready only when PDF-FINAL100 instances for this unit and each existing neighbour are DONE at source shas; first unit is one-sided in, last unit one-sided out, by rule. Missing or sha-mismatch: HELD naming the exact instance.
 ## 2. Context
 Instance front matter; producer outputs for depends_on; unit transcript/PDF context; Hadi ARC/walkthrough; standards; template/lifecycle. Nothing else needed.
 ## 3. Steps
 1. Claim fresh-head first-commit-wins, claimed_by/at commit before work. (~1 min)
-2. write carry_in/carry_out objects colours camera grammar. (~4 min)
+2. Read neighbour carry objects at shas; write carry_in equal to previous carry_out and carry_out equal to next carry_in (colours, camera, grammar); one-sided units write only the existing side and record the boundary. (~4 min)
 3. Seal final commit, remote readback, one-line inbox note. (~1 min)
 ## 4. Done-check (deterministic)
 - Commit touches exactly target_files; JSON diff inside target_paths (+may_create_paths CREATE only); FILL/LINK no key add/remove.
-- carry both sides match neighbour.
+- Carry deliverable checks pass at named shas; planted mismatched carry and empty note refuse.
 ## 5. Report + git stamp
-Subject instance_id change. Trailers Job-Type:UNIT-TRANSITION@v1 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
+Subject instance_id change. Trailers Job-Type:UNIT-TRANSITION@v2 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
 ## 6. Failure
 Checker refusal fix once, second FAILED cause. Kill at 20 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.
