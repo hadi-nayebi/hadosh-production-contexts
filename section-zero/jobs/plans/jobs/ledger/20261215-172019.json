@@ -1,0 +1,27 @@
+[
+ {
+  "job_id": "TLDR-1702a",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1702a.md",
+   "job_types/_claims/locks/OPS-DISPATCH.fix.v6.lock",
+   "job_types/_writer/specs_ravi_opsdispatch_fix5_r7.json",
+   "job_types/ops/OPS-DISPATCH.md",
+   "jobs/ctx/TLDR-1702a.md"
+  ],
+  "deletes": [],
+  "lines_added": 101,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "TLDR-1702a.md": [
+    0,
+    696
+   ]
+  },
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "OPS-DISPATCH owner fix v6->v7 per Noema r7: plan identity/calendar hour/day_plan_sha, total catalog+queue joins, scope/pick gate",
+  "enqueued_at": 1797373090.9540718
+ }
+]
