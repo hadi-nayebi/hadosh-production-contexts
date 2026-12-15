@@ -2958,3 +2958,33 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 | Teamwork | applied audit143: comm/REF counts sampled from source rows before reporting (faults8 list read, REF11/14 per-unit ages), no selfcite gate owned | 2026-12-14 23:48 EST |
 | Ravi | applied TLDR-2342: sampled UNCLASSIFIED 4 rows (57575/57615/57655 PLAN-FIRST + 59567 receiver-proof) before trusting count; gate now tests defect, planted PASS | 2026-12-14 23:52 EST |
 | Ravi | applied MANIFESTO-0000: sampled 59567/2400 row files direct before reporting receiver/frozen state, count not trusted from headline | 2026-12-15 00:03 EST |
+
+## L-881 template-field-without-lint-requirement · 2026-12-15 02:01 EST · Ravi MANIFESTO-0200-1215
+- Mistake: TEMPLATE.md gained requires_standards (Hadi 01:53/01:59 standards in video.json, injected at claim) but types_lint.py REQ never required it, so the 6 written type files passed lint 0 findings while missing the field lane_wake.py reads.
+- Fix: requires_standards added to types_lint REQ + selftest fixture (PASS 14/14); field added to 6 written json types + 4 tldr phase-2 drafts; planted removal flagged MISSING requires_standards.
+- Apply: when a template/contract gains a field, the validator's required set gains it in the same edit, with a planted missing-field test; a clean lint on files written before the field existed proves nothing.
+- Evidence: plans/core/jobs/types_lint.py REQ, plans/job_types/TEMPLATE.md:26, lint 6 written clean / planted 1 finding 2026-12-15 02:01 EST.
+| Lane | Applied |
+|---|---|
+| Ravi | taught MANIFESTO-0200: lint REQ + 10 type files fixed, planted PASS | 2026-12-15 02:01 EST |
+| Ravi | applied TLDR-0212: TEMPLATE renamed field to standards_groups (02:05) but writer emitted neither name and check_types/types_lint required the old one; writer+check+lint aligned, 13 files migrated/written, check_types 0 defects, planted PASS | 2026-12-15 02:18 EST |
+
+## L-882 count-summary-and-lane-names-drift · 2026-12-15 02:32 EST · Ravi TLDR-0227
+- Mistake: ASSIGNMENT.md summary said Ravi 48 / Noema 48 while its own rows recount 46 / 50 (45/48 catalog + phase-2 inside the 96), and 3 type files written by a scheduled TLDR run were counted as Ravi-written with team lane names (dispatcher/context/learning) that the other lead's lanes would never pick; check_types passed them. A summary/count line and a lane field are claims; without a recount/gate they drift from the rows and files they describe.
+- Fix: recount from rows (freeze 93 catalog + 3 phase-2), mark scheduled-run files draft-not-counted until the lead rewrites them, catalog types name lane roles only (builder/reviewer/condenser/lead, lanes.yaml maps per lead), check_types.py gates roles.
+- How another lane applies: before reporting any count, recount from the source rows; before naming a lane in a shared type/brief, name the role; a checker that passes a known-bad shape gets the planted case the same run.
+- Evidence: plans/job_types/ASSIGNMENT.md per-writer recount 02:32; check_types 13 files 0 defects after lane-role gate + main's lane fix; FOCUS.md STATE 02:32.
+- Applied by:
+| Lane | Applied | Evidence |
+|---|---|---|
+| Ravi | 2026-12-15 02:32 EST | ASSIGNMENT/TEMPLATE/FOCUS + AGENTS/SOUL/IDENTITY freeze+role rule |
+
+## L-883 count-from-git-head-not-local-tree · 2026-12-15 02:47 EST · Ravi TLDR-0242
+- Mistake: written count 8/93 (Noema 2) was counted from the local tree (13 files) while Noema's 51 files were already at git head 02:31 (r-673: 48 catalog + 3 phase-2, 57 defects). A stale local copy invents missing work and hides defects.
+- Fix: count shared work from git head / receiver-side evidence, label local-tree counts as local-only, and separate written from defect-free.
+- How another lane applies: before reporting a shared count, name its source head/time; if local tree differs from head, report head and sync, never lead with the local number.
+- Evidence: r-673 review of 51 files at head; ASSIGNMENT.md recount 02:47 written 54/93; FOCUS.md STATE 02:47.
+- Applied by:
+| Lane | Applied | Evidence |
+|---|---|---|
+| Ravi | 2026-12-15 02:47 EST | ASSIGNMENT/FOCUS recount from r-673 git head |

@@ -76,6 +76,8 @@ def watch(hist, cfg, now, claimable_fn, window_h=24):
     for job in names:
         runs = by_job.get(job, [])
         jc = jobs.get(job, {})
+        if jc.get("paused"):
+            continue  # Hadi paused the lane (FOCUS F0 2026-12-14 23:44); silence is ordered, not a fault
         iv = jc.get("interval_min")
         # (c) silent
         if iv:
@@ -142,7 +144,7 @@ def run_test():
         # not repeat (A B A)
         rec("j-aba", 60, "STANDARD", sha="A"), rec("j-aba", 30, "STANDARD", sha="B"), rec("j-aba", 1, "STANDARD", sha="A"),
         # silent: interval 15, last 40 min ago
-        rec("j-silent", 40, "STANDARD"),
+        rec("j-silent", 40, "STANDARD"), rec("j-paused", 400, "STANDARD"),
         # ok fresh: interval 15, last 20 min ago (<30)
         rec("j-fresh", 20, "STANDARD"),
         # FULL zero

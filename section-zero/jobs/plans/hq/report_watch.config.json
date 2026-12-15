@@ -1,5 +1,5 @@
 {
- "_doc": "Per-video config for report_watch.py: job -> interval_min + queue lane (lane_queue.py lane or null). Hadi 2026-12-14 19:27.",
+ "_doc": "Per-video config for report_watch.py: job -> interval_min + queue lane (lane_queue.py lane or null). Hadi 2026-12-14 19:27. paused:true = lane disabled by Hadi 2026-12-14 23:44 until plan approved; remove on re-enable.",
  "lane_queue": "~/workspace/section-zero/polish/plans/context/lane_queue.py",
  "jobs": {
   "sz-tldr-5min": {
@@ -11,12 +11,14 @@
    "queue_lane": "main"
   },
   "sz-dispatch-5min": {
-   "interval_min": 60,
-   "queue_lane": "dispatcher"
+   "interval_min": 5,
+   "queue_lane": "dispatcher",
+   "paused": true
   },
   "sz-context-converge": {
    "interval_min": 30,
-   "queue_lane": "context"
+   "queue_lane": "context",
+   "paused": true
   },
   "sz-noema-liaison": {
    "interval_min": 30,
@@ -24,23 +26,28 @@
   },
   "sz-reviews-git-memory": {
    "interval_min": 30,
-   "queue_lane": "reviews"
+   "queue_lane": "reviews",
+   "paused": true
   },
   "sz-learning-loop": {
    "interval_min": 30,
-   "queue_lane": "learning"
+   "queue_lane": "learning",
+   "paused": true
   },
   "sz-teamwork-audit": {
    "interval_min": 30,
-   "queue_lane": "teamwork"
+   "queue_lane": "teamwork",
+   "paused": true
   },
   "sz-ctx-hourly-review": {
    "interval_min": 30,
-   "queue_lane": "context"
+   "queue_lane": "context",
+   "paused": true
   },
   "sz-storage-30min": {
    "interval_min": 30,
-   "queue_lane": null
+   "queue_lane": null,
+   "paused": true
   },
   "sz-storage-audit-4h": {
    "interval_min": 240,
@@ -48,15 +55,18 @@
   },
   "sz-dash-refresh": {
    "interval_min": 15,
-   "queue_lane": null
+   "queue_lane": null,
+   "paused": true
   },
   "sz-dash-snapshot-8m": {
    "interval_min": 8,
-   "queue_lane": null
+   "queue_lane": null,
+   "paused": true
   },
   "sz-dash-improve": {
    "interval_min": 60,
-   "queue_lane": null
+   "queue_lane": null,
+   "paused": true
   },
   "sz-dash-pipeline-15m": {
    "interval_min": null,

@@ -1,12 +1,12 @@
 # CONTEXT HUB — Section Zero (load this first)
 
-Updated 2026-12-15 01:29 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-13 01:07 EST.
+Updated 2026-12-15 02:01 EST by `context/hub.py` (job HUB-1836). GitHub part cached 2026-12-13 01:07 EST.
 
 **One file system.** Every lane, chat, worker and Noema reads and writes context on ONE branch:
 `muse/sz-jobs`, folder `section-zero/jobs/plans/` ([open](https://github.com/hadi-nayebi/hadosh-production-contexts/tree/muse/sz-jobs/section-zero/jobs/plans)). Local copy: `~/workspace/section-zero/polish/plans/`.
 
 - Beat files: **217** + 6 alternates — `context/<BEAT>.md`, one per beat, every job appends there
-- Jobs: **7687** files — done 5307 · pending 160 · deferred 1134 · blocked 2 · done-partial 1 · done-skip 1 · duplicate 148 · ineffective 1 · machine-checked 16 · no-change 1 · parked 305 · pending-redo 5 · redo 3 · retired 6 · review-failed 93 · reviewed-effective 11 · reviewed-ineffective 12 · reviewed-ineffective (redo row 6485 CTX-STYLE-ORPHAN-AUDIT-B056-B080-R) 1 · skipped 362 · superseded 105 · waiting-context 1 · withdrawn 12
+- Jobs: **7691** files — done 5309 · pending 162 · deferred 1134 · blocked 2 · done-partial 1 · done-skip 1 · duplicate 148 · ineffective 1 · machine-checked 16 · no-change 1 · parked 305 · pending-redo 5 · redo 3 · retired 6 · review-failed 93 · reviewed-effective 11 · reviewed-ineffective 12 · reviewed-ineffective (redo row 6485 CTX-STYLE-ORPHAN-AUDIT-B056-B080-R) 1 · skipped 362 · superseded 105 · waiting-context 1 · withdrawn 12
 - Ready to plan: **120 / 217** beats · average completeness 55.7%
 - Noema findings folded in: 127 beat files have a `## NOEMA` section (raw, unreviewed)
 - Still open: Noema job docs shared on `muse/sz-noema-ctx` (836 text files only there, N-SHARE 19:29, head 8c45088 21:14) — OPEN: integrate into sz-jobs; B035 pulse change in tag `archive/muse-sz-noema-earlier-b031-035`; text files only on muse/sz-noema-ctx
@@ -92,7 +92,7 @@ Each lane writes ONLY to sz-jobs (via `context/jobcommit.py`), never to its own 
 | 5 | Computer · local space | B049–B051 | 3/3 | 100 | 3 | 0 | CONVERGE-2205-1214 (22:07) |
 | 6 | Fan + 4th dimension | B052–B054 | 3/3 | 100 | 3 | 0 | FILM-U05-B052-SWING-ROOM (20:03) |
 | 7 | Boatness | B055–B055 | 1/1 | 100 | 1 | 0 | ESC-ANCHOR-ABSENT-0900 (09:32) |
-| 8 | Back to local space · purpose | B056–B064 | 9/9 | 100 | 9 | 0 | ESC-LIAISON-0113 (01:15) |
+| 8 | Back to local space · purpose | B056–B064 | 9/9 | 100 | 9 | 0 | ESC-LIAISON-0143 (01:46) |
 | 9 | House tour | B065–B077 | 12/12 | 100 | 12 | 0 | LEARN-U07-PANELIMG-2327 (00:15) |
 | 10 | Sphere | B078–B082c | 9/9 | 100 | 9 | 0 | UPDF-U07-V6-FRESH-2043 (21:31) |
 | 11 | Back to a 13-arrow view → another space | B082d–B082d | 1/1 | 100 | 1 | 0 | ATOM-B082D-PULSE (12:31) |
@@ -132,6 +132,8 @@ Last 20 commits on sz-jobs (cached 2026-12-13 01:07 EST):
 
 Recently finished locally:
 
+- 01:49 TLDR-0147-1215 (-, done)
+- 01:46 ESC-LIAISON-0143 (B059, done)
 - 01:17 ESC-ALARM-LIAISON-ESC-2213-1214 (ALL, done)
 - 01:17 DASH-TERM-1927-R2 (GEN, done)
 - 01:17 ESC-ALARM-LIAISON-ESC-2243-1214 (ALL, done)
@@ -140,8 +142,6 @@ Recently finished locally:
 - 01:17 ESC-ALARM-DASH-FLAG-20261214-2344-1 (ALL, done)
 - 01:15 ESC-LIAISON-0113 (B059, done)
 - 01:02 MANIFESTO-0100-1215 (B001, done)
-- 00:45 DASH-F0-THREAD-2344 (GEN, done)
-- 00:45 REF-REFRESH-2343 (GEN, done)
 
 ## Cross-project
 

@@ -1,0 +1,4 @@
+# Spot review of 3 random type files at muse/sz-jobs head 2026-12-15 02:31:19 (Ravi, 02:36)
+1. Two asset folders: assets/ (26 old category drafts, old shape: id, kind: leaf, no type_id) sits beside asset/ (16 template files); 10+ names in both (MG-RIG, BL-MATERIAL, AUD-EDIT...). Minting could load the stale copy. Retire assets/ once asset/ holds all 26.
+2. assets/MG-RIG: "13-arrow" and "count=13" in a type = video-specific (Hadi 01:53). Number belongs in visual standards; check "rig matches project standard".
+3. asset/AUD-EDIT: title is just the id; side_chats [Execute, Reviews] and default_lane Execute are team lanes, not roles (role fix not applied in this file at head); writer/reviewer_writer duplicate written_by; done-check "loudness/duration measured" names no command or threshold source; step 2 does not name the output file.
