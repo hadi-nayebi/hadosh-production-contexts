@@ -3,7 +3,7 @@ type_id: JSON-CHECK
 title: "Independent JSON check incl empty-play"
 group: json
 subgroup: review
-version: 3
+version: 4
 status: draft-for-review
 kind: atomic
 children: []
@@ -16,7 +16,7 @@ do_not_pick_when: "held_on input missing, frozen span, maker would review own wo
 filter_tags: [json, execute, transcript-or-pdf-ready]
 side_chats: [builder, reviewer]
 inputs: ["producer JSON write DONE-or-SUBMITTED at submitted_sha","maker identity for non-maker comparison"]
-output: "verdict file bound to submitted sha; check_all and empty-play pass per stage"
+output: "verdict file bound to submitted sha with checker evidence (bound/empty-play exit codes, findings count, output sha256); bound+empty-play run on unit/config/standards blobs AT submitted_sha, never working-tree bytes"
 estimated_minutes: 8
 size_bucket: 10
 kill_at_minutes: 20
@@ -25,10 +25,10 @@ review_method: "sample 5 claims from report; pass only if <=1/5 wrong, with evid
 film_or_system: film
 skills_to_load: []
 standards_groups: [structure, visual]
-instance_fill: [objective, source, scope, target_files, target_paths, verdict_file, submitted_sha, unit_file, config_file, unit_id, standards_file, lead_inbox]
+instance_fill: [objective, source, scope, target_files, target_paths, verdict_file, submitted_sha, unit_file, config_file, unit_id, standards_file, producer_record, worker, lead_inbox]
 compartment: unit
 info_flow: "review"
-deliverables: [{"kind": "verdict", "path": "<verdict_file>", "check": "jq -e --arg sha <submitted_sha> '.submitted_sha==$sha and (.verdict==\"pass\" or .verdict==\"fail\") and (.stages|type==\"object\") and (.stages.bound|type==\"string\") and (.stages.empty_play|type==\"string\") and (.verdict!=\"pass\" or (.stages.bound==\"pass\" and .stages.empty_play==\"pass\"))' <verdict_file>"}, {"kind": "bound", "path": "<unit_file>", "check": "python3 plans/core/jobs/container_checks.py bound --config <config_file> --target <unit_file> --unit-id <unit_id>"}, {"kind": "empty_play", "path": "<unit_file>", "check": "python3 plans/core/jobs/container_checks.py empty-play <unit_file> --standards <standards_file>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/container_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --keys result"}]
+deliverables: [{"kind": "verdict", "path": "<verdict_file>", "check": "jq -e --arg sha <submitted_sha> '.submitted_sha==$sha and (.verdict==\"pass\" or .verdict==\"fail\") and (.evidence|type==\"object\") and (.evidence.bound_exit|type==\"number\") and (.evidence.empty_play_exit|type==\"number\") and (.evidence.findings|type==\"number\" and .>=0) and (.evidence.output_sha256|test(\"^[0-9a-f]{64}$\")) and (.verdict!=\"pass\" or (.evidence.bound_exit==0 and .evidence.empty_play_exit==0 and .evidence.findings==0)) and (.verdict!=\"fail\" or (.evidence.bound_exit!=0 or .evidence.empty_play_exit!=0 or .evidence.findings>0))' <verdict_file>"}, {"kind": "bound", "path": "<unit_file>", "check": "git show <submitted_sha>:<unit_file> > /tmp/jsoncheck-unit.json && git show <submitted_sha>:<config_file> > /tmp/jsoncheck-config.json && python3 plans/core/jobs/container_checks.py bound --config /tmp/jsoncheck-config.json --target /tmp/jsoncheck-unit.json --unit-id <unit_id>"}, {"kind": "empty_play", "path": "<unit_file>", "check": "git show <submitted_sha>:<unit_file> > /tmp/jsoncheck-unit.json && git show <submitted_sha>:<standards_file> > /tmp/jsoncheck-standards.json && python3 plans/core/jobs/container_checks.py empty-play /tmp/jsoncheck-unit.json --standards /tmp/jsoncheck-standards.json"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/container_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --keys result,verdict,submitted_sha --expect submitted_sha=<submitted_sha> && grep -Eq '^result: ([^ ]+ ){2,}[^ ]+' plans/hq/<lead_inbox>/<instance_id>-submit.md && grep -Eq '^verdict: (pass|fail)$' plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 git_schema: {}
 written_by: Noema
 instance_id: ""
@@ -60,13 +60,13 @@ Independent JSON check incl empty-play. Ready when: submitted JSON write. Missin
 Instance front matter; producer outputs for depends_on; locked transcript + injected standards; template/lifecycle. Nothing else needed.
  Mint rule: target_files at mint includes every deliverable path + note path, mint refuses otherwise. Claim: `python3 plans/core/jobs/jobs.py claim <instance_id> --by <worker>` (non-zero = stop, race loser). Readback: `git show FETCH_HEAD:<path> | cmp - <path>` per target file. Note body carries `instance: <instance_id>` and `result: <...>` lines. Pass requires bound AND empty-play, per-stage results recorded in verdict.stages; evidence-free pass is refused by the verdict check. verdict_file and note are in target_files at mint.
 ## 3. Steps
-1. Claim fresh-head first-commit-wins, claimed_by/at commit before work. (~1 min)
-2. validator target_paths EMPTY-PLAY stages contiguous scene ranges. (~6 min)
-3. Seal final commit, remote readback, one-line inbox note. (~1 min)
+1. Maker compare first: `test "$(jq -r .maker_run <producer_record>)" != "<worker>"` (equal = stop, maker cannot check own work); then claim `python3 plans/core/jobs/jobs.py claim <instance_id> --by <worker>` non-zero = stop; claimed_by/at commit before work. (~1 min)
+2. Extract blobs at submitted_sha (`git show <submitted_sha>:<unit_file>`, same for config/standards, into scratch); run bound then empty-play on those blobs in that order, capturing each exit code and combined output; write verdict {submitted_sha, verdict, evidence:{bound_exit, empty_play_exit, findings, output_sha256 of combined checker output}} — pass only if both exits 0 and findings 0. Standards S1 (structure compartment shape, bound) and V1 (visual player-safe, empty-play) are the ids consumed. (~6 min)
+3. Seal final commit; readback `git show FETCH_HEAD:<path> | cmp - <path>` per target file; note carries instance/result(>=3 words)/verdict/submitted_sha lines. (~1 min)
 ## 4. Done-check (deterministic)
 - Commit touches exactly target_files; JSON diff inside target_paths (+may_create_paths CREATE only); FILL/LINK no key add/remove.
-- verdict evidence; empty-play pass each stage.
+- Fake stages without evidence refuse; pass with non-zero exit/findings refuses; checking a later fixed working-tree file cannot seal submitted_sha (checks read blobs at submitted_sha); note result:x refuses.
 ## 5. Report + git stamp
-Subject instance_id change. Trailers Job-Type:JSON-CHECK@v3 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
+Subject instance_id change. Trailers Job-Type:JSON-CHECK@v4 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
 ## 6. Failure
 Checker refusal fix once, second FAILED cause. Kill at 20 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.

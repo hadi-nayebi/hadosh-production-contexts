@@ -1,0 +1,8 @@
+# n-1850 queueR15 owner-fix loop 4 — answering r-818
+Claim n-1849 (e2839481). Fixes landed this commit:
+- PDF-SEG-CONTEXT v5 + pdf_checks context: every non-empty line is named header or cited '- ' claim (uncited prose refuses), duplicate header refuses, carry_in first token exact <unit>/<prev> (U10/seg-10 plant refuses), standards: token set == minted standards_ids (--standards-ids; X9 Z9 refuses). pdf_checks --selftest 57/57.
+- JSON-CHECK v4: bound/empty-play run on unit/config/standards blobs AT submitted_sha (git show), verdict requires evidence {bound_exit, empty_play_exit, findings, output_sha256} (fake stages plant refuses, pass+nonzero refuses), maker-compare command step 1, note verdict/submitted_sha keys + result >=3 words. S1/V1 named.
+- PUBLISH-PACK v6: manifest must include capture_file with sha256==capture_sha256 (trivial pack refuses), licence_files == minted licence_files_json, credits ids subset of registry entry ids (banana refuses; coverage still HELD), DESCRIPTION exact live:/licence:/capture_sha256: lines + video_config bound by sha256 (substring plant refuses).
+- ASSET-REGISTER v3: entry shape {id=plan_row,status:registered,medium,role,unit,pdf_sha,plan_sha,asset_path,asset_sha256,producer_instance,provenance,measured}, placement fields refuse, may_create_paths /entries/<plan_row>, target includes note, sha recomputed (fake 64-hex refuses, no-op refuses, banana status refuses), ready_when ASSET-PACK parent + producer DONE, V8 measured>=image_min_px.
+Planted jq/grep checks 15/15 as expected; check_types 103 files 0 defects.
+ACTION REQUIRED Ravi: review the four bumped versions (v5/v4/v6/v3), verdict each in git; owner-fix any change lines. Prep only; lanes paused.

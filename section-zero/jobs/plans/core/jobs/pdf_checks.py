@@ -25,9 +25,13 @@
       must equal --before-sha (same producer record) and every page outside --allowed-pages must be
       byte-identical in extracted text to the before PDF (only allowed panels moved).
   context <pack.md> --unit U --segment S --segment-index N [--prev-segment S0] [--root DIR]
-      header unit/segment/segment_index equals scope; every "- " claim line ends
-      "cite: <repo-path> @<sha>" and that path exists at that commit in --root's git;
-      carry_in: none only at index 1, else names --prev-segment in same unit; CRLF ok.
+          [--standards-ids T1,T2,V5,V7]
+      header unit/segment/segment_index equals scope; EVERY non-empty line is a named
+      header line (unit/segment/segment_index/carry_in/standards, each at most once) or a
+      "- " claim ending "cite: <repo-path> @<sha>" resolving in --root's git (uncited prose
+      refuses, r4); carry_in: none only at index 1, else first token exactly
+      "<unit>/<prev-segment>" (substring U10/seg-10 refuses for U1/seg-1); with
+      --standards-ids the standards: line token set must equal it exactly; CRLF ok.
   verbatim <draft.json> --transcript <TRANSCRIPT_LOCKED.md>
       every panel balloon's word sequence occurs contiguously in the transcript.
 Exit 0 = pass, 1 = findings (printed). --selftest plants failures."""
@@ -224,25 +228,37 @@ def apply_diff(path, before_sha, item, before_file=None, allowed_pages=""):
     return errs
 
 CITE = re.compile(r"\bcite:\s*(\S+)\s+@([0-9a-f]{7,40})\s*$")
-def context(path, unit, segment, index, prev_segment=None, root="."):
+def context(path, unit, segment, index, prev_segment=None, root=".", standards_ids=None):
     raw = open(path, "rb").read().decode("utf-8", "replace").replace("\r\n", "\n").replace("\r", "\n")
     lines = [l.rstrip() for l in raw.split("\n")]
     errs = []
     hdr = {}
     for l in lines:
-        m = re.match(r"^(unit|segment|segment_index|carry_in):\s*(.*)$", l)
-        if m and m.group(1) not in hdr: hdr[m.group(1)] = m.group(2).strip()
+        if not l.strip(): continue
+        m = re.match(r"^(unit|segment|segment_index|carry_in|standards):\s*(.*)$", l)
+        if m:
+            if m.group(1) in hdr: errs.append(f"duplicate header line: {m.group(1)}")
+            else: hdr[m.group(1)] = m.group(2).strip()
+        elif l.lstrip().startswith("- "):
+            pass
+        else:
+            errs.append(f"non-claim prose line refused: {l.strip()[:80]}")
     if hdr.get("unit") != unit: errs.append(f"header unit {hdr.get('unit')!r} != scope unit {unit!r}")
     if hdr.get("segment") != segment: errs.append(f"header segment {hdr.get('segment')!r} != scope segment {segment!r}")
     if hdr.get("segment_index") != str(index): errs.append(f"header segment_index {hdr.get('segment_index')!r} != {index}")
+    if standards_ids:
+        want = [x for x in re.split(r"[,\s]+", standards_ids) if x]
+        got = [x for x in re.split(r"[,\s]+", hdr.get("standards", "")) if x]
+        if sorted(got) != sorted(want) or len(got) != len(set(got)):
+            errs.append(f"standards ids {got} != injected {want}")
     ci = hdr.get("carry_in", "")
     if not ci: errs.append("carry_in empty or missing")
     elif index == 1 and ci != "none": errs.append("carry_in must be exactly 'none' at segment_index 1")
     elif index > 1:
         if ci == "none": errs.append("carry_in none refused after segment_index 1")
         if not prev_segment: errs.append("prev-segment fill required when segment_index > 1")
-        elif prev_segment not in ci: errs.append(f"carry_in does not name previous segment {prev_segment!r}")
-        if unit not in ci: errs.append(f"carry_in does not name same unit {unit!r}")
+        elif ci.split()[0] != f"{unit}/{prev_segment}":
+            errs.append(f"carry_in first token {ci.split()[0]!r} != exact {unit}/{prev_segment}")
     claims = [l for l in lines if l.lstrip().startswith("- ")]
     if not claims: errs.append("no claim lines")
     for l in claims:
@@ -378,6 +394,11 @@ def selftest():
     assert any("uncited" in e for e in context(pack("unc.md", "unit: u1\nsegment: seg-1\nsegment_index: 1\ncarry_in: \n- invented claim\n- another\n"), "u1", "seg-1", 1, None, g)); ok += 1
     assert any("!= scope segment" in e for e in context(good_pack, "u1", "seg-9", 2, "seg-1", g)); ok += 1
     assert any("carry_in" in e for e in context(pack("ci.md", f"unit: u1\nsegment: seg-2\nsegment_index: 2\ncarry_in: none\n- c cite: src.md @{gsha}\n"), "u1", "seg-2", 2, "seg-1", g)); ok += 1
+    assert any("prose" in e for e in context(pack("prose.md", f"unit: u1\nsegment: seg-2\nsegment_index: 2\ncarry_in: u1/seg-1 state\n- c cite: src.md @{gsha}\ninvented uncited paragraph\n"), "u1", "seg-2", 2, "seg-1", g)); ok += 1
+    assert any("exact" in e for e in context(pack("sub.md", f"unit: u1\nsegment: seg-2\nsegment_index: 2\ncarry_in: u10/seg-10 state\n- c cite: src.md @{gsha}\n"), "u1", "seg-2", 2, "seg-1", g)); ok += 1
+    assert any("standards" in e for e in context(pack("std.md", f"unit: u1\nsegment: seg-2\nsegment_index: 2\nstandards: X9 Z9\ncarry_in: u1/seg-1 state\n- c cite: src.md @{gsha}\n"), "u1", "seg-2", 2, "seg-1", g, "T1,T2,V5,V7")); ok += 1
+    assert context(pack("stdok.md", f"unit: u1\nsegment: seg-2\nsegment_index: 2\nstandards: T1 T2 V5 V7\ncarry_in: u1/seg-1 state\n- c cite: src.md @{gsha}\n"), "u1", "seg-2", 2, "seg-1", g, "T1,T2,V5,V7") == []; ok += 1
+    assert any("duplicate header" in e for e in context(pack("dup.md", f"unit: u1\nunit: u9\nsegment: seg-2\nsegment_index: 2\ncarry_in: u1/seg-1 state\n- c cite: src.md @{gsha}\n"), "u1", "seg-2", 2, "seg-1", g)); ok += 1
     tx2 = os.path.join(d, "tx2.md"); open(tx2, "w").write("The purple door opens slowly today.")
     assert verbatim(j("vd.json", {"panels": [{"balloons": ["purple door opens"]}]}), tx2) == []; ok += 1
     assert any("not verbatim" in e for e in verbatim(j("vi.json", {"panels": [{"balloons": ["purple elephant dances"]}]}), tx2)); ok += 1
@@ -397,7 +418,7 @@ if __name__ == "__main__":
     x.add_argument("--before-file", default=None); x.add_argument("--allowed-pages", default="")
     x = s.add_parser("context"); x.add_argument("file"); x.add_argument("--unit", required=True)
     x.add_argument("--segment", required=True); x.add_argument("--segment-index", type=int, required=True)
-    x.add_argument("--prev-segment", default=None); x.add_argument("--root", default=".")
+    x.add_argument("--prev-segment", default=None); x.add_argument("--root", default="."); x.add_argument("--standards-ids", default=None)
     x = s.add_parser("verbatim"); x.add_argument("file"); x.add_argument("--transcript", required=True)
     a = ap.parse_args()
     e = (segments(a.file, a.transcript, a.standards) if a.cmd == "segments" else
@@ -405,6 +426,6 @@ if __name__ == "__main__":
          assembled(a.file, a.pages, a.require_page1) if a.cmd == "assembled" else
          scene_lines(a.file, a.expect_count, a.expect_count_from, a.status, a.expect_ids_from) if a.cmd == "scene-lines" else
          apply_diff(a.file, a.before_sha, a.item, a.before_file, a.allowed_pages) if a.cmd == "apply-diff" else
-         context(a.file, a.unit, a.segment, a.segment_index, a.prev_segment, a.root) if a.cmd == "context" else
+         context(a.file, a.unit, a.segment, a.segment_index, a.prev_segment, a.root, a.standards_ids) if a.cmd == "context" else
          verbatim(a.file, a.transcript))
     print("\n".join(e) or "PASS"); sys.exit(1 if e else 0)
