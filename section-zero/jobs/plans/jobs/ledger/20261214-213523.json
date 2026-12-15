@@ -1,0 +1,62 @@
+[
+ {
+  "job_id": "LEARN-2113",
+  "author": "ravi",
+  "files": [
+   "context/reports/GATE-DUP-TERMINAL-2113.md",
+   "context/reports/GATE-ESCACK-GHOST-2043.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/61579.md",
+   "jobs/ctx/61673.md",
+   "jobs/ctx/61720.md",
+   "jobs/ctx/61981.md"
+  ],
+  "lines_added": 128,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "GATE-DUP-TERMINAL-2113.md": [
+    0,
+    447
+   ],
+   "GATE-ESCACK-GHOST-2043.md": [
+    0,
+    574
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "61492 ack-debt gate + 19 ack rows converted + jobcommit ack_owner exemption; 61981 dup-terminal gate; L-873",
+  "enqueued_at": 1797301393.4746614
+ },
+ {
+  "job_id": "SYNC-MERGE-2135",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/61445.md",
+   "jobs/ctx/61532.md"
+  ],
+  "lines_added": 41,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2135",
+  "author": "ravi",
+  "files": [
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 250,
+  "lines_removed": 278,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
