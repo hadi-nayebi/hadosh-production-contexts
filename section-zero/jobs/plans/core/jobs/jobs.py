@@ -379,6 +379,8 @@ def main():
     x = s.add_parser("reactivate"); x.add_argument("instance"); x.add_argument("--change", required=True)
     x = s.add_parser("invalidate"); x.add_argument("instance"); x.add_argument("--reason", required=True)
     x = s.add_parser("children"); x.add_argument("instance"); x.add_argument("--all-done", action="store_true")
+    x.add_argument("--expect-types", default="",
+                   help="comma list: each type must have a DONE/LANDED/CONDENSED child (Noema UNIT-PDF r1)")
     s.add_parser("selftest")
     a = ap.parse_args()
     if a.cmd == "mint": print(mint(a.type, json.load(open(a.fill))))
@@ -408,11 +410,17 @@ def main():
     elif a.cmd == "reactivate": reactivate(a.instance, a.change); print("CLAIMABLE")
     elif a.cmd == "invalidate": print("\n".join(invalidate(a.instance, a.reason)))
     elif a.cmd == "children":   # composite close proof: every child with parent_instance == instance is finished
-        kids = [(fm["instance_id"], fm.get("lifecycle", "")) for _, fm, _ in all_inst() if fm.get("parent_instance") == a.instance]
+        kids = [(fm["instance_id"], fm.get("lifecycle", ""), fm.get("type_id", ""))
+                for _, fm, _ in all_inst() if fm.get("parent_instance") == a.instance]
         open_ = [k for k in kids if k[1] not in ("DONE", "LANDED", "CONDENSED", "CANCELLED", "INVALIDATED")]
         for k in kids: print(f"{k[0]:<34} {k[1]}")
         if a.all_done and (not kids or open_):
             print(f"CHILDREN OPEN {len(open_)}/{len(kids)}" if kids else "NO CHILDREN"); sys.exit(1)
+        if a.expect_types:
+            done_types = {k[2] for k in kids if k[1] in ("DONE", "LANDED", "CONDENSED")}
+            missing = [t for t in a.expect_types.split(",") if t and t not in done_types]
+            if missing:
+                print(f"CHILDREN MISSING TYPES {','.join(missing)}"); sys.exit(1)
         print(f"CHILDREN DONE {len(kids)-len(open_)}/{len(kids)}")
     elif a.cmd == "selftest": selftest()
 

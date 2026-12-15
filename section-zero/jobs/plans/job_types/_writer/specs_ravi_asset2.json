@@ -168,7 +168,7 @@
    "image",
    "generate"
   ],
-  "ready": "the ASSET-PLAN instance DONE at its sha carries a row of medium image with its PDF panel cite AND the visual standards carry image_min_px and image_provenance_keys AND the stable prompt file exists at sha",
+  "ready": "the ASSET-PLAN instance DONE at its sha carries a row of medium image with its PDF panel cite AND the visual standards carry image_min_px, image_min_std and image_provenance_keys AND the stable prompt file exists at sha",
   "nopick": "standard or stable prompt missing (STOP); a registered approved image already fits (reuse); the row needs real 3D geometry (that is BL-* work, never a flat image)",
   "inputs": [
    "asset plan row",
@@ -177,7 +177,7 @@
    "visual standards{}"
   ],
   "output": "one image file at least render-frame size plus provenance (prompt, model, seed or id, plan row, panel cite) under the video assets folder",
-  "est": 12,
+  "est": 14,
   "review": "every asset_check passes; a non-maker puts the image beside its PDF panel, scores it out of 10 with a one-line critique, and the image is attached to any report at whatever score; below 8 the reviewer rejects and the job redoes with the critique (three tries, then escalate)",
   "fs": "film",
   "std": [
@@ -204,6 +204,11 @@
    },
    {
     "kind": "file",
+    "path": "<image_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py still-format <image_file>"
+   },
+   {
+    "kind": "file",
     "path": "<provenance_file>",
     "check": "python3 plans/core/jobs/asset_checks.py record-sha <provenance_file> prompt_base_sha <stable_prompt_file>"
    },
@@ -215,12 +220,12 @@
    {
     "kind": "file",
     "path": "<provenance_file>",
-    "check": "bash -c \"grep -q '^plan_row: <plan_row>$' <provenance_file> && grep -q '^cite: <panel_cite>$' <provenance_file> && grep -q '^content_words: .' <provenance_file>\""
+    "check": "bash -c \"grep -qF 'plan_row: <plan_row>' <provenance_file> && grep -qF 'cite: <panel_cite>' <provenance_file> && grep -Eq '^content_words: [^[:space:]]' <provenance_file>\""
    },
    {
     "kind": "hq_note",
     "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
-    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"
+    "check": "bash -c \"grep -q '[^[:space:]]' plans/hq/<lead_inbox>/<instance_id>-submit.md\""
    }
   ],
   "start": "One stable prompt per style; change only the content words for this row. A flat image never stands in for 3D geometry.",
@@ -244,6 +249,6 @@
   "fail": [
    "Three tries miss the panel: ESCALATE with the best try, its honest score and critique; never submit below 8."
   ],
-  "version": 4
+  "version": 5
  }
 ]

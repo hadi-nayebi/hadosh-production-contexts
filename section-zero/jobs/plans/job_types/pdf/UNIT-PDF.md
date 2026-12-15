@@ -3,7 +3,7 @@ type_id: UNIT-PDF
 title: "Grow one unit's storyboard PDF from locked transcript to Hadi's 100"
 group: pdf
 subgroup: composite
-version: 2
+version: 3
 status: draft-for-review
 kind: composite
 children: ["PDF-SEGMENT", "PDF-SEG-CONTEXT", "PDF-SEG-DRAFT", "PDF-PANEL-IMAGE", "PDF-SEG-IMAGE", "PDF-ASSEMBLE", "PDF-LEGIBILITY", "PDF-RAISE10", "PDF-FRESH-CHECK", "PDF-STAMP80", "PDF-APPLY", "PDF-FINAL100"]
@@ -24,10 +24,10 @@ review_method: "non-maker confirms every child instance is DONE with a seal, and
 film_or_system: film
 skills_to_load: []
 standards_groups: ["transcript", "visual", "structure"]
-instance_fill: ["scope.unit", "source=[TRANSCRIPT_LOCKED.md @sha]", "target_files=[<unit_dir>/UNIT_PDF_STATUS.md]"]
+instance_fill: ["scope.unit", "source=[TRANSCRIPT_LOCKED.md @sha]", "target_files=[<unit_dir>/UNIT_PDF_STATUS.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "resolve={unit, unit_dir, lead_inbox}"]
 info_flow: "transcript->PDF"
 compartment: unit
-deliverables: [{"kind": "file", "path": "<unit_dir>/UNIT_PDF_STATUS.md", "check": "python3 plans/core/jobs/jobs.py children <instance_id> --all-done"}, {"kind": "file", "path": "<unit_dir>/<final pdf>", "check": "python3 plans/context/pdfscore.py <unit> | stamped_final == true"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "file", "path": "<unit_dir>/UNIT_PDF_STATUS.md", "check": "python3 plans/core/jobs/jobs.py children <instance_id> --all-done --expect-types PDF-SEGMENT,PDF-SEG-CONTEXT,PDF-SEG-DRAFT,PDF-PANEL-IMAGE,PDF-SEG-IMAGE,PDF-ASSEMBLE,PDF-LEGIBILITY,PDF-RAISE10,PDF-FRESH-CHECK,PDF-STAMP80,PDF-APPLY,PDF-FINAL100"}, {"kind": "file", "path": "<unit_dir>/UNIT_PDF_STATUS.md", "check": "bash -c \"python3 plans/context/pdfscore.py <unit> | jq -e '.stamped == true and .score == 100'\""}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "bash -c \"grep -q '[^[:space:]]' plans/hq/<lead_inbox>/<instance_id>-submit.md\""}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -74,18 +74,18 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
 2. Mint the children with OPS-INSTANCE-CREATE in dependency order, filling source sha and targets for each (5 min).
 3. Write UNIT_PDF_STATUS.md: child ids, order, current lifecycle (2 min).
-4. On each child DONE, update the status file; close only when PDF-FINAL100 is DONE (1 min per visit).
+4. On each child DONE, update the status file; the parent waits HELD between visits, excluded from the kill clock; close only when PDF-FINAL100 is DONE (1 min per visit).
 5. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Commit touches exactly `target_files`; the JSON diff stays inside `target_paths`; no key added or removed.
-- every child listed in UNIT_PDF_STATUS.md exists with lifecycle DONE, LANDED or CONDENSED
-- pdfscore.py <unit> reports the final stamp on the newest PDF sha
-- no child of this unit is open
+- every expected child type has a DONE instance, PDF-FINAL100 among them (children --expect-types)
+- pdfscore.py reports stamped true and score 100 on the newest PDF sha
+- no child of this unit is open; Hadi stamp verdict is carried by PDF-FINAL100, never the parent
 
 ## 5. Report + git stamp
 Subject: `<instance_id> unit PDF line closed`
-Trailers: `Job-Type: UNIT-PDF@v2` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: UNIT-PDF@v3` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 Report line: children done N/N; final PDF sha; own minutes vs sum of children
 
 ## 6. Failure

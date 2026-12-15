@@ -52,13 +52,19 @@ def still_format(path):
     # aspect and content. A still is one frame, image codec, no duration.
     d = probe(path, "stream=codec_name,codec_type,nb_frames:format=duration")
     try:
-        st = [x for x in d["streams"] if x.get("codec_type") == "video"][0]
+        vids = [x for x in d["streams"] if x.get("codec_type") == "video"]
+        st = vids[0]
         codec = st.get("codec_name", "")
         dur = float(d["format"].get("duration") or 0)
+        nb = st.get("nb_frames")
     except Exception:
         return False, f"unreadable still: {path}"
+    if len(d["streams"]) > 1 or len(vids) != 1:
+        return False, "more than one stream: not a still"
     if codec not in ("png", "mjpeg", "jpeg", "webp", "bmp"):
         return False, f"codec {codec!r} is not a still-image codec (renamed video?)"
+    if nb is not None and str(nb) not in ("1", "N/A"):
+        return False, f"nb_frames {nb}: not a still (Noema IMG-FIND r4)"
     if dur > 0.5:
         return False, f"duration {dur:.2f}s: not a still"
     return True, f"still {codec} ok"
@@ -189,6 +195,10 @@ def provenance(path, keys, licences=None):
             got = (urlparse(vals.get("licence_url", "")).hostname or "").lower()
             if got != host and not got.endswith("." + host):
                 return False, f"licence_url host {got!r} is not {host}"
+            # Noema IMG-FIND r4: cc-by name with a by-nc-nd path passed.
+            lpath = urlparse(vals.get("licence_url", "")).path.lower()
+            if name.startswith("cc-") and f"/licenses/{name[3:]}/" not in lpath:
+                return False, f"licence_url path {lpath} does not match licence_name {name}"
     return True, f"{len(keys)} keys ok"
 
 def motion(path, samples=8, min_diff=2.0):
@@ -347,6 +357,11 @@ def selftest():
       "exact dims refuses non-frame size")
     t(not still_format(good_clip)[0], "renamed video refused as still (Noema IMG-FIND r3)")
     t(still_format(ref)[0], "real still accepted")
+    badlic = os.path.join(d, "badlic.yaml")
+    open(badlic, "w").write("licence_name: cc-by\n"
+        "licence_url: https://creativecommons.org/licenses/by-nc-nd/4.0/\n")
+    t(not provenance(badlic, ["licence_name", "licence_url"], ["cc-by"])[0],
+      "cc-by name with by-nc-nd path refused (Noema IMG-FIND r4)")
     print(f"selftest {ok}/{n}"); return 0 if ok == n else 3
 
 def main(a):

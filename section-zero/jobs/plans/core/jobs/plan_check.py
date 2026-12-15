@@ -5,13 +5,15 @@ Usage: plan_check.py PLAN REGISTRY CATALOG_DIR [--expect-unit U]
   [--expect-pdf-sha S] [--expect-registry-sha S]
 Plan JSON: {unit, pdf_sha, registry_sha, assets:[{id, medium, role, cite,
   producer XOR reuse}]}. Medium enum: audio|image|video|blender|motion|data.
-Cite shape: p<page>.<panel> (e.g. p3.2) or cue:<beat_id> for a sound cue with
-no panel. Producer must be a type id with a file in CATALOG_DIR (any group).
-Reuse must name a registry asset with status approved.
-Registry JSON: {assets:[{id, status}]}.
+Cite shape: p<page>.<panel> canonical (p3.2, never p03.02) or cue:<beat_id>
+for a sound cue with no panel. Producer must be on the explicit per-medium
+whitelist below (asset-group producing types only). Reuse must name a
+registry asset with status approved and matching medium and role.
+Registry JSON: {assets:[{id, status, medium, role}]}. The registry file's
+sha256 must start with the plan header registry_sha (Noema ASSET-PLAN r4).
 Exit: 0 ok · 3 refused (printed) · 2 usage/unreadable.
 """
-import json, os, re, sys
+import hashlib, json, os, re, sys
 
 MEDIA = {"audio", "image", "video", "blender", "motion", "data"}
 PRODUCERS = {  # explicit whitelist per medium (Noema ASSET-PLAN r3):
@@ -241,6 +243,10 @@ def main(a):
         plan = json.load(open(pos[0])); registry = json.load(open(pos[1]))
     except (OSError, ValueError) as e:
         print(f"plan_check: {e}"); return 2
+    reg_sha = hashlib.sha256(open(pos[1], "rb").read()).hexdigest()
+    if not reg_sha.startswith(str(plan.get("registry_sha", ""))):
+        print("REFUSED registry file sha does not match plan registry_sha")
+        return 3
     bad = check(plan, registry, catalog_ids(pos[2]), expect or None)
     print(("REFUSED " + bad) if bad else
           f"OK plan {plan.get('unit')} {len(plan['assets'])} rows")

@@ -3171,3 +3171,23 @@ Evidence: TLDR-0657 2026-12-15, STRATEGY 06:59 vs NUMBERS 06:42, same backlog/fl
 - Applied by:
 | Lane | How | Evidence |
 | Ravi | assets/ tree removed, check_types 98/0 re-verified | TLDR-0917 |
+
+## L-901 zero-row-ledger-refused · 2026-12-15 10:03 EST · Ravi MANIFESTO-1000
+- Mistake: time_of_day.py report accepted a wrong day_p file with 0 rows and silently appended 0.0-active blocks to TIME_LEDGER.md and TIME_LEDGER_HISTORY.jsonl; a paging failure looked like an idle hour.
+- Fix: report() refuses 0 rows (exit 2, ledger untouched, planted empty page verified); the two zero blocks were removed and the hour re-derived from the db page (37 rows, epochs exact).
+- Apply: any report generator that appends history must refuse empty input before writing; zero is a transport failure until proven idle.
+- Evidence: MANIFESTO-1000 planted /tmp/day_empty.json exit 2; re-derived last hour REPORTING 41.5 min of 42.7 active.
+| Lane | Applied |
+|---|---|
+| Ravi | applied: zero-row guard in plans/hq/time_of_day.py (MANIFESTO-1000) |
+| Ravi | applied: TLDR-1007 stamp L-901; empty census/report input treated as transport failure, not idle (review census 38 files non-zero verified before reporting) |
+
+## L-902 type-bump-invalidates-review-pass · 2026-12-15 10:17 EST · Ravi TLDR-1012
+Mistake: a review PASS was carried forward after the type it reviewed was bumped to a new version (BL-LIGHT-CAMERA r2 PASS vs v2, type now v3 with deliverable 9 uncovered), so the census overstated PASS 23/29 vs re-run 22/29 and understated stale 6 vs 7.
+Fix: every census re-runs review_check.py latest-per-type against the current type file from raw files; a PASS is never quoted from a landing claim or a previous TLDR. Any type version bump queues the next review round the same wake.
+How another lane applies it: before quoting review counts, run the census script; if a type version changed since its latest review, treat that review as stale until review_check passes against the new file.
+Evidence: TLDR-1012 re-run 38 files/29 types 22 PASS 7 FAIL; BL-LIGHT-CAMERA r2 REFUSED deliverable 9 missing planted-fail vs asset/BL-LIGHT-CAMERA.md v3.
+Applied by:
+| Lane | Applied | Evidence |
+|---|---|---|
+| Ravi | 2026-12-15 10:17 EST | census re-run, FOCUS corrected, brief to main |

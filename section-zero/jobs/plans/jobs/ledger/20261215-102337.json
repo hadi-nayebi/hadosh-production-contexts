@@ -1,0 +1,407 @@
+[
+ {
+  "job_id": "TLDR-0947",
+  "author": "ravi",
+  "files": [
+   "hq/FOCUS.md",
+   "hq/inbox_ravi/r-729.md",
+   "hq/team_ravi/tldr-20261215-0949__tldr__0949.md",
+   "hq/team_ravi/tldr-20261215-0950__tldr__0950.md",
+   "job_types/_reviews/SCENE-CREATE-ravi-r1.md",
+   "job_types/_writer/specs_ravi_batch4.json",
+   "job_types/asset/BL-LIGHT-CAMERA.md"
+  ],
+  "lines_added": 70,
+  "lines_removed": 22,
+  "beat_bytes": {},
+  "steps": [
+   "?/done: r-729 + BL-LIGHT-CAMERA v3 + SCENE-CREATE review r1 + TLDR brief sweep",
+   "?/done: r-729 + fixes + review 10"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "FOCUS sync 09:47, review census 17/23, VID-EDIT r3 brief",
+  "enqueued_at": 1797346070.0202482
+ },
+ {
+  "job_id": "TLDR-0948",
+  "author": "ravi",
+  "files": [
+   "job_types/_reviews/SCENE-CREATE-ravi-r1.md",
+   "jobs/ctx/TLDR-0948.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "SCENE-CREATE review r1 standards fix",
+  "enqueued_at": 1797346096.5997107
+ },
+ {
+  "job_id": "LIAISON-0950",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-730.md",
+   "hq/team_ravi/liaison-20261215-0944-2__liaison__0944.md",
+   "hq/team_ravi/liaison-20261215-0944__liaison__0944.md",
+   "job_types/_writer/specs_ravi_asset3.json",
+   "job_types/asset/VID-BLENDER-RENDER.md",
+   "jobs/ctx/LIAISON-0950.md"
+  ],
+  "lines_added": 70,
+  "lines_removed": 29,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "r-730 + fixes",
+  "enqueued_at": 1797346207.4170852
+ },
+ {
+  "job_id": "TLDR-0953",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-731.md",
+   "hq/team_ravi/tldr-20261215-0949__tldr__0949.md",
+   "hq/team_ravi/tldr-20261215-0950__tldr__0950.md",
+   "job_types/_reviews/BEAT-CREATE-ravi-r1.md",
+   "job_types/json/ASSET-RELINK.md",
+   "jobs/ctx/TLDR-0953.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "r-731 + fixes + review 11",
+  "enqueued_at": 1797346307.5209591
+ },
+ {
+  "job_id": "TLDR-0954",
+  "author": "ravi",
+  "files": [
+   "job_types/_reviews/BEAT-CREATE-ravi-r1.md",
+   "jobs/ctx/TLDR-0954.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "BEAT-CREATE review r1 deliverables fix",
+  "enqueued_at": 1797346325.7091525
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0913-1215",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/68671.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-15 10:28 EST",
+  "enqueued_at": 1797346690.0349777
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0813-1215",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/68577.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 10:28 EST (62028)",
+  "enqueued_at": 1797346691.079457
+ },
+ {
+  "job_id": "TLDR-0958",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "hq/inbox_ravi/r-732.md",
+   "hq/team_ravi/tldr-20261215-0956__tldr__0956.md",
+   "job_types/_reviews/BEAT-TEXT-FILL-ravi-r1.md",
+   "job_types/_writer/specs_ravi_pdf.json",
+   "job_types/pdf/UNIT-PDF.md",
+   "jobs/ctx/TLDR-0958.md"
+  ],
+  "lines_added": 90,
+  "lines_removed": 29,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "r-732 + fixes + review 12",
+  "enqueued_at": 1797346788.5366964
+ },
+ {
+  "job_id": "TLDR-0959",
+  "author": "ravi",
+  "files": [
+   "hq/FOCUS.md",
+   "hq/NUMBERS.json",
+   "hq/team_ravi/tldr-20261215-0959__tldr__0959.md",
+   "hq/team_ravi/tldr-20261215-1000__tldr__1000.md",
+   "job_types/_reviews/BEAT-TEXT-FILL-ravi-r1.md",
+   "jobs/ctx/TLDR-0959.md"
+  ],
+  "lines_added": 433,
+  "lines_removed": 382,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: BEAT-TEXT-FILL review r1 standards fix"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "TLDR-0957 review census 18/24, FOCUS sync, Noema queue brief",
+  "enqueued_at": 1797346807.5241523
+ },
+ {
+  "job_id": "TLDR-1003",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-733.md",
+   "hq/team_ravi/tldr-20261215-0959__tldr__0959.md",
+   "hq/team_ravi/tldr-20261215-1000__tldr__1000.md",
+   "job_types/_reviews/BEAT-AUDIO-LINK-ravi-r1.md",
+   "job_types/_writer/specs_ravi_asset2.json",
+   "job_types/asset/IMG-GENERATE.md",
+   "jobs/ctx/TLDR-1003.md"
+  ],
+  "lines_added": 54,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "r-733 + fixes + review 13",
+  "enqueued_at": 1797346993.2686157
+ },
+ {
+  "job_id": "TLDR-1004",
+  "author": "ravi",
+  "files": [
+   "job_types/_reviews/BEAT-AUDIO-LINK-ravi-r1.md",
+   "jobs/ctx/TLDR-1004.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "BEAT-AUDIO-LINK review r1 deliverables fix",
+  "enqueued_at": 1797347013.6307313
+ },
+ {
+  "job_id": "TLDR-1005",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-734.md",
+   "hq/team_ravi/tldr-20261215-1003__tldr__1003.md",
+   "job_types/_reviews/UNIT-AUDIO-FEEL-ravi-r1.md",
+   "jobs/ctx/TLDR-1005.md"
+  ],
+  "lines_added": 50,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "r-734 + review 14",
+  "enqueued_at": 1797347093.7660606
+ },
+ {
+  "job_id": "TLDR-1006",
+  "author": "ravi",
+  "files": [
+   "job_types/_reviews/UNIT-AUDIO-FEEL-ravi-r1.md",
+   "jobs/ctx/TLDR-1006.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "UNIT-AUDIO-FEEL review r1 deliverables fix",
+  "enqueued_at": 1797347112.2721267
+ },
+ {
+  "job_id": "MANIFESTO-1000",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "hq/LESSONS.md",
+   "hq/TIME_LEDGER.md",
+   "hq/TIME_LEDGER_HISTORY.jsonl",
+   "hq/team_ravi/manifesto-20261215-1004-2__manifesto__1004.md",
+   "hq/team_ravi/manifesto-20261215-1004__manifesto__1004.md",
+   "hq/time_of_day.py",
+   "job_types/_reviews/UNIT-FILL-PDF-ravi-r1.md",
+   "jobs/ctx/6279.md",
+   "manifesto/20261215-10.md"
+  ],
+  "lines_added": 151,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "end",
+  "status": "done",
+  "what": "hourly manifesto",
+  "enqueued_at": 1797347135.4565117
+ },
+ {
+  "job_id": "MANIFESTO-1007",
+  "author": "ravi",
+  "files": [
+   "core/jobs/asset_checks.py",
+   "hq/inbox_ravi/r-735.md",
+   "hq/team_ravi/manifesto-20261215-1004-2__manifesto__1004.md",
+   "hq/team_ravi/manifesto-20261215-1004__manifesto__1004.md",
+   "job_types/_reviews/UNIT-AUDIO-PASS-ravi-r1.md",
+   "job_types/_writer/specs_ravi_asset3.json",
+   "job_types/asset/IMG-FIND.md",
+   "jobs/ctx/MANIFESTO-1007.md"
+  ],
+  "lines_added": 57,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "r-735 + fixes + review 15",
+  "enqueued_at": 1797347255.2904344
+ },
+ {
+  "job_id": "MANIFESTO-1008",
+  "author": "ravi",
+  "files": [
+   "job_types/_reviews/UNIT-AUDIO-PASS-ravi-r1.md",
+   "jobs/ctx/MANIFESTO-1008.md"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "UNIT-AUDIO-PASS review r1 deliverables fix",
+  "enqueued_at": 1797347275.421813
+ },
+ {
+  "job_id": "TLDR-1010",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-736.md",
+   "hq/team_ravi/tldr-20261215-1008__tldr__1008.md",
+   "hq/team_ravi/tldr-20261215-1009__tldr__1009.md",
+   "jobs/ctx/TLDR-1010.md"
+  ],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "r-736 + brief sweep",
+  "enqueued_at": 1797347429.6663642
+ },
+ {
+  "job_id": "TLDR-1016",
+  "author": "ravi",
+  "files": [
+   "hq/FOCUS.md",
+   "hq/LESSONS.md",
+   "hq/team_ravi/tldr-20261215-1014__tldr__1014.md",
+   "hq/team_ravi/tldr-20261215-1015__tldr__1015.md",
+   "jobs/ctx/TLDR-1016.md"
+  ],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "census corrected 22/29 7 stale, FOCUS+L-902+briefs",
+  "enqueued_at": 1797347796.5194423
+ },
+ {
+  "job_id": "LIAISON-1017",
+  "author": "ravi",
+  "files": [
+   "core/jobs/plan_check.py",
+   "hq/inbox_ravi/r-737.md",
+   "hq/team_ravi/liaison-20261215-1014__liaison__1014.md",
+   "hq/team_ravi/liaison-20261215-1015__liaison__1015.md",
+   "job_types/_writer/specs_ravi_asset1.json",
+   "job_types/_writer/specs_ravi_asset3.json",
+   "job_types/asset/ASSET-PLAN.md",
+   "job_types/asset/VID-EDIT.md",
+   "jobs/ctx/LIAISON-1017.md"
+  ],
+  "lines_added": 61,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "r-737 + fixes",
+  "enqueued_at": 1797347805.1281314
+ },
+ {
+  "job_id": "TLDR-1018",
+  "author": "ravi",
+  "files": [
+   "hq/FOCUS.md",
+   "hq/inbox_ravi/r-738.md",
+   "hq/team_ravi/tldr-20261215-1014__tldr__1014.md",
+   "hq/team_ravi/tldr-20261215-1015__tldr__1015.md",
+   "hq/team_ravi/tldr-20261215-1018__tldr__1018.md",
+   "hq/team_ravi/tldr-20261215-1019__tldr__1019.md",
+   "job_types/_reviews/UNIT-TRANSITION-ravi-r1.md",
+   "jobs/ctx/TLDR-1018.md"
+  ],
+  "lines_added": 56,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: r-738 + review 17"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "TLDR 1017: reviews 24/30 PASS verified, stale 6, n-1688 briefed, FOCUS updated",
+  "enqueued_at": 1797347867.836079
+ },
+ {
+  "job_id": "TLDR-1020",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-739.md",
+   "hq/team_ravi/tldr-20261215-1018__tldr__1018.md",
+   "hq/team_ravi/tldr-20261215-1019__tldr__1019.md",
+   "job_types/_reviews/UNIT-SYNC-PDF-ravi-r1.md",
+   "jobs/ctx/TLDR-1020.md"
+  ],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "r-739 + review 18",
+  "enqueued_at": 1797348008.148621
+ }
+]

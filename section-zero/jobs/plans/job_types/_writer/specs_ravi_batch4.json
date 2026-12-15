@@ -21,8 +21,8 @@
    "visual standards{}"
   ],
   "output": "a NEW lit .blend file (the registered source is never edited in place; the lit file registers as its own asset), one still at exactly frame_w x frame_h proving the look, and a light/camera record naming the lit blend sha, lens, camera position/rotation and light count/type",
-  "est": 10,
-  "review": "every check passes; a non-maker puts the still beside its panel and scores it out of 10 with a one-line critique recorded in the record; below 8 the reviewer rejects; real 3D depth is the reviewer call (a flat fake passes content, not the eye)",
+  "est": 12,
+  "review": "every check passes; a non-maker puts the still beside its panel and scores it out of 10 with a one-line critique in a reviewer-owned verdict file <asset_id>.lc-verdict.md (score: N, critique: words); below 8 the reviewer rejects; the maker record carries no score; real 3D depth is the reviewer call (a flat fake passes content, not the eye); headless blend readback (camera and light objects with types and energies matching the record) and a check-render tie are plan jobs, named here so the gap is visible, not hidden",
   "fs": "film",
   "std": [
    "visual",
@@ -46,7 +46,7 @@
    {
     "kind": "file",
     "path": "<still_file>",
-    "check": "python3 plans/core/jobs/asset_checks.py dims <still_file> --min-w <frame_w> --min-h <frame_h>"
+    "check": "python3 plans/core/jobs/asset_checks.py dims <still_file> --min-w <frame_w> --min-h <frame_h> --exact"
    },
    {
     "kind": "file",
@@ -61,12 +61,17 @@
    {
     "kind": "file",
     "path": "<lc_record>",
-    "check": "python3 plans/core/jobs/asset_checks.py provenance <lc_record> --require blend_sha,lens_mm,camera,camera_pos,camera_rot,light_count,light_type,reviewer_score,reviewer_critique"
+    "check": "python3 plans/core/jobs/asset_checks.py provenance <lc_record> --require blend_sha,lens_mm,camera,camera_pos,camera_rot,light_count,light_type"
    },
    {
     "kind": "file",
     "path": "<lc_record>",
-    "check": "python3 plans/core/jobs/asset_checks.py record-values <lc_record> --numeric lens_mm:10:300,reviewer_score:8:10"
+    "check": "python3 plans/core/jobs/asset_checks.py record-values <lc_record> --numeric lens_mm:10:300"
+   },
+   {
+    "kind": "file",
+    "path": "<lc_record>",
+    "check": "bash -c \"grep -Eq '^camera_pos: -?[0-9.]+,-?[0-9.]+,-?[0-9.]+$' <lc_record> && grep -Eq '^camera_rot: -?[0-9.]+,-?[0-9.]+,-?[0-9.]+$' <lc_record>\""
    },
    {
     "kind": "file",
@@ -76,7 +81,7 @@
    {
     "kind": "hq_note",
     "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
-    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"
+    "check": "bash -c \"grep -q '[^[:space:]]' plans/hq/<lead_inbox>/<instance_id>-submit.md\""
    }
   ],
   "start": "Lights and camera only. Geometry, materials and motion belong to their own types; never fix them here.",
@@ -93,13 +98,13 @@
   "done": [
    "lit blend is a new valid .blend file, source untouched",
    "still at exactly frame size and aspect (frame size wins over the standards minimum)",
-   "record names lit blend sha, lens, camera position/rotation, light count and type, reviewer score at least 8 with critique"
+   "record names lit blend sha, lens, numeric camera position/rotation, light count and type; the reviewer score lives in a reviewer-owned verdict, never the maker record"
   ],
   "stamp": "scene lit, camera set",
   "fail": [
    "Look cannot reach the panel with light/camera alone: HELD naming the BL-MODEL or BL-MATERIAL row it needs; never fake depth with a flat plane."
   ],
-  "version": 2
+  "version": 3
  },
  {
   "id": "REV-ROW",

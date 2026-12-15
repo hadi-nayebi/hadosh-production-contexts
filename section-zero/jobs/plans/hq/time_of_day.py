@@ -60,6 +60,11 @@ def sql(page, seq):
 
 def report(pages, tag="manifesto"):
     rows = ta.load_rows(pages)
+    if not rows:
+        # MANIFESTO-1000: a wrong day_p file silently appended 0.0-active
+        # ledger blocks. Zero rows is a paging failure, never a report.
+        print("time_of_day: REFUSED 0 rows in day pages; ledger untouched", file=sys.stderr)
+        sys.exit(2)
     now = datetime.now(TZ)
     now_s = now.strftime("%Y-%m-%d %H:%M"); hr_s = (now - timedelta(hours=1)).strftime("%Y-%m-%d %H:%M")
     turns = ta.classify(rows, [])

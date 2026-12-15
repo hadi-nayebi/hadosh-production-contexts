@@ -69,12 +69,12 @@
    {
     "kind": "file",
     "path": "<provenance_file>",
-    "check": "bash -c \"grep -q '^asset_id: <asset_id>$' <provenance_file> && grep -q '^plan_row: <plan_row>$' <provenance_file>\""
+    "check": "bash -c \"grep -qF 'asset_id: <asset_id>' <provenance_file> && grep -qF 'plan_row: <plan_row>' <provenance_file>\""
    },
    {
     "kind": "file",
     "path": "<candidates_file>",
-    "check": "bash -c \"test $(grep -c '^candidate:' <candidates_file>) -ge 3\""
+    "check": "bash -c \"test $(grep -cE '^candidate: [^[:space:]].*reject:' <candidates_file>) -ge 3\""
    },
    {
     "kind": "hq_note",
@@ -104,7 +104,7 @@
   "fail": [
    "No allow-listed candidate fits: SUBMIT candidates and why each failed; the lead re-plans the row to IMG-GENERATE."
   ],
-  "version": 5
+  "version": 6
  },
  {
   "id": "VID-EDIT",
@@ -127,7 +127,7 @@
    "visual standards{}"
   ],
   "output": "one edited clip (in/out, crop, scale only) at frame size with real content, plus an edit record naming the source sha and the exact edit; the clip carries no timing decisions",
-  "est": 11,
+  "est": 13,
   "review": "every check passes; a non-maker plays the clip once beside its panel and confirms it is the planned segment of the source (segment identity is reviewer-only, like burned-in text): right content, no black frames, no burned-in text",
   "fs": "film",
   "std": [
@@ -141,7 +141,7 @@
    "scope.scene",
    "source=[source clip @sha, asset plan row + panel cite @sha]",
    "target_files=[<clip_file>, <edit_record>, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
-   "resolve={clip_file=<video assets dir>/video/<asset_id>.mp4, edit_record=<video assets dir>/video/<asset_id>.edit.yaml, clip_min_s=asset_plan.row.min_s, clip_max_s=asset_plan.row.max_s, image_min_w=standards.visual.image_min_px[0], image_min_h=standards.visual.image_min_px[1], image_min_std=standards.visual.image_min_std, video_check_samples=standards.visual.video_check_samples, source_clip=asset_registry.source.path, frame_w=asset_plan.row.frame_w, frame_h=asset_plan.row.frame_h, lead_inbox}"
+   "resolve={in_s=<edit record in_s>, source_dur_s=<registered source duration>, clip_file=<video assets dir>/video/<asset_id>.mp4, edit_record=<video assets dir>/video/<asset_id>.edit.yaml, clip_min_s=asset_plan.row.min_s, clip_max_s=asset_plan.row.max_s, image_min_w=standards.visual.image_min_px[0], image_min_h=standards.visual.image_min_px[1], image_min_std=standards.visual.image_min_std, video_check_samples=standards.visual.video_check_samples, source_clip=asset_registry.source.path, frame_w=asset_plan.row.frame_w, frame_h=asset_plan.row.frame_h, lead_inbox}"
   ],
   "deliv": [
    {
@@ -177,17 +177,17 @@
    {
     "kind": "file",
     "path": "<edit_record>",
-    "check": "python3 plans/core/jobs/asset_checks.py record-values <edit_record> --numeric in_s:0:<clip_max_s>,out_s:0: --pattern scale=^<frame_w>x<frame_h>$"
+    "check": "python3 plans/core/jobs/asset_checks.py record-values <edit_record> --numeric in_s:0:9999,out_s:0: --pattern scale=^<frame_w>x<frame_h>$"
    },
    {
     "kind": "file",
     "path": "<edit_record>",
-    "check": "python3 plans/core/jobs/asset_checks.py edit-record <edit_record> <clip_file>"
+    "check": "python3 plans/core/jobs/asset_checks.py edit-record <edit_record> <clip_file> --source-dur <source_dur_s>"
    },
    {
     "kind": "file",
     "path": "<clip_file>",
-    "check": "python3 plans/core/jobs/asset_checks.py ssim <clip_file> <source_clip> --at <in_s> --min 0.6"
+    "check": "python3 plans/core/jobs/asset_checks.py ssim <source_clip> <clip_file> --at <in_s> --min <render_ref_min_ssim>"
    },
    {
     "kind": "file",
@@ -229,7 +229,7 @@
   "fail": [
    "Source too short or wrong content: HELD on the source row; never stretch or loop to fit."
   ],
-  "version": 4
+  "version": 5
  },
  {
   "id": "VID-BLENDER-RENDER",

@@ -47,23 +47,24 @@
   "fill": [
    "scope.unit",
    "source=[TRANSCRIPT_LOCKED.md @sha]",
-   "target_files=[<unit_dir>/UNIT_PDF_STATUS.md]"
+   "target_files=[<unit_dir>/UNIT_PDF_STATUS.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "resolve={unit, unit_dir, lead_inbox}"
   ],
   "deliv": [
    {
     "kind": "file",
     "path": "<unit_dir>/UNIT_PDF_STATUS.md",
-    "check": "python3 plans/core/jobs/jobs.py children <instance_id> --all-done"
+    "check": "python3 plans/core/jobs/jobs.py children <instance_id> --all-done --expect-types PDF-SEGMENT,PDF-SEG-CONTEXT,PDF-SEG-DRAFT,PDF-PANEL-IMAGE,PDF-SEG-IMAGE,PDF-ASSEMBLE,PDF-LEGIBILITY,PDF-RAISE10,PDF-FRESH-CHECK,PDF-STAMP80,PDF-APPLY,PDF-FINAL100"
    },
    {
     "kind": "file",
-    "path": "<unit_dir>/<final pdf>",
-    "check": "python3 plans/context/pdfscore.py <unit> | stamped_final == true"
+    "path": "<unit_dir>/UNIT_PDF_STATUS.md",
+    "check": "bash -c \"python3 plans/context/pdfscore.py <unit> | jq -e '.stamped == true and .score == 100'\""
    },
    {
     "kind": "hq_note",
     "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
-    "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"
+    "check": "bash -c \"grep -q '[^[:space:]]' plans/hq/<lead_inbox>/<instance_id>-submit.md\""
    }
   ],
   "start": "The parent of one unit's PDF line. Its own work is only minting the children in dependency order (all at once when the transcript locks), watching them, and closing when the final is stamped. It never draws, writes panels or scores. Drafting runs in parallel across units; only Hadi's stamps follow story order.",
@@ -76,15 +77,16 @@
   "steps": [
    "Mint the children with OPS-INSTANCE-CREATE in dependency order, filling source sha and targets for each (5 min).",
    "Write UNIT_PDF_STATUS.md: child ids, order, current lifecycle (2 min).",
-   "On each child DONE, update the status file; close only when PDF-FINAL100 is DONE (1 min per visit)."
+   "On each child DONE, update the status file; the parent waits HELD between visits, excluded from the kill clock; close only when PDF-FINAL100 is DONE (1 min per visit)."
   ],
   "done": [
-   "every child listed in UNIT_PDF_STATUS.md exists with lifecycle DONE, LANDED or CONDENSED",
-   "pdfscore.py <unit> reports the final stamp on the newest PDF sha",
-   "no child of this unit is open"
+   "every expected child type has a DONE instance, PDF-FINAL100 among them (children --expect-types)",
+   "pdfscore.py reports stamped true and score 100 on the newest PDF sha",
+   "no child of this unit is open; Hadi stamp verdict is carried by PDF-FINAL100, never the parent"
   ],
   "stamp": "unit PDF line closed",
-  "report": "children done N/N; final PDF sha; own minutes vs sum of children"
+  "report": "children done N/N; final PDF sha; own minutes vs sum of children",
+  "version": 3
  },
  {
   "id": "PDF-SEGMENT",
@@ -151,7 +153,8 @@
    "pdf_checks.py segments exit 0"
   ],
   "stamp": "segments for unit",
-  "fail": []
+  "fail": [],
+  "version": 2
  },
  {
   "id": "PDF-RAISE10",
@@ -228,7 +231,8 @@
   "stamp": "raise unit PDF",
   "fail": [
    "Score did not rise on fresh check: REJECTED; the redo starts from the fresh-check findings, not from this edit list."
-  ]
+  ],
+  "version": 2
  },
  {
   "id": "PDF-FRESH-CHECK",
@@ -299,7 +303,8 @@
   "stamp": "fresh check pdf sha",
   "fail": [
    "Sha mismatch with the newest PDF: the check still stands for its sha; never relabel it to another sha."
-  ]
+  ],
+  "version": 2
  },
  {
   "id": "PDF-STAMP80",
@@ -372,7 +377,8 @@
   "stamp": "Hadi stamp unit PDF",
   "fail": [
    "Hadi scores below 80: no stamp row; PDF-APPLY instances are minted from his notes."
-  ]
+  ],
+  "version": 2
  },
  {
   "id": "PDF-FINAL100",
@@ -451,6 +457,7 @@
    "changelog line in the same commit",
    "UNIT-FILL-PDF and ASSET-PLAN instances exist for the unit"
   ],
-  "stamp": "Hadi final unit PDF"
+  "stamp": "Hadi final unit PDF",
+  "version": 2
  }
 ]
