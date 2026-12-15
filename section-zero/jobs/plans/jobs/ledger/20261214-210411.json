@@ -1,0 +1,181 @@
+[
+ {
+  "job_id": "ESC-CLAIMED-PASTDL-ESC-ALARM-DASH-FLAG-20261214-1744-1",
+  "author": "ravi",
+  "files": [
+   "context/reports/ESC-CLAIMED-PASTDL-ESC-ALARM-DASH-FLAG-20261214-1744-1.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "ESC-CLAIMED-PASTDL-ESC-ALARM-DASH-FLAG-20261214-1744-1.md": [
+    0,
+    754
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "ack ESC-ALARM-DASH-FLAG-20261214-1744-1 terminal citing dispatcher-ack-20261214-2027-59849, row 61129 done-unreviewed",
+  "enqueued_at": 1797298224.4295366
+ },
+ {
+  "job_id": "C3-MIGRATE-U03",
+  "author": "ravi",
+  "files": [
+   "context/reports/C3-MIGRATE-U03.md",
+   "jobs/ctx/52807.md"
+  ],
+  "lines_added": 32,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "C3-MIGRATE-U03.md": [
+    0,
+    1202
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "identity restored: multi-clip concat B032/B033, pause_after per beat, converter truncation guard, staged 1797298438305",
+  "enqueued_at": 1797298497.3365824
+ },
+ {
+  "job_id": "LIAISON-2045",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/61264.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison brief n-1608..n-1610 provisioning/missing-rows/L-863",
+  "enqueued_at": 1797299155.6533008
+ },
+ {
+  "job_id": "REF-REFRESH-2043",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/61445.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "audit137 teamwork",
+  "enqueued_at": 1797299333.393522
+ },
+ {
+  "job_id": "GATE-ESCACK-GHOST-2043",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/61492.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "?/pending: audit137 teamwork"
+  ],
+  "stage": "?",
+  "status": "pending",
+  "what": "audit137 end-of-run",
+  "enqueued_at": 1797299336.172962
+ },
+ {
+  "job_id": "DASH-TERM-2016",
+  "author": "ravi",
+  "files": [
+   "context/reports/DASH-TERM-2016.md",
+   "jobs/ctx/59614.md",
+   "jobs/ctx/59661.md",
+   "jobs/ctx/59708.md",
+   "jobs/ctx/59755.md",
+   "jobs/ctx/59802.md",
+   "jobs/ctx/59943.md",
+   "jobs/ctx/59990.md",
+   "jobs/ctx/60037.md",
+   "jobs/ctx/60465.md",
+   "jobs/ctx/60518.md",
+   "jobs/ctx/60612.md",
+   "jobs/ctx/60659.md",
+   "jobs/ctx/60706.md",
+   "jobs/ctx/60753.md",
+   "jobs/ctx/60800.md",
+   "jobs/ctx/60847.md",
+   "jobs/ctx/60894.md",
+   "jobs/ctx/60941.md",
+   "jobs/ctx/60988.md",
+   "jobs/ctx/61035.md",
+   "jobs/ctx/61082.md"
+  ],
+  "lines_added": 497,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "DASH-TERM-2016.md": [
+    0,
+    1092
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "ghost steer: 8 ESC superseded, 13 ESC pending ack-owed owner-named (+60565 concurrent worker), 53729 parked verify-only, ghost_running=0, esc due exact remaining 16",
+  "enqueued_at": 1797299794.34757
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1943-1214",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/60565.md"
+  ],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "needs-main verified liaison-esc-1943-1214 unacked in HQ.json, flipped pending dispatcher claim cleared claimed_by main for main ack by 20:57 EST",
+  "enqueued_at": 1797299815.098461
+ },
+ {
+  "job_id": "SYNC-MERGE-2103",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11236.md",
+   "jobs/ctx/11762.md",
+   "jobs/ctx/58358.md",
+   "jobs/ctx/59073.md"
+  ],
+  "lines_added": 45,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2104",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "hq/NOEMA_NEXT.md",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 744,
+  "lines_removed": 972,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
