@@ -1,0 +1,50 @@
+[
+ {
+  "job_id": "TEAMWORK-APPLIED-2142",
+  "author": "ravi",
+  "files": [
+   "context/reports/TEAMWORK-APPLIED-2142.md"
+  ],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "TEAMWORK-APPLIED-2142.md": [
+    0,
+    163
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "audit140 63108 done duplicate-satisfied L-873, L-875/876 applied, comm ack",
+  "enqueued_at": 1797304624.385385
+ },
+ {
+  "job_id": "SYNC-MERGE-2224",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/63155.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2224",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/dispatcher-20261214-2222__dispatcher__2222.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
