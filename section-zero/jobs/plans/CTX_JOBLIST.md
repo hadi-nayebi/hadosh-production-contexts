@@ -1,4 +1,4 @@
-# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-15 05:28 UTC). Do not edit; edit the job file.
+# CTX job list — GENERATED VIEW of plans/jobs/ctx/*.md by context/jobviews.py (2026-12-15 05:44 UTC). Do not edit; edit the job file.
 | # | beat | pass | state |
 |---|---|---|---|
 | 0000 | B036-B050 | CLK-ALL | done 12:08 CLK-ALL (B036–B048 measured, B049 start only, B050 remaining) |
@@ -7288,14 +7288,14 @@
 | 65943 | GEN | UPDF | done 7 EST CTX-U13-DESC-MOVES-2312 |
 | 65983 | GEN | UPDF | done 8 EST CTX-U14-DESC-MOVES-2312 |
 | 66023 | GEN | UPDF | done 9 EST CTX-U05-DESC-MOVES-2312 |
-| 66063 | B036 | UPDF | done-partial 8 EST UPDF-U04-OCCPATH-MIXED-2313 |
+| 66063 | B036 | UPDF | done 2 EST UPDF-U04-OCCPATH-MIXED-2313 |
 | 66103 | B048 | UPDF | pending 23:19 UPDF-U05-OCCPATH-MIXED-2313 |
 | 66143 | B067 | UPDF | done 5 EST UPDF-U07-V7-RECOUNT-OCC-2313 |
 | 66183 | B067 | CTX | done 5 EST CTX-OCCPATH-GATE-2313 |
 | 66230 | ALL | ESC | pending 23:27 ESC-ALARM-LIAISON-ESC-2243-1214 |
-| 66270 | B001 | GATE | done-partial 8 EST LEARN-U01-STALE-EVID-2327 |
+| 66270 | B001 | GATE | done 2 EST LEARN-U01-STALE-EVID-2327 |
 | 66310 | B057 | GATE | pending 23:33 EST LEARN-U06-REFSKEL-2327 |
-| 66350 | GEN | GATE | done-partial 8 EST LEARN-SELFCITE-GATE-2327 |
+| 66350 | GEN | GATE | done 2 EST LEARN-SELFCITE-GATE-2327 |
 | 66390 | B068 | GATE | done 7 EST LEARN-U07-PANELIMG-2327 |
 | 66430 | GEN | GATE | pending 23:33 EST TEAM-COMMFAULT-ACK-2327 |
 | 66470 | GEN | GATE | pending 23:33 EST TEAM-ESCMAIN-TRIAGE-2327 |

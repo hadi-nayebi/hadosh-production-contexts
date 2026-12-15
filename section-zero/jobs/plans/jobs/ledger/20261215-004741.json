@@ -1,0 +1,95 @@
+[
+ {
+  "job_id": "PLAN-ATOMIC-GATE-2342",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/66884.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-0042 reviewed effective yes (artifact re-measured)",
+  "enqueued_at": 1797313515.372061
+ },
+ {
+  "job_id": "DASH-F0-THREAD-2344",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/66557.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-0042 reviewed effective yes (artifact re-measured)",
+  "enqueued_at": 1797313516.4794145
+ },
+ {
+  "job_id": "PLAN-DUR-MEASURE-2342",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/66924.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-0042 reviewed effective yes (artifact re-measured)",
+  "enqueued_at": 1797313517.6561267
+ },
+ {
+  "job_id": "ESC-LIAISON-0043",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261215-0044__liaison__0044.md",
+   "jobs/ctx/67279.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "liaison sweep no new Noema items",
+  "enqueued_at": 1797313522.6032913
+ },
+ {
+  "job_id": "REF-REFRESH-2343",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/66684.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-0042 reviewed effective yes (artifact re-measured)",
+  "enqueued_at": 1797313536.616607
+ },
+ {
+  "job_id": "SWEEP-0047",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md"
+  ],
+  "lines_added": 689,
+  "lines_removed": 846,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
