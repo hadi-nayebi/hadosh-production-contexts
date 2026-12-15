@@ -3,7 +3,7 @@ type_id: BL-LIGHT-CAMERA
 title: "Light one Blender scene and set its camera to the panel"
 group: asset
 subgroup: blender
-version: 8
+version: 9
 status: draft-for-review
 kind: atomic
 children: []
@@ -20,7 +20,7 @@ estimated_minutes: 12
 size_bucket: 20
 kill_at_minutes: 40
 reviewer: "non-maker"
-review_method: "every check passes; a non-maker puts the still beside its panel and scores it out of 10 with a one-line critique in a reviewer-owned verdict file plans/hq/<lead_inbox>/<asset_id>.lc-verdict.md (score: N, critique: words) committed by the review instance whose target_files=[plans/hq/<lead_inbox>/<asset_id>.lc-verdict.md, plans/job_instances/<review_instance_id>.md] (never in the maker target_files); below 8 the reviewer rejects; the maker record carries no score (provenance, record-values and record-sha-full --forbid score,critique and light-record all refuse a score or critique key in any case, indented, quoted or list-item form, duplicate keys refused in every record checker including record-sha-full, render_engine CYCLES or BLENDER_EEVEE_NEXT only); the submit note --no-failed --forbid score,critique,status refuses a failure word anywhere in result, not only at its start, plus extra status/score lines and indented duplicate keys; real 3D depth and note result truth beyond the FAILED-result refusal are reviewer-only (a flat fake or banana result passes content/note shape, not the eye); headless blend readback (camera name, lens, light types and energies bound to objects in the blend) and a check-render still tie gate ready_when/instance_fill HELD until blend_checks lands, named here so the gap is visible, not hidden; deliverable 1 is blend-header (plain or gzip/zstd) until then, replacing the head grep that refused compressed blends"
+review_method: "every check passes; a non-maker puts the still beside its panel and scores it out of 10 with a one-line critique in a reviewer-owned verdict file plans/hq/<lead_inbox>/<asset_id>.lc-verdict.md (score: N, critique: words) committed by the review instance whose target_files=[plans/hq/<lead_inbox>/<asset_id>.lc-verdict.md, plans/job_instances/<review_instance_id>.md] (never in the maker target_files); below 8 the reviewer rejects; the maker record carries no score (provenance, record-values and record-sha-full --forbid score,critique and light-record all refuse a score or critique key in any case, indented, quoted or list-item form, duplicate keys refused in every record checker including record-sha-full, flow-mapping keys ({score: 10} top level or under a review key, {lens_mm: 999}) included in duplicate/forbidden scans in every record checker and the submit note, render_engine CYCLES or BLENDER_EEVEE_NEXT only); the submit note --no-failed --forbid score,critique,status refuses a failure word anywhere in result, not only at its start, plus extra status/score lines, indented duplicate keys and contradictory verdict/state/lifecycle FAILED lines; real 3D depth and note result truth beyond the FAILED-result refusal are reviewer-only (a flat fake or banana result passes content/note shape, not the eye); headless blend readback (camera name, lens, light types and energies bound to objects in the blend) and a check-render still tie gate ready_when/instance_fill HELD until blend_checks lands, named here so the gap is visible, not hidden; deliverable 1 is blend-header (plain or gzip/zstd) until then, replacing the head grep that refused compressed blends"
 film_or_system: film
 skills_to_load: []
 standards_groups: ["visual", "structure"]
@@ -87,7 +87,7 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 5. Report + git stamp
 Subject: `<instance_id> scene lit, camera set`
-Trailers: `Job-Type: BL-LIGHT-CAMERA@v8` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: BL-LIGHT-CAMERA@v9` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

@@ -152,15 +152,30 @@ def assembled(path, pages, require_page1):
     return errs
 
 SCENE_LINE = re.compile(r"^\s*scene:\s*(\S+)\s*$", re.M)
+def _strict_json(path):
+    """PDF-FINAL100 r8: duplicate JSON keys (id banana-then-S1) passed
+    last-wins. Refuse any duplicate key at any level."""
+    def hook(pairs):
+        d = {}
+        for k, v in pairs:
+            if k in d: raise ValueError(f"duplicate JSON key {k!r}")
+            d[k] = v
+        return d
+    return json.load(open(path), object_pairs_hook=hook)
+
 def _segment_scene_ids(seg_path):
     """Expected scene ids, in order, from segments.json: one scene per segment, scene id =
-    the segment's `scene_id` when present, else its `id`. Missing/duplicate ids refuse."""
-    S = json.load(open(seg_path)); segs = S.get("segments", S) if isinstance(S, dict) else S
+    the segment's `scene_id` when present, else its `id`. Missing/duplicate ids refuse.
+    r8: ids must be non-empty strings; JSON true / numeric 1 were stringified
+    and matched 'scene: True' / 'scene: 1' lines."""
+    S = _strict_json(seg_path); segs = S.get("segments", S) if isinstance(S, dict) else S
     if not isinstance(segs, list) or not segs: raise ValueError("no segments list")
     ids = []
     for i, g in enumerate(segs, 1):
-        v = str((g.get("scene_id") or g.get("id") or "") if isinstance(g, dict) else "").strip()
-        if not v: raise ValueError(f"segment {i} has no id/scene_id")
+        if not isinstance(g, dict): raise ValueError(f"segment {i} is not an object")
+        v = g["scene_id"] if "scene_id" in g else g.get("id")
+        if not isinstance(v, str) or not v.strip() or v != v.strip() or len(v.split()) != 1:
+            raise ValueError(f"segment {i} has no id/scene_id: {v!r} is not a non-empty string id")
         ids.append(v)
     if len(set(ids)) != len(ids): raise ValueError(f"duplicate segment scene ids {sorted({x for x in ids if ids.count(x) > 1})}")
     return ids
@@ -178,7 +193,7 @@ def scene_lines(path, expect_count=None, expect_count_from=None, status=None, ex
         expect_count = len(want_ids)
     if expect_count_from is not None:
         try:
-            S = json.load(open(expect_count_from)); segs = S.get("segments", S) if isinstance(S, dict) else S
+            S = _strict_json(expect_count_from); segs = S.get("segments", S) if isinstance(S, dict) else S
             if not isinstance(segs, list) or not segs: raise ValueError("no segments list")
             from_count = len(segs)
         except Exception as e:
@@ -196,6 +211,12 @@ def scene_lines(path, expect_count=None, expect_count_from=None, status=None, ex
             errs.append(f"status final_pdf_sha256 not a full sha256: {hits[0][:80]!r}")
         elif hashlib.sha256(open(path, "rb").read()).hexdigest() != hits[0]:
             errs.append("pdf sha256 != status final_pdf_sha256 (scene list not on the approved bytes)")
+    # r8: extra 'Scene: banana' / 'SCENE: potato' lines were ignored by the
+    # lowercase regex. Any scene-key line that is not the exact lowercase
+    # form refuses.
+    for ln in "\n".join(texts).splitlines():
+        if re.match(r"^\s*scene\s*:", ln, re.I) and not SCENE_LINE.match(ln):
+            errs.append(f"capitalised/malformed scene line refused (exact 'scene: <id>' only): {ln.strip()[:60]!r}")
     ids = SCENE_LINE.findall("\n".join(texts))
     if not ids: return errs + ["text layer has no `scene: <scene_id>` scene-list lines (one whole line per scene required)"]
     dup = sorted({i for i in ids if ids.count(i) > 1})
@@ -410,6 +431,18 @@ def selftest():
     assert any("no id" in e for e in scene_lines(two, expect_ids_from=j("noid.json", {"segments": [{"id": "S1"}, {"beats": ["B2"]}]}))); ok += 1
     assert any("duplicate segment" in e for e in scene_lines(two, expect_ids_from=j("dupid.json", {"segments": [{"id": "S1"}, {"id": "S1"}]}))); ok += 1
     assert scene_lines(mkpdf("sc.pdf", [["scene: sc-a", "scene: sc-b"]]), expect_ids_from=j("scid.json", {"segments": [{"id": "S1", "scene_id": "sc-a"}, {"id": "S2", "scene_id": "sc-b"}]})) == []; ok += 1
+    # PDF-FINAL100 r8 plants: capitalised Scene lines, duplicate JSON keys,
+    # bool/numeric segment ids stringified to match a scene line
+    assert any("capitalised" in e for e in scene_lines(mkpdf("cap.pdf", [["scene: S1", "scene: S2", "Scene: banana"]]), expect_ids_from=sids)); ok += 1
+    assert any("capitalised" in e for e in scene_lines(mkpdf("cap2.pdf", [["scene: S1", "scene: S2", "SCENE: potato"]]), expect_ids_from=sids)); ok += 1
+    dupj = os.path.join(d, "dupkey.json"); open(dupj, "w").write('{"segments": [{"id": "banana", "id": "S1"}, {"id": "S2"}]}')
+    assert any("duplicate JSON key" in e for e in scene_lines(two, expect_ids_from=dupj)); ok += 1
+    assert any("not a non-empty string" in e for e in scene_lines(mkpdf("true.pdf", [["scene: True", "scene: S2"]]),
+               expect_ids_from=j("boolid.json", {"segments": [{"id": True}, {"id": "S2"}]}))); ok += 1
+    assert any("not a non-empty string" in e for e in scene_lines(mkpdf("num.pdf", [["scene: 1", "scene: S2"]]),
+               expect_ids_from=j("numid.json", {"segments": [{"id": 1}, {"id": "S2"}]}))); ok += 1
+    assert any("not a non-empty string" in e for e in scene_lines(two,
+               expect_ids_from=j("emptyid.json", {"segments": [{"id": ""}, {"id": "S2"}]}))); ok += 1
 
     # context + verbatim plants (r3 fake/uncited/CRLF/invented)
     g = os.path.join(d, "gitroot"); os.makedirs(g)

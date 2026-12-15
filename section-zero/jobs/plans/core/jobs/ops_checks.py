@@ -268,7 +268,8 @@ def verify_evidence(rec, before, a):
         ref = rec["evidence-ref"][0].split()[0]
         generic = {"refused", "refusal", "commit", "refused-commit", "instance",
                    "queue", "log", "error", "failed", "failure", "rejected"}
-        if ref == iid or ref.lower() in generic or \
+        # r7: a real commit/ref token is at least seven characters (a1 refuses).
+        if ref == iid or ref.lower() in generic or len(ref) < 7 or \
                 not re.fullmatch(r"(?=.*\d)[A-Za-z0-9][A-Za-z0-9._-]*", ref):
             return (f"refused-commit evidence-ref {ref!r} is not a commit/ref token "
                     "distinct from the instance id and generic log words")
@@ -277,7 +278,13 @@ def verify_evidence(rec, before, a):
     elif kind in ("dependency-cycle", "orphan"):
         if not a.get("instances-dir"):
             return f"{kind} needs --instances-dir to verify against the queue"
-        inst = instances_in(a["instances-dir"])
+        # r7: the instances join is strict/total here too: an orphan parent
+        # present as PARENT-9.MD, duplicate ids, subdirectories and
+        # no-instance_id files refuse instead of hiding the parent.
+        try:
+            inst = {k: v[0] for k, v in instances_strict(a["instances-dir"]).items()}
+        except ValueError as e:
+            return str(e)
         if kind == "orphan":
             parent = before.get("parent_instance")
             if not parent:
@@ -298,8 +305,9 @@ def verify_evidence(rec, before, a):
                 if m not in inst and m != iid:
                     return f"cycle member {m} not in instances dir"
                 mstate = before.get("lifecycle") if m == iid else (inst.get(m) or {}).get("lifecycle")
-                if mstate in ("DONE", "CONDENSED"):
-                    return f"cycle member {m} is {mstate} (terminal members cannot be stuck in a cycle)"
+                # r7: every terminal/dead state refuses, not only DONE/CONDENSED.
+                if mstate in ("DONE", "CONDENSED", "KILLED", "FAILED", "CANCELLED"):
+                    return f"cycle member {m} is {mstate} (terminal/dead members cannot be stuck in a cycle)"
             graph = {i: (fm.get("depends_on_instances") or []) for i, fm in inst.items()}
             graph[iid] = before.get("depends_on_instances") or graph.get(iid, [])
             # every member must reach the next, closing back to the first: a real cycle, not a list
@@ -311,8 +319,28 @@ def verify_evidence(rec, before, a):
                     return f"no dependency path {x} -> {y}; named cycle is not a cycle"
     return None
 
+def _exact_eq(x, y):
+    """Type-exact equality (r7): True never equals 1, 1 never equals 1.0,
+    recursively through dicts/lists."""
+    if type(x) is not type(y):
+        return False
+    if isinstance(x, dict):
+        return set(x) == set(y) and all(_exact_eq(x[k], y[k]) for k in x)
+    if isinstance(x, (list, tuple)):
+        return len(x) == len(y) and all(_exact_eq(u, v) for u, v in zip(x, y))
+    return x == y
+
 def cmd_queue_repair(a):
     rec_text = read(a["record"]); rec = record_lines(rec_text)
+    # r7: the record is exact lowercase key lines only. A capitalised,
+    # indented or prose line repeating/contradicting a bound key
+    # (State-After: DONE, Approved: false, "the instance is DONE and
+    # approved") refuses instead of being ignored by the lowercase parser.
+    for ln in rec_text.splitlines():
+        if ln.strip() and not re.match(r"^[a-z][a-z0-9_-]*: \S", ln):
+            return fail(f"repair record line is not an exact lowercase key "
+                        f"line: {ln.strip()!r} (capitalised/indented/prose "
+                        "contradictions refuse)")
     for k in ("instance", "evidence-kind", "stuck-step", "cause", "change",
               "state-after", "queue-log"):
         if len(rec.get(k, [])) != 1:
@@ -351,7 +379,14 @@ def cmd_queue_repair(a):
     if extra_keys:
         return fail(f"repair record keys {extra_keys} outside the allowed set for "
                     f"{rec['evidence-kind'][0]} state-after {state}")
-    after, before = front_matter(a["instance"]), front_matter(a["before"])
+    # r7: strict front matter both sides; duplicate YAML keys
+    # (lifecycle DONE-then-CLAIMABLE, attempts 99-then-1) refuse
+    # instead of last-value-wins.
+    try:
+        after = strict_front_matter(a["instance"])
+        before = strict_front_matter(a["before"])
+    except ValueError as e:
+        return fail(str(e))
     if after.get("instance_id") != a["instance-id"]:
         return fail("repaired instance file id does not match record")
     if after.get("lifecycle") != state:
@@ -359,7 +394,13 @@ def cmd_queue_repair(a):
     prev = before.get("lifecycle")
     err = verify_evidence(rec, before, a)
     if err: return fail(err)
-    diff = [k for k in set(before) | set(after) if before.get(k) != after.get(k)]
+    diff = [k for k in set(before) | set(after)
+            if not _exact_eq(before.get(k), after.get(k))]
+    # r7: held_on may change only when state-after is HELD (CLAIMABLE with
+    # held_on banana potato set refuses).
+    if "held_on" in diff and state != "HELD":
+        return fail(f"held_on changed but state-after is {state}, not HELD "
+                    "(held_on changes only on a HELD repair)")
     # r6: diff allowlist -- only lifecycle and held_on may change, plus
     # held_since as the one named stamp exception when state-after is HELD;
     # the instance body must be byte-identical to the before-copy.
@@ -374,9 +415,10 @@ def cmd_queue_repair(a):
         return fail("instance body differs from the before-copy (body rewrite refused)")
     # r4/r5: stamp-only RUNNING->RUNNING with claimed_at bumped and
     # held_minutes forged passed; stamps alone are not a repair.
-    if not diff or (state == prev and set(diff) <= {"history", "updated", "claimed_at",
-                                                     "held_minutes", "held_since", "lifecycle"}):
-        return fail(f"no-op repair: state-after {state} equals before lifecycle with no field diff "
+    # r7: a same-lifecycle repair refuses as a no-op even when held_on
+    # alone changed (orphan CLAIMABLE to CLAIMABLE held_on-only refuses).
+    if not diff or state == prev:
+        return fail(f"no-op repair: state-after {state} equals before lifecycle "
                     f"(diff={diff}); never reactivate unchanged")
     reactivated = state == "CLAIMABLE" and prev in ("CLAIMED", "RUNNING", "KILLED", "ESCALATED", "FAILED")
     if state != prev and state not in OK_NEXT.get(prev, set()) and not reactivated:
@@ -387,12 +429,23 @@ def cmd_queue_repair(a):
             return fail("state-after HELD needs exactly one held_on: naming the exact input")
         if str(after.get("held_on", "")).strip() != held[0]:
             return fail("instance held_on does not match record held_on")
-        if parse_time(after.get("held_since")) is None:
+        held_since = parse_time(after.get("held_since"))
+        if held_since is None:
             return fail("state-after HELD needs held_since stamped on the instance "
                         "(the one named stamp exception)")
+        # r7: freshly stamped at the repair: not future (2999 refuses) and
+        # not a stale unchanged stamp carried from the before-copy (2020).
+        if held_since > dt.datetime.now(dt.timezone.utc):
+            return fail(f"held_since {after.get('held_since')!r} is in the future; "
+                        "it must be freshly stamped at the repair")
+        if _exact_eq(before.get("held_since"), after.get("held_since")) or \
+                (parse_time(before.get("held_since")) is not None and
+                 parse_time(before.get("held_since")) == held_since):
+            return fail("held_since is unchanged from the before-copy "
+                        "(stale stamp); stamp it fresh at the repair")
     for k in IDENTITY:  # union of keys: absent-in-before added-in-after also refuses (r5)
         if k == "held_since" and state == "HELD": continue  # r6 named exception
-        if (k in before or k in after) and before.get(k) != after.get(k):
+        if (k in before or k in after) and not _exact_eq(before.get(k), after.get(k)):
             return fail(f"identity field {k} changed by repair (kill/reactivate or -R instead)")
     print(f"queue-repair OK: {a['instance-id']} {prev}->{state}")
     return 0
@@ -1396,17 +1449,40 @@ def cmd_condense(a):
         return fail("rulings source holds no ruling rows (empty source refuses)")
     ruling_ids = set(ruling_rows)
     # Board rows unique per lesson id (r6: duplicate rows last-wins refuse).
+    # r7: leading-zero lesson ids (L-01 beside L-1), a row with two
+    # Applied-by cells (banana then lead, last-wins), and heading/bold
+    # duplicate lesson rows beside the honest table row all refuse.
     board_rows = {}
     for bl in board.splitlines():
         cells = [c.strip() for c in bl.strip().strip("|").split("|")]
         if cells and re.fullmatch(r"L-\d+", cells[0]):
+            if not re.fullmatch(r"L-[1-9]\d*", cells[0]):
+                return fail(f"lessons board row {cells[0]} has a leading-zero "
+                            "lesson id (duplicate-shaped ids refuse)")
             if cells[0] in board_rows:
                 return fail(f"duplicate lessons board row {cells[0]} (rows are unique)")
+            if sum(len(re.findall(r"[Aa]pplied[-_ ]by\s*:", c))
+                   for c in cells[1:]) > 1:
+                return fail(f"lessons board row {cells[0]} carries more than one "
+                            "Applied-by cell (contradictory cells refuse)")
             board_rows[cells[0]] = cells
+    for bl in board.splitlines():
+        cells = [c.strip() for c in bl.strip().strip("|").split("|")]
+        if cells and re.fullmatch(r"L-\d+", cells[0]):
+            continue  # the honest table row itself
+        if bl.strip().startswith(("#", "**")) or "**L-" in bl:
+            for lid in re.findall(r"(?<![\w-])L-\d+(?![\w-])", bl):
+                if lid in board_rows:
+                    return fail(f"lessons board heading/bold line duplicates "
+                                f"lesson row {lid}: {bl.strip()!r} "
+                                "(contradictory board content refuses)")
     seen_lessons = set()
     for line in rec.get("lesson", []):
-        m = re.match(r"^(L-\d+)\b", line)
-        if not m: return fail(f"lesson line needs an L-id and real content: {line!r}")
+        # r7: leading-zero ids (L-01) refuse; the id token is hyphen-safe,
+        # so L-101-extra is not L-101.
+        m = re.match(r"^(L-[1-9]\d*)(?![\w-])", line)
+        if not m: return fail(f"lesson line needs an L-id (no leading zeros) "
+                              f"and real content: {line!r}")
         lid = m.group(1)
         if lid in seen_lessons: return fail(f"duplicate lesson id {lid} in record")
         seen_lessons.add(lid)
@@ -1431,50 +1507,86 @@ def cmd_condense(a):
                         f"Applied-by (board text {board_text!r})")
         if applied not in ROLES and applied not in catalog:
             return fail(f"lesson {lid} Applied-by {applied!r} is neither a role nor a catalog type")
-        cites_done = any(re.search(rf"\b{re.escape(i)}\b", line) for i in done_ids)
+        # r7: hyphen-safe citation: citing D-1-extra does not cite DONE D-1.
+        cites_done = any(token_in(line, i) for i in done_ids)
         rm = re.search(r"\bruling[:=]\s*([A-Za-z][\w.-]*)", line)
         cites_ruling = bool(rm) and rm.group(1) in ruling_ids and \
-            any(re.match(rf"^{re.escape(rm.group(1))}\b", rl) for rl in rec.get("ruling", []))
+            any(rl.startswith(rm.group(1) + " ") for rl in rec.get("ruling", []))
         if not (cites_done or cites_ruling):
             return fail(f"lesson {lid} cites no DONE instance from the window and no ruling "
                         f"resolving in the pinned ruling source: {line!r}")
     seen_rulings = set()
     for line in rec.get("ruling", []):
-        rm = re.match(r"^([A-Za-z][\w.-]*)\b", line)
-        if not rm: return fail(f"ruling line malformed: {line!r}")
-        rid = rm.group(1)
+        # r7: exact grammar, no extra words: '<id> carried-by: <std>' xor
+        # '<id> owed'. A second carried-by, not-owed and owed-banana refuse.
+        gm = re.fullmatch(r"([A-Za-z][\w.-]*) (?:carried-by: ([A-Za-z][\w.-]*)|(owed))",
+                          line)
+        if not gm:
+            return fail(f"ruling line is not '<id> carried-by: <standard>' xor "
+                        f"'<id> owed' exactly: {line!r}")
+        rid, carried, owed = gm.group(1), gm.group(2), gm.group(3)
         if rid in seen_rulings:
             return fail(f"duplicate ruling line for {rid} (contradictory rows refuse)")
         seen_rulings.add(rid)
         if rid not in ruling_rows:
             return fail(f"ruling {rid} is not a structured ruling row in the pinned ruling source")
-        m = re.search(r"carried-by:\s*([A-Za-z][\w.-]*)", line)
-        owed = bool(re.search(r"\bowed\b", line))
-        if m and owed:
-            return fail(f"ruling {rid} carried-by and owed at once refuses: {line!r}")
-        if m:
-            if m.group(1) not in std_ids:
-                return fail(f"ruling carried-by {m.group(1)} is not a standard id parsed from the "
+        if carried:
+            if carried not in std_ids:
+                return fail(f"ruling carried-by {carried} is not a standard id parsed from the "
                             f"standards collection {sorted(std_ids)} (substring is not equality)")
-            row_text = " ".join(str(v) for k, v in std_rows[m.group(1)].items() if k != "id")
-            norm = lambda t: " ".join(distinct_words(t) and re.split(r"\s+", t.lower().strip(" .,:;")))
-            if not token_in(row_text, rid) and norm(ruling_rows[rid]) not in norm(row_text):
-                return fail(f"ruling {rid} carried-by {m.group(1)} but that standard row text "
-                            f"{row_text!r} carries neither the ruling id nor its text")
-        elif not owed:
-            return fail(f"ruling neither carried by a named standard nor listed owed: {line!r}")
+            row_text = " ".join(str(v) for k, v in std_rows[carried].items() if k != "id")
+            # r7: the ruling id or ruling text must stand in the standard row
+            # as a word-boundary word sequence (text embedded inside longer
+            # words xchecker...inputsx does not carry it), and the row must
+            # not negate the ruling (never apply R-1 rejected refuses).
+            toks = lambda t: re.findall(r"[a-z0-9]+(?:-[a-z0-9]+)*", t.lower())
+            row_toks = toks(row_text)
+            hits = []
+            for seq in (toks(rid), toks(ruling_rows[rid])):
+                if seq:
+                    hits += [(i, len(seq)) for i in range(len(row_toks) - len(seq) + 1)
+                             if row_toks[i:i + len(seq)] == seq]
+            if not hits:
+                return fail(f"ruling {rid} carried-by {carried} but that standard row text "
+                            f"{row_text!r} carries neither the ruling id nor its text "
+                            "as a word-boundary word sequence")
+            neg = {"never", "not", "no", "reject", "rejected", "rejects",
+                   "refuse", "refused", "refuses", "against", "ignore",
+                   "ignored", "ban", "banned", "forbidden", "prohibited"}
+            for i, n in hits:
+                window = row_toks[max(0, i - 5):i] + row_toks[i + n:i + n + 5]
+                if neg & set(window):
+                    return fail(f"ruling {rid} carried-by {carried} but that standard "
+                                f"row text {row_text!r} negates the ruling")
     # Minted fix/gate instances: catalog type, freshly minted pre-work
     # lifecycle, not a done-id, owner bound to the instance, file inside
     # this instance's target_files (r5).
     if not a.get("instance-file"):
         return fail("instance-file not pinned; target_files/board/standards join never skips")
-    self_fm = strict_front_matter(a["instance-file"])
+    try:
+        self_fm = strict_front_matter(a["instance-file"])
+    except ValueError as e:
+        return fail(str(e))
+    # r7: the instance file is bound to the condense instance (and to the
+    # submit instance when --instance is pinned): instance-file OC-999
+    # beside a submit note for OC-1 refuses, as does a filename that is
+    # not <instance_id>.md.
+    self_id = self_fm.get("instance_id")
+    if not self_id:
+        return fail("instance-file has no instance_id")
+    if a.get("instance") and str(self_id) != str(a["instance"]):
+        return fail(f"instance-file instance_id {self_id!r} != condense "
+                    f"instance {a['instance']!r} (unbound instance file refuses)")
+    if os.path.basename(a["instance-file"]) != f"{self_id}.md":
+        return fail(f"instance-file {os.path.basename(a['instance-file'])!r} is not "
+                    f"{self_id}.md (filename bound to the instance id)")
     target_files = self_fm.get("target_files") or []
     conditional = self_fm.get("conditional_targets") or []
     def in_targets(path):
+        # r7: exact path equality only; a bare lessons.md / standards.json
+        # target entry no longer suffix-matches the real board/standards.
         norm = lambda p: os.path.normpath(str(p))
-        return any(norm(t) == norm(path) or norm(path).endswith("/" + norm(t))
-                   or norm(t).endswith("/" + norm(path)) for t in target_files)
+        return any(norm(t) == norm(path) for t in target_files)
     for label, path in (("lessons board", a["lessons-board"]), ("standards", a["standards"])):
         if not in_targets(path):
             return fail(f"{label} {path} is absent from target_files {target_files}")
@@ -1499,6 +1611,11 @@ def cmd_condense(a):
             entry = inst.get(iid)
             if entry is None or entry[0].get("type_id") != typ:
                 return fail(f"{kind} instance {iid} not minted as {typ} in instances dir")
+            # r7: the fix instance file basename is its instance id (ZZZ.md
+            # carrying FIX-1 refuses).
+            if os.path.basename(entry[1]) != f"{iid}.md":
+                return fail(f"{kind} instance file {os.path.basename(entry[1])!r} "
+                            f"is not {iid}.md (filename bound to the instance id)")
             fm = entry[0]
             if fm.get("lifecycle") not in ("PLANNED", "PENDING", "CLAIMABLE"):
                 return fail(f"{kind} instance {iid} lifecycle {fm.get('lifecycle')!r} is not "
@@ -1524,8 +1641,23 @@ def cmd_condense(a):
                     not fm.get("source") or not fm.get("target_files"):
                 return fail(f"{kind} instance {iid} objective/source/target_files empty "
                             "(empty minted fix refuses)")
-            if fm.get("claimed_by") or fm.get("done_at"):
-                return fail(f"{kind} instance {iid} already claimed/done, not freshly minted")
+            # r7: source and target_files resolve to plans paths, never
+            # banana values; claimed_at/maker_run empty like claimed_by.
+            def _plans_path(v):
+                return isinstance(v, str) and \
+                    re.fullmatch(r"plans/[\w./-]+(?:@[0-9a-f]{7,64})?", v.strip()) \
+                    and ".." not in v.split("/") and not v.strip().endswith("/")
+            for field in ("source", "target_files"):
+                vals = fm.get(field)
+                if not isinstance(vals, list) or not vals or \
+                        not all(_plans_path(v) for v in vals):
+                    return fail(f"{kind} instance {iid} {field} {vals!r} does not "
+                                "resolve to plans paths (banana source/target refuses)")
+            if fm.get("claimed_by") or fm.get("claimed_at") or \
+                    fm.get("maker_run") or fm.get("done_at"):
+                return fail(f"{kind} instance {iid} already claimed/done "
+                            "(claimed_by/claimed_at/maker_run/done_at must be "
+                            "empty), not freshly minted")
             want = f"plans/job_instances/{iid}.md"
             import fnmatch as _fn
             if not in_targets(want) and entry[1] not in target_files and \
@@ -1585,11 +1717,40 @@ def cmd_note(a):
                             "substring presence does not assert the repair")
         # r6: prose asserting a different state-after beside the honest
         # labelled line refuses; other prose is reviewer-read (type states it).
+        # r7: capitalised/indented key lines (State-After: DONE,
+        # Cause: banana...), lowercase prose (state-after is done), a
+        # cause contradiction (the cause is false) and a FAILED result
+        # all refuse.
         want_state = (rec.get("state-after") or [None])[0]
-        for m in re.finditer(r"state-after\s*(?::|=|is)\s*([A-Z][A-Z_]*)", text):
-            if want_state and m.group(1) != want_state:
+        for ln in text.splitlines():
+            stripped = ln.strip().strip("#>*").strip().strip("*").strip()
+            km = re.match(r"(instance|evidence-kind|cause|change|state-after|"
+                          r"held_on|approved|result)\b\s*[:=]\s*(.*)$",
+                          stripped, re.I)
+            if km:
+                key = km.group(1).lower()
+                exact = re.fullmatch(rf"{re.escape(key)}: .*", ln) and \
+                    key in ("cause", "state-after")
+                if key == "result" and re.search(r"\b(failed|failure|not[- ]done)\b",
+                                                 km.group(2), re.I):
+                    return fail(f"note carries a FAILED result: {ln.strip()!r} "
+                                "(a failed repair does not seal)")
+                if not exact and key != "result":
+                    return fail(f"note line repeats/contradicts bound key "
+                                f"{key}: {ln.strip()!r} (capitalised/indented/"
+                                "extra key lines refuse; only the exact "
+                                "cause:/state-after: labelled lines stand)")
+            if re.search(r"\bresult\b[^\n]*\bFAILED\b", ln, re.I):
+                return fail(f"note carries a FAILED result: {ln.strip()!r}")
+        for m in re.finditer(r"state[- ]after\s*(?::|=|is)\s*([A-Za-z][A-Za-z_]*)",
+                             text, re.I):
+            if want_state and m.group(1).upper() != want_state:
                 return fail(f"note prose asserts state-after {m.group(1)} contradicting "
                             f"the record state-after {want_state}")
+        for m in re.finditer(r"\bcause\s+(?:is|was)\s+([^\n.]+)", text, re.I):
+            if m.group(1).strip().lower() != rec["cause"][0].strip().lower():
+                return fail(f"note prose asserts cause {m.group(1).strip()!r} "
+                            f"contradicting the record cause {rec['cause'][0]!r}")
     if a.get("hour-plan"):
         # OPS-PLAN-HOUR r6 note gate (in plan-hour's own script, ops_checks):
         # the submit note is exactly five key lines, each once, exact
@@ -1851,6 +2012,19 @@ def cmd_note(a):
                         "(extra or duplicate key lines refuse)")
     if a.get("condense-record"):
         # OPS-CONDENSE r5: the submit note carries record-bound counts.
+        # r7: when --instance-file is pinned it must be this submit
+        # instance's own file, so a note for OC-1 cannot seal beside a
+        # condense check run against instance-file OC-999.
+        if a.get("instance-file"):
+            try:
+                ifm = strict_front_matter(a["instance-file"])
+            except ValueError as e:
+                return fail(str(e))
+            if str(ifm.get("instance_id")) != str(a["instance"]) or \
+                    os.path.basename(a["instance-file"]) != f"{a['instance']}.md":
+                return fail(f"instance-file {a['instance-file']!r} "
+                            f"(instance_id {ifm.get('instance_id')!r}) is not bound "
+                            f"to submit instance {a['instance']!r}")
         crec = record_lines(read(a["condense-record"]))
         want = {"watermark": (crec.get("watermark") or [""])[0],
                 "lessons": str(len(crec.get("lesson", []))),
@@ -1858,7 +2032,7 @@ def cmd_note(a):
                 "fixes": str(len(crec.get("type-fix", [])) + len(crec.get("gate-build", [])))}
         for key, val in want.items():
             vals = [m.group(1).strip() for m in
-                    (re.match(rf"^\s*{key}\s*[:=]\s*(.*?)\s*$", ln) for ln in text.splitlines()) if m]
+                    (re.match(rf"^{key}=(.*?)\s*$", ln) for ln in text.splitlines()) if m]
             if vals != [val]:
                 return fail(f"note needs exactly one {key}={val} line bound to the condense "
                             f"record, has {vals}")
@@ -2633,6 +2807,102 @@ def selftest():
         "instance": "OPS-X-1", "contains": "X-1",
         "repair-record": w("repair-note3.md", good)}) != 0,
       "queue-repair r6 note prose state contradiction refused")
+    # OPS-QUEUE-REPAIR r7 plants
+    for label, extra in (("capitalised State-After/Approved",
+                          "State-After: DONE\nApproved: false\n"),
+                         ("prose DONE approved",
+                          "the instance is DONE and approved\n"),
+                         ("indented state-after", " state-after: DONE\n")):
+        t(run(cmd_queue_repair, dict(base, record=w("r32.md", good + extra))) != 0,
+          f"queue-repair r7 record {label} refused")
+    dup_after = w("q/X-1-dup.md", read(after).replace(
+        "lifecycle: CLAIMABLE", "lifecycle: DONE\nlifecycle: CLAIMABLE"))
+    t(run(cmd_queue_repair, dict(base, instance=dup_after,
+          record=w("r33.md", good))) != 0,
+      "queue-repair r7 duplicate YAML lifecycle refused")
+    dup_att = w("q/X-1-dupatt.md", read(after).replace(
+        "lifecycle: CLAIMABLE", "lifecycle: CLAIMABLE\nattempts: 99\nattempts: 1"))
+    att_before = w("q/X-1-attbefore.md", read(before).replace(
+        "lifecycle: CLAIMED", "lifecycle: CLAIMED\nattempts: 1"))
+    t(run(cmd_queue_repair, {"record": w("r34.md", good), "instance": dup_att,
+          "before": att_before, "instance-id": "X-1", "queue-log": qlog,
+          "before-sha": sha_of(att_before)}) != 0,
+      "queue-repair r7 duplicate YAML attempts refused")
+    bool_after = w("q/X-1-bool.md", read(after).replace(
+        "lifecycle: CLAIMABLE", "lifecycle: CLAIMABLE\nattempts: true"))
+    t(run(cmd_queue_repair, {"record": w("r35.md", good), "instance": bool_after,
+          "before": att_before, "instance-id": "X-1", "queue-log": qlog,
+          "before-sha": sha_of(att_before)}) != 0,
+      "queue-repair r7 attempts true against before 1 refused (bool is not int)")
+    heldon_after = w("q/X-1-heldon.md", read(after).replace(
+        "lifecycle: CLAIMABLE", "lifecycle: CLAIMABLE\nheld_on: banana potato"))
+    t(run(cmd_queue_repair, dict(base, instance=heldon_after,
+          record=w("r36.md", good))) != 0,
+      "queue-repair r7 CLAIMABLE with held_on set refused")
+    orph_claimable = inst_file("orph4", "X-1", lifecycle="CLAIMABLE",
+                               objective="fix it", parent_instance="PARENT-9")
+    orph_same = w("orph4/X-1-after.md", read(orph_claimable).replace(
+        "lifecycle: CLAIMABLE", "lifecycle: CLAIMABLE\nheld_on: banana potato"))
+    t(run(cmd_queue_repair, {"record": w("r37.md", orph_rec),
+          "instance": orph_same, "before": orph_claimable, "instance-id": "X-1",
+          "queue-log": olog, "before-sha": sha_of(orph_claimable),
+          "instances-dir": os.path.join(d, "empty-inst")}) != 0,
+      "queue-repair r7 same-lifecycle held_on-only no-op refused")
+    held_future = w("cycb/X-1-heldfuture.md", read(cyc_after).replace(
+        "held_since: '2026-01-01T00:30:00'", "held_since: '2999-01-01T00:00:00'"))
+    t(run(cmd_queue_repair, {"record": w("r38.md", cyc_rec),
+          "instance": held_future, "before": cyc_before, "instance-id": "X-1",
+          "queue-log": qlog, "before-sha": sha_of(cyc_before),
+          "instances-dir": os.path.join(d, "cyc")}) != 0,
+      "queue-repair r7 HELD held_since 2999 future refused")
+    stale_before = w("orph3/X-1-stalebefore.md", read(orph_pend).replace(
+        "lifecycle: PENDING",
+        "lifecycle: PENDING\nheld_since: '2020-01-01T00:00:00'"))
+    stale_after = w("orph3/X-1-staleafter.md", read(orph_held).replace(
+        "held_since: '2026-01-01T00:30:00'", "held_since: '2020-01-01T00:00:00'"))
+    t(run(cmd_queue_repair, {"record": w("r39.md", orph_rec.replace(
+          "state-after: CLAIMABLE", "state-after: HELD\nheld_on: exact missing input")),
+          "instance": stale_after, "before": stale_before, "instance-id": "X-1",
+          "queue-log": olog, "before-sha": sha_of(stale_before),
+          "instances-dir": os.path.join(d, "empty-inst")}) != 0,
+      "queue-repair r7 HELD stale unchanged held_since 2020 refused")
+    for dead in ("KILLED", "FAILED", "CANCELLED"):
+        inst_file(f"cyc{dead.lower()}", "X-1", lifecycle="PENDING",
+                  depends_on_instances=["Y-1"])
+        inst_file(f"cyc{dead.lower()}", "Y-1", lifecycle=dead,
+                  depends_on_instances=["X-1"])
+        t(run(cmd_queue_repair, {"record": w(f"r40-{dead}.md", cyc_rec),
+              "instance": cyc_after, "before": cyc_before, "instance-id": "X-1",
+              "queue-log": qlog, "before-sha": sha_of(cyc_before),
+              "instances-dir": os.path.join(d, f"cyc{dead.lower()}")}) != 0,
+          f"queue-repair r7 cycle member {dead} refused")
+    os.makedirs(os.path.join(d, "orphmd"), exist_ok=True)
+    w("orphmd/PARENT-9.MD", "---\ninstance_id: PARENT-9\nlifecycle: DONE\n---\nbody\n")
+    orph_ok_after = w("orph/X-1-okafter.md", read(orph_before).replace(
+        "lifecycle: CLAIMED", "lifecycle: CLAIMABLE"))
+    t(run(cmd_queue_repair, {"record": w("r41.md", orph_rec),
+          "instance": orph_ok_after, "before": orph_before, "instance-id": "X-1",
+          "queue-log": olog, "before-sha": sha_of(orph_before),
+          "instances-dir": os.path.join(d, "orphmd")}) != 0,
+      "queue-repair r7 orphan parent present as PARENT-9.MD refused")
+    w("q/shortref.log", "X-1 refused commit a1 identity\n")
+    t(run(cmd_queue_repair, dict(base, **{"queue-log": os.path.join(d, "q/shortref.log")},
+          record=w("r42.md", good.replace(qlog, os.path.join(d, "q/shortref.log"))
+            .replace("evidence-kind: past-kill", "evidence-kind: refused-commit")
+            .replace("evidence-at: 2026-01-01T00:30:00", "evidence-ref: a1")))) != 0,
+      "queue-repair r7 evidence-ref a1 under seven chars refused")
+    for label, extra in (("capitalised State-After", "State-After: DONE\n"),
+                         ("capitalised Cause", "Cause: banana potato giraffe\n"),
+                         ("lowercase state-after is done", "state-after is done\n"),
+                         ("cause is false", "the cause is false\n"),
+                         ("result FAILED", "result: FAILED repair did not happen\n"),
+                         ("indented duplicate state-after", " state-after: DONE\n")):
+        t(run(cmd_note, {"record": w("n22.md",
+              "OPS-X-1 X-1\ncause: worker died mid render\n"
+              "state-after: CLAIMABLE\n" + extra),
+            "instance": "OPS-X-1", "contains": "X-1",
+            "repair-record": w("repair-note4.md", good)}) != 0,
+          f"queue-repair r7 note {label} refused")
     # dispatch: review planted FAKE-999 / banana / 9999
     inst_file("inst", "A-1", default_lane="builder"); inst_file("inst", "D-1", lifecycle="DONE")
     inst_file("inst", "B-1", depends_on_instances=["D-1"], default_lane="builder")
@@ -3353,10 +3623,11 @@ def selftest():
     kbase = {"instances-dir": os.path.join(d, "cinst"), "done-ids": "C-1,C-2",
              "lessons-board": board, "standards": std, "catalog": catalog,
              "rulings": rulings, "instance-file": self_inst,
+             "instance": "COND-1",
              "watermark": f"COND-0@{wm_sha}"}
     good_k = (f"watermark: COND-0@{wm_sha}\nminutes: IMG-FIND own=10 estimate=10 count=2\n"
               "lesson: L-101 from C-1 check the board row exists\n"
-              "ruling: estimates cap carried-by: S9\n"
+              "ruling: estimates carried-by: S9\n"
               "gate-build: REV-GATE-BUILD instance=FIX-1 owner=reviewer\n")
     t(run(cmd_condense, dict(kbase, record=w("k.md", good_k))) == 0, "condense good")
     t(run(cmd_condense, dict(kbase, record=w("k2.md",
@@ -3467,6 +3738,7 @@ def selftest():
     ksubmit = (f"instance=COND-1\nwatermark=COND-0@{wm_sha}\n"
                "lessons=1\nrulings=1\nfixes=1\n")
     knbase = {"instance": "COND-1", "key-lines-only": "yes", "condense-record": krec,
+              "instance-file": self_inst,
               "note-name": "COND-1-submit.md",
               "exact-keys": "instance,watermark,lessons,rulings,fixes",
               "differs-from": krec, "contains": "instance=COND-1"}
@@ -3477,11 +3749,11 @@ def selftest():
       "fix3: gibberish token-only condense submit refused (OPS-CONDENSE r5)")
     # Noema OPS-CONDENSE r6 plants
     t(run(cmd_condense, dict(kbase, record=w("kr6a.md", good_k.replace(
-        "ruling: estimates cap carried-by: S9", "ruling: approved carried-by: S9")))) != 0,
+        "ruling: estimates carried-by: S9", "ruling: approved carried-by: S9")))) != 0,
       "fix3: ruling approved common word refused (OPS-CONDENSE r6)")
     empty_rulings = w("RULINGS-EMPTY.md", "")
     t(run(cmd_condense, dict(kbase, record=w("kr6b.md", good_k.replace(
-        "ruling: estimates cap carried-by: S9", "ruling: banana carried-by: S9")),
+        "ruling: estimates carried-by: S9", "ruling: banana carried-by: S9")),
         rulings=empty_rulings)) != 0,
       "fix3: invented ruling with empty source refused (OPS-CONDENSE r6)")
     std_unrel = w("STD-UNREL.json",
@@ -3588,6 +3860,81 @@ def selftest():
         "lesson: L-101 from C-1 check the board row exists",
         "lesson: L-101 from C-1 gibberish words entirely unrelated")))) != 0,
       "fix3: gibberish lesson board text mismatch refused (OPS-CONDENSE r6)")
+    # Noema OPS-CONDENSE r7 plants
+    for label, ruling_line in (
+            ("duplicate carried-by", "ruling: estimates carried-by: S9 carried-by: S9"),
+            ("not-owed", "ruling: estimates not-owed"),
+            ("owed-banana", "ruling: estimates owed-banana"),
+            ("extra words", "ruling: estimates cap carried-by: S9")):
+        t(run(cmd_condense, dict(kbase, record=w("kr7a.md", good_k.replace(
+            "ruling: estimates carried-by: S9", ruling_line)))) != 0,
+          f"fix4: ruling {label} refused, exact grammar (OPS-CONDENSE r7)")
+    std_neg = w("STD-NEG.json",
+                '{"structure":[{"id":"S9","text":"never apply estimates rejected"}]}')
+    t(run(cmd_condense, dict(kbase, record=w("kr7b.md", good_k),
+                             standards=std_neg)) != 0,
+      "fix4: carried-by standard negating the ruling refused (OPS-CONDENSE r7)")
+    std_embed = w("STD-EMBED.json",
+                  '{"structure":[{"id":"S9","text":"xcap every estimate at ten minutesx"}]}')
+    t(run(cmd_condense, dict(kbase, record=w("kr7c.md", good_k),
+                             standards=std_embed)) != 0,
+      "fix4: ruling text embedded inside longer words refused (OPS-CONDENSE r7)")
+    t(run(cmd_condense, dict(kbase, record=w("kr7d.md", good_k.replace(
+        "from C-1 check", "from C-1-extra check")))) != 0,
+      "fix4: lesson citing C-1-extra does not cite DONE C-1 (OPS-CONDENSE r7)")
+    t(run(cmd_condense, dict(kbase, record=w("kr7e.md", good_k +
+        "lesson: L-0101 from C-1 check the board row exists\n"))) != 0,
+      "fix4: leading-zero lesson L-0101 refused (OPS-CONDENSE r7)")
+    board_2applied = w("LESSONS-2APPLIED.md",
+                       "| L-101 | check the board row exists | Applied-by: banana | Applied-by: lead |\n")
+    t(run(cmd_condense, dict(kbase, record=w("kr7f.md", good_k),
+                             **{"lessons-board": board_2applied})) != 0,
+      "fix4: board row with two Applied-by cells refused (OPS-CONDENSE r7)")
+    for label, extra in (("heading", "# L-101 contradictory heading row\n"),
+                         ("bold", "**L-101** contradictory bold row\n")):
+        board_hb = w(f"LESSONS-{label}.md",
+                     "| L-101 | check the board row exists | Applied-by: IMG-FIND |\n" + extra)
+        t(run(cmd_condense, dict(kbase, record=w("kr7g.md", good_k),
+                                 **{"lessons-board": board_hb})) != 0,
+          f"fix4: {label} duplicate board row refused (OPS-CONDENSE r7)")
+    self_wrong = inst_file("cself9", "COND-999", type_id="OPS-CONDENSE",
+                           lifecycle="CLAIMED",
+                           target_files=["plans/job_instances/FIX-1.md", board, std])
+    t(run(cmd_condense, dict(kbase, record=w("kr7h.md", good_k),
+                             **{"instance-file": self_wrong})) != 0,
+      "fix4: instance-file COND-999 against instance COND-1 refused (OPS-CONDENSE r7)")
+    t(run(cmd_note, dict(knbase, record=w("COND-1-submit.md", ksubmit),
+                         **{"instance-file": self_wrong})) != 0,
+      "fix4: submit COND-1 beside instance-file COND-999 refused (OPS-CONDENSE r7)")
+    self_bare = inst_file("cself10", "COND-1", type_id="OPS-CONDENSE",
+                          lifecycle="CLAIMED",
+                          target_files=["LESSONS.md", "STANDARDS.json",
+                                        "plans/job_instances/FIX-1.md"])
+    t(run(cmd_condense, dict(kbase, record=w("kr7i.md", good_k),
+                             **{"instance-file": self_bare})) != 0,
+      "fix4: bare lessons.md/standards.json target suffix refused (OPS-CONDENSE r7)")
+    w("cinst/ZZZ.md", "---\n" + yaml.safe_dump(
+        {"instance_id": "FIX-ZZZ", "type_id": "IMG-FIND", "lifecycle": "CLAIMABLE",
+         "owner": "builder", "parent_instance": "COND-1", "type_version": 3,
+         "objective": "fix image find lesson class",
+         "source": ["plans/hq/plan/COND-1-condense.md"],
+         "target_files": ["plans/job_instances/FIX-ZZZ.md"]}) + "---\nbody\n")
+    t(run(cmd_condense, dict(kbase, record=w("kr7j.md", good_k +
+        "type-fix: IMG-FIND instance=FIX-ZZZ owner=builder\n"))) != 0,
+      "fix4: fix instance file ZZZ.md unbound to id refused (OPS-CONDENSE r7)")
+    os.remove(os.path.join(d, "cinst/ZZZ.md"))
+    inst_file("cinst", "FIX-BANANA", type_id="IMG-FIND", lifecycle="CLAIMABLE",
+              owner="builder", parent_instance="COND-1", type_version=3,
+              objective="alpha beta gamma", source=["banana"],
+              target_files=["banana"], claimed_at="2020-01-01T00:00:00")
+    t(run(cmd_condense, dict(kbase, record=w("kr7k.md", good_k +
+        "type-fix: IMG-FIND instance=FIX-BANANA owner=builder\n"))) != 0,
+      "fix4: fix banana source/target claimed_at 2020 refused (OPS-CONDENSE r7)")
+    os.remove(os.path.join(d, "cinst/FIX-BANANA.md"))
+    for label, body in (("colon-form", ksubmit.replace("=", ": ")),
+                        ("spaced-form", ksubmit.replace("=", " = "))):
+        t(run(cmd_note, dict(knbase, record=w("COND-1-submit.md", body))) != 0,
+          f"fix4: condense submit {label} refused, equals only (OPS-CONDENSE r7)")
     # note
     t(run(cmd_note, {"record": w("n.md", "OPS-X-1 done builder 10\n"),
                      "instance": "OPS-X-1", "contains": "builder"}) == 0, "note good")

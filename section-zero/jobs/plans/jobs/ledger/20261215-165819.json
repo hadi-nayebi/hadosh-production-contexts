@@ -1,0 +1,159 @@
+[
+ {
+  "job_id": "TLDR-1645w4b",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1645w4b.md",
+   "core/jobs/ops_checks.py",
+   "job_types/_claims/locks/OPS-CONDENSE.fix.v6.lock",
+   "job_types/_writer/specs_ravi_ops-condense_tldr1645_fix.json",
+   "job_types/ops/OPS-CONDENSE.md",
+   "jobs/ctx/TLDR-1645w4b.md"
+  ],
+  "deletes": [],
+  "lines_added": 493,
+  "lines_removed": 53,
+  "beat_bytes": {
+   "TLDR-1645w4b.md": [
+    0,
+    262
+   ]
+  },
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "fix/done: OPS-CONDENSE v7 per Noema r7 exact ruling grammar, word-sequence carried-by, hyphen-safe lessons, board duplicates, instance/target/fix binding",
+  "enqueued_at": 1797371695.5917785
+ },
+ {
+  "job_id": "TLDR-1645w6b",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1645w6b.md",
+   "core/jobs/asset_checks.py",
+   "job_types/_claims/locks/IMG-GENERATE.fix.v13.lock",
+   "job_types/_writer/specs_ravi_img-generate_tldr1645_fix.json",
+   "job_types/asset/IMG-GENERATE.md",
+   "jobs/ctx/TLDR-1645w6b.md"
+  ],
+  "deletes": [],
+  "lines_added": 213,
+  "lines_removed": 25,
+  "beat_bytes": {
+   "TLDR-1645w6b.md": [
+    0,
+    281
+   ]
+  },
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "IMG-GENERATE v14 owner fix r10: png/webp EXIF + pHYs dims, key forms + verdict/lifecycle FAILED, negated result, stable_prompt_sha pin, asset_id=row id, seal=submit note; selftest 389/389",
+  "enqueued_at": 1797371741.5626357
+ },
+ {
+  "job_id": "TLDR-1645w5a",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1645w5a.md",
+   "core/jobs/pdf_checks.py",
+   "core/jobs/stamp_check.py",
+   "job_types/_claims/locks/PDF-FINAL100.fix.v9.lock",
+   "job_types/_writer/specs_ravi_pdffinal100_tldr1645_fix.json",
+   "job_types/pdf/PDF-FINAL100.md",
+   "jobs/ctx/TLDR-1645w5a.md"
+  ],
+  "deletes": [],
+  "lines_added": 466,
+  "lines_removed": 56,
+  "beat_bytes": {
+   "TLDR-1645w5a.md": [
+    0,
+    252
+   ]
+  },
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "PDF-FINAL100 v10 fix r8 strict keys future append-only pack-name scene-ids note trailer",
+  "enqueued_at": 1797371797.4850397
+ },
+ {
+  "job_id": "TLDR-1645w7a",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1645w7a.md",
+   "core/jobs/review_checks.py",
+   "job_types/_claims/locks/REV-FRAME-PROOF.fix.v4.lock",
+   "job_types/_writer/specs_ravi_rev-frame-proof_tldr1645_fix.json",
+   "job_types/review/REV-FRAME-PROOF.md",
+   "jobs/ctx/TLDR-1645w7a.md"
+  ],
+  "deletes": [],
+  "lines_added": 459,
+  "lines_removed": 57,
+  "beat_bytes": {
+   "TLDR-1645w7a.md": [
+    0,
+    245
+   ]
+  },
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "REV-FRAME-PROOF v5 owner fix r4: strict proof/note, strict standards JSON, opaque frame, normalized identity, exact extract argv and filenames",
+  "enqueued_at": 1797371802.5476084
+ },
+ {
+  "job_id": "FIX-1657h",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1657h.md",
+   "core/jobs/asset_checks.py",
+   "job_types/_claims/locks/BL-LIGHT-CAMERA.fix.v8.lock",
+   "job_types/_writer/specs_ravi_bllight_fix1646h_r9.json",
+   "job_types/asset/BL-LIGHT-CAMERA.md",
+   "jobs/ctx/FIX-1657h.md"
+  ],
+  "deletes": [],
+  "lines_added": 137,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "FIX-1657h.md": [
+    0,
+    416
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "BL-LIGHT-CAMERA v9 r9 flow-mapping + note FAILED keys",
+  "enqueued_at": 1797371837.9718385
+ },
+ {
+  "job_id": "TLDR-1645w4c",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1645w4c.md",
+   "core/jobs/ops_checks.py",
+   "job_types/_claims/locks/OPS-QUEUE-REPAIR.fix.v5.lock",
+   "job_types/_writer/specs_ravi_ops-queue-repair_tldr1645_fix.json",
+   "job_types/ops/OPS-QUEUE-REPAIR.md",
+   "jobs/ctx/TLDR-1645w4c.md"
+  ],
+  "deletes": [],
+  "lines_added": 106,
+  "lines_removed": 12,
+  "beat_bytes": {
+   "TLDR-1645w4c.md": [
+    0,
+    301
+   ]
+  },
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "fix/done: OPS-QUEUE-REPAIR v6 per Noema r7 strict record/note keys, strict YAML, type-exact diff, held_on/held_since, terminal cycle, strict orphan, evidence-ref length",
+  "enqueued_at": 1797371850.6706235
+ }
+]

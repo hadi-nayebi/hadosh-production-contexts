@@ -615,21 +615,22 @@ def _key_lines(path):
     column-0 lowercase parser). Returns [(key_casefold, raw_key, value)]."""
     out = []
     for line in open(path, encoding="utf-8"):
-        # IMG-GENERATE r10: flow mapping {score: 7, result: FAILED} and
-        # {model: other, seed_or_id: 999} beside honest lines passed.
-        fm = re.match(r"^\s*(?:[-*+]\s+)?\{(.*)\}\s*$", line)
-        if fm:
-            for pair in fm.group(1).split(","):
-                pm = re.match(r"\s*[\"']?([A-Za-z_][\w-]*)[\"']?\s*[:=]\s*(.*?)\s*$", pair)
-                if pm:
-                    out.append((_fold_key(pm.group(1)), pm.group(1),
-                                pm.group(2).strip().strip("*").strip().strip("\"'").strip()))
-            continue
         m = (_KEY_LINE.match(line) or _KEY_LINE_BOLD_SEP.match(line)
              or _KEY_LINE_TABLE.match(line) or _KEY_LINE_TABLE_BARE.match(line))
         if m and not re.fullmatch(r"[-: ]+", m.group(2) or ""):
             out.append((_fold_key(m.group(1)), m.group(1),
                         m.group(2).strip().strip("*").strip().strip("\"'").strip()))
+        # IMG-GENERATE r10 / BL-LIGHT-CAMERA r9: flow-mapping keys are
+        # real YAML keys -- {score: 10} top level, review: {score: 10}
+        # under a key and {lens_mm: 999} beside the honest lens all
+        # passed duplicate/forbidden scans. Emit every key inside a
+        # {...} flow mapping on the line as a key line too.
+        if "{" in line:
+            for pm in re.finditer(
+                    r"[{,]\s*[\"']?([A-Za-z_][\w-]*)[\"']?\s*[:=]\s*([^,}]*)",
+                    line[line.index("{"):]):
+                out.append((_fold_key(pm.group(1)), pm.group(1),
+                            pm.group(2).strip().strip("*").strip().strip("\"'").strip()))
     return out
 
 def _dup_key(path):
@@ -1442,6 +1443,36 @@ def selftest_fixd(t, d):
     open(c, "w").write(good)
     t(candidates(c, 3, "https://d.example.org/4")[0],
       "r8: honest candidates still accepted (AUD-SFX-FIND r8)")
+    # r8: heading bound-key lines and maker status/verdict in provenance
+    pv8 = os.path.join(d, "pv8.yaml")
+    _pv8 = ("source_url: https://a.example.org/1\nasset_id: sfx1\n"
+            f"sfx_sha: {real}\n")
+    open(pv8, "w").write(_pv8)
+    t(record_sha_full(pv8, "sfx_sha", img,
+                      ["status", "result", "reviewer_verdict", "score"])[0],
+      "r8: honest provenance accepted record-sha-full --forbid (AUD-SFX-FIND r8)")
+    for extra, label in [("# source_url: https://evil.example.org/9\n", "heading source_url"),
+                         ("# asset_id: wrong\n", "heading asset_id"),
+                         ("status: FAILED\n", "status FAILED in provenance"),
+                         ("reviewer_verdict: approved\n", "reviewer_verdict in provenance"),
+                         ("result: done\n", "result in provenance"),
+                         ("score: 10\n", "score in provenance")]:
+        open(pv8, "w").write(_pv8 + extra)
+        t(not record_sha_full(pv8, "sfx_sha", img,
+                              ["status", "result", "reviewer_verdict", "score"])[0],
+          f"r8: {label} refused record-sha-full (AUD-SFX-FIND r8)")
+    nt8 = os.path.join(d, "nt8.md")
+    _nt8 = "instance: I-1\nasset: sfx1\nresult: sfx found and trimmed ok\n"
+    open(nt8, "w").write(_nt8)
+    t(note(nt8, "I-1", ["asset", "result"], [("result", 3)],
+           [("asset", "sfx1")], no_failed=True)[0],
+      "r8: honest sfx note accepted (AUD-SFX-FIND r8)")
+    for extra, label in [("# result: FAILED nothing found\n", "heading result FAILED"),
+                         ("# asset: wrong\n", "heading asset wrong")]:
+        open(nt8, "w").write(_nt8 + extra)
+        t(not note(nt8, "I-1", ["asset", "result"], [("result", 3)],
+                   [("asset", "sfx1")], no_failed=True)[0],
+          f"r8: note {label} refused (AUD-SFX-FIND r8)")
     open(c, "w").write(good)
     t(not frame_check(640, 360, 1920, 1080)[0], "w7: 640x360 frame below 1920x1080 image_min_px refused before claim (IMG-FIND r8 d1/d2)")
     t(frame_check(1920, 1080, 1920, 1080)[0], "w7: frame at image_min_px accepted")
@@ -2316,6 +2347,35 @@ def selftest():
     t(not plan_row(prov, planf, "r1", "p1.1", "IMG-GENERATE", content_words="red barn",
                    plan_sha=psha, asset_id="r1")[0],
       "r10: provenance asset_id banana vs plan row r1 refused (IMG-GENERATE r10)")
+    # BL-LIGHT-CAMERA r9 plants: flow-mapping score/lens and
+    # verdict/state/lifecycle FAILED beside honest bound lines.
+    _blrec = os.path.join(d, "bl.yaml")
+    _blhonest = "lens_mm: 35\ncamera: Cam\n"
+    open(_blrec, "w").write(_blhonest)
+    t(_dup_key(_blrec) is None and _forbidden_key(_blrec, ["score", "critique"]) is None,
+      "r9: honest light record accepted (BL-LIGHT-CAMERA r9)")
+    for extra, label in [("review: {score: 10}\n", "flow review {score}"),
+                         ("{score: 10}\n", "top-level flow {score}"),
+                         ("{lens_mm: 999}\n", "flow {lens_mm} duplicate"),
+                         ("review: {lens_mm: 999}\n", "flow review {lens_mm} duplicate")]:
+        open(_blrec, "w").write(_blhonest + extra)
+        t(_dup_key(_blrec) is not None
+          or _forbidden_key(_blrec, ["score", "critique"]) is not None,
+          f"r9: {label} refused in record scan (BL-LIGHT-CAMERA r9)")
+    _blnote = os.path.join(d, "bl-note.md")
+    _bln = "instance: I-1\nasset: A1\nresult: lit scene done ok\nnext: ASSET-REGISTER\n"
+    open(_blnote, "w").write(_bln)
+    _blkw = dict(words=[("result", 3)], no_failed=True,
+                 forbid=["score", "critique", "status"])
+    t(note(_blnote, "I-1", ["asset", "result", "next"], **_blkw)[0],
+      "r9: honest light submit note accepted (BL-LIGHT-CAMERA r9)")
+    for extra, label in [("verdict: FAILED\n", "verdict FAILED"),
+                         ("state: FAILED\n", "state FAILED"),
+                         ("lifecycle: FAILED\n", "lifecycle FAILED"),
+                         ("review: {score: 10}\n", "flow review {score} in note")]:
+        open(_blnote, "w").write(_bln + extra)
+        t(not note(_blnote, "I-1", ["asset", "result", "next"], **_blkw)[0],
+          f"r9: note {label} refused (BL-LIGHT-CAMERA r9)")
     selftest_fixd(t, d)
     # Ravi AUD-VOICE-TAKE r4: repeated --numeric / --pattern flags must all apply
     rv = os.path.join(d, "take.rec")

@@ -28,7 +28,7 @@ count, the threshold or the maker list after the fact.
   review_checks.py schema-note <note> <diagnosis-file>
   review_checks.py --selftest   planted good/bad cases (Noema REV-* r1+r2 fakes)
 """
-import json, os, re, shlex, subprocess, sys, tempfile
+import json, os, re, shlex, subprocess, sys, tempfile, unicodedata
 
 def catalog_ids(root):
     # id -> catalog group, so a fix type can be refused by group (Noema r2:
@@ -63,6 +63,33 @@ def one(ls, key, want=None):
 
 def words(s):
     return len(set(re.findall(r"[A-Za-z0-9]+", s.lower())))
+
+def _norm_id(x):
+    """Identity compare folding case and format/zero-width characters
+    (REV-FRAME-PROOF r4 / REV-CUT-CHECK r5: reviewer run-m plus a
+    zero-width space sealed against maker run-m)."""
+    return "".join(c for c in str(x or "")
+                   if unicodedata.category(c) != "Cf").strip().casefold()
+
+_POSITIVE = (r"(?:done|submitted|complete|completed|ok|okay|pass|passed|"
+             r"success|successful|accepted|approved|proven|proved|checked|"
+             r"compared|verified|named|recorded|sealed|delivered|ready|"
+             r"matches|matched|change|gaps|parity|below-cut|at-parity)")
+def _result_error(val):
+    """Negation-aware positive result gate for submit notes
+    (REV-FRAME-PROOF r4 / REV-CUT-CHECK r5: result FAILED, negated and
+    banana results sealed beside an honest verdict)."""
+    v = str(val or "")
+    if re.search(r"(?i)\b(failed|fail|failure|failing|error|blocked|"
+                 r"unsuccessful|nothing)\b", v):
+        return f"result {v!r} reports failure on a submit note"
+    if re.search(r"(?i)\b(not|no|never|without|isn'?t|wasn'?t|aren'?t|"
+                 r"weren'?t|hasn'?t|haven'?t|didn'?t|doesn'?t|don'?t|"
+                 r"cannot|can'?t)\s+(?:\w+\s+)?" + _POSITIVE + r"\b", v):
+        return f"result {v!r} is a negated result on a submit note"
+    if not re.search(r"(?i)\b" + _POSITIVE + r"\b", v):
+        return f"result {v!r} is not a positive result line"
+    return None
 
 def catalog_meta(root):
     """id -> {group, kind, lane} from type front matter (REV-CUT-CHECK r4:
@@ -144,14 +171,36 @@ def cut_note(note, verdict_file):
     res = fields(nls, "result")
     if res and words(res[0]) < 3:
         return False, "note result under 3 distinct words"
-    return True, "note verdict/gaps/score_cap equal the verdict file"
+    # r5: result FAILED / negated / banana sealed; the note command
+    # also gains --no-failed, and cut-note itself gates the result.
+    if res:
+        if e := _result_error(res[0]):
+            return False, e
+    return True, "note verdict/gaps/score_cap equal the verdict file, positive result"
 
 def frame_note(note, proof_file):
     nls, pls = _note_fields(note), _note_fields(proof_file)
     if nls is None or pls is None:
         return False, "missing note or proof file"
+    # r4: frame-note had no strict format — heading verdict change,
+    # table ssim, checkbox/plain status FAILED, heading asset_id and
+    # FAILED/negated/banana results all sealed. Known keys only, exact
+    # column-0 form (the cut-note format), positive result gate.
+    for l in nls:
+        if l.strip() and not re.match(
+                r"^(instance|asset_id|verdict|ssim|result): \S.*$", l):
+            return False, f"unknown/indented/contradictory note line: {l!r}"
+    for key in ("instance", "asset_id", "result"):
+        if len(fields(nls, key)) > 1:
+            return False, f"duplicate note key {key}"
     for ls, key in ((nls, "verdict"), (nls, "ssim"), (pls, "verdict"), (pls, "ssim")):
         if e := one(ls, key):
+            return False, e
+    if fields(nls, "asset_id") and fields(pls, "asset_id") and \
+            fields(nls, "asset_id")[0] != fields(pls, "asset_id")[0]:
+        return False, "note asset_id != proof asset_id"
+    if fields(nls, "result"):
+        if e := _result_error(fields(nls, "result")[0]):
             return False, e
     if fields(nls, "verdict")[0] != fields(pls, "verdict")[0]:
         return False, "note verdict != proof verdict"
@@ -160,7 +209,7 @@ def frame_note(note, proof_file):
             return False, "note ssim != proof ssim"
     except ValueError:
         return False, "note/proof ssim not numeric"
-    return True, "note verdict/ssim equal the proof"
+    return True, "note verdict/ssim equal the proof, strict known keys, positive result"
 
 def row_note(note, verdict_file):
     nls, vls = _note_fields(note), _note_fields(verdict_file)
@@ -270,25 +319,108 @@ def schema_note(note, diagnosis):
         return False, f"note verdict {fields(nls, 'verdict')[0]!r} != diagnosis verdict {fields(dls, 'verdict')[0]!r}"
     return True, "note verdict equals diagnosis verdict"
 
-def _producer_ok(instances_dir, iid, unit, beats=None):
-    """Reference/PDF producer instance DONE, same unit, covering the span
-    (REV-CUT-CHECK r4: producer pins were read by no command)."""
+def _strict_fm(text):
+    """Front matter as a strict YAML mapping: duplicate keys at any
+    level refuse in block, flow and quoted spellings (REV-CUT-CHECK
+    r5). Returns (dict, error)."""
+    m = re.match(r"^---\n(.*?)\n---", text or "", re.S)
+    if not m:
+        return None, "no front matter"
+    try:
+        import yaml
+    except Exception as e:
+        return None, f"yaml unavailable: {e}"
+    dupes = []
+    def walk(node):
+        if isinstance(node, yaml.MappingNode):
+            seen = set()
+            for k, v in node.value:
+                kv = getattr(k, "value", None)
+                if kv in seen:
+                    dupes.append(kv)
+                seen.add(kv)
+                walk(k); walk(v)
+        elif isinstance(node, yaml.SequenceNode):
+            for v in node.value:
+                walk(v)
+    try:
+        node = yaml.compose(m.group(1))
+        if node is not None:
+            walk(node)
+        fm = yaml.safe_load(m.group(1)) or {}
+    except Exception as e:
+        return None, f"front matter unparseable: {e}"
+    if dupes:
+        return None, f"duplicate front-matter keys {dupes}"
+    if not isinstance(fm, dict):
+        return None, "front matter is not a mapping"
+    return fm, None
+
+def _structured_beats(fm):
+    """Beat ids from structured front-matter fields only — resolve
+    beat_ids/beats, top-level beat_ids/beats/span_beats, scope.beat —
+    never a body/prose mention (r5: an OPS-COMMS producer whose body
+    said it does NOT cover b1/b2 sealed by regex mention)."""
+    out = []
+    def add(v):
+        if isinstance(v, (list, tuple)):
+            for x in v: add(x)
+        elif v is not None and str(v).strip():
+            out.extend(t for t in re.split(r"[,\s]+", str(v).strip()) if t)
+    res = fm.get("resolve") if isinstance(fm.get("resolve"), dict) else {}
+    for src in (res, fm):
+        for k in ("beat_ids", "beats", "span_beats"):
+            if k in src: add(src[k])
+    scope = fm.get("scope") if isinstance(fm.get("scope"), dict) else {}
+    if scope.get("beat"): add(scope["beat"])
+    return out
+
+def _producer_ok(instances_dir, iid, unit, beats=None, catalog=None,
+                 want_type=None):
+    """Reference/PDF producer instance strictly DONE, same unit,
+    covering the span (REV-CUT-CHECK r4 pins read by no command; r5:
+    SUBMITTED/IN_REVIEW producers, duplicate lifecycle/scope keys in
+    block/flow/quoted forms, body-prose scope/beat mentions and an
+    ops-type producer all sealed by whole-file regex). Front matter
+    parses strictly, exactly one lifecycle DONE, exactly one scope
+    with one unit, producer type checked, span coverage from a
+    structured field."""
     p = os.path.join(instances_dir or "", f"{iid}.md")
     if not iid or not os.path.isfile(p):
         return f"producer instance {iid!r} not in registry {instances_dir!r}"
     text = open(p, encoding="utf-8", errors="replace").read()
-    life = re.search(r"^lifecycle:\s*\"?([A-Z_]+)", text, re.M)
-    if not life or life.group(1) not in ("DONE", "SUBMITTED", "IN_REVIEW", "CONDENSED"):
-        return f"producer {iid} lifecycle {life.group(1) if life else None!r} is not DONE/sealed"
-    if unit:
-        m = re.search(r"scope:\s*\{[^}]*unit:\s*\"?([^\",}]+)", text)
-        if not m or m.group(1).strip() != str(unit):
-            return f"producer {iid} scope.unit {m.group(1).strip() if m else None!r} != {unit!r}"
+    fm, err = _strict_fm(text)
+    if err:
+        return f"producer {iid} {err}"
+    if fm.get("instance_id") not in (None, iid):
+        return f"producer {iid} instance_id {fm.get('instance_id')!r} != {iid!r}"
+    if fm.get("lifecycle") != "DONE":
+        return (f"producer {iid} lifecycle {fm.get('lifecycle')!r} is not "
+                "DONE only (SUBMITTED/IN_REVIEW refuse)")
+    ptype = fm.get("type_id")
+    if not ptype or not isinstance(ptype, str):
+        return f"producer {iid} carries no type_id (producer type unchecked)"
+    if want_type and ptype != want_type:
+        return f"producer {iid} type {ptype!r} != {want_type!r}"
+    if catalog is not None:
+        info = catalog.get(ptype) if isinstance(catalog, dict) else None
+        group = info.get("group") if isinstance(info, dict) else info
+        if group is None:
+            return f"producer {iid} type {ptype!r} not in catalog"
+        if group in ("review", "ops", "system"):
+            return (f"producer {iid} type {ptype} is in catalog group "
+                    f"{group}, not a producing type")
+    scope = fm.get("scope")
+    if not isinstance(scope, dict):
+        return f"producer {iid} scope is not a structured mapping"
+    if unit and str(scope.get("unit") or "") != str(unit):
+        return f"producer {iid} scope.unit {scope.get('unit')!r} != {unit!r}"
     if beats:
-        missing = [b for b in beats
-                   if not re.search(rf"(?<![A-Za-z0-9._-]){re.escape(b)}(?![A-Za-z0-9._-])", text)]
+        covered = _structured_beats(fm)
+        missing = [b for b in beats if b not in covered]
         if missing:
-            return f"producer {iid} does not cover span beats {missing}"
+            return (f"producer {iid} structured beat_ids {covered} do not "
+                    f"cover span beats {missing} (prose mentions never cover)")
     return None
 
 def cut_check(path, sha, ref_sha, beats, catalog, score_cap, reviewer, makers,
@@ -318,14 +450,16 @@ def cut_check(path, sha, ref_sha, beats, catalog, score_cap, reviewer, makers,
         except (TypeError, ValueError):
             return False, f"{label} pin {dur!r} is not a number"
     if reference_producer or pdf_producer or instances_dir:
-        for label, iid, cover in (("reference_producer", reference_producer, beats),
-                                  ("pdf_producer", pdf_producer, None)):
-            if e := _producer_ok(instances_dir, iid, unit, cover):
+        for label, iid, cover, want in (
+                ("reference_producer", reference_producer, beats, None),
+                ("pdf_producer", pdf_producer, None, "UNIT-PDF")):
+            if e := _producer_ok(instances_dir, iid, unit, cover,
+                                 catalog=catalog, want_type=want):
                 return False, f"{label}: {e}"
     for key, want in (("sha", sha), ("reference_sha", ref_sha), ("reviewer_run", reviewer)):
         if e := one(ls, key, want):
             return False, e
-    if str(reviewer).strip().casefold() in {str(m).strip().casefold() for m in makers}:
+    if _norm_id(reviewer) in {_norm_id(m) for m in makers}:
         return False, f"reviewer_run {reviewer} is a maker on this stretch (normalized compare)"
     if e := one(ls, "verdict"):
         return False, e
@@ -465,7 +599,18 @@ def gate_build(tool, gate, bad_case, good_case, bad_cmd, good_cmd, gate_msg,
     return True, f"gate {gate}: selftest {ok}/{total}, bad refused with gate message, good passes"
 
 def _visual_std(path):
-    d = json.load(open(path)); d = d.get("standards", d) if isinstance(d, dict) else {}
+    # r4: duplicate JSON keys (nested, top-level standards) sealed
+    # last-wins, lowering the bound bar; duplicate list-form key
+    # entries did the same. Strict parser refuses both.
+    def no_dupes(pairs):
+        out = {}
+        for k, val in pairs:
+            if k in out:
+                raise ValueError(f"duplicate JSON key {k!r} in standards")
+            out[k] = val
+        return out
+    d = json.load(open(path), object_pairs_hook=no_dupes)
+    d = d.get("standards", d) if isinstance(d, dict) else {}
     v = d.get("visual") if isinstance(d, dict) else None
     out = {}
     if isinstance(v, dict):
@@ -473,6 +618,9 @@ def _visual_std(path):
     elif isinstance(v, list):
         for x in v:
             if isinstance(x, dict) and x.get("key"):
+                if x["key"] in out:
+                    raise ValueError(
+                        f"duplicate list-form standards key {x['key']!r}")
                 out[x["key"]] = x.get("value")
     return out
 
@@ -482,12 +630,22 @@ def frame_proof(path, asset_id, panel_cite, frame_at_s, threshold, panel_min,
     ls = lines(path)
     if ls is None:
         return False, f"missing {path}"
+    # r4: proof was not strict-format — heading/table/checkbox/bold/
+    # blockquote/equals/quoted/indented/hyphenated duplicate bound keys,
+    # status FAILED, extra banana/winner keys and FAILED prose sealed
+    # beside verdict pass. Exact known key set, column-0 only.
+    for l in ls:
+        if l.strip() and not re.match(
+                r"^(asset_id|panel_cite|panel_score|threshold|ssim|"
+                r"reviewer_run|maker_run|frame_at_s|clip_sha|ref_sha|"
+                r"extract_cmd|verdict): \S.*$|^defect: \S.*$", l):
+            return False, f"unknown/indented/contradictory proof line: {l!r}"
     for key, want in (("asset_id", asset_id), ("panel_cite", panel_cite),
                       ("reviewer_run", reviewer), ("maker_run", maker)):
         if e := one(ls, key, want):
             return False, e
-    if reviewer == maker:
-        return False, "reviewer_run equals maker_run"
+    if _norm_id(reviewer) == _norm_id(maker):
+        return False, "reviewer_run equals maker_run (normalized compare)"
     for key in ("frame_at_s", "clip_sha", "ref_sha", "threshold", "ssim",
                 "panel_score", "extract_cmd", "verdict"):
         if e := one(ls, key):
@@ -523,6 +681,8 @@ def frame_proof(path, asset_id, panel_cite, frame_at_s, threshold, panel_min,
                 continue
             if vs.get(key) is None:
                 return False, f"standard_missing: visual {key} absent — job must STOP"
+            if isinstance(vs[key], bool) or not isinstance(vs[key], (int, float)):
+                return False, f"visual {key} standard {vs[key]!r} is not a number (boolean refused, r4)"
             if abs(float(vs[key]) - pin) > 1e-9:
                 return False, f"{key} pin {pin} != standards.visual.{key} {vs[key]}"
     for key in ("clip_sha", "ref_sha"):
@@ -544,6 +704,15 @@ def frame_proof(path, asset_id, panel_cite, frame_at_s, threshold, panel_min,
             return False, f"extract_cmd argv[0] {toks[:1]} is not an extraction command (ffmpeg/cp)"
         if frame is not None and (not toks or toks[-1] != frame):
             return False, f"extract_cmd output token {toks[-1:] } != frame_file {frame}"
+        # r4: a second -i reference input or second -ss sealed; only
+        # the first of each was parsed. Exact argv: at most one each,
+        # clip_file named once, reference still never an input.
+        if toks.count("-i") > 1 or toks.count("-ss") > 1:
+            return False, "extract_cmd carries a second -i input or second -ss (exact argv refused)"
+        if toks.count(clip_file) != 1:
+            return False, "extract_cmd does not name clip_file exactly once"
+        if ref_still is not None and ref_still in toks:
+            return False, "extract_cmd names the reference still as an input"
         if kind == "clip":
             if os.path.basename(toks[0]) != "ffmpeg":
                 return False, "clip extract_cmd is not ffmpeg"
@@ -560,11 +729,16 @@ def frame_proof(path, asset_id, panel_cite, frame_at_s, threshold, panel_min,
                 return False, "still extract_cmd claims a clip extraction (-ss nonzero)"
     # r3: proof/frame filename clip_sha12 segment bound to recorded clip_sha
     clip_sha = fields(ls, "clip_sha")[0]
-    for label, pth, prefix in (("proof", path, "frame_proof_"), ("frame", frame, "frame_")):
-        if pth and os.path.basename(pth).startswith(prefix):
-            if clip_sha[:12] not in os.path.basename(pth):
-                return False, (f"{label} filename {os.path.basename(pth)} does not carry "
-                               f"clip_sha12 {clip_sha[:12]} (named for another clip)")
+    # r4: non-prefixed names (banana.md/png) skipped the sha12 check and
+    # sha12 buried as a substring sealed. Exact patterns, sha12 as its
+    # own segment, refused otherwise — never skipped.
+    for label, pth, pat in (
+            ("proof", path, rf"frame_proof_{re.escape(str(asset_id))}_{clip_sha[:12]}\.md"),
+            ("frame", frame, rf"frame_{re.escape(str(asset_id))}_{clip_sha[:12]}\.png")):
+        if pth and not re.fullmatch(pat, os.path.basename(pth)):
+            return False, (f"{label} filename {os.path.basename(pth)} does not match "
+                           f"the exact {label} pattern with clip_sha12 "
+                           f"{clip_sha[:12]} as its own segment")
     if frame is not None and ref_still is not None:
         # Noema r2: recorded ssim was never compared with the measured one.
         got = measured_ssim(frame, ref_still)
@@ -731,7 +905,8 @@ def selftest():
         for grp, tid in (("asset", "VID-BLENDER-RENDER"), ("asset", "BL-LIGHT-CAMERA"),
                          ("json", "UNIT-JSON"), ("ops", "OPS-COMMS"),
                          ("review", "REV-ROW"), ("review", "REV-SAMPLE"),
-                         ("ops", "OPS-TLDR"), ("system", "SYS-LENS")):
+                         ("ops", "OPS-TLDR"), ("system", "SYS-LENS"),
+                         ("asset", "VID-EDIT"), ("pdf", "UNIT-PDF")):
             os.makedirs(os.path.join(cat, grp), exist_ok=True)
             open(os.path.join(cat, grp, tid + ".md"), "w").write("x")
         catalog = catalog_ids(cat)
@@ -834,8 +1009,11 @@ def selftest():
         reg = os.path.join(d, "instances"); os.makedirs(reg, exist_ok=True)
         for iid, life, extra in (("REF-1", "DONE", "beats b1 b2"), ("PDF-1", "DONE", "approved"),
                                  ("REF-2", "RUNNING", "beats b1 b2")):
+            ptype = "UNIT-PDF" if iid.startswith("PDF") else "VID-EDIT"
+            beats_fm = 'resolve: {beat_ids: "b1,b2"}\n' if iid.startswith("REF") else ""
             open(os.path.join(reg, iid + ".md"), "w").write(
-                f"---\ninstance_id: {iid}\nlifecycle: {life}\nscope: {{unit: unit-07}}\n---\n{extra}\n")
+                f"---\ninstance_id: {iid}\ntype_id: {ptype}\nlifecycle: {life}\n"
+                f"scope: {{unit: unit-07}}\n{beats_fm}---\n{extra}\n")
         pargs = {**args, "reference_producer": "REF-1", "pdf_producer": "PDF-1",
                  "instances_dir": reg, "unit": "unit-07"}
         t(cut_check(good, **pargs)[0], "cut: DONE producers covering span accepted (r4)")
@@ -849,8 +1027,52 @@ def selftest():
         t(not cut_note(w("cn3.md", "verdict: below-cut\ngaps: 1\nscore_cap: 100\n"), good)[0],
           "cut-note: score_cap mismatch refused (r4)")
         t(cut_note(w("cn4.md", "verdict: below-cut\ngaps: 1\nscore_cap: 79\n"
-                               "result: below cut gaps named\n"), good)[0],
+                               "result: cut checked gaps named done\n"), good)[0],
           "cut-note: bound score_cap accepted (r4)")
+        # --- cut-check: Noema r5 fakes ---
+        t(not cut_check(good, **{**args, "reviewer": "run-m\u200b"})[0],
+          "cut: maker compare strips zero-width (r5)")
+        for res in ("FAILED nothing checked at all",
+                    "not checked not compared not done",
+                    "banana orange grape"):
+            t(not cut_note(w("cn5.md", "verdict: below-cut\ngaps: 1\n"
+                                       "score_cap: 79\n"
+                                       f"result: {res}\n"), good)[0],
+              f"cut-note: result {res!r} refused (r5)")
+        def producer(iid, fm_text, body=""):
+            open(os.path.join(reg, iid + ".md"), "w").write(
+                f"---\n{fm_text}---\n{body}")
+            return {**pargs, "reference_producer": iid}
+        ref_fm = ('instance_id: {iid}\ntype_id: VID-EDIT\nlifecycle: DONE\n'
+                  'scope: {{unit: unit-07}}\nresolve: {{beat_ids: "b1,b2"}}\n')
+        for iid, fm_text, body, label in (
+                ("REF-SUB", ref_fm.replace("DONE", "SUBMITTED"), "", "SUBMITTED producer"),
+                ("REF-INR", ref_fm.replace("DONE", "IN_REVIEW"), "", "IN_REVIEW producer"),
+                ("REF-DUP", ref_fm + "lifecycle: CANCELLED\n", "", "duplicate lifecycle"),
+                ("REF-DUPQ", ref_fm + '"lifecycle": CANCELLED\n', "", "quoted duplicate lifecycle"),
+                ("REF-DUPS", ref_fm + "scope: {unit: unit-08}\n", "", "duplicate scope"),
+                ("REF-DUPU", ref_fm.replace("{unit: unit-07}",
+                                            "{unit: unit-07, unit: unit-08}"),
+                 "", "flow duplicate unit"),
+                ("REF-OPS", ref_fm.replace("VID-EDIT", "OPS-COMMS")
+                 .replace('resolve: {{beat_ids: "b1,b2"}}\n', ""),
+                 "does NOT cover b1 or b2\n", "ops producer prose non-cover"),
+                ("REF-PROSE", ref_fm.replace('resolve: {{beat_ids: "b1,b2"}}\n', ""),
+                 "scope unit-07 beats b1 b2 covered\n", "prose-only coverage"),
+                ("REF-BODYDUP", ref_fm, "lifecycle: CANCELLED\n", None)):
+            pp = producer(iid, fm_text.replace("{iid}", iid).replace("{{","{").replace("}}","}"), body)
+            if label is None:
+                t(cut_check(good, **pp)[0],
+                  "cut: body lifecycle line is not front matter (r5)")
+            else:
+                t(not cut_check(good, **pp)[0],
+                  f"cut: {label} refused (r5)")
+        # pdf producer wrong type
+        open(os.path.join(reg, "PDF-2.md"), "w").write(
+            "---\ninstance_id: PDF-2\ntype_id: VID-EDIT\nlifecycle: DONE\n"
+            "scope: {unit: unit-07}\n---\n")
+        t(not cut_check(good, **{**pargs, "pdf_producer": "PDF-2"})[0],
+          "cut: pdf producer not UNIT-PDF refused (r5)")
         # --- gate-build: Noema r1 fake tool ---
         before = w("before.txt", "BAD input\n")
         good_in = w("good.txt", "fine input\n")
@@ -926,26 +1148,26 @@ def selftest():
                  "reviewer_run: run-r\nmaker_run: run-m\n")
         fargs = dict(asset_id="a1", panel_cite="p3.2", frame_at_s="2.5", threshold="0.6",
                      panel_min=8, reviewer="run-r", maker="run-m", catalog=catalog)
-        t(frame_proof(w("f.md", fhead + "ssim: 0.9\nverdict: pass\n"), **fargs)[0],
+        t(frame_proof(w(f"frame_proof_a1_{'a'*12}.md", fhead + "ssim: 0.9\nverdict: pass\n"), **fargs)[0],
           "frame: honest pass accepted")
-        t(not frame_proof(w("f1.md", fhead + "ssim: 999\nverdict: pass\n"), **fargs)[0],
+        t(not frame_proof(w(f"frame_proof_a1_{'a'*12}.md", fhead + "ssim: 999\nverdict: pass\n"), **fargs)[0],
           "frame: ssim 999 pass refused (Noema r1)")
-        t(not frame_proof(w("f2.md", fhead + "ssim: 0.01\nverdict: pass\n"), **fargs)[0],
+        t(not frame_proof(w(f"frame_proof_a1_{'a'*12}.md", fhead + "ssim: 0.01\nverdict: pass\n"), **fargs)[0],
           "frame: ssim 0.01 pass refused (Noema r1)")
-        t(frame_proof(w("f3.md", fhead + "ssim: 0.01\nverdict: change\n"
+        t(frame_proof(w(f"frame_proof_a1_{'a'*12}.md", fhead + "ssim: 0.01\nverdict: change\n"
                         "defect: camera wrong side entirely fix: BL-LIGHT-CAMERA\n"), **fargs)[0],
           "frame: honest change with catalog fix accepted")
-        t(not frame_proof(w("f4.md", fhead + "ssim: 0.01\nverdict: change\n"
+        t(not frame_proof(w(f"frame_proof_a1_{'a'*12}.md", fhead + "ssim: 0.01\nverdict: change\n"
                             "defect: camera wrong side entirely fix: FAKE-TYPE\n"), **fargs)[0],
           "frame: defect fix FAKE-TYPE refused")
-        t(not frame_proof(w("f5.md", fhead.replace("panel_cite: p3.2\n", "") +
+        t(not frame_proof(w(f"frame_proof_a1_{'a'*12}.md", fhead.replace("panel_cite: p3.2\n", "") +
                             "ssim: 0.9\nverdict: pass\n"), **fargs)[0],
           "frame: proof without panel cite refused")
         # --- frame-proof: Noema r2 fakes ---
-        t(not frame_proof(w("f6.md", fhead + "ssim: 0.01\nverdict: change\n"
+        t(not frame_proof(w(f"frame_proof_a1_{'a'*12}.md", fhead + "ssim: 0.01\nverdict: change\n"
                             "defect: camera wrong side entirely fix: OPS-COMMS\n"), **fargs)[0],
           "frame: defect fix OPS-COMMS refused (Noema r2)")
-        frame_png = os.path.join(d, "frame.png"); ref_png = os.path.join(d, "ref.png")
+        frame_png = os.path.join(d, f"frame_a1_{'a'*12}.png"); ref_png = os.path.join(d, "ref.png")
         clip = os.path.join(d, "clip.mp4"); open(clip, "wb").write(b"junk")
         subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i",
                         "gradients=s=320x180:c0=red:c1=blue", "-frames:v", "1",
@@ -955,14 +1177,15 @@ def selftest():
             "extract_cmd: ffmpeg -ss 2.5 -i clip -frames:v 1 frame.png",
             f"extract_cmd: ffmpeg -ss 2.5 -i {clip} -frames:v 1 {frame_png}")
         f2 = {**fargs, "frame": frame_png, "ref_still": ref_png, "clip_file": clip}
-        proof = w("f7.md", fhead2 + "ssim: 1.0\nverdict: pass\n")
+        os.makedirs(os.path.join(d, "proofdir"), exist_ok=True)
+        proof = w(f"proofdir/frame_proof_a1_{'a'*12}.md", fhead2 + "ssim: 1.0\nverdict: pass\n")
         t(frame_proof(proof, **f2)[0],
           "frame: recorded ssim equals measured, extract tokens named, accepted")
-        t(not frame_proof(w("f8.md", fhead2 + "ssim: 0.01\nverdict: change\n"
+        t(not frame_proof(w(f"frame_proof_a1_{'a'*12}.md", fhead2 + "ssim: 0.01\nverdict: change\n"
                             "defect: camera wrong side entirely fix: BL-LIGHT-CAMERA\n"),
                           **f2)[0],
           "frame: recorded ssim 0.01 vs measured 1.0 refused (Noema r2)")
-        t(not frame_proof(w("f9.md", fhead2.replace(
+        t(not frame_proof(w(f"frame_proof_a1_{'a'*12}.md", fhead2.replace(
                             f"ffmpeg -ss 2.5 -i {clip} -frames:v 1 {frame_png}",
                             "banana split sundae") + "ssim: 1.0\nverdict: pass\n"), **f2)[0],
           "frame: extract_cmd banana split sundae refused (Noema r2)")
@@ -978,7 +1201,7 @@ def selftest():
         t(frame_proof(proof, **{**f2, "standards": vstd, "producer_kind": "clip",
                                 "image_min_std": 8})[0],
           "frame: standards-bound bars accepted (r3)")
-        t(not frame_proof(w("f10.md", fhead2.replace("threshold: 0.6", "threshold: 0")
+        t(not frame_proof(w(f"frame_proof_a1_{'a'*12}.md", fhead2.replace("threshold: 0.6", "threshold: 0")
                             + "ssim: 0.01\nverdict: pass\n"),
                           **{**f2, "threshold": "0", "panel_min": 0})[0],
           "frame: zero threshold/panel_min bar refused (r3)")
@@ -988,15 +1211,15 @@ def selftest():
           "frame: zero image_min_std refused (r3)")
         echo_cmd = fhead2.replace(f"ffmpeg -ss 2.5 -i {clip} -frames:v 1 {frame_png}",
                                   f"echo {clip} 2.5 {frame_png}")
-        t(not frame_proof(w("f11.md", echo_cmd + "ssim: 1.0\nverdict: pass\n"), **f2)[0],
+        t(not frame_proof(w(f"frame_proof_a1_{'a'*12}.md", echo_cmd + "ssim: 1.0\nverdict: pass\n"), **f2)[0],
           "frame: echo extract_cmd refused (r3)")
         still_head = (fhead.replace("frame_at_s: 2.5", "frame_at_s: 0")
                       .replace("extract_cmd: ffmpeg -ss 2.5 -i clip -frames:v 1 frame.png",
                                f"extract_cmd: cp {clip} {frame_png}"))
-        t(frame_proof(w("f12.md", still_head + "ssim: 1.0\nverdict: pass\n"),
+        t(frame_proof(w(f"frame_proof_a1_{'a'*12}.md", still_head + "ssim: 1.0\nverdict: pass\n"),
                       **{**f2, "frame_at_s": "0", "producer_kind": "still"})[0],
           "frame: still producer_kind cp extract accepted (r3)")
-        t(not frame_proof(w("f13.md", fhead2 + "ssim: 1.0\nverdict: pass\n"),
+        t(not frame_proof(w(f"frame_proof_a1_{'a'*12}.md", fhead2 + "ssim: 1.0\nverdict: pass\n"),
                           **{**f2, "producer_kind": "still"})[0],
           "frame: still kind with clip extraction refused (r3)")
         t(not frame_proof(w("frame_proof_a1_000000000000.md", fhead2 + "ssim: 1.0\nverdict: pass\n"),
@@ -1005,6 +1228,72 @@ def selftest():
         t(frame_proof(w(f"frame_proof_a1_{'a' * 12}.md", fhead2 + "ssim: 1.0\nverdict: pass\n"),
                       **f2)[0],
           "frame: proof filename clip_sha12 bound accepted (r3)")
+        # --- frame-proof: Noema r4 fakes ---
+        honest_proof = fhead2 + "ssim: 1.0\nverdict: pass\n"
+        for extra in ("## verdict: change\n", "| verdict | change |\n",
+                      "- [ ] verdict: change\n", "**verdict**: change\n",
+                      "> verdict: change\n", "verdict = change\n",
+                      "'verdict': change\n", "  panel_score: 0\n",
+                      "panel-score: 0\n", "status: FAILED\n",
+                      "banana: split\n", "winner: me\n",
+                      "the frame is black and the proof FAILED\n",
+                      "## clip_sha: " + "0"*64 + "\n",
+                      "## ref_sha: " + "0"*64 + "\n"):
+            t(not frame_proof(w(f"frame_proof_a1_{'a'*12}.md",
+                                honest_proof + extra), **f2)[0],
+              f"frame: strict proof refuses extra line {extra.strip()!r} (r4)")
+        for who in ("RUN-M", "run-m\u200b", " run-m "):
+            t(not frame_proof(proof, **{**f2, "reviewer": who,
+                                        "maker": "run-m"})[0] if False else
+              not frame_proof(w(f"frame_proof_a1_{'a'*12}.md",
+                                honest_proof.replace("reviewer_run: run-r",
+                                                     f"reviewer_run: {who}")),
+                              **{**f2, "reviewer": who})[0],
+              f"frame: reviewer {who!r} is maker normalized (r4)")
+        for cmd in (f"ffmpeg -ss 2.5 -i {clip} -i {ref_png} -frames:v 1 {frame_png}",
+                    f"ffmpeg -ss 2.5 -i {clip} -ss 2.5 -frames:v 1 {frame_png}"):
+            t(not frame_proof(w(f"frame_proof_a1_{'a'*12}.md",
+                                honest_proof.replace(
+                                    f"ffmpeg -ss 2.5 -i {clip} -frames:v 1 {frame_png}",
+                                    cmd)), **f2)[0],
+              f"frame: extract second -i/-ss refused (r4): {cmd.split()[1]}")
+        t(not frame_proof(w("banana.md", honest_proof), **f2)[0],
+          "frame: proof banana.md refused, not skipped (r4)")
+        t(not frame_proof(proof, **{**f2, "frame": os.path.join(d, "banana.png")})[0],
+          "frame: frame banana.png refused, not skipped (r4)")
+        t(not frame_proof(w(f"xframe_proof_a1_{'a'*12}x.md", honest_proof), **f2)[0],
+          "frame: sha12 buried as substring refused (r4)")
+        for label, std_text in (
+                ("dup nested", '{"standards":{"visual":{"render_ref_min_ssim":0.99,"render_ref_min_ssim":0.6,"panel_min_score":8,"image_min_std":8}}}'),
+                ("dup top", '{"standards":{"visual":{"render_ref_min_ssim":0.6,"panel_min_score":8,"image_min_std":8}},"standards":{"visual":{"render_ref_min_ssim":0.6,"panel_min_score":8,"image_min_std":8}}}'),
+                ("dup list", '{"standards":{"visual":[{"key":"render_ref_min_ssim","value":0.99},{"key":"render_ref_min_ssim","value":0.6},{"key":"panel_min_score","value":8},{"key":"image_min_std","value":8}]}}'),
+                ("bool", '{"standards":{"visual":{"render_ref_min_ssim":true,"panel_min_score":8,"image_min_std":8}}}')):
+            t(not frame_proof(proof, **{**f2, "standards": w("vstd_bad.json", std_text),
+                                        "producer_kind": "clip",
+                                        "image_min_std": 8,
+                                        "threshold": "1" if label == "bool" else "0.6"})[0]
+              if label != "bool" else
+              not frame_proof(w(f"frame_proof_a1_{'a'*12}.md",
+                                honest_proof.replace("threshold: 0.6", "threshold: 1")),
+                              **{**f2, "standards": w("vstd_bad.json", std_text),
+                                 "producer_kind": "clip", "image_min_std": 8,
+                                 "threshold": "1"})[0],
+              f"frame: standards {label} refused (r4)")
+        fnote_good = ("instance: I-1\nasset_id: a1\nverdict: pass\n"
+                      "ssim: 1.0\nresult: frame proven matches panel\n")
+        t(frame_note(w("fn-good.md", fnote_good), proof)[0],
+          "frame-note: strict honest note accepted (r4)")
+        for extra in ("## verdict: change\n", "| ssim | 0.01 |\n",
+                      "- [ ] status: FAILED\n", "status: FAILED\n",
+                      "## asset_id: ZZ9\n", "banana: split\n"):
+            t(not frame_note(w("fn-bad.md", fnote_good + extra), proof)[0],
+              f"frame-note: strict refuses {extra.strip()!r} (r4)")
+        for res in ("FAILED nothing proven at all",
+                    "not proven not checked not done",
+                    "banana orange grape"):
+            t(not frame_note(w("fn-bad.md", fnote_good.replace(
+                "frame proven matches panel", res)), proof)[0],
+              f"frame-note: result {res!r} refused (r4)")
         # --- row-verdict: Noema r1 fakes ---
         rhead = ("reviewed_instance: X-1\nsubmitted_sha: " + "a"*40 + "\n"
                  "reviewer_run: run-r\nmaker_run: run-m\n")
