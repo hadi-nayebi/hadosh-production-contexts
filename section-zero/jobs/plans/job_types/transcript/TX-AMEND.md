@@ -27,7 +27,7 @@ skills_to_load: []
 standards_groups: [transcript]
 instance_fill: [objective, source, scope, target_files, target_paths]
 compartment: video
-info_flow: "standards->transcript"
+info_flow: "transcript"
 deliverables: [{name: output, prove: "check_types.py exit 0"}]
 git_schema: {}
 written_by: Noema

@@ -27,7 +27,7 @@ skills_to_load: []
 standards_groups: []
 instance_fill: [objective, source, scope, target_files, target_paths]
 compartment: video
-info_flow: "JSON->AB"
+info_flow: "A/B"
 deliverables: [{name: output, prove: "check_types.py exit 0"}]
 git_schema: {}
 written_by: Noema
