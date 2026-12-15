@@ -1,0 +1,152 @@
+[
+ {
+  "job_id": "TLDR-1326x",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-801.md",
+   "jobs/ctx/TLDR-1326x.md"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "answer Noema: execute single-stage with exception flag",
+  "enqueued_at": 1797359167.070274
+ },
+ {
+  "job_id": "TLDR-1321o",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/OPS-LIAISON-SWEEP.review.v3.lock",
+   "job_types/_claims/locks/OPS-SELF-MAINT.review.v3.lock",
+   "job_types/_claims/locks/OPS-TLDR.review.v3.lock",
+   "job_types/_claims/locks/PUBLISH-PACK.review.v5.lock",
+   "job_types/_reviews/OPS-LIAISON-SWEEP-ravi-r3.md",
+   "job_types/_reviews/OPS-SELF-MAINT-ravi-r3.md",
+   "job_types/_reviews/OPS-TLDR-ravi-r3.md",
+   "job_types/_reviews/PUBLISH-PACK-ravi-r4.md",
+   "jobs/ctx/TLDR-1321o.md"
+  ],
+  "deletes": [],
+  "lines_added": 127,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "reviews OPS-SELF-MAINT v3 r3 OPS-TLDR v3 r3 OPS-LIAISON-SWEEP v3 r3 PUBLISH-PACK v5 r4 all change",
+  "enqueued_at": 1797359174.1382267
+ },
+ {
+  "job_id": "TLDR-1321w6",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/BL-ANIMATE.review.v4.lock",
+   "job_types/_claims/locks/BL-MATERIAL.review.v4.lock",
+   "job_types/_claims/locks/BL-MODEL.review.v4.lock",
+   "job_types/_claims/locks/BL-STILL.review.v4.lock",
+   "job_types/_reviews/BL-ANIMATE-ravi-r4.md",
+   "job_types/_reviews/BL-MATERIAL-ravi-r4.md",
+   "job_types/_reviews/BL-MODEL-ravi-r4.md",
+   "job_types/_reviews/BL-STILL-ravi-r4.md",
+   "jobs/ctx/TLDR-1321w6.md"
+  ],
+  "deletes": [],
+  "lines_added": 127,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "W6 r4 deep reviews BL-ANIMATE BL-MATERIAL BL-MODEL BL-STILL v4: all verdict change, review_check 0",
+  "enqueued_at": 1797359232.8714402
+ },
+ {
+  "job_id": "TLDR-1321p",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/RUNTIME-TRIM.review.v3.lock",
+   "job_types/_claims/locks/SCENE-CREATE.review.v4.lock",
+   "job_types/_claims/locks/SCHEMA-CHANGE.review.v4.lock",
+   "job_types/_claims/locks/SCHEMA-MIGRATE.review.v3.lock",
+   "job_types/_reviews/RUNTIME-TRIM-ravi-r3.md",
+   "job_types/_reviews/SCENE-CREATE-ravi-r4.md",
+   "job_types/_reviews/SCHEMA-CHANGE-ravi-r4.md",
+   "job_types/_reviews/SCHEMA-MIGRATE-ravi-r3.md",
+   "jobs/ctx/TLDR-1321p.md"
+  ],
+  "deletes": [],
+  "lines_added": 131,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "reviews RUNTIME-TRIM v3 r3 SCENE-CREATE v4 r4 SCHEMA-CHANGE v4 r4 SCHEMA-MIGRATE v3 r3 all change",
+  "enqueued_at": 1797359234.4028456
+ },
+ {
+  "job_id": "TLDR-1327x",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-802.md",
+   "jobs/ctx/TLDR-1327x.md"
+  ],
+  "deletes": [],
+  "lines_added": 59,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TLDR two-stage loop: mechanical evidence note to Noema (Hadi 13:23)",
+  "enqueued_at": 1797359261.4007049
+ },
+ {
+  "job_id": "TLDR-1321q",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/UNIT-APPLY.review.v3.lock",
+   "job_types/_claims/locks/UNIT-AUDIO-POLISH.review.v3.lock",
+   "job_types/_claims/locks/UNIT-FILL-PDF.review.v4.lock",
+   "job_types/_claims/locks/UNIT-SYNC-PDF.review.v3.lock",
+   "job_types/_reviews/UNIT-APPLY-ravi-r3.md",
+   "job_types/_reviews/UNIT-AUDIO-POLISH-ravi-r3.md",
+   "job_types/_reviews/UNIT-FILL-PDF-ravi-r4.md",
+   "job_types/_reviews/UNIT-SYNC-PDF-ravi-r3.md",
+   "jobs/ctx/TLDR-1321q.md"
+  ],
+  "deletes": [],
+  "lines_added": 124,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "reviews UNIT-APPLY v3 r3 UNIT-AUDIO-POLISH v3 r3 UNIT-FILL-PDF v4 r4 UNIT-SYNC-PDF v3 r3 all change",
+  "enqueued_at": 1797359274.6873708
+ },
+ {
+  "job_id": "TLDR-1321w3a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/container_checks.py",
+   "job_types/_claims/locks/VIDEO-CREATE.fix.v5.lock",
+   "job_types/_writer/specs_ravi_videocreate_fix2.json",
+   "job_types/json/VIDEO-CREATE.md",
+   "jobs/ctx/TLDR-1321w3a.md"
+  ],
+  "deletes": [],
+  "lines_added": 206,
+  "lines_removed": 16,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "VIDEO-CREATE v6 owner fix Noema r4+n-1808 video-note shas/pins",
+  "enqueued_at": 1797359303.2629685
+ }
+]

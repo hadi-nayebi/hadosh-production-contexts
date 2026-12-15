@@ -36,9 +36,16 @@ Usage (paths relative to cwd; exit 0 ok · 1 finding · 2 usage/unreadable):
         resolveCompartments + compartmentsToScene must not throw. Root includes resolve relative to FILE.
   note        FILE --instance ID [--keys k1,k2] [--expect k=v,...]
         hq note non-empty, names ID, each key has a non-empty `key: value` line, expected values match.
+  video-note  FILE --instance ID --config CFG --created ROOT --reference REF --player-origin ORIGIN
+        VIDEO-CREATE submit note bound to proof (Noema r4 + n-1808): exactly one line each of
+        instance/empty_play/player/created_sha/config_sha/reference/player_origin; empty_play yes;
+        created_sha/config_sha are the full git blob sha1 of ROOT/CFG bytes; reference and
+        player_origin equal both the resolve values given and the config's top-level
+        reference/player_origin; reference is <name>@<7-64 hex>; player_origin is a strict https
+        origin (valid host labels, no empty label/trailing dot, port 1-65535, no path/query/fragment).
   selftest
 """
-import json, os, re, subprocess, sys, tempfile, shutil
+import hashlib, json, os, re, subprocess, sys, tempfile, shutil
 
 SCHEMA = 'compartments/3'
 GROUPS = ('transcript', 'audio', 'visual', 'structure')
@@ -266,6 +273,52 @@ def note(f, iid, keys=(), expect=()):
     return errs
 
 
+def _blob_sha(path):
+    data = open(path, 'rb').read()
+    return hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\0' + data).hexdigest()
+
+def _origin_ok(v):
+    m = re.fullmatch(r'https://([A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+)(?::([0-9]+))?', v or '')
+    if not m: return False
+    if any(not re.fullmatch(r'[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?', lab) for lab in m.group(1).split('.')):
+        return False
+    return m.group(2) is None or 1 <= int(m.group(2)) <= 65535
+
+def video_note(f, iid, cfgp, created, reference, player_origin):
+    # Noema VIDEO-CREATE r4/n-1808: fake created/config shas and duplicate contradictory
+    # reference/player_origin lines passed presence-only note+grep; evil origin bound to resolve
+    # only. Bind every value to the created file, the config bytes and the config pins, once each.
+    if not os.path.exists(f) or os.path.getsize(f) == 0: return [f'note {f} missing or empty']
+    t = open(f, encoding='utf-8').read(); errs = []
+    vals = {}
+    for k in ('instance', 'empty_play', 'player', 'created_sha', 'config_sha', 'reference', 'player_origin'):
+        hits = re.findall(rf'^{k}:[ \t]*(\S.*?)\s*$', t, re.M)
+        if len(hits) != 1: errs.append(f'note `{k}:` present {len(hits)} times, want exactly 1')
+        else: vals[k] = hits[0]
+    if vals.get('instance') != iid: errs.append(f"note instance {vals.get('instance')!r} != {iid!r}")
+    if vals.get('empty_play') != 'yes': errs.append(f"note empty_play {vals.get('empty_play')!r} != 'yes'")
+    if vals.get('player', '').lower() in ('', 'x', 'null', 'none', 'todo', 'tbd', '?'):
+        errs.append('note player empty/placeholder')
+    for k, path in (('created_sha', created), ('config_sha', cfgp)):
+        if not path or not os.path.isfile(path): errs.append(f'{k}: file {path!r} missing'); continue
+        want = _blob_sha(path)
+        if not re.fullmatch(r'[0-9a-f]{40}', vals.get(k, '')):
+            errs.append(f'note {k} {vals.get(k)!r} is not a full 40-hex git blob sha')
+        elif vals[k] != want:
+            errs.append(f'note {k} {vals[k]} != git blob sha of {path} {want}')
+    cfg = {}
+    try: cfg = load(cfgp)
+    except Exception as ex: errs.append(f'config unreadable: {ex}')
+    if not re.fullmatch(r'[^@\s]+@[0-9a-f]{7,64}', reference or ''):
+        errs.append(f'resolve reference {reference!r} is not <name>@<7-64 hex sha>')
+    if not _origin_ok(player_origin):
+        errs.append(f'resolve player_origin {player_origin!r} is not a strict https origin')
+    for k, want in (('reference', reference), ('player_origin', player_origin)):
+        if vals.get(k) != want: errs.append(f'note {k} {vals.get(k)!r} != resolve {want!r}')
+        if cfg.get(k) != want: errs.append(f'config {k} {cfg.get(k)!r} != resolve {want!r} (pin bound to config, not resolve alone)')
+    return errs
+
+
 def arg(a, name, default=None):
     return a[a.index(name) + 1] if name in a else default
 
@@ -342,6 +395,25 @@ def selftest():
     ok += good(note, n, 'I-1', ['player', 'sha'], ['empty_play=yes'])
     ok += bad(note, n, 'I-1', ['created_sha'])
     ok += bad(note, n, 'I-2')
+
+    # VIDEO-CREATE r4/n-1808 plants: fake shas, duplicate pins, evil origin, malformed hosts
+    cfgp = J('vcfg.json', {'root': 'r.json', 'reference': 'ref@abcdef1', 'player_origin': 'https://player.example'})
+    vn = os.path.join(d, 'vn.md')
+    def vnote(**over):
+        v = {'instance': 'I-1', 'empty_play': 'yes', 'player': 'p.js', 'created_sha': _blob_sha(os.path.join(d, 'r.json')),
+             'config_sha': _blob_sha(cfgp), 'reference': 'ref@abcdef1', 'player_origin': 'https://player.example'}
+        v.update(over); open(vn, 'w').write(''.join(f'{k}: {x}\n' for k, x in v.items())); return vn
+    A = ('I-1', cfgp, os.path.join(d, 'r.json'), 'ref@abcdef1', 'https://player.example')
+    ok += good(video_note, vnote(), *A)
+    ok += bad(video_note, vnote(created_sha='not-a-sha', config_sha='also-not'), *A)
+    ok += bad(video_note, vnote(created_sha='0' * 40), *A)
+    ok += bad(video_note, vnote(config_sha='0' * 40), *A)
+    vnote(); open(vn, 'a').write('reference: other@1234567\nplayer_origin: https://evil.example\n')
+    ok += bad(video_note, vn, *A)                                   # duplicate contradictory pins
+    ok += bad(video_note, vnote(player_origin='https://evil.example'), 'I-1', cfgp, A[2], A[3], 'https://evil.example')  # resolve+note evil, config disagrees
+    for host in ('https://a..b', 'https://player.example.', 'https://player.example:99999', 'https://-bad.example', 'https://player.example/path'):
+        cfgh = J('vcfgh.json', {'reference': 'ref@abcdef1', 'player_origin': host})
+        ok += bad(video_note, vnote(player_origin=host, config_sha=_blob_sha(cfgh)), 'I-1', cfgh, A[2], A[3], host)
     shutil.rmtree(d); print(f'container_checks selftest PASS {ok}/{ok}')
 
 
@@ -368,6 +440,8 @@ def main(a):
         elif c == 'empty-play': e = empty_play(a[1], arg(a, '--standards'), arg(a, '--player'))
         elif c == 'note': e = note(a[1], arg(a, '--instance'), [k for k in (arg(a, '--keys', '') or '').split(',') if k],
                                    [k for k in (arg(a, '--expect', '') or '').split(',') if k])
+        elif c == 'video-note': e = video_note(a[1], arg(a, '--instance'), arg(a, '--config'), arg(a, '--created'),
+                                               arg(a, '--reference'), arg(a, '--player-origin'))
         else: print(__doc__); return 2
     except (OSError, ValueError, TypeError, IndexError) as ex:
         print(f'{c}: {type(ex).__name__}: {ex}'); return 2
