@@ -3,7 +3,7 @@ type_id: LIVE-PROMOTE
 title: "Promote to live player"
 group: delivery
 subgroup: delivery
-version: 4
+version: 5
 status: draft-for-review
 kind: atomic
 children: []
@@ -28,7 +28,7 @@ standards_groups: [visual, audio, structure]
 instance_fill: [objective, source, scope, target_files, target_paths, may_create_paths, record_file, reviewed_sha, reviewed_sha_source, source_ref, live_ref, live_url, live_sha_url, promote_tool, rollback_ref, lead_inbox]
 compartment: video
 info_flow: "JSON->live"
-deliverables: [{"kind": "live_served_sha", "path": "<record_file>", "check": "test \"$(curl -fsS <live_sha_url> | tr -d '[:space:]')\" = \"<reviewed_sha>\" && curl -fsS <live_url> | grep -Fq \"<reviewed_sha>\" && python3 plans/core/jobs/asset_checks.py record-eq <record_file> --equal 'live_sha=<reviewed_sha>;live_url=<live_url>;fetched_sha=<reviewed_sha>' && python3 -c \"import re,sys,datetime; m=re.search(r'^fetched_at: (\\S+)',open('<record_file>').read(),re.M); d=datetime.datetime.fromisoformat(m.group(1).replace('Z','+00:00')); sys.exit(0 if d<=datetime.datetime.now(datetime.timezone.utc) else 1)\" && grep -Fq \"<reviewed_sha>\" <reviewed_sha_source>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require result,live_sha,live_url --equal live_sha=<reviewed_sha>,live_url=<live_url>"}]
+deliverables: [{"kind": "live_served_sha", "path": "<record_file>", "check": "test \"$(curl -fsS <live_sha_url> | tr -d '[:space:]')\" = \"<reviewed_sha>\" && curl -fsS <live_url> | grep -Fq \"<reviewed_sha>\" && python3 plans/core/jobs/asset_checks.py record-eq <record_file> --equal 'live_sha=<reviewed_sha>;live_url=<live_url>;fetched_sha=<reviewed_sha>' && python3 -c \"import re,sys,datetime; m=re.search(r'^fetched_at: (\\S+)',open('<record_file>').read(),re.M); d=datetime.datetime.fromisoformat(m.group(1).replace('Z','+00:00')); sys.exit(0 if d<=datetime.datetime.now(datetime.timezone.utc) else 1)\" && grep -Fq \"<reviewed_sha>\" <reviewed_sha_source>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require result,live_sha,live_url --equal 'live_sha=<reviewed_sha>;live_url=<live_url>'"}]
 git_schema: {}
 written_by: Noema
 instance_id: ""
