@@ -3119,3 +3119,12 @@ Evidence: TLDR-0657 2026-12-15, STRATEGY 06:59 vs NUMBERS 06:42, same backlog/fl
 | Lane | Applied |
 |---|---|
 | Ravi | applied: strategy.py three-path gate + planted tests (TLDR-0812) |
+
+## L-898 duplicate-key-prepend-edit · 2026-12-15 08:27 EST · Ravi TLDR-0822
+- Mistake: AUD-MUSIC-FIND v6 and AUD-SFX-FIND v5 were edited by prepending new version/instance_fill/info_flow/compartment/deliverables lines above the stale ones; check_types went 86 files 0 defects -> 2 defects, and a reader taking the last key would run the old deliverables without loudness.
+- Fix: dedupe front matter keeping the newest (first) occurrence, never append/prepend-edit a key; re-run check_types in the same edit (2 -> 0 defects).
+- Apply: after any front-matter edit, grep the key count per file and run the checker before reporting the batch landed.
+- Evidence: TLDR-0822 check_types 86/2 duplicate keys in both files, after dedupe 86/0, MUSIC v6 SFX v5 kept.
+| Lane | Applied |
+|---|---|
+| Ravi | applied: deduped both type files, check_types 0 defects (TLDR-0822) |
