@@ -2143,13 +2143,13 @@
        0
       ],
       [
-       316.963255,
-       0.92,
+       316.463255,
+       1.0,
        "smoothstep"
       ],
       [
        317.263255,
-       0.92
+       1.0
       ]
      ],
      "x": {
@@ -2165,7 +2165,7 @@
        ],
        [
         317.263255,
-        0
+        -90
        ]
       ]
      },
@@ -2182,7 +2182,7 @@
        ],
        [
         317.263255,
-        -187
+        -270
        ]
       ]
      },
@@ -2199,12 +2199,12 @@
        ],
        [
         317.263255,
-        6.63
+        7.6
        ]
       ]
      }
     },
-    "why": "UPDF-APPLY-U04-B048 row 11201, P18 hinge: the computer's dark screen (existing computer-void asset) rides the plate's screen rect, then takes over as the push-in fills the frame, so the beat ends in the dark space Unit 5 opens in (B049 black follows); opacity <1 keeps a trace of the screen glass."
+    "why": "UPDF-APPLY-U04-B048 row 11201, P18 hinge: the computer's dark screen (existing computer-void asset) rides the plate's screen rect, then takes over as the push-in fills the frame, so the beat ends in the dark space Unit 5 opens in (B049 black follows); opacity <1 keeps a trace of the screen glass. FILM-U04-B048-DOT-LEGIBLE-R row 58398 (dot-64496): opacity 0.92->1.0 reaching full at 316.463 and end pose overshoots the frame (x-90,y-270,scale7.6) so at screen-fill there is no translucent rectangle edge and the plate artwork dot is fully covered: one dot (b048-dot) only."
    },
    {
     "id": "b048-dot",
@@ -2256,7 +2256,7 @@
        ],
        [
         317.263255,
-        627
+        608.8
        ]
       ]
      },
@@ -2273,7 +2273,7 @@
        ],
        [
         317.263255,
-        347
+        328.8
        ]
       ]
      },
@@ -2290,12 +2290,12 @@
        ],
        [
         317.263255,
-        2.2
+        5.2
        ]
       ]
      }
     },
-    "why": "UPDF-APPLY-U04-B048 row 11201, P18: the one tiny pale dot on the dark screen, riding the camera move to frame centre and growing only slightly as the screen becomes the void (the seed Unit 5 grows from)."
+    "why": "UPDF-APPLY-U04-B048 row 11201, P18: the one tiny pale dot on the dark screen, riding the camera move to frame centre and growing only slightly as the screen becomes the void (the seed Unit 5 grows from). FILM-U04-B048-DOT-LEGIBLE-R row 58398 (dot-64496): end scale 2.2->5.2 with x/y end keys shifted -18.2 so centre trajectory is unchanged; rendered dot was 23px master / 7px at 412px width at frame 09800 (measured 2026-12-14), now ~2.36x = >=50px master / >=16px at 412 at screen-fill."
    },
    {
     "id": "skel-cap-b049",

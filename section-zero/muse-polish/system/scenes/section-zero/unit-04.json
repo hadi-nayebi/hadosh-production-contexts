@@ -2574,34 +2574,36 @@
        "entry": {
         "kind": "carry"
        },
-       "why": "one pale dot centred on the dark screen: asset screen-dot (disc fill #F7F0D8) in box [615,335,50,50] on the 1280x720 master = 50 px diameter, 16.1 px on a 412 px-wide phone, centre (640,360) above the subtitle band; screen #101418, contrast 16.2:1 (>= 4.5:1 floor, FEEL_AND_PACING legibility); at the P18 moment 334.01 s the screen fills the frame and the dot reads at phone size; push-in continuous into B049, no cut/reset/dimming (screen-push carry, camera key 3.91)",
+       "why": "one pale dot centred on the dark screen at screen-fill: rendered by node b048-dot in system/scenes/section-zero/b046-050.json (path box [916,376,12,12], spline scale end 5.2 after row 58398 dot-64496; this unit layer is the design record, the stretch node is what the player draws). Measured player frame 09800 (2026-12-14): dot 54x56 px master, 17x18 px at 412 px width, centre (662,362) master, rgb(216,216,194) on black = 14.5:1 contrast; single dot (b048-screen-void opacity 1.0 overshoots frame, plate artwork dot covered, no rectangle edge at screen-fill). Prior claim box [615,335,50,50]=50px/16.1px was wrong: rendered dot was 23px master / 7px at 412.",
        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P18 + plans/shared/FEEL_AND_PACING.md legibility floor",
        "exit": {
         "kind": "carry"
        },
        "asset": "screen-dot",
        "box": [
-        615,
+        636,
         335,
-        50,
-        50
+        54,
+        56
        ],
        "geometry": {
         "shape": "disc",
         "centre_master_px": [
-         640,
-         360
+         662,
+         362
         ],
-        "diameter_master_px": 50,
-        "diameter_phone_412px": 16.1,
+        "diameter_master_px": 54,
+        "diameter_phone_412px": 17,
         "fill": "#F7F0D8",
         "screen_fill": "#101418",
-        "contrast_ratio": 16.2,
+        "contrast_ratio": 14.5,
         "contrast_floor": 4.5,
         "master": [
          1280,
          720
-        ]
+        ],
+        "rendered_node": "b046-050.json nodes.film b048-dot scale end 5.2",
+        "measured_frame": "09800 player frame, work/58398/dot64496-out/fixed/09800.png + 09800-412.png"
        }
       },
       {
