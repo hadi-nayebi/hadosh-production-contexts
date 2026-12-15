@@ -31,15 +31,15 @@ BUCKETS = (5, 10, 20, 30, 60)
 OK_NEXT = {
     "PLANNED": {"PENDING", "HELD", "CANCELLED"},
     "PENDING": {"CLAIMABLE", "HELD", "FROZEN", "CANCELLED", "INVALIDATED"},
-    "HELD": {"CLAIMABLE", "PENDING", "CANCELLED", "INVALIDATED"},
+    "HELD": {"CLAIMABLE", "PENDING", "CANCELLED", "INVALIDATED", "ESCALATED"},
     "FROZEN": {"PENDING", "CANCELLED"},
     "CLAIMABLE": {"CLAIMED", "HELD", "FROZEN", "CANCELLED", "INVALIDATED"},
-    "CLAIMED": {"RUNNING", "BLOCKED", "SUBMITTED", "KILLED", "CANCELLED"},
-    "RUNNING": {"BLOCKED", "SUBMITTED", "KILLED", "CANCELLED", "FAILED"},
-    "BLOCKED": {"HELD"},
-    "SUBMITTED": {"SEALED", "IN_REVIEW", "RUNNING", "FAILED"},
+    "CLAIMED": {"RUNNING", "BLOCKED", "SUBMITTED", "KILLED", "CANCELLED", "INVALIDATED"},
+    "RUNNING": {"BLOCKED", "SUBMITTED", "KILLED", "CANCELLED", "FAILED", "INVALIDATED"},
+    "BLOCKED": {"HELD", "RUNNING"},
+    "SUBMITTED": {"SEALED", "IN_REVIEW", "RUNNING", "FAILED", "INVALIDATED"},
     "SEALED": {"IN_REVIEW"},
-    "IN_REVIEW": {"DONE", "REJECTED"},
+    "IN_REVIEW": {"DONE", "REJECTED", "INVALIDATED"},
     "DONE": {"LANDED", "CONDENSED", "INVALIDATED"},
     "LANDED": {"CONDENSED", "INVALIDATED"},
     "REJECTED": {"CONDENSED"},
@@ -83,8 +83,15 @@ def move(fm, new, note=""):
     old = fm.get("lifecycle") or "PLANNED"
     if new not in OK_NEXT.get(old, set()):
         raise SystemExit(f"{fm.get('instance_id')}: {old} -> {new} not allowed")
+    t = now()
+    if new in ("HELD", "BLOCKED"): fm["held_since"] = iso(t)
+    if old in ("HELD", "BLOCKED") and fm.get("held_since") and fm.get("claimed_at"):
+        paused = (t - parse_t(fm["held_since"])).total_seconds() / 60
+        fm["paused_minutes"] = round(fm.get("paused_minutes", 0) + paused, 1)
+        if fm.get("kill_at"): fm["kill_at"] = iso(parse_t(fm["kill_at"]) + dt.timedelta(minutes=paused))
+    if new == "HELD": fm["held_count"] = fm.get("held_count", 0) + 1
     fm["lifecycle"] = new
-    fm.setdefault("history", []).append(f"{iso(now())} {old}->{new}" + (f" {note}" if note else ""))
+    fm.setdefault("history", []).append(f"{iso(t)} {old}->{new}" + (f" {note}" if note else ""))
 
 # ---------- mint ----------
 def mint(tid, fill):
@@ -117,6 +124,12 @@ def readiness(root="."):
         missing = [d for d in deps if st.get(d) not in ("DONE", "LANDED", "CONDENSED")]
         srcs = [s for s in fm.get("source") or [] if isinstance(s, dict) and not os.path.exists(os.path.join(root, s.get("path", "")))]
         if missing or srcs:
+            prod_held = [d for d in missing if st.get(d) == "HELD"]
+            if prod_held and fm["lifecycle"] == "HELD":
+                fm["chain_strikes"] = fm.get("chain_strikes", 0) + 1
+                if fm["chain_strikes"] >= 2:
+                    move(fm, "ESCALATED", "producer held twice: " + ",".join(prod_held)); write(p, fm, body); continue
+                write(p, fm, body)
             if fm["lifecycle"] == "PENDING":
                 move(fm, "HELD", "waiting " + ",".join(missing + [s["path"] for s in srcs]))
                 fm["held_on"] = ",".join(missing + [s["path"] for s in srcs]); write(p, fm, body)
@@ -235,6 +248,19 @@ def reactivate(iid, change):
     fm["attempts"] = fm.get("attempts", 0) + 1; fm.setdefault("changes", []).append(change)
     move(fm, "CLAIMABLE", f"attempt {fm['attempts']}: {change}"); write(p, fm, body)
 
+def invalidate(iid, reason):
+    """mark iid and every transitive dependent INVALIDATED; returns ids; caller re-mints / runs readiness"""
+    deps = {}
+    for _, fm, _ in all_inst():
+        for d in fm.get("depends_on_instances") or []: deps.setdefault(d, []).append(fm["instance_id"])
+    out, todo = [], [iid]
+    while todo:
+        x = todo.pop(); p = inst_path(x); fm, body = read(p)
+        if fm.get("lifecycle") in ("INVALIDATED", "CANCELLED", "CONDENSED"): continue
+        move(fm, "INVALIDATED", reason if x == iid else f"upstream {iid} invalidated"); write(p, fm, body); out.append(x)
+        todo += deps.get(x, [])
+    readiness(); return out
+
 # ---------- selftest ----------
 def selftest():
     global TYPES, INST
@@ -285,6 +311,15 @@ def selftest():
     reactivate("C", "split into two beats"); claim("C", "w1"); kill_scan(iso(now() + dt.timedelta(minutes=21)))
     ok += expect_fail(reactivate, "C", "estimate raised")                                     # killed twice -> escalated
     assert read(inst_path("C"))[0]["lifecycle"] == "ESCALATED"; ok += 1
+    e1 = mint("T-FILL", {"instance_id": "E1", "objective": "e", "source": [{"path": os.path.join(d, "src", "t.md")}], "target_files": ["w.json"], "target_paths": ["/x"], "scope": {"unit": "u3"}})
+    e2 = mint("T-FILL", {"instance_id": "E2", "objective": "e", "source": [{"path": os.path.join(d, "src", "t.md")}], "target_files": ["w.json"], "target_paths": ["/y"], "depends_on_instances": ["E1"], "scope": {"unit": "u4"}})
+    e3 = mint("T-FILL", {"instance_id": "E3", "objective": "e", "source": [{"path": os.path.join(d, "src", "t.md")}], "target_files": ["w.json"], "target_paths": ["/z"], "depends_on_instances": ["E2"], "scope": {"unit": "u5"}})
+    assert sorted(invalidate("E1", "transcript amended")) == ["E1", "E2", "E3"]; ok += 1           # transitive invalidation
+    h1 = mint("T-FILL", {"instance_id": "H1", "objective": "h", "source": [{"path": "/nope/missing"}], "target_files": ["q.json"], "target_paths": ["/a"], "scope": {"unit": "u6"}})
+    h2 = mint("T-FILL", {"instance_id": "H2", "objective": "h", "source": [{"path": os.path.join(d, "src", "t.md")}], "target_files": ["q.json"], "target_paths": ["/b"], "depends_on_instances": ["H1"], "scope": {"unit": "u7"}})
+    readiness("/"); readiness("/"); readiness("/")
+    assert read(inst_path("H2"))[0]["lifecycle"] == "ESCALATED"; ok += 1                          # silent hold chain escalates
+    assert read(inst_path("H1"))[0].get("held_since"); ok += 1                                     # held_since stamped
     shutil.rmtree(d); print(f"selftest PASS {ok}/{ok}")
 
 def main():
@@ -300,6 +335,7 @@ def main():
     x = s.add_parser("review"); x.add_argument("instance"); x.add_argument("--by", required=True); x.add_argument("--verdict", choices=["yes", "no"], required=True); x.add_argument("--evidence", required=True)
     x = s.add_parser("kill-scan"); x.add_argument("--now")
     x = s.add_parser("reactivate"); x.add_argument("instance"); x.add_argument("--change", required=True)
+    x = s.add_parser("invalidate"); x.add_argument("instance"); x.add_argument("--reason", required=True)
     s.add_parser("selftest")
     a = ap.parse_args()
     if a.cmd == "mint": print(mint(a.type, json.load(open(a.fill))))
@@ -327,6 +363,7 @@ def main():
     elif a.cmd == "review": print(review(a.instance, a.by, a.verdict, a.evidence) or "DONE")
     elif a.cmd == "kill-scan": print("\n".join(kill_scan(a.now)) or "none")
     elif a.cmd == "reactivate": reactivate(a.instance, a.change); print("CLAIMABLE")
+    elif a.cmd == "invalidate": print("\n".join(invalidate(a.instance, a.reason)))
     elif a.cmd == "selftest": selftest()
 
 if __name__ == "__main__": main()
