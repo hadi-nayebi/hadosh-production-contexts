@@ -25,6 +25,7 @@ film_or_system: film
 skills_to_load: []
 standards_groups: ["audio", "structure"]
 instance_fill: ["scope.unit", "scope.beat", "target_files=[unit-NN.json]", "target_paths=[/beats/<i>/audio]", "source=[take @sha, onsets @sha]"]
+git_schema: {submit: {trailers_add: [Source-Sha], refuses: [manifest_sha_mismatch, missing_provenance, words_past_duration]}}
 written_by: Ravi
 reviewed_by: ""
 # ----- instance fields (empty in the type) -----
