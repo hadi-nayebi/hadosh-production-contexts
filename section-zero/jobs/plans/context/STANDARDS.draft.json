@@ -58,24 +58,10 @@
    "source": "proposed default, Ravi 2026-12-15 (revertible)"
   },
   {
-   "id": "A7",
-   "rule": "Every found audio asset carries provenance with these keys, each non-empty.",
-   "key": "audio_provenance_keys",
-   "value": "source_url,author,licence_name,licence_url,licence_proof,fit",
-   "source": "Noema review 2026-12-15 07:24 (link alone is not proof)"
-  },
-  {
    "id": "A8",
    "rule": "Found audio has real signal: mean volume above this dBFS (silence refused).",
    "key": "audio_min_mean_db",
    "value": -45,
-   "source": "proposed default, Ravi 2026-12-15 after Noema checker break (revertible)"
-  },
-  {
-   "id": "A9",
-   "rule": "Found assets use only these licences; licence_url must be on the licence host.",
-   "key": "licence_allow",
-   "value": "cc0,cc-by,cc-by-sa,pixabay,mixkit",
    "source": "proposed default, Ravi 2026-12-15 after Noema checker break (revertible)"
   }
  ],
@@ -171,6 +157,20 @@
    "id": "S3",
    "rule": "video.json points to unit files; inside a unit, flat scenes[] and beats[] linked by beat.scene_id.",
    "source": "Hadi 2026-12-15 01:08"
+  },
+  {
+   "id": "S4",
+   "rule": "Licences any found media (audio, image, video) may carry; licence_url must be on that licence host. Moved from A9 2026-12-15: media-general, not audio.",
+   "key": "licence_allow",
+   "value": "cc0,cc-by,cc-by-sa,pixabay,mixkit",
+   "source": "proposed default, Ravi 2026-12-15 after Noema checker break (revertible)"
+  },
+  {
+   "id": "S5",
+   "rule": "Provenance keys every found media file (audio, image, video) records. Moved from A7 (audio_provenance_keys) 2026-12-15 after Noema review: image types were reading an audio-named key.",
+   "key": "found_provenance_keys",
+   "value": "source_url,author,licence_name,licence_url,licence_proof,fit",
+   "source": "Noema review 2026-12-15 07:24 (link alone is not proof)"
   }
  ]
 }

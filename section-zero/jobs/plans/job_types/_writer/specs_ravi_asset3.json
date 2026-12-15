@@ -12,7 +12,7 @@
    "image",
    "find"
   ],
-  "ready": "an asset plan row of medium image, source find, with its PDF panel cite exists AND the visual standards carry image_min_px, image_min_std and the audio/visual licence_allow list",
+  "ready": "an asset plan row of medium image, source find, with its PDF panel cite exists AND the visual standards carry image_min_px, image_min_std and the structure licence_allow list",
   "nopick": "standard missing (STOP); a registered approved image already fits (reuse); the row needs real 3D geometry (BL-* work) or a generated look (IMG-GENERATE)",
   "inputs": [
    "asset plan row",
@@ -24,7 +24,8 @@
   "review": "the four asset_checks pass; a non-maker opens the licence URL and confirms the use is allowed (unclear = REJECTED), puts the image beside its panel and scores it out of 10 with a one-line critique; wrong subject is the reviewer's call (content check now refuses blank and noise, not wrong subject)",
   "fs": "film",
   "std": [
-   "visual"
+   "visual",
+   "structure"
   ],
   "flow": "PDF->assets",
   "comp": "scene",
@@ -32,7 +33,7 @@
    "scope.asset",
    "scope.scene",
    "target_files=[<image_file>, <provenance_file>]",
-   "resolve={image_file=<video assets dir>/images/<asset_id>.<ext>, provenance_file=<video assets dir>/images/<asset_id>.provenance.yaml, image_min_w=standards.visual.image_min_px[0], image_min_h=standards.visual.image_min_px[1], image_min_std=standards.visual.image_min_std, audio_provenance_keys=standards.audio.audio_provenance_keys, licence_allow=standards.audio.licence_allow, lead_inbox}"
+   "resolve={image_file=<video assets dir>/images/<asset_id>.<ext>, provenance_file=<video assets dir>/images/<asset_id>.provenance.yaml, image_min_w=standards.visual.image_min_px[0], image_min_h=standards.visual.image_min_px[1], image_min_std=standards.visual.image_min_std, found_provenance_keys=standards.structure.found_provenance_keys, licence_allow=standards.structure.licence_allow, lead_inbox}"
   ],
   "deliv": [
    {
@@ -48,7 +49,7 @@
    {
     "kind": "file",
     "path": "<provenance_file>",
-    "check": "python3 plans/core/jobs/asset_checks.py provenance <provenance_file> --require <audio_provenance_keys> --licences <licence_allow>"
+    "check": "python3 plans/core/jobs/asset_checks.py provenance <provenance_file> --require <found_provenance_keys> --licences <licence_allow>"
    },
    {
     "kind": "hq_note",
@@ -138,6 +139,11 @@
    },
    {
     "kind": "file",
+    "path": "<clip_file>",
+    "check": "test -z \"$(ffprobe -v error -select_streams a -show_entries stream=index -of csv=p=0 <clip_file>)\""
+   },
+   {
+    "kind": "file",
     "path": "<edit_record>",
     "check": "python3 plans/core/jobs/asset_checks.py record-sha <edit_record> source_sha <source_clip>"
    },
@@ -162,7 +168,8 @@
    "length within the plan row bounds",
    "frame size",
    "real content",
-   "edit record names source sha and exact edit"
+   "edit record names source sha and exact edit",
+   "clip carries no audio stream (sound lives in the audio layer, linked by JSON)"
   ],
   "stamp": "clip edited",
   "fail": [

@@ -199,14 +199,15 @@
   "review": "ffprobe reads the file; a non-maker opens the licence URL and confirms it permits this use; licence unclear = REJECTED",
   "fs": "film",
   "std": [
-   "audio"
+   "audio",
+   "structure"
   ],
   "flow": "PDF->assets",
   "comp": "video",
   "fill": [
    "scope.asset",
    "target_files=[<track_file>, <provenance_file>]",
-   "resolve={track_file=<video assets dir>/audio/music/<asset_id>.<ext>, provenance_file=<video assets dir>/audio/music/<asset_id>.provenance.yaml, music_min_seconds=standards.audio.music_min_seconds, audio_provenance_keys=standards.audio.audio_provenance_keys, audio_min_mean_db=standards.audio.audio_min_mean_db, licence_allow=standards.audio.licence_allow, lead_inbox}"
+   "resolve={track_file=<video assets dir>/audio/music/<asset_id>.<ext>, provenance_file=<video assets dir>/audio/music/<asset_id>.provenance.yaml, music_min_seconds=standards.audio.music_min_seconds, found_provenance_keys=standards.structure.found_provenance_keys, audio_min_mean_db=standards.audio.audio_min_mean_db, licence_allow=standards.structure.licence_allow, lead_inbox}"
   ],
   "deliv": [
    {
@@ -222,7 +223,7 @@
    {
     "kind": "file",
     "path": "<provenance_file>",
-    "check": "python3 plans/core/jobs/asset_checks.py provenance <provenance_file> --require <audio_provenance_keys> --licences <licence_allow>"
+    "check": "python3 plans/core/jobs/asset_checks.py provenance <provenance_file> --require <found_provenance_keys> --licences <licence_allow>"
    },
    {
     "kind": "hq_note",
@@ -242,13 +243,13 @@
   ],
   "done": [
    "length at least music_min_seconds (asserted, not printed)",
-   "provenance carries every audio_provenance_keys value: licence name, URL and proof, author, source, fit",
+   "provenance carries every found_provenance_keys value: licence name, URL and proof, author, source, fit",
    "fit reason written"
   ],
   "stamp": "music track found",
   "fail": [
    "No candidate with a clear licence in the time box: SUBMIT the three candidates and why each failed, never a doubtful track."
   ],
-  "version": 4
+  "version": 5
  }
 ]

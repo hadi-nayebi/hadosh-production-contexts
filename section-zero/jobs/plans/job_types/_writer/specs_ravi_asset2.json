@@ -13,7 +13,7 @@
    "sfx",
    "find"
   ],
-  "ready": "an asset plan row of medium audio, role sfx exists with its beat and anchor word cited AND the audio standards carry sfx_max_seconds and audio_provenance_keys",
+  "ready": "an asset plan row of medium audio, role sfx exists with its beat and anchor word cited AND the audio standards carry sfx_max_seconds and found_provenance_keys",
   "nopick": "standard missing (STOP); a registered approved sfx already fills this row (reuse); the cue is not cited to a beat",
   "inputs": [
    "asset plan row",
@@ -24,7 +24,8 @@
   "review": "both asset_checks pass; a non-maker opens the licence URL and confirms the use is allowed (unclear = REJECTED) and listens once that it is the planned sound, not a lookalike",
   "fs": "film",
   "std": [
-   "audio"
+   "audio",
+   "structure"
   ],
   "flow": "PDF->assets",
   "comp": "beat",
@@ -32,7 +33,7 @@
    "scope.asset",
    "scope.beat",
    "target_files=[<sfx_file>, <provenance_file>]",
-   "resolve={sfx_file=<video assets dir>/audio/sfx/<asset_id>.<ext>, provenance_file=<video assets dir>/audio/sfx/<asset_id>.provenance.yaml, sfx_max_seconds=standards.audio.sfx_max_seconds, audio_provenance_keys=standards.audio.audio_provenance_keys, audio_min_mean_db=standards.audio.audio_min_mean_db, licence_allow=standards.audio.licence_allow, lead_inbox}"
+   "resolve={sfx_file=<video assets dir>/audio/sfx/<asset_id>.<ext>, provenance_file=<video assets dir>/audio/sfx/<asset_id>.provenance.yaml, sfx_max_seconds=standards.audio.sfx_max_seconds, found_provenance_keys=standards.structure.found_provenance_keys, audio_min_mean_db=standards.audio.audio_min_mean_db, licence_allow=standards.structure.licence_allow, lead_inbox}"
   ],
   "deliv": [
    {
@@ -48,7 +49,7 @@
    {
     "kind": "file",
     "path": "<provenance_file>",
-    "check": "python3 plans/core/jobs/asset_checks.py provenance <provenance_file> --require <audio_provenance_keys> --licences <licence_allow>"
+    "check": "python3 plans/core/jobs/asset_checks.py provenance <provenance_file> --require <found_provenance_keys> --licences <licence_allow>"
    },
    {
     "kind": "hq_note",
@@ -76,7 +77,7 @@
   "fail": [
    "No clearly licensed candidate in the time box: SUBMIT the candidates and why each failed, never a doubtful file."
   ],
-  "version": 2
+  "version": 3
  },
  {
   "id": "AUD-EAR-VERDICT",
