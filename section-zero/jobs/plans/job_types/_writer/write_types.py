@@ -60,7 +60,7 @@ def render(s):
        "- Commit touches exactly `target_files`; the JSON diff stays inside `target_paths`"+(" plus `may_create_paths`." if s.get('create') else "; no key added or removed."))]+\
       [f"- {d}" for d in s['done']]+["",
       "## 5. Report + git stamp",f"Subject: `<instance_id> {s['stamp']}`",
-      f"Trailers: `Job-Type: {s['id']}@v{s.get('version',1)}` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`",
+      f"Trailers: `Job-Type: {s['id']}@v{s.get('version',1)}` · `Lifecycle: {s.get('lifecycle_trailer','SUBMITTED')}` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`",
       ]+([f"Report line: {s['report']}"] if s.get('report') else [])+["",
       "## 6. Failure",
       "- Checker refusal: fix once with the same worker; second refusal → FAILED with cause.",

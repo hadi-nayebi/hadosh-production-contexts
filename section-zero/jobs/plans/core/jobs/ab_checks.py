@@ -179,7 +179,9 @@ def cmd_build(a):
         if not isinstance(record.get("maker"), str) or not record["maker"].strip():
             return refuse("build record names no maker (scorer cannot be checked "
                           "against the maker)")
-        if sr["scorer"] == record["maker"]:
+        # Noema AB-BUILD r7: scorer "maker-1 " (trailing space) exited 0;
+        # strip both names before comparing.
+        if sr["scorer"].strip() == record["maker"].strip():
             return refuse(f"variant {v}: scorer {sr['scorer']!r} is the build maker")
         if not is_score(sr.get("score")) or sr["score"] != row["score"]:
             return refuse(f"variant {v}: build score {row['score']!r} != score record "
@@ -192,14 +194,22 @@ def cmd_build(a):
 
 
 def evidence_cites(evidence, scores):
-    """rule_evidence must cite every variant's metric value (Noema r3:
-    rule_evidence 'banana' passed). Returns the variants not cited."""
+    """rule_evidence must cite every variant's metric value as a
+    variant-score pair (Noema r3: 'banana' passed; r7: swapped scores
+    'A 30 B 10 C 20' passed because variant and score presence were
+    checked independently anywhere). A pair is the variant word-boundary
+    token, an optional separator (=, :, -, score/metric/value), then that
+    variant's own score. Returns the variants not cited as a pair."""
     ev = str(evidence or "")
     missing = []
     for v, s in scores.items():
         forms = {str(s), str(int(s)) if float(s).is_integer() else str(s)}
-        if not re.search(r"(?<![\w-])" + re.escape(v) + r"(?![\w-])", ev) or not any(re.search(r"(?<![\w.])" + re.escape(f) + r"(?![\w.])", ev)
-                                  for f in forms):
+        paired = any(re.search(
+            r"(?<![\w-])" + re.escape(v) + r"(?![\w-])"
+            r"(?:\s*(?:=|:|-|score|metric|value))*\s*"
+            r"(?<![\w.])" + re.escape(f) + r"(?![\w.])", ev)
+            for f in forms)
+        if not paired:
             missing.append(v)
     return missing
 
@@ -259,7 +269,11 @@ def cmd_pick(a):
             stop = {"the", "a", "an", "is", "are", "to", "of", "than", "then", "it"}
             qwords = [w for w in re.findall(r"[A-Za-z][\w-]*", qm.group(2).lower())
                       if w not in stop and len(w) > 2]
-            unaddressed = [w for w in qwords if w not in ev.lower()]
+            # Noema AB-PICK r7: "costly undoubles" addressed qualifier
+            # "cost doubles" by substring; match whole words only.
+            unaddressed = [w for w in qwords
+                           if not re.search(r"(?<![\w-])" + re.escape(w) +
+                                            r"(?![\w-])", ev.lower())]
             if unaddressed:
                 return refuse(f"rule_evidence does not address the rule qualifier "
                               f"{qm.group(0)!r}: missing {unaddressed}")
@@ -368,6 +382,9 @@ def selftest():
         json.dump(bad, open(rp, "w")); check("maker omitted refused (r6)", cmd_build(b), 3)
         srbj["scorer"] = "maker-1"; json.dump(srbj, open(srb, "w"))
         json.dump(rec, open(rp, "w")); check("scorer=maker refused (r6)", cmd_build(b), 3)
+        # Noema AB-BUILD r7 planted: scorer is the maker plus a trailing space
+        srbj["scorer"] = "maker-1 "; json.dump(srbj, open(srb, "w"))
+        check("scorer=maker+space refused (r7)", cmd_build(b), 3)
         srbj["scorer"] = "reviewer-1"; json.dump(srbj, open(srb, "w"))
         kid(2, "C", "CANCELLED")
         check("cancelled sibling refused", cmd_build(b), 3)
@@ -475,6 +492,14 @@ def selftest():
         q["rule_evidence"] = "A 10 B 30 C 20; B cost does not doubles, qualifier checked"
         json.dump(q, open(pp, "w"))
         check("qualifier addressed in evidence accepted (r3)", cmd_pick(p3), 0)
+        # Noema AB-PICK r7 planted: scores swapped between variants, and
+        # qualifier words present only as substrings of other words
+        q["rule_evidence"] = "A 30 B 10 C 20; cost doubles checked"
+        json.dump(q, open(pp, "w"))
+        check("swapped variant-score evidence refused (r7)", cmd_pick(p3), 3)
+        q["rule_evidence"] = "A 10 B 30 C 20; costly undoubles checked"
+        json.dump(q, open(pp, "w"))
+        check("substring qualifier evidence refused (r7)", cmd_pick(p3), 3)
         json.dump(spec, open(sp, "w")); json.dump(pick, open(pp, "w"))
         note = os.path.join(d, "note.md"); open(note, "w").write("x\n")
         check("one-letter submit note refused (r3)",

@@ -117,6 +117,16 @@ def check(files, msg, before, after, now, types_dir=TYPES):
         if sa in POST_CLAIM:
             if a.get("maker_run") and a.get("maker_run") != b.get("maker_run"):
                 errs.append("identity_changed_after_claim: maker_run")
+        # Noema ASSET-RELINK r9: BLOCKED->HELD is kind "other", so the
+        # trailer-vs-lifecycle check below was skipped and a HELD job file
+        # sealed with a Lifecycle: SUBMITTED trailer exited 0. The trailer
+        # binds for every kind, and landing HELD from BLOCKED (the HELD
+        # seal path; RUNNING->HELD is an illegal jump) requires the HELD
+        # trailer itself, never a SUBMITTED one.
+        if tr.get("Lifecycle") and sb and tr["Lifecycle"] != sb:
+            errs.append(f"trailer Lifecycle {tr['Lifecycle']} != job file {sb}")
+        if sa == "BLOCKED" and sb == "HELD" and tr.get("Lifecycle") != "HELD":
+            errs.append("held seal: BLOCKED->HELD requires trailer Lifecycle: HELD")
         k = kind_of(sa, sb); sch = schema_for(b.get("type_id", ""), types_dir).get(k) or {}
         if k == "other" or not sch: continue
         targets = set(b.get("target_files") or [])
@@ -166,7 +176,6 @@ def check(files, msg, before, after, now, types_dir=TYPES):
         if k == "killed" and files & targets: errs.append("killed: partial target work may never be committed")
         for t in sch.get("trailers", []) + sch.get("trailers_add", []):
             if t not in tr: errs.append(f"{k}: missing trailer {t}")
-        if tr.get("Lifecycle") and tr["Lifecycle"] != sb: errs.append(f"{k}: trailer Lifecycle {tr['Lifecycle']} != job file {sb}")
         for r in sch.get("requires", []):
             if r == "may_create_paths": continue
             if not b.get(r): errs.append(f"{k}: job file field {r} empty")
@@ -314,7 +323,15 @@ def selftest():
         assert any("touched on absent outcome" in x for x in check(CF + ["pack.pdf"], good, B, A, now, T)); ok += 1
         cond_tree("FINAL", True)
         assert check(CF + ["pack.pdf"], good, B, A, now, T) == [], check(CF + ["pack.pdf"], good, B, A, now, T); ok += 1
-        print(f"commit_check selftest PASS {ok}/29")
+        # Noema ASSET-RELINK r9: HELD seal trailer binding (kind "other")
+        tree("BLOCKED", "HELD", u0, u0, held_on="check_all: unit-02")
+        held_msg = "J1 held\n\nJob-Type: T-FILL@v1\nInstance: J1\nLifecycle: HELD\nHeld-On: check_all: unit-02\n"
+        assert check(["job_instances/J1.md"], held_msg, B, A, now, T) == [], check(["job_instances/J1.md"], held_msg, B, A, now, T); ok += 1  # BLOCKED->HELD + HELD trailer passes
+        assert any("trailer Lifecycle SUBMITTED != job file HELD" in x for x in check(["job_instances/J1.md"], held_msg.replace("Lifecycle: HELD", "Lifecycle: SUBMITTED"), B, A, now, T)); ok += 1  # planted (r9): HELD file, SUBMITTED trailer refused
+        assert any("requires trailer Lifecycle: HELD" in x for x in check(["job_instances/J1.md"], "J1 held\n", B, A, now, T)); ok += 1  # planted (r9): HELD seal without trailer refused
+        tree("RUNNING", "HELD", u0, u0, held_on="check_all: unit-02")
+        assert any("illegal_status_jump: RUNNING->HELD" in x for x in check(["job_instances/J1.md"], held_msg, B, A, now, T)); ok += 1  # RUNNING->HELD illegal, must pass BLOCKED
+        print(f"commit_check selftest PASS {ok}/33")
     finally:
         shutil.rmtree(td, True)
 

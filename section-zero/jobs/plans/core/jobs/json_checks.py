@@ -25,21 +25,29 @@ Usage:
                  duration_s present per medium and exactly equal
   json_checks.py file-sha FILE SHA256   exit 0 if sha256(FILE) == SHA256 (full 64 hex)
   json_checks.py check-all-held --config CFG --scope-unit UNIT --job-file JOB
-                 exit 0 only if check_all over the whole video is clean, OR every
+                 exit 0 only if check_all over the whole video is clean AND JOB
+                 lifecycle is SUBMITTED, OR every
                  finding/missing/legacy unit is outside UNIT and JOB is lifecycle
                  HELD with held_on naming each such unit (the HELD shape; a
                  SUBMITTED seal over out-of-scope findings refuses, root findings
                  always refuse, UNIT must be a units[].id in CFG) (ASSET-RELINK r7)
-  json_checks.py before-at-sha BEFORE SHA256 --unit-file UNIT_FILE --sha SRC_SHA
+  json_checks.py before-at-sha BEFORE SHA256 --unit-file UNIT_FILE --sha SRC_SHA --job-file JOB
                  exit 0 only if BEFORE's bytes equal `git show SRC_SHA:<UNIT_FILE
                  in its repo>` byte for byte and sha256 of those bytes == SHA256,
-                 so the pinned hash is tied to the source sha, not mint-trusted
-                 (ASSET-RELINK r7)
+                 so the pinned hash is tied to the source sha, not mint-trusted;
+                 SRC_SHA full 40-hex and pinned in JOB front-matter source
+                 for UNIT_FILE (ASSET-RELINK r7, r9)
   json_checks.py claimed-head JOB CLAIMED_HEAD
                  exit 0 only if JOB front matter claimed_head == CLAIMED_HEAD
-                 (full 40 hex, claimed_by/claimed_at non-empty beside it, no
-                 duplicate keys) and CLAIMED_HEAD is a commit in JOB's repo and
-                 an ancestor of its HEAD (ASSET-RELINK r7)
+                 (full 40 hex, claimed_by non-empty beside it, claimed_at a
+                 timezone-aware instant not before that commit's time
+                 (120 s skew) and not future, no
+                 duplicate keys) and CLAIMED_HEAD is the parent (or
+                 grandparent, when claimed_head lands in the commit right
+                 after the claim commit) of the first commit that
+                 introduces the claimed_head line into JOB — bound to the
+                 claim itself, so a stale ancestor refuses (AD-HOC r6);
+                 an uncommitted claim refuses
   json_checks.py choreo-add --before F --after F --beat-index N --choreo-index N --target T --kind K
                  --anchor-word W --config CFG --config-sha256 H --standards-file F --standards-sha256 H
                  exit 0 only if AFTER adds exactly one choreo item (append at choreo_index, prior items
@@ -323,7 +331,18 @@ def cmd_check_all_held(config, scope_unit, job_file):
         if r.returncode != 0:
             print(f'check-all-held: check_all exit {r.returncode} with no named offender')
             return 1
-        print('check-all-held: clean (check_all exit 0)')
+        # Noema ASSET-RELINK r9: clean + lifecycle HELD exited 0; the seal
+        # binds both ways — clean requires SUBMITTED, out-of-scope requires
+        # HELD (below). A HELD seal over a clean video is a contradiction.
+        fm, dupes = _front_matter(job_file)
+        if dupes:
+            print(f'check-all-held: duplicate front-matter keys {dupes} in {job_file}')
+            return 1
+        if fm.get('lifecycle') != 'SUBMITTED':
+            print(f"check-all-held: clean but lifecycle {fm.get('lifecycle')!r} "
+                  "!= SUBMITTED (clean seals SUBMITTED, never HELD)")
+            return 1
+        print('check-all-held: clean (check_all exit 0), lifecycle SUBMITTED')
         return 0
     if 'root' in offenders:
         print(f'check-all-held: root findings/legacy {sorted(offenders)} are whole-video, never HELD-shaped')
@@ -349,13 +368,57 @@ def cmd_check_all_held(config, scope_unit, job_file):
     return 0
 
 
-def cmd_before_at_sha(before, sha256, unit_file, src_sha):
+def _source_pin_error(job_file, unit_file, src_sha):
+    """None if JOB front-matter source pins UNIT_FILE at exactly SRC_SHA.
+    Accepts dict entries {path, sha} (inline or block YAML) and string
+    entries 'path @sha'. Noema ASSET-RELINK r9: unit_before at an old sha
+    (front-matter source naming a newer sha) and a 7-char short sha both
+    exited 0 — the resolve value was never compared to source."""
+    text = open(job_file).read()
+    m = re.match(r'^---\n(.*?)\n---', text, re.S)
+    if not m:
+        return f'{job_file}: no front matter; source pin unproved'
+    import yaml
+    try:
+        fm = yaml.safe_load(m.group(1)) or {}
+    except Exception as e:
+        return f'{job_file}: front matter unparseable ({e}); source pin unproved'
+    unit_norm = unit_file.replace(os.sep, '/')
+    pins = []
+    for entry in fm.get('source') or []:
+        if isinstance(entry, dict) and entry.get('path'):
+            pins.append((str(entry['path']), str(entry.get('sha') or '')))
+        elif isinstance(entry, str):
+            pm = re.match(r'^\s*(\S+)\s*@\s*([0-9a-fA-F]+)\s*$', entry)
+            if pm:
+                pins.append((pm.group(1), pm.group(2)))
+    named = [(p, s) for p, s in pins
+             if unit_norm == p or unit_norm.endswith('/' + p) or p.endswith('/' + unit_norm)]
+    if not named:
+        return (f'job file source does not pin {unit_file} at any sha '
+                f'(pins found: {pins})')
+    if not any(s.lower() == src_sha.lower() for _, s in named):
+        return (f'job file source pins {unit_file} at '
+                f'{[s for _, s in named]}, not unit_before_sha {src_sha}')
+    return None
+
+
+def cmd_before_at_sha(before, sha256, unit_file, src_sha, job_file=None):
     # Noema ASSET-RELINK r7: file-sha alone trusts the mint; tie the pinned
     # hash to the bytes git holds for the unit file at the source sha.
+    # r9: full 40-hex only, and tied to the job file's front-matter source.
     if cmd_file_sha(before, sha256):
         return 1
-    if not re.fullmatch(r'[0-9a-fA-F]{7,64}', src_sha or ''):
-        print(f'before-at-sha: source sha {src_sha!r} is not 7-64 hex')
+    if not re.fullmatch(r'[0-9a-f]{40}', src_sha or ''):
+        print(f'before-at-sha: source sha {src_sha!r} is not a full 40-hex sha')
+        return 1
+    if not job_file:
+        print('before-at-sha: --job-file required; unit_before_sha must tie '
+              'to the job file front-matter source (ASSET-RELINK r9)')
+        return 1
+    err = _source_pin_error(job_file, unit_file, src_sha)
+    if err:
+        print(f'before-at-sha: {err}')
         return 1
     root = _git_root(unit_file)
     if not root:
@@ -409,6 +472,71 @@ def cmd_claimed_head(job_file, claimed_head):
                       capture_output=True).returncode:
         print(f'claimed-head: {claimed_head} is not an ancestor of HEAD in {root} '
               f'(not the head this history was claimed from)')
+        return 1
+    # Noema ASSET-RELINK r9: claimed_at "banana" and a 2020 claimed_at
+    # beside an old ancestor both exited 0; it was only non-empty-checked.
+    # Parse it as a timezone-aware instant, not before the claimed head's
+    # commit time (120 s clock skew, as commit_check claim skew) and not
+    # in the future.
+    from datetime import datetime, timezone, timedelta
+    try:
+        claimed_at = datetime.fromisoformat(
+            str(fm.get('claimed_at')).strip().replace('Z', '+00:00'))
+    except ValueError:
+        claimed_at = None
+    if claimed_at is None or claimed_at.tzinfo is None:
+        print(f"claimed-head: claimed_at {fm.get('claimed_at')!r} is not a "
+              'timezone-aware ISO instant')
+        return 1
+    head_time = subprocess.run(
+        ['git', '-C', root, 'show', '-s', '--format=%cI', claimed_head],
+        capture_output=True, text=True).stdout.strip()
+    try:
+        head_at = datetime.fromisoformat(head_time.replace('Z', '+00:00'))
+    except ValueError:
+        print(f'claimed-head: cannot read commit time of {claimed_head}')
+        return 1
+    if claimed_at < head_at - timedelta(seconds=120):
+        print(f'claimed-head: claimed_at {fm.get("claimed_at")} predates the '
+              f'claimed head commit {head_time} (claimed before that head existed)')
+        return 1
+    if claimed_at > datetime.now(timezone.utc) + timedelta(seconds=120):
+        print(f'claimed-head: claimed_at {fm.get("claimed_at")} is in the future')
+        return 1
+    # Noema AD-HOC r6: a stale ancestor planted as claimed_head passed;
+    # ancestor-of-HEAD proves nothing about the claim. Bind it to the
+    # claim commit: the first commit introducing the claimed_head line
+    # must have claimed_head as its parent (claimed_head written in the
+    # claim commit) or grandparent (written in the next commit).
+    rel = os.path.relpath(os.path.abspath(job_file), root)
+    log = subprocess.run(['git', '-C', root, 'log', '--reverse', '--format=%H',
+                          f'-S{claimed_head}', '--', rel],
+                         capture_output=True, text=True)
+    claim_commit = None
+    for commit in log.stdout.split():
+        show = subprocess.run(['git', '-C', root, 'show', f'{commit}:{rel}'],
+                              capture_output=True, text=True)
+        if show.returncode == 0 and re.search(
+                rf'^claimed_head:\s*"?{claimed_head}"?\s*$', show.stdout, re.M):
+            claim_commit = commit
+            break
+    if not claim_commit:
+        print(f'claimed-head: no commit introduces claimed_head {claimed_head} '
+              f'into {rel}; the claim is not committed, so claimed_head is '
+              f'not bound to any claim')
+        return 1
+    parents = subprocess.run(['git', '-C', root, 'rev-list', '--parents',
+                              '-n', '1', claim_commit],
+                             capture_output=True, text=True).stdout.split()[1:]
+    bound = set(parents)
+    for parent in parents:
+        bound.update(subprocess.run(
+            ['git', '-C', root, 'rev-list', '--parents', '-n', '1', parent],
+            capture_output=True, text=True).stdout.split()[1:])
+    if claimed_head not in bound:
+        print(f'claimed-head: {claimed_head} is not the parent/grandparent of '
+              f'the claim commit {claim_commit[:12]} that introduces it '
+              f'(stale ancestor, not the head checked at claim)')
         return 1
     return 0
 
@@ -662,7 +790,12 @@ def selftest():
     finding = cfg('finding.json', [{'id': 'unit-01', 'file': 'unit-01.json'},
                                    {'id': 'unit-02', 'file': 'unit-02.json'}])
     jobfile('SUBMITTED', '')
-    assert cmd_check_all_held(clean, 'unit-01', job) == 0; ok += 1  # clean seals
+    assert cmd_check_all_held(clean, 'unit-01', job) == 0; ok += 1  # clean seals SUBMITTED
+    jobfile('HELD', 'check_all: nothing')
+    assert cmd_check_all_held(clean, 'unit-01', job) == 1; ok += 1  # planted (r9): clean + HELD refused, seal binds both ways
+    jobfile('RUNNING', '')
+    assert cmd_check_all_held(clean, 'unit-01', job) == 1; ok += 1  # planted (r9): clean + RUNNING refused
+    jobfile('SUBMITTED', '')
     assert cmd_check_all_held(missing, 'unit-01', job) == 1; ok += 1  # planted: SUBMITTED over missing unit-02 refused
     assert cmd_check_all_held(finding, 'unit-01', job) == 1; ok += 1  # planted: SUBMITTED over unit-02 findings refused
     jobfile('HELD', 'check_all: unit-02 missing/findings')
@@ -688,28 +821,61 @@ def selftest():
     head1 = git('rev-parse', 'HEAD').stdout.strip()
     before = os.path.join(d, 'before.json'); open(before, 'wb').write(open(live, 'rb').read())
     pin = hashlib.sha256(open(before, 'rb').read()).hexdigest()
-    assert cmd_before_at_sha(before, pin, live, head1) == 0; ok += 1  # extraction tied to source sha
+    srcjob = os.path.join(repo, 'src-job.md')
+    def srcjobfile(sha, form='dict'):
+        src = (f'[{{path: "unit.json", sha: "{sha}"}}]' if form == 'dict'
+               else f'["unit.json @{sha}"]')
+        open(srcjob, 'w').write(f'---\nsource: {src}\n---\n')
+    srcjobfile(head1)
+    assert cmd_before_at_sha(before, pin, live, head1, srcjob) == 0; ok += 1  # extraction tied to source sha in job file
+    srcjobfile(head1, form='string')
+    assert cmd_before_at_sha(before, pin, live, head1, srcjob) == 0; ok += 1  # string source pin form accepted (r9)
+    assert cmd_before_at_sha(before, pin, live, head1[:7], srcjob) == 1; ok += 1  # planted (r9): 7-char short sha refused
+    assert cmd_before_at_sha(before, pin, live, head1) == 1; ok += 1  # planted (r9): no job file, source tie unproved
     fake = os.path.join(d, 'fake.json'); open(fake, 'w').write('{"unit": {"beats": []}}\n')
     fake_pin = hashlib.sha256(open(fake, 'rb').read()).hexdigest()
     assert cmd_file_sha(fake, fake_pin) == 0; ok += 1  # the r7 hole: self-hash alone passes
-    assert cmd_before_at_sha(fake, fake_pin, live, head1) == 1; ok += 1  # planted: mint-pinned fake before refused
+    assert cmd_before_at_sha(fake, fake_pin, live, head1, srcjob) == 1; ok += 1  # planted: mint-pinned fake before refused
     open(live, 'w').write('{"unit": {"beats": [{"visual": {"asset": "new1"}}]}}\n')
     git('add', '-A'); git('commit', '-qm', 'two')
     head2 = git('rev-parse', 'HEAD').stdout.strip()
-    assert cmd_before_at_sha(before, pin, live, head2) == 1; ok += 1  # planted: before not the file at that sha
-    assert cmd_before_at_sha(before, pin, live, '0' * 40) == 1; ok += 1  # planted: source sha not a commit
+    srcjobfile(head2)
+    assert cmd_before_at_sha(before, pin, live, head2, srcjob) == 1; ok += 1  # planted: before not the file at that sha
+    assert cmd_before_at_sha(before, pin, live, head1, srcjob) == 1; ok += 1  # planted (r9): before at old sha, source pins newer sha, refused
+    srcjobfile('0' * 40)
+    assert cmd_before_at_sha(before, pin, live, '0' * 40, srcjob) == 1; ok += 1  # planted: source sha not a commit
     ijob = os.path.join(repo, 'job.md')
-    def ijobfile(claimed_head, by='worker-1'):
-        open(ijob, 'w').write(f'---\nclaimed_by: {by}\nclaimed_at: "2026-12-15T14:00"\n'
-                              f'claimed_head: {claimed_head}\n---\n')
-    ijobfile(head1)
-    assert cmd_claimed_head(ijob, head1) == 0; ok += 1  # claimed_head read back, real ancestor commit
-    assert cmd_claimed_head(ijob, head2) == 1; ok += 1  # planted: job file disagrees with resolve
+    def ijobfile(claimed_head, by='worker-1', path=None, at=None):
+        from datetime import datetime, timezone
+        at = at or datetime.now(timezone.utc).isoformat()
+        open(path or ijob, 'w').write(
+            f'---\nclaimed_by: {by}\nclaimed_at: "{at}"\n'
+            f'claimed_head: {claimed_head}\n---\n')
+    # AD-HOC r6: claimed_head bound to the claim commit's parent. Fresh
+    # head at claim is head2; the claim commit introducing it has parent
+    # head2, so it passes only once committed.
+    ijobfile(head2)
+    assert cmd_claimed_head(ijob, head2) == 1; ok += 1  # planted: uncommitted claim refuses
+    git('add', 'job.md'); git('commit', '-qm', 'claim')
+    assert cmd_claimed_head(ijob, head2) == 0; ok += 1  # claimed_head = claim commit parent
+    assert cmd_claimed_head(ijob, head1) == 1; ok += 1  # planted: job file disagrees with resolve
+    stale = os.path.join(repo, 'job-stale.md')
+    ijobfile(head1, path=stale)
+    git('add', 'job-stale.md'); git('commit', '-qm', 'stale claim')
+    assert cmd_claimed_head(stale, head1) == 1; ok += 1  # planted (AD-HOC r6): stale ancestor refuses
     ijobfile('f' * 40)
     assert cmd_claimed_head(ijob, 'f' * 40) == 1; ok += 1  # planted: invented claimed_head not a commit
-    ijobfile(head1, by='')
-    assert cmd_claimed_head(ijob, head1) == 1; ok += 1  # planted: claimed_by empty beside claimed_head
-    assert cmd_claimed_head(ijob, head1[:12]) == 1; ok += 1  # planted: short claimed_head refused
+    ijobfile(head2, by='')
+    assert cmd_claimed_head(ijob, head2) == 1; ok += 1  # planted: claimed_by empty beside claimed_head
+    assert cmd_claimed_head(ijob, head2[:12]) == 1; ok += 1  # planted: short claimed_head refused
+    ijobfile(head2, at='banana')
+    assert cmd_claimed_head(ijob, head2) == 1; ok += 1  # planted (r9): claimed_at banana refused
+    ijobfile(head2, at='2020-01-01T00:00:00+00:00')
+    assert cmd_claimed_head(ijob, head2) == 1; ok += 1  # planted (r9): claimed_at 2020 predates claimed head commit
+    ijobfile(head2, at='2999-01-01T00:00:00+00:00')
+    assert cmd_claimed_head(ijob, head2) == 1; ok += 1  # planted (r9): claimed_at in the future refused
+    ijobfile(head2, at='2026-12-15T14:00')
+    assert cmd_claimed_head(ijob, head2) == 1; ok += 1  # planted (r9): naive claimed_at (no timezone) refused
 
     # BEAT-CHOREO-ADD r4: add-one bound to minted item/config/standards
     cdir = os.path.join(d, 'choreo'); os.makedirs(cdir)
@@ -781,7 +947,8 @@ def main(a):
             return cmd_check_all_held(kw['--config'], kw['--scope-unit'], kw['--job-file'])
         if a[:1] == ['before-at-sha']:
             kw = dict(zip(a[3::2], a[4::2]))
-            return cmd_before_at_sha(a[1], a[2], kw['--unit-file'], kw['--sha'])
+            return cmd_before_at_sha(a[1], a[2], kw['--unit-file'], kw['--sha'],
+                                     kw.get('--job-file'))
         if len(a) == 3 and a[0] == 'claimed-head': return cmd_claimed_head(a[1], a[2])
         if a[:1] == ['choreo-add']:
             kw = dict(zip(a[1::2], a[2::2]))

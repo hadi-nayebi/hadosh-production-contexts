@@ -268,7 +268,47 @@ def load_plan(path):
                 raise ValueError(f"plan row {r['id']}: missing {f}")
         if r["medium"] not in MEDIA_EXT:
             raise ValueError(f"plan row {r['id']}: medium {r['medium']!r} not in {sorted(MEDIA_EXT)}")
+        # Noema ASSET-PACK r7: an audio row produced by IMG-FIND with a
+        # banana cite closed exit 0 in children and coverage; load_plan
+        # checked non-empty only. Mirror plan_check.py PRODUCERS/CITE
+        # exactly (per-medium whitelist, canonical cite, cue audio-only).
+        if r.get("producer") and r["producer"] not in PRODUCERS[r["medium"]]:
+            raise ValueError(f"plan row {r['id']}: producer {r['producer']!r} is not a "
+                             f"whitelisted {r['medium']} producing type {sorted(PRODUCERS[r['medium']])}")
+        if not CITE.match(str(r["cite"])):
+            raise ValueError(f"plan row {r['id']}: cite {r['cite']!r} is not "
+                             "p<page>.<panel> (canonical) or cue:<beat>")
+        if str(r["cite"]).startswith("cue:") and r["medium"] != "audio":
+            raise ValueError(f"plan row {r['id']}: cue cite on a {r['medium']} row (cue is audio-only)")
+        dep = r.get("depends")
+        if dep is not None:
+            if r.get("reuse"):
+                raise ValueError(f"plan row {r['id']}: depends only for modifier producers, never on a reuse row")
+            if not isinstance(dep, str) or dep == r["id"] or dep not in ids:
+                raise ValueError(f"plan row {r['id']}: depends {dep!r} does not name another plan row")
+    graph = {r["id"]: r["depends"] for r in rows if r.get("depends")}
+    for start in graph:  # depends cycle can never be ordered (r7)
+        path, cur = [], start
+        while cur in graph:
+            if cur in path:
+                raise ValueError(f"plan depends cycle: {' -> '.join(path + [cur])}")
+            path.append(cur); cur = graph[cur]
     return plan, rows
+
+
+# Per-medium producer whitelist + cite shape, mirrored from plan_check.py
+# (Noema ASSET-PACK r7). Keep in sync: plan_check is the plan-time gate,
+# this is the pack close-time re-proof on the same plan bytes.
+PRODUCERS = {
+    "audio": {"AUD-VOICE-TAKE", "AUD-WORD-ONSETS", "AUD-MUSIC-FIND",
+              "AUD-SFX-FIND", "AUD-EDIT"},
+    "image": {"IMG-GENERATE", "IMG-EDIT", "IMG-FIND", "BL-STILL"},
+    "video": {"VID-BLENDER-RENDER", "VID-FIND", "VID-EDIT"},
+    "blender": {"BL-MODEL", "BL-MATERIAL", "BL-LIGHT-CAMERA",
+                "BL-ANIMATE", "BL-STILL"},
+    "motion": {"MG-ELEMENT", "MG-LABEL", "MG-RIG", "MG-EFFECT"},
+    "data": {"DATA-FIND"}}
+CITE = re.compile(r"^(p[1-9]\d*\.[1-9]\d*|cue:[A-Za-z0-9_.-]+)$")
 
 
 # medium -> asset_path extensions coverage accepts (Noema ASSET-PACK r6:
@@ -409,15 +449,50 @@ def cmd_asset_children(a):
                 at[y["instance_id"]] <= at[x["instance_id"]]:
             return refuse(f"Blender chain order: {y['type_id']} {y['instance_id']} done_at "
                           f"{y.get('done_at')!r} is not after {x['type_id']} {x['instance_id']} {x.get('done_at')!r}")
-    producers = [k for k in live if k.get("type_id") not in ("ASSET-REGISTER", "ASSET-PACK-REVIEW")]
+    # Noema ASSET-PACK r7: empty producer maker_run/claimed_by made the
+    # non-maker comparison vacuous, review sharing a REGISTER child's
+    # maker passed, and done_at before claimed_at passed. Every child
+    # carries non-empty provenance, claimed_at parses as an instant not
+    # after done_at, and the review differs from register children too.
+    for k in live:
+        for f in ("maker_run", "claimed_by"):
+            if not str(k.get(f) or "").strip():
+                return refuse(f"child {k['instance_id']} ({k.get('type_id')}) has no {f} "
+                              "(provenance unproved)")
+        c_at = parse_instant(k.get("claimed_at"))
+        if c_at is None:
+            return refuse(f"child {k['instance_id']} claimed_at {k.get('claimed_at')!r} "
+                          "is not an ISO instant with a timezone offset")
+        if c_at > at[k["instance_id"]]:
+            return refuse(f"child {k['instance_id']} claimed_at {k.get('claimed_at')!r} "
+                          f"is after its done_at {k.get('done_at')!r}")
+    # Noema ASSET-PACK r7: a modifier producer (IMG-EDIT) DONE before the
+    # producer of the plan row named in depends passed; the depends field
+    # was never read. Order it after that row's producer (a reuse base is
+    # already approved, so it imposes no producer order).
+    row_by_id = {r["id"]: r for r in rows}
+    prod_of = {}
+    for r in produced:
+        prod_of[r["id"]] = [k for k in by_row.get(r["id"], [])
+                            if k.get("type_id") == r.get("producer")][0]
+    for r in produced:
+        dep = r.get("depends")
+        if dep and dep in prod_of:
+            mod, base = prod_of[r["id"]], prod_of[dep]
+            if at[mod["instance_id"]] <= at[base["instance_id"]]:
+                return refuse(f"modifier {mod['type_id']} {mod['instance_id']} done_at "
+                              f"{mod.get('done_at')!r} is not after producer "
+                              f"{base['instance_id']} {base.get('done_at')!r} of depends "
+                              f"row {dep} (plan_row {r['id']})")
     for f in ("maker_run", "claimed_by"):  # review sharing a producer's maker passed
         rv = str(review.get(f) or "").strip()
-        if not rv:
-            return refuse(f"ASSET-PACK-REVIEW has no {f} (non-maker unproved)")
-        for k in producers:
+        for k in live:
+            if k is review:
+                continue
             if str(k.get(f) or "").strip() == rv:
-                return refuse(f"ASSET-PACK-REVIEW {f} {rv!r} equals producer "
-                              f"{k['instance_id']} {f} (reviewer must be non-maker)")
+                return refuse(f"ASSET-PACK-REVIEW {f} {rv!r} equals child "
+                              f"{k['instance_id']} ({k.get('type_id')}) {f} "
+                              "(reviewer must be non-maker)")
     print(f"COMPOSITE ASSET-CHILDREN OK {len(live)}/{len(live)} "
           f"({len(produced)} produced rows), review last")
     return 0
@@ -560,9 +635,19 @@ def cmd_asset_note(a):
 TERMINAL_OK = ("CANCELLED", "INVALIDATED", "REJECTED")  # redo predecessors
 
 
+def canon_unit(v):
+    """Canonical unit spelling: '7', '07', '7 ', 'unit-07', 7 and '7.0'
+    are one unit (Noema ASSET-PACK r7: a second RUNNING pack with unit
+    empty, 07 or '7 ' escaped one-open). Empty -> '' (unbound)."""
+    s = str(v if v is not None else "").strip().casefold()
+    m = re.fullmatch(r"(?:unit[-_ ]?)?0*(\d+)(?:\.0+)?", s)
+    return m.group(1) if m else s
+
+
 def cmd_one_open(a):
+    want = canon_unit(a["unit"])
     for fm in all_inst():
-        if (fm.get("type_id") == a["type"] and unit_of(fm) == str(a["unit"])
+        if (fm.get("type_id") == a["type"]
                 and fm.get("instance_id") != a["instance"]
                 and fm.get("lifecycle") not in TERMINAL_OK):
             # empty lifecycle = half-minted, counts as open (Noema ASSET-PACK r3 step 1)
@@ -570,8 +655,14 @@ def cmd_one_open(a):
             # that both closed for one unit must not pass the close re-proof.
             # r6: ESCALATED/KILLED/FAILED and unknown or lowercase lifecycle
             # values passed as closed; only the named terminal set is closed.
-            return refuse(f"another open-or-done {a['type']} for unit {a['unit']}: "
-                          f"{fm['instance_id']} ({fm.get('lifecycle')})")
+            # r7: compare canonical unit spellings; an empty-unit instance
+            # is half-minted and unbound, so it could be this unit and
+            # refuses for every unit until bound or terminally closed.
+            got = canon_unit(unit_of(fm))
+            if got == want or not got:
+                return refuse(f"another open-or-done {a['type']} for unit {a['unit']}: "
+                              f"{fm['instance_id']} ({fm.get('lifecycle')}, "
+                              f"scope.unit {unit_of(fm)!r})")
     print(f"COMPOSITE ONE-OPEN OK {a['type']} unit {a['unit']}")
     return 0
 
@@ -597,7 +688,8 @@ def selftest():
     ok = [0, 0]
 
     def inst(iid, typ, life="DONE", parent="P1", unit="7", src="tx@abc123",
-              obj="", redo="", done_at=None, maker=None, claimed=None):
+              obj="", redo="", done_at=None, maker=None, claimed=None,
+              claimed_at="2026-12-15T09:00:00+00:00"):
         if done_at is None:  # register after producer, review last (r6 sequence)
             done_at = {"ASSET-REGISTER": "2026-12-15T10:30:00+00:00",
                        "ASSET-PACK-REVIEW": "2026-12-15T11:00:00+00:00"}.get(
@@ -606,8 +698,9 @@ def selftest():
             f.write(f"---\ninstance_id: {iid}\ntype_id: {typ}\nlifecycle: {life}\n"
                     f"parent_instance: {parent}\nscope: {{unit: '{unit}'}}\n"
                     f"source: ['{src}']\nobjective: '{obj}'\nredo_of: '{redo}'\n"
-                    f"claimed_by: '{claimed or 'worker-' + iid}'\n"
-                    f"maker_run: '{maker or 'run-' + iid}'\n"
+                    f"claimed_by: '{claimed if claimed is not None else 'worker-' + iid}'\n"
+                    f"claimed_at: '{claimed_at}'\n"
+                    f"maker_run: '{maker if maker is not None else 'run-' + iid}'\n"
                     f"done_at: '{done_at}'\n---\n")
 
     def run(fn, a, want, label, stdin=None):
@@ -973,6 +1066,77 @@ def selftest():
     inst("P4", "ASSET-PACK", life="CANCELLED", parent="")
     run(cmd_one_open, {"type": "ASSET-PACK", "unit": "7", "instance": "P9"}, 0,
         "cancelled predecessor pack allowed by one-open (r6 terminal set)")
+    os.remove(os.path.join(INST, "P4.md"))
+    # ---- Noema ASSET-PACK r7 planted cases ----
+    run(cmd_asset_children, aa, 0, "r7 good asset children (provenance present)")
+    inst("K1", "IMG-FIND", obj="plan_row: a1", src=f"plan.json @{plan_sha}", maker="")
+    run(cmd_asset_children, aa, 3, "producer empty maker_run refused (r7 vacuous non-maker)")
+    inst("K1", "IMG-FIND", obj="plan_row: a1", src=f"plan.json @{plan_sha}", claimed="")
+    run(cmd_asset_children, aa, 3, "producer empty claimed_by refused (r7)")
+    inst("K1", "IMG-FIND", obj="plan_row: a1", src=f"plan.json @{plan_sha}",
+         claimed_at="2026-12-15T10:05:00+00:00")
+    run(cmd_asset_children, aa, 3, "producer claimed_at after done_at refused (r7)")
+    inst("K1", "IMG-FIND", obj="plan_row: a1", src=f"plan.json @{plan_sha}",
+         claimed_at="banana")
+    run(cmd_asset_children, aa, 3, "producer claimed_at banana refused (r7)")
+    inst("K1", "IMG-FIND", obj="plan_row: a1", src=f"plan.json @{plan_sha}")
+    inst("K5", "ASSET-PACK-REVIEW", src=f"plan.json @{plan_sha}", maker="run-K2")
+    run(cmd_asset_children, aa, 3, "review sharing a register maker_run refused (r7)")
+    inst("K5", "ASSET-PACK-REVIEW", src=f"plan.json @{plan_sha}", claimed="worker-K2")
+    run(cmd_asset_children, aa, 3, "review sharing a register claimed_by refused (r7)")
+    inst("K5", "ASSET-PACK-REVIEW", src=f"plan.json @{plan_sha}")
+    # depends ordering: IMG-EDIT depends on a1, DONE before its base producer
+    plan_e = {"unit": "7", "pdf_sha": "pdfsha1", "assets": [
+        {"id": "a1", "medium": "image", "role": "hero", "cite": "p1.1",
+         "producer": "IMG-GENERATE"},
+        {"id": "a2", "medium": "image", "role": "hero-edit", "cite": "p1.2",
+         "producer": "IMG-EDIT", "depends": "a1"}]}
+    plan_ep = os.path.join(t, "plan_e.json"); json.dump(plan_e, open(plan_ep, "w"))
+    plan_e_sha = hashlib.sha256(open(plan_ep, "rb").read()).hexdigest()
+    tf3 = os.path.join(t, "ASSET-PACK3.md")
+    open(tf3, "w").write('---\nchildren: ["ASSET-REGISTER", "ASSET-PACK-REVIEW", "IMG-GENERATE", "IMG-EDIT"]\n---\n')
+    for iid, typ, obj, dat in (("E1", "IMG-GENERATE", "plan_row: a1", "2026-12-15T10:00:00+00:00"),
+                               ("E2", "ASSET-REGISTER", "plan_row: a1", "2026-12-15T10:30:00+00:00"),
+                               ("E3", "IMG-EDIT", "plan_row: a2", "2026-12-15T09:30:00+00:00"),
+                               ("E4", "ASSET-REGISTER", "plan_row: a2", "2026-12-15T10:30:00+00:00"),
+                               ("E5", "ASSET-PACK-REVIEW", "", "2026-12-15T11:00:00+00:00")):
+        inst(iid, typ, parent="P8", obj=obj, src=f"plan_e.json @{plan_e_sha}", done_at=dat)
+    ea = {"instance": "P8", "unit": "7", "plan": plan_ep, "plan-sha": plan_e_sha, "type-file": tf3}
+    run(cmd_asset_children, ea, 3, "IMG-EDIT DONE before depends base producer refused (r7)")
+    inst("E3", "IMG-EDIT", parent="P8", obj="plan_row: a2",
+         src=f"plan_e.json @{plan_e_sha}", done_at="2026-12-15T10:15:00+00:00")
+    run(cmd_asset_children, ea, 0, "IMG-EDIT DONE after depends base producer accepted (r7)")
+    # producer whitelist + cite shape in load_plan (children and coverage)
+    plan_f = json.loads(json.dumps(plan))
+    plan_f["assets"][1].update(producer="IMG-FIND", role="banana", cite="banana")
+    plan_fp = os.path.join(t, "plan_f.json"); json.dump(plan_f, open(plan_fp, "w"))
+    plan_f_sha = hashlib.sha256(open(plan_fp, "rb").read()).hexdigest()
+    json.dump(reg, open(reg_p, "w"))
+    run(cmd_coverage, dict(ca, plan=plan_fp, **{"plan-sha": plan_f_sha}), 3,
+        "audio row producer IMG-FIND banana cite refused in coverage (r7 whitelist)")
+    run(cmd_asset_children, dict(aa, plan=plan_fp, **{"plan-sha": plan_f_sha}), 3,
+        "audio row producer IMG-FIND banana cite refused in asset-children (r7)")
+    plan_g = json.loads(json.dumps(plan)); plan_g["assets"][0]["cite"] = "banana"
+    plan_gp = os.path.join(t, "plan_g.json"); json.dump(plan_g, open(plan_gp, "w"))
+    run(cmd_coverage, dict(ca, plan=plan_gp,
+        **{"plan-sha": hashlib.sha256(open(plan_gp, "rb").read()).hexdigest()}), 3,
+        "banana cite with whitelisted producer refused (r7 cite shape)")
+    plan_h = json.loads(json.dumps(plan)); plan_h["assets"][0]["cite"] = "cue:B1"
+    plan_hp = os.path.join(t, "plan_h.json"); json.dump(plan_h, open(plan_hp, "w"))
+    run(cmd_coverage, dict(ca, plan=plan_hp,
+        **{"plan-sha": hashlib.sha256(open(plan_hp, "rb").read()).hexdigest()}), 3,
+        "cue cite on image row refused (r7)")
+    # one-open canonical unit spellings
+    for unit in ("", "07", "7 ", "unit-07"):
+        inst("P4", "ASSET-PACK", life="RUNNING", parent="", unit=unit)
+        run(cmd_one_open, {"type": "ASSET-PACK", "unit": "7", "instance": "P9"}, 3,
+            f"second RUNNING pack scope.unit {unit!r} refused by one-open (r7)")
+    inst("P4", "ASSET-PACK", life="RUNNING", parent="", unit="8")
+    run(cmd_one_open, {"type": "ASSET-PACK", "unit": "7", "instance": "P9"}, 0,
+        "pack for unit 8 allowed beside unit 7 (r7)")
+    inst("P4", "ASSET-PACK", life="CANCELLED", parent="", unit="")
+    run(cmd_one_open, {"type": "ASSET-PACK", "unit": "7", "instance": "P9"}, 0,
+        "cancelled empty-unit pack allowed by one-open (r7 terminal set)")
     os.remove(os.path.join(INST, "P4.md"))
     shutil.rmtree(t)
     print(f"composite_check selftest {ok[0]}/{ok[1]}")

@@ -1,0 +1,63 @@
+[
+ {
+  "job_id": "TLDR-1522b",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1522b.md",
+   "core/jobs/ab_checks.py",
+   "core/jobs/adhoc_checks.py",
+   "core/jobs/commit_check.py",
+   "core/jobs/composite_check.py",
+   "core/jobs/json_checks.py",
+   "job_types/_claims/locks/AB-BUILD.fix.v6.lock",
+   "job_types/_claims/locks/AB-PICK.fix.v6.lock",
+   "job_types/_claims/locks/AD-HOC.fix.v4.lock",
+   "job_types/_claims/locks/ASSET-PACK.fix.v7.lock",
+   "job_types/_claims/locks/ASSET-RELINK.fix.v9.lock",
+   "job_types/_writer/specs_ravi_abbuild_tldr1522_fix.json",
+   "job_types/_writer/specs_ravi_abpick_tldr1522_fix.json",
+   "job_types/_writer/specs_ravi_adhoc_tldr1522_fix.json",
+   "job_types/_writer/specs_ravi_assetpack_tldr1522_fix.json",
+   "job_types/_writer/specs_ravi_assetrelink_tldr1522_fix.json",
+   "job_types/_writer/write_types.py",
+   "job_types/ab/AB-BUILD.md",
+   "job_types/ab/AB-PICK.md",
+   "job_types/asset/ASSET-PACK.md",
+   "job_types/json/ASSET-RELINK.md",
+   "job_types/system/AD-HOC.md",
+   "jobs/ctx/TLDR-1522b.md"
+  ],
+  "deletes": [],
+  "lines_added": 1117,
+  "lines_removed": 90,
+  "beat_bytes": {
+   "TLDR-1522b.md": [
+    0,
+    301
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "owner-fixes AB-BUILD v7 AB-PICK v7 AD-HOC v5 ASSET-PACK v8 ASSET-RELINK v10",
+  "enqueued_at": 1797367431.6055837
+ },
+ {
+  "job_id": "SYNC-MERGE-1545",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/68953.md",
+   "jobs/ctx/69006.md",
+   "jobs/ctx/69053.md",
+   "jobs/ctx/69100.md"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ }
+]

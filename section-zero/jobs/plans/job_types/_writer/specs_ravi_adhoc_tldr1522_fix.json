@@ -1,0 +1,84 @@
+[
+ {
+  "children": [],
+  "comp": "none",
+  "context": [
+   "the outcome, its evidence, the catalog (confirm no type fits), the standards groups resolved for this outcome"
+  ],
+  "deliv": [
+   {
+    "check": "python3 plans/core/jobs/adhoc_checks.py proof --deliverable <deliverable_file> --proof-cmd '<proof_cmd>' --proof-sha256 <proof_cmd_sha256> --pinned '<proof_files>'",
+    "kind": "file",
+    "path": "<deliverable_file>"
+   },
+   {
+    "check": "python3 plans/core/jobs/asset_checks.py note <shape_record> --instance <instance_id> --require input,output,proof --words input:3,output:3,proof:2",
+    "kind": "shape_record",
+    "path": "<shape_record>"
+   },
+   {
+    "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require result,next --words result:3,next:3 --no-failed",
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md"
+   },
+   {
+    "check": "python3 plans/core/jobs/json_checks.py claimed-head plans/job_instances/<instance_id>.md <claimed_head>",
+    "kind": "file",
+    "path": "plans/job_instances/<instance_id>.md"
+   }
+  ],
+  "done": [
+   "adhoc_checks.py proof exits 0: deliverable exists, proof_cmd_sha256 recomputes from the exact proof_cmd string, proof_cmd embeds neither the deliverable path nor its basename, every file proof_cmd references is pinned by content sha in proof_files, proof_cmd exits 0 on the deliverable and refuses the same-size corrupted copy under the same basename (first byte flipped, byte count unchanged; a size-only, swapped, self-compare or unpinned-external-script proof fails)",
+   "claimed_head is a declared instance field resolved at claim (not mint), written in the claim commit beside claimed_by/claimed_at and read back by claimed-head check, which refuses unless claimed_head is the claim commit parent (or grandparent when it lands in the next commit): a stale ancestor and an uncommitted claim refuse; job instance file is in target_files",
+   "shape_record names input, output and proof with both proof exit codes so a repeat can be promoted; submit note passes asset_checks.py note --no-failed (a result FAILED note refuses); shape and submit-note truth is reviewer-only (checks prove presence, word bounds and not-FAILED only)",
+   "catalog no-fit search recorded in source; standards groups resolved per outcome applied"
+  ],
+  "est": 12,
+  "extra_inst": [
+   "claimed_head"
+  ],
+  "fail": [
+   "The work grows past one outcome: stop, split it, and name the catalog types or the new type it needs."
+  ],
+  "fill": [
+   "objective=<the one outcome sentence; scope fields filled for the compartment the outcome touches, else empty>",
+   "source=[evidence @sha, catalog @sha with no-fit search (types considered and why none fits)]",
+   "standards_groups resolved per outcome at mint, replacing the template default: structure always, plus transcript/audio/visual when the outcome touches that medium; a missing standard in a resolved group = STOP",
+   "target_files=[<deliverable_file>, <shape_record>, plans/job_instances/<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "target_paths=[] when no JSON is written, else the JSON pointers the outcome may change; may_create_paths=[] or the new paths it may create",
+   "resolve={deliverable_file, shape_record, proof_cmd=<single command with args, no shell operators, no single quote, embedding neither deliverable_file nor its basename and referencing no file outside proof_files; mint ran adhoc_checks.py proof on a good example and it refused the same-size corrupted copy under the same basename before minting; trivial proof_cmd (bare true, test -s, unconditional exit 0, size-only test), self-compare cmp proof and unpinned external-script proof refuse the mint>, proof_cmd_sha256=<64-hex sha256 of the exact proof_cmd string, printf %s no trailing newline, pinned at mint; deliverable 1 check recomputes it so a swapped proof_cmd refuses>, proof_files=<none, or comma-separated path:sha256 for every file proof_cmd references, each such file in source/target_files with its content sha256 pinned at mint>, lead_inbox, claimed_head=<full 40-hex fresh head sha checked at claim, resolved at CLAIM not mint: the claim step writes it into declared instance field claimed_head beside claimed_by/claimed_at in the claim commit itself, so claimed_head is that commit's parent, and the <claimed_head> check token is substituted from the job file at claim/seal, never mint-resolved; read back by claimed-head check>}"
+  ],
+  "flow": "ops",
+  "fs": "system",
+  "group": "system",
+  "id": "AD-HOC",
+  "inputs": [
+   "the outcome and its evidence @sha",
+   "catalog at sha (ASSIGNMENT + type files, no-fit search)",
+   "standards{} groups resolved per outcome at mint (structure always; transcript/audio/visual added when the outcome touches that medium)"
+  ],
+  "kind": "atomic",
+  "lane": "builder",
+  "nopick": "a catalog type covers it (use that type); the outcome is a plan about other jobs; the same ad-hoc shape already ran twice (promote it to a type through condense first)",
+  "output": "deliverable_file proven by adhoc_checks.py proof on the mint-pinned proof_cmd (sha256-pinned, no deliverable path/basename embedded, every referenced file content-sha pinned in proof_files) exiting 0 on it and refusing a same-size corrupted copy under the same basename (first byte flipped), shape_record naming input/output/proof_cmd for condense promotion, submit note bound to instance and not FAILED, claimed_head declared instance field bound to the claim commit parent and read back by claimed-head check",
+  "ready": "a concrete atomic outcome is needed, no catalog type covers its shape (catalog search recorded in source), proof_cmd is resolved at mint as a single command with args (no shell operators, no single quote) that embeds neither the deliverable path nor its basename and references no file that is not pinned by content sha256 in source/target_files (proof_files), mint ran adhoc_checks.py proof on a good example deliverable and it exited 0 while refusing a same-size corrupted copy under the same basename (first byte flipped, byte count unchanged; a bare true/test -s/exit-0 proof, a self-compare cmp proof and an unpinned external-script proof all refuse the mint), and standards_groups are resolved per outcome at mint; proof_cmd is pinned at mint by proof_cmd_sha256 = sha256 of the exact proof_cmd string (printf %s, no trailing newline), so a worker-swapped proof refuses",
+  "review": "non-maker reruns adhoc_checks.py proof (proof_cmd sha256 pin, no deliverable path/basename embedded, every referenced file pinned by content sha, exits 0 on the deliverable and refuses a same-size corrupted copy under the same basename, first byte flipped), confirms no catalog type covered the shape, confirms claimed_head is the claim commit parent, and reads shape_record and submit note against the deliverable: their truth is reviewer-only, the note checks prove presence, instance binding, distinct word bounds and (submit note) not-FAILED only, and distinct gibberish passes them mechanically",
+  "stamp": "ad-hoc done",
+  "start": "Atomic or it is not ad-hoc: one outcome, one proof. The shape note is how a repeat becomes a type. A proof that cannot refuse a same-size corrupted copy under the same basename proves nothing and refuses the mint; a proof that embeds the deliverable path or leans on an unpinned external file refuses too.",
+  "std": [
+   "structure"
+  ],
+  "steps": [
+   "Write claimed_head in the step 1 claim commit itself (full 40-hex fresh head checked at claim, beside claimed_by/claimed_at, so claimed_head is the claim commit's parent; the <claimed_head> token is resolved at claim, not mint); confirm no catalog type covers the shape by searching ASSIGNMENT and type files at sha and record the search in source; confirm proof_cmd_sha256 is sha256 of the exact proof_cmd string, proof_cmd embeds neither the deliverable path nor its basename, every file it references is pinned in proof_files, and adhoc_checks.py proof refused the same-size corrupted copy under the same basename at mint (2 min).",
+   "Produce the single named deliverable outcome inside target_files only (JSON diff inside target_paths/may_create_paths), applying every standards group resolved for this outcome and nothing beyond the one outcome (6 min).",
+   "Run adhoc_checks.py proof on the deliverable (it also runs the sha256-pinned proof_cmd on a same-size corrupted copy under the same basename, first byte flipped, which must refuse) and record both exit codes in shape_record proof line; write shape_record input/output/proof lines for condense promotion (2 min)."
+  ],
+  "sub": "adhoc",
+  "tags": [
+   "system",
+   "adhoc"
+  ],
+  "title": "One atomic job that fits no catalog type yet",
+  "version": 5
+ }
+]
