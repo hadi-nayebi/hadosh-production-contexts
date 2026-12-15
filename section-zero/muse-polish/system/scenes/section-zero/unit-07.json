@@ -1589,9 +1589,86 @@
      "gain": 0.8964
     },
     "visual": {
-     "src": "plans/context/units/unit-07/CHOREOGRAPHY_INTENT.md + VISUAL_NARRATION_v4.md B072; live unit-07 audio layer (no picture layers yet)",
-     "layers": [],
-     "why": "AUDIO LAYER (Hadi 2026-12-13 14:04): no picture yet, no background image; the film background colour shows. Visual layers arrive one element at a time from the approved unit PDF.",
+     "src": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md#B072 + VISUAL_NARRATION_v4.md B072 P15 (house arrow + material steps, boat bundle + purpose steps, shared origin halo on 'one origin')",
+     "layers": [
+      {
+       "id": "boat-bundle@B072",
+       "role": "element",
+       "time": [
+        0.588,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "exit": {
+        "kind": "carry"
+       },
+       "why": "boat bundle with its purpose steps sits in the same shot as the house cluster (P15); enters on the word 'boats' (B072.w03 t0 0.588)",
+       "src": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md#B072 + VISUAL_NARRATION_v4.md B072 P15 (house arrow + material steps, boat bundle + purpose steps, shared origin halo on 'one origin')"
+      },
+      {
+       "id": "house-shaft-bundle@B072",
+       "role": "element",
+       "time": [
+        1.088,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "exit": {
+        "kind": "carry"
+       },
+       "why": "house arrow shaft with its material steps, second cluster in frame (P15); enters on the word 'houses' (B072.w05 t0 1.088)",
+       "src": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md#B072 + VISUAL_NARRATION_v4.md B072 P15 (house arrow + material steps, boat bundle + purpose steps, shared origin halo on 'one origin')"
+      },
+      {
+       "id": "common-origin@B072",
+       "role": "element",
+       "time": [
+        2.148,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "grow"
+       },
+       "exit": {
+        "kind": "carry"
+       },
+       "why": "shared origin point bottom-left brightens into a larger halo on 'one origin' (B072.w09-w10, P15)",
+       "src": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md#B072 + VISUAL_NARRATION_v4.md B072 P15 (house arrow + material steps, boat bundle + purpose steps, shared origin halo on 'one origin')"
+      },
+      {
+       "id": "trace-to-origin@B072",
+       "role": "motion",
+       "time": [
+        1.288,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "draw"
+       },
+       "exit": {
+        "kind": "carry"
+       },
+       "why": "both traces run back to the shared origin together on 'trace back' (B072.w06-w07), just before the origin flash (P15 PROPOSED)",
+       "src": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md#B072 + VISUAL_NARRATION_v4.md B072 P15 (house arrow + material steps, boat bundle + purpose steps, shared origin halo on 'one origin')"
+      }
+     ],
+     "why": "Two-direction picture: house shaft/bundle and boat bundle in one shot, traces run back to one common origin (VISUAL_NARRATION_v4 B072 P15). Background stays the unit void decision; no caption+labels-only skeleton.",
      "camera": {
       "move": "hold",
       "src": "plans/context/units/unit-07/CHOREOGRAPHY_INTENT.md + VISUAL_NARRATION_v4.md B072",
