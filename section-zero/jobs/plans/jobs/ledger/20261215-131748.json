@@ -1,0 +1,118 @@
+[
+ {
+  "job_id": "TLDR-1312d",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/AB-FORK.review.v4.lock",
+   "job_types/_claims/locks/AB-SPEC.review.v3.lock",
+   "job_types/_reviews/AB-FORK-ravi-r3.md",
+   "job_types/_reviews/AB-SPEC-ravi-r3.md",
+   "jobs/ctx/TLDR-1312d.md"
+  ],
+  "deletes": [],
+  "lines_added": 65,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "AB-SPEC v3 + AB-FORK v4 deep reviews r3, both accept",
+  "enqueued_at": 1797358524.4910772
+ },
+ {
+  "job_id": "TLDR-1312a",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PDF-SEG-CONTEXT.review.v3.lock",
+   "job_types/_claims/locks/PDF-SEG-DRAFT.review.v3.lock",
+   "job_types/_reviews/PDF-SEG-CONTEXT-ravi-r3.md",
+   "job_types/_reviews/PDF-SEG-DRAFT-ravi-r3.md",
+   "jobs/ctx/TLDR-1312a.md"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "PDF-SEG-CONTEXT v3 + PDF-SEG-DRAFT v3 deep reviews r3, both change",
+  "enqueued_at": 1797358525.533496
+ },
+ {
+  "job_id": "TLDR-1312b",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PDF-PANEL-IMAGE.review.v4.lock",
+   "job_types/_claims/locks/PDF-SEG-IMAGE.review.v3.lock",
+   "job_types/_reviews/PDF-PANEL-IMAGE-ravi-r3.md",
+   "job_types/_reviews/PDF-SEG-IMAGE-ravi-r3.md",
+   "jobs/ctx/TLDR-1312b.md"
+  ],
+  "deletes": [],
+  "lines_added": 63,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "PDF-PANEL-IMAGE v4 + PDF-SEG-IMAGE v3 deep reviews r3, both change",
+  "enqueued_at": 1797358526.6840372
+ },
+ {
+  "job_id": "TLDR-1312c",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PDF-ASSEMBLE.review.v3.lock",
+   "job_types/_claims/locks/PDF-LEGIBILITY.review.v3.lock",
+   "job_types/_reviews/PDF-ASSEMBLE-ravi-r4.md",
+   "job_types/_reviews/PDF-LEGIBILITY-ravi-r3.md",
+   "jobs/ctx/TLDR-1312c.md"
+  ],
+  "deletes": [],
+  "lines_added": 69,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "PDF-ASSEMBLE v3 r4 + PDF-LEGIBILITY v3 r3 deep reviews, both change",
+  "enqueued_at": 1797358527.7010684
+ },
+ {
+  "job_id": "TLDR-1312e",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/AB-RETIRE.review.v3.lock",
+   "job_types/_claims/locks/REV-SAMPLE.review.v3.lock",
+   "job_types/_reviews/AB-RETIRE-ravi-r3.md",
+   "job_types/_reviews/REV-SAMPLE-ravi-r3.md",
+   "jobs/ctx/TLDR-1312e.md"
+  ],
+  "deletes": [],
+  "lines_added": 81,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "AB-RETIRE v3 + REV-SAMPLE v3 deep reviews r3, both change",
+  "enqueued_at": 1797358533.9673676
+ },
+ {
+  "job_id": "SWEEP-1317",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261215-1314-2__liaison__1314.md",
+   "hq/team_ravi/liaison-20261215-1314__liaison__1314.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

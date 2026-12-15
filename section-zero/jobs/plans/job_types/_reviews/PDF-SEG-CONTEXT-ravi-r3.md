@@ -1,0 +1,18 @@
+# PDF-SEG-CONTEXT deep review r3 — Ravi, 2026-12-15
+type: PDF-SEG-CONTEXT v3 (Noema, ASSIGNMENT row 4 pdf, writer Noema reviewer Ravi)
+method: whole v3 file read vs r2; every deliverable check run on good + planted inputs in ~/workspace/scratch/tldr1312-a/PDF-SEG-CONTEXT/; check_types 0 defects, producer_check 96 types 0 orphans
+r2 status: segments check moved to ready_when (fixed); previous-segment DONE in ready_when when segment_index>1 (fixed); claim command + readback cmp named (fixed); pack shape header/standards ids/carry_in none for segment 1 (fixed); Hadi ARC gone (fixed); review_method still samples claims "from report" not pack (not fixed); cite-resolution proof still absent, now honestly HELD as pdf_checks context plan job (verified: pdf_checks.py subcommands are segments/changes/assembled/scene-lines/apply-diff, no context)
+step 1: Claim via jobs.py claim with non-zero stop for race loser, claimed_by/at commit before work, mint rule target_files includes deliverable plus note paths — deciding command now named, good.
+step 2: Harvest reference frames, invariant-rig rules and standards into pack shape header unit/segment/segment_index, standards ids T1 T2 V5 V7 verbatim, cite lines, carry_in naming previous segment state — shape defined, but claim-to-cite binding still only implied by adjacency.
+step 3: Seal final commit, readback git show FETCH_HEAD cmp per target file, submit note instance and result lines — queued-not-landed now a command, good.
+deliverable 1: context_pack grep cite-format plus carry_in presence — planted-fail: fake pack citing NOPE_2099.md @deadbeefcafe with carry_in seg-7 wrong-unit exit 0 (must refuse); two uncited claims plus empty carry_in: exit 0; good pack exit 0; empty pack exit 1; CRLF good pack exit 1 false refusal. Interim grep proves one well-formed line, not resolution, binding, segment==scope, or carry_in correctness — HELD statement in output/done-check is honest but proof is not deterministic yet.
+deliverable 2: hq_note container_checks note --instance --keys result — planted-fail: empty note exit 1, note without instance line exit 1, wrong-instance note exit 1, one-char note exit 1, good note exit 0; this deliverable now proves instance binding, accept it.
+standards: transcript T1 locked transcript cited at sha never draft, T2 recall exact wording truth-beats-symmetry (invented-claim plant violates T2 unchecked); visual V5 one style lettering at most two balloons carried to draft, V7 panels_per_page consumed via segments readiness.
+deps: PDF-SEGMENT produces segments.json DONE at sha; PDF-SEG-CONTEXT produces previous segment pack for carry_in; TX-AMEND changes locked transcript sha and must invalidate; consumer is PDF-SEG-DRAFT.
+lens category: atomic builder pdf/production, 7 min bucket 10 kill 20 consistent; subgroup fixed from readiness.
+lens video-agnostic: no video/unit/person names now; invariant-rig remains project jargon a fresh builder cannot resolve from injected context.
+lens compartment: segment correct, header carries segment/segment_index, but no check compares header segment to scope.segment.
+lens information flow: transcript->PDF correct and carry chain n-1 to n now gated; flow integrity (nothing added beyond sources) still unchecked until context checker lands.
+verdict: change
+change: land pdf_checks context plan job (every claim bound to cite, cite path+sha resolves, segment==scope, carry_in n-1 same unit or none only at index 1, empty carry_in refused, CRLF normalised, planted selftests for r3 fake/uncited/CRLF plants) and make it deliverable 1 check, dropping interim grep
+change: review_method samples 5 claims from the pack, not the report; define invariant-rig or replace with standards-named term
