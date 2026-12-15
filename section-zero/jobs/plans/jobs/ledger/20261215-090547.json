@@ -1,0 +1,70 @@
+[
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0813-1215",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/68577.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-15 09:29 EST",
+  "enqueued_at": 1797343167.0573978
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0513-1215",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/68149.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 09:29 EST (62028)",
+  "enqueued_at": 1797343168.0492923
+ },
+ {
+  "job_id": "TLDR-0945",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-715.md",
+   "job_types/_writer/specs_ravi_asset2.json",
+   "job_types/asset/AUD-EAR-VERDICT.md",
+   "jobs/ctx/TLDR-0945.md"
+  ],
+  "lines_added": 54,
+  "lines_removed": 33,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "r-715 + AUD-EAR-VERDICT v2",
+  "enqueued_at": 1797343171.5002403
+ },
+ {
+  "job_id": "SWEEP-0905",
+  "author": "ravi",
+  "files": [
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "hq/TIME_LEDGER.md",
+   "hq/team_ravi/manifesto-20261215-0903-2__manifesto__0903.md",
+   "hq/team_ravi/manifesto-20261215-0903__manifesto__0903.md",
+   "hq/team_ravi/tldr-20261215-0903__tldr__0903.md"
+  ],
+  "lines_added": 891,
+  "lines_removed": 792,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]
