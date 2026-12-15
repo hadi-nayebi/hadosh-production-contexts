@@ -35,7 +35,26 @@ Operation classes (the lens):
 | 18 | SCHEMA-MIGRATE | unit | schema | atomic | 15 | one unit → new shape, identity proof (no time moves) | after #17 |
 | 19 | JSON-REVIEW | unit | review | atomic | 25 | unit file + PDF → wrong-depth, duplicate, drift findings, non-breaking fixes as rows | on demand / per milestone |
 
-Durations: 13 types 3–9 min, 2 at 15–20, 2 at 25, 1 at 45 (the rare investigation tail).
+## Unit maturity ladder (Hadi 2026-12-15 00:36)
+A unit is a deliverable like a PDF: it enters video.json when its PDF reaches 100%, grows through the
+atomic/composite jobs above to an honest 80, Hadi checkpoint, then 99, then Hadi's 100.
+The score lives at UNIT level only; scenes, beats and items have no approval gates.
+
+| # | Type | Level | Class | Kind | Own min | Input → output | Runs when |
+|---|---|---|---|---|---:|---|---|
+| 20 | UNIT-JSON | unit | composite | composite | 8 | 100% PDF → one unit from entry in video.json to Hadi's 100 (parent of everything below) | PDF 100% |
+| 21 | UNIT-SCORE | unit | review | atomic | 9 | unit JSON + live render + PDF → score /100 by a non-maker, gaps listed as child jobs | each round |
+| 22 | UNIT-STAMP80 | unit | stamp | atomic | 10 | unit at honest 80 → voice note + live link + 1–2 questions to Hadi, feedback recorded | score ≥80 |
+| 23 | UNIT-APPLY | unit | fill | atomic | 5 | one Hadi feedback item → one change | after stamp |
+| 24 | UNIT-FINAL100 | unit | stamp | atomic | 8 | Hadi's 100 → approval record, unit locked, A/B only after | Hadi approves |
+
+Ladder: PDF 100% → UNIT-JSON opens → VIDEO-LINK-UNIT → UNIT-SYNC-PDF (fills, scenes, beats, visuals, choreo) → CHECK/STAGE → UNIT-SCORE → repeat until 80 → UNIT-STAMP80 → UNIT-APPLY ×n → 99 → UNIT-FINAL100.
+Mirrors the PDF ladder (13 types) one level down: transcript→PDF→100 then PDF→unit JSON→100.
+
+Open (decision for Hadi): the 14 units already exist as audio skeletons from the locked transcripts (live film). Keep that as a pre-ladder skeleton state (audio + captions in one void scene), with the 80/99/100 ladder starting at PDF 100%? Or does a unit enter video.json only at PDF 100%?
+Default for beats: live inside scenes (skeleton = one default void scene).
+
+Durations (24 types): 19 at 3–10 min, 2 at 15–20, 2 at 25, 1 at 45 (the rare investigation tail).
 
 Order for one unit:
 - transcript locks: UNIT-CREATE → VIDEO-LINK-UNIT → BEAT-ADD ×n (parallel) → BEAT-AUDIO-LINK ×n → CHECK → STAGE
