@@ -60,7 +60,24 @@ The hourly slot (manifesto) runs OPS-PLAN-HOUR for the next hour + the time-of-d
 3. Report its lane's lifecycle numbers: claimed, submitted, refused by checker, reviewed yes/no, own minutes vs type estimate.
 Their instructions are rewritten from this design after Hadi's yes (not before).
 
-## 5. Open questions
+## 5. Ravi-main's operating loop — the seesaw (Hadi 2026-12-15 01:31)
+
+Hadi: "you're essentially seesawing through creating pending jobs and then analyzing the system's health from different lens… some jobs belong to side chats, some jobs you often run, and some jobs you invent on the fly."
+
+1. **Fill**: read the day plan, then create pending instances for the coming hours (OPS-PLAN-HOUR → OPS-INSTANCE-CREATE) until every lane's claimable queue reaches its **high-water mark** (proposed: about 2 hours of that lane's measured throughput).
+2. **Improve while lanes consume**: Ravi's own workers run main-owned jobs:
+   - **SYS-LENS**: one production-system health lens per run (flow, wait times, checker refusals, review flips, type durations vs estimates, comms, cost), investigated from data, ending in a fix or a new row. These are the review jobs Ravi defines for himself.
+   - orchestration and infrastructure repairs (OPS-QUEUE-REPAIR, OPS-INFRA-REPAIR), specific investigations, and allocation changes.
+3. **Refill**: when any lane's claimable queue dips under its **low-water mark** (proposed: about 30 min of its throughput), the next TLDR goes back to step 1 for that lane first.
+
+**Three kinds of jobs by owner**
+- **Lane jobs**: atomic or composite types the side chats claim (PDF, JSON, assets, review, delivery).
+- **Main jobs**: types Ravi's own workers run often (OPS-*, SYS-LENS, REV-SAMPLE, REV-GATE-BUILD).
+- **Ad-hoc jobs**: invented on the fly when no type fits. They use one fixed **AD-HOC** template: objective, why no type fits, target files, done-check, git stamp. Same life cycle, same commit checker. An ad-hoc job done twice in the same shape gets promoted to a real type by OPS-CONDENSE.
+
+Count: +SYS-LENS, +AD-HOC → **96 types** (under 100).
+
+## 6. Open questions
 1. OPS-PLAN-HOUR inside the hourly manifesto, or its own wake?
 2. Who owns OPS-CONDENSE: Learning lane (proposed) or the reviewer of each job?
 3. Lease length per type = 2× its own-minutes estimate?
