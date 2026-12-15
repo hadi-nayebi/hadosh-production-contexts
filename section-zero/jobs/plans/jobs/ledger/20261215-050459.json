@@ -1,0 +1,47 @@
+[
+ {
+  "job_id": "TLDR-0457-1215",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-0457-1215.md",
+   "hq/FOCUS.md",
+   "hq/LESSONS.md",
+   "hq/NOEMA_NEXT.md",
+   "hq/team_ravi/tldr-20261215-0501-2__tldr__0501.md",
+   "hq/team_ravi/tldr-20261215-0501__tldr__0501.md",
+   "jobs/ctx/TLDR-0457-1215.md"
+  ],
+  "lines_added": 70,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "TLDR-0457-1215.md": [
+    0,
+    1003
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "catalog held 67/93; ASSIGNMENT per-row zero-claim sweep + FOCUS 05:00 + L-887",
+  "enqueued_at": 1797328911.9420004
+ },
+ {
+  "job_id": "SWEEP-0504",
+  "author": "ravi",
+  "files": [
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "hq/TIME_LEDGER.md",
+   "hq/team_ravi/manifesto-20261215-0501-2__manifesto__0501.md",
+   "hq/team_ravi/manifesto-20261215-0501__manifesto__0501.md"
+  ],
+  "lines_added": 925,
+  "lines_removed": 756,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]

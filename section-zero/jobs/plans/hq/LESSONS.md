@@ -3018,3 +3018,22 @@ Evidence: r-689 fresh-git 74 files 55 defects (51 prove-only + 4 TLDR drafts); l
 | Lane | Applied |
 |---|---|
 | Ravi | applied: AGENTS.md deliverable rule + SHARED rebuilt, ASSIGNMENT/FOCUS synced (TLDR-0442) |
+
+## L-888 db-page-results-are-files-not-transcription · 2026-12-15 05:05 EST · Ravi MANIFESTO-0500-1215
+- Mistake: the hourly time-of-day step was skipped/cited stale (MANIFESTO-0400) because paging ~430 main-chat turns through the db tool looked like manual JSON transcription — the reporting sink eating the report.
+- Fix: each db page result is saved by the runtime as a tool-output JSON file; copy those files (sorted by first turn_no) to time_audit/day_pN.json unchanged, then time_of_day.py report. Paged 0-4 (100/100/100/100/48) and re-derived the ledger this run in seconds.
+- Apply: when a tool result is too large to transcribe, look for its saved tool-output file and copy it byte-for-byte to the consumer's input path; never retype rows, never cite a stale ledger as current.
+- Evidence: plans/hq/TIME_LEDGER.md manifesto 2026-12-15 05:0x blocks; day_p0..p4 row counts 100/100/100/100/48.
+| Lane | Applied |
+|---|---|
+| Ravi | applied MANIFESTO-0500: db pages copied to day_p*.json, ledger re-derived, REPORTING 56.5% last hour named |
+
+## L-887 sweep-per-row-claims-not-only-summary · 2026-12-15 05:00 EST · Ravi TLDR-0457
+Mistake: L-885's sweep fixed ASSIGNMENT/FOCUS summaries after the r-689 deliverable gate, but 48 per-row status notes still said "check_types 0 defects 2026-12-15 03:27" for prove-only types. A reader scanning rows leads with a stale zero.
+Fix: grep the whole surface for the old pass claim, not only the summary; per-row notes now say prove-only/conversion owed. Verify grep count 0.
+Apply: after any new gate, sweep summaries AND row-level notes in the same commit.
+Evidence: ASSIGNMENT.md 48 rows replaced TLDR-0457, grep "0 defects" = 0, check_types local 74 files 67 defects unchanged.
+
+| Lane | Applied |
+|---|---|
+| Ravi | applied: ASSIGNMENT.md per-row sweep (TLDR-0457) |
