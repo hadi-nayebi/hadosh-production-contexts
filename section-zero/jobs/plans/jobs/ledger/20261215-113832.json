@@ -1,0 +1,34 @@
+[
+ {
+  "job_id": "TLDR-1137",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-757.md",
+   "hq/team_ravi/tldr-20261215-1135__tldr__1135.md",
+   "job_types/_reviews/REV-CHECK-ALL-ravi-r1.md",
+   "jobs/ctx/TLDR-1137.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "r-757 + review 35",
+  "enqueued_at": 1797352583.5512667
+ },
+ {
+  "job_id": "SWEEP-1138",
+  "author": "ravi",
+  "files": [
+   "hq/FOCUS.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
