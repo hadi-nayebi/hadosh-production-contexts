@@ -3,10 +3,10 @@ type_id: UNIT-AUDIO-PASS
 title: "Own one unit's audio line to an audio-only unit"
 group: json
 subgroup: audio-line
-version: 4
+version: 5
 status: draft-for-review
 kind: composite
-children: ["BEAT-TEXT-FILL", "BEAT-AUDIO-LINK", "UNIT-AUDIO-FEEL", "JSON-CHECK"]
+children: ["BEAT-TEXT-FILL", "AUD-VOICE-TAKE", "AUD-WORD-ONSETS", "BEAT-AUDIO-LINK", "UNIT-AUDIO-FEEL", "JSON-CHECK"]
 owner: lead
 default_lane: builder
 side_chats: ["builder"]
@@ -15,19 +15,19 @@ ready_when: "BEAT-CREATE DONE for this scope.video,scope.unit at the pinned unit
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
 do_not_pick_when: "transcript not locked; another UNIT-AUDIO-PASS live or DONE for this video+unit; unit already approval stage 100"
 inputs: ["unit file @sha with beat containers (BEAT-CREATE)", "locked transcript @sha", "video + unit standards{} @sha"]
-output: "audio line complete: every beat text-filled and audio-linked, pauses felt, JSON-CHECK green, /unit/audio_line_status = done; staging/playable is LIVE-PROMOTE's promise, not this type's"
+output: "audio line complete: every beat text-filled, voiced, onset-aligned and audio-linked, pauses felt, JSON-CHECK green, /unit/audio_line_status = done; staging/playable is LIVE-PROMOTE's promise, not this type's"
 estimated_minutes: 7
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: "non-maker"
-review_method: "the close deliverable exits 0: beat ids recomputed from the pinned unit file's beats[] in the check itself (never resolve.beat_count), exactly one finished BEAT-TEXT-FILL and BEAT-AUDIO-LINK child per real beat id (ghost-beat scope and short counts refuse), one-open re-run at close exits 0, check_all exits 0; then a non-maker plays the unit end to end and records yes/no"
+review_method: "the close deliverable exits 0: beat ids recomputed from the pinned unit file's beats[] in the check itself (never resolve.beat_count), exactly one finished BEAT-TEXT-FILL, AUD-VOICE-TAKE, AUD-WORD-ONSETS and BEAT-AUDIO-LINK child per real beat id (ghost-beat scope and short counts refuse), one-open re-run at close exits 0, check_all exits 0; then a non-maker plays the unit end to end and records yes/no"
 film_or_system: film
 skills_to_load: []
 standards_groups: ["audio", "structure"]
 instance_fill: ["scope.video, scope.unit", "source=[unit file @sha, locked transcript @sha, standards @sha]", "target_files=[<unit_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md] plus child instance files minted at claim", "target_paths=[/unit/audio_line_status] (parent writes only its own status; beat paths belong to children)", "may_create_paths=[/unit/audio_line_status]", "resolve={video_config, unit_file, lead_inbox}"]
 info_flow: "assets->JSON"
 compartment: unit
-deliverables: [{"kind": "children", "path": "plans/job_instances/<instance_id>.md", "check": "bash -c \"ids=\\$(jq -r '.unit.beats[].id' <unit_file> | sort); test -n \\\"\\$ids\\\" || exit 1; for T in BEAT-TEXT-FILL BEAT-AUDIO-LINK; do got=\\$(for f in plans/job_instances/*.md; do grep -qE '^parent_instance: \\\"?<instance_id>\\\"?$' \\\"\\$f\\\" && grep -q \\\"^type_id: \\$T\\$\\\" \\\"\\$f\\\" && grep -qE '^lifecycle: \\\"?((DONE)|(LANDED)|(CONDENSED))\\\"?$' \\\"\\$f\\\" && sed -n 's/.*beat: \\\"\\([^\\\"]*\\)\\\".*/\\1/p' \\\"\\$f\\\" | head -1; done | sort); test \\\"\\$got\\\" = \\\"\\$ids\\\" || exit 1; done; n=\\$(printf '%s\\n' \\\"\\$ids\\\" | wc -l); python3 plans/core/jobs/instance_checks.py close <instance_id> --expect-types BEAT-TEXT-FILL,BEAT-AUDIO-LINK,UNIT-AUDIO-FEEL,JSON-CHECK --counts BEAT-TEXT-FILL:\\$n,BEAT-AUDIO-LINK:\\$n\""}, {"kind": "json_path", "path": "<unit_file>#/unit/audio_line_status", "check": "python3 plans/core/jobs/json_checks.py eq <unit_file> /unit/audio_line_status done"}, {"kind": "file", "path": "<unit_file>", "check": "python3 plans/core/compartments/check_all.py --config <video_config>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require audio_line_status,result --words result:3 --equal audio_line_status=done"}, {"kind": "children", "path": "plans/job_instances/<instance_id>.md", "check": "python3 plans/core/jobs/instance_checks.py one-open <instance_id> --key scope.video,scope.unit"}]
+deliverables: [{"kind": "children", "path": "plans/job_instances/<instance_id>.md", "check": "bash -c \"ids=\\$(jq -r '.unit.beats[].id' <unit_file> | sort); test -n \\\"\\$ids\\\" || exit 1; for T in BEAT-TEXT-FILL AUD-VOICE-TAKE AUD-WORD-ONSETS BEAT-AUDIO-LINK; do got=\\$(for f in plans/job_instances/*.md; do grep -qE '^parent_instance: \\\"?<instance_id>\\\"?$' \\\"\\$f\\\" && grep -q \\\"^type_id: \\$T\\$\\\" \\\"\\$f\\\" && grep -qE '^lifecycle: \\\"?((DONE)|(LANDED)|(CONDENSED))\\\"?$' \\\"\\$f\\\" && sed -n 's/.*beat: \\\"\\([^\\\"]*\\)\\\".*/\\1/p' \\\"\\$f\\\" | head -1; done | sort); test \\\"\\$got\\\" = \\\"\\$ids\\\" || exit 1; done; n=\\$(printf '%s\\n' \\\"\\$ids\\\" | wc -l); python3 plans/core/jobs/instance_checks.py close <instance_id> --expect-types BEAT-TEXT-FILL,AUD-VOICE-TAKE,AUD-WORD-ONSETS,BEAT-AUDIO-LINK,UNIT-AUDIO-FEEL,JSON-CHECK --counts BEAT-TEXT-FILL:\\$n,AUD-VOICE-TAKE:\\$n,AUD-WORD-ONSETS:\\$n,BEAT-AUDIO-LINK:\\$n\""}, {"kind": "json_path", "path": "<unit_file>#/unit/audio_line_status", "check": "python3 plans/core/jobs/json_checks.py eq <unit_file> /unit/audio_line_status done"}, {"kind": "file", "path": "<unit_file>", "check": "python3 plans/core/compartments/check_all.py --config <video_config>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require audio_line_status,result --words result:3 --equal audio_line_status=done"}, {"kind": "children", "path": "plans/job_instances/<instance_id>.md", "check": "python3 plans/core/jobs/instance_checks.py one-open <instance_id> --key scope.video,scope.unit"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -71,21 +71,21 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 3. Steps (stamp each step's start time in the job file)
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
-2. Mint children (2 min): BEAT-TEXT-FILL and BEAT-AUDIO-LINK one per beat id read from the pinned unit file's beats[], UNIT-AUDIO-FEEL, JSON-CHECK, parent_instance = this instance, dependency order text -> link -> feel -> check; instance_checks missing --expect-types BEAT-TEXT-FILL,BEAT-AUDIO-LINK,UNIT-AUDIO-FEEL,JSON-CHECK exits 0.
+2. Mint children (2 min): per beat id read from the pinned unit file's beats[] one BEAT-TEXT-FILL, one AUD-VOICE-TAKE, one AUD-WORD-ONSETS and one BEAT-AUDIO-LINK; then UNIT-AUDIO-FEEL and JSON-CHECK; parent_instance = this instance, dependency order per beat text -> take -> onsets -> link, then feel -> check (the take and onset types require a parent UNIT-AUDIO-PASS mint and BEAT-AUDIO-LINK is ready only on both); instance_checks missing --expect-types BEAT-TEXT-FILL,AUD-VOICE-TAKE,AUD-WORD-ONSETS,BEAT-AUDIO-LINK,UNIT-AUDIO-FEEL,JSON-CHECK exits 0.
 3. Wait HELD on children (0 own min): held_on names the open children; held time leaves the kill clock.
-4. Close (3 min): close deliverable (beat ids recomputed from <unit_file>, one finished text/link child per real beat), one-open re-run at close, check_all exits 0, write /unit/audio_line_status = done (the only parent write), note via asset_checks with audio_line_status=done bound.
+4. Close (3 min): close deliverable (beat ids recomputed from <unit_file>, one finished text/take/onsets/link child per real beat), one-open re-run at close, check_all exits 0, write /unit/audio_line_status = done (the only parent write), note via asset_checks with audio_line_status=done bound.
 5. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Commit touches exactly target_files; JSON diff inside /unit/audio_line_status only.
-- close exit 0 with beat ids recomputed from the pinned unit file: exactly one finished BEAT-TEXT-FILL and one BEAT-AUDIO-LINK group per real beat id, all with non-maker review; a ghost beat scope or a count short of beats[] refuses
+- close exit 0 with beat ids recomputed from the pinned unit file: exactly one finished BEAT-TEXT-FILL, AUD-VOICE-TAKE, AUD-WORD-ONSETS and BEAT-AUDIO-LINK per real beat id, all with non-maker review; a ghost beat scope, a missing take/onset child or a count short of beats[] refuses
 - one-open re-run at close exit 0: no second UNIT-AUDIO-PASS live or DONE for this video+unit, even if both claimed before either landed
 - audio_line_status equals done by json_checks eq, and the note binds audio_line_status=done
 - hq note passes asset_checks note --instance
 
 ## 5. Report + git stamp
 Subject: `<instance_id> audio line done`
-Trailers: `Job-Type: UNIT-AUDIO-PASS@v4` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: UNIT-AUDIO-PASS@v5` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

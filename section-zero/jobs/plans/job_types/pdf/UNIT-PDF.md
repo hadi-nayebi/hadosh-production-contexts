@@ -3,7 +3,7 @@ type_id: UNIT-PDF
 title: "Grow one unit's storyboard PDF from locked transcript to Hadi's 100"
 group: pdf
 subgroup: composite
-version: 8
+version: 9
 status: draft-for-review
 kind: composite
 children: ["PDF-SEGMENT", "PDF-SEG-CONTEXT", "PDF-SEG-DRAFT", "PDF-PANEL-IMAGE", "PDF-SEG-IMAGE", "PDF-ASSEMBLE", "PDF-LEGIBILITY", "PDF-RAISE10", "PDF-FRESH-CHECK", "PDF-STAMP80", "PDF-APPLY", "PDF-FINAL100"]
@@ -27,7 +27,7 @@ standards_groups: ["transcript", "visual", "structure"]
 instance_fill: ["scope.unit", "source=[TRANSCRIPT_LOCKED.md @<transcript_sha>, neighbour PDFs @<sha>] (each entry ends in its @sha pin, optional (TYPE) producer tag; prose @tokens and hyphen/dot-suffixed refs are refused)", "target_files=[<unit_dir>/UNIT_PDF_STATUS.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "resolve={unit, unit_dir, lead_inbox, transcript_sha, pack_file_name = unit-<NN>.pdf with NN the zero-padded two-digit unit number (unit-07.pdf), final_pdf = plans/shared/approved_units/<pack_file_name> (the PDF-FINAL100 pack_pdf, same derivation), segments = <unit_dir>/segments.json}"]
 info_flow: "transcript->PDF"
 compartment: unit
-deliverables: [{"kind": "file", "path": "<unit_dir>/UNIT_PDF_STATUS.md", "check": "python3 plans/core/jobs/composite_check.py children --instance <instance_id> --unit <unit> --source-sha <transcript_sha> --expect-types PDF-SEGMENT,PDF-SEG-CONTEXT,PDF-SEG-DRAFT,PDF-PANEL-IMAGE,PDF-SEG-IMAGE,PDF-ASSEMBLE,PDF-LEGIBILITY,PDF-RAISE10,PDF-FRESH-CHECK,PDF-STAMP80,PDF-APPLY,PDF-FINAL100"}, {"kind": "file", "path": "<unit_dir>/UNIT_PDF_STATUS.md", "check": "bash -c \"python3 plans/context/pdfscore.py <unit> | python3 plans/core/jobs/composite_check.py pdf-final --unit <unit> --status <unit_dir>/UNIT_PDF_STATUS.md\""}, {"kind": "file", "path": "<unit_dir>/UNIT_PDF_STATUS.md", "check": "python3 plans/core/jobs/composite_check.py status --instance <instance_id> --unit <unit> --status <unit_dir>/UNIT_PDF_STATUS.md"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/composite_check.py note --note plans/hq/<lead_inbox>/<instance_id>-submit.md --unit <unit> --children 12/12 --status <unit_dir>/UNIT_PDF_STATUS.md"}, {"kind": "file", "path": "plans/job_instances/<instance_id>.md", "check": "python3 plans/core/jobs/composite_check.py one-open --type UNIT-PDF --unit <unit> --instance <instance_id>"}, {"kind": "file", "path": "<final_pdf>", "check": "python3 plans/core/jobs/pdf_checks.py scene-lines <final_pdf> --expect-count-from <unit_dir>/segments.json --expect-ids-from <unit_dir>/segments.json --status <unit_dir>/UNIT_PDF_STATUS.md"}]
+deliverables: [{"kind": "file", "path": "<unit_dir>/UNIT_PDF_STATUS.md", "check": "python3 plans/core/jobs/composite_check.py children --instance <instance_id> --unit <unit> --source-sha <transcript_sha> --expect-types PDF-SEGMENT,PDF-SEG-CONTEXT,PDF-SEG-DRAFT,PDF-PANEL-IMAGE,PDF-SEG-IMAGE,PDF-ASSEMBLE,PDF-LEGIBILITY,PDF-RAISE10,PDF-FRESH-CHECK,PDF-STAMP80,PDF-APPLY,PDF-FINAL100"}, {"kind": "file", "path": "<unit_dir>/UNIT_PDF_STATUS.md", "check": "bash -c \"python3 plans/context/pdfscore.py <unit> | python3 plans/core/jobs/composite_check.py pdf-final --unit <unit> --status <unit_dir>/UNIT_PDF_STATUS.md\""}, {"kind": "file", "path": "<unit_dir>/UNIT_PDF_STATUS.md", "check": "python3 plans/core/jobs/composite_check.py status --instance <instance_id> --unit <unit> --status <unit_dir>/UNIT_PDF_STATUS.md"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/composite_check.py note --note plans/hq/<lead_inbox>/<instance_id>-submit.md --unit <unit> --children 12/12 --status <unit_dir>/UNIT_PDF_STATUS.md"}, {"kind": "file", "path": "plans/job_instances/<instance_id>.md", "check": "python3 plans/core/jobs/composite_check.py one-open --type UNIT-PDF --unit <unit> --instance <instance_id>"}, {"kind": "file", "path": "<final_pdf>", "check": "python3 plans/core/jobs/pdf_checks.py scene-lines <final_pdf> --expect-count-from <unit_dir>/segments.json --expect-ids-from <unit_dir>/segments.json --status <unit_dir>/UNIT_PDF_STATUS.md", "input": true}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -90,7 +90,7 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 5. Report + git stamp
 Subject: `<instance_id> unit PDF line closed`
-Trailers: `Job-Type: UNIT-PDF@v8` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: UNIT-PDF@v9` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 Report line: children done N/N; final PDF sha; own minutes vs sum of children
 
 ## 6. Failure

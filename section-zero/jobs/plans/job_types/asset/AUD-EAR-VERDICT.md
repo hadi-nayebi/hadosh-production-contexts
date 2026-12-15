@@ -3,7 +3,7 @@ type_id: AUD-EAR-VERDICT
 title: "Final-run ear check of one beat's audio: keep or swap, never a hold"
 group: asset
 subgroup: audio
-version: 6
+version: 7
 status: draft-for-review
 kind: atomic
 children: []
@@ -71,9 +71,8 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 ## 3. Steps (stamp each step's start time in the job file)
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
 2. Confirm the claimer is not the take maker; listen once with the words; note any timestamp where it is wrong (5 min).
-3. Write the verdict: exactly one verdict, take_sha and role: listener line; keep carries no problem, timestamp_s or fix_type line; swap carries exactly one each of timestamp_s, problem (at least one word from the locked words) and fix_type — contradictory duplicates refuse, counted not grep-present (3 min).
-4. Non-maker gate is a check, not prose: deliverable 1 compares claimed_by against take_maker_run from source and refuses equality (a self-judged verdict cannot seal); record both in the note.
-5. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
+3. Write the verdict: exactly one verdict, take_sha and role: listener line; keep carries no problem, timestamp_s or fix_type line; swap carries exactly one each of timestamp_s, problem (at least one word from the locked words) and fix_type — contradictory duplicates refuse, counted not grep-present; the non-maker gate is a check, not prose: deliverable 1 compares claimed_by against take_maker_run from source and refuses equality (a self-judged verdict cannot seal), and both are recorded in the note (3 min).
+4. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Commit touches exactly `target_files`; the JSON diff stays inside `target_paths`; no key added or removed.
@@ -83,7 +82,7 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 5. Report + git stamp
 Subject: `<instance_id> ear verdict`
-Trailers: `Job-Type: AUD-EAR-VERDICT@v6` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: AUD-EAR-VERDICT@v7` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

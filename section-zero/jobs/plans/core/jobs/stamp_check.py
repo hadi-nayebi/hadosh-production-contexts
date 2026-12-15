@@ -39,8 +39,12 @@ Usage (exit 0 pass · 1 finding · 2 usage/unreadable):
   unit-approval --unit-file U --sha S --stage 80|100 --base-rev REV --feedback F [--live-ref R]
   feedback   --file F
   packet     --file F --kind pdf|unit --sha S --max-questions N [--stage 80|100 --score-file F]
+             [--stamps F]
              with --stage/--score-file (UNIT-STAMP80/UNIT-FINAL100): packet score == the score
              file's `score:` and >= the stage floor (80 / 99); voice_note mp3 must exist non-empty
+             with --stamps (PDF-STAMP80, kind pdf): last_seen_sha == the newest STAMPS row's
+             sha before this sha+stage verdict row (`none` only when no such row exists);
+             an invented last_seen_sha is refused (Noema PDF-STAMP80 r4/r5)
   unit-note  --file NOTE --instance ID --unit-file U --sha S --stage 80|100
              submit note verdict/sha/score (exactly one line each) == the newest /unit/approval/log
              entry for this sha+stage; a note announcing a stamp/lock that never happened is refused
@@ -221,7 +225,7 @@ def cmd_feedback(path, expect=None, kind=None):
     return 0
 
 
-def cmd_packet(path, kind, sha, maxq, stage=None, score_file=None):
+def cmd_packet(path, kind, sha, maxq, stage=None, score_file=None, stamps=None):
     where = f"packet {os.path.basename(path)}"
     need(os.path.isfile(path), f"{where}: missing")
     text = open(path).read()
@@ -236,6 +240,17 @@ def cmd_packet(path, kind, sha, maxq, stage=None, score_file=None):
     ls = h.get("last_seen_sha", "")
     need(ls == "none" or SHA_RE[kind].match(ls), f"{where}: last_seen_sha {ls!r} not a full {kind} sha or 'none'")
     need(ls != sha, f"{where}: last_seen_sha equals sha (nothing changed)")
+    if stamps is not None:
+        # PDF-STAMP80 r4/r5: invented last_seen_sha c*64 passed exit 0; it was
+        # format-only. Bind it to the record: the newest STAMPS row before
+        # this instance's own verdict row (sha+stage, appended at seal, so
+        # the honest packet still passes the done-check after sealing).
+        need(kind == "pdf", f"{where}: --stamps only binds kind pdf packets")
+        need(os.path.isfile(stamps), f"{where}: STAMPS file {stamps!r} missing (last_seen_sha unbound)")
+        prior = [r for r in verdict_rows(open(stamps).read(), f"{where} STAMPS")
+                 if not (r["sha256"] == sha and (stage is None or r["stage"] == stage))]
+        want = prior[-1]["sha256"] if prior else "none"
+        need(ls == want, f"{where}: last_seen_sha {ls!r} != newest prior STAMPS row {want!r}")
     need(re.fullmatch(r"\d{1,3}", h.get("score", "")) and int(h["score"]) <= 100, f"{where}: score not an int 0..100")
     # UNIT-STAMP80/FINAL100 r3 d1: packet score 3 sealed exit 0; the packet was
     # never tied to the score file or the stage floor. Pin both when named.
@@ -689,6 +704,22 @@ def selftest():
         W(f"u/packet-{S[:12]}.pdf", "%PDF-fake")
         pk = W("u/HADI_PACKET.md", f"sha: {S}\nlast_seen_sha: none\nscore: 81\nvoice_note: voice/x.mp3\nlink: packet-{S[:12]}.pdf\n- [S:V7] grid fixed\nQ: colours ok?\n")
         run(["packet", "--file", pk, "--kind", "pdf", "--sha", S, "--max-questions", "1"], 0)
+        # PDF-STAMP80 r4/r5 planted: invented last_seen_sha c*64 passed exit 0
+        # (format-only, packet took no STAMPS argument). Bind to newest prior row.
+        sc81 = W(f"u/pdf_score_{S}.md", "score: 81\n")
+        pst = W("u/STAMPS-packet.md", hdr + f"| {'b'*64} | 80 | 70 | REJECT | msg-prev-00000001 | HADI_FEEDBACK_x.md | 2026-12-15 10:00 |\n")
+        pargs = ["packet", "--file", pk, "--kind", "pdf", "--sha", S, "--max-questions", "1",
+                 "--stage", "80", "--score-file", sc81, "--stamps", pst]
+        for ls, want in (("c" * 64, 1), ("none", 1), ("b" * 64, 0)):
+            W("u/HADI_PACKET.md", f"sha: {S}\nlast_seen_sha: {ls}\nscore: 81\nvoice_note: voice/x.mp3\nlink: packet-{S[:12]}.pdf\n- [S:V7] grid fixed\n")
+            run(pargs, want)
+        W("u/STAMPS-packet.md", hdr + f"| {'b'*64} | 80 | 70 | REJECT | msg-prev-00000001 | HADI_FEEDBACK_x.md | 2026-12-15 10:00 |\n" + row)
+        run(pargs, 0)  # post-seal: own sha+stage row appended, ls still prior row
+        W("u/STAMPS-packet.md", hdr)
+        W("u/HADI_PACKET.md", f"sha: {S}\nlast_seen_sha: none\nscore: 81\nvoice_note: voice/x.mp3\nlink: packet-{S[:12]}.pdf\n- [S:V7] grid fixed\n")
+        run(pargs, 0)  # no prior row: none is honest
+        W("u/HADI_PACKET.md", f"sha: {S}\nlast_seen_sha: {'b'*64}\nscore: 81\nvoice_note: voice/x.mp3\nlink: packet-{S[:12]}.pdf\n- [S:V7] grid fixed\n")
+        run(pargs, 1)  # no prior row: a named sha is invented
         W("u/HADI_PACKET.md", f"sha: {S}\nlast_seen_sha: none\nscore: 81\nvoice_note: /nonexistent/nope.mp3\nlink: https://example.invalid/x\n- [S:V7] grid fixed\n")
         run(["packet", "--file", pk, "--kind", "pdf", "--sha", S, "--max-questions", "1"], 1)  # r3 d1 planted
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono",
@@ -833,6 +864,7 @@ def main(argv):
     x = s.add_parser("packet"); x.add_argument("--file", required=True); x.add_argument("--kind", choices=["pdf", "unit"], required=True)
     x.add_argument("--sha", required=True); x.add_argument("--max-questions", type=int, required=True)
     x.add_argument("--stage", type=int, choices=[80, 100]); x.add_argument("--score-file")
+    x.add_argument("--stamps")
     x = s.add_parser("unit-note"); x.add_argument("--file", required=True); x.add_argument("--instance", required=True)
     x.add_argument("--unit-file", required=True); x.add_argument("--sha", required=True)
     x.add_argument("--stage", type=int, choices=[80, 100], required=True)
@@ -855,7 +887,7 @@ def main(argv):
         if a.cmd == "pdf-row": return cmd_pdf_row(a)
         if a.cmd == "unit-approval": return cmd_unit_approval(a)
         if a.cmd == "feedback": return cmd_feedback(a.file)
-        if a.cmd == "packet": return cmd_packet(a.file, a.kind, a.sha, a.max_questions, a.stage, a.score_file)
+        if a.cmd == "packet": return cmd_packet(a.file, a.kind, a.sha, a.max_questions, a.stage, a.score_file, a.stamps)
         if a.cmd == "unit-note": return cmd_unit_note(a.file, a.instance, a.unit_file, a.sha, a.stage)
         if a.cmd == "pdf-note": return cmd_pdf_note(a.file, a.instance, a.stamps, a.sha, a.stage)
         if a.cmd == "trailer": return cmd_trailer(a)

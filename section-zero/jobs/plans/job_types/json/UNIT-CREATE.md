@@ -3,7 +3,7 @@ type_id: UNIT-CREATE
 title: "Create one empty unit file and point to it"
 group: json
 subgroup: containers-A0
-version: 5
+version: 6
 status: draft-for-review
 kind: atomic
 children: []
@@ -14,7 +14,7 @@ filter_tags: ["json", "container", "unit", "atomic", "no-input"]
 ready_when: "VIDEO-CREATE DONE (the video root exists at sha) AND the locked unit list at sha, produced by OPS-INSTANCE-CREATE at mint by deriving it from the locked transcripts (fixed lock records, T1, changed only through TX-AMEND) with its provenance file pinning each unit's transcript path@blob-sha in source, AND no unit file and no pointer exist for this unit"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
 do_not_pick_when: "unit file already exists (`test ! -e` refuses); the root already points to this unit (container_checks no-pointer refuses); video root missing"
-inputs: ["video root @sha", "locked unit list file @sha (unit ids in story order, one per line; produced by OPS-INSTANCE-CREATE at mint from the locked transcripts, never hand-written)", "unit-list provenance file @sha (one '<unit_id> <transcript_path>@<blob_sha>' line per unit, same order; each transcript is a locked transcript in source)", "the locked transcript files themselves @sha", "unit id, title, index and include path in scope/resolve"]
+inputs: ["video root @sha", "locked unit list file @sha (unit ids in story order, one per line; produced by OPS-INSTANCE-CREATE at mint from the locked transcripts, never hand-written); unit_list deliverable is kind input_proof only, outside target_files: locked input, never written or committed by this job", "unit-list provenance file @sha (one '<unit_id> <transcript_path>@<blob_sha>' line per unit, same order; each transcript is a locked transcript in source)", "the locked transcript files themselves @sha", "unit id, title, index and include path in scope/resolve"]
 output: "<unit_file> = {schema: compartments/3, unit: {id, title, scenes: [], beats: []}} and one {id, include} pointer inserted in /video/units at its story position; nothing else changes"
 estimated_minutes: 6
 size_bucket: 10
@@ -24,10 +24,10 @@ review_method: "python3 plans/core/jobs/container_checks.py pointer <video_json>
 film_or_system: film
 skills_to_load: []
 standards_groups: ["structure"]
-instance_fill: ["scope.unit", "source=[video root @sha, locked unit list file @sha, unit-list provenance file @sha, each locked transcript @sha]", "target_files=[<video_json>, <unit_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "target_paths=[/video/units]", "may_create_paths=[new file <unit_file> (whole file), /video/units/* (one insert; later indices shift, proven by the pointer --before check)]", "resolve={video_json, unit_file, unit_id, unit_title, unit_index=0-based position of unit_id in the locked list, unit_include, unit_list, unit_list_provenance, video_config, timing_standards, lead_inbox}"]
+instance_fill: ["scope.unit", "source=[video root @sha, locked unit list file @sha, unit-list provenance file @sha, each locked transcript @sha]", "target_files=[<video_json>, <unit_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md]; <unit_list> is an input proof only (deliverable kind input_proof), outside target_files and exempt from the commit-touches-exactly-target_files check", "target_paths=[/video/units]", "may_create_paths=[new file <unit_file> (whole file), /video/units/* (one insert; later indices shift, proven by the pointer --before check)]", "resolve={video_json, unit_file, unit_id, unit_title, unit_index=0-based position of unit_id in the locked list, unit_include, unit_list, unit_list_provenance, video_config, timing_standards, lead_inbox}"]
 info_flow: "transcript"
 compartment: unit
-deliverables: [{"kind": "file", "path": "<unit_file>", "check": "python3 plans/core/jobs/container_checks.py unit-empty <unit_file> --id <unit_id> --title <unit_title>"}, {"kind": "json_path", "path": "<video_json>#/video/units", "check": "python3 plans/core/jobs/container_checks.py pointer <video_json> --id <unit_id> --include <unit_include> --order <unit_list> --before $BEFORE_DIR/<video_json>"}, {"kind": "file", "path": "<unit_file>", "check": "python3 plans/core/jobs/container_checks.py bound --config <video_config> --target <unit_file> --unit-id <unit_id>"}, {"kind": "file", "path": "<unit_file>", "check": "python3 plans/core/jobs/container_checks.py empty-play <unit_file> --standards <timing_standards>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/container_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --keys unit_id,title,index,player,empty_play --expect unit_id=<unit_id>,title=<unit_title>,index=<unit_index>,empty_play=yes"}, {"kind": "file", "path": "<unit_list>", "check": "bash -c \"test \\\"\\$(cut -d' ' -f1 <unit_list_provenance>)\\\" = \\\"\\$(cat <unit_list>)\\\" && while read -r uid ref; do p=\\${ref%@*}; sha=\\${ref##*@}; test \\\"\\$(git hash-object \\\"\\$p\\\")\\\" = \\\"\\$sha\\\" || exit 1; done < <unit_list_provenance> && test \\\"\\$(sed -n \\\"\\$((<unit_index>+1))p\\\" <unit_list>)\\\" = <unit_id>\""}]
+deliverables: [{"kind": "file", "path": "<unit_file>", "check": "python3 plans/core/jobs/container_checks.py unit-empty <unit_file> --id <unit_id> --title <unit_title>"}, {"kind": "json_path", "path": "<video_json>#/video/units", "check": "python3 plans/core/jobs/container_checks.py pointer <video_json> --id <unit_id> --include <unit_include> --order <unit_list> --before $BEFORE_DIR/<video_json>"}, {"kind": "file", "path": "<unit_file>", "check": "python3 plans/core/jobs/container_checks.py bound --config <video_config> --target <unit_file> --unit-id <unit_id>"}, {"kind": "file", "path": "<unit_file>", "check": "python3 plans/core/jobs/container_checks.py empty-play <unit_file> --standards <timing_standards>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/container_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --keys unit_id,title,index,player,empty_play --expect unit_id=<unit_id>,title=<unit_title>,index=<unit_index>,empty_play=yes"}, {"kind": "input_proof", "path": "<unit_list>", "check": "bash -c \"test \\\"\\$(cut -d' ' -f1 <unit_list_provenance>)\\\" = \\\"\\$(cat <unit_list>)\\\" && while read -r uid ref; do p=\\${ref%@*}; sha=\\${ref##*@}; test \\\"\\$(git hash-object \\\"\\$p\\\")\\\" = \\\"\\$sha\\\" || exit 1; done < <unit_list_provenance> && test \\\"\\$(sed -n \\\"\\$((<unit_index>+1))p\\\" <unit_list>)\\\" = <unit_id>\""}]
 hadi_verdict: false
 git_schema: {"submit": {"commits": ["job_file", "unit_file", "video_file", "inbox_file"], "requires": ["may_create_paths"], "refuses": ["beats_or_scenes_filled"]}}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -83,10 +83,11 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 - pointer exit 0: exactly one {id, include}, no duplicate id or include, order follows the locked unit list, every other pointer and root key unchanged
 - bound exit 0 on the created file; empty-play yes recorded in the note
 - note values equal the minted unit_id/title/index (a wrong-values note refuses); unit-list provenance ids equal the locked list in order and every transcript blob sha recomputes from the locked transcript file, with unit_id at resolve.unit_index
+- <unit_list> provenance deliverable is kind input_proof: locked input outside target_files, exempt from the commit-touches-exactly-target_files check; this job never writes or commits it
 
 ## 5. Report + git stamp
 Subject: `<instance_id> create unit file`
-Trailers: `Job-Type: UNIT-CREATE@v5` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: UNIT-CREATE@v6` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

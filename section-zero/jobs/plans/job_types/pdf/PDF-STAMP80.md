@@ -3,7 +3,7 @@ type_id: PDF-STAMP80
 title: "Bring an honest-80 unit PDF to Hadi and record his stamp"
 group: pdf
 subgroup: hadi-gate
-version: 5
+version: 6
 status: draft-for-review
 kind: atomic
 children: []
@@ -27,7 +27,7 @@ standards_groups: ["transcript", "audio", "visual", "structure"]
 instance_fill: ["scope.unit", "resolve={unit_dir, unit_pdf, unit_num, sha = full sha256 of unit_pdf (64 hex), prev_unit_dir or first_unit, lead_inbox, instance_id, pdf_score_file=<unit_dir>/pdf_score_<sha>.md carrying `score: N` = pdfscore raw for this sha}", "source=[<unit_pdf> @<sha> (PDF-RAISE10|PDF-ASSEMBLE), <unit_dir>/fresh_check_<sha>.md (PDF-FRESH-CHECK), <unit_dir>/STAMPS.md (PDF-STAMP80), <prev_unit_dir>/STAMPS.md (PDF-STAMP80) unless first_unit]", "target_files=[<unit_dir>/HADI_PACKET_<instance_id>.md, <unit_dir>/STAMPS.md, <unit_dir>/HADI_FEEDBACK_<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "target_paths=[] (no JSON written)", "may_create_paths=[] (no JSON written)"]
 info_flow: "review"
 compartment: unit
-deliverables: [{"kind": "file", "path": "<unit_dir>/HADI_PACKET_<instance_id>.md", "check": "python3 plans/core/jobs/stamp_check.py packet --file <unit_dir>/HADI_PACKET_<instance_id>.md --kind pdf --sha <sha> --max-questions 1 --stage 80 --score-file <unit_dir>/pdf_score_<sha>.md"}, {"kind": "file", "path": "<unit_dir>/STAMPS.md", "check": "python3 plans/core/jobs/stamp_check.py pdf-row --stamps <unit_dir>/STAMPS.md --sha <sha> --stage 80 --base-rev seal:<instance_id> --feedback <unit_dir>/HADI_FEEDBACK_<instance_id>.md"}, {"kind": "file", "path": "<unit_dir>/HADI_FEEDBACK_<instance_id>.md", "check": "python3 plans/core/jobs/stamp_check.py feedback --file <unit_dir>/HADI_FEEDBACK_<instance_id>.md"}, {"kind": "file", "path": "<unit_dir>/STAMPS.md", "check": "python3 plans/core/jobs/stamp_check.py trailer --base-rev seal:<instance_id> --file <unit_dir>/STAMPS.md"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "bash -c \"python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require verdict,sha,score,result --words result:3 && python3 plans/core/jobs/stamp_check.py pdf-note --file plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --stamps <unit_dir>/STAMPS.md --sha <sha> --stage 80\""}]
+deliverables: [{"kind": "file", "path": "<unit_dir>/HADI_PACKET_<instance_id>.md", "check": "python3 plans/core/jobs/stamp_check.py packet --file <unit_dir>/HADI_PACKET_<instance_id>.md --kind pdf --sha <sha> --max-questions 1 --stage 80 --score-file <unit_dir>/pdf_score_<sha>.md --stamps <unit_dir>/STAMPS.md"}, {"kind": "file", "path": "<unit_dir>/STAMPS.md", "check": "python3 plans/core/jobs/stamp_check.py pdf-row --stamps <unit_dir>/STAMPS.md --sha <sha> --stage 80 --base-rev seal:<instance_id> --feedback <unit_dir>/HADI_FEEDBACK_<instance_id>.md"}, {"kind": "file", "path": "<unit_dir>/HADI_FEEDBACK_<instance_id>.md", "check": "python3 plans/core/jobs/stamp_check.py feedback --file <unit_dir>/HADI_FEEDBACK_<instance_id>.md"}, {"kind": "file", "path": "<unit_dir>/STAMPS.md", "check": "python3 plans/core/jobs/stamp_check.py trailer --base-rev seal:<instance_id> --file <unit_dir>/STAMPS.md"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "bash -c \"python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require verdict,sha,score,result --words result:3 && python3 plans/core/jobs/stamp_check.py pdf-note --file plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --stamps <unit_dir>/STAMPS.md --sha <sha> --stage 80\""}]
 hadi_verdict: true
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -78,7 +78,7 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Commit touches exactly `target_files` plus create-only inbox notes; no JSON is written, so `target_paths` and `may_create_paths` stay empty.
-- packet: full sha, last_seen_sha, score, .mp3 voice note that exists and is non-silent (volumedetect mean above -40 dBFS), link, tagged change lines, at most one question (stamp_check packet)
+- packet: full sha, last_seen_sha bound to the newest prior STAMPS row (none only when no prior row; invented last_seen_sha refuses, stamp_check packet --stamps), score, .mp3 voice note that exists and is non-silent (volumedetect mean above -40 dBFS), link, tagged change lines, at most one question (stamp_check packet)
 - exactly one STAMPS row added by the seal commit: this full sha, stage 80, integer score, STAMP (>= 80) or REJECT (< 80), a message-id hadi_ref not used before, this instance's feedback file; earlier rows untouched (stamp_check pdf-row)
 - feedback header equals the row; his exact words quoted (>= 20 characters, no placeholder); every item tagged; a REJECT has at least one item (stamp_check feedback)
 - seal commit carries Hadi-Ref equal to the row (stamp_check trailer)
@@ -87,7 +87,7 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 5. Report + git stamp
 Subject: `<instance_id> Hadi stamp unit PDF`
-Trailers: `Job-Type: PDF-STAMP80@v5` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: PDF-STAMP80@v6` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 Report line: seal commit adds trailer `Hadi-Ref: <hadi_ref>` equal to the recorded verdict (checked by stamp_check trailer); the review commit carries the same trailer (commit_check, hadi_verdict).
 
 ## 6. Failure

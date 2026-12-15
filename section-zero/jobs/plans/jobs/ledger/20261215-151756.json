@@ -1,0 +1,367 @@
+[
+ {
+  "job_id": "TLDR-1511a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/ab_checks.py",
+   "job_types/_claims/locks/AB-BUILD.fix.v5.lock",
+   "job_types/_writer/specs_ravi_abbuild_tldr1511_fix.json",
+   "job_types/ab/AB-BUILD.md",
+   "jobs/ctx/TLDR-1511a.md"
+  ],
+  "deletes": [],
+  "lines_added": 127,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "AB-BUILD v6 owner-fix Noema r6: scorer+maker named in schemas, checker refuses unnamed maker",
+  "enqueued_at": 1797365675.015179
+ },
+ {
+  "job_id": "FIX-1517c",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1517c.md",
+   "job_types/_claims/locks/UNIT-AUDIO-PASS.fix.v4.lock",
+   "job_types/_writer/specs_ravi_unitaudiopass_fix1508.json",
+   "job_types/json/UNIT-AUDIO-PASS.md",
+   "jobs/ctx/FIX-1517c.md"
+  ],
+  "deletes": [],
+  "lines_added": 134,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "FIX-1517c.md": [
+    0,
+    676
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "UNIT-AUDIO-PASS v5: children add AUD-VOICE-TAKE + AUD-WORD-ONSETS per beat before BEAT-AUDIO-LINK; close check counts them (planted: old text+link-only shape exits 1)",
+  "enqueued_at": 1797365688.8312385
+ },
+ {
+  "job_id": "TLDR-1511d",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PDF-SEG-CONTEXT.review.v6.lock",
+   "job_types/_reviews/PDF-SEG-CONTEXT-ravi-r6.md",
+   "jobs/ctx/TLDR-1511d.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "PDF-SEG-CONTEXT v6 convergence review r6 accept",
+  "enqueued_at": 1797365697.5773878
+ },
+ {
+  "job_id": "TLDR-1511e",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/TX-AMEND.review.v6.lock",
+   "job_types/_reviews/TX-AMEND-ravi-r6.md",
+   "jobs/ctx/TLDR-1511e.md"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TX-AMEND v6 convergence review r6 accept",
+  "enqueued_at": 1797365699.7481847
+ },
+ {
+  "job_id": "TLDR-1511b",
+  "author": "ravi",
+  "files": [
+   "core/jobs/ab_checks.py",
+   "job_types/_claims/locks/AB-PICK.fix.v5.lock",
+   "job_types/_writer/specs_ravi_abpick_tldr1511_fix.json",
+   "job_types/ab/AB-PICK.md",
+   "jobs/ctx/TLDR-1511b.md"
+  ],
+  "deletes": [],
+  "lines_added": 92,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "AB-PICK v6 owner-fix Noema r6: writer in verdict schema, checker refuses no-writer verdict",
+  "enqueued_at": 1797365706.713957
+ },
+ {
+  "job_id": "FIX-1519d",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1519d.md",
+   "job_types/producer_check.py",
+   "jobs/ctx/FIX-1519d.md"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "FIX-1519d.md": [
+    0,
+    258
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "producer_check: prose 'X refusal' token not an orphan (OPS-PLAN-DAY NOT-A-TYPE); selftest planted PDF200 still caught; 98 types 0 orphans",
+  "enqueued_at": 1797365714.4283793
+ },
+ {
+  "job_id": "TLDR-1511f",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/AUD-EAR-VERDICT.fix.v6.lock",
+   "job_types/_writer/specs_ravi_audear_tldr1511_warn_fix.json",
+   "job_types/asset/AUD-EAR-VERDICT.md",
+   "jobs/ctx/TLDR-1511f.md"
+  ],
+  "deletes": [],
+  "lines_added": 88,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "AUD-EAR-VERDICT v7 W-EST: fold untimed step into verdict step (sum 10=est)",
+  "enqueued_at": 1797365737.3180528
+ },
+ {
+  "job_id": "TLDR-1511g",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/IMG-GENERATE.fix.v9.lock",
+   "job_types/_writer/specs_ravi_imggenerate_tldr1511_warn_fix.json",
+   "job_types/asset/IMG-GENERATE.md",
+   "jobs/ctx/TLDR-1511g.md"
+  ],
+  "deletes": [],
+  "lines_added": 126,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "IMG-GENERATE v10 W-NOTE: note_check.py proof asset/result bound",
+  "enqueued_at": 1797365738.6576748
+ },
+ {
+  "job_id": "TLDR-1511h",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/JSON-REVIEW.fix.v2.lock",
+   "job_types/_writer/specs_ravi_jsonreview_tldr1511_warn_fix.json",
+   "job_types/json/JSON-REVIEW.md",
+   "jobs/ctx/TLDR-1511h.md"
+  ],
+  "deletes": [],
+  "lines_added": 96,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "JSON-REVIEW v3 W-EST+W-NOTE: est 10=sum, note_check.py sha/verdict bound",
+  "enqueued_at": 1797365739.6584663
+ },
+ {
+  "job_id": "TLDR-1511i",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/VIDEO-CREATE.fix.v7.lock",
+   "job_types/_writer/specs_ravi_videocreate_tldr1511_warn_fix.json",
+   "job_types/json/VIDEO-CREATE.md",
+   "jobs/ctx/TLDR-1511i.md"
+  ],
+  "deletes": [],
+  "lines_added": 124,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "VIDEO-CREATE v8 W-NOTE: note_check.py proof pins bound",
+  "enqueued_at": 1797365740.7059712
+ },
+ {
+  "job_id": "TLDR-1511c",
+  "author": "ravi",
+  "files": [
+   "core/jobs/stamp_check.py",
+   "job_types/_claims/locks/PDF-STAMP80.fix.v5.lock",
+   "job_types/_writer/specs_ravi_pdfstamp80_tldr1511_fix.json",
+   "job_types/pdf/PDF-STAMP80.md",
+   "jobs/ctx/TLDR-1511c.md"
+  ],
+  "deletes": [],
+  "lines_added": 158,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "PDF-STAMP80 v6 owner-fix Noema r5: packet --stamps binds last_seen_sha to newest prior STAMPS row",
+  "enqueued_at": 1797365750.5019152
+ },
+ {
+  "job_id": "TLDR-1515l",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-829.md",
+   "jobs/ctx/TLDR-1515l.md"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Ravi->Noema: n-1877..n-1880 answered",
+  "enqueued_at": 1797365753.5982513
+ },
+ {
+  "job_id": "TLDR-1511j",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/UNIT-JSON.fix.v7.lock",
+   "job_types/_writer/specs_ravi_unitjson_tldr1511_warn_fix.json",
+   "job_types/json/UNIT-JSON.md",
+   "jobs/ctx/TLDR-1511j.md"
+  ],
+  "deletes": [],
+  "lines_added": 131,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "UNIT-JSON v8: fix W-EST (step6 0 own min, est 8->7) + W-FILL unit_file input_proof",
+  "enqueued_at": 1797365759.5884492
+ },
+ {
+  "job_id": "FIX-1521e",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1521e.md",
+   "job_types/TEMPLATE.md",
+   "job_types/check_types.py",
+   "jobs/ctx/FIX-1521e.md"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "FIX-1521e.md": [
+    0,
+    270
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "check_types W-FILL: deliverable input: true marks an input proof (planted 9/9); TEMPLATE documents it",
+  "enqueued_at": 1797365760.402317
+ },
+ {
+  "job_id": "TLDR-1511k",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/ASSET-RELINK.fix.v8.lock",
+   "job_types/_writer/specs_ravi_assetrelink_tldr1511_warn_fix.json",
+   "job_types/json/ASSET-RELINK.md",
+   "jobs/ctx/TLDR-1511k.md"
+  ],
+  "deletes": [],
+  "lines_added": 127,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "ASSET-RELINK v9: fix W-FILL registry_file+unit_before input_proof",
+  "enqueued_at": 1797365760.9369998
+ },
+ {
+  "job_id": "TLDR-1511l",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/UNIT-CREATE.fix.v5.lock",
+   "job_types/_writer/specs_ravi_unitcreate_tldr1511_warn_fix.json",
+   "job_types/json/UNIT-CREATE.md",
+   "jobs/ctx/TLDR-1511l.md"
+  ],
+  "deletes": [],
+  "lines_added": 135,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "UNIT-CREATE v6: fix W-FILL unit_list input_proof",
+  "enqueued_at": 1797365762.2185395
+ },
+ {
+  "job_id": "FIX-1523f",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1523f.md",
+   "job_types/_claims/locks/PDF-FINAL100.fix.v6.lock",
+   "job_types/_claims/locks/UNIT-PDF.fix.v8.lock",
+   "job_types/_claims/locks/VID-BLENDER-RENDER.fix.v7.lock",
+   "job_types/_writer/specs_ravi_pdffinal100_fix1508.json",
+   "job_types/_writer/specs_ravi_unitpdf_fix1508.json",
+   "job_types/_writer/specs_ravi_vidblenderrender_fix1508.json",
+   "job_types/asset/VID-BLENDER-RENDER.md",
+   "job_types/pdf/PDF-FINAL100.md",
+   "job_types/pdf/UNIT-PDF.md",
+   "jobs/ctx/FIX-1523f.md"
+  ],
+  "deletes": [],
+  "lines_added": 402,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "FIX-1523f.md": [
+    0,
+    521
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "W-FILL input proofs marked input:true: VID-BLENDER-RENDER v8 (blend_file), PDF-FINAL100 v7 (unit_pdf), UNIT-PDF v9 (final_pdf); render diff = version + flag only",
+  "enqueued_at": 1797365798.51652
+ },
+ {
+  "job_id": "SWEEP-1517",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261215-1514-2__liaison__1514.md",
+   "hq/team_ravi/liaison-20261215-1514__liaison__1514.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

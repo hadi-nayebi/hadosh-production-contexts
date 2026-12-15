@@ -30,6 +30,7 @@ deliverables: []               # every output the done-check proves, by kind; GR
                                #   - {kind: file|json_path|asset_manifest|hq_note|standards, path: "<instance-filled>", check: "<command that exits 0>"}
                                #   hq_note checks: python3 plans/core/jobs/note_check.py <note> --instance <instance_id> [--require k,..] [--words k:N] (never bare test -s/grep; check_types W-NOTE)
                                #   every <placeholder> in a check or path is named in instance_fill (check_types W-FILL)
+                               #   a deliverable that proves a file the job only READS (not in target_files) carries input: true
 hadi_verdict: false            # true for types whose verdict is Hadi's (stamps, A/B pick, final100): review commit needs trailer Hadi-Ref: <message id>, committer = a lead
 git_schema:                    # read by commit_check.py in the commit queue (never a hook). DEFAULT below; a type lists only keys it overrides.
   claim:    {commits: [job_file], status: CLAIMABLE->CLAIMED, trailers: [Job-Type, Instance, Lifecycle], requires: [claimed_by]}

@@ -1,0 +1,75 @@
+[
+ {
+  "id": "JSON-REVIEW",
+  "title": "Independent review of one unit's JSON against its final PDF",
+  "group": "json",
+  "sub": "review",
+  "kind": "atomic",
+  "children": [],
+  "lane": "reviewer",
+  "tags": [
+   "json",
+   "review",
+   "unit"
+  ],
+  "ready": "the unit JSON changed since the last JSON-REVIEW (new sha) AND the unit's final PDF exists",
+  "nopick": "reviewer made any part of this unit's JSON; sha already reviewed with no change since",
+  "inputs": [
+   "unit file @sha",
+   "the unit's final PDF @sha",
+   "video + unit standards{}",
+   "check_all output for the sha"
+  ],
+  "output": "one verdict file: pass, or each defect as beat/scene + path + PDF citation + the atomic type that fixes it",
+  "est": 10,
+  "review": "command gate first (check_all exit 0 on the sha), then a second non-maker spot-checks one cited defect or the pass",
+  "fs": "film",
+  "std": [
+   "transcript",
+   "audio",
+   "visual",
+   "structure"
+  ],
+  "flow": "review",
+  "comp": "unit",
+  "fill": [
+   "scope.unit",
+   "source=[unit file @sha, final PDF @sha]",
+   "target_files=[<unit_dir>/json_review_<sha>.md, plans/hq/<lead_inbox>/<instance_id>-review.md]",
+   "resolve={unit_dir, sha, lead_inbox}"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "<unit_dir>/json_review_<sha>.md",
+    "check": "bash -c \"grep -q '^sha: <sha>' <unit_dir>/json_review_<sha>.md && grep -Eq '^verdict: (pass|change|reject)$' <unit_dir>/json_review_<sha>.md && { grep -q '^verdict: pass$' <unit_dir>/json_review_<sha>.md || grep -Eq '^defect: .+ cite: .+ fix: [A-Z][A-Z-]+$' <unit_dir>/json_review_<sha>.md; }\""
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-review.md",
+    "check": "bash -c \"v=\\$(sed -n 's/^verdict: //p' <unit_dir>/json_review_<sha>.md) && python3 plans/core/jobs/note_check.py plans/hq/<lead_inbox>/<instance_id>-review.md --instance <instance_id> --require sha,verdict,result --equal 'sha=<sha>' --words result:3 && grep -q \\\"^verdict: \\$v\\$\\\" plans/hq/<lead_inbox>/<instance_id>-review.md\""
+   }
+  ],
+  "start": "Blind to previous scores and maker notes: PDF + standards + the JSON at this sha only. This review judges correctness against the PDF; UNIT-SCORE judges how good it looks.",
+  "context": [
+   "the final PDF (what each scene and beat should do)",
+   "standards groups transcript, audio, visual, structure"
+  ],
+  "steps": [
+   "Record the fresh head sha; run check_all on the sha; a refusal is the first defect (1 min).",
+   "Walk scenes and beats against the PDF: background/void, anchors, one scene per beat, contiguous ranges (5 min).",
+   "Write the review file (sha:, verdict: pass|change|reject, one defect: line per defect with cite: and fix: TYPE) and the submit note with header `# <instance_id>-review` and exactly one line each `instance: <instance_id>`, `sha: <sha>`, `verdict: <same verdict as the review file>`, `result: <three-plus words>` (note_check.py proof) (2 min)."
+  ],
+  "done": [
+   "verdict file names the exact sha and a verdict value",
+   "every defect cites the PDF and names one fixing type",
+   "reviewer is not a maker on this unit",
+   "submit note proven by note_check.py: header names the instance, instance and sha bound exactly, verdict equals the review-file verdict, result at least 3 distinct words (test -s no longer passes)"
+  ],
+  "stamp": "json reviewed",
+  "fail": [
+   "PDF itself ambiguous on a point: defect cites it as a PDF gap for PDF-RAISE10, never guessed in JSON."
+  ],
+  "version": 3
+ }
+]

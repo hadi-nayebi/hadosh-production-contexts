@@ -3,7 +3,7 @@ type_id: IMG-GENERATE
 title: "Generate one image for one planned asset from the stable prompt"
 group: asset
 subgroup: image
-version: 9
+version: 10
 status: draft-for-review
 kind: atomic
 children: []
@@ -27,7 +27,7 @@ standards_groups: ["visual"]
 instance_fill: ["scope.asset", "scope.scene", "source=[<asset_plan> @<plan_sha> (ASSET-PLAN), cited PDF panel @sha, <stable_prompt_file> @sha]", "resolve={asset_plan=the pinned ASSET-PLAN plan JSON path, plan_sha, plan_row=asset_plan.row.id, panel_cite=asset_plan.row.cite, asset_id, image_file, provenance_file, stable_prompt_file, content_words=the words written into the stable prompt for this row, image_min_w=standards.visual.image_min_px[0], image_min_h=standards.visual.image_min_px[1], image_min_std=standards.visual.image_min_std, image_provenance_keys=standards.visual.image_provenance_keys, lead_inbox}", "target_files=[plans/job_instances/<instance_id>.md, <image_file>, <provenance_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md]"]
 info_flow: "PDF->assets"
 compartment: scene
-deliverables: [{"kind": "file", "path": "<image_file>", "check": "python3 plans/core/jobs/asset_checks.py dims <image_file> --min-w <image_min_w> --min-h <image_min_h>"}, {"kind": "file", "path": "<image_file>", "check": "python3 plans/core/jobs/asset_checks.py content <image_file> --min-std <image_min_std>"}, {"kind": "file", "path": "<image_file>", "check": "python3 plans/core/jobs/asset_checks.py still-ext <image_file>"}, {"kind": "file", "path": "<provenance_file>", "check": "python3 plans/core/jobs/asset_checks.py record-sha <provenance_file> prompt_base_sha <stable_prompt_file>"}, {"kind": "file", "path": "<provenance_file>", "check": "python3 plans/core/jobs/asset_checks.py provenance <provenance_file> --require <image_provenance_keys>"}, {"kind": "file", "path": "<provenance_file>", "check": "python3 plans/core/jobs/asset_checks.py plan-row <provenance_file> --plan <asset_plan> --row <plan_row> --cite <panel_cite> --producer IMG-GENERATE"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "bash -c \"grep -qw '<instance_id>' plans/hq/<lead_inbox>/<instance_id>-submit.md && grep -qw '<asset_id>' plans/hq/<lead_inbox>/<instance_id>-submit.md\""}, {"kind": "file", "path": "<provenance_file>", "check": "bash -c \"p=\\$(grep -m1 '^prompt:' <provenance_file>) && for w in <content_words>; do echo \\\"\\$p\\\" | grep -qiw \\\"\\$w\\\" || exit 1; done\""}]
+deliverables: [{"kind": "file", "path": "<image_file>", "check": "python3 plans/core/jobs/asset_checks.py dims <image_file> --min-w <image_min_w> --min-h <image_min_h>"}, {"kind": "file", "path": "<image_file>", "check": "python3 plans/core/jobs/asset_checks.py content <image_file> --min-std <image_min_std>"}, {"kind": "file", "path": "<image_file>", "check": "python3 plans/core/jobs/asset_checks.py still-ext <image_file>"}, {"kind": "file", "path": "<provenance_file>", "check": "python3 plans/core/jobs/asset_checks.py record-sha <provenance_file> prompt_base_sha <stable_prompt_file>"}, {"kind": "file", "path": "<provenance_file>", "check": "python3 plans/core/jobs/asset_checks.py provenance <provenance_file> --require <image_provenance_keys>"}, {"kind": "file", "path": "<provenance_file>", "check": "python3 plans/core/jobs/asset_checks.py plan-row <provenance_file> --plan <asset_plan> --row <plan_row> --cite <panel_cite> --producer IMG-GENERATE"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/note_check.py plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require asset,result --equal 'asset=<asset_id>' --words result:3"}, {"kind": "file", "path": "<provenance_file>", "check": "bash -c \"p=\\$(grep -m1 '^prompt:' <provenance_file>) && for w in <content_words>; do echo \\\"\\$p\\\" | grep -qiw \\\"\\$w\\\" || exit 1; done\""}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -73,7 +73,7 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
 2. Write the content words from the panel into the stable prompt (2 min).
 3. Generate; pick the best of up to 3; save at frame size (5 min).
-4. Write provenance tied to plan row and panel cite, recording the exact prompt sent in its `prompt:` field; run every check (dims, content, still-ext so the still actually decodes one frame with real dimensions and codec matches the .png extension — a one-byte .png refuses, prompt sha, provenance, plan-row resolving plan_row/panel_cite against the ASSET-PLAN plan JSON, content words inside the recorded prompt field); hand to ASSET-REGISTER (5 min).
+4. Write provenance tied to plan row and panel cite, recording the exact prompt sent in its `prompt:` field; run every check (dims, content, still-ext so the still actually decodes one frame with real dimensions and codec matches the .png extension — a one-byte .png refuses, prompt sha, provenance, plan-row resolving plan_row/panel_cite against the ASSET-PLAN plan JSON, content words inside the recorded prompt field); hand to ASSET-REGISTER; write the submit note with header `# <instance_id>-submit` and exactly one line each `instance: <instance_id>`, `asset: <asset_id>`, `result: <three-plus words>` (note_check.py proof) (5 min).
 5. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
@@ -85,10 +85,11 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 - still actually decodes exactly one frame with real dimensions and codec matches the .png extension (still-ext; a one-byte .png and png bytes named .mp4 refuse)
 - every content word appears in the recorded `prompt:` field itself, not merely somewhere in provenance
 - plan_row and panel cite resolve against the ASSET-PLAN plan JSON: exactly one row with that id, its cite/medium/producer equal to this instance (asset_checks plan-row; plan_row banana / cite nowhere refuse, grep presence alone never passes)
+- submit note proven by note_check.py: header names the instance, instance line exact, asset equals <asset_id>, result at least 3 distinct words (a bare grep for the ids no longer passes)
 
 ## 5. Report + git stamp
 Subject: `<instance_id> image generated`
-Trailers: `Job-Type: IMG-GENERATE@v9` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: IMG-GENERATE@v10` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

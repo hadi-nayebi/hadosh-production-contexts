@@ -1,0 +1,72 @@
+[
+ {
+  "id": "AUD-EAR-VERDICT",
+  "title": "Final-run ear check of one beat's audio: keep or swap, never a hold",
+  "group": "asset",
+  "sub": "audio",
+  "kind": "atomic",
+  "children": [],
+  "lane": "reviewer",
+  "tags": [
+   "asset",
+   "audio",
+   "ear",
+   "final-run"
+  ],
+  "ready": "the final run has started for this unit (UNIT-FINAL100 claimed or DONE) AND the beat's take is the one the final capture will use",
+  "nopick": "before the final run (the ear is never a gate earlier); the listener made this take",
+  "inputs": [
+   "the beat's audio take @sha with its duration",
+   "the beat's locked words @sha",
+   "the take maker_run",
+   "audio + transcript standards{}"
+  ],
+  "output": "one verdict file: verdict keep|swap, the timestamp and words of any problem, and for swap the exact one-swap fix type (AUD-VOICE-TAKE or AUD-EDIT); nothing downstream ever waits on it",
+  "est": 10,
+  "review": "the deterministic verdict check passes; a swap is accepted only with a timestamp inside the take, problem words and a named fix type",
+  "fs": "film",
+  "std": [
+   "audio",
+   "transcript"
+  ],
+  "flow": "review",
+  "comp": "beat",
+  "fill": [
+   "scope.beat",
+   "source=[take @sha, locked words @sha, take maker_run, take duration]",
+   "target_files=[<verdict_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "resolve={verdict_file=<unit_dir>/ear/<beat_id>_<take_sha>.md, beat_id, take_sha, take_duration_s, words_file, claimed_by, take_maker_run, lead_inbox}"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "<verdict_file>",
+    "check": "bash -c \"f=<verdict_file>; test -n '<claimed_by>' && test '<claimed_by>' != '<take_maker_run>' && test \\\"\\$(grep -c '^verdict:' \\$f)\\\" = 1 && test \\\"\\$(grep -c '^take_sha:' \\$f)\\\" = 1 && test \\\"\\$(grep -c '^role:' \\$f)\\\" = 1 && grep -q '^role: listener\\$' \\$f && grep -q '^take_sha: <take_sha>\\$' \\$f && { { grep -q '^verdict: keep\\$' \\$f && test \\\"\\$(grep -cE '^(problem|timestamp_s|fix_type):' \\$f)\\\" = 0; } || { grep -q '^verdict: swap\\$' \\$f && test \\\"\\$(grep -c '^fix_type:' \\$f)\\\" = 1 && test \\\"\\$(grep -c '^problem:' \\$f)\\\" = 1 && test \\\"\\$(grep -c '^timestamp_s:' \\$f)\\\" = 1 && grep -Eq '^fix_type: (AUD-VOICE-TAKE|AUD-EDIT)\\$' \\$f && grep -Eq '^problem: .+' \\$f && t=\\$(sed -n 's/^timestamp_s: //p' \\$f) && awk -v t=\\$t -v d=<take_duration_s> 'BEGIN{exit !(t>=0 && t<=d)}' && p=\\$(sed -n 's/^problem: //p' \\$f) && ok=0 && for w in \\$p; do if grep -qiw \\\"\\$w\\\" <words_file>; then ok=1; fi; done && test \\$ok = 1; }; }\""
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "bash -c \"v=\\$(sed -n 's/^verdict: //p' <verdict_file>) && test \\\"\\$(grep -c '^verdict:' plans/hq/<lead_inbox>/<instance_id>-submit.md)\\\" = 1 && grep -q \\\"^verdict: \\$v\\$\\\" plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require beat,take_sha,verdict,role,result --equal 'beat=<beat_id>;take_sha=<take_sha>;role=listener' --words result:3\""
+   }
+  ],
+  "start": "Hadi's ear is never a gate: this runs only at the final run, and any problem is one atomic swap. Listen once at normal speed with the words in front of you.",
+  "context": [
+   "the take and its words",
+   "audio standards (pace, loudness, pronunciation notes)"
+  ],
+  "steps": [
+   "Confirm the claimer is not the take maker; listen once with the words; note any timestamp where it is wrong (5 min).",
+   "Write the verdict: exactly one verdict, take_sha and role: listener line; keep carries no problem, timestamp_s or fix_type line; swap carries exactly one each of timestamp_s, problem (at least one word from the locked words) and fix_type — contradictory duplicates refuse, counted not grep-present; the non-maker gate is a check, not prose: deliverable 1 compares claimed_by against take_maker_run from source and refuses equality (a self-judged verdict cannot seal), and both are recorded in the note (3 min)."
+  ],
+  "done": [
+   "exactly one verdict, take_sha and role: listener line, verdict keep or swap naming the take sha; claimed_by non-empty and differs from take_maker_run (checked, not just stated)",
+   "swap carries exactly one timestamp_s inside the take, exactly one problem line with a locked word, exactly one fix_type; keep carries none of those lines; duplicate fix_type/timestamp_s/problem/take_sha lines refuse",
+   "submit note verdict equals the verdict file verdict exactly once (keep note against swap file refuses, banana refuses), role=listener bound, beat and take_sha bound, result at least 3 distinct words; listener is not the take maker; nothing downstream waits on this verdict"
+  ],
+  "stamp": "ear verdict",
+  "fail": [
+   "Take missing or not the final one: HELD on that take; never judge a draft take."
+  ],
+  "version": 7
+ }
+]

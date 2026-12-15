@@ -3,7 +3,7 @@ type_id: AB-PICK
 title: "Pick the A/B winner by the spec decision rule and Hadi verdict"
 group: ab
 subgroup: pick
-version: 5
+version: 6
 status: draft-for-review
 kind: atomic
 children: []
@@ -15,13 +15,13 @@ filter_tags: ["ab", "pick", "verdict"]
 ready_when: "AB-BUILD DONE at the source sha with every variant scored AND the lead's verdict record of Hadi's verdict written and sha-pinned"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
 do_not_pick_when: "any variant unscored or BLOCKED; the decision rule in the spec does not cover the scores; Hadi verdict not yet given (HELD on Hadi)"
-inputs: ["AB-BUILD JSON build record @sha with its sha256 build_sha256 pinned at mint: every variant scored", "AB-SPEC spec file @sha with its sha256 spec_sha256 pinned at mint: decision rule", "Hadi verdict recorded by the lead as verdict record {hadi_ref, winner} @sha with verdict_sha256 pinned at mint, before this pick runs"]
+inputs: ["AB-BUILD JSON build record @sha with its sha256 build_sha256 pinned at mint: every variant scored", "AB-SPEC spec file @sha with its sha256 spec_sha256 pinned at mint: decision rule", "Hadi verdict recorded by the lead as verdict record {hadi_ref, winner, writer} @sha with verdict_sha256 pinned at mint, before this pick runs; writer names the lead who recorded it"]
 output: "JSON pick record {winner, losers, scores, rule, hadi_ref}: winner and losers partition the build variants, scores copied from the build record, rule verbatim from the spec"
 estimated_minutes: 7
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: "non-maker"
-review_method: "rerun ab_checks.py pick (pure-rule metric word must equal the spec metric — highest banana refuses; evidence cites each variant word-boundary, not substring); qualified-rule judgement is reviewer-only: the reviewer re-applies the qualifier from rule_evidence, no checker proves it; the verdict record writer is the lead recording Hadi verdict (named in the record), provenance beyond the pinned sha is reviewer-checked"
+review_method: "rerun ab_checks.py pick (pure-rule metric word must equal the spec metric — highest banana refuses; evidence cites each variant word-boundary, not substring); qualified-rule judgement is reviewer-only: the reviewer re-applies the qualifier from rule_evidence, no checker proves it; ab_checks.py pick refuses a verdict record naming no writer; the writer is the lead recording Hadi verdict, provenance beyond the pinned sha is reviewer-checked"
 film_or_system: film
 skills_to_load: []
 standards_groups: ["structure"]
@@ -68,24 +68,24 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 ## 2. Context gathering (before any change)
 1. the AB-BUILD build record at sha: variants and scores; its sha256 equals build_sha256
 2. the AB-SPEC spec file at sha: metric and decision rule; its sha256 equals spec_sha256
-3. the verdict record at sha: Hadi's hadi_ref and winner; its sha256 equals verdict_sha256
+3. the verdict record at sha: Hadi's hadi_ref, winner and the writer who recorded it; its sha256 equals verdict_sha256
 
 ## 3. Steps (stamp each step's start time in the job file)
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
 2. Apply the spec decision rule to the build-record scores; name the winner and every loser. A pure highest/lowest rule is recomputed by ab_checks.py; any qualified or judgement rule needs rule_evidence citing every variant and its metric value and addressing the qualifier, for the reviewer to re-apply (2 min).
-3. Wait HELD on Hadi verdict; the kill clock excludes the wait (0 own min). The lead records the verdict {hadi_ref, winner} and pins its sha before this pick is minted claimable.
+3. Wait HELD on Hadi verdict; the kill clock excludes the wait (0 own min). The lead records the verdict {hadi_ref, winner, writer} naming themselves as writer and pins its sha before this pick is minted claimable.
 4. Write the JSON pick record: winner, losers (every other variant), scores copied exactly from the build record, rule verbatim from the spec, hadi_ref as Hadi's message id, rule_evidence where the rule is not pure highest/lowest; run ab_checks.py pick and submit only on exit 0 (3 min).
 5. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Commit touches exactly `target_files`; the JSON diff stays inside `target_paths`; no key added or removed.
-- ab_checks.py pick exits 0: build record, spec and verdict record sha256 equal their mint-time pins, winner and losers exactly partition the build-record variants, pick scores equal build scores, rule is the spec decision_rule verbatim and recomputes to the winner (pure highest/lowest) or carries rule_evidence citing every metric value and addressing any qualifier, hadi_ref and winner equal the verdict record's; pure rule metric word equals spec metric and evidence variant citations are word-boundary
+- ab_checks.py pick exits 0: build record, spec and verdict record sha256 equal their mint-time pins, winner and losers exactly partition the build-record variants, pick scores equal build scores, rule is the spec decision_rule verbatim and recomputes to the winner (pure highest/lowest) or carries rule_evidence citing every metric value and addressing any qualifier, hadi_ref and winner equal the verdict record's and the verdict record names its writer (no-writer verdict refuses); pure rule metric word equals spec metric and evidence variant citations are word-boundary
 - every loser is named exactly once, so AB-RETIRE can be minted per loser from this record
 - submit note passes ab_checks.py note: instance, winner and hadi_ref lines equal the pick record, result at least 3 distinct words
 
 ## 5. Report + git stamp
 Subject: `<instance_id> ab-pick done`
-Trailers: `Job-Type: AB-PICK@v5` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: AB-PICK@v6` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

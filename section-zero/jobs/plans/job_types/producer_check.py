@@ -13,6 +13,10 @@ HERE = Path(__file__).parent
 TOKEN = re.compile(r"\b[A-Z][A-Z0-9]+(?:-[A-Z0-9]+)+\b|\b[A-Z]{3,}\d+\b")
 # tokens that are not type ids: file names, standards, lifecycle words
 ALLOW = {"TRANSCRIPT_LOCKED", "UNIT_JSON", "DONE", "HELD", "FROZEN"}
+# A token directly followed by "refusal"/"refused"/"refuses" names a check
+# outcome in prose ("NOT-A-TYPE refusal is reviewer-sampled", OPS-PLAN-DAY v5),
+# not a type the instance waits for (FIX-1519d, 2026-12-15).
+PROSE = re.compile(r"\b[A-Z][A-Z0-9-]+ refus(?:al|ed|es)\b")
 
 
 def catalog():
@@ -33,7 +37,7 @@ def orphans(types):
         if not m:
             bad.append((tid, "<no ready_when>"))
             continue
-        for tok in sorted(set(TOKEN.findall(m.group(1)))):
+        for tok in sorted(set(TOKEN.findall(PROSE.sub(" ", m.group(1))))):
             if tok not in types and tok not in ALLOW and not tok.endswith(".MD"):
                 bad.append((tid, tok))
     return bad
@@ -48,7 +52,13 @@ def selftest():
     finally:
         fake.unlink()
     assert got == [("FAKE", "PDF100")], got
-    print("producer_check selftest PASS (planted PDF100 caught, REAL-TYPE clean)")
+    fake.write_text('ready_when: "REAL-TYPE DONE; NOT-A-TYPE refusal is sampled; PDF200 DONE"\n')
+    try:
+        got = orphans({"FAKE": fake, **types})
+    finally:
+        fake.unlink()
+    assert got == [("FAKE", "PDF200")], got
+    print("producer_check selftest PASS (planted PDF100 + PDF200 caught, REAL-TYPE clean, prose 'X refusal' ignored)")
 
 
 if __name__ == "__main__":

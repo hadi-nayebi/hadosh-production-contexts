@@ -16,13 +16,13 @@ Usage (exit 0 ok, 3 refused with reason, 2 usage/unreadable):
   ab_checks.py --selftest
 
 Spec JSON (AB-SPEC): {variants: [name | {name|id|variant}], metric,
-decision_rule, hadi_ref}. Build record JSON: {base_sha256, variants:
+decision_rule, hadi_ref}. Build record JSON: {maker, base_sha256, variants:
 [{variant, fork, score, score_record}]}; each score_record is a JSON file
-{variant, fork, fork_sha256, score} written when that fork was scored, so a
+{variant, fork, fork_sha256, score, scorer} written when that fork was scored, so a
 score is tied to the exact fork bytes and to the AB-FORK child whose
 target_files name that fork. Pick record JSON: {winner, losers: [name],
 scores: {name: score}, rule, hadi_ref, rule_evidence?}. The verdict record
-{hadi_ref, winner} is written by the lead from Hadi's verdict and sha-pinned
+{hadi_ref, winner, writer} is written by the lead (writer) from Hadi's verdict and sha-pinned
 at mint, before the pick runs. AB-FORK children name their variant in
 objective as `variant: <name>` (AB-BUILD mints them so). Instances:
 $JOBS_INST_DIR or plans/job_instances (jobs.py convention). hadi_ref format
@@ -175,7 +175,11 @@ def cmd_build(a):
             return refuse(f"variant {v}: fork is byte-identical to base (no variant applied)")
         if not isinstance(sr.get("scorer"), str) or not sr["scorer"].strip():
             return refuse(f"variant {v}: score record names no scorer (parent self-score)")
-        if record.get("maker") and sr["scorer"] == record["maker"]:
+        # Noema AB-BUILD r6: maker omitted let scorer=maker exit 0.
+        if not isinstance(record.get("maker"), str) or not record["maker"].strip():
+            return refuse("build record names no maker (scorer cannot be checked "
+                          "against the maker)")
+        if sr["scorer"] == record["maker"]:
             return refuse(f"variant {v}: scorer {sr['scorer']!r} is the build maker")
         if not is_score(sr.get("score")) or sr["score"] != row["score"]:
             return refuse(f"variant {v}: build score {row['score']!r} != score record "
@@ -273,6 +277,9 @@ def cmd_pick(a):
                       f"{ref!r} (no recorded Hadi verdict for this ref)")
     if verdict.get("winner") != winner:
         return refuse(f"verdict record winner {verdict.get('winner')!r} != pick winner {winner!r}")
+    # Noema AB-PICK r6: no-writer verdict exited 0; writer claimed named, never read.
+    if not isinstance(verdict.get("writer"), str) or not verdict["writer"].strip():
+        return refuse("verdict record names no writer (lead who recorded Hadi's verdict)")
     print(f"AB PICK OK winner {winner} by {rule!r}")
     return 0
 
@@ -324,7 +331,7 @@ def selftest():
         spec = {"variants": ["A", "B", "C"], "metric": "score",
                 "decision_rule": "highest score", "hadi_ref": "msg-12345678"}
         sp = os.path.join(d, "spec.json"); json.dump(spec, open(sp, "w"))
-        rec = {"base_sha256": sha, "variants": []}
+        rec = {"maker": "maker-1", "base_sha256": sha, "variants": []}
         for v, s in (("A", 10), ("B", 30), ("C", 20)):
             fork = os.path.join(d, f"fork-{v}.json")
             open(fork, "w").write(json.dumps({"variant": v}))
@@ -356,6 +363,12 @@ def selftest():
         open(fb, "w").write(orig_b); srbj["fork_sha256"] = file_sha(fb); del srbj["scorer"]
         json.dump(srbj, open(srb, "w")); check("unnamed scorer refused (r5)", cmd_build(b), 3)
         srbj["scorer"] = "reviewer-1"; json.dump(srbj, open(srb, "w"))
+        # Noema AB-BUILD r6 planted: maker omitted, scorer=maker
+        bad = json.loads(json.dumps(rec)); del bad["maker"]
+        json.dump(bad, open(rp, "w")); check("maker omitted refused (r6)", cmd_build(b), 3)
+        srbj["scorer"] = "maker-1"; json.dump(srbj, open(srb, "w"))
+        json.dump(rec, open(rp, "w")); check("scorer=maker refused (r6)", cmd_build(b), 3)
+        srbj["scorer"] = "reviewer-1"; json.dump(srbj, open(srb, "w"))
         kid(2, "C", "CANCELLED")
         check("cancelled sibling refused", cmd_build(b), 3)
         os.remove(os.path.join(INST, "K2.md"))
@@ -386,11 +399,17 @@ def selftest():
                 "rule": "highest score", "hadi_ref": "msg-12345678"}
         pp = os.path.join(d, "pick.json"); json.dump(pick, open(pp, "w"))
         vp = os.path.join(d, "verdict.json")
-        json.dump({"hadi_ref": "msg-12345678", "winner": "B"}, open(vp, "w"))
+        json.dump({"hadi_ref": "msg-12345678", "winner": "B", "writer": "lead-ravi"}, open(vp, "w"))
         p = {"record": pp, "build_record": rp, "build_sha256": file_sha(rp),
              "spec": sp, "spec_sha256": file_sha(sp), "hadi_ref": "msg-12345678",
              "verdict_record": vp, "verdict_sha256": file_sha(vp)}
         check("pick ok", cmd_pick(p), 0)
+        # Noema AB-PICK r6 planted: verdict record with no writer
+        json.dump({"hadi_ref": "msg-12345678", "winner": "B"}, open(vp, "w"))
+        check("verdict no writer refused (r6)",
+              cmd_pick(dict(p, verdict_sha256=file_sha(vp))), 3)
+        json.dump({"hadi_ref": "msg-12345678", "winner": "B", "writer": "lead-ravi"},
+                  open(vp, "w"))
         for name, mut in [
                 ("empty winner", {"winner": ""}),
                 ("banana winner", {"winner": "banana-not-a-variant"}),
@@ -441,7 +460,7 @@ def selftest():
         p2 = dict(p, spec_sha256=file_sha(sp))
         check("banana rule_evidence refused (r3)", cmd_pick(p2), 3)
         q["rule_evidence"] = "A 10 B 30 C 20 on clarity and cost, A clearest cheapest"
-        json.dump({"hadi_ref": "msg-12345678", "winner": "A"}, open(vp, "w"))
+        json.dump({"hadi_ref": "msg-12345678", "winner": "A", "writer": "lead-ravi"}, open(vp, "w"))
         json.dump(q, open(pp, "w"))
         check("evidence citing every metric value accepted (r3)",
               cmd_pick(dict(p2, verdict_sha256=file_sha(vp))), 0)
@@ -449,7 +468,7 @@ def selftest():
         json.dump(spec3, open(sp, "w"))
         q = dict(pick, rule="highest score unless cost doubles",
                  rule_evidence="A 10 B 30 C 20 highest is B")
-        json.dump({"hadi_ref": "msg-12345678", "winner": "B"}, open(vp, "w"))
+        json.dump({"hadi_ref": "msg-12345678", "winner": "B", "writer": "lead-ravi"}, open(vp, "w"))
         json.dump(q, open(pp, "w"))
         p3 = dict(p, spec_sha256=file_sha(sp), verdict_sha256=file_sha(vp))
         check("qualifier unaddressed in evidence refused (r3)", cmd_pick(p3), 3)

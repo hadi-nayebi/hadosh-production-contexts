@@ -18,7 +18,7 @@ WARN by default (printed, exit unchanged); --strict turns every WARN into a defe
            (plans/core/jobs/note_check.py, or an existing <x>_checks.py *note mode): `test -s`/grep only.
 - W-FILL   a <placeholder> used in a deliverable check/path is not named in instance_fill (82 of 141 "fill/paths"
            review lines were "resolve <x> in instance_fill"), or a file deliverable is missing from a spelled-out
-           target_files=[...] (written output not in targets = commit_check refusal; an input proof must say so). The job file and the inbox note are NOT required in
+           target_files=[...] (written output not in targets = commit_check refusal; an input proof says so with `input: true` on the deliverable). The job file and the inbox note are NOT required in
            target_files: git_schema submit commits [job_file, target_files, inbox_file] and commit_check allows all three.
 """
 import re, sys
@@ -131,6 +131,7 @@ def warn_text(name, text):
         spec = tf.group(1)
         for i, d in enumerate(dl):
             pth = str(d.get("path", "")).split("#")[0].strip()
+            if d.get("input") is True: continue   # input proof: the job reads this file, never writes it (FIX-1521e)
             if d.get("kind") in ("file", "asset_manifest", "standards") and pth and "job_instances/" not in pth and pth not in spec and pth.replace("plans/", "", 1) not in spec:
                 out.append(f"W-FILL {name}: deliverable {i} file {pth} not in target_files: add it, or mark it an input proof (done-check and deliverables must agree)")
     return out
@@ -232,7 +233,9 @@ def main():
         assert len(wf) == 2 and "<src_sha>" in wf[0] and "<out_file>" not in wf[0] and "not in target_files" in wf[1], wf
         w_f_ok = w_f.replace('"resolve={out_file}"', '"resolve={out_file, src_sha}"').replace("target_files=[<other_file>]", "target_files=[<out_file>]")
         assert not any(x.startswith("W-FILL") for x in warn_text("wk", w_f_ok)), warn_text("wk", w_f_ok)
-        print(f"check_types --test PASS (good clean, bad refused x{len(got)}; gates W-EST/W-NOTE/W-FILL planted 8/8)")
+        w_in = w_f.replace('"resolve={out_file}"', '"resolve={out_file, src_sha}"').replace('path: "<out_file>"', 'input: true, path: "<out_file>"')
+        assert not any(x.startswith("W-FILL") for x in warn_text("wi", w_in)), warn_text("wi", w_in)   # marked input proof: clean
+        print(f"check_types --test PASS (good clean, bad refused x{len(got)}; gates W-EST/W-NOTE/W-FILL planted 9/9)")
         return 0
     files = sorted(p for p in ROOT.rglob("*.md") if not any(part.startswith("_") for part in p.relative_to(ROOT).parts[:-1]))  # skip _writer, _retired_drafts, _reviews, _claims (2026-12-15: retired drafts were counted)
     errs, warns, checked = [], [], 0
