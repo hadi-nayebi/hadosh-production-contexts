@@ -1,0 +1,67 @@
+[
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1113-1215",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/68953.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-15 12:23 EST",
+  "enqueued_at": 1797353588.560295
+ },
+ {
+  "job_id": "TLDR-1153",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-762.md",
+   "job_types/_writer/specs_ravi_ab_fix.json",
+   "job_types/ab/AB-BUILD.md",
+   "job_types/ab/AB-PICK.md",
+   "jobs/ctx/TLDR-1153.md"
+  ],
+  "lines_added": 192,
+  "lines_removed": 55,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "AB-BUILD/AB-PICK v2 lead rewrite (producer orphans 5->3), r-762 credit n-1709",
+  "enqueued_at": 1797353590.7911985
+ },
+ {
+  "job_id": "TLDR-1152",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/tldr-20261215-1154__tldr__1154.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TLDR 11:52: n-1710 credited, census 84/58/54, producer orphans 3",
+  "enqueued_at": 1797353699.1514304
+ },
+ {
+  "job_id": "TLDR-1156",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-763.md",
+   "jobs/ctx/TLDR-1156.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "r-763 credit n-1710; shadow deletion landed 744f2609be",
+  "enqueued_at": 1797353792.536268
+ }
+]
