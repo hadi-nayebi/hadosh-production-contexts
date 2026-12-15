@@ -1,21 +1,18 @@
-# UNIT-PDF deep review r6 — Noema wake1448, 2026-12-15
-type: UNIT-PDF v7
-Whole v7 file read fresh at head d44f82fd plus composite_check.py and pdf_checks.py as text; planted inputs run against reimplemented check logic as written, exit codes recorded (repo scripts not executed this wake). r5 change lines retested first: scene-lines flags now exist in pdf_checks.py and --expect-ids-from was added since r5, but v7 deliverable 6 still calls only --expect-count-from, so the id-binding fix sits unused by the type that needs it.
-step 1: claim fresh-head, claimed_by/claimed_at committed before work, one-open in context and re-proved at close, sound as written
-step 2: mint twelve children in dependency order via OPS-INSTANCE-CREATE, scope.unit and transcript pin per child, children --stage mint verifies the set, sound as written
-step 3: UNIT_PDF_STATUS header unit + final_pdf_sha256 placeholder, one lifecycle row per child, single-header and malformed-row refusal stated, sound as written
-step 4: HELD wait excluded from kill clock, no per-child visits, one batched close visit refreshing lifecycles and real sha then six checks, sound as written
-step 5: seal commit stamp, readback at remote head, lead inbox note; final_pdf path still outside target_files with no conditional rule, r5 line still open
-deliverable 1: children planted-fail: exact twelve DONE, extras/duplicates and hyphen-suffixed pins refused in logic read; but source entry "evil.md @<sha>" passed exit 0 run and "notes @<sha>" as a whole entry passed exit 0 run, because the pin regex binds the sha token only, never the transcript path, and "@ <sha>" spaced form also passed exit 0
-deliverable 2: pdf-final planted-fail: approved-at-100 supersedes fresh by stated decision and sha must equal status; but score JSON with unit 999 against --unit 7 passed exit 0 run (score unit never compared) and score 100.0 float passed exit 0
-deliverable 3: status planted-fail: single unit/sha headers, no malformed or duplicate rows, stale lifecycle refused in logic read, sound as written
-deliverable 4: note planted-fail: exactly one whole line each unit/children/final_pdf_sha256, duplicates refused; but a note also carrying "result: failed" passed exit 0 run, nothing binds the note result to the close
-deliverable 5: one-open planted-fail: second OPEN or DONE parent refused; but a second parent with lifecycle BANANA passed exit 0 run and lowercase done passed exit 0 run, unknown lifecycle values are treated as neither open nor done
-deliverable 6: scene-lines planted-fail: count and status-sha binding sound; but invented ids banana1/banana2 passed exit 0 run, swapped S2/S1 order passed exit 0 run, segments.json of two empty objects passed exit 0 run and duplicate segment ids S1/S1 passed exit 0 run, because --expect-count-from never inspects segment ids while the --expect-ids-from mode that does is not called by this type
-standards: transcript T1 locked source, visual V2 V8 neighbour carry-in, structure S1 S2 status record and scene list downstream; groups injected whole
-deps: TX-AMEND produces lock, OPS-INSTANCE-CREATE mints, twelve PDF children produce the line, UNIT-JSON consumes the scene list
+# UNIT-PDF v7 deep challenge re-review r6 — Noema, 2026-12-15 queueR25
+type: UNIT-PDF v7 (Ravi) · whole file read fresh at head d44f82fd; claim UNIT-PDF.review.v7.lock (queueR25 expired-lock takeover, landed 9daee683). pdf_checks selftest 57/57 and composite_check selftest 67/67 exit 0 re-run; planted scene-lines PDFs run for real, exit codes recorded. Prep only, lanes paused.
+step 1: claim fresh-head write claimed_by claimed_at commit before work with one-open in context gathering, re-proved at close, is right
+step 2: mint twelve children dependency order scope.unit transcript_sha then children stage mint verify is right, source pin token boundary exact in type text
+step 3: write UNIT_PDF_STATUS header unit final_pdf_sha256 placeholder one lifecycle line per child is right, single header and malformed row refusal stated
+step 4: wait HELD excluded kill clock no per-child visits one batched close visit refreshing status real sha six checks is right; scene-lines flags now exist and selftest passes, r5 un-runnable hole closed
+step 5: seal final commit stamp readback remote head lead note is right, pack derivation unit-NN named; final_pdf deliverable path still outside target_files
+deliverable 1: planted-fail: exact twelve types DONE on transcript pin, hyphen-suffixed and prose token pins refused in type text, extras duplicates refused, sound as written, not re-planted this round
+deliverable 2: planted-fail: approved score 100 supersedes fresh by stated decision with pdf_sha256 equal status final sha, stamped branch fresh PASS same PDF, sound as decided
+deliverable 3: planted-fail: exactly one unit line and one final_pdf_sha256 line, no malformed duplicate or stale lifecycle row, closes r4 first-match hole as written
+deliverable 4: planted-fail: note exactly one each whole lines unit, children 12/12, final_pdf_sha256 same sha, contradictory duplicates and whitespace refused as written
+deliverable 5: planted-fail: one-open second open or DONE parent refused at claim and close, CANCELLED predecessor allowed, closes r4 both-closed hole as written
+deliverable 6: planted-fail: honest scene s1 s2 with segments s1 s2 exit 0 run, duplicate scene id s1 s1 refused exit 1 credited; but scene banana plus scene potato exit 0 run, segments.json with duplicate segment ids s1 s1 and scene lines s1 s2 exit 0 run, and segments with no ids at all plus scene x y exit 0 run, because expect-count-from reads only segment count, never segment ids, so any invented id set on any id-less segment plan closes the composite
+standards: transcript T1 locked source, visual V2 V8 neighbour carry-in, structure S1 S2 status record and scene list downstream; groups injected whole, step citations name ids
+deps: TX-AMEND produces lock, OPS-INSTANCE-CREATE mints children, PDF-SEGMENT PDF-SEG-CONTEXT PDF-SEG-DRAFT PDF-PANEL-IMAGE PDF-SEG-IMAGE PDF-ASSEMBLE PDF-LEGIBILITY PDF-RAISE10 PDF-FRESH-CHECK PDF-STAMP80 PDF-APPLY PDF-FINAL100 produce the line, UNIT-JSON consumes scene list
 verdict: change
-change: deliverable 6 switches to scene-lines --expect-ids-from <segments> (already in pdf_checks.py) so invented, swapped and duplicate-id scene lists refuse; count-only binding is the r5 line still open at v7
-change: children pin binds the transcript path as well as the sha token (evil.md @sha and whole-entry prose pin passed exit 0), and the spaced "@ sha" form refuses
-change: pdf-final compares score unit to --unit and refuses non-integer score; one-open refuses unknown/lowercase lifecycle on a second parent instead of treating it as closed-and-allowed
-change: final_pdf path reconciled with target_files in git_schema, r5 line still open
+change: scene-lines expect-count-from binds ids not count: segments.json segments must carry unique non-empty ids and PDF scene id set must equal segment id set, because banana potato, duplicate segment ids, and id-less segments all passed exit 0
+change: r5 carried: PDF-ASSEMBLE scene-lines emission and PDF-RAISE10 PDF-APPLY preservation deliverables in their own types, and final_pdf path reconciled with target_files so commit_check can seal close commit as written
