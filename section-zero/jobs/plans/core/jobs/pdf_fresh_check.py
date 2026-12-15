@@ -26,6 +26,8 @@ Exit 0 = pass, 1 = findings. --selftest plants every refusal named in the review
 import sys, os, re, json, glob, argparse, hashlib, subprocess, tempfile, shutil, math, unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from review_checks import _fold_key_name  # shared identity canonicalisation
 STD_LINE = re.compile(r"^-\s+(\S+)\s+(PASS|FAIL)\s+(p\d+(?:,\s*p\d+)*)\s*:\s*(\S.*)$")
 PANEL_LINE = re.compile(r"^-\s+(\S+)\s+p(\d+)\s+(PASS|FAIL)\s*:\s*(\S.*)$")
 
@@ -47,11 +49,37 @@ BOUND_FM_KEYS = {"chain_makers", "claimed_by", "maker_run", "source", "scope",
 
 
 def norm_id(x):
-    """Identity normal form (r8: zero-width / fullwidth run-1 checked its
-    own chain): NFKC, drop format/zero-width chars, strip, casefold."""
-    s = unicodedata.normalize("NFKC", str(x))
-    s = "".join(c for c in s if unicodedata.category(c) != "Cf")
+    """Identity normal form via the shared _fold_key_name (r8: zero-width /
+    fullwidth run-1 checked its own chain; r9: combining-mark, en-dash,
+    underscore and Cyrillic-homoglyph respellings did too): NFKC/NFKD,
+    drop format/zero-width and combining marks, homoglyphs to Latin,
+    dash variants and underscore to hyphen, casefold. Cyrillic ghe
+    (looks like r) is folded here; the shared map has no ghe entry."""
+    return _fold_key_name(str(x).replace("\u0433", "r").replace("\u0413", "r"))
+
+
+def _canon_unit(x):
+    """scope.unit normal form (r9: zero-width unit-07 producer was
+    silently skipped): NFKC/NFKD, drop format/combining chars, dash
+    variants to hyphen, casefold. Underscore is NOT folded: unit_07
+    stays a naming variant that refuses instead of being skipped (r7)."""
+    s = unicodedata.normalize("NFKD", unicodedata.normalize("NFKC", str(x or "")))
+    s = "".join(c for c in s if unicodedata.category(c) not in ("Cf", "Mn", "Me"))
+    for d in "\u2010\u2011\u2012\u2013\u2014\u2015\u2212":
+        s = s.replace(d, "-")
     return s.strip().casefold()
+
+
+def _canon_text(raw):
+    """Whole-file text canonicalised for producer detection (r9:
+    zero-width type_id key / fullwidth type_id value producers were
+    silently skipped): NFKC/NFKD, drop format/combining chars, dash
+    variants to hyphen."""
+    s = unicodedata.normalize("NFKD", unicodedata.normalize("NFKC", raw or ""))
+    s = "".join(c for c in s if unicodedata.category(c) not in ("Cf", "Mn", "Me"))
+    for d in "\u2010\u2011\u2012\u2013\u2014\u2015\u2212":
+        s = s.replace(d, "-")
+    return s
 
 
 def _norm_key(k):
@@ -64,8 +92,24 @@ def fm_of(path):
     chain_makers last-wins, Claimed_by:/Chain_makers: beside the bound
     keys all passed)."""
     import yaml
-    m = re.match(r"^---\n(.*?)\n---", open(path).read(), re.S)
+    text = open(path).read()
+    m = re.match(r"^---\n(.*?)\n---", text, re.S)
     if not m: return {}
+    # r9: a second front-matter block after the first (trailing
+    # --- claimed_by: run-1 ---) hid a bound identity outside the parsed
+    # front matter. A paired --- block in the body refuses, as does an
+    # unclosed --- followed by a bound-key line.
+    body_lines = text[m.end():].splitlines()
+    delims = [i for i, l in enumerate(body_lines) if re.fullmatch(r"---[ \t]*", l)]
+    if len(delims) >= 2:
+        raise ValueError("second front-matter block in instance file "
+                         "(bound identity must not hide outside the parsed front matter)")
+    if delims:
+        for l in body_lines[delims[0] + 1:]:
+            km = re.match(r"^\s*[\"']?([^\s:\"']+)[\"']?\s*:", l)
+            if km and _norm_key(km.group(1)) in BOUND_FM_KEYS:
+                raise ValueError("second front-matter block in instance file "
+                                 f"(unclosed --- carrying bound key {km.group(1)!r})")
     seen = {}
     for line in m.group(1).splitlines():
         km = re.match(r"^(\s*)([A-Za-z_][\w-]*)\s*:", line)
@@ -171,6 +215,19 @@ def std_ids(path, groups):
         if isinstance(v, list) and v and all(isinstance(x, dict) for x in v):
             ids += [str(x["id"]) for x in v if x.get("id")]
         elif isinstance(v, dict) and v:
+            # r9: visual {"V7": "banana"} sealed with the standard's
+            # definition never read. Dict-form values are entry objects,
+            # not banana scalars (structure fresh_standard_weight is the
+            # one named numeric entry, validated by std_weight/status).
+            bad_vals = [k for k, val in v.items()
+                        if not (isinstance(val, dict) and val)
+                        and not (g == "structure" and k == "fresh_standard_weight"
+                                 and isinstance(val, (int, float))
+                                 and not isinstance(val, bool))]
+            if bad_vals:
+                raise ValueError(f"standards group {g!r} dict-form values for "
+                                 f"{bad_vals} are not entry objects "
+                                 f"(banana scalar definitions refuse) — job must STOP")
             ids += [str(k) for k in v]
         else:
             raise ValueError(f"standards group {g!r} missing, empty or not a group "
@@ -214,7 +271,7 @@ def blind(inst, instances_dir=None, minted=None):
             who.add(v.strip())
     if not who: errs.append("claimed_by/maker_run empty")
     hit = sorted(w for w in who if norm_id(w) in set(chain_cf))
-    if hit: errs.append(f"checker {hit} made or edited a sha of this raise chain (identity normalised: NFKC, zero-width stripped, case-insensitive)")
+    if hit: errs.append(f"checker {hit} made or edited a sha of this raise chain (identity normalised: NFKC/NFKD, zero-width/combining stripped, homoglyph/dash/underscore folded, case-insensitive)")
     # registry completeness: chain_makers must cover every sealed producer of this unit
     unit = str((fm.get("scope") or {}).get("unit") or "").strip() if isinstance(fm.get("scope"), dict) else ""
     reg_dir = instances_dir or os.path.dirname(os.path.abspath(inst))
@@ -234,22 +291,26 @@ def blind(inst, instances_dir=None, minted=None):
             raw = open(fp, errors="replace").read()
             # r7: type_id pdf-apply lowercase was silently skipped.
             # r8: quoted "type_id": PDF-APPLY was silently skipped too.
+            # r9: zero-width type_id key and fullwidth type_id value were
+            # silently skipped; detect producers on canonicalised text.
             raw_producer = bool(re.search(
-                r"^[\"']?type[-_]id[\"']?\s*:\s*[\"']?(PDF-ASSEMBLE|PDF-RAISE10|PDF-APPLY)[\"']?\s*$",
-                raw, re.M | re.I))
+                r"^[\"']?type[-_]?id[\"']?\s*:\s*[\"']?(PDF-ASSEMBLE|PDF-RAISE10|PDF-APPLY)[\"']?\s*$",
+                _canon_text(raw), re.M | re.I))
             try: ofm = fm_of(fp)
             except Exception as e:
                 if raw_producer:
                     errs.append(f"registry producer {f} unreadable ({e}): refusing instead of skipping it")
                 continue
-            if str(ofm.get("type_id") or "").strip().upper() not in ("PDF-ASSEMBLE", "PDF-RAISE10", "PDF-APPLY"):
+            if norm_id(ofm.get("type_id") or "") not in ("pdf-assemble", "pdf-raise10", "pdf-apply"):
                 if raw_producer:
                     errs.append(f"registry producer {f} front matter unreadable/empty: refusing instead of skipping it")
                 continue
             if str(ofm.get("lifecycle") or "").strip() in dead: continue
             ou_raw = (ofm.get("scope") or {}).get("unit") if isinstance(ofm.get("scope"), dict) else None
             ou = str(ou_raw or "").strip()
-            if ou != unit:
+            # r9: scope.unit canonicalised (zero-width/fullwidth unit-07
+            # counts as this unit's producer, never silently skipped).
+            if _canon_unit(ou) != _canon_unit(unit):
                 # r6: scope.unit `7` against unit-07 was silently skipped.
                 def _unum(x):
                     # r7: u7 / unit_07 naming variants were silently skipped.
@@ -815,6 +876,43 @@ def selftest():
     for nm, dv in (("note8", "nan"), ("note9", "NaN"), ("note10", "inf")):
         bad(note(w(os.path.join(t, nm + ".md"), f"instance: INST2\nresult: DONE\ndone: {dv}\n"), "INST2", SJ),
             "finite")
+    # Noema r9 plants — blind identity respellings of run-1: combining
+    # mark, en-dash, underscore, Cyrillic ghe all checked their own chain
+    for nm, who in (("i23", "ru\u0301n-1"), ("i24", "run\u20131"),
+                    ("i25", "run_1"), ("i26", "\u0433un-1")):
+        bad(blind(w(os.path.join(t, nm + ".md"),
+                    f"---\nclaimed_by: w9\nmaker_run: {who}\nscope: {{unit: unit-07}}\nchain_makers: [run-1]\n" + SRC + "\n---\n"),
+                  REG2, MINTED), "made or edited")
+    # r9: second front-matter block carrying claimed_by: run-1
+    bad(blind(w(os.path.join(t, "i27.md"),
+                open(ok2).read() + "---\nclaimed_by: run-1\n---\n"),
+              REG2, MINTED), "second front-matter block")
+    # r9 registry: zero-width type_id key, fullwidth type_id value and
+    # zero-width scope.unit producers were silently skipped (run-7 omitted)
+    w(os.path.join(REG2, "B-8.md"), "---\ninstance_id: B-8\ntype\u200b_id: PDF-APPLY\nlifecycle: DONE\nmaker_run: run-7\nscope: {unit: unit-07}\n---\n")
+    bad(blind(ok2, REG2, MINTED), "unreadable")
+    os.remove(os.path.join(REG2, "B-8.md"))
+    w(os.path.join(REG2, "B-8.md"), "---\ninstance_id: B-8\ntype\u200bid: PDF-APPLY\nlifecycle: DONE\nmaker_run: run-7\nscope: {unit: unit-07}\n---\n")
+    bad(blind(ok2, REG2, MINTED), "unreadable")
+    os.remove(os.path.join(REG2, "B-8.md"))
+    w(os.path.join(REG2, "B-9.md"), "---\ninstance_id: B-9\ntype_id: \uff30\uff24\uff26\uff0d\uff21\uff30\uff30\uff2c\uff39\nlifecycle: DONE\nmaker_run: run-7\nscope: {unit: unit-07}\n---\n")
+    bad(blind(ok2, REG2, MINTED), "omits registry makers")
+    os.remove(os.path.join(REG2, "B-9.md"))
+    w(os.path.join(REG2, "B-10.md"), "---\ninstance_id: B-10\ntype_id: PDF-APPLY\nlifecycle: DONE\nmaker_run: run-7\nscope: {unit: unit\u200b-07}\n---\n")
+    bad(blind(ok2, REG2, MINTED), "omits registry makers")
+    os.remove(os.path.join(REG2, "B-10.md"))
+    # r9 standards: dict-form banana value refuses report and status;
+    # honest dict-form entry objects pass
+    stdbanana = w(os.path.join(t, "stbanana.json"), json.dumps({"standards": {
+        "transcript": [{"id": "T1"}], "visual": {"V7": "banana"},
+        "structure": [{"id": "S1"}, {"key": "fresh_standard_weight", "value": 3}]}}))
+    bad(report(R, P, stdbanana, G), "dict-form")
+    bad(status(SJ, P, R, stdbanana, G), "dict-form")
+    stddict = w(os.path.join(t, "stddict.json"), json.dumps({"standards": {
+        "transcript": {"T1": {"rule": "locked words"}},
+        "visual": {"V7": {"rule": "panels per page", "value": 4}},
+        "structure": [{"id": "S1"}, {"key": "fresh_standard_weight", "value": 3}]}}))
+    assert report(R, P, stddict, G) == [], report(R, P, stddict, G); n += 1
     shutil.rmtree(t)
     print(f"pdf_fresh_check selftest PASS {n}/{n}")
 

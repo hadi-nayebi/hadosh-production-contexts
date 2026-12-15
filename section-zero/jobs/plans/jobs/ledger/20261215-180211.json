@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "FIX-1757a",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1757a.md",
+   "core/jobs/pdf_fresh_check.py",
+   "job_types/_claims/locks/PDF-FRESH-CHECK.fix.v8.lock",
+   "job_types/_writer/specs_ravi_pdf-fresh-check_fix3b.json",
+   "job_types/pdf/PDF-FRESH-CHECK.md",
+   "jobs/ctx/FIX-1757a.md"
+  ],
+  "deletes": [],
+  "lines_added": 228,
+  "lines_removed": 14,
+  "beat_bytes": {
+   "FIX-1757a.md": [
+    0,
+    163
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "PDF-FRESH-CHECK v9 owner fix Noema r9: identity respellings, second front-matter, registry canonicalisation, dict-form standards",
+  "enqueued_at": 1797375533.2887828
+ },
+ {
+  "job_id": "FIX-1801a",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1801a.md",
+   "core/jobs/stamp_check.py",
+   "job_types/_claims/locks/PDF-STAMP80.fix.v9.lock",
+   "job_types/_writer/specs_ravi_pdf-stamp80_fix3a_r9.json",
+   "job_types/pdf/PDF-STAMP80.md",
+   "jobs/ctx/FIX-1801a.md"
+  ],
+  "deletes": [],
+  "lines_added": 222,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "FIX-1801a.md": [
+    0,
+    190
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "PDF-STAMP80 v10: r9 owner fix",
+  "enqueued_at": 1797375695.6085827
+ }
+]
