@@ -3853,32 +3853,32 @@
       "widthMode": "depth",
       "refDepth": 6.5,
       "dash": [
-       10,
-       7
+       18,
+       10
       ],
       "strokes": [
        {
-        "width": 7,
-        "opacity": 0.25,
+        "width": 12,
+        "opacity": 0.35,
         "cap": "round",
         "dash": [
-         10,
-         7
+         18,
+         10
         ]
        },
        {
-        "width": 3.6,
+        "width": 6.5,
         "cap": "round",
         "dash": [
-         10,
-         7
+         18,
+         10
         ]
        }
       ],
-      "color": "#d6f0ec",
+      "color": "#e8fffb",
       "glow": {
-       "blur": 8,
-       "alpha": 0.4
+       "blur": 12,
+       "alpha": 0.55
       },
       "tracks": {
        "draw": [
@@ -3899,12 +3899,12 @@
         ],
         [
          505.026,
-         0.85,
+         1,
          "smooth"
         ],
         [
          507.53,
-         0.85
+         1
         ],
         [
          508.59,
@@ -3928,7 +3928,8 @@
         ]
        ]
       },
-      "_why": "LAYER-B067-2R row 52045: dashed '?' stub as a true 3D line in space b066 along the local up/material direction (origin->b067-stub-tip (=0.45x mat-tip, same direction material-arrow takes in B068; short stub so its tip stays in frame at the B067 close camera, full mat-tip projects off-frame top)), entering with the '?' chip node 504.776-505.026 (full >=0.2 s before 'What would tell them apart?' and >2.5 s before B068 'third'), held through the question, then solid track 0->1 node 507.53-508.59 as material-arrow draws over the same geometry (B068 inherits the stub, no new axis object; plans/context/B067.md HANDOFF + GAPCLOSE-B067-1735). Beat-local/node-clock timing only, no absolute film seconds added."
+      "_why": "LAYER-B067-2R row 52045: dashed '?' stub as a true 3D line in space b066 along the local up/material direction (origin->b067-stub-tip (=0.45x mat-tip, same direction material-arrow takes in B068; short stub so its tip stays in frame at the B067 close camera, full mat-tip projects off-frame top)), entering with the '?' chip node 504.776-505.026 (full >=0.2 s before 'What would tell them apart?' and >2.5 s before B068 'third'), held through the question, then solid track 0->1 node 507.53-508.59 as material-arrow draws over the same geometry (B068 inherits the stub, no new axis object; plans/context/B067.md HANDOFF + GAPCLOSE-B067-1735). Beat-local/node-clock timing only, no absolute film seconds added. LAYER-B067-2R2 row 55564: enlarged for 390px legibility (52045 review eff-no: stub barely read) - tip 0.45->0.62x mat-tip, core stroke 3.6->6.5px, halo 7->12px, dash [10,7]->[18,10], opacity 0.85->1, minWidth 3.5; timing/geometry direction unchanged.",
+      "minWidth": 3.5
      },
      {
       "id": "material-arrow",
@@ -6506,9 +6507,9 @@
      ]
     },
     "b067-stub-tip": [
-     -0.39375,
-     0.196875,
-     0.653625
+     -0.5425,
+     0.27125,
+     0.90055
     ]
    },
    "why": "clock maps film seconds (sequence beat starts B066 502.349564 B067 510.299251 B068 516.853459 B068.1 523.372376 B071 529.923876) to the node-clock keys below, exact at beat boundaries (player samples space camera/points on global time). LAYER-U07-3D row 12033: homes local space, real 3D (Hadi 2026-12-13 03:47 rule, no 2D fan/planes/axis lines). Directions = spec_u07_v2.py equations: d=cos(theta)F+sin(theta)(cos(phi)U+0.75 sin(phi)V), theta=22+46*rank(floor area)/12 deg, phi=360*rank(age)/13+jitter (h=0); at B068.1 phi=SECTOR[material]+33*(age rank in material-centre) (wood 345 up, brick 95 depth, stone 185 down). Camera = spec CAMJ (az-70 el10 dist6.5 lens32 -> f=1138px), P2 closer x0.9, P4 push to cabin/cottage pair, P7/P8 spec cams. Tip points keyframed h0->h1 over \"pull apart\"."
