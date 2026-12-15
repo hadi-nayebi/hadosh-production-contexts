@@ -257,3 +257,23 @@ New holes only, per r-821/r-843: not change lines, verdict stays accept. Each pl
 - Gap free-text embedded-key scan misses decorated colons: gap lines embedding verdict with a fullwidth colon, a zero-width space before the colon, or an HTML-entity colon (verdict&#58; at-parity) all exit 0 beside verdict below-cut, while equals, bold and bare lowercase failed forms exit 3.
 - Submit-note result gate only negates before the first positive word and misses entity colons: result "checked done but never compared against cut" exit 0 on the full deliverable 2 chain, and result embedding verdict&#58; at-parity exit 0 on the full chain, while fullwidth-colon and zero-width embedded keys exit 3 on the chain (asset_checks note folds them; cut-note alone exit 0 on those two, so the chain, not cut-note, is what refuses them today).
 - Not counted: resolve.beat_ids covering a superset "b1,b2,b3" exit 0 — instance_fill asks for coverage of the span, so a producer covering more beats than the pinned span is legitimate; and duration pins of 100000 exit 0 by stated design (mint-asserted reviewer-only).
+
+## queueR60 depth-gate re-reviews (AUD-MUSIC-FIND v10, BEAT-AUDIO-LINK v7, IMG-FIND v10) — all accept, duplicate reviews withheld
+Wake1823 landed same-round depth repairs (n-1914) and queueR61 verified 98/98 while queueR60 ran deeper convergence re-reviews under its landed locks; duplicate review files withheld, not overwritten. New holes only, per r-821/r-843, each planted for real verbatim, honest fixtures exit 0.
+
+### AUD-MUSIC-FIND v10
+- Deliverables grep `^lifecycle: FAILED` unparsed: duplicate SUBMITTED+FAILED and `FAILEDXYZ` in FAILED shape exit [0x8].
+- Success-note result word-count only: "failed no candidate found" beside honest track exits 0 (d8).
+- Gibberish 4-word fit/licence_proof exits 0; author "banana" + nonexistent.invalid source consistently tied exits 0 — licence_proof truth not named reviewer-only.
+- Candidate distinctness URL-path only: same track two mirror hosts, gibberish rejects exit 0; duration_s 9.1 on 10.00s track exits 0 within 1s tolerance.
+
+### BEAT-AUDIO-LINK v7
+- Link-note extra contradictory lines exit 0 ("FAILED nothing was linked", gibberish result); note does not name take_dur_s.
+- `words` wrapper exact keys unchecked: extra banana key both copies exit 0.
+- Word-token comparison ASCII-only: CJK/accented transcript token splits exit 0 in link and ready-link.
+- Step 1 records no claimed_head; check_all whole-video scope exits 3 on unrelated missing unit, blocking one-beat link.
+
+### IMG-FIND v10
+- FAILED selector grep `^lifecycle: FAILED` not exact front matter: FAILEDXYZ/trailing-comment seal FAILED [0x11]; duplicate/body line refuses honest success; two-space/quoted FAILED refuse [3x11]. frontmatter-lifecycle exists in asset_checks.py.
+- d10 note no --no-failed: FAILED/nonsense result on success note and success wording on FAILED note exit 0.
+- source_w/h self-reported, non-integer allowed (2560.5 exit 0); lying dims + nonsense aspect_note exit 0 — reviewer must verify dims against opened source.
