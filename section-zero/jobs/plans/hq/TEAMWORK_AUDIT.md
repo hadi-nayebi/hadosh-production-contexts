@@ -1251,3 +1251,4 @@ Check: backlog<30 + ESC-unclaimed0 by03:30 EST; gate34867 claimed by03:45; noema
 - 💬 comm open19 faults14 oldest358m; HQ orch/rec/report/lesson landed exact-once despite clobber-verify (no restate, L-870).
 - Noema n-1618: brief to main needs-main yes answering Applied-by question + U06 film question. BRIEF 47237B unchanged. L-874 taught stamp L-874.
 - Check: storage-audit HISTORY line after 21:56; faults<=5 + 53088/59567 claimed by22:15.
+- 2026-12-14 22:18 EST audit140: handoff dash-flag-2144-1 (58398 pending past dl21:30, blocker measured 21:36) + dash-flag-2144-2 (Noema n-1618, now n-1622 acked r-664) answered HQ citing ids; row63108 closed duplicate-satisfied; L-875/876 applied.

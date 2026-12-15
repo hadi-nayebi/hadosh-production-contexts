@@ -251,3 +251,4 @@ Gate: plans/context/visual_show_gate.py <image> - refuses unless a CRITIQUE.md b
 
 | M-04/M-13 recurrence 2026-12-14 22:07 EST TLDR-2157: ESC consumer recursed depth-2 x13 + ack debt dispatcher-auto steal x20; gate comm_audit PASTDL-skip + lane_queue ack_owner-keep planted PASS, rows repaired dl22:32. Check 0 depth>=2 minted + ack lane=ack_owner by22:32 |
 | M-04/M-13 recurrence 2026-12-14 22:18 EST audit140: 58398 pending claimed_by empty past dl21:30 (dispatcher report 21:36 exact blocker, no re-dated dl/claim), comm open14 faults10 oldest dash-flag-2144 age34m; gate owed ESC auto-claim/re-date with blocker. Check 58398 claimed_by or dl>now by 22:45 |
+| M-04 recurrence 22:20 REV-2213-1214: 59567/53088 body-claimed dispatcher dl22:15 but fm claimed_by absent/empty, status pending past dl; 58398 pending claimed_by empty past dl21:30. Body claim != fm claim. Check fm claimed_by non-empty or flip by 22:45 |

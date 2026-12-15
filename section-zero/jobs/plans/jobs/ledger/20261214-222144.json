@@ -1,0 +1,89 @@
+[
+ {
+  "job_id": "ESC-LIAISON-2213",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261214-2215__liaison__2215.md",
+   "hq/team_ravi/liaison-20261214-2216__liaison__2216.md",
+   "jobs/ctx/64409.md"
+  ],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "liaison brief n-1622 + end-of-run 2216",
+  "enqueued_at": 1797304605.957453
+ },
+ {
+  "job_id": "LEARNING-APPLIED-2142",
+  "author": "ravi",
+  "files": [
+   "context/reports/LEARNING-APPLIED-2142.md",
+   "hq/HQ.json",
+   "jobs/ctx/63155.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 30,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "LEARNING-APPLIED-2142.md": [
+    0,
+    474
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "closed already-applied duplicate mint",
+  "enqueued_at": 1797304743.2515743
+ },
+ {
+  "job_id": "SYNC-MERGE-2221",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/33084.md"
+  ],
+  "lines_added": 3,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2221",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md",
+   "context/CTX_RUN.md",
+   "context/STATS.csv",
+   "context/completeness.py",
+   "hq/NOEMA_NEXT.md",
+   "hq/NUMBERS.json",
+   "hq/RAVI_MISTAKES.md",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "hq/TEAMWORK_AUDIT.md",
+   "hq/team_ravi/learning-20261214-2217-2__learning__2217.md",
+   "hq/team_ravi/learning-20261214-2217__learning__2217.md",
+   "hq/team_ravi/reviews-20261214-2215__reviews__2215.md",
+   "hq/team_ravi/teamwork-20261214-2215-2__teamwork__2215.md",
+   "hq/team_ravi/teamwork-20261214-2215__teamwork__2215.md"
+  ],
+  "lines_added": 1003,
+  "lines_removed": 1914,
+  "beat_bytes": {
+   "CTX_RUN.md": [
+    71174,
+    72290
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 15 drifted text files"
+ }
+]

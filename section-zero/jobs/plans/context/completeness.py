@@ -954,6 +954,29 @@ def test_governing_gap():
     return ok
 
 
+def stale_owner_shape(g):
+    """CTXREV-2213-1214: (row, claimed_status) from gap owner phrasings."""
+    m = re.search(r'owner row (\d+).*?\(status ([^,\)]+)', g)
+    if m:
+        return m.group(1), m.group(2).strip()
+    m = re.search(r'owned by (pending|parked|claimed|running) row (\d+)', g)
+    if m:
+        return m.group(2), m.group(1)
+    return None
+
+
+def test_gap_owner():
+    """Planted CTXREV-2213: B102 'owned by pending row 12810' (row done)
+    escaped STALE-OWNER; both shapes parse, no-owner line returns None."""
+    cases = [("- **gap-picture**: OPEN — owned by pending row 12810 TX", ('12810','pending')),
+             ("- gap owner row 21595 (status parked, x)", ('21595','parked')),
+             ("- **gap**: OPEN — no owner named", None)]
+    ok = all(stale_owner_shape(g) == want for g, want in cases)
+    print('planted gap-owner shapes', [stale_owner_shape(g) for g,_ in cases])
+    print('GAP-OWNER-TEST', 'PASS' if ok else 'FAIL')
+    return ok
+
+
 def gaps_cli(beats, fix_fm=False):
     """CTXREV-1743: counted open gap lines per beat, for work-picking.
     Front-matter gaps_open is a stale hand counter (B010 fm=2 vs counted 7,
@@ -1016,14 +1039,14 @@ def gaps_cli(beats, fix_fm=False):
                     bad += 1
                     print('  <-- DUPLICATE-CLOSED-ELSEWHERE key=%s closed at line %s; stamp this copy'
                           % (key, hits[0]))
-            m = re.search(r'owner row (\d+).*?\(status ([^,\)]+)', g)
-            if m:
-                rp = B + 'jobs/ctx/%s.md' % m.group(1)
+            so = stale_owner_shape(g)
+            if so:
+                rp = B + 'jobs/ctx/%s.md' % so[0]
                 real = frontmatter(open(rp).read()).get('status', '?') if os.path.exists(rp) else 'MISSING'
-                if real != m.group(2).strip():
+                if real != so[1]:
                     bad += 1
                     print('  <-- STALE-OWNER row %s gap says status=%s, row fm status=%s'
-                          % (m.group(1), m.group(2).strip(), real))
+                          % (so[0], so[1], real))
     return 1 if bad else 0
 
 
@@ -1032,6 +1055,8 @@ if __name__ == '__main__':
         print(__doc__)
     elif '--test-planready-fm' in sys.argv[1:]:
         sys.exit(0 if test_planready_fm() else 1)
+    elif '--test-gap-owner' in sys.argv[1:]:
+        sys.exit(0 if test_gap_owner() else 1)
     elif '--test-governing-gap' in sys.argv[1:]:
         sys.exit(0 if test_governing_gap() else 1)
     elif '--gaps' in sys.argv[1:]:
