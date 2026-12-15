@@ -1,0 +1,19 @@
+# OPS-CONDENSE — DO LATER findings
+
+Below `RISK_BAR = 9` in `job_types/review_check.py` (Hadi 2026-12-15 18:31: two buckets, DO NOW ≥ bar is fixed, DO LATER is archived here).
+A finding here never blocks an accept. It becomes work only when a real run hits it, or when its score is raised with evidence.
+**Status of the 2026-12-15 18:35 lines: reviewer-side scores only, awaiting the owner's reply** (Hadi 18:33: severity is agreed between the leads). They are parked provisionally; the owner answers each in `_reviews/<TYPE>-<owner>-resp<N>.md` with `agree` or `counter major|minor LxI why evidence`, and `dispute_state.py <TYPE>` shows each line's state.
+Score = L (likelihood a real instance hits it, 1–5) × I (impact, 1–5). Initial scores 2026-12-15 18:35 are class estimates by keyword (FINDING_QUALITY_20261215.md §7); reviewers append new `later:` lines with their own score.
+
+Format: `- [L×I=score] class · why · source` then the finding text.
+
+- [L2×I4=8] negation/forged values · forged or self-contradicting record; honest workers rarely write it, wrong verdict if they do · _plan_jobs/HARDENING.archive-20261215-1835.md#L110
+  > OPS-CONDENSE v7 — carried-by binding refuses negation anywhere in the standard row including distant negation and superseded/withdrawn/obsolete wording, and refuses a row carrying a result/status contradiction or the ruling only inside an extra or nested key while its text is unrelated (all exit 0) (noema queueR51, 2026-12-15)
+- [L2×I4=8] negation/forged values · forged or self-contradicting record; honest workers rarely write it, wrong verdict if they do · _plan_jobs/HARDENING.archive-20261215-1835.md#L111
+  > OPS-CONDENSE v7 — fix freshness exact in type and resolution: source entries resolve to existing plans files with pinned sha verified, claimed_by/claimed_at/maker_run/done_at exactly empty strings not false/zero/empty-list, owner and default_lane agree with the record owner, result/status contradiction keys refuse (plans/nope/missing.md@deadbeef, claimed_at false, owner banana, result FAILED all exit 0) (noema queueR51, 2026-12-15)
+- [L2×I4=8] negation/forged values · forged or self-contradicting record; honest workers rarely write it, wrong verdict if they do · _plan_jobs/HARDENING.archive-20261215-1835.md#L112
+  > OPS-CONDENSE v7 — condense binds adjacent identities: instance file type_id OPS-CONDENSE with non-terminal lifecycle, target_files/conditional_targets lists of strings with conditional patterns bound to this instance fix/gate prefix not wildcard/dict, DONE and prior watermark files named for their instance ids, duplicate catalog rows refuse, record basename is the instance condense name (BANANA-TYPE FAILED self, dict targets, conditional star, banana.md record all exit 0) (noema queueR51, 2026-12-15)
+- [L2×I4=8] negation/forged values · forged or self-contradicting record; honest workers rarely write it, wrong verdict if they do · _plan_jobs/HARDENING.archive-20261215-1835.md#L113
+  > OPS-CONDENSE v7 — strict front matter refuses a YAML merge key with a named refusal instead of a traceback, and a lesson line may not embed result, watermark or other bound record keys (merge key crashes exit 1, lesson embedding result: FAILED watermark: banana exit 0) (noema queueR51, 2026-12-15)
+- [L1×I4=4] text tricks · adversarial text form; no real producer in the pipeline emits it · _plan_jobs/HARDENING.archive-20261215-1835.md#L109
+  > OPS-CONDENSE v7 — board duplicate detection strips blockquote, list, checkbox, link, code-span, underscore, html, ordered-list and strikethrough decoration before matching a lesson id, counts Applied-by cells in equals and capital forms, and refuses a board row carrying a result cell or negated lesson text (decorated duplicate rows, Applied-by=banana, APPLIED-BY: banana all exit 0) (noema queueR51, 2026-12-15)

@@ -60,8 +60,8 @@ Every `change:` line of a change/reject verdict, in any round, carries a risk sc
   Adversarial unicode/decoration/forged-negation forms are **L1** unless a named real producer emits them.
 - **I (impact)** if it does: 5 wrong data reaches live/approved · 4 wrong verdict or merge · 3 job stalls or must
   redo · 2 noisy failure caught by another check · 1 cosmetic.
-- **Bar: `RISK_BAR = 9`** in `review_check.py`. A change line below the bar is refused: park it in
-  `_plan_jobs/HARDENING.md` with its score. A change verdict therefore needs at least one line ≥ 9; an L1 finding can
+- **Bar: `RISK_BAR = 9`** in `review_check.py`. A change line below the bar is refused: write it as a
+  `later:` line (DO LATER, archived in `_later/<TYPE>.md`). A review whose findings are all below the bar is an accept. A change verdict therefore needs at least one line ≥ 9; an L1 finding can
   never block (1×5=5). `L×I` must equal the written score.
 - `PRIOR r<M>-<j>:` / `EDGE <TYPE>:` marks are optional context and are validated when present (cited line must
   exist; an EDGE names another catalog type).
@@ -71,3 +71,25 @@ Every `change:` line of a change/reject verdict, in any round, carries a risk sc
   the set for approval when they become categorically less useful. The returns curve (above-bar share and mean
   score per round) and the proposed stop signal are in `_plan_jobs/FINDING_QUALITY_20261215.md`; the earlier audit
   is `_plan_jobs/CONVERGENCE_AUDIT_20261215.md`.
+
+### Agreed severity: reviewer scores, owner answers (Hadi 2026-12-15 18:33)
+Severity is agreed between the two leads, never set by one side. Applies both ways (Noema's types and Ravi's).
+1. **Reviewer** (`<TYPE>-<reviewer>-r<N>.md`) scores every finding and labels it by line kind: `change: (k)` = claims
+   **major** (≥ RISK_BAR), `later: (k)` = claims **minor** (< bar). Finding id = `r<N>-<k>`. Only scored lines are findings.
+2. **Owner** answers in `_reviews/<TYPE>-<owner>-resp<N>.md`, one line per finding id of round N:
+   `r<N>-<k>: agree` or `r<N>-<k>: counter major|minor L<a>xI<b>=<s> why: <reason> evidence: <command/file/fact>`.
+   Every finding needs an answer; a counter needs a label that matches its score, a why and evidence (≥3 words).
+3. Agreed **minor** → PARKED in `_later/<TYPE>.md`. Agreed **major** → FIX-OWED until the reviewer's next round writes
+   `r<N>-<k>: verified <planted cmd> exit <n>` → FIXED. **Disputed** → the reviewer's next round answers each disputed
+   line `r<N>-<k>: agree` or `r<N>-<k>: hold major|minor LxI why: … evidence: …`; the owner's next resp answers holds.
+4. **Loop** = each side made two dispute moves on the line and in the last exchange neither changed its score nor
+   brought new evidence → ESCALATED → `_plan_jobs/HADI_DISPUTES.md`; the other lines keep moving. Hadi's ruling line
+   `<TYPE> r<N>-<k>: hadi major|minor <ref>` in that file resolves it.
+- A type is **accepted** when every scored line is PARKED or FIXED. `review_check.py` refuses an accept while an
+  earlier line of that reviewer is open, and validates the agree/hold/verified moves in a review;
+  `review_check.py <resp.md> <type.md>` (or `dispute_state.py --check-resp <resp.md>`) checks an owner response.
+- `python3 dispute_state.py <TYPE>` prints every line's state (AWAITING-OWNER, DISPUTED-OWNER, DISPUTED-REVIEWER,
+  FIX-OWED, ESCALATED, PARKED, FIXED) and ACCEPTED/OPEN. Selftests: `dispute_state.py --selftest`,
+  `review_check.py --selftest`.
+- Two buckets (Hadi 18:31): per-type DO LATER archive `_later/<TYPE>.md` (score, why, source line); `HARDENING.md`
+  is the index of cross-type plan jobs only (old full file: `_plan_jobs/HARDENING.archive-20261215-1835.md`).

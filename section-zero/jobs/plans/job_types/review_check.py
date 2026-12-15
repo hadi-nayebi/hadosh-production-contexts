@@ -188,6 +188,10 @@ def change_lines(text):
     return re.findall(r"^change:.*$", text, re.M)
 
 
+def later_lines(text):
+    return re.findall(r"^later:.*$", text, re.M)
+
+
 def baseline(rdir):
     try:
         return set(x.strip() for x in open(os.path.join(rdir, ".convergence_baseline"), encoding="utf-8") if x.strip())
@@ -211,15 +215,57 @@ def convergence_errors(review, text, tid, catalog=None):
     if name in baseline(rdir):
         return []
     v = re.search(r"^verdict:\s*(accept|change|reject)\s*$", text, re.M)
-    if not v or v.group(1) == "accept":
+    if not v:
         return []
+    errs = []
+    # DO LATER lines (Hadi 18:31): `later: (k) <finding>, risk LxI=s why: ...` — scored, strictly below the bar,
+    # archived per type in _later/<TYPE>.md. Allowed under any verdict.
+    for i, line in enumerate(later_lines(text), 1):
+        r = risk_of(line)
+        if not r:
+            errs.append(("f-risk", f"later line {i}: no `risk L<1-5>xI<1-5>=<score>`"))
+        elif r[0] * r[1] != r[2]:
+            errs.append(("f-risk", f"later line {i}: risk L{r[0]}xI{r[1]}={r[2]} — arithmetic is {r[0] * r[1]}"))
+        elif r[2] >= RISK_BAR:
+            errs.append(("f-risk", f"later line {i}: risk {r[2]} >= bar {RISK_BAR} is DO NOW — make it a change line "
+                                   f"and the verdict change"))
+        if not WHY.search(line):
+            errs.append(("f-risk", f"later line {i}: no `why:` (>=3 words)"))
+    # agreed-severity flow (Hadi 18:33): this file's agree/hold/verified moves must be valid, and an accept is
+    # refused while any earlier scored line of this reviewer on this type is still open (see dispute_state.py)
+    try:
+        sys.path.insert(0, HERE)
+        import dispute_state as ds
+        lines, derrs = ds.state(rtid, rdir, upto=(who, n))
+        errs += [("g-dispute", e) for e in derrs if e.startswith(name + ":")]
+        if v.group(1) == "accept":
+            for (rv_, fid), L in sorted(lines.items()):
+                if rv_ == who and L["state"] in ds.OPEN_STATES:
+                    full, _ = ds.state(rtid, rdir)
+                    if full.get((rv_, fid), L)["state"] in ds.OPEN_STATES:
+                        errs.append(("g-dispute", f"accept while {fid} is {full.get((rv_, fid), L)['state']} — every line must "
+                                                  f"be PARKED or FIXED (dispute_state.py {rtid})"))
+    except ImportError:
+        errs.append(("g-dispute", "dispute_state.py missing next to review_check.py"))
+    if v.group(1) == "accept":
+        for i, line in enumerate(change_lines(text), 1):
+            r = risk_of(line)
+            if r and r[2] >= RISK_BAR:
+                errs.append(("f-risk", f"accept carries change line {i} at risk {r[2]} >= bar {RISK_BAR} — DO NOW "
+                                       f"findings need verdict change"))
+            else:
+                errs.append(("f-risk", f"accept carries change line {i} — below-bar findings are `later:` lines "
+                                       f"(archived in _later/<TYPE>.md)"))
+        return errs
     priors = {}
     for f in os.listdir(rdir):
         pm = REV_NAME.match(f)
         if pm and pm.group(1) == rtid and pm.group(2) == who and int(pm.group(3)) < n:
             priors[int(pm.group(3))] = os.path.join(rdir, f)
     cat = catalog if catalog is not None else set(assignment())
-    errs = []
+    if not change_lines(text):
+        errs.append(("f-risk", f"verdict {v.group(1)} has no change line at or above bar {RISK_BAR} — all below-bar "
+                               f"findings means verdict accept with `later:` lines"))
     for i, line in enumerate(change_lines(text), 1):
         r = risk_of(line)
         if not r:
@@ -230,7 +276,7 @@ def convergence_errors(review, text, tid, catalog=None):
                 errs.append(("f-risk", f"change line {i}: risk L{L}xI{I}={sc} — arithmetic is {L * I}"))
             elif sc < RISK_BAR:
                 errs.append(("f-risk", f"change line {i}: risk {sc} < bar {RISK_BAR} — park it in "
-                                       f"_plan_jobs/HARDENING.md with its score, not a change line"))
+                                       f"_later/<TYPE>.md as a `later:` line (DO LATER); if no line reaches the bar the verdict is accept"))
         if not WHY.search(line):
             errs.append(("f-risk", f"change line {i}: no `why:` (>=3 words) explaining the likelihood and impact"))
         if not EXIT.search(line):
@@ -337,7 +383,8 @@ def selftest():
 
     # (f) convergence gate: round N>=2 by the same reviewer
     cd = tempfile.mkdtemp()
-    r1 = GOOD.replace("# X-ONE deep review r2", "# X-ONE deep review r1")
+    LEG = "change: (1) deliverable 1 must parse the file, exit 0\n"   # legacy unscored line: not a finding
+    r1 = GOOD.replace("# X-ONE deep review r2", "# X-ONE deep review r1").replace(CHG, LEG)
     open(os.path.join(cd, "X-ONE-noema-r1.md"), "w").write(r1)
     def r2(change):
         return GOOD.replace(CHG, change)
@@ -359,17 +406,36 @@ def selftest():
         ("f: EDGE naming itself refused", r2("change: (1) EDGE X-ONE: self, exit 0, risk L3xI3=9" + W + "\n"), "X-ONE-noema-r2.md", False),
         ("f: round 2 accept verdict unaffected", acc, "X-ONE-noema-r2.md", True),
         ("f: round 1 scored change accepted", GOOD, "X-ONE-ravi-r1.md", True),
+        ("f: accept with below-bar later lines accepted", acc + "later: (1) fullwidth key passes, exit 0, risk L1xI4=4" + W + "\n", "X-ONE-noema-r2.md", True),
+        ("f: accept carrying an above-bar change line refused", acc + "change: (1) empty render passes, exit 0, risk L3xI4=12" + W + "\n", "X-ONE-noema-r2.md", False),
+        ("f: accept carrying a below-bar change line refused (must be later:)", acc + "change: (1) fullwidth key passes, exit 0, risk L1xI4=4" + W + "\n", "X-ONE-noema-r2.md", False),
+        ("f: later line at/above bar refused (DO NOW)", acc + "later: (1) empty render passes, exit 0, risk L3xI3=9" + W + "\n", "X-ONE-noema-r2.md", False),
+        ("f: unscored later line refused", acc + "later: (1) fullwidth key passes\n", "X-ONE-noema-r2.md", False),
+        ("f: change verdict with only later lines refused", r2("later: (1) fullwidth key passes, exit 0, risk L1xI4=4" + W + "\n"), "X-ONE-noema-r2.md", False),
+        ("f: change with one >=9 line plus later lines accepted", r2("change: (1) empty render passes, exit 0, risk L3xI4=12" + W + "\nlater: (2) fullwidth key passes, exit 0, risk L1xI4=4" + W + "\n"), "X-ONE-noema-r2.md", True),
+        ("g: accept refused while r1 finding is unanswered by the owner", acc, "X-ONE-noema-r2.md", "r1scored"),
+        ("g: accept allowed once the owner agreed minor (parked)", acc, "X-ONE-noema-r2.md", "r1parked"),
+        ("g: accept refused with an open disputed line", acc, "X-ONE-noema-r2.md", "r1disputed"),
         ("f: grandfathered unscored review unaffected", r2("change: (1) zero-width key spelling passes, exit 0\n"), "X-ONE-noema-r3.md", "base"),
     ]
     for label, txt, fname, want in fcases:
         rp = os.path.join(cd, fname); open(rp, "w").write(txt)
         if want == "base":
             open(os.path.join(cd, ".convergence_baseline"), "w").write(fname + "\n"); want = True
+        if want in ("r1scored", "r1parked", "r1disputed"):
+            open(os.path.join(cd, "X-ONE-noema-r1.md"), "w").write(r1.replace(LEG, "later: (1) fullwidth key passes, risk L1xI4=4" + W + "\n").replace("verdict: change", "verdict: accept"))
+            resp = {"r1parked": "r1-1: agree\n", "r1disputed": "r1-1: counter major L3xI4=12" + W + " evidence: real producer writes fullwidth keys\n"}.get(want)
+            if resp:
+                open(os.path.join(cd, "X-ONE-ravi-resp1.md"), "w").write(resp)
+            want = want == "r1parked"
         got = not check(rp, tp, CAT)
         ok += got == want
         print(("PASS " if got == want else "FAIL ") + label)
         if fname != "X-ONE-noema-r1.md":
             os.remove(rp)
+        open(os.path.join(cd, "X-ONE-noema-r1.md"), "w").write(r1)
+        if os.path.exists(os.path.join(cd, "X-ONE-ravi-resp1.md")):
+            os.remove(os.path.join(cd, "X-ONE-ravi-resp1.md"))
     cases = cases + fcases
     # Noema's generic fake against the real REV-ROW and SYS-LENS type files (must refuse both)
     real = assignment()
@@ -453,7 +519,12 @@ if __name__ == "__main__":
     a = [x for x in a if x != "--require-claim"]
     if len(a) != 2:
         print(__doc__); sys.exit(2)
-    e = check(a[0], a[1])
+    if re.search(r"-resp\d+\.md$", a[0]):
+        sys.path.insert(0, HERE)
+        import dispute_state as ds
+        e = [("g-resp", x) for x in ds.resp_errors(a[0])]
+    else:
+        e = check(a[0], a[1])
     if req:
         e += claim_errors(a[0], a[1])
     print("OK review deep enough" if not e else "REFUSED\n" + "\n".join(f"[{r}] {m}" for r, m in e))
