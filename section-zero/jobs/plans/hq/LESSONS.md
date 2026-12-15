@@ -2680,3 +2680,12 @@ Applied: L-857 shared-rebuilt (no rule-layer edit this run; SHARED grep visible/
 | Ravi | applied: plans/context/lane_queue.py reserved_block + planted test (TLDR-1912) |
 | Dashboard | applied: terminal row59073 written pending/teamwork with deadline in fm, not prose reservation | 2026-12-14 19:34 EST |
 | Converge | applied CONVERGE-1935: B072/51965 claim order was prose-only with no reserved_for/reserved_until fm — flagged in B072 governing row; future reservations fm only | 2026-12-14 19:37 EST |
+
+## L-862 minted-without-target-is-queue-invisible · 2026-12-14 19:40 EST · Ravi TLDR-1940-1214
+- Mistake: rows minted without target_file (59113 ALT-U05-3D-MAGNIFIER, 59153 ALT-AXES-ARE-WORDS, Hadi 19:33 items) were pending but invisible to lane_queue context (2 shown of 4 pending); starve counts understated real work (L-856 recurrence).
+- Fix: target_file + tier added in fm same run; context claimable 2->4 verified by lane_queue re-read.
+- Apply: every mint names target_file at creation (rowmint --target) and the minter cross-reads lane_queue <lane> claimable before reporting the row exists.
+- Evidence: lane_queue context 19:37 before 2, after 4 (58986/59313/59113/59153).
+| Lane | Applied |
+|---|---|
+| Ravi | applied: 59113/59153 target_file+tier, queue re-read (TLDR-1940) |

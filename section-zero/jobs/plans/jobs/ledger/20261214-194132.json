@@ -1,0 +1,33 @@
+[
+ {
+  "job_id": "GATE-CARD-PROOF-1719",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/SHARED_INSTRUCTIONS.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-1757 eff-yes 56225+53329, 53088 released, noema_sync claimable L-851",
+  "enqueued_at": 1797289777.3934872
+ },
+ {
+  "job_id": "SWEEP-1941",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/converge-20261214-1937__converge__1937.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
