@@ -3,7 +3,7 @@ type_id: SCHEMA-DIAGNOSE
 title: "Name the exact schema gap behind a checker refusal or a missing field"
 group: json
 subgroup: schema
-version: 3
+version: 4
 status: draft-for-review
 kind: atomic
 children: []
@@ -24,10 +24,10 @@ review_method: "a non-maker reproduces the symptom from the note alone and confi
 film_or_system: system
 skills_to_load: []
 standards_groups: ["structure"]
-instance_fill: ["source=[symptom, checker source @sha, touching type files @sha]", "target_files=[plans/hq/schema/<instance_id>-diagnosis.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "resolve={lead_inbox}"]
+instance_fill: ["source=[symptom, checker source @sha, touching type files @sha]", "target_files=[plans/hq/schema/<instance_id>-diagnosis.md, plans/job_instances/<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "target_paths=[] (empty by design: no schema or JSON file changes)", "resolve={lead_inbox, reproduce_cmd=exact command that reproduces the symptom, fixture=path of the fixture it runs on, expected_refusal=exact refusal text expected, head_sha=fresh head sha recorded at claim in the diagnosis head-sha: line}"]
 info_flow: "review"
 compartment: none
-deliverables: [{"kind": "file", "path": "plans/hq/schema/<instance_id>-diagnosis.md", "check": "bash -c \"for h in symptom cause smallest-change touched planted-test instance-count cost; do grep -q ^\\$h: plans/hq/schema/<instance_id>-diagnosis.md || exit 1; done\""}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "file", "path": "plans/hq/schema/<instance_id>-diagnosis.md", "check": "python3 plans/core/jobs/review_checks.py schema-diagnosis plans/hq/schema/<instance_id>-diagnosis.md"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require diagnosis,verdict,result --words result:3 && python3 plans/core/jobs/asset_checks.py record-eq plans/hq/<lead_inbox>/<instance_id>-submit.md --equal 'diagnosis=plans/hq/schema/<instance_id>-diagnosis.md'"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -70,21 +70,21 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 3. Steps (stamp each step's start time in the job file)
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
-2. Record the fresh head sha; reproduce the symptom with the named command and fixture, capturing the exact refusal text (3 min).
-3. Trace to the exact step/field against standards S1/S3; name the cause in one line (3 min).
-4. Write the smallest change + touched list + planted test SCHEMA-CHANGE must add, with instance count and cost estimate (3 min).
-5. Run the checks; hand to the lead (1 min).
+2. Record head_sha; reproduce the symptom with <reproduce_cmd> on <fixture>, capturing the exact refusal text against <expected_refusal>; write symptom:, reproduce-cmd:, fixture:, expected-refusal: and head-sha: lines in the diagnosis (2 min).
+3. Trace to the exact step/field against standards S1/S3; name the cause in one non-empty cause: line (2 min).
+4. Write smallest-change:, touched: and planted-test: lines, with numeric instance-count: and cost: feeding SCHEMA-CHANGE (3 min).
+5. Run the checks; hand to the lead with a structured note naming the diagnosis path and verdict (1 min).
 6. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
-- Commit touches exactly `target_files`; the JSON diff stays inside `target_paths`; no key added or removed.
-- note carries symptom:, cause:, smallest-change:, touched:, planted-test:, instance-count: and cost:
-- no schema or JSON file changed by this instance (target_paths empty by design)
+- Claim commit touches the job file only; submit commit touches exactly `target_files` (job file and inbox note included); no schema or JSON file is written and `target_paths` is empty by design.
+- schema-diagnosis exit 0: symptom, reproduce-cmd, fixture, expected-refusal, head-sha, cause, smallest-change, touched and planted-test all non-empty, instance-count an integer and cost numeric; empty headings and banana counts refuse
+- submit note names instance, diagnosis path and verdict with a 3+ word result; whitespace-only refused
 - instance count and cost feed SCHEMA-CHANGE ready_when
 
 ## 5. Report + git stamp
 Subject: `<instance_id> schema diagnosed`
-Trailers: `Job-Type: SCHEMA-DIAGNOSE@v3` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: SCHEMA-DIAGNOSE@v4` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

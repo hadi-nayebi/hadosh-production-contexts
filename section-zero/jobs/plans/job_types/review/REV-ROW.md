@@ -3,7 +3,7 @@ type_id: REV-ROW
 title: "Review one finished job row against its own contract"
 group: review
 subgroup: row
-version: 2
+version: 3
 status: draft-for-review
 kind: atomic
 children: []
@@ -11,23 +11,23 @@ owner: lane
 default_lane: reviewer
 side_chats: ["reviewer"]
 filter_tags: ["review", "row"]
-ready_when: "the reviewed instance is SUBMITTED or DONE-unreviewed at the pinned submitted sha with at most 6 deliverables AND its type file is at a pinned sha AND the reviewer run differs from the reviewed maker run pinned at mint"
+ready_when: "the reviewed instance is SUBMITTED or DONE-unreviewed at the pinned submitted sha with at most 6 deliverables AND its type file is at a pinned sha AND the expected-checks file pinned at mint lists that type's deliverable checks with resolve tokens resolved, one exact command per line in deliverable order, at its pinned sha AND the reviewer run differs from the reviewed maker run pinned at mint"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
 do_not_pick_when: "the reviewer made or co-made the run; the row is still RUNNING; the reviewed instance has over 6 deliverables (split the review at mint); the review would need a render or a watch (that is REV-FRAME-PROOF or REV-PHONE-WATCH)"
-inputs: ["reviewed instance at pinned submitted sha", "its type file at sha", "the deliverable files at the submitted sha", "reviewed maker run"]
+inputs: ["reviewed instance at pinned submitted sha", "its type file at sha", "expected-checks file at sha: reviewed type deliverable checks, tokens resolved at mint", "the deliverable files at the submitted sha", "reviewed maker run"]
 output: "one verdict file: exactly one verdict, one check line per reviewed deliverable with its command and re-run exit code, defects named with a catalog fixing type, reviewed instance and submitted sha recorded"
 estimated_minutes: 10
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: "non-maker"
-review_method: "review_checks.py row-verdict passes (check count equals the pinned deliverable count, effective only when every exit is 0, non-maker); a second non-maker spot-checks one re-run exit code or the pass"
+review_method: "review_checks.py row-verdict passes (each check line command exactly equals the pinned expected-checks line for that deliverable, count pinned, effective only when every exit is 0, non-maker) and row-note binds the note verdict; a second non-maker spot-checks one re-run exit code or the pass"
 film_or_system: system
 skills_to_load: []
 standards_groups: ["structure"]
-instance_fill: ["source=[reviewed instance @submitted_sha, its type file @sha, maker run]", "target_files=[plans/hq/reviews/<reviewed_instance_id>-verdict.md, plans/job_instances/<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "resolve={reviewed_instance_id (never bare instance_id: verdict paths name the reviewed instance, the note names this review instance), submitted_sha, deliverable_count=reviewed deliverable count pinned at mint, 1..6, maker_run=reviewed run maker, reviewer_run=filled at claim, lead_inbox}"]
+instance_fill: ["source=[reviewed instance @submitted_sha, its type file @reviewed_type_sha, expected-checks file @sha, maker run]", "target_files=[plans/hq/reviews/<reviewed_instance_id>-verdict.md, plans/job_instances/<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "resolve={reviewed_instance_id (never bare instance_id: verdict paths name the reviewed instance, the note names this review instance), submitted_sha, reviewed_type_file, reviewed_type_sha, expected_checks=plans/hq/reviews/<reviewed_instance_id>-expected-checks.txt (mint-resolved exact deliverable commands from the reviewed type at reviewed_type_sha), deliverable_count=reviewed deliverable count pinned at mint, 1..6, maker_run=reviewed run maker, reviewer_run=filled at claim, lead_inbox}"]
 info_flow: "review"
 compartment: none
-deliverables: [{"kind": "file", "path": "plans/hq/reviews/<reviewed_instance_id>-verdict.md", "check": "python3 plans/core/jobs/review_checks.py row-verdict plans/hq/reviews/<reviewed_instance_id>-verdict.md --reviewed-instance <reviewed_instance_id> --submitted-sha <submitted_sha> --deliverable-count <deliverable_count> --reviewer-run <reviewer_run> --maker-run <maker_run> --catalog plans/job_types"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require verdict,reviewed_instance,submitted_sha,result --words result:3 && python3 plans/core/jobs/asset_checks.py record-eq plans/hq/<lead_inbox>/<instance_id>-submit.md --equal 'reviewed_instance=<reviewed_instance_id>;submitted_sha=<submitted_sha>'"}]
+deliverables: [{"kind": "file", "path": "plans/hq/reviews/<reviewed_instance_id>-verdict.md", "check": "python3 plans/core/jobs/review_checks.py row-verdict plans/hq/reviews/<reviewed_instance_id>-verdict.md --reviewed-instance <reviewed_instance_id> --submitted-sha <submitted_sha> --deliverable-count <deliverable_count> --reviewer-run <reviewer_run> --maker-run <maker_run> --catalog plans/job_types --expected-checks <expected_checks>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require verdict,reviewed_instance,submitted_sha,result --words result:3 && python3 plans/core/jobs/asset_checks.py record-eq plans/hq/<lead_inbox>/<instance_id>-submit.md --equal 'reviewed_instance=<reviewed_instance_id>;submitted_sha=<submitted_sha>' && python3 plans/core/jobs/review_checks.py row-note plans/hq/<lead_inbox>/<instance_id>-submit.md plans/hq/reviews/<reviewed_instance_id>-verdict.md"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -72,18 +72,18 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 ## 3. Steps (stamp each step's start time in the job file)
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
 2. Record reviewed_instance, submitted_sha, reviewer_run and maker_run in the verdict file; confirm reviewer is not the maker (1 min).
-3. Re-run every deliverable check at the submitted sha (at most 6, pinned count); one `check <i>: exit <n> cmd: <command>` line per deliverable, i from 1 to the pinned count, none skipped or repeated (5 min).
+3. Re-run every deliverable check at the submitted sha exactly as written in <expected_checks> (at most 6, pinned count); one `check <i>: exit <n> cmd: <exact expected-checks line i>` per deliverable, i from 1 to the pinned count, none skipped, repeated or reworded — invented command text refuses (5 min).
 4. Write exactly one verdict: effective only if every recorded exit is 0 and no defect lines; not-effective only with a failing exit and one `defect: <3+ words> fix: <catalog type>` per failure (2 min).
 5. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Claim commit touches the job file only; submit commit touches exactly `target_files` (job file and inbox note included); no JSON file is written, so no `target_paths` apply.
-- review_checks.py row-verdict exit 0: exactly one verdict, check lines 1..deliverable_count each with command and exit, verdict tied to the exits both ways, defect fix types in the catalog, reviewer run differs from maker run, reviewed instance and submitted sha exact
-- submit note names this instance, verdict, reviewed instance, submitted sha and a 3+ word result; whitespace-only refused
+- review_checks.py row-verdict exit 0: exactly one verdict, check lines 1..deliverable_count each command exactly equal to the pinned expected-checks line, verdict tied to the exits both ways, defect fix types in the catalog, reviewer run differs from maker run, reviewed instance and submitted sha exact
+- submit note verdict equals the verdict file (row-note), reviewed instance and sha pinned, 3+ word result; presence-only never seals
 
 ## 5. Report + git stamp
 Subject: `<instance_id> row reviewed`
-Trailers: `Job-Type: REV-ROW@v2` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: REV-ROW@v3` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

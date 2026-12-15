@@ -1,0 +1,89 @@
+[
+ {
+  "job_id": "TLDR-1345g",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-814.md",
+   "jobs/ctx/TLDR-1345g.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "r-814 answering n-1818..n-1821, sprint claims",
+  "enqueued_at": 1797360739.3146079
+ },
+ {
+  "job_id": "TLDR-1345f",
+  "author": "ravi",
+  "files": [
+   "core/jobs/review_checks.py",
+   "job_types/_claims/locks/REV-CUT-CHECK.fix.v2.lock",
+   "job_types/_claims/locks/REV-FRAME-PROOF.fix.v2.lock",
+   "job_types/_claims/locks/REV-GATE-BUILD.fix.v2.lock",
+   "job_types/_claims/locks/REV-ROW.fix.v2.lock",
+   "job_types/_claims/locks/SCENE-FILL.fix.v3.lock",
+   "job_types/_claims/locks/SCHEMA-DIAGNOSE.fix.v3.lock",
+   "job_types/_writer/specs_ravi_fix_F2_1345.json",
+   "job_types/json/SCENE-FILL.md",
+   "job_types/json/SCHEMA-DIAGNOSE.md",
+   "job_types/review/REV-CUT-CHECK.md",
+   "job_types/review/REV-FRAME-PROOF.md",
+   "job_types/review/REV-GATE-BUILD.md",
+   "job_types/review/REV-ROW.md",
+   "jobs/ctx/TLDR-1345f.md"
+  ],
+  "deletes": [],
+  "lines_added": 916,
+  "lines_removed": 104,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "owner fixes batch F done: REV-CUT/FRAME/GATE/ROW v3, SCENE-FILL/SCHEMA-DIAGNOSE v4, review_checks r2 gates 53/53",
+  "enqueued_at": 1797360791.0903034
+ },
+ {
+  "job_id": "TLDR-1345g2",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/SYS-LENS.fix.v1.lock",
+   "job_types/_claims/locks/UNIT-AUDIO-FEEL.fix.v5.lock",
+   "job_types/_claims/locks/UNIT-AUDIO-PASS.fix.v3.lock",
+   "job_types/_claims/locks/UNIT-CREATE.fix.v4.lock",
+   "job_types/_writer/specs_ravi_tldr1345g_fix.json",
+   "job_types/json/UNIT-AUDIO-FEEL.md",
+   "job_types/json/UNIT-AUDIO-PASS.md",
+   "job_types/json/UNIT-CREATE.md",
+   "job_types/system/SYS-LENS.md",
+   "jobs/ctx/TLDR-1345g2.md"
+  ],
+  "deletes": [],
+  "lines_added": 454,
+  "lines_removed": 47,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "owner fixes batch G done: SYS-LENS v2, UNIT-AUDIO-FEEL v6, UNIT-AUDIO-PASS v4, UNIT-CREATE v5",
+  "enqueued_at": 1797360844.7125351
+ },
+ {
+  "job_id": "SWEEP-1355",
+  "author": "ravi",
+  "files": [
+   "context/STANDARDS.draft.json"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

@@ -1,0 +1,464 @@
+[
+ {
+  "id": "REV-CUT-CHECK",
+  "title": "Check one stretch against the reference cut, side by side",
+  "group": "review",
+  "sub": "cut",
+  "kind": "atomic",
+  "children": [],
+  "lane": "reviewer",
+  "tags": [
+   "review",
+   "cut",
+   "parity"
+  ],
+  "ready": "a UNIT-JSON instance is DONE at the pinned live sha for a span of at most 4 beats AND the reference-cut producer instance and the approved unit-PDF producer instance are pinned by id beside their shas in source (coverage and approval checkable at claim, never mint-asserted) AND live_duration_s and ref_duration_s are pinned at mint AND the reviewer run is not among the stretch maker runs pinned at mint",
+  "nopick": "the stretch is not in the live player yet; the reference cut has no matching span; the span is over 4 beats (split at mint, never sampled); the question is one frame (REV-FRAME-PROOF) or the whole phone watch (REV-PHONE-WATCH)",
+  "inputs": [
+   "live stretch at pinned sha (UNIT-JSON DONE instance)",
+   "reference cut path, sha and producer instance id",
+   "pinned span beat ids (at most 4) in order",
+   "live_duration_s and ref_duration_s pinned at mint",
+   "stretch maker runs",
+   "unit PDF with producer instance id",
+   "visual + structure standards{}"
+  ],
+  "output": "one verdict file covering every pinned beat exactly once: at-parity or below-cut per beat with live/reference timestamps, one gap per below-cut beat naming a catalog fixing type, score_cap pinned at mint on a below-cut verdict",
+  "est": 10,
+  "review": "review_checks.py cut-check passes (pinned beat order, strictly increasing timestamps inside pinned durations, verdict consistency, gap-per-below-beat with producing-type fixes only, duplicate wrong_cut refused, non-maker) and cut-note binds the note to the verdict; a second non-maker re-checks one below-cut beat or the pass",
+  "fs": "film",
+  "std": [
+   "visual",
+   "structure"
+  ],
+  "flow": "review",
+  "comp": "unit",
+  "fill": [
+   "scope.unit",
+   "source=[UNIT-JSON DONE instance @live_sha, reference cut @reference_sha with reference_producer instance id, unit PDF @sha with pdf_producer instance id, maker runs]",
+   "target_files=[<unit_dir>/cut_check_<live_sha>.md, plans/job_instances/<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "resolve={unit_dir, live_sha, reference_cut, reference_sha, reference_producer=producer instance id of the reference cut, pdf_producer=producer instance id of the approved unit PDF, beat_ids=csv of at most 4 pinned beat ids in span order, live_duration_s=pinned at mint from the UNIT-JSON instance, ref_duration_s=pinned at mint from the reference cut, maker_runs=csv pinned at mint, score_cap=79 pinned at mint from the UNIT-SCORE below-cut cap rule (no standard id carries the cap; the mint pin is its source), reviewer_run=filled at claim, lead_inbox}"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "<unit_dir>/cut_check_<live_sha>.md",
+    "check": "python3 plans/core/jobs/review_checks.py cut-check <unit_dir>/cut_check_<live_sha>.md --sha <live_sha> --reference-sha <reference_sha> --beats <beat_ids> --catalog plans/job_types --score-cap <score_cap> --reviewer-run <reviewer_run> --maker-runs <maker_runs> --live-duration-s <live_duration_s> --ref-duration-s <ref_duration_s>"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require verdict,sha,gaps,result --words result:3 && python3 plans/core/jobs/asset_checks.py record-eq plans/hq/<lead_inbox>/<instance_id>-submit.md --equal 'sha=<live_sha>' && python3 plans/core/jobs/review_checks.py cut-note plans/hq/<lead_inbox>/<instance_id>-submit.md <unit_dir>/cut_check_<live_sha>.md"
+   }
+  ],
+  "start": "The cut is the floor for camera, look and 3D, never a ceiling and never copied where it is objectively wrong (visual V2: real 3D only; structure S1: every decision in JSON or assets). Below-cut work never goes live. Confirm at claim that your run id is not in the pinned maker_runs; if it is, do not claim.",
+  "context": [
+   "the live stretch and the reference span at their pinned shas, with the pinned beat_ids",
+   "the unit PDF",
+   "visual V2 and structure S1; the score_cap and maker_runs pins"
+  ],
+  "steps": [
+   "Line up live and reference on the same transcript span; confirm reference_producer and pdf_producer instances in source cover the span and approval; record sha, reference_sha and reviewer_run in the verdict file (2 min).",
+   "Walk every pinned beat in pinned order (at most 4, about 1 min each): camera, look, real 3D (V2), motion; one `beat <id>: at-parity|below-cut live_at_s: <t> ref_at_s: <t>` line per beat in that order, timestamps strictly increasing and inside 0..live_duration_s / 0..ref_duration_s, no beat skipped or repeated (4 min).",
+   "Write exactly one verdict line; below-cut adds `score_cap: <score_cap>` and one `gap: beat <id> <gap in 3+ words> fix: <producing catalog type, never review/ops/system>` per below-cut beat and none for at-parity beats; an objectively wrong cut choice gets at most one `wrong_cut: beat <id> cite: <3+ words>` per beat and that beat is never marked below-cut for it (2 min)."
+  ],
+  "done_scope": "Claim commit touches the job file only; submit commit touches exactly `target_files` (job file and inbox note included); no JSON file is written, so no `target_paths` apply.",
+  "done": [
+   "review_checks.py cut-check exit 0: beat lines in pinned order with strictly increasing timestamps inside the pinned durations, verdict agrees with the beat lines, one producing-type gap per below-cut beat, no duplicate wrong_cut, sha and reference_sha exact, reviewer not a maker",
+   "below-cut carries exactly the pinned score_cap; at-parity carries none",
+   "submit note verdict and gaps equal the verdict file (cut-note), sha pinned, 3+ word result; presence-only note values never seal"
+  ],
+  "stamp": "cut checked",
+  "fail": [
+   "Live stretch missing a pinned beat the cut has: that beat is below-cut, gap names the producing type; never average the stretch into a pass or shrink the pinned span."
+  ],
+  "version": 3
+ },
+ {
+  "id": "REV-GATE-BUILD",
+  "title": "Build one executable gate for a mistake class seen twice",
+  "group": "review",
+  "sub": "gate",
+  "kind": "atomic",
+  "children": [],
+  "lane": "builder",
+  "tags": [
+   "review",
+   "gate",
+   "checker"
+  ],
+  "ready": "at least two lesson or mistakes-ledger ids record the same mistake class AND the owning tool is a python checker with a --selftest CLI (the only form deliverable 1 can run) at the pinned sha with its selftest count recorded AND the captured bad input still passes that tool AND the mint search shows no existing checker refuses it",
+  "nopick": "first occurrence (a lesson row is enough); an existing checker already refuses it (fix the wiring instead); the gate would need a taste judgement (that stays reviewer work)",
+  "inputs": [
+   "mistake evidence (at least two lesson/ledger ids at sha)",
+   "the tool the gate belongs in, at sha, with its selftest count",
+   "the captured bad input that passes today",
+   "the existing-checker search recorded at mint"
+  ],
+  "output": "one checker rule in the owning tool that refuses the mistake class: planted bad and good selftest cases, the captured before-input refused with the gate message, a good input passing, the gate named beside a lesson id",
+  "est": 12,
+  "review": "review_checks.py gate-build passes (bad/good commands name tool and exact input as argv tokens, PASS-line count equals printed selftest total at least the pinned minimum, distinct planted cases, gate_name in tool source, bad refused with gate message, good passes, lesson line names the gate); a non-maker runs one fresh bad input of the same class and confirms refusal",
+  "fs": "system",
+  "std": [
+   "structure"
+  ],
+  "flow": "review",
+  "comp": "none",
+  "fill": [
+   "source=[lesson ids at sha, tool @sha with selftest count, existing-checker search note]",
+   "target_files=[<tool_file>, <before_input_file>, <good_input_file>, <lesson_file>, plans/job_instances/<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "resolve={tool_file=path of the owning python checker with --selftest CLI (no scope.tool field exists; the tool lives in resolve), gate_name, bad_case=selftest label of the planted bad case, good_case=selftest label of the planted good case (distinct from bad_case), bad_cmd='python3 <tool_file> <before_input_file>', good_cmd='python3 <tool_file> <good_input_file>', good_input_file=plans/hq/gates/<instance_id>-good.<ext>, gate_message=refusal text the gate prints, before_input_file=plans/hq/gates/<instance_id>-before.<ext>, lesson_file=plans/hq/LESSONS.md, lesson_ids=csv of at least 2 ids, min_selftest_count=selftest count at the source sha plus 2, mistake_class=slug pinned at mint, lead_inbox}"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "<tool_file>",
+    "check": "python3 plans/core/jobs/review_checks.py gate-build --tool <tool_file> --gate-name <gate_name> --bad-case <bad_case> --good-case <good_case> --bad-cmd '<bad_cmd>' --good-cmd '<good_cmd>' --gate-message '<gate_message>' --before-input <before_input_file> --good-input <good_input_file> --lesson-file <lesson_file> --lesson-ids <lesson_ids> --min-selftest-count <min_selftest_count>"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require mistake_class,gate,lesson_ids,fresh_bad_result,result --words result:3 && python3 plans/core/jobs/asset_checks.py record-eq plans/hq/<lead_inbox>/<instance_id>-submit.md --equal 'mistake_class=<mistake_class>;gate=<gate_name>;lesson_ids=<lesson_ids>;fresh_bad_result=refused:<gate_name>'"
+   }
+  ],
+  "start": "A rule written twice is a gate not built (structure S1: the decision lives in executable code, not prose). The gate refuses the mistake, it does not warn about it. No standard id carries the twice-seen threshold; it is enforced as at least two pinned lesson ids.",
+  "context": [
+   "the mistake evidence: every pinned lesson id",
+   "the owning tool and its selftest at the source sha, and the existing-checker search",
+   "structure standards"
+  ],
+  "steps": [
+   "Reproduce the mistake on the current tool; save the passing bad input as <before_input_file> and a passing good input as <good_input_file> so any reviewer can rerun both states (2 min).",
+   "Add the refusal rule in the tool that owns the check, printing <gate_message> and naming <gate_name> in the tool source; touch nothing else in the tool \u2014 no unrelated checker weakening, which the pinned selftest count and the good-input run expose (4 min).",
+   "Plant distinct bad (<bad_case>) and good (<good_case>) cases in the tool selftest as PASS-labelled cases; run the selftest (PASS-line count must equal its printed total), <bad_cmd> (must refuse with the gate message) and <good_cmd> (must pass); both commands name the tool and exact input as argv tokens (3 min).",
+   "Name the gate beside a lesson id in <lesson_file>; note fresh_bad_result: refused:<gate_name>; hand to the lead (1 min)."
+  ],
+  "done_scope": "Claim commit touches the job file only; submit commit touches exactly `target_files` (job file and inbox note included); no JSON file is written, so no `target_paths` apply.",
+  "done": [
+   "review_checks.py gate-build exit 0: argv-token commands, distinct planted labels PASS, PASS-line count equals printed total at least the pinned minimum, gate_name in tool source, before-input refused with the gate message, good input passes, at least two lesson ids with the gate named beside one",
+   "gate lives in the owning tool, not a new script per mistake; before and good inputs are target files, rerunnable by the reviewer",
+   "submit note fresh_bad_result equals refused:<gate_name> exactly; presence-only never seals"
+  ],
+  "stamp": "gate built",
+  "fail": [
+   "cannot decide mechanically: lifecycle HELD, held_on: taste-judgement, seal note naming mistake_class and evidence, no gate claimed; the held note alone is checked by asset_checks.py note --instance <instance_id> --require mistake_class,evidence,result --words result:3 and no gate deliverable is submitted"
+  ],
+  "version": 3
+ },
+ {
+  "id": "REV-FRAME-PROOF",
+  "title": "Prove one rendered frame matches its approved still and panel",
+  "group": "review",
+  "sub": "frame",
+  "kind": "atomic",
+  "children": [],
+  "lane": "reviewer",
+  "tags": [
+   "review",
+   "frame",
+   "proof"
+  ],
+  "ready": "producer_kind pinned at mint separates the cases: clip = a VID-BLENDER-RENDER instance DONE and registered the clip with its approved reference still and the ASSET-PLAN row names frame_at_s and panel cite; still = a BL-STILL instance DONE and registered the still (clip_file is that still, frame_at_s=0, no clip extraction is claimed) with its approved reference still and panel cite; AND the visual standards carry render_ref_min_ssim (V12), image_min_std (V10) and panel_min_score (V15; missing any = STOP at mint, never a hard-coded number) AND the reviewer run is not the maker run",
+  "nopick": "no approved reference still exists (BL-STILL first); the question is motion or story (REV-PHONE-WATCH); the reviewer made the render",
+  "inputs": [
+   "registered clip/still with producer instance id at sha",
+   "approved reference still at sha",
+   "asset plan row with panel cite and frame time",
+   "render maker run",
+   "visual + structure standards{}"
+  ],
+  "output": "one proof file and the extracted frame: asset, panel cite and score, frame time, extraction command, clip and reference sha256, threshold, ssim of the extracted frame itself, verdict pass/change with catalog-checked defects",
+  "est": 9,
+  "review": "frame content and both ssim checks (frame vs reference, clip vs frame at frame_at_s) plus review_checks.py frame-proof pass (recorded ssim equals measured within 0.01, extract_cmd names clip_file, frame_at_s and frame_file as tokens, defect fixes are producing types only) and frame-note binds the note; a second non-maker opens the extracted frame beside the panel",
+  "fs": "film",
+  "std": [
+   "visual",
+   "structure"
+  ],
+  "flow": "review",
+  "comp": "scene",
+  "fill": [
+   "scope.scene",
+   "source=[producer instance DONE @sha, clip or still @sha256, reference still @sha256, ASSET-PLAN row, maker run]",
+   "target_files=[<proof_file>, <frame_file>, plans/job_instances/<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "resolve={asset_id, unit_dir=the unit directory holding proof and frame, producer_kind=clip|still pinned at mint, proof_file=<unit_dir>/frame_proof_<asset_id>_<clip_sha12>.md, frame_file=<unit_dir>/frame_<asset_id>_<clip_sha12>.png (paths carry the clip sha prefix so two clips never collide; mint refuses a path already sealed for another clip), clip_file=asset registry clip path for producer_kind clip or registered still path for producer_kind still (source only, never a target or deliverable path), ref_still=asset registry still path, frame_at_s=plan row frame time for clip, 0 for still, panel_cite=plan row panel cite, maker_run, reviewer_run=filled at claim, render_ref_min_ssim=standards.visual.render_ref_min_ssim (V12), image_min_std=standards.visual.image_min_std (V10), panel_min_score=standards.visual.panel_min_score (V15), lead_inbox}"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "<frame_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py content <frame_file> --min-std <image_min_std>"
+   },
+   {
+    "kind": "file",
+    "path": "<frame_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py ssim <frame_file> <ref_still> --at 0 --min <render_ref_min_ssim> && python3 plans/core/jobs/asset_checks.py ssim <clip_file> <frame_file> --at <frame_at_s> --min <render_ref_min_ssim>"
+   },
+   {
+    "kind": "file",
+    "path": "<proof_file>",
+    "check": "python3 plans/core/jobs/review_checks.py frame-proof <proof_file> --asset-id <asset_id> --panel-cite <panel_cite> --frame-at-s <frame_at_s> --threshold <render_ref_min_ssim> --panel-min <panel_min_score> --reviewer-run <reviewer_run> --maker-run <maker_run> --catalog plans/job_types --frame <frame_file> --ref-still <ref_still> --clip-file <clip_file>"
+   },
+   {
+    "kind": "file",
+    "path": "<proof_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py record-sha-full <proof_file> clip_sha <clip_file>"
+   },
+   {
+    "kind": "file",
+    "path": "<proof_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py record-sha-full <proof_file> ref_sha <ref_still>"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require asset_id,verdict,ssim,result --words result:3 && python3 plans/core/jobs/asset_checks.py record-eq plans/hq/<lead_inbox>/<instance_id>-submit.md --equal 'asset_id=<asset_id>' && python3 plans/core/jobs/review_checks.py frame-note plans/hq/<lead_inbox>/<instance_id>-submit.md <proof_file>"
+   }
+  ],
+  "start": "One frame, proven. The frame is extracted from the registered file, never re-rendered for the proof, and the extracted frame itself is what gets ssim-compared (visual V12 threshold, V2 real 3D, structure S1 identity). Confirm at claim that your run id is not the pinned maker_run.",
+  "context": [
+   "the registered clip or still and reference still, with producer_kind and producer instance id",
+   "the plan row: panel cite and frame time",
+   "visual V12/V10/V15/V2 and structure S1"
+  ],
+  "steps": [
+   "Extract the frame at <frame_at_s> from <clip_file> to <frame_file> (producer_kind still: frame_at_s is 0 and the frame is taken from the registered still, never claimed as clip extraction); record extract_cmd naming <clip_file>, <frame_at_s> and <frame_file> as exact tokens, plus frame_at_s, clip_sha and ref_sha (full sha256) in the proof (2 min).",
+   "Run content (V10) and ssim on the extracted <frame_file> itself against <ref_still>, and ssim <clip_file> against <frame_file> at <frame_at_s> so a copied reference frame refuses; put the frame beside its panel and score it out of 10 against panel_min_score (V15) with the panel cite recorded (3 min).",
+   "Write the proof: asset_id, panel_cite, panel_score, threshold, measured ssim, reviewer_run, maker_run, exactly one verdict; pass only when ssim is within 0..1 and at or above the threshold and panel_score at or above <panel_min_score> (V15), change names each defect with a producing catalog fix type, never review/ops/system (2 min)."
+  ],
+  "done_scope": "Claim commit touches the job file only; submit commit touches exactly `target_files` (job file and inbox note included); no JSON file is written, so no `target_paths` apply.",
+  "done": [
+   "extracted frame passes content and ssim against the reference still at the V12 threshold, and the clip itself ssim-matches the frame at frame_at_s \u2014 a copied reference or wrong-time frame refuses",
+   "review_checks.py frame-proof exit 0: pins exact, recorded ssim equals measured within 0.01, extract_cmd tokens exact, defect fixes producing types only, reviewer not the maker; clip_sha and ref_sha match the real files at full sha256",
+   "submit note verdict and ssim equal the proof (frame-note); presence-only never seals"
+  ],
+  "stamp": "frame proven",
+  "fail": [
+   "Frame does not resemble the approved still: verdict change, defect names the producing type (for example VID-BLENDER-RENDER or BL-LIGHT-CAMERA); never lower the ssim bar to pass."
+  ],
+  "version": 3
+ },
+ {
+  "id": "REV-ROW",
+  "title": "Review one finished job row against its own contract",
+  "group": "review",
+  "sub": "row",
+  "kind": "atomic",
+  "children": [],
+  "lane": "reviewer",
+  "tags": [
+   "review",
+   "row"
+  ],
+  "ready": "the reviewed instance is SUBMITTED or DONE-unreviewed at the pinned submitted sha with at most 6 deliverables AND its type file is at a pinned sha AND the expected-checks file pinned at mint lists that type's deliverable checks with resolve tokens resolved, one exact command per line in deliverable order, at its pinned sha AND the reviewer run differs from the reviewed maker run pinned at mint",
+  "nopick": "the reviewer made or co-made the run; the row is still RUNNING; the reviewed instance has over 6 deliverables (split the review at mint); the review would need a render or a watch (that is REV-FRAME-PROOF or REV-PHONE-WATCH)",
+  "inputs": [
+   "reviewed instance at pinned submitted sha",
+   "its type file at sha",
+   "expected-checks file at sha: reviewed type deliverable checks, tokens resolved at mint",
+   "the deliverable files at the submitted sha",
+   "reviewed maker run"
+  ],
+  "output": "one verdict file: exactly one verdict, one check line per reviewed deliverable with its command and re-run exit code, defects named with a catalog fixing type, reviewed instance and submitted sha recorded",
+  "est": 10,
+  "review": "review_checks.py row-verdict passes (each check line command exactly equals the pinned expected-checks line for that deliverable, count pinned, effective only when every exit is 0, non-maker) and row-note binds the note verdict; a second non-maker spot-checks one re-run exit code or the pass",
+  "fs": "system",
+  "std": [
+   "structure"
+  ],
+  "flow": "review",
+  "comp": "none",
+  "fill": [
+   "source=[reviewed instance @submitted_sha, its type file @reviewed_type_sha, expected-checks file @sha, maker run]",
+   "target_files=[plans/hq/reviews/<reviewed_instance_id>-verdict.md, plans/job_instances/<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "resolve={reviewed_instance_id (never bare instance_id: verdict paths name the reviewed instance, the note names this review instance), submitted_sha, reviewed_type_file, reviewed_type_sha, expected_checks=plans/hq/reviews/<reviewed_instance_id>-expected-checks.txt (mint-resolved exact deliverable commands from the reviewed type at reviewed_type_sha), deliverable_count=reviewed deliverable count pinned at mint, 1..6, maker_run=reviewed run maker, reviewer_run=filled at claim, lead_inbox}"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "plans/hq/reviews/<reviewed_instance_id>-verdict.md",
+    "check": "python3 plans/core/jobs/review_checks.py row-verdict plans/hq/reviews/<reviewed_instance_id>-verdict.md --reviewed-instance <reviewed_instance_id> --submitted-sha <submitted_sha> --deliverable-count <deliverable_count> --reviewer-run <reviewer_run> --maker-run <maker_run> --catalog plans/job_types --expected-checks <expected_checks>"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require verdict,reviewed_instance,submitted_sha,result --words result:3 && python3 plans/core/jobs/asset_checks.py record-eq plans/hq/<lead_inbox>/<instance_id>-submit.md --equal 'reviewed_instance=<reviewed_instance_id>;submitted_sha=<submitted_sha>' && python3 plans/core/jobs/review_checks.py row-note plans/hq/<lead_inbox>/<instance_id>-submit.md plans/hq/reviews/<reviewed_instance_id>-verdict.md"
+   }
+  ],
+  "start": "Re-run the contract, never trust the claim (structure S1; TEMPLATE git_schema: the reviewer Run-Id differs from maker_run, not just a different lane). A done row whose checks do not re-run clean is not effective. Confirm at claim that your run id is not the pinned maker_run; the claim commit touches the job file only.",
+  "context": [
+   "the reviewed instance front matter (deliverables, targets, maker_run) at the submitted sha",
+   "the type file",
+   "structure standards"
+  ],
+  "steps": [
+   "Record reviewed_instance, submitted_sha, reviewer_run and maker_run in the verdict file; confirm reviewer is not the maker (1 min).",
+   "Re-run every deliverable check at the submitted sha exactly as written in <expected_checks> (at most 6, pinned count); one `check <i>: exit <n> cmd: <exact expected-checks line i>` per deliverable, i from 1 to the pinned count, none skipped, repeated or reworded \u2014 invented command text refuses (5 min).",
+   "Write exactly one verdict: effective only if every recorded exit is 0 and no defect lines; not-effective only with a failing exit and one `defect: <3+ words> fix: <catalog type>` per failure (2 min)."
+  ],
+  "done_scope": "Claim commit touches the job file only; submit commit touches exactly `target_files` (job file and inbox note included); no JSON file is written, so no `target_paths` apply.",
+  "done": [
+   "review_checks.py row-verdict exit 0: exactly one verdict, check lines 1..deliverable_count each command exactly equal to the pinned expected-checks line, verdict tied to the exits both ways, defect fix types in the catalog, reviewer run differs from maker run, reviewed instance and submitted sha exact",
+   "submit note verdict equals the verdict file (row-note), reviewed instance and sha pinned, 3+ word result; presence-only never seals"
+  ],
+  "stamp": "row reviewed",
+  "fail": [
+   "Deliverable missing at the submitted sha: verdict not-effective, defect names the producing type; never review from the working tree."
+  ],
+  "version": 3
+ },
+ {
+  "id": "SCENE-FILL",
+  "title": "Fill one scene: beat range, background state, camera and motion",
+  "group": "json",
+  "sub": "visual-line-pdf-ready",
+  "version": 4,
+  "lane": "builder",
+  "chats": [
+   "builder"
+  ],
+  "tags": [
+   "json",
+   "visual-line",
+   "scene",
+   "atomic",
+   "pdf-approved"
+  ],
+  "ready": "HELD, not ready and counted held in census, until SCHEMA-CHANGE lands plans/core/jobs/scene_check.py with planted tests (contiguous range, scene_id exactly on range beats, anchors inside, background registered or visible false, no stored time) before any instance mints; then PDF-FINAL100 DONE at sha AND SCENE-CREATE DONE for scope.scene AND SCHEMA-MIGRATE DONE, those producing instances named DONE at the pinned shas",
+  "nopick": "scene_check.py absent (HELD naming SCHEMA-CHANGE); unit PDF not stamped final; scene already filled at this PDF sha; overlapping target_paths claim on the same unit file",
+  "inputs": [
+   "unit file @sha",
+   "final PDF @sha (pages for this scene)",
+   "standards visual, structure",
+   "asset registry @sha (background pointers)"
+  ],
+  "output": "one scenes[] entry filled: contiguous beat range, background pointer or void state visible true|false, camera moves anchored {anchor, off} to words inside the range, light, material, grammar, background motion; scene_id set on exactly the beats in the range; no stored time",
+  "est": 9,
+  "review": "python3 plans/core/jobs/scene_check.py <unit_file> --scene <scene_id> --registry <asset_registry> exits 0 (contiguous range, scene_id on exactly those beats, anchors inside range, background registered or visible false, no stored time) and scene-note binds the note to the unit file; check_all has zero scene checks and is not a deliverable proof; then a non-maker re-reads the PDF pages and records yes/no per field",
+  "fs": "film",
+  "std": [
+   "visual",
+   "structure"
+  ],
+  "fill": [
+   "scope.video, scope.unit, scope.scene",
+   "source=[PDF-FINAL100 DONE instance @sha, SCENE-CREATE DONE instance @sha, SCHEMA-MIGRATE DONE instance @sha, unit file @sha, asset registry @sha]",
+   "target_files=[<unit_file>, plans/job_instances/<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "target_paths=[/unit/scenes/<scene_index>, /unit/beats/<beat_index>/scene_id for each named beat index in the range, expanded at mint]",
+   "may_create_paths=[/unit/scenes/<scene_index>/*]",
+   "resolve={unit_file, lead_inbox, scene_id, scene_index, beat_ids=csv of the pinned range beat ids in order, beat_indices, asset_registry, before_dir, after_dir}"
+  ],
+  "flow": "assets+PDF->JSON",
+  "comp": "scene",
+  "deliv": [
+   {
+    "kind": "json_path",
+    "path": "<unit_file>#/unit/scenes/<scene_index>",
+    "check": "python3 plans/core/jobs/scene_check.py <unit_file> --scene <scene_id> --registry <asset_registry>"
+   },
+   {
+    "kind": "json_path",
+    "path": "<unit_file>#/unit/beats",
+    "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit_file> --before-dir <before_dir> --after-dir <after_dir>"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require scene,range,background,result --words result:3 && python3 plans/core/jobs/review_checks.py scene-note plans/hq/<lead_inbox>/<instance_id>-submit.md <unit_file> --scene <scene_id>"
+   }
+  ],
+  "start": "Fill one scene from its final PDF. Background is an element with visible/invisible state; the void is that state, never an image. A scene stores no time. HELD naming SCHEMA-CHANGE until scene_check.py lands with planted tests; a named check that cannot run never ships as ready.",
+  "context": [
+   "final PDF pages for this scene",
+   "unit file scenes[] and beats[]",
+   "injected standards visual, structure",
+   "asset registry entries named by the PDF"
+  ],
+  "steps": [
+   "Snapshot before_dir/after_dir from resolve (1 min): copy unit file to <before_dir> before any edit.",
+   "Fill scenes[<scene_index>] and scene_id on exactly the named beat indices (4 min); anchors {anchor, off} name words inside the range and standards for offsets.",
+   "Run scene_check until exit 0 (2 min); note scene: <scene_id>, range: <beat_ids csv>, background: <registered pointer or void> exactly as in the unit file; check_all is not scene proof and is not run as a deliverable."
+  ],
+  "done_scope": "Commit touches exactly target_files; JSON diff inside target_paths plus may_create_paths.",
+  "done": [
+   "HELD until scene_check.py lands via SCHEMA-CHANGE with planted tests; no instance mints before then and census counts this type held, not ready",
+   "scene_check exit 0: contiguous range, scene_id exactly on range beats, anchors inside, background registered or visible false, no stored time",
+   "jobs.py check diff-scope exit 0 with resolved before/after dirs",
+   "hq note scene, range and background equal the unit file values (scene-note); unbound note values refuse"
+  ],
+  "stamp": "scene filled",
+  "fail": [
+   "scene_check.py missing at claim: HELD naming SCHEMA-CHANGE, counted held not ready in census, take other work; never mint around the missing checker."
+  ]
+ },
+ {
+  "id": "SCHEMA-DIAGNOSE",
+  "title": "Name the exact schema gap behind a checker refusal or a missing field",
+  "group": "json",
+  "sub": "schema",
+  "kind": "atomic",
+  "children": [],
+  "lane": "lead",
+  "tags": [
+   "json",
+   "schema",
+   "diagnose"
+  ],
+  "ready": "a concrete symptom exists: a checker refusal, a field a type needs that the schema lacks, or two types disagreeing on one path",
+  "nopick": "no named symptom (speculative schema work); the fix is already diagnosed (that is SCHEMA-CHANGE)",
+  "inputs": [
+   "the symptom verbatim (refusal text / missing path / disagreeing types)",
+   "compartments schema + checker source @sha",
+   "the type files that touch the path"
+  ],
+  "output": "one diagnosis note: exact step and cause, the smallest schema change that makes the symptom impossible, every type/file it touches, and what stays unchanged",
+  "est": 10,
+  "review": "a non-maker reproduces the symptom from the note alone and confirms the proposed change is the smallest one that removes it",
+  "fs": "system",
+  "std": [
+   "structure"
+  ],
+  "flow": "review",
+  "comp": "none",
+  "fill": [
+   "source=[symptom, checker source @sha, touching type files @sha]",
+   "target_files=[plans/hq/schema/<instance_id>-diagnosis.md, plans/job_instances/<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "target_paths=[] (empty by design: no schema or JSON file changes)",
+   "resolve={lead_inbox, reproduce_cmd=exact command that reproduces the symptom, fixture=path of the fixture it runs on, expected_refusal=exact refusal text expected, head_sha=fresh head sha recorded at claim in the diagnosis head-sha: line}"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "plans/hq/schema/<instance_id>-diagnosis.md",
+    "check": "python3 plans/core/jobs/review_checks.py schema-diagnosis plans/hq/schema/<instance_id>-diagnosis.md"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require diagnosis,verdict,result --words result:3 && python3 plans/core/jobs/asset_checks.py record-eq plans/hq/<lead_inbox>/<instance_id>-submit.md --equal 'diagnosis=plans/hq/schema/<instance_id>-diagnosis.md'"
+   }
+  ],
+  "start": "Diagnose before fixing: this job changes no schema and no JSON. Its output is the input SCHEMA-CHANGE is minted from.",
+  "context": [
+   "the checker code path that produced the symptom",
+   "every type whose deliverables name the path"
+  ],
+  "steps": [
+   "Record head_sha; reproduce the symptom with <reproduce_cmd> on <fixture>, capturing the exact refusal text against <expected_refusal>; write symptom:, reproduce-cmd:, fixture:, expected-refusal: and head-sha: lines in the diagnosis (2 min).",
+   "Trace to the exact step/field against standards S1/S3; name the cause in one non-empty cause: line (2 min).",
+   "Write smallest-change:, touched: and planted-test: lines, with numeric instance-count: and cost: feeding SCHEMA-CHANGE (3 min).",
+   "Run the checks; hand to the lead with a structured note naming the diagnosis path and verdict (1 min)."
+  ],
+  "done": [
+   "schema-diagnosis exit 0: symptom, reproduce-cmd, fixture, expected-refusal, head-sha, cause, smallest-change, touched and planted-test all non-empty, instance-count an integer and cost numeric; empty headings and banana counts refuse",
+   "submit note names instance, diagnosis path and verdict with a 3+ word result; whitespace-only refused",
+   "instance count and cost feed SCHEMA-CHANGE ready_when"
+  ],
+  "stamp": "schema diagnosed",
+  "fail": [
+   "cause is in a type, not the schema: say so; the fix is a type edit, no SCHEMA-CHANGE minted."
+  ],
+  "version": 4,
+  "done_scope": "Claim commit touches the job file only; submit commit touches exactly `target_files` (job file and inbox note included); no schema or JSON file is written and `target_paths` is empty by design."
+ }
+]

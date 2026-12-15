@@ -1,0 +1,387 @@
+[
+ {
+  "id": "SYS-LENS",
+  "title": "Investigate one system lens and fix what it finds",
+  "group": "system",
+  "sub": "lens",
+  "kind": "atomic",
+  "children": [],
+  "lane": "reviewer",
+  "tags": [
+   "system",
+   "lens",
+   "audit"
+  ],
+  "ready": "OPS-CONDENSE DONE produced the lens ledger at sha in source (one `lens: <name>` line per entry) AND resolve.lens_name is absent from its last six entries AND the previous entry's next-question is pinned in resolve.prev_next_question AND every file the lens names is in source at sha",
+  "nopick": "the lens only reports (a lens that fixes nothing stays off the report); the same lens ran inside the last six ledger entries (the entry check re-proves absence); the fix needs a big-plan yes (fixed_kind proposal only, never recorded as a minted fix); a named file missing from source at sha",
+  "inputs": [
+   "lens ledger @sha (produced by OPS-CONDENSE; last six `lens:` lines and previous next-question read at mint)",
+   "every file the lens names, each @sha in source (resolve.named_files lists them as path@sha)",
+   "structure standards (S1: the decision is recorded, not prose)"
+  ],
+  "output": "one ledger entry file: lens, ledger_position, previous_next_question + previous_answer with numbers, investigated, evidence (each named file path@sha), recompute command, found with numbers, fixed_kind (minted|proposal) + fixed (a minted instance id that exists, or a proposal file), next-question; a big-plan fix is a proposal, never an implemented fix",
+  "est": 12,
+  "review": "the entry check exits 0 (lens equals resolve.lens_name, absent from the ledger's last six, previous next-question answered in its named field, evidence cites every named file at sha, fixed names an existing minted instance or a proposal file); a non-maker re-runs the recompute command and one number in found",
+  "fs": "system",
+  "std": [
+   "structure"
+  ],
+  "flow": "review",
+  "comp": "none",
+  "fill": [
+   "scope.video (the lens name is resolve.lens_name, never a scope field: scope holds video/unit/segment/scene/beat only)",
+   "source=[<ledger_file> @sha (OPS-CONDENSE), each named file @sha]",
+   "target_files=[plans/hq/plan/<instance_id>-lens.md, plans/hq/<lead_inbox>/<instance_id>-submit.md] (a file fix is minted as its own instance via OPS-INSTANCE-CREATE, never an extra file in this commit)",
+   "target_paths=[] and may_create_paths=[] (markdown only)",
+   "resolve={lens_name, ledger_file, ledger_position=ledger entries+1 at mint, prev_next_question=previous entry's next-question verbatim, named_files=space list of path@sha for every file the lens names, lead_inbox}"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "plans/hq/plan/<instance_id>-lens.md",
+    "check": "bash -c \"python3 plans/core/jobs/container_checks.py note plans/hq/plan/<instance_id>-lens.md --instance <instance_id> --keys lens,ledger_position,previous_next_question,previous_answer,investigated,evidence,recompute,found,fixed_kind,fixed,next-question --expect lens=<lens_name>,ledger_position=<ledger_position> && grep -Fxq 'previous_next_question: <prev_next_question>' plans/hq/plan/<instance_id>-lens.md && grep -Eq '^previous_answer: .*[0-9]' plans/hq/plan/<instance_id>-lens.md && grep -Eq '^found: .*[0-9]' plans/hq/plan/<instance_id>-lens.md && ! grep '^lens:' <ledger_file> | tail -n 6 | grep -Fxq 'lens: <lens_name>' && for f in <named_files>; do grep -Fq \\\"\\$f\\\" plans/hq/plan/<instance_id>-lens.md || exit 1; done && kind=\\$(sed -n 's/^fixed_kind: //p' plans/hq/plan/<instance_id>-lens.md); fixed=\\$(sed -n 's/^fixed: //p' plans/hq/plan/<instance_id>-lens.md); if test \\\"\\$kind\\\" = minted; then test -f \\\"plans/job_instances/\\$fixed.md\\\"; elif test \\\"\\$kind\\\" = proposal; then test -f \\\"\\$fixed\\\"; else exit 1; fi\""
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require lens,result --words result:3 --equal lens=<lens_name>"
+   }
+  ],
+  "start": "Investigate for real, fix what it finds. Numbers in the entry are recomputed, never quoted.",
+  "context": [
+   "<ledger_file> at its source sha: last six `lens:` lines, previous entry's next-question (= resolve.prev_next_question)",
+   "each named file in resolve.named_files at its source sha"
+  ],
+  "steps": [
+   "Answer the previous next-question with numbers in the entry's previous_answer field (2 min); previous_next_question copied verbatim from resolve.",
+   "Investigate the lens in the named files; recompute every number and record the recompute command plus evidence as path@sha for each named file (5 min).",
+   "Fix what it finds by minting the fix instance through OPS-INSTANCE-CREATE (fixed_kind: minted, fixed: its instance id), or write the proposal file when a big-plan yes is needed (fixed_kind: proposal, fixed: its path); write the entry with found numbers and next-question (3 min)."
+  ],
+  "done": [
+   "entry check exit 0: lens equals resolve.lens_name and is absent from the ledger's last six entries, ledger_position equals the minted position, previous_next_question verbatim with a numbered previous_answer, evidence cites every named file at sha, recompute command named, found carries numbers",
+   "fixed_kind minted names an instance file that exists in plans/job_instances/, or proposal names an existing proposal file; a big-plan change is never recorded as minted",
+   "inbox note passes asset_checks note naming the instance and lens (whitespace-only refused)"
+  ],
+  "stamp": "lens done",
+  "fail": [
+   "The lens finds a big-plan question: write the proposal, never implement without Hadi yes."
+  ],
+  "version": 2,
+  "nojson": true
+ },
+ {
+  "id": "UNIT-AUDIO-FEEL",
+  "title": "Set the unit's pauses by ear for rhythm",
+  "group": "json",
+  "sub": "audio-line",
+  "version": 6,
+  "kind": "atomic",
+  "children": [],
+  "owner": "lane",
+  "lane": "builder",
+  "chats": [
+   "builder"
+  ],
+  "tags": [
+   "json",
+   "audio-line",
+   "unit",
+   "atomic",
+   "ear",
+   "transcript-ready"
+  ],
+  "ready": "BEAT-AUDIO-LINK instances DONE at source sha for every speech beat of the unit, AND `python3 plans/core/jobs/audio_checks.py ready-unit <unit_file> --silent-ok <silent_beats>` exits 0 at claim, AND the audio standards carry pause_after_range_s (A12)",
+  "nopick": "a speech beat without a linked take (ready-unit refuses); the unit render is longer than 3 min (mint one instance per seam range, target_paths limited to those beats); pause range standard missing (STOP)",
+  "inputs": [
+   "unit file @sha with every speech take linked (its current pause_after_s values are the starting plan)",
+   "take files under the video config take_root",
+   "audio standards (A2 pauses are JSON values, A12 pause range)",
+   "the unit's locked transcript @sha (meaning and emphasis)"
+  ],
+  "output": "pause_after_s on every non-last beat inside the A12 range, tuned by ear; a listen record (render=/tmp/<instance_id>/unit.wav, its sha, duration; one seam verdict per non-last beat with old/new/why naming what was heard)",
+  "est": 10,
+  "reviewer": "non-maker listens once start to end",
+  "review": "every deliverable exits 0; a non-maker re-renders with the recorded command, plays it start to end, judges every changed seam's why as a real audible reason (too soon, drags, emphasis) — three distinct words are only the machine floor, 'alpha beta gamma' is a review REJECT — writes one line per wrong-feeling pause into the review evidence (jobs.py review --evidence) and passes at most 1 note per 10 beats",
+  "fs": "film",
+  "skills": [
+   "spoken_audio"
+  ],
+  "std": [
+   "audio",
+   "transcript"
+  ],
+  "fill": [
+   "scope.unit",
+   "source=[<unit_file> @sha, <transcript_file> @sha]",
+   "target_files=[<unit_file>, <listen_record>, plans/job_instances/<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "target_paths=[/unit/beats/<i>/audio/pause_after_s for every beat index except the last, listed explicitly at mint]",
+   "may_create_paths=[the same list (first pause_after_s keys)]",
+   "resolve={video_config, unit_file, take_root=video config take_root, transcript_file, listen_record=plans/job_instances/<instance_id>.listen.json, pause_min=standards.audio.pause_after_range_s[0] (A12), pause_max=standards.audio.pause_after_range_s[1] (A12), silent_beats=beat ids silent by the approved unit PDF (comma list, may be empty), lead_inbox}"
+  ],
+  "flow": "assets->JSON",
+  "comp": "unit",
+  "deliv": [
+   {
+    "kind": "json_path",
+    "path": "<unit_file>#/unit/beats/*/audio/pause_after_s",
+    "check": "bash -c \"python3 plans/core/jobs/audio_checks.py render <unit_file> --take-root <take_root> --out /tmp/<instance_id>/unit.wav && test \\\"\\$(jq -r .render <listen_record>)\\\" = /tmp/<instance_id>/unit.wav && test \\\"\\$(jq -r .render_sha256 <listen_record>)\\\" = \\\"\\$(sha256sum /tmp/<instance_id>/unit.wav | cut -d' ' -f1)\\\" && python3 plans/core/jobs/audio_checks.py pauses /tmp/<instance_id>/before/<unit_file> <unit_file> --min <pause_min> --max <pause_max> --listen <listen_record>\""
+   },
+   {
+    "kind": "json_path",
+    "path": "<unit_file>",
+    "check": "python3 plans/core/compartments/check_all.py --config <video_config>"
+   },
+   {
+    "kind": "json_path",
+    "path": "<unit_file>#/unit/beats/*/audio/pause_after_s",
+    "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit_file>,<listen_record>,plans/job_instances/<instance_id>.md,plans/hq/<lead_inbox>/<instance_id>-submit.md --before-dir /tmp/<instance_id>/before --after-dir /tmp/<instance_id>/after"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "bash -c \"python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require seams_changed,seams_kept,render_sha256,result --words result:3 && grep -Fxq \\\"seams_changed: \\$(jq '[.seams[]|select(.verdict==\\\"changed\\\")]|length' <listen_record>)\\\" plans/hq/<lead_inbox>/<instance_id>-submit.md && grep -Fxq \\\"seams_kept: \\$(jq '[.seams[]|select(.verdict==\\\"kept\\\")]|length' <listen_record>)\\\" plans/hq/<lead_inbox>/<instance_id>-submit.md && grep -Fxq \\\"render_sha256: \\$(jq -r .render_sha256 <listen_record>)\\\" plans/hq/<lead_inbox>/<instance_id>-submit.md\""
+   }
+  ],
+  "hadi": false,
+  "git": {},
+  "start": "Tune silence between beats so the unit breathes like speech, without visuals. Only pause values change.",
+  "context": [
+   "<transcript_file> at its source sha (meaning and emphasis)",
+   "Hadi's pacing notes: `grep -rliE 'pause|rhythm' plans/context` at head",
+   "current pause_after_s values in <unit_file> at its source sha"
+  ],
+  "steps": [
+   "Ready + snapshot (1 min): ready-unit from ready_when (non-zero → `lifecycle: HELD` on the unlinked beat); `install -D <unit_file> /tmp/<instance_id>/before/<unit_file>`.",
+   "Render (1 min): `python3 plans/core/jobs/audio_checks.py render <unit_file> --take-root <take_root> --out /tmp/<instance_id>/unit.wav`.",
+   "Listen straight through (3 min; a render over 3 min is a do_not_pick case).",
+   "Change pause_after_s where a beat lands too soon or drags, inside [pause_min, pause_max], last beat none; write <listen_record> seam by seam: changed with old/new/why (at least three distinct words naming what was heard — too soon, drags, emphasis; distinct words alone are not a reason, the non-maker judges the why), or kept (2 min).",
+   "Re-render with the same command, listen to the changed seams, copy render/render_sha256/render_dur_s from its printed line into <listen_record>; `install -D <unit_file> /tmp/<instance_id>/after/<unit_file>`; run every check; write the note (1 min)."
+  ],
+  "create": true,
+  "done": [
+   "audio_checks pauses exit 0 after re-rendering this unit to /tmp/<instance_id>/unit.wav in the same check: listen render equals that exact path and its recorded sha equals the re-rendered file's sha (an unrelated wav whose sha matches itself refuses), every non-last pause present, numeric and inside the A12 range, last beat none, nothing but pause_after_s changed, listen seams match the real before/after values, every changed seam has a why of at least three distinct words (a repeated word does not count; reviewer judgment decides whether the why is a real reason)",
+   "a no-change job passes only with every seam recorded listened-and-kept",
+   "check_all.py exit 0",
+   "jobs.py check exit 0 with the before/after snapshots",
+   "inbox note seams_changed/seams_kept/render_sha256 equal the listen record's recomputed counts and sha (999/999/deadbeef refuses)"
+  ],
+  "stamp": "tune pauses unit-NN",
+  "fail": [
+   "ready-unit refuses at claim: HELD on the BEAT-AUDIO-LINK instance of the unlinked beat."
+  ]
+ },
+ {
+  "id": "UNIT-AUDIO-PASS",
+  "title": "Own one unit's audio line to an audio-only unit",
+  "group": "json",
+  "sub": "audio-line",
+  "version": 4,
+  "kind": "composite",
+  "children": [
+   "BEAT-TEXT-FILL",
+   "BEAT-AUDIO-LINK",
+   "UNIT-AUDIO-FEEL",
+   "JSON-CHECK"
+  ],
+  "owner": "lead",
+  "lane": "builder",
+  "chats": [
+   "builder"
+  ],
+  "tags": [
+   "json",
+   "audio-line",
+   "unit",
+   "composite",
+   "transcript-ready"
+  ],
+  "ready": "BEAT-CREATE DONE for this scope.video,scope.unit at the pinned unit sha AND transcript locked (TX instance DONE at sha in source) AND no other UNIT-AUDIO-PASS live or DONE for this video+unit (instance_checks one-open --key scope.video,scope.unit refuses)",
+  "nopick": "transcript not locked; another UNIT-AUDIO-PASS live or DONE for this video+unit; unit already approval stage 100",
+  "inputs": [
+   "unit file @sha with beat containers (BEAT-CREATE)",
+   "locked transcript @sha",
+   "video + unit standards{} @sha"
+  ],
+  "output": "audio line complete: every beat text-filled and audio-linked, pauses felt, JSON-CHECK green, /unit/audio_line_status = done; staging/playable is LIVE-PROMOTE's promise, not this type's",
+  "est": 7,
+  "review": "the close deliverable exits 0: beat ids recomputed from the pinned unit file's beats[] in the check itself (never resolve.beat_count), exactly one finished BEAT-TEXT-FILL and BEAT-AUDIO-LINK child per real beat id (ghost-beat scope and short counts refuse), one-open re-run at close exits 0, check_all exits 0; then a non-maker plays the unit end to end and records yes/no",
+  "fs": "film",
+  "std": [
+   "audio",
+   "structure"
+  ],
+  "fill": [
+   "scope.video, scope.unit",
+   "source=[unit file @sha, locked transcript @sha, standards @sha]",
+   "target_files=[<unit_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md] plus child instance files minted at claim",
+   "target_paths=[/unit/audio_line_status] (parent writes only its own status; beat paths belong to children)",
+   "may_create_paths=[/unit/audio_line_status]",
+   "resolve={video_config, unit_file, lead_inbox}"
+  ],
+  "flow": "assets->JSON",
+  "comp": "unit",
+  "deliv": [
+   {
+    "kind": "children",
+    "path": "plans/job_instances/<instance_id>.md",
+    "check": "bash -c \"ids=\\$(jq -r '.unit.beats[].id' <unit_file> | sort); test -n \\\"\\$ids\\\" || exit 1; for T in BEAT-TEXT-FILL BEAT-AUDIO-LINK; do got=\\$(for f in plans/job_instances/*.md; do grep -qE '^parent_instance: \\\"?<instance_id>\\\"?$' \\\"\\$f\\\" && grep -q \\\"^type_id: \\$T\\$\\\" \\\"\\$f\\\" && grep -qE '^lifecycle: \\\"?((DONE)|(LANDED)|(CONDENSED))\\\"?$' \\\"\\$f\\\" && sed -n 's/.*beat: \\\"\\([^\\\"]*\\)\\\".*/\\1/p' \\\"\\$f\\\" | head -1; done | sort); test \\\"\\$got\\\" = \\\"\\$ids\\\" || exit 1; done; n=\\$(printf '%s\\n' \\\"\\$ids\\\" | wc -l); python3 plans/core/jobs/instance_checks.py close <instance_id> --expect-types BEAT-TEXT-FILL,BEAT-AUDIO-LINK,UNIT-AUDIO-FEEL,JSON-CHECK --counts BEAT-TEXT-FILL:\\$n,BEAT-AUDIO-LINK:\\$n\""
+   },
+   {
+    "kind": "json_path",
+    "path": "<unit_file>#/unit/audio_line_status",
+    "check": "python3 plans/core/jobs/json_checks.py eq <unit_file> /unit/audio_line_status done"
+   },
+   {
+    "kind": "file",
+    "path": "<unit_file>",
+    "check": "python3 plans/core/compartments/check_all.py --config <video_config>"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require audio_line_status,result --words result:3 --equal audio_line_status=done"
+   },
+   {
+    "kind": "children",
+    "path": "plans/job_instances/<instance_id>.md",
+    "check": "python3 plans/core/jobs/instance_checks.py one-open <instance_id> --key scope.video,scope.unit"
+   }
+  ],
+  "start": "Parent for one unit's audio line. This parent mints the children at claim (OPS-INSTANCE-CREATE is the minter of record for later gap children); own work is only minting and wrap-up. Children carry scope.video,scope.unit,scope.beat so close counts are per beat.",
+  "context": [
+   "unit file beats[] at the pinned sha (the close check recomputes beat ids from it; no count is trusted from resolve)",
+   "locked transcript",
+   "injected standards audio, structure"
+  ],
+  "steps": [
+   "Mint children (2 min): BEAT-TEXT-FILL and BEAT-AUDIO-LINK one per beat id read from the pinned unit file's beats[], UNIT-AUDIO-FEEL, JSON-CHECK, parent_instance = this instance, dependency order text -> link -> feel -> check; instance_checks missing --expect-types BEAT-TEXT-FILL,BEAT-AUDIO-LINK,UNIT-AUDIO-FEEL,JSON-CHECK exits 0.",
+   "Wait HELD on children (0 own min): held_on names the open children; held time leaves the kill clock.",
+   "Close (3 min): close deliverable (beat ids recomputed from <unit_file>, one finished text/link child per real beat), one-open re-run at close, check_all exits 0, write /unit/audio_line_status = done (the only parent write), note via asset_checks with audio_line_status=done bound."
+  ],
+  "done_scope": "Commit touches exactly target_files; JSON diff inside /unit/audio_line_status only.",
+  "done": [
+   "close exit 0 with beat ids recomputed from the pinned unit file: exactly one finished BEAT-TEXT-FILL and one BEAT-AUDIO-LINK group per real beat id, all with non-maker review; a ghost beat scope or a count short of beats[] refuses",
+   "one-open re-run at close exit 0: no second UNIT-AUDIO-PASS live or DONE for this video+unit, even if both claimed before either landed",
+   "audio_line_status equals done by json_checks eq, and the note binds audio_line_status=done",
+   "hq note passes asset_checks note --instance"
+  ],
+  "stamp": "audio line done",
+  "fail": [
+   "A child REJECTED twice: ESCALATED, parent stays HELD naming the child."
+  ]
+ },
+ {
+  "id": "UNIT-CREATE",
+  "title": "Create one empty unit file and point to it",
+  "group": "json",
+  "sub": "containers-A0",
+  "version": 5,
+  "kind": "atomic",
+  "lane": "builder",
+  "chats": [
+   "builder"
+  ],
+  "create": true,
+  "tags": [
+   "json",
+   "container",
+   "unit",
+   "atomic",
+   "no-input"
+  ],
+  "ready": "VIDEO-CREATE DONE (the video root exists at sha) AND the locked unit list at sha, produced by OPS-INSTANCE-CREATE at mint by deriving it from the locked transcripts (fixed lock records, T1, changed only through TX-AMEND) with its provenance file pinning each unit's transcript path@blob-sha in source, AND no unit file and no pointer exist for this unit",
+  "nopick": "unit file already exists (`test ! -e` refuses); the root already points to this unit (container_checks no-pointer refuses); video root missing",
+  "inputs": [
+   "video root @sha",
+   "locked unit list file @sha (unit ids in story order, one per line; produced by OPS-INSTANCE-CREATE at mint from the locked transcripts, never hand-written)",
+   "unit-list provenance file @sha (one '<unit_id> <transcript_path>@<blob_sha>' line per unit, same order; each transcript is a locked transcript in source)",
+   "the locked transcript files themselves @sha",
+   "unit id, title, index and include path in scope/resolve"
+  ],
+  "output": "<unit_file> = {schema: compartments/3, unit: {id, title, scenes: [], beats: []}} and one {id, include} pointer inserted in /video/units at its story position; nothing else changes",
+  "est": 6,
+  "review": "python3 plans/core/jobs/container_checks.py pointer <video_json> --id <unit_id> --include <unit_include> --order <unit_list> exits 0 and python3 plans/core/jobs/container_checks.py unit-empty <unit_file> --id <unit_id> --title <unit_title> exits 0; the non-maker reruns both from fresh git",
+  "fs": "film",
+  "std": [
+   "structure"
+  ],
+  "fill": [
+   "scope.unit",
+   "source=[video root @sha, locked unit list file @sha, unit-list provenance file @sha, each locked transcript @sha]",
+   "target_files=[<video_json>, <unit_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "target_paths=[/video/units]",
+   "may_create_paths=[new file <unit_file> (whole file), /video/units/* (one insert; later indices shift, proven by the pointer --before check)]",
+   "resolve={video_json, unit_file, unit_id, unit_title, unit_index=0-based position of unit_id in the locked list, unit_include, unit_list, unit_list_provenance, video_config, timing_standards, lead_inbox}"
+  ],
+  "flow": "transcript",
+  "comp": "unit",
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "<unit_file>",
+    "check": "python3 plans/core/jobs/container_checks.py unit-empty <unit_file> --id <unit_id> --title <unit_title>"
+   },
+   {
+    "kind": "json_path",
+    "path": "<video_json>#/video/units",
+    "check": "python3 plans/core/jobs/container_checks.py pointer <video_json> --id <unit_id> --include <unit_include> --order <unit_list> --before $BEFORE_DIR/<video_json>"
+   },
+   {
+    "kind": "file",
+    "path": "<unit_file>",
+    "check": "python3 plans/core/jobs/container_checks.py bound --config <video_config> --target <unit_file> --unit-id <unit_id>"
+   },
+   {
+    "kind": "file",
+    "path": "<unit_file>",
+    "check": "python3 plans/core/jobs/container_checks.py empty-play <unit_file> --standards <timing_standards>"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "python3 plans/core/jobs/container_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --keys unit_id,title,index,player,empty_play --expect unit_id=<unit_id>,title=<unit_title>,index=<unit_index>,empty_play=yes"
+   },
+   {
+    "kind": "file",
+    "path": "<unit_list>",
+    "check": "bash -c \"test \\\"\\$(cut -d' ' -f1 <unit_list_provenance>)\\\" = \\\"\\$(cat <unit_list>)\\\" && while read -r uid ref; do p=\\${ref%@*}; sha=\\${ref##*@}; test \\\"\\$(git hash-object \\\"\\$p\\\")\\\" = \\\"\\$sha\\\" || exit 1; done < <unit_list_provenance> && test \\\"\\$(sed -n \\\"\\$((<unit_index>+1))p\\\" <unit_list>)\\\" = <unit_id>\""
+   }
+  ],
+  "start": "Create the container for one story unit (S3: the unit owns flat scenes[] and beats[]; each beat later carries scene_id). Music stays at video level (no music key in a unit); pauses are beat audio values set by audio types (A2), so the unit carries no pause plan.",
+  "context": [
+   "<video_json> at head",
+   "plans/job_types/json/STRUCTURE_OPTIONS_PROPOSAL.md option C at head",
+   "plans/context/COMPARTMENT_HIERARCHY.md unit rules at head",
+   "<unit_list> at the source sha (story order)"
+  ],
+  "steps": [
+   "Claim guard + write (2 min): `test ! -e <unit_file>` and `container_checks.py no-pointer <video_json> --id <unit_id>` exit 0 (else CANCELLED); write <unit_file> exactly as {\"schema\": \"compartments/3\", \"unit\": {\"id\": <unit_id>, \"title\": <unit_title>, \"scenes\": [], \"beats\": []}}.",
+   "Insert {\"id\": <unit_id>, \"include\": <unit_include>} into /video/units at the position the locked unit list gives; change nothing else (1 min).",
+   "Run unit-empty, pointer (with the before copy), bound (config entry proven to be this file) and empty-play; write the note with unit_id, title, index (the minted values), player and `empty_play: yes` (no created_sha/source_shas keys: the seal commit carries the shas) (1 min)."
+  ],
+  "done_scope": "The submit commit touches exactly `target_files` plus this instance's own job file; the root diff stays inside /video/units (one insert, later indices shifted), the unit file is the one new file.",
+  "done": [
+   "unit-empty exit 0: schema compartments/3, id and title equal the scope, scenes and beats empty, no music, no other keys",
+   "pointer exit 0: exactly one {id, include}, no duplicate id or include, order follows the locked unit list, every other pointer and root key unchanged",
+   "bound exit 0 on the created file; empty-play yes recorded in the note",
+   "note values equal the minted unit_id/title/index (a wrong-values note refuses); unit-list provenance ids equal the locked list in order and every transcript blob sha recomputes from the locked transcript file, with unit_id at resolve.unit_index"
+  ],
+  "stamp": "create unit file",
+  "git": {
+   "submit": {
+    "commits": [
+     "job_file",
+     "unit_file",
+     "video_file",
+     "inbox_file"
+    ],
+    "requires": [
+     "may_create_paths"
+    ],
+    "refuses": [
+     "beats_or_scenes_filled"
+    ]
+   }
+  }
+ }
+]

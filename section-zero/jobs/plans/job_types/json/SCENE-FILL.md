@@ -3,7 +3,7 @@ type_id: SCENE-FILL
 title: "Fill one scene: beat range, background state, camera and motion"
 group: json
 subgroup: visual-line-pdf-ready
-version: 3
+version: 4
 status: draft-for-review
 kind: atomic
 children: []
@@ -11,7 +11,7 @@ owner: lane
 default_lane: builder
 side_chats: ["builder"]
 filter_tags: ["json", "visual-line", "scene", "atomic", "pdf-approved"]
-ready_when: "HELD until plans/core/jobs/scene_check.py exists with planted tests (SCHEMA-CHANGE plan job): then PDF-FINAL100 DONE at sha AND SCENE-CREATE DONE for scope.scene AND SCHEMA-MIGRATE DONE; ready_when names those producing instances DONE at the pinned shas"
+ready_when: "HELD, not ready and counted held in census, until SCHEMA-CHANGE lands plans/core/jobs/scene_check.py with planted tests (contiguous range, scene_id exactly on range beats, anchors inside, background registered or visible false, no stored time) before any instance mints; then PDF-FINAL100 DONE at sha AND SCENE-CREATE DONE for scope.scene AND SCHEMA-MIGRATE DONE, those producing instances named DONE at the pinned shas"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
 do_not_pick_when: "scene_check.py absent (HELD naming SCHEMA-CHANGE); unit PDF not stamped final; scene already filled at this PDF sha; overlapping target_paths claim on the same unit file"
 inputs: ["unit file @sha", "final PDF @sha (pages for this scene)", "standards visual, structure", "asset registry @sha (background pointers)"]
@@ -20,14 +20,14 @@ estimated_minutes: 9
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: "non-maker"
-review_method: "python3 plans/core/jobs/scene_check.py <unit_file> --scene <scene_id> --registry <asset_registry> exits 0 (contiguous range, scene_id on exactly those beats, anchors inside range, background registered or visible false, no stored time) and check_all exits 0, then a non-maker re-reads the PDF pages and records yes/no per field"
+review_method: "python3 plans/core/jobs/scene_check.py <unit_file> --scene <scene_id> --registry <asset_registry> exits 0 (contiguous range, scene_id on exactly those beats, anchors inside range, background registered or visible false, no stored time) and scene-note binds the note to the unit file; check_all has zero scene checks and is not a deliverable proof; then a non-maker re-reads the PDF pages and records yes/no per field"
 film_or_system: film
 skills_to_load: []
 standards_groups: ["visual", "structure"]
-instance_fill: ["scope.video, scope.unit, scope.scene", "source=[final PDF @sha, unit file @sha, asset registry @sha]", "target_files=[<unit_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "target_paths=[/unit/scenes/<scene_index>, /unit/beats/<beat_index>/scene_id for each named beat index in the range, expanded at mint]", "may_create_paths=[/unit/scenes/<scene_index>/*]", "resolve={video_config, unit_file, lead_inbox, scene_id, scene_index, beat_indices, asset_registry, before_dir, after_dir}"]
+instance_fill: ["scope.video, scope.unit, scope.scene", "source=[PDF-FINAL100 DONE instance @sha, SCENE-CREATE DONE instance @sha, SCHEMA-MIGRATE DONE instance @sha, unit file @sha, asset registry @sha]", "target_files=[<unit_file>, plans/job_instances/<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "target_paths=[/unit/scenes/<scene_index>, /unit/beats/<beat_index>/scene_id for each named beat index in the range, expanded at mint]", "may_create_paths=[/unit/scenes/<scene_index>/*]", "resolve={unit_file, lead_inbox, scene_id, scene_index, beat_ids=csv of the pinned range beat ids in order, beat_indices, asset_registry, before_dir, after_dir}"]
 info_flow: "assets+PDF->JSON"
 compartment: scene
-deliverables: [{"kind": "json_path", "path": "<unit_file>#/unit/scenes/<scene_index>", "check": "python3 plans/core/jobs/scene_check.py <unit_file> --scene <scene_id> --registry <asset_registry>"}, {"kind": "json_path", "path": "<unit_file>#/unit/beats", "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit_file> --before-dir <before_dir> --after-dir <after_dir>"}, {"kind": "file", "path": "<unit_file>", "check": "python3 plans/core/compartments/check_all.py --config <video_config>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require scene,range,background,result --words result:3"}]
+deliverables: [{"kind": "json_path", "path": "<unit_file>#/unit/scenes/<scene_index>", "check": "python3 plans/core/jobs/scene_check.py <unit_file> --scene <scene_id> --registry <asset_registry>"}, {"kind": "json_path", "path": "<unit_file>#/unit/beats", "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit_file> --before-dir <before_dir> --after-dir <after_dir>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require scene,range,background,result --words result:3 && python3 plans/core/jobs/review_checks.py scene-note plans/hq/<lead_inbox>/<instance_id>-submit.md <unit_file> --scene <scene_id>"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -73,22 +73,23 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 ## 3. Steps (stamp each step's start time in the job file)
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
 2. Snapshot before_dir/after_dir from resolve (1 min): copy unit file to <before_dir> before any edit.
-3. Fill scenes[<scene_index>] and scene_id on exactly the named beat indices (5 min); anchors {anchor, off} name words inside the range and standards for offsets.
-4. Run scene_check and check_all until exit 0 (2 min); note via asset_checks.
+3. Fill scenes[<scene_index>] and scene_id on exactly the named beat indices (4 min); anchors {anchor, off} name words inside the range and standards for offsets.
+4. Run scene_check until exit 0 (2 min); note scene: <scene_id>, range: <beat_ids csv>, background: <registered pointer or void> exactly as in the unit file; check_all is not scene proof and is not run as a deliverable.
 5. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Commit touches exactly target_files; JSON diff inside target_paths plus may_create_paths.
+- HELD until scene_check.py lands via SCHEMA-CHANGE with planted tests; no instance mints before then and census counts this type held, not ready
 - scene_check exit 0: contiguous range, scene_id exactly on range beats, anchors inside, background registered or visible false, no stored time
 - jobs.py check diff-scope exit 0 with resolved before/after dirs
-- hq note passes asset_checks note --instance
+- hq note scene, range and background equal the unit file values (scene-note); unbound note values refuse
 
 ## 5. Report + git stamp
 Subject: `<instance_id> scene filled`
-Trailers: `Job-Type: SCENE-FILL@v3` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: SCENE-FILL@v4` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.
 - Kill at 20 min from claim: stop, never merge partial work; OPS-QUEUE-REPAIR finds the step and cause, something changes, then reactivate (never unchanged). Killed twice → ESCALATED.
 - Review no → REJECTED, `<id>-R` for a different worker. Second failure → ESCALATED (type vs input).
-- scene_check.py missing at claim: HELD naming SCHEMA-CHANGE, take other work.
+- scene_check.py missing at claim: HELD naming SCHEMA-CHANGE, counted held not ready in census, take other work; never mint around the missing checker.

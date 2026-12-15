@@ -3,7 +3,7 @@ type_id: REV-CUT-CHECK
 title: "Check one stretch against the reference cut, side by side"
 group: review
 subgroup: cut
-version: 2
+version: 3
 status: draft-for-review
 kind: atomic
 children: []
@@ -11,23 +11,23 @@ owner: lane
 default_lane: reviewer
 side_chats: ["reviewer"]
 filter_tags: ["review", "cut", "parity"]
-ready_when: "a UNIT-JSON instance is DONE at the pinned live sha for a span of at most 4 beats AND the reference cut covers the same transcript span at its pinned sha AND the unit PDF is approved AND the reviewer run is not among the stretch maker runs pinned at mint"
+ready_when: "a UNIT-JSON instance is DONE at the pinned live sha for a span of at most 4 beats AND the reference-cut producer instance and the approved unit-PDF producer instance are pinned by id beside their shas in source (coverage and approval checkable at claim, never mint-asserted) AND live_duration_s and ref_duration_s are pinned at mint AND the reviewer run is not among the stretch maker runs pinned at mint"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
 do_not_pick_when: "the stretch is not in the live player yet; the reference cut has no matching span; the span is over 4 beats (split at mint, never sampled); the question is one frame (REV-FRAME-PROOF) or the whole phone watch (REV-PHONE-WATCH)"
-inputs: ["live stretch at pinned sha (UNIT-JSON DONE instance)", "reference cut path and sha", "pinned span beat ids (at most 4)", "stretch maker runs", "unit PDF", "visual + structure standards{}"]
+inputs: ["live stretch at pinned sha (UNIT-JSON DONE instance)", "reference cut path, sha and producer instance id", "pinned span beat ids (at most 4) in order", "live_duration_s and ref_duration_s pinned at mint", "stretch maker runs", "unit PDF with producer instance id", "visual + structure standards{}"]
 output: "one verdict file covering every pinned beat exactly once: at-parity or below-cut per beat with live/reference timestamps, one gap per below-cut beat naming a catalog fixing type, score_cap pinned at mint on a below-cut verdict"
 estimated_minutes: 10
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: "non-maker"
-review_method: "review_checks.py cut-check passes (coverage, verdict consistency, gap-per-below-beat, catalog fix types, non-maker); a second non-maker re-checks one below-cut beat or the pass"
+review_method: "review_checks.py cut-check passes (pinned beat order, strictly increasing timestamps inside pinned durations, verdict consistency, gap-per-below-beat with producing-type fixes only, duplicate wrong_cut refused, non-maker) and cut-note binds the note to the verdict; a second non-maker re-checks one below-cut beat or the pass"
 film_or_system: film
 skills_to_load: []
 standards_groups: ["visual", "structure"]
-instance_fill: ["scope.unit", "source=[UNIT-JSON DONE instance @live_sha, reference cut @reference_sha, unit PDF @sha, maker runs]", "target_files=[<unit_dir>/cut_check_<live_sha>.md, plans/job_instances/<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "resolve={unit_dir, live_sha, reference_cut, reference_sha, beat_ids=csv of at most 4 pinned beat ids, maker_runs=csv pinned at mint, score_cap=79 pinned at mint from the UNIT-SCORE below-cut cap rule (no standard id carries the cap; the mint pin is its source), reviewer_run=filled at claim, lead_inbox}"]
+instance_fill: ["scope.unit", "source=[UNIT-JSON DONE instance @live_sha, reference cut @reference_sha with reference_producer instance id, unit PDF @sha with pdf_producer instance id, maker runs]", "target_files=[<unit_dir>/cut_check_<live_sha>.md, plans/job_instances/<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "resolve={unit_dir, live_sha, reference_cut, reference_sha, reference_producer=producer instance id of the reference cut, pdf_producer=producer instance id of the approved unit PDF, beat_ids=csv of at most 4 pinned beat ids in span order, live_duration_s=pinned at mint from the UNIT-JSON instance, ref_duration_s=pinned at mint from the reference cut, maker_runs=csv pinned at mint, score_cap=79 pinned at mint from the UNIT-SCORE below-cut cap rule (no standard id carries the cap; the mint pin is its source), reviewer_run=filled at claim, lead_inbox}"]
 info_flow: "review"
 compartment: unit
-deliverables: [{"kind": "file", "path": "<unit_dir>/cut_check_<live_sha>.md", "check": "python3 plans/core/jobs/review_checks.py cut-check <unit_dir>/cut_check_<live_sha>.md --sha <live_sha> --reference-sha <reference_sha> --beats <beat_ids> --catalog plans/job_types --score-cap <score_cap> --reviewer-run <reviewer_run> --maker-runs <maker_runs>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require verdict,sha,gaps,result --words result:3 && python3 plans/core/jobs/asset_checks.py record-eq plans/hq/<lead_inbox>/<instance_id>-submit.md --equal 'sha=<live_sha>'"}]
+deliverables: [{"kind": "file", "path": "<unit_dir>/cut_check_<live_sha>.md", "check": "python3 plans/core/jobs/review_checks.py cut-check <unit_dir>/cut_check_<live_sha>.md --sha <live_sha> --reference-sha <reference_sha> --beats <beat_ids> --catalog plans/job_types --score-cap <score_cap> --reviewer-run <reviewer_run> --maker-runs <maker_runs> --live-duration-s <live_duration_s> --ref-duration-s <ref_duration_s>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require verdict,sha,gaps,result --words result:3 && python3 plans/core/jobs/asset_checks.py record-eq plans/hq/<lead_inbox>/<instance_id>-submit.md --equal 'sha=<live_sha>' && python3 plans/core/jobs/review_checks.py cut-note plans/hq/<lead_inbox>/<instance_id>-submit.md <unit_dir>/cut_check_<live_sha>.md"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -71,20 +71,20 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 3. Steps (stamp each step's start time in the job file)
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
-2. Line up live and reference on the same transcript span; record sha, reference_sha and reviewer_run in the verdict file (2 min).
-3. Walk every pinned beat (at most 4, about 1 min each): camera, look, real 3D (V2), motion; one `beat <id>: at-parity|below-cut live_at_s: <t> ref_at_s: <t>` line per beat, no beat skipped or repeated (4 min).
-4. Write exactly one verdict line; below-cut adds `score_cap: <score_cap>` and one `gap: beat <id> <gap in 3+ words> fix: <catalog type>` per below-cut beat and none for at-parity beats; an objectively wrong cut choice gets `wrong_cut: beat <id> cite: <3+ words>` and that beat is never marked below-cut for it (2 min).
+2. Line up live and reference on the same transcript span; confirm reference_producer and pdf_producer instances in source cover the span and approval; record sha, reference_sha and reviewer_run in the verdict file (2 min).
+3. Walk every pinned beat in pinned order (at most 4, about 1 min each): camera, look, real 3D (V2), motion; one `beat <id>: at-parity|below-cut live_at_s: <t> ref_at_s: <t>` line per beat in that order, timestamps strictly increasing and inside 0..live_duration_s / 0..ref_duration_s, no beat skipped or repeated (4 min).
+4. Write exactly one verdict line; below-cut adds `score_cap: <score_cap>` and one `gap: beat <id> <gap in 3+ words> fix: <producing catalog type, never review/ops/system>` per below-cut beat and none for at-parity beats; an objectively wrong cut choice gets at most one `wrong_cut: beat <id> cite: <3+ words>` per beat and that beat is never marked below-cut for it (2 min).
 5. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Claim commit touches the job file only; submit commit touches exactly `target_files` (job file and inbox note included); no JSON file is written, so no `target_paths` apply.
-- review_checks.py cut-check exit 0: beat lines equal the pinned span exactly, verdict agrees with the beat lines, one catalog-checked gap per below-cut beat, sha and reference_sha exact full lines (no prefix), reviewer not a maker
+- review_checks.py cut-check exit 0: beat lines in pinned order with strictly increasing timestamps inside the pinned durations, verdict agrees with the beat lines, one producing-type gap per below-cut beat, no duplicate wrong_cut, sha and reference_sha exact, reviewer not a maker
 - below-cut carries exactly the pinned score_cap; at-parity carries none
-- submit note names instance, verdict, sha, gap count and a 3+ word result; whitespace-only refused
+- submit note verdict and gaps equal the verdict file (cut-note), sha pinned, 3+ word result; presence-only note values never seal
 
 ## 5. Report + git stamp
 Subject: `<instance_id> cut checked`
-Trailers: `Job-Type: REV-CUT-CHECK@v2` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: REV-CUT-CHECK@v3` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

@@ -97,6 +97,20 @@
       "key": "current_voice",
       "value": "ravi-tts",
       "source": "A1 (Hadi 2026-12-13) as a machine value, Ravi 2026-12-15 after Noema BEAT-AUDIO-LINK r1"
+    },
+    {
+      "id": "A14",
+      "rule": "A single sound effect is at least this many seconds; shorter is a click, not a cue.",
+      "key": "sfx_min_seconds",
+      "value": 0.2,
+      "source": "proposed default, Ravi 2026-12-15 after Noema AUD-SFX-FIND r3 (the --min bound named no standard and no resolve filled it; revertible)"
+    },
+    {
+      "id": "A15",
+      "rule": "A found sound effect is audible within this many seconds of the file start, so the cue lands on its anchor word, not after it.",
+      "key": "sfx_leading_silence_max_s",
+      "value": 0.05,
+      "source": "proposed default, Ravi 2026-12-15 after Noema AUD-SFX-FIND r3 (2s leading silence passed every check; revertible)"
     }
   ],
   "visual": [
@@ -188,6 +202,20 @@
       "key": "render_min_samples",
       "value": 64,
       "source": "proposed default, Ravi 2026-12-15 after Noema VID-BLENDER-RENDER r3 (revertible)"
+    },
+    {
+      "id": "V15",
+      "rule": "Pulses are at least this many seconds apart (machine form of V3).",
+      "key": "pulse_min_spacing_s",
+      "value": 0.5,
+      "source": "V3 (Hadi: pulses at least 0.5 s apart), keyed Ravi 2026-12-15 after Noema BEAT-CHOREO-ADD r2"
+    },
+    {
+      "id": "V16",
+      "rule": "A pulse lasts at most this many seconds.",
+      "key": "pulse_duration_s",
+      "value": 0.4,
+      "source": "proposed default, Ravi 2026-12-15 after Noema BEAT-CHOREO-ADD r2 (revertible)"
     }
   ],
   "structure": [
