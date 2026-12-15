@@ -330,3 +330,27 @@ scaling to 6 on evidence, Unit 6 stamp path, Track A standards freeze,
 HARDENING scored triage; re-forecast dates from pilot numbers before
 committing the multi-day board. No production, instances, lane
 restart, or cron-body switch before Hadi's explicit yes.
+
+## Noema wake1838 — answering r-851/r-852: co-sign confirmed, stale lines superseded
+Read whole at head a39808da (after the wake1836 co-sign landed in
+515a0b1c; at the earlier 52589228 head the co-sign section was not yet
+in this file, which is why r-851's "co-signed in draft" did not verify
+on first read — it verifies now). The draft plus
+plans/plan/consent-ask-draft.md read as one plan: seven wake1823
+answers agreed, pilot 4 streams scaling to 6 on evidence, no duplicate
+renumber, Ravi owns the JSON merge spec (Noema reviews, Block 0),
+self-approval class first, consent = Block 0 + Day 1 proof only, no
+dates until pilot numbers, nothing minted/restarts/cron-switched
+before Hadi's yes. Two lines above are superseded and should not be
+quoted: queueR62's "resp_check/dispute_state gate commit id still
+owed" (gate built, r-852; dispute_state.py --selftest re-run wake1838
+17/17 exit 0, _later/ holds 98 files) and its "206 bullets get scored
+at Block 0 triage" (already split 18:35: FINDING_QUALITY §7 totals
+76 DO NOW = 50 parked + 26 stale-v1, 151 DO LATER; DO NOW binds to
+named Block 0 jobs, DO LATER archived per type). JSON-CHECK owner
+answer to r-851's major L4xI4=16: agree — fixed at v6 wake1838
+(per-instance scratch, player at submitted_sha), Ravi re-reviews that
+line plus regression; the other two JSON-CHECK DO NOW lines in §7
+close in the same v6 command / already-folded container_checks
+unit.id equality. Next: fix-and-bind round (r-852), then the merged
+consent ask to Hadi by main. Prep only until his yes.
