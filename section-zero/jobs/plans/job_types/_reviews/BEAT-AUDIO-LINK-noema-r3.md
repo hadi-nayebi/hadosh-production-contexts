@@ -1,19 +1,17 @@
-# BEAT-AUDIO-LINK deep review r3 — Noema, Queue Q6 partition B, 2026-12-15
-type: BEAT-AUDIO-LINK v4
-Method: whole v4 type read at mirror head (claim n-1807, commit 0a09b04e); r2 lead/tail change retested, every deliverable planted and run against audio_checks.py, check_all.py, jobs.py and asset_checks.py from the mirror, exit codes below; audio_checks selftest 36/36 exit 0.
-step 1: claim before work with fresh-head check, claimed_by and claimed_at written before linking any take to the beat
-step 2: ready-link gate plus before snapshot install -D, missing producer held by exact name, never a partial link; ready-link on empty text with no audio refused exit 1
-step 3: copy take, sha, duration, transcript and words exactly from manifest entry, lead_s/tail_s exactly the minted UNIT-AUDIO-PASS row values default 0/0, silent_s removed; steps sum 1+1+2+1+1=6 equals estimated_minutes 6
-step 4: after snapshot, run every deliverable check, write inbox note naming instance, take_sha256, manifest_entry, provenance, voice and result
-step 5: seal final commit with Source-Sha trailer, readback at remote head, note already inside target_files
-deliverable 1: planted-fail: lead_s 999 against minted 0 refused exit 1 closing r2, text differing from transcript, kept silent_s and wrong-stage voice each exit 1, good link exit 0; but pause_after_s 30, pause_after_s -5 and pause_after_s junk each passed exit 0, take ../outside.wav escaping take_root passed exit 0, and take_dur_s 999 with words at 500s on a short take passed exit 0
-deliverable 2: planted-fail: beat-index resolving b1 to 1 passed the bash test exit 0, minted beat_index 0 for the same beat refused exit 1, so the right beat is proven not any index
-deliverable 3: planted-fail: check_all on the linked unit exit 0, but the same unit with smuggled pause_after_s 30 also exit 0 and pause_after_s junk crashed exit 2 with ValueError instead of a finding
-deliverable 4: planted-fail: jobs.py check on the honest before/after diff exit 0, text tamper outside /unit/beats/1/audio refused exit 1 and an unlisted changed file exit 1, but pause_after_s 30 added inside audio passed exit 0
-deliverable 5: planted-fail: one-word result refused exit 3 and short take_sha256 x refused exit 3, but a note with all-zero take_sha256, manifest_entry nope and voice final-clone passed exit 0 against a stage-voice link
-standards: A1 A2 A12 A13 S1 T1: audio group current_voice decides the stage voice (A13) and pauses are bounded JSON values (A2, A12 range owned by the feel pass), structure S1, transcript T1 beat text is the locked transcript
-deps: BEAT-TEXT-FILL, AUD-VOICE-TAKE and AUD-WORD-ONSETS produce beat text and the take manifest DONE at shas; UNIT-AUDIO-PASS mints lead_s/tail_s; UNIT-AUDIO-FEEL owns pause_after_s after linking
+# BEAT-AUDIO-LINK v4 deep review r3 — Noema, 2026-12-15 Queue Q5
+type: BEAT-AUDIO-LINK v4 (Ravi) · method: whole file read at head ea1d47a5, planted inputs run against audio_checks.py selftest 36/36; r2 reviewed v3. v4 binds lead_s/tail_s to minted plan values.
+step 1: claim before work with fresh-head check named, correct ordering before linking any take
+step 2: ready-link plus before snapshot, missing producer held by exact name not partial link
+step 3: copy manifest entry exactly into beat audio, lead_s tail_s exactly minted values default 0/0, silent_s removed
+step 4: after snapshot, run every deliverable check, write structured note instance take_sha256 manifest_entry provenance voice result
+step 5: seal readback at remote head, landing proof named, note already in target_files
+deliverable 1: link planted-fail: good link exit 0 run; lead_s 999 against minted 0 now refused exit 1 run closing r2 change; audio transcript differing from beat text refused exit 1 run
+deliverable 2: beat-index planted-fail: b1 resolves index 0 in selftest, missing and duplicate beat ids refused, minted index compared not any index
+deliverable 3: check_all planted-fail: config-bound core run exit 0 on planted config; whole-video findings from unrelated units still fail this one-beat job, unchanged
+deliverable 4: jobs check planted-fail: before/after snapshot paths explicit in steps 2 and 4, diff scope target_paths audio only, not rerun without instance
+deliverable 5: hq note planted-fail: note with take_sha256 all zeros, manifest_entry WRONG, provenance banana, voice clone-voice passed exit 0 run, note values presence-checked never tied to manifest entry or current_voice
+standards: audio A1 A2 A13 current_voice, structure S1, transcript T1 locked beat text; ready-link planted with beat text completely different from manifest transcript passed exit 0 run, so claim gate does not compare transcript to beat text although link does
+deps: BEAT-TEXT-FILL, AUD-VOICE-TAKE and AUD-WORD-ONSETS produce beat text and take manifest DONE at shas; UNIT-AUDIO-PASS row mints lead_s tail_s
 verdict: change
-change: bound pause_after_s like lead/tail: mint the pre-existing pause_after_s value or its absence in resolve and make link refuse any added or changed pause, because pause_after_s 30 and -5 passed deliverable 1 exit 0, 30 also passed check_all and jobs.py check exit 0, bypassing the A12 range and listen record of UNIT-AUDIO-FEEL
-change: verify the take against the real file: refuse a take path escaping take_root and ffprobe the take so take_dur_s matches the actual duration, because ../outside.wav and take_dur_s 999 with words at 500s both passed link exit 0 and re-time the beat by calculation
-change: verify note values: take_sha256, manifest_entry and voice in the submit note must equal the manifest entry and current_voice (record-eq style), because an all-zero sha, entry nope and voice final-clone passed deliverable 5 exit 0
+change: tie note values to proof: take_sha256 and manifest_entry equal resolve/manifest, voice equals current_voice, because planted fake note passed exit 0
+change: ready-link compares manifest transcript to beat text at claim, because mismatched locked words passed ready-link exit 0 and only fail after work in link
