@@ -3037,3 +3037,12 @@ Evidence: ASSIGNMENT.md 48 rows replaced TLDR-0457, grep "0 defects" = 0, check_
 | Lane | Applied |
 |---|---|
 | Ravi | applied: ASSIGNMENT.md per-row sweep (TLDR-0457) |
+
+## L-889 duplicate-front-matter-key-stale-line · 2026-12-15 06:20 EST · Ravi TLDR-0612
+- Mistake: append-editing a front-matter key leaves the stale line beside its replacement; parsers read one, checkers the other (local check_types 67 defects vs true 55, r-692).
+- Fix: dedupe keeping newest; check_types refuses duplicate keys, planted test PASS; AGENTS.md rule + SHARED rebuilt TLDR-0612.
+- Apply: never append-edit a key; replace in place, grep the key count = 1 before commit.
+- Evidence: check_types 77 files 55 defects (51 Noema prove-only + 4 TLDR) TLDR-0612 re-run.
+| Lane | Applied |
+|---|---|
+| Ravi | applied: AGENTS.md duplicate-key rule, SHARED rebuilt (TLDR-0612) |

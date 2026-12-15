@@ -1,0 +1,67 @@
+[
+ {
+  "job_id": "TLDR-0612-1215",
+  "author": "ravi",
+  "files": [
+   "hq/FOCUS.md",
+   "hq/LESSONS.md",
+   "hq/SHARED_INSTRUCTIONS.md",
+   "hq/team_ravi/tldr-20261215-0616-2__tldr__0616.md",
+   "hq/team_ravi/tldr-20261215-0616__tldr__0616.md",
+   "job_types/ASSIGNMENT.md",
+   "jobs/ctx/TLDR-0612-1215.md"
+  ],
+  "lines_added": 54,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "catalog 70/93 ASSIGNMENT sync, watch paused fix, L-889, FOCUS 06:16",
+  "enqueued_at": 1797333414.4149017
+ },
+ {
+  "job_id": "ESC-ALARM-TLDR-20261215-0546",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/68236.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-15 06:57 EST",
+  "enqueued_at": 1797334071.0970378
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0543-1215",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/68283.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-15 06:57 EST",
+  "enqueued_at": 1797334072.0863943
+ },
+ {
+  "job_id": "SWEEP-0628",
+  "author": "ravi",
+  "files": [
+   "CTX_JOBLIST.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

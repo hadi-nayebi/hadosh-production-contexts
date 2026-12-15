@@ -35,7 +35,7 @@ Rules: every file follows TEMPLATE.md; existing drafts (Noema's PDF-01…13, Rav
 | 26 | UNIT-SYNC-PDF | json | Noema | Ravi | to write |
 | 27 | BEAT-VISUAL-ADD | json | Ravi | Noema | to write |
 | 28 | BEAT-CHOREO-ADD | json | Ravi | Noema | to write |
-| 29 | ASSET-RELINK | json | Ravi | Noema | to write |
+| 29 | ASSET-RELINK | json | Ravi | Noema | written |
 | 30 | UNIT-JSON | json | Ravi | Noema | to write |
 | 31 | UNIT-SCORE | json | Ravi | Noema | to write |
 | 32 | UNIT-STAMP80 | json | Ravi | Noema | to write |
@@ -43,10 +43,10 @@ Rules: every file follows TEMPLATE.md; existing drafts (Noema's PDF-01…13, Rav
 | 34 | UNIT-AUDIO-POLISH | json | Noema | Ravi | to write |
 | 35 | UNIT-FINAL100 | json | Ravi | Noema | to write |
 | 36 | JSON-CHECK | json | Noema | Ravi | to write |
-| 37 | SCHEMA-DIAGNOSE | json | Ravi | Noema | to write |
+| 37 | SCHEMA-DIAGNOSE | json | Ravi | Noema | written |
 | 38 | SCHEMA-CHANGE | json | Noema | Ravi | to write |
 | 39 | SCHEMA-MIGRATE | json | Noema | Ravi | to write |
-| 40 | JSON-REVIEW | json | Ravi | Noema | to write |
+| 40 | JSON-REVIEW | json | Ravi | Noema | written |
 | 41 | ASSET-PLAN | asset | Ravi | Noema | to write |
 | 42 | ASSET-REGISTER | asset | Noema | Ravi | to write |
 | 43 | ASSET-PACK | asset | Ravi | Noema | to write |
