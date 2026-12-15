@@ -148,6 +148,50 @@
    "t1": 5.49,
    "frame_t": 2.75,
    "moves": "NEW VISUAL (not yet in film): Token space sits dim on the left as a 3D star of arrows. On the right the word bank appears with its lilac arrow, sitting between two faint families: the river family above (teal), the money family below (amber).",
+   "keepout": [
+    [
+     0.625,
+     0.0,
+     0.875,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     0.375,
+     0.4
+    ],
+    [
+     0.625,
+     0.2,
+     0.875,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     0.375,
+     0.6
+    ],
+    [
+     0.625,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.125,
+     0.6,
+     0.25,
+     0.8
+    ],
+    [
+     0.625,
+     0.6,
+     0.875,
+     0.8
+    ]
+   ],
    "src": "units/unit-12/TRANSCRIPT_LOCKED.md:14",
    "tags": [
     "bank",
@@ -187,6 +231,20 @@
    "t1": 9.67,
    "frame_t": 7.58,
    "moves": "NEW VISUAL (not yet in film): The two sentences build one above the other, word by word, each word with its own short 3D arrow beneath it.",
+   "keepout": [
+    [
+     0.0,
+     0.2,
+     0.625,
+     0.4
+    ],
+    [
+     0.0,
+     0.6,
+     0.625,
+     0.8
+    ]
+   ],
    "src": "units/unit-12/TRANSCRIPT_LOCKED.md:15",
    "tags": [
     "The",
@@ -236,6 +294,38 @@
    "t1": 18.04,
    "frame_t": 13.86,
    "moves": "NEW VISUAL (not yet in film): Each sentence adds its arrows tip to tail on the right, as in Unit 4, ending in a gold total. The two lilac bank pieces are identical. The river total wobbles between two faint ghost positions: nothing in plain adding can tell the banks apart.",
+   "keepout": [
+    [
+     0.0,
+     0.0,
+     0.5,
+     0.2
+    ],
+    [
+     0.625,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.875,
+     0.8
+    ]
+   ],
    "src": "units/unit-12/TRANSCRIPT_LOCKED.md:16",
    "tags": [
     "The",
@@ -283,6 +373,26 @@
    "t1": 22.75,
    "frame_t": 20.39,
    "moves": "NEW VISUAL (not yet in film): Hold: the river sentence glows as a whole; the cash sentence dims. Key-idea hold inside the beat.",
+   "keepout": [
+    [
+     0.0,
+     0.2,
+     0.625,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     0.625,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.625,
+     0.8
+    ]
+   ],
    "src": "units/unit-12/TRANSCRIPT_LOCKED.md:17",
    "tags": [
     "The",
@@ -326,6 +436,20 @@
    "t1": 29.02,
    "frame_t": 25.88,
    "moves": "NEW VISUAL (not yet in film): The arrows of the words before bank brighten in both sentences; both banks stay dim. Nothing connects yet.",
+   "keepout": [
+    [
+     0.0,
+     0.2,
+     0.625,
+     0.4
+    ],
+    [
+     0.0,
+     0.6,
+     0.625,
+     0.8
+    ]
+   ],
    "src": "units/unit-12/TRANSCRIPT_LOCKED.md:18",
    "tags": [
     "The",
@@ -375,6 +499,44 @@
    "t1": 34.51,
    "frame_t": 31.77,
    "moves": "NEW VISUAL (not yet in film): Threads run back from each bank to every earlier word. As \"river\" is named, the river bank turns teal toward a small water family; as \"cash\" is named, the cash bank turns amber toward a money family.",
+   "keepout": [
+    [
+     0.75,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     0.625,
+     0.4
+    ],
+    [
+     0.125,
+     0.4,
+     0.5,
+     0.6
+    ],
+    [
+     0.75,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.625,
+     0.8
+    ],
+    [
+     0.125,
+     0.8,
+     0.625,
+     1.0
+    ]
+   ],
    "src": "units/unit-12/TRANSCRIPT_LOCKED.md:19",
    "tags": [
     "The",
@@ -426,6 +588,26 @@
    "t1": 44.18,
    "frame_t": 39.34,
    "moves": "NEW VISUAL (not yet in film): The river sentence, large: threads from every word to every earlier word appear together; the whole sentence re-points at once (each arrow turned from its first direction).",
+   "keepout": [
+    [
+     0.125,
+     0.2,
+     0.75,
+     0.4
+    ],
+    [
+     0.125,
+     0.4,
+     0.75,
+     0.6
+    ],
+    [
+     0.25,
+     0.6,
+     0.75,
+     0.8
+    ]
+   ],
    "src": "units/unit-12/TRANSCRIPT_LOCKED.md:20",
    "tags": [
     "The",
@@ -468,6 +650,26 @@
    "t1": 49.67,
    "frame_t": 46.92,
    "moves": "NEW VISUAL (not yet in film): Threads from bank only: the one from river is thick, the one from \"The\" hair-thin, the others in between. Thickness is never labelled, no numbers.",
+   "keepout": [
+    [
+     0.125,
+     0.2,
+     0.75,
+     0.4
+    ],
+    [
+     0.125,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.25,
+     0.6,
+     0.75,
+     0.8
+    ]
+   ],
    "src": "units/unit-12/TRANSCRIPT_LOCKED.md:21",
    "tags": [
     "The",
@@ -510,6 +712,38 @@
    "t1": 55.69,
    "frame_t": 52.68,
    "moves": "NEW VISUAL (not yet in film): Three copies of the sentence stack back in depth, threads redrawn on each pass; bank turns a little further toward the water family each time and settles there in the front copy.",
+   "keepout": [
+    [
+     0.375,
+     0.2,
+     0.625,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     0.625,
+     0.6
+    ],
+    [
+     0.875,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.25,
+     0.8,
+     0.625,
+     1.0
+    ]
+   ],
    "src": "units/unit-12/TRANSCRIPT_LOCKED.md:22",
    "tags": [
     "The",
@@ -553,6 +787,38 @@
    "t1": 62.75,
    "frame_t": 59.22,
    "moves": "NEW VISUAL (not yet in film): ATTENTION is lettered once. A wireframe paper card shows the title Attention Is All You Need; a small link card, 3.2 Quadrillion Tokens, sits beside it, joined by a thin line (callback on screen, not spoken).",
+   "keepout": [
+    [
+     0.25,
+     0.0,
+     0.5,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     0.625,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.625,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
    "src": "units/unit-12/TRANSCRIPT_LOCKED.md:23",
    "tags": [
     "ATTENTION",
@@ -592,6 +858,50 @@
    "t1": 68.63,
    "frame_t": 65.69,
    "moves": "NEW VISUAL (not yet in film): Pull back: the river sentence now sits inside the context window from Unit 11 (a wireframe box of tubes) among many lines of word chains.",
+   "keepout": [
+    [
+     0.125,
+     0.0,
+     0.875,
+     0.2
+    ],
+    [
+     0.125,
+     0.2,
+     0.375,
+     0.4
+    ],
+    [
+     0.75,
+     0.2,
+     0.875,
+     0.4
+    ],
+    [
+     0.125,
+     0.4,
+     0.375,
+     0.6
+    ],
+    [
+     0.75,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.125,
+     0.6,
+     0.875,
+     0.8
+    ],
+    [
+     0.125,
+     0.8,
+     0.875,
+     1.0
+    ]
+   ],
    "src": "units/unit-12/TRANSCRIPT_LOCKED.md:24",
    "tags": [
     "The",
@@ -632,6 +942,50 @@
    "t1": 74.51,
    "frame_t": 71.57,
    "moves": "NEW VISUAL (not yet in film): Threads reach back from the newest word across every line in the window.",
+   "keepout": [
+    [
+     0.125,
+     0.0,
+     0.875,
+     0.2
+    ],
+    [
+     0.125,
+     0.2,
+     0.5,
+     0.4
+    ],
+    [
+     0.75,
+     0.2,
+     0.875,
+     0.4
+    ],
+    [
+     0.125,
+     0.4,
+     0.625,
+     0.6
+    ],
+    [
+     0.75,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.125,
+     0.6,
+     0.875,
+     0.8
+    ],
+    [
+     0.125,
+     0.8,
+     0.875,
+     1.0
+    ]
+   ],
    "src": "units/unit-12/TRANSCRIPT_LOCKED.md:24",
    "tags": [
     "The",
@@ -668,6 +1022,26 @@
    "t1": 79.48,
    "frame_t": 77.0,
    "moves": "NEW VISUAL (not yet in film): Back on the river sentence: every thread is drawn twice, at uncertain thicknesses and brightness, flickering between them: nothing is set yet.",
+   "keepout": [
+    [
+     0.125,
+     0.2,
+     0.75,
+     0.4
+    ],
+    [
+     0.125,
+     0.4,
+     0.75,
+     0.6
+    ],
+    [
+     0.125,
+     0.6,
+     0.75,
+     0.8
+    ]
+   ],
    "src": "units/unit-12/TRANSCRIPT_LOCKED.md:25",
    "tags": [
     "The",
@@ -710,6 +1084,44 @@
    "t1": 89.15,
    "frame_t": 84.31,
    "moves": "NEW VISUAL (not yet in film): A glimpse of the language space from Unit 9: language directions in coloured families from one origin, in depth. The river sentence waits small in the corner; then back to it.",
+   "keepout": [
+    [
+     0.25,
+     0.0,
+     0.375,
+     0.2
+    ],
+    [
+     0.25,
+     0.2,
+     0.625,
+     0.4
+    ],
+    [
+     0.25,
+     0.4,
+     0.625,
+     0.6
+    ],
+    [
+     0.25,
+     0.6,
+     0.625,
+     0.8
+    ],
+    [
+     0.25,
+     0.8,
+     0.5,
+     1.0
+    ],
+    [
+     0.625,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
    "src": "units/unit-12/TRANSCRIPT_LOCKED.md:26",
    "tags": [
     "The",
@@ -752,6 +1164,20 @@
    "t1": 94.9,
    "frame_t": 92.03,
    "moves": "NEW VISUAL (not yet in film): The sentence The river rose over its bank, and flooded the… ends in a glowing gold blank.",
+   "keepout": [
+    [
+     0.0,
+     0.2,
+     0.875,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ]
+   ],
    "src": "units/unit-12/TRANSCRIPT_LOCKED.md:27",
    "tags": [
     "The",
@@ -797,6 +1223,38 @@
    "t1": 101.96,
    "frame_t": 98.43,
    "moves": "NEW VISUAL (not yet in film): Lines of text chains stream past; in each line the next word lights gold as its own answer.",
+   "keepout": [
+    [
+     0.0,
+     0.0,
+     0.25,
+     0.2
+    ],
+    [
+     0.125,
+     0.2,
+     0.375,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     0.375,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.375,
+     0.8
+    ],
+    [
+     0.125,
+     0.8,
+     0.375,
+     1.0
+    ]
+   ],
    "src": "units/unit-12/TRANSCRIPT_LOCKED.md:28",
    "tags": [],
    "balloon_boxes": [
@@ -830,6 +1288,26 @@
    "t1": 110.26,
    "frame_t": 106.11,
    "moves": "NEW VISUAL (not yet in film): The blank pulses and waits; threads from every word lean in toward it as arrows, thickest from river, flooded and bank. ~1.5 s boundary hold → Unit 13 B103 (\"Take the river again\").",
+   "keepout": [
+    [
+     0.0,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.5,
+     0.6,
+     1.0,
+     0.8
+    ]
+   ],
    "src": "units/unit-12/TRANSCRIPT_LOCKED.md:29",
    "tags": [
     "The",

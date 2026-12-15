@@ -15,7 +15,47 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): Opens where Unit 9 ended, back in English: the 13 anchor directions of our concept space from one glowing origin (nature green, things people make gold, how we describe blue, things people do pink). No sphere build, no explosion. Boatness brightens to white-gold, thicker than the rest.",
    "src": "units/unit-10/TRANSCRIPT_LOCKED.md:9",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.375,
+     0.0,
+     0.625,
+     0.2
+    ],
+    [
+     0.375,
+     0.2,
+     0.625,
+     0.4
+    ],
+    [
+     0.75,
+     0.2,
+     0.875,
+     0.4
+    ],
+    [
+     0.125,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.25,
+     0.6,
+     0.875,
+     0.8
+    ],
+    [
+     0.375,
+     0.8,
+     0.625,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [],
+   "keepout_src": "keepouts_v2.py: content-mask boxes from panels_v2/p01.jpg, balloon_boxes masked out (panels_v2.json)"
   },
   {
    "panel": 2,
@@ -33,7 +73,48 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): Camera moves in on boatness: the other twelve dim and slip to the edges; the boatness tube and cone fill the frame.",
    "src": "units/unit-10/TRANSCRIPT_LOCKED.md:10",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.125,
+     0.0,
+     0.875,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     0.875,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.125,
+     0.6,
+     0.375,
+     0.8
+    ],
+    [
+     0.125,
+     0.8,
+     0.375,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.465,
+     0.724,
+     0.891,
+     0.959
+    ]
+   ],
+   "keepout_src": "keepouts_v2.py: content-mask boxes from panels_v2/p02.jpg, balloon_boxes masked out (panels_v2.json)"
   },
   {
    "panel": 3,
@@ -51,7 +132,60 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): Closer still, from a new side: boatness alone in bright white-gold, the rest faint behind it (the made-up word, planted in Unit 5).",
    "src": "units/unit-10/TRANSCRIPT_LOCKED.md:11",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.375,
+     0.0,
+     0.75,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     0.125,
+     0.4
+    ],
+    [
+     0.25,
+     0.2,
+     0.875,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     0.5,
+     0.6
+    ],
+    [
+     0.125,
+     0.6,
+     0.375,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     0.5,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.291,
+     0.139
+    ],
+    [
+     0.582,
+     0.516,
+     0.984,
+     0.688
+    ]
+   ],
+   "keepout_src": "keepouts_v2.py: content-mask boxes from panels_v2/p03.jpg, balloon_boxes masked out (panels_v2.json)"
   },
   {
    "panel": 4,
@@ -69,7 +203,72 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): The addition, in 3D: the gold boat arrow from the origin, the small teal ness arrow added at its tip, and the white boatness arrow from the origin to the end of ness. Boat, plus ness.",
    "src": "units/unit-10/TRANSCRIPT_LOCKED.md:12",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.125,
+     0.0,
+     0.25,
+     0.2
+    ],
+    [
+     0.625,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.125,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.125,
+     0.6,
+     0.25,
+     0.8
+    ],
+    [
+     0.625,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.125,
+     0.8,
+     0.25,
+     1.0
+    ],
+    [
+     0.625,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.293,
+     0.03,
+     0.58,
+     0.195
+    ],
+    [
+     0.371,
+     0.766,
+     0.574,
+     0.875
+    ]
+   ],
+   "keepout_src": "keepouts_v2.py: content-mask boxes from panels_v2/p04.jpg, balloon_boxes masked out (panels_v2.json)"
   },
   {
    "panel": 5,
@@ -87,7 +286,54 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): Two glowing token blocks, boat (gold) and ness (teal), with a small plus between them; the concept directions faint behind. (Spoken recall of the Quadrillions video; no extra on-screen label.)",
    "src": "units/unit-10/TRANSCRIPT_LOCKED.md:13",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.25,
+     0.2,
+     0.5,
+     0.4
+    ],
+    [
+     0.625,
+     0.2,
+     0.875,
+     0.4
+    ],
+    [
+     0.125,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.125,
+     0.6,
+     0.875,
+     0.8
+    ],
+    [
+     0.25,
+     0.8,
+     0.625,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.449,
+     0.03,
+     0.851,
+     0.139
+    ],
+    [
+     0.723,
+     0.863,
+     0.981,
+     0.986
+    ]
+   ],
+   "keepout_src": "keepouts_v2.py: content-mask boxes from panels_v2/p05.jpg, balloon_boxes masked out (panels_v2.json)"
   },
   {
    "panel": 6,
@@ -105,7 +351,66 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): Camera drops low beside the boat direction, looking along it toward home; the tiny teal ness arrow stands at the boat tip, perpendicular to the line. The route curves smoothly home; other families are far away.",
    "src": "units/unit-10/TRANSCRIPT_LOCKED.md:14",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.0,
+     0.2,
+     0.5,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     0.625,
+     0.6
+    ],
+    [
+     0.75,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.125,
+     0.8
+    ],
+    [
+     0.625,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     0.125,
+     1.0
+    ],
+    [
+     0.75,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.051,
+     0.03,
+     0.46,
+     0.139
+    ],
+    [
+     0.48,
+     0.03,
+     0.861,
+     0.139
+    ]
+   ],
+   "keepout_src": "keepouts_v2.py: content-mask boxes from panels_v2/p06.jpg, balloon_boxes masked out (panels_v2.json)"
   },
   {
    "panel": 7,
@@ -123,7 +428,54 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): The ride (~4 s): from beside the boat tip we look along the boat line toward the first halo ahead; the halo is the inventions family origin, a glowing gold core with a thin gold ring around it. The line bends smoothly there.",
    "src": "units/unit-10/TRANSCRIPT_LOCKED.md:15",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.5,
+     0.0,
+     0.625,
+     0.2
+    ],
+    [
+     0.875,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.5,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.375,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.5,
+     0.8,
+     0.75,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.423,
+     0.265
+    ]
+   ],
+   "keepout_src": "keepouts_v2.py: content-mask boxes from panels_v2/p07.jpg, balloon_boxes masked out (panels_v2.json)"
   },
   {
    "panel": 8,
@@ -141,7 +493,60 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): Arrive at halo 1: the inventions phantom origin glows inside its thin ring; the boat line bends into it, joining the shared stem; sibling invention directions appear all around it in 3D (a ball, not a fan).",
    "src": "units/unit-10/TRANSCRIPT_LOCKED.md:16",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.0,
+     0.0,
+     0.125,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     0.375,
+     0.4
+    ],
+    [
+     0.5,
+     0.2,
+     0.75,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     0.625,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     0.125,
+     1.0
+    ],
+    [
+     0.25,
+     0.8,
+     0.5,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.348,
+     0.03,
+     0.621,
+     0.139
+    ]
+   ],
+   "keepout_src": "keepouts_v2.py: content-mask boxes from panels_v2/p08.jpg, balloon_boxes masked out (panels_v2.json)"
   },
   {
    "panel": 9,
@@ -159,7 +564,66 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): The house direction joins with its own tiny ness arrow (houseness), coming into the same origin from another side.",
    "src": "units/unit-10/TRANSCRIPT_LOCKED.md:17",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.0,
+     0.0,
+     0.5,
+     0.2
+    ],
+    [
+     0.125,
+     0.2,
+     0.375,
+     0.4
+    ],
+    [
+     0.125,
+     0.4,
+     0.625,
+     0.6
+    ],
+    [
+     0.875,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.125,
+     0.8
+    ],
+    [
+     0.25,
+     0.6,
+     0.5,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     0.5,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.605,
+     0.03,
+     0.959,
+     0.202
+    ],
+    [
+     0.598,
+     0.78,
+     0.972,
+     0.952
+    ]
+   ],
+   "keepout_src": "keepouts_v2.py: content-mask boxes from panels_v2/p09.jpg, balloon_boxes masked out (panels_v2.json)"
   },
   {
    "panel": 10,
@@ -177,7 +641,72 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): At the bent origin the two tiny ness arrows (boatness, houseness) meet: one combined ness arrow stands at the inventions origin, pointing the same way.",
    "src": "units/unit-10/TRANSCRIPT_LOCKED.md:18",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.125,
+     0.0,
+     0.25,
+     0.2
+    ],
+    [
+     0.875,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     0.25,
+     0.4
+    ],
+    [
+     0.875,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.125,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.125,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.625,
+     0.8,
+     0.75,
+     1.0
+    ],
+    [
+     0.875,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.316,
+     0.03,
+     0.567,
+     0.139
+    ],
+    [
+     0.371,
+     0.168,
+     0.809,
+     0.278
+    ]
+   ],
+   "keepout_src": "keepouts_v2.py: content-mask boxes from panels_v2/p10.jpg, balloon_boxes masked out (panels_v2.json)"
   },
   {
    "panel": 11,
@@ -195,7 +724,60 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): Ride the inventions stem, which curves smoothly out of the ideas origin, toward halo 2 ahead (the ideas family origin: glowing core + thin ring), the combined ness arrow behind us.",
    "src": "units/unit-10/TRANSCRIPT_LOCKED.md:19",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.375,
+     0.0,
+     0.625,
+     0.2
+    ],
+    [
+     0.875,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.375,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.375,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.25,
+     0.8,
+     0.75,
+     1.0
+    ],
+    [
+     0.875,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.113,
+     0.333,
+     0.286
+    ]
+   ],
+   "keepout_src": "keepouts_v2.py: content-mask boxes from panels_v2/p11.jpg, balloon_boxes masked out (panels_v2.json)"
   },
   {
    "panel": 12,
@@ -213,7 +795,54 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): At halo 2 (glowing core + thin ring), the new, useful and clever directions join, each with its own tiny ness arrow (newness, usefulness, cleverness), all three parallel.",
    "src": "units/unit-10/TRANSCRIPT_LOCKED.md:20",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.25,
+     0.4,
+     0.375,
+     0.6
+    ],
+    [
+     0.875,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.5,
+     0.8,
+     0.75,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.488,
+     0.516,
+     0.857,
+     0.625
+    ],
+    [
+     0.543,
+     0.655,
+     0.912,
+     0.764
+    ]
+   ],
+   "keepout_src": "keepouts_v2.py: content-mask boxes from panels_v2/p12.jpg, balloon_boxes masked out (panels_v2.json)"
   },
   {
    "panel": 13,
@@ -227,7 +856,53 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): Silent ~2 s: the arrows combine at origin 2; one bigger ness arrow stands at the ideas origin; the inventions stem and its ness arrow arrive.",
    "src": "units/unit-10/TRANSCRIPT_LOCKED.md:21",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.625,
+     0.0,
+     0.875,
+     0.2
+    ],
+    [
+     0.375,
+     0.2,
+     0.875,
+     0.4
+    ],
+    [
+     0.375,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     0.25,
+     1.0
+    ],
+    [
+     0.375,
+     0.8,
+     0.625,
+     1.0
+    ],
+    [
+     0.75,
+     0.8,
+     0.875,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [],
+   "keepout_src": "keepouts_v2.py: content-mask boxes from panels_v2/p13.jpg, balloon_boxes masked out (panels_v2.json)"
   },
   {
    "panel": 14,
@@ -245,7 +920,54 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): Near the center, the skyscraper view: the camera is low, looking up as the ness arrows grow fast into tall teal columns, all pointing one way: ness itself.",
    "src": "units/unit-10/TRANSCRIPT_LOCKED.md:22",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.5,
+     0.0,
+     0.875,
+     0.2
+    ],
+    [
+     0.625,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.375,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.375,
+     0.6,
+     0.875,
+     0.8
+    ],
+    [
+     0.25,
+     0.8,
+     0.875,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.458,
+     0.202
+    ],
+    [
+     0.02,
+     0.238,
+     0.271,
+     0.347
+    ]
+   ],
+   "keepout_src": "keepouts_v2.py: content-mask boxes from panels_v2/p14.jpg, balloon_boxes masked out (panels_v2.json)"
   },
   {
    "panel": 15,
@@ -263,7 +985,54 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): Side view of the whole ride: every ness arrow (boat, house, new, useful, clever, and the two combined ones at the origins) stands parallel. One direction. Hold, then the pull back begins.",
    "src": "units/unit-10/TRANSCRIPT_LOCKED.md:23",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.375,
+     0.0,
+     0.5,
+     0.2
+    ],
+    [
+     0.25,
+     0.2,
+     0.5,
+     0.4
+    ],
+    [
+     0.125,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.625,
+     0.8
+    ],
+    [
+     0.25,
+     0.8,
+     0.5,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.59,
+     0.03,
+     0.97,
+     0.202
+    ],
+    [
+     0.691,
+     0.655,
+     0.974,
+     0.806
+    ]
+   ],
+   "keepout_src": "keepouts_v2.py: content-mask boxes from panels_v2/p15.jpg, balloon_boxes masked out (panels_v2.json)"
   },
   {
    "panel": 16,
@@ -277,7 +1046,47 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): Silent ~2 s: slow pull back from the center begins; the ideas and inventions branch comes into view with a couple of neighbouring families.",
    "src": "units/unit-10/TRANSCRIPT_LOCKED.md:24",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.0,
+     0.0,
+     0.125,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     0.125,
+     0.4
+    ],
+    [
+     0.375,
+     0.2,
+     0.75,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.75,
+     0.8
+    ],
+    [
+     0.125,
+     0.8,
+     0.25,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [],
+   "keepout_src": "keepouts_v2.py: content-mask boxes from panels_v2/p16.jpg, balloon_boxes masked out (panels_v2.json)"
   },
   {
    "panel": 17,
@@ -295,7 +1104,48 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): Stepping back: the whole route we rode appears behind us, highlighted white-gold from the center through ideas and inventions out to boat.",
    "src": "units/unit-10/TRANSCRIPT_LOCKED.md:25",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.125,
+     0.0,
+     0.5,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     0.375,
+     0.4
+    ],
+    [
+     0.5,
+     0.2,
+     0.875,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.125,
+     0.8
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.238,
+     0.738,
+     0.668,
+     0.911
+    ]
+   ],
+   "keepout_src": "keepouts_v2.py: content-mask boxes from panels_v2/p17.jpg, balloon_boxes masked out (panels_v2.json)"
   },
   {
    "panel": 18,
@@ -313,7 +1163,60 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): Same route from the far end: the boat direction highlighted end to end, every other family dimmed.",
    "src": "units/unit-10/TRANSCRIPT_LOCKED.md:26",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.25,
+     0.0,
+     0.5,
+     0.2
+    ],
+    [
+     0.25,
+     0.2,
+     0.5,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.125,
+     0.6,
+     0.25,
+     0.8
+    ],
+    [
+     0.375,
+     0.6,
+     0.625,
+     0.8
+    ],
+    [
+     0.75,
+     0.6,
+     0.875,
+     0.8
+    ],
+    [
+     0.125,
+     0.8,
+     0.25,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.52,
+     0.03,
+     0.908,
+     0.202
+    ]
+   ],
+   "keepout_src": "keepouts_v2.py: content-mask boxes from panels_v2/p18.jpg, balloon_boxes masked out (panels_v2.json)"
   },
   {
    "panel": 19,
@@ -331,7 +1234,72 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): The global origin glows brighter; copies of it drift outward along each family stem (moving the origin).",
    "src": "units/unit-10/TRANSCRIPT_LOCKED.md:27",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.0,
+     0.0,
+     0.25,
+     0.2
+    ],
+    [
+     0.5,
+     0.0,
+     0.625,
+     0.2
+    ],
+    [
+     0.75,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.125,
+     0.2,
+     0.625,
+     0.4
+    ],
+    [
+     0.75,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.5,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     0.5,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.543,
+     0.613,
+     0.966,
+     0.786
+    ],
+    [
+     0.543,
+     0.821,
+     0.937,
+     0.931
+    ]
+   ],
+   "keepout_src": "keepouts_v2.py: content-mask boxes from panels_v2/p19.jpg, balloon_boxes masked out (panels_v2.json)"
   },
   {
    "panel": 20,
@@ -349,7 +1317,60 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): Phantom origins sit at every family on the path and beyond: small glowing spheres at the nodes where the arrows bend (like the boat and house local spaces we built).",
    "src": "units/unit-10/TRANSCRIPT_LOCKED.md:28",
-   "note": "RECALL-LOCK: marker identical to Unit 5 local-origin marker (desc_v6e panels 110-114, unit-05-storyboard-v6e.pdf); see plans/context/B088.3.md."
+   "note": "RECALL-LOCK: marker identical to Unit 5 local-origin marker (desc_v6e panels 110-114, unit-05-storyboard-v6e.pdf); see plans/context/B088.3.md.",
+   "keepout": [
+    [
+     0.125,
+     0.0,
+     0.25,
+     0.2
+    ],
+    [
+     0.375,
+     0.0,
+     0.625,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     0.5,
+     0.4
+    ],
+    [
+     0.625,
+     0.2,
+     0.875,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.25,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     0.125,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.34,
+     0.696,
+     0.848,
+     0.931
+    ]
+   ],
+   "keepout_src": "keepouts_v2.py: content-mask boxes from panels_v2/p20.jpg, balloon_boxes masked out (panels_v2.json)"
   },
   {
    "panel": 21,
@@ -367,7 +1388,54 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): Close on one phantom origin (inventions), seen from above: its seven directions spread apart all around it in a 3D ball, each leaving tangent to the incoming stem and bending away near the origin by the Hermite equation, so small differences become easy to see.",
    "src": "units/unit-10/TRANSCRIPT_LOCKED.md:29",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.25,
+     0.0,
+     0.375,
+     0.2
+    ],
+    [
+     0.625,
+     0.0,
+     0.75,
+     0.2
+    ],
+    [
+     0.25,
+     0.2,
+     0.75,
+     0.4
+    ],
+    [
+     0.5,
+     0.4,
+     0.75,
+     0.6
+    ],
+    [
+     0.5,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.5,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.585,
+     0.378,
+     0.82
+    ]
+   ],
+   "keepout_src": "keepouts_v2.py: content-mask boxes from panels_v2/p21.jpg, balloon_boxes masked out (panels_v2.json)"
   },
   {
    "panel": 22,
@@ -385,7 +1453,60 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): Full view with every direction lit: the on-screen counter reads 50 (the 50 leaf directions drawn in this picture; nine glowing origins).",
    "src": "units/unit-10/TRANSCRIPT_LOCKED.md:30",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.375,
+     0.0,
+     0.5,
+     0.2
+    ],
+    [
+     0.25,
+     0.2,
+     0.5,
+     0.4
+    ],
+    [
+     0.125,
+     0.4,
+     0.75,
+     0.6
+    ],
+    [
+     0.125,
+     0.6,
+     0.5,
+     0.8
+    ],
+    [
+     0.75,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.25,
+     0.8,
+     0.5,
+     1.0
+    ],
+    [
+     0.75,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.559,
+     0.03,
+     0.963,
+     0.265
+    ]
+   ],
+   "keepout_src": "keepouts_v2.py: content-mask boxes from panels_v2/p22.jpg, balloon_boxes masked out (panels_v2.json)"
   },
   {
    "panel": 23,
@@ -403,7 +1524,60 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): The boat direction lit through every phantom origin it passes; a thin dashed white straight line from the center to the boat tip hints that in twelve thousand dimensions it is one straight direction.",
    "src": "units/unit-10/TRANSCRIPT_LOCKED.md:31",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.25,
+     0.0,
+     0.375,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     0.375,
+     0.4
+    ],
+    [
+     0.125,
+     0.4,
+     0.75,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.375,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     0.125,
+     1.0
+    ],
+    [
+     0.25,
+     0.8,
+     0.375,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.465,
+     0.03,
+     0.887,
+     0.202
+    ],
+    [
+     0.473,
+     0.696,
+     0.916,
+     0.869
+    ]
+   ],
+   "keepout_src": "keepouts_v2.py: content-mask boxes from panels_v2/p23.jpg, balloon_boxes masked out (panels_v2.json)"
   },
   {
    "panel": 24,
@@ -421,7 +1595,60 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): The full tree-like view settles: the token space. The parallel ness arrows on boat, house, new, useful and clever are re-highlighted.",
    "src": "units/unit-10/TRANSCRIPT_LOCKED.md:32",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.375,
+     0.0,
+     0.625,
+     0.2
+    ],
+    [
+     0.75,
+     0.0,
+     1.0,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     0.25,
+     0.4
+    ],
+    [
+     0.375,
+     0.2,
+     0.75,
+     0.4
+    ],
+    [
+     0.125,
+     0.4,
+     0.75,
+     0.6
+    ],
+    [
+     0.125,
+     0.6,
+     0.375,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     0.625,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.488,
+     0.613,
+     0.869,
+     0.786
+    ]
+   ],
+   "keepout_src": "keepouts_v2.py: content-mask boxes from panels_v2/p24.jpg, balloon_boxes masked out (panels_v2.json)"
   },
   {
    "panel": 25,
@@ -439,7 +1666,54 @@
    "visual": "new",
    "moves": "NEW VISUAL (not yet in film): Hold on the full token-space view from a new angle (Unit 11 opens on this view).",
    "src": "units/unit-10/TRANSCRIPT_LOCKED.md:33",
-   "note": ""
+   "note": "",
+   "keepout": [
+    [
+     0.375,
+     0.0,
+     0.625,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     0.5,
+     0.4
+    ],
+    [
+     0.625,
+     0.2,
+     0.75,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.125,
+     0.6,
+     0.5,
+     0.8
+    ],
+    [
+     0.25,
+     0.8,
+     0.375,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.512,
+     0.71,
+     0.933,
+     0.883
+    ]
+   ],
+   "keepout_src": "keepouts_v2.py: content-mask boxes from panels_v2/p25.jpg, balloon_boxes masked out (panels_v2.json)"
   }
  ],
  "beats": {
@@ -618,5 +1892,6 @@
    "syl": 13,
    "line": 33
   }
- }
+ },
+ "keepout_method": "content boxes balloons must not cover, measured by keepouts_v2.py from panels_v2 lettered balloon placement; 0 overlaps with balloon_boxes"
 }

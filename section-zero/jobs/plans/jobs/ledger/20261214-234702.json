@@ -1,0 +1,119 @@
+[
+ {
+  "job_id": "CTX-U13-DESC-MOVES-2312",
+  "author": "ravi",
+  "files": [
+   "context/reports/CTX-U13-DESC-MOVES-2312.md",
+   "context/units/unit-13/desc_v1.json"
+  ],
+  "lines_added": 835,
+  "lines_removed": 19,
+  "beat_bytes": {
+   "CTX-U13-DESC-MOVES-2312.md": [
+    0,
+    1499
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "unit-13 desc_v1: moves already 18/18 sourced; measured keepout 18/18 (jobstats empty 18/18->0, 0 balloon overlaps)",
+  "enqueued_at": 1797309868.065489
+ },
+ {
+  "job_id": "CTX-U12-DESC-MOVES-2312",
+  "author": "ravi",
+  "files": [
+   "context/reports/CTX-U12-DESC-MOVES-2312.md",
+   "context/units/unit-12/desc_v2.json",
+   "jobs/ctx/65903.md"
+  ],
+  "lines_added": 528,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "CTX-U12-DESC-MOVES-2312.md": [
+    0,
+    1314
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "unit-12 desc_v2: moves already filled 17/17; flag was missing keepout \u2014 added measured keepout boxes (panels_v2 content, balloon boxes excluded) to all 17 panels; jobstats no longer lists unit-12",
+  "enqueued_at": 1797309888.3709164
+ },
+ {
+  "job_id": "CTX-U10-DESC-MOVES-2312",
+  "author": "ravi",
+  "files": [
+   "context/reports/CTX-U10-DESC-MOVES-2312.md",
+   "context/units/unit-10/desc_v2.json",
+   "context/units/unit-10/keepouts_v2.py",
+   "jobs/ctx/65863.md"
+  ],
+  "lines_added": 1456,
+  "lines_removed": 29,
+  "beat_bytes": {
+   "CTX-U10-DESC-MOVES-2312.md": [
+    0,
+    1518
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "row 65863 done-unreviewed: desc_v2 moves already 25/25 sourced; jobstats 25/25 was missing keepout - measured keepout 25/25 via keepouts_v2.py, jobstats no longer lists unit-10",
+  "enqueued_at": 1797309898.9569793
+ },
+ {
+  "job_id": "ESC-LIAISON-2343",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261214-2345-2__liaison__2345.md",
+   "hq/team_ravi/liaison-20261214-2345__liaison__2345.md",
+   "jobs/ctx/66637.md"
+  ],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "liaison brief n-1629 F0 plan-first 2400 59567",
+  "enqueued_at": 1797309970.5900652
+ },
+ {
+  "job_id": "SYNC-MERGE-2346",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/65823.md",
+   "jobs/ctx/65983.md",
+   "jobs/ctx/66023.md",
+   "jobs/ctx/66063.md",
+   "jobs/ctx/66270.md",
+   "jobs/ctx/66350.md"
+  ],
+  "lines_added": 31,
+  "lines_removed": 18,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 11 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2347",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "hq/team_ravi/dashboard-20261214-2342__dashboard__2342.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

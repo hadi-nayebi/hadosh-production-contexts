@@ -156,7 +156,42 @@
    "t1": 5.88,
    "frame_t": 2.94,
    "moves": "The river sentence from Unit 12 returns, each word with its own short 3D arrow beneath it; a faint teal thread still links bank back to river. The sentence stops on a glowing gold blank. Then ~2 s of silence: nothing new appears, the viewer thinks of a word.",
-   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:14"
+   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:14",
+   "keepout": [
+    [
+     0.0,
+     0.2,
+     0.25,
+     0.4
+    ],
+    [
+     0.75,
+     0.2,
+     0.875,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     0.875,
+     0.6
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.275,
+     0.139
+    ],
+    [
+     0.293,
+     0.03,
+     0.673,
+     0.202
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p01.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 2,
@@ -173,7 +208,30 @@
    "t1": 8.41,
    "frame_t": 7.14,
    "moves": "The words dim; only the blank pulses, once, on the question. About 1 s of think gap follows. No candidate words are shown (showing them would answer for the viewer).",
-   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:15"
+   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:15",
+   "keepout": [
+    [
+     0.0,
+     0.2,
+     0.875,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     0.875,
+     0.6
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.373,
+     0.139
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p02.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 3,
@@ -192,7 +250,42 @@
    "t1": 14.64,
    "frame_t": 11.53,
    "moves": "Gold threads run from the last word back to every earlier word, thick from river, flooded and bank, thin from the and its. The last word's direction then extends as one long gold arrow, past the blank and on out of the row.",
-   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:16"
+   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:16",
+   "keepout": [
+    [
+     0.0,
+     0.2,
+     0.375,
+     0.4
+    ],
+    [
+     0.875,
+     0.2,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.394,
+     0.139
+    ],
+    [
+     0.418,
+     0.03,
+     0.831,
+     0.265
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p03.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 4,
@@ -209,7 +302,48 @@
    "t1": 17.34,
    "frame_t": 15.99,
    "moves": "One continuous camera rise: the sentence shrinks to a small dim row in front, its gold arrow pointing away toward the concept sphere from Unit 8, a ball shown only by thousands of small glowing points on its surface. No labels during the move.",
-   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:17"
+   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:17",
+   "keepout": [
+    [
+     0.25,
+     0.0,
+     0.625,
+     0.2
+    ],
+    [
+     0.25,
+     0.2,
+     0.625,
+     0.4
+    ],
+    [
+     0.25,
+     0.4,
+     0.75,
+     0.6
+    ],
+    [
+     0.25,
+     0.6,
+     0.75,
+     0.8
+    ],
+    [
+     0.25,
+     0.8,
+     0.75,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.668,
+     0.03,
+     0.986,
+     0.202
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p04.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 5,
@@ -226,7 +360,48 @@
    "t1": 21.81,
    "frame_t": 19.57,
    "moves": "The frame settles on the sphere; as the narration reaches \"single point\", one gold point brightens on the surface where the guess lands. It is the only bright element.",
-   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:18"
+   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:18",
+   "keepout": [
+    [
+     0.375,
+     0.0,
+     0.75,
+     0.2
+    ],
+    [
+     0.375,
+     0.2,
+     0.75,
+     0.4
+    ],
+    [
+     0.25,
+     0.4,
+     0.75,
+     0.6
+    ],
+    [
+     0.25,
+     0.6,
+     0.75,
+     0.8
+    ],
+    [
+     0.25,
+     0.8,
+     0.75,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.278,
+     0.328
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p05.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 6,
@@ -243,7 +418,36 @@
    "t1": 23.81,
    "frame_t": 22.81,
    "moves": "Slow zoom starts on \"Look\": the camera glides down to the surface, the curved horizon of points sweeping across the frame, the gold point near the middle. A settled zoomed frame holds before the next line. No words yet.",
-   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:19"
+   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:19",
+   "keepout": [
+    [
+     0.125,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.182,
+     0.139
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p06.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 7,
@@ -262,7 +466,48 @@
    "t1": 30.43,
    "frame_t": 27.12,
    "moves": "A gold ring around the point tightens (its earlier, wider position fading as a faint ghost ring); everything else clears out of it, but several words stay inside. Fields, town and village light as they are named, about 0.5 s apart; two unnamed words stay dimmer.",
-   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:20"
+   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:20",
+   "keepout": [
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.375,
+     0.8
+    ],
+    [
+     0.625,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.538,
+     0.202
+    ],
+    [
+     0.559,
+     0.03,
+     0.977,
+     0.202
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p07.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 8,
@@ -281,7 +526,48 @@
    "t1": 38.23,
    "frame_t": 34.33,
    "moves": "Each candidate glows by closeness: fields (nearest) brightest, then town, village and the unnamed two dimmer, each linked to the point by a thread as thick as its chance. No numbers. After the glow settles, the pick: a gold arc lands on town, a ring closes around it. Village stays readable.",
-   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:21"
+   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:21",
+   "keepout": [
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.375,
+     0.8
+    ],
+    [
+     0.5,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.438,
+     0.202
+    ],
+    [
+     0.465,
+     0.03,
+     0.902,
+     0.202
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p08.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 9,
@@ -300,7 +586,60 @@
    "t1": 43.11,
    "frame_t": 40.67,
    "moves": "Fields and the unnamed words clear; town and village remain. In front, the word bank with its lilac arrow, surrounded by faint ghost pages (wireframe outlines, unreadable lines of text): what the model read about bank.",
-   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:22"
+   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:22",
+   "keepout": [
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.375,
+     0.8
+    ],
+    [
+     0.75,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     0.375,
+     1.0
+    ],
+    [
+     0.5,
+     0.8,
+     0.625,
+     1.0
+    ],
+    [
+     0.75,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.332,
+     0.139
+    ],
+    [
+     0.355,
+     0.03,
+     0.798,
+     0.202
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p09.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 10,
@@ -319,7 +658,66 @@
    "t1": 48.0,
    "frame_t": 45.56,
    "moves": "The pages sort: a taller stack leans toward town, only two toward village (the imbalance is the point; no counts or labels). Then, as its own event, a thin gold pull leans from bank toward town.",
-   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:22"
+   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:22",
+   "keepout": [
+    [
+     0.5,
+     0.2,
+     0.75,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.5,
+     0.8
+    ],
+    [
+     0.75,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     0.375,
+     1.0
+    ],
+    [
+     0.5,
+     0.8,
+     0.625,
+     1.0
+    ],
+    [
+     0.75,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.445,
+     0.202
+    ],
+    [
+     0.465,
+     0.03,
+     0.768,
+     0.139
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p10.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 11,
@@ -336,7 +734,60 @@
    "t1": 50.9,
    "frame_t": 49.45,
    "moves": "Hold on the pull, now brighter; the pages fade to texture and village dims. Nothing new appears; the word bias stays in the narration, never lettered on screen.",
-   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:23"
+   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:23",
+   "keepout": [
+    [
+     0.5,
+     0.2,
+     0.75,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.5,
+     0.8
+    ],
+    [
+     0.75,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     0.375,
+     1.0
+    ],
+    [
+     0.5,
+     0.8,
+     0.625,
+     1.0
+    ],
+    [
+     0.75,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.437,
+     0.202
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p11.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 12,
@@ -355,7 +806,60 @@
    "t1": 57.72,
    "frame_t": 54.31,
    "moves": "Town joins the sentence (gold arrow). Labels from the bias beat clear; new threads redraw from town back to every earlier word; a new gold point lights on the sphere behind, linked to the sentence by a faint gold line.",
-   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:24"
+   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:24",
+   "keepout": [
+    [
+     0.25,
+     0.0,
+     0.375,
+     0.2
+    ],
+    [
+     0.5,
+     0.0,
+     0.875,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     0.875,
+     0.4
+    ],
+    [
+     0.5,
+     0.4,
+     0.75,
+     0.6
+    ],
+    [
+     0.5,
+     0.6,
+     0.75,
+     0.8
+    ],
+    [
+     0.5,
+     0.8,
+     0.625,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.418,
+     0.451,
+     0.591
+    ],
+    [
+     0.02,
+     0.627,
+     0.408,
+     0.862
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p12.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 13,
@@ -374,7 +878,54 @@
    "t1": 62.97,
    "frame_t": 60.34,
    "moves": "The loop runs three times, each cycle readable (word joins, threads redraw, new point): the sentence writes itself on, \"town before dawn\", and a trail of points on the sphere grows, the newest brightest. A short hold on the writing sentence before the chatbot line.",
-   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:25"
+   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:25",
+   "keepout": [
+    [
+     0.375,
+     0.0,
+     0.875,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     0.875,
+     0.4
+    ],
+    [
+     0.5,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.5,
+     0.6,
+     0.75,
+     0.8
+    ],
+    [
+     0.5,
+     0.8,
+     0.625,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.446,
+     0.399,
+     0.619
+    ],
+    [
+     0.02,
+     0.655,
+     0.394,
+     0.827
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p13.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 14,
@@ -393,7 +944,72 @@
    "t1": 70.18,
    "frame_t": 66.58,
    "moves": "Back at the surface: the gold guess point, and a little way off the real next word (fields), ringed in white. One amber flick pulls the guess toward the real word (the knobs); then, separately, the small sentence's threads re-thicken (the directions).",
-   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:26"
+   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:26",
+   "keepout": [
+    [
+     0.0,
+     0.0,
+     0.375,
+     0.2
+    ],
+    [
+     0.125,
+     0.2,
+     0.375,
+     0.4
+    ],
+    [
+     0.0,
+     0.4,
+     0.125,
+     0.6
+    ],
+    [
+     0.75,
+     0.4,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.125,
+     0.8
+    ],
+    [
+     0.75,
+     0.6,
+     1.0,
+     0.8
+    ],
+    [
+     0.0,
+     0.8,
+     0.375,
+     1.0
+    ],
+    [
+     0.75,
+     0.8,
+     1.0,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.441,
+     0.03,
+     0.868,
+     0.202
+    ],
+    [
+     0.207,
+     0.557,
+     0.625,
+     0.793
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p14.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 15,
@@ -410,7 +1026,48 @@
    "t1": 76.02,
    "frame_t": 73.1,
    "moves": "Streams of unreadable text chains pour across the top; on the sphere below, many gold guesses sit beside their white real words, the gaps shrinking from pair to pair.",
-   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:27"
+   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:27",
+   "keepout": [
+    [
+     0.0,
+     0.0,
+     0.625,
+     0.2
+    ],
+    [
+     0.25,
+     0.2,
+     0.625,
+     0.4
+    ],
+    [
+     0.25,
+     0.4,
+     0.625,
+     0.6
+    ],
+    [
+     0.125,
+     0.6,
+     0.875,
+     0.8
+    ],
+    [
+     0.125,
+     0.8,
+     0.875,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.738,
+     0.099,
+     0.984,
+     0.418
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p15.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 16,
@@ -429,7 +1086,30 @@
    "t1": 83.23,
    "frame_t": 79.62,
    "moves": "One continuous pull-back: the sentence as built so far (\"…flooded the town before dawn\", each word with its own small arrow) shrinks to a small bright row in the middle of a sea of text chains in every depth. No labels.",
-   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:28"
+   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:28",
+   "keepout": [
+    [
+     0.25,
+     0.4,
+     0.875,
+     0.6
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.496,
+     0.03,
+     0.914,
+     0.202
+    ],
+    [
+     0.207,
+     0.655,
+     0.636,
+     0.806
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p16.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 17,
@@ -448,7 +1128,54 @@
    "t1": 87.31,
    "frame_t": 85.27,
    "moves": "The whole sphere, dense with points: room for all of it. Twelve thousand is spoken only (Unit 8 lettered it; this is a recall).",
-   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:29"
+   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:29",
+   "keepout": [
+    [
+     0.375,
+     0.0,
+     0.75,
+     0.2
+    ],
+    [
+     0.375,
+     0.2,
+     0.75,
+     0.4
+    ],
+    [
+     0.125,
+     0.4,
+     0.875,
+     0.6
+    ],
+    [
+     0.125,
+     0.6,
+     0.875,
+     0.8
+    ],
+    [
+     0.25,
+     0.8,
+     0.75,
+     1.0
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.02,
+     0.03,
+     0.26,
+     0.202
+    ],
+    [
+     0.762,
+     0.03,
+     0.993,
+     0.265
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p17.jpg, balloon_boxes masked out (panels_v1.json)"
   },
   {
    "panel": 18,
@@ -467,8 +1194,68 @@
    "t1": 93.15,
    "frame_t": 90.23,
    "moves": "The two bank sentences from Unit 12, one above the other; each bank arrow turns cleanly into its own family, the river bank into the water family, then (0.5 s later) the cash bank into the money family. Boundary out to Unit 14, no end card.",
-   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:30"
+   "src": "units/unit-13/TRANSCRIPT_LOCKED.md:30",
+   "keepout": [
+    [
+     0.375,
+     0.0,
+     0.5,
+     0.2
+    ],
+    [
+     0.75,
+     0.0,
+     0.875,
+     0.2
+    ],
+    [
+     0.0,
+     0.2,
+     0.25,
+     0.4
+    ],
+    [
+     0.75,
+     0.2,
+     0.875,
+     0.4
+    ],
+    [
+     0.125,
+     0.4,
+     0.25,
+     0.6
+    ],
+    [
+     0.0,
+     0.6,
+     0.25,
+     0.8
+    ],
+    [
+     0.75,
+     0.6,
+     1.0,
+     0.8
+    ]
+   ],
+   "balloon_boxes": [
+    [
+     0.277,
+     0.349,
+     0.719,
+     0.522
+    ],
+    [
+     0.285,
+     0.738,
+     0.723,
+     0.911
+    ]
+   ],
+   "keepout_src": "keepouts_v1.py: content-mask boxes from panels_v1/p18.jpg, balloon_boxes masked out (panels_v1.json)"
   }
  ],
- "total_s": 93.1
+ "total_s": 93.1,
+ "keepout_method": "content boxes balloons must not cover, measured by keepouts_v1.py from panels_v1 lettered balloon placement; 0 overlaps with balloon_boxes"
 }
