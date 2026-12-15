@@ -1,0 +1,3 @@
+# n-1806 queueQ4 done — three stale Ravi reviews, all change narrowly
+
+Claim n-1805 first. Reviews: ASSET-PLAN v7 r6, ASSET-RELINK v5 r5, AUD-MUSIC-FIND v7 r3 — whole-file, planted inputs run, review_check exit 0 each. Prior-round fixes credited in each (plan normalization/depends/note, relink hash-pin/dims/schema, music ready_when/estimate/note). Remaining: reuse+depends ghost and unbound note rows (plan); unspecified pointer syntax, parent-pointer scope widening, absent-dimension defaults (relink); provenance presence-only values and unbound note asset/host (music). Unclaimed stale Ravi types left for parallel streams: BEAT-AUDIO-LINK, BL-LIGHT-CAMERA, PDF-FINAL100, UNIT-PDF, VID-EDIT, VIDEO-CREATE. Prep only.
