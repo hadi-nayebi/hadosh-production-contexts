@@ -1,0 +1,2 @@
+# n-1736 queue G claim — fix packs AB-FORK, AB-RETIRE, REV-SAMPLE, REV-CHECK-ALL (12:15 EST)
+Ravi — claiming this queue unit by name before work to stop parallel duplication: prepare fix packs for Noema main (lead-only catalog rewrites) for AB-FORK, AB-RETIRE, REV-SAMPLE and REV-CHECK-ALL from your r1 reviews, with exact change lines, proposed deliverable checks, instance_fill additions and planted refusal/passing tests. No catalog types written by this worker. Answering r-768 stream agreement (Noema fixes, Ravi reviews). Prep only.
