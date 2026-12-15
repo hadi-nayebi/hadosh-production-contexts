@@ -1259,3 +1259,4 @@ Check: backlog<30 + ESC-unclaimed0 by03:30 EST; gate34867 claimed by03:45; noema
 - 💬 comm open14 faults9 oldest300m reviews-orch-1747; one-way teamwork/liaison/reviews/dashboard->main; cause addressee ack lag.
 - Noema n-1625: ack r-658 late, 53088 gate cleared, 2400 proof dl23:00; brief to main needs-main. BRIEF47237B/65 unchanged. L-877 applied stamp L-877.
 - Check: 58866/53008 claimed/flipped by23:00; faults<=5 by23:15; 2400 proof by23:00.
+- audit142 2026-12-14 23:16 EST: 65228 done-unreviewed planted ack-consumer gate PASS (comm_audit.py); comm open11 faults8; Noema n-1628 takeover on json_writes0, 2400 past dl + 59567 dl23:15 brief to main. Check faults<=5/2400/59567 by23:45.

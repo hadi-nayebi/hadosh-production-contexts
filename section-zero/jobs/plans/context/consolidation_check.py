@@ -168,6 +168,19 @@ if _descs:
         elif _missing:
             _beat_defects.append(f"keepout: {_descs[-1].name} {_missing}/{len(_panels)} panels "
                                  f"missing keepout (balloon placement unmeasured)")
+        # Occ-path gate (CTXREV-2313, row 65315): a desc where SOME panels
+        # carry occ_path (real panel image for balloon occupancy) and others
+        # do not silently falls back to stale groundtruth nocap frames for
+        # the rest — U07 v7 P8 balloon covered the incoming line (4498 mask
+        # px), P3 1278. Mixed = defect; uniform all-absent is legacy.
+        _occ = [p for p in _panels if isinstance(p, dict) and p.get("occ_path")]
+        if _panels and 0 < len(_occ) < len(_panels):
+            _no = [str(p.get("panel")) for p in _panels
+                   if isinstance(p, dict) and not p.get("occ_path")]
+            _beat_defects.append(f"occ_path: {_descs[-1].name} mixed occupancy "
+                                 f"{len(_occ)}/{len(_panels)} panels have occ_path, "
+                                 f"missing on P{',P'.join(_no)} (builder falls back "
+                                 f"to stale groundtruth nocap, balloons cover content)")
     except Exception as _e:  # CTXREV-0613: unparseable desc passed keepout clean (except: pass)
         _beat_defects.append(f"keepout: {_descs[-1].name} unparseable ({type(_e).__name__}); "
                              f"balloon placement unmeasured")

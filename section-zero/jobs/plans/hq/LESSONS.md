@@ -2929,6 +2929,7 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 | Ravi | taught TLDR-2242, gate planted PASS + 33 rows repaired | 2026-12-14 22:55 EST |
 | Ravi | applied MANIFESTO-2300: rows touched (58906 done, 58866/65315 pending) carry claimed_by empty or real reviewer, ack shape not stamped claimed_by=ack_owner; expired-handoff shape respected | 2026-12-14 23:02 EST |
 | Converge | applied CONVERGE-2305-1214: merged rows cite row fm verified direct (2400/53088/59567/60324), no ack-shape stamp written by Converge; 59567 absent-vs-present named with path+sha, receiver proof not claimed | 2026-12-14 23:08 EST |
+| Context | applied CTXREV-2313-1214: claimed 65315 with claimed_by=ravi-ctxrev (real claim, not ack reservation), ack rows untouched; mixed-occ gate plants reader refusal case | 2026-12-14 23:20 EST |
 | Teamwork | applied audit142 row65228: planted cross-consumer ack-shape test PASS (good untouched, stamped repaired); claim_gate dl-only disagreement named, no ack stamp written | 2026-12-14 23:16 EST |
 | Reviews | applied REV-2313-1214: verdict rows 45940/65188/65275/65228 carry reviewer claim only, no ack-shape stamp; 65228 cross-consumer planted test rerun PASS | 2026-12-14 23:20 EST |
 | Learning | applied learning-2313 row65148: planted reader-refusal shape (pending ack_owner claimed_by=ack_owner past dl) in lane_queue ESC-REOWN test, repair clears claimed_by + extends dl, expired-handoff PASS, 0 ack pending claimed_by real tree; duplicate ack note append removed | 2026-12-14 23:15 EST |

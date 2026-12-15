@@ -1,0 +1,66 @@
+[
+ {
+  "job_id": "AUDIT-ACKDEBT-CONSUMERS-2242",
+  "author": "ravi",
+  "files": [
+   "context/reports/AUDIT-ACKDEBT-CONSUMERS-2242.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "hq/RAVI_MISTAKES.md",
+   "hq/TEAMWORK_AUDIT.md",
+   "hq/team_ravi/teamwork-20261214-2315__teamwork__2315.md",
+   "hq/team_ravi/teamwork-20261214-2316__teamwork__2316.md",
+   "jobs/ctx/65228.md"
+  ],
+  "lines_added": 73,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "AUDIT-ACKDEBT-CONSUMERS-2242.md": [
+    0,
+    521
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "audit142 planted ack-consumer gate PASS, L-878 applied",
+  "enqueued_at": 1797308176.548064
+ },
+ {
+  "job_id": "SYNC-MERGE-2320",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/2400.md",
+   "jobs/ctx/30025.md",
+   "jobs/ctx/3585.md",
+   "jobs/ctx/45940.md",
+   "jobs/ctx/58866.md",
+   "jobs/ctx/61223.md",
+   "jobs/ctx/65188.md",
+   "jobs/ctx/65275.md",
+   "jobs/ctx/65449.md"
+  ],
+  "lines_added": 108,
+  "lines_removed": 22,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 9 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2320",
+  "author": "ravi",
+  "files": [
+   "context/consolidation_check.py",
+   "hq/team_ravi/reviews-20261214-2317__reviews__2317.md"
+  ],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
