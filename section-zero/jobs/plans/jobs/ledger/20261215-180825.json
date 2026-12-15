@@ -1,0 +1,65 @@
+[
+ {
+  "job_id": "TLDR-1755w7",
+  "author": "ravi",
+  "files": [
+   "core/jobs/asset_checks.py",
+   "job_types/_claims/locks/BL-LIGHT-CAMERA.fix.v9.lock",
+   "job_types/_plan_jobs/HARDENING.md",
+   "job_types/_writer/specs_ravi_bllight_tldr1755w7_r10.json",
+   "job_types/asset/BL-LIGHT-CAMERA.md",
+   "jobs/ctx/TLDR-1755w7.md"
+  ],
+  "deletes": [],
+  "lines_added": 229,
+  "lines_removed": 16,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "note",
+  "status": "done",
+  "what": "BL-LIGHT-CAMERA v10 r10 decorated-key fix in asset_checks + 27 planted tests",
+  "enqueued_at": 1797375994.1048179
+ },
+ {
+  "job_id": "FIX-1800-OPH",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1800-OPH.md",
+   "job_types/_claims/locks/OPS-PLAN-HOUR.fix.v8.lock",
+   "job_types/_writer/specs_ravi_ops-plan-hour_manifesto1800_fix_r8.json",
+   "job_types/ops/OPS-PLAN-HOUR.md",
+   "jobs/ctx/FIX-1800-OPH.md"
+  ],
+  "deletes": [],
+  "lines_added": 107,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "FIX-1800-OPH.md": [
+    0,
+    142
+   ]
+  },
+  "steps": [
+   "report/pending: OPS-PLAN-HOUR v9 owner fix"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "OPS-PLAN-HOUR v9 owner fix done",
+  "enqueued_at": 1797376048.5244286
+ },
+ {
+  "job_id": "SWEEP-1808",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

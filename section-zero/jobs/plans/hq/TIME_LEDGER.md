@@ -1073,3 +1073,43 @@ Wall clock 546.0 min · main active 239.9 min · 227 turns.
 Spiral 4.2 min; top: Misc / github 2.8 min, Job-type catalog / deep review (plan-first critical path) 1.4 min, Noema channel (Drive/git/email/approval cards) 0.0 min.
 Biggest sinks: CATALOG · delivery: sz-tldr-5min 97.7 min; CATALOG · Job-type catalog / deep review (plan-first critical path) 39.6 min; REPORTING · delivery: sz-noema-liaison 16.2 min.
 Worker minutes (parallel, not main time): none.
+
+### Last hour (manifesto 2026-12-15 18:05) — 2026-12-15 17:05 – 18:05 EST
+
+Wall clock 60.0 min · main active 10.3 min · 15 turns.
+
+| Category | min | % of wall clock | % of active |
+|---|---:|---:|---:|
+| CATALOG | 10.3 | 17.1 | 100.0 |
+| FILM | 0.0 | 0.0 | 0.0 |
+| SYSTEM | 0.0 | 0.0 | 0.0 |
+| SUPERVISE | 0.0 | 0.0 | 0.0 |
+| COMMS-PLUMBING | 0.0 | 0.0 | 0.0 |
+| REPORTING | 0.0 | 0.0 | 0.0 |
+| SIDE-QUEST | 0.0 | 0.0 | 0.0 |
+| SPIRAL | 0.0 | 0.0 | 0.0 |
+| IDLE | 49.7 | 82.9 | — |
+
+Spiral 0.0 min; top: none.
+Biggest sinks: CATALOG · Job-type catalog / deep review (plan-first critical path) 10.3 min.
+Worker minutes (parallel, not main time): none.
+
+### Day (manifesto 2026-12-15 18:05) — 2026-12-15 08:00 – 18:05 EST
+
+Wall clock 605.0 min · main active 250.2 min · 242 turns.
+
+| Category | min | % of wall clock | % of active |
+|---|---:|---:|---:|
+| CATALOG | 147.5 | 24.4 | 59.0 |
+| FILM | 17.1 | 2.8 | 6.9 |
+| SYSTEM | 2.6 | 0.4 | 1.0 |
+| SUPERVISE | 12.4 | 2.0 | 4.9 |
+| COMMS-PLUMBING | 6.6 | 1.1 | 2.6 |
+| REPORTING | 37.0 | 6.1 | 14.8 |
+| SIDE-QUEST | 22.8 | 3.8 | 9.1 |
+| SPIRAL | 4.2 | 0.7 | 1.7 |
+| IDLE | 354.8 | 58.6 | — |
+
+Spiral 4.2 min; top: Misc / github 2.8 min, Job-type catalog / deep review (plan-first critical path) 1.4 min, Noema channel (Drive/git/email/approval cards) 0.0 min.
+Biggest sinks: CATALOG · delivery: sz-tldr-5min 97.7 min; CATALOG · Job-type catalog / deep review (plan-first critical path) 49.9 min; REPORTING · delivery: sz-noema-liaison 16.2 min.
+Worker minutes (parallel, not main time): none.

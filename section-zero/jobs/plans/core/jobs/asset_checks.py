@@ -598,19 +598,20 @@ def _vals(path):
 # evaded the r6 parser. Keys fold case, hyphens and spaces to underscores.
 _KEY_NAME = r"[A-Za-z_][\w-]*(?: [A-Za-z_][\w-]*)*"
 _KEY_PREFIX = (r"^\s*(?:>\s*)*(?:#{1,6}\s+)?"
-               r"(?:[-*+]\s+(?:\[[ xX]\]\s+)?|\d+[.)]\s+|\[[ xX]\]\s+)?\s*")
+               r"(?:[-*+]\s+(?:\[[ xX]\]\s+)?|\d+[.)]\s+|\[[ xX]\]\s+)?\s*"
+               r"(?:\?\s+)?")  # BL-LIGHT-CAMERA r10: YAML explicit "? score: 10"
 _KEY_LINE = re.compile(
     _KEY_PREFIX +
-    r"(?:\*\*|__|~~|\*|_|\`|\"|')?(" + _KEY_NAME + r")(?:\*\*|__|~~|\*|_|\`|\"|')?\s*[:=\uff1a]\s*(.*?)\s*$")
+    r"(?:\*\*|__|~~|``|\*|_|\`|\"|')?(" + _KEY_NAME + r")(?:\*\*|__|~~|``|\*|_|\`|\"|')?\s*[:=\uff1a]\s*(.*?)\s*$")
 _KEY_LINE_BOLD_SEP = re.compile(
     _KEY_PREFIX +
     r"(?:\*\*|__)(" + _KEY_NAME + r")\s*[:=\uff1a]\s*(?:\*\*|__)\s*(.*?)\s*$")
 _KEY_LINE_TABLE = re.compile(
-    r"^\s*(?:>\s*)*\|\s*(?:\*\*|__|~~|\*|_|\`|\"|')?(" + _KEY_NAME +
-    r")(?:\*\*|__|~~|\*|_|\`|\"|')?\s*\|\s*(.*?)\s*\|?\s*$")
+    r"^\s*(?:>\s*)*\|\s*(?:\*\*|__|~~|``|\*|_|\`|\"|')?(" + _KEY_NAME +
+    r")(?:\*\*|__|~~|``|\*|_|\`|\"|')?\s*\|\s*(.*?)\s*\|?\s*$")
 _KEY_LINE_TABLE_BARE = re.compile(
-    r"^\s*(?:\*\*|__|~~|\*|_|\`|\"|')?(" + _KEY_NAME +
-    r")(?:\*\*|__|~~|\*|_|\`|\"|')?\s*\|\s*(.*?)\s*\|\s*$")
+    r"^\s*(?:\*\*|__|~~|``|\*|_|\`|\"|')?(" + _KEY_NAME +
+    r")(?:\*\*|__|~~|``|\*|_|\`|\"|')?\s*\|\s*(.*?)\s*\|\s*$")
 
 def _fold_text(s):
     # AD-HOC r10: FAILED spelled with a zero-width joiner, fullwidth
@@ -636,7 +637,25 @@ def _key_lines(path):
     status FAILED line and an indented duplicate target all passed the
     column-0 lowercase parser). Returns [(key_casefold, raw_key, value)]."""
     out = []
-    for line in open(path, encoding="utf-8"):
+    lines = open(path, encoding="utf-8").read().splitlines()
+    for i, raw_line in enumerate(lines):
+        # BL-LIGHT-CAMERA r10: zero-width key spellings, HTML tags around
+        # a key (<b>score</b>:) and markdown link keys ([score](url):,
+        # [score][ref]:) passed every record/note scan. Fold unicode,
+        # drop tags, unwrap links before matching.
+        line = _fold_text(raw_line)
+        line = re.sub(r"</?[A-Za-z][^>]*>", "", line)
+        line = re.sub(r"!?\[([^\]]+)\](?:\([^)]*\)|\[[^\]]*\])", r"\1", line)
+        # YAML explicit key split over two lines: "? score" / ": 10".
+        em = re.match(_KEY_PREFIX + r"(?:\*\*|__|~~|``|\*|_|\`|\"|')?("
+                      + _KEY_NAME + r")(?:\*\*|__|~~|``|\*|_|\`|\"|')?\s*$", line)
+        if em and "?" in line.split(em.group(1))[0]:
+            nxt = lines[i + 1] if i + 1 < len(lines) else ""
+            vm = re.match(r"^\s*:\s*(.*?)\s*$", _fold_text(nxt))
+            if vm:
+                out.append((_fold_key(em.group(1)), em.group(1),
+                            vm.group(1).strip().strip("*").strip().strip("\"'").strip()))
+                continue
         m = (_KEY_LINE.match(line) or _KEY_LINE_BOLD_SEP.match(line)
              or _KEY_LINE_TABLE.match(line) or _KEY_LINE_TABLE_BARE.match(line))
         if m and not re.fullmatch(r"[-: ]+", m.group(2) or ""):
@@ -649,7 +668,7 @@ def _key_lines(path):
         # {...} flow mapping on the line as a key line too.
         if "{" in line:
             for pm in re.finditer(
-                    r"[{,]\s*[\"']?([A-Za-z_][\w-]*)[\"']?\s*[:=]\s*([^,}]*)",
+                    r"[{,]\s*[\"']?([A-Za-z_][\w-]*)[\"']?\s*[:=]\s*([^,}{]*)",  # r10: nested {inner:{score}} recurses
                     line[line.index("{"):]):
                 out.append((_fold_key(pm.group(1)), pm.group(1),
                             pm.group(2).strip().strip("*").strip().strip("\"'").strip()))
@@ -1376,6 +1395,14 @@ def note(path, instance, keys, words=None, equal=None, source_host_from=None, fi
                    r"isn't|wasn't|aren't|weren't|hasn't|haven't|didn't|"
                    r"doesn't|don't|cannot|can't|unable)\b[^:]*?\b"
                    + positive[4:])
+        # ASSET-PLAN r14 (prior r13-3): negation trailing the positive
+        # word ("DONE? no plan absent entirely") sealed on the
+        # positive-word scan; a questioned positive answered no/not,
+        # or a positive claimed beside "absent", is a failure report.
+        trailing_negated = (r"(?i)\b(?:" + positive[7:-3] +
+                            r")\b\s*\?\s*(?:absolutely\s+)?(?:no|not|never)\b"
+                            r"|\b(?:" + positive[7:-3] +
+                            r")\b[^:]*?\babsent\b")
         embedded = r"(?i)\b(verdict|gaps?|score_cap|ssim|asset_id|status|lifecycle|sha|instance)\s*[:=]"
         for folded, raw, val in _key_lines(path):
             # REV-ROW r5 / SCHEMA-DIAGNOSE r4: honest verdict values
@@ -1399,7 +1426,7 @@ def note(path, instance, keys, words=None, equal=None, source_host_from=None, fi
                 val = _fold_text(val).replace("\u2019", "'").replace("\u2018", "'")
                 if folded == "result" and re.search(embedded, val):
                     return False, f"note {raw} {val!r} embeds a bound key"
-                if re.search(fail_re, val) or re.search(negated, val):
+                if re.search(fail_re, val) or re.search(negated, val) or re.search(trailing_negated, val):
                     return False, f"note {raw} {val!r} reports failure on a submit note"
                 if not re.search(positive, val):
                     return False, f"note {raw} {val!r} is not a positive outcome line"
@@ -1813,6 +1840,29 @@ def selftest_adhoc_r9(t, d):
                [("result", 3), ("next", 3)], no_failed=True,
                exact_keys=True)[0],
       "r10: FAILED next line refused --no-failed (AD-HOC r10)")
+    # ASSET-PLAN r14 (prior r13-2/r13-3): zero-width/link rows, result
+    # and instance lines beside the bound honest note, and a negated
+    # positive whose negation trails it, all sealed.
+    _plan_note = "instance: I1\nrows: 2\nresult: plan written ok\n"
+    open(submit, "w").write(_plan_note)
+    t(note(submit, "I1", ["rows", "result"], [("result", 3)],
+           no_failed=True)[0],
+      "r14: honest asset-plan note accepted (ASSET-PLAN r14)")
+    for _extra in ("ro\u200bws: 999\n", "\u200brows: 999\n",
+                   "result\u200b: FAILED nothing planned\n",
+                   "inst\u200bance: WRONG\n",
+                   "[rows](x): 999\n",
+                   "[result](x): FAILED nothing planned\n",
+                   "[instance](x): WRONG\n"):
+        open(submit, "w").write(_plan_note + _extra)
+        t(not note(submit, "I1", ["rows", "result"], [("result", 3)],
+                   no_failed=True)[0],
+          f"r14: zero-width/link note variant {_extra.strip()[:24]!r} refused (ASSET-PLAN r14)")
+    open(submit, "w").write(_plan_note.replace(
+        "plan written ok", "DONE? no plan absent entirely"))
+    t(not note(submit, "I1", ["rows", "result"], [("result", 3)],
+               no_failed=True)[0],
+      "r14: trailing-negated DONE? no refused --no-failed (ASSET-PLAN r14)")
     for _proof in ("FAILED exit three refused", "banana orange grape"):
         open(shape, "w").write(good_shape.replace(
             "adhoc proof exit 0 corrupted exit 3", _proof))
@@ -2677,6 +2727,42 @@ def selftest():
         open(_blnote, "w").write(_bln + extra)
         t(not note(_blnote, "I-1", ["asset", "result", "next"], **_blkw)[0],
           f"r9: note {label} refused (BL-LIGHT-CAMERA r9)")
+    # BL-LIGHT-CAMERA r10 plants: decorated score/duplicate lens and
+    # decorated status/result FAILED passed every record/note checker.
+    for extra, label in [("review: {inner: {score: 10}}\n", "nested flow {inner:{score}}"),
+                         ("| score | 10 |\n", "table score"),
+                         ("[score](http://x): 10\n", "link score"),
+                         ("_score_: 10\n", "underscore score"),
+                         ("sc\u200bore: 10\n", "zero-width score"),
+                         ("<b>score</b>: 10\n", "html score"),
+                         ("~~score~~: 10\n", "strikethrough score"),
+                         ("? score\n: 10\n", "explicit-question score"),
+                         ("``score``: 10\n", "double-code-span score"),
+                         ("| lens_mm | 999 |\n", "table lens_mm duplicate"),
+                         ("[lens_mm](http://x): 999\n", "link lens_mm duplicate"),
+                         ("_lens_mm_: 999\n", "underscore lens_mm duplicate"),
+                         ("lens\u200b_mm: 999\n", "zero-width lens_mm duplicate"),
+                         ("<b>lens_mm</b>: 999\n", "html lens_mm duplicate"),
+                         ("? lens_mm\n: 999\n", "explicit-question lens_mm duplicate")]:
+        open(_blrec, "w").write(_blhonest + extra)
+        t(_dup_key(_blrec) is not None
+          or _forbidden_key(_blrec, ["score", "critique"]) is not None,
+          f"r10: {label} refused in record scan (BL-LIGHT-CAMERA r10)")
+    for extra, label in [("| status | FAILED |\n", "table status FAILED"),
+                         ("[status](http://x): FAILED\n", "link status FAILED"),
+                         ("_status_: FAILED\n", "underscore status FAILED"),
+                         ("sta\u200btus: FAILED\n", "zero-width status FAILED"),
+                         ("<b>status</b>: FAILED\n", "html status FAILED"),
+                         ("~~status~~: FAILED\n", "strikethrough status FAILED"),
+                         ("? status\n: FAILED\n", "explicit-question status FAILED"),
+                         ("``status``: FAILED\n", "double-code-span status FAILED"),
+                         ("| score | 10 |\n", "table score in note"),
+                         ("[result](http://x): FAILED\n", "link result FAILED"),
+                         ("res\u200bult: FAILED\n", "zero-width result FAILED"),
+                         ("<b>result</b>: FAILED\n", "html result FAILED")]:
+        open(_blnote, "w").write(_bln + extra)
+        t(not note(_blnote, "I-1", ["asset", "result", "next"], **_blkw)[0],
+          f"r10: note {label} refused (BL-LIGHT-CAMERA r10)")
     selftest_fixd(t, d)
     selftest_adhoc_r9(t, d)
     # Ravi AUD-VOICE-TAKE r4: repeated --numeric / --pattern flags must all apply

@@ -3,7 +3,7 @@ type_id: OPS-PLAN-HOUR
 title: "Plan the next hour of instances from the approved day plan"
 group: ops
 subgroup: plan
-version: 8
+version: 9
 status: draft-for-review
 kind: atomic
 children: []
@@ -87,7 +87,7 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 5. Report + git stamp
 Subject: `<instance_id> hour planned`
-Trailers: `Job-Type: OPS-PLAN-HOUR@v8` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: OPS-PLAN-HOUR@v9` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.
