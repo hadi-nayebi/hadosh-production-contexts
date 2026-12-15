@@ -1,0 +1,101 @@
+[
+ {
+  "job_id": "DASH-TERM-2224",
+  "author": "ravi",
+  "files": [
+   "context/reports/DASH-TERM-2224.md",
+   "context/reports/FILM-U04-B048-DOT-LEGIBLE-R.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "DASH-TERM-2224.md": [
+    0,
+    749
+   ],
+   "FILM-U04-B048-DOT-LEGIBLE-R.md": [
+    0,
+    759
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "58398 dot fix rebuilt on staging b046 4f540 from local polish-src objects, frame 09800 dot 17.4px at 412, enqueued spool!=base; 64496+58398 done-unreviewed",
+  "enqueued_at": 1797308571.8705437
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-232300.json",
+   "jobs/ledger/stage-20261214-232801.json"
+  ],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "sync/done: staging batch ce03b14 ledger (1 jobs)"
+  ],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 507dd16 ledger (1 jobs)",
+  "enqueued_at": 1797308580.2837362
+ },
+ {
+  "job_id": "LAYER-B099-3",
+  "author": "ravi",
+  "files": [
+   "context/reports/LAYER-B099-3.md"
+  ],
+  "lines_added": 10,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "LAYER-B099-3.md": [
+    0,
+    515
+   ]
+  },
+  "steps": [],
+  "stage": "execute",
+  "status": "done-unreviewed",
+  "what": "B099 camera hold keys staged 1797308665800, done-unreviewed",
+  "enqueued_at": 1797308716.8011386
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-2243-1214",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/66230.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-14 23:57 EST",
+  "enqueued_at": 1797308874.0897756
+ },
+ {
+  "job_id": "SWEEP-2329",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-07/consolidation_v7.json",
+   "context/units/unit-07/fresh_check_v7_occ2313.md",
+   "hq/team_ravi/context-20261214-2325__context__2325.md"
+  ],
+  "lines_added": 41,
+  "lines_removed": 12,
+  "beat_bytes": {
+   "fresh_check_v7_occ2313.md": [
+    0,
+    2285
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

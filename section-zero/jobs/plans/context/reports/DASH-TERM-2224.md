@@ -1,0 +1,3 @@
+# DASH-TERM-2224 producer report 2026-12-14 23:21 EST
+STATS: row 64496; 58398 dot fix rebuilt on staging b046-050 blob 4f540de84480 found locally in polish-src git objects (no GitHub), 3-way merge clean, merged blob 7013483e0866; frame 09800 re-rendered work/58398/enq64496-out/09800.png dot 54x55 master centre (662,362), 17.4x17.7px at 412, single dot, no rectangle; stage enqueue 1797308505253-FILM-U04-B048-DOT-LEGIBLE-R, b046 spool 7013483e != base 4f540de8, unit-04 spool 3b88724e != base b11675fd; 53088 done eff-yes and 59567 parked needs-main per 23:01 note.
+CLAIMS: all three terminal rows flipped with measured evidence, no re-date; staging landing owed to writer next batch, live untouched. Owed: different-worker review of 58398/64496.

@@ -7,7 +7,7 @@
    "label": "Frames from our own player",
    "weight": 15,
    "done": 0.6,
-   "evidence": "v7 panels_v7off Blender renders in unit-07-storyboard-v7.pdf SHA 006c40bf 17pp; still Blender renders, no panel is a player frame (held 0.6)"
+   "evidence": "v7 panels_v7off Blender renders in unit-07-storyboard-v7.pdf SHA 2745c885 17pp (occ rebuild row65315); still Blender renders, no panel is a player frame (held 0.6)"
   },
   {
    "id": "words",
@@ -21,7 +21,7 @@
    "label": "Panels vs frames/transcript: 0 content, 0 look issues",
    "weight": 14,
    "done": 0.95,
-   "evidence": "fresh_check_v7.md row62162 producer-excluded 20 CONFIRMED/0 OFF vs desc_v7.json; held below 1.0: flat house props read as markers not 3D (P7 ~7.5/10 cheapness note) + row64974 measured P3/P8 balloons cover panel content (stale nocap occupancy fallback), occ_path+re-place owed next PDF build"
+   "evidence": "fresh_check_v7.md 20 CONFIRMED/0 OFF + fresh_check_v7_occ2313.md P3/P8 producer-excluded recheck after occ rebuild; balloon-over-content mask px inside rect P3 0/P8 0 (was P8 4258 boxes-rect / 4498 expanded); held below 1.0: flat house props read as markers not 3D (P7 ~7.5/10)"
   },
   {
    "id": "description",
@@ -49,7 +49,7 @@
    "label": "Final pages as a real comic collage",
    "weight": 10,
    "done": 0.9,
-   "evidence": "unit-07-storyboard-v7.pdf SHA 006c40bf 17pp, 20 panels lettered; not final collage layout, hand-font lettering owed (held 0.9)"
+   "evidence": "unit-07-storyboard-v7.pdf SHA 2745c885 17pp, 20 panels lettered, occ_path 20/20; not final collage layout, hand-font lettering owed (held 0.9)"
   },
   {
    "id": "noema",
@@ -76,22 +76,20 @@
  "raw": 79.3,
  "total": 79,
  "score": 79,
- "gate": "v7 recount row 65188 CTX-U07-V7-RECOUNT-2242 2026-12-14 23:13 EST: raw 79.3 capped 79 unstamped on unit-07-storyboard-v7.pdf SHA 006c40bf; pdfscore.py 7 rerun: raw 79.3 score 79.0 label held<=79 fresh 'unverified (no fresh_status json with sha)' narration false stamped false; desc_v7 keepout restored 20/20 (row64974); Hadi look owed before any 80 stamp; no stamp/99/MATCH claim",
+ "gate": "v7 occ recount row66143 CTXREV-2313-1214 2026-12-14 23:24 EST: raw 79.3 capped 79 unstamped on unit-07-storyboard-v7.pdf SHA 2745c885 (was 006c40bf); pdfscore.py 7: raw 79.3 score 79.0 held<=79 fresh unverified narration false stamped false; desc_v7 occ_path 20/20 + keepout 20/20, consolidation_check 0 defects; P3/P8 balloon mask 0/0; Hadi look owed before any 80 stamp; no stamp/99/MATCH claim",
  "cap79": true,
  "eta_final_est": "staging 3D rebuild + row 10628 takes, Noema, Hadi 1% (est.)",
- "cover_note": "Transcript LOCKED · 20 panels CONFIRMED fresh_check_v7 · keepout 20/20 restored · REF cells ok76/mismatch2 of 78 · capped 79, no stamp, Hadi look owed",
+ "cover_note": "Transcript LOCKED · 20 panels CONFIRMED fresh_check_v7 · keepout 20/20 · occ_path 20/20, P3/P8 balloons clear · REF ok76/mismatch2 of 78 · capped 79, no stamp, Hadi look owed",
  "left": [
-  "Hadi look / 80 stamp decision on v7 PDF SHA 006c40bf",
+  "Hadi look / 80 stamp decision on v7 PDF SHA 2745c885",
   "Player/staging frames (panels are Blender renders, not player frames)",
-  "P3/P8 occ_path + balloon re-place next PDF build (row64974 finding: balloons cover content)",
   "v7 visual narration (only VISUAL_NARRATION_v4 exists; pdfscore narration:false); fresh_status json with sha (pdfscore fresh unverified)",
   "Noema cross-check (absent); locked-take clock; final collage hand-font lettering; Hadi approval"
  ],
- "changes_title": "What changed in v7 recount (row 65188, after row 64927 recount + row 64974 keepout restore)",
+ "changes_title": "What changed in v7 occ rebuild (row65315 + recount row66143)",
  "changes": [
-  "desc_v7 keepout restored 20/20 panels (row64974 done/reviewed, 567 boxes, consolidation_check 0 defects v7) — removed from left/evidence; no done-value rise: fresh_check held 0.95 (flat-prop look + P3/P8 balloon-cover finding), description held 0.9 (proposed times, no v7 narration)",
-  "pdfscore.py 7 rerun 2026-12-14 23:13 EST quoted from tool: raw 79.3 score 79.0 label held<=79, fresh unverified (no fresh_status json with sha), narration false, stamped false, caps: visuals not stamped + no VISUAL_NARRATION for v7",
-  "All other items held: frames Blender-not-player 0.6, clock no locked take 0.6, words 1.0, comic 0.9, collage 0.9, noema 0, transcript 1.0, approval 0",
-  "Score unchanged raw 79.3 capped 79 unstamped; no 80 stamp claimed, Hadi look owed"
+  "desc_v7 occ_path set for P5/P8/P12/P13/P14/P16-P20 (was 10/20, stale nocap fallback); PDF rebuilt 17pp SHA 006c40bf->2745c885, P8 balloon top-left clear of incoming line, balloon mask px P3 0/P8 0 inside rect (P9 6/P14 18 named, near-zero)",
+  "consolidation_check mixed-occ_path gate added (planted PASS; U04 8/18 row66063 + U05 26/53 row66103 named); unit-07 0 defects",
+  "Score unchanged raw 79.3 capped 79 unstamped (pdfscore narration false, fresh unverified); no done-value rise, Hadi look owed"
  ]
 }

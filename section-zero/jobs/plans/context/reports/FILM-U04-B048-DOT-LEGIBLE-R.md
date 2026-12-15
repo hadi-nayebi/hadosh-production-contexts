@@ -1,0 +1,3 @@
+# FILM-U04-B048-DOT-LEGIBLE-R producer report 2026-12-14 23:21 EST
+STATS: row 58398; b048-dot end scale 2.2->5.2 x/y end 627/347->608.8/328.8, b048-screen-void opacity 0.92->1.0 full at 316.463 end pose x-90/y-270/scale7.6, rebuilt on staging b046 4f540de8 (local polish-src objects) merged blob 7013483e0866; frame 09800 work/58398/enq64496-out/09800.png byte-identical to prior fixed frame, dot 54x55 master, 17.4x17.7px at 412 (>=16), contrast 14.5:1, single dot, no rectangle, score 7/10; enqueue 1797308505253-FILM-U04-B048-DOT-LEGIBLE-R spool!=base both files.
+CLAIMS: check met at screen-fill; push-in frame 09780 void edges and left sliver remain known limits from 23:00 report. Owed: staging writer landing + different-worker review; live untouched.
