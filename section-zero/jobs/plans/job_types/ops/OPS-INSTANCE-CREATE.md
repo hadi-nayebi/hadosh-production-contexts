@@ -26,6 +26,7 @@ film_or_system: system
 skills_to_load: []
 standards_groups: []
 instance_fill: [objective, source, scope, target_files, target_paths]
+info_flow: "system->ops"
 git_schema:
   claim: {commits: [job_file], trailers: [Job-Type, Category]}
   blocked: {commits: [job_file, inbox_file], requires: [held_on, blocker_owner]}
