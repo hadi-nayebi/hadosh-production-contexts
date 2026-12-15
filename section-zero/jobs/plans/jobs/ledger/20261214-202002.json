@@ -1,0 +1,90 @@
+[
+ {
+  "job_id": "FILM-U05-B049-PRINTS-RECALL",
+  "author": "ravi",
+  "files": [
+   "context/reports/FILM-U04-PICTURE-B040-B042-R.md",
+   "context/reports/FILM-U05-B049-PRINTS-RECALL.md",
+   "context/reports/FILM-U05-B050-SPEED-AXIS.md",
+   "context/reports/FILM-U05-B051-ORBIT.md",
+   "context/reports/FILM-U05-B052-SWING-ROOM.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md",
+   "jobs/ctx/53008.md",
+   "jobs/ctx/53088.md",
+   "jobs/ctx/57001.md",
+   "jobs/ctx/59393.md"
+  ],
+  "lines_added": 80,
+  "lines_removed": 8,
+  "beat_bytes": {
+   "FILM-U04-PICTURE-B040-B042-R.md": [
+    0,
+    315
+   ],
+   "FILM-U05-B049-PRINTS-RECALL.md": [
+    0,
+    343
+   ],
+   "FILM-U05-B050-SPEED-AXIS.md": [
+    0,
+    295
+   ],
+   "FILM-U05-B051-ORBIT.md": [
+    0,
+    285
+   ],
+   "FILM-U05-B052-SWING-ROOM.md": [
+    0,
+    304
+   ]
+  },
+  "steps": [
+   "?/done: ESC1930 U5 B049-B052 layers landed + 57001 frame-block fix row 59393",
+   "?/done-unreviewed: TLDR-1942: 5 rows review-visible + producer reports, slot hold repointed, L-863"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797295342.9953723
+ },
+ {
+  "job_id": "SYNC-MERGE-2020",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/3285.md",
+   "jobs/ctx/3392.md",
+   "jobs/ctx/53729.md",
+   "jobs/ctx/57535.md",
+   "jobs/ctx/59273.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2020",
+  "author": "ravi",
+  "files": [
+   "context/COMPLETENESS.json",
+   "context/noema_next.py",
+   "context/noema_sync.py",
+   "hq/RAVI_MISTAKES.md",
+   "hq/TEAMWORK_AUDIT.md",
+   "hq/team_ravi/reviews-20261214-2016__reviews__2016.md",
+   "hq/team_ravi/teamwork-20261214-2016-2__teamwork__2016.md",
+   "hq/team_ravi/teamwork-20261214-2016__teamwork__2016.md"
+  ],
+  "lines_added": 76,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 8 drifted text files"
+ }
+]

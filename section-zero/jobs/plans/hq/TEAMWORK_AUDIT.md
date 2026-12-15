@@ -1224,3 +1224,12 @@ Check: backlog<30 + ESC-unclaimed0 by03:30 EST; gate34867 claimed by03:45; noema
 - BRIEF 47237B/65 unchanged. L-864 taught stamp L-864 (L-863 triple race renumbered) (L-861/862 applied). Gate row60084 minted claimable learning.
 - Fix check audit134: faults<=5 NOT (10), 58786 claimed EFFECTIVE, 41451 done EFFECTIVE.
 - Check: faults<=5 + addressee acks by20:15; 59273 claimed next run; 60084 claimed by20:47; 59233 verdict.
+
+## Audit136 · 2026-12-14 20:16 EST
+- 🔨 59273 TLDR-1935-NOEMA-QUEUE done-unreviewed: noema_next lane_fill + noema_sync label; NOEMA_NEXT 0->12 head 51965/3285/3392 = lane_queue = nudge, self-test PASS. queue claimed1/finished1/left0.
+- Lanes claimable/done1h 20:15: context1/8 learning0/5 reviews0/1 noema55/2 teamwork1/2 dispatcher30/21 main11/7. Noema FLOOD, reviews/learning STARVE; backlog11 fin43 rev32 slope+16.9 NORMAL (NUMBERS20:14).
+- 💬 comm open18 faults11 oldest269m dash-flag-1544-3/dash-promo; one-way liaison/teamwork/reviews/tldr/dashboard->main, dashboard->dispatcher; cause addressee-ack lag, consumer 58786 eff-yes faults13->11.
+- Noema n-1607 answered r-660, r-661 migration reconciled 20:13; done1h1/10 takeover on json_writes0; brief to main (provisioning gate + claim order + film q B062).
+- BRIEF 47237B unchanged. L-868 taught stamp L-868 (L-865/866/867 applied/not-relevant: consumer, fm==body, time-split n/a).
+- Fix check audit135: faults<=5 NOT (11), 59273 done EFFECTIVE, 60084 claimed EFFECTIVE, 59233 done EFFECTIVE.
+- Check: faults<=5+acks by20:45; 59273 verdict; NOEMA_NEXT head==lane_queue head next TLDR; 60084 verdict by20:47.

@@ -4,8 +4,9 @@
   noema_next.py        -> writes plans/hq/NOEMA_NEXT.md (regenerated every TLDR run) and prints a summary line
 
 Order: GAPCLOSE first (while not paused, see GAPCLOSE_PAUSED_R431), then by tier T0..T4, then oldest row.
-Only status pending, owner noema (lane:noema rows owned by ravi/unclaimed earn her no flip credit and are
-never listed), no .claim lock. Frozen B041-B048 rows are excluded except the 53 Unit 4 release rows in
+Owner:noema pending rows first; if fewer than 12 survive, fill from lane_queue claimable('noema')
+(TLDR-1935-NOEMA-QUEUE 59273: one queue definition) labelled 'lane, no flip credit' — never an empty
+NOEMA_NEXT beside a non-empty lane queue. No .claim lock. Frozen B041-B048 rows are excluded except the 53 Unit 4 release rows in
 context/units/unit-04/APPLY_WAVE.md; external NEEDS-* rows are excluded. Each row names the playbook it
 runs under. Also prints her done-last-hour / owned and the pending split ravi/noema, for the TLDR
 '🧑‍🏫 Noema:' line. `--self-test` runs the planted exclusion test (ESC-NEXT-FILTER-1000).
@@ -186,6 +187,18 @@ def takeover_counts(rows, now):
     return len(credited), rev_yes, rev_total
 
 
+def lane_fill(cand, claimable_rows, limit=12):
+    """59273: fill owner:noema candidates from lane_queue claimable('noema') head,
+    deduped by row, each fill labelled lane/no-flip-credit. Pure for planted test."""
+    out=list(cand); seen={str(r.get('row')) for r in out}
+    for r in claimable_rows:
+        if len(out)>=limit: break
+        if str(r.get('row')) in seen: continue
+        seen.add(str(r.get('row')))
+        out.append({**r,'owner_label':f"{r.get('owner') or '?'} (lane, no flip credit)"})
+    return out
+
+
 def self_test():
     base = {'owner': 'noema', 'family': 'C', 'beat': 'B050', 'row': '99999', 'id': 'CTX-C-B050'}
     cases = [
@@ -239,6 +252,12 @@ def self_test():
         passed = got == want
         ok &= passed
         print(f"{'PASS' if passed else 'FAIL'} planted R60 {name}: got={got} want={want}")
+    fill=lane_fill([], [{'row':'51965','id':'LAYER-B062-2R','owner':'ravi'},{'row':'3285','id':'LAYER-B068-3','owner':'ravi'}])
+    fill2=lane_fill([{'row':'51965','id':'X','owner':'noema'}], [{'row':'51965','id':'LAYER-B062-2R','owner':'ravi'},{'row':'3392','id':'LAYER-B082d-2','owner':'ravi'}])
+    for name,got,want in [('lane fill empty cand -> lane head labelled', [r['row'] for r in fill], ['51965','3285']),
+                          ('lane fill label no flip credit', fill[0].get('owner_label'), 'ravi (lane, no flip credit)'),
+                          ('lane fill dedupes owner row', [r['row'] for r in fill2], ['51965','3392'])]:
+        passed=got==want; ok&=passed; print(f"{'PASS' if passed else 'FAIL'} planted 59273 {name}: got={got!r} want={want!r}")
     print('SELF-TEST', 'PASS' if ok else 'FAIL')
     return 0 if ok else 1
 _GATE = os.path.expanduser('~/workspace/goals/section-zero-polish-through-language-space/hidden_files/dispatcher/JSON_COMPARTMENTS_GATE')
@@ -361,6 +380,13 @@ def main():
     # zero owner-noema flip credit (1640/6183/39611 flipped done owner:ravi, bar stayed 0/0), so
     # owner:noema rows sort FIRST; lane-only rows fill only after them and are labelled by owner.
     cand.sort(key=lambda r: (r['owner'] != 'noema', r['family'] != 'GAPCLOSE', r['tier'] or 'T9', int(r['row']) if (r['row'] or '').isdigit() else 999999))
+    # 59273 one queue definition: same head lane_queue/noema_sync name, labelled.
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import lane_queue as _lq
+        cand = lane_fill(cand, _lq.claimable('noema'), limit=12)
+    except Exception:
+        pass  # owner-only list stands; never invent rows
     dry = '--dry-run' in sys.argv
     # ALLOC-1600 (Hadi 2026-12-13 16:00): no JSON-timing row is minted or reserved while the
     # JSON-COMPARTMENTS gate is on (goal hidden_files/dispatcher/JSON_COMPARTMENTS_GATE).
@@ -381,7 +407,7 @@ def main():
         pb = playbook(r['family'], r['id'])
         if res and r is res:
             pb = "reserved slot: the row's own body; land JSON via plans/stage_inbox/<JOB-ID>/ (how-to plans/hq/lane_templates/NOEMA_STAGE_INBOX.md)"
-        L.append(f"| {i} | {r['row']} | {r['id']} | {r['beat']} | {r.get('tier','')} | {r.get('owner','')} | {pb} |")
+        L.append(f"| {i} | {r['row']} | {r['id']} | {r['beat']} | {r.get('tier','')} | {r.get('owner_label') or r.get('owner','')} | {pb} |")
     if not dry: open(P + 'hq/NOEMA_NEXT.md', 'w').write('\n'.join(L) + '\n')
     if not dry: open(P + 'hq/NOEMA_NEXT.md', 'a').write('')
     print(f'RESERVED: {res["row"]} {res["id"]} {res["beat"]} ({act})' if res else f'RESERVED: none ({act})')

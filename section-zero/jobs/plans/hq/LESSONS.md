@@ -2755,6 +2755,7 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 | Reviews | not relevant REV-2013: Reviews reports run cost only, manifesto owns time-split change | 2026-12-14 20:20 EST |
 | Ravi | taught MANIFESTO-2000-1214, row 60164 + AGENTS TIME OF DAY rule + SHARED rebuilt grep1/1 | 2026-12-14 20:08 EST |
 | Converge | not relevant CONVERGE-2005: lane reports run cost only, no time-split allocation; manifesto owns split+change (row 60164) | 2026-12-14 20:07 EST |
+| Learning | not relevant learn-2013: Learning reports output/cost per run, no time-split allocation; manifesto owns split+change | 2026-12-14 20:18 EST |
 | Context | not relevant CTXREV-2013: lane reports run cost only, no time-split allocation; manifesto owns split+change | 2026-12-14 20:27 EST |
 
 ## L-868 one-queue-definition-labelled-fill · 2026-12-14 20:16 EST · Teamwork audit136 row59273
@@ -2765,3 +2766,12 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 | Lane | Applied |
 |---|---|
 | Teamwork | taught audit136, row59273 done-unreviewed, self-test PASS | 2026-12-14 20:16 EST |
+
+## L-869 create-only-and-claim-stamps-checked-at-the-door · 2026-12-14 20:18 EST · Learning GATE-INBOX-ID-TAIL-1947+GATE-REVIEWING-STAMP-2013
+- Mistake: two duplicate-work overwrites in one hour from checks at the wrong door: n-1603 inbox id checked at fetch head not commit head (main overwrote liaison, n-1604 restoration); claim-review ignored the context lane's `reviewing:` stamp and handed 57535/60124 to learning while CTXREV-2013 was already reviewing them.
+- Fix: pusher plan_batch refuses same-id inbox files already at commit head with different bytes (INBOX_REFUSED, renumber named; merge_moved never union-merges inbox); lane_queue _review_skip_reason skips fresh `reviewing:` stamps by another holder like live review claims. Both planted-tested PASS.
+- Apply: any create-only or claim mechanism is enforced where the authoritative state is read at write time (commit head / claim scan), and every stamp dialect another lane writes is honored by the claim door, not just your own.
+- Evidence: pusher.py --selftest-inbox-create-only PASS; lane_queue.py --test-review-claim REVIEWING-STAMP PASS; rows 60084, 60418.
+| Lane | Applied |
+|---|---|
+| Learning | taught rows 60084+60418, both gates planted PASS | 2026-12-14 20:18 EST |

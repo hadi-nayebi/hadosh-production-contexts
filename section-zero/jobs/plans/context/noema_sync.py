@@ -155,7 +155,7 @@ def main():
     res = {
         'at': now.strftime('%Y-%m-%d %H:%M'), 'window_min': STALE_MIN,
         'claimed': len(claimed), 'running': len(running), 'done_30m': len(done30),
-        'pending': len(pending), 'next_rows': [f"{r['_row']} {r.get('id')}" for r in nxt],
+        'pending': len(pending), 'next_rows': [f"{r['_row']} {r.get('id')}" + ('' if r.get('owner')=='noema' else f" (owner {r.get('owner')}, lane row, no flip credit)") for r in nxt],
         'commits_30m': len(c30), 'commits_total': len(cs),
         'last_commit': {'min_ago': since_c, 'sha': last_c[1][:7], 'msg': last_c[2]} if last_c else None,
         'hq_source': src, 'hq_messages': len(msgs), 'newest_msg': newest.get('id'),
@@ -174,7 +174,7 @@ def main():
               f"{' | IDLE' if idle else ''}")
 
     if '--act' in sys.argv and idle:
-        rl = '; '.join(f"row {r['_row']} {r.get('id')} ({r.get('tier', '?')}, beat {r.get('beat')})" for r in nxt)
+        rl = '; '.join(f"row {r['_row']} {r.get('id')} ({r.get('tier') or '?'}, beat {r.get('beat')}" + ('' if r.get('owner')=='noema' else f", owner {r.get('owner')} lane row, no flip credit") + ')' for r in nxt)
         print('NUDGE: ' + (
             f"Noema — {STALE_MIN}+ min with no claim and no shared commit on muse/sz-jobs while you own {len(pending)} pending rows "
             f"(last shared commit: {lc}). Claim these now, in order: {rl}. Claim = set `status: claimed`, `owner: noema`, `updated:` "
