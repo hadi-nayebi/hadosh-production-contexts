@@ -15962,5 +15962,10 @@
   "sfx_approved": [
    "camera-shutter"
   ]
+ },
+ "words": {
+  "$include": [
+   "section-zero/b051-055.json#/words"
+  ]
  }
 }

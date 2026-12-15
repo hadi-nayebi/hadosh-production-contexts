@@ -3550,5 +3550,130 @@
    },
    "why": "LAYER-B055-2: copy of spaces.b052 points/camera for B055 main assets; origin renamed o055 and held fixed at the receded state [0,540,0] (no keys, recession already done in B052), 13 tip points unchanged, plus tip-average [71.5,0,-14.87] = mean of the 13 tips (the middle/average arrow, ARC-7 boatness)."
   }
+ },
+ "words": {
+  "_note": "CAPTION-HOLD-B052-1 row 18812: spec.words for live.js captions(); B052.1 take has a 3.000021s silent hold in-take 0.750104-3.750125 (film 363.241233-366.241254 on staging head 9f34097, clip 362.491129-372.456962), so length-spread captions put 'Keep' at 363.450802, 2.79s before speech. Times below = word-length spread per speech segment (Look closer. / rest), absolute film seconds: re-derive if B052.1 or any earlier beat is re-timed.",
+  "B052.1": [
+   {
+    "word": "Look",
+    "t": 362.491129,
+    "end": 362.779631
+   },
+   {
+    "word": "closer.",
+    "t": 362.779631,
+    "end": 363.241233
+   },
+   {
+    "word": "Keep",
+    "t": 366.241254,
+    "end": 366.495996
+   },
+   {
+    "word": "the",
+    "t": 366.495996,
+    "end": 366.69979
+   },
+   {
+    "word": "tips",
+    "t": 366.69979,
+    "end": 366.954532
+   },
+   {
+    "word": "where",
+    "t": 366.954532,
+    "end": 367.260223
+   },
+   {
+    "word": "they",
+    "t": 367.260223,
+    "end": 367.514965
+   },
+   {
+    "word": "are,",
+    "t": 367.514965,
+    "end": 367.769707
+   },
+   {
+    "word": "and",
+    "t": 367.769707,
+    "end": 367.9735
+   },
+   {
+    "word": "follow",
+    "t": 367.9735,
+    "end": 368.330139
+   },
+   {
+    "word": "the",
+    "t": 368.330139,
+    "end": 368.533933
+   },
+   {
+    "word": "arrows",
+    "t": 368.533933,
+    "end": 368.890572
+   },
+   {
+    "word": "back.",
+    "t": 368.890572,
+    "end": 369.196263
+   },
+   {
+    "word": "They",
+    "t": 369.196263,
+    "end": 369.451005
+   },
+   {
+    "word": "don't",
+    "t": 369.451005,
+    "end": 369.756695
+   },
+   {
+    "word": "start",
+    "t": 369.756695,
+    "end": 370.062386
+   },
+   {
+    "word": "here.",
+    "t": 370.062386,
+    "end": 370.368077
+   },
+   {
+    "word": "Their",
+    "t": 370.368077,
+    "end": 370.673767
+   },
+   {
+    "word": "origin",
+    "t": 370.673767,
+    "end": 371.030406
+   },
+   {
+    "word": "is",
+    "t": 371.030406,
+    "end": 371.183251
+   },
+   {
+    "word": "much,",
+    "t": 371.183251,
+    "end": 371.488942
+   },
+   {
+    "word": "much",
+    "t": 371.488942,
+    "end": 371.743684
+   },
+   {
+    "word": "farther",
+    "t": 371.743684,
+    "end": 372.151271
+   },
+   {
+    "word": "away.",
+    "t": 372.151271,
+    "end": 372.456962
+   }
+  ]
  }
 }
