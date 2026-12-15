@@ -156,9 +156,14 @@ def dims(path, w, h, exact=False, frame_aspect=False):
     # negative image_min_px standard must refuse, never disable the proof.
     if not isinstance(w, int) or not isinstance(h, int) or w <= 0 or h <= 0:
         return False, f"minimum size {w}x{h} is not positive (zero/negative image_min_px refused)"
-    d = probe(path, "stream=width,height")
+    d = probe(path, "stream=width,height,sample_aspect_ratio")
     try:
         st = [x for x in d["streams"] if "width" in x][0]
+        # VID-EDIT queueR56: setsar=2 / 4/3 passed dims+segment-match; a
+        # non-square sample aspect stretches the displayed frame.
+        sar = str(st.get("sample_aspect_ratio") or "1:1")
+        if sar not in ("1:1", "N/A", "0:1"):
+            return False, f"sample aspect ratio {sar} != 1:1 (displayed frame stretched)"
         W, H = int(st["width"]), int(st["height"])
     except Exception:
         return False, f"unreadable size: {path}"
@@ -228,8 +233,22 @@ def edit_record(record, clip, source_dur=None, tol=0.15):
     # Noema VID-EDIT r2: in_s 5 out_s 1 crop banana ffmpeg_cmd
     # trust-me-not-run passed provenance + record-values.
     if not os.path.isfile(record): return False, f"missing {record}"
+    # VID-EDIT queueR56: strict was the one record checker without the
+    # folded duplicate scan (zero-width/?/link/html/decorated/flow/table
+    # in_s duplicates passed) and accepted extra approved/speed/verdict/
+    # reviewer/timing and status/result FAILED lines. Exact known key
+    # set via the shared folded parser; source_sha optional here because
+    # provenance + record-sha-full bind it in the same deliverable set.
+    dup = _dup_key(record)
+    if dup: return False, f"duplicate key: {dup}"
+    allowed = {"source_sha", "in_s", "out_s", "crop", "scale", "ffmpeg_cmd"}
+    extra = [raw for folded, raw, _v in _key_lines(record) if folded not in allowed]
+    if extra:
+        return False, f"edit record extra key {extra[0]!r} outside exact key set {sorted(allowed)}"
+    fail = _failure_line(record)
+    if fail: return False, f"record {fail[0]} {fail[1]!r} reports failure"
     vals = {}
-    for line in open(record, encoding="utf-8"):
+    for line in open(record, encoding="utf-8-sig"):
         m = re.match(r"^([A-Za-z_][\w]*):\s*(.*?)\s*$", line)
         if m:
             if m.group(1) in vals: return False, f"duplicate key: {m.group(1)}"
@@ -416,7 +435,7 @@ def content(path, min_std, samples=1, require_opaque=False):
 
 def record_sha(record, key, path):
     vals = {}
-    for line in open(record, encoding="utf-8"):
+    for line in open(record, encoding="utf-8-sig"):
         m = re.match(r"^([A-Za-z_][\w]*):\s*(.*?)\s*$", line)
         if m: vals[m.group(1)] = m.group(2).strip('"\'')
     if not os.path.isfile(path): return False, f"missing {path}"
@@ -453,7 +472,7 @@ def provenance(path, keys, licences=None, track=None, forbid=None):
     dup = _dup_key(path)
     if dup: return False, f"duplicate key: {dup}"
     vals = {}
-    for line in open(path, encoding="utf-8"):
+    for line in open(path, encoding="utf-8-sig"):
         m = re.match(r"^([A-Za-z_][\w]*):\s*(.*?)\s*$", line)
         if m:
             if m.group(1) in vals: return False, f"duplicate key: {m.group(1)}"
@@ -462,6 +481,12 @@ def provenance(path, keys, licences=None, track=None, forbid=None):
     # provenance; --forbid names keys that must not appear at all.
     bad = _forbidden_key(path, forbid or [])
     if bad: return False, f"forbidden key in record: {bad} (score lives in the reviewer verdict file)"
+    # VID-EDIT queueR56: extra approved/verdict/reviewer/speed/timing
+    # lines beside the required keys passed; an unbound claim/timing key
+    # (not named in --require) refuses. Arbitrary extra keys still need
+    # an exact-key-set flag in the type command (HARDENING remainder).
+    claim = _unbound_claim_key(path, keys)
+    if claim: return False, f"unbound claim/timing key in record: {claim}"
     # IMG-GENERATE r10: verdict: FAILED / lifecycle: FAILED beside honest
     # provenance lines sealed; a failure line refuses in any key form.
     for folded, raw, val in _key_lines(path):
@@ -557,8 +582,16 @@ def record_values(path, numeric=None, patterns=None, forbid=None):
     if dup: return False, f"duplicate key: {dup}"
     bad = _forbidden_key(path, forbid or [])
     if bad: return False, f"forbidden key in record: {bad} (score lives in the reviewer verdict file)"
+    # VID-EDIT queueR56: status/result FAILED and extra approved/speed/
+    # verdict/reviewer/timing passed record-values (provenance refused
+    # FAILED); same refusal here, claim keys unbound by the invocation.
+    fail = _failure_line(path)
+    if fail: return False, f"record {fail[0]} {fail[1]!r} reports failure"
+    claim = _unbound_claim_key(path, [k for k, _lo, _hi in (numeric or [])] +
+                               [k for k, _p in (patterns or [])])
+    if claim: return False, f"unbound claim/timing key in record: {claim}"
     vals = {}
-    for line in open(path, encoding="utf-8"):
+    for line in open(path, encoding="utf-8-sig"):
         m = re.match(r"^([A-Za-z_][\w]*):\s*(.*?)\s*$", line)
         if m:
             if m.group(1) in vals: return False, f"duplicate key: {m.group(1)}"
@@ -587,7 +620,7 @@ def record_values(path, numeric=None, patterns=None, forbid=None):
 
 def _vals(path):
     vals = {}
-    for line in open(path, encoding="utf-8"):
+    for line in open(path, encoding="utf-8-sig"):
         m = re.match(r"^([A-Za-z_][\w]*):\s*(.*?)\s*$", line)
         if m: vals[m.group(1)] = m.group(2).strip().strip('"\'').strip()
     return vals
@@ -637,7 +670,7 @@ def _key_lines(path):
     status FAILED line and an indented duplicate target all passed the
     column-0 lowercase parser). Returns [(key_casefold, raw_key, value)]."""
     out = []
-    lines = open(path, encoding="utf-8").read().splitlines()
+    lines = open(path, encoding="utf-8-sig").read().splitlines()
     for i, raw_line in enumerate(lines):
         # BL-LIGHT-CAMERA r10: zero-width key spellings, HTML tags around
         # a key (<b>score</b>:) and markdown link keys ([score](url):,
@@ -695,13 +728,35 @@ def _forbidden_key(path, keys):
         if folded in want: return raw
     return None
 
+def _failure_line(path):
+    # Shared FAILED refusal (provenance IMG-GENERATE r10 form) for every
+    # record checker: a failure value in an outcome-shaped key, any
+    # markdown/unicode spelling _key_lines folds.
+    for folded, raw, val in _key_lines(path):
+        if folded in ("verdict", "lifecycle", "status", "outcome", "result") and \
+                re.search(r"(?i)\b(failed|fail|failure|blocked)\b", _fold_text(val)):
+            return raw, val
+    return None
+
+def _unbound_claim_key(path, bound_keys):
+    # VID-EDIT queueR56: maker claim/timing keys the checker invocation
+    # does not bind (approved/verdict/reviewer*/speed/timing) refuse in
+    # provenance/record-values; a type that legitimately records one
+    # names it in --require/--numeric/--pattern and it is bound.
+    bound = {_fold_key(k) for k in (bound_keys or [])}
+    want = {"approved", "verdict", "reviewer", "reviewer_verdict",
+            "reviewer_run", "speed", "timing"} - bound
+    for folded, raw, _v in _key_lines(path):
+        if folded in want: return raw
+    return None
+
 def frontmatter_lifecycle(path):
     # Noema AUD-SFX-FIND r6: grep '^lifecycle: FAILED' took the FAILED branch
     # for lifecycle FAILEDXYZ and for a quoted body line, and missed a
     # two-space value. Print the exact front-matter lifecycle value; refuse
     # a missing/duplicate/malformed key so neither branch seals on a guess.
     if not os.path.isfile(path): return False, f"missing {path}"
-    lines = open(path, encoding="utf-8").read().splitlines()
+    lines = open(path, encoding="utf-8-sig").read().splitlines()
     if not lines or lines[0].strip() != "---":
         return False, f"no front matter at top of {path}"
     vals = []
@@ -772,7 +827,7 @@ def plan_row(record, plan_path, row, cite, producer, medium="image", content_wor
                            f"{plan_sha[:12]} (plan edited after mint)")
     dup = _dup_key(record)
     if dup: return False, f"duplicate key: {dup}"
-    text = open(record, encoding="utf-8").read()
+    text = open(record, encoding="utf-8-sig").read()
     for k in ("plan_row", "cite"):
         if len(re.findall(rf"^{k}:", text, re.M)) != 1:
             return False, f"{k}: present != 1 time in {record}"
@@ -790,7 +845,7 @@ def plan_row(record, plan_path, row, cite, producer, medium="image", content_wor
     try:
         # Noema IMG-GENERATE r8: duplicate assets/id keys (empty-then-good)
         # passed a non-strict load; duplicate keys at any level refuse.
-        plan = json.load(open(plan_path, encoding="utf-8"), object_pairs_hook=_strict)
+        plan = json.load(open(plan_path, encoding="utf-8-sig"), object_pairs_hook=_strict)
     except Exception as e:
         return False, f"plan {plan_path} unreadable/duplicate-key JSON: {e}"
     rows = plan.get("assets") if isinstance(plan, dict) else None
@@ -854,7 +909,7 @@ def prompt_derived(record, stable_path, content_words, stable_sha=None):
     if " ".join(v.get("content_words", "").split()) != cw:
         return False, (f"provenance content_words {v.get('content_words')!r} "
                        f"!= minted content_words {cw!r}")
-    stable = " ".join(open(stable_path, encoding="utf-8").read().split())
+    stable = " ".join(open(stable_path, encoding="utf-8-sig").read().split())
     if stable.count("{content_words}") != 1:
         return False, ("stable prompt must carry exactly one {content_words} "
                        f"slot, found {stable.count('{content_words}')}")
@@ -887,7 +942,7 @@ def candidates(path, n, chosen_source=None, chosen_source_from=None, no_chosen=F
     #             'chosen: <id> | source: <url> | fit: <reason>'          (exactly one)
     if not os.path.isfile(path): return False, f"missing {path}"
     rej, cho = [], []
-    for line in open(path, encoding="utf-8"):
+    for line in open(path, encoding="utf-8-sig"):
         m = re.match(r"^(candidate|chosen):\s*(\S+)\s*\|\s*source:\s*(\S+)\s*\|\s*(reject|fit):\s*(.+?)\s*$", line)
         if not m:
             # AUD-SFX-FIND r7: an indented second chosen line naming a
@@ -1137,6 +1192,20 @@ def _gray_crop(path, at, crop=None):
                         "-f", "image2", "-c:v", "png", "-"], capture_output=True)
     return r.stdout if r.returncode == 0 and r.stdout else None
 
+def _rgb_frame(path, at, crop=None):
+    vf = (f"crop={crop}," if crop and crop != "none" else "") + "scale=160:90,format=rgb24"
+    r = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{at:.3f}", "-i", path, "-vf", vf,
+                        "-frames:v", "1", "-f", "rawvideo", "-"], capture_output=True)
+    return r.stdout if r.returncode == 0 and r.stdout else None
+
+def _sar(path):
+    d = probe(path, "stream=codec_type,sample_aspect_ratio")
+    if d:
+        for st in d.get("streams", []):
+            if st.get("codec_type") == "video":
+                return str(st.get("sample_aspect_ratio") or "1:1")
+    return None
+
 def segment_match(source, clip, record, samples, min_v):
     # Noema VID-EDIT r4 d9: a 2x sped clip passed ssim at frame 0 only. Compare N points across
     # the clip with the source at in_s + same offset (crop applied), so speed or wrong segment fails.
@@ -1146,6 +1215,13 @@ def segment_match(source, clip, record, samples, min_v):
     d = probe(clip, "format=duration")
     try: dur = float(d["format"]["duration"])
     except Exception: return False, f"no clip duration: {clip}"
+    # VID-EDIT queueR56: setsar clips passed segment-match; SAR must be
+    # square on the clip and equal to the source's.
+    csar, ssar = _sar(clip), _sar(source)
+    if csar not in ("1:1", "N/A", "0:1", None):
+        return False, f"clip sample aspect ratio {csar} != 1:1 (displayed frame stretched)"
+    if ssar not in (None, "N/A") and csar not in (None, "N/A") and csar != ssar:
+        return False, f"clip sample aspect ratio {csar} != source {ssar}"
     worst = 1.0
     for k in range(samples):
         f = (k + 0.5) / samples; c = f * dur
@@ -1159,6 +1235,18 @@ def segment_match(source, clip, record, samples, min_v):
         if not m: return False, "ssim unreadable"
         s = float(m.group(1)); worst = min(worst, s)
         if s < min_v: return False, f"clip t={c:.2f}s vs source t={i + c:.2f}s ssim {s:.3f} < {min_v} (speed change or wrong segment)"
+        # VID-EDIT queueR56: gray SSIM passed grayscale / hue / saturation
+        # / brightness clips (ssim 0.91-0.996); the type allows in/out,
+        # crop and scale only. Colour proof: per-pixel RGB mean absolute
+        # difference at the same sampled points (honest re-encode ~2-3,
+        # planted colour changes 24-100 in the queueR56 shapes).
+        ra, rb = _rgb_frame(source, i + c, v.get("crop")), _rgb_frame(clip, c)
+        if ra is None or rb is None or len(ra) != len(rb):
+            return False, f"unreadable colour frame at {c:.2f}s"
+        mae = sum(abs(x - y) for x, y in zip(ra, rb)) / len(ra)
+        if mae > 8.0:
+            return False, (f"clip t={c:.2f}s vs source t={i + c:.2f}s colour MAE {mae:.1f} > 8 "
+                           f"(colour/brightness change; in/out, crop and scale only)")
     return True, f"{samples} points match source segment (worst ssim {worst:.3f})"
 
 def streams(path, nv, na, no):
@@ -1333,7 +1421,7 @@ def note(path, instance, keys, words=None, equal=None, source_host_from=None, fi
         if source_host_from is not None: allowed.add("source_host")
         if fit_from is not None: allowed.add("fit")
         key_lines = _key_lines(path)
-        raw_lines = [l for l in open(path, encoding="utf-8") if l.strip()]
+        raw_lines = [l for l in open(path, encoding="utf-8-sig") if l.strip()]
         if len(raw_lines) != len(key_lines):
             return False, "note carries a non-key line (exact key set refused)"
         extra = [raw for folded, raw, _v in key_lines if folded not in allowed]
@@ -1343,6 +1431,19 @@ def note(path, instance, keys, words=None, equal=None, source_host_from=None, fi
     # passed; --forbid names keys that must not appear (any case/indent).
     bad = _forbidden_key(path, forbid or [])
     if bad: return False, f"forbidden key in maker note: {bad} (reviewer step only)"
+    # VID-EDIT queueR56: status: FAILED / approved: true beside the bound
+    # result/next lines passed. An unbound outcome/claim key (not in
+    # --require/--equal) refuses; arbitrary extra keys and a negated
+    # result still need --exact-keys/--no-failed in the type command
+    # (HARDENING remainder; defaulting them would break prose notes).
+    bound = {_fold_key(k) for k in keys} | {_fold_key(k) for k, _v in (equal or [])}
+    for folded, raw, val in _key_lines(path):
+        if folded in bound: continue
+        if folded in ("status", "outcome", "verdict", "lifecycle", "state") and \
+                re.search(r"(?i)\b(failed|fail|failure|blocked)\b", _fold_text(val)):
+            return False, f"note {raw} {val!r} reports failure beside the bound result"
+        if folded in ("approved", "verdict", "reviewer", "reviewer_verdict", "reviewer_run"):
+            return False, f"unbound claim key in note: {raw}"
     v = _vals(path)
     if v.get("instance") != instance: return False, f"instance {v.get('instance')!r} != {instance!r}"
     for k in keys:
@@ -1689,6 +1790,57 @@ def selftest_fixd(t, d):
     t(not record_values(er, [("in_s", 0, 10), ("out_s", 0, 10)])[0], "r8: record-values out==in refused")
     open(er, "w").write("in_s: 4\nin_s: 5\nout_s: 7\n")
     t(not record_values(er, [("in_s", 0, 10), ("out_s", 0, 10)])[0], "r8: record-values duplicate in_s refused")
+    # VID-EDIT queueR56 hardening: strict exact key set / folded dups /
+    # FAILED, prov+vals unbound claim keys, colour+SAR, BOM/CRLF honest
+    honest_er = ("in_s: 4\nout_s: 7\ncrop: none\nscale: 640x360\n"
+                 "ffmpeg_cmd: ffmpeg -ss 4 -i src.mp4 -t 3 -vf scale=640:360 -an legit.mp4\n")
+    for extra, label in [("in\u200b_s: 9\n", "zero-width dup"), ("? in_s: 9\n", "explicit-YAML dup"),
+                         ("[in_s](x): 9\n", "link dup"), ("<b>in_s</b>: 9\n", "html dup"),
+                         ("**in_s**: 9\n", "decorated dup"), ("{in_s: 9}\n", "flow dup"),
+                         ("| in_s | 9 |\n", "table dup"), ("approved: false\n", "extra approved"),
+                         ("speed: 2\n", "extra speed"), ("verdict: pass\n", "extra verdict"),
+                         ("reviewer: maker\n", "extra reviewer"), ("timing: baked\n", "extra timing"),
+                         ("status: FAILED\n", "status FAILED"), ("result: FAILED\n", "result FAILED")]:
+        open(er, "w").write(honest_er + extra)
+        t(not edit_record_strict(er, legit, src, 10, 640, 360)[0], f"queueR56: strict {label} refused")
+    for extra, label in [("approved: false\n", "approved"), ("speed: 2\n", "speed"),
+                         ("verdict: pass\n", "verdict"), ("reviewer: maker\n", "reviewer"),
+                         ("timing: baked\n", "timing"), ("status: FAILED\n", "status FAILED"),
+                         ("result: FAILED\n", "result FAILED")]:
+        open(er, "w").write(honest_er + extra)
+        t(not provenance(er, ["in_s", "out_s", "scale", "ffmpeg_cmd"])[0],
+          f"queueR56: provenance extra {label} refused")
+        t(not record_values(er, [("in_s", 0, 10), ("out_s", 0, 10)],
+                            [("scale", r"^640x360$")])[0],
+          f"queueR56: record-values extra {label} refused")
+    open(er, "wb").write(b"\xef\xbb\xbf" + honest_er.encode())
+    t(edit_record_strict(er, legit, src, 10, 640, 360)[0], "queueR56: BOM honest record accepted strict")
+    t(provenance(er, ["in_s", "out_s", "scale", "ffmpeg_cmd"])[0], "queueR56: BOM honest record accepted provenance")
+    open(er, "wb").write(honest_er.replace("\n", "\r\n").encode())
+    t(edit_record_strict(er, legit, src, 10, 640, 360)[0], "queueR56: CRLF honest record accepted strict")
+    t(record_values(er, [("in_s", 0, 10), ("out_s", 0, 10)])[0], "queueR56: CRLF honest record accepted record-values")
+    open(er, "w").write(honest_er)
+    for vf, label in [("format=gray", "grayscale"), ("eq=brightness=0.15", "brightness"),
+                      ("hue=h=30", "hue"), ("hue=s=0.5", "saturation"),
+                      ("setsar=2", "setsar=2"), ("setsar=4/3", "setsar=4/3")]:
+        bad = os.path.join(d, "badcolour.mp4")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "4", "-i", src, "-t", "3",
+                        "-vf", vf, "-an", bad], check=True)
+        t(not segment_match(src, bad, er, 3, 0.85)[0], f"queueR56: segment-match {label} clip refused")
+        if label.startswith("setsar"):
+            t(not dims(bad, 640, 360, exact=True)[0], f"queueR56: dims {label} refused")
+    t(dims(legit, 640, 360, exact=True)[0], "queueR56: dims honest square-SAR clip accepted")
+    nt = os.path.join(d, "submit1812.md")
+    honest_nt = "instance: X-1\nresult: clip edited and submitted successfully\nnext: ASSET-REGISTER\n"
+    for extra, label in [("ne\u200bxt: OTHER\n", "zero-width dup next"), ("[next](x): OTHER\n", "link dup next"),
+                         ("<b>next</b>: OTHER\n", "html dup next"), ("status: FAILED\n", "status FAILED"),
+                         ("approved: true\n", "approved")]:
+        open(nt, "w").write(honest_nt + extra)
+        t(not note(nt, "X-1", ["result", "next"], [("result", 3)])[0], f"queueR56: note {label} refused")
+    open(nt, "wb").write(b"\xef\xbb\xbf" + honest_nt.encode())
+    t(note(nt, "X-1", ["result", "next"], [("result", 3)])[0], "queueR56: BOM honest note accepted")
+    open(nt, "wb").write(honest_nt.replace("\n", "\r\n").encode())
+    t(note(nt, "X-1", ["result", "next"], [("result", 3)])[0], "queueR56: CRLF honest note accepted")
     # Noema BL-LIGHT-CAMERA r4: light-record planted fails
     lr = os.path.join(d, "lc.yaml")
     open(lr, "w").write("camera: Camera\ncamera_pos: 1,0,5\ncamera_rot: 1.57,0,0\nlens_mm: 50\nlight_count: 2\nlight_types: sun,point\nlight_energies: 3,100\nrender_engine: CYCLES\nsamples: 128\ncolor_management: AgX\n")

@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "TLDR-1812d",
+  "author": "ravi",
+  "files": [
+   "core/jobs/container_checks.py",
+   "job_types/_claims/locks/VIDEO-CREATE.fix.v9.lock",
+   "job_types/_plan_jobs/HARDENING.md",
+   "jobs/ctx/TLDR-1812d.md"
+  ],
+  "deletes": [],
+  "lines_added": 197,
+  "lines_removed": 30,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "VIDEO-CREATE hardening script fixes (queueR56)",
+  "enqueued_at": 1797377252.8572
+ },
+ {
+  "job_id": "TLDR-1812c",
+  "author": "ravi",
+  "files": [
+   "core/jobs/asset_checks.py",
+   "job_types/_claims/locks/VID-EDIT.fix.v9.lock",
+   "job_types/_plan_jobs/HARDENING.md",
+   "jobs/ctx/TLDR-1812c.md"
+  ],
+  "deletes": [],
+  "lines_added": 179,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "VID-EDIT hardening script fixes (queueR56)",
+  "enqueued_at": 1797377290.7349074
+ },
+ {
+  "job_id": "SYNC-MERGE-1829",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/69147.md",
+   "jobs/ctx/69241.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ }
+]

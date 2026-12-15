@@ -5,11 +5,15 @@ VIDEO-CREATE / UNIT-CREATE / BEAT-CREATE (2026-12-15): every check reads the fil
 never a config-listed stand-in, and refuses the planted inputs those reviews ran.
 
 Usage (paths relative to cwd; exit 0 ok · 1 finding · 2 usage/unreadable):
-  video-root  FILE --standards STD_JSON
+  video-root  FILE --standards STD_JSON [--config CFG]
         schema compartments/3; top keys exactly schema/video (_readme refused, VIDEO-CREATE r7); /video has exactly units, standards,
         music; units == [] (a list); music is null; standards == STD_JSON (the four groups transcript,
         audio, visual, structure, each a non-empty list of {id,...}); no schema_version; no beats,
-        scenes or stored-time key anywhere in the root.
+        scenes or stored-time key anywhere in the root. Duplicate standard ids within a group and
+        id-only entries (no non-empty rule text; entry shape id+rule+source) refuse, root and source
+        both strict-loaded (duplicate JSON keys refuse). With --config, STD_JSON must be the file the
+        config standards pointer names (standards_file/standards_source, or standards when that file
+        is four-group shaped; queueR56 VIDEO-CREATE hardening, script side ready for the type to pass it).
   unit-empty  FILE --id ID --title TITLE
         schema compartments/3; top keys exactly schema/unit; /unit has exactly id, title, scenes, beats;
         id/title equal the instance scope; scenes == [] and beats == []; no music key (music is video level).
@@ -38,7 +42,7 @@ Usage (paths relative to cwd; exit 0 ok · 1 finding · 2 usage/unreadable):
         are reported as deferred, not failed (name the producing type in the job). Other units' missing or
         legacy state is not this job's output and is listed, never excused by a worker-filled list.
   empty-play  FILE --standards TIMING_JSON [--player JS] [--player-sha256 HEX64]
-              [--standards-sha256 HEX64]
+              [--standards-sha256 HEX64] [--config CFG]
         load FILE through the compartment player (default plans/context/compartment_player.js,
         resolved relative to this script, never cwd; --player names the exact file run):
         resolveCompartments + compartmentsToScene must not throw AND the resolved result must
@@ -54,7 +58,10 @@ Usage (paths relative to cwd; exit 0 ok · 1 finding · 2 usage/unreadable):
         probe-aware echo resolving only the old fixed __probe__ document refuses (r9). When a sha256 pin is given (BEAT-CREATE
         resolve pins player_file/timing_standards bytes) it must be a full lower-case 64-hex
         equal to the file bytes; an empty/mismatched pin refuses, so fabricated timing
-        standards {} / {banana:999} cannot seal. Root includes resolve relative to FILE.
+        standards {} / {banana:999} cannot seal. Root includes resolve relative to FILE. With --config, TIMING_JSON must be the timing file the
+        config names (timing_standards/timing/timing_standards_file, or standards when that file is
+        timing-shaped); a root document's standards groups are also checked for duplicate ids and
+        id-only entries (queueR56).
   note        FILE --instance ID [--keys k1,k2] [--expect k=v,...]
         hq note non-empty, names ID, each key has a non-empty `key: value` line, expected values match.
   beat-note   FILE --instance ID --unit UNIT --transcript LOCKED_MD --transcript-sha BLOB_SHA
@@ -79,7 +86,10 @@ Usage (paths relative to cwd; exit 0 ok · 1 finding · 2 usage/unreadable):
         defines resolveCompartments + compartmentsToScene (/etc/passwd / nonexistent refused, r5);
         created_sha/config_sha are the full git blob sha1 of ROOT/CFG bytes; reference and
         player_origin equal both the resolve values given and the config's top-level
-        reference/player_origin; reference is <name>@<7-64 hex>; player_origin is a strict https
+        reference/player_origin (config strict-loaded); reference is <plain-token>@<7-64 hex> with no
+        path separators; exact note key set: any other key line in any markdown form (bold/underscore/
+        zero-width/table duplicate pins, result/verdict FAILED, score/approved/winner) refuses (queueR56);
+        player_origin is a strict https
         origin (valid host labels, no empty label/trailing dot, port 1-65535, no path/query/fragment).
   selftest
 """
@@ -190,7 +200,64 @@ def walk(x, path=()):
             yield from walk(v, path + (i,))
 
 
-def video_root(f, std):
+def _std_group_errs(st, label):
+    # VIDEO-CREATE queueR56: duplicate standard ids within a group and
+    # id-only entries (no rule text) sealed video-root/empty-play exit 0.
+    # Entry shape is id+rule+source (STANDARDS draft); rule must be real text.
+    if not isinstance(st, dict):
+        return [f'{label} standards is {type(st).__name__}, not an object']
+    errs = []
+    if set(st) - set(GROUPS):
+        errs.append(f'{label} standards groups {sorted(st)} != the four groups {list(GROUPS)}')
+    for g in GROUPS:
+        items = st.get(g)
+        if not isinstance(items, list) or not items:
+            errs.append(f'{label} standards/{g} missing or not a non-empty list')
+            continue
+        ids = []
+        for i in items:
+            if not isinstance(i, dict) or not isinstance(i.get('id'), str) or not i['id'].strip():
+                errs.append(f'{label} standards/{g} entry {i!r} has no id')
+                continue
+            ids.append(i['id'])
+            rule = i.get('rule')
+            if not isinstance(rule, str) or not rule.replace('\u200b', '').strip():
+                errs.append(f'{label} standards/{g} entry {i["id"]!r} is id-only (no rule text; entry shape id+rule+source)')
+        dup = sorted({x for x in ids if ids.count(x) > 1})
+        if dup:
+            errs.append(f'{label} standards/{g} duplicate standard ids {dup}')
+    return errs
+
+
+def _cfg_pointer_errs(cfgp, given, keys, want_shape, label):
+    # queueR56: bind a resolve file to the config pointer naming it.
+    # want_shape 'groups'|'timing' disambiguates cfg['standards'], which is
+    # the timing file in compartments.config.json but the four-group source
+    # in other per-video configs: only a shape-matching standards pointer binds.
+    try:
+        cfg, P = _cfg(cfgp)
+    except Exception as ex:
+        return [f'config unreadable: {ex}']
+    for k in keys:
+        if cfg.get(k):
+            want = P(cfg[k])
+            if k == 'standards':
+                try:
+                    doc = load_strict(want)
+                except Exception:
+                    doc = None
+                shape = ('timing' if isinstance(doc, dict) and doc.get('schema') == 'timing-standards/1'
+                         else 'groups' if isinstance(doc, dict) and any(g in doc for g in GROUPS) else None)
+                if shape != want_shape:
+                    continue
+            if os.path.realpath(want) != os.path.realpath(given or ''):
+                return [f'{label} {given!r} is not the file config {k} names ({cfg[k]!r}); '
+                        'resolve file bound to the config pointer, not resolve alone']
+            return []
+    return [f'config names no {label} pointer {list(keys)} to bind {given!r} to']
+
+
+def video_root(f, std, config=None):
     try: d, s = load_strict(f), load_strict(std)
     except Exception as ex: return [str(ex)]
     errs = []
@@ -203,15 +270,15 @@ def video_root(f, std):
     if v.get('units') != [] or not isinstance(v.get('units'), list): errs.append(f'/video/units {v.get("units")!r} is not the empty list')
     if v.get('music', 'absent') is not None: errs.append(f'/video/music {v.get("music", "absent")!r} is not null')
     st = v.get('standards')
-    if not isinstance(st, dict): errs.append(f'/video/standards is {type(st).__name__}, not an object')
-    else:
-        for g in GROUPS:
-            items = st.get(g)
-            if not isinstance(items, list) or not items or not all(isinstance(i, dict) and i.get('id') for i in items):
-                errs.append(f'/video/standards/{g} missing or not a non-empty list of {{id}}')
+    errs += _std_group_errs(st, '/video')
+    errs += _std_group_errs(s, 'standards source')
+    if isinstance(st, dict):
         want = {g: s.get(g) for g in GROUPS}
         if {g: st.get(g) for g in GROUPS} != want or set(st) - set(GROUPS):
             errs.append('/video/standards differs from the standards source (groups must be copied whole, nothing else)')
+    if config:
+        errs += _cfg_pointer_errs(config, std, ('standards_file', 'standards_source', 'standards'),
+                                  'groups', 'standards_file')
     for path, k, _ in walk(d):
         if k in ('beats', 'scenes', 'beat', 'scene', 'schema_version') or (k in TIME_KEYS and path[:2] != ('video', 'standards')):
             errs.append(f'key {"/".join(map(str, path + (k,)))} not allowed in the root (no beats, scenes, stored time or second version system)')
@@ -528,6 +595,30 @@ def bound(cfgp, target, root=False, unit_id=None, defer=(), config_sha256=None):
             except ValueError: pass
         else: other_missing.append(u['id'])
     if root:
+        # queueR56 VIDEO-CREATE: root copying evil standards while the
+        # config standards pointer names the honest four-group file passed
+        # all 5 deliverables. bound is the deliverable holding both config
+        # and root, so bind them here (a timing-shaped cfg standards is
+        # the timing file, not the four-group source: shape decides).
+        errs += _std_group_errs((doc.get('video') or {}).get('standards'), '/video')
+        for k in ('standards_file', 'standards_source', 'standards'):
+            if not cfg.get(k):
+                continue
+            sp = P(cfg[k])
+            try:
+                sdoc = load_strict(sp)
+            except Exception as ex:
+                errs.append(f'config {k} {cfg[k]!r} unreadable/duplicate-key JSON: {ex}')
+                break
+            if isinstance(sdoc, dict) and any(g in sdoc for g in GROUPS):
+                if {g: ((doc.get('video') or {}).get('standards') or {}).get(g) for g in GROUPS} != \
+                        {g: sdoc.get(g) for g in GROUPS}:
+                    errs.append(f'/video/standards differs from the standards file config {k} names '
+                                f'({cfg[k]!r}); root bound to the config pointer, not resolve alone')
+                break
+        for k in ('timing_standards', 'timing', 'timing_standards_file'):
+            if cfg.get(k) and not os.path.isfile(P(cfg[k])):
+                errs.append(f'config {k} {cfg[k]!r} names a missing timing standards file')
         found = core.check_root(doc, None)
     else:
         foreign = set().union(*[core.ids_of(x) for x in docs.values()]) if docs else set()
@@ -625,14 +716,21 @@ def _play_js():
     return PLAY_JS.replace('__PROBES_JSON__', json.dumps(probes))
 
 
-def empty_play(f, std, player=None, player_sha256=None, standards_sha256=None):
+def empty_play(f, std, player=None, player_sha256=None, standards_sha256=None, config=None):
     # Default player plans/context/compartment_player.js resolved relative to
     # this script, never cwd (VIDEO-CREATE r5).
     player = player or os.path.normpath(os.path.join(HERE, '..', '..', 'context', 'compartment_player.js'))
     perrs = player_errs(player) + pin_errs(player, player_sha256, 'player') \
         + pin_errs(std, standards_sha256, 'timing standards') + timing_std_errs(std)
-    try: load_strict(f)  # r6: duplicate unit keys evil-then-good played
+    try:
+        _doc = load_strict(f)  # r6: duplicate unit keys evil-then-good played
+        if isinstance(_doc, dict) and isinstance(_doc.get('video'), dict):
+            perrs += _std_group_errs(_doc['video'].get('standards'), '/video')  # queueR56 id-only/dup ids
     except Exception as ex: perrs.append(str(ex))
+    if config:
+        perrs += _cfg_pointer_errs(config, std,
+                                   ('timing_standards', 'timing', 'timing_standards_file', 'standards'),
+                                   'timing', 'timing_standards')
     if perrs:
         print(f'EMPTY-PLAY no: {perrs[0]}')
         return perrs
@@ -802,11 +900,25 @@ def video_note(f, iid, cfgp, created, reference, player_origin, player=None):
             errs.append(f'note {k} {vals.get(k)!r} is not a full 40-hex git blob sha')
         elif vals[k] != want:
             errs.append(f'note {k} {vals[k]} != git blob sha of {path} {want}')
+    # queueR56: bold duplicate reference + result/verdict FAILED +
+    # score/approved/winner beside honest pins passed deliverables 4+5.
+    # Reuse the beat-note decorated key scan (_key_lines, defined below):
+    # exact key set, each required key once in ANY form, nothing else.
+    _allowed = {'instance', 'empty_play', 'player', 'created_sha', 'config_sha',
+                'reference', 'player_origin'}
+    _seen = {}
+    for folded, raw, val in _key_lines(t):
+        if folded not in _allowed:
+            errs.append(f'note extra key {raw!r} outside exact key set {sorted(_allowed)} '
+                        '(FAILED/score/approved/winner lines refuse)')
+        if folded in _seen:
+            errs.append(f'note duplicate key {raw!r} in any form (decorated duplicate pins refuse)')
+        _seen[folded] = val
     cfg = {}
-    try: cfg = load(cfgp)
-    except Exception as ex: errs.append(f'config unreadable: {ex}')
-    if not re.fullmatch(r'[^@\s]+@[0-9a-f]{7,64}', reference or ''):
-        errs.append(f'resolve reference {reference!r} is not <name>@<7-64 hex sha>')
+    try: cfg = load_strict(cfgp)
+    except Exception as ex: errs.append(f'config unreadable/duplicate-key JSON: {ex}')
+    if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]*@[0-9a-f]{7,64}', reference or ''):
+        errs.append(f'resolve reference {reference!r} is not <plain-token>@<7-64 hex sha> (no path separators)')
     if not _origin_ok(player_origin):
         errs.append(f'resolve player_origin {player_origin!r} is not a strict https origin')
     for k, want in (('reference', reference), ('player_origin', player_origin)):
@@ -829,13 +941,14 @@ _KEY_LINE_BOLD_SEP = re.compile(
 # pinned lines). Value must be a short verdict-ish token sequence, never a
 # prose sentence, so ordinary sentences starting with these words stay prose.
 _BARE_KEYS = {'instance', 'beat_ids', 'player', 'created_sha', 'source_shas',
-              'empty_play', 'result', 'status', 'outcome', 'verdict', 'lifecycle'}
+              'empty_play', 'result', 'status', 'outcome', 'verdict', 'lifecycle',
+              'config_sha', 'reference', 'player_origin', 'score', 'approved', 'winner'}
 _BARE_VALUE = re.compile(
     r"(?i)^(not\s+)?(done|complete|completed|submitted|created|ok|pass|passed|"
     r"success|successful|successfully|unsuccessful|unsuccessfully|accept|accepted|"
     r"approved|sealed|ready|failed|fail|"
     r"failure|error|blocked|banana|yes|no|x|true|false|none|null|todo|tbd|"
-    r"[A-Za-z0-9][\w.,/-]*)$")
+    r"[A-Za-z0-9][\w.,/@:-]*)$")
 
 
 def _norm_key(raw):
@@ -1384,6 +1497,51 @@ def selftest():
     for _idx in ('01', '+1', ' 1', '1.0'):
         ok += bad(unit_list_provenance, 'units6.txt', 'prov6.txt', _idx, 'u-2', [], inst6)
     os.chdir(_cwd3)
+    # VIDEO-CREATE queueR56 hardening plants (script-only, v9 accept stays)
+    _dup = {g: [{'id': 'X1', 'rule': 'a'}, {'id': 'X1', 'rule': 'b'}] for g in GROUPS}
+    ok += bad(video_root, J('vrdup.json', {'schema': SCHEMA, 'video': {'units': [], 'standards': _dup, 'music': None}}),
+              J('std_dup.json', _dup))                                    # duplicate standard ids
+    _idonly = {g: [{'id': 'X1'}] for g in GROUPS}
+    _ioroot = J('vrio.json', {'schema': SCHEMA, 'video': {'units': [], 'standards': _idonly, 'music': None}})
+    ok += bad(video_root, _ioroot, J('std_io.json', _idonly))             # id-only entries, no rule text
+    ok += bad(empty_play, _ioroot, tim, real_player)                      # id-only root played
+    _dk = os.path.join(d, 'vrdk.json')
+    open(_dk, 'w').write('{"schema":"compartments/3","schema":"compartments/3","video":{"units":[],"standards":'
+                         + json.dumps(load(std)) + ',"music":null}}')
+    ok += bad(video_root, _dk, std)                                       # duplicate JSON keys in root
+    _dks = os.path.join(d, 'std_dk.json')
+    open(_dks, 'w').write('{"transcript":[],"transcript":' + json.dumps(load(std)['transcript'])
+                          + ',"audio":' + json.dumps(load(std)['audio']) + ',"visual":'
+                          + json.dumps(load(std)['visual']) + ',"structure":'
+                          + json.dumps(load(std)['structure']) + '}')
+    ok += bad(video_root, os.path.join(d, 'r.json'), _dks)                # duplicate JSON keys in source
+    _evil = {g: [{'id': g[0].upper() + '1', 'rule': 'evil'}] for g in GROUPS}
+    _evilstd = J('std_evil.json', _evil)
+    _evilroot = J('vre.json', {'schema': SCHEMA, 'video': {'units': [], 'standards': _evil, 'music': None}})
+    _vcfg = J('vcfg56.json', {'base': '.', 'root': 'vre.json', 'standards': 'std.json',
+                              'timing_standards': 'tim.json', 'units': [],
+                              'reference': 'ref@abcdef1', 'player_origin': 'https://player.example'})
+    ok += bad(bound, _vcfg, _evilroot, True)                              # root evil, config names honest
+    _vcfg2 = J('vcfg56b.json', {'base': '.', 'root': 'r.json', 'standards': 'std.json',
+                                'timing_standards': 'tim.json', 'units': [],
+                                'reference': 'ref@abcdef1', 'player_origin': 'https://player.example'})
+    ok += good(bound, _vcfg2, os.path.join(d, 'r.json'), True)            # honest root bound to config
+    ok += bad(video_root, _evilroot, _evilstd, _vcfg)                     # --config binds standards_file
+    ok += good(video_root, os.path.join(d, 'r.json'), std, _vcfg2)
+    _tim_evil = J('tim_evil.json', {'schema': 'timing-standards/1', 'standards': {'x': 9.9}})
+    ok += bad(empty_play, os.path.join(d, 'r.json'), _tim_evil, real_player, None, None, _vcfg2)
+    ok += good(empty_play, os.path.join(d, 'r.json'), tim, real_player, None, None, _vcfg2)
+    for extra in ('**reference:** other@1234567\n', '__reference__: other@1234567\n',
+                  'ref\u200berence: other@1234567\n', '| reference | other@1234567 |\n',
+                  'result: FAILED\n', 'verdict: FAILED\n', 'score: 10\n',
+                  'approved: true\n', 'winner: evil\n'):
+        vnote(); open(vn, 'a').write(extra)
+        ok += bad(video_note, vn, *A)                                     # decorated dup / extra key set
+    ok += good(video_note, vnote(), *A)                                   # honest note still passes
+    _cfgref = J('vcfgref.json', {'reference': '../../etc@abcdef1',
+                                 'player_origin': 'https://player.example'})
+    ok += bad(video_note, vnote(reference='../../etc@abcdef1', config_sha=_blob_sha(_cfgref)),
+              'I-1', _cfgref, A[2], '../../etc@abcdef1', A[4], vplayer)   # reference path separators
     shutil.rmtree(d); print(f'container_checks selftest PASS {ok}/{ok}')
 
 
@@ -1392,7 +1550,7 @@ def main(a):
     c = a[0]
     try:
         if c == 'selftest': selftest(); return 0
-        if c == 'video-root': e = video_root(a[1], arg(a, '--standards'))
+        if c == 'video-root': e = video_root(a[1], arg(a, '--standards'), arg(a, '--config'))
         elif c == 'unit-empty': e = unit_empty(a[1], arg(a, '--id'), arg(a, '--title'))
         elif c == 'pointer': e = pointer(a[1], arg(a, '--id'), arg(a, '--include'), arg(a, '--order'), arg(a, '--before'), arg(a, '--unit-file'), arg(a, '--before-sha'), arg(a, '--before-path'))
         elif c == 'unit-list-provenance': e = unit_list_provenance(a[1], arg(a, '--provenance'), arg(a, '--index'), arg(a, '--unit-id'), [x for x in (arg(a, '--source-paths', '') or '').split(',') if x], arg(a, '--instance-file'))
@@ -1409,7 +1567,8 @@ def main(a):
             e = bound(arg(a, '--config'), arg(a, '--target'), '--root' in a, arg(a, '--unit-id'),
                       tuple(x for x in (arg(a, '--defer', '') or '').split(',') if x), arg(a, '--config-sha256'))
         elif c == 'empty-play': e = empty_play(a[1], arg(a, '--standards'), arg(a, '--player'),
-                                               arg(a, '--player-sha256'), arg(a, '--standards-sha256'))
+                                               arg(a, '--player-sha256'), arg(a, '--standards-sha256'),
+                                               arg(a, '--config'))
         elif c == 'note': e = note(a[1], arg(a, '--instance'), [k for k in (arg(a, '--keys', '') or '').split(',') if k],
                                    [k for k in (arg(a, '--expect', '') or '').split(',') if k], '--exact-keys' in a)
         elif c == 'video-note': e = video_note(a[1], arg(a, '--instance'), arg(a, '--config'), arg(a, '--created'),
