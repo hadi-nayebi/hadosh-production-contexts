@@ -23,7 +23,7 @@ Categories: 1 Transcript 1 · 2 Unit PDF 12 · 3 Audio 5 · 4 Assets 11 · 5 Aud
 ## 2. UNIT PDF (12 types) — first and most complete
 **Why this category exists:** the unit PDF is the visual story. It is the anchor that every asset, JSON value and review for that unit must match. Hadi's target: one unit, from locked transcript to stamp-ready, in about 1 hour of wall time. Segments run in parallel, pictures are generated comic/collage images (no production assets), and RAISE10 passes raise quality.
 
-**Flow (wall clock):** UNIT-PDF opens → PDF-SEGMENT (6) → for each segment in parallel: SEG-CONTEXT (7) → SEG-DRAFT (9) → PANEL-IMAGE ×n in parallel (4) → SEG-IMAGE wrap (6) → PDF-ASSEMBLE (8) → PDF-RAISE10 per segment in parallel, 1–2 rounds (9–18) → PDF-FRESH-CHECK (9). That is **≈60–70 min to stamp-ready**. Then PDF-STAMP80 with Hadi → PDF-APPLY per feedback item in parallel → PDF-FINAL100.
+**Flow (wall clock):** UNIT-PDF opens → PDF-SEGMENT (6) → for each segment in parallel: SEG-CONTEXT (7) → SEG-DRAFT (9) → PANEL-IMAGE ×n in parallel (4) → SEG-IMAGE wrap (6) → PDF-ASSEMBLE (8) → PDF-RAISE10 per segment in parallel, 1–2 rounds (9–18) → PDF-FRESH-CHECK (9). That is **≈60–70 min to stamp-ready** (Hadi 2026-12-15 00:15: 60–70 min accepted for the first units while every job stamps claimed_at/done_at; the 1-hour target is revisited from measured times). Then PDF-STAMP80 with Hadi → PDF-APPLY per feedback item in parallel → PDF-FINAL100.
 
 | Type | What it does | Why it exists | Inputs → Output | Atomic / composite (children) | Own min |
 |---|---|---|---|---|---:|
