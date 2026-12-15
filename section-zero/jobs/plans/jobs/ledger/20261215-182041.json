@@ -1,0 +1,40 @@
+[
+ {
+  "job_id": "TLDR-1812a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/scene_check.py",
+   "job_types/_claims/locks/SCENE-FILL.fix.v7.lock",
+   "job_types/_plan_jobs/HARDENING.md",
+   "jobs/ctx/TLDR-1812a.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "SCENE-FILL hardening: scene_check refuses zero-width/case-fold/dup-move (wake1803; std:banana remains, no registry)",
+  "enqueued_at": 1797376662.9385026
+ },
+ {
+  "job_id": "TLDR-1812b",
+  "author": "ravi",
+  "files": [
+   "core/jobs/pdf_segment_check.py",
+   "job_types/_claims/locks/PDF-SEGMENT.fix.v10.lock",
+   "job_types/_plan_jobs/HARDENING.md",
+   "jobs/ctx/TLDR-1812b.md"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "PDF-SEGMENT hardening: Blvd/Rd, html-comment beat, zero-width panels_per_page (wake1758)",
+  "enqueued_at": 1797376727.9252234
+ }
+]

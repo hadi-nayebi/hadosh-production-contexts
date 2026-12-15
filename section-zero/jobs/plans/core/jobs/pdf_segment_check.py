@@ -35,7 +35,7 @@ BEAT_ROW = re.compile(r"^\|\s*(" + BEAT_ID + r")(?:\s+[A-Z][A-Z ]*)?\s*\|\s*([^|
 # bracket/checkbox/indented table row) hid a B005 assigned to no segment.
 # r10: code-span, html, bold-table-cell and footnote forms hid one too;
 # any run of those wrappers before a beat id is a beat-like line.
-BEAT_CAND = re.compile(r"^\s*(?:\s*(?:>\s*|#{1,6}\s+|[-*+]\s+(?:\[[ xX]\]\s+)?|\d+[.)]\s+|\[[ xX]\]\s+|\[\^[^\]]+\]:\s*|<[^>]+>|\*\*|__|~~|\*|_|`+|\[|\(|\|))*\s*[Bb]\d|^\s*\[\^[Bb]\d")
+BEAT_CAND = re.compile(r"^\s*(?:\s*(?:>\s*|#{1,6}\s+|[-*+]\s+(?:\[[ xX]\]\s+)?|\d+[.)]\s+|\[[ xX]\]\s+|\[\^[^\]]+\]:\s*|<!--\s*|<[^>]+>|\*\*|__|~~|\*|_|`+|\[|\(|\|))*\s*[Bb]\d|^\s*\[\^[Bb]\d|^\s*(?:[-*+]\s+|>\s*)?<!--.*\b[Bb]\d")  # wake1758: beat inside html comment dropped
 WORD = re.compile(r"[A-Za-z][A-Za-z']+")
 
 
@@ -43,7 +43,7 @@ def distinct_words(t):
     return len({w.lower() for w in WORD.findall(str(t))})
 END_SENT = re.compile(r"[.!?\u2026][\"'\u201d\u2019)\]*_]*\s*$")
 # PDF-SEGMENT r6: a boundary after "Mr." passed as a sentence end.
-ABBREV_END = re.compile(r"(?:\b(?:Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|vs|etc|approx|Fig|Figs|No|Nos|Vol|Vols|pp|ed|eds|al|cf|viz|Dept|Univ|Assn|Bros|Inc|Ltd|Corp|Co|Capt|Lt|ca|ibid|p|Gen|Sen|Rep|Gov|Rev|Hon|Sgt|Col|Maj|Adm|Eq|Ref|Sec|Ch|Art|est|incl|cont|Ave|Mt|Ft|min|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|Mon|Tue|Tues|Wed|Thu|Thur|Thurs|Fri|Sat|Sun|a\.m|p\.m|e\.g|i\.e|U\.S|U\.K|Ph\.D|M\.D|B\.A|M\.A)|\b[A-Za-z])\.[\"\'\u201d\u2019)\]*_]*\s*$", re.I)  # r8: fig./no./mr./dr./j. split sentences
+ABBREV_END = re.compile(r"(?:\b(?:Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|vs|etc|approx|Fig|Figs|No|Nos|Vol|Vols|pp|ed|eds|al|cf|viz|Dept|Univ|Assn|Bros|Inc|Ltd|Corp|Co|Capt|Lt|ca|ibid|p|Gen|Sen|Rep|Gov|Rev|Hon|Sgt|Col|Maj|Adm|Eq|Ref|Sec|Ch|Art|est|incl|cont|Ave|Mt|Ft|min|Blvd|Rd|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|Mon|Tue|Tues|Wed|Thu|Thur|Thurs|Fri|Sat|Sun|a\.m|p\.m|e\.g|i\.e|U\.S|U\.K|Ph\.D|M\.D|B\.A|M\.A)|\b[A-Za-z])\.[\"\'\u201d\u2019)\]*_]*\s*$", re.I)  # r8: fig./no./mr./dr./j. split sentences
 BEAT_ID_EXACT = re.compile(r"^B\d{3}(?:\.\d+)?[a-z]?(?:s\d)?$")
 # r9: zero-width/space/newline ids passed; ids are a plain charset only.
 PLAIN_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
@@ -113,10 +113,10 @@ def std_panels(path):
         # r10: camelCase panelsPerPage, zero-width and fullwidth
         # spellings defined the cap twice beside panels_per_page.
         t = unicodedata.normalize("NFKC", str(k))
-        t = "".join(c for c in t if unicodedata.category(c) != "Cf")
+        t = "".join("_" if unicodedata.category(c) == "Cf" else c for c in t)  # wake1758: zwsp replacing _
         t = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "_", t)
         t = re.sub(r"(?<=[A-Z])(?=[A-Z][a-z])", "_", t)
-        return re.sub(r"[- ]+", "_", t.casefold())
+        return re.sub(r"[-_ ]+", "_", t.casefold())
     defs = []
     for g, gv in d.items():
         if isinstance(gv, dict):
@@ -534,6 +534,24 @@ def selftest():
         e = check(gpath, tx, st, note=j(f"r10neg{k}.md",
                   honest_note.replace("segments written and checked", res)))
         assert any("failure/negation" in x for x in e), (res, e); n += 1
+    # wake1758 HARDENING plants
+    for k, ending in enumerate(["Blvd.", "Rd."]):
+        txa = j(f"w1758ab{k}.md", f"B001  It ended {ending}\nB002  Smith at dawn.\nB003  More words\nB004  end of it.\n")
+        bad(f"w1758ab{k}.json", seg2, "splits a sentence", txp=txa)
+    for k, hidden in enumerate(["<!-- B005  Hidden beat. -->\n", "<!--B005 Hidden beat.-->\n",
+                                "<!-- hidden B005 beat. -->\n", "- <!-- B005  Hidden beat. -->\n"]):
+        bad(f"w1758tx{k}.json", good, "do not parse",
+            txp=j(f"w1758tx{k}.md", "B001  Hello there.\nB002  World is big.\n" + hidden + "B003  More words\nB004  end of it.\n"))
+    for k, dupkey in enumerate(["panels_per\u200bpage", "panels\u200bper_page"]):
+        bad(f"w1758std{k}.json", good, "exactly once", stp=j(f"w1758std{k}s.json",
+            {"standards": {"transcript": {"locked": True},
+                           "visual": {"panels_per_page": 4, dupkey: 1},
+                           "structure": {"segmentation": "x"}}}))
+        bad(f"w1758stdl{k}.json", good, "exactly once", stp=j(f"w1758stdl{k}s.json",
+            {"standards": {"transcript": {"locked": True},
+                           "visual": [{"key": "panels_per_page", "value": 4},
+                                      {"key": dupkey, "value": 1}],
+                           "structure": {"segmentation": "x"}}}))
     print(f"pdf_segment_check selftest PASS {n}/{n}")
 
 

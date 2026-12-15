@@ -16,7 +16,7 @@ the scene stores no time under any renamed/string form. Unit and
 registry JSON load strictly: duplicate keys at any level and
 non-finite constants refuse. Exit 0 = pass, 1 = refused, 2 = usage.
 """
-import json, math, os, re, sys, tempfile
+import json, math, os, re, sys, tempfile, unicodedata
 
 # r4: stored time under renamed/string forms sealed (time as string,
 # start_time, at, frame, duration_ms, startS, t as string, nested).
@@ -25,6 +25,11 @@ TIME_KEYS = {"time", "start", "end", "duration", "at", "frame", "timestamp",
              "starttime", "endtime", "ats", "durations2"}
 SCENE_KEYS = {"id", "beat_ids", "background", "setting", "state",
               "camera", "light", "material", "grammar", "motion"}
+
+def _visible(s):
+    # wake1803: a zero-width/format-only string is not non-empty.
+    return isinstance(s, str) and any(
+        not c.isspace() and unicodedata.category(c) != "Cf" for c in s)
 
 def _strict_load(path):
     def no_dup(pairs):
@@ -55,14 +60,14 @@ def _beat_words(b):
     texts.append(a.get("transcript"))
     for t in texts:
         if isinstance(t, str):
-            words |= {w.lower() for w in re.findall(r"[A-Za-z0-9']+", t)}
+            words |= set(re.findall(r"[A-Za-z0-9']+", t))
     items = ((a.get("words") or {}).get("items")
              if isinstance(a.get("words"), dict) else None)
     if isinstance(items, list):
-        words |= {str(it.get("w", "")).lower() for it in items
+        words |= {str(it.get("w", "")) for it in items
                   if isinstance(it, dict)}
     if isinstance(b.get("words"), list):
-        words |= {str(w).lower() for w in b["words"]}
+        words |= {str(w) for w in b["words"]}
     return words
 
 def check(unit_file, scene_id, registry_file, beat_ids_pin=None, off_max=30.0):
@@ -106,7 +111,7 @@ def check(unit_file, scene_id, registry_file, beat_ids_pin=None, off_max=30.0):
             if isinstance(ob, list) and set(ob) & set(beat_ids):
                 errs.append(f"adjacent scene {other.get('id')} also claims beats {sorted(set(ob) & set(beat_ids))}")
     for k in ("setting", "state", "light", "material", "grammar", "motion"):
-        if not isinstance(scene.get(k), str) or not scene[k].strip():
+        if not _visible(scene.get(k)):
             errs.append(f"scene {k} {scene.get(k)!r} is not a non-empty string")
     # Background: one exact shape, shared with scene-note (r4).
     bg = scene.get("background")
@@ -150,17 +155,20 @@ def check(unit_file, scene_id, registry_file, beat_ids_pin=None, off_max=30.0):
         errs.append(f"scene camera {camera!r} is not a non-empty list of moves")
     else:
         by_id = {b.get("id"): b for b in beats if isinstance(b, dict)}
+        seen_moves = [json.dumps(mv, sort_keys=True) for mv in camera]
+        if len(set(seen_moves)) != len(seen_moves):  # wake1803
+            errs.append("scene camera carries a duplicated identical move")
         for i, mv in enumerate(camera):
             if not isinstance(mv, dict) or set(mv) != {"anchor", "off", "move"}:
                 errs.append(f"camera[{i}] keys {sorted(mv) if isinstance(mv, dict) else mv!r} != exact anchor/off/move")
                 continue
-            if not isinstance(mv["move"], str) or not mv["move"].strip():
+            if not _visible(mv["move"]):
                 errs.append(f"camera[{i}].move is not a non-empty string")
             a = mv["anchor"]
             m = re.fullmatch(r"([A-Za-z0-9._-]+)(?::([A-Za-z0-9']+))?", a) if isinstance(a, str) else None
             if not m or m.group(1) not in beat_ids:
                 errs.append(f"camera[{i}].anchor {a!r} does not anchor to a beat inside the range {beat_ids}")
-            elif m.group(2) and m.group(2).lower() not in _beat_words(by_id.get(m.group(1), {})):
+            elif m.group(2) and m.group(2) not in _beat_words(by_id.get(m.group(1), {})):  # wake1803: exact case only
                 errs.append(f"camera[{i}].anchor {a!r} names no real word of beat {m.group(1)}")
             off = mv["off"]
             if isinstance(off, bool) or not (
@@ -254,6 +262,15 @@ def selftest():
     assert check(dup, "S1", reg, ["b1", "b2"]); n += 1
     bad(good, "duplicate or missing beat", bts=beats + [dict(beats[0])])
     bad(good, "also claims", scenes=[good, dict(good, id="S2")])
+    # wake1803 hardening plants
+    for k in ("setting", "state", "light", "material", "grammar", "motion"):
+        bad(dict(good, **{k: "\u200b\u200c\ufeff"}), k)
+    bad(dict(good, camera=[{"anchor": "b1:Door", "off": 0, "move": "pan"}]),
+        "no real word")
+    bad(dict(good, camera=good["camera"] * 2), "duplicated identical")
+    two = dict(good, camera=good["camera"] + [
+        {"anchor": "b2:light", "off": 0, "move": "pan"}])
+    assert check(unit(two), "S1", reg, ["b1", "b2"]) == []; n += 1
     print(f"scene_check selftest PASS {n}/{n}")
 
 if __name__ == "__main__":
