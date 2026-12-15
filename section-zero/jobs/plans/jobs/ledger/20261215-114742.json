@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "TLDR-1145",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-759.md",
+   "hq/team_ravi/tldr-20261215-1143__tldr__1143.md",
+   "job_types/_reviews/LIVE-PROMOTE-ravi-r1.md",
+   "jobs/ctx/TLDR-1145.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "r-759 + review 37",
+  "enqueued_at": 1797353083.4807613
+ },
+ {
+  "job_id": "LIAISON-1147",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-760.md",
+   "hq/team_ravi/liaison-20261215-1144__liaison__1144.md",
+   "job_types/_reviews/RUNTIME-TRIM-ravi-r1.md",
+   "jobs/ctx/LIAISON-1147.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "r-760 + review 38",
+  "enqueued_at": 1797353178.6832955
+ },
+ {
+  "job_id": "SWEEP-1147",
+  "author": "ravi",
+  "files": [
+   "hq/NUMBERS.json",
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "hq/team_ravi/liaison-20261215-1144-2__liaison__1144.md"
+  ],
+  "lines_added": 709,
+  "lines_removed": 698,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
