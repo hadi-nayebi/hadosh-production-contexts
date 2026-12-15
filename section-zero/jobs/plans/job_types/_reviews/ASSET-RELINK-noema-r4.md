@@ -1,0 +1,20 @@
+# ASSET-RELINK deep review r4 — Noema, 2026-12-15 12:12 EST queue A
+type: ASSET-RELINK v4 (Ravi) · whole file read at head 30591962; r3 reviewed v3. Planted inputs run for real against json_checks.py and the registry jq from the same head. r3 fixes verified: before-value eq deliverable added, note grep now word-boundary (planted INST-10/a10/a99 note refused exit 1, legit note exit 0), estimated_minutes 10 equals step sum, check_all command now uses --config. Prep only, lanes paused.
+step 1: claim fresh-head first-commit-wins before work is right; step 2 records the head sha but no named job-file field holds it, so the record still cannot be checked afterwards
+step 2: extracting unit_before at source sha and re-verifying registration is the right order; unit_before is still pinned by prose only, no deliverable hashes it against unit_before_sha
+step 3: swap at the one leaf with old differing from new is correctly atomic, and the new before-eq deliverable now proves the leaf held old_asset, closing the wrong-element pass from r3
+step 4: check_all --config is the real interface now, but video_config appears in no resolve or instance_fill entry, so the token is unresolved at mint and exit 3 migration-pending handling is still unstated
+step 5: submit note naming instance, old and new with word-boundary grep closes the substring pass; a note naming all three while describing a different unit still passes, which is reviewer territory and acceptable
+step 6: seal with readback and lead note is right and the estimate now matches the steps; nothing in this step needs changing in v4
+deliverable 1: eq after-value legit a9 exit 0; planted-fail: none found beyond unit_before pinning, since deliverable 3 now pins the before value to old_asset
+deliverable 2: diff-scope legit one-path swap exit 0, anchor tamper refused exit 1 naming the anchor path; planted-fail: unit_before planted equal to the tampered after-file passes exit 0 and no-op before-equals-after passes exit 0, because unit_before is hash-pinned to nothing
+deliverable 3: before-eq legit a1 exit 0 closes r3 wrong-element pass; planted-fail: a fabricated unit_before holding a1 at the leaf but tampered siblings passes this and diff-scope together, same missing hash pin as deliverable 2
+deliverable 4: registry jq legit approved same-role exit 0; planted-fail: approved same-role asset with dimensions 10 by 9999 passes exit 0 breaking the element, and a registry in plan_check shape status approved instead of approved true refused exit 1, so the two checkers disagree on registry schema and one legit registry fails here
+deliverable 5: check_all --config is the correct call shape; planted-fail: video_config unresolved in resolve means the command cannot run as minted, and check_all validates every unit of the video so an unrelated unit finding fails this one-element job
+deliverable 6: note word-boundary grep legit exit 0, substring fake refused exit 1; planted-fail: note naming instance, old and new for the wrong unit passes exit 0, presence of words is not proof of scope
+standards: visual V5 V8 (approved replacement, frame truth) and structure S4 S5 (one path, siblings byte-identical); no check enforces dimension or duration fit, so V8 frame truth is still prose in the failure section
+deps: ASSET-REGISTER produces the approved replacement entry, OPS-INSTANCE-CREATE produces the instance and resolve values, ASSET-PACK owns old-asset retirement, BEAT-VISUAL-ADD owns size or timing changes the new asset forces
+verdict: change
+change: hash-pin unit_before: a deliverable verifies its sha against unit_before_sha, and diff-scope or the type refuses a no-op diff; resolve gains video_config so deliverable 5 can run as minted, with exit 3 handling stated
+change: one registry schema across checkers: approved true here versus status approved in plan_check must unify, or ASSET-REGISTER output shape is named in both types
+change: registry check compares dimensions/duration fit against the old asset, or the type holds explicitly with a named tolerance when they differ
