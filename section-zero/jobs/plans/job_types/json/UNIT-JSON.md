@@ -3,7 +3,7 @@ type_id: UNIT-JSON
 title: "Carry one unit's JSON from final PDF to Hadi's 100"
 group: json
 subgroup: unit-readiness
-version: 1
+version: 2
 status: draft-for-review
 kind: composite
 children: ["UNIT-FILL-PDF", "SCENE-CREATE", "SCENE-FILL", "BEAT-TEXT-FILL", "BEAT-AUDIO-LINK", "UNIT-AUDIO-FEEL", "BEAT-VISUAL-ADD", "BEAT-CHOREO-ADD", "UNIT-TRANSITION", "UNIT-SYNC-PDF", "JSON-CHECK", "UNIT-SCORE", "UNIT-STAMP80", "UNIT-APPLY", "UNIT-AUDIO-POLISH", "UNIT-FINAL100"]
@@ -15,7 +15,7 @@ ready_when: "the unit's PDF is stamped final (PDF-FINAL100 DONE for this unit) A
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
 do_not_pick_when: "unit PDF not stamped final; a UNIT-JSON for this unit already open; unit already at approval stage 100"
 inputs: ["unit file @sha", "the unit's final PDF @sha", "asset registry", "video + unit standards{}"]
-output: "child instances minted in dependency order for this unit, each naming its exact input; when every child is DONE the unit file carries /unit/approval/stage 100 with Hadi's message id"
+output: "child instances minted in dependency order for this unit, each naming its exact input. Close order is explicit: UNIT-FINAL100 is the terminal child and the ONLY writer of /unit/approval/stage 100; this parent writes nothing to the unit file and closes only after UNIT-FINAL100 is DONE, by reading (never writing) stage 100"
 estimated_minutes: 8
 size_bucket: 10
 kill_at_minutes: 20
@@ -72,14 +72,15 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 ## 3. Steps (stamp each step's start time in the job file)
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
 2. Mint the readiness children (fill-pdf, scenes, text, audio link, feel) with exact inputs (3 min).
-3. As each lands, readiness mints the next layer (visuals, choreo, transition, sync, check) — verify none is missing (2 min).
-4. When UNIT-FINAL100 is DONE, run the children check and close (2 min).
-5. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
+3. As each lands, readiness mints the next layer (visuals, choreo, transition, sync, check, score, stamp80, apply, polish) — verify none is missing (2 min).
+4. Mint UNIT-FINAL100 last, ready only when every other child is DONE; it is the terminal child and alone writes /unit/approval stage 100 (1 min).
+5. Close only after UNIT-FINAL100 is DONE: run children --all-done, then read stage 100; the parent never writes approval, so the close cannot depend on itself (1 min).
+6. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Commit touches exactly `target_files`; the JSON diff stays inside `target_paths`; no key added or removed.
-- every child DONE
-- unit approval stage 100 with Hadi-Ref
+- every child DONE, UNIT-FINAL100 last
+- unit approval stage 100 written by UNIT-FINAL100 with Hadi-Ref, read (not written) by this parent
 - no child minted before its input existed
 
 ## 5. Report + git stamp

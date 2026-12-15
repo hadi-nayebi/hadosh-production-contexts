@@ -38,7 +38,7 @@
    "asset registry",
    "video + unit standards{}"
   ],
-  "output": "child instances minted in dependency order for this unit, each naming its exact input; when every child is DONE the unit file carries /unit/approval/stage 100 with Hadi's message id",
+  "output": "child instances minted in dependency order for this unit, each naming its exact input. Close order is explicit: UNIT-FINAL100 is the terminal child and the ONLY writer of /unit/approval/stage 100; this parent writes nothing to the unit file and closes only after UNIT-FINAL100 is DONE, by reading (never writing) stage 100",
   "est": 8,
   "review": "python3 plans/core/jobs/jobs.py children <instance_id> --all-done exits 0 and the unit approval stage is 100; the reviewer checks every child's review commit names a non-maker",
   "fs": "film",
@@ -81,18 +81,20 @@
   ],
   "steps": [
    "Mint the readiness children (fill-pdf, scenes, text, audio link, feel) with exact inputs (3 min).",
-   "As each lands, readiness mints the next layer (visuals, choreo, transition, sync, check) — verify none is missing (2 min).",
-   "When UNIT-FINAL100 is DONE, run the children check and close (2 min)."
+   "As each lands, readiness mints the next layer (visuals, choreo, transition, sync, check, score, stamp80, apply, polish) — verify none is missing (2 min).",
+   "Mint UNIT-FINAL100 last, ready only when every other child is DONE; it is the terminal child and alone writes /unit/approval stage 100 (1 min).",
+   "Close only after UNIT-FINAL100 is DONE: run children --all-done, then read stage 100; the parent never writes approval, so the close cannot depend on itself (1 min)."
   ],
   "done": [
-   "every child DONE",
-   "unit approval stage 100 with Hadi-Ref",
+   "every child DONE, UNIT-FINAL100 last",
+   "unit approval stage 100 written by UNIT-FINAL100 with Hadi-Ref, read (not written) by this parent",
    "no child minted before its input existed"
   ],
   "stamp": "unit JSON complete",
   "fail": [
    "A child ESCALATED: the composite holds, naming that child; it never closes around a hole."
-  ]
+  ],
+  "version": 2
  },
  {
   "id": "UNIT-SCORE",

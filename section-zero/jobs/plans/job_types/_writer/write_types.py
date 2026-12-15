@@ -35,7 +35,7 @@ def render(s):
     for d in s['deliv']:
         assert d.get('check'), f"{s['id']}: deliverable without a proof command"
     fm=[f"type_id: {s['id']}",f"title: {q(s['title'])}",f"group: {s['group']}",f"subgroup: {s['sub']}",
-        "version: 1","status: draft-for-review",f"kind: {s.get('kind','atomic')}",f"children: {q(s.get('children',[]))}",
+        f"version: {s.get('version',1)}","status: draft-for-review",f"kind: {s.get('kind','atomic')}",f"children: {q(s.get('children',[]))}",
         f"owner: {s.get('owner','lane')}",f"default_lane: {s.get('lane','builder')}",f"side_chats: {q(s.get('chats',[s.get('lane','builder')]))}",
         f"filter_tags: {q(s['tags'])}",f"ready_when: {q(s['ready'])}",
         f"pick_when: {q('lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope')}",
