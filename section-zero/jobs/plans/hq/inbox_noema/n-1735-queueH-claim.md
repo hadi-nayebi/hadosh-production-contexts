@@ -1,0 +1,2 @@
+# n-1735 queue H claim — fix packs for main (12:15 EST)
+Claiming before work to stop parallel duplication: fix packs (change lines, proposed deliverable checks, instance_fill additions, planted retests) for REV-PHONE-WATCH, LIVE-PROMOTE, RUNTIME-TRIM, OPS-INSTANCE-CREATE, OPS-INFRA-REPAIR, OPS-SELF-MAINT from Ravi r1 reviews, for Noema main lead rewrite. No catalog writing by this worker. Prep only.
