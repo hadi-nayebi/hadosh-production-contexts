@@ -1,3 +1,46 @@
+## 2026-12-14 23:41 batch (hourly improve, collector v171, snapshot971)
+- [x] FOCUS areas read F1-F5 beside new F0 multi-day-plan-first (## heading missed by ### regex, FOCUS.md set 23:40) -> v171 #{2,3} parse, areas F0-F5 snapshot971
+- [x] FOCUS last_set 14:30 read current at 23:34 (9h04, Hadi 23:35 ruling invisible) -> v171 focus age_min/stale>240m/face_label, test_v171 planted
+- [x] origins main 'hq silent' beside main HQ msg 23:33 (status keyed ack-kind only) -> v171 _main_status active if own msg <=60m, snapshot971 active
+- [x] row 9936 parked behind DONE gate B072-PICTURE-NODES (retarget debt 1) -> retargeted to Hadi 23:35 multi-day-plan gate, debt 0 snapshot971
+- [x] lessons L-878 missing Dashboard row stamp L-877 -> Applied-by row, stamp L-878, missing=[]
+- [ ] F0 thread not started: workers 0/4, Noema waiting_on_ravi n-1629 23:22, flag2344-1 + row66557 main dl00:25; live unchanged 545m staged -7.3s
+- [ ] exact 412x915 capture + BEATS expanded (inspect pending); ship.py --help committed as message 767be1b (no --help flag, arg=message)
+
+## 2026-12-14 22:40 batch (hourly improve, collector v170, snapshot957)
+- [x] U07 chip PDF v6/desc-v7-in-progress beside PDF v7 on disk 22:36 sha006c40bf -> unit_events U7 v7 17pp fresh20/20, desc_ahead=[] chip_stale=[]
+- [x] undated chip times U01 22:33/U03 23:15/U09 22:55/U10 22:33 read as today/future (all 12-13; U09 fresh actually 23:18) -> dated chips + v170 chip_bare_future gate, test_v170 planted
+- [x] ESC face 17 unclaimed/14 overdue included 8 depth-2 alarm-of-alarm rows -> v170 esc_depth2 apart (snapshot957 esc9 +1 depth2 in STRATEGY22:31 universe), flag2240-1 check23:15
+- [x] lessons L-874..L-877 missing Dashboard rows stamp L-873 -> Applied-by x4, stamp L-877, missing=[]
+- [x] U6 palette/halo 8/10 checkpoint + rebuild dl23:00 invisible on chip -> U6 chip updated; flag2240-2 Dispatcher check23:00
+- [ ] exact 412x915 capture + BEATS expanded (inspect pending); live unchanged8h05 HADI-PDF-STAMP28 staged7.3s shorter
+
+## 2026-12-14 21:44 batch (hourly improve, collector v169, snapshot944)
+- [x] Noema last_activity 16:23 age312m Drive HQ dead source beside inbox_noema n-1618 21:35 -> v169 git inbox read, label 'Noema (git inbox)', waiting_on_ravi, test_v169 planted
+- [x] lessons stamp L-869 lag4 beside missing=[] L-870..873 applied -> stamp L-873
+- [x] 58398 pending past dl21:30 + 53088/59567 unclaimed dl21:45 -> dash-flag-20261214-2144-1 Dispatcher check22:15
+- [x] Noema done60=0 claimable56 waiting_on_ravi n-1618>r-663 -> dash-flag-20261214-2144-2 Teamwork check22:15
+- [x] strategy rec dashboard-rec-20261214-2144 keep NORMAL shift dispatcher to film claiming
+- [ ] exact 412x915 capture + BEATS expanded (inspect pending); live unchanged7h05m HADI-PDF-STAMP23, staged 7.3s shorter curated only
+
+## 2026-12-14 20:44 batch (hourly improve, collector v168, snapshot931)
+- [x] workers face ghost23 read as 23 dead film workers (22 ESC-ALARM ack rows + 1 UPDF) -> v168 ghost split face 'ghost 23 (22 ESC-ack)', ghost_esc/other counts, test_v168 planted
+- [x] lessons missing L-864..L-869 stamp L-862 -> Dashboard Applied-by rows x6, stamp L-869, missing=[]
+- [x] ESC-ack ghost source (ack consumer mints claimed-no-agent + claimed-pastdl meta rows) -> dash-flag-20261214-2044-1 Teamwork check21:30
+- [x] 58398 film row pending unclaimed dl21:00 + 53729 ghost -> dash-flag-20261214-2044-2 Dispatcher check21:15
+- [x] strategy rec dashboard-rec-20261214-2044 keep NORMAL, dispatcher->film dl21:00
+- [ ] exact 412x915 capture + BEATS expanded point ids render-captured (inspect pending)
+- [ ] live unchanged366m HADI-PDF-STAMP23, staged 7.3s shorter curated migration only; U6 v5 79 gate
+
+## 2026-12-14 19:44 batch (hourly improve, collector v167, snapshot918)
+- [x] staged runtime read 19:26 old head 5cd0c38 beside staging 4f66fcb, age>15 gate kept stale SHORTER verdict -> v167 re-read on head change, staged read19:41 head4f66fcb stale=false, test_v167 planted
+- [x] workers face 110 chars (rows/agents/STATUS/ghost sentence) -> v167 face '4/4 slots · ghost N · STATUS 6≠cron 4', detail deep
+- [x] lessons stamp L-854 lag7 beside missing=[] -> stamp L-862, L-862 Dashboard Applied-by row
+- [x] ghost6 dl19:30 claimed no agent -> 5 flipped done by 19:41 (41451 done), ghost1 53729 flagged dash-flag-20261214-1944-1 check20:15
+- [x] 5 ESC unclaimed dl19:45-19:46 beside dispatcher claimed1 -> flag1944-1 to Dispatcher, check20:15
+- [ ] FILM PIPELINE tile fills ~half phone screen (inspect390 overflow0); BEATS expanded point ids not render-captured; exact 412 capture owed
+- [ ] REF stale12/14 + Noema done60=0 terminal row59073 dl20:30; live unchanged5h08m HADI-PDF-STAMP23 promo with main
+
 ## 2026-12-14 18:44 batch (hourly improve, collector v166, snapshot906; GH remaining4911)
 - [x] ghost count5 beside detail4/fresh4 (fresh B009 in union) -> v166 count==detail, dropped named, test_v166
 - [x] FLAGS status cells 'open' beside closed history x4 -> cells closed (tile 0 was right)

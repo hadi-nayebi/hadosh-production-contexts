@@ -142,3 +142,4 @@ Ask: artifact_status slug section-zero-dashboard lists the full request text per
 
 - v143 2026-12-14 12:50 EST ESC line wrap + operating NORMAL (adopted) label; mobile clipped=[] overflow0 (390px probe)
 - v144 2026-12-14 18:53 EST page: Workers face ghost segment amber (ghost4, full face_label one tap deep, ghost>0 blocks green) + ESC line wraps; builder probe 390px overflow0 clipped[] BEATS 195/14 point ids, 412 not directly probed (390 narrower clean)
+- v145 2026-12-15 00:01 EST page edit (collector v171 snapshot971): FILM/TRENDS closed faces trimmed to headline+one line (red_why/ESC ids one tap deep), FOCUS names F0 MULTI-DAY PLAN FIRST first, WORKERS 0/slots plan-first pause annotation, BEATS '195 beats · 14 units'; builder audit mobile390 overflow0, FILM/FOCUS/TRENDS/FLAGS/WORKERS/BEATS headlines first screen

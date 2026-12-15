@@ -105,3 +105,13 @@
 - 2026-12-14 17:44 EST improved: operating-note/branch-clean gate test_v165 planted (NORMAL+ELEVATED flow vs SURGE held, ok+conflicts not clean) · signal: snapshot892 operating_note flow wording + branch_sync.clean=false + lessons stamp lag0 next 3 collects · Check: 18:44 EST · verified: v164 count==list kept (ghost8=list snapshot892), stamp L-839->L-847
 
 - 2026-12-14 18:44 EST improved: ghost count==detail gate test_v166 planted (fresh union name dropped+named) · signal: ghost_running==len(ghost_detail) next 3 collects · Check: 19:44 EST · verified: v165 operating-note kept (NORMAL face snapshot906), flags cells closed
+
+- 2026-12-14 19:44 EST improved: staged-refresh-on-head-change gate test_v167 planted (fresh read+moved head refreshes; same head never age-stale) + workers face length assert · signal: staged_head==staging_head next 3 collects · Check: 20:44 EST · verified: v166 ghost count==detail kept (ghost1=detail1 snapshot918), stamp L-854->L-862
+
+- 2026-12-14 20:44 EST improved: ghost-split gate test_v168 planted (ESC-ack vs other, face label) · signal: workers face ghost N (M ESC-ack) + ghost_esc+ghost_other==ghost_running next 3 collects · Check: 21:44 EST · verified: v167 staged-refresh kept (staged_head==staging_head be6dc07 snapshot931), stamp L-862->L-869
+
+- 2026-12-14 21:44 EST improved: git-inbox source-alive gate test_v169 planted (newest n-/r- by header stamp, Drive HQ legacy never governs) · signal: noema last_from n-1618 21:35 waiting_on_ravi=true next 3 collects · Check: 22:44 EST · verified: v168 ghost-split kept (face ghost1=other1 snapshot944), stamp L-869->L-873
+
+- 2026-12-14 22:40 EST improved: depth2/bare-future gate test_v170 planted (ESC-ALARM parent counts, depth2 apart; dated chip clean, undated future flagged) · signal: snapshot957 esc_depth2=1 chip_bare_future=[] lessons missing=[] · Check: 23:40 EST · verified: v169 git-inbox kept (n-1623 22:15, waiting_on_noema), stamp L-873->L-877
+
+- 2026-12-14 23:41 EST improved: FOCUS-stale + main-status + F0-parse gate test_v171 planted (stale>240m, ack-only silent, ## F0) · signal: focus.areas[0]=F0 + face_label age + origins main active next 3 collects · Check: 2026-12-15 00:44 EST · verified: v170 depth2/bare-future kept (chip_bare_future=[], esc depth2 apart snapshot971); ship.py has NO --help (arg is commit message, 767be1b) — never probe ship.py with --help

@@ -2,7 +2,7 @@
  "_note": "Dated Hadi stamps per unit, each with its source. Updated by the MAIN-CHAT SYNC step when the main chat/HQ reports an approval, lock or stamp. Lock state itself is read from TRANSCRIPT_LOCKED.md, not here.",
  "unit-01": {
   "approved": "2026-12-12 18:26",
-  "pdf": "PDF v9 100% · narration appendix built 22:33 sha de8b2673 · fresh OFFs fixed, recheck owed",
+  "pdf": "PDF v9 100% · narration appendix built 12-13 22:33 sha de8b2673 · fresh OFFs fixed, recheck owed",
   "src": "UNITS.md UNIT-01 APPROVED (sha 3900601b) + unit-01-APPROVED-v9-narration-appendix.pdf sha de8b2673 22:33 + fresh_check_v9_narration.md"
  },
  "unit-02": {
@@ -15,7 +15,7 @@
  "unit-03": {
   "locked": "2026-12-12 20:28",
   "visuals_stamped": "2026-12-13 00:10",
-  "pdf": "PDF v5 100% APPROVED Hadi 21:27 · sha 550d38bd · narration appendix built 23:15 sha d9c850a6",
+  "pdf": "PDF v5 100% APPROVED Hadi 12-13 21:27 · sha 550d38bd · narration appendix built 12-13 23:15 sha d9c850a6",
   "src": "main chat Hadi 2026-12-13 21:27 + units/unit-03/APPROVED.md + unit-03-APPROVED-v5.pdf sha550d38bd + unit-03-APPROVED-v5-narration-appendix.pdf sha d9c850a6 23:15",
   "approved": "2026-12-13 21:27"
  },
@@ -34,13 +34,13 @@
  },
  "unit-06": {
   "locked": "2026-12-12 23:53",
-  "pdf": "PDF v5 assembled 2026-12-14 17:44 sha cc3afc7d 10697593B · panels p01/p02/p08/p09/p19 re-rendered 17:48-17:53 after assembly (PDF stale vs panels) · NEXT approval story order · was v4 Hadi score75 14:26 · slot A-H REJECTED Hadi 14:56, real classic reel slot facing camera grey body 3 white raised words lever spin (slot_v2 Blender) · straight local arrows, grey XY grid fade",
-  "src": "main chat TLDR 2026-12-14 17:55 U6 v5 PDF assembled + file unit-06-storyboard-v5.pdf mtime17:44 sha cc3afc7d + panels_v5 mtimes17:48-17:53 + TLDR17:25 panels p20/20 + Hadi 14:15 U6 before U7, scored75 14:26 + Hadi 14:56 slot A-H rejected"
+  "pdf": "PDF v5 rebuilt 2026-12-14 22:43 sha be18a76e 15797292B (narration entry row53088 done 22:43) · NEXT approval story order · was v4 Hadi score75 14:26 · slot A-H REJECTED Hadi 14:56, real classic reel slot facing camera grey body 3 white raised words lever spin (slot_v2 Blender) · straight local arrows, grey XY grid fade · slot palette 8/10 + halo 8/10 + axis labels 8/10 (manifesto 23:03) checkpoints, U6 PDF effective:yes dispatcher 23:11, rebuild missed dl23:00 re-dated dl23:45 (TLDR 23:04)",
+  "src": "main chat TLDR 2026-12-14 17:55 U6 v5 PDF assembled + file unit-06-storyboard-v5.pdf mtime17:44 sha cc3afc7d + panels_v5 mtimes17:48-17:53 + TLDR17:25 panels p20/20 + Hadi 14:15 U6 before U7, scored75 14:26 + Hadi 14:56 slot A-H rejected + main chat manifesto 23:03 axis 8/10, TLDR 23:04 rebuild dl23:45, dispatcher 23:11 U6 PDF eff-yes + unit-06-storyboard-v5.pdf mtime22:43 sha be18a76e verified 2026-12-14 23:15 EST (chip_stale snapshot964)"
  },
  "unit-07": {
   "locked": "2026-12-13 01:00",
-  "pdf": "PDF v6 score78.6 cap79 shown Hadi 2026-12-14 14:02 · PAUSED 14:15 until Unit 6 stamped (story order) · sha 0eca08e5",
-  "src": "main chat 2026-12-14 14:02 v6 shown sha0eca08e5 + Hadi 14:15 U6 first, Ravi 14:17 U7 paused"
+  "pdf": "PDF v7 rebuilt 2026-12-14 23:23 sha 2745c885 17pp occ_path20/20 keepout20/20 raw79.3 capped79 unstamped · PAUSED for Hadi stamp until Unit 6 stamped (story order) · was v7 22:36 sha006c40bf, v6 score78.6 cap79 shown 14:02",
+  "src": "unit-07-storyboard-v7.pdf mtime23:23 sha2745c885 verified 2026-12-14 23:32 EST (chip_stale snapshot968) + consolidation_v7.json gate row66143 23:24 raw79.3 capped79 + HQ ctx-review-20261214-2313 23:25 + Hadi 14:15 U6 first"
  },
  "unit-08": {
   "locked": "2026-12-13 02:18",
@@ -54,12 +54,12 @@
  },
  "unit-09": {
   "locked": "2026-12-13 03:03",
-  "pdf": "PDF v4 rebuilt · visual narration · fresh narration check filed 22:55 (OFFs P1/P6/P8…) · v3 91 shown Hadi 20:00 · sha a46f5d65",
-  "src": "units/unit-09/unit-09-storyboard-v4.pdf sha a46f5d65 + fresh_check_v4_narration.md 22:55"
+  "pdf": "PDF v4 rebuilt 12-13 23:13 · visual narration · fresh narration check filed 12-13 23:18 (OFFs P1/P6/P8…) · v3 91 shown Hadi 12-13 20:00 · sha a46f5d65",
+  "src": "units/unit-09/unit-09-storyboard-v4.pdf sha a46f5d65 mtime12-13 23:13 + fresh_check_v4_narration.md mtime12-13 23:18 (chip said 22:55 undated, corrected 22:44)"
  },
  "unit-10": {
   "locked": "2026-12-13 04:25",
-  "pdf": "PDF v3 rebuilt 22:33 · visual narration · independent fresh owed · capped79 until Hadi review · sha d4d0b462",
+  "pdf": "PDF v3 rebuilt 12-13 22:33 · visual narration · independent fresh owed · capped79 until Hadi review · sha d4d0b462",
   "src": "units/unit-10/unit-10-storyboard-v3.pdf shab27c7f8d 22:01 + VISUAL_NARRATION_v3.md + selfcheck_v3_narration.md (row28725, fresh owed)"
  },
  "unit-14": {
