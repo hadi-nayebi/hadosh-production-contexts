@@ -1,2584 +1,2522 @@
 {
- "about": "The cue sheet: every voice line, where it is placed (a chain of gaps, each with a reason), and its word timings (seconds from the start of its clip). The compiler places the clips and resolves every @time in the film from this file. Round 3: lines follow the v3 script order (L13 before L11, L11 restored). These takes are provisional: the one continuous take requested in HQ s-claude-q4-004 replaces them; every time in the film is anchored to words, so it drops in by replacing this file.",
+ "about": "The cue sheet (v4): one continuous take in Hadi's cloned voice, cut into lines only so the film can refer to them. Each line plays its span of the take at the take's own time, so pace and pauses are exactly as spoken. Built by tools/author/cues_v4.py. PROVISIONAL: the take requested in HQ s-claude-q4-005 has not landed; word times come from a reading model calibrated on the v3 take, so the acts can be choreographed now. The real take replaces only this file.",
+ "provisional": true,
+ "take_duration": 159.448,
  "transcript": {
-  "published_words": 343,
-  "changes": [
-   {
-    "line": "L01",
-    "kind": "added",
-    "words": 3,
-    "text": "did you know",
-    "why": "Hadi r2 note P8"
-   },
-   {
-    "line": "L13",
-    "kind": "re-spoken",
-    "words": 0,
-    "text": "read (/red/)",
-    "why": "Hadi r2 note P7: past tense"
-   },
-   {
-    "line": "L23",
-    "kind": "removed",
-    "words": -1,
-    "text": "a",
-    "why": "grammar slip in the published take"
-   },
-   {
-    "line": "N02",
-    "kind": "added",
-    "words": 17,
-    "text": "A token is a small piece of text: a short word, or part of a longer one.",
-    "why": "W014: the film never said what a token is"
-   },
-   {
-    "line": "N03",
-    "kind": "replaces L02",
-    "words": 1,
-    "text": "number",
-    "why": "W032: \"that\" was vague after the definition; same sentence with one word added"
-   },
-   {
-    "line": "N29",
-    "kind": "added",
-    "words": 24,
-    "text": "Finish the sentence: “I tied my boat at the …” The word boat points to dock. Change boat to horse, and it points to post.",
-    "why": "W016: attention needed a concrete example"
-   },
-   {
-    "line": "N32",
-    "kind": "added",
-    "words": 18,
-    "text": "That design is still inside the AI you hear about today. The T in ChatGPT stands for Transformer.",
-    "why": "W015: the arc did not return from 2017 to today"
-   },
-   {
-    "line": "N10",
-    "kind": "replaces L07",
-    "words": -5,
-    "text": "Every month, Google alone processes more than ten times that whole estimate. The same words, passing through again and again.",
-    "why": "W-ed1: L07 repeated the 9-word phrase 'the estimated usable public text written by people' right after L04 said it; 'that whole estimate' keeps the repeat's force and drops the redundancy"
-   },
-   {
-    "line": "L11",
-    "kind": "removed",
-    "words": -7,
-    "text": "millions of hours of speech become text",
-    "why": "W-ed2: restated L10 ('a voice becomes text') at scale; one scale line is enough, and the stronger one (billions of searches) stays"
-   },
-   {
-    "line": "L12",
-    "kind": "moved",
-    "words": 0,
-    "text": "billions of searches are answered in written words",
-    "why": "W-ed3: now follows the single search it scales up, so the list reads one job, that job at scale, then the other kinds of job"
-   },
-   {
-    "line": "N30",
-    "kind": "added",
-    "words": 16,
-    "text": "The team tested it on translation, English into German and French, and it set new records.",
-    "why": "W-ed4: the arc set up translation as the holy grail (L19) and never paid it off; this is the proof the idea worked (Vaswani et al. 2017, WMT 2014 En-De and En-Fr state of the art)"
-   }
-  ],
-  "share": "net expansion 66 / 343 = 19.2% (limit 20%); film narration 409 words. Counted Dec 14 as tokens containing a letter or digit (so '…”' is not a word); 343 = the master recording's 345 words less the 3-word lead-in plus the stray 'a', which round 1 had already edited into its cue sheet. The change table sums to the same 66.",
-  "net_added_words": 66,
-  "film_words": 409,
-  "length": {
-   "limit_s": 180,
-   "why": "Hadi, Dec 13 20:45 ET: the video may run up to 3 minutes; the extra time goes to pauses and visual storytelling, not words"
-  }
+  "published_words": 336,
+  "v4_words": 400,
+  "why": "v4 softens the script (plan/SOFT.md): it talks with the viewer, explains before it impresses, and ends on the next film's question"
  },
  "lines": [
   {
-   "id": "L01",
-   "text": "did you know three point two quadrillion tokens are processed every month",
-   "clip": "assets/voice/L01.wav",
-   "voice": "Hadi, cloned voice re-take (ChatGPT/Codex): adds 'did you know' (r2 note P8)",
+   "id": "hook",
+   "text": "Did you know? Every month, about three point two quadrillion tokens are processed.",
+   "why": "the fact",
+   "clip": "assets/voice/v4-provisional-silence.wav",
+   "span": [
+    0.0,
+    5.282
+   ],
+   "source": "take",
    "place": {
-    "at": 1.6,
-    "why": "the first token moves 1.6 s before the first word"
+    "at": 1.64,
+    "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
    },
    "words": [
     {
-     "w": "did",
-     "s": 0.12,
-     "e": 0.26
+     "w": "Did",
+     "s": 0.04,
+     "e": 0.228
     },
     {
      "w": "you",
-     "s": 0.26,
-     "e": 0.39
+     "s": 0.298,
+     "e": 0.486
     },
     {
      "w": "know",
-     "s": 0.39,
-     "e": 0.65
+     "s": 0.556,
+     "e": 0.79
     },
     {
-     "w": "three",
-     "s": 0.65,
-     "e": 1.02
-    },
-    {
-     "w": "point",
-     "s": 1.02,
-     "e": 1.44
-    },
-    {
-     "w": "two",
-     "s": 1.44,
-     "e": 1.73
-    },
-    {
-     "w": "quadrillion",
-     "s": 1.73,
-     "e": 2.52
-    },
-    {
-     "w": "tokens",
-     "s": 2.52,
-     "e": 3.19
-    },
-    {
-     "w": "are",
-     "s": 3.19,
-     "e": 3.35
-    },
-    {
-     "w": "processed",
-     "s": 3.35,
-     "e": 4.08
-    },
-    {
-     "w": "every",
-     "s": 4.08,
-     "e": 4.35
+     "w": "Every",
+     "s": 0.86,
+     "e": 1.14
     },
     {
      "w": "month",
-     "s": 4.35,
-     "e": 4.82
-    }
-   ],
-   "source": "cloned"
-  },
-  {
-   "id": "N02",
-   "text": "A token is a small piece of text: a short word, or part of a longer one.",
-   "clip": "assets/voice/N02.wav",
-   "voice": "Hadi, cloned voice (ChatGPT/Codex delivery Dec 7, take N02)",
-   "place": {
-    "after": "L01",
-    "gap": 0.6,
-    "why": "the definition answers the question the hook raises, so it follows within the thought"
-   },
-   "words": [
-    {
-     "w": "A",
-     "s": 0.12,
-     "e": 0.21
-    },
-    {
-     "w": "token",
-     "s": 0.21,
-     "e": 0.49
-    },
-    {
-     "w": "is",
-     "s": 0.49,
-     "e": 0.91
-    },
-    {
-     "w": "a",
-     "s": 0.91,
-     "e": 1.09
-    },
-    {
-     "w": "small",
-     "s": 1.09,
-     "e": 1.43
-    },
-    {
-     "w": "piece",
-     "s": 1.43,
-     "e": 1.83
-    },
-    {
-     "w": "of",
-     "s": 1.83,
-     "e": 2.07
-    },
-    {
-     "w": "text:",
-     "s": 2.07,
-     "e": 2.45
-    },
-    {
-     "w": "a",
-     "s": 3.13,
-     "e": 3.25
-    },
-    {
-     "w": "short",
-     "s": 3.25,
-     "e": 3.53
-    },
-    {
-     "w": "word,",
-     "s": 3.53,
-     "e": 3.99
-    },
-    {
-     "w": "or",
-     "s": 3.99,
-     "e": 4.55
-    },
-    {
-     "w": "part",
-     "s": 4.55,
-     "e": 4.83
-    },
-    {
-     "w": "of",
-     "s": 4.83,
-     "e": 5.07
-    },
-    {
-     "w": "a",
-     "s": 5.07,
-     "e": 5.17
-    },
-    {
-     "w": "longer",
-     "s": 5.17,
-     "e": 5.51
-    },
-    {
-     "w": "one.",
-     "s": 5.51,
-     "e": 6.09
-    }
-   ],
-   "source": "cloned"
-  },
-  {
-   "id": "N03",
-   "text": "And that number is Google alone, by Google's own count.",
-   "clip": "assets/voice/N03.wav",
-   "voice": "Hadi, cloned voice (ChatGPT/Codex delivery Dec 7, take N03)",
-   "place": {
-    "after": "N02",
-    "gap": 1.2,
-    "why": "a new idea (who processes it): paragraph gap, and time to see the word split into tokens"
-   },
-   "words": [
-    {
-     "w": "And",
-     "s": 0.12,
-     "e": 0.21
-    },
-    {
-     "w": "that",
-     "s": 0.21,
-     "e": 0.39
-    },
-    {
-     "w": "number",
-     "s": 0.39,
-     "e": 0.77
-    },
-    {
-     "w": "is",
-     "s": 0.77,
-     "e": 1.01
-    },
-    {
-     "w": "Google",
-     "s": 1.01,
-     "e": 1.27
-    },
-    {
-     "w": "alone,",
-     "s": 1.27,
-     "e": 1.81
-    },
-    {
-     "w": "by",
-     "s": 1.81,
-     "e": 2.35
-    },
-    {
-     "w": "Google's",
-     "s": 2.35,
-     "e": 2.91
-    },
-    {
-     "w": "own",
-     "s": 2.91,
-     "e": 3.11
-    },
-    {
-     "w": "count.",
-     "s": 3.11,
-     "e": 3.45
-    }
-   ],
-   "source": "cloned"
-  },
-  {
-   "id": "L03",
-   "text": "its monthly processing grew by more than three hundred times in two years",
-   "clip": "assets/voice/L03.wav",
-   "voice": "Hadi, published master recording",
-   "place": {
-    "after": "N03",
-    "gap": 0.6,
-    "why": "same thought: growth of the same number"
-   },
-   "words": [
-    {
-     "w": "its",
-     "s": 0.12,
-     "e": 0.36
-    },
-    {
-     "w": "monthly",
-     "s": 0.36,
-     "e": 0.75
-    },
-    {
-     "w": "processing",
-     "s": 0.75,
-     "e": 1.54
-    },
-    {
-     "w": "grew",
-     "s": 1.54,
-     "e": 1.8
-    },
-    {
-     "w": "by",
-     "s": 1.8,
-     "e": 2.02
-    },
-    {
-     "w": "more",
-     "s": 2.02,
-     "e": 2.34
-    },
-    {
-     "w": "than",
-     "s": 2.34,
-     "e": 2.55
-    },
-    {
-     "w": "three",
-     "s": 2.55,
-     "e": 2.78
-    },
-    {
-     "w": "hundred",
-     "s": 2.78,
-     "e": 3.13
-    },
-    {
-     "w": "times",
-     "s": 3.13,
-     "e": 3.58
-    },
-    {
-     "w": "in",
-     "s": 3.58,
-     "e": 3.68
-    },
-    {
-     "w": "two",
-     "s": 3.68,
-     "e": 3.92
-    },
-    {
-     "w": "years",
-     "s": 3.92,
-     "e": 4.26
-    }
-   ],
-   "source": "master"
-  },
-  {
-   "id": "L04",
-   "text": "to understand the scale consider this the usable public text written by people is estimated at three hundred trillion tokens",
-   "clip": "assets/voice/L04.wav",
-   "voice": "Hadi, published master recording",
-   "place": {
-    "after": "L03",
-    "gap": 1.2,
-    "why": "paragraph: the comparison begins"
-   },
-   "words": [
-    {
-     "w": "to",
-     "s": 0.12,
-     "e": 0.21
-    },
-    {
-     "w": "understand",
-     "s": 0.21,
-     "e": 0.63
-    },
-    {
-     "w": "the",
-     "s": 0.63,
-     "e": 0.69
-    },
-    {
-     "w": "scale",
-     "s": 0.69,
-     "e": 1.03
-    },
-    {
-     "w": "consider",
-     "s": 1.58,
-     "e": 1.94
-    },
-    {
-     "w": "this",
-     "s": 1.94,
-     "e": 2.21
-    },
-    {
-     "w": "the",
-     "s": 2.36,
-     "e": 2.98
-    },
-    {
-     "w": "usable",
-     "s": 2.98,
-     "e": 3.39
-    },
-    {
-     "w": "public",
-     "s": 3.39,
-     "e": 3.76
-    },
-    {
-     "w": "text",
-     "s": 3.76,
-     "e": 4.25
-    },
-    {
-     "w": "written",
-     "s": 4.25,
-     "e": 4.58
-    },
-    {
-     "w": "by",
-     "s": 4.58,
-     "e": 4.71
-    },
-    {
-     "w": "people",
-     "s": 4.71,
-     "e": 5.02
-    },
-    {
-     "w": "is",
-     "s": 5.02,
-     "e": 5.14
-    },
-    {
-     "w": "estimated",
-     "s": 5.14,
-     "e": 5.6
-    },
-    {
-     "w": "at",
-     "s": 5.6,
-     "e": 5.8
-    },
-    {
-     "w": "three",
-     "s": 5.8,
-     "e": 6.0
-    },
-    {
-     "w": "hundred",
-     "s": 6.0,
-     "e": 6.29
-    },
-    {
-     "w": "trillion",
-     "s": 6.29,
-     "e": 6.64
-    },
-    {
-     "w": "tokens",
-     "s": 6.64,
-     "e": 7.06
-    }
-   ],
-   "source": "master"
-  },
-  {
-   "id": "L05",
-   "text": "that's about a tenth of google's monthly volume",
-   "clip": "assets/voice/L05.wav",
-   "voice": "Hadi, published master recording",
-   "place": {
-    "after": "L04",
-    "gap": 1.2,
-    "why": "the viewer needs a beat to see the public-text cube before the ratio"
-   },
-   "words": [
-    {
-     "w": "that's",
-     "s": 0.12,
-     "e": 0.44
-    },
-    {
-     "w": "about",
-     "s": 0.44,
-     "e": 0.73
-    },
-    {
-     "w": "a",
-     "s": 0.73,
-     "e": 0.82
-    },
-    {
-     "w": "tenth",
-     "s": 0.82,
-     "e": 1.3
-    },
-    {
-     "w": "of",
-     "s": 1.3,
+     "s": 1.21,
      "e": 1.49
     },
     {
-     "w": "google's",
-     "s": 1.49,
-     "e": 1.88
-    },
-    {
-     "w": "monthly",
+     "w": "about",
      "s": 1.88,
-     "e": 2.26
+     "e": 2.16
     },
     {
-     "w": "volume",
-     "s": 2.26,
-     "e": 2.73
-    }
-   ],
-   "source": "master"
-  },
-  {
-   "id": "L06",
-   "text": "let me say that again",
-   "clip": "assets/voice/L06.wav",
-   "voice": "Hadi, published master recording",
-   "place": {
-    "after": "L05",
-    "gap": 1.6,
-    "why": "let 'a tenth' land before the repeat; also part of the +1.9 s that puts L15's last word on the score's stop (src 80.20)"
-   },
-   "words": [
-    {
-     "w": "let",
-     "s": 0.12,
-     "e": 0.31
+     "w": "three",
+     "s": 2.23,
+     "e": 2.51
     },
     {
-     "w": "me",
-     "s": 0.31,
-     "e": 0.43
+     "w": "point",
+     "s": 2.58,
+     "e": 2.86
     },
     {
-     "w": "say",
-     "s": 0.43,
-     "e": 0.72
+     "w": "two",
+     "s": 2.93,
+     "e": 3.118
     },
     {
-     "w": "that",
-     "s": 0.72,
-     "e": 0.89
+     "w": "quadrillion",
+     "s": 3.188,
+     "e": 3.744
     },
     {
-     "w": "again",
-     "s": 0.89,
-     "e": 1.23
-    }
-   ],
-   "source": "master"
-  },
-  {
-   "id": "N10",
-   "text": "Every month, Google alone processes more than ten times that whole estimate. The same words, passing through again and again.",
-   "clip": "assets/voice/N10.wav",
-   "voice": "Hadi, cloned voice (ChatGPT/Codex delivery Dec 7, take N10)",
-   "place": {
-    "after": "L06",
-    "gap": 0.6,
-    "why": "answers 'let me say that again' at once: the repeat is the point, so no pause"
-   },
-   "words": [
-    {
-     "w": "Every",
-     "s": 0.12,
-     "e": 0.35
-    },
-    {
-     "w": "month,",
-     "s": 0.35,
-     "e": 0.65
-    },
-    {
-     "w": "Google",
-     "s": 0.91,
-     "e": 1.07
-    },
-    {
-     "w": "alone",
-     "s": 1.07,
-     "e": 1.59
-    },
-    {
-     "w": "processes",
-     "s": 1.59,
-     "e": 2.07
-    },
-    {
-     "w": "more",
-     "s": 2.07,
-     "e": 2.47
-    },
-    {
-     "w": "than",
-     "s": 2.47,
-     "e": 2.69
-    },
-    {
-     "w": "ten",
-     "s": 2.69,
-     "e": 2.95
-    },
-    {
-     "w": "times",
-     "s": 2.95,
-     "e": 3.31
-    },
-    {
-     "w": "that",
-     "s": 3.31,
-     "e": 3.57
-    },
-    {
-     "w": "whole",
-     "s": 3.57,
-     "e": 3.77
-    },
-    {
-     "w": "estimate.",
-     "s": 3.77,
-     "e": 4.19
-    },
-    {
-     "w": "The",
-     "s": 4.55,
-     "e": 4.65
-    },
-    {
-     "w": "same",
-     "s": 4.65,
-     "e": 4.89
-    },
-    {
-     "w": "words,",
-     "s": 4.89,
-     "e": 5.21
-    },
-    {
-     "w": "passing",
-     "s": 5.55,
-     "e": 5.75
-    },
-    {
-     "w": "through",
-     "s": 5.75,
-     "e": 6.07
-    },
-    {
-     "w": "again",
-     "s": 6.07,
-     "e": 6.43
-    },
-    {
-     "w": "and",
-     "s": 6.43,
-     "e": 6.81
-    },
-    {
-     "w": "again.",
-     "s": 6.81,
-     "e": 7.09
-    }
-   ],
-   "source": "cloned"
-  },
-  {
-   "id": "L08",
-   "text": "and here is what it does every token of it goes to work",
-   "clip": "assets/voice/L08.wav",
-   "voice": "Hadi, published master recording",
-   "place": {
-    "after": "N10",
-    "gap": 2.6,
-    "why": "unit break: the cube opens into the work; +0.6 s for the camera move into the first job (and the score stop alignment)"
-   },
-   "words": [
-    {
-     "w": "and",
-     "s": 0.12,
-     "e": 0.37
-    },
-    {
-     "w": "here",
-     "s": 0.37,
-     "e": 0.61
-    },
-    {
-     "w": "is",
-     "s": 0.61,
-     "e": 0.84
-    },
-    {
-     "w": "what",
-     "s": 0.84,
-     "e": 1.01
-    },
-    {
-     "w": "it",
-     "s": 1.01,
-     "e": 1.13
-    },
-    {
-     "w": "does",
-     "s": 1.13,
-     "e": 1.64
-    },
-    {
-     "w": "every",
-     "s": 2.48,
-     "e": 2.85
-    },
-    {
-     "w": "token",
-     "s": 2.85,
-     "e": 3.37
-    },
-    {
-     "w": "of",
-     "s": 3.37,
-     "e": 3.58
-    },
-    {
-     "w": "it",
-     "s": 3.58,
-     "e": 3.7
-    },
-    {
-     "w": "goes",
-     "s": 3.7,
-     "e": 4.21
-    },
-    {
-     "w": "to",
-     "s": 4.21,
-     "e": 4.39
-    },
-    {
-     "w": "work",
-     "s": 4.39,
-     "e": 4.64
-    }
-   ],
-   "source": "master"
-  },
-  {
-   "id": "L09",
-   "text": "a search comes back as a written answer",
-   "clip": "assets/voice/L09.wav",
-   "voice": "Hadi, published master recording",
-   "place": {
-    "after": "L08",
-    "gap": 0.6,
-    "why": "list item"
-   },
-   "words": [
-    {
-     "w": "a",
-     "s": 0.12,
-     "e": 0.2
-    },
-    {
-     "w": "search",
-     "s": 0.2,
-     "e": 0.77
-    },
-    {
-     "w": "comes",
-     "s": 0.77,
-     "e": 1.17
-    },
-    {
-     "w": "back",
-     "s": 1.17,
-     "e": 1.61
-    },
-    {
-     "w": "as",
-     "s": 1.61,
-     "e": 1.88
-    },
-    {
-     "w": "a",
-     "s": 1.88,
-     "e": 1.94
-    },
-    {
-     "w": "written",
-     "s": 1.94,
-     "e": 2.34
-    },
-    {
-     "w": "answer",
-     "s": 2.34,
-     "e": 2.74
-    }
-   ],
-   "source": "master"
-  },
-  {
-   "id": "L10",
-   "text": "a voice becomes text a long document a summary",
-   "clip": "assets/voice/L10.wav",
-   "voice": "Hadi, published master recording",
-   "place": {
-    "after": "L09",
-    "gap": 0.6,
-    "why": "list item: the next kinds of job"
-   },
-   "words": [
-    {
-     "w": "a",
-     "s": 0.12,
-     "e": 0.18
-    },
-    {
-     "w": "voice",
-     "s": 0.18,
-     "e": 0.45
-    },
-    {
-     "w": "becomes",
-     "s": 0.45,
-     "e": 0.85
-    },
-    {
-     "w": "text",
-     "s": 0.85,
-     "e": 1.21
-    },
-    {
-     "w": "a",
-     "s": 1.58,
-     "e": 1.67
-    },
-    {
-     "w": "long",
-     "s": 1.67,
-     "e": 1.96
-    },
-    {
-     "w": "document",
-     "s": 1.96,
-     "e": 2.39
-    },
-    {
-     "w": "a",
-     "s": 2.74,
-     "e": 2.81
-    },
-    {
-     "w": "summary",
-     "s": 2.81,
-     "e": 3.35
-    }
-   ],
-   "source": "master"
-  },
-  {
-   "id": "L13",
-   "text": "words written in one language are read in another",
-   "clip": "assets/voice/L13.wav",
-   "voice": "Hadi, cloned voice re-take (ChatGPT/Codex): past-tense 'read' (r2 note P7)",
-   "place": {
-    "after": "L10",
-    "gap": 0.6,
-    "why": "list item: the last kind of job, a translation, before the pull back to scale"
-   },
-   "words": [
-    {
-     "w": "words",
-     "s": 0.12,
-     "e": 0.52
-    },
-    {
-     "w": "written",
-     "s": 0.52,
-     "e": 0.84
-    },
-    {
-     "w": "in",
-     "s": 0.84,
-     "e": 0.95
-    },
-    {
-     "w": "one",
-     "s": 0.95,
-     "e": 1.21
-    },
-    {
-     "w": "language",
-     "s": 1.21,
-     "e": 1.75
+     "w": "tokens",
+     "s": 3.814,
+     "e": 4.14
     },
     {
      "w": "are",
-     "s": 1.85,
-     "e": 1.98
+     "s": 4.21,
+     "e": 4.398
     },
     {
-     "w": "read",
-     "s": 1.98,
-     "e": 2.26
-    },
-    {
-     "w": "in",
-     "s": 2.26,
-     "e": 2.38
-    },
-    {
-     "w": "another",
-     "s": 2.38,
-     "e": 2.89
-    }
-   ],
-   "source": "cloned"
-  },
-  {
-   "id": "L11",
-   "text": "millions of hours of speech become text",
-   "clip": "assets/voice/L11.wav",
-   "voice": "Hadi, published master recording",
-   "source": "master",
-   "place": {
-    "after": "L13",
-    "gap": 0.6,
-    "why": "zoom out: the jobs at the scale of a city, speech first"
-   },
-   "words": [
-    {
-     "w": "millions",
-     "s": 0.12,
-     "e": 0.52
-    },
-    {
-     "w": "of",
-     "s": 0.52,
-     "e": 0.68
-    },
-    {
-     "w": "hours",
-     "s": 0.68,
-     "e": 1.02
-    },
-    {
-     "w": "of",
-     "s": 1.02,
-     "e": 1.12
-    },
-    {
-     "w": "speech",
-     "s": 1.12,
-     "e": 1.58
-    },
-    {
-     "w": "become",
-     "s": 1.58,
-     "e": 1.94
-    },
-    {
-     "w": "text",
-     "s": 1.94,
-     "e": 2.54
+     "w": "processed",
+     "s": 4.468,
+     "e": 4.932
     }
    ]
   },
   {
-   "id": "L12",
-   "text": "billions of searches are answered in written words",
-   "clip": "assets/voice/L12.wav",
-   "voice": "Hadi, published master recording",
-   "place": {
-    "after": "L11",
-    "gap": 0.6,
-    "why": "zoom out continues: searches, the biggest count"
-   },
-   "words": [
-    {
-     "w": "billions",
-     "s": 0.12,
-     "e": 0.63
-    },
-    {
-     "w": "of",
-     "s": 0.63,
-     "e": 0.72
-    },
-    {
-     "w": "searches",
-     "s": 0.72,
-     "e": 1.32
-    },
-    {
-     "w": "are",
-     "s": 1.32,
-     "e": 1.48
-    },
-    {
-     "w": "answered",
-     "s": 1.48,
-     "e": 1.87
-    },
-    {
-     "w": "in",
-     "s": 1.87,
-     "e": 1.98
-    },
-    {
-     "w": "written",
-     "s": 1.98,
-     "e": 2.25
-    },
-    {
-     "w": "words",
-     "s": 2.25,
-     "e": 2.56
-    }
+   "id": "token",
+   "text": "A token is a small piece of text: a short word, or part of a longer one.",
+   "why": "what a token is",
+   "clip": "assets/voice/v4-provisional-silence.wav",
+   "span": [
+    5.382,
+    11.0
    ],
-   "source": "master"
-  },
-  {
-   "id": "L14",
-   "text": "if the electron stream was a general form of energy the token stream is a general form of intelligence",
-   "clip": "assets/voice/L14.wav",
-   "voice": "Hadi, published master recording",
+   "source": "take",
    "place": {
-    "after": "L12",
-    "gap": 1.2,
-    "why": "paragraph: the thesis after the examples"
+    "at": 7.102,
+    "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
    },
    "words": [
     {
-     "w": "if",
-     "s": 0.12,
-     "e": 0.26
-    },
-    {
-     "w": "the",
-     "s": 0.26,
-     "e": 0.38
-    },
-    {
-     "w": "electron",
-     "s": 0.38,
-     "e": 0.88
-    },
-    {
-     "w": "stream",
-     "s": 0.88,
-     "e": 1.36
-    },
-    {
-     "w": "was",
-     "s": 1.36,
-     "e": 1.5
-    },
-    {
-     "w": "a",
-     "s": 1.5,
-     "e": 1.57
-    },
-    {
-     "w": "general",
-     "s": 1.57,
-     "e": 2.11
-    },
-    {
-     "w": "form",
-     "s": 2.11,
-     "e": 2.46
-    },
-    {
-     "w": "of",
-     "s": 2.46,
-     "e": 2.61
-    },
-    {
-     "w": "energy",
-     "s": 2.61,
-     "e": 3.01
-    },
-    {
-     "w": "the",
-     "s": 3.15,
-     "e": 3.41
+     "w": "A",
+     "s": 5.502,
+     "e": 5.598
     },
     {
      "w": "token",
-     "s": 3.88,
-     "e": 4.39
-    },
-    {
-     "w": "stream",
-     "s": 4.39,
-     "e": 4.9
+     "s": 5.668,
+     "e": 5.948
     },
     {
      "w": "is",
-     "s": 4.9,
-     "e": 5.11
+     "s": 6.018,
+     "e": 6.16
     },
     {
      "w": "a",
-     "s": 5.11,
-     "e": 5.2
-    },
-    {
-     "w": "general",
-     "s": 5.2,
-     "e": 5.71
-    },
-    {
-     "w": "form",
-     "s": 5.71,
-     "e": 6.19
-    },
-    {
-     "w": "of",
-     "s": 6.19,
-     "e": 6.41
-    },
-    {
-     "w": "intelligence",
-     "s": 6.41,
-     "e": 7.04
-    }
-   ],
-   "source": "master"
-  },
-  {
-   "id": "L15",
-   "text": "so humanity with its machines is now processing language at this scale",
-   "clip": "assets/voice/L15.wav",
-   "voice": "Hadi, published master recording",
-   "place": {
-    "after": "L14",
-    "gap": 1.5,
-    "why": "paragraph: the summing up; +0.3 s so the last word of L15 meets the score's stop"
-   },
-   "words": [
-    {
-     "w": "so",
-     "s": 0.12,
-     "e": 0.26
-    },
-    {
-     "w": "humanity",
-     "s": 0.47,
-     "e": 1.06
-    },
-    {
-     "w": "with",
-     "s": 1.06,
-     "e": 1.26
-    },
-    {
-     "w": "its",
-     "s": 1.26,
-     "e": 1.4
-    },
-    {
-     "w": "machines",
-     "s": 1.4,
-     "e": 1.97
-    },
-    {
-     "w": "is",
-     "s": 1.97,
-     "e": 2.16
-    },
-    {
-     "w": "now",
-     "s": 2.16,
-     "e": 2.38
-    },
-    {
-     "w": "processing",
-     "s": 2.38,
-     "e": 3.06
-    },
-    {
-     "w": "language",
-     "s": 3.06,
-     "e": 3.53
-    },
-    {
-     "w": "at",
-     "s": 3.53,
-     "e": 3.71
-    },
-    {
-     "w": "this",
-     "s": 3.71,
-     "e": 3.94
-    },
-    {
-     "w": "scale",
-     "s": 3.94,
-     "e": 4.41
-    }
-   ],
-   "source": "master"
-  },
-  {
-   "id": "L16",
-   "text": "think about it",
-   "clip": "assets/voice/L16.wav",
-   "voice": "Hadi, published master recording",
-   "place": {
-    "after": "L15",
-    "gap": 1.2,
-    "why": "silence as an effect: music out, tokens freeze, then the line"
-   },
-   "words": [
-    {
-     "w": "think",
-     "s": 0.12,
-     "e": 0.5
-    },
-    {
-     "w": "about",
-     "s": 0.5,
-     "e": 0.84
-    },
-    {
-     "w": "it",
-     "s": 0.84,
-     "e": 1.15
-    }
-   ],
-   "source": "master"
-  },
-  {
-   "id": "L17",
-   "text": "if industrialization multiplied humanity's physical power this could be the start of an era that multiplies humanity's cognitive power",
-   "clip": "assets/voice/L17.wav",
-   "voice": "Hadi, published master recording",
-   "place": {
-    "after": "L16",
-    "gap": 1.2,
-    "why": "the frozen frame holds for the thought before the comparison"
-   },
-   "words": [
-    {
-     "w": "if",
-     "s": 0.12,
-     "e": 0.24
-    },
-    {
-     "w": "industrialization",
-     "s": 0.24,
-     "e": 1.13
-    },
-    {
-     "w": "multiplied",
-     "s": 1.13,
-     "e": 1.63
-    },
-    {
-     "w": "humanity's",
-     "s": 1.63,
-     "e": 2.22
-    },
-    {
-     "w": "physical",
-     "s": 2.22,
-     "e": 2.6
-    },
-    {
-     "w": "power",
-     "s": 2.6,
-     "e": 2.91
-    },
-    {
-     "w": "this",
-     "s": 3.56,
-     "e": 3.79
-    },
-    {
-     "w": "could",
-     "s": 3.79,
-     "e": 3.94
-    },
-    {
-     "w": "be",
-     "s": 3.94,
-     "e": 4.06
-    },
-    {
-     "w": "the",
-     "s": 4.06,
-     "e": 4.14
-    },
-    {
-     "w": "start",
-     "s": 4.14,
-     "e": 4.54
-    },
-    {
-     "w": "of",
-     "s": 4.54,
-     "e": 4.69
-    },
-    {
-     "w": "an",
-     "s": 4.69,
-     "e": 4.79
-    },
-    {
-     "w": "era",
-     "s": 4.79,
-     "e": 5.12
-    },
-    {
-     "w": "that",
-     "s": 5.12,
-     "e": 5.3
-    },
-    {
-     "w": "multiplies",
-     "s": 5.3,
-     "e": 5.9
-    },
-    {
-     "w": "humanity's",
-     "s": 5.9,
-     "e": 6.5
-    },
-    {
-     "w": "cognitive",
-     "s": 6.5,
-     "e": 6.97
-    },
-    {
-     "w": "power",
-     "s": 6.97,
-     "e": 7.4
-    }
-   ],
-   "source": "master"
-  },
-  {
-   "id": "L18",
-   "text": "what set this in motion the trail leads back to a paper from twenty seventeen attention is all you need",
-   "clip": "assets/voice/L18.wav",
-   "voice": "Hadi, published master recording",
-   "place": {
-    "after": "L17",
-    "gap": 2.2,
-    "why": "unit break: the stream runs back to 2017"
-   },
-   "words": [
-    {
-     "w": "what",
-     "s": 0.12,
-     "e": 0.25
-    },
-    {
-     "w": "set",
-     "s": 0.25,
-     "e": 0.5
-    },
-    {
-     "w": "this",
-     "s": 0.5,
-     "e": 0.74
-    },
-    {
-     "w": "in",
-     "s": 0.74,
-     "e": 0.88
-    },
-    {
-     "w": "motion",
-     "s": 0.88,
-     "e": 1.35
-    },
-    {
-     "w": "the",
-     "s": 1.99,
-     "e": 2.06
-    },
-    {
-     "w": "trail",
-     "s": 2.06,
-     "e": 2.41
-    },
-    {
-     "w": "leads",
-     "s": 2.41,
-     "e": 2.69
-    },
-    {
-     "w": "back",
-     "s": 2.69,
-     "e": 2.9
-    },
-    {
-     "w": "to",
-     "s": 2.9,
-     "e": 3.0
-    },
-    {
-     "w": "a",
-     "s": 3.0,
-     "e": 3.06
-    },
-    {
-     "w": "paper",
-     "s": 3.06,
-     "e": 3.49
-    },
-    {
-     "w": "from",
-     "s": 3.49,
-     "e": 3.73
-    },
-    {
-     "w": "twenty",
-     "s": 3.73,
-     "e": 3.98
-    },
-    {
-     "w": "seventeen",
-     "s": 3.98,
-     "e": 4.41
-    },
-    {
-     "w": "attention",
-     "s": 4.6,
-     "e": 5.08
-    },
-    {
-     "w": "is",
-     "s": 5.58,
-     "e": 6.23
-    },
-    {
-     "w": "all",
      "s": 6.23,
-     "e": 6.45
+     "e": 6.326
     },
     {
-     "w": "you",
-     "s": 6.45,
-     "e": 6.58
+     "w": "small",
+     "s": 6.396,
+     "e": 6.676
     },
     {
-     "w": "need",
-     "s": 6.58,
-     "e": 6.87
-    }
-   ],
-   "source": "master"
-  },
-  {
-   "id": "L19",
-   "text": "by then building ai models that could understand and translate language had long been a holy grail",
-   "clip": "assets/voice/L19.wav",
-   "voice": "Hadi, published master recording",
-   "place": {
-    "after": "L18",
-    "gap": 0.6,
-    "why": "same story"
-   },
-   "words": [
-    {
-     "w": "by",
-     "s": 0.12,
-     "e": 0.3
-    },
-    {
-     "w": "then",
-     "s": 0.3,
-     "e": 0.48
-    },
-    {
-     "w": "building",
-     "s": 0.75,
-     "e": 1.22
-    },
-    {
-     "w": "ai",
-     "s": 1.22,
-     "e": 1.55
-    },
-    {
-     "w": "models",
-     "s": 1.55,
-     "e": 2.15
-    },
-    {
-     "w": "that",
-     "s": 2.32,
-     "e": 2.5
-    },
-    {
-     "w": "could",
-     "s": 2.5,
-     "e": 2.67
-    },
-    {
-     "w": "understand",
-     "s": 2.67,
-     "e": 3.3
-    },
-    {
-     "w": "and",
-     "s": 3.3,
-     "e": 3.45
-    },
-    {
-     "w": "translate",
-     "s": 3.45,
-     "e": 3.94
-    },
-    {
-     "w": "language",
-     "s": 3.94,
-     "e": 4.51
-    },
-    {
-     "w": "had",
-     "s": 4.78,
-     "e": 4.97
-    },
-    {
-     "w": "long",
-     "s": 4.97,
-     "e": 5.31
-    },
-    {
-     "w": "been",
-     "s": 5.31,
-     "e": 5.61
-    },
-    {
-     "w": "a",
-     "s": 5.61,
-     "e": 5.76
-    },
-    {
-     "w": "holy",
-     "s": 5.76,
-     "e": 6.12
-    },
-    {
-     "w": "grail",
-     "s": 6.12,
-     "e": 6.53
-    }
-   ],
-   "source": "master"
-  },
-  {
-   "id": "L20",
-   "text": "learning to predict the next word offered a way into the patterns of language",
-   "clip": "assets/voice/L20.wav",
-   "voice": "Hadi, published master recording",
-   "place": {
-    "after": "L19",
-    "gap": 0.6,
-    "why": "same story"
-   },
-   "words": [
-    {
-     "w": "learning",
-     "s": 0.12,
-     "e": 0.51
-    },
-    {
-     "w": "to",
-     "s": 0.51,
-     "e": 0.66
-    },
-    {
-     "w": "predict",
-     "s": 0.66,
-     "e": 1.17
-    },
-    {
-     "w": "the",
-     "s": 1.17,
-     "e": 1.29
-    },
-    {
-     "w": "next",
-     "s": 1.29,
-     "e": 1.69
-    },
-    {
-     "w": "word",
-     "s": 1.69,
-     "e": 2.01
-    },
-    {
-     "w": "offered",
-     "s": 2.01,
-     "e": 2.52
-    },
-    {
-     "w": "a",
-     "s": 2.52,
-     "e": 2.61
-    },
-    {
-     "w": "way",
-     "s": 2.61,
-     "e": 3.16
-    },
-    {
-     "w": "into",
-     "s": 3.16,
-     "e": 3.37
-    },
-    {
-     "w": "the",
-     "s": 3.37,
-     "e": 3.48
-    },
-    {
-     "w": "patterns",
-     "s": 3.48,
-     "e": 4.12
+     "w": "piece",
+     "s": 6.746,
+     "e": 7.026
     },
     {
      "w": "of",
-     "s": 4.12,
-     "e": 4.24
-    },
-    {
-     "w": "language",
-     "s": 4.24,
-     "e": 4.7
-    }
-   ],
-   "source": "master"
-  },
-  {
-   "id": "L21",
-   "text": "so a team at google built a new architecture around attention",
-   "clip": "assets/voice/L21.wav",
-   "voice": "Hadi, published master recording",
-   "place": {
-    "after": "L20",
-    "gap": 0.6,
-    "why": "same story"
-   },
-   "words": [
-    {
-     "w": "so",
-     "s": 0.12,
-     "e": 0.76
-    },
-    {
-     "w": "a",
-     "s": 0.76,
-     "e": 0.84
-    },
-    {
-     "w": "team",
-     "s": 0.84,
-     "e": 1.17
-    },
-    {
-     "w": "at",
-     "s": 1.17,
-     "e": 1.26
-    },
-    {
-     "w": "google",
-     "s": 1.26,
-     "e": 1.69
-    },
-    {
-     "w": "built",
-     "s": 1.69,
-     "e": 2.01
-    },
-    {
-     "w": "a",
-     "s": 2.01,
-     "e": 2.07
-    },
-    {
-     "w": "new",
-     "s": 2.07,
-     "e": 2.31
-    },
-    {
-     "w": "architecture",
-     "s": 2.31,
-     "e": 3.0
-    },
-    {
-     "w": "around",
-     "s": 3.0,
-     "e": 3.32
-    },
-    {
-     "w": "attention",
-     "s": 3.32,
-     "e": 3.73
-    }
-   ],
-   "source": "master"
-  },
-  {
-   "id": "L22",
-   "text": "it could learn which earlier words mattered and pay more attention to them when predicting the next word",
-   "clip": "assets/voice/L22.wav",
-   "voice": "Hadi, published master recording",
-   "place": {
-    "after": "L21",
-    "gap": 0.6,
-    "why": "same story"
-   },
-   "words": [
-    {
-     "w": "it",
-     "s": 0.12,
-     "e": 0.26
-    },
-    {
-     "w": "could",
-     "s": 0.26,
-     "e": 0.5
-    },
-    {
-     "w": "learn",
-     "s": 0.5,
-     "e": 0.82
-    },
-    {
-     "w": "which",
-     "s": 0.82,
-     "e": 1.1
-    },
-    {
-     "w": "earlier",
-     "s": 1.23,
-     "e": 1.59
-    },
-    {
-     "w": "words",
-     "s": 1.59,
-     "e": 1.96
-    },
-    {
-     "w": "mattered",
-     "s": 1.96,
-     "e": 2.76
-    },
-    {
-     "w": "and",
-     "s": 2.76,
-     "e": 3.07
-    },
-    {
-     "w": "pay",
-     "s": 3.07,
-     "e": 3.34
-    },
-    {
-     "w": "more",
-     "s": 3.34,
-     "e": 3.69
-    },
-    {
-     "w": "attention",
-     "s": 3.69,
-     "e": 4.31
-    },
-    {
-     "w": "to",
-     "s": 4.31,
-     "e": 4.44
-    },
-    {
-     "w": "them",
-     "s": 4.44,
-     "e": 4.77
-    },
-    {
-     "w": "when",
-     "s": 4.77,
-     "e": 4.95
-    },
-    {
-     "w": "predicting",
-     "s": 4.95,
-     "e": 5.62
-    },
-    {
-     "w": "the",
-     "s": 5.62,
-     "e": 5.71
-    },
-    {
-     "w": "next",
-     "s": 5.71,
-     "e": 6.08
-    },
-    {
-     "w": "word",
-     "s": 6.08,
-     "e": 6.35
-    }
-   ],
-   "source": "master"
-  },
-  {
-   "id": "N29",
-   "text": "Finish the sentence: “I tied my boat at the …” The word boat points to dock. Change boat to horse, and it points to post.",
-   "clip": "assets/voice/N29.wav",
-   "voice": "Hadi, cloned voice (ChatGPT/Codex delivery Dec 7, take N29)",
-   "place": {
-    "after": "L22",
-    "gap": 0.6,
-    "why": "the example illustrates the line just said"
-   },
-   "words": [
-    {
-     "w": "Finish",
-     "s": 0.12,
-     "e": 0.35
-    },
-    {
-     "w": "the",
-     "s": 0.35,
-     "e": 0.61
-    },
-    {
-     "w": "sentence:",
-     "s": 0.61,
-     "e": 0.99
-    },
-    {
-     "w": "“I",
-     "s": 1.73,
-     "e": 1.79
-    },
-    {
-     "w": "tied",
-     "s": 1.79,
-     "e": 2.05
-    },
-    {
-     "w": "my",
-     "s": 2.05,
-     "e": 2.37
-    },
-    {
-     "w": "boat",
-     "s": 2.37,
-     "e": 2.69
-    },
-    {
-     "w": "at",
-     "s": 2.69,
-     "e": 2.89
-    },
-    {
-     "w": "the",
-     "s": 2.89,
-     "e": 3.13
-    },
-    {
-     "w": "…”",
-     "s": 3.13,
-     "e": 3.49
-    },
-    {
-     "w": "The",
-     "s": 3.49,
-     "e": 3.69
-    },
-    {
-     "w": "word",
-     "s": 3.69,
-     "e": 3.91
-    },
-    {
-     "w": "boat",
-     "s": 3.91,
-     "e": 4.25
-    },
-    {
-     "w": "points",
-     "s": 4.25,
-     "e": 4.63
-    },
-    {
-     "w": "to",
-     "s": 4.63,
-     "e": 5.03
-    },
-    {
-     "w": "dock.",
-     "s": 5.03,
-     "e": 5.25
-    },
-    {
-     "w": "Change",
-     "s": 5.73,
-     "e": 5.99
-    },
-    {
-     "w": "boat",
-     "s": 5.99,
-     "e": 6.41
-    },
-    {
-     "w": "to",
-     "s": 6.41,
-     "e": 6.67
-    },
-    {
-     "w": "horse,",
-     "s": 6.67,
-     "e": 6.95
-    },
-    {
-     "w": "and",
-     "s": 7.45,
-     "e": 7.55
-    },
-    {
-     "w": "it",
-     "s": 7.55,
-     "e": 7.67
-    },
-    {
-     "w": "points",
-     "s": 7.67,
-     "e": 7.91
-    },
-    {
-     "w": "to",
-     "s": 7.91,
-     "e": 8.21
-    },
-    {
-     "w": "post.",
-     "s": 8.21,
-     "e": 8.45
-    }
-   ],
-   "source": "cloned"
-  },
-  {
-   "id": "N30",
-   "text": "The team tested it on translation, English into German and French, and it set new records.",
-   "clip": "assets/voice/N30.wav",
-   "voice": "Hadi, cloned voice (ChatGPT/Codex delivery Dec 7, take N30)",
-   "place": {
-    "after": "N29",
-    "gap": 1.2,
-    "why": "paragraph: from how attention works to the proof that it worked"
-   },
-   "words": [
-    {
-     "w": "The",
-     "s": 0.12,
-     "e": 0.23
-    },
-    {
-     "w": "team",
-     "s": 0.23,
-     "e": 0.49
-    },
-    {
-     "w": "tested",
-     "s": 0.49,
-     "e": 0.97
-    },
-    {
-     "w": "it",
-     "s": 0.97,
-     "e": 1.15
-    },
-    {
-     "w": "on",
-     "s": 1.15,
-     "e": 1.39
-    },
-    {
-     "w": "translation,",
-     "s": 1.39,
-     "e": 2.03
-    },
-    {
-     "w": "English",
-     "s": 2.55,
-     "e": 2.73
-    },
-    {
-     "w": "into",
-     "s": 2.73,
-     "e": 3.07
-    },
-    {
-     "w": "German",
-     "s": 3.07,
-     "e": 3.39
-    },
-    {
-     "w": "and",
-     "s": 3.39,
-     "e": 3.73
-    },
-    {
-     "w": "French,",
-     "s": 3.73,
-     "e": 4.01
-    },
-    {
-     "w": "and",
-     "s": 4.39,
-     "e": 4.59
-    },
-    {
-     "w": "it",
-     "s": 4.59,
-     "e": 4.71
-    },
-    {
-     "w": "set",
-     "s": 4.71,
-     "e": 4.93
-    },
-    {
-     "w": "new",
-     "s": 4.93,
-     "e": 5.21
-    },
-    {
-     "w": "records.",
-     "s": 5.21,
-     "e": 5.63
-    }
-   ],
-   "source": "cloned"
-  },
-  {
-   "id": "L23",
-   "text": "the transformer was born a model of language that could learn from vast collections of text",
-   "clip": "assets/voice/L23.wav",
-   "voice": "Hadi, published master recording (stray \"a\" removed)",
-   "place": {
-    "after": "N30",
-    "gap": 1.2,
-    "why": "paragraph: the conclusion of the origin story; the layers assemble in this gap"
-   },
-   "words": [
-    {
-     "w": "the",
-     "s": 0.12,
-     "e": 0.24
-    },
-    {
-     "w": "transformer",
-     "s": 0.24,
-     "e": 0.88
-    },
-    {
-     "w": "was",
-     "s": 0.88,
-     "e": 1.12
-    },
-    {
-     "w": "born",
-     "s": 1.12,
-     "e": 1.45
-    },
-    {
-     "w": "a",
-     "s": 1.58,
-     "e": 1.84
-    },
-    {
-     "w": "model",
-     "s": 2.38,
-     "e": 2.8
-    },
-    {
-     "w": "of",
-     "s": 2.8,
-     "e": 2.94
-    },
-    {
-     "w": "language",
-     "s": 2.889,
-     "e": 3.479
-    },
-    {
-     "w": "that",
-     "s": 3.479,
-     "e": 3.669
-    },
-    {
-     "w": "could",
-     "s": 3.669,
-     "e": 3.839
-    },
-    {
-     "w": "learn",
-     "s": 3.839,
-     "e": 4.249
-    },
-    {
-     "w": "from",
-     "s": 4.249,
-     "e": 4.499
-    },
-    {
-     "w": "vast",
-     "s": 4.499,
-     "e": 4.829
-    },
-    {
-     "w": "collections",
-     "s": 4.829,
-     "e": 5.379
-    },
-    {
-     "w": "of",
-     "s": 5.379,
-     "e": 5.489
+     "s": 7.096,
+     "e": 7.238
     },
     {
      "w": "text",
-     "s": 5.489,
-     "e": 5.859
+     "s": 7.308,
+     "e": 7.542
+    },
+    {
+     "w": "a",
+     "s": 8.032,
+     "e": 8.128
+    },
+    {
+     "w": "short",
+     "s": 8.198,
+     "e": 8.478
+    },
+    {
+     "w": "word",
+     "s": 8.548,
+     "e": 8.782
+    },
+    {
+     "w": "or",
+     "s": 9.172,
+     "e": 9.314
+    },
+    {
+     "w": "part",
+     "s": 9.384,
+     "e": 9.618
+    },
+    {
+     "w": "of",
+     "s": 9.688,
+     "e": 9.83
+    },
+    {
+     "w": "a",
+     "s": 9.9,
+     "e": 9.996
+    },
+    {
+     "w": "longer",
+     "s": 10.066,
+     "e": 10.392
+    },
+    {
+     "w": "one",
+     "s": 10.462,
+     "e": 10.65
     }
-   ],
-   "source": "master"
+   ]
   },
   {
-   "id": "N32",
-   "text": "That design is still inside the AI you hear about today. The T in ChatGPT stands for Transformer.",
-   "clip": "assets/voice/N32.wav",
-   "voice": "Hadi, cloned voice (ChatGPT/Codex delivery Dec 7, take N32)",
+   "id": "google",
+   "text": "And that is just Google, by its own count.",
+   "why": "whose count",
+   "clip": "assets/voice/v4-provisional-silence.wav",
+   "span": [
+    11.1,
+    14.372
+   ],
+   "source": "take",
    "place": {
-    "after": "L23",
-    "gap": 0.6,
-    "why": "the payoff follows the birth directly"
+    "at": 12.82,
+    "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
+   },
+   "words": [
+    {
+     "w": "And",
+     "s": 11.22,
+     "e": 11.408
+    },
+    {
+     "w": "that",
+     "s": 11.478,
+     "e": 11.712
+    },
+    {
+     "w": "is",
+     "s": 11.782,
+     "e": 11.924
+    },
+    {
+     "w": "just",
+     "s": 11.994,
+     "e": 12.228
+    },
+    {
+     "w": "Google",
+     "s": 12.298,
+     "e": 12.624
+    },
+    {
+     "w": "by",
+     "s": 13.014,
+     "e": 13.156
+    },
+    {
+     "w": "its",
+     "s": 13.226,
+     "e": 13.414
+    },
+    {
+     "w": "own",
+     "s": 13.484,
+     "e": 13.672
+    },
+    {
+     "w": "count",
+     "s": 13.742,
+     "e": 14.022
+    }
+   ]
+  },
+  {
+   "id": "growth",
+   "text": "In two years, that monthly number grew more than three hundred times.",
+   "why": "how fast it grew",
+   "clip": "assets/voice/v4-provisional-silence.wav",
+   "span": [
+    14.472,
+    19.208
+   ],
+   "source": "take",
+   "place": {
+    "at": 16.192,
+    "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
+   },
+   "words": [
+    {
+     "w": "In",
+     "s": 14.592,
+     "e": 14.734
+    },
+    {
+     "w": "two",
+     "s": 14.804,
+     "e": 14.992
+    },
+    {
+     "w": "years",
+     "s": 15.062,
+     "e": 15.342
+    },
+    {
+     "w": "that",
+     "s": 15.732,
+     "e": 15.966
+    },
+    {
+     "w": "monthly",
+     "s": 16.036,
+     "e": 16.408
+    },
+    {
+     "w": "number",
+     "s": 16.478,
+     "e": 16.804
+    },
+    {
+     "w": "grew",
+     "s": 16.874,
+     "e": 17.108
+    },
+    {
+     "w": "more",
+     "s": 17.178,
+     "e": 17.412
+    },
+    {
+     "w": "than",
+     "s": 17.482,
+     "e": 17.716
+    },
+    {
+     "w": "three",
+     "s": 17.786,
+     "e": 18.066
+    },
+    {
+     "w": "hundred",
+     "s": 18.136,
+     "e": 18.508
+    },
+    {
+     "w": "times",
+     "s": 18.578,
+     "e": 18.858
+    }
+   ]
+  },
+  {
+   "id": "howmuch",
+   "text": "How much is that? All the usable public text people have ever written is estimated at about three hundred trillion tokens.",
+   "why": "the yardstick: all usable public text",
+   "clip": "assets/voice/v4-provisional-silence.wav",
+   "span": [
+    19.308,
+    26.828
+   ],
+   "source": "take",
+   "place": {
+    "at": 21.028,
+    "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
+   },
+   "words": [
+    {
+     "w": "How",
+     "s": 19.428,
+     "e": 19.616
+    },
+    {
+     "w": "much",
+     "s": 19.686,
+     "e": 19.92
+    },
+    {
+     "w": "is",
+     "s": 19.99,
+     "e": 20.132
+    },
+    {
+     "w": "that",
+     "s": 20.202,
+     "e": 20.436
+    },
+    {
+     "w": "All",
+     "s": 20.506,
+     "e": 20.694
+    },
+    {
+     "w": "the",
+     "s": 20.764,
+     "e": 20.952
+    },
+    {
+     "w": "usable",
+     "s": 21.022,
+     "e": 21.348
+    },
+    {
+     "w": "public",
+     "s": 21.418,
+     "e": 21.744
+    },
+    {
+     "w": "text",
+     "s": 21.814,
+     "e": 22.048
+    },
+    {
+     "w": "people",
+     "s": 22.118,
+     "e": 22.444
+    },
+    {
+     "w": "have",
+     "s": 22.514,
+     "e": 22.748
+    },
+    {
+     "w": "ever",
+     "s": 22.818,
+     "e": 23.052
+    },
+    {
+     "w": "written",
+     "s": 23.122,
+     "e": 23.494
+    },
+    {
+     "w": "is",
+     "s": 23.564,
+     "e": 23.706
+    },
+    {
+     "w": "estimated",
+     "s": 23.776,
+     "e": 24.24
+    },
+    {
+     "w": "at",
+     "s": 24.31,
+     "e": 24.452
+    },
+    {
+     "w": "about",
+     "s": 24.522,
+     "e": 24.802
+    },
+    {
+     "w": "three",
+     "s": 24.872,
+     "e": 25.152
+    },
+    {
+     "w": "hundred",
+     "s": 25.222,
+     "e": 25.594
+    },
+    {
+     "w": "trillion",
+     "s": 25.664,
+     "e": 26.082
+    },
+    {
+     "w": "tokens",
+     "s": 26.152,
+     "e": 26.478
+    }
+   ]
+  },
+  {
+   "id": "tenfold",
+   "text": "So in one month, Google alone works through more than ten times that.",
+   "why": "the comparison",
+   "clip": "assets/voice/v4-provisional-silence.wav",
+   "span": [
+    26.928,
+    31.738
+   ],
+   "source": "take",
+   "place": {
+    "at": 28.648,
+    "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
+   },
+   "words": [
+    {
+     "w": "So",
+     "s": 27.048,
+     "e": 27.19
+    },
+    {
+     "w": "in",
+     "s": 27.26,
+     "e": 27.402
+    },
+    {
+     "w": "one",
+     "s": 27.472,
+     "e": 27.66
+    },
+    {
+     "w": "month",
+     "s": 27.73,
+     "e": 28.01
+    },
+    {
+     "w": "Google",
+     "s": 28.4,
+     "e": 28.726
+    },
+    {
+     "w": "alone",
+     "s": 28.796,
+     "e": 29.076
+    },
+    {
+     "w": "works",
+     "s": 29.146,
+     "e": 29.426
+    },
+    {
+     "w": "through",
+     "s": 29.496,
+     "e": 29.868
+    },
+    {
+     "w": "more",
+     "s": 29.938,
+     "e": 30.172
+    },
+    {
+     "w": "than",
+     "s": 30.242,
+     "e": 30.476
+    },
+    {
+     "w": "ten",
+     "s": 30.546,
+     "e": 30.734
+    },
+    {
+     "w": "times",
+     "s": 30.804,
+     "e": 31.084
+    },
+    {
+     "w": "that",
+     "s": 31.154,
+     "e": 31.388
+    }
+   ]
+  },
+  {
+   "id": "again",
+   "text": "Much of it is the same text, passing through again and again.",
+   "why": "the honest caveat: much is repeated",
+   "clip": "assets/voice/v4-provisional-silence.wav",
+   "span": [
+    31.838,
+    36.206
+   ],
+   "source": "take",
+   "place": {
+    "at": 33.558,
+    "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
+   },
+   "words": [
+    {
+     "w": "Much",
+     "s": 31.958,
+     "e": 32.192
+    },
+    {
+     "w": "of",
+     "s": 32.262,
+     "e": 32.404
+    },
+    {
+     "w": "it",
+     "s": 32.474,
+     "e": 32.616
+    },
+    {
+     "w": "is",
+     "s": 32.686,
+     "e": 32.828
+    },
+    {
+     "w": "the",
+     "s": 32.898,
+     "e": 33.086
+    },
+    {
+     "w": "same",
+     "s": 33.156,
+     "e": 33.39
+    },
+    {
+     "w": "text",
+     "s": 33.46,
+     "e": 33.694
+    },
+    {
+     "w": "passing",
+     "s": 34.084,
+     "e": 34.456
+    },
+    {
+     "w": "through",
+     "s": 34.526,
+     "e": 34.898
+    },
+    {
+     "w": "again",
+     "s": 34.968,
+     "e": 35.248
+    },
+    {
+     "w": "and",
+     "s": 35.318,
+     "e": 35.506
+    },
+    {
+     "w": "again",
+     "s": 35.576,
+     "e": 35.856
+    }
+   ]
+  },
+  {
+   "id": "where",
+   "text": "So where does it all go? Each token is part of a small job.",
+   "why": "act 2 opens: where it goes",
+   "clip": "assets/voice/v4-provisional-silence.wav",
+   "span": [
+    37.506,
+    41.61
+   ],
+   "source": "take",
+   "place": {
+    "at": 39.226,
+    "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
+   },
+   "words": [
+    {
+     "w": "So",
+     "s": 37.626,
+     "e": 37.768
+    },
+    {
+     "w": "where",
+     "s": 37.838,
+     "e": 38.118
+    },
+    {
+     "w": "does",
+     "s": 38.188,
+     "e": 38.422
+    },
+    {
+     "w": "it",
+     "s": 38.492,
+     "e": 38.634
+    },
+    {
+     "w": "all",
+     "s": 38.704,
+     "e": 38.892
+    },
+    {
+     "w": "go",
+     "s": 38.962,
+     "e": 39.104
+    },
+    {
+     "w": "Each",
+     "s": 39.174,
+     "e": 39.408
+    },
+    {
+     "w": "token",
+     "s": 39.478,
+     "e": 39.758
+    },
+    {
+     "w": "is",
+     "s": 39.828,
+     "e": 39.97
+    },
+    {
+     "w": "part",
+     "s": 40.04,
+     "e": 40.274
+    },
+    {
+     "w": "of",
+     "s": 40.344,
+     "e": 40.486
+    },
+    {
+     "w": "a",
+     "s": 40.556,
+     "e": 40.652
+    },
+    {
+     "w": "small",
+     "s": 40.722,
+     "e": 41.002
+    },
+    {
+     "w": "job",
+     "s": 41.072,
+     "e": 41.26
+    }
+   ]
+  },
+  {
+   "id": "search",
+   "text": "A search comes back as a written answer.",
+   "why": "job 1",
+   "clip": "assets/voice/v4-provisional-silence.wav",
+   "span": [
+    41.71,
+    44.542
+   ],
+   "source": "take",
+   "place": {
+    "at": 43.43,
+    "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
+   },
+   "words": [
+    {
+     "w": "A",
+     "s": 41.83,
+     "e": 41.926
+    },
+    {
+     "w": "search",
+     "s": 41.996,
+     "e": 42.322
+    },
+    {
+     "w": "comes",
+     "s": 42.392,
+     "e": 42.672
+    },
+    {
+     "w": "back",
+     "s": 42.742,
+     "e": 42.976
+    },
+    {
+     "w": "as",
+     "s": 43.046,
+     "e": 43.188
+    },
+    {
+     "w": "a",
+     "s": 43.258,
+     "e": 43.354
+    },
+    {
+     "w": "written",
+     "s": 43.424,
+     "e": 43.796
+    },
+    {
+     "w": "answer",
+     "s": 43.866,
+     "e": 44.192
+    }
+   ]
+  },
+  {
+   "id": "voice",
+   "text": "A voice becomes text; a long document, a summary.",
+   "why": "jobs 2 and 3",
+   "clip": "assets/voice/v4-provisional-silence.wav",
+   "span": [
+    44.642,
+    48.61
+   ],
+   "source": "take",
+   "place": {
+    "at": 46.362,
+    "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
+   },
+   "words": [
+    {
+     "w": "A",
+     "s": 44.762,
+     "e": 44.858
+    },
+    {
+     "w": "voice",
+     "s": 44.928,
+     "e": 45.208
+    },
+    {
+     "w": "becomes",
+     "s": 45.278,
+     "e": 45.65
+    },
+    {
+     "w": "text",
+     "s": 45.72,
+     "e": 45.954
+    },
+    {
+     "w": "a",
+     "s": 46.444,
+     "e": 46.54
+    },
+    {
+     "w": "long",
+     "s": 46.61,
+     "e": 46.844
+    },
+    {
+     "w": "document",
+     "s": 46.914,
+     "e": 47.332
+    },
+    {
+     "w": "a",
+     "s": 47.722,
+     "e": 47.818
+    },
+    {
+     "w": "summary",
+     "s": 47.888,
+     "e": 48.26
+    }
+   ]
+  },
+  {
+   "id": "lang",
+   "text": "A sentence written in one language is read in another.",
+   "why": "job 4",
+   "clip": "assets/voice/v4-provisional-silence.wav",
+   "span": [
+    48.71,
+    52.334
+   ],
+   "source": "take",
+   "place": {
+    "at": 50.43,
+    "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
+   },
+   "words": [
+    {
+     "w": "A",
+     "s": 48.83,
+     "e": 48.926
+    },
+    {
+     "w": "sentence",
+     "s": 48.996,
+     "e": 49.414
+    },
+    {
+     "w": "written",
+     "s": 49.484,
+     "e": 49.856
+    },
+    {
+     "w": "in",
+     "s": 49.926,
+     "e": 50.068
+    },
+    {
+     "w": "one",
+     "s": 50.138,
+     "e": 50.326
+    },
+    {
+     "w": "language",
+     "s": 50.396,
+     "e": 50.814
+    },
+    {
+     "w": "is",
+     "s": 50.884,
+     "e": 51.026
+    },
+    {
+     "w": "read",
+     "s": 51.096,
+     "e": 51.33
+    },
+    {
+     "w": "in",
+     "s": 51.4,
+     "e": 51.542
+    },
+    {
+     "w": "another",
+     "s": 51.612,
+     "e": 51.984
+    }
+   ]
+  },
+  {
+   "id": "power",
+   "text": "Electricity became a general kind of energy: one current could light a room or run a factory.",
+   "why": "the electricity comparison",
+   "clip": "assets/voice/v4-provisional-silence.wav",
+   "span": [
+    52.434,
+    58.744
+   ],
+   "source": "take",
+   "place": {
+    "at": 54.154,
+    "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
+   },
+   "words": [
+    {
+     "w": "Electricity",
+     "s": 52.554,
+     "e": 53.11
+    },
+    {
+     "w": "became",
+     "s": 53.18,
+     "e": 53.506
+    },
+    {
+     "w": "a",
+     "s": 53.576,
+     "e": 53.672
+    },
+    {
+     "w": "general",
+     "s": 53.742,
+     "e": 54.114
+    },
+    {
+     "w": "kind",
+     "s": 54.184,
+     "e": 54.418
+    },
+    {
+     "w": "of",
+     "s": 54.488,
+     "e": 54.63
+    },
+    {
+     "w": "energy",
+     "s": 54.7,
+     "e": 55.026
+    },
+    {
+     "w": "one",
+     "s": 55.516,
+     "e": 55.704
+    },
+    {
+     "w": "current",
+     "s": 55.774,
+     "e": 56.146
+    },
+    {
+     "w": "could",
+     "s": 56.216,
+     "e": 56.496
+    },
+    {
+     "w": "light",
+     "s": 56.566,
+     "e": 56.846
+    },
+    {
+     "w": "a",
+     "s": 56.916,
+     "e": 57.012
+    },
+    {
+     "w": "room",
+     "s": 57.082,
+     "e": 57.316
+    },
+    {
+     "w": "or",
+     "s": 57.386,
+     "e": 57.528
+    },
+    {
+     "w": "run",
+     "s": 57.598,
+     "e": 57.786
+    },
+    {
+     "w": "a",
+     "s": 57.856,
+     "e": 57.952
+    },
+    {
+     "w": "factory",
+     "s": 58.022,
+     "e": 58.394
+    }
+   ]
+  },
+  {
+   "id": "stream",
+   "text": "Tokens are becoming something like that for language: one stream, many kinds of work.",
+   "why": "tokens as a general current",
+   "clip": "assets/voice/v4-provisional-silence.wav",
+   "span": [
+    58.844,
+    64.838
+   ],
+   "source": "take",
+   "place": {
+    "at": 60.564,
+    "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
+   },
+   "words": [
+    {
+     "w": "Tokens",
+     "s": 58.964,
+     "e": 59.29
+    },
+    {
+     "w": "are",
+     "s": 59.36,
+     "e": 59.548
+    },
+    {
+     "w": "becoming",
+     "s": 59.618,
+     "e": 60.036
+    },
+    {
+     "w": "something",
+     "s": 60.106,
+     "e": 60.57
+    },
+    {
+     "w": "like",
+     "s": 60.64,
+     "e": 60.874
+    },
+    {
+     "w": "that",
+     "s": 60.944,
+     "e": 61.178
+    },
+    {
+     "w": "for",
+     "s": 61.248,
+     "e": 61.436
+    },
+    {
+     "w": "language",
+     "s": 61.506,
+     "e": 61.924
+    },
+    {
+     "w": "one",
+     "s": 62.414,
+     "e": 62.602
+    },
+    {
+     "w": "stream",
+     "s": 62.672,
+     "e": 62.998
+    },
+    {
+     "w": "many",
+     "s": 63.388,
+     "e": 63.622
+    },
+    {
+     "w": "kinds",
+     "s": 63.692,
+     "e": 63.972
+    },
+    {
+     "w": "of",
+     "s": 64.042,
+     "e": 64.184
+    },
+    {
+     "w": "work",
+     "s": 64.254,
+     "e": 64.488
+    }
+   ]
+  },
+  {
+   "id": "minds",
+   "text": "If machines multiplied the strength of our hands, this may be the start of something that multiplies the reach of our minds.",
+   "why": "hands to minds",
+   "clip": "assets/voice/v4-provisional-silence.wav",
+   "span": [
+    64.938,
+    72.944
+   ],
+   "source": "take",
+   "place": {
+    "at": 66.658,
+    "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
+   },
+   "words": [
+    {
+     "w": "If",
+     "s": 65.058,
+     "e": 65.2
+    },
+    {
+     "w": "machines",
+     "s": 65.27,
+     "e": 65.688
+    },
+    {
+     "w": "multiplied",
+     "s": 65.758,
+     "e": 66.268
+    },
+    {
+     "w": "the",
+     "s": 66.338,
+     "e": 66.526
+    },
+    {
+     "w": "strength",
+     "s": 66.596,
+     "e": 67.014
+    },
+    {
+     "w": "of",
+     "s": 67.084,
+     "e": 67.226
+    },
+    {
+     "w": "our",
+     "s": 67.296,
+     "e": 67.484
+    },
+    {
+     "w": "hands",
+     "s": 67.554,
+     "e": 67.834
+    },
+    {
+     "w": "this",
+     "s": 68.224,
+     "e": 68.458
+    },
+    {
+     "w": "may",
+     "s": 68.528,
+     "e": 68.716
+    },
+    {
+     "w": "be",
+     "s": 68.786,
+     "e": 68.928
+    },
+    {
+     "w": "the",
+     "s": 68.998,
+     "e": 69.186
+    },
+    {
+     "w": "start",
+     "s": 69.256,
+     "e": 69.536
+    },
+    {
+     "w": "of",
+     "s": 69.606,
+     "e": 69.748
+    },
+    {
+     "w": "something",
+     "s": 69.818,
+     "e": 70.282
+    },
+    {
+     "w": "that",
+     "s": 70.352,
+     "e": 70.586
+    },
+    {
+     "w": "multiplies",
+     "s": 70.656,
+     "e": 71.166
+    },
+    {
+     "w": "the",
+     "s": 71.236,
+     "e": 71.424
+    },
+    {
+     "w": "reach",
+     "s": 71.494,
+     "e": 71.774
+    },
+    {
+     "w": "of",
+     "s": 71.844,
+     "e": 71.986
+    },
+    {
+     "w": "our",
+     "s": 72.056,
+     "e": 72.244
+    },
+    {
+     "w": "minds",
+     "s": 72.314,
+     "e": 72.594
+    }
+   ]
+  },
+  {
+   "id": "begin",
+   "text": "How did it begin? The trail leads back to a paper from twenty seventeen: Attention Is All You Need.",
+   "why": "act 3 opens: the 2017 paper",
+   "clip": "assets/voice/v4-provisional-silence.wav",
+   "span": [
+    74.244,
+    80.932
+   ],
+   "source": "take",
+   "place": {
+    "at": 75.964,
+    "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
+   },
+   "words": [
+    {
+     "w": "How",
+     "s": 74.364,
+     "e": 74.552
+    },
+    {
+     "w": "did",
+     "s": 74.622,
+     "e": 74.81
+    },
+    {
+     "w": "it",
+     "s": 74.88,
+     "e": 75.022
+    },
+    {
+     "w": "begin",
+     "s": 75.092,
+     "e": 75.372
+    },
+    {
+     "w": "The",
+     "s": 75.442,
+     "e": 75.63
+    },
+    {
+     "w": "trail",
+     "s": 75.7,
+     "e": 75.98
+    },
+    {
+     "w": "leads",
+     "s": 76.05,
+     "e": 76.33
+    },
+    {
+     "w": "back",
+     "s": 76.4,
+     "e": 76.634
+    },
+    {
+     "w": "to",
+     "s": 76.704,
+     "e": 76.846
+    },
+    {
+     "w": "a",
+     "s": 76.916,
+     "e": 77.012
+    },
+    {
+     "w": "paper",
+     "s": 77.082,
+     "e": 77.362
+    },
+    {
+     "w": "from",
+     "s": 77.432,
+     "e": 77.666
+    },
+    {
+     "w": "twenty",
+     "s": 77.736,
+     "e": 78.062
+    },
+    {
+     "w": "seventeen",
+     "s": 78.132,
+     "e": 78.596
+    },
+    {
+     "w": "Attention",
+     "s": 79.086,
+     "e": 79.55
+    },
+    {
+     "w": "Is",
+     "s": 79.62,
+     "e": 79.762
+    },
+    {
+     "w": "All",
+     "s": 79.832,
+     "e": 80.02
+    },
+    {
+     "w": "You",
+     "s": 80.09,
+     "e": 80.278
+    },
+    {
+     "w": "Need",
+     "s": 80.348,
+     "e": 80.582
+    }
+   ]
+  },
+  {
+   "id": "hope",
+   "text": "People had long hoped for machines that could understand and translate language.",
+   "why": "the old hope",
+   "clip": "assets/voice/v4-provisional-silence.wav",
+   "span": [
+    81.032,
+    86.0
+   ],
+   "source": "take",
+   "place": {
+    "at": 82.752,
+    "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
+   },
+   "words": [
+    {
+     "w": "People",
+     "s": 81.152,
+     "e": 81.478
+    },
+    {
+     "w": "had",
+     "s": 81.548,
+     "e": 81.736
+    },
+    {
+     "w": "long",
+     "s": 81.806,
+     "e": 82.04
+    },
+    {
+     "w": "hoped",
+     "s": 82.11,
+     "e": 82.39
+    },
+    {
+     "w": "for",
+     "s": 82.46,
+     "e": 82.648
+    },
+    {
+     "w": "machines",
+     "s": 82.718,
+     "e": 83.136
+    },
+    {
+     "w": "that",
+     "s": 83.206,
+     "e": 83.44
+    },
+    {
+     "w": "could",
+     "s": 83.51,
+     "e": 83.79
+    },
+    {
+     "w": "understand",
+     "s": 83.86,
+     "e": 84.37
+    },
+    {
+     "w": "and",
+     "s": 84.44,
+     "e": 84.628
+    },
+    {
+     "w": "translate",
+     "s": 84.698,
+     "e": 85.162
+    },
+    {
+     "w": "language",
+     "s": 85.232,
+     "e": 85.65
+    }
+   ]
+  },
+  {
+   "id": "predict",
+   "text": "One way in was simple: learn to predict the next word.",
+   "why": "the way in",
+   "clip": "assets/voice/v4-provisional-silence.wav",
+   "span": [
+    86.1,
+    90.172
+   ],
+   "source": "take",
+   "place": {
+    "at": 87.82,
+    "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
+   },
+   "words": [
+    {
+     "w": "One",
+     "s": 86.22,
+     "e": 86.408
+    },
+    {
+     "w": "way",
+     "s": 86.478,
+     "e": 86.666
+    },
+    {
+     "w": "in",
+     "s": 86.736,
+     "e": 86.878
+    },
+    {
+     "w": "was",
+     "s": 86.948,
+     "e": 87.136
+    },
+    {
+     "w": "simple",
+     "s": 87.206,
+     "e": 87.532
+    },
+    {
+     "w": "learn",
+     "s": 88.022,
+     "e": 88.302
+    },
+    {
+     "w": "to",
+     "s": 88.372,
+     "e": 88.514
+    },
+    {
+     "w": "predict",
+     "s": 88.584,
+     "e": 88.956
+    },
+    {
+     "w": "the",
+     "s": 89.026,
+     "e": 89.214
+    },
+    {
+     "w": "next",
+     "s": 89.284,
+     "e": 89.518
+    },
+    {
+     "w": "word",
+     "s": 89.588,
+     "e": 89.822
+    }
+   ]
+  },
+  {
+   "id": "team",
+   "text": "A team at Google built a new design around one idea: attention.",
+   "why": "the idea: attention",
+   "clip": "assets/voice/v4-provisional-silence.wav",
+   "span": [
+    90.272,
+    94.832
+   ],
+   "source": "take",
+   "place": {
+    "at": 91.992,
+    "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
+   },
+   "words": [
+    {
+     "w": "A",
+     "s": 90.392,
+     "e": 90.488
+    },
+    {
+     "w": "team",
+     "s": 90.558,
+     "e": 90.792
+    },
+    {
+     "w": "at",
+     "s": 90.862,
+     "e": 91.004
+    },
+    {
+     "w": "Google",
+     "s": 91.074,
+     "e": 91.4
+    },
+    {
+     "w": "built",
+     "s": 91.47,
+     "e": 91.75
+    },
+    {
+     "w": "a",
+     "s": 91.82,
+     "e": 91.916
+    },
+    {
+     "w": "new",
+     "s": 91.986,
+     "e": 92.174
+    },
+    {
+     "w": "design",
+     "s": 92.244,
+     "e": 92.57
+    },
+    {
+     "w": "around",
+     "s": 92.64,
+     "e": 92.966
+    },
+    {
+     "w": "one",
+     "s": 93.036,
+     "e": 93.224
+    },
+    {
+     "w": "idea",
+     "s": 93.294,
+     "e": 93.528
+    },
+    {
+     "w": "attention",
+     "s": 94.018,
+     "e": 94.482
+    }
+   ]
+  },
+  {
+   "id": "lookback",
+   "text": "Before guessing the next word, it could look back at which earlier words mattered most.",
+   "why": "what attention does",
+   "clip": "assets/voice/v4-provisional-silence.wav",
+   "span": [
+    94.932,
+    100.718
+   ],
+   "source": "take",
+   "place": {
+    "at": 96.652,
+    "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
+   },
+   "words": [
+    {
+     "w": "Before",
+     "s": 95.052,
+     "e": 95.378
+    },
+    {
+     "w": "guessing",
+     "s": 95.448,
+     "e": 95.866
+    },
+    {
+     "w": "the",
+     "s": 95.936,
+     "e": 96.124
+    },
+    {
+     "w": "next",
+     "s": 96.194,
+     "e": 96.428
+    },
+    {
+     "w": "word",
+     "s": 96.498,
+     "e": 96.732
+    },
+    {
+     "w": "it",
+     "s": 97.122,
+     "e": 97.264
+    },
+    {
+     "w": "could",
+     "s": 97.334,
+     "e": 97.614
+    },
+    {
+     "w": "look",
+     "s": 97.684,
+     "e": 97.918
+    },
+    {
+     "w": "back",
+     "s": 97.988,
+     "e": 98.222
+    },
+    {
+     "w": "at",
+     "s": 98.292,
+     "e": 98.434
+    },
+    {
+     "w": "which",
+     "s": 98.504,
+     "e": 98.784
+    },
+    {
+     "w": "earlier",
+     "s": 98.854,
+     "e": 99.226
+    },
+    {
+     "w": "words",
+     "s": 99.296,
+     "e": 99.576
+    },
+    {
+     "w": "mattered",
+     "s": 99.646,
+     "e": 100.064
+    },
+    {
+     "w": "most",
+     "s": 100.134,
+     "e": 100.368
+    }
+   ]
+  },
+  {
+   "id": "tryit",
+   "text": "Try it: I tied my boat at the...",
+   "why": "the viewer's own guess",
+   "clip": "assets/voice/v4-provisional-silence.wav",
+   "span": [
+    100.818,
+    103.564
+   ],
+   "source": "take",
+   "place": {
+    "at": 102.538,
+    "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
+   },
+   "words": [
+    {
+     "w": "Try",
+     "s": 100.938,
+     "e": 101.126
+    },
+    {
+     "w": "it",
+     "s": 101.196,
+     "e": 101.338
+    },
+    {
+     "w": "I",
+     "s": 101.828,
+     "e": 101.924
+    },
+    {
+     "w": "tied",
+     "s": 101.994,
+     "e": 102.228
+    },
+    {
+     "w": "my",
+     "s": 102.298,
+     "e": 102.44
+    },
+    {
+     "w": "boat",
+     "s": 102.51,
+     "e": 102.744
+    },
+    {
+     "w": "at",
+     "s": 102.814,
+     "e": 102.956
+    },
+    {
+     "w": "the",
+     "s": 103.026,
+     "e": 103.214
+    }
+   ]
+  },
+  {
+   "id": "dock",
+   "text": "You probably thought dock. The word boat led you there.",
+   "why": "the answer, and why",
+   "clip": "assets/voice/v4-provisional-silence.wav",
+   "span": [
+    105.084,
+    108.708
+   ],
+   "source": "take",
+   "place": {
+    "at": 106.804,
+    "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
+   },
+   "words": [
+    {
+     "w": "You",
+     "s": 105.204,
+     "e": 105.392
+    },
+    {
+     "w": "probably",
+     "s": 105.462,
+     "e": 105.88
+    },
+    {
+     "w": "thought",
+     "s": 105.95,
+     "e": 106.322
+    },
+    {
+     "w": "dock",
+     "s": 106.392,
+     "e": 106.626
+    },
+    {
+     "w": "The",
+     "s": 106.696,
+     "e": 106.884
+    },
+    {
+     "w": "word",
+     "s": 106.954,
+     "e": 107.188
+    },
+    {
+     "w": "boat",
+     "s": 107.258,
+     "e": 107.492
+    },
+    {
+     "w": "led",
+     "s": 107.562,
+     "e": 107.75
+    },
+    {
+     "w": "you",
+     "s": 107.82,
+     "e": 108.008
+    },
+    {
+     "w": "there",
+     "s": 108.078,
+     "e": 108.358
+    }
+   ]
+  },
+  {
+   "id": "horse",
+   "text": "Change boat to horse, and you'd think post.",
+   "why": "change one word",
+   "clip": "assets/voice/v4-provisional-silence.wav",
+   "span": [
+    108.808,
+    112.006
+   ],
+   "source": "take",
+   "place": {
+    "at": 110.528,
+    "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
+   },
+   "words": [
+    {
+     "w": "Change",
+     "s": 108.928,
+     "e": 109.254
+    },
+    {
+     "w": "boat",
+     "s": 109.324,
+     "e": 109.558
+    },
+    {
+     "w": "to",
+     "s": 109.628,
+     "e": 109.77
+    },
+    {
+     "w": "horse",
+     "s": 109.84,
+     "e": 110.12
+    },
+    {
+     "w": "and",
+     "s": 110.51,
+     "e": 110.698
+    },
+    {
+     "w": "you'd",
+     "s": 110.768,
+     "e": 111.002
+    },
+    {
+     "w": "think",
+     "s": 111.072,
+     "e": 111.352
+    },
+    {
+     "w": "post",
+     "s": 111.422,
+     "e": 111.656
+    }
+   ]
+  },
+  {
+   "id": "tested",
+   "text": "Tested on translation, English into German and French, it set new records.",
+   "why": "the proof",
+   "clip": "assets/voice/v4-provisional-silence.wav",
+   "span": [
+    112.106,
+    117.346
+   ],
+   "source": "take",
+   "place": {
+    "at": 113.826,
+    "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
+   },
+   "words": [
+    {
+     "w": "Tested",
+     "s": 112.226,
+     "e": 112.552
+    },
+    {
+     "w": "on",
+     "s": 112.622,
+     "e": 112.764
+    },
+    {
+     "w": "translation",
+     "s": 112.834,
+     "e": 113.39
+    },
+    {
+     "w": "English",
+     "s": 113.78,
+     "e": 114.152
+    },
+    {
+     "w": "into",
+     "s": 114.222,
+     "e": 114.456
+    },
+    {
+     "w": "German",
+     "s": 114.526,
+     "e": 114.852
+    },
+    {
+     "w": "and",
+     "s": 114.922,
+     "e": 115.11
+    },
+    {
+     "w": "French",
+     "s": 115.18,
+     "e": 115.506
+    },
+    {
+     "w": "it",
+     "s": 115.896,
+     "e": 116.038
+    },
+    {
+     "w": "set",
+     "s": 116.108,
+     "e": 116.296
+    },
+    {
+     "w": "new",
+     "s": 116.366,
+     "e": 116.554
+    },
+    {
+     "w": "records",
+     "s": 116.624,
+     "e": 116.996
+    }
+   ]
+  },
+  {
+   "id": "named",
+   "text": "They called it the Transformer, and it could learn from huge collections of text.",
+   "why": "the name",
+   "clip": "assets/voice/v4-provisional-silence.wav",
+   "span": [
+    117.446,
+    122.882
+   ],
+   "source": "take",
+   "place": {
+    "at": 119.166,
+    "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
+   },
+   "words": [
+    {
+     "w": "They",
+     "s": 117.566,
+     "e": 117.8
+    },
+    {
+     "w": "called",
+     "s": 117.87,
+     "e": 118.196
+    },
+    {
+     "w": "it",
+     "s": 118.266,
+     "e": 118.408
+    },
+    {
+     "w": "the",
+     "s": 118.478,
+     "e": 118.666
+    },
+    {
+     "w": "Transformer",
+     "s": 118.736,
+     "e": 119.292
+    },
+    {
+     "w": "and",
+     "s": 119.682,
+     "e": 119.87
+    },
+    {
+     "w": "it",
+     "s": 119.94,
+     "e": 120.082
+    },
+    {
+     "w": "could",
+     "s": 120.152,
+     "e": 120.432
+    },
+    {
+     "w": "learn",
+     "s": 120.502,
+     "e": 120.782
+    },
+    {
+     "w": "from",
+     "s": 120.852,
+     "e": 121.086
+    },
+    {
+     "w": "huge",
+     "s": 121.156,
+     "e": 121.39
+    },
+    {
+     "w": "collections",
+     "s": 121.46,
+     "e": 122.016
+    },
+    {
+     "w": "of",
+     "s": 122.086,
+     "e": 122.228
+    },
+    {
+     "w": "text",
+     "s": 122.298,
+     "e": 122.532
+    }
+   ]
+  },
+  {
+   "id": "inside",
+   "text": "That design is still inside the AI you hear about today.",
+   "why": "it is still inside today's AI",
+   "clip": "assets/voice/v4-provisional-silence.wav",
+   "span": [
+    122.982,
+    126.772
+   ],
+   "source": "take",
+   "place": {
+    "at": 124.702,
+    "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
    },
    "words": [
     {
      "w": "That",
-     "s": 0.12,
-     "e": 0.35
+     "s": 123.102,
+     "e": 123.336
     },
     {
      "w": "design",
-     "s": 0.35,
-     "e": 0.75
+     "s": 123.406,
+     "e": 123.732
     },
     {
      "w": "is",
-     "s": 0.75,
-     "e": 0.97
+     "s": 123.802,
+     "e": 123.944
     },
     {
      "w": "still",
-     "s": 0.97,
-     "e": 1.25
+     "s": 124.014,
+     "e": 124.294
     },
     {
      "w": "inside",
-     "s": 1.25,
-     "e": 1.69
+     "s": 124.364,
+     "e": 124.69
     },
     {
      "w": "the",
-     "s": 1.69,
-     "e": 1.93
+     "s": 124.76,
+     "e": 124.948
     },
     {
      "w": "AI",
-     "s": 1.93,
-     "e": 2.23
+     "s": 125.018,
+     "e": 125.16
     },
     {
      "w": "you",
-     "s": 2.23,
-     "e": 2.45
+     "s": 125.23,
+     "e": 125.418
     },
     {
      "w": "hear",
-     "s": 2.45,
-     "e": 2.65
+     "s": 125.488,
+     "e": 125.722
     },
     {
      "w": "about",
-     "s": 2.65,
-     "e": 2.93
-    },
-    {
-     "w": "today.",
-     "s": 2.93,
-     "e": 3.33
-    },
-    {
-     "w": "The",
-     "s": 3.75,
-     "e": 3.91
-    },
-    {
-     "w": "T",
-     "s": 3.91,
-     "e": 4.17
-    },
-    {
-     "w": "in",
-     "s": 4.17,
-     "e": 4.41
-    },
-    {
-     "w": "ChatGPT",
-     "s": 4.41,
-     "e": 5.25
-    },
-    {
-     "w": "stands",
-     "s": 5.25,
-     "e": 5.63
-    },
-    {
-     "w": "for",
-     "s": 5.63,
-     "e": 5.89
-    },
-    {
-     "w": "Transformer.",
-     "s": 5.89,
-     "e": 6.37
-    }
-   ],
-   "source": "cloned"
-  },
-  {
-   "id": "L24",
-   "text": "in this series we will learn how one ability grew into another how predicting the next word became agentic systems doing jobs",
-   "clip": "assets/voice/L24.wav",
-   "voice": "Hadi, published master recording",
-   "place": {
-    "after": "N32",
-    "gap": 2.0,
-    "why": "unit break: the promise of the series"
-   },
-   "words": [
-    {
-     "w": "in",
-     "s": 0.12,
-     "e": 0.29
-    },
-    {
-     "w": "this",
-     "s": 0.29,
-     "e": 0.55
-    },
-    {
-     "w": "series",
-     "s": 0.55,
-     "e": 0.85
-    },
-    {
-     "w": "we",
-     "s": 1.52,
-     "e": 1.63
-    },
-    {
-     "w": "will",
-     "s": 1.63,
-     "e": 1.83
-    },
-    {
-     "w": "learn",
-     "s": 1.83,
-     "e": 2.07
-    },
-    {
-     "w": "how",
-     "s": 2.07,
-     "e": 2.24
-    },
-    {
-     "w": "one",
-     "s": 2.24,
-     "e": 2.5
-    },
-    {
-     "w": "ability",
-     "s": 2.5,
-     "e": 2.94
-    },
-    {
-     "w": "grew",
-     "s": 2.94,
-     "e": 3.28
-    },
-    {
-     "w": "into",
-     "s": 3.28,
-     "e": 3.54
-    },
-    {
-     "w": "another",
-     "s": 3.54,
-     "e": 3.95
-    },
-    {
-     "w": "how",
-     "s": 4.73,
-     "e": 4.88
-    },
-    {
-     "w": "predicting",
-     "s": 4.88,
-     "e": 5.41
-    },
-    {
-     "w": "the",
-     "s": 5.41,
-     "e": 5.5
-    },
-    {
-     "w": "next",
-     "s": 5.5,
-     "e": 5.83
-    },
-    {
-     "w": "word",
-     "s": 5.83,
-     "e": 6.12
-    },
-    {
-     "w": "became",
-     "s": 6.12,
-     "e": 6.53
-    },
-    {
-     "w": "agentic",
-     "s": 6.53,
-     "e": 7.03
-    },
-    {
-     "w": "systems",
-     "s": 7.03,
-     "e": 7.62
-    },
-    {
-     "w": "doing",
-     "s": 7.62,
-     "e": 7.92
-    },
-    {
-     "w": "jobs",
-     "s": 7.92,
-     "e": 8.15
-    }
-   ],
-   "source": "master"
-  },
-  {
-   "id": "L25",
-   "text": "we will trace how it matured from twenty seventeen to today and build an intuitive understanding of it how to use it and how to live through it",
-   "clip": "assets/voice/L25.wav",
-   "voice": "Hadi, published master recording",
-   "place": {
-    "after": "L24",
-    "gap": 0.6,
-    "why": "same sentence continued"
-   },
-   "words": [
-    {
-     "w": "we",
-     "s": 0.12,
-     "e": 0.26
-    },
-    {
-     "w": "will",
-     "s": 0.26,
-     "e": 0.5
-    },
-    {
-     "w": "trace",
-     "s": 0.5,
-     "e": 0.93
-    },
-    {
-     "w": "how",
-     "s": 0.93,
-     "e": 1.11
-    },
-    {
-     "w": "it",
-     "s": 1.11,
-     "e": 1.18
-    },
-    {
-     "w": "matured",
-     "s": 1.18,
-     "e": 1.89
-    },
-    {
-     "w": "from",
-     "s": 2.05,
-     "e": 2.28
-    },
-    {
-     "w": "twenty",
-     "s": 2.28,
-     "e": 2.57
-    },
-    {
-     "w": "seventeen",
-     "s": 2.57,
-     "e": 3.19
-    },
-    {
-     "w": "to",
-     "s": 3.19,
-     "e": 3.42
+     "s": 125.792,
+     "e": 126.072
     },
     {
      "w": "today",
-     "s": 3.42,
-     "e": 4.2
+     "s": 126.142,
+     "e": 126.422
+    }
+   ]
+  },
+  {
+   "id": "tee",
+   "text": "The T in ChatGPT stands for Transformer.",
+   "why": "the T in ChatGPT",
+   "clip": "assets/voice/v4-provisional-silence.wav",
+   "span": [
+    126.872,
+    129.63
+   ],
+   "source": "take",
+   "place": {
+    "at": 128.592,
+    "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
+   },
+   "words": [
+    {
+     "w": "The",
+     "s": 126.992,
+     "e": 127.18
     },
     {
-     "w": "and",
-     "s": 4.7,
-     "e": 4.9
+     "w": "T",
+     "s": 127.25,
+     "e": 127.346
     },
     {
-     "w": "build",
-     "s": 4.9,
-     "e": 5.17
+     "w": "in",
+     "s": 127.416,
+     "e": 127.558
     },
     {
-     "w": "an",
-     "s": 5.17,
-     "e": 5.27
+     "w": "ChatGPT",
+     "s": 127.628,
+     "e": 128.0
     },
     {
-     "w": "intuitive",
-     "s": 5.27,
-     "e": 5.88
+     "w": "stands",
+     "s": 128.07,
+     "e": 128.396
     },
     {
-     "w": "understanding",
-     "s": 5.88,
-     "e": 6.53
+     "w": "for",
+     "s": 128.466,
+     "e": 128.654
     },
     {
-     "w": "of",
-     "s": 6.53,
-     "e": 6.68
+     "w": "Transformer",
+     "s": 128.724,
+     "e": 129.28
+    }
+   ]
+  },
+  {
+   "id": "series",
+   "text": "In this series, we'll follow how one ability grew into the next: from predicting a word, to writing, to conversation, to using tools, to agents doing whole jobs.",
+   "why": "act 4: where the series goes",
+   "clip": "assets/voice/v4-provisional-silence.wav",
+   "span": [
+    130.93,
+    142.506
+   ],
+   "source": "take",
+   "place": {
+    "at": 132.65,
+    "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
+   },
+   "words": [
+    {
+     "w": "In",
+     "s": 131.05,
+     "e": 131.192
     },
     {
-     "w": "it",
-     "s": 6.68,
-     "e": 6.92
+     "w": "this",
+     "s": 131.262,
+     "e": 131.496
+    },
+    {
+     "w": "series",
+     "s": 131.566,
+     "e": 131.892
+    },
+    {
+     "w": "we'll",
+     "s": 132.282,
+     "e": 132.516
+    },
+    {
+     "w": "follow",
+     "s": 132.586,
+     "e": 132.912
     },
     {
      "w": "how",
-     "s": 7.34,
-     "e": 7.64
+     "s": 132.982,
+     "e": 133.17
+    },
+    {
+     "w": "one",
+     "s": 133.24,
+     "e": 133.428
+    },
+    {
+     "w": "ability",
+     "s": 133.498,
+     "e": 133.87
+    },
+    {
+     "w": "grew",
+     "s": 133.94,
+     "e": 134.174
+    },
+    {
+     "w": "into",
+     "s": 134.244,
+     "e": 134.478
+    },
+    {
+     "w": "the",
+     "s": 134.548,
+     "e": 134.736
+    },
+    {
+     "w": "next",
+     "s": 134.806,
+     "e": 135.04
+    },
+    {
+     "w": "from",
+     "s": 135.53,
+     "e": 135.764
+    },
+    {
+     "w": "predicting",
+     "s": 135.834,
+     "e": 136.344
+    },
+    {
+     "w": "a",
+     "s": 136.414,
+     "e": 136.51
+    },
+    {
+     "w": "word",
+     "s": 136.58,
+     "e": 136.814
     },
     {
      "w": "to",
-     "s": 7.64,
-     "e": 7.78
+     "s": 137.204,
+     "e": 137.346
+    },
+    {
+     "w": "writing",
+     "s": 137.416,
+     "e": 137.788
+    },
+    {
+     "w": "to",
+     "s": 138.178,
+     "e": 138.32
+    },
+    {
+     "w": "conversation",
+     "s": 138.39,
+     "e": 138.992
+    },
+    {
+     "w": "to",
+     "s": 139.382,
+     "e": 139.524
+    },
+    {
+     "w": "using",
+     "s": 139.594,
+     "e": 139.874
+    },
+    {
+     "w": "tools",
+     "s": 139.944,
+     "e": 140.224
+    },
+    {
+     "w": "to",
+     "s": 140.614,
+     "e": 140.756
+    },
+    {
+     "w": "agents",
+     "s": 140.826,
+     "e": 141.152
+    },
+    {
+     "w": "doing",
+     "s": 141.222,
+     "e": 141.502
+    },
+    {
+     "w": "whole",
+     "s": 141.572,
+     "e": 141.852
+    },
+    {
+     "w": "jobs",
+     "s": 141.922,
+     "e": 142.156
+    }
+   ]
+  },
+  {
+   "id": "along",
+   "text": "Along the way, we'll learn how it works, how to use it well, and how to live alongside it.",
+   "why": "what the viewer gets",
+   "clip": "assets/voice/v4-provisional-silence.wav",
+   "span": [
+    142.606,
+    149.328
+   ],
+   "source": "take",
+   "place": {
+    "at": 144.326,
+    "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
+   },
+   "words": [
+    {
+     "w": "Along",
+     "s": 142.726,
+     "e": 143.006
+    },
+    {
+     "w": "the",
+     "s": 143.076,
+     "e": 143.264
+    },
+    {
+     "w": "way",
+     "s": 143.334,
+     "e": 143.522
+    },
+    {
+     "w": "we'll",
+     "s": 143.912,
+     "e": 144.146
+    },
+    {
+     "w": "learn",
+     "s": 144.216,
+     "e": 144.496
+    },
+    {
+     "w": "how",
+     "s": 144.566,
+     "e": 144.754
+    },
+    {
+     "w": "it",
+     "s": 144.824,
+     "e": 144.966
+    },
+    {
+     "w": "works",
+     "s": 145.036,
+     "e": 145.316
+    },
+    {
+     "w": "how",
+     "s": 145.706,
+     "e": 145.894
+    },
+    {
+     "w": "to",
+     "s": 145.964,
+     "e": 146.106
     },
     {
      "w": "use",
-     "s": 7.78,
-     "e": 8.11
+     "s": 146.176,
+     "e": 146.364
     },
     {
      "w": "it",
-     "s": 8.11,
-     "e": 8.45
+     "s": 146.434,
+     "e": 146.576
+    },
+    {
+     "w": "well",
+     "s": 146.646,
+     "e": 146.88
     },
     {
      "w": "and",
-     "s": 8.45,
-     "e": 8.65
+     "s": 147.27,
+     "e": 147.458
     },
     {
      "w": "how",
-     "s": 8.65,
-     "e": 8.91
+     "s": 147.528,
+     "e": 147.716
     },
     {
      "w": "to",
-     "s": 8.91,
-     "e": 9.02
+     "s": 147.786,
+     "e": 147.928
     },
     {
      "w": "live",
-     "s": 9.02,
-     "e": 9.3
+     "s": 147.998,
+     "e": 148.232
     },
     {
-     "w": "through",
-     "s": 9.3,
-     "e": 9.58
+     "w": "alongside",
+     "s": 148.302,
+     "e": 148.766
     },
     {
      "w": "it",
-     "s": 9.58,
-     "e": 9.78
+     "s": 148.836,
+     "e": 148.978
     }
+   ]
+  },
+  {
+   "id": "simple",
+   "text": "And we'll begin with a question that sounds simple:",
+   "why": "the turn to the next film",
+   "clip": "assets/voice/v4-provisional-silence.wav",
+   "span": [
+    149.428,
+    152.794
    ],
-   "source": "master"
+   "source": "take",
+   "place": {
+    "at": 151.148,
+    "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
+   },
+   "words": [
+    {
+     "w": "And",
+     "s": 149.548,
+     "e": 149.736
+    },
+    {
+     "w": "we'll",
+     "s": 149.806,
+     "e": 150.04
+    },
+    {
+     "w": "begin",
+     "s": 150.11,
+     "e": 150.39
+    },
+    {
+     "w": "with",
+     "s": 150.46,
+     "e": 150.694
+    },
+    {
+     "w": "a",
+     "s": 150.764,
+     "e": 150.86
+    },
+    {
+     "w": "question",
+     "s": 150.93,
+     "e": 151.348
+    },
+    {
+     "w": "that",
+     "s": 151.418,
+     "e": 151.652
+    },
+    {
+     "w": "sounds",
+     "s": 151.722,
+     "e": 152.048
+    },
+    {
+     "w": "simple",
+     "s": 152.118,
+     "e": 152.444
+    }
+   ]
+  },
+  {
+   "id": "question",
+   "text": "how could a computer turn a word into numbers, and still keep its meaning?",
+   "why": "the next film's question",
+   "clip": "assets/voice/v4-provisional-silence.wav",
+   "span": [
+    154.114,
+    159.228
+   ],
+   "source": "take",
+   "place": {
+    "at": 155.834,
+    "why": "where it falls in the continuous take (+1.6 s lead): the speaker's own pause, unchanged"
+   },
+   "words": [
+    {
+     "w": "how",
+     "s": 154.234,
+     "e": 154.422
+    },
+    {
+     "w": "could",
+     "s": 154.492,
+     "e": 154.772
+    },
+    {
+     "w": "a",
+     "s": 154.842,
+     "e": 154.938
+    },
+    {
+     "w": "computer",
+     "s": 155.008,
+     "e": 155.426
+    },
+    {
+     "w": "turn",
+     "s": 155.496,
+     "e": 155.73
+    },
+    {
+     "w": "a",
+     "s": 155.8,
+     "e": 155.896
+    },
+    {
+     "w": "word",
+     "s": 155.966,
+     "e": 156.2
+    },
+    {
+     "w": "into",
+     "s": 156.27,
+     "e": 156.504
+    },
+    {
+     "w": "numbers",
+     "s": 156.574,
+     "e": 156.946
+    },
+    {
+     "w": "and",
+     "s": 157.336,
+     "e": 157.524
+    },
+    {
+     "w": "still",
+     "s": 157.594,
+     "e": 157.874
+    },
+    {
+     "w": "keep",
+     "s": 157.944,
+     "e": 158.178
+    },
+    {
+     "w": "its",
+     "s": 158.248,
+     "e": 158.436
+    },
+    {
+     "w": "meaning",
+     "s": 158.506,
+     "e": 158.878
+    }
+   ]
   }
  ]
 }

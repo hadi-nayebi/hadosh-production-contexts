@@ -27,6 +27,22 @@
   // hash: a documented, fixed function of integers (not a random draw); used only where the JSON names a seed
   const hash = (a, b = 0, c = 0) => { let h = (a*374761393 + b*668265263 + c*2147483647) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16; return (h >>> 0)/4294967296; };
   const col = c => new T.Color(c);
+  // camera position. A pos key whose fourth field is "dolly" is reached by an orbit-dolly: the camera keeps looking at the target track,
+  // its distance to the target changes geometrically (so a move from 300 m to 8 m feels the same speed all the way, the way the eye
+  // judges it) and its direction around the target turns smoothly. Any other key is a straight, eased line.
+  const camPos = (c, t, tg) => {   // (tg is reassigned to the pivot when the key names one)
+    const K = c.pos; if (!Array.isArray(K) || !Array.isArray(K[0]) || t <= K[0][0] || t >= K[K.length-1][0]) return sample(K, t);
+    let i = 1; while (i < K.length && K[i][0] < t) i++; const a = K[i-1], b = K[i];
+    if (b[3] !== 'dolly') return sample(K, t);
+    const pv = b[4];   // optional fixed pivot: the camera dollies around this point while the view (target) may turn on its own
+    const ta = pv || sample(c.target, a[0] + 1e-6), tb = pv || sample(c.target, b[0]); if (pv) tg = pv;
+    const oa = a[1].map((v, j) => v - ta[j]), ob = b[1].map((v, j) => v - tb[j]);
+    const la = Math.hypot(...oa), lb = Math.hypot(...ob); const ua = oa.map(v => v/la), ub = ob.map(v => v/lb);
+    const k = ease(b[2])((t - a[0])/Math.max(1e-9, b[0] - a[0])); const d = la*Math.pow(lb/la, k);
+    const dot = Math.max(-1, Math.min(1, ua[0]*ub[0] + ua[1]*ub[1] + ua[2]*ub[2])), w = Math.acos(dot);
+    const s0 = w < 1e-4 ? 1 - k : Math.sin((1 - k)*w)/Math.sin(w), s1 = w < 1e-4 ? k : Math.sin(k*w)/Math.sin(w);
+    return tg.map((v, j) => v + d*(s0*ua[j] + s1*ub[j]));
+  };
 
   // ---------------- shapes: target points for the form state ----------------
   const shapeCache = new Map();
@@ -259,7 +275,7 @@
   // motes: one instanced quad per mote, stretched along its screen velocity (a short streak), soft hot core
   const MOTE_V = `
     attribute vec2 corner; attribute vec3 iPos; attribute vec3 iVel; attribute float iA; attribute float iS; attribute float iT; varying float vT;
-    uniform vec2 uRes; uniform float uSize; uniform float uStreak; uniform float uMaxStreak; uniform float uMinPx; uniform float uFog; uniform float uMaxPx; uniform vec2 uNear;
+    uniform vec2 uRes; uniform float uSize; uniform float uStreak; uniform float uMaxStreak; uniform float uMinPx; uniform float uFog; uniform float uMaxPx; uniform vec2 uNear; uniform float uSoft;
     varying vec2 vL; varying float vLen; varying float vR; varying float vA;
     void main(){
       vec4 ch = projectionMatrix*viewMatrix*vec4(iPos,1.0);
@@ -268,19 +284,22 @@
       vec2 sh = ch.xy/ch.w*uRes*0.5; vec2 st = ct.w > 0.1 ? ct.xy/ct.w*uRes*0.5 : sh;
       float r = iS*uSize*uRes.y*0.5*projectionMatrix[1][1]/ch.w; float dim = 1.0; if (r < uMinPx) { dim = (r*r)/(uMinPx*uMinPx); r = uMinPx; } if (r > uMaxPx*iS) r = uMaxPx*iS; dim *= smoothstep(uNear.x, uNear.y, ch.w);
       vec2 d = sh - st; float L = length(d); vec2 dir = L > 1e-3 ? d/L : vec2(1.0,0.0); L = min(L, r*uMaxStreak); vec2 n = vec2(-dir.y, dir.x);
-      vec2 p = (corner.x > 0.0 ? sh + dir*r : sh - dir*(L + r)) + n*corner.y*r;
-      vL = vec2(corner.x > 0.0 ? r : -(L + r), corner.y*r); vLen = L; vR = r;
+      // the quad must hold the whole soft falloff: a soft mote (uSoft < 1) fades over more than its radius, so the quad is drawn larger
+      // (to where the glow is under 0.4%), else its square edge cuts the glow (a hard-edged band; seen in round 4 frames)
+      float K = max(1.0, 1.5/sqrt(max(uSoft, 0.2)));
+      vec2 p = (corner.x > 0.0 ? sh + dir*r*K : sh - dir*(L + r*K)) + n*corner.y*r*K;
+      vL = vec2(corner.x > 0.0 ? r*K : -(L + r*K), corner.y*r*K); vLen = L; vR = r;
       float fogK = exp(-uFog*uFog*ch.w*ch.w); vA = iA*dim*fogK; vT = iT;
       gl_Position = vec4(p/(uRes*0.5)*ch.w, ch.z, ch.w);
     }`;
   const MOTE_F = `
-    uniform vec3 uCol; uniform vec3 uHot; uniform vec3 uTint; uniform vec3 uTintHot; uniform float uGain;
+    uniform vec3 uCol; uniform vec3 uHot; uniform vec3 uTint; uniform vec3 uTintHot; uniform float uGain; uniform float uCore; uniform float uSoft;
     varying vec2 vL; varying float vT; varying float vLen; varying float vR; varying float vA;
     void main(){
       float a = clamp(vL.x, -vLen, 0.0); float dd = length(vec2(vL.x - a, vL.y))/vR;
-      float tail = vLen > 0.0 ? 1.0 + 0.75*a/vLen : 1.0;   // the tail is dimmer than the head
-      float g = exp(-dd*dd*3.2)*tail; if (g < 0.004) discard;
-      float core = exp(-dd*dd*14.0);
+      float tail = vLen > 0.0 ? 1.0 + 0.75*a/max(vLen, vR) : 1.0;   // the tail is dimmer than the head; a streak shorter than the mote's radius barely dims (else a still mote's back half drew at a quarter, cut on a straight line through its centre)
+      float g = exp(-dd*dd*3.2*uSoft)*tail; if (g < 0.004) discard;
+      float core = uCore*exp(-dd*dd*14.0);   // uCore 0: no hot centre (a soft round mote); uSoft < 1 widens the falloff
       gl_FragColor = vec4(mix(mix(uCol, uTint, vT), mix(uHot, uTintHot, vT), core)*g*vA*uGain, 1.0);
     }`;
   // buildings: one instanced box per building; windows from a documented hash of (building, floor, column)
@@ -337,6 +356,24 @@
   const GROUND_F = `uniform vec3 uCol; uniform vec3 uFogC; uniform float uFog; varying float vDepth; void main(){ float fk = 1.0 - exp(-uFog*uFog*vDepth*vDepth); gl_FragColor = vec4(mix(uCol, uFogC, fk),1.0); }`;
   const GROUND_V = `varying float vDepth; void main(){ vec4 mv = modelViewMatrix*vec4(position,1.0); vDepth = -mv.z; gl_Position = projectionMatrix*mv; }`;
 
+  // a full-screen pass in the composer's own protocol (render(renderer, writeBuffer, readBuffer)), so no extra three.js addon is needed
+  class GradePass {
+    constructor(T, g) { this.enabled = true; this.needsSwap = true; this.clear = false; this.renderToScreen = false; this.g = g;
+      this.mat = new T.ShaderMaterial({uniforms: {tDiffuse: {value: null}, uKnee: {value: 0.6}, uLift: {value: new T.Vector3()}, uWarm: {value: new T.Vector3(1,1,1)}, uVig: {value: 0}, uRes: {value: new T.Vector2(1,1)}},
+        vertexShader: 'varying vec2 vU; void main(){ vU = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+        fragmentShader: `uniform sampler2D tDiffuse; uniform float uKnee; uniform vec3 uLift; uniform vec3 uWarm; uniform float uVig; varying vec2 vU;
+          float sh(float x){ return x < uKnee ? x : uKnee + (1.0 - uKnee)*(1.0 - exp(-(x - uKnee)/(1.0 - uKnee))); }
+          void main(){ vec3 c = texture2D(tDiffuse, vU).rgb*uWarm; c = vec3(sh(c.r), sh(c.g), sh(c.b));
+            c = uLift + c*(1.0 - uLift);
+            vec2 q = vU - 0.5; c *= 1.0 - uVig*smoothstep(0.25, 0.85, dot(q, q)*2.2);
+            gl_FragColor = vec4(c, 1.0); }`, depthTest: false, depthWrite: false});
+      this.cam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1); this.scene = new T.Scene(); this.scene.add(new T.Mesh(new T.PlaneGeometry(2, 2), this.mat)); }
+    set(t, g) { const u = this.mat.uniforms; u.uKnee.value = sample(g.knee, t, 0.6); const L = col(g.lift || '#000000'); u.uLift.value.set(L.r, L.g, L.b);
+      const Wm = g.warm || [1, 1, 1]; u.uWarm.value.set(Wm[0], Wm[1], Wm[2]); u.uVig.value = sample(g.vignette, t, 0); }
+    setSize() {} dispose() {}
+    render(r, w, rd) { this.mat.uniforms.tDiffuse.value = rd.texture; r.setRenderTarget(this.renderToScreen ? null : w); r.render(this.scene, this.cam); }
+  }
+
   // ---------------- the world ----------------
   class World {
     constructor(film, n) {
@@ -348,6 +385,9 @@
       const rt = new T.WebGLRenderTarget(W, H, {type: T.HalfFloatType, samples: n.msaa ?? 4});
       this.composer = new T.EffectComposer(r, rt); this.composer.addPass(new T.RenderPass(this.scene, this.cam));
       const b = n.bloom || {}; this.bloom = new T.UnrealBloomPass(new T.Vector2(W, H), b.strength ?? 0.55, b.radius ?? 0.35, b.threshold ?? 0.2); this.composer.addPass(this.bloom);
+      // grade: the film's soft look, applied once to the whole picture (JSON "grade"): highlights roll off below white instead of clipping,
+      // the darkest values are lifted toward a tinted grey, a little warmth, and a gentle vignette; all in linear light before the output conversion
+      const gr = n.grade; if (gr) { this.grade = new GradePass(T, gr); this.composer.addPass(this.grade); }
       this.composer.addPass(new T.OutputPass());
       const fog = n.fog || {}; this.fogC = col(fog.color || '#0d1426');
       this.buildSky(); this.buildGround(); if (n.city) this.buildCity(n.city);
@@ -413,19 +453,19 @@
       q.setAttribute('iPos', iPos); q.setAttribute('iVel', iVel); q.setAttribute('iA', iA); q.setAttribute('iS', iS); q.setAttribute('iT', iT); q.instanceCount = N;
       if (p.static) { p.start.points.forEach((pt, i) => iPos.setXYZ(i, ...pt)); iA.array.fill(1); }
       const U = {uRes: {value: new T.Vector2(this.film.W, this.film.H)}, uSize: {value: p.size || 0.6}, uStreak: {value: p.streak ?? 0.08}, uMaxStreak: {value: p.maxStreak ?? 6}, uMinPx: {value: p.minPx ?? 1.3}, uMaxPx: {value: p.maxPx ?? 7}, uNear: {value: new T.Vector2(6, 16)}, uFog: {value: 0},
-        uCol: {value: col(p.color || '#f2a64a')}, uHot: {value: col(p.hot || '#ffcf7a')}, uTint: {value: col(p.tint || p.color || '#f2a64a')}, uTintHot: {value: col(p.tintHot || p.tint || p.hot || '#ffcf7a')}, uGain: {value: 1}};
+        uCol: {value: col(p.color || '#f2a64a')}, uHot: {value: col(p.hot || '#ffcf7a')}, uTint: {value: col(p.tint || p.color || '#f2a64a')}, uTintHot: {value: col(p.tintHot || p.tint || p.hot || '#ffcf7a')}, uGain: {value: 1}, uCore: {value: p.core ?? 1}, uSoft: {value: p.soft ?? 1}};
       const m = new T.Mesh(q, new T.ShaderMaterial({vertexShader: MOTE_V, fragmentShader: MOTE_F, uniforms: U, transparent: true, depthWrite: false, blending: T.AdditiveBlending}));
       m.frustumCulled = false; m.renderOrder = 5; this.scene.add(m);
       return {spec: p, pop, mesh: m, U, iPos, iVel, iA, iS, iT};
     }
     buildPlate(p) {
       const img = this.film.images.get(p.asset); const tex = new T.Texture(img); tex.colorSpace = T.SRGBColorSpace; tex.needsUpdate = true; tex.anisotropy = 4;
-      const m = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({map: tex, transparent: true, depthWrite: p.depthWrite ?? true, toneMapped: false, alphaTest: p.alphaTest ?? 0.02, color: new T.Color(p.gain ?? 1, p.gain ?? 1, p.gain ?? 1), fog: p.fog ?? true}));
+      const m = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({map: tex, transparent: true, depthWrite: p.depthWrite ?? true, toneMapped: false, alphaTest: p.alphaTest ?? 0.02, color: (p.tint ? new T.Color(p.tint) : new T.Color(1, 1, 1)).multiplyScalar(p.gain ?? 1), fog: p.fog ?? true}));
       m.scale.set(p.size[0], p.size[1], 1); m.position.set(...p.at); if (p.yaw) m.rotation.y = p.yaw*Math.PI/180; this.scene.add(m); return {spec: p, mesh: m};
     }
     update(t) {
       const n = this.n, c = n.camera;
-      const p = sample(c.pos, t), tg = sample(c.target, t); this.cam.position.set(...p); this.cam.up.set(0, 1, 0); this.cam.lookAt(...tg);
+      const tg = sample(c.target, t), p = camPos(c, t, tg); this.cam.position.set(...p); this.cam.up.set(0, 1, 0); this.cam.lookAt(...tg);
       const roll = sample(c.roll, t, 0); if (roll) this.cam.rotateZ(roll*Math.PI/180);
       this.cam.fov = sample(c.fov, t, 40); this.cam.updateProjectionMatrix(); this.cam.updateMatrixWorld();
       const fog = n.fog || {}; const fd = sample(fog.density, t, 0.0004);
@@ -434,6 +474,7 @@
         if (w.wave) { const W = w.wave; const c0 = Array.isArray(W.center[0]) ? sample(W.center, t, [0, 0]) : W.center; this.cityU.uWave.value.set(c0[0], c0[1], sample(W.radius, t, -1), sample(W.lit, t, 0.6)); }
         this.cityU.uDistGain.value.set(1, sample(w.coldGain, t, 1), sample(w.coldLit, t, 0), 0);
         const tint = n.city.tint; if (tint) { this.cityU.uTint.value = col(tint.color); this.cityU.uTintZone.value.set(...sample(tint.zone, t, [0, 0, 0, 0])); this.cityU.uTintGain.value = sample(tint.gain, t, 0); } }
+      if (this.grade) this.grade.set(t, n.grade);
       if (n.bloom) { this.bloom.strength = sample(n.bloom.strength, t, 0.55); this.bloom.radius = n.bloom.radius ?? 0.35; this.bloom.threshold = n.bloom.threshold ?? 0.2; }
       const all = this.lights ? this.pops.concat([this.lights]) : this.pops;
       for (const P of all) {

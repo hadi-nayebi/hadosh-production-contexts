@@ -88,9 +88,14 @@ const QAudio = (() => {
     const url = src => film.url(src); const report = {lines: [], effects: []};
     // ---- voice: every line's clip, loudness-matched, placed by the cue chain ----
     const voice = new Float32Array(N); const gate = new Uint8Array(Math.ceil(N/(SR/100)));
-    for (const id of cues.order) { const L = cues.lines[id]; let x = await decode(url(L.clip), SR); for (const e of (L.eq || A.voice.eq && A.voice.eq[L.source] || [])) x = biquad(x, SR, e);
-      const g = db((A.voice.lufs) - lufs(x, SR)) * db(L.gain_db || 0); const i0 = Math.round(L.clipStart*SR);
-      for (let i = 0; i < x.length && i0+i < N; i++) if (i0+i >= 0) voice[i0+i] += x[i]*g;
+    // a line may be a span of one continuous take (span: [a, b], seconds of the clip): the take is loudness-matched once as a whole, so its
+    // lines keep the speaker's own relative levels, and each span gets 40 ms edges so a cut never clicks
+    const takes = new Map();
+    for (const id of cues.order) { const L = cues.lines[id]; let T = takes.get(L.clip);
+      if (!T) { let x = await decode(url(L.clip), SR); for (const e of (L.eq || A.voice.eq && A.voice.eq[L.source] || [])) x = biquad(x, SR, e); T = {x, g: db((A.voice.lufs) - lufs(x, SR))}; takes.set(L.clip, T); }
+      const x = T.x; const g = T.g * db(L.gain_db || 0); const i0 = Math.round(L.clipStart*SR);
+      const a = L.span ? Math.max(0, Math.round(L.span[0]*SR)) : 0, b = L.span ? Math.min(x.length, Math.round(L.span[1]*SR)) : x.length, ed = Math.round(0.04*SR);
+      for (let i = a; i < b && i0+i < N; i++) if (i0+i >= 0) { const w = L.span ? Math.min(1, (i-a)/ed, (b-1-i)/ed) : 1; voice[i0+i] += x[i]*g*w; }
       for (const w of L.words) for (let j = Math.floor((w.s-0.05)*100); j <= Math.ceil((w.e+0.05)*100); j++) if (j >= 0 && j < gate.length) gate[j] = 1;
       onlog('voice '+id); }
     // ---- music: stems, bar-line edit, automation, duck ----

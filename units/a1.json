@@ -4,7 +4,7 @@
  "chapter": "Scale",
  "time": [
   0,
-  "@L08:end"
+  "@where:end"
  ],
  "why": "Act 1 words: only the numbers and names the narration says, in the upper third, while they are spoken.",
  "children": [
@@ -17,12 +17,12 @@
     -250
    ],
    "in": {
-    "at": "@N03.Google",
+    "at": "@google.Google",
     "dur": "std",
     "preset": "fade"
    },
    "out": {
-    "at": "@L03.grew",
+    "at": "@growth.In",
     "dur": "quick"
    },
    "pinned": [
@@ -47,12 +47,12 @@
     -260
    ],
    "in": {
-    "at": "@L03.monthly",
+    "at": "@growth.In",
     "dur": "std",
     "preset": "fade"
    },
    "out": {
-    "at": "@L03.years:end+0.4",
+    "at": "@growth.times:end+0.4",
     "dur": "quick"
    },
    "pinned": [
@@ -77,12 +77,12 @@
     -250
    ],
    "in": {
-    "at": "@L03.three",
+    "at": "@growth.three",
     "dur": "std",
     "preset": "fade"
    },
    "out": {
-    "at": "@L03.years:end+0.6",
+    "at": "@growth.times:end+0.6",
     "dur": "quick"
    },
    "pinned": [
@@ -107,12 +107,12 @@
     -231.0
    ],
    "in": {
-    "at": "@L04.usable",
+    "at": "@howmuch.usable",
     "dur": "std",
     "preset": "fade"
    },
    "out": {
-    "at": "@L05.that's",
+    "at": "@tenfold.ten",
     "dur": "quick"
    },
    "pinned": [
@@ -134,43 +134,13 @@
      ],
      "text": "≈ 300 trillion tokens · estimate",
      "in": {
-      "at": "@L04.three",
+      "at": "@howmuch.three",
       "dur": "std",
       "preset": "fade"
      }
     }
    ],
    "why": "S6: names the cream swarm as it rises, just above it (pinned to a point in the world, so it moves with the camera like the thing it names)"
-  },
-  {
-   "type": "pin",
-   "id": "a1-tenth",
-   "at3d": [
-    895.4,
-    336.5,
-    -250
-   ],
-   "in": {
-    "at": "@L05.tenth",
-    "dur": "std",
-    "preset": "fade"
-   },
-   "out": {
-    "at": "@N10.Every",
-    "dur": "quick"
-   },
-   "pinned": [
-    {
-     "type": "text",
-     "tier": "must",
-     "at": [
-      0,
-      0
-     ],
-     "text": "≈ 1/10"
-    }
-   ],
-   "why": "S7: the ratio, over the small cube it describes (pinned to a point in the world, so it moves with the camera like the thing it names)"
   },
   {
    "type": "pin",
@@ -181,12 +151,12 @@
     -250
    ],
    "in": {
-    "at": "@N10.ten",
+    "at": "@tenfold.ten",
     "dur": "std",
     "preset": "fade"
    },
    "out": {
-    "at": "@N10.again#2:end+0.3",
+    "at": "@again.again#2:end+0.3",
     "dur": "quick"
    },
    "pinned": [
@@ -197,10 +167,10 @@
       0,
       0
      ],
-     "text": "more than 10× that estimate, every month"
+     "text": "more than 10× that, every month"
     }
    ],
-   "why": "S9: the multiple, over the cube that is filling (pinned to a point in the world, so it moves with the camera like the thing it names)"
+   "why": "S9: the multiple the narration says ('more than ten times that'), over the cube that is filling (pinned to a point in the world, so it moves with the camera like the thing it names)"
   },
   {
    "type": "pin",
@@ -211,12 +181,12 @@
     "k": 0
    },
    "in": {
-    "at": "@N02.a#3",
+    "at": "@token.a#3",
     "dur": 0.35,
     "preset": "fade"
    },
    "out": {
-    "at": "@N03.And",
+    "at": "@google.And",
     "dur": 0.3
    },
    "pinned": [
@@ -229,7 +199,8 @@
       92
      ],
      "radius": 14,
-     "fill": "#f2a64a"
+     "fill": "#e9bb7f",
+     "fill_why": "a word tile in soft honey, like a glazed clay tile, with dark brown type"
     },
     {
      "type": "text",
@@ -252,12 +223,12 @@
     "k": 1
    },
    "in": {
-    "at": "@N02.short",
+    "at": "@token.short",
     "dur": 0.35,
     "preset": "fade"
    },
    "out": {
-    "at": "@N03.And",
+    "at": "@google.And",
     "dur": 0.3
    },
    "pinned": [
@@ -270,7 +241,8 @@
       92
      ],
      "radius": 14,
-     "fill": "#f2a64a"
+     "fill": "#e9bb7f",
+     "fill_why": "a word tile in soft honey, like a glazed clay tile, with dark brown type"
     },
     {
      "type": "text",
@@ -293,12 +265,12 @@
     "k": 2
    },
    "in": {
-    "at": "@N02.word",
+    "at": "@token.word",
     "dur": 0.35,
     "preset": "fade"
    },
    "out": {
-    "at": "@N03.And",
+    "at": "@google.And",
     "dur": 0.3
    },
    "pinned": [
@@ -311,7 +283,8 @@
       92
      ],
      "radius": 14,
-     "fill": "#f2a64a"
+     "fill": "#e9bb7f",
+     "fill_why": "a word tile in soft honey, like a glazed clay tile, with dark brown type"
     },
     {
      "type": "text",
@@ -334,12 +307,12 @@
     "k": 3
    },
    "in": {
-    "at": "@N02.longer",
+    "at": "@token.longer",
     "dur": 0.35,
     "preset": "fade"
    },
    "out": {
-    "at": "@N02.longer:end+0.15",
+    "at": "@token.longer:end+0.15",
     "dur": 0.08
    },
    "pinned": [
@@ -352,7 +325,8 @@
       92
      ],
      "radius": 14,
-     "fill": "#f2a64a"
+     "fill": "#e9bb7f",
+     "fill_why": "a word tile in soft honey, like a glazed clay tile, with dark brown type"
     },
     {
      "type": "text",
@@ -375,12 +349,12 @@
     "k": 3
    },
    "in": {
-    "at": "@N02.longer:end+0.15",
+    "at": "@token.longer:end+0.15",
     "dur": 0.08,
     "preset": "fade"
    },
    "out": {
-    "at": "@N03.And",
+    "at": "@google.And",
     "dur": 0.3
    },
    "pinned": [
@@ -393,7 +367,8 @@
       92
      ],
      "radius": 14,
-     "fill": "#f2a64a"
+     "fill": "#e9bb7f",
+     "fill_why": "a word tile in soft honey, like a glazed clay tile, with dark brown type"
     },
     {
      "type": "text",
@@ -416,12 +391,12 @@
     "k": 4
    },
    "in": {
-    "at": "@N02.longer:end+0.15",
+    "at": "@token.longer:end+0.15",
     "dur": 0.08,
     "preset": "fade"
    },
    "out": {
-    "at": "@N03.And",
+    "at": "@google.And",
     "dur": 0.3
    },
    "pinned": [
@@ -434,7 +409,8 @@
       92
      ],
      "radius": 14,
-     "fill": "#f2a64a"
+     "fill": "#e9bb7f",
+     "fill_why": "a word tile in soft honey, like a glazed clay tile, with dark brown type"
     },
     {
      "type": "text",

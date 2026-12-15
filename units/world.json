@@ -6,7 +6,7 @@
   1000000000.0
  ],
  "msaa": 4,
- "why": "The whole film happens in one city at night, seen by one camera. West (left) is the past, east (right) is the present; the token stream flows west to east.",
+ "why": "The whole film happens in one city at blue hour, seen by one camera. West (left) is the past, east (right) is the present; the token stream flows west to east. The look is soft (plan/SOFT.md): lifted shadows, warm light, round motes, slow settling motion.",
  "camera": {
   "fov": 40.0,
   "pos": [
@@ -19,61 +19,55 @@
     ]
    ],
    [
-    "@L01.three",
-    [
-     924.5,
-     333.2,
-     -210.9
-    ],
-    "sine"
-   ],
-   [
-    "@L01.month:end",
+    "@hook:end",
     [
      800,
      300,
      -20
     ],
-    "inoutquint"
+    "sine",
+    "dolly"
    ],
    [
-    "@N02.text:end",
+    "@token.token",
     [
-     800,
+     801.5,
      300,
-     -20
+     -21.5
     ],
     "sine"
    ],
    [
-    "@N02.short+0.2",
+    "@token.a#3",
     [
      880,
      330,
      -150
     ],
-    "inoutquint"
+    "sine",
+    "dolly"
    ],
    [
-    "@N02.one:end+0.6",
+    "@token.one:end",
     [
-     878.5,
+     879.0,
      330,
-     -148.5
+     -149.0
     ],
     "sine"
    ],
    [
-    "@N03.alone",
+    "@google.own",
     [
      750,
      310,
      80
     ],
-    "inoutquint"
+    "sine",
+    "dolly"
    ],
    [
-    "@L03.years:end+0.3",
+    "@growth.times:end+0.3",
     [
      746,
      310,
@@ -82,196 +76,119 @@
     "sine"
    ],
    [
-    "@L04.people:end",
+    "@howmuch.people:end",
     [
      700,
      200,
      30
     ],
-    "inoutquint"
+    "sine"
    ],
    [
-    "@L04.tokens:end+0.6",
+    "@howmuch:end",
     [
-     703,
+     702,
      200,
-     26
+     27
     ],
     "sine"
    ],
    [
-    "@L05.tenth",
+    "@tenfold.alone:end",
     [
      858,
      337,
      -116
     ],
-    "inoutquint"
+    "sine"
    ],
    [
-    "@N10.again#2:end",
+    "@again.again#2:end",
     [
-     863,
+     861,
      337,
-     -122
+     -120
     ],
     "sine"
    ],
    [
-    "@L08.and",
+    "@where.go:end",
     [
-     865,
-     337,
-     -124
+     859,
+     333,
+     -116
     ],
     "sine"
    ],
    [
-    "@L08.every",
+    "@search.A-1.3",
     [
-     520.0,
-     260.0,
-     520.0
+     775.0,
+     13.99,
+     0.75
     ],
-    "inoutquint"
+    "hold"
    ],
    [
-    "@L08.work",
+    "@search.comes",
     [
-     528.0,
-     256.0,
-     512.0
+     775.0,
+     8.6,
+     -7.6
     ],
-    "sine"
+    "sine",
+    "dolly",
+    [
+     775.0,
+     8.3,
+     -20.5
+    ]
    ],
    [
-    "@L09.a",
+    "@lang:end+0.3",
     [
-     763.75,
-     6.4,
-     -12.7
-    ],
-    "inoutquint"
-   ],
-   [
-    "@L10.a-0.6",
-    [
-     763.75,
-     6.4,
-     -13.1
+     775.0,
+     8.6,
+     -8.2
     ],
     "sine"
    ],
    [
-    "@L10.a",
+    "@power.run",
     [
-     771.25,
-     6.4,
-     -12.7
+     583.75,
+     144.57,
+     182.38
     ],
-    "inoutquint"
+    "sine",
+    "dolly",
+    [
+     775.0,
+     8.3,
+     -20.5
+    ]
    ],
    [
-    "@L10.a#2-0.6",
+    "@stream.Tokens",
     [
-     771.25,
-     6.4,
-     -13.1
-    ],
-    "sine"
-   ],
-   [
-    "@L10.a#2",
-    [
-     778.75,
-     6.4,
-     -12.7
-    ],
-    "inoutquint"
-   ],
-   [
-    "@L13.words-0.6",
-    [
-     778.75,
-     6.4,
-     -13.1
+     563.75,
+     169.57,
+     222.38
     ],
     "sine"
    ],
    [
-    "@L13.words",
-    [
-     786.25,
-     6.4,
-     -12.7
-    ],
-    "inoutquint"
-   ],
-   [
-    "@L11.millions-0.6",
-    [
-     786.25,
-     6.4,
-     -13.1
-    ],
-    "sine"
-   ],
-   [
-    "@L11.millions",
-    [
-     520.0,
-     190.0,
-     250.0
-    ],
-    "inoutquint"
-   ],
-   [
-    "@L12.words:end",
-    [
-     490.0,
-     230.0,
-     310.0
-    ],
-    "sine"
-   ],
-   [
-    "@L14.if",
-    [
-     490.0,
-     230.0,
-     310.0
-    ],
-    "sine"
-   ],
-   [
-    "@L15.scale:end",
-    [
-     460.0,
-     260.0,
-     370.0
-    ],
-    "sine"
-   ],
-   [
-    "@L16.it:end+0.2",
-    [
-     460.0,
-     260.0,
-     370.0
-    ],
-    "sine"
-   ],
-   [
-    "@L17.industrialization",
+    "@minds.strength",
     [
      -50.0,
      1500.0,
      2400.0
     ],
-    "inoutquint"
+    "sine",
+    "dolly"
    ],
    [
-    "@L17.power#2:end+0.6",
+    "@minds.minds:end",
     [
      -50.0,
      1480.0,
@@ -280,79 +197,41 @@
     "sine"
    ],
    [
-    "@L17:end+0.6",
+    "@minds:end+0.4",
     [
-     -50.0,
-     1480.0,
-     2340.0
+     -77.78,
+     41.76,
+     7.9
     ],
-    "sine"
+    "hold"
    ],
    [
-    "@L18.what",
-    [
-     760.0,
-     24.0,
-     0.0
-    ],
-    "inoutquint"
-   ],
-   [
-    "@L18.motion",
-    [
-     735.0,
-     22.0,
-     0.0
-    ],
-    "sine"
-   ],
-   [
-    98.294,
-    [
-     -22.222,
-     18.0,
-     0.0
-    ],
-    "in"
-   ],
-   [
-    "@L18.attention",
-    [
-     -300.0,
-     6.4,
-     -12.7
-    ],
-    "out"
-   ],
-   [
-    "@L18.need",
+    "@hope.People",
     [
      -299.81,
      6.86,
      -16.2
     ],
-    "inout"
-   ],
-   [
-    "@L19.building",
+    "sine",
+    "dolly",
     [
      -299.81,
-     6.86,
-     -16.35
-    ],
-    "sine"
+     6.76,
+     -22.1
+    ]
    ],
    [
-    "@L19.understand-0.3",
+    "@hope.understand-0.3",
     [
      -300.0,
      6.4,
      -12.7
     ],
-    "inout"
+    "sine",
+    "dolly"
    ],
    [
-    "@L20.learning-0.5",
+    "@predict.learn-0.5",
     [
      -300.0,
      6.4,
@@ -361,7 +240,7 @@
     "sine"
    ],
    [
-    "@L21.team",
+    "@team.team",
     [
      -300.0,
      6.4,
@@ -370,7 +249,7 @@
     "sine"
    ],
    [
-    "@L21.attention:end",
+    "@team.attention:end",
     [
      -300.0,
      6.4,
@@ -379,16 +258,16 @@
     "sine"
    ],
    [
-    "@L22.it",
+    "@lookback.Before",
     [
      -300.0,
      6.35,
      -14.0
     ],
-    "inoutquint"
+    "sine"
    ],
    [
-    "@N29.finish",
+    "@tryit.Try",
     [
      -300.0,
      6.35,
@@ -397,7 +276,7 @@
     "sine"
    ],
    [
-    "@N29.change",
+    "@horse.Change",
     [
      -300.0,
      6.35,
@@ -406,16 +285,16 @@
     "sine"
    ],
    [
-    "@N30.the",
+    "@tested.Tested",
     [
      -300.0,
      6.4,
      -12.7
     ],
-    "inoutquint"
+    "sine"
    ],
    [
-    "@N30.records:end+0.3",
+    "@tested.records",
     [
      -300.0,
      6.4,
@@ -424,16 +303,17 @@
     "sine"
    ],
    [
-    "@L23.the",
+    "@named.the",
     [
      -297.0,
      6.9,
      -9.5
     ],
-    "inoutquint"
+    "sine",
+    "dolly"
    ],
    [
-    "@N32.the#2-0.4",
+    "@tee.The-0.4",
     [
      -297.0,
      6.9,
@@ -442,13 +322,70 @@
     "sine"
    ],
    [
-    "@N32.transformer:end+0.4",
+    "@tee.Transformer:end+0.4",
     [
      -297.0,
      6.9,
      -10.3
     ],
     "sine"
+   ],
+   [
+    "@tee:end+0.6",
+    [
+     -200.0,
+     221.98,
+     109.13
+    ],
+    "hold"
+   ],
+   [
+    "@series.predicting",
+    [
+     300.0,
+     910.07,
+     540.93
+    ],
+    "sine",
+    "dolly"
+   ],
+   [
+    "@along:end",
+    [
+     300.0,
+     937.1,
+     559.86
+    ],
+    "sine"
+   ],
+   [
+    "@along:end+0.3",
+    [
+     879.73,
+     321.26,
+     -142.25
+    ],
+    "hold"
+   ],
+   [
+    "@question.how",
+    [
+     927.5,
+     334.0,
+     -215.5
+    ],
+    "sine",
+    "dolly"
+   ],
+   [
+    166.5,
+    [
+     933.12,
+     335.5,
+     -224.12
+    ],
+    "sine",
+    "dolly"
    ]
   ],
   "target": [
@@ -461,478 +398,391 @@
     ]
    ],
    [
-    "@L01.three",
+    "@hook:end",
+    [
+     950,
+     365,
+     -250
+    ],
+    "sine"
+   ],
+   [
+    "@token.token",
+    [
+     950,
+     365,
+     -250
+    ]
+   ],
+   [
+    "@token.a#3",
+    [
+     945,
+     336,
+     -250
+    ],
+    "sine"
+   ],
+   [
+    "@token.one:end",
+    [
+     945,
+     336,
+     -250
+    ]
+   ],
+   [
+    "@google.own",
+    [
+     890,
+     355,
+     -250
+    ],
+    "sine"
+   ],
+   [
+    "@growth.times:end+0.3",
+    [
+     890,
+     355,
+     -250
+    ]
+   ],
+   [
+    "@howmuch.people:end",
+    [
+     820,
+     90,
+     -200
+    ],
+    "sine"
+   ],
+   [
+    "@howmuch:end",
+    [
+     820,
+     90,
+     -200
+    ]
+   ],
+   [
+    "@tenfold.alone:end",
+    [
+     925,
+     322,
+     -250
+    ],
+    "sine"
+   ],
+   [
+    "@again.again#2:end",
+    [
+     925,
+     322,
+     -250
+    ]
+   ],
+   [
+    "@where.go:end",
+    [
+     920.0,
+     200.0,
+     -235.0
+    ],
+    "sine"
+   ],
+   [
+    "@search.A-1.3",
+    [
+     775.0,
+     8.3,
+     -20.5
+    ],
+    "hold"
+   ],
+   [
+    "@search.comes",
+    [
+     775.0,
+     8.3,
+     -20.5
+    ],
+    "sine"
+   ],
+   [
+    "@lang:end+0.3",
+    [
+     775.0,
+     8.3,
+     -20.5
+    ],
+    "sine"
+   ],
+   [
+    "@power.run",
+    [
+     760.0,
+     10.0,
+     -420.0
+    ],
+    "sine"
+   ],
+   [
+    "@stream.Tokens",
+    [
+     760.0,
+     10.0,
+     -420.0
+    ],
+    "sine"
+   ],
+   [
+    "@minds.strength",
+    [
+     -50.0,
+     0.0,
+     -600.0
+    ],
+    "sine"
+   ],
+   [
+    "@minds.minds:end",
+    [
+     -50.0,
+     0.0,
+     -600.0
+    ],
+    "sine"
+   ],
+   [
+    "@minds:end+0.4",
+    [
+     -299.81,
+     6.76,
+     -22.1
+    ],
+    "hold"
+   ],
+   [
+    "@hope.People",
+    [
+     -299.81,
+     6.76,
+     -22.1
+    ],
+    "sine"
+   ],
+   [
+    "@hope.understand-0.3",
+    [
+     -300.0,
+     6.0,
+     -20.5
+    ],
+    "sine"
+   ],
+   [
+    "@predict.learn-0.5",
+    [
+     -300.0,
+     6.0,
+     -20.5
+    ],
+    "sine"
+   ],
+   [
+    "@team.team",
+    [
+     -300.0,
+     6.0,
+     -20.5
+    ],
+    "sine"
+   ],
+   [
+    "@team.attention:end",
+    [
+     -300.0,
+     6.0,
+     -20.5
+    ],
+    "sine"
+   ],
+   [
+    "@lookback.Before",
+    [
+     -300.0,
+     6.15,
+     -20.5
+    ],
+    "sine"
+   ],
+   [
+    "@tryit.Try",
+    [
+     -300.0,
+     6.15,
+     -20.5
+    ],
+    "sine"
+   ],
+   [
+    "@horse.Change",
+    [
+     -300.0,
+     6.15,
+     -20.5
+    ],
+    "sine"
+   ],
+   [
+    "@tested.Tested",
+    [
+     -300.0,
+     6.0,
+     -20.5
+    ],
+    "sine"
+   ],
+   [
+    "@tested.records",
+    [
+     -300.0,
+     6.0,
+     -20.5
+    ],
+    "sine"
+   ],
+   [
+    "@named.the",
+    [
+     -297.0,
+     6.3,
+     -20.5
+    ],
+    "sine"
+   ],
+   [
+    "@tee.The-0.4",
+    [
+     -297.0,
+     6.3,
+     -20.5
+    ],
+    "sine"
+   ],
+   [
+    "@tee.Transformer:end+0.4",
+    [
+     -297.0,
+     6.3,
+     -20.5
+    ],
+    "sine"
+   ],
+   [
+    "@tee:end+0.6",
+    [
+     -200.0,
+     9.0,
+     -40.0
+    ],
+    "hold"
+   ],
+   [
+    "@series.predicting",
+    [
+     300.0,
+     9.0,
+     -90.0
+    ],
+    "sine"
+   ],
+   [
+    "@along:end",
+    [
+     300.0,
+     9.0,
+     -90.0
+    ],
+    "sine"
+   ],
+   [
+    "@along:end+0.3",
     [
      950,
      340,
      -250
-    ]
+    ],
+    "hold"
    ],
    [
-    "@L01.month:end",
+    "@question.how",
     [
      950,
-     365,
+     340,
      -250
     ],
-    "inoutquint"
+    "sine"
    ],
    [
-    "@N02.text:end",
+    166.5,
     [
      950,
-     365,
+     340,
      -250
-    ]
-   ],
-   [
-    "@N02.short+0.2",
-    [
-     945,
-     336,
-     -250
-    ],
-    "inoutquint"
-   ],
-   [
-    "@N02.one:end+0.6",
-    [
-     945,
-     336,
-     -250
-    ]
-   ],
-   [
-    "@N03.alone",
-    [
-     890,
-     355,
-     -250
-    ],
-    "inoutquint"
-   ],
-   [
-    "@L03.years:end+0.3",
-    [
-     890,
-     355,
-     -250
-    ]
-   ],
-   [
-    "@L04.people:end",
-    [
-     820,
-     90,
-     -200
-    ],
-    "inoutquint"
-   ],
-   [
-    "@L04.tokens:end+0.6",
-    [
-     820,
-     90,
-     -200
-    ]
-   ],
-   [
-    "@L05.tenth",
-    [
-     925,
-     322,
-     -250
-    ],
-    "inoutquint"
-   ],
-   [
-    "@N10.again#2:end",
-    [
-     925,
-     322,
-     -250
-    ]
-   ],
-   [
-    "@L08.and",
-    [
-     925,
-     322,
-     -250
-    ]
-   ],
-   [
-    "@L08.every",
-    [
-     860.0,
-     150.0,
-     -140.0
-    ],
-    "inoutquint"
-   ],
-   [
-    "@L08.work",
-    [
-     860.0,
-     150.0,
-     -140.0
-    ],
-    "sine"
-   ],
-   [
-    "@L09.a",
-    [
-     763.75,
-     6.0,
-     -20.5
-    ],
-    "inoutquint"
-   ],
-   [
-    "@L10.a-0.6",
-    [
-     763.75,
-     6.0,
-     -20.5
-    ],
-    "sine"
-   ],
-   [
-    "@L10.a",
-    [
-     771.25,
-     6.0,
-     -20.5
-    ],
-    "inoutquint"
-   ],
-   [
-    "@L10.a#2-0.6",
-    [
-     771.25,
-     6.0,
-     -20.5
-    ],
-    "sine"
-   ],
-   [
-    "@L10.a#2",
-    [
-     778.75,
-     6.0,
-     -20.5
-    ],
-    "inoutquint"
-   ],
-   [
-    "@L13.words-0.6",
-    [
-     778.75,
-     6.0,
-     -20.5
-    ],
-    "sine"
-   ],
-   [
-    "@L13.words",
-    [
-     786.25,
-     6.0,
-     -20.5
-    ],
-    "inoutquint"
-   ],
-   [
-    "@L11.millions-0.6",
-    [
-     786.25,
-     6.0,
-     -20.5
-    ],
-    "sine"
-   ],
-   [
-    "@L11.millions",
-    [
-     760.0,
-     10.0,
-     -420.0
-    ],
-    "inoutquint"
-   ],
-   [
-    "@L12.words:end",
-    [
-     760.0,
-     10.0,
-     -420.0
-    ],
-    "sine"
-   ],
-   [
-    "@L14.if",
-    [
-     760.0,
-     10.0,
-     -420.0
-    ],
-    "sine"
-   ],
-   [
-    "@L15.scale:end",
-    [
-     760.0,
-     10.0,
-     -460.0
-    ],
-    "sine"
-   ],
-   [
-    "@L16.it:end+0.2",
-    [
-     760.0,
-     10.0,
-     -460.0
-    ],
-    "sine"
-   ],
-   [
-    "@L17.industrialization",
-    [
-     -50.0,
-     0.0,
-     -600.0
-    ],
-    "inoutquint"
-   ],
-   [
-    "@L17.power#2:end+0.6",
-    [
-     -50.0,
-     0.0,
-     -600.0
-    ],
-    "sine"
-   ],
-   [
-    "@L17:end+0.6",
-    [
-     -50.0,
-     0.0,
-     -600.0
-    ],
-    "sine"
-   ],
-   [
-    "@L18.what",
-    [
-     560.0,
-     6.0,
-     0.0
-    ],
-    "inoutquint"
-   ],
-   [
-    "@L18.motion",
-    [
-     535.0,
-     6.0,
-     0.0
-    ],
-    "sine"
-   ],
-   [
-    98.294,
-    [
-     -370.0,
-     6.5,
-     -8.0
-    ],
-    "in"
-   ],
-   [
-    "@L18.attention",
-    [
-     -300.0,
-     6.0,
-     -20.5
-    ],
-    "out"
-   ],
-   [
-    "@L18.need",
-    [
-     -299.81,
-     6.76,
-     -22.1
-    ],
-    "inout"
-   ],
-   [
-    "@L19.building",
-    [
-     -299.81,
-     6.76,
-     -22.1
-    ],
-    "sine"
-   ],
-   [
-    "@L19.understand-0.3",
-    [
-     -300.0,
-     6.0,
-     -20.5
-    ],
-    "inout"
-   ],
-   [
-    "@L20.learning-0.5",
-    [
-     -300.0,
-     6.0,
-     -20.5
-    ],
-    "sine"
-   ],
-   [
-    "@L21.team",
-    [
-     -300.0,
-     6.0,
-     -20.5
-    ],
-    "sine"
-   ],
-   [
-    "@L21.attention:end",
-    [
-     -300.0,
-     6.0,
-     -20.5
-    ],
-    "sine"
-   ],
-   [
-    "@L22.it",
-    [
-     -300.0,
-     6.15,
-     -20.5
-    ],
-    "inoutquint"
-   ],
-   [
-    "@N29.finish",
-    [
-     -300.0,
-     6.15,
-     -20.5
-    ],
-    "sine"
-   ],
-   [
-    "@N29.change",
-    [
-     -300.0,
-     6.15,
-     -20.5
-    ],
-    "sine"
-   ],
-   [
-    "@N30.the",
-    [
-     -300.0,
-     6.0,
-     -20.5
-    ],
-    "inoutquint"
-   ],
-   [
-    "@N30.records:end+0.3",
-    [
-     -300.0,
-     6.0,
-     -20.5
-    ],
-    "sine"
-   ],
-   [
-    "@L23.the",
-    [
-     -297.0,
-     6.3,
-     -20.5
-    ],
-    "inoutquint"
-   ],
-   [
-    "@N32.the#2-0.4",
-    [
-     -297.0,
-     6.3,
-     -20.5
-    ],
-    "sine"
-   ],
-   [
-    "@N32.transformer:end+0.4",
-    [
-     -297.0,
-     6.3,
-     -20.5
     ],
     "sine"
    ]
   ],
-  "why": "One camera for the whole film, no cuts. Act 1: it starts 42 m from one token (the frame's subject, centred, the city below), pulls back while the token divides into the month's swarm (the scale is revealed by the pull-back), pushes inside the swarm to see single tokens (N02), pulls wide with room on the left for the past (L03), tilts down to the windows where people's text comes from (L04), and frames the two volumes side by side for the comparison (L05-N10). Every move is one axis of intent with in-out quint easing; between moves the camera drifts slowly (sine) so the frame stays alive without moving the subject. Act 2: it rises to see the month drain into the city (L08), comes down along the streams into the first window as a search is spoken (L09), trucks right one window per job, each move in the 0.5 s before that job is named (L10, L13), cranes up and back as the work spreads to every window (L11-L12), drifts over the lit city while electricity and tokens are compared (L14-L16), and pulls out to the whole city so both eras are in one frame (L17). Act 3: it dives to the avenue's east end on 'what set this in motion', flies west along the river against its current, past the year markers, and stops at the 2017 window as the paper is named (L18); it reads the glass with a slow push, pushes in to read the paper on the desk as it is named (L18), refocuses on it when its authors are named (L21), comes back to the glass for attention (L22, N29) and the translations (N30), then steps back so the Transformer forming beside the window shares the frame (L23, N32)."
+  "why": "One camera; each act is one continuous shot, and acts are joined by a soft cut on the paragraph break, matched on a shared element (into act 2 on the falling streams, into act 3 on the river, into act 4 on the river, and the bookend back to the first token). Act 1: it starts 42 m from one token (the frame's subject, centred, the city below), pulls back while the token divides into the month's swarm (the scale is revealed by the pull-back), pushes inside the swarm to see single tokens (N02), pulls wide with room on the left for the past (L03), tilts down to the windows where people's text comes from (L04), and frames the two volumes side by side for the comparison (L05-N10). Every move is one orbit-dolly with sine easing, timed to the words; between moves the camera drifts slowly (sine) so the frame stays alive without moving the subject. Act 2: it tilts down from the month as the streams fall, cuts late in the paragraph break to 22 m from the block of four windows as the streams fall into the frame beside them, and comes in to it, holds still while the four jobs are written one after another, pulls up and back while electricity lights the city's rooms, drifts over the lit city while tokens are compared to that current, and rises slowly over the whole of 'Tokens are becoming...' to the widest frame, so both eras are in one frame for 'hands' and 'minds'. Soft: every move eases in and out (cubic, not quint), and the long moves take a whole sentence. Act 3: a cut on the paragraph break to low over the river at 2019, looking west along it to 2017 (the trail); it comes down the trail to the paper on the desk as it is named (L18); it reads the glass with a slow push, refocuses on it when its authors are named (L21), comes back to the glass for attention (L22, N29) and the translations (N30), then steps back so the Transformer forming beside the window shares the frame (L23, N32). Act 4: a cut to over the river just east of 2017, seen from the south side of the avenue; it pulls out until the river runs across the frame from 2017 (left) to today (right) while the series' stages are named along it; then a cut back to the sky where the film began, 130 m from one token, and it comes in to the opening's 42 m framing as the next film's question is asked."
  },
  "sky": {
-  "top": "#02040a",
-  "horizon": "#18213c",
-  "glow": "#25304f",
+  "top": "#1b2140",
+  "horizon": "#6a5a78",
+  "glow": "#d9926e",
   "glowDir": [
-   1,
-   0.05,
-   -0.6
+   -1,
+   0.04,
+   -0.25
   ],
-  "why": "night sky; the faint glow sits low in the east (where the present is)"
+  "why": "blue hour: an indigo sky over a mauve horizon, and the last warm afterglow low in the west, where the past is; nothing in it is black"
  },
  "fog": {
-  "color": "#18213c",
+  "color": "#4b4866",
   "density": [
    [
     0,
-    0.00062
+    0.000446
    ],
    [
-    "@L16.think",
-    0.00062
+    "@stream.Tokens",
+    0.000446
    ],
    [
-    "@L17.industrialization",
-    0.00024,
+    "@minds.strength",
+    0.000173,
     "inout"
    ],
    [
-    "@L18.what",
-    0.00024
+    "@begin.trail",
+    0.000173
    ],
    [
-    "@L18.motion",
-    0.0009,
+    "@begin.Attention",
+    0.000648,
     "inout"
    ]
   ],
-  "why": "distance haze: far blocks lose contrast so the near subject reads first",
-  "density_why": "the haze thins for the widest shot of the film (both eras, 4 km apart, in one frame); elsewhere it keeps far blocks quiet; low over the avenue (act 3) the haze returns, so the far end of the river fades into the distance (depth)"
+  "why": "distance haze in the horizon's mauve: far blocks soften into the sky instead of ending in a hard dark line",
+  "density_why": "the haze thins for the widest shot of the film (both eras, 4 km apart, in one frame); elsewhere it keeps far blocks quiet; low over the avenue (act 3) the haze returns, so the far end of the river fades into the distance (depth)",
+  "soft_why": "the haze is 28% thinner than the night look's: a light fog colour needs less density to soften the distance, and the far districts must still read"
  },
  "bloom": {
-  "strength": 0.42,
-  "radius": 0.3,
-  "threshold": 0.3,
-  "why": "light only glows where it is bright (tokens, lit windows); the dark city stays crisp"
+  "strength": 0.55,
+  "radius": 0.8,
+  "threshold": 0.45,
+  "why": "a wide, low glow only around real lights (windows, motes): light spreads into the air the way it does at dusk, and nothing flares to white"
  },
  "city": {
   "seed": 7,
@@ -1007,8 +857,8 @@
    }
   ],
   "windows": {
-   "color": "#ffd9a0",
-   "cold": "#8fb3ff",
+   "color": "#f6cd93",
+   "cold": "#a4b8de",
    "lit": 0.16,
    "gain": [
     [
@@ -1016,21 +866,30 @@
      0.55
     ],
     [
-     "@L15.humanity",
+     "@stream.Tokens",
      0.55
     ],
     [
-     "@L15.machines:end",
+     "@stream.work:end",
      0.8,
-     "quint"
+     "inout"
     ],
     [
-     "@L17.industrialization",
+     "@minds.If",
      0.8
     ],
     [
-     "@L17.industrialization:end",
+     "@minds.hands:end",
      0.45,
+     "inout"
+    ],
+    [
+     "@along.live",
+     0.45
+    ],
+    [
+     "@along:end+0.6",
+     0.8,
      "inout"
     ]
    ],
@@ -1046,11 +905,11 @@
       0
      ],
      [
-      "@L11.millions",
+      "@power.light",
       0
      ],
      [
-      "@L12.words:end",
+      "@stream.work:end",
       2600,
       "inout"
      ]
@@ -1061,95 +920,124 @@
       0.16
      ],
      [
-      "@L11.millions",
+      "@power.light",
       0.16
      ],
      [
-      "@L11.millions+0.5",
+      "@power.room:end",
       0.6,
-      "quint"
+      "inout"
      ],
      [
-      "@L18.trail",
+      "@begin.trail",
       0.6
      ],
      [
-      "@L18.seventeen",
+      "@begin.seventeen",
       0.16,
       "inout"
      ]
     ],
-    "why": "S14: 'millions of hours of speech... billions of searches': from the street the camera leaves, a wave of lit windows spreads across the whole city (2.6 km in 5 s): the four jobs are happening in every window",
+    "why": "S14: 'one current could light a room': from the street the camera leaves, a wave of lit rooms spreads slowly across the whole city (2.6 km, from 'light' to the end of 'many kinds of work'): one current, every room",
     "lit_why": "act 2's wave lit the city (the four jobs in every window); travelling back to 2017 the windows go back to the city's ordinary night"
    },
-   "gain_why": "brighter on 'humanity, with its machines': people and machines together; dimmed for L17 so the two eras can be lit in turn",
+   "gain_why": "brighter while the tokens' 'many kinds of work' is said; dimmed for the last line of the act so the two eras can be lit in turn; act 4: the city's rooms brighten on 'how to live alongside it': the people the film is for",
    "coldGain": [
     [
      0,
      1
     ],
     [
-     "@L17.industrialization",
+     "@power.run",
      1
     ],
     [
-     "@L17.power:end",
-     4.0,
-     "quint"
+     "@power.factory:end",
+     2.5,
+     "inout"
     ],
     [
-     "@L17.era",
+     "@stream.Tokens",
+     2.5
+    ],
+    [
+     "@stream.stream:end",
+     1,
+     "inout"
+    ],
+    [
+     "@minds.strength",
+     1
+    ],
+    [
+     "@minds.hands:end",
+     4.0,
+     "inout"
+    ],
+    [
+     "@minds.reach",
      4.0
     ],
     [
-     "@L17.cognitive",
+     "@minds.minds:end",
      1.4,
      "inout"
     ],
     [
-     "@L18.trail",
-     1.4
+     "@begin.trail",
+     4.0
     ],
     [
-     "@L18.seventeen",
+     "@begin.seventeen",
      1,
      "inout"
     ]
    ],
-   "coldGain_why": "L17: the old industrial district (north-west, cold blue) lights up on 'industrialization... physical power'",
+   "coldGain_why": "the old industrial district (north-west, cold blue) is where the current 'ran a factory': it glows on 'run a factory', rests, and lights fully on 'the strength of our hands' before it gives way to the minds",
    "coldLit": [
     [
      0,
      0
     ],
     [
-     "@L17.industrialization",
+     "@power.run",
      0
     ],
     [
-     "@L17.power:end",
-     0.7,
-     "quint"
+     "@power.factory:end",
+     0.5,
+     "inout"
     ],
     [
-     "@L18.trail",
-     0.7
+     "@minds.strength",
+     0.5
     ],
     [
-     "@L18.seventeen",
+     "@minds.hands:end",
+     0.75,
+     "inout"
+    ],
+    [
+     "@begin.trail",
+     0.75
+    ],
+    [
+     "@begin.seventeen",
      0,
      "inout"
     ]
    ],
-   "coldLit_why": "L17: the old industrial district fills with cold electric light on 'physical power' (more windows, not only brighter ones), so it reads at 3.5 km"
+   "coldLit_why": "the old industrial district fills with cold electric light on 'run a factory' and fills further on 'the strength of our hands' (more windows, not only brighter ones), so it reads at 3.5 km",
+   "color_why": "honey, not orange: warm rooms with people in them",
+   "cold_why": "the industrial past keeps its electric blue, muted so it reads as memory, not a warning"
   },
-  "wall": "#0b1224",
-  "roof": "#080d1a",
+  "wall": "#272b42",
+  "roof": "#20233a",
   "lights": {
    "spacing": 14,
    "y": 6,
-   "color": "#6f93e8",
-   "hot": "#cfe0ff",
+   "color": "#93a6cf",
+   "hot": "#e2e8f5",
    "size": 0.9,
    "gain": [
     [
@@ -1157,28 +1045,29 @@
      0.5
     ],
     [
-     "@L14.electron",
+     "@power.Electricity",
      0.5
     ],
     [
-     "@L14.stream",
+     "@power.energy:end",
      1.5,
-     "quint"
+     "inout"
     ],
     [
-     "@L15.humanity",
+     "@power.factory:end",
      1.5
     ],
     [
-     "@L15.scale:end",
+     "@stream.stream:end",
      0.8,
      "sine"
     ]
    ],
    "why": "the electric grid: cold blue street lights, present from the first frame, brightened only on 'electron stream'",
-   "inset": 10,
-   "inset_why": "the avenue's lamps stand 10 m in from each kerb, behind the camera while it faces the windows, so no lamp crosses the glass text",
-   "gain_why": "the street lights are the electric grid: they brighten on 'electron stream' (the line names them), then settle"
+   "inset": 16,
+   "inset_why": "the avenue's lamps stand 16 m in from each kerb (4 m either side of the centre line), behind the camera while it faces the windows from 12.9 m, so no lamp crosses the glass text",
+   "gain_why": "the street lights are the electric grid: they brighten over 'Electricity became a general kind of energy' (the line names them), hold while it lights rooms and runs factories, then settle as the tokens take over",
+   "color_why": "the electric grid stays the one cool light in the street, softened toward lavender-grey"
   },
   "hero": [
    {
@@ -1262,7 +1151,7 @@
      ]
     ],
     [
-     "@L17.era",
+     "@stream.many",
      [
       1050,
       -260,
@@ -1271,7 +1160,26 @@
      ]
     ],
     [
-     "@L17.cognitive:end",
+     "@stream.work:end",
+     [
+      1050,
+      -260,
+      420,
+      450
+     ],
+     "inout"
+    ],
+    [
+     "@minds.reach",
+     [
+      1050,
+      -260,
+      420,
+      450
+     ]
+    ],
+    [
+     "@minds.minds:end+0.6",
      [
       1050,
       -260,
@@ -1287,54 +1195,55 @@
      0
     ],
     [
-     "@L17.era",
+     "@stream.many",
      0
     ],
     [
-     "@L17.era+0.2",
+     "@stream.many+0.6",
      1,
-     "quint"
+     "inout"
     ],
     [
-     "@L18.trail",
+     "@begin.trail",
      1
     ],
     [
-     "@L18.seventeen",
+     "@begin.seventeen",
      0,
      "inout"
     ]
    ],
-   "why": "L17: amber windows spread outward from where the token streams went (the sunflower centre, 1050/-260) on 'an era that multiplies cognitive power'; a soft disc that grows, so it reads as spreading, not as a box switching on"
-  }
+   "why": "amber windows spread outward from where the token streams went (the sunflower centre, 1050/-260): first on 'many kinds of work' (420 m), then wider on 'the reach of our minds'; a soft disc that grows, so it reads as spreading, not as a box switching on"
+  },
+  "wall_why": "slate-blue walls lifted out of black, so buildings have form and the lit windows sit in a surface, not in a void"
  },
  "populations": [
   {
    "id": "amber",
    "count": 6000,
-   "color": "#f2a64a",
-   "hot": "#ffcf7a",
+   "color": "#e8ad63",
+   "hot": "#f7dcae",
    "size": 0.8,
-   "streak": 0.12,
-   "maxStreak": 5,
+   "streak": 0.036,
+   "maxStreak": 2,
    "gain": [
     [
      0,
      0.65
     ],
     [
-     "@L14.token",
+     "@stream.Tokens",
      0.65
     ],
     [
-     "@L14.stream#2:end",
+     "@stream.stream:end",
      0.95,
-     "quint"
+     "inout"
     ]
    ],
-   "tint": "#d9bd8c",
-   "tintHot": "#e8d3aa",
-   "gain_why": "0.65 keeps the dense swarm from blooming white; the streams brighten on 'the token stream' (L14) because that line names them",
+   "tint": "#ead2a6",
+   "tintHot": "#f6e9cf",
+   "gain_why": "0.65 keeps the dense swarm from blooming white; the streams brighten from 'Tokens' to 'one stream' because that line names them",
    "why": "The film's one character: a token is a warm amber mote with a short streak along its direction of travel. Same size at the same depth in every shot.",
    "start": {
     "kind": "ball",
@@ -1352,10 +1261,10 @@
     "k": 7,
     "cell": 9,
     "speed": [
-     10,
-     15
+     6,
+     9
     ],
-    "turn": 2.2,
+    "turn": 1.4,
     "separate": 10,
     "align": 2.6,
     "cohere": 0.45,
@@ -1363,7 +1272,7 @@
     "flat": 1.0,
     "bound": 0.6,
     "sep": 4.5,
-    "why": "Murmuration model (Ballerini 2008; Hemelrijk 2015): each mote aligns with and moves toward its 7 nearest neighbours and keeps 4.5 m apart; speed 10-15 m/s; turn rate at most 2.2 rad/s. A weak pull to the flock's own centre keeps one body (without it the flock breaks into groups of eight). These numbers never change in the film, so the swarm always behaves the same way."
+    "why": "Murmuration model (Ballerini 2008; Hemelrijk 2015): each mote aligns with and moves toward its 7 nearest neighbours and keeps 4.5 m apart; speed 6-9 m/s; turn rate at most 1.4 rad/s (soft: slow, wide turns). A weak pull to the flock's own centre keeps one body (without it the flock breaks into groups of eight). These numbers never change in the film, so the swarm always behaves the same way."
    },
    "phases": [
     {
@@ -1394,7 +1303,7 @@
     },
     {
      "id": "divide",
-     "at": "@L01.three",
+     "at": "@hook.three",
      "mode": "flock",
      "agents": [
       0,
@@ -1435,7 +1344,7 @@
     },
     {
      "id": "num",
-     "at": "@L01.quadrillion",
+     "at": "@hook.quadrillion",
      "mode": "form",
      "agents": {
       "nearest": [
@@ -1485,7 +1394,7 @@
     },
     {
      "id": "num_back",
-     "at": "@N02.token",
+     "at": "@token.token",
      "mode": "flock",
      "agents": {
       "phase": "num"
@@ -1505,7 +1414,7 @@
     },
     {
      "id": "tiles",
-     "at": "@N02.text",
+     "at": "@token.text",
      "mode": "form",
      "agents": {
       "nearest": [
@@ -1572,7 +1481,7 @@
     },
     {
      "id": "split",
-     "at": "@N02.longer:end+0.15",
+     "at": "@token.longer:end+0.15",
      "mode": "form",
      "agents": {
       "phase": "tiles"
@@ -1625,7 +1534,7 @@
     },
     {
      "id": "tiles_back",
-     "at": "@N03.And",
+     "at": "@google.And",
      "mode": "flock",
      "agents": {
       "phase": "tiles"
@@ -1645,7 +1554,7 @@
     },
     {
      "id": "cube",
-     "at": "@L05.that's",
+     "at": "@tenfold.So",
      "mode": "form",
      "agents": [
       0,
@@ -1693,7 +1602,7 @@
     },
     {
      "id": "fill",
-     "at": "@N10.Every",
+     "at": "@tenfold.ten",
      "mode": "form",
      "keep": true,
      "agents": {
@@ -1732,18 +1641,18 @@
       ],
       "steps": 10.7
      },
-     "stagger": 6.9,
+     "stagger": 5.31,
      "tint": 1,
      "tintFade": 0.25,
      "arrive": 0.8,
      "sway": 0.15,
      "swayRate": 0.25,
      "alpha": 1,
-     "why": "S9: 'more than ten times that estimate, every month': the month's cube fills with people's text from the bottom up, one cream-cube volume at a time (10.7 equal steps over 'Every month ... again and again', 0.65 s each); nothing moves, only the colour counts"
+     "why": "S9: 'Google alone works through more than ten times that': the month's cube fills with people's text from the bottom up, one cream-cube volume at a time (10.7 equal steps from 'ten' to the second 'again', so the last layer lands on the last word; the stagger is measured from the voice); nothing moves, only the colour counts"
     },
     {
      "id": "work",
-     "at": "@L08.and",
+     "at": "@where.So",
      "mode": "stream",
      "agents": [
       0,
@@ -1766,28 +1675,38 @@
          -266.4
         ],
         [
-         908.47,
+         909.34,
          186.5,
          -236.86
         ],
         [
-         788.75,
-         60.0,
-         4.8
+         765.55,
+         120.0,
+         -18.5
         ],
         [
-         763.75,
-         8.45,
-         -17.0
+         765.55,
+         70.0,
+         -18.5
         ],
         [
-         763.75,
-         5.45,
+         765.55,
+         8.95,
+         -18.5
+        ],
+        [
+         769.55,
+         8.95,
+         -19.9
+        ],
+        [
+         771.05,
+         8.95,
          -20.2
         ]
        ],
        "share": 7,
-       "why": "hero window 1: the stream ends on the glass, on the line where its answer is written"
+       "why": "hero window 1: the stream ends on the glass just above its sill, under the line where its answer is written, so it never crosses words"
       },
       {
        "points": [
@@ -1797,28 +1716,38 @@
          -266.4
         ],
         [
-         917.02,
+         917.95,
          186.5,
          -236.86
         ],
         [
-         796.25,
-         60.0,
-         4.8
+         784.45,
+         120.0,
+         -18.5
         ],
         [
-         771.25,
-         8.45,
-         -17.0
+         784.45,
+         70.0,
+         -18.5
         ],
         [
-         771.25,
-         5.45,
+         784.45,
+         8.95,
+         -18.5
+        ],
+        [
+         780.45,
+         8.95,
+         -19.9
+        ],
+        [
+         778.95,
+         8.95,
          -20.2
         ]
        ],
        "share": 7,
-       "why": "hero window 2: the stream ends on the glass, on the line where its answer is written"
+       "why": "hero window 2: the stream ends on the glass just above its sill, under the line where its answer is written, so it never crosses words"
       },
       {
        "points": [
@@ -1828,28 +1757,38 @@
          -255.5
         ],
         [
-         910.27,
+         909.34,
          186.5,
          -227.26
         ],
         [
-         803.75,
-         60.0,
-         4.8
+         765.55,
+         120.0,
+         -18.5
         ],
         [
-         778.75,
-         8.45,
-         -17.0
+         765.55,
+         70.0,
+         -18.5
         ],
         [
-         778.75,
-         5.45,
+         765.55,
+         4.35,
+         -18.5
+        ],
+        [
+         769.55,
+         4.35,
+         -19.9
+        ],
+        [
+         771.05,
+         4.35,
          -20.2
         ]
        ],
        "share": 7,
-       "why": "hero window 3: the stream ends on the glass, on the line where its answer is written"
+       "why": "hero window 3: the stream ends on the glass just above its sill, under the line where its answer is written, so it never crosses words"
       },
       {
        "points": [
@@ -1859,28 +1798,38 @@
          -255.5
         ],
         [
-         918.82,
+         917.95,
          186.5,
          -227.26
         ],
         [
-         811.25,
-         60.0,
-         4.8
+         784.45,
+         120.0,
+         -18.5
         ],
         [
-         786.25,
-         8.45,
-         -17.0
+         784.45,
+         70.0,
+         -18.5
         ],
         [
-         786.25,
-         5.45,
+         784.45,
+         4.35,
+         -18.5
+        ],
+        [
+         780.45,
+         4.35,
+         -19.9
+        ],
+        [
+         778.95,
+         4.35,
          -20.2
         ]
        ],
        "share": 7,
-       "why": "hero window 4: the stream ends on the glass, on the line where its answer is written"
+       "why": "hero window 4: the stream ends on the glass just above its sill, under the line where its answer is written, so it never crosses words"
       },
       {
        "points": [
@@ -2419,14 +2368,14 @@
        0.45
       ]
      ],
-     "speed": 115.2,
-     "transit": 5.05,
-     "transit_why": "every stream takes the same 5.05 s from the month to its window, so the month drains evenly from its lowest layer up (a level floor rising), and the first tokens reach the first window as 'a search' is spoken",
+     "speed": 199.2,
+     "transit": 4.22,
+     "transit_why": "every stream takes the same 4.22 s from the month to its window, so the month drains evenly from its lowest layer up (a level floor rising), from the question 'so where does it all go?' until the first tokens reach the first window as 'a search' is spoken",
      "slow": {
-      "last": 30.0,
+      "last": 80.0,
       "speed": 8.0
      },
-     "slow_why": "work arriving: a stream runs fast through the sky and eases down to 8 m/s over its last 30 m, so at a window each token is seen going in (the motes close up as they slow, like traffic, so the ribbon thickens at the glass)",
+     "slow_why": "work arriving: a stream runs fast through the sky and eases down to 8 m/s over its last 80 m, so the last stretch past the facade takes about two seconds and each token is seen going in (the motes close up as they slow, like traffic, so the ribbon thickens at the glass)",
      "loop": true,
      "edge": 0.005,
      "edge_why": "motes fade in and out over the first and last 2.5 m of a stream (0.5% of its length), so they are seen going in through the glass",
@@ -2436,12 +2385,12 @@
      "tint": 0,
      "tintFade": 0.6,
      "share_why": "the four streams the camera follows into the windows carry 7 parts each and the twenty others 1 part, so a stream seen from 8 m is dense enough to read as a flow; seen from the sky all 24 read as threads",
-     "speed_why": "one speed profile for every stream (115 m/s in the sky): the first tokens reach the first window as 'a search' is spoken (path 1 is 498 m, from 'and' at 46.97 s to 52.02 s)",
+     "speed_why": "one speed profile for every stream (199 m/s in the sky): the first tokens reach the first window as 'a search' is spoken (path 1 is 521 m, from 'and' at 39.23 s to 43.45 s)",
      "widthAlong_why": "each stream narrows to 45% as it enters a window: the same density through a smaller opening",
      "loop_why": "the month's tokens keep working: once through, a mote starts again at the sky end, so the city never runs dry",
      "tint_why": "at work they are tokens again: the cream count-colour of the comparison fades back to amber as they leave",
      "path_why": "every stream first falls straight down out of the month (the sky), then bends toward its window low over the roofs: tokens come down into the city, they do not burst outward",
-     "why": "S10: 'every token of it goes to work': the month drains from its lowest layer first into 24 streams that come down into the city's windows; four of them go into the four windows of the street the camera visits. A stream is laminar: each mote keeps its lane."
+     "why": "S10: 'So where does it all go? Each token is part of a small job': the month drains from its lowest layer first into 24 streams that come down into the city's windows; four of them go into the four windows of the street the camera visits. A stream is laminar: each mote keeps its lane."
     }
    ],
    "near": [
@@ -2453,14 +2402,14 @@
      ]
     ],
     [
-     "@L09.a-0.4",
+     "@search.A-0.4",
      [
       6,
       16
      ]
     ],
     [
-     "@L09.a",
+     "@search.A",
      [
       2.0,
       4.0
@@ -2468,14 +2417,14 @@
      "sine"
     ],
     [
-     "@L11.millions",
+     "@lang:end+0.2",
      [
       2.0,
       4.0
      ]
     ],
     [
-     "@L11.millions+1.0",
+     "@power.Electricity",
      [
       6,
       16
@@ -2483,16 +2432,19 @@
      "sine"
     ]
    ],
-   "near_why": "motes closer than 6-16 m fade (inside a swarm they would be blurred blobs at the lens); at the windows the camera is 8 m from the glass, so the fade moves to 2-4 m there and the streams stay seen"
+   "near_why": "motes closer than 6-16 m fade (inside a swarm they would be blurred blobs at the lens); at the windows the camera is 8 m from the glass, so the fade moves to 2-4 m there and the streams stay seen",
+   "core": 0.3,
+   "soft": 0.8,
+   "look_why": "soft motes: round, honey or cream, with only a faint warm centre (core 0.3) and a wide edge (soft 0.8); a short trail only when one moves fast, so a token reads as a small piece of something, not a spark"
   },
   {
    "id": "cream",
    "count": 562,
-   "color": "#e3c48e",
-   "hot": "#efd9ae",
+   "color": "#ead2a6",
+   "hot": "#f6e9cf",
    "size": 0.8,
-   "streak": 0.12,
-   "maxStreak": 5,
+   "streak": 0.036,
+   "maxStreak": 2,
    "gain": 0.5,
    "color_why": "cream, not white: it must read as paper-coloured text next to the amber tokens without blooming to white",
    "why": "Text written by people: the same mote, in cream. It rises from the city's windows (people write it), never from the sky.",
@@ -2513,10 +2465,10 @@
     "k": 7,
     "cell": 9,
     "speed": [
-     10,
-     15
+     6,
+     9
     ],
-    "turn": 2.2,
+    "turn": 1.4,
     "separate": 10,
     "align": 2.6,
     "cohere": 0.45,
@@ -2524,12 +2476,12 @@
     "flat": 1.0,
     "bound": 0.6,
     "sep": 4.5,
-    "why": "Murmuration model (Ballerini 2008; Hemelrijk 2015): each mote aligns with and moves toward its 7 nearest neighbours and keeps 4.5 m apart; speed 10-15 m/s; turn rate at most 2.2 rad/s. A weak pull to the flock's own centre keeps one body (without it the flock breaks into groups of eight). These numbers never change in the film, so the swarm always behaves the same way."
+    "why": "Murmuration model (Ballerini 2008; Hemelrijk 2015): each mote aligns with and moves toward its 7 nearest neighbours and keeps 4.5 m apart; speed 6-9 m/s; turn rate at most 1.4 rad/s (soft: slow, wide turns). A weak pull to the flock's own centre keeps one body (without it the flock breaks into groups of eight). These numbers never change in the film, so the swarm always behaves the same way."
    },
    "phases": [
     {
      "id": "rise",
-     "at": "@L04.usable",
+     "at": "@howmuch.usable",
      "mode": "flock",
      "agents": [
       0,
@@ -2562,7 +2514,7 @@
     },
     {
      "id": "ccube",
-     "at": "@L05.that's",
+     "at": "@tenfold.So",
      "mode": "form",
      "agents": [
       0,
@@ -2610,7 +2562,7 @@
     },
     {
      "id": "cfade",
-     "at": "@L08.and",
+     "at": "@where.So",
      "mode": "form",
      "keep": true,
      "agents": {
@@ -2647,16 +2599,19 @@
      "swayRate": 0.25,
      "why": "the comparison is over: people's text holds its cube and fades out (0.2 s time constant, gone in about 0.6 s, before the first drop reaches the street), so the only thing that moves is the month going to work"
     }
-   ]
+   ],
+   "core": 0.3,
+   "soft": 0.8,
+   "look_why": "soft motes: round, honey or cream, with only a faint warm centre (core 0.3) and a wide edge (soft 0.8); a short trail only when one moves fast, so a token reads as a small piece of something, not a spark"
   },
   {
    "id": "past",
    "count": 18,
-   "color": "#f2a64a",
-   "hot": "#ffcf7a",
+   "color": "#e8ad63",
+   "hot": "#f7dcae",
    "size": 0.8,
-   "streak": 0.12,
-   "maxStreak": 5,
+   "streak": 0.036,
+   "maxStreak": 2,
    "gain": 0.8,
    "why": "May 2024: the same count two years earlier, 18 motes for the month's 6,000 (9.7 trillion : 3.2 quadrillion, about 1 : 330)",
    "start": {
@@ -2674,10 +2629,10 @@
     "k": 7,
     "cell": 9,
     "speed": [
-     10,
-     15
+     6,
+     9
     ],
-    "turn": 2.2,
+    "turn": 1.4,
     "separate": 10,
     "align": 2.6,
     "cohere": 0.45,
@@ -2685,12 +2640,12 @@
     "flat": 1.0,
     "bound": 0.6,
     "sep": 4.5,
-    "why": "Murmuration model (Ballerini 2008; Hemelrijk 2015): each mote aligns with and moves toward its 7 nearest neighbours and keeps 4.5 m apart; speed 10-15 m/s; turn rate at most 2.2 rad/s. A weak pull to the flock's own centre keeps one body (without it the flock breaks into groups of eight). These numbers never change in the film, so the swarm always behaves the same way."
+    "why": "Murmuration model (Ballerini 2008; Hemelrijk 2015): each mote aligns with and moves toward its 7 nearest neighbours and keeps 4.5 m apart; speed 6-9 m/s; turn rate at most 1.4 rad/s (soft: slow, wide turns). A weak pull to the flock's own centre keeps one body (without it the flock breaks into groups of eight). These numbers never change in the film, so the swarm always behaves the same way."
    },
    "phases": [
     {
      "id": "p_in",
-     "at": "@L03.its",
+     "at": "@growth.In",
      "mode": "flock",
      "center": [
       800,
@@ -2708,7 +2663,7 @@
     },
     {
      "id": "p_grow",
-     "at": "@L03.years",
+     "at": "@growth.grew",
      "mode": "flock",
      "center": [
       950,
@@ -2724,33 +2679,54 @@
      "fade": 1.6,
      "why": "S5: two years later it is the month's swarm: the small swarm flies right (later is right) into it and is lost in it"
     }
-   ]
+   ],
+   "core": 0.3,
+   "soft": 0.8,
+   "look_why": "soft motes: round, honey or cream, with only a faint warm centre (core 0.3) and a wide edge (soft 0.8); a short trail only when one moves fast, so a token reads as a small piece of something, not a spark"
   },
   {
    "id": "river",
    "count": 16000,
-   "color": "#f2a64a",
-   "hot": "#ffcf7a",
+   "color": "#e8ad63",
+   "hot": "#f7dcae",
    "size": 0.5,
-   "streak": 0.12,
-   "maxStreak": 4,
-   "t0": 64.79,
+   "streak": 0.036,
+   "maxStreak": 2,
+   "t0": 45.96,
    "gain": [
     [
      0,
      0
     ],
     [
-     "@L17:end+0.4",
+     "@minds:end+0.4",
      0
     ],
     [
-     "@L18.what",
+     "@begin.How",
+     0.4,
+     "inout"
+    ],
+    [
+     "@series.In",
+     0.4
+    ],
+    [
+     "@series.predicting",
+     0.8,
+     "inout"
+    ],
+    [
+     "@along:end",
+     0.8
+    ],
+    [
+     "@question.how",
      0.4,
      "inout"
     ]
    ],
-   "gain_why": "the river is drawn from the moment the narration asks what set all this in motion (the camera is coming down to it)",
+   "gain_why": "the river is drawn from the moment the narration asks what set all this in motion (the camera is coming down to it); act 4: seen from 1.1 km it is drawn twice as bright while it stands for the series' time line, then quietens for the last question",
    "near": [
     [
      0,
@@ -2774,7 +2750,7 @@
    "phases": [
     {
      "id": "flow0",
-     "at": 65.79,
+     "at": 46.96,
      "mode": "stream",
      "agents": [
       0,
@@ -4121,7 +4097,7 @@
     },
     {
      "id": "hide",
-     "at": "@L18.need:end",
+     "at": "@begin.Need:end",
      "mode": "form",
      "keep": true,
      "agents": {
@@ -4142,7 +4118,7 @@
     },
     {
      "id": "born",
-     "at": "@L23.born",
+     "at": "@named.Transformer",
      "mode": "stream",
      "agents": {
       "phase": "flow0"
@@ -5490,10 +5466,10 @@
     "k": 7,
     "cell": 9,
     "speed": [
-     10,
-     15
+     6,
+     9
     ],
-    "turn": 2.2,
+    "turn": 1.4,
     "separate": 10,
     "align": 2.6,
     "cohere": 0.45,
@@ -5501,19 +5477,22 @@
     "flat": 1.0,
     "bound": 0.6,
     "sep": 4.5,
-    "why": "Murmuration model (Ballerini 2008; Hemelrijk 2015): each mote aligns with and moves toward its 7 nearest neighbours and keeps 4.5 m apart; speed 10-15 m/s; turn rate at most 2.2 rad/s. A weak pull to the flock's own centre keeps one body (without it the flock breaks into groups of eight). These numbers never change in the film, so the swarm always behaves the same way."
-   }
+    "why": "Murmuration model (Ballerini 2008; Hemelrijk 2015): each mote aligns with and moves toward its 7 nearest neighbours and keeps 4.5 m apart; speed 6-9 m/s; turn rate at most 1.4 rad/s (soft: slow, wide turns). A weak pull to the flock's own centre keeps one body (without it the flock breaks into groups of eight). These numbers never change in the film, so the swarm always behaves the same way."
+   },
+   "core": 0.3,
+   "soft": 0.8,
+   "look_why": "soft motes: round, honey or cream, with only a faint warm centre (core 0.3) and a wide edge (soft 0.8); a short trail only when one moves fast, so a token reads as a small piece of something, not a spark"
   },
   {
    "id": "attn",
    "count": 1200,
-   "color": "#f2a64a",
-   "hot": "#ffcf7a",
+   "color": "#e8ad63",
+   "hot": "#f7dcae",
    "size": 0.32,
-   "streak": 0.05,
+   "streak": 0.015,
    "maxStreak": 0.6,
    "gain": 0.9,
-   "t0": 117.54,
+   "t0": 95.65,
    "near": [
     [
      0,
@@ -5537,7 +5516,7 @@
    "phases": [
     {
      "id": "attA",
-     "at": "@L22.which",
+     "at": "@lookback.look",
      "mode": "stream",
      "agents": [
       0,
@@ -5684,7 +5663,7 @@
     },
     {
      "id": "offA",
-     "at": "@N29.finish",
+     "at": "@tryit.Try",
      "mode": "form",
      "keep": true,
      "agents": {
@@ -5705,7 +5684,7 @@
     },
     {
      "id": "attB",
-     "at": "@N29.boat#2",
+     "at": "@dock.boat",
      "mode": "stream",
      "agents": [
       0,
@@ -5916,7 +5895,7 @@
     },
     {
      "id": "attC",
-     "at": "@N29.horse",
+     "at": "@horse.horse",
      "mode": "stream",
      "agents": {
       "phase": "attB"
@@ -6126,7 +6105,7 @@
     },
     {
      "id": "offC",
-     "at": "@N30.the",
+     "at": "@tested.Tested",
      "mode": "form",
      "keep": true,
      "agents": {
@@ -6147,7 +6126,7 @@
     },
     {
      "id": "tf",
-     "at": "@L23.transformer",
+     "at": "@named.Transformer",
      "mode": "form",
      "agents": {
       "phase": "attC"
@@ -15184,10 +15163,10 @@
     "k": 7,
     "cell": 9,
     "speed": [
-     10,
-     15
+     6,
+     9
     ],
-    "turn": 2.2,
+    "turn": 1.4,
     "separate": 10,
     "align": 2.6,
     "cohere": 0.45,
@@ -15195,19 +15174,22 @@
     "flat": 1.0,
     "bound": 0.6,
     "sep": 4.5,
-    "why": "Murmuration model (Ballerini 2008; Hemelrijk 2015): each mote aligns with and moves toward its 7 nearest neighbours and keeps 4.5 m apart; speed 10-15 m/s; turn rate at most 2.2 rad/s. A weak pull to the flock's own centre keeps one body (without it the flock breaks into groups of eight). These numbers never change in the film, so the swarm always behaves the same way."
-   }
+    "why": "Murmuration model (Ballerini 2008; Hemelrijk 2015): each mote aligns with and moves toward its 7 nearest neighbours and keeps 4.5 m apart; speed 6-9 m/s; turn rate at most 1.4 rad/s (soft: slow, wide turns). A weak pull to the flock's own centre keeps one body (without it the flock breaks into groups of eight). These numbers never change in the film, so the swarm always behaves the same way."
+   },
+   "core": 0.3,
+   "soft": 0.8,
+   "look_why": "soft motes: round, honey or cream, with only a faint warm centre (core 0.3) and a wide edge (soft 0.8); a short trail only when one moves fast, so a token reads as a small piece of something, not a spark"
   },
   {
    "id": "corpus",
    "count": 2400,
-   "color": "#e3c48e",
-   "hot": "#efd9ae",
+   "color": "#ead2a6",
+   "hot": "#f6e9cf",
    "size": 0.45,
-   "streak": 0.1,
+   "streak": 0.03,
    "maxStreak": 2.0,
    "gain": 0.6,
-   "t0": 144.33,
+   "t0": 121.1,
    "near": [
     [
      0,
@@ -15230,7 +15212,7 @@
    "phases": [
     {
      "id": "feed",
-     "at": "@L23.learn",
+     "at": "@named.learn",
      "mode": "stream",
      "agents": [
       0,
@@ -15589,7 +15571,7 @@
     },
     {
      "id": "feedoff",
-     "at": "@N32.today:end",
+     "at": "@inside.today:end",
      "mode": "form",
      "keep": true,
      "agents": {
@@ -15614,10 +15596,10 @@
     "k": 7,
     "cell": 9,
     "speed": [
-     10,
-     15
+     6,
+     9
     ],
-    "turn": 2.2,
+    "turn": 1.4,
     "separate": 10,
     "align": 2.6,
     "cohere": 0.45,
@@ -15625,14 +15607,110 @@
     "flat": 1.0,
     "bound": 0.6,
     "sep": 4.5,
-    "why": "Murmuration model (Ballerini 2008; Hemelrijk 2015): each mote aligns with and moves toward its 7 nearest neighbours and keeps 4.5 m apart; speed 10-15 m/s; turn rate at most 2.2 rad/s. A weak pull to the flock's own centre keeps one body (without it the flock breaks into groups of eight). These numbers never change in the film, so the swarm always behaves the same way."
-   }
+    "why": "Murmuration model (Ballerini 2008; Hemelrijk 2015): each mote aligns with and moves toward its 7 nearest neighbours and keeps 4.5 m apart; speed 6-9 m/s; turn rate at most 1.4 rad/s (soft: slow, wide turns). A weak pull to the flock's own centre keeps one body (without it the flock breaks into groups of eight). These numbers never change in the film, so the swarm always behaves the same way."
+   },
+   "core": 0.3,
+   "soft": 0.8,
+   "look_why": "soft motes: round, honey or cream, with only a faint warm centre (core 0.3) and a wide edge (soft 0.8); a short trail only when one moves fast, so a token reads as a small piece of something, not a spark"
+  },
+  {
+   "id": "last",
+   "count": 1,
+   "color": "#e8ad63",
+   "hot": "#f7dcae",
+   "size": 0.8,
+   "streak": 0.036,
+   "maxStreak": 2,
+   "gain": 0.65,
+   "why": "the film's first token again: one amber mote, alone, where the film began",
+   "start": {
+    "kind": "ball",
+    "center": [
+     950,
+     340,
+     -250
+    ],
+    "radius": 0.1,
+    "alpha": 0
+   },
+   "t0": 150.15,
+   "flock": {
+    "k": 7,
+    "cell": 9,
+    "speed": [
+     6,
+     9
+    ],
+    "turn": 1.4,
+    "separate": 10,
+    "align": 2.6,
+    "cohere": 0.45,
+    "centroid": 0.05,
+    "flat": 1.0,
+    "bound": 0.6,
+    "sep": 4.5,
+    "why": "Murmuration model (Ballerini 2008; Hemelrijk 2015): each mote aligns with and moves toward its 7 nearest neighbours and keeps 4.5 m apart; speed 6-9 m/s; turn rate at most 1.4 rad/s (soft: slow, wide turns). A weak pull to the flock's own centre keeps one body (without it the flock breaks into groups of eight). These numbers never change in the film, so the swarm always behaves the same way."
+   },
+   "phases": [
+    {
+     "id": "park",
+     "at": 150.15,
+     "mode": "form",
+     "agents": [
+      0,
+      1
+     ],
+     "shape": {
+      "kind": "points",
+      "points": [
+       [
+        950,
+        340,
+        -250
+       ]
+      ]
+     },
+     "alpha": 0,
+     "fade": 0.1,
+     "arrive": 1.0,
+     "sway": 0.25,
+     "why": "the token waits, unseen, exactly where it will appear: it is never carried off by the start swirl, so it fades in still instead of flying back as a streak"
+    },
+    {
+     "id": "p",
+     "at": "@simple.question",
+     "mode": "form",
+     "agents": [
+      0,
+      1
+     ],
+     "shape": {
+      "kind": "points",
+      "points": [
+       [
+        950,
+        340,
+        -250
+       ]
+      ]
+     },
+     "alpha": 1,
+     "fade": 1.2,
+     "arrive": 1.0,
+     "sway": 0.25,
+     "size": 6,
+     "why": "S28: on 'a question that sounds simple' one token is there again, drawn as large as in the opening frame (6 times a mote), so the film ends where it began"
+    }
+   ],
+   "core": 0.3,
+   "soft": 0.8,
+   "look_why": "soft motes: round, honey or cream, with only a faint warm centre (core 0.3) and a wide edge (soft 0.8); a short trail only when one moves fast, so a token reads as a small piece of something, not a spark"
   }
  ],
  "plates": [
   {
    "id": "facade",
-   "asset": "hero_facade",
+   "asset": "hero_facade_soft",
    "at": [
     775.0,
     13.0,
@@ -15644,135 +15722,144 @@
    ],
    "gain": 1.0,
    "alphaTest": 0.5,
-   "why": "the hero facade: dark wall, upper windows on the city's own 3.0 x 3.4 m window grid (same as every building), four large shop windows cut out"
+   "why": "the hero facade: dark wall, upper windows on the city's own 3.0 x 3.4 m window grid (same as every building), four large shop windows cut out",
+   "soft_why": "graded into the dusk palette by tools/author/soft_plates.py (stone rule): the stone loses its navy cast and lifts to the street's wall tone"
   },
   {
    "id": "room1",
-   "asset": "room_search",
+   "asset": "room_search_soft",
    "at": [
-    763.75,
-    6.0,
+    771.05,
+    10.6,
     -22.1
    ],
    "size": [
-    7.5,
-    4.5
+    8.4,
+    4.9
    ],
    "gain": 0.9,
-   "why": "the room behind window 1, out of focus behind the glass (depth of field), lamp-lit: a person is at work there"
+   "why": "the room behind window 1, out of focus behind the glass (depth of field), lamp-lit: a person is at work there; 0.7 m wider than the glass each side so no edge shows through it from 12.9 m",
+   "soft_why": "graded into the dusk palette by tools/author/soft_plates.py (room rule): the lamp-lit room keeps its colour and its blacks lift to a warm plum, a warm place seen from the street"
   },
   {
    "id": "frame1",
-   "asset": "window_frame",
+   "asset": "window_frame_soft",
    "at": [
-    763.75,
-    6.0,
+    771.05,
+    10.6,
     -20.45
    ],
    "size": [
-    6.0,
-    3.6
+    7.0,
+    3.8
    ],
    "gain": 1.0,
    "alphaTest": 0.5,
-   "why": "window frame and transom: the glass is a surface the words are written on"
+   "why": "window frame and transom: the glass is a surface the words are written on",
+   "soft_why": "graded into the dusk palette by tools/author/soft_plates.py (stone rule): the stone loses its navy cast and lifts to the street's wall tone"
   },
   {
    "id": "room2",
-   "asset": "room_voice",
+   "asset": "room_voice_soft",
    "at": [
-    771.25,
-    6.0,
+    778.95,
+    10.6,
     -22.12
    ],
    "size": [
-    7.5,
-    4.5
+    8.4,
+    4.9
    ],
    "gain": 0.9,
-   "why": "the room behind window 2, out of focus behind the glass (depth of field), lamp-lit: a person is at work there"
+   "why": "the room behind window 2, out of focus behind the glass (depth of field), lamp-lit: a person is at work there; 0.7 m wider than the glass each side so no edge shows through it from 12.9 m",
+   "soft_why": "graded into the dusk palette by tools/author/soft_plates.py (room rule): the lamp-lit room keeps its colour and its blacks lift to a warm plum, a warm place seen from the street"
   },
   {
    "id": "frame2",
-   "asset": "window_frame",
+   "asset": "window_frame_soft",
    "at": [
-    771.25,
-    6.0,
+    778.95,
+    10.6,
     -20.45
    ],
    "size": [
-    6.0,
-    3.6
+    7.0,
+    3.8
    ],
    "gain": 1.0,
    "alphaTest": 0.5,
-   "why": "window frame and transom: the glass is a surface the words are written on"
+   "why": "window frame and transom: the glass is a surface the words are written on",
+   "soft_why": "graded into the dusk palette by tools/author/soft_plates.py (stone rule): the stone loses its navy cast and lifts to the street's wall tone"
   },
   {
    "id": "room3",
-   "asset": "room_document",
+   "asset": "room_document_soft",
    "at": [
-    778.75,
+    771.05,
     6.0,
     -22.14
    ],
    "size": [
-    7.5,
-    4.5
+    8.4,
+    4.9
    ],
    "gain": 0.9,
-   "why": "the room behind window 3, out of focus behind the glass (depth of field), lamp-lit: a person is at work there"
+   "why": "the room behind window 3, out of focus behind the glass (depth of field), lamp-lit: a person is at work there; 0.7 m wider than the glass each side so no edge shows through it from 12.9 m",
+   "soft_why": "graded into the dusk palette by tools/author/soft_plates.py (room rule): the lamp-lit room keeps its colour and its blacks lift to a warm plum, a warm place seen from the street"
   },
   {
    "id": "frame3",
-   "asset": "window_frame",
+   "asset": "window_frame_soft",
    "at": [
-    778.75,
+    771.05,
     6.0,
     -20.45
    ],
    "size": [
-    6.0,
-    3.6
+    7.0,
+    3.8
    ],
    "gain": 1.0,
    "alphaTest": 0.5,
-   "why": "window frame and transom: the glass is a surface the words are written on"
+   "why": "window frame and transom: the glass is a surface the words are written on",
+   "soft_why": "graded into the dusk palette by tools/author/soft_plates.py (stone rule): the stone loses its navy cast and lifts to the street's wall tone"
   },
   {
    "id": "room4",
-   "asset": "room_language",
+   "asset": "room_language_soft",
    "at": [
-    786.25,
+    778.95,
     6.0,
     -22.16
    ],
    "size": [
-    7.5,
-    4.5
+    8.4,
+    4.9
    ],
    "gain": 0.9,
-   "why": "the room behind window 4, out of focus behind the glass (depth of field), lamp-lit: a person is at work there"
+   "why": "the room behind window 4, out of focus behind the glass (depth of field), lamp-lit: a person is at work there; 0.7 m wider than the glass each side so no edge shows through it from 12.9 m",
+   "soft_why": "graded into the dusk palette by tools/author/soft_plates.py (room rule): the lamp-lit room keeps its colour and its blacks lift to a warm plum, a warm place seen from the street"
   },
   {
    "id": "frame4",
-   "asset": "window_frame",
+   "asset": "window_frame_soft",
    "at": [
-    786.25,
+    778.95,
     6.0,
     -20.45
    ],
    "size": [
-    6.0,
-    3.6
+    7.0,
+    3.8
    ],
    "gain": 1.0,
    "alphaTest": 0.5,
-   "why": "window frame and transom: the glass is a surface the words are written on"
+   "why": "window frame and transom: the glass is a surface the words are written on",
+   "soft_why": "graded into the dusk palette by tools/author/soft_plates.py (stone rule): the stone loses its navy cast and lifts to the street's wall tone"
   },
   {
    "id": "facade17",
-   "asset": "facade_2017",
+   "asset": "facade_2017_soft",
    "at": [
     -300.0,
     9.0,
@@ -15784,11 +15871,12 @@
    ],
    "gain": 1.0,
    "alphaTest": 0.5,
-   "why": "the 2017 building's street face: the same stone and window grid as act 2's building (one city), its upper windows dark, one large window lit"
+   "why": "the 2017 building's street face: the same stone and window grid as act 2's building (one city), its upper windows dark, one large window lit",
+   "soft_why": "graded into the dusk palette by tools/author/soft_plates.py (stone rule): the stone loses its navy cast and lifts to the street's wall tone"
   },
   {
    "id": "room17",
-   "asset": "room_2017",
+   "asset": "room_2017_soft",
    "at": [
     -300.0,
     6.0,
@@ -15799,11 +15887,12 @@
     4.5
    ],
    "gain": 0.9,
-   "why": "the room behind the 2017 window: a desk under a lamp with a paper on it (the Blender render), out of focus while the camera reads the glass"
+   "why": "the room behind the 2017 window: a desk under a lamp with a paper on it (the Blender render), out of focus while the camera reads the glass",
+   "soft_why": "graded into the dusk palette by tools/author/soft_plates.py (room rule): the lamp-lit room keeps its colour and its blacks lift to a warm plum, a warm place seen from the street"
   },
   {
    "id": "room17s",
-   "asset": "room_2017_sharp",
+   "asset": "room_2017_sharp_soft",
    "at": [
     -300.0,
     6.0,
@@ -15820,47 +15909,48 @@
      0
     ],
     [
-     "@L18.attention",
+     "@begin.Attention",
      0
     ],
     [
-     "@L18.is",
+     "@begin.Is",
      1,
      "inout"
     ],
     [
-     "@L19.building",
+     "@hope.People",
      1
     ],
     [
-     "@L19.understand-0.4",
+     "@hope.understand-0.4",
      0,
      "inout"
     ],
     [
-     "@L21.team",
+     "@team.team",
      0
     ],
     [
-     "@L21.architecture",
+     "@team.design",
      1,
      "inout"
     ],
     [
-     "@L22.it-0.2",
+     "@lookback.Before-0.2",
      1
     ],
     [
-     "@L22.which",
+     "@lookback.guessing",
      0,
      "inout"
     ]
    ],
-   "why": "rack focus: the paper on the desk comes into focus when it is named (L18, the camera pushes in to read its title) and again when the team that wrote it is named (L21); it goes soft whenever words are written on the glass, so the glass and the room are never both sharp"
+   "why": "rack focus: the paper on the desk comes into focus when it is named (L18, the camera pushes in to read its title) and again when the team that wrote it is named (L21); it goes soft whenever words are written on the glass, so the glass and the room are never both sharp",
+   "soft_why": "graded into the dusk palette by tools/author/soft_plates.py (room rule): the lamp-lit room keeps its colour and its blacks lift to a warm plum, a warm place seen from the street"
   },
   {
    "id": "frame17",
-   "asset": "window_frame",
+   "asset": "window_frame_soft",
    "at": [
     -300.0,
     6.0,
@@ -15872,7 +15962,23 @@
    ],
    "gain": 1.0,
    "alphaTest": 0.5,
-   "why": "the same window frame as act 2: the glass is a surface the words are written on"
+   "why": "the same window frame as act 2: the glass is a surface the words are written on",
+   "soft_why": "graded into the dusk palette by tools/author/soft_plates.py (stone rule): the stone loses its navy cast and lifts to the street's wall tone"
   }
- ]
+ ],
+ "ground": {
+  "color": "#1b1d2b",
+  "why": "a dark slate street, lifted like the walls, so the ground never reads as a black hole"
+ },
+ "grade": {
+  "knee": 0.55,
+  "lift": "#17141f",
+  "warm": [
+   1.04,
+   1.0,
+   0.94
+  ],
+  "vignette": 0.16,
+  "why": "the soft grade over every frame: highlights roll off before white (knee 0.55), the darkest value is lifted to a warm grey-violet (about 9%), a slight warmth, and a gentle vignette that keeps the eye in the middle of the frame"
+ }
 }

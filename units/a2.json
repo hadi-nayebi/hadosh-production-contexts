@@ -3,22 +3,22 @@
  "id": "a2",
  "chapter": "Work",
  "time": [
-  "@L08.and",
-  "@L18:start"
+  "@where.So",
+  "@begin:start"
  ],
  "children": [
   {
    "type": "pin",
    "id": "w1-in",
    "at3d": [
-    763.75,
-    6.75,
+    771.05,
+    11.85,
     -20.4
    ],
-   "scaleWithDepth": 7.8,
+   "scaleWithDepth": 12.9,
    "out": {
-    "at": "@L10.a-0.6",
-    "dur": "quick"
+    "at": "@power.became",
+    "dur": "std"
    },
    "pinned": [
     {
@@ -32,54 +32,54 @@
      "words": [
       {
        "text": "how",
-       "t": 52.17
+       "t": 43.596
       },
       {
        "text": "far",
-       "t": 52.28
+       "t": 43.706
       },
       {
        "text": "away",
-       "t": 52.39
+       "t": 43.816
       },
       {
        "text": "is",
-       "t": 52.5
+       "t": 43.926
       },
       {
        "text": "the",
-       "t": 52.61
+       "t": 44.036
       },
       {
        "text": "moon?",
-       "t": 52.72
+       "t": 44.146
       }
      ],
-     "wrap": 1060,
+     "wrap": 700,
      "backing": {
-      "fill": "rgba(6,8,14,0.62)",
+      "fill": "rgba(22,18,30,0.66)",
       "pad": [
        30,
        16
       ],
-      "feather": 22
+      "feather": 29.7
      }
     }
    ],
-   "why": "window 1, a search: the question a person typed, in cream (people's text) (written on the glass: it scales with the window as the camera moves)"
+   "why": "window 1 (top left), a search: the question a person typed, in cream (people's text) (written on the glass: it scales with the window as the camera moves)"
   },
   {
    "type": "pin",
    "id": "w1-out",
    "at3d": [
-    763.75,
-    5.45,
+    771.05,
+    10.07,
     -20.4
    ],
-   "scaleWithDepth": 7.8,
+   "scaleWithDepth": 12.9,
    "out": {
-    "at": "@L10.a-0.6",
-    "dur": "quick"
+    "at": "@power.became",
+    "dur": "std"
    },
    "pinned": [
     {
@@ -93,33 +93,33 @@
      "words": [
       {
        "text": "About",
-       "t": 53.14
+       "t": 44.342
       },
       {
        "text": "384,400",
-       "t": 53.58
+       "t": 44.646
       },
       {
        "text": "km",
-       "t": 53.91
+       "t": 45.024
       },
       {
        "text": "on",
-       "t": 54.31
+       "t": 45.466
       },
       {
        "text": "average.",
-       "t": 54.51
+       "t": 45.666
       }
      ],
-     "wrap": 1060,
+     "wrap": 700,
      "backing": {
-      "fill": "rgba(6,8,14,0.62)",
+      "fill": "rgba(22,18,30,0.66)",
       "pad": [
        30,
        16
       ],
-      "feather": 22
+      "feather": 29.7
      }
     }
    ],
@@ -129,28 +129,28 @@
    "type": "pin",
    "id": "w2-in",
    "at3d": [
-    771.25,
-    6.75,
+    778.95,
+    11.66,
     -20.4
    ],
-   "scaleWithDepth": 7.8,
+   "scaleWithDepth": 12.9,
    "out": {
-    "at": "@L10.a#2-0.6",
-    "dur": "quick"
+    "at": "@power.became",
+    "dur": "std"
    },
    "pinned": [
     {
      "type": "rect",
      "box": [
-      -552,
-      -21,
-      26,
-      42
+      -358,
+      -15,
+      16,
+      31
      ],
-     "radius": 13,
+     "radius": 8,
      "fill": "#f3e7d3",
      "in": {
-      "at": 55.37,
+      "at": 46.528,
       "dur": 0.15,
       "preset": "fade"
      }
@@ -158,15 +158,15 @@
     {
      "type": "rect",
      "box": [
-      -504,
-      -38,
-      26,
-      77
+      -328,
+      -28,
+      16,
+      57
      ],
-     "radius": 13,
+     "radius": 8,
      "fill": "#f3e7d3",
      "in": {
-      "at": 55.381,
+      "at": 46.543,
       "dur": 0.15,
       "preset": "fade"
      }
@@ -174,15 +174,15 @@
     {
      "type": "rect",
      "box": [
-      -456,
-      -59,
-      26,
-      119
+      -298,
+      -44,
+      16,
+      88
      ],
-     "radius": 13,
+     "radius": 8,
      "fill": "#f3e7d3",
      "in": {
-      "at": 55.393,
+      "at": 46.557,
       "dur": 0.15,
       "preset": "fade"
      }
@@ -190,15 +190,79 @@
     {
      "type": "rect",
      "box": [
-      -408,
+      -268,
+      -36,
+      16,
+      72
+     ],
+     "radius": 8,
+     "fill": "#f3e7d3",
+     "in": {
+      "at": 46.572,
+      "dur": 0.15,
+      "preset": "fade"
+     }
+    },
+    {
+     "type": "rect",
+     "box": [
+      -238,
+      -20,
+      16,
+      41
+     ],
+     "radius": 8,
+     "fill": "#f3e7d3",
+     "in": {
+      "at": 46.586,
+      "dur": 0.15,
+      "preset": "fade"
+     }
+    },
+    {
+     "type": "rect",
+     "box": [
+      -208,
+      -10,
+      16,
+      20
+     ],
+     "radius": 8,
+     "fill": "#f3e7d3",
+     "in": {
+      "at": 46.601,
+      "dur": 0.15,
+      "preset": "fade"
+     }
+    },
+    {
+     "type": "rect",
+     "box": [
+      -178,
+      -31,
+      16,
+      62
+     ],
+     "radius": 8,
+     "fill": "#f3e7d3",
+     "in": {
+      "at": 46.615,
+      "dur": 0.15,
+      "preset": "fade"
+     }
+    },
+    {
+     "type": "rect",
+     "box": [
+      -148,
       -49,
-      26,
+      16,
       98
      ],
-     "radius": 13,
+     "radius": 8,
      "fill": "#f3e7d3",
      "in": {
-      "at": 55.404,
+      "at": 46.63,
       "dur": 0.15,
       "preset": "fade"
      }
@@ -206,338 +270,274 @@
     {
      "type": "rect",
      "box": [
-      -360,
+      -118,
+      -41,
+      16,
+      83
+     ],
+     "radius": 8,
+     "fill": "#f3e7d3",
+     "in": {
+      "at": 46.645,
+      "dur": 0.15,
+      "preset": "fade"
+     }
+    },
+    {
+     "type": "rect",
+     "box": [
+      -88,
+      -26,
+      16,
+      52
+     ],
+     "radius": 8,
+     "fill": "#f3e7d3",
+     "in": {
+      "at": 46.659,
+      "dur": 0.15,
+      "preset": "fade"
+     }
+    },
+    {
+     "type": "rect",
+     "box": [
+      -58,
+      -13,
+      16,
+      26
+     ],
+     "radius": 8,
+     "fill": "#f3e7d3",
+     "in": {
+      "at": 46.674,
+      "dur": 0.15,
+      "preset": "fade"
+     }
+    },
+    {
+     "type": "rect",
+     "box": [
       -28,
-      26,
-      56
-     ],
-     "radius": 13,
-     "fill": "#f3e7d3",
-     "in": {
-      "at": 55.415,
-      "dur": 0.15,
-      "preset": "fade"
-     }
-    },
-    {
-     "type": "rect",
-     "box": [
-      -312,
-      -14,
-      26,
-      28
-     ],
-     "radius": 13,
-     "fill": "#f3e7d3",
-     "in": {
-      "at": 55.426,
-      "dur": 0.15,
-      "preset": "fade"
-     }
-    },
-    {
-     "type": "rect",
-     "box": [
-      -264,
-      -42,
-      26,
-      84
-     ],
-     "radius": 13,
-     "fill": "#f3e7d3",
-     "in": {
-      "at": 55.438,
-      "dur": 0.15,
-      "preset": "fade"
-     }
-    },
-    {
-     "type": "rect",
-     "box": [
-      -216,
-      -66,
-      26,
-      133
-     ],
-     "radius": 13,
-     "fill": "#f3e7d3",
-     "in": {
-      "at": 55.449,
-      "dur": 0.15,
-      "preset": "fade"
-     }
-    },
-    {
-     "type": "rect",
-     "box": [
-      -168,
-      -56,
-      26,
-      112
-     ],
-     "radius": 13,
-     "fill": "#f3e7d3",
-     "in": {
-      "at": 55.46,
-      "dur": 0.15,
-      "preset": "fade"
-     }
-    },
-    {
-     "type": "rect",
-     "box": [
-      -120,
-      -35,
-      26,
-      70
-     ],
-     "radius": 13,
-     "fill": "#f3e7d3",
-     "in": {
-      "at": 55.471,
-      "dur": 0.15,
-      "preset": "fade"
-     }
-    },
-    {
-     "type": "rect",
-     "box": [
-      -72,
-      -17,
-      26,
-      35
-     ],
-     "radius": 13,
-     "fill": "#f3e7d3",
-     "in": {
-      "at": 55.483,
-      "dur": 0.15,
-      "preset": "fade"
-     }
-    },
-    {
-     "type": "rect",
-     "box": [
-      -24,
-      -10,
-      26,
-      21
-     ],
-     "radius": 13,
-     "fill": "#f3e7d3",
-     "in": {
-      "at": 55.494,
-      "dur": 0.15,
-      "preset": "fade"
-     }
-    },
-    {
-     "type": "rect",
-     "box": [
-      24,
-      -31,
-      26,
-      63
-     ],
-     "radius": 13,
-     "fill": "#f3e7d3",
-     "in": {
-      "at": 55.505,
-      "dur": 0.15,
-      "preset": "fade"
-     }
-    },
-    {
-     "type": "rect",
-     "box": [
-      72,
-      -52,
-      26,
-      105
-     ],
-     "radius": 13,
-     "fill": "#f3e7d3",
-     "in": {
-      "at": 55.516,
-      "dur": 0.15,
-      "preset": "fade"
-     }
-    },
-    {
-     "type": "rect",
-     "box": [
-      120,
-      -70,
-      26,
-      140
-     ],
-     "radius": 13,
-     "fill": "#f3e7d3",
-     "in": {
-      "at": 55.528,
-      "dur": 0.15,
-      "preset": "fade"
-     }
-    },
-    {
-     "type": "rect",
-     "box": [
-      168,
-      -45,
-      26,
-      91
-     ],
-     "radius": 13,
-     "fill": "#f3e7d3",
-     "in": {
-      "at": 55.539,
-      "dur": 0.15,
-      "preset": "fade"
-     }
-    },
-    {
-     "type": "rect",
-     "box": [
-      216,
-      -24,
-      26,
-      49
-     ],
-     "radius": 13,
-     "fill": "#f3e7d3",
-     "in": {
-      "at": 55.55,
-      "dur": 0.15,
-      "preset": "fade"
-     }
-    },
-    {
-     "type": "rect",
-     "box": [
-      264,
-      -14,
-      26,
-      28
-     ],
-     "radius": 13,
-     "fill": "#f3e7d3",
-     "in": {
-      "at": 55.561,
-      "dur": 0.15,
-      "preset": "fade"
-     }
-    },
-    {
-     "type": "rect",
-     "box": [
-      312,
-      -38,
-      26,
-      77
-     ],
-     "radius": 13,
-     "fill": "#f3e7d3",
-     "in": {
-      "at": 55.573,
-      "dur": 0.15,
-      "preset": "fade"
-     }
-    },
-    {
-     "type": "rect",
-     "box": [
-      360,
-      -59,
-      26,
-      119
-     ],
-     "radius": 13,
-     "fill": "#f3e7d3",
-     "in": {
-      "at": 55.584,
-      "dur": 0.15,
-      "preset": "fade"
-     }
-    },
-    {
-     "type": "rect",
-     "box": [
-      408,
-      -42,
-      26,
-      84
-     ],
-     "radius": 13,
-     "fill": "#f3e7d3",
-     "in": {
-      "at": 55.595,
-      "dur": 0.15,
-      "preset": "fade"
-     }
-    },
-    {
-     "type": "rect",
-     "box": [
-      456,
-      -21,
-      26,
-      42
-     ],
-     "radius": 13,
-     "fill": "#f3e7d3",
-     "in": {
-      "at": 55.606,
-      "dur": 0.15,
-      "preset": "fade"
-     }
-    },
-    {
-     "type": "rect",
-     "box": [
-      504,
-      -10,
-      26,
-      21
-     ],
-     "radius": 13,
-     "fill": "#f3e7d3",
-     "in": {
-      "at": 55.618,
-      "dur": 0.15,
-      "preset": "fade"
-     }
-    },
-    {
-     "type": "rect",
-     "box": [
-      552,
       -7,
-      26,
-      14
+      16,
+      15
      ],
-     "radius": 13,
+     "radius": 8,
      "fill": "#f3e7d3",
      "in": {
-      "at": 55.629,
+      "at": 46.688,
+      "dur": 0.15,
+      "preset": "fade"
+     }
+    },
+    {
+     "type": "rect",
+     "box": [
+      2,
+      -23,
+      16,
+      46
+     ],
+     "radius": 8,
+     "fill": "#f3e7d3",
+     "in": {
+      "at": 46.703,
+      "dur": 0.15,
+      "preset": "fade"
+     }
+    },
+    {
+     "type": "rect",
+     "box": [
+      32,
+      -39,
+      16,
+      78
+     ],
+     "radius": 8,
+     "fill": "#f3e7d3",
+     "in": {
+      "at": 46.718,
+      "dur": 0.15,
+      "preset": "fade"
+     }
+    },
+    {
+     "type": "rect",
+     "box": [
+      62,
+      -52,
+      16,
+      104
+     ],
+     "radius": 8,
+     "fill": "#f3e7d3",
+     "in": {
+      "at": 46.732,
+      "dur": 0.15,
+      "preset": "fade"
+     }
+    },
+    {
+     "type": "rect",
+     "box": [
+      92,
+      -33,
+      16,
+      67
+     ],
+     "radius": 8,
+     "fill": "#f3e7d3",
+     "in": {
+      "at": 46.747,
+      "dur": 0.15,
+      "preset": "fade"
+     }
+    },
+    {
+     "type": "rect",
+     "box": [
+      122,
+      -18,
+      16,
+      36
+     ],
+     "radius": 8,
+     "fill": "#f3e7d3",
+     "in": {
+      "at": 46.761,
+      "dur": 0.15,
+      "preset": "fade"
+     }
+    },
+    {
+     "type": "rect",
+     "box": [
+      152,
+      -10,
+      16,
+      20
+     ],
+     "radius": 8,
+     "fill": "#f3e7d3",
+     "in": {
+      "at": 46.776,
+      "dur": 0.15,
+      "preset": "fade"
+     }
+    },
+    {
+     "type": "rect",
+     "box": [
+      182,
+      -28,
+      16,
+      57
+     ],
+     "radius": 8,
+     "fill": "#f3e7d3",
+     "in": {
+      "at": 46.791,
+      "dur": 0.15,
+      "preset": "fade"
+     }
+    },
+    {
+     "type": "rect",
+     "box": [
+      212,
+      -44,
+      16,
+      88
+     ],
+     "radius": 8,
+     "fill": "#f3e7d3",
+     "in": {
+      "at": 46.805,
+      "dur": 0.15,
+      "preset": "fade"
+     }
+    },
+    {
+     "type": "rect",
+     "box": [
+      242,
+      -31,
+      16,
+      62
+     ],
+     "radius": 8,
+     "fill": "#f3e7d3",
+     "in": {
+      "at": 46.82,
+      "dur": 0.15,
+      "preset": "fade"
+     }
+    },
+    {
+     "type": "rect",
+     "box": [
+      272,
+      -15,
+      16,
+      31
+     ],
+     "radius": 8,
+     "fill": "#f3e7d3",
+     "in": {
+      "at": 46.834,
+      "dur": 0.15,
+      "preset": "fade"
+     }
+    },
+    {
+     "type": "rect",
+     "box": [
+      302,
+      -7,
+      16,
+      15
+     ],
+     "radius": 8,
+     "fill": "#f3e7d3",
+     "in": {
+      "at": 46.849,
+      "dur": 0.15,
+      "preset": "fade"
+     }
+    },
+    {
+     "type": "rect",
+     "box": [
+      332,
+      -5,
+      16,
+      10
+     ],
+     "radius": 8,
+     "fill": "#f3e7d3",
+     "in": {
+      "at": 46.863,
       "dur": 0.15,
       "preset": "fade"
      }
     }
    ],
-   "why": "window 2, a voice: the spoken words as a cream waveform, drawn left to right while 'a voice' is said; its envelope follows the five words below (one cluster per word), not noise"
+   "why": "window 2 (top right), a voice: the spoken words as a cream waveform (24 bars, 720 px), drawn left to right while 'a voice' is said, on the line the person's words take in the other windows; its envelope follows the words below (one cluster per word), not noise"
   },
   {
    "type": "pin",
    "id": "w2-out",
    "at3d": [
-    771.25,
-    5.45,
+    778.95,
+    10.07,
     -20.4
    ],
-   "scaleWithDepth": 7.8,
+   "scaleWithDepth": 12.9,
    "out": {
-    "at": "@L10.a#2-0.6",
-    "dur": "quick"
+    "at": "@power.became",
+    "dur": "std"
    },
    "pinned": [
     {
@@ -551,29 +551,29 @@
      "words": [
       {
        "text": "Running",
-       "t": 56.04
+       "t": 47.32
       },
       {
        "text": "ten",
-       "t": 56.22
+       "t": 47.5
       },
       {
        "text": "minutes",
-       "t": 56.4
+       "t": 47.68
       },
       {
        "text": "late.",
-       "t": 56.58
+       "t": 47.86
       }
      ],
-     "wrap": 1060,
+     "wrap": 700,
      "backing": {
-      "fill": "rgba(6,8,14,0.62)",
+      "fill": "rgba(22,18,30,0.66)",
       "pad": [
        30,
        16
       ],
-      "feather": 22
+      "feather": 29.7
      }
     }
    ],
@@ -583,14 +583,14 @@
    "type": "pin",
    "id": "w3-in",
    "at3d": [
-    778.75,
-    6.75,
+    771.05,
+    7.3,
     -20.4
    ],
-   "scaleWithDepth": 7.8,
+   "scaleWithDepth": 12.9,
    "out": {
-    "at": "@L13.words-0.6",
-    "dur": "quick"
+    "at": "@power.became",
+    "dur": "std"
    },
    "pinned": [
     {
@@ -604,38 +604,38 @@
      "words": [
       {
        "text": "Residential",
-       "t": 56.86
+       "t": 48.21
       },
       {
        "text": "lease",
-       "t": 57.06
+       "t": 48.41
       }
      ],
-     "wrap": 1060,
+     "wrap": 700,
      "backing": {
-      "fill": "rgba(6,8,14,0.62)",
+      "fill": "rgba(22,18,30,0.66)",
       "pad": [
        30,
        16
       ],
-      "feather": 22
+      "feather": 29.7
      }
     }
    ],
-   "why": "window 3, a long document: names the lease on the desk behind the glass (written on the glass: it scales with the window as the camera moves)"
+   "why": "window 3 (bottom left), a long document: names the lease on the desk behind the glass (written on the glass: it scales with the window as the camera moves)"
   },
   {
    "type": "pin",
    "id": "w3-out0",
    "at3d": [
-    778.75,
-    5.7,
+    771.05,
+    6.43,
     -20.4
    ],
-   "scaleWithDepth": 7.8,
+   "scaleWithDepth": 12.9,
    "out": {
-    "at": "@L13.words-0.6",
-    "dur": "quick"
+    "at": "@power.became",
+    "dur": "std"
    },
    "pinned": [
     {
@@ -649,38 +649,38 @@
      "words": [
       {
        "text": "12-month",
-       "t": 58.0
+       "t": 49.488
       },
       {
        "text": "lease",
-       "t": 58.07
+       "t": 49.558
       }
      ],
-     "wrap": 1060,
+     "wrap": 700,
      "backing": {
-      "fill": "rgba(6,8,14,0.62)",
+      "fill": "rgba(22,18,30,0.66)",
       "pad": [
        30,
        16
       ],
-      "feather": 22
+      "feather": 29.7
      }
     }
    ],
-   "why": "window 3: the summary, three lines, written as 'a summary' is said; the three terms are the ones printed on the lease asset (written on the glass: it scales with the window as the camera moves)"
+   "why": "window 3: the summary, three one-line terms, written as 'a summary' is said; they are clauses 1, 2 and 5 printed on the lease asset (term, rent day, notice) (written on the glass: it scales with the window as the camera moves)"
   },
   {
    "type": "pin",
    "id": "w3-out1",
    "at3d": [
-    778.75,
-    5.28,
+    771.05,
+    5.69,
     -20.4
    ],
-   "scaleWithDepth": 7.8,
+   "scaleWithDepth": 12.9,
    "out": {
-    "at": "@L13.words-0.6",
-    "dur": "quick"
+    "at": "@power.became",
+    "dur": "std"
    },
    "pinned": [
     {
@@ -694,50 +694,50 @@
      "words": [
       {
        "text": "Rent",
-       "t": 58.3
+       "t": 49.788
       },
       {
        "text": "due",
-       "t": 58.37
+       "t": 49.858
       },
       {
        "text": "on",
-       "t": 58.44
+       "t": 49.928
       },
       {
        "text": "the",
-       "t": 58.51
+       "t": 49.998
       },
       {
        "text": "1st",
-       "t": 58.58
+       "t": 50.068
       }
      ],
-     "wrap": 1060,
+     "wrap": 700,
      "backing": {
-      "fill": "rgba(6,8,14,0.62)",
+      "fill": "rgba(22,18,30,0.66)",
       "pad": [
        30,
        16
       ],
-      "feather": 22
+      "feather": 29.7
      }
     }
    ],
-   "why": "window 3: the summary, three lines, written as 'a summary' is said; the three terms are the ones printed on the lease asset (written on the glass: it scales with the window as the camera moves)"
+   "why": "window 3: the summary, three one-line terms, written as 'a summary' is said; they are clauses 1, 2 and 5 printed on the lease asset (term, rent day, notice) (written on the glass: it scales with the window as the camera moves)"
   },
   {
    "type": "pin",
    "id": "w3-out2",
    "at3d": [
-    778.75,
-    4.86,
+    771.05,
+    4.95,
     -20.4
    ],
-   "scaleWithDepth": 7.8,
+   "scaleWithDepth": 12.9,
    "out": {
-    "at": "@L13.words-0.6",
-    "dur": "quick"
+    "at": "@power.became",
+    "dur": "std"
    },
    "pinned": [
     {
@@ -747,54 +747,46 @@
       0,
       0
      ],
-     "text": "60 days' notice to leave",
+     "text": "60 days' notice",
      "words": [
       {
        "text": "60",
-       "t": 58.6
+       "t": 50.088
       },
       {
        "text": "days'",
-       "t": 58.67
+       "t": 50.158
       },
       {
        "text": "notice",
-       "t": 58.74
-      },
-      {
-       "text": "to",
-       "t": 58.81
-      },
-      {
-       "text": "leave",
-       "t": 58.88
+       "t": 50.228
       }
      ],
-     "wrap": 1060,
+     "wrap": 700,
      "backing": {
-      "fill": "rgba(6,8,14,0.62)",
+      "fill": "rgba(22,18,30,0.66)",
       "pad": [
        30,
        16
       ],
-      "feather": 22
+      "feather": 29.7
      }
     }
    ],
-   "why": "window 3: the summary, three lines, written as 'a summary' is said; the three terms are the ones printed on the lease asset (written on the glass: it scales with the window as the camera moves)"
+   "why": "window 3: the summary, three one-line terms, written as 'a summary' is said; they are clauses 1, 2 and 5 printed on the lease asset (term, rent day, notice) (written on the glass: it scales with the window as the camera moves)"
   },
   {
    "type": "pin",
    "id": "w4-in",
    "at3d": [
-    786.25,
-    6.75,
+    778.95,
+    7.25,
     -20.4
    ],
-   "scaleWithDepth": 7.8,
+   "scaleWithDepth": 12.9,
    "out": {
-    "at": "@L11.millions+0.3",
-    "dur": "quick"
+    "at": "@power.became",
+    "dur": "std"
    },
    "pinned": [
     {
@@ -808,50 +800,50 @@
      "words": [
       {
        "text": "Where",
-       "t": 59.54
+       "t": 51.084
       },
       {
        "text": "is",
-       "t": 59.63
+       "t": 51.174
       },
       {
        "text": "the",
-       "t": 59.72
+       "t": 51.264
       },
       {
        "text": "train",
-       "t": 59.81
+       "t": 51.354
       },
       {
        "text": "station?",
-       "t": 59.9
+       "t": 51.444
       }
      ],
-     "wrap": 1060,
+     "wrap": 700,
      "backing": {
-      "fill": "rgba(6,8,14,0.62)",
+      "fill": "rgba(22,18,30,0.66)",
       "pad": [
        30,
        16
       ],
-      "feather": 22
+      "feather": 29.7
      }
     }
    ],
-   "why": "window 4: words written in one language (cream) (written on the glass: it scales with the window as the camera moves)"
+   "why": "window 4 (bottom right): words written in one language (cream) (written on the glass: it scales with the window as the camera moves)"
   },
   {
    "type": "pin",
    "id": "w4-out",
    "at3d": [
-    786.25,
-    5.45,
+    778.95,
+    5.47,
     -20.4
    ],
-   "scaleWithDepth": 7.8,
+   "scaleWithDepth": 12.9,
    "out": {
-    "at": "@L11.millions+0.3",
-    "dur": "quick"
+    "at": "@power.became",
+    "dur": "std"
    },
    "pinned": [
     {
@@ -865,139 +857,41 @@
      "words": [
       {
        "text": "¿Dónde",
-       "t": 61.0
+       "t": 52.696
       },
       {
        "text": "está",
-       "t": 61.12
+       "t": 52.816
       },
       {
        "text": "la",
-       "t": 61.24
+       "t": 52.936
       },
       {
        "text": "estación",
-       "t": 61.36
+       "t": 53.056
       },
       {
        "text": "de",
-       "t": 61.48
+       "t": 53.176
       },
       {
        "text": "tren?",
-       "t": 61.6
+       "t": 53.296
       }
      ],
-     "wrap": 1060,
+     "wrap": 700,
      "backing": {
-      "fill": "rgba(6,8,14,0.62)",
+      "fill": "rgba(22,18,30,0.66)",
       "pad": [
        30,
        16
       ],
-      "feather": 22
+      "feather": 29.7
      }
     }
    ],
    "why": "window 4: read in another, written in amber as 'are read in another' is spoken (written on the glass: it scales with the window as the camera moves)"
-  },
-  {
-   "type": "text",
-   "id": "s14-a",
-   "tier": "mustL",
-   "at": [
-    150,
-    170
-   ],
-   "text": "millions of hours of speech → text",
-   "wrap": 900,
-   "words": [
-    {
-     "text": "millions",
-     "t": -1000000000.0
-    },
-    {
-     "text": "of",
-     "t": -1000000000.0
-    },
-    {
-     "text": "hours",
-     "t": -1000000000.0
-    },
-    {
-     "text": "of",
-     "t": -1000000000.0
-    },
-    {
-     "text": "speech",
-     "t": -1000000000.0
-    },
-    {
-     "text": "→",
-     "t": -1000000000.0
-    },
-    {
-     "text": "text",
-     "t": -1000000000.0
-    }
-   ],
-   "in": {
-    "at": "@L11.millions",
-    "dur": "std",
-    "preset": "rise"
-   },
-   "out": {
-    "at": "@L12.billions-0.3",
-    "dur": "quick"
-   },
-   "why": "S14: the narration's first scale, while it is said, upper left (the streams fall on the right)"
-  },
-  {
-   "type": "text",
-   "id": "s14-b",
-   "tier": "mustL",
-   "at": [
-    150,
-    170
-   ],
-   "text": "billions of searches → written answers",
-   "wrap": 900,
-   "words": [
-    {
-     "text": "billions",
-     "t": -1000000000.0
-    },
-    {
-     "text": "of",
-     "t": -1000000000.0
-    },
-    {
-     "text": "searches",
-     "t": -1000000000.0
-    },
-    {
-     "text": "→",
-     "t": -1000000000.0
-    },
-    {
-     "text": "written",
-     "t": -1000000000.0
-    },
-    {
-     "text": "answers",
-     "t": -1000000000.0
-    }
-   ],
-   "in": {
-    "at": "@L12.billions",
-    "dur": "std",
-    "preset": "rise"
-   },
-   "out": {
-    "at": "@L12.words:end+1.0",
-    "dur": "quick"
-   },
-   "why": "S14: the second scale, in the same place"
   },
   {
    "type": "text",
@@ -1007,20 +901,20 @@
     150,
     150
    ],
-   "text": "electricity · a general form of energy",
+   "text": "electricity · one current, many uses",
    "style": {
     "align": "left"
    },
    "in": {
-    "at": "@L14.electron",
+    "at": "@power.Electricity",
     "dur": "std",
     "preset": "rise"
    },
    "out": {
-    "at": "@L15.so",
+    "at": "@minds.If-0.3",
     "dur": "quick"
    },
-   "why": "S15: names what the brightening street lights are; upper left, clear of the streams on the right"
+   "why": "S15: names what the brightening street lights are, while the line about electricity is said; upper left, clear of the city's centre"
   },
   {
    "type": "text",
@@ -1030,36 +924,36 @@
     150,
     240
    ],
-   "text": "tokens · a general form of intelligence",
+   "text": "tokens · one stream, many kinds of work",
    "style": {
     "align": "left"
    },
    "in": {
-    "at": "@L14.token",
+    "at": "@stream.Tokens",
     "dur": "std",
     "preset": "rise"
    },
    "out": {
-    "at": "@L15.so",
+    "at": "@minds.If-0.3",
     "dur": "quick"
    },
-   "why": "S15: the other half of the comparison, under it, in the token colour"
+   "why": "S15: the other half of the comparison, under it, in the token colour, as 'Tokens are becoming something like that' is said"
   },
   {
    "type": "pin",
    "id": "s17-phys",
    "at3d": [
-    -1150,
+    -880,
     300,
     -520
    ],
    "in": {
-    "at": "@L17.physical",
+    "at": "@minds.strength",
     "dur": "std",
     "preset": "fade"
    },
    "out": {
-    "at": "@L18:start-0.2",
+    "at": "@minds.minds:end+0.6",
     "dur": "quick"
    },
    "pinned": [
@@ -1070,27 +964,33 @@
       0,
       0
      ],
-     "text": "physical power",
-     "backing": "rgba(6,8,14,0.62)"
+     "text": "the strength of our hands",
+     "style": {
+      "align": "center"
+     },
+     "backing": {
+      "fill": "rgba(22,18,30,0.66)",
+      "feather": 40.5
+     }
     }
    ],
-   "why": "S17: over the old industrial district as 'physical power' is said"
+   "why": "S17: over the old industrial district (where the current ran the factories) as 'the strength of our hands' is said"
   },
   {
    "type": "pin",
    "id": "s17-cog",
    "at3d": [
-    1050,
+    800,
     300,
     -260
    ],
    "in": {
-    "at": "@L17.cognitive",
+    "at": "@minds.reach",
     "dur": "std",
     "preset": "fade"
    },
    "out": {
-    "at": "@L18:start-0.2",
+    "at": "@minds.minds:end+0.6",
     "dur": "quick"
    },
    "pinned": [
@@ -1101,11 +1001,17 @@
       0,
       0
      ],
-     "text": "cognitive power",
-     "backing": "rgba(6,8,14,0.62)"
+     "text": "the reach of our minds",
+     "style": {
+      "align": "center"
+     },
+     "backing": {
+      "fill": "rgba(22,18,30,0.66)",
+      "feather": 40.5
+     }
     }
    ],
-   "why": "S17: over the east district the token streams went into, as 'cognitive power' is said"
+   "why": "S17: over the east district the token streams went into, as 'the reach of our minds' is said"
   }
  ],
  "why": "Act 2 words: on the glass, what a person gave (cream) and what the tokens gave back (amber), each written as it is spoken; then only the scales and names the narration says."

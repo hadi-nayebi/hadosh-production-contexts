@@ -3,8 +3,8 @@
  "id": "a3",
  "chapter": "Origin",
  "time": [
-  "@L18:start",
-  "@L24:start"
+  "@minds:end",
+  "@series:start"
  ],
  "children": [
   {
@@ -17,12 +17,12 @@
    ],
    "scaleWithDepth": 4.3,
    "in": {
-    "at": "@L18.need:end",
+    "at": "@begin.Need:end",
     "dur": "std",
     "preset": "fade"
    },
    "out": {
-    "at": "@L19.building",
+    "at": "@hope.People",
     "dur": "quick"
    },
    "pinned": [
@@ -35,12 +35,12 @@
      ],
      "text": "Google · 2017",
      "backing": {
-      "fill": "rgba(6,8,14,0.78)",
+      "fill": "rgba(22,18,30,0.80)",
       "pad": [
        30,
        16
       ],
-      "feather": 22
+      "feather": 29.7
      }
     }
    ],
@@ -56,7 +56,7 @@
    ],
    "scaleWithDepth": 7.8,
    "out": {
-    "at": "@L20.learning-0.3",
+    "at": "@predict.One-0.3",
     "dur": "quick"
    },
    "pinned": [
@@ -71,37 +71,37 @@
      "words": [
       {
        "text": "The",
-       "t": 104.69
+       "t": 85.46
       },
       {
        "text": "cat",
-       "t": 104.78
+       "t": 85.55
       },
       {
        "text": "sat",
-       "t": 104.87
+       "t": 85.64
       },
       {
        "text": "on",
-       "t": 104.96
+       "t": 85.73
       },
       {
        "text": "the",
-       "t": 105.05
+       "t": 85.82
       },
       {
        "text": "mat.",
-       "t": 105.14
+       "t": 85.91
       }
      ],
      "wrap": 1400,
      "backing": {
-      "fill": "rgba(6,8,14,0.78)",
+      "fill": "rgba(22,18,30,0.80)",
       "pad": [
        30,
        16
       ],
-      "feather": 22
+      "feather": 29.7
      }
     },
     {
@@ -113,7 +113,7 @@
      ],
      "text": "in French: …",
      "in": {
-      "at": 105.47000000000003,
+      "at": "@hope.translate",
       "dur": "std",
       "preset": "fade"
      }
@@ -131,7 +131,7 @@
    ],
    "scaleWithDepth": 7.8,
    "out": {
-    "at": "@L21.so",
+    "at": "@team.A",
     "dur": "quick"
    },
    "pinned": [
@@ -146,25 +146,25 @@
      "words": [
       {
        "text": "Once",
-       "t": 109.15
+       "t": 89.622
       },
       {
        "text": "upon",
-       "t": 109.31
+       "t": 89.782
       },
       {
        "text": "a",
-       "t": 109.47
+       "t": 89.942
       }
      ],
      "wrap": 1400,
      "backing": {
-      "fill": "rgba(6,8,14,0.78)",
+      "fill": "rgba(22,18,30,0.80)",
       "pad": [
        30,
        16
       ],
-      "feather": 22
+      "feather": 29.7
      }
     },
     {
@@ -178,7 +178,7 @@
      "words": [
       {
        "text": "time",
-       "t": 110.72
+       "t": 91.188
       }
      ],
      "wrap": 400
@@ -196,7 +196,7 @@
    ],
    "scaleWithDepth": 7.8,
    "out": {
-    "at": "@N29.finish-0.2",
+    "at": "@tryit.Try-0.2",
     "dur": "quick"
    },
    "pinned": [
@@ -210,15 +210,15 @@
      "text": "Once upon a time",
      "wrap": 1400,
      "backing": {
-      "fill": "rgba(6,8,14,0.78)",
+      "fill": "rgba(22,18,30,0.80)",
       "pad": [
        30,
        16
       ],
-      "feather": 22
+      "feather": 29.7
      },
      "in": {
-      "at": 118.54,
+      "at": "@lookback.Before",
       "dur": "std",
       "preset": "fade"
      }
@@ -232,12 +232,13 @@
       8
      ],
      "radius": 4,
-     "fill": "#f2a64a",
+     "fill": "#e9bb7f",
      "in": {
-      "at": 118.84,
+      "at": "@lookback.Before+0.3",
       "dur": "std",
       "preset": "fade"
-     }
+     },
+     "fill_why": "a word tile in soft honey, like a glazed clay tile, with dark brown type"
     },
     {
      "type": "text",
@@ -250,7 +251,7 @@
      "words": [
       {
        "text": "there",
-       "t": 124.5
+       "t": 101.734
       }
      ],
      "wrap": 400
@@ -268,7 +269,7 @@
    ],
    "scaleWithDepth": 7.8,
    "out": {
-    "at": "@N29.horse",
+    "at": "@horse.horse",
     "dur": "quick"
    },
    "pinned": [
@@ -283,37 +284,37 @@
      "words": [
       {
        "text": "I",
-       "t": 126.98
+       "t": 103.428
       },
       {
        "text": "tied",
-       "t": 127.04
+       "t": 103.594
       },
       {
        "text": "my",
-       "t": 127.3
+       "t": 103.898
       },
       {
        "text": "boat",
-       "t": 127.62
+       "t": 104.11
       },
       {
        "text": "at",
-       "t": 127.94
+       "t": 104.414
       },
       {
        "text": "the",
-       "t": 128.14
+       "t": 104.626
       }
      ],
      "wrap": 1400,
      "backing": {
-      "fill": "rgba(6,8,14,0.78)",
+      "fill": "rgba(22,18,30,0.80)",
       "pad": [
        30,
        16
       ],
-      "feather": 22
+      "feather": 29.7
      }
     },
     {
@@ -325,12 +326,13 @@
       8
      ],
      "radius": 4,
-     "fill": "#f2a64a",
+     "fill": "#e9bb7f",
      "in": {
-      "at": 125.85999999999999,
+      "at": "@tryit.the:end",
       "dur": "std",
       "preset": "fade"
-     }
+     },
+     "fill_why": "a word tile in soft honey, like a glazed clay tile, with dark brown type"
     },
     {
      "type": "text",
@@ -343,12 +345,12 @@
      "words": [
       {
        "text": "dock",
-       "t": 130.28
+       "t": 107.992
       }
      ],
      "wrap": 400,
      "out": {
-      "at": 130.98,
+      "at": 110.528,
       "dur": "quick"
      }
     }
@@ -365,7 +367,7 @@
    ],
    "scaleWithDepth": 7.8,
    "out": {
-    "at": "@N30.the-0.2",
+    "at": "@tested.Tested-0.2",
     "dur": "quick"
    },
    "pinned": [
@@ -379,15 +381,15 @@
      "text": "I tied my horse at the",
      "wrap": 1400,
      "backing": {
-      "fill": "rgba(6,8,14,0.78)",
+      "fill": "rgba(22,18,30,0.80)",
       "pad": [
        30,
        16
       ],
-      "feather": 22
+      "feather": 29.7
      },
      "in": {
-      "at": 131.92,
+      "at": "@horse.horse",
       "dur": "quick",
       "preset": "fade"
      }
@@ -401,12 +403,13 @@
       8
      ],
      "radius": 4,
-     "fill": "#f2a64a",
+     "fill": "#e9bb7f",
      "in": {
-      "at": 131.92,
+      "at": "@horse.horse",
       "dur": "quick",
       "preset": "fade"
-     }
+     },
+     "fill_why": "a word tile in soft honey, like a glazed clay tile, with dark brown type"
     },
     {
      "type": "text",
@@ -419,7 +422,7 @@
      "words": [
       {
        "text": "post",
-       "t": 133.46
+       "t": 113.022
       }
      ],
      "wrap": 400
@@ -437,7 +440,7 @@
    ],
    "scaleWithDepth": 7.8,
    "out": {
-    "at": "@L23.the-0.2",
+    "at": "@named.They-0.2",
     "dur": "quick"
    },
    "pinned": [
@@ -450,15 +453,15 @@
      ],
      "text": "The cat sat on the mat.",
      "backing": {
-      "fill": "rgba(6,8,14,0.78)",
+      "fill": "rgba(22,18,30,0.80)",
       "pad": [
        30,
        16
       ],
-      "feather": 22
+      "feather": 29.7
      },
      "in": {
-      "at": 136.16999999999996,
+      "at": "@tested.translation",
       "dur": "std",
       "preset": "fade"
      }
@@ -474,37 +477,37 @@
      "words": [
       {
        "text": "Die",
-       "t": 137.85
+       "t": 116.126
       },
       {
        "text": "Katze",
-       "t": 137.92
+       "t": 116.196
       },
       {
        "text": "saß",
-       "t": 137.99
+       "t": 116.266
       },
       {
        "text": "auf",
-       "t": 138.06
+       "t": 116.336
       },
       {
        "text": "der",
-       "t": 138.13
+       "t": 116.406
       },
       {
        "text": "Matte.",
-       "t": 138.2
+       "t": 116.476
       }
      ],
      "wrap": 1400,
      "backing": {
-      "fill": "rgba(6,8,14,0.78)",
+      "fill": "rgba(22,18,30,0.80)",
       "pad": [
        30,
        16
       ],
-      "feather": 22
+      "feather": 29.7
      }
     },
     {
@@ -516,7 +519,7 @@
      ],
      "text": "28.4 BLEU · a new record",
      "in": {
-      "at": 139.98999999999998,
+      "at": "@tested.records",
       "dur": "std",
       "preset": "fade"
      }
@@ -532,41 +535,41 @@
      "words": [
       {
        "text": "Le",
-       "t": 138.51
+       "t": 116.78
       },
       {
        "text": "chat",
-       "t": 138.58
+       "t": 116.85
       },
       {
        "text": "était",
-       "t": 138.65
+       "t": 116.92
       },
       {
        "text": "assis",
-       "t": 138.72
+       "t": 116.99
       },
       {
        "text": "sur",
-       "t": 138.79
+       "t": 117.06
       },
       {
        "text": "le",
-       "t": 138.86
+       "t": 117.13
       },
       {
        "text": "tapis.",
-       "t": 138.93
+       "t": 117.2
       }
      ],
      "wrap": 1400,
      "backing": {
-      "fill": "rgba(6,8,14,0.78)",
+      "fill": "rgba(22,18,30,0.80)",
       "pad": [
        30,
        16
       ],
-      "feather": 22
+      "feather": 29.7
      }
     },
     {
@@ -578,7 +581,7 @@
      ],
      "text": "41.8 BLEU · a new single-model record",
      "in": {
-      "at": 140.23999999999998,
+      "at": "@tested.records+0.25",
       "dur": "std",
       "preset": "fade"
      }
@@ -601,34 +604,85 @@
     "value": [
      [
       0,
-      2026.315
+      2026
      ],
      [
-      "@L18.motion",
-      2026.315
+      "@minds:end+0.4",
+      2019.0,
+      "hold"
      ],
      [
-      98.294,
-      2019.5,
-      "in"
+      75.102,
+      2018.981,
+      "linear"
      ],
      [
-      "@L18.attention",
-      2017,
-      "out"
+      75.609,
+      2018.925,
+      "linear"
+     ],
+     [
+      76.117,
+      2018.833,
+      "linear"
+     ],
+     [
+      76.625,
+      2018.71,
+      "linear"
+     ],
+     [
+      77.132,
+      2018.559,
+      "linear"
+     ],
+     [
+      77.64,
+      2018.388,
+      "linear"
+     ],
+     [
+      78.148,
+      2018.202,
+      "linear"
+     ],
+     [
+      78.655,
+      2018.008,
+      "linear"
+     ],
+     [
+      79.163,
+      2017.813,
+      "linear"
+     ],
+     [
+      79.671,
+      2017.626,
+      "linear"
+     ],
+     [
+      80.178,
+      2017.454,
+      "linear"
+     ],
+     [
+      80.686,
+      2017.302,
+      "linear"
      ]
     ]
    },
    "in": {
-    "at": "@L18.motion",
+    "at": "@minds:end+0.4",
     "dur": "quick",
     "preset": "fade"
    },
    "out": {
-    "at": "@L18.attention+0.5",
+    "at": "@begin.Attention+0.5",
     "dur": "std"
    },
-   "why": "S18: the trail leads back: the year counts down as the camera flies west along the river, and stops at 2017 at the window"
+   "why": "S18: the trail leads back: the year is the camera's place on the river (sampled from its path every twelfth of the move), counting down from 2019 to 2017 as it comes down the trail to the window"
   },
   {
    "type": "pin",
@@ -640,7 +694,7 @@
    ],
    "scaleWithDepth": 11.0,
    "out": {
-    "at": "@N32.the#2-0.3",
+    "at": "@tee.The-0.3",
     "dur": "quick"
    },
    "pinned": [
@@ -655,17 +709,17 @@
      "words": [
       {
        "text": "Transformer",
-       "t": 141.73
+       "t": 120.336
       }
      ],
      "wrap": 900,
      "backing": {
-      "fill": "rgba(6,8,14,0.78)",
+      "fill": "rgba(22,18,30,0.80)",
       "pad": [
        30,
        16
       ],
-      "feather": 22
+      "feather": 29.7
      }
     }
    ],
@@ -681,7 +735,7 @@
    ],
    "scaleWithDepth": 11.0,
    "out": {
-    "at": "@L24.in-0.3",
+    "at": "@series.In-0.3",
     "dur": "quick"
    },
    "pinned": [
@@ -696,17 +750,17 @@
      "words": [
       {
        "text": "ChatGP",
-       "t": 151.579
+       "t": 128.592
       }
      ],
      "wrap": 1400,
      "backing": {
-      "fill": "rgba(6,8,14,0.78)",
+      "fill": "rgba(22,18,30,0.80)",
       "pad": [
        30,
        16
       ],
-      "feather": 22
+      "feather": 29.7
      }
     },
     {
@@ -720,7 +774,7 @@
      "words": [
       {
        "text": "T",
-       "t": 151.739
+       "t": 128.85
       }
      ],
      "wrap": 300
@@ -738,7 +792,7 @@
    ],
    "scaleWithDepth": 11.0,
    "out": {
-    "at": "@L24.in-0.3",
+    "at": "@series.In-0.3",
     "dur": "quick"
    },
    "pinned": [
@@ -751,7 +805,7 @@
      ],
      "text": "Generative Pre-trained",
      "in": {
-      "at": 153.07899999999995,
+      "at": "@tee.stands",
       "dur": "std",
       "preset": "fade"
      }
@@ -765,7 +819,7 @@
      ],
      "text": "Transformer",
      "in": {
-      "at": 153.71899999999994,
+      "at": "@tee.Transformer",
       "dur": "std",
       "preset": "fade"
      }

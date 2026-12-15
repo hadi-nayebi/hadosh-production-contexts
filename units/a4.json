@@ -1,0 +1,558 @@
+{
+ "type": "group",
+ "id": "a4",
+ "chapter": "The series",
+ "time": [
+  "@series:start",
+  166.5
+ ],
+ "children": [
+  {
+   "type": "pin",
+   "id": "st1",
+   "at3d": [
+    -144.44,
+    9.0,
+    0.0
+   ],
+   "in": {
+    "at": "@series.predicting",
+    "dur": "std",
+    "preset": "rise"
+   },
+   "out": {
+    "at": "@along:end+0.3",
+    "dur": "std"
+   },
+   "pinned": [
+    {
+     "type": "rect",
+     "box": [
+      -8,
+      -8,
+      16,
+      16
+     ],
+     "radius": 8,
+     "fill": "#e9bb7f",
+     "why": "a small honey dot on the river marks the stage's year; the words stand straight above it (no stem, so no line crosses other words)"
+    },
+    {
+     "type": "text",
+     "tier": "must",
+     "at": [
+      0,
+      -50
+     ],
+     "text": "predicting a word",
+     "style": {
+      "align": "center"
+     },
+     "backing": {
+      "fill": "rgba(22,18,30,0.64)",
+      "feather": 40.5
+     }
+    }
+   ],
+   "why": "S26: 'predicting a word', anchored on the river near the year it became common (the first GPT (June 2018) was trained only to predict the next word). The river is the film's time line, 111 m per year; each stage's words stand one row (85 px, more than a line of type) higher than the one before, so the line of words climbs as the ability grew"
+  },
+  {
+   "type": "pin",
+   "id": "st2",
+   "at3d": [
+    -11.11,
+    9.0,
+    0.0
+   ],
+   "in": {
+    "at": "@series.writing",
+    "dur": "std",
+    "preset": "rise"
+   },
+   "out": {
+    "at": "@along:end+0.3",
+    "dur": "std"
+   },
+   "pinned": [
+    {
+     "type": "rect",
+     "box": [
+      -8,
+      -8,
+      16,
+      16
+     ],
+     "radius": 8,
+     "fill": "#e9bb7f",
+     "why": "a small honey dot on the river marks the stage's year; the words stand straight above it (no stem, so no line crosses other words)"
+    },
+    {
+     "type": "text",
+     "tier": "must",
+     "at": [
+      0,
+      -135
+     ],
+     "text": "writing",
+     "style": {
+      "align": "center"
+     },
+     "backing": {
+      "fill": "rgba(22,18,30,0.64)",
+      "feather": 40.5
+     }
+    }
+   ],
+   "why": "S26: 'writing', anchored on the river near the year it became common (GPT-2 (February 2019) and GPT-3 (2020) wrote whole passages). The river is the film's time line, 111 m per year; each stage's words stand one row (85 px, more than a line of type) higher than the one before, so the line of words climbs as the ability grew"
+  },
+  {
+   "type": "pin",
+   "id": "st3",
+   "at3d": [
+    355.56,
+    9.0,
+    0.0
+   ],
+   "in": {
+    "at": "@series.conversation",
+    "dur": "std",
+    "preset": "rise"
+   },
+   "out": {
+    "at": "@along:end+0.3",
+    "dur": "std"
+   },
+   "pinned": [
+    {
+     "type": "rect",
+     "box": [
+      -8,
+      -8,
+      16,
+      16
+     ],
+     "radius": 8,
+     "fill": "#e9bb7f",
+     "why": "a small honey dot on the river marks the stage's year; the words stand straight above it (no stem, so no line crosses other words)"
+    },
+    {
+     "type": "text",
+     "tier": "must",
+     "at": [
+      0,
+      -220
+     ],
+     "text": "conversation",
+     "style": {
+      "align": "center"
+     },
+     "backing": {
+      "fill": "rgba(22,18,30,0.64)",
+      "feather": 40.5
+     }
+    }
+   ],
+   "why": "S26: 'conversation', anchored on the river near the year it became common (ChatGPT (November 2022) made it a conversation). The river is the film's time line, 111 m per year; each stage's words stand one row (85 px, more than a line of type) higher than the one before, so the line of words climbs as the ability grew"
+  },
+  {
+   "type": "pin",
+   "id": "st4",
+   "at3d": [
+    455.56,
+    9.0,
+    0.0
+   ],
+   "in": {
+    "at": "@series.using",
+    "dur": "std",
+    "preset": "rise"
+   },
+   "out": {
+    "at": "@along:end+0.3",
+    "dur": "std"
+   },
+   "pinned": [
+    {
+     "type": "rect",
+     "box": [
+      -8,
+      -8,
+      16,
+      16
+     ],
+     "radius": 8,
+     "fill": "#e9bb7f",
+     "why": "a small honey dot on the river marks the stage's year; the words stand straight above it (no stem, so no line crosses other words)"
+    },
+    {
+     "type": "text",
+     "tier": "must",
+     "at": [
+      0,
+      -305
+     ],
+     "text": "using tools",
+     "style": {
+      "align": "center"
+     },
+     "backing": {
+      "fill": "rgba(22,18,30,0.64)",
+      "feather": 40.5
+     }
+    }
+   ],
+   "why": "S26: 'using tools', anchored on the river near the year it became common (function calling and plugins (2023) let models use tools). The river is the film's time line, 111 m per year; each stage's words stand one row (85 px, more than a line of type) higher than the one before, so the line of words climbs as the ability grew"
+  },
+  {
+   "type": "pin",
+   "id": "st5",
+   "at3d": [
+    588.89,
+    9.0,
+    0.0
+   ],
+   "in": {
+    "at": "@series.agents",
+    "dur": "std",
+    "preset": "rise"
+   },
+   "out": {
+    "at": "@along:end+0.3",
+    "dur": "std"
+   },
+   "pinned": [
+    {
+     "type": "rect",
+     "box": [
+      -8,
+      -8,
+      16,
+      16
+     ],
+     "radius": 8,
+     "fill": "#e9bb7f",
+     "why": "a small honey dot on the river marks the stage's year; the words stand straight above it (no stem, so no line crosses other words)"
+    },
+    {
+     "type": "text",
+     "tier": "amber",
+     "at": [
+      0,
+      -390
+     ],
+     "text": "agents doing whole jobs",
+     "style": {
+      "align": "center"
+     },
+     "backing": {
+      "fill": "rgba(22,18,30,0.64)",
+      "feather": 40.5
+     }
+    }
+   ],
+   "why": "S26: 'agents doing whole jobs', anchored on the river near the year it became common (agents that carry out whole tasks became common in 2025). The river is the film's time line, 111 m per year; each stage's words stand one row (85 px, more than a line of type) higher than the one before, so the line of words climbs as the ability grew"
+  },
+  {
+   "type": "pin",
+   "id": "y17",
+   "at3d": [
+    -300.0,
+    9.0,
+    0.0
+   ],
+   "in": {
+    "at": "@series.predicting",
+    "dur": "std",
+    "preset": "fade"
+   },
+   "out": {
+    "at": "@along:end+0.3",
+    "dur": "std"
+   },
+   "pinned": [
+    {
+     "type": "text",
+     "tier": "source",
+     "at": [
+      0,
+      70
+     ],
+     "text": "2017",
+     "style": {
+      "align": "center"
+     },
+     "backing": {
+      "fill": "rgba(22,18,30,0.64)",
+      "feather": 40.5
+     }
+    }
+   ],
+   "why": "the two ends of the river, under it: where the stages are placed means a year, so the line says which way time runs"
+  },
+  {
+   "type": "pin",
+   "id": "y26",
+   "at3d": [
+    700.0,
+    9.0,
+    0.0
+   ],
+   "in": {
+    "at": "@series.predicting",
+    "dur": "std",
+    "preset": "fade"
+   },
+   "out": {
+    "at": "@along:end+0.3",
+    "dur": "std"
+   },
+   "pinned": [
+    {
+     "type": "text",
+     "tier": "source",
+     "at": [
+      0,
+      70
+     ],
+     "text": "today",
+     "style": {
+      "align": "center"
+     },
+     "backing": {
+      "fill": "rgba(22,18,30,0.64)",
+      "feather": 40.5
+     }
+    }
+   ],
+   "why": "the two ends of the river, under it: where the stages are placed means a year, so the line says which way time runs"
+  },
+  {
+   "type": "text",
+   "id": "al1",
+   "tier": "mustL",
+   "at": [
+    150,
+    170
+   ],
+   "text": "how it works",
+   "style": {
+    "align": "left"
+   },
+   "in": {
+    "at": "@along.how",
+    "dur": "std",
+    "preset": "rise"
+   },
+   "out": {
+    "at": "@simple.And",
+    "dur": "std"
+   },
+   "why": "S27: what the series gives the viewer, each part as it is said, upper left (the river and its stages fill the lower frame)"
+  },
+  {
+   "type": "text",
+   "id": "al2",
+   "tier": "mustL",
+   "at": [
+    150,
+    260
+   ],
+   "text": "how to use it well",
+   "style": {
+    "align": "left"
+   },
+   "in": {
+    "at": "@along.how#2",
+    "dur": "std",
+    "preset": "rise"
+   },
+   "out": {
+    "at": "@simple.And",
+    "dur": "std"
+   },
+   "why": "S27: the second part, under the first"
+  },
+  {
+   "type": "text",
+   "id": "al3",
+   "tier": "mustL",
+   "at": [
+    150,
+    350
+   ],
+   "text": "how to live alongside it",
+   "style": {
+    "align": "left"
+   },
+   "in": {
+    "at": "@along.how#3",
+    "dur": "std",
+    "preset": "rise"
+   },
+   "out": {
+    "at": "@simple.And",
+    "dur": "std"
+   },
+   "why": "S27: the third part, under the second"
+  },
+  {
+   "type": "text",
+   "id": "q",
+   "tier": "titleL",
+   "at": [
+    960,
+    175
+   ],
+   "text": "How could a computer turn a word into numbers, and still keep its meaning?",
+   "words": [
+    {
+     "text": "How",
+     "t": 155.834
+    },
+    {
+     "text": "could",
+     "t": 156.092
+    },
+    {
+     "text": "a",
+     "t": 156.442
+    },
+    {
+     "text": "computer",
+     "t": 156.608
+    },
+    {
+     "text": "turn",
+     "t": 157.096
+    },
+    {
+     "text": "a",
+     "t": 157.4
+    },
+    {
+     "text": "word",
+     "t": 157.566
+    },
+    {
+     "text": "into",
+     "t": 157.87
+    },
+    {
+     "text": "numbers,",
+     "t": 158.174
+    },
+    {
+     "text": "and",
+     "t": 158.936
+    },
+    {
+     "text": "still",
+     "t": 159.194
+    },
+    {
+     "text": "keep",
+     "t": 159.544
+    },
+    {
+     "text": "its",
+     "t": 159.848
+    },
+    {
+     "text": "meaning?",
+     "t": 160.106
+    }
+   ],
+   "wrap": 1500,
+   "style": {
+    "align": "center"
+   },
+   "in": {
+    "at": "@question.how",
+    "dur": "std",
+    "preset": "rise"
+   },
+   "out": {
+    "at": 166.1,
+    "dur": "slow"
+   },
+   "why": "S29: the next film's question, each word as it is spoken, top centre above the token: it is the one thing left in the frame"
+  },
+  {
+   "type": "pin",
+   "id": "lastword",
+   "at3d": {
+    "pop": "last",
+    "phase": "p",
+    "k": 0
+   },
+   "in": {
+    "at": "@question.word",
+    "dur": "std",
+    "preset": "fade"
+   },
+   "out": {
+    "at": 166.1,
+    "dur": "slow"
+   },
+   "pinned": [
+    {
+     "type": "rect",
+     "box": [
+      -105,
+      -46,
+      210,
+      92
+     ],
+     "radius": 14,
+     "fill": "#e9bb7f",
+     "fill_why": "a word tile in soft honey, like a glazed clay tile, with dark brown type"
+    },
+    {
+     "type": "text",
+     "tier": "tile",
+     "at": [
+      0,
+      23
+     ],
+     "text": "word"
+    },
+    {
+     "type": "text",
+     "tier": "amber",
+     "at": [
+      0,
+      170
+     ],
+     "text": "[ 0.21, −1.30, 0.84, … ]",
+     "in": {
+      "at": "@question.numbers",
+      "dur": "slow",
+      "preset": "rise"
+     }
+    }
+   ],
+   "why": "S29: the token becomes a word on 'a word', and under it a row of numbers appears on 'into numbers': the question the next film answers, shown, not answered (the numbers are illustrative)"
+  },
+  {
+   "type": "text",
+   "id": "next",
+   "tier": "source",
+   "at": [
+    960,
+    975
+   ],
+   "text": "Next · Chapter 0: How would you turn a word into numbers?",
+   "in": {
+    "at": "@question.meaning:end+1.2",
+    "dur": "slow",
+    "preset": "rise"
+   },
+   "out": {
+    "at": 166.1,
+    "dur": "slow"
+   },
+   "why": "the invitation: the title of the series' next film (Section Zero, Chapter 0), which starts from this question"
+  }
+ ],
+ "why": "Act 4 words: the series' stages along the river as they are named, what the viewer will get, and the next film's question."
+}

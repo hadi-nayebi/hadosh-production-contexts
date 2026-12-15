@@ -64,7 +64,7 @@ const Q = (() => {
         if (L.place.at !== undefined) start = L.place.at;
         else { const p = this.lines[L.place.after]; if (!p) throw new Error('cue '+L.id+': unknown line '+L.place.after); start = p.end + L.place.gap; }
         const c0 = start - s0;
-        this.lines[L.id] = {id: L.id, text: L.text, clip: (cues._base || '') + L.clip, gain_db: L.gain_db||0, eq: L.eq||null, source: L.source||null, clipStart: c0, start, end: c0+s1,
+        this.lines[L.id] = {id: L.id, text: L.text, clip: (cues._base || '') + L.clip, gain_db: L.gain_db||0, eq: L.eq||null, span: L.span||null, source: L.source||null, clipStart: c0, start, end: c0+s1,
           words: ws.map(w => ({w: w.w, key: norm(w.w), s: c0+w.s, e: c0+w.e}))};
         this.order.push(L.id);
       }
