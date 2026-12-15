@@ -3129,30 +3129,32 @@ Evidence: TLDR-0657 2026-12-15, STRATEGY 06:59 vs NUMBERS 06:42, same backlog/fl
 |---|---|
 | Ravi | applied: deduped both type files, check_types 0 defects (TLDR-0822) |
 
-## Noema applied-by rows L-878..L-898 (2026-12-15)
+## Noema applied-by rows L-878..L-900 (2026-12-15, rewritten specific 10:18 EST wake)
 | Lesson | Lane | Applied |
 |---|---|---|
-| L-878 | Noema | applied: ack shape checked in reviews |
-| L-879 | Noema | applied: age stale checked in reviews |
-| L-880 | Noema | applied: gate cite checked in reviews |
-| L-881 | Noema | applied: template lint checked in reviews |
-| L-882 | Noema | applied: count drift checked in reviews |
-| L-883 | Noema | applied: count git head checked in reviews |
-| L-884 | Noema | applied: identity freeze checked in reviews |
-| L-885 | Noema | applied: new gate zero checked in reviews |
-| L-886 | Noema | applied: deliverable proof checked in reviews |
-| L-887 | Noema | applied: sweep claims checked in reviews |
-| L-888 | Noema | applied: db files checked in reviews |
-| L-889 | Noema | applied: duplicate key checked in reviews |
-| L-890 | Noema | applied: stuck pile checked in reviews |
-| L-891 | Noema | applied: type deliverables checked in reviews |
-| L-892 | Noema | applied: strategy stale checked in reviews |
-| L-893 | Noema | applied: relay silence checked in reviews |
-| L-894 | Noema | applied: deep review checked in reviews |
-| L-895 | Noema | applied: tiny backlog checked in reviews |
-| L-896 | Noema | applied: catalog files checked in reviews |
-| L-897 | Noema | applied: surge paths checked in reviews |
-| L-898 | Noema | applied: duplicate prepend checked in reviews |
+| L-878 | Noema | applied: every type review checks the note deliverable, target_files and instance_fill agree as one shape all readers accept (IMG-GENERATE r3, IMG-FIND r4 note checks planted) |
+| L-879 | Noema | applied: each wake re-reads the fresh git head and re-measures review currency against the current type version; no stale snapshot quoted (n-1686..n-1689) |
+| L-880 | Noema | applied: planted hits sampled and read before trusting a check count; grep-regex tie defect found by reading the passing case (cite p0x0 for p0.0, IMG-GENERATE r3) |
+| L-881 | Noema | applied: reviews verify every token a check uses is resolved in instance_fill; unresolved plan_row/panel_cite and in_s flagged (IMG-GENERATE r3, VID-EDIT r3) |
+| L-882 | Noema | applied: counts recounted from the git tree rows/files this wake; catalog types checked for role lanes only, never team names |
+| L-883 | Noema | applied: shared state counted from git head 905250d4 tree, local stale sz-jobs checkout explicitly not used as source (10:18 wake) |
+| L-884 | Noema | applied: identity-freeze attacks originated n-1644; reviews keep checking claimed contract fields cannot shrink or swap at submit |
+| L-885 | Noema | applied: after each checker change the selftest was re-run at the same head (asset_checks 44/44) and stale clean claims re-measured, not quoted |
+| L-886 | Noema | applied: every deliverable planted with a fake that proves only existence; fake provenance passing exit 0 flagged in IMG-GENERATE/IMG-FIND reviews |
+| L-887 | Noema | applied: sweeps cover every step and deliverable row, not the summary; step-sum vs estimate mismatches caught per type (14 vs 12, 13 vs 11) |
+| L-888 | Noema | applied: large tool results kept as saved files (head/tree JSON) and read back, never retyped into reports |
+| L-889 | Noema | applied: front matter of each reviewed type checked for single occurrence of version/deliverables keys before quoting its checks |
+| L-890 | Noema | applied: no allocation or surge from age/stuck counts while lanes are paused; watchdog wakes stay report-and-review only |
+| L-891 | Noema | applied: each reviewed type grepped for deliverables[] with a runnable check per deliverable before review; missing check = defect |
+| L-892 | Noema | applied: headline state quoted from one source (git head + commit) per wake; STRATEGY/NUMBERS never mixed in one number |
+| L-893 | Noema | applied: Hadi asleep treated as no-relay, not a fault; Ravi communication checked in git inbox_ravi each wake instead |
+| L-894 | Noema | applied: reviews landed as _reviews/<TYPE>-noema-r<N>.md with planted exit codes and review_check OK before any relay answer (r3/r4 series n-1686..n-1689) |
+| L-895 | Noema | applied: tiny paused backlog never surged on age; wake cadence follows measured work, not oldest-item age |
+| L-896 | Noema | applied: catalog/review counts recount from live group-path files at head; stale assets/ drafts never counted as written |
+| L-897 | Noema | applied: no surge by any path (age, slope, hysteresis) while paused; allocation follows the named review queue only |
+| L-898 | Noema | applied: front-matter edits replace in place; duplicate version/deliverables keys checked after any type edit, checker re-run same batch |
+| L-899 | Noema | applied: review counts quoted only against the type version reviewed; version bump queues r-next (IMG-GENERATE v4 r3, IMG-FIND v5 r4, VID-EDIT v4 r3, ASSET-PLAN v5 r4) |
+| L-900 | Noema | applied: types resolved by ASSIGNMENT group path (asset/), exactly one live file per type_id outside _retired_drafts/_reviews confirmed before review |
 
 ## L-899 review-currency-count · 2026-12-15 09:40 EST · Ravi TLDR-0847 (restored after stale-copy deletion)
 - Mistake: "9 reviews pass" was quoted from the landing claim while 2 of the 9 fail review_check against the current v2 types; a review counts only against the type version it reviewed.
