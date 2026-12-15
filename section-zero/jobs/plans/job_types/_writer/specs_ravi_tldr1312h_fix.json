@@ -1,0 +1,174 @@
+[
+ {
+  "id": "AUD-MUSIC-FIND",
+  "title": "Find one licensed music track that fits the brief and the runtime",
+  "group": "asset",
+  "sub": "audio",
+  "kind": "atomic",
+  "children": [],
+  "lane": "builder",
+  "tags": [
+   "asset",
+   "audio",
+   "music",
+   "find"
+  ],
+  "ready": "ASSET-PLAN instance DONE at the pinned plan sha with a row medium audio, role music for scope.asset AND audio standards carry the music brief (mood, ducking, loudness) and music_min_seconds and music_max_seconds (the runtime-derived maximum; a missing maximum is a missing standard)",
+  "nopick": "no music brief in standards (STOP, missing standard); a registered approved track already fills this row",
+  "inputs": [
+   "asset plan row",
+   "audio standards{}",
+   "target length from the video runtime: music_min_seconds..music_max_seconds"
+  ],
+  "output": "one track file under the asset folder plus a provenance file: source URL, author, licence name and URL, proof the licence allows a public non-commercial repo and a published video, duration_s matching the measured track duration, and why it fits the brief",
+  "est": 12,
+  "review": "every deliverable command exits 0 (duration between music_min_seconds and music_max_seconds, signal, loudness, provenance with licence allow-list, host and duration_s compared with the measured track, note asset bound to the plan row and note source_host bound to the provenance source_url host); then a non-maker opens licence_url and confirms it permits this use, and judges fit to the plan row's mood; licence unclear = REJECTED. Reviewer-only, not checker-bound to the download: source_url host and author (the reviewer opens source_url and confirms the host is the actual download source and the author matches that page; a mismatch is REJECTED), fit, and ducking under voice (no voice mix exists in this job, so ducking is named reviewer-only here and is measured only at the mix, never claimed as proven by these checks); fit reason at least 4 distinct words (note check).",
+  "fs": "film",
+  "std": [
+   "audio",
+   "structure"
+  ],
+  "flow": "PDF->assets",
+  "comp": "video",
+  "fill": [
+   "scope.asset",
+   "target_files=[<track_file>, <provenance_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "resolve={asset_id=<plan row asset id for scope.asset>, track_file=<video assets dir>/audio/music/<asset_id>.<ext>, provenance_file=<video assets dir>/audio/music/<asset_id>.provenance.yaml, music_min_seconds=standards.audio.music_min_seconds, music_max_seconds=standards.audio.music_max_seconds, found_provenance_keys=standards.structure.found_provenance_keys, audio_min_mean_db=standards.audio.audio_min_mean_db, licence_allow=standards.structure.licence_allow, found_lufs_min=standards.audio.found_audio_lufs[0], found_lufs_max=standards.audio.found_audio_lufs[1], found_audio_tp_max=standards.audio.found_audio_tp_max, lead_inbox}"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "<track_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py duration <track_file> --min <music_min_seconds> --max <music_max_seconds>"
+   },
+   {
+    "kind": "file",
+    "path": "<track_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py signal <track_file> --min-db <audio_min_mean_db>"
+   },
+   {
+    "kind": "file",
+    "path": "<track_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py loudness <track_file> --lufs-min <found_lufs_min> --lufs-max <found_lufs_max> --tp-max <found_audio_tp_max>"
+   },
+   {
+    "kind": "file",
+    "path": "<provenance_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py provenance <provenance_file> --require <found_provenance_keys> --licences <licence_allow> --track <track_file>"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require asset,source_host,fit,result --words fit:4,result:3 --equal 'asset=<asset_id>' --source-host-from <provenance_file>"
+   }
+  ],
+  "start": "One music track carries the video, ducked under voice. A track without a verifiable licence never enters the repo.",
+  "context": [
+   "the audio standards group (mood, loudness about -23 LUFS, ducking named reviewer-only, music_min_seconds..music_max_seconds)",
+   "the asset plan row's asset id, role and cite"
+  ],
+  "steps": [
+   "Search licensed libraries for 3 candidates matching mood and a length between music_min_seconds and music_max_seconds (5 min).",
+   "Pick one inside that length (a track over music_max_seconds refuses: choose a shorter track, never submit the overlong one for a later trim); download; write provenance with licence URL and duration_s from the measured track (3 min).",
+   "Run the checks; hand to ASSET-REGISTER (2 min)."
+  ],
+  "done": [
+   "length between music_min_seconds and music_max_seconds (asserted, not printed)",
+   "provenance carries every found_provenance_keys value: licence name, URL and proof, author, source, fit; and duration_s compared with the measured track duration by provenance --track",
+   "note asset equals the plan row asset_id and note source_host equals the provenance source_url host (note --equal / --source-host-from), not merely present",
+   "fit reason written; source_url host, author, fit and ducking under voice are reviewer-only, not checker-proven",
+   "integrated loudness and true peak inside the found-audio standards"
+  ],
+  "stamp": "music track found",
+  "fail": [
+   "No candidate with a clear licence in the time box: SUBMIT the three candidates and why each failed, never a doubtful track."
+  ],
+  "version": 8
+ },
+ {
+  "id": "UNIT-SCORE",
+  "title": "Score one live unit out of 100, blind, and turn gaps into child jobs",
+  "group": "json",
+  "sub": "unit-readiness",
+  "version": 5,
+  "kind": "atomic",
+  "children": [],
+  "lane": "reviewer",
+  "chats": [
+   "reviewer"
+  ],
+  "tags": [
+   "json",
+   "unit",
+   "score",
+   "review",
+   "blind"
+  ],
+  "ready": "every visual/choreo/sync child of the unit's UNIT-JSON is DONE (instance_checks.py close <unit_json_instance> --expect-types <unit_json_children> exits 0) AND a JSON-CHECK DONE on the unit file sha that is on the live branch (pinned in source) AND runtime_s at most 180 (longer units are minted per segment) AND the comparison reference pinned as <name>@<sha> and the player origin pinned as https://<host> in resolve.player_origin, both by VIDEO-CREATE",
+  "nopick": "scorer claimed any JSON-writing instance on this unit (instance_checks not-maker --unit <unit_id> refuses at claim); a UNIT-SCORE already live or DONE for this scope.video, scope.unit and resolve.sha (one-open --key scope.video,scope.unit,resolve.sha refuses); the JSON-CHECK sha differs from the live sha (sha-match refuses)",
+  "inputs": [
+   "live unit at the live sha (player link on the pinned resolve.player_origin carrying the sha as an exact path segment or exact query value) with runtime_s and player_origin recorded in resolve",
+   "JSON-CHECK instance DONE on that sha",
+   "the unit's final PDF @sha",
+   "video + unit standards{} @sha",
+   "the comparison reference <name>@<sha> and player origin pinned by VIDEO-CREATE (the cut the film must not fall below); previous score files are NOT inputs and must not be opened"
+  ],
+  "output": "<unit_dir>/json_score_<sha>.md in the strict score format: sha, stage (stamp80|final100), reference <name>@<sha>, player link on the pinned player_origin carrying the sha as an exact path segment or exact query value (a substring of a longer token or a #fragment refuses), watched_s at least runtime_s and at most 180, previous_scores blind declaration naming every other json_score_*.md in the unit dir (or none), four group subscores, the stated equal weights, below_reference stretches, score = rounded mean (capped 79 when any stretch is below the reference OR any group is under the per-group floor 70), and either `gaps: none` (score 80+ and every group at or above 70) or one line per gap naming the beat/scene id, a defect of at least 4 distinct words, a resolvable citation and the atomic fixing type; duplicate (id, fixing type) pairs refuse whatever the citation, as do duplicate (id, citation, fixing type) triples",
+  "est": 10,
+  "review": "python3 plans/core/jobs/score_check.py <unit_dir>/json_score_<sha>.md --sha <sha> --unit <unit_file> --standards <standards_file> --catalog plans/job_types --reference <reference> --stage <stage> --runtime-s <runtime_s> --player-origin <player_origin> --pdf <final_pdf> --unit-dir <unit_dir> exits 0 (watched_s >= runtime_s, player on the pinned origin with the sha as an exact path segment or query value, per-group floor 70 under gaps none, duplicate (id, fixing type) refused); defect truth is reviewer-judged, not checker-proven: the checker proves only defect shape (at least 4 distinct words, resolvable citation, atomic fixing type), so a gibberish defect can pass it; then the lead of the other team (not the scorer's lead) re-watches one stretch blind, scores its group and samples the gap lines for defect truth; a divergence over 10 points on that group, or a sampled gap defect that is not real, → REJECTED and a -R redo for a different scorer",
+  "fs": "film",
+  "std": [
+   "transcript",
+   "audio",
+   "visual",
+   "structure"
+  ],
+  "fill": [
+   "scope.video, scope.unit",
+   "source=[unit file @live sha, JSON-CHECK instance id + sha, final PDF @sha, standards @sha, reference <name>@<sha>, player_origin]",
+   "target_files=[<unit_dir>/json_score_<sha>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "target_paths=[] (markdown only)",
+   "may_create_paths=[]",
+   "resolve={unit_id, unit_dir, sha, unit_file, standards_file, reference, stage, final_pdf, lead_inbox, runtime_s, player_origin (https://<host> pinned by VIDEO-CREATE), unit_json_instance, unit_json_children}"
+  ],
+  "flow": "review",
+  "comp": "unit",
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "<unit_dir>/json_score_<sha>.md",
+    "check": "python3 plans/core/jobs/score_check.py <unit_dir>/json_score_<sha>.md --sha <sha> --unit <unit_file> --standards <standards_file> --catalog plans/job_types --reference <reference> --stage <stage> --runtime-s <runtime_s> --player-origin <player_origin> --pdf <final_pdf> --unit-dir <unit_dir>"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require player,sha,watched_s,result --words result:3"
+   }
+  ],
+  "start": "Blind like the PDF fresh check: the scorer sees only the live unit at the pinned sha, the final PDF, the standards and the reference — never a previous score, a target or the maker's notes. Previous json_score_*.md files in the unit dir are named in previous_scores (score_check verifies the declaration against the directory) and must not be opened. Watch the live link on a phone-size window, not a clip.",
+  "context": [
+   "the final PDF for the unit (what each scene and beat should do; page numbers are citations)",
+   "standards groups transcript (T*), audio (A*), visual (V*), structure (S*) — every standard citation must be one of these ids",
+   "the live player on the pinned player_origin at the exact sha and the comparison reference"
+  ],
+  "steps": [
+   "Claim guards (1 min): `instance_checks.py not-maker <claimed_by> --unit <unit_id> --json-only`, `instance_checks.py one-open <instance_id> --key scope.video,scope.unit,resolve.sha`, `instance_checks.py sha-match <JSON-CHECK id> --sha <sha>` and `instance_checks.py close <unit_json_instance> --expect-types <unit_json_children>` each exit 0; runtime_s in resolve is 1..180 and player_origin in resolve is a pinned https://<host> origin; any non-zero → release the claim (CANCELLED with the guard output).",
+   "Watch the unit once straight through, phone-size, for runtime_s (≤3 min); record player (link on the pinned player_origin carrying <sha> as an exact path segment or exact query value; any other https host, a sha that is only a substring of a longer token, or a sha only in a #fragment refuses), watched_s (at least runtime_s: a shorter watch refuses) and previous_scores in the score file and player/sha/watched_s/result in the note (3 min).",
+   "Score each group 0–100 against the PDF and its standards (transcript T*, audio A* such as A2 one take per beat, visual V* such as V2 real 3D, structure S* such as S3); stage is stamp80 or final100, reference is <name>@<sha>; list every stretch below the reference under below_reference; score = rounded mean of the four (equal weights 25), capped at 79 when below_reference is not none or any group is under the per-group floor 70 (a collapsed group cannot hide inside the mean: 100/100/100/20 is 79 with gaps, never 80 with none) (2 min).",
+   "Write the gaps (2 min): `gaps: none` only when the score is 80+ and every group is at or above the floor 70, otherwise `gaps: N` and N lines `- <beat or scene id> | <defect, at least 4 distinct words> | [<S/T/A/V id> | H:<feedback file> | P:<page>] | <ATOMIC-TYPE>`; no duplicate (id, fixing type) pair under any citation and no duplicate (id, citation, fixing type) triple (one fixing child per beat/scene and type); every below_reference id gets a gap line; run score_check until exit 0; defect truth is reviewer-judged (the other-team re-watch samples gap lines), the checker proves defect shape only."
+  ],
+  "done_scope": "The submit commit touches exactly `target_files` plus this instance's own job file; it writes markdown only, so `target_paths` and `may_create_paths` are empty and any JSON in the diff refuses.",
+  "done": [
+   "score_check exit 0 with --runtime-s and --player-origin from resolve: exact sha, enumerated stage, reference <name>@<sha>, player link on the pinned player_origin carrying the sha as an exact path segment or exact query value (substring/fragment refuses), runtime_s <= watched_s <= 180, previous_scores declaration matching the unit dir; four integer subscores; stated weights; score equals the mean capped at 79 by below_reference or any group under floor 70; gaps none only at 80+ with every group >= 70, gaps present below 80; every gap id exists, defect at least 4 distinct words, no duplicate (id, fixing type) pair or triple, every citation resolves, every fixing type is atomic and in the catalog",
+   "claim guards passed: scorer is not a maker on this unit; one score per video+unit+sha; JSON-CHECK ran on this sha; UNIT-JSON children DONE (close check)",
+   "hq note passes asset_checks note --instance with player, sha, watched_s and a result of at least 3 distinct words",
+   "defect truth is reviewer-judged, not checker-proven: the other-team re-watch samples gap lines as well as scoring a group"
+  ],
+  "stamp": "unit scored",
+  "fail": [
+   "Score 80 or more (no gaps by construction): readiness makes UNIT-STAMP80 claimable.",
+   "Score below 80: OPS-INSTANCE-CREATE mints one child per gap line with parent_instance = this score; after they land, a new JSON-CHECK and UNIT-SCORE run on the new sha (never a re-score of the same sha).",
+   "Unit runtime over 180 s or the reference or player_origin not pinned: do not start; HELD naming the missing segment split, reference or player origin."
+  ]
+ }
+]

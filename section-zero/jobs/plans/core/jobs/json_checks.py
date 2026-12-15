@@ -7,11 +7,13 @@ Usage:
   json_checks.py len   FILE POINTER --equal N | --min N   exit 0 if the list/object/string length matches
   json_checks.py eq    FILE POINTER VALUE         exit 0 if the value (JSON-parsed, else string) equals VALUE
   json_checks.py diff-scope BEFORE AFTER POINTER  exit 0 if BEFORE and AFTER differ only at or below POINTER
-  json_checks.py diff-scope --before F --after F --paths P1 [P2 ...] [--require-change] [--min-depth N]
+  json_checks.py diff-scope --before F --after F --paths P1 [P2 ...] [--require-change] [--min-depth N] [--leaf]
                  POINTER / each --paths item may also be one JSON list '["/unit/beats/3","/unit/scenes/0"]'
                  (a Python-repr list from an older mint is tolerated). Changes allowed only at or below a
                  listed pointer; --require-change refuses a no-op; --min-depth N refuses pointers with
-                 fewer than N segments ('/' has 0).
+                 fewer than N segments ('/' has 0); --leaf refuses any pointer resolving to a non-scalar
+                 (object/list) in before or after, so a parent pointer cannot widen the diff scope
+                 (Noema ASSET-RELINK r5).
   json_checks.py selftest
 Exit: 0 ok · 1 finding (printed) · 2 usage/unreadable.
 """
@@ -125,7 +127,7 @@ def _depth(ptr):
     return len([x for x in ptr.split('/') if x != '']) if ptr else 0
 
 
-def cmd_diff_scope(before, after, ptr, require_change=False, min_depth=None):
+def cmd_diff_scope(before, after, ptr, require_change=False, min_depth=None, leaf=False):
     # Noema ASSET-RELINK r1: an eq check on the swapped value passed while an
     # anchor offset and a sibling asset were tampered in the same commit.
     # Ravi SCENE-CREATE r3 / UNIT-APPLY r2: several target pointers per instance.
@@ -134,7 +136,16 @@ def cmd_diff_scope(before, after, ptr, require_change=False, min_depth=None):
         shallow = [p or '/' for p in ptrs if _depth(p) < min_depth]
         if shallow:
             print(f'diff-scope: pointer(s) shallower than {min_depth} segments refused: {shallow}'); return 1
-    diffs = _diff_paths(json.load(open(before)), json.load(open(after)))
+    before_doc, after_doc = json.load(open(before)), json.load(open(after))
+    if leaf:
+        for p in ptrs:
+            for label, doc in (('before', before_doc), ('after', after_doc)):
+                try: v = resolve(doc, p)
+                except KeyError as e:
+                    print(f'diff-scope: --leaf pointer {p or "/"} unresolved in {label}: {e}'); return 1
+                if isinstance(v, (dict, list)):
+                    print(f'diff-scope: --leaf pointer {p or "/"} is a {type(v).__name__} in {label}, not a scalar leaf'); return 1
+    diffs = _diff_paths(before_doc, after_doc)
     inside = lambda p: any(p == q or p.startswith(q + '/') for q in ptrs)
     bad = [p for p in diffs if not inside(p)]
     if bad:
@@ -148,7 +159,7 @@ def _diff_scope_args(a):
     """diff-scope argv after the subcommand; positional or flag form."""
     if len(a) == 3 and not any(x.startswith('--') for x in a):
         return dict(before=a[0], after=a[1], ptr=[a[2]])
-    kw = dict(before=None, after=None, ptr=[], require_change=False, min_depth=None)
+    kw = dict(before=None, after=None, ptr=[], require_change=False, min_depth=None, leaf=False)
     i = 0; pos = []
     while i < len(a):
         x = a[i]
@@ -156,6 +167,7 @@ def _diff_scope_args(a):
         elif x == '--after': kw['after'] = a[i + 1]; i += 2
         elif x == '--require-change': kw['require_change'] = True; i += 1
         elif x == '--min-depth': kw['min_depth'] = int(a[i + 1]); i += 2
+        elif x == '--leaf': kw['leaf'] = True; i += 1
         elif x == '--paths':
             i += 1
             while i < len(a) and not a[i].startswith('--'): kw['ptr'].append(a[i]); i += 1
@@ -211,6 +223,11 @@ def selftest():
     assert cmd_diff_scope(f, g, ['/unit/scenes/1']) == 0; ok += 1                                # no-op allowed without flag
     assert cmd_diff_scope(f, g, ['/'], min_depth=2) == 1; ok += 1                                 # planted: root pointer refused
     assert cmd_diff_scope(f, g, ['/unit'], min_depth=2) == 1; ok += 1                             # planted: /unit too shallow
+    json.dump({'unit': {'beats': [{'visual': {'asset': 'a1'}, 'off': -0.02}]}}, open(f, 'w'))
+    json.dump({'unit': {'beats': [{'visual': {'asset': 'a9'}, 'off': 0.5}]}}, open(g, 'w'))
+    assert main(['diff-scope', '--before', f, '--after', g, '--paths', '/unit/beats/0', '--require-change', '--leaf']) == 1; ok += 1  # planted: parent pointer widens scope, anchor tampered too (Noema ASSET-RELINK r5)
+    json.dump({'unit': {'beats': [{'visual': {'asset': 'a9'}, 'off': -0.02}]}}, open(g, 'w'))
+    assert main(['diff-scope', '--before', f, '--after', g, '--paths', '/unit/beats/0/visual/asset', '--require-change', '--leaf']) == 0; ok += 1  # leaf pointer, one-path swap accepted
     assert main(['diff-scope', '--before', f, '--after', g, '--paths']) == 2; ok += 1            # planted: no pointers → usage
     assert main(['diff-scope', '--before', f, '--after', g, '--paths', '[1,2]']) == 2; ok += 1   # planted: non-string list
     print(f'json_checks selftest PASS {ok}/{ok}'); return 0

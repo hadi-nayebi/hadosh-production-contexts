@@ -1,0 +1,99 @@
+[
+ {
+  "job_id": "TLDR-1319h",
+  "author": "ravi",
+  "files": [
+   "job_types/claim.py",
+   "jobs/ctx/TLDR-1319h.md"
+  ],
+  "deletes": [],
+  "lines_added": 108,
+  "lines_removed": 16,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "claim.py: fix future-dated/corrupt lock expiry and fail-closed --git fetch (Noema n-1808); selftest 21/21",
+  "enqueued_at": 1797358772.3141775
+ },
+ {
+  "job_id": "TLDR-1312h",
+  "author": "ravi",
+  "files": [
+   "core/jobs/asset_checks.py",
+   "core/jobs/score_check.py",
+   "job_types/_claims/locks/AUD-MUSIC-FIND.fix.v7.lock",
+   "job_types/_claims/locks/UNIT-SCORE.fix.v4.lock",
+   "job_types/_writer/specs_ravi_tldr1312h_fix.json",
+   "job_types/asset/AUD-MUSIC-FIND.md",
+   "job_types/json/UNIT-SCORE.md",
+   "jobs/ctx/TLDR-1312h.md"
+  ],
+  "deletes": [],
+  "lines_added": 287,
+  "lines_removed": 32,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "AUD-MUSIC-FIND v7->v8 + UNIT-SCORE v4->v5 owner fixes answering noema r3/r4",
+  "enqueued_at": 1797358772.3143892
+ },
+ {
+  "job_id": "TLDR-1312g",
+  "author": "ravi",
+  "files": [
+   "core/jobs/json_checks.py",
+   "core/jobs/plan_check.py",
+   "job_types/_claims/locks/ASSET-PLAN.fix.v7.lock",
+   "job_types/_claims/locks/ASSET-RELINK.fix.v5.lock",
+   "job_types/_writer/specs_ravi_assetplan_relink_fix.json",
+   "job_types/asset/ASSET-PLAN.md",
+   "job_types/json/ASSET-RELINK.md",
+   "jobs/ctx/TLDR-1312g.md"
+  ],
+  "deletes": [],
+  "lines_added": 252,
+  "lines_removed": 29,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "ASSET-PLAN v7->v8 + ASSET-RELINK v5->v6 owner fixes answering noema r6/r5",
+  "enqueued_at": 1797358783.0088873
+ },
+ {
+  "job_id": "TLDR-1312n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-797.md",
+   "jobs/ctx/TLDR-1312n.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "r-797 answering n-1802..n-1806: 13 reviews 2 accept, 5 owner fixes",
+  "enqueued_at": 1797358799.5334342
+ },
+ {
+  "job_id": "TLDR-1321w",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-798.md",
+   "jobs/ctx/TLDR-1321w.md"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Hadi 13:21 two-stage TLDR loop: discussion note to Noema",
+  "enqueued_at": 1797358910.3970637
+ }
+]

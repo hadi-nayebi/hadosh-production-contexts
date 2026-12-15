@@ -2,9 +2,10 @@
 """plan_check — validate one asset plan against registry + catalog (Noema ASSET-PLAN r1).
 
 Usage: plan_check.py PLAN REGISTRY CATALOG_DIR [--expect-unit U]
-  [--expect-pdf-sha S] [--expect-registry-sha S]
-Plan JSON: {unit, pdf_sha, registry_sha, assets:[{id, medium, role, cite,
-  producer XOR reuse}]}. Medium enum: audio|image|video|blender|motion|data.
+  [--expect-pdf-sha S] [--expect-registry-sha S] [--expect-transcript-sha S]
+Plan JSON: {unit, pdf_sha, registry_sha, transcript_sha, assets:[{id, medium,
+  role, cite, producer XOR reuse}]}. depends is modifier-producer-only, never
+  on a reuse row (Noema ASSET-PLAN r6). Medium: audio|image|video|blender|motion|data.
 Cite shape: p<page>.<panel> canonical (p3.2, never p03.02) or cue:<beat_id>
 for a sound cue with no panel. Producer must be on the explicit per-medium
 whitelist below (asset-group producing types only). Reuse must name a
@@ -37,7 +38,7 @@ def norm_role(x): return " ".join(str(x).strip().casefold().split())
 def check(plan, registry, catalog_ids, expect=None):
     if not isinstance(plan, dict):
         return "plan is not an object"
-    for k in ("unit", "pdf_sha", "registry_sha"):
+    for k in ("unit", "pdf_sha", "registry_sha", "transcript_sha"):
         if not str(plan.get(k, "")).strip():
             return f"plan header missing {k}"
         if expect and expect.get(k) and plan[k] != expect[k]:
@@ -102,6 +103,8 @@ def check(plan, registry, catalog_ids, expect=None):
             if dep is not None and prod not in MODIFIERS:
                 return f"{rid}: depends only for modifier producers"
         if reuse:
+            if r.get("depends") is not None:
+                return f"{rid}: depends only for modifier producers, never on a reuse row"
             a = reg.get(reuse)
             if not a or a.get("status") != "approved":
                 return f"{rid}: reuse {reuse!r} is not an approved registry asset"
@@ -133,7 +136,8 @@ def selftest():
                        "medium": "audio", "role": "cue"},
                       {"id": "a2", "status": "draft",
                        "medium": "image", "role": "x"}]}
-    base = {"unit": "unit-06", "pdf_sha": "abc123", "registry_sha": "def456"}
+    base = {"unit": "unit-06", "pdf_sha": "abc123", "registry_sha": "def456",
+            "transcript_sha": "ghi789"}
     ok = 0
     def t(cond, label):
         nonlocal ok; ok += bool(cond)
@@ -174,7 +178,8 @@ def selftest():
         t(check(dict(base, assets=rows), reg, catalog_ids(d)) is not None, label)
     t(check({"assets": good["assets"]}, reg, catalog_ids(d)) is not None,
       "missing header refused")
-    exp = {"unit": "unit-06", "pdf_sha": "abc123", "registry_sha": "def456"}
+    exp = {"unit": "unit-06", "pdf_sha": "abc123", "registry_sha": "def456",
+           "transcript_sha": "ghi789"}
     t(check(dict(good, unit="unit-99", pdf_sha="fake"), reg,
             catalog_ids(d), exp) is not None,
       "wrong unit / fake sha refused (Noema ASSET-PLAN r2)")
@@ -250,8 +255,18 @@ def selftest():
                        "medium": "audio", "role": "cue"}]}
     t(check(good, dup, catalog_ids(d)) is not None,
       "duplicate registry id refused")
-    print(f"plan_check selftest {ok}/33")
-    return 0 if ok == 27 else 3
+    t(check(dict(base, assets=[
+        {"id": "r1", "medium": "image", "role": "hero", "cite": "p3.2",
+         "producer": "IMG-GENERATE"},
+        {"id": "r2", "medium": "audio", "role": "cue", "cite": "cue:B057",
+         "reuse": "a1", "depends": "ghost"}]),
+        reg, catalog_ids(d)) is not None,
+      "reuse row carrying depends refused (Noema ASSET-PLAN r6)")
+    t(check({k: v for k, v in good.items() if k != "transcript_sha"},
+            reg, catalog_ids(d)) is not None,
+      "missing transcript_sha header refused (Noema ASSET-PLAN r6)")
+    print(f"plan_check selftest {ok}/35")
+    return 0 if ok == 35 else 3
 
 
 def main(a):

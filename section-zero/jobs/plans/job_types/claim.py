@@ -27,6 +27,13 @@ REPO = os.environ.get("CLAIM_REPO") or os.path.expanduser("~/workspace/section-z
 BRANCH = os.environ.get("CLAIM_BRANCH") or "muse/sz-jobs"
 GITDIR = os.environ.get("CLAIM_GIT_PREFIX") or "section-zero/jobs/plans/job_types/_claims/locks"
 TTL = 30
+SKEW_MIN = 2.0          # an `at` more than this far in the future is corrupt -> expired-eligible
+FIXES = True            # selftest flips this off to prove each planted hole fails without the fix
+INF = float("inf")
+
+
+class FetchError(Exception):
+    pass
 KINDS, LEADS = ("review", "fix"), ("ravi", "noema")
 
 
@@ -56,18 +63,43 @@ def parse(txt):
         return {}
 
 
-def age_min(info):
+def age_min(info, path=None):
+    """Lock age in minutes. Holes found by Noema n-1808 (2026-12-15): a future `at` gave a negative
+    age (never expired) and an unparseable lock gave 0 (never expired). Now: future beyond SKEW_MIN
+    = corrupt = INF (expired-eligible); unparseable/missing `at` ages by file mtime, or INF when there
+    is no file (a git copy)."""
     try:
-        return (now() - dt.datetime.fromisoformat(info["at"])).total_seconds() / 60
+        a = (now() - dt.datetime.fromisoformat(info["at"])).total_seconds() / 60
     except Exception:
-        return 0.0
+        if not FIXES:
+            return 0.0
+        if path:
+            try:
+                return (now().timestamp() - os.path.getmtime(path)) / 60
+            except OSError:
+                return INF
+        return INF
+    if FIXES and a < -SKEW_MIN:
+        return INF
+    return max(a, 0.0) if FIXES else a
+
+
+def git_fetch():
+    """Fetch muse/sz-jobs; a failure stops the claim (exit 2), never reads a stale FETCH_HEAD."""
+    try:
+        r = subprocess.run(["git", "-C", REPO, "fetch", "-q", "--depth", "5", "origin", BRANCH],
+                           capture_output=True, text=True, timeout=120)
+        rc, err = r.returncode, (r.stderr or "").strip().splitlines()[-1:] or [""]
+    except Exception as e:          # timeout, missing git
+        rc, err = -1, [repr(e)]
+    if rc != 0 and FIXES:
+        raise FetchError(f"git fetch origin {BRANCH} in {REPO} failed (rc {rc}): {err[0]}")
 
 
 def git_lock(name, fetch=True):
     """Lock content held in FETCH_HEAD, or None."""
     if fetch:
-        subprocess.run(["git", "-C", REPO, "fetch", "-q", "--depth", "5", "origin", BRANCH],
-                       capture_output=True, timeout=120)
+        git_fetch()
     r = subprocess.run(["git", "-C", REPO, "show", f"FETCH_HEAD:{GITDIR}/{name}"],
                        capture_output=True, text=True)
     return parse(r.stdout) if r.returncode == 0 else None
@@ -75,8 +107,7 @@ def git_lock(name, fetch=True):
 
 def git_list(fetch=True):
     if fetch:
-        subprocess.run(["git", "-C", REPO, "fetch", "-q", "--depth", "5", "origin", BRANCH],
-                       capture_output=True, timeout=120)
+        git_fetch()
     r = subprocess.run(["git", "-C", REPO, "ls-tree", "--name-only", f"FETCH_HEAD:{GITDIR}"],
                        capture_output=True, text=True)
     return [x for x in r.stdout.split() if x.endswith(".lock")] if r.returncode == 0 else []
@@ -88,7 +119,10 @@ def take(tid, kind, lead, stream, use_git=False, ttl=TTL, fetch=True):
         print(f"claim: unknown type {tid}"); return 2
     name = lock_name(tid, kind, ver)
     if use_git:
-        g = git_lock(name, fetch)
+        try:
+            g = git_lock(name, fetch)
+        except FetchError as e:
+            print(f"claim: {e} -- refusing on a possibly stale head"); return 2
         if g and g.get("lead") != lead and age_min(g) < ttl:
             print(f"HELD in git {name} by {g.get('lead')}/{g.get('stream')} at {g.get('at')}"); return 3
     os.makedirs(LOCKS, exist_ok=True)
@@ -103,7 +137,7 @@ def take(tid, kind, lead, stream, use_git=False, ttl=TTL, fetch=True):
                 info = parse(open(path, encoding="utf-8").read())
             except FileNotFoundError:
                 continue
-            if attempt == 0 and age_min(info) >= ttl:
+            if attempt == 0 and age_min(info, path) >= ttl:
                 # takeover under a create-only mutex, re-reading the lock inside it, so two
                 # contenders holding the same stale read can never both rename and both win
                 mtx = path + ".takeover"
@@ -120,12 +154,12 @@ def take(tid, kind, lead, stream, use_git=False, ttl=TTL, fetch=True):
                     except FileNotFoundError:
                         cur = None
                     if cur is not None:
-                        if age_min(cur) < ttl:
+                        if age_min(cur, path) < ttl:
                             print(f"HELD {name} by {cur.get('lead')}/{cur.get('stream')} at {cur.get('at')}")
                             return 3
                         os.rename(path, f"{path}.expired-{now().strftime('%Y%m%dT%H%M%S%f')}")
                         print(f"TAKEOVER {name}: expired lock of {cur.get('lead')}/{cur.get('stream')} "
-                              f"({age_min(cur):.0f} min old)")
+                              f"({age_min(cur, path):.0f} min old)")
                     try:
                         fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o660)
                     except FileExistsError:
@@ -185,12 +219,12 @@ def list_locks(use_git=False):
         for f in sorted(os.listdir(LOCKS)):
             if f.endswith(".lock"):
                 i = parse(open(os.path.join(LOCKS, f), encoding="utf-8").read())
-                rows.append(("local", f, i))
+                rows.append(("local", f, i, os.path.join(LOCKS, f)))
     if use_git:
         for f in git_list(True):
-            rows.append(("git", f, git_lock(f, fetch=False) or {}))
-    for where, f, i in rows:
-        print(f"{where}\t{f}\t{i.get('lead')}/{i.get('stream')}\t{i.get('at')}\t{age_min(i):.0f}min")
+            rows.append(("git", f, git_lock(f, fetch=False) or {}, None))
+    for where, f, i, fp in rows:
+        print(f"{where}\t{f}\t{i.get('lead')}/{i.get('stream')}\t{i.get('at')}\t{age_min(i, fp):.0f}min")
     return 0
 
 
@@ -271,6 +305,45 @@ def selftest():
     case(f"12 concurrent takeovers of one expired lock -> exactly one winner (got {rcs.count(0)})",
          rcs.count(0) == 1)
     case("unknown type exit 2", take("NOPE-X", "review", "ravi", "s9") == 2)
+    # --- holes planted by Noema n-1808; each case runs with FIXES off (must reproduce the hole) and on
+    global FIXES
+    open(os.path.join(types, "pdf", "Z-H.md"), "w").write("---\ntype_id: Z-H\nversion: 1\n---\n")
+    pf = os.path.join(LOCKS, lock_name("Z-H", "review", 1))
+    def plant(body, mtime_age_min=None):
+        for f in os.listdir(LOCKS):
+            if f.startswith("Z-H.review.v1.lock"):
+                os.unlink(os.path.join(LOCKS, f))
+        open(pf, "w").write(body)
+        if mtime_age_min is not None:
+            t = now().timestamp() - mtime_age_min * 60; os.utime(pf, (t, t))
+    future = json.dumps({"lead": "noema", "stream": "skew",
+                         "at": (now() + dt.timedelta(days=365)).isoformat(timespec="seconds")})
+    FIXES = False; plant(future); off = take("Z-H", "review", "ravi", "h1", ttl=0)
+    FIXES = True; plant(future); on = take("Z-H", "review", "ravi", "h1")
+    case(f"future-dated lock (+365 d) is takeover-eligible (fix off rc {off} held, on rc {on})", off == 3 and on == 0)
+    near = json.dumps({"lead": "noema", "stream": "skew1", "at": (now() + dt.timedelta(seconds=60)).isoformat(timespec="seconds")})
+    plant(near); case("lock 1 min in the future (within skew) still held", take("Z-H", "review", "ravi", "h1b") == 3)
+    FIXES = False; plant("not json {{{", 45); off = take("Z-H", "review", "ravi", "h2")
+    FIXES = True; plant("not json {{{", 45); on = take("Z-H", "review", "ravi", "h2")
+    plant("not json {{{", 1); fresh = take("Z-H", "review", "ravi", "h2b")
+    case(f"corrupt lock ages by mtime: 45-min taken over, 1-min held (off {off}, on {on}, fresh {fresh})",
+         off == 3 and on == 0 and fresh == 3)
+    REPO = os.path.join(d, "nofetch"); os.makedirs(REPO)
+    subprocess.run(["git", "-C", REPO, "init", "-q"], capture_output=True)
+    subprocess.run(["git", "-C", REPO, "update-ref", "FETCH_HEAD", subprocess.run(
+        ["git", "-C", g, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()], capture_output=True)
+    subprocess.run(["git", "-C", REPO, "fetch", "-q", g, "HEAD"], capture_output=True)  # stale head present, no origin
+    open(os.path.join(types, "pdf", "Y-TWO.md"), "w").write("---\ntype_id: Y-TWO\nversion: 1\n---\n")
+    for f in os.listdir(LOCKS):
+        if f.startswith("Y-TWO.review"):
+            os.unlink(os.path.join(LOCKS, f))
+    FIXES = False; off = take("Y-TWO", "review", "ravi", "h3", use_git=True, fetch=True)
+    for f in os.listdir(LOCKS):
+        if f.startswith("Y-TWO.review"):
+            os.unlink(os.path.join(LOCKS, f))
+    FIXES = True; on = take("Y-TWO", "review", "ravi", "h3", use_git=True, fetch=True)
+    case(f"--git fetch failure exits 2, never reads stale head (fix off rc {off}, on rc {on})",
+         off != 2 and on == 2 and not os.path.exists(os.path.join(LOCKS, "Y-TWO.review.v1.lock")))
     print(f"claim selftest {ok}/{total}")
     return 0 if ok == total else 1
 
@@ -283,7 +356,7 @@ def _race(locks, types, i, kind="review"):
         return take("X-ONE", kind, "ravi" if i % 2 else "noema", f"s{i}", fetch=False)
 
 
-if __name__ == "__main__":
+def main():
     a = sys.argv[1:]
     use_git = "--git" in a
     ttl = TTL
@@ -302,3 +375,10 @@ if __name__ == "__main__":
     if len(a) == 5 and a[0] == "release" and a[2] in KINDS and a[3] in LEADS:
         sys.exit(release(*a[1:5]))
     print(__doc__); sys.exit(2)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except FetchError as e:
+        print(f"claim: {e}"); sys.exit(2)

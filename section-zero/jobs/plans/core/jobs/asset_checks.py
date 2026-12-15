@@ -28,7 +28,14 @@
   render-record <rec> <clip> --range S-E --fps F --min-samples N  range/fps tied to minted values and clip length
   range-disjoint <rec> --dir D                             no sibling render of the same blend overlaps this range
   blend-file <file> --sha SHA                              real .blend header, unmodified at the source sha
-  note <file> --instance ID --require k,.. [--words k:n]   submit note names the instance and its result
+  note <file> --instance ID --require k,.. [--words k:n] [--equal k=v;k=v]
+                                                           [--source-host-from <provenance>]
+                                                           submit note names the instance and its result;
+                                                           --equal binds note values exactly (e.g. asset to the
+                                                           plan row); --source-host-from binds note source_host
+                                                           to the hostname of the provenance source_url
+  provenance also: --track <media>                         provenance duration_s must match the measured
+                                                           track duration (within 1 s, for integer rounding)
   asset_checks.py --selftest                               planted good/bad cases
 Bounds come from the video's standards via mint-time tokens; a missing standard stops at mint.
 """
@@ -185,7 +192,7 @@ def ssim(path, ref, at, min_v):
     if v < min_v: return False, f"ssim {v:.3f} < {min_v} (wrong camera/subject vs approved still)"
     return True, f"ssim {v:.3f} ok"
 
-def provenance(path, keys, licences=None):
+def provenance(path, keys, licences=None, track=None):
     if not os.path.isfile(path): return False, f"missing {path}"
     vals = {}
     for line in open(path, encoding="utf-8"):
@@ -215,6 +222,20 @@ def provenance(path, keys, licences=None):
             lpath = urlparse(vals.get("licence_url", "")).path.lower()
             if name.startswith("cc-") and f"/licenses/{name[3:]}/" not in lpath:
                 return False, f"licence_url path {lpath} does not match licence_name {name}"
+    if track is not None:
+        # Noema AUD-MUSIC-FIND r3: duration_s 999 against a 3 s file passed;
+        # duration was presence-only. Compare it with the measured track.
+        try:
+            claimed = float(vals["duration_s"])
+        except Exception:
+            return False, f"duration_s {vals.get('duration_s')!r} is not a number"
+        d = probe(track, "format=duration")
+        try:
+            measured = float(d["format"]["duration"])
+        except Exception:
+            return False, f"unreadable track duration: {track}"
+        if abs(claimed - measured) > 1.0:
+            return False, f"duration_s {claimed} != measured track duration {measured:.2f}s"
     return True, f"{len(keys)} keys ok"
 
 def motion(path, samples=8, min_diff=2.0):
@@ -520,7 +541,7 @@ def blend_file(path, sha):
     if real != sha: return False, f"blend sha {real[:12]} != source {sha[:12]} (modified or wrong file)"
     return True, f"blend unmodified {real[:12]}"
 
-def note(path, instance, keys, words=None):
+def note(path, instance, keys, words=None, equal=None, source_host_from=None):
     # Noema r3-r5 (IMG-FIND, VID-EDIT, VID-BLENDER-RENDER): a one-letter or whitespace note passed.
     if not os.path.isfile(path) or os.path.getsize(path) == 0: return False, f"missing or empty {path}"
     v = _vals(path)
@@ -530,6 +551,18 @@ def note(path, instance, keys, words=None):
         if not x or x.lower() in ("null", "none", "todo", "tbd", "?", "x"): return False, f"note key {k} empty"
     for k, n in (words or []):
         if distinct_words(v.get(k, "")) < n: return False, f"note {k} has fewer than {n} distinct words"
+    # Noema AUD-MUSIC-FIND r3: a note naming a different asset and a wrong
+    # source_host passed, because note values were never compared with the
+    # plan row or the provenance file. --equal / --source-host-from bind them.
+    for k, want in (equal or []):
+        if v.get(k) != want: return False, f"note {k} {v.get(k)!r} != {want!r}"
+    if source_host_from is not None:
+        if not os.path.isfile(source_host_from): return False, f"missing {source_host_from}"
+        from urllib.parse import urlparse
+        host = (urlparse(_vals(source_host_from).get("source_url", "")).hostname or "").lower()
+        if not host: return False, f"provenance source_url in {source_host_from} has no host"
+        if v.get("source_host", "").strip().lower() != host:
+            return False, f"note source_host {v.get('source_host')!r} != provenance source_url host {host!r}"
     return True, f"note names {instance} with {len(keys)} keys"
 
 def selftest_fixd(t, d):
@@ -749,6 +782,25 @@ def selftest():
         "licence_url: https://creativecommons.org/licenses/by-nc-nd/4.0/\n")
     t(not provenance(badlic, ["licence_name", "licence_url"], ["cc-by"])[0],
       "cc-by name with by-nc-nd path refused (Noema IMG-FIND r4)")
+    # Noema AUD-MUSIC-FIND r3: duration_s 999 on a 3 s track, and a note naming
+    # a different asset / wrong source_host, both passed presence-only checks.
+    mp = os.path.join(d, "music.yaml")
+    open(mp, "w").write(open(ok1).read() + "source_url: https://music.example.org/track/1\nduration_s: 999\n")
+    t(not provenance(mp, keys, al, wav)[0], "duration_s 999 on a 3s track refused (Noema AUD-MUSIC-FIND r3)")
+    open(mp, "w").write(open(ok1).read() + "source_url: https://music.example.org/track/1\n")
+    t(not provenance(mp, keys, al, wav)[0], "missing duration_s refused when --track given (Noema AUD-MUSIC-FIND r3)")
+    open(mp, "w").write(open(ok1).read() + "source_url: https://music.example.org/track/1\nduration_s: 3\n")
+    t(provenance(mp, keys, al, wav)[0], "duration_s matching the measured track accepted")
+    mn = os.path.join(d, "music-note.md")
+    open(mn, "w").write("instance: I-9\nasset: OTHER-ASSET\nsource_host: music.example.org\nfit: calm piano under narration\nresult: track found and checked\n")
+    t(not note(mn, "I-9", ["asset", "source_host", "fit", "result"], [("fit", 4), ("result", 3)],
+               [("asset", "MUSIC-1")], mp)[0], "note naming a different asset refused (Noema AUD-MUSIC-FIND r3)")
+    open(mn, "w").write("instance: I-9\nasset: MUSIC-1\nsource_host: wrong.example.org\nfit: calm piano under narration\nresult: track found and checked\n")
+    t(not note(mn, "I-9", ["asset", "source_host", "fit", "result"], [("fit", 4), ("result", 3)],
+               [("asset", "MUSIC-1")], mp)[0], "note source_host not the provenance host refused (Noema AUD-MUSIC-FIND r3)")
+    open(mn, "w").write("instance: I-9\nasset: MUSIC-1\nsource_host: music.example.org\nfit: calm piano under narration\nresult: track found and checked\n")
+    t(note(mn, "I-9", ["asset", "source_host", "fit", "result"], [("fit", 4), ("result", 3)],
+           [("asset", "MUSIC-1")], mp)[0], "note asset + source_host bound to plan row and provenance accepted")
     selftest_fixd(t, d)
     print(f"selftest {ok}/{n}"); return 0 if ok == n else 3
 
@@ -761,7 +813,7 @@ def main(a):
     elif cmd == "edit-record": r = edit_record(f, a[2], arg(a, "--source-dur"))
     elif cmd == "still-format": r = still_format(f)
     elif cmd == "provenance" and "--require" in a:
-        lic = arg(a, "--licences", str); r = provenance(f, arg(a, "--require", str).split(","), lic.split(",") if lic else None)
+        lic = arg(a, "--licences", str); r = provenance(f, arg(a, "--require", str).split(","), lic.split(",") if lic else None, arg(a, "--track", str))
     elif cmd == "signal": r = signal(f, arg(a, "--min-db"))
     elif cmd == "loudness": r = loudness(f, arg(a, "--lufs-min"), arg(a, "--lufs-max"), arg(a, "--tp-max"))
     elif cmd == "content": r = content(f, arg(a, "--min-std"), arg(a, "--samples", int) or 1)
@@ -796,7 +848,9 @@ def main(a):
     elif cmd == "blend-file": r = blend_file(f, arg(a, "--sha", str))
     elif cmd == "note":
         r = note(f, arg(a, "--instance", str), [k for k in (arg(a, "--require", str) or "").split(",") if k],
-                 [(x.split(":")[0], int(x.split(":")[1])) for x in (arg(a, "--words", str) or "").split(",") if x])
+                 [(x.split(":")[0], int(x.split(":")[1])) for x in (arg(a, "--words", str) or "").split(",") if x],
+                 [tuple(x.split("=", 1)) for x in (arg(a, "--equal", str) or "").split(";") if x],
+                 arg(a, "--source-host-from", str))
     else: print(__doc__); return 2
     print(("OK " if r[0] else "REFUSED ") + r[1]); return 0 if r[0] else 3
 

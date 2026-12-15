@@ -14,7 +14,9 @@ Score file format (every key exactly once, `key: value`; nothing else except bla
   sha: <the live sha scored; must equal --sha>
   stage: stamp80 | final100   (enumerated; must equal --stage)
   reference: <name>@<sha>     (must equal --reference; bare names refuse)
-  player: <player_origin>/...<sha>... (watch proof: link on the pinned player origin, carrying sha)
+  player: <player_origin>/.../<sha> or ...?sha=<sha> (watch proof: link on the pinned player
+                              origin, carrying the sha as an exact path segment or exact query
+                              value; a substring of a longer token or a #fragment refuses)
   watched_s: N                (seconds watched straight through; runtime_s <= watched_s <= 180)
   previous_scores: none | <json_score_*.md>,...  (blind declaration: must exactly name the other
                               json_score_*.md files in --unit-dir; undeclared previous scores refuse)
@@ -34,7 +36,7 @@ malformed gap lines refuse. --runtime-s and --player-origin come from resolve (p
 VIDEO-CREATE), never from the score file itself.
 """
 import glob, json, os, re, subprocess, sys, tempfile, shutil
-from urllib.parse import urlparse
+from urllib.parse import urlparse, parse_qs, unquote
 
 KEYS = ['sha', 'stage', 'reference', 'player', 'watched_s', 'previous_scores', 'transcript', 'audio', 'visual', 'structure', 'weights', 'below_reference', 'score', 'gaps']
 STAGES = {'stamp80', 'final100'}
@@ -72,8 +74,12 @@ def check(f, sha, unit, std, catalog, reference, stage, pdf=None, unit_dir=None,
     pu, ou = urlparse(vals['player']), urlparse(player_origin or '')
     if not player_origin or ou.scheme != 'https' or not ou.netloc or ou.path not in ('', '/'):
         errs.append(f'player origin {player_origin!r} is not a pinned https origin (scheme://host)')
-    elif (pu.scheme, pu.netloc) != (ou.scheme, ou.netloc) or sha not in vals['player']:
-        errs.append(f"player {vals['player']!r} is not on the pinned player origin {player_origin} carrying the scored sha (watch proof)")
+    elif (pu.scheme, pu.netloc) != (ou.scheme, ou.netloc) or not (
+            sha in [unquote(s) for s in pu.path.split('/') if s]
+            or sha in [v for vs in parse_qs(pu.query).values() for v in vs]):
+        # Noema UNIT-SCORE r4: sha=abc1234evil and a bare #abc123 fragment passed
+        # the old substring test; the link need not address the scored sha.
+        errs.append(f"player {vals['player']!r} is not on the pinned player origin {player_origin} carrying the scored sha as an exact path segment or query value (watch proof)")
     if runtime_s is None or not str(runtime_s).isdigit() or not (1 <= int(runtime_s) <= 180):
         errs.append(f'runtime_s {runtime_s!r} is not 1..180 (resolve must pin it)')
     if not re.fullmatch(r'[1-9][0-9]*', vals['watched_s']) or not (1 <= int(vals['watched_s']) <= 180):
@@ -185,11 +191,16 @@ def selftest():
         clean.replace('player: https://player.example/watch?sha=abc', 'player: https://evil.example/?x=abc'),  # Noema r3: any https link carrying sha
         head.format(100, 100, 100, 20, 'none', 80) + 'gaps: none\n',                                      # Noema r3: collapsed group hides in mean 80
         head.format(70, 70, 70, 70, 'none', 70) + 'gaps: 2\n- b1 | caption arrives after word | [S1] | FIX-A\n- b1 | caption still late here | [T1] | FIX-A\n',  # Noema r3: same (id, fixing type), different citation
+        clean.replace('sha=abc', 'sha=abcevil'),                                                            # Noema r4: sha as substring of a longer query token
+        clean.replace('player: https://player.example/watch?sha=abc', 'player: https://player.example/watch#abc'),  # Noema r4: sha only in fragment
+        clean.replace('player: https://player.example/watch?sha=abc', 'player: https://player.example/watch/abcXYZ'),  # Noema r4: sha as substring of a path segment
     ]
     for i, p in enumerate(plants):
         assert run(p), f'plant {i} passed'; ok += 1
     floored = head.format(100, 100, 100, 20, 'none', 79) + 'gaps: 1\n- s1 | structure collapses after opening stretch | [S1] | FIX-A\n'
     assert run(floored) == [], run(floored); ok += 1                                                       # honest cap at 79 with a gap passes
+    seg = clean.replace('player: https://player.example/watch?sha=abc', 'player: https://player.example/watch/abc')
+    assert run(seg) == [], run(seg); ok += 1                                                               # Noema r4: sha as exact path segment passes
     open(os.path.join(d, 'json_score_old.md'), 'w').write('old')
     assert run(clean), 'undeclared previous score passed'; ok += 1
     assert run(clean.replace('previous_scores: none', 'previous_scores: json_score_old.md')) == []; ok += 1
