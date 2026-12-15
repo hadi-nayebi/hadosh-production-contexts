@@ -25,6 +25,7 @@ film_or_system: system
 standards_groups: [structure]
 skills_to_load: []
 instance_fill: ["scope: lane", "target_files=[the claimed instance's files]", "source=[claimed instance @sha]"]
+deliverables: [{kind: file, path: "plans/job_instances/<claimed_instance_id>.md", check: "grep -Eq 'lifecycle: (SUBMITTED|IN REVIEW|DONE)' plans/job_instances/<claimed_instance_id>.md"}, {kind: hq_note, path: "plans/hq/<lead_inbox>/<instance_id>-submit.md", check: "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 written_by: Ravi
 reviewed_by: ""
 # ----- instance fields (empty in the type) -----

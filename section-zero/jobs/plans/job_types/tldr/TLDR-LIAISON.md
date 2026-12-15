@@ -25,6 +25,7 @@ film_or_system: system
 standards_groups: [structure]
 skills_to_load: []
 instance_fill: ["scope: comms", "target_files=[plans/hq/team_ravi/liaison-<ts>.md, watermark]", "source=[watermark @sha]"]
+deliverables: [{kind: file, path: "plans/hq/team_ravi/liaison-<ts>.md", check: "test -f plans/hq/team_ravi/liaison-<ts>.md"}, {kind: hq_note, path: "plans/hq/<lead_inbox>/<instance_id>-submit.md", check: "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 written_by: Ravi
 reviewed_by: ""
 # ----- instance fields (empty in the type) -----

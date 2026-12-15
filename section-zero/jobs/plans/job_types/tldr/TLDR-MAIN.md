@@ -25,6 +25,7 @@ film_or_system: system
 standards_groups: [structure]
 skills_to_load: ["spoken_audio"]
 instance_fill: ["scope.video", "target_files=[hidden_files/reports/HISTORY.jsonl, plans/job_instances/*]", "source=[day plan @sha]"]
+deliverables: [{kind: file, path: "plans/hq/team_ravi/<instance_id>.md", check: "test -f plans/hq/team_ravi/<instance_id>.md"}, {kind: file, path: "plans/hq/FOCUS.md", check: "python3 plans/hq/report_watch.py"}]
 written_by: Ravi
 reviewed_by: ""
 # ----- instance fields (empty in the type) -----

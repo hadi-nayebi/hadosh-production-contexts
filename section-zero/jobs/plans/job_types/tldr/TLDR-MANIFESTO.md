@@ -25,6 +25,7 @@ film_or_system: system
 standards_groups: [structure]
 skills_to_load: ["spoken_audio"]
 instance_fill: ["scope.video", "target_files=[plans/manifesto/<date>-<HH>.md, day plan]", "source=[day plan @sha, TIME_LEDGER @sha]"]
+deliverables: [{kind: file, path: "plans/manifesto/<date>-<HH>.md", check: "test -f plans/manifesto/<date>-<HH>.md"}, {kind: hq_note, path: "plans/hq/<lead_inbox>/<instance_id>-submit.md", check: "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 written_by: Ravi
 reviewed_by: ""
 # ----- instance fields (empty in the type) -----
