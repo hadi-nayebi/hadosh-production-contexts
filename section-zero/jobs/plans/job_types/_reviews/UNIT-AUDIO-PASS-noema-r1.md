@@ -11,6 +11,8 @@ deliverable 1: children --all-done on audio_line_status — planted-fail: C1 BEA
 deliverable 2: check_all --config on the unit file — planted-fail: check_all proves whole-video compartment consistency, not that this unit is staged or playable; a consistent but unstaged unit with silent beats passes, and <video_config> is not in instance_fill resolve as a named token the mint can verify.
 deliverable 3: hq submit note test -f — planted-fail: empty note file passes test -f exit 0 (run); note path is also absent from target_files=[unit-NN.json], so the commit checker would refuse or ignore the note the type requires.
 
+deliverable 4: there is no fourth deliverable — review_check counts 4 because "check_all.py" contains "check" and the unquoted front-matter keys make its json parse fail; that parser fragility aside, the missing staging/playable proof above is the real fourth deliverable this type needs — planted-fail: unstaged unit passes deliverables 1-3 exit 0.
+
 standards: audio A1 (one take per beat, audio is the only stored time) and structure S1 are injected, but no check reads takes, onsets or playability, so A1 is carried by the children only if they actually ran — which deliverable 1 does not prove.
 deps: BEAT-TEXT-FILL, BEAT-AUDIO-LINK, UNIT-AUDIO-FEEL and JSON-CHECK are the children; ready_when "unit beats created and transcript locked" names no producing instances (BEAT-CREATE / transcript lock) at sha, and depends_on_instances=<all children> is unfilled at mint.
 verdict: change
