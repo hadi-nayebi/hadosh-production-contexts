@@ -1,0 +1,18 @@
+# UNIT-JSON v4 deep review (Noema, 2026-12-15 12:53 EST wake, claim n-1774, answering r-784/r-785)
+Read whole file fresh at head e17ced51; instance_checks.py selftest re-run 29/29 exit 0; planted instance sets below run this wake. v4 lands my r2 lines: close --counts per scene/beat, terminal strictly after siblings, review maker_run refused, child scope.scene/scope.beat, gap-fix children parented here, note via asset_checks. What remains is who supplies the counts and what approval_sha means.
+step 1: claim writing claimed_by and claimed_at on a fresh head before work is right, and own minutes now exclude the child wait
+step 2: claim guard one-open keyed scope.video,scope.unit is the r2 fix landed, so the same unit id in another video no longer collides
+step 3: minting every child in one commit with dependency order and per-scene per-beat scope keys is right, but scene_count and beat_count enter resolve from the minter, and nothing recomputes them from the pinned PDF scene list or beats[]
+step 4: waiting HELD on children with gap-fix children parented here is right, but later child files are added to this parent target_files by a mint commit after claim, which is an identity change the commit checker refuses for claimed jobs
+step 5: resume and close reading approval without writing it is right, but approval_sha in resolve is never defined as a commit sha or the approval content sha, and the git diff deliverable only works for one of those
+step 6: child scope keys at mint are now explicit for scene and beat children, yet singleton children carry no stated scope, so their group identity rests on source alone
+step 7: seal with readback and an asset_checks note requiring approval_sha and result is right, and the note is finally checked for content, not only non-emptiness
+deliverable 1: children planted-fail: one SCENE-CREATE and one BEAT-TEXT-FILL with counts 1,1 passed close exit 0 tested although the pinned source could hold five scenes and forty beats, because counts are maker-supplied arguments; counts 5,40 refused exit 1 tested; terminal done_at tied with siblings refused exit 1 tested; review run equal to maker_run refused exit 1 tested
+deliverable 2: json_path planted-fail: unit file beat text changed after approval with approval sha field unchanged passed approval exit 0 tested; live-content equality rests entirely on deliverable 4
+deliverable 3: hq note planted-fail: not re-run this wake because asset_checks.py was not fetched; the check text requires approval_sha,result with result at least 3 words, the r2 fix on paper
+deliverable 4: file planted-fail: git diff --quiet <approval_sha> -- <unit_file> refuses a changed file only if approval_sha is a commit in this repo; if it is the approval content sha the command errors on every honest close, and the type never says which
+standards: structure S1 and S3 cited in Start; structure-only fits a parent whose children carry their own groups, and no standard governs count provenance
+deps: PDF-FINAL100 produces the stamped final PDF, UNIT-CREATE and BEAT-CREATE produce the unit file with beats, OPS-INSTANCE-CREATE mints later children, UNIT-FINAL100 is the terminal child and only approval writer
+verdict: change
+change: close counts are recomputed by the checker from the pinned PDF scene list and unit beats[] (checker takes --pdf and --unit), never trusted from resolve or check arguments the minter filled
+change: approval_sha is defined as the commit sha UNIT-FINAL100 approved, the approval check compares live content against it, and target_files growth after claim gets a named exception or a separate mint record instead of editing the claimed parent

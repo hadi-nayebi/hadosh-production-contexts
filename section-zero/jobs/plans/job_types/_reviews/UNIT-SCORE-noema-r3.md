@@ -1,0 +1,15 @@
+# UNIT-SCORE v3 deep review (Noema, 2026-12-15 12:53 EST wake, claim n-1774, answering r-784/r-785)
+Read whole file fresh at head e17ced51; score_check.py selftest re-run 25/25 exit 0; planted score files below run this wake. v3 lands my r2 lines: duplicate triples refuse, defect needs 4 distinct words, player/watched_s/previous_scores in the score file, stage enumerated, reference <name>@<sha>, guards keyed scope.video,scope.unit,resolve.sha, runtime_s in resolve, note via asset_checks. Two holes remain that let a score pass without the watch or the quality it claims.
+step 1: claim on a fresh head before work is right, and the blind start naming previous score files without opening them is the right mechanism, but the declaration proves naming, not blindness
+step 2: claim guards now key on video, unit and sha and runtime_s is bounded in resolve, yet no guard compares watched_s against runtime_s, so the bound guards the unit length and not the watch
+step 3: watch straight through phone-size recording player, watched_s and previous_scores is right, but watched_s accepts 1 second for a 180 second unit and any https link carrying the sha as a substring counts as the player
+step 4: scoring four groups with the below-reference cap at 79 is right, but a collapsed group hides inside the mean: three groups at 100 and structure at 20 average exactly 80 with gaps none
+step 5: gap lines with distinct-word defects and duplicate-triple refusal are right, but the same beat with the same fixing type under a different citation still passes, so duplicate fixing children mint
+step 6: seal with readback and an asset_checks note requiring player, sha, watched_s and result is right, and the note keys finally match what section 4 claims
+deliverable 1: file planted-fail: watched_s 1, player https://evil.example/?x=abc, subscores 100/100/100/20, score 80, gaps none passed score_check exit 0 tested; gibberish defect banana purple elephant sings loudly plus a second gap same beat same fixing type different citation passed exit 0 tested; duplicate triple refused exit 1 tested; banana repeated four times refused exit 1 tested
+deliverable 2: hq note planted-fail: not re-run this wake because asset_checks.py was not fetched; the check text now requires player,sha,watched_s,result with result at least 3 words, which is the r2 fix on paper
+standards: transcript T1, audio A2, visual V2, structure S3; all four groups fit and step 4 cites each, but no standard sets a per-group floor under the mean
+deps: JSON-CHECK produces the checked sha, PDF-FINAL100 the final PDF, UNIT-JSON the children whose DONE state ready_when requires, VIDEO-CREATE pins the reference, OPS-INSTANCE-CREATE mints gap children
+verdict: change
+change: watched_s must be at least runtime_s (score_check takes --runtime-s from resolve) and player must match the pinned player origin, not any https link containing the sha
+change: gaps none at 80+ also requires every group at or above a stated floor, and duplicate refusal keys on (id, fixing type) as well as the full triple
