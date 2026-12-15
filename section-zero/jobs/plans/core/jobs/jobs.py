@@ -93,6 +93,26 @@ def move(fm, new, note=""):
     fm["lifecycle"] = new
     fm.setdefault("history", []).append(f"{iso(t)} {old}->{new}" + (f" {note}" if note else ""))
 
+# ---------- placeholders (n-1651 #5): every <token> in a deliverable/review command resolves at mint ----------
+RUNTIME_VARS = ("$BEFORE_DIR", "$AFTER_DIR")   # set by the commit queue per entry, never by mint
+def resolve_placeholders(tid, fm, resolve):
+    """substitute <token> in deliverables[*].path/check and review_method from fill['resolve'] + instance_id;
+    refuse the mint if any <token> survives, so every check runs verbatim."""
+    table = dict(resolve or {}); table.setdefault("instance_id", fm.get("instance_id", ""))
+    def sub(text):
+        return re.sub(r"<([^<>]+)>", lambda m: str(table[m.group(1)]) if m.group(1) in table else m.group(0), text)
+    left = []
+    for d in fm.get("deliverables") or []:
+        if isinstance(d, dict):
+            for k in ("path", "check"):
+                if isinstance(d.get(k), str):
+                    d[k] = sub(d[k]); left += re.findall(r"<([^<>]+)>", d[k])
+    if isinstance(fm.get("review_method"), str):
+        fm["review_method"] = sub(fm["review_method"]); left += re.findall(r"<([^<>]+)>", fm["review_method"])
+    if left:
+        raise SystemExit(f"mint {tid}: unresolved placeholders {sorted(set(left))} — add them to fill.resolve")
+    fm.pop("resolve", None)
+
 # ---------- mint ----------
 def mint(tid, fill):
     tfm, body = read(type_path(tid))
@@ -110,6 +130,7 @@ def mint(tid, fill):
     move(fm, "HELD" if fill.get("held_on") else "PENDING", "minted")
     iid = fill.get("instance_id") or f"{tid}-{fill.get('scope',{}).get('unit','x')}-{now().strftime('%H%M%S')}"
     fm["instance_id"] = iid
+    resolve_placeholders(tid, fm, fill.get("resolve", {}))
     p = inst_path(iid)
     if os.path.exists(p): raise SystemExit(f"{iid} exists")
     write(p, fm, body); return iid
@@ -320,6 +341,15 @@ def selftest():
     readiness("/"); readiness("/"); readiness("/")
     assert read(inst_path("H2"))[0]["lifecycle"] == "ESCALATED"; ok += 1                          # silent hold chain escalates
     assert read(inst_path("H1"))[0].get("held_since"); ok += 1                                     # held_since stamped
+    write(os.path.join(TYPES, "json", "T-PH.md"), {"type_id": "T-PH", "kind": "atomic", "version": 1, "estimated_minutes": 5,
+          "deliverables": [{"kind": "json_path", "path": "<unit file>#/x", "check": "python3 c.py --config <video config> --i <instance_id> $BEFORE_DIR"}],
+          "review_method": "python3 c.py --config <video config>"}, "# body\n")
+    base = {"objective": "p", "source": [{"path": os.path.join(d, "src", "t.md")}], "target_files": ["p.json"], "target_paths": ["/x"]}
+    ok += expect_fail(mint, "T-PH", dict(base, instance_id="P1"))                                       # unresolved refused
+    ok += expect_fail(mint, "T-PH", dict(base, instance_id="P2", resolve={"unit file": "u.json"}))         # partial refused
+    mint("T-PH", dict(base, instance_id="P3", resolve={"unit file": "u.json", "video config": "v.json"}))
+    pf = read(inst_path("P3"))[0]; c = pf["deliverables"][0]["check"]
+    assert "<" not in c and "--i P3" in c and "$BEFORE_DIR" in c and "resolve" not in pf; ok += 1     # resolved verbatim
     shutil.rmtree(d); print(f"selftest PASS {ok}/{ok}")
 
 def main():

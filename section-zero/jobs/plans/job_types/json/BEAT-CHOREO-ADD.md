@@ -1,6 +1,6 @@
 ---
 type_id: BEAT-CHOREO-ADD
-title: "Add one motion, pulse or camera move anchored to a word"
+title: "Add one motion or pulse on an element, anchored to a word"
 group: json
 subgroup: visual-line-asset-ready
 version: 1
@@ -13,21 +13,21 @@ side_chats: ["builder"]
 filter_tags: ["json", "visual-line", "beat", "choreo", "atomic", "elements-placed"]
 ready_when: "the target element is on the beat (BEAT-VISUAL-ADD DONE for it) AND the anchor word is in beats[<i>].audio.words AND the unit's PDF is stamped final"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
-do_not_pick_when: "target element absent; anchor word absent; same kind already defined for this element on this word; another open claim on the same unit file"
+do_not_pick_when: "kind is a camera move (→ SCENE-FILL); target element absent; anchor word absent; same kind already defined for this element on this word; another open claim whose target_paths overlap this one's on the same unit file (path-disjoint claims may run together once the queue's JSON path merge lands; until then the same unit file is serialized)"
 inputs: ["unit file @sha", "the final PDF panel (motion intent, emphasis)", "standards groups visual, structure"]
-output: "one item in beats[<i>].choreo[]: target element id, kind (motion|pulse|camera), anchor word + named off, duration by named standard"
+output: "one item in beats[<i>].choreo[]: target element id, kind (motion|pulse), anchor word + named off, duration by named standard"
 estimated_minutes: 6
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: "non-maker"
-review_method: "non-maker confirms the motion matches the panel's intent, the anchor word exists, and pulse spacing holds (stressed onset, once, ≥ the standard gap from the previous pulse)"
+review_method: "python3 plans/core/compartments/check_all.py --config <video config> exits 0, then a non-maker confirms the motion matches the panel's intent and pulse spacing holds, and records yes/no"
 film_or_system: film
 skills_to_load: []
 standards_groups: ["visual", "structure"]
-instance_fill: ["scope.unit", "scope.beat", "source=[final PDF @sha, unit file @sha]", "target_files=[<unit file>]", "target_paths=[/beats/<i>/choreo/<m>]", "may_create_paths=[/beats/<i>/choreo/<m>]"]
+instance_fill: ["scope.unit", "scope.beat", "source=[final PDF @sha, unit file @sha]", "target_files=[<unit file>]", "target_paths=[/beats/<i>/choreo/<m>]", "may_create_paths=[/beats/<i>/choreo/<m>]", "resolve={video config, unit file, lead inbox, and every index token in target_paths}"]
 info_flow: "assets->JSON"
 compartment: beat
-deliverables: [{"kind": "json_path", "path": "<unit file>#/beats/<i>/choreo/<m>", "check": "python3 plans/core/compartments/check_all.py --config <video config> (exit 0: target exists, anchor word exists, off and duration name standards, pulse spacing ≥ standard)"}, {"kind": "json_path", "path": "<unit file>#/beats/<i>/choreo/<m>", "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit file> --before-dir <B> --after-dir <A> (exit 0: exactly one item added)"}, {"kind": "hq_note", "path": "plans/hq/<lead inbox>/<instance_id>-submit.md", "check": "test -f"}]
+deliverables: [{"kind": "json_path", "path": "<unit file>#/beats/<i>/choreo/<m>", "check": "python3 plans/core/compartments/check_all.py --config <video config> (exit 0: target exists, anchor word exists, off and duration name standards, pulse spacing ≥ standard)"}, {"kind": "json_path", "path": "<unit file>#/beats/<i>/choreo/<m>", "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit file> --before-dir $BEFORE_DIR --after-dir $AFTER_DIR (exit 0: exactly one item added)"}, {"kind": "hq_note", "path": "plans/hq/<lead inbox>/<instance_id>-submit.md", "check": "test -f"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -57,10 +57,10 @@ own_minutes: ""
 attempts: 0
 ---
 
-# BEAT-CHOREO-ADD — Add one motion, pulse or camera move anchored to a word
+# BEAT-CHOREO-ADD — Add one motion or pulse on an element, anchored to a word
 
 ## 1. Start
-Add exactly one motion, pulse or camera item to one beat, anchored to a spoken word. Choreography is a decision in JSON that the compiler renders; the asset never carries it. Narration adds meaning, the picture carries motion: the move should show what the words do not say.
+Add exactly one motion or pulse on one element of one beat, anchored to a spoken word. Camera moves are scene depth and belong to SCENE-FILL, never here. Choreography is a decision in JSON that the compiler renders; the asset never carries it. Narration adds meaning, the picture carries motion.
 
 If any `source` path is missing or its sha differs: do not start; set `lifecycle: HELD`, `held_on: <exact input>`, seal a BLOCKED note, take other claimable work.
 

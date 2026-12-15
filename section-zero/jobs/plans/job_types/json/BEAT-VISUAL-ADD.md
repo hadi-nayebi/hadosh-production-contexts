@@ -13,21 +13,21 @@ side_chats: ["builder"]
 filter_tags: ["json", "visual-line", "beat", "element", "atomic", "asset-registered"]
 ready_when: "the unit's PDF is stamped final AND the beat has a linked audio take with words (BEAT-AUDIO-LINK DONE) AND the asset is registered in the manifest (ASSET-REGISTER DONE) AND the beat's scene is filled (SCENE-FILL DONE)"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
-do_not_pick_when: "asset not registered; element with the same asset already on this beat; beat has no audio words (anchors cannot resolve); another open claim on the same unit file"
+do_not_pick_when: "asset not registered; element with the same asset already on this beat; beat has no audio words (anchors cannot resolve); another open claim whose target_paths overlap this one's on the same unit file (path-disjoint claims may run together once the queue's JSON path merge lands; until then the same unit file is serialized)"
 inputs: ["unit file @sha", "registered asset (pointer, sha, metadata)", "the final PDF panel for this beat", "standards groups visual"]
 output: "one element in beats[<i>].visuals[]: asset pointer, layer, position, appear {anchor, off}, leave {anchor, off}"
 estimated_minutes: 5
 size_bucket: 5
 kill_at_minutes: 10
 reviewer: "non-maker"
-review_method: "non-maker compares the element with the PDF panel (asset, position, entry/exit words) and confirms every anchor resolves inside the unit"
+review_method: "python3 plans/core/compartments/check_all.py --config <video config> exits 0, then a non-maker compares the element with the PDF panel (asset, layer, position, entry/exit words) and records yes/no"
 film_or_system: film
 skills_to_load: []
-standards_groups: ["visual"]
-instance_fill: ["scope.unit", "scope.beat", "source=[final PDF @sha, asset manifest entry @sha, unit file @sha]", "target_files=[<unit file>]", "target_paths=[/beats/<i>/visuals/<m>]", "may_create_paths=[/beats/<i>/visuals/<m>]"]
+standards_groups: ["visual", "structure"]
+instance_fill: ["scope.unit", "scope.beat", "source=[final PDF @sha, asset manifest entry @sha, unit file @sha]", "target_files=[<unit file>]", "target_paths=[/beats/<i>/visuals/<m>]", "may_create_paths=[/beats/<i>/visuals/<m>]", "resolve={video config, unit file, lead inbox, and every index token in target_paths}"]
 info_flow: "assets->JSON"
 compartment: beat
-deliverables: [{"kind": "json_path", "path": "<unit file>#/beats/<i>/visuals/<m>", "check": "python3 plans/core/compartments/check_all.py --config <video config> (exit 0: anchors resolve in the same unit, offsets use key off with a named standard, pointer in the manifest, no absolute time)"}, {"kind": "json_path", "path": "<unit file>#/beats/<i>/visuals/<m>", "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit file> --before-dir <B> --after-dir <A> (exit 0: exactly one element added, nothing else changed)"}, {"kind": "hq_note", "path": "plans/hq/<lead inbox>/<instance_id>-submit.md", "check": "test -f"}]
+deliverables: [{"kind": "json_path", "path": "<unit file>#/beats/<i>/visuals/<m>", "check": "python3 plans/core/compartments/check_all.py --config <video config> (exit 0: anchors resolve in the same unit, offsets use key off with a named standard, pointer in the manifest, no absolute time)"}, {"kind": "json_path", "path": "<unit file>#/beats/<i>/visuals/<m>", "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <unit file> --before-dir $BEFORE_DIR --after-dir $AFTER_DIR (exit 0: exactly one element added, nothing else changed)"}, {"kind": "hq_note", "path": "plans/hq/<lead inbox>/<instance_id>-submit.md", "check": "test -f"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
