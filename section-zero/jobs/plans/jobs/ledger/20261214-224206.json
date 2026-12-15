@@ -1,0 +1,64 @@
+[
+ {
+  "job_id": "DASH-TERM-1927-R",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "ghost flip: claimed->pending dl23:35, worker dead",
+  "enqueued_at": 1797305614.3112445
+ },
+ {
+  "job_id": "SYNC-MERGE-2241",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/33164.md",
+   "jobs/ctx/53088.md",
+   "jobs/ctx/58398.md",
+   "jobs/ctx/59567.md",
+   "jobs/ctx/64496.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2242",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/COMPLETENESS.json",
+   "context/units/unit-07/REF.md",
+   "context/units/unit-07/fresh_check_v7.md",
+   "hq/team_ravi/context-20261214-2237__context__2237.md",
+   "hq/team_ravi/converge-20261214-2237__converge__2237.md"
+  ],
+  "lines_added": 67,
+  "lines_removed": 31,
+  "beat_bytes": {
+   "REF.md": [
+    10341,
+    10622
+   ],
+   "fresh_check_v7.md": [
+    0,
+    1898
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]
