@@ -24,6 +24,11 @@ review_method: "sample 5 claims from the report; pass only if ≤1/5 wrong, with
 film_or_system: film           # film | system  (v38 credit)
 skills_to_load: []
 standards_groups: []           # whole standard GROUPS injected at claim: transcript | audio | visual | structure (Hadi 02:05). Never per-job standards; never values in the type
+info_flow: ""                  # one stage of: conversation->standards | transcript | transcript->PDF | PDF->assets | assets->JSON | JSON->live | A/B | review | ops  (Noema r1)
+compartment: ""                # depth this type WRITES at: video | unit | scene | beat | none (planning/ops). Checker: target_paths must sit at this depth.
+deliverables: []               # every output the done-check proves, by kind; GROUP default in <group>/_GROUP.md, type overrides:
+                               #   - {kind: file|json_path|asset_manifest|hq_note|standards, path: "<instance-filled>", check: "<command that exits 0>"}
+hadi_verdict: false            # true for types whose verdict is Hadi's (stamps, A/B pick, final100): review commit needs trailer Hadi-Ref: <message id>, committer = a lead
 git_schema:                    # read by commit_check.py in the commit queue (never a hook). DEFAULT below; a type lists only keys it overrides.
   claim:    {commits: [job_file], status: CLAIMABLE->CLAIMED, trailers: [Job-Type, Instance, Lifecycle], requires: [claimed_by]}
   blocked:  {commits: [job_file, inbox_file], status: CLAIMED|RUNNING->BLOCKED, trailers: [Job-Type, Instance, Lifecycle, Held-On], requires: [held_on, blocker_owner]}
@@ -32,9 +37,10 @@ git_schema:                    # read by commit_check.py in the commit queue (ne
   review:   {commits: [job_file, inbox_file], status: SUBMITTED|SEALED|IN_REVIEW->DONE|REJECTED, trailers: [Job-Type, Instance, Lifecycle, Seal-Review, Evidence], reviewer: non_maker, on_reject: "same commit creates <id>-R job file"}
   killed:   {commits: [job_file], status: CLAIMED|RUNNING->KILLED, trailers: [Job-Type, Instance, Lifecycle, Kill-Step], refuses: [target_files]}
   reactivate: {commits: [job_file], status: KILLED|ESCALATED->CLAIMABLE, requires: [change_note]}
-  invalidate: {commits: [job_file, dependent_job_files], status: "*->INVALIDATED", requires: [source_sha_changed]}
+  invalidate: {commits: [job_file, dependent_job_files], status: "*->INVALIDATED", requires: [source_sha_changed], trailers: [Source-Sha-Old, Source-Sha-New], made_by: "OPS-INSTANCE-CREATE trigger=source-sha (G3): one commit invalidates every transitive dependent of the changed source and mints fresh copies"}
   condense: {commits: [job_file], may_commit: [type_file, LESSONS], status: DONE|REJECTED->CONDENSED, trailers: [Job-Type, Instance, Lifecycle, Lesson], condenser: not_maker}
   conditional: {if_depends_on: "every depends_on_instances is DONE before claim", if_hq_required: "inbox_file in submit", if_create: "may_create_paths only", if_composite: "parent submit after every child DONE; parent writes only its own paths"}
+  merge_order: "TEMPLATE git_schema -> <group>/_GROUP.md git_schema -> type git_schema (key git_schema_override accepted as alias)"
   inbox_file: "plans/hq/<lead inbox>/<instance_id>-<kind>.md (create-only, same commit; jobs and comms share muse/sz-jobs)"
 # ===== INSTANCE FIELDS (empty in the type; filled by OPS-INSTANCE-CREATE) =====
 instance_id: ""                # <TYPE>-<unit>-<seg/beat/scene>-<n>[-R]
