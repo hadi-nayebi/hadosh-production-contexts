@@ -138,7 +138,11 @@ def check(unit):
             defects.append(f"{tag}: panels carry no text/transcript/balloons — gate checked nothing")
         panel_text = {}
         for p in panels:
-            panel_text.setdefault(canon(p.get("beat", "?")), []).append(p)
+            # CTXREV-1913: merged panel beat "B034/B035" (unit-03 P27) covers
+            # sentences of BOTH beats; registering it under the raw string
+            # invented 3 dropped-sentence defects on an exact desc.
+            for _b in str(p.get("beat", "?")).split("/"):
+                panel_text.setdefault(canon(_b.strip()), []).append(p)
         for beat, sents in sorted(transcript.items()):
             covered = " || ".join(norm(p.get("text", "")) for p in panel_text.get(beat, []))
             for s in sents:

@@ -131,10 +131,11 @@
       {
        "id": "B009.w15",
        "w": "yacht",
-       "onset_beat_local_s": 5.368,
+       "onset_beat_local_s": 5.193,
        "end_beat_local_s": 5.368,
-       "asr_onset_take_s": 5.36,
-       "p": 0.876
+       "asr_onset_take_s": 5.185,
+       "p": 0.876,
+       "onset_fix": "row 55604 2026-12-14: ASR collapsed yacht onto is (5.36); energy onset on B009_ravi.wav (sha ffa0e229) silence to 5.175 take-local, rise 5.180-5.190, so onset 5.185 take / 5.193 beat-local"
       },
       {
        "id": "B009.w16",

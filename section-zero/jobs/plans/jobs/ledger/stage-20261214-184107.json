@@ -1,0 +1,16 @@
+[
+ {
+  "job_id": "FILM-U04-B048-DOT-LEGIBLE",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "LAYER/done-unreviewed: B048 screen-dot real asset+box geometry (redo, prose-only eff-no) row 37957",
+  "files": [
+   "system/scenes/section-zero/unit-04.json",
+   "system/scenes/assets/unit-04/screen-dot.png"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "98f9e6b43b2891eace3471313411010f3fd73b87"
+ }
+]

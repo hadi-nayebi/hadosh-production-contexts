@@ -186,7 +186,7 @@ if (unit / "TRANSCRIPT_LOCKED.md").exists() and not _ref.exists():
 elif _ref.exists():
     _l1 = _ref.read_text(errors="ignore").splitlines()[:1]
     _l1 = _l1[0] if _l1 else ""
-    if not all(re.search(rf"\b{k}(_rows|_cells)?[= ]\d", _l1) for k in ("ok", "missing", "mismatch")):
+    if not all(re.search(rf"\b{k}(_rows|_cells)?[= ]?\d", _l1) for k in ("ok", "missing", "mismatch")):  # ok13/ and ok=13 both machine-readable (CTXREV-1913)
         _beat_defects.append(f"REF: {unit.name} REF.md line1 lacks numeric ok/missing/mismatch counts "
                              f"(header not machine-readable): {_l1[:80]!r}")
     # CTXREV-1113: REF headers u11/u12/u14 carried ok/missing/mismatch rows
@@ -272,7 +272,18 @@ data = json.loads(_cfile.read_text())
 # weights x done recomputes 65.25, below the 80 gate, and no gate compared
 # them. A stated raw/total that disagrees with its own items is not quotable.
 _items = data.get("items") or []
-_calc = sum(float(i.get("weight", 0)) * float(i.get("done", 0)) for i in _items)
+# CTXREV-1913: builders wrote the status FILENAME into done (unit-02 v5
+# fresh_check done='fresh_status_v5.json', unit-05 v7 noema done=
+# 'noema_status_v7.json'; both status files hold done=1.0) and float()
+# crashed the gate with a traceback instead of naming the defect.
+_calc = 0.0
+for _i in _items:
+    _w, _d = _i.get("weight", 0), _i.get("done", 0)
+    if not isinstance(_w, (int, float)) or not isinstance(_d, (int, float)):
+        _beat_defects.append(f"score: {_cfile.name} item {_i.get('id')} weight={_w!r} done={_d!r} "
+                             f"not numeric (status filename in done? read it, write the number)")
+        continue
+    _calc += float(_w) * float(_d)
 for _k in ("raw", "total"):
     _v = data.get(_k)
     if isinstance(_v, (int, float)) and _items and abs(_v - _calc) > 0.6 and not (_k == "total" and data.get("cap79") and abs(_v - min(_calc, 79)) <= 0.6):

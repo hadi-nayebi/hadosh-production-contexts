@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "FILM-U04-B037-RISE-TIMING",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "FILM-U04-B037-RISE-TIMING/done-unreviewed: B037 climb removed, B038 rise anchored to Watch onset",
+  "files": [
+   "system/scenes/section-zero/unit-04.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "e04680810e6f73d94d479fce0c2dc48d0a67e407"
+ }
+]

@@ -61,6 +61,18 @@ def load(path, src):
 GIT_DIRS = [os.path.join(P, 'plans/hq/team_ravi'), os.path.join(P, 'plans/hq/inbox_ravi'),
             os.path.join(P, 'plans/hq/inbox_noema')]
 
+def check_loaders(sources=None):
+    """GATE-CHANNEL-LOADER-1827 (row 57890, audit133): channel-switch checklist.
+    Live sources must cover HQ.json + git team_ravi/inbox_ravi/inbox_noema;
+    legacy Drive HQ must NOT be a source. Planted old-source-only list refused."""
+    src = sources if sources is not None else [OURS] + list(GIT_DIRS)
+    joined = ' '.join(src)
+    missing = [k for k in ('HQ.json', 'team_ravi', 'inbox_ravi', 'inbox_noema') if k not in joined]
+    legacy = [s for s in src if 'drive' in s.lower()]
+    if missing or legacy:
+        return f"REFUSED channel loaders missing={missing} legacy={legacy} sources={src}"
+    return ''
+
 
 def load_git(dirs=None):
     """GATE-COMM-GIT-CHANNEL-1813 (row 56733, audit132): the live lead channel
@@ -255,6 +267,25 @@ def _cited_id_set(text, cache=None):
     return out
 
 
+OWED_NEAR = re.compile(r'\bowed\b|not closed|unanswered|still open|adopt/reject', re.I)
+DONE_NEAR = re.compile(r'already-done|already done|answered|adopted|rejected|closed|done\b', re.I)
+def citation_only_owed(text, mid):
+    """GATE-COMM-OWED-CITE-1917 (57937 audit134, M-13): citing an ask id in an
+    'addressee ack owed / not closed' list is a routing note, not an answer.
+    True only when every occurrence sits near owed language and none near
+    done/answered language (teamwork-ack-1917 closed reviews-orch-1747 +
+    reviews-1818 by listing them as owed)."""
+    pos=[x.start() for x in re.finditer(r'(?<![\w-])'+re.escape(mid)+r'(?![\w])', text)]
+    if not pos: return False
+    for x in pos:
+        near=text[max(0,x-80):x+len(mid)+160]
+        if DONE_NEAR.search(near) and not OWED_NEAR.search(near):
+            return False
+        if not OWED_NEAR.search(near):
+            return False
+    return True
+
+
 def audit(msgs, now, max_age, window_h=6):
     by_src = defaultdict(list)
     for m in msgs:
@@ -312,6 +343,8 @@ def audit(msgs, now, max_age, window_h=6):
                     # dashboard->dispatcher alarm) must not hide the addressee's silence.
                     continue
                 if (m_id in cited_ids[j]) if idpat is None else idpat.search(cited[j]):
+                    if citation_only_owed(cited[j], m_id):
+                        continue  # GATE-COMM-OWED-CITE-1917: owed-list cite != answer
                     answered = ms[j]['id']
                     break
             if not answered:
@@ -641,6 +674,11 @@ def selftest():
         _bnd.append('r-587' not in [f['id'] for f in audit(_pair, _now, 30)['faults']])
     _bnd_ok = _bnd == [True, True, False, False]
     ok = ok and _bnd_ok
+    # GATE-COMM-OWED-CITE-1917 planted: owed-list citation stays fault; answered cite closes
+    _owed=[dict(src='x',i=0,id='orch-9',frm='reviews',to='main',kind='orch-audit',re='',body='findings?',at=t0,status='open'),
+           dict(src='x',i=1,id='ack-owed',frm='teamwork',to='main',kind='ack',re='',body='orch-9 main adopt/reject citing id owed, not closed',at=t0,status='open')]
+    _ans=[_owed[0],dict(_owed[1],id='ack-ans',body='orch-9 adopted, gate row minted')]
+    ok = ok and 'orch-9' in [f['id'] for f in audit(_owed,_now,30)['faults']] and 'orch-9' not in [f['id'] for f in audit(_ans,_now,30)['faults']]
     # GATE-COMM-ACK-1653 (55651) planted: dash-promo fault gets a real ack row
     # (lane=addressee, claimed_by=lane, dl=now+30m); re-mint assigns the same
     # row (no duplicate); answered ask mints nothing.
@@ -722,6 +760,10 @@ def selftest():
                    and 'x-1' not in _gfaults and 'hq-ask-1' in _gfaults)
     ok = ok and _git_ok
     print('GATE-COMM-GIT-CHANNEL-1813', 'PASS' if _git_ok else 'FAIL', _gfaults)
+    _load_ok = (check_loaders() == '' and 'REFUSED' in check_loaders([DRIVE])
+                and 'REFUSED' in check_loaders([OURS]))
+    ok = ok and _load_ok
+    print('GATE-CHANNEL-LOADER-1827', 'PASS' if _load_ok else 'FAIL', check_loaders([DRIVE])[:80])
     print('SELFTEST', 'PASS' if ok else 'FAIL', 'unanswered=', ids, 'escalations=', [e['id'] for e in esc],
           'auto-claim=', [(e['id'], e['claimed_by']) for e in auto])
     return 0 if ok else 1
@@ -731,6 +773,10 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     if '--test' in a:
         sys.exit(selftest())
+    if '--check-loaders' in a:
+        _r = check_loaders()
+        print(_r or 'PASS loaders cover HQ.json+team_ravi+inbox_ravi+inbox_noema, no legacy Drive')
+        sys.exit(4 if _r else 0)
     if '--check-card-claim' in a:
         _ref = card_proof_refusal(a[a.index('--check-card-claim') + 1])
         print(_ref or 'PASS card claim cites post-send permissions_history (or makes no card-free claim)')

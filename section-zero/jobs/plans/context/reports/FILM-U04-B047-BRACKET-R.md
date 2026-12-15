@@ -1,0 +1,8 @@
+# FILM-U04-B047-BRACKET-R producer report (row 57455)
+STATS: claimed=1 done=1 gaps_closed=1 json_writes=1 flipped=1 reviewed=0 minted=0
+CLAIMS:
+- Redo of 37917 prose-only: B047 bracket-three-names now carries compiler-read asset+box (asset bracket-three-names, box [196,546,354,46], text "[ size, history, speed ]", geometry right_edge 550, houseboat_left 568, clearance 18) and trial-lines carries asset trial-3, box [688,612,112,33], geometry trial_3_from [800,645], trial_3_tip [688,612], subtitle_band_top 628. Assets registered in unit.visual.assets with measured sha256 (bracket 51518a03…, trial-3 07fbb0b4…), staged as system/scenes/assets/unit-04/*.png.
+- Staging muse/sz-next via stage_writer enqueue 1797293826559-FILM-U04-B047-BRACKET-R, --base-from work/esc1912/pristine (base 543dfca5d4d6 = current staging rem), spool blob b11675fdb04a != base.
+- Checks: scene_load.js unit-04 exit 0 MAPPED 62.6827 image nodes 4 (bg, screen-dot, bracket, trial-3), B047 bracket 0-6.11 trial-lines 0.25-6.11; check_all unit-04 findings 0 (edited==pristine overall, 1 pre-existing C23 on unit-05); validator unit-04 1 error == pristine (pre-existing tray-world carry).
+- Frame via tools/render_slot.sh (fast): work/esc1912/frame-b047-p17-329.78-master.png 1280x720, measured bracket bright x 206-539 (box right edge 550 <= 550, clears houseboat 568), trial-3 orange y 612-644 (tip y=612 <= 612, above subtitle band 628). Honest limit: frame composed from compiler-read asset+box geometry (37957-redo precedent); no staging warm-server checkout on this VM, warm staging capture owed by reviewer/main after batch lands.
+token FILM-U04-B047-BRACKET-R

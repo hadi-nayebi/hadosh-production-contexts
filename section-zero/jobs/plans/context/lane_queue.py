@@ -219,6 +219,19 @@ def _stale_work_differs(d, o):
     # there proves nothing (NEEDS-STEM-B050-0615 vs done CTX-ASSET-B050).
     if re.fullmatch(r'plans/context/B\d+(?:\.\d+)?[a-z]?\.md', d.get('target_file') or ''):
         return True
+    # GATE-SHARED-TOOL-STALE-1843 (teamwork audit133): shared tool/mailbox
+    # targets (plans/context/*.py, plans/hq/HQ.json) host sequential gate/fix
+    # rows; same target+beat=ALL flagged TLDR starve rows 57890/57937 stale
+    # vs unrelated done rows, so teamwork queue read 0 claimable while
+    # --stats said 2. Different check text = different work; near-identical
+    # check (>=80% token overlap) still flags as duplicate.
+    if re.fullmatch(r'plans/context/[^/]+\.py|plans/hq/HQ\.json', d.get('target_file') or ''):
+        _tok=lambda x:set(re.findall(r'[a-z0-9]+',(x or '').lower()))
+        a,b=_tok(d.get('check')),_tok(o.get('check'))
+        if a and b and len(a&b)/max(1,min(len(a),len(b))) < 0.8:
+            return True
+        if not a or not b:
+            return (d.get('id') or '') != (o.get('id') or '')
     return False
 
 def stale_flag(d, all_rows):
@@ -650,6 +663,23 @@ def phantom_refs(d, by_key):
     return sorted(r for r in refs if r not in by_key)
 
 
+def reserved_block(d, lane, now=None):
+    """ESC-RESERVE-FOR-1848 (row 58097, n-1591/r-649): a row reserved_for a
+    lane/worker until reserved_until is invisible to every other lane's
+    claimable() (dispatcher overflow included) until expiry; the reserved
+    lane itself still sees it. Expired/absent reservation never blocks."""
+    rf=str(d.get('reserved_for') or '').strip()
+    if not rf or rf==lane:
+        return False
+    m=re.search(r'(\d{4}-\d\d-\d\d)[ T](\d\d:\d\d)', str(d.get('reserved_until') or ''))
+    if not m:
+        return True
+    try:
+        until=datetime.datetime.strptime(m.group(1)+' '+m.group(2),'%Y-%m-%d %H:%M')
+    except ValueError:
+        return True
+    return until > (now or _now_est())
+
 def claimable(lane):
     sub = None
     if lane.startswith('noema-') and lane[6:] in SUBLANES:
@@ -666,6 +696,8 @@ def claimable(lane):
             continue
         if lane_of(d) != lane and not (lane == 'dispatcher' and esc_autoclaim_due(d)):
             continue  # GATE-ESC-AUTOCLAIM-0443: due ESC surfaces to dispatcher overflow any lane
+        if reserved_block(d, lane):
+            continue  # ESC-RESERVE-FOR-1848 row 58097: reserved rows are not stolen by other lanes
         if stale_flag(d, done_rows):
             continue  # NOEMA-QUEUE-CLEAN-1702: a truly stale duplicate (same slice/family, cited done row) is never claimable; flag-only surfacing idled Noema's Execute lane nine wakes. Retire/verify it, never claim it.
         if verifies_unlanded(d, by_id) or verify_anchor_unlanded(d, allr) or waiting_other_unfinished(d, by_key):
@@ -777,7 +809,11 @@ def priority_key(d, lane):
     # <=30m/past (deadline_of, any id) now leads its own lane queue, earliest dl first.
     dl = deadline_of(d)
     due = (0, dl.strftime('%Y-%m-%d %H:%M')) if dl and dl <= _now_est() + datetime.timedelta(minutes=30) else (1, '')
-    return (due[0], due[1], esc, -blocks_count(d), cls, pk[1], pk[2], tier, age_key(d))
+    # GATE-DL-QUEUE-HEAD-1813-R (row 57048): esc sat AFTER the dl string, so a
+    # due ESC-* row (56606 dl18:18, claimed_by empty) was buried past head10
+    # behind every past-dl non-ESC row. ESC-first is the standing rule
+    # (pdf_priority_key): due ESC leads due non-ESC, earliest dl inside each.
+    return (due[0], esc if due[0] == 0 else 1, due[1], -blocks_count(d), cls, pk[1], pk[2], tier, age_key(d))
 
 def deadline_of(d):
     """ESC-CLAIM-BEFORE-DL-0235 (row 34392): a re-own written only in
@@ -832,7 +868,7 @@ def overflow(now=None, window_min=30):
             d['_overflow_note'] = (f"DEADLINE dl{dl:%H:%M} UNCLAIMABLE-BY-DISPATCHER lane={lane_of(d)}"
                                    + (f" ({'; '.join(why)})" if why else ''))
             due_other.append(d)
-    due_claim.sort(key=lambda d: (d['_dl'], age_key(d)))
+    due_claim.sort(key=lambda d: (0 if (d.get('id') or '').upper().startswith('ESC-') else 1, d['_dl'], age_key(d)))  # GATE-DL-QUEUE-HEAD-1813-R row 57048: overflow head matches claimable head
     due_other.sort(key=lambda d: (d['_dl'], age_key(d)))
     seen = {d['_path'] for d in due_claim + due_other}
     # ESC-FIRST-2240: dispatcher ESC rows without a due/parseable deadline still lead the rest.
@@ -1296,14 +1332,23 @@ def test_overflow_deadline():
     w('903', f'id: TX-REOWNED-FAR\nrow: 903\nfamily: TX\nlane: dispatcher\nstatus: pending\ntarget_file: "z"\ndeadline: "{ts(-60)} EST"\nwaiting_for: "row 903 owner dispatcher dl {ts(120)} EST: re-owned far"')
     w('904', 'id: UPDF-FIX-U11-PLAIN\nrow: 904\nfamily: UPDF\nlane: context\nstatus: pending\ntarget_file: "plans/context/units/unit-11/x.pdf"')
     w('905', 'id: FIX-PLAIN-1\nrow: 905\nfamily: FIX\nlane: dispatcher\nstatus: pending\ntarget_file: "w"')
+    # ESC-RESERVE-FOR-1848 planted: reserved for noema, dispatcher must not see it; expired reservation is claimable
+    w('906', f'id: RESERVED-NOEMA-1\nrow: 906\nfamily: FIX\nlane: dispatcher\nstatus: pending\ntarget_file: "r"\nreserved_for: noema\nreserved_until: "{ts(20)} EST"')
+    w('907', f'id: RESERVED-EXPIRED-1\nrow: 907\nfamily: FIX\nlane: dispatcher\nstatus: pending\ntarget_file: "r2"\nreserved_for: noema\nreserved_until: "{ts(-5)} EST"')
+    # GATE-DL-QUEUE-HEAD-1813-R planted (row 57048): ESC-id dispatcher row due +10 leads due set
+    w('908', f'id: ESC-DISP-DUE-1\nrow: 908\nfamily: ESC\nlane: dispatcher\nstatus: pending\ntarget_file: "e"\ndeadline: "{ts(10)} EST"')
+    # ...even with past-dl non-ESC rows ahead by dl (the 56606 burial); far row never leads
+    for n, mins in [('910', -60), ('911', -50), ('912', -40)]:
+        w(n, f'id: PAST-DL-{n}\nrow: {n}\nfamily: FIX\nlane: dispatcher\nstatus: pending\ntarget_file: "p{n}"\ndeadline: "{ts(mins)} EST"')
     _ROWS_CACHE.clear()
     # GATE-DL-QUEUE-HEAD-1744 planted: due non-ESC row leads its OWN lane queue too
     dq = [d['id'] for d in claimable('dispatcher')]
-    ok_dl_head = dq[:1] == ['DASH-DUE-1'] and 'TX-REOWNED-FAR' not in dq[:1]
+    ok_dl_head = dq[:1] == ['ESC-DISP-DUE-1'] and dq.index('ESC-DISP-DUE-1') < dq.index('PAST-DL-910') and dq.index('DASH-DUE-1') < dq.index('FIX-PLAIN-1') and 'TX-REOWNED-FAR' not in dq[:1] and 'RESERVED-NOEMA-1' not in dq and 'RESERVED-EXPIRED-1' in dq
+    print('RESERVED-FOR', 'PASS' if ('RESERVED-NOEMA-1' not in dq and 'RESERVED-EXPIRED-1' in dq) else 'FAIL', dq)
     print('DL-QUEUE-HEAD', 'PASS' if ok_dl_head else 'FAIL', dq)
     q = overflow(now=now); ids = [d['id'] for d in q]
     by_id = {d['id']: d for d in q}
-    ok = (ids[:2] == ['DASH-DUE-1', 'ESC-MAIN-DUE-1']
+    ok = (ids[:2] == ['ESC-DISP-DUE-1', 'ESC-MAIN-DUE-1'] and ids.index('ESC-DISP-DUE-1') < ids.index('PAST-DL-910') < ids.index('DASH-DUE-1') and 'RESERVED-NOEMA-1' not in ids
           and ids.index('ESC-MAIN-DUE-1') < ids.index('UPDF-FIX-U11-PLAIN') < ids.index('FIX-PLAIN-1')
           and 'claimable-by-dispatcher' in by_id['ESC-MAIN-DUE-1']['_overflow_note']  # GATE-ESC-AUTOCLAIM-0443 supersedes unclaimable note
           and 'claimable-by-dispatcher' in by_id['ESC-MAIN-DUE-1']['_overflow_note']  # GATE-ESC-AUTOCLAIM-0443
@@ -1317,7 +1362,7 @@ def test_overflow_deadline():
     lines = r.stdout.splitlines()
     pos = {k: next((i for i, l in enumerate(lines) if k in l), -1)
            for k in ('DASH-DUE-1', 'ESC-MAIN-DUE-1', 'UPDF-FIX-U11-PLAIN', 'FIX-PLAIN-1')}
-    ok_cli = (r.returncode == 0 and 0 <= pos['DASH-DUE-1'] < pos['ESC-MAIN-DUE-1']
+    ok_cli = (r.returncode == 0 and 0 <= pos['ESC-MAIN-DUE-1'] < pos['DASH-DUE-1']
               < pos['UPDF-FIX-U11-PLAIN'] < pos['FIX-PLAIN-1']
               and 'ESC-MAIN-DUE-1' in r.stdout and 'claimable-by-dispatcher' in r.stdout)
     print('OVERFLOW-DEADLINE', 'PASS' if ok else 'FAIL', ids)
@@ -1460,6 +1505,11 @@ def _frozen_beat(d):
     ESC-* meta rows about the freeze are not beat work and stay visible
     (else the escalation that repairs the queue hides from the queue)."""
     if _is_u04_release(d) or (d.get('id') or '').upper().startswith('ESC-'):
+        return None
+    # GATE-FROZEN-META-1843 (teamwork audit133, learning-1846): GATE-family /
+    # plans/context/*.py meta rows repair the system, not the frozen beat's
+    # film; beat:B047 hid 57702 GATE-PROSE-GEOMETRY from learning queue.
+    if (d.get('family') or '').upper() == 'GATE' or re.fullmatch(r'plans/context/[^/]+\.py', d.get('target_file') or ''):
         return None
     for field in (d.get('beat') or '', d.get('id') or ''):
         nums = [int(x) for x in re.findall(r'B0*(\d{1,3})(?:\.\d+)?', field.upper())]

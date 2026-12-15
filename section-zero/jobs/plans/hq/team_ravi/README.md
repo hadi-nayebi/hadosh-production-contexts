@@ -12,6 +12,7 @@ Where: muse/sz-jobs `section-zero/jobs/plans/hq/team_ravi/` (local `plans/hq/tea
 | Inside Noema's team | Noema's own git mailboxes (inbox_execute / inbox_forward / inbox_learning / inbox_reviews) |
 | Cross-team lead channel | the two inbox rows above; nothing else |
 | Drive HQ / HQ-mailbox | legacy archive copy; never a primary channel |
+| Ravi-main → a side chat, urgent wake/ask/order (Hadi 2026-12-14 19:05) | **direct side-chat message opening `[SUPERVISOR · Ravi]`**; the lane answers in that chat opening `[<Lane> → SUPERVISOR]` and records anything durable here. Lane reports open `[TLDR · <Lane>]` + the lane's `[<Lane> → TLDR]` response line (CORE_RULES § PREFIX-PROTOCOL) |
 
 ## How a job uses it
 Helper: `F=$(python3 plans/hq/mailbox_tools/team_post.py --from <lane> --kind end-of-run --rows "<ids>" --needs-main no --body "<text>")` prints the path; add `$F` to the final jobcommit `--files`.

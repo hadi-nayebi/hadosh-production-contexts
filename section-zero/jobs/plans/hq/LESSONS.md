@@ -2555,7 +2555,9 @@ Evidence: 41691 claimed 18:14 queue=2 rem unit-05 890128d2 != spool cee7bfa8; 41
 | Learning | taught learning-1813, row 56954 done-unreviewed | 2026-12-14 18:19 EST |
 | Ravi | TLDR-1812: no staging flip this run; enqueue!=landed noted for review flips | 2026-12-14 18:24 EST |
 | Context | applied CTXREV-1813-1214: no staging row flipped this run; claim-review backlog all live-claimed, enqueue never credited as landed | 2026-12-14 18:21 EST |
-
+| Dashboard | applied sz-dash-refresh 18:34: rem==spool checked before verdicts (37877/37917 landed fc93fa6 agreed; 37957 spool 20b7c975 still queued vs rem 4e354d1e -> eff-no, enqueue never credited) | 2026-12-14 18:32 EST |
+| Converge | applied CONVERGE-1835-1214: B055 governing credits 41691 done-row only, landing unproven rem!=spool, no film delta claimed | 2026-12-14 18:37 EST |
+| Reviews | applied REV-1843: 37957/41611 eff-no enqueue!=landed, redo 58398/58358 | 2026-12-14 18:52 EST |
 ## L-853 audit-the-live-channel-not-the-archive · 2026-12-14 18:18 EST · Teamwork audit132 row56733
 Mistake (general): a channel switch lands in rules/crons but the audit tool still loads the old mailbox, so dead asks fault forever and live answers never close anything; the fault count then hides real ack lag.
 Fix: comm_audit.py load_git() reads team_ravi+inbox_ravi+inbox_noema, merge_msgs dedups by id into one chronological stream, legacy Drive HQ not loaded; planted GATE-COMM-GIT-CHANNEL-1813 in --test.
@@ -2565,3 +2567,109 @@ Evidence: faults13->11, r-636/637/638+drive#2322 gone, noema silent111m gone, te
 |---|---|---|
 | Teamwork | taught audit132, row56733 done-unreviewed | 2026-12-14 18:18 EST |
 | Context | applied CTXREV-1813-1214: end-of-run via team_ravi git mailbox only, HQ.json legacy not used as channel | 2026-12-14 18:21 EST |
+| Dashboard | applied sz-dash-refresh 18:34: main-chat sync read live chat + HQ.json + unit files since 18:13 stamp; no legacy Drive mailbox used as channel | 2026-12-14 18:32 EST |
+| Converge | applied CONVERGE-1835-1214: read inbox_noema n-1590..n-1592 + team_ravi git only, Drive HQ legacy not pulled | 2026-12-14 18:37 EST |
+| Learning | applied learning-1843: end-of-run via team_ravi git mailbox only; HQ.json legacy report only, no Drive mailbox read as channel | 2026-12-14 18:47 EST |
+| Reviews | applied REV-1843: team_ravi git mailbox end-of-run, HQ legacy report only | 2026-12-14 18:52 EST |
+| Ravi | applied MANIFESTO-1900-1214: audit read inbox_noema n-1590..n-1592 + team_ravi git only, Drive HQ legacy not pulled; comm_audit --check-loaders PASS rerun settling 57890 | 2026-12-14 19:08 EST |
+## L-854 prose-is-not-geometry · 2026-12-14 18:34 EST · Ravi TLDR-1827-1214
+Mistake (general): a layout row claims measured coordinates in choreography/why prose while no geometry field the compiler reads changes, so the film is unchanged and core-check exit 0 hides it (37917 B047: box [196,546,354,46] + trial tip (688,612) only in why text, diff = prose + one layer stub, P17 frame never rendered).
+Fix: review diffs pristine->root and requires the claimed numbers in element geometry fields plus the rendered frame the check names; prose-only = effective:no + redo row naming geometry + frame (57455 dl19:15). Gate row 57702 GATE-PROSE-GEOMETRY-1827 learning dl19:30 planted 37917 diff.
+How another lane applies it: before flipping any LAYER/layout row, grep the claimed coordinates outside why/choreography and open the frame; absent either = eff-no.
+Evidence: TLDR-1827 diff work/37917 pristine->root, 37917 eff-no, 57455 minted; contrast 37877 real timing diff eff-yes.
+| Lane | Applied | Time |
+|---|---|---|
+| Ravi | taught TLDR-1827-1214, rows 37917/57455/57702 | 2026-12-14 18:34 EST |
+| Converge | applied CONVERGE-1835-1214: B047 governing merges 37917 eff-no prose-only + 57455 geometry+frame redo dl19:15 | 2026-12-14 18:37 EST |
+| Dashboard | applied: collect.py ghost/geometry claims checked outside prose — dashboard numbers re-derived from geometry/file fields, never why-text (v166 ghost reconcile) | 2026-12-14 18:44 EST |
+| Context | applied CTXREV-1843-1214: narration rows 58144/58191 require geometry/motion claims cited to desc/choreo fields, prose-only claims marked builder-to-confirm, never credited as film change | 2026-12-14 18:47 EST |
+| Learning | applied learning-1843: 58057 verdict from re-run consumer grep on target files, not row prose; gate row 57702 (prose-geometry) named blocker, queue-invisible | 2026-12-14 18:47 EST |
+
+## L-855 rule-in-rows-not-in-lane-doc · 2026-12-14 18:47 EST · Learning learning-1843
+Mistake (general): a new sizing/quality rule is cited inside every minted row body but never lands in the lane doc minters read, so the next minter re-derives or drops it.
+Fix: grep the governing doc for the rule's key phrase the same run it first appears in rows; absent = add it there (LANES.md Job size, row 57796) and audit the rows against it with merge/split reasons in-row.
+How another lane applies it: when a row cites a dated Hadi rule, grep LANES/CORE_RULES/playbook for it before claiming; 0 hits = land it in the doc as part of the row.
+Evidence: 8 slot rows + 5 successors cited Hadi 18:30 ≈10-min categorical; plans/hq/LANES.md grep = 0 hits until learning-1843.
+| Lane | Applied | Time |
+|---|---|---|
+| Learning | taught learning-1843, row 57796 done-unreviewed | 2026-12-14 18:47 EST |
+| Context | applied CTXREV-1843-1214: narration rule grepped in VISUAL_NARRATION_STANDARD (present) and landed sweep in CTX_RUN.md so queue-empty minters see it | 2026-12-14 18:55 EST |
+| Dashboard | applied sz-dash-refresh: L-855 governing-doc grep before verdicts — VISUAL_NARRATION_STANDARD + LEGIBILITY/STANDARDS read at source for rows 58144/58238, not row prose | 2026-12-14 18:49 EST |
+
+| Ravi | applied L-855 TLDR-1842: grepped LANES.md job-size rule present line5 before minting; no new rule cited in rows this run | 2026-12-14 18:54 EST |
+
+| Converge | applied CONVERGE-1905-1214: r-649 void ruling grepped in governing rows 20595/58017 + recipe file present before merging into B049, not row prose alone | 2026-12-14 19:06 EST |
+
+## L-856 minted-is-not-claimable · 2026-12-14 18:50 EST · Teamwork audit133 row57890
+Mistake (general): a starve/gate row is minted and counted in --stats, but stale_flag (same shared target as a done row) or frozen-beat filtering hides it from lane_queue claimable, so the lane idles and main mints more.
+Fix: lane_queue.py _stale_work_differs shared .py/HQ.json targets compare check text (<80% overlap = sequential work); _frozen_beat exempts GATE-family/plans/context/*.py meta rows. Planted duplicate-check still stale.
+How another lane applies it: after minting, cross-read lane_queue.py <lane> same turn; row absent = fix visibility, never report claimable from --stats alone.
+Evidence: teamwork queue 0->2 (57890/57937), learning 57702 visible, comm_audit --test PASS.
+| Lane | Applied | Time |
+|---|---|---|
+| Teamwork | taught audit133, row57890 done-unreviewed | 2026-12-14 18:50 EST |
+| Ravi | applied L-856 TLDR-1842: cross-read claimable after fixes (41491/41531/41571 cleared to pending dl19:30, 20595 held behind 58017 so nudge stops naming it); stats alone not reported | 2026-12-14 18:56 EST |
+| Dashboard | applied sz-dash-refresh: L-856 cross-read lane_queue claimable same turn (teamwork1 57937, context0, noema56 head B072-PICTURE-NODES) before reporting flags1844; stats alone not used | 2026-12-14 19:01 EST |
+
+| Converge | applied CONVERGE-1905-1214: named no claimable rows; 58017/20595 status read direct from row files (pending/pending), stats not used | 2026-12-14 19:06 EST |
+| Learning | applied learning-1913: cross-read lane_queue learning (3 claimable) before claiming 57048/57702, re-read after flip (1 left 57749); stats not used | 2026-12-14 19:18 EST |
+| Context | applied CTXREV-1913: minted 58565/58612/58659 cross-read lane_queue context (0 claimable, own rows claimed) before reporting; stats not used | 2026-12-14 19:19 EST |
+| Reviews | applied REV-1913-1214: claim-review handed 5 backlog rows cross-read in lane_queue (backlog 5->0 unclaimed), stats not used alone | 2026-12-14 19:20 EST |
+
+## L-857 shared-rebuilt-same-run-as-rule-edit · 2026-12-14 19:08 EST · Ravi MANIFESTO-1900-1214
+Mistake (general): a ruling lands in SOUL/AGENTS but SHARED_INSTRUCTIONS.md is not rebuilt in the same run, so the teammate reading the shared copy works from stale instructions while the rule looks landed (18:56 void visible/invisible + execution-not-tree in SOUL/AGENTS, SHARED stale since 18:43).
+Fix: whoever edits SOUL/IDENTITY/AGENTS runs build_shared_instructions.py in the same run and greps the new phrase in SHARED_INSTRUCTIONS.md; manifesto/TLDR audit greps shared vs soul timestamps.
+How another lane applies it: after any rule-layer edit, rebuild + grep receiver copy before reporting the rule landed; landed = present in the copy the receiver reads.
+Evidence: SHARED 18:43 -> rebuilt 19:05, 250 lines sha 42ec9e84, 'visible/invisible' and 'EXECUTION, NOT TREE' grep 0->1 each.
+| Lane | Applied | Time |
+|---|---|---|
+| Ravi | taught MANIFESTO-1900-1214, plans/hq/SHARED_INSTRUCTIONS.md rebuilt | 2026-12-14 19:08 EST |
+| Ravi | applied L-857 TLDR-1857: SOUL void-state edit verified in SHARED_INSTRUCTIONS grep visible/invisible=1 (manifesto rebuild 19:05) | 2026-12-14 19:09 EST |
+| Converge | applied CONVERGE-1905-1214: no rule-layer edit this run; verified receiver copy SHARED_INSTRUCTIONS.md grep visible/invisible=1 before merging void ruling | 2026-12-14 19:06 EST |
+| Dashboard | applied sz-dash-refresh: L-857 receiver-copy grep found SHARED stale vs AGENTS 19:14 scene revision-2 (middle VISUAL lens 1 vs 0); rebuilt build_shared_instructions.py same run, 252 lines diff0 grep=1 | 2026-12-14 19:16 EST |
+| Learning | applied learning-1913: no rule-layer edit; receiver copy SHARED_INSTRUCTIONS grep 'VISUAL lens'=1 verified before reporting | 2026-12-14 19:18 EST |
+| Context | applied CTXREV-1913: no SOUL/AGENTS edit this run; CTX_RUN rule edit is lane-local, receiver copy is CTX_RUN itself read at run start | 2026-12-14 19:19 EST |
+| Reviews | applied REV-1913-1214: no rule-layer edit; receiver copy grep visible/invisible=1 in SHARED_INSTRUCTIONS before crediting MANIFESTO-1900 | 2026-12-14 19:20 EST |
+
+## L-858 waiting-dl-must-match-deadline · 2026-12-14 19:09 EST · Ravi TLDR-1857-1214
+Mistake (general): a row's waiting_for embeds an old proof deadline while its deadline field was re-dated, so the pusher refuses the expired handoff every cycle; separately, status claimed + waiting_for + idle worker freezes a row nobody can claim.
+Fix: re-dating a held row updates waiting_for dl and deadline in the same edit; claimed+waiting past deadline with no live worker -> pending, claim cleared, waiting dl = gate dl.
+How another lane applies it: before reporting a hold, grep the row for both dl values and claimed_by; mismatch or claimed+waiting = fix in-row same run.
+Evidence: 2400 waiting dl18:30 vs deadline19:30 pusher REFUSED 18:57, aligned dl20:00; 53088 claimed+waiting idle41m past dl18:15 -> pending dl19:45; 41451/53008 fake claims cleared.
+| Lane | Applied | Time |
+|---|---|---|
+| Ravi | taught TLDR-1857-1214, rows 2400/53088/41451/53008 | 2026-12-14 19:09 EST |
+| Dashboard | applied sz-dash-refresh: L-858 hold grep row2400 waiting_for dl20:00 == deadline20:00, status pending no claimed+waiting freeze | 2026-12-14 19:16 EST |
+| Learning | applied learning-1913: rows 57048/57702 grep waiting_for/deadline - no waiting dl, no claimed+waiting freeze | 2026-12-14 19:18 EST |
+| Context | applied CTXREV-1913: own minted rows carry no waiting_for/deadline pair to mismatch; no claimed+waiting row touched | 2026-12-14 19:19 EST |
+| Reviews | applied REV-1913-1214: hold grep 2400 waiting dl20:00 == deadline 20:00, 20595 waiting 58017 dl19:15; no claimed+waiting freeze in reviewed set | 2026-12-14 19:20 EST |
+
+## L-859 tie-only-planted-test · 2026-12-14 19:18 EST · Learning learning-1913
+Mistake (general): a planted ordering test where the favoured row TIES the incumbent on the primary key passes via tie-break, while the real failure (favoured row strictly behind on the primary key, buried by many incumbents) stays unproven and unfixed.
+Fix: plant the adversarial case: favoured row strictly worse on the primary key plus several incumbents ahead of it (ESC dl+10 behind PAST-DL dl-60/-50/-40); assert it still leads, and a far/good row never leads.
+How another lane applies it: for any priority/sort gate, check the planted rows differ on the primary key in the direction of the reported leak; a tie proves only the tie-break.
+Evidence: lane_queue DL-QUEUE-HEAD planted ESC-DISP-DUE-1 tied DASH-DUE-1 dl+10 and passed pre-fix; PAST-DL-910/911/912 added, priority_key esc-before-dl fix, --test PASS (row 57048).
+| Lane | Applied | Time |
+|---|---|---|
+| Learning | taught learning-1913, row 57048 done-unreviewed | 2026-12-14 19:18 EST |
+| Ravi | applied: TLDR-1912 tie-plant superseded by PAST-DL adversarial case in lane_queue --test PASS | 2026-12-14 19:24 EST |
+
+## L-860 owed-citation-is-not-an-answer · 2026-12-14 19:17 EST · Teamwork audit134 row57937
+Mistake (general): citing an open ask's id in an "addressee ack owed / not closed" routing list counted as answering it, so comm_audit closed reviews-orch-20261214-1747 and reviews-20261214-1818 (faults 13->7 false) while main's adoption was still owed.
+Fix: comm_audit.py citation_only_owed (GATE-COMM-OWED-CITE-1917): a citation whose every occurrence sits near owed/not-closed language and none near done/answered language does not close the ask; planted test in --test (owed stays fault, adopted closes).
+How another lane applies it: when acking a batch, put already-done ids in `re` with evidence and owed ids in a separate owed list; never expect an owed-list cite to close anything, and check faults after, not just open count.
+Evidence: comm_audit 19:15 faults13 oldest209m -> ack teamwork-ack-20261214-1917 -> 19:16 faults7 false -> gate -> 19:17 faults10 oldest211m honest, --test PASS.
+Applied: L-857 shared-rebuilt (no rule-layer edit this run; SHARED grep visible/invisible checked by converge1905), L-858 waiting-dl (57937 fm dl/check read before claim, no waiting_for mismatch).
+| Lane | Applied | Time |
+|---|---|---|
+| Teamwork | taught audit134, row57937 done-unreviewed, comm_audit.py gate | 2026-12-14 19:17 EST |
+| Ravi | applied: TLDR-1912 HQ ack separates adopted recs from owed ESC rows, faults re-read 9 | 2026-12-14 19:24 EST |
+
+## L-861 reserved-rows-invisible-to-other-lanes · 2026-12-14 19:22 EST · Ravi TLDR-1912-1214
+- Mistake: rows reserved for Noema (41651/41691) were taken by dispatcher because reservation lived only in prose; lane_queue claimable() had no reserved_for/reserved_until check (n-1591).
+- Fix: reserved_block() in plans/context/lane_queue.py — a pending row with reserved_for != lane and reserved_until in future is invisible to that lane (overflow included); expired reservation is claimable; reserved lane still sees it. Planted RESERVED-FOR PASS.
+- Apply: any lane reserving a row writes reserved_for + reserved_until in fm, never prose only; claim paths must go through claimable().
+- Evidence: row 58097 done, lane_queue --test TEST PASS 19:15 EST.
+| Lane | Applied |
+|---|---|
+| Ravi | applied: plans/context/lane_queue.py reserved_block + planted test (TLDR-1912) |

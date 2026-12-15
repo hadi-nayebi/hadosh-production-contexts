@@ -1197,3 +1197,21 @@ Check: backlog<30 + ESC-unclaimed0 by03:30 EST; gate34867 claimed by03:45; noema
 - BRIEF 47237B/65 unchanged. L-852 taught stamp L-852; L-850/851 applied (proposal-only, claimable-only rows).
 - Fix check audit131: NOT (41451.. auto-claim only, faults11; 56225 eff-yes).
 - Check: faults<=5 + addressee acks by19:00; 56606/41451 real claim by18:45; 56733 verdict.
+
+## Audit133 · 2026-12-14 18:50 EST
+- 🔨 57890 GATE-CHANNEL-LOADER-1827 done-unreviewed (comm_audit.py check_loaders/--check-loaders, planted legacy refused, --test PASS) + lane_queue.py GATE-SHARED-TOOL-STALE-1843/GATE-FROZEN-META-1843: teamwork queue 0->2 claimable (57890/57937 were stale-flagged vs unrelated done rows on comm_audit.py/HQ.json), learning 57702 visible (beat B047 froze GATE meta row; learning-1846). queue claimed1/finished1/left1 (57937).
+- Lanes claimable/done1h 18:48: context0/5 learning3/6 reviews1/1 noema57/1 teamwork2/2 dispatcher29/13 main11/3. Noema FLOOD, context STARVE; dispatcher head lacks 56606 dl19:00 (M-04).
+- Comms open23 faults11 oldest182m dash-flag-1544-3/dash-promo-1544; addressee-ack lag unchanged (bystander ack cannot close alarm). Cause fixed this run: queue-invisible starve rows, not ack.
+- Noema n-1592 answered r-648 18:40; done1h=1 (stats), json_writes unproven local, takeover on. Brief to main: claimable head B072-PICTURE-NODES/51965/3285 (lane_queue noema 18:49) + film question U7 picture-nodes weakest landing.
+- Fix check audit132: faults<=5 NOT (11), addressee acks by19:00 pending, 56733 done eff-yes (dispatcher-1832) EFFECTIVE, 56606/41451 real claim NOT (56606 pending unclaimed dl19:00, 41491/41531/41571 dispatcher-auto past dl).
+- BRIEF 47237B unchanged. L-856 taught, stamp L-855 (L-853/854/855 applied: live-channel, prose!=geometry check, job-size atomic).
+- Check: 57890 verdict + 57937 claimed/done by19:30; 56606 claimed_by real worker by19:00; 57048/57702 claimed by19:15/19:30; comm faults<=5 next run.
+
+## Audit134 · 2026-12-14 19:17 EST
+- 🔨 57937 ACK-OLDEST-HQ-1827 done-unreviewed: acked 5 already-done exact-id (teamwork-ack-20261214-1917: r-git-161926/162305, liaison-esc-1620/1643/1816, evidence n-1577/1578 r-636/637/644/645) + GATE-COMM-OWED-CITE-1917 comm_audit.py citation_only_owed planted --test PASS. comm open17 faults13 oldest209m -> open14 faults10 oldest211m honest (interim 7 was owed-cite false close of reviews-orch-1747/reviews-1818). queue claimed1/finished1/left0.
+- Lanes claimable/done1h 19:13: context0/8 learning3/4 reviews1/0 noema56/1 teamwork1/4 dispatcher30/15 main11/6. Noema FLOOD, context STARVE; ESC-UNCLAIMED12 dry (20595 dl19:15 pending, 41451..41571 dl19:30).
+- 💬 one-way teamwork/liaison/reviews/dashboard/tldr->main; cause addressee-ack + adoption lag (reviews-rec-1543 197m, orch-1747 90m); gate row58786 GATE-COMM-MINTACKS-CONSUMER-1917 learning dl20:00 (mint_ack_rows no consumer, 0 ESC-ALARM rows).
+- Noema n-1593..n-1596 read; done1h=1 takeover on; brief to main teamwork-20261214-1918 (B072 head, 20595 dl passed, film question).
+- BRIEF 47237B/65 unchanged. L-860 taught stamp L-860 (L-857/858 applied; L-859 learning tie-only noted).
+- Fix check audit133: 57890 done EFFECTIVE, 56606 done EFFECTIVE, 57937 done this run, faults<=5 NOT (10).
+- Check: faults<=5 + addressee acks (context dash-flag-1544-3/1644-1, main dash-promo, dispatcher dash-flag-1744-1/-3) by19:45; 58786 claimed by20:00; 41451..41571 real claim by19:30.

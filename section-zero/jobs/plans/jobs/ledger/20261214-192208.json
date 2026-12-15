@@ -1,0 +1,611 @@
+[
+ {
+  "job_id": "REV-U06-PHONE390-1700",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md",
+   "hq/RAVI_MISTAKES.md",
+   "hq/team_ravi/reviews-20261214-1848__reviews__1848.md",
+   "jobs/ctx/55818.md"
+  ],
+  "lines_added": 132,
+  "lines_removed": 20,
+  "beat_bytes": {},
+  "steps": [
+   "?/pending: REV-1813-1214 target absent iter7",
+   "?/pending: REV-1843 review/redo"
+  ],
+  "stage": "?",
+  "status": "pending",
+  "what": "REV-1843 end-of-run",
+  "enqueued_at": 1797290379.297986
+ },
+ {
+  "job_id": "UPDF-U06-V5-CARRY",
+  "author": "ravi",
+  "files": [
+   "context/B057.md",
+   "jobs/ctx/53008.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "B057.md": [
+    104544,
+    105005
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "pending-redo",
+  "what": "review: effective no",
+  "enqueued_at": 1797289446.4162734
+ },
+ {
+  "job_id": "MANIFESTO-1800-1214",
+  "author": "ravi",
+  "files": [
+   "context/reports/MANIFESTO-1800-1214.md",
+   "hq/LESSONS.md",
+   "jobs/ctx/MANIFESTO-1800-1214.md",
+   "manifesto/20261214-18.md"
+  ],
+  "lines_added": 84,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "MANIFESTO-1800-1214.md": [
+    0,
+    720
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: hourly manifesto 18:00"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW dispatcher effective yes: manifesto grep1, rows 56526/55651 done eff-yes, L-850 heading1, check_all 14 units findings0 exit0, FOCUS stale email-primary claim0",
+  "enqueued_at": 1797289527.222064
+ },
+ {
+  "job_id": "U06-SLOT-V2-1456",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-06/slot_v2/CRITIQUE.md",
+   "context/units/unit-06/slot_v2/iter8_draft/CRITIQUE.md",
+   "context/units/unit-06/slot_v2/iter8_draft/slot_v2_iter7_backup.py",
+   "context/units/unit-06/slot_v2/iter8_draft/slot_v2_iter8_draft.py",
+   "context/units/unit-06/slot_v2/slot_v2.py",
+   "hq/team_ravi/slot-iter8-20261214-1823__slot-iter8__1823.md",
+   "jobs/ctx/54496.md",
+   "jobs/ctx/57135.md",
+   "jobs/ctx/57175.md",
+   "jobs/ctx/57215.md",
+   "jobs/ctx/57255.md",
+   "jobs/ctx/57295.md",
+   "jobs/ctx/57335.md",
+   "jobs/ctx/57375.md",
+   "jobs/ctx/57415.md"
+  ],
+  "lines_added": 1688,
+  "lines_removed": 56,
+  "beat_bytes": {
+   "CRITIQUE.md": [
+    0,
+    1453
+   ]
+  },
+  "steps": [
+   "?/pending: slot v2 iteration 7: smoked glass, right third, one-size words; independent review 5/4/5, stalled on framing decision; row back to pending",
+   "?/pending: slot iter8 draft + atomic element rows 57135-57415 (Hadi 18:19)"
+  ],
+  "stage": "?",
+  "status": "pending",
+  "what": "TLDR-1827 review/parent-hold (see row)",
+  "enqueued_at": 1797289810.4844427
+ },
+ {
+  "job_id": "CTXREV-1813-1214",
+  "author": "ravi",
+  "files": [
+   "context/B060.md",
+   "context/CTX_RUN.md",
+   "context/lane_queue.py",
+   "context/reports/CTXREV-1813-1214.md",
+   "context/reports/GATE-APPLY-PRIORITY-1816.md",
+   "context/reports/REF-RECOUNT-U06-1813.md",
+   "hq/LESSONS.md",
+   "hq/team_ravi/context-20261214-1821__context__1821.md",
+   "jobs/ctx/53088.md",
+   "jobs/ctx/56773.md",
+   "jobs/ctx/56820.md",
+   "jobs/ctx/57095.md"
+  ],
+  "lines_added": 210,
+  "lines_removed": 13,
+  "beat_bytes": {
+   "B060.md": [
+    111850,
+    112661
+   ],
+   "CTX_RUN.md": [
+    63694,
+    66791
+   ],
+   "CTXREV-1813-1214.md": [
+    0,
+    600
+   ],
+   "GATE-APPLY-PRIORITY-1816.md": [
+    0,
+    289
+   ],
+   "REF-RECOUNT-U06-1813.md": [
+    0,
+    560
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: queue0 cross-read: lane_queue test PASS, REF-U06 v5 recount, U6 choreography/carry source"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW effective yes: 56820 test PASS, REF-U06 counts exact, 53088 gated, L-848..853 stamp, ledger 2+1",
+  "enqueued_at": 1797290602.0504408
+ },
+ {
+  "job_id": "FILM-U04-B047-BRACKET",
+  "author": "ravi",
+  "files": [
+   "context/reports/FILM-U04-B047-BRACKET.md",
+   "jobs/ctx/37917.md"
+  ],
+  "lines_added": 72,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "FILM-U04-B047-BRACKET.md": [
+    0,
+    1543
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: B047 bracket ] clear of houseboat, trial-3 tip above subtitle; stage enqueue 1797290759037 spool 4e354d1e != base 990b7140; validate 0"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "TLDR-1827 independent review verdict (see row)",
+  "enqueued_at": 1797290806.4710126
+ },
+ {
+  "job_id": "FILM-U02-B009-CAMERA-P1",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-02/VERIFY.md",
+   "jobs/ctx/45940.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "VERIFY.md": [
+    19099,
+    20957
+   ]
+  },
+  "steps": [
+   "?/pending: B009 P1 re-render DIFF confirmed, blocker named, pending"
+  ],
+  "stage": "?",
+  "status": "pending",
+  "what": "B009 P1 diagnosis: panel = uniform x1.13 scale of staging frame, layer desync refuted, camera-clock advances overshoot, P1 stays DIFF pending panel recapture or camera redesign",
+  "enqueued_at": 1797290869.6684854
+ },
+ {
+  "job_id": "FILM-U04-B047-BRACKET-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/FILM-U04-B047-BRACKET-R.md",
+   "jobs/ctx/57455.md"
+  ],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "FILM-U04-B047-BRACKET-R.md": [
+    0,
+    1648
+   ]
+  },
+  "steps": [
+   "?/pending: redo minted TLDR-1827 real geometry + P17 frame dl19:15"
+  ],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "B047 bracket+trial-3 compiler geometry asset+box",
+  "enqueued_at": 1797291053.2924938
+ },
+ {
+  "job_id": "REV-BACKLOG-LEARNING-1827",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/57843.md"
+  ],
+  "lines_added": 53,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "?/pending: minted TLDR-1827 starve learning atomic gate"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-1843 review/redo",
+  "enqueued_at": 1797291182.9968417
+ },
+ {
+  "job_id": "ESC-U05BG-UNBLOCK-1748",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/56606.md"
+  ],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "fake auto-claim cleared dl19:00 TLDR-1827",
+  "enqueued_at": 1797291192.753537
+ },
+ {
+  "job_id": "C3-WORDTABLE-FIX-1643",
+  "author": "ravi",
+  "files": [
+   "context/audio/onsets/B009.json",
+   "context/compartments/unit-01.json",
+   "context/reports/C3-WORDTABLE-FIX-1643.md",
+   "jobs/ctx/55604.md"
+  ],
+  "lines_added": 51,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "C3-WORDTABLE-FIX-1643.md": [
+    0,
+    1450
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: row 55604 B009.w15 yacht zero-duration fixed at source: energy onset 5.185 take-local, unit-01 t0 5.4257->5.241 dur 0.1857s, check_all findings 0"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-1843 review",
+  "enqueued_at": 1797291559.813039
+ },
+ {
+  "job_id": "FILM-U05-B049-PRINTS-RECALL",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/41451.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "pending: staging unit-05 base ba882ab9 unavailable locally (head 98f9e6b), no local copy, do not force stale 890128d2/cee7bfa8; P104/P107 owed",
+  "enqueued_at": 1797291783.5911458
+ },
+ {
+  "job_id": "VOID-U05-IMPL",
+  "author": "ravi",
+  "files": [
+   "context/compartment_player.js",
+   "context/reports/VOID-U05-IMPL.md",
+   "context/validate_visual_compartments.py",
+   "jobs/ctx/20595.md",
+   "jobs/ctx/58017.md"
+  ],
+  "lines_added": 110,
+  "lines_removed": 10,
+  "beat_bytes": {
+   "VOID-U05-IMPL.md": [
+    0,
+    1702
+   ]
+  },
+  "steps": [
+   "?/pending: void recipe (JSON decision, not void.png) + row 58017 dispatcher dl19:15 + 20595 unblocked pending"
+  ],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "void background slot asset null state invisible unit05 + generic player/validator",
+  "enqueued_at": 1797291893.3900182
+ },
+ {
+  "job_id": "LIAISON-1848-1214",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_RULINGS_LOG.md",
+   "hq/team_ravi/liaison-20261214-1845__liaison__1845.md",
+   "hq/team_ravi/liaison-20261214-1846__liaison__1846.md",
+   "jobs/ctx/58097.md",
+   "jobs/ctx/58318.md"
+  ],
+  "lines_added": 92,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "liaison brief n-1591 n-1592 gaps, row 58097, bookkeeping",
+  "enqueued_at": 1797292002.501588
+ },
+ {
+  "job_id": "FILM-U04-B048-DOT-LEGIBLE-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/58398.md"
+  ],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "REV-1843 review/redo",
+  "enqueued_at": 1797292125.6105082
+ },
+ {
+  "job_id": "FILM-U05-B052-1-NO-HUB",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/41611.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 24,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-1843 review",
+  "enqueued_at": 1797292150.9093454
+ },
+ {
+  "job_id": "ESC-RESERVE-FOR-1848",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/58097.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "review: effective yes",
+  "enqueued_at": 1797293845.7434335
+ },
+ {
+  "job_id": "LIAISON-1916-1214",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_RULINGS_LOG.md",
+   "hq/team_ravi/liaison-20261214-1916__liaison__1916.md",
+   "hq/team_ravi/liaison-20261214-1917__liaison__1917.md",
+   "jobs/ctx/58699.md",
+   "jobs/ctx/58739.md"
+  ],
+  "lines_added": 60,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "liaison 1913 sweep brief n-1593..1598 row58699",
+  "enqueued_at": 1797293864.7294044
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-181611.json",
+   "jobs/ledger/stage-20261214-182105.json",
+   "jobs/ledger/stage-20261214-182612.json",
+   "jobs/ledger/stage-20261214-183604.json",
+   "jobs/ledger/stage-20261214-184107.json",
+   "jobs/ledger/stage-20261214-190604.json"
+  ],
+  "lines_added": 85,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "sync/done: staging batch 6738000 ledger (1 jobs)",
+   "sync/done: staging batch e046808 ledger (1 jobs)",
+   "sync/done: staging batch fc93fa6 ledger (1 jobs)",
+   "sync/done: staging batch 8ee34d1 ledger (1 jobs)",
+   "sync/done: staging batch 98f9e6b ledger (1 jobs)"
+  ],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch dbebb84 ledger (1 jobs)",
+  "enqueued_at": 1797290171.2101212
+ },
+ {
+  "job_id": "LIAISON-1816-1214",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_RULINGS_LOG.md",
+   "jobs/ctx/56907.md"
+  ],
+  "lines_added": 13,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison brief n-1588+n-1590, bookkeeping n-1586..1590",
+  "enqueued_at": 1797290246.531274
+ },
+ {
+  "job_id": "FILM-U04-PICTURE-B040-B042-R",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/57001.md"
+  ],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "REV-1813-1214 review/redo",
+  "enqueued_at": 1797290354.4346676
+ },
+ {
+  "job_id": "FILM-U05-B056-SECOND-PRINT",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/41731.md"
+  ],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "blocked pending: staging unit-05 moved to b1ff0bd with no local copy, B055 conflicted, P141 edit prepared+validated in work/41731-root (row 41731)",
+  "enqueued_at": 1797290432.9985836
+ },
+ {
+  "job_id": "C3-ROOT-CLAUSE4-1713",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/56265.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "blocked re-measure 18:22 EST: candidate clause4 clean, core/check_all/scene_load exit0, staging root cannot land - U03 52807 identity ruling owed, duration -21.9263s, staging unit-02/03 absent; flipped pending",
+  "enqueued_at": 1797290593.8198042
+ },
+ {
+  "job_id": "GATE-APPLY-PRIORITY-1816",
+  "author": "ravi",
+  "files": [
+   "context/reports/GATE-APPLY-PRIORITY-1816.md",
+   "jobs/ctx/56820.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW row 56820 effective yes: lane_queue --test APPLY-PRIORITY PASS, UPDF-FIX<UPDF-APPLY<UALT<GAP keys verified",
+  "enqueued_at": 1797290881.536581
+ },
+ {
+  "job_id": "SYNC-MERGE-1922",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/2400.md",
+   "jobs/ctx/3279.md",
+   "jobs/ctx/37877.md",
+   "jobs/ctx/37957.md",
+   "jobs/ctx/41491.md",
+   "jobs/ctx/41531.md",
+   "jobs/ctx/41571.md",
+   "jobs/ctx/41691.md",
+   "jobs/ctx/52807.md",
+   "jobs/ctx/53729.md",
+   "jobs/ctx/55564.md"
+  ],
+  "lines_added": 231,
+  "lines_removed": 32,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 11 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1922",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "context/B095.md",
+   "context/B098.md",
+   "context/COMPLETENESS.json",
+   "context/comm_audit.py",
+   "context/consolidation_check.py",
+   "context/transcript_check.py",
+   "context/units/unit-02/consolidation_v5.json",
+   "context/units/unit-05/consolidation_v7.json",
+   "context/units/unit-06/slot_v2/elements/CAMERA/CRITIQUE.md",
+   "context/units/unit-06/slot_v2/elements/PALETTE/CRITIQUE.md",
+   "context/units/unit-08/VISUAL_NARRATION_v2.md",
+   "context/units/unit-11/VISUAL_NARRATION_v2.md",
+   "context/units/unit-12/REF.md",
+   "hq/CORE_RULES.md",
+   "hq/LANES.md",
+   "hq/SHARED_INSTRUCTIONS.md",
+   "hq/STRATEGY.json",
+   "hq/TEAMWORK_AUDIT.md",
+   "hq/team_ravi/README.md",
+   "hq/team_ravi/context-20261214-1849__context__1849.md",
+   "hq/team_ravi/context-20261214-1918__context__1918.md",
+   "hq/team_ravi/converge-20261214-1837__converge__1837.md",
+   "hq/team_ravi/converge-20261214-1907__converge__1907.md",
+   "hq/team_ravi/dashboard-20261214-1845__dashboard__1845.md",
+   "hq/team_ravi/dispatcher-20261214-1832__dispatcher__1832.md",
+   "hq/team_ravi/learning-20261214-1846__learning__1846.md",
+   "hq/team_ravi/learning-20261214-1918__learning__1918.md",
+   "hq/team_ravi/manifesto-20261214-1902-2__manifesto__1902.md",
+   "hq/team_ravi/manifesto-20261214-1902__manifesto__1902.md",
+   "hq/team_ravi/reviews-20261214-1919-2__reviews__1919.md",
+   "hq/team_ravi/reviews-20261214-1919__reviews__1919.md",
+   "hq/team_ravi/teamwork-20261214-1850-2__teamwork__1850.md",
+   "hq/team_ravi/teamwork-20261214-1850__teamwork__1850.md",
+   "hq/team_ravi/teamwork-20261214-1918-2__teamwork__1918.md",
+   "hq/team_ravi/teamwork-20261214-1918__teamwork__1918.md",
+   "hq/team_ravi/tldr-20261214-1822-2__tldr__1822.md",
+   "hq/team_ravi/tldr-20261214-1822__tldr__1822.md",
+   "hq/team_ravi/tldr-20261214-1836__tldr__1836.md",
+   "hq/team_ravi/tldr-20261214-1837__tldr__1837.md",
+   "hq/team_ravi/tldr-20261214-1855__tldr__1855.md",
+   "hq/team_ravi/tldr-20261214-1856__tldr__1856.md",
+   "hq/team_ravi/tldr-20261214-1907__tldr__1907.md",
+   "hq/team_ravi/tldr-20261214-1908__tldr__1908.md",
+   "knowledge/UPTAKE.md"
+  ],
+  "lines_added": 1723,
+  "lines_removed": 305,
+  "beat_bytes": {
+   "B095.md": [
+    115658,
+    115658
+   ],
+   "B098.md": [
+    15836,
+    15836
+   ],
+   "CRITIQUE.md": [
+    0,
+    3239
+   ],
+   "VISUAL_NARRATION_v2.md": [
+    0,
+    20473
+   ],
+   "REF.md": [
+    9279,
+    9320
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 45 drifted text files"
+ }
+]

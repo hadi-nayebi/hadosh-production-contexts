@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "FILM-U04-B048-DOT-LEGIBLE",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "LAYER/done-unreviewed: B048 screen dot legible 16.2:1, >=28px master, push continuous into B049",
+  "files": [
+   "system/scenes/section-zero/unit-04.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "8ee34d12fc499425f760242b56dbfa527b04030f"
+ }
+]

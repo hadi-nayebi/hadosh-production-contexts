@@ -483,7 +483,10 @@ def check_beat_visual(u, b, vis, registry, carry_ok, ctx, label, R, resolved):
     if isinstance(bg, dict):
         if not bg.get('src'):
             ctx.E.append(f'{where}.background: no src')
-        if bg.get('asset') not in registry:
+        if bg.get('asset') is None:
+            if bg.get('state') != 'invisible':
+                ctx.E.append(f'{where}.background: asset null needs state invisible (void)')
+        elif bg.get('asset') not in registry:
             ctx.E.append(f'{where}.background: unknown asset id {bg.get("asset")!r}')
     # camera
     cam = vis.get('camera')
@@ -541,6 +544,18 @@ def check_beat_visual(u, b, vis, registry, carry_ok, ctx, label, R, resolved):
             check_expr(l['at'], A, ctx, f'{lw}.at')
         if role in ('element', 'motion') and not l.get('why'):
             ctx.W.append(f'{lw}: no "why" (choreography rationale)')
+        # GATE-PROSE-GEOMETRY-1827 (row 57702; 37917 eff-no): a numeric geometry
+        # claim (box [x,y,w,h], coord pair, named edge + px) that lives ONLY in
+        # why prose moves nothing -- the compiler reads geometry fields, not
+        # prose. Refuse unless the layer carries a real geometry field.
+        _why = str(l.get('why') or '')
+        _geo_claim = re.search(r'\bbox\s*\[\s*\d+\s*,\s*\d+\s*,\s*\d+\s*,\s*\d+\s*\]'
+                               r'|\(\s*\d{3,}\s*,\s*\d{3,}\s*\)'
+                               r'|\b(?:right|left|top|bottom) edge\s*(?:<=|>=|=|at)?\s*\d+', _why, re.I)
+        _geo_fields = ('geometry', 'box', 'rect', 'position', 'pos', 'coords', 'xy', 'frame')
+        if _geo_claim and not any(isinstance(l.get(k), (dict, list)) and l.get(k) for k in _geo_fields):
+            ctx.E.append(f'{lw}: geometry claim {_geo_claim.group(0)!r} only in why prose, no '
+                         f'geometry field {list(_geo_fields)} -- prose moves nothing (37917)')
     # resolve the timing chain of this beat (refs, cycles, termination, in-beat)
     resolved[label] = resolve_beat(R, bid, vis, ctx, where)
     # choreography metadata
@@ -781,9 +796,12 @@ def validate(doc, beat_audio=None, global_assets=None, stds=None, take_root=None
                     else:
                         check_expr(s['at'], audio.get(b['id']), ctx, f'{sw}.at')
                     scan_abs(s, sw, ctx)
-            if ctx.unit_bg is not None and isinstance(ctx.unit_bg, dict) \
-                    and ctx.unit_bg.get('asset') not in registry:
-                ctx.E.append(f'{uw}.visual.background: unknown asset id {ctx.unit_bg.get("asset")!r}')
+            if ctx.unit_bg is not None and isinstance(ctx.unit_bg, dict):
+                if ctx.unit_bg.get('asset') is None:
+                    if ctx.unit_bg.get('state') != 'invisible':
+                        ctx.E.append(f'{uw}.visual.background: asset null needs state invisible (void)')
+                elif ctx.unit_bg.get('asset') not in registry:
+                    ctx.E.append(f'{uw}.visual.background: unknown asset id {ctx.unit_bg.get("asset")!r}')
         for aid, a in (uv.get('assets') or {}).items():
             if not a.get('path') or not a.get('sha256'):
                 ctx.E.append(f'{uw}.visual.assets.{aid}: needs path + sha256 (measured, never typed)')
@@ -1186,6 +1204,9 @@ PLANTS = [
     plant('more than one unit in a unit file', lambda d: d.update(units=[d.pop('unit')])),
     plant('sfx with unknown asset', lambda d: bt(d, 0)['sfx'][0].update(asset='sfx-boom')),
     plant('sfx in film seconds', lambda d: bt(d, 0)['sfx'][0].update(at=341.2)),
+    plant('geometry claim only in why prose, no geometry field (37917 bracket)',
+          lambda d: b(d, 1)['layers'][0].update(
+              why="bracket box [196,546,354,46] right edge 550 clears houseboat 568")),
     # ---- compartments/3 root = video level
     rplant('root: unit included twice (U04 inline + unit-04.json)', lambda d: d['video']['units'].insert(
         0, {"id": "unit-04", "include": "section-zero/b036-040.json"})),
@@ -1233,6 +1254,14 @@ def selftest():
     print(f'{"PASSED " if std_ok else "FAILED "} one standard edit re-times its events: pulse-canoe.peak '
           f'{r.get("pulse-canoe.peak")} -> {p3}')
     ok &= std_ok
+    d4 = good_doc()
+    b(d4, 1)['layers'][0].update(
+        why="bracket box [196,546,354,46] right edge 550 clears houseboat 568",
+        geometry={"box": [196, 546, 354, 46]})
+    e4, _, _ = validate(d4, **kw)
+    geo_ok = not e4
+    print(f'{"PASSED " if geo_ok else "FAILED "} geometry field + why claim passes: {e4[:2]}')
+    ok &= geo_ok
     refused = 0
     for name, d, pk in PLANTS:
         e, _ = validate(d, stds=TEST_STDS, take_root='/nonexistent', **pk)
@@ -1245,7 +1274,7 @@ def selftest():
 
 
 def main(argv):
-    if not argv or argv[0] == '--selftest':
+    if not argv or argv[0] in ('--selftest', '--test'):
         return selftest()
     if argv[0] == '--root':
         root = json.load(open(argv[1]))

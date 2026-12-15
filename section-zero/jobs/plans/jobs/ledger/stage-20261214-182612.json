@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "FILM-U04-B047-BRACKET",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "FILM-U04-B047-BRACKET/done-unreviewed: B047 bracket ] clear of houseboat, trial-3 tip above subtitle (approved P17)",
+  "files": [
+   "system/scenes/section-zero/unit-04.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "fc93fa6469e4d464be01a18558301003c129cd50"
+ }
+]

@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "LAYER-B067-2R2",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "execute/ready: row 55564 enlarge b067-question-stub for 390px legibility (tip 0.62x mat-tip, core 6.5px, dash 18/10)",
+  "files": [
+   "system/scenes/section-zero/b066-071.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "dbebb8455847ca355e6222109a0fdc409ef796a2"
+ }
+]

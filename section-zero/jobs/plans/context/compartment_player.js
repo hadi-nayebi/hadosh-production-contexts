@@ -188,8 +188,9 @@ function compartmentsToScene(doc, standardsTable, loadUnit) {
       const bg = (beat.visual || {}).background || (unit.visual || {}).background;
       const b0 = R.open + R.beats[beat.id].open;
       const b1 = bi + 1 < all.length ? R.open + R.beats[all[bi + 1].id].open : R.open + R.duration;
-      if (bg && bg.asset && seg && seg.asset === bg.asset && Math.abs(seg.time[1] - b0) < 1e-9) seg.time[1] = b1;
-      else { flush(); if (bg && bg.asset) seg = { id: unit.id + ':background', type: 'image', asset: bg.asset, time: [b0, b1] }; }
+      const bgVisible = bg && bg.asset && bg.state !== 'invisible';
+      if (bgVisible && seg && seg.asset === bg.asset && Math.abs(seg.time[1] - b0) < 1e-9) seg.time[1] = b1;
+      else { flush(); if (bgVisible) seg = { id: unit.id + ':background', type: 'image', asset: bg.asset, time: [b0, b1] }; }
     });
     flush();
     const layerNode = (l, bid) => {

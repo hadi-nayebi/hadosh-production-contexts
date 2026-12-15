@@ -2,6 +2,8 @@
 
 **Model.** Main chats (Ravi, Noema) talk, mint pending atomic rows (target_file + claim_path + `lane:`), allocate and monitor. Side-chat crons **consume** their lane's queue every run, at their own rate, before any self-invented work. Jobs are never killed on arbitrary time limits: overrun → raise the lease/timeout (CORE R12). Main-chat workers are only for Ravi's own investigations.
 
+**Job size (Hadi 2026-12-14 18:30).** An atomic job is about 10 minutes or less of work, categorical: one element / one decision / one operation (change a colour palette, add an element, a JSON edit, make an image and place it). Size is chosen intuitively and intentionally per row — avoid both micro-splits and multi-element whole-object redo passes. A row that bundles several categories is split; micro-rows that only make sense together are merged, with the reason written in the superseded row. Design/build work follows this too: one element per job, each with target file, done-check and independent score; a combined render is only the checkpoint.
+
 **Queue tool.** `python3 plans/context/lane_queue.py <lane>` = claimable rows (pending, lane matches, not held, target_file present), lowest tier then oldest. `--stats` = per-lane pending / claimable / held / claimed / done last hour. `--test` = planted test. Rows without `lane:` fall back to the family map in the tool.
 
 **Held rows.** `waiting_for` naming a real input (SOURCE: Hadi PDF stamp/story; STRUCTURAL: schema/beat windows; a predecessor row the job consumes) or status parked are laned but never claimable until that input exists. AUDIO-BASE-100 and Hadi ear checks are NOT holds (Hadi 2026-12-14 13:04/13:13): audio defects = parallel atomic fix rows; ear = FINAL-RUN (plans/context/reports/EAR-FINAL.md). A hold that only mirrors build order is coincidental and released.
@@ -63,3 +65,7 @@ Every reviewer (Reviews lane, Learning, Teamwork, dispatcher review slots, their
 - Inside Ravi's team = git mailbox plans/hq/team_ravi/ (README there): every lane cron above ends its run by posting ONE end-of-run message there inside its final jobcommit (`needs_main: yes` only for Hadi decisions, live pushes, Noema items needing a lead answer). Noema's lanes use her own inbox_* folders.
 - Cross-team git = the lead channel above (inbox_ravi Ravi→Noema, inbox_noema Noema→Ravi). HQ.json / Drive HQ = legacy archive; no lane reads it as a primary channel.
 - Liaison cron sz-noema-liaison (Hadi 16:35, CORE_RULES § LIAISON-LOCAL) = 30-min local helper: sweeps team_ravi + Noema's git answers in inbox_noema + any Noema email (read only) + noema-msg rows, writes evidence briefs for Ravi-main in team_ravi/ + HQ liaison-escalation, does the bookkeeping main decided. NEVER emails Noema or sends lead-to-lead; Ravi-main owns all lead writing to her (git inbox_ravi).
+
+## PREFIX PROTOCOL (Hadi 2026-12-14 19:05, CORE_RULES § PREFIX-PROTOCOL)
+- Each lane's delivered report opens `[TLDR · <Lane>]` (Context, Learning, Reviews, Dashboard, Teamwork, Storage) and the lane agent adds `[<Lane> → TLDR]` (what it did because of it) in the same message.
+- Ravi-main wakes/steers a lane by direct side-chat message opening `[SUPERVISOR · Ravi]`; the lane answers there opening `[<Lane> → SUPERVISOR]` and records anything durable in team_ravi/.
