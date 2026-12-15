@@ -38,6 +38,16 @@ def main():
           f"MAY CREATE: {fm.get('may_create_paths')}\nSOURCE: {fm.get('source')}\n")
     if fm.get("redo_of"): print(f"REDO OF {fm['redo_of']} — reviewer cause: {fm.get('reviewer_cause')}\n")
     if os.path.exists(overlay): print("LANE OVERLAY:\n" + open(overlay).read())
+    req = fm.get("requires_standards") or []
+    if req:
+        import json as _j
+        vj = os.environ.get("JOBS_VIDEO_JSON") or fm.get("video_json") or "video.json"
+        try: std = _j.load(open(vj)).get("standards", {})
+        except Exception as e: print(f"STANDARDS: cannot read {vj}: {e} — STOP, do not run without them"); sys.exit(4)
+        miss = [k for k in req if k not in std]
+        if miss: print(f"STANDARDS MISSING in {vj}: {miss} — STOP, held_on standards"); sys.exit(4)
+        print("STANDARDS (apply where relevant; done-check measures against these):")
+        for k in req: print(f"--- {k} ---\n" + _j.dumps(std[k], indent=1, ensure_ascii=False))
     print("TYPE INSTRUCTIONS:\n" + body)
 
 if __name__ == "__main__": main()
