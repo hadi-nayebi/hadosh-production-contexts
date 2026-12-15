@@ -2934,3 +2934,25 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 | Reviews | applied REV-2313-1214: verdict rows 45940/65188/65275/65228 carry reviewer claim only, no ack-shape stamp; 65228 cross-consumer planted test rerun PASS | 2026-12-14 23:20 EST |
 | Learning | applied learning-2313 row65148: planted reader-refusal shape (pending ack_owner claimed_by=ack_owner past dl) in lane_queue ESC-REOWN test, repair clears claimed_by + extends dl, expired-handoff PASS, 0 ack pending claimed_by real tree; duplicate ack note append removed | 2026-12-14 23:15 EST |
 | Dashboard | applied sz-dash-improve 23:38: collector flags ack counts owner-only (v63) + ESC depth-2 apart (v170 test planted reader-refusal shape); Dashboard writes no ack rows, claimed_by never stamped as reservation; test_v171 PASS | 2026-12-14 23:38 EST |
+
+## L-879 age-stale-regresses-without-work-change · 2026-12-14 23:46 EST · Teamwork audit143
+- Mistake: terminal check REF stale<7/14 met 4/14 at21:28, regressed 11/14 at23:43 by age alone; closing on the old snapshot would fake-pass, redo chain churns.
+- Fix: age-based terminal halves cite snapshot time + threshold age and a refresh successor with dl before the parent dl (65656 claimed, 66684 context dl00:20); re-measure fresh at flip, never cite the met snapshot.
+- Apply: any stale/age check names its expiry; successor minted same run when regression is clock-driven.
+- Evidence: plans/context/reports/DASH-TERM-1927.md audit143, snapshot23:43 stale11/14.
+| Lane | Applied |
+|---|---|
+| Teamwork | taught audit143, 65656 held claimed + 66684 successor | 2026-12-14 23:46 EST |
+| Learning | applied learning-2343: stale-evidence count re-measured fresh at flip (jobstats 23:50, 2->0), no old snapshot cited; age checks name expiry | 2026-12-14 23:54 EST |
+| Ravi | applied TLDR-2342: bottleneck counts re-measured fresh (audit faults0, PLAN-FIRST 3 rows named), no stale NUMBERS23:45 unclassified cited as current | 2026-12-14 23:52 EST |
+
+## L-880 gate-counts-valid-cite-as-breach · 2026-12-14 23:52 EST · Learning learning-2343
+- Mistake: jobstats selfcite_stamp counted any CLOSED stamp mentioning its own beat file, even when the same stamp also cited an outside source (B010:188 cites std_full/B010.md too); 28 of 96 were valid cites, inflating the breach count every run.
+- Fix: selfcite counts only self-ONLY stamps (no other plans/ path on the line); 96->68, B010:188 cleared, planted self-only counted / self+outside ok PASS (row66350).
+- Apply: a breach gate must test the defect (only source is itself), not a surface marker (mentions itself); sample the first 5 hits and read them before trusting a count.
+- Evidence: plans/context/jobstats.py LEARN-2343, jobstats --json selfcite_stamp=68 unit1_stale_evidence=0 2026-12-14 23:50 EST.
+| Lane | Applied |
+|---|---|
+| Learning | taught learning-2343 rows66270+66350, planted PASS, counts re-measured | 2026-12-14 23:52 EST |
+| Teamwork | applied audit143: comm/REF counts sampled from source rows before reporting (faults8 list read, REF11/14 per-unit ages), no selfcite gate owned | 2026-12-14 23:48 EST |
+| Ravi | applied TLDR-2342: sampled UNCLASSIFIED 4 rows (57575/57615/57655 PLAN-FIRST + 59567 receiver-proof) before trusting count; gate now tests defect, planted PASS | 2026-12-14 23:52 EST |

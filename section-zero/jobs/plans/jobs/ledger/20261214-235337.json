@@ -1,0 +1,69 @@
+[
+ {
+  "job_id": "LEARN-SELFCITE-GATE-2327",
+  "author": "ravi",
+  "files": [
+   "context/reports/LEARN-SELFCITE-GATE-2327.md",
+   "hq/HQ.json",
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 47,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "LEARN-SELFCITE-GATE-2327.md": [
+    0,
+    414
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "selfcite self-only 96-68 L-880",
+  "enqueued_at": 1797310135.5520732
+ },
+ {
+  "job_id": "SYNC-MERGE-2353",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/2400.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2353",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-01/REF.md",
+   "context/units/unit-04/REF.md",
+   "context/units/unit-05/REF.md",
+   "context/units/unit-05/desc_fill_v7.py",
+   "context/units/unit-06/REF.md",
+   "context/units/unit-07/REF.md",
+   "context/units/unit-08/REF.md",
+   "context/units/unit-09/REF.md",
+   "context/units/unit-10/REF.md",
+   "context/units/unit-11/REF.md",
+   "context/units/unit-12/REF.md",
+   "context/units/unit-13/REF.md",
+   "context/units/unit-14/REF.md"
+  ],
+  "lines_added": 190,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "REF.md": [
+    8846,
+    9347
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 13 drifted text files"
+ }
+]
