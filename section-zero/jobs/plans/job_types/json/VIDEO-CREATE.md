@@ -3,7 +3,7 @@ type_id: VIDEO-CREATE
 title: "Create the video root file"
 group: json
 subgroup: containers-A0
-version: 8
+version: 9
 status: draft-for-review
 kind: atomic
 children: []
@@ -90,7 +90,7 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 5. Report + git stamp
 Subject: `<instance_id> create video root`
-Trailers: `Job-Type: VIDEO-CREATE@v8` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: VIDEO-CREATE@v9` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

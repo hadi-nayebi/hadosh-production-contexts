@@ -3,7 +3,7 @@ type_id: UNIT-SCORE
 title: "Score one live unit out of 100, blind, and turn gaps into child jobs"
 group: json
 subgroup: unit-readiness
-version: 6
+version: 7
 status: draft-for-review
 kind: atomic
 children: []
@@ -74,24 +74,24 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 2. Claim guards (1 min): `instance_checks.py not-maker <claimed_by> --unit <unit_id> --json-only`, `instance_checks.py one-open <instance_id> --key scope.video,scope.unit,resolve.sha`, `instance_checks.py sha-match <JSON-CHECK id> --sha <sha>` and `instance_checks.py close <unit_json_instance> --expect-types <unit_json_children>` each exit 0; runtime_s in resolve is 1..180 and player_origin in resolve is a pinned https://<host> origin; any non-zero → release the claim (CANCELLED with the guard output).
 3. Watch the unit once straight through, phone-size, for runtime_s (≤3 min); record player (link on the pinned player_origin carrying <sha> as an exact path segment or exact query value; any other https host, a sha that is only a substring of a longer token, or a sha only in a #fragment refuses), watched_s (at least runtime_s: a shorter watch refuses) and previous_scores in the score file and player/sha/watched_s/result in the note (3 min).
 4. Score each group 0–100 against the PDF and its standards (transcript T*, audio A* such as A2 one take per beat, visual V* such as V2 real 3D, structure S* such as S3); stage is stamp80 or final100, reference is <name>@<sha>; list every stretch below the reference under below_reference; score = rounded mean of the four (equal weights 25), capped at 79 when below_reference is not none or any group is under the per-group floor 70 (a collapsed group cannot hide inside the mean: 100/100/100/20 is 79 with gaps, never 80 with none) (2 min).
-5. Write the gaps (2 min): `gaps: none` only when the score is 80+ and every group is at or above the floor 70, otherwise `gaps: N` and N lines `- <beat or scene id> | <defect, at least 4 distinct words> | [<S/T/A/V id> | H:<feedback file> | P:<page>] | <ATOMIC-TYPE>`; no duplicate (id, fixing type) pair under any citation and no duplicate (id, citation, fixing type) triple (one fixing child per beat/scene and type); every below_reference id gets a gap line; run score_check until exit 0; defect truth is reviewer-judged (the other-team re-watch samples gap lines), the checker proves defect shape only.
+5. Write the gaps (2 min): `gaps: none` only at the stage floor (stamp80: score 80+; final100: score 99+) with every group at or above floor 70, otherwise `gaps: N` and N lines `- <beat or scene id> | <defect, at least 4 distinct words> | [<S/T/A/V id> | H:<feedback file> | P:<page>] | <atomic producing type, never UNIT-SCORE/ops/review/system>`; no duplicate (id, fixing type) pair under any citation and no duplicate (id, citation, fixing type) triple (one fixing child per beat/scene and type); every below_reference id gets a gap line; run score_check until exit 0; defect truth is reviewer-judged (the other-team re-watch samples gap lines), the checker proves defect shape only.
 6. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - The submit commit touches exactly `target_files` plus this instance's own job file; it writes markdown only, so `target_paths` and `may_create_paths` are empty and any JSON in the diff refuses.
-- score_check exit 0 with --runtime-s and --player-origin from resolve: exact sha, enumerated stage, reference <name>@<sha>, player link on the pinned player_origin carrying the sha as an exact path segment or exact query value (substring/fragment refuses), runtime_s <= watched_s <= 180, previous_scores declaration matching the unit dir; four integer subscores; stated weights; score equals the mean capped at 79 by below_reference or any group under floor 70; gaps none only at stamp80 80+ / final100 99+ with every group >= 70, gaps present below that stage floor; every gap id exists, defect at least 4 distinct words, no duplicate (id, fixing type) pair or triple, every citation resolves, every fixing type is atomic and in the catalog
+- score_check exit 0 with --runtime-s and --player-origin from resolve: exact sha, enumerated stage, reference <name>@<sha>, player link on the pinned player_origin carrying the sha as an exact path segment or exact query value (substring/fragment refuses), runtime_s <= watched_s <= 180, previous_scores declaration matching the unit dir; four integer subscores; stated weights; score equals the mean capped at 79 by below_reference or any group under floor 70; gaps none only at stamp80 80+ / final100 99+ with every group >= 70, gaps present below that stage floor; every gap id exists, defect at least 4 distinct words, no duplicate (id, fixing type) pair or triple, every citation resolves, every fixing type is an atomic producing type in the catalog (UNIT-SCORE/ops/review/system refuse), --unit-dir is an existing directory and --pdf exists with pages, unit id set non-empty, standards carry all four groups, below_reference ids distinct, player link has no duplicated sha query or dot-segment path
 - claim guards passed: scorer is not a maker on this unit; one score per video+unit+sha; JSON-CHECK ran on this sha; UNIT-JSON children DONE (close check)
-- hq note passes score_check note cross-check (player/sha/watched_s equal score file) --instance with player, sha, watched_s and a result of at least 3 distinct words
+- hq note passes score_check note cross-check (player/sha/watched_s equal score file; score/stage/gaps in the note bind to the score file or refuse) --instance with player, sha, watched_s and a result of at least 3 distinct words
 - defect truth is reviewer-judged, not checker-proven: the other-team re-watch samples gap lines as well as scoring a group
 
 ## 5. Report + git stamp
 Subject: `<instance_id> unit scored`
-Trailers: `Job-Type: UNIT-SCORE@v6` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: UNIT-SCORE@v7` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.
 - Kill at 20 min from claim: stop, never merge partial work; OPS-QUEUE-REPAIR finds the step and cause, something changes, then reactivate (never unchanged). Killed twice → ESCALATED.
 - Review no → REJECTED, `<id>-R` for a different worker. Second failure → ESCALATED (type vs input).
-- Score 80 or more (no gaps by construction): readiness makes UNIT-STAMP80 claimable.
-- Score below 80: OPS-INSTANCE-CREATE mints one child per gap line with parent_instance = this score; after they land, a new JSON-CHECK and UNIT-SCORE run on the new sha (never a re-score of the same sha).
+- Score with gap lines (below the stage floor): OPS-INSTANCE-CREATE mints one child per gap line with parent_instance = this score; after they land, a new JSON-CHECK and UNIT-SCORE run on the new sha (never a re-score of the same sha).
 - Unit runtime over 180 s or the reference or player_origin not pinned: do not start; HELD naming the missing segment split, reference or player origin.
+- Stage-aware routing: stamp80 score 80+ gaps none -> UNIT-STAMP80 claimable; final100 score 99+ gaps none -> UNIT-FINAL100 claimable; any score with gap lines (stamp80 under 80, final100 80..98 included) mints one child per gap and re-scores after they land — final100 with gaps never routes to a stamp.

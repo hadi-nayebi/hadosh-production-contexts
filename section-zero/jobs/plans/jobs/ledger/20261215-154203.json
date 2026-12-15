@@ -1,0 +1,79 @@
+[
+ {
+  "job_id": "FIX-1538q",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1538q.md",
+   "job_types/_claims/locks/UNIT-JSON.fix.v8.lock",
+   "job_types/_writer/specs_ravi_unitjson_fix4.json",
+   "job_types/json/UNIT-JSON.md",
+   "jobs/ctx/FIX-1538q.md"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 18,
+  "beat_bytes": {
+   "FIX-1538q.md": [
+    0,
+    439
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "UNIT-JSON v9 fix: close refuses empty claimed_by/maker_run and review.by equal to either, review verdict must be accept, beat scope.scene equals beat scene_id, terminal-last by done_at instants, note approval_sha equals unit approval sha (Noema r7+r6 carried); instance_checks selftest 60/60",
+  "enqueued_at": 1797367138.5847304
+ },
+ {
+  "job_id": "FIX-1538x",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1538x.md",
+   "core/jobs/score_check.py",
+   "job_types/_claims/locks/UNIT-SCORE.fix.v6.lock",
+   "job_types/_writer/specs_ravi_unitscore_fix1_r8.json",
+   "job_types/json/UNIT-SCORE.md",
+   "jobs/ctx/FIX-1538x.md"
+  ],
+  "deletes": [],
+  "lines_added": 180,
+  "lines_removed": 15,
+  "beat_bytes": {
+   "FIX-1538x.md": [
+    0,
+    481
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "UNIT-SCORE v7 fix: stage routing, required unit-dir/pdf, producing fix type, note binding (Noema r8)",
+  "enqueued_at": 1797367153.6819713
+ },
+ {
+  "job_id": "FIX-1540x",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1540x.md",
+   "core/jobs/container_checks.py",
+   "job_types/_claims/locks/VIDEO-CREATE.fix.v8.lock",
+   "job_types/_writer/specs_ravi_videocreate_fix1_r7.json",
+   "job_types/json/VIDEO-CREATE.md",
+   "jobs/ctx/FIX-1540x.md"
+  ],
+  "deletes": [],
+  "lines_added": 135,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "FIX-1540x.md": [
+    0,
+    276
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "VIDEO-CREATE v9 fix: video-root refuses _readme, top keys exactly schema/video (Noema r7)",
+  "enqueued_at": 1797367216.3423963
+ }
+]

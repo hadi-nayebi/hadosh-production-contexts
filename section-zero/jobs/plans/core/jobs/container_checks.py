@@ -6,12 +6,12 @@ never a config-listed stand-in, and refuses the planted inputs those reviews ran
 
 Usage (paths relative to cwd; exit 0 ok · 1 finding · 2 usage/unreadable):
   video-root  FILE --standards STD_JSON
-        schema compartments/3; top keys only schema/video(/_readme); /video has exactly units, standards,
+        schema compartments/3; top keys exactly schema/video (_readme refused, VIDEO-CREATE r7); /video has exactly units, standards,
         music; units == [] (a list); music is null; standards == STD_JSON (the four groups transcript,
         audio, visual, structure, each a non-empty list of {id,...}); no schema_version; no beats,
         scenes or stored-time key anywhere in the root.
   unit-empty  FILE --id ID --title TITLE
-        schema compartments/3; top keys schema/unit(/_readme); /unit has exactly id, title, scenes, beats;
+        schema compartments/3; top keys exactly schema/unit; /unit has exactly id, title, scenes, beats;
         id/title equal the instance scope; scenes == [] and beats == []; no music key (music is video level).
   pointer     VIDEO --id ID --include FILE --order LIST [--before BEFORE_VIDEO]
         every /video/units entry is exactly {id, include}; {ID, FILE} present exactly once; no duplicate id
@@ -118,7 +118,7 @@ def walk(x, path=()):
 def video_root(f, std):
     d, s, errs = load(f), load(std), []
     if d.get('schema') != SCHEMA: errs.append(f'schema {d.get("schema")!r} != {SCHEMA}')
-    extra = set(d) - {'schema', 'video', '_readme'}
+    extra = set(d) - {'schema', 'video'}  # VIDEO-CREATE r7: _readme passed a nothing-else root
     if extra: errs.append(f'top-level keys not allowed {sorted(extra)}')
     v = d.get('video')
     if not isinstance(v, dict): return errs + ['no /video object']
@@ -556,6 +556,7 @@ def selftest():
     ok += bad(video_root, J('r4.json', {'schema': SCHEMA, 'video': {'units': [], 'standards': {'junk': 1}, 'music': None}}), std)
     ok += bad(video_root, J('r5.json', {'schema': SCHEMA, 'video': {'units': [], 'standards': 'x', 'music': None}}), std)
     ok += bad(video_root, J('r6.json', {'schema': 'compartments/2', 'video': {'units': [], 'standards': load(std), 'music': None}}), std)
+    ok += bad(video_root, J('r7.json', dict(good_root, _readme='anything at all')), std)  # VIDEO-CREATE r7 plant
     # UNIT-CREATE r1 plants
     gu = J('u.json', {'schema': SCHEMA, 'unit': {'id': 'u-1', 'title': 'One', 'scenes': [], 'beats': []}})
     ok += good(unit_empty, gu, 'u-1', 'One')
