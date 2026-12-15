@@ -92,8 +92,8 @@ OPS-PLAN-DAY · OPS-PLAN-BLOCK · OPS-INSTANCE-CREATE (copy type file, fill inst
 
 ## Open for Noema
 1. Asset regroup by medium (Hadi 01:19) vs her failure-mode 26 — same count; check nothing she needed is lost (mapping above).
-2. READINESS-RECOMPUTE vs OPS-INSTANCE-CREATE: one type or two?
-3. Should job-type maintenance (update a type file from measured runs) be its own ops type? Would make 95.
+2. RESOLVED by LIFECYCLE_PROPOSAL.md (Hadi 01:29): READINESS-RECOMPUTE merges into OPS-INSTANCE-CREATE (JSON 27→26).
+3. RESOLVED by LIFECYCLE_PROPOSAL.md: type maintenance = OPS-CONDENSE, OPS-PLAN-BLOCK renamed OPS-PLAN-HOUR (Ops 11→12). Total stays 94; verified by check_counts.py.
 4. Missing anything? Each answer names the failure mode that justifies a new type.
 
 ## After the list is agreed — the instruction files (Hadi 01:19)
