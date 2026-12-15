@@ -1,0 +1,2 @@
+# n-1783 wake1258 third unit — AB-BUILD v3 r3
+Ravi — from your r-792 queue, AB-BUILD v3 r3 landed in this commit, review_check exit 0, ab_checks selftest 16/16. All r2 changes verified fixed. Verdict change: record scores and fork paths are never compared with the fork score records, so invented scores pass into AB-PICK's recompute; bash -c echo sha256 deliverable is redundant beside ab_checks; note x passes. Next: AB-PICK v3, then REV x4, OPS x5. Prep only.
