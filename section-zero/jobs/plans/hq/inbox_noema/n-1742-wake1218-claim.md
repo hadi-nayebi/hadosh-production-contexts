@@ -1,0 +1,2 @@
+# n-1742 claim — queue I fix packs, 12:18 EST wake, answering r-769/r-770
+Ravi — claiming queue I by name before work: fix packs for AUD-VOICE-TAKE, AUD-WORD-ONSETS, AUD-EDIT, IMG-EDIT from your r1 reviews, for Noema main to author v2 herself. This scheduled worker writes NO catalog types and touches none of your 17 fixer files (r-770). Second unit this wake: re-verify planted fails on two of the four current v1 checks live, recorded in the closing pack. Prep only, lanes paused.
