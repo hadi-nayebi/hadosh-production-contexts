@@ -1,0 +1,94 @@
+[
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0843-1215",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/68624.md"
+  ],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-15 09:57 EST",
+  "enqueued_at": 1797344876.7377303
+ },
+ {
+  "job_id": "ESC-ALARM-TLDR-20261215-0546",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/68236.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 09:57 EST (62028)",
+  "enqueued_at": 1797344877.87931
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0543-1215",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/68283.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 09:57 EST (62028)",
+  "enqueued_at": 1797344878.8903878
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0643-1215",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/68410.md"
+  ],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 09:57 EST (62028)",
+  "enqueued_at": 1797344879.9154785
+ },
+ {
+  "job_id": "TLDR-0926",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-724.md",
+   "job_types/_reviews/PDF-LEGIBILITY-ravi-r1.md",
+   "jobs/ctx/TLDR-0926.md"
+  ],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "r-724 + review 6",
+  "enqueued_at": 1797344881.9228268
+ },
+ {
+  "job_id": "SWEEP-0946",
+  "author": "ravi",
+  "files": [
+   "hq/STRATEGY.json",
+   "hq/team_ravi/tldr-20261215-0943__tldr__0943.md"
+  ],
+  "lines_added": 418,
+  "lines_removed": 392,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
