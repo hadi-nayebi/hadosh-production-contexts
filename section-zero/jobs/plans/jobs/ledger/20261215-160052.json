@@ -1,0 +1,50 @@
+[
+ {
+  "job_id": "FIX-1558g",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1558g.md",
+   "job_types/_claims/locks/OPS-QUEUE-REPAIR.fix.v4.lock",
+   "job_types/_writer/specs_ravi_ops-queue-repair_fix1545w2.json",
+   "job_types/ops/OPS-QUEUE-REPAIR.md",
+   "jobs/ctx/FIX-1558g.md"
+  ],
+  "deletes": [],
+  "lines_added": 100,
+  "lines_removed": 4,
+  "beat_bytes": {
+   "FIX-1558g.md": [
+    0,
+    144
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "OPS-QUEUE-REPAIR v5 owner fix Noema r6",
+  "enqueued_at": 1797368290.5652308
+ },
+ {
+  "job_id": "FIX-1558a",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1558a.md",
+   "hq/INBOX_NOEMA_DUPLICATES_20261215.md",
+   "jobs/ctx/FIX-1558a.md"
+  ],
+  "deletes": [],
+  "lines_added": 112,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "FIX-1558a.md": [
+    0,
+    201
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "inbox_noema duplicate numeric ids: cleanup list for Noema, no renames",
+  "enqueued_at": 1797368377.1582744
+ }
+]
