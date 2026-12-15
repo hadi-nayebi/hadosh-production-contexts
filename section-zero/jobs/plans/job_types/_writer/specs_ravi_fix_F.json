@@ -1,0 +1,243 @@
+[
+ {
+  "id": "AUD-EAR-VERDICT",
+  "title": "Final-run ear check of one beat's audio: keep or swap, never a hold",
+  "group": "asset",
+  "sub": "audio",
+  "kind": "atomic",
+  "children": [],
+  "lane": "reviewer",
+  "tags": [
+   "asset",
+   "audio",
+   "ear",
+   "final-run"
+  ],
+  "ready": "the final run has started for this unit (UNIT-FINAL100 claimed or DONE) AND the beat's take is the one the final capture will use",
+  "nopick": "before the final run (the ear is never a gate earlier); the listener made this take",
+  "inputs": [
+   "the beat's audio take @sha with its duration",
+   "the beat's locked words @sha",
+   "the take maker_run",
+   "audio + transcript standards{}"
+  ],
+  "output": "one verdict file: verdict keep|swap, the timestamp and words of any problem, and for swap the exact one-swap fix type (AUD-VOICE-TAKE or AUD-EDIT); nothing downstream ever waits on it",
+  "est": 10,
+  "review": "the deterministic verdict check passes; a swap is accepted only with a timestamp inside the take, problem words and a named fix type",
+  "fs": "film",
+  "std": [
+   "audio",
+   "transcript"
+  ],
+  "flow": "review",
+  "comp": "beat",
+  "fill": [
+   "scope.beat",
+   "source=[take @sha, locked words @sha, take maker_run, take duration]",
+   "target_files=[<verdict_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "resolve={verdict_file=<unit_dir>/ear/<beat_id>_<take_sha>.md, take_sha, take_duration_s, lead_inbox}"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "<verdict_file>",
+    "check": "bash -c \"f=<verdict_file>; test \\\"\\$(grep -c '^verdict:' \\$f)\\\" = 1 && grep -q '^take_sha: <take_sha>\\$' \\$f && { { grep -q '^verdict: keep\\$' \\$f && ! grep -q '^fix_type:' \\$f; } || { grep -q '^verdict: swap\\$' \\$f && grep -Eq '^fix_type: (AUD-VOICE-TAKE|AUD-EDIT)\\$' \\$f && grep -Eq '^problem: .+' \\$f && t=\\$(sed -n 's/^timestamp_s: //p' \\$f) && awk -v t=\\$t -v d=<take_duration_s> 'BEGIN{exit !(t>=0 && t<=d)}'; }; }\""
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "bash -c \"grep -qw '<instance_id>' plans/hq/<lead_inbox>/<instance_id>-submit.md && grep -qwE 'keep|swap' plans/hq/<lead_inbox>/<instance_id>-submit.md\""
+   }
+  ],
+  "start": "Hadi's ear is never a gate: this runs only at the final run, and any problem is one atomic swap. Listen once at normal speed with the words in front of you.",
+  "context": [
+   "the take and its words",
+   "audio standards (pace, loudness, pronunciation notes)"
+  ],
+  "steps": [
+   "Confirm the claimer is not the take maker; listen once with the words; note any timestamp where it is wrong (5 min).",
+   "Write the verdict: exactly one verdict line; swap adds timestamp_s, problem words and fix type (3 min).",
+   "Non-maker gate: listener claimed_by differs from take maker_run in source; equal refuses at claim (record both in the note)."
+  ],
+  "done": [
+   "exactly one verdict line, keep or swap, naming the take sha",
+   "swap carries timestamp_s inside the take, problem words and one fix type; keep carries no fix_type",
+   "listener is not the take maker; nothing downstream ever waits on this verdict"
+  ],
+  "stamp": "ear verdict",
+  "fail": [
+   "Take missing or not the final one: HELD on that take; never judge a draft take."
+  ],
+  "version": 4
+ },
+ {
+  "id": "SCHEMA-DIAGNOSE",
+  "title": "Name the exact schema gap behind a checker refusal or a missing field",
+  "group": "json",
+  "sub": "schema",
+  "kind": "atomic",
+  "children": [],
+  "lane": "lead",
+  "tags": [
+   "json",
+   "schema",
+   "diagnose"
+  ],
+  "ready": "a concrete symptom exists: a checker refusal, a field a type needs that the schema lacks, or two types disagreeing on one path",
+  "nopick": "no named symptom (speculative schema work); the fix is already diagnosed (that is SCHEMA-CHANGE)",
+  "inputs": [
+   "the symptom verbatim (refusal text / missing path / disagreeing types)",
+   "compartments schema + checker source @sha",
+   "the type files that touch the path"
+  ],
+  "output": "one diagnosis note: exact step and cause, the smallest schema change that makes the symptom impossible, every type/file it touches, and what stays unchanged",
+  "est": 10,
+  "review": "a non-maker reproduces the symptom from the note alone and confirms the proposed change is the smallest one that removes it",
+  "fs": "system",
+  "std": [
+   "structure"
+  ],
+  "flow": "review",
+  "comp": "none",
+  "fill": [
+   "source=[symptom, checker source @sha, touching type files @sha]",
+   "target_files=[plans/hq/schema/<instance_id>-diagnosis.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "resolve={lead_inbox}"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "plans/hq/schema/<instance_id>-diagnosis.md",
+    "check": "bash -c \"for h in symptom cause smallest-change touched planted-test instance-count cost; do grep -q ^\\$h: plans/hq/schema/<instance_id>-diagnosis.md || exit 1; done\""
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"
+   }
+  ],
+  "start": "Diagnose before fixing: this job changes no schema and no JSON. Its output is the input SCHEMA-CHANGE is minted from.",
+  "context": [
+   "the checker code path that produced the symptom",
+   "every type whose deliverables name the path"
+  ],
+  "steps": [
+   "Record the fresh head sha; reproduce the symptom with the named command and fixture, capturing the exact refusal text (3 min).",
+   "Trace to the exact step/field against standards S1/S3; name the cause in one line (3 min).",
+   "Write the smallest change + touched list + planted test SCHEMA-CHANGE must add, with instance count and cost estimate (3 min).",
+   "Run the checks; hand to the lead (1 min)."
+  ],
+  "done": [
+   "note carries symptom:, cause:, smallest-change:, touched:, planted-test:, instance-count: and cost:",
+   "no schema or JSON file changed by this instance (target_paths empty by design)",
+   "instance count and cost feed SCHEMA-CHANGE ready_when"
+  ],
+  "stamp": "schema diagnosed",
+  "fail": [
+   "cause is in a type, not the schema: say so; the fix is a type edit, no SCHEMA-CHANGE minted."
+  ],
+  "version": 3
+ },
+ {
+  "id": "IMG-GENERATE",
+  "title": "Generate one image for one planned asset from the stable prompt",
+  "group": "asset",
+  "sub": "image",
+  "kind": "atomic",
+  "children": [],
+  "lane": "builder",
+  "tags": [
+   "asset",
+   "image",
+   "generate"
+  ],
+  "ready": "the ASSET-PLAN instance DONE at its sha carries a row of medium image with its PDF panel cite AND the visual standards carry image_min_px, image_min_std and image_provenance_keys AND the stable prompt file exists at sha",
+  "nopick": "standard or stable prompt missing (STOP); a registered approved image already fits (reuse); the row needs real 3D geometry (that is BL-* work, never a flat image)",
+  "inputs": [
+   "asset plan row",
+   "the PDF panel it cites",
+   "stable style prompt",
+   "visual standards{}"
+  ],
+  "output": "one image file at least render-frame size plus provenance (prompt, model, seed or id, plan row, panel cite) under the video assets folder",
+  "est": 14,
+  "review": "every asset_check passes; a non-maker puts the image beside its PDF panel, scores it out of 10 with a one-line critique, and the image is attached to any report at whatever score; below 8 the reviewer rejects and the job redoes with the critique (three tries, then escalate) Reviewer proves the recorded prompt was the prompt sent and the subject matches panel_cite.",
+  "fs": "film",
+  "std": [
+   "visual"
+  ],
+  "flow": "PDF->assets",
+  "comp": "scene",
+  "fill": [
+   "scope.asset",
+   "scope.scene",
+   "target_files=[<image_file>, <provenance_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "resolve={image_file=<video assets dir>/images/<asset_id>.png, provenance_file=<video assets dir>/images/<asset_id>.provenance.yaml, image_min_w=standards.visual.image_min_px[0], image_min_h=standards.visual.image_min_px[1], image_provenance_keys=standards.visual.image_provenance_keys, image_min_std=standards.visual.image_min_std, plan_row, panel_cite, content_words, stable_prompt_file, lead_inbox}"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "<image_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py dims <image_file> --min-w <image_min_w> --min-h <image_min_h>"
+   },
+   {
+    "kind": "file",
+    "path": "<image_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py content <image_file> --min-std <image_min_std>"
+   },
+   {
+    "kind": "file",
+    "path": "<image_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py still-format <image_file>"
+   },
+   {
+    "kind": "file",
+    "path": "<provenance_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py record-sha <provenance_file> prompt_base_sha <stable_prompt_file>"
+   },
+   {
+    "kind": "file",
+    "path": "<provenance_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py provenance <provenance_file> --require <image_provenance_keys>"
+   },
+   {
+    "kind": "file",
+    "path": "<provenance_file>",
+    "check": "bash -c \"grep -qF 'plan_row: <plan_row>' <provenance_file> && grep -qF 'cite: <panel_cite>' <provenance_file> && grep -Eq '^content_words: [^[:space:]]' <provenance_file>\""
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "bash -c \"grep -qw '<instance_id>' plans/hq/<lead_inbox>/<instance_id>-submit.md && grep -qw '<asset_id>' plans/hq/<lead_inbox>/<instance_id>-submit.md\""
+   },
+   {
+    "kind": "file",
+    "path": "<provenance_file>",
+    "check": "bash -c \"for w in <content_words>; do grep -qiw \\\"\\$w\\\" <provenance_file> || exit 1; done\""
+   }
+  ],
+  "start": "One stable prompt per style; change only the content words for this row. A flat image never stands in for 3D geometry.",
+  "context": [
+   "the plan row and its PDF panel",
+   "the stable prompt file",
+   "visual standards"
+  ],
+  "steps": [
+   "Write the content words from the panel into the stable prompt (2 min).",
+   "Generate; pick the best of up to 3; save at frame size (5 min).",
+   "Write provenance tied to plan row and panel cite; run every check (dims, content, prompt sha, provenance); hand to ASSET-REGISTER (5 min)."
+  ],
+  "done": [
+   "size at least image_min_px",
+   "every provenance key non-empty",
+   "stable prompt unchanged except content words (prompt_base_sha matches the stable prompt file)",
+   "image has real content (std ≥ image_min_std)"
+  ],
+  "stamp": "image generated",
+  "fail": [
+   "Three tries miss the panel: ESCALATE with the best try, its honest score and critique; never submit below 8."
+  ],
+  "version": 7,
+  "nojson": true
+ }
+]

@@ -1,0 +1,67 @@
+[
+ {
+  "job_id": "TLDR-1253s",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-787.md",
+   "job_types/asset/BL-ANIMATE.md",
+   "job_types/asset/BL-MATERIAL.md",
+   "job_types/asset/BL-MODEL.md",
+   "job_types/asset/BL-STILL.md",
+   "job_types/asset/MG-ELEMENT.md",
+   "job_types/asset/MG-LABEL.md",
+   "job_types/asset/MG-RIG.md",
+   "job_types/asset/VID-FIND.md",
+   "job_types/delivery/FINAL-CAPTURE.md",
+   "job_types/delivery/PUBLISH-PACK.md",
+   "job_types/ops/OPS-PLAN-DAY.md",
+   "jobs/ctx/TLDR-1253s.md"
+  ],
+  "deletes": [],
+  "lines_added": 59,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "apply Noema drafts-wake1248 verbatim: BL/MG/VID-FIND/FINAL-CAPTURE/OPS-PLAN-DAY v3 PUBLISH-PACK v4 + r-787",
+  "enqueued_at": 1797357191.8484278
+ },
+ {
+  "job_id": "TLDR-1254q",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-788.md",
+   "job_types/_writer/specs_ravi_fix_F.json",
+   "job_types/json/SCHEMA-DIAGNOSE.md",
+   "jobs/ctx/TLDR-1254q.md"
+  ],
+  "deletes": [],
+  "lines_added": 268,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "bash -c escape fixes: AUD-EAR-VERDICT v4, SCHEMA-DIAGNOSE v3, IMG-GENERATE v7 (false-pass)",
+  "enqueued_at": 1797357254.7395697
+ },
+ {
+  "job_id": "TLDR-1254r",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-789.md",
+   "hq/inbox_ravi/r-790.md",
+   "jobs/ctx/TLDR-1254r.md"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "renumber two overwritten Ravi notes (local r-774/r-775 content) via new_note.py",
+  "enqueued_at": 1797357300.3684614
+ }
+]

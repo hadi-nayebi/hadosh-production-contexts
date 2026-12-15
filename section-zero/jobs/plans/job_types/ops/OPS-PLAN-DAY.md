@@ -7,6 +7,7 @@ version: 3
 status: draft-for-review
 kind: atomic
 children: []
+owner: lane
 owner: main
 role: lead
 default_lane: lead
@@ -14,6 +15,7 @@ ready_when: "daily lead day start, previous day DONE, TIME_LEDGER at sha, catalo
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on same scope"
 do_not_pick_when: "held_on input missing, frozen span, maker would review own work, checker plan job not DONE where ready_when names it"
 filter_tags: [asset, builder]
+side_chats: [lead, reviewer]
 side_chats: [lead]
 inputs: ["catalog census","measured rates"]
 output: "day plan with blocks, workforce and rates computed from catalog; Hadi consent required before implement"
@@ -28,6 +30,7 @@ standards_groups: [structure]
 instance_fill: [objective, source, scope, target_files, target_paths, may_create_paths, day_file, catalog_sha, capacity_minutes, lead_inbox]
 compartment: none
 info_flow: "ops"
+deliverables: [{"kind": "day_plan", "path": "<day_file>", "check": "jq -e '(.catalog_sha==\"<catalog_sha>\") and (.blocks|length>0) and ([.blocks[].estimate_minutes]|add<=<capacity_minutes>) and (.blocks|all(.[];(.owner!=null) and (.type_id!=null) and (.start<.end))) and (.watermarks!=null)' <day_file>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "grep -q <instance_id> plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 deliverables: [{"kind": "day_plan", "path": "<day_file>", "check": "jq -e '(.catalog_sha==\"<catalog_sha>\") and (.blocks|length>0) and ([.blocks[].estimate_minutes]|add<=<capacity_minutes>) and (.blocks|all(.[];(.owner!=null) and (.type_id!=null) and (.start<.end))) and (.watermarks!=null)' <day_file>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require result"}]
 git_schema: {}
 written_by: Noema

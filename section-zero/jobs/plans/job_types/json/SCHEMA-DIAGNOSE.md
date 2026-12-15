@@ -3,7 +3,7 @@ type_id: SCHEMA-DIAGNOSE
 title: "Name the exact schema gap behind a checker refusal or a missing field"
 group: json
 subgroup: schema
-version: 1
+version: 3
 status: draft-for-review
 kind: atomic
 children: []
@@ -24,10 +24,10 @@ review_method: "a non-maker reproduces the symptom from the note alone and confi
 film_or_system: system
 skills_to_load: []
 standards_groups: ["structure"]
-instance_fill: ["source=[symptom, schema @sha]", "target_files=[plans/hq/schema/<instance_id>-diagnosis.md]", "resolve={lead_inbox}"]
+instance_fill: ["source=[symptom, checker source @sha, touching type files @sha]", "target_files=[plans/hq/schema/<instance_id>-diagnosis.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "resolve={lead_inbox}"]
 info_flow: "review"
 compartment: none
-deliverables: [{"kind": "file", "path": "plans/hq/schema/<instance_id>-diagnosis.md", "check": "grep -q 'cause:' plans/hq/schema/<instance_id>-diagnosis.md"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "file", "path": "plans/hq/schema/<instance_id>-diagnosis.md", "check": "bash -c \"for h in symptom cause smallest-change touched planted-test instance-count cost; do grep -q ^\\$h: plans/hq/schema/<instance_id>-diagnosis.md || exit 1; done\""}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -70,19 +70,21 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 3. Steps (stamp each step's start time in the job file)
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
-2. Reproduce the symptom on the current schema (3 min).
-3. Trace to the exact step/field; name the cause in one line (3 min).
-4. Write the smallest change + touched list + planted test SCHEMA-CHANGE must add (3 min).
-5. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
+2. Record the fresh head sha; reproduce the symptom with the named command and fixture, capturing the exact refusal text (3 min).
+3. Trace to the exact step/field against standards S1/S3; name the cause in one line (3 min).
+4. Write the smallest change + touched list + planted test SCHEMA-CHANGE must add, with instance count and cost estimate (3 min).
+5. Run the checks; hand to the lead (1 min).
+6. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Commit touches exactly `target_files`; the JSON diff stays inside `target_paths`; no key added or removed.
-- note carries symptom, cause:, smallest change, touched list, planted test
-- no schema or JSON file changed by this instance
+- note carries symptom:, cause:, smallest-change:, touched:, planted-test:, instance-count: and cost:
+- no schema or JSON file changed by this instance (target_paths empty by design)
+- instance count and cost feed SCHEMA-CHANGE ready_when
 
 ## 5. Report + git stamp
 Subject: `<instance_id> schema diagnosed`
-Trailers: `Job-Type: SCHEMA-DIAGNOSE@v1` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: SCHEMA-DIAGNOSE@v3` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.
