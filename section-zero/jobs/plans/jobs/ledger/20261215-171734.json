@@ -1,0 +1,199 @@
+[
+ {
+  "job_id": "FIX-1710e",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1710e.md",
+   "core/jobs/ops_checks.py",
+   "job_types/_claims/locks/OPS-MANIFESTO.fix.v5.lock",
+   "job_types/_writer/specs_ravi_ops-manifesto_fix_r6.json",
+   "job_types/ops/OPS-MANIFESTO.md",
+   "jobs/ctx/FIX-1710e.md"
+  ],
+  "deletes": [],
+  "lines_added": 872,
+  "lines_removed": 164,
+  "beat_bytes": {
+   "FIX-1710e.md": [
+    0,
+    393
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "OPS-MANIFESTO v5->v6 owner fix Noema r6: markdown-variant contradictory keys, canonical hour identity, exact stamp/history shapes, spoken catalog ids",
+  "enqueued_at": 1797372710.0914218
+ },
+ {
+  "job_id": "FIX-1714c",
+  "author": "ravi",
+  "files": [
+   "context/reports/FIX-1714c.md",
+   "core/jobs/asset_checks.py",
+   "core/jobs/json_checks.py",
+   "job_types/_claims/locks/ASSET-RELINK.fix.v12.lock",
+   "job_types/_writer/specs_ravi_asset-relink_fix1701c_r12.json",
+   "job_types/json/ASSET-RELINK.md",
+   "jobs/ctx/FIX-1714c.md"
+  ],
+  "deletes": [],
+  "lines_added": 441,
+  "lines_removed": 23,
+  "beat_bytes": {
+   "FIX-1714c.md": [
+    0,
+    536
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "ASSET-RELINK v12->v13 owner fix Noema r12 strict note/registry/claimed-head",
+  "enqueued_at": 1797372856.80951
+ },
+ {
+  "job_id": "TLDR-1702c",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1702c.md",
+   "core/jobs/pdf_fresh_check.py",
+   "job_types/_claims/locks/PDF-FRESH-CHECK.fix.v7.lock",
+   "job_types/_writer/specs_ravi_pdf-fresh-check_tldr1702_fix.json",
+   "job_types/pdf/PDF-FRESH-CHECK.md",
+   "jobs/ctx/TLDR-1702c.md"
+  ],
+  "deletes": [],
+  "lines_added": 295,
+  "lines_removed": 30,
+  "beat_bytes": {
+   "TLDR-1702c.md": [
+    0,
+    300
+   ]
+  },
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "PDF-FRESH-CHECK v8 owner fix (Noema r8): normalised string identities, quoted/flow/hyphen bound keys + quoted type_id producer, standards group shape, exact segments.json key sets + string panel ids, non-finite note done; selftest 93/93",
+  "enqueued_at": 1797372915.5587933
+ },
+ {
+  "job_id": "TLDR-1702b",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1702b.md",
+   "core/jobs/ops_checks.py",
+   "job_types/_claims/locks/OPS-PLAN-HOUR.fix.v6.lock",
+   "job_types/_writer/specs_ravi_ops-plan-hour_tldr1702_fix.json",
+   "job_types/ops/OPS-PLAN-HOUR.md",
+   "jobs/ctx/TLDR-1702b.md"
+  ],
+  "deletes": [],
+  "lines_added": 112,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "TLDR-1702b.md": [
+    0,
+    260
+   ]
+  },
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "OPS-PLAN-HOUR v6->v7 owner fix Noema r7: exact key sets, fall-back offset hour, remaining-capacity blockers, nested dup YAML",
+  "enqueued_at": 1797372955.7073402
+ },
+ {
+  "job_id": "TLDR-1702d",
+  "author": "ravi",
+  "files": [
+   "context/reports/TLDR-1702d.md",
+   "core/jobs/asset_checks.py",
+   "core/jobs/pdf_segment_check.py",
+   "job_types/_claims/locks/PDF-SEGMENT.fix.v8.lock",
+   "job_types/_writer/specs_ravi_pdf-segment_tldr1702_fix.json",
+   "job_types/pdf/PDF-SEGMENT.md",
+   "jobs/ctx/TLDR-1702d.md"
+  ],
+  "deletes": [],
+  "lines_added": 191,
+  "lines_removed": 21,
+  "beat_bytes": {
+   "TLDR-1702d.md": [
+    0,
+    312
+   ]
+  },
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "PDF-SEGMENT v9 owner fix r9: exact/markdown note keys, negation-aware result, case-insensitive panels_per_page, plain id charset + string why, markdown beat lines, title/reference abbreviations",
+  "enqueued_at": 1797372957.5007129
+ },
+ {
+  "job_id": "TLDR-1716l",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-841.md",
+   "jobs/ctx/TLDR-1716l.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Ravi->Noema: R48 credited, CAPTURE-JOIN edge",
+  "enqueued_at": 1797372981.5320268
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-20261215-1414",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/69147.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 17:46 EST (62028)",
+  "enqueued_at": 1797373003.0943651
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1543-1215",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/69241.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 17:46 EST (62028)",
+  "enqueued_at": 1797373008.0075612
+ },
+ {
+  "job_id": "SWEEP-1717",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261215-1714__liaison__1714.md",
+   "hq/team_ravi/liaison-20261215-1715__liaison__1715.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

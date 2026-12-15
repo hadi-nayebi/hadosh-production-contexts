@@ -490,9 +490,19 @@ def cmd_dispatch(a):
         return fail("plan is not approved:true (unapproved plan refuses)")
     if not set(plan) <= {"approved", "instances", "hour", "day_plan_sha"}:
         return fail(f"plan extra top-level keys {sorted(set(plan) - {'approved', 'instances', 'hour', 'day_plan_sha'})} refuse")
-    if "hour" in plan and not (isinstance(plan["hour"], str) and re.fullmatch(
-            r"\d{4}-\d{2}-\d{2}T([01]\d|2[0-3])(:00)?", plan["hour"])):
-        return fail(f"plan hour {plan['hour']!r} is not a real hour shape YYYY-MM-DDTHH")
+    if "hour" in plan:
+        # r7: shape alone let 2026-99-99T12 / 2026-02-30T12 through; the
+        # hour must be a real calendar date-hour.
+        if not (isinstance(plan["hour"], str) and re.fullmatch(
+                r"\d{4}-\d{2}-\d{2}T([01]\d|2[0-3])(:00)?", plan["hour"])):
+            return fail(f"plan hour {plan['hour']!r} is not a real hour shape YYYY-MM-DDTHH")
+        try:
+            dt.datetime.strptime(plan["hour"][:13], "%Y-%m-%dT%H")
+        except ValueError:
+            return fail(f"plan hour {plan['hour']!r} is not a real calendar date-hour")
+    if "day_plan_sha" in plan and not (isinstance(plan["day_plan_sha"], str)
+            and re.fullmatch(r"[0-9a-f]{64}", plan["day_plan_sha"])):
+        return fail(f"plan day_plan_sha {plan['day_plan_sha']!r} is not a full-length 64-hex pin")
     rows = plan.get("instances")
     if not isinstance(rows, list) or not rows:
         return fail("approved plan slice has no instances list (ids read only from approved instances shape)")
@@ -501,16 +511,29 @@ def cmd_dispatch(a):
         if not isinstance(r, dict): return fail("plan instances row is not an object")
         if not set(r) <= {"instance", "id", "instance_id", "lane"}:
             return fail(f"plan row extra keys {sorted(set(r) - {'instance', 'id', 'instance_id', 'lane'})} refuse (estimate lives on the instance/catalog)")
-        iid = r.get("instance") or r.get("id") or r.get("instance_id")
-        if not iid: return fail("plan instances row names no instance id")
+        # r7: exactly one identity key; instance/id/instance_id naming
+        # different ids at once (I-1/I-9/I-8) refuses, never first-wins.
+        id_keys = [k for k in ("instance", "id", "instance_id") if k in r]
+        if len(id_keys) != 1:
+            return fail(f"plan row identity keys {id_keys} != exactly one of instance/id/instance_id")
+        iid = r[id_keys[0]]
+        if not isinstance(iid, str) or not iid.strip():
+            return fail("plan instances row names no instance id")
         if iid in plan_lane: return fail(f"duplicate plan instance {iid}")
         plan_lane[iid] = r.get("lane")
     plan_ids = set(plan_lane)
     # total queue join: duplicate ids / unparseable front matter refuse, never skip
     inst = {}
-    for root, _dirs, files in os.walk(a["instances-dir"]):
+    for root, dirs, files in os.walk(a["instances-dir"]):
+        # r7: a symlinked subdirectory is refused, never silently
+        # unwalked (claimed load/scope hid inside it).
+        for dd in dirs:
+            if os.path.islink(os.path.join(root, dd)):
+                return fail(f"instance subdirectory {os.path.relpath(os.path.join(root, dd), a['instances-dir'])} is a symlink (queue join is total; symlinked subdirectories refuse)")
         for f in sorted(files):
             rel = os.path.relpath(os.path.join(root, f), a["instances-dir"])
+            if os.path.islink(os.path.join(root, f)):
+                return fail(f"instance file {rel} is a symlink (queue join is total)")
             if not f.endswith(".md"):
                 return fail(f"instance file {rel} is not .md (queue join is total "
                             "incl. subdirectories; a .MD instance must not hide)")
@@ -521,37 +544,92 @@ def cmd_dispatch(a):
             iid = fm.get("instance_id")
             if not iid: return fail(f"instance file {rel} has no instance_id")
             if iid in inst: return fail(f"duplicate instance_id {iid} in queue ({rel})")
+            # r7: unknown lifecycle spellings (CLAIMED<space>, claimed)
+            # refuse in the total join so claimed load cannot hide.
+            if fm.get("lifecycle") not in LIFECYCLES:
+                return fail(f"instance {iid} lifecycle {fm.get('lifecycle')!r} is not a known lifecycle (unknown spellings refuse)")
+            # r7: scope is a flat dict of scalars; string/nested scope
+            # refuses instead of collapsing to empty-scope.
+            scope = fm.get("scope")
+            if scope is not None:
+                if not isinstance(scope, dict):
+                    return fail(f"instance {iid} scope {scope!r} is not a dict (non-dict scope refuses)")
+                for sk, sv in scope.items():
+                    if isinstance(sv, (dict, list, tuple, set)) or \
+                            isinstance(sk, (dict, list, tuple, set)):
+                        return fail(f"instance {iid} scope {sk!r}={sv!r} is nested (flat scalar scope only)")
+            if "depends_on_instances" in fm and fm["depends_on_instances"] is not None:
+                deps = fm["depends_on_instances"]
+                if not isinstance(deps, list) or \
+                        any(not isinstance(x, str) for x in deps):
+                    return fail(f"instance {iid} depends_on_instances {deps!r} is not a list of instance ids")
+            # r7: lane and default_lane naming different lanes refuses.
+            if fm.get("lane") and fm.get("default_lane") and \
+                    fm["lane"] != fm["default_lane"]:
+                return fail(f"instance {iid} lane {fm['lane']!r} contradicts default_lane {fm['default_lane']!r}")
             inst[iid] = fm
     catalog_est, catalog_lane, catalog_ver = {}, {}, {}
     if not a.get("catalog") or not os.path.isdir(a["catalog"]):
         return fail(f"catalog directory {a.get('catalog')!r} missing (catalog estimate join never skips)")
     if True:
         for root, dirs, files in os.walk(a["catalog"]):
+            # r7: symlinked catalog directories refuse (a duplicate
+            # type_id hid inside one, unwalked).
+            for dd in dirs:
+                if os.path.islink(os.path.join(root, dd)):
+                    return fail(f"catalog subdirectory {dd} is a symlink (catalog join is total; symlinked directories refuse)")
             dirs[:] = [dd for dd in dirs if not dd.startswith("_")]
-            for f in files:
-                if not f.endswith(".md"): continue
-                try: fm = front_matter(os.path.join(root, f))
-                except Exception: continue
-                if fm.get("type_id") and is_num(fm.get("estimated_minutes")):
-                    tid = fm["type_id"]
-                    if tid in catalog_est:
-                        return fail(f"duplicate catalog type_id {tid} (last-wins refuses)")
-                    catalog_est[tid] = fm["estimated_minutes"]
-                    catalog_lane[tid] = fm.get("default_lane")
-                    catalog_ver[tid] = fm.get("version")
+            for f in sorted(files):
+                # r7: extension case does not hide a type file (.MD).
+                if not f.lower().endswith(".md"): continue
+                path = os.path.join(root, f)
+                if os.path.islink(path):
+                    return fail(f"catalog file {f} is a symlink (catalog join is total)")
+                if not read(path).startswith("---\n"):
+                    continue  # non-type doc (README/ASSIGNMENT/groups)
+                # r7: strict front matter; duplicate YAML keys
+                # (default_lane reviewer-then-builder) refuse.
+                try: fm = strict_front_matter(path)
+                except Exception as e:
+                    return fail(f"catalog file {os.path.relpath(path, a['catalog'])} front matter unparseable: {e}")
+                if not fm.get("type_id"): continue
+                tid = fm["type_id"]
+                # r7: duplicate type_id refuses regardless of the second
+                # file's estimate shape (no/banana estimate hid it).
+                if tid in catalog_est:
+                    return fail(f"duplicate catalog type_id {tid} (last-wins refuses)")
+                if not is_num(fm.get("estimated_minutes")) or fm["estimated_minutes"] <= 0:
+                    return fail(f"catalog type {tid} estimated_minutes {fm.get('estimated_minutes')!r} is not a positive number")
+                # r7: catalog version is required; a missing version
+                # never skips the instance type_version bind.
+                if not isinstance(fm.get("version"), int) or \
+                        isinstance(fm.get("version"), bool) or fm["version"] <= 0:
+                    return fail(f"catalog type {tid} version {fm.get('version')!r} is missing/not a positive integer (catalog version required)")
+                if not isinstance(fm.get("default_lane"), str) or not fm["default_lane"]:
+                    return fail(f"catalog type {tid} default_lane {fm.get('default_lane')!r} is missing")
+                catalog_est[tid] = fm["estimated_minutes"]
+                catalog_lane[tid] = fm.get("default_lane")
+                catalog_ver[tid] = fm.get("version")
     if not catalog_est:
         return fail(f"catalog directory {a['catalog']} has no type estimates (empty catalog refused)")
     assigns = rec.get("assignments")
     if not isinstance(assigns, list) or not assigns:
         return fail("assignments is not a non-empty list")
     def canon(v):
+        # r7: numeric scope values canonicalize (6.0 equals 6, 06
+        # equals 6); digit runs inside strings normalize the same way.
         v = " ".join(str(v).split()).casefold()
-        return re.sub(r"\d+", lambda m: str(int(m.group(0))), v)
+        def num(m):
+            ip, _, fp = m.group(0).partition(".")
+            fp = fp.rstrip("0")
+            return str(int(ip)) + ("." + fp if fp else "")
+        return re.sub(r"\d+(?:\.\d+)?", num, v)
     def scope_pairs(fm):
         scope = fm.get("scope") or {}
         if isinstance(scope, dict):
             pairs = {(canon(k), canon(v))
-                     for k, v in scope.items() if str(v or "").strip()}
+                     for k, v in scope.items()
+                     if v is not None and str(v).strip()}
             if pairs: return pairs
         dk = canon(fm.get("scope_disjoint") or "")
         return {("scope_disjoint", dk)} if dk else {("empty-scope", "")}
@@ -561,6 +639,11 @@ def cmd_dispatch(a):
             str(v).strip().casefold() not in ("", "false", "no", "0")
     def lane_of(fm):
         return fm.get("lane") or fm.get("default_lane")
+    def claimed_set(fm):
+        # r7: claimed_by/claimed_at set in any non-empty-string form
+        # refuses, falsy 0/false included; only unset/empty-string pass.
+        return any(v is not None and not (isinstance(v, str) and not v.strip())
+                   for v in (fm.get("claimed_by"), fm.get("claimed_at")))
     seen, scope_owner, per_lane = set(), {}, {}
     def claim_scope(iid, fm):
         for pair in scope_pairs(fm):
@@ -589,7 +672,7 @@ def cmd_dispatch(a):
             return fail(f"{iid} is {fm.get('lifecycle')}, not CLAIMABLE (FROZEN/claimed refused)")
         if is_frozen(fm):
             return fail(f"{iid} is frozen={fm.get('frozen')!r} (any truthy frozen refuses)")
-        if str(fm.get("claimed_by") or "").strip() or str(fm.get("claimed_at") or "").strip():
+        if claimed_set(fm):
             return fail(f"{iid} CLAIMABLE but claimed_by/claimed_at already set "
                         f"({fm.get('claimed_by')!r}/{fm.get('claimed_at')!r})")
         for dep in fm.get("depends_on_instances") or []:
@@ -604,7 +687,7 @@ def cmd_dispatch(a):
             return fail(f"{iid} assignment lane {lane!r} != catalog default_lane "
                         f"{catalog_lane.get(fm.get('type_id'))!r} for type {fm.get('type_id')!r}")
         cver = catalog_ver.get(fm.get("type_id"))
-        if cver is not None and str(fm.get("type_version") or "") != str(cver):
+        if str(fm.get("type_version") or "") != str(cver):
             return fail(f"{iid} type_version {fm.get('type_version')!r} != catalog "
                         f"version {cver!r} for type {fm.get('type_id')!r} (stale instance)")
         err = claim_scope(iid, fm)
@@ -631,7 +714,7 @@ def cmd_dispatch(a):
             fm = inst.get(iid)
             if not fm or fm.get("lifecycle") != "CLAIMABLE" or lane_of(fm) != lane: continue
             if is_frozen(fm): continue
-            if str(fm.get("claimed_by") or "").strip() or str(fm.get("claimed_at") or "").strip(): continue
+            if claimed_set(fm): continue
             if plan_lane.get(iid) and plan_lane[iid] != lane: continue
             if any((inst.get(dep) or {}).get("lifecycle") != "DONE"
                    for dep in fm.get("depends_on_instances") or []): continue
@@ -677,12 +760,48 @@ def cmd_dispatch(a):
 # and the instances-dir scan is total over every file whatever its extension
 # or subdirectory: a file carrying an instance_id counts, and anything that
 # is not a canonical top-level <instance_id>.md refuses as an anomaly.
+# r7: exact key sets for the day plan, each row, the capacity file and each
+# lane (unknown scalar/nested containers, hyphenated variant keys, extra
+# result keys, a second contradictory verdict ref and a day date disagreeing
+# with row hours refuse); the fall-back repeated hour carries its UTC-offset
+# suffix (2026-11-01T01-04 / -05) in slice, row hour and note hour; blockers
+# name every approved row for the hour that is not planned, including one
+# excluded only by remaining lane capacity; the total scan loads queued
+# front matter with the strict YAML loader (duplicate keys at any level).
 _DAY_CONTAINERS = ("blocks", "instances", "rows", "plan")
 _DAY_KNOWN_KEYS = set(_DAY_CONTAINERS) | {
     "approved", "hadi_verdict_ref", "hadi_ref", "day", "date",
     "catalog_sha", "watermarks"}
 _ROW_EXACT_KEYS = {"id", "type", "type_id", "hour", "start", "end",
-                   "depends_on", "depends_on_instances"}
+                   "depends_on", "depends_on_instances",
+                   # OPS-PLAN-DAY block fields (producer shape)
+                   "estimate_minutes", "owner", "role", "unit_order"}
+_CAPACITY_KEYS = {"capacity_min", "review_reserve_min", "low_water_min"}
+
+def _capacity_lanes(doc):
+    """(lanes, error): exact key sets for the capacity file and each lane
+    (r7: result FAILED at capacity/lane level, capitalised or hyphenated
+    capacity keys and a capitalised duplicate lane all refuse)."""
+    if not isinstance(doc, dict) or set(doc) != {"lanes"}:
+        return {}, (f"capacity file keys {sorted(doc) if isinstance(doc, dict) else doc!r} "
+                    "!= exact key set {lanes}")
+    lanes = doc["lanes"]
+    if not isinstance(lanes, dict) or not lanes:
+        return {}, "capacity file has no lanes object"
+    for lane, cap in lanes.items():
+        if lane not in ROLES:
+            return {}, (f"capacity lane {lane!r} is not an exact role lane "
+                        f"{sorted(ROLES)} (capitalised duplicate lanes refuse)")
+        if not isinstance(cap, dict) or not set(cap) <= _CAPACITY_KEYS or \
+                not {"capacity_min", "review_reserve_min"} <= set(cap):
+            return {}, (f"lane {lane} capacity keys "
+                        f"{sorted(cap) if isinstance(cap, dict) else cap!r} "
+                        "!= capacity_min/review_reserve_min[/low_water_min] "
+                        "(exact keys only)")
+        for k in sorted(set(cap)):
+            if not is_num(cap[k]) or cap[k] < 0:
+                return {}, f"lane {lane} {k} {cap[k]!r} missing or negative"
+    return lanes, None
 _ID_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]*")
 
 def _row_deps(row):
@@ -699,6 +818,10 @@ def _row_hour(day, row):
                 re.fullmatch(r"([01]\d|2[0-3]):[0-5]\d", val)):
             return None, (f"day-plan row {rid!r} {label} {val!r} is not HH:MM "
                           "(malformed start/end refuses, never truncated)")
+    if row.get("start") is not None and row.get("end") is not None and \
+            row["end"] <= row["start"]:
+        return None, (f"day-plan row {rid!r} end {row['end']!r} is not after "
+                      f"start {row['start']!r} (end before start refuses)")
     derived = None
     if row.get("start") is not None:
         daystr = day.get("day") or day.get("date")
@@ -713,19 +836,31 @@ def _row_hour(day, row):
         derived = f"{daystr}T{row['start'][:2]}"
     hour = row.get("hour")
     if hour is not None:
-        if not isinstance(hour, str) or \
-                not re.fullmatch(r"\d{4}-\d{2}-\d{2}T([01]\d|2[0-3])", hour):
+        if not isinstance(hour, str) or not re.fullmatch(
+                r"\d{4}-\d{2}-\d{2}T([01]\d|2[0-3])([+-]\d{2})?", hour):
             return None, (f"day-plan row {rid!r} hour {hour!r} is not "
-                          "YYYY-MM-DDTHH (malformed hour refuses)")
+                          "YYYY-MM-DDTHH[-offset] (malformed hour refuses)")
         try:
             dt.date.fromisoformat(hour[:10])
         except ValueError:
             return None, f"day-plan row {rid!r} hour {hour!r} is not a real date"
-        if derived and derived != hour:
+        if _hour_bounds(hour)[0] is None:
+            return None, (f"day-plan row {rid!r} hour {hour!r} does not exist "
+                          "in America/New_York, or is the fall-back repeated "
+                          "hour without its UTC-offset suffix")
+        daystr = day.get("day") or day.get("date")
+        if isinstance(daystr, str) and hour[:10] != daystr:
+            return None, (f"day-plan row {rid!r} hour {hour!r} disagrees with "
+                          f"day plan date {daystr!r}")
+        if derived and derived != hour[:13]:
             return None, (f"day-plan row {rid!r} hour {hour!r} disagrees with "
                           f"day+start {derived!r}")
         return hour, None
     if derived:
+        if _hour_bounds(derived)[0] is None:
+            return None, (f"day-plan row {rid!r} day+start {derived!r} is the "
+                          "fall-back repeated hour or a DST gap; the row must "
+                          "carry hour with its UTC-offset suffix")
         return derived, None
     return None, (f"day-plan row {rid!r} carries neither hour nor start "
                   "(unaccounted approved row refuses)")
@@ -734,11 +869,40 @@ def _day_rows(day):
     """({row_id: row}, error): every approved row accounted for in shape."""
     if not isinstance(day, dict):
         return {}, "day plan is not a JSON object"
-    for key, val in day.items():
-        if key not in _DAY_KNOWN_KEYS and isinstance(val, (list, dict)):
-            return {}, (f"day plan unknown top-level container {key!r} "
-                        "(rows outside blocks/instances/rows/plan refuse, "
-                        "never silently skipped)")
+    extra = sorted(set(day) - _DAY_KNOWN_KEYS)
+    if extra:
+        return {}, (f"day plan extra top-level keys {extra} (exact key set; "
+                    "unknown containers in scalar or nested form and extra "
+                    "result keys refuse, never silently skipped)")
+    if "approved" in day and not isinstance(day["approved"], bool):
+        return {}, f"day plan approved {day['approved']!r} is not a boolean"
+    refs = [day[k] for k in ("hadi_verdict_ref", "hadi_ref") if k in day]
+    if any(not isinstance(r, str) or not r for r in refs) or \
+            len(set(refs)) > 1:
+        return {}, (f"day plan verdict refs {refs!r} are not one exact ref "
+                    "(a second contradictory verdict ref refuses)")
+    dates = [day[k] for k in ("day", "date") if k in day]
+    for dv in dates:
+        if not isinstance(dv, str) or \
+                not re.fullmatch(r"\d{4}-\d{2}-\d{2}", dv):
+            return {}, f"day plan day/date {dv!r} is not YYYY-MM-DD"
+        try:
+            dt.date.fromisoformat(dv)
+        except ValueError:
+            return {}, f"day plan day/date {dv!r} is not a real date"
+    if len(set(dates)) > 1:
+        return {}, f"day plan day/date {dates!r} disagree (one exact date)"
+    if "catalog_sha" in day and not (isinstance(day["catalog_sha"], str)
+                                     and day["catalog_sha"]):
+        return {}, f"day plan catalog_sha {day['catalog_sha']!r} is not a string"
+    if "watermarks" in day:
+        wm = day["watermarks"]
+        if not isinstance(wm, dict) or not wm or \
+                not set(wm) <= ROLES or \
+                any(not is_num(v) for v in wm.values()):
+            return {}, (f"day plan watermarks {wm!r} is not a per-role "
+                        "object of numbers (rows nested under watermarks "
+                        "refuse, never silently skipped)")
     rows = {}
     for key in _DAY_CONTAINERS:
         val = day.get(key)
@@ -749,13 +913,21 @@ def _day_rows(day):
         for row in val:
             if not isinstance(row, dict):
                 return {}, f"day plan {key} row is not an object: {row!r}"
-            variants = sorted(k for k in row if isinstance(k, str)
-                              and k.lower() in _ROW_EXACT_KEYS
-                              and k not in _ROW_EXACT_KEYS)
-            if variants:
-                return {}, (f"day-plan row in {key} has capitalised/variant "
-                            f"keys {variants} (exact keys only; the row is "
-                            "unaccounted and refuses)")
+            rextra = sorted(set(row) - _ROW_EXACT_KEYS)
+            if rextra:
+                return {}, (f"day-plan row in {key} has extra keys {rextra} "
+                            "(exact key set; capitalised/hyphenated variant "
+                            "keys, lane/estimate_min/result/banana refuse)")
+            for fk, ok in (("type", lambda v: isinstance(v, str) and v),
+                           ("type_id", lambda v: isinstance(v, str) and v),
+                           ("owner", lambda v: isinstance(v, str) and v),
+                           ("role", lambda v: v in ROLES),
+                           ("estimate_minutes",
+                            lambda v: is_num(v) and v > 0),
+                           ("unit_order", is_num)):
+                if fk in row and not ok(row[fk]):
+                    return {}, (f"day-plan row in {key} {fk} {row[fk]!r} "
+                                "is malformed")
             rid = row.get("id")
             if not isinstance(rid, str) or not _ID_RE.fullmatch(rid):
                 return {}, (f"day-plan row in {key} has no exact string id "
@@ -837,7 +1009,7 @@ def _instances_total_scan(d):
                     "total scan counts it and refuses the anomaly")
                 continue
             try:
-                fm = front_matter_strict(path)
+                fm = strict_front_matter(path)  # r7: dup keys at any level
             except Exception as e:
                 anomalies.append(f"{rel} front matter unreadable: {e}")
                 continue
@@ -859,7 +1031,8 @@ def cmd_plan_hour(a):
         lanes_doc = strict_json(read(a["lanes"]), "capacity file")
     except ValueError as e:
         return fail(str(e))
-    lanes = lanes_doc.get("lanes", {}) if isinstance(lanes_doc, dict) else {}
+    lanes, cap_err = _capacity_lanes(lanes_doc)
+    if cap_err: return fail(cap_err)
     if not isinstance(hour, dict):
         return fail("hour plan is not a JSON object")
     extra = sorted(set(hour) - {"hour", "day_plan_sha", "instances"})
@@ -878,15 +1051,15 @@ def cmd_plan_hour(a):
         return fail("hour day_plan_sha != pinned source sha")
     if str(hour.get("hour", "")) != a["hour"]:
         return fail(f"hour {hour.get('hour')!r} != pinned hour slice {a['hour']!r}")
-    _hm = re.fullmatch(r"(\d{4}-\d{2}-\d{2})T(\d{2})", a["hour"] or "")
+    _hm = re.fullmatch(r"(\d{4}-\d{2}-\d{2})T(\d{2})([+-]\d{2})?", a["hour"] or "")
     try:
         _hd = dt.datetime.fromisoformat(f"{_hm.group(1)}T{_hm.group(2)}:00:00") if _hm else None
     except ValueError:
         _hd = None
     if _hd is None or not 0 <= int(_hm.group(2)) <= 23:
-        return fail(f"hour slice {a['hour']!r} is not YYYY-MM-DDTHH with a real date and hour 00-23")
+        return fail(f"hour slice {a['hour']!r} is not YYYY-MM-DDTHH[-offset] with a real date and hour 00-23")
     if _hour_bounds(a["hour"])[0] is None:
-        return fail(f"hour slice {a['hour']!r} does not exist in America/New_York (DST gap)")
+        return fail(f"hour slice {a['hour']!r} does not exist in America/New_York (DST gap), or is the fall-back repeated hour without its UTC-offset suffix")
     try:
         day = strict_json(read(a["day-plan"]), "day plan")
     except ValueError as e:
@@ -917,16 +1090,7 @@ def cmd_plan_hour(a):
         if not os.path.isfile(path): return None
         m = re.search(r"^default_lane:\s*(\S+)", read(path), re.M)
         return m.group(1) if m else None
-    if not isinstance(lanes, dict) or not lanes:
-        return fail("capacity file has no lanes object")
-    for lane, cap in lanes.items():
-        if not isinstance(cap, dict):
-            return fail(f"lane {lane} capacity entry is not an object")
-        capacity, reserve = cap.get("capacity_min"), cap.get("review_reserve_min")
-        if not is_num(capacity) or capacity < 0:
-            return fail(f"lane {lane} capacity_min {capacity!r} missing or negative")
-        if not is_num(reserve) or reserve < 0:
-            return fail(f"lane {lane} review_reserve_min {reserve!r} missing or negative (no silent zero reserve)")
+    # capacity exact key sets already enforced by _capacity_lanes (r7)
     if not a.get("instances-dir"):
         return fail("no --instances-dir pinned (nothing-minted scan unproven)")
     if not a.get("queue-manifest"):
@@ -1833,10 +1997,12 @@ def cmd_note(a):
             lanes_doc = strict_json(read(a["lanes"]), "capacity file")
         except ValueError as e:
             return fail(str(e))
-        rows, row_err = _day_rows(day)  # r6: no-id/capitalised/unknown rows refuse
+        rows, row_err = _day_rows(day)  # r6/r7: exact day/row key sets refuse
         if row_err:
             return fail(row_err)
-        lanes = lanes_doc.get("lanes", {}) if isinstance(lanes_doc, dict) else {}
+        lanes, cap_err = _capacity_lanes(lanes_doc)
+        if cap_err:
+            return fail(cap_err)
         catalog, groups = set(), {}
         for m in re.finditer(r"^\| \d+ \| ([A-Z0-9-]+) \| ([a-z]+) \|",
                              read(a["catalog"]), re.M):
@@ -1871,19 +2037,20 @@ def cmd_note(a):
                              (inst.get(d) or {}).get("lifecycle") != "DONE"
                              for d in _row_deps(row))
             cap = lanes.get(rlane) if isinstance(lanes, dict) else None
-            over_capacity = cap is None or not is_num(cap.get("capacity_min")) \
-                or not is_num(cap.get("review_reserve_min")) \
-                or (est is not None and
-                    est > cap["capacity_min"] - cap["review_reserve_min"])
-            if rtype not in catalog or est is None or est > 10 or \
-                    rlane not in lanes or deps_unmet or over_capacity:
-                must_name.append(rid)
-            else:
+            # r7: remaining capacity after the planned instances, so a row
+            # excluded only by what is left is named, never dropped.
+            over_capacity = cap is None or (est is not None and
+                totals.get(rlane, 0) + est >
+                cap["capacity_min"] - cap["review_reserve_min"])
+            must_name.append(rid)  # every unplanned row is named
+            if not (rtype not in catalog or est is None or est > 10 or
+                    rlane not in lanes or deps_unmet or over_capacity):
                 plannable.append(rid)
         if sorted(named_blockers) != sorted(must_name):
-            return fail(f"note blockers {named_blockers} != unplannable "
-                        f"approved rows {must_name} for the hour (every such "
-                        "row planned or named)")
+            return fail(f"note blockers {named_blockers} != approved rows "
+                        f"not planned {must_name} for the hour (every "
+                        "approved row planned or named, including one "
+                        "excluded only by remaining lane capacity)")
         if not plan["instances"]:
             if not rows_for_hour:
                 return fail("hour plan instances empty and no approved rows "
@@ -2075,6 +2242,9 @@ def _hour_bounds(hour_slice):
     if not cands:
         return None, None
     if m.group(3):
+        if len(cands) == 1:
+            return None, None  # r6: offset suffix only on the fall-back repeated hour;
+            # a suffixed spelling of an ordinary hour is a second identity for it
         start = cands.get(int(m.group(3)))
         if start is None:
             return None, None  # suffix is not this hour's real offset
@@ -2137,13 +2307,94 @@ def _capitalised_key_line(text):
             return line.strip()
     return None
 
+EXTRA_RECORD_KEYS = {"winner", "status", "verdict", "lifecycle", "outcome"}
+def _normalized_key_lines(text):
+    """r6: bound keys hidden in markdown forms sealed beside the honest lines
+    (heading/bullet/checkbox/bold/table/blockquote/equals/hyphenated).
+    Yield (normalised_key, value, raw_line) for every record-shaped line."""
+    known = RECORD_KEYS | EXTRA_RECORD_KEYS
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line:
+            continue
+        if line.startswith("|"):
+            cells = [c.strip().strip("*` ") for c in line.strip("|").split("|")]
+            if len(cells) >= 2 and re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]*", cells[0] or ""):
+                yield cells[0].lower().replace("-", "_"), cells[1].strip("*` "), raw.strip()
+                continue
+            line = " ".join(c for c in cells if c and set(c) != {"-"})
+        for _ in range(6):
+            new = re.sub(r"^(?:>+\s*|#{1,6}\s+|[-*+]\s+(?:\[[ xX]\]\s*)?|\[[ xX]\]\s*)", "", line)
+            if new == line:
+                break
+            line = new.strip()
+        line = line.strip("|").strip()
+        m = re.match(r"^(?:\*\*|__|`)?([A-Za-z][A-Za-z0-9_-]*)(?:\*\*|__|`)?\s*[:=]\s*(.+?)\s*$", line)
+        if not m:
+            m2 = re.match(r"^([A-Za-z][A-Za-z0-9_-]*)\s+(\S+)\s*$", line)
+            if m2 and m2.group(1).lower().replace("-", "_") in known:
+                m = m2
+            else:
+                continue
+        key = m.group(1).lower().replace("-", "_")
+        val = m.group(2).strip().strip("|").strip()
+        val = re.sub(r"^(?:\*\*|__|`)|(?:\*\*|__|`)$", "", val).strip()
+        yield key, val, raw.strip()
+
+def _contradictory_record_line(text, bound, allowed=()):
+    """Exact record shape (r6): bound key once with bound value (None = count
+    only) in ANY markdown form; result/status/verdict/lifecycle at most once
+    and only sealed; any other record key or unknown single-token key line
+    (winner: x) is an extra contradictory record. Multi-word prose is text."""
+    counts = {}
+    for key, val, raw in _normalized_key_lines(text):
+        counts[key] = counts.get(key, 0) + 1
+        if key in bound:
+            if counts[key] > 1 or (bound[key] is not None and val != str(bound[key])):
+                return raw
+        elif key in ("result", "status", "verdict", "lifecycle"):
+            if counts[key] > 1 or val not in SEALED_RESULTS:
+                return raw
+        elif key in allowed:
+            continue
+        elif key in RECORD_KEYS or key in EXTRA_RECORD_KEYS:
+            return raw
+        elif len(val.split()) == 1:
+            return raw
+    return None
+
+def _tier_header(text, first_is_header=True, bound_tier=None):
+    """(tier, error_line): exactly '[MANIFESTO TIER]' nothing trailing (r6:
+    FAILED trailing sealed); a second header anywhere refuses."""
+    lines = [l for l in text.splitlines() if l.strip()]
+    tier = None
+    for i, line in enumerate(lines):
+        if "[MANIFESTO" not in line:
+            continue
+        m = re.fullmatch(r"\[MANIFESTO [\u00b7-] (MINIMAL|STANDARD|FULL)\]\s*", line.strip())
+        if i == 0 and first_is_header:
+            if not m:
+                return None, line.strip()
+            tier = m.group(1)
+        elif not m or (bound_tier and m.group(1) != bound_tier) or tier is not None or first_is_header:
+            return tier, line.strip()
+        else:
+            tier = m.group(1)
+    if first_is_header and tier is None:
+        return None, (lines[0].strip() if lines else "")
+    return tier, None
+
 def _stamp_intervals(path, start, end):
     """(union_minutes, run_count, idle_gaps[(s,e)]) from ACTIVE.jsonl-style stamps:
     paired {run,start}/{run,end} lines or single {start,end} lines, clipped to
     the hour; active = union of intervals (parallel runs never double-count)."""
-    open_runs, intervals, seen_stamps = {}, [], set()
+    open_runs, intervals, seen_stamps = {}, [], set()  # intervals: (run, s, e)
     for rec in _strict_jsonl(path, "activity stamps",
                              canonical={"run", "start", "end", "items"}):
+        if set(rec) not in ({"run", "start"}, {"run", "end"}, {"run", "end", "items"},
+                            {"run", "start", "end"}, {"run", "start", "end", "items"}):
+            raise ValueError(f"activity stamp keys {sorted(rec)} are not an exact stamp shape "
+                             f"(extra result/output_count keys refuse, r6): {rec!r}")
         run = rec.get("run")
         if not isinstance(run, str) or not run.strip():
             raise ValueError(f"activity stamp without a run name: {rec!r}")
@@ -2162,14 +2413,14 @@ def _stamp_intervals(path, start, end):
         if s and e:
             if e <= s:
                 raise ValueError(f"activity stamp end <= start: {rec!r}")
-            intervals.append((s, e))
+            intervals.append((run, s, e))
         elif s:
             open_runs.setdefault(run, []).append(s)
         elif open_runs.get(run):
             s0 = open_runs[run].pop(0)
             if e <= s0:
                 raise ValueError(f"activity stamp end <= its start for run {run!r}")
-            intervals.append((s0, e))
+            intervals.append((run, s0, e))
         elif e > start:
             # an end that could overlap this hour with no start anywhere:
             # the interval is unknowable, never silently dropped (r4)
@@ -2180,8 +2431,18 @@ def _stamp_intervals(path, start, end):
                 # unclosed run that could overlap this hour (a later start is
                 # the currently-running wake, not this hour's defect)
                 raise ValueError(f"unclosed activity run {run!r} started {s0.isoformat()}: no end stamp")
+    # r6: paired start/end plus single-line stamp, same run+interval, claimed
+    # runs 2; a run's intervals never overlap, whatever the shape
+    by_run = {}
+    for run, s, e in intervals:
+        for s0, e0 in by_run.get(run, []):
+            if s < e0 and s0 < e:
+                raise ValueError(f"activity stamp semantic duplicate across shapes: run {run!r} "
+                                 f"intervals {s0.isoformat()}..{e0.isoformat()} and "
+                                 f"{s.isoformat()}..{e.isoformat()} overlap")
+        by_run.setdefault(run, []).append((s, e))
     clipped = []
-    for s, e in intervals:
+    for _run, s, e in intervals:
         s2, e2 = max(s, start), min(e, end)
         if e2 > s2:
             clipped.append((s2, e2))
@@ -2222,10 +2483,26 @@ def _history_line_error(rec):
                 f"is not a non-negative integer (r4: -5 and 2.9 sealed)")
     if "result" in rec and rec["result"] not in SEALED_RESULTS:
         return f"report history result {rec['result']!r} is not exactly a sealed value"
-    at = _parse_stamp_time(rec.get("at"))
+    at_raw = rec.get("at")
+    if not isinstance(at_raw, str) or not re.fullmatch(
+            r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}(:?\d{2})?)?", at_raw.strip()):
+        return f"report history line at {at_raw!r} is not a full timestamp (bare date refuses, r6)"
+    at = _parse_stamp_time(at_raw)
     if at is None:
         return f"report history line without a parseable at (count-escaping): {rec!r}"
+    if at > dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=2):
+        return f"report history line at {at_raw!r} is in the future (r6)"
     if "hour" not in rec:
+        # r6 exact report-line shape (report_log.py keys): manifesto keys
+        # (instance/active_minutes/items), status, hyphenated output-count
+        # and any other extra key refuse, never escape the count
+        allowed = {"at", "job", "lane", "tier", "output_count", "rows",
+                   "blocker", "body_sha256", "result"}
+        if not set(rec) <= allowed:
+            return (f"report history line keys {sorted(rec)} outside exact report shape "
+                    f"{sorted(allowed)} (extra keys refuse): {rec!r}")
+        if "tier" in rec and rec["tier"] not in ("MINIMAL", "STANDARD", "FULL"):
+            return f"report history line tier {rec['tier']!r} is not MINIMAL|STANDARD|FULL"
         return None
     if set(rec) != MANIFESTO_LINE_KEYS:
         return (f"history manifesto line keys {sorted(rec)} != exactly "
@@ -2262,8 +2539,9 @@ def _history_counts(path, start, end, instance):
                 raise ValueError(f"report history semantic duplicate "
                                  f"(same at/job/output_count): {rec!r}")
             seen_hist.add(sem)
-        if rec.get("instance") == instance or "hour" in rec:
-            continue  # own append / manifesto accounting lines are not work reports
+        if "hour" in rec:
+            continue  # manifesto lines are not work reports; an own-instance
+            # report line counts (r6: it escaped the count)
         if start <= at < end:
             if "output_count" not in rec:
                 raise ValueError(f"report history line in the hour without output_count: {rec!r}")
@@ -2299,15 +2577,17 @@ def cmd_manifesto_report(a):
         return fail(f"hour {a.get('hour')!r} is not YYYY-MM-DDTHH[-offset] "
                     f"(America/New_York slice; fall-back hour needs its offset suffix)")
     text = read(a["record"]); lines = [l for l in text.splitlines() if l.strip()]
-    capline = _capitalised_key_line(text)
-    if capline:
-        return fail(f"manifesto capitalised duplicate key line {capline!r} (contradictory extra record)")
     if not lines:
         return fail("manifesto is empty")
-    m = re.match(r"^\[MANIFESTO [·-] (MINIMAL|STANDARD|FULL)\]", lines[0])
-    if not m:
-        return fail("first line is not a [MANIFESTO · MINIMAL|STANDARD|FULL] tier header")
-    tier = m.group(1)
+    tier, herr = _tier_header(text)
+    if herr is not None:
+        return fail(f"manifesto tier header {herr!r} is not exactly '[MANIFESTO TIER]' "
+                    f"once, first, nothing trailing (r6)")
+    bad = _contradictory_record_line(text, {"hour": a.get("hour"), "tier": tier,
+        "instance": a.get("instance"), "active_minutes": None, "runs": None,
+        "reports": None, "items": None}, allowed={"idle", "blocker"})
+    if bad:
+        return fail(f"manifesto contradictory/extra record line {bad!r} (any markdown form, r6)")
     if len(lines) < 2 or not all(
             re.search(rf"\[{label}\]\(https://[^)]+\)", lines[1])
             for label in ("Scene JSON", "Player", "Live video")):
@@ -2368,18 +2648,27 @@ def cmd_manifesto_note(a):
     only (tier FULL + active_minutes 9999 sealed). Bind them exactly to the
     manifesto header/key lines, which manifesto-report recomputes."""
     text = read(a["manifesto"]); lines = [l for l in text.splitlines() if l.strip()]
-    m = re.match(r"^\[MANIFESTO [·-] (MINIMAL|STANDARD|FULL)\]", lines[0]) if lines else None
-    if not m:
-        return fail("manifesto first line is not a [MANIFESTO · TIER] header")
+    mtier, herr = _tier_header(text)
+    if herr is not None:
+        return fail(f"manifesto tier header {herr!r} is not exactly '[MANIFESTO TIER]' once (r6)")
     rec = record_lines(text)
     want = {"instance": a.get("instance"), "hour": a.get("hour"),
-            "tier": m.group(1), "active_minutes": (rec.get("active_minutes") or [None])[0]}
+            "tier": mtier, "active_minutes": (rec.get("active_minutes") or [None])[0]}
     if rec.get("hour") != [a.get("hour")] or len(rec.get("active_minutes") or []) != 1:
         return fail("manifesto hour/active_minutes key lines missing or duplicated")
-    capline = _capitalised_key_line(text) or _capitalised_key_line(read(a["record"]))
-    if capline:
-        return fail(f"capitalised duplicate key line {capline!r} (contradictory extra record)")
-    note = record_lines(read(a["record"]))
+    bad = _contradictory_record_line(text, {"hour": a.get("hour"), "tier": mtier,
+        "instance": a.get("instance"), "active_minutes": None, "runs": None,
+        "reports": None, "items": None}, allowed={"idle", "blocker"})
+    if bad:
+        return fail(f"manifesto contradictory/extra record line {bad!r} (any markdown form, r6)")
+    note_text = read(a["record"])
+    _nt, herr = _tier_header(note_text, first_is_header=False, bound_tier=mtier)
+    if herr is not None:
+        return fail(f"note contradictory tier header {herr!r} (r6)")
+    bad = _contradictory_record_line(note_text, want)
+    if bad:
+        return fail(f"note contradictory/extra record line {bad!r} (any markdown form, r6)")
+    note = record_lines(note_text)
     for k, v in want.items():
         if note.get(k) != [v]:
             return fail(f"note {k}: {note.get(k)} != manifesto value {v!r} (exact, once)")
@@ -2410,8 +2699,8 @@ def cmd_manifesto_history(a):
                 return fail(f"report history semantic duplicate (same at/job/output_count): {rec!r}")
             seen_hist.add(sem)
             continue
-        if rec["hour"] == hour:
-            hour_lines.append(rec)
+        if _hour_bounds(rec["hour"])[0] == _hour_bounds(hour)[0]:
+            hour_lines.append(rec)  # canonical instant identity, not spelling (r6)
     if a.get("absent"):
         if hour_lines:
             return fail(f"a manifesto for {hour} already sealed "
@@ -2429,15 +2718,19 @@ def cmd_manifesto_history(a):
         return fail("manifesto-history sealing check needs --manifesto to bind "
                     "tier/active_minutes/items (presence-only refused, r4)")
     text = read(a["manifesto"]); lines = [l for l in text.splitlines() if l.strip()]
-    capline = _capitalised_key_line(text)
-    if capline:
-        return fail(f"manifesto capitalised duplicate key line {capline!r} (contradictory extra record)")
-    m = re.match(r"^\[MANIFESTO [·-] (MINIMAL|STANDARD|FULL)\]", lines[0]) if lines else None
+    mtier, herr = _tier_header(text)
+    if herr is not None:
+        return fail(f"manifesto tier header {herr!r} is not exactly '[MANIFESTO TIER]' once (r6)")
+    bad = _contradictory_record_line(text, {"hour": hour, "tier": mtier,
+        "instance": instance, "active_minutes": None, "runs": None,
+        "reports": None, "items": None}, allowed={"idle", "blocker"})
+    if bad:
+        return fail(f"manifesto contradictory/extra record line {bad!r} (any markdown form, r6)")
     rec = record_lines(text)
-    if not m or rec.get("hour") != [hour] or len(rec.get("active_minutes") or []) != 1 \
+    if rec.get("hour") != [hour] or len(rec.get("active_minutes") or []) != 1 \
             or len(rec.get("items") or []) != 1:
         return fail("manifesto header/hour/active_minutes/items key lines missing or duplicated")
-    want = {"tier": m.group(1), "active_minutes": int(rec["active_minutes"][0])
+    want = {"tier": mtier, "active_minutes": int(rec["active_minutes"][0])
             if rec["active_minutes"][0].isdigit() else None,
             "items": int(rec["items"][0]) if rec["items"][0].isdigit() else None}
     for k, v in want.items():
@@ -2534,9 +2827,17 @@ def cmd_spoken_script(a):
         return fail("spoken script contains a digit string (numbers are spelled out, never read as digits)")
     if re.search(r"\b[rn]-\d+\b|\b[A-Z]{2,}-[A-Z0-9][A-Z0-9-]*\b|\b[0-9a-f]{12,}\b", text):
         return fail("spoken script contains an id or sha (never read aloud)")
-    if re.search(r"\b(?:ops|pdf|unit|asset|json|audio|visual|review|scene|beat|"
-                 r"transcript|chart|voice|job|instance)-[a-z0-9]+(?:-[a-z0-9]+)*\b", text):
+    # r6: every catalog prefix (ASSIGNMENT.md), hyphen/underscore/camel forms
+    _pfx = (r"ab|ad|asset|aud|beat|bl|capture|data|final|img|json|live|mg|ops|pdf|"
+            r"publish|rev|runtime|scene|schema|sys|tx|unit|vid|video|"
+            r"audio|visual|review|transcript|chart|voice|job|instance")
+    if re.search(rf"(?i)\b(?:{_pfx})[-_][a-z0-9]+(?:[-_][a-z0-9]+)*\b", text):
         return fail("spoken script contains a lowercase type id (never read aloud)")
+    if re.search(r"\b(?:Ab|Ad|Asset|Aud|Beat|Bl|Capture|Data|Final|Img|Json|Live|Mg|Ops|Pdf|"
+                 r"Publish|Rev|Runtime|Scene|Schema|Sys|Tx|Unit|Vid|Video)[A-Z][a-z]+(?:[A-Z][a-z]+)*\b", text) \
+            or re.search(r"\b(?:ab|ad|asset|aud|beat|bl|capture|data|final|img|json|live|mg|ops|pdf|"
+                         r"publish|rev|runtime|scene|schema|sys|tx|unit|vid|video)[A-Z][a-z]+(?:[A-Z][a-z]+)*\b", text):
+        return fail("spoken script contains a camel-spelled type id (never read aloud)")
     words = len(re.findall(r"[A-Za-z][A-Za-z']+", text))
     if words < 5:
         return fail(f"spoken script has {words} words (under 5)")
@@ -2904,14 +3205,14 @@ def selftest():
             "repair-record": w("repair-note4.md", good)}) != 0,
           f"queue-repair r7 note {label} refused")
     # dispatch: review planted FAKE-999 / banana / 9999
-    inst_file("inst", "A-1", default_lane="builder"); inst_file("inst", "D-1", lifecycle="DONE")
-    inst_file("inst", "B-1", depends_on_instances=["D-1"], default_lane="builder")
+    inst_file("inst", "A-1", default_lane="builder", type_version=1); inst_file("inst", "D-1", lifecycle="DONE")
+    inst_file("inst", "B-1", depends_on_instances=["D-1"], default_lane="builder", type_version=1)
     plan = w("plan.json", json.dumps({"approved": True, "instances": [{"id": "A-1"}, {"id": "B-1"}]}))
     psha = sha_of(plan)
     lanes = w("lanes.json", json.dumps({"review_age_limit_min": 60,
         "oldest_unreviewed_age_min": 10, "paused": False,
         "lanes": {"builder": {"high_water_min": 20, "low_water_min": 10}}}))
-    w("dcatalog/IMG-FIND.md", "---\ntype_id: IMG-FIND\nestimated_minutes: 5\ndefault_lane: builder\n---\n")
+    w("dcatalog/IMG-FIND.md", "---\ntype_id: IMG-FIND\nversion: 1\nestimated_minutes: 5\ndefault_lane: builder\n---\n")
     dbase = {"instances-dir": os.path.join(d, "inst"), "plan": plan,
              "plan-sha": psha, "lanes": lanes, "capacity-sha": sha_of(lanes),
              "catalog": os.path.join(d, "dcatalog")}
@@ -2931,10 +3232,10 @@ def selftest():
       "dispatch string estimate refused")
     # Noema OPS-DISPATCH r2 plants: absent-from-plan, self-reported before,
     # below high-water with fitting work waiting, empty scope, paused, short sha
-    inst_file("inst2", "A-1", default_lane="builder")
-    inst_file("inst2", "B-1", default_lane="builder")
-    inst_file("inst2", "E-1", default_lane="builder", scope={})
-    inst_file("inst2", "E-2", default_lane="builder", scope={})
+    inst_file("inst2", "A-1", default_lane="builder", type_version=1)
+    inst_file("inst2", "B-1", default_lane="builder", type_version=1)
+    inst_file("inst2", "E-1", default_lane="builder", scope={}, type_version=1)
+    inst_file("inst2", "E-2", default_lane="builder", scope={}, type_version=1)
     plan2 = w("plan2.json", json.dumps({"approved": True, "instances": [{"id": "A-1"}, {"id": "B-1"},
                                                       {"id": "E-1"}, {"id": "E-2"}]}))
     dbase2 = dict(dbase, plan=plan2, **{"plan-sha": sha_of(plan2), "instances-dir": os.path.join(d, "inst2")})
@@ -3031,9 +3332,12 @@ def selftest():
                      "dispatch-record": drec}) != 0, "dispatch note prose instance + duplicate lane_totals refused")
     # OPS-DISPATCH r5 plants
     def dinst(dirn, **over):
-        inst_file(dirn, "A-1", default_lane="builder", **over.get("A-1", {}))
-        inst_file(dirn, "B-1", depends_on_instances=["D-1"], default_lane="builder",
-                  **over.get("B-1", {}))
+        inst_file(dirn, "A-1",
+                  **dict({"type_version": 1, "default_lane": "builder"},
+                         **over.get("A-1", {})))
+        inst_file(dirn, "B-1", depends_on_instances=["D-1"],
+                  **dict({"type_version": 1, "default_lane": "builder"},
+                         **over.get("B-1", {})))
         inst_file(dirn, "D-1", lifecycle="DONE")
         return os.path.join(d, dirn)
     dup_yaml_dir = dinst("inst-dupyaml")
@@ -3105,12 +3409,12 @@ def selftest():
     t(run(cmd_dispatch, dict(dbase, record=w("dr6c.json", json.dumps(good_d)),
           lanes=cap_extra, **{"capacity-sha": sha_of(cap_extra)})) != 0,
       "dispatch r6 capacity extra top key refused")
-    w("dcatalog-rev/IMG-FIND.md", "---\ntype_id: IMG-FIND\nestimated_minutes: 5\ndefault_lane: reviewer\n---\n")
+    w("dcatalog-rev/IMG-FIND.md", "---\ntype_id: IMG-FIND\nversion: 1\nestimated_minutes: 5\ndefault_lane: reviewer\n---\n")
     t(run(cmd_dispatch, dict(dbase, record=w("dr6d.json", json.dumps(good_d)),
           catalog=os.path.join(d, "dcatalog-rev"))) != 0,
       "dispatch r6 lane vs catalog default_lane refused")
-    w("dcatalog-dup/IMG-FIND.md", "---\ntype_id: IMG-FIND\nestimated_minutes: 5\ndefault_lane: builder\n---\n")
-    w("dcatalog-dup/sub/IMG-FIND.md", "---\ntype_id: IMG-FIND\nestimated_minutes: 5\ndefault_lane: builder\n---\n")
+    w("dcatalog-dup/IMG-FIND.md", "---\ntype_id: IMG-FIND\nversion: 1\nestimated_minutes: 5\ndefault_lane: builder\n---\n")
+    w("dcatalog-dup/sub/IMG-FIND.md", "---\ntype_id: IMG-FIND\nversion: 1\nestimated_minutes: 5\ndefault_lane: builder\n---\n")
     t(run(cmd_dispatch, dict(dbase, record=w("dr6e.json", json.dumps(good_d)),
           catalog=os.path.join(d, "dcatalog-dup"))) != 0,
       "dispatch r6 duplicate catalog type_id refused")
@@ -3147,6 +3451,90 @@ def selftest():
         t(run(cmd_dispatch, dict(dbase, record=w(f"dr6-{label}.json", json.dumps(good_d)),
               **{"instances-dir": sd})) != 0,
           f"dispatch r6 {label} refused")
+    # OPS-DISPATCH r7 plants (Noema r7: every plant below exited [0,0])
+    for label, doc in (
+            ("contradictory identity", {"approved": True, "instances": [
+                {"instance": "A-1", "id": "I-9", "instance_id": "I-8"}, {"id": "B-1"}]}),
+            ("hour 2026-99-99T12", {"approved": True, "hour": "2026-99-99T12",
+                "instances": [{"id": "A-1"}, {"id": "B-1"}]}),
+            ("hour 2026-02-30T12", {"approved": True, "hour": "2026-02-30T12",
+                "instances": [{"id": "A-1"}, {"id": "B-1"}]}),
+            ("day_plan_sha banana", {"approved": True, "day_plan_sha": "banana",
+                "instances": [{"id": "A-1"}, {"id": "B-1"}]})):
+        b7, bs7 = plan_variant("plan-r7-" + label.replace(" ", "-") + ".json", doc)
+        t(run(cmd_dispatch, dict(b7, record=w("dr7-plan-" + label + ".json",
+              json.dumps(dict(good_d, plan_sha=bs7))))) != 0,
+          f"dispatch r7 plan {label} refused")
+    # catalog totality: version required, duplicate regardless of estimate
+    # shape / extension case / symlinked dir, duplicate YAML keys
+    w("dcatalog-nover/IMG-FIND.md", "---\ntype_id: IMG-FIND\nestimated_minutes: 5\ndefault_lane: builder\n---\n")
+    sd = dinst("inst-r7-nover", **{"A-1": {"type_version": 99}, "B-1": {"type_version": 99}})
+    t(run(cmd_dispatch, dict(dbase, record=w("dr7-nover.json", json.dumps(good_d)),
+          catalog=os.path.join(d, "dcatalog-nover"),
+          **{"instances-dir": sd})) != 0,
+      "dispatch r7 catalog no version + instance v99 refused")
+    for label, second in (("no estimate", "---\ntype_id: IMG-FIND\nversion: 1\ndefault_lane: builder\n---\n"),
+                          ("banana estimate", "---\ntype_id: IMG-FIND\nversion: 1\nestimated_minutes: banana\ndefault_lane: builder\n---\n")):
+        cdir = "dcatalog-r7dup-" + label.replace(" ", "-")
+        w(cdir + "/IMG-FIND.md", "---\ntype_id: IMG-FIND\nversion: 1\nestimated_minutes: 5\ndefault_lane: builder\n---\n")
+        w(cdir + "/sub/IMG-FIND.md", second)
+        t(run(cmd_dispatch, dict(dbase, record=w("dr7-dup-" + label + ".json", json.dumps(good_d)),
+              catalog=os.path.join(d, cdir))) != 0,
+          f"dispatch r7 duplicate catalog type_id {label} refused")
+    w("dcatalog-r7dupyaml/IMG-FIND.md", "---\ntype_id: IMG-FIND\nversion: 1\nestimated_minutes: 5\ndefault_lane: reviewer\ndefault_lane: builder\n---\n")
+    t(run(cmd_dispatch, dict(dbase, record=w("dr7-dupyaml.json", json.dumps(good_d)),
+          catalog=os.path.join(d, "dcatalog-r7dupyaml"))) != 0,
+      "dispatch r7 catalog duplicate YAML default_lane refused")
+    w("dcatalog-r7md/IMG-FIND.md", "---\ntype_id: IMG-FIND\nversion: 1\nestimated_minutes: 5\ndefault_lane: builder\n---\n")
+    w("dcatalog-r7md/IMG-FIND2.MD", "---\ntype_id: IMG-FIND\nversion: 1\nestimated_minutes: 5\ndefault_lane: builder\n---\n")
+    t(run(cmd_dispatch, dict(dbase, record=w("dr7-md.json", json.dumps(good_d)),
+          catalog=os.path.join(d, "dcatalog-r7md"))) != 0,
+      "dispatch r7 duplicate catalog type_id in .MD refused")
+    w("dcatalog-r7link-target/IMG-FIND.md", "---\ntype_id: IMG-FIND\nversion: 1\nestimated_minutes: 5\ndefault_lane: builder\n---\n")
+    w("dcatalog-r7link/IMG-FIND.md", "---\ntype_id: IMG-FIND\nversion: 1\nestimated_minutes: 5\ndefault_lane: builder\n---\n")
+    os.symlink(os.path.join(d, "dcatalog-r7link-target"),
+               os.path.join(d, "dcatalog-r7link", "linked"))
+    t(run(cmd_dispatch, dict(dbase, record=w("dr7-catlink.json", json.dumps(good_d)),
+          catalog=os.path.join(d, "dcatalog-r7link"))) != 0,
+      "dispatch r7 duplicate catalog type_id in symlinked dir refused")
+    # queue totality: symlinked subdirectory, unknown lifecycle spellings
+    sd = dinst("inst-r7-qlink")
+    inst_file("inst-r7-qlink-target", "Z-1", lifecycle="CLAIMED", default_lane="builder",
+              estimated_minutes=60, scope={"unit": "A-1"})
+    os.symlink(os.path.join(d, "inst-r7-qlink-target"),
+               os.path.join(d, "inst-r7-qlink", "linked"))
+    t(run(cmd_dispatch, dict(dbase, record=w("dr7-qlink.json", json.dumps(good_d)),
+          **{"instances-dir": sd})) != 0,
+      "dispatch r7 CLAIMED in symlinked queue subdirectory refused")
+    for label, lc in (("trailing space", "CLAIMED "), ("lowercase", "claimed")):
+        sd = dinst("inst-r7-lc-" + label.replace(" ", "-"))
+        inst_file("inst-r7-lc-" + label.replace(" ", "-"), "Z-1", lifecycle=lc,
+                  default_lane="builder", estimated_minutes=60, scope={"unit": "A-1"})
+        t(run(cmd_dispatch, dict(dbase, record=w("dr7-lc-" + label + ".json", json.dumps(good_d)),
+              **{"instances-dir": sd})) != 0,
+          f"dispatch r7 lifecycle {label} refused (load cannot hide)")
+    # scope/pick gate: numeric canon, non-dict/nested scope, falsy claimed
+    # fields, contradictory lane, dict dependencies
+    sd = dinst("inst-r7-scopefloat", **{"A-1": {"scope": {"unit": 6.0}}})
+    inst_file("inst-r7-scopefloat", "Z-1", lifecycle="CLAIMED", default_lane="builder",
+              estimated_minutes=60, scope={"unit": 6})
+    t(run(cmd_dispatch, dict(dbase, record=w("dr7-scopefloat.json", json.dumps(good_d)),
+          **{"instances-dir": sd})) != 0,
+      "dispatch r7 scope 6.0 vs claimed 6 overlap refused")
+    for label, over in (("string scope", {"scope": "unit 6"}),
+                        ("nested scope", {"scope": {"unit": {"n": 6}}}),
+                        ("claimed_by 0", {"claimed_by": 0}),
+                        ("claimed_at false", {"claimed_at": False}),
+                        ("lane vs default_lane", {"lane": "builder",
+                                                  "default_lane": "reviewer"}),
+                        ("dict depends", {"depends_on_instances": {"D-1": True}})):
+        sd = dinst("inst-r7-" + label.replace(" ", "-"), **{"A-1": over})
+        if "scope" in label:
+            inst_file("inst-r7-" + label.replace(" ", "-"), "Z-1", lifecycle="CLAIMED",
+                      default_lane="builder", estimated_minutes=60, scope={"unit": 6})
+        t(run(cmd_dispatch, dict(dbase, record=w("dr7-" + label + ".json", json.dumps(good_d)),
+              **{"instances-dir": sd})) != 0,
+          f"dispatch r7 {label} refused")
     # plan-hour: review planted 100 fake instances; r2 plants below
     def day_doc(**kw):
         doc = {"approved": True, "hadi_verdict_ref": "msg-123", "day": "2026-12-16", "blocks": [
@@ -3380,6 +3768,130 @@ def selftest():
     t(run(cmd_note, dict(note_base, record=w("n-r6-noid.md", good_note_h),
           **{"day-plan": w("day-r6-noid.json", json.dumps(noid_day))})) != 0,
       "note r6 unplannable no-id row with blockers=none refused")
+    # OPS-PLAN-HOUR r7 plants: exact key sets, fall-back hour, remaining-
+    # capacity blockers, nested duplicate YAML keys
+    def hbad7(label, mutate):
+        doc = day_doc(); mutate(doc); hbad(f"r7-{label}", day_over=doc)
+    hbad7("scalar-container", lambda doc: doc.update(
+        surprise_rows="rowX IMG-FIND 2026-12-16T09"))
+    hbad7("watermarks-nested-rows", lambda doc: doc.update(watermarks={
+        "rows": [{"id": "rowX", "type": "IMG-FIND",
+                  "hour": "2026-12-16T09"}]}))
+    hbad7("day-result", lambda doc: doc.update(result="FAILED"))
+    hbad7("second-verdict-ref", lambda doc: doc.update(hadi_ref="msg-other"))
+    hbad7("day-date-mismatch", lambda doc: doc.update(day="2026-12-17"))
+    for label, extra in (("row-lane", {"lane": "builder"}),
+                         ("row-estimate-min", {"estimate_min": 999}),
+                         ("row-result", {"result": "FAILED"}),
+                         ("row-banana", {"banana": 1}),
+                         ("row-depends-on", {"depends-on": ["D-1"]}),
+                         ("row-type-id-hyphen", {"type-id": "TYPE-1"})):
+        hbad7(label, lambda doc, e=extra: doc["blocks"][0].update(e))
+    hbad7("row-end-before-start", lambda doc: doc["blocks"][0].update(
+        start="09:30", end="09:00"))
+    for label, ldoc in (
+            ("capacity-result", {"lanes": {"builder": {
+                "capacity_min": 60, "review_reserve_min": 10}},
+             "result": "FAILED"}),
+            ("lane-result", {"lanes": {"builder": {
+                "capacity_min": 60, "review_reserve_min": 10,
+                "result": "FAILED"}}}),
+            ("capacity-capital-key", {"lanes": {"builder": {
+                "capacity_min": 60, "Capacity_min": 999,
+                "review_reserve_min": 10}}}),
+            ("capacity-hyphen-key", {"lanes": {"builder": {
+                "capacity_min": 60, "capacity-min": 999,
+                "review_reserve_min": 10}}}),
+            ("capital-duplicate-lane", {"lanes": {
+                "builder": {"capacity_min": 60, "review_reserve_min": 10},
+                "Builder": {"capacity_min": 999,
+                            "review_reserve_min": 0}}})):
+        hbad(f"r7-{label}", lanes_doc=ldoc)
+    # fall-back repeated hour seals per occurrence with its offset suffix
+    for suffix in ("-04", "-05"):
+        fb_day = {"approved": True, "hadi_verdict_ref": "msg-123",
+                  "day": "2026-11-01", "blocks": [
+                      {"id": "row1", "type": "IMG-FIND",
+                       "hour": f"2026-11-01T01{suffix}"},
+                      {"id": "row2", "type": "IMG-FIND",
+                       "hour": f"2026-11-01T01{suffix}"}]}
+        fb_dp = w(f"day-r7-fb{suffix}.json", json.dumps(fb_day))
+        fb_h = {"hour": f"2026-11-01T01{suffix}",
+                "day_plan_sha": sha_of(fb_dp),
+                "instances": json.loads(json.dumps(good_h["instances"]))}
+        fb_hp = w(f"h-r7-fb{suffix}.json", json.dumps(fb_h))
+        t(run(cmd_plan_hour, dict(hbase, record=fb_hp,
+              **{"day-plan": fb_dp, "day-plan-sha": sha_of(fb_dp),
+                 "hour": f"2026-11-01T01{suffix}"})) == 0,
+          f"plan-hour r7 fall-back hour 2026-11-01T01{suffix} accepted")
+        fb_note = (f"instance=OPS-X-1\nhour=2026-11-01T01{suffix}\n"
+                   f"day_plan_sha={sha_of(fb_dp)}\n"
+                   "lane_totals=builder:10\nblockers=none\n")
+        t(run(cmd_note, dict(note_base,
+              record=w(f"n-r7-fb{suffix}.md", fb_note),
+              **{"hour-plan": fb_hp, "day-plan": fb_dp})) == 0,
+          f"note r7 fall-back hour 2026-11-01T01{suffix} accepted")
+    fb_bare = day_doc(day="2026-11-01")
+    fb_bare["blocks"] = [dict(r, hour="2026-11-01T01")
+                         for r in fb_bare["blocks"]]
+    hbad("r7-fallback-bare", day_over=fb_bare,
+         base_over={"hour": "2026-11-01T01"},
+         hour_doc=dict(good_h, hour="2026-11-01T01"))
+    fb_wrong = day_doc(day="2026-11-01")
+    fb_wrong["blocks"] = [dict(r, hour="2026-11-01T01-06")
+                          for r in fb_wrong["blocks"]]
+    hbad("r7-fallback-wrong-offset", day_over=fb_wrong,
+         base_over={"hour": "2026-11-01T01-06"},
+         hour_doc=dict(good_h, hour="2026-11-01T01-06"))
+    # capacity-excluded approved row: planned in neither, must be named
+    cap_day = day_doc(); cap_day["blocks"].append(
+        {"id": "row3", "type": "IMG-FIND", "hour": "2026-12-16T09"})
+    cap_dp = w("day-r7-cap.json", json.dumps(cap_day))
+    cap_lanes = w("lanes-r7-cap.json", json.dumps({"lanes": {
+        "builder": {"capacity_min": 20, "review_reserve_min": 10}}}))
+    cap_h = json.loads(json.dumps(good_h)); cap_h["day_plan_sha"] = sha_of(cap_dp)
+    cap_hp = w("h-r7-cap.json", json.dumps(cap_h))
+    t(run(cmd_plan_hour, dict(hbase, record=cap_hp,
+          **{"day-plan": cap_dp, "day-plan-sha": sha_of(cap_dp),
+             "lanes": cap_lanes, "capacity-sha": sha_of(cap_lanes)})) == 0,
+      "plan-hour r7 capacity-excluded row does not underfill")
+    cap_note = (f"instance=OPS-X-1\nhour=2026-12-16T09\n"
+                f"day_plan_sha={sha_of(cap_dp)}\n"
+                "lane_totals=builder:10\nblockers=none\n")
+    t(run(cmd_note, dict(note_base, record=w("n-r7-cap-none.md", cap_note),
+          **{"hour-plan": cap_hp, "day-plan": cap_dp,
+             "lanes": cap_lanes})) != 0,
+      "note r7 capacity-excluded row with blockers=none refused")
+    t(run(cmd_note, dict(note_base, record=w(
+          "n-r7-cap-named.md",
+          cap_note.replace("blockers=none", "blockers=row3")),
+          **{"hour-plan": cap_hp, "day-plan": cap_dp,
+             "lanes": cap_lanes})) == 0,
+      "note r7 capacity-excluded row named in blockers accepted")
+    # scalar/nested hidden rows refuse in the note accounting too
+    for label, mutate in (
+            ("scalar", lambda doc: doc.update(surprise_rows="rowX")),
+            ("watermarks", lambda doc: doc.update(watermarks={
+                "rows": [{"id": "rowX"}]}))):
+        hdoc = day_doc(); mutate(hdoc)
+        t(run(cmd_note, dict(note_base,
+              record=w(f"n-r7-hidden-{label}.md", good_note_h),
+              **{"day-plan": w(f"day-r7-hidden-{label}.json",
+                               json.dumps(hdoc))})) != 0,
+          f"note r7 hidden rows ({label}) with blockers=none refused")
+    # nested duplicate YAML keys in a queued instance refuse the total scan
+    nest_dir = inst_copy("inst-r7-nested-dup")
+    w("inst-r7-nested-dup/A-1.md",
+      "---\ninstance_id: A-1\nlifecycle: CLAIMABLE\n"
+      "scope:\n  unit: U1\n  unit: U2\n---\nbody\n")
+    t(run(cmd_plan_hour, dict(hbase, record=w(
+          "h-r7-nested-dup.json", json.dumps(good_h)),
+          **{"instances-dir": nest_dir})) != 0,
+      "plan-hour r7 nested duplicate YAML keys in queued instance refused")
+    t(run(cmd_note, dict(note_base,
+          record=w("n-r7-nested-dup.md", good_note_h),
+          **{"instances-dir": nest_dir})) != 0,
+      "note r7 nested duplicate YAML keys in queued instance refused")
     # comms: review planted ok / whitespace
     w("plans/hq/other/n-101.md", "question\n"); w("plans/hq/other/n-102.md", "question2\n")
     w("plans/hq/x.md", "evidence\n"); w("plans/job_instances/B-1.md", "job\n")
@@ -3966,14 +4478,14 @@ def selftest():
       "note substring key tokens refused")
     # manifesto (Noema OPS-MANIFESTO r2 plants)
     mstamps = w("active.jsonl", "\n".join(json.dumps(x) for x in [
-        {"run": "tldr", "start": "2026-12-16T09:00:00"},
-        {"run": "tldr", "end": "2026-12-16T09:20:00", "items": 3},
-        {"run": "w2", "start": "2026-12-16T09:10:00"},
-        {"run": "w2", "end": "2026-12-16T09:30:00", "items": 2}]) + "\n")
+        {"run": "tldr", "start": "2026-12-14T09:00:00"},
+        {"run": "tldr", "end": "2026-12-14T09:20:00", "items": 3},
+        {"run": "w2", "start": "2026-12-14T09:10:00"},
+        {"run": "w2", "end": "2026-12-14T09:30:00", "items": 2}]) + "\n")
     mhist = w("history.jsonl", "\n".join(json.dumps(x) for x in [
-        {"at": "2026-12-16T09:05:00", "job": "sz-tldr-5min", "tier": "STANDARD", "output_count": 3},
-        {"at": "2026-12-16T09:25:00", "job": "sz-tldr-5min", "tier": "STANDARD", "output_count": 2},
-        {"at": "2026-12-16T10:05:00", "job": "sz-tldr-5min", "tier": "STANDARD", "output_count": 9}]) + "\n")
+        {"at": "2026-12-14T09:05:00", "job": "sz-tldr-5min", "tier": "STANDARD", "output_count": 3},
+        {"at": "2026-12-14T09:25:00", "job": "sz-tldr-5min", "tier": "STANDARD", "output_count": 2},
+        {"at": "2026-12-14T10:05:00", "job": "sz-tldr-5min", "tier": "STANDARD", "output_count": 9}]) + "\n")
     mstd = w("mstd.json", json.dumps({"standards": {"structure": [
         {"key": "report_tier_minimal_max_lines", "value": 12},
         {"key": "report_tier_standard_max_lines", "value": 30},
@@ -3986,16 +4498,16 @@ def selftest():
     # union 09:00-09:30 = 30 active (not 20+20), runs 2, reports 2, items 5, idle 09:30-10:00
     good_m = ("[MANIFESTO · STANDARD]\n"
               "[Scene JSON](https://example.com/s.json) · [Player](https://example.com/p.js) · [Live video](https://example.com/)\n"
-              "hour: 2026-12-16T09\nactive_minutes: 30\nruns: 2\nreports: 2\nitems: 5\n"
+              "hour: 2026-12-14T09\nactive_minutes: 30\nruns: 2\nreports: 2\nitems: 5\n"
               "## Account\nThe lead spent the first half hour fixing types and answering reviews.\n"
               "idle: 09:30-10:00 cause=waiting on reviewer verdicts source=blocker\n")
-    mbase = {"hour": "2026-12-16T09", "stamps": mstamps, "history": mhist,
+    mbase = {"hour": "2026-12-14T09", "stamps": mstamps, "history": mhist,
              "standards": mstd, "instance": "OPS-MANIFESTO-1"}
     t(run(cmd_manifesto_report, dict(mbase, record=w("m.md", good_m))) == 0,
       "manifesto good (union active, recomputed counts)")
     t(run(cmd_manifesto_report, dict(mbase, record=w("m2.md", good_m.replace("active_minutes: 30", "active_minutes: 9999")))) != 0,
       "manifesto planted active_minutes 9999 refused")
-    t(run(cmd_manifesto_report, dict(mbase, record=w("m3.md", good_m.replace("hour: 2026-12-16T09", "hour: 2026-12-16T09EVIL")))) != 0,
+    t(run(cmd_manifesto_report, dict(mbase, record=w("m3.md", good_m.replace("hour: 2026-12-14T09", "hour: 2026-12-14T09EVIL")))) != 0,
       "manifesto planted hour EVIL suffix refused")
     t(run(cmd_manifesto_report, dict(mbase, record=w("m4.md", good_m.replace("[MANIFESTO · STANDARD]", "[MANIFESTO · MINIMAL]")))) != 0,
       "manifesto MINIMAL with active minutes refused")
@@ -4004,10 +4516,10 @@ def selftest():
       "manifesto missing links line refused")
     t(run(cmd_manifesto_report, dict(mbase, record=w("m6.md", good_m.replace("idle: 09:30-10:00", "idle: 09:40-10:00")))) != 0,
       "manifesto invented idle gap refused")
-    mh = w("mh.jsonl", json.dumps({"hour": "2026-12-16T09", "instance": "OPS-MANIFESTO-1",
+    mh = w("mh.jsonl", json.dumps({"hour": "2026-12-14T09", "instance": "OPS-MANIFESTO-1",
            "tier": "STANDARD", "active_minutes": 30, "items": 5,
-           "at": "2026-12-16T10:01:00-05:00"}) + "\n")
-    mhbase = {"hour": "2026-12-16T09", "instance": "OPS-MANIFESTO-1",
+           "at": "2026-12-14T10:01:00-05:00"}) + "\n")
+    mhbase = {"hour": "2026-12-14T09", "instance": "OPS-MANIFESTO-1",
               "manifesto": os.path.join(d, "m.md")}
     t(run(cmd_manifesto_history, dict(mhbase, record=mh)) == 0,
       "manifesto-history exactly once, bound to manifesto, accepted")
@@ -4016,44 +4528,44 @@ def selftest():
       "manifesto-history duplicate append refused")
     # OPS-MANIFESTO r4 plants
     t(run(cmd_manifesto_history, dict(mhbase, record=w("mh3.jsonl",
-        json.dumps({"hour": "2026-12-16T09", "instance": "OPS-MANIFESTO-1"}) + "\n"))) != 0,
+        json.dumps({"hour": "2026-12-14T09", "instance": "OPS-MANIFESTO-1"}) + "\n"))) != 0,
       "manifesto-history bare hour+instance line refused (r4)")
     t(run(cmd_manifesto_history, dict(mhbase, record=w("mh4.jsonl", json.dumps(
-        {"hour": "2026-12-16T09", "instance": "OPS-MANIFESTO-1", "tier": "banana",
+        {"hour": "2026-12-14T09", "instance": "OPS-MANIFESTO-1", "tier": "banana",
          "active_minutes": 9999, "items": -5, "at": "banana"}) + "\n"))) != 0,
       "manifesto-history banana tier/active/items/at refused (r4)")
     t(run(cmd_manifesto_history, dict(mhbase, record=w("mh5.jsonl", read(mh) + json.dumps(
-        {"hour": "2026-12-16T09", "instance": "OPS-MANIFESTO-2", "tier": "STANDARD",
-         "active_minutes": 30, "items": 5, "at": "2026-12-16T10:02:00-05:00"}) + "\n"))) != 0,
+        {"hour": "2026-12-14T09", "instance": "OPS-MANIFESTO-2", "tier": "STANDARD",
+         "active_minutes": 30, "items": 5, "at": "2026-12-14T10:02:00-05:00"}) + "\n"))) != 0,
       "manifesto-history second same-hour manifesto, other instance, refused (r4)")
     t(run(cmd_manifesto_history, dict(mhbase, record=w("mh6.jsonl",
-        '{"hour": "2026-12-16T08", "hour": "2026-12-16T09", "instance": "OPS-MANIFESTO-1",'
+        '{"hour": "2026-12-14T08", "hour": "2026-12-14T09", "instance": "OPS-MANIFESTO-1",'
         ' "tier": "STANDARD", "active_minutes": 30, "items": 5,'
-        ' "at": "2026-12-16T10:01:00-05:00"}\n'))) != 0,
+        ' "at": "2026-12-14T10:01:00-05:00"}\n'))) != 0,
       "manifesto-history duplicate JSON hour keys refused (r4)")
     t(run(cmd_manifesto_history, dict(mhbase, record=w("mh7.jsonl",
         "garbage line\n" + read(mh)))) != 0,
       "manifesto-history garbage line around append refused (r4)")
     t(run(cmd_manifesto_history, dict(mhbase, record=w("mh8.jsonl", json.dumps(
-        {"hour": "2026-12-16T09", "instance": "OPS-MANIFESTO-1", "tier": "FULL",
-         "active_minutes": 30, "items": 5, "at": "2026-12-16T10:01:00-05:00"}) + "\n"))) != 0,
+        {"hour": "2026-12-14T09", "instance": "OPS-MANIFESTO-1", "tier": "FULL",
+         "active_minutes": 30, "items": 5, "at": "2026-12-14T10:01:00-05:00"}) + "\n"))) != 0,
       "manifesto-history tier not bound to manifesto refused (r4)")
     # r4 timezone: offset-aware NY stamps inside their NY hour; honest seals,
     # zero-activity MINIMAL over the worked hour refuses
     ostamps = w("ostamps.jsonl", "\n".join(json.dumps(x) for x in [
-        {"run": "tldr", "start": "2026-12-16T09:00:00-05:00"},
-        {"run": "tldr", "end": "2026-12-16T09:30:00-05:00", "items": 3}]) + "\n")
+        {"run": "tldr", "start": "2026-12-14T09:00:00-05:00"},
+        {"run": "tldr", "end": "2026-12-14T09:30:00-05:00", "items": 3}]) + "\n")
     ohist = w("ohist.jsonl", json.dumps(
-        {"at": "2026-12-16T09:05:00-05:00", "job": "sz-tldr-5min",
+        {"at": "2026-12-14T09:05:00-05:00", "job": "sz-tldr-5min",
          "tier": "STANDARD", "output_count": 3}) + "\n")
-    obase = {"hour": "2026-12-16T09", "stamps": ostamps, "history": ohist,
+    obase = {"hour": "2026-12-14T09", "stamps": ostamps, "history": ohist,
              "standards": mstd, "instance": "OPS-MANIFESTO-1"}
     good_o = good_m.replace("runs: 2", "runs: 1").replace("reports: 2", "reports: 1") \
                    .replace("items: 5", "items: 3")
     t(run(cmd_manifesto_report, dict(obase, record=w("mo.md", good_o))) == 0,
       "manifesto offset-aware NY stamps honest active 30 accepted (r4)")
     zero_m = ("[MANIFESTO · MINIMAL]\n" + good_m.splitlines()[1] + "\n"
-              "hour: 2026-12-16T09\nactive_minutes: 0\nruns: 0\nreports: 0\nitems: 0\n"
+              "hour: 2026-12-14T09\nactive_minutes: 0\nruns: 0\nreports: 0\nitems: 0\n"
               "## Account\nNothing at all happened during this quiet hour today.\n"
               "idle: 09:00-10:00 cause=waiting on reviewer verdicts source=blocker\n")
     t(run(cmd_manifesto_report, dict(obase, record=w("mz.md", zero_m))) != 0,
@@ -4061,15 +4573,15 @@ def selftest():
     # r4 strict stamps/history
     for label, stamps, hist in [
         ("negative output_count", ostamps, w("hneg.jsonl", json.dumps(
-            {"at": "2026-12-16T09:05:00-05:00", "output_count": -5}) + "\n")),
+            {"at": "2026-12-14T09:05:00-05:00", "output_count": -5}) + "\n")),
         ("float output_count 2.9", ostamps, w("hfloat.jsonl", json.dumps(
-            {"at": "2026-12-16T09:05:00-05:00", "output_count": 2.9}) + "\n")),
+            {"at": "2026-12-14T09:05:00-05:00", "output_count": 2.9}) + "\n")),
         ("duplicate output_count keys", ostamps, w("hdup.jsonl",
-            '{"at": "2026-12-16T09:05:00-05:00", "output_count": 999, "output_count": 3}\n')),
+            '{"at": "2026-12-14T09:05:00-05:00", "output_count": 999, "output_count": 3}\n')),
         ("garbage history line", ostamps, w("hgarb.jsonl", "garbage\n" + read(ohist))),
         ("duplicated stamps", w("sdup.jsonl", read(ostamps) + read(ostamps)), ohist),
         ("unclosed run", w("sopen.jsonl", json.dumps(
-            {"run": "tldr", "start": "2026-12-16T09:00:00-05:00"}) + "\n"), ohist),
+            {"run": "tldr", "start": "2026-12-14T09:00:00-05:00"}) + "\n"), ohist),
         ("garbage stamp line", w("sgarb.jsonl", "garbage\n" + read(ostamps)), ohist)]:
         t(run(cmd_manifesto_report, dict(obase, stamps=stamps, history=hist,
               record=os.path.join(d, "mo.md"))) != 0,
@@ -4081,14 +4593,14 @@ def selftest():
             {"key": "report_tier_full_max_lines", "value": 60}]}})),
         record=os.path.join(d, "mo.md"))) != 0,
       "manifesto standards missing chart/audio keys refused (r4)")
-    t(run(cmd_manifesto_history, {"record": mh, "hour": "2026-12-16T09", "instance": "X", "absent": "yes"}) != 0,
+    t(run(cmd_manifesto_history, {"record": mh, "hour": "2026-12-14T09", "instance": "X", "absent": "yes"}) != 0,
       "manifesto-history already-sealed refused")
-    t(run(cmd_manifesto_history, {"record": mh, "hour": "2026-12-16T10", "instance": "X", "absent": "yes"}) == 0,
+    t(run(cmd_manifesto_history, {"record": mh, "hour": "2026-12-14T10", "instance": "X", "absent": "yes"}) == 0,
       "manifesto-history absent hour accepted")
     mnote = lambda **kw: w("mnote.md", "".join(f"{k}: {v}\n" for k, v in
-        {"instance": "OPS-MANIFESTO-1", "hour": "2026-12-16T09", "tier": "STANDARD",
+        {"instance": "OPS-MANIFESTO-1", "hour": "2026-12-14T09", "tier": "STANDARD",
          "active_minutes": "30", **kw}.items()))
-    mnbase = {"instance": "OPS-MANIFESTO-1", "hour": "2026-12-16T09",
+    mnbase = {"instance": "OPS-MANIFESTO-1", "hour": "2026-12-14T09",
               "manifesto": os.path.join(d, "m.md")}
     t(run(cmd_manifesto_note, dict(mnbase, record=mnote())) == 0,
       "manifesto-note bound tier/active accepted (r3)")
@@ -4105,18 +4617,18 @@ def selftest():
         t(run(cmd_manifesto_report, dict(mbase, record=w("mr5.md", doc))) != 0,
           f"manifesto {label} refused (r5)")
     t(run(cmd_manifesto_report, dict(obase, stamps=w("ssem.jsonl", read(ostamps) +
-        '{"extra": 1, "end": "2026-12-16T09:30:00-05:00", "run": "tldr", "items": 3}\n'),
+        '{"extra": 1, "end": "2026-12-14T09:30:00-05:00", "run": "tldr", "items": 3}\n'),
         record=os.path.join(d, "mo.md"))) != 0,
       "manifesto semantic duplicate stamp reordered+extra key refused (r5)")
     for label, hist in [
         ("semantic duplicate history", read(ohist) +
-            '{"output_count": 3, "extra": 1, "job": "sz-tldr-5min", "at": "2026-12-16T09:05:00-05:00"}\n'),
+            '{"output_count": 3, "extra": 1, "job": "sz-tldr-5min", "at": "2026-12-14T09:05:00-05:00"}\n'),
         ("history line no at", read(ohist) + json.dumps(
             {"job": "sz-tldr-5min", "output_count": 99}) + "\n"),
         ("hour-keyed output_count line", read(ohist) + json.dumps(
-            {"hour": "2026-12-16T09", "instance": "OPS-MANIFESTO-9", "tier": "STANDARD",
+            {"hour": "2026-12-14T09", "instance": "OPS-MANIFESTO-9", "tier": "STANDARD",
              "active_minutes": 30, "items": 3, "output_count": 99,
-             "at": "2026-12-16T09:40:00-05:00"}) + "\n")]:
+             "at": "2026-12-14T09:40:00-05:00"}) + "\n")]:
         t(run(cmd_manifesto_report, dict(obase, history=w("hr5.jsonl", hist),
               record=os.path.join(d, "mo.md"))) != 0,
           f"manifesto {label} refused (r5)")
@@ -4127,10 +4639,10 @@ def selftest():
         ("at in 2020 before hour ends", json.dumps(
             dict(mhgood, at="2020-01-01T00:00:00-05:00")) + "\n"),
         ("capitalised Hour second line", read(mh) + json.dumps(
-            {"Hour": "2026-12-16T09", "instance": "OPS-MANIFESTO-2", "tier": "FULL",
-             "active_minutes": 60, "items": 99, "at": "2026-12-16T10:02:00-05:00"}) + "\n"),
+            {"Hour": "2026-12-14T09", "instance": "OPS-MANIFESTO-2", "tier": "FULL",
+             "active_minutes": 60, "items": 99, "at": "2026-12-14T10:02:00-05:00"}) + "\n"),
         ("hour-keyed output_count inside hour", json.dumps(
-            dict(mhgood, output_count=99, at="2026-12-16T09:40:00-05:00")) + "\n"),
+            dict(mhgood, output_count=99, at="2026-12-14T09:40:00-05:00")) + "\n"),
         ("history line no at", json.dumps(
             {"job": "sz-tldr-5min", "output_count": 99}) + "\n" + read(mh))]:
         t(run(cmd_manifesto_history, dict(mhbase, record=w("mhr5.jsonl", hist))) != 0,
@@ -4240,6 +4752,80 @@ def selftest():
         t(run(cmd_spoken_script, {"record": w("scriptr5.txt", script),
                                   "voice": voice}) != 0,
           f"spoken script {label} refused (r5)")
+    # OPS-MANIFESTO r6 plants
+    for label, extra in [
+        ("heading active", "## active_minutes: 9999\n"), ("bullet active", "- active_minutes: 9999\n"),
+        ("checkbox active", "- [ ] active_minutes: 9999\n"), ("bold active", "**active_minutes:** 9999\n"),
+        ("table active", "| active_minutes | 9999 |\n"), ("blockquote active", "> active_minutes: 9999\n"),
+        ("equals active", "active_minutes = 9999\n"), ("hyphenated active", "active-minutes: 9999\n"),
+        ("checkbox result FAILED", "- [ ] result: FAILED\n"), ("heading result FAILED", "## result: FAILED\n"),
+        ("bold result FAILED", "**result:** FAILED\n"), ("equals result FAILED", "result = FAILED\n"),
+        ("status FAILED", "status: FAILED\n"), ("verdict FAILED", "verdict: FAILED\n"),
+        ("lifecycle FAILED", "lifecycle: FAILED\n"), ("tier MINIMAL line", "tier: MINIMAL\n"),
+        ("instance OTHER-9 line", "instance: OTHER-9\n"), ("winner key", "winner: banana\n"),
+        ("second FULL header", "[MANIFESTO \u00b7 FULL]\n")]:
+        t(run(cmd_manifesto_report, dict(mbase, record=w("mr6.md", good_m + extra))) != 0,
+          f"manifesto {label} refused (r6)")
+    t(run(cmd_manifesto_report, dict(mbase, record=w("mr6b.md",
+        good_m.replace("[MANIFESTO \u00b7 STANDARD]", "[MANIFESTO \u00b7 STANDARD] FAILED")))) != 0,
+      "manifesto FAILED trailing tier header refused (r6)")
+    t(run(cmd_manifesto_report, dict(mbase, record=w("mr6c.md", good_m))) == 0,
+      "manifesto honest still seals (r6 control)")
+    for label, extra in [
+        ("heading active", "## active_minutes: 9999\n"), ("table active", "| active_minutes | 9999 |\n"),
+        ("hyphenated active", "active-minutes: 9999\n"), ("bullet tier FULL", "- tier: FULL\n"),
+        ("bold result FAILED", "**result:** FAILED\n"), ("equals result FAILED", "result = FAILED\n"),
+        ("status FAILED", "status: FAILED\n"), ("winner key", "winner: banana\n"),
+        ("blockquote hour banana", "> hour: banana\n")]:
+        t(run(cmd_manifesto_note, dict(mnbase, record=w("mnoter6.md",
+            read(os.path.join(d, "mnote.md")) + extra))) != 0,
+          f"manifesto-note {label} refused (r6)")
+    for label, hist in [
+        ("offset-spelled second same-hour line", read(mh) + json.dumps(
+            {"hour": "2026-12-14T09-05", "instance": "OPS-MANIFESTO-2", "tier": "FULL",
+             "active_minutes": 60, "items": 99, "at": "2026-12-14T10:02:00-05:00"}) + "\n"),
+        ("at in 2999", json.dumps(dict(mhgood, at="2999-01-01T00:00:00-05:00")) + "\n"),
+        ("at bare next-day date", json.dumps(dict(mhgood, at="2026-12-15")) + "\n")]:
+        t(run(cmd_manifesto_history, dict(mhbase, record=w("mhr6.jsonl", hist))) != 0,
+          f"manifesto-history {label} refused (r6)")
+    t(run(cmd_manifesto_history, {"record": w("mhabs.jsonl", json.dumps(
+            {"hour": "2026-12-14T09-05", "instance": "OPS-MANIFESTO-2", "tier": "FULL",
+             "active_minutes": 60, "items": 99, "at": "2026-12-14T10:02:00-05:00"}) + "\n"),
+          "hour": "2026-12-14T09", "instance": "X", "absent": "yes"}) != 0,
+      "manifesto-history absent gate offset-spelled sealed hour refused (r6)")
+    t(run(cmd_manifesto_report, dict(obase, stamps=w("spair.jsonl", read(ostamps) + json.dumps(
+            {"run": "tldr", "start": "2026-12-14T09:00:00-05:00",
+             "end": "2026-12-14T09:30:00-05:00"}) + "\n"),
+          record=os.path.join(d, "mo.md"))) != 0,
+      "manifesto paired+single same run interval refused (r6)")
+    t(run(cmd_manifesto_report, dict(obase, stamps=w("sextra.jsonl",
+            json.dumps({"run": "tldr", "start": "2026-12-14T09:00:00-05:00",
+                        "result": "FAILED", "output_count": 99}) + "\n" + read(ostamps)),
+          record=os.path.join(d, "mo.md"))) != 0,
+      "manifesto stamp extra result/output_count refused (r6)")
+    for label, hist in [
+        ("history extra status/tier/active", read(ohist) + json.dumps(
+            {"at": "2026-12-14T09:10:00-05:00", "job": "x", "output_count": 1,
+             "status": "FAILED", "tier": "FULL", "active_minutes": 9999}) + "\n"),
+        ("history hyphenated output-count", read(ohist) + json.dumps(
+            {"at": "2026-12-14T09:10:00-05:00", "job": "x", "output_count": 1,
+             "output-count": 99}) + "\n"),
+        ("own-instance in-hour output_count 99", read(ohist) + json.dumps(
+            {"at": "2026-12-14T09:10:00-05:00", "instance": "OPS-MANIFESTO-1",
+             "output_count": 99}) + "\n")]:
+        t(run(cmd_manifesto_report, dict(obase, history=w("hr6.jsonl", hist),
+              record=os.path.join(d, "mo.md"))) != 0,
+          f"manifesto {label} refused (r6)")
+    for label, script in [
+        ("ab-build", "the ab-build job went well in the hour today\n"),
+        ("rev-row", "the rev-row job went well in the hour today\n"),
+        ("tx-amend", "the tx-amend job went well in the hour today\n"),
+        ("img-find", "the img-find job went well in the hour today\n"),
+        ("sys-lens", "the sys-lens job went well in the hour today\n"),
+        ("ops_plan_hour", "the ops_plan_hour job went well in the hour today\n"),
+        ("OpsPlanHour", "the OpsPlanHour job went well in the hour today\n")]:
+        t(run(cmd_spoken_script, {"record": w("scriptr6.txt", script), "voice": voice}) != 0,
+          f"spoken script {label} refused (r6)")
     print(f"ops_checks selftest {ok[0]}/{ok[1]}")
     return 0 if ok[0] == ok[1] else 1
 

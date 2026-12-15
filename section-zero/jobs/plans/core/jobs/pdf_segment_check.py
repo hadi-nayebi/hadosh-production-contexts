@@ -31,7 +31,9 @@ BEAT_ID = r"B\d{3}(?:\.\d+)?[a-z]?(?:\s?s\d)?"
 BEAT_LINE = re.compile(r"^(" + BEAT_ID + r")\s+(\S.*)$")
 # table row form used by locked transcripts: | B057 | text | ... |  (id cell may carry an upper-case tag: "B049a NEW")
 BEAT_ROW = re.compile(r"^\|\s*(" + BEAT_ID + r")(?:\s+[A-Z][A-Z ]*)?\s*\|\s*([^|]*\S)\s*\|")
-BEAT_CAND = re.compile(r"^\|?\s*[Bb]\d")  # r8: lowercase b005 line/row dropped silently   # any line that looks like a beat line must parse, never vanish (Noema r2 1b)
+# r8 lowercase b005; r9 markdown forms (bullet/heading/blockquote/bold/
+# bracket/checkbox/indented table row) hid a B005 assigned to no segment.
+BEAT_CAND = re.compile(r"^\s*(?:>\s*)*(?:#{1,6}\s+)?(?:[-*+]\s+(?:\[[ xX]\]\s+)?|\[[ xX]\]\s+|\d+[.)]\s+)?(?:\*\*|__|~~|\*|_|\[|\()?\s*\|?\s*[Bb]\d")
 WORD = re.compile(r"[A-Za-z][A-Za-z']+")
 
 
@@ -39,8 +41,10 @@ def distinct_words(t):
     return len({w.lower() for w in WORD.findall(str(t))})
 END_SENT = re.compile(r"[.!?\u2026][\"'\u201d\u2019)\]*_]*\s*$")
 # PDF-SEGMENT r6: a boundary after "Mr." passed as a sentence end.
-ABBREV_END = re.compile(r"(?:\b(?:Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|vs|etc|approx|Fig|Figs|No|Nos|Vol|Vols|pp|ed|eds|al|cf|viz|Dept|Univ|Assn|Bros|Inc|Ltd|Corp|Co|Capt|Lt|ca|ibid|p|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|Mon|Tue|Tues|Wed|Thu|Thur|Thurs|Fri|Sat|Sun|a\.m|p\.m|e\.g|i\.e|U\.S|U\.K|Ph\.D|M\.D|B\.A|M\.A)|\b[A-Za-z])\.[\"\'\u201d\u2019)\]*_]*\s*$", re.I)  # r8: fig./no./mr./dr./j. split sentences
+ABBREV_END = re.compile(r"(?:\b(?:Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|vs|etc|approx|Fig|Figs|No|Nos|Vol|Vols|pp|ed|eds|al|cf|viz|Dept|Univ|Assn|Bros|Inc|Ltd|Corp|Co|Capt|Lt|ca|ibid|p|Gen|Sen|Rep|Gov|Rev|Hon|Sgt|Col|Maj|Adm|Eq|Ref|Sec|Ch|Art|est|incl|cont|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|Mon|Tue|Tues|Wed|Thu|Thur|Thurs|Fri|Sat|Sun|a\.m|p\.m|e\.g|i\.e|U\.S|U\.K|Ph\.D|M\.D|B\.A|M\.A)|\b[A-Za-z])\.[\"\'\u201d\u2019)\]*_]*\s*$", re.I)  # r8: fig./no./mr./dr./j. split sentences
 BEAT_ID_EXACT = re.compile(r"^B\d{3}(?:\.\d+)?[a-z]?(?:s\d)?$")
+# r9: zero-width/space/newline ids passed; ids are a plain charset only.
+PLAIN_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 
 def ends_sentence(text):
     return bool(END_SENT.search(text)) and not ABBREV_END.search(text)
@@ -101,13 +105,17 @@ def std_panels(path):
                 (isinstance(gv, list) and gv and all(isinstance(x, dict) for x in gv))):
             return None, f"standard_missing: standards group {g!r} missing, empty or not a group shape (object/entry list) — job must STOP"
     # panels_per_page defined exactly once, in the visual group (r7: duplicate keys/list entries passed).
+    # r9: capitalised Panels_Per_Page beside panels_per_page defined the
+    # cap twice; count definitions case/hyphen-insensitively, dict+list.
     defs = []
     for g, gv in d.items():
-        if isinstance(gv, dict) and "panels_per_page" in gv:
-            defs.append((g, gv["panels_per_page"]))
+        if isinstance(gv, dict):
+            for k, v in gv.items():
+                if re.sub(r"[- ]+", "_", str(k).casefold()) == "panels_per_page":
+                    defs.append((g, v))
         elif isinstance(gv, list):
             for x in gv:
-                if isinstance(x, dict) and x.get("key") == "panels_per_page":
+                if isinstance(x, dict) and re.sub(r"[- ]+", "_", str(x.get("key", "")).casefold()) == "panels_per_page":
                     defs.append((g, x.get("value")))
     if len(defs) != 1 or defs[0][0] != "visual":
         return None, f"standard_missing: panels_per_page must be defined exactly once in the visual group, found {[(g, v) for g, v in defs]} — job must STOP"
@@ -162,6 +170,7 @@ def check(seg_path, tx_path, std_path, note=None, unit=None):
         else:
             sid = s["id"].strip()
             if s["id"] != sid: errs.append(f"{tag}: segment id {s['id']!r} has surrounding whitespace (ids exactly as named)")
+            elif not PLAIN_ID.match(sid): errs.append(f"{tag}: segment id {s['id']!r} is not a plain id (zero-width/space/newline refuse)")
         if not sid: errs.append(f"{tag}: no segment id")
         elif sid in seg_ids: errs.append(f"{tag}: duplicate segment id {sid}")
         seg_ids.add(sid)
@@ -192,6 +201,7 @@ def check(seg_path, tx_path, std_path, note=None, unit=None):
             else:
                 pid = p["id"].strip()
                 if p["id"] != pid: errs.append(f"{tag} panel {j}: panel id {p['id']!r} has surrounding whitespace (ids exactly as named)")
+                elif not PLAIN_ID.match(pid): errs.append(f"{tag} panel {j}: panel id {p['id']!r} is not a plain id (zero-width/space/newline refuse)")
             if not pid: errs.append(f"{tag} panel {j}: no id")
             elif pid in panel_ids: errs.append(f"{tag} panel {pid}: duplicate panel id")
             panel_ids.add(pid)
@@ -222,6 +232,8 @@ def check(seg_path, tx_path, std_path, note=None, unit=None):
             pid = str(c.get("panel", "")).strip() if isinstance(c.get("panel"), str) else ""
             if isinstance(c.get("panel"), str) and c["panel"] != pid:
                 errs.append(f"{tag}: consolidation panel {c['panel']!r} has surrounding whitespace (ids exactly as named)")
+            elif isinstance(c.get("panel"), str) and not PLAIN_ID.match(pid):
+                errs.append(f"{tag}: consolidation panel {c['panel']!r} is not a plain id (zero-width/space/newline refuse)")
             cb = list(c.get("beats", [])) if isinstance(c.get("beats"), list) else None
             if pid not in pmap: errs.append(f"{tag}: consolidation names unknown panel {pid!r}"); continue
             # r6: duplicate consolidation, single-beat consolidation and
@@ -232,7 +244,9 @@ def check(seg_path, tx_path, std_path, note=None, unit=None):
                 errs.append(f"{tag}: consolidation on single-beat panel {pid} (spurious refuses)")
             if cb is None or cb != pmap[pid]:
                 errs.append(f"{tag}: consolidation for {pid} beats {cb} differ from the panel's {pmap[pid]} in panel order")
-            if not str(c.get("why", "")).strip(): errs.append(f"{tag}: consolidation for {pid} without why")
+            if not isinstance(c.get("why"), str):
+                errs.append(f"{tag}: consolidation for {pid} why {c.get('why')!r} is not a string (list/dict refuse)")
+            elif not c["why"].strip(): errs.append(f"{tag}: consolidation for {pid} without why")
             elif distinct_words(c.get("why")) < 3:
                 errs.append(f"{tag}: consolidation for {pid} why has <3 distinct words (not a reason)")
             covered.add(pid)
@@ -258,17 +272,33 @@ def check(seg_path, tx_path, std_path, note=None, unit=None):
         # "Result: FAILED..." beside bound values passed both checks.
         try: note_text = open(note).read()
         except Exception: note_text = ""
+        # r9: heading/table/checkbox repeats, hyphenated transcript-sha
+        # and extra winner/banana keys sealed; exact known key set, every
+        # markdown form, keys folded case/hyphen/space. Negated results
+        # ("not written", "nothing segmented", "segments missing") seal
+        # no longer: negation around the positive verb refuses.
         bound = ("instance", "unit", "segments", "transcript_sha", "result")
+        key_re = re.compile(r"^\s*(?:>\s*)*(?:#{1,6}\s+)?(?:[-*+]\s+(?:\[[ xX]\]\s+)?|\d+[.)]\s+|\[[ xX]\]\s+)?\s*(?:\*\*|__|~~|\*|_|`|\"|'|\[)?([A-Za-z_][\w-]*(?: [A-Za-z_][\w-]*)*)(?:\*\*|__|~~|\*|_|`|\"|'|\])?\s*[:=\uff1a]\s*(.*?)\s*$")
+        table_re = re.compile(r"^\s*(?:>\s*)*\|\s*(?:\*\*|__|~~|\*|_|`|\"|'|\[)?([A-Za-z_][\w-]*(?: [A-Za-z_][\w-]*)*)(?:\*\*|__|~~|\*|_|`|\"|'|\])?\s*\|\s*(.*?)\s*\|?\s*$")
         seen_keys = {}
         for line in note_text.splitlines():
-            m = re.match(r"^\s*([A-Za-z_][\w-]*)\s*[:=]\s*(.*?)\s*$", line)
-            if not m or m.group(1).lower() not in bound: continue
-            k = m.group(1).lower()
-            if k in seen_keys or m.group(1) != k or line[:1].isspace():
-                errs.append(f"submit note bound key {m.group(1)!r} repeated/capitalised/indented (exactly one column-0 lowercase {k}: line)")
+            if not line.strip(): continue
+            m = key_re.match(line) or table_re.match(line)
+            if not m:
+                errs.append(f"submit note non-key line {line.strip()[:40]!r} (exact key set {list(bound)})")
+                continue
+            k = re.sub(r"[- ]+", "_", m.group(1).casefold()).strip("_")
+            if k not in bound:
+                errs.append(f"submit note extra key {m.group(1)!r} outside exact key set {list(bound)} (status/winner/banana refuse)")
+                continue
+            if k in seen_keys or m.group(1) != k or not line.startswith(k + ":"):
+                errs.append(f"submit note bound key {m.group(1)!r} repeated/capitalised/indented/markdown (exactly one column-0 lowercase {k}: line)")
             seen_keys[k] = m.group(2)
-            if k == "result" and re.search(r"(?i)\b(failed|fail|failure|blocked)\b", m.group(2)):
-                errs.append(f"submit note result {m.group(2)!r} reports failure on a submit note")
+            if k == "result":
+                val = m.group(2)
+                neg = re.search(r"(?i)\b(not|no|never|nothing|none|without|isn'?t|wasn'?t|aren'?t|weren'?t|hasn'?t|haven'?t|didn'?t|doesn'?t|don'?t|cannot|can'?t)\s+(?:\w+\s+){0,3}?(written|segmented|checked|done|complete|completed|submitted|created|added|sealed|verified|ready|ok|passed|success)\b", val)
+                if re.search(r"(?i)\b(failed|fail|failure|blocked)\b|\b(missing entirely|segments? missing|\w+ (is|are|was|were) missing)\b", val) or neg:
+                    errs.append(f"submit note result {val!r} reports failure/negation on a submit note")
         if len(counts) != 1:
             errs.append(f"submit note needs exactly one 'segments: N' line, has {len(counts)}")
         elif int(counts[0]) != len(segs):
@@ -430,6 +460,42 @@ def selftest():
         assert any("bound key" in x for x in e), (extra, e); n += 1
     e = check(gpath, tx, st, note=j("r8n-fail.md", honest_note.replace("segments written and checked", "FAILED nothing segmented today")))
     assert any("reports failure" in x for x in e), e; n += 1
+
+    # Noema PDF-SEGMENT r9 plants
+    for k, extra in enumerate(["## segments: 999\n", "| segments | 999 |\n", "- [ ] segments: 999\n",
+                               "## result: FAILED nothing done\n", "| result | FAILED nothing |\n",
+                               "- [ ] result: FAILED nothing\n", "## status: FAILED\n",
+                               "transcript-sha: wrong\n", "winner: me\n", "banana: split\n",
+                               "status: done and checked\n"]):
+        e = check(gpath, tx, st, note=j(f"r9n{k}.md", honest_note + extra))
+        assert e, (extra, e); n += 1
+    for k, res in enumerate(["not written, nothing segmented today", "no segments were written today",
+                             "segments not written and checked", "written but nothing segmented today",
+                             "not done, segments missing entirely"]):
+        e = check(gpath, tx, st, note=j(f"r9neg{k}.md", honest_note.replace("segments written and checked", res)))
+        assert any("failure/negation" in x for x in e), (res, e); n += 1
+    bad("r9cap.json", good, "exactly once", stp=j("r9caps.json", {"standards": {"transcript": {"locked": True}, "visual": {"panels_per_page": 4, "Panels_Per_Page": 1}, "structure": {"segmentation": "x"}}}))
+    bad("r9capl.json", good, "exactly once", stp=j("r9capls.json", {"standards": {"transcript": {"locked": True}, "visual": [{"key": "panels_per_page", "value": 4}, {"key": "Panels_Per_Page", "value": 1}], "structure": {"segmentation": "x"}}}))
+    for k, (where, val) in enumerate([("seg", "S\u200b1"), ("panel", "P\u200b1"), ("panel", "P 1"),
+                                      ("panel", "P1\nFAIL injected line here"), ("seg", "S 1")]):
+        g = _cp.deepcopy(good)
+        if where == "seg": g["segments"][0]["id"] = val
+        else:
+            g["segments"][0]["panels"][0]["id"] = val
+            g["segments"][0]["consolidations"][0]["panel"] = val
+        bad(f"r9id{k}.json", g, "not a plain id")
+    for k, why in enumerate([["one", "idea", "here"], {"reason": "one idea here"}]):
+        g = _cp.deepcopy(good); g["segments"][0]["consolidations"][0]["why"] = why
+        bad(f"r9why{k}.json", g, "is not a string")
+    for k, hidden in enumerate(["- B005  Hidden beat.\n", "## B005  Hidden beat.\n", "> B005  Hidden beat.\n",
+                                "**B005** Hidden beat.\n", "[B005] Hidden beat.\n", "- [ ] B005  Hidden beat.\n",
+                                "  | B005 | Hidden beat. |\n"]):
+        bad(f"r9tx{k}.json", good, "do not parse",
+            txp=j(f"r9tx{k}.md", "B001  Hello there.\nB002  World is big.\n" + hidden + "B003  More words\nB004  end of it.\n"))
+    for k, ending in enumerate(["Gen.", "Sen.", "Rep.", "Gov.", "Rev.", "Hon.", "Sgt.", "Col.", "Maj.", "Adm.",
+                                "Eq.", "Ref.", "Sec.", "Ch.", "Art.", "est.", "incl.", "cont."]):
+        txa = j(f"r9ab{k}.md", f"B001  It ended {ending}\nB002  Smith at dawn.\nB003  More words\nB004  end of it.\n")
+        bad(f"r9ab{k}.json", seg2, "splits a sentence", txp=txa)
     print(f"pdf_segment_check selftest PASS {n}/{n}")
 
 

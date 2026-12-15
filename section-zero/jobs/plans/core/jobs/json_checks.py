@@ -266,7 +266,7 @@ def _entry_dims(a):
     return dims, None
 
 
-def cmd_registry_swap(reg_file, old, new):
+def cmd_registry_swap(reg_file, old, new, unit_files=()):
     # r11: duplicate JSON keys (old status draft-then-retired, entries
     # []-then-good) passed on last-wins parsing; strict parse refuses.
     try:
@@ -279,6 +279,39 @@ def cmd_registry_swap(reg_file, old, new):
     if not isinstance(rows, list) or (isinstance(reg, dict) and 'assets' in reg):
         print('registry-swap: registry has no canonical entries list '
               '(ASSET-REGISTER shape; assets list refuses)'); return 1
+    # r12: exact registry record -- entry extra approved: false /
+    # status2: draft / banana keys and a case-variant duplicate id
+    # NEW1 draft entry sealed; every entry is checked, ids fold case.
+    if set(reg) != {'entries'}:
+        print(f"registry-swap: registry top-level keys {sorted(reg)} != "
+              "['entries'] (exact registry record refused)"); return 1
+    _ENTRY_KEYS = {'id', 'plan_row', 'status', 'medium', 'role', 'unit',
+                   'pdf_sha', 'plan_sha', 'asset_path', 'asset_sha256',
+                   'producer_instance', 'register_instance', 'provenance',
+                   'measured', 'reason', 'reuse_approved_for'}
+    _seen_ids = set()
+    for _e in rows:
+        if not isinstance(_e, dict) or not isinstance(_e.get('id'), str) \
+                or not _e['id'].strip():
+            print(f'registry-swap: registry entry without a string id: {_e!r}')
+            return 1
+        if set(_e) - _ENTRY_KEYS:
+            print(f"registry-swap: entry {_e['id']} unknown keys "
+                  f"{sorted(set(_e) - _ENTRY_KEYS)} (exact entry key set)")
+            return 1
+        if _e['id'].strip().casefold() in _seen_ids:
+            print(f"registry-swap: duplicate registry id {_e['id']} "
+                  '(case-insensitive)'); return 1
+        _seen_ids.add(_e['id'].strip().casefold())
+        _m = _e.get('measured')
+        if _m is not None:
+            _MEASURED_KEYS = {'width', 'height', 'duration_s', 'bytes',
+                              'size_bytes', 'rows', 'columns', 'fps',
+                              'sample_rate', 'channels', 'format'}
+            if not isinstance(_m, dict) or set(_m) - _MEASURED_KEYS:
+                print(f"registry-swap: entry {_e['id']} measured keys "
+                      f"{sorted(set(_m) - _MEASURED_KEYS) if isinstance(_m, dict) else _m!r} "
+                      'outside the known measured key set'); return 1
     if old == new:
         print('registry-swap: old and new asset identical'); return 1
     olds = [a for a in rows if isinstance(a, dict) and a.get('id') == old]
@@ -312,6 +345,13 @@ def cmd_registry_swap(reg_file, old, new):
         print('registry-swap: width/height missing for visual medium'); return 1
     if na['medium'] in ('audio', 'video') and 'duration_s' not in nd:
         print('registry-swap: duration_s missing for audio/video'); return 1
+    # r12: data medium, role banana on both rows, no dimensions sealed;
+    # ASSET-REGISTER measured{} is a non-empty object for every medium.
+    for _label, _a in (('old', oa), ('new', na)):
+        if not isinstance(_a.get('measured'), dict) or not _a['measured']:
+            print(f"registry-swap: {_label} entry measured "
+                  f"{_a.get('measured')!r} is not a non-empty object "
+                  '(every medium records measured values)'); return 1
     # r11: entries with no asset_path/asset_sha256, and a new asset_path
     # naming a missing file, passed -- the JSON could point at an approved
     # record with no asset behind it. Both rows carry the canonical
@@ -332,6 +372,40 @@ def cmd_registry_swap(reg_file, old, new):
         print(f'registry-swap: new asset_path {apath!r} does not exist'); return 1
     if os.path.getsize(real) == 0:
         print(f'registry-swap: new asset_path {apath!r} is zero-byte'); return 1
+    # r12: .mp3 file on an image row, asset_path in /tmp, and
+    # unit_before.json itself as the new asset all sealed.
+    _MEDIA_EXT = {'audio': {'.mp3', '.wav', '.m4a', '.ogg', '.flac', '.aac', '.opus'},
+                  'image': {'.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg', '.avif'},
+                  'video': {'.mp4', '.webm', '.mov', '.mkv'},
+                  'blender': {'.blend', '.glb', '.gltf', '.obj', '.fbx', '.png'},
+                  'motion': {'.json', '.html', '.svg', '.mp4', '.webm'},
+                  'data': {'.json', '.csv', '.txt', '.md'}}
+    _ext = os.path.splitext(real)[1].lower()
+    if _ext not in _MEDIA_EXT[na['medium']]:
+        print(f"registry-swap: new asset {apath!r} extension {_ext!r} "
+              f"does not match medium {na['medium']!r}"); return 1
+    real = os.path.realpath(real)
+    def _tree_root(_d):
+        _d = os.path.realpath(_d); _cur = _d
+        while True:
+            if os.path.exists(os.path.join(_cur, '.git')):
+                return _cur
+            _parent = os.path.dirname(_cur)
+            if _parent == _cur:
+                return _d
+            _cur = _parent
+    _roots = [_tree_root(os.getcwd()),
+              _tree_root(os.path.dirname(os.path.abspath(reg_file)))]
+    if not any(real == _r or real.startswith(_r + os.sep) for _r in _roots):
+        print(f'registry-swap: new asset_path {apath!r} is outside the '
+              'repo tree'); return 1
+    for _other in (reg_file,) + tuple(unit_files or ()):
+        if _other and os.path.exists(_other) and \
+                (real == os.path.realpath(_other)
+                 or os.path.samefile(real, _other)):
+            print(f'registry-swap: new asset_path {apath!r} is the '
+                  f'unit/registry file {_other!r} itself, not an asset')
+            return 1
     digest = hashlib.sha256(open(real, 'rb').read()).hexdigest()
     if digest != na['asset_sha256']:
         print(f'registry-swap: new asset file sha256 {digest[:12]} != '
@@ -358,6 +432,9 @@ _FM_TOP_KEYS = frozenset(
     'target_paths may_create_paths depends_on_instances parent_instance '
     'redo_of deadline claimed_by claimed_at claimed_head maker_run '
     'held_since held_minutes done_at own_minutes attempts resolve'.split())
+
+
+_FM_TOP_NORM = frozenset(re.sub(r'[-_]', '', k) for k in _FM_TOP_KEYS)
 
 
 def _front_matter(path):
@@ -402,17 +479,34 @@ def _front_matter(path):
     for line in lines[1:]:
         if line.strip() == '---':
             return fields, dupes
-        m = re.match(r'^(\s*)["\']?([A-Za-z_][A-Za-z0-9_]*)["\']?:\s*(.*)$', line)
+        # r12: hyphenated claimed-by: evil beside claimed_by sealed.
+        m = re.match(r'^(\s*)["\']?([A-Za-z_][A-Za-z0-9_-]*)["\']?\s*:\s*(.*)$', line)
         if not m:
+            # r12: a bare flow-map line {claimed_by: evil} beside the
+            # good line sealed; flow keys naming a top-level field count.
+            for _fk in re.findall(r'[{,]\s*["\']?([A-Za-z_][\w-]*)["\']?\s*:',
+                                  line):
+                if re.sub(r'[-_]', '', _fk.casefold()) in _FM_TOP_NORM:
+                    dupes.append(_fk)
             continue
         indent, key, val = m.group(1), m.group(2), m.group(3)
         folded = key.casefold()
-        if not indent and key == folded:
+        _normk = re.sub(r'[-_]', '', folded)
+        if not indent and key in _FM_TOP_KEYS:
             if key in fields:
                 dupes.append(key)
             fields[key] = val.strip().strip('"').strip("'")
-        elif folded in fields or folded in _FM_TOP_KEYS:
+        elif _normk in _FM_TOP_NORM or folded in fields:
             dupes.append(key)
+        # r12: flow-map duplicate bound keys under a non-container key
+        # (extra: {claimed_by: evil}); scope/resolve/source/deliverables/
+        # git_schema containers legitimately nest their own keys.
+        if '{' in val and key not in ('scope', 'resolve', 'source',
+                                      'deliverables', 'git_schema'):
+            for _fk in re.findall(r'[{,]\s*["\']?([A-Za-z_][\w-]*)["\']?\s*:',
+                                  val):
+                if re.sub(r'[-_]', '', _fk.casefold()) in _FM_TOP_NORM:
+                    dupes.append(_fk)
     raise ValueError(f'{path}: unterminated front matter')
 
 
@@ -426,7 +520,10 @@ def _git_root(path):
 def cmd_check_all_held(config, scope_unit, job_file):
     # Noema ASSET-RELINK r7: bare check_all exit 0 can never pass in the HELD
     # out-of-scope case the type prose describes; this is that HELD shape.
-    cfg = json.load(open(config))
+    try:
+        cfg = _strict_json(config)  # r12: duplicate top-level units key, last-wins
+    except ValueError as e:
+        print(f'check-all-held: {e}'); return 1
     unit_ids = [u.get('id') for u in cfg.get('units', []) if isinstance(u, dict)]
     if scope_unit not in unit_ids:
         print(f'check-all-held: scope unit {scope_unit!r} is not a units[].id in {config} {unit_ids}')
@@ -486,8 +583,23 @@ def cmd_check_all_held(config, scope_unit, job_file):
               f"{fm.get('lifecycle')!r} != HELD (never seal over them)")
         return 1
     held_on = fm.get('held_on', '')
-    unnamed = [u for u in sorted(offenders)
-               if not re.search(r'(?<![A-Za-z0-9_-])' + re.escape(u) + r'(?![A-Za-z0-9_-])', held_on)]
+    def _named(u):
+        # r12: held_on "not unit-02, unit-02 is fine" named unit-02 by
+        # substring; a mention under negation or dismissed as fine is
+        # not a positive naming. One un-negated mention is required.
+        for m in re.finditer(r'(?<![A-Za-z0-9_-])' + re.escape(u) +
+                             r'(?![A-Za-z0-9_-])', held_on):
+            before = held_on[max(0, m.start() - 40):m.start()]
+            after = held_on[m.end():m.end() + 24]
+            if re.search(r'\b(not|no|never|without|isn\'t|aren\'t)\b[^,;]*$',
+                         before, re.I):
+                continue
+            if re.match(r'\s+(is\s+)?(fine|ok|okay|clean|good|healthy)\b',
+                        after, re.I):
+                continue
+            return True
+        return False
+    unnamed = [u for u in sorted(offenders) if not _named(u)]
     if unnamed:
         print(f'check-all-held: HELD held_on {held_on!r} does not name {unnamed}')
         return 1
@@ -533,6 +645,9 @@ def _source_pin_error(job_file, unit_file, src_sha):
         p = str(p).strip().replace('\\', '/')
         while p.startswith('./'):
             p = p[2:]
+        # r12: trailing-dot / decorated segments (unit-07.json.) are
+        # the same file spelling for counting pins.
+        p = '/'.join(seg.strip().rstrip('.') for seg in p.split('/'))
         return re.sub(r'/+', '/', p).strip('/')
 
     def names_unit(p):
@@ -542,7 +657,10 @@ def _source_pin_error(job_file, unit_file, src_sha):
         # a canonical pin additionally suffix-matches the unit path.
         p = norm(p)
         u = norm(unit_norm)
-        return bool(p) and p.rsplit('/', 1)[-1] == u.rsplit('/', 1)[-1]
+        # r12: Units/Unit-07.JSON beside the honest pin escaped the
+        # case-sensitive basename compare.
+        return bool(p) and p.rsplit('/', 1)[-1].casefold() == \
+            u.rsplit('/', 1)[-1].casefold()
 
     def suffix_match(p):
         p = norm(p)
@@ -662,6 +780,25 @@ def cmd_claimed_head(job_file, claimed_head):
         if not fm.get(k):
             print(f'claimed-head: {k} empty beside claimed_head in {job_file}')
             return 1
+    # r12: type_id BANANA + lifecycle FAILED passed claimed-head; the
+    # record it binds is checked -- a catalog type and a known
+    # non-failed lifecycle.
+    _life = fm.get('lifecycle', '')
+    if _life not in ('PLANNED', 'PENDING', 'HELD', 'FROZEN', 'CLAIMABLE',
+                     'CLAIMED', 'RUNNING', 'BLOCKED', 'SUBMITTED', 'SEALED',
+                     'IN_REVIEW', 'DONE', 'LANDED', 'CONDENSED'):
+        print(f"claimed-head: lifecycle {_life!r} is not a known "
+              'non-failed lifecycle'); return 1
+    _tid = fm.get('type_id', '')
+    _catalog = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                            '..', '..', 'job_types')
+    if os.path.isdir(_catalog):
+        import glob as _glob
+        if not _glob.glob(os.path.join(_catalog, '*', _tid + '.md')):
+            print(f'claimed-head: type_id {_tid!r} is not a catalog type')
+            return 1
+    elif not re.fullmatch(r'[A-Z][A-Z0-9-]*', _tid or ''):
+        print(f'claimed-head: type_id {_tid!r} malformed'); return 1
     root = _git_root(job_file)
     if not root:
         print(f'claimed-head: {job_file} is not in a git repo; claimed_head cannot be verified')
@@ -978,13 +1115,13 @@ def selftest():
     assert cmd_byte_diff(f, g, '/unit/beats/0/visual/asset') == 1; ok += 1  # planted: sibling byte tamper refused
     regf = os.path.join(d, 'reg.json')
     for _rid in ('old1', 'new1'):  # r11: canonical rows bind a real asset file
-        open(os.path.join(d, _rid + '.bin'), 'wb').write((_rid + ' bytes').encode())
+        open(os.path.join(d, _rid + '.png'), 'wb').write((_rid + ' bytes').encode())
     def reg(old_status, old_role, new_role, ow=640, nw=640, medium='image', key='entries', dims=True):
         def row(rid, status, role, w):
             r = {'id': rid, 'status': status, 'medium': medium, 'role': role,
-                 'asset_path': rid + '.bin',
+                 'asset_path': rid + '.png',
                  'asset_sha256': hashlib.sha256(
-                     open(os.path.join(d, rid + '.bin'), 'rb').read()).hexdigest()}
+                     open(os.path.join(d, rid + '.png'), 'rb').read()).hexdigest()}
             if dims:
                 r['measured'] = {'width': w, 'height': 360}
             return r
@@ -994,7 +1131,14 @@ def selftest():
     reg('approved', 'hero', 'hero', key='assets'); assert cmd_registry_swap(regf, 'old1', 'new1') == 1; ok += 1  # planted (r10): assets-shaped registry refused, entries canonical
     reg('approved', 'hero', 'hero', medium='banana', dims=False); assert cmd_registry_swap(regf, 'old1', 'new1') == 1; ok += 1  # planted (r10): unknown medium, no dimensions, refused
     reg('approved', 'hero', 'hero', medium='audio'); assert cmd_registry_swap(regf, 'old1', 'new1') == 1; ok += 1  # planted (r10): audio without duration_s refused
-    reg('approved', 'hero', 'hero', medium='data', dims=False); assert cmd_registry_swap(regf, 'old1', 'new1') == 0; ok += 1  # known data medium needs no frame/duration
+    reg('approved', 'hero', 'hero', medium='data', dims=False)
+    _doc = json.load(open(regf))
+    for _r in _doc['entries']:
+        _r['measured'] = {'rows': 10}; _r['asset_path'] = _r['id'] + '.json'
+        open(os.path.join(d, _r['asset_path']), 'w').write(_r['id'])
+        _r['asset_sha256'] = hashlib.sha256(_r['id'].encode()).hexdigest()
+    json.dump(_doc, open(regf, 'w'))
+    assert cmd_registry_swap(regf, 'old1', 'new1') == 0; ok += 1  # data medium: measured rows, no frame/duration
     reg('draft', 'hero', 'hero'); assert cmd_registry_swap(regf, 'old1', 'new1') == 1; ok += 1  # planted: draft old refused
     reg('approved', 'hero', 'villain'); assert cmd_registry_swap(regf, 'old1', 'new1') == 1; ok += 1  # planted: role mismatch refused
     reg('approved', 'hero', 'hero', nw=320); assert cmd_registry_swap(regf, 'old1', 'new1') == 1; ok += 1  # planted: width mismatch refused
@@ -1127,7 +1271,8 @@ def selftest():
         from datetime import datetime, timezone
         at = at or datetime.now(timezone.utc).isoformat()
         open(path or ijob, 'w').write(
-            f'---\nclaimed_by: {by}\nclaimed_at: "{at}"\n'
+            f'---\ntype_id: ASSET-RELINK\nlifecycle: RUNNING\n'
+            f'claimed_by: {by}\nclaimed_at: "{at}"\n'
             f'claimed_head: {claimed_head}\n---\n')
     # AD-HOC r6: claimed_head bound to the claim commit's parent. Fresh
     # head at claim is head2; the claim commit introducing it has parent
@@ -1168,6 +1313,67 @@ def selftest():
     assert cmd_claimed_head(ijob, head2) == 1; ok += 1  # planted (r11): capitalised Claimed_By duplicate refused
     ijobfile(head2)
 
+    # ASSET-RELINK r12 plants
+    for _mut, _label in [
+            (lambda doc: doc['entries'][1].update(approved=False), 'entry approved false'),
+            (lambda doc: doc['entries'][1].update(status2='draft'), 'entry status2 draft'),
+            (lambda doc: doc['entries'][1].update(banana=1), 'entry banana key'),
+            (lambda doc: doc['entries'].append(dict(doc['entries'][1], id='NEW1', status='draft')), 'case-variant duplicate NEW1'),
+            (lambda doc: doc['entries'][1]['measured'].update(banana=1), 'measured banana key'),
+            (lambda doc: doc.update(banana=1), 'banana top-level key')]:
+        regmut(_mut)
+        assert cmd_registry_swap(regf, 'old1', 'new1') == 1; ok += 1  # planted (r12): exact registry record
+    regmut(lambda doc: doc['entries'][1].update(asset_path='new1.mp3'))
+    open(os.path.join(d, 'new1.mp3'), 'wb').write(b'new1 bytes')
+    assert cmd_registry_swap(regf, 'old1', 'new1') == 1; ok += 1  # planted (r12): .mp3 on image row
+    _outside = os.path.join(os.path.dirname(d), f'relink-outside-{os.getpid()}.png')
+    open(_outside, 'wb').write(b'new1 bytes')
+    regmut(lambda doc: doc['entries'][1].update(asset_path=_outside))
+    assert cmd_registry_swap(regf, 'old1', 'new1') == 1; ok += 1  # planted (r12): asset_path outside tree
+    os.remove(_outside)
+    def _unit_itself(doc):
+        for r in doc['entries']:
+            r.update(medium='data', measured={'rows': 10})
+        doc['entries'][1].update(
+            asset_path=os.path.join(d, 'unit_before.json'),
+            asset_sha256=hashlib.sha256(b'{}').hexdigest())
+    regmut(_unit_itself)
+    open(os.path.join(d, 'unit_before.json'), 'w').write('{}')
+    assert cmd_registry_swap(regf, 'old1', 'new1',
+                             unit_files=(os.path.join(d, 'unit_before.json'),)) == 1; ok += 1  # planted (r12): unit_before itself as asset
+    regmut(lambda doc: [r.update(medium='data', role='banana') or r.pop('measured')
+                        for r in doc['entries']])
+    assert cmd_registry_swap(regf, 'old1', 'new1') == 1; ok += 1  # planted (r12): data role banana, no measured
+    reg('approved', 'hero', 'hero')
+    assert cmd_registry_swap(regf, 'old1', 'new1') == 0; ok += 1  # r12 honest registry again
+    for _extra in (f'"Units/UNIT.JSON @{head2}"', f'"units/unit.json. @{head2}"',
+                   f'{{path: "Units/UNIT.JSON", sha: "{head2}"}}'):
+        open(srcjob, 'w').write(f'---\nsource: [{{path: "unit.json", sha: "{head1}"}}, '
+                                f'{_extra}]\n---\n')
+        assert cmd_before_at_sha(before, pin, live, head1, srcjob) == 1; ok += 1  # planted (r12): decorated second pin
+    open(srcjob, 'w').write(f'---\nsource: [{{path: "unit.json", sha: "{head1}"}}]\n'
+                            'scope: {unit: u1, unit: u2}\n---\n')
+    assert cmd_before_at_sha(before, pin, live, head1, srcjob) == 1; ok += 1  # planted (r12): flow scope duplicate unit
+    srcjobfile(head1)
+    for _dup in ('claimed-by: mallory', 'extra: {claimed_by: mallory}',
+                 '{claimed_by: mallory}'):
+        ijobfile(head2)
+        _t = open(ijob).read()
+        open(ijob, 'w').write(_t.replace('\n---\n', f'\n{_dup}\n---\n'))
+        assert cmd_claimed_head(ijob, head2) == 1; ok += 1  # planted (r12): hyphenated/flow duplicate claimed_by
+    ijobfile(head2)
+    _t = open(ijob).read()
+    open(ijob, 'w').write(_t.replace('type_id: ASSET-RELINK', 'type_id: BANANA')
+                          .replace('lifecycle: RUNNING', 'lifecycle: FAILED'))
+    assert cmd_claimed_head(ijob, head2) == 1; ok += 1  # planted (r12): BANANA type, FAILED lifecycle
+    ijobfile(head2)
+    jobfile('HELD', 'not unit-02, unit-02 is fine')
+    assert cmd_check_all_held(missing, 'unit-01', job) == 1; ok += 1  # planted (r12): negated held_on
+    _dupcfg = os.path.join(d, 'dupcfg.json')
+    open(_dupcfg, 'w').write('{"units": [], "units": [{"id": "unit-01", "file": "unit-01.json"}],'
+                             f' "base": "{d}", "root": null, "standards": null, "take_root": null}}')
+    jobfile('SUBMITTED', '')
+    assert cmd_check_all_held(_dupcfg, 'unit-01', job) == 1; ok += 1  # planted (r12): duplicate units key in config
     # BEAT-CHOREO-ADD r4: add-one bound to minted item/config/standards
     cdir = os.path.join(d, 'choreo'); os.makedirs(cdir)
     def cbeat(choreo=None):
@@ -1256,7 +1462,11 @@ def main(a):
         if len(a) == 5 and a[0] == 'len' and a[3] in ('--equal', '--min'): return cmd_len(a[1], a[2], a[3], int(a[4]))
         if len(a) == 4 and a[0] == 'eq': return cmd_eq(a[1], a[2], a[3])
         if a[:1] == ['diff-scope']: return cmd_diff_scope(**_diff_scope_args(a[1:]))
-        if len(a) == 4 and a[0] == 'registry-swap': return cmd_registry_swap(a[1], a[2], a[3])
+        if a[:1] == ['registry-swap'] and len(a) >= 4:
+            _kw = dict(zip(a[4::2], a[5::2]))
+            return cmd_registry_swap(a[1], a[2], a[3],
+                                     unit_files=tuple(v for k, v in _kw.items()
+                                                      if k in ('--unit-file', '--unit-before')))
         if len(a) == 3 and a[0] == 'file-sha': return cmd_file_sha(a[1], a[2])
         if a[:1] == ['check-all-held']:
             kw = dict(zip(a[1::2], a[2::2]))

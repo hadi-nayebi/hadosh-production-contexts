@@ -23,7 +23,7 @@
       storyboard, pdfscore reads this exact file (fresh_same_pdf true, not 'unverified').
 Exit 0 = pass, 1 = findings. --selftest plants every refusal named in the review plus good cases.
 """
-import sys, os, re, json, glob, argparse, hashlib, subprocess, tempfile, shutil
+import sys, os, re, json, glob, argparse, hashlib, subprocess, tempfile, shutil, math, unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 STD_LINE = re.compile(r"^-\s+(\S+)\s+(PASS|FAIL)\s+(p\d+(?:,\s*p\d+)*)\s*:\s*(\S.*)$")
@@ -44,6 +44,18 @@ def load_json_strict(path):
 
 BOUND_FM_KEYS = {"chain_makers", "claimed_by", "maker_run", "source", "scope",
                  "type_id", "lifecycle", "instance_id"}
+
+
+def norm_id(x):
+    """Identity normal form (r8: zero-width / fullwidth run-1 checked its
+    own chain): NFKC, drop format/zero-width chars, strip, casefold."""
+    s = unicodedata.normalize("NFKC", str(x))
+    s = "".join(c for c in s if unicodedata.category(c) != "Cf")
+    return s.strip().casefold()
+
+
+def _norm_key(k):
+    return norm_id(k).replace("-", "_")
 
 
 def fm_of(path):
@@ -70,6 +82,31 @@ def fm_of(path):
         seen[cf] = key
         if cf in BOUND_FM_KEYS and key != cf:
             raise ValueError(f"capitalised bound front-matter key {key!r} (bound key is {cf!r})")
+    # r8: quoted "Claimed_by":, hyphenated chain-makers: and flow
+    # scope {unit: unit-07, Unit: u7} passed the line scan. Walk the YAML
+    # node tree: in every mapping, keys equal after casefold/hyphen
+    # normalisation are duplicates, and a bound key written any other way
+    # (quoted capital, hyphen) refuses.
+    def walk(node):
+        if isinstance(node, yaml.MappingNode):
+            seen_keys = {}
+            for key_node, val_node in node.value:
+                k = key_node.value if isinstance(key_node, yaml.ScalarNode) else None
+                if isinstance(k, str):
+                    nk = _norm_key(k)
+                    if nk in seen_keys:
+                        raise ValueError(f"duplicate YAML key {k!r} in front matter "
+                                         f"(first written {seen_keys[nk]!r}; quoted/flow/"
+                                         f"case/hyphen variants refuse, last-wins refused)")
+                    seen_keys[nk] = k
+                    if nk in BOUND_FM_KEYS and k != nk:
+                        raise ValueError(f"bound front-matter key written {k!r} "
+                                         f"(bound key is {nk!r}; quoted/capitalised/hyphenated refuse)")
+                walk(val_node)
+        elif isinstance(node, yaml.SequenceNode):
+            for item in node.value:
+                walk(item)
+    walk(yaml.compose(m.group(1)))
     class StrictLoader(yaml.SafeLoader): pass
     def construct_mapping(loader, node, deep=False):
         keys = []
@@ -101,6 +138,9 @@ def std_weight(path):
     weight 3-then-999 sealed report and status, first-wins)."""
     d = load_json_strict(path); d = d.get("standards", d) if isinstance(d, dict) else {}
     v = d.get("structure") if isinstance(d, dict) else None
+    if v is not None and not (isinstance(v, dict) or
+                              (isinstance(v, list) and all(isinstance(x, dict) for x in v))):
+        raise ValueError(f"standards group 'structure' is not a group shape (got {v!r}) — job must STOP")
     if isinstance(v, dict):
         hits = [k for k in v if str(k).casefold() == "fresh_standard_weight"]
         if len(hits) > 1:
@@ -118,12 +158,23 @@ def std_weight(path):
 
 
 def std_ids(path, groups):
-    d = load_json_strict(path); d = d.get("standards", d) if isinstance(d, dict) else {}
+    d = load_json_strict(path); d = d.get("standards", d) if isinstance(d, dict) else None
+    if not isinstance(d, dict):
+        raise ValueError("standards is not an object of groups — job must STOP")
     ids = []
     for g in groups:
-        v = d.get(g) if isinstance(d, dict) else None
-        if isinstance(v, list): ids += [str(x["id"]) for x in v if isinstance(x, dict) and x.get("id")]
-        elif isinstance(v, dict): ids += [str(k) for k in v]
+        v = d.get(g)
+        # r8: transcript "banana" / visual "banana" / transcript 123 sealed
+        # with that group's standards never judged (non-list non-dict was
+        # silently skipped). A group is a non-empty object or entry list
+        # of objects, never a scalar (same shape PDF-SEGMENT proves).
+        if isinstance(v, list) and v and all(isinstance(x, dict) for x in v):
+            ids += [str(x["id"]) for x in v if x.get("id")]
+        elif isinstance(v, dict) and v:
+            ids += [str(k) for k in v]
+        else:
+            raise ValueError(f"standards group {g!r} missing, empty or not a group "
+                             f"shape (object/entry list, got {v!r}) — job must STOP")
     return ids
 
 
@@ -146,14 +197,24 @@ def blind(inst, instances_dir=None, minted=None):
     if not isinstance(chain, list) or not chain or not all(isinstance(x, str) and x.strip() for x in chain):
         errs.append("chain_makers missing or empty: the blindness bar cannot be enforced — instance not claimable")
         chain = []
-    chain_cf = [c.strip().casefold() for c in chain]
+    chain_cf = [norm_id(c) for c in chain]
     if len(set(chain_cf)) != len(chain_cf):
-        errs.append(f"chain_makers has duplicate entries {chain} (case-insensitive): chain record ambiguous")
-    who = {str(fm.get("claimed_by") or "").strip(), str(fm.get("maker_run") or "").strip()} - {""}
+        errs.append(f"chain_makers has duplicate entries {chain} (normalised identity): chain record ambiguous")
+    # r8: claimed_by [run-1] / maker_run {run: run-1} sealed via str() of
+    # any YAML type; identity fields must be strings, compared normalised
+    # (NFKC + zero-width/format stripped + casefold: r7 case, r8 unicode).
+    who = set()
+    for k in ("claimed_by", "maker_run"):
+        v = fm.get(k)
+        if v is None or v == "":
+            continue
+        if not isinstance(v, str):
+            errs.append(f"{k} {v!r} is not a string identity: refusing non-string checker identity")
+        elif v.strip():
+            who.add(v.strip())
     if not who: errs.append("claimed_by/maker_run empty")
-    # r7: checker RUN-1 against chain run-1 passed (case-sensitive identity).
-    hit = sorted(w for w in who if w.casefold() in set(chain_cf))
-    if hit: errs.append(f"checker {hit} made or edited a sha of this raise chain (identity case-insensitive)")
+    hit = sorted(w for w in who if norm_id(w) in set(chain_cf))
+    if hit: errs.append(f"checker {hit} made or edited a sha of this raise chain (identity normalised: NFKC, zero-width stripped, case-insensitive)")
     # registry completeness: chain_makers must cover every sealed producer of this unit
     unit = str((fm.get("scope") or {}).get("unit") or "").strip() if isinstance(fm.get("scope"), dict) else ""
     reg_dir = instances_dir or os.path.dirname(os.path.abspath(inst))
@@ -172,8 +233,10 @@ def blind(inst, instances_dir=None, minted=None):
             fp = os.path.join(reg_dir, f)
             raw = open(fp, errors="replace").read()
             # r7: type_id pdf-apply lowercase was silently skipped.
+            # r8: quoted "type_id": PDF-APPLY was silently skipped too.
             raw_producer = bool(re.search(
-                r"^type_id:\s*[\"']?(PDF-ASSEMBLE|PDF-RAISE10|PDF-APPLY)[\"']?\s*$", raw, re.M | re.I))
+                r"^[\"']?type[-_]id[\"']?\s*:\s*[\"']?(PDF-ASSEMBLE|PDF-RAISE10|PDF-APPLY)[\"']?\s*$",
+                raw, re.M | re.I))
             try: ofm = fm_of(fp)
             except Exception as e:
                 if raw_producer:
@@ -195,11 +258,15 @@ def blind(inst, instances_dir=None, minted=None):
                 if not ou or (_unum(ou) is not None and _unum(ou) == _unum(unit)):
                     errs.append(f"registry producer {f} scope.unit {ou_raw!r} does not match unit naming {unit!r}: refusing instead of skipping it")
                 continue
-            maker = str(ofm.get("maker_run") or ofm.get("claimed_by") or "").strip()
+            maker_v = ofm.get("maker_run") or ofm.get("claimed_by") or ""
+            if not isinstance(maker_v, str):
+                errs.append(f"registry producer {f} for unit {unit} maker identity {maker_v!r} is not a string: refusing instead of skipping it")
+                continue
+            maker = maker_v.strip()
             if not maker:
                 errs.append(f"registry producer {f} for unit {unit} has empty maker_run and claimed_by: refusing instead of skipping it")
             else:
-                registry[maker.casefold()] = maker
+                registry[norm_id(maker)] = maker
         omitted = sorted(m for cf, m in registry.items() if cf not in set(chain_cf))
         if omitted:
             errs.append(f"chain_makers omits registry makers {omitted} for unit {unit} (producer instances exist, sealed or not; blindness incomplete)")
@@ -247,14 +314,41 @@ def expected_panels(path):
         d = None
     if d is not None:
         # PDF-SEGMENT segments.json: page = segment index + 1 (segment = one page).
-        if isinstance(d, dict) and isinstance(d.get("segments"), list):
+        # r8: extra winner/evil/page-99/verdict keys, numeric panel ids and
+        # missing unit/transcript_sha all passed. Exact key sets as
+        # PDF-SEGMENT names them, string ids, no surrounding whitespace.
+        if isinstance(d, dict) and "segments" in d:
+            if set(d) != {"transcript_sha", "unit", "segments"}:
+                raise ValueError(f"segments.json top-level keys {sorted(d)} != exact shape "
+                                 f"transcript_sha/unit/segments")
+            for k in ("transcript_sha", "unit"):
+                if not isinstance(d[k], str) or not d[k].strip() or d[k] != d[k].strip():
+                    raise ValueError(f"segments.json {k} {d[k]!r} is not a non-empty string")
+            if not isinstance(d["segments"], list) or not d["segments"]:
+                raise ValueError("segments.json segments is not a non-empty list")
             for si, seg in enumerate(d["segments"], 1):
-                if not isinstance(seg, dict) or not isinstance(seg.get("panels"), list):
+                if not isinstance(seg, dict):
+                    raise ValueError(f"segments.json segment {si} is not an object")
+                if not {"id", "beats", "panels"} <= set(seg) <= {"id", "beats", "panels", "consolidations"}:
+                    raise ValueError(f"segments.json segment {si} keys {sorted(seg)} != exact shape "
+                                     f"id/beats/panels[/consolidations]")
+                if not isinstance(seg["id"], str) or not seg["id"].strip() or seg["id"] != seg["id"].strip():
+                    raise ValueError(f"segments.json segment {si} id {seg['id']!r} is not a string id")
+                if not isinstance(seg["beats"], list) or not all(isinstance(b, str) for b in seg["beats"]):
+                    raise ValueError(f"segments.json segment {si} beats is not a list of beat ids")
+                if not isinstance(seg["panels"], list) or not seg["panels"]:
                     raise ValueError(f"segments.json segment {si} has no panels list")
+                for c in seg.get("consolidations", []):
+                    if not isinstance(c, dict) or set(c) != {"panel", "beats", "why"}:
+                        raise ValueError(f"segments.json segment {si} consolidation {c!r} keys != panel/beats/why")
                 for r in seg["panels"]:
-                    if not isinstance(r, dict) or not r.get("id"):
-                        raise ValueError(f"segments.json panel row {r!r} has no id")
-                    pid = str(r["id"])
+                    if not isinstance(r, dict) or set(r) != {"id", "beats"}:
+                        raise ValueError(f"segments.json panel row {r!r} keys != exact shape id/beats")
+                    if not isinstance(r["id"], str) or not r["id"].strip() or r["id"] != r["id"].strip():
+                        raise ValueError(f"segments.json panel id {r['id']!r} is not a string id")
+                    if not isinstance(r["beats"], list) or not all(isinstance(b, str) for b in r["beats"]):
+                        raise ValueError(f"segments.json panel {r['id']} beats is not a list of beat ids")
+                    pid = r["id"]
                     if pid in out: raise ValueError(f"duplicate panel id {pid} in panel list")
                     out[pid] = si
             if not out: raise ValueError("panel list is empty")
@@ -267,7 +361,9 @@ def expected_panels(path):
                 pg = r.get("page")
                 if pg is not None and (isinstance(pg, bool) or not isinstance(pg, int) or pg < 1):
                     raise ValueError(f"panel {r['id']} page {pg!r} is not a positive integer")
-                pid = str(r["id"])
+                if not isinstance(r["id"], str):
+                    raise ValueError(f"panel id {r['id']!r} is not a string id")
+                pid = r["id"]
                 if pid in out: raise ValueError(f"duplicate panel id {pid} in panel list")
                 out[pid] = pg
             elif isinstance(r, str) and r.strip():
@@ -421,10 +517,10 @@ def status(path, pdf, rep, stdp=None, groups=None, panels_file=None, panels_sha=
             w = std_weight(stdp)
         except Exception as e:
             errs.append(f"standards refused: {e}"); w = None
-        if rerr: errs.append(f"report fails its own check ({len(rerr)} findings): status cannot be derived")
+        if rerr: errs.append(f"report fails its own check ({len(rerr)} findings: {'; '.join(rerr[:3])}): status cannot be derived")
         elif v:
             fails = sorted(k for k, x in v.items() if x == "FAIL")
-            if isinstance(w, bool) or not isinstance(w, (int, float)) or w <= 0:
+            if isinstance(w, bool) or not isinstance(w, (int, float)) or not math.isfinite(w) or w <= 0:
                 errs.append(f"standard_missing: structure fresh_standard_weight={w!r} (positive number required) — job must STOP")
             else:
                 tot = sum(w if k.startswith("std:") else 1 for k in v)
@@ -493,8 +589,11 @@ def note(path, instance, status_path):
         errs.append(f"note done {vals.get('done')!r} is not a number")
     else:
         sd = st.get("done")
-        if isinstance(sd, bool) or not isinstance(sd, (int, float)):
-            errs.append(f"fresh_status done {sd!r} is not a non-bool number")
+        # r8: done: nan/NaN sealed — abs(nan - sd) > 1e-9 is False.
+        if not math.isfinite(note_done):
+            errs.append(f"note done {vals.get('done')!r} is not a finite number")
+        elif isinstance(sd, bool) or not isinstance(sd, (int, float)) or not math.isfinite(sd):
+            errs.append(f"fresh_status done {sd!r} is not a non-bool finite number")
         elif abs(note_done - sd) > 1e-9:
             errs.append(f"note done {note_done} != fresh_status done {sd!r}")
     return errs
@@ -666,6 +765,56 @@ def selftest():
     bad(note(good_note, "INST2", dup_status), "duplicate JSON key")
     bool_status = w(os.path.join(t, "boolstatus.json"), json.dumps({"sha256_checked": S, "done": True, "off": []}))
     bad(note(w(os.path.join(t, "note7.md"), "instance: INST2\nresult: DONE\ndone: 1\n"), "INST2", bool_status), "non-bool")
+    # Noema r8 plants — blind: zero-width/fullwidth identity, non-string
+    # identity, quoted/flow/hyphenated bound keys, quoted type_id producer
+    for nm, fm in (("i15", "claimed_by: w9\nmaker_run: run\u200b-1\n"),
+                   ("i16", "claimed_by: run-1\ufeff\nmaker_run: run-9\n"),
+                   ("i17", "claimed_by: w9\nmaker_run: \uff52\uff55\uff4e\uff0d\uff11\n")):
+        bad(blind(w(os.path.join(t, nm + ".md"),
+                    "---\n" + fm + "scope: {unit: unit-07}\nchain_makers: [run-1]\n" + SRC + "\n---\n"),
+                  REG2, MINTED), "made or edited")
+    for nm, fm in (("i18", "claimed_by: [run-1]\nmaker_run: run-9\n"),
+                   ("i19", "claimed_by: w9\nmaker_run: {run: run-1}\n")):
+        bad(blind(w(os.path.join(t, nm + ".md"),
+                    "---\n" + fm + "scope: {unit: unit-07}\nchain_makers: [run-1]\n" + SRC + "\n---\n"),
+                  REG2, MINTED), "not a string identity")
+    bad(blind(w(os.path.join(t, "i20.md"), "---\nclaimed_by: w9\n\"Claimed_by\": run-1\nmaker_run: run-9\nscope: {unit: unit-07}\nchain_makers: [run-1]\n" + SRC + "\n---\n"), REG2, MINTED), "front matter refused")
+    bad(blind(w(os.path.join(t, "i21.md"), "---\nclaimed_by: w9\nmaker_run: run-9\nscope: {unit: unit-07, Unit: u7}\nchain_makers: [run-1]\n" + SRC + "\n---\n"), REG2, MINTED), "front matter refused")
+    bad(blind(w(os.path.join(t, "i22.md"), "---\nclaimed_by: w9\nmaker_run: run-9\nscope: {unit: unit-07}\nchain_makers: [run-1]\nchain-makers: [banana]\n" + SRC + "\n---\n"), REG2, MINTED), "front matter refused")
+    w(os.path.join(REG2, "B-7.md"), "---\ninstance_id: B-7\n\"type_id\": PDF-APPLY\nlifecycle: DONE\n\"maker_run\": run-8\n\"maker_run\": run-9\nscope: {unit: unit-07}\n---\n")
+    bad(blind(ok2, REG2, MINTED), "unreadable")
+    os.remove(os.path.join(REG2, "B-7.md"))
+    # r8 standards group shape: banana/integer group refuses report+status
+    for nm, grp in (("stb1", {"transcript": "banana", "visual": [{"id": "V7"}],
+                              "structure": [{"id": "S1"}, {"key": "fresh_standard_weight", "value": 3}]}),
+                    ("stb2", {"transcript": [{"id": "T1"}], "visual": "banana",
+                              "structure": [{"id": "S1"}, {"key": "fresh_standard_weight", "value": 3}]}),
+                    ("stb3", {"transcript": 123, "visual": [{"id": "V7"}],
+                              "structure": [{"id": "S1"}, {"key": "fresh_standard_weight", "value": 3}]})):
+        stb = w(os.path.join(t, nm + ".json"), json.dumps({"standards": grp}))
+        bad(report(R, P, stb, G), "not a group shape")
+        bad(status(SJ, P, R, stb, G), "not a group shape")
+    # r8 segments.json exact key sets + string panel ids
+    seg_good = {"transcript_sha": "x", "unit": "unit-07", "segments": [
+        {"id": "S1", "beats": ["B001"], "panels": [{"id": "P1", "beats": ["B001"]}, {"id": "P2", "beats": ["B001"]}]},
+        {"id": "S2", "beats": ["B002"], "panels": [{"id": "P3", "beats": ["B002"]}]}]}
+    import copy as _copy
+    seg_plants = []
+    d1 = _copy.deepcopy(seg_good); d1["winner"] = 1; seg_plants.append(d1)
+    d2 = _copy.deepcopy(seg_good); d2["segments"][0]["evil"] = 1; seg_plants.append(d2)
+    d3 = _copy.deepcopy(seg_good); d3["segments"][0]["panels"][0].update(page=99, verdict="FAIL"); seg_plants.append(d3)
+    d4 = _copy.deepcopy(seg_good)
+    for i, sg in enumerate(d4["segments"]):
+        for j, pn in enumerate(sg["panels"]): pn["id"] = i * 2 + j + 1
+    seg_plants.append(d4)
+    d5 = _copy.deepcopy(seg_good); del d5["unit"]; del d5["transcript_sha"]; seg_plants.append(d5)
+    for i, dp in enumerate(seg_plants):
+        pf = w(os.path.join(t, f"segplant{i}.json"), json.dumps(dp))
+        bad(report(R, P, st, G, pf, sha256(pf)), "panel list")
+    # r8 note: non-finite done refuses
+    for nm, dv in (("note8", "nan"), ("note9", "NaN"), ("note10", "inf")):
+        bad(note(w(os.path.join(t, nm + ".md"), f"instance: INST2\nresult: DONE\ndone: {dv}\n"), "INST2", SJ),
+            "finite")
     shutil.rmtree(t)
     print(f"pdf_fresh_check selftest PASS {n}/{n}")
 

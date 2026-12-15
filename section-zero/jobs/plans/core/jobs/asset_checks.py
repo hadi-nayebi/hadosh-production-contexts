@@ -1318,22 +1318,30 @@ def note(path, instance, keys, words=None, equal=None, source_host_from=None, fi
     # positive claim at all) passed. Every result/status/outcome key line in
     # any markdown form is checked, and the result must be positive.
     if no_failed:
-        fail_re = r"(?i)\b(failed|fail|failure|failing|error|blocked|unsuccessful)\b|\bnothing\s+(was\s+)?(added|created|done)\b"
+        fail_re = r"(?i)\b(failed|fail|failure|failing|error|blocked|unsuccessful)\b|\b(missing entirely|segments? missing|\w+ (is|are|was|were) missing)\b|\b(nothing|none)\s+(was\s+)?(added|created|done|written|segmented|checked|produced|generated|built|sealed)\b"  # PDF-SEGMENT r9: "written but nothing segmented", "segments missing"
         positive = (r"(?i)\b(done|submitted|complete|completed|ok|okay|pass|passed|success|successful|"
                     r"accepted|approved|added|appended|created|rendered|built|written|produced|registered|filled|"
-                    r"linked|placed|inserted|assigned|applied|sealed|delivered|generated|exported|"
+                    r"linked|placed|inserted|assigned|applied|sealed|delivered|generated|exported|segmented|checked|"
                     r"saved|updated|fixed|ready|verified|recorded|captured|composed|mixed|mastered|"
-                    r"trimmed|swapped|replaced|copied|moved|renamed|uploaded|found|lit|set)\b")
+                    r"trimmed|swapped|replaced|copied|moved|renamed|uploaded|found|lit|set|"
+                    r"reviewed|diagnosed|tuned|listened|effective)\b")
         # BEAT-CHOREO-ADD r7: verdict/lifecycle/state FAILED and a
         # non-positive status ("banana orange grape") beside the bound
         # honest lines passed; every outcome-shaped key line must itself
         # be positive and failure-free, and a negated positive
         # ("NOT DONE ...", "not completed ...") is a failure report,
         # not a positive result.
-        negated = (r"(?i)\b(not|no|never|without|isn'?t|wasn'?t|aren'?t|weren'?t|"
+        negated = (r"(?i)\b(not|no|never|nothing|none|without|isn'?t|wasn'?t|aren'?t|weren'?t|"
                    r"hasn'?t|haven'?t|didn'?t|doesn'?t|don'?t|cannot|can'?t)\s+"
                    r"(?:\w+\s+){0,2}?" + positive[4:])
         for folded, raw, val in _key_lines(path):
+            # REV-ROW r5 / SCHEMA-DIAGNOSE r4: honest verdict values
+            # (not-effective, no-change, type-fix) are verdicts, not
+            # failure reports; --no-failed must not refuse them.
+            if folded == "verdict" and val.strip().lower() in (
+                    "effective", "not-effective", "schema-change", "type-fix",
+                    "no-change", "pass", "change", "below-cut", "at-parity"):
+                continue
             if folded in ("result", "status", "outcome", "verdict", "lifecycle", "state"):
                 if re.search(fail_re, val) or re.search(negated, val):
                     return False, f"note {raw} {val!r} reports failure on a submit note"
@@ -2065,6 +2073,30 @@ def selftest():
         open(fn, "w").write(_seg + extra)
         t(not note(fn, "I-1", ["unit", "segments", "transcript_sha", "result"], **_segkw)[0],
           f"r8: segment note {label} duplicate refused (PDF-SEGMENT r8)")
+    # PDF-SEGMENT r9 plants: markdown/exact-key note + negated results,
+    # with the --exact-keys the type now passes.
+    _segkw9 = dict(words=[("result", 3)], no_failed=True, exact_keys=True)
+    _segkeys = ["unit", "segments", "transcript_sha", "result"]
+    open(fn, "w").write(_seg)
+    t(note(fn, "I-1", _segkeys, **_segkw9)[0],
+      "r9: honest segment note accepted --exact-keys (PDF-SEGMENT r9)")
+    for extra, label in [("## segments: 999\n", "heading segments"), ("| segments | 999 |\n", "table segments"),
+                         ("- [ ] segments: 999\n", "checkbox segments"),
+                         ("## result: FAILED nothing\n", "heading result FAILED"),
+                         ("| result | FAILED nothing |\n", "table result FAILED"),
+                         ("- [ ] result: FAILED nothing\n", "checkbox result FAILED"),
+                         ("## status: FAILED\n", "heading status FAILED"),
+                         ("transcript-sha: wrong\n", "hyphenated transcript-sha"),
+                         ("winner: me\n", "extra winner key"), ("banana: split\n", "extra banana key")]:
+        open(fn, "w").write(_seg + extra)
+        t(not note(fn, "I-1", _segkeys, **_segkw9)[0],
+          f"r9: segment note {label} refused --exact-keys (PDF-SEGMENT r9)")
+    for res in ["not written, nothing segmented today", "no segments were written today",
+                "segments not written and checked", "written but nothing segmented today",
+                "not done, segments missing entirely"]:
+        open(fn, "w").write(_seg.replace("segments written and checked", res))
+        t(not note(fn, "I-1", _segkeys, **_segkw9)[0],
+          f"r9: negated result {res!r} refused --no-failed (PDF-SEGMENT r9)")
     for res, label in [("FAILED nothing planned at all",
                         "r11: result FAILED nothing planned refused --no-failed (ASSET-PLAN r11)"),
                        ("FAILED nothing found at all",
@@ -2164,6 +2196,27 @@ def selftest():
         t(not note(fn, "I-1", ["result", "next"], [("result", 3), ("next", 3)],
                    no_failed=True)[0],
           f"r8: submit note {label} duplicate refused (AD-HOC r8)")
+    # REV-ROW r5 / SCHEMA-DIAGNOSE r4 / UNIT-AUDIO-FEEL r6: honest
+    # verdict values and reviewed/diagnosed/tuned results pass
+    # --no-failed --exact-keys; FAILED/banana/extra refuse.
+    for verdict, result in (("not-effective", "reviewed row against contract"),
+                            ("no-change", "schema gap diagnosed cause named"),
+                            ("type-fix", "schema gap diagnosed cause named")):
+        open(fn, "w").write(f"instance: I-1\nverdict: {verdict}\nresult: {result}\n")
+        t(note(fn, "I-1", ["verdict", "result"], [("result", 3)],
+               no_failed=True, exact_keys=True)[0],
+          f"fix-g: honest verdict {verdict} note accepted --no-failed --exact-keys")
+    open(fn, "w").write("instance: I-1\nresult: pauses tuned by ear done\n")
+    t(note(fn, "I-1", ["result"], [("result", 3)], no_failed=True,
+           exact_keys=True)[0],
+      "fix-g: tuned result accepted --no-failed --exact-keys")
+    for extra in ("status: FAILED\n", "banana: split\n",
+                  "## verdict: effective\n"):
+        open(fn, "w").write("instance: I-1\nverdict: not-effective\n"
+                            "result: reviewed row against contract\n" + extra)
+        t(not note(fn, "I-1", ["verdict", "result"], [("result", 3)],
+                   no_failed=True, exact_keys=True)[0],
+          f"fix-g: note extra {extra.strip()!r} refused --exact-keys")
     # ASSET-RELINK r11 plants: submit note binds result to the seal via
     # --no-failed and duplicate detection folds case/indent. Honest note
     # carries a positive result; every contradictory extra refuses.
@@ -2193,6 +2246,30 @@ def selftest():
     t(not note(fn, "I-1", ["unit", "old_asset", "new_asset", "element_path"],
                **_rkw)[0],
       "r11: relink note sole result FAILED refused --no-failed (ASSET-RELINK r11)")
+    # ASSET-RELINK r12 plants: strict known-key note (--exact-keys with
+    # result required); markdown-variant duplicates, extra keys, FAILED
+    # prose and a negated result refuse beside the honest lines.
+    _rkw12 = dict(_rkw, exact_keys=True)
+    _rkeys = ["unit", "old_asset", "new_asset", "element_path", "result"]
+    open(fn, "w").write(_relink)
+    t(note(fn, "I-1", _rkeys, **_rkw12)[0],
+      "r12: honest relink note accepted --exact-keys (ASSET-RELINK r12)")
+    for extra, label in [("# unit: unit-99\n", "heading unit duplicate"),
+                         ("| unit | unit-99 |\n", "table unit duplicate"),
+                         ("- [ ] new_asset: evil\n", "checkbox new_asset duplicate"),
+                         ("new-asset: evil\n", "hyphenated new-asset duplicate"),
+                         ("# result: FAILED\n", "heading result FAILED"),
+                         ("| status | FAILED |\n", "table status FAILED"),
+                         ("banana: yes\n", "extra banana key"),
+                         ("the swap FAILED\n", "FAILED prose")]:
+        open(fn, "w").write(_relink + extra)
+        t(not note(fn, "I-1", _rkeys, **_rkw12)[0],
+          f"r12: relink note {label} refused (ASSET-RELINK r12)")
+    open(fn, "w").write(_relink.replace(
+        "result: swapped old1 for new1 at the leaf",
+        "result: not swapped, never done, no replacement made"))
+    t(not note(fn, "I-1", _rkeys, **_rkw12)[0],
+      "r12: relink note negated result refused (ASSET-RELINK r12)")
     inst = os.path.join(d, "inst.md")
     open(inst, "w").write("---\nlifecycle: FAILED\n---\nbody\n")
     t(frontmatter_lifecycle(inst) == (True, "FAILED"), "fix3: front-matter FAILED read exact (AUD-SFX-FIND r6)")
