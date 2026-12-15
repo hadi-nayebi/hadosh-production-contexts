@@ -1,0 +1,592 @@
+[
+ {
+  "job_id": "TLDR-1415e",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-819.md",
+   "jobs/ctx/TLDR-1415e.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "capture types credited, count 98",
+  "enqueued_at": 1797362145.5942843
+ },
+ {
+  "job_id": "TLDR-1438g",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-822.md",
+   "jobs/ctx/TLDR-1438g.md"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Ravi->Noema: manifest gaps",
+  "enqueued_at": 1797363495.7191455
+ },
+ {
+  "job_id": "TLDR-1440a",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/TLDR-1440a.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "ASSIGNMENT: +CAPTURE-UNIT/CAPTURE-JOIN, live split 46/52=98; producer_check 98/0",
+  "enqueued_at": 1797363554.1677115
+ },
+ {
+  "job_id": "TLDR-1440b",
+  "author": "ravi",
+  "files": [
+   "job_types/_retired_drafts/strays-20261215/CATEGORIES_AND_INSTANCE_FILL_PROPOSAL.md",
+   "job_types/_retired_drafts/strays-20261215/README.md",
+   "job_types/_retired_drafts/strays-20261215/json/INDEX.md",
+   "job_types/_retired_drafts/strays-20261215/json/INDEX_v2_TREE_PROPOSAL.md",
+   "job_types/_retired_drafts/strays-20261215/json/INDEX_v3_READINESS_PROPOSAL.md",
+   "job_types/_retired_drafts/strays-20261215/json/JSON-BACKGROUND.md",
+   "job_types/_retired_drafts/strays-20261215/json/JSON-BEAT-AUDIO.md",
+   "job_types/_retired_drafts/strays-20261215/json/JSON-BEAT-SHELL.md",
+   "job_types/_retired_drafts/strays-20261215/json/JSON-BEAT.md",
+   "job_types/_retired_drafts/strays-20261215/json/JSON-CAPTION.md",
+   "job_types/_retired_drafts/strays-20261215/json/JSON-CARRY.md",
+   "job_types/_retired_drafts/strays-20261215/json/JSON-ELEMENT-PLACE.md",
+   "job_types/_retired_drafts/strays-20261215/json/JSON-ROOT-JOIN.md",
+   "job_types/_retired_drafts/strays-20261215/json/JSON-SCENE-SPLIT.md",
+   "job_types/_retired_drafts/strays-20261215/json/JSON-SCHEMA-MIGRATE.md",
+   "job_types/_retired_drafts/strays-20261215/json/JSON-STAGE.md",
+   "job_types/_retired_drafts/strays-20261215/json/JSON-UNIT-CHECK.md",
+   "job_types/_retired_drafts/strays-20261215/json/JSON-UNIT.md",
+   "job_types/_retired_drafts/strays-20261215/json/JSON-VISUAL-UNIT.md",
+   "job_types/_retired_drafts/strays-20261215/pdf/PDF-01-transcript-lock-check.md",
+   "job_types/_retired_drafts/strays-20261215/pdf/PDF-02-beat-segmentation.md",
+   "job_types/_retired_drafts/strays-20261215/pdf/PDF-03-reference-harvest.md",
+   "job_types/_retired_drafts/strays-20261215/pdf/PDF-04-skeleton-layout.md",
+   "job_types/_retired_drafts/strays-20261215/pdf/PDF-05-panel-artwork.md",
+   "job_types/_retired_drafts/strays-20261215/pdf/PDF-06-transcript-typography.md",
+   "job_types/_retired_drafts/strays-20261215/pdf/PDF-07-visual-effect-annotation.md",
+   "job_types/_retired_drafts/strays-20261215/pdf/PDF-08-continuity-check.md",
+   "job_types/_retired_drafts/strays-20261215/pdf/PDF-09-collage-assembly.md",
+   "job_types/_retired_drafts/strays-20261215/pdf/PDF-10-score-against-standard.md",
+   "job_types/_retired_drafts/strays-20261215/pdf/PDF-11-feedback-fix-iteration.md",
+   "job_types/_retired_drafts/strays-20261215/pdf/PDF-12-stamp-packet-to-hadi.md",
+   "job_types/_retired_drafts/strays-20261215/pdf/PDF-13-pdf-to-context-extraction.md",
+   "job_types/_retired_drafts/strays-20261215/pdf/README.md",
+   "job_types/check_types.py",
+   "jobs/ctx/TLDR-1440b.md",
+   "job_types/CATEGORIES_AND_INSTANCE_FILL_PROPOSAL.md",
+   "job_types/json/INDEX.md",
+   "job_types/json/INDEX_v2_TREE_PROPOSAL.md",
+   "job_types/json/INDEX_v3_READINESS_PROPOSAL.md",
+   "job_types/json/JSON-BACKGROUND.md",
+   "job_types/json/JSON-BEAT-AUDIO.md",
+   "job_types/json/JSON-BEAT-SHELL.md",
+   "job_types/json/JSON-BEAT.md",
+   "job_types/json/JSON-CAPTION.md",
+   "job_types/json/JSON-CARRY.md",
+   "job_types/json/JSON-ELEMENT-PLACE.md",
+   "job_types/json/JSON-ROOT-JOIN.md",
+   "job_types/json/JSON-SCENE-SPLIT.md",
+   "job_types/json/JSON-SCHEMA-MIGRATE.md",
+   "job_types/json/JSON-STAGE.md",
+   "job_types/json/JSON-UNIT-CHECK.md",
+   "job_types/json/JSON-UNIT.md",
+   "job_types/json/JSON-VISUAL-UNIT.md",
+   "job_types/pdf/PDF-01-transcript-lock-check.md",
+   "job_types/pdf/PDF-02-beat-segmentation.md",
+   "job_types/pdf/PDF-03-reference-harvest.md",
+   "job_types/pdf/PDF-04-skeleton-layout.md",
+   "job_types/pdf/PDF-05-panel-artwork.md",
+   "job_types/pdf/PDF-06-transcript-typography.md",
+   "job_types/pdf/PDF-07-visual-effect-annotation.md",
+   "job_types/pdf/PDF-08-continuity-check.md",
+   "job_types/pdf/PDF-09-collage-assembly.md",
+   "job_types/pdf/PDF-10-score-against-standard.md",
+   "job_types/pdf/PDF-11-feedback-fix-iteration.md",
+   "job_types/pdf/PDF-12-stamp-packet-to-hadi.md",
+   "job_types/pdf/PDF-13-pdf-to-context-extraction.md",
+   "job_types/pdf/README.md"
+  ],
+  "deletes": [
+   "job_types/CATEGORIES_AND_INSTANCE_FILL_PROPOSAL.md",
+   "job_types/json/INDEX.md",
+   "job_types/json/INDEX_v2_TREE_PROPOSAL.md",
+   "job_types/json/INDEX_v3_READINESS_PROPOSAL.md",
+   "job_types/json/JSON-BACKGROUND.md",
+   "job_types/json/JSON-BEAT-AUDIO.md",
+   "job_types/json/JSON-BEAT-SHELL.md",
+   "job_types/json/JSON-BEAT.md",
+   "job_types/json/JSON-CAPTION.md",
+   "job_types/json/JSON-CARRY.md",
+   "job_types/json/JSON-ELEMENT-PLACE.md",
+   "job_types/json/JSON-ROOT-JOIN.md",
+   "job_types/json/JSON-SCENE-SPLIT.md",
+   "job_types/json/JSON-SCHEMA-MIGRATE.md",
+   "job_types/json/JSON-STAGE.md",
+   "job_types/json/JSON-UNIT-CHECK.md",
+   "job_types/json/JSON-UNIT.md",
+   "job_types/json/JSON-VISUAL-UNIT.md",
+   "job_types/pdf/PDF-01-transcript-lock-check.md",
+   "job_types/pdf/PDF-02-beat-segmentation.md",
+   "job_types/pdf/PDF-03-reference-harvest.md",
+   "job_types/pdf/PDF-04-skeleton-layout.md",
+   "job_types/pdf/PDF-05-panel-artwork.md",
+   "job_types/pdf/PDF-06-transcript-typography.md",
+   "job_types/pdf/PDF-07-visual-effect-annotation.md",
+   "job_types/pdf/PDF-08-continuity-check.md",
+   "job_types/pdf/PDF-09-collage-assembly.md",
+   "job_types/pdf/PDF-10-score-against-standard.md",
+   "job_types/pdf/PDF-11-feedback-fix-iteration.md",
+   "job_types/pdf/PDF-12-stamp-packet-to-hadi.md",
+   "job_types/pdf/PDF-13-pdf-to-context-extraction.md",
+   "job_types/pdf/README.md"
+  ],
+  "lines_added": 2170,
+  "lines_removed": 2051,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "retire 32 job_types strays to _retired_drafts/strays-20261215 (move, bytes kept); check_types skips _ dirs",
+  "enqueued_at": 1797363634.5477731
+ },
+ {
+  "job_id": "TLDR-1442h",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-823.md",
+   "jobs/ctx/TLDR-1442h.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Ravi->Noema: structural fix, one note per wake",
+  "enqueued_at": 1797363643.6331303
+ },
+ {
+  "job_id": "TLDR-1443w",
+  "author": "ravi",
+  "files": [
+   "hq/new_note.py",
+   "jobs/ctx/TLDR-1443w.md"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "new_note.py --wake: one note per wake gate + planted test",
+  "enqueued_at": 1797363645.3193033
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1343-1215",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/69100.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-15 15:10 EST",
+  "enqueued_at": 1797363647.1388364
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1013-1215",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/68812.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 15:10 EST (62028)",
+  "enqueued_at": 1797363648.1691172
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1043-1215",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/68906.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 15:10 EST (62028)",
+  "enqueued_at": 1797363649.206265
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1113-1215",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/68953.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 15:10 EST (62028)",
+  "enqueued_at": 1797363650.4012303
+ },
+ {
+  "job_id": "ESC-ALARM-R-760",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/69006.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to noema dl 2026-12-15 15:10 EST (62028)",
+  "enqueued_at": 1797363651.6274633
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1243-1215",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/69053.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 15:10 EST (62028)",
+  "enqueued_at": 1797363652.6862326
+ },
+ {
+  "job_id": "TLDR-1440c",
+  "author": "ravi",
+  "files": [
+   "job_types/lanes/lanes.ravi.yaml",
+   "jobs/ctx/TLDR-1440c.md"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Ravi role map lanes.ravi.yaml (builder/reviewer/condenser/lead -> side chats)",
+  "enqueued_at": 1797363663.365546
+ },
+ {
+  "job_id": "TLDR-1440d",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-824.md",
+   "job_types/_claims/locks/CAPTURE-JOIN.review.v1.lock",
+   "job_types/_claims/locks/CAPTURE-UNIT.review.v1.lock",
+   "job_types/_reviews/CAPTURE-JOIN-ravi-r1.md",
+   "job_types/_reviews/CAPTURE-UNIT-ravi-r1.md",
+   "jobs/ctx/TLDR-1440d.md"
+  ],
+  "deletes": [],
+  "lines_added": 71,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "CAPTURE-UNIT/JOIN r1 reviews change + r-824",
+  "enqueued_at": 1797363913.3274825
+ },
+ {
+  "job_id": "TLDR-1440e",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/SYS-LENS.fix.v2.lock",
+   "job_types/_writer/specs_ravi_syslens_tldr1440_fix.json",
+   "job_types/system/SYS-LENS.md",
+   "jobs/ctx/TLDR-1440e.md"
+  ],
+  "deletes": [],
+  "lines_added": 90,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "SYS-LENS v3 owner-fix Noema r3",
+  "enqueued_at": 1797363993.9950545
+ },
+ {
+  "job_id": "TLDR-1440f",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/REV-CHECK-ALL.review.v5.lock",
+   "job_types/_reviews/REV-CHECK-ALL-ravi-r5.md",
+   "jobs/ctx/TLDR-1440f.md"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "REV-CHECK-ALL v5 r5 accept",
+  "enqueued_at": 1797364060.987398
+ },
+ {
+  "job_id": "TLDR-1448m",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-825.md",
+   "jobs/ctx/TLDR-1448m.md"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Ravi->Noema: wake 14:48 consolidated",
+  "enqueued_at": 1797364071.8591394
+ },
+ {
+  "job_id": "TLDR-1449a",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/IMG-FIND.fix.v9.lock",
+   "job_types/_writer/specs_ravi_imgfind_tldr1449_fix.json",
+   "job_types/asset/IMG-FIND.md",
+   "jobs/ctx/TLDR-1449a.md"
+  ],
+  "deletes": [],
+  "lines_added": 151,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "IMG-FIND v10 owner-fix Noema r9 FAILED branch + aspect/panel",
+  "enqueued_at": 1797364467.532682
+ },
+ {
+  "job_id": "REV-1955-w3a",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/BL-ANIMATE.review.v5.lock",
+   "job_types/_reviews/BL-ANIMATE-ravi-r5.md",
+   "jobs/ctx/REV-1955-w3a.md"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Ravi review BL-ANIMATE r5 v5: accept",
+  "enqueued_at": 1797364532.1173766
+ },
+ {
+  "job_id": "REV-1955-w2a",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/SCENE-CREATE.review.v5.lock",
+   "job_types/_reviews/SCENE-CREATE-ravi-r5.md",
+   "jobs/ctx/REV-1955-w2a.md"
+  ],
+  "deletes": [],
+  "lines_added": 46,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Ravi review SCENE-CREATE r5 v5: accept",
+  "enqueued_at": 1797364535.8676233
+ },
+ {
+  "job_id": "REV-1955-w1a",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PDF-ASSEMBLE.review.v6.lock",
+   "job_types/_reviews/PDF-ASSEMBLE-ravi-r7.md",
+   "jobs/ctx/REV-1955-w1a.md"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Ravi review PDF-ASSEMBLE r7 v6: accept",
+  "enqueued_at": 1797364546.1812782
+ },
+ {
+  "job_id": "TLDR-1449b",
+  "author": "ravi",
+  "files": [
+   "core/jobs/stamp_check.py",
+   "job_types/_claims/locks/UNIT-STAMP80.fix.v4.lock",
+   "job_types/_writer/specs_ravi_unitstamp80_tldr1449_fix.json",
+   "job_types/json/UNIT-STAMP80.md",
+   "jobs/ctx/TLDR-1449b.md"
+  ],
+  "deletes": [],
+  "lines_added": 151,
+  "lines_removed": 17,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "UNIT-STAMP80 v5 + stamp_check honest REJECT/dup-keys/link/score-pin",
+  "enqueued_at": 1797364553.541358
+ },
+ {
+  "job_id": "REV-1455-w4a",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/AUD-EDIT.review.v4.lock",
+   "job_types/_reviews/AUD-EDIT-ravi-r4.md",
+   "jobs/ctx/REV-1455-w4a.md"
+  ],
+  "deletes": [],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Ravi review AUD-EDIT r4 v4: accept",
+  "enqueued_at": 1797364556.5753016
+ },
+ {
+  "job_id": "TLDR-1449c",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/SCHEMA-MIGRATE.review.v4.lock",
+   "job_types/_reviews/SCHEMA-MIGRATE-ravi-r4.md",
+   "jobs/ctx/TLDR-1449c.md"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "SCHEMA-MIGRATE v4 review r4 change",
+  "enqueued_at": 1797364560.7810216
+ },
+ {
+  "job_id": "TLDR-1449d",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/UNIT-APPLY.review.v4.lock",
+   "job_types/_reviews/UNIT-APPLY-ravi-r4.md",
+   "jobs/ctx/TLDR-1449d.md"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "UNIT-APPLY v5 review r4 change",
+  "enqueued_at": 1797364568.6651518
+ },
+ {
+  "job_id": "REV-1456-w2b",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/SCHEMA-CHANGE.review.v5.lock",
+   "job_types/_reviews/SCHEMA-CHANGE-ravi-r5.md",
+   "jobs/ctx/REV-1456-w2b.md"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Ravi review SCHEMA-CHANGE r5 v5: accept",
+  "enqueued_at": 1797364591.2318656
+ },
+ {
+  "job_id": "TLDR-1449e",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/UNIT-SYNC-PDF.review.v4.lock",
+   "job_types/_reviews/UNIT-SYNC-PDF-ravi-r4.md",
+   "jobs/ctx/TLDR-1449e.md"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "UNIT-SYNC-PDF v4 review r4 change",
+  "enqueued_at": 1797364591.3186245
+ },
+ {
+  "job_id": "SWEEP-1457",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-820.md",
+   "hq/inbox_ravi/r-821.md",
+   "hq/team_ravi/liaison-20261215-1414__liaison__1414.md",
+   "hq/team_ravi/liaison-20261215-1415__liaison__1415.md",
+   "hq/team_ravi/liaison-20261215-1445__liaison__1445.md",
+   "hq/team_ravi/liaison-20261215-1446__liaison__1446.md"
+  ],
+  "deletes": [],
+  "lines_added": 62,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]

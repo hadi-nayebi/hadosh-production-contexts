@@ -8,6 +8,18 @@ Checks, per file with `type_id:` front matter:
 - instance fields empty in the type file
 - video-agnostic: no video names/numbers (Section Zero, beat ids, 13-arrow)
 Exit 1 with one line per defect. --test runs planted bad/good cases.
+
+GATES (2026-12-15, rejection analysis: ~35% of 1,162 review change lines were three mechanical defects).
+WARN by default (printed, exit unchanged); --strict turns every WARN into a defect (exit 1):
+- W-EST    estimated_minutes != sum of the step minutes in "## 3. Steps" (the minute target of a step = the LAST
+           "(N min)" on its line, so sub-step lists ending in a total are not double counted; TEMPLATE states no
+           tolerance, so equal). Steps with no minutes and variable steps ("(~duration_s + 2 min)") are named.
+- W-NOTE   an hq-note deliverable (kind hq_note or a plans/hq/<inbox>/ path) whose check calls no note-proof mode
+           (plans/core/jobs/note_check.py, or an existing <x>_checks.py *note mode): `test -s`/grep only.
+- W-FILL   a <placeholder> used in a deliverable check/path is not named in instance_fill (82 of 141 "fill/paths"
+           review lines were "resolve <x> in instance_fill"), or a file deliverable is missing from a spelled-out
+           target_files=[...] (written output not in targets = commit_check refusal; an input proof must say so). The job file and the inbox note are NOT required in
+           target_files: git_schema submit commits [job_file, target_files, inbox_file] and commit_check allows all three.
 """
 import re, sys
 from pathlib import Path
@@ -56,6 +68,72 @@ def deliverable_errs(name, raw):
         if argv[0] == "grep" and len(ops) < 2:
             errs.append(f"{name}: deliverable {i} check '{c[:50]}' greps no file")
     return errs
+
+STEP_MIN = re.compile(r'(?:~|≤|<=|about\s+)?\s*(\d+(?:\.\d+)?)\s*(?:own\s+)?min(?:ute)?s?\b', re.I)
+VARIABLE_MIN = re.compile(r'[a-z_]{3,}\s*[+*]\s*\d+(?:\.\d+)?\s*(?:own\s+)?min', re.I)
+INSTANCE_TOKENS = {"instance_id","type_version","lifecycle","held_on","objective","source","scope","target_files","target_paths",
+                   "may_create_paths","parent_instance","redo_of","deadline","claimed_by","maker_run","claimed_at","lead_inbox"}
+NOTE_PATH = re.compile(r'plans/hq/(<lead_inbox>|inbox_\w+|team_\w+)/')   # notes, not hq records (comms/plan/queue files have their own record modes)
+NOTE_PROOF = re.compile(r'note_check\.py|\b\w+_checks?\.py\s+[\w-]*note\b')
+
+def step_minutes(body):
+    """(sum, [(step_no, minutes|None)], variable) for top-level numbered steps in '## 3. Steps'."""
+    m = re.search(r'^## 3\. Steps[^\n]*\n(.*?)(?=^## 4\.|\Z)', body, re.S | re.M)
+    if not m: return None, [], False
+    steps, variable = [], False
+    for line in m.group(1).splitlines():
+        s = re.match(r'^(\d+)\.\s', line)
+        if not s: continue
+        pars = [p for p in re.findall(r'\(([^()]*)\)', line) if STEP_MIN.search(p)]
+        if pars:
+            variable |= bool(VARIABLE_MIN.search(pars[-1])); val = float(STEP_MIN.search(pars[-1]).group(1))
+        else:
+            mm = STEP_MIN.search(line); val = float(mm.group(1)) if mm else None
+        steps.append((int(s.group(1)), val))
+    return sum(v for _, v in steps if v is not None), steps, variable
+
+def warn_text(name, text):
+    """The three shared gates; returns ['W-EST ...', 'W-NOTE ...', 'W-FILL ...']."""
+    import yaml
+    m = re.match(r"---\n(.*?)\n---\n", text, re.S)
+    if not m: return []
+    fm, body = m.group(1), text[m.end():]
+    fields = dict(re.findall(r"^([a-z_]+):\s*(.*)$", fm, re.M))
+    if "type_id" not in fields: return []
+    out = []
+    try: est = int(fields.get("estimated_minutes", "").split("#")[0])
+    except ValueError: est = None
+    total, steps, variable = step_minutes(body)
+    if variable:
+        out.append(f"W-EST {name}: a step has a variable minute target; estimate not comparable (state the assumed minutes)")
+    elif est is not None and total is not None:
+        none = [n for n, v in steps if v is None]
+        if none: out.append(f"W-EST {name}: steps {none} carry no '(N min)'")
+        if abs(total - est) > 1e-9:
+            out.append(f"W-EST {name}: estimated_minutes {est} != step sum {total:g} ({'+'.join(f'{v:g}' for _, v in steps if v is not None)})")
+    try: ds = yaml.safe_load(fields.get("deliverables", "")) or []
+    except yaml.YAMLError: ds = []
+    dl = [d for d in ds if isinstance(d, dict)] if isinstance(ds, list) else []
+    for i, d in enumerate(dl):
+        if d.get("kind") == "hq_note" or NOTE_PATH.search(str(d.get("path", ""))):
+            if not NOTE_PROOF.search(str(d.get("check", ""))):
+                out.append(f"W-NOTE {name}: deliverable {i} proves its hq note with '{str(d.get('check',''))[:40]}…', not a note-proof mode (use plans/core/jobs/note_check.py)")
+    fill = fields.get("instance_fill", "")
+    declared = set(re.findall(r"[a-z][a-z0-9_]*", fill.lower())) | INSTANCE_TOKENS
+    used = []
+    for d in dl:
+        for t in re.findall(r"<([a-z][a-z0-9_]*)>", str(d.get("check", "")) + " " + str(d.get("path", ""))):
+            if t not in declared and t not in used: used.append(t)
+    if used:
+        out.append(f"W-FILL {name}: deliverable placeholders {['<'+t+'>' for t in used]} not resolved in instance_fill (mint cannot fill them)")
+    tf = re.search(r'target_files\s*=\s*\[(.*?)\]', fill)
+    if tf:
+        spec = tf.group(1)
+        for i, d in enumerate(dl):
+            pth = str(d.get("path", "")).split("#")[0].strip()
+            if d.get("kind") in ("file", "asset_manifest", "standards") and pth and "job_instances/" not in pth and pth not in spec and pth.replace("plans/", "", 1) not in spec:
+                out.append(f"W-FILL {name}: deliverable {i} file {pth} not in target_files: add it, or mark it an input proof (done-check and deliverables must agree)")
+    return out
 
 def check_text(name, text):
     errs = []
@@ -134,18 +212,43 @@ def main():
         b3 = good.replace('deliverables: [{kind: file, path: "a", check: "test -f plans/a.md"}]', '').replace("group: json", 'group: json\ndeliverables: [{name: output, prove: "check_types.py exit 0"}, {"kind": "file", "path": "s", "check": "grep -q abc"}, {kind: f, path: z, check: "python3 plans/job_types/check_types.py"}, {kind: f, path: ok, check: "test -f plans/x.md"}]')
         got3 = check_text("bad3", b3)
         assert sum("no check" in e for e in got3) == 1 and sum("greps no file" in e for e in got3) == 1 and sum("type file" in e for e in got3) == 1 and len(got3) == 3, got3
-        print(f"check_types --test PASS (good clean, bad refused x{len(got)})")
+        w_good = good.replace("## 3. Steps", "## 3. Steps\n1. Claim (1 min).\n2. Work (3 min).")
+        assert not any(x.startswith("W-EST") for x in warn_text("wg", w_good)), warn_text("wg", w_good)
+        w_bad = good.replace("## 3. Steps", "## 3. Steps\n1. Claim (1 min).\n2. Work (5 min).\n3. Rule with no time.")
+        we = [x for x in warn_text("wb", w_bad) if x.startswith("W-EST")]
+        assert len(we) == 2 and "!= step sum 6" in we[1] and "[3]" in we[0], we
+        w_sub = good.replace("## 3. Steps", "## 3. Steps\n1. Claim (1 min).\n2. Sub: (a) x (1 min); (b) y (1 min). (2 min)\n3. Seal (1 min).")
+        assert not any(x.startswith("W-EST") for x in warn_text("ws", w_sub.replace("estimated_minutes: 4", "estimated_minutes: 4"))), warn_text("ws", w_sub)
+        w_var = good.replace("## 3. Steps", "## 3. Steps\n1. Watch (~unit_duration_s + 2 min).")
+        assert any("variable" in x for x in warn_text("wv", w_var))
+        hq = 'deliverables: [{kind: hq_note, path: "plans/hq/<lead_inbox>/<instance_id>-submit.md", check: "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"}]'
+        w_note = re.sub(r"^deliverables: .*$", hq, good, flags=re.M)
+        assert sum(x.startswith("W-NOTE") for x in warn_text("wn", w_note)) == 1, warn_text("wn", w_note)
+        w_note_ok = w_note.replace('check: "test -s', 'check: "python3 plans/core/jobs/note_check.py')
+        assert not any(x.startswith("W-NOTE") for x in warn_text("wo", w_note_ok)), warn_text("wo", w_note_ok)
+        w_f = re.sub(r"^deliverables: .*$", 'deliverables: [{kind: file, path: "<out_file>", check: "python3 plans/core/jobs/x_checks.py rec <out_file> --sha <src_sha>"}]', good, flags=re.M)
+        w_f = re.sub(r"^instance_fill: .*$", 'instance_fill: ["target_files=[<other_file>]", "resolve={out_file}"]', w_f, flags=re.M)
+        wf = [x for x in warn_text("wf", w_f) if x.startswith("W-FILL")]
+        assert len(wf) == 2 and "<src_sha>" in wf[0] and "<out_file>" not in wf[0] and "not in target_files" in wf[1], wf
+        w_f_ok = w_f.replace('"resolve={out_file}"', '"resolve={out_file, src_sha}"').replace("target_files=[<other_file>]", "target_files=[<out_file>]")
+        assert not any(x.startswith("W-FILL") for x in warn_text("wk", w_f_ok)), warn_text("wk", w_f_ok)
+        print(f"check_types --test PASS (good clean, bad refused x{len(got)}; gates W-EST/W-NOTE/W-FILL planted 8/8)")
         return 0
-    files = sorted(p for p in ROOT.rglob("*.md") if "_writer" not in p.parts)
-    errs, checked = [], 0
+    files = sorted(p for p in ROOT.rglob("*.md") if not any(part.startswith("_") for part in p.relative_to(ROOT).parts[:-1]))  # skip _writer, _retired_drafts, _reviews, _claims (2026-12-15: retired drafts were counted)
+    errs, warns, checked = [], [], 0
     for p in files:
         text = p.read_text(errors="replace")
         if re.search(r"^written_by:", text, re.M):  # template-shape written types only; older drafts are starting material
             checked += 1
             errs += check_text(str(p.relative_to(ROOT)), text)
+            warns += warn_text(str(p.relative_to(ROOT)), text)
+    strict = "--strict" in sys.argv
     for e in errs: print("DEFECT", e)
-    print(f"check_types: {checked} written type files, {len(errs)} defects")
-    return 1 if errs else 0
+    for w in warns: print(("DEFECT " if strict else "WARN ") + w)
+    by = {k: len({w.split(":")[0].split(" ", 1)[1] for w in warns if w.startswith(k)}) for k in ("W-EST", "W-NOTE", "W-FILL")}
+    print(f"check_types: {checked} written type files, {len(errs)} defects; gates (types flagged) "
+          + " ".join(f"{k}={v}" for k, v in by.items()) + (" [STRICT]" if strict else " [warn mode; --strict refuses]"))
+    return 1 if errs or (strict and warns) else 0
 
 if __name__ == "__main__":
     sys.exit(main())

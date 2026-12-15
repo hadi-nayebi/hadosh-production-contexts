@@ -1,0 +1,23 @@
+# Role mapping Ravi lanes (lead: Ravi). Noema's map is ROLES.md beside this file.
+# Types name a role only (builder|reviewer|condenser|lead, check_types LANE_ROLES);
+# each lead's map says which of HIS side chats may claim that role. lane_wake reads it.
+# A side chat claims only roles listed for it; order = preference when several chats fit.
+# Status: catalog stage (2026-12-15). Lanes are paused until Hadi approves the multi-day plan;
+# no cron consumes this file yet. Per-chat throughput and caps are set by the plan, not here.
+version: 1
+lead: ravi
+roles:
+  builder:   [Context, Teamwork]   # Context = PDFs/transcript/context work; Teamwork = handoffs, cross-lane builds
+  reviewer:  [Reviews]             # independent non-maker checks only, never its own production
+  condenser: [Learning]            # methods, lessons, OPS-CONDENSE
+  lead:      [main]                # Ravi-main: plan, mint, allocate, Hadi gates; main never consumes lane work
+chats:
+  Context:  {roles: [builder],   max_claimed: 1}
+  Teamwork: {roles: [builder],   max_claimed: 1}
+  Reviews:  {roles: [reviewer],  max_claimed: 1}
+  Learning: {roles: [condenser], max_claimed: 1}
+  main:     {roles: [lead]}
+rules:
+  - claim through `python3 job_types/claim.py take <TYPE> <review|fix> ravi <stream> --git` (exit 3 = held, skip)
+  - a reviewer chat never reviews an instance whose maker_run is its own run (commit_check refuses)
+  - no role maps to Dispatcher: spare capacity is decided by Ravi-main per the plan (OPS-DISPATCH)

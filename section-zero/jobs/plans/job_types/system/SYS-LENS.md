@@ -3,7 +3,7 @@ type_id: SYS-LENS
 title: "Investigate one system lens and fix what it finds"
 group: system
 subgroup: lens
-version: 2
+version: 3
 status: draft-for-review
 kind: atomic
 children: []
@@ -15,7 +15,7 @@ ready_when: "OPS-CONDENSE DONE produced the lens ledger at sha in source (one `l
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
 do_not_pick_when: "the lens only reports (a lens that fixes nothing stays off the report); the same lens ran inside the last six ledger entries (the entry check re-proves absence); the fix needs a big-plan yes (fixed_kind proposal only, never recorded as a minted fix); a named file missing from source at sha"
 inputs: ["lens ledger @sha (produced by OPS-CONDENSE; last six `lens:` lines and previous next-question read at mint)", "every file the lens names, each @sha in source (resolve.named_files lists them as path@sha)", "structure standards (S1: the decision is recorded, not prose)"]
-output: "one ledger entry file: lens, ledger_position, previous_next_question + previous_answer with numbers, investigated, evidence (each named file path@sha), recompute command, found with numbers, fixed_kind (minted|proposal) + fixed (a minted instance id that exists, or a proposal file), next-question; a big-plan fix is a proposal, never an implemented fix"
+output: "one ledger entry file: lens, ledger_position, previous_next_question + previous_answer with numbers, investigated, evidence (each named file path@sha), recompute command, found at least 3 words with a number, recompute a runnable python3/bash command naming an existing script, fixed_kind (minted|proposal) + fixed (a minted instance id that exists, or a proposal file under plans/hq/plan/<instance_id>-*), next-question; a big-plan fix is a proposal, never an implemented fix"
 estimated_minutes: 12
 size_bucket: 20
 kill_at_minutes: 40
@@ -27,7 +27,7 @@ standards_groups: ["structure"]
 instance_fill: ["scope.video (the lens name is resolve.lens_name, never a scope field: scope holds video/unit/segment/scene/beat only)", "source=[<ledger_file> @sha (OPS-CONDENSE), each named file @sha]", "target_files=[plans/hq/plan/<instance_id>-lens.md, plans/hq/<lead_inbox>/<instance_id>-submit.md] (a file fix is minted as its own instance via OPS-INSTANCE-CREATE, never an extra file in this commit)", "target_paths=[] and may_create_paths=[] (markdown only)", "resolve={lens_name, ledger_file, ledger_position=ledger entries+1 at mint, prev_next_question=previous entry's next-question verbatim, named_files=space list of path@sha for every file the lens names, lead_inbox}"]
 info_flow: "review"
 compartment: none
-deliverables: [{"kind": "file", "path": "plans/hq/plan/<instance_id>-lens.md", "check": "bash -c \"python3 plans/core/jobs/container_checks.py note plans/hq/plan/<instance_id>-lens.md --instance <instance_id> --keys lens,ledger_position,previous_next_question,previous_answer,investigated,evidence,recompute,found,fixed_kind,fixed,next-question --expect lens=<lens_name>,ledger_position=<ledger_position> && grep -Fxq 'previous_next_question: <prev_next_question>' plans/hq/plan/<instance_id>-lens.md && grep -Eq '^previous_answer: .*[0-9]' plans/hq/plan/<instance_id>-lens.md && grep -Eq '^found: .*[0-9]' plans/hq/plan/<instance_id>-lens.md && ! grep '^lens:' <ledger_file> | tail -n 6 | grep -Fxq 'lens: <lens_name>' && for f in <named_files>; do grep -Fq \\\"\\$f\\\" plans/hq/plan/<instance_id>-lens.md || exit 1; done && kind=\\$(sed -n 's/^fixed_kind: //p' plans/hq/plan/<instance_id>-lens.md); fixed=\\$(sed -n 's/^fixed: //p' plans/hq/plan/<instance_id>-lens.md); if test \\\"\\$kind\\\" = minted; then test -f \\\"plans/job_instances/\\$fixed.md\\\"; elif test \\\"\\$kind\\\" = proposal; then test -f \\\"\\$fixed\\\"; else exit 1; fi\""}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require lens,result --words result:3 --equal lens=<lens_name>"}]
+deliverables: [{"kind": "file", "path": "plans/hq/plan/<instance_id>-lens.md", "check": "bash -c \"python3 plans/core/jobs/container_checks.py note plans/hq/plan/<instance_id>-lens.md --instance <instance_id> --keys lens,ledger_position,previous_next_question,previous_answer,investigated,evidence,recompute,found,fixed_kind,fixed,next-question --expect lens=<lens_name>,ledger_position=<ledger_position> && grep -Fxq 'previous_next_question: <prev_next_question>' plans/hq/plan/<instance_id>-lens.md && grep -Eq '^previous_answer: .*[0-9]' plans/hq/plan/<instance_id>-lens.md && grep -Eq '^found: ([^ ]+ ){2,}[^ ]*[0-9]' plans/hq/plan/<instance_id>-lens.md && grep -Eq '^recompute: (python3|bash) [^ ]+\\.(py|sh)( |$)' plans/hq/plan/<instance_id>-lens.md && test -f \\\"\\$(sed -n 's/^recompute: \\(python3\\|bash\\) \\([^ ]*\\).*/\\2/p' plans/hq/plan/<instance_id>-lens.md)\\\" && ! grep '^lens:' <ledger_file> | tail -n 6 | grep -Fxq 'lens: <lens_name>' && ev=\\$(sed -n 's/^evidence: //p' plans/hq/plan/<instance_id>-lens.md); for f in <named_files>; do case \\\" \\$ev \\\" in *\\\" \\$f \\\"*) ;; *) exit 1;; esac; done && kind=\\$(sed -n 's/^fixed_kind: //p' plans/hq/plan/<instance_id>-lens.md); fixed=\\$(sed -n 's/^fixed: //p' plans/hq/plan/<instance_id>-lens.md); if test \\\"\\$kind\\\" = minted; then test -f \\\"plans/job_instances/\\$fixed.md\\\"; elif test \\\"\\$kind\\\" = proposal; then case \\\"\\$fixed\\\" in plans/hq/plan/<instance_id>-*) test -f \\\"\\$fixed\\\";; *) exit 1;; esac; else exit 1; fi\""}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require lens,result --words result:3 --equal lens=<lens_name>"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -77,13 +77,13 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Commit touches exactly `target_files` (asset files, job file, inbox note); asset job: no JSON file is written, so no `target_paths` apply.
-- entry check exit 0: lens equals resolve.lens_name and is absent from the ledger's last six entries, ledger_position equals the minted position, previous_next_question verbatim with a numbered previous_answer, evidence cites every named file at sha, recompute command named, found carries numbers
-- fixed_kind minted names an instance file that exists in plans/job_instances/, or proposal names an existing proposal file; a big-plan change is never recorded as minted
+- entry check exit 0: lens equals resolve.lens_name and is absent from the ledger's last six entries, ledger_position equals the minted position, previous_next_question verbatim with a numbered previous_answer, evidence line carries each named file path@sha as an exact token, recompute is a python3/bash command naming an existing script, found is at least 3 words with a number
+- fixed_kind minted names an instance file that exists in plans/job_instances/, or proposal names an existing file under plans/hq/plan/<instance_id>-*; any other existing file refuses; a big-plan change is never recorded as minted
 - inbox note passes asset_checks note naming the instance and lens (whitespace-only refused)
 
 ## 5. Report + git stamp
 Subject: `<instance_id> lens done`
-Trailers: `Job-Type: SYS-LENS@v2` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: SYS-LENS@v3` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

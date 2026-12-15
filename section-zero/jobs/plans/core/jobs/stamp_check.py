@@ -14,7 +14,7 @@ Formats this tool defines (the contract the four gate types write to):
   STAMPS.md   append-only markdown table, one row per Hadi verdict:
               | sha256 | stage | score | verdict | hadi_ref | feedback | at |
               stage 80|100 (the gate asked), score int 0..100, verdict STAMP (stage 80, score>=80) |
-              FINAL (stage 100, score 100) | REJECT (score below the gate), feedback = the instance's
+              FINAL (stage 100, score 100) | REJECT (any honest score; Hadi may reject above the gate), feedback = the instance's
               HADI_FEEDBACK_<instance_id>.md beside STAMPS.md (named at mint, so commit_check sees it), at = YYYY-MM-DD HH:MM.
   /unit/approval  {stage, sha, score, hadi_ref, locked?, log: [ {sha, stage, score, verdict,
               hadi_ref, feedback, at} ... ]}; log is append-only; stage/sha/score/hadi_ref mirror
@@ -98,8 +98,9 @@ def check_verdict(stage, score, verdict, where):
         need(stage == 80 and score >= 80, f"{where}: STAMP needs stage 80 and score >= 80 (got {stage}/{score})")
     if verdict == "FINAL":
         need(stage == 100 and score == 100, f"{where}: FINAL needs stage 100 and score 100 (got {stage}/{score})")
-    if verdict == "REJECT":
-        need(score < stage, f"{where}: REJECT needs score below the gate {stage} (got {score})")
+    # UNIT-STAMP80 r5: REJECT seals at the honest score. Ready/packet require
+    # >= gate, so score<stage made an 85 reject unsealable without falsifying.
+    # Verdict is Hadi's call, separate from the machine score.
 
 
 # ---------- git helpers ----------
@@ -186,6 +187,7 @@ def parse_header(text, where):
     for ln in head.splitlines():
         m = re.match(r"^([a-z_]+):\s*(.*?)\s*$", ln)
         if m:
+            need(m.group(1) not in h, f"{where}: duplicate header key {m.group(1)!r} (last-wins hides the first)")
             h[m.group(1)] = m.group(2)
     return h, body
 
@@ -227,6 +229,7 @@ def cmd_packet(path, kind, sha, maxq, stage=None, score_file=None):
     for ln in text.splitlines():
         m = re.match(r"^([a-z_]+):\s*(.*?)\s*$", ln)
         if m:
+            need(m.group(1) not in h, f"{where}: duplicate header key {m.group(1)!r} (last-wins hides the first)")
             h[m.group(1)] = m.group(2)
     need(SHA_RE[kind].match(sha), f"{where}: --sha {sha!r} not a full {kind} sha")
     need(h.get("sha") == sha, f"{where}: sha {h.get('sha')!r} != {sha}")
@@ -266,6 +269,11 @@ def cmd_packet(path, kind, sha, maxq, stage=None, score_file=None):
     need(mean_db > -40, f"{where}: voice_note mean {mean_db} dBFS <= -40 (silent or near-silent: Hadi heard nothing)")
     need(h.get("link"), f"{where}: link missing")
     link = h["link"]
+    # UNIT-STAMP80 r5: an unrelated real-host link passed. The link must name
+    # this sha (full or 12-hex prefix) or the packet's live_ref.
+    lr = h.get("live_ref", "")
+    need(sha in link or sha[:12] in link or (lr and lr in link),
+         f"{where}: link {link!r} names neither sha {sha[:12]} nor live_ref {lr!r}")
     if re.match(r"https?://", link):
         host = re.match(r"https?://([^/:?#]+)", link).group(1)
         need(re.fullmatch(r"[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+", host)
@@ -413,6 +421,14 @@ def cmd_unit_approval(a):
     need(e.get("sha") == a.sha, f"unit-approval: entry sha {e.get('sha')!r} != {a.sha}")
     need(is_int(e.get("stage")) and e["stage"] == a.stage, f"unit-approval: entry stage {e.get('stage')!r} is not int {a.stage}")
     check_verdict(e["stage"], e.get("score"), e.get("verdict"), "unit-approval")
+    if getattr(a, "score_file", None):
+        # UNIT-STAMP80 r5: entry score 100 vs score-file 80 passed; pin it.
+        need(os.path.basename(a.score_file) == f"json_score_{a.sha}.md",
+             "unit-approval: score file is not json_score_<sha>.md")
+        m = re.search(r"^score: (\d{1,3})$", open(a.score_file).read(), re.M)
+        need(m, "unit-approval: score file has no `score: N` line")
+        need(e.get("score") == int(m.group(1)),
+             f"unit-approval: entry score {e.get('score')!r} != score file score {m.group(1)}")
     check_ref(e.get("hadi_ref"), "unit-approval")
     need(not any(b.get("hadi_ref") == e["hadi_ref"] for b in blog), "unit-approval: hadi_ref reused from an earlier entry")
     need(AT_RE.match(str(e.get("at", ""))), "unit-approval: at not YYYY-MM-DD HH:MM")
@@ -604,6 +620,12 @@ def selftest():
         rj = row.replace("| 82 | STAMP", "| 70 | REJECT"); W("u/STAMPS.md", hdr + rj)
         W("u/" + fbn, fbtext(S, 80, 70, "REJECT", ref)); run(["pdf-row", "--stamps", st, "--sha", S, "--stage", "80", "--base-rev", base, "--feedback", fbn], 0)
         W("u/" + fbn, fbtext(S, 80, 70, "REJECT", ref, items=())); run(["pdf-row", "--stamps", st, "--sha", S, "--stage", "80", "--base-rev", base, "--feedback", fbn], 1)
+        # UNIT-STAMP80 r5: honest REJECT above the gate (85) seals
+        rj85 = row.replace("| 82 | STAMP", "| 85 | REJECT"); W("u/STAMPS.md", hdr + rj85)
+        W("u/" + fbn, fbtext(S, 80, 85, "REJECT", ref)); run(["pdf-row", "--stamps", st, "--sha", S, "--stage", "80", "--base-rev", base, "--feedback", fbn], 0)
+        # duplicate header key refuses (score 3 then 85 last-wins)
+        W("u/" + fbn, fbtext(S, 80, 85, "REJECT", ref).replace("score: 85", "score: 3\nscore: 85"))
+        run(["feedback", "--file", os.path.join(T, "u/" + fbn)], 1)
         # trailer
         W("u/" + fbn, fbtext(S, 80, 82, "STAMP", ref)); W("u/STAMPS.md", hdr + row)
         sh("add", "-A"); sh("commit", "-q", "-m", "stamp\n\nJob-Type: PDF-STAMP80@v3\nHadi-Ref: wrong-ref-000001"); run(["trailer", "--base-rev", base, "--file", st], 1)
@@ -633,14 +655,14 @@ def selftest():
         os.makedirs(os.path.join(T, "u/voice"), exist_ok=True)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=frequency=440:duration=1",
                         os.path.join(T, "u/voice/x.mp3")], check=True)
-        W("u/packet-link.pdf", "%PDF-fake")
-        pk = W("u/HADI_PACKET.md", f"sha: {S}\nlast_seen_sha: none\nscore: 81\nvoice_note: voice/x.mp3\nlink: packet-link.pdf\n- [S:V7] grid fixed\nQ: colours ok?\n")
+        W(f"u/packet-{S[:12]}.pdf", "%PDF-fake")
+        pk = W("u/HADI_PACKET.md", f"sha: {S}\nlast_seen_sha: none\nscore: 81\nvoice_note: voice/x.mp3\nlink: packet-{S[:12]}.pdf\n- [S:V7] grid fixed\nQ: colours ok?\n")
         run(["packet", "--file", pk, "--kind", "pdf", "--sha", S, "--max-questions", "1"], 0)
         W("u/HADI_PACKET.md", f"sha: {S}\nlast_seen_sha: none\nscore: 81\nvoice_note: /nonexistent/nope.mp3\nlink: https://example.invalid/x\n- [S:V7] grid fixed\n")
         run(["packet", "--file", pk, "--kind", "pdf", "--sha", S, "--max-questions", "1"], 1)  # r3 d1 planted
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono",
                         "-t", "1", os.path.join(T, "u/voice/silent.mp3")], check=True)
-        W("u/HADI_PACKET.md", f"sha: {S}\nlast_seen_sha: none\nscore: 81\nvoice_note: voice/silent.mp3\nlink: packet-link.pdf\n- [S:V7] grid fixed\n")
+        W("u/HADI_PACKET.md", f"sha: {S}\nlast_seen_sha: none\nscore: 81\nvoice_note: voice/silent.mp3\nlink: packet-{S[:12]}.pdf\n- [S:V7] grid fixed\n")
         run(["packet", "--file", pk, "--kind", "pdf", "--sha", S, "--max-questions", "1"], 1)  # STAMP80 r2: silent mp3 refused
         W("u/HADI_PACKET.md", f"sha: {S}\nlast_seen_sha: none\nscore: 81\nvoice_note: voice/x.mp3\nlink: https://example.invalid/x\n- [S:V7] grid fixed\n")
         run(["packet", "--file", pk, "--kind", "pdf", "--sha", S, "--max-questions", "1"], 1)  # invented link host
@@ -650,12 +672,12 @@ def selftest():
         run(["packet", "--file", pk, "--kind", "pdf", "--sha", S, "--max-questions", "1"], 1)
         # UNIT-STAMP80/FINAL100 r3 d1 planted: score-3 packet + score file 84
         GU = "f" * 40; sc84 = W(f"u/json_score_{GU}.md", "score: 84\n")
-        W("u/HADI_PACKET.md", f"sha: {GU}\nlast_seen_sha: none\nscore: 3\nvoice_note: voice/x.mp3\nlink: packet-link.pdf\n- [S:V7] grid fixed\n")
+        W("u/HADI_PACKET.md", f"sha: {GU}\nlast_seen_sha: none\nscore: 3\nvoice_note: voice/x.mp3\nlive_ref: muse/section-zero-polish\nlink: https://github.com/x/y/blob/muse/section-zero-polish/player\n- [S:V7] grid fixed\n")
         run(["packet", "--file", pk, "--kind", "unit", "--sha", GU, "--max-questions", "2", "--stage", "80", "--score-file", sc84], 1)
-        W("u/HADI_PACKET.md", f"sha: {GU}\nlast_seen_sha: none\nscore: 84\nvoice_note: voice/x.mp3\nlink: packet-link.pdf\n- [S:V7] grid fixed\n")
+        W("u/HADI_PACKET.md", f"sha: {GU}\nlast_seen_sha: none\nscore: 84\nvoice_note: voice/x.mp3\nlive_ref: muse/section-zero-polish\nlink: https://github.com/x/y/blob/muse/section-zero-polish/player\n- [S:V7] grid fixed\n")
         run(["packet", "--file", pk, "--kind", "unit", "--sha", GU, "--max-questions", "2", "--stage", "80", "--score-file", sc84], 0)
         run(["packet", "--file", pk, "--kind", "unit", "--sha", GU, "--max-questions", "2", "--stage", "100", "--score-file", sc84], 1)  # 84 < 99 floor
-        W("u/HADI_PACKET.md", f"sha: {GU}\nlast_seen_sha: none\nscore: 84\nvoice_note: voice/missing.mp3\nlink: packet-link.pdf\n- [S:V7] grid fixed\n")
+        W("u/HADI_PACKET.md", f"sha: {GU}\nlast_seen_sha: none\nscore: 84\nvoice_note: voice/missing.mp3\nlive_ref: muse/section-zero-polish\nlink: https://github.com/x/y/blob/muse/section-zero-polish/player\n- [S:V7] grid fixed\n")
         run(["packet", "--file", pk, "--kind", "unit", "--sha", GU, "--max-questions", "2", "--stage", "80", "--score-file", sc84], 1)  # mp3 must exist
         # shared-copy
         W("shared/approved/MANIFEST.md", "# MANIFEST\n"); W("shared/CHANGELOG.md", "# log\n")
@@ -775,7 +797,7 @@ def main(argv):
     x.add_argument("--feedback", required=True)
     x = s.add_parser("unit-approval"); x.add_argument("--unit-file", required=True); x.add_argument("--sha", required=True)
     x.add_argument("--stage", type=int, choices=[80, 100], required=True); x.add_argument("--base-rev", required=True); x.add_argument("--live-ref")
-    x.add_argument("--feedback", required=True)
+    x.add_argument("--feedback", required=True); x.add_argument("--score-file")
     x = s.add_parser("feedback"); x.add_argument("--file", required=True)
     x = s.add_parser("packet"); x.add_argument("--file", required=True); x.add_argument("--kind", choices=["pdf", "unit"], required=True)
     x.add_argument("--sha", required=True); x.add_argument("--max-questions", type=int, required=True)
