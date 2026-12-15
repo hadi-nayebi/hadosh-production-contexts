@@ -1,0 +1,140 @@
+[
+ {
+  "job_id": "ESC-41611-CMD-1916",
+  "author": "ravi",
+  "files": [
+   "hq/LESSONS.md"
+  ],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "REV-2013 verdict eff-yes",
+  "enqueued_at": 1797297389.8684318
+ },
+ {
+  "job_id": "FILM-U05-B056-SECOND-PRINT",
+  "author": "ravi",
+  "files": [
+   "context/reports/FILM-U05-B056-SECOND-PRINT.md"
+  ],
+  "lines_added": 8,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "FILM-U05-B056-SECOND-PRINT.md": [
+    0,
+    918
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "done-unreviewed: P141 ghost enqueued 1797298198118-41731 spool 02048105 base d7d40180",
+  "enqueued_at": 1797298263.00688
+ },
+ {
+  "job_id": "DASH-TERM-2031",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/61223.md"
+  ],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "terminal: Noema/REF redo of 59073",
+  "enqueued_at": 1797298320.4325612
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-203300.json",
+   "jobs/ledger/stage-20261214-203808.json"
+  ],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "sync/done: staging batch be6dc07 ledger (1 jobs)"
+  ],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 82b2f55 ledger (1 jobs)",
+  "enqueued_at": 1797298380.2665787
+ },
+ {
+  "job_id": "C3-ROOT",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/53289.md"
+  ],
+  "lines_added": 35,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "53289 re-measured after 52807: candidate 1204.7253 vs old 1202.63869 (+2.0866s), C28x1673, staging unit-02/03 absent; BLOCKED flipped pending",
+  "enqueued_at": 1797298647.1465642
+ },
+ {
+  "job_id": "FILM-U05-B052-1-NO-HUB-R",
+  "author": "ravi",
+  "files": [
+   "context/reports/FILM-U05-B052-1-NO-HUB-R.md",
+   "jobs/ctx/58358.md"
+  ],
+  "lines_added": 27,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "FILM-U05-B052-1-NO-HUB-R.md": [
+    0,
+    1510
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "proof package: rem==landed 02048105, P123 stills rc0, per-panel diff, validator baseline, frame 2/10 vs TARGET",
+  "enqueued_at": 1797298775.6687732
+ },
+ {
+  "job_id": "SYNC-MERGE-2040",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/57495.md",
+   "jobs/ctx/57575.md",
+   "jobs/ctx/59273.md",
+   "jobs/ctx/60084.md"
+  ],
+  "lines_added": 12,
+  "lines_removed": 26,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2040",
+  "author": "ravi",
+  "files": [
+   "CONTEXT_HUB.md",
+   "hq/team_ravi/converge-20261214-2037__converge__2037.md",
+   "hq/team_ravi/tldr-20261214-2032-2__tldr__2032.md",
+   "hq/team_ravi/tldr-20261214-2032__tldr__2032.md"
+  ],
+  "lines_added": 50,
+  "lines_removed": 17,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

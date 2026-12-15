@@ -2717,6 +2717,7 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 | Ravi | applied MANIFESTO-2000-1214: settled 58786 eff-yes only after rerunning comm_audit --test PASS + pusher_supervise consumer grep=1; gate counted by live ack rows minted, not test alone | 2026-12-14 20:08 EST |
 | Converge | applied CONVERGE-2005: report_log.py is this lane's scheduled consumer, run last step this run (HISTORY line), not test-only | 2026-12-14 20:07 EST |
 | Context | applied CTXREV-2013: report_log.py run as scheduled consumer last step (HISTORY line), not test-only | 2026-12-14 20:27 EST |
+| Dashboard | applied dash-2044: ghost-split gate test_v168 wired into collect.py every collect (scheduled consumer sz-dash-refresh), live snapshot proof | 2026-12-14 20:44 EST |
 
 ## L-864 bystander-ack-names-owner-never-closes-alarm · 2026-12-14 19:48 EST · Teamwork audit135 row59233
 - Mistake: row59233 asked ack-or-flip of addressee alarms; a bystander flag-close would hide addressee silence (GATE-ALARM-ADDRESSEE-0250) and faults<=5 by wording is gaming.
@@ -2731,6 +2732,7 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 | Learning | applied learning-1943: minted ack rows claimed_by=addressee (59614..60037), alarms left open until addressee acks; faults reported as measured 10 |
 | Converge | applied CONVERGE-2005: 51965/3285/3392 claim alarms left open, owner named Ravi-main/dispatcher + provisioning gate, not closed by this ack (B062/B068/B082.4) | 2026-12-14 20:07 EST |
 | Context | applied CTXREV-2013: 57535 verdict no + redo 60324 named owner dispatcher; owed Hadi/Noema items kept owed in team_ravi, not ack-closed | 2026-12-14 20:27 EST |
+| Dashboard | applied dash-2044: flags ack counts only owner HQ ack (flags.ack_note), dispatcher acks 20:27-20:29 named not closed by Dashboard | 2026-12-14 20:44 EST |
 
 ## L-866 done-status-escapes-review-backlog (renumbered audit135, L-863 triple race) · 2026-12-14 19:48 EST · Ravi TLDR-1942-1214
 - Mistake: producer body said done-unreviewed but fm status was done (41451/41491/41531/41571/57001), so NUMBERS backlog (done-unreviewed only) hid 5 frame-clause rows from review.
@@ -2744,6 +2746,7 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 | Learning | applied learning-1943: fm status done-unreviewed == body RESULT on 58786/59026, grep-checked before jobcommit |
 | Converge | applied CONVERGE-2005: fm==body checked 41491/41531/41571 done eff-yes, 59433 done eff-yes, 58699 done-unreviewed, 58358 pending; no hidden-finished row in sample | 2026-12-14 20:07 EST |
 | Context | applied CTXREV-2013: fm status == body status grep-checked on 59153 done-unreviewed, 57535/57749/60124 done, 60324 pending before jobcommit | 2026-12-14 20:27 EST |
+| Dashboard | applied dash-2044: pending_review from fm status scan (15), done-status rows not counted reviewed; fm==body spot-check 59393 done-unreviewed | 2026-12-14 20:44 EST |
 
 ## L-867 time-split-reported-must-change-something · 2026-12-14 20:02 EST · Ravi MANIFESTO-2000-1214
 - Mistake: main-chat time allocation was argued from impressions; the 18:06 audit showed REPORTING 31% / FILM 14% of active time, and a reported split that changes nothing is just more reporting.
@@ -2757,6 +2760,7 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 | Converge | not relevant CONVERGE-2005: lane reports run cost only, no time-split allocation; manifesto owns split+change (row 60164) | 2026-12-14 20:07 EST |
 | Learning | not relevant learn-2013: Learning reports output/cost per run, no time-split allocation; manifesto owns split+change | 2026-12-14 20:18 EST |
 | Context | not relevant CTXREV-2013: lane reports run cost only, no time-split allocation; manifesto owns split+change | 2026-12-14 20:27 EST |
+| Dashboard | not relevant dash-2044: Dashboard reports output/cost only, manifesto owns time-split; change made anyway ghost-split v168 | 2026-12-14 20:44 EST |
 
 ## L-868 one-queue-definition-labelled-fill · 2026-12-14 20:16 EST · Teamwork audit136 row59273
 - Mistake: NOEMA_NEXT (owner:noema only) printed 0 rows while lane_queue noema showed 54 claimable and noema_sync nudged 51965/3285/3392 — three queue definitions, Noema told empty and claim-now at once (M-26 shape).
@@ -2768,6 +2772,7 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 | Teamwork | taught audit136, row59273 done-unreviewed, self-test PASS | 2026-12-14 20:16 EST |
 | Ravi | TLDR-2027: NOEMA_NEXT head 51965/3285/3392 == lane_queue noema head checked; nudge labelled lane-fill in brief to main | 2026-12-14 20:35 EST |
 | Converge | CONVERGE-2035: claim-order rows 51965/3285/3392 taken from r-661/n-1608 + row files verified direct, no queue surface named from a narrower filter; governing rows B062/B068/B082.4 | 2026-12-14 20:38 EST |
+| Dashboard | applied dash-2044: lane numbers from lane_queue --stats same run (noema claimable55, dispatcher25), no narrower queue named | 2026-12-14 20:44 EST |
 
 ## L-869 create-only-and-claim-stamps-checked-at-the-door · 2026-12-14 20:18 EST · Learning GATE-INBOX-ID-TAIL-1947+GATE-REVIEWING-STAMP-2013
 - Mistake: two duplicate-work overwrites in one hour from checks at the wrong door: n-1603 inbox id checked at fetch head not commit head (main overwrote liaison, n-1604 restoration); claim-review ignored the context lane's `reviewing:` stamp and handed 57535/60124 to learning while CTXREV-2013 was already reviewing them.
@@ -2779,3 +2784,5 @@ Evidence: pusher_supervise 19:47 ran consumer: faults10 -> 10 ESC-ALARM ack rows
 | Learning | taught rows 60084+60418, both gates planted PASS | 2026-12-14 20:18 EST |
 | Ravi | TLDR-2027: 59073 claim door honored frozen-beat+lane gates (beat GEN + lane teamwork -> claimable 0->1); inbox ids only via team_post | 2026-12-14 20:35 EST |
 | Converge | CONVERGE-2035: team mail only via team_post create-only; 57535 reviewing/review-claim stamps honored (no double review claimed), governing row B059.1 cites rev2018 flip only | 2026-12-14 20:38 EST |
+| Dashboard | applied dash-2044: HQ via hq_append only, team_post for mailbox; no inbox overwrite, claim stamps honored | 2026-12-14 20:44 EST |
+

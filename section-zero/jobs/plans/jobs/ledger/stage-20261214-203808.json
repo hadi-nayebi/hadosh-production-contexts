@@ -1,0 +1,18 @@
+[
+ {
+  "job_id": "C3-MIGRATE-U03",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "C3/unit-03: one unit file, identity slots restored (row 52807)",
+  "files": [
+   "system/scenes/section-zero/unit-03.json",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B032_full_ravi.wav",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B033_full_ravi.wav",
+   "system/scenes/assets/audio/voice/placeholder-ravi/B025_runabout_trim_ravi.wav"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "82b2f551831daf0f1dcee1dc68d4f70ad35d62cd"
+ }
+]
