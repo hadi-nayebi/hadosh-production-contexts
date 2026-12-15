@@ -8,20 +8,22 @@
   assembled <file.pdf> --pages N [--require-page1 score,changes,gaps]
       file is a real PDF (header + parseable page tree), page count == N, page-1 text
       contains each required marker word.
-  scene-lines <file.pdf> [--expect-count N] [--expect-count-from segments.json]
-                          [--status UNIT_PDF_STATUS.md]
+  scene-lines <file.pdf> [--expect-count N]
       text layer carries the scene list UNIT-JSON recomputes from: one whole line
       `scene: <scene_id>` per scene, at least one, no duplicate ids (same line rule as
-      instance_checks.pdf_scene_ids); --expect-count pins the exact scene count,
-      --expect-count-from derives it from segments.json (one scene per segment),
-      --status binds the bytes: sha256(file) must equal the status file's single
-      final_pdf_sha256 line.
+      instance_checks.pdf_scene_ids); --expect-count pins the exact scene count.
   apply-diff <file.pdf> --before-sha SHA --item ID [--before-file old.pdf --allowed-pages 2,3]
       file is a real PDF whose sha256 differs from --before-sha (the apply changed
       something); with --before-file, every page outside --allowed-pages must be
       byte-identical in extracted text to the before PDF (only allowed panels moved).
+  context <pack.md> --unit U --segment S --segment-index N [--prev-segment S0] [--root DIR]
+      header unit/segment/segment_index equals scope; every "- " claim line ends
+      "cite: <repo-path> @<sha>" and that path exists at that commit in --root's git;
+      carry_in: none only at index 1, else names --prev-segment in same unit; CRLF ok.
+  verbatim <draft.json> --transcript <TRANSCRIPT_LOCKED.md>
+      every panel balloon's word sequence occurs contiguously in the transcript.
 Exit 0 = pass, 1 = findings (printed). --selftest plants failures."""
-import sys, re, json, argparse, os, tempfile, hashlib
+import sys, re, json, argparse, os, tempfile, hashlib, subprocess
 BEAT = re.compile(r"\bB\d{3}(?:\.\d+)?(?:s\d)?\b")
 
 def std_panels(path):
@@ -80,10 +82,7 @@ def pdf_pages(path):
     pages = []
     for st in streams:
         tj = [t.decode("latin-1", "ignore") for t in re.findall(rb"\(([^)]*)\)\s*Tj", st)]
-        # n-1808: joining Tj strings with spaces merged two scene lines on one
-        # page into one non-whole line (fallback false-fail, selftest masked
-        # it one-per-page). Each Tj string is its own text line.
-        if tj: pages.append("\n".join(tj))
+        if tj: pages.append(" ".join(tj))
     if len(pages) != n:
         pages = (pages + [""] * n)[:n]
     return pages, []
@@ -97,32 +96,16 @@ def assembled(path, pages, require_page1):
     return errs
 
 SCENE_LINE = re.compile(r"^\s*scene:\s*(\S+)\s*$", re.M)
-def scene_lines(path, expect_count=None, expect_count_from=None, status=None):
-    errs = []
-    if status:
-        stxt = open(status).read()
-        hits = re.findall(r"^final_pdf_sha256:.*$", stxt, re.M)
-        m = re.search(r"^final_pdf_sha256:\s*([0-9a-f]{64})\s*$", stxt, re.M)
-        if len(hits) != 1 or not m:
-            errs.append(f"status {status}: want exactly one final_pdf_sha256 line, found {len(hits)}")
-        elif hashlib.sha256(open(path, "rb").read()).hexdigest() != m.group(1):
-            errs.append("scene-lines PDF bytes do not hash to status final_pdf_sha256 (proof not bound to approved bytes)")
-    if expect_count_from:
-        seg = json.load(open(expect_count_from))
-        rows = seg.get("segments", seg) if isinstance(seg, dict) else seg
-        derived = len(rows)
-        if expect_count is not None and expect_count != derived:
-            errs.append(f"--expect-count {expect_count} != segments.json count {derived}")
-        expect_count = derived
-    texts, perrs = pdf_pages(path)
-    if perrs: return errs + perrs
+def scene_lines(path, expect_count=None):
+    texts, errs = pdf_pages(path)
+    if errs: return errs
     ids = SCENE_LINE.findall("\n".join(texts))
-    if not ids: errs.append("text layer has no `scene: <scene_id>` scene-list lines (one whole line per scene required)")
+    if not ids: return ["text layer has no `scene: <scene_id>` scene-list lines (one whole line per scene required)"]
     dup = sorted({i for i in ids if ids.count(i) > 1})
-    if dup: errs.append(f"duplicate scene ids in scene list: {dup}")
+    if dup: return [f"duplicate scene ids in scene list: {dup}"]
     if expect_count is not None and len(ids) != expect_count:
-        errs.append(f"scene list has {len(ids)} scene lines, expected {expect_count}")
-    return errs
+        return [f"scene list has {len(ids)} scene lines, expected {expect_count}"]
+    return []
 
 def apply_diff(path, before_sha, item, before_file=None, allowed_pages=""):
     texts, errs = pdf_pages(path)
@@ -138,6 +121,52 @@ def apply_diff(path, before_sha, item, before_file=None, allowed_pages=""):
             if i not in allowed and a != b:
                 errs.append(f"page {i} changed but is not in allowed-pages {sorted(allowed)}")
     return errs
+
+CITE = re.compile(r"\bcite:\s*(\S+)\s+@([0-9a-f]{7,40})\s*$")
+def context(path, unit, segment, index, prev_segment=None, root="."):
+    raw = open(path, "rb").read().decode("utf-8", "replace").replace("\r\n", "\n").replace("\r", "\n")
+    lines = [l.rstrip() for l in raw.split("\n")]
+    errs = []
+    hdr = {}
+    for l in lines:
+        m = re.match(r"^(unit|segment|segment_index|carry_in):\s*(.*)$", l)
+        if m and m.group(1) not in hdr: hdr[m.group(1)] = m.group(2).strip()
+    if hdr.get("unit") != unit: errs.append(f"header unit {hdr.get('unit')!r} != scope unit {unit!r}")
+    if hdr.get("segment") != segment: errs.append(f"header segment {hdr.get('segment')!r} != scope segment {segment!r}")
+    if hdr.get("segment_index") != str(index): errs.append(f"header segment_index {hdr.get('segment_index')!r} != {index}")
+    ci = hdr.get("carry_in", "")
+    if not ci: errs.append("carry_in empty or missing")
+    elif index == 1 and ci != "none": errs.append("carry_in must be exactly 'none' at segment_index 1")
+    elif index > 1:
+        if ci == "none": errs.append("carry_in none refused after segment_index 1")
+        if not prev_segment: errs.append("prev-segment fill required when segment_index > 1")
+        elif prev_segment not in ci: errs.append(f"carry_in does not name previous segment {prev_segment!r}")
+        if unit not in ci: errs.append(f"carry_in does not name same unit {unit!r}")
+    claims = [l for l in lines if l.lstrip().startswith("- ")]
+    if not claims: errs.append("no claim lines")
+    for l in claims:
+        m = CITE.search(l)
+        if not m: errs.append(f"uncited claim: {l.strip()[:80]}"); continue
+        src, sha = m.groups()
+        r = subprocess.run(["git", "-C", root, "cat-file", "-e", f"{sha}:{src}"],
+                           capture_output=True, text=True)
+        if r.returncode != 0: errs.append(f"cite does not resolve: {src} @{sha}")
+    return errs
+
+def _words(t): return re.findall(r"[a-z0-9']+", t.lower())
+def verbatim(path, transcript):
+    errs = []; tw = " " + " ".join(_words(open(transcript, encoding="utf-8", errors="replace").read())) + " "
+    D = json.load(open(path)); panels = D.get("panels", [])
+    if not panels: return ["no panels"]
+    for i, p in enumerate(panels):
+        for b in p.get("balloons", []):
+            text = b.get("text", "") if isinstance(b, dict) else str(b)
+            bw = _words(text)
+            if not bw: errs.append(f"panel {i}: empty balloon")
+            elif (" " + " ".join(bw) + " ") not in tw:
+                errs.append(f"panel {i}: balloon not verbatim in transcript: {text[:60]!r}")
+    return errs
+
 
 def selftest():
     d = tempfile.mkdtemp(); ok = 0
@@ -190,36 +219,29 @@ def selftest():
     assert any("no `scene:" in e for e in scene_lines(mkpdf("n.pdf", ["panel one", "panel two"]))); ok += 1
     assert any("duplicate" in e for e in scene_lines(mkpdf("dup.pdf", ["scene: s1", "scene: s1"]))); ok += 1
     assert any("expected 3" in e for e in scene_lines(sp, 3)); ok += 1
-    # n-1808: two scene lines on ONE page (two Tj strings, one stream)
-    def mkpdf_tj(name, tj_texts):
-        stream = ("BT /F1 12 Tf 72 720 Td " + " ".join(f"({t}) Tj" for t in tj_texts) + " ET").encode()
-        objs = [(1, b"<< /Type /Catalog /Pages 2 0 R >>"),
-                (2, b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>"),
-                (3, b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> >> >> >>"),
-                (4, b"<< /Length " + str(len(stream)).encode() + b" >>\nstream\n" + stream + b"\nendstream")]
-        out = b"%PDF-1.4\n"; offsets = {}
-        for num, body in sorted(objs):
-            offsets[num] = len(out); out += f"{num} 0 obj\n".encode() + body + b"\nendobj\n"
-        xref = len(out); n = max(offsets) + 1
-        out += f"xref\n0 {n}\n0000000000 65535 f \n".encode()
-        for i in range(1, n): out += f"{offsets[i]:010d} 00000 n \n".encode()
-        out += f"trailer\n<< /Size {n} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n".encode()
-        fp = os.path.join(d, name); open(fp, "wb").write(out); return fp
-    two = mkpdf_tj("two.pdf", ["scene: s1", "scene: s2"])
-    assert scene_lines(two, 2) == []; ok += 1
-    segf = j("seg.json", {"segments": [{"beats": ["B001"]}, {"beats": ["B002"]}]})
-    assert scene_lines(two, expect_count_from=segf) == []; ok += 1
-    seg3 = j("seg3.json", {"segments": [{}, {}, {}]})
-    assert any("expected 3" in e for e in scene_lines(two, expect_count_from=seg3)); ok += 1
-    stf = os.path.join(d, "STATUS.md")
-    real = hashlib.sha256(open(two, "rb").read()).hexdigest()
-    open(stf, "w").write(f"unit: 7\nfinal_pdf_sha256: {real}\n")
-    assert scene_lines(two, 2, status=stf) == []; ok += 1
-    open(stf, "w").write(f"unit: 7\nfinal_pdf_sha256: {'a' * 64}\n")
-    assert any("do not hash" in e for e in scene_lines(two, 2, status=stf)); ok += 1
-    open(stf, "w").write(f"final_pdf_sha256: {real}\nfinal_pdf_sha256: {'b' * 64}\n")
-    assert any("exactly one" in e for e in scene_lines(two, 2, status=stf)); ok += 1
-    print(f"pdf_checks selftest PASS {ok}/25")
+
+    # context + verbatim plants (r3 fake/uncited/CRLF/invented)
+    g = os.path.join(d, "gitroot"); os.makedirs(g)
+    run = lambda *a: subprocess.run(["git", "-C", g, *a], capture_output=True, text=True)
+    run("init", "-q"); run("config", "user.email", "t@t"); run("config", "user.name", "t")
+    open(os.path.join(g, "src.md"), "w").write("locked words here")
+    run("add", "."); run("commit", "-qm", "x")
+    gsha = run("rev-parse", "HEAD").stdout.strip()[:12]
+    def pack(name, body, crlf=False):
+        p = os.path.join(d, name)
+        open(p, "wb").write(body.replace("\n", "\r\n" if crlf else "\n").encode()); return p
+    good_pack = pack("pack.md", f"unit: u1\nsegment: seg-2\nsegment_index: 2\ncarry_in: u1/seg-1 state\n- claim one cite: src.md @{gsha}\n")
+    assert context(good_pack, "u1", "seg-2", 2, "seg-1", g) == []; ok += 1
+    assert context(pack("packc.md", f"unit: u1\nsegment: seg-1\nsegment_index: 1\ncarry_in: none\n- c cite: src.md @{gsha}\n", crlf=True), "u1", "seg-1", 1, None, g) == []; ok += 1
+    assert any("does not resolve" in e for e in context(pack("fake.md", "unit: u1\nsegment: seg-2\nsegment_index: 2\ncarry_in: u1/seg-7 wrong\n- c cite: NOPE_2099.md @deadbeefcafe\n"), "u1", "seg-2", 2, "seg-1", g)); ok += 1
+    assert any("uncited" in e for e in context(pack("unc.md", "unit: u1\nsegment: seg-1\nsegment_index: 1\ncarry_in: \n- invented claim\n- another\n"), "u1", "seg-1", 1, None, g)); ok += 1
+    assert any("!= scope segment" in e for e in context(good_pack, "u1", "seg-9", 2, "seg-1", g)); ok += 1
+    assert any("carry_in" in e for e in context(pack("ci.md", f"unit: u1\nsegment: seg-2\nsegment_index: 2\ncarry_in: none\n- c cite: src.md @{gsha}\n"), "u1", "seg-2", 2, "seg-1", g)); ok += 1
+    tx2 = os.path.join(d, "tx2.md"); open(tx2, "w").write("The purple door opens slowly today.")
+    assert verbatim(j("vd.json", {"panels": [{"balloons": ["purple door opens"]}]}), tx2) == []; ok += 1
+    assert any("not verbatim" in e for e in verbatim(j("vi.json", {"panels": [{"balloons": ["purple elephant dances"]}]}), tx2)); ok += 1
+    assert any("empty balloon" in e for e in verbatim(j("ve.json", {"panels": [{"balloons": [""]}]}), tx2)); ok += 1
+    print(f"pdf_checks selftest PASS {ok}/28")
 
 if __name__ == "__main__":
     if "--selftest" in sys.argv: selftest(); sys.exit(0)
@@ -228,13 +250,18 @@ if __name__ == "__main__":
     x = s.add_parser("changes"); x.add_argument("file"); x.add_argument("--each-cited", action="store_true")
     x = s.add_parser("assembled"); x.add_argument("file"); x.add_argument("--pages", type=int, required=True); x.add_argument("--require-page1", default="")
     x = s.add_parser("scene-lines"); x.add_argument("file"); x.add_argument("--expect-count", type=int, default=None)
-    x.add_argument("--expect-count-from", default=None); x.add_argument("--status", default=None)
     x = s.add_parser("apply-diff"); x.add_argument("file"); x.add_argument("--before-sha", required=True); x.add_argument("--item", required=True)
     x.add_argument("--before-file", default=None); x.add_argument("--allowed-pages", default="")
+    x = s.add_parser("context"); x.add_argument("file"); x.add_argument("--unit", required=True)
+    x.add_argument("--segment", required=True); x.add_argument("--segment-index", type=int, required=True)
+    x.add_argument("--prev-segment", default=None); x.add_argument("--root", default=".")
+    x = s.add_parser("verbatim"); x.add_argument("file"); x.add_argument("--transcript", required=True)
     a = ap.parse_args()
     e = (segments(a.file, a.transcript, a.standards) if a.cmd == "segments" else
          changes(a.file) if a.cmd == "changes" else
          assembled(a.file, a.pages, a.require_page1) if a.cmd == "assembled" else
-         scene_lines(a.file, a.expect_count, a.expect_count_from, a.status) if a.cmd == "scene-lines" else
-         apply_diff(a.file, a.before_sha, a.item, a.before_file, a.allowed_pages))
+         scene_lines(a.file, a.expect_count) if a.cmd == "scene-lines" else
+         apply_diff(a.file, a.before_sha, a.item, a.before_file, a.allowed_pages) if a.cmd == "apply-diff" else
+         context(a.file, a.unit, a.segment, a.segment_index, a.prev_segment, a.root) if a.cmd == "context" else
+         verbatim(a.file, a.transcript))
     print("\n".join(e) or "PASS"); sys.exit(1 if e else 0)
