@@ -8,10 +8,14 @@
   assembled <file.pdf> --pages N [--require-page1 score,changes,gaps]
       file is a real PDF (header + parseable page tree), page count == N, page-1 text
       contains each required marker word.
-  scene-lines <file.pdf> [--expect-count N]
+  scene-lines <file.pdf> [--expect-count N] [--expect-count-from segments.json]
+              [--status UNIT_PDF_STATUS.md]
       text layer carries the scene list UNIT-JSON recomputes from: one whole line
       `scene: <scene_id>` per scene, at least one, no duplicate ids (same line rule as
-      instance_checks.pdf_scene_ids); --expect-count pins the exact scene count.
+      instance_checks.pdf_scene_ids); --expect-count pins the exact scene count,
+      --expect-count-from pins it to the segment count in segments.json (one scene
+      per segment, read at check time), --status binds the PDF bytes to the single
+      final_pdf_sha256: line in the status file. Both flags together must agree.
   apply-diff <file.pdf> --before-sha SHA --item ID [--before-file old.pdf --allowed-pages 2,3]
       file is a real PDF whose sha256 differs from --before-sha (the apply changed
       something); with --before-file, every page outside --allowed-pages must be
@@ -96,16 +100,37 @@ def assembled(path, pages, require_page1):
     return errs
 
 SCENE_LINE = re.compile(r"^\s*scene:\s*(\S+)\s*$", re.M)
-def scene_lines(path, expect_count=None):
+def scene_lines(path, expect_count=None, expect_count_from=None, status=None):
     texts, errs = pdf_pages(path)
     if errs: return errs
+    errs = []
+    if expect_count_from is not None:
+        try:
+            S = json.load(open(expect_count_from)); segs = S.get("segments", S) if isinstance(S, dict) else S
+            if not isinstance(segs, list) or not segs: raise ValueError("no segments list")
+            from_count = len(segs)
+        except Exception as e:
+            return [f"expect-count-from unreadable: {expect_count_from}: {e}"]
+        if expect_count is not None and expect_count != from_count:
+            errs.append(f"expect-count {expect_count} disagrees with segment count {from_count} in {expect_count_from}")
+        expect_count = from_count
+    if status is not None:
+        try: lines = open(status, encoding="utf-8", errors="replace").read().splitlines()
+        except OSError as e: return errs + [f"status unreadable: {status}: {e}"]
+        hits = [l.split(":", 1)[1].strip() for l in lines if re.match(r"^final_pdf_sha256\s*:", l)]
+        if len(hits) != 1:
+            errs.append(f"status must carry exactly one final_pdf_sha256: line, found {len(hits)}")
+        elif not re.fullmatch(r"[0-9a-f]{64}", hits[0]):
+            errs.append(f"status final_pdf_sha256 not a full sha256: {hits[0][:80]!r}")
+        elif hashlib.sha256(open(path, "rb").read()).hexdigest() != hits[0]:
+            errs.append("pdf sha256 != status final_pdf_sha256 (scene list not on the approved bytes)")
     ids = SCENE_LINE.findall("\n".join(texts))
-    if not ids: return ["text layer has no `scene: <scene_id>` scene-list lines (one whole line per scene required)"]
+    if not ids: return errs + ["text layer has no `scene: <scene_id>` scene-list lines (one whole line per scene required)"]
     dup = sorted({i for i in ids if ids.count(i) > 1})
-    if dup: return [f"duplicate scene ids in scene list: {dup}"]
+    if dup: errs.append(f"duplicate scene ids in scene list: {dup}")
     if expect_count is not None and len(ids) != expect_count:
-        return [f"scene list has {len(ids)} scene lines, expected {expect_count}"]
-    return []
+        errs.append(f"scene list has {len(ids)} scene lines, expected {expect_count}")
+    return errs
 
 def apply_diff(path, before_sha, item, before_file=None, allowed_pages=""):
     texts, errs = pdf_pages(path)
@@ -219,6 +244,20 @@ def selftest():
     assert any("no `scene:" in e for e in scene_lines(mkpdf("n.pdf", ["panel one", "panel two"]))); ok += 1
     assert any("duplicate" in e for e in scene_lines(mkpdf("dup.pdf", ["scene: s1", "scene: s1"]))); ok += 1
     assert any("expected 3" in e for e in scene_lines(sp, 3)); ok += 1
+    seg2 = j("seg2.json", {"segments": [{"beats": ["B001"]}, {"beats": ["B002"]}]})
+    seg3 = j("seg3.json", {"segments": [{}, {}, {}]})
+    assert scene_lines(sp, expect_count_from=seg2) == []; ok += 1
+    assert any("expected 3" in e for e in scene_lines(sp, expect_count_from=seg3)); ok += 1
+    assert any("disagrees" in e for e in scene_lines(sp, 3, seg2)); ok += 1
+    assert any("unreadable" in e for e in scene_lines(sp, expect_count_from=j("seg0.json", {"segments": []}))); ok += 1
+    spsha = hashlib.sha256(open(sp, "rb").read()).hexdigest()
+    def statusf(name, body):
+        q = os.path.join(d, name); open(q, "w").write(body); return q
+    assert scene_lines(sp, expect_count_from=seg2, status=statusf("st.md", f"unit: 7\nfinal_pdf_sha256: {spsha}\n")) == []; ok += 1
+    assert any("!= status" in e for e in scene_lines(sp, status=statusf("st2.md", "final_pdf_sha256: " + "a" * 64 + "\n"))); ok += 1
+    assert any("exactly one" in e for e in scene_lines(sp, status=statusf("st3.md", f"final_pdf_sha256: {spsha}\nfinal_pdf_sha256: {spsha}\n"))); ok += 1
+    assert any("exactly one" in e for e in scene_lines(sp, status=statusf("st4.md", "unit: 7\n"))); ok += 1
+    assert any("not a full sha256" in e for e in scene_lines(sp, status=statusf("st5.md", "final_pdf_sha256: deadbeef\n"))); ok += 1
 
     # context + verbatim plants (r3 fake/uncited/CRLF/invented)
     g = os.path.join(d, "gitroot"); os.makedirs(g)
@@ -241,7 +280,7 @@ def selftest():
     assert verbatim(j("vd.json", {"panels": [{"balloons": ["purple door opens"]}]}), tx2) == []; ok += 1
     assert any("not verbatim" in e for e in verbatim(j("vi.json", {"panels": [{"balloons": ["purple elephant dances"]}]}), tx2)); ok += 1
     assert any("empty balloon" in e for e in verbatim(j("ve.json", {"panels": [{"balloons": [""]}]}), tx2)); ok += 1
-    print(f"pdf_checks selftest PASS {ok}/28")
+    print(f"pdf_checks selftest PASS {ok}/{ok}")
 
 if __name__ == "__main__":
     if "--selftest" in sys.argv: selftest(); sys.exit(0)
@@ -250,6 +289,7 @@ if __name__ == "__main__":
     x = s.add_parser("changes"); x.add_argument("file"); x.add_argument("--each-cited", action="store_true")
     x = s.add_parser("assembled"); x.add_argument("file"); x.add_argument("--pages", type=int, required=True); x.add_argument("--require-page1", default="")
     x = s.add_parser("scene-lines"); x.add_argument("file"); x.add_argument("--expect-count", type=int, default=None)
+    x.add_argument("--expect-count-from", default=None); x.add_argument("--status", default=None)
     x = s.add_parser("apply-diff"); x.add_argument("file"); x.add_argument("--before-sha", required=True); x.add_argument("--item", required=True)
     x.add_argument("--before-file", default=None); x.add_argument("--allowed-pages", default="")
     x = s.add_parser("context"); x.add_argument("file"); x.add_argument("--unit", required=True)
@@ -260,7 +300,7 @@ if __name__ == "__main__":
     e = (segments(a.file, a.transcript, a.standards) if a.cmd == "segments" else
          changes(a.file) if a.cmd == "changes" else
          assembled(a.file, a.pages, a.require_page1) if a.cmd == "assembled" else
-         scene_lines(a.file, a.expect_count) if a.cmd == "scene-lines" else
+         scene_lines(a.file, a.expect_count, a.expect_count_from, a.status) if a.cmd == "scene-lines" else
          apply_diff(a.file, a.before_sha, a.item, a.before_file, a.allowed_pages) if a.cmd == "apply-diff" else
          context(a.file, a.unit, a.segment, a.segment_index, a.prev_segment, a.root) if a.cmd == "context" else
          verbatim(a.file, a.transcript))
