@@ -1,0 +1,63 @@
+[
+ {
+  "job_id": "TLDR-1216c",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-771.md",
+   "job_types/_retired_drafts/tldr-drafts-20261215/TLDR-LANE.md",
+   "job_types/_retired_drafts/tldr-drafts-20261215/TLDR-LIAISON.md",
+   "job_types/_retired_drafts/tldr-drafts-20261215/TLDR-MAIN.md",
+   "job_types/_retired_drafts/tldr-drafts-20261215/TLDR-MANIFESTO.md",
+   "job_types/_retired_drafts/tldr-drafts-20261215/reviews/TLDR-MAIN-noema-r1.md",
+   "job_types/_retired_drafts/tldr-drafts-20261215/reviews/TLDR-MANIFESTO-noema-r1.md",
+   "jobs/ctx/TLDR-1216c.md"
+  ],
+  "lines_added": 409,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "r-771 first reviews 95/96; TLDR drafts retired, census passes",
+  "enqueued_at": 1797355018.2428858
+ },
+ {
+  "job_id": "TLDR-1218d",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-772.md",
+   "job_types/_reviews/AUD-EDIT-ravi-r1.md",
+   "job_types/_reviews/AUD-VOICE-TAKE-ravi-r1.md",
+   "job_types/_reviews/AUD-WORD-ONSETS-ravi-r1.md",
+   "job_types/_reviews/BL-MODEL-ravi-r1.md",
+   "job_types/_reviews/IMG-EDIT-ravi-r1.md",
+   "job_types/_reviews/MG-RIG-ravi-r1.md",
+   "job_types/_reviews/OPS-PLAN-DAY-ravi-r1.md",
+   "job_types/_reviews/PUBLISH-PACK-ravi-r1.md",
+   "job_types/_reviews/VID-FIND-ravi-r1.md",
+   "jobs/ctx/TLDR-1218d.md"
+  ],
+  "lines_added": 337,
+  "lines_removed": 101,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "15 deep r1 reviews of Noema asset/delivery/ops types (all change) + r-772",
+  "enqueued_at": 1797355093.670708
+ },
+ {
+  "job_id": "SWEEP-1220",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261215-1215-2__liaison__1215.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
