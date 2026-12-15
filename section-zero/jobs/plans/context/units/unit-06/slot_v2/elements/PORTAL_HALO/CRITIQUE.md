@@ -68,3 +68,46 @@ reviewer: 7822a4e6
 - Named fixes before 8: (1) remove the interior fill's edge entirely — no warm-grey oval with a boundary; make alpha a single continuous radial falloff peaking near the silhouette and dying to zero both inward (behind the cabinet, unevenly) and outward, so no ellipse can be traced in the asset alone or the spill; (2) cut the left/top-left peak well below the lid and widen it so it is atmosphere, not a rim band; (3) fade the bottom arc out completely so the plinth shadow sits in void; (4) break the geometry — vary radius/centre around the perimeter so no single ellipse describes it. Keep: soft wide outer falloff, cool tone, lever fade, dark void, arrow separation, phone legibility.
 
 score: 6/10
+
+## Attempt 6
+
+producer: dispatcher-worker-58946-attempt6
+reviewer: f360293d (fresh subagent, did not produce)
+
+Design: no interior fill at all; one continuous wide Gaussian falloff
+(sigma 0.28 inward / 0.20 outward) around a radius-broken (±7%) lobed
+ring, peak alpha 0.338 (attempt 3 ~0.61), bottom faded out, lever gap,
+faint top-left outer echo, boundary-free interior cloud <=0.035, cool
+(188,210,230). Proof over CAMERA attempt3 final frame, drawn
+1060x1458 centre (1465,535). Attempt-6a smoke-noise variant discarded
+pre-review (dirty, canvas-edge seam).
+
+- What I see: arrow fan left in dark void; chrome machine right inside
+  a diffuse blue-grey aura, brightest as a soft dome over the
+  upper-left, down the left flank as a broad foggy band, fainter
+  behind the right side/lever hub, dissolving completely at the base;
+  space inside remains void-dark. At 390px the machine still reads held
+  in a soft oval glow, no solid shape, red knob accent at upper-right
+  edge. Asset alone: hollow smoky elongated mist ring, dark centre, no
+  hard boundary, bottom third faded to nothing — breath/fog, not a
+  drawn shape. Attempt 3 by comparison: bounded grey egg, filled
+  interior, traceable inner ellipse, rim into the lid, lit bottom arc.
+- Portal vs card: card problem genuinely fixed — no interior fill, no
+  inner ellipse to trace, outer boundary is wide falloff not a line;
+  not cheap sci-fi; reads imagined presence / soft aura. Residual risk
+  is the opposite: close to tasteful studio backlight, portal implied
+  by misty perimeter rather than interior depth — acceptable for a
+  soft-halo brief.
+- Peak vs lid: fixed; crest mid-grey behind/above lid's left corner,
+  lid near-white, no merge. Bottom/disc: fixed; no arc, dies into base
+  shadow, machine suspended in void. Void stays dark/invisible, does
+  not fight the saturated arrow fan, wide true-black band between.
+  390px legible without hardening into an egg. Clearly better than
+  attempt 3.
+- Watch items for Hadi's checkpoint, not blockers: lever shaft/red
+  knob sit mostly outside the aura (containment not total, though it
+  does not look like an error); left flank is a fairly even vertical
+  fog band. If he wants more portal / less backlight, those are the
+  dials — ready for his perception, not another blind internal pass.
+
+score: 8/10

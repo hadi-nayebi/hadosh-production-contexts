@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "58946",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "SLOT-PORTAL-HALO-U06 attempt6 reviewer 8/10: soft portal halo asset (no fill, wide falloff, peak alpha 0.338); JSON placement still owed",
+  "files": [
+   "system/scenes/assets/computer/slot_portal_halo.png"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "85f63069595c6aa785685e068dc916bf9f7d69ae"
+ }
+]

@@ -1,0 +1,95 @@
+[
+ {
+  "job_id": "SLOT-PORTAL-HALO-U06",
+  "author": "ravi",
+  "files": [
+   "context/reports/SLOT-PORTAL-HALO-U06.md",
+   "context/units/unit-06/slot_v2/elements/PORTAL_HALO/CRITIQUE.md",
+   "context/units/unit-06/slot_v2/elements/PORTAL_HALO/make_halo.py",
+   "jobs/ctx/58946.md"
+  ],
+  "lines_added": 180,
+  "lines_removed": 87,
+  "beat_bytes": {
+   "SLOT-PORTAL-HALO-U06.md": [
+    0,
+    2235
+   ],
+   "CRITIQUE.md": [
+    12096,
+    14429
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "attempt6 halo reviewer 8/10 done-unreviewed, asset stage-enqueued spool 1797302387109-58946",
+  "enqueued_at": 1797302432.722715
+ },
+ {
+  "job_id": "ESC-ALARM-REVIEWS-REC-20261214-1913",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/60659.md"
+  ],
+  "lines_added": 5,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "row60659 needs-main: no main ack for reviews-rec-20261214-1913 in HQ/team_ravi, pending claimed_by cleared",
+  "enqueued_at": 1797302559.050551
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261214-214301.json"
+  ],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 85f6306 ledger (1 jobs)",
+  "enqueued_at": 1797302581.0927775
+ },
+ {
+  "job_id": "SYNC-MERGE-2144",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/32724.md",
+   "jobs/ctx/32844.md",
+   "jobs/ctx/56479.md",
+   "jobs/ctx/60706.md",
+   "jobs/ctx/60800.md",
+   "jobs/ctx/60847.md",
+   "jobs/ctx/60894.md",
+   "jobs/ctx/61626.md",
+   "jobs/ctx/62477.md"
+  ],
+  "lines_added": 46,
+  "lines_removed": 16,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 9 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2144",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/dashboard-20261214-2141__dashboard__2141.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

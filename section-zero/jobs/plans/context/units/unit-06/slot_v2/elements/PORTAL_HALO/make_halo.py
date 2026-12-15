@@ -1,102 +1,133 @@
 #!/usr/bin/env python3
-"""SLOT-PORTAL-HALO-U06 (row 58946): soft portal halo, transparent asset.
+"""SLOT-PORTAL-HALO-U06 (row 58946) attempt 6: soft portal halo asset.
 
 Hadi 2026-12-14 19:20 item 6: we stay in the void, 'imagining' the slot
-machine -- it sits in a soft halo / portal look. Separate asset; placement
-and timing live in the scene JSON only, so this file is a plain RGBA PNG
-whose scale/position the JSON decides. That decoupling is also why the
-asset does not wait on the final camera angle (row 57495): a camera change
-only rescales/repositions this layer in JSON.
+machine -- a soft halo / portal look around it, its own transparent
+asset; placement/timing in scene JSON only.
 
-Design: a tall elliptical ring of warm ivory light (core) cooling to pale
-cyan at the outer falloff, with a very faint inner wash so the machine
-reads as seen *through* the portal, and low-frequency angular modulation
-so the ring is a soft breath of light, not a hard CG ellipse / neon tube.
-Alpha is zero at the canvas edge (no visible rectangle in the void).
+Attempt history (CRITIQUE.md): 1:6/10 egg outline, 2:7, 3:7 (grey egg
+backdrop card, traceable inner ellipse, top-left peak merging with the
+chrome lid), 4:6 and 5: diffuse veil (pure-glow redesigns, worse --
+do not repeat). Reviewers' named next direction: kill the interior
+fill's traceable edge without losing the portal read, top-left peak
+below the chrome lid, break the egg geometry, bottom arc fully faded,
+lever crossing faded.
+
+Attempt 6 design, answering that direction point by point:
+- NO interior fill/wash disc at all. Alpha is one continuous, very wide
+  Gaussian falloff around a ring (sigma 0.28 of radius inward, 0.20
+  outward), so there is no boundary anywhere to trace -- inside, the
+  alpha dies smoothly toward a dark centre; outside, into the void.
+- Peak alpha 0.30 (attempt 3 peaked ~0.61): the halo's brightest
+  passage composites far below the chrome lid's brightness.
+- Egg geometry broken: ring radius wobbles +-7% with angle (2/3/5-lobe
+  terms) and brightness is lobed (top-left gathering strongest, left
+  next, right faint, bottom ~zero, lever gap upper-right), so no
+  single ellipse describes it and the perimeter is incomplete.
+- A faint outer echo strand (alpha <=0.06, top-left/left only) gives
+  portal depth without a second traceable ring.
+- One boundary-free interior cloud (alpha <=0.035, off-centre) so the
+  imagined space is not a dead hole; it has no edge and is mostly
+  hidden behind the cabinet.
+- Cool desaturated colour (188,210,230), warming slightly only in the
+  top-left core. Alpha is exactly 0 at every canvas edge.
+- Large-scale mist modulation +-10% only (attempt-6a smoke noise read
+  dirty and was discarded before review).
+
+Proof: halo composited over the CAMERA attempt3 final frame (row
+57495, done+reviewed), drawn 1060x1458 centred (1465,535) in
+1920x1080. In the scene the halo layer sits behind the machine; the
+proof composites over the flattened frame, so judge the spill around
+the cabinet (the interior cloud is the only part over the cabinet and
+it is <=0.035 alpha).
 """
+import hashlib
+import os
+
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
-W, H = 1024, 1408          # tall canvas; machine is taller than wide
+HERE = os.path.dirname(os.path.abspath(__file__))
+W, H = 1024, 1408
 CX, CY = W / 2, H / 2
-RX, RY = 392.0, 548.0      # ring radii; soft falloff stays inside canvas
+RX, RY = 362.0, 512.0
 
-yy, xx = np.mgrid[0:H, 0:W].astype(np.float64)
-dx, dy = (xx - CX) / RX, (yy - CY) / RY
-r = np.sqrt(dx * dx + dy * dy)          # 1.0 on the ring
-theta = np.arctan2(dy, dx)
 
-# Low-frequency angular unevenness: ring radius/brightness breathe a little.
-wobble = (0.007 * np.sin(3 * theta + 1.1)
-          + 0.005 * np.sin(5 * theta - 0.6)
-          + 0.003 * np.sin(8 * theta + 2.3))
-rr = r - wobble
-# Strong perimeter variation (reviewer fix 1): brightness and width both
-# breathe around the ring so no complete ellipse can be traced.
-bright = (1.0 + 0.28 * np.cos(theta + 2.6) + 0.18 * np.sin(2 * theta - 0.4)
-          + 0.14 * np.sin(3 * theta + 1.7))
-width = 1.0 + 0.45 * np.sin(2 * theta + 0.9) + 0.25 * np.cos(3 * theta - 1.2)
+def noise_field(seed=11, scale=24):
+    rng = np.random.default_rng(seed)
+    small = rng.random((scale, int(scale * W / H) + 1)).astype(np.float32)
+    im = (Image.fromarray((small * 255).astype(np.uint8))
+          .resize((W, H), Image.BICUBIC).filter(ImageFilter.GaussianBlur(30)))
+    a = np.asarray(im).astype(np.float64) / 255.0
+    return (a - a.mean()) / (a.std() + 1e-9)
 
-# Ring: soft core + shoulder. The shoulder is asymmetric -- narrow inside
-# the portal (the void inside stays dark, no tan disc), wide outside.
-core_sigma = np.where(rr < 1.0, 0.17, 0.085) * width  # wide inner falloff
-core = np.exp(-((rr - 1.0) / core_sigma) ** 2)
-sigma = np.where(rr < 1.0, 0.15, 0.26) * width
-shoulder = np.exp(-((rr - 1.0) / sigma) ** 2)
-# Inner wash: barely-there inside the portal, fading to nothing at the
-# centre so the machine itself is not veiled.
-wash = np.clip(1.0 - rr, 0, 1) ** 1.6 * np.exp(-((rr - 0.86) / 0.30) ** 2)
-# Faint uneven interior luminosity (fix 3): imagined space behind the
-# cabinet, not a filled disc -- strongest off-centre, zero at the rim.
-# Wash dies before the rim on the right side (attempt-2 fix 1): no
-# complete inner ellipse can be traced.
-cos_t = np.where(r > 1e-6, dx / np.maximum(r, 1e-6), 0.0)
-interior = (np.exp(-(rr / 0.62) ** 2)
-            * (0.65 + 0.35 * np.sin(theta + 0.8) * np.cos(2 * theta - 0.5))
-            * np.clip(1.15 - 1.5 * np.clip(cos_t, 0, None), 0.08, 1.0))
-outer = np.exp(-np.clip(rr - 1.0, 0, None) / 0.13) * (rr > 1.0)
 
-# Peak alpha ~0.65: a halo you feel around the machine, not a neon tube.
-# Attempts 4-5 (pure radial glow) scored 6 and read worse; restored
-# attempt-3 configuration, the best independent score (7/10).
-alpha = (0.20 * core + 0.14 * shoulder + 0.03 * wash + 0.08 * outer
-         + 0.030 * interior) * bright
-# Bottom arc fades almost out (fix 2): the base shadow sits in void,
-# not on a lit spotlight-disc edge.
-sin_t = np.where(r > 1e-6, dy / np.maximum(r, 1e-6), 0.0)
-bottom = np.clip((sin_t - 0.30) / 0.70, 0, 1) ** 2
-alpha *= 1.0 - 0.82 * bottom * np.clip((rr - 0.55) / 0.45, 0, 1)
-# Top arc eased (attempt-2 fix 2): halo never outshines the chrome lid.
-top = np.clip((-sin_t - 0.45) / 0.55, 0, 1) ** 2
-alpha *= 1.0 - 0.30 * top * np.clip((rr - 0.6) / 0.4, 0, 1)
-# Lever break-through (fix 4): rim fades at upper right (~-45 deg, where
-# the lever ball crosses) so the crossing reads intentional.
-dtheta = np.arctan2(np.sin(theta + np.pi / 4), np.cos(theta + np.pi / 4))
-alpha *= 1.0 - 0.55 * np.exp(-(dtheta / 0.38) ** 2) * np.clip((rr - 0.6) / 0.4, 0, 1)
-# guarantee a fully transparent canvas edge (no rectangle in the void)
-alpha *= np.clip((1.30 - rr) / 0.14, 0, 1)
-alpha = np.clip(alpha, 0, 1)
+def make_halo():
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float64)
+    dx, dy = (xx - CX) / RX, (yy - CY) / RY
+    r = np.sqrt(dx * dx + dy * dy)
+    th = np.arctan2(dy, dx)
+    # Broken egg: radius varies +-7% around the perimeter.
+    wobble = (0.040 * np.sin(2 * th + 0.7) + 0.030 * np.sin(3 * th - 1.4)
+              + 0.018 * np.sin(5 * th + 2.1))
+    rr = r - wobble
+    mist = np.clip(1 + 0.10 * noise_field(), 0.7, 1.3)
 
-# Colour ramp by radius: warm ivory core -> pale gold -> cool cyan edge.
-def ramp(t, stops):
-    t = np.clip(t, 0, 1)
-    out = np.zeros(t.shape + (3,))
-    for (t0, c0), (t1, c1) in zip(stops, stops[1:]):
-        m = (t >= t0) & (t <= t1)
-        f = np.where(m, (t - t0) / max(t1 - t0, 1e-9), 0)[..., None]
-        out = np.where(m[..., None], np.array(c0) * (1 - f) + np.array(c1) * f, out)
-    return out
+    def lobe(c, w):
+        d = np.arctan2(np.sin(th - c), np.cos(th - c))
+        return np.exp(-(d / w) ** 2)
 
-rgb = ramp((rr - 0.72) / 0.55, [
-    (0.00, (246, 228, 196)),   # warm ivory inside
-    (0.45, (250, 238, 222)),   # near-white warm core on the ring
-    (0.72, (214, 232, 240)),   # cooling shoulder
-    (1.00, (150, 198, 226)),   # pale cyan outer falloff
-])
+    # Lobed envelope: top-left gathering, left, lower-left, faint right.
+    env = (0.20 + 0.58 * lobe(-2.30, 0.95) + 0.40 * lobe(3.00, 0.85)
+           + 0.26 * lobe(2.30, 0.75) + 0.55 * lobe(-0.10, 0.90)
+           + 0.24 * lobe(-1.20, 0.80))
+    sin_t = np.where(r > 1e-6, dy / np.maximum(r, 1e-6), 0.0)
+    env *= 1 - 0.97 * np.clip((sin_t - 0.20) / 0.80, 0, 1) ** 1.4  # bottom dies
+    env *= 1 - 0.60 * lobe(-0.80, 0.36)                            # lever gap
+    # One continuous wide falloff: no interior fill, no edge anywhere.
+    sigma = np.where(rr < 1.0, 0.28, 0.20)
+    alpha = 0.30 * np.exp(-((rr - 1.0) / sigma) ** 2) * env * mist
+    # Faint outer echo strand, top-left/left only (portal depth).
+    alpha += (0.06 * np.exp(-((rr - 1.17) / 0.13) ** 2)
+              * (0.7 * lobe(-2.30, 1.0) + 0.4 * lobe(3.00, 0.9)) * mist)
+    # Boundary-free interior cloud, off-centre, alpha <= 0.035.
+    alpha += 0.035 * np.exp(-(((dx + 0.25) / 0.60) ** 2
+                              + ((dy + 0.28) / 0.66) ** 2)) * mist
+    alpha *= np.clip((1.34 - rr) / 0.20, 0, 1)   # transparent canvas edge
+    alpha = np.clip(alpha, 0, 0.34)
+    warm = lobe(-2.30, 0.95) * np.exp(-((rr - 1.0) / 0.28) ** 2)
+    base = np.array([188, 210, 230.0])
+    warmc = np.array([238, 230, 212.0])
+    f = np.clip(warm * 0.45, 0, 1)[..., None]
+    rgb = base * (1 - f) + warmc * f
+    img = Image.fromarray(np.dstack([rgb, alpha * 255]).astype(np.uint8), "RGBA")
+    return img, alpha
 
-img = np.dstack([rgb, alpha * 255]).astype(np.uint8)
-Image.fromarray(img, "RGBA").save("slot_portal_halo.png")
-print("slot_portal_halo.png", W, H,
-      "alpha max", int(alpha.max() * 255),
-      "edge alpha max", int(max(alpha[0].max(), alpha[-1].max(),
-                                alpha[:, 0].max(), alpha[:, -1].max()) * 255))
+
+def main():
+    halo, alpha = make_halo()
+    halo_path = os.path.join(HERE, "slot_portal_halo.png")
+    halo.save(halo_path)
+    void = Image.new("RGB", (W, H), (11, 15, 22))
+    void.paste(halo, (0, 0), halo)
+    void.save(os.path.join(HERE, "halo_on_void.png"))
+    base_path = os.path.join(HERE, "..", "CAMERA", "attempt3", "final",
+                             "frame_1_rest.png")
+    proof = Image.open(base_path).convert("RGB")
+    dw, dh, cx, cy = 1060, 1458, 1465, 535
+    layer = halo.resize((dw, dh), Image.LANCZOS)
+    proof.paste(layer, (cx - dw // 2, cy - dh // 2), layer)
+    proof.save(os.path.join(HERE, "proof_frame_halo.png"))
+    proof.resize((390, 219), Image.LANCZOS).save(
+        os.path.join(HERE, "proof_frame_halo_390.png"))
+    edge = max(alpha[0].max(), alpha[-1].max(),
+               alpha[:, 0].max(), alpha[:, -1].max())
+    print("slot_portal_halo.png", W, H, "alpha max", round(float(alpha.max()), 3),
+          "alpha mean", round(float(alpha.mean()), 4),
+          "edge alpha max", round(float(edge), 4),
+          "sha256", hashlib.sha256(open(halo_path, "rb").read()).hexdigest()[:12])
+    print("proof: halo", dw, "x", dh, "centre", cx, cy, "over", base_path)
+
+
+if __name__ == "__main__":
+    main()
