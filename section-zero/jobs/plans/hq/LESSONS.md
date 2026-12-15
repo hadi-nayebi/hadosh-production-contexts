@@ -3101,3 +3101,12 @@ Evidence: TLDR-0657 2026-12-15, STRATEGY 06:59 vs NUMBERS 06:42, same backlog/fl
 | Lane | Applied |
 |---|---|
 | Ravi | applied: strategy.py gate + planted tests (TLDR-0742) |
+
+## L-896 count-catalog-from-files-not-relay · 2026-12-15 08:01 EST · Ravi TLDR-0757
+- Mistake: catalog counts drifted both ways. TLDR-0757 "corrected" 79/93 to 82/93 by counting the stale draft job_types/assets/BL-LIGHT-CAMERA.md (status draft-for-review, old schema, checker skips assets/) as written and flipping ASSIGNMENT to match. True count from live files: 81/93 (Ravi 33/45, 12 left, Noema 48/48); check_types 86 = 81 catalog + 5 TLDR drafts. Corrected by main 2026-12-15 08:18.
+- Fix: a written type = a live file in job_types/<group>/ passing check_types; drafts in assets/ never count. Quote catalog progress only from that recount, never a relayed number or an index mark.
+- Apply: before reporting any written/done count, recount from the files/rows themselves in the same run; a file that passes the checker but reads "to write" in the index is a sync defect to fix that run.
+- Evidence: ASSIGNMENT recount 81 written rows (Ravi 33 + Noema 48) + BL-LIGHT-CAMERA file present, check_types 86 files 0 defects, r-701 "catalog 79/93".
+| Lane | Applied |
+|---|---|
+| Ravi | applied: ASSIGNMENT+FOCUS synced, recount rule (TLDR-0757) |
