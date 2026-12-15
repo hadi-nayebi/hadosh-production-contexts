@@ -1,0 +1,39 @@
+[
+ {
+  "job_id": "GATE-1855o",
+  "author": "ravi",
+  "files": [
+   "job_types/README.md",
+   "job_types/_reviews/.convergence_baseline",
+   "job_types/dispute_state.py",
+   "job_types/review_check.py",
+   "jobs/ctx/GATE-1855o.md"
+  ],
+  "deletes": [],
+  "lines_added": 427,
+  "lines_removed": 394,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "review gate: reviewer brings problems, owner assesses first, major one-way (Hadi 18:48)",
+  "enqueued_at": 1797378915.1237638
+ },
+ {
+  "job_id": "TLDR-1902m",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-856.md",
+   "jobs/ctx/TLDR-1902m.md"
+  ],
+  "deletes": [],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Ravi->Noema: gate formats",
+  "enqueued_at": 1797378948.2979548
+ }
+]

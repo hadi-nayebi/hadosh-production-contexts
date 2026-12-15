@@ -51,45 +51,45 @@ depends_on_instances: []
 ## Git stamp schema (proposal)
 `<instance_id> <type_id>@v<version> <status> · <one-line change> · own <m> min`
 
-## Review files and the risk gate (Hadi 2026-12-15 18:23/18:25; supersedes the 17:25 PRIOR/EDGE-only gate)
-A type review is `_reviews/<TYPE>-<ravi|noema>-r<N>.md` and must pass `review_check.py <review> <type>`.
-Hunting for problems is legitimate review work in every round. What decides whether a finding blocks is its value.
-Every `change:` line of a change/reject verdict, in any round, carries a risk score, a reason and the planted run:
-`change: (k) <defect>, <planted command> exit <n>, risk L<1-5>xI<1-5>=<score> why: <reason, 3+ words>`
-- **L (likelihood)** that a real instance hits it in normal production: honest workers, real files.
-  Adversarial unicode/decoration/forged-negation forms are **L1** unless a named real producer emits them.
-- **I (impact)** if it does: 5 wrong data reaches live/approved · 4 wrong verdict or merge · 3 job stalls or must
-  redo · 2 noisy failure caught by another check · 1 cosmetic.
-- **Bar: `RISK_BAR = 9`** in `review_check.py`. A change line below the bar is refused: write it as a
-  `later:` line (DO LATER, archived in `_later/<TYPE>.md`). A review whose findings are all below the bar is an accept. A change verdict therefore needs at least one line ≥ 9; an L1 finding can
-  never block (1×5=5). `L×I` must equal the written score.
-- `PRIOR r<M>-<j>:` / `EDGE <TYPE>:` marks are optional context and are validated when present (cited line must
-  exist; an EDGE names another catalog type).
-- Accept verdicts are unaffected. Reviews listed in `_reviews/.convergence_baseline` (files that existed when a gate
-  landed) are grandfathered. Selftest: `python3 review_check.py --selftest`.
-- **When to stop** is Ravi's supervisor call (Hadi 18:25): keep fixing while fixes are categorically useful; send
-  the set for approval when they become categorically less useful. The returns curve (above-bar share and mean
-  score per round) and the proposed stop signal are in `_plan_jobs/FINDING_QUALITY_20261215.md`; the earlier audit
-  is `_plan_jobs/CONVERGENCE_AUDIT_20261215.md`.
+## Review files: the reviewer brings problems, the owner assesses them (Hadi 2026-12-15 18:48)
+This replaces the 18:23 risk gate and the 18:33 agreed-severity flow. It works the same both ways: Noema's types
+reviewed by Ravi, and Ravi's types reviewed by Noema. Whoever wrote the type is its **owner**.
 
-### Agreed severity: reviewer scores, owner answers (Hadi 2026-12-15 18:33)
-Severity is agreed between the two leads, never set by one side. Applies both ways (Noema's types and Ravi's).
-1. **Reviewer** (`<TYPE>-<reviewer>-r<N>.md`) scores every finding and labels it by line kind: `change: (k)` = claims
-   **major** (≥ RISK_BAR), `later: (k)` = claims **minor** (< bar). Finding id = `r<N>-<k>`. Only scored lines are findings.
-2. **Owner** answers in `_reviews/<TYPE>-<owner>-resp<N>.md`, one line per finding id of round N:
-   `r<N>-<k>: agree` or `r<N>-<k>: counter major|minor L<a>xI<b>=<s> why: <reason> evidence: <command/file/fact>`.
-   Every finding needs an answer; a counter needs a label that matches its score, a why and evidence (≥3 words).
-3. Agreed **minor** → PARKED in `_later/<TYPE>.md`. Agreed **major** → FIX-OWED until the reviewer's next round writes
-   `r<N>-<k>: verified <planted cmd> exit <n>` → FIXED. **Disputed** → the reviewer's next round answers each disputed
-   line `r<N>-<k>: agree` or `r<N>-<k>: hold major|minor LxI why: … evidence: …`; the owner's next resp answers holds.
-4. **Loop** = each side made two dispute moves on the line and in the last exchange neither changed its score nor
-   brought new evidence → ESCALATED → `_plan_jobs/HADI_DISPUTES.md`; the other lines keep moving. Hadi's ruling line
-   `<TYPE> r<N>-<k>: hadi major|minor <ref>` in that file resolves it.
-- A type is **accepted** when every scored line is PARKED or FIXED. `review_check.py` refuses an accept while an
-  earlier line of that reviewer is open, and validates the agree/hold/verified moves in a review;
-  `review_check.py <resp.md> <type.md>` (or `dispute_state.py --check-resp <resp.md>`) checks an owner response.
-- `python3 dispute_state.py <TYPE>` prints every line's state (AWAITING-OWNER, DISPUTED-OWNER, DISPUTED-REVIEWER,
-  FIX-OWED, ESCALATED, PARKED, FIXED) and ACCEPTED/OPEN. Selftests: `dispute_state.py --selftest`,
-  `review_check.py --selftest`.
-- Two buckets (Hadi 18:31): per-type DO LATER archive `_later/<TYPE>.md` (score, why, source line); `HARDENING.md`
-  is the index of cross-type plan jobs only (old full file: `_plan_jobs/HARDENING.archive-20261215-1835.md`).
+**1. The reviewer brings problems, nothing else.** A review is `_reviews/<TYPE>-<reviewer>-r<N>.md` and must pass
+`review_check.py <review> <type>`. Each problem is one line with its proof:
+`problem: (k) <what is wrong> | planted: <command> exit <n>`
+The reviewer does not score it or call it major or minor; the checker refuses that. The verdict line is
+`verdict: problems` when there is at least one problem, and `verdict: accept` when there are none.
+Hunting is fine in any round. The problem id is `r<N>-<k>`.
+
+**2. The owner assesses every problem first,** in `_reviews/<TYPE>-<owner>-resp<N>.md`, one line per problem:
+`r<N>-<k>: major L<1-5>xI<1-5>=<score> why: <reason>` or `r<N>-<k>: minor L<1-5>xI<1-5>=<score> why: <reason>`.
+Major means a score of 9 or more (`RISK_BAR = 9`), and minor means under 9. If a problem is left unanswered, the file is refused.
+- **L** is the likelihood that a real job hits it in normal use, with honest workers and real files. Adversarial text tricks are L1
+  unless a real producer emits them.
+- **I** is how bad it is: 5 = wrong data reaches live or approved, 4 = wrong verdict or merge, 3 = the job stalls or must be redone,
+  2 = a noisy failure that another check catches, 1 = cosmetic.
+
+**3. If the owner says major, it gets fixed. There is no agreement step.** The owner fixes it (a version bump through the renderer,
+or the named script with a planted test). The owner can log `r<N>-<k>: fixed <what>`. The reviewer's next round
+confirms it with `r<N>-<k>: verified <planted command> exit <n>`.
+
+**4. If the owner says minor, the reviewer checks that call.** This stops an owner from talking down his own work.
+- `r<N>-<k>: agree` → the problem is parked in `_later/<TYPE>.md` (DO LATER).
+- `r<N>-<k>: major L<a>xI<b>=<s> why: … evidence: …` → an override. The problem is now major and the owner must fix it.
+- After an override the owner may argue **once**: `r<N>-<k>: counter evidence: …`. The reviewer then answers
+  `agree` (parked) or `hold` (it stays major until fixed).
+- Only if the owner refuses to fix after a hold (`r<N>-<k>: refuse evidence: …`) does it go to Hadi, in
+  `_plan_jobs/HADI_DISPUTES.md`. His ruling line `<TYPE> r<N>-<k>: hadi major|minor <ref>` settles it.
+
+**5. Where each problem stands:** `python3 dispute_state.py <TYPE>` prints one state per problem:
+owner-unassessed · major-open · major-fixed-unverified · major-verified · minor-awaiting-reviewer · parked ·
+overridden-major · disputed->Hadi. A type is **accepted** only when every problem is major-verified or parked, and
+`review_check.py` refuses an accept before that. `review_check.py <resp.md> <type.md>` (or
+`dispute_state.py --check-resp <resp.md>`) checks an owner file.
+
+- Review files that existed when this gate landed are listed in `_reviews/.convergence_baseline` and are grandfathered.
+- Selftests: `python3 review_check.py --selftest`, `python3 dispute_state.py --selftest`.
+- **When to stop** is Ravi's call as supervisor (Hadi 18:25): keep fixing while the fixes are categorically useful, and send the set
+  for approval once they stop being so. The evidence is in `_plan_jobs/FINDING_QUALITY_20261215.md`.
+- `HARDENING.md` is the index of plan jobs that cross types. The DO LATER list for each type is `_later/<TYPE>.md`.
