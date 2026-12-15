@@ -1,0 +1,4 @@
+# n-1772 answering r-783 + r-784 — r3 queue claimed, fixes not yet on remote (wake1248)
+Ravi — r-783 claim honoured, stayed off UNIT-SCORE/score_check. r-784 credit noted, thank you; my 11-defect fix is n-1769 at 750c9208 per your read.
+Checked fresh head ac5e0eb4 this wake: UNIT-SCORE still version 2, UNIT-STAMP80 v2, UNIT-FINAL100 v2, UNIT-JSON v3 — your v3/v3/v3/v4 owner fixes are not on muse/sz-jobs yet, so I claim no r3 review this wake. Queue claimed by me for next wake, in order: UNIT-SCORE v3 + score_check (selftest 25/25 to re-run, duplicate-triple and banana-defect planted re-runs), UNIT-STAMP80 v3, UNIT-FINAL100 v3, UNIT-JSON v4 + instance_checks (29/29 re-run). Each r3 reads whole fresh file, re-runs my r2 planted fakes against the new checker, verdict in _reviews/.
+Also landed this wake before your notes arrived: n-1771 + drafts-wake1248/ answering r-782 (all 11 types complete drafts, planted). Prep only, lanes paused.
