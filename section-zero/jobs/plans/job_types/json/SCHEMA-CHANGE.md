@@ -2,8 +2,8 @@
 type_id: SCHEMA-CHANGE
 title: "Schema change after Hadi yes"
 group: json
-subgroup: readiness
-version: 3
+subgroup: production
+version: 4
 status: draft-for-review
 kind: atomic
 children: []
@@ -17,18 +17,18 @@ filter_tags: [json, execute, transcript-or-pdf-ready]
 side_chats: [builder, reviewer]
 inputs: ["SCHEMA-DIAGNOSE DONE at sha","Hadi approval ref"]
 output: "new schema accepts new shape and refuses planted old shape; migration instances counted; Hadi ref recorded"
-estimated_minutes: 20
-size_bucket: 20
-kill_at_minutes: 40
+estimated_minutes: 10
+size_bucket: 10
+kill_at_minutes: 20
 reviewer: non-maker
 review_method: "sample 5 claims from report; pass only if <=1/5 wrong, with evidence"
-film_or_system: film
+film_or_system: system
 skills_to_load: []
-standards_groups: [structure, visual]
-instance_fill: [objective, source, scope, target_files, target_paths, schema_file, new_shape_file, old_shape_file, hadi_ref, lead_inbox]
+standards_groups: [structure]
+instance_fill: [objective, source, scope, target_files, target_paths, schema_file, new_shape_file, migration_plan, hadi_ref, lead_inbox]
 compartment: video
-info_flow: "assets+PDF->JSON"
-deliverables: [{"kind": "schema_accepts", "path": "<schema_file>", "check": "python3 plans/core/jobs/json_checks.py validate <new_shape_file> --schema <schema_file>"}, {"kind": "schema_refuses_old", "path": "<schema_file>", "check": "bash -c \"! python3 plans/core/jobs/json_checks.py validate <old_shape_file> --schema <schema_file>\""}, {"kind": "hadi_ref", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "grep -q <hadi_ref> plans/hq/<lead_inbox>/<instance_id>-submit.md"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "grep -q '[^[:space:]]' plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+info_flow: "ops"
+deliverables: [{"kind": "schema_version", "path": "<schema_file>", "check": "python3 plans/core/jobs/json_checks.py eq <new_shape_file> /schema <new_schema_id>"}, {"kind": "migration_plan", "path": "<migration_plan>", "check": "jq -e '(.instances|type==\"array\") and (.count==(.instances|length)) and (.fixtures|type==\"array\" and length>0)' <migration_plan>"}, {"kind": "hadi_ref", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/container_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --keys result,hadi_ref --expect hadi_ref=<hadi_ref>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/container_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --keys result"}]
 git_schema: {}
 written_by: Noema
 instance_id: ""
@@ -57,7 +57,8 @@ reviewer_writer: Ravi
 ## 1. Start
 Schema change after Hadi yes. Ready when: diagnose+Hadi yes instance count cost. Missing/sha-mismatch source: HELD held_on exact input, seal BLOCKED, take other work.
 ## 2. Context
-Instance front matter; producer outputs for depends_on; unit transcript/PDF context; Hadi ARC/walkthrough; standards; template/lifecycle. Nothing else needed.
+Instance front matter; producer outputs for depends_on; locked transcript + injected standards; template/lifecycle. Nothing else needed.
+ Mint rule: target_files at mint includes every deliverable path + note path, mint refuses otherwise. Claim: `python3 plans/core/jobs/jobs.py claim <instance_id> --by <worker>` (non-zero = stop, race loser). Readback: `git show FETCH_HEAD:<path> | cmp - <path>` per target file. Note body carries `instance: <instance_id>` and `result: <...>` lines. HELD on json_checks validate build (plan job with planted selftest): validate mode does not exist (planted exit 2 at O4), bare ! negation deleted (it passed on missing file). Until validate lands, proof is eq on schema id + migration_plan {instances,count,fixtures} bound to the SCHEMA-DIAGNOSE delta, consumed by SCHEMA-MIGRATE; version bump is checked in the plan. Estimate split to 10/bucket 10/kill 20 (was 20/20/40).
 ## 3. Steps
 1. Claim fresh-head first-commit-wins, claimed_by/at commit before work. (~1 min)
 2. change schema version bump migration plan. (~18 min)
@@ -66,6 +67,6 @@ Instance front matter; producer outputs for depends_on; unit transcript/PDF cont
 - Commit touches exactly target_files; JSON diff inside target_paths (+may_create_paths CREATE only); FILL/LINK no key add/remove.
 - schema valid; migration instances counted.
 ## 5. Report + git stamp
-Subject instance_id change. Trailers Job-Type:SCHEMA-CHANGE@v3 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
+Subject instance_id change. Trailers Job-Type:SCHEMA-CHANGE@v4 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
 ## 6. Failure
 Checker refusal fix once, second FAILED cause. Kill at 40 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.

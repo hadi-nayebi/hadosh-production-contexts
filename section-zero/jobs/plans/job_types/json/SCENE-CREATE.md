@@ -2,8 +2,8 @@
 type_id: SCENE-CREATE
 title: "Create empty scene container"
 group: json
-subgroup: readiness
-version: 3
+subgroup: production
+version: 4
 status: draft-for-review
 kind: atomic
 children: []
@@ -15,7 +15,7 @@ pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other cl
 do_not_pick_when: "held_on input missing, frozen span, maker would review own work"
 filter_tags: [json, execute, transcript-or-pdf-ready]
 side_chats: [builder, reviewer]
-inputs: ["unit JSON at source sha", "PDF-FINAL100 instance DONE at sha or recorded void decision", "scene id, beat range and setting in scope"]
+inputs: ["unit JSON at source sha", "PDF-FINAL100 instance DONE at sha", "scene id, beat range and setting in scope"]
 output: "exactly one new scene entry in flat scenes[] with pinned id, beat range, setting and state empty or provisional; no beat, scene or key outside target_paths changed"
 estimated_minutes: 8
 size_bucket: 10
@@ -25,10 +25,10 @@ review_method: "run every deliverable check; plant wrong beat range, wrong setti
 film_or_system: film
 skills_to_load: []
 standards_groups: [structure, visual]
-instance_fill: [objective, source, scope, target_files, target_paths, unit_file, scene_id, beat_ids, setting, state, lead_inbox]
+instance_fill: [objective, source, scope, target_files, target_paths, unit_file, before_file, scene_id, beat_ids, setting, state, lead_inbox]
 compartment: scene
 info_flow: "assets+PDF->JSON"
-deliverables: [{"kind": "scene_entry", "path": "<unit_file>", "check": "jq -e --arg id <scene_id> --arg setting <setting> '[.unit.scenes[]|select(.id==$id)]|length==1 and .[0].setting==$setting and (.[0].state==\"empty\" or .[0].state==\"provisional\")' <unit_file>"}, {"kind": "beat_ids_exact", "path": "<unit_file>", "check": "jq -e --arg id <scene_id> --argjson ids <beat_ids> '[.unit.beats[]|select(.scene_id==$id)|.id]==$ids' <unit_file>"}, {"kind": "no_dangling", "path": "<unit_file>", "check": "jq -e '([.unit.scenes[].id]) as $s | [.unit.beats[]|select(.scene_id!=null)|select(.scene_id as $x|$s|index($x)|not)]|length==0' <unit_file>"}, {"kind": "empty_state", "path": "<unit_file>", "check": "jq -e --arg id <scene_id> '[.unit.scenes[]|select(.id==$id)][0]|(.background==\"void\") and (.elements==[] or .elements==null)' <unit_file>"}, {"kind": "diff_scope", "path": "<unit_file>", "check": "python3 plans/core/jobs/json_checks.py diff-scope --before <before_file> --after <unit_file> --paths <target_paths>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "grep -q '[^[:space:]]' plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "scene_entry", "path": "<unit_file>", "check": "jq -e --arg id <scene_id> --arg setting <setting> --arg state <state> --argjson ids <beat_ids> '[.unit.scenes[]|select(.id==$id)]|length==1 and .[0].setting==$setting and .[0].state==$state and .[0].beat_ids==$ids' <unit_file>"}, {"kind": "beat_ids_exact", "path": "<unit_file>", "check": "jq -e --arg id <scene_id> --argjson ids <beat_ids> '[.unit.beats[]|select(.scene_id==$id)|.id]==$ids' <unit_file>"}, {"kind": "no_dangling", "path": "<unit_file>", "check": "jq -e '([.unit.scenes[].id]) as $s | [.unit.beats[]|select(.scene_id!=null)|select(.scene_id as $x|$s|index($x)|not)]|length==0' <unit_file>"}, {"kind": "empty_state", "path": "<unit_file>", "check": "jq -e --arg id <scene_id> '[.unit.scenes[]|select(.id==$id)][0]|(.background==\"void\") and (.elements==[])' <unit_file>"}, {"kind": "diff_scope", "path": "<unit_file>", "check": "python3 plans/core/jobs/json_checks.py diff-scope --before <before_file> --after <unit_file> --paths '[\"/unit/scenes/<scene_idx>\",\"/unit/beats\"]' --require-change"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/container_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --keys result"}]
 git_schema: {}
 written_by: Noema
 instance_id: ""
@@ -58,6 +58,7 @@ reviewer_writer: Ravi
 Create exactly one empty scene container in the unit's flat scenes[]. Ready only when the depends_on PDF-FINAL100 instance is DONE at the source sha, or the source records the void decision; otherwise HELD with held_on naming that exact instance or decision, seal BLOCKED, take other work. A superseded PDF sha is a sha mismatch, never a reason to proceed.
 ## 2. Context
 Instance front matter with scene_id, beat_ids, setting and state filled at mint; unit JSON at source sha; PDF-FINAL100 output or void decision; structure and visual standards injected whole (background belongs to the scene, void is its invisible state). If any instance_fill token is unresolved, stop: minting was defective, do not guess values.
+ Mint rule: target_files at mint includes every deliverable path + note path, mint refuses otherwise. Claim: `python3 plans/core/jobs/jobs.py claim <instance_id> --by <worker>` (non-zero = stop, race loser). Readback: `git show FETCH_HEAD:<path> | cmp - <path>` per target file. Note body carries `instance: <instance_id>` and `result: <...>` lines. Diff-scope choice (O4): beats pointer + beat_ids_exact/no_dangling bound beat edits; glob extension NOT required. before_file is the unit file at source sha, materialised at claim. No recorded-void branch: PDF-FINAL100 DONE at sha or HELD.
 ## 3. Steps
 1. Claim fresh-head first-commit-wins: commit claimed_by/claimed_at before work; if the claim commit loses the head race, re-read and take other work. (~1 min)
 2. Read the unit file at source sha; confirm flat scenes[] and beats[], the scene_id is absent, and every beat in beat_ids exists in order. (~2 min)
@@ -69,6 +70,6 @@ Instance front matter with scene_id, beat_ids, setting and state filled at mint;
 - Every deliverable check passes on the sealed files; planted wrong-range, wrong-setting, filled-state and empty-note inputs refuse.
 - Empty-play is not claimed by this type; it is proven by the unit-level check that owns the compiler run.
 ## 5. Report + git stamp
-Subject instance_id change. Trailers Job-Type:SCENE-CREATE@v3 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report scene id, beat range, setting, state, source sha, claimed_at/done_at.
+Subject instance_id change. Trailers Job-Type:SCENE-CREATE@v4 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report scene id, beat range, setting, state, source sha, claimed_at/done_at.
 ## 6. Failure
 Checker refusal fix once, second FAILED with cause. Kill at 20 min: never merge partial, name step and cause, change something, reactivate; twice ESCALATED type-vs-input. Review reject makes -R for a different worker.
