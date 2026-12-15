@@ -1,0 +1,28 @@
+{
+ "_about": "DRAFT (Hadi 2026-12-15 02:05). Project standards collected from conversation, grouped in a few categories. Goes into video.json under standards{} once the plan is approved. A job type names the GROUPS it needs (standards_groups); the pickup script injects the whole group. Each entry: id, rule, source (Hadi's words/date).",
+ "transcript": [
+  {"id":"T1","rule":"All 14 unit transcripts are locked; changes enter only as A/B alternates and never block building.","source":"Hadi 2026-12-13 06:58"},
+  {"id":"T2","rule":"Narration adds meaning; the picture carries motion. Recall phrases echo the earlier exact wording. Reveals are slow and planted. Truth beats symmetry. No repetition.","source":"Hadi, unit rounds 2026-12-12/13"},
+  {"id":"T3","rule":"Never claim 12,000 years of writing: 'Five thousand years of writing. Twelve thousand dimensions leave room for all of it.'","source":"Hadi, B104.5"},
+  {"id":"T4","rule":"Transformers are mentioned once and never equated with all language models.","source":"Hadi"}
+ ],
+ "audio": [
+  {"id":"A1","rule":"Ravi TTS everywhere until Hadi calls the final run; then Hadi's clone swaps in one take for one.","source":"Hadi 2026-12-13"},
+  {"id":"A2","rule":"One take per beat; pauses are JSON values; one continuous music track, bar-edited, ducking under speech.","source":"Hadi 2026-12-13"},
+  {"id":"A3","rule":"No sound effects except the shutter at B033 print and B040.","source":"Hadi"},
+  {"id":"A4","rule":"Ear checks are final-run work, never a gate; machine checks (provenance, loudness about -23 LUFS, peak -1 dBTP) gate every link.","source":"Hadi 2026-12-14 13:04-13:16"}
+ ],
+ "visual": [
+  {"id":"V1","rule":"Every local space is an object with 13 arrows; every switch from a local view to the fourth dimension uses 13 directions. All 13 labelled early, 5-8 labels later.","source":"Hadi"},
+  {"id":"V2","rule":"Real 3D geometry only: no 2D fans, flat planes or pretend 3D. Duplicate images shown once.","source":"Hadi"},
+  {"id":"V3","rule":"Pulses on the stressed onset, once per mention, at least 0.5 s apart, only for named on-screen items. No glints.","source":"Hadi"},
+  {"id":"V4","rule":"1D items are die-cut stickers: cream, shadow, float.","source":"Hadi"},
+  {"id":"V5","rule":"PDF panels use one generated comic/collage image style from one stable prompt; lettering is Noema's handwritten dyslexia-friendly style, toned down, at most two balloons, never covering the picture.","source":"Hadi 2026-12-14"},
+  {"id":"V6","rule":"Background belongs to the scene; the void is the background's invisible state, a JSON decision.","source":"Hadi 2026-12-14 18:56"}
+ ],
+ "structure": [
+  {"id":"S1","rule":"Every decision lives in JSON or assets; the HTML compiler is video-agnostic. If it is not in the JSON, it doesn't exist.","source":"Hadi 2026-12-09"},
+  {"id":"S2","rule":"Audio is the only stored time; every visual time is an anchor plus a named offset inside the same unit.","source":"Hadi 2026-12-14"},
+  {"id":"S3","rule":"video.json points to unit files; inside a unit, flat scenes[] and beats[] linked by beat.scene_id.","source":"Hadi 2026-12-15 01:08"}
+ ]
+}
