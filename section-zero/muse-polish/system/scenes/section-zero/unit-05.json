@@ -3071,61 +3071,168 @@
      "gain": 0.891
     },
     "visual": {
-     "src": "unit-05 PDF v7 P114, P141 + CHOREOGRAPHY_v7 B056",
+     "src": "unit-05 PDF v7 P141 (P26/P27/P114 camera context; phantom-origin marker itself is row 30225 item 5e, not this row) + CHOREOGRAPHY_v7 B056",
      "camera": {
       "move": "orbit",
-      "src": "unit-05 PDF v7 P114, P141 + CHOREOGRAPHY_v7 B056",
+      "src": "unit-05 PDF v7 P114 (about 38 degrees off axis) settling to P141 (about 9 degrees off axis) + CHOREOGRAPHY_v7 B056",
       "keys": [
        {
         "at": 0.0,
-        "pose": "off-axis at marker"
+        "pose": "P26/P114 just past the tips beside the warm-white average arrow, about 38 degrees off the axis, looking back down it toward the local origin, shafts receding, every cone head reads as a cone"
        },
        {
         "at": {
-         "word": "B056.w03",
+         "word": "B056.w11",
          "off": -0.02
         },
-        "pose": "settling toward axis"
+        "pose": "one continuous settle toward the axis as 'As the shafts line up' begins, no cut, no flip"
+       },
+       {
+        "at": {
+         "word": "B056.w17",
+         "off": -0.02
+        },
+        "pose": "P27/P141 head-on from beyond the tips, about 9 degrees off the axis, shafts lined up end-on, thirteen tips with their tags spread in the second photograph's arrangement (the P10/P11 pattern)"
        }
       ]
      },
      "choreography": {
-      "idea": "marker returns, speed print pattern comes back",
+      "idea": "shafts line up end-on and the second photograph's ray pattern returns as a registered ghost under the tips",
       "move": "orbit",
-      "why": "reveal closes, tag persists",
+      "why": "F13 payoff: 'the pattern from our second photograph comes back into view' is shown, not claimed; the print returns the same way it was stripped at B050, handing off to Unit 6 at the local origin",
       "src": "plans/context/units/unit-05/CHOREOGRAPHY_v7.md"
      },
      "layers": [
+      {
+       "id": "second-print-ghost@B056",
+       "role": "element",
+       "time": [
+        {
+         "word": "B056.w17",
+         "off": 0.0
+        },
+        {
+         "word": "B056.w23",
+         "off": 0.0
+        }
+       ],
+       "entry": {
+        "kind": "fade"
+       },
+       "exit": {
+        "kind": "fade"
+       },
+       "opacity": 0.2,
+       "registration": "ghost of the second photograph (the B040 speed print) registered under the opened fan: its printed ray pattern coincides with the thirteen end-on arrow tips, same arrangement as P10/P11, background stripped the same way as at B050",
+       "why": "P141 TARGET (F13): over the opened fan the second print fades in at about 20% on 'the pattern' (w17), holds about a second through 'second photograph comes' (w20-w22), and fades out by 'back' (w23), so the viewer sees the same pattern come back as the shafts line up",
+       "src": "unit-05 PDF v7 P141 + CHOREOGRAPHY_v7 B056"
+      },
       {
        "id": "arrow-set-boats",
        "role": "element",
        "time": [
         0.0,
-        8.0
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
        ],
        "entry": {
         "kind": "carry"
        },
        "exit": {
-        "kind": "cut"
+        "kind": "carry"
        },
-       "why": "same arrow set, same colours, persists B049-B056 (CHOREOGRAPHY_v7 persist)",
-       "src": "unit-05 PDF v7 P114, P141 + CHOREOGRAPHY_v7 B056"
+       "opacity": 0.6,
+       "why": "same thirteen coloured arrows, same one colour map, persist B049-B056 and stay at the sixty percent B055 eased them to while the average is brightest; end-on their tips spread into the second photograph's pattern (P27/P141)",
+       "src": "unit-05 PDF v7 P141 + CHOREOGRAPHY_v7 B056"
+      },
+      {
+       "id": "average-arrow@B056",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "exit": {
+        "kind": "fade"
+       },
+       "colour": "warm-white",
+       "thickness": "thicker than the coloured arrows",
+       "why": "the average arrow B055 grew carries into B056 as the shaft the camera looks back down; it leaves together with the wire-boat stream at the beat's end (CHOREOGRAPHY_v7 persist)",
+       "src": "unit-05 PDF v7 P26/P141 + CHOREOGRAPHY_v7 B055-B056"
+      },
+      {
+       "id": "boatness-tag@B056",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "exit": {
+        "kind": "carry"
+       },
+       "leader": {
+        "kind": "dashed",
+        "to": "average arrow tip"
+       },
+       "glow": {
+        "kind": "steady warm",
+        "from": 0.0,
+        "into": "B056, no fade"
+       },
+       "why": "P135 boatness tag persists from B055 into B056 with no fade and its steady warm glow held (F16 keepsake; look Unit 10 B091.2 recalls)",
+       "src": "unit-05 PDF v7 P135/P141 + CHOREOGRAPHY_v7 B055-B056"
+      },
+      {
+       "id": "tip-word-tags@B056",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "exit": {
+        "kind": "carry"
+       },
+       "opacity": 0.6,
+       "why": "P27 each tip keeps its small dim boat-word tag as the thirteen tips spread in the second photograph's arrangement, boatness tag glowing brightest",
+       "src": "unit-05 PDF v7 P27/P141 + CHOREOGRAPHY_v7 B056"
       },
       {
        "id": "wire-boat-stream",
        "role": "motion",
        "time": [
         0.0,
-        8.0
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
        ],
        "entry": {
         "kind": "carry"
        },
        "exit": {
-        "kind": "cut"
+        "kind": "fade"
        },
-       "why": "stream and average carried from B055 leave together in B056",
+       "why": "wire-boat stream carried from B055, leaves together with the average arrow at the beat's end (CHOREOGRAPHY_v7 persist)",
        "src": "CHOREOGRAPHY_v7 persist B055-B056"
       }
      ]
