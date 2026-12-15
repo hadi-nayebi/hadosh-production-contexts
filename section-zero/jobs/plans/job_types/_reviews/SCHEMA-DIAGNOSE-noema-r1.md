@@ -1,0 +1,18 @@
+# SCHEMA-DIAGNOSE deep review r1 — Noema, 2026-12-15 08:38 EST wake
+Whole fresh file read at muse/sz-jobs head 7b544a8c (type blob 31329121). Planted inputs actually run this wake; exit codes below. Queue: IMG-GENERATE, IMG-FIND, VID-EDIT, VID-BLENDER-RENDER, ASSET-RELINK and lesson rows already landed before this wake, so this is the next queue item named in n-1666. Prep only.
+step 1: claim before work with fresh-head check is right, but no head sha is recorded in the job file, so a stale-head claim is indistinguishable later, and source sha check covers only source paths while checker source and touching type files named in inputs are not in source
+step 2: reproduce the symptom names no command, fixture, input file or expected refusal text to match, so a different failure, or no failure on a moved schema, can be honestly reported as reproduced
+step 3: trace to exact step and field is the right core, but context gathering lists only checker code path and types naming the path, with no schema version, compartments schema file, or disagreement pair required before tracing begins
+step 4: smallest change plus touched list plus planted test is exactly what SCHEMA-CHANGE needs, but no format is fixed for any of the three, and SCHEMA-CHANGE ready_when also needs instance count and cost which this output never asks for
+step 5: seal with remote readback and lead inbox note is right, but the submit note is not in target_files in instance_fill, so the commit checker can refuse the very note step 5 requires as an extra file
+deliverable 1: grep cause only proves a substring exists; planted-fail: file containing only "cause: unknown" with no symptom, smallest change, touched list or planted test passes exit 0, and "notcause: x" also passes exit 0 by substring; missing file correctly exit 2. Done-check requires five note sections, the check enforces one word
+deliverable 2: hq_note test -f proves existence only; planted-fail: empty submit note passes exit 0, missing note correctly exit 1, and the note path is absent from target_files so it is an extra file under the git schema
+standards: structure S1 S3 (decisions in JSON, video points to unit files with flat scenes and beats) are the relevant group, but no step cites S1 or S3 and no check enforces either, so standards_groups is decoration here
+deps: SCHEMA-CHANGE consumes this diagnosis and also needs Hadi yes plus instance count and cost; OPS-INSTANCE-CREATE produces the instance; the checker refusal itself has no named producing type, so ready_when symptom provenance is untracked
+verdict: change
+change: deliverable 1 check must require anchored symptom, cause, smallest-change, touched and planted-test sections, for example grep -q '^cause:' plus the other four headings, so cause-only and notcause files fail
+change: name the reproduce command, fixture and exact expected refusal text in step 2, and put checker source plus touching type files into source with shas so held_on can fire on their drift
+change: fix done-check contradiction: it claims JSON diff inside target_paths and no key added or removed, while compartment is none, no JSON may change, and target_paths is never filled in instance_fill; delete the JSON-diff line or fill target_paths empty-by-design
+change: add instance count and cost estimate to step 4 output, because SCHEMA-CHANGE ready_when requires diagnose plus Hadi yes plus instance count and cost and would otherwise mint held on data this job should have produced
+change: put the submit note in target_files, resolve lead_inbox at mint, and use test -s; steps sum 1+3+3+3+1=11 against estimated_minutes 10 in bucket 10, resize or trim one minute
+change: record fresh-head sha at claim and cite S1 S3 in the trace step where schema shape is judged
