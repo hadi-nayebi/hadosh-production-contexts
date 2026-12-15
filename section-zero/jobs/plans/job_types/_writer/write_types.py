@@ -1,0 +1,62 @@
+"""Ravi's writer: renders type files from authored specs onto TEMPLATE.md layout."""
+import sys, json, math, os
+ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+def bucket(m):
+    for b in (5,10,20,30,60):
+        if m<=b: return b
+    raise SystemExit(f"estimate {m} > 60: split first")
+INST='''instance_id: ""
+type_version: ""
+lifecycle: ""
+held_on: ""
+objective: ""
+source: []
+scope: {video: "", unit: "", segment: "", scene: "", beat: ""}
+target_files: []
+target_paths: []
+may_create_paths: []
+depends_on_instances: []
+parent_instance: ""
+redo_of: ""
+deadline: ""
+claimed_by: ""
+claimed_at: ""
+done_at: ""
+own_minutes: ""
+attempts: 0'''
+def q(v): return json.dumps(v, ensure_ascii=False)
+def render(s):
+    b=bucket(s['est'])
+    fm=[f"type_id: {s['id']}",f"title: {q(s['title'])}",f"group: {s['group']}",f"subgroup: {s['sub']}",
+        "version: 1","status: draft-for-review",f"kind: {s.get('kind','atomic')}",f"children: {q(s.get('children',[]))}",
+        f"owner: {s.get('owner','lane')}",f"default_lane: {s.get('lane','dispatcher')}",f"side_chats: {q(s.get('chats',['dispatcher','context','learning']))}",
+        f"filter_tags: {q(s['tags'])}",f"ready_when: {q(s['ready'])}",
+        f"pick_when: {q('lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope')}",
+        f"do_not_pick_when: {q(s['nopick'])}",f"inputs: {q(s['inputs'])}",f"output: {q(s['output'])}",
+        f"estimated_minutes: {s['est']}",f"size_bucket: {b}",f"kill_at_minutes: {2*b}",
+        f"reviewer: {q(s.get('reviewer','non-maker'))}",f"review_method: {q(s['review'])}",
+        f"film_or_system: {s.get('fs','film')}",f"skills_to_load: {q(s.get('skills',[]))}",
+        f"instance_fill: {q(s['fill'])}","written_by: Ravi","reviewed_by: \"\"","# ----- instance fields (empty in the type) -----",INST]
+    body=[f"# {s['id']} — {s['title']}","","## 1. Start",s['start'],"",
+      "If any `source` path is missing or its sha differs: do not start; set `lifecycle: HELD`, `held_on: <exact input>`, seal a BLOCKED note, take other claimable work.","",
+      "## 2. Context gathering (before any change)"]+[f"{i}. {c}" for i,c in enumerate(s['context'],1)]+["",
+      "## 3. Steps (stamp each step's start time in the job file)",
+      "1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work."]+\
+      [f"{i}. {t}" for i,t in enumerate(s['steps'],2)]+\
+      [f"{len(s['steps'])+2}. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.","",
+      "## 4. Done-check (deterministic, against this instance's front matter)",
+      "- Commit touches exactly `target_files`; the JSON diff stays inside `target_paths`"+(" plus `may_create_paths`." if s.get('create') else "; no key added or removed.")]+\
+      [f"- {d}" for d in s['done']]+["",
+      "## 5. Report + git stamp",f"Subject: `<instance_id> {s['stamp']}`",
+      f"Trailers: `Job-Type: {s['id']}@v1` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`",
+      ]+([f"Report line: {s['report']}"] if s.get('report') else [])+["",
+      "## 6. Failure",
+      "- Checker refusal: fix once with the same worker; second refusal → FAILED with cause.",
+      f"- Kill at {2*b} min from claim: stop, never merge partial work; OPS-QUEUE-REPAIR finds the step and cause, something changes, then reactivate (never unchanged). Killed twice → ESCALATED.",
+      "- Review no → REJECTED, `<id>-R` for a different worker. Second failure → ESCALATED (type vs input)."]+[f"- {f}" for f in s.get('fail',[])]
+    return "---\n"+"\n".join(fm)+"\n---\n\n"+"\n".join(body)+"\n"
+if __name__=="__main__":
+    specs=json.load(open(sys.argv[1]))
+    for s in specs:
+        d=os.path.join(ROOT,s['group']); os.makedirs(d,exist_ok=True)
+        open(os.path.join(d,s['id']+".md"),"w").write(render(s)); print(s['group']+"/"+s['id']+".md")
