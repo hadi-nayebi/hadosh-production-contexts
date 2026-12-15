@@ -25,6 +25,7 @@ film_or_system: film
 skills_to_load: []
 standards_groups: ["structure"]
 instance_fill: ["scope.unit", "target_files=[video.json, unit-NN.json]", "target_paths=[/units/<n>]", "may_create_paths=[/ (unit file), /units/<n>]", "source=[video.json @sha]"]
+git_schema: {submit: {commits: [job_file, unit_file, video_file, inbox_file], requires: [may_create_paths], refuses: [beats_or_scenes_filled]}}  # new unit file + one pointer in the video file, same commit
 written_by: Ravi
 reviewed_by: ""
 # ----- instance fields (empty in the type) -----
