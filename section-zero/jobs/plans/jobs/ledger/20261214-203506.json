@@ -1,0 +1,44 @@
+[
+ {
+  "job_id": "MANIFESTO-2000-1214",
+  "author": "ravi",
+  "files": [
+   "context/reports/MANIFESTO-2000-1214.md",
+   "hq/HQ.json",
+   "jobs/ctx/MANIFESTO-2000-1214.md",
+   "manifesto/20261214-20.md"
+  ],
+  "lines_added": 101,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "MANIFESTO-2000-1214.md": [
+    0,
+    699
+   ]
+  },
+  "steps": [
+   "?/done-unreviewed: hourly manifesto"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "REVIEW effective yes ok6/wrong0: manifesto+58786/59026 done eff-yes+60164 minted-now-done-unreviewed+L-867x1+TIME OF DAY SHARED/AGENTS grep1",
+  "enqueued_at": 1797296716.1558778
+ },
+ {
+  "job_id": "SYNC-MERGE-2035",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/39691.md",
+   "jobs/ctx/52807.md",
+   "jobs/ctx/58358.md",
+   "jobs/ctx/58946.md"
+  ],
+  "lines_added": 69,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ }
+]
