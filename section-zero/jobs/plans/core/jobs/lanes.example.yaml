@@ -1,0 +1,51 @@
+# lanes.example.yaml — PROPOSAL: lane registry read by jobs.next_for / lane_wake / orch_wake
+# One place that says which side chat may claim what. A type's side_chats stays as the type author's
+# suggestion; the registry is the authority (a lane claims an instance only if BOTH allow it,
+# unless the registry entry sets `override: true`).
+version: 1
+lanes:
+  context:
+    chat: Context                # side chat that runs TLDR-LANE with --lane context
+    groups: [pdf, transcript]    # type.group values this lane may claim
+    tags_any: []                 # optional: also allow any type carrying one of these filter_tags
+    tags_none: [schema]          # never claim types with these tags
+    owners: [lane]               # type.owner values allowed (main/adhoc stay with leads)
+    max_claimed: 1               # concurrent CLAIMED/RUNNING instances for this lane
+    overlay: plans/job_types/lanes/context.md
+    throughput_rate: 1.0         # worker-minutes completed per clock minute (measured; feeds orch_wake water marks)
+  learning:
+    chat: Learning
+    groups: [review, json]
+    tags_any: [condense]
+    tags_none: []
+    owners: [lane]
+    max_claimed: 1
+    overlay: plans/job_types/lanes/learning.md
+    throughput_rate: 1.0
+  reviews:
+    chat: Reviews
+    groups: [review]
+    tags_any: [check, review]
+    tags_none: []
+    owners: [lane]
+    max_claimed: 2
+    overlay: plans/job_types/lanes/reviews.md
+    throughput_rate: 1.0
+  dispatcher:
+    chat: dispatcher
+    groups: [json, asset, ab, delivery]
+    tags_any: []
+    tags_none: [schema]
+    owners: [lane]
+    max_claimed: 2
+    overlay: plans/job_types/lanes/dispatcher.md
+    throughput_rate: 1.0
+  main:
+    chat: main
+    groups: ["*"]
+    tags_any: []
+    tags_none: []
+    owners: [main, adhoc, lane]
+    max_claimed: 3
+    overlay: plans/job_types/lanes/main.md
+    throughput_rate: 1.0
