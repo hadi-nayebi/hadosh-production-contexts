@@ -196,7 +196,13 @@
     "layers": [
      {
       "layer": "b071-void",
-      "why": "LAYER-B071-1 main0815: computer void background seamless B068>B071, replaces skeleton black under caption (B071.md:451)"
+      "at": [
+       "@B071",
+       0
+      ],
+      "dur": 5.879167,
+      "src": "plans/context/B071.md DECIDED (CTX-GAP-B071-space) + plans/context/units/unit-07/TRANSCRIPT_LOCKED.md:18",
+      "why": "ATOM-B071-1-X row 32724: shared void/space3d background (computer-void, inherited from B068 local map, ARC-9 re-basing, no second house ray set) under caption, anchored [@B071, 0] beat-local dur = compartment duration 5.879167 s, no absolute film second; LAYER-B071-1 main0815: computer void background seamless B068>B071, replaces skeleton black under caption (B071.md:451)"
      },
      {
       "layer": "b071-house-cluster",
