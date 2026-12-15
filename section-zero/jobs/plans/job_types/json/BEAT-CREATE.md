@@ -25,6 +25,7 @@ film_or_system: film
 skills_to_load: []
 standards_groups: ["structure"]
 instance_fill: ["scope.unit", "target_files=[unit-NN.json]", "may_create_paths=[/beats/*]", "source=[unit file @sha, TRANSCRIPT_LOCKED @sha]"]
+git_schema: {submit: {requires: [may_create_paths], refuses: [audio_or_visual_filled]}}  # empty beat containers only
 written_by: Ravi
 reviewed_by: ""
 # ----- instance fields (empty in the type) -----
