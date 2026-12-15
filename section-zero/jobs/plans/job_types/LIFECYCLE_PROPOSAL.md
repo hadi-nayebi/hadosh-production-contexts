@@ -82,3 +82,34 @@ Count: +SYS-LENS, +AD-HOC → **96 types** (under 100).
 2. Who owns OPS-CONDENSE: Learning lane (proposed) or the reviewer of each job?
 3. Lease length per type = 2× its own-minutes estimate?
 4. Does an INVALIDATED done job need full re-review, or only the checker if the diff is mechanical?
+
+## 7. Ravi vs Noema life cycle — comparison and merge (Hadi 01:33)
+
+Noema has not written a separate life cycle; hers is embedded in every one of her 13 PDF type files (sections "How it starts", "Timing", "Communication", "Final stamp", "Failure / blocker") and in her 00:44 email point E (open / frozen / held-with-dependency states).
+
+**Her life cycle (as written in PDF-01…13):** fresh-head claim check (pending, unclaimed, inputs exist, not in a frozen span) → claim + start time written into the job file and committed before long work → context gathering in a fixed order → steps → output in the shared location (local-only = zero) → acceptance test → different-worker review sampling 5 claims, pass only if ≤1/5 wrong → checkpoint at max minutes: stop, record cause, split, escalate the pattern → sealed to the lead in git inbox the same wake with readback → commit with trailers (Job-Type, Film-Delta, System-Delta, Seal-Output, Seal-Review…). Blocked = BLOCKED seal with cause, retry time, owed age, plus alternative unblocked work the same wake; a blocker slipping twice gets an exact question to its owner.
+
+| Point | Ravi | Noema | Merged |
+|---|---|---|---|
+| Planned + instance creation | PLANNED, PENDING via OPS-INSTANCE-CREATE | missing (depends_on/blocks empty, no creation rule) | keep Ravi's |
+| Frozen span | missing | FROZEN (e.g. B041–B048) | **add FROZEN**: Hadi-locked input, no job may touch it |
+| Claim | lease in front matter | claim + start time committed to git before work | **claim is a git commit** carrying lease_until |
+| Blocked mid-run | not covered (HELD only before claim) | BLOCKED seal + cause/retry/owed age + alternative work | **add BLOCKED** → back to HELD with held_on; worker takes other work same wake |
+| Overrun | not covered | checkpoint at max: stop, split, escalate pattern | **add OVERRUN → SPLIT**; never re-run the same oversized job |
+| Submit / land | SUBMITTED + checker, LANDED at remote | seal to lead + readback, prepared ≠ done | **SEALED** = checker pass + remote readback + one-line inbox note |
+| Review | REV-ROW non-maker | sample 5 claims, ≤1/5 wrong | keep hers as the review method inside REV-ROW |
+| Credit | film delta or system gain (v38) | Film-Delta / System-Delta trailers | **adopt her trailers** in the git stamp |
+| Failure after review | -R for another worker; 2nd failure → diagnose type vs input | not covered | keep Ravi's |
+| Input changed | INVALIDATED + recreate | retake delta invalidates timing (assets only) | generalise: any source sha change invalidates |
+| Learn | CONDENSED (durations, lesson, type fix) | not covered | keep Ravi's |
+| Cancel | CANCELLED | not covered | keep Ravi's |
+
+**Merged states:** TYPE → PLANNED → PENDING | HELD | FROZEN → CLAIMABLE → CLAIMED (git commit + lease) → RUNNING → (BLOCKED → HELD) | (OVERRUN → SPLIT) → SUBMITTED → SEALED → IN REVIEW → DONE | REJECTED (→ -R) | ESCALATED → CONDENSED. Side exits: INVALIDATED, CANCELLED.
+
+**Who owns which phase (atomic jobs live mainly in side chats):**
+- **Ravi-main (orchestrator):** PLANNED, PENDING/HELD/FROZEN creation, readiness → CLAIMABLE, exceptions (BLOCKED, OVERRUN, REJECTED, ESCALATED, INVALIDATED, CANCELLED), seesaw refill.
+- **Side chats (consumers):** CLAIMED → RUNNING → SUBMITTED → SEALED for lane jobs, and reviews of other lanes' work.
+- **Reviews lane / any non-maker:** IN REVIEW → DONE / REJECTED.
+- **Machine (checker, pusher, readiness script):** commit check, remote readback, dependency unlock.
+- **Learning lane (proposed):** CONDENSED.
+- **Noema's team:** same states on her lanes; she orchestrates her side chats the way Ravi-main does his.
