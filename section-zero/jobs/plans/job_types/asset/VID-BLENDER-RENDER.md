@@ -3,7 +3,7 @@ type_id: VID-BLENDER-RENDER
 title: "Render one approved Blender scene setup to a clip or frame sequence"
 group: asset
 subgroup: video
-version: 2
+version: 3
 status: draft-for-review
 kind: atomic
 children: []
@@ -24,10 +24,10 @@ review_method: "the checks pass; a non-maker plays it beside the panel and again
 film_or_system: film
 skills_to_load: []
 standards_groups: ["visual"]
-instance_fill: ["scope.asset", "scope.scene", "source=[.blend @sha]", "target_files=[<clip_file>, <render_record>]", "resolve={clip_file=<video assets dir>/video/<asset_id>.mp4, render_record=<video assets dir>/video/<asset_id>.render.yaml, clip_min_s=asset_plan.row.min_s, clip_max_s=asset_plan.row.max_s, image_min_w=standards.visual.image_min_px[0], image_min_h=standards.visual.image_min_px[1], image_min_std=standards.visual.image_min_std, video_check_samples=standards.visual.video_check_samples, blend_file=asset_registry.blend.path, ref_still=asset_registry.still.path, ref_still_at_s=asset_registry.still.frame_s, render_ref_min_ssim=standards.visual.render_ref_min_ssim, lead_inbox}"]
+instance_fill: ["scope.asset", "scope.scene", "source=[.blend @sha]", "target_files=[<clip_file>, <render_record>, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "resolve={clip_file=<video assets dir>/video/<asset_id>.mp4, render_record=<video assets dir>/video/<asset_id>.render.yaml, clip_min_s=asset_plan.row.min_s, clip_max_s=asset_plan.row.max_s, image_min_w=standards.visual.image_min_px[0], image_min_h=standards.visual.image_min_px[1], image_min_std=standards.visual.image_min_std, video_check_samples=standards.visual.video_check_samples, blend_file=asset_registry.blend.path, ref_still=asset_registry.still.path, ref_still_at_s=asset_registry.still.frame_s, render_ref_min_ssim=standards.visual.render_ref_min_ssim, lead_inbox}"]
 info_flow: "PDF->assets"
 compartment: scene
-deliverables: [{"kind": "file", "path": "<clip_file>", "check": "python3 plans/core/jobs/asset_checks.py duration <clip_file> --min <clip_min_s> --max <clip_max_s>"}, {"kind": "file", "path": "<clip_file>", "check": "python3 plans/core/jobs/asset_checks.py dims <clip_file> --min-w <image_min_w> --min-h <image_min_h>"}, {"kind": "file", "path": "<clip_file>", "check": "python3 plans/core/jobs/asset_checks.py content <clip_file> --min-std <image_min_std> --samples <video_check_samples>"}, {"kind": "file", "path": "<render_record>", "check": "python3 plans/core/jobs/asset_checks.py provenance <render_record> --require blend_sha,frame_range,engine,samples,render_seconds"}, {"kind": "file", "path": "<render_record>", "check": "python3 plans/core/jobs/asset_checks.py record-sha <render_record> blend_sha <blend_file>"}, {"kind": "file", "path": "<clip_file>", "check": "python3 plans/core/jobs/asset_checks.py ssim <clip_file> <ref_still> --at <ref_still_at_s> --min <render_ref_min_ssim>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "file", "path": "<clip_file>", "check": "python3 plans/core/jobs/asset_checks.py duration <clip_file> --min <clip_min_s> --max <clip_max_s>"}, {"kind": "file", "path": "<clip_file>", "check": "python3 plans/core/jobs/asset_checks.py dims <clip_file> --min-w <image_min_w> --min-h <image_min_h>"}, {"kind": "file", "path": "<clip_file>", "check": "python3 plans/core/jobs/asset_checks.py content <clip_file> --min-std <image_min_std> --samples <video_check_samples>"}, {"kind": "file", "path": "<render_record>", "check": "python3 plans/core/jobs/asset_checks.py provenance <render_record> --require blend_sha,frame_range,engine,samples,render_seconds"}, {"kind": "file", "path": "<render_record>", "check": "python3 plans/core/jobs/asset_checks.py record-values <render_record> --numeric samples:1:,render_seconds:0: --pattern engine=^(CYCLES|BLENDER_EEVEE_NEXT)$"}, {"kind": "file", "path": "<render_record>", "check": "python3 plans/core/jobs/asset_checks.py record-sha <render_record> blend_sha <blend_file>"}, {"kind": "file", "path": "<clip_file>", "check": "python3 plans/core/jobs/asset_checks.py ssim <clip_file> <ref_still> --at <ref_still_at_s> --min <render_ref_min_ssim>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -86,10 +86,11 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 - render record's blend_sha matches the real .blend
 - frame at the still's time resembles the approved still (camera/subject)
 - sampled frames all pass (no black mid-clip)
+- render record values are real (engine named, samples and render_seconds numeric)
 
 ## 5. Report + git stamp
 Subject: `<instance_id> rendered`
-Trailers: `Job-Type: VID-BLENDER-RENDER@v2` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: VID-BLENDER-RENDER@v3` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

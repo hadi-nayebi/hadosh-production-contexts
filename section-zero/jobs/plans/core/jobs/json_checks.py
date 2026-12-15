@@ -6,6 +6,7 @@ Usage:
   json_checks.py ids   FILE POINTER --equal LIST  exit 0 if [x.id for x in FILE@POINTER] == ids in LIST (one per line, order kept)
   json_checks.py len   FILE POINTER --equal N | --min N   exit 0 if the list/object/string length matches
   json_checks.py eq    FILE POINTER VALUE         exit 0 if the value (JSON-parsed, else string) equals VALUE
+  json_checks.py diff-scope BEFORE AFTER POINTER  exit 0 if BEFORE and AFTER differ only at or below POINTER
   json_checks.py selftest
 Exit: 0 ok · 1 finding (printed) · 2 usage/unreadable.
 """
@@ -73,6 +74,36 @@ def cmd_eq(f, p, v):
     return 0 if got == want else 1
 
 
+def _diff_paths(a, b, path=''):
+    if type(a) is not type(b):
+        return [path] if a != b else []
+    if isinstance(a, dict):
+        out = []
+        for k in sorted(set(a) | set(b)):
+            p = path + '/' + k.replace('~', '~0').replace('/', '~1')
+            if k not in a or k not in b: out.append(p)
+            else: out += _diff_paths(a[k], b[k], p)
+        return out
+    if isinstance(a, list):
+        if len(a) != len(b): return [path]
+        out = []
+        for i, (x, y) in enumerate(zip(a, b)):
+            out += _diff_paths(x, y, f'{path}/{i}')
+        return out
+    return [] if a == b else [path]
+
+
+def cmd_diff_scope(before, after, ptr):
+    # Noema ASSET-RELINK r1: an eq check on the swapped value passed while an
+    # anchor offset and a sibling asset were tampered in the same commit.
+    ptr = ptr.split('#', 1)[-1].rstrip('/')
+    bad = [p for p in _diff_paths(json.load(open(before)), json.load(open(after)))
+           if p != ptr and not p.startswith(ptr + '/')]
+    if bad:
+        print(f'diff-scope: changes outside {ptr}: {bad[:5]}'); return 1
+    return 0
+
+
 def selftest():
     d = tempfile.mkdtemp(); f = os.path.join(d, 'u.json'); L = os.path.join(d, 'l.txt')
     json.dump({'unit': {'beats': [{'id': 'a'}, {'id': 'b'}], 'a/b': 1}}, open(f, 'w'))
@@ -92,6 +123,14 @@ def selftest():
     json.dump({'video': {'units': ['unit-01.json']}}, open(f, 'w'))
     assert cmd_eq(f, '/video/units/0', 'unit-01.json') == 0; ok += 1
     assert cmd_eq(f, '/video/units/0', 'unit-02.json') == 1; ok += 1      # planted: wrong pointer value
+    g = os.path.join(d, 'g.json')
+    json.dump({'beats': [{'asset': 'a1', 'off': -0.02}, {'asset': 'a2'}]}, open(f, 'w'))
+    json.dump({'beats': [{'asset': 'a9', 'off': -0.02}, {'asset': 'a2'}]}, open(g, 'w'))
+    assert cmd_diff_scope(f, g, '/beats/0/asset') == 0; ok += 1
+    json.dump({'beats': [{'asset': 'a9', 'off': 0.5}, {'asset': 'a2'}]}, open(g, 'w'))
+    assert cmd_diff_scope(f, g, '/beats/0/asset') == 1; ok += 1          # planted: anchor tampered too (Noema ASSET-RELINK r1)
+    json.dump({'beats': [{'asset': 'a9', 'off': -0.02}, {'asset': 'zz'}]}, open(g, 'w'))
+    assert cmd_diff_scope(f, g, '/beats/0/asset') == 1; ok += 1          # planted: sibling tampered too
     print(f'json_checks selftest PASS {ok}/{ok}'); return 0
 
 
@@ -102,6 +141,7 @@ def main(a):
         if len(a) == 5 and a[0] == 'ids' and a[3] == '--equal': return cmd_ids(a[1], a[2], a[4])
         if len(a) == 5 and a[0] == 'len' and a[3] in ('--equal', '--min'): return cmd_len(a[1], a[2], a[3], int(a[4]))
         if len(a) == 4 and a[0] == 'eq': return cmd_eq(a[1], a[2], a[3])
+        if len(a) == 4 and a[0] == 'diff-scope': return cmd_diff_scope(a[1], a[2], a[3])
     except (OSError, ValueError) as e:
         print(f'json_checks: {e}', file=sys.stderr); return 2
     print(__doc__); return 2

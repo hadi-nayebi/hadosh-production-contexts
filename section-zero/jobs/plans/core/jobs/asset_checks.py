@@ -140,6 +140,58 @@ def provenance(path, keys, licences=None):
         if host and host not in vals.get("licence_url", ""): return False, f"licence_url host is not {host}"
     return True, f"{len(keys)} keys ok"
 
+def motion(path, samples=8, min_diff=2.0):
+    # Noema VID-EDIT r1: a frozen frame and a looped short clip passed the
+    # content check. Refuse a clip whose sampled frames do not change, and
+    # one whose first frame returns later (a loop dressed as a longer clip).
+    d = probe(path, "format=duration")
+    try: dur = float(d["format"]["duration"])
+    except Exception: return False, f"no duration (missing/corrupt?): {path}"
+    if dur <= 0: return False, f"zero duration: {path}"
+    frames = []
+    for i in range(samples):
+        b = _gray(path, dur * (i + 0.5) / samples)
+        if b is None: return False, f"unreadable frame {i}: {path}"
+        frames.append(b)
+    def diff(x, y): return sum(abs(p - q) for p, q in zip(x, y)) / len(x)
+    steps = [diff(frames[i], frames[i + 1]) for i in range(samples - 1)]
+    if max(steps) < min_diff:
+        return False, f"frozen clip: max frame diff {max(steps):.2f} < {min_diff}"
+    back = min(diff(frames[0], frames[i]) for i in range(2, samples))
+    if back < min_diff:
+        return False, f"looped clip: first frame returns (diff {back:.2f})"
+    return True, f"motion ok: max diff {max(steps):.1f}, no loop return ({back:.1f})"
+
+def aspect(path, w, h, tol=0.02):
+    # Noema VID-EDIT r1: a 640x1080 clip stretched to 1920x1080 passed dims.
+    d = probe(path, "stream=width,height")
+    try:
+        s = [x for x in d["streams"] if x.get("width")][0]
+        aw, ah = s["width"], s["height"]
+    except Exception: return False, f"no video stream: {path}"
+    want, got = w / h, aw / ah
+    if abs(got - want) / want > tol:
+        return False, f"aspect {aw}x{ah} ({got:.3f}) != frame {w}x{h} ({want:.3f}): stretched"
+    return True, f"aspect {aw}x{ah} ok"
+
+def record_values(path, numeric=None, patterns=None):
+    # Noema VID-EDIT/BLENDER r1: provenance keys existed but values were
+    # nonsense (in_s 99 out_s 1, scale banana, samples fake) and passed.
+    if not os.path.isfile(path): return False, f"missing {path}"
+    vals = {}
+    for line in open(path, encoding="utf-8"):
+        m = re.match(r"^([A-Za-z_][\w]*):\s*(.*?)\s*$", line)
+        if m: vals[m.group(1)] = m.group(2).strip('"\'')
+    for k, lo, hi in (numeric or []):
+        try: v = float(vals[k])
+        except Exception: return False, f"{k} '{vals.get(k, '')}' is not a number"
+        if lo is not None and v < lo: return False, f"{k} {v} < {lo}"
+        if hi is not None and v > hi: return False, f"{k} {v} > {hi}"
+    for k, pat in (patterns or []):
+        if not re.match(pat, vals.get(k, "")):
+            return False, f"{k} '{vals.get(k, '')}' does not match {pat}"
+    return True, "record values ok"
+
 def arg(a, name, cast=float):
     return cast(a[a.index(name) + 1]) if name in a else None
 
@@ -213,6 +265,25 @@ def selftest():
     t(loudness(ok_tone, -30, -8, 0)[0], "normal track loudness accepted")
     t(not loudness(quiet, -30, -8, 0)[0], "too-quiet track refused by LUFS (Noema music r1)")
     t(not loudness(hot, -30, 10, 0)[0] and "true peak" in loudness(hot, -30, 10, 0)[1], "clipped track refused by true peak (Noema music r1)")
+    frozen = os.path.join(d, "fz.mp4"); looped = os.path.join(d, "lp.mp4")
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc=s=640x360:r=10:d=0.1",
+                    "-vf", "loop=loop=39:size=1:start=0", "-t", "4", "-pix_fmt", "yuv420p", frozen], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc=s=640x360:r=10:d=0.5",
+                    "-vf", "loop=loop=3:size=5:start=0", "-t", "2", "-pix_fmt", "yuv420p", looped], check=True)
+    t(motion(good_clip)[0], "moving clip passes motion")
+    t(not motion(frozen)[0], "frozen clip refused (Noema VID-EDIT r1)")
+    t(not motion(looped)[0], "looped clip refused (Noema VID-EDIT r1)")
+    t(not motion(os.path.join(d, "none.mp4"))[0], "missing clip refused by motion")
+    stretched = os.path.join(d, "st.mp4")
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc=s=640x1080:r=10:d=1",
+                    "-vf", "scale=1920:1080", "-pix_fmt", "yuv420p", stretched], check=True)
+    t(aspect(good_clip, 16, 9)[0], "true 16:9 accepted")
+    t(not aspect(stretched, 4, 3)[0], "stretched clip refused vs source aspect (Noema VID-EDIT r1)")
+    t(not aspect(os.path.join(d, "none.mp4"), 16, 9)[0], "missing clip refused by aspect")
+    rec = os.path.join(d, "e.yaml"); open(rec, "w").write("in_s: 99\nout_s: 1\nscale: banana\n")
+    t(not record_values(rec, [("in_s", 0, 10)], [("scale", r"^\d+x\d+$")])[0], "nonsense edit record refused (Noema VID-EDIT r1)")
+    open(rec, "w").write("in_s: 1.5\nout_s: 4.0\nscale: 1920x1080\n")
+    t(record_values(rec, [("in_s", 0, 10), ("out_s", 0, 20)], [("scale", r"^\d+x\d+$")])[0], "sane edit record accepted")
     print(f"selftest {ok}/{n}"); return 0 if ok == n else 3
 
 def main(a):
@@ -228,6 +299,17 @@ def main(a):
     elif cmd == "content": r = content(f, arg(a, "--min-std"), arg(a, "--samples", int) or 1)
     elif cmd == "record-sha": r = record_sha(f, a[2], a[3])
     elif cmd == "ssim": r = ssim(f, a[2], arg(a, "--at") or 0.0, arg(a, "--min"))
+    elif cmd == "motion": r = motion(f, arg(a, "--samples", int) or 8, arg(a, "--min-diff") or 2.0)
+    elif cmd == "aspect": r = aspect(f, arg(a, "--w", int), arg(a, "--h", int))
+    elif cmd == "record-values":
+        num = []
+        for spec in (arg(a, "--numeric", str) or "").split(","):
+            if spec:
+                k, lo, hi = spec.split(":")
+                num.append((k, float(lo) if lo else None, float(hi) if hi else None))
+        pat = [(s.split("=", 1)[0], s.split("=", 1)[1])
+               for s in (arg(a, "--pattern", str) or "").split(";") if s]
+        r = record_values(f, num, pat)
     else: print(__doc__); return 2
     print(("OK " if r[0] else "REFUSED ") + r[1]); return 0 if r[0] else 3
 

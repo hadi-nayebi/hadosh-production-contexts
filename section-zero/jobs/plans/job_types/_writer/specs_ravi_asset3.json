@@ -20,8 +20,8 @@
    "visual standards{}"
   ],
   "output": "one found image at least frame size with real content, plus provenance (source, author, licence name/URL/proof, fit) under the video assets folder",
-  "est": 8,
-  "review": "the four asset_checks pass; a non-maker opens the licence URL and confirms the use is allowed (unclear = REJECTED), puts the image beside its panel and scores it out of 10 with a one-line critique; wrong subject is the reviewer's call (content check now refuses blank and noise, not wrong subject)",
+  "est": 10,
+  "review": "every asset_check passes; a non-maker opens the licence URL and confirms the use is allowed (unclear = REJECTED), puts the image beside its panel and scores it out of 10 with a one-line critique; below 8 the reviewer rejects; wrong subject is the reviewer call (content check refuses blank and noise, not wrong subject)",
   "fs": "film",
   "std": [
    "visual",
@@ -32,7 +32,7 @@
   "fill": [
    "scope.asset",
    "scope.scene",
-   "target_files=[<image_file>, <provenance_file>]",
+   "target_files=[<image_file>, <provenance_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
    "resolve={image_file=<video assets dir>/images/<asset_id>.<ext>, provenance_file=<video assets dir>/images/<asset_id>.provenance.yaml, image_min_w=standards.visual.image_min_px[0], image_min_h=standards.visual.image_min_px[1], image_min_std=standards.visual.image_min_std, found_provenance_keys=standards.structure.found_provenance_keys, licence_allow=standards.structure.licence_allow, lead_inbox}"
   ],
   "deliv": [
@@ -64,9 +64,9 @@
    "the registry, for reuse"
   ],
   "steps": [
-   "Search allow-listed sources for 3 candidates (4 min).",
+   "Search allow-listed sources for 3 candidates (5 min).",
    "Pick one at frame size, write provenance (3 min).",
-   "Run all checks; hand to ASSET-REGISTER (1 min)."
+   "Run every check; hand to ASSET-REGISTER (2 min)."
   ],
   "done": [
    "size at least image_min_px",
@@ -77,7 +77,7 @@
   "fail": [
    "No allow-listed candidate fits: SUBMIT candidates and why each failed; the lead re-plans the row to IMG-GENERATE."
   ],
-  "version": 2
+  "version": 3
  },
  {
   "id": "VID-EDIT",
@@ -92,7 +92,7 @@
    "video",
    "edit"
   ],
-  "ready": "a registered source clip (from VID-FIND or VID-BLENDER-RENDER) AND an asset plan row naming the planned length and frame size AND the visual standards carry image_min_px and image_min_std",
+  "ready": "a registered source clip (from VID-FIND or VID-BLENDER-RENDER) AND an asset plan row naming the planned length and frame size AND the visual standards carry image_min_px, image_min_std and video_check_samples (V11)",
   "nopick": "source clip not registered approved; the edit would need new footage (re-plan to VID-FIND or VID-BLENDER-RENDER); timing would be set here (timing is a JSON anchor, never baked into the clip)",
   "inputs": [
    "registered source clip @sha",
@@ -100,8 +100,8 @@
    "visual standards{}"
   ],
   "output": "one edited clip (in/out, crop, scale only) at frame size with real content, plus an edit record naming the source sha and the exact edit; the clip carries no timing decisions",
-  "est": 7,
-  "review": "the checks pass; a non-maker plays the clip once beside its panel: right content, no black frames, no burned-in text",
+  "est": 9,
+  "review": "every check passes; a non-maker plays the clip once beside its panel and confirms it is the planned segment of the source (segment identity is reviewer-only, like burned-in text): right content, no black frames, no burned-in text",
   "fs": "film",
   "std": [
    "visual",
@@ -113,8 +113,8 @@
    "scope.asset",
    "scope.scene",
    "source=[source clip @sha]",
-   "target_files=[<clip_file>, <edit_record>]",
-   "resolve={clip_file=<video assets dir>/video/<asset_id>.mp4, edit_record=<video assets dir>/video/<asset_id>.edit.yaml, clip_min_s=asset_plan.row.min_s, clip_max_s=asset_plan.row.max_s, image_min_w=standards.visual.image_min_px[0], image_min_h=standards.visual.image_min_px[1], image_min_std=standards.visual.image_min_std, video_check_samples=standards.visual.video_check_samples, source_clip=asset_registry.source.path, lead_inbox}"
+   "target_files=[<clip_file>, <edit_record>, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "resolve={clip_file=<video assets dir>/video/<asset_id>.mp4, edit_record=<video assets dir>/video/<asset_id>.edit.yaml, clip_min_s=asset_plan.row.min_s, clip_max_s=asset_plan.row.max_s, image_min_w=standards.visual.image_min_px[0], image_min_h=standards.visual.image_min_px[1], image_min_std=standards.visual.image_min_std, video_check_samples=standards.visual.video_check_samples, source_clip=asset_registry.source.path, frame_w=asset_plan.row.frame_w, frame_h=asset_plan.row.frame_h, lead_inbox}"
   ],
   "deliv": [
    {
@@ -130,17 +130,32 @@
    {
     "kind": "file",
     "path": "<clip_file>",
-    "check": "python3 plans/core/jobs/asset_checks.py content <clip_file> --min-std <image_min_std> --samples <video_check_samples>"
-   },
-   {
-    "kind": "file",
-    "path": "<edit_record>",
-    "check": "python3 plans/core/jobs/asset_checks.py provenance <edit_record> --require source_sha,in_s,out_s,crop,scale"
+    "check": "python3 plans/core/jobs/asset_checks.py aspect <clip_file> --w <frame_w> --h <frame_h>"
    },
    {
     "kind": "file",
     "path": "<clip_file>",
-    "check": "test -z \"$(ffprobe -v error -select_streams a -show_entries stream=index -of csv=p=0 <clip_file>)\""
+    "check": "python3 plans/core/jobs/asset_checks.py content <clip_file> --min-std <image_min_std> --samples <video_check_samples>"
+   },
+   {
+    "kind": "file",
+    "path": "<clip_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py motion <clip_file> --samples <video_check_samples>"
+   },
+   {
+    "kind": "file",
+    "path": "<edit_record>",
+    "check": "python3 plans/core/jobs/asset_checks.py provenance <edit_record> --require source_sha,in_s,out_s,crop,scale,ffmpeg_cmd"
+   },
+   {
+    "kind": "file",
+    "path": "<edit_record>",
+    "check": "python3 plans/core/jobs/asset_checks.py record-values <edit_record> --numeric in_s:0:<clip_max_s>,out_s:0: --pattern scale=^<frame_w>x<frame_h>$"
+   },
+   {
+    "kind": "file",
+    "path": "<clip_file>",
+    "check": "test -n \"$(ffprobe -v error -select_streams v -show_entries stream=index -of csv=p=0 <clip_file>)\" && test -z \"$(ffprobe -v error -select_streams a -show_entries stream=index -of csv=p=0 <clip_file>)\""
    },
    {
     "kind": "file",
@@ -150,7 +165,7 @@
    {
     "kind": "hq_note",
     "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
-    "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"
    }
   ],
   "start": "In/out, crop and scale only. Speed, holds and placement are JSON decisions; never bake them into the file.",
@@ -161,21 +176,22 @@
   ],
   "steps": [
    "Pick in/out against the panel (2 min).",
-   "Cut, crop, scale with one ffmpeg command recorded in the edit record (3 min).",
-   "Run checks; hand to ASSET-REGISTER (2 min)."
+   "Cut, crop, scale with one ffmpeg command recorded in the edit record (4 min).",
+   "Run every check (duration, dims, aspect, content, motion, record, no-audio); hand to ASSET-REGISTER (3 min)."
   ],
   "done": [
    "length within the plan row bounds",
-   "frame size",
-   "real content",
-   "edit record names source sha and exact edit",
-   "clip carries no audio stream (sound lives in the audio layer, linked by JSON)"
+   "frame size and aspect (never stretched)",
+   "real content in every sampled frame",
+   "clip moves and never loops (motion check)",
+   "edit record names source sha, in/out inside bounds and the exact ffmpeg command",
+   "clip carries a video stream and no audio stream (sound lives in the audio layer, linked by JSON)"
   ],
   "stamp": "clip edited",
   "fail": [
    "Source too short or wrong content: HELD on the source row; never stretch or loop to fit."
   ],
-  "version": 2
+  "version": 3
  },
  {
   "id": "VID-BLENDER-RENDER",
@@ -212,7 +228,7 @@
    "scope.asset",
    "scope.scene",
    "source=[.blend @sha]",
-   "target_files=[<clip_file>, <render_record>]",
+   "target_files=[<clip_file>, <render_record>, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
    "resolve={clip_file=<video assets dir>/video/<asset_id>.mp4, render_record=<video assets dir>/video/<asset_id>.render.yaml, clip_min_s=asset_plan.row.min_s, clip_max_s=asset_plan.row.max_s, image_min_w=standards.visual.image_min_px[0], image_min_h=standards.visual.image_min_px[1], image_min_std=standards.visual.image_min_std, video_check_samples=standards.visual.video_check_samples, blend_file=asset_registry.blend.path, ref_still=asset_registry.still.path, ref_still_at_s=asset_registry.still.frame_s, render_ref_min_ssim=standards.visual.render_ref_min_ssim, lead_inbox}"
   ],
   "deliv": [
@@ -239,6 +255,11 @@
    {
     "kind": "file",
     "path": "<render_record>",
+    "check": "python3 plans/core/jobs/asset_checks.py record-values <render_record> --numeric samples:1:,render_seconds:0: --pattern engine=^(CYCLES|BLENDER_EEVEE_NEXT)$"
+   },
+   {
+    "kind": "file",
+    "path": "<render_record>",
     "check": "python3 plans/core/jobs/asset_checks.py record-sha <render_record> blend_sha <blend_file>"
    },
    {
@@ -249,7 +270,7 @@
    {
     "kind": "hq_note",
     "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
-    "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"
    }
   ],
   "start": "Render only; the scene is already approved. Blender runs with --disable-autoexec. Motion blur off for stills.",
@@ -271,12 +292,13 @@
    "render record names blend sha",
    "render record's blend_sha matches the real .blend",
    "frame at the still's time resembles the approved still (camera/subject)",
-   "sampled frames all pass (no black mid-clip)"
+   "sampled frames all pass (no black mid-clip)",
+   "render record values are real (engine named, samples and render_seconds numeric)"
   ],
   "stamp": "rendered",
   "fail": [
    "Render would exceed the bucket: kill, split by frame range, never raise the limit without a diagnosed reason."
   ],
-  "version": 2
+  "version": 3
  }
 ]

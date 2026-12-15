@@ -178,8 +178,8 @@
    "visual standards{}"
   ],
   "output": "one image file at least render-frame size plus provenance (prompt, model, seed or id, plan row, panel cite) under the video assets folder",
-  "est": 8,
-  "review": "both asset_checks pass; a non-maker puts the image beside its PDF panel, scores it out of 10 with a one-line critique, and the image is attached to any report at whatever score",
+  "est": 10,
+  "review": "every asset_check passes; a non-maker puts the image beside its PDF panel, scores it out of 10 with a one-line critique, and the image is attached to any report at whatever score; below 8 the reviewer rejects and the job redoes with the critique (three tries, then escalate)",
   "fs": "film",
   "std": [
    "visual"
@@ -189,8 +189,8 @@
   "fill": [
    "scope.asset",
    "scope.scene",
-   "target_files=[<image_file>, <provenance_file>]",
-   "resolve={image_file=<video assets dir>/images/<asset_id>.png, provenance_file=<video assets dir>/images/<asset_id>.provenance.yaml, image_min_w=standards.visual.image_min_px[0], image_min_h=standards.visual.image_min_px[1], image_provenance_keys=standards.visual.image_provenance_keys, image_min_std=standards.visual.image_min_std, prompt_diff=<provenance_file>, lead_inbox}"
+   "target_files=[<image_file>, <provenance_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "resolve={image_file=<video assets dir>/images/<asset_id>.png, provenance_file=<video assets dir>/images/<asset_id>.provenance.yaml, image_min_w=standards.visual.image_min_px[0], image_min_h=standards.visual.image_min_px[1], image_provenance_keys=standards.visual.image_provenance_keys, image_min_std=standards.visual.image_min_std, prompt_diff=<provenance_file>, stable_prompt_file, lead_inbox}"
   ],
   "deliv": [
    {
@@ -205,8 +205,8 @@
    },
    {
     "kind": "file",
-    "path": "<prompt_diff>",
-    "check": "python3 plans/core/jobs/asset_checks.py provenance <provenance_file> --require prompt_base_sha,content_words"
+    "path": "<provenance_file>",
+    "check": "python3 plans/core/jobs/asset_checks.py record-sha <provenance_file> prompt_base_sha <stable_prompt_file>"
    },
    {
     "kind": "file",
@@ -227,19 +227,19 @@
   ],
   "steps": [
    "Write the content words from the panel into the stable prompt (2 min).",
-   "Generate; pick the best of up to 3; save at frame size (4 min).",
-   "Write provenance; run both checks; hand to ASSET-REGISTER (2 min)."
+   "Generate; pick the best of up to 3; save at frame size (5 min).",
+   "Write provenance; run every check (dims, content, prompt sha, provenance); hand to ASSET-REGISTER (3 min)."
   ],
   "done": [
    "size at least image_min_px",
    "every provenance key non-empty",
-   "stable prompt unchanged except content words",
-   "image has real content (std ≥ image_min_std); provenance records the stable prompt's sha and the content words used, so a changed prompt is visible"
+   "stable prompt unchanged except content words (prompt_base_sha matches the stable prompt file)",
+   "image has real content (std ≥ image_min_std)"
   ],
   "stamp": "image generated",
   "fail": [
    "Three tries miss the panel: SUBMIT the best with its honest score and critique; the reviewer decides redo vs IMG-EDIT."
   ],
-  "version": 2
+  "version": 3
  }
 ]

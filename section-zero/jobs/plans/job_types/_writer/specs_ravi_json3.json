@@ -1,47 +1,214 @@
 [
-{"id":"ASSET-RELINK","title":"Point one JSON element at a replaced asset, nothing else moves","group":"json","sub":"assets","kind":"atomic","children":[],"lane":"builder","tags":["json","asset","relink"],
-"ready":"the replacement asset is registered and approved (ASSET-REGISTER DONE) AND the element naming the old asset is identified by unit + JSON path",
-"nopick":"replacement not registered; more than one element in scope (one instance per element); unit locked at stage 100 and this is not an A/B instance",
-"inputs":["unit file @sha","asset registry entry for old and new asset","the element's JSON path"],
-"output":"the element references the new asset id/path; every anchor, offset and sibling element byte-identical; old asset left registered (retirement is ASSET-PACK's call)",
-"est":5,"review":"jobs.py check proves the diff is exactly the one reference path; reviewer confirms the new asset is the approved replacement, not a lookalike","fs":"film",
-"std":["visual","structure"],"flow":"assets->JSON","comp":"beat",
-"fill":["scope.unit","scope.path","source=[unit file @sha, registry @sha]","target_files=[<unit_file>]","target_paths=[<element_path>]","resolve={unit_file, element_path, old_asset, new_asset, lead_inbox}"],
-"deliv":[{"kind":"json_path","path":"<unit_file>#<element_path>","check":"python3 plans/core/jobs/json_checks.py eq <unit_file> <element_path> <new_asset>"},
-{"kind":"hq_note","path":"plans/hq/<lead_inbox>/<instance_id>-submit.md","check":"test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}],
-"start":"A relink changes one reference. If timing, size or position must change with the new asset, that is BEAT-VISUAL-ADD / BEAT-CHOREO-ADD work, not this job.",
-"context":["the registry entries for old and new asset (same role, approved)","the element and its anchors in the unit file"],
-"steps":["Swap the reference at the one path (2 min).","Run check_all for the unit; confirm no anchor moved (2 min)."],
-"done":["diff is exactly the one reference path","check_all exits 0 for the unit"],
-"stamp":"asset relinked","fail":["new asset dimensions/duration break the element: stop, HELD on a visual-add instance; never stretch here."]},
-{"id":"SCHEMA-DIAGNOSE","title":"Name the exact schema gap behind a checker refusal or a missing field","group":"json","sub":"schema","kind":"atomic","children":[],"lane":"lead","tags":["json","schema","diagnose"],
-"ready":"a concrete symptom exists: a checker refusal, a field a type needs that the schema lacks, or two types disagreeing on one path",
-"nopick":"no named symptom (speculative schema work); the fix is already diagnosed (that is SCHEMA-CHANGE)",
-"inputs":["the symptom verbatim (refusal text / missing path / disagreeing types)","compartments schema + checker source @sha","the type files that touch the path"],
-"output":"one diagnosis note: exact step and cause, the smallest schema change that makes the symptom impossible, every type/file it touches, and what stays unchanged",
-"est":10,"review":"a non-maker reproduces the symptom from the note alone and confirms the proposed change is the smallest one that removes it","fs":"system",
-"std":["structure"],"flow":"review","comp":"none",
-"fill":["source=[symptom, schema @sha]","target_files=[plans/hq/schema/<instance_id>-diagnosis.md]","resolve={lead_inbox}"],
-"deliv":[{"kind":"file","path":"plans/hq/schema/<instance_id>-diagnosis.md","check":"grep -q 'cause:' plans/hq/schema/<instance_id>-diagnosis.md"},
-{"kind":"hq_note","path":"plans/hq/<lead_inbox>/<instance_id>-submit.md","check":"test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}],
-"start":"Diagnose before fixing: this job changes no schema and no JSON. Its output is the input SCHEMA-CHANGE is minted from.",
-"context":["the checker code path that produced the symptom","every type whose deliverables name the path"],
-"steps":["Reproduce the symptom on the current schema (3 min).","Trace to the exact step/field; name the cause in one line (3 min).","Write the smallest change + touched list + planted test SCHEMA-CHANGE must add (3 min)."],
-"done":["note carries symptom, cause:, smallest change, touched list, planted test","no schema or JSON file changed by this instance"],
-"stamp":"schema diagnosed","fail":["cause is in a type, not the schema: say so; the fix is a type edit, no SCHEMA-CHANGE minted."]},
-{"id":"JSON-REVIEW","title":"Independent review of one unit's JSON against its final PDF","group":"json","sub":"review","kind":"atomic","children":[],"lane":"reviewer","tags":["json","review","unit"],
-"ready":"the unit JSON changed since the last JSON-REVIEW (new sha) AND the unit's final PDF exists",
-"nopick":"reviewer made any part of this unit's JSON; sha already reviewed with no change since",
-"inputs":["unit file @sha","the unit's final PDF @sha","video + unit standards{}","check_all output for the sha"],
-"output":"one verdict file: pass, or each defect as beat/scene + path + PDF citation + the atomic type that fixes it",
-"est":9,"review":"command gate first (check_all exit 0 on the sha), then a second non-maker spot-checks one cited defect or the pass","fs":"film",
-"std":["transcript","audio","visual","structure"],"flow":"review","comp":"unit",
-"fill":["scope.unit","source=[unit file @sha, final PDF @sha]","target_files=[<unit_dir>/json_review_<sha>.md]","resolve={unit_dir, sha, lead_inbox}"],
-"deliv":[{"kind":"file","path":"<unit_dir>/json_review_<sha>.md","check":"grep -q 'verdict:' <unit_dir>/json_review_<sha>.md"},
-{"kind":"hq_note","path":"plans/hq/<lead_inbox>/<instance_id>-review.md","check":"test -f plans/hq/<lead_inbox>/<instance_id>-review.md"}],
-"start":"Blind to previous scores and maker notes: PDF + standards + the JSON at this sha only. This review judges correctness against the PDF; UNIT-SCORE judges how good it looks.",
-"context":["the final PDF (what each scene and beat should do)","standards groups transcript, audio, visual, structure"],
-"steps":["Run check_all on the sha; a refusal is the first defect (2 min).","Walk scenes and beats against the PDF: background/void, anchors, one scene per beat, contiguous ranges (5 min).","Write verdict + defects with citations (2 min)."],
-"done":["verdict file names the exact sha","every defect cites the PDF and names one fixing type","reviewer is not a maker on this unit"],
-"stamp":"json reviewed","fail":["PDF itself ambiguous on a point: defect cites it as a PDF gap for PDF-RAISE10, never guessed in JSON."]}
+ {
+  "id": "ASSET-RELINK",
+  "title": "Point one JSON element at a replaced asset, nothing else moves",
+  "group": "json",
+  "sub": "assets",
+  "kind": "atomic",
+  "children": [],
+  "lane": "builder",
+  "tags": [
+   "json",
+   "asset",
+   "relink"
+  ],
+  "ready": "the replacement asset is registered and approved (ASSET-REGISTER DONE) AND the element naming the old asset is identified by unit + JSON path",
+  "nopick": "replacement not registered; more than one element in scope (one instance per element); unit locked at stage 100 and this is not an A/B instance",
+  "inputs": [
+   "unit file @sha",
+   "asset registry entry for old and new asset",
+   "the element's JSON path"
+  ],
+  "output": "the element references the new asset id/path; every anchor, offset and sibling element byte-identical; old asset left registered (retirement is ASSET-PACK's call)",
+  "est": 6,
+  "review": "the eq and diff-scope checks prove the diff is exactly the one reference path; python3 plans/core/compartments/check_all.py exits 0 for the unit; reviewer confirms the new asset is the approved replacement, not a lookalike",
+  "fs": "film",
+  "std": [
+   "visual",
+   "structure"
+  ],
+  "flow": "assets->JSON",
+  "comp": "beat",
+  "fill": [
+   "scope.unit",
+   "scope.path",
+   "source=[unit file @sha, registry @sha]",
+   "target_files=[<unit_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md]",
+   "target_paths=[<element_path>]",
+   "resolve={unit_file, element_path, old_asset, new_asset, lead_inbox, unit_before=<unit file at claim sha>}"
+  ],
+  "deliv": [
+   {
+    "kind": "json_path",
+    "path": "<unit_file>#<element_path>",
+    "check": "python3 plans/core/jobs/json_checks.py eq <unit_file> <element_path> <new_asset>"
+   },
+   {
+    "kind": "json_path",
+    "path": "<unit_file>#<element_path>",
+    "check": "python3 plans/core/jobs/json_checks.py diff-scope <unit_before> <unit_file> <element_path>"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"
+   }
+  ],
+  "start": "A relink changes one reference. If timing, size or position must change with the new asset, that is BEAT-VISUAL-ADD / BEAT-CHOREO-ADD work, not this job.",
+  "context": [
+   "the registry entries for old and new asset (same role, approved)",
+   "the element and its anchors in the unit file"
+  ],
+  "steps": [
+   "Record the fresh head sha; re-verify the new asset is still registered approved (1 min).",
+   "Swap the reference at the one path (2 min).",
+   "Run python3 plans/core/compartments/check_all.py for the unit; confirm the diff is exactly the one path (3 min)."
+  ],
+  "done": [
+   "diff is exactly the one reference path (diff-scope check)",
+   "check_all exits 0 for the unit",
+   "new asset re-verified registered approved at swap time"
+  ],
+  "stamp": "asset relinked",
+  "fail": [
+   "new asset dimensions/duration break the element: stop, HELD on a visual-add instance; never stretch here."
+  ],
+  "version": 2
+ },
+ {
+  "id": "SCHEMA-DIAGNOSE",
+  "title": "Name the exact schema gap behind a checker refusal or a missing field",
+  "group": "json",
+  "sub": "schema",
+  "kind": "atomic",
+  "children": [],
+  "lane": "lead",
+  "tags": [
+   "json",
+   "schema",
+   "diagnose"
+  ],
+  "ready": "a concrete symptom exists: a checker refusal, a field a type needs that the schema lacks, or two types disagreeing on one path",
+  "nopick": "no named symptom (speculative schema work); the fix is already diagnosed (that is SCHEMA-CHANGE)",
+  "inputs": [
+   "the symptom verbatim (refusal text / missing path / disagreeing types)",
+   "compartments schema + checker source @sha",
+   "the type files that touch the path"
+  ],
+  "output": "one diagnosis note: exact step and cause, the smallest schema change that makes the symptom impossible, every type/file it touches, and what stays unchanged",
+  "est": 10,
+  "review": "a non-maker reproduces the symptom from the note alone and confirms the proposed change is the smallest one that removes it",
+  "fs": "system",
+  "std": [
+   "structure"
+  ],
+  "flow": "review",
+  "comp": "none",
+  "fill": [
+   "source=[symptom, schema @sha]",
+   "target_files=[plans/hq/schema/<instance_id>-diagnosis.md]",
+   "resolve={lead_inbox}"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "plans/hq/schema/<instance_id>-diagnosis.md",
+    "check": "grep -q 'cause:' plans/hq/schema/<instance_id>-diagnosis.md"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md",
+    "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"
+   }
+  ],
+  "start": "Diagnose before fixing: this job changes no schema and no JSON. Its output is the input SCHEMA-CHANGE is minted from.",
+  "context": [
+   "the checker code path that produced the symptom",
+   "every type whose deliverables name the path"
+  ],
+  "steps": [
+   "Reproduce the symptom on the current schema (3 min).",
+   "Trace to the exact step/field; name the cause in one line (3 min).",
+   "Write the smallest change + touched list + planted test SCHEMA-CHANGE must add (3 min)."
+  ],
+  "done": [
+   "note carries symptom, cause:, smallest change, touched list, planted test",
+   "no schema or JSON file changed by this instance"
+  ],
+  "stamp": "schema diagnosed",
+  "fail": [
+   "cause is in a type, not the schema: say so; the fix is a type edit, no SCHEMA-CHANGE minted."
+  ]
+ },
+ {
+  "id": "JSON-REVIEW",
+  "title": "Independent review of one unit's JSON against its final PDF",
+  "group": "json",
+  "sub": "review",
+  "kind": "atomic",
+  "children": [],
+  "lane": "reviewer",
+  "tags": [
+   "json",
+   "review",
+   "unit"
+  ],
+  "ready": "the unit JSON changed since the last JSON-REVIEW (new sha) AND the unit's final PDF exists",
+  "nopick": "reviewer made any part of this unit's JSON; sha already reviewed with no change since",
+  "inputs": [
+   "unit file @sha",
+   "the unit's final PDF @sha",
+   "video + unit standards{}",
+   "check_all output for the sha"
+  ],
+  "output": "one verdict file: pass, or each defect as beat/scene + path + PDF citation + the atomic type that fixes it",
+  "est": 9,
+  "review": "command gate first (check_all exit 0 on the sha), then a second non-maker spot-checks one cited defect or the pass",
+  "fs": "film",
+  "std": [
+   "transcript",
+   "audio",
+   "visual",
+   "structure"
+  ],
+  "flow": "review",
+  "comp": "unit",
+  "fill": [
+   "scope.unit",
+   "source=[unit file @sha, final PDF @sha]",
+   "target_files=[<unit_dir>/json_review_<sha>.md]",
+   "resolve={unit_dir, sha, lead_inbox}"
+  ],
+  "deliv": [
+   {
+    "kind": "file",
+    "path": "<unit_dir>/json_review_<sha>.md",
+    "check": "grep -q 'verdict:' <unit_dir>/json_review_<sha>.md"
+   },
+   {
+    "kind": "hq_note",
+    "path": "plans/hq/<lead_inbox>/<instance_id>-review.md",
+    "check": "test -f plans/hq/<lead_inbox>/<instance_id>-review.md"
+   }
+  ],
+  "start": "Blind to previous scores and maker notes: PDF + standards + the JSON at this sha only. This review judges correctness against the PDF; UNIT-SCORE judges how good it looks.",
+  "context": [
+   "the final PDF (what each scene and beat should do)",
+   "standards groups transcript, audio, visual, structure"
+  ],
+  "steps": [
+   "Run check_all on the sha; a refusal is the first defect (2 min).",
+   "Walk scenes and beats against the PDF: background/void, anchors, one scene per beat, contiguous ranges (5 min).",
+   "Write verdict + defects with citations (2 min)."
+  ],
+  "done": [
+   "verdict file names the exact sha",
+   "every defect cites the PDF and names one fixing type",
+   "reviewer is not a maker on this unit"
+  ],
+  "stamp": "json reviewed",
+  "fail": [
+   "PDF itself ambiguous on a point: defect cites it as a PDF gap for PDF-RAISE10, never guessed in JSON."
+  ]
+ }
 ]

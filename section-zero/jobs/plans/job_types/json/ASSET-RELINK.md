@@ -3,7 +3,7 @@ type_id: ASSET-RELINK
 title: "Point one JSON element at a replaced asset, nothing else moves"
 group: json
 subgroup: assets
-version: 1
+version: 2
 status: draft-for-review
 kind: atomic
 children: []
@@ -16,18 +16,18 @@ pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other cl
 do_not_pick_when: "replacement not registered; more than one element in scope (one instance per element); unit locked at stage 100 and this is not an A/B instance"
 inputs: ["unit file @sha", "asset registry entry for old and new asset", "the element's JSON path"]
 output: "the element references the new asset id/path; every anchor, offset and sibling element byte-identical; old asset left registered (retirement is ASSET-PACK's call)"
-estimated_minutes: 5
-size_bucket: 5
-kill_at_minutes: 10
+estimated_minutes: 6
+size_bucket: 10
+kill_at_minutes: 20
 reviewer: "non-maker"
-review_method: "jobs.py check proves the diff is exactly the one reference path; reviewer confirms the new asset is the approved replacement, not a lookalike"
+review_method: "the eq and diff-scope checks prove the diff is exactly the one reference path; python3 plans/core/compartments/check_all.py exits 0 for the unit; reviewer confirms the new asset is the approved replacement, not a lookalike"
 film_or_system: film
 skills_to_load: []
 standards_groups: ["visual", "structure"]
-instance_fill: ["scope.unit", "scope.path", "source=[unit file @sha, registry @sha]", "target_files=[<unit_file>]", "target_paths=[<element_path>]", "resolve={unit_file, element_path, old_asset, new_asset, lead_inbox}"]
+instance_fill: ["scope.unit", "scope.path", "source=[unit file @sha, registry @sha]", "target_files=[<unit_file>, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "target_paths=[<element_path>]", "resolve={unit_file, element_path, old_asset, new_asset, lead_inbox, unit_before=<unit file at claim sha>}"]
 info_flow: "assets->JSON"
 compartment: beat
-deliverables: [{"kind": "json_path", "path": "<unit_file>#<element_path>", "check": "python3 plans/core/jobs/json_checks.py eq <unit_file> <element_path> <new_asset>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -f plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "json_path", "path": "<unit_file>#<element_path>", "check": "python3 plans/core/jobs/json_checks.py eq <unit_file> <element_path> <new_asset>"}, {"kind": "json_path", "path": "<unit_file>#<element_path>", "check": "python3 plans/core/jobs/json_checks.py diff-scope <unit_before> <unit_file> <element_path>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -70,21 +70,23 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 3. Steps (stamp each step's start time in the job file)
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
-2. Swap the reference at the one path (2 min).
-3. Run check_all for the unit; confirm no anchor moved (2 min).
-4. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
+2. Record the fresh head sha; re-verify the new asset is still registered approved (1 min).
+3. Swap the reference at the one path (2 min).
+4. Run python3 plans/core/compartments/check_all.py for the unit; confirm the diff is exactly the one path (3 min).
+5. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Commit touches exactly `target_files`; the JSON diff stays inside `target_paths`; no key added or removed.
-- diff is exactly the one reference path
+- diff is exactly the one reference path (diff-scope check)
 - check_all exits 0 for the unit
+- new asset re-verified registered approved at swap time
 
 ## 5. Report + git stamp
 Subject: `<instance_id> asset relinked`
-Trailers: `Job-Type: ASSET-RELINK@v1` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: ASSET-RELINK@v2` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.
-- Kill at 10 min from claim: stop, never merge partial work; OPS-QUEUE-REPAIR finds the step and cause, something changes, then reactivate (never unchanged). Killed twice → ESCALATED.
+- Kill at 20 min from claim: stop, never merge partial work; OPS-QUEUE-REPAIR finds the step and cause, something changes, then reactivate (never unchanged). Killed twice → ESCALATED.
 - Review no → REJECTED, `<id>-R` for a different worker. Second failure → ESCALATED (type vs input).
 - new asset dimensions/duration break the element: stop, HELD on a visual-add instance; never stretch here.
