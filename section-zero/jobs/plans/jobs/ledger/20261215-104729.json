@@ -1,0 +1,69 @@
+[
+ {
+  "job_id": "TLDR-1042",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/tldr-20261215-1043__tldr__1043.md"
+  ],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "end",
+  "status": "done",
+  "what": "TLDR 1042 census 54/37 32 PASS stale5, PDF-SEGMENT r1 verified, JSON-CHECK r1 deps refused",
+  "enqueued_at": 1797349439.765662
+ },
+ {
+  "job_id": "TLDR-1045",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-744.md",
+   "hq/team_ravi/tldr-20261215-1043__tldr__1043.md",
+   "job_types/_reviews/SCHEMA-CHANGE-ravi-r1.md",
+   "jobs/ctx/TLDR-1045.md"
+  ],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "r-744 + review 23",
+  "enqueued_at": 1797349512.1761723
+ },
+ {
+  "job_id": "TLDR-1046",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-745.md",
+   "job_types/_reviews/SCHEMA-MIGRATE-ravi-r1.md",
+   "jobs/ctx/TLDR-1046.md"
+  ],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "r-745 + review 24",
+  "enqueued_at": 1797349577.5470397
+ },
+ {
+  "job_id": "SWEEP-1047",
+  "author": "ravi",
+  "files": [
+   "hq/STRATEGY.json",
+   "hq/STRATEGY.md",
+   "hq/team_ravi/liaison-20261215-1044-2__liaison__1044.md",
+   "hq/team_ravi/liaison-20261215-1044__liaison__1044.md"
+  ],
+  "lines_added": 395,
+  "lines_removed": 373,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
