@@ -77,19 +77,19 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U6S3P6-ravi-PROD
 type_version: 8
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: PANEL-IMAGE production panel P6 image for Unit 6 S3 from DONE PDF-SEG-DRAFT-U6S3-ravi-PROD draft; graduated type, even-unit Ravi scope, Unit 6 is next Hadi gate; mint-ahead tldr0829 (ravi claimable
   0, lanes starved); CLAIMABLE for lane pick, not a star round, no hand run
 source:
 - path: plans/job_instances/PDF-SEG-DRAFT-U6S3-ravi-PROD/draft.json
-  sha: 7d4d5ff2351825eb4175da77178e1427bc8f46c6
+  sha: 4c581853ca528336a0d613eb1b7160d0701df217b4658a23cb27069f2ed9f2bf
 - path: plans/job_instances/PDF-SEG-DRAFT-U6S3-ravi-PROD/briefs/P6.txt
-  sha: 3905f61652c6625a020cc1517e0d74a966b54da9
+  sha: 7b6cb74b600f4602393f664aac61639c3e3cf82bb713311f693e9a26f36f84f1
 - path: plans/job_instances/PDF-SEG-DRAFT-U6S3-ravi-PROD/briefs/P6.prompt.txt
-  sha: 72e6ce01aa5c822bd2e0de38462c1073044e5ac2
+  sha: 4904f9e6c1ac46067c91c31307a13bc537cdf361239848675ab57cc1665ab34f
 - path: plans/context/STANDARDS.draft.json
-  sha: 903f9070b37e40fd317949a1bc73db23c023922d
+  sha: 2e94a43691abd42278a06a103fcf1276e626aacb0a5531a04cc98d22bf1617ba
 scope:
   video: section-zero
   unit: unit-06
@@ -108,8 +108,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: TestB-0835
+claimed_at: '2026-12-16T13:35:47+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -131,7 +131,10 @@ lead_inbox: inbox_ravi
 history:
 - 2026-12-16T13:32:20+00:00 PLANNED->PENDING minted
 - 2026-12-16T13:32:27+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T13:35:47+00:00 CLAIMABLE->CLAIMED by TestB-0835
+kill_at: '2026-12-16T13:45:47+00:00'
+skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
+skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start

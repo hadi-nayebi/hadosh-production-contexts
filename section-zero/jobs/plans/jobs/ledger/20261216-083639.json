@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "TLDR-0836",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0831-resp.md",
+   "hq/lane_tldr/TestB/20261216-0831-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0831 U6 panel3",
+  "enqueued_at": 1797428150.8702197
+ },
+ {
+  "job_id": "SYNC-MERGE-0836",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U6S3P6-ravi-PROD.md",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ }
+]
