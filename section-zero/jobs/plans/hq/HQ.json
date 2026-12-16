@@ -8133,6 +8133,7 @@
 {"id": "ctx-lane-20261216-1044-resp", "lane": "Context", "tldr": "20261216-1044", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Context/20261216-1044-resp.md", "at": "2026-12-16 10:45 EST"},
 {"id": "fwd-lane-20261216-1036-resp", "lane": "Forward", "tldr": "20261216-1036", "decision": "accept", "flow": "none", "findings_routed": "lane_wake exit 6 claim-commit path defect to leads", "resp": "plans/hq/lane_tldr/Forward/20261216-1036-resp.md", "at": "2026-12-16 10:50 EST"},
 {"id": "ctx-lane-20261216-1047-resp", "lane": "Context", "tldr": "20261216-1047", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Context/20261216-1047-resp.md", "at": "2026-12-16 10:48 EST"},
-{"id": "ctx-lane-20261216-1050-resp", "lane": "Context", "tldr": "20261216-1050", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Context/20261216-1050-resp.md", "at": "2026-12-16 10:52 EST"}
+{"id": "ctx-lane-20261216-1050-resp", "lane": "Context", "tldr": "20261216-1050", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Context/20261216-1050-resp.md", "at": "2026-12-16 10:52 EST"},
+{"id": "fwd-lane-20261216-1048-resp", "lane": "Forward", "tldr": "20261216-1048", "decision": "accept", "flow": "none", "findings_routed": "lane_wake exit 6 + pdfscore divergence to leads", "resp": "plans/hq/lane_tldr/Forward/20261216-1048-resp.md", "at": "2026-12-16 10:57 EST"}
 ]
 }
