@@ -1,4 +1,4 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T09:38:31Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T09:42:31Z by core/jobs/pipeline.py; do not hand-edit)
 
 Instances 120: CLAIMABLE 4, DONE 76, HELD 23, INVALIDATED 8, REJECTED 3, SUBMITTED 6. Claimable now 4 (ravi/production 4); awaiting cross-review 6.
 

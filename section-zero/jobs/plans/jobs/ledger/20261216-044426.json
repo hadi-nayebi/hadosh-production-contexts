@@ -1,0 +1,57 @@
+[
+ {
+  "job_id": "TLDR-0435",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/lane_tldr/Context/20261216-0435-resp.session.log",
+   "jobs/ctx/TLDR-0435.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0435 accept, findings routed",
+  "enqueued_at": 1797413811.7802923
+ },
+ {
+  "job_id": "TLDR-0442a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-990.lock",
+   "hq/inbox_ravi/r-990.md",
+   "job_types/_claims/locks/OPS-LANE-TLDR.fix.v10.lock",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-990 lane starvation F1 + review-fallback proposal; pipeline regen",
+  "enqueued_at": 1797414247.6862998
+ },
+ {
+  "job_id": "SWEEP-0444",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0441-resp.md",
+   "hq/lane_tldr/Production/20261216-0441-resp.md",
+   "hq/team_ravi/context-20261216-0442__context__0442.md",
+   "hq/team_ravi/testb-20261216-0441__testb__0441.md"
+  ],
+  "deletes": [],
+  "lines_added": 54,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]
