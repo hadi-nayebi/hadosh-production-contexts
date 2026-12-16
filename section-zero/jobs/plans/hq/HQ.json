@@ -8142,7 +8142,6 @@
 {"id": "exec-lane-20261216-1146-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 1146 accept; resp plans/hq/lane_tldr/Execute/20261216-1146-resp.md", "at": "2026-12-16 11:49 EST"},
 {"id": "exec-lane-20261216-1149-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 1149 accept; resp plans/hq/lane_tldr/Execute/20261216-1149-resp.md", "at": "2026-12-16 11:54 EST"},
 {"id": "exec-lane-20261216-1152-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 1152 accept; resp plans/hq/lane_tldr/Execute/20261216-1152-resp.md", "at": "2026-12-16 12:01 EST"},
-{"id": "ctx-lane-20261216-1153-resp", "lane": "Context", "tldr": "20261216-1153", "decision": "accept", "flow": "none", "findings_routed": "F1 [L:mint] Ravi-main; F2 [L:engine] Ravi-main", "resp": "plans/hq/lane_tldr/Context/20261216-1153-resp.md", "at": "2026-12-16 11:55 EST"},
-{"id": "ctx-lane-20261216-1156-resp", "lane": "Context", "tldr": "20261216-1156", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Context/20261216-1156-resp.md", "at": "2026-12-16 11:57 EST"}
+{"id": "exec-lane-20261216-1200-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 1200 accept idle; resp plans/hq/lane_tldr/Execute/20261216-1200-resp.md", "at": "2026-12-16 12:04 EST"}
 ]
 }
