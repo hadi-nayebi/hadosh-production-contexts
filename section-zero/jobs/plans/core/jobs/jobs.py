@@ -20,7 +20,10 @@ Subcommands (all local file operations; committing is left to the caller / pushe
   reactivate INSTANCE --change TEXT          KILLED/ESCALATED -> CLAIMABLE as attempt+1; refuses without a stated change
   selftest                                   planted cases for every rule above
 
-Config: env JOBS_TYPES_DIR, JOBS_INST_DIR (defaults: plans/job_types, plans/job_instances, relative to cwd).
+Config: env JOBS_TYPES_DIR, JOBS_INST_DIR (defaults: plans/job_types, plans/job_instances).
+Defaults resolve against the jobs root (ensure_root): run from plans/ and the picker
+used to seal picked-none on a full queue (queueR112/R138 cwd trap); now main() chdirs
+to the script's jobs root when the cwd-relative defaults are missing, or refuses exit 2.
 """
 import sys, os, re, json, glob, argparse, shlex, datetime as dt, tempfile, shutil
 import yaml
@@ -28,6 +31,24 @@ import yaml
 TYPES = os.environ.get("JOBS_TYPES_DIR", "plans/job_types")
 INST = os.environ.get("JOBS_INST_DIR", "plans/job_instances")
 BUCKETS = (5, 10, 20, 30, 60)
+
+def ensure_root(candidate=None):
+    """cwd trap (queueR112/R138): TYPES/INST defaults are jobs-root-relative,
+    so running from plans/ silently saw an empty queue (NONE exit 3) while
+    CLAIMABLE work existed. If the defaults are missing relative to cwd but
+    exist under this script's jobs root, chdir there (rendered path strings
+    stay jobs-root-relative, unchanged). Env overrides win untouched.
+    Neither place has them -> refuse exit 2, never a silent empty queue."""
+    if os.environ.get("JOBS_TYPES_DIR") or os.environ.get("JOBS_INST_DIR"): return None
+    cand = candidate or os.path.dirname(os.path.dirname(os.path.dirname(
+        os.path.dirname(os.path.abspath(__file__)))))  # plans/core/jobs/jobs.py -> jobs/
+    if os.path.isdir(TYPES) and (os.path.isdir(INST) or os.path.abspath(cand) == os.getcwd()):
+        return None
+    if os.path.isdir(os.path.join(cand, TYPES)) and os.path.isdir(os.path.join(cand, INST)):
+        os.chdir(cand); return cand
+    print(f"jobs root not found from cwd {os.getcwd()}: {TYPES}/ and {INST}/ missing "
+          f"here and under script root {cand}; run from the jobs root or set "
+          f"JOBS_TYPES_DIR/JOBS_INST_DIR", file=sys.stderr); sys.exit(2)
 OK_NEXT = {
     "PLANNED": {"PENDING", "HELD", "CANCELLED"},
     "PENDING": {"CLAIMABLE", "HELD", "FROZEN", "CANCELLED", "INVALIDATED"},
@@ -566,6 +587,18 @@ def selftest():
     ok += expect_fail(mint, "T-PH", dict(base, instance_id="p3", resolve={"unit file": "u.json", "video config": os.path.join(d, "v.json")}))  # wake2308 case-twin of P3 refused
     mint("T-PH", dict(base, instance_id="P3-R2", resolve={"unit file": "u.json", "video config": os.path.join(d, "v.json")}))
     assert os.path.exists(inst_path("P3-R2")); ok += 1                                                       # real new round suffix still mints
+    # cwd trap (queueR139): from plans/ the defaults vanish; ensure_root chdirs
+    # to the script jobs root, and refuses exit 2 when no root exists anywhere.
+    fake = os.path.join(d, "fakeroot")
+    os.makedirs(os.path.join(fake, "plans", "job_types")); os.makedirs(os.path.join(fake, "plans", "job_instances"))
+    _t, _i, _cwd = TYPES, INST, os.getcwd()
+    TYPES, INST = "plans/job_types", "plans/job_instances"
+    os.chdir(os.path.join(fake, "plans"))
+    assert ensure_root(candidate=fake) == fake and os.getcwd() == fake; ok += 1
+    os.chdir(os.path.join(fake, "plans"))
+    try: ensure_root(candidate=os.path.join(d, "nope")); raise AssertionError("no root must refuse")
+    except SystemExit as e: assert e.code == 2; ok += 1
+    os.chdir(_cwd); TYPES, INST = _t, _i
     ok += quoting_selftest(d, base)
     # SCENE-FILL r4 / UNIT-AUDIO-FEEL r6: duplicate JSON/YAML, bool diff
     json.dump({"beats": [{"text": "b", "audio": 1}]}, open(os.path.join(bd, "u.json"), "w"))
@@ -696,6 +729,10 @@ def main():
                    help="comma list: each type must have a DONE/LANDED/CONDENSED child (Noema UNIT-PDF r1)")
     s.add_parser("selftest")
     a = ap.parse_args()
+    if a.cmd != "selftest":
+        for _k in ("fill", "output", "before_dir", "after_dir"):  # keep caller-relative paths valid across the chdir
+            if getattr(a, _k, None): setattr(a, _k, os.path.abspath(getattr(a, _k)))
+        ensure_root()
     if a.cmd == "mint": print(mint(a.type, json.load(open(a.fill))))
     elif a.cmd == "readiness": print("\n".join(readiness()) or "none unlocked")
     elif a.cmd == "list":

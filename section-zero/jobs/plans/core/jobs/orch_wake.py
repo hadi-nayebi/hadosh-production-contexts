@@ -16,6 +16,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--lanes", required=True); ap.add_argument("--throughput")
     ap.add_argument("--high", type=float, default=120); ap.add_argument("--low", type=float, default=30); a = ap.parse_args()
     lanes = a.lanes.split(","); thr = json.load(open(a.throughput)) if a.throughput and os.path.exists(a.throughput) else {}
+    jobs.ensure_root()  # queueR139 cwd trap: empty queues from plans/ were silent
     killed = jobs.kill_scan(); jobs.readiness(); now = jobs.now()
     q = {l: 0.0 for l in lanes}; exc = {"KILLED": [], "ESCALATED": [], "REJECTED": [], "HELD>2h": [], "SUBMITTED": []}
     for _, fm, _ in jobs.all_inst():

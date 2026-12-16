@@ -42,6 +42,7 @@ def main():
     ap.add_argument("--tags"); ap.add_argument("--claim", action="store_true")
     ap.add_argument("--side", help="only pick instances minted for this side (ravi|noema); 2340 Ravi lane picked Noema instance")
     ap.add_argument("--top", type=int, default=0, help="also list the next N candidates with a history flag (Hadi 23:34)"); a = ap.parse_args()
+    jobs.ensure_root()  # queueR139 cwd trap: never seal picked-none from plans/
     killed = jobs.kill_scan(); unlocked = jobs.readiness()
     mine = [(fm["instance_id"], fm["lifecycle"]) for _, fm, _ in jobs.all_inst()
             if fm.get("lifecycle") in ("CLAIMED", "RUNNING", "BLOCKED") and (fm.get("claimed_by") or "").startswith(a.lane)]
