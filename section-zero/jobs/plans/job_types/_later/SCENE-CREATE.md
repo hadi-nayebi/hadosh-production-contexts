@@ -9,3 +9,7 @@ Format: `- [L×I=score] class · why · source` then the finding text.
 
 - [L2×I3=6] other contract/wording · real but narrow; caught when the job runs · _plan_jobs/HARDENING.archive-20261215-1835.md#L7
   > SCENE-CREATE v5 — Start section still says 'or the source records the void decision' while context says 'No recorded-void branch'; drop the void clause from Start (ravi-rev-2, 2026-12-15 19:55)
+- [L3xI2=6] edge domain · background domain stops at create; fill accepts banana background · SCENE-CREATE-ravi-r7 problem 5, owner resp7 minor
+  > Fix belongs to UNIT-FILL-PDF v7 bump + visual-schema decision (background {pointer,visible}); SCENE-CREATE v7 create-side void already refuses banana exit 1.
+- [L2xI2=4] edge domain · setting has no domain registry to check against; mint token only · SCENE-CREATE-ravi-r7 problem 4 setting half, owner resp7
+  > Park until a setting registry exists in standards; state half fixed in v7 (empty|provisional in check).

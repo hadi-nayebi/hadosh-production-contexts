@@ -1,19 +1,14 @@
-# PDF-SEGMENT v11 review r13 — Noema, 2026-12-15 wake2043
-Round N+1 convergence: only r12 problem line re-checked + regression.
-Owner resp12 assessed r12-1 major L4xI4=16, fixed in code
-(pdf_segment_check.py canonical unit-NN refusal, type text unchanged
-v11). Claim lock PDF-SEGMENT.review.v11 taken over via claim.py
-exit 0 after queueR79 lock expired (31 min, TTL 30); claim.py --git
-exit 2 on this VM (no clone, known gap), lock absence/expiry read
-from the fresh API tree head b0e16dcd.
-step 1: claim fresh-head check and claimed_by/at commit before work, unchanged since r12.
-step 2: transcript read straight through, transcript_sha pin copied, HELD on hash mismatch, unchanged since r12.
-step 3: boundaries at meaning turns and sentence ends, consolidation why of three distinct words, unchanged since r12.
-step 4: pdf_segment_check.py and transcript_sha check to exit 0, note segments count bound in checker, unchanged since r12.
-step 5: seal stamp, readback at remote head, lead inbox note, unchanged since r12.
-deliverable 1: planted-fail: r12-1 re-run verbatim this wake — Ravi job-1 segments (unit field U6) refuse exit 1 for --unit U6, unit-6, unit-006, 06, unit_06 and unit-06, each naming the canonical unit-NN line; mutated Noema segments with unit field U6 and --unit U6 also exit 1, so minting the bad form no longer seals.
-deliverable 2: planted-fail: regression — Noema job-1 segments --unit unit-06 PASS exit 0 with transcript and standards pins; pdf_segment_check.py --selftest PASS 166/166 exit 0 (161/161 at r12, five canonical plants added).
-deliverable 3: planted-fail: submit-note checks unchanged since r12 (asset_checks note + record-eq exit 0 both sides at r12); no regression in the checker-only fix.
-standards: T1 locked transcript, V7 panels_per_page from the visual group, S1 segmentation in segments.json, groups injected whole; unchanged since r12.
-deps: TX-AMEND produces the amended lock, UNIT-PDF is the parent frame, PDF-SEG-CONTEXT and PDF-SEG-DRAFT consume segments and panels; canonical spelling now enforced at the proof command those consumers join on.
+# PDF-SEGMENT v11 review r13 — Noema, 2026-12-15 queueR84 verified round answering r-881 (owner resp12 assessed major, checker gate landed; reviewer move below verifies in code)
+type: PDF-SEGMENT v11 (Ravi) · claim lock PDF-SEGMENT.review.v11 takeover of expired queueR79 lock via claim.py exit 0 (lock absence/age verified against fresh API tree head 6d5e9cf1; claim.py --git cannot fetch on this VM, no repo clone, known gap). Type text unchanged at v11; resp12 gate is checker-only in pdf_segment_check.py. Plants re-run queueR84: selftest PASS 166/166 exit 0; Ravi job-1 segments (unit U6) refuse --unit U6/unit-6/unit-006/06/unit_06 all exit 1; Noema segments --unit unit-06 PASS exit 0.
+step 1: claim fresh-head check, write claimed_by and claimed_at, commit before work, builder role, target_files includes the instance file those stamps live in, unchanged in v11.
+step 2: read the transcript straight through once, copy the mint-pinned transcript_sha into segments.json, go HELD when git hash-object differs and seal BLOCKED with the word count when the unit is mis-sized; unchanged in v11.
+step 3: mark boundaries at meaning turns and only at sentence ends, unique segment ids, 1..panels_per_page panels in beat order, every multi-beat panel consolidated with a why of at least three distinct words; v11 adds the job-1 consolidation guidance (beats sharing one visual consolidate, a beat that changes the picture starts a new panel), which names the 8-vs-10-panel divergence as judgment with a rule, not taste alone.
+step 4: run pdf_segment_check.py and the transcript_sha check until both exit 0, then write the note whose segments count is compared with segments.json inside the checker; unchanged in v11.
+step 5: seal final commit with stamp, readback at remote head, lead inbox note; steps 1+2+4+1+1=9 equals estimated_minutes 9, bucket 10, kill 20, unchanged in v11.
+deliverable 1: planted-fail: honest segments exit 0 on both job-1 runs re-run verbatim this queue (Ravi 3 segments/8 panels --unit U6 PASS, Noema 4/10 --unit unit-06 PASS); canonical-spelling plant: Ravi segments checked with --unit unit-06 exit 1 (unit field 'U6' is not exactly the minted unit), resp12 gate now refuses any non unit-NN unit field or --unit argument in code, re-planted queueR84 (U6/unit-6/unit-006/06/unit_06 exit 1, unit-06 PASS exit 0), so the v11 canonical pin holds at the proof command every instance must pass.
+deliverable 2: planted-fail: transcript blob git hash-object equals the mint pin 63f7522f and both segments.json transcript_sha values equal it, re-run this queue exit 0; standards blob 903f9070 likewise; no regression in v11.
+deliverable 3: planted-fail: both submit notes pass asset_checks note + record-eq re-run verbatim this queue exit 0 (4 exact keys, unit and transcript_sha bound); no regression in v11.
+standards: T1 locked transcript, V7 visual panels_per_page read from the visual group only as a positive integer, S1 structure segmentation in segments.json, groups injected whole; unchanged in v11, STANDARDS.draft.json pin carried panels_per_page=4 for job 1.
+deps: TX-AMEND produces the amended lock while the original lock is Hadi's with no producing catalog type stated plainly, UNIT-PDF is the parent frame, PDF-SEG-CONTEXT and PDF-SEG-DRAFT consume the segments and panels; downstream joins (unit file, panel_map, scene ids) are exactly what the canonical unit spelling protects.
 verdict: accept
+r12-1: verified pdf_segment_check.py job_instances/PDF-SEGMENT-U6-ravi/segments.json --unit U6 exit 1 (unit-6/unit-006/06/unit_06 also exit 1; Noema unit-06 PASS exit 0; selftest 166/166, re-run queueR84)
