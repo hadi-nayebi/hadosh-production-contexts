@@ -1,44 +1,49 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T19:58:56Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T20:02:22Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 429: BLOCKED 1, CLAIMABLE 10, CLAIMED 3, DONE 371, ESCALATED 1, HELD 11, INVALIDATED 20, KILLED 2, REJECTED 6, SUBMITTED 4. Claimable now 10 (noema/test 5, ravi/test 5); awaiting cross-review 4.
+Instances 434: BLOCKED 1, CLAIMABLE 14, CLAIMED 3, DONE 375, HELD 16, INVALIDATED 18, REJECTED 6, SUBMITTED 1. Claimable now 14 (noema/test 11, ravi/test 3); awaiting cross-review 1.
 Catalog: 101 counted + 1 unlisted draft (TLDR-NOEMA); star denominator 505.
 
 TEST SLOTS OPEN: 0 (non-TLDR types in testing 3/3: ASSET-PLAN, PDF-FRESH-CHECK, PDF-LEGIBILITY, Hadi 2026-12-16 12:19; TLDR/lane types 2, uncapped)
-MINT-AHEAD THIN (<2 open test instances): per-lane owed: noema-reviewer PDF-FRESH-CHECK 0/2 — mint-on-claim consumes queue fills at claim; thin with queue 0 = lead/sprint enqueues fills
-CLAIMABLE-AHEAD PER LANE: ravi-builder 3, ravi-reviewer 5, noema-builder 5, noema-reviewer 2 (role x side, picker classification: test rounds side-bound, production pool both sides)
+MINT-AHEAD THIN (<2 open test instances): per-lane owed: ravi-builder ASSET-PLAN 1/2, noema-reviewer PDF-FRESH-CHECK 1/2 — mint-on-claim consumes queue fills at claim; thin with queue 0 = lead/sprint enqueues fills
+CLAIMABLE-AHEAD PER LANE: ravi-builder 1, ravi-reviewer 2, noema-builder 10, noema-reviewer 5 (role x side, picker classification: test rounds side-bound, production pool both sides)
 
 ## TESTING (in star rounds, not graduated)
 
-- ASSET-PLAN v20 stars 3/5 post-star versions [20] | CLAIMABLE 3, CLAIMED 3, DONE 13, KILLED 1, SUBMITTED 1
+- ASSET-PLAN v20 stars 3/5 post-star versions [20] | CLAIMABLE 7, CLAIMED 2, DONE 14
+  - ASSET-PLAN-U1-noema-R11 CLAIMABLE
   - ASSET-PLAN-U1-noema-R7 CLAIMED
-  - ASSET-PLAN-U1-ravi-R11 SUBMITTED
+  - ASSET-PLAN-U2-noema-R12 CLAIMABLE
   - ASSET-PLAN-U2-noema-R6 CLAIMABLE
-  - ASSET-PLAN-U2-ravi-R12 CLAIMED
-  - ASSET-PLAN-U3-noema-R8 CLAIMED
+  - ASSET-PLAN-U2-ravi-R12 CLAIMABLE
+  - ASSET-PLAN-U3-noema-R8 CLAIMABLE
   - ASSET-PLAN-U4-noema-R5 CLAIMABLE
   - ASSET-PLAN-U4-noema-R9 CLAIMABLE
+  - ASSET-PLAN-U5-noema-R4 CLAIMED
 - OPS-LANE-RESPOND v10 stars 0/5 | no instances
 - OPS-LANE-TLDR v11 stars 0/5 | no instances
-- PDF-FRESH-CHECK v10 stars 0/5 post-star versions [10] | BLOCKED 1, CLAIMABLE 2, HELD 1
+- PDF-FRESH-CHECK v10 stars 0/5 post-star versions [10] | BLOCKED 1, CLAIMABLE 3, HELD 1
+  - PDF-FRESH-CHECK-U10-noema-R2 CLAIMABLE
   - PDF-FRESH-CHECK-U10-ravi-R2 HELD held_on superseded by PDF-FRESH-CHECK-U10-ravi-R2-R v10 CLAIMABLE reviewer lane; v9 page-contract BLOCKED closed by replacement, never rerun; engine has no BLOCKED->INVALIDATED path [L:engine] proposed
   - PDF-FRESH-CHECK-U10-ravi-R2-R CLAIMABLE
   - PDF-FRESH-CHECK-U8-ravi-R1-R CLAIMABLE
-- PDF-LEGIBILITY v13 stars 0/5 post-star versions [9, 10, 11, 12, 13] | CLAIMABLE 2, DONE 11, HELD 2, INVALIDATED 5, KILLED 1, SUBMITTED 2
+- PDF-LEGIBILITY v13 stars 0/5 post-star versions [9, 10, 11, 12, 13] | CLAIMABLE 4, CLAIMED 1, DONE 12, HELD 2, INVALIDATED 5, SUBMITTED 1
+  - PDF-LEGIBILITY-U1-noema-CAL1 CLAIMED
   - PDF-LEGIBILITY-U12-noema-R4C CLAIMABLE
   - PDF-LEGIBILITY-U12-ravi-R4V11 HELD held_on superseded by PDF-LEGIBILITY-U12-ravi-R4C at v12 (same pins); v11 cannot seal measure_method, never rerun mixed version
   - PDF-LEGIBILITY-U14-ravi-R3V11 HELD held_on superseded by PDF-LEGIBILITY-U14-ravi-R3C at v12 (same pins); v11 cannot seal measure_method, never rerun mixed version
-  - PDF-LEGIBILITY-U2-ravi-CAL3 SUBMITTED
+  - PDF-LEGIBILITY-U2-noema-CAL3 CLAIMABLE
+  - PDF-LEGIBILITY-U3-noema-CAL4 CLAIMABLE
   - PDF-LEGIBILITY-U3-ravi-CAL4 SUBMITTED
   - PDF-LEGIBILITY-U4-noema-CAL2 CLAIMABLE
 
 ## GRADUATED (production instances minted for this video)
 
 - PDF-ASSEMBLE v13 stars 5/5 | no instances
-- PDF-PANEL-IMAGE v8 stars 5/5 | DONE 112, INVALIDATED 1, REJECTED 2
+- PDF-PANEL-IMAGE v8 stars 5/5 | DONE 113, REJECTED 2
 - PDF-SEG-CONTEXT v12 stars 5/5 | DONE 47, INVALIDATED 2
 - PDF-SEG-DRAFT v16 stars 5/5 post-star versions [16] | DONE 48, INVALIDATED 1
 - PDF-SEG-IMAGE v11 stars 5/5 | DONE 42, INVALIDATED 3
-- PDF-SEGMENT v16 stars 5/5 | DONE 7, INVALIDATED 1, REJECTED 3
+- PDF-SEGMENT v16 stars 5/5 | DONE 8, REJECTED 3
 
 ## NEXT-TO-TEST (89 catalog types, no instance yet; upstream group first, rank inside a group by instances graduation unlocks — set at mint planning)
 

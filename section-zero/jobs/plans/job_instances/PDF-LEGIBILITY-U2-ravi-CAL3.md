@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U2-ravi-CAL3
 type_version: 13
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY anchor calibration unit-02 at v13 (C172/D31 calibration, r-1079; mint-ahead 1441 builder lane CLAIMABLE 0): measure smallest hand-lettered balloon cap height per page on the Hadi-approved
   anchor PDF, measure_method render-cap-height, lettering_font raster-hand-lettered; expected verdict PASS recorded at mint; min_caption_px 36 raw 1080p, source STANDARDS.draft.json V22 label_min_px proposed
@@ -219,8 +219,17 @@ history:
 - 2026-12-16T19:49:31+00:00 CLAIMABLE->CLAIMED by TestB-1446
 - 2026-12-16T19:52:07+00:00 CLAIMED->RUNNING
 - 2026-12-16T19:52:07+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/checklist.json
+- 2026-12-16T20:02:20+00:00 SUBMITTED->IN_REVIEW by noema-queueR289
+- 2026-12-16T20:02:20+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T20:09:31+00:00'
 seal_output: /home/hatch/workspace/section-zero/polish/checklist.json
+reviewed_at: '2026-12-16T20:02:20+00:00'
+review_wait_minutes: 10.2
+review:
+  by: noema-queueR289
+  verdict: 'yes'
+  evidence: checks verbatim 5/6 exit 0 locally, render_set 16/16 in tree widths sampled 400; sample 5 claims 0 wrong (16 panels fail V22, caption_px 5@400 normalised 13.5 vs proposed min 36, 11 null, render-cap-height)
+  at: '2026-12-16T20:02:20+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

@@ -58,7 +58,7 @@ OK_NEXT = {
     "CLAIMABLE": {"CLAIMED", "HELD", "FROZEN", "CANCELLED", "INVALIDATED"},
     "CLAIMED": {"RUNNING", "BLOCKED", "SUBMITTED", "KILLED", "CANCELLED", "INVALIDATED"},
     "RUNNING": {"BLOCKED", "SUBMITTED", "KILLED", "CANCELLED", "FAILED", "INVALIDATED"},
-    "BLOCKED": {"HELD", "RUNNING"},
+    "BLOCKED": {"HELD", "RUNNING", "INVALIDATED"},  # queueR289 r-1132: superseded BLOCKED row needs a close path; batch_gate already allowed it
     "SUBMITTED": {"SEALED", "IN_REVIEW", "RUNNING", "FAILED", "INVALIDATED"},
     "SEALED": {"IN_REVIEW"},
     "IN_REVIEW": {"DONE", "REJECTED", "INVALIDATED"},
@@ -1099,6 +1099,8 @@ def selftest():
     e2 = mint("T-FILL", {"instance_id": "E2", "objective": "e", "source": [{"path": os.path.join(d, "src", "t.md")}], "target_files": ["w.json"], "target_paths": ["/y"], "depends_on_instances": ["E1"], "scope": {"unit": "u4"}})
     e3 = mint("T-FILL", {"instance_id": "E3", "objective": "e", "source": [{"path": os.path.join(d, "src", "t.md")}], "target_files": ["w.json"], "target_paths": ["/z"], "depends_on_instances": ["E2"], "scope": {"unit": "u5"}})
     assert sorted(invalidate("E1", "transcript amended")) == ["E1", "E2", "E3"]; ok += 1           # transitive invalidation
+    _p, _fm, _b = inst_path("BLK1"), *read(inst_path("BLK1")); _fm["lifecycle"] = "BLOCKED"; write(_p, _fm, _b)
+    assert invalidate("BLK1", "superseded by remint") == ["BLK1"] and read(inst_path("BLK1"))[0]["lifecycle"] == "INVALIDATED"; ok += 1  # queueR289 BLOCKED close path
     h1 = mint("T-FILL", {"instance_id": "H1", "objective": "h", "source": [{"path": "/nope/missing"}], "target_files": ["q.json"], "target_paths": ["/a"], "scope": {"unit": "u6"}})
     h2 = mint("T-FILL", {"instance_id": "H2", "objective": "h", "source": [{"path": os.path.join(d, "src", "t.md")}], "target_files": ["q.json"], "target_paths": ["/b"], "depends_on_instances": ["H1"], "scope": {"unit": "u7"}})
     readiness("/"); readiness("/"); readiness("/")
