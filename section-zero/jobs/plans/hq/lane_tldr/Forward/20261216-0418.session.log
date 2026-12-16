@@ -1,0 +1,13 @@
+session_id: forward-0418-worker
+RUN sync muse/sz-jobs head 5c7d0f3b1992b56155e54587d38c0a89c86b43b2 changed-only fetch 13 exit 0, all five sync-set files present
+RUN read OPS-LANE-TLDR v10, OPS-LANE-RESPOND v9, lanes.noema.yaml Forward=builder max_claimed 1 exit 0
+RUN read previous Forward 0415 TLDR (no resp yet, one wake unanswered) and 0409 resp exit 0
+DECIDE previous resp missing one wake only, not more than one, so claiming allowed
+RUN lane_wake.py --lane Forward --worker Forward-0418 --side noema --claim exit 0 claimed PDF-SEG-IMAGE-U9S1-noema-R3 kill 2026-12-16T09:39:41+00:00, picker WARN ravi twin U8S1-R2 duplicate-key unreadable
+RUN read HISTORY 2 lines, instance, draft.json, U8S1-noema-R2, U7S1-ravi-R1-R, TestB 0407 TLDR/resp/log, _later/PDF-SEG-IMAGE.md exit 0
+DECIDE skill_sha f563cd7b pinned at claim (U7 R1 rejected skill-less, not repeated); lettering verbatim bold-only; axis_labels exact all empty; silent none
+RUN generate pages.json P1-P4 one page, 6 balloons, panel_images prompt/image sha asserted against provenance exit 0
+RUN write submit note exit 0
+RUN instance deliverable checks verbatim panels_placed/page_count/lettering/hq_note exit 0 4/4
+RUN jobs.py seal --output pages.json exit 0 SUBMITTED claimed 2026-12-16T09:19:41+00:00 submitted 2026-12-16T09:20:26+00:00 own 0.8 min skill pin intact
+DECIDE claim and seal land in one commit this wake with TLDR+log; duplicate cross-lane claim risk from 0409 resp named as finding

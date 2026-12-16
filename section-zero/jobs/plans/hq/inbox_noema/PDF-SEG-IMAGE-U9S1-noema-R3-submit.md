@@ -1,0 +1,2 @@
+instance: PDF-SEG-IMAGE-U9S1-noema-R3
+result: SUBMITTED pages.json segment S1 panels P1-P4 on one page (panels_per_page 4), 6 balloons lettered verbatim from PDF-SEG-DRAFT-U9S1-ravi-CONF with bold keyword markup only, axis_labels all empty exactly as draft, silent_panel_ids empty, panel_images sha-bound to canonical ravi panel images and provenance records; balloons never cover picture is reviewer-judged, not machine-checked.

@@ -1,0 +1,95 @@
+{
+  "segment": "S1",
+  "panel_ids": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+  ],
+  "panel_count": 4,
+  "panel_images": [
+    {
+      "panel_id": "P1",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U9S1P1-ravi-R5/P1.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U9S1P1-ravi-R5/P1.provenance.txt",
+      "prompt_sha": "58095fcb1d0c412d2e5cffacd817897192a864a5ea75027412a40b5e03b6fb0c",
+      "image_sha": "b2b2ecbc48f5f79d8094e337e6c29681f1aaf5481d1390d80cc836c2ec2fe2d4"
+    },
+    {
+      "panel_id": "P2",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U9S1P2-ravi-CONF-R/P2.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U9S1P2-ravi-CONF-R/P2.provenance.txt",
+      "prompt_sha": "8cb357ac016a18a80194e3a3496aa3ec64fa561f04f0481df2bbca454ccd4952",
+      "image_sha": "7f4865cd3447be3a51836267449f717c65e5ba66eb6a2db509c59130b421b619"
+    },
+    {
+      "panel_id": "P3",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U9S1P3-ravi-R6/P3.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U9S1P3-ravi-R6/P3.provenance.txt",
+      "prompt_sha": "3ad7a382860ee6eeb900d6c6632cd8fc2905efb3cac32d269dabc13e59ce2020",
+      "image_sha": "0fc7cac7987b096318fa29ff634fe30041ed0b4e70d936da72ca9fd0b36dff68"
+    },
+    {
+      "panel_id": "P4",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U9S1P4-ravi-R7/P4.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U9S1P4-ravi-R7/P4.provenance.txt",
+      "prompt_sha": "0858d9645f6eec5a45674f45ef49c074d638856120fa8ad30f75f9afbe755c7f",
+      "image_sha": "f945468c600cc77270af79dabe9ff9aaf49b1e8bc7329ba85029601cca82e481"
+    }
+  ],
+  "pages": [
+    {
+      "panel_ids": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P1",
+          "lettering": "Let's carry one idea out of English: the one we started with, **boat**."
+        },
+        {
+          "panel_id": "P2",
+          "lettering": "The idea stays the **same**."
+        },
+        {
+          "panel_id": "P2",
+          "lettering": "Only the **language** it travels through changes."
+        },
+        {
+          "panel_id": "P3",
+          "lettering": "**Barco**."
+        },
+        {
+          "panel_id": "P3",
+          "lettering": "**Same idea**, same direction, in **Spanish**."
+        },
+        {
+          "panel_id": "P4",
+          "lettering": "That trip is a **translation**."
+        }
+      ],
+      "axis_labels": [
+        {
+          "panel_id": "P1",
+          "labels": []
+        },
+        {
+          "panel_id": "P2",
+          "labels": []
+        },
+        {
+          "panel_id": "P3",
+          "labels": []
+        },
+        {
+          "panel_id": "P4",
+          "labels": []
+        }
+      ]
+    }
+  ],
+  "silent_panel_ids": []
+}
