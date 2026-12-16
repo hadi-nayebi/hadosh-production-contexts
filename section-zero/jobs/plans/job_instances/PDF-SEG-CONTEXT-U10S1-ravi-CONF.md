@@ -72,7 +72,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U10S1-ravi-CONF
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'PDF-SEG-CONTEXT v12 post-bump confirmation (versions 11/12 after star 5; production skipped by versions_since_last_star): context pack unit-10 S1 B087-B087.4 from DONE PDF-SEGMENT-U10-ravi-PROD,
   same canonical input both sides, skill pinned at claim; ravi side CLAIMABLE lane pick queueR187'
@@ -100,10 +100,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Context-0426
+claimed_at: '2026-12-16T09:26:41+00:00'
+done_at: '2026-12-16T09:27:40+00:00'
+own_minutes: 1.0
 attempts: 0
 writer: Ravi
 reviewer_writer: Noema
@@ -112,7 +112,13 @@ priority: 15
 history:
 - 2026-12-16T09:22:02+00:00 PLANNED->PENDING minted
 - 2026-12-16T09:22:05+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T09:26:41+00:00 CLAIMABLE->CLAIMED by Context-0426
+- 2026-12-16T09:27:40+00:00 CLAIMED->RUNNING
+- 2026-12-16T09:27:40+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-CONTEXT-U10S1-ravi-CONF/context_pack.md
+kill_at: '2026-12-16T09:46:41+00:00'
+skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
+skill_sha: f3229ad058d438069458475f7cd86f74be709f92bc3f9d1b5493740948ad2a51
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-CONTEXT-U10S1-ravi-CONF/context_pack.md
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

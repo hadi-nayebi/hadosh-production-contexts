@@ -1,53 +1,33 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T09:22:33Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T09:34:52Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 113: BLOCKED 3, CLAIMABLE 6, DONE 70, ESCALATED 5, HELD 18, INVALIDATED 5, REJECTED 2, SUBMITTED 4. Claimable now 6 (ravi/production 5, ravi/test 1); awaiting cross-review 4.
-# PIPELINE — testing / graduated / next (generated 2026-12-16T09:24:46Z by core/jobs/pipeline.py; do not hand-edit)
-
-# PIPELINE — testing / graduated / next (generated 2026-12-16T09:24:46Z by core/jobs/pipeline.py; do not hand-edit)
-
-# PIPELINE — testing / graduated / next (generated 2026-12-16T09:24:46Z by core/jobs/pipeline.py; do not hand-edit)
-
-# PIPELINE — testing / graduated / next (generated 2026-12-16T09:24:46Z by core/jobs/pipeline.py; do not hand-edit)
-
-Instances 102: BLOCKED 2, CLAIMABLE 9, DONE 63, ESCALATED 5, HELD 10, INVALIDATED 5, REJECTED 3, SUBMITTED 5. Claimable now 9 (noema/production 1, noema/test 1, ravi/production 4, ravi/test 3); awaiting cross-review 5.
-# PIPELINE — testing / graduated / next (generated 2026-12-16T09:29:19Z by core/jobs/pipeline.py; do not hand-edit)
-
-Instances 102: CLAIMABLE 10, DONE 63, ESCALATED 5, HELD 10, INVALIDATED 5, REJECTED 3, SUBMITTED 6. Claimable now 10 (noema/production 1, ravi/production 6, ravi/test 3); awaiting cross-review 6.
+Instances 120: BLOCKED 1, CLAIMABLE 4, DONE 74, ESCALATED 5, HELD 18, INVALIDATED 8, REJECTED 3, SUBMITTED 7. Claimable now 4 (ravi/production 4); awaiting cross-review 7.
 
 ## TESTING (in star rounds, not graduated)
 
 - OPS-LANE-RESPOND v9 stars 0/5 | no instances
 - OPS-LANE-TLDR v10 stars 0/5 | no instances
-- PDF-SEG-IMAGE v10 stars 1/5 | CLAIMABLE 1, DONE 3, REJECTED 1, SUBMITTED 2
+- PDF-SEG-IMAGE v10 stars 1/5 | DONE 4, REJECTED 1, SUBMITTED 2
   - PDF-SEG-IMAGE-U8S1-ravi-R2 SUBMITTED
-- PDF-SEG-IMAGE v10 stars 1/5 | CLAIMABLE 2, DONE 2, REJECTED 1, SUBMITTED 2
-  - PDF-SEG-IMAGE-U8S1-noema-R2 SUBMITTED
-  - PDF-SEG-IMAGE-U8S1-ravi-R2 CLAIMABLE
-  - PDF-SEG-IMAGE-U9S1-noema-R3 SUBMITTED
-  - PDF-SEG-IMAGE-U9S1-ravi-R3 CLAIMABLE
+  - PDF-SEG-IMAGE-U9S1-ravi-R3 SUBMITTED
 
 ## GRADUATED (production instances minted for this video)
 
-- PDF-PANEL-IMAGE v8 stars 5/5 | no instances
-- PDF-SEG-CONTEXT v12 stars 5/5 post-star versions [11, 12] | CLAIMABLE 5, ESCALATED 2, HELD 5
-  - PDF-SEG-CONTEXT-U10S1-ravi-PROD CLAIMABLE
-  - PDF-SEG-CONTEXT-U10S2-ravi-PROD HELD held_on PDF-SEG-CONTEXT-U10S1-ravi-PROD
+- PDF-PANEL-IMAGE v8 stars 5/5 | DONE 1, SUBMITTED 1
+  - PDF-PANEL-IMAGE-U6S1P2-ravi-PROD SUBMITTED
+- PDF-SEG-CONTEXT v12 stars 5/5 post-star versions [12] | CLAIMABLE 4, ESCALATED 2, HELD 5, INVALIDATED 2
+  - PDF-SEG-CONTEXT-U10S2-ravi-PROD-R HELD held_on PDF-SEG-CONTEXT-U10S1-ravi-CONF
   - PDF-SEG-CONTEXT-U11S1-ravi-PROD CLAIMABLE
   - PDF-SEG-CONTEXT-U11S2-ravi-PROD HELD held_on PDF-SEG-CONTEXT-U11S1-ravi-PROD
   - PDF-SEG-CONTEXT-U6S1-ravi-PROD CLAIMABLE
   - PDF-SEG-CONTEXT-U6S2-ravi-PROD HELD held_on PDF-SEG-CONTEXT-U6S1-ravi-PROD
   - PDF-SEG-CONTEXT-U8S1-ravi-PROD CLAIMABLE
   - PDF-SEG-CONTEXT-U8S2-ravi-PROD HELD held_on PDF-SEG-CONTEXT-U8S1-ravi-PROD
-- PDF-PANEL-IMAGE v8 stars 5/5 | CLAIMABLE 2
-  - PDF-PANEL-IMAGE-U6S1P2-noema-PROD CLAIMABLE
-  - PDF-PANEL-IMAGE-U6S1P2-ravi-PROD CLAIMABLE
-- PDF-SEG-CONTEXT v12 stars 5/5 post-star versions [11, 12] | CLAIMABLE 1, ESCALATED 2, HELD 1
   - PDF-SEG-CONTEXT-U9S2-ravi-PROD CLAIMABLE
   - PDF-SEG-CONTEXT-U9S3-ravi-PROD HELD held_on PDF-SEG-CONTEXT-U9S2-ravi-PROD
   - PDF-SEG-CONTEXT-U9S4-ravi-PROD ESCALATED held_on PDF-SEG-CONTEXT-U9S3-ravi-PROD
   - PDF-SEG-CONTEXT-U9S5-ravi-PROD ESCALATED held_on PDF-SEG-CONTEXT-U9S4-ravi-PROD
-- PDF-SEG-DRAFT v14 stars 5/5 | ESCALATED 3, HELD 5
-  - PDF-SEG-DRAFT-U10S1-ravi-PROD HELD held_on PDF-SEG-CONTEXT-U10S1-ravi-PROD,plans/job_instances/PDF-SEG-CONTEXT-U10S1-ravi-PROD/context_pack.md
+- PDF-SEG-DRAFT v14 stars 5/5 | ESCALATED 3, HELD 5, INVALIDATED 1
+  - PDF-SEG-DRAFT-U10S1-ravi-PROD-R HELD held_on PDF-SEG-CONTEXT-U10S1-ravi-CONF
   - PDF-SEG-DRAFT-U11S1-ravi-PROD HELD held_on PDF-SEG-CONTEXT-U11S1-ravi-PROD,plans/job_instances/PDF-SEG-CONTEXT-U11S1-ravi-PROD/context_pack.md
   - PDF-SEG-DRAFT-U6S1-ravi-PROD HELD held_on PDF-SEG-CONTEXT-U6S1-ravi-PROD,plans/job_instances/PDF-SEG-CONTEXT-U6S1-ravi-PROD/context_pack.md
   - PDF-SEG-DRAFT-U8S1-ravi-PROD HELD held_on PDF-SEG-CONTEXT-U8S1-ravi-PROD,plans/job_instances/PDF-SEG-CONTEXT-U8S1-ravi-PROD/context_pack.md
@@ -55,18 +35,10 @@ Instances 102: CLAIMABLE 10, DONE 63, ESCALATED 5, HELD 10, INVALIDATED 5, REJEC
   - PDF-SEG-DRAFT-U9S3-ravi-PROD ESCALATED held_on PDF-SEG-CONTEXT-U9S3-ravi-PROD,plans/job_instances/PDF-SEG-CONTEXT-U9S3-ravi-PROD/context_pack.md
   - PDF-SEG-DRAFT-U9S4-ravi-PROD ESCALATED held_on PDF-SEG-CONTEXT-U9S4-ravi-PROD,plans/job_instances/PDF-SEG-CONTEXT-U9S4-ravi-PROD/context_pack.md
   - PDF-SEG-DRAFT-U9S5-ravi-PROD ESCALATED held_on PDF-SEG-CONTEXT-U9S5-ravi-PROD,plans/job_instances/PDF-SEG-CONTEXT-U9S5-ravi-PROD/context_pack.md
-- PDF-SEGMENT v16 stars 5/5 | BLOCKED 3, DONE 4, REJECTED 1, SUBMITTED 2
-  - PDF-SEGMENT-U10-noema-PROD SUBMITTED
-  - PDF-SEGMENT-U7-ravi-PROD-R SUBMITTED
-- PDF-SEGMENT v16 stars 5/5 | BLOCKED 2, CLAIMABLE 2, DONE 4, REJECTED 2, SUBMITTED 1
-  - PDF-SEGMENT-U10-noema-PROD SUBMITTED
-  - PDF-SEGMENT-U13-ravi-PROD CLAIMABLE
-- PDF-SEGMENT v16 stars 5/5 | CLAIMABLE 4, DONE 4, REJECTED 2, SUBMITTED 1
-  - PDF-SEGMENT-U10-noema-PROD SUBMITTED
-  - PDF-SEGMENT-U12-ravi-PROD CLAIMABLE
-  - PDF-SEGMENT-U13-ravi-PROD CLAIMABLE
-  - PDF-SEGMENT-U14-ravi-PROD CLAIMABLE
-  - PDF-SEGMENT-U7-ravi-PROD-R-R CLAIMABLE
+- PDF-SEGMENT v16 stars 5/5 | BLOCKED 1, DONE 5, REJECTED 2, SUBMITTED 3
+  - PDF-SEGMENT-U12-ravi-PROD SUBMITTED
+  - PDF-SEGMENT-U14-ravi-PROD SUBMITTED
+  - PDF-SEGMENT-U7-ravi-PROD-R-R SUBMITTED
 
 ## NEXT-TO-TEST (94 catalog types, no instance yet; upstream group first, rank inside a group by instances graduation unlocks — set at mint planning)
 

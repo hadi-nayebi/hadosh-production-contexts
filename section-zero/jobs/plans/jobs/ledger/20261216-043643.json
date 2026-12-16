@@ -1,0 +1,139 @@
+[
+ {
+  "job_id": "TLDR-0426",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0426-resp.session.log",
+   "hq/lane_tldr/Context/20261216-0426.session.log",
+   "hq/lane_tldr/TestB/20261216-0422-resp.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U10S1-ravi-CONF.md",
+   "job_instances/PDF-SEG-CONTEXT-U10S1-ravi-CONF/context_pack.md",
+   "jobs/ctx/TLDR-0426.md"
+  ],
+  "deletes": [],
+  "lines_added": 86,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 0422 accept U9 page",
+   "catalog/done: Context 0426 PDF-SEG-CONTEXT-U10S1-ravi-CONF"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0426 accept, findings routed",
+  "enqueued_at": 1797413187.4278162
+ },
+ {
+  "job_id": "TLDR-0434b",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0434.md",
+   "hq/lane_tldr/TestB/20261216-0434.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB 0434 picked none exit4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0434 picked none exit4",
+  "enqueued_at": 1797413737.3397126
+ },
+ {
+  "job_id": "TLDR-0432a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-987.lock",
+   "hq/inbox_ravi/r-987.md",
+   "job_instances/PDF-PANEL-IMAGE-U6S1P2-noema-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U10S1-noema-CONF.md",
+   "job_instances/PDF-SEGMENT-U13-ravi-PROD.md",
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 760,
+  "lines_removed": 267,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "stamp CONTEXT U10S1 noema CONF + PANEL U6S1P2 noema PROD DONE, release SEGMENT U13 CLAIMABLE, regen PIPELINE+star ledger, r-987 answering n-2080/n-2081",
+  "enqueued_at": 1797413740.6207952
+ },
+ {
+  "job_id": "TLDR-P0435",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-0435.md",
+   "hq/lane_tldr/Production/20261216-0435.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0435 MINIMAL picked none starved",
+  "enqueued_at": 1797413757.6579003
+ },
+ {
+  "job_id": "TLDR-0436",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0434-resp.md",
+   "hq/lane_tldr/TestB/20261216-0434-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0434 picked none",
+  "enqueued_at": 1797413761.3175702
+ },
+ {
+  "job_id": "TLDR-0435",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEGMENT-U13-ravi-PROD-submit.md",
+   "hq/lane_tldr/Context/20261216-0435.md",
+   "hq/lane_tldr/Context/20261216-0435.session.log",
+   "job_instances/PDF-SEGMENT-U13-ravi-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0435 PDF-SEGMENT-U13 SUBMITTED",
+  "enqueued_at": 1797413770.2949023
+ },
+ {
+  "job_id": "SWEEP-0436",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0432-resp.md",
+   "hq/lane_tldr/Context/20261216-0432.md",
+   "hq/team_ravi/context-20261216-0434__context__0434.md",
+   "hq/team_ravi/testb-20261216-0433__testb__0433.md"
+  ],
+  "deletes": [],
+  "lines_added": 54,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]

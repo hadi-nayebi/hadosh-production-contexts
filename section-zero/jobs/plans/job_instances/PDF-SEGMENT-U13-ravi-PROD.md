@@ -95,9 +95,8 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U13-ravi-PROD
 type_version: 16
-lifecycle: BLOCKED
-held_on: 'step 4 pdf_segment_check exit 1: unit-13 transcript changelog bullets lines 33-36 (- B103 etc) refused as beat-like lines; checker vs pinned transcript conflict, fix is lead-owned (checker scope
-  or TX-AMEND), segments.json written 8 seg/17 panels order-asserted'
+lifecycle: SUBMITTED
+held_on: 'blocker fixed: pdf_segment_check changelog-reference scope fix landed n-2080 (selftest 204/204), unit-13 changelog bullets no longer refuse'
 objective: 'PDF-SEGMENT v16 segment unit-13 locked transcript; production run (Hadi 03:13 D21: graduated type, all remaining instances for this video minted; one run, side-chat agent review, no both-sides
   cross-run); output kept as real draft, not shown to Hadi before Unit 6 stamped'
 source:
@@ -124,13 +123,13 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Production-0414
-claimed_at: '2026-12-16T09:15:14+00:00'
+claimed_by: Context-0435
+claimed_at: '2026-12-16T09:35:29+00:00'
 maker_run: ''
-held_since: '2026-12-16T09:16:24+00:00'
+held_since: '2026-12-16T09:35:09+00:00'
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T09:35:56+00:00'
+own_minutes: 0.5
 attempts: 0
 side: ravi
 priority: 57
@@ -146,11 +145,17 @@ history:
 - 2026-12-16T09:15:14+00:00 CLAIMABLE->CLAIMED by Production-0414
 - '2026-12-16T09:16:24+00:00 CLAIMED->BLOCKED step 4 pdf_segment_check exit 1: unit-13 transcript changelog bullets lines 33-36 (- B103 etc) refused as beat-like lines; checker vs pinned transcript conflict,
   fix is lead-owned (checker scope or TX-AMEND), segments.json written 8 seg/17 panels order-asserted'
-kill_at: '2026-12-16T09:35:14+00:00'
+- '2026-12-16T09:35:09+00:00 BLOCKED->HELD blocker fixed: pdf_segment_check changelog-reference scope fix landed n-2080 (selftest 204/204), unit-13 changelog bullets no longer refuse'
+- 2026-12-16T09:35:10+00:00 HELD->CLAIMABLE released for lane pick after checker fix; verify segments before rewriting, rerun deliverable checks, seal
+- 2026-12-16T09:35:29+00:00 CLAIMABLE->CLAIMED by Context-0435
+- 2026-12-16T09:35:56+00:00 CLAIMED->RUNNING
+- 2026-12-16T09:35:56+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEGMENT-U13-ravi-PROD/segments.json
+kill_at: '2026-12-16T09:55:29+00:00'
 skill_path: plans/job_types/_skills/PDF-SEGMENT.skill.md
 skill_sha: 83728d3c34e1b79c9d171b994ab261cbe596136991a4c1680613fbbcfaa36d4f
 paused_minutes: 0.0
-held_count: 1
+held_count: 2
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEGMENT-U13-ravi-PROD/segments.json
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments

@@ -1,0 +1,28 @@
+session_id: 0f6b9ab7-7e39-47fc-9825-e5e22389abeb
+04:26:17 step 1 RUN date; ls plans/hq/lane_tldr/Context | tail -20; head plans/job_types/ops/OPS-LANE-TLDR.md
+04:26:17 step 1 EXIT 0 stamp 20261216-0426, prior pair 0423 present, OPS-LANE-TLDR v10 read
+04:26:24 step 2 RUN cat plans/hq/lane_tldr/Context/20261216-0423.md and session log
+04:26:24 step 2 EXIT 0 previous wake paired shape, picked none exit 4
+04:26:32 step 3 RUN env session check; git fetch -q --depth 1500 origin muse/sz-jobs in repo
+04:26:37 step 3 EXIT 0 session id from JARVIS_SESSION_ID, fresh git fetched b9c6d4f56
+04:26:35 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0426 --side ravi --claim
+04:26:46 step 4 EXIT 0 claimed PDF-SEG-CONTEXT-U10S1-ravi-CONF, 5 PROD skipped v12 not graduated v10, WARN unreadable PDF-SEGMENT-U7-ravi-PROD-R-R.md
+04:27:29 step 5 RUN read HISTORY files (6) + instance front matter + segments.json U10 + transcript unit-10
+04:27:29 step 5 EXIT 0 S1 B087-B087.4 panels P1-P5 no consolidations; history: Purpose=1, verbatim no embellishment, carry_in none
+04:27:29 step 6 RUN git ls-tree FETCH_HEAD 3 source paths in repo; cat U9S1 example pack
+04:27:29 step 6 EXIT 0 cite commit b9c6d4f56d81376cccd493416131ae4e21647ef8 blobs equal all 3 source shas; producer PDF-SEGMENT-U10 DONE
+04:27:29 step 7 RUN write context_pack.md (Purpose first, verbatim narration/visual, standards T1 T2 V1 V2 V5 V7) + submit record
+04:27:29 step 7 EXIT 0 context_pack.md 16 claims + submit record written
+04:27:36 step 8 RUN SZ_GIT_ROOT=~/workspace/section-zero/repo deliverable check 1 pdf_checks context + Purpose count
+04:27:36 step 8 EXIT 0 pdf_checks context + Purpose=1 (SZ_GIT_ROOT=repo mirror, --root . not a repo here)
+04:27:36 step 9 RUN deliverable check 2 container_checks note
+04:27:36 step 9 EXIT 0 container_checks note
+04:27:40 step 10 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U10S1-ravi-CONF --output plans/job_instances/PDF-SEG-CONTEXT-U10S1-ravi-CONF/context_pack.md
+04:28:06 step 10 EXIT 0 sealed SUBMITTED own 1.0 min
+04:28:06 DECIDE commit under TLDR-0426 per cron body step 3, submit record at check-named inbox path, queued not landed
+04:28:06 step 11 RUN write TLDR plans/hq/lane_tldr/Context/20261216-0426.md
+04:28:06 step 11 EXIT 0 TLDR written STANDARD
+04:28:06 step 12 RUN OPS-LANE-TLDR v10 deliverable checks on 20261216-0426.md (bound lines once, stamps, commit shape, instance front matter)
+04:28:06 step 12 EXIT 0 TLDR bound lines once, instance SUBMITTED claimed_by Context-0426
+04:28:06 step 13 RUN python3 plans/context/jobcommit.py TLDR-0426 "Context 0426 PDF-SEG-CONTEXT-U10S1-ravi-CONF" --files plans/job_instances/PDF-SEG-CONTEXT-U10S1-ravi-CONF.md plans/job_instances/PDF-SEG-CONTEXT-U10S1-ravi-CONF/context_pack.md plans/hq/inbox_ravi/PDF-SEG-CONTEXT-U10S1-ravi-CONF-submit.md plans/hq/lane_tldr/Context/20261216-0426.md plans/hq/lane_tldr/Context/20261216-0426.session.log --author ravi
+04:28:06 step 13 EXIT 0 jobcommit TLDR-0426 queued

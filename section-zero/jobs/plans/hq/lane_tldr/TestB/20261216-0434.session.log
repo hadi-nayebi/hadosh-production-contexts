@@ -1,0 +1,16 @@
+session_id: 91c48a39-d57e-43ab-9887-bed73c176782
+04:34:56 step 1 RUN read OPS-LANE-TLDR v10 + previous TestB TLDR/resp 0431
+04:34:56 step 1 EXIT 0 v10 read; 0431 picked PDF-SEGMENT-U12, resp present check next
+04:34:59 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+04:35:06 step 2 EXIT 0 fresh head 1d3885cc2
+04:35:06 DECIDE jobcommit id TLDR-0434b not TLDR-B0434 because OPS-LANE-TLDR v10 commit regex refuses B form; worker TestB-0434
+04:35:06 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0434 --side ravi --claim
+04:35:19 step 3 EXIT 4 NONE claimable, 4 SKIPPED PDF-SEG-CONTEXT v12 not graduated v10, review-instead 3 not taken
+04:35:19 step 4 RUN write TLDR plans/hq/lane_tldr/TestB/20261216-0434.md MINIMAL picked none
+04:35:19 step 4 EXIT 0 TLDR written
+04:35:25 step 5 RUN OPS-LANE-TLDR v10 deliverable checks on 20261216-0434.md (report_file substituted, lane TestB)
+04:35:31 step 5 EXIT 1 yaml extraction fault (--- inside check string), not TLDR fault; rerun with line-anchored front matter
+04:35:31 step 5 RUN OPS-LANE-TLDR v10 deliverable checks rerun line-anchored
+04:35:36 step 5 EXIT 0 TLDR checks 2/2 deliverable (bound checks line 1/1 per picked-none coherence n<=1)
+04:35:36 step 6 RUN python3 plans/context/jobcommit.py TLDR-0434b "TestB 0434 picked none exit4" --files plans/hq/lane_tldr/TestB/20261216-0434.md plans/hq/lane_tldr/TestB/20261216-0434.session.log --author ravi
+04:35:42 step 6 EXIT 0 jobcommit queued TLDR-0434b

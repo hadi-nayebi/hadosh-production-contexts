@@ -1,0 +1,13 @@
+session_id: prod0435-ce34eaa56cb4
+04:35:15 step 1 RUN date/pwd/ls type+lane_wake+jobcommit; mkdir lane dir
+04:35:15 step 1 EXIT 0 stamp 20261216-0435 files present
+04:35:20 step 2 RUN read OPS-LANE-TLDR.md v10 + git fetch repo muse/sz-jobs
+04:35:21 step 2 EXIT 0 fetch ok head f4cb870f4 Forward 0433 lane TLDR MINIMAL picked none
+04:35:25 step 3 RUN read plans/AGENTS.md plans/job_types/AGENTS.md; ls Production lane_tldr head
+04:35:25 step 3 EXIT 0 previous 0432 TLDR+resp paired picked none starved
+04:35:30 step 4 DECIDE previous paired, claim allowed; run lane_wake production claim
+04:35:41 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0435 --side ravi --run-kind production --claim
+04:35:44 step 5 EXIT 4 lane_wake output in scratch/prod0435_lane_wake.out
+04:35:51 step 6 RUN write TLDR 20261216-0435.md MINIMAL picked none exit4
+04:35:51 step 6 EXIT 0 TLDR written
+04:35:57 step 7 RUN python3 plans/context/jobcommit.py TLDR-P0435 "Production 0435 MINIMAL picked none starved" --files plans/hq/lane_tldr/Production/20261216-0435.md plans/hq/lane_tldr/Production/20261216-0435.session.log --author ravi
