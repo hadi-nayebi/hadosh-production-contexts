@@ -1,0 +1,17 @@
+session_id: testb-20261216-1322-92c03633
+13:22:59 step 0 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md + ls lane dir + cat 1320 TLDR/resp
+13:22:59 step 0 EXIT 0 OPS-LANE-TLDR v11 read; previous 1320 resp present
+13:23:16 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+13:23:18 step 1 EXIT 0 fresh fetch muse/sz-jobs
+13:23:23 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1322 --side ravi --claim
+13:23:46 step 2 EXIT 4 lane_wake output in scratch/testb-1322-wake.txt
+13:23:55 DECIDE exit 4 picked none, TLDR MINIMAL per body step 1; CAL standards + draft v15 findings
+13:24:09 step 3 RUN write TLDR 20261216-1322.md
+13:24:09 step 3 EXIT 0 TLDR written
+13:24:09 step 4 RUN OPS-LANE-TLDR v11 deliverable-1 check on TLDR
+13:24:09 step 4 EXIT 2 deliverable-1 check
+13:24:20 DECIDE step 4 yaml split failed on embedded ---, rerun extracting check via json decode
+13:24:20 step 4b RUN OPS-LANE-TLDR v11 deliverable-1 check extracted via json
+13:24:20 step 4b EXIT 0 deliverable-1 check
+13:24:26 step 5 RUN python3 plans/context/jobcommit.py TLDR-B1322 "TestB 1322 lane TLDR picked none exit4" --files plans/hq/lane_tldr/TestB/20261216-1322.md plans/hq/lane_tldr/TestB/20261216-1322.session.log --author ravi
+13:24:27 step 5 EXIT 0 jobcommit TLDR-B1322 queued

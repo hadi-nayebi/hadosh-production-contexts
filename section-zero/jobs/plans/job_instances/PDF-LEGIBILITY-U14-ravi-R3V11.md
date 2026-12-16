@@ -95,9 +95,8 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U14-ravi-R3V11
 type_version: 11
-lifecycle: BLOCKED
-held_on: 'seal refused: render_set deliverable path plans/job_instances/PDF-LEGIBILITY-U14-ravi-R3V11/render is neither file nor directory (renders are render-1..4.png siblings); deliverable checks 5/5
-  exit 0, checklist verdict fail 10/10 V22; fix render_set path in PDF-LEGIBILITY v12 mint then reactivate'
+lifecycle: HELD
+held_on: superseded by PDF-LEGIBILITY-U14-ravi-R3C at v12 (same pins); v11 cannot seal measure_method, never rerun mixed version
 objective: 'LEGIBILITY round 3 supersede at v11 (n-2196: v9 copies carry no min_caption_px and cannot earn a star): same canonical pins as PDF-LEGIBILITY-U14-ravi-R3, min_caption_px 36 RAW (V22 label_min_px
   proposed, check normalises), banned_fonts [Helvetica] per type step 2, expected_pages 4 from ASSEMBLE record; CLAIMABLE for lane pick, no hand run; Noema copy-mints her side on these pins'
 source:
@@ -198,8 +197,11 @@ history:
 - 2026-12-16T18:11:09+00:00 CLAIMABLE->CLAIMED by TestB-1304
 - '2026-12-16T18:13:21+00:00 CLAIMED->BLOCKED seal refused: render_set deliverable path plans/job_instances/PDF-LEGIBILITY-U14-ravi-R3V11/render is neither file nor directory (renders are render-1..4.png
   siblings); deliverable checks 5/5 exit 0, checklist verdict fail 10/10 V22; fix render_set path in PDF-LEGIBILITY v12 mint then reactivate'
+- 2026-12-16T18:22:58+00:00 BLOCKED->HELD superseded by PDF-LEGIBILITY-U14-ravi-R3C at v12 (same pins); v11 cannot seal measure_method, never rerun mixed version
 kill_at: '2026-12-16T18:21:09+00:00'
-held_since: '2026-12-16T18:13:21+00:00'
+held_since: '2026-12-16T18:22:58+00:00'
+paused_minutes: 0.0
+held_count: 1
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

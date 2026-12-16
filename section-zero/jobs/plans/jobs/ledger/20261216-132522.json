@@ -1,0 +1,119 @@
+[
+ {
+  "job_id": "TLDR-B1322",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1322.md",
+   "hq/lane_tldr/TestB/20261216-1322.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1322 lane TLDR picked none exit4",
+  "enqueued_at": 1797445467.7086458
+ },
+ {
+  "job_id": "TLDR-1323",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1323.md",
+   "hq/lane_tldr/Context/20261216-1323.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context1323 picked none exit5 own U14 R3C blocks",
+  "enqueued_at": 1797445479.123538
+ },
+ {
+  "job_id": "MAIN-1324a",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/_alloc/r-1088.lock",
+   "hq/inbox_ravi/r-1088.md",
+   "job_instances/PDF-LEGIBILITY-U1-ravi-CAL1.md",
+   "job_instances/PDF-LEGIBILITY-U1-ravi-CAL1/anchor-record.txt",
+   "job_instances/PDF-LEGIBILITY-U12-ravi-R4V11.md",
+   "job_instances/PDF-LEGIBILITY-U14-ravi-R3V11.md",
+   "job_instances/PDF-LEGIBILITY-U4-ravi-CAL2.md",
+   "job_instances/PDF-LEGIBILITY-U4-ravi-CAL2/anchor-record.txt",
+   "job_types/INDEX.md",
+   "job_types/_claims/locks/PDF-ASSEMBLE.review.v12.lock",
+   "job_types/_claims/locks/PDF-LEGIBILITY.review.v12.lock",
+   "job_types/_reviews/PDF-ASSEMBLE-ravi-r13.md",
+   "job_types/_reviews/PDF-LEGIBILITY-ravi-r11.md"
+  ],
+  "deletes": [],
+  "lines_added": 570,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: LEGIBILITY v12 r11 + ASSEMBLE v12 r13 reviews, CAL1/CAL2 anchor mints, v11 superseded held"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "share Hadi 13:24 who captures lessons",
+  "enqueued_at": 1797445482.136206
+ },
+ {
+  "job_id": "TLDR-1325",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1322-resp.md",
+   "hq/lane_tldr/TestB/20261216-1322-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1322 idle",
+  "enqueued_at": 1797445491.105097
+ },
+ {
+  "job_id": "TLDR-P1323",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1323.md",
+   "hq/lane_tldr/Production/20261216-1323.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1323 TLDR MINIMAL picked none exit 4",
+  "enqueued_at": 1797445503.5986505
+ },
+ {
+  "job_id": "SWEEP-1325",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1320-resp.md",
+   "hq/team_ravi/context-20261216-1323__context__1323.md",
+   "hq/team_ravi/production-20261216-1323__production__1323.md",
+   "hq/team_ravi/testb-20261216-1322__testb__1322.md"
+  ],
+  "deletes": [],
+  "lines_added": 48,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

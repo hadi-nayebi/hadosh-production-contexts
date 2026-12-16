@@ -1,0 +1,28 @@
+session_id: b55e9d4e-6313-4143-96a0-1050e7219c4f
+13:23:17 step 1 RUN cd ~/workspace/section-zero/polish && pwd && ls plans/job_types/ops/OPS-LANE-TLDR.md plans/core/jobs/lane_wake.py && date
+13:23:17 step 1 EXIT 0 polish tree present, stamp 20261216-1323
+13:23:20 step 2 RUN read plans/job_types/ops/OPS-LANE-TLDR.md and plans/job_types/lanes/RESPONSIBILITIES.md
+13:23:20 step 2 EXIT 0 OPS-LANE-TLDR v11 read
+13:23:25 step 3 RUN read plans/AGENTS.md and plans/job_types/AGENTS.md
+13:23:25 step 3 EXIT 0 house rules read
+13:23:30 step 4 RUN ls -t plans/hq/lane_tldr/Production/ | head -20; cat latest resp
+13:23:30 step 4 EXIT 0 previous 1320 TLDR and resp present
+13:23:40 step 5 RUN cat plans/hq/lane_tldr/Production/20261216-1320.md and 20261216-1320.session.log
+13:23:40 step 5 EXIT 0 previous picked none exit 4, resp present, no missing-response block
+13:23:51 step 6 RUN mkdir -p plans/hq/lane_tldr/Production ~/workspace/scratch && python3 -c uuid4 && date
+13:23:51 step 6 EXIT 0 session b55e9d4e-6313-4143-96a0-1050e7219c4f
+13:23:55 DECIDE previous response present, proceed to fresh git check then claim production instance
+13:24:04 step 7 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 FETCH_HEAD
+13:24:06 step 7 EXIT 0 FETCH_HEAD d0f9d8f87d95 batch 13:23:36
+13:24:10 step 8 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1323 --side ravi --run-kind production --claim
+13:24:30 step 8 EXIT 4 NONE claimable; SKIPPED PDF-SEG-DRAFT-U7S2/U7S3/U7S4-ravi-PROD v15 not graduated v14, 2 legibility test rounds, 1 side noema
+13:24:35 step 9 RUN ls ~/workspace/scratch/check_tldr_*.py; ls plans/hq/lane_tldr/Production/20261216-1323*
+13:24:35 step 9 EXIT 0 check_tldr_1320.py present, session log present
+13:24:40 DECIDE exit 4 picked none, write MINIMAL TLDR per body, no instance run
+13:24:45 step 10 RUN write plans/hq/lane_tldr/Production/20261216-1323.md
+13:24:45 step 10 EXIT 0 TLDR written
+13:24:49 step 11 RUN cat ~/workspace/scratch/check_tldr_1320.py; sed RUN 13 own/wall 2.5 in TLDR; sed check script to 1323
+13:24:55 step 11 EXIT 0 check script prepared
+13:24:55 step 12 RUN python3 ~/workspace/scratch/check_tldr_1323.py
+13:24:58 step 12 EXIT 0 OPS-LANE-TLDR v11 deliverable-1 check exit 0
+13:25:00 step 13 RUN python3 plans/context/jobcommit.py TLDR-P1323 "Production 1323 TLDR MINIMAL picked none exit 4" --files plans/hq/lane_tldr/Production/20261216-1323.md plans/hq/lane_tldr/Production/20261216-1323.session.log --author ravi

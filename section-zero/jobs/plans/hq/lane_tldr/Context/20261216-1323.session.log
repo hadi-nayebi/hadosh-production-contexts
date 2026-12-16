@@ -1,0 +1,16 @@
+session_id: 583684f8-a239-45d4-9ed9-09d1df058b91
+13:23:18 step 1 RUN read plans/job_types/ops/OPS-LANE-TLDR.md v11; ls plans/hq/lane_tldr/Context/ tail; date
+13:23:18 step 1 EXIT 0 OPS-LANE-TLDR v11; latest 1320 with resp; stamp 1323
+13:23:30 step 2 RUN cat plans/hq/lane_tldr/Context/20261216-1320.md session log resp
+13:23:30 step 2 EXIT 0 previous picked none exit5 own PDF-LEGIBILITY-U14-ravi-R3C; resp present
+13:23:38 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log --oneline -3 FETCH_HEAD
+13:23:49 step 3 EXIT 0 fresh muse/sz-jobs head 24e2b5111
+13:23:49 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1323 --side ravi --claim
+13:24:19 step 4 EXIT 5 FINISH OWN FIRST PDF-LEGIBILITY-U14-ravi-R3C running own; blocked own none; killed none; unlocked 0
+13:24:19 DECIDE lane_wake exit 5 own live job, body step 1: MINIMAL picked none and stop, claim nothing new
+13:24:19 step 5 RUN write TLDR plans/hq/lane_tldr/Context/20261216-1323.md
+13:24:19 step 5 EXIT 0 TLDR written picked none exit5
+13:24:25 step 6 RUN OPS-LANE-TLDR v11 deliverable check 1 report_file=plans/hq/lane_tldr/Context/20261216-1323.md lane=Context
+13:24:33 step 6 EXIT 0 deliverable check 1 exit 0 after line-parse retry (first yaml parse exit 2, front-matter --- inside check string)
+13:24:38 step 7 RUN python3 plans/context/jobcommit.py TLDR-1323 "Context1323 picked none exit5 own U14 R3C blocks" --files plans/hq/lane_tldr/Context/20261216-1323.md plans/hq/lane_tldr/Context/20261216-1323.session.log --author ravi
+13:24:44 step 7 EXIT 0 QUEUED TLDR-1323 depth 13
