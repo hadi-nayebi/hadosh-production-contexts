@@ -1,0 +1,10 @@
+session_id: 6b1c90dd-3c8a-4bbf-86e8-a3e2f61cae06
+18:56:06 step 1 RUN read OPS-LANE-TLDR v11 + prev TLDR 1846 (no resp yet, one wake) + git fetch + asks seen/open/lens
+18:56:24 step 1 EXIT 0 fetch ok FETCH_HEAD 7ea08a41f; asks no open; lens allocation; prev 1846 resp missing one wake
+18:56:24 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1855 --side ravi --claim
+18:56:54 step 2 EXIT 4 NONE claimable, 6 SKIPPED side noema != ravi, WARN unreadable PDF-PANEL-IMAGE-u4p2-P1-ravi-R1
+18:56:54 step 3 RUN inspect unreadable instance head + asks.py add --help
+18:57:25 step 3 EXIT 0 unreadable instance head inspected, YAML parse fails later in file; review candidates SUBMITTED by TestB
+18:57:25 step 4 RUN asks.py add MINT + WORKER
+18:57:48 step 4 EXIT 0 asks A-29 MINT, A-30 WORKER registered
+18:57:48 step 5 RUN write TLDR 1855 + jobcommit TLDR-1855

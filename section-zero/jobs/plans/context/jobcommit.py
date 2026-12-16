@@ -9,7 +9,7 @@ Exit 0 = queued, 1 = failed, 3 = claim lost (another owner holds the local claim
 30 = status-done flip under another lane's live review claim (row 46194), 31 = duplicate front-matter keys (row 48079),
 33 = --files path missing locally AND on muse/sz-jobs (refused by name, never silently dropped;
 a path missing locally but present on the branch queues as a deletion),
-34 = inbox alloc-pairing / duplicate-id refusal (batch_gate mirror, r-955/n-2035/n-2036),
+34 = batch_gate mirror refusal (alloc pairing / duplicate id / rules 15-18),
 35 = lane TLDR claims submitted without the instance file in --files (seal would not land, Context 0508),
 --test runs planted tests.
 Old direct-to-GitHub version: jobcommit_direct.DISABLED.py (do not use).
@@ -1189,36 +1189,108 @@ def _batch_gate_module():
     mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
     return mod
 
-def inbox_batch_gate_errors(rels, existing=None, local_rels=None, contents=None):
+def _landed_content(rel):
+    """Best-effort landed text of plans/<rel> from the local mirror's
+    FETCH_HEAD (only when that fetch was muse/sz-jobs, as remote_has);
+    None when unavailable -- callers must not refuse on unproven alone."""
+    try:
+        fh = open(os.path.join(MIRROR, '.git', 'FETCH_HEAD')).read()
+        if f"branch '{BR}'" not in fh:
+            return None
+        r = subprocess.run(['git', '-C', MIRROR, 'show', 'FETCH_HEAD:' + PRE + rel],
+                           capture_output=True, text=True, timeout=5)
+        return r.stdout if r.returncode == 0 else None
+    except Exception:
+        return None
+
+def inbox_batch_gate_errors(rels, existing=None, local_rels=None, contents=None,
+                            existing_contents=None):
     """[refusal] for plans/-relative rels in one commit set, [] when clean.
     existing: PRE-prefixed remote paths (None = pusher remote_map);
     local_rels: plans/-relative inbox paths on disk (None = scan L);
-    contents: {plans/-relative resp path: text} for tests (None = read L)."""
+    contents: {plans/-relative path: text} for tests (None = read L);
+    existing_contents: {plans/-relative path: landed text} for tests
+    (None = best-effort mirror FETCH_HEAD read, rule 16 lock expiry)."""
+    def _content(r):
+        if contents is not None:
+            return contents.get(r)
+        try:
+            return open(os.path.join(L, r), errors='ignore').read()
+        except OSError:
+            return None
+    def _existing():
+        nonlocal existing
+        if existing is None:
+            if _remote_map_cache[0] is None:
+                try: _remote_map_cache[0] = json.load(open(REMOTE_MAP))
+                except Exception: _remote_map_cache[0] = {}
+            existing = set(_remote_map_cache[0])
+        return existing
+    bg = _batch_gate_module() if rels else None
+    manifest = [PRE + r for r in rels]
     # RULE-15 MIRROR (TLDR-1757m, Noema n-2250): batch_gate.pipeline_errs
     # refuses a PIPELINE.md carrying != 1 '# PIPELINE' header (spliced
-    # generations); Ravi's route never ran it. Content from contents (tests)
-    # else the local file; absent content = unproven refusal inside pipeline_errs.
+    # generations); Ravi's route never ran it. Absent content = unproven
+    # refusal inside pipeline_errs.
     pipe_errs = []
     if 'plan/PIPELINE.md' in rels:
-        _bg = _batch_gate_module()
-        if contents is not None:
-            _pc = ({PRE + 'plan/PIPELINE.md': contents['plan/PIPELINE.md']}
-                   if 'plan/PIPELINE.md' in contents else {})
-        else:
-            try: _pc = {PRE + 'plan/PIPELINE.md': open(os.path.join(L, 'plan/PIPELINE.md'), errors='ignore').read()}
-            except OSError: _pc = {}
+        _c = _content('plan/PIPELINE.md')
+        _pc = {PRE + 'plan/PIPELINE.md': _c} if _c is not None else {}
         pipe_errs = [e.replace(PRE, 'plans/') for e in
-                     _bg.pipeline_errs([PRE + 'plan/PIPELINE.md'], _pc)]
+                     bg.pipeline_errs([PRE + 'plan/PIPELINE.md'], _pc)]
+    # RULES 16-18 MIRRORS (MAIN-1902j, Noema n-2276/n-2279): reuse the
+    # shared batch_gate checks (imported, not copied) at enqueue time.
+    # 16 work-claim pairing: a singleton shared object (OBJECT_DASHBOARD,
+    # OBJECT_REGISTER, batch_gate, lane_wake, jobs engine) needs its
+    # hq/_workclaims/<slug>.lock in the same commit set, lock JSON valid
+    # and slug/stream-bound; an unexpired lock held by another stream
+    # refuses when the landed lock text is provable (existing_contents
+    # in tests, mirror FETCH_HEAD in the real path; unprovable expiry
+    # never refuses alone). 17 note action binding: a NEW inbox_noema
+    # note needs exactly one found: and one did: bound to a manifest/tree
+    # path, note id or commit hex (exact batch_gate scope; r-notes and
+    # share_hadi notes are not bound here). 18 expiry binding: a .py
+    # carrying a temporary degradation needs exactly one expiry: line,
+    # future ISO or 'when <path> lands' with the event still pending;
+    # batch_gate.py and this file are exempt (both carry the plants).
+    mirror_errs = []
+    if bg is not None:
+        _singleton_rels = {k[len('plans/'):] for k in bg.SINGLETONS}
+        _locks = [r for r in rels if bg.WORKCLAIM_RX.search(PRE + r)]
+        _noema_notes = [r for r in rels
+                        if re.match(r'hq/inbox_noema/n-\d+(?:-[^/]*)?\.md$', r, re.I)]
+        _pys = [r for r in rels if r.endswith('.py')
+                and r not in ('context/jobcommit.py', 'core/jobs/batch_gate.py')]
+        _cmap = {}
+        for r in _locks + _noema_notes + _pys:
+            _c = _content(r)
+            if _c is not None:
+                _cmap[PRE + r] = _c
+        if _locks or any(r in _singleton_rels for r in rels):
+            _ec = {}
+            for r in _locks:
+                if existing_contents is not None:
+                    if r in existing_contents:
+                        _ec[PRE + r] = existing_contents[r]
+                elif PRE + r in _existing():
+                    _old = _landed_content(r)
+                    if _old is not None:
+                        _ec[PRE + r] = _old
+            mirror_errs += bg.workclaim_errs(manifest, _existing(), _cmap, _ec)
+        if _noema_notes:
+            _ex = _existing()
+            for r in _noema_notes:
+                if PRE + r not in _ex and PRE + r not in _cmap:
+                    mirror_errs.append(
+                        f'note action-binding check unproven (no content given, rule 17): {PRE + r}')
+            mirror_errs += bg.note_action_errs(manifest, _ex, _cmap)
+        if _pys and any(bg.TEMP_RX.search(_cmap.get(PRE + r, '')) for r in _pys):
+            mirror_errs += bg.expiry_errs(manifest, _existing(), _cmap)
+        mirror_errs = [e.replace(PRE, 'plans/') for e in mirror_errs]
     if not any(_INBOX_GATE_RX.match(r) or _LANE_RESP_GATE_RX.match(r)
                or r == 'hq/HQ.json' for r in rels):
-        return pipe_errs
-    bg = _batch_gate_module()
-    manifest = [PRE + r for r in rels]
-    if existing is None:
-        if _remote_map_cache[0] is None:
-            try: _remote_map_cache[0] = json.load(open(REMOTE_MAP))
-            except Exception: _remote_map_cache[0] = {}
-        existing = set(_remote_map_cache[0])
+        return pipe_errs + mirror_errs
+    existing = _existing()
     if local_rels is None:
         local_rels = []
         for lead in ('ravi', 'noema'):
@@ -1273,7 +1345,7 @@ def inbox_batch_gate_errors(rels, existing=None, local_rels=None, contents=None)
             if not (paired_landed and 'already exists' in e):
                 keep.append(e)
         errs = keep
-    return pipe_errs + [e.replace(PRE, 'plans/') for e in errs]
+    return pipe_errs + mirror_errs + [e.replace(PRE, 'plans/') for e in errs]
 
 
 def test_inbox_batch_gate():
@@ -1328,6 +1400,69 @@ def test_inbox_batch_gate():
         [note, lock, 'plan/PIPELINE.md'], set(), [], {'plan/PIPELINE.md': _p1 * 2}))
     case('rule15: real local PIPELINE.md passes', inbox_batch_gate_errors(
         ['plan/PIPELINE.md'], set(), []) == [])
+    # Rules 16-18 mirrors (MAIN-1902j): planted both ways.
+    _dash = 'plan/OBJECT_DASHBOARD.md'
+    _wlock = 'hq/_workclaims/object-dashboard.lock'
+    _now = datetime.datetime.now(datetime.timezone.utc)
+    def _wc(stream, minutes_ago):
+        return json.dumps({'slug': 'object-dashboard', 'stream': stream,
+                           'at': (_now - datetime.timedelta(minutes=minutes_ago)).isoformat(),
+                           'ttl_min': 30})
+    case('rule16: singleton without work-claim refused', any(
+        'work-claim' in e for e in inbox_batch_gate_errors([_dash], set(), [], {_dash: 'x'})))
+    case('rule16: singleton with own claim ok', inbox_batch_gate_errors(
+        [_dash, _wlock], set(), [], {_dash: 'x', _wlock: _wc('main1902j', 1)}) == [])
+    case('rule16: bad lock JSON refused', inbox_batch_gate_errors(
+        [_wlock], set(), [], {_wlock: '{bad'}))
+    case('rule16: lock slug mismatch refused', inbox_batch_gate_errors(
+        [_wlock], set(), [], {_wlock: json.dumps(
+            {'slug': 'other', 'stream': 's', 'at': _now.isoformat(), 'ttl_min': 30})}))
+    case('rule16: unexpired other-stream lock refused', any(
+        'held by other' in e for e in inbox_batch_gate_errors(
+            [_dash, _wlock], {PRE + _dash, PRE + _wlock}, [],
+            {_dash: 'x', _wlock: _wc('main1902j', 0)},
+            existing_contents={_wlock: _wc('other', 5)})))
+    case('rule16: expired lock takeover ok', inbox_batch_gate_errors(
+        [_dash, _wlock], {PRE + _dash, PRE + _wlock}, [],
+        {_dash: 'x', _wlock: _wc('main1902j', 0)},
+        existing_contents={_wlock: _wc('other', 45)}) == [])
+    _nn = 'hq/inbox_noema/n-9000-x.md'; _nl = 'hq/inbox_noema/_alloc/n-9000.lock'
+    case('rule17: bound noema note ok', inbox_batch_gate_errors(
+        [_nn, _nl, 'context/jobcommit.py'], set(), [],
+        {_nn: 'found: x\ndid: plans/context/jobcommit.py rules 16-18\n'}) == [])
+    case('rule17: did none refused', any('rule 17' in e for e in inbox_batch_gate_errors(
+        [_nn, _nl], set(), [], {_nn: 'found: x\ndid: none — nothing\n'})))
+    case('rule17: missing found refused', any('rule 17' in e for e in inbox_batch_gate_errors(
+        [_nn, _nl], set(), [], {_nn: 'did: abc1234 landed\n'})))
+    case('rule17: fake path refused', any('rule 17' in e for e in inbox_batch_gate_errors(
+        [_nn, _nl], set(), [], {_nn: 'found: x\ndid: fixed plans/core/jobs/nope.py\n'})))
+    case('rule17: no content unproven refused', any('rule 17' in e for e in inbox_batch_gate_errors(
+        [_nn, _nl], set(), [], {})))
+    case('rule17: landed noema note exempt', inbox_batch_gate_errors(
+        [_nn], {PRE + _nn}, [], {}) == [])
+    _py = 'context/example_tool.py'
+    case('rule18: degradation without expiry refused', any(
+        'rule 18' in e for e in inbox_batch_gate_errors(
+            [_py], set(), [], {_py: '# temporary degradation\n'})))
+    case('rule18: future expiry ok', inbox_batch_gate_errors(
+        [_py], set(), [],
+        {_py: '# temporary degradation\n# expiry: 2999-01-01T00:00:00+00:00\n'}) == [])
+    case('rule18: past expiry refused', any('rule 18' in e for e in inbox_batch_gate_errors(
+        [_py], set(), [],
+        {_py: '# temporary degradation\n# expiry: 2000-01-01T00:00:00+00:00\n'})))
+    case('rule18: expiry event already landed refused', any(
+        'rule 18' in e for e in inbox_batch_gate_errors(
+            [_py], {PRE + 'context/unit-06.pdf'}, [],
+            {_py: '# temporary degradation\n# expiry: when plans/context/unit-06.pdf lands\n'})))
+    case('rule18: expiry event pending ok', inbox_batch_gate_errors(
+        [_py], set(), [],
+        {_py: '# temporary degradation\n# expiry: when plans/context/unit-99.pdf lands\n'}) == [])
+    case('rule18: unparseable expiry refused', any(
+        'rule 18' in e for e in inbox_batch_gate_errors(
+            [_py], set(), [], {_py: '# temporary degradation\n# expiry: someday\n'})))
+    case('rule18: jobcommit plants exempt', inbox_batch_gate_errors(
+        ['context/jobcommit.py'], set(), [],
+        {'context/jobcommit.py': '# temporary degradation\n'}) == [])
     case('non-numeric note exempt',
          inbox_batch_gate_errors(['hq/inbox_ravi/r-git-123.md'], set(), []) == [])
     resp = 'hq/lane_tldr/Context/20261216-9999-resp.md'
@@ -1544,8 +1679,9 @@ def main(argv):
             [os.path.relpath(p, os.path.realpath(L)) for p in extra_present])
         if _ibg:
             for _e in _ibg: print(f'jobcommit: REFUSED {job_id} - {_e}')
-            print('jobcommit: commit the note with its _alloc lock in the same '
-                  '--files set (new_note.py allocates both), or re-allocate a fresh id')
+            print('jobcommit: fix the refused item above (alloc pairing: note + _alloc '
+                  'lock same --files set; rule 16 work-claim lock; rule 17 found/did '
+                  'binding; rule 18 expiry), then commit again')
             return 34
     hits = find_jobs(job_id)
     _rl_rels = [os.path.relpath(p, os.path.realpath(L)) for p in extra_present + extra_deletes]
@@ -1931,8 +2067,9 @@ def main(argv):
         [os.path.relpath(os.path.realpath(_f), os.path.realpath(L)) for _f in files])
     if _ibg:
         for _e in _ibg: print(f'jobcommit: REFUSED {job_id} - {_e}')
-        print('jobcommit: commit the note with its _alloc lock in the same '
-              '--files set (new_note.py allocates both), or re-allocate a fresh id')
+        print('jobcommit: fix the refused item above (alloc pairing: note + _alloc '
+              'lock same --files set; rule 16 work-claim lock; rule 17 found/did '
+              'binding; rule 18 expiry), then commit again')
         return 34
     e = gitq.enqueue(job_id, f'{stage}/{status}: {what}', author, files, deletes=delete_rels)
     _del = f', {len(e["deletes"])} deletions' if e.get('deletes') else ''
