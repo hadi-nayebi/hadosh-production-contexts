@@ -122,7 +122,11 @@ def pick(cands, side=None, gate=standards_gate, run_kind=None, grads=None):
     if grads is None: grads = graduated_types()
     for c in cands:
         fm = c[4]
-        if side and side_of(fm) != side: skipped.append((c[2], f"side {side_of(fm)} != {side}")); continue
+        # watchdog1243 (Hadi 12:47, r-1070, D28 ruled): ONE production pool —
+        # graduated production is minted once and any lane either side claims
+        # it, so the side filter binds test rounds only. side=pool also passes.
+        if side and side_of(fm) not in (side, "pool") and (fm.get("run_kind") or "test") != "production":
+            skipped.append((c[2], f"side {side_of(fm)} != {side}")); continue
         why = run_kind_gate(fm, run_kind, grads) or gate(fm)
         if why: skipped.append((c[2], why)); continue
         if (fm.get("run_kind") or "test") == "production":
@@ -242,6 +246,10 @@ def selftest():
     assert side_of({"instance_id": "X-U7-noema-R4"}) == "noema" and side_of({"instance_id": "X-U7-R4"}) is None; ok += 1  # 4 side read from id
     ch, sk = pick([C("A-noema-R4"), C("B-U7-R4"), C("C-ravi-R4")], side="ravi", gate=lambda fm: None)
     assert ch[2] == "C-ravi-R4" and len(sk) == 2; ok += 1                                       # 5 no-side and other-side never leak (2340 picked Noema's)
+    ch, sk = pick([C("P-noema-PROD", run_kind="production", type_id="T", type_version=10)], side="ravi", gate=lambda fm: None, grads={"T": "10"})
+    assert ch[2] == "P-noema-PROD" and sk == []; ok += 1                                       # 5b one pool: other-side production pickable (Hadi 12:47)
+    ch, sk = pick([C("A-noema-R4", run_kind="test")], side="ravi", gate=lambda fm: None, grads={"T": "10"})
+    assert ch is None and len(sk) == 1; ok += 1                                                # 5c test rounds stay side-bound
     ch, sk = pick([C("A-ravi", standards_groups=["audio"], video_json=bare), C("B-ravi")], side="ravi")
     assert ch[2] == "B-ravi" and "missing" in sk[0][1]; ok += 1                                 # 6 a standards-blocked job is skipped, the next runs
     ch, _ = pick([C("A-ravi", standards_groups=["visual"], video_json=bare)], side="ravi"); assert ch; ok += 1   # 7 present standards pass
