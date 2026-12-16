@@ -1,0 +1,28 @@
+# PDF-PANEL-IMAGE review r9 — Ravi, 2026-12-15
+type: PDF-PANEL-IMAGE v8
+Re-check of r8 problem + owner resp8, plus regression of r6/r7 lines (convergence r-821; no new line without a proven edge). Claim held by ravi stream tldr2214panel (lock PDF-PANEL-IMAGE.review.v8.lock, takeover of expired tldr2147 lock 22:20 EST). Fixtures in ~/workspace/scratch/tldr2214-panel/ (run.py; checkerboard 1920x1080 p1/p2 PNGs, 640x480 noise, flat 1920x1080, draft.json with p1/p2 brief_file/prompt_file records, provenance records with prompt_sha and image_sha lines, honest/p99/swap pages files). Every check below is the type's deliverable check verbatim with placeholders substituted, run from ~/workspace/section-zero/polish; the consumer check is PDF-SEG-IMAGE v9 deliverable 1 verbatim (list fills shell-quoted at jq --argjson, raw JSON at python ids=/imgs=/provs=). Fills: panel_id p1, width 1920, height 1080, std_min 12. check_types 0 defects (99 written type files).
+
+r8-1: verified planted grep -c '^ab_role:' job_types/pdf/PDF-PANEL-IMAGE.md = 1 exit 0, ab_existing refuse declared; prior r8-1 (ab_role undeclared at v7, owner-scored major L3xI3=9 in resp8): FIXED in v8, verified. Front matter declares ab_role: none and ab_existing: refuse per the AB_MODEL row (one image per panel per draft sha; a better image is a new PDF version, not a variant), fork behaviour stated in output. Planted: grep -c '^ab_role:' job_types/pdf/PDF-PANEL-IMAGE.md = 1 exit 0 (r8 plant was 0 exit 1 at v7).
+r6-1: verified planted honest draft-record chain exit 0, hand-written brief exit 1, wrong panel_id exit 1, duplicate record exit 1; prior r6-1 (producer edge: no brief_file/prompt_file record to bind): FIXED earlier, regression clean. Deliverable 2 binds exactly one draft panels[] record for panel_id with brief_file/prompt_file equal to the fills; honest chain exit 0, hand-written brief at briefs/hand.txt exit 1, wrong panel_id p9 exit 1, duplicate p1 record exit 1.
+r6-2: verified planted SEG-IMAGE v9 d1 honest exit 0, p99 orphan exit 1
+r7-1: verified planted SEG-IMAGE v9 d1 honest exit 0, p99 orphan exit 1, image-only swap exit 1; prior r6-2 / r7-1 (consumer edge: pages placing p99, a panel no PANEL-IMAGE instance produced, sealed exit 0; image orphaned downstream): FIXED in the consumer, verified at PDF-SEG-IMAGE v9. Planted: SEG-IMAGE d1 verbatim honest p1,p2 exit 0; pages placing p99 with panel_ids ["p99"] and p1 image/provenance fills exit 1.
+Image-only swap (open at r8 as PDF-SEG-IMAGE r9 problem (1), tracked there, not double-counted here): now refused on both sides. This type's v8 provenance carries image_sha bound to image_file bytes by record-sha-full in deliverable 2, and the consumer binds placed bytes to that record. Planted: PANEL d2 honest with image_sha exit 0; missing image_sha exit 3; wrong image_sha exit 3; swapped p2 bytes under p1 provenance exit 3. SEG-IMAGE d1 verbatim image-only swap (image_files [p2.png,p1.png], labels swapped to match, provenance and prompt_sha correct per panel) exit 1, honest exit 0.
+
+step 1: Claim via jobs.py claim, mint refuses target_files missing deliverable/note paths, draft_file from depends_on SEG-DRAFT at DONE sha with brief_file/prompt_file copied from its panels[] record for panel_id, width/height from V8 and std_min from V10 with STOP if missing — runnable, mint binding re-bound by deliverable 2.
+step 2: Generate the panel for panel_id from the stable prompt in prompt_file named as an exact token in brief_file, provenance with V9 keys plus prompt_sha of the prompt file and image_sha of the image bytes — runnable from the producer-bound brief/prompt.
+step 3: Seal final commit, git show FETCH_HEAD readback cmp per target file, submit note with instance and result lines — runnable, unchanged.
+
+deliverable 1: dims+content+still-ext at 1920x1080/std12 — planted-fail: checkerboard 1920x1080 PNG exit 0; 640x480 noise exit 3; flat 1920x1080 exit 3. No regression.
+deliverable 2: jq draft-record binding (exactly one panel for panel_id, brief_file/prompt_file equal fills) + record-sha-full prompt_sha + record-sha-full image_sha + provenance V9 keys + awk exact-token prompt_file and panel_id in brief_file — planted-fail: honest chain exit 0; hand-written brief at briefs/hand.txt exit 1; wrong panel_id p9 exit 1; duplicate p1 record exit 1; wrong prompt_sha exit 3; missing image_sha exit 3; wrong image_sha exit 3; swapped p2 bytes exit 3. No regression.
+deliverable 3: hq_note container_checks note --instance --keys result — planted-fail: note naming TEST-PANEL8 with result line exit 0; empty note exit 1. No regression.
+
+standards: transcript T1 locked words and T2 picture-carries-motion reach this job through the producer brief; visual V8 image_min_px, V9 provenance keys, V10 image_min_std bind at mint/check, V5 stable prompt through the producer-bound prompt_file. standards_groups [transcript, visual] still right.
+deps: PDF-SEG-DRAFT produces the panels[] brief_file/prompt_file record this type binds by jq; PDF-SEG-IMAGE v9 consumes the image/provenance pair, bound in panel_images with prompt_sha and image_sha and image re-read (r6-2/r7-1 fixed, swap refused).
+
+## Four lenses
+category: atomic one-panel generation, 4 min bucket 5 kill 10 — size fits; ab_role now declared, no open item on this type.
+video-agnostic: clean — no video names or numbers; values from standards or producer-bound fills.
+compartment: segment correct for one panel; draft record, brief, prompt and provenance all at segment depth.
+information flow: transcript->PDF label right; draft -> brief/prompt -> panel joint bound by jq, panel -> placed page joint bound by the consumer against orphans and swapped bytes via image_sha.
+
+verdict: accept

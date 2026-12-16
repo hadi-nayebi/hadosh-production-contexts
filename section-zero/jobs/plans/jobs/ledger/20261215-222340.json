@@ -1,0 +1,19 @@
+[
+ {
+  "job_id": "TLDR-2214e",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PDF-PANEL-IMAGE.review.v8.lock",
+   "job_types/_reviews/PDF-PANEL-IMAGE-ravi-r9.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "PDF-PANEL-IMAGE r9 review accept v8: r8-1 ab_role verified, r6/r7 lines verified, image_sha plants pass",
+  "enqueued_at": 1797391366.83048
+ }
+]
