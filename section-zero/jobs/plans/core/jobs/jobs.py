@@ -5,7 +5,11 @@ Type files:     <types_dir>/<group>/<TYPE_ID>.md      (fixed; front matter + bod
 Instance files: <inst_dir>/<instance_id>.md           (copy of the type, instance fields filled)
 
 Subcommands (all local file operations; committing is left to the caller / pusher):
-  mint      TYPE --fill fill.json            create a PENDING/HELD instance; refuses empty source/target/objective
+  mint      TYPE --fill fill.json [--same-input-reason TEXT]
+                                             create a PENDING/HELD instance; refuses empty source/target/objective;
+                                             C143: a test round repeating the previous round's input (unit/segment/page)
+                                             refuses unless --same-input-reason names a deliberate rerun; the other
+                                             side's same-round copy must carry the identical input
   readiness                                  PENDING/HELD -> CLAIMABLE when every depends_on instance is DONE/LANDED and sources exist
   list      [--lane L] [--state S] [--tag T] print instances as a table
   next      --lane L [--tags a,b]            pick the next CLAIMABLE instance for a lane; prints it with the type body (instruction injection)
@@ -300,43 +304,123 @@ def declared_fill_keys(raw):
     return out
 
 
-def input_sha_of(rec):
-    """C143 vary-the-input: identity of a round's input = sorted source
-    (path, sha) pins + scope + unit_num. Side, instance_id, objective and
-    targets are not input: both sides of one round share it by design
-    (watchdog1203), consecutive rounds must not."""
-    import hashlib
+# C143 (Hadi 2025-12-15 23:28): every test round takes a new real input,
+# never the same unit/segment twice in a row; both sides of one round run
+# the same input. Identity is machine-readable from the fill: primary
+# source (path, sha) pins + scope + unit + segment/page/panel identity
+# fields. Volatile config pins are NOT round input — STANDARDS is pinned
+# by ~every instance and churns between rounds, so counting it would let
+# a standards re-pin disguise a repeated unit/segment; the asset registry
+# is per-side state, not input. Side, instance_id, objective and targets
+# are not input either.
+_VOLATILE_SOURCE = re.compile(
+    r"(^|/)(STANDARDS[^/]*\.json|registry(-test-(ravi|noema))?\.json|"
+    r"compartments\.config\.json)$")
+_IDENTITY_FIELDS = ("segment_id", "scene_id", "page", "page_id",
+                    "panel_id", "panel_ids", "plan_row", "beat_ids",
+                    "composition_ref")
+
+def _norm_unit(rec):
+    u = rec.get("unit") or (rec.get("scope") or {}).get("unit")
+    if u: return str(u)
+    n = rec.get("unit_num")
+    return f"unit-{int(n):02d}" if isinstance(n, (int, float)) else None
+
+def _norm_ids(v):
+    if isinstance(v, str):
+        try: v = json.loads(v)
+        except Exception: v = [x.strip() for x in v.split(",") if x.strip()]
+    if isinstance(v, (list, tuple)): return sorted(str(x) for x in v)
+    return v
+
+def input_identity(rec):
     src = sorted((str(x.get("path")), str(x.get("sha") or ""))
-                 for x in (rec.get("source") or []) if isinstance(x, dict))
-    ident = json.dumps({"source": src, "scope": rec.get("scope") or {},
-                        "unit_num": rec.get("unit_num")}, sort_keys=True, default=str)
+                 for x in (rec.get("source") or []) if isinstance(x, dict)
+                 and not _VOLATILE_SOURCE.search(str(x.get("path"))))
+    scope = {k: v for k, v in (rec.get("scope") or {}).items()
+             if v not in (None, "")}
+    ident = {"source": src, "scope": scope, "unit": _norm_unit(rec)}
+    resolve = rec.get("resolve") or {}
+    for k in _IDENTITY_FIELDS:
+        v = rec.get(k, resolve.get(k))
+        if v not in (None, "", [], {}): ident[k] = _norm_ids(v)
+    return ident
+
+def input_sha_of(rec):
+    import hashlib
+    ident = json.dumps(input_identity(rec), sort_keys=True, default=str)
     return hashlib.sha1(ident.encode()).hexdigest()
 
 def round_of(iid):
     m = re.search(r"-R(\d+)$", str(iid or ""), re.I)
     return int(m.group(1)) if m else None
 
-def check_vary_input(tid, fill, existing):
-    """C143: refuse a test round whose input_sha equals the previous
+def _side_stem(iid):
+    """(stem, side, round) for …-<side>-R<n> ids; stem keeps the input
+    slot (unit/panel tokens) so P3 and P4 of one round are not copies."""
+    m = re.search(r"^(.*)-(ravi|noema)-R(\d+)$", str(iid or ""), re.I)
+    if not m: return None, None, round_of(iid)
+    return f"{m.group(1)}-<side>-R{m.group(3)}", m.group(2).lower(), int(m.group(3))
+
+def check_same_round_input(tid, rec, existing):
+    """C143: both sides of one round run the SAME input. The other side's
+    copy (same stem, or same unit/segment/panel slot) must carry the
+    identical input identity; a mismatch refuses at mint, not at star
+    time. Source-list equality alone (watchdog1203) missed a copy minted
+    on a different unit/panel with the same sources."""
+    stem, side, rnd = _side_stem(rec.get("instance_id"))
+    if rnd is None: return None
+    mine = input_identity(rec)
+    slot = (mine.get("unit"), (mine.get("scope") or {}).get("segment"),
+            mine.get("panel_id"), json.dumps(mine.get("panel_ids"), default=str),
+            mine.get("plan_row"), mine.get("segment_id"), mine.get("page"))
+    for fm in existing:
+        if fm.get("type_id") != tid or fm.get("instance_id") == rec.get("instance_id"):
+            continue
+        ostem, oside, ornd = _side_stem(fm.get("instance_id"))
+        if ornd != rnd or (side and oside == side): continue
+        theirs = input_identity(fm)
+        oslot = (theirs.get("unit"), (theirs.get("scope") or {}).get("segment"),
+                 theirs.get("panel_id"), json.dumps(theirs.get("panel_ids"), default=str),
+                 theirs.get("plan_row"), theirs.get("segment_id"), theirs.get("page"))
+        same_slot = slot[0] is not None and slot == oslot
+        if not ((stem and stem == ostem) or same_slot): continue
+        if theirs != mine:
+            diff = sorted(k for k in set(mine) | set(theirs)
+                          if mine.get(k) != theirs.get(k))
+            raise SystemExit(
+                f"mint {tid}: same-round R{rnd} input differs from "
+                f"{fm.get('instance_id')} at {diff} — both sides of a round "
+                f"run the same input (C143); copy the round input exactly")
+    return input_sha_of(rec)
+
+def check_vary_input(tid, rec, existing):
+    """C143: refuse a test round whose input identity equals the previous
     round's (highest round < this one, same type). A deliberate rerun
-    (type-fix retest on the failing input) names same_input_reason."""
-    rnd = round_of(fill.get("instance_id"))
+    (type-fix retest on the failing input) names same_input_reason
+    (fill field or mint --same-input-reason), stamped on the instance.
+    Production mints are exempt: repeating an input is their job."""
+    if rec.get("run_kind") == "production": return None
+    rnd = round_of(rec.get("instance_id"))
     if rnd is None or rnd < 2: return None
-    if str(fill.get("same_input_reason") or "").strip(): return None
+    if str(rec.get("same_input_reason") or "").strip(): return None
     prior = [(round_of(fm.get("instance_id")), fm) for fm in existing
              if fm.get("type_id") == tid and round_of(fm.get("instance_id")) is not None
              and round_of(fm.get("instance_id")) < rnd
-             and fm.get("instance_id") != fill.get("instance_id")]
+             and fm.get("instance_id") != rec.get("instance_id")
+             and fm.get("lifecycle") not in ("INVALIDATED", "CANCELLED")]
     if not prior: return None
     top = max(r for r, _ in prior)
-    mine = input_sha_of(fill)
+    mine = input_sha_of(rec)
     for r, fm in prior:
-        if r == top and (fm.get("input_sha") or input_sha_of(fm)) == mine:
+        # recompute, never trust a stored input_sha: identity definition
+        # changes (MAIN-1852g) must not leave stale stamps deciding
+        if r == top and input_sha_of(fm) == mine:
             raise SystemExit(
                 f"mint {tid}: round R{rnd} input_sha {mine[:12]} repeats R{top} "
                 f"({fm.get('instance_id')}) — vary the input between test rounds "
-                f"(C143); mint a different unit/segment/source, or name "
-                f"same_input_reason for a deliberate rerun")
+                f"(C143); mint a different unit/segment/page, or pass "
+                f"--same-input-reason for a deliberate rerun")
     return mine
 
 def mint(tid, fill):
@@ -561,9 +645,15 @@ def mint(tid, fill):
                                {a for a, b in _mine if (a, b) not in _theirs})
                 raise SystemExit(f"mint {tid}: source differs from same-round {_fm['instance_id']} at {_diff} — both sides copy the round source list exactly, never re-pin fresh shas (watchdog1203, ASSEMBLE R3)")
     # C143 vary-the-input: consecutive test rounds of one type must not
-    # carry the same input_sha (same round, both sides, still must match).
+    # carry the same input identity; both sides of one round must match.
+    # Identity is read off the merged record (type defaults + fill), the
+    # same record input_sha is stamped from below — fill alone can lack
+    # the scope the instance will carry.
     if os.path.isdir(INST):
-        check_vary_input(tid, fill, [fm for _p, fm, _b in all_inst()])
+        _rec = dict(tfm); _rec.update(fill)
+        _existing = [fm for _p, fm, _b in all_inst()]
+        check_same_round_input(tid, _rec, _existing)
+        check_vary_input(tid, _rec, _existing)
     # n-2212/n-2213 (ASSET-PLAN R8): beat_ids minted off-by-one (B021..
     # against a compartment starting B022) sealed CLAIMABLE and only
     # refused at seal, on both sides (copy-mint carried it). Every minted
@@ -1204,6 +1294,51 @@ def selftest():
     assert mint("T-DECL", dict(_vary, instance_id="VARY-ravi-R2", source=[{"path": "src/other.md", "sha": "abc"}])) == "VARY-ravi-R2"; ok += 1  # C143 varied input passes
     ok += expect_fail(mint, "T-DECL", dict(_vary, instance_id="VARY-ravi-R3", source=[{"path": "src/other.md", "sha": "abc"}]))  # C143 R3 repeating R2 refused
     assert mint("T-DECL", dict(_vary, instance_id="VARY-ravi-R3", source=[{"path": "src/other.md", "sha": "abc"}], same_input_reason="type-fix retest on failing input")) == "VARY-ravi-R3"; ok += 1  # C143 named rerun mints
+    # C143 MAIN-1852g: identity = unit/segment/page/panel, not config pins.
+    # Standards re-pin must not disguise a repeated input; per-side registry
+    # must not split one round; panel identity distinguishes inputs sharing
+    # sources+scope (PANEL-IMAGE u4p2 P1-P4 shape); same-round copy on a
+    # different unit/panel refuses even with identical sources.
+    write(os.path.join(TYPES, "json", "T-VARY.md"), {"type_id": "T-VARY", "version": 1, "kind": "atomic", "subgroup": "audio-line",
+          "default_lane": "context", "side_chats": ["context"], "estimated_minutes": 8,
+          "instance_fill": ["objective", "source", "target_files", "panel_ids", "lead_inbox"]}, "# body\n")
+    _tv = {"objective": "x", "target_files": ["u.md"], "panel_ids": '["P1"]', "panel_id": "P1",
+           "lead_inbox": "inbox_ravi", "run_kind": "test", "side": "ravi",
+           "scope": {"unit": "unit-04", "segment": "p2"},
+           "source": [{"path": "src/t.md", "sha": "abc"},
+                      {"path": "plans/context/STANDARDS.draft.json", "sha": "s1"},
+                      {"path": "plans/context/assets/registry-test-ravi.json", "sha": "aaa"}]}
+    assert input_sha_of(_tv) != input_sha_of(dict(_tv, panel_id="P2", panel_ids='["P2"]')); ok += 1  # C143 panel identity counts
+    assert input_sha_of(_tv) == input_sha_of(dict(_tv, source=[{"path": "src/t.md", "sha": "abc"},
+        {"path": "plans/context/STANDARDS.draft.json", "sha": "s2"},
+        {"path": "plans/context/assets/registry-test-noema.json", "sha": "bbb"}])); ok += 1  # C143 standards/registry pins are not input
+    assert mint("T-VARY", dict(_tv, instance_id="TV-ravi-R1")) == "TV-ravi-R1"; ok += 1
+    assert mint("T-VARY", dict(_tv, instance_id="TV-noema-R1", side="noema", lead_inbox="inbox_noema",
+        source=[{"path": "src/t.md", "sha": "abc"},
+                {"path": "plans/context/STANDARDS.draft.json", "sha": "s1"},
+                {"path": "plans/context/assets/registry-test-noema.json", "sha": "bbb"}])) == "TV-noema-R1"; ok += 1  # C143 same round, own registry copy, same input mints
+    ok += expect_fail(mint, "T-VARY", dict(_tv, instance_id="TV-ravi-R2",
+        source=[{"path": "src/t.md", "sha": "abc"},
+                {"path": "plans/context/STANDARDS.draft.json", "sha": "s2"},
+                {"path": "plans/context/assets/registry-test-ravi.json", "sha": "aaa"}]))  # C143 standards re-pin does not vary the input
+    assert mint("T-VARY", dict(_tv, instance_id="TV-ravi-R2", panel_id="P2", panel_ids='["P2"]')) == "TV-ravi-R2"; ok += 1  # C143 next panel is a varied input
+    assert mint("T-VARY", dict(_tv, instance_id="TV2-ravi-R1", scope={"unit": "unit-09", "segment": "p2"})) == "TV2-ravi-R1"; ok += 1
+    ok += expect_fail(mint, "T-VARY", dict(_tv, instance_id="TV2-noema-R1", side="noema", lead_inbox="inbox_noema",
+        scope={"unit": "unit-10", "segment": "p2"},
+        source=[{"path": "src/t.md", "sha": "abc"},
+                {"path": "plans/context/STANDARDS.draft.json", "sha": "s1"},
+                {"path": "plans/context/assets/registry-test-noema.json", "sha": "bbb"}]))  # C143 same-round copy on another unit refused
+    assert mint("T-VARY", dict(_tv, instance_id="TV3-ravi-R1", scope={"unit": "unit-11", "segment": "p2"})) == "TV3-ravi-R1"; ok += 1
+    ok += expect_fail(mint, "T-VARY", dict(_tv, instance_id="TV3-noema-R1", side="noema", lead_inbox="inbox_noema",
+        scope={"unit": "unit-11", "segment": "p2"}, panel_id="P2", panel_ids='["P2"]',
+        source=[{"path": "src/t.md", "sha": "abc"},
+                {"path": "plans/context/STANDARDS.draft.json", "sha": "s1"},
+                {"path": "plans/context/assets/registry-test-noema.json", "sha": "bbb"}]))  # C143 same-round copy on another panel refused
+    assert mint("T-VARY", dict(_tv, instance_id="TV-ravi-R3", run_kind="production",
+        panel_id="P2", panel_ids='["P2"]')) == "TV-ravi-R3"; ok += 1  # C143 production repeat exempt
+    assert mint("T-VARY", dict(_tv, instance_id="TV4-ravi-R1", scope={"unit": "unit-12", "segment": "p2"})) == "TV4-ravi-R1"; ok += 1
+    _iv, _ivb = read(inst_path("TV4-ravi-R1")); _iv["lifecycle"] = "INVALIDATED"; write(inst_path("TV4-ravi-R1"), _iv, _ivb)
+    assert mint("T-VARY", dict(_tv, instance_id="TV4-ravi-R2", scope={"unit": "unit-12", "segment": "p2"})) == "TV4-ravi-R2"; ok += 1  # C143 invalidated prior round does not block
     _tx = os.path.join(d, "src", "tx.json"); open(_tx, "w").write('{"beats": ["B022", "B035.1", "B036"]}')
     ok += expect_fail(mint, "T-FILL", {"instance_id": "BEATBAD", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "unit_transcript": _tx, "beat_ids": "B021,B022"})  # n-2212 off-by-one beat_id refused at mint (R8 shape)
     ok += expect_fail(mint, "T-FILL", {"instance_id": "BEATNOTX", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "beat_ids": ["B022"]})  # n-2212 beat_ids without transcript refused
@@ -1625,6 +1760,8 @@ def quoting_selftest(d, base):
 def main():
     ap = argparse.ArgumentParser(); s = ap.add_subparsers(dest="cmd", required=True)
     x = s.add_parser("mint"); x.add_argument("type"); x.add_argument("--fill", required=True)
+    x.add_argument("--same-input-reason", default="",
+                   help="C143: deliberate rerun of the previous round's input; reason is stamped on the instance")
     s.add_parser("readiness")
     x = s.add_parser("list"); x.add_argument("--lane"); x.add_argument("--state"); x.add_argument("--tag")
     x = s.add_parser("next"); x.add_argument("--lane", required=True); x.add_argument("--tags")
@@ -1645,7 +1782,10 @@ def main():
         for _k in ("fill", "output", "before_dir", "after_dir"):  # keep caller-relative paths valid across the chdir
             if getattr(a, _k, None): setattr(a, _k, os.path.abspath(getattr(a, _k)))
         ensure_root()
-    if a.cmd == "mint": print(mint(a.type, json.load(open(a.fill))))
+    if a.cmd == "mint":
+        _fill = json.load(open(a.fill))
+        if a.same_input_reason: _fill["same_input_reason"] = a.same_input_reason
+        print(mint(a.type, _fill))
     elif a.cmd == "readiness": print("\n".join(readiness()) or "none unlocked")
     elif a.cmd == "list":
         for _, fm, _ in all_inst():

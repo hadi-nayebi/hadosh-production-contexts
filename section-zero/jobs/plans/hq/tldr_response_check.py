@@ -36,6 +36,10 @@ For deliveries at/after RULES_FROM (14:18:07, when `noema:` became required):
       (trigger) time, and its body must mention the job name (from the RAVI tag or job_id) or the report time.
       Creation time = mtime of plans/hq/inbox_ravi/_alloc/r-<N>.lock (written once by new_note.py at
       allocation, never edited afterwards); fallback = the note's own mtime (later edits move it).
+      A-25 (2026-12-16 18:43 liaison audit: citation lagged one note 5x, 18:19-18:45, e.g. spec-gap
+      cited r-1276 wake1839 while the decision sat in r-1277): the body must NAME the job (tag word,
+      job_id, or alias below, word-boundary) -- a generic word from the job_id ("audit", "30min")
+      or the report time alone no longer passes, and every violation line carries the reply seq.
   (c) every Hadi message in main (role user, source runtime, text not starting with `[` or `Additional input`)
       needs a plans/hq/HADI_SHARED.jsonl entry whose note was created within SHARE_WINDOW (5 min) of the
       message and whose body contains the message's opening words verbatim (whitespace-normalised).
@@ -122,7 +126,7 @@ def turns(rows):
             if cur:
                 out.append(cur)
             cur = {"job": r.get("job") if r.get("src") == "scheduler.cron" else None,
-                   "at": r.get("at_est"), "replies": [],
+                   "at": r.get("at_est"), "seq": r.get("seq"), "replies": [],
                    "worker_head": (r.get("worker_head") or "").strip()} \
                 if r.get("src") == "scheduler.cron" else None
             continue
@@ -152,6 +156,34 @@ NOTE_LOOKUP = [note_info]
 NOEMA_RE = re.compile(r"noema:\s*r-(\d+)")
 TAG_RE = re.compile(r"\[RAVI\s*→\s*([A-Za-z-]+)(?:\s+(\d{1,2}:\d{2}))?")
 
+# A-25: words that count as the note NAMING the job it answers. Deliberately
+# not job_id fragments: "audit"/"30min"/"tldr" appear in notes for other jobs
+# and let the one-note citation lag pass (r-1276 cited for spec-gap).
+JOB_ALIASES = {
+    "sz-tldr-5min": ("sprint",),
+    "sz-noema-liaison": ("liaison",),
+    "sz-dashboard-30min": ("dashboard",),
+    "sz-spec-gap-audit": ("spec-gap", "specgap", "spec gap"),
+    "sz-deviation-top10": ("deviation",),
+    "sz-manifesto-hourly": ("manifesto",),
+    "sz-ctx-lane-tldr": ("context lane", "ctx lane", "context tldr"),
+    "sz-prod-lane-tldr": ("production lane", "prod lane", "production tldr"),
+    "sz-testb-lane-tldr": ("testb lane", "testb tldr", "reviews lane"),
+}
+
+
+def names_job(body, job, tag=None):
+    """True iff body names this job: its job_id, an alias, or the RAVI tag
+    word, on word boundaries (so 'sprints'/'dashboarding' do not count)."""
+    low = (body or "").lower()
+    names = set(JOB_ALIASES.get(job or "", ()))
+    if job:
+        names.add(job.lower())
+    if tag:
+        names.add(tag.lower())
+    return any(re.search(r"(?<![a-z0-9-])" + re.escape(n) + r"(?![a-z0-9-])", low)
+               for n in names if n)
+
 
 def judge_noema(t):
     """Checks (a)+(b) for one delivery turn at/after RULES_FROM. Returns miss list."""
@@ -178,12 +210,11 @@ def judge_noema(t):
     if made <= _est(t["at"]):
         miss.append(f"noema: r-{n} created {made:%H:%M:%S}, before delivery {t['at'][11:]} (false citation)")
     tag = TAG_RE.search(ravi)
-    keys = {k.lower() for k in [tag.group(1) if tag else "", (t["job"] or "").split("-")[-1]] if k}
-    keys |= {k.lower() for k in (t["job"] or "").replace("sz-", "").split("-") if len(k) > 4}
-    hhmm = {t["at"][11:16]} | ({tag.group(2).zfill(5)} if tag and tag.group(2) else set())
-    low = body.lower()
-    if not any(k in low for k in keys) and not any(h in body for h in hhmm):
-        miss.append(f"noema: r-{n} never mentions {sorted(keys)} or {sorted(hhmm)}")
+    if not names_job(body, t.get("job"), tag.group(1) if tag else None):
+        want = sorted(set(JOB_ALIASES.get(t.get("job") or "", ())) |
+                      ({t["job"]} if t.get("job") else set()))
+        miss.append(f"noema: r-{n} never names the job {want} "
+                    f"(citation lag: note answers another report)")
     return miss
 
 
@@ -308,7 +339,9 @@ def check(pages):
         m = m + judge_noema(t)
         s[0] += 1; s[1] += p; s[2] += d
         if m:
-            misses.append((t["at"], t["job"], "; ".join(m)))
+            seq = next((x.get("seq") for x in t["replies"] if x.get("ravi_line")),
+                       t.get("seq"))
+            misses.append((t["at"], t["job"], seq, "; ".join(m)))
     print(f"{'job':28} delivered prefixed responded(did)")
     for j, (n, p, d) in sorted(stats.items()):
         print(f"{j:28} {n:9} {p:8} {d:15}")
@@ -316,7 +349,7 @@ def check(pages):
     print(f"{'TOTAL':28} {tot[0]:9} {tot[1]:8} {tot[2]:15}")
     print(f"misses: {len(misses)}")
     for m in misses:
-        print(f"  {m[0]}  {m[1]}: {m[2]}")
+        print(f"  {m[0]}  {m[1]} seq={m[2]}: {m[3]}")
     hm, sm = hadi_msgs(rows), judge_shares(rows)
     print(f"hadi messages: {len(hm)}  shared within 5 min: {len(hm) - len(sm)}  unshared: {len(sm)}")
     for m in sm:
@@ -348,8 +381,10 @@ def selftest():
     with tempfile.TemporaryDirectory() as td:
         p = os.path.join(td, "p0.json"); json.dump({"rows": rows}, open(p, "w"))
         import io, contextlib
-        with contextlib.redirect_stdout(io.StringIO()):
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
             assert check([p]) == 1
+        assert "seq=4" in buf.getvalue(), buf.getvalue()  # A-25: violations carry reply seq
         p2 = os.path.join(td, "p1.json"); json.dump({"rows": rows[:2] + rows[8:10]}, open(p2, "w"))
         with contextlib.redirect_stdout(io.StringIO()):
             assert check([p2]) == 0
@@ -380,7 +415,23 @@ def selftest():
         gh = judge_noema(t("14:30:10", "[RAVI → LIAISON 14:30] found: x did: y noema: r-999"))
         assert gh == ["noema: r-999 does not exist"], gh                     # 13 nonexistent note refused
         un = judge_noema(t("14:30:10", "[RAVI → LIAISON 14:30] found: x did: y noema: r-202"))
-        assert len(un) == 1 and "never mentions" in un[0], un                # 14 note unrelated to job refused
+        assert len(un) == 1 and "never names the job" in un[0], un           # 14 note unrelated to job refused
+        # --- A-25 plants: one-note citation lag (liaison audit 18:43) ---
+        notes["203"] = (_est(T + "14:44:35"), "# r-203 — wake 1839: stamped DONE; audit gate credited")
+        notes["204"] = (_est(T + "14:45:23"), "# r-204 — spec-gap 14:40: deviation 242")
+        def sg(at, line): return {"job": "sz-spec-gap-audit", "at": T + at,
+                                   "seq": 31483, "replies": [{"seq": 31490, "ravi_line": line}]}
+        lag = judge_noema(sg("14:44:00", "[RAVI → SPEC-GAP] found: x did: y noema: r-203"))
+        assert len(lag) == 1 and "never names the job" in lag[0] and "citation lag" in lag[0], lag
+        # 30 lagging note (created after trigger, answers previous report) refused:
+        #    generic "audit" in its body no longer passes for sz-spec-gap-audit
+        assert judge_noema(sg("14:44:00", "[RAVI → SPEC-GAP] found: x did: y noema: r-204")) == []
+        # 31 correct decision-carrying citation passes
+        mf = judge_noema(sg("14:44:00", "[RAVI → SPEC-GAP] did: y noema: r-204"))
+        assert mf == ["no found:"], mf                                       # 32 missing found: flagged (A-25)
+        assert names_job("the sprint answer", "sz-tldr-5min") and \
+            not names_job("sprints and dashboards", "sz-tldr-5min") and \
+            not names_job("audit of the 30min tldr", "sz-spec-gap-audit")    # 33 word-boundary naming
         assert judge_noema(t("14:10:00", "[RAVI → LIAISON] did: y")) == []   # 15 before RULES_FROM: not judged
         assert RAVI_RE.search("[RAVI → SPRINT 14:07] found: x did: - minted R9") and \
             not RAVI_RE.search("[RAVI → SPRINT] found: x, verifying")       # 17 found-before-did passes, no did refused
@@ -422,7 +473,7 @@ def selftest():
     assert len(m28) == 1 and "did not paste verbatim" in m28[0], m28                             # 28 tagless + summarised: both named
     m29 = judge(aturn("sz-deviation-top10", "", "Deviation round done"))[2]
     assert len(m29) == 1 and "prefix owner: producer sz-deviation-top10" in m29[0], m29          # 29 no evidence: producer named owner
-    print("selftest 30/30 OK")
+    print("selftest 34/34 OK")
 
 
 if __name__ == "__main__":

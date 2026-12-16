@@ -114,6 +114,7 @@ own_minutes: ''
 attempts: 0
 writer: Ravi
 reviewer_writer: Noema
+input_sha: 42b7574c30279c89fa52d7cf31f07f7c6206c7c0
 history:
 - 2026-12-16T04:16:45+00:00 PLANNED->PENDING minted
 - '2026-12-16T04:19:22+00:00 PENDING->HELD unit-of-five cap (Hadi 22:55): PANEL-IMAGE waits until one of jobs1-3/OPS pair graduates at star5; r-911 supersedes r-910 P2 mint'

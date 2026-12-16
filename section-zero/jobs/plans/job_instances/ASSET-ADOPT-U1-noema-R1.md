@@ -143,6 +143,7 @@ image_min_px:
 - 1920
 - 1080
 lead_inbox: inbox_noema
+input_sha: 7cd915cc7be51b6d393288b5ddbb6749d099065e
 history:
 - 2026-12-16T21:41:49+00:00 PLANNED->PENDING minted
 - 2026-12-16T21:42:20+00:00 PENDING->CLAIMABLE inputs ready

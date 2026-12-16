@@ -106,7 +106,7 @@ drafted_by: Ravi (D41/D42 v-next draft, Noema's view owed)
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-u5p7-P4-ravi-R2
 type_version: 9
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'PANEL-IMAGE v9 test round R2 (ravi side, same input both sides): remake approved panel P4 of Unit 5 approved v5 panels P3 (page 6 top) and P4 (page 7 bottom); pages 6/7 are not 2x2 and their
   TARGET diagrams are multi-frame by design, excluded (D42 anchor 2). ref_kind approved_panel, style_category COMPUTER SPACE (V41 map in fill). One generated plate image, composition from composition_ref,
@@ -145,8 +145,8 @@ claimed_at: '2026-12-16T23:53:15+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T23:56:30+00:00'
+own_minutes: 3.2
 attempts: 0
 side: ravi
 run_kind: test
@@ -192,10 +192,13 @@ history:
 - 2026-12-16T23:37:56+00:00 PLANNED->PENDING minted
 - 2026-12-16T23:39:35+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T23:53:15+00:00 CLAIMABLE->CLAIMED by TestB-1852
+- 2026-12-16T23:56:30+00:00 CLAIMED->RUNNING
+- 2026-12-16T23:56:30+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-u5p7-P4-ravi-R2/P4.png
 kill_at: '2026-12-17T00:13:15+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+seal_output: plans/job_instances/PDF-PANEL-IMAGE-u5p7-P4-ravi-R2/P4.png
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

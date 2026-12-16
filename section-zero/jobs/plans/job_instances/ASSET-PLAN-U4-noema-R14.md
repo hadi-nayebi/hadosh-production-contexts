@@ -155,6 +155,7 @@ lead_inbox: inbox_noema
 side: noema
 run_kind: test
 priority: 4
+input_sha: 8399d6df2c58dcc07507dfca36d9d7ef759e3dbd
 history:
 - 2026-12-16T20:14:21+00:00 PLANNED->PENDING minted
 - 2026-12-16T20:14:44+00:00 PENDING->CLAIMABLE inputs ready

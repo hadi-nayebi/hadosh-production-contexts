@@ -105,6 +105,7 @@ own_minutes: ''
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
+input_sha: fc5781a25b3ae00be64b210d8b2f5c48926317aa
 history:
 - 2026-12-16T04:27:37+00:00 PLANNED->PENDING minted
 - 2026-12-16T04:30:42+00:00 PENDING->CLAIMABLE inputs ready

@@ -162,6 +162,7 @@ attempt_history:
   verdict: 'no'
   cause: 'plan_check exit3 REFUSED workshop-background: role ''workshop room background'' not canonical slug (v21); slug-fixing that in scratch next refusal open-dictionary role ''open dictionary book''
     same rule; hq_note exit0. v20 instance, current checker canonical-slug rule; redo at current version with slug roles'
+input_sha: a92c96ca3dab9e8e5e8bc9e7ac9ae6e3709da648
 history:
 - 2026-12-16T23:05:40+00:00 PLANNED->PENDING redo of ASSET-PLAN-U1-noema-R16
 - 2026-12-16T23:06:15+00:00 PENDING->CLAIMABLE inputs ready

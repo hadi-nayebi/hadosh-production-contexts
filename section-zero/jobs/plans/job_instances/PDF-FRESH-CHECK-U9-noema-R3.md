@@ -138,7 +138,7 @@ priority: 1
 side: noema
 lead_inbox: inbox_noema
 completes_star_pair: true
-input_sha: 43a904b176b6dd9daf5e091ad2fdcde35a83d2c1
+input_sha: cb096375154a70d7dbb7764e8c8b2c452c5ef3f4
 history:
 - 2026-12-16T23:47:07+00:00 PLANNED->PENDING minted
 - 2026-12-16T23:47:43+00:00 PENDING->CLAIMABLE inputs ready

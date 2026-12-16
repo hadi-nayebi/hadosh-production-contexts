@@ -213,6 +213,7 @@ banned_fonts:
 side: noema
 run_kind: test
 priority: 5
+input_sha: 1fa5694ab71221d02e681fc3ffb2952e60f00825
 history:
 - 2026-12-16T19:54:03+00:00 PLANNED->PENDING minted
 - 2026-12-16T19:55:02+00:00 PENDING->CLAIMABLE inputs ready

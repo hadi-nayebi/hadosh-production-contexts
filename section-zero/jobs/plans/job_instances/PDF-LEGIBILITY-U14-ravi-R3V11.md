@@ -191,6 +191,7 @@ min_caption_px: 36
 expected_pages: 4
 banned_fonts:
 - Helvetica
+input_sha: ece8e9e52676115efea176c2994fb1cdefe36e7f
 history:
 - 2026-12-16T18:06:37+00:00 PLANNED->PENDING minted
 - 2026-12-16T18:10:55+00:00 PENDING->CLAIMABLE inputs ready

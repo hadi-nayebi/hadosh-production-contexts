@@ -237,6 +237,7 @@ banned_fonts:
 side: noema
 run_kind: test
 priority: 5
+input_sha: c0512c3162af511c1280b7af3f0199dde0209550
 history:
 - 2026-12-16T18:33:24+00:00 PLANNED->PENDING minted
 - 2026-12-16T18:33:51+00:00 PENDING->HELD waiting plans/context/units/unit-04/APPROVED.md

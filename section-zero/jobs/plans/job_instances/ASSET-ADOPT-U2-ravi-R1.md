@@ -143,6 +143,7 @@ lead_inbox: inbox_ravi
 side: ravi
 run_kind: production
 priority: 5
+input_sha: 3798f11601b6ed338385e32b937a43848af8c3f2
 history:
 - 2026-12-16T21:41:36+00:00 PLANNED->PENDING minted
 - 2026-12-16T21:42:23+00:00 PENDING->CLAIMABLE inputs ready

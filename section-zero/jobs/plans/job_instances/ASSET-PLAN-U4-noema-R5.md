@@ -156,6 +156,7 @@ beat_ids: B036,B037,B038,B039,B040,B041,B042,B043,B044,B045,B046,B047,B048
 priority: 5
 run_kind: test
 side: noema
+input_sha: 8399d6df2c58dcc07507dfca36d9d7ef759e3dbd
 history:
 - 2026-12-16T18:43:51+00:00 PLANNED->PENDING minted
 - 2026-12-16T18:44:46+00:00 PENDING->CLAIMABLE inputs ready
