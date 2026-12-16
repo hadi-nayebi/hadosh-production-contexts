@@ -1,0 +1,19 @@
+00:40:31 step 0 RUN cd ~/workspace/section-zero/polish; mkdir -p plans/hq/lane_tldr/Context; read OPS-LANE-TLDR v7; prev 0030 TLDR+resp paired
+00:40:31 step 0 EXIT 0 dirs ready, prev paired
+00:40:37 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+00:40:39 step 1 EXIT 0 fresh head fetched
+00:40:44 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0040 --side ravi --claim
+00:40:51 step 2 EXIT 0 lane_wake claim
+00:40:57 step 3 RUN read instance, history files, _later, segments, transcript
+00:41:40 step 3 EXIT 0 instance v9, history, segments S1 B079.1/B079.2, transcript read; cite blobs at FETCH_HEAD equal sources
+00:41:40 step 4 RUN write context_pack.md and submit record
+00:41:40 DECIDE claims copy/close-paraphrase cited text only, no added spatial/causal words (later embellishment finding); cite commit FETCH_HEAD blobs equal three source shas
+00:41:40 step 4 EXIT 0 files written
+00:41:49 step 5 RUN deliverable checks verbatim (pdf_checks context; container_checks note)
+00:41:49 step 5 EXIT 0 deliverable checks 2/2
+00:41:57 step 6 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U8S1-ravi-R5 --output plans/job_instances/PDF-SEG-CONTEXT-U8S1-ravi-R5/context_pack.md
+00:41:57 step 6 EXIT 0 sealed
+00:42:18 step 7 RUN write TLDR 20261216-0040.md
+00:42:18 step 7 EXIT 0 TLDR written
+00:42:27 step 8 RUN python3 plans/context/jobcommit.py TLDR-0040 context-pack-unit08-s1 --files instance context_pack submit TLDR log --author ravi
+00:42:30 step 8 EXIT 0 jobcommit TLDR-0040 queued

@@ -69,7 +69,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U8S1-ravi-R5
 type_version: 9
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'Job 2 round 5 (star 5/5 graduation attempt) on PDF-SEG-CONTEXT v9: context pack unit-08 S1 (B079.1-B079.2), canonical input Ravi DONE U8 segments 2656b868, vary-input ruling Hadi 23:28 (round
   4 was unit-07 S1); ravi side, lane TLDR picks CLAIMABLE'
@@ -97,10 +97,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Context-0040
+claimed_at: '2026-12-16T05:40:50+00:00'
+done_at: '2026-12-16T05:41:57+00:00'
+own_minutes: 1.1
 attempts: 0
 writer: Ravi
 reviewer_writer: Noema
@@ -109,7 +109,11 @@ side: ravi
 history:
 - 2026-12-16T05:38:28+00:00 PLANNED->PENDING minted
 - 2026-12-16T05:38:39+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T05:40:50+00:00 CLAIMABLE->CLAIMED by Context-0040
+- 2026-12-16T05:41:57+00:00 CLAIMED->RUNNING
+- 2026-12-16T05:41:57+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U8S1-ravi-R5/context_pack.md
+kill_at: '2026-12-16T06:00:50+00:00'
+seal_output: plans/job_instances/PDF-SEG-CONTEXT-U8S1-ravi-R5/context_pack.md
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
