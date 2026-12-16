@@ -34,8 +34,13 @@ def check(text, prev_text=None):
             vals[k] = got[0].strip()
     if "owner" in vals and vals["owner"].lower() not in OWNERS:
         errs.append(f"owner {vals['owner']!r} not a routable owner {sorted(OWNERS)}")
-    if "action" in vals and not vals["action"].lower().startswith(ACTIONS):
-        errs.append(f"action must start one of {ACTIONS}: {vals['action'][:60]!r}")
+    if "action" in vals:
+        if not vals["action"].lower().startswith(ACTIONS):
+            errs.append(f"action must start one of {ACTIONS}: {vals['action'][:60]!r}")
+        elif not re.search(r"[A-Za-z0-9]", vals["action"].split(":", 1)[1]):
+            # watchdog1805 plant: "action: direct:" passed -- a route with
+            # no payload routes nothing, same ceremony as no action.
+            errs.append(f"action route has empty payload, routes nothing: {vals['action'][:60]!r}")
     if "flaw" in vals and len(vals["flaw"].split()) < 4:
         errs.append("flaw: needs a named gap with evidence (>=4 words), not a label")
     if prev_text and "flaw" in vals:
@@ -66,7 +71,11 @@ def selftest():
     none_found = ("flaw: none-found checked inbox locks census this wake\n"
                   "action: worker:execute drain claimable mirrors\nowner: execute\n")
     assert check(none_found, prev_text=none_found) == []; ok += 1
-    print(f"tldr_flaw_check selftest {ok}/9 PASS"); return 0
+    assert check(good.replace("action: direct:normalize stamp + parser alias + malformed RED",
+                              "action: direct:")); ok += 1       # empty payload refused
+    assert check(good.replace("action: direct:normalize stamp + parser alias + malformed RED",
+                              "action: worker:  ")); ok += 1     # blank payload refused
+    print(f"tldr_flaw_check selftest {ok}/11 PASS"); return 0
 
 if __name__ == "__main__":
     if "--selftest" in sys.argv: raise SystemExit(selftest())

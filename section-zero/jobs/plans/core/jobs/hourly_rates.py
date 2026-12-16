@@ -59,6 +59,11 @@ def gap_stamps(plans, start, end):
             if "ts" not in r and "at" in r: r["ts"] = r["at"]
             if "unit" not in r and r.get("units"): r["unit"] = "+".join(r["units"])
             t = dt.datetime.fromisoformat(r["ts"])
+            if t.tzinfo is None:
+                raise ValueError("naive ts")  # watchdog1805 plant: naive ts crashed compare
+            mins = float(r["minutes"])
+            if mins < 0:
+                raise ValueError("negative minutes")  # rendered -500 worker-min
         except (ValueError, KeyError, TypeError, AttributeError):
             out.append({"malformed": line[:80]})  # counted RED below, never silent
             continue
@@ -213,7 +218,13 @@ def selftest():
         s3 = render(d, 60, now)
         assert "2 units, 19 worker-min" in s3 and "watchdog1753 a+b" in s3, s3
         assert "RED malformed gap stamps" in s3 and "not json at all" in s3, s3
-        print("hourly_rates selftest 12/12 PASS")
+        # watchdog1805 plants: naive ts must not crash, negative minutes RED
+        open(os.path.join(d, "hq", "gap_stamps.jsonl"), "a").write(
+            '{"ts":"2026-12-16T22:25:00","stream":"naive","unit":"x","sha":"a","minutes":5}\n'
+            '{"ts":"2026-12-16T22:26:00+00:00","stream":"neg","unit":"x","sha":"b","minutes":-500}\n')
+        s4 = render(d, 60, now)
+        assert "RED malformed gap stamps" in s4 and "2 units, 19 worker-min" in s4, s4
+        print("hourly_rates selftest 13/13 PASS")
     finally:
         shutil.rmtree(d)
 

@@ -403,7 +403,8 @@ def workclaim_errs(paths, existing, contents, existing_contents=None, now=None):
 # a path in this manifest or the existing tree, a note id, or a commit
 # hex. did: none / fake path / missing lines refuse, so a report that
 # caused no landed action cannot land as if it did. Enforced when note
-# content is given (gh_batch always gives it); no-content callers skip.
+# content is given (main() loads note content, watchdog1805 -- without
+# that load the CLI gate was toothless); no-content library callers skip.
 def note_action_errs(paths, existing, contents):
     errs = []
     pathset = {p for p in paths if isinstance(p, str)}
@@ -815,7 +816,7 @@ def main(argv):
         except Exception as e: print(f"usage: bad tree file: {e}", file=sys.stderr); return 2
     contents = {}
     for path, local in files.items():
-        if LANE_RESP_RX.search(path) or LANE_TLDR_RX.search(path) or INSTANCE_RX.search(path) or CLAIM_RX.search(path) or SUBMIT_RX.search(path) or path.endswith("plans/hq/HQ.json") or path.endswith("plans/plan/PIPELINE.md") or WORKCLAIM_RX.search(path) or any(path.endswith(s) for s in SINGLETONS):
+        if LANE_RESP_RX.search(path) or LANE_TLDR_RX.search(path) or INSTANCE_RX.search(path) or CLAIM_RX.search(path) or SUBMIT_RX.search(path) or path.endswith("plans/hq/HQ.json") or path.endswith("plans/plan/PIPELINE.md") or WORKCLAIM_RX.search(path) or NOTE_RX.search(path) or any(path.endswith(s) for s in SINGLETONS):
             try: contents[path] = open(local, encoding="utf-8", errors="replace").read()
             except Exception: pass  # missing content -> refused unproven in validate
             # paired TLDR: in manifest, else beside the resp local file
