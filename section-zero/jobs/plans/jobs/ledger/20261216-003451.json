@@ -1,0 +1,37 @@
+[
+ {
+  "job_id": "TLDR-0032a",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "job_types/INDEX.md",
+   "job_types/_claims/locks/PDF-SEG-DRAFT.review.v14.lock",
+   "job_types/_reviews/PDF-SEG-DRAFT-ravi-r15.md"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "DRAFT v14 r15 accept + INDEX 99/1 + hadi-shared uuid rows",
+  "enqueued_at": 1797399267.6481612
+ },
+ {
+  "job_id": "SWEEP-0034",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-DRAFT-U7S1-ravi-R4-submit.md",
+   "hq/lane_tldr/Context/20261216-0030.md"
+  ],
+  "deletes": [],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
