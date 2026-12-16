@@ -1,0 +1,2 @@
+instance: PDF-SEG-IMAGE-U11S1-noema-R5
+result: SUBMITTED pages.json segment S1 panels P1-P3 placed once in order on one page (panels_per_page 4), P1 silent, P2/P3 lettered verbatim from draft with bold keywords, axis_labels [] for P1/P2/P3 exactly as draft, panel_images prompt_sha/image_sha bound to draft prompt files, placed image bytes and provenance records; panels viewed (token space pull-back, word tokens with arrows, arrows converging to boat family), no text in images

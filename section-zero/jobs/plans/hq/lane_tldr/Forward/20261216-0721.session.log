@@ -1,0 +1,12 @@
+session_id: worker-forward-0721-19ac5c94
+RUN sync muse/sz-jobs head e9f1beca3215351a4906c3e8e1749aea2f252bec fetch 496 blobs exit 0 syncset 5/5 present (hq_append.py clock.py HQ.json LESSONS.md team_post.py)
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v9 lanes.noema.yaml Forward builder max_claimed 1 exit 0
+RUN read previous Forward 0703 TLDR+resp pair closed exit 0
+RUN lane_wake.py --lane Forward --worker Forward-0721 --side noema --claim exit 0 claimed PDF-SEG-IMAGE-U11S1-noema-R5 kill 2026-12-16T12:50:29Z injected skill PDF-SEG-IMAGE@f563cd7b8411 standards transcript,visual
+DECIDE bold keywords boatness/direction, vessel/water, word/direction, boat; words unchanged from draft balloons
+RUN read HISTORY files U11S1-ravi-R5 SUBMITTED, U6S1-noema-R4-R DONE, TestB 0422/0449/0449-resp, _later/PDF-SEG-IMAGE.md exit 0
+RUN built pages.json segment S1 P1-P3 one page P1 silent axis_labels []x3 prompt_sha/image_sha bound exit 0
+RUN viewed panel montage P1/P2/P3 1920x1080 each, scenes match briefs, no text in images exit 0
+RUN deliverable checks verbatim panels_placed/page_count/lettering/hq_note 4/4 exit 0
+RUN jobs.py seal PDF-SEG-IMAGE-U11S1-noema-R5 --output pages.json exit 0 SUBMITTED own 7.8 skill pin preserved
+SKIP none
