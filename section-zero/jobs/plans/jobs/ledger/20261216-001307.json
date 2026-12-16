@@ -1,0 +1,18 @@
+[
+ {
+  "job_id": "TLDR-0014L",
+  "author": "ravi",
+  "files": [
+   "core/jobs/layer_ledger.py"
+  ],
+  "deletes": [],
+  "lines_added": 63,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "layer_ledger.py: findings per jigsaw layer per run (selftest 3/3, 5 Context pairs backfilled)",
+  "enqueued_at": 1797397915.4039237
+ }
+]
