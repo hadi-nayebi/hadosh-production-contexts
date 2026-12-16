@@ -338,8 +338,40 @@ def close(parent, expect, terminal=None, optional=(), counts=None, pdf=None, uni
                 d = by_id.get(dep)
                 if d is None:
                     errs.append(f"{k['instance_id']}: depends_on {dep!r} is not a sibling child")
+                elif dep == k.get('instance_id'):
+                    errs.append(f"{k['instance_id']}: depends_on itself")
+                elif d.get('lifecycle') not in FINISHED:
+                    errs.append(f"{k['instance_id']}: depends_on {dep} is not a finished sibling "
+                                f"(lifecycle {d.get('lifecycle')!r}); a redo, not the dead original, is the edge")
                 elif done and instant(d.get('done_at')) and instant(d.get('done_at')) > done:
                     errs.append(f"{k['instance_id']}: done before its dependency {dep}")
+        # Per-kind edges (H-STRICT-CHILDREN, UNIT-JSON r10-1): --expect-types
+        # is minted in dependency order, so under --strict-children every
+        # finished child past the first expected type must carry at least
+        # one depends_on edge to a finished sibling of an earlier expected
+        # type (optional types count as after every expected type), and the
+        # terminal child must depend directly on every other finished
+        # sibling. All-empty edges closed clean before this gate.
+        order = {t: i for i, t in enumerate(expect)}
+        fin_kids = [k for k in kids if k.get('lifecycle') in FINISHED]
+        for k in fin_kids:
+            deps = k.get('depends_on_instances')
+            deps = deps if isinstance(deps, list) else []
+            if terminal and k.get('type_id') == terminal:
+                missing = sorted({x['instance_id'] for x in fin_kids
+                                  if x['instance_id'] != k['instance_id']} - set(deps))
+                if missing:
+                    errs.append(f"{k['instance_id']}: terminal {terminal} must depend directly "
+                                f"on every other finished sibling; missing edges {missing}")
+            elif order.get(k.get('type_id'), len(expect)) > 0:
+                earlier = [dep for dep in deps
+                           if by_id.get(dep, {}).get('lifecycle') in FINISHED
+                           and order.get(by_id[dep].get('type_id'), len(expect))
+                               < order.get(k.get('type_id'), len(expect))]
+                if not earlier:
+                    errs.append(f"{k['instance_id']}: {k.get('type_id')} carries no depends_on edge "
+                                f"to a finished sibling of an earlier expected type "
+                                f"(expect order is dependency order; empty edges never close)")
     for t, n in (counts or {}).items():
         got = len({sc for (tt, sc) in groups if tt == t})
         if got != n: errs.append(f'{t}: {got} child groups, want {n} (one per scene/beat in the pinned source)')
@@ -932,15 +964,23 @@ def selftest():
                     depends_on_instances=[], claimed_at='2026-01-01T00:00:00', done_at='2026-01-01T01:00:00')
         base.update(kw); W(iid, **base)
     sp('sp-a', 'A'); sp('sp-b', 'B', depends_on_instances=['sp-a'], done_at='2026-01-01T02:00:00')
-    sp('sp-fin', 'FIN', depends_on_instances=['sp-b'], done_at='2026-01-01T03:00:00')
+    sp('sp-fin', 'FIN', depends_on_instances=['sp-a', 'sp-b'], done_at='2026-01-01T03:00:00')
     ok += good(close, 'SP', exp, 'FIN', (), None, None, None, (), (), None, True)
+    sp('sp-fin', 'FIN', depends_on_instances=['sp-b'], done_at='2026-01-01T03:00:00')
+    ok += bad(close, 'SP', exp, 'FIN', (), None, None, None, (), (), None, True)      # terminal missing direct edge to sp-a (H-STRICT-CHILDREN)
+    sp('sp-fin', 'FIN', depends_on_instances=['sp-a', 'sp-b'], done_at='2026-01-01T03:00:00')
+    sp('sp-b', 'B', depends_on_instances=[], done_at='2026-01-01T02:00:00')
+    ok += bad(close, 'SP', exp, 'FIN', (), None, None, None, (), (), None, True)      # mid-chain empty edges (r10-1 plant)
+    sp('sp-b', 'B', depends_on_instances=['sp-fin'], done_at='2026-01-01T02:00:00')
+    ok += bad(close, 'SP', exp, 'FIN', (), None, None, None, (), (), None, True)      # edge only to a later type
+    sp('sp-b', 'B', depends_on_instances=['sp-a'], done_at='2026-01-01T02:00:00')
     sp('sp-b', 'B', source=[{'path': 'u.json', 'sha': 'banana'}], depends_on_instances=[], target_files=[],
        claimed_at='2026-01-01T05:00:00', done_at='2026-01-01T02:00:00')
     ok += bad(close, 'SP', exp, 'FIN', (), None, None, None, (), (), None, True)      # banana source/empty targets/done<claimed
     sp('sp-b', 'B', depends_on_instances=['sp-a'], done_at='2026-01-01T02:00:00')
-    sp('sp-fin', 'FIN', depends_on_instances=['sp-b'], done_at='2099-01-01T03:00:00')
+    sp('sp-fin', 'FIN', depends_on_instances=['sp-a', 'sp-b'], done_at='2099-01-01T03:00:00')
     ok += bad(close, 'SP', exp, 'FIN', (), None, None, None, (), (), None, True)      # future terminal done_at
-    sp('sp-fin', 'FIN', depends_on_instances=['sp-b'], done_at='2026-01-01T03:00:00')
+    sp('sp-fin', 'FIN', depends_on_instances=['sp-a', 'sp-b'], done_at='2026-01-01T03:00:00')
     sp('sp-b', 'B', scope={'video': 'v', 'unit': 'u1', 'segment': 'seg999', 'banana': 'winner'},
        depends_on_instances=['sp-a'], done_at='2026-01-01T02:00:00')
     ok += bad(close, 'SP', exp, 'FIN', (), None, None, uf3)                           # extra segment/banana scope keys

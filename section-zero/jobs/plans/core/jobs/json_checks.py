@@ -72,6 +72,19 @@ Usage:
                  (pulse_min_spacing_s/pulse_duration_s top-level positive numbers; a nested
                  {"standards": {...}} wrapper refuses, negative/zero refuse for any kind),
                  beat/choreo indexes non-negative, and check_all --config exits 0 (r4, r5)
+  json_checks.py validate SCHEMA INSTANCE [--schema-id ID] [--expect-refuse]
+                 exit 0 only if INSTANCE structurally validates against SCHEMA
+                 (JSON-Schema subset: type/const/enum/required/properties/
+                 additionalProperties/items/minItems/maxItems/uniqueItems/
+                 minLength/maxLength/pattern/minimum/maximum/exclusive*/
+                 minProperties/maxProperties/allOf/anyOf/oneOf/not; bool is
+                 not integer/number; const/enum type-sensitive). Unknown
+                 schema keywords and malformed schemas exit 2, never a
+                 silent pass; duplicate keys / NaN / unreadable files exit 2.
+                 --schema-id binds SCHEMA.schema == ID. --expect-refuse
+                 inverts only a structural verdict (refused=0, valid=1) so
+                 old-shape refusal never passes on a missing file the way
+                 a bare `! validate ...` does (SCHEMA-CHANGE HELD plan job).
   json_checks.py selftest
 Exit: 0 ok · 1 finding (printed) · 2 usage/unreadable.
 """
@@ -1111,6 +1124,163 @@ def cmd_choreo_add(before, after, beat_index, choreo_index, target, kind, anchor
     return 0
 
 
+_VALIDATE_KEYWORDS = {'type', 'const', 'enum', 'required', 'properties',
+    'additionalProperties', 'items', 'minItems', 'maxItems', 'uniqueItems',
+    'minLength', 'maxLength', 'pattern', 'minimum', 'maximum',
+    'exclusiveMinimum', 'exclusiveMaximum', 'minProperties', 'maxProperties',
+    'allOf', 'anyOf', 'oneOf', 'not', '$schema', '$id', 'title', 'description',
+    'schema'}
+_VALIDATE_TYPES = {'object', 'array', 'string', 'number', 'integer', 'boolean', 'null'}
+
+
+def _schema_errors(sch, path='$schema'):
+    """Malformed/unsupported schema -> errors (exit 2), never silent pass."""
+    if not isinstance(sch, dict):
+        return [f'{path}: schema is not an object']
+    errs = [f'{path}: unknown keyword {k!r}' for k in sorted(set(sch) - _VALIDATE_KEYWORDS)]
+    t = sch.get('type')
+    if t is not None and not (isinstance(t, str) and t in _VALIDATE_TYPES
+            or isinstance(t, list) and t and all(isinstance(x, str) and x in _VALIDATE_TYPES for x in t)
+            and len(set(t)) == len(t)):
+        errs.append(f'{path}.type: not a type name or unique list of type names')
+    if 'enum' in sch and not (isinstance(sch['enum'], list) and sch['enum']):
+        errs.append(f'{path}.enum: not a non-empty list')
+    if 'required' in sch and not (isinstance(sch['required'], list)
+            and all(isinstance(x, str) for x in sch['required'])
+            and len(set(sch['required'])) == len(sch['required'])):
+        errs.append(f'{path}.required: not a list of unique strings')
+    if 'properties' in sch:
+        if not isinstance(sch['properties'], dict):
+            errs.append(f'{path}.properties: not an object')
+        else:
+            for k, v in sorted(sch['properties'].items()):
+                errs += _schema_errors(v, f'{path}.properties.{k}')
+    ap = sch.get('additionalProperties')
+    if isinstance(ap, dict):
+        errs += _schema_errors(ap, f'{path}.additionalProperties')
+    elif ap is not None and not isinstance(ap, bool):
+        errs.append(f'{path}.additionalProperties: not a boolean or schema')
+    if 'items' in sch:
+        errs += _schema_errors(sch['items'], f'{path}.items')
+    for kw in ('minItems', 'maxItems', 'minLength', 'maxLength', 'minProperties', 'maxProperties'):
+        if kw in sch and not (isinstance(sch[kw], int) and not isinstance(sch[kw], bool) and sch[kw] >= 0):
+            errs.append(f'{path}.{kw}: not a non-negative integer')
+    if 'uniqueItems' in sch and not isinstance(sch['uniqueItems'], bool):
+        errs.append(f'{path}.uniqueItems: not a boolean')
+    if 'pattern' in sch:
+        if not isinstance(sch['pattern'], str):
+            errs.append(f'{path}.pattern: not a string')
+        else:
+            try: re.compile(sch['pattern'])
+            except re.error as e: errs.append(f'{path}.pattern: invalid regex {e}')
+    for kw in ('minimum', 'maximum', 'exclusiveMinimum', 'exclusiveMaximum'):
+        if kw in sch and not (isinstance(sch[kw], (int, float)) and not isinstance(sch[kw], bool)
+                              and math.isfinite(sch[kw])):
+            errs.append(f'{path}.{kw}: not a finite number')
+    for kw in ('allOf', 'anyOf', 'oneOf'):
+        if kw in sch:
+            if not (isinstance(sch[kw], list) and sch[kw]):
+                errs.append(f'{path}.{kw}: not a non-empty list of schemas')
+            else:
+                for i, sub in enumerate(sch[kw]):
+                    errs += _schema_errors(sub, f'{path}.{kw}[{i}]')
+    if 'not' in sch:
+        errs += _schema_errors(sch['not'], f'{path}.not')
+    return errs
+
+
+def _type_ok(v, t):
+    return {'object': isinstance(v, dict), 'array': isinstance(v, list),
+            'string': isinstance(v, str), 'boolean': isinstance(v, bool),
+            'null': v is None,
+            'integer': isinstance(v, int) and not isinstance(v, bool),
+            'number': isinstance(v, (int, float)) and not isinstance(v, bool)
+                      and math.isfinite(v)}[t]
+
+
+def _validate(v, sch, path='$'):
+    errs = []
+    t = sch.get('type')
+    if t is not None:
+        types = [t] if isinstance(t, str) else t
+        if not any(_type_ok(v, x) for x in types):
+            return [f'{path}: expected type {"|".join(types)}, got {type(v).__name__}']
+    if 'const' in sch and not (type(v) is type(sch['const']) and v == sch['const']):
+        errs.append(f'{path}: != const {sch["const"]!r}')
+    if 'enum' in sch and not any(type(v) is type(e) and v == e for e in sch['enum']):
+        errs.append(f'{path}: {v!r} not in enum')
+    if isinstance(v, dict):
+        for k in sch.get('required', []):
+            if k not in v: errs.append(f'{path}: missing required key {k!r}')
+        props = sch.get('properties', {})
+        for k in sorted(v):
+            if k in props:
+                errs += _validate(v[k], props[k], f'{path}.{k}')
+            elif sch.get('additionalProperties') is False:
+                errs.append(f'{path}: additional key {k!r} refused')
+            elif isinstance(sch.get('additionalProperties'), dict):
+                errs += _validate(v[k], sch['additionalProperties'], f'{path}.{k}')
+        if 'minProperties' in sch and len(v) < sch['minProperties']:
+            errs.append(f'{path}: fewer than {sch["minProperties"]} properties')
+        if 'maxProperties' in sch and len(v) > sch['maxProperties']:
+            errs.append(f'{path}: more than {sch["maxProperties"]} properties')
+    if isinstance(v, list):
+        if 'items' in sch:
+            for i, x in enumerate(v):
+                errs += _validate(x, sch['items'], f'{path}[{i}]')
+        if 'minItems' in sch and len(v) < sch['minItems']:
+            errs.append(f'{path}: fewer than {sch["minItems"]} items')
+        if 'maxItems' in sch and len(v) > sch['maxItems']:
+            errs.append(f'{path}: more than {sch["maxItems"]} items')
+        if sch.get('uniqueItems'):
+            seen = [json.dumps(x, sort_keys=True) for x in v]
+            if len(set(seen)) != len(seen): errs.append(f'{path}: duplicate items')
+    if isinstance(v, str):
+        if 'minLength' in sch and len(v) < sch['minLength']:
+            errs.append(f'{path}: shorter than {sch["minLength"]}')
+        if 'maxLength' in sch and len(v) > sch['maxLength']:
+            errs.append(f'{path}: longer than {sch["maxLength"]}')
+        if 'pattern' in sch and not re.search(sch['pattern'], v):
+            errs.append(f'{path}: {v!r} does not match pattern {sch["pattern"]!r}')
+    if isinstance(v, (int, float)) and not isinstance(v, bool):
+        if 'minimum' in sch and v < sch['minimum']: errs.append(f'{path}: below minimum')
+        if 'maximum' in sch and v > sch['maximum']: errs.append(f'{path}: above maximum')
+        if 'exclusiveMinimum' in sch and v <= sch['exclusiveMinimum']:
+            errs.append(f'{path}: not above exclusiveMinimum')
+        if 'exclusiveMaximum' in sch and v >= sch['exclusiveMaximum']:
+            errs.append(f'{path}: not below exclusiveMaximum')
+    for sub in sch.get('allOf', []):
+        errs += _validate(v, sub, path)
+    if 'anyOf' in sch and not any(not _validate(v, sub, path) for sub in sch['anyOf']):
+        errs.append(f'{path}: matches no anyOf schema')
+    if 'oneOf' in sch and sum(1 for sub in sch['oneOf'] if not _validate(v, sub, path)) != 1:
+        errs.append(f'{path}: does not match exactly one oneOf schema')
+    if 'not' in sch and not _validate(v, sch['not'], path):
+        errs.append(f'{path}: matches the refused not schema')
+    return errs
+
+
+def cmd_validate(schema_file, instance_file, schema_id=None, expect_refuse=False):
+    try:
+        sch = _strict_json(schema_file); inst = _strict_json(instance_file)
+    except (OSError, ValueError) as e:
+        print(f'validate: {e}', file=sys.stderr); return 2
+    serrs = _schema_errors(sch)
+    if schema_id is not None and sch.get('schema') != schema_id:
+        serrs.append(f'schema id {sch.get("schema")!r} != pinned {schema_id!r}')
+    if serrs:
+        for e in serrs: print(f'validate SCHEMA REFUSED: {e}', file=sys.stderr)
+        return 2
+    errs = _validate(inst, sch)
+    if expect_refuse:
+        if errs:
+            print(f'validate {instance_file}: refused as expected ({errs[0]})'); return 0
+        print(f'validate {instance_file}: VALID but refusal was expected'); return 1
+    for e in errs: print(f'validate REFUSED: {e}')
+    return 1 if errs else 0
+
+
+
 def selftest():
     d = tempfile.mkdtemp(); f = os.path.join(d, 'u.json'); L = os.path.join(d, 'l.txt')
     json.dump({'unit': {'beats': [{'id': 'a'}, {'id': 'b'}], 'a/b': 1}}, open(f, 'w'))
@@ -1532,6 +1702,44 @@ def selftest():
     bdoc = cbeat(); bdoc['unit']['beats'][0]['choreo'] = []
     json.dump(bdoc, open(cbefore, 'w'))
     assert crun() == 0; ok += 1  # good: before choreo [] appends at index 0
+    # validate mode (SCHEMA-CHANGE HELD plan job): new shape passes, old refused
+    vsch = os.path.join(d, 'schema.json'); vinst = os.path.join(d, 'inst.json')
+    json.dump({'schema': 'unit-v2', 'type': 'object', 'required': ['schema', 'beats'],
+               'additionalProperties': False,
+               'properties': {'schema': {'const': 'unit-v2'},
+                              'beats': {'type': 'array', 'minItems': 1, 'uniqueItems': True,
+                                        'items': {'type': 'object', 'required': ['id', 'off'],
+                                                  'additionalProperties': False,
+                                                  'properties': {'id': {'type': 'string', 'pattern': '^B[0-9]+$'},
+                                                                 'off': {'type': 'number', 'minimum': 0}}}}}},
+              open(vsch, 'w'))
+    json.dump({'schema': 'unit-v2', 'beats': [{'id': 'B1', 'off': 0.5}]}, open(vinst, 'w'))
+    assert cmd_validate(vsch, vinst, schema_id='unit-v2') == 0; ok += 1  # new shape passes
+    assert main(['validate', vsch, vinst, '--schema-id', 'unit-v2']) == 0; ok += 1
+    json.dump({'schema': 'unit-v1', 'beats': [{'id': 'B1'}]}, open(vinst, 'w'))
+    assert cmd_validate(vsch, vinst) == 1; ok += 1  # planted: old shape refused by structure
+    assert cmd_validate(vsch, vinst, expect_refuse=True) == 0; ok += 1  # old-shape refusal proof
+    json.dump({'schema': 'unit-v2', 'beats': [{'id': 'B1', 'off': 0.5}]}, open(vinst, 'w'))
+    assert cmd_validate(vsch, vinst, expect_refuse=True) == 1; ok += 1  # planted: valid, refusal expected
+    assert cmd_validate(vsch, os.path.join(d, 'missing.json'), expect_refuse=True) == 2; ok += 1  # missing file never proves refusal
+    assert cmd_validate(vsch, vinst, schema_id='unit-v9') == 2; ok += 1  # planted: schema id unpinned
+    for bad_inst, why in [
+            ({'schema': 'unit-v2', 'beats': [{'id': 'B1', 'off': True}]}, 'bool is not number'),
+            ({'schema': 'unit-v2', 'beats': [{'id': 'banana', 'off': 0}]}, 'id pattern'),
+            ({'schema': 'unit-v2', 'beats': [{'id': 'B1', 'off': -1}]}, 'off below minimum'),
+            ({'schema': 'unit-v2', 'beats': [{'id': 'B1', 'off': 0, 'extra': 1}]}, 'additional key'),
+            ({'schema': 'unit-v2', 'beats': []}, 'minItems'),
+            ({'schema': 'unit-v2', 'beats': [{'id': 'B1', 'off': 0}, {'id': 'B1', 'off': 0}]}, 'uniqueItems'),
+            ({'schema': 'unit-v2'}, 'missing required beats')]:
+        json.dump(bad_inst, open(vinst, 'w'))
+        assert cmd_validate(vsch, vinst) == 1, why; ok += 1  # planted per class
+    open(vinst, 'w').write('{"schema": "unit-v2", "schema": "unit-v1", "beats": []}')
+    assert cmd_validate(vsch, vinst) == 2; ok += 1  # planted: duplicate keys unreadable, not structural
+    json.dump({'type': 'object', 'bananaKeyword': True}, open(vsch, 'w'))
+    json.dump({}, open(vinst, 'w'))
+    assert cmd_validate(vsch, vinst) == 2; ok += 1  # planted: unknown schema keyword, no silent pass
+    json.dump({'type': 'banana'}, open(vsch, 'w'))
+    assert cmd_validate(vsch, vinst) == 2; ok += 1  # planted: malformed schema type
     print(f'json_checks selftest PASS {ok}/{ok}'); return 0
 
 
@@ -1563,6 +1771,14 @@ def main(a):
                                   int(kw['--choreo-index']), kw['--target'], kw['--kind'],
                                   kw['--anchor-word'], kw['--config'], kw['--config-sha256'],
                                   kw['--standards-file'], kw['--standards-sha256'])
+        if a[:1] == ['validate'] and len(a) >= 3:
+            _rest = a[3:]; _sid = None; _refuse = False
+            while _rest:
+                if _rest[:1] == ['--expect-refuse']: _refuse = True; _rest = _rest[1:]
+                elif _rest[:1] == ['--schema-id'] and len(_rest) >= 2:
+                    _sid = _rest[1]; _rest = _rest[2:]
+                else: raise ValueError(f'validate: unexpected args {_rest}')
+            return cmd_validate(a[1], a[2], schema_id=_sid, expect_refuse=_refuse)
     except (IndexError, KeyError):
         print('json_checks: missing value after a flag', file=sys.stderr); return 2
     except (OSError, ValueError) as e:
