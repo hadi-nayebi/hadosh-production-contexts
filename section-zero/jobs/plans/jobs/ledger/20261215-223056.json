@@ -1,0 +1,19 @@
+[
+ {
+  "job_id": "TLDR-2214g",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PDF-LEGIBILITY.review.v8.lock",
+   "job_types/_reviews/PDF-LEGIBILITY-ravi-r10.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "PDF-LEGIBILITY r10 accept v8: r8-1/r9-1 verified, plants rerun",
+  "enqueued_at": 1797391824.218576
+ }
+]
