@@ -3,13 +3,13 @@ type_id: ASSET-PLAN
 title: "List every asset a stamped unit PDF needs, one row per asset with its producing type"
 group: asset
 subgroup: plan
-version: 18
+version: 19
 status: draft-for-review
 kind: atomic
 children: []
 owner: lane
-default_lane: lead
-side_chats: ["lead"]
+default_lane: builder
+side_chats: ["builder"]
 filter_tags: ["asset", "plan", "pdf-approved"]
 ready_when: "the unit's <unit_dir>/STAMPS.md carries a STAMP row (stage 80) or a FINAL row (stage 100) on the unit PDF sha (a FINAL row recorded by an adopted PDF-FINAL100 instance stands for a unit Hadi approved at 100 before the catalog existed) AND the asset registry and unit transcript exist at sha; planning runs in parallel with the 80->99 cleanup"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
@@ -24,12 +24,12 @@ review_method: "plan_check passes with PDF bounds, beat_ids each present as a wh
 film_or_system: film
 skills_to_load: []
 standards_groups: ["visual", "audio", "structure"]
-instance_fill: ["scope.unit", "source=[unit PDF @sha, asset registry @sha, unit transcript @sha; re-plan adds prior plan + stamp-80 and final PDF shas]", "target_files=[<asset_plan>, plans/job_instances/<instance_id>.md, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "target_paths=[] may_create_paths=[/assets] (plan JSON newly created; no existing JSON edited)", "resolve={unit_pdf, unit_transcript, asset_registry, asset_plan, lead_inbox, unit, pdf_sha, registry_sha, transcript_sha, pdf_pages=<page count of the unit PDF at pdf_sha, counted at mint; plan_check recounts the PDF bytes and refuses any mismatch>, standards_file=<standards JSON carrying panels_per_page; required, plan_check refuses a missing/unreadable standards file>, panels_per_page=<value read from standards_file; plan_check refuses any mismatch>, beat_ids=<comma-separated transcript beat ids at transcript_sha, or none; plan_check refuses any id absent from the transcript file>, claimed_head=<full 40-hex fresh head sha checked at claim, written by step 2 into job-file front-matter field claimed_head beside non-blank claimed_by/claimed_at (claimed_at a timezone-aware instant) and committed in the claim commit; plan_check refuses a body-line claimed_head, blank claim fields, claimed_by/claimed_at rewritten after that claim commit, a claimed_at that is not a timezone-aware instant not in the future or that predates the claimed_head commit beyond 120 s skew, capitalised/indented/heading/bullet/bold/table/blockquote/checkbox/code-span/hyphenated/zero-width bound-key lines, and any claimed_head that is not parent/grandparent of the claim commit introducing it>}"]
+instance_fill: ["objective", "source", "scope", "target_files", "target_paths", "may_create_paths", "unit_pdf", "unit_transcript", "asset_registry", "asset_plan", "lead_inbox", "unit", "pdf_sha", "registry_sha", "transcript_sha", "pdf_pages", "standards_file", "panels_per_page", "beat_ids"]
 info_flow: "PDF->assets"
 compartment: unit
 ab_role: variant-scoped
 ab_existing: refuse
-deliverables: [{"kind": "file", "path": "<asset_plan>", "check": "python3 plans/core/jobs/plan_check.py <asset_plan> <asset_registry> plans/job_types --pdf-pages <pdf_pages> --panels-per-page <panels_per_page> --beat-ids <beat_ids> --pdf-file <unit_pdf> --transcript-file <unit_transcript> --job-file plans/job_instances/<instance_id>.md --claimed-head <claimed_head> --standards-file <standards_file> --expect-unit <unit> --expect-pdf-sha <pdf_sha> --expect-registry-sha <registry_sha> --expect-transcript-sha <transcript_sha> --note plans/hq/<lead_inbox>/<instance_id>-submit.md"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require rows,result --words result:3 --no-failed"}]
+deliverables: [{"kind": "file", "path": "<asset_plan>", "check": "python3 plans/core/jobs/plan_check.py <asset_plan> <asset_registry> plans/job_types --pdf-pages <pdf_pages> --panels-per-page <panels_per_page> --beat-ids <beat_ids> --pdf-file <unit_pdf> --transcript-file <unit_transcript> --job-file plans/job_instances/<instance_id>.md --claimed-head job --standards-file <standards_file> --expect-unit <unit> --expect-pdf-sha <pdf_sha> --expect-registry-sha <registry_sha> --expect-transcript-sha <transcript_sha> --note plans/hq/<lead_inbox>/<instance_id>-submit.md"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require rows,result --words result:3 --no-failed"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Ravi
@@ -89,10 +89,11 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 5. Report + git stamp
 Subject: `<instance_id> asset plan written`
-Trailers: `Job-Type: ASSET-PLAN@v18` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: ASSET-PLAN@v19` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.
 - Kill at 40 min from claim: stop, never merge partial work; OPS-QUEUE-REPAIR finds the step and cause, something changes, then reactivate (never unchanged). Killed twice → ESCALATED.
 - Review no → REJECTED, `<id>-R` for a different worker. Second failure → ESCALATED (type vs input).
 - A PDF panel is ambiguous about what is shown: HELD on PDF-APPLY for that panel, never guess the asset.
+- v19 (MAIN-1219, Hadi 12:13/12:19 slot fill): instance_fill is plain field names (the r-1025 mint gate reads each declared entry as a key, so the v18 prose entries made the type unmintable); the claim head is unknown at mint, so the check passes `--claimed-head job` and plan_check reads the single front-matter claimed_head and keeps every claim-commit binding (selftest 140/140); pdf_sha/registry_sha/transcript_sha are minted as 16-hex sha256 prefixes (12-64 allowed); default_lane builder so a side-chat lane pair can run it (D19 real path), the non-maker completeness walk stays reviewer work.

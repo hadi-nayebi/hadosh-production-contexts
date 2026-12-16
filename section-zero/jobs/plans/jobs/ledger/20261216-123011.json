@@ -1,0 +1,104 @@
+[
+ {
+  "job_id": "TLDR-1106a",
+  "author": "ravi",
+  "files": [
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSEMBLE R3 star3 stamp + 8 production stamps + U11S6 SEG-IMAGE mint + ASSEMBLE U10 R4 v11 mint with score pin + ledger/pipeline",
+  "enqueued_at": 1797438861.312019
+ },
+ {
+  "job_id": "TLDR-1228",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1225-resp.md",
+   "hq/lane_tldr/TestB/20261216-1225-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 1225 U9 legibility",
+  "enqueued_at": 1797442124.9070897
+ },
+ {
+  "job_id": "CLAIM-TestB-1228",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-PLAN-U3-ravi-R1.md"
+  ],
+  "deletes": [],
+  "lines_added": 199,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim ASSET-PLAN-U3-ravi-R1 by TestB-1228 before work",
+  "enqueued_at": 1797442153.9640403
+ },
+ {
+  "job_id": "MAIN-1213d",
+  "author": "ravi",
+  "files": [
+   "core/jobs/plan_check.py",
+   "job_instances/ASSET-PLAN-U3-ravi-R1.md",
+   "job_instances/ASSET-PLAN-U4-ravi-R2.md",
+   "job_types/_writer/specs_ravi_asset-plan_v19_main1219.json",
+   "job_types/asset/ASSET-PLAN.md"
+  ],
+  "deletes": [],
+  "lines_added": 321,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSET-PLAN v19 (plain instance_fill, --claimed-head job, builder lane; plan_check 140/140) + R1 U3 / R2 U4 ravi test mint CLAIMABLE",
+  "enqueued_at": 1797442154.6279962
+ },
+ {
+  "job_id": "TLDR-1228a",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-PLAN-U3-ravi-R1.md",
+   "job_instances/ASSET-PLAN-U4-ravi-R2.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSET-PLAN U3 ravi R1 + U4 ravi R2 CLAIMABLE (third test slot, D27)",
+  "enqueued_at": 1797442157.8094811
+ },
+ {
+  "job_id": "SWEEP-1230",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1226-resp.md",
+   "hq/team_ravi/production-20261216-1227__production__1227.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 22 drifted text files"
+ }
+]

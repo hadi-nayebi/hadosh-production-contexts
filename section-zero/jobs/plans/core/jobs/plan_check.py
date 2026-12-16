@@ -634,6 +634,12 @@ def selftest():
     open(job, "w").write(_honest_job)
     t(claimed_head_error(job, hb) is None,
       "honest claimed_head accepted after markdown variant plants (r14)")
+    t(claimed_head_error(job, resolve_claimed_head(job, "job")) is None,
+      "--claimed-head job reads honest front-matter head (MAIN-1219 v19)")
+    open(job, "w").write(_honest_job.replace("claimed_head:", "claimed_hed:", 1))
+    t(claimed_head_error(job, resolve_claimed_head(job, "job")) is not None,
+      "--claimed-head job with no front-matter head refused (MAIN-1219 v19)")
+    open(job, "w").write(_honest_job)
     open(note, "w").write("instance: I1\nrows: 2\n# rows: 999\n"
                           "# result: FAILED nothing planned\n"
                           "# instance: WRONG\nresult: plan written ok\n")
@@ -705,8 +711,8 @@ def selftest():
            "reuse": "a1", "sticker": True}]),
     ]:
         t(check(dict(base, assets=rows), reg, catalog_ids(d)) is not None, label)
-    print(f"plan_check selftest {ok}/138")
-    return 0 if ok == 138 else 3
+    print(f"plan_check selftest {ok}/140")
+    return 0 if ok == 140 else 3
 
 
 def note_rows(path, n):
@@ -813,6 +819,18 @@ def claimed_at_error(value):
     if dt > datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(seconds=300):
         return f"claimed_at {value!r} is in the future"
     return None
+
+
+def resolve_claimed_head(path, value):
+    """MAIN-1219 (ASSET-PLAN v19): the claim head is unknown at mint, so a
+    minted check passes the literal `job`; the single front-matter
+    claimed_head is then read from the job file and must still pass every
+    claimed_head_error binding (40-hex, parent/grandparent of the claim
+    commit). Any other value is returned unchanged."""
+    if value != "job":
+        return value
+    fm = _front_matter(path)
+    return str((fm or {}).get("claimed_head") or "")
 
 
 def claimed_head_error(path, expect):
@@ -1118,7 +1136,7 @@ def main(a):
         bad = note_rows(opts["--note"], len(plan["assets"]))
     if not bad:
         try:
-            bad = claimed_head_error(opts["--job-file"], opts["--claimed-head"])
+            bad = claimed_head_error(opts["--job-file"], resolve_claimed_head(opts["--job-file"], opts["--claimed-head"]))
         except OSError as e:
             print(f"plan_check: {e}"); return 2
     print(("REFUSED " + bad) if bad else
