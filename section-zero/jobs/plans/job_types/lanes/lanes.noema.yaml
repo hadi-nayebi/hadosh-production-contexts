@@ -1,0 +1,22 @@
+# Role mapping Noema lanes (lead: Noema). Types name a role only
+# (builder|reviewer|condenser|lead); this map says which of Noema's side
+# chats may claim that role. lane_wake.py reads lanes.*.yaml beside this file.
+# D9 closed 2026-12-16: Hadi 01:11 ordered Noema's lane pair started now;
+# Execute runs OPS-LANE-TLDR (worker) + OPS-LANE-RESPOND (side-chat agent).
+version: 1
+lead: noema
+roles:
+  builder:   [Execute, Forward]
+  reviewer:  [Reviews]
+  condenser: [Learning]
+  lead:      [main]
+chats:
+  Execute:  {roles: [builder],   max_claimed: 1}
+  Forward:  {roles: [builder],   max_claimed: 1}
+  Reviews:  {roles: [reviewer],  max_claimed: 1}
+  Learning: {roles: [condenser], max_claimed: 1}
+  main:     {roles: [lead]}
+rules:
+  - claim type work through claim.py (exit 3 = held, skip); instances only via lane_wake --side noema
+  - a reviewer chat never reviews an instance whose maker_run is its own run
+  - worker layer never pre-writes the OPS-LANE-RESPOND response or posts to team channels
