@@ -1,0 +1,58 @@
+[
+ {
+  "job_id": "TLDR-0807a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U12S3P7-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U12S3-ravi-PROD/briefs/P7.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U12S3-ravi-PROD/briefs/P7.txt",
+   "job_instances/PDF-SEG-DRAFT-U12S3-ravi-PROD/draft.json",
+   "job_instances/PDF-SEG-DRAFT-U12S5-ravi-PROD/briefs/P11.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U12S5-ravi-PROD/briefs/P11.txt",
+   "job_instances/PDF-SEG-DRAFT-U12S5-ravi-PROD/draft.json"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "fix collage-split prompts U12S5P11+U12S3P7, reactivate both CLAIMABLE",
+  "enqueued_at": 1797426266.675713
+ },
+ {
+  "job_id": "TLDR-0804b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1024.lock",
+   "hq/inbox_ravi/r-1024.md"
+  ],
+  "deletes": [],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-1024 to Noema: n-2115 answered, prompt fix, BLOCKED route proposal",
+  "enqueued_at": 1797426388.0550075
+ },
+ {
+  "job_id": "TLDR-0806",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0800-resp.md",
+   "hq/lane_tldr/TestB/20261216-0800-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0800 U12 panel13",
+  "enqueued_at": 1797426388.4273264
+ }
+]

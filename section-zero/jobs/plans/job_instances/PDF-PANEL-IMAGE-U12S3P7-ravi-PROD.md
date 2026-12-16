@@ -77,8 +77,8 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U12S3P7-ravi-PROD
 type_version: 8
-lifecycle: BLOCKED
-held_on: 'step 2 prompt input: 2 verbatim generations both collage-split (gen1 bottom strip+right inset, gen2 top+3 bottom sub-panels kept evidence); skill collage-split seal BLOCKED route prompt upstream'
+lifecycle: CLAIMED
+held_on: prompt fix landed upstream, awaiting reactivate
 objective: PANEL-IMAGE production panel P7 image for Unit 12 S3 from DONE PDF-SEG-DRAFT-U12S3-ravi-PROD draft; graduated type, even-unit Ravi scope, mint-ahead tldr0744 (ravi claimable depth 2, Context
   0735/0738 picked-none); CLAIMABLE for lane pick, not a star round, no hand run
 source:
@@ -108,11 +108,9 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Production-0749
-claimed_at: '2026-12-16T12:50:10+00:00'
 done_at: ''
 own_minutes: ''
-attempts: 0
+attempts: 1
 writer: Ravi
 reviewer_writer: Ravi
 side: ravi
@@ -134,10 +132,26 @@ history:
 - 2026-12-16T12:50:10+00:00 CLAIMABLE->CLAIMED by Production-0749
 - '2026-12-16T12:52:44+00:00 CLAIMED->BLOCKED step 2 prompt input: 2 verbatim generations both collage-split (gen1 bottom strip+right inset, gen2 top+3 bottom sub-panels kept evidence); skill collage-split
   seal BLOCKED route prompt upstream'
-kill_at: '2026-12-16T13:00:10+00:00'
+- 2026-12-16T13:04:06+00:00 BLOCKED->HELD prompt fix landed upstream, awaiting reactivate
+- '2026-12-16T13:04:06+00:00 HELD->CLAIMABLE attempt 1: prompt wording comic collage -> single full-frame no sub-panels (same family BLOCKED)'
+- 2026-12-16T13:07:00+00:00 CLAIMABLE->CLAIMED by TestB-0804
+held_since: '2026-12-16T13:04:06+00:00'
+paused_minutes: 0.0
+held_count: 1
+attempt_history:
+- id: PDF-PANEL-IMAGE-U12S3P7-ravi-PROD
+  by: Production-0749
+  at: '2026-12-16T13:04:06+00:00'
+  verdict: killed/reactivated
+  cause: prompt wording comic collage -> single full-frame no sub-panels (same family BLOCKED)
+changes:
+- prompt wording comic collage -> single full-frame no sub-panels (same family BLOCKED)
+claimed_by: TestB-0804
+claimed_at: '2026-12-16T13:07:00+00:00'
+kill_at: '2026-12-16T13:17:00+00:00'
+chain_strikes: 0
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
-held_since: '2026-12-16T12:52:44+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start
