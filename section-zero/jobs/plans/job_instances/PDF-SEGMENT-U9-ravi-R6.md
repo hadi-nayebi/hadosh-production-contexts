@@ -141,20 +141,20 @@ history:
 - 2026-12-16T06:41:01+00:00 CLAIMABLE->CLAIMED by Context-0140
 - 2026-12-16T06:42:43+00:00 CLAIMED->RUNNING
 - 2026-12-16T06:42:43+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEGMENT-U9-ravi-R6/segments.json
-- 2026-12-16T06:50:39+00:00 SUBMITTED->IN_REVIEW by noema
-- 2026-12-16T06:50:39+00:00 IN_REVIEW->DONE
+- 2026-12-16T06:51:26+00:00 SUBMITTED->IN_REVIEW by Noema-wake0145
+- 2026-12-16T06:51:26+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T07:01:01+00:00'
 skill_path: plans/job_types/_skills/PDF-SEGMENT.skill.md
 skill_sha: 83728d3c34e1b79c9d171b994ab261cbe596136991a4c1680613fbbcfaa36d4f
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEGMENT-U9-ravi-R6/segments.json
-reviewed_at: '2026-12-16T06:50:39+00:00'
-review_wait_minutes: 7.9
+reviewed_at: '2026-12-16T06:51:26+00:00'
+review_wait_minutes: 8.7
 review:
-  by: noema
+  by: Noema-wake0145
   verdict: 'yes'
-  evidence: 'queueR148 cross-review: deliverable checks rerun verbatim 3/3 exit 0; sample 5 boundaries vs locked transcript 0 wrong (S1 B083-B085 translation trip, S2 B085.1-B086.1 language-space reveal,
-    S3 B086.2-3 learning, S4 B086.4-5 text calculator/paper, S5 B086.6 bridge); skill_sha pinned 83728d3c'
-  at: '2026-12-16T06:50:39+00:00'
+  evidence: checks 3/3 exit 0 rerun verbatim; sampled 5/5 segment boundaries vs transcript 0 wrong (S1 boat carry/translation, S2 many languages/language-space reveal, S3 learned-from-translations/equations,
+    S4 chatbots/text-calculator+2017 paper, S5 closing transition); skill_sha pin matches file sha256; unit-09 from compartment .unit.id
+  at: '2026-12-16T06:51:26+00:00'
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments
