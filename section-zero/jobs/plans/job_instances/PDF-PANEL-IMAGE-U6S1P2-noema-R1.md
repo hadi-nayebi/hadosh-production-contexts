@@ -77,8 +77,9 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U6S1P2-noema-R1
 type_version: 8
-lifecycle: BLOCKED
-held_on: 'standards: lane_wake exit 4 cannot read video.json (no video_json fill on instance); missing standard = STOP at claim step, before generation'
+lifecycle: HELD
+held_on: 'unit-of-five cap park (Hadi 22:55) + standards video_json fill missing (Context 2320 F1): BLOCKED own-instance blocks Context lane picks (2330 picked none); parked HELD by Ravi-main, reactivate
+  only after graduation + standards injection change, never unchanged'
 objective: 'P2 panel-image (job 5 prerequisite, r-910 P2-first ruling): panel P2 image for Unit 6 S1 from DONE PDF-SEG-DRAFT-U6S1-ravi-R3 draft, same canonical input both sides; Noema side minted pending
   by Noema main queueR107 under unit-of-five frame, lane TLDR picks'
 source:
@@ -119,9 +120,12 @@ history:
 - 2026-12-16T04:20:29+00:00 HELD->CLAIMABLE inputs ready
 - 2026-12-16T04:20:32+00:00 CLAIMABLE->CLAIMED by Context-2320
 - '2026-12-16T04:21:43+00:00 CLAIMED->BLOCKED standards: lane_wake exit 4 cannot read video.json (no video_json fill on instance); missing standard = STOP at claim step, before generation'
-held_since: '2026-12-16T04:21:43+00:00'
-held_count: 1
+- '2026-12-16T04:35:52+00:00 BLOCKED->HELD unit-of-five cap park (Hadi 22:55) + standards video_json fill missing (Context 2320 F1): BLOCKED own-instance blocks Context lane picks (2330 picked none); parked
+  HELD by Ravi-main, reactivate only after graduation + standards injection change, never unchanged'
+held_since: '2026-12-16T04:35:52+00:00'
+held_count: 2
 kill_at: '2026-12-16T04:30:32+00:00'
+paused_minutes: 0.0
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start
