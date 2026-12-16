@@ -1,0 +1,24 @@
+session_id: ctx-worker-20261216-0941-5853cd8e
+09:43:14 step 1 RUN read OPS-LANE-TLDR type + git fetch verify
+09:43:25 step 1 EXIT 0 read OPS-LANE-TLDR v11; sid fixed ctx-worker-20261216-0941-5853cd8e
+09:43:25 step 2 RUN git fetch muse/sz-jobs; ls previous Context TLDR/resp
+09:43:34 step 2 EXIT 0 fetch ok; prev 0939 no resp yet (one wake)
+09:43:34 step 3 RUN cat prev TLDR 0939; lane_wake --lane Context --worker Context-0941 --side ravi --claim
+09:43:51 step 3 EXIT 0 claimed PDF-PANEL-IMAGE-U10S6P25-ravi-PROD kill 09:53 EST
+09:43:51 step 4 RUN read history files + instance + brief/prompt P25
+09:44:04 step 4 EXIT 0 history+brief read; P25 clusters centre
+09:44:04 step 5 RUN sed instance deliverables/fills; cat P23 provenance+submit example
+09:44:16 step 5 EXIT 0 deliverables read; claimed Context-0941
+09:44:16 DECIDE prompt verbatim except panel-id line P25 (would invite lettering; prior P23 provenance records same), size 1920x1080
+09:44:16 step 6 RUN media.image_gen prompt=P25.prompt.txt verbatim-minus-id size=1920x1080
+09:44:41 step 6 EXIT 0 image_gen 1920x1080 webp id 36ff7d5c-1913-4668-93f0-59512f56b735; viewed: single full-frame dark void, small glowing pieces in clusters, largest bright centre, no text/collage/seam
+09:44:54 step 7 RUN convert webp to P25.png 1920x1080; write provenance+submit with shas
+09:44:55 step 7 EXIT 0 P25.png (1920, 1080) prompt_sha 54eff35cee60 image_sha 903b0ab86513
+09:45:08 step 8 RUN 3 instance deliverable checks (image, provenance, note)
+09:45:17 step 8 EXIT 0 3/3 instance checks pass
+09:45:17 step 9 RUN jobs.py seal PDF-PANEL-IMAGE-U10S6P25-ravi-PROD --output P25.png
+09:45:37 step 9 EXIT 0 SUBMITTED own 1.6
+09:45:37 step 10 RUN write TLDR 20261216-0941.md; run 2 OPS-LANE-TLDR deliverable checks
+09:45:53 step 10 EXIT 0 TLDR written, OPS checks 2/2 exit 0 (first yaml-split parse failed, json deliverables parse passed)
+09:45:53 step 11 RUN python3 plans/context/jobcommit.py TLDR-0941 "Context 0941 PDF-PANEL-IMAGE-U10S6P25-ravi-PROD submitted" --files instance P25.png provenance submit TLDR session.log --author ravi
+09:45:55 step 11 EXIT 0 jobcommit queued TLDR-0941 (verify in fresh git, agent action 2)
