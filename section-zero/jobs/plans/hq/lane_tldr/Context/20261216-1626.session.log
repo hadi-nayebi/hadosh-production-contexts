@@ -1,0 +1,12 @@
+session_id: ctx-worker-20261216-1626-c3d351c3
+16:26:33 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs
+16:26:35 step 1 EXIT 0 no output
+16:26:35 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1626 --side ravi --claim
+16:27:01 step 2 EXIT 4 NONE claimable. Every candidate was skipped (see SKIPPED). Review instead (non-maker): ['PDF-FRESH-CHECK-U8-ravi-R1-V11']
+16:27:16 DECIDE picked none: lane_wake exit 4, all 19 candidates side noema != ravi, previous 1623 has paired resp
+16:27:16 step 3 RUN write TLDR plans/hq/lane_tldr/Context/20261216-1626.md
+16:27:16 step 3 EXIT 0 TLDR written
+16:27:16 step 4 RUN python3 TLDR deliverable-1 check from OPS-LANE-TLDR v11 on 20261216-1626.md
+16:27:16 step 4 EXIT 0 TLDR deliverable-1 check
+16:27:16 step 5 RUN python3 plans/context/jobcommit.py TLDR-1626 "Context 1626 lane TLDR picked none" --files plans/hq/lane_tldr/Context/20261216-1626.md plans/hq/lane_tldr/Context/20261216-1626.session.log --author ravi
+16:27:16 step 5 EXIT 0 jobcommit TLDR-1626 2026-12-16 16:27:16 QUEUED TLDR-1626 catalog/done (rowless): Context 1626 lane TLDR picked none (2 files, depth 5)

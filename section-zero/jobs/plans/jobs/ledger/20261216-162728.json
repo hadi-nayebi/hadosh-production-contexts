@@ -1,0 +1,70 @@
+[
+ {
+  "job_id": "CLAIM-TestB-1625",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U10-ravi-R2-V11.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-FRESH-CHECK-U10-ravi-R2-V11 by TestB-1625 before work",
+  "enqueued_at": 1797456395.4799132
+ },
+ {
+  "job_id": "TLDR-1626a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/lane_wake.py",
+   "hq/inbox_ravi/_alloc/r-1194.lock",
+   "hq/inbox_ravi/r-1194.md"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "pair copy-mint unconditional on depth (n-2227) + r-1194 answer n-2227/28",
+  "enqueued_at": 1797456415.0843177
+ },
+ {
+  "job_id": "TLDR-1626",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1626.md",
+   "hq/lane_tldr/Context/20261216-1626.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1626 lane TLDR picked none",
+  "enqueued_at": 1797456436.7479546
+ },
+ {
+  "job_id": "SWEEP-1627",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1623-resp.md",
+   "hq/team_ravi/context-20261216-1625__context__1625.md",
+   "hq/team_ravi/production-20261216-1625__production__1625.md"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

@@ -268,7 +268,8 @@ def mint_on_claim(claimed, instances, mint_fn=None, grads=None, holds=None, star
         # (1) pair copy-mint: claimed round missing its other side
         other = "noema" if side == "ravi" else "ravi"
         pair_iid = ROUND_RE.sub(lambda m: f"-{other}-R{m.group(2)}{m.group(3) or ''}", iid)
-        if pair_iid not in existing and depth[other] < MINT_AHEAD_DEPTH:
+        # pair copy unconditional on depth (n-2227: depth gate skipped U2-R21 pair; broken pair != top-up)
+        if pair_iid not in existing:
             try:
                 mint_fn(tid, _swap_fill(claimed, pair_iid, other))
                 minted.append(pair_iid); existing.add(pair_iid); depth[other] += 1
@@ -657,6 +658,10 @@ def selftest():
     minted, logs, _ = mint_on_claim(claimed, deep, mint_fn=boom, grads={}, holds={}, stars=0,
                                     queue=list(queue), type_version=3)
     assert minted == [] and "nothing minted" in logs[-1]; ok += 1  # 49 depth already >=2 (CLAIMABLE+HELD) mints nothing
+    _pf=[]
+    _deep2=[claimed, MF("T-U2-noema-R2"), MF("T-U3-noema-R3","HELD"), MF("T-U2-ravi-R2"), MF("T-U3-ravi-R3","HELD")]
+    minted, logs, _ = mint_on_claim(claimed, _deep2, mint_fn=lambda t,f:_pf.append(f) or f["instance_id"], grads={}, holds={}, stars=0, queue=[], type_version=3)
+    assert minted == ["T-U1-noema-R1"], (minted,logs); ok += 1  # 49b pair copy-mint unconditional on other-side depth (n-2227 R21)
     minted, logs, _ = mint_on_claim(claimed, [claimed], mint_fn=boom, grads={}, stars=0,
                                     holds={"T": {"reason": "calibration"}}, queue=list(queue), type_version=3)
     assert minted == [] and "production hold" in logs[0]; ok += 1  # 50 held-production type mints nothing
