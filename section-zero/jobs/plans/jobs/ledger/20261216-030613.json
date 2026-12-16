@@ -1,0 +1,17 @@
+[
+ {
+  "job_id": "SWEEP-0306",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

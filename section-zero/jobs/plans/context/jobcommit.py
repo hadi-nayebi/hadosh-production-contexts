@@ -1050,11 +1050,14 @@ def inbox_batch_gate_errors(rels, existing=None, local_rels=None, contents=None)
     resp_contents = {}
     for r in rels:
         if _LANE_RESP_GATE_RX.match(r):
+            tldr = r[: -len('-resp.md')] + '.md'
             if contents is not None:
-                if r in contents: resp_contents[PRE + r] = contents[r]
+                for k in (r, tldr):
+                    if k in contents: resp_contents[PRE + k] = contents[k]
             else:
-                try: resp_contents[PRE + r] = open(os.path.join(L, r), errors='ignore').read()
-                except OSError: pass  # absent content = unproven refusal in validate
+                for k in (r, tldr):
+                    try: resp_contents[PRE + k] = open(os.path.join(L, k), errors='ignore').read()
+                    except OSError: pass  # absent content = unproven refusal in validate
     errs = [e for e in bg.validate(manifest, pool, resp_contents)
             if 'alloc' in e or 'duplicate inbox id' in e or 'lane resp' in e]
     # Idempotent re-commit of an already-landed note+lock pair: the lock
@@ -1110,14 +1113,22 @@ def test_inbox_batch_gate():
     case('non-numeric note exempt',
          inbox_batch_gate_errors(['hq/inbox_ravi/r-git-123.md'], set(), []) == [])
     resp = 'hq/lane_tldr/Context/20261216-9999-resp.md'
-    good = ('picked: X\ntldr_commit: queued TLDR-9999\nagent_session: s1\n'
+    tldr = 'hq/lane_tldr/Context/20261216-9999.md'
+    good = ('picked: X (T@v1)\ntldr_commit: queued TLDR-9999\nagent_session: s1\n'
             'session_log: plans/hq/lane_tldr/Context/20261216-9999.session.log\n')
-    case('lane resp bound shape ok',
-         inbox_batch_gate_errors([resp], set(), [], {resp: good}) == [])
+    good_t = 'picked: X (T@v1)\ncommit: queued TLDR-9999\n'
+    case('lane resp bound shape+values ok',
+         inbox_batch_gate_errors([resp], set(), [], {resp: good, tldr: good_t}) == [])
     case('lane resp missing agent_session refused',
-         inbox_batch_gate_errors([resp], set(), [], {resp: good.replace('agent_session: s1\n', '')}))
+         inbox_batch_gate_errors([resp], set(), [], {resp: good.replace('agent_session: s1\n', ''), tldr: good_t}))
     case('lane resp duplicate picked refused',
-         inbox_batch_gate_errors([resp], set(), [], {resp: good + 'picked: Y\n'}))
+         inbox_batch_gate_errors([resp], set(), [], {resp: good + 'picked: Y\n', tldr: good_t}))
+    case('lane resp resp-log session_log refused',
+         inbox_batch_gate_errors([resp], set(), [], {resp: good.replace('.session.log', '-resp.session.log'), tldr: good_t}))
+    case('lane resp inexact picked refused',
+         inbox_batch_gate_errors([resp], set(), [], {resp: good.replace('picked: X (T@v1)', 'picked: none'), tldr: good_t}))
+    case('lane resp no paired TLDR unproven refused',
+         inbox_batch_gate_errors([resp], set(), [], {resp: good}))
     case('lane resp no content unproven refused',
          inbox_batch_gate_errors([resp], set(), [], {}))
     case('landed lane resp exempt',
