@@ -1,0 +1,10 @@
+session_id: fwd1845-2bf0e8dabc44e018
+RUN sync diff-first fetch 13 <50 exit 0 head 133d2f746767f7f640ed99d9e78ad1127338e7a0
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 lanes.noema.yaml Forward builder max_claimed 1 exit 0
+RUN read 1842 TLDR + 1842-resp exit 0 resp debt zero full-tree unclosed []
+RUN sync-set verify all present exit 0
+RUN claimable scan 2 both side:ravi 0 side:noema exit 0
+RUN lane_wake --lane Forward --worker Forward-1845 --side noema --claim SZ_HEAD_SHA=133d2f746767... exit 3 NONE claimable killed PDF-PANEL-IMAGE-u4p2-P1-ravi-R1
+DECIDE picked none, land engine-killed instance with TLDR+log in one gh_batch commit, leads mint ahead
+SKIP side:ravi CLAIMABLE copies never picked; reviewer review-instead list not Forward builder work
+RUN deliverable checks verbatim (see TLDR checks line) exit 0 before commit
