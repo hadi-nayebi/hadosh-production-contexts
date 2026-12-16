@@ -1,0 +1,14 @@
+session_id: ctx-worker-2cb8d44a1fd7
+15:47:33 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+15:47:35 step 1 EXIT 0 fresh git fetch
+15:47:38 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1547 --side ravi --claim
+15:47:54 step 2 EXIT 5 lane_wake claim (see scratch)
+15:48:07 DECIDE exit 5 own live job: picked none MINIMAL per cron body, do not claim new work
+15:48:07 step 3 RUN write TLDR plans/hq/lane_tldr/Context/20261216-1547.md
+15:48:07 step 3 EXIT 0 TLDR written
+15:48:11 step 4 RUN OPS-LANE-TLDR deliverable-1 check on TLDR file
+15:48:11 step 4 EXIT 1 deliverable-1 check
+15:48:23 step 5 RUN OPS-LANE-TLDR deliverable-1 check retry with line-delimited front matter
+15:48:23 step 5 EXIT 0 deliverable-1 check retry
+15:48:27 step 6 RUN python3 plans/context/jobcommit.py TLDR-1547 "Context 1547 picked none exit5 own live" --files plans/hq/lane_tldr/Context/20261216-1547.md plans/hq/lane_tldr/Context/20261216-1547.session.log --author ravi
+15:48:28 step 6 EXIT 0 jobcommit queued TLDR-1547

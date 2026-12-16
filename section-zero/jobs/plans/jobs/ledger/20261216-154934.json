@@ -1,0 +1,58 @@
+[
+ {
+  "job_id": "TLDR-1547",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1547-resp.md",
+   "hq/lane_tldr/Context/20261216-1547-resp.session.log",
+   "hq/lane_tldr/Context/20261216-1547.md",
+   "hq/lane_tldr/Context/20261216-1547.session.log",
+   "hq/lane_tldr/TestB/20261216-1546-resp.md",
+   "hq/lane_tldr/TestB/20261216-1546-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 71,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 1547 picked none exit5 own live",
+   "catalog/done: TestB response 1546 idle"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1547",
+  "enqueued_at": 1797454108.3390758
+ },
+ {
+  "job_id": "TLDR-1547a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1173.lock",
+   "hq/inbox_ravi/r-1173.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 1547 n-2221 answered R14 diagnosis slots",
+  "enqueued_at": 1797454156.884156
+ },
+ {
+  "job_id": "SYNC-MERGE-1549",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ }
+]
