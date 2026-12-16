@@ -1,0 +1,71 @@
+[
+ {
+  "job_id": "TLDR-1321a",
+  "author": "ravi",
+  "files": [
+   "plan/DESIGN_LOG.md"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "tldr1321 stamp CONTEXT U7S4, mint ASSET-PLAN v20 R4 + ASSEMBLE v12 R6, D32 row, note r-1089",
+  "enqueued_at": 1797445676.826961
+ },
+ {
+  "job_id": "TLDR-1805",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1805.md",
+   "hq/lane_tldr/Context/20261216-1805.session.log",
+   "hq/lane_tldr/TestB/20261216-1804-resp.md",
+   "hq/lane_tldr/TestB/20261216-1804-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 48,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 1804 idle"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1805 picked none exit4",
+  "enqueued_at": 1797462433.488749
+ },
+ {
+  "job_id": "TLDR-P1805",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1805.md",
+   "hq/lane_tldr/Production/20261216-1805.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1805 picked none exit4",
+  "enqueued_at": 1797462441.2880826
+ },
+ {
+  "job_id": "SYNC-MERGE-1808",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 8,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ }
+]
