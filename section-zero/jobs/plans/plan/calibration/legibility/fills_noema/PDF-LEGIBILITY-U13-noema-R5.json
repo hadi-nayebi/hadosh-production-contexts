@@ -1,0 +1,142 @@
+{
+ "instance_id": "PDF-LEGIBILITY-U13-noema-R5",
+ "objective": "LEGIBILITY test round 5 unit-13 at v13, noema side, minted ahead queueR296 (r-1176: mint ravi copy ahead anyway, sequencing behind unsealed CAL is the starved-slot fault; round/input not named by Ravi, chosen here as next round on unit-13 assembled PDF, canonical input = PDF-ASSEMBLE-U13-ravi-R6 unit-13.pdf + record.txt, both sides identical pins); min_caption_px 36 raw 1080p pin normalised in check, source STANDARDS.draft.json V22 label_min_px proposed (not Hadi-stamped, four anchors measured 13.5 normalised, value is Hadi's); banned_fonts default-sans set; panel_ids from SEG-IMAGE U13S1-S8 pages.json (17 panels); CLAIMABLE lane pick, no hand run",
+ "source": [
+  {
+   "path": "plans/job_instances/PDF-ASSEMBLE-U13-ravi-R6/unit-13.pdf",
+   "sha": "ac317ebb3d340d362a5327b2311de47b60b528ef"
+  },
+  {
+   "path": "plans/job_instances/PDF-ASSEMBLE-U13-ravi-R6/record.txt",
+   "sha": "04ace914fe0c6068815aa7b034bb2f16fe369ea9"
+  },
+  {
+   "path": "plans/job_instances/PDF-SEG-IMAGE-U13S1-ravi-PROD/pages.json",
+   "sha": "fd213e4224dbdafa294803ac7859933159ac215f"
+  },
+  {
+   "path": "plans/job_instances/PDF-SEG-IMAGE-U13S2-ravi-PROD/pages.json",
+   "sha": "801718f8fabab8421bb5b54b0270487648ade989"
+  },
+  {
+   "path": "plans/job_instances/PDF-SEG-IMAGE-U13S3-ravi-PROD/pages.json",
+   "sha": "a800e887c7ad40cdfb38330fefdf9b2835408cbb"
+  },
+  {
+   "path": "plans/job_instances/PDF-SEG-IMAGE-U13S4-ravi-PROD/pages.json",
+   "sha": "66f9c2a098fdaff877ae0ce2233dc0324ddf9133"
+  },
+  {
+   "path": "plans/job_instances/PDF-SEG-IMAGE-U13S5-ravi-PROD/pages.json",
+   "sha": "ee2c22fd205b78468a40be7c8de70f1bf983d80d"
+  },
+  {
+   "path": "plans/job_instances/PDF-SEG-IMAGE-U13S6-ravi-PROD/pages.json",
+   "sha": "81c3e627038abbe8de828e597ed2795f351c142d"
+  },
+  {
+   "path": "plans/job_instances/PDF-SEG-IMAGE-U13S7-ravi-PROD/pages.json",
+   "sha": "baefd3077353fc6d471321bd4ec0ce1b54be5678"
+  },
+  {
+   "path": "plans/job_instances/PDF-SEG-IMAGE-U13S8-ravi-PROD/pages.json",
+   "sha": "e496dbe7a422015f2dbee03ec14e3cb62cc4e830"
+  },
+  {
+   "path": "plans/context/STANDARDS.draft.json",
+   "sha": "903f9070b37e40fd317949a1bc73db23c023922d"
+  }
+ ],
+ "scope": {
+  "video": "section-zero",
+  "unit": "unit-13",
+  "segment": "",
+  "scene": "",
+  "beat": ""
+ },
+ "target_files": [
+  "plans/job_instances/PDF-LEGIBILITY-U13-noema-R5.md",
+  "plans/job_instances/PDF-LEGIBILITY-U13-noema-R5/checklist.json",
+  "plans/job_instances/PDF-LEGIBILITY-U13-noema-R5/render-1.png",
+  "plans/job_instances/PDF-LEGIBILITY-U13-noema-R5/render-2.png",
+  "plans/job_instances/PDF-LEGIBILITY-U13-noema-R5/render-3.png",
+  "plans/job_instances/PDF-LEGIBILITY-U13-noema-R5/render-4.png",
+  "plans/job_instances/PDF-LEGIBILITY-U13-noema-R5/render-5.png",
+  "plans/job_instances/PDF-LEGIBILITY-U13-noema-R5/render-6.png",
+  "plans/hq/inbox_noema/PDF-LEGIBILITY-U13-noema-R5-submit.md"
+ ],
+ "target_paths": [],
+ "may_create_paths": [
+  "/measure_method",
+  "/pdf_sha",
+  "/reader_run",
+  "/render_width_px",
+  "/panels"
+ ],
+ "depends_on_instances": [],
+ "checklist_file": "plans/job_instances/PDF-LEGIBILITY-U13-noema-R5/checklist.json",
+ "pdf_file": "plans/job_instances/PDF-ASSEMBLE-U13-ravi-R6/unit-13.pdf",
+ "pdf_sha256": "15b6a7d802a55951e5efc62efaa7f45ab3e9ea48f203a41189abc18997bd3a32",
+ "record_file": "plans/job_instances/PDF-ASSEMBLE-U13-ravi-R6/record.txt",
+ "panel_ids": [
+  "S1:P1",
+  "S1:P2",
+  "S1:P3",
+  "S2:P4",
+  "S2:P5",
+  "S3:P6",
+  "S3:P7",
+  "S3:P8",
+  "S4:P9",
+  "S4:P10",
+  "S5:P11",
+  "S5:P12",
+  "S6:P13",
+  "S6:P14",
+  "S7:P15",
+  "S7:P16",
+  "S8:P17"
+ ],
+ "maker_run": "TestB-1325",
+ "chain_makers": [
+  "TestB-1146",
+  "Production-1147",
+  "TestB-1152",
+  "TestB-1210",
+  "Context-1211",
+  "Context-1153",
+  "Production-1211",
+  "TestB-1213",
+  "TestB-1325"
+ ],
+ "rule_ids": [
+  "V5",
+  "V7",
+  "V20",
+  "V22",
+  "V23",
+  "T2",
+  "T3"
+ ],
+ "fix_type_ids": [
+  "PDF-SEG-IMAGE",
+  "PDF-PANEL-IMAGE",
+  "PDF-SEG-DRAFT",
+  "PDF-ASSEMBLE"
+ ],
+ "render_prefix": "plans/job_instances/PDF-LEGIBILITY-U13-noema-R5/render",
+ "render_file": "plans/job_instances/PDF-LEGIBILITY-U13-noema-R5/render-1.png",
+ "lead_inbox": "inbox_noema",
+ "min_caption_px": 36,
+ "expected_pages": 6,
+ "banned_fonts": [
+  "Helvetica",
+  "Helvetica-Bold",
+  "DejaVuSans",
+  "Arial",
+  "LiberationSans"
+ ],
+ "side": "noema",
+ "run_kind": "test",
+ "priority": 5
+}

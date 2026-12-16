@@ -806,7 +806,8 @@ def seal(iid, output):
             f"Film-Delta: <none|what>\nSystem-Delta: <none|what>\nSeal-Output: {output}\nSeal-Review: pending\n"
             f"Own-Minutes: {fm['own_minutes']}\nSchema-Version: 1")
 
-def review(iid, by, verdict, evidence):
+def review(iid, by, verdict, evidence, hold=""):
+    if hold and verdict != "no": raise SystemExit("review --hold only with verdict no (C113 held redo)")
     p = inst_path(iid); fm, body = read(p)
     if by == fm.get("claimed_by"): raise SystemExit("reviewer is the maker")
     if fm.get("lifecycle") in ("SUBMITTED", "SEALED"): move(fm, "IN_REVIEW", f"by {by}")
@@ -823,7 +824,10 @@ def review(iid, by, verdict, evidence):
     for k in ("claimed_by", "claimed_at", "done_at", "own_minutes", "kill_at", "review", "reviewed_at", "review_wait_minutes", "history", "seal_output", "skill_path", "skill_sha"): new.pop(k, None)
     trail = list(fm.get("attempt_history") or []) + [{"id": iid, "by": fm.get("claimed_by"), "at": fm["review"]["at"], "verdict": verdict, "cause": evidence}]
     new.update(instance_id=rid, redo_of=iid, not_by=[fm.get("claimed_by")], reviewer_cause=evidence, attempt_history=trail, lifecycle="PLANNED")
-    move(new, "PENDING", f"redo of {iid}"); write(inst_path(rid), new, body); return rid
+    move(new, "PENDING", f"redo of {iid}")
+    if hold:  # C113: redo meant to be held must never pass through CLAIMABLE
+        new["held_on"] = "manual hold: " + hold; move(new, "HELD", "held redo: " + hold)
+    write(inst_path(rid), new, body); return rid
 
 def seal_evidence(fm):
     """watchdog1153 (r-1049 seal-race): a CLAIMED/RUNNING instance past kill_at
@@ -1012,6 +1016,13 @@ def selftest():
     readiness("/"); ok += expect_fail(claim, "A-R", "w1")                                    # failed worker can't redo
     claim("A-R", "w3"); seal("A-R", "u.json")
     assert review("A-R", "w2", "no", "still wrong").startswith("ESCALATE"); ok += 1          # 2nd failure escalates
+    mint("T-FILL", {"instance_id": "H", "objective": "h", "source": [{"path": os.path.join(d, "src", "t.md")}], "target_files": ["h.json"], "target_paths": ["/x"], "scope": {"unit": "u9"}})
+    readiness("/"); claim("H", "w1"); seal("H", "h.json")
+    ok += expect_fail(review, "H", "w2", "yes", "ok", "wait")                               # C113 hold with yes refused
+    assert review("H", "w2", "no", "bad", "owner fix first") == "H-R"; ok += 1               # C113 held redo minted
+    _hf = read(inst_path("H-R"))[0]; assert _hf["lifecycle"] == "HELD" and "owner fix first" in _hf["held_on"]; ok += 1  # C113 redo born HELD
+    readiness("/"); assert read(inst_path("H-R"))[0]["lifecycle"] == "HELD"; ok += 1         # C113 readiness never unlocks manual hold
+    ok += expect_fail(claim, "H-R", "w3")                                                    # C113 held redo unclaimable
     # B now: A rejected so B stays held
     assert read(inst_path("B"))[0]["lifecycle"] == "HELD"; ok += 1
     c = mint("T-FILL", {"instance_id": "C", "objective": "k", "source": [{"path": os.path.join(d, "src", "t.md")}],
@@ -1366,7 +1377,7 @@ def main():
     x = s.add_parser("state"); x.add_argument("instance"); x.add_argument("new"); x.add_argument("--note", default="")
     x = s.add_parser("check"); x.add_argument("instance"); x.add_argument("--changed", required=True); x.add_argument("--before-dir"); x.add_argument("--after-dir")
     x = s.add_parser("seal"); x.add_argument("instance"); x.add_argument("--output", required=True)
-    x = s.add_parser("review"); x.add_argument("instance"); x.add_argument("--by", required=True); x.add_argument("--verdict", choices=["yes", "no"], required=True); x.add_argument("--evidence", required=True)
+    x = s.add_parser("review"); x.add_argument("instance"); x.add_argument("--by", required=True); x.add_argument("--verdict", choices=["yes", "no"], required=True); x.add_argument("--evidence", required=True); x.add_argument("--hold", default="")
     x = s.add_parser("kill-scan"); x.add_argument("--now")
     x = s.add_parser("reactivate"); x.add_argument("instance"); x.add_argument("--change", required=True)
     x = s.add_parser("invalidate"); x.add_argument("instance"); x.add_argument("--reason", required=True)
@@ -1401,7 +1412,7 @@ def main():
         e = check(a.instance, a.changed.split(","), a.before_dir, a.after_dir)
         print("\n".join(e) or "CHECK PASS"); sys.exit(1 if e else 0)
     elif a.cmd == "seal": print(seal(a.instance, a.output))
-    elif a.cmd == "review": print(review(a.instance, a.by, a.verdict, a.evidence) or "DONE")
+    elif a.cmd == "review": print(review(a.instance, a.by, a.verdict, a.evidence, a.hold) or "DONE")
     elif a.cmd == "kill-scan": print("\n".join(kill_scan(a.now)) or "none")
     elif a.cmd == "reactivate": reactivate(a.instance, a.change); print(read(inst_path(a.instance))[0].get("lifecycle"))
     elif a.cmd == "invalidate": print("\n".join(invalidate(a.instance, a.reason)))
