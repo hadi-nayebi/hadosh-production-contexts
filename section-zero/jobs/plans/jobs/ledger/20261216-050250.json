@@ -1,0 +1,62 @@
+[
+ {
+  "job_id": "TLDR-0457b",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U6S1-noema-R4-R.md",
+   "job_instances/PDF-SEG-IMAGE-U6S1-ravi-R4-R.md",
+   "job_types/_claims/locks/PDF-SEG-IMAGE.review.v11.lock",
+   "job_types/_reviews/PDF-SEG-IMAGE-ravi-r12.md",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 380,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "SEG-IMAGE v11 review r12 problems + R4-R remint both sides CLAIMABLE",
+  "enqueued_at": 1797415309.2908518
+ },
+ {
+  "job_id": "TLDR-0458b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-CONTEXT-U14S2-ravi-PROD-submit.md",
+   "hq/lane_tldr/TestB/20261216-0458.md",
+   "hq/lane_tldr/TestB/20261216-0458.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U14S2-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U14S2-ravi-PROD/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 83,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0458 PDF-SEG-CONTEXT-U14S2-ravi-PROD SUBMITTED",
+  "enqueued_at": 1797415340.821037
+ },
+ {
+  "job_id": "TLDR-P0459",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-CONTEXT-U13S2-ravi-PROD-submit.md",
+   "hq/lane_tldr/Production/20261216-0459.md",
+   "hq/lane_tldr/Production/20261216-0459.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U13S2-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U13S2-ravi-PROD/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 80,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0459 PDF-SEG-CONTEXT-U13S2-ravi-PROD context pack unit-13 S2 SUBMITTED",
+  "enqueued_at": 1797415342.6005514
+ }
+]

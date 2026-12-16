@@ -1,24 +1,26 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T09:59:11Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T10:01:41Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 135: BLOCKED 2, CLAIMABLE 7, DONE 87, HELD 23, INVALIDATED 8, REJECTED 4, SUBMITTED 4. Claimable now 7 (ravi/production 7); awaiting cross-review 4.
+Instances 137: BLOCKED 2, CLAIMABLE 6, DONE 87, HELD 23, INVALIDATED 8, REJECTED 4, SUBMITTED 7. Claimable now 6 (noema/test 1, ravi/production 4, ravi/test 1); awaiting cross-review 7.
 
 ## TESTING (in star rounds, not graduated)
 
 - OPS-LANE-RESPOND v9 stars 0/5 | no instances
 - OPS-LANE-TLDR v10 stars 0/5 | no instances
-- PDF-SEG-IMAGE v10 stars 3/5 | BLOCKED 2, DONE 6, REJECTED 1
+- PDF-SEG-IMAGE v10 stars 3/5 | BLOCKED 2, CLAIMABLE 2, DONE 6, REJECTED 1
+  - PDF-SEG-IMAGE-U6S1-noema-R4-R CLAIMABLE
+  - PDF-SEG-IMAGE-U6S1-ravi-R4-R CLAIMABLE
 
 ## GRADUATED (production instances minted for this video)
 
 - PDF-PANEL-IMAGE v8 stars 5/5 | DONE 2
-- PDF-SEG-CONTEXT v12 stars 5/5 | CLAIMABLE 4, DONE 4, HELD 7, INVALIDATED 2, SUBMITTED 4
-  - PDF-SEG-CONTEXT-U10S3-ravi-PROD CLAIMABLE
+- PDF-SEG-CONTEXT v12 stars 5/5 | CLAIMABLE 1, DONE 4, HELD 7, INVALIDATED 2, SUBMITTED 7
+  - PDF-SEG-CONTEXT-U10S3-ravi-PROD SUBMITTED
   - PDF-SEG-CONTEXT-U11S2-ravi-PROD SUBMITTED
   - PDF-SEG-CONTEXT-U11S3-ravi-PROD HELD held_on PDF-SEG-CONTEXT-U11S2-ravi-PROD
   - PDF-SEG-CONTEXT-U12S1-ravi-PROD SUBMITTED
   - PDF-SEG-CONTEXT-U12S2-ravi-PROD HELD held_on PDF-SEG-CONTEXT-U12S1-ravi-PROD
-  - PDF-SEG-CONTEXT-U13S2-ravi-PROD CLAIMABLE
-  - PDF-SEG-CONTEXT-U14S2-ravi-PROD CLAIMABLE
+  - PDF-SEG-CONTEXT-U13S2-ravi-PROD SUBMITTED
+  - PDF-SEG-CONTEXT-U14S2-ravi-PROD SUBMITTED
   - PDF-SEG-CONTEXT-U6S1-ravi-PROD SUBMITTED
   - PDF-SEG-CONTEXT-U6S2-ravi-PROD HELD held_on PDF-SEG-CONTEXT-U6S1-ravi-PROD
   - PDF-SEG-CONTEXT-U8S1-ravi-PROD SUBMITTED

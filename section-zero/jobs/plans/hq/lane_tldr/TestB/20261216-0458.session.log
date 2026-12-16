@@ -1,0 +1,40 @@
+session_id: testb-worker-20261216-0458-891ab560
+04:58:50 DECIDE stamp 0458 from scheduled_for 04:58:40, worker TestB-0458, previous TLDR 0455 has resp file
+04:58:50 step 0 RUN ls plans/hq/lane_tldr/TestB/ ; cat plans/job_types/ops/OPS-LANE-TLDR.md
+04:58:50 step 0 EXIT 0 OPS-LANE-TLDR v10 read, 0455 resp present
+04:58:50 step 0b RUN cat plans/hq/lane_tldr/TestB/20261216-0455.md + session log
+04:58:50 step 0b EXIT 0 precedent: commit queued TLDR-0455b not TLDR-B form, SZ_GIT_ROOT provisioning finding
+04:58:59 step 1 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+04:58:59 step 1 EXIT 0 fresh sz-jobs fetched
+04:59:04 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0458 --side ravi --claim
+04:59:16 step 2 EXIT 0 claimed PDF-SEG-CONTEXT-U10S3-ravi-PROD
+04:59:16 step 3 RUN cat instance + history files + _later
+04:59:33 step 3 EXIT 0 instance v12 S3 prev S2, history read, claimed_by empty in file after picker claim
+04:59:33 step 4 RUN python segments S3 + transcript beats B091.3-B094.3 + ls U10S2 pack
+04:59:39 step 4 EXIT 0 S3 beats B091.3 B091.4 B091.5 B094 B094.3 panels P11-P15 no consolidations, transcript lines read
+04:59:39 step 5 RUN git -C repo ls-tree FETCH_HEAD 3 source paths + rev-parse FETCH_HEAD
+05:00:01 DECIDE claimed_by now Context-0459 kill 10:19:42Z vs picker CLAIMED kill 10:19:10Z for TestB-0458: concurrent claim overwrote mine, do not execute/seal another worker instance until checked
+05:00:01 step 6 RUN grep claimed_by instance; ls Context lane TLDRs; grep -rl "claimed_by.*Context" plans/hq/lane_tldr/TestB/*.md | head
+05:00:47 step 6 EXIT 0 Context-0459 session log confirms same instance claimed 04:59:38-47 overwriting TestB-0458 claim kill 10:19:10Z; instance CLAIMED by Context-0459 at 05:00:21
+05:00:47 DECIDE do not execute/seal U10S3 (other worker writing pack); re-run picker once for next claimable, race as finding [L:picker]/[L:engine]
+05:00:47 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0458 --side ravi --claim
+05:00:56 step 7 EXIT 0 claimed PDF-SEG-CONTEXT-U14S2-ravi-PROD kill 10:20:50Z
+05:00:56 step 8 RUN grep claimed_by U14S2; instance deliverables; segments U14; transcript B106; U14S1 pack
+05:01:01 step 8 EXIT 0 claimed_by TestB-0458 verified, S2 P5 consolidates B106.4+B106.5, transcript read
+05:01:01 step 9 RUN git ls-tree FETCH_HEAD U14 3 source paths
+05:01:17 step 9 EXIT 0 all 3 pinned blobs match at 9178a4ce95619f2ea5082baace66054160e112fb
+05:01:17 DECIDE cite 9178a4ce, verbatim claims, carry_in unit-14/S1, no lookahead (hold panel unchanged by B107)
+05:01:17 step 10 RUN write context_pack.md + submit note
+05:01:17 step 10 EXIT 0 pack + submit note written
+05:01:22 step 11 RUN 2 instance deliverable checks verbatim
+05:01:29 step 11 EXIT 1 context cite-root unprovisioned as prior wakes; note PASS
+05:01:29 DECIDE provision SZ_GIT_ROOT to fetched repo mirror and rerun verbatim
+05:01:29 step 12 RUN SZ_GIT_ROOT=~/workspace/section-zero/repo 2 instance checks verbatim
+05:01:38 step 12 EXIT 0 context PASS Purpose 1, note PASS, 2/2 with SZ_GIT_ROOT; claimed_by still TestB-0458
+05:01:38 step 13 RUN python3 plans/core/jobs/jobs.py state PDF-SEG-CONTEXT-U14S2-ravi-PROD SUBMITTED --note context pack unit-14 S2 written checks 2/2 with SZ_GIT_ROOT
+05:01:46 step 13 EXIT 0 SUBMITTED claimed_by TestB-0458
+05:01:46 DECIDE jobcommit id TLDR-0458b not TLDR-B0458 because OPS-LANE-TLDR v10 commit regex refuses B form (0455 precedent)
+05:01:46 step 14 RUN write TLDR 20261216-0458.md + OPS-LANE-TLDR v10 checks
+05:01:46 step 15 RUN python3 plans/context/jobcommit.py TLDR-0458b --files instance pack submit TLDR session-log --author ravi
+05:02:11 step 14 EXIT 0 TLDR written; OPS-LANE-TLDR v10 checks run (see TLDR checks 4/4 if both exit 0)
+05:02:20 step 15 EXIT 0 queued TLDR-0458b

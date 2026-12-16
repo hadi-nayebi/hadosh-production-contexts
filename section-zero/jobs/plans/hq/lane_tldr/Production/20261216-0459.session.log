@@ -1,0 +1,38 @@
+session_id: prod-worker-20261216-0459-8fdfd6ce
+04:59:21 step 1 RUN date; ls plans/job_types/ops/OPS-LANE-TLDR.md; ls plans/hq/lane_tldr/Production/
+04:59:21 step 1 EXIT 0 stamp 20261216-0459, previous wake 0456 present
+04:59:30 step 2 RUN read plans/job_types/ops/OPS-LANE-TLDR.md (v10) and 20261216-0456.md
+04:59:30 step 2 EXIT 0 worker rules + prior TLDR format read
+04:59:30 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+04:59:32 step 3 EXIT 0 FETCH_HEAD 9178a4ce95619f2ea5082baace66054160e112fb
+04:59:40 step 4 RUN read plans/AGENTS.md, plans/job_types/AGENTS.md, 20261216-0456-resp.md
+04:59:40 step 4 EXIT 0 house rules read; previous TLDR answered (accept)
+DECIDE previous response present, claim allowed
+04:59:49 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0459 --side ravi --run-kind production --claim
+04:59:52 step 5 EXIT 0 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none INJECTED: instance(PDF-SEG-CONTEXT-U13S2-ravi-PROD) · layer(worker) · history(1 line
+04:59:58 step 6 RUN read history files + instance + segments.json + unit-13 transcript
+04:59:58 step 6 EXIT 0 history+source files listed
+05:00:19 step 7 RUN grep history instances + cat TestB 0452/0455/0455-resp + _later/PDF-SEG-CONTEXT.md
+05:00:19 step 7 EXIT 0 history read
+05:00:36 step 8 RUN cat U13S1 + U11S2 context_pack.md; ls -a . | head
+05:00:36 step 8 EXIT 0 prior pack shapes read
+05:00:46 step 9 RUN git -C repo ls-tree FETCH_HEAD for 3 pinned sources; compare blob shas
+05:00:46 step 9 EXIT 0 blob comparison printed
+05:00:59 step 10 RUN cat U11S2 submit note; jobs.py --help | head -40
+05:00:59 step 10 EXIT 0 submit shape + jobs subcommands
+05:01:03 step 11 RUN write context_pack.md + submit note (13 cited claims @9178a4ce)
+DECIDE cite commit FETCH_HEAD 9178a4ce: all 3 pinned blobs match there; carry_in unit-13/S1; one Purpose; lookahead B103.5 included (zoom changes P5 framing); standards subset T1 T2 V1 V2 V5 V7 as S1
+05:01:22 step 11 EXIT 0 context_pack.md + submit note written
+05:01:22 step 12 RUN minted check 1 verbatim: pdf_checks context ... --root . && grep -c Purpose = 1
+05:01:22 step 12 EXIT 1 minted check 1 as-written
+05:01:28 step 13 RUN SZ_GIT_ROOT=~/workspace/section-zero/repo minted check 1 verbatim again
+05:01:28 step 13 EXIT 0 check 1 with SZ_GIT_ROOT provisioned
+05:01:28 step 14 RUN minted check 2: container_checks note submit --instance ... --keys result
+05:01:28 step 14 EXIT 0 check 2
+05:01:32 step 15 RUN python3 plans/core/jobs/jobs.py seal --help
+05:01:32 step 15 EXIT 0 seal usage
+05:01:38 step 16 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U13S2-ravi-PROD --output plans/job_instances/PDF-SEG-CONTEXT-U13S2-ravi-PROD/context_pack.md
+05:01:39 step 16 EXIT 0 seal
+05:02:07 step 17 RUN write TLDR 20261216-0459.md + jobcommit TLDR-P0459 --files instance+pack+submit+TLDR+session log --author ravi
+DECIDE checks 2/2 = 2 instance deliverable checks (check1 with SZ_GIT_ROOT provisioned); TLDR-P0459 kept per Production body despite OPS-LANE-TLDR regex, reported F2
+05:02:07 step 17 EXIT 0 jobcommit TLDR-P0459 queued
