@@ -806,6 +806,25 @@ def _ptrs(a, b, base=""):
             elif k not in b: yield q, "remove"
             else: yield from _ptrs(a[k], b[k], q)
     elif isinstance(a, list) and isinstance(b, list):
+        # sprint1751 [L:engine]: registry entries are dicts with a unique
+        # string id and mints name may_create_paths /entries/<plan_row>;
+        # an index pointer (/entries/1) can never match that, so both
+        # ASSET-ADOPT test rounds BLOCKED on an honest append. Use the
+        # id as the segment when it is unique in its list; duplicates
+        # or id-less elements keep the index (ambiguous stays refused).
+        def _ids(lst):
+            out = [x.get("id") if isinstance(x, dict) else None for x in lst]
+            return out if all(isinstance(x, str) and x for x in out) and len(set(out)) == len(out) else None
+        ia, ib = _ids(a), _ids(b)
+        if ia is not None and ib is not None:
+            # pair by id, not index: a concurrent append shifts indexes
+            # and index pairing reports every shifted entry as changed.
+            for k in ia:
+                if k not in ib: yield f"{base}/{k}", "remove"
+                else: yield from _ptrs(a[ia.index(k)], b[ib.index(k)], f"{base}/{k}")
+            for k in ib:
+                if k not in ia: yield f"{base}/{k}", "add"
+            return
         for i in range(max(len(a), len(b))):
             q = f"{base}/{i}"
             if i >= len(a): yield q, "add"
@@ -1137,6 +1156,11 @@ def selftest():
     assert any("outside" in e for e in check("A", ["u.json"], bd, ad)); ok += 1              # outside paths refused
     json.dump({"beats": [{"text": "b", "audio": 1, "new": 1}]}, open(os.path.join(ad, "u.json"), "w"))
     assert any("not allowed" in e for e in check("A", ["u.json"], bd, ad)); ok += 1          # key add refused
+    assert list(_ptrs({"entries": [{"id": "E1"}]}, {"entries": [{"id": "E1"}, {"id": "E2"}]})) == [("/entries/E2", "add")]; ok += 1  # sprint1751 registry append named by id
+    assert list(_ptrs({"entries": [{"id": "E1", "x": 1}]}, {"entries": [{"id": "E1", "x": 2}]})) == [("/entries/E1/x", "change")]; ok += 1  # sprint1751 change inside id entry
+    assert list(_ptrs({"entries": [{"id": "E1"}, {"id": "E1"}]}, {"entries": [{"id": "E1"}, {"id": "E1"}, {"id": "E1"}]})) == [("/entries/2", "add")]; ok += 1  # sprint1751 duplicate id keeps index
+    assert list(_ptrs({"entries": [{"id": "E2", "x": 1}]}, {"entries": [{"id": "E1"}, {"id": "E2", "x": 1}]})) == [("/entries/E1", "add")]; ok += 1  # sprint1751 concurrent prepend shifts index, id pairing stays clean
+    assert _inside("/entries/E2", ["/entries/E2"]) and not _inside("/entries/E3", ["/entries/E2"]); ok += 1  # sprint1751 may_create binds one entry only
     assert any("unlisted" in e for e in check("A", ["u.json", "x.md"])); ok += 1             # extra file refused
     stamp = seal("A", "u.json"); assert "Job-Type: T-FILL@v1" in stamp; ok += 1
     ok += expect_fail(review, "A", "w1", "yes", "self")                                      # maker can't review

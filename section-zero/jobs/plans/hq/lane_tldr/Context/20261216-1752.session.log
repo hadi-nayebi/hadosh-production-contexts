@@ -1,0 +1,20 @@
+session_id: 2328f769-5a43-48f2-909c-69d71bb0ee33
+17:52:14 step 1 RUN cd ~/workspace/section-zero/polish && pwd && ls plans/hq/lane_tldr/Context/ | tail -20; date
+17:52:14 step 1 EXIT 0 stamp 20261216-1752, previous wake 1747 present
+17:52:14 step 2 RUN cat 20261216-1747.md, 20261216-1747.session.log, plans/job_types/ops/OPS-LANE-TLDR.md
+17:52:14 step 2 EXIT 0 OPS-LANE-TLDR v11 read; 1747 picked ASSET-ADOPT-U4-ravi-T2 BLOCKED diff_scope
+17:52:22 step 3 RUN date; python3 uuid; ls plans/hq/lane_tldr/Context/20261216-1747*
+17:52:22 step 3 EXIT 0 worker session id minted; 1747 resp present, previous TLDR answered
+17:52:33 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+17:52:35 step 4 EXIT 0 fresh muse/sz-jobs fetched
+17:52:41 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1752 --side ravi --claim
+17:53:19 step 5 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['ASSET-ADOPT-U4-ravi-T2'] SKIPPED ASSET-ADOPT-U1T-noema-R1: side noema != ravi SKIPPED ASSET-ADOPT-U3T-noema-R2: side noema != ravi NONE claimable. Every candidate was skipped (see SKIPPED). Review instead (non-maker): ['ASSET-PLAN-U1-noema-R16'] 
+17:53:27 step 6 RUN cat plans/hq/lane_tldr/Context/20261216-1744.md (picked-none shape); date
+17:53:27 step 6 EXIT 0 picked-none MINIMAL shape confirmed, stamps none/none checks 1/1
+17:53:27 DECIDE exit 4 all skipped side noema != ravi; picked none, no hand choice, blocked own ASSET-ADOPT-U4-ravi-T2 is agent routing
+17:53:38 step 7 RUN write TLDR plans/hq/lane_tldr/Context/20261216-1752.md
+17:53:38 step 7 EXIT 0 TLDR written
+17:53:45 step 8 RUN OPS-LANE-TLDR v11 deliverable checks report_file=20261216-1752.md lane=Context
+17:53:46 step 8 EXIT 0 OPS-LANE-TLDR checks
+17:53:52 step 9 RUN python3 plans/context/jobcommit.py TLDR-1752 "Context picked none exit 4" --files plans/hq/lane_tldr/Context/20261216-1752.md plans/hq/lane_tldr/Context/20261216-1752.session.log --author ravi
+17:53:54 step 9 EXIT 0 jobcommit TLDR-1752 queued
