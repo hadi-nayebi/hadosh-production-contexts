@@ -689,6 +689,19 @@ def check(iid, changed, before_dir=None, after_dir=None):
     return errs
 
 # ---------- seal / review / kill ----------
+def _deliverable_present(path):
+    """tldr1247 F1 [L:engine]: a deliverable may be a directory (PDF-SEG-DRAFT
+    brief_files = <brief_dir>); present = non-empty file, or directory holding
+    at least one non-empty file anywhere under it. Empty dir still refuses."""
+    if os.path.isfile(path): return os.path.getsize(path) > 0
+    if os.path.isdir(path):
+        for _r, _ds, _fs in os.walk(path):
+            for _f in _fs:
+                try:
+                    if os.path.getsize(os.path.join(_r, _f)) > 0: return True
+                except OSError: pass
+    return False
+
 def seal(iid, output):
     p = inst_path(iid); fm, body = read(p)
     # watchdog1153 (r-1050 shared seal-evidence): lifecycle must never say
@@ -697,7 +710,7 @@ def seal(iid, output):
     # lane writes it from the stamp this function prints.
     _missing = [d["path"] for d in fm.get("deliverables") or []
                 if isinstance(d, dict) and d.get("path") and not d["path"].endswith("-submit.md")
-                and not (os.path.isfile(d["path"]) and os.path.getsize(d["path"]) > 0)]
+                and not _deliverable_present(d["path"])]
     if _missing: raise SystemExit(f"seal {iid} refused: deliverable(s) absent from tree {_missing} — land outputs before sealing")
     if fm.get("lifecycle") == "CLAIMED": move(fm, "RUNNING")
     t = now(); fm["done_at"] = iso(t)
@@ -748,7 +761,7 @@ def seal_evidence(fm):
     if not notes: return None
     outs = [d["path"] for d in fm.get("deliverables") or []
             if isinstance(d, dict) and d.get("path") and not d["path"].endswith("-submit.md")]
-    if not outs or not all(os.path.isfile(o) and os.path.getsize(o) > 0 for o in outs): return None
+    if not outs or not all(_deliverable_present(o) for o in outs): return None
     return f"submit note {notes[0]} + {len(outs)} deliverable(s) present"
 
 def kill_scan(at=None):
@@ -960,6 +973,17 @@ def selftest():
     open("plans/job_instances/SEALGATE/out.txt", "w").write("done\n")
     seal("SEALGATE", "plans/job_instances/SEALGATE/out.txt")
     assert read(inst_path("SEALGATE"))[0]["lifecycle"] == "SUBMITTED"; ok += 1  # present deliverable seals
+    # tldr1247 F1: directory deliverable (briefs/) seals when non-empty, refuses when empty
+    mint("T-FILL", {"instance_id": "SEALDIR", "objective": "s", "source": [{"path": os.path.join(d, "src", "t.md")}],
+                    "target_files": ["plans/job_instances/SEALDIR/briefs"],
+                    "deliverables": [{"kind": "brief_files", "path": "plans/job_instances/SEALDIR/briefs", "check": "true"}],
+                    "scope": {"unit": "sealdir"}})
+    readiness("/"); claim("SEALDIR", "w1")
+    os.makedirs("plans/job_instances/SEALDIR/briefs", exist_ok=True)
+    ok += expect_fail(seal, "SEALDIR", "plans/job_instances/SEALDIR/briefs")  # empty dir refused
+    open("plans/job_instances/SEALDIR/briefs/P3.txt", "w").write("brief\n")
+    seal("SEALDIR", "plans/job_instances/SEALDIR/briefs")
+    assert read(inst_path("SEALDIR"))[0]["lifecycle"] == "SUBMITTED"; ok += 1  # non-empty dir seals
     # queueR222: BLOCKED -> CLAIMABLE only via reactivate with a named change;
     # held_on cleared and source pins refreshed to the fixed upstream files.
     mint("T-FILL", {"instance_id": "BLK1", "objective": "b", "source": [{"path": os.path.join(d, "src", "t.md"), "sha": "stale-pin"}],

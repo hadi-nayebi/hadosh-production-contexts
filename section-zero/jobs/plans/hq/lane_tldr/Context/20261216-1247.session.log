@@ -1,0 +1,46 @@
+session_id: 73ec16bd-492b-4650-a9f1-ced39973b4a1
+12:47:32 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short FETCH_HEAD
+12:47:42 step 1 EXIT 0 53d0cfcf0
+12:47:44 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1247 --side ravi --claim
+12:47:55 step 2 EXIT 4 NONE claimable. Every candidate was skipped (see SKIPPED). Review instead (non-maker): ['ASSET-PLAN-U3-ravi-R1', 'ASSET-PLAN-U4-ravi-R2', 'PDF-ASSEMBLE-U8-noema-R5', 'PDF-ASSEMBLE-
+12:48:00 step 3 RUN grep -l '^picked: none' plans/hq/lane_tldr/Context/20261216-*.md | tail -3 | xargs -I{} sh -c 'echo == {}; cat {}'
+12:48:00 step 3 EXIT 0 2. Verify commit queued TLDR-1241 landed; route F1 (PDF-SEG-DRAFT v15 unproven blocking PDF-SEG-DRAFT-U7S2-ravi-PROD) to Ravi-main/type owner and consider non-maker review candidat
+12:48:15 DECIDE picked none exit4; no instance to run; TLDR MINIMAL with F1 mint/engine block from 1244 CONF seal refusal
+12:48:29 step 4 RUN python3 - <<'PY'
+import re,subprocess,sys
+t=open('plans/job_types/ops/OPS-LANE-TLDR.md').read()
+checks=re.findall(r'"check": "(python3 -c .*?)"(?=, \{|\}\])',t,re.S)
+print('deliverable checks found',len(checks))
+cmd=checks[0].encode().decode('unicode_escape').replace('<report_file>','plans/hq/lane_tldr/Context/20261216-1247.md').replace('<lane>','Context')
+print(cmd[:120])
+p=subprocess.run(cmd,shell=True)
+print('check exit',p.returncode)
+sys.exit(p.returncode)
+PY
+12:48:29 step 4 EXIT 1 SyntaxError: unmatched '}'
+12:48:34 step 5 RUN python3 - <<'PY'
+import subprocess,sys
+try:
+ import yaml
+except ImportError:
+ print('no yaml'); sys.exit(2)
+t=open('plans/job_types/ops/OPS-LANE-TLDR.md').read()
+fm=yaml.safe_load(t.split('---',2)[1])
+cmd=fm['deliverables'][0]['check'].replace('<report_file>','plans/hq/lane_tldr/Context/20261216-1247.md').replace('<lane>','Context')
+p=subprocess.run(cmd,shell=True)
+print('deliverable1 check exit',p.returncode)
+sys.exit(p.returncode)
+PY
+12:48:34 step 5 EXIT 1                                          ^
+12:48:38 step 6 RUN python3 - <<'PY'
+import subprocess,sys,yaml
+t=open('plans/job_types/ops/OPS-LANE-TLDR.md').read()
+fm=yaml.safe_load(t.split(chr(10)+'---'+chr(10))[0].lstrip('-').strip())
+cmd=fm['deliverables'][0]['check'].replace('<report_file>','plans/hq/lane_tldr/Context/20261216-1247.md').replace('<lane>','Context')
+p=subprocess.run(cmd,shell=True)
+print('deliverable1 check exit',p.returncode)
+sys.exit(p.returncode)
+PY
+12:48:38 step 6 EXIT 0 deliverable1 check exit 0
+12:48:45 step 7 RUN python3 plans/context/jobcommit.py TLDR-1247 'Context 1247 picked none exit4 PDF-SEG-DRAFT v15 unproven CONF blocked' --files plans/hq/lane_tldr/Context/20261216-1247.md plans/hq/lane_tldr/Context/20261216-1247.session.log --author ravi
+12:48:45 step 7 EXIT 0 2026-12-16 12:48:45 QUEUED TLDR-1247 catalog/done (rowless): Context 1247 picked none exit4 PDF-SEG-DRAFT v15 unproven CONF blocked (2 files, depth 3)

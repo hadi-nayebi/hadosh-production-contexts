@@ -1,0 +1,197 @@
+[
+ {
+  "job_id": "MAIN-1248a",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/_alloc/r-1070.lock",
+   "hq/inbox_ravi/r-1070.md",
+   "plan/DESIGN_LOG.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "share Hadi 12:47 one production pool + D28 ruled",
+  "enqueued_at": 1797443254.9398077
+ },
+ {
+  "job_id": "TLDR-1247a",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/_alloc/r-1070.lock",
+   "hq/inbox_ravi/r-1070.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "share Hadi 12:47 one production pool r-1070",
+  "enqueued_at": 1797443265.355836
+ },
+ {
+  "job_id": "TLDR-P1247",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1247.md",
+   "hq/lane_tldr/Production/20261216-1247.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Production 1247 picked none exit4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1247 picked none exit4",
+  "enqueued_at": 1797443277.2949867
+ },
+ {
+  "job_id": "MAIN-1249a",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/_alloc/r-1071.lock",
+   "hq/inbox_ravi/r-1071.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "share Hadi 12:48 PDF status",
+  "enqueued_at": 1797443323.9257362
+ },
+ {
+  "job_id": "TLDR-1247b",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal accepts non-empty directory deliverable (Context1244 F1) + planted selftest 122/122",
+  "enqueued_at": 1797443324.7134538
+ },
+ {
+  "job_id": "TLDR-1247",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1247-resp.md",
+   "hq/lane_tldr/Context/20261216-1247-resp.session.log",
+   "hq/lane_tldr/Context/20261216-1247.md",
+   "hq/lane_tldr/Context/20261216-1247.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 82,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 1247 picked none exit4 PDF-SEG-DRAFT v15 unproven CONF blocked"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1247 picked none",
+  "enqueued_at": 1797443325.8978372
+ },
+ {
+  "job_id": "TLDR-1247c",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U7S2-ravi-CONF.md"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "reactivate DRAFT U7S2 CONF after seal directory fix",
+  "enqueued_at": 1797443339.5020635
+ },
+ {
+  "job_id": "TLDR-1247d",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1072.lock",
+   "hq/inbox_ravi/r-1072.md"
+  ],
+  "deletes": [],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "note r-1072 pool ruling + LEGIBILITY adjudication + seal fix",
+  "enqueued_at": 1797443361.4533708
+ },
+ {
+  "job_id": "MAIN-1249b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1073.lock",
+   "hq/inbox_ravi/r-1073.md"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D30 draft questions to Noema",
+  "enqueued_at": 1797443363.0934105
+ },
+ {
+  "job_id": "SYNC-MERGE-1249",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1249",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1244-resp.md",
+   "hq/team_ravi/context-20261216-1247__context__1247.md",
+   "hq/team_ravi/liaison-20261216-1246-2__liaison__1246.md",
+   "hq/team_ravi/liaison-20261216-1246__liaison__1246.md",
+   "hq/team_ravi/production-20261216-1245__production__1245.md"
+  ],
+  "deletes": [],
+  "lines_added": 59,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 25 drifted text files"
+ }
+]

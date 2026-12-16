@@ -1,0 +1,11 @@
+session_id: prod-worker-20261216-1247-32066
+12:47:24 step 1 RUN ls plans/hq/lane_tldr/Production (prev 1244 paired resp present)
+12:47:24 step 1 EXIT 0 prev paired
+12:47:15 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (in repo)
+12:47:16 step 2 EXIT 0 head 53d0cfcf0 batch 12:46:38
+12:47:30 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1247 --side ravi --run-kind production --claim
+12:47:48 step 3 EXIT 4 NONE claimable; SKIPPED PDF-SEG-DRAFT-U7S2-ravi-PROD v15 not graduated v14
+12:47:48 DECIDE exit 4 per BODY stop with MINIMAL picked none; no instance run, no hand-edit
+12:47:48 step 4 RUN write TLDR plans/hq/lane_tldr/Production/20261216-1247.md
+12:47:48 step 4 EXIT 0 TLDR written
+12:47:56 step 5 RUN python3 plans/context/jobcommit.py TLDR-P1247 "Production 1247 picked none exit4" --files plans/hq/lane_tldr/Production/20261216-1247.md plans/hq/lane_tldr/Production/20261216-1247.session.log --author ravi

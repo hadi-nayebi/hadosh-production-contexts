@@ -105,13 +105,13 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-DRAFT-U7S2-ravi-CONF
 type_version: 15
-lifecycle: BLOCKED
-held_on: 'step3 seal refused: deliverable brief_files path plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-CONF/briefs is a directory with 4 files and 5/5 checks pass, but jobs.py seal requires os.path.isfile
-  for every non-note deliverable; fix seal to accept non-empty dir or fm path to a file, then reactivate'
+lifecycle: CLAIMABLE
+held_on: ''
 objective: 'PDF-SEG-DRAFT v15 confirmation round (post-graduation bump, production blocked until confirmed, Context 1238/1241 F1): same input as PDF-SEG-DRAFT-U7S2-ravi-PROD (unit-07 S2 P3,P4 B068,B068.1);
   both sides run v15, cross-review, then production unblocks'
 source:
 - path: plans/job_instances/PDF-SEG-CONTEXT-U7S2-ravi-PROD/context_pack.md
+  sha: 1bb4e65f2b436d24bf866943033b6d54fd50c987
 - path: plans/job_instances/PDF-SEGMENT-U7-ravi-R4/segments.json
   sha: 535f10160e38109cd945ade668d23895e5c42672
 - path: plans/context/units/unit-07/TRANSCRIPT_LOCKED.md
@@ -140,11 +140,9 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Context-1244
-claimed_at: '2026-12-16T17:44:46+00:00'
 done_at: ''
 own_minutes: ''
-attempts: 0
+attempts: 1
 writer: Noema
 reviewer_writer: Ravi
 panel_ids:
@@ -173,10 +171,21 @@ history:
 - 2026-12-16T17:44:46+00:00 CLAIMABLE->CLAIMED by Context-1244
 - '2026-12-16T17:46:11+00:00 CLAIMED->BLOCKED step3 seal refused: deliverable brief_files path plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-CONF/briefs is a directory with 4 files and 5/5 checks pass, but
   jobs.py seal requires os.path.isfile for every non-note deliverable; fix seal to accept non-empty dir or fm path to a file, then reactivate'
-kill_at: '2026-12-16T18:04:46+00:00'
-skill_path: plans/job_types/_skills/PDF-SEG-DRAFT.skill.md
-skill_sha: ccdc00e60b3e56a45b334c285066358996be43e82e5445186477325f0a6bdf6a
+- '2026-12-16T17:48:48+00:00 BLOCKED->CLAIMABLE attempt 1: tldr1247 engine seal now accepts non-empty directory deliverable briefs/ (jobs.py _deliverable_present, selftest 122/122); reseal only, output
+  already in tree'
 held_since: '2026-12-16T17:46:11+00:00'
+attempt_history:
+- id: PDF-SEG-DRAFT-U7S2-ravi-CONF
+  by: Context-1244
+  at: '2026-12-16T17:48:48+00:00'
+  verdict: killed/reactivated
+  cause: tldr1247 engine seal now accepts non-empty directory deliverable briefs/ (jobs.py _deliverable_present, selftest 122/122); reseal only, output already in tree
+changes:
+- tldr1247 engine seal now accepts non-empty directory deliverable briefs/ (jobs.py _deliverable_present, selftest 122/122); reseal only, output already in tree
+claimed_by: ''
+claimed_at: ''
+kill_at: ''
+chain_strikes: 0
 ---
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
 ## 1. Start
