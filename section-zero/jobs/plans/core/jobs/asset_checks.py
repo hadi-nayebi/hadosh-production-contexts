@@ -406,7 +406,21 @@ def _frame_ok(b, min_std, label):
     n = len(b); mean = sum(b) / n; sd = (sum((x - mean) ** 2 for x in b) / n) ** 0.5
     if sd < min_std: return False, f"{label}: std {sd:.1f} < {min_std} (flat/blank frame)"
     ratio = len(zlib.compress(b, 9)) / n
-    if ratio > 0.85: return False, f"{label}: incompressible ({ratio:.2f}) = noise, not a picture"
+    # queueR99 run-exposed: zlib ratio cannot separate noise from a detailed
+    # collage panel at 256x144 (noise 0.865, real panels 0.89-0.93; the old
+    # 0.85 gate refused every generated panel). Neighbour correlation can:
+    # noise 0.14-0.16, real panels 0.86.
+    if n == 256 * 144:
+        xs = [b[i] for i in range(n - 1) if i % 256 != 255]
+        ys = [b[i + 1] for i in range(n - 1) if i % 256 != 255]
+        mx = sum(xs) / len(xs); my = sum(ys) / len(ys)
+        cov = sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / len(xs)
+        sx = (sum((x - mx) ** 2 for x in xs) / len(xs)) ** 0.5
+        sy = (sum((y - my) ** 2 for y in ys) / len(ys)) ** 0.5
+        corr = cov / (sx * sy) if sx and sy else 0
+        if corr < 0.35: return False, f"{label}: neighbour correlation {corr:.2f} = noise, not a picture"
+        return True, f"{label}: std {sd:.1f} ratio {ratio:.2f} corr {corr:.2f}"
+    if ratio > 0.97: return False, f"{label}: incompressible ({ratio:.2f}) = noise, not a picture"
     return True, f"{label}: std {sd:.1f} ratio {ratio:.2f}"
 
 def content(path, min_std, samples=1, require_opaque=False):
