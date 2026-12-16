@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """tldr_response_check.py: gate for Hadi 2026-12-16 14:12 (and 14:12 earlier ruling in ~/AGENTS.md
 "Main is the glue"): every scheduled report delivered into the main chat must
-  (a) be delivered with a `[TLDR` prefix (e.g. `[TLDR · SPRINT · STANDARD]`), and
+  (a) START with its job's tag as the very first characters (e.g.
+      `[TLDR · SPRINT · STANDARD]`; a `[TLDR` quoted later in a summary
+      does not count -- sprint 14:26/14:34, spec-gap 14:36, 2026-12-16), and
   (b) carry a main response line `[RAVI → <JOB>] did: <actions>` in the same turn
       (`did: none, because <reason>` is valid; a summary without `did:` is a miss).
 
@@ -202,9 +204,30 @@ def judge_shares(rows):
     return miss
 
 
+JOB_TAG_NAMES = {  # job_id -> tag name its body requires (report_log.JOB_TAGS)
+    "sz-tldr-5min": "SPRINT", "sz-spec-gap-audit": "SPEC-GAP",
+    "sz-noema-liaison": "LIAISON", "sz-manifesto-hourly": "MANIFESTO",
+    "sz-dashboard-30min": "DASHBOARD",
+}
+TAG_START_RE = re.compile(r"^\[(?:TLDR · )?([A-Z][A-Z0-9-]*) · (?:MINIMAL|STANDARD|FULL)\]")
+
+
+def prefixed_ok(t):
+    """The delivered report STARTS with its job's tag (Hadi 14:12/14:15).
+    A `[TLDR` mentioned later in a summary is not a prefix: sprint 14:26/
+    14:34 and spec-gap 14:36 (2026-12-16) delivered summaries with no tag,
+    and the old any-`[TLDR`-anywhere check would have passed a summary that
+    merely quoted one. head is the reply's first 160 chars, normalised."""
+    want = JOB_TAG_NAMES.get(t.get("job") or "")
+    for x in t["replies"]:
+        m = TAG_START_RE.match((x.get("head") or "").strip())
+        if m and (want is None or m.group(1) == want):
+            return True
+    return False
+
+
 def judge(t):
-    prefixed = any(int(x.get("has_tldr") or 0) and "[TLDR" in (x.get("head") or "")[:40] for x in t["replies"]) \
-        or any(int(x.get("has_tldr") or 0) for x in t["replies"])
+    prefixed = prefixed_ok(t)
     ravi = [x.get("ravi_line") or "" for x in t["replies"] if x.get("ravi_line")]
     did = any(RAVI_RE.search(l) for l in ravi)
     replied = bool(t["replies"])
@@ -251,9 +274,9 @@ def selftest():
     rows = [
         cron(1, "ok"), asst(2, "[TLDR · SPRINT · STANDARD] x", "[RAVI → SPRINT] did: minted R7 abc123"),
         cron(3, "noprefix"), asst(4, "🟢 [RAVI] Ravi → Hadi. x", "[RAVI → DASH] did: fixed counter"),
-        cron(5, "noresp"), asst(6, "[TLDR · MANIFESTO] x"),
-        cron(7, "nodid"), asst(8, "[TLDR · LIAISON] x", "[RAVI → LIAISON] verifying the counts"),
-        cron(9, "none_ok"), asst(10, "[TLDR · SPEC] x", "[RAVI → SPEC] did: none, because nothing open"),
+        cron(5, "noresp"), asst(6, "[TLDR · MANIFESTO · STANDARD] x"),
+        cron(7, "nodid"), asst(8, "[TLDR · LIAISON · STANDARD] x", "[RAVI → LIAISON] verifying the counts"),
+        cron(9, "none_ok"), asst(10, "[TLDR · SPEC-GAP · STANDARD] x", "[RAVI → SPEC] did: none, because nothing open"),
         cron(11, "silent"),
         {"seq": 12, "at_est": "t12", "r": "user", "src": None, "job": None, "head": "hi", "has_tldr": 0, "ravi_line": ""},
         asst(13, "[TLDR fake reply to user]", "[RAVI → X] did: y"),
@@ -310,7 +333,18 @@ def selftest():
         assert [m[0][11:] for m in sm] == ["14:40:00", "14:20:00"], sm      # 16 unshared refused, shared passes, 11-min-late refused
     finally:
         NOTE_LOOKUP[0], LEDGER[0] = saved
-    print("selftest 17/17 OK")
+    # --- prefix plants (sprint 14:26/14:34, spec-gap 14:36, 2026-12-16) ---
+    def turn(job, head):
+        return {"job": job, "at": "t", "replies": [{"head": head, "has_tldr": int("[TLDR" in head),
+                                                    "ravi_line": "[RAVI → X] did: y"}]}
+    assert not prefixed_ok(turn("sz-tldr-5min", "Sprint 14:26 completed. Shared Hadi..."))      # 18 summary, no tag
+    assert not prefixed_ok(turn("sz-spec-gap-audit", "Spec-gap audit 14:36 run completed."))    # 19 summary, no tag
+    assert not prefixed_ok(turn("sz-tldr-5min", "Done. Report was [TLDR · SPRINT · STANDARD]"))  # 20 tag quoted later != prefix
+    assert not prefixed_ok(turn("sz-tldr-5min", "[TLDR · STANDARD] links"))                     # 21 missing job name
+    assert prefixed_ok(turn("sz-tldr-5min", "[TLDR · SPRINT · STANDARD] links"))                # 22 exact tag passes
+    assert prefixed_ok(turn("sz-noema-liaison", "[LIAISON · MINIMAL] Noema: 0"))                # 23 main-chat form passes
+    assert not prefixed_ok(turn("sz-spec-gap-audit", "[TLDR · SPRINT · STANDARD] x"))           # 24 wrong job's tag
+    print("selftest 24/24 OK")
 
 
 if __name__ == "__main__":

@@ -13,12 +13,61 @@ Usage (last step of every run):
 Writes to $REPORT_HISTORY or the default goal path below, under flock.
 body_sha256 = sha256 of the report text with dates/times/durations stripped,
 so the same report on another run hashes the same (repeat detection).
+
+PREFIX GATE (Hadi 2026-12-16 14:12/14:15; sprint 14:26 + 14:34 and spec-gap
+14:36 all delivered without their tag): the report body must START with the
+job's tag as its very first characters -- `[TLDR · <NAME> · <TIER>]`, or
+`[<NAME> · <TIER>]` for the main-chat jobs whose bodies use that form -- and
+the tag tier must equal --tier. No tag / tag not first / wrong name or tier
+-> exit 2, nothing appended, so the run fixes the report BEFORE delivering
+it (the delivered message must be this body verbatim, not a summary of it).
+`--fix` repairs a body-file that has no leading tag by prepending the exact
+expected tag (tier from --tier, name from JOB_TAGS); a present-but-wrong tag
+still refuses, because which of name/tier is wrong is the run's call.
+`--selftest` runs the planted cases.
 """
 import argparse, datetime, fcntl, hashlib, json, os, re, sys
 
 DEFAULT = os.path.expanduser(
     "~/workspace/goals/section-zero-polish-through-language-space/hidden_files/reports/HISTORY.jsonl")
 TIERS = ("MINIMAL", "STANDARD", "FULL")
+
+# job -> (tag name, TLDR-form required). Names are the ones each cron body
+# itself requires (sprint/spec-gap bodies: `[TLDR · SPRINT|SPEC-GAP · TIER]`
+# as very first characters; liaison/manifesto/dashboard deliver
+# `[<NAME> · TIER]`, the TLDR form also accepted). Unknown jobs: any
+# `[TLDR · <NAME> · TIER]` / `[<NAME> · TIER]` at position 0 with tier match.
+JOB_TAGS = {
+    "sz-tldr-5min": ("SPRINT", True),
+    "sz-spec-gap-audit": ("SPEC-GAP", True),
+    "sz-noema-liaison": ("LIAISON", False),
+    "sz-manifesto-hourly": ("MANIFESTO", False),
+    "sz-dashboard-30min": ("DASHBOARD", False),
+}
+TAG_RE = re.compile(r"^\[(?:TLDR · )?([A-Z][A-Z0-9-]*) · (MINIMAL|STANDARD|FULL)\]")
+
+
+def expected_tag(job, tier):
+    name, tldr = JOB_TAGS.get(job, (None, True))
+    if name is None:
+        return f"[TLDR · <NAME> · {tier}]"
+    return f"[TLDR · {name} · {tier}]" if tldr else f"[{name} · {tier}]"
+
+
+def prefix_problem(job, tier, body):
+    """None if body starts with the job's exact tag, else a one-line reason."""
+    m = TAG_RE.match(body)
+    if not m:
+        return f"report does not start with {expected_tag(job, tier)}"
+    name, tag_tier = m.group(1), m.group(2)
+    want_name, tldr_required = JOB_TAGS.get(job, (None, False))
+    if tldr_required and not body.startswith("[TLDR · "):
+        return f"report tag {m.group(0)} lacks the TLDR form {expected_tag(job, tier)}"
+    if want_name and name != want_name:
+        return f"report tag name {name} != {want_name} for {job} (want {expected_tag(job, tier)})"
+    if tag_tier != tier:
+        return f"report tag tier {tag_tier} != --tier {tier}"
+    return None
 
 _TS = [
     r"\d{4}-\d{2}-\d{2}[T ]\d{1,2}:\d{2}(:\d{2})?(\.\d+)?(Z|[+-]\d{2}:?\d{2})?",
@@ -71,6 +120,8 @@ def main(argv=None):
     ap.add_argument("--body-file")
     ap.add_argument("--history", default=os.environ.get("REPORT_HISTORY", DEFAULT))
     ap.add_argument("--at")
+    ap.add_argument("--fix", action="store_true",
+                    help="prepend the expected tag to a tagless --body-file, then log")
     a = ap.parse_args(argv)
     if a.body is not None:
         body = a.body
@@ -81,6 +132,23 @@ def main(argv=None):
     if not body.strip():
         print("report_log: empty report body refused (every run reports)", file=sys.stderr)
         return 2
+    problem = prefix_problem(a.job, a.tier, body)
+    if problem:
+        # --fix only repairs a MISSING tag on a body-file (name/tier known
+        # from JOB_TAGS/--tier); a wrong tag is refused, never guessed.
+        if a.fix and a.body_file and a.job in JOB_TAGS and not TAG_RE.match(body.lstrip()):
+            body = expected_tag(a.job, a.tier) + "\n" + body.lstrip()
+            with open(os.path.expanduser(a.body_file), "w") as f:
+                f.write(body)
+            print(f"report_log: --fix prepended {expected_tag(a.job, a.tier)} to "
+                  f"{a.body_file}; deliver that file verbatim", file=sys.stderr)
+            problem = prefix_problem(a.job, a.tier, body)
+        if problem:
+            print(f"report_log: PREFIX GATE refused, nothing logged: {problem}. "
+                  f"First characters must be exactly {expected_tag(a.job, a.tier)}; "
+                  f"fix the report (or rerun with --fix on the body-file) and "
+                  f"deliver the body verbatim, not a summary.", file=sys.stderr)
+            return 2
     rows = [r.strip() for r in re.split(r"[,\s]+", a.rows) if r.strip()]
     rec = {"at": a.at or now_ny(), "job": a.job, "lane": a.lane, "tier": a.tier,
            "output_count": a.output_count, "rows": rows, "body_sha256": body_sha(body),
@@ -90,5 +158,46 @@ def main(argv=None):
     return 0
 
 
+def selftest():
+    import tempfile
+    cases = []  # (label, argv-extra, body, want_exit)
+    def run(job, tier, body, fix=False):
+        with tempfile.TemporaryDirectory() as td:
+            hist, bf = os.path.join(td, "H.jsonl"), os.path.join(td, "r.txt")
+            open(bf, "w").write(body)
+            argv = ["--job", job, "--lane", "X", "--tier", tier,
+                    "--body-file", bf, "--history", hist] + (["--fix"] if fix else [])
+            import io, contextlib
+            with contextlib.redirect_stdout(io.StringIO()), \
+                    contextlib.redirect_stderr(io.StringIO()):
+                rc = main(argv)
+            logged = os.path.exists(hist) and bool(open(hist).read().strip())
+            return rc, logged, open(bf).read()
+    # the three real failures, verbatim openings (2026-12-16)
+    assert run("sz-tldr-5min", "STANDARD", "Sprint 14:26 completed. Shared Hadi...")[:2] == (2, False)
+    assert run("sz-tldr-5min", "STANDARD", "Hadi msgs since last run all shared...")[:2] == (2, False)
+    assert run("sz-spec-gap-audit", "STANDARD", "Spec-gap audit 14:36 run completed. Deviation: 238")[:2] == (2, False)
+    # correct tags pass and log
+    assert run("sz-tldr-5min", "STANDARD", "[TLDR · SPRINT · STANDARD]\nlinks...")[:2] == (0, True)
+    assert run("sz-spec-gap-audit", "MINIMAL", "[TLDR · SPEC-GAP · MINIMAL] deviation 238")[:2] == (0, True)
+    assert run("sz-noema-liaison", "MINIMAL", "[LIAISON · MINIMAL] Noema: 0 unanswered")[:2] == (0, True)
+    # wrong shapes refuse: no job name, tier mismatch, tag not first, wrong name
+    assert run("sz-tldr-5min", "STANDARD", "[TLDR · STANDARD] links...")[0] == 2
+    assert run("sz-tldr-5min", "FULL", "[TLDR · SPRINT · STANDARD] x")[0] == 2
+    assert run("sz-tldr-5min", "STANDARD", "🟢 [TLDR · SPRINT · STANDARD] x")[0] == 2
+    assert run("sz-spec-gap-audit", "STANDARD", "[TLDR · SPRINT · STANDARD] x")[0] == 2
+    assert run("sz-noema-liaison", "STANDARD", "[LIAISON · MINIMAL] x")[0] == 2
+    # --fix repairs a tagless body-file in place, then logs; wrong tag not guessed
+    rc, logged, fixed = run("sz-spec-gap-audit", "STANDARD",
+                            "deviation 238 (unchanged)", fix=True)
+    assert (rc, logged) == (0, True) and fixed.startswith("[TLDR · SPEC-GAP · STANDARD]\ndeviation"), fixed
+    assert run("sz-tldr-5min", "STANDARD", "[TLDR · STANDARD] x", fix=True)[0] == 2
+    # unknown job: generic tag at position 0 passes, summary refuses
+    assert run("sz-new-job", "FULL", "[TLDR · NEWJOB · FULL] x")[:2] == (0, True)
+    assert run("sz-new-job", "FULL", "New job completed. [TLDR · NEWJOB · FULL]")[0] == 2
+    print("report_log selftest 15/15 OK")
+    return 0
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(selftest() if sys.argv[1:] == ["--selftest"] else main())

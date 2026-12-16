@@ -1,0 +1,98 @@
+[
+ {
+  "job_id": "MAIN-1330a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/pipeline.py"
+  ],
+  "deletes": [],
+  "lines_added": 93,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "time_of_day paging fix + catalog denominator 101 counted + 1 unlisted draft TLDR-NOEMA",
+  "enqueued_at": 1797445829.2403963
+ },
+ {
+  "job_id": "DEV-1444a",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-PLAN-U1-ravi-R11.md",
+   "job_instances/ASSET-PLAN-U2-ravi-R12.md",
+   "job_instances/PDF-LEGIBILITY-U2-ravi-CAL3.md",
+   "job_instances/PDF-LEGIBILITY-U2-ravi-CAL3/anchor-record.txt",
+   "job_instances/PDF-LEGIBILITY-U3-ravi-CAL4.md",
+   "job_instances/PDF-LEGIBILITY-U3-ravi-CAL4/anchor-record.txt",
+   "plan/calibration/asset-plan/fills_noema/ASSET-PLAN-U1-noema-R11.json",
+   "plan/calibration/asset-plan/fills_noema/ASSET-PLAN-U2-noema-R12.json",
+   "plan/calibration/legibility/fills_noema/PDF-LEGIBILITY-U2-noema-CAL3.json",
+   "plan/calibration/legibility/fills_noema/PDF-LEGIBILITY-U3-noema-CAL4.json",
+   "plan/glossary.json",
+   "plan/glossary_tools.py"
+  ],
+  "deletes": [],
+  "lines_added": 1249,
+  "lines_removed": 74,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: mint-ahead builder CLAIMABLE 0: LEGIBILITY CAL3 U2 + CAL4 U3 anchor calibration v13, ASSET-PLAN R11 U1 + R12 U2 v20, Noema copy-mint fills"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary last_checked: schema field (absent=never checked), set stamps it, backfill 65 (52 spec carriers + 24 DESCRIBED-ONLY, 11 overlap) at 2026-12-16T14:37",
+  "enqueued_at": 1797450263.1069946
+ },
+ {
+  "job_id": "DEV-1447a",
+  "author": "ravi",
+  "files": [
+   "hq/report_log.py",
+   "hq/tldr_response_check.py"
+  ],
+  "deletes": [],
+  "lines_added": 151,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TLDR prefix gate: report_log refuses/repairs tagless report bodies for all TLDR jobs; tldr_response_check requires job tag at very start (sprint 14:26/14:34, spec-gap 14:36 delivered summaries without tag)",
+  "enqueued_at": 1797450272.308208
+ },
+ {
+  "job_id": "CLAIM-TestB-1443",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-PLAN-U1-ravi-R11.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim ASSET-PLAN-U1-ravi-R11 by TestB-1443 before work",
+  "enqueued_at": 1797450285.9988205
+ },
+ {
+  "job_id": "SWEEP-1445",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1441-resp.md",
+   "hq/team_ravi/context-20261216-1442__context__1442.md",
+   "hq/team_ravi/production-20261216-1442__production__1442.md",
+   "hq/team_ravi/testb-20261216-1442__testb__1442.md"
+  ],
+  "deletes": [],
+  "lines_added": 48,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

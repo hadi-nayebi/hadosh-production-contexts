@@ -1,0 +1,119 @@
+{
+ "instance_id": "PDF-LEGIBILITY-U3-noema-CAL4",
+ "objective": "LEGIBILITY anchor calibration unit-03 at v13 (C172/D31 calibration, r-1079; mint-ahead 1441 builder lane CLAIMABLE 0): measure smallest hand-lettered balloon cap height per page on the Hadi-approved anchor PDF, measure_method render-cap-height, lettering_font raster-hand-lettered; expected verdict PASS recorded at mint; min_caption_px 36 raw 1080p, source STANDARDS.draft.json V22 label_min_px proposed (not Hadi-stamped); this is a measurement round: the verdict binds the measurement against that proposed pin, never a quality pass/fail of the approved unit; panel_ids anchor-p<page> every page; Noema copy-mints identical pins from plans/plan/calibration/legibility/fills_noema/PDF-LEGIBILITY-U3-noema-CAL4.json (write anchor-record.txt with the pinned content first: pdf_sha/anchor/approval_record/mode lines, same blob both sides)",
+ "source": [
+  {
+   "path": "plans/context/units/unit-03-APPROVED-v5.pdf",
+   "sha": "6782d2d6e680a8931972b84bbcd37d135ca9d143"
+  },
+  {
+   "path": "plans/job_instances/PDF-LEGIBILITY-U3-noema-CAL4/anchor-record.txt",
+   "sha": "67974f2ce3995641f515dacb4ce12385d69bd690"
+  },
+  {
+   "path": "plans/context/units/unit-03/STAMPS.md",
+   "sha": "a22ebf4ac36a5a387612dbf603b35ebf0d2c63c1"
+  },
+  {
+   "path": "plans/context/STANDARDS.draft.json",
+   "sha": "903f9070b37e40fd317949a1bc73db23c023922d"
+  }
+ ],
+ "scope": {
+  "video": "section-zero",
+  "unit": "unit-03",
+  "segment": "",
+  "scene": "",
+  "beat": ""
+ },
+ "target_files": [
+  "plans/job_instances/PDF-LEGIBILITY-U3-noema-CAL4.md",
+  "plans/job_instances/PDF-LEGIBILITY-U3-noema-CAL4/checklist.json",
+  "plans/job_instances/PDF-LEGIBILITY-U3-noema-CAL4/render-01.png",
+  "plans/job_instances/PDF-LEGIBILITY-U3-noema-CAL4/render-02.png",
+  "plans/job_instances/PDF-LEGIBILITY-U3-noema-CAL4/render-03.png",
+  "plans/job_instances/PDF-LEGIBILITY-U3-noema-CAL4/render-04.png",
+  "plans/job_instances/PDF-LEGIBILITY-U3-noema-CAL4/render-05.png",
+  "plans/job_instances/PDF-LEGIBILITY-U3-noema-CAL4/render-06.png",
+  "plans/job_instances/PDF-LEGIBILITY-U3-noema-CAL4/render-07.png",
+  "plans/job_instances/PDF-LEGIBILITY-U3-noema-CAL4/render-08.png",
+  "plans/job_instances/PDF-LEGIBILITY-U3-noema-CAL4/render-09.png",
+  "plans/job_instances/PDF-LEGIBILITY-U3-noema-CAL4/render-10.png",
+  "plans/job_instances/PDF-LEGIBILITY-U3-noema-CAL4/render-11.png",
+  "plans/job_instances/PDF-LEGIBILITY-U3-noema-CAL4/render-12.png",
+  "plans/job_instances/PDF-LEGIBILITY-U3-noema-CAL4/render-13.png",
+  "plans/job_instances/PDF-LEGIBILITY-U3-noema-CAL4/render-14.png",
+  "plans/job_instances/PDF-LEGIBILITY-U3-noema-CAL4/render-15.png",
+  "plans/job_instances/PDF-LEGIBILITY-U3-noema-CAL4/render-16.png",
+  "plans/job_instances/PDF-LEGIBILITY-U3-noema-CAL4/render-17.png",
+  "plans/job_instances/PDF-LEGIBILITY-U3-noema-CAL4/render-18.png",
+  "plans/job_instances/PDF-LEGIBILITY-U3-noema-CAL4/render-19.png",
+  "plans/hq/inbox_noema/PDF-LEGIBILITY-U3-noema-CAL4-submit.md"
+ ],
+ "target_paths": [],
+ "may_create_paths": [
+  "/measure_method",
+  "/pdf_sha",
+  "/reader_run",
+  "/render_width_px",
+  "/panels"
+ ],
+ "depends_on_instances": [],
+ "checklist_file": "plans/job_instances/PDF-LEGIBILITY-U3-noema-CAL4/checklist.json",
+ "pdf_file": "plans/context/units/unit-03-APPROVED-v5.pdf",
+ "pdf_sha256": "550d38bdc50109416dad65339834aeb5cb2f8643b87f800014c85169a8eef721",
+ "record_file": "plans/job_instances/PDF-LEGIBILITY-U3-noema-CAL4/anchor-record.txt",
+ "panel_ids": [
+  "anchor-p1",
+  "anchor-p2",
+  "anchor-p3",
+  "anchor-p4",
+  "anchor-p5",
+  "anchor-p6",
+  "anchor-p7",
+  "anchor-p8",
+  "anchor-p9",
+  "anchor-p10",
+  "anchor-p11",
+  "anchor-p12",
+  "anchor-p13",
+  "anchor-p14",
+  "anchor-p15",
+  "anchor-p16",
+  "anchor-p17",
+  "anchor-p18",
+  "anchor-p19"
+ ],
+ "maker_run": "approved-anchor",
+ "chain_makers": [],
+ "rule_ids": [
+  "V5",
+  "V7",
+  "V20",
+  "V22",
+  "V23",
+  "T2",
+  "T3"
+ ],
+ "fix_type_ids": [
+  "PDF-SEG-IMAGE",
+  "PDF-PANEL-IMAGE",
+  "PDF-SEG-DRAFT",
+  "PDF-ASSEMBLE"
+ ],
+ "render_prefix": "plans/job_instances/PDF-LEGIBILITY-U3-noema-CAL4/render",
+ "render_file": "plans/job_instances/PDF-LEGIBILITY-U3-noema-CAL4/render-01.png",
+ "lead_inbox": "inbox_noema",
+ "min_caption_px": 36,
+ "expected_pages": 19,
+ "banned_fonts": [
+  "Helvetica",
+  "Helvetica-Bold",
+  "DejaVuSans",
+  "Arial",
+  "LiberationSans"
+ ],
+ "side": "noema",
+ "run_kind": "test",
+ "priority": 5
+}

@@ -25,9 +25,23 @@ def fm(path):
     try: text = open(path, encoding="utf-8", errors="replace").read()
     except OSError: return d
     if not text.startswith("---"): return d
+    key = None
     for line in text.split("\n---", 1)[0].splitlines()[1:]:
         m = re.match(r"^([a-z_]+):\s*(.*?)\s*$", line)
-        if m: d[m.group(1)] = m.group(2).strip("'\"")
+        if m:
+            key, v = m.group(1), m.group(2)
+            # simple token lists (side_chats: ["builder"] in type files,
+            # block "- builder" in instances) parse to a list; anything
+            # richer stays the raw string this parser always returned
+            if re.fullmatch(r"\[[A-Za-z0-9_, '\"]*\]", v):
+                d[key] = [x.strip(" '\"") for x in v[1:-1].split(",") if x.strip()]
+            elif v:
+                d[key] = v.strip("'\"")
+            else:
+                d[key] = []
+        elif key and isinstance(d.get(key), list):
+            m = re.match(r"^-\s+(.*?)\s*$", line)
+            if m: d[key].append(m.group(1).strip("'\""))
     return d
 
 def catalog_phrase(counted_n, drafts):
@@ -76,7 +90,13 @@ def collect(plans=PLANS):
         if m: reviewed.add(m.group(1))
     counted = {t: d for t, d in catalog.items() if t in assigned and t in reviewed}
     drafts = sorted(set(catalog) - set(counted))
-    return inst, ledger, counted, drafts
+    # mint-on-claim next-input source: fills authored ahead, consumed at claim
+    queue = Counter()
+    try:
+        for e in json.load(open(os.path.join(plans, "job_types", "_plan_jobs", "mint_queue.json")))["queue"]:
+            if e.get("type"): queue[e["type"]] += 1
+    except Exception: pass
+    return inst, ledger, counted, drafts, queue
 
 TEST_SLOTS = 3   # Hadi 2026-12-16 12:19: up to three non-TLDR types in testing at all times
 MINT_AHEAD = 2   # Hadi 2026-12-16 12:19: each minted >=2 rounds ahead
@@ -96,7 +116,66 @@ def is_lane_type(t, cat):
     """TLDR/lane types are uncapped (Hadi 12:19): OPS-LANE-*, *TLDR*, group tldr."""
     return t.startswith("OPS-LANE-") or "TLDR" in t or cat.get("group") == "tldr"
 
-def render(inst, ledger, catalog, now=None, gaps=None, drafts=()):
+# Per-lane claimable-ahead (sprint 2026-12-16 14:34/14:41): counting both
+# sides together reported OK while the ravi builder lane sat empty (ravi
+# builder CLAIMABLE 0 vs noema 7; Context picked none 14:29). A lane here is
+# role x side, classified exactly as the picker classifies an instance:
+# jobs.next_for matches side_chats + default_lane against the chat's name or
+# any role lanes.<lead>.yaml gives it (types name roles only), and
+# lane_wake.pick binds test rounds to their side while graduated production
+# is one pool either side may claim (D28(a)); side-less passes neither.
+LANES = [("ravi", "builder"), ("ravi", "reviewer"),
+         ("noema", "builder"), ("noema", "reviewer")]
+# lanes.ravi.yaml + lanes.noema.yaml role -> chats, inverted, for the rare
+# instance naming a chat instead of a role
+CHAT_ROLE = {"Context": "builder", "TestB": "builder", "Teamwork": "builder",
+             "Production": "builder", "Execute": "builder", "Forward": "builder",
+             "Reviews": "reviewer"}
+
+def side_of(i):
+    """lane_wake.side_of: explicit `side` (first token; fm keeps any trailing
+    comment the YAML parser would drop), else -ravi-/-noema- in the id."""
+    v = i.get("side")
+    if isinstance(v, str) and v.split(): return v.split()[0]
+    iid = i.get("instance_id", "") or ""
+    for s in ("ravi", "noema"):
+        if f"-{s}-" in iid or iid.endswith(f"-{s}"): return s
+    return None
+
+def roles_of(d):
+    """Builder/reviewer roles an instance (or catalog type) names:
+    side_chats + default_lane, chat names mapped through CHAT_ROLE."""
+    names = d.get("side_chats") or []
+    if isinstance(names, str): names = [names]
+    names = list(names) + [d.get("default_lane")]
+    out = set()
+    for n in names:
+        if isinstance(n, str) and n.split():
+            n = n.split()[0]
+            if n in ("builder", "reviewer"): out.add(n)
+            elif n in CHAT_ROLE: out.add(CHAT_ROLE[n])
+    return out
+
+def pickable_lanes(i):
+    """{(side, role)} lanes that could claim this instance, picker rules:
+    CLAIMABLE only; run_kind test|production (absent = test; a -PROD id
+    without production is a refused mint fault); test side-bound, production
+    pooled across both sides, side=pool both, side-less neither."""
+    if i.get("lifecycle") != "CLAIMABLE": return set()
+    rk = i.get("run_kind") or "test"
+    if rk not in ("test", "production"): return set()
+    if str(i.get("instance_id", "")).endswith("-PROD") and rk != "production":
+        return set()
+    side = side_of(i)
+    if side == "pool" or (rk == "production" and side in ("ravi", "noema")):
+        sides = ("ravi", "noema")
+    elif side in ("ravi", "noema"):
+        sides = (side,)
+    else:
+        return set()
+    return {(s, r) for s in sides for r in roles_of(i)}
+
+def render(inst, ledger, catalog, now=None, gaps=None, drafts=(), queue=None):
     now = now or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     by_type = defaultdict(list)
     for i in inst: by_type[i.get("type_id", "?")].append(i)
@@ -149,7 +228,9 @@ def render(inst, ledger, catalog, now=None, gaps=None, drafts=()):
             f"{', '.join(sorted(atomic_t)) or 'none'}, Hadi 2026-12-16 12:19; "
             f"TLDR/lane types {len(lane_t)}, uncapped)"
             + (f" — MINT FAULT: refill from NEXT-TO-TEST this run" if slots_open else ""),
-            (f"MINT-AHEAD THIN (<{MINT_AHEAD} open test instances): " + ", ".join(f"{t} {openn[t]}" for t in thin)) if thin
+            (f"MINT-AHEAD THIN (<{MINT_AHEAD} open test instances): " + ", ".join(
+                f"{t} {openn[t]} (mint_queue {(queue or {}).get(t, 0)})" for t in thin)
+             + " — mint-on-claim consumes queue fills at claim; thin with queue 0 = lead/sprint enqueues fills") if thin
             else f"MINT-AHEAD OK (every non-TLDR testing type has >={MINT_AHEAD} open test instances)", ""]
     out += ["## TESTING (in star rounds, not graduated)", ""]; rows(testing)
     out += ["", "## GRADUATED (production instances minted for this video)", ""]; rows(graduated, kind="production")
@@ -211,7 +292,7 @@ def main(argv):
                 "| 1 | REAL-TYPE | pdf | Ravi | Noema | written |\n")
             os.makedirs(os.path.join(td, "job_types", "_reviews"))
             open(os.path.join(td, "job_types", "_reviews", "REAL-TYPE-noema-r1.md"), "w").write("review\n")
-            _, _, cat2, drafts2 = collect(plans=td)
+            _, _, cat2, drafts2, _q2 = collect(plans=td)
             assert list(cat2) == ["REAL-TYPE"], cat2  # template placeholder is not a type
             # 16-18 denominator: unlisted+unreviewed draft excluded + named
             assert drafts2 == ["TLDR-NOEMA"], drafts2
@@ -236,9 +317,13 @@ def main(argv):
         assert "CATALOG GAP REVIEW DUE (graduated=10): write plan/gap_reviews/GAP-10.md" in sg, sg
         sq = render([], ledg, {t: {"group": "pdf"} for t in ledg}, now="T", gaps={"GAP-10.md"})
         assert "CATALOG GAP REVIEW DUE" not in sq
-        print("pipeline selftest 18/18 PASS"); return 0
-    _inst, _ledger, _catalog, _drafts = collect()
-    text = render(_inst, _ledger, _catalog, drafts=_drafts)
+        # 19 mint-on-claim queue visibility: thin type names its queued fills
+        s4 = render([{"type_id": "X", "instance_id": "X-1", "lifecycle": "CLAIMABLE"}],
+                    {"X": {"stars": []}}, {"X": {"group": "pdf"}}, now="T", gaps=set(), queue={"X": 2})
+        assert "MINT-AHEAD THIN (<2 open test instances): X 1 (mint_queue 2)" in s4, s4
+        print("pipeline selftest 19/19 PASS"); return 0
+    _inst, _ledger, _catalog, _drafts, _queue = collect()
+    text = render(_inst, _ledger, _catalog, drafts=_drafts, queue=_queue)
     dest = os.path.join(PLANS, "plan", "PIPELINE.md")
     if "--check" in argv:
         try: cur = open(dest, encoding="utf-8").read()

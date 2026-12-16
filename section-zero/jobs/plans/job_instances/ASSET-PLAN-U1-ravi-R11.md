@@ -95,7 +95,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: ASSET-PLAN-U1-ravi-R11
 type_version: 20
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'ASSET-PLAN v20 test round 11 mint-ahead (builder lane CLAIMABLE 0 1427/1434, R10 U5 DONE): list every asset the FINAL-stamped unit-01 PDF (unit-01-APPROVED-v9.pdf, sha256 3900601ba7b6d3c8) needs,
   one row per unique asset; empty canonical registry; missing .3/.4 slots missing slots declared blank in empty_panels; CLAIMABLE lane pick, no hand run; Noema copy-mints same source from plans/plan/calibration/asset-plan/fills_noema/ASSET-PLAN-U1-noema-R11.json
@@ -132,8 +132,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: TestB-1443
+claimed_at: '2026-12-16T19:44:45+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -159,7 +159,8 @@ priority: 4
 history:
 - 2026-12-16T19:42:47+00:00 PLANNED->PENDING minted
 - 2026-12-16T19:43:26+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T19:44:45+00:00 CLAIMABLE->CLAIMED by TestB-1443
+kill_at: '2026-12-16T20:24:45+00:00'
 ---
 
 # ASSET-PLAN — List every asset a stamped unit PDF needs, one row per asset with its producing type

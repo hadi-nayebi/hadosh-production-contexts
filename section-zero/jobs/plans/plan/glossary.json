@@ -151,7 +151,8 @@
    "status_before_fold": "PARTIAL",
    "spec_prove": {
     "R-12": "pair injected for U1-U14 jobs"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Material progression",
@@ -223,7 +224,8 @@
    "status": "DESCRIBED-ONLY",
    "evidence": "asset parked plan-first; look still Hadi's open pick",
    "aliases": "",
-   "id": "C018"
+   "id": "C018",
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Concept sphere",
@@ -451,7 +453,8 @@
    "status": "DESCRIBED-ONLY",
    "evidence": "AB_MODEL written; no variant in any unit file",
    "aliases": "",
-   "id": "C037"
+   "id": "C037",
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "A/B unit = scene",
@@ -475,7 +478,8 @@
    "status": "DESCRIBED-ONLY",
    "evidence": "not in live player",
    "aliases": "",
-   "id": "C039"
+   "id": "C039",
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Unit transition",
@@ -607,7 +611,8 @@
    "status": "DESCRIBED-ONLY",
    "evidence": "no video.json in git; VIDEO-CREATE never ran",
    "aliases": "",
-   "id": "C050"
+   "id": "C050",
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Unit file (unit-NN.json)",
@@ -799,7 +804,8 @@
    "status": "DESCRIBED-ONLY",
    "evidence": "no variant ever built",
    "aliases": "",
-   "id": "C066"
+   "id": "C066",
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Visible choice",
@@ -829,7 +835,8 @@
    ],
    "spec_prove": {
     "R-14": "standards block in INJECTED"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Unit standards appended",
@@ -997,7 +1004,8 @@
    "status": "DESCRIBED-ONLY",
    "evidence": "seen twice, still parked",
    "aliases": "",
-   "id": "C082"
+   "id": "C082",
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Unit 6 canonical segmentation",
@@ -1009,7 +1017,8 @@
    "status": "DESCRIBED-ONLY",
    "evidence": "undecided (r-1066)",
    "aliases": "",
-   "id": "C083"
+   "id": "C083",
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Caption font pin",
@@ -1117,7 +1126,8 @@
    "status": "DESCRIBED-ONLY",
    "evidence": "registry empty; ASSET-ADOPT blocked on design",
    "aliases": "",
-   "id": "C092"
+   "id": "C092",
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Asset plan",
@@ -1267,7 +1277,8 @@
    ],
    "spec_prove": {
     "R-38": "ASSIGNMENT row + valid review"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Counted type",
@@ -1334,7 +1345,8 @@
    "status_before_fold": "IMPLEMENTED",
    "spec_prove": {
     "R-18": "kill_at = 2x bucket in claim"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Lifecycle",
@@ -1382,7 +1394,8 @@
    "status": "DESCRIBED-ONLY",
    "evidence": "owner request only",
    "aliases": "",
-   "id": "C113"
+   "id": "C113",
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Seal",
@@ -1412,7 +1425,8 @@
    ],
    "spec_prove": {
     "R-17": "no type names inbox_ravi submit"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Claim lock",
@@ -1538,7 +1552,8 @@
    ],
    "spec_prove": {
     "R-07": "a planted unsourced cap fails a check"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Owner",
@@ -1664,7 +1679,8 @@
    ],
    "spec_prove": {
     "R-26": "STAR_LEDGER 'Same input' column"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Ambiguity detector",
@@ -1718,7 +1734,8 @@
    ],
    "spec_prove": {
     "R-29": "held ASSEMBLE R5 not counted"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Real-path confirmation",
@@ -1736,7 +1753,8 @@
    ],
    "spec_prove": {
     "R-31": "graduated requires lane_pair_run both"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "No star loops",
@@ -1754,7 +1772,8 @@
    ],
    "spec_prove": {
     "R-30": "round_check exit 0"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Two failed rounds → park",
@@ -1785,7 +1804,8 @@
    "status_before_fold": "IMPLEMENTED",
    "spec_prove": {
     "R-08": "consecutive rounds' input_sha differ"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Test output is real film material",
@@ -1815,7 +1835,8 @@
    ],
    "spec_prove": {
     "R-28": "planted divergent pair refused"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Test slots (3 + lanes)",
@@ -1834,7 +1855,8 @@
    "status_before_fold": "IMPLEMENTED",
    "spec_prove": {
     "R-02": "pipeline.py TEST SLOTS OPEN line == 0"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Mint ahead",
@@ -1852,7 +1874,8 @@
    ],
    "spec_prove": {
     "R-01": "grep MINT_AHEAD core/jobs/pipeline.py; claimable per test lane >0"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Rolling refill",
@@ -1907,7 +1930,8 @@
    "status_before_fold": "IMPLEMENTED",
    "spec_prove": {
     "R-04": "every graduated type has production minted"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "One production pool",
@@ -1925,7 +1949,8 @@
    ],
    "spec_prove": {
     "R-03": "lane_wake.py --selftest 39/39"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Pool conflict",
@@ -1955,7 +1980,8 @@
    ],
    "spec_prove": {
     "R-05": "coverage.json duplicates == 0"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Graduated coverage",
@@ -1986,7 +2012,8 @@
    "status_before_fold": "PARTIAL",
    "spec_prove": {
     "R-06": "pipeline.json next[].unlocks not null"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Two flows",
@@ -2016,7 +2043,8 @@
    ],
    "spec_prove": {
     "R-37": "CATALOG GAP REVIEW DUE prints at 10"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Skill",
@@ -2070,7 +2098,8 @@
    ],
    "spec_prove": {
     "R-13": "lint refuses copy-this-look line"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Skill pinning (skill_sha)",
@@ -2088,7 +2117,8 @@
    ],
    "spec_prove": {
     "R-32": "skill_sha non-empty+equal"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Style examples injection",
@@ -2106,7 +2136,8 @@
    ],
    "spec_prove": {
     "R-11": "injected text has example paths"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Lesson",
@@ -2124,7 +2155,8 @@
    ],
    "spec_prove": {
     "R-35": "runs without lesson == 0"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Lesson capture at review",
@@ -2142,7 +2174,8 @@
    ],
    "spec_prove": {
     "R-22": "lesson: line in every v10 response"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Repeated lesson escalates",
@@ -2160,7 +2193,8 @@
    ],
    "spec_prove": {
     "R-25": "ACTION lessons == 0"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Lessons collector",
@@ -2190,7 +2224,8 @@
    ],
    "spec_prove": {
     "R-39": "CAL rounds DONE before judge star"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Anchor mode",
@@ -2257,7 +2292,8 @@
    "status_before_fold": "PARTIAL",
    "spec_prove": {
     "R-33": "explainer file per graduated type"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Measured minutes replace estimates",
@@ -2299,7 +2335,8 @@
    ],
    "spec_prove": {
     "R-23": "held -R never claimable"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Hadi gate",
@@ -2354,7 +2391,8 @@
    "status_before_fold": "IMPLEMENTED",
    "spec_prove": {
     "R-50": "no U7+ image in Hadi report before U6 stamp"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Ad-hoc job",
@@ -2444,7 +2482,8 @@
    ],
    "spec_prove": {
     "R-09": "W-LAYER claim warnings"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Injectors",
@@ -2462,7 +2501,8 @@
    ],
    "spec_prove": {
     "R-10": "grep INJECTORS lane_wake.py"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "INJECTED manifest line",
@@ -2528,7 +2568,8 @@
    ],
    "spec_prove": {
     "R-16": "check_types W-LAYER == 0"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Session-id inequality",
@@ -2583,7 +2624,8 @@
    "status_before_fold": "IMPLEMENTED",
    "spec_prove": {
     "R-34": "next bump on top layer"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Git is the workplace",
@@ -2722,7 +2764,8 @@
    "status_before_fold": "IMPLEMENTED",
    "spec_prove": {
     "R-15": "every: recomputed each sprint"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Multiple lanes per side",
@@ -2825,7 +2868,8 @@
    "status_before_fold": "IMPLEMENTED",
    "spec_prove": {
     "R-36": "ACTION list empty"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Behaviour fixes are structural",
@@ -2856,7 +2900,8 @@
    "status_before_fold": "PARTIAL",
    "spec_prove": {
     "R-46": "same RED twice -> fail"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Objectively wrong = removed everywhere",
@@ -2904,7 +2949,8 @@
    "status": "DESCRIBED-ONLY",
    "evidence": "draft; no Hadi yes",
    "aliases": "",
-   "id": "C223"
+   "id": "C223",
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Plan first, assets after",
@@ -2928,7 +2974,8 @@
    "status": "DESCRIBED-ONLY",
    "evidence": "not measured end to end",
    "aliases": "",
-   "id": "C225"
+   "id": "C225",
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "10-hour push",
@@ -3126,7 +3173,8 @@
    ],
    "spec_prove": {
     "R-51": "hourly SPEC_GAPS+chart+voice"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Workflow spec",
@@ -3156,7 +3204,8 @@
    ],
    "spec_prove": {
     "R-52": "entries with status+last_checked"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Secure Vault / credentials",
@@ -3210,7 +3259,8 @@
    ],
    "spec_prove": {
     "R-42": "share_hadi.py check ids -> 0 unshared"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Placeholder ID refusal",
@@ -3240,7 +3290,8 @@
    ],
    "spec_prove": {
     "R-45": "exit 4 on second"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Compartments core",
@@ -3379,7 +3430,8 @@
    "status_before_fold": "PARTIAL",
    "spec_prove": {
     "R-43": "SETTLED rows cite n-id"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Never keep Noema in the dark",
@@ -3463,7 +3515,8 @@
    "status": "DESCRIBED-ONLY",
    "evidence": "not used",
    "aliases": "",
-   "id": "C267"
+   "id": "C267",
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Email paused",
@@ -3529,7 +3582,8 @@
    ],
    "spec_prove": {
     "R-44": "peer_to_noema.md each run; her audit note"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Could we have done 10 instead of 5?",
@@ -3553,7 +3607,8 @@
    "status": "DESCRIBED-ONLY",
    "evidence": "role refinement owed",
    "aliases": "",
-   "id": "C274"
+   "id": "C274",
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Three layers per side",
@@ -3584,7 +3639,8 @@
    "status_before_fold": "IMPLEMENTED",
    "spec_prove": {
     "R-21": "every TLDR has a response next wake"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Worker",
@@ -3614,7 +3670,8 @@
    ],
    "spec_prove": {
     "R-27": "reviewed_at on both instances"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Ready for use",
@@ -3752,7 +3809,8 @@
    ],
    "spec_prove": {
     "R-48": "voice_once exit 0"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Charts, not text",
@@ -3770,7 +3828,8 @@
    ],
    "spec_prove": {
     "R-47": "draw.py budget_check exit 3 >40"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Word budget gate",
@@ -3812,7 +3871,8 @@
    ],
    "spec_prove": {
     "R-49": "canvas check"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Projection ahead",
@@ -5174,7 +5234,8 @@
    ],
    "spec_prove": {
     "R-19": "worker_session bound in TLDR"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "OPS-LANE-RESPOND",
@@ -5228,7 +5289,8 @@
    ],
    "spec_prove": {
     "R-20": "a star refused without session review record"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Production seal + lead spot-check",
@@ -5246,7 +5308,8 @@
    ],
    "spec_prove": {
     "R-24": "sample log per hour"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Judge skill defines good",
@@ -5264,7 +5327,8 @@
    ],
    "spec_prove": {
     "R-40": "skill file per judge type"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   },
   {
    "term": "Stage inputs for judges",
@@ -5282,7 +5346,8 @@
    ],
    "spec_prove": {
     "R-41": "judge rounds cite stage inputs"
-   }
+   },
+   "last_checked": "2026-12-16T14:37"
   }
  ],
  "flows": [

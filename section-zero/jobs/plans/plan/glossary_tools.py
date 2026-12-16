@@ -5,7 +5,8 @@ Commands
   fold-spec   fold plan/spec_gaps.json rules into glossary.json (idempotent): each rule maps to one
               concept (spec_rules += R-xx; concept status becomes the stricter of the two) or becomes
               a new concept. Never duplicates.
-  set <Cid> <STATUS> "<evidence>"   change one concept's status (hourly refresh uses this).
+  set <Cid> <STATUS> "<evidence>"   change one concept's status + stamp last_checked (hourly refresh uses this).
+  check         validate glossary.json against CONCEPT_FIELDS (missing last_checked = never checked).
   md          regenerate plan/GLOSSARY.md from glossary.json.
   count [--log]  print deviation = PARTIAL + DESCRIBED-ONLY; --log appends to history jsonl.
   chart       time-series line chart of deviation (+ stacked status composition) from history.
@@ -26,6 +27,53 @@ PDF = GOAL + '/files/section-zero-glossary/section-zero-glossary.pdf'
 CHART_DIR = GOAL + '/files/dashboard'
 RANK = {'N-A': -1, 'IMPLEMENTED': 0, 'PARTIAL': 1, 'DESCRIBED-ONLY': 2}
 STATUSES = list(RANK)
+
+# Concept schema (the field list; glossary.json carries no schema of its own).
+# last_checked: '%Y-%m-%dT%H:%M' in America/New_York, same convention as the history
+# log's `t` (see log()). OPTIONAL: absent = never checked, so pre-existing
+# glossary.json files stay valid. Stamped only by set_concept (the set/refresh
+# path) -- never by fold/md/count, which touch concepts without checking them.
+CONCEPT_FIELDS = {
+ 'id': 'C###, unique', 'term': 'name', 'level': 'STORY|FILM DATA|JOB|SYSTEM|TEAM|REPORTING',
+ 'group': 'sub-area', 'definition': 'what Hadi described', 'source': 'where he said it',
+ 'where': 'where it lives in git', 'status': '|'.join(STATUSES), 'evidence': 'proof for status',
+ 'aliases': 'other names', 'spec_rules': 'folded R-xx ids (spec carrier iff non-empty)',
+ 'spec_prove': 'R-xx -> how to prove it', 'status_before_fold': 'status before a stricter fold',
+ 'last_checked': 'when set/refresh last verified this concept; absent = never checked',
+}
+OPTIONAL_FIELDS = {'spec_rules', 'spec_prove', 'status_before_fold', 'last_checked'}
+LAST_CHECKED_FMT = '%Y-%m-%dT%H:%M'
+
+
+def stamp_checked(c, now=None):
+    c['last_checked'] = (now or datetime.datetime.now(NY)).strftime(LAST_CHECKED_FMT)
+    return c['last_checked']
+
+
+def set_concept(d, cid, st, ev, now=None):
+    assert st in STATUSES, st
+    c = [x for x in d['concepts'] if x['id'] == cid][0]
+    old = c['status']; c['status'] = st; c['evidence'] = ev; stamp_checked(c, now)
+    return c, old
+
+
+def validate(d):
+    errs, seen = [], set()
+    for c in d['concepts']:
+        for f in CONCEPT_FIELDS:
+            if f not in OPTIONAL_FIELDS and f not in c:
+                errs.append(f"{c.get('id', '?')}: missing {f}")
+        if c.get('id') in seen:
+            errs.append(f"{c.get('id')}: duplicate id")
+        seen.add(c.get('id'))
+        if c.get('status') not in STATUSES:
+            errs.append(f"{c.get('id')}: bad status {c.get('status')!r}")
+        if 'last_checked' in c:
+            try:
+                datetime.datetime.strptime(c['last_checked'], LAST_CHECKED_FMT)
+            except (TypeError, ValueError):
+                errs.append(f"{c.get('id')}: bad last_checked {c['last_checked']!r}")
+    return errs
 
 # rule -> existing concept id, chosen by meaning (2026-12-16 14:3x, Ravi). None = new concept below.
 MAP = {
@@ -260,8 +308,21 @@ def selftest():
             ok += 1                                                           # unmapped rule refused
     finally:
         MAP, NEW = m0, n0
+    # last_checked: set stamps it; untouched concepts keep old/absent value
+    d = copy.deepcopy(base)
+    d['concepts'].append(dict(base['concepts'][0], id='C002', term='old', last_checked='2026-01-01T00:00'))
+    d['concepts'].append(dict(base['concepts'][0], id='C003', term='never'))
+    c, old = set_concept(d, 'C001', 'PARTIAL', 'ev2',
+                         now=datetime.datetime(2026, 12, 16, 14, 37, tzinfo=NY))
+    assert c['last_checked'] == '2026-12-16T14:37' and old == 'IMPLEMENTED'; ok += 1  # set stamps
+    assert d['concepts'][1]['last_checked'] == '2026-01-01T00:00'; ok += 1            # untouched keeps old
+    assert 'last_checked' not in d['concepts'][2]; ok += 1                            # untouched stays absent
+    assert 'last_checked' in CONCEPT_FIELDS and 'last_checked' in OPTIONAL_FIELDS; ok += 1
+    assert validate(d) == []; ok += 1                                                 # absent is valid
+    d['concepts'][0]['last_checked'] = 'yesterday'
+    assert len(validate(d)) == 1; ok += 1                                             # bad format caught
     ok += chart_selftest()                                                    # 1pt + 3pt: bars drawn, ticks distinct
-    print(f'selftest {ok}/10 PASS'); return 0 if ok == 10 else 1
+    print(f'selftest {ok}/16 PASS'); return 0 if ok == 16 else 1
 
 
 if __name__ == '__main__':
@@ -271,9 +332,15 @@ if __name__ == '__main__':
         print(f'rules {len(rules)}: mapped-to-existing {m}, new {n}, stricter-status {s}; deviation {deviation(d)}')
     elif a[0] == 'set':
         cid, st, ev = a[1], a[2], a[3]
-        assert st in STATUSES, st
-        d = load(); c = [x for x in d['concepts'] if x['id'] == cid][0]
-        print(cid, c['status'], '->', st); c['status'] = st; c['evidence'] = ev; save(d)
+        d = load(); c, old = set_concept(d, cid, st, ev); save(d)
+        print(cid, old, '->', st, 'last_checked', c['last_checked'])
+    elif a[0] == 'check':
+        d = load(); errs = validate(d)
+        checked = sum(1 for c in d['concepts'] if 'last_checked' in c)
+        print(f"check {len(d['concepts'])} concepts, {checked} with last_checked, {len(errs)} errors")
+        for e in errs:
+            print(' ', e)
+        sys.exit(1 if errs else 0)
     elif a[0] == 'md':
         md(load()); print('GLOSSARY.md written')
     elif a[0] == 'count':
