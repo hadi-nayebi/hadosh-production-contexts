@@ -85,7 +85,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U10-noema-R1
 type_version: 9
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'LEGIBILITY round 1 test on Unit 10 assembled PDF (PDF-ASSEMBLE-U10-ravi-R4 DONE, 25 panels S1-S6) at v9 (pdf_sha256 fill rename, mint pin-form gate): phone-size legibility checklist bound to
   record pdf_sha; D26 second test slot (r-1053/r-1054, n-2184 view: LEGIBILITY ready today, SCENE/BEAT producerless); ravi side copies these canonical pins exactly; CLAIMABLE for lane pick, no hand run;
@@ -131,8 +131,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Forward-1227
+claimed_at: '2026-12-16T17:29:50+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -199,7 +199,8 @@ pdf_sha256: 6382ba2493468d23574296d847e7af3077d59c57efeb86e236e322dfe4ee2b4d
 history:
 - 2026-12-16T17:25:59+00:00 PLANNED->PENDING minted
 - 2026-12-16T17:26:16+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T17:29:50+00:00 CLAIMABLE->CLAIMED by Forward-1227
+kill_at: '2026-12-16T17:39:50+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
