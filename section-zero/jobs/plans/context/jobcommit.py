@@ -1002,12 +1002,17 @@ def test_rowless():
 # collides), minus the manifest itself (a note never twins/exempts itself;
 # only the remote map can exempt an already-landed note). Ids compare as
 # integers, case-insensitively, intra-manifest twins included -- all inside
-# validate(). Scope is pairing/dup/alloc only: resp/prefix rules stay with
-# Noema's route. Push-time recheck: pusher.plan_batch already refuses an
+# validate(). Scope was pairing/dup/alloc only; lane resp bound shape
+# added tldr0241 (OPS-LANE-RESPOND r4, batch_gate queueR160 rule 4):
+# a NEW hq/lane_tldr/<lane>/<stamp>-resp.md must carry exactly one each
+# of picked:/tldr_commit:/agent_session:/session_log:, content read from
+# the local file (unreadable = unproven refusal); landed resp exempt.
+# Push-time recheck: pusher.plan_batch already refuses an
 # exact-path inbox overwrite against the commit-head map
 # (inbox_create_only_offender); a twin-slug/pairing recheck there is NOT in
 # this file and remains owed in pusher.py.
 _INBOX_GATE_RX = re.compile(r'^hq/inbox_(?:ravi|noema)/(?:_alloc/)?[nr]-\d+(?:-[^/]*)?\.(?:md|lock)$', re.I)
+_LANE_RESP_GATE_RX = re.compile(r'^hq/lane_tldr/[^/]+/[^/]+-resp\.md$')
 
 def _batch_gate_module():
     import importlib.util
@@ -1017,11 +1022,12 @@ def _batch_gate_module():
     mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
     return mod
 
-def inbox_batch_gate_errors(rels, existing=None, local_rels=None):
+def inbox_batch_gate_errors(rels, existing=None, local_rels=None, contents=None):
     """[refusal] for plans/-relative rels in one commit set, [] when clean.
     existing: PRE-prefixed remote paths (None = pusher remote_map);
-    local_rels: plans/-relative inbox paths on disk (None = scan L)."""
-    if not any(_INBOX_GATE_RX.match(r) for r in rels):
+    local_rels: plans/-relative inbox paths on disk (None = scan L);
+    contents: {plans/-relative resp path: text} for tests (None = read L)."""
+    if not any(_INBOX_GATE_RX.match(r) or _LANE_RESP_GATE_RX.match(r) for r in rels):
         return []
     bg = _batch_gate_module()
     manifest = [PRE + r for r in rels]
@@ -1041,8 +1047,16 @@ def inbox_batch_gate_errors(rels, existing=None, local_rels=None):
     # Landed manifest paths stay in the pool (existing-note exemption +
     # alloc-exists); local-only manifest paths leave it (no self-twin).
     pool = set(existing) | ({PRE + r for r in local_rels} - set(manifest))
-    errs = [e for e in bg.validate(manifest, pool)
-            if 'alloc' in e or 'duplicate inbox id' in e]
+    resp_contents = {}
+    for r in rels:
+        if _LANE_RESP_GATE_RX.match(r):
+            if contents is not None:
+                if r in contents: resp_contents[PRE + r] = contents[r]
+            else:
+                try: resp_contents[PRE + r] = open(os.path.join(L, r), errors='ignore').read()
+                except OSError: pass  # absent content = unproven refusal in validate
+    errs = [e for e in bg.validate(manifest, pool, resp_contents)
+            if 'alloc' in e or 'duplicate inbox id' in e or 'lane resp' in e]
     # Idempotent re-commit of an already-landed note+lock pair: the lock
     # being in the tree is this pair's own reservation, not another
     # stream's; pusher no-ops identical bytes. A landed lock whose note
@@ -1095,6 +1109,19 @@ def test_inbox_batch_gate():
          inbox_batch_gate_errors(['context/jobcommit.py'], set(), []) == [])
     case('non-numeric note exempt',
          inbox_batch_gate_errors(['hq/inbox_ravi/r-git-123.md'], set(), []) == [])
+    resp = 'hq/lane_tldr/Context/20261216-9999-resp.md'
+    good = ('picked: X\ntldr_commit: queued TLDR-9999\nagent_session: s1\n'
+            'session_log: plans/hq/lane_tldr/Context/20261216-9999.session.log\n')
+    case('lane resp bound shape ok',
+         inbox_batch_gate_errors([resp], set(), [], {resp: good}) == [])
+    case('lane resp missing agent_session refused',
+         inbox_batch_gate_errors([resp], set(), [], {resp: good.replace('agent_session: s1\n', '')}))
+    case('lane resp duplicate picked refused',
+         inbox_batch_gate_errors([resp], set(), [], {resp: good + 'picked: Y\n'}))
+    case('lane resp no content unproven refused',
+         inbox_batch_gate_errors([resp], set(), [], {}))
+    case('landed lane resp exempt',
+         inbox_batch_gate_errors([resp], {PRE + resp}, [], {}) == [])
     return ok
 
 

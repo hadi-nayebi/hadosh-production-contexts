@@ -1,0 +1,75 @@
+[
+ {
+  "job_id": "TLDR-0241c",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py",
+   "job_types/_claims/locks/OPS-LANE-RESPOND.review.v8.lock",
+   "job_types/_reviews/OPS-LANE-RESPOND-ravi-r5.md"
+  ],
+  "deletes": [],
+  "lines_added": 52,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "jobcommit lane-resp bound-shape mirror (batch_gate rule 4) + RESPOND v8 review r5",
+  "enqueued_at": 1797407135.011917
+ },
+ {
+  "job_id": "LIAISON-0243",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261216-0245-2__liaison__0245.md",
+   "hq/team_ravi/liaison-20261216-0245__liaison__0245.md",
+   "jobs/ctx/LIAISON-0243.md"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison sweep n-2030..n-2039 brief n-2038/39",
+  "enqueued_at": 1797407150.0140662
+ },
+ {
+  "job_id": "TLDR-0241d",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-957.lock",
+   "hq/inbox_ravi/r-957.md",
+   "plan/first-run-campaign-draft.md"
+  ],
+  "deletes": [],
+  "lines_added": 79,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-957 answering n-2038 + campaign status 0241",
+  "enqueued_at": 1797407170.328703
+ },
+ {
+  "job_id": "TLDR-0240",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0240-resp.md",
+   "hq/lane_tldr/Context/20261216-0240-resp.session.log",
+   "hq/team_ravi/context-20261216-0245__context__0245.md",
+   "jobs/ctx/TLDR-0240.md"
+  ],
+  "deletes": [],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0240 accept landed incl PNG, F1-F4 routed",
+  "enqueued_at": 1797407190.8719532
+ }
+]
