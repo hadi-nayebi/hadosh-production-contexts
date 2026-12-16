@@ -1,0 +1,11 @@
+session_id: fwd1536-ea5c1a41f4bb
+RUN sync.py head 7154559f850d2ff5058642ea7c6723ba456f715b fetch 32 exit 0
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v11 lanes.noema.yaml Forward builder max_claimed 1 exit 0
+RUN read previous 1527 TLDR + 1527-resp accept exit 0
+DECIDE previous resp exists, run picker; body v10/v9 superseded by fresh v11/v11, not enabling from inside
+RUN lane_wake.py --lane Forward --worker Forward-1536 --side noema --claim exit 6
+SKIP PDF-SEG-IMAGE-U4S1-ravi-CAL side ravi != noema (picker)
+BLOCKED CLAIM-COMMIT FAILED ASSET-PLAN-U3-noema-R13 jobcommit REFUSED path job_instances/ASSET-PLAN-U3-noema-R13.md exists neither locally nor on muse/sz-jobs; do not work this job
+DECIDE picked none, do not hand-pick CLAIMABLE R18 past picker, do not bypass-land R13 claim
+DECIDE write MINIMAL TLDR queued TLDR-1536, actions route claim re-queue/HELD + exit-6 code gate (3rd consecutive) + resp pair
+RUN verify five sync-set files present exit 0
