@@ -1,0 +1,12 @@
+session_id: prod-1b2f0999d599
+15:59:57 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-TLDR v11 + prev 1556 pair
+15:59:57 step 1 EXIT 0 prev TLDR+resp present
+15:59:57 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1559 --side ravi --run-kind production --claim
+16:00:48 step 2 EXIT 4 NONE claimable; 16 noema-side + 1 ravi test-run skipped
+16:00:48 DECIDE lane_wake exit 4 picked none; MINIMAL TLDR per body step 1, claim nothing, stop
+16:00:48 step 3 RUN write plans/hq/lane_tldr/Production/20261216-1559.md
+16:00:48 step 3 EXIT 0 TLDR written
+16:00:48 step 4 RUN grep -c bound lines in TLDR
+16:00:48 step 4 EXIT 0 bound lines 9
+16:00:53 step 5 RUN python3 plans/context/jobcommit.py TLDR-P1559 "Production 1559 MINIMAL picked none lane_wake exit 4" --files plans/hq/lane_tldr/Production/20261216-1559.md plans/hq/lane_tldr/Production/20261216-1559.session.log --author ravi
+16:00:54 step 5 EXIT 0 jobcommit done

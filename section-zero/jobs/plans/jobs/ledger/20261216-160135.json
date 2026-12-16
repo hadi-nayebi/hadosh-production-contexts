@@ -1,0 +1,88 @@
+[
+ {
+  "job_id": "MAIN-1330a",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER.md",
+   "hq/TIME_LEDGER_HISTORY.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "time_of_day paging fix + catalog denominator 101 counted + 1 unlisted draft TLDR-NOEMA",
+  "enqueued_at": 1797445829.2403963
+ },
+ {
+  "job_id": "TLDR-1559",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1558-resp.md",
+   "hq/lane_tldr/TestB/20261216-1558-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1558 idle",
+  "enqueued_at": 1797454843.1807077
+ },
+ {
+  "job_id": "TLDR-1557a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/lane_wake.py",
+   "hq/inbox_ravi/_alloc/r-1178.lock",
+   "hq/inbox_ravi/r-1178.md"
+  ],
+  "deletes": [],
+  "lines_added": 62,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "picker fallthrough + claim-ledger release, selftest 64/64, R14 claimed Context-1559; r-1178 answering n-2223",
+  "enqueued_at": 1797454853.4966633
+ },
+ {
+  "job_id": "TLDR-P1559",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1559.md",
+   "hq/lane_tldr/Production/20261216-1559.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1559 MINIMAL picked none lane_wake exit 4",
+  "enqueued_at": 1797454854.1618743
+ },
+ {
+  "job_id": "SWEEP-1601",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1556-resp.md",
+   "hq/team_ravi/context-20261216-1558__context__1558.md",
+   "hq/team_ravi/production-20261216-1558__production__1558.md"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

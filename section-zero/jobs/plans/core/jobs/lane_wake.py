@@ -123,13 +123,13 @@ def in_pool(fm):
     side-owned; a side-less production instance still passes neither side (wake2348 fail-closed)."""
     return fm.get("run_kind") == "production" and side_of(fm) in ("ravi", "noema", "pool")
 
-def pick(cands, side=None, gate=standards_gate, run_kind=None, grads=None, holds=None):
+def pick_all(cands, side=None, gate=standards_gate, run_kind=None, grads=None, holds=None):
     """cands = next_for(top=N) tuples (deadline, est, id, path, fm, body), already priority-sorted.
     Returns (chosen or None, skipped [(id, reason)]). Pure: the selftest plants every rule.
     Test lane: best pickable test instance first; graduated production only as fallback when
     no test instance is pickable (production never outranks test, whatever its priority).
     Production lane: production only. Ineligible production is reported skipped either way."""
-    chosen_test, chosen_prod, skipped = None, None, []
+    tests, prods, skipped = [], [], []
     if grads is None: grads = graduated_types()
     if holds is None: holds = production_holds.load()   # C173: held types offer no production (test/CAL still offered)
     for c in cands:
@@ -143,10 +143,25 @@ def pick(cands, side=None, gate=standards_gate, run_kind=None, grads=None, holds
         why = (run_kind_gate(fm, run_kind, grads)
                or production_holds.why_held(fm.get("type_id"), fm.get("run_kind"), fm.get("instance_id"), holds) or gate(fm))
         if why: skipped.append((c[2], why)); continue
-        if (fm.get("run_kind") or "test") == "production":
-            if chosen_prod is None: chosen_prod = c
-        elif chosen_test is None: chosen_test = c
-    return (chosen_prod if run_kind == "production" else chosen_test or chosen_prod), skipped
+        (prods if (fm.get("run_kind") or "test") == "production" else tests).append(c)
+    ordered = prods if run_kind == "production" else tests + prods
+    return ordered, skipped
+
+def pick(cands, side=None, gate=standards_gate, run_kind=None, grads=None, holds=None):
+    ordered, skipped = pick_all(cands, side, gate, run_kind, grads, holds)
+    return (ordered[0] if ordered else None), skipped
+
+def first_unrefused(ordered, refusal_fn):
+    """(chosen, [(iid, refusal)]): a claim refusal on the top candidate (stale local
+    claim ledger after kill+reactivate, fresh-git claim by another) must fall through
+    to the next eligible candidate, never exit picked-none while claimable work sits
+    behind it (Context 1553/1556: R14 ledger-refused, R20 never tried) [L:picker]."""
+    refused = []
+    for c in ordered:
+        why = refusal_fn(c)
+        if why: refused.append((c[2], why)); continue
+        return c, refused
+    return None, refused
 
 # ── mint-on-claim (sprint 14:27/14:34, Hadi 12:19 mint >=2 rounds ahead): lanes claim faster
 # than the 5-min sprint mints, so depth collapses between sprints and a lane sits empty while
@@ -612,7 +627,15 @@ def selftest():
     assert claim_ledger_refusal("T-U1-ravi-R1", "Context-1441", path=_lp, now=1100.0) is None; ok += 1  # 58 same worker allowed
     assert claim_ledger_refusal("T-U1-ravi-R1", "TestB-1443", path=_lp, now=1000.0 + CLAIM_WINDOW_S + 1) is None; ok += 1  # 59 stale claim expires
     assert claim_ledger_refusal("T-OTHER", "TestB-1443", path=_lp, now=1100.0) is None; ok += 1  # 60 other instance unaffected
-    print(f"lane_wake selftest PASS {ok}/60")
+    _ord, _ = pick_all([C("A-ravi-R14"), C("B-ravi-R20"), C("P-ravi-PROD", run_kind="production", type_id="T", type_version=10)], side="ravi", gate=lambda fm: None, grads=G)
+    assert [c[2] for c in _ord] == ["A-ravi-R14", "B-ravi-R20", "P-ravi-PROD"]; ok += 1  # 61 ordered: tests in priority order, production fallback last
+    _ch, _ref = first_unrefused(_ord, lambda c: "ledger" if c[2] == "A-ravi-R14" else None)
+    assert _ch[2] == "B-ravi-R20" and _ref == [("A-ravi-R14", "ledger")]; ok += 1  # 62 top refusal falls through, never picked-none
+    _ch, _ref = first_unrefused(_ord, lambda c: "no")
+    assert _ch is None and len(_ref) == 3; ok += 1  # 63 all refused = none, every refusal named
+    record_release("T-U1-ravi-R1", "sprint", path=_lp, now=1200.0)
+    assert claim_ledger_refusal("T-U1-ravi-R1", "TestB-1443", path=_lp, now=1300.0) is None; ok += 1  # 64 release unblocks reactivated instance
+    print(f"lane_wake selftest PASS {ok}/64")
 
 # Claim-commit gate (r-1034/n-2141, duplicate claim Execute 0810+0834): a claim that only
 # exists in one side's local tree is invisible to the other side until seal, so both can
@@ -670,11 +693,18 @@ def claim_ledger_refusal(iid, worker, path=None, now=None):
         try: r = _j.loads(line)
         except Exception: continue
         if r.get("iid") != iid: continue
+        if r.get("released"): return None  # kill+reactivate release: dead claim no longer blocks
         if now - float(r.get("ts", 0)) > CLAIM_WINDOW_S: return None
         if r.get("worker") and r["worker"] != worker:
             return f"claimed by {r['worker']} {int((now-float(r['ts']))/60)}m ago (local claim ledger; instance file may have been sync-overwritten)"
         return None
     return None
+
+def record_release(iid, by, path=None, now=None):
+    """Kill+reactivate must release the local claim ledger in the same act, else the
+    reactivated instance stays refused until the window expires (R14, 1553/1556)."""
+    with open(path or CLAIM_LEDGER, "a") as f:
+        f.write(_j.dumps({"iid": iid, "released": True, "by": by, "ts": now or _time.time()}) + "\n")
 
 def record_claim(iid, worker, path=None, now=None):
     path = path or CLAIM_LEDGER
@@ -716,7 +746,8 @@ def main():
     # MAIN-1250p: the side filter lives in pick() only. next_for(side=a.side) dropped every other-side
     # instance before pick saw it, so the watchdog1243 pool rule was dead live (Production 1250 picked none).
     cands = jobs.next_for(a.lane, a.tags.split(",") if a.tags else None, top=200, side=None) or []
-    chosen, skipped = pick(cands, a.side, run_kind=a.run_kind)
+    ordered, skipped = pick_all(cands, a.side, run_kind=a.run_kind)
+    chosen = ordered[0] if ordered else None
     for iid, why in skipped: print(f"SKIPPED {iid}: {why}")
     if a.top:
         for c in [c for c in cands if c[2] not in dict(skipped)][:a.top]:
@@ -730,13 +761,19 @@ def main():
               (f" Review instead (non-maker): {subs[:5]}" if subs else "")); sys.exit(4 if skipped else 3)
     _, _, iid, p, fm, body = chosen
     if not a.claim: print(f"NEXT {iid} ({fm.get('type_id')}, {fm.get('estimated_minutes')}m)"); sys.exit(0)
-    try: sk = skill_for(fm)
-    except Exception as e: print(f"SKILL: {e} — STOP, do not run without the declared craft (nothing claimed)"); sys.exit(4)
-    refusal = claim_ledger_refusal(iid, a.worker)
-    if refusal: print(f"CLAIM REFUSED {iid}: {refusal} (nothing claimed)"); sys.exit(4)
-    refusal, _note = fresh_claim_state(iid, a.worker)
-    if _note: print(f"WARN {iid}: {_note}")
-    if refusal: print(f"CLAIM REFUSED {iid}: {refusal} (stale local sync; nothing claimed)"); sys.exit(4)
+    def _refuse(c):
+        try: skill_for(c[4])
+        except Exception as e: return f"SKILL: {e} — do not run without the declared craft"
+        r = claim_ledger_refusal(c[2], a.worker)
+        if r: return r
+        r, note = fresh_claim_state(c[2], a.worker)
+        if note: print(f"WARN {c[2]}: {note}")
+        return f"{r} (stale local sync)" if r else None
+    chosen, refused = first_unrefused(ordered, _refuse)
+    for _iid, _why in refused: print(f"CLAIM REFUSED {_iid}: {_why} (trying next candidate)")
+    if not chosen: print("NONE claimable: every eligible candidate refused (see CLAIM REFUSED)."); sys.exit(4)
+    _, _, iid, p, fm, body = chosen
+    sk = skill_for(fm)
     fm = jobs.claim(iid, a.worker, skill=(sk[0], sk[2]) if sk else None)   # D18: pin skill_sha at claim
     ok, detail = claim_commit(iid, a.worker, a.side or side_of(fm))   # claimer's side authors the claim (pool: may be the other side's mint)
     if not ok: print(f"CLAIM-COMMIT FAILED {iid} by {a.worker}: {detail} — do not work this job; {EXIT6_ROUTE}"); sys.exit(6)
