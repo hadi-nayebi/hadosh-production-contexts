@@ -1,0 +1,9 @@
+session_id: exec1743-8896a3ef6d37
+RUN sync.py first attempt exit 3 copied 0 fetch 5534 refused (src/dst replace bug, same as 1734), fixed src path, reran exit 0 head c4facdfae2324f44aacffdd9a0a4c4bcfef1c689 fetch 51 changed-files-only, five sync-set files present, style PDFs carried over via pdf ext
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 lanes.noema.yaml Execute=builder exit 0
+RUN read Execute 1740 TLDR (resp missing one wake) + 1734 resp blocked + 1725 resp blocked exit 0
+RUN lane_wake --lane Execute --worker Execute-1743 --side noema --claim exit 3 NONE claimable, running own none, blocked own none, review instead ASSET-PLAN-U1-noema-R16
+RUN recompute claimable pool locally exit 0: 2 claimable total, both PDF-FRESH-CHECK side:noema reviewer-only (U8-R1, U10-R2), zero builder copies; storyboard-v4 still absent from remote tree; Execute 1740 resp absent (TestB 1740 resp is a different lane)
+DECIDE picked none STANDARD, claim nothing; 1740 resp missing one wake only, so not MINIMAL claim-nothing threshold, but pool has no builder copy to claim anyway
+SKIP minting (lead work), picking reviewer-only PDF-FRESH-CHECK as builder, and ASSET-PLAN review (Reviews lane work)
+RUN write TLDR + session log, v11 deliverable check, commit + readback (see landed.json)
