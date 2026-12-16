@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "TLDR-0350",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0350.md",
+   "hq/lane_tldr/Context/20261216-0350.session.log",
+   "job_instances/PDF-SEG-IMAGE-U7S1-ravi-R1-R.md"
+  ],
+  "deletes": [],
+  "lines_added": 46,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0350 PDF-SEG-IMAGE-U7S1-ravi-R1-R submitted skill-pinned",
+  "enqueued_at": 1797411193.8223133
+ },
+ {
+  "job_id": "SWEEP-0354",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-973.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

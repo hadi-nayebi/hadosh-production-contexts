@@ -96,7 +96,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-IMAGE-U7S1-ravi-R1-R
 type_version: 10
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'PDF-SEG-IMAGE test round 1 (unit-of-five expansion per Hadi 03:13 via r-966): place panels P1+P2 and letter balloons for Unit 7 S1 from DONE PDF-SEG-DRAFT-U7S1-ravi-R4 draft + DONE panel images,
   same canonical input both sides; ravi side minted CLAIMABLE by queueR170 answering r-966'
@@ -169,11 +169,16 @@ history:
 - 2026-12-16T08:48:33+00:00 PLANNED->PENDING redo of PDF-SEG-IMAGE-U7S1-ravi-R1
 - 2026-12-16T08:49:02+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T08:51:12+00:00 CLAIMABLE->CLAIMED by Context-0350
+- 2026-12-16T08:52:38+00:00 CLAIMED->RUNNING
+- 2026-12-16T08:52:38+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-IMAGE-U7S1-ravi-R1/pages.json
 claimed_by: Context-0350
 claimed_at: '2026-12-16T08:51:12+00:00'
 kill_at: '2026-12-16T09:11:12+00:00'
 skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
 skill_sha: f563cd7b84114e4a327b15e26fa8437e5890d9cfe518c8d118b227e96dd22b61
+done_at: '2026-12-16T08:52:38+00:00'
+own_minutes: 1.4
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-IMAGE-U7S1-ravi-R1/pages.json
 ---
 # PDF-SEG-IMAGE — Place panels and letter balloons
 ## 1. Start

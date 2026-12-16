@@ -1,0 +1,24 @@
+session_id: ctx-worker-20261216-0350-a1
+03:50:25 step 0 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md + previous 0340 TLDR/resp
+03:50:25 step 0 EXIT 0 OPS-LANE-TLDR v10 read; previous 0340 TLDR+resp pair present
+03:50:39 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+03:50:41 step 1 EXIT 0 fetched muse/sz-jobs
+03:50:45 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0350 --side ravi --claim
+03:51:23 step 2 EXIT 0 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none SKIPPED PDF-SEGMENT-U6-ravi-PROD: production run: picked only by a --run-kind production 
+03:51:34 step 3 RUN read instance PDF-SEG-IMAGE-U7S1-ravi-R1-R + history files + type
+03:52:00 step 3 EXIT 0 history read: R1 clean 4/4 but skill-less + split seal; R1-R claimed Context-0350 skill_sha f563cd7b pinned; target_files still name R1 paths
+03:52:00 step 4 RUN verify source blob shas + prompt/image sha256 vs provenance
+03:52:01 step 4 EXIT 0 source shas checked
+DECIDE one page P1,P2 (2<=V7 4/page); bold keyword carrying each panel change, words unchanged; axis_labels exact P1 [floor area, age] P2 []; silent none; images viewed: P1 house-arrow map, P2 timber cabin + stone cottage; balloons are lettering records, no coordinates, do not cover picture
+03:52:20 step 5 RUN write pages.json + submit note via python3 (derived from draft, bold-strip assert)
+03:52:20 step 5 EXIT 0 pages.json + submit note written
+03:52:27 step 6 RUN deliverable checks extracted from R1-R instance front matter (4 checks)
+03:52:33 step 6 EXIT 0 deliverable checks
+03:52:37 step 7 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U7S1-ravi-R1-R --output plans/job_instances/PDF-SEG-IMAGE-U7S1-ravi-R1/pages.json
+03:52:38 step 7 EXIT 0 seal R1-R
+03:52:56 step 8 RUN write TLDR 20261216-0350.md + run OPS-LANE-TLDR deliverable checks
+03:52:56 step 8 EXIT 1 TLDR written; check extraction failed yaml split on --- inside check string, rerun step 9
+03:53:04 step 9 RUN OPS-LANE-TLDR deliverable checks via deliverables JSON line parse
+03:53:05 step 9 EXIT 0 OPS-LANE-TLDR checks 2/2 (total 6/6 with instance 4/4)
+03:53:10 step 10 RUN python3 plans/context/jobcommit.py TLDR-0350 "Context 0350 PDF-SEG-IMAGE-U7S1-ravi-R1-R submitted skill-pinned" --files plans/job_instances/PDF-SEG-IMAGE-U7S1-ravi-R1-R.md plans/job_instances/PDF-SEG-IMAGE-U7S1-ravi-R1/pages.json plans/hq/inbox_ravi/PDF-SEG-IMAGE-U7S1-ravi-R1-submit.md plans/hq/lane_tldr/Context/20261216-0350.md plans/hq/lane_tldr/Context/20261216-0350.session.log --author ravi
+03:53:13 step 10 EXIT 0 jobcommit TLDR-0350 queued
