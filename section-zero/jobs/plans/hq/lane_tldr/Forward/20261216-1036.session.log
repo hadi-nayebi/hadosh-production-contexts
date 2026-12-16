@@ -1,0 +1,10 @@
+session_id: worker-forward-1036-3fd30f23
+RUN sync head ef1a73086ca21752eaae1a2a09d8394ac75ff319 fetch 41 exit 0 syncset 5/5 present
+DECIDE OPS-LANE-TLDR v11 fresh (body v10) RESPOND v9 lanes Forward builder max_claimed 1 prev 1018 pair closed accept
+RUN lane_wake --lane Forward --worker Forward-1036 --side noema --claim exit 6 CLAIM-COMMIT FAILED path defect, picked PDF-PANEL-IMAGE-U11S4P11-noema-PROD locally CLAIMED
+RUN source git-blob shas verified draft df758377 brief 80bfbb64 prompt c31aa9bf standards 903f9070 skill_sha pinned 46c73644 exit 0
+RUN claim push helper exit 0 commit 5ad80a06ea65f56cd27ee98fd13dad14a323ef91 readback byte-identical remote was CLAIMABLE
+RUN media.image_gen prompt verbatim 1920x1080 attempt 1 exit 0 viewed single-scene stacks paragraph-chapter-book arrows no text
+RUN instance deliverable checks 3/3 exit 0
+RUN jobs.py seal exit 0 SUBMITTED own 2.9 min
+DECIDE seal instance+png+provenance+submit+TLDR+log in ONE commit queued TLDR-1036
