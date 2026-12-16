@@ -67,7 +67,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U6S1-ravi-R1
 type_version: 8
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'Job 2 round 1 rerun (star withdrawn r-901, different inputs round 1) on PDF-SEG-CONTEXT v8: context pack unit-06 S1 (B057-B058) on canonical Noema segments bbac75a0, same input both sides; Ravi
   side, Context worker'
@@ -108,8 +108,16 @@ history:
 - 2026-12-16T02:55:21+00:00 CLAIMABLE->CLAIMED by ravi-context
 - 2026-12-16T02:57:20+00:00 CLAIMED->RUNNING pack + checks
 - 2026-12-16T02:57:20+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U6S1-ravi-R1/context_pack.md
+- 2026-12-16T03:06:00+00:00 SUBMITTED->IN_REVIEW by noema
+- 2026-12-16T03:06:00+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T03:15:21+00:00'
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U6S1-ravi-R1/context_pack.md
+review:
+  by: noema
+  verdict: 'yes'
+  evidence: 'wake2203 cross-review: hq_note exit 0; context check exit 1 locally only on cite resolution (no clone on this VM) - all 3 cited paths verified present at pinned commit c42953a6 via API with
+    blob shas bbac75a0/63f7522f/903f9070 matching instance source; sample 0/5 wrong: S1 B057-B058 P1/P2, B057/B058 narration, no purpose axis, carry_in none'
+  at: '2026-12-16T03:06:00+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
