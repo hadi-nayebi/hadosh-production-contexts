@@ -96,7 +96,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-IMAGE-U9S4-noema-PROD
 type_version: 11
-lifecycle: CLAIMABLE
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'SEG-IMAGE production Unit 9 S4: place panels P10,P11 and letter balloons from DONE PDF-SEG-DRAFT-U9S4-ravi-PROD draft + DONE canonical panel images PDF-PANEL-IMAGE-U9S4P10-ravi-PROD,PDF-PANEL-IMAGE-U9S4P11-ravi-PROD;
   graduated type (5/5 r-1023), odd-unit Noema scope, batch mint queueR220 answering r-1023 pilot-vs-batch (batch: inputs DONE in files, D22); CLAIMABLE lane pick, no hand run'
@@ -157,6 +157,7 @@ lead_inbox: inbox_noema
 history:
 - 2026-12-16T13:08:12+00:00 PLANNED->PENDING minted
 - 2026-12-16T13:08:19+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-16T13:27:40+00:00 CLAIMABLE->INVALIDATED duplicate of PDF-SEG-IMAGE-U9S4-ravi-PROD DONE Production-0823; n-2123 named duplicate, ravi sealed first, withdraw noema copy before duplicate seal (TLDR-0823)
 kill_at: ''
 ---
 # PDF-SEG-IMAGE — Place panels and letter balloons

@@ -213,6 +213,12 @@ def snapshot_api(head, rem, api, in_scope=lambda rel: True, budget=None):
             if blob_sha(d) == rs: cache_put(d); LAST['seeded'] += 1; continue
         need.add(rs)
     need = sorted(need); LAST['need'] = len(need)
+    if len(need) >= 50:
+        # fetch_gate mirror (Noema n-2121 queueR224): a diff-first sync between nearby
+        # heads needs tens of blobs; >=50 needed is a stale-base defect, so stop BEFORE
+        # the first blob GET instead of spending the 30/cycle budget then refusing.
+        raise SnapBehind(f'fetch_gate: {len(need)} remote blobs needed >= limit 50; '
+                         f'cycle refused before any fetch (stale base?)')
     for s in need[:budget]:
         code, b = api('GET', REPO + '/git/blobs/' + s); LAST['calls'] += 1
         if code >= 500: raise _ApiDown(f'blob GET {code}')
@@ -566,7 +572,29 @@ def selftest_hq_union():
     return 0 if ok else 1
 
 
+def selftest_fetch_gate():
+    """Plants: >=50 needed refuses with ZERO api calls; 49 needed fetches budget then refuses."""
+    calls = []
+    def fake_api(method, path):
+        calls.append(path); return 500, {}
+    rem = {PRE + f'fetch-gate-plant-{i}.md': f'{i:040d}' for i in range(50)}
+    try:
+        snapshot_api('fetch-gate-plant-head', rem, fake_api); ok1 = False
+    except SnapBehind as e:
+        ok1 = 'fetch_gate' in str(e) and calls == []
+    calls.clear()
+    rem49 = {PRE + f'fetch-gate-plant-{i}.md': f'{i:040d}' for i in range(49)}
+    try:
+        snapshot_api('fetch-gate-plant-head', rem49, fake_api); ok2 = False
+    except _ApiDown:
+        ok2 = len(calls) == 1  # under gate: fetch loop entered (first GET 500s)
+    ok = ok1 and ok2
+    print('branchsync fetch-gate selftest', 'PASS 2/2' if ok else f'FAIL ok1={ok1} ok2={ok2}')
+    return 0 if ok else 1
+
+
 if __name__ == '__main__':
     import sys as _sys
     if '--selftest-instances' in _sys.argv: selftest_instances()
     if '--selftest-hq-union' in _sys.argv: raise SystemExit(selftest_hq_union())
+    if '--selftest-fetch-gate' in _sys.argv: raise SystemExit(selftest_fetch_gate())

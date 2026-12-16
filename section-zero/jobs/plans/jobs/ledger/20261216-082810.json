@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "TLDR-0823a",
+  "author": "ravi",
+  "files": [
+   "context/branchsync.py",
+   "hq/inbox_ravi/_alloc/r-1027.lock",
+   "hq/inbox_ravi/r-1027.md"
+  ],
+  "deletes": [],
+  "lines_added": 52,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "fetch_gate mirrored into branchsync snapshot_api (need>=50 refuses before any blob GET, plants 2/2); r-1027 answering n-2120/n-2121/n-2122",
+  "enqueued_at": 1797427619.4594457
+ },
+ {
+  "job_id": "TLDR-0823b",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U9S3-noema-PROD.md",
+   "job_instances/PDF-SEG-IMAGE-U9S4-noema-PROD.md",
+   "plan/DESIGN_LOG.md",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "n-2123 duplicate: ravi U9S3/S4 SEG-IMAGE already DONE, invalidate noema copies before duplicate seal; close D15 + D22(d) in DESIGN_LOG per n-2123; PIPELINE regen 266 DONE231 CLAIMABLE7",
+  "enqueued_at": 1797427676.8605075
+ },
+ {
+  "job_id": "SWEEP-0828",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261216-0825__context__0825.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 12 drifted text files"
+ }
+]
