@@ -1,33 +1,31 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T20:07:56Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T20:13:21Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 434: BLOCKED 1, CLAIMABLE 12, CLAIMED 5, DONE 376, HELD 13, INVALIDATED 20, REJECTED 6, SUBMITTED 1. Claimable now 12 (noema/test 10, ravi/test 2); awaiting cross-review 1.
+Instances 436: BLOCKED 1, CLAIMABLE 12, CLAIMED 3, DONE 376, ESCALATED 1, HELD 10, INVALIDATED 21, KILLED 3, REJECTED 6, SUBMITTED 3. Claimable now 12 (noema/test 10, ravi/test 2); awaiting cross-review 3.
 Catalog: 101 counted + 1 unlisted draft (TLDR-NOEMA); star denominator 505.
 
 TEST SLOTS OPEN: 0 (non-TLDR types in testing 3/3: ASSET-PLAN, PDF-FRESH-CHECK, PDF-LEGIBILITY, Hadi 2026-12-16 12:19; TLDR/lane types 2, uncapped)
-MINT-AHEAD THIN (<2 open test instances): per-lane owed: ravi-builder ASSET-PLAN 0/2, noema-reviewer PDF-FRESH-CHECK 1/2 — mint-on-claim consumes queue fills at claim; thin with queue 0 = lead/sprint enqueues fills
+MINT-AHEAD THIN (<2 open test instances): per-lane owed: noema-reviewer PDF-FRESH-CHECK 1/2 — mint-on-claim consumes queue fills at claim; thin with queue 0 = lead/sprint enqueues fills
 CLAIMABLE-AHEAD PER LANE: ravi-builder 0, ravi-reviewer 2, noema-builder 9, noema-reviewer 5 (role x side, picker classification: test rounds side-bound, production pool both sides)
-RED LANE EMPTY ravi-builder: 0 claimable while rounds owed: ASSET-PLAN (stars 3/5, ravi open test depth 0/2) — mint for ravi-builder this run; another lane's claimable does not feed it
+RED GRADUATED NO PRODUCTION PDF-ASSEMBLE: graduated (stars 5/5) with 0 production instances and no active production hold — mint its production pool this run or record a hold in job_types/_plan_jobs/production_holds.json
 
 ## TESTING (in star rounds, not graduated)
 
-- ASSET-PLAN v20 stars 3/5 post-star versions [20] | CLAIMABLE 5, CLAIMED 3, DONE 15
+- ASSET-PLAN v20 stars 3/5 post-star versions [20] | CLAIMABLE 5, CLAIMED 3, DONE 15, KILLED 2
   - ASSET-PLAN-U1-noema-R11 CLAIMABLE
-  - ASSET-PLAN-U1-noema-R7 CLAIMED
   - ASSET-PLAN-U2-noema-R12 CLAIMABLE
   - ASSET-PLAN-U2-noema-R6 CLAIMABLE
   - ASSET-PLAN-U3-noema-R8 CLAIMED
+  - ASSET-PLAN-U3-ravi-R13 CLAIMED
   - ASSET-PLAN-U4-noema-R5 CLAIMABLE
   - ASSET-PLAN-U4-noema-R9 CLAIMABLE
-  - ASSET-PLAN-U5-noema-R4 CLAIMED
+  - ASSET-PLAN-U4-ravi-R14 CLAIMED
 - OPS-LANE-RESPOND v10 stars 0/5 | no instances
 - OPS-LANE-TLDR v11 stars 0/5 | no instances
-- PDF-FRESH-CHECK v10 stars 0/5 post-star versions [10] | BLOCKED 1, CLAIMABLE 3, HELD 1
+- PDF-FRESH-CHECK v10 stars 0/5 post-star versions [10] | BLOCKED 1, CLAIMABLE 3, INVALIDATED 1
   - PDF-FRESH-CHECK-U10-noema-R2 CLAIMABLE
-  - PDF-FRESH-CHECK-U10-ravi-R2 HELD held_on superseded by PDF-FRESH-CHECK-U10-ravi-R2-R v10 CLAIMABLE reviewer lane; v9 page-contract BLOCKED closed by replacement, never rerun; engine has no BLOCKED->INVALIDATED path [L:engine] proposed
   - PDF-FRESH-CHECK-U10-ravi-R2-R CLAIMABLE
   - PDF-FRESH-CHECK-U8-ravi-R1-R CLAIMABLE
-- PDF-LEGIBILITY v13 stars 0/5 post-star versions [9, 10, 11, 12, 13] | CLAIMABLE 4, CLAIMED 1, DONE 12, HELD 2, INVALIDATED 5, SUBMITTED 1
-  - PDF-LEGIBILITY-U1-noema-CAL1 CLAIMED
+- PDF-LEGIBILITY v13 stars 0/5 post-star versions [9, 10, 11, 12, 13] | CLAIMABLE 4, DONE 12, HELD 2, INVALIDATED 5, KILLED 1, SUBMITTED 1
   - PDF-LEGIBILITY-U12-noema-R4C CLAIMABLE
   - PDF-LEGIBILITY-U12-ravi-R4V11 HELD held_on superseded by PDF-LEGIBILITY-U12-ravi-R4C at v12 (same pins); v11 cannot seal measure_method, never rerun mixed version
   - PDF-LEGIBILITY-U14-ravi-R3V11 HELD held_on superseded by PDF-LEGIBILITY-U14-ravi-R3C at v12 (same pins); v11 cannot seal measure_method, never rerun mixed version

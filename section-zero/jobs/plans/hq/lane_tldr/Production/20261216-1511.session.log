@@ -1,0 +1,9 @@
+session_id: prod1511-44da3125
+15:11:36 step 1 RUN ls previous Production TLDR/resp; read OPS-LANE-TLDR v11
+15:11:36 step 1 EXIT 0 previous 1508 TLDR+resp present
+15:11:36 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+15:11:37 step 2 EXIT 0 fresh fetch
+15:11:37 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1511 --side ravi --run-kind production --claim
+15:11:51 step 3 EXIT 4 lane_wake claim (see TLDR)
+15:12:18 DECIDE exit 4 picked none, MINIMAL TLDR, no claim; repeat mint starvation [L:mint]
+15:12:18 step 4 RUN write TLDR 20261216-1511.md and jobcommit TLDR-P1511
