@@ -1,0 +1,17 @@
+session_id: 14e5d0d0-0248-4b42-a903-d35709af8fe5
+11:59:14 step 1 RUN cd ~/workspace/section-zero/polish; date; ls OPS-LANE-TLDR.md lane_wake.py; mkdir -p scratch lane_tldr/Production
+11:59:14 step 1 EXIT 0 stamp 20261216-1159, files present
+11:59:20 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 FETCH_HEAD
+11:59:25 step 2 EXIT 0 fetch ok head d65c421c8 batch 11:58:48
+11:59:25 step 3 RUN read plans/job_types/ops/OPS-LANE-TLDR.md (v11) + plans/AGENTS.md + plans/job_types/AGENTS.md
+11:59:30 step 3 EXIT 0 type v11 read; prev TLDR 1156 has resp, so claim allowed
+11:59:30 step 4 RUN ls -t plans/hq/lane_tldr/Production/ | head -20; uuidgen
+11:59:30 step 4 EXIT 0 prev 1156 answered; session id minted
+11:59:36 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1159 --side ravi --run-kind production --claim
+12:00:01 step 5 EXIT 4 NONE claimable; killed now none, unlocked 1 PDF-ASSEMBLE-U8-ravi-R5, running own none, blocked own none; SKIPPED PDF-ASSEMBLE-U8-ravi-R5 test run, production lane never picks test rounds
+12:00:01 DECIDE picked none per lane_wake exit 4; no instance run, no hand work
+12:00:01 step 6 RUN grep counts: run_kind production files; lifecycle counts; grep CLAIMABLE instance + its front matter
+12:00:10 step 6 EXIT 0 sole CLAIMABLE instance overall is PDF-ASSEMBLE-U8-ravi-R5 (ravi, run_kind test); 259 production instance files, 330 DONE
+12:00:41 step 7 RUN write TLDR 20261216-1159.md + OPS-LANE-TLDR v11 deliverable-1 check (report_file substituted)
+12:00:53 step 7 EXIT 0 TLDR written; OPS-LANE-TLDR v11 tldr check exit 0 and instance check exit 0 (two earlier extraction attempts failed on front-matter parsing, corrected); TLDR counts 1/1 per picked-none coherence
+12:00:58 step 8 RUN python3 plans/context/jobcommit.py TLDR-P1159 "Production 1159 picked none exit 4" --files plans/hq/lane_tldr/Production/20261216-1159.md plans/hq/lane_tldr/Production/20261216-1159.session.log --author ravi

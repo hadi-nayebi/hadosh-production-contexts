@@ -1,0 +1,109 @@
+[
+ {
+  "job_id": "TLDR-1106a",
+  "author": "ravi",
+  "files": [
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSEMBLE R3 star3 stamp + 8 production stamps + U11S6 SEG-IMAGE mint + ASSEMBLE U10 R4 v11 mint with score pin + ledger/pipeline",
+  "enqueued_at": 1797438861.312019
+ },
+ {
+  "job_id": "TLDR-1159",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1159.md",
+   "hq/lane_tldr/Context/20261216-1159.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 1159 picked none exit 3",
+  "enqueued_at": 1797440446.2125642
+ },
+ {
+  "job_id": "TLDR-1200",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1158-resp.md",
+   "hq/lane_tldr/TestB/20261216-1158-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1158 idle",
+  "enqueued_at": 1797440448.356226
+ },
+ {
+  "job_id": "TLDR-P1159",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1159.md",
+   "hq/lane_tldr/Production/20261216-1159.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1159 picked none exit 4",
+  "enqueued_at": 1797440459.2365959
+ },
+ {
+  "job_id": "MANIFESTO-1200",
+  "author": "ravi",
+  "files": [
+   "core/jobs/pipeline.py",
+   "hq/FOCUS.md",
+   "hq/LESSONS.md",
+   "hq/team_ravi/manifesto-20261216-1201__manifesto__1201.md",
+   "job_types/_explainers/PDF-PANEL-IMAGE/README.md",
+   "job_types/_explainers/PDF-PANEL-IMAGE/script.md",
+   "job_types/_explainers/PDF-SEG-IMAGE/README.md",
+   "job_types/_explainers/PDF-SEG-IMAGE/script.md",
+   "manifesto/20261216-12.md",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 163,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "pending",
+  "status": "pending",
+  "what": "manifesto 12:00 ASSEMBLE 3/5 claimable 0, pipeline GROUP-NAME guard L-908, explainer drafts landed",
+  "enqueued_at": 1797440491.5205843
+ },
+ {
+  "job_id": "SYNC-MERGE-1201",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ }
+]

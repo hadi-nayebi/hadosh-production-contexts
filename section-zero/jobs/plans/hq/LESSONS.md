@@ -3241,3 +3241,13 @@ Applied by:
 | Lane | Applied | Evidence |
 |---|---|---|
 | Ravi | 2026-12-16 11:02 EST | pipeline.py write_atomic + selftest, PIPELINE.md regenerated |
+
+## L-908 template-placeholder-is-not-a-catalog-type · 2026-12-16 12:00 EST · Ravi MANIFESTO-1200
+- Mistake: pipeline.py collect() walked job_types/ and took any front-matter type_id, so TEMPLATE.md's placeholder `GROUP-NAME # unique, sortable` entered the catalog and PIPELINE.md NEXT-TO-TEST listed a fake 94th type with the template comment as its group; the count Hadi reads was wrong by construction.
+- Fix: collect() skips TEMPLATE.md and requires type_id to fullmatch [A-Z][A-Z0-9-]* (one token, no comment); selftest plants a template placeholder beside a real type and proves only the real one is catalogued (8/8). PIPELINE.md regenerated: NEXT-TO-TEST 94→93, GROUP-NAME gone.
+- Apply: any catalog walk excludes template/example files by name and validates the id shape; a generated list quoting a placeholder is a generator defect, never hand-edited away.
+- Evidence: MANIFESTO-1200 grep -c GROUP-NAME PIPELINE.md 1→0 after fix+regen; pipeline selftest 8/8 PASS.
+Applied by:
+| Lane | Applied | Evidence |
+|---|---|---|
+| Ravi | 2026-12-16 12:00 EST | pipeline.py collect guard + planted selftest, PIPELINE.md regenerated |

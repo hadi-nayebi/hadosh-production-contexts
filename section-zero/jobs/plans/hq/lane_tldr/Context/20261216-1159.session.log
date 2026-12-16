@@ -1,0 +1,22 @@
+session_id: ctx1159-7f4a2c91
+11:59:19 step 1 RUN mkdir -p plans/hq/lane_tldr/Context ~/workspace/scratch; init session log
+11:59:19 step 1 EXIT 0 log created
+11:59:22 step 2 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+11:59:22 step 2 EXIT 0 type file read
+11:59:25 step 3 RUN ls -t plans/hq/lane_tldr/Context | head -20; git fetch repo
+11:59:30 step 3 EXIT 0 prev listed, fresh head fetched
+11:59:36 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1159 --side ravi --claim
+11:59:57 step 4 EXIT 3 lane_wake output in scratch ctx1159-wake.txt
+12:00:00 step 5 RUN cat plans/hq/lane_tldr/Context/20261216-1156.md; tail session log
+12:00:00 step 5 EXIT 0 previous TLDR shape read
+12:00:05 step 6 RUN write TLDR plans/hq/lane_tldr/Context/20261216-1159.md
+12:00:05 DECIDE picked none exit 3, MINIMAL TLDR, no instance work
+12:00:05 step 6 EXIT 0 TLDR written
+12:00:28 step 7 RUN OPS-LANE-TLDR deliverable1 check on TLDR (report_file substituted)
+12:00:28 step 7 EXIT 0 deliverable1 check
+12:00:41 step 8 RUN tail -6 plans/hq/lane_tldr/Context/20261216-1156.session.log (logged retroactively)
+12:00:41 step 8 EXIT 0 prior log ends with jobcommit EXIT
+12:00:41 step 9 RUN sed session RUN count 8 to 10 in TLDR
+12:00:41 step 9 EXIT 0 count updated
+12:00:45 step 10 RUN python3 plans/context/jobcommit.py TLDR-1159 "Context 1159 picked none exit 3" --files plans/hq/lane_tldr/Context/20261216-1159.md plans/hq/lane_tldr/Context/20261216-1159.session.log --author ravi
+12:00:46 step 10 EXIT 0 jobcommit queued TLDR-1159

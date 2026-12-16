@@ -46,9 +46,13 @@ def collect(plans=PLANS):
     for root, dirs, files in os.walk(tdir):
         dirs[:] = [d for d in dirs if not d.startswith("_")]
         for f in files:
-            if f.endswith(".md"):
+            if f.endswith(".md") and f != "TEMPLATE.md":
                 d = fm(os.path.join(root, f))
-                if d.get("type_id"): catalog[d["type_id"]] = d
+                # TEMPLATE.md's placeholder type_id (GROUP-NAME + inline
+                # comment) leaked into NEXT-TO-TEST as a fake catalog type
+                # (2026-12-16 12:00 manifesto); a real type_id is one token
+                if d.get("type_id") and re.fullmatch(r"[A-Z][A-Z0-9-]*", d["type_id"]):
+                    catalog[d["type_id"]] = d
     return inst, ledger, catalog
 
 def render(inst, ledger, catalog, now=None):
@@ -131,7 +135,16 @@ def main(argv):
             dest = os.path.join(td, "PIPELINE.md")
             write_atomic(dest, "one\n"); write_atomic(dest, "two\n")
             assert open(dest).read() == "two\n" and os.listdir(td) == ["PIPELINE.md"]
-        print("pipeline selftest 7/7 PASS"); return 0
+        with tempfile.TemporaryDirectory() as td:
+            os.makedirs(os.path.join(td, "job_instances"))
+            os.makedirs(os.path.join(td, "job_types", "pdf"))
+            open(os.path.join(td, "job_types", "TEMPLATE.md"), "w").write(
+                "---\ntype_id: GROUP-NAME            # unique, sortable\ngroup: pdf\n---\n")
+            open(os.path.join(td, "job_types", "pdf", "REAL-TYPE.md"), "w").write(
+                "---\ntype_id: REAL-TYPE\ngroup: pdf\n---\n")
+            _, _, cat2 = collect(plans=td)
+            assert list(cat2) == ["REAL-TYPE"], cat2  # template placeholder is not a type
+        print("pipeline selftest 8/8 PASS"); return 0
     text = render(*collect())
     dest = os.path.join(PLANS, "plan", "PIPELINE.md")
     if "--check" in argv:
