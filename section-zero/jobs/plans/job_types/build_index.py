@@ -300,8 +300,9 @@ def main():
                 print("  " + d)
             return 1
         print("build_index: INDEX inputs match fresh git tree")
-        if "--check" not in sys.argv:
-            return 0
+        # queueR88 plant: --tree-file build returned 0 here without writing
+        # INDEX.md (gate passed, census silently stale). Fall through to
+        # build/write (or --check compare) below.
     s = build(ROOT)
     idx = ROOT / "INDEX.md"
     if "--check" in sys.argv:

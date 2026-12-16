@@ -3,7 +3,7 @@ type_id: PDF-SEG-DRAFT
 title: "Segment draft layout+balloons+effects"
 group: pdf
 subgroup: production
-version: 6
+version: 7
 status: draft-for-review
 kind: atomic
 children: []
@@ -60,7 +60,7 @@ Draft segment layout, balloons and effects. Ready only when PDF-SEG-CONTEXT inst
 Instance front matter; producer outputs for depends_on; locked transcript + injected standards; template/lifecycle. Nothing else needed.
 ## 3. Steps
 1. Claim: `python3 plans/core/jobs/jobs.py claim <instance_id> --by <worker>` (non-zero = stop, race loser); claimed_by/at commit before work. Mint rule: target_files must include every deliverable path + note path + one <brief_dir>/<panel_id>.txt per panel in segments_file segment <segment> (panel_ids known at mint), mint refuses otherwise; beat_ids/unit/segment/transcript_sha fills are derived at mint from segments_file, scope and the locked transcript blob sha, never free fills. (~1 min)
-2. Skeleton layout; at most <max_panels> panels (fill from segment panels in segments.json at mint, STOP if missing or >12: segment too large for 7-min step, split segment first); unique panel_id per panel (downstream reference key); balloons verbatim transcript word sequences, at most <max_balloons> per panel (fill read from injected visual standard at mint, STOP if missing, never a free fill); read context_pack first (its cited claims are the segment facts; header already bound by check); beat_ids fill is a JSON array literal derived from segments_file; visual narration; effect annotation, purpose (what the panel serves, from the context pack; panel_brief carries it verbatim so the image brief cannot drop it — job-3 finding r-889) and panel_brief per panel; balloons are {panel_id,text} objects naming their own panel; write brief_file <brief_dir>/<panel_id>.txt per panel carrying panel_brief plus panel_id and prompt_file <brief_dir>/<panel_id>.prompt.txt as exact whitespace tokens for PDF-PANEL-IMAGE. (~7 min)
+2. Skeleton layout; at most <max_panels> panels (fill from segment panels in segments.json at mint, STOP if missing; if >12 split the DRAFT WORK into panel ranges across instances, never cut the scene or segment (Hadi 21:07: layout numbers never shape the story; v7 wording, r-891)); unique panel_id per panel (downstream reference key); balloons verbatim transcript word sequences, at most <max_balloons> per panel (fill read from injected visual standard at mint, STOP if missing, never a free fill); read context_pack first (its cited claims are the segment facts; header already bound by check); beat_ids fill is a JSON array literal derived from segments_file; visual narration; effect annotation, purpose (what the panel serves, from the context pack; panel_brief carries it verbatim so the image brief cannot drop it — job-3 finding r-889) and panel_brief per panel; balloons are {panel_id,text} objects naming their own panel; write brief_file <brief_dir>/<panel_id>.txt per panel carrying panel_brief plus panel_id and prompt_file <brief_dir>/<panel_id>.prompt.txt as exact whitespace tokens for PDF-PANEL-IMAGE. (~7 min)
 3. Seal final commit; readback `git show FETCH_HEAD:<path> | cmp - <path>` per target file; submit note carries `instance: <instance_id>` and `result: <...>` lines. (~1 min)
 ## 4. Done-check (deterministic)
 - Commit touches exactly target_files; JSON diff inside target_paths (+may_create_paths CREATE only); FILL/LINK no key add/remove.
