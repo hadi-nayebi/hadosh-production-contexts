@@ -1,0 +1,9 @@
+session_id: execute-0431-490962a4973bd66b
+RUN sync.py head e163300adf1ba843d10c778c1a64fc88ab681bd2 fetch 116 changed-only exit 0; five sync-set files present
+RUN read OPS-LANE-TLDR v10 + OPS-LANE-RESPOND v9 + lanes.noema.yaml Execute=builder + prev 0428 TLDR (no resp at sync head) + 0425 resp accept exit 0
+DECIDE types match body v10/v9; 0428 resp missing for first wake after it, not more than one wake, proceed to pick and name it
+RUN lane_wake.py --lane Execute --worker Execute-0431 --side noema --claim exit 3 NONE claimable, running own none, blocked own none; WARN unreadable PDF-SEGMENT-U7-ravi-PROD-R-R
+RUN queue census exit 0 CLAIMABLE 9 all side:ravi, HELD side:noema 4, SUBMITTED side:noema 4
+DECIDE picked none per exit 3; never pick side:ravi, never mint, never review own lane output as worker
+RUN write TLDR 20261216-0431.md + session log; OPS-LANE-TLDR v10 deliverable checks report_file plans/hq/lane_tldr/Execute/20261216-0431.md lane Execute (exit recorded in TLDR checks)
+RUN commit TLDR-0431 TLDR+session log via gh_push call/R blob/tree/commit/PATCH force=False, readback at remote head
