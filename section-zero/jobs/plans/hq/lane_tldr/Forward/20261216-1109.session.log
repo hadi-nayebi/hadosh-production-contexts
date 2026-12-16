@@ -1,0 +1,16 @@
+session_id: worker-forward-1109-9b52b9c5
+RUN sync head 9ac38eef97d2f30ee1bb07f7aba72559efda4d51 fetch 9 exit 0
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v9 lanes Forward builder max_claimed 1 exit 0
+RUN read previous Forward 1106 TLDR (resp missing one wake) and 1100 resp accept exit 0
+DECIDE proceed, one-wake resp gap named not blocking
+RUN lane_wake --lane Forward --worker Forward-1109 --side noema --claim exit 6 CLAIM-COMMIT FAILED PDF-SEG-IMAGE-U11S4-noema-PROD
+DECIDE land claim via gh helper after remote CLAIMABLE check, as prior wakes
+RUN push.py claim exit 0 commit 26f82f462b238faafcad94943d85a943e8dd3fdd readback byte-identical
+RUN verify source git-blob shas draft/P9/P10/P11/transcript/STANDARDS + skill sha256 exit 0
+RUN view P9 P10 P11 panels against draft briefs exit 0
+RUN write pages.json + submit note exit 0
+RUN 4 instance deliverable checks verbatim exit 0
+RUN jobs.py seal PDF-SEG-IMAGE-U11S4-noema-PROD exit 0 SUBMITTED own 1.0
+DECIDE seal instance+pages+submit+TLDR+log in one commit
+RUN 2 OPS-LANE-TLDR v11 deliverable checks exit 0
+RUN push.py seal (see landed-seal.json)

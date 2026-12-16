@@ -1,0 +1,78 @@
+{
+  "segment": "S4",
+  "panel_ids": [
+    "P9",
+    "P10",
+    "P11"
+  ],
+  "panel_count": 3,
+  "panel_images": [
+    {
+      "panel_id": "P9",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U11S4P9-noema-PROD/P9.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U11S4P9-noema-PROD/P9.provenance.txt",
+      "prompt_sha": "dca3635933dbcd6c0b1307c1e266d5a52b50c1550e1327b85b74c610450fe553",
+      "image_sha": "927ae1469191a38af268cfa1da12730d781ca7e797fdc4c859d03a76be795849"
+    },
+    {
+      "panel_id": "P10",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U11S4P10-noema-PROD/P10.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U11S4P10-noema-PROD/P10.provenance.txt",
+      "prompt_sha": "f00b03c3fc1ed9483926802391f4a7915442e8de0d9b6cb3f8bccb2e6b204493",
+      "image_sha": "60c4f95a2d83e76ad67a98a550a78ac9402ef0e7ea8b8d377fa4b9eb2d40db69"
+    },
+    {
+      "panel_id": "P11",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U11S4P11-noema-PROD/P11.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U11S4P11-noema-PROD/P11.provenance.txt",
+      "prompt_sha": "e7ae70fc75afeda61c150c88902c39a67a0645581a766530ab755ed1b74a960f",
+      "image_sha": "7141858e47f711d4ddb08085741b2a92f94438665a0cf51a55fb5e354f5c9f69"
+    }
+  ],
+  "pages": [
+    {
+      "panel_ids": [
+        "P9",
+        "P10",
+        "P11"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P9",
+          "lettering": "**Sentences** add up the same way."
+        },
+        {
+          "panel_id": "P9",
+          "lettering": "The boat crossed the lake before dawn, to bring the **keeper** home."
+        },
+        {
+          "panel_id": "P10",
+          "lettering": "A **lantern** waited on the far shore."
+        },
+        {
+          "panel_id": "P10",
+          "lettering": "Sentence by sentence, the **direction** carries more of the story."
+        },
+        {
+          "panel_id": "P11",
+          "lettering": "**Paragraphs, chapters, a whole book**: each one a direction, built from its pieces."
+        }
+      ],
+      "axis_labels": [
+        {
+          "panel_id": "P9",
+          "labels": []
+        },
+        {
+          "panel_id": "P10",
+          "labels": []
+        },
+        {
+          "panel_id": "P11",
+          "labels": []
+        }
+      ]
+    }
+  ],
+  "silent_panel_ids": []
+}
