@@ -96,8 +96,8 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-IMAGE-U6S1-noema-R4
 type_version: 10
-lifecycle: BLOCKED
-held_on: 'lettering check axis_labels: draft panels missing axis_labels key (null) vs type-required []'
+lifecycle: INVALIDATED
+held_on: superseded by v11 redo R4-R queueR196
 objective: 'PDF-SEG-IMAGE test round 4 varied segment U6S1: place panels P1-P2 and letter balloons from DONE PDF-SEG-DRAFT-U6S1-ravi-R3 draft + DONE canonical panel images (P1 ravi R1, P2 ravi PROD), same
   canonical input both sides; minted by Ravi TLDR 0447 after PANEL P2 seal ruling (Forward seal stands, brief asks balloons+lettering), one commit both sides'
 source:
@@ -145,10 +145,14 @@ history:
 - 2026-12-16T09:49:43+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T09:52:06+00:00 CLAIMABLE->CLAIMED by Forward-0451
 - '2026-12-16T09:52:47+00:00 CLAIMED->BLOCKED lettering check axis_labels: draft panels missing axis_labels key (null) vs type-required []'
-kill_at: '2026-12-16T10:12:06+00:00'
+- 2026-12-16T09:59:58+00:00 BLOCKED->HELD superseded by v11 redo R4-R queueR196
+- 2026-12-16T10:00:02+00:00 HELD->INVALIDATED BLOCKED v10 axis_labels null vs []; superseded by v11 coalesce redo R4-R queueR196
+kill_at: '2026-12-16T10:12:10+00:00'
 skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
 skill_sha: f563cd7b84114e4a327b15e26fa8437e5890d9cfe518c8d118b227e96dd22b61
-held_since: '2026-12-16T09:52:47+00:00'
+held_since: '2026-12-16T09:59:58+00:00'
+paused_minutes: 0.1
+held_count: 1
 ---
 # PDF-SEG-IMAGE — Place panels and letter balloons
 ## 1. Start

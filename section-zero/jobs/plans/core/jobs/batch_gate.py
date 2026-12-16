@@ -47,6 +47,13 @@ Two defect classes, both seen 2026-12-15, both refused before any GitHub call:
    first line exactly 'session_id: <agent_session>' with no second
    session_id line — Context 0300 resp landed with a timestamp-first log
    and lane-pair refused exit 1 after landing. Existing resp exempt.
+9. HQ.json integrity (queueR196): a manifest carrying plans/hq/HQ.json
+   must carry content that parses as JSON with a messages list
+   (duplicate-id refusal deliberately not gated: legacy dup
+   ctx-20261211-1623 already in HQ would brick every HQ landing) — a missing comma between
+   ctx-lane-20261216-0450-resp and fwd-lane-20261216-0448-resp landed at
+   head and hq_append refused every later pointer (Execute 0449).
+   Content required (missing = refused unproven). Ravi mirrors in jobcommit.
 Usage:
   batch_gate.py --manifest manifest.json [--tree-file tree.json]
   batch_gate.py --selftest
@@ -139,6 +146,19 @@ def validate(paths, existing=None, contents=None):
                 dup = sorted({k for k in keys if keys.count(k) > 1})
                 if dup:
                     errs.append(f"instance duplicate front-matter keys {dup} (union-merged parallel mint?): {p}")
+    for p in paths:
+        if isinstance(p, str) and p.endswith("plans/hq/HQ.json"):
+            text = (contents or {}).get(p)
+            if text is None:
+                errs.append(f"HQ.json integrity unproven (no content given): {p}")
+            else:
+                try:
+                    msgs = json.loads(text).get("messages")
+                except Exception as e:
+                    errs.append(f"HQ.json does not parse ({e}): {p}"); msgs = None
+                if msgs is not None:
+                    if not isinstance(msgs, list):
+                        errs.append(f"HQ.json messages is not a list: {p}")
     # split seal: new instance output/submit note must carry its instance
     pathset = {p for p in paths if isinstance(p, str)}
     for p in pathset:
@@ -244,7 +264,12 @@ def selftest():
     assert validate([inst], {inst}, {inst: "---\nlifecycle: CLAIMED\nlifecycle: CLAIMABLE\n---\n"}); ok += 1  # queueR185 dup keys
     assert validate([inst], {inst}, {inst: "---\nlifecycle: CLAIMABLE\nclaimed_by: ''\n---\n"}) == []; ok += 1
     assert validate([inst], {inst}); ok += 1                          # no content unproven
-    print(f"batch_gate selftest {ok}/43 PASS"); return 0
+    hq = "section-zero/jobs/plans/hq/HQ.json"
+    assert validate([hq], {hq}, {hq: '{"messages":[{"id":"a"}]}'}) == []; ok += 1
+    assert validate([hq], {hq}, {hq: '{"messages":[{"id":"a"}{"id":"b"}]}'}); ok += 1  # queueR196 missing comma
+    assert validate([hq], {hq}, {hq: '{"messages":{}}'}); ok += 1  # messages not a list
+    assert validate([hq], {hq}); ok += 1                          # no content unproven
+    print(f"batch_gate selftest {ok}/47 PASS"); return 0
 
 def main(argv):
     if "--selftest" in argv: return selftest()
@@ -263,7 +288,7 @@ def main(argv):
         except Exception as e: print(f"usage: bad tree file: {e}", file=sys.stderr); return 2
     contents = {}
     for path, local in files.items():
-        if LANE_RESP_RX.search(path) or INSTANCE_RX.search(path):
+        if LANE_RESP_RX.search(path) or INSTANCE_RX.search(path) or path.endswith("plans/hq/HQ.json"):
             try: contents[path] = open(local, encoding="utf-8", errors="replace").read()
             except Exception: pass  # missing content -> refused unproven in validate
             # paired TLDR: in manifest, else beside the resp local file
