@@ -1,0 +1,9 @@
+session_id: forward-80194a349a064903
+RUN sync head 11523920c5633316fa9ca7eb53ab489dfcf290f3 fetch 40 exit 0; extra five sync-set files present (hq_append.py, clock.py, HQ.json, LESSONS.md, team_post.py)
+RUN read OPS-LANE-TLDR v10 + OPS-LANE-RESPOND v9 + lanes.noema.yaml Forward=builder max_claimed 1 + prev Forward 0457 TLDR (unanswered, one wake) + 0454 TLDR/resp (resp landed accept) exit 0
+DECIDE types match v10/v9; 0457 unanswered one wake only, claim allowed; claiming stops next wake if 0457+0500 both unanswered
+RUN lane_wake.py --lane Forward --worker Forward-0500 --side noema --claim exit 3 NONE claimable; killed none, unlocked 0, running own none, blocked own PDF-SEG-IMAGE-U6S1-noema-R4
+SKIP review-instead list (PDF-SEG-CONTEXT-U11S2-ravi-PROD, PDF-SEG-CONTEXT-U12S1-ravi-PROD, PDF-SEG-CONTEXT-U6S1-ravi-PROD, PDF-SEG-CONTEXT-U8S1-ravi-PROD, PDF-SEG-DRAFT-U6S1-noema-R2) not picked by builder wake
+RUN write TLDR 20261216-0500 + session log exit 0
+RUN OPS-LANE-TLDR v10 deliverable checks report_file plans/hq/lane_tldr/Forward/20261216-0500.md lane Forward
+RUN commit TLDR+session log one batch then read back at remote head byte-identical
