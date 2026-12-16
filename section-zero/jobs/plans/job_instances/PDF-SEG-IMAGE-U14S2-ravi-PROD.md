@@ -95,7 +95,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-IMAGE-U14S2-ravi-PROD
 type_version: 11
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'PDF-SEG-IMAGE production unit-14 S2: place panels P5-P5 and letter balloons from DONE PDF-SEG-DRAFT-U14S2-ravi-PROD draft + DONE panel images PDF-PANEL-IMAGE-U14S2P5-ravi-PROD; graduated v11
   (5/5 both sides real-path 2026-12-16), production run once, side-chat agent review; minted TLDR-0957 mint-ahead (ravi/production claimable depth 1, Hadi 04:10 graduated list never empty)'
@@ -155,6 +155,7 @@ history:
 - '2026-12-16T15:08:13+00:00 CLAIMED->BLOCKED step 1 sources sha-mismatch: draft e1060c vs 47d6cd, panel png ab2ba1 vs bdddfd, transcript 8f681c vs c7f202, std 2e285a vs 903f90'
 - '2026-12-16T15:24:09+00:00 BLOCKED->CLAIMABLE attempt 1: queueR254: transcript_sha fill + lettering check literal corrected plain-sha1 to git blob form c7f202d1; source pins re-pinned blob form by reactivate;
   lane places P5 and seals pages+instance+submit in one commit'
+- 2026-12-16T15:28:38+00:00 CLAIMABLE->CLAIMED by TestB-1027
 held_since: '2026-12-16T15:08:13+00:00'
 attempt_history:
 - id: PDF-SEG-IMAGE-U14S2-ravi-PROD
@@ -166,10 +167,12 @@ attempt_history:
 changes:
 - 'queueR254: transcript_sha fill + lettering check literal corrected plain-sha1 to git blob form c7f202d1; source pins re-pinned blob form by reactivate; lane places P5 and seals pages+instance+submit
   in one commit'
-claimed_by: ''
-claimed_at: ''
-kill_at: ''
+claimed_by: TestB-1027
+claimed_at: '2026-12-16T15:28:38+00:00'
+kill_at: '2026-12-16T15:48:38+00:00'
 chain_strikes: 0
+skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
+skill_sha: f563cd7b84114e4a327b15e26fa8437e5890d9cfe518c8d118b227e96dd22b61
 ---
 # PDF-SEG-IMAGE — Place panels and letter balloons
 ## 1. Start

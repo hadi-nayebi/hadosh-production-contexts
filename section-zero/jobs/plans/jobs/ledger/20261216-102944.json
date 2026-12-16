@@ -1,0 +1,18 @@
+[
+ {
+  "job_id": "CLAIM-TestB-1027",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U14S2-ravi-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-IMAGE-U14S2-ravi-PROD by TestB-1027 before work",
+  "enqueued_at": 1797434919.7714236
+ }
+]
