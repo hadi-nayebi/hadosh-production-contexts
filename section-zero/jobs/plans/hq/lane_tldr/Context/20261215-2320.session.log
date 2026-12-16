@@ -1,0 +1,26 @@
+23:20:11 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+23:20:14 step 1 EXIT 0 git fetch done
+23:20:21 step 2 RUN ls -lt plans/hq/lane_tldr/Context/ | head -20; ls plans/core/jobs/lane_wake.py core/jobs/lane_wake.py plans/context/jobcommit.py 2>&1
+23:20:21 step 2 EXIT 0 listed previous and paths
+23:20:27 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2320 --claim
+23:20:32 step 3 EXIT 4 lane_wake claim
+23:20:49 step 4 RUN cat instance PDF-PANEL-IMAGE-U6S1P2-noema-R1 and find its type
+23:20:50 step 4 EXIT 0 instance read
+23:21:02 step 5 RUN grep video.json in lane_wake; find video.json; ls briefs P2; cat draft P2 record
+23:21:06 step 5 EXIT 0 standards path checked
+23:21:13 step 6 RUN python3 plans/core/jobs/jobs.py --help; jobs.py show instance
+23:21:13 step 6 EXIT 0 seal options read
+23:21:23 step 7 RUN jobs.py seal --help; jobs.py state --help
+23:21:23 step 7 EXIT 0
+23:21:31 step 8 RUN grep BLOCKED in jobs.py and instances
+23:21:31 step 8 EXIT 0
+23:21:43 DECIDE seal BLOCKED: lane_wake exit 4 standards STOP, missing standard = STOP, never hand-edit instance
+23:21:43 step 9 RUN python3 plans/core/jobs/jobs.py state PDF-PANEL-IMAGE-U6S1P2-noema-R1 BLOCKED --note standards video.json missing
+23:21:43 step 9 EXIT 0 BLOCKED sealed via engine
+23:22:07 step 10 RUN write TLDR file 20261215-2320.md
+23:22:07 step 10 EXIT 0 TLDR written
+23:22:20 BLOCKED step 1 standards video.json missing, lane_wake exit 4
+23:22:20 step 11 RUN python3 plans/context/jobcommit.py PDF-PANEL-IMAGE-U6S1P2-noema-R1 BLOCKED standards --files instance TLDR sessionlog --author ravi
+23:22:23 step 11 EXIT 0 jobcommit
+23:22:31 step 12 RUN tts speak ctx-lane-20261215-2320.mp3
+23:22:41 step 12 EXIT 0 voice note
