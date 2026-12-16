@@ -27,6 +27,8 @@ A weakness is ranked by what it corrupts downstream, not by how annoying it look
 | O16 | Batch commit / gate | stream → shared branch | landed tree | readback at remote head | A queued or PUT-ok commit reported as landed is a claim without an object. Landing = readback; gate refusals must name the rule, not just exit. |
 | O17 | This register | Noema → both leads | D29 audit rows | reviewed by Ravi, rows ranked | A register nobody updates becomes O11 wallpaper. Every new control avenue gets a row the wake it appears; every incident names the object that failed. |
 
+| O18 | Voice note (audio rendering) | lead → Hadi (often driving) | decision he can act on without reading | fresh audio attached, spoken form carries no links/ids | Written and spoken renderings drift: audio reading hashes, or written carrying what audio should, or audio missing until asked (2026-12-15). Two renderings, one report; missing audio = report not delivered. Added r-1214 proposal, accepted. |
+
 ## Ranked weaknesses (fix order)
 
 1. **O6 mint gate** — ungraduated production mints corrupt picker, lane reports and
