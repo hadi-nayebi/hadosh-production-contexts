@@ -1,0 +1,12 @@
+session_id: ctx-1042-4027785f55f8
+10:42:52 step 1 RUN ls lane dir; date; cat OPS-LANE-TLDR.md v11; cat 1040 TLDR
+10:42:52 step 1 EXIT 0 prev 1040 picked none, no resp yet (one wake); type v11 read
+10:42:55 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+10:42:59 step 2 EXIT 0 9559eaea6 PDF-PANEL-IMAGE-U11S4P10-noema-PROD SUBMITTED Execute-1031 seal + TLDR-1031
+10:43:02 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1042 --side ravi --claim
+10:43:10 step 3 EXIT 3 lane_wake output in scratch/ctx1042-wake.txt
+10:43:20 DECIDE exit 3 = picked none MINIMAL, stop, route queue-empty + review candidates to agent
+10:43:20 step 4 RUN write TLDR 20261216-1042.md; run OPS-LANE-TLDR deliverable-1 check
+10:43:20 step 4 EXIT 0 TLDR written, deliverable-1 check exit 0
+10:43:24 step 5 RUN python3 plans/context/jobcommit.py TLDR-1042 "Context 1042 picked none exit3" --files plans/hq/lane_tldr/Context/20261216-1042.md plans/hq/lane_tldr/Context/20261216-1042.session.log --author ravi
+10:43:28 step 5 EXIT 0 queued TLDR-1042

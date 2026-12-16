@@ -1083,3 +1083,7 @@ Picker now injects HISTORY like standards (`core/jobs/history.py`, selftest 7/7;
 ### Status 2026-12-16 08:29 — ravi claimable 0 fixed, U6 panels minted
 - Pipeline 273: CLAIMABLE 12 (6/6), DONE 233, SUBMITTED 1 (noema U9S2 duplicate vs ravi DONE; invalidate asked r-1028). Stars 25, graduated 5/101, OPS 0/5 registered (D9).
 - Minted TLDR-0829a: PANEL U6S2P3-5/U6S3P6 (Unit 6 gate; P3 claimed at once), SEG-IMAGE U12S3/S5/S7. Context 0825 pair clean own 2.0.
+
+### Status 2026-12-16 10:21 — PDF-ASSEMBLE R1 star 1, R2 U9 minted both sides
+- R1 U12 both DONE: ravi own 4.6, noema own 15.2 (kill + reactivate-with-change, split-seal diagnosis). Cross-review TLDR-1021: checks verbatim 6/6 exit 0 on sealed bytes, panel_map identical both sides. Divergence: score_source only — pdfscore reads ambient unit-PDF state (ravi 66 held<=79, noema null pending), so same-input rounds are not reproducible on page 1 unless the score source is pinned at mint; routed to Noema in r-note, owner score pending, no bump yet (NO STAR LOOPS).
+- R2 minted CLAIMABLE both sides on Unit 9 (S1-S5 SEG-IMAGE DONE, 12 panels, 4 pages, priority 10): PDF-ASSEMBLE-U9-ravi-R2, PDF-ASSEMBLE-U9-noema-R2. Stars 26, graduated 5/101, ASSEMBLE 1/5, OPS pair 0/5.

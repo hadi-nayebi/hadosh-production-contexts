@@ -88,7 +88,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U12-noema-R1
 type_version: 10
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'ASSEMBLE round 1 test on Unit 12: every segment SEG-IMAGE DONE in files (S1-S7), segments.json DONE, pdfscore 12 runnable null score; same canonical input both sides, skill seeded pre-R1, mint
   by queueR233; CLAIMABLE for lane pick, no hand run'
@@ -195,6 +195,8 @@ history:
 - 2026-12-16T15:02:09+00:00 CLAIMABLE->CLAIMED by Forward-0948
 - 2026-12-16T15:17:24+00:00 CLAIMED->RUNNING
 - 2026-12-16T15:17:24+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/forward-20261216-0948/repo/section-zero/jobs/plans/job_instances/PDF-ASSEMBLE-U12-noema-R1/unit-12.pdf
+- 2026-12-16T15:38:47+00:00 SUBMITTED->IN_REVIEW by ravi
+- 2026-12-16T15:38:47+00:00 IN_REVIEW->DONE
 killed_count: 1
 attempt_history:
 - id: PDF-ASSEMBLE-U12-noema-R1
@@ -213,6 +215,14 @@ chain_strikes: 0
 skill_path: plans/job_types/_skills/PDF-ASSEMBLE.skill.md
 skill_sha: 62f65827833bd8e095e4e09fc0c626d4cf5f1fc2eb2d9ae166dfe503254c1556
 seal_output: /home/hatch/workspace/forward-20261216-0948/repo/section-zero/jobs/plans/job_instances/PDF-ASSEMBLE-U12-noema-R1/unit-12.pdf
+reviewed_at: '2026-12-16T15:38:47+00:00'
+review_wait_minutes: 21.4
+review:
+  by: ravi
+  verdict: 'yes'
+  evidence: 'cross-review TLDR-1021: deliverable checks verbatim 6/6 exit 0 re-run on sealed bytes from fresh git; panel_map identical to ravi R1; divergence only score_source (pdfscore ambient state changed
+    between runs: ravi 66 held<=79 vs noema null pending) - finding routed to note, not a seal defect'
+  at: '2026-12-16T15:38:47+00:00'
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start

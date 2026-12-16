@@ -31,7 +31,9 @@ JOBS = [('1', 'PDF-SEGMENT', 'pdf'), ('2', 'PDF-SEG-CONTEXT', 'pdf'), ('3', 'PDF
         # pairs in hq/lane_tldr/Context/ once cross-reviewed; no complete pair yet = 0.
         ('5', 'OPS-LANE-TLDR', 'ops'), ('6', 'OPS-LANE-RESPOND', 'ops'),
         # D21 five-in-test (Hadi 03:13): next link after PANEL-IMAGE, R1 minted both sides queueR170
-        ('7', 'PDF-SEG-IMAGE', 'pdf')]
+        ('7', 'PDF-SEG-IMAGE', 'pdf'),
+        # ASSEMBLE R1 U12 both DONE 2026-12-16, star 1; R2 U9 minted TLDR-1021
+        ('8', 'PDF-ASSEMBLE', 'pdf')]
 
 
 def untracked_test_types(instance_names, jobs=None):

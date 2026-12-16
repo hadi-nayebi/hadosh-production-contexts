@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T12:55:48.860061+00:00",
+ "generated": "2026-12-16T15:43:44.459848+00:00",
  "jobs": [
   {
    "job": "1",
@@ -3574,11 +3574,13 @@
      "instance": "PDF-PANEL-IMAGE-U11S2P6-noema-PROD",
      "side": "noema",
      "version": "8",
-     "lifecycle": "BLOCKED",
-     "own_minutes": null,
-     "input_sha": "903f9070,70daf2f4,ae750cd9,3fbf8878",
-     "done": null,
-     "reviews": []
+     "lifecycle": "DONE",
+     "own_minutes": 9.2,
+     "input_sha": "903f9070,5724d9ed,dec891c4,a503a353",
+     "done": "2026-12-16T14:42:06+00:00",
+     "reviews": [
+      "ravi-tldr0952:yes"
+     ]
     },
     {
      "instance": "PDF-PANEL-IMAGE-U6S4P7-ravi-PROD",
@@ -3788,40 +3790,42 @@
      "instance": "PDF-PANEL-IMAGE-U11S3P7-noema-PROD",
      "side": "noema",
      "version": "8",
-     "lifecycle": "CLAIMABLE",
-     "own_minutes": null,
+     "lifecycle": "DONE",
+     "own_minutes": 10.2,
      "input_sha": "903f9070,8ef2dcd9,e85c3c1d,213ab0e6",
-     "done": null,
-     "reviews": []
+     "done": "2026-12-16T13:07:35+00:00",
+     "reviews": [
+      "ravi:yes"
+     ]
     },
     {
      "instance": "PDF-PANEL-IMAGE-U11S3P8-noema-PROD",
      "side": "noema",
      "version": "8",
-     "lifecycle": "CLAIMABLE",
-     "own_minutes": null,
+     "lifecycle": "SUBMITTED",
+     "own_minutes": 5.9,
      "input_sha": "903f9070,dce6f91e,8aa238dc,213ab0e6",
-     "done": null,
+     "done": "2026-12-16T15:27:59+00:00",
      "reviews": []
     },
     {
      "instance": "PDF-PANEL-IMAGE-U11S4P9-noema-PROD",
      "side": "noema",
      "version": "8",
-     "lifecycle": "CLAIMABLE",
-     "own_minutes": null,
+     "lifecycle": "SUBMITTED",
+     "own_minutes": 5.4,
      "input_sha": "903f9070,a77121b5,d088c30e,df758377",
-     "done": null,
+     "done": "2026-12-16T15:35:38+00:00",
      "reviews": []
     },
     {
      "instance": "PDF-PANEL-IMAGE-U11S4P10-noema-PROD",
      "side": "noema",
      "version": "8",
-     "lifecycle": "CLAIMABLE",
-     "own_minutes": null,
+     "lifecycle": "SUBMITTED",
+     "own_minutes": 4.4,
      "input_sha": "903f9070,85650761,e02f8f61,df758377",
-     "done": null,
+     "done": "2026-12-16T15:41:15+00:00",
      "reviews": []
     },
     {
@@ -3862,11 +3866,13 @@
      "instance": "PDF-PANEL-IMAGE-U10S2P7-ravi-PROD",
      "side": "ravi",
      "version": "8",
-     "lifecycle": "SUBMITTED",
+     "lifecycle": "DONE",
      "own_minutes": 2.4,
      "input_sha": "903f9070,10e9ef7b,8180c414,c3afb0ed",
      "done": "2026-12-16T12:30:22+00:00",
-     "reviews": []
+     "reviews": [
+      "noema-queueR219:yes"
+     ]
     },
     {
      "instance": "PDF-PANEL-IMAGE-U10S2P8-ravi-PROD",
@@ -3980,101 +3986,789 @@
      "instance": "PDF-PANEL-IMAGE-U12S3P7-ravi-PROD",
      "side": "ravi",
      "version": "8",
-     "lifecycle": "CLAIMED",
-     "own_minutes": null,
+     "lifecycle": "DONE",
+     "own_minutes": 2.6,
      "input_sha": "2e94a436,1b489749,36664589,502d896f",
-     "done": null,
-     "reviews": []
+     "done": "2026-12-16T13:09:39+00:00",
+     "reviews": [
+      "noema-queueR222:yes"
+     ]
     },
     {
      "instance": "PDF-PANEL-IMAGE-U12S3P8-ravi-PROD",
      "side": "ravi",
      "version": "8",
-     "lifecycle": "CLAIMED",
-     "own_minutes": null,
+     "lifecycle": "DONE",
+     "own_minutes": 1.7,
      "input_sha": "2e94a436,6d53e97b,fd495789,502d896f",
-     "done": null,
-     "reviews": []
+     "done": "2026-12-16T12:52:30+00:00",
+     "reviews": [
+      "Production-agent:yes"
+     ]
     },
     {
      "instance": "PDF-PANEL-IMAGE-U12S3P9-ravi-PROD",
      "side": "ravi",
      "version": "8",
-     "lifecycle": "CLAIMABLE",
-     "own_minutes": null,
+     "lifecycle": "DONE",
+     "own_minutes": 1.9,
      "input_sha": "2e94a436,72598cf5,60f2a9ff,502d896f",
-     "done": null,
-     "reviews": []
+     "done": "2026-12-16T12:53:32+00:00",
+     "reviews": [
+      "Production-agent:yes"
+     ]
     },
     {
      "instance": "PDF-PANEL-IMAGE-U12S4P10-ravi-PROD",
      "side": "ravi",
      "version": "8",
-     "lifecycle": "CLAIMABLE",
-     "own_minutes": null,
+     "lifecycle": "DONE",
+     "own_minutes": 1.9,
      "input_sha": "2e94a436,eac87d65,7a69e4e1,0a53b860",
-     "done": null,
-     "reviews": []
+     "done": "2026-12-16T12:56:02+00:00",
+     "reviews": [
+      "noema-queueR220:yes"
+     ]
     },
     {
      "instance": "PDF-PANEL-IMAGE-U12S5P11-ravi-PROD",
      "side": "ravi",
      "version": "8",
-     "lifecycle": "CLAIMABLE",
-     "own_minutes": null,
+     "lifecycle": "DONE",
+     "own_minutes": 2.7,
      "input_sha": "2e94a436,871ae61c,90b24357,52fa5ab6",
-     "done": null,
-     "reviews": []
+     "done": "2026-12-16T13:12:11+00:00",
+     "reviews": [
+      "noema-queueR223:yes"
+     ]
     },
     {
      "instance": "PDF-PANEL-IMAGE-U12S5P12-ravi-PROD",
      "side": "ravi",
      "version": "8",
-     "lifecycle": "CLAIMABLE",
-     "own_minutes": null,
+     "lifecycle": "DONE",
+     "own_minutes": 4.4,
      "input_sha": "2e94a436,7b384fb8,211a12d7,52fa5ab6",
-     "done": null,
-     "reviews": []
+     "done": "2026-12-16T13:00:04+00:00",
+     "reviews": [
+      "Production-agent:yes"
+     ]
     },
     {
      "instance": "PDF-PANEL-IMAGE-U12S6P13-ravi-PROD",
      "side": "ravi",
      "version": "8",
-     "lifecycle": "CLAIMABLE",
-     "own_minutes": null,
+     "lifecycle": "DONE",
+     "own_minutes": 2.6,
      "input_sha": "2e94a436,25396de6,674cbf20,89ba7ddd",
-     "done": null,
-     "reviews": []
+     "done": "2026-12-16T13:03:26+00:00",
+     "reviews": [
+      "noema-queueR221:yes"
+     ]
     },
     {
      "instance": "PDF-PANEL-IMAGE-U12S6P14-ravi-PROD",
      "side": "ravi",
      "version": "8",
-     "lifecycle": "CLAIMABLE",
-     "own_minutes": null,
+     "lifecycle": "DONE",
+     "own_minutes": 3.3,
      "input_sha": "2e94a436,fedc2d92,0f0f5bc9,89ba7ddd",
-     "done": null,
-     "reviews": []
+     "done": "2026-12-16T13:06:18+00:00",
+     "reviews": [
+      "Production-agent:yes"
+     ]
     },
     {
      "instance": "PDF-PANEL-IMAGE-U12S7P15-ravi-PROD",
      "side": "ravi",
      "version": "8",
-     "lifecycle": "CLAIMABLE",
-     "own_minutes": null,
+     "lifecycle": "DONE",
+     "own_minutes": 2.7,
      "input_sha": "2e94a436,3fe46a3e,937f34d4,52ad516a",
-     "done": null,
-     "reviews": []
+     "done": "2026-12-16T13:06:24+00:00",
+     "reviews": [
+      "noema-queueR221:yes"
+     ]
     },
     {
      "instance": "PDF-PANEL-IMAGE-U12S7P16-ravi-PROD",
      "side": "ravi",
      "version": "8",
+     "lifecycle": "DONE",
+     "own_minutes": 3.0,
+     "input_sha": "2e94a436,52685279,f184cb16,52ad516a",
+     "done": "2026-12-16T13:12:30+00:00",
+     "reviews": [
+      "Production-agent:yes"
+     ]
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U9S5P12-noema-PROD",
+     "side": "noema",
+     "version": "8",
+     "lifecycle": "DONE",
+     "own_minutes": 6.2,
+     "input_sha": "2e94a436,99f4f5bb,44541acc,f20eade4",
+     "done": "2026-12-16T13:44:12+00:00",
+     "reviews": [
+      "ravi-tldr0855:yes"
+     ]
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U6S2P3-ravi-PROD",
+     "side": "ravi",
+     "version": "8",
+     "lifecycle": "DONE",
+     "own_minutes": 1.6,
+     "input_sha": "2e94a436,37b87300,ea508a9c,7f88b8f0",
+     "done": "2026-12-16T13:34:04+00:00",
+     "reviews": [
+      "noema-queueR230:yes"
+     ]
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U6S2P4-ravi-PROD",
+     "side": "ravi",
+     "version": "8",
+     "lifecycle": "DONE",
+     "own_minutes": 2.3,
+     "input_sha": "2e94a436,45c28774,ea3afd20,7f88b8f0",
+     "done": "2026-12-16T13:35:36+00:00",
+     "reviews": [
+      "Production-agent:yes"
+     ]
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U6S2P5-ravi-PROD",
+     "side": "ravi",
+     "version": "8",
+     "lifecycle": "DONE",
+     "own_minutes": 1.4,
+     "input_sha": "2e94a436,978d44f5,d52ad1f0,7f88b8f0",
+     "done": "2026-12-16T13:34:54+00:00",
+     "reviews": [
+      "Production-agent:yes"
+     ]
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U6S3P6-ravi-PROD",
+     "side": "ravi",
+     "version": "8",
+     "lifecycle": "DONE",
+     "own_minutes": 1.6,
+     "input_sha": "2e94a436,4904f9e6,7b6cb74b,4c581853",
+     "done": "2026-12-16T13:37:25+00:00",
+     "reviews": [
+      "Production-agent:yes"
+     ]
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U8S4P7-ravi-PROD",
+     "side": "ravi",
+     "version": "8",
+     "lifecycle": "DONE",
+     "own_minutes": 1.9,
+     "input_sha": "2e94a436,ad07d305,84a37718,ccb2605c",
+     "done": "2026-12-16T13:41:13+00:00",
+     "reviews": [
+      "noema-queueR232:yes"
+     ]
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U8S4P8-ravi-PROD",
+     "side": "ravi",
+     "version": "8",
+     "lifecycle": "DONE",
+     "own_minutes": 2.8,
+     "input_sha": "903f9070,f51e1ad3,94f2a785,c7f203b0",
+     "done": "2026-12-16T14:22:43+00:00",
+     "reviews": [
+      "noema-queueR244:yes"
+     ]
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U8S4P9-ravi-PROD",
+     "side": "ravi",
+     "version": "8",
+     "lifecycle": "DONE",
+     "own_minutes": 1.8,
+     "input_sha": "2e94a436,6a8602e1,ce09e7dc,ccb2605c",
+     "done": "2026-12-16T13:43:13+00:00",
+     "reviews": [
+      "Production-agent:yes"
+     ]
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U8S5P10-ravi-PROD",
+     "side": "ravi",
+     "version": "8",
+     "lifecycle": "DONE",
+     "own_minutes": 2.6,
+     "input_sha": "2e94a436,916b13e2,2ef511cd,7f210155",
+     "done": "2026-12-16T13:52:02+00:00",
+     "reviews": [
+      "Production-agent:yes"
+     ]
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U11S5P12-noema-PROD",
+     "side": "noema",
+     "version": "8",
      "lifecycle": "CLAIMABLE",
      "own_minutes": null,
-     "input_sha": "2e94a436,52685279,f184cb16,52ad516a",
+     "input_sha": "903f9070,b5a726d3,27aaa55a,e6939877",
      "done": null,
      "reviews": []
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U11S5P13-noema-PROD",
+     "side": "noema",
+     "version": "8",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "903f9070,52e857ce,2d9c8c54,e6939877",
+     "done": null,
+     "reviews": []
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U11S6P14-noema-PROD",
+     "side": "noema",
+     "version": "8",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "903f9070,8abd7952,6bc48bf4,000fc5b5",
+     "done": null,
+     "reviews": []
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U8S6P11-ravi-PROD",
+     "side": "ravi",
+     "version": "8",
+     "lifecycle": "DONE",
+     "own_minutes": 1.6,
+     "input_sha": "903f9070,1a5d8cb5,3453c470,e3bb7e96",
+     "done": "2026-12-16T13:47:25+00:00",
+     "reviews": [
+      "Production-agent:yes"
+     ]
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U8S6P12-ravi-PROD",
+     "side": "ravi",
+     "version": "8",
+     "lifecycle": "DONE",
+     "own_minutes": 1.9,
+     "input_sha": "903f9070,e0ebafb7,e42a3f1f,e3bb7e96",
+     "done": "2026-12-16T13:48:30+00:00",
+     "reviews": [
+      "noema-queueR234:yes"
+     ]
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U8S6P13-ravi-PROD",
+     "side": "ravi",
+     "version": "8",
+     "lifecycle": "DONE",
+     "own_minutes": 2.4,
+     "input_sha": "903f9070,51d7a8ed,355a5377,e3bb7e96",
+     "done": "2026-12-16T13:51:19+00:00",
+     "reviews": [
+      "noema-queueR234:yes"
+     ]
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U8S6P14-ravi-PROD",
+     "side": "ravi",
+     "version": "8",
+     "lifecycle": "DONE",
+     "own_minutes": 3.0,
+     "input_sha": "903f9070,b02f7a4e,39835fae,e3bb7e96",
+     "done": "2026-12-16T13:54:19+00:00",
+     "reviews": [
+      "noema-queueR236:yes"
+     ]
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U8S6P15-ravi-PROD",
+     "side": "ravi",
+     "version": "8",
+     "lifecycle": "DONE",
+     "own_minutes": 2.5,
+     "input_sha": "903f9070,f907914d,ebd7cdd2,e3bb7e96",
+     "done": "2026-12-16T13:56:56+00:00",
+     "reviews": [
+      "noema-queueR237:yes"
+     ]
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U10S3P11-ravi-PROD",
+     "side": "ravi",
+     "version": "8",
+     "lifecycle": "DONE",
+     "own_minutes": 2.5,
+     "input_sha": "903f9070,dc5cf306,659d10b5,b036be0d",
+     "done": "2026-12-16T14:10:21+00:00",
+     "reviews": [
+      "Production-agent:yes"
+     ]
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U10S3P12-ravi-PROD",
+     "side": "ravi",
+     "version": "8",
+     "lifecycle": "DONE",
+     "own_minutes": 2.4,
+     "input_sha": "903f9070,45241467,be81872e,b036be0d",
+     "done": "2026-12-16T14:12:27+00:00",
+     "reviews": [
+      "Production-agent:yes"
+     ]
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U10S3P13-ravi-PROD",
+     "side": "ravi",
+     "version": "8",
+     "lifecycle": "DONE",
+     "own_minutes": 2.4,
+     "input_sha": "903f9070,5919a121,1b79ce3a,b036be0d",
+     "done": "2026-12-16T14:16:25+00:00",
+     "reviews": [
+      "noema-queueR242:yes"
+     ]
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U10S3P14-ravi-PROD",
+     "side": "ravi",
+     "version": "8",
+     "lifecycle": "DONE",
+     "own_minutes": 2.9,
+     "input_sha": "903f9070,6beae44a,74f41aee,b036be0d",
+     "done": "2026-12-16T14:18:05+00:00",
+     "reviews": [
+      "Production-agent:yes"
+     ]
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U10S3P15-ravi-PROD",
+     "side": "ravi",
+     "version": "8",
+     "lifecycle": "DONE",
+     "own_minutes": 2.3,
+     "input_sha": "903f9070,9d99427d,ca8eaa99,4249b9c2",
+     "done": "2026-12-16T14:32:56+00:00",
+     "reviews": [
+      "Production-agent:yes"
+     ]
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U10S4P16-ravi-PROD",
+     "side": "ravi",
+     "version": "8",
+     "lifecycle": "DONE",
+     "own_minutes": 2.9,
+     "input_sha": "903f9070,cc27039c,47aab862,04ebd00f",
+     "done": "2026-12-16T14:28:44+00:00",
+     "reviews": [
+      "noema-queueR245:yes"
+     ]
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U10S4P17-ravi-PROD",
+     "side": "ravi",
+     "version": "8",
+     "lifecycle": "DONE",
+     "own_minutes": 2.2,
+     "input_sha": "903f9070,75b5faba,b1d810a8,04ebd00f",
+     "done": "2026-12-16T14:33:08+00:00",
+     "reviews": [
+      "Production-agent:yes"
+     ]
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U10S4P18-ravi-PROD",
+     "side": "ravi",
+     "version": "8",
+     "lifecycle": "DONE",
+     "own_minutes": 1.9,
+     "input_sha": "903f9070,40145afd,b1595614,04ebd00f",
+     "done": "2026-12-16T14:33:10+00:00",
+     "reviews": [
+      "Production-agent:yes"
+     ]
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U10S5P19-ravi-PROD",
+     "side": "ravi",
+     "version": "8",
+     "lifecycle": "DONE",
+     "own_minutes": 1.9,
+     "input_sha": "903f9070,c9e3bf7d,c6e6444d,5d41e4c6",
+     "done": "2026-12-16T14:37:38+00:00",
+     "reviews": [
+      "Production-agent:yes"
+     ]
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U10S5P20-ravi-PROD",
+     "side": "ravi",
+     "version": "8",
+     "lifecycle": "DONE",
+     "own_minutes": 1.9,
+     "input_sha": "903f9070,3cee8ba2,940f6ca2,5d41e4c6",
+     "done": "2026-12-16T14:37:42+00:00",
+     "reviews": [
+      "Production-agent:yes"
+     ]
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U10S5P21-ravi-PROD",
+     "side": "ravi",
+     "version": "8",
+     "lifecycle": "DONE",
+     "own_minutes": 1.9,
+     "input_sha": "903f9070,2455d748,e99a4420,5d41e4c6",
+     "done": "2026-12-16T14:37:53+00:00",
+     "reviews": [
+      "Production-agent:yes"
+     ]
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U10S5P22-ravi-PROD",
+     "side": "ravi",
+     "version": "8",
+     "lifecycle": "DONE",
+     "own_minutes": 1.9,
+     "input_sha": "903f9070,84a40c4a,680009a7,5d41e4c6",
+     "done": "2026-12-16T14:41:40+00:00",
+     "reviews": [
+      "noema-queueR247:yes"
+     ]
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U10S6P23-ravi-PROD",
+     "side": "ravi",
+     "version": "8",
+     "lifecycle": "DONE",
+     "own_minutes": 1.6,
+     "input_sha": "903f9070,cdaf1aee,dd685557,d5570524",
+     "done": "2026-12-16T14:41:40+00:00",
+     "reviews": [
+      "Production-agent:yes"
+     ]
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U10S6P24-ravi-PROD",
+     "side": "ravi",
+     "version": "8",
+     "lifecycle": "DONE",
+     "own_minutes": 1.7,
+     "input_sha": "903f9070,569f3aa8,24fd9753,d5570524",
+     "done": "2026-12-16T14:42:12+00:00",
+     "reviews": [
+      "Production-agent:yes"
+     ]
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U10S6P25-ravi-PROD",
+     "side": "ravi",
+     "version": "8",
+     "lifecycle": "DONE",
+     "own_minutes": 1.6,
+     "input_sha": "903f9070,c7fcf938,37a43dd2,d5570524",
+     "done": "2026-12-16T14:45:17+00:00",
+     "reviews": [
+      "Production-agent:yes"
+     ]
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U13S1P1-noema-PROD",
+     "side": "noema",
+     "version": "8",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "903f9070,642a998e,1b19b09e,5cb49fcc",
+     "done": null,
+     "reviews": []
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U13S1P2-noema-PROD",
+     "side": "noema",
+     "version": "8",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "903f9070,5a4469a5,f8a14347,5cb49fcc",
+     "done": null,
+     "reviews": []
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U13S1P3-noema-PROD",
+     "side": "noema",
+     "version": "8",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "903f9070,49e893b6,12566791,5cb49fcc",
+     "done": null,
+     "reviews": []
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U13S2P4-noema-PROD",
+     "side": "noema",
+     "version": "8",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "903f9070,1516b261,8a7c6d18,012d5a22",
+     "done": null,
+     "reviews": []
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U13S2P5-noema-PROD",
+     "side": "noema",
+     "version": "8",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "903f9070,f910315d,bf431b83,012d5a22",
+     "done": null,
+     "reviews": []
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U13S3P6-noema-PROD",
+     "side": "noema",
+     "version": "8",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "903f9070,7c960946,8243e544,7b81208c",
+     "done": null,
+     "reviews": []
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U13S3P7-noema-PROD",
+     "side": "noema",
+     "version": "8",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "903f9070,1607885f,4f4a6fa3,7b81208c",
+     "done": null,
+     "reviews": []
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U13S3P8-noema-PROD",
+     "side": "noema",
+     "version": "8",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "903f9070,ae53d7e4,550679af,7b81208c",
+     "done": null,
+     "reviews": []
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U13S4P10-noema-PROD",
+     "side": "noema",
+     "version": "8",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "903f9070,1f385ac2,fc191123,f6ed2ca0",
+     "done": null,
+     "reviews": []
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U13S4P9-noema-PROD",
+     "side": "noema",
+     "version": "8",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "903f9070,f32e72d0,59a6c147,f6ed2ca0",
+     "done": null,
+     "reviews": []
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U13S6P13-noema-PROD",
+     "side": "noema",
+     "version": "8",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "903f9070,c22e9d0d,4cc79404,85c58e35",
+     "done": null,
+     "reviews": []
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U13S6P14-noema-PROD",
+     "side": "noema",
+     "version": "8",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "903f9070,afcefbed,ca6326a8,85c58e35",
+     "done": null,
+     "reviews": []
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U13S7P15-noema-PROD",
+     "side": "noema",
+     "version": "8",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "903f9070,d612c8f4,7fad4453,1d3e3a21",
+     "done": null,
+     "reviews": []
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U13S7P16-noema-PROD",
+     "side": "noema",
+     "version": "8",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "903f9070,514d8730,22a7a195,1d3e3a21",
+     "done": null,
+     "reviews": []
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U13S8P17-noema-PROD",
+     "side": "noema",
+     "version": "8",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "903f9070,c8ef42bc,0aeac21b,60be78ad",
+     "done": null,
+     "reviews": []
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U13S5P11-noema-PROD",
+     "side": "noema",
+     "version": "8",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "903f9070,20ebedc6,420922d2,8c9119b4",
+     "done": null,
+     "reviews": []
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U13S5P12-noema-PROD",
+     "side": "noema",
+     "version": "8",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "903f9070,7577b9ca,37a858eb,8c9119b4",
+     "done": null,
+     "reviews": []
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U14S1P1-ravi-PROD",
+     "side": "ravi",
+     "version": "8",
+     "lifecycle": "DONE",
+     "own_minutes": 1.4,
+     "input_sha": "2e285a0f,cd1e29a6,9385ab13,e244b47e",
+     "done": "2026-12-16T14:50:01+00:00",
+     "reviews": [
+      "Production-agent:yes"
+     ]
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U14S1P2-ravi-PROD",
+     "side": "ravi",
+     "version": "8",
+     "lifecycle": "DONE",
+     "own_minutes": 1.4,
+     "input_sha": "2e285a0f,68066490,b025df2b,e244b47e",
+     "done": "2026-12-16T14:50:18+00:00",
+     "reviews": [
+      "Production-agent:yes"
+     ]
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U14S1P3-ravi-PROD",
+     "side": "ravi",
+     "version": "8",
+     "lifecycle": "DONE",
+     "own_minutes": 1.3,
+     "input_sha": "2e285a0f,75aeab38,7de648c2,e244b47e",
+     "done": "2026-12-16T14:51:36+00:00",
+     "reviews": [
+      "Production-agent:yes"
+     ]
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U14S1P4-ravi-PROD",
+     "side": "ravi",
+     "version": "8",
+     "lifecycle": "DONE",
+     "own_minutes": 1.4,
+     "input_sha": "2e285a0f,5c4de9b6,39f4802c,e244b47e",
+     "done": "2026-12-16T14:53:38+00:00",
+     "reviews": [
+      "Production-agent:yes"
+     ]
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U14S2P5-ravi-PROD",
+     "side": "ravi",
+     "version": "8",
+     "lifecycle": "DONE",
+     "own_minutes": 1.4,
+     "input_sha": "2e285a0f,c25a7b37,d1deb7bb,e1060c1f",
+     "done": "2026-12-16T14:54:11+00:00",
+     "reviews": [
+      "Production-agent:yes"
+     ]
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U14S3P6-ravi-PROD",
+     "side": "ravi",
+     "version": "8",
+     "lifecycle": "DONE",
+     "own_minutes": 1.5,
+     "input_sha": "2e285a0f,65e3c1e1,683928f8,a74299d1",
+     "done": "2026-12-16T14:54:58+00:00",
+     "reviews": [
+      "Production-agent:yes"
+     ]
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U14S3P7-ravi-PROD",
+     "side": "ravi",
+     "version": "8",
+     "lifecycle": "DONE",
+     "own_minutes": 1.5,
+     "input_sha": "2e285a0f,f04c0ff0,8cb7a596,a74299d1",
+     "done": "2026-12-16T14:56:55+00:00",
+     "reviews": [
+      "noema-queueR250:yes"
+     ]
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U14S3P8-ravi-PROD",
+     "side": "ravi",
+     "version": "8",
+     "lifecycle": "DONE",
+     "own_minutes": 2.1,
+     "input_sha": "2e285a0f,6a604017,697ab3b2,a74299d1",
+     "done": "2026-12-16T14:58:51+00:00",
+     "reviews": [
+      "Production-agent:yes"
+     ]
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U14S4P10-ravi-PROD",
+     "side": "ravi",
+     "version": "8",
+     "lifecycle": "DONE",
+     "own_minutes": 2.5,
+     "input_sha": "2e285a0f,66d667f0,b451fc63,aaee99ef",
+     "done": "2026-12-16T15:02:34+00:00",
+     "reviews": [
+      "noema-queueR250:yes"
+     ]
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U14S4P9-ravi-PROD",
+     "side": "ravi",
+     "version": "8",
+     "lifecycle": "DONE",
+     "own_minutes": 2.0,
+     "input_sha": "2e285a0f,1194cd5c,8420d841,aaee99ef",
+     "done": "2026-12-16T14:58:52+00:00",
+     "reviews": [
+      "noema-queueR250:yes"
+     ]
     }
    ],
    "rounds": [
@@ -4351,6 +5045,14 @@
      "end": "2026-12-16T12:28:33+00:00"
     },
     {
+     "ravi": "PDF-PANEL-IMAGE-U10S2P7-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U11S2P5-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T13:04:42+00:00"
+    },
+    {
      "ravi": "PDF-PANEL-IMAGE-U10S2P8-ravi-PROD",
      "noema": "PDF-PANEL-IMAGE-U11S2P5-noema-PROD",
      "result": "failed",
@@ -4421,6 +5123,414 @@
      "same_input": false,
      "same_version": true,
      "end": "2026-12-16T12:49:48+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U12S3P8-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U11S2P5-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T12:54:40+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U12S3P9-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U11S2P5-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T12:54:40+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U12S4P10-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U11S2P5-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T13:07:41+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U12S5P12-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U11S2P5-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T13:02:37+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U12S6P13-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U11S2P5-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T13:11:02+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U12S6P14-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U11S2P5-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T13:08:24+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U12S7P15-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U11S2P5-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T13:11:02+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U12S7P15-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U11S3P7-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T13:18:09+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U12S3P7-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U11S3P7-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T13:18:09+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U12S5P11-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U11S3P7-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T13:18:09+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U12S7P16-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U11S3P7-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T13:18:09+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U6S2P3-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U11S3P7-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T13:37:57+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U6S2P5-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U11S3P7-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T13:37:32+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U6S2P4-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U11S3P7-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T13:37:31+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U6S3P6-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U11S3P7-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T13:37:32+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U8S4P7-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U11S3P7-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T13:45:29+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U8S4P9-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U11S3P7-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T13:44:28+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U8S4P9-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U9S5P12-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T13:57:20+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U8S6P11-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U9S5P12-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T13:57:20+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U8S6P12-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U9S5P12-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T13:57:20+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U8S6P13-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U9S5P12-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T13:57:20+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U8S5P10-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U9S5P12-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T13:57:20+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U8S6P14-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U9S5P12-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T14:00:55+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U8S6P15-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U9S5P12-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T14:03:32+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U10S3P11-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U9S5P12-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T14:12:50+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U10S3P12-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U9S5P12-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T14:12:51+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U10S3P13-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U9S5P12-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T14:21:00+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U10S3P14-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U9S5P12-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T14:18:52+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U8S4P8-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U9S5P12-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T14:30:05+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U10S4P16-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U9S5P12-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T14:34:20+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U10S3P15-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U9S5P12-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T14:35:10+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U10S4P17-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U9S5P12-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T14:35:11+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U10S4P18-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U9S5P12-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T14:35:10+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U10S5P19-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U9S5P12-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T14:39:38+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U10S5P20-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U9S5P12-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T14:39:38+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U10S5P21-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U9S5P12-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T14:39:38+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U10S5P22-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U9S5P12-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T14:46:57+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U10S6P23-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U9S5P12-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T14:43:54+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U10S6P23-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U11S2P6-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T14:54:22+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U10S6P24-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U11S2P6-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T14:54:22+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U10S6P25-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U11S2P6-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T14:54:22+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U14S1P1-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U11S2P6-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T14:54:22+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U14S1P2-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U11S2P6-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T14:54:22+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U14S1P3-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U11S2P6-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T14:54:22+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U14S1P4-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U11S2P6-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T14:55:41+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U14S2P5-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U11S2P6-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T14:55:41+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U14S3P6-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U11S2P6-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T14:55:41+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U14S3P7-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U11S2P6-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T15:03:27+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U14S3P8-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U11S2P6-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T15:01:28+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U14S4P9-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U11S2P6-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T15:03:27+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U14S4P10-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U11S2P6-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T15:05:53+00:00"
     }
    ],
    "stars": [
@@ -4939,6 +6049,298 @@
      "reviews": [
       "noema-queueR215:yes"
      ]
+    },
+    {
+     "instance": "PDF-SEG-IMAGE-U9S2-noema-PROD",
+     "side": "noema",
+     "version": "11",
+     "lifecycle": "INVALIDATED",
+     "own_minutes": 5.3,
+     "input_sha": "903f9070,c0e02195,8143683a,75bfd3c5,f2f87cbb,02c24b14",
+     "done": "2026-12-16T13:25:58+00:00",
+     "reviews": []
+    },
+    {
+     "instance": "PDF-SEG-IMAGE-U9S3-noema-PROD",
+     "side": "noema",
+     "version": "11",
+     "lifecycle": "INVALIDATED",
+     "own_minutes": null,
+     "input_sha": "903f9070,c0e02195,ed9de253,6a46edd2,3651a593",
+     "done": null,
+     "reviews": []
+    },
+    {
+     "instance": "PDF-SEG-IMAGE-U9S4-noema-PROD",
+     "side": "noema",
+     "version": "11",
+     "lifecycle": "INVALIDATED",
+     "own_minutes": null,
+     "input_sha": "903f9070,c0e02195,08230e3b,74a08d70,572414a9",
+     "done": null,
+     "reviews": []
+    },
+    {
+     "instance": "PDF-SEG-IMAGE-U8S2-ravi-PROD",
+     "side": "ravi",
+     "version": "11",
+     "lifecycle": "DONE",
+     "own_minutes": 1.4,
+     "input_sha": "903f9070,f120a07a,2d9e768e,21787259",
+     "done": "2026-12-16T13:21:46+00:00",
+     "reviews": [
+      "noema-queueR226:yes"
+     ]
+    },
+    {
+     "instance": "PDF-SEG-IMAGE-U9S2-ravi-PROD",
+     "side": "ravi",
+     "version": "11",
+     "lifecycle": "DONE",
+     "own_minutes": 1.6,
+     "input_sha": "903f9070,c0e02195,8143683a,75bfd3c5,f2f87cbb,02c24b14",
+     "done": "2026-12-16T13:14:26+00:00",
+     "reviews": [
+      "Production-agent:yes"
+     ]
+    },
+    {
+     "instance": "PDF-SEG-IMAGE-U9S3-ravi-PROD",
+     "side": "ravi",
+     "version": "11",
+     "lifecycle": "DONE",
+     "own_minutes": 1.2,
+     "input_sha": "903f9070,c0e02195,ed9de253,6a46edd2,3651a593",
+     "done": "2026-12-16T13:25:12+00:00",
+     "reviews": [
+      "noema-queueR227:yes"
+     ]
+    },
+    {
+     "instance": "PDF-SEG-IMAGE-U9S4-ravi-PROD",
+     "side": "ravi",
+     "version": "11",
+     "lifecycle": "DONE",
+     "own_minutes": 1.2,
+     "input_sha": "903f9070,c0e02195,08230e3b,74a08d70,572414a9",
+     "done": "2026-12-16T13:25:18+00:00",
+     "reviews": [
+      "Production-agent:yes"
+     ]
+    },
+    {
+     "instance": "PDF-SEG-IMAGE-U6S4-ravi-PROD",
+     "side": "ravi",
+     "version": "11",
+     "lifecycle": "DONE",
+     "own_minutes": 2.0,
+     "input_sha": "903f9070,63f7522f,dec38076,7df3c250,91b9480a,e6d23be8,8a069b93",
+     "done": "2026-12-16T13:28:01+00:00",
+     "reviews": [
+      "noema-queueR228:yes"
+     ]
+    },
+    {
+     "instance": "PDF-SEG-IMAGE-U10S2-ravi-PROD",
+     "side": "ravi",
+     "version": "11",
+     "lifecycle": "DONE",
+     "own_minutes": 2.2,
+     "input_sha": "903f9070,42c28f33,705af88b,bbbdc1e8,1b1b8df3,a77bf6b8,e95edf4c,c3afb0ed",
+     "done": "2026-12-16T13:17:16+00:00",
+     "reviews": [
+      "Production-agent:yes"
+     ]
+    },
+    {
+     "instance": "PDF-SEG-IMAGE-U12S1-ravi-PROD",
+     "side": "ravi",
+     "version": "11",
+     "lifecycle": "DONE",
+     "own_minutes": 1.3,
+     "input_sha": "903f9070,f3992f44,d59e141d,ab2d8348,12726e8c,14bb8485",
+     "done": "2026-12-16T13:16:53+00:00",
+     "reviews": [
+      "Production-agent:yes"
+     ]
+    },
+    {
+     "instance": "PDF-SEG-IMAGE-U12S2-ravi-PROD",
+     "side": "ravi",
+     "version": "11",
+     "lifecycle": "DONE",
+     "own_minutes": 1.4,
+     "input_sha": "903f9070,f3992f44,7ae3c1b8,a7e63d31,2b7a7d1a,f962b260",
+     "done": "2026-12-16T13:17:54+00:00",
+     "reviews": [
+      "Production-agent:yes"
+     ]
+    },
+    {
+     "instance": "PDF-SEG-IMAGE-U12S4-ravi-PROD",
+     "side": "ravi",
+     "version": "11",
+     "lifecycle": "DONE",
+     "own_minutes": 0.9,
+     "input_sha": "903f9070,f3992f44,7e71df91,74c5506e",
+     "done": "2026-12-16T13:19:55+00:00",
+     "reviews": [
+      "noema-queueR225:yes"
+     ]
+    },
+    {
+     "instance": "PDF-SEG-IMAGE-U12S6-ravi-PROD",
+     "side": "ravi",
+     "version": "11",
+     "lifecycle": "DONE",
+     "own_minutes": 1.6,
+     "input_sha": "903f9070,f3992f44,6fecc786,9e0b41e0,8ae94bb4",
+     "done": "2026-12-16T13:20:47+00:00",
+     "reviews": [
+      "Production-agent:yes"
+     ]
+    },
+    {
+     "instance": "PDF-SEG-IMAGE-U8S3-ravi-PROD",
+     "side": "ravi",
+     "version": "11",
+     "lifecycle": "DONE",
+     "own_minutes": 1.6,
+     "input_sha": "903f9070,f120a07a,9a364ed3,0e993f8e,343d995f,f3356717",
+     "done": "2026-12-16T13:24:12+00:00",
+     "reviews": [
+      "Production-agent:yes"
+     ]
+    },
+    {
+     "instance": "PDF-SEG-IMAGE-U10S1-ravi-PROD",
+     "side": "ravi",
+     "version": "11",
+     "lifecycle": "DONE",
+     "own_minutes": 1.5,
+     "input_sha": "903f9070,42c28f33,141b8bc3,d516101b,fdfde5f9,d4533356,798bc1c4,2198009f",
+     "done": "2026-12-16T13:28:11+00:00",
+     "reviews": [
+      "noema-queueR228:yes"
+     ]
+    },
+    {
+     "instance": "PDF-SEG-IMAGE-U12S3-ravi-PROD",
+     "side": "ravi",
+     "version": "11",
+     "lifecycle": "DONE",
+     "own_minutes": 1.1,
+     "input_sha": "903f9070,f3992f44,bb6b2f03,4c46e848,dfb0c882,b0aad823",
+     "done": "2026-12-16T13:37:42+00:00",
+     "reviews": [
+      "Production-agent:yes"
+     ]
+    },
+    {
+     "instance": "PDF-SEG-IMAGE-U12S5-ravi-PROD",
+     "side": "ravi",
+     "version": "11",
+     "lifecycle": "DONE",
+     "own_minutes": 1.2,
+     "input_sha": "903f9070,f3992f44,d56c7e2f,02be38d3,6f56ad0d",
+     "done": "2026-12-16T13:39:08+00:00",
+     "reviews": [
+      "Production-agent:yes"
+     ]
+    },
+    {
+     "instance": "PDF-SEG-IMAGE-U12S7-ravi-PROD",
+     "side": "ravi",
+     "version": "11",
+     "lifecycle": "DONE",
+     "own_minutes": 0.7,
+     "input_sha": "903f9070,f3992f44,027f21df,2ee9840c,d960a7e5",
+     "done": "2026-12-16T13:39:39+00:00",
+     "reviews": [
+      "Production-agent:yes"
+     ]
+    },
+    {
+     "instance": "PDF-SEG-IMAGE-U6S2-ravi-PROD",
+     "side": "ravi",
+     "version": "11",
+     "lifecycle": "DONE",
+     "own_minutes": 1.4,
+     "input_sha": "903f9070,63f7522f,2760e10a,1e8e6e3c,1cb8b228,48c8b7f8",
+     "done": "2026-12-16T13:43:57+00:00",
+     "reviews": [
+      "Production-agent:yes"
+     ]
+    },
+    {
+     "instance": "PDF-SEG-IMAGE-U6S3-ravi-PROD",
+     "side": "ravi",
+     "version": "11",
+     "lifecycle": "DONE",
+     "own_minutes": 1.4,
+     "input_sha": "903f9070,63f7522f,9d6638e2,7d4d5ff2",
+     "done": "2026-12-16T13:46:30+00:00",
+     "reviews": [
+      "Production-agent:yes"
+     ]
+    },
+    {
+     "instance": "PDF-SEG-IMAGE-U9S5-ravi-PROD",
+     "side": "ravi",
+     "version": "11",
+     "lifecycle": "DONE",
+     "own_minutes": 2.6,
+     "input_sha": "903f9070,c0e02195,29009d50,479c20e4",
+     "done": "2026-12-16T14:04:46+00:00",
+     "reviews": [
+      "noema-queueR239:yes"
+     ]
+    },
+    {
+     "instance": "PDF-SEG-IMAGE-U14S1-ravi-PROD",
+     "side": "ravi",
+     "version": "11",
+     "lifecycle": "SUBMITTED",
+     "own_minutes": 8.3,
+     "input_sha": "903f9070,c7f202d1,7e42b872,b91427e6,0453df7f,056722fd,6a7a996e",
+     "done": "2026-12-16T15:35:32+00:00",
+     "reviews": []
+    },
+    {
+     "instance": "PDF-SEG-IMAGE-U14S2-ravi-PROD",
+     "side": "ravi",
+     "version": "11",
+     "lifecycle": "DONE",
+     "own_minutes": 4.8,
+     "input_sha": "903f9070,c7f202d1,bdddfd79,47d6cdfc",
+     "done": "2026-12-16T15:33:26+00:00",
+     "reviews": [
+      "noema-queueR258:yes"
+     ]
+    },
+    {
+     "instance": "PDF-SEG-IMAGE-U14S3-ravi-PROD",
+     "side": "ravi",
+     "version": "11",
+     "lifecycle": "DONE",
+     "own_minutes": 2.2,
+     "input_sha": "903f9070,c7f202d1,4dcdbc62,ac2969c2,6cacbd58,938149d9",
+     "done": "2026-12-16T15:10:52+00:00",
+     "reviews": [
+      "Production-agent:yes"
+     ]
+    },
+    {
+     "instance": "PDF-SEG-IMAGE-U14S4-ravi-PROD",
+     "side": "ravi",
+     "version": "11",
+     "lifecycle": "DONE",
+     "own_minutes": 6.3,
+     "input_sha": "903f9070,c7f202d1,29467cec,bed92dda,3c3f62c3",
+     "done": "2026-12-16T15:20:47+00:00",
+     "reviews": [
+      "noema-queueR255:yes"
+     ]
     }
    ],
    "rounds": [
@@ -5181,6 +6583,42 @@
      "2026-12-16T10:03:01+00:00"
     ]
    ]
+  },
+  {
+   "job": "8",
+   "type": "PDF-ASSEMBLE",
+   "first_mint": "2026-12-16T13:51:18+00:00",
+   "runs": [
+    {
+     "instance": "PDF-ASSEMBLE-U12-noema-R1",
+     "side": "noema",
+     "version": "10",
+     "lifecycle": "SUBMITTED",
+     "own_minutes": 15.2,
+     "input_sha": "903f9070,58dbcc31,374d870a,253d78a4,86202867,1fa7bbc6,52fc77e5,5d70bd6b,1d02cb89",
+     "done": "2026-12-16T15:17:24+00:00",
+     "reviews": []
+    },
+    {
+     "instance": "PDF-ASSEMBLE-U12-ravi-R1",
+     "side": "ravi",
+     "version": "10",
+     "lifecycle": "DONE",
+     "own_minutes": 4.6,
+     "input_sha": "903f9070,58dbcc31,374d870a,253d78a4,86202867,1fa7bbc6,52fc77e5,5d70bd6b,1d02cb89",
+     "done": "2026-12-16T13:59:41+00:00",
+     "reviews": [
+      "noema-queueR238:yes"
+     ]
+    }
+   ],
+   "rounds": [],
+   "stars": [],
+   "confirmation": false,
+   "graduated": false,
+   "current_version": 10,
+   "versions_since_last_star": [],
+   "review_files": []
   }
  ],
  "totals": {
@@ -5188,37 +6626,37 @@
   "graduated": 5,
   "total_jobs": 101,
   "remaining_stars": 480,
-  "runs_total": 245,
-  "runs_untimed": 42,
-  "failed_rounds": 86,
-  "worker_min_total": 299.1,
+  "runs_total": 331,
+  "runs_untimed": 49,
+  "failed_rounds": 138,
+  "worker_min_total": 516.1,
   "peak_concurrent_runs": 4,
-  "worker_min_per_star": 11.96,
-  "runs_per_star": 9.8,
+  "worker_min_per_star": 20.64,
+  "runs_per_star": 13.24,
   "fix_versions_per_star": 0.76,
   "wall_min_per_star_mean": 55.6,
   "projection": {
    "shown": true,
    "window_start": "2026-12-16T01:07:30+00:00",
-   "rate_low": 2.09,
+   "rate_low": 1.71,
    "rate_mid": 2.13,
    "rate_high": 2.13,
-   "hours_low_rate": 229.5,
+   "hours_low_rate": 280.4,
    "hours_mid_rate": 225.3,
    "hours_high_rate": 225.3,
    "ceiling_rate_3_open": 3.11,
    "hours_ceiling": 154.3,
-   "busy_run_min": 212.7
+   "busy_run_min": 350.4
   },
   "capacity": {
    "max_concurrent_workers_model": 12,
    "peak_concurrent_runs_measured": 4,
-   "load1": 2.39,
+   "load1": 3.38,
    "cpus": 4,
-   "load_ratio": 0.6,
-   "under_ceiling": true
+   "load_ratio": 0.84,
+   "under_ceiling": false
   }
  },
- "git_ref": "a38b715e6",
+ "git_ref": "9559eaea6",
  "untracked_test_types": []
 }

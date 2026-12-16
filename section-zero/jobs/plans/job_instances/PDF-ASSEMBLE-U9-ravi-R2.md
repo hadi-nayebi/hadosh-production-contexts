@@ -89,7 +89,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U9-ravi-R2
 type_version: 10
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'ASSEMBLE round 2 test on Unit 9: every segment SEG-IMAGE DONE in files (S1-S5), segments.json DONE, pdfscore 9 runnable; same canonical input both sides, skill pinned, mint by TLDR-1021 after
   R1 star 1 (ravi DONE 4.6 own-min, noema DONE 15.2 own-min incl kill/reactivate); CLAIMABLE for lane pick, no hand run'
@@ -146,8 +146,8 @@ redo_of: ''
 deadline: ''
 claimed_by: TestB-1042
 claimed_at: '2026-12-16T15:43:01+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T15:44:20+00:00'
+own_minutes: 1.3
 attempts: 0
 writer: Ravi
 reviewer_writer: Noema
@@ -178,9 +178,12 @@ history:
 - 2026-12-16T15:42:38+00:00 PLANNED->PENDING minted
 - 2026-12-16T15:42:49+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T15:43:01+00:00 CLAIMABLE->CLAIMED by TestB-1042
+- 2026-12-16T15:44:20+00:00 CLAIMED->RUNNING
+- 2026-12-16T15:44:20+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-ASSEMBLE-U9-ravi-R2/unit-09.pdf
 kill_at: '2026-12-16T16:03:01+00:00'
 skill_path: plans/job_types/_skills/PDF-ASSEMBLE.skill.md
 skill_sha: 62f65827833bd8e095e4e09fc0c626d4cf5f1fc2eb2d9ae166dfe503254c1556
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-ASSEMBLE-U9-ravi-R2/unit-09.pdf
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start

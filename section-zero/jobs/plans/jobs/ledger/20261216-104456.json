@@ -1,0 +1,94 @@
+[
+ {
+  "job_id": "TLDR-1042",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1042-resp.md",
+   "hq/lane_tldr/Context/20261216-1042-resp.session.log",
+   "hq/lane_tldr/Context/20261216-1042.md",
+   "hq/lane_tldr/Context/20261216-1042.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 50,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "end/done: Context 1042 picked none exit3"
+  ],
+  "stage": "end",
+  "status": "done",
+  "what": "Context lane response 1042 picked none",
+  "enqueued_at": 1797435808.585348
+ },
+ {
+  "job_id": "TLDR-1021a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U12-noema-R1.md",
+   "job_instances/PDF-ASSEMBLE-U9-noema-R2.md",
+   "job_instances/PDF-ASSEMBLE-U9-noema-R2/panel_map.json",
+   "job_instances/PDF-ASSEMBLE-U9-ravi-R2.md",
+   "job_instances/PDF-ASSEMBLE-U9-ravi-R2/panel_map.json",
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json",
+   "job_types/_plan_jobs/star_ledger.py",
+   "plan/first-run-campaign-draft.md"
+  ],
+  "deletes": [],
+  "lines_added": 1874,
+  "lines_removed": 106,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSEMBLE R1 star 1: stamp noema R1 DONE (6/6 checks, panel_map identical), mint R2 U9 both sides CLAIMABLE, star_ledger JOBS += PDF-ASSEMBLE, campaign+pipeline",
+  "enqueued_at": 1797435832.5366495
+ },
+ {
+  "job_id": "TLDR-1021b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1044.lock",
+   "hq/inbox_ravi/r-1044.md"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-1044 to Noema: ASSEMBLE star 1, R2 U9 both sides, score_source divergence finding, n-2148..2150 answered",
+  "enqueued_at": 1797435856.4430983
+ },
+ {
+  "job_id": "SYNC-MERGE-1044",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1044",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261216-1042__testb__1042.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 16 drifted text files"
+ }
+]
