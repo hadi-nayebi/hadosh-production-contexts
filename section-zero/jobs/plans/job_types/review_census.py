@@ -19,7 +19,9 @@ A file in `_reviews/` whose name carries a delimited `attack` or `probe`
 token (e.g. `REVIEW-CHECK-GATE-noema-attack-1213.md`) is a gate
 attack/probe note, not a canonical `<TYPE>-<ravi|noema>-r<N>.md` review:
 it is listed separately as non-canonical and never counted or refused on.
-Any other unparseable name (e.g. `X-ONE-noema-rX.md`, a canonical-looking
+A named owner note (`<TYPE>-<ravi|noema>-resp-<word>.md`, e.g. resp-legib)
+and a run cross-review note (`...-crossreview-<word>.md`) are likewise
+non-canonical: listed, never counted, never refused on. Any other unparseable name (e.g. `X-ONE-noema-rX.md`, a canonical-looking
 name with a broken round) is still an error: silently ignoring it would
 hide a review that was meant to count.
 """
@@ -33,7 +35,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 REVIEW_RE = re.compile(r"^(.+)-(ravi|noema)-r(\d+)\.md$")
 RESP_RE = re.compile(r"^.+-(ravi|noema)-resp\d+\.md$")  # owner responses, not reviews (dispute_state.py owns them)
-NONCANONICAL_RE = re.compile(r"(?:^|-)(?:attack|probe)(?:-|$)")
+NONCANONICAL_RE = re.compile(r"(?:^|-)(?:attack|probe|crossreview)(?:-|$)")
+RESP_WORD_RE = re.compile(r"^.+-(ravi|noema)-resp-[a-z]+\.md$")  # named owner note, not resp<N> (dispute_state.py owns resp<N>)
 ASSIGNMENT_RE = re.compile(
     r"^\|\s*\d+\s*\|\s*([A-Z0-9]+(?:-[A-Z0-9]+)+)\s*\|\s*([a-z]+)\s*\|",
     re.M,
@@ -54,6 +57,9 @@ def latest_reviews(root):
         if path.name == "README.md":
             continue
         if RESP_RE.match(path.name):
+            continue
+        if RESP_WORD_RE.match(path.name):
+            noncanonical.append(path.name)
             continue
         match = REVIEW_RE.match(path.name)
         if not match:
@@ -202,6 +208,8 @@ def selftest():
             "attack\n", encoding="utf-8"
         )
         (root / "_reviews" / "X-ONE-ravi-probe-1.md").write_text("probe\n", encoding="utf-8")
+        (root / "_reviews" / "X-ONE-ravi-resp-legib.md").write_text("note\n", encoding="utf-8")
+        (root / "_reviews" / "X-ONE-ravi-crossreview-job3.md").write_text("note\n", encoding="utf-8")
 
         seen = []
 
@@ -218,7 +226,8 @@ def selftest():
             seen == [("X-ONE-noema-r2.md", "asset/X-ONE.md")],
             census["shadow_files"] == ["assets/X-ONE.md", "reviews/X-ONE.md"],
             census["noncanonical_files"]
-            == ["REVIEW-CHECK-GATE-noema-attack-1213.md", "X-ONE-ravi-probe-1.md"],
+            == ["REVIEW-CHECK-GATE-noema-attack-1213.md", "X-ONE-ravi-crossreview-job3.md",
+                "X-ONE-ravi-probe-1.md", "X-ONE-ravi-resp-legib.md"],
         ]
 
         # Planted malformed canonical-looking name (broken round): still
