@@ -1,0 +1,8 @@
+session_id: prod-worker-20261216-1744-174412a1
+17:45:28 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+17:45:30 step 1 EXIT 0 fresh fetch done
+17:45:45 step 2 RUN mkdir -p ~/workspace/scratch && cd ~/workspace/section-zero/polish && python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1744 --side ravi --run-kind production --claim > ~/workspace/scratch/prod-1744-lane-wake.out 2>&1
+17:46:30 step 2 EXIT 3 lane_wake claim output in ~/workspace/scratch/prod-1744-lane-wake.out
+17:46:31 DECIDE picked none exit 3, MINIMAL TLDR, no claim
+17:47:21 step 3 RUN cd ~/workspace/section-zero/polish && python3 plans/context/jobcommit.py TLDR-P1744 "Production 1744 picked none exit3" --files plans/hq/lane_tldr/Production/20261216-1744.md plans/hq/lane_tldr/Production/20261216-1744.session.log --author ravi
+17:47:24 step 3 EXIT 0 jobcommit queued TLDR-P1744
