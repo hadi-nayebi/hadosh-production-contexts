@@ -1,0 +1,16 @@
+session_id: worker-TestB-1045-8768412b
+10:45:23 step 1 RUN ls plans/hq/lane_tldr/TestB/ + date (stamp 1045)
+10:45:23 step 1 EXIT 0 prev TLDR 1042 present, no 1042-resp yet (one wake, not >1)
+10:45:32 step 2 RUN cat 20261216-1042.md + session log + OPS-LANE-TLDR type v11
+10:45:32 step 2 EXIT 0 type v11 read; stamps handoff-free; picked-none none/none rule noted
+10:45:41 step 3 RUN git fetch fresh muse/sz-jobs + check prev 1042 resp
+10:45:43 step 3 EXIT 128 fetch RPC curl92 failed; prev 1042-resp now present
+10:45:48 step 4 RUN git fetch retry fresh muse/sz-jobs
+10:45:51 step 4 EXIT 0 fresh FETCH_HEAD 5075914b21b5
+10:45:55 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1045 --side ravi --claim
+10:46:03 step 5 EXIT 3 NONE claimable; killed none, unlocked 0, running own none, blocked own none
+10:46:03 DECIDE picked none MINIMAL; stamps none/none per OPS-LANE-TLDR v9+; no instance to run or seal
+10:46:16 step 6 RUN OPS-LANE-TLDR v11 deliverable-1 check substituted report_file=plans/hq/lane_tldr/TestB/20261216-1045.md
+10:46:16 step 6 EXIT 1 first extraction parse failed (front-matter split on --- inside deliverables); reran line-based extraction, check1 exit 0 at 10:46:25
+10:46:29 step 7 RUN python3 plans/context/jobcommit.py TLDR-B1045 "TestB 1045 picked none lane_wake exit 3" --files plans/hq/lane_tldr/TestB/20261216-1045.md plans/hq/lane_tldr/TestB/20261216-1045.session.log --author ravi
+10:46:30 step 7 EXIT 0 jobcommit TLDR-B1045 queued (2 files, depth 1)
