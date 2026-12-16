@@ -8,6 +8,24 @@ implement. Drafted queueR59 2026-12-15 from multi-day-plan-outline-draft.md
 accepted set is roughly 80% of need, 20% is framing not a cap/target; gap
 types added during planning write -> cross-review -> accept, none to fill room.
 
+## First-run testing status (2026-12-15 20:27 wake2021, supersedes census below)
+- Stage changed 19:49: one job at a time, both leads' workers run the
+  same job on the same input, cross-review, both pass = proven.
+  Progress = jobs proven / 98. Job 1 PDF-SEGMENT PROVEN (both DONE in
+  git; Ravi 1.1 min, Noema 0.2 seal-only, neither a clean rate sample,
+  estimate 9 stays). Job 2 PDF-SEG-CONTEXT packs written both sides,
+  held for owner resp on r7 problems (unit spelling unpinned, U6 vs
+  unit-06 both seal) before claim/seal; proposed v8 pin + checker gate.
+- Catalog census moves under edge audits (manifesto 20:00 filed 13
+  problems on Noema types); recompute at head before quoting. The
+  98/98 line below is the queueR59 snapshot, not current.
+- After every proven job: explainer infographic + <=5 min audio for
+  Hadi (20:20), two perspectives side by side — abstraction (type
+  slots/edges/standards/checks) paired with objective (instance fill
+  + output) (20:25); Noema second opinion before Hadi sees it (20:22).
+  Job-1 PNG exists; audio + Noema opinion pending. Explainer time is
+  a per-proven-job cost the schedule must carry (measure on job 1).
+
 ## Where we are (recomputed queueR59, head 3c79fef4)
 - Catalog: 98 assigned types, accept 98 / change 0 / stale 0 at current
   versions (Noema 52/52, Ravi 46/46). Groups: asset 26, json 26, pdf 13,

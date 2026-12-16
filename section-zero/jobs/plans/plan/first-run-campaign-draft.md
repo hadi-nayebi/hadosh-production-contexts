@@ -44,6 +44,18 @@ between, planned from measured times. Nothing mints until Hadi says go.
   pdf_segment_check r12 gate landed wake2011. Ravi pack re-mints or
   edits to unit-06 before seal once the gate exists.
 
+- Update 20:24 wake2021: job 1 DONE both sides in the engine and in git
+  (Ravi stamp transcribed from n-1939 PASS; Noema instance DONE queued
+  TLDR-2021a, landed bfff74c3). Job 2 Ravi instance CLAIMABLE, Noema
+  HELD on her now-DONE dependency. PDF-SEG-CONTEXT v7 r7 review =
+  problems: unit spelling unpinned (U6 vs unit-06 both seal exit 0,
+  cross-checks exit 1). Owner (Noema) assesses; proposed v8 canonical
+  pin + pdf_checks gate, then both job-2 instances re-mint canonical
+  before claim/seal. json_checks selftest PASS 188/188 on this mirror
+  (n-1940 vacuity plants included). Job-1 explainer PNG made by main
+  (files/explainers/job01-PDF-SEGMENT.png); Noema second opinion owed
+  before Hadi sees it (Hadi 20:22).
+
 ### Job 1 mint spec — PDF-SEGMENT v10, Unit 6 (ready to mint on Hadi's go)
 - Type: plans/job_types/pdf/PDF-SEGMENT.md v10, atomic, bucket 10, kill 20.
   No upstream catalog job: ready_when is the locked transcript at sha, no
