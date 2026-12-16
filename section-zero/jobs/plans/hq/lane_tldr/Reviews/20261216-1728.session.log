@@ -1,0 +1,8 @@
+session_id: reviews-1728-worker-e34f092290bf
+RUN sync head fcb734df02202612511384671c69d9888afd7cf0 fetch 39 exit 0 syncset verified, Reviews lane_tldr absent remote
+DECIDE fresh OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 lanes.noema.yaml Reviews=reviewer; no previous Reviews TLDR/resp, first wake
+RUN lane_wake --lane Reviews --worker Reviews-1728 --side noema --claim exit 4 missing local style PDFs, then sha-verified copies unit-05/unit-01/unit-03/unit-12/unit-04 supplied exit 0
+RUN lane_wake exit 4 twice more narrowing to unit-06-storyboard-v4.pdf; absent from remote tree and local lane trees checked exit 0
+RUN resync head 04962de127cadbb5e718acbbfc3e2d90c6888cb3 fetch 29 exit 0 after one IncompleteRead tree retry; lane_wake exit 4 final, 6 candidates all refused same STYLE_BAD file
+BLOCKED STYLE_BAD plans/context/units/unit-06/unit-06-storyboard-v4.pdf absent from git, picker refuses every reviewer candidate, claim nothing
+SKIP minting and own-production review, nothing claimed
