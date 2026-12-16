@@ -1,0 +1,57 @@
+[
+ {
+  "job_id": "TLDR-P0823",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-IMAGE-U9S4-ravi-PROD-submit.md",
+   "hq/lane_tldr/Production/20261216-0823.md",
+   "hq/lane_tldr/Production/20261216-0823.session.log",
+   "job_instances/PDF-SEG-IMAGE-U9S4-ravi-PROD.md",
+   "job_instances/PDF-SEG-IMAGE-U9S4-ravi-PROD/pages.json"
+  ],
+  "deletes": [],
+  "lines_added": 159,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0823 PDF-SEG-IMAGE-U9S4-ravi-PROD SUBMITTED",
+  "enqueued_at": 1797427557.1568182
+ },
+ {
+  "job_id": "TLDR-0821",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0821-resp.md",
+   "hq/lane_tldr/Context/20261216-0821-resp.session.log",
+   "job_instances/PDF-SEG-IMAGE-U8S3-ravi-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0821 accept",
+  "enqueued_at": 1797427561.3159194
+ },
+ {
+  "job_id": "TLDR-0826",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0823-resp.md",
+   "hq/lane_tldr/TestB/20261216-0823-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0823 U9 pages",
+  "enqueued_at": 1797427580.040042
+ }
+]

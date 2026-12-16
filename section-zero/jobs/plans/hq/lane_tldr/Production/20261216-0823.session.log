@@ -1,0 +1,60 @@
+session_id: prod-0823-9b537348
+08:23:52 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+08:23:55 step 1 EXIT 0 ce31665c7 queueR225: stamp SEG-IMAGE U12S4 DONE, verify U12S2/U10S2, n-2122 answering r-1025
+08:24:02 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0823 --side ravi --run-kind production --claim
+08:24:08 step 2 EXIT 0 Checker refusal fix once, second FAILED cause. Kill at 20 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R d
+08:24:15 step 3 RUN cat plans/job_instances/PDF-SEG-IMAGE-U9S4-ravi-PROD.md; echo ===DRAFT===; cat plans/job_instances/PDF-SEG-DRAFT-U9S4-ravi-PROD/draft.json; echo ===HISTORY===; for f in plans/job_instances/PDF-SEG-IMAGE-U8S2-ravi-PROD.md plans/job_instances/PDF-SEG-IMAGE-U12S6-ravi-PROD.md plans/hq/lane_tldr/TestB/20261216-0815.md plans/hq/lane_tldr/TestB/20261216-0819-resp.md plans/hq/lane_tldr/TestB/20261216-0819.md plans/job_types/_later/PDF-SEG-IMAGE.md; do echo ---$f; head -c 2000 "$f"; echo; done
+08:24:15 step 3 EXIT 0   mechanical gate.
+08:24:22 step 4 RUN cat plans/job_instances/PDF-SEG-IMAGE-U12S4-ravi-PROD/pages.json; echo ===PROV===; cat plans/job_instances/PDF-PANEL-IMAGE-U9S4P10-ravi-PROD/P10.provenance.txt; echo ---; cat plans/job_instances/PDF-PANEL-IMAGE-U9S4P11-ravi-PROD/P11.provenance.txt; echo ===NOTE===; cat plans/hq/inbox_ravi/PDF-SEG-IMAGE-U12S4-ravi-PROD-submit.md
+08:24:22 step 4 EXIT 0 result: pages.json placed P10 on one page (ppp 4), 2 lettered balloons bold attention/Attention Is All You Need words unchanged, axis_labels [] for P10, silent_panel_ids [], panel_
+08:24:46 DECIDE bold chatbots / keep the meaning / 2017 Google paper / translation; axis [] both; silent []
+08:24:46 step 5 RUN python3 - <<PY
+import json,hashlib,pathlib
+dr=json.load(open("plans/job_instances/PDF-SEG-DRAFT-U9S4-ravi-PROD/draft.json"))
+imgs=["plans/job_instances/PDF-PANEL-IMAGE-U9S4P10-ravi-PROD/P10.png","plans/job_instances/PDF-PANEL-IMAGE-U9S4P11-ravi-PROD/P11.png"]
+provs=["plans/job_instances/PDF-PANEL-IMAGE-U9S4P10-ravi-PROD/P10.provenance.txt","plans/job_instances/PDF-PANEL-IMAGE-U9S4P11-ravi-PROD/P11.provenance.txt"]
+bold={("P10","Most people first met language models as chatbots."):"Most people first met language models as **chatbots**.",("P10","keep the meaning, change the language."):"**keep the meaning**, change the language.",("P11","the 2017 Google paper behind today's language models"):"the **2017 Google paper** behind today's language models",("P11","was first tested on translation."):"was first tested on **translation**."}
+pi=[]
+for p,im,pv in zip(dr["panels"],imgs,provs):
+ pi.append({"panel_id":p["panel_id"],"image_file":im,"provenance_file":pv,"prompt_sha":hashlib.sha256(open(p["prompt_file"],"rb").read()).hexdigest(),"image_sha":hashlib.sha256(open(im,"rb").read()).hexdigest()})
+pages={"segment":"S4","panel_ids":["P10","P11"],"panel_count":2,"panel_images":pi,"silent_panel_ids":[],"pages":[{"panel_ids":["P10","P11"],"balloons":[{"panel_id":b["panel_id"],"lettering":bold[(b["panel_id"],b["text"])]} for p in dr["panels"] for b in p["balloons"]],"axis_labels":[{"panel_id":p["panel_id"],"labels":p.get("axis_labels") or []} for p in dr["panels"]]}]}
+out=pathlib.Path("plans/job_instances/PDF-SEG-IMAGE-U9S4-ravi-PROD/pages.json"); out.parent.mkdir(parents=True,exist_ok=True); out.write_text(json.dumps(pages,indent=2)+"\n")
+pathlib.Path("plans/hq/inbox_ravi/PDF-SEG-IMAGE-U9S4-ravi-PROD-submit.md").write_text("instance: PDF-SEG-IMAGE-U9S4-ravi-PROD\nresult: pages.json placed P10,P11 on one page (ppp 4), 4 lettered balloons bold chatbots/keep the meaning/2017 Google paper/translation words unchanged, axis_labels [] for P10,P11, silent_panel_ids [], panel_images prompt_sha/image_sha bound to draft prompts, image bytes and provenance\n")
+print(out.read_text())
+PY
+08:24:46 step 5 EXIT 0 }
+08:24:53 step 6 RUN python3 - <<PY
+import yaml,subprocess,sys
+t=open("plans/job_instances/PDF-SEG-IMAGE-U9S4-ravi-PROD.md").read(); fm=yaml.safe_load(t.split("---",2)[1])
+ok=0
+for d in fm["deliverables"]:
+ p=subprocess.run(d["check"],shell=True); print(d["kind"],p.returncode); ok+=p.returncode==0
+print(f"instance checks {ok}/{len(fm[chr(100)+chr(101)+chr(108)+chr(105)+chr(118)+chr(101)+chr(114)+chr(97)+chr(98)+chr(108)+chr(101)+chr(115)])}")
+sys.exit(0 if ok==len(fm["deliverables"]) else 1)
+PY
+08:24:57 step 6 EXIT 0 instance checks 4/4
+08:25:18 step 7 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U9S4-ravi-PROD --output plans/job_instances/PDF-SEG-IMAGE-U9S4-ravi-PROD/pages.json && grep -E "^(lifecycle|claimed_by|done_at|own_minutes):" plans/job_instances/PDF-SEG-IMAGE-U9S4-ravi-PROD.md && date "+%H:%M %Y-%m-%dT%H:%M:%S%z"
+08:25:18 step 7 EXIT 0 08:25 2026-12-16T08:25:18-0500
+08:25:35 step 8 RUN python3 - <<PY
+import yaml,subprocess,sys
+t=open("plans/job_types/ops/OPS-LANE-TLDR.md").read(); fm=yaml.safe_load(t.split("---",2)[1])
+ok=0
+for d in fm["deliverables"]:
+ cmd=d["check"].replace("<report_file>","plans/hq/lane_tldr/Production/20261216-0823.md").replace("<lane>","Production")
+ p=subprocess.run(cmd,shell=True); print(d["kind"],p.returncode); ok+=p.returncode==0
+print(f"ops checks {ok}/2"); sys.exit(0 if ok==2 else 1)
+PY
+08:25:35 step 8 EXIT 1                                          ^
+08:25:45 step 9 RUN python3 - <<PY
+import json,subprocess,sys
+line=[l for l in open("plans/job_types/ops/OPS-LANE-TLDR.md") if l.startswith("deliverables:")][0]
+ds=json.loads(line.split(":",1)[1].strip())
+ok=0
+for d in ds:
+ cmd=d["check"].replace("<report_file>","plans/hq/lane_tldr/Production/20261216-0823.md").replace("<lane>","Production")
+ p=subprocess.run(cmd,shell=True); print(d["kind"],p.returncode); ok+=p.returncode==0
+print(f"ops checks {ok}/2"); sys.exit(0 if ok==2 else 1)
+PY
+08:25:45 step 9 EXIT 0 ops checks 2/2
+08:25:56 step 10 RUN python3 plans/context/jobcommit.py TLDR-P0823 "Production 0823 PDF-SEG-IMAGE-U9S4-ravi-PROD SUBMITTED" --files plans/job_instances/PDF-SEG-IMAGE-U9S4-ravi-PROD.md plans/job_instances/PDF-SEG-IMAGE-U9S4-ravi-PROD/pages.json plans/hq/inbox_ravi/PDF-SEG-IMAGE-U9S4-ravi-PROD-submit.md plans/hq/lane_tldr/Production/20261216-0823.md plans/hq/lane_tldr/Production/20261216-0823.session.log --author ravi
+08:25:57 step 10 EXIT 0 2026-12-16 08:25:57 QUEUED TLDR-P0823 catalog/done (rowless): Production 0823 PDF-SEG-IMAGE-U9S4-ravi-PROD SUBMITTED (5 files, depth 1)

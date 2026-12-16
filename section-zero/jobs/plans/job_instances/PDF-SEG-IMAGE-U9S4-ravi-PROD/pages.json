@@ -1,0 +1,61 @@
+{
+  "segment": "S4",
+  "panel_ids": [
+    "P10",
+    "P11"
+  ],
+  "panel_count": 2,
+  "panel_images": [
+    {
+      "panel_id": "P10",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U9S4P10-ravi-PROD/P10.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U9S4P10-ravi-PROD/P10.provenance.txt",
+      "prompt_sha": "3235f6ee7f3a668b483465cc1f634c51776bde3767686ded50e3139d7f9156ff",
+      "image_sha": "605028b6e92ff6fe6214f1bf1dae1567fb74eb98143f0a70380653b9e5e8dbdd"
+    },
+    {
+      "panel_id": "P11",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U9S4P11-ravi-PROD/P11.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U9S4P11-ravi-PROD/P11.provenance.txt",
+      "prompt_sha": "d7ff3ed90d77ddf0bc69264355d60e6b6f82c79fcf457911aae97f5aba441b36",
+      "image_sha": "bafab0b4b75f251e861d2d8a2d3f2b3ce87445035974b02db23afbfe2ad7fc67"
+    }
+  ],
+  "silent_panel_ids": [],
+  "pages": [
+    {
+      "panel_ids": [
+        "P10",
+        "P11"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P10",
+          "lettering": "Most people first met language models as **chatbots**."
+        },
+        {
+          "panel_id": "P10",
+          "lettering": "**keep the meaning**, change the language."
+        },
+        {
+          "panel_id": "P11",
+          "lettering": "the **2017 Google paper** behind today's language models"
+        },
+        {
+          "panel_id": "P11",
+          "lettering": "was first tested on **translation**."
+        }
+      ],
+      "axis_labels": [
+        {
+          "panel_id": "P10",
+          "labels": []
+        },
+        {
+          "panel_id": "P11",
+          "labels": []
+        }
+      ]
+    }
+  ]
+}
