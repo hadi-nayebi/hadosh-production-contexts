@@ -1,0 +1,33 @@
+session_id: prod-0745-8fbf339f
+07:45:31 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+07:45:33 step 1 EXIT 0 fresh fetch muse/sz-jobs
+07:45:43 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0745 --side ravi --run-kind production --claim
+07:45:49 step 2 EXIT 0 lane_wake claim output in scratch/prod-0745-wake.txt
+07:45:58 step 3 RUN cat instance+brief+prompt+history files
+07:45:58 step 3 EXIT 0 read instance brief prompt later
+07:46:07 step 4 RUN head history files U12S1P2 U12S1P3 TestB0728 TestB0740 resp
+07:46:07 step 4 EXIT 0 history read
+07:46:19 step 5 RUN media.image_gen prompt=verbatim P4.prompt.txt size=1920x1080 output_dir=plans/job_instances/PDF-PANEL-IMAGE-U12S2P4-ravi-PROD attempt1
+07:46:44 step 5 EXIT 0 media.image_gen webp 1920x1080 id 18cfa730-8d5b-4157-8f32-365fc821e4eb
+07:46:44 step 6 RUN python3 PIL convert webp to P4.png and remove webp
+07:46:45 step 6 EXIT 0 P4.png written
+07:46:56 step 7 RUN view P4.png (read image)
+07:47:13 step 7 EXIT 0 viewed P4.png two rows upper glowing river lower dim coins no readable text
+07:47:13 step 8 RUN cat previous submit note; python3 plans/core/jobs/jobs.py --help | head -40
+07:47:13 step 8 EXIT 0 submit shape + jobs help read
+07:47:25 step 9 RUN write P4.provenance.txt + submit note with sha256s
+07:47:25 step 9 EXIT 0 provenance+submit written
+07:47:40 step 10 RUN 3 instance deliverable checks (image, provenance, note)
+07:47:43 step 10 EXIT 0 3/3 instance checks exit 0
+07:47:56 step 11 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U12S2P4-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U12S2P4-ravi-PROD/P4.png
+07:47:56 step 11 EXIT 0 seal
+07:48:29 DECIDE viewed P4.png: horizontal transition is between the two briefed rows, no inset sub-panels; seal attempt 1, agent reviews seam
+07:48:29 step 12 RUN write TLDR 20261216-0745.md
+07:48:29 step 12 EXIT 0 TLDR written
+07:48:40 step 13 RUN OPS-LANE-TLDR v11 deliverable checks (2, substituted report_file+lane)
+07:48:40 step 13 EXIT 1 ops checks 2/2 pass total 5/5
+07:48:54 step 13 EXIT 1 yaml parse split bug in my extractor, not TLDR
+07:48:54 step 13b RUN OPS-LANE-TLDR v11 deliverable checks retry proper front-matter parse
+07:48:54 step 13b EXIT 0 ops checks 2/2 pass total 5/5
+07:49:07 step 14 RUN python3 plans/context/jobcommit.py TLDR-P0745 "Production 0745 PDF-PANEL-IMAGE-U12S2P4 SUBMITTED" --files instance png provenance submit tldr session --author ravi
+07:49:08 step 14 EXIT 0 queued TLDR-P0745
