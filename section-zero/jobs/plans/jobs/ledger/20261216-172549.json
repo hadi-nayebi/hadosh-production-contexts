@@ -1,0 +1,45 @@
+[
+ {
+  "job_id": "TLDR-1723",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1723-resp.md",
+   "hq/lane_tldr/Context/20261216-1723-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1723",
+  "enqueued_at": 1797459886.8596404
+ },
+ {
+  "job_id": "TLDR-1725s",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1227.lock",
+   "hq/inbox_ravi/r-1227.md",
+   "job_instances/ASSET-PLAN-U1-noema-R11.md",
+   "job_instances/ASSET-PLAN-U1-noema-R16.md",
+   "job_instances/ASSET-PLAN-U1-noema-R20.md",
+   "job_instances/ASSET-PLAN-U2-noema-R12.md",
+   "job_instances/ASSET-PLAN-U3-noema-R13.md",
+   "job_instances/ASSET-PLAN-U3-noema-R18.md",
+   "job_instances/ASSET-PLAN-U4-noema-R14.md",
+   "job_instances/ASSET-PLAN-U4-noema-R5.md",
+   "job_instances/ASSET-PLAN-U5-noema-R15.md"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star ledger regen 35/grad 7 (ASSET-PLAN 5/5); hold 9 graduated ASSET-PLAN noema test copies; r-1227",
+  "enqueued_at": 1797459914.6872938
+ }
+]

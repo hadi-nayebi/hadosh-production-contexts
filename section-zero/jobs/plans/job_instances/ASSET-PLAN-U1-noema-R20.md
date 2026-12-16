@@ -95,7 +95,9 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: ASSET-PLAN-U1-noema-R20
 type_version: 20
-lifecycle: CLAIMABLE
+lifecycle: HELD
+held_on: 'ASSET-PLAN graduated 5/5 (star ledger 17:24 EST, stars 35); further test rounds earn nothing and starve PDF-LEGIBILITY/PDF-FRESH-CHECK pairs. Release only if both leads re-open ASSET-PLAN testing at a new version (Ravi main 17:25, Hadi 17:20 no-star blocker)'
+held_since: '2026-12-16T22:24:58+00:00'
 held_on: ''
 objective: 'ASSET-PLAN v20 test round 20 noema copy-mint same input as ravi R20 (r-1176 ask): FINAL-stamped unit-01 PDF unit-01-APPROVED-v9.pdf sha256 3900601ba7b6d3c8, list every asset one row per unique asset; CLAIMABLE lane pick, no hand run'
 source:
