@@ -103,7 +103,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U13-ravi-R6
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'ASSEMBLE round 6 test on Unit 13 at v12 (caption_font pinned DejaVuSans, same pin both sides): every segment SEG-IMAGE DONE S1-S8, 17 panels, segments.json DONE; new input per vary rule (R5=U8);
   CLAIMABLE lane pick, no hand run; Noema copy-mints same pins; star 5 held on font divergence until this round'
@@ -209,10 +209,19 @@ history:
 - 2026-12-16T18:26:33+00:00 CLAIMABLE->CLAIMED by TestB-1325
 - 2026-12-16T18:29:14+00:00 CLAIMED->RUNNING
 - 2026-12-16T18:29:14+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-ASSEMBLE-U13-ravi-R6/unit-13.pdf
+- 2026-12-16T18:57:33+00:00 SUBMITTED->IN_REVIEW by noema-queueR282
+- 2026-12-16T18:57:33+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T18:46:33+00:00'
 skill_path: plans/job_types/_skills/PDF-ASSEMBLE.skill.md
 skill_sha: 62f65827833bd8e095e4e09fc0c626d4cf5f1fc2eb2d9ae166dfe503254c1556
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-ASSEMBLE-U13-ravi-R6/unit-13.pdf
+reviewed_at: '2026-12-16T18:57:33+00:00'
+review_wait_minutes: 28.3
+review:
+  by: noema-queueR282
+  verdict: 'yes'
+  evidence: checks verbatim 8/8 exit 0 on fresh-tree bytes incl fetched pdf; panel_map byte-identical to noema R6; record differs only instance+pdf_sha; sample 5 claims 0 wrong
+  at: '2026-12-16T18:57:33+00:00'
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start
