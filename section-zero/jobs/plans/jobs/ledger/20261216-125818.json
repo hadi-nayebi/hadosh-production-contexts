@@ -1,0 +1,75 @@
+[
+ {
+  "job_id": "TLDR-P1256",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1256.md",
+   "hq/lane_tldr/Production/20261216-1256.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1256 picked none exit4",
+  "enqueued_at": 1797443834.9259079
+ },
+ {
+  "job_id": "TLDR-1252b",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U8-ravi-R5.md",
+   "job_instances/PDF-ASSEMBLE-U8-ravi-R5/panel_map.json",
+   "job_instances/PDF-ASSEMBLE-U8-ravi-R5/record.txt"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "land PDF-ASSEMBLE-U8-ravi-R5 seal text (PDF 02fe9d61, 7/7 checks local)",
+  "enqueued_at": 1797443845.684433
+ },
+ {
+  "job_id": "TLDR-B1255",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-LEGIBILITY-U12-ravi-R4-submit.md",
+   "hq/lane_tldr/TestB/20261216-1255.md",
+   "hq/lane_tldr/TestB/20261216-1255.session.log",
+   "job_instances/PDF-LEGIBILITY-U12-ravi-R4/checklist.json",
+   "job_instances/PDF-LEGIBILITY-U12-ravi-R4/render-1.png",
+   "jobs/ctx/TLDR-B1255.md"
+  ],
+  "deletes": [],
+  "lines_added": 146,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "PDF-LEGIBILITY-U12-ravi-R4 submitted",
+  "enqueued_at": 1797443850.3783438
+ },
+ {
+  "job_id": "TLDR-1258",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1255-resp.md",
+   "hq/lane_tldr/TestB/20261216-1255-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1255 legibility",
+  "enqueued_at": 1797443872.4019
+ }
+]

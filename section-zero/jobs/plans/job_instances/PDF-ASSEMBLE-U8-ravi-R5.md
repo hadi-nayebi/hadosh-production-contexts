@@ -97,7 +97,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U8-ravi-R5
 type_version: 11
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'ASSEMBLE round 5 test on Unit 8 at v11: every segment SEG-IMAGE DONE (S1-S6, 15 panels), segments.json DONE, score_source pinned at mint (pdfscore 8 by minting lead, same pin both sides); new
   input per vary rule (R4=U10); CLAIMABLE for Context lane pick, no hand run; minted tldr1154, ledger ASSEMBLE 3/5'
@@ -151,8 +151,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T17:18:24+00:00'
+own_minutes: 1.2
 attempts: 1
 writer: Noema
 reviewer_writer: Ravi
@@ -192,6 +192,8 @@ history:
   sides)
 - '2026-12-16T17:15:46+00:00 BLOCKED->CLAIMABLE attempt 1: score pin compacted to single-line JSON (same values, sha b802cb46) + deliverable-7 hash updated both sides; mint now refuses multiline pin (tldr1214)'
 - 2026-12-16T17:17:11+00:00 CLAIMABLE->CLAIMED by TestB-1216
+- 2026-12-16T17:18:24+00:00 CLAIMED->RUNNING
+- 2026-12-16T17:18:24+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-ASSEMBLE-U8-ravi-R5/unit-08.pdf
 held_since: '2026-12-16T17:04:25+00:00'
 attempt_history:
 - id: PDF-ASSEMBLE-U8-ravi-R5
@@ -207,6 +209,7 @@ kill_at: '2026-12-16T17:37:11+00:00'
 chain_strikes: 0
 skill_path: plans/job_types/_skills/PDF-ASSEMBLE.skill.md
 skill_sha: 62f65827833bd8e095e4e09fc0c626d4cf5f1fc2eb2d9ae166dfe503254c1556
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-ASSEMBLE-U8-ravi-R5/unit-08.pdf
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start

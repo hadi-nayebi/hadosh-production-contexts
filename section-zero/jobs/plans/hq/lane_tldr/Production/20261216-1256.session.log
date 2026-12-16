@@ -1,0 +1,13 @@
+session_id: 4e6c6ef3-2556-4b1e-a4f0-ae5330e9e380
+12:56:34 step 1 RUN date; ls OPS-LANE-TLDR.md; ls Production lane dir
+12:56:34 step 1 EXIT 0 stamp 20261216-1256 previous 1253 paired resp present
+12:56:34 step 2 RUN read plans/job_types/ops/OPS-LANE-TLDR.md v11 and previous 1253 TLDR/log/resp
+12:56:34 step 2 EXIT 0 type v11 read; previous paired
+12:56:38 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+12:56:41 step 3 EXIT 0 fetch done see stdout
+12:56:44 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1256 --side ravi --run-kind production --claim
+12:57:03 step 4 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none SKIPPED PDF-LEGIBILITY-U10-noema-R1: side noema != ravi SKIPPED PDF-LEGIBILITY-U12-noema-R4: side noema != ravi SKIPPED PDF-LEGIBILITY-U14-noema-R3: side noema != ravi SKIPPED PDF-SEG-DR
+12:57:11 DECIDE picked none per body exit 4; write MINIMAL TLDR, no instance run
+12:57:11 step 5 RUN write TLDR 20261216-1256.md
+12:57:11 step 5 EXIT 0 TLDR written
+12:57:14 step 6 RUN python3 plans/context/jobcommit.py TLDR-P1256 "Production 1256 picked none exit4" --files plans/hq/lane_tldr/Production/20261216-1256.md plans/hq/lane_tldr/Production/20261216-1256.session.log --author ravi

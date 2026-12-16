@@ -1,0 +1,26 @@
+session_id: testb-1255-101855bf
+12:55:56 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md + previous TLDR 1252/resp
+12:55:56 step 1 EXIT 0 OPS-LANE-TLDR v11 read; previous 1252 paired resp present
+12:55:58 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+12:56:09 step 2 EXIT 0 fresh git fetched
+12:56:16 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1255 --side ravi --claim
+12:56:32 step 3 EXIT 0 lane_wake claim output in scratch
+12:56:38 step 4 RUN read history files + instance + type PDF-LEGIBILITY
+12:56:50 step 4 EXIT 0 history+instance read; pdf sha256 matches fill+record; 5 pages 16 panels
+12:56:50 step 5 RUN pdftoppm -png -scale-to-x 400 -scale-to-y -1 unit-12.pdf scratch/testb-1255-render
+12:56:51 step 5 EXIT 0 rendered all pages at 400px to scratch
+12:57:01 step 6 RUN read renders 2-5 visually + cat U9 submit note example
+12:57:01 step 6 EXIT 0 renders read P1-P16 captions legible below panels none covering; submit shape read
+12:57:01 DECIDE all 16 pass V5: captions below panels black-on-white legible at 400px, none covering picture
+12:57:06 step 7 RUN write checklist.json + copy render-1.png + write submit note
+12:57:06 step 7 EXIT 0 checklist+render+submit written
+12:57:11 step 8 RUN deliverable checks 1-4 from instance front matter
+12:57:11 step 8 EXIT 0 deliverable checks run
+12:57:14 step 9 RUN python3 plans/core/jobs/jobs.py seal PDF-LEGIBILITY-U12-ravi-R4 --output plans/job_instances/PDF-LEGIBILITY-U12-ravi-R4/checklist.json
+12:57:15 step 9 EXIT 0 sealed
+12:57:23 step 10 RUN write TLDR plans/hq/lane_tldr/TestB/20261216-1255.md
+12:57:23 step 10 EXIT 0 TLDR written
+12:57:26 step 11 RUN python3 plans/context/jobcommit.py TLDR-B1255 "PDF-LEGIBILITY-U12-ravi-R4 submitted" --files instance checklist render-1 submit TLDR session-log --author ravi
+12:57:30 step 11 EXIT 0 jobcommit TLDR-B1255
+12:57:33 step 12 RUN grep -c RUN/DECIDE session log + lifecycle check
+12:57:33 step 12 EXIT 0 counts match TLDR, SUBMITTED TestB-1255, queued TLDR-B1255
