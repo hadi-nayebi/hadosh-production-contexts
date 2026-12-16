@@ -1,0 +1,87 @@
+[
+ {
+  "job_id": "TLDR-1755l",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1245.lock",
+   "hq/inbox_ravi/r-1245.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "liaison closed r-1245",
+  "enqueued_at": 1797461368.7183473
+ },
+ {
+  "job_id": "TLDR-1742b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1245.lock",
+   "hq/inbox_ravi/r-1245.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint1742: r-1245 answers n-2251/2260/2261/2262 + star ledger regen",
+  "enqueued_at": 1797461390.1911614
+ },
+ {
+  "job_id": "TLDR-P1748",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1748.md",
+   "hq/lane_tldr/Production/20261216-1748.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1748 picked none starvation",
+  "enqueued_at": 1797461407.7273786
+ },
+ {
+  "job_id": "TLDR-1751e",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py",
+   "core/jobs/jobs.py"
+  ],
+  "deletes": [],
+  "lines_added": 98,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "jobcommit: rowless inbox_noema <iid>-submit.md for real claimed instance (5 plants); jobs.py seal stores jobs-root-relative seal_output (5 plants, two cwds)",
+  "enqueued_at": 1797461411.5140812
+ },
+ {
+  "job_id": "SWEEP-1750",
+  "author": "ravi",
+  "files": [
+   "context/assets/registry-test-noema.json",
+   "hq/lane_tldr/Production/20261216-1744-resp.md",
+   "hq/team_ravi/production-20261216-1748__production__1748.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

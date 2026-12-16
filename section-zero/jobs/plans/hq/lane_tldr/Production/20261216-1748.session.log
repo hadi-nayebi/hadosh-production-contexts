@@ -1,0 +1,18 @@
+session_id: prod-worker-20261216-1748-a1
+17:48:19 step 1 RUN date + ls OPS-LANE-TLDR.md + mkdir -p lane/scratch
+17:48:19 step 1 EXIT 0 stamp 20261216-1748
+17:48:30 step 2 RUN ls Production lane + cat OPS-LANE-TLDR.md v11
+17:48:30 step 2 EXIT 0 previous 1744 resp present; type read
+17:48:44 step 3 RUN cat previous 1744 TLDR+resp
+17:48:44 step 3 EXIT 0 previous paired, picked none starvation
+17:48:44 step 4 RUN git fetch repo muse/sz-jobs
+17:48:47 step 4 EXIT 0 fresh git fetched
+17:48:51 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1748 --side ravi --run-kind production --claim
+17:49:47 step 5 EXIT 3 lane_wake claim result above
+17:49:53 step 6 RUN date + tail session log
+17:49:53 step 6 EXIT 0 wake exit 3 none claimable
+17:49:53 DECIDE picked none MINIMAL per exit 3; F1 mint starvation repeat
+17:50:02 step 7 RUN write TLDR 20261216-1748.md
+17:50:02 step 7 EXIT 0 TLDR written
+17:50:06 step 8 RUN python3 plans/context/jobcommit.py TLDR-P1748 Production 1748 picked none --files TLDR sessionlog --author ravi
+17:50:07 step 8 EXIT 0 jobcommit result above

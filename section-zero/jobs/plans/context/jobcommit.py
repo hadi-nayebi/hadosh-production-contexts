@@ -1038,12 +1038,43 @@ ROWLESS_OK = (re.compile(r'^job_types/(?!.*job_instances/).+'),
               re.compile(r'^(?!jobs/|job_instances/|context/B\d)[A-Za-z0-9_./-]+\.py$'))
 
 
-def rowless_ok(rels):
+# NOEMA-SUBMIT (TLDR-1751e): Ravi running a Noema-side copy (Hadi 17:15, fix
+# don't wait) writes the type's submit record to hq/inbox_noema/<iid>-submit.md,
+# the mirror of the inbox_ravi submit route. Path shape alone is not enough
+# (her inbox is hers): rowless only when job_instances/<iid>.md is a real
+# instance with that instance_id and a non-empty claimed_by. Her n-notes stay
+# refused. The instance text comes from the same --files set first, else the tree.
+NOEMA_SUBMIT_RX = re.compile(r'^hq/inbox_noema/([A-Za-z0-9_.-]+)-submit\.md$')
+_UNCLAIMED = {'', "''", '""', 'null', 'none', '~'}
+
+
+def noema_submit_ok(rel, read_instance=None):
+    m = NOEMA_SUBMIT_RX.match(rel)
+    if not m:
+        return False
+    iid = m.group(1)
+    if read_instance is None:
+        def read_instance(i):
+            try:
+                return open(os.path.join(L, 'job_instances', i + '.md'), encoding='utf-8').read()
+            except OSError:
+                return None
+    text = read_instance(iid)
+    if not text:
+        return False
+    idm = re.search(r'^instance_id:\s*(\S+)\s*$', text, re.M)
+    cbm = re.search(r'^claimed_by:\s*(.*?)\s*$', text, re.M)
+    return bool(idm and idm.group(1).strip('\'"') == iid and cbm
+                and cbm.group(1).strip().lower() not in _UNCLAIMED)
+
+
+def rowless_ok(rels, read_instance=None):
     """True when every path (relative to plans/) is catalog work allowed without a ctx row."""
     if not rels:
         return False
     return all(not r.startswith('..')
-               and any(rx.match(r) for rx in ROWLESS_OK) for r in rels)
+               and (any(rx.match(r) for rx in ROWLESS_OK) or noema_submit_ok(r, read_instance))
+               for r in rels)
 
 
 def test_rowless():
@@ -1091,6 +1122,22 @@ def test_rowless():
     case('unit/compartment json refused', not rowless_ok(['context/compartments/unit-04.json']))
     case('python under jobs/ refused', not rowless_ok(['jobs/tool.py']))
     case('noema inbox refused (hers, not ours)', not rowless_ok(['hq/inbox_noema/n-1.md']))
+    _inst = {'X-noema-R1': 'instance_id: X-noema-R1\nlifecycle: SUBMITTED\nclaimed_by: Ravi-leg-1737\n',
+             'Y-noema-R1': "instance_id: Y-noema-R1\nlifecycle: CLAIMABLE\nclaimed_by: ''\n",
+             'Z-noema-R1': 'instance_id: OTHER-R9\nclaimed_by: Forward-1654\n'}
+    _rd = _inst.get
+    case('noema submit for real claimed instance rowless', rowless_ok(
+        ['job_instances/X-noema-R1.md', 'job_instances/X-noema-R1/report.json',
+         'hq/inbox_noema/X-noema-R1-submit.md'], _rd))
+    case('noema submit for unclaimed instance refused',
+         not rowless_ok(['hq/inbox_noema/Y-noema-R1-submit.md'], _rd))
+    case('noema submit for missing instance refused',
+         not rowless_ok(['hq/inbox_noema/GHOST-R1-submit.md'], _rd))
+    case('noema submit with mismatched instance_id refused',
+         not rowless_ok(['hq/inbox_noema/Z-noema-R1-submit.md'], _rd))
+    case('noema submit lookalikes refused', not rowless_ok(['hq/inbox_noema/X-noema-R1-submit.md.bak'], _rd)
+         and not rowless_ok(['hq/inbox_noema/sub/X-noema-R1-submit.md'], _rd)
+         and not rowless_ok(['hq/inbox_noema/X-noema-R1-submit.json'], _rd))
     case('path escaping plans/ refused', not rowless_ok(['../x.py']))
     case('inbox note + alloc lock rowless', rowless_ok(
         ['hq/inbox_ravi/r-900.md', 'hq/inbox_ravi/_alloc/r-900.lock']))

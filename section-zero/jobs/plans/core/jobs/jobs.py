@@ -315,6 +315,21 @@ def mint(tid, fill):
         raise SystemExit(f"mint {tid}: declared instance_fill missing/null/empty {missing} — refill from producer instances, never mint unsealable (r-1025)")
     if fill.get("run_kind") and not str(fill.get("side") or "").strip():
         raise SystemExit(f"mint {tid}: run_kind {fill.get('run_kind')!r} without side — side-less instance is pickable by neither team (r-1025)")
+    # MAIN-1743a (r-1230/n-2251/n-2262, both leads agreed): ASSET-ADOPT
+    # test rounds write a per-side registry copy so same-input rounds on
+    # both sides do not collide on duplicate-adoption refusal. The copy
+    # is test-only: a registry-test-<side>.json fill refuses in any
+    # non-test mint, a test mint refuses the canonical registry.json
+    # (test entries never merge into canonical), and the copy's side
+    # must equal the mint side.
+    _reg = os.path.basename(str(fill.get("registry_file") or ""))
+    _regm = re.fullmatch(r"registry-test-(ravi|noema)\.json", _reg)
+    if _regm and fill.get("run_kind") != "test":
+        raise SystemExit(f"mint {tid}: registry_file {_reg} is a per-side TEST registry — refused in run_kind {fill.get('run_kind')!r} mint; production writes the canonical registry only (r-1230/n-2251)")
+    if _regm and _regm.group(1) != str(fill.get("side") or ""):
+        raise SystemExit(f"mint {tid}: registry_file {_reg} is side {_regm.group(1)} but mint side is {fill.get('side')!r} — each side writes only its own test copy (r-1230)")
+    if fill.get("run_kind") == "test" and _reg == "registry.json":
+        raise SystemExit(f"mint {tid}: test round naming canonical registry.json refused — test entries never merge into canonical; fill registry_file registry-test-<side>.json (r-1230/n-2251)")
     # C173 (Hadi 2026-12-16 12:53 + 13:54): a type under a production hold
     # (job_types/_plan_jobs/production_holds.json) mints no production
     # instance — PANEL-IMAGE/SEG-IMAGE production is minted ad hoc through
@@ -847,7 +862,27 @@ def _deliverable_present(path):
                 except OSError: pass
     return False
 
+def jobs_rel(path, root=None):
+    """TLDR-1751e: seal_output carried the sealing machine's cwd
+    (/home/hatch/workspace/forward-…/repo/section-zero/jobs/plans/…, or
+    …/polish/asset_plan.json): main() abspaths --output to survive the
+    ensure_root chdir, and seal stored that. Store it jobs-root-relative
+    (plans/job_instances/<iid>/…) like deliverables[].path, so the stamp
+    means the same file on every side. Paths
+    already relative, or outside the root, are kept as given. Root = cwd:
+    after ensure_root() cwd IS the jobs root, and deliverable paths are
+    already resolved against cwd by _deliverable_present (one root, not two)."""
+    if not path or not os.path.isabs(path): return path
+    root = os.path.realpath(root or os.getcwd())
+    ap = os.path.realpath(path)
+    try:
+        rel = os.path.relpath(ap, root)
+    except ValueError:
+        return path
+    return path if rel == ".." or rel.startswith(".." + os.sep) else rel.replace(os.sep, "/")
+
 def seal(iid, output):
+    output = jobs_rel(output)
     p = inst_path(iid); fm, body = read(p)
     # watchdog1153 (r-1050 shared seal-evidence): lifecycle must never say
     # SUBMITTED while a non-note deliverable is absent from the tree — the
@@ -1051,6 +1086,10 @@ def selftest():
     assert mint("T-DECL", dict(_decl, instance_id="DECLTEST", panel_ids='["P1"]', lead_inbox="inbox_noema", run_kind="test", side="noema")) == "DECLTEST"; ok += 1
     _tfm, _ = read(inst_path("DECLTEST"))
     assert _tfm["lifecycle"] == "PENDING"; ok += 1  # test rounds of ungraduated types mint normally
+    ok += expect_fail(mint, "T-DECL", dict(_decl, instance_id="DECLREGPROD", panel_ids='["P1"]', lead_inbox="inbox_noema", run_kind="production", side="noema", registry_file="plans/context/assets/registry-test-noema.json"))  # MAIN-1743a test registry refused in production mint
+    ok += expect_fail(mint, "T-DECL", dict(_decl, instance_id="DECLREGCANON", panel_ids='["P1"]', lead_inbox="inbox_ravi", run_kind="test", side="ravi", registry_file="plans/context/assets/registry.json"))  # MAIN-1743a test round refused canonical registry
+    ok += expect_fail(mint, "T-DECL", dict(_decl, instance_id="DECLREGSIDE", panel_ids='["P1"]', lead_inbox="inbox_ravi", run_kind="test", side="ravi", registry_file="plans/context/assets/registry-test-noema.json"))  # MAIN-1743a wrong-side test copy refused
+    assert mint("T-DECL", dict(_decl, instance_id="DECLREGOK", panel_ids='["P1"]', lead_inbox="inbox_ravi", run_kind="test", side="ravi", registry_file="plans/context/assets/registry-test-ravi.json")) == "DECLREGOK"; ok += 1  # MAIN-1743a per-side test registry mints
     assert mint("T-DECL", dict(_decl, instance_id="DECLEXC", panel_ids='["P1"]', lead_inbox="inbox_noema", run_kind="production", side="noema", production_exception="D44 ravi+noema")) == "DECLEXC"; ok += 1  # queueR303 valid exception mints live
     _efm, _ = read(inst_path("DECLEXC")); assert _efm["lifecycle"] == "PENDING"; ok += 1
     assert mint("T-DECL", dict(_decl, instance_id="DECLBADEXC", panel_ids='["P1"]', lead_inbox="inbox_noema", run_kind="production", side="noema", production_exception="ravi said ok")) == "DECLBADEXC"; ok += 1  # queueR303 vague exception mints HELD
@@ -1177,8 +1216,17 @@ def selftest():
     open("plans/job_instances/SEALGATE/out.txt", "w").close()
     ok += expect_fail(seal, "SEALGATE", "plans/job_instances/SEALGATE/out.txt")  # empty deliverable refused
     open("plans/job_instances/SEALGATE/out.txt", "w").write("done\n")
-    seal("SEALGATE", "plans/job_instances/SEALGATE/out.txt")
+    # TLDR-1751e: --output abspath'd from two different cwds lands as the same jobs-root-relative stamp
+    _R = os.path.realpath(os.getcwd()); _here = os.getcwd()
+    os.chdir(_R); _a1 = os.path.abspath("plans/job_instances/SEALGATE/out.txt")
+    os.chdir(os.path.join(_R, "plans")); _a2 = os.path.abspath("job_instances/SEALGATE/out.txt")
+    os.chdir(_here)
+    assert _a1 == _a2 and jobs_rel(_a1) == jobs_rel(_a2) == "plans/job_instances/SEALGATE/out.txt"; ok += 1  # two cwds, one stamp
+    assert jobs_rel("plans/x.json") == "plans/x.json" and jobs_rel("/elsewhere/x.json") == "/elsewhere/x.json"; ok += 1  # relative/outside kept
+    assert jobs_rel("/w/forward-1/repo/section-zero/jobs/plans/job_instances/A/a.json", "/w/forward-1/repo/section-zero/jobs") == "plans/job_instances/A/a.json"; ok += 1  # lane tree prefix stripped
+    seal("SEALGATE", _a2)
     assert read(inst_path("SEALGATE"))[0]["lifecycle"] == "SUBMITTED"; ok += 1  # present deliverable seals
+    assert read(inst_path("SEALGATE"))[0]["seal_output"] == "plans/job_instances/SEALGATE/out.txt"; ok += 1  # no cwd prefix stored
     # tldr1247 F1: directory deliverable (briefs/) seals when non-empty, refuses when empty
     mint("T-FILL", {"instance_id": "SEALDIR", "objective": "s", "source": [{"path": os.path.join(d, "src", "t.md")}],
                     "target_files": ["plans/job_instances/SEALDIR/briefs"],
