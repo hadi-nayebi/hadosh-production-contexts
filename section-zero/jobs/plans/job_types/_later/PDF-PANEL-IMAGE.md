@@ -7,4 +7,5 @@ Score = L (likelihood a real instance hits it, 1–5) × I (impact, 1–5). Init
 
 Format: `- [L×I=score] class · why · source` then the finding text.
 
-_No DO LATER findings recorded yet._
+- [3x2=6] engine/binary-route · sealing binary + instance in separate landings leaves a mid-landing broken read; jobcommit binary route is the standing fix (n-2017), interim agent-layer put-file counted as engine debt · r-944 F1, r-948 parked agreement, queueR143
+  At the next PDF-PANEL-IMAGE bump (not star-loop): one line in the type — binary deliverable and instance seal in ONE commit, image_sha named in the submit note; until jobcommit gains the binary route, the lane TLDR names binary files and the agent layer lands them, never a hand landing by a lead each round.

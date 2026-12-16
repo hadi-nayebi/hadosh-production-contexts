@@ -15,7 +15,16 @@ segments.json shape:
   {"transcript_sha": "<sha read>",
    "segments": [{"id": "S1", "beats": ["B001", "B002"],
                  "panels": [{"id": "P1", "beats": ["B001", "B002"]}],
-                 "consolidations": [{"panel": "P1", "beats": ["B001", "B002"], "why": "one idea"}]}]}
+                 "consolidations": [{"panel": "P1", "beats": ["B001", "B002"], "why": "one idea"}]},
+                {"id": "S2", "beats": ["B003"], "panels": [{"id": "P2", "beats": ["B003"]}],
+                 "boundary_reason": {"criterion": "place", "beat": "B003", "why": "the scene moves indoors here"}}]}
+  boundary_reason (D13, queueR143): every non-first segment MAY carry one, and
+  when present it is validated strictly; presence becomes required only at the
+  next PDF-SEGMENT type bump, so in-flight confirmation instances keep their
+  minted contract. criterion in place|time|subject|argument, beat = the
+  segment's first beat, why >=3 distinct words. The first segment carries none
+  (no boundary precedes it). --compare <other.json> classifies two sides'
+  boundaries by beat + criterion so agreement is judged on reasons, not counts.
 
 Refuses (exit 1, one line per finding):
   - panels_per_page missing, non-numeric, zero or negative  -> standard_missing (job STOPs; v14: validated as
@@ -220,8 +229,8 @@ def check(seg_path, tx_path, std_path, note=None, unit=None, unit_from=None):
         tag = f"segment {i}" + (f" ({s.get('id')})" if isinstance(s, dict) and s.get("id") else "")
         if not isinstance(s, dict):
             errs.append(f"{tag}: not an object"); continue
-        extra_s = sorted(set(s) - {"id", "beats", "panels", "consolidations"})
-        if extra_s: errs.append(f"{tag}: unknown segment keys {extra_s} (shape is id/beats/panels/consolidations)")
+        extra_s = sorted(set(s) - {"id", "beats", "panels", "consolidations", "boundary_reason"})
+        if extra_s: errs.append(f"{tag}: unknown segment keys {extra_s} (shape is id/beats/panels/consolidations/boundary_reason)")
         if not isinstance(s.get("id"), str):
             errs.append(f"{tag}: segment id {s.get('id')!r} is not a string id"); sid = ""
         else:
@@ -238,6 +247,22 @@ def check(seg_path, tx_path, std_path, note=None, unit=None, unit_from=None):
         if bad_ids: errs.append(f"{tag}: beat ids not exact (whitespace-normalized ids refuse): {bad_ids}")
         if not beats:
             errs.append(f"{tag}: empty segment"); continue
+        # D13 boundary_reason: strict when present (see docstring).
+        br = s.get("boundary_reason")
+        if br is not None:
+            if i == 0:
+                errs.append(f"{tag}: boundary_reason on the first segment (no boundary precedes it)")
+            if not isinstance(br, dict):
+                errs.append(f"{tag}: boundary_reason is not an object")
+            else:
+                extra_b = sorted(set(br) - {"criterion", "beat", "why"})
+                if extra_b: errs.append(f"{tag}: boundary_reason unknown keys {extra_b} (shape is criterion/beat/why)")
+                if br.get("criterion") not in ("place", "time", "subject", "argument"):
+                    errs.append(f"{tag}: boundary_reason criterion {br.get('criterion')!r} not in place/time/subject/argument")
+                if br.get("beat") != beats[0]:
+                    errs.append(f"{tag}: boundary_reason beat {br.get('beat')!r} != segment first beat {beats[0]!r} (cite the beat the boundary precedes)")
+                if not isinstance(br.get("why"), str) or distinct_words(br.get("why")) < 3:
+                    errs.append(f"{tag}: boundary_reason why has <3 distinct words (not a reason)")
         unknown = [b for b in beats if b not in text]
         if unknown: errs.append(f"{tag}: beats not in transcript {unknown}")
         seen += beats; seg_last.append((tag, beats[-1]))
@@ -372,6 +397,41 @@ def check(seg_path, tx_path, std_path, note=None, unit=None, unit_from=None):
             errs.append(f"submit note unit {seen_keys.get('unit')!r} != unit {unit!r} "
                         f"(the .unit.id name; a typed spelling in the note refuses)")
     return errs
+
+
+
+def boundaries(path):
+    """{first_beat: criterion|None} for non-first segments; raises on bad shape."""
+    S, dups = load_json_no_dup(path)
+    if dups: raise ValueError(f"{path}: duplicate JSON keys {sorted(set(dups))}")
+    segs = S.get("segments") if isinstance(S, dict) else None
+    if not isinstance(segs, list) or not segs: raise ValueError(f"{path}: segments is not a non-empty list")
+    out = {}
+    for s in segs[1:]:
+        beats = s.get("beats") if isinstance(s, dict) else None
+        if not isinstance(beats, list) or not beats: raise ValueError(f"{path}: segment without beats")
+        br = s.get("boundary_reason") if isinstance(s, dict) else None
+        out[beats[0]] = br.get("criterion") if isinstance(br, dict) else None
+    return out
+
+
+def compare(a_path, b_path):
+    """D13: classify two sides' boundaries. Returns (lines, agree_bool).
+    Agreement = same boundary beats AND same criterion at each; a boundary
+    both sides cut for different stated reasons is divergence, named as such."""
+    A, B = boundaries(a_path), boundaries(b_path)
+    lines = []
+    for beat in sorted(set(A) | set(B), key=lambda b: (len(b), b)):
+        if beat in A and beat in B:
+            lines.append(f"both cut before {beat}: criterion {A[beat]!r} vs {B[beat]!r}" +
+                         ("" if A[beat] == B[beat] and A[beat] else "  DIVERGE (reason)"))
+        elif beat in A:
+            lines.append(f"only A cuts before {beat}: criterion {A[beat]!r}  DIVERGE (cut)")
+        else:
+            lines.append(f"only B cuts before {beat}: criterion {B[beat]!r}  DIVERGE (cut)")
+    agree = A == B and all(A.values())
+    lines.append(f"boundaries A={len(A)} B={len(B)} agree={agree}")
+    return lines, agree
 
 
 def selftest():
@@ -668,6 +728,32 @@ def selftest():
     assert any("compartment and transcript must name the same unit" in x for x in e), e; n += 1
     e = check(j("v13tx2.json", good), tx, st, unit_from=uf)
     assert any("compartment and transcript must name the same unit" in x for x in e), e; n += 1
+
+    # D13 boundary_reason plants (queueR143)
+    brg = _cp.deepcopy(good)
+    brg["segments"][1]["boundary_reason"] = {"criterion": "subject", "beat": "B003", "why": "a new subject takes over here"}
+    assert check(j("br-ok.json", brg), tx, st) == [], check(j("br-ok.json", brg), tx, st); n += 1
+    for k, (mut, want) in enumerate([
+        ({"criterion": "vibes", "beat": "B003", "why": "a new subject takes over"}, "criterion"),
+        ({"criterion": "place", "beat": "B004", "why": "the scene moves indoors"}, "first beat"),
+        ({"criterion": "place", "beat": "B003", "why": "moves"}, "<3 distinct words"),
+        ({"criterion": "place", "beat": "B003", "why": "the scene moves indoors", "extra": 1}, "unknown keys"),
+        ("place", "not an object")]):
+        brb = _cp.deepcopy(good); brb["segments"][1]["boundary_reason"] = mut
+        bad(f"br-bad{k}.json", brb, want)
+    brf = _cp.deepcopy(good)
+    brf["segments"][0]["boundary_reason"] = {"criterion": "place", "beat": "B001", "why": "the scene opens indoors here"}
+    bad("br-first.json", brf, "first segment")
+    pa, pb = j("cmp-a.json", brg), j("cmp-b.json", brg)
+    lines, agree = compare(pa, pb); assert agree and "agree=True" in lines[-1], lines; n += 1
+    brc = _cp.deepcopy(brg); brc["segments"][1]["boundary_reason"]["criterion"] = "time"
+    lines, agree = compare(pa, j("cmp-c.json", brc))
+    assert not agree and any("DIVERGE (reason)" in x for x in lines), lines; n += 1
+    lines, agree = compare(pa, j("cmp-d.json", {"transcript_sha": "x", "unit": "unit-01", "segments": [
+        {"id": "S1", "beats": allb, "panels": [{"id": "P%d" % i, "beats": [b]} for i, b in enumerate(allb)]}]}))
+    assert not agree and any("only A cuts" in x for x in lines), lines; n += 1
+    lines, agree = compare(pa, j("cmp-e.json", good))  # same cut, no reason on B
+    assert not agree, lines; n += 1
     print(f"pdf_segment_check selftest PASS {n}/{n}")
 
 
@@ -675,9 +761,17 @@ if __name__ == "__main__":
     if "--selftest" in sys.argv:
         selftest(); sys.exit(0)
     ap = argparse.ArgumentParser()
-    ap.add_argument("file"); ap.add_argument("--transcript", required=True); ap.add_argument("--standards", required=True)
-    ap.add_argument("--note"); ap.add_argument("--unit")
+    ap.add_argument("file"); ap.add_argument("--transcript"); ap.add_argument("--standards")
+    ap.add_argument("--note"); ap.add_argument("--unit"); ap.add_argument("--compare", help="other segments.json: classify boundaries by beat+criterion (D13), exit 0 only on full agreement")
     ap.add_argument("--unit-from", help="unit compartment JSON; the unit name is its .unit.id (v12)")
     a = ap.parse_args()
+    if a.compare:
+        try:
+            lines, agree = compare(a.file, a.compare)
+        except Exception as ex:
+            print(f"compare refused: {ex}"); sys.exit(2)
+        print("\n".join(lines)); sys.exit(0 if agree else 1)
+    if not a.transcript or not a.standards:
+        ap.error("--transcript and --standards are required unless --compare")
     e = check(a.file, a.transcript, a.standards, note=a.note, unit=a.unit, unit_from=a.unit_from)
     print("\n".join(e) or "PASS"); sys.exit(1 if e else 0)
