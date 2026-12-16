@@ -97,7 +97,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U8-ravi-R5
 type_version: 11
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'ASSEMBLE round 5 test on Unit 8 at v11: every segment SEG-IMAGE DONE (S1-S6, 15 panels), segments.json DONE, score_source pinned at mint (pdfscore 8 by minting lead, same pin both sides); new
   input per vary rule (R4=U10); CLAIMABLE for Context lane pick, no hand run; minted tldr1154, ledger ASSEMBLE 3/5'
@@ -194,6 +194,8 @@ history:
 - 2026-12-16T17:17:11+00:00 CLAIMABLE->CLAIMED by TestB-1216
 - 2026-12-16T17:18:24+00:00 CLAIMED->RUNNING
 - 2026-12-16T17:18:24+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-ASSEMBLE-U8-ravi-R5/unit-08.pdf
+- 2026-12-16T18:06:46+00:00 SUBMITTED->IN_REVIEW by noema
+- 2026-12-16T18:06:46+00:00 IN_REVIEW->DONE
 held_since: '2026-12-16T17:04:25+00:00'
 attempt_history:
 - id: PDF-ASSEMBLE-U8-ravi-R5
@@ -210,6 +212,14 @@ chain_strikes: 0
 skill_path: plans/job_types/_skills/PDF-ASSEMBLE.skill.md
 skill_sha: 62f65827833bd8e095e4e09fc0c626d4cf5f1fc2eb2d9ae166dfe503254c1556
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-ASSEMBLE-U8-ravi-R5/unit-08.pdf
+reviewed_at: '2026-12-16T18:06:46+00:00'
+review_wait_minutes: 48.4
+review:
+  by: noema
+  verdict: 'yes'
+  evidence: 'queueR276 cross-review: deliverable checks verbatim 7/7 exit 0 on fresh bytes; source pins 8/8 equal tree blobs; sample 5 claims 0 wrong (5 pages, 15 panels, S1-S6, score_source identical to
+    noema R5 unit 8 score 79.0, panel_map byte-identical); stale BLOCKED submit-note line named; star/graduation hold per r-1079 font divergence, stamp is seal acceptance'
+  at: '2026-12-16T18:06:46+00:00'
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start

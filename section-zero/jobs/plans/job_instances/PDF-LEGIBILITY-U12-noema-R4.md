@@ -85,7 +85,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U12-noema-R4
 type_version: 9
-lifecycle: CLAIMABLE
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'LEGIBILITY round 4 test on Unit 12 assembled PDF (PDF-ASSEMBLE-U12-ravi-R1 DONE, 16 panels) at v9: canonical pins minted queueR272, ravi side copies source set/panel_ids/rule_ids/fix_type_ids/chain_makers
   exactly (D27 mint-ahead, r-1056/r-1057); CLAIMABLE for lane pick, no hand run'
@@ -192,6 +192,7 @@ lead_inbox: inbox_noema
 history:
 - 2026-12-16T17:33:32+00:00 PLANNED->PENDING minted
 - 2026-12-16T17:33:57+00:00 PENDING->CLAIMABLE inputs ready
+- '2026-12-16T18:07:11+00:00 CLAIMABLE->INVALIDATED superseded queueR276 by PDF-LEGIBILITY-U12-noema-R4B at v11 min_caption_px 36: v9 verdict unbound to V22; never claimed'
 kill_at: ''
 ---
 # PDF-LEGIBILITY — Legibility proof phone size

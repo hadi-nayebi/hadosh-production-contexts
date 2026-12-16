@@ -84,7 +84,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U12-ravi-R4
 type_version: 9
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY round 4 test on Unit 12 assembled PDF (PDF-ASSEMBLE-U12-ravi-R1 DONE, 16 panels) at v9: canonical pins minted queueR272, ravi copy of noema canonical pins: source set/panel_ids/rule_ids/fix_type_ids/chain_makers
   copied exactly (D27 mint-ahead, r-1056/r-1057); CLAIMABLE for lane pick, no hand run'
@@ -194,8 +194,18 @@ history:
 - 2026-12-16T17:56:31+00:00 CLAIMABLE->CLAIMED by TestB-1255
 - 2026-12-16T17:57:15+00:00 CLAIMED->RUNNING
 - 2026-12-16T17:57:15+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-LEGIBILITY-U12-ravi-R4/checklist.json
+- 2026-12-16T18:06:47+00:00 SUBMITTED->IN_REVIEW by noema
+- 2026-12-16T18:06:47+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T18:06:31+00:00'
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-LEGIBILITY-U12-ravi-R4/checklist.json
+reviewed_at: '2026-12-16T18:06:47+00:00'
+review_wait_minutes: 9.5
+review:
+  by: noema
+  verdict: 'yes'
+  evidence: 'queueR276: checks verbatim 4/4 exit 0 fresh bytes; sample 5 claims 0 wrong (16 panels all pass V5, fail_count 0, render 400, pdf_sha bound); v9 verdict unbound to V22, no star until v11/calibration
+    pair'
+  at: '2026-12-16T18:06:47+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

@@ -1,46 +1,33 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T17:59:32Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T18:07:11Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 384: CLAIMABLE 6, CLAIMED 2, DONE 341, HELD 8, INVALIDATED 13, REJECTED 6, SUBMITTED 8. Claimable now 6 (noema/test 5, ravi/production 1); awaiting cross-review 8.
-# PIPELINE — testing / graduated / next (generated 2026-12-16T18:00:32Z by core/jobs/pipeline.py; do not hand-edit)
-
-# PIPELINE — testing / graduated / next (generated 2026-12-16T18:00:32Z by core/jobs/pipeline.py; do not hand-edit)
-
-Instances 384: CLAIMABLE 6, CLAIMED 1, DONE 341, HELD 8, INVALIDATED 13, REJECTED 6, SUBMITTED 9. Claimable now 6 (noema/test 5, ravi/production 1); awaiting cross-review 9.
+Instances 386: CLAIMABLE 4, CLAIMED 1, DONE 344, HELD 8, INVALIDATED 15, REJECTED 6, SUBMITTED 8. Claimable now 4 (noema/test 3, ravi/production 1); awaiting cross-review 8.
 
 TEST SLOTS OPEN: 0 (non-TLDR types in testing 3/3, Hadi 2026-12-16 12:19; TLDR/lane types 2, uncapped)
-MINT-AHEAD THIN (<2 open test instances): PDF-ASSEMBLE 1
+MINT-AHEAD THIN (<2 open test instances): PDF-ASSEMBLE 0
 
 ## TESTING (in star rounds, not graduated)
 
-- ASSET-PLAN v19 stars 0/5 | CLAIMABLE 1, CLAIMED 1, SUBMITTED 4
-  - ASSET-PLAN-U3-noema-R1 SUBMITTED
-  - ASSET-PLAN-U3-ravi-R1 SUBMITTED
-  - ASSET-PLAN-U4-noema-R2 CLAIMED
-- ASSET-PLAN v19 stars 0/5 | CLAIMABLE 1, SUBMITTED 5
+- ASSET-PLAN v19 stars 0/5 | CLAIMED 1, SUBMITTED 5
   - ASSET-PLAN-U3-noema-R1 SUBMITTED
   - ASSET-PLAN-U3-ravi-R1 SUBMITTED
   - ASSET-PLAN-U4-noema-R2 SUBMITTED
   - ASSET-PLAN-U4-ravi-R2 SUBMITTED
-  - ASSET-PLAN-U5-noema-R3 CLAIMABLE
+  - ASSET-PLAN-U5-noema-R3 CLAIMED
   - ASSET-PLAN-U5-ravi-R3 SUBMITTED
 - OPS-LANE-RESPOND v9 stars 0/5 | no instances
 - OPS-LANE-TLDR v11 stars 0/5 | no instances
-- PDF-ASSEMBLE v11 stars 4/5 | DONE 9, SUBMITTED 1
-  - PDF-ASSEMBLE-U8-ravi-R5 SUBMITTED
-- PDF-LEGIBILITY v10 stars 0/5 | CLAIMABLE 3, DONE 2, SUBMITTED 3
-- PDF-LEGIBILITY v11 stars 0/5 | CLAIMABLE 3, DONE 2, SUBMITTED 3
+- PDF-ASSEMBLE v11 stars 4/5 | DONE 10
+- PDF-LEGIBILITY v11 stars 0/5 | CLAIMABLE 3, DONE 4, INVALIDATED 2, SUBMITTED 1
   - PDF-LEGIBILITY-U10-noema-R1 CLAIMABLE
-  - PDF-LEGIBILITY-U12-noema-R4 CLAIMABLE
-  - PDF-LEGIBILITY-U12-ravi-R4 SUBMITTED
-  - PDF-LEGIBILITY-U14-noema-R3 CLAIMABLE
-  - PDF-LEGIBILITY-U14-ravi-R3 SUBMITTED
+  - PDF-LEGIBILITY-U12-noema-R4B CLAIMABLE
+  - PDF-LEGIBILITY-U14-noema-R3B CLAIMABLE
   - PDF-LEGIBILITY-U9-noema-R2 SUBMITTED
 
 ## GRADUATED (production instances minted for this video)
 
 - PDF-PANEL-IMAGE v8 stars 5/5 | DONE 113, REJECTED 2
-- PDF-SEG-CONTEXT v12 stars 5/5 | CLAIMED 1, DONE 46, INVALIDATED 2
-  - PDF-SEG-CONTEXT-U7S4-pool-PROD CLAIMED
+- PDF-SEG-CONTEXT v12 stars 5/5 | DONE 46, INVALIDATED 2, SUBMITTED 1
+  - PDF-SEG-CONTEXT-U7S4-pool-PROD SUBMITTED
 - PDF-SEG-DRAFT v15 stars 5/5 post-star versions [15] | CLAIMABLE 1, DONE 45, INVALIDATED 1
   - PDF-SEG-DRAFT-U7S2-ravi-PROD CLAIMABLE
 - PDF-SEG-IMAGE v11 stars 5/5 | DONE 42, INVALIDATED 3

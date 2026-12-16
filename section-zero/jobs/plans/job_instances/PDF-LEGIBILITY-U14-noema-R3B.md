@@ -1,0 +1,211 @@
+---
+type_id: PDF-LEGIBILITY
+title: Legibility proof phone size
+group: pdf
+subgroup: review
+version: 11
+status: draft-for-review
+kind: atomic
+children: []
+owner: lane
+role: reviewer
+default_lane: reviewer
+ready_when: depends_on PDF-ASSEMBLE instance DONE at sha (its record_file pdf_sha pin is read by the pdf_binding check, v7 r7-1) AND PDF-SEG-IMAGE pages_files DONE at shas (panel_ids producer, segment-qualified);
+  reader is not maker (chain_makers/maker_run fill refuses match at claim)
+pick_when: lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on same scope
+do_not_pick_when: held_on input missing, frozen span, maker would review own work
+filter_tags:
+- pdf
+- forward
+- transcript-or-pdf-ready
+side_chats:
+- builder
+- reviewer
+inputs:
+- PDF-ASSEMBLE instance DONE at sha + its record_file (pdf_sha pin, read in pdf_binding v7)
+- PDF-SEG-IMAGE pages_files DONE at shas (panel_ids minted from pages[].panel_ids, segment-qualified)
+output: 'legibility checklist naming every panel pass or fail with rule and fix type, bound to the PDF-ASSEMBLE record pdf_sha pin; submit note carries fail_count and verdict bound to the checklist for
+  the consumer gate (v7 r7-2); ab_role none (v8, r8-1): never creates a variant, judges only the current PDF named by the record pdf_sha pin, and its verdict binds that pdf_sha only — a variant PDF is judged
+  by its own instance minted against that variant record, never by this base verdict'
+estimated_minutes: 5
+size_bucket: 5
+kill_at_minutes: 10
+reviewer: non-maker
+review_method: sample 5 claims from report; pass only if <=1/5 wrong, with evidence
+film_or_system: film
+skills_to_load: []
+standards_groups:
+- transcript
+- visual
+instance_fill:
+- objective
+- source
+- scope
+- target_files
+- target_paths
+- checklist_file
+- pdf_file
+- pdf_sha256
+- record_file
+- panel_ids
+- maker_run
+- chain_makers
+- rule_ids
+- fix_type_ids
+- render_prefix
+- render_file
+- lead_inbox
+- min_caption_px
+- expected_pages
+- banned_fonts
+compartment: unit
+info_flow: transcript->PDF
+deliverables:
+- kind: checklist
+  path: plans/job_instances/PDF-LEGIBILITY-U14-noema-R3B/checklist.json
+  check: jq -e --arg sha 1793ccc28a837bbbaee19c58739f7ea40bab5c187d06c95305caafb98e517502 --argjson ids '["S1:P1","S1:P2","S1:P3","S1:P4","S2:P5","S3:P6","S3:P7","S3:P8","S4:P9","S4:P10"]' --arg maker Context-1102
+    --argjson rules '["V5","V7","V20","V22","V23","T2","T3"]' --argjson fixids '["PDF-SEG-IMAGE","PDF-PANEL-IMAGE","PDF-SEG-DRAFT","PDF-ASSEMBLE"]' --argjson chain '["Context-1023","TestB-1027","Context-1005","TestB-1013","Context-1102"]'
+    --argjson minpx 36 --argjson banned '["Helvetica"]' '.render_width_px as $rw | .pdf_sha==$sha and (.reader_run|type=="string" and length>0) and .reader_run!=$maker and (.reader_run as $rr|(($chain|index($rr))==null))
+    and ($ids|length)>0 and ($ids|unique|length)==($ids|length) and ([.panels[].panel_id]|sort)==($ids|sort) and (.render_width_px|type=="number" and .>=360 and .<=430) and ([.panels[]|select(.verdict!="pass"
+    and .verdict!="fail")]|length==0) and ([.panels[]|select((.rule|type)!="string" or (.rule as $r|($rules|index($r))==null))]|length==0) and ([.panels[]|select(.verdict=="fail")|select((.fix_type|type)!="string"
+    or (.fix_type as $f|($fixids|index($f))==null))]|length==0) and ([.panels[]|select(has("caption_px")|not)]|length==0) and ([.panels[]|select(.caption_px!=null and ((.caption_px|type)!="number" or .caption_px<0))]|length==0)
+    and ([.panels[]|select(.verdict=="pass")|select((.caption_px|type)!="number" or (.caption_px*1080/$rw)<$minpx)]|length==0) and ([.panels[]|select(.verdict=="pass")|select((.lettering_font|type)!="string"
+    or (.lettering_font as $f|($banned|index($f))!=null))]|length==0)' plans/job_instances/PDF-LEGIBILITY-U14-noema-R3B/checklist.json
+- kind: pdf_binding
+  path: plans/job_instances/PDF-ASSEMBLE-U14-ravi-R3/unit-14.pdf
+  check: test "$(sha256sum plans/job_instances/PDF-ASSEMBLE-U14-ravi-R3/unit-14.pdf | cut -d' ' -f1)" = "1793ccc28a837bbbaee19c58739f7ea40bab5c187d06c95305caafb98e517502" && python3 plans/core/jobs/asset_checks.py
+    record-sha-full plans/job_instances/PDF-ASSEMBLE-U14-ravi-R3/record.txt pdf_sha plans/job_instances/PDF-ASSEMBLE-U14-ravi-R3/unit-14.pdf
+- kind: render_width
+  path: plans/job_instances/PDF-LEGIBILITY-U14-noema-R3B/render-1.png
+  check: python3 -c "import struct,sys; d=open('plans/job_instances/PDF-LEGIBILITY-U14-noema-R3B/render-1.png','rb').read(24); assert d[:8]==bytes([137,80,78,71,13,10,26,10]); w=struct.unpack('>I',d[16:20])[0];
+    assert 360<=w<=430, w; print(w)"
+- kind: render_set
+  path: plans/job_instances/PDF-LEGIBILITY-U14-noema-R3B/render
+  check: python3 -c "import glob,struct; fs=sorted(glob.glob('plans/job_instances/PDF-LEGIBILITY-U14-noema-R3B/render-*.png')); assert len(fs)==4, len(fs); ws=[struct.unpack('>I',open(f,'rb').read(24)[16:20])[0]
+    for f in fs]; assert all(360<=w<=430 for w in ws), ws; print(len(fs),ws)"
+- kind: hq_note
+  path: plans/hq/inbox_noema/PDF-LEGIBILITY-U14-noema-R3B-submit.md
+  check: python3 plans/core/jobs/container_checks.py note plans/hq/inbox_noema/PDF-LEGIBILITY-U14-noema-R3B-submit.md --instance PDF-LEGIBILITY-U14-noema-R3B --keys result,fail_count,verdict && python3
+    -c "import json,re,sys; c=json.load(open('plans/job_instances/PDF-LEGIBILITY-U14-noema-R3B/checklist.json')); n=open('plans/hq/inbox_noema/PDF-LEGIBILITY-U14-noema-R3B-submit.md').read(); f=sum(1 for
+    p in c['panels'] if p['verdict']=='fail'); m=dict(re.findall(r'^(fail_count|verdict):\s*(\S+)\s*$',n,re.M)); sys.exit(0 if m.get('fail_count')==str(f) and m.get('verdict')==('fail' if f else 'pass')
+    else 1)"
+git_schema: {}
+ab_role: none
+ab_existing: replace
+written_by: Noema
+instance_id: PDF-LEGIBILITY-U14-noema-R3B
+type_version: 11
+lifecycle: CLAIMABLE
+held_on: ''
+objective: 'LEGIBILITY 3B test on unit-14 assembled PDF at v11 (supersedes PDF-LEGIBILITY-U14-noema-R3 v9 CLAIMABLE, invalidated queueR276: v9 carries no min_caption_px/caption_px so verdict unbound to
+  V22, R2 divergence); min_caption_px 36 raw 1080p pin normalised in check (v11 queueR275), banned_fonts [Helvetica]; same source/panel_ids/rule_ids/fix_type_ids/chain_makers as PDF-LEGIBILITY-U14-noema-R3;
+  ravi v11 copy copies these pins exactly; CLAIMABLE lane pick, no hand run'
+source:
+- path: plans/job_instances/PDF-ASSEMBLE-U14-ravi-R3/unit-14.pdf
+  sha: bdba6e4fa769e2c70505991eceb75599e730b8bf
+- path: plans/job_instances/PDF-ASSEMBLE-U14-ravi-R3/record.txt
+  sha: 6b0834fa92a1bcb8ee26c22cd03f5bd126a30396
+- path: plans/job_instances/PDF-SEG-IMAGE-U14S1-ravi-PROD/pages.json
+  sha: a8dea15507a1ec3c69cddde62401521ff15f58ae
+- path: plans/job_instances/PDF-SEG-IMAGE-U14S2-ravi-PROD/pages.json
+  sha: 242dbcf730de4cfe31cae85dfe6d8458af0a0b5d
+- path: plans/job_instances/PDF-SEG-IMAGE-U14S3-ravi-PROD/pages.json
+  sha: a1e6eeb836f9eaee1ced05404476cb24aac8210a
+- path: plans/job_instances/PDF-SEG-IMAGE-U14S4-ravi-PROD/pages.json
+  sha: 0d53961dba7ed65083b483af0a63d0934eba91aa
+- path: plans/context/STANDARDS.draft.json
+  sha: 903f9070b37e40fd317949a1bc73db23c023922d
+scope:
+  video: section-zero
+  unit: unit-14
+  segment: ''
+  scene: ''
+  beat: ''
+target_files:
+- plans/job_instances/PDF-LEGIBILITY-U14-noema-R3B.md
+- plans/job_instances/PDF-LEGIBILITY-U14-noema-R3B/checklist.json
+- plans/job_instances/PDF-LEGIBILITY-U14-noema-R3B/render-1.png
+- plans/hq/inbox_noema/PDF-LEGIBILITY-U14-noema-R3B-submit.md
+target_paths: []
+may_create_paths:
+- /pdf_sha
+- /reader_run
+- /render_width_px
+- /panels
+depends_on_instances: []
+parent_instance: ''
+redo_of: ''
+deadline: ''
+claimed_by: ''
+claimed_at: ''
+done_at: ''
+own_minutes: ''
+attempts: 0
+writer: Noema
+reviewer_writer: Ravi
+checklist_file: plans/job_instances/PDF-LEGIBILITY-U14-noema-R3B/checklist.json
+pdf_file: plans/job_instances/PDF-ASSEMBLE-U14-ravi-R3/unit-14.pdf
+pdf_sha256: 1793ccc28a837bbbaee19c58739f7ea40bab5c187d06c95305caafb98e517502
+record_file: plans/job_instances/PDF-ASSEMBLE-U14-ravi-R3/record.txt
+panel_ids:
+- S1:P1
+- S1:P2
+- S1:P3
+- S1:P4
+- S2:P5
+- S3:P6
+- S3:P7
+- S3:P8
+- S4:P9
+- S4:P10
+maker_run: Context-1102
+chain_makers:
+- Context-1023
+- TestB-1027
+- Context-1005
+- TestB-1013
+- Context-1102
+rule_ids:
+- V5
+- V7
+- V20
+- V22
+- V23
+- T2
+- T3
+fix_type_ids:
+- PDF-SEG-IMAGE
+- PDF-PANEL-IMAGE
+- PDF-SEG-DRAFT
+- PDF-ASSEMBLE
+render_prefix: plans/job_instances/PDF-LEGIBILITY-U14-noema-R3B/render
+render_file: plans/job_instances/PDF-LEGIBILITY-U14-noema-R3B/render-1.png
+lead_inbox: inbox_noema
+priority: 10
+side: noema
+run_kind: test
+min_caption_px: 36
+expected_pages: 4
+banned_fonts:
+- Helvetica
+history:
+- 2026-12-16T18:04:05+00:00 PLANNED->PENDING minted
+- 2026-12-16T18:04:32+00:00 PENDING->CLAIMABLE inputs ready
+kill_at: ''
+---
+# PDF-LEGIBILITY — Legibility proof phone size
+## 1. Start
+Legibility proof phone size. Ready when: PDF-ASSEMBLE. Missing/sha-mismatch source: HELD held_on exact input, seal BLOCKED, take other work.
+## 2. Context
+Instance front matter; producer outputs for depends_on; locked transcript + injected standards; template/lifecycle. Nothing else needed.
+## 3. Steps
+1. Claim: `python3 plans/core/jobs/jobs.py claim <instance_id> --by <worker>` (non-zero = stop, race loser); claimed_by/at commit before work. Mint rule: target_files must include every deliverable path + note path, mint refuses otherwise; claim compares claiming run id against maker_run/chain_makers and refuses a match (reader is never the maker). rule_ids minted from the injected standards ids (e.g. T1/V5/V7 shape), never free text; fix_type_ids minted from the catalog types a legibility fail can route to (e.g. PDF-SEG-IMAGE), never free text; chain_makers minted as maker_run of the PDF-ASSEMBLE instance plus maker_runs of the PDF-SEG-IMAGE instances whose panels are judged; record_file minted from the PDF-ASSEMBLE instance (its pdf_sha pin; pdf_binding re-reads it, v7 r7-1: a paired swap of pdf+checklist+fill sha refuses against the producer pin); render_prefix/render_file minted and EVERY page render (<render_prefix>-<page>.png, count = expected_pages minted from the ASSEMBLE record) in target_files so render width and panel verdicts are sampled from named artifacts, not self-reported (v10 queueR273: R1/R2 seals carried only render-1 = score page, panel verdicts rested on unlanded renders); min_caption_px minted by the lead as the standards V22 label_min_px value RAW (px at 1080p, 36 in STANDARDS.draft.json proposed), same pin both round sides (score-pin shape, ASSEMBLE v11); the checklist check normalises measured caption_px to 1080p (caption_px*1080/render_width_px) before comparing, so the pin is never pre-scaled by hand and either side may render at any phone width 360-430 (v11 queueR275, r-1077 scale flaw: v10 left the 1080p-to-phone conversion to the minting lead, a judgement call inside a deterministic check). A mint whose injected standards carry no numeric V22 STOPs naming that gap instead of inventing a threshold in the type. (~1 min)
+2. Render pages at phone size with pdftoppm (poppler) `pdftoppm -png -scale-to-x <render_width_px> -scale-to-y -1 <pdf_file> <render_prefix>` and read the renders; balloon coverage; contrast. Checklist schema: {pdf_sha, reader_run, render_width_px: actual PNG width rendered at (360-430, machine-checked from <render_file> PNG header in target_files), panels:[{panel_id, verdict: pass|fail, rule: one of minted rule_ids cited, fix_type: one of minted fix_type_ids, required on fail, lettering_font: PDF BaseFont name of the caption lettering (pdffonts / text operators), caption_px: measured caption cap height in px at render_width_px = caption font size in pt x render_width_px / page width in pt, read from the PDF text operators, null only when the panel carries no caption lettering at all}]}; verdict pass with caption_px null or caption_px normalised to 1080p (caption_px*1080/render_width_px) below minted min_caption_px, or lettering_font in minted banned_fonts (default sans, e.g. Helvetica — V5 handwritten lettering standard), refuses in the checklist check (v10 queueR273: R2 same PDF, ravi reader pass 12/12, noema reader fail 12/12 at measured ~4.8px — no numeric threshold existed anywhere, verdict was unbound judgement; r-1063 major agreed); pdf_sha is bound to the real pdf_file by the pdf_binding check, not only to the fill; pdf_sha256 fill is unquoted 64-hex (sha256 by design, renamed v9 queueR271: mint pin-form gate refuses 64-hex *_sha fills, watchdog1203; record key and checklist field stay pdf_sha), panel_ids fill is a JSON array literal, panel_id is segment-qualified. (~3 min)
+3. Seal final commit; readback `git show FETCH_HEAD:<path> | cmp - <path>` per target file; submit note carries `instance:`, `result:`, `fail_count: <n>` and `verdict: pass|fail` lines, fail_count/verdict machine-bound to the checklist (v7 r7-2) so the consumer mint gates on them; a fail verdict routes by the checklist fix_type and PDF-RAISE10/PDF-STAMP80 must refuse verdict fail (consumer half, Ravi types). (~1 min)
+## 4. Done-check (deterministic)
+- Commit touches exactly target_files; JSON diff inside target_paths (+may_create_paths CREATE only); FILL/LINK no key add/remove.
+- Deliverable checks pass; planted verdict outside pass/fail, rule BANANA or V55 (not in minted rule_ids), fix_type BANANA or invented FOO-BAR (not in minted fix_type_ids), fail without a minted fix_type, reader_run in chain_makers, render_file PNG width outside 360-430, empty or duplicate panel_ids, empty reader_run, reader_run == maker_run, render_width_px outside phone range, pdf_sha not matching pdf_file, pass verdict with caption_px normalised to 1080p below min_caption_px (planted: 13px at width 400 = 35.1 at 1080p refuses against min 36; 14px at 400 = 37.8 passes; same caption at width 360 and 430 judges identically), pass with caption_px null, pass with banned lettering_font, panel missing caption_px, render count != expected_pages, a page render width outside 360-430 and empty note refuse; planted banana rule + empty reader + duplicate panel passed v3 exit 0; v4 regex refused real T1/V5/V7 while BANANA passed (inverted, now minted rule_ids).
+## 5. Report + git stamp
+Subject instance_id change. Trailers Job-Type:PDF-LEGIBILITY@v11 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
+## 6. Failure
+Checker refusal fix once, second FAILED cause. Kill at 10 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.
