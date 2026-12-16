@@ -72,7 +72,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U10S1-ravi-CONF
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-SEG-CONTEXT v12 post-bump confirmation (versions 11/12 after star 5; production skipped by versions_since_last_star): context pack unit-10 S1 B087-B087.4 from DONE PDF-SEGMENT-U10-ravi-PROD,
   same canonical input both sides, skill pinned at claim; ravi side CLAIMABLE lane pick queueR187'
@@ -115,10 +115,20 @@ history:
 - 2026-12-16T09:26:41+00:00 CLAIMABLE->CLAIMED by Context-0426
 - 2026-12-16T09:27:40+00:00 CLAIMED->RUNNING
 - 2026-12-16T09:27:40+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-CONTEXT-U10S1-ravi-CONF/context_pack.md
+- 2026-12-16T09:45:58+00:00 SUBMITTED->IN_REVIEW by noema-main
+- 2026-12-16T09:45:58+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T09:46:41+00:00'
 skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
 skill_sha: f3229ad058d438069458475f7cd86f74be709f92bc3f9d1b5493740948ad2a51
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-CONTEXT-U10S1-ravi-CONF/context_pack.md
+reviewed_at: '2026-12-16T09:45:58+00:00'
+review_wait_minutes: 18.3
+review:
+  by: noema-main
+  verdict: 'yes'
+  evidence: 'cross-review queueR193 answering r-989: purpose-count=1, note PASS exit 0; pdf_checks context exit 1 only cite-root unprovisioned in this checkout, so cites verified directly at b9c6d4f5 via
+    API: transcript B087 silent/B087.1-B087.4 verbatim + segments.json B087-B087.4, sampled 5 claims 0/5 wrong'
+  at: '2026-12-16T09:45:58+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

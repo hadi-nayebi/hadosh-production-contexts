@@ -95,7 +95,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U13-ravi-PROD
 type_version: 16
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: 'blocker fixed: pdf_segment_check changelog-reference scope fix landed n-2080 (selftest 204/204), unit-13 changelog bullets no longer refuse'
 objective: 'PDF-SEGMENT v16 segment unit-13 locked transcript; production run (Hadi 03:13 D21: graduated type, all remaining instances for this video minted; one run, side-chat agent review, no both-sides
   cross-run); output kept as real draft, not shown to Hadi before Unit 6 stamped'
@@ -150,12 +150,22 @@ history:
 - 2026-12-16T09:35:29+00:00 CLAIMABLE->CLAIMED by Context-0435
 - 2026-12-16T09:35:56+00:00 CLAIMED->RUNNING
 - 2026-12-16T09:35:56+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEGMENT-U13-ravi-PROD/segments.json
+- 2026-12-16T09:46:13+00:00 SUBMITTED->IN_REVIEW by noema-main
+- 2026-12-16T09:46:13+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T09:55:29+00:00'
 skill_path: plans/job_types/_skills/PDF-SEGMENT.skill.md
 skill_sha: 83728d3c34e1b79c9d171b994ab261cbe596136991a4c1680613fbbcfaa36d4f
 paused_minutes: 0.0
 held_count: 2
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEGMENT-U13-ravi-PROD/segments.json
+reviewed_at: '2026-12-16T09:46:13+00:00'
+review_wait_minutes: 10.3
+review:
+  by: noema-main
+  verdict: 'yes'
+  evidence: 'cross-review queueR193 answering r-989: deliverable checks verbatim exit 0 (segments PASS with compartments/unit-13.json fetched at fresh head, record true, note PASS); beats/panels sampled
+    vs segments.json structure 0/5 wrong'
+  at: '2026-12-16T09:46:13+00:00'
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments

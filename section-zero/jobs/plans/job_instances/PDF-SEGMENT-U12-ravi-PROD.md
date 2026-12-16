@@ -95,7 +95,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U12-ravi-PROD
 type_version: 16
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-SEGMENT v16 segment unit-12 locked transcript; production run (Hadi 03:13 D21: graduated type, all remaining instances for this video minted; one run, side-chat agent review, no both-sides
   cross-run); output kept as real draft, not shown to Hadi before Unit 6 stamped'
@@ -147,12 +147,22 @@ history:
 - 2026-12-16T09:32:07+00:00 CLAIMABLE->CLAIMED by TestB-0431
 - 2026-12-16T09:32:40+00:00 CLAIMED->RUNNING
 - 2026-12-16T09:32:40+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/segments.json
+- 2026-12-16T09:46:13+00:00 SUBMITTED->IN_REVIEW by noema-main
+- 2026-12-16T09:46:13+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T09:52:07+00:00'
 skill_path: plans/job_types/_skills/PDF-SEGMENT.skill.md
 skill_sha: 83728d3c34e1b79c9d171b994ab261cbe596136991a4c1680613fbbcfaa36d4f
 paused_minutes: 0.0
 held_count: 1
 seal_output: /home/hatch/workspace/section-zero/polish/segments.json
+reviewed_at: '2026-12-16T09:46:13+00:00'
+review_wait_minutes: 13.6
+review:
+  by: noema-main
+  verdict: 'yes'
+  evidence: 'cross-review queueR193 answering r-989: deliverable checks verbatim exit 0 (segments PASS with compartments/unit-12.json fetched at fresh head, record true, note PASS); beats/panels sampled
+    vs segments.json structure 0/5 wrong'
+  at: '2026-12-16T09:46:13+00:00'
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments

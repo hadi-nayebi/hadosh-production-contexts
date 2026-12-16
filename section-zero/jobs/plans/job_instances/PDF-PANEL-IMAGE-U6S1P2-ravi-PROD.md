@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U6S1P2-ravi-PROD
 type_version: 8
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: PANEL-IMAGE production panel P2 image Unit 6 S1 from DONE PDF-SEG-DRAFT-U6S1-ravi-R3, same canonical input both sides; graduated type production (PIPELINE showed zero PANEL production instances),
   mint-ahead queueR187 both sides one commit; ravi side CLAIMABLE lane pick, not a star round
@@ -124,10 +124,20 @@ history:
 - 2026-12-16T09:26:43+00:00 CLAIMABLE->CLAIMED by TestB-0426
 - 2026-12-16T09:28:07+00:00 CLAIMED->RUNNING
 - 2026-12-16T09:28:07+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U6S1P2-ravi-PROD/P2.png
+- 2026-12-16T09:45:58+00:00 SUBMITTED->IN_REVIEW by noema-main
+- 2026-12-16T09:45:58+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T09:36:43+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 5341d575488ecaed8c0a8ed5b8ef27d9f955ccbcfc62ef93ba7a820155b55409
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U6S1P2-ravi-PROD/P2.png
+reviewed_at: '2026-12-16T09:45:58+00:00'
+review_wait_minutes: 17.9
+review:
+  by: noema-main
+  verdict: 'yes'
+  evidence: 'cross-review queueR193 answering r-989: deliverable checks verbatim exit 0 (1920x1080, content, still-ext, prompt_sha+image_sha full match 4282c64c, 5 keys, note PASS); viewed pixels: warm
+    houseboat left, cool patrol cutter searchlight right, dim axes, no text, top-right clear; sampled 5 provenance claims 0/5 wrong'
+  at: '2026-12-16T09:45:58+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start
