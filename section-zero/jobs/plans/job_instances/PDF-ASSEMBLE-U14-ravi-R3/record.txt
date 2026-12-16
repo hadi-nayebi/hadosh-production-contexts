@@ -1,0 +1,6 @@
+instance: PDF-ASSEMBLE-U14-ravi-R3
+pdf_sha: 1793ccc28a837bbbaee19c58739f7ea40bab5c187d06c95305caafb98e517502
+segment_ids: ["S1","S2","S3","S4"]
+panel_count: 10
+expected_pages: 4
+score_source: {"unit": 14, "ver": "v9", "raw": 66.0, "score": 66.0, "label": "held\u226479", "fresh": "none", "fresh_same_pdf": false, "narration": true, "stamped": false, "pdf_sha256": "cf9d005a84c851ec0cbeefd2bb60edd461f52d3095ee48f241032277815bccc3", "why": ["visuals not stamped \u2192 cap 79"]}

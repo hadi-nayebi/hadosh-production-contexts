@@ -1,0 +1,23 @@
+[
+ {
+  "job_id": "TLDR-1102",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-ASSEMBLE-U14-ravi-R3-submit.md",
+   "hq/lane_tldr/Context/20261216-1102.md",
+   "hq/lane_tldr/Context/20261216-1102.session.log",
+   "job_instances/PDF-ASSEMBLE-U14-ravi-R3/panel_map.json",
+   "job_instances/PDF-ASSEMBLE-U14-ravi-R3/record.txt",
+   "job_instances/PDF-ASSEMBLE-U14-ravi-R3/unit-14.pdf"
+  ],
+  "deletes": [],
+  "lines_added": 73,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "PDF-ASSEMBLE-U14-ravi-R3 assembled unit-14.pdf checks 6/6",
+  "enqueued_at": 1797437176.438172
+ }
+]

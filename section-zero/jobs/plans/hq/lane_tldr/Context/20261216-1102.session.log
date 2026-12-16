@@ -1,0 +1,38 @@
+session_id: ctx-worker-20261216-1102-a1
+11:02:27 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md; cat plans/hq/lane_tldr/Context/20261216-1059.md
+11:02:27 step 1 EXIT 0 read type and prev TLDR
+11:02:38 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse --short=12 FETCH_HEAD; ls plans/hq/lane_tldr/Context/20261216-1059* plans/hq/lane_tldr/Context/20261216-1056-resp.md
+11:02:40 step 2 EXIT 0 fetched fresh head; prev 1059 resp pending one wake only
+11:02:40 DECIDE proceed claim; missing resp is one wake, not more than one
+11:02:47 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1102 --side ravi --claim
+11:02:57 step 3 EXIT 0 lane_wake output in scratch/ctx1102-wake.txt
+11:03:08 step 4 RUN read history files + instance + later file
+11:03:08 step 4 EXIT 0 history+instance read to scratch
+11:03:21 step 5 RUN sed instance front matter; cat _later
+11:03:21 step 5 EXIT 0 instance fills read
+11:03:36 step 6 RUN verify source shas; pdfscore 14; inspect segments/pages/prior record
+11:03:36 step 6 EXIT 0 sources/pdfscore inspected
+11:03:49 step 7 RUN grep assemble tooling in prior logs/scripts
+11:03:49 step 7 EXIT 0 tooling search done
+11:04:04 step 8 RUN inspect pdf_checks assembled/scene-lines/panel-map; check panel images + reportlab
+11:04:04 step 8 EXIT 0 checks inspected
+11:04:17 step 9 RUN check pdf libs
+11:04:18 step 9 EXIT 0 libs checked
+11:04:34 step 10 RUN build PDF via matplotlib scratch script
+11:04:39 step 10 EXIT 0 PDF+record built
+11:04:49 step 11 RUN emit panel_map via pdf_checks --emit; write submit note
+11:04:49 step 11 EXIT 0 panel_map emitted submit note written
+11:04:59 step 12 RUN pdftoppm page1+2 thumbnails
+11:04:59 step 12 EXIT 0 thumbnails rendered
+11:05:21 step 13 RUN six deliverable checks verbatim from instance
+11:05:21 step 13 EXIT 0 deliverable checks run
+11:05:27 step 14 RUN jobs.py --help / seal usage
+11:05:27 step 14 EXIT 0 usage read
+11:05:34 step 15 RUN jobs.py seal --help
+11:05:34 step 15 EXIT 0 seal usage
+11:05:41 step 16 RUN jobs.py seal PDF-ASSEMBLE-U14-ravi-R3 --output plans/job_instances/PDF-ASSEMBLE-U14-ravi-R3/unit-14.pdf
+11:05:41 step 16 EXIT 0 sealed
+11:06:02 step 17 RUN write TLDR 20261216-1102.md
+11:06:02 step 17 EXIT 0 TLDR written
+11:06:11 step 18 RUN jobcommit TLDR-1102 --files instance pdf record panel_map submit TLDR sessionlog --author ravi
+11:06:16 step 18 EXIT 0 jobcommit queued TLDR-1102
