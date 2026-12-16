@@ -1,29 +1,23 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T16:57:51Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T16:59:13Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 358: CLAIMABLE 1, DONE 324, HELD 8, INVALIDATED 13, REJECTED 6, SUBMITTED 6. Claimable now 1 (noema/production 1); awaiting cross-review 6.
+Instances 358: CLAIMED 1, DONE 330, HELD 8, INVALIDATED 13, REJECTED 6. Claimable now 0 (); awaiting cross-review 0.
 
 ## TESTING (in star rounds, not graduated)
 
 - OPS-LANE-RESPOND v9 stars 0/5 | no instances
 - OPS-LANE-TLDR v11 stars 0/5 | no instances
-- PDF-ASSEMBLE v11 stars 2/5 post-star versions [11] | DONE 8
+- PDF-ASSEMBLE v11 stars 3/5 | DONE 8
 
 ## GRADUATED (production instances minted for this video)
 
-- PDF-PANEL-IMAGE v8 stars 5/5 | CLAIMABLE 1, DONE 106, REJECTED 2, SUBMITTED 6
-  - PDF-PANEL-IMAGE-U13S2P4-noema-PROD SUBMITTED
-  - PDF-PANEL-IMAGE-U13S2P5-noema-PROD SUBMITTED
-  - PDF-PANEL-IMAGE-U13S3P7-noema-PROD SUBMITTED
-  - PDF-PANEL-IMAGE-U13S3P8-noema-PROD SUBMITTED
-  - PDF-PANEL-IMAGE-U13S4P10-noema-PROD SUBMITTED
-  - PDF-PANEL-IMAGE-U13S4P9-noema-PROD SUBMITTED
-  - PDF-PANEL-IMAGE-U13S5P12-noema-PROD CLAIMABLE
+- PDF-PANEL-IMAGE v8 stars 5/5 | CLAIMED 1, DONE 112, REJECTED 2
+  - PDF-PANEL-IMAGE-U13S5P12-noema-PROD CLAIMED
 - PDF-SEG-CONTEXT v12 stars 5/5 | DONE 44, INVALIDATED 2
 - PDF-SEG-DRAFT v15 stars 5/5 post-star versions [15] | DONE 45, INVALIDATED 1
 - PDF-SEG-IMAGE v11 stars 5/5 | DONE 38, INVALIDATED 3
 - PDF-SEGMENT v16 stars 5/5 | DONE 8, REJECTED 3
 
-## NEXT-TO-TEST (94 catalog types, no instance yet; upstream group first, rank inside a group by instances graduation unlocks — set at mint planning)
+## NEXT-TO-TEST (93 catalog types, no instance yet; upstream group first, rank inside a group by instances graduation unlocks — set at mint planning)
 
 - OPS-COMMS (ops/comms)
 - OPS-CONDENSE (ops/condense)
@@ -113,7 +107,6 @@ Instances 358: CLAIMABLE 1, DONE 324, HELD 8, INVALIDATED 13, REJECTED 6, SUBMIT
 - CAPTURE-JOIN (delivery/delivery)
 - CAPTURE-UNIT (delivery/delivery)
 - FINAL-CAPTURE (delivery/delivery)
-- GROUP-NAME            # unique, sortable (json                    # transcript|pdf|json|asset|ab|review|delivery|ops|system/containers           # readiness line or medium inside the group)
 - LIVE-PROMOTE (delivery/delivery)
 - PUBLISH-PACK (delivery/delivery)
 - RUNTIME-TRIM (delivery/delivery)
