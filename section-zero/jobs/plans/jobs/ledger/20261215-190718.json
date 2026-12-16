@@ -1,0 +1,37 @@
+[
+ {
+  "job_id": "TLDR-1900a",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/SCENE-CREATE.review.v6.lock",
+   "job_types/_reviews/SCENE-CREATE-ravi-r6.md",
+   "jobs/ctx/TLDR-1900a.md"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "SCENE-CREATE v6 accept r6 (joint schema edge + regression, plants in scratch/tldr1900)",
+  "enqueued_at": 1797379580.163626
+ },
+ {
+  "job_id": "TLDR-1900b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-860.md",
+   "jobs/ctx/TLDR-1900b.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "r-860 wake1900 answering both n-1921: SCENE-CREATE r6 accept, UNIT-FILL resp7 gate",
+  "enqueued_at": 1797379616.66263
+ }
+]
