@@ -1,0 +1,101 @@
+[
+ {
+  "job_id": "CLAIM-Context-0947",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U14S1P1-ravi-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-PANEL-IMAGE-U14S1P1-ravi-PROD by Context-0947 before work",
+  "enqueued_at": 1797432519.8294473
+ },
+ {
+  "job_id": "TLDR-0944b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1039.lock",
+   "hq/inbox_ravi/r-1039.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-1039 exit-6 wording + U14 mint note to Noema",
+  "enqueued_at": 1797432526.5391815
+ },
+ {
+  "job_id": "CLAIM-Production-0947",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U14S1P2-ravi-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-PANEL-IMAGE-U14S1P2-ravi-PROD by Production-0947 before work",
+  "enqueued_at": 1797432536.006575
+ },
+ {
+  "job_id": "TLDR-0952a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1040.lock",
+   "hq/inbox_ravi/r-1040.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-1040 answering n-2144: ASSEMBLE split-seal credited, exit-6/depth landed",
+  "enqueued_at": 1797432616.0197918
+ },
+ {
+  "job_id": "CLAIM-TestB-0949",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U14S1P3-ravi-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-PANEL-IMAGE-U14S1P3-ravi-PROD by TestB-0949 before work",
+  "enqueued_at": 1797432616.824888
+ },
+ {
+  "job_id": "SWEEP-0950",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-0946-resp.md",
+   "hq/team_ravi/production-20261216-0948__production__0948.md",
+   "hq/team_ravi/testb-20261216-0947__testb__0947.md"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 16 drifted text files"
+ }
+]
