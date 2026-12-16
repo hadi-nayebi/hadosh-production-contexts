@@ -79,8 +79,8 @@ instance_id: PDF-PANEL-IMAGE-U8S1P1-noema-R4
 type_version: 8
 lifecycle: CLAIMABLE
 held_on: ''
-objective: 'PANEL-IMAGE round 4 (star 4/5): panel P1 image for Unit 8 S1 from DONE PDF-SEG-DRAFT-U8S1-ravi-R5 draft (varied input, R3 was U7S1 P2), same canonical input both sides; Noema mirror minted CLAIMABLE
-  by Noema main queueR155 answering r-954, Execute lane picks'
+objective: 'PANEL-IMAGE round 4 (star 4/5): panel P1 image for Unit 8 S1 from DONE PDF-SEG-DRAFT-U8S1-ravi-R5 draft (varied input, R3 was U7S1 P2), same canonical input both sides; noema side minted CLAIMABLE
+  by wake0213 mirroring ravi R4 (r-954) for Execute lane pick'
 source:
 - path: plans/job_instances/PDF-SEG-DRAFT-U8S1-ravi-R5/draft.json
   sha: 6b0418deb3d21e6074a03d892d4d21bec1811f36
@@ -116,10 +116,10 @@ attempts: 0
 writer: Noema
 reviewer_writer: Ravi
 side: noema
-priority: 30
+priority: 20
 history:
-- 2026-12-16T07:18:43+00:00 PLANNED->PENDING minted
-- 2026-12-16T07:18:52+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-16T07:18:44+00:00 PLANNED->PENDING minted
+- 2026-12-16T07:18:46+00:00 PENDING->CLAIMABLE inputs ready
 kill_at: ''
 ---
 # PDF-PANEL-IMAGE — One generated panel image

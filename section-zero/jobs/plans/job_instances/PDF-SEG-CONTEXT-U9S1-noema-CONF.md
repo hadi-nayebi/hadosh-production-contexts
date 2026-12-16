@@ -108,7 +108,7 @@ attempts: 0
 writer: Noema
 reviewer_writer: Ravi
 side: noema
-priority: 20
+priority: 10
 skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
 history:
 - 2026-12-16T07:15:37+00:00 PLANNED->PENDING minted
