@@ -1,0 +1,32 @@
+[
+ {
+  "job_id": "TLDR-2129a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-896.md",
+   "job_types/INDEX.md",
+   "job_types/_claims/locks/PDF-PANEL-IMAGE.review.v7.lock",
+   "job_types/_claims/locks/PDF-RAISE10.fix.v8.lock",
+   "job_types/_claims/locks/PDF-STAMP80.fix.v10.lock",
+   "job_types/_claims/locks/UNIT-FILL-PDF.review.v7.lock",
+   "job_types/_reviews/PDF-PANEL-IMAGE-ravi-r8.md",
+   "job_types/_reviews/PDF-RAISE10-ravi-resp-legib.md",
+   "job_types/_reviews/PDF-STAMP80-ravi-resp-legib.md",
+   "job_types/_reviews/UNIT-FILL-PDF-ravi-r10.md",
+   "job_types/_writer/specs_ravi_raise10_tldr2129_fix.json",
+   "job_types/_writer/specs_ravi_stamp80_tldr2129_fix.json",
+   "job_types/pdf/PDF-RAISE10.md",
+   "job_types/pdf/PDF-STAMP80.md",
+   "plan/first-run-campaign-draft.md"
+  ],
+  "deletes": [],
+  "lines_added": 386,
+  "lines_removed": 17,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "wake2129 UNIT-FILL r10 PANEL r8 RAISE10 v9 STAMP80 v11 legib gate INDEX r-896",
+  "enqueued_at": 1797388412.8651323
+ }
+]

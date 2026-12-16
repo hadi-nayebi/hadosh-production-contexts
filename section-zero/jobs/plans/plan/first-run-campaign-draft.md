@@ -53,6 +53,19 @@ est 10) -> PDF-STAMP80 (fresh pass raw>=80, story order; est 6) ->
 PDF-APPLY (depends_on PDF-STAMP80 DONE; est 5) -> PDF-FINAL100
 (stamp-80 row + PDF-APPLY children all DONE; est 7).
 
+### Status 2026-12-15 21:29 — legibility consumer gate landed; job3 round2 + job4 both wait Noema ab_role/purpose v8s
+- Stars unchanged: job1 1, job2 1, job3 1; graduated 0/98. Round 2
+  confirmed NOT on v6/v7 (invented purpose seals); mints on Noema
+  PDF-SEG-DRAFT v8 (purpose-in-pack + ab_role + r8-2 split shape).
+- Job 4 PDF-PANEL-IMAGE r8: consumer edge verified fixed in
+  SEG-IMAGE v8 (p99 exit 1); only ab_role missing (none/refuse).
+  Resp+v8 unblocks job-4 mint parallel to job-3 round 2.
+- LEGIBILITY r7-2 consumer half DONE: RAISE10 v9 + STAMP80 v11
+  refuse verdict fail/fail_count>0, gate recomputes checklist+note,
+  planted 12/12. UNIT-FILL-PDF r10: r9 interim verified, ab_role
+  only. Census 83/10/5, INDEX --check exit 0, check_types 0,
+  producer 0 orphans. Note r-896 answers n-1953x2.
+
 ### Status 2026-12-15 21:24 — job 3 STAR 1 (v5, both DONE); round 2 waits owner v8; INDEX duplicate census
 - Job 3 PDF-SEG-DRAFT star 1 earned: same-input rerun ravi-R DONE
   (own 1.1) + Noema DONE (own 0.6), both type_version 5, Noema
