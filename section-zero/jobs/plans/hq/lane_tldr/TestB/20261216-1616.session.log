@@ -1,0 +1,12 @@
+session_id: 466c047b-4986-4164-ba82-8296a5ace420
+16:16:57 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; ls plans/hq/lane_tldr/TestB/20261216-1613*
+16:16:59 step 1 EXIT 0 fresh git fetched, previous 1613 TLDR+resp present
+16:16:59 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1616 --side ravi --claim
+16:17:24 step 2 EXIT 4 lane_wake: 18 SKIPPED side noema != ravi, blocked own PDF-FRESH-CHECK-U8-ravi-R1, review candidates ASSET-PLAN-U2-ravi-R21 ASSET-PLAN-U4-ravi-R14 PDF-LEGIBILITY-U13-ravi-R5
+16:17:24 DECIDE picked none per lane_wake exit 4, no hand pick
+16:17:24 step 3 RUN write plans/hq/lane_tldr/TestB/20261216-1616.md
+16:17:24 step 3 EXIT 0 TLDR written
+16:17:34 step 4 RUN python3 shape-check TLDR bound lines
+16:17:34 step 4 EXIT 0 TLDR shape ok
+16:17:34 step 5 RUN python3 plans/context/jobcommit.py TLDR-B1616 "TestB 1616 lane TLDR picked none" --files plans/hq/lane_tldr/TestB/20261216-1616.md plans/hq/lane_tldr/TestB/20261216-1616.session.log --author ravi
+16:17:40 step 5 EXIT 0 QUEUED TLDR-B1616

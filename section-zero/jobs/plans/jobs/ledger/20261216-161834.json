@@ -1,0 +1,124 @@
+[
+ {
+  "job_id": "TLDR-1613c",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1188.lock",
+   "hq/inbox_ravi/r-1188.md"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "answer n-2226 under D39, C145 closed, refill contest C143/C156",
+  "enqueued_at": 1797455844.4827108
+ },
+ {
+  "job_id": "TLDR-B1616",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1616.md",
+   "hq/lane_tldr/TestB/20261216-1616.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1616 lane TLDR picked none",
+  "enqueued_at": 1797455855.1813571
+ },
+ {
+  "job_id": "TLDR-1616",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1616-resp.md",
+   "hq/lane_tldr/Context/20261216-1616-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1616",
+  "enqueued_at": 1797455860.4876695
+ },
+ {
+  "job_id": "TLDR-1617",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1617.md",
+   "hq/lane_tldr/Context/20261216-1617.session.log",
+   "hq/lane_tldr/TestB/20261216-1616-resp.md",
+   "hq/lane_tldr/TestB/20261216-1616-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 47,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 1616 idle"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1617 picked none exit4",
+  "enqueued_at": 1797455883.325319
+ },
+ {
+  "job_id": "TLDR-1613d",
+  "author": "ravi",
+  "files": [
+   "hq/tldr_response_check.py"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glue gate accepts noema none-no-decision form, plant 30/30",
+  "enqueued_at": 1797455889.2954316
+ },
+ {
+  "job_id": "TLDR-P1617",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1617.md",
+   "hq/lane_tldr/Production/20261216-1617.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1617 picked none exit 4",
+  "enqueued_at": 1797455893.5908082
+ },
+ {
+  "job_id": "SWEEP-1618",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1614-resp.md",
+   "hq/team_ravi/context-20261216-1616__context__1616.md",
+   "hq/team_ravi/production-20261216-1615__production__1615.md"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

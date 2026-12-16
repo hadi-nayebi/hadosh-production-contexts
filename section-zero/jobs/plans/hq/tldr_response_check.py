@@ -165,6 +165,10 @@ def judge_noema(t):
         miss.append("no found:")
     m = NOEMA_RE.search(ravi)
     if not m:
+        # Hadi-approved no-decision form (AGENTS 2026-12-16 16:01): an empty note
+        # is overhead; "noema: none, no decision" is compliant, not a miss.
+        if re.search(r"noema:\s*none,\s*no decision", ravi):
+            return miss
         return miss + ["no noema: r-<id>"]
     n = m.group(1)
     info = NOTE_LOOKUP[0](n)
@@ -371,6 +375,8 @@ def selftest():
         assert nf == ["no found:"], nf                                       # 11 missing found refused
         nn = judge_noema(t("14:30:10", "[RAVI → LIAISON 14:30] found: x did: y"))
         assert nn == ["no noema: r-<id>"], nn                                # 12 missing noema refused
+        nd = judge_noema(t("14:30:10", "[RAVI → LIAISON 14:30] found: x did: none, because y noema: none, no decision"))
+        assert nd == [], nd                                                  # 12b no-decision form passes (16:01)
         gh = judge_noema(t("14:30:10", "[RAVI → LIAISON 14:30] found: x did: y noema: r-999"))
         assert gh == ["noema: r-999 does not exist"], gh                     # 13 nonexistent note refused
         un = judge_noema(t("14:30:10", "[RAVI → LIAISON 14:30] found: x did: y noema: r-202"))
@@ -416,7 +422,7 @@ def selftest():
     assert len(m28) == 1 and "did not paste verbatim" in m28[0], m28                             # 28 tagless + summarised: both named
     m29 = judge(aturn("sz-deviation-top10", "", "Deviation round done"))[2]
     assert len(m29) == 1 and "prefix owner: producer sz-deviation-top10" in m29[0], m29          # 29 no evidence: producer named owner
-    print("selftest 29/29 OK")
+    print("selftest 30/30 OK")
 
 
 if __name__ == "__main__":

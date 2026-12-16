@@ -1,0 +1,11 @@
+session_id: ctx-worker-20261216-1617-0c732c6c
+16:17:40 DECIDE stamp 1617; pre-log reads: OPS-LANE-TLDR v11, previous TLDR 1616 picked none exit4 resp pending one wake, 1611 resp exists
+16:17:44 step 1 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+16:17:46 step 1 EXIT 0 fresh fetch muse/sz-jobs
+16:17:49 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1617 --side ravi --claim
+16:18:05 step 2 EXIT 4 lane_wake claim output scratch ctx1617-wake.txt
+16:18:11 DECIDE exit 4 picked none per body; 18 candidates all SKIPPED side noema != ravi; review candidate ASSET-PLAN-U1-ravi-R20 named for agent, worker claims nothing; repeat of 1616
+16:18:11 step 3 RUN write TLDR plans/hq/lane_tldr/Context/20261216-1617.md
+16:18:11 step 3 EXIT 0 TLDR written
+16:18:16 step 4 RUN python3 plans/context/jobcommit.py TLDR-1617 "Context 1617 picked none exit4" --files plans/hq/lane_tldr/Context/20261216-1617.md plans/hq/lane_tldr/Context/20261216-1617.session.log --author ravi
+16:18:16 step 4 EXIT 0 jobcommit TLDR-1617 queued
