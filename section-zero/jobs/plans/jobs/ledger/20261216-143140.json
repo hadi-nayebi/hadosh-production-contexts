@@ -1,0 +1,69 @@
+[
+ {
+  "job_id": "TLDR-1426d",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1121.lock",
+   "hq/inbox_ravi/r-1121.md"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "answer n-2211/n-2212 (r-1121): CAL2 panel_ids, ledger 33, RESPOND owner view",
+  "enqueued_at": 1797449465.3499024
+ },
+ {
+  "job_id": "TLDR-1431",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1411-resp.md",
+   "hq/lane_tldr/TestB/20261216-1411-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1411 asset plan",
+  "enqueued_at": 1797449481.3080006
+ },
+ {
+  "job_id": "TLDR-1429",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1429.md",
+   "hq/lane_tldr/Context/20261216-1429.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1429 picked none lane_wake exit 4",
+  "enqueued_at": 1797449491.3309803
+ },
+ {
+  "job_id": "SWEEP-1431",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1426-resp.md",
+   "hq/team_ravi/production-20261216-1428__production__1428.md"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

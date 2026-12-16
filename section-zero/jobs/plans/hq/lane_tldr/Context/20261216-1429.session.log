@@ -1,0 +1,6 @@
+session_id: context-worker-20261216-1429-8d41
+14:30:00 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; ls previous TLDR/resp; date
+14:30:27 step 1 EXIT 0 fetched FETCH_HEAD 84c1957e4d7fbbcba75d97bd644c0c2f2ebceb10; previous 1426 TLDR+resp present; OPS-LANE-TLDR v11 read
+14:30:27 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1429 --side ravi --claim
+14:30:54 step 2 EXIT 4 NONE claimable; 7 candidates SKIPPED side noema != ravi; blocked own PDF-FRESH-CHECK-U10-ravi-R2; review instead PDF-LEGIBILITY-U4-ravi-CAL2
+14:30:54 step 3 RUN write TLDR 20261216-1429.md; jobcommit TLDR-1429 TLDR+session log
