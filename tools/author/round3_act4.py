@@ -130,7 +130,7 @@ def _proj(c, t, q):
     d = [q[i]-c[i] for i in range(3)]; z = sum(d[i]*f[i] for i in range(3))
     return _W/2 + sum(d[i]*r[i] for i in range(3))*_F/z, _H/2 - sum(d[i]*u[i] for i in range(3))*_F/z
 _P, _T, _ = _cs.camera(world)
-def label_out(q, half_w, t_in, t_end, fade=0.5):
+def label_out(q, half_w, t_in, t_end, fade=0.95):   # 0.95: the std exit (0.9 s) plus a frame, so a label has wholly gone before its edge reaches title-safe (r10 text check)
     t = t_in
     while t < t_end:
         x, _y = _proj(_P(t), _T(t), q)
@@ -178,7 +178,8 @@ def screen(id, tier, x, y, txt, t_in, t_out, why, align="left"):
 # under the line's start until the camera carries it out of the frame
 for id, yr, txt in [("y17", 2017, "2017")]:
     _q = [XY(yr), RIVER_Y, 0.0]
-    if yr == 2017: _tin, _tout = "@series.writing+0.5", label_out(_q, 60, _cs.resolve("@series.writing+0.5"), _T_OUT)
+    # round 10 (text check: '2017' was still fading at the frame edge at 132.5 s): it comes with the first stage, on 'predicting', so it has its full time before the camera carries it out
+    if yr == 2017: _tin, _tout = "@series.predicting", label_out(_q, 60, _cs.resolve("@series.predicting"), _T_OUT)
     else: _tin, _tout = label_in(_q, 20, 200, _cs.resolve("@series.writing"), _T_OUT), STAGES_OUT   # round 10: 'today' comes in as the travelling camera brings the line's end into the frame
     if isinstance(_tout, float) and _tout >= _T_OUT: _tout = STAGES_OUT
     if _tin is None: continue

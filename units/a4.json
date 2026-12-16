@@ -21,7 +21,7 @@
     "preset": "rise"
    },
    "out": {
-    "at": 132.123,
+    "at": 131.673,
     "dur": "std"
    },
    "pinned": [
@@ -121,7 +121,7 @@
     "preset": "rise"
    },
    "out": {
-    "at": 133.449,
+    "at": 132.999,
     "dur": "std"
    },
    "pinned": [
@@ -516,12 +516,12 @@
     0.0
    ],
    "in": {
-    "at": "@series.writing+0.5",
+    "at": "@series.predicting",
     "dur": "std",
     "preset": "fade"
    },
    "out": {
-    "at": 133.016,
+    "at": 131.473,
     "dur": "std"
    },
    "pinned": [

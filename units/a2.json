@@ -943,10 +943,11 @@
    "type": "pin",
    "id": "s17-phys",
    "at3d": [
-    -820,
+    -610,
     0,
     120
    ],
+   "at3d_why": "round 10: the lower wide shot (r9 review B2) puts x -820 at 390 px, so the 848 px caption crossed title-safe (r10 text check); at -610, the street just east of the old district and 110 m from its stacks, it stands at about 530 px, wholly inside",
    "in": {
     "at": "@minds.something:end+0.2",
     "dur": "std",
@@ -981,11 +982,11 @@
    "type": "pin",
    "id": "s17-cog",
    "at3d": [
-    760,
+    690,
     0,
     -300
    ],
-   "at3d_why": "round 8 (r7 review B2: the two captions sat on one line, 45 px apart, and read as one sentence): the minds caption stands 420 m further into the east district, 116 px higher in the frame (605 against 721 at 69 s), so each caption is over its own district and the two read as two lines; the farther place suits 'reach'",
+   "at3d_why": "round 8 (r7 review B2: the two captions sat on one line, 45 px apart, and read as one sentence): the minds caption stands 420 m further into the east district (round 10: 70 m west, at x 690, so its right edge stays inside title-safe in the lower wide shot), 116 px higher in the frame (605 against 721 at 69 s), so each caption is over its own district and the two read as two lines; the farther place suits 'reach'",
    "in": {
     "at": "@minds.reach",
     "dur": "std",
