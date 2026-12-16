@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U14S1P1-ravi-PROD
+result: P1.png 1920x1080 single full-frame warm workshop, row of chunky wooden blocks on bench at left, one wooden block lifted glowing halfway across centre, tray of glowing round tokens at right, unlabelled chalk arrows on board behind; no readable text/letters/numbers/balloons/collage split/seam seen on viewing attempt 1; provenance prompt_sha 6eedb0a08276 image_sha db7a55837e37

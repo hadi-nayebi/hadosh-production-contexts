@@ -1,0 +1,22 @@
+session_id: ctx-worker-20261216-0947-8f3d012e
+09:48:17 DECIDE stamp 20261216-0947 from scheduled_for 09:47; OPS-LANE-TLDR v11 read; prev 0944 TLDR picked none, resp not yet present (one wake, not >1)
+09:48:21 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+09:48:23 step 1 EXIT 0 fresh head fetched
+09:48:29 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0947 --side ravi --claim
+09:48:40 step 2 EXIT 0 lane_wake output in scratch ctx0947-wake.txt
+09:48:50 step 3 RUN cat instance + brief + prompt + history files listed by lane_wake
+09:48:50 step 3 EXIT 0 history+brief read
+09:48:58 step 4 RUN media.image_gen prompt=P1.prompt.txt verbatim size=1920x1080
+09:49:17 step 4 EXIT 0 media.image_gen 1920x1080 webp id e620cfff-f66c-47c7-983c-a7271b96d0f5
+09:49:17 step 5 RUN convert webp to plans/job_instances/PDF-PANEL-IMAGE-U14S1P1-ravi-PROD/P1.png via PIL
+09:49:19 step 5 EXIT 0 P1.png written
+09:49:51 DECIDE viewed P1.png attempt 1: single full-frame warm workshop, wooden blocks left, one lifted glowing block centre, tray glowing round tokens right, unlabelled chalk arrows, no text/letters/numbers/balloons/collage split/seam; seal attempt 1, no re-prompt
+09:49:51 step 6 RUN write P1.provenance.txt + submit note with computed prompt_sha/image_sha; run 3 instance deliverable checks
+09:49:53 step 6 EXIT 0 provenance+submit written, 3 instance checks exit 0 (see check1-3)
+09:50:01 step 7 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U14S1P1-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U14S1P1-ravi-PROD/P1.png
+09:50:01 step 7 EXIT 0 sealed (see lifecycle/own_minutes)
+09:50:22 step 8 RUN write TLDR 20261216-0947.md; run 2 OPS-LANE-TLDR v11 deliverable checks with report_file/lane substituted
+09:50:22 step 8 EXIT 0 TLDR written, OPS checks run (see exits)
+09:50:37 UNCLEAR step 8 yaml split broke on --- inside check; rerun OPS checks via jobs.read parser
+09:50:48 step 9 RUN python3 plans/context/jobcommit.py TLDR-0947 "Context 0947 PDF-PANEL-IMAGE-U14S1P1-ravi-PROD submitted" --files instance P1.png provenance submit TLDR session.log --author ravi (TLDR session UNCLEAR corrected to 1 first)
+09:50:49 step 9 EXIT 0 jobcommit queued TLDR-0947 (verify in fresh git, agent action 2)
