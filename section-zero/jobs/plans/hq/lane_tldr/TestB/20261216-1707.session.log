@@ -1,0 +1,10 @@
+session_id: TestB-1707-cb7bc149
+17:07:58 step 1 RUN ls previous TLDR + cat OPS-LANE-TLDR.md
+17:07:58 step 1 EXIT 0 previous 1704 paired resp present; type v11 read
+17:07:58 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+17:08:04 step 2 EXIT 0 fetched ac3999149
+17:08:04 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1707 --side ravi --claim
+17:08:45 step 3 EXIT 4 NONE claimable, 22 SKIPPED (19 side noema != ravi, 3 ASSET-ADOPT not graduated); blocked own PDF-FRESH-CHECK-U8-ravi-R1
+17:08:45 DECIDE picked none MINIMAL per exit 4; no hand choice
+17:08:45 step 4 RUN write TLDR + jobcommit TLDR-B1707
+17:08:51 step 4 EXIT 0 TLDR written

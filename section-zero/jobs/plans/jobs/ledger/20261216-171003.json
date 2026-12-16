@@ -1,0 +1,90 @@
+[
+ {
+  "job_id": "TLDR-B1707",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1707-resp.md",
+   "hq/lane_tldr/TestB/20261216-1707-resp.session.log",
+   "hq/lane_tldr/TestB/20261216-1707.md",
+   "hq/lane_tldr/TestB/20261216-1707.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 46,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB 1707 lane TLDR picked none exit4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1707 lane response",
+  "enqueued_at": 1797458931.9319468
+ },
+ {
+  "job_id": "MANIFESTO-1709",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/manifesto-20261216-1707-2__manifesto__1707.md",
+   "job_types/_claims/locks/PDF-LEGIBILITY.fix.v13.lock",
+   "job_types/pdf/PDF-LEGIBILITY.md",
+   "jobs/ctx/MANIFESTO-1709.md",
+   "manifesto/20261216-17.md"
+  ],
+  "deletes": [],
+  "lines_added": 57,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 17:00: kill-reason gate, LEGIBILITY v14 W-EST fix, D39-D43 consolidation, time ledger fresh",
+  "enqueued_at": 1797458955.8227692
+ },
+ {
+  "job_id": "TLDR-1709",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1707-resp.md",
+   "hq/lane_tldr/TestB/20261216-1707-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1707 idle agent",
+  "enqueued_at": 1797458981.7053576
+ },
+ {
+  "job_id": "SYNC-MERGE-1709",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1710",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261216-1707__context__1707.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
