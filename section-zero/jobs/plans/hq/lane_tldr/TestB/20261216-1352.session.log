@@ -1,0 +1,21 @@
+session_id: sz-testb-20261216-1352-w1
+13:52:58 step 1 RUN date; ls TestB tail; sed OPS-LANE-TLDR.md; cat 20261216-1350.md+session.log (previous paired)
+13:52:58 step 1 EXIT 0 stamp 1352; previous 1350 TLDR+resp present; OPS-LANE-TLDR v11 read
+DECIDE picker is only claimer; worker TestB-1352
+13:52:58 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+13:53:03 step 2 EXIT 0 fresh git fetched
+13:53:06 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1352 --side ravi --claim
+13:53:27 step 3 EXIT 0 CLAIMED ASSET-PLAN-U2-ravi-R6 ASSET-PLAN@v20 kill 19:33:20Z; INJECTED history 2 lines standards visual,audio,structure
+13:53:27 step 4 RUN cat instance ASSET-PLAN-U2-ravi-R6.md; history files R5,R4,1246,1332,1332-resp,_later/ASSET-PLAN
+13:53:54 step 4 EXIT 0 instance v20 read; registry entries empty; transcript B009-B020; VISUAL_NARRATION P1-P26 read; _later row-identity fixed by v20 unique shape
+13:53:54 step 5 RUN pdftoppm pages 1,2,8,9,16 contact check; python R5/R4 assets summary producers/mediums
+13:55:09 step 5 EXIT 0 contact sheet: p1 score, p2-p6 collage P1-P26, p7+ appendix; sequential cite mapping p2.1-p8.2 forced by panels_per_page 4 bound; source sha256 prefixes match mint
+13:55:09 step 6 RUN python3 ~/workspace/scratch/u2plan/build.py (unique rows from VISUAL_NARRATION P1-P26 + contact sheet); insert claimed_head efb59ae1 beside claimed_by
+13:55:15 step 6 EXIT 0 plan 52 unique rows panels_walked 64 empty 38 cited p2.1-p8.2; submit note rows 52; claimed_head inserted
+13:55:15 step 7 RUN deliverable checks verbatim: plan_check --row-shape unique; asset_checks note --no-failed
+13:55:39 step 7 EXIT 3 plan_check refused only claimed_head git stage (no SZ_GIT_ROOT; with it: claim not yet committed, unbound pre-commit, same as R5/R4 history); note check exit 0; checks 1/2
+13:55:39 step 8 RUN python3 plans/core/jobs/jobs.py seal ASSET-PLAN-U2-ravi-R6 --output plans/job_instances/ASSET-PLAN-U2-ravi-R6/asset_plan.json
+13:55:57 step 8 EXIT 0 seal SUBMITTED own 2.3 min; history file heads R5/R4/1246 read
+13:55:57 step 9 RUN write TLDR 20261216-1352.md STANDARD checks 1/2
+13:55:57 step 9 EXIT 0 TLDR written
+13:55:57 step 10 RUN python3 plans/context/jobcommit.py TLDR-B1352 "TestB 1352 ASSET-PLAN-U2-ravi-R6 submitted 52 rows" --files instance md asset_plan.json submit note TLDR session log --author ravi

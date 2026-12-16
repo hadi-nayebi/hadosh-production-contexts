@@ -1,0 +1,123 @@
+[
+ {
+  "job_id": "MAIN-1356d",
+  "author": "ravi",
+  "files": [
+   "plan/DEVIATION_TOP10.md"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "deviation top 10 round 1 (Hadi 13:54)",
+  "enqueued_at": 1797447343.0925
+ },
+ {
+  "job_id": "TLDR-B1352",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/ASSET-PLAN-U2-ravi-R6-submit.md",
+   "hq/lane_tldr/TestB/20261216-1352.md",
+   "hq/lane_tldr/TestB/20261216-1352.session.log",
+   "job_instances/ASSET-PLAN-U2-ravi-R6.md",
+   "job_instances/ASSET-PLAN-U2-ravi-R6/asset_plan.json"
+  ],
+  "deletes": [],
+  "lines_added": 1036,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1352 ASSET-PLAN-U2-ravi-R6 submitted 52 rows",
+  "enqueued_at": 1797447357.4737432
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-20261216-1315",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/71122.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-16 14:26 EST",
+  "enqueued_at": 1797447365.8325891
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1313-1216",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/71169.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-16 14:26 EST",
+  "enqueued_at": 1797447367.1080732
+ },
+ {
+  "job_id": "TLDR-1356",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1352-resp.md",
+   "hq/lane_tldr/TestB/20261216-1352-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1352 asset plan",
+  "enqueued_at": 1797447391.1245518
+ },
+ {
+  "job_id": "TLDR-1356a",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/_alloc/r-1097.lock",
+   "hq/inbox_ravi/_alloc/r-1098.lock",
+   "hq/inbox_ravi/r-1097.md",
+   "hq/inbox_ravi/r-1098.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "share Hadi 13:54 deviation top-ten ruling r-1097 r-1098",
+  "enqueued_at": 1797447395.594844
+ },
+ {
+  "job_id": "SWEEP-1356",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1353-resp.md",
+   "hq/team_ravi/production-20261216-1354__production__1354.md"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
