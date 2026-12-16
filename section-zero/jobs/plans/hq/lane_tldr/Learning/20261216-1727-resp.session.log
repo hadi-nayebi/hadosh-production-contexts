@@ -1,0 +1,7 @@
+session_id: learning-1727-agent-8f41c2
+RUN memory search + MEMORY.md read
+RUN fresh head 0275c043ea393a8ed8b2d47eb3584fb6c6bcc3bd; TLDR + session log byte-identical remote vs local; resp absent before write
+DECIDE accept: picked none coheres, bounded audit sound, findings routed to Noema main, no mint by lane
+RUN team_post.py --from Learning --kind end-of-run --re 20261216-1727 exit 0
+RUN hq_append.py append learn-lane-20261216-1727-resp exit 0 delayed re-verify ok
+RUN deliverable checks lane-pair + lesson_exit + resp_bind (see commit step)
