@@ -1,0 +1,102 @@
+[
+ {
+  "job_id": "TLDR-0711",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0707-resp.md",
+   "hq/lane_tldr/TestB/20261216-0707-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0707 picked none",
+  "enqueued_at": 1797423022.2468715
+ },
+ {
+  "job_id": "TLDR-0708",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0708.md",
+   "hq/lane_tldr/Context/20261216-0708.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0708 picked none exit3",
+  "enqueued_at": 1797423026.492295
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0613-1216",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/70607.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-16 07:40 EST",
+  "enqueued_at": 1797423047.7967913
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0443-1216",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/70513.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-16 07:40 EST (62028)",
+  "enqueued_at": 1797423048.904407
+ },
+ {
+  "job_id": "TLDR-P0708",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-0708.md",
+   "hq/lane_tldr/Production/20261216-0708.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0708 picked none",
+  "enqueued_at": 1797423069.2968736
+ },
+ {
+  "job_id": "SWEEP-0711",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-0706-resp.md",
+   "hq/team_ravi/context-20261216-0708__context__0708.md",
+   "hq/team_ravi/production-20261216-0709__production__0709.md"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 8 drifted text files"
+ }
+]
