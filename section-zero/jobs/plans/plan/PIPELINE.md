@@ -1,3 +1,6 @@
+# PIPELINE — testing / graduated / next (generated 2026-12-16T12:24:42Z by core/jobs/pipeline.py; do not hand-edit)
+
+Instances 234: CLAIMABLE 12, CLAIMED 2, DONE 195, HELD 8, INVALIDATED 10, REJECTED 6, SUBMITTED 1. Claimable now 12 (noema/production 6, noema/test 1, ravi/production 5); awaiting cross-review 1.
 # PIPELINE — testing / graduated / next (generated 2026-12-16T12:23:02Z by core/jobs/pipeline.py; do not hand-edit)
 
 Instances 228: CLAIMABLE 10, CLAIMED 1, DONE 192, HELD 8, INVALIDATED 10, REJECTED 6, SUBMITTED 1. Claimable now 10 (noema/production 6, noema/test 1, ravi/production 3); awaiting cross-review 1.
@@ -5,6 +8,8 @@ Instances 228: CLAIMABLE 10, CLAIMED 1, DONE 192, HELD 8, INVALIDATED 10, REJECT
 ## TESTING (in star rounds, not graduated)
 
 - OPS-LANE-RESPOND v9 stars 0/5 | no instances
+- OPS-LANE-TLDR v11 stars 0/5 | no instances
+- PDF-SEG-IMAGE v11 stars 4/5 | CLAIMABLE 1, DONE 8, INVALIDATED 2, REJECTED 1, SUBMITTED 1
 - OPS-LANE-TLDR v10 stars 0/5 | no instances
 - PDF-SEG-IMAGE v10 stars 3/5 | CLAIMABLE 1, DONE 8, INVALIDATED 2, REJECTED 1, SUBMITTED 1
   - PDF-SEG-IMAGE-U11S1-noema-R5 CLAIMABLE
@@ -12,6 +17,13 @@ Instances 228: CLAIMABLE 10, CLAIMED 1, DONE 192, HELD 8, INVALIDATED 10, REJECT
 
 ## GRADUATED (production instances minted for this video)
 
+- PDF-PANEL-IMAGE v8 stars 5/5 | CLAIMABLE 11, CLAIMED 2, DONE 25, REJECTED 2
+  - PDF-PANEL-IMAGE-U10S1P5-ravi-PROD CLAIMED
+  - PDF-PANEL-IMAGE-U10S2P10-ravi-PROD CLAIMABLE
+  - PDF-PANEL-IMAGE-U10S2P6-ravi-PROD CLAIMABLE
+  - PDF-PANEL-IMAGE-U10S2P7-ravi-PROD CLAIMABLE
+  - PDF-PANEL-IMAGE-U10S2P8-ravi-PROD CLAIMABLE
+  - PDF-PANEL-IMAGE-U10S2P9-ravi-PROD CLAIMABLE
 - PDF-PANEL-IMAGE v8 stars 5/5 | CLAIMABLE 9, CLAIMED 1, DONE 22, REJECTED 2
   - PDF-PANEL-IMAGE-U11S2P6-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U11S3P7-noema-PROD CLAIMABLE
@@ -19,6 +31,7 @@ Instances 228: CLAIMABLE 10, CLAIMED 1, DONE 192, HELD 8, INVALIDATED 10, REJECT
   - PDF-PANEL-IMAGE-U11S4P10-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U11S4P11-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U11S4P9-noema-PROD CLAIMABLE
+  - PDF-PANEL-IMAGE-U9S4P11-ravi-PROD CLAIMED held_on tldr0710 prompt fixed upstream (single-frame, sequence removed), reactivating
   - PDF-PANEL-IMAGE-U8S3P6-ravi-PROD CLAIMED held_on tldr0710 prompt fixed upstream single full-frame, reactivating
   - PDF-PANEL-IMAGE-U9S2P6-ravi-PROD CLAIMABLE held_on watchdog0658 mint fix landed in this commit: hq_note check path inbox_ravi (U9S2P6 also upstream prompt wording)
   - PDF-PANEL-IMAGE-U9S4P10-ravi-PROD CLAIMABLE held_on tldr0710 prompt fixed upstream (chat-window removed, single full-frame), reactivating

@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "TLDR-0721a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1017.lock",
+   "hq/inbox_ravi/r-1017.md",
+   "job_instances/PDF-PANEL-IMAGE-U10S2P10-ravi-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U10S2P6-ravi-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U10S2P7-ravi-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U10S2P8-ravi-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U10S2P9-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U10S1-ravi-PROD-R/briefs/P5.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S1-ravi-PROD-R/briefs/P5.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S1-ravi-PROD-R/draft.json",
+   "job_instances/PDF-SEG-DRAFT-U10S2-ravi-PROD/briefs/P10.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S2-ravi-PROD/briefs/P10.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S2-ravi-PROD/briefs/P6.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S2-ravi-PROD/briefs/P6.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S2-ravi-PROD/briefs/P7.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S2-ravi-PROD/briefs/P7.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S2-ravi-PROD/briefs/P8.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S2-ravi-PROD/briefs/P8.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S2-ravi-PROD/briefs/P9.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S2-ravi-PROD/briefs/P9.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S2-ravi-PROD/draft.json",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 809,
+  "lines_removed": 18,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint U10S1P5+U10S2P6-P10 ravi panels, collage wording fixed upstream, r-1017 answering n-2109/n-2110",
+  "enqueued_at": 1797423943.9343078
+ },
+ {
+  "job_id": "TLDR-0720",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0720-resp.md",
+   "hq/lane_tldr/Context/20261216-0720-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0720 accept",
+  "enqueued_at": 1797423954.7409558
+ }
+]
