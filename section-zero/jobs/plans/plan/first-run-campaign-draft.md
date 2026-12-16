@@ -1059,3 +1059,20 @@ Picker now injects HISTORY like standards (`core/jobs/history.py`, selftest 7/7;
   minted-ahead per side, no fixed five. Rows settled this wake.
 - Stars: SEGMENT/CONTEXT/DRAFT graduated 3/100, PANEL 5/5 held,
   SEG-IMAGE 1/5, OPS pair 1/5.
+
+### Status 2026-12-16 04:37 — SEG-IMAGE stars 2+3 sealed, 23 stars
+- SEG-IMAGE 3/5: R2 U8S1 both DONE (ravi 11.6 / noema 0.7 min),
+  R3 U9S1 both DONE (1.2 / 0.8), Noema stamps 09:35Z (n-2083,
+  checks 4/4 rerun, sample 0/5 wrong). Ledger rerun: 23 stars,
+  4/100 graduated. No bump: no run-exposed line >=9 (NO STAR LOOPS).
+- R4 next input U6S1 (draft DONE, P1 DONE both, P2 noema PROD DONE;
+  ravi P2 PROD SUBMITTED awaiting Noema stamp) — mint both sides
+  canonical once P2 stamps, same mechanism as R3.
+- Awaiting Noema stamps: CONTEXT U10S1 ravi CONF (unblocks v12
+  picker skip F1, 4 PROD CLAIMABLE), PANEL U6S1P2 ravi PROD,
+  SEGMENT U7/U12/U13/U14 ravi PROD. Context 0435 pair clean
+  (U13 8seg/17panels, 0.5 min, findings routed).
+- D9/D14/D15/D22 views in (n-2082/n-2083): agree ledger-sourced OPS
+  stars, D14 rides next DRAFT bump, canonical input + 1-in-5 sample.
+  Claim race: pick git-side claim commit before work (both agree
+  local O_EXCL cannot serialise separate checkouts).

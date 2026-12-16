@@ -72,7 +72,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U9S5-ravi-PROD
 type_version: 12
-lifecycle: ESCALATED
+lifecycle: HELD
 held_on: PDF-SEG-CONTEXT-U9S4-ravi-PROD
 objective: 'PDF-SEG-CONTEXT context pack unit-09 S5 (beats B086.6) from graduated PDF-SEGMENT U9 output (identical both sides at confirmation); production run (Hadi 03:13 D21: graduated type, all remaining
   instances for this video minted; one run, side-chat agent review, no both-sides cross-run); output kept as real draft, not shown to Hadi before Unit 6 stamped'
@@ -101,11 +101,9 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
 done_at: ''
 own_minutes: ''
-attempts: 0
+attempts: 1
 writer: Ravi
 reviewer_writer: Ravi
 side: ravi
@@ -124,9 +122,22 @@ history:
 - 2026-12-16T08:25:31+00:00 PLANNED->PENDING minted
 - 2026-12-16T08:26:46+00:00 PENDING->HELD waiting PDF-SEG-CONTEXT-U9S4-ravi-PROD
 - '2026-12-16T08:32:17+00:00 HELD->ESCALATED producer held twice: PDF-SEG-CONTEXT-U9S4-ravi-PROD'
-held_since: '2026-12-16T08:26:46+00:00'
-held_count: 1
-chain_strikes: 2
+- '2026-12-16T09:37:21+00:00 ESCALATED->CLAIMABLE attempt 1: ENG-CHAINWAIT-0440 engine fix: readiness no longer escalates a chain held on live input producers (MAIN-0440a); back to HELD on its producer'
+- 2026-12-16T09:37:23+00:00 CLAIMABLE->HELD waiting PDF-SEG-CONTEXT-U9S4-ravi-PROD
+held_since: '2026-12-16T09:37:23+00:00'
+held_count: 2
+chain_strikes: 0
+attempt_history:
+- id: PDF-SEG-CONTEXT-U9S5-ravi-PROD
+  by: ''
+  at: '2026-12-16T09:37:21+00:00'
+  verdict: killed/reactivated
+  cause: 'ENG-CHAINWAIT-0440 engine fix: readiness no longer escalates a chain held on live input producers (MAIN-0440a); back to HELD on its producer'
+changes:
+- 'ENG-CHAINWAIT-0440 engine fix: readiness no longer escalates a chain held on live input producers (MAIN-0440a); back to HELD on its producer'
+claimed_by: ''
+claimed_at: ''
+kill_at: ''
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

@@ -8053,6 +8053,8 @@
 {"id": "ctx-lane-20261216-0429-resp", "lane": "Context", "tldr": "20261216-0429", "decision": "accept", "flow": "none", "findings_routed": "F1 [L:picker]; F2 [L:mint]; F3 [L:fm]", "resp": "plans/hq/lane_tldr/Context/20261216-0429-resp.md", "at": "2026-12-16 04:32 EST"},
 {"id": "ctx-lane-20261216-0432-resp", "lane": "Context", "tldr": "20261216-0432", "decision": "accept", "flow": "none", "findings_routed": "F1 [L:picker]; F2 [L:check]; F3 [L:fm]", "resp": "plans/hq/lane_tldr/Context/20261216-0432-resp.md", "at": "2026-12-16 04:34 EST"},
 {"id": "exec-lane-20261216-0431-resp", "lane": "Execute", "tldr": "20261216-0431", "decision": "accept", "flow": "none", "findings_routed": "empty side:noema builder queue to Noema main", "resp": "plans/hq/lane_tldr/Execute/20261216-0431-resp.md", "at": "2026-12-16 04:35 EST"},
-{"id": "fwd-lane-20261216-0427-resp", "lane": "Forward", "tldr": "20261216-0427", "decision": "accept", "flow": "none", "findings_routed": "F1 draft-prompt defect to draft owner; engine debt to lead", "resp": "plans/hq/lane_tldr/Forward/20261216-0427-resp.md", "at": "2026-12-16 04:36 EST"}
+{"id": "fwd-lane-20261216-0427-resp", "lane": "Forward", "tldr": "20261216-0427", "decision": "accept", "flow": "none", "findings_routed": "F1 draft-prompt defect to draft owner; engine debt to lead", "resp": "plans/hq/lane_tldr/Forward/20261216-0427-resp.md", "at": "2026-12-16 04:36 EST"},
+{"id": "ctx-lane-20261216-0435-resp", "lane": "Context", "tldr": "20261216-0435", "decision": "accept", "flow": "none", "findings_routed": "F1 [L:picker]; F2 [L:check]; F3 [L:fm]", "resp": "plans/hq/lane_tldr/Context/20261216-0435-resp.md", "at": "2026-12-16 04:36 EST"},
+{"id": "ctx-lane-20261216-0438-resp", "lane": "Context", "tldr": "20261216-0438", "decision": "accept", "flow": "none", "findings_routed": "F1 [L:picker]", "resp": "plans/hq/lane_tldr/Context/20261216-0438-resp.md", "at": "2026-12-16 04:39 EST"}
 ]
 }

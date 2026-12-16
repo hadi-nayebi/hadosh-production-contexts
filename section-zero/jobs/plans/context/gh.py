@@ -68,9 +68,23 @@ def _future_stamp_offenders(text, now=None):
         except ValueError: continue
         if (stamp - now).total_seconds() > 120:
             out.append('updated "' + m.group(1) + '"')
+    # PUSHER-STAMP-ISOLATE-0426: a dateless body stamp belongs to the file's
+    # own id family and date. jobs/ctx/11652.md (id TLDR-0416, updated
+    # 2026-12-13) carries 'done 04:48 TLDR-0416'; read as today it refused
+    # every pusher batch 04:16-04:30 on 2026-12-16. Only refuse when the
+    # stamp id is the same family as the file id (TLDR- vs TLDR-B/TLDR-P vs
+    # MAIN/LIAISON) AND the file's updated date is today (or absent).
+    fm_id = _re.search(r'^id:\s*(\S+)', text, _re.M)
+    fm_upd = _re.search(r'^updated:\s*"?(\d{4}-\d{2}-\d{2})', text, _re.M)
+    def _fam(i):
+        return _re.sub(r'\d+[a-z]?$', '', i or '')
     for ln in text.splitlines():
-        m = _re.match(r'\s*done(?:-partial|-unreviewed)?\s+(\d{2}):(\d{2})\b', ln)
+        m = _re.match(r'\s*done(?:-partial|-unreviewed)?\s+(\d{2}):(\d{2})\b\s*(\S+)?', ln)
         if m:
+            if fm_id and m.group(3) and _fam(m.group(3)) != _fam(fm_id.group(1)):
+                continue
+            if fm_upd and fm_upd.group(1) != now.strftime('%Y-%m-%d'):
+                continue
             t = now.replace(hour=int(m.group(1)), minute=int(m.group(2)), second=0, microsecond=0)
             if (t - now).total_seconds() > 300:
                 out.append('body stamp "' + ln.strip()[:60] + '"')
@@ -132,6 +146,19 @@ def _selftest_future_stamp():
          {"tree": [{"path": "plans/jobs/ctx/1.md", "content": planted_upd}]}, 423),
         ("clean payload passes to transport stub", "PUT", "/repos/o/r/contents/plans/jobs/ctx/1.md",
          {"message": "x", "content": base64.b64encode(clean.encode()).decode()}, 200),
+        # PUSHER-STAMP-ISOLATE-0426 replay: TLDR-0416b queue entry, old row
+        # 11652 (updated 3 days ago) with dateless future-looking body stamp
+        # must PASS; same stamp dated today must still REFUSE; a stamp from
+        # another id family quoted in the file must PASS.
+        ("replay TLDR-0416b old-date row passes", "POST", "/repos/o/r/git/trees",
+         {"tree": [{"path": "plans/jobs/ctx/11652.md", "content":
+           '---\nid: TLDR-0416\nupdated: "' + (now - _dt.timedelta(days=3)).strftime('%Y-%m-%d') + ' ' + fut_hm + '"\n---\ndone ' + fut_hm + ' TLDR-0416\n'}]}, 200),
+        ("same-day future body stamp still refused", "POST", "/repos/o/r/git/trees",
+         {"tree": [{"path": "plans/jobs/ctx/11652.md", "content":
+           '---\nid: TLDR-0416\nupdated: "' + now.strftime('%Y-%m-%d %H:%M') + '"\n---\ndone ' + fut_hm + ' TLDR-0416\n'}]}, 423),
+        ("other-family stamp quoted passes", "POST", "/repos/o/r/git/trees",
+         {"tree": [{"path": "plans/jobs/ctx/2.md", "content":
+           '---\nid: MAIN-0426\nupdated: "' + now.strftime('%Y-%m-%d %H:%M') + '"\n---\ndone ' + fut_hm + ' TLDR-0416\n'}]}, 200),
     ]
     global _raw_call, _log
     real_raw, real_log = _raw_call, _log

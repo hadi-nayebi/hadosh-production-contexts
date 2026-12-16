@@ -346,16 +346,40 @@ def mint(tid, fill):
     write(p, fm, body); return iid
 
 # ---------- readiness ----------
+DEAD_OR_STUCK = {"ESCALATED", "REJECTED", "INVALIDATED", "CANCELLED", "KILLED", "FAILED", "CONDENSED"}
+
+def _chain_wait(d, fms, st, root="."):
+    """MAIN-0440 (pipe10 engine fix ENG-CHAINWAIT-0440): True when producer d is HELD only for an
+    input reason that is still moving: every not-done dep of d exists and is live (not escalated/dead),
+    and every missing source of d is a target file of one of d's deps (it will be produced). Such a
+    producer is a normal chain wait, never a strike. A producer held on a manual/non-input reason, an
+    empty held_on, a dead/escalated dep or a source nothing produces is a real stall and still strikes."""
+    fm = fms.get(d)
+    if not fm or fm.get("lifecycle") != "HELD": return False
+    held = {x.strip() for x in str(fm.get("held_on") or "").split(",") if x.strip()}
+    deps = fm.get("depends_on_instances") or []
+    srcs = [x.get("path", "") for x in fm.get("source") or [] if isinstance(x, dict)]
+    if not held or not held <= (set(deps) | set(srcs)): return False          # manual / non-input hold
+    produced = {t for x in deps for t in ((fms.get(x) or {}).get("target_files") or [])}
+    for x in deps:
+        if st.get(x) in ("DONE", "LANDED", "CONDENSED"): continue
+        if x not in st or st.get(x) in DEAD_OR_STUCK: return False
+    for sp in srcs:
+        if not os.path.exists(os.path.join(root, sp)) and sp not in produced: return False
+    return True
+
 def readiness(root="."):
-    st = {fm["instance_id"]: fm.get("lifecycle") for _, fm, _ in all_inst()}
+    _all = list(all_inst())
+    st = {fm["instance_id"]: fm.get("lifecycle") for _, fm, _ in _all}
+    fms = {fm["instance_id"]: fm for _, fm, _ in _all}
     out = []
-    for p, fm, body in all_inst():
+    for p, fm, body in _all:
         if fm.get("lifecycle") not in ("PENDING", "HELD"): continue
         deps = fm.get("depends_on_instances") or []
         missing = [d for d in deps if st.get(d) not in ("DONE", "LANDED", "CONDENSED")]
         srcs = [s for s in fm.get("source") or [] if isinstance(s, dict) and not os.path.exists(os.path.join(root, s.get("path", "")))]
         if missing or srcs:
-            prod_held = [d for d in missing if st.get(d) == "HELD"]
+            prod_held = [d for d in missing if st.get(d) == "HELD" and not _chain_wait(d, fms, st, root)]
             if prod_held and fm["lifecycle"] == "HELD":
                 fm["chain_strikes"] = fm.get("chain_strikes", 0) + 1
                 if fm["chain_strikes"] >= 2:
@@ -571,7 +595,16 @@ def reactivate(iid, change):
     fm.setdefault("attempt_history", []).append({"id": iid, "by": fm.get("claimed_by"), "at": iso(now()), "verdict": "killed/reactivated", "cause": change})
     for k in ("claimed_by", "claimed_at", "kill_at", "skill_path", "skill_sha"): fm.pop(k, None)
     fm["attempts"] = fm.get("attempts", 0) + 1; fm.setdefault("changes", []).append(change)
-    move(fm, "CLAIMABLE", f"attempt {fm['attempts']}: {change}"); write(p, fm, body)
+    move(fm, "CLAIMABLE", f"attempt {fm['attempts']}: {change}")
+    # MAIN-0440: a reactivated job whose inputs are not ready goes back to HELD on them (readiness
+    # format), never CLAIMABLE on a missing producer; its chain strikes restart.
+    st = {f["instance_id"]: f.get("lifecycle") for _, f, _ in all_inst()}
+    miss = [d for d in fm.get("depends_on_instances") or [] if st.get(d) not in ("DONE", "LANDED", "CONDENSED")]
+    srcs = [x["path"] for x in fm.get("source") or [] if isinstance(x, dict) and x.get("path") and not os.path.exists(x["path"])]
+    fm["chain_strikes"] = 0
+    if miss or srcs:
+        move(fm, "HELD", "waiting " + ",".join(miss + srcs)); fm["held_on"] = ",".join(miss + srcs)
+    write(p, fm, body)
 
 def invalidate(iid, reason):
     """mark iid and every transitive dependent INVALIDATED; returns ids; caller re-mints / runs readiness"""
@@ -775,6 +808,22 @@ def selftest():
     ok += expect_fail(claim, "STALE", "w1")                                         # fresh foreign lock refuses
     old = time.time() - CLAIM_LOCK_STALE_S - 5; os.utime(lk, (old, old))
     claim("STALE", "w1"); assert read(inst_path("STALE"))[0]["lifecycle"] == "CLAIMED"; ok += 1
+    # MAIN-0440 ENG-CHAINWAIT: a 3-link chain held on live producers never escalates (U9 08:26->08:32 UTC)
+    srcp = os.path.join(d, "src", "t.md")
+    mint("T-FILL", {"instance_id": "K0", "objective": "k", "source": [{"path": srcp}], "target_files": ["k0.json", os.path.join(d, "k0.out")], "target_paths": ["/x"], "scope": {"unit": "k0"}})
+    mint("T-FILL", {"instance_id": "K1", "objective": "k", "source": [{"path": srcp}], "target_files": ["k1.json"], "target_paths": ["/x"], "depends_on_instances": ["K0"], "scope": {"unit": "k1"}})
+    mint("T-FILL", {"instance_id": "K2", "objective": "k", "source": [{"path": srcp}], "target_files": ["k2.json"], "target_paths": ["/x"], "depends_on_instances": ["K1"], "scope": {"unit": "k2"}})
+    mint("T-FILL", {"instance_id": "K3", "objective": "k", "source": [{"path": srcp}, {"path": os.path.join(d, "k0.out")}], "target_files": ["k3.json"], "target_paths": ["/x"], "depends_on_instances": ["K2"], "scope": {"unit": "k3"}})
+    for _ in range(4): readiness("/")
+    assert [read(inst_path(x))[0]["lifecycle"] for x in ("K0", "K1", "K2", "K3")] == ["CLAIMABLE", "HELD", "HELD", "HELD"]; ok += 1  # input-held chain stays HELD
+    # producer on a manual (non-input) hold is a real stall: dependent still escalates
+    mint("T-FILL", {"instance_id": "M1", "objective": "m", "source": [{"path": srcp}], "target_files": ["m1.json"], "target_paths": ["/x"], "scope": {"unit": "m1"}, "held_on": "manual hold: owner review"})
+    mint("T-FILL", {"instance_id": "M2", "objective": "m", "source": [{"path": srcp}], "target_files": ["m2.json"], "target_paths": ["/x"], "depends_on_instances": ["M1"], "scope": {"unit": "m2"}})
+    for _ in range(3): readiness("/")
+    assert read(inst_path("M2"))[0]["lifecycle"] == "ESCALATED"; ok += 1           # real second failure still escalates
+    # reactivate an escalated job whose producer is not ready -> HELD on it, not CLAIMABLE
+    reactivate("M2", "ENG-CHAINWAIT engine fix")
+    _m2 = read(inst_path("M2"))[0]; assert _m2["lifecycle"] == "HELD" and _m2["held_on"] == "M1" and _m2["chain_strikes"] == 0; ok += 1
     shutil.rmtree(d); print(f"selftest PASS {ok}/{ok}")
 
 def quoting_selftest(d, base):
@@ -912,7 +961,7 @@ def main():
     elif a.cmd == "seal": print(seal(a.instance, a.output))
     elif a.cmd == "review": print(review(a.instance, a.by, a.verdict, a.evidence) or "DONE")
     elif a.cmd == "kill-scan": print("\n".join(kill_scan(a.now)) or "none")
-    elif a.cmd == "reactivate": reactivate(a.instance, a.change); print("CLAIMABLE")
+    elif a.cmd == "reactivate": reactivate(a.instance, a.change); print(read(inst_path(a.instance))[0].get("lifecycle"))
     elif a.cmd == "invalidate": print("\n".join(invalidate(a.instance, a.reason)))
     elif a.cmd == "children":   # composite close proof: every child with parent_instance == instance is finished
         kids = [(fm["instance_id"], fm.get("lifecycle", ""), fm.get("type_id", ""))

@@ -1,0 +1,164 @@
+[
+ {
+  "job_id": "TLDR-0426b",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0426.session.log",
+   "job_instances/PDF-PANEL-IMAGE-U6S1P2-ravi-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U6S1P2-ravi-PROD/P2.png",
+   "job_instances/PDF-PANEL-IMAGE-U6S1P2-ravi-PROD/P2.provenance.txt",
+   "jobs/ctx/TLDR-0426b.md"
+  ],
+  "deletes": [],
+  "lines_added": 142,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0426 PDF-PANEL-IMAGE-U6S1P2-ravi-PROD SUBMITTED",
+  "enqueued_at": 1797413355.1330104
+ },
+ {
+  "job_id": "MAIN-0426Q",
+  "author": "ravi",
+  "files": [
+   "context/gh.py"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "stamp gate: body stamp refused only same id family + same date; TLDR-0416b replay planted (PUSHER-STAMP-ISOLATE-0426)",
+  "enqueued_at": 1797413795.3371992
+ },
+ {
+  "job_id": "MAIN-0437a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-988.lock",
+   "hq/inbox_ravi/r-988.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-988 pipeline board merge, assets, OPS-INSTANCE-CREATE",
+  "enqueued_at": 1797413846.5281675
+ },
+ {
+  "job_id": "MAIN-0440a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "job_instances/PDF-SEG-CONTEXT-U9S4-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U9S5-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U9S3-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U9S4-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U9S5-ravi-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 144,
+  "lines_removed": 40,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ENG-CHAINWAIT-0440: readiness never escalates a chain held on live input producers; reactivate lands HELD on unready producers; CLI prints real lifecycle; planted 3 cases (selftest 85/85); 5 Unit 9 CONTEXT/DRAFT production jobs reactivated ESCALATED->HELD on producer",
+  "enqueued_at": 1797413883.9159558
+ },
+ {
+  "job_id": "TLDR-0437b",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0437.md",
+   "hq/lane_tldr/TestB/20261216-0437.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0437 picked none exit4",
+  "enqueued_at": 1797413902.563073
+ },
+ {
+  "job_id": "TLDR-0439",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0437-resp.md",
+   "hq/lane_tldr/TestB/20261216-0437-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0437 picked none",
+  "enqueued_at": 1797413927.018993
+ },
+ {
+  "job_id": "TLDR-P0438",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-0438.md",
+   "hq/lane_tldr/Production/20261216-0438.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0438 MINIMAL picked none starved",
+  "enqueued_at": 1797413948.4697247
+ },
+ {
+  "job_id": "SYNC-MERGE-0440",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0440",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-989.md",
+   "hq/lane_tldr/Context/20261216-0435-resp.md",
+   "hq/lane_tldr/Production/20261216-0435-resp.md",
+   "hq/team_ravi/context-20261216-0436__context__0436.md",
+   "hq/team_ravi/testb-20261216-0436__testb__0436.md",
+   "hq/team_ravi/testb-20261216-0438__testb__0438.md",
+   "plan/PIPELINE.md",
+   "plan/first-run-campaign-draft.md"
+  ],
+  "deletes": [],
+  "lines_added": 136,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 11 drifted text files"
+ }
+]
