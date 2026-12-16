@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "CLAIM-TestB-1222",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U10-ravi-R1.md"
+  ],
+  "deletes": [],
+  "lines_added": 216,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-LEGIBILITY-U10-ravi-R1 by TestB-1222 before work",
+  "enqueued_at": 1797441791.8738053
+ },
+ {
+  "job_id": "MAIN-1213b",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "job_instances/PDF-LEGIBILITY-U10-ravi-R1.md",
+   "job_instances/PDF-LEGIBILITY-U9-ravi-R2.md"
+  ],
+  "deletes": [],
+  "lines_added": 214,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "PDF-LEGIBILITY R1(U10)+R2(U9) ravi test mint CLAIMABLE; mint gate exempts sha256sum-bound *_sha (selftest 118/118)",
+  "enqueued_at": 1797441810.3191383
+ },
+ {
+  "job_id": "SWEEP-1223",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1220-resp.md",
+   "hq/team_ravi/context-20261216-1221__context__1221.md",
+   "hq/team_ravi/production-20261216-1221__production__1221.md"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 23 drifted text files"
+ }
+]

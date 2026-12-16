@@ -355,9 +355,16 @@ def mint(tid, fill):
     for s in fill.get("source") or []:
         if isinstance(s, dict) and re.fullmatch(r"[0-9a-f]{64}", str(s.get("sha") or "")):
             raise SystemExit(f"mint {tid}: source {s.get('path')} sha is 64-hex sha256 form — source pins are git blob sha1 (40 hex, queueR229); convert with git hash-object (watchdog1203)")
+    # MAIN-1219 (PDF-LEGIBILITY R1 mint, Hadi 12:13 slot fill): a *_sha fill
+    # that the type's own deliverable check binds with `sha256sum` is sha256 by
+    # design (LEGIBILITY pdf_sha = record pdf_sha = sha256sum of pdf_file);
+    # refusing it made the type unmintable. Exempt only those keys.
+    _s256 = {k for d in (tfm.get("deliverables") or []) if isinstance(d, dict)
+             for k in re.findall(r"<([A-Za-z0-9_]+_sha)>", str(d.get("check") or ""))
+             if "sha256sum" in str(d.get("check") or "")}
     for src in (fill, fill.get("resolve") or {}):
         for k, v in src.items():
-            if k.endswith("_sha") and isinstance(v, str) and re.fullmatch(r"[0-9a-f]{64}", v):
+            if k.endswith("_sha") and k not in _s256 and isinstance(v, str) and re.fullmatch(r"[0-9a-f]{64}", v):
                 raise SystemExit(f"mint {tid}: {k} is 64-hex sha256 form — *_sha fills compare git blob sha1 (40 hex); convert with git hash-object, or name it {k}256 if sha256 is meant (watchdog1203)")
     # r12-1 (PDF-ASSEMBLE v11): score pin was lead procedure only — a mint
     # could carry an empty/mismatched pin, or the second round side could
@@ -1175,6 +1182,12 @@ def quoting_selftest(d, base):
     assert "<scope" not in c and run(c) == 0; ok += 1
     # 13 unresolved dotted token refuses mint instead of surviving verbatim
     try: mint_q("Q13", ["test -n <scope.beat>"], {}, fill_extra={"scope": {"unit": "unit-06"}})
+    except SystemExit: ok += 1
+    # 14 MAIN-1219: 64-hex *_sha bound by a sha256sum check mints; unbound 64-hex still refuses (watchdog1203 kept)
+    h64 = "a" * 64
+    c = mint_q("Q14", ["test \"$(sha256sum <f> | cut -d' ' -f1)\" = \"<pdf_sha>\""], {"f": "s_ok.json", "pdf_sha": h64})[0]
+    assert h64 in c; ok += 1
+    try: mint_q("Q15", ["test <pdf_sha> = x"], {"pdf_sha": h64}); raise AssertionError("Q15 minted")
     except SystemExit: ok += 1
     return ok
 
