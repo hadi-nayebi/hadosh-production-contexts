@@ -1,0 +1,7 @@
+session_id: testb-worker-20261216-1650-a7f3
+16:50:19 step 1 RUN git fetch muse/sz-jobs; read prev TLDR+resp; lane_wake --lane TestB --worker TestB-1650 --side ravi --claim
+16:53:03 step 1 EXIT 0 fetch ok, prev 1646 TLDR+resp present, lane_wake exit 4 all 25 SKIPPED
+16:53:03 DECIDE picked none: exit 4, 21 side noema != ravi, 4 ASSET-ADOPT not graduated; blocked own PDF-FRESH-CHECK-U8-ravi-R1 agent-routed
+16:53:03 step 2 RUN write plans/hq/lane_tldr/TestB/20261216-1650.md
+16:53:03 step 2 EXIT 0 TLDR written
+16:53:03 step 3 RUN python3 plans/context/jobcommit.py TLDR-B1650 "TestB 1650 picked none exit 4" --files plans/hq/lane_tldr/TestB/20261216-1650.md plans/hq/lane_tldr/TestB/20261216-1650.session.log --author ravi

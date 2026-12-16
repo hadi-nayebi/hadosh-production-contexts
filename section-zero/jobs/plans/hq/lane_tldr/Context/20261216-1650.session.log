@@ -1,0 +1,16 @@
+session_id: ctx-worker-1650-f0a4d89d
+16:50:40 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+16:50:44 step 1 EXIT 0 git fetch done
+16:50:45 step 2 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md and previous TLDR 20261216-1647 (no resp yet, 1644 resp present)
+16:50:45 step 2 EXIT 0 read OPS-LANE-TLDR v11; previous wake unanswered one wake only, claim allowed
+16:50:50 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1650 --side ravi --claim
+16:53:02 step 3 EXIT 4 lane_wake output in scratch ctx-1650-wake.txt
+16:53:09 step 4 RUN grep -c SKIPPED and reason counts in ctx-1650-wake.txt; date
+16:53:09 step 4 EXIT 0 counted skipped candidates
+16:53:09 DECIDE picked none exit 4, write MINIMAL TLDR, no instance to run
+16:53:20 step 5 RUN write plans/hq/lane_tldr/Context/20261216-1650.md
+16:53:20 step 5 EXIT 0 TLDR written
+16:53:20 step 6 RUN grep bound lines in TLDR
+16:53:20 step 6 EXIT 0 bound lines present once each
+16:53:25 step 7 RUN python3 plans/context/jobcommit.py TLDR-1650 "Context 1650 picked none exit 4" --files plans/hq/lane_tldr/Context/20261216-1650.md plans/hq/lane_tldr/Context/20261216-1650.session.log --author ravi
+16:53:28 step 7 EXIT 0 jobcommit queued TLDR-1650
