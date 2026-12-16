@@ -7,7 +7,7 @@ Do not edit by hand. Rebuild: `python3 build_index.py`. Check: `python3 build_in
 
 **By owner (writer):** Noema 52 · Ravi 48
 
-**Verdict now:** accept 99 · problems 1  ·  **Kind:** atomic 93 · composite 7
+**Verdict now:** accept 95 · problems 1 · stale 4  ·  **Kind:** atomic 93 · composite 7
 
 Verdict = latest review by the assigned reviewer: accept, problems, or stale (it reviewed an older version).
 Later = parked DO LATER findings in `_later/<TYPE>.md`.
@@ -24,8 +24,8 @@ Later = parked DO LATER findings in `_later/<TYPE>.md`.
 |---|---|---|---|---|---|---|---|---|---|---|
 | [UNIT-PDF](pdf/UNIT-PDF.md) | Grow one unit's storyboard PDF from locked transcript to Hadi's 100 | Ravi | Noema | composite | 10 | transcript->PDF | unit | 10 | accept (r9) | 4 |
 | [PDF-SEGMENT](pdf/PDF-SEGMENT.md) | Split a unit's locked transcript into scene-sized segments | Ravi | Noema | atomic | 9 | transcript->PDF | segment | 16 | accept (r18) | 0 |
-| [PDF-SEG-CONTEXT](pdf/PDF-SEG-CONTEXT.md) | Segment context pack | Noema | Ravi | atomic | 7 | transcript->PDF | segment | 9 | accept (r9) | 1 |
-| [PDF-SEG-DRAFT](pdf/PDF-SEG-DRAFT.md) | Segment draft layout+balloons+effects | Noema | Ravi | atomic | 9 | transcript->PDF | segment | 14 | accept (r15) | 3 |
+| [PDF-SEG-CONTEXT](pdf/PDF-SEG-CONTEXT.md) | Segment context pack | Noema | Ravi | atomic | 7 | transcript->PDF | segment | 10 | stale (r9) | 2 |
+| [PDF-SEG-DRAFT](pdf/PDF-SEG-DRAFT.md) | Segment draft layout+balloons+effects | Noema | Ravi | atomic | 9 | transcript->PDF | segment | 14 | accept (r15) | 4 |
 | [PDF-PANEL-IMAGE](pdf/PDF-PANEL-IMAGE.md) | One generated panel image | Noema | Ravi | atomic | 4 | transcript->PDF | segment | 8 | accept (r9) | 0 |
 | [PDF-SEG-IMAGE](pdf/PDF-SEG-IMAGE.md) | Place panels and letter balloons | Noema | Ravi | atomic | 6 | transcript->PDF | segment | 10 | accept (r11) | 1 |
 | [PDF-ASSEMBLE](pdf/PDF-ASSEMBLE.md) | Assemble unit PDF | Noema | Ravi | atomic | 8 | transcript->PDF | unit | 10 | accept (r11) | 2 |
@@ -33,7 +33,7 @@ Later = parked DO LATER findings in `_later/<TYPE>.md`.
 | [PDF-RAISE10](pdf/PDF-RAISE10.md) | Review-edit a unit PDF to raise its honest score by about 10 | Ravi | Noema | atomic | 10 | transcript->PDF | unit | 9 | accept (r11) | 2 |
 | [PDF-FRESH-CHECK](pdf/PDF-FRESH-CHECK.md) | Independently score one exact PDF sha against the standards | Ravi | Noema | atomic | 10 | review | unit | 9 | accept (r10) | 3 |
 | [PDF-STAMP80](pdf/PDF-STAMP80.md) | Bring an honest-80 unit PDF to Hadi and record his stamp | Ravi | Noema | atomic | 6 | review | unit | 11 | accept (r11) | 0 |
-| [PDF-APPLY](pdf/PDF-APPLY.md) | Apply one feedback item | Noema | Ravi | atomic | 5 | transcript->PDF | unit | 6 | accept (r8) | 2 |
+| [PDF-APPLY](pdf/PDF-APPLY.md) | Apply one feedback item | Noema | Ravi | atomic | 5 | transcript->PDF | unit | 7 | stale (r8) | 2 |
 | [PDF-FINAL100](pdf/PDF-FINAL100.md) | Take a Hadi-stamped unit PDF to a real 99 and record his final 100 | Ravi | Noema | atomic | 7 | review | unit | 11 | accept (r11) | 8 |
 
 ## json (26)
@@ -75,7 +75,7 @@ Later = parked DO LATER findings in `_later/<TYPE>.md`.
 | [ASSET-REGISTER](asset/ASSET-REGISTER.md) | Register asset manifest/provenance | Noema | Ravi | atomic | 5 | PDF->assets | unit | 4 | accept (r7) | 3 |
 | [ASSET-PACK](asset/ASSET-PACK.md) | Composite: produce and register every planned asset for one unit | Ravi | Noema | composite | 9 | PDF->assets | unit | 11 | accept (r14) | 5 |
 | [ASSET-PACK-REVIEW](asset/ASSET-PACK-REVIEW.md) | Receiver review per unit pack | Noema | Ravi | atomic | 8 | PDF->assets | unit | 5 | accept (r6) | 1 |
-| [AUD-VOICE-TAKE](asset/AUD-VOICE-TAKE.md) | Generate one beat voice take from the locked beat text | Noema | Ravi | atomic | 6 | transcript->assets | beat | 5 | accept (r5) | 2 |
+| [AUD-VOICE-TAKE](asset/AUD-VOICE-TAKE.md) | Generate one beat voice take from the locked beat text | Noema | Ravi | atomic | 6 | transcript->assets | beat | 6 | stale (r5) | 2 |
 | [AUD-WORD-ONSETS](asset/AUD-WORD-ONSETS.md) | Word onset table for one beat take, forced-aligned to the locked text | Noema | Ravi | atomic | 4 | transcript->assets | beat | 5 | accept (r5) | 1 |
 | [AUD-MUSIC-FIND](asset/AUD-MUSIC-FIND.md) | Find one licensed music track that fits the brief and the runtime | Ravi | Noema | atomic | 12 | PDF->assets | video | 10 | accept (r8) | 0 |
 | [AUD-SFX-FIND](asset/AUD-SFX-FIND.md) | Find one licensed sound effect for one planned cue | Ravi | Noema | atomic | 10 | PDF->assets | beat | 11 | accept (r10) | 3 |
@@ -95,7 +95,7 @@ Later = parked DO LATER findings in `_later/<TYPE>.md`.
 | [MG-ELEMENT](asset/MG-ELEMENT.md) | One flat vector element (icon, callout, diagram mark) | Noema | Ravi | atomic | 10 | PDF->assets | none | 5 | accept (r5) | 1 |
 | [MG-LABEL](asset/MG-LABEL.md) | Label set for one scene from locked narration | Noema | Ravi | atomic | 10 | PDF->assets | scene | 5 | accept (r7) | 1 |
 | [MG-RIG](asset/MG-RIG.md) | Parameterised rig (arrows, fan, sphere) from keyed standards | Noema | Ravi | atomic | 9 | PDF->assets | scene | 6 | accept (r7) | 1 |
-| [MG-EFFECT](asset/MG-EFFECT.md) | Effect preset pulse/halo/glow/mask | Noema | Ravi | atomic | 8 | PDF->assets | scene | 4 | accept (r6) | 1 |
+| [MG-EFFECT](asset/MG-EFFECT.md) | Effect preset pulse/halo/glow/mask | Noema | Ravi | atomic | 8 | PDF->assets | scene | 5 | stale (r6) | 1 |
 | [DATA-FIND](asset/DATA-FIND.md) | Find data/fact with source | Noema | Ravi | atomic | 6 | PDF->assets | beat | 7 | accept (r8) | 2 |
 
 ## ab (5)
@@ -147,7 +147,7 @@ Later = parked DO LATER findings in `_later/<TYPE>.md`.
 | [OPS-SELF-MAINT](ops/OPS-SELF-MAINT.md) | Self maintenance of own instruction layer | Noema | Ravi | atomic | 9 | ops | none | 5 | accept (r7) | 2 |
 | [OPS-INFRA-REPAIR](ops/OPS-INFRA-REPAIR.md) | Infra repair of a named failing probe (provisioning is a dispatcher probe, not this type) | Noema | Ravi | atomic | 10 | ops | none | 4 | accept (r6) | 1 |
 | [OPS-CONDENSE](ops/OPS-CONDENSE.md) | Condense finished work into lessons, standards and type fixes | Ravi | Noema | atomic | 10 | ops | none | 7 | accept (r9) | 5 |
-| [OPS-LANE-TLDR](ops/OPS-LANE-TLDR.md) | Side-chat TLDR wake: pick one pending job, run it, drop a TLDR with actions | Ravi | Noema | atomic | 6 | ops | none | 8 | problems (r7) | 0 |
+| [OPS-LANE-TLDR](ops/OPS-LANE-TLDR.md) | Side-chat TLDR wake: pick one pending job, run it, drop a TLDR with actions | Ravi | Noema | atomic | 6 | ops | none | 9 | problems (r8) | 0 |
 | [OPS-LANE-RESPOND](ops/OPS-LANE-RESPOND.md) | Side-chat agent reviews every job its TLDR job did, acts, and communicates | Ravi | Noema | atomic | 7 | review | none | 5 | accept (r2) | 0 |
 
 ## system (2)
