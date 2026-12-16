@@ -1,0 +1,18 @@
+session_id: worker-ctx-0310-20261216
+03:10:11 step 1 RUN cd ~/workspace/section-zero/polish && mkdir -p plans/hq/lane_tldr/Context ~/workspace/scratch && ls plans/job_types/ops/OPS-LANE-TLDR.md && date
+03:10:11 step 1 EXIT 0 OPS-LANE-TLDR exists, stamp 20261216-0310 EST
+03:10:20 step 2 RUN read plans/job_types/ops/OPS-LANE-TLDR.md plans/AGENTS.md plans/job_types/AGENTS.md
+03:10:20 step 2 EXIT 0 OPS-LANE-TLDR v10 and house rules read
+03:10:30 step 3 RUN ls -t plans/hq/lane_tldr/Context/ | head -20; cat 20261216-0300.md session.log resp.md
+03:10:30 step 3 EXIT 0 previous 0300 TLDR has paired resp, accept
+03:11:16 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+03:11:18 step 4 EXIT 0 fresh git fetched muse/sz-jobs
+03:11:29 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0310 --side ravi --claim
+03:11:41 step 5 EXIT 3 lane_wake output in ~/workspace/scratch/ctx0310-wake.txt
+03:12:34 step 6 RUN grep -l picked-none prior Context TLDRs and cat last examples
+03:12:34 step 6 EXIT 0 picked-none shape confirmed from 0210/0250
+03:12:34 DECIDE lane_wake exit 3 means stop, claim nothing by hand; review candidate is for agent to route, worker does not review own lane output
+03:12:34 step 7 RUN write TLDR 20261216-0310.md and run OPS-LANE-TLDR v10 deliverable checks with report_file/lane substituted
+03:12:34 step 7 EXIT 0 OPS-LANE-TLDR v10 deliverable checks run
+03:12:43 step 8 RUN python3 plans/context/jobcommit.py TLDR-0310 "Context 0310 picked none" --files plans/hq/lane_tldr/Context/20261216-0310.md plans/hq/lane_tldr/Context/20261216-0310.session.log --author ravi
+03:12:43 step 8 EXIT 0 jobcommit TLDR-0310 queued (agent verifies landed)
