@@ -1,0 +1,107 @@
+[
+ {
+  "job_id": "TLDR-1305a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U12-ravi-R4V11.md",
+   "job_instances/PDF-LEGIBILITY-U14-ravi-R3V11.md"
+  ],
+  "deletes": [],
+  "lines_added": 446,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "LEGIBILITY v11 supersede mints R3V11/R4V11 claimable-ahead (n-2196)",
+  "enqueued_at": 1797444667.3193648
+ },
+ {
+  "job_id": "MANIFESTO-1302",
+  "author": "ravi",
+  "files": [
+   "hq/FOCUS.md",
+   "hq/LESSONS.md",
+   "hq/team_ravi/manifesto-20261216-1302__manifesto__1302.md",
+   "job_types/_later/ASSET-PLAN.md",
+   "job_types/_later/PDF-LEGIBILITY.md",
+   "jobs/ctx/MANIFESTO-1302.md",
+   "manifesto/20261216-13.md"
+  ],
+  "deletes": [],
+  "lines_added": 76,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 13:00: ASSEMBLE 4/5 seal queued-not-landed, ASSET-PLAN row divergence + LEGIBILITY anchor fault filed, D28-30 views cited, L-909",
+  "enqueued_at": 1797444669.9215424
+ },
+ {
+  "job_id": "CLAIM-TestB-1304",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U14-ravi-R3V11.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-LEGIBILITY-U14-ravi-R3V11 by TestB-1304 before work",
+  "enqueued_at": 1797444670.5533745
+ },
+ {
+  "job_id": "CLAIM-Context-1302",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U12-ravi-R4V11.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-LEGIBILITY-U12-ravi-R4V11 by Context-1302 before work",
+  "enqueued_at": 1797444687.750026
+ },
+ {
+  "job_id": "MAIN-1312a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1080.lock",
+   "hq/inbox_ravi/r-1080.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "pool live note to Noema",
+  "enqueued_at": 1797444691.2407017
+ },
+ {
+  "job_id": "TLDR-P1302",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1302.md",
+   "hq/lane_tldr/Production/20261216-1302.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1302 picked none exit4",
+  "enqueued_at": 1797444699.6157904
+ }
+]

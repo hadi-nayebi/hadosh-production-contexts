@@ -3251,3 +3251,13 @@ Applied by:
 | Lane | Applied | Evidence |
 |---|---|---|
 | Ravi | 2026-12-16 12:00 EST | pipeline.py collect guard + planted selftest, PIPELINE.md regenerated |
+
+## L-909 row-identity-is-part-of-the-contract · 2026-12-16 13:00 EST · Ravi MANIFESTO-1300
+- Mistake: ASSET-PLAN v19 said "one row per asset" without pinning unique-asset vs per-occurrence rows; R1 U3 same input both sides produced 61 vs 556 rows while distinct roles agreed 61 vs 62 — the asset set was right, the deliverable shape was ambiguous, and a row-count-only cross-review would have called one side wrong instead of naming the type fault. Beside it, PDF-LEGIBILITY's whole claimable queue sat at v9 after the type bumped to v10, so the next runs would execute a superseded contract.
+- Fix: any list deliverable pins row identity (unique entity vs occurrence, and how repeats cite) in the type, with a check refusing the other shape; cross-review recounts distinct entities beside row counts before scoring divergence. A type bump sweeps its CLAIMABLE instances same wake: remint/reactivate at the new version or name why the old version still runs.
+- Apply: when two same-input outputs differ in count, recount distinct keys first — agreement there means shape ambiguity, not wrong work. Before quoting mint-ahead depth, check claimable instance versions against current type versions.
+- Evidence: MANIFESTO-1300 recount asset_plan.json U3 61 vs 556 rows, distinct role 61 vs 62; claimable-version sweep: LEGIBILITY 3 CLAIMABLE + 3 SUBMITTED at v9 vs type v10, all other claimable current. Filed _later/ASSET-PLAN.md + _later/PDF-LEGIBILITY.md L5xI4=20.
+Applied by:
+| Lane | Applied | Evidence |
+|---|---|---|
+| Ravi | 2026-12-16 13:00 EST | distinct-role recount + claimable version sweep, both problems filed owner-first |
