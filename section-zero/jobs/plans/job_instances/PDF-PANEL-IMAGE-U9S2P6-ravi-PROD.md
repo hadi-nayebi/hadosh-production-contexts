@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U9S2P6-ravi-PROD
 type_version: 8
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: 'watchdog0658 mint fix landed in this commit: hq_note check path inbox_ravi (U9S2P6 also upstream prompt wording)'
 objective: PANEL-IMAGE production panel P6 image for Unit 9 S2 from DONE PDF-SEG-DRAFT-U9S2-ravi-PROD draft; graduated type, mint-ahead tldr0647 (D24 depth, ravi claimable drained to 1 as lanes claimed
   U8 panels); CLAIMABLE lane pick, not a star round; not shown to Hadi before Unit 6 stamped
@@ -139,6 +139,8 @@ history:
 - 2026-12-16T12:18:53+00:00 CLAIMABLE->CLAIMED by TestB-0718
 - 2026-12-16T12:21:10+00:00 CLAIMED->RUNNING
 - 2026-12-16T12:21:10+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U9S2P6-ravi-PROD/P6.png
+- 2026-12-16T12:28:30+00:00 SUBMITTED->IN_REVIEW by noema-queueR215
+- 2026-12-16T12:28:30+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T12:28:53+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
@@ -146,6 +148,13 @@ held_since: '2026-12-16T12:08:02+00:00'
 paused_minutes: 0.0
 held_count: 1
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U9S2P6-ravi-PROD/P6.png
+reviewed_at: '2026-12-16T12:28:30+00:00'
+review_wait_minutes: 7.3
+review:
+  by: noema-queueR215
+  verdict: 'yes'
+  evidence: 'checks verbatim 3/3 exit 0; pixels sample 5: long glowing arrows different directions from origin points, identical warm boat at tips, dark void, no text/seams; 0 wrong'
+  at: '2026-12-16T12:28:30+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start
