@@ -30,6 +30,12 @@ Two defect classes, both seen 2026-12-15, both refused before any GitHub call:
    Resp scores were overwritten between streams (r-865: JSON-CHECK major12/9
    -> minor6/6), making the dispute record unstable. A resp path already in
    the existing tree is refused; a correction is a new resp<N+1> round.
+6. Split seal (queueR177): a NEW instance output under
+   plans/job_instances/<instance_id>/ or a NEW <instance_id>-submit.md note
+   must carry plans/job_instances/<instance_id>.md in the same manifest.
+   Context 0330 landed SEG-IMAGE pages.json + submit note while the instance
+   stayed CLAIMABLE claimed_by '' with no skill pin, so the picker named the
+   same instance NEXT again. Existing output corrections are exempt.
 
 Usage:
   batch_gate.py --manifest manifest.json [--tree-file tree.json]
@@ -48,6 +54,8 @@ ALLOC_RX = re.compile(r"(^|/)hq/inbox_(noema|ravi)/_alloc/([nr])-(\d+)\.lock$", 
 NOTE_RX = re.compile(r"(^|/)hq/inbox_(noema|ravi)/([nr])-(\d+)(-[^/]*)?\.md$", re.I)
 LANE_RESP_RX = re.compile(r"(^|/)hq/lane_tldr/[^/]+/[^/]+-resp\.md$")
 RESP_KEYS = ("picked", "tldr_commit", "agent_session", "session_log")
+INSTANCE_OUTPUT_RX = re.compile(r"^(.*/)plans/job_instances/([^/]+)/.+$")
+SUBMIT_RX = re.compile(r"^(.*/)plans/hq/inbox_(?:noema|ravi)/(.+)-submit\.md$")
 
 def validate(paths, existing=None, contents=None):
     errs = []
@@ -97,8 +105,17 @@ def validate(paths, existing=None, contents=None):
                             errs.append(f"lane resp paired TLDR needs exactly one {tk}: line (found {len(tv)}): {tldr}")
                         elif rk in vals and vals[rk] != tv[0].strip():
                             errs.append(f"lane resp {rk} {vals[rk]!r} != TLDR {tk} {tv[0].strip()!r} (exact copy): {p}")
-    # alloc pairing: new note <-> its lock, same manifest
+    # split seal: new instance output/submit note must carry its instance
     pathset = {p for p in paths if isinstance(p, str)}
+    for p in pathset:
+        if existing is not None and p in existing:
+            continue
+        m = INSTANCE_OUTPUT_RX.search(p) or SUBMIT_RX.search(p)
+        if m:
+            inst = f"{m.group(1)}plans/job_instances/{m.group(2)}.md"
+            if inst not in pathset:
+                errs.append(f"split seal: new instance output/submit without instance file in same manifest: {p} needs {inst}")
+    # alloc pairing: new note <-> its lock, same manifest
     for p in pathset:
         m = NOTE_RX.search(p)
         if m and (existing is None or p not in existing):
@@ -177,7 +194,14 @@ def selftest():
     assert validate([lr], set(), {lr: good_resp.replace(".session.log", "-resp.session.log"), lt: good_tldr}); ok += 1  # resp log named refused (Context 0240/0250)
     assert validate([lr], set(), {lr: good_resp.replace("picked: X (T@v1)", "picked: X"), lt: good_tldr}); ok += 1  # inexact picked copy refused
     assert validate([lr], set(), {lr: good_resp.replace("queued TLDR-0231", "95d32cf9"), lt: good_tldr}); ok += 1  # inexact tldr_commit copy refused
-    print(f"batch_gate selftest {ok}/32 PASS"); return 0
+    inst = "section-zero/jobs/plans/job_instances/PDF-SEG-IMAGE-U7S1-ravi-R1.md"
+    out = "section-zero/jobs/plans/job_instances/PDF-SEG-IMAGE-U7S1-ravi-R1/pages.json"
+    sub = "section-zero/jobs/plans/hq/inbox_ravi/PDF-SEG-IMAGE-U7S1-ravi-R1-submit.md"
+    assert validate([out, sub], {inst}); ok += 1                     # Context 0330 split seal refused
+    assert validate([sub], {inst}); ok += 1                          # submit alone refused
+    assert validate([inst, out, sub], {inst}) == []; ok += 1         # one-seal manifest ok
+    assert validate([out], {inst, out}) == []; ok += 1               # existing output correction exempt
+    print(f"batch_gate selftest {ok}/36 PASS"); return 0
 
 def main(argv):
     if "--selftest" in argv: return selftest()
