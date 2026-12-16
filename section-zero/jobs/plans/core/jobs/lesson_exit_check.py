@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""OPS-LANE-RESPOND v10 lesson/exit binding (Hadi 2026-12-16 12:40, DESIGN_LOG D30; Noema n-2193;
-one-sided bias Hadi 13:22, D32).
+"""OPS-LANE-RESPOND v11 lesson/exit binding (Hadi 2026-12-16 12:40, DESIGN_LOG D30; Noema n-2193;
+one-sided bias Hadi 13:22, D32; r8 owner fix dev1504).
 
   lesson_exit_check.py RESP            exit 0 = the response's exit lines are well formed
   lesson_exit_check.py --selftest      planted pass/fail cases
@@ -9,20 +9,39 @@ Rules (decision vocabulary unchanged so the three commit gates keep working):
   decision accept  <=> exit: pass  -> exactly one lesson: line
         lesson: none
         lesson: <what the run taught> | L×I=<n> | landed skill <path> | tag: floor|decision   (n >= 9, craft)
-        lesson: <...> | L×I=<n> | landed owner-request <job_types/_later/T.md>              (n >= 9, mechanical)
-        lesson: <...> | L×I=<n> | landed _later <job_types/_later/T.md>                     (n <  9, parked)
+        lesson: <...> | L×I=<n> | landed owner-request <plans/job_types/_later/T.md>        (n >= 9, mechanical)
+        lesson: <...> | L×I=<n> | landed _later <plans/job_types/_later/T.md>               (n <  9, parked)
         optional trailing `| repeat: <k>`; k >= 2 must be landed owner-request (escalated major).
   decision rerun   <=> exit: fail  -> exactly one diagnosis: input|type|lane — <what>, no lesson: line;
         diagnosis type refuses flow redo/reactivated (no unchanged rerun of a type fault).
   decision blocked <=> exit: none  -> no lesson:, no diagnosis: line.
-  A landed path must exist in the (materialized) tree; a skill path must be job_types/_skills/*.skill.md
-  and must contain a line starting with the tag (`floor:` / `decision:`): skill lines may only forbid a
-  defect or carry a sourced decision, never narrow legitimate variation (D32).
+  A landed path must exist in the (materialized) tree. Canonical shape is plans/job_types/... (the
+  deliverable check runs from the jobs root); the plans-relative job_types/... shape the v10 type
+  wrote is resolved too, from either root (r8-1: the written shape refused every scored lesson).
+  A skill path must be plans/job_types/_skills/*.skill.md and must contain a line starting with
+  the tag (`floor:` / `decision:`): skill lines may only forbid a defect or carry a sourced
+  decision, never narrow legitimate variation (D32).
+  A landed _later / owner-request lesson must be IN the named file, not just claimed (r8-3):
+  one line of that file carries the lesson text verbatim and its L×I=<n> score (owner-request
+  lines also carry OWNER-REQUEST on that same line).
 """
 import os, re, sys
 
 LESSON = re.compile(r"(?P<text>.{10,}?) \| L[x×]I=(?P<n>[0-9]{1,2}) \| landed (?P<kind>skill|owner-request|_later) "
                     r"(?P<path>\S+)(?: \| tag: (?P<tag>floor|decision))?(?: \| repeat: (?P<rep>[0-9]+))?")
+
+
+def resolve(path, exists):
+    """r8-1: accept plans/job_types/... and job_types/... from either root."""
+    cands = [path]
+    if path.startswith("plans/"):
+        cands.append(path[len("plans/"):])
+    else:
+        cands.append("plans/" + path)
+    for c in cands:
+        if exists(c):
+            return c
+    return None
 
 
 def check(text, exists=os.path.isfile, readf=lambda p: open(p).read()):
@@ -59,10 +78,24 @@ def check(text, exists=os.path.isfile, readf=lambda p: open(p).read()):
                         errs.append("skill lesson needs | tag: floor|decision (D32 one-sided bias)")
                 elif not re.fullmatch(r"(plans/)?job_types/_later/[A-Z0-9-]+\.md", path):
                     errs.append(f"{kind} path {path} is not job_types/_later/<TYPE>.md")
-                if not exists(path):
+                real = resolve(path, exists)
+                if real is None:
                     errs.append(f"landed path {path} not in tree")
-                elif kind == "skill" and m["tag"] and not re.search(r"^\s*[-*]?\s*" + m["tag"] + r":", readf(path), re.M):
+                elif kind == "skill" and m["tag"] and not re.search(r"^\s*[-*]?\s*" + m["tag"] + r":", readf(real), re.M):
                     errs.append(f"skill file {path} has no {m['tag']}: line")
+                elif kind in ("_later", "owner-request"):
+                    # r8-3: the lesson must be appended, not self-reported: one
+                    # line carries the lesson text verbatim + its score
+                    # (+ OWNER-REQUEST for an owner request).
+                    norm = lambda s: " ".join(s.split())
+                    want_text, want_score = norm(m["text"]), f"L×I={n}"
+                    hit = any(want_text in norm(line) and (want_score in line or f"LxI={n}" in line)
+                              and (kind != "owner-request" or "OWNER-REQUEST" in line)
+                              for line in readf(real).splitlines())
+                    if not hit:
+                        errs.append(f"landed {kind} {path} has no line with the lesson text verbatim "
+                                    f"and {want_score}" + (" and OWNER-REQUEST" if kind == "owner-request" else "")
+                                    + " (append it; a claimed lesson is not a captured lesson)")
     elif want == "fail":
         if les: errs.append("fail exit carries a lesson: line")
         if len(dia) != 1 or not re.fullmatch(r"(input|type|lane) — .{5,}", dia[0]):
@@ -75,16 +108,27 @@ def check(text, exists=os.path.isfile, readf=lambda p: open(p).read()):
 
 
 def selftest():
-    files = {"job_types/_skills/PDF-SEG-DRAFT.skill.md": "- floor: no typed captions under panels (U12 R1)\n",
-             "job_types/_later/PDF-SEG-DRAFT.md": "x\n"}
+    # r8-1: the materialized tree is keyed from the jobs root (plans/...);
+    # both written shapes must resolve against it.
+    files = {"plans/job_types/_skills/PDF-SEG-DRAFT.skill.md": "- floor: no typed captions under panels (U12 R1)\n",
+             "plans/job_types/_later/PDF-SEG-DRAFT.md":
+                 "- OWNER-REQUEST check slow on big pdfs | L×I=9 | run_evidence: X\n"
+                 "- minor wording drift | L×I=4 | run_evidence: X\n",
+             "plans/job_types/_later/PDF-SEGMENT.md": "# parked\n- unrelated older line | L×I=6\n"}
     ex, rd = (lambda p: p in files), (lambda p: files[p])
     base = "decision: accept\nflow: none\nexit: pass\n"
-    sk = "lesson: worker re-read the whole PDF twice | L×I=12 | landed skill job_types/_skills/PDF-SEG-DRAFT.skill.md | tag: floor\n"
+    sk = "lesson: worker re-read the whole PDF twice | L×I=12 | landed skill plans/job_types/_skills/PDF-SEG-DRAFT.skill.md | tag: floor\n"
     cases = [
         ("pass + lesson none", base + "lesson: none\n", 0),
-        ("pass + skill floor lesson", base + sk, 0),
-        ("pass + owner request", base + "lesson: check slow on big pdfs | L×I=9 | landed owner-request job_types/_later/PDF-SEG-DRAFT.md\n", 0),
-        ("pass + parked", base + "lesson: minor wording drift | L×I=4 | landed _later job_types/_later/PDF-SEG-DRAFT.md\n", 0),
+        ("pass + skill floor lesson (canonical plans/ shape)", base + sk, 0),
+        ("pass + skill floor lesson (v10 written job_types/ shape resolves, r8-1)",
+         base + sk.replace("plans/job_types/", "job_types/"), 0),
+        ("pass + owner request", base + "lesson: check slow on big pdfs | L×I=9 | landed owner-request plans/job_types/_later/PDF-SEG-DRAFT.md\n", 0),
+        ("pass + parked", base + "lesson: minor wording drift | L×I=4 | landed _later plans/job_types/_later/PDF-SEG-DRAFT.md\n", 0),
+        ("PLANT landed _later, lesson line absent from file (r8-3)",
+         base + "lesson: segment captions drift sideways | L×I=6 | landed _later plans/job_types/_later/PDF-SEGMENT.md\n", 1),
+        ("PLANT landed owner-request, no OWNER-REQUEST line with the text (r8-3)",
+         base + "lesson: minor wording drift | L×I=9 | landed owner-request plans/job_types/_later/PDF-SEG-DRAFT.md\n", 1),
         ("fail + input diagnosis + redo", "decision: rerun — source sha moved\nflow: redo X-R\nexit: fail\ndiagnosis: input — pinned sha stale\n", 0),
         ("blocked", "decision: blocked — git unreachable now\nflow: escalated lead\nexit: none\n", 0),
         # planted fails

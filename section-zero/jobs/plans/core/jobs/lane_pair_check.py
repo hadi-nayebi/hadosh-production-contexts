@@ -20,7 +20,12 @@ FLOW = re.compile(r"none|redo \S+-R|reactivated \S+|escalated .{3,}")
 # MAIN-0441: lane jobcommit id families: TLDR-<HHMM> (Context), TLDR-B<HHMM> (TestB), TLDR-P<HHMM>
 # (Production), each optionally with a batch letter; documented in lanes/*.md and the lane cron bodies.
 TLDR_ID = r"TLDR-[BP]?[0-9]{4}[a-z]?"
-A_LINE = re.compile(r"a(\d+): (done (queued|" + TLDR_ID + r"|[0-9a-f]{12,40})|routed .{3,})")
+# v11 (r8-2): done cites its jobcommit job id (done queued <JOBID> / done
+# <JOBID>, any family except an invented TLDR-X); old bare queued/sha forms
+# still pass this mirror during the transition (resp_bind_check refuses
+# them; tightening parked in job_types/_later/OPS-LANE-RESPOND.md).
+JOBID = r"(?!TLDR-(?![BP]?[0-9]{4}[a-z]?$))[A-Za-z][A-Za-z0-9]*(-[A-Za-z0-9]+)+"
+A_LINE = re.compile(r"a(\d+): (done (queued( " + JOBID + r")?|" + TLDR_ID + r"|[0-9a-f]{12,40}|" + JOBID + r")|routed .{3,})")
 
 def field(text, key):
     return [l[len(key) + 2:].strip() for l in text.splitlines() if l.startswith(key + ": ")]
@@ -124,6 +129,8 @@ def selftest():
         ("TestB TLDR-B id passes", good_t.replace("TLDR-0150", "TLDR-B0150"), good_r.replace("TLDR-0150", "TLDR-B0150"), True, 0),
         ("Production TLDR-P id passes", good_t.replace("TLDR-0150", "TLDR-P0150a"), good_r.replace("TLDR-0150", "TLDR-P0150a"), True, 0),
         ("unknown TLDR-X family refuses", good_t, good_r.replace("a1: done TLDR-0150", "a1: done TLDR-X0150"), True, 1),
+        ("v11 done queued <JOBID> passes", good_t, good_r.replace("a1: done TLDR-0150", "a1: done queued TLDR-0150"), True, 0),
+        ("v11 done queued DEV id passes", good_t, good_r.replace("a1: done TLDR-0150", "a1: done queued DEV-0150a"), True, 0),
     ]
     # First-line binding cases (Context 0300/0310: resp log started with a
     # step line, gate passed). Planted: that exact shape must refuse.

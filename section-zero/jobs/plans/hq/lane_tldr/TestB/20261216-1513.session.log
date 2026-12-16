@@ -1,0 +1,36 @@
+session_id: ed432c39-55ec-4a6f-8fed-bc7311f977d2
+15:16:06 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+15:16:08 step 1 EXIT 0 fresh git fetched; previous TLDR 1510 has paired resp
+15:16:13 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1513 --side ravi --claim
+15:16:29 step 2 EXIT 0 lane_wake output saved scratch/testb-1513-wake.txt
+15:16:36 step 3 RUN grep READ/HISTORY wake + cat instance front matter
+15:16:36 step 3 EXIT 0 history list + instance read
+15:16:42 step 4 RUN read instance fills/deliverables + history files + prior U5 plans list
+15:16:42 step 4 EXIT 0 fills read
+15:16:50 step 5 RUN read history files + skill + registry + standards visual/audio
+15:16:50 step 5 EXIT 0 history+skill+registry+standards read
+15:16:56 step 6 RUN visual standards + pdfinfo + pdftotext layout head
+15:16:56 step 6 EXIT 0 standards+pdf text
+15:17:02 step 7 RUN pdftoppm render + montage contact sheets
+15:17:05 step 7 EXIT 0 rendered contact sheets
+15:17:23 step 8 RUN inspect prior U3/U2 plan row shapes + asset producer types
+15:17:23 step 8 EXIT 0 prior shapes read
+15:17:29 step 9 RUN grep plan_check medium/producer vocab + transcript cues
+15:17:29 step 9 EXIT 0 vocab+transcript read
+15:18:26 step 10 RUN render p11 high-res crop for boat tag words
+15:18:26 step 10 EXIT 0 crop rendered
+15:19:17 step 11 DECIDE slot map .1 top image .3 bottom image, .2/.4 narration columns empty appendix, p1 score, p2-3+p31-37 appendix, p30.3 blank; no sfx row A3 shutter only B033/B040; void no row V6
+15:19:17 step 12 RUN python3 ~/workspace/scratch/build_u5_plan.py
+15:19:17 step 12 EXIT 0 plan+note written, claimed_head inserted
+15:19:23 step 13 RUN plan_check deliverable verbatim
+15:19:23 step 13 EXIT 3 plan_check
+15:19:23 step 14 RUN asset_checks note deliverable verbatim
+15:19:23 step 14 EXIT 0 asset_checks note
+15:19:32 step 15 RUN SZ_GIT_ROOT=~/workspace/section-zero/repo plan_check retry
+15:19:34 step 15 EXIT 3 plan_check SZ_GIT_ROOT retry
+15:19:38 step 16 RUN python3 plans/core/jobs/jobs.py seal ASSET-PLAN-U5-ravi-R15 --output asset_plan.json
+15:19:38 step 16 EXIT 0 seal
+15:20:04 step 17 RUN write TLDR 20261216-1513.md
+15:20:04 step 17 EXIT 0 TLDR written
+15:20:04 step 18 RUN python3 plans/context/jobcommit.py TLDR-B1513 --files instance plan note TLDR log --author ravi
+15:20:05 step 18 EXIT 0 jobcommit queued TLDR-B1513

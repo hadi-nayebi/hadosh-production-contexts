@@ -428,7 +428,15 @@ def validate(paths, existing=None, contents=None, existing_contents=None, now=No
                         errs.append(f"lane resp a-line count {len(alines)} != TLDR actions {len(acts)}: {p}")
                     else:
                         for i, line in enumerate(alines):
-                            if not re.fullmatch(r"a%d: (done (queued|TLDR-[0-9]{4}|[0-9a-f]{12,40})|routed .{3,})" % (i + 1), line):
+                            # v11 (r8-2): done cites its jobcommit job id
+                            # (done queued <JOBID> / done <JOBID>); old bare
+                            # queued/sha forms still pass this landing mirror
+                            # during the transition so in-flight v10 resps
+                            # are not refused at push — the v11 deliverable
+                            # check (resp_bind_check) refuses them, and this
+                            # mirror tightens once lanes write v11 shape
+                            # (parked in job_types/_later/OPS-LANE-RESPOND.md).
+                            if not re.fullmatch(r"a%d: (done (queued( (?!TLDR-(?![BP]?[0-9]{4}[a-z]?$))[A-Za-z][A-Za-z0-9]*(-[A-Za-z0-9]+)+)?|TLDR-[BP]?[0-9]{4}[a-z]?|[0-9a-f]{12,40}|(?!TLDR-(?![BP]?[0-9]{4}[a-z]?$))[A-Za-z][A-Za-z0-9]*(-[A-Za-z0-9]+)+)|routed .{3,})" % (i + 1), line):
                                 errs.append(f"lane resp a-line {i + 1} shape unbound {line!r}: {p}")
     for p in paths:
         if isinstance(p, str) and INSTANCE_RX.search(p):
@@ -558,6 +566,9 @@ def selftest():
     assert validate([lr, llog], set(), {lr: good_resp, lt: good_tldr, llog: good_log}) == []; ok += 1   # bound resp+log ok
     assert validate([lr, llog], set(), {lr: good_resp + "a3: done resp commit\n", lt: good_tldr, llog: good_log}); ok += 1  # r7 Execute 0658 extra a-line refused
     assert validate([lr, llog], set(), {lr: good_resp.replace("a1: done TLDR-0231", "a1: done resp commit"), lt: good_tldr, llog: good_log}); ok += 1  # r7 unbound done shape refused
+    assert validate([lr, llog], set(), {lr: good_resp.replace("a1: done TLDR-0231", "a1: done queued TLDR-0231"), lt: good_tldr, llog: good_log}) == []; ok += 1  # v11 r8-2 done queued <JOBID> passes mirror
+    assert validate([lr, llog], set(), {lr: good_resp.replace("a1: done TLDR-0231", "a1: done queued DEV-0231a"), lt: good_tldr, llog: good_log}) == []; ok += 1  # v11 r8-2 non-TLDR job id passes mirror
+    assert validate([lr, llog], set(), {lr: good_resp.replace("a1: done TLDR-0231", "a1: done queued TLDR-X0231"), lt: good_tldr, llog: good_log}); ok += 1  # invented TLDR-X family refused
     assert validate([lr, llog], set(), {lr: good_resp.replace("flow: none", "flow: redo X-R"), lt: good_tldr, llog: good_log}); ok += 1  # r7 accept+redo converse refused
     assert validate([lr, llog], set(), {lr: good_resp.replace("decision: accept", "decision: blocked"), lt: good_tldr, llog: good_log}); ok += 1  # r7 bare blocked refused
     assert validate([lr, llog], set(), {lr: good_resp, lt: good_tldr.replace("actions:\n1. review\n2. route\n", "actions: none\n"), llog: good_log}); ok += 1  # r7 a-lines vs actions none refused
@@ -663,7 +674,7 @@ def selftest():
     assert validate([pipe], {pipe}, {pipe: hdr + "\nInstances 355.\n" + hdr + "\n" + hdr}); ok += 1  # 3-header splice refused
     assert validate([pipe], {pipe}, {pipe: "Instances 1: DONE 1.\n"}); ok += 1              # headerless refused
     assert validate([pipe], {pipe}); ok += 1                                                  # no content unproven
-    print(f"batch_gate selftest {ok}/96 PASS"); return 0
+    print(f"batch_gate selftest {ok}/99 PASS"); return 0
 
 def main(argv):
     if "--selftest" in argv: return selftest()

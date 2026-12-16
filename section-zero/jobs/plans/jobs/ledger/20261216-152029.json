@@ -1,0 +1,81 @@
+[
+ {
+  "job_id": "DEV-1519a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/batch_gate.py",
+   "core/jobs/lane_pair_check.py",
+   "core/jobs/lesson_exit_check.py",
+   "core/jobs/resp_bind_check.py",
+   "job_types/INDEX.md",
+   "job_types/_claims/locks/OPS-LANE-RESPOND.fix.v10.lock.released-20261216T151914",
+   "job_types/_later/OPS-LANE-RESPOND.md",
+   "job_types/_reviews/OPS-LANE-RESPOND-ravi-resp8.md",
+   "job_types/_writer/specs_ravi_ops-lane-respond_dev1504_v11.json",
+   "job_types/ops/OPS-LANE-RESPOND.md"
+  ],
+  "deletes": [],
+  "lines_added": 517,
+  "lines_removed": 69,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "OPS-LANE-RESPOND v11 owner fix r8: lesson path resolves both roots, a-line done bound to JOBID+ledger, landed lesson verbatim in file, team/HQ/voice bound; resp_bind_check new",
+  "enqueued_at": 1797452376.8961177
+ },
+ {
+  "job_id": "TLDR-1517b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1154.lock",
+   "hq/inbox_ravi/r-1154.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Noema note r-1154 ASSEMBLE hold + D37 + stamps owed",
+  "enqueued_at": 1797452377.36643
+ },
+ {
+  "job_id": "MAIN-1520n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1155.lock",
+   "hq/inbox_ravi/r-1155.md"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 15:17 to Noema",
+  "enqueued_at": 1797452405.407231
+ },
+ {
+  "job_id": "TLDR-B1513",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/ASSET-PLAN-U5-ravi-R15-submit.md",
+   "hq/lane_tldr/TestB/20261216-1513.md",
+   "hq/lane_tldr/TestB/20261216-1513.session.log",
+   "job_instances/ASSET-PLAN-U5-ravi-R15.md",
+   "job_instances/ASSET-PLAN-U5-ravi-R15/asset_plan.json"
+  ],
+  "deletes": [],
+  "lines_added": 1442,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSET-PLAN-U5-ravi-R15 asset plan written, TestB lane TLDR 1513",
+  "enqueued_at": 1797452405.456672
+ }
+]
