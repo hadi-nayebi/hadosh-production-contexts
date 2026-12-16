@@ -1,0 +1,24 @@
+session_id: ctx-worker-0f8adc4cfbf043d4
+15:56:18 step 1 RUN date; ls OPS-LANE-TLDR.md; mkdir lane dir
+15:56:18 step 1 EXIT 0 stamp 20261216-1556
+15:56:30 step 2 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+15:56:30 step 2 EXIT 0 v11 read; stamps require handoff-free
+15:56:40 step 3 RUN ls -t plans/hq/lane_tldr/Context/ | head -20
+15:56:40 step 3 EXIT 0 previous 1553 TLDR paired with resp
+15:56:51 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+15:56:52 step 4 EXIT 0 fresh fetch
+15:57:00 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1556 --side ravi --claim
+15:57:18 step 5 EXIT 4 lane_wake output in scratch/context-1556-wake.txt
+15:57:23 step 6 RUN cat plans/hq/lane_tldr/Context/20261216-1553.md
+15:57:23 step 6 EXIT 0 previous TLDR read for shape
+15:57:30 step 7 RUN grep -E '^(instance_id|lifecycle|claimed_by|claimed_at):' plans/job_instances/ASSET-PLAN-U4-ravi-R14.md
+15:57:30 step 7 EXIT 0 refused instance front matter read
+15:57:30 DECIDE picked none exit4; CLAIM REFUSED is finding for agent routing, worker claims nothing by hand
+15:57:42 step 8 RUN ls plans/core/jobs/ | grep -i -E 'check|lane'
+15:57:42 step 8 EXIT 0 check scripts listed
+15:57:53 step 9 RUN write plans/hq/lane_tldr/Context/20261216-1556.md
+15:57:53 step 9 EXIT 0 TLDR written
+15:58:01 step 10 RUN grep -c bound lines in TLDR; grep -c RUN in session log
+15:58:01 step 10 EXIT 0 bound lines each once; final RUN will be 11 after jobcommit
+15:58:15 step 11 RUN python3 plans/context/jobcommit.py TLDR-1556 "Context 1556 picked none exit 4 claim refused" --files plans/hq/lane_tldr/Context/20261216-1556.md plans/hq/lane_tldr/Context/20261216-1556.session.log --author ravi
+15:58:16 step 11 EXIT 0 jobcommit done

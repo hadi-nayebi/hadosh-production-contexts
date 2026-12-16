@@ -1,0 +1,18 @@
+session_id: prod-d4a32b2c4471
+15:56:40 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+15:56:40 step 1 EXIT 0 - A checker refusal is fixed once only if the fault is in the run itself; a fault in the type or the mint is a finding, never patched.
+15:56:47 step 2 RUN bash -c ls -1 plans/hq/lane_tldr/Production/ | tail -n 30
+15:56:47 step 2 EXIT 0 20261216-1556.session.log
+15:56:56 step 2b RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+15:56:56 step 2b EXIT 0 FETCH_HEAD 8344e2ea89b8
+15:56:56 step 3 RUN bash -c cat plans/hq/lane_tldr/Production/20261216-1553.md; echo ---RESP---; head -n 20 plans/hq/lane_tldr/Production/20261216-1553-resp.md
+15:56:56 step 3 EXIT 0 findings routed: F1 [L:mint]
+15:57:01 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1556 --side ravi --run-kind production --claim
+15:57:20 step 4 EXIT 4 NONE claimable. Every candidate was skipped (see SKIPPED).
+15:57:35 DECIDE lane_wake exit 4 picked none; MINIMAL TLDR per body step 1, claim nothing, stop
+15:57:51 step 5 RUN bash -c cat > plans/hq/lane_tldr/Production/20261216-1556.md
+15:57:51 step 5 EXIT 0 
+15:57:55 step 6 RUN bash -c head -n 1 plans/hq/lane_tldr/Production/20261216-1556.md && grep -cE "^(picked|stamps|checks|commit|findings|session|history_read|actions|worker_session):" plans/hq/lane_tldr/Production/20261216-1556.md
+15:57:55 step 6 EXIT 0 9
+15:58:03 step 7 RUN python3 plans/context/jobcommit.py TLDR-P1556 Production 1556 MINIMAL picked none lane_wake exit 4 --files plans/hq/lane_tldr/Production/20261216-1556.md plans/hq/lane_tldr/Production/20261216-1556.session.log --author ravi
+15:58:04 step 7 EXIT 0 2026-12-16 15:58:04 QUEUED TLDR-P1556 catalog/done (rowless): Production 1556 MINIMAL picked none lane_wake exit 4 (2 files, depth 10)
