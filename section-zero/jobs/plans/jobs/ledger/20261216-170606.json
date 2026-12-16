@@ -1,0 +1,74 @@
+[
+ {
+  "job_id": "TLDR-1704",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1703-resp.md",
+   "hq/lane_tldr/TestB/20261216-1703-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1703 idle",
+  "enqueued_at": 1797458698.6244378
+ },
+ {
+  "job_id": "TLDR-P1703",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1703.md",
+   "hq/lane_tldr/Production/20261216-1703.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1703 picked none exit 4",
+  "enqueued_at": 1797458701.0174196
+ },
+ {
+  "job_id": "TLDR-1703",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1703.md",
+   "hq/lane_tldr/Context/20261216-1703.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 1703 picked none exit4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1703 picked none exit4",
+  "enqueued_at": 1797458701.9223974
+ },
+ {
+  "job_id": "SWEEP-1706",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1659-resp.md",
+   "hq/team_ravi/context-20261216-1703-2__context__1703.md",
+   "hq/team_ravi/context-20261216-1703__context__1703.md",
+   "hq/team_ravi/production-20261216-1703__production__1703.md",
+   "hq/team_ravi/testb-20261216-1703__testb__1703.md"
+  ],
+  "deletes": [],
+  "lines_added": 59,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

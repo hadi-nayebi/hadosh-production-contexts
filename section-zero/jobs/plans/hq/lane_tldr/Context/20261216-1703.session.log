@@ -1,0 +1,18 @@
+session_id: f8585873-7a01-4998-b0fb-56d7e6782bef
+17:03:23 step 0 RUN cd ~/workspace/section-zero/polish && pwd && date && ls plans/job_types/ops/OPS-LANE-TLDR.md plans/core/jobs/lane_wake.py && mkdir -p plans/hq/lane_tldr/Context ~/workspace/scratch
+17:03:23 step 0 EXIT 0 polish dir, stamp 20261216-1703
+17:03:57 step 1 RUN read OPS-LANE-TLDR v11 + plans AGENTS + prev TLDR 1659/1653 (1653 resp exists, 1659 prev wake only)
+17:03:57 step 1 EXIT 0 prev response within one wake, proceed
+17:03:57 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+17:03:58 step 2 EXIT 0 fetch done
+17:04:05 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1703 --side ravi --claim
+17:05:01 step 3 EXIT 4 NONE claimable, 22 SKIPPED
+17:05:01 DECIDE picked none MINIMAL per exit 4; repeat empty ravi queue is F1 for agent/Ravi-main
+17:05:01 step 4 RUN grep -c SKIPPED/side/not-graduated scratch lane_wake output
+17:05:01 step 4 EXIT 0 22 total, 19 side noema, 3 not graduated
+17:05:01 step 5 RUN write TLDR 20261216-1703.md
+17:05:01 step 5 EXIT 0 TLDR written, stamps none/none
+17:05:01 step 6 RUN grep bound lines TLDR
+17:05:01 step 6 EXIT 0 bound lines present once each
+17:05:01 step 7 RUN python3 plans/context/jobcommit.py TLDR-1703 "Context 1703 picked none exit4" --files plans/hq/lane_tldr/Context/20261216-1703.md plans/hq/lane_tldr/Context/20261216-1703.session.log --author ravi
+17:05:10 step 7 EXIT 0 QUEUED TLDR-1703 (2 files, depth 4)

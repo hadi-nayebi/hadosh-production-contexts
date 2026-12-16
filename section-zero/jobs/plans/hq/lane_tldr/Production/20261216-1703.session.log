@@ -1,0 +1,16 @@
+session_id: prod-worker-20261216-1703-bd35bf35
+17:03:17 step 1 RUN date + ls OPS-LANE-TLDR.md lane_wake.py; mkdir -p plans/hq/lane_tldr/Production
+17:03:17 step 1 EXIT 0 stamp 20261216-1703, type and picker present
+17:03:26 step 2 RUN ls -t plans/hq/lane_tldr/Production/ | head -30
+17:03:26 step 2 EXIT 0 previous 1659 TLDR has resp file
+17:03:38 step 3 RUN cat 20261216-1659.md and 20261216-1659-resp.md
+17:03:38 step 3 EXIT 0 previous picked none exit 4, resp present (mint fault routed)
+DECIDE previous wake answered, claim allowed; read OPS-LANE-TLDR v11 fresh before claim
+17:03:53 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+17:04:03 step 4 EXIT 0 FETCH_HEAD 2dcadc8d1d0d
+17:04:03 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1703 --side ravi --run-kind production --claim
+17:04:49 step 5 EXIT 4 NONE claimable; unlocked 0, running own none, blocked own none; all candidates skipped noema-side or ASSET-ADOPT not graduated
+DECIDE picked none per body exit 4, MINIMAL TLDR, stamps none/none, no instance work
+17:04:49 step 6 RUN write plans/hq/lane_tldr/Production/20261216-1703.md
+17:04:59 step 6 EXIT 0 TLDR written MINIMAL picked none
+17:04:59 step 7 RUN python3 plans/context/jobcommit.py TLDR-P1703 "Production 1703 picked none exit 4" --files plans/hq/lane_tldr/Production/20261216-1703.md plans/hq/lane_tldr/Production/20261216-1703.session.log --author ravi
