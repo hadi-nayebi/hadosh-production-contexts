@@ -177,10 +177,24 @@ def parse_attempt(fm):
         'version': str(fm.get('type_version', '')), 'lifecycle': str(fm.get('lifecycle', '')),
         'input': inp, 'own_minutes': own,
         'minted': minted, 'claimed': ts(fm.get('claimed_at')), 'done': ts(fm.get('done_at')),
+        'claimed_by': str(fm.get('claimed_by') or ''), 'skill_sha': str(fm.get('skill_sha') or ''),
         'reviews': reviews,
     }
 
 
+LANE_NAMES = ('execute', 'forward', 'reviews', 'learning', 'context')
+MAIN_STREAM = re.compile(r'(wake|queue|tldr)', re.I)
+def lane_pair_run(a):
+    """D19 (Hadi 2026-12-16 01:27): a run counts as lane-pair only when a
+    side-chat lane claimed it — claimed_by names a lane (Execute-0121,
+    ravi-context, Context-0120) and no main stream (wake/queue/tldr)."""
+    by = (a.get('claimed_by') or '').lower()
+    return bool(by) and not MAIN_STREAM.search(by) and any(n in by for n in LANE_NAMES)
+def confirmation_round(r):
+    """D19: both sides lane-pair, same skill_sha pinned (non-empty, equal)."""
+    x, y = r['ravi'], r['noema']
+    return (lane_pair_run(x) and lane_pair_run(y)
+            and bool(x.get('skill_sha')) and x.get('skill_sha') == y.get('skill_sha'))
 def review_ok(a):
     other = 'noema' if a['side'] == 'ravi' else 'ravi'
     # a lead's stream name ('ravi-tldr2156') is that lead: compare the part before the first '-'
@@ -309,7 +323,12 @@ def build(attempts_by_job, versions_by_job, reviews_by_job, now, load=None, tota
                      'rounds': [{'ravi': r['ravi']['instance'], 'noema': r['noema']['instance'],
                                  'result': r['result'], 'same_input': r['same_input'],
                                  'same_version': r['same_version'], 'end': r['end'].isoformat()} for r in rds],
-                     'stars': stars, 'graduated': len(stars) >= STARS_TO_GRADUATE,
+                     'stars': stars,
+                     # D19: five stars alone no longer graduate; at least one star
+                     # round must be a lane-pair confirmation with skill pinned.
+                     'confirmation': any(confirmation_round(r) for r in rds if r['result'] == 'star'),
+                     'graduated': len(stars) >= STARS_TO_GRADUATE and any(
+                         confirmation_round(r) for r in rds if r['result'] == 'star'),
                      'current_version': cur_v, 'versions_since_last_star': pending_v,
                      'review_files': [(n, t.isoformat()) for n, t in reviews_by_job.get(typ, [])]})
         all_stars += stars; all_runs += atts
@@ -506,11 +525,11 @@ def main(argv):
 
 # ---------------------------------------------------------------- selftest
 def selftest():
-    def A(inst, ver, inp, done, rv_by=None, life='DONE', own=1.0, claimed=None):
+    def A(inst, ver, inp, done, rv_by=None, life='DONE', own=1.0, claimed=None, by='', skill=''):
         d = ts(done)
         return {'instance': inst, 'side': side_of(inst), 'type': 'T', 'version': ver, 'lifecycle': life,
                 'input': (('in', inp),), 'own_minutes': own, 'minted': ts(claimed) or d, 'claimed': ts(claimed) or d,
-                'done': d, 'reviews': ([{'by': rv_by, 'verdict': 'yes', 'at': d}] if rv_by else [])}
+                'done': d, 'claimed_by': by, 'skill_sha': skill, 'reviews': ([{'by': rv_by, 'verdict': 'yes', 'at': d}] if rv_by else [])}
     cases, fails = [], 0
     def check(name, got, want):
         nonlocal fails
@@ -557,14 +576,24 @@ def selftest():
     five = more + [A('T-ravi-r4', '4', 'q', '2026-12-16T04:10:00Z', 'noema'), A('T-noema-r4', '4', 'q', '2026-12-16T04:11:00Z', 'ravi'),
                    A('T-ravi-r5', '5', 'u', '2026-12-16T04:30:00Z', 'noema'), A('T-noema-r5', '5', 'u', '2026-12-16T04:31:00Z', 'ravi')]
     L5 = build({'T': five}, {'T': {}}, {}, ts('2026-12-16T05:00:00Z'))
-    check('five stars -> graduated', (L5['totals']['stars'], L5['totals']['graduated']), (5, 1))
+    check('D19 five main-run stars -> NOT graduated', (L5['totals']['stars'], L5['totals']['graduated']), (5, 0))
+    conf = five + [A('T-ravi-c1', '5', 'c', '2026-12-16T04:50:00Z', 'noema', by='Context-0450', skill='abc'),
+                   A('T-noema-c1', '5', 'c', '2026-12-16T04:51:00Z', 'ravi', by='Execute-0450', skill='abc')]
+    Lc = build({'T': conf}, {'T': {}}, {}, ts('2026-12-16T05:00:00Z'))
+    check('D19 lane-pair skill confirmation -> graduated', Lc['totals']['graduated'], 1)
+    bad = five + [A('T-ravi-c1', '5', 'c', '2026-12-16T04:50:00Z', 'noema', by='Context-0450', skill='abc'),
+                  A('T-noema-c1', '5', 'c', '2026-12-16T04:51:00Z', 'ravi', by='noema-queueR142', skill='abc')]
+    check('D19 main-claimed confirmation refused', build({'T': bad}, {'T': {}}, {}, ts('2026-12-16T05:00:00Z'))['totals']['graduated'], 0)
+    bad2 = five + [A('T-ravi-c1', '5', 'c', '2026-12-16T04:50:00Z', 'noema', by='Context-0450', skill='abc'),
+                   A('T-noema-c1', '5', 'c', '2026-12-16T04:51:00Z', 'ravi', by='Execute-0450', skill='xyz')]
+    check('D19 unequal skill_sha refused', build({'T': bad2}, {'T': {}}, {}, ts('2026-12-16T05:00:00Z'))['totals']['graduated'], 0)
     check('render shows /5', '/5' in render(L5) and '/3' not in render(L5).split('Open jobs now')[1].split('Every run')[0], True)
     check('three stars -> NOT graduated (five-star frame)', (L['totals']['stars'], L['totals']['graduated']), (3, 0))
     check('remaining counts five per job', L['totals']['remaining_stars'], TOTAL_JOBS * 5 - 3)
     five = more + [A('T-ravi-r4', '4', 'q', '2026-12-16T03:55:00Z', 'noema'), A('T-noema-r4', '4', 'q', '2026-12-16T03:56:00Z', 'ravi'),
                    A('T-ravi-r5', '5', 'u', '2026-12-16T03:58:00Z', 'noema'), A('T-noema-r5', '5', 'u', '2026-12-16T03:59:00Z', 'ravi')]
     L5 = build({'T': five}, {'T': {}}, {}, ts('2026-12-16T04:00:00Z'))
-    check('five stars -> graduated', (L5['totals']['stars'], L5['totals']['graduated']), (5, 1))
+    check('D19 five main stars held (2nd plant)', (L5['totals']['stars'], L5['totals']['graduated']), (5, 0))
     check('render prints /5, never /3', ('/5 |' in render(L5), '/3 |' in render(L5)), (True, False))
     check('render has exactly one title (parallel-merge duplicate plant, wake2318)', render(L5).count('# Star ledger'), 1)
     check('projection shown at 3 stars', L['totals']['projection']['shown'], True)
