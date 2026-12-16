@@ -1,0 +1,12 @@
+session_id: testb-worker-20261216-0352-a1
+03:53:09 step 0 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md; ls plans/hq/lane_tldr/TestB (no previous TestB TLDR)
+03:53:09 step 0 EXIT 0 OPS-LANE-TLDR v10 read; no previous TestB pair to check
+03:53:09 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+03:53:09 step 1 EXIT 0 fetched muse/sz-jobs head 582a1f697
+03:53:16 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0352 --side ravi --claim
+03:54:40 step 2 EXIT 4 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none SKIPPED PDF-SEGMENT-U6-ravi-PROD: production run: picked only by a --run-kind production lane SKIPPED PDF-SEGMENT-U7-ravi-PROD: production run: picked only by a --run-kind production lane SKI
+03:54:55 step 3 RUN write TLDR 20261216-0352.md (picked none, exit 4) + OPS-LANE-TLDR v10 deliverable checks
+DECIDE picked none per exit 4; commit line keeps cron-mandated queued TLDR-B0352 even though OPS-LANE-TLDR v10 check regex only allows TLDR-<4digits>[a-z] - conflict is finding F2, not hand-patched
+03:55:35 step 3 EXIT 1 TLDR written; OPS-LANE-TLDR v10 checks: 1 tldr exit 1 (F2 commit-id shape), 2 instance exit 0; total 1/2
+03:55:35 step 4 RUN python3 plans/context/jobcommit.py TLDR-B0352 "TestB lane TLDR 0352 picked none exit4" --files plans/hq/lane_tldr/TestB/20261216-0352.md plans/hq/lane_tldr/TestB/20261216-0352.session.log --author ravi
+03:55:44 step 4 EXIT 0 QUEUED TLDR-B0352 depth 1 (2 files)

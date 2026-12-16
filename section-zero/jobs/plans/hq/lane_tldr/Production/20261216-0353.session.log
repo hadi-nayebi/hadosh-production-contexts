@@ -1,0 +1,12 @@
+session_id: prod-worker-20261216-0353-47897
+03:53:38 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short FETCH_HEAD
+03:53:41 step 1 EXIT 0 582a1f697
+03:53:51 DECIDE previous TLDR 0350 picked none, no resp yet (one wake old, not >1) so claim allowed
+03:53:52 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0353 --side ravi --run-kind production --claim
+03:55:03 step 2 EXIT 4 NONE claimable. Every candidate was skipped (see SKIPPED). Review instead (non-maker): ['PDF-SEG-IMAGE-U7S1-ravi-R1-R']
+03:55:21 step 3 RUN python3 ~/workspace/scratch/check0353.py
+03:55:21 step 3 EXIT 1 AttributeError: 'NoneType' object has no attribute 'group'
+03:55:29 step 3 RUN python3 ~/workspace/scratch/check0353.py
+03:55:29 step 3 EXIT 0 2 instance exit 0
+03:55:37 step 4 RUN python3 plans/context/jobcommit.py TLDR-P0353 'Production 0353 picked none lane_wake exit 4' --files plans/hq/lane_tldr/Production/20261216-0353.md plans/hq/lane_tldr/Production/20261216-0353.session.log --author ravi
+03:55:39 step 4 EXIT 0 2026-12-16 03:55:39 QUEUED TLDR-P0353 catalog/done (rowless): Production 0353 picked none lane_wake exit 4 (2 files, depth 2)

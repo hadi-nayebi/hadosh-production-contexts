@@ -1,0 +1,18 @@
+session_id: ctx-worker-20261216-0353-a1
+03:53:58 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+03:54:07 step 1 EXIT 0 fresh head c00a93d33
+03:54:07 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0353 --side ravi --claim
+03:55:17 step 2 EXIT 4 NONE claimable, 9 PROD candidates SKIPPED production-lane only
+03:55:17 DECIDE picked none MINIMAL per exit 4; no hand pick, no production run on test lane
+03:55:17 step 3 RUN ls plans/hq/lane_tldr/Context/20261216-0350*
+03:55:29 step 3 EXIT 0 previous 0350 TLDR has paired resp.md
+03:55:29 step 4 RUN write plans/hq/lane_tldr/Context/20261216-0353.md TLDR MINIMAL picked none
+03:55:29 step 4 EXIT 0 TLDR written
+03:55:36 step 5 RUN OPS-LANE-TLDR v10 deliverable1 check report_file=plans/hq/lane_tldr/Context/20261216-0353.md lane=Context
+03:55:45 step 5 EXIT 1 extraction regex failed (my parser, not TLDR); retry via yaml
+03:55:45 step 6 RUN OPS-LANE-TLDR v10 deliverable1+2 checks via yaml extraction
+03:55:49 step 6 EXIT 1 yaml split on --- inside check string (my parser); retry line-based fm
+03:55:49 step 7 RUN OPS-LANE-TLDR v10 deliverable1+2 checks line-based extraction
+03:55:55 step 7 EXIT 0 deliverable1 tldr exit 0, deliverable2 instance exit 0 (picked none); TLDR checks line stays 1/1 per picked-none coherence n<=1
+03:55:55 step 8 RUN python3 plans/context/jobcommit.py TLDR-0353 "Context 0353 picked none exit4 prod-only" --files plans/hq/lane_tldr/Context/20261216-0353.md plans/hq/lane_tldr/Context/20261216-0353.session.log --author ravi
+03:56:03 step 8 EXIT 0 jobcommit TLDR-0353 queued depth 4

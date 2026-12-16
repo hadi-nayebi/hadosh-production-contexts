@@ -1,0 +1,74 @@
+[
+ {
+  "job_id": "TLDR-B0352",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0352.md",
+   "hq/lane_tldr/TestB/20261216-0352.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB lane TLDR 0352 picked none exit4",
+  "enqueued_at": 1797411338.1252892
+ },
+ {
+  "job_id": "TLDR-P0353",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-0353.md",
+   "hq/lane_tldr/Production/20261216-0353.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0353 picked none lane_wake exit 4",
+  "enqueued_at": 1797411339.0229669
+ },
+ {
+  "job_id": "TLDR-0351a",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/_alloc/r-973.lock",
+   "hq/inbox_ravi/_alloc/r-974.lock",
+   "hq/inbox_ravi/r-974.md",
+   "job_instances/PDF-PANEL-IMAGE-U9S1P2-ravi-CONF-R.md",
+   "plan/DESIGN_LOG.md"
+  ],
+  "deletes": [],
+  "lines_added": 195,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "share Hadi 0349 r-973, DESIGN_LOG D23/D24, mint PANEL CONF-R pinned rerun, answer n-2061..2063 r-974",
+  "enqueued_at": 1797411356.2356608
+ },
+ {
+  "job_id": "TLDR-0353",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0353.md",
+   "hq/lane_tldr/Context/20261216-0353.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0353 picked none exit4 prod-only",
+  "enqueued_at": 1797411356.5682085
+ }
+]
