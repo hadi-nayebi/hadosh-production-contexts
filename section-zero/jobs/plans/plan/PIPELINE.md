@@ -1,29 +1,26 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T22:15:15Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T22:23:12Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 462: BLOCKED 1, CLAIMABLE 17, DONE 393, HELD 15, INVALIDATED 23, KILLED 3, REJECTED 6, SUBMITTED 4. Claimable now 17 (noema/test 17); awaiting cross-review 4.
+Instances 462: BLOCKED 1, CLAIMABLE 16, DONE 396, HELD 15, INVALIDATED 23, KILLED 3, REJECTED 6, SUBMITTED 2. Claimable now 16 (noema/test 16); awaiting cross-review 2.
 Catalog: 101 counted + 1 unlisted draft (TLDR-NOEMA); star denominator 505.
 
 TEST SLOTS OPEN: 0 (non-TLDR types in testing 3/3: ASSET-PLAN, PDF-FRESH-CHECK, PDF-LEGIBILITY, Hadi 2026-12-16 12:19; TLDR/lane types 2, uncapped)
 MINT-AHEAD OK (every non-TLDR testing type has >=2 open+queued test depth per lane/side, cap-bound types excepted)
-CLAIMABLE-AHEAD PER LANE: ravi-builder 0, ravi-reviewer 0, noema-builder 15, noema-reviewer 7 (role x side, picker classification: test rounds side-bound, production pool both sides)
-CAP-BOUND ASSET-PLAN: stars 3/5, 14 round(s) in flight, room -12 — graduation cap forbids new rounds; waiting on pair completion, mint-ahead yields
+CLAIMABLE-AHEAD PER LANE: ravi-builder 0, ravi-reviewer 0, noema-builder 14, noema-reviewer 7 (role x side, picker classification: test rounds side-bound, production pool both sides)
+CAP-BOUND ASSET-PLAN: stars 3/5, 11 round(s) in flight, room -9 — graduation cap forbids new rounds; waiting on pair completion, mint-ahead yields
 CAP-BOUND PDF-LEGIBILITY: stars 0/5, 6 round(s) in flight, room -1 — graduation cap forbids new rounds; waiting on pair completion, mint-ahead yields
 
 ## TESTING (in star rounds, not graduated)
 
-- ASSET-PLAN v20 stars 3/5 post-star versions [20] | CLAIMABLE 10, DONE 25, KILLED 2, SUBMITTED 4
+- ASSET-PLAN v21 stars 3/5 post-star versions [20] | CLAIMABLE 9, DONE 28, KILLED 2, SUBMITTED 2
   - ASSET-PLAN-U1-noema-R11 CLAIMABLE
   - ASSET-PLAN-U1-noema-R16 CLAIMABLE
   - ASSET-PLAN-U1-noema-R20 CLAIMABLE
   - ASSET-PLAN-U2-noema-R12 CLAIMABLE
-  - ASSET-PLAN-U2-noema-R17 CLAIMABLE
-  - ASSET-PLAN-U2-noema-R21 SUBMITTED
-  - ASSET-PLAN-U2-noema-R6 SUBMITTED
+  - ASSET-PLAN-U2-noema-R17 SUBMITTED
   - ASSET-PLAN-U3-noema-R13 CLAIMABLE
   - ASSET-PLAN-U3-noema-R18 CLAIMABLE
   - ASSET-PLAN-U4-noema-R14 CLAIMABLE
   - ASSET-PLAN-U4-noema-R5 CLAIMABLE
-  - ASSET-PLAN-U4-noema-R9 SUBMITTED
   - ASSET-PLAN-U5-noema-R15 CLAIMABLE
   - ASSET-PLAN-U5-noema-R19 SUBMITTED
 - OPS-LANE-RESPOND v12 stars 0/5 | no instances
