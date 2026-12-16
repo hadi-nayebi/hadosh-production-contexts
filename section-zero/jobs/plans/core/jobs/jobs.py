@@ -624,7 +624,7 @@ def seal(iid, output):
     # lane writes it from the stamp this function prints.
     _missing = [d["path"] for d in fm.get("deliverables") or []
                 if isinstance(d, dict) and d.get("path") and not d["path"].endswith("-submit.md")
-                and not os.path.exists(d["path"])]
+                and not (os.path.isfile(d["path"]) and os.path.getsize(d["path"]) > 0)]
     if _missing: raise SystemExit(f"seal {iid} refused: deliverable(s) absent from tree {_missing} — land outputs before sealing")
     if fm.get("lifecycle") == "CLAIMED": move(fm, "RUNNING")
     t = now(); fm["done_at"] = iso(t)
@@ -659,15 +659,23 @@ def seal_evidence(fm):
     submit note in an hq inbox AND every non-note deliverable path present
     (or done_at+seal_output already stamped). Note alone or outputs alone
     (pre-created at mint) prove nothing. Returns the evidence string or None."""
+    claimed = parse_t(fm["claimed_at"]) if fm.get("claimed_at") else None
     if fm.get("done_at") and fm.get("seal_output"):
+        # watchdog1158: a prior attempt's stamps survive reactivate; only a
+        # done_at inside THIS claim is evidence, stale stamps prove nothing.
+        if claimed and parse_t(fm["done_at"]) < claimed: return None
         return f"done_at {fm['done_at']} seal_output {fm['seal_output']}"
     iid = fm.get("instance_id", "")
     hq = os.path.join(os.path.dirname(INST), "hq")
     notes = sorted(glob.glob(os.path.join(hq, "inbox_*", iid + "-submit.md")))
+    # watchdog1158: a submit note older than this claim is a prior attempt's
+    # note (reactivate keeps it); it must not spare a stalled re-claim forever.
+    if claimed:
+        notes = [n for n in notes if dt.datetime.fromtimestamp(os.path.getmtime(n), dt.timezone.utc) >= claimed]
     if not notes: return None
     outs = [d["path"] for d in fm.get("deliverables") or []
             if isinstance(d, dict) and d.get("path") and not d["path"].endswith("-submit.md")]
-    if not outs or not all(os.path.exists(o) for o in outs): return None
+    if not outs or not all(os.path.isfile(o) and os.path.getsize(o) > 0 for o in outs): return None
     return f"submit note {notes[0]} + {len(outs)} deliverable(s) present"
 
 def kill_scan(at=None):
@@ -675,8 +683,21 @@ def kill_scan(at=None):
     for p, fm, body in all_inst():
         if fm.get("lifecycle") in ("CLAIMED", "RUNNING") and fm.get("kill_at") and parse_t(fm["kill_at"]) <= t:
             ev = seal_evidence(fm)
-            if ev:  # sealed in tree, lifecycle flip just has not landed: spare, never KILLED
-                print(f"kill-scan spared {fm['instance_id']}: seal evidence ({ev}); lifecycle {fm['lifecycle']} past kill_at {fm['kill_at']} — seal/stamp, do not kill")
+            if ev:  # sealed in tree, lifecycle flip just has not landed: flip, never KILLED
+                # watchdog1158: sparing alone deadlocks the instance CLAIMED past
+                # kill_at forever (picker skips it, review() needs SUBMITTED).
+                # Flip to SUBMITTED so the reviewer can stamp it (n-2180 shape).
+                if not fm.get("done_at"):
+                    fm["done_at"] = iso(t)
+                    if fm.get("claimed_at"):
+                        fm["own_minutes"] = round((t - parse_t(fm["claimed_at"])).total_seconds() / 60, 1)
+                if not fm.get("seal_output"):
+                    _outs = [d["path"] for d in fm.get("deliverables") or []
+                             if isinstance(d, dict) and d.get("path") and not d["path"].endswith("-submit.md")]
+                    if _outs: fm["seal_output"] = _outs[0]
+                move(fm, "SUBMITTED", f"kill-scan seal evidence ({ev}) past kill_at {fm['kill_at']}")
+                write(p, fm, body)
+                print(f"kill-scan flipped {fm['instance_id']} -> SUBMITTED: seal evidence ({ev}); past kill_at {fm['kill_at']}")
                 continue
             move(fm, "KILLED", f"passed kill_at {fm['kill_at']} ({fm['kill_at_minutes']} min)")
             fm["killed_count"] = fm.get("killed_count", 0) + 1; write(p, fm, body); out.append(fm["instance_id"])
@@ -823,9 +844,24 @@ def selftest():
         if _out:
             os.makedirs(f"plans/job_instances/{_iid}", exist_ok=True)
             open(f"plans/job_instances/{_iid}/out.txt", "w").write("done\n")
+    # watchdog1158 stale-evidence plant: prior attempt's note+output, both
+    # older than this claim, must not spare a stalled re-claim.
+    mint("T-FILL", {"instance_id": "STALE1", "objective": "s", "source": [{"path": os.path.join(d, "src", "t.md")}],
+                    "target_files": ["plans/job_instances/STALE1/out.txt", "plans/hq/inbox_noema/STALE1-submit.md"],
+                    "deliverables": [{"kind": "file", "path": "plans/job_instances/STALE1/out.txt", "check": "true"},
+                                     {"kind": "hq_note", "path": "plans/hq/inbox_noema/STALE1-submit.md", "check": "true"}],
+                    "scope": {"unit": "STALE1"}})
+    readiness("/"); claim("STALE1", "w1")
+    _nd = os.path.join(os.path.dirname(INST), "hq", "inbox_noema"); os.makedirs(_nd, exist_ok=True)
+    open(os.path.join(_nd, "STALE1-submit.md"), "w").write("sealed attempt 1\n")
+    os.makedirs("plans/job_instances/STALE1", exist_ok=True)
+    open("plans/job_instances/STALE1/out.txt", "w").write("done attempt 1\n")
+    _old = (now() - dt.timedelta(hours=2)).timestamp()
+    os.utime(os.path.join(_nd, "STALE1-submit.md"), (_old, _old))
     _killed = kill_scan(iso(now() + dt.timedelta(minutes=21)))
-    assert "SEALED1" not in _killed and read(inst_path("SEALED1"))[0]["lifecycle"] == "CLAIMED"; ok += 1  # seal evidence spares
-    assert sorted(_killed) == ["NOTEONLY", "OUTONLY"]; ok += 1  # half-evidence still kills
+    assert "SEALED1" not in _killed and read(inst_path("SEALED1"))[0]["lifecycle"] == "SUBMITTED"; ok += 1  # seal evidence flips, never deadlocks CLAIMED
+    assert read(inst_path("SEALED1"))[0].get("done_at") and read(inst_path("SEALED1"))[0].get("seal_output"); ok += 1  # flip stamps seal fields
+    assert sorted(_killed) == ["NOTEONLY", "OUTONLY", "STALE1"]; ok += 1  # half/stale evidence still kills
     # r-1050: seal refuses absent deliverable, seals when present
     mint("T-FILL", {"instance_id": "SEALGATE", "objective": "s", "source": [{"path": os.path.join(d, "src", "t.md")}],
                     "target_files": ["plans/job_instances/SEALGATE/out.txt"],
@@ -835,6 +871,8 @@ def selftest():
     ok += expect_fail(seal, "SEALGATE", "plans/job_instances/SEALGATE/out.txt")  # absent deliverable refused
     assert read(inst_path("SEALGATE"))[0]["lifecycle"] == "CLAIMED"; ok += 1  # refused seal leaves CLAIMED
     os.makedirs("plans/job_instances/SEALGATE", exist_ok=True)
+    open("plans/job_instances/SEALGATE/out.txt", "w").close()
+    ok += expect_fail(seal, "SEALGATE", "plans/job_instances/SEALGATE/out.txt")  # empty deliverable refused
     open("plans/job_instances/SEALGATE/out.txt", "w").write("done\n")
     seal("SEALGATE", "plans/job_instances/SEALGATE/out.txt")
     assert read(inst_path("SEALGATE"))[0]["lifecycle"] == "SUBMITTED"; ok += 1  # present deliverable seals
