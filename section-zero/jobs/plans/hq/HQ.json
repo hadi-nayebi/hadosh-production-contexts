@@ -8153,6 +8153,8 @@
 {"id": "ctx-lane-20261216-0754-resp", "lane": "Context", "tldr": "20261216-0754", "decision": "blocked", "flow": "escalated Ravi-main", "findings_routed": "F1 [L:input]", "resp": "plans/hq/lane_tldr/Context/20261216-0754-resp.md", "at": "2026-12-16 08:02 EST"},
 {"id": "ctx-lane-20261216-0801-resp", "lane": "Context", "tldr": "20261216-0801", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Context/20261216-0801-resp.md", "at": "2026-12-16 08:08 EST"},
 {"id": "fwd-lane-20261216-0748-resp", "lane": "Forward", "tldr": "20261216-0748", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Forward/20261216-0748-resp.md", "at": "2026-12-16 08:17 EST"},
-{"id": "ctx-lane-20261216-0805-resp", "lane": "Context", "tldr": "20261216-0805", "decision": "accept", "flow": "none", "findings_routed": "F1 [L:engine]", "resp": "plans/hq/lane_tldr/Context/20261216-0805-resp.md", "at": "2026-12-16 08:14 EST"}
+{"id": "ctx-lane-20261216-0805-resp", "lane": "Context", "tldr": "20261216-0805", "decision": "accept", "flow": "none", "findings_routed": "F1 [L:engine]", "resp": "plans/hq/lane_tldr/Context/20261216-0805-resp.md", "at": "2026-12-16 08:14 EST"},
+{"id": "liaison-20261216-0818", "kind": "liaison-escalation", "to": "HQ (main chat)", "from": "liaison", "re": "n-2117 n-2118 n-2119", "body": "liaison briefs plans/hq/team_ravi/liaison-20261216-0818__liaison__0818.md (n-2117 ~9m), liaison-20261216-0818-2 (n-2118 ~5m), liaison-20261216-0818-3 (n-2119 ~4m local); oldest unanswered n-2117", "at": "2026-12-16 08:18 EST"},
+{"id": "ctx-lane-20261216-0813-resp", "lane": "Context", "tldr": "20261216-0813", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Context/20261216-0813-resp.md", "at": "2026-12-16 08:19 EST"}
 ]
 }

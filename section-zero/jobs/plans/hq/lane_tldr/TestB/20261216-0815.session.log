@@ -1,0 +1,17 @@
+session_id: bc61449a-a520-46a9-ba8e-ed278e99fd32
+08:15:30 step 1 RUN read OPS-LANE-TLDR v11 + prev TLDR 0810 (no resp yet, one wake) + git fetch muse/sz-jobs
+08:15:45 step 1 EXIT 0 fresh head 1287120bc, prev 0810 resp missing (one wake, not >1, claim allowed)
+08:16:00 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0815 --side ravi --claim
+08:16:20 step 2 EXIT 0 claimed PDF-SEG-IMAGE-U12S2-ravi-PROD history 3 lines
+08:16:20 step 3 RUN read history files + instance + draft.json
+08:17:30 step 3 EXIT 0 history read; skill_sha f563cd7b pinned, draft P4-P6 2 balloons each axis [] all, viewed P4-P6 no text/balloons
+08:17:30 DECIDE bold never mix/context/bank/direction/Bank/water+money, words unchanged, silent none, axis [] each
+08:17:30 step 4 RUN write pages.json + submit note with prompt/image shas
+08:17:27 step 4 EXIT 0 pages.json+submit written shas bound
+08:17:27 step 5 RUN 4 instance deliverable checks verbatim via yaml extraction
+08:17:45 step 5 EXIT 0 checks 4/4 pass
+08:17:45 step 6 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U12S2-ravi-PROD --output plans/job_instances/PDF-SEG-IMAGE-U12S2-ravi-PROD/pages.json
+08:17:54 step 6 EXIT 0 seal SUBMITTED own 1.4
+08:17:54 step 7 RUN write TLDR + OPS-LANE-TLDR v11 deliverable checks 1-2 report_file=plans/hq/lane_tldr/TestB/20261216-0815.md lane=TestB
+08:18:33 step 7 EXIT 0 TLDR checks 2/2 pass
+08:18:33 step 8 RUN python3 plans/context/jobcommit.py TLDR-B0815 "TestB 0815 PDF-SEG-IMAGE-U12S2 SUBMITTED" --files instance pages submit TLDR sessionlog --author ravi

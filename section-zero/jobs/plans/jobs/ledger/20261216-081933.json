@@ -1,0 +1,77 @@
+[
+ {
+  "job_id": "TLDR-B0815",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-IMAGE-U12S2-ravi-PROD-submit.md",
+   "hq/lane_tldr/TestB/20261216-0815.md",
+   "hq/lane_tldr/TestB/20261216-0815.session.log",
+   "job_instances/PDF-SEG-IMAGE-U12S2-ravi-PROD.md",
+   "job_instances/PDF-SEG-IMAGE-U12S2-ravi-PROD/pages.json"
+  ],
+  "deletes": [],
+  "lines_added": 137,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0815 PDF-SEG-IMAGE-U12S2 SUBMITTED",
+  "enqueued_at": 1797427122.8866298
+ },
+ {
+  "job_id": "LIAISON-0818",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/team_ravi/liaison-20261216-0818-2__liaison__0818.md",
+   "hq/team_ravi/liaison-20261216-0818-3__liaison__0818.md",
+   "hq/team_ravi/liaison-20261216-0818-4__liaison__0818.md",
+   "hq/team_ravi/liaison-20261216-0818__liaison__0818.md",
+   "jobs/ctx/LIAISON-0818.md"
+  ],
+  "deletes": [],
+  "lines_added": 61,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison sweep n-2117..n-2119 briefs",
+  "enqueued_at": 1797427146.4515154
+ },
+ {
+  "job_id": "TLDR-0813",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0813-resp.md",
+   "hq/lane_tldr/Context/20261216-0813-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0813 accept",
+  "enqueued_at": 1797427154.9532676
+ },
+ {
+  "job_id": "TLDR-0819",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0815-resp.md",
+   "hq/lane_tldr/TestB/20261216-0815-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0815 U12 pages",
+  "enqueued_at": 1797427155.727793
+ }
+]
