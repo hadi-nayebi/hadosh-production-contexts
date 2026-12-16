@@ -1,0 +1,23 @@
+[
+ {
+  "job_id": "TLDR-2118c",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-894.md",
+   "job_types/INDEX.md",
+   "job_types/_claims/locks/PDF-SEG-DRAFT.review.v6.lock",
+   "job_types/_claims/locks/SCHEMA-CHANGE.review.v8.lock",
+   "job_types/_reviews/PDF-SEG-DRAFT-ravi-r7.md",
+   "job_types/_reviews/SCHEMA-CHANGE-ravi-r10.md"
+  ],
+  "deletes": [],
+  "lines_added": 132,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-894 answer n-1951; DRAFT r7 + SCHEMA r10 reviews problems; INDEX rebuild",
+  "enqueued_at": 1797387746.9873705
+ }
+]

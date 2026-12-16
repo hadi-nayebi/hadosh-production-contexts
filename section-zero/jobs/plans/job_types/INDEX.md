@@ -7,6 +7,7 @@ Do not edit by hand. Rebuild: `python3 build_index.py`. Check: `python3 build_in
 
 **By owner (writer):** Noema 52 · Ravi 46
 
+**Verdict now:** accept 84 · problems 10 · stale 4  ·  **Kind:** atomic 91 · composite 7
 **Verdict now:** accept 87 · problems 8 · stale 3  ·  **Kind:** atomic 91 · composite 7
 
 Verdict = latest review by the assigned reviewer: accept, problems, or stale (it reviewed an older version).
@@ -23,14 +24,14 @@ Later = parked DO LATER findings in `_later/<TYPE>.md`.
 | Type | Purpose | Owner | Reviewer | Kind | Min | Flow | Depth | v | Verdict | Later |
 |---|---|---|---|---|---|---|---|---|---|---|
 | [UNIT-PDF](pdf/UNIT-PDF.md) | Grow one unit's storyboard PDF from locked transcript to Hadi's 100 | Ravi | Noema | composite | 10 | transcript->PDF | unit | 10 | accept (r9) | 4 |
-| [PDF-SEGMENT](pdf/PDF-SEGMENT.md) | Split a unit's locked transcript into scene-sized segments | Ravi | Noema | atomic | 9 | transcript->PDF | segment | 14 | problems (r15) | 0 |
+| [PDF-SEGMENT](pdf/PDF-SEGMENT.md) | Split a unit's locked transcript into scene-sized segments | Ravi | Noema | atomic | 9 | transcript->PDF | segment | 15 | stale (r15) | 0 |
 | [PDF-SEG-CONTEXT](pdf/PDF-SEG-CONTEXT.md) | Segment context pack | Noema | Ravi | atomic | 7 | transcript->PDF | segment | 8 | accept (r8) | 0 |
-| [PDF-SEG-DRAFT](pdf/PDF-SEG-DRAFT.md) | Segment draft layout+balloons+effects | Noema | Ravi | atomic | 9 | transcript->PDF | segment | 6 | stale (r6) | 0 |
+| [PDF-SEG-DRAFT](pdf/PDF-SEG-DRAFT.md) | Segment draft layout+balloons+effects | Noema | Ravi | atomic | 9 | transcript->PDF | segment | 6 | problems (r7) | 0 |
 | [PDF-PANEL-IMAGE](pdf/PDF-PANEL-IMAGE.md) | One generated panel image | Noema | Ravi | atomic | 4 | transcript->PDF | segment | 7 | problems (r7) | 0 |
 | [PDF-SEG-IMAGE](pdf/PDF-SEG-IMAGE.md) | Place panels and letter balloons | Noema | Ravi | atomic | 6 | transcript->PDF | segment | 8 | stale (r8) | 1 |
 | [PDF-ASSEMBLE](pdf/PDF-ASSEMBLE.md) | Assemble unit PDF | Noema | Ravi | atomic | 8 | transcript->PDF | unit | 8 | accept (r9) | 2 |
 | [PDF-LEGIBILITY](pdf/PDF-LEGIBILITY.md) | Legibility proof phone size | Noema | Ravi | atomic | 5 | transcript->PDF | unit | 6 | problems (r7) | 1 |
-| [PDF-RAISE10](pdf/PDF-RAISE10.md) | Review-edit a unit PDF to raise its honest score by about 10 | Ravi | Noema | atomic | 10 | transcript->PDF | unit | 7 | accept (r9) | 2 |
+| [PDF-RAISE10](pdf/PDF-RAISE10.md) | Review-edit a unit PDF to raise its honest score by about 10 | Ravi | Noema | atomic | 10 | transcript->PDF | unit | 8 | stale (r9) | 2 |
 | [PDF-FRESH-CHECK](pdf/PDF-FRESH-CHECK.md) | Independently score one exact PDF sha against the standards | Ravi | Noema | atomic | 10 | review | unit | 9 | accept (r10) | 3 |
 | [PDF-STAMP80](pdf/PDF-STAMP80.md) | Bring an honest-80 unit PDF to Hadi and record his stamp | Ravi | Noema | atomic | 6 | review | unit | 10 | accept (r10) | 0 |
 | [PDF-APPLY](pdf/PDF-APPLY.md) | Apply one feedback item | Noema | Ravi | atomic | 5 | transcript->PDF | unit | 6 | accept (r8) | 2 |
@@ -60,10 +61,10 @@ Later = parked DO LATER findings in `_later/<TYPE>.md`.
 | [UNIT-STAMP80](json/UNIT-STAMP80.md) | Show Hadi one live unit at an honest 80 and record his stamp in the unit file | Ravi | Noema | atomic | 7 | review | unit | 5 | accept (r6) | 0 |
 | [UNIT-APPLY](json/UNIT-APPLY.md) | Apply one unit feedback item | Noema | Ravi | atomic | 6 | ops | unit | 5 | accept (r6) | 3 |
 | [UNIT-AUDIO-POLISH](json/UNIT-AUDIO-POLISH.md) | Polish pauses vs visuals 80-99 | Noema | Ravi | atomic | 9 | ops | unit | 7 | accept (r8) | 1 |
-| [UNIT-FINAL100](json/UNIT-FINAL100.md) | Bring a stamped unit to a real 99, record Hadi's 100 and lock the unit | Ravi | Noema | atomic | 7 | review | unit | 6 | accept (r6) | 2 |
+| [UNIT-FINAL100](json/UNIT-FINAL100.md) | Bring a stamped unit to a real 99, record Hadi's 100 and lock the unit | Ravi | Noema | atomic | 7 | review | unit | 7 | stale (r6) | 2 |
 | [JSON-CHECK](json/JSON-CHECK.md) | Independent JSON check incl empty-play | Noema | Ravi | atomic | 8 | review | unit | 7 | accept (r8) | 4 |
 | [SCHEMA-DIAGNOSE](json/SCHEMA-DIAGNOSE.md) | Name the exact schema gap behind a checker refusal or a missing field | Ravi | Noema | atomic | 10 | review | none | 6 | accept (r5) | 0 |
-| [SCHEMA-CHANGE](json/SCHEMA-CHANGE.md) | Schema change after Hadi yes | Noema | Ravi | atomic | 17 | ops | video | 8 | stale (r9) | 3 |
+| [SCHEMA-CHANGE](json/SCHEMA-CHANGE.md) | Schema change after Hadi yes | Noema | Ravi | atomic | 17 | ops | video | 8 | problems (r10) | 3 |
 | [SCHEMA-MIGRATE](json/SCHEMA-MIGRATE.md) | Migrate one unit schema | Noema | Ravi | atomic | 10 | ops | unit | 5 | accept (r7) | 1 |
 | [JSON-REVIEW](json/JSON-REVIEW.md) | Independent review of one unit's JSON against its final PDF | Ravi | Noema | atomic | 10 | review | unit | 7 | accept (r10) | 3 |
 
@@ -105,7 +106,7 @@ Later = parked DO LATER findings in `_later/<TYPE>.md`.
 | [AB-SPEC](ab/AB-SPEC.md) | A/B spec | Noema | Ravi | atomic | 6 | A/B | unit | 3 | accept (r3) | 0 |
 | [AB-BUILD](ab/AB-BUILD.md) | Build every variant the spec names, isolated from the base | Ravi | Noema | composite | 8 | A/B | video | 10 | accept (r14) | 4 |
 | [AB-FORK](ab/AB-FORK.md) | Fork alternate | Noema | Ravi | atomic | 5 | A/B | unit | 4 | accept (r3) | 0 |
-| [AB-PICK](ab/AB-PICK.md) | Pick the A/B winner by the spec decision rule and Hadi verdict | Ravi | Noema | atomic | 7 | A/B | video | 10 | accept (r12) | 4 |
+| [AB-PICK](ab/AB-PICK.md) | Pick the A/B winner by the spec decision rule and Hadi verdict | Ravi | Noema | atomic | 7 | A/B | video | 11 | stale (r12) | 4 |
 | [AB-RETIRE](ab/AB-RETIRE.md) | Retire loser alternate | Noema | Ravi | atomic | 4 | A/B | unit | 6 | accept (r6) | 1 |
 
 ## review (7)
