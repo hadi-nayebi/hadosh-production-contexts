@@ -1,0 +1,21 @@
+session_id: sz-testb-20261216-1348-w1
+13:48:07 step 1 RUN cd ~/workspace/section-zero/polish && ls plans/hq/lane_tldr/TestB | tail -20; sed -n 1,220p plans/job_types/ops/OPS-LANE-TLDR.md
+13:48:07 step 1 EXIT 0 OPS-LANE-TLDR v11 read; latest TestB 1345 TLDR present, no resp yet
+13:48:20 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; cat previous 1345 TLDR and 1340 resp; date
+13:48:20 step 2 EXIT 0 fetch 128 shallow.lock exists (concurrent git), FETCH_HEAD 14cb8076 13:48:14; 1345 unanswered one wake, not >1, claim allowed
+DECIDE stamp 1348 worker TestB-1348 session sz-testb-20261216-1348-w1; proceed to picker claim
+13:48:31 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1348 --side ravi --claim
+13:49:08 step 3 EXIT 4 NONE claimable; SKIPPED 3 PDF-LEGIBILITY noema-side; blocked own PDF-FRESH-CHECK-U8-ravi-R1 agent to route; review candidates listed
+DECIDE picked none MINIMAL; stamps none/none per v9; no hand pick of review candidates (picker is only claimer)
+13:49:08 step 4 RUN write plans/hq/lane_tldr/TestB/20261216-1348.md TLDR MINIMAL picked none
+13:49:08 step 4 EXIT 0 TLDR written
+13:49:13 step 5 RUN OPS-LANE-TLDR v11 deliverable-1 check on 20261216-1348.md (extracted from type front matter)
+13:49:20 step 5 EXIT 1 deliverable-1 check failed; diagnosing components, not hand-patching type
+13:49:25 step 6 RUN deliverable-1 check via yaml-parsed front matter (extraction had mangled escapes)
+13:49:34 step 7 RUN deliverable-1 check, line-based front-matter parse
+13:49:39 step 5-6 EXIT 1 extraction/yaml-split faults in my harness, components all pass
+13:49:39 step 7 EXIT 0 deliverable-1 check exit 0, checks 1/1 honest
+13:49:39 step 8 RUN sed session counts in TLDR to RUN 9
+13:49:39 step 8 EXIT 0 counts updated
+13:49:39 step 9 RUN python3 plans/context/jobcommit.py TLDR-B1348 TestB 1348 picked none exit4 --files plans/hq/lane_tldr/TestB/20261216-1348.md plans/hq/lane_tldr/TestB/20261216-1348.session.log --author ravi
+13:49:45 step 9 EXIT 0 QUEUED TLDR-B1348 catalog/done rowless 2 files depth 25; not yet landed, agent verifies

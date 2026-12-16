@@ -1,0 +1,30 @@
+session_id: ctx-worker-20261216-1346
+13:46:42 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; ls -t plans/hq/lane_tldr/Context/ | head -20
+13:46:44 step 1 EXIT 0 fetched fresh head and listed previous lane files
+13:46:49 step 2 RUN cat plans/hq/lane_tldr/Context/20261216-1341.md
+13:46:49 step 2 EXIT 0 previous TLDR read, no resp file yet (one wake)
+13:46:53 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1346 --side ravi --claim
+13:47:07 step 3 EXIT 0 lane_wake output captured
+13:47:11 step 4 RUN cat history files + instance front matter
+13:47:11 step 4 EXIT 0 history and instance read
+13:47:16 step 5 RUN sha256sum sources+segments; pdfinfo; cat segments.json; cat transcript
+13:47:16 step 5 EXIT 0 sources segments transcript read
+13:47:23 step 6 RUN pdftoppm -r 100 -png pdf scratch/ctx1346-u10; pdftotext -layout pdf -
+13:47:31 step 6 EXIT 0 rendered 8 pages and extracted text
+13:47:56 step 7 RUN pdfimages -list pdf | head -40; grep checker page logic
+13:47:56 step 7 EXIT 0 image sizes and checker page logic read
+13:48:09 step 8 RUN grep note format in pdf_fresh_check.py
+13:48:09 step 8 EXIT 0 note shape read
+13:48:32 step 9 RUN write fresh_check fresh_status submit note honest actual pages
+13:48:32 step 9 EXIT 0 report status note written
+13:48:41 step 10 RUN four deliverable checks blind report status note
+13:49:02 step 10 EXIT 1 checks run blind/report/status/note exits above
+13:49:08 step 11 RUN python3 plans/core/jobs/jobs.py --help; seal/state help
+13:49:08 step 11 EXIT 0 jobs help read
+13:49:08 DECIDE honest actual pages refuse 26 findings same edge as U8 history; seal BLOCKED never fake segment pages
+13:49:12 step 12 RUN python3 plans/core/jobs/jobs.py state PDF-FRESH-CHECK-U10-ravi-R2 BLOCKED --note report-check-page-contract
+13:49:13 step 12 EXIT 0 instance BLOCKED
+13:49:25 step 13 RUN write TLDR 20261216-1346.md + count session lines
+13:49:25 step 13 EXIT 0 TLDR written BLOCKED checks 2/4
+13:49:34 step 14 RUN python3 plans/context/jobcommit.py TLDR-1346 "Context 1346 PDF-FRESH-CHECK-U10-ravi-R2 BLOCKED page contract" --files instance fresh_check fresh_status submit-note TLDR session-log --author ravi
+13:49:38 step 14 EXIT 0 jobcommit queued TLDR-1346
