@@ -104,7 +104,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-DRAFT-U9S1-noema-CONF
 type_version: 14
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'D19 confirmation round on PDF-SEG-DRAFT v14 (5 stars held, graduation): draft Unit 9 S1 panels P1-P4 (B083,B083.1,B084,B085) on Ravi DONE segments R6 + Noema DONE context pack CONF (same canonical
   input both sides, Purpose claim present), skill injected; purpose verbatim from context-pack claim; noema side, Execute lane picks CLAIMABLE first (priority 10, closest to graduation); mirror minted queueR160
@@ -146,8 +146,8 @@ redo_of: ''
 deadline: ''
 claimed_by: Execute-0241
 claimed_at: '2026-12-16T07:43:56+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T07:46:08+00:00'
+own_minutes: 2.2
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -158,8 +158,11 @@ history:
 - 2026-12-16T07:34:39+00:00 PLANNED->PENDING minted
 - 2026-12-16T07:34:41+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T07:43:56+00:00 CLAIMABLE->CLAIMED by Execute-0241
+- 2026-12-16T07:46:08+00:00 CLAIMED->RUNNING
+- 2026-12-16T07:46:08+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/lane-execute-0241/repo/section-zero/jobs/plans/job_instances/PDF-SEG-DRAFT-U9S1-noema-CONF/draft.json
 kill_at: '2026-12-16T08:03:56+00:00'
 skill_sha: 8e60465bbea51884a05aa0cdf25dbd639ee15376e33b24699a0efe6ab5e88644
+seal_output: /home/hatch/workspace/lane-execute-0241/repo/section-zero/jobs/plans/job_instances/PDF-SEG-DRAFT-U9S1-noema-CONF/draft.json
 ---
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
 ## 1. Start

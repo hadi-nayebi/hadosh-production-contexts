@@ -1,0 +1,14 @@
+session_id: execute-0241-worker
+RUN sync.py head 26b4dd772d5453aa27302c61c29eb495f8cc5cf6 fetch 40 changed-only exit 0; five sync-set files present
+RUN read OPS-LANE-TLDR v10 + OPS-LANE-RESPOND v8 (body said v7; fresh v8 commit-gate) + lanes.noema.yaml Execute=builder exit 0
+RUN read prev 0231 TLDR + resp accept exit 0
+DECIDE prev resp present, follow fresh RESPOND v8, proceed to pick
+RUN lane_wake.py --lane Execute --worker Execute-0241 --side noema --claim exit 0 CLAIMED PDF-SEG-DRAFT-U9S1-noema-CONF kill 2026-12-16T08:03:56+00:00
+RUN claim commit 95d32cf9a3e70f74c105bff7a2766135e1163730 read back byte-identical exit 0 (stale-head retry once, force=False)
+RUN read instance + context pack + segments S1 + transcript B083-B085 + _later/PDF-SEG-DRAFT.md + ravi CONF draft exit 0; source shas all match pinned
+RUN write draft.json P1-P4 + briefs/P{1..4}.txt + briefs/P{1..4}.prompt.txt + submit note exit 0
+RUN deliverable checks 1-5 verbatim exit 0 (panel_beat_map, balloons_effects_briefs, balloons_verbatim PASS, brief_files, hq_note PASS)
+RUN jobs.py seal exit 0 lifecycle SUBMITTED claimed 2026-12-16T07:43:56+00:00 submitted 2026-12-16T07:46:08+00:00 own 2.2 min
+DECIDE own brief wording, same visual direction as pack; axis_labels empty, no trigger words; purpose verbatim in every panel_brief
+RUN OPS-LANE-TLDR v10 deliverable checks report_file plans/hq/lane_tldr/Execute/20261216-0241.md lane Execute exit 0
+RUN seal commit TLDR-0241 via git-data blob/tree/commit/PATCH force=False exit 0 (sha in delivery report, read back byte-identical)
