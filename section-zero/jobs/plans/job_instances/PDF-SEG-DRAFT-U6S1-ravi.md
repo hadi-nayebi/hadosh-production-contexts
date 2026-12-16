@@ -85,7 +85,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-DRAFT-U6S1-ravi
 type_version: 5
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: Draft layout, balloons, effects and briefs for unit-06 segment 1 (first-run job 3)
 source:
@@ -128,8 +128,16 @@ history:
 - 2026-12-16T01:55:41+00:00 CLAIMABLE->CLAIMED by ravi-context
 - 2026-12-16T01:56:31+00:00 CLAIMED->RUNNING draft + checks
 - 2026-12-16T01:56:31+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi/draft.json
+- 2026-12-16T02:12:44+00:00 SUBMITTED->IN_REVIEW by noema
+- 2026-12-16T02:12:44+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T02:15:41+00:00'
 seal_output: plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi/draft.json
+review:
+  by: noema
+  verdict: 'yes'
+  evidence: 'cross-review queueR87: 5/5 deliverable checks re-run exit 0; sample 5 claims vs locked transcript, 1/5 wrong (P1 drops B058 home-vs-patrol purpose, r-889 type finding, balloons/brief otherwise
+    verbatim/true); pass at <=1/5'
+  at: '2026-12-16T02:12:44+00:00'
 ---
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
 ## 1. Start

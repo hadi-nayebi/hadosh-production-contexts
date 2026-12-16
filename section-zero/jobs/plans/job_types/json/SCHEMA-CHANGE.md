@@ -3,7 +3,7 @@ type_id: SCHEMA-CHANGE
 title: "Schema change after Hadi yes"
 group: json
 subgroup: production
-version: 7
+version: 8
 status: draft-for-review
 kind: atomic
 children: []
@@ -28,7 +28,7 @@ standards_groups: [structure]
 instance_fill: [objective, source, scope, target_files, target_paths, schema_file, new_shape_file, old_shape_file, new_schema_id, migration_plan, hadi_ref, lead_inbox]
 compartment: video
 info_flow: "ops"
-deliverables: [{"kind": "schema_version", "path": "<schema_file>", "check": "python3 plans/core/jobs/json_checks.py eq <new_shape_file> /schema <new_schema_id> && python3 plans/core/jobs/json_checks.py validate <schema_file> <new_shape_file> --schema-id <new_schema_id> && python3 plans/core/jobs/json_checks.py validate <schema_file> <old_shape_file> --schema-id <new_schema_id> --expect-refuse && jq -e --arg id <new_schema_id> '.schema!=$id' <old_shape_file>"}, {"kind": "migration_plan", "path": "<migration_plan>", "check": "jq -e '((.instances|type)==\"array\" and (.instances|length)>0 and (.instances|all(.[];type==\"string\" and test(\"^[A-Z][A-Z0-9-]*-[0-9]+$\")))) and (.count==(.instances|length)) and ((.fixtures|type)==\"array\" and (.fixtures|length)>=2 and (.fixtures|all(.[];type==\"string\" and test(\"\\\\.json$\"))))' <migration_plan> && for f in $(jq -r '.fixtures[]' <migration_plan>); do test -f \"$f\" || exit 1; done && for i in $(jq -r '.instances[]' <migration_plan>); do test -f \"plans/job_instances/$i.md\" || exit 1; done"}, {"kind": "hadi_ref", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/container_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --keys result,hadi_ref --expect hadi_ref=<hadi_ref> && grep -Eq '^result: ([^[:space:]]+ ){4,}[^[:space:]]+' plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "schema_version", "path": "<schema_file>", "check": "python3 plans/core/jobs/json_checks.py eq <new_shape_file> /schema <new_schema_id> && python3 plans/core/jobs/json_checks.py validate <schema_file> <new_shape_file> --schema-id <new_schema_id> && python3 plans/core/jobs/json_checks.py validate <schema_file> <old_shape_file> --schema-id <new_schema_id> --expect-refuse && jq -e --arg id <new_schema_id> '.schema!=$id' <old_shape_file>"}, {"kind": "migration_plan", "path": "<migration_plan>", "check": "jq -e '((.instances|type)==\"array\" and (.instances|length)>0 and (.instances|all(.[];type==\"string\" and test(\"^[A-Z][A-Z0-9-]*-[0-9]+$\")))) and (.count==(.instances|length)) and ((.fixtures|type)==\"array\" and (.fixtures|length)>=2 and (.fixtures|all(.[];type==\"string\" and test(\"\\\\.json$\"))))' <migration_plan> && for f in $(jq -r '.fixtures[]' <migration_plan>); do test -f \"$f\" || exit 1; done && for i in $(jq -r '.instances[]' <migration_plan>); do grep -qx \"type_id: SCHEMA-MIGRATE\" \"plans/job_instances/$i.md\" || exit 1; done"}, {"kind": "hadi_ref", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/container_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --keys result,hadi_ref --expect hadi_ref=<hadi_ref> && grep -Eq '^result: ([^[:space:]]+ ){4,}[^[:space:]]+' plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 git_schema: {}
 written_by: Noema
 instance_id: ""
