@@ -102,7 +102,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U3-ravi-CAL4
 type_version: 13
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'LEGIBILITY anchor calibration unit-03 at v13 (C172/D31 calibration, r-1079; mint-ahead 1441 builder lane CLAIMABLE 0): measure smallest hand-lettered balloon cap height per page on the Hadi-approved
   anchor PDF, measure_method render-cap-height, lettering_font raster-hand-lettered; expected verdict PASS recorded at mint; min_caption_px 36 raw 1080p, source STANDARDS.draft.json V22 label_min_px proposed
@@ -158,8 +158,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Context-1450
+claimed_at: '2026-12-16T19:51:49+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -221,7 +221,8 @@ priority: 5
 history:
 - 2026-12-16T19:42:36+00:00 PLANNED->PENDING minted
 - 2026-12-16T19:43:26+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T19:51:49+00:00 CLAIMABLE->CLAIMED by Context-1450
+kill_at: '2026-12-16T20:11:49+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

@@ -1,0 +1,13 @@
+session_id: 232dd154-23c9-4682-adda-14caf6ae5c2a
+14:50:21 step 0 RUN date/mkdir/uuid/ls OPS-LANE-TLDR.md
+14:50:21 step 0 EXIT 0 stamp 20261216-1450, type file present
+14:50:32 step 1 RUN git fetch + ls previous Production TLDR/resp
+14:50:38 step 1 EXIT 0 fetch ok, previous 1447 has resp
+14:50:38 step 2 RUN cat previous TLDR+resp heads
+14:50:42 step 2 EXIT 0 prev resp present
+14:50:42 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1450 --side ravi --run-kind production --claim
+14:51:11 step 3 EXIT 4 NONE claimable; skipped noema-side and test-run candidates; review instead ASSET-PLAN-U1-ravi-R11
+14:51:11 DECIDE picked none, MINIMAL TLDR, no claim
+14:51:11 step 4 RUN write TLDR file
+14:51:11 step 4 EXIT 0 TLDR written
+14:51:11 step 5 RUN python3 plans/context/jobcommit.py TLDR-P1450 "Production 1450 picked none" --files plans/hq/lane_tldr/Production/20261216-1450.md plans/hq/lane_tldr/Production/20261216-1450.session.log --author ravi

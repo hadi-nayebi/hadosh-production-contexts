@@ -1,0 +1,117 @@
+[
+ {
+  "job_id": "TLDR-1441",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1441-resp.md",
+   "hq/lane_tldr/Context/20261216-1441-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1441 blocked",
+  "enqueued_at": 1797450671.2069206
+ },
+ {
+  "job_id": "TLDR-P1450",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1450.md",
+   "hq/lane_tldr/Production/20261216-1450.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1450 picked none",
+  "enqueued_at": 1797450679.3041863
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-20261216-1315",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/71122.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-16 15:21 EST (62028)",
+  "enqueued_at": 1797450694.2468576
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1313-1216",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/71169.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-16 15:21 EST (62028)",
+  "enqueued_at": 1797450695.3335035
+ },
+ {
+  "job_id": "MAIN-1452n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1133.lock",
+   "hq/inbox_ravi/r-1133.md"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "active panel fix to Noema",
+  "enqueued_at": 1797450700.6804485
+ },
+ {
+  "job_id": "CLAIM-Context-1450",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U3-ravi-CAL4.md"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-LEGIBILITY-U3-ravi-CAL4 by Context-1450 before work",
+  "enqueued_at": 1797450710.1817703
+ },
+ {
+  "job_id": "SWEEP-1451",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1447-resp.md",
+   "hq/team_ravi/production-20261216-1449__production__1449.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
