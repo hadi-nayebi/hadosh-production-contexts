@@ -1,0 +1,18 @@
+session_id: ctx-worker-20261216-1214-a1
+12:14:18 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md; cat plans/hq/lane_tldr/Context/20261216-1211.md; ls plans/hq/lane_tldr/Context/20261216-1211*
+12:14:30 step 1 EXIT 0 OPS-LANE-TLDR v11 read; previous 1211 TLDR has paired -resp file
+12:14:36 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format=%H FETCH_HEAD
+12:14:38 step 2 EXIT 0 fresh muse/sz-jobs fetched
+12:14:41 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1214 --side ravi --claim
+12:14:55 step 3 EXIT 3 lane_wake claim result
+12:15:10 DECIDE lane_wake exit 3 NONE claimable, no blocked own; seal MINIMAL picked-none TLDR, review candidate routing is agent action
+12:15:10 step 4 RUN write TLDR file plans/hq/lane_tldr/Context/20261216-1214.md
+12:15:11 step 4 EXIT 0 TLDR written
+12:15:18 step 5 RUN OPS-LANE-TLDR v11 deliverable check 1 report_file=plans/hq/lane_tldr/Context/20261216-1214.md lane=Context
+12:15:18 step 5 EXIT 1 OPS-LANE-TLDR v11 check 1 result
+12:15:22 step 6 RUN OPS-LANE-TLDR v11 check retry yaml front-matter parse
+12:15:22 step 6 EXIT 1 OPS-LANE-TLDR v11 check retry result
+12:15:26 step 7 RUN OPS-LANE-TLDR v11 check retry line-delimited front matter parse
+12:15:26 step 7 EXIT 0 OPS-LANE-TLDR v11 check result
+12:15:35 step 8 RUN python3 plans/context/jobcommit.py TLDR-1214 "Context 1214 picked none lane_wake exit 3" --files plans/hq/lane_tldr/Context/20261216-1214.md plans/hq/lane_tldr/Context/20261216-1214.session.log --author ravi
+12:15:36 step 8 EXIT 0 jobcommit queued TLDR-1214

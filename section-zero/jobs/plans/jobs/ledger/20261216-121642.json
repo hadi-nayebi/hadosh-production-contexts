@@ -1,0 +1,61 @@
+[
+ {
+  "job_id": "TLDR-1214",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1214-resp.md",
+   "hq/lane_tldr/Context/20261216-1214-resp.session.log",
+   "hq/lane_tldr/Context/20261216-1214.md",
+   "hq/lane_tldr/Context/20261216-1214.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 56,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 1214 picked none lane_wake exit 3"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1214 picked none",
+  "enqueued_at": 1797441336.1532001
+ },
+ {
+  "job_id": "TLDR-1214a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "job_instances/PDF-ASSEMBLE-U8-noema-R5.md",
+   "job_instances/PDF-ASSEMBLE-U8-ravi-R5.md",
+   "job_types/_claims/locks/PDF-ASSEMBLE.fix.v11.lock"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 23,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSEMBLE R5 score pin compacted both sides + mint refuses multiline pin (selftest 116/116)",
+  "enqueued_at": 1797441365.1314514
+ },
+ {
+  "job_id": "SWEEP-1216",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1211-resp.md",
+   "hq/team_ravi/context-20261216-1214__context__1214.md",
+   "hq/team_ravi/liaison-20261216-1214-2__liaison__1214.md",
+   "hq/team_ravi/liaison-20261216-1214__liaison__1214.md",
+   "hq/team_ravi/production-20261216-1214__production__1214.md"
+  ],
+  "deletes": [],
+  "lines_added": 59,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 24 drifted text files"
+ }
+]

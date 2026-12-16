@@ -91,7 +91,7 @@ deliverables:
 - kind: score_source
   path: plans/job_instances/PDF-ASSEMBLE-U8-noema-R5/record.txt
   check: 'test "$(grep -c ''^score_source: '' plans/job_instances/PDF-ASSEMBLE-U8-noema-R5/record.txt)" = 1 && test "$(sed -n ''s/^score_source: //p'' plans/job_instances/PDF-ASSEMBLE-U8-noema-R5/record.txt
-    | tr -d ''\n'' | sha256sum | cut -d'' '' -f1)" = "8cbde8e82e34dc52335aff7dedb2dc1c1f344779deb459b714138c1ed6bdb2cf" && sed -n ''s/^score_source: //p'' plans/job_instances/PDF-ASSEMBLE-U8-noema-R5/record.txt
+    | tr -d ''\n'' | sha256sum | cut -d'' '' -f1)" = "b802cb46fd94a136183d28c72d6f632a95ec61a66039768d47d5a28cbb77a1f9" && sed -n ''s/^score_source: //p'' plans/job_instances/PDF-ASSEMBLE-U8-noema-R5/record.txt
     | jq -e ''.unit == 8'' >/dev/null'
 git_schema: {}
 written_by: Noema
@@ -183,9 +183,8 @@ segments_file: plans/job_instances/PDF-SEGMENT-U8-ravi-PROD/segments.json
 unit_num: 8
 panel_map_file: plans/job_instances/PDF-ASSEMBLE-U8-noema-R5/panel_map.json
 lead_inbox: inbox_noema
-score_source_json: "{\n \"unit\": 8,\n \"ver\": \"v2\",\n \"raw\": 82.5,\n \"score\": 79.0,\n \"label\": \"held≤79\",\n \"fresh\": \"unverified (no fresh_status json with sha)\",\n \"fresh_same_pdf\": false,\n\
-  \ \"narration\": true,\n \"stamped\": false,\n \"pdf_sha256\": \"94ccdef73c77ae06e48745c0378d913886b6736c032296f4027f0d77313f181a\",\n \"why\": [\n  \"visuals not stamped → cap 79\"\n ]\n}"
-score_source_sha256: 8cbde8e82e34dc52335aff7dedb2dc1c1f344779deb459b714138c1ed6bdb2cf
+score_source_json: '{"unit":8,"ver":"v2","raw":82.5,"score":79.0,"label":"held≤79","fresh":"unverified (no fresh_status json with sha)","fresh_same_pdf":false,"narration":true,"stamped":false,"pdf_sha256":"94ccdef73c77ae06e48745c0378d913886b6736c032296f4027f0d77313f181a","why":["visuals not stamped → cap 79"]}'
+score_source_sha256: b802cb46fd94a136183d28c72d6f632a95ec61a66039768d47d5a28cbb77a1f9
 history:
 - 2026-12-16T17:05:56+00:00 PLANNED->PENDING minted
 - 2026-12-16T17:06:05+00:00 PENDING->CLAIMABLE inputs ready

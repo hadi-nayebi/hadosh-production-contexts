@@ -91,33 +91,33 @@ deliverables:
 - kind: score_source
   path: plans/job_instances/PDF-ASSEMBLE-U8-ravi-R5/record.txt
   check: 'test "$(grep -c ''^score_source: '' plans/job_instances/PDF-ASSEMBLE-U8-ravi-R5/record.txt)" = 1 && test "$(sed -n ''s/^score_source: //p'' plans/job_instances/PDF-ASSEMBLE-U8-ravi-R5/record.txt
-    | tr -d ''\n'' | sha256sum | cut -d'' '' -f1)" = "8cbde8e82e34dc52335aff7dedb2dc1c1f344779deb459b714138c1ed6bdb2cf" && sed -n ''s/^score_source: //p'' plans/job_instances/PDF-ASSEMBLE-U8-ravi-R5/record.txt
+    | tr -d ''\n'' | sha256sum | cut -d'' '' -f1)" = "b802cb46fd94a136183d28c72d6f632a95ec61a66039768d47d5a28cbb77a1f9" && sed -n ''s/^score_source: //p'' plans/job_instances/PDF-ASSEMBLE-U8-ravi-R5/record.txt
     | jq -e ''.unit == 8'' >/dev/null'
 git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U8-ravi-R5
 type_version: 11
-lifecycle: CLAIMED
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'ASSEMBLE round 5 test on Unit 8 at v11: every segment SEG-IMAGE DONE (S1-S6, 15 panels), segments.json DONE, score_source pinned at mint (pdfscore 8 by minting lead, same pin both sides); new
   input per vary rule (R4=U10); CLAIMABLE for Context lane pick, no hand run; minted tldr1154, ledger ASSEMBLE 3/5'
 source:
 - path: plans/job_instances/PDF-SEGMENT-U8-ravi-PROD/segments.json
-  sha: 1608aec9a313887c7b480a682f20eb35cbfcb9a87a10aeba247179d2c30da324
+  sha: b4caca07490195ee8e69aa5c72efb13ef0b523d3
 - path: plans/job_instances/PDF-SEG-IMAGE-U8S1-ravi-R2/pages.json
-  sha: 98c2f78ccdae1a7a7943de8d1b409c6e252e976d7310ccc503334634ede2dc68
+  sha: 10d7bec07a0103c054b77eea053a860472944bab
 - path: plans/job_instances/PDF-SEG-IMAGE-U8S2-ravi-PROD/pages.json
-  sha: 04b1defc05479675f2c9ae7f7812e7d6d1f68816c6a7a886889d0427c2079d0b
+  sha: 602a46e7d04a2cb00dd4bace34f4554bc3112317
 - path: plans/job_instances/PDF-SEG-IMAGE-U8S3-ravi-PROD/pages.json
-  sha: 67b29f069350f6dbe6e1e87fc644a01728062f3e0bde6309da50b95a280d1db1
+  sha: 145ad0c6248ef80347d27f135fd3e90750a0324c
 - path: plans/job_instances/PDF-SEG-IMAGE-U8S4-ravi-PROD/pages.json
-  sha: 44ffe2e5f305241f17b95ba675654061048a148e80a04966610c2f2eecba3c5d
+  sha: 9596cf905c6b123060584c08f24e92da67ce0aed
 - path: plans/job_instances/PDF-SEG-IMAGE-U8S5-ravi-PROD/pages.json
-  sha: e8431f5c5eb2070faca2372627e5fca06e9e975559bcdaaef76311a3c4efc5a3
+  sha: ce4665c2aef462724f27a28aba8e8e50e00220f9
 - path: plans/job_instances/PDF-SEG-IMAGE-U8S6-ravi-PROD/pages.json
-  sha: 5906a4f9a6a459f9d0501cdb11fdb04c6fddf2043ba76e08665edd05c898aeb3
+  sha: 351f083c4344d51227a6dc30d754be1d96b43295
 - path: plans/context/STANDARDS.draft.json
-  sha: 2e94a43691abd42278a06a103fcf1276e626aacb0a5531a04cc98d22bf1617ba
+  sha: 903f9070b37e40fd317949a1bc73db23c023922d
 scope:
   video: section-zero
   unit: unit-08
@@ -151,11 +151,9 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: TestB-1201
-claimed_at: '2026-12-16T17:02:07+00:00'
 done_at: ''
 own_minutes: ''
-attempts: 0
+attempts: 1
 writer: Noema
 reviewer_writer: Ravi
 side: ravi
@@ -183,16 +181,29 @@ segments_file: plans/job_instances/PDF-SEGMENT-U8-ravi-PROD/segments.json
 unit_num: 8
 panel_map_file: plans/job_instances/PDF-ASSEMBLE-U8-ravi-R5/panel_map.json
 lead_inbox: inbox_ravi
-score_source_json: "{\n \"unit\": 8,\n \"ver\": \"v2\",\n \"raw\": 82.5,\n \"score\": 79.0,\n \"label\": \"held≤79\",\n \"fresh\": \"unverified (no fresh_status json with sha)\",\n \"fresh_same_pdf\": false,\n\
-  \ \"narration\": true,\n \"stamped\": false,\n \"pdf_sha256\": \"94ccdef73c77ae06e48745c0378d913886b6736c032296f4027f0d77313f181a\",\n \"why\": [\n  \"visuals not stamped → cap 79\"\n ]\n}"
-score_source_sha256: 8cbde8e82e34dc52335aff7dedb2dc1c1f344779deb459b714138c1ed6bdb2cf
+score_source_json: '{"unit":8,"ver":"v2","raw":82.5,"score":79.0,"label":"held≤79","fresh":"unverified (no fresh_status json with sha)","fresh_same_pdf":false,"narration":true,"stamped":false,"pdf_sha256":"94ccdef73c77ae06e48745c0378d913886b6736c032296f4027f0d77313f181a","why":["visuals
+  not stamped → cap 79"]}'
+score_source_sha256: b802cb46fd94a136183d28c72d6f632a95ec61a66039768d47d5a28cbb77a1f9
 history:
 - 2026-12-16T16:59:57+00:00 PLANNED->PENDING minted
 - 2026-12-16T16:59:58+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T17:02:07+00:00 CLAIMABLE->CLAIMED by TestB-1201
-kill_at: '2026-12-16T17:22:07+00:00'
-skill_path: plans/job_types/_skills/PDF-ASSEMBLE.skill.md
-skill_sha: 62f65827833bd8e095e4e09fc0c626d4cf5f1fc2eb2d9ae166dfe503254c1556
+- 2026-12-16T17:04:25+00:00 CLAIMED->BLOCKED score_source pin minted as pretty multiline JSON; deliverable 7 hashes single score_source line, impossible as minted - remint with compact pin (same pin both
+  sides)
+- '2026-12-16T17:15:46+00:00 BLOCKED->CLAIMABLE attempt 1: score pin compacted to single-line JSON (same values, sha b802cb46) + deliverable-7 hash updated both sides; mint now refuses multiline pin (tldr1214)'
+held_since: '2026-12-16T17:04:25+00:00'
+attempt_history:
+- id: PDF-ASSEMBLE-U8-ravi-R5
+  by: TestB-1201
+  at: '2026-12-16T17:15:46+00:00'
+  verdict: killed/reactivated
+  cause: score pin compacted to single-line JSON (same values, sha b802cb46) + deliverable-7 hash updated both sides; mint now refuses multiline pin (tldr1214)
+changes:
+- score pin compacted to single-line JSON (same values, sha b802cb46) + deliverable-7 hash updated both sides; mint now refuses multiline pin (tldr1214)
+claimed_by: ''
+claimed_at: ''
+kill_at: ''
+chain_strikes: 0
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start

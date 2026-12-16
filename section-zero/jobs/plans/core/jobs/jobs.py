@@ -370,6 +370,8 @@ def mint(tid, fill):
         if _sj is None and _ss is None: continue
         if not str(_sj or "").strip() or not str(_ss or "").strip():
             raise SystemExit(f"mint {tid}: score_source pin empty (json/sha256) — pin the lead pdfscore JSON at mint (r12-1)")
+        if "\n" in str(_sj):
+            raise SystemExit(f"mint {tid}: score_source_json is multiline — deliverable 7 hashes the single record line 'score_source: <json>', so a pretty pin can never pass (ASSEMBLE U8 R5 BLOCKED both sides, tldr1214); compact it (json.dumps separators) and refill score_source_sha256 from the compact form")
         import hashlib as _hpin
         if _hpin.sha256(str(_sj).encode()).hexdigest() != str(_ss).strip():
             raise SystemExit(f"mint {tid}: score_source_sha256 does not hash score_source_json — refill both from the same pin (r12-1)")
@@ -825,6 +827,8 @@ def selftest():
     _pinbase = dict(_decl, panel_ids='["P1"]', lead_inbox="inbox_noema", unit_num=10)
     ok += expect_fail(mint, "T-DECL", dict(_pinbase, instance_id="PINEMPTY-R4", score_source_json="", score_source_sha256=_pins))  # r12-1 empty pin refused
     ok += expect_fail(mint, "T-DECL", dict(_pinbase, instance_id="PINBADHASH-R4", score_source_json=_pinj, score_source_sha256="0"*64))  # r12-1 sha-not-hashing refused
+    _prettyj = '{\n "unit": 10,\n "score": 75.8\n}'
+    ok += expect_fail(mint, "T-DECL", dict(_pinbase, instance_id="PINPRETTY-R4", score_source_json=_prettyj, score_source_sha256=_hpin2.sha256(_prettyj.encode()).hexdigest()))  # tldr1214 multiline pin refused (ASSEMBLE U8 R5 shape)
     _wrongj = '{"unit": 11, "score": 75.8}'
     ok += expect_fail(mint, "T-DECL", dict(_pinbase, instance_id="PINWRONGUNIT-R4", score_source_json=_wrongj, score_source_sha256=_hpin2.sha256(_wrongj.encode()).hexdigest()))  # r12-1 wrong-unit refused
     assert mint("T-DECL", dict(_pinbase, instance_id="PINOK-ravi-R4", score_source_json=_pinj, score_source_sha256=_pins)) == "PINOK-ravi-R4"; ok += 1  # honest pin mints
