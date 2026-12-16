@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U13-noema-R5
 type_version: 13
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'LEGIBILITY test round 5 unit-13 at v13, noema side, minted ahead queueR296 (r-1176: mint ravi copy ahead anyway, sequencing behind unsealed CAL is the starved-slot fault; round/input not named
   by Ravi, chosen here as next round on unit-13 assembled PDF, canonical input = PDF-ASSEMBLE-U13-ravi-R6 unit-13.pdf + record.txt, both sides identical pins); min_caption_px 36 raw 1080p pin normalised
@@ -159,8 +159,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Ravi-leg-1737
+claimed_at: '2026-12-16T22:38:10+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -229,7 +229,8 @@ priority: 5
 history:
 - 2026-12-16T21:01:43+00:00 PLANNED->PENDING minted
 - 2026-12-16T21:01:56+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T22:38:10+00:00 CLAIMABLE->CLAIMED by Ravi-leg-1737
+kill_at: '2026-12-16T22:58:10+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

@@ -1,3 +1,4 @@
+# GRADUATED COVERAGE — generated 2026-12-16T22:35:18Z by core/jobs/coverage.py (do not hand-edit)
 # GRADUATED COVERAGE — generated 2026-12-16T22:36:17Z by core/jobs/coverage.py (do not hand-edit)
 
 Hadi 2026-12-16 12:29 (D28): every graduated type's production minted once across both sides, never duplicated; either side claims.
