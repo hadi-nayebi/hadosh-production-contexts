@@ -1,0 +1,10 @@
+session_id: TestB-20261216-1558-worker
+15:59:10 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+15:59:12 step 1 EXIT 0 fresh git fetch
+15:59:22 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1558 --side ravi --claim
+15:59:39 step 2 EXIT 4 lane_wake output in scratch
+15:59:53 DECIDE picked none exit4, TLDR MINIMAL per OPS-LANE-TLDR v11
+15:59:53 step 3 RUN write TLDR plans/hq/lane_tldr/TestB/20261216-1558.md
+15:59:53 step 3 EXIT 0 TLDR written
+16:00:00 step 4 RUN python3 plans/context/jobcommit.py TLDR-B1558 "TestB 1558 picked none exit4" --files plans/hq/lane_tldr/TestB/20261216-1558.md plans/hq/lane_tldr/TestB/20261216-1558.session.log --author ravi
+16:00:02 step 4 EXIT 0 jobcommit queued TLDR-B1558

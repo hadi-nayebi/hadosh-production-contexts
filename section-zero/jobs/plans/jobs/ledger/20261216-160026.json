@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "TLDR-B1558",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1558.md",
+   "hq/lane_tldr/TestB/20261216-1558.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1558 picked none exit4",
+  "enqueued_at": 1797454802.0635035
+ },
+ {
+  "job_id": "CLAIM-Context-1559",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-PLAN-U4-ravi-R14.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim ASSET-PLAN-U4-ravi-R14 by Context-1559 before work",
+  "enqueued_at": 1797454819.8800445
+ }
+]
