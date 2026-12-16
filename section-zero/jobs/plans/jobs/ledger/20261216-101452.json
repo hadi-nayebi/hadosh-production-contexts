@@ -1,0 +1,69 @@
+[
+ {
+  "job_id": "TLDR-1014",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1011-resp.md",
+   "hq/lane_tldr/TestB/20261216-1011-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1011 idle",
+  "enqueued_at": 1797434042.7325428
+ },
+ {
+  "job_id": "TLDR-1011",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1011.md",
+   "hq/lane_tldr/Context/20261216-1011.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1011 picked none",
+  "enqueued_at": 1797434068.318741
+ },
+ {
+  "job_id": "CLAIM-TestB-1013",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U14S4-ravi-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 180,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-IMAGE-U14S4-ravi-PROD by TestB-1013 before work",
+  "enqueued_at": 1797434070.092662
+ },
+ {
+  "job_id": "TLDR-1011a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U14S4-ravi-PROD.md",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint PDF-SEG-IMAGE-U14S4-ravi-PROD CLAIMABLE (Context 1002 starved, ravi claimable 0) + PIPELINE regen 336/281",
+  "enqueued_at": 1797434075.5286324
+ }
+]
