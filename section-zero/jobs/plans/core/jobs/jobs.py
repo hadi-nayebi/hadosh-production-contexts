@@ -634,7 +634,10 @@ def reactivate(iid, change):
     import hashlib as _hl
     for s in fm.get("source") or []:
         if isinstance(s, dict) and s.get("path") and os.path.exists(s["path"]):
-            s["sha"] = _hl.sha256(open(s["path"], "rb").read()).hexdigest()
+            _data = open(s["path"], "rb").read()
+            # queueR229: source pins are git blob sha1 (40 hex) tree-wide;
+            # a sha256 re-pin can never match the tree blob it names.
+            s["sha"] = _hl.sha1(b"blob %d\0" % len(_data) + _data).hexdigest()
     if miss or srcs:
         move(fm, "HELD", "waiting " + ",".join(miss + srcs)); fm["held_on"] = ",".join(miss + srcs)
     else:
@@ -730,7 +733,7 @@ def selftest():
     _blk = read(inst_path("BLK1"))[0]
     import hashlib as _h2
     assert _blk["lifecycle"] == "CLAIMABLE" and _blk["held_on"] == "" and \
-        _blk["source"][0]["sha"] == _h2.sha256(open(os.path.join(d, "src", "t.md"), "rb").read()).hexdigest(); ok += 1
+        _blk["source"][0]["sha"] == _h2.sha1(b"blob 1\0x").hexdigest() and len(_blk["source"][0]["sha"]) == 40; ok += 1  # queueR229 git-blob pin
     ok += expect_fail(reactivate, "BLK1", "again with a change")                             # CLAIMABLE not reactivatable
     e1 = mint("T-FILL", {"instance_id": "E1", "objective": "e", "source": [{"path": os.path.join(d, "src", "t.md")}], "target_files": ["w.json"], "target_paths": ["/x"], "scope": {"unit": "u3"}})
     e2 = mint("T-FILL", {"instance_id": "E2", "objective": "e", "source": [{"path": os.path.join(d, "src", "t.md")}], "target_files": ["w.json"], "target_paths": ["/y"], "depends_on_instances": ["E1"], "scope": {"unit": "u4"}})
