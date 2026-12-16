@@ -101,6 +101,10 @@ def history_block(fm):
     read += lane_files([tid])[-3:]          # newest lane TLDR/response/session files that ran this type
     later = os.path.join(jobs.TYPES, "_later", f"{tid}.md")
     if os.path.exists(later): read.append(later)
+    # queueR287 (r-1122 picker history manifest mismatch, twice = gate): a cause
+    # carrying an embedded "\n- " inflated the manifest line count in lane_wake.
+    # One history entry = one physical line, always.
+    lines = ["- " + " ".join(l[2:].split()) for l in lines]
     if not lines and not read: return ""
     out = ["HISTORY — this job (or its type) has been tried before. Read it BEFORE step 2 so you don't repeat it:"]
     out += lines
@@ -142,7 +146,10 @@ def selftest():
     assert history_flags(jobs.read(jobs.inst_path("F"))[0]) == (True, True); ok += 1   # r-913: own attempt_history + type peers
     w("H", {"lifecycle": "CLAIMABLE"})
     assert history_flags(jobs.read(jobs.inst_path("H"))[0]) == (False, True); ok += 1  # r-913 plant: peer-only history is TYPE, never OWN
-    print(f"history selftest PASS {ok}/12")
+    w("I", {"lifecycle": "KILLED", "history": "first\n- fake second entry"})
+    h = history_block(jobs.read(jobs.inst_path("C"))[0])
+    assert sum(1 for l in h.splitlines() if l.strip().startswith("- ")) == 2 and "fake second entry" in h; ok += 1  # queueR287 embedded newline cannot inflate manifest count
+    print(f"history selftest PASS {ok}/13")
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["--selftest"]: selftest()

@@ -158,7 +158,9 @@ def inj_history(fm, lane):
     hb = history.history_block(fm)
     if not hb: return None
     n = sum(1 for l in hb.splitlines() if l.strip().startswith("- "))
-    return ("history", f"{n} lines", hb + "\nAnswer `history_read:` in your TLDR: each file above and what you did differently.")
+    rd = [l for l in hb.splitlines() if l.startswith("READ these files first (git): ")]
+    m = len([x for x in rd[0].split(": ", 1)[1].split(", ") if x.strip()]) if rd else 0
+    return ("history", f"{n} lines, {m} files", hb + "\nAnswer `history_read:` in your TLDR: each file above and what you did differently.")
 
 def inj_overlay(fm, lane):
     names = [lane] + sorted(jobs.lane_names(lane) - {lane})
@@ -367,7 +369,13 @@ def selftest():
     ch, sk = pick([C("P-ravi-PROD", run_kind="production", type_id="T", type_version=10)], side="ravi", gate=lambda fm: None, run_kind="production", grads=G,
                   holds={production_holds.BROKEN: "h unreadable: production refused (fail closed)"})
     assert ch is None and "fail closed" in sk[0][1]; ok += 1                                  # 45 broken hold file: production refused
-    print(f"lane_wake selftest PASS {ok}/45")
+    _hb = history.history_block
+    try:
+        history.history_block = lambda fm: "HISTORY x\nREAD these files first (git): a.md, b.md\n"
+        r = inj_history({"instance_id": "A", "type_id": "T"}, "Zz")
+        assert r[1] == "0 lines, 2 files"; ok += 1  # queueR287 manifest counts READ files, not lines only (r-1122)
+    finally: history.history_block = _hb
+    print(f"lane_wake selftest PASS {ok}/46")
 
 # Claim-commit gate (r-1034/n-2141, duplicate claim Execute 0810+0834): a claim that only
 # exists in one side's local tree is invisible to the other side until seal, so both can
