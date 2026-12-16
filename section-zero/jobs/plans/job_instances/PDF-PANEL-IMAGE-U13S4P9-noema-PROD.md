@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U13S4P9-noema-PROD
 type_version: 8
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: PANEL-IMAGE production panel P9 image for Unit 13 S4 from DONE PDF-SEG-DRAFT-U13S4-ravi-PROD draft; graduated type, odd-unit Noema scope, mint-ahead by queueR241 (lanes x2 depth) so Execute/Forward
   never idle picked-none; CLAIMABLE for lane pick, not a star round, no hand run
@@ -108,8 +108,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Execute-1131
+claimed_at: '2026-12-16T16:32:58+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -131,7 +131,10 @@ lead_inbox: inbox_noema
 history:
 - 2026-12-16T14:15:56+00:00 PLANNED->PENDING minted
 - 2026-12-16T14:16:04+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T16:32:58+00:00 CLAIMABLE->CLAIMED by Execute-1131
+kill_at: '2026-12-16T16:42:58+00:00'
+skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
+skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start
