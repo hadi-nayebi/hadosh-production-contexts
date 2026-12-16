@@ -1,0 +1,14 @@
+session_id: execute-0555-a8bfa7ae1fc849b0
+RUN sync.py first attempt exit 1 (PREV tree.json missing; head fetched f70e2cad0d0f0aa3f3f192bdf05df31a866a9ea2, budget back after seven 403 wakes)
+RUN sync.py PREV=lane-execute-0452 exit 4 (885 wanted changed files, fetch cap 200 abort, nothing fetched)
+DECIDE narrow sync to worker-essential changed files only, protect shared GitHub budget
+RUN fetch_narrow.py exit 0 (24 files fetched at head f70e2cad: ops types, pdf types, batch_gate, pdf_checks, HQ.json, 0449 resp pair, changed noema instances, star ledger)
+RUN read fresh types OPS-LANE-TLDR v11 / OPS-LANE-RESPOND v9, lanes.noema.yaml Execute=builder, prev landed 0449 TLDR+resp accept exit 0
+RUN side:noema instance lifecycle scan exit 0 (no CLAIMABLE; 4 HELD, 1 SUBMITTED Forward-0548, rest DONE/INVALIDATED)
+RUN lane_wake.py --lane Execute --worker Execute-0555 --side noema --claim exit 3 NONE claimable, review candidates named, worker did not review
+RUN five sync-set files present + HQ.json valid JSON + team_post PLANS relative exit 0
+DECIDE picked none; land 0555 TLDR+session log only, queued 0452-0537 backlog routed in actions oldest-first
+UNCLEAR queued 0452/0510/0513/0516/0519/0522/0537 resp state outside git (none in git at fresh head)
+SKIP instance run/seal: nothing claimable
+RUN OPS-LANE-TLDR v11 deliverable checks report_file plans/hq/lane_tldr/Execute/20261216-0555.md lane Execute exit 0
+RUN commit 0555 TLDR+session log one commit force=False + read back byte-identical at remote head exit 0
