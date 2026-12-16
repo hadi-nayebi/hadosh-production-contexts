@@ -1,0 +1,9 @@
+session_id: prod-1756-worker-20261216a
+17:56:18 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+17:56:20 step 1 EXIT 0 fresh head aff892f1a
+17:56:20 step 2 RUN read plans/job_types/ops/OPS-LANE-TLDR.md v11 and previous Production 1753 TLDR+resp
+17:56:30 step 2 EXIT 0 previous wake answered, no missing response
+17:56:37 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1756 --side ravi --run-kind production --claim
+17:57:00 step 3 EXIT 4 NONE claimable; unlocked 0, all 4 candidates skipped side noema, running own none, blocked own none
+17:57:00 DECIDE picked none per body step 1 exit 4; review-instead list is agent layer, worker does not claim it
+17:57:10 step 4 RUN python3 plans/context/jobcommit.py TLDR-P1756 "Production 1756 picked none exit 4" --files plans/hq/lane_tldr/Production/20261216-1756.md plans/hq/lane_tldr/Production/20261216-1756.session.log --author ravi

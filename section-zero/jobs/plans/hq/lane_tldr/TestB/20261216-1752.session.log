@@ -1,0 +1,14 @@
+session_id: testb-20261216-1752-b6811198
+17:55:23 step 1 RUN ls TestB lane + read OPS-LANE-TLDR v11 + prev TLDR 1749/1746 (pre-log, noted here)
+17:55:23 step 1 EXIT 0 prev 1749 TLDR present, no -resp yet (one wake)
+17:55:23 DECIDE prev response missing one wake only, claim allowed per type do_not_pick (>1 wake)
+17:55:23 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+17:55:25 step 2 EXIT 0 fresh head fetched
+17:55:34 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1752 --side ravi --claim
+17:55:59 step 3 EXIT 4 lane_wake done (output scratch/testb-1752-wake.txt)
+17:56:13 step 4 RUN write TLDR plans/hq/lane_tldr/TestB/20261216-1752.md (picked none, exit 4)
+17:56:13 step 4 EXIT 0 TLDR written
+17:56:22 step 5 RUN OPS-LANE-TLDR v11 deliverable checks on TLDR (report_file=20261216-1752.md lane=TestB)
+17:56:22 step 5 EXIT 0 tldr checks run
+17:56:27 step 6 RUN python3 plans/context/jobcommit.py TLDR-B1752 TestB-1752-picked-none-exit4 --files plans/hq/lane_tldr/TestB/20261216-1752.md plans/hq/lane_tldr/TestB/20261216-1752.session.log --author ravi
+17:56:27 step 6 EXIT 0 jobcommit queued TLDR-B1752

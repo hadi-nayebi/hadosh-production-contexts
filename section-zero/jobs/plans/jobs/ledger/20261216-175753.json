@@ -1,0 +1,138 @@
+[
+ {
+  "job_id": "TLDR-1732a",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "ASSET-PLAN coverage owed rule + pipeline coverage-complete; share Hadi 17:34 r-1236",
+  "enqueued_at": 1797460618.293999
+ },
+ {
+  "job_id": "TLDR-B1752",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1752.md",
+   "hq/lane_tldr/TestB/20261216-1752.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB-1752 picked-none exit4 all-skipped-noema-side",
+  "enqueued_at": 1797461787.8252451
+ },
+ {
+  "job_id": "TLDR-1803a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1250.lock",
+   "hq/inbox_ravi/r-1250.md"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "adopt rounds r-1250",
+  "enqueued_at": 1797461790.8194585
+ },
+ {
+  "job_id": "TLDR-1751c",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1250.lock",
+   "hq/inbox_ravi/r-1250.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-1250 answers n-2263..n-2268; pipeline regen",
+  "enqueued_at": 1797461792.216085
+ },
+ {
+  "job_id": "TLDR-1754",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/ASSET-ADOPT-U1T-ravi-R3-submit.md",
+   "hq/lane_tldr/Context/20261216-1754.md",
+   "hq/lane_tldr/Context/20261216-1754.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 49,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context-1754-ASSET-ADOPT-U1-SUBMITTED",
+  "enqueued_at": 1797461814.7062025
+ },
+ {
+  "job_id": "TLDR-1753",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1752-resp.md",
+   "hq/lane_tldr/TestB/20261216-1752-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1752 idle",
+  "enqueued_at": 1797461819.9209123
+ },
+ {
+  "job_id": "TLDR-P1756",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1756.md",
+   "hq/lane_tldr/Production/20261216-1756.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1756 picked none exit 4",
+  "enqueued_at": 1797461836.7224205
+ },
+ {
+  "job_id": "SWEEP-1757",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1753-resp.md",
+   "hq/team_ravi/production-20261216-1754__production__1754.md",
+   "hq/team_ravi/testb-20261216-1755__testb__1755.md"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

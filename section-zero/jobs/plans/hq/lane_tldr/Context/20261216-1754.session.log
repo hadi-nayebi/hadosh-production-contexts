@@ -1,0 +1,30 @@
+session_id: ctx-worker-1754-938f63a6
+17:54:30 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+17:54:32 step 1 EXIT 0 fresh git fetched
+17:54:32 step 2 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+17:54:32 step 2 EXIT 0 read OPS-LANE-TLDR
+17:54:36 step 3 RUN cat plans/hq/lane_tldr/Context/20261216-1752.md plans/hq/lane_tldr/Context/20261216-1752-resp.md
+17:54:36 step 3 EXIT 0 previous pair read
+17:54:42 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1754 --side ravi --claim
+17:55:09 step 4 EXIT 0 picker output in scratch ctx1754-picker.txt: [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['ASSET-ADOPT-U4-ravi-T2'] SKIPPED ASSET-ADOPT-U1T-noema-R3: side noema != ravi SKIPPED ASSET-ADOPT-U3T-noema-R2: side noema != ravi WARN ASSET-ADOPT-U1T-ravi-R3: fresh-git claim check: instance
+17:55:18 step 5 RUN cat history files + instance + type front matter
+17:55:18 step 5 EXIT 0 history+instance+type read
+17:55:27 step 6 RUN python parse instance fills + registry + evidence checks
+17:55:27 step 6 EXIT 0 fills parsed
+17:55:41 step 7 RUN measure PDF pages/bytes + grep history lessons
+17:55:41 step 7 EXIT 0 measured source checked
+17:55:53 step 8 RUN grep prior seal/check commands in TestB-1749 session log + jobs.py --help (logged retroactively same minute)
+17:55:53 step 8 EXIT 0 prior seal pattern state+jobcommit
+17:56:08 step 9 RUN snapshot before; append registry entry ADOPT-U1-APPROVED-PDF measured pages+bytes; write submit note
+17:56:08 step 9 EXIT 0 entry appended submit written
+17:56:19 step 10 RUN deliverable checks from instance front matter (3) with BEFORE/AFTER snapshots
+17:56:20 step 10 EXIT 0 deliverable checks run 3/3
+17:56:24 step 11 RUN python3 plans/core/jobs/jobs.py state ASSET-ADOPT-U1T-ravi-R3 SUBMITTED --note checks-3of3-registry-entry-diff_scope-hq_note
+17:56:24 step 11 EXIT 0 instance SUBMITTED
+17:56:39 DECIDE measured {pages,bytes} numeric per objective, exact top-level keys, provenance only adopted_from+prior_use (history _later)
+17:56:39 step 12 RUN write TLDR plans/hq/lane_tldr/Context/20261216-1754.md
+17:56:39 step 12 EXIT 0 TLDR written
+17:56:46 step 13 RUN OPS-LANE-TLDR v11 deliverable checks on TLDR (report_file=20261216-1754.md lane=Context)
+17:56:47 step 13 EXIT 0 TLDR checks run
+17:56:53 step 14 RUN python3 plans/context/jobcommit.py TLDR-1754 Context-1754-ASSET-ADOPT-U1-SUBMITTED --files registry instance submit TLDR sessionlog --author ravi
+17:56:54 step 14 EXIT 0 jobcommit queued TLDR-1754
