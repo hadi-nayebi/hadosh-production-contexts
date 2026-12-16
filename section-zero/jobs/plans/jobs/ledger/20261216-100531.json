@@ -1,0 +1,100 @@
+[
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0613-1216",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/70607.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-16 10:34 EST (62028)",
+  "enqueued_at": 1797433449.8695903
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0713-1216",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/70701.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-16 10:34 EST (62028)",
+  "enqueued_at": 1797433451.3387735
+ },
+ {
+  "job_id": "ESC-ALARM-N-2051-QUEUER170B",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/70788.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-16 10:34 EST (62028)",
+  "enqueued_at": 1797433452.4088702
+ },
+ {
+  "job_id": "MANIFESTO-1000",
+  "author": "ravi",
+  "files": [
+   "hq/FOCUS.md",
+   "hq/team_ravi/manifesto-20261216-1003-2__manifesto__1003.md",
+   "hq/team_ravi/manifesto-20261216-1003__manifesto__1003.md",
+   "manifesto/20261216-10.md"
+  ],
+  "deletes": [],
+  "lines_added": 57,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "end",
+  "status": "done",
+  "what": "manifesto 10:00 graduated 5/101 ASSEMBLE noema R1 split-seal reactivate FOCUS 10:02",
+  "enqueued_at": 1797433470.876247
+ },
+ {
+  "job_id": "CLAIM-TestB-1003",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U14S2-ravi-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-IMAGE-U14S2-ravi-PROD by TestB-1003 before work",
+  "enqueued_at": 1797433482.64451
+ },
+ {
+  "job_id": "SWEEP-1005",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261216-1003__testb__1003.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 14 drifted text files"
+ }
+]
