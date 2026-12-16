@@ -1,0 +1,1278 @@
+{
+ "unit": "unit-03",
+ "pdf_sha": "550d38bdc5010941",
+ "registry_sha": "eb9689f4e89f0b8b",
+ "transcript_sha": "8b4b848a69289e5c",
+ "panels_walked": [
+  "p1.1",
+  "p1.2",
+  "p1.3",
+  "p1.4",
+  "p2.1",
+  "p2.2",
+  "p2.3",
+  "p2.4",
+  "p3.1",
+  "p3.2",
+  "p3.3",
+  "p3.4",
+  "p4.1",
+  "p4.2",
+  "p4.3",
+  "p4.4",
+  "p5.1",
+  "p5.2",
+  "p5.3",
+  "p5.4",
+  "p6.1",
+  "p6.2",
+  "p6.3",
+  "p6.4",
+  "p7.1",
+  "p7.2",
+  "p7.3",
+  "p7.4",
+  "p8.1",
+  "p8.2",
+  "p8.3",
+  "p8.4",
+  "p9.1",
+  "p9.2",
+  "p9.3",
+  "p9.4",
+  "p10.1",
+  "p10.2",
+  "p10.3",
+  "p10.4",
+  "p11.1",
+  "p11.2",
+  "p11.3",
+  "p11.4",
+  "p12.1",
+  "p12.2",
+  "p12.3",
+  "p12.4",
+  "p13.1",
+  "p13.2",
+  "p13.3",
+  "p13.4",
+  "p14.1",
+  "p14.2",
+  "p14.3",
+  "p14.4",
+  "p15.1",
+  "p15.2",
+  "p15.3",
+  "p15.4",
+  "p16.1",
+  "p16.2",
+  "p16.3",
+  "p16.4",
+  "p17.1",
+  "p17.2",
+  "p17.3",
+  "p17.4",
+  "p18.1",
+  "p18.2",
+  "p18.3",
+  "p18.4",
+  "p19.1",
+  "p19.2",
+  "p19.3",
+  "p19.4"
+ ],
+ "empty_panels": [
+  {
+   "panel": "p1.1",
+   "reason": "score-page"
+  },
+  {
+   "panel": "p1.2",
+   "reason": "score-page"
+  },
+  {
+   "panel": "p1.3",
+   "reason": "score-page"
+  },
+  {
+   "panel": "p1.4",
+   "reason": "score-page"
+  },
+  {
+   "panel": "p8.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p8.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p8.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p8.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p9.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p9.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p9.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p9.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p10.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p10.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p10.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p10.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p11.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p11.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p11.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p11.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p12.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p12.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p12.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p12.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p13.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p13.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p13.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p13.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p14.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p14.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p14.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p14.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p15.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p15.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p15.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p15.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p16.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p16.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p16.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p16.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p17.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p17.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p17.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p17.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p18.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p18.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p18.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p18.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p19.1",
+   "reason": "score-page"
+  },
+  {
+   "panel": "p19.2",
+   "reason": "score-page"
+  },
+  {
+   "panel": "p19.3",
+   "reason": "score-page"
+  },
+  {
+   "panel": "p19.4",
+   "reason": "score-page"
+  }
+ ],
+ "assets": [
+  {
+   "id": "u3-001",
+   "medium": "image",
+   "role": "room background with books and key card",
+   "cite": [
+    "p2.1",
+    "p2.2",
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3",
+    "p7.4"
+   ],
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u3-002",
+   "medium": "blender",
+   "role": "wooden table",
+   "cite": [
+    "p2.1",
+    "p2.2",
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3",
+    "p7.4"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-003",
+   "medium": "blender",
+   "role": "celadon ceramic tray",
+   "cite": [
+    "p2.1",
+    "p2.2",
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3",
+    "p7.4"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-004",
+   "medium": "motion",
+   "role": "tray grid and axes",
+   "cite": [
+    "p2.1",
+    "p2.2",
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3",
+    "p7.4"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-005",
+   "medium": "blender",
+   "role": "canoe toy boat",
+   "cite": [
+    "p2.1",
+    "p2.2",
+    "p2.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-006",
+   "medium": "blender",
+   "role": "yacht toy boat",
+   "cite": [
+    "p2.1",
+    "p2.2",
+    "p2.3",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-007",
+   "medium": "blender",
+   "role": "galleon toy boat",
+   "cite": [
+    "p2.1",
+    "p2.2",
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-008",
+   "medium": "motion",
+   "role": "canoe name plate",
+   "cite": [
+    "p2.1",
+    "p2.2",
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3",
+    "p7.4"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-009",
+   "medium": "motion",
+   "role": "yacht name plate",
+   "cite": [
+    "p2.1",
+    "p2.2",
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3",
+    "p7.4"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-010",
+   "medium": "motion",
+   "role": "galleon name plate",
+   "cite": [
+    "p2.1",
+    "p2.2",
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3",
+    "p7.4"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-011",
+   "medium": "motion",
+   "role": "c. 1600 date tag",
+   "cite": [
+    "p2.1",
+    "p2.2"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-012",
+   "medium": "motion",
+   "role": "size guide bar with slider",
+   "cite": [
+    "p2.1",
+    "p2.2"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-013",
+   "medium": "motion",
+   "role": "readout card 8",
+   "cite": [
+    "p2.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-014",
+   "medium": "motion",
+   "role": "readout card 8 -5",
+   "cite": [
+    "p2.2",
+    "p2.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-015",
+   "medium": "motion",
+   "role": "number line guide",
+   "cite": [
+    "p2.3"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-016",
+   "medium": "motion",
+   "role": "Size axis label",
+   "cite": [
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3",
+    "p7.4"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-017",
+   "medium": "motion",
+   "role": "brown loop circling galleon base",
+   "cite": [
+    "p2.4"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-018",
+   "medium": "motion",
+   "role": "dashed vertical guide",
+   "cite": [
+    "p2.4",
+    "p3.4"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-019",
+   "medium": "motion",
+   "role": "Longer history axis label",
+   "cite": [
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3",
+    "p7.4"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-020",
+   "medium": "motion",
+   "role": "More recent designs axis label",
+   "cite": [
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3",
+    "p7.4"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-021",
+   "medium": "motion",
+   "role": "dashed horizontal guide",
+   "cite": [
+    "p2.4",
+    "p3.4"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-022",
+   "medium": "motion",
+   "role": "dashed guide between galleon and yacht",
+   "cite": [
+    "p3.1",
+    "p3.2"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-023",
+   "medium": "blender",
+   "role": "runabout toy boat",
+   "cite": [
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-024",
+   "medium": "motion",
+   "role": "dashed guide line",
+   "cite": [
+    "p3.3",
+    "p3.4",
+    "p5.4"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-025",
+   "medium": "motion",
+   "role": "size line highlight",
+   "cite": [
+    "p3.4"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-026",
+   "medium": "motion",
+   "role": "centre dot",
+   "cite": [
+    "p4.1",
+    "p4.2",
+    "p4.3"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-027",
+   "medium": "motion",
+   "role": "dashed axes cross",
+   "cite": [
+    "p4.1"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-028",
+   "medium": "motion",
+   "role": "galleon arrow ray",
+   "cite": [
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3",
+    "p7.4"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-029",
+   "medium": "motion",
+   "role": "yacht arrow ray",
+   "cite": [
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3",
+    "p7.4"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-030",
+   "medium": "motion",
+   "role": "runabout arrow ray",
+   "cite": [
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3",
+    "p7.4"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-031",
+   "medium": "motion",
+   "role": "dashed projection lines",
+   "cite": [
+    "p4.2",
+    "p4.3"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-032",
+   "medium": "blender",
+   "role": "kayak toy boat",
+   "cite": [
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-033",
+   "medium": "motion",
+   "role": "dotted tether to canoe",
+   "cite": [
+    "p4.4"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-034",
+   "medium": "motion",
+   "role": "dotted tether to kayak",
+   "cite": [
+    "p4.4"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-035",
+   "medium": "motion",
+   "role": "small pin rings",
+   "cite": [
+    "p4.4"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-036",
+   "medium": "motion",
+   "role": "kayak arrow ray",
+   "cite": [
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3",
+    "p7.4"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-037",
+   "medium": "motion",
+   "role": "canoe arrow ray",
+   "cite": [
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3",
+    "p7.4"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-038",
+   "medium": "motion",
+   "role": "double chevron on size axis",
+   "cite": [
+    "p5.3"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-039",
+   "medium": "motion",
+   "role": "brown loop circling canoe and kayak",
+   "cite": [
+    "p5.4"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-040",
+   "medium": "motion",
+   "role": "coracle name plate",
+   "cite": [
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3",
+    "p7.4"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-041",
+   "medium": "motion",
+   "role": "coracle arrow ray",
+   "cite": [
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3",
+    "p7.4"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-042",
+   "medium": "motion",
+   "role": "kayak name plate",
+   "cite": [
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3",
+    "p7.4"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-043",
+   "medium": "motion",
+   "role": "longship name plate",
+   "cite": [
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3",
+    "p7.4"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-044",
+   "medium": "motion",
+   "role": "longship arrow ray",
+   "cite": [
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3",
+    "p7.4"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-045",
+   "medium": "motion",
+   "role": "runabout name plate",
+   "cite": [
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3",
+    "p7.4"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-046",
+   "medium": "motion",
+   "role": "trireme name plate",
+   "cite": [
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3",
+    "p7.4"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-047",
+   "medium": "motion",
+   "role": "trireme arrow ray",
+   "cite": [
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3",
+    "p7.4"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-048",
+   "medium": "motion",
+   "role": "carrack name plate",
+   "cite": [
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3",
+    "p7.4"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-049",
+   "medium": "motion",
+   "role": "carrack arrow ray",
+   "cite": [
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3",
+    "p7.4"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-050",
+   "medium": "motion",
+   "role": "speedboat name plate",
+   "cite": [
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3",
+    "p7.4"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-051",
+   "medium": "motion",
+   "role": "speedboat arrow ray",
+   "cite": [
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3",
+    "p7.4"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-052",
+   "medium": "motion",
+   "role": "houseboat name plate",
+   "cite": [
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3",
+    "p7.4"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-053",
+   "medium": "motion",
+   "role": "houseboat arrow ray",
+   "cite": [
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3",
+    "p7.4"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-054",
+   "medium": "motion",
+   "role": "hovercraft name plate",
+   "cite": [
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3",
+    "p7.4"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-055",
+   "medium": "motion",
+   "role": "hovercraft arrow ray",
+   "cite": [
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3",
+    "p7.4"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-056",
+   "medium": "image",
+   "role": "snapshot thumbnail card of the map",
+   "cite": [
+    "p6.3",
+    "p6.4"
+   ],
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u3-057",
+   "medium": "motion",
+   "role": "History axis label",
+   "cite": [
+    "p7.4"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-058",
+   "medium": "blender",
+   "role": "houseboat toy boat",
+   "cite": [
+    "p7.4"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-059",
+   "medium": "blender",
+   "role": "hovercraft toy boat",
+   "cite": [
+    "p7.4"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-060",
+   "medium": "motion",
+   "role": "readout card 6 2",
+   "cite": [
+    "p7.4"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-061",
+   "medium": "motion",
+   "role": "dashed drop lines",
+   "cite": [
+    "p7.4"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-062",
+   "medium": "audio",
+   "role": "camera shutter sound cue",
+   "cite": [
+    "cue:B033"
+   ],
+   "producer": "AUD-SFX-FIND"
+  }
+ ]
+}

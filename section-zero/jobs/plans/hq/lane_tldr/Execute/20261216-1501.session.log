@@ -1,0 +1,14 @@
+session_id: exec1501-b92ee7b86e7d
+RUN sync.py head b5f1dbd0f7ec7c835bd8c4338b9a7887120d905f fetch 54 exit 0 (fetch_gate allow-large named: base queueR289 near head, Execute latest + inbox latest only)
+RUN read OPS-LANE-TLDR v11 / OPS-LANE-RESPOND v10 / lanes.noema.yaml exit 0
+DECIDE fresh versions v11/v10 differ from body v10/v9, follow fresh; previous Execute 1319 TLDR+resp present, no missing-response block; all five sync-set files present, team_post PLANS relative
+RUN lane_wake --lane Execute --worker Execute-1501 --side noema --claim exit 5 FINISH OWN FIRST ASSET-PLAN-U3-noema-R8; killed now ASSET-PLAN-U1-noema-R7 ASSET-PLAN-U5-noema-R4 PDF-LEGIBILITY-U1-noema-CAL1
+RUN verify source blob shas pdf/registry/transcript/standards all match pins exit 0; registry entries empty
+RUN render unit-03 PDF 19 pages contact sheet exit 0; p1/p19 score, p2-p7 collage, p8-p18 appendix/timeline/description
+DECIDE finish own ASSET-PLAN-U3-noema-R8 (claimed Execute-1431 14:52 EST, kill 15:32 EST) before picking new; rows grouped unique medium+role from own R1 per-occurrence walk of same pdf_sha, rechecked on rendered pages, cite lists deduped per panel, panels_walked 76, empty 52 (p1/p19 score-page, p8-p18 appendix)
+RUN write asset_plan.json 62 rows + submit note exit 0
+BLOCKED plan_check exit 3 SZ_GIT_ROOT unset, job file not in git repo (claimed_head unbound locally)
+RUN reconstruct gitroot from API claim chain 984b73b8c87e -> claimed_head e8a8f112f100, commit objects byte-identical, tree objects 1012/1012 both commits exit 0
+RUN plan_check verbatim with SZ_GIT_ROOT=gitroot exit 0 OK plan unit-03 62 rows
+RUN asset_checks note verbatim exit 0
+RUN jobs.py seal ASSET-PLAN-U3-noema-R8 exit 0 SUBMITTED own 35.1 done 15:27 EST

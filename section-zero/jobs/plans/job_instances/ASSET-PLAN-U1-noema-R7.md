@@ -95,7 +95,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-PLAN-U1-noema-R7
 type_version: 20
-lifecycle: CLAIMED
+lifecycle: KILLED
 held_on: ''
 objective: 'ASSET-PLAN v20 test round 7 noema side copy-minted on Ravi R7 canonical pins (queueR283, r-1100 ask): list every asset the FINAL-stamped unit-01 PDF (unit-01-APPROVED-v9.pdf) needs, one row
   per unique asset; CLAIMABLE for lane pick, no hand run; same source list as ravi R7'
@@ -159,7 +159,9 @@ priority: 4
 history:
 - 2026-12-16T19:07:00+00:00 PLANNED->CLAIMABLE copy-minted queueR283 on ravi R7 pins
 - 2026-12-16T19:29:05+00:00 CLAIMABLE->CLAIMED by Forward-1415
+- 2026-12-16T20:14:04+00:00 CLAIMED->KILLED passed kill_at 2026-12-16T20:09:05+00:00 (40 min)
 kill_at: '2026-12-16T20:09:05+00:00'
+killed_count: 1
 ---
 
 # ASSET-PLAN — List every asset a stamped unit PDF needs, one row per asset with its producing type
