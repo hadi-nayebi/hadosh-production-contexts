@@ -1,0 +1,10 @@
+session_id: exec1740-b57787e555a9
+RUN sync.py head b57787e555a9817281f09e6f790bd996787e590f fetch 26 exit 0
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 lanes.noema.yaml Execute=builder exit 0
+RUN read previous 1734 TLDR (resp missing one wake) + 1725 resp exit 0
+DECIDE proceed: missing resp is one wake, not more than one
+RUN lane_wake.py --lane Execute --worker Execute-1740 --side noema --claim exit 3 NONE claimable review instead ASSET-PLAN-U1-noema-R16
+RUN recompute claimable side:noema pool exit 0 (2 PDF-FRESH-CHECK reviewer-only, 0 builder)
+SKIP review suggestion: reviewer work, not builder Execute
+DECIDE picked none exit 3, claim nothing, mint nothing
+RUN write TLDR 20261216-1740 + session log, deliverable check, commit queued TLDR-1740, readback
