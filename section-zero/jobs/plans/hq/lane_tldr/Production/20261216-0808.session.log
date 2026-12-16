@@ -1,0 +1,24 @@
+session_id: prod-20261216-0808-f3decfe7
+08:09:03 step 1 RUN ls -t plans/hq/lane_tldr/Production/ | head -20
+08:09:03 step 1 EXIT 0 previous 0802 TLDR has paired -resp.md
+08:09:17 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0808 --side ravi --run-kind production --claim
+08:09:28 step 2 EXIT 0 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none INJECTED: instance(PDF-PANEL-IMAGE-U12S7P16-ravi-PROD) · layer(worker) · history(5 l
+08:09:41 step 3 RUN cat instance + brief + prompt + history files
+08:09:41 step 3 EXIT 0 inputs captured
+08:09:58 step 4 RUN head history files
+08:09:58 step 4 EXIT 0 history heads read
+08:09:58 DECIDE single-scene row of tiles, no text, watch collage split per skill
+08:10:58 step 5 RUN media.image_gen prompt-file verbatim 1920x1080
+08:11:25 step 5 EXIT 0 image fd053948-6c65-4598-a170-089a0e337213 1920x1080 webp
+08:11:25 step 6 RUN convert webp to target P16.png + dims
+08:11:26 step 6 EXIT 0 P16.png written
+08:11:50 step 7 RUN write provenance + submit note with shas
+08:11:50 step 7 EXIT 0 provenance+submit written image_sha 1704660dafa5d16c05dbbeb2c1bd64f88eb05a7535dfeb0295541601070e8af3
+08:12:01 step 8 RUN deliverable checks 1-3 from instance
+08:12:04 step 8 EXIT 0 checks run
+08:12:30 step 9 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U12S7P16-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U12S7P16-ravi-PROD/P16.png
+08:12:30 step 9 EXIT 0 seal
+08:12:56 step 10 RUN write TLDR + OPS-LANE-TLDR checks
+08:12:56 step 10 EXIT 1 TLDR written, checks above
+08:13:13 step 10 EXIT 0 TLDR checks rerun line-parsed front matter (first parse split on embedded ---)
+08:13:25 step 11 RUN python3 plans/context/jobcommit.py TLDR-P0808 Production-0808-P16 --files instance png provenance submit tldr log --author ravi

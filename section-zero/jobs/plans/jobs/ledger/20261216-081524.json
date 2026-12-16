@@ -1,0 +1,23 @@
+[
+ {
+  "job_id": "TLDR-P0808",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-0808.md",
+   "hq/lane_tldr/Production/20261216-0808.session.log",
+   "job_instances/PDF-PANEL-IMAGE-U12S7P16-ravi-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U12S7P16-ravi-PROD/P16.png",
+   "job_instances/PDF-PANEL-IMAGE-U12S7P16-ravi-PROD/P16.provenance.txt",
+   "jobs/ctx/TLDR-P0808.md"
+  ],
+  "deletes": [],
+  "lines_added": 81,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Production 0808 PDF-PANEL-IMAGE-U12S7P16-ravi-PROD SUBMITTED",
+  "enqueued_at": 1797426807.0666292
+ }
+]
