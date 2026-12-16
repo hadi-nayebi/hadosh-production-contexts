@@ -1,0 +1,99 @@
+[
+ {
+  "job_id": "MANIFESTO-1617",
+  "author": "ravi",
+  "files": [
+   "core/jobs/coverage.py",
+   "core/jobs/lesson_exit_check.py",
+   "core/jobs/resp_bind_check.py",
+   "hq/team_ravi/manifesto-20261216-1616-2__manifesto__1616.md",
+   "hq/team_ravi/manifesto-20261216-1616__manifesto__1616.md",
+   "job_types/INDEX.md",
+   "job_types/_claims/locks/OPS-LANE-RESPOND.fix.v11.lock",
+   "job_types/_claims/locks/PDF-SEG-DRAFT.review.v17.lock",
+   "job_types/_reviews/OPS-LANE-RESPOND-ravi-resp9.md",
+   "job_types/_reviews/PDF-SEG-DRAFT-ravi-r18.md",
+   "job_types/_writer/specs_ravi_ops-lane-respond_manifesto1600_v12.json",
+   "job_types/ops/OPS-LANE-RESPOND.md",
+   "jobs/ctx/MANIFESTO-1617.md",
+   "manifesto/20261216-16.md"
+  ],
+  "deletes": [],
+  "lines_added": 519,
+  "lines_removed": 57,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 16:00 coverage GRAD + ROUND_RE + DRAFT r18 + RESPOND resp9 v12",
+  "enqueued_at": 1797455803.3311954
+ },
+ {
+  "job_id": "TLDR-1613b",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/TLDR-1613b.md",
+   "plan/DEVIATION_TOP10.md",
+   "plan/deviation_refill.py",
+   "plan/drafts/deviation_history.json"
+  ],
+  "deletes": [],
+  "lines_added": 62,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "C145 closed gate e8de21b95, refill queue-dict bug fixed+plant, focus 10/10 C143+C156 proposed by ravi",
+  "enqueued_at": 1797455823.5440345
+ },
+ {
+  "job_id": "TLDR-1616",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1616.md",
+   "hq/lane_tldr/Context/20261216-1616.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1616 picked none exit4",
+  "enqueued_at": 1797455825.8945956
+ },
+ {
+  "job_id": "SYNC-MERGE-1617",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1617",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261216-1615__testb__1615.md",
+   "plan/GLOSSARY.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

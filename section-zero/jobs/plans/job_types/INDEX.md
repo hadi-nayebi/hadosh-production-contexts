@@ -25,7 +25,7 @@ Later = parked DO LATER findings in `_later/<TYPE>.md`.
 | [UNIT-PDF](pdf/UNIT-PDF.md) | Grow one unit's storyboard PDF from locked transcript to Hadi's 100 | Ravi | Noema | composite | 10 | transcript->PDF | unit | 10 | accept (r9) | 4 |
 | [PDF-SEGMENT](pdf/PDF-SEGMENT.md) | Split a unit's locked transcript into scene-sized segments | Ravi | Noema | atomic | 9 | transcript->PDF | segment | 16 | accept (r18) | 0 |
 | [PDF-SEG-CONTEXT](pdf/PDF-SEG-CONTEXT.md) | Segment context pack | Noema | Ravi | atomic | 7 | transcript->PDF | segment | 12 | accept (r12) | 2 |
-| [PDF-SEG-DRAFT](pdf/PDF-SEG-DRAFT.md) | Segment draft layout+balloons+effects | Noema | Ravi | atomic | 9 | transcript->PDF | segment | 17 | stale (r17) | 4 |
+| [PDF-SEG-DRAFT](pdf/PDF-SEG-DRAFT.md) | Segment draft layout+balloons+effects | Noema | Ravi | atomic | 9 | transcript->PDF | segment | 17 | problems (r18) | 4 |
 | [PDF-PANEL-IMAGE](pdf/PDF-PANEL-IMAGE.md) | One generated panel image | Noema | Ravi | atomic | 4 | transcript->PDF | segment | 8 | accept (r9) | 0 |
 | [PDF-SEG-IMAGE](pdf/PDF-SEG-IMAGE.md) | Place panels and letter balloons | Noema | Ravi | atomic | 6 | transcript->PDF | segment | 11 | problems (r12) | 1 |
 | [PDF-ASSEMBLE](pdf/PDF-ASSEMBLE.md) | Assemble unit PDF | Noema | Ravi | atomic | 8 | transcript->PDF | unit | 13 | stale (r13) | 4 |
@@ -149,7 +149,7 @@ Later = parked DO LATER findings in `_later/<TYPE>.md`.
 | [OPS-INFRA-REPAIR](ops/OPS-INFRA-REPAIR.md) | Infra repair of a named failing probe (provisioning is a dispatcher probe, not this type) | Noema | Ravi | atomic | 10 | ops | none | 4 | accept (r6) | 1 |
 | [OPS-CONDENSE](ops/OPS-CONDENSE.md) | Condense finished work into lessons, standards and type fixes | Ravi | Noema | atomic | 10 | ops | none | 7 | accept (r9) | 5 |
 | [OPS-LANE-TLDR](ops/OPS-LANE-TLDR.md) | Side-chat TLDR wake: pick one pending job, run it, drop a TLDR with actions | Ravi | Noema | atomic | 6 | ops | none | 11 | accept (r12) | 0 |
-| [OPS-LANE-RESPOND](ops/OPS-LANE-RESPOND.md) | Side-chat agent reviews every job its TLDR job did, acts, and communicates | Ravi | Noema | atomic | 10 | review | none | 11 | problems (r9) | 1 |
+| [OPS-LANE-RESPOND](ops/OPS-LANE-RESPOND.md) | Side-chat agent reviews every job its TLDR job did, acts, and communicates | Ravi | Noema | atomic | 10 | review | none | 12 | stale (r9) | 1 |
 
 ## system (2)
 

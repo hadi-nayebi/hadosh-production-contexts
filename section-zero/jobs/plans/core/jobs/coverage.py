@@ -10,6 +10,12 @@ Owed is derived from real DONE inputs only (the chain grows as producers land):
   PDF-SEG-DRAFT    1 per segment whose CONTEXT is DONE
   PDF-PANEL-IMAGE  1 per panel listed in a DONE DRAFT's draft.json
   PDF-SEG-IMAGE    1 per segment whose DRAFT is DONE
+  PDF-ASSEMBLE     1 per unit whose every segment's SEG-IMAGE is DONE
+Graduated types come from the star ledger (job_types/_plan_jobs/star_ledger.json, the same
+source pipeline.py/lane_wake.py read), never a hardcoded list: a type that graduates appears
+here on the next run. Ledger unreadable/empty -> fallback to the known chain types, noted.
+A graduated type with no owed rule below is listed with owed '?' + a NO OWED RULE note
+(coverage unknown), never a silent zero.
 Canonical segmentation of a unit = the segments.json most cited by that unit's live CONTEXT instances
 (the chain actually built on), else the DONE production PDF-SEGMENT (ravi first), else none (GAP).
 
@@ -28,7 +34,27 @@ from collections import Counter, defaultdict
 HERE = os.path.dirname(os.path.abspath(__file__))
 PLANS = os.path.normpath(os.path.join(HERE, "..", ".."))
 ROOT = os.path.dirname(PLANS)
-GRAD = ["PDF-SEGMENT", "PDF-SEG-CONTEXT", "PDF-SEG-DRAFT", "PDF-PANEL-IMAGE", "PDF-SEG-IMAGE"]
+# Types this module knows how to derive owed work for, in chain order. NOT the graduated
+# list (that is the star ledger's, see graduated_types); also the fallback when the ledger
+# cannot be read, so a broken ledger degrades to the known chain instead of to nothing.
+CHAIN = ["PDF-SEGMENT", "PDF-SEG-CONTEXT", "PDF-SEG-DRAFT", "PDF-PANEL-IMAGE", "PDF-SEG-IMAGE",
+         "PDF-ASSEMBLE"]
+LEDGER_REL = os.path.join("job_types", "_plan_jobs", "star_ledger.json")
+
+def graduated_types(plans=PLANS):
+    """([graduated types], source note) from the star ledger, chain order first, then
+    ledger order for types outside the known chain. Unreadable/empty ledger -> CHAIN
+    fallback with the reason in the note (fail visible, never silently empty)."""
+    try:
+        doc = json.load(open(os.path.join(plans, LEDGER_REL)))
+        found = [j["type"] for j in doc.get("jobs") or []
+                 if j.get("graduated") is True and isinstance(j.get("type"), str) and j["type"]]
+    except Exception as e:
+        return list(CHAIN), f"fallback: star ledger unreadable ({e}); known chain types"
+    if not found:
+        return list(CHAIN), "fallback: star ledger lists no graduated types; known chain types"
+    ordered = [t for t in CHAIN if t in found] + [t for t in dict.fromkeys(found) if t not in CHAIN]
+    return ordered, f"star ledger {LEDGER_REL}, {len(ordered)} graduated"
 UNITS = [f"unit-{n:02d}" for n in range(6, 15)]   # Units 1-5 approved 100% (STAMPS), never rebuilt
 DEAD = {"INVALIDATED", "REJECTED", "CANCELLED"}
 DONE = {"DONE", "LANDED", "CONDENSED"}
@@ -50,7 +76,7 @@ def key_of(fm):
     iid = fm.get("instance_id", "")
     if not seg:
         m = re.search(r"-U\d+(S\d+)", iid); seg = m.group(1) if m else ""
-    if t == "PDF-SEGMENT": return (t, u, "", "")
+    if t in ("PDF-SEGMENT", "PDF-ASSEMBLE"): return (t, u, "", "")
     if t == "PDF-PANEL-IMAGE":
         p = s.get("panel") or ""
         if not p:
@@ -62,10 +88,13 @@ def srcs(fm):
     return [x.get("path") for x in fm.get("source") or [] if isinstance(x, dict) and x.get("path")]
 
 def load(plans=PLANS):
+    # graduated types (ledger) plus the known chain: chain instances are the inputs owed
+    # derivation reads (e.g. SEG-IMAGE DONE gates ASSEMBLE), graduated or not.
+    wanted = set(graduated_types(plans)[0]) | set(CHAIN)
     out = []
     for p in glob.glob(os.path.join(plans, "job_instances", "*.md")):
         fm = fm_of(p)
-        if fm.get("type_id") in GRAD and fm.get("instance_id"): out.append(fm)
+        if fm.get("type_id") in wanted and fm.get("instance_id"): out.append(fm)
     return out
 
 def read_json(plans, rel):
@@ -82,14 +111,18 @@ def load_holds(plans=PLANS):
     return production_holds.load(os.path.join(plans, "job_types", "_plan_jobs", "production_holds.json"))
 
 def compute(insts, plans=PLANS):
+    grad, grad_src = graduated_types(plans)
+    gradset = set(grad)
     holds = load_holds(plans)
     live = [f for f in insts if f.get("lifecycle") not in DEAD]
     by_key = defaultdict(list)
     for f in live: by_key[key_of(f)].append(f)
     owed = []                               # (key, reason)
-    notes = []
+    notes = [f"graduated types ({grad_src}): {', '.join(grad)}"]
+    def owe(key, why):
+        if key[0] in gradset: owed.append((key, why))
     for u in UNITS:
-        owed.append((("PDF-SEGMENT", u, "", ""), "unit"))
+        owe(("PDF-SEGMENT", u, "", ""), "unit")
         ctx_src = Counter(s for f in live if f.get("type_id") == "PDF-SEG-CONTEXT" and key_of(f)[1] == u
                           for s in srcs(f) if s.endswith("segments.json"))
         canon = ctx_src.most_common(1)[0][0] if ctx_src else None
@@ -104,17 +137,21 @@ def compute(insts, plans=PLANS):
         notes.append(f"{u}: canonical segmentation {canon}")
         for s in sj.get("segments") or []:
             S = s["id"]
-            owed.append((("PDF-SEG-CONTEXT", u, S, ""), canon))
+            owe(("PDF-SEG-CONTEXT", u, S, ""), canon)
             if any(f.get("lifecycle") in DONE for f in by_key.get(("PDF-SEG-CONTEXT", u, S, ""), [])):
-                owed.append((("PDF-SEG-DRAFT", u, S, ""), "context DONE"))
+                owe(("PDF-SEG-DRAFT", u, S, ""), "context DONE")
             drafts = [f for f in by_key.get(("PDF-SEG-DRAFT", u, S, ""), []) if f.get("lifecycle") in DONE]
             if drafts:
-                owed.append((("PDF-SEG-IMAGE", u, S, ""), "draft DONE"))
+                owe(("PDF-SEG-IMAGE", u, S, ""), "draft DONE")
                 d = sorted(drafts, key=lambda f: (f.get("run_kind") != "production", f.get("side") != "ravi"))[0]
                 dj = read_json(plans, f"plans/job_instances/{d['instance_id']}/draft.json") or {}
                 for p in dj.get("panels") or []:
                     pid = p.get("panel_id") or p.get("id")
-                    if pid: owed.append((("PDF-PANEL-IMAGE", u, S, pid), f"draft {d['instance_id']}"))
+                    if pid: owe(("PDF-PANEL-IMAGE", u, S, pid), f"draft {d['instance_id']}")
+        seg_ids = [x["id"] for x in sj.get("segments") or []]
+        if seg_ids and all(any(f.get("lifecycle") in DONE for f in by_key.get(("PDF-SEG-IMAGE", u, S, ""), []))
+                           for S in seg_ids):
+            owe(("PDF-ASSEMBLE", u, "", ""), "every segment SEG-IMAGE DONE")
     rows = []
     for k, why in owed:
         cov = by_key.get(k, [])
@@ -127,15 +164,21 @@ def compute(insts, plans=PLANS):
                      "dup": len(prod) > 1, "held": held,
                      "gap_kind": HELD_LABEL if held else ("gap" if not cov else None)})
     if "__broken__" in holds: notes.append(f"production_holds.json unreadable, fail closed: {holds['__broken__']}")
+    for t in grad:
+        if t not in CHAIN:
+            notes.append(f"NO OWED RULE {t}: graduated (star ledger) but coverage.py cannot derive "
+                         f"its owed work yet; owed unknown, not zero — add a rule to CHAIN/compute")
     summ = {}
-    for t in GRAD:
+    for t in grad:
         r = [x for x in rows if x["type"] == t]
         sides = Counter(i["side"] for x in r for i in x["instances"] if i["run_kind"] == "production")
-        summ[t] = {"owed": len(r), "minted": sum(x["minted"] for x in r), "done": sum(x["done"] for x in r),
+        summ[t] = {"owed": len(r), "owed_rule": t in CHAIN,
+                   "minted": sum(x["minted"] for x in r), "done": sum(x["done"] for x in r),
                    "gaps": sum(not x["minted"] and not x["held"] for x in r),
                    "held_gaps": sum(x["held"] for x in r), "dups": sum(x["dup"] for x in r),
                    "prod_by_side": dict(sides)}
-    return {"summary": summ, "rows": rows, "notes": notes,
+    return {"summary": summ, "rows": rows, "notes": notes, "graduated": grad,
+            "graduated_source": grad_src,
             "holds": sorted(t for t in holds if t != "__broken__")}
 
 def render(res, now):
@@ -146,7 +189,7 @@ def render(res, now):
            f"unminted work of a held type is {HELD_LABEL}, not a plain gap; do not mint it until the hold releases.", "",
            "| type | owed | minted | done | gaps | held gaps | dups | production by side |", "|---|---|---|---|---|---|---|---|"]
     for t, s in res["summary"].items():
-        out.append(f"| {t} | {s['owed']} | {s['minted']} | {s['done']} | {s['gaps']} | {s.get('held_gaps', 0)} | {s['dups']} | "
+        out.append(f"| {t} | {s['owed'] if s.get('owed_rule', True) else '?'} | {s['minted']} | {s['done']} | {s['gaps']} | {s.get('held_gaps', 0)} | {s['dups']} | "
                    + ", ".join(f"{k} {v}" for k, v in sorted(s["prod_by_side"].items())) + " |")
     out += ["", "## Notes"] + [f"- {n}" for n in res["notes"]]
     gaps = [r for r in res["rows"] if not r["minted"] and not r.get("held")]
@@ -193,9 +236,10 @@ def selftest():
         w("CTX-U6S1", "PDF-SEG-CONTEXT", "DONE", "ravi", "production", "S1", ["plans/job_instances/SEGX/segments.json"])
         w("DRX", "PDF-SEG-DRAFT", "DONE", "ravi", "production", "S1")
         w("PI-U6S1P1-ravi", "PDF-PANEL-IMAGE", "DONE", "ravi", "production", "S1")
-        w("SI-U6S1-ravi", "PDF-SEG-IMAGE", "CLAIMABLE", "ravi", "production", "S1")
+        w("SI-U6S1-ravi", "PDF-SEG-IMAGE", "DONE", "ravi", "production", "S1")
         w("SI-U6S1-noema", "PDF-SEG-IMAGE", "CLAIMABLE", "noema", "production", "S1")
         w("SI-U6S1-old", "PDF-SEG-IMAGE", "INVALIDATED", "ravi", "production", "S1")   # dead: never a dup
+        w("ASM-U6-ravi", "PDF-ASSEMBLE", "DONE", "ravi", "test")   # unit-level; S1 SEG-IMAGE DONE -> owed
         res = compute(load(pl), pl)
         rows = {(r["type"], r["unit"], r["segment"], r["panel"]): r for r in res["rows"]}
         assert rows[("PDF-SEG-IMAGE", "unit-06", "S1", "")]["dup"] is True; ok += 1
@@ -203,6 +247,11 @@ def selftest():
         assert rows[("PDF-PANEL-IMAGE", "unit-06", "S1", "P1")]["minted"] is True and not rows[("PDF-PANEL-IMAGE", "unit-06", "S1", "P1")]["dup"]; ok += 1
         assert res["summary"]["PDF-SEG-IMAGE"]["dups"] == 1 and res["summary"]["PDF-PANEL-IMAGE"]["gaps"] == 1; ok += 1
         assert rows[("PDF-SEGMENT", "unit-07", "", "")]["minted"] is False; ok += 1   # unit with nothing = gap
+        # no star ledger in the temp tree: fallback chain must still include PDF-ASSEMBLE
+        fb, fb_src = graduated_types(pl)
+        assert "PDF-ASSEMBLE" in fb and fb_src.startswith("fallback"); ok += 1
+        asm = rows[("PDF-ASSEMBLE", "unit-06", "", "")]
+        assert asm["minted"] and asm["done"] and res["summary"]["PDF-ASSEMBLE"]["owed"] == 1; ok += 1
         # planted hold: PANEL-IMAGE P2 stops being a plain gap, SEGMENT unit-07 stays one
         hd = os.path.join(pl, "job_types", "_plan_jobs"); os.makedirs(hd)
         json.dump({"holds": [{"type": "PDF-PANEL-IMAGE", "status": "active", "reason": "calibration"}]},
@@ -214,9 +263,23 @@ def selftest():
         assert res2["summary"]["PDF-PANEL-IMAGE"]["gaps"] == 0 and res2["summary"]["PDF-PANEL-IMAGE"]["held_gaps"] == 1; ok += 1
         md = render(res2, "T")
         assert f"## {HELD_LABEL} (1)" in md and "PDF-PANEL-IMAGE unit-06 S1P2" in md.split(f"## {HELD_LABEL} (1)")[-1].split("## Duplicates")[0]; ok += 1
+        # planted ledger: derivation, not hardcoding — a fake graduated type is picked up
+        # (owed unknown, never silent zero) and a non-graduated chain type drops out
+        w("FAKE-U6-ravi", "FAKE-GRAD", "DONE", "ravi", "production", "S1")
+        json.dump({"jobs": [{"type": "PDF-ASSEMBLE", "graduated": True},
+                            {"type": "FAKE-GRAD", "graduated": True},
+                            {"type": "PDF-SEGMENT", "graduated": False}]},
+                  open(os.path.join(hd, "star_ledger.json"), "w"))
+        loaded = load(pl)
+        assert any(f["type_id"] == "FAKE-GRAD" for f in loaded); ok += 1
+        res3 = compute(loaded, pl)
+        assert res3["graduated"] == ["PDF-ASSEMBLE", "FAKE-GRAD"] and "PDF-SEGMENT" not in res3["summary"]; ok += 1
+        assert res3["summary"]["FAKE-GRAD"]["owed_rule"] is False and any("NO OWED RULE FAKE-GRAD" in n for n in res3["notes"]); ok += 1
+        assert res3["summary"]["PDF-ASSEMBLE"]["owed"] == 1 and res3["summary"]["PDF-ASSEMBLE"]["done"] == 1; ok += 1
+        assert "| FAKE-GRAD | ? |" in render(res3, "T"); ok += 1
     finally:
         shutil.rmtree(d, ignore_errors=True)
-    print(f"selftest PASS {ok}/8")
+    print(f"selftest PASS {ok}/15")
 
 if __name__ == "__main__":
     main()

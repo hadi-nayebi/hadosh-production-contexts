@@ -140,6 +140,16 @@ def close(hist, cid, kind, ev, t=None, by='ravi', note_check=None, commit_check=
     return ev_
 
 
+def load_queue(path=QUEUE):
+    """deviation_queue.json is {t, source, queue:[ids]}; a bare list also works.
+    Bug 2026-12-16 16:15: main passed the whole dict, iteration yielded its keys,
+    no id matched, refill reported 'exhausted' at focus 8/10 with 234 queued."""
+    if not os.path.exists(path):
+        return None
+    q = json.load(open(path))
+    return q.get('queue') if isinstance(q, dict) else q
+
+
 def ranked_candidates(g, hist, queue=None):
     cur, done = focus(hist), closed_ids(hist)
     by_id = {c['id']: c for c in g['concepts']}
@@ -280,9 +290,15 @@ def selftest():
         # 6. top10 parser reads the real table ids
         ids = top10_ids()
         assert ids[0] == 'C173' and 'C092' in ids, ids; ok += 1
+        # 7. queue file dict shape loads its id list, not its keys (16:15 bug plant)
+        qp = tmp + '/q.json'
+        json.dump(dict(t='x', source='y', queue=['C014', 'C005']), open(qp, 'w'))
+        assert load_queue(qp) == ['C014', 'C005']
+        json.dump(['C003'], open(qp, 'w'))
+        assert load_queue(qp) == ['C003'] and load_queue(tmp + '/missing.json') is None; ok += 1
     finally:
         shutil.rmtree(tmp)
-    print(f'selftest {ok}/7 OK')
+    print(f'selftest {ok}/8 OK')
 
 
 def main(a):
@@ -301,7 +317,7 @@ def main(a):
         print(json.dumps(close(hist, a[1], a[2], a[3])))
     elif cmd == 'refill':
         by = a[a.index('--by') + 1]
-        q = json.load(open(QUEUE)) if os.path.exists(QUEUE) else None
+        q = load_queue()
         added, msg = refill(hist, json.load(open(GJ)), by, write='--write' in a, queue=q)
         for e in added:
             print(f"+ {e['cid']} {e['term']} [{e['status']}] proposed by {by} ({e['rank_source']})")

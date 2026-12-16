@@ -94,5 +94,33 @@
 "kind": "gate",
 "evidence": "20ce54915",
 "by": "ravi"
+},
+{
+"t": "2026-12-16T16:15",
+"event": "close",
+"cid": "C145",
+"kind": "gate",
+"evidence": "e8de21b95",
+"by": "ravi"
+},
+{
+"t": "2026-12-16T16:16",
+"event": "open",
+"cid": "C143",
+"term": "Vary the input",
+"status": "DESCRIBED-ONLY",
+"proposed_by": "ravi",
+"rank_source": "agreed queue",
+"contest": "other lead may contest in one exchange (r-1101)"
+},
+{
+"t": "2026-12-16T16:16",
+"event": "open",
+"cid": "C156",
+"term": "NEXT-TO-TEST ranking",
+"status": "DESCRIBED-ONLY",
+"proposed_by": "ravi",
+"rank_source": "agreed queue",
+"contest": "other lead may contest in one exchange (r-1101)"
 }
 ]

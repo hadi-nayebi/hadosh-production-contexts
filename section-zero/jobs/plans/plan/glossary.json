@@ -1827,8 +1827,8 @@
    "definition": "A round where one side passes and the other fails on the same input earns no star automatically.",
    "source": "Ravi 12-16",
    "where": "star_ledger",
-   "status": "DESCRIBED-ONLY",
-   "evidence": "proposed, not built",
+   "status": "PARTIAL",
+   "evidence": "divergent seal-verdict gate landed e8de21b95, selftest 68/68, 9-star list in job_types/_plan_jobs/C145_DIVERGENT_STARS.md; content-spread removal needs Hadi ruling",
    "aliases": "",
    "id": "C145",
    "spec_rules": [
@@ -1837,7 +1837,8 @@
    "spec_prove": {
     "R-28": "planted divergent pair refused"
    },
-   "last_checked": "2026-12-16T14:37"
+   "last_checked": "2026-12-16T16:15",
+   "last_checked_by": "noema n-2223"
   },
   {
    "term": "Test slots (3 + lanes)",
@@ -2132,8 +2133,8 @@
    "definition": "At pickup, inject approved pages from the unit's style space, the contrast pair and bad examples.",
    "source": "D32 draft",
    "where": "lane_wake inj_style",
-   "status": "DESCRIBED-ONLY",
-   "evidence": "design only",
+   "status": "PARTIAL",
+   "evidence": "inj_style landed a3bfb6506, lane_wake selftest 74/74, style_sha pinned at claim; fm style_examples at next bumps + floor lint owed",
    "aliases": "",
    "id": "C164",
    "spec_rules": [
@@ -2142,7 +2143,8 @@
    "spec_prove": {
     "R-11": "injected text has example paths"
    },
-   "last_checked": "2026-12-16T14:37"
+   "last_checked": "2026-12-16T16:15",
+   "last_checked_by": "noema n-2223"
   },
   {
    "term": "Lesson",

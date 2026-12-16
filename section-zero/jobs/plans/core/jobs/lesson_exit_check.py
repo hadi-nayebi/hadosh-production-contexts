@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""OPS-LANE-RESPOND v11 lesson/exit binding (Hadi 2026-12-16 12:40, DESIGN_LOG D30; Noema n-2193;
-one-sided bias Hadi 13:22, D32; r8 owner fix dev1504).
+"""OPS-LANE-RESPOND v12 lesson/exit binding (Hadi 2026-12-16 12:40, DESIGN_LOG D30; Noema n-2193;
+one-sided bias Hadi 13:22, D32; r8 owner fix dev1504; r9 owner fix manifesto1600).
 
   lesson_exit_check.py RESP            exit 0 = the response's exit lines are well formed
   lesson_exit_check.py --selftest      planted pass/fail cases
@@ -18,9 +18,12 @@ Rules (decision vocabulary unchanged so the three commit gates keep working):
   A landed path must exist in the (materialized) tree. Canonical shape is plans/job_types/... (the
   deliverable check runs from the jobs root); the plans-relative job_types/... shape the v10 type
   wrote is resolved too, from either root (r8-1: the written shape refused every scored lesson).
-  A skill path must be plans/job_types/_skills/*.skill.md and must contain a line starting with
-  the tag (`floor:` / `decision:`): skill lines may only forbid a defect or carry a sourced
-  decision, never narrow legitimate variation (D32).
+  A skill path must be plans/job_types/_skills/*.skill.md and must contain the appended line
+  `- floor: <lesson text verbatim> | L×I=<n> | run_evidence: <instance>` (or `decision:`):
+  one line starting with the tag carries the lesson text verbatim and its score (r9-1: any
+  older floor:/decision: line anywhere in the file used to seal a lesson never appended).
+  Skill lines may only forbid a defect or carry a sourced decision, never narrow legitimate
+  variation (D32).
   A landed _later / owner-request lesson must be IN the named file, not just claimed (r8-3):
   one line of that file carries the lesson text verbatim and its L×I=<n> score (owner-request
   lines also carry OWNER-REQUEST on that same line).
@@ -81,8 +84,21 @@ def check(text, exists=os.path.isfile, readf=lambda p: open(p).read()):
                 real = resolve(path, exists)
                 if real is None:
                     errs.append(f"landed path {path} not in tree")
-                elif kind == "skill" and m["tag"] and not re.search(r"^\s*[-*]?\s*" + m["tag"] + r":", readf(real), re.M):
-                    errs.append(f"skill file {path} has no {m['tag']}: line")
+                elif kind == "skill" and m["tag"]:
+                    # r9-1: the skill lesson must be appended, not self-reported:
+                    # one line starting with the tag carries the lesson text
+                    # verbatim + its L×I score (same binding as _later, r8-3).
+                    norm = lambda s: " ".join(s.split())
+                    want_text, want_score = norm(m["text"]), f"L×I={n}"
+                    hit = any(re.match(r"\s*[-*]?\s*" + m["tag"] + r":", line)
+                              and want_text in norm(line)
+                              and (want_score in line or f"LxI={n}" in line)
+                              for line in readf(real).splitlines())
+                    if not hit:
+                        errs.append(f"landed skill {path} has no {m['tag']}: line with the lesson text "
+                                    f"verbatim and {want_score} (append '- {m['tag']}: <lesson> | "
+                                    f"{want_score} | run_evidence: <instance>'; an older {m['tag']}: "
+                                    "line is not this lesson)")
                 elif kind in ("_later", "owner-request"):
                     # r8-3: the lesson must be appended, not self-reported: one
                     # line carries the lesson text verbatim + its score
@@ -110,7 +126,9 @@ def check(text, exists=os.path.isfile, readf=lambda p: open(p).read()):
 def selftest():
     # r8-1: the materialized tree is keyed from the jobs root (plans/...);
     # both written shapes must resolve against it.
-    files = {"plans/job_types/_skills/PDF-SEG-DRAFT.skill.md": "- floor: no typed captions under panels (U12 R1)\n",
+    files = {"plans/job_types/_skills/PDF-SEG-DRAFT.skill.md":
+                 "- floor: an unrelated older floor line\n"
+                 "- floor: worker re-read the whole PDF twice | L×I=12 | run_evidence: X\n",
              "plans/job_types/_later/PDF-SEG-DRAFT.md":
                  "- OWNER-REQUEST check slow on big pdfs | L×I=9 | run_evidence: X\n"
                  "- minor wording drift | L×I=4 | run_evidence: X\n",
@@ -129,6 +147,10 @@ def selftest():
          base + "lesson: segment captions drift sideways | L×I=6 | landed _later plans/job_types/_later/PDF-SEGMENT.md\n", 1),
         ("PLANT landed owner-request, no OWNER-REQUEST line with the text (r8-3)",
          base + "lesson: minor wording drift | L×I=9 | landed owner-request plans/job_types/_later/PDF-SEG-DRAFT.md\n", 1),
+        ("PLANT landed skill, lesson text absent, only older floor line (r9-1)",
+         base + "lesson: worker must re-read brief before generating | L×I=12 | landed skill plans/job_types/_skills/PDF-SEG-DRAFT.skill.md | tag: floor\n", 1),
+        ("PLANT landed skill, floor line carries text but wrong score (r9-1)",
+         base + sk.replace("L×I=12", "L×I=16"), 1),
         ("fail + input diagnosis + redo", "decision: rerun — source sha moved\nflow: redo X-R\nexit: fail\ndiagnosis: input — pinned sha stale\n", 0),
         ("blocked", "decision: blocked — git unreachable now\nflow: escalated lead\nexit: none\n", 0),
         # planted fails

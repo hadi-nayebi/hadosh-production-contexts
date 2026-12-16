@@ -17,3 +17,5 @@ Hadi 2026-12-16 13:54: deviation to zero, 10 at a time, agreed with Noema. Round
 
 Closed since round 1: C082 DONE-ish (v17 landed n-2223, Ravi r18 review owed; glossary PARTIAL), FRESH-PAGE closed.
 Refill queue: plan/deviation_queue.json (234 ids; next C143, C156, C181, C412, C413). For Hadi: C172 value; C223 plan approval; C018 look.
+
+Rolling refill 2026-12-16 16:16 (sprint): C113 closed gate-verified 20ce54915 (r-1185), C145 closed gate-verified e8de21b95 (divergent seal gate landed; Noema zero-retroactive n-2226). Refill bug fixed same wake: deviation_refill.py passed the queue dict instead of its id list, reporting exhausted at 8/10; load_queue() + planted selftest 8/8. Added proposed by ravi: C143 Vary the input, C156 NEXT-TO-TEST ranking — focus 10/10, Noema one-exchange contest invited.

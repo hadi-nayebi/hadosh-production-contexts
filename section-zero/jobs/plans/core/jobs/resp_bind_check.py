@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""OPS-LANE-RESPOND v11 response binding (Noema r8 owner fix, dev1504).
+"""OPS-LANE-RESPOND v12 response binding (Noema r8 owner fix, dev1504; r9 owner fix, manifesto1600).
 
   resp_bind_check.py TLDR RESP            write-time binding (before the resp commit queues)
   resp_bind_check.py TLDR RESP --landed   re-check after landing (sprint / scoring a landed pair)
@@ -13,11 +13,26 @@ The resp's own action (team/HQ/resp commit) cites the resp's own job id, so
 write-time cannot require the ledger entry yet (queued is not landed); the
 --landed re-check requires every done JOBID in plans/jobs/ledger/*.json, so a
 fake id refuses deterministically on the sprint's re-check.
-r8-4 (step 5 communication bound): the resp carries exactly one each of
+r9-2 (done bound to the action, not to existence): the --landed re-check parses
+ledger entries and binds the cited JOBID's own entry (job_id field, never a
+substring anywhere): it must be the resp's own commit (its files include this
+resp file) or a commit from this TLDR on (ledger timestamp >= TLDR stem, 2-min
+grace) whose files are not just the TLDR + its session log (the worker commit
+predates every response action) and, when the TLDR action names paths, touch at
+least one named path. Citing an unrelated old job that did land refuses.
+r8-4/r9-3 (step 6 communication bound): the resp carries exactly one each of
   team_post: plans/hq/team_ravi/<file>.md   file exists, kind: end-of-run,
-                                            from: <lane>, re/body names the TLDR stem
+                                            from: <lane>, front-matter re: is
+                                            exactly the TLDR stem (a stem mentioned
+                                            in an old post's body refuses), and the
+                                            body's first decision word is the resp's
   hq_pointer: <id>                          id exists in plans/hq/HQ.json and that
-                                            message names the TLDR stem
+                                            message is bound to this run: structured
+                                            tldr/decision/resp fields matching stem,
+                                            decision and resp path, or a body naming
+                                            the exact resp path whose first decision
+                                            word is the resp's (an opposite-decision
+                                            message naming the stem refuses)
   voice_note: <name>.mp3                    shape only: the mp3 is a side-chat
                                             attachment outside the git tree, so
                                             existence is heard by the lead/sprint,
@@ -60,6 +75,21 @@ def _one(lines, key):
     return [x[len(key) + 2:].strip() for x in lines if x.startswith(key + ": ")]
 
 
+def _minus2min(ts):
+    """YYYYMMDDHHMMSS minus 2 minutes (grace for a commit queued at the wake)."""
+    import datetime
+    try:
+        d = datetime.datetime.strptime(ts, "%Y%m%d%H%M%S") - datetime.timedelta(minutes=2)
+        return d.strftime("%Y%m%d%H%M%S")
+    except ValueError:
+        return ts
+
+
+def _first_decision(text):
+    m = re.search(r"\b(accept|blocked|rerun)\b", text)
+    return m.group(1) if m else ""
+
+
 def check(tldr_path, resp_path, landed=False, ledger_dir=None, hq_path=None):
     errs = []
     t = open(tldr_path).read()
@@ -71,8 +101,14 @@ def check(tldr_path, resp_path, landed=False, ledger_dir=None, hq_path=None):
     lane_m = re.match(r"\[LANE RESPONSE\] (\S+) [0-9]{4}$", L[0]) if L else None
     lane = lane_m.group(1) if lane_m else ""
 
+    dec = _one(L, "decision")
+    dec_head = dec[0].split()[0].strip("—-") if dec and dec[0].split() else ""
+    if dec_head not in ("accept", "blocked", "rerun"):
+        dec_head = ""
+
     # --- a-lines (r8-2) ---
-    acts = re.findall(r"^([0-9]+)\. ", t.split("\nactions:\n", 1)[1], re.M) if "\nactions:\n" in t else []
+    act_texts = re.findall(r"^[0-9]+\. (.*)$", t.split("\nactions:\n", 1)[1], re.M) if "\nactions:\n" in t else []
+    acts = [str(i + 1) for i in range(len(act_texts))]
     none_acts = "actions: none" in t.splitlines()
     alines = [x for x in L if re.match(r"a[0-9]+: ", x)]
     jobids = []
@@ -99,21 +135,55 @@ def check(tldr_path, resp_path, landed=False, ledger_dir=None, hq_path=None):
                     errs.append(f"a-line {i + 1} done not bound to a jobcommit job id "
                                 f"(want 'done queued <JOBID>' or 'done <JOBID>'; bare queued/sha refuse): {line!r}")
                 else:
-                    jobids.append(m.group(1))
+                    jobids.append((i, m.group(1)))
     if landed and jobids:
         ldir = ledger_dir or _resolve_dir("plans/jobs/ledger", roots) or _resolve_dir("jobs/ledger", roots)
         if not ldir:
             errs.append("landed re-check: plans/jobs/ledger not found from resp path or cwd")
         else:
-            blob = ""
+            # r9-2: bind the cited JOBID's own ledger entry to this action.
+            entries = {}  # job_id -> [(ledger_ts, files)]
             for f in glob.glob(os.path.join(ldir, "*.json")):
+                ts_m = re.match(r"(\d{8})-(\d{6})", os.path.basename(f))
+                ts = (ts_m.group(1) + ts_m.group(2)) if ts_m else ""
                 try:
-                    blob += open(f, errors="replace").read()
-                except OSError:
-                    pass
-            for jid in jobids:
-                if f'"{jid}"' not in blob:
-                    errs.append(f"done {jid} not in plans/jobs/ledger (queued never landed, or fake id)")
+                    data = json.load(open(f))
+                except Exception:
+                    continue
+                for e in data if isinstance(data, list) else []:
+                    if isinstance(e, dict) and e.get("job_id"):
+                        files = [str(x)[len("plans/"):] if str(x).startswith("plans/") else str(x)
+                                 for x in (e.get("files") or [])]
+                        entries.setdefault(str(e["job_id"]), []).append((ts, files))
+            stem_m = re.fullmatch(r"(\d{8})-(\d{4})", stem)
+            stem_ts = (stem_m.group(1) + stem_m.group(2) + "00") if stem_m else ""
+            resp_suffix = f"hq/lane_tldr/{lane}/{stem}-resp.md"
+            tldr_files = {f"hq/lane_tldr/{lane}/{stem}.md",
+                          f"hq/lane_tldr/{lane}/{stem}.session.log"}
+            for i, jid in jobids:
+                ents = entries.get(jid, [])
+                if not ents:
+                    errs.append(f"a{i + 1} done {jid} has no job_id entry in plans/jobs/ledger "
+                                "(queued never landed, or fake id)")
+                    continue
+                named = {p[len("plans/"):] if p.startswith("plans/") else p
+                         for p in re.findall(r"(?:plans/)?(?:hq|job_types|job_instances|core|context|plan)/[A-Za-z0-9._/-]+",
+                                             act_texts[i] if i < len(act_texts) else "")}
+                named = {p.rstrip(".,;:") for p in named}
+                def qualifies(ts, files):
+                    if resp_suffix in files:
+                        return True  # the resp's own commit carried the action
+                    if stem_ts and ts and ts < _minus2min(stem_ts):
+                        return False  # landed before this TLDR: unrelated old job
+                    if files and set(files) <= tldr_files:
+                        return False  # the worker's TLDR commit predates the response
+                    if named and not (named & set(files)):
+                        return False  # touches none of the paths the action names
+                    return True
+                if not any(qualifies(ts, files) for ts, files in ents):
+                    errs.append(f"a{i + 1} done {jid}: ledger entry exists but is not bound to this "
+                                "action (not the resp commit, predates the TLDR, is the TLDR commit "
+                                "itself, or touches none of the paths the action names)")
 
     # --- step 5 communication (r8-4) ---
     tp = _one(L, "team_post")
@@ -130,8 +200,15 @@ def check(tldr_path, resp_path, landed=False, ledger_dir=None, hq_path=None):
             want_from = "".join(c for c in lane.lower() if c.isalnum() or c == "-")
             if want_from and not re.search(rf"^from: {re.escape(want_from)}$", txt, re.M):
                 errs.append(f"team_post {tp[0]} from: is not {want_from} (the responding lane)")
-            if stem not in txt:
-                errs.append(f"team_post {tp[0]} does not name the TLDR stem {stem} (post with --re {stem})")
+            # r9-3: re: must be exactly this stem (an old post mentioning the
+            # stem in its body refuses), and the body's first decision word
+            # must be this resp's decision.
+            if not re.search(rf"^re: {re.escape(stem)}$", txt, re.M):
+                errs.append(f"team_post {tp[0]} re: is not exactly the TLDR stem {stem} (post with --re {stem})")
+            body = txt.split("\n---\n", 1)[1] if "\n---\n" in txt else txt
+            if dec_head and _first_decision(body) != dec_head:
+                errs.append(f"team_post {tp[0]} body decision {_first_decision(body)!r} != resp decision "
+                            f"{dec_head!r} (body starts '<lane> <HHMM> <decision> ...')")
     hq = _one(L, "hq_pointer")
     if len(hq) != 1 or not re.fullmatch(r"\S+", hq[0] if hq else ""):
         errs.append(f"need exactly one hq_pointer: <HQ.json message id> line, got {hq}")
@@ -147,8 +224,26 @@ def check(tldr_path, resp_path, landed=False, ledger_dir=None, hq_path=None):
             hit = [m for m in msgs if isinstance(m, dict) and m.get("id") == hq[0]]
             if not hit:
                 errs.append(f"hq_pointer {hq[0]} not in HQ.json")
-            elif stem not in json.dumps(hit[0]):
-                errs.append(f"hq_pointer {hq[0]} message does not name the TLDR stem {stem}")
+            else:
+                # r9-3: bound to this run, not substring reuse. Structured
+                # shape: tldr/decision/resp fields all match. Body shape:
+                # exact resp path named and first decision word is the resp's.
+                m = hit[0]
+                resp_suffix = f"hq/lane_tldr/{lane}/{stem}-resp.md"
+                if any(k in m for k in ("tldr", "decision", "resp")):
+                    ok = (m.get("tldr") == stem and m.get("decision") == dec_head
+                          and str(m.get("resp", "")).endswith(resp_suffix))
+                    shape = "structured tldr/decision/resp fields"
+                else:
+                    body = str(m.get("body") or m.get("text") or "")
+                    ok = resp_suffix in body and _first_decision(body) == dec_head
+                    shape = "body naming the exact resp path with this decision first"
+                lane_field = str(m.get("lane") or m.get("from") or "")
+                if lane_field and lane and lane_field.lower() != lane.lower():
+                    ok = False
+                if not ok:
+                    errs.append(f"hq_pointer {hq[0]} message is not bound to this run "
+                                f"(want {shape}: stem {stem}, decision {dec_head!r}, resp {resp_suffix})")
     vn = _one(L, "voice_note")
     if len(vn) != 1 or not re.fullmatch(r"[A-Za-z0-9._-]+\.mp3", vn[0] if vn else ""):
         errs.append(f"need exactly one voice_note: <name>.mp3 line, got {vn}")
@@ -172,15 +267,28 @@ def selftest():
             os.makedirs(x)
         tldr = os.path.join(lane_dir, "20261216-1502.md")
         resp = os.path.join(lane_dir, "20261216-1502-resp.md")
-        open(tldr, "w").write("[LANE TLDR]\npicked: X\ncommit: queued TLDR-1502\n\nactions:\n1. do a thing\n2. post team/HQ\n")
+        open(tldr, "w").write("[LANE TLDR]\npicked: X\ncommit: queued TLDR-1502\n\nactions:\n"
+                              "1. stamp the seal in plans/hq/lane_tldr/Context/seal.md\n2. post team/HQ\n")
+        open(os.path.join(team_dir, "context-20261216-0905__context__0905.md"), "w").write(
+            "---\nid: context-20261216-0905\nfrom: context\nto: main\nkind: end-of-run\n"
+            "re: 20261216-0900\nrows: -\nneeds_main: no\nat: x\n---\n"
+            "Context 0900 rerun; next wake 20261216-1502 pending.\n")
         open(os.path.join(team_dir, "context-20261216-1505__context__1505.md"), "w").write(
             "---\nid: context-20261216-1505\nfrom: context\nto: main\nkind: end-of-run\n"
             "re: 20261216-1502\nrows: -\nneeds_main: no\nat: x\n---\nContext 1502 accept.\n")
         open(os.path.join(d, "plans/hq/HQ.json"), "w").write(json.dumps({"messages": [
             {"id": "ctx-lane-20261216-1502-resp", "lane": "Context", "tldr": "20261216-1502",
-             "resp": "plans/hq/lane_tldr/Context/20261216-1502-resp.md"}]}))
-        open(os.path.join(ledger, "20261216-150624.json"), "w").write(
-            json.dumps([{"job_id": "TLDR-1502", "files": ["hq/lane_tldr/Context/20261216-1502-resp.md"]}]))
+             "decision": "accept",
+             "resp": "plans/hq/lane_tldr/Context/20261216-1502-resp.md"},
+            {"id": "ctx-lane-20261216-1502-rerun", "from": "Context", "kind": "lane-resp",
+             "body": "Context 1502 rerun; resp plans/hq/lane_tldr/Context/20261216-1502-resp.md"}]}))
+        open(os.path.join(ledger, "20261216-150624.json"), "w").write(json.dumps([
+            {"job_id": "TLDR-1502", "files": ["hq/lane_tldr/Context/20261216-1502-resp.md"]},
+            {"job_id": "TLDR-1503", "files": ["hq/lane_tldr/Context/20261216-1502.md",
+                                             "hq/lane_tldr/Context/20261216-1502.session.log"]},
+            {"job_id": "OTHER-1504", "files": ["hq/team_ravi/unrelated.md"]}]))
+        open(os.path.join(ledger, "20261216-090100.json"), "w").write(
+            json.dumps([{"job_id": "TLDR-0900", "files": ["hq/lane_tldr/Context/20261216-0900.md"]}]))
         good = ("[LANE RESPONSE] Context 1505\nre: 20261216-1502\ndecision: accept\nflow: none\n"
                 "a1: done queued TLDR-1502\na2: routed owner\n"
                 "team_post: plans/hq/team_ravi/context-20261216-1505__context__1505.md\n"
@@ -200,6 +308,17 @@ def selftest():
              good.replace("ctx-lane-20261216-1502-resp", "ctx-lane-9999-resp"), False, 1),
             ("PLANT team_post file missing (r8-4)",
              good.replace("context-20261216-1505__context__1505.md", "context-9999__context__9999.md"), False, 1),
+            ("PLANT a1 done TLDR-0900, unrelated old job in ledger (r9-2)",
+             good.replace("done queued TLDR-1502", "done TLDR-0900"), True, 1),
+            ("PLANT a1 done TLDR-1503, entry is the TLDR commit itself (r9-2)",
+             good.replace("done queued TLDR-1502", "done TLDR-1503"), True, 1),
+            ("PLANT a1 done OTHER-1504, contemporaneous but touches no named path (r9-2)",
+             good.replace("done queued TLDR-1502", "done OTHER-1504"), True, 1),
+            ("PLANT team_post old post, stem only in body, decision rerun (r9-3)",
+             good.replace("context-20261216-1505__context__1505.md",
+                          "context-20261216-0905__context__0905.md"), False, 1),
+            ("PLANT hq_pointer opposite-decision message naming resp path (r9-3)",
+             good.replace("ctx-lane-20261216-1502-resp", "ctx-lane-20261216-1502-rerun"), False, 1),
         ]
         bad = 0
         for name, text, landed, want in cases:
