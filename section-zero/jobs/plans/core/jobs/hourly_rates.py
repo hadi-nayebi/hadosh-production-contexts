@@ -52,8 +52,16 @@ def gap_stamps(plans, start, end):
         line = line.strip()
         if not line: continue
         try:
-            r = json.loads(line); t = dt.datetime.fromisoformat(r["ts"])
-        except (ValueError, KeyError): continue
+            r = json.loads(line)
+            # legacy alias (watchdog1753 first stamp used at/units): a stamp
+            # the parser silently skips makes throughput read zero while
+            # work landed -- normalize instead of dropping (r-1252).
+            if "ts" not in r and "at" in r: r["ts"] = r["at"]
+            if "unit" not in r and r.get("units"): r["unit"] = "+".join(r["units"])
+            t = dt.datetime.fromisoformat(r["ts"])
+        except (ValueError, KeyError, TypeError, AttributeError):
+            out.append({"malformed": line[:80]})  # counted RED below, never silent
+            continue
         if start <= t <= end: out.append(r)
     return out
 
@@ -100,7 +108,15 @@ def render(plans, minutes, now):
     counts, depth, types, wcounts, cross = collect(plans, start, end)
     stamps = gap_stamps(plans, start, end)
     wakes = lane_wakes(plans, start, end)
-    L = [f"# HOURLY RATES — generated {now:%Y-%m-%dT%H:%M:%SZ} by core/jobs/hourly_rates.py; do not hand-edit",
+    prod_done = sum(counts[("production", s, "DONE")] for s in ("noema", "ravi", "pool"))
+    grad_done = sum(counts[("graduation", s, "DONE")] for s in ("noema", "ravi", "pool"))
+    gap_n = 0 if stamps is None else len([r for r in stamps if not r.get("malformed")])
+    per_h = 60.0 / minutes
+    L = [f"THROUGHPUT (last {minutes} min): production {prod_done * per_h:g}/h"
+         + (" RED" if prod_done == 0 else "")
+         + f" · graduation {grad_done * per_h:g}/h · gap/side-quest {gap_n * per_h:g}/h"
+         + (" RED uninstrumented" if stamps is None else ""),
+         f"# HOURLY RATES — generated {now:%Y-%m-%dT%H:%M:%SZ} by core/jobs/hourly_rates.py; do not hand-edit",
          "", f"Window: last {minutes} min ({start:%H:%M}–{end:%H:%M} UTC). Source: job_instances history stamps.",
          "Buckets: production = run_kind production · graduation = run_kind test (star attempts) · adopted separate.",
          "", "| bucket | side | claimed | submitted | done | rejected | claimable now | claimed now |",
@@ -135,10 +151,15 @@ def render(plans, minutes, now):
               "here would be invented. Fix (r-1246): each gap stream appends one JSON line",
               "{ts, stream, unit, sha, minutes} to hq/gap_stamps.jsonl in the unit's own commit."]
     else:
-        mins = sum(float(r.get("minutes") or 0) for r in stamps)
-        L += ["", f"GAP / SIDE-QUEST (hq/gap_stamps.jsonl): {len(stamps)} units, {mins:g} worker-min in window"]
+        good = [r for r in stamps if not r.get("malformed")]
+        bad = [r for r in stamps if r.get("malformed")]
+        mins = sum(float(r.get("minutes") or 0) for r in good)
+        L += ["", f"GAP / SIDE-QUEST (hq/gap_stamps.jsonl): {len(good)} units, {mins:g} worker-min in window"]
         L += [f"- {r.get('stream','?')} {r.get('unit','?')} {str(r.get('sha','?'))[:9]} {r.get('minutes','?')}m"
-              for r in stamps]
+              for r in good]
+        if bad:
+            L += [f"RED malformed gap stamps (unparseable, not counted): {len(bad)}"]
+            L += [f"- {r['malformed']}" for r in bad]
     L += ["Proxy (lane TLDR files in window, NOT gap units): " +
           (", ".join(f"{k[0]} {k[1]} {v}" for k, v in sorted(wakes.items())) or "none"),
           "", "Reading: claimed = started in window; done = cross-reviewed in window (work may predate it).",
@@ -183,7 +204,16 @@ def selftest():
         s2 = render(d, 60, now)
         assert "1 units, 12 worker-min" in s2 and "objquest1 splice abc123456 12m" in s2, s2
         assert "UNINSTRUMENTED" not in s2, s2
-        print("hourly_rates selftest 9/9 PASS")
+        assert s2.startswith("THROUGHPUT (last 60 min): production 1/h"), s2.splitlines()[0]
+        assert "gap/side-quest 1/h" in s2.splitlines()[0], s2.splitlines()[0]
+        # legacy at/units stamp counted, malformed named RED not silent (r-1252)
+        open(os.path.join(d, "hq", "gap_stamps.jsonl"), "a").write(
+            '{"stream":"watchdog1753","units":["a","b"],"minutes":7,"at":"2026-12-16T22:20:00+00:00"}\n'
+            'not json at all\n')
+        s3 = render(d, 60, now)
+        assert "2 units, 19 worker-min" in s3 and "watchdog1753 a+b" in s3, s3
+        assert "RED malformed gap stamps" in s3 and "not json at all" in s3, s3
+        print("hourly_rates selftest 12/12 PASS")
     finally:
         shutil.rmtree(d)
 

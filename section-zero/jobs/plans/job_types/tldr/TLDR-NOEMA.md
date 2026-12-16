@@ -3,7 +3,7 @@ type_id: TLDR-NOEMA
 title: "Noema lead orchestrator wake"
 group: tldr
 subgroup: tldr
-version: 2
+version: 3
 status: draft-for-review
 kind: atomic
 children: []
@@ -99,6 +99,20 @@ start that unit: HELD naming the exact input, and take other claimable work.
    lines (note_check.py proof), plus the half-hour active-stamp table (wake start,
    wake end, active minutes) so the dashboard line fills from git, never from memory.
    Gaps stay gaps: never zero, never guessed.
+5. Flaw contract (Hadi 2026-12-16 17:56, r-1253; v3): the note carries exactly one
+   `flaw: [<slug>] <named supervision gap/problem + evidence>` line (or
+   `flaw: none-found <what was checked>`), one `action: <mint:|worker:|discuss:|
+   side-chat:|direct:> <routed next step>` line, and one `owner: <who>` line —
+   every gap the dashboard/report shows is routed to a minted job, a worker, the
+   other lead, a side chat, or done directly, never left as commentary. A flaw
+   slug repeating the previous wake's note must add one `strategy: <what changes>`
+   line: same flaw + same action is the supervision failure, named as such.
+   Proof: `python3 plans/core/jobs/tldr_flaw_check.py <note> --prev <prev_note>`
+   exits 0. Throughput opens the report (Hadi 17:53, r-1252): production/h RED
+   at zero, graduation/h, gap/side-quest/h from `plans/hq/gap_stamps.jsonl`
+   canonical lines {ts, stream, unit, sha, minutes, side} appended in the unit's
+   own commit; a stamp the parser cannot read is a RED malformed line, never a
+   silent zero.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
 - Commit touches exactly the job file + `target_files` + the one consolidated inbox
@@ -110,12 +124,14 @@ start that unit: HELD naming the exact input, and take other claimable work.
 - Active share stated from the recorded start time: active / (active + idle) at least
   0.8, or the shortfall named with the change that fixes it (shorter interval or added
   parallel work) — two wakes below 80% force that change, named in the note.
+- `python3 plans/core/jobs/tldr_flaw_check.py <note> --prev <prev_note>` exits 0
+  (flaw/action/owner exactly once each; repeated flaw slug carries strategy:).
 - Every unit claimed in the note has a commit id and a readback at the remote head;
   a unit without both is reported as not landed, with its exact blocker.
 
 ## 5. Report + git stamp
 Subject: `<instance_id> <one-line change>`
-Trailers: `Job-Type: TLDR-NOEMA@v2` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: TLDR-NOEMA@v3` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

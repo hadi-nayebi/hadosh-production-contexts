@@ -1,1 +1,4 @@
-{"stream":"watchdog1753","units":["r1248-verify+throughput-adopt","u3t-r2-review"],"minutes":7,"at":"2026-12-16T23:02:00+00:00"}
+{"ts":"2026-12-16T23:02:00+00:00","stream":"watchdog1753","unit":"r1248-verify+throughput-adopt","sha":"n-2269","minutes":3,"side":"noema"}
+{"ts":"2026-12-16T23:02:00+00:00","stream":"watchdog1753","unit":"u3t-r2-review","sha":"n-2269","minutes":4,"side":"noema"}
+{"ts":"2026-12-16T23:10:00+00:00","stream":"watchdog1758","unit":"throughput-line+gap-stamp-parser-fix","sha":"pending-this-commit","minutes":5,"side":"noema"}
+{"ts":"2026-12-16T23:10:00+00:00","stream":"watchdog1758","unit":"tldr-flaw-contract-checker+TLDR-NOEMA-v3","sha":"pending-this-commit","minutes":5,"side":"noema"}
