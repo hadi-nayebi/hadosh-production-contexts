@@ -1,0 +1,10 @@
+session_id: reviews-1738-worker-716a953a4ebf
+RUN sync.py diff-fetch from lane-reviews-1728 base, head 4b582e2c3bf2805fe716232bd8be7940a1b62175 fetch 12 exit 0
+RUN read OPS-LANE-TLDR v11 + OPS-LANE-RESPOND v12 + lanes.noema.yaml Reviews=reviewer exit 0
+RUN remote-tree verify: Reviews dir 1728 TLDR+log only no resp, storyboard-v4 0 paths, unit-06 PDFs 0 exit 0
+DECIDE previous resp missing one wake, not more than one: proceed, name it, next wake MINIMAL if still missing
+RUN fetch 5 landed style-example PDFs sha-verified vs remote tree exit 0
+RUN SZ_HEAD_SHA=4b582e2c3bf2805fe716232bd8be7940a1b62175 lane_wake.py --lane Reviews --worker Reviews-1738 --side noema --claim exit 4 all 6 candidates refused STYLE_BAD unit-06-storyboard-v4.pdf
+BLOCKED exit 4 standards/style example missing from git: claim nothing per contract
+RUN verify sync set + orphan U8/U10 submit notes vs CLAIMABLE instances, no fresh_check/fresh_status targets exit 0
+SKIP no mint, no side:ravi pick, no resp/team/HQ/audio (worker layer only)
