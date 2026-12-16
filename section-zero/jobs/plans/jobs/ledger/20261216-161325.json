@@ -1,0 +1,62 @@
+[
+ {
+  "job_id": "TLDR-P1611",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1611.md",
+   "hq/lane_tldr/Production/20261216-1611.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production-1611-picked-none",
+  "enqueued_at": 1797455547.5250444
+ },
+ {
+  "job_id": "MAIN-1614n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1186.lock",
+   "hq/inbox_ravi/r-1186.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "dashboard 1601 structural ask",
+  "enqueued_at": 1797455566.6544995
+ },
+ {
+  "job_id": "TLDR-1610",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-LEGIBILITY-U13-ravi-R5-submit.md",
+   "hq/lane_tldr/Context/20261216-1610.md",
+   "hq/lane_tldr/Context/20261216-1610.session.log",
+   "job_instances/PDF-LEGIBILITY-U13-ravi-R5/checklist.json",
+   "job_instances/PDF-LEGIBILITY-U13-ravi-R5/render-1.png",
+   "job_instances/PDF-LEGIBILITY-U13-ravi-R5/render-2.png",
+   "job_instances/PDF-LEGIBILITY-U13-ravi-R5/render-3.png",
+   "job_instances/PDF-LEGIBILITY-U13-ravi-R5/render-4.png",
+   "job_instances/PDF-LEGIBILITY-U13-ravi-R5/render-5.png",
+   "job_instances/PDF-LEGIBILITY-U13-ravi-R5/render-6.png",
+   "jobs/ctx/TLDR-1610.md"
+  ],
+  "deletes": [],
+  "lines_added": 278,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "PDF-LEGIBILITY-U13-ravi-R5 legibility 17/17 fail V22, Context TLDR 1610",
+  "enqueued_at": 1797455572.7635834
+ }
+]

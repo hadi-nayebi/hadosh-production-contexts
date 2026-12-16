@@ -1,0 +1,101 @@
+session_id: ctx-worker-20261216-1610-b360fdce
+16:10:29 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+16:10:31 step 1 EXIT 0 no output
+16:10:41 step 2 RUN bash -c ls -t plans/hq/lane_tldr/Context/20261216-*.md | head -20
+16:10:41 step 2 EXIT 0 plans/hq/lane_tldr/Context/20261216-1535.md
+16:10:44 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1610 --side ravi --claim
+16:11:07 step 3 EXIT 0 Checker refusal fix once, second FAILED cause. Kill at 10 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R d
+16:11:11 step 4 RUN bash -c head -c 6000 plans/job_instances/PDF-LEGIBILITY-U13-ravi-R5.md; echo ---HISTORY---; for f in plans/job_instances/PDF-LEGIBILITY-U3-ravi-CAL4.md plans/job_instances/PDF-LEGIBILITY-U2-ravi-CAL3.md plans/hq/lane_tldr/TestB/20261216-1446-resp.md plans/hq/lane_tldr/TestB/20261216-1446.md plans/hq/lane_tldr/TestB/20261216-1446.session.log plans/job_types/_later/PDF-LEGIBILITY.md; do echo "== $f"; head -n 40 "$f" 2>/dev/null || echo MISSING; done
+16:11:11 step 4 EXIT 0 - Anchor measurement complete U1-U4 (sprint 14:52): smallest main balloon cap 5px@400 = 13.5 normalised on every anchor (U2 CAL3 5 balloon/11 null, U3 CAL4 6 balloon/13 null, repea
+16:11:18 step 5 RUN bash -c python3 - <<PY
+import yaml, json
+t=open("plans/job_instances/PDF-LEGIBILITY-U13-ravi-R5.md").read()
+fm=yaml.safe_load(t.split("---",2)[1])
+for k in ["instance_id","type_version","lifecycle","claimed_by","claimed_at","objective","scope","target_files","checklist_file","pdf_file","pdf_sha256","record_file","panel_ids","maker_run","chain_makers","rule_ids","fix_type_ids","render_prefix","render_file","lead_inbox","min_caption_px","expected_pages","banned_fonts"]:
+    print(k, fm.get(k))
+print("DELIVERABLES")
+for d in fm["deliverables"]: print(d["kind"], d["path"], "\n ", d["check"][:400])
+PY
+16:11:18 step 5 EXIT 0   python3 plans/core/jobs/container_checks.py note plans/hq/inbox_ravi/PDF-LEGIBILITY-U13-ravi-R5-submit.md --instance PDF-LEGIBILITY-U13-ravi-R5 --keys result,fail_count,verdict &
+16:11:24 step 6 RUN bash -c pdfinfo plans/job_instances/PDF-ASSEMBLE-U13-ravi-R6/unit-13.pdf; echo ---fonts; pdffonts plans/job_instances/PDF-ASSEMBLE-U13-ravi-R6/unit-13.pdf; echo ---record; cat plans/job_instances/PDF-ASSEMBLE-U13-ravi-R6/record.txt; echo ---sha; sha256sum plans/job_instances/PDF-ASSEMBLE-U13-ravi-R6/unit-13.pdf; git hash-object plans/job_instances/PDF-ASSEMBLE-U13-ravi-R6/unit-13.pdf plans/job_instances/PDF-ASSEMBLE-U13-ravi-R6/record.txt
+16:11:25 step 6 EXIT 0 04ace914fe0c6068815aa7b034bb2f16fe369ea9
+16:11:31 step 7 RUN bash -c mkdir -p plans/job_instances/PDF-LEGIBILITY-U13-ravi-R5 && pdftoppm -png -scale-to-x 400 -scale-to-y -1 plans/job_instances/PDF-ASSEMBLE-U13-ravi-R6/unit-13.pdf plans/job_instances/PDF-LEGIBILITY-U13-ravi-R5/render && ls -l plans/job_instances/PDF-LEGIBILITY-U13-ravi-R5/ && python3 - <<PY
+try:
+ import fitz
+ doc=fitz.open("plans/job_instances/PDF-ASSEMBLE-U13-ravi-R6/unit-13.pdf")
+ for i,page in enumerate(doc):
+  spans=[]
+  for b in page.get_text("dict")["blocks"]:
+   for l in b.get("lines",[]):
+    for s in l["spans"]: spans.append((round(s["size"],2),s["font"],s["text"][:60]))
+  from collections import Counter
+  print(i+1, page.rect, Counter((a,b) for a,b,c in spans))
+  print(spans[:8])
+except Exception as e: print("fitz err",e)
+PY
+16:11:32 step 7 EXIT 0 fitz err No module named 'fitz'
+16:11:37 step 8 RUN bash -c python3 - <<PY
+mods=["pdfminer","pypdf","PyPDF2","pdfplumber"]
+for m in mods:
+ try:
+  __import__(m); print(m,"ok")
+ except Exception as e: print(m,"no")
+PY
+pdftotext -bbox plans/job_instances/PDF-ASSEMBLE-U13-ravi-R6/unit-13.pdf - | head -60
+16:11:37 step 8 EXIT 0     <word xMin="95.038250" yMin="274.521063" xMax="109.918250" yMax="283.841063">The</word>
+16:11:45 step 9 RUN bash -c python3 - <<PY
+import re,zlib,collections
+data=open("plans/job_instances/PDF-ASSEMBLE-U13-ravi-R6/unit-13.pdf","rb").read()
+sizes=collections.Counter()
+for m in re.finditer(rb"stream\r?\n(.*?)endstream",data,re.S):
+ try: s=zlib.decompress(m.group(1))
+ except: continue
+ for tf in re.finditer(rb"/[A-Za-z0-9]+\s+([0-9.]+)\s+Tf",s): sizes[tf.group(1).decode()]+=1
+print(sizes)
+# pdftotext bbox heights per page
+import subprocess,xml.etree.ElementTree as ET
+out=subprocess.run(["pdftotext","-bbox","plans/job_instances/PDF-ASSEMBLE-U13-ravi-R6/unit-13.pdf","-"],capture_output=True,text=True).stdout
+ns={"x":"http://www.w3.org/1999/xhtml"}
+root=ET.fromstring(out)
+for i,page in enumerate(root.findall(".//x:page",ns)):
+ hs=collections.Counter(round(float(w.get("yMax"))-float(w.get("yMin")),3) for w in page.findall("x:word",ns))
+ print(i+1,hs, [w.text for w in page.findall("x:word",ns)[:6]])
+PY
+16:11:45 step 9 EXIT 0 6 Counter({9.32: 18, 12.815: 1}) ['P17', 'So', 'guessing,', 'again', 'and', 'again,']
+16:11:50 step 10 RUN bash -c ls plans/job_instances/ | grep LEGIBILITY | head -30; echo ---; for f in plans/job_instances/PDF-LEGIBILITY-U13-*/checklist.json plans/job_instances/PDF-LEGIBILITY-U12-ravi-*/checklist.json; do echo $f; head -c 800 "$f" 2>/dev/null; echo; done
+16:11:50 step 10 EXIT 0    "p
+16:12:07 DECIDE all 17 fail V22 fix PDF-ASSEMBLE: caption 8pt DejaVuSans banned, 4.04px@400 normalised 10.9<36, typed captions no balloons on render-2
+16:12:07 step 11 RUN bash -c python3 - <<PY
+import json
+ids=["S1:P1","S1:P2","S1:P3","S2:P4","S2:P5","S3:P6","S3:P7","S3:P8","S4:P9","S4:P10","S5:P11","S5:P12","S6:P13","S6:P14","S7:P15","S7:P16","S8:P17"]
+c={"pdf_sha":"15b6a7d802a55951e5efc62efaa7f45ab3e9ea48f203a41189abc18997bd3a32","reader_run":"Context-1610","render_width_px":400,"measure_method":"text-operators","panels":[{"panel_id":i,"verdict":"fail","rule":"V22","fix_type":"PDF-ASSEMBLE","lettering_font":"DejaVuSans","caption_px":4.04} for i in ids]}
+open("plans/job_instances/PDF-LEGIBILITY-U13-ravi-R5/checklist.json","w").write(json.dumps(c,indent=1)+"\n")
+note="""instance: PDF-LEGIBILITY-U13-ravi-R5
+result: 17/17 panels fail V22: typed DejaVuSans captions (banned default-sans, V5 hand lettering absent), caption font 8pt on 792pt page = 4.04px at render_width_px 400, normalised 10.9px at 1080p below min_caption_px 36; 6 renders at 400px; measure_method text-operators
+fail_count: 17
+verdict: fail
+"""
+open("plans/hq/inbox_ravi/PDF-LEGIBILITY-U13-ravi-R5-submit.md","w").write(note)
+print("written")
+PY
+python3 plans/core/jobs/jobs.py --help 2>&1 | head -40
+16:12:08 step 11 EXIT 0   -h, --help            show this help message and exit
+16:12:13 step 12 RUN bash -c python3 - <<PY
+import yaml,subprocess
+fm=yaml.safe_load(open("plans/job_instances/PDF-LEGIBILITY-U13-ravi-R5.md").read().split("---",2)[1])
+for d in fm["deliverables"]:
+ p=subprocess.run(d["check"],shell=True,capture_output=True,text=True)
+ print(d["kind"],p.returncode,(p.stdout+p.stderr).strip()[:200])
+PY
+python3 plans/core/jobs/jobs.py seal --help
+16:12:14 step 12 EXIT 0   --output OUTPUT
+16:12:17 step 13 RUN bash -c grep -rh "jobs.py seal" plans/hq/lane_tldr/Context/*.session.log | tail -5
+16:12:17 step 13 EXIT 0 16:12:17 step 13 RUN bash -c grep -rh "jobs.py seal" plans/hq/lane_tldr/Context/*.session.log | tail -5
+16:12:20 step 14 RUN python3 plans/core/jobs/jobs.py seal PDF-LEGIBILITY-U13-ravi-R5 --output plans/job_instances/PDF-LEGIBILITY-U13-ravi-R5/checklist.json
+16:12:20 step 14 EXIT 0 Schema-Version: 1
+16:12:38 step 15 RUN cat plans/hq/lane_tldr/Context/20261216-1610.md
+16:12:38 step 15 EXIT 0 3. Post end-of-run to team channel and HQ pointer (agent only).
+16:12:43 step 16 RUN bash -c grep -c "^RUN\| RUN " plans/hq/lane_tldr/Context/20261216-1610.session.log; head -1 plans/hq/lane_tldr/Context/20261216-1610.session.log; ls plans/job_instances/PDF-LEGIBILITY-U13-ravi-R5/
+16:12:43 step 16 EXIT 0 render-6.png
+16:12:51 step 17 RUN python3 plans/context/jobcommit.py TLDR-1610 PDF-LEGIBILITY-U13-ravi-R5 legibility 17/17 fail V22, Context TLDR 1610 --files plans/job_instances/PDF-LEGIBILITY-U13-ravi-R5.md plans/job_instances/PDF-LEGIBILITY-U13-ravi-R5/checklist.json plans/job_instances/PDF-LEGIBILITY-U13-ravi-R5/render-1.png plans/job_instances/PDF-LEGIBILITY-U13-ravi-R5/render-2.png plans/job_instances/PDF-LEGIBILITY-U13-ravi-R5/render-3.png plans/job_instances/PDF-LEGIBILITY-U13-ravi-R5/render-4.png plans/job_instances/PDF-LEGIBILITY-U13-ravi-R5/render-5.png plans/job_instances/PDF-LEGIBILITY-U13-ravi-R5/render-6.png plans/hq/inbox_ravi/PDF-LEGIBILITY-U13-ravi-R5-submit.md plans/hq/lane_tldr/Context/20261216-1610.md plans/hq/lane_tldr/Context/20261216-1610.session.log --author ravi
+16:12:52 step 17 EXIT 0 2026-12-16 16:12:52 QUEUED TLDR-1610 report/done: PDF-LEGIBILITY-U13-ravi-R5 legibility 17/17 fail V22, Context TLDR 1610 (12 files, depth 13)
