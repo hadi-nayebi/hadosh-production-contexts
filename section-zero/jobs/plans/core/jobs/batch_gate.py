@@ -321,6 +321,25 @@ def mint_reset_errs(paths, existing, contents, existing_contents=None):
             errs.append(f"duplicate mint reset: mint-state {nlc} copy history {len(nh)} < landed {len(oh)} (instance already landed, drop the copy): {p}")
     return errs
 
+def pipeline_errs(paths, contents):
+    """watchdog1148 rule 15: PIPELINE.md splice refusal. pipeline.py writes
+    atomically and selftests one header, yet landed PIPELINE.md at 850b84ff
+    carried 3 '# PIPELINE' headers (16:45:40 summary spliced over the
+    16:46:51 generation twice) -- a batch-landing splice, ungated. A
+    generated file with !=1 header is two generations in one file; refuse
+    at landing, regenerate single-copy, re-land."""
+    errs = []
+    for p in paths:
+        if not isinstance(p, str) or not p.endswith("plans/plan/PIPELINE.md"):
+            continue
+        text = (contents or {}).get(p)
+        if text is None:
+            errs.append(f"PIPELINE single-generation check unproven (no content given): {p}"); continue
+        n = len(re.findall(r"(?m)^# PIPELINE\b", text))
+        if n != 1:
+            errs.append(f"PIPELINE.md has {n} '# PIPELINE' headers, want exactly 1 (spliced generations; rerun pipeline.py): {p}")
+    return errs
+
 def validate(paths, existing=None, contents=None, existing_contents=None, now=None):
     errs = []
     for p in paths:
@@ -439,6 +458,7 @@ def validate(paths, existing=None, contents=None, existing_contents=None, now=No
     errs += lifecycle_errs(paths, existing, contents, existing_contents)
     errs += result_freshness_errs(paths, contents)
     errs += mint_reset_errs(paths, existing, contents, existing_contents)
+    errs += pipeline_errs(paths, contents)
     # split seal: new instance output/submit note must carry its instance
     pathset = {p for p in paths if isinstance(p, str)}
     for p in pathset:
@@ -635,7 +655,14 @@ def selftest():
     assert validate([inst], {inst}, {inst: RHIST("DONE", sealed + ["2026-12-16T16:25:24+00:00 IN_REVIEW->DONE"], "reviewed_at: '2026-12-16T16:25:24+00:00'\n")}, {inst: killed}) == []; ok += 1  # restore DONE ok
     assert validate([inst], {inst}, {inst: RHIST("DONE", sealed)}, {inst: killed}); ok += 1             # DONE without stamp history refused
     assert validate([inst], {inst}, {inst: RHIST("SUBMITTED", base + ["2026-12-16T16:40:00+00:00 RUNNING->SUBMITTED output x"])}, {inst: killed}); ok += 1  # seal after kill refused
-    print(f"batch_gate selftest {ok}/91 PASS"); return 0
+    # watchdog1148 rule 15 PIPELINE splice plants (850b84ff: 3 headers landed)
+    pipe = "section-zero/jobs/plans/plan/PIPELINE.md"
+    hdr = "# PIPELINE \u2014 testing / graduated / next (generated T by core/jobs/pipeline.py; do not hand-edit)\n"
+    assert validate([pipe], {pipe}, {pipe: hdr + "\nInstances 1: DONE 1.\n"}) == []; ok += 1  # single generation ok
+    assert validate([pipe], {pipe}, {pipe: hdr + "\nInstances 355.\n" + hdr + "\n" + hdr}); ok += 1  # 3-header splice refused
+    assert validate([pipe], {pipe}, {pipe: "Instances 1: DONE 1.\n"}); ok += 1              # headerless refused
+    assert validate([pipe], {pipe}); ok += 1                                                  # no content unproven
+    print(f"batch_gate selftest {ok}/95 PASS"); return 0
 
 def main(argv):
     if "--selftest" in argv: return selftest()
@@ -654,7 +681,7 @@ def main(argv):
         except Exception as e: print(f"usage: bad tree file: {e}", file=sys.stderr); return 2
     contents = {}
     for path, local in files.items():
-        if LANE_RESP_RX.search(path) or LANE_TLDR_RX.search(path) or INSTANCE_RX.search(path) or CLAIM_RX.search(path) or SUBMIT_RX.search(path) or path.endswith("plans/hq/HQ.json"):
+        if LANE_RESP_RX.search(path) or LANE_TLDR_RX.search(path) or INSTANCE_RX.search(path) or CLAIM_RX.search(path) or SUBMIT_RX.search(path) or path.endswith("plans/hq/HQ.json") or path.endswith("plans/plan/PIPELINE.md"):
             try: contents[path] = open(local, encoding="utf-8", errors="replace").read()
             except Exception: pass  # missing content -> refused unproven in validate
             # paired TLDR: in manifest, else beside the resp local file
