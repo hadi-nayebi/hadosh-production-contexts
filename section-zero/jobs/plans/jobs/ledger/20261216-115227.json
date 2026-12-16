@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "TLDR-1106a",
+  "author": "ravi",
+  "files": [
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSEMBLE R3 star3 stamp + 8 production stamps + U11S6 SEG-IMAGE mint + ASSEMBLE U10 R4 v11 mint with score pin + ledger/pipeline",
+  "enqueued_at": 1797438861.312019
+ },
+ {
+  "job_id": "TLDR-P1150",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1150.md",
+   "hq/lane_tldr/Production/20261216-1150.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1150 picked none exit 3",
+  "enqueued_at": 1797439882.0804968
+ },
+ {
+  "job_id": "TLDR-1146c",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U13S3P6-noema-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U13S5P11-noema-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U13S8P17-noema-PROD.md",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "stamp U13 panels P6 P11 P17 DONE; pipeline regen",
+  "enqueued_at": 1797439925.757293
+ }
+]

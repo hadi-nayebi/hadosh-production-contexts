@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U13S8P17-noema-PROD
 type_version: 8
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: PANEL-IMAGE production panel P17 image for Unit 13 S8 from DONE PDF-SEG-DRAFT-U13S8-ravi-PROD draft; graduated type, odd-unit Noema scope, mint-ahead by queueR243 (lanes x2 depth) so Execute/Forward
   never idle picked-none; CLAIMABLE for lane pick, not a star round, no hand run
@@ -134,10 +134,19 @@ history:
 - 2026-12-16T16:45:41+00:00 CLAIMABLE->CLAIMED by Forward-1142
 - 2026-12-16T16:46:44+00:00 CLAIMED->RUNNING
 - 2026-12-16T16:46:44+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/forward-20261216-1142/repo/section-zero/jobs/plans/job_instances/PDF-PANEL-IMAGE-U13S8P17-noema-PROD/P17.png
+- 2026-12-16T16:51:59+00:00 SUBMITTED->IN_REVIEW by ravi-tldr1146
+- 2026-12-16T16:51:59+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T16:55:41+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
 seal_output: /home/hatch/workspace/forward-20261216-1142/repo/section-zero/jobs/plans/job_instances/PDF-PANEL-IMAGE-U13S8P17-noema-PROD/P17.png
+reviewed_at: '2026-12-16T16:51:59+00:00'
+review_wait_minutes: 5.2
+review:
+  by: ravi-tldr1146
+  verdict: 'yes'
+  evidence: checks rerun fresh-git PNG bytes dims/content/still-ext exit 0, image_sha bound; P6 clobber-restore credited n-2176/n-2177
+  at: '2026-12-16T16:51:59+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start
