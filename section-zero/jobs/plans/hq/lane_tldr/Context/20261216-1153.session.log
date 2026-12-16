@@ -1,0 +1,27 @@
+session_id: ctxw-20261216-1153-115321
+11:53:21 step 1 RUN read OPS-LANE-TLDR v11; ls lane_tldr/Context; read 1150 TLDR and 1147 resp
+11:53:21 step 1 EXIT 0 previous 1150 TLDR present, resp not yet (one wake); 1147 pair complete
+11:53:21 DECIDE claim via picker only, never hand-pick
+11:53:23 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+11:53:27 step 2 EXIT 0 fresh fetch muse/sz-jobs
+11:53:29 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1153 --side ravi --claim
+11:53:55 step 3 EXIT 0 lane_wake output in scratch ctx-1153-wake.txt
+11:53:58 step 4 RUN read history files listed by lane_wake + instance + type deliverables + draft
+11:54:15 step 4 EXIT 0 history read; draft P13 2 balloons P14 1, axis [] both; skill_sha pinned f563cd7b
+11:54:15 step 5 RUN verify source git shas + sha256 prompt/image vs provenance; build pages.json + submit note
+11:54:15 step 5 EXIT 0 pages.json + submit note built, shas verified
+11:54:21 step 6 RUN run instance deliverable checks extracted from front matter
+11:54:26 step 6 EXIT 0 deliverable checks run (see output)
+11:54:31 step 7 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U13S6-ravi-PROD --output plans/job_instances/PDF-SEG-IMAGE-U13S6-ravi-PROD/pages.json
+11:54:31 step 7 EXIT 0 seal
+11:54:41 step 8 RUN write plans/hq/lane_tldr/Context/20261216-1153.md
+11:54:41 step 8 EXIT 0 TLDR written
+11:54:44 step 9 RUN OPS-LANE-TLDR deliverable checks 1+2 with report_file/lane substituted
+11:54:44 step 9 EXIT 1 OPS-LANE-TLDR checks
+11:54:47 DECIDE yaml split failed on --- inside check string; parse deliverables JSON line instead
+11:54:47 step 9 EXIT 0 OPS-LANE-TLDR checks rerun
+11:54:51 step 10 RUN python3 plans/context/jobcommit.py TLDR-1153 "Context 1153 PDF-SEG-IMAGE-U13S6-ravi-PROD submitted" --files instance pages.json submit-note TLDR session-log --author ravi
+11:54:54 step 10 EXIT 34 jobcommit queued TLDR-1153
+11:55:23 DECIDE jobcommit refused CLAIMED->DONE: Production-agent stamped DONE 11:54:54 in shared tree after my SUBMITTED seal, before commit; do not hand-edit lifecycle back, commit pages+note+TLDR+log without instance and route race
+11:55:28 step 11 RUN python3 plans/context/jobcommit.py TLDR-1153 retry without instance file --files pages.json submit-note TLDR session-log --author ravi
+11:55:29 step 11 EXIT 0 jobcommit retry

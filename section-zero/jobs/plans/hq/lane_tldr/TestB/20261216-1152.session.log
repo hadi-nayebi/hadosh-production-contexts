@@ -1,0 +1,25 @@
+session_id: 1f0b08cd-b809-4dbf-8f0f-1ef7732a8fc9
+11:52:56 step 1 RUN ls TestB lane files; head OPS-LANE-TLDR.md; cat 20261216-1149.md and session log; date
+11:52:56 step 1 EXIT 0 prev TLDR 1149 picked none with paired resp present; type v11 read
+11:52:56 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+11:53:14 step 2 EXIT 0 fresh git fetch muse/sz-jobs
+11:53:17 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1152 --side ravi --claim
+11:53:27 step 3 EXIT 0 lane_wake output saved scratch/testb-1152-wake.txt
+11:53:31 step 4 RUN read history files listed by lane_wake + instance front matter
+11:53:31 step 4 EXIT 0 history+instance read to scratch
+11:53:37 step 5 RUN cat draft.json; cat provenance P6 P7 P8; ls S3 dir; cat U13S2 pages.json if exists; verify source shas git hash-object
+11:53:37 step 5 EXIT 0 draft/provenance/shas inspected
+11:53:50 step 6 RUN python build pages.json from draft+provenance shas; write submit note
+11:53:50 DECIDE bold keywords closer/shrinking/nearby/closer/nearest, words unchanged; axis_labels [] all; silent none
+11:53:51 step 6 EXIT 0 pages.json and submit note written
+11:53:59 step 7 RUN 4 instance deliverable checks from front matter
+11:54:06 step 7 EXIT 0 instance deliverable checks (see stdout)
+11:54:08 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U13S3-ravi-PROD --output plans/job_instances/PDF-SEG-IMAGE-U13S3-ravi-PROD/pages.json
+11:54:08 step 8 EXIT 0 sealed (see stdout)
+11:54:18 step 9 RUN write TLDR 20261216-1152.md + OPS-LANE-TLDR v11 deliverable checks
+11:54:18 DECIDE STANDARD TLDR; checks counted 4 instance + 2 OPS-LANE-TLDR; F1 may_create S2 path and F2 unlanded-mint WARN routed, not hand-patched
+11:54:18 step 9 EXIT 1 TLDR written OPS-LANE-TLDR checks 2/2 (total 6/6)
+11:54:22 UNCLEAR step 9 OPS yaml split on --- inside check string, harness fault not TLDR; rerun with line-delimiter parse
+11:54:26 step 9 EXIT 0 corrected: OPS-LANE-TLDR checks 2/2 on rerun (total 6/6), TLDR session UNCLEAR 1
+11:54:30 step 10 RUN python3 plans/context/jobcommit.py TLDR-B1152 "TestB 1152 PDF-SEG-IMAGE-U13S3-ravi-PROD submitted" --files plans/job_instances/PDF-SEG-IMAGE-U13S3-ravi-PROD.md plans/job_instances/PDF-SEG-IMAGE-U13S3-ravi-PROD/pages.json plans/hq/inbox_ravi/PDF-SEG-IMAGE-U13S3-ravi-PROD-submit.md plans/hq/lane_tldr/TestB/20261216-1152.md plans/hq/lane_tldr/TestB/20261216-1152.session.log --author ravi
+11:54:34 step 10 EXIT 0 jobcommit queued TLDR-B1152 (see stdout)

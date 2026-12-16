@@ -1,0 +1,57 @@
+{
+  "segment": "S6",
+  "panel_ids": [
+    "P13",
+    "P14"
+  ],
+  "panel_count": 2,
+  "panel_images": [
+    {
+      "panel_id": "P13",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U13S6P13-noema-PROD/P13.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U13S6P13-noema-PROD/P13.provenance.txt",
+      "prompt_sha": "b4005948124d48602bac375d6956b4d9ec0b43ec798e73450a53f1c08371e74c",
+      "image_sha": "81aeeee7e08c8c624aa4176a7b5bfefbf81d61d77ba1f74799b86ed69aff786b"
+    },
+    {
+      "panel_id": "P14",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U13S6P14-noema-PROD/P14.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U13S6P14-noema-PROD/P14.provenance.txt",
+      "prompt_sha": "1258076da1c3c093218b4853bf72c7dcf8775f970e0d5b9df0e021c7bfc3ce13",
+      "image_sha": "b2e34917765569379145b7601f3aebd86f9f85b8cf734f2aaa3bc6f1c2d1b6d2"
+    }
+  ],
+  "silent_panel_ids": [],
+  "pages": [
+    {
+      "panel_ids": [
+        "P13",
+        "P14"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P13",
+          "lettering": "During **training**, the real next word is known."
+        },
+        {
+          "panel_id": "P13",
+          "lettering": "When a guess lands off, every knob gets **nudged** toward the right answer, and so do the directions."
+        },
+        {
+          "panel_id": "P14",
+          "lettering": "Do that across more text than anyone could read in many lifetimes, and the guesses land **closer and closer**."
+        }
+      ],
+      "axis_labels": [
+        {
+          "panel_id": "P13",
+          "labels": []
+        },
+        {
+          "panel_id": "P14",
+          "labels": []
+        }
+      ]
+    }
+  ]
+}

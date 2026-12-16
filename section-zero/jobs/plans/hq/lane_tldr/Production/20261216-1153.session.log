@@ -1,0 +1,25 @@
+session_id: prod-1153-12718fb11ec5
+11:53:14 step 1 RUN cd ~/workspace/section-zero/polish && pwd && date && ls plans/job_types/ops/OPS-LANE-TLDR.md plans/core/jobs/lane_wake.py && mkdir -p plans/hq/lane_tldr/Production ~/workspace/scratch
+11:53:14 step 1 EXIT 0 stamp 20261216-1153, type and picker present
+11:53:18 step 2 RUN ls -t plans/hq/lane_tldr/Production/ | head -30; cat plans/job_types/ops/OPS-LANE-TLDR.md
+11:53:18 step 2 EXIT 0 previous 1150 TLDR + resp present; OPS-LANE-TLDR v11 read
+11:53:21 step 3 RUN cat plans/hq/lane_tldr/Production/20261216-1150.md 20261216-1150-resp.md and head session log
+11:53:21 step 3 EXIT 0 previous wake answered (blocked mint fault escalated), claim allowed; picked-none shape noted
+11:53:23 step 4 RUN date; generate worker session id
+11:53:23 step 4 EXIT 0 prod-1153-12718fb11ec5
+11:53:30 step 5 RUN read plans/AGENTS.md (house rules)
+11:53:30 step 5 EXIT 0 job-system rules noted; no conflict with lane body
+11:53:30 step 6 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+11:53:37 step 6 EXIT 0 FETCH_HEAD 75584f0b3305
+11:53:37 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1153 --side ravi --run-kind production --claim
+11:53:59 step 7 EXIT 3 NONE claimable; review-instead PDF-ASSEMBLE-U10-ravi-R4
+11:53:59 DECIDE picked none per exit 3; no instance run, no hand work
+11:53:59 step 8 RUN count local production lifecycles by side
+11:54:00 step 8 EXIT 0 ravi production 0 CLAIMABLE/2 CLAIMED/207 DONE/5 REJECTED/3 INVALIDATED; noema 1 CLAIMABLE/38 DONE/3 INVALIDATED
+11:54:04 step 9 RUN grep CLAIMED production instances claimed_by
+11:54:04 step 9 EXIT 0 PDF-SEG-IMAGE-U13S3-ravi-PROD claimed TestB-1152 11:53:26; PDF-SEG-IMAGE-U13S6-ravi-PROD claimed Context-1153 11:53:46
+11:54:08 step 10 RUN tail previous session log; date
+11:54:08 step 10 EXIT 0 jobcommit RUN line is final log line precedent
+11:54:19 step 11 RUN write TLDR 20261216-1153.md + OPS-LANE-TLDR v11 deliverable checks (report_file substituted)
+11:54:30 step 11 EXIT 0 tldr check exit 0, instance check exit 0; TLDR counts 1/1 per picked-none coherence
+11:54:30 step 12 RUN python3 plans/context/jobcommit.py TLDR-P1153 "Production 1153 picked none exit 3" --files plans/hq/lane_tldr/Production/20261216-1153.md plans/hq/lane_tldr/Production/20261216-1153.session.log --author ravi
