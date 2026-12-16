@@ -1,0 +1,7 @@
+session_id: exec1313-e78c4b7d8aab
+RUN local repo copy for wake 1313 exit non-zero ownership errors, nested copy, execution-risk check failed on that result
+BLOCKED no code from that copy run, lane_wake not run, claimed nothing
+RUN GitHub API read-only head/types/previous pair exit 0 head 098d4493fbab16f576d678995986bc888c77c002 OPS-LANE-TLDR v11 OPS-LANE-RESPOND v9 Execute=builder prev 1304 resp present
+DECIDE MINIMAL picked-none TLDR naming block, claim nothing, route clean sync to Noema main
+SKIP instance pick/run/seal under execution-risk block
+RUN TLDR shape self-check exit 0; commit TLDR+log via connector helper, readback byte-identical
