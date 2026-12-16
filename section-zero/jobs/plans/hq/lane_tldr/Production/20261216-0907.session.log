@@ -1,0 +1,38 @@
+session_id: prod-worker-20261216-090702-80470
+09:07:02 step 1 RUN setup stamp/log dirs
+09:07:02 step 1 EXIT 0 stamp=20261216-0907 log=plans/hq/lane_tldr/Production/20261216-0907.session.log
+09:07:24 step 2 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+09:07:24 step 2 EXIT 0 read OPS-LANE-TLDR
+09:07:34 step 3 RUN git fetch repo muse/sz-jobs; ls -t plans/hq/lane_tldr/Production | head -20
+09:07:35 step 3 EXIT 0 fetched fresh head, listed previous lane files
+09:07:45 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0907 --side ravi --run-kind production --claim
+09:07:53 step 4 EXIT 0 lane_wake claim output in scratch/prod_0907_claim.txt
+09:08:07 step 5 RUN cat instance, brief, prompt, history files
+09:08:07 step 5 EXIT 0 read instance/brief/prompt/later
+09:08:24 step 6 RUN head history files listed by lane_wake
+09:08:24 step 6 EXIT 0 history files read (key lines)
+09:08:24 DECIDE generate verbatim prompt, single full-frame, no text; view pixels before seal; retry once verbatim only if collage split
+09:08:33 step 7 RUN media.image_gen size 1920x1080 prompt verbatim from P11.prompt.txt
+09:08:58 step 7 EXIT 0 generated webp 1920x1080 in scratch/prod0907
+09:08:58 step 8 RUN convert webp to target P11.png and identify
+09:08:58 step 8 EXIT 0 P11.png written
+09:09:22 step 9 RUN cat prior provenance+submit examples; sha256 prompt/image
+09:09:22 step 9 EXIT 0 examples+shas read
+09:09:37 step 10 RUN write provenance + submit note
+09:09:37 step 10 EXIT 0 provenance+submit written
+09:09:56 step 11 RUN 3 deliverable checks (image, provenance, note)
+09:09:59 step 11 EXIT 0 deliverable checks exits 0,0,0
+09:10:11 step 12 RUN grep seal in prior Production session log
+09:10:11 step 12 EXIT 0 prior seal command read
+09:10:21 step 13 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U10S3P11-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U10S3P11-ravi-PROD/P11.png
+09:10:21 step 13 EXIT 0 sealed
+09:10:59 step 14 RUN tail prior 0900 log for session-count convention
+09:10:59 step 14 EXIT 0 convention read
+09:10:59 step 15 RUN write TLDR plans/hq/lane_tldr/Production/20261216-0907.md
+09:10:59 step 15 EXIT 0 TLDR written
+09:11:11 step 16 RUN OPS-LANE-TLDR v11 deliverable checks (2) with report_file/lane substituted
+09:11:11 step 16 EXIT 1 OPS checks done
+09:11:27 step 17 RUN OPS-LANE-TLDR checks via line-delimited deliverables parse (step16 parse fault was mine, not type)
+09:11:27 step 17 EXIT 0 OPS checks done
+09:11:43 step 18 RUN python3 plans/context/jobcommit.py TLDR-P0907 "PDF-PANEL-IMAGE-U10S3P11-ravi-PROD P11 + Production 0907 TLDR" --files plans/job_instances/PDF-PANEL-IMAGE-U10S3P11-ravi-PROD.md plans/job_instances/PDF-PANEL-IMAGE-U10S3P11-ravi-PROD/P11.png plans/job_instances/PDF-PANEL-IMAGE-U10S3P11-ravi-PROD/P11.provenance.txt plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U10S3P11-ravi-PROD-submit.md plans/hq/lane_tldr/Production/20261216-0907.md plans/hq/lane_tldr/Production/20261216-0907.session.log --author ravi
+09:11:43 step 18 EXIT 0 jobcommit done (queued, pusher lands)
