@@ -1,0 +1,15 @@
+session_id: fwd1140-14f0db40144e
+RUN sync head d0dc6c44ed55 fetch42 exit0 all five sync-set present
+DECIDE OPS-LANE-TLDR v11 fresh (body said v10 PREPPED/DISABLED), RESPOND v9, prev 1138 resp missing one wake not blocking, 1130 pair closed
+RUN lane_wake exit6 CLAIM-COMMIT FAILED P15
+RUN claim push P15 exit3 collision Execute-1137 landed first, duplicate discarded
+DECIDE restore P15 from remote, repick once
+RUN lane_wake2 exit6 CLAIM-COMMIT FAILED P16
+RUN claim push P16 exit0 commit bb8454a89739 readback byte-identical
+RUN image_gen verbatim 1920x1080 exit0 viewed pixels: sphere fills frame dense bright points dark room between, writing pieces, no legible text
+RUN image_gen retry verbatim exit0 rejected speech balloons glyph marks, sealed first
+RUN deliverable checks 3/3 exit0
+RUN jobs.py seal exit0 SUBMITTED own 1.2
+DECIDE seal first verbatim generation, retry worse
+RUN ops checks 2/2 exit0
+RUN seal push exit0 readback byte-identical
