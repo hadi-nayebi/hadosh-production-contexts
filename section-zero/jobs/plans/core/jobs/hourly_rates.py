@@ -13,7 +13,17 @@ Events counted in the window: ->CLAIMED (started), ->SUBMITTED (sealed),
 A rate without its window and denominator is decoration: both are printed.
 
 usage: hourly_rates.py [--minutes 60] [--now ISO] [--out plan/HOURLY_RATES.md]
+       hourly_rates.py --check-fresh MINUTES [--now ISO]
        hourly_rates.py --selftest
+
+--check-fresh (objquest7): quoting plan/HOURLY_RATES.md is gated like the
+star ledger (objquest2) and PIPELINE (objquest1). The 22:52Z generation
+still read "gap UNINSTRUMENTED, no gap_stamps.jsonl yet" at 23:21Z with
+8 stamps in the tree (n-2275/n-2278): a generated file quoting a dead
+world is a false object. Exit 0 fresh; 3 stale (age over bound, future
+stamp, or a gap stamp newer than generation -- the table cannot contain
+it); 2 missing/unparseable generation stamp. Bound is caller's, named
+at quote time, never a hidden standard (D49).
 """
 import os, re, sys, glob, json, argparse, datetime as dt
 from collections import Counter
@@ -69,6 +79,33 @@ def gap_stamps(plans, start, end):
             continue
         if start <= t <= end: out.append(r)
     return out
+
+GEN_RX = re.compile(r"HOURLY RATES — generated (\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z)")
+
+def check_fresh(plans, max_min, now):
+    """(code, msg) for plan/HOURLY_RATES.md quote-time freshness."""
+    f = os.path.join(plans, "plan", "HOURLY_RATES.md")
+    if not os.path.exists(f):
+        return 2, "HOURLY_RATES.md missing; regenerate before quoting"
+    m = GEN_RX.search(open(f, errors="replace").read())
+    if not m:
+        return 2, "HOURLY_RATES.md has no parseable generated stamp; regenerate"
+    gen = dt.datetime.strptime(m.group(1), "%Y-%m-%dT%H:%M:%SZ").replace(
+        tzinfo=dt.timezone.utc)
+    age = (now - gen).total_seconds() / 60.0
+    if age < 0:
+        return 3, f"HOURLY_RATES.md generated {-age:.0f}m in the future; regenerate"
+    if age > max_min:
+        return 3, (f"HOURLY_RATES.md stale: generated {age:.0f}m ago, "
+                   f"bound {max_min:g}m; regenerate before quoting")
+    stamps = gap_stamps(plans, dt.datetime.min.replace(tzinfo=dt.timezone.utc),
+                        dt.datetime.max.replace(tzinfo=dt.timezone.utc)) or []
+    newer = [r for r in stamps if not r.get("malformed")
+             and dt.datetime.fromisoformat(r.get("ts") or r.get("at")) > gen]
+    if newer:
+        return 3, (f"HOURLY_RATES.md predates {len(newer)} gap stamp(s); "
+                   "table cannot contain them, regenerate before quoting")
+    return 0, f"HOURLY_RATES.md fresh: generated {age:.0f}m ago, bound {max_min:g}m"
 
 def parse_instance(txt):
     side = FIELD(txt, "side").split()[0] if FIELD(txt, "side") else "?"
@@ -224,16 +261,37 @@ def selftest():
             '{"ts":"2026-12-16T22:26:00+00:00","stream":"neg","unit":"x","sha":"b","minutes":-500}\n')
         s4 = render(d, 60, now)
         assert "RED malformed gap stamps" in s4 and "2 units, 19 worker-min" in s4, s4
-        print("hourly_rates selftest 13/13 PASS")
+        # objquest7 plants: quote-time freshness (n-2275/n-2278 stale table)
+        os.makedirs(os.path.join(d, "plan"))
+        os.unlink(os.path.join(d, "hq", "gap_stamps.jsonl"))
+        def genfile(stamp):
+            open(os.path.join(d, "plan", "HOURLY_RATES.md"), "w").write(
+                f"# HOURLY RATES — generated {stamp} by core/jobs/hourly_rates.py\n")
+        genfile("2026-12-16T22:40:00Z")
+        assert check_fresh(d, 20, now)[0] == 0          # fresh, 5m old
+        assert check_fresh(d, 2, now)[0] == 3           # stale vs bound
+        open(os.path.join(d, "hq", "gap_stamps.jsonl"), "w").write(
+            '{"ts":"2026-12-16T22:44:00+00:00","stream":"x","unit":"y","sha":"z","minutes":1}\n')
+        assert check_fresh(d, 20, now)[0] == 3          # stamp after generation
+        open(os.path.join(d, "plan", "HOURLY_RATES.md"), "w").write("no stamp\n")
+        assert check_fresh(d, 20, now)[0] == 2          # unparseable
+        genfile("2026-12-16T23:40:00Z")
+        assert check_fresh(d, 20, now)[0] == 3          # future generation
+        print("hourly_rates selftest 18/18 PASS")
     finally:
         shutil.rmtree(d)
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--minutes", type=int, default=60)
     ap.add_argument("--now"); ap.add_argument("--out"); ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--check-fresh", type=float, metavar="MINUTES")
     a = ap.parse_args()
     if a.selftest: selftest(); sys.exit(0)
     now = dt.datetime.fromisoformat(a.now) if a.now else dt.datetime.now(dt.timezone.utc)
+    if now.tzinfo is None: now = now.replace(tzinfo=dt.timezone.utc)
+    if a.check_fresh is not None:
+        code, msg = check_fresh(PLANS, a.check_fresh, now)
+        print(msg); sys.exit(code)
     text = render(PLANS, a.minutes, now)
     if a.out:
         dest = a.out if os.path.isabs(a.out) else os.path.join(PLANS, a.out)
