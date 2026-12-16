@@ -69,7 +69,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U6S1-noema-round3
 type_version: 9
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: Context pack for unit-06 segment 1 (B057-B058), job 2 round 3 (star 3 attempt) on PDF-SEG-CONTEXT v9, same canonical input as round 1 (segments bbac75a0); Noema side, queueR99
 source:
@@ -109,8 +109,19 @@ history:
 - 2026-12-16T03:41:54+00:00 CLAIMABLE->CLAIMED by noema-queueR99
 - 2026-12-16T03:44:48+00:00 CLAIMED->RUNNING
 - 2026-12-16T03:44:48+00:00 RUNNING->SUBMITTED output context_pack.md S1 B057-B058
+- 2026-12-16T04:07:40+00:00 SUBMITTED->IN_REVIEW by ravi
+- 2026-12-16T04:07:40+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T04:01:54+00:00'
 seal_output: context_pack.md S1 B057-B058
+review:
+  by: ravi
+  verdict: 'yes'
+  evidence: 'wake2251g cross-review job2 round3 v9 both sides (Ravi R3 DONE, Noema yes n-1971); same input verified blob-equal at cite commits 413df413 (Noema) and c761faff (Ravi): segments bbac75a0, transcript
+    63f7522f, standards 903f9070; D1 pdf_checks context PASS exit 0, D2 container note PASS exit 0 rerun verbatim; packs 12 claims each headers identical, claim-by-claim convergent (S1 B057/B058 P1/P2,
+    verbatim beats, B056 hinge/carry_in none, purpose composite, B060/B059.1 outside S1, T1/T2/V5/V7/V2); sample5 incl V1/V25: 1/5 not fully supported - Noema V1/V25 ''straight from the local origin'' present,
+    phrase absent from STANDARDS V1/V25 (Ravi R3 dropped it), owner Noema minor L4xI2=8 parked in _later, Ravi agrees minor <9 no bump, pass per review_method <=1/5; stamps claimed 2026-12-16T03:41:54Z
+    done 03:44:48Z own_minutes 2.9; star 3 of 5 (Hadi 23:00 graduation 5 stars), not graduation'
+  at: '2026-12-16T04:07:40+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

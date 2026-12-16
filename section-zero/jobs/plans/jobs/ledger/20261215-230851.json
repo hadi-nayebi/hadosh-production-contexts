@@ -1,0 +1,19 @@
+[
+ {
+  "job_id": "TLDR-2251g",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U6S1-noema-round3.md",
+   "job_types/_claims/locks/PDF-SEG-CONTEXT.review.v9.lock"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "job2 round3 PDF-SEG-CONTEXT Noema cross-review yes star3/5 D1/D2 exit0 V1V25 minor L4xI2=8 parked",
+  "enqueued_at": 1797394076.0722623
+ }
+]
