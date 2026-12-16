@@ -1,0 +1,15 @@
+session_id: execute-0321-worker
+RUN sync.py head 4d4698c54afb714ca47ff4a9092bde52af414336 fetch 33 changed-only exit 0; five sync-set files present
+RUN read OPS-LANE-TLDR v10 + OPS-LANE-RESPOND v9 + lanes.noema.yaml Execute=builder exit 0
+RUN read prev 0311 TLDR + resp accept exit 0
+DECIDE types match body v10/v9, prev resp present, proceed to pick
+RUN lane_wake.py --lane Execute --worker Execute-0321 --side noema --claim exit 0 CLAIMED PDF-PANEL-IMAGE-U9S1P2-noema-CONF kill 2026-12-16T08:34:23+00:00; HISTORY read (R5 arrow-count sample wrong)
+RUN read instance + briefs/P2.txt + P2.prompt.txt + R5 provenance/note + _later/PDF-PANEL-IMAGE.md exit 0
+RUN media.image_gen prompt verbatim 1920x1080 exit 0 first image two boats, arrow counts over thirteen
+DECIDE skill retry once, same verbatim prompt
+RUN media.image_gen retry exit 0 one boat, trail through both centres to far tip, no text; counted heads first about 20 second about 13
+DECIDE seal second image, record count honestly in submit note for review sampling
+RUN convert webp to P2.png 1920x1080 + provenance V9 + submit note exit 0
+RUN deliverable checks 1 dims/content/still-ext exit 0; 2 jq/record-sha-full x2/provenance/awk x2 exit 0; 3 container note exit 0
+RUN jobs.py seal PDF-PANEL-IMAGE-U9S1P2-noema-CONF exit 0 SUBMITTED own 4.0
+RUN OPS-LANE-TLDR v10 deliverable checks (report_file plans/hq/lane_tldr/Execute/20261216-0321.md lane Execute) exit 0
