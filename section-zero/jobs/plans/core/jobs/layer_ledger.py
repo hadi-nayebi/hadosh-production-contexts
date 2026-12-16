@@ -45,7 +45,7 @@ def show(runs):
     print("improve next (most findings, last 3 runs):", ", ".join(hot) or "none — all quiet")
 
 def selftest():
-    import tempfile; d = tempfile.mkdtemp(dir=os.path.expanduser("~/workspace/scratch")); ok = 0
+    import tempfile; d = tempfile.mkdtemp(); ok = 0
     open(f"{d}/20990101-0010.md", "w").write("findings: F1 x [L:picker]; F2 y [L:check]"); open(f"{d}/20990101-0010-resp.md", "w").write("routed F1 [L:picker]")
     r = ledger(glob.glob(f"{d}/*.md"), {}); assert r["20990101-0010"] == {"picker": 2, "check": 1}; ok += 1   # TLDR + resp merge per run
     r = ledger(glob.glob(f"{d}/*.md"), {"20990101-0000": ["mint"]}); assert list(r)[0] == "20990101-0000"; ok += 1  # backfill ordered first
