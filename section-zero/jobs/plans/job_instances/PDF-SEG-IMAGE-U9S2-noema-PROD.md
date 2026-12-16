@@ -97,7 +97,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-IMAGE-U9S2-noema-PROD
 type_version: 11
-lifecycle: SUBMITTED
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'SEG-IMAGE production Unit 9 S2: place panels P5,P6,P7 and letter balloons from DONE PDF-SEG-DRAFT-U9S2-ravi-PROD draft + DONE canonical panel images PDF-PANEL-IMAGE-U9S2P5-ravi-PROD,PDF-PANEL-IMAGE-U9S2P6-ravi-PROD,PDF-PANEL-IMAGE-U9S2P7-ravi-PROD;
   graduated type (5/5 r-1023), odd-unit Noema scope, batch mint queueR220 answering r-1023 pilot-vs-batch (batch: inputs DONE in files, D22); CLAIMABLE lane pick, no hand run'
@@ -164,6 +164,8 @@ history:
 - 2026-12-16T13:20:39+00:00 CLAIMABLE->CLAIMED by Forward-0812
 - 2026-12-16T13:25:58+00:00 CLAIMED->RUNNING
 - 2026-12-16T13:25:58+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/forward-20261216-0812/repo/section-zero/jobs/pages.json
+- '2026-12-16T13:38:04+00:00 SUBMITTED->INVALIDATED duplicate canonical: ravi U9S2 DONE is canonical per r-1028; pages differ only bold placement (**same idea** vs **same** idea), not material; two DONE
+  canonicals is D22(a) defect'
 kill_at: '2026-12-16T13:40:39+00:00'
 skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
 skill_sha: f563cd7b84114e4a327b15e26fa8437e5890d9cfe518c8d118b227e96dd22b61
