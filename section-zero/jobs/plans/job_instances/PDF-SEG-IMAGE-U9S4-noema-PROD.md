@@ -141,6 +141,19 @@ reviewer_writer: Ravi
 side: noema
 run_kind: production
 priority: 22
+pages_file: plans/job_instances/PDF-SEG-IMAGE-U9S4-noema-PROD/pages.json
+segment: S4
+panel_ids: '["P10", "P11"]'
+image_files: '["plans/job_instances/PDF-PANEL-IMAGE-U9S4P10-ravi-PROD/P10.png", "plans/job_instances/PDF-PANEL-IMAGE-U9S4P11-ravi-PROD/P11.png"]'
+provenance_files: '["plans/job_instances/PDF-PANEL-IMAGE-U9S4P10-ravi-PROD/P10.provenance.txt", "plans/job_instances/PDF-PANEL-IMAGE-U9S4P11-ravi-PROD/P11.provenance.txt"]'
+draft_file: plans/job_instances/PDF-SEG-DRAFT-U9S4-ravi-PROD/draft.json
+transcript: plans/context/units/unit-09/TRANSCRIPT_LOCKED.md
+transcript_sha: c0e021955a241ad5c656ccdcf1f85d74431e20f1
+panels_per_page: 4
+image_min_w: 1920
+image_min_h: 1080
+image_min_std: 12
+lead_inbox: inbox_noema
 history:
 - 2026-12-16T13:08:12+00:00 PLANNED->PENDING minted
 - 2026-12-16T13:08:19+00:00 PENDING->CLAIMABLE inputs ready

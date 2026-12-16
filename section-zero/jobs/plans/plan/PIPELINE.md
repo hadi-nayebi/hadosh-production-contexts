@@ -1,6 +1,6 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T13:14:51Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T13:17:14Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 253: CLAIMABLE 10, DONE 218, HELD 8, INVALIDATED 10, REJECTED 6, SUBMITTED 1. Claimable now 10 (noema/production 8, ravi/production 2); awaiting cross-review 1.
+Instances 260: CLAIMABLE 16, DONE 219, HELD 8, INVALIDATED 10, REJECTED 6, SUBMITTED 1. Claimable now 16 (noema/production 8, ravi/production 8); awaiting cross-review 1.
 
 ## TESTING (in star rounds, not graduated)
 
@@ -9,18 +9,24 @@ Instances 253: CLAIMABLE 10, DONE 218, HELD 8, INVALIDATED 10, REJECTED 6, SUBMI
 
 ## GRADUATED (production instances minted for this video)
 
-- PDF-PANEL-IMAGE v8 stars 5/5 | CLAIMABLE 7, DONE 46, REJECTED 2, SUBMITTED 1
+- PDF-PANEL-IMAGE v8 stars 5/5 | CLAIMABLE 6, DONE 47, REJECTED 2, SUBMITTED 1
   - PDF-PANEL-IMAGE-U11S2P6-noema-PROD CLAIMABLE held_on prompt fix landed upstream queueR221, awaiting reactivate
   - PDF-PANEL-IMAGE-U11S3P7-noema-PROD SUBMITTED
   - PDF-PANEL-IMAGE-U11S3P8-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U11S4P10-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U11S4P11-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U11S4P9-noema-PROD CLAIMABLE
-  - PDF-PANEL-IMAGE-U12S5P11-ravi-PROD CLAIMABLE held_on prompt fix landed upstream, awaiting reactivate
   - PDF-PANEL-IMAGE-U12S7P16-ravi-PROD CLAIMABLE
 - PDF-SEG-CONTEXT v12 stars 5/5 | DONE 44, INVALIDATED 2
 - PDF-SEG-DRAFT v15 stars 5/5 post-star versions [15] | DONE 45, INVALIDATED 1
-- PDF-SEG-IMAGE v11 stars 5/5 | CLAIMABLE 3
+- PDF-SEG-IMAGE v11 stars 5/5 | CLAIMABLE 10
+  - PDF-SEG-IMAGE-U10S2-ravi-PROD CLAIMABLE
+  - PDF-SEG-IMAGE-U12S1-ravi-PROD CLAIMABLE
+  - PDF-SEG-IMAGE-U12S2-ravi-PROD CLAIMABLE
+  - PDF-SEG-IMAGE-U12S4-ravi-PROD CLAIMABLE
+  - PDF-SEG-IMAGE-U12S6-ravi-PROD CLAIMABLE
+  - PDF-SEG-IMAGE-U8S2-ravi-PROD CLAIMABLE
+  - PDF-SEG-IMAGE-U8S3-ravi-PROD CLAIMABLE
   - PDF-SEG-IMAGE-U9S2-noema-PROD CLAIMABLE
   - PDF-SEG-IMAGE-U9S3-noema-PROD CLAIMABLE
   - PDF-SEG-IMAGE-U9S4-noema-PROD CLAIMABLE

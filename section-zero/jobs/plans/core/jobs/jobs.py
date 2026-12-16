@@ -286,6 +286,18 @@ def mint(tid, fill):
     tfm, body = read(type_path(tid))
     for k in ("objective", "source", "target_files"):
         if not fill.get(k): raise SystemExit(f"mint {tid}: '{k}' empty — no instance queues without source/target/objective")
+    # r-1025 (queueR223): declared instance_fill fields missing/null in the
+    # fill sealed CLAIMABLE (U9 SEG-IMAGE batch) and the lane worker cannot
+    # seal — checks substitute resolve values, steps read the fills. Every
+    # declared field must arrive top-level, non-null, non-empty-string
+    # ([] stays legal: target_paths). run_kind mints must name side, else
+    # picker fail-closed makes them pickable by neither team.
+    declared = tfm.get("instance_fill") or []
+    missing = [k for k in declared if k not in fill or fill[k] is None or (isinstance(fill[k], str) and not fill[k].strip())]
+    if missing:
+        raise SystemExit(f"mint {tid}: declared instance_fill missing/null/empty {missing} — refill from producer instances, never mint unsealable (r-1025)")
+    if fill.get("run_kind") and not str(fill.get("side") or "").strip():
+        raise SystemExit(f"mint {tid}: run_kind {fill.get('run_kind')!r} without side — side-less instance is pickable by neither team (r-1025)")
     # n-1951 (job-3 rerun): an empty sha pin and a full-path lead_inbox both
     # sealed at mint and only failed at seal; refuse both shapes here.
     for s in fill.get("source") or []:
@@ -647,6 +659,15 @@ def selftest():
     ok += expect_fail(mint, "T-FILL", {"objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "lead_inbox": "plans/hq/inbox_ravi"})  # n-1951 path lead_inbox refused
     ok += expect_fail(mint, "T-FILL", {"instance_id": "BADNOTE", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["plans/hq/inbox_ravi/BADNOTE-submit.md"], "deliverables": [{"kind": "hq_note", "path": "plans/hq/inbox_ravi/BADNOTE-submit.md", "check": "python3 plans/core/jobs/container_checks.py note plans/hq/ravi/BADNOTE-submit.md --instance BADNOTE --keys result"}]})  # queueR207 check/target inbox mismatch refused
     _gn = mint("T-FILL", {"instance_id": "GOODNOTE", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["plans/hq/inbox_ravi/GOODNOTE-submit.md"], "deliverables": [{"kind": "hq_note", "path": "plans/hq/inbox_ravi/GOODNOTE-submit.md", "check": "python3 plans/core/jobs/container_checks.py note plans/hq/inbox_ravi/GOODNOTE-submit.md --instance GOODNOTE --keys result"}]}); assert _gn == "GOODNOTE"; ok += 1  # queueR207 matching note path mints
+    write(os.path.join(TYPES, "json", "T-DECL.md"), {"type_id": "T-DECL", "version": 1, "kind": "atomic", "subgroup": "audio-line",
+          "default_lane": "context", "side_chats": ["context"], "estimated_minutes": 8,
+          "instance_fill": ["objective", "source", "target_files", "panel_ids", "lead_inbox"]}, "# body\n")
+    _decl = {"objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"]}
+    ok += expect_fail(mint, "T-DECL", dict(_decl, instance_id="DECLMISS"))  # r-1025 declared fills missing refused
+    ok += expect_fail(mint, "T-DECL", dict(_decl, instance_id="DECLNULL", panel_ids=None, lead_inbox="inbox_noema"))  # null refused
+    ok += expect_fail(mint, "T-DECL", dict(_decl, instance_id="DECLEMPTY", panel_ids='["P1"]', lead_inbox=""))  # empty refused
+    ok += expect_fail(mint, "T-DECL", dict(_decl, instance_id="DECLNOSIDE", panel_ids='["P1"]', lead_inbox="inbox_noema", run_kind="production"))  # run_kind w/o side refused
+    assert mint("T-DECL", dict(_decl, instance_id="DECLOK", panel_ids='["P1"]', lead_inbox="inbox_noema", run_kind="production", side="noema")) == "DECLOK"; ok += 1  # complete fill mints
     a = mint("T-FILL", {"instance_id": "A", "objective": "fill", "source": [{"path": os.path.join(d, "src", "t.md")}],
                         "target_files": ["u.json"], "target_paths": ["/beats/*/text"], "scope": {"unit": "u1", "beat": "B1"}})
     b = mint("T-FILL", {"instance_id": "B", "objective": "fill", "source": [{"path": os.path.join(d, "src", "t.md")}],
