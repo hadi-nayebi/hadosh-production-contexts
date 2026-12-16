@@ -69,7 +69,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U8S1-noema-R5
 type_version: 9
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'Job 2 round 5 (star 5/5 graduation attempt) on PDF-SEG-CONTEXT v9: context pack unit-08 S1 (B079.1-B079.2), canonical input Ravi DONE U8 segments 2656b868, vary-input ruling Hadi 23:28 (round
   4 was unit-07 S1); noema side, lane TLDR picks CLAIMABLE'
@@ -97,10 +97,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: noema-queueR127
+claimed_at: '2026-12-16T05:44:34+00:00'
+done_at: '2026-12-16T05:45:10+00:00'
+own_minutes: 0.6
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -109,7 +109,11 @@ priority: 20
 history:
 - 2026-12-16T05:41:13+00:00 PLANNED->PENDING minted
 - 2026-12-16T05:41:15+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T05:44:34+00:00 CLAIMABLE->CLAIMED by noema-queueR127
+- 2026-12-16T05:45:10+00:00 CLAIMED->RUNNING
+- 2026-12-16T05:45:10+00:00 RUNNING->SUBMITTED output context pack unit-08 S1 B079.1-B079.2 sealed
+kill_at: '2026-12-16T06:04:34+00:00'
+seal_output: context pack unit-08 S1 B079.1-B079.2 sealed
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
