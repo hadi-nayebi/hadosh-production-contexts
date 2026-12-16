@@ -1,6 +1,6 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T18:57:42Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T19:07:01Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 408: BLOCKED 2, CLAIMABLE 5, CLAIMED 5, DONE 362, HELD 10, INVALIDATED 17, REJECTED 6, SUBMITTED 1. Claimable now 5 (noema/test 4, ravi/test 1); awaiting cross-review 1.
+Instances 410: BLOCKED 2, CLAIMABLE 6, CLAIMED 5, DONE 363, HELD 10, INVALIDATED 17, REJECTED 6, SUBMITTED 1. Claimable now 6 (noema/test 5, ravi/test 1); awaiting cross-review 1.
 Catalog: 101 counted + 1 unlisted draft (TLDR-NOEMA); star denominator 505.
 
 TEST SLOTS OPEN: 0 (non-TLDR types in testing 4/3, Hadi 2026-12-16 12:19; TLDR/lane types 2, uncapped)
@@ -8,9 +8,10 @@ MINT-AHEAD THIN (<2 open test instances): PDF-ASSEMBLE 0, PDF-FRESH-CHECK 0
 
 ## TESTING (in star rounds, not graduated)
 
-- ASSET-PLAN v20 stars 0/5 | CLAIMABLE 2, CLAIMED 2, DONE 8
+- ASSET-PLAN v20 stars 0/5 | CLAIMABLE 3, CLAIMED 2, DONE 9
+  - ASSET-PLAN-U1-noema-R7 CLAIMABLE
+  - ASSET-PLAN-U1-ravi-R7 CLAIMED
   - ASSET-PLAN-U2-noema-R6 CLAIMABLE
-  - ASSET-PLAN-U2-ravi-R6 CLAIMED
   - ASSET-PLAN-U4-noema-R5 CLAIMABLE
   - ASSET-PLAN-U5-noema-R4 CLAIMED
 - OPS-LANE-RESPOND v10 stars 0/5 | no instances

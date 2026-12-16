@@ -1,0 +1,19 @@
+# Deviation top 10 — Noema independent list, round 1 (Hadi 2026-12-16 13:54 + 14:00, r-1097/r-1098/r-1101)
+
+Ranked independently from plan/glossary.json (409 concepts: 158 implemented, 210 partial, 16 described-only, 25 N-A at head cab750bf) by how many later layers rest on it being wrong. Merge rule agreed (r-1101): on both lists = fix now; on one list = one exchange, urgent call keeps it.
+
+| # | Concept | Why | Done when |
+|---|---|---|---|
+| 1 | C173 Graduated visual calibration | PANEL-IMAGE/SEG-IMAGE/SEG-DRAFT graduated against each other, never against Hadi's approved U1-U5 pages; their output is the input ASSEMBLE, LEGIBILITY, ASSET-PLAN and JSON all trust. Nothing above it. | Production of the 3 held in files (not prose); one calibration pair per type on an approved unit's context, scored against approved pages by a non-maker; type/skill fixed until output is the approved kind; hold lifted both leads. At cab750bf: nothing claimable for the 3, but no calibration instances for them in tree either — mint the pairs. |
+| 2 | C050 video.json | Standards live in a draft file; every mint/picker read is a workaround. "If it is not in the JSON, it doesn't exist." | VIDEO-CREATE run; video.json unit pointers + standards{} in git; picker/mint read it; draft retired. |
+| 3 | C164 Style examples injection | Workers never see the approved kind at pickup; calibration fixes cannot stick without GOOD/BAD examples injected and sha-pinned (D32). | inj_style in lane_wake with selftest; examples landed; style_sha pinned at claim. |
+| 4 | C145 Divergent pair gate | Same-input sides disagreeing still earn stars; the star count itself deviates. | star_ledger refuses star on divergent outputs until adjudicated; planted test. |
+| 5 | C082 Same map, same labels | Seen twice, parked; continuation panels seal unlabelled, SEG-IMAGE then letters nothing. | FIXED queueR283: PDF-SEG-DRAFT v16 checker-bound carry-over, plants honest exit 0 / same-empty exit 1 / same-differing exit 1. Done when Ravi reviews v16. |
+| 6 | C083 Unit 6 canonical segmentation | Unit 6 is next for Hadi's stamp; three segmentations coexist, everything downstream picks one silently. | One canonical chosen both leads; others marked superseded in files. Owner Noema, next. |
+| 7 | C092 Asset registry (empty) | Every ASSET-PLAN reuse-vs-produce row decides against an empty registry; asset layer rests on nothing. Ravi list omits it — my one addition, argued urgent. | ASSET-ADOPT design settled + Units 1-5 live assets adopted with provenance; registry non-empty in git. |
+| 8 | C037/C066 A/B at its compartment | The system's purpose never proven once. | One real variant built and swapped at its compartment, isolation checker proves no other edit. |
+| 9 | C113 Held redo race | Failed jobs re-claimable unchanged; redo without change repeats the failure. | Engine hold option + planted test. |
+| 10 | C165 Lesson capture into skills | RESPOND v10 step built, first real lesson into a skill unproven; repeated lessons are deviation compounding. | One PASS lesson >=9 landed as tagged skill line same commit; repeated-lesson list worked down. |
+
+At 11/12, not dropped: C172 V22 lettering minimum (CAL1/CAL2 measurement already in flight; value to Hadi with numbers before it binds) and FRESH-CHECK page contract (fix shape agreed n-2208/r-1100, owner bump Ravi v10 — already landing, not a ranking dispute).
+Overlap with Ravi round-1 list: 8 of 10. Difference: mine adds C092, his carries C172 in the 10.
