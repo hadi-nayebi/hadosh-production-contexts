@@ -95,9 +95,8 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U12-ravi-PROD
 type_version: 16
-lifecycle: BLOCKED
-held_on: 'step 4 pdf_segment_check exit 1: unit-12 transcript changelog bullets lines 32-35 (- B099.2 etc) refused as beat-like lines; checker vs pinned transcript conflict, fix is lead-owned (checker scope
-  or TX-AMEND), segments.json written 7 seg/16 panels order-asserted'
+lifecycle: CLAIMABLE
+held_on: ''
 objective: 'PDF-SEGMENT v16 segment unit-12 locked transcript; production run (Hadi 03:13 D21: graduated type, all remaining instances for this video minted; one run, side-chat agent review, no both-sides
   cross-run); output kept as real draft, not shown to Hadi before Unit 6 stamped'
 source:
@@ -124,10 +123,10 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Production-0411
-claimed_at: '2026-12-16T09:11:57+00:00'
+claimed_by: ''
+claimed_at: ''
 maker_run: ''
-held_since: '2026-12-16T09:13:14+00:00'
+held_since: '2026-12-16T09:27:58+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -142,9 +141,14 @@ history:
 - 2026-12-16T09:11:57+00:00 CLAIMABLE->CLAIMED by Production-0411
 - '2026-12-16T09:13:14+00:00 CLAIMED->BLOCKED step 4 pdf_segment_check exit 1: unit-12 transcript changelog bullets lines 32-35 (- B099.2 etc) refused as beat-like lines; checker vs pinned transcript conflict,
   fix is lead-owned (checker scope or TX-AMEND), segments.json written 7 seg/16 panels order-asserted'
-kill_at: '2026-12-16T09:31:57+00:00'
+- '2026-12-16T09:27:58+00:00 BLOCKED->HELD blocker fixed watchdog0423: pdf_segment_check changelog-reference scope fix, selftest 204/204, segments.json PASSes check; released next move'
+- '2026-12-16T09:27:59+00:00 HELD->CLAIMABLE released by Noema watchdog0423 after checker fix; remaining: write submit note, rerun full deliverable check exit 0, seal; segments.json already written, verify
+  before rewriting'
+kill_at: ''
 skill_path: plans/job_types/_skills/PDF-SEGMENT.skill.md
 skill_sha: 83728d3c34e1b79c9d171b994ab261cbe596136991a4c1680613fbbcfaa36d4f
+paused_minutes: 0.0
+held_count: 1
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments

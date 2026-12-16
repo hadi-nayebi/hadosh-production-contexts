@@ -1,6 +1,6 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T09:24:46Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T09:29:19Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 102: BLOCKED 2, CLAIMABLE 9, DONE 63, ESCALATED 5, HELD 10, INVALIDATED 5, REJECTED 3, SUBMITTED 5. Claimable now 9 (noema/production 1, noema/test 1, ravi/production 4, ravi/test 3); awaiting cross-review 5.
+Instances 102: CLAIMABLE 10, DONE 63, ESCALATED 5, HELD 10, INVALIDATED 5, REJECTED 3, SUBMITTED 6. Claimable now 10 (noema/production 1, ravi/production 6, ravi/test 3); awaiting cross-review 6.
 
 ## TESTING (in star rounds, not graduated)
 
@@ -27,9 +27,11 @@ Instances 102: BLOCKED 2, CLAIMABLE 9, DONE 63, ESCALATED 5, HELD 10, INVALIDATE
   - PDF-SEG-DRAFT-U9S3-ravi-PROD ESCALATED held_on PDF-SEG-CONTEXT-U9S3-ravi-PROD,plans/job_instances/PDF-SEG-CONTEXT-U9S3-ravi-PROD/context_pack.md
   - PDF-SEG-DRAFT-U9S4-ravi-PROD ESCALATED held_on PDF-SEG-CONTEXT-U9S4-ravi-PROD,plans/job_instances/PDF-SEG-CONTEXT-U9S4-ravi-PROD/context_pack.md
   - PDF-SEG-DRAFT-U9S5-ravi-PROD ESCALATED held_on PDF-SEG-CONTEXT-U9S5-ravi-PROD,plans/job_instances/PDF-SEG-CONTEXT-U9S5-ravi-PROD/context_pack.md
-- PDF-SEGMENT v16 stars 5/5 | BLOCKED 2, CLAIMABLE 2, DONE 4, REJECTED 2, SUBMITTED 1
+- PDF-SEGMENT v16 stars 5/5 | CLAIMABLE 4, DONE 4, REJECTED 2, SUBMITTED 1
   - PDF-SEGMENT-U10-noema-PROD SUBMITTED
+  - PDF-SEGMENT-U12-ravi-PROD CLAIMABLE
   - PDF-SEGMENT-U13-ravi-PROD CLAIMABLE
+  - PDF-SEGMENT-U14-ravi-PROD CLAIMABLE
   - PDF-SEGMENT-U7-ravi-PROD-R-R CLAIMABLE
 
 ## NEXT-TO-TEST (95 catalog types, no instance yet; upstream group first, rank inside a group by instances graduation unlocks — set at mint planning)

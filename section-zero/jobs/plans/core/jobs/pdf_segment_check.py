@@ -100,19 +100,34 @@ def norm(b):
 
 
 UNPARSED = []
+# watchdog0423: locked transcripts carry version-changelog sections after the
+# beat table ("## v4 \u2192 v5 changes", bullets like "- B099.2 objective fix: ...").
+# Those bullets REFERENCE defined beats; refusing them blocked PDF-SEGMENT
+# production for unit-12/13/14. A beat-like line is a changelog reference only
+# when BOTH hold: it sits under a version-changes heading AND its first beat
+# id is already defined above. Either alone still refuses, so a hidden new
+# beat (r9/r10 plants) cannot hide in a changelog or as a known-id bullet.
+CHANGELOG_HEADING = re.compile(r"^#{1,6}\s+.*(?:\bv\d+\s*(?:\u2192|->|\u2013|-)\s*v\d+\b|\bchange ?log\b)", re.I)
+HEADING = re.compile(r"^#{1,6}\s+")
+CAND_ID = re.compile(r"[Bb]\d{3}(?:\.\d+)?[a-z]?")
 
 
 def transcript_beats(path):
     """ordered [(beat_id, text)] from lines that start with a beat id or table rows whose first cell is a beat id.
-    A line that looks like a beat line but does not parse is recorded in UNPARSED (refused by check)."""
-    out = []; UNPARSED.clear()
+    A line that looks like a beat line but does not parse is recorded in UNPARSED (refused by check),
+    except a changelog reference: under a version-changes heading, naming an already-defined beat."""
+    out = []; UNPARSED.clear(); in_changelog = False
     for n, line in enumerate(open(path, encoding="utf-8", errors="replace"), 1):
         line = line.rstrip("\n")
         m = BEAT_LINE.match(line) or BEAT_ROW.match(line)
         if m:
             out.append((norm(m.group(1)), m.group(2).strip()))
         elif BEAT_CAND.match(line):
-            UNPARSED.append(f"line {n}: {line[:40]!r}")
+            cid = CAND_ID.search(line)
+            if not (in_changelog and cid and norm(cid.group(0)).upper() in {b for b, _ in out}):
+                UNPARSED.append(f"line {n}: {line[:40]!r}")
+        if HEADING.match(line):
+            in_changelog = bool(CHANGELOG_HEADING.match(line))
     return out
 
 
@@ -774,6 +789,20 @@ def selftest():
     assert not agree and any("only A cuts" in x for x in lines), lines; n += 1
     lines, agree = compare(pa, j("cmp-e.json", good))  # same cut, no reason on B
     assert not agree, lines; n += 1
+    # watchdog0423 changelog-reference plants: defined-beat bullets under a
+    # version-changes heading pass; unknown id there, known id outside a
+    # changelog, and a later non-changelog section all still refuse.
+    txbase = "B001  Hello there.\nB002  World is big.\nB003  More words\nB004  end of it.\n"
+    txok = j("wd0423-ok.md", txbase + "## v1 \u2192 v2 changes\n- B002 objective fix: wording.\n- B003\u2013B004 replace v1 split.\n")
+    assert check(j("wd0423-ok.json", good), txok, st) == [], check(j("wd0423-ok.json", good), txok, st); n += 1
+    bad("wd0423-unknown.json", good, "do not parse",
+        txp=j("wd0423-unknown.md", txbase + "## v1 \u2192 v2 changes\n- B005  Hidden beat.\n"))
+    bad("wd0423-outside.json", good, "do not parse",
+        txp=j("wd0423-outside.md", txbase + "- B002  Shadow narration.\n"))
+    bad("wd0423-reset.json", good, "do not parse",
+        txp=j("wd0423-reset.md", txbase + "## v1 \u2192 v2 changes\n- B002 objective fix: wording.\n## Decisions\n- B003  Shadow narration.\n"))
+    bad("wd0423-before.json", good, "do not parse",
+        txp=j("wd0423-before.md", "## v1 \u2192 v2 changes\n- B002 objective fix: wording.\n" + txbase))
     print(f"pdf_segment_check selftest PASS {n}/{n}")
 
 
