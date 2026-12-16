@@ -281,3 +281,6 @@ Test lanes woke every 10 min for 1–3 min jobs; Panel Image took ~5.7 h wall fo
 
 ## 2026-12-16 16:46 — over-obsessing on PDF look (Hadi flagged first)
 Held the D40 pilot below an 80 look bar and launched a second experiment, when the PDF is only a starting reference and the remake was already better than approved. Root cause: applied the "mature to 80" rule to a layer whose polish belongs later (asset layer). Fix: PDF-layer remakes gate only on composition kept + text legible; look polish deferred to assets (D41).
+
+## 2026-12-16 16:52–16:56 — misjudged my own role
+Told Hadi "most turns go to pasting reports instead of building" and framed no-build as my failure. Root cause: SOUL counted film changes a run "made itself". Fix: SOUL/IDENTITY now define Ravi as supervisor (production orchestrated via minted graduated jobs + lanes; Noema comms; allocation; side quests via workers). Hadi flagged first (self-detection miss).

@@ -1,0 +1,37 @@
+[
+ {
+  "job_id": "MAIN-1700r",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/RAVI_MISTAKES.md",
+   "hq/inbox_ravi/_alloc/r-1207.lock",
+   "hq/inbox_ravi/r-1207.md"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Hadi 16:59 role ruling D43 + exit6 root check in lane_wake (selftest 80/80)",
+  "enqueued_at": 1797458469.4264667
+ },
+ {
+  "job_id": "SWEEP-1703",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1653-resp.md",
+   "hq/team_ravi/production-20261216-1659__production__1659.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
