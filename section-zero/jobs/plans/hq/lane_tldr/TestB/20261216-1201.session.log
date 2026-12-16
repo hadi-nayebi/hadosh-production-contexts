@@ -1,0 +1,52 @@
+session_id: testb-20261216-1201-48bbcca3
+12:01:50 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+12:01:50 step 1 EXIT 0 read OPS-LANE-TLDR type
+12:01:52 step 2 RUN git fetch + ls previous TestB TLDR/resp
+12:01:54 step 2 EXIT 0 fetch done, previous files listed
+12:01:58 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1201 --side ravi --claim
+12:02:08 step 3 EXIT 0 lane_wake claim result in scratch/testb-1201-wake.txt
+12:02:12 step 4 RUN read history files + instance + type deliverables
+12:02:12 step 4 EXIT 0 history files read to scratch
+12:02:14 step 5 RUN sed instance front matter + type deliverables grep
+12:02:14 step 5 EXIT 0 instance read
+12:02:19 step 6 RUN inspect segments/pages + find assemble tooling
+12:02:19 step 6 EXIT 1 inputs inspected
+12:02:26 step 7 RUN find prior assemble outputs/scripts
+12:02:41 step 8 RUN sha256sum source files vs pins
+12:02:41 step 8 EXIT 0 source shas printed
+12:02:47 step 9 RUN grep pdf_checks assembled/scene-lines/panel-map
+12:02:47 step 9 EXIT 0 pdf_checks structure
+12:02:55 DECIDE killed step7 grep -R (slow, not needed); checking libs directly
+12:02:55 step 7 EXIT 143 grep killed by worker
+12:02:55 step 10 RUN ls prior assemble dirs; python libs
+12:02:55 step 10 EXIT 0 libs/prior checked
+12:03:00 step 11 RUN parse score_source_json fill and hash variants
+12:03:00 step 11 EXIT 0 score pin parsed
+12:03:04 step 12 RUN compare U10 pin form vs U8
+12:03:04 step 12 EXIT 0 pin forms compared
+12:03:10 step 13 RUN python3 plans/core/jobs/jobs.py --help
+12:03:10 step 13 EXIT 0 jobs help
+12:03:12 step 14 RUN jobs.py seal --help; jobs.py state --help
+12:03:13 step 14 EXIT 0 seal/state help
+12:03:17 step 15 RUN grep BLOCKED handling in jobs.py
+12:03:17 step 15 EXIT 0 blocked transitions
+12:03:25 step 16 RUN panel image sizes + lettering extract
+12:03:25 step 16 EXIT 0 panels inspected
+12:03:35 step 17 RUN pdftotext prior U10 pdf page1-2
+12:03:35 step 17 EXIT 0 prior pdf text sampled
+12:03:44 step 18 RUN write+run scratch assemble script (matplotlib)
+12:03:54 step 18 EXIT 0 pdf assembled
+12:04:04 step 19 RUN write record.txt + submit note, emit panel_map
+12:04:04 step 19 EXIT 0 record/note/map emitted
+12:04:08 step 20 RUN all 7 deliverable checks from instance fm
+12:04:09 step 20 EXIT 0 deliverable checks run
+12:04:13 step 21 RUN pdftotext page1 + pdftoppm pages 1-2
+12:04:13 step 21 EXIT 0 page1 text + renders
+12:04:25 step 22 RUN jobs.py state BLOCKED with held_on note; date
+12:04:25 step 22 EXIT 0 instance BLOCKED
+12:04:28 step 23 RUN count session log lines
+12:04:28 step 23 EXIT 0 counts printed
+12:04:42 step 24 RUN write TLDR file 20261216-1201.md
+12:04:42 step 24 EXIT 0 TLDR written
+12:04:42 step 25 RUN jobcommit TLDR-B1201 instance+TLDR+log
+12:04:45 step 25 EXIT 0 jobcommit queued TLDR-B1201

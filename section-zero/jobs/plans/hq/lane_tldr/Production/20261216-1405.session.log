@@ -1,0 +1,16 @@
+session_id: prod-20261216-1405-1797447926
+14:05:31 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit:$?
+14:05:33 step 1 EXIT 0 remove the file manually to continue.
+14:05:40 step 2 RUN ls -t plans/hq/lane_tldr/Production/ | head -20; ls -l ~/workspace/section-zero/repo/.git/shallow.lock 2>/dev/null; pgrep -af 'git fetch|git.*sz-jobs' | head
+14:05:40 step 2 EXIT 0 259929 /bin/sh -c ls -t plans/hq/lane_tldr/Production/ | head -20; ls -l ~/workspace/section-zero/repo/.git/shallow.lock 2>/dev/null; pgrep -af 'git fetch|git.*sz-jobs' | head
+14:05:51 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format='%h %ci %s' FETCH_HEAD
+14:05:54 step 3 EXIT 0 17a8315f8 2026-12-16 19:04:53 +0000 batch 14:04:50: 6 jobs (+1143 -6 lines, 16 files)
+14:06:00 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1405 --side ravi --run-kind production --claim
+14:06:28 step 4 EXIT 4 NONE claimable. Every candidate was skipped (see SKIPPED). Review instead (non-maker): ['ASSET-PLAN-U1-ravi-R7', 'ASSET-PLAN-U2-ravi-R6', 'PDF-LEGIBILITY-U1-ravi-CAL1', 'PDF-LEGIBI
+14:07:05 DECIDE fetch shallow.lock at step 1 was transient (concurrent git); retry step 3 succeeded at 17a8315f8, no finding
+14:07:05 step 5 RUN write TLDR plans/hq/lane_tldr/Production/20261216-1405.md
+14:07:05 step 5 EXIT 0 TLDR written picked none exit 4
+14:07:15 step 6 RUN python3 ~/workspace/scratch/prod1405_check.py
+14:07:16 step 6 EXIT 0 CHECK: python3 -c 'import re,sys; t=open("plans/hq/lane_tldr/Production/20261216-1405.md").read(); L=t.splitlines(); g=lambda p ...
+14:07:21 step 7 RUN python3 plans/context/jobcommit.py TLDR-P1405 "Production 1405 picked none" --files plans/hq/lane_tldr/Production/20261216-1405.md plans/hq/lane_tldr/Production/20261216-1405.session.log --author ravi
+14:07:22 step 7 EXIT 0 2026-12-16 14:07:22 QUEUED TLDR-P1405 catalog/done (rowless): Production 1405 picked none (2 files, depth 27)

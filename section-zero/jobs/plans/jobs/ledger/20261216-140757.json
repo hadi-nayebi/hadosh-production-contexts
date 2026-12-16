@@ -1,0 +1,189 @@
+[
+ {
+  "job_id": "TLDR-1132",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1132-resp.session.log",
+   "hq/lane_tldr/Context/20261216-1132.session.log",
+   "jobs/ctx/TLDR-1132.md"
+  ],
+  "deletes": [],
+  "lines_added": 50,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: PDF-ASSEMBLE-U10-ravi-R4 assembled unit-10.pdf Context 1132"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 1132 accept",
+  "enqueued_at": 1797439127.8042805
+ },
+ {
+  "job_id": "TLDR-1135a",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "stamp 6 U13 panels DONE, reactivate P6 seal-race, HQ comma repair",
+  "enqueued_at": 1797439313.4106214
+ },
+ {
+  "job_id": "TLDR-B1201",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1201.session.log",
+   "jobs/ctx/TLDR-B1201.md"
+  ],
+  "deletes": [],
+  "lines_added": 66,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 1201 PDF-ASSEMBLE-U8-ravi-R5 BLOCKED score pin mint defect",
+  "enqueued_at": 1797440685.5023391
+ },
+ {
+  "job_id": "TLDR-B1216",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1216.session.log",
+   "jobs/ctx/TLDR-B1216.md"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 1216 PDF-ASSEMBLE-U8-ravi-R5 submitted",
+  "enqueued_at": 1797441533.63692
+ },
+ {
+  "job_id": "TLDR-B1325",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1325.session.log",
+   "jobs/ctx/TLDR-B1325.md"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 1325 PDF-ASSEMBLE-U13-ravi-R6 submitted",
+  "enqueued_at": 1797445793.124299
+ },
+ {
+  "job_id": "TLDR-1347b",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/TLDR-1347b.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "land PDF-ASSEMBLE-U13-ravi-R6 outputs split seal fix pdf record panel_map 8/8 checks",
+  "enqueued_at": 1797447021.3317733
+ },
+ {
+  "job_id": "TLDR-1404",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1401-resp.md",
+   "hq/lane_tldr/TestB/20261216-1401-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1401 idle",
+  "enqueued_at": 1797448020.3938613
+ },
+ {
+  "job_id": "TLDR-1405",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1405-resp.md",
+   "hq/lane_tldr/Context/20261216-1405-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1405 picked none",
+  "enqueued_at": 1797448025.999366
+ },
+ {
+  "job_id": "MAIN-1408s",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/_alloc/r-1104.lock",
+   "hq/inbox_ravi/r-1104.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "share Hadi 14:06 wrong-way question; D35 proposal",
+  "enqueued_at": 1797448036.433455
+ },
+ {
+  "job_id": "TLDR-P1405",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1405.md",
+   "hq/lane_tldr/Production/20261216-1405.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1405 picked none",
+  "enqueued_at": 1797448042.795944
+ },
+ {
+  "job_id": "SWEEP-1407",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261216-1404__testb__1404.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

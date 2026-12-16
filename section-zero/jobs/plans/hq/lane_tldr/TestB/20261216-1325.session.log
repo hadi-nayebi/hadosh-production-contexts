@@ -1,0 +1,23 @@
+session_id: testb-20261216-1325-e5e9b59b
+13:25:51 step 0 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md + ls lane dir + cat 1322 TLDR/resp
+13:25:51 step 0 EXIT 0 OPS-LANE-TLDR v11 read; previous 1322 resp present
+13:26:00 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+13:25:57 step 1 EXIT 0 fresh fetch muse/sz-jobs
+13:26:05 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1325 --side ravi --claim
+13:26:35 step 2 EXIT 0 claimed PDF-ASSEMBLE-U13-ravi-R6 PDF-ASSEMBLE@v12 kill 18:46:33Z
+13:27:00 step 3 RUN cat instance + history files listed by lane_wake
+13:27:30 step 3 EXIT 0 history files read; R5 both passed 7/7, font divergence is R6 pin; segments S1-S8 no scene_id so scene=id; 17 panel images present
+DECIDE assemble with matplotlib DejaVu Sans (R5 route), score verbatim from pin, never rerun pdfscore; captions lettering with ** stripped
+13:28:30 step 4 RUN python3 ~/workspace/scratch/assemble_u13_r6.py
+13:29:30 step 4 EXIT 0 PDF 6 pages DejaVuSans only (pdf.fonttype 42, ellipsis preserved); page1+panel page visually checked
+13:29:40 step 5 RUN write record.txt + submit note; pdf_checks panel-map --emit
+13:30:00 step 5 EXIT 0 record+submit written, panel_map --emit PASS
+13:30:10 step 6 RUN deliverable checks verbatim from instance front matter (8 checks)
+13:29:09 step 6 EXIT 0 checks 8/8 exit 0
+13:29:20 step 7 RUN python3 plans/core/jobs/jobs.py seal PDF-ASSEMBLE-U13-ravi-R6 --output plans/job_instances/PDF-ASSEMBLE-U13-ravi-R6/unit-13.pdf
+13:29:14 step 7 EXIT 0 seal SUBMITTED own_minutes 2.7
+13:29:30 step 8 RUN write TLDR 20261216-1325.md + OPS-LANE-TLDR v11 deliverable checks
+DECIDE findings F1 picker WARN + F2 mint panel_map pre-create absent; both routed in actions, neither blocks seal (checks 8/8)
+13:30:30 step 8 EXIT 0 TLDR written; OPS-LANE-TLDR deliverable checks 2/2 exit 0 (yaml split failed on embedded ---, reran via json decode)
+13:30:40 step 9 RUN python3 plans/context/jobcommit.py TLDR-B1325 "TestB 1325 PDF-ASSEMBLE-U13-ravi-R6 submitted" --files plans/job_instances/PDF-ASSEMBLE-U13-ravi-R6.md plans/job_instances/PDF-ASSEMBLE-U13-ravi-R6/unit-13.pdf plans/job_instances/PDF-ASSEMBLE-U13-ravi-R6/record.txt plans/job_instances/PDF-ASSEMBLE-U13-ravi-R6/panel_map.json plans/hq/inbox_ravi/PDF-ASSEMBLE-U13-ravi-R6-submit.md plans/hq/lane_tldr/TestB/20261216-1325.md plans/hq/lane_tldr/TestB/20261216-1325.session.log --author ravi
+13:30:50 step 9 EXIT 0 jobcommit TLDR-B1325 queued

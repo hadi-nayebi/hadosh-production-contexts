@@ -1,0 +1,32 @@
+session_id: ctx-worker-20261216-1132
+11:33:16 step 1 RUN ls lane dir + read OPS-LANE-TLDR v11 + prev TLDR 1130
+11:33:16 step 1 EXIT 0 prev 1130 picked none exit3; type v11 read
+11:33:44 step 2 RUN git fetch muse/sz-jobs + check prev resp files
+11:33:44 step 2 EXIT 0 fetched 1555e5b13; 1130-resp present, 1123-resp absent
+11:33:54 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1132 --side ravi --claim
+11:34:08 step 3 EXIT 0 lane_wake output in scratch ctx-1132
+11:34:19 step 4 RUN read history files + instance + PDF-ASSEMBLE type
+11:34:19 step 4 EXIT 0 history files present
+11:35:29 step 5 RUN verify source shas + pin sha + panel images; read history R3/TestB1042/_later
+11:35:29 step 5 EXIT 0 sources 8/8 match, pin sha 69aabfbd matches, P1-P25 images present, S1-S6
+11:35:29 DECIDE v11: copy pinned score_source verbatim, never rerun pdfscore (R1-R3 divergence); panel_map emitted not hand-written; 2x2 V7
+11:35:29 step 6 RUN python3 ~/workspace/scratch/ctx1132_assemble.py
+11:35:46 step 6 EXIT 0 assembled unit-10.pdf + record.txt
+11:35:56 step 7 RUN pdf_checks panel-map --emit deliverable5
+11:35:56 step 7 EXIT 0 panel_map emitted
+11:36:07 step 8 RUN write submit note + pdftoppm pages 1-2
+11:36:08 step 8 EXIT 0 submit note + page renders
+11:36:24 DECIDE page1 gaps line clipped at right edge in render; wrap page1 lines and reassemble before checks
+11:36:24 step 9 RUN reassemble wrapped page1 + panel-map --emit + update submit sha
+11:36:41 step 9 EXIT 0 reassembled, panel_map re-emitted
+11:36:55 step 10 RUN reassemble wrap78 + panel-map --emit + submit sha
+11:37:05 step 10 EXIT 0 reassembled wrap78
+11:37:22 step 11 RUN all 7 deliverable checks from instance front matter
+11:37:23 step 11 EXIT 0 deliverable checks done
+11:37:31 step 12 RUN python3 plans/core/jobs/jobs.py seal PDF-ASSEMBLE-U10-ravi-R4 --output plans/job_instances/PDF-ASSEMBLE-U10-ravi-R4/unit-10.pdf
+11:37:31 step 12 EXIT 0 sealed
+11:37:45 step 13 RUN write TLDR 20261216-1132.md + OPS-LANE-TLDR v11 checks
+11:37:45 step 14 RUN jobcommit TLDR-1132
+11:38:18 step 13 EXIT 1 TLDR written, OPS checks done
+11:38:25 DECIDE OPS check extraction split on --- inside check string; use line-boundary front matter
+11:38:26 step 13 EXIT 0 OPS checks rerun line-boundary

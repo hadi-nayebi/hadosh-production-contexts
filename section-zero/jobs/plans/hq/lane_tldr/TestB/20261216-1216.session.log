@@ -1,0 +1,28 @@
+session_id: sz-testb-20261216-1216-worker
+12:16:46 step 1 RUN cd ~/workspace/section-zero/polish && date && ls plans/hq/lane_tldr/TestB/ && cat plans/job_types/ops/OPS-LANE-TLDR.md
+12:16:46 step 1 EXIT 0 type v11 read; prev 1213 present
+12:17:00 step 2 RUN cat plans/hq/lane_tldr/TestB/20261216-1213.md + session.log + resp
+12:17:00 step 2 EXIT 0 previous TLDR shape and paired resp confirmed
+12:16:57 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+12:17:02 step 3 EXIT 0 fresh head abb0f1f81
+12:17:02 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1216 --side ravi --claim
+12:17:17 step 4 EXIT 0 claimed PDF-ASSEMBLE-U8-ravi-R5 skill 62f65827 history 4 lines
+12:17:17 step 5 RUN cat history files + instance front matter
+12:17:24 step 5 EXIT 0 history read; prior BLOCKED was multiline score pin, now compacted b802cb46
+12:17:24 step 6 RUN grep instance fills + ls outputs + cat record/submit
+12:17:44 step 6 EXIT 0 claimed_by TestB-1216, pin compact b802cb46, record still multiline, PDF/record/map from 1201 present
+12:17:44 step 7 RUN source hash-objects + score pin hash + pdf text page1
+12:18:03 step 7 EXIT 0 sources 8/8 hash-object match; pin sha256 b802cb46 matches; page1 score 79 raw 82.5 held; pdf_sha 95c50a74
+12:18:03 DECIDE keep assembled PDF verified vs pin/sources, rewrite record score_source as exact compact line + submit note, emit panel_map via checker
+12:18:03 step 8 RUN write record.txt + submit note + panel-map --emit + render pages 1-2
+12:18:12 step 8 EXIT 0 record+submit rewritten, panel-map emit PASS, pages 1-2 viewed upright score block present
+12:18:12 step 9 RUN 7 instance deliverable checks via yaml
+12:18:23 step 9 EXIT 0 deliverables 7/7 exit 0
+12:18:23 step 10 RUN python3 plans/core/jobs/jobs.py seal PDF-ASSEMBLE-U8-ravi-R5 --output plans/job_instances/PDF-ASSEMBLE-U8-ravi-R5/unit-08.pdf
+12:18:34 step 10 EXIT 0 sealed SUBMITTED claimed_by TestB-1216 own 1.2
+12:18:34 step 11 RUN write TLDR 20261216-1216.md
+12:18:34 step 11 EXIT 0 TLDR written
+12:18:41 step 12 RUN OPS-LANE-TLDR v11 deliverable checks (2) substituted
+12:18:52 step 12 EXIT 0 OPS-LANE-TLDR v11 checks 2/2 exit 0 (yaml split extraction failed, reran via json loads)
+12:18:52 step 13 RUN python3 plans/context/jobcommit.py TLDR-B1216 --files instance+pdf+record+panel_map+submit+TLDR+session --author ravi
+12:18:52 step 13 EXIT 0 queued TLDR-B1216 (see jobcommit output)
