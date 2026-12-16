@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U6S2P5-ravi-PROD
+result: P5.png 1920x1080 generated verbatim from P5.prompt.txt; viewed: slot machine dials landed left, three glowing axes gold/teal/purple fan from one origin, small boats of many kinds sliding along axes and grouping pointing similar directions, dark void, single scene, no readable text/balloons/collage seam; prompt_sha 978d44f5d294646c194ee1ccc4a5078888098681c37dd8cf3335d40cc3bc51c8 image_sha f8c59c73fda88a51d3c4382a6f1b75d7fbb0db3e3008a19459d4b9ca519e5264

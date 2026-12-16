@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U6S2P5-ravi-PROD
 type_version: 8
-lifecycle: CLAIMED
+lifecycle: DONE
 held_on: ''
 objective: PANEL-IMAGE production panel P5 image for Unit 6 S2 from DONE PDF-SEG-DRAFT-U6S2-ravi-PROD draft; graduated type, even-unit Ravi scope, Unit 6 is next Hadi gate; mint-ahead tldr0829 (ravi claimable
   0, lanes starved); CLAIMABLE for lane pick, not a star round, no hand run
@@ -110,8 +110,8 @@ redo_of: ''
 deadline: ''
 claimed_by: Context-0832
 claimed_at: '2026-12-16T13:33:29+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T13:34:54+00:00'
+own_minutes: 1.4
 attempts: 0
 writer: Ravi
 reviewer_writer: Ravi
@@ -132,9 +132,21 @@ history:
 - 2026-12-16T13:32:20+00:00 PLANNED->PENDING minted
 - 2026-12-16T13:32:27+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T13:33:29+00:00 CLAIMABLE->CLAIMED by Context-0832
+- 2026-12-16T13:34:54+00:00 CLAIMED->RUNNING
+- 2026-12-16T13:34:54+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U6S2P5-ravi-PROD/P5.png
+- 2026-12-16T13:37:32+00:00 SUBMITTED->IN_REVIEW by Production-agent
+- 2026-12-16T13:37:32+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T13:43:29+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U6S2P5-ravi-PROD/P5.png
+reviewed_at: '2026-12-16T13:37:32+00:00'
+review_wait_minutes: 2.6
+review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: backlog review
+  at: '2026-12-16T13:37:32+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start

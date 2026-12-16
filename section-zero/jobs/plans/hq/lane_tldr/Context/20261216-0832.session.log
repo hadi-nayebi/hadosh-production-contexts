@@ -1,0 +1,29 @@
+session_id: ctx-worker-20261216-0832-42585-1797427978
+08:32:58 step 0 DECIDE stamp=20261216-0832 worker=Context-0832 session=ctx-worker-20261216-0832-42585-1797427978; read OPS-LANE-TLDR v11 + prior 0830 TLDR/log + plans AGENTS files before log creation
+08:33:05 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+08:33:06 step 1 EXIT 0 fresh git fetch muse/sz-jobs
+08:33:06 step 2 RUN ls plans/hq/lane_tldr/Context/ | tail -8; ls plans/hq/lane_tldr/Context/20261216-0826-resp.md plans/hq/lane_tldr/Context/20261216-0830.md
+08:33:06 step 2 EXIT 0 prev 0830 TLDR present, 0826 resp paired, 0830 resp not yet (one wake lag)
+08:33:16 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0832 --side ravi --claim
+08:33:29 step 3 EXIT 0 lane_wake claim (output in scratch/ctx0832_wake.txt)
+08:33:34 step 4 RUN cat plans/job_instances/PDF-PANEL-IMAGE-U6S2P5-ravi-PROD.md plans/job_instances/PDF-SEG-DRAFT-U6S2-ravi-PROD/briefs/P5.txt plans/job_instances/PDF-SEG-DRAFT-U6S2-ravi-PROD/briefs/P5.prompt.txt
+08:33:34 step 4 EXIT 0 instance+brief+prompt read
+08:33:40 step 5 RUN head -c 1200 each HISTORY file listed by lane_wake
+08:33:40 step 5 EXIT 0 history files read (heads)
+08:33:51 step 6 RUN media.image_gen prompt=verbatim P5.prompt.txt size=1920x1080
+08:34:23 step 6 EXIT 0 image generated 1920x1080 webp; viewed: slot machine left, 3 glowing axes gold/teal/purple from one origin, boats grouping along axes, dark void, single scene, no readable text/collage seam
+08:34:23 step 7 RUN python3 plans/core/jobs/jobs.py --help; python3 plans/core/jobs/jobs.py seal --help
+08:34:23 step 7 EXIT 0 jobs.py help read
+08:34:31 step 8 RUN convert webp to plans/job_instances/PDF-PANEL-IMAGE-U6S2P5-ravi-PROD/P5.png; write provenance+submit; sha256 prompt+image
+08:34:33 step 8 EXIT 0 P5.png+provenance+submit written prompt_sha=978d44f5d294646c194ee1ccc4a5078888098681c37dd8cf3335d40cc3bc51c8 image_sha=f8c59c73fda88a51d3c4382a6f1b75d7fbb0db3e3008a19459d4b9ca519e5264
+08:34:44 step 9 RUN deliverable checks: dims+content+still-ext, provenance composite, note
+08:34:48 step 9 EXIT 0 checks dims/content/ext/prov/note all exit 0 (5/5)
+08:34:54 step 10 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U6S2P5-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U6S2P5-ravi-PROD/P5.png
+08:34:54 step 10 EXIT 0 seal
+08:35:07 step 11 DECIDE image meets brief single scene 3 axes boats grouped no text; seal SUBMITTED; TLDR STANDARD checks 5/5
+08:35:07 step 11 RUN write plans/hq/lane_tldr/Context/20261216-0832.md
+08:35:07 step 11 EXIT 0 TLDR written
+08:35:18 step 12 RUN grep -c bound lines in TLDR; grep lifecycle/claimed_by instance
+08:35:18 step 12 EXIT 0 bound lines once each, SUBMITTED Context-0832
+08:35:18 step 13 RUN python3 plans/context/jobcommit.py TLDR-0832 "Context 0832 PDF-PANEL-IMAGE-U6S2P5 SUBMITTED" --files plans/job_instances/PDF-PANEL-IMAGE-U6S2P5-ravi-PROD.md plans/job_instances/PDF-PANEL-IMAGE-U6S2P5-ravi-PROD/P5.png plans/job_instances/PDF-PANEL-IMAGE-U6S2P5-ravi-PROD/P5.provenance.txt plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U6S2P5-ravi-PROD-submit.md plans/hq/lane_tldr/Context/20261216-0832.md plans/hq/lane_tldr/Context/20261216-0832.session.log --author ravi
+08:35:20 step 13 EXIT 0 jobcommit TLDR-0832 queued
