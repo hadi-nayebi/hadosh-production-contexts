@@ -8096,6 +8096,7 @@
 {"id": "exec-lane-20261216-0555-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 0555 accept idle; backlog 0452-0537 landed; resp plans/hq/lane_tldr/Execute/20261216-0555-resp.md", "at": "2026-12-16 06:02 EST"},
 {"id": "exec-lane-20261216-0604-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 0604 accept idle empty queue; resp plans/hq/lane_tldr/Execute/20261216-0604-resp.md", "at": "2026-12-16 06:10 EST"},
 {"id": "exec-lane-20261216-0610-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 0610 accept idle; resp plans/hq/lane_tldr/Execute/20261216-0610-resp.md", "at": "2026-12-16 06:14 EST"},
-{"id": "exec-lane-20261216-0613-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 0613 accept idle; resp plans/hq/lane_tldr/Execute/20261216-0613-resp.md", "at": "2026-12-16 06:17 EST"}
+{"id": "exec-lane-20261216-0613-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 0613 accept idle; resp plans/hq/lane_tldr/Execute/20261216-0613-resp.md", "at": "2026-12-16 06:17 EST"},
+{"id": "fwd-lane-20261216-0612-resp", "lane": "Forward", "tldr": "20261216-0612", "decision": "accept", "flow": "none", "findings_routed": "mint gap to leads", "resp": "plans/hq/lane_tldr/Forward/20261216-0612-resp.md", "at": "2026-12-16 06:18 EST"}
 ]
 }
