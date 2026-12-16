@@ -1,0 +1,109 @@
+[
+ {
+  "job_id": "TLDR-1758s",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1247.lock",
+   "hq/inbox_ravi/r-1247.md"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 17:42 closed r-1247",
+  "enqueued_at": 1797461488.2023504
+ },
+ {
+  "job_id": "TLDR-P1750",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1750.md",
+   "hq/lane_tldr/Production/20261216-1750.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1750 picked none exit4",
+  "enqueued_at": 1797461498.5186431
+ },
+ {
+  "job_id": "TLDR-1747",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/ASSET-ADOPT-U4-ravi-T2-submit.md",
+   "hq/lane_tldr/Context/20261216-1747.md",
+   "hq/lane_tldr/Context/20261216-1747.session.log",
+   "hq/lane_tldr/TestB/20261216-1746-resp.md",
+   "hq/lane_tldr/TestB/20261216-1746-resp.session.log",
+   "job_instances/ASSET-ADOPT-U4-ravi-T2.md",
+   "jobs/ctx/TLDR-1747.md"
+  ],
+  "deletes": [],
+  "lines_added": 97,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: ASSET-ADOPT-U4-ravi-T2 BLOCKED diff_scope entries/1 vs may_create id"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 1746 blocked",
+  "enqueued_at": 1797461499.8166249
+ },
+ {
+  "job_id": "TLDR-1757m",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "jobcommit rule-15 mirror: refuse PIPELINE.md with !=1 '# PIPELINE' header via batch_gate.pipeline_errs (6 plants; Noema n-2250)",
+  "enqueued_at": 1797461511.122879
+ },
+ {
+  "job_id": "TLDR-1749r",
+  "author": "ravi",
+  "files": [
+   "core/jobs/hourly_rates.py",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 97,
+  "lines_removed": 22,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C417 rates: claimed_by worker-side + gap stamp record in hourly_rates.py",
+  "enqueued_at": 1797461534.0241435
+ },
+ {
+  "job_id": "SWEEP-1753",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1748-resp.md",
+   "hq/team_ravi/production-20261216-1750__production__1750.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

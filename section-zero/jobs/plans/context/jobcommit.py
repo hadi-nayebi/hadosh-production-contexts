@@ -1179,9 +1179,24 @@ def inbox_batch_gate_errors(rels, existing=None, local_rels=None, contents=None)
     existing: PRE-prefixed remote paths (None = pusher remote_map);
     local_rels: plans/-relative inbox paths on disk (None = scan L);
     contents: {plans/-relative resp path: text} for tests (None = read L)."""
+    # RULE-15 MIRROR (TLDR-1757m, Noema n-2250): batch_gate.pipeline_errs
+    # refuses a PIPELINE.md carrying != 1 '# PIPELINE' header (spliced
+    # generations); Ravi's route never ran it. Content from contents (tests)
+    # else the local file; absent content = unproven refusal inside pipeline_errs.
+    pipe_errs = []
+    if 'plan/PIPELINE.md' in rels:
+        _bg = _batch_gate_module()
+        if contents is not None:
+            _pc = ({PRE + 'plan/PIPELINE.md': contents['plan/PIPELINE.md']}
+                   if 'plan/PIPELINE.md' in contents else {})
+        else:
+            try: _pc = {PRE + 'plan/PIPELINE.md': open(os.path.join(L, 'plan/PIPELINE.md'), errors='ignore').read()}
+            except OSError: _pc = {}
+        pipe_errs = [e.replace(PRE, 'plans/') for e in
+                     _bg.pipeline_errs([PRE + 'plan/PIPELINE.md'], _pc)]
     if not any(_INBOX_GATE_RX.match(r) or _LANE_RESP_GATE_RX.match(r)
                or r == 'hq/HQ.json' for r in rels):
-        return []
+        return pipe_errs
     bg = _batch_gate_module()
     manifest = [PRE + r for r in rels]
     if existing is None:
@@ -1243,7 +1258,7 @@ def inbox_batch_gate_errors(rels, existing=None, local_rels=None, contents=None)
             if not (paired_landed and 'already exists' in e):
                 keep.append(e)
         errs = keep
-    return [e.replace(PRE, 'plans/') for e in errs]
+    return pipe_errs + [e.replace(PRE, 'plans/') for e in errs]
 
 
 def test_inbox_batch_gate():
@@ -1285,6 +1300,19 @@ def test_inbox_batch_gate():
         inbox_batch_gate_errors(['hq/HQ.json'], set(), [], {}))
     case('non-inbox set untouched',
          inbox_batch_gate_errors(['context/jobcommit.py'], set(), []) == [])
+    _p1 = '# PIPELINE\n\nTESTING\n'
+    case('rule15: single-header PIPELINE ok', inbox_batch_gate_errors(
+        ['plan/PIPELINE.md'], set(), [], {'plan/PIPELINE.md': _p1}) == [])
+    case('rule15: spliced 3-header PIPELINE refused', inbox_batch_gate_errors(
+        ['plan/PIPELINE.md'], set(), [], {'plan/PIPELINE.md': _p1 * 3}))
+    case('rule15: zero-header PIPELINE refused', inbox_batch_gate_errors(
+        ['plan/PIPELINE.md'], set(), [], {'plan/PIPELINE.md': 'TESTING\n'}))
+    case('rule15: no content unproven refused', inbox_batch_gate_errors(
+        ['plan/PIPELINE.md'], set(), [], {}))
+    case('rule15: spliced PIPELINE refused beside a clean note pair', inbox_batch_gate_errors(
+        [note, lock, 'plan/PIPELINE.md'], set(), [], {'plan/PIPELINE.md': _p1 * 2}))
+    case('rule15: real local PIPELINE.md passes', inbox_batch_gate_errors(
+        ['plan/PIPELINE.md'], set(), []) == [])
     case('non-numeric note exempt',
          inbox_batch_gate_errors(['hq/inbox_ravi/r-git-123.md'], set(), []) == [])
     resp = 'hq/lane_tldr/Context/20261216-9999-resp.md'

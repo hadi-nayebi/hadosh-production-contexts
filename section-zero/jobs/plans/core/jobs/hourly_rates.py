@@ -15,7 +15,7 @@ A rate without its window and denominator is decoration: both are printed.
 usage: hourly_rates.py [--minutes 60] [--now ISO] [--out plan/HOURLY_RATES.md]
        hourly_rates.py --selftest
 """
-import os, re, sys, glob, argparse, datetime as dt
+import os, re, sys, glob, json, argparse, datetime as dt
 from collections import Counter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -28,6 +28,35 @@ def bucket(run_kind):
     return {"production": "production", "test": "graduation",
             "adopted": "adopted"}.get(run_kind, "unknown")
 
+# claimed_by -> worker side (n-2265 counter: instance side != worker side).
+# Lane names from job_types/lanes/lanes.{ravi,noema}.yaml; Reviews/Learning
+# exist on both sides, so those claimers stay "ambiguous", never guessed.
+WORKER_SIDE = {"context": "ravi", "testb": "ravi", "teamwork": "ravi",
+               "production": "ravi", "execute": "noema", "forward": "noema",
+               "reviews": "ambiguous", "learning": "ambiguous"}
+def worker_side(claimed_by):
+    c = (claimed_by or "").strip().strip("'\"").lower()
+    if not c: return "unknown"
+    head = re.split(r"[-_ ]", c)[0]
+    if head in ("ravi", "noema"): return head
+    return WORKER_SIDE.get(head, "unknown")
+
+def gap_stamps(plans, start, end):
+    """Gap/side-quest stamp records: hq/gap_stamps.jsonl, one JSON line per
+    landed unit {ts, stream, unit, sha, minutes[, side]}, appended in the
+    unit's own commit (r-1246). Absent file -> None (UNINSTRUMENTED)."""
+    f = os.path.join(plans, "hq", "gap_stamps.jsonl")
+    if not os.path.exists(f): return None
+    out = []
+    for line in open(f, errors="replace"):
+        line = line.strip()
+        if not line: continue
+        try:
+            r = json.loads(line); t = dt.datetime.fromisoformat(r["ts"])
+        except (ValueError, KeyError): continue
+        if start <= t <= end: out.append(r)
+    return out
+
 def parse_instance(txt):
     side = FIELD(txt, "side").split()[0] if FIELD(txt, "side") else "?"
     ev = []
@@ -35,11 +64,12 @@ def parse_instance(txt):
         try: ev.append((dt.datetime.fromisoformat(ts), b))
         except ValueError: continue
     return dict(type=FIELD(txt, "type_id"), side=side,
+                worker=worker_side(FIELD(txt, "claimed_by")),
                 bucket=bucket(FIELD(txt, "run_kind")),
                 lifecycle=FIELD(txt, "lifecycle"), events=ev)
 
 def collect(plans, start, end):
-    counts, depth, types = Counter(), Counter(), Counter()
+    counts, depth, types, wcounts, cross = Counter(), Counter(), Counter(), Counter(), Counter()
     for f in glob.glob(os.path.join(plans, "job_instances", "*.md")):
         r = parse_instance(open(f, errors="replace").read())
         if r["lifecycle"] in ("CLAIMABLE", "CLAIMED"):
@@ -47,8 +77,11 @@ def collect(plans, start, end):
         for t, b in r["events"]:
             if start <= t <= end and b in EVENTS:
                 counts[(r["bucket"], r["side"], b)] += 1
+                wcounts[(r["bucket"], r["worker"], b)] += 1
+                if b == "CLAIMED" and r["worker"] in ("ravi", "noema") and r["worker"] != r["side"]:
+                    cross[(r["bucket"], r["side"], r["worker"])] += 1
                 if b == "DONE": types[(r["bucket"], r["type"])] += 1
-    return counts, depth, types
+    return counts, depth, types, wcounts, cross
 
 def lane_wakes(plans, start, end):
     """Proxy only: timestamped lane TLDR files (ET filenames) in window."""
@@ -64,7 +97,8 @@ def lane_wakes(plans, start, end):
 
 def render(plans, minutes, now):
     end, start = now, now - dt.timedelta(minutes=minutes)
-    counts, depth, types = collect(plans, start, end)
+    counts, depth, types, wcounts, cross = collect(plans, start, end)
+    stamps = gap_stamps(plans, start, end)
     wakes = lane_wakes(plans, start, end)
     L = [f"# HOURLY RATES — generated {now:%Y-%m-%dT%H:%M:%SZ} by core/jobs/hourly_rates.py; do not hand-edit",
          "", f"Window: last {minutes} min ({start:%H:%M}–{end:%H:%M} UTC). Source: job_instances history stamps.",
@@ -84,10 +118,28 @@ def render(plans, minutes, now):
                  f"{sum(depth[(b,s,'CLAIMED')] for s in ('noema','ravi','pool'))} |")
     done_types = sorted(((n, b, t) for (b, t), n in types.items()), reverse=True)
     L += ["", "DONE by type in window: " + (", ".join(f"{t} ({b}) {n}" for n, b, t in done_types) or "none"),
-          "", "GAP / SIDE-QUEST: UNINSTRUMENTED — gap units land as notes/checker commits, not instances,",
-          "so no stamp exists to count; any number here would be invented. Fix: gap streams stamp a",
-          "one-line record (stream, unit, landed sha, minutes) the same commit as the unit.",
-          "Proxy (lane TLDR files in window, NOT gap units): " +
+          "", "By worker side (claimed_by, n-2265: instance side != worker side;",
+          "claimed_by is the last claimer, Reviews/Learning claimers are ambiguous):",
+          "| bucket | worker side | claimed | submitted | done | rejected |",
+          "|---|---|---:|---:|---:|---:|"]
+    for b in ("production", "graduation", "adopted", "unknown"):
+        for w in ("ravi", "noema", "ambiguous", "unknown"):
+            row = [wcounts[(b, w, e)] for e in EVENTS]
+            if any(row):
+                L.append(f"| {b} | {w} | " + " | ".join(map(str, row)) + " |")
+    L.append("Cross-side claims in window (instance side -> worker side): " +
+             (", ".join(f"{b} {s}->{w} {n}" for (b, s, w), n in sorted(cross.items())) or "none"))
+    if stamps is None:
+        L += ["", "GAP / SIDE-QUEST: UNINSTRUMENTED — no hq/gap_stamps.jsonl yet; gap units land as",
+              "notes/checker commits, not instances, so no stamp exists to count and any number",
+              "here would be invented. Fix (r-1246): each gap stream appends one JSON line",
+              "{ts, stream, unit, sha, minutes} to hq/gap_stamps.jsonl in the unit's own commit."]
+    else:
+        mins = sum(float(r.get("minutes") or 0) for r in stamps)
+        L += ["", f"GAP / SIDE-QUEST (hq/gap_stamps.jsonl): {len(stamps)} units, {mins:g} worker-min in window"]
+        L += [f"- {r.get('stream','?')} {r.get('unit','?')} {str(r.get('sha','?'))[:9]} {r.get('minutes','?')}m"
+              for r in stamps]
+    L += ["Proxy (lane TLDR files in window, NOT gap units): " +
           (", ".join(f"{k[0]} {k[1]} {v}" for k, v in sorted(wakes.items())) or "none"),
           "", "Reading: claimed = started in window; done = cross-reviewed in window (work may predate it).",
           "Production claimable 0 with coverage complete/held is not starvation; graduation claimable",
@@ -100,25 +152,38 @@ def selftest():
     try:
         os.makedirs(os.path.join(d, "job_instances")); os.makedirs(os.path.join(d, "hq", "lane_tldr", "Execute"))
         now = dt.datetime(2026, 12, 16, 22, 45, tzinfo=dt.timezone.utc)
-        def inst(name, kind, side, life, hist):
+        def inst(name, kind, side, life, hist, claimed_by=""):
             open(os.path.join(d, "job_instances", name), "w").write(
-                f"---\ntype_id: T-{name}\nrun_kind: {kind}\nside: {side}\nlifecycle: {life}\nhistory:\n{hist}---\n")
+                f"---\ntype_id: T-{name}\nrun_kind: {kind}\nside: {side}\nclaimed_by: {claimed_by}\nlifecycle: {life}\nhistory:\n{hist}---\n")
         inst("a.md", "production", "ravi", "DONE",
-             "- 2026-12-16T22:10:00+00:00 CLAIMABLE->CLAIMED x\n- 2026-12-16T22:30:00+00:00 SUBMITTED->DONE x\n")
+             "- 2026-12-16T22:10:00+00:00 CLAIMABLE->CLAIMED x\n- 2026-12-16T22:30:00+00:00 SUBMITTED->DONE x\n",
+             claimed_by="Context-2210")
         inst("b.md", "test", "noema", "CLAIMABLE",
              "- 2026-12-16T20:00:00+00:00 SUBMITTED->DONE old, outside window\n")
         inst("c.md", "adopted", "ravi", "DONE",
              "- 2026-12-16T22:40:00+00:00 SUBMITTED->DONE x\n")
         inst("d.md", "banana", "noema", "CLAIMED",
              "- 2026-12-16T22:41:00+00:00 CLAIMABLE->CLAIMED x\n")
+        inst("e.md", "test", "noema", "CLAIMED",
+             "- 2026-12-16T22:20:00+00:00 CLAIMABLE->CLAIMED x\n", claimed_by="Ravi-leg-1737")
         open(os.path.join(d, "hq", "lane_tldr", "Execute", "20261216-1730.md"), "w").write("x")
         s = render(d, 60, now)
         assert "| production | ravi | 1 | 0 | 1 | 0 | 0 | 0 |" in s, s
-        assert "| graduation | noema | 0 | 0 | 0 | 0 | 1 | 0 |" in s, s  # old DONE excluded
+        assert "| graduation | noema | 1 | 0 | 0 | 0 | 1 | 1 |" in s, s  # old DONE excluded; claim is plant e
         assert "| adopted | ravi | 0 | 0 | 1 | 0 | 0 | 0 |" in s, s     # never merged into production
         assert "| unknown | noema | 1 | 0 | 0 | 0 | 0 | 1 |" in s, s    # banana kind named, not dropped
         assert "UNINSTRUMENTED" in s and "Execute wake 1" in s, s
-        print("hourly_rates selftest 5/5 PASS")
+        assert "| production | ravi | 1 | 0 | 1 | 0 |" in s, s        # worker side from claimed_by
+        assert "graduation noema->ravi 1" in s, s                      # cross-side claim named
+        assert worker_side("Execute-1655") == "noema" and worker_side("Reviews-1") == "ambiguous"
+        assert worker_side("") == "unknown" and worker_side("noema-queueR99") == "noema"
+        open(os.path.join(d, "hq", "gap_stamps.jsonl"), "w").write(
+            '{"ts":"2026-12-16T22:15:00+00:00","stream":"objquest1","unit":"splice","sha":"abc1234567","minutes":12}\n'
+            '{"ts":"2026-12-16T20:00:00+00:00","stream":"old","unit":"x","sha":"def","minutes":99}\n')
+        s2 = render(d, 60, now)
+        assert "1 units, 12 worker-min" in s2 and "objquest1 splice abc123456 12m" in s2, s2
+        assert "UNINSTRUMENTED" not in s2, s2
+        print("hourly_rates selftest 9/9 PASS")
     finally:
         shutil.rmtree(d)
 

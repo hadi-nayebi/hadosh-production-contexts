@@ -1,0 +1,15 @@
+session_id: prod-worker-20261216-1750-a1
+17:50:22 step 1 RUN head plans/job_types/ops/OPS-LANE-TLDR.md
+17:50:22 step 1 EXIT 0 OPS-LANE-TLDR v11 read
+17:50:30 step 2 RUN ls plans/hq/lane_tldr/Production/ ; git fetch origin muse/sz-jobs
+17:50:33 step 2 EXIT 0 prev 1748 picked none no resp yet (one wake), FETCH_HEAD db2cc91e9258
+17:50:40 step 3 RUN cat 20261216-1748.md and 1744-resp.md
+17:50:40 step 3 EXIT 0 prev starvation repeat
+DECIDE previous resp missing only one wake, claim allowed
+17:50:42 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1750 --side ravi --run-kind production --claim
+17:51:30 step 4 EXIT 4 NONE claimable unlocked 3 all skipped side/test
+DECIDE exit 4 per body MINIMAL picked none stop
+17:51:30 step 5 RUN write TLDR 20261216-1750.md
+17:51:30 step 5 EXIT 0 TLDR written
+17:51:36 step 6 RUN python3 plans/context/jobcommit.py TLDR-P1750 "Production 1750 picked none exit4" --files plans/hq/lane_tldr/Production/20261216-1750.md plans/hq/lane_tldr/Production/20261216-1750.session.log --author ravi
+17:51:56 step 6 EXIT 0 QUEUED TLDR-P1750 depth 2

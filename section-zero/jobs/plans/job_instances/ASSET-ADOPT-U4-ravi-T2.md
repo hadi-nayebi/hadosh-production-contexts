@@ -88,8 +88,8 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U4-ravi-T2
 type_version: 4
-lifecycle: CLAIMED
-held_on: ''
+lifecycle: BLOCKED
+held_on: diff_scope-entries-1-vs-may_create-id
 objective: 'ASSET-ADOPT v4 TEST round T2 per-side registry (r-1230/n-2251/n-2262 accept): adopt plans/context/units/unit-04-APPROVED-v7.pdf into TEST registry plans/context/assets/registry-test-ravi.json
   as ADOPT-U4-APPROVED-PDF; same pins both sides, Noema mints mirror into registry-test-noema.json; test entries never merge into canonical registry.json; CLAIMABLE lane pick, no hand run; sprint 1742'
 source:
@@ -122,7 +122,7 @@ deadline: ''
 claimed_by: Context-1747
 claimed_at: '2026-12-16T22:48:49+00:00'
 maker_run: ''
-held_since: ''
+held_since: '2026-12-16T22:50:49+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -147,6 +147,7 @@ history:
 - 2026-12-16T22:46:58+00:00 PLANNED->PENDING minted
 - 2026-12-16T22:47:56+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T22:48:49+00:00 CLAIMABLE->CLAIMED by Context-1747
+- 2026-12-16T22:50:49+00:00 CLAIMED->BLOCKED diff_scope-entries-1-vs-may_create-id
 kill_at: '2026-12-16T22:58:49+00:00'
 ---
 
