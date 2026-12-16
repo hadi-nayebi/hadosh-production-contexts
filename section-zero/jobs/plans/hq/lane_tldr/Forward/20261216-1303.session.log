@@ -1,0 +1,7 @@
+session_id: fwd1303-0bbe1d5be9f8
+RUN sync_read.py via gh_push call/R exit 0 head fb1932424669886a2acccc7c84b99ef82af8a811 tree 29378 truncated False
+RUN grep version OPS-LANE-TLDR v11 OPS-LANE-RESPOND v9 lanes Forward builder max_claimed 1 exit 0
+DECIDE 1257-resp absent >1 wake (1302,1303) and 1302-resp absent: MINIMAL claim nothing per v11 do_not_pick_when
+BLOCKED pick: missing resp stop plus unresolved execution-risk blocker from 1257/1302; picker/repo code not run
+SKIP claim/run/seal: nothing picked
+RUN shape check + commit + readback (see commit script output)
