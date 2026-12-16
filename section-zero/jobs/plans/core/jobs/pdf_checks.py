@@ -382,6 +382,8 @@ def context(path, unit, segment, index, prev_segment=None, root=".", standards_i
             pass
         else:
             errs.append(f"non-claim prose line refused: {l.strip()[:80]}")
+    if not re.fullmatch(r"unit-\d{2}", unit or ""): errs.append(f"scope unit {unit!r} not canonical unit-NN")
+    if not re.fullmatch(r"unit-\d{2}", hdr.get("unit") or ""): errs.append(f"header unit {hdr.get('unit')!r} not canonical unit-NN")
     if hdr.get("unit") != unit: errs.append(f"header unit {hdr.get('unit')!r} != scope unit {unit!r}")
     if hdr.get("segment") != segment: errs.append(f"header segment {hdr.get('segment')!r} != scope segment {segment!r}")
     if hdr.get("segment_index") != str(index): errs.append(f"header segment_index {hdr.get('segment_index')!r} != {index}")
@@ -580,18 +582,20 @@ def selftest():
     def pack(name, body, crlf=False):
         p = os.path.join(d, name)
         open(p, "wb").write(body.replace("\n", "\r\n" if crlf else "\n").encode()); return p
-    good_pack = pack("pack.md", f"unit: u1\nsegment: seg-2\nsegment_index: 2\ncarry_in: u1/seg-1 state\n- claim one cite: src.md @{gsha}\n")
-    assert context(good_pack, "u1", "seg-2", 2, "seg-1", g) == []; ok += 1
-    assert context(pack("packc.md", f"unit: u1\nsegment: seg-1\nsegment_index: 1\ncarry_in: none\n- c cite: src.md @{gsha}\n", crlf=True), "u1", "seg-1", 1, None, g) == []; ok += 1
-    assert any("does not resolve" in e for e in context(pack("fake.md", "unit: u1\nsegment: seg-2\nsegment_index: 2\ncarry_in: u1/seg-7 wrong\n- c cite: NOPE_2099.md @deadbeefcafe\n"), "u1", "seg-2", 2, "seg-1", g)); ok += 1
-    assert any("uncited" in e for e in context(pack("unc.md", "unit: u1\nsegment: seg-1\nsegment_index: 1\ncarry_in: \n- invented claim\n- another\n"), "u1", "seg-1", 1, None, g)); ok += 1
-    assert any("!= scope segment" in e for e in context(good_pack, "u1", "seg-9", 2, "seg-1", g)); ok += 1
-    assert any("carry_in" in e for e in context(pack("ci.md", f"unit: u1\nsegment: seg-2\nsegment_index: 2\ncarry_in: none\n- c cite: src.md @{gsha}\n"), "u1", "seg-2", 2, "seg-1", g)); ok += 1
-    assert any("prose" in e for e in context(pack("prose.md", f"unit: u1\nsegment: seg-2\nsegment_index: 2\ncarry_in: u1/seg-1 state\n- c cite: src.md @{gsha}\ninvented uncited paragraph\n"), "u1", "seg-2", 2, "seg-1", g)); ok += 1
-    assert any("exact" in e for e in context(pack("sub.md", f"unit: u1\nsegment: seg-2\nsegment_index: 2\ncarry_in: u10/seg-10 state\n- c cite: src.md @{gsha}\n"), "u1", "seg-2", 2, "seg-1", g)); ok += 1
-    assert any("standards" in e for e in context(pack("std.md", f"unit: u1\nsegment: seg-2\nsegment_index: 2\nstandards: X9 Z9\ncarry_in: u1/seg-1 state\n- c cite: src.md @{gsha}\n"), "u1", "seg-2", 2, "seg-1", g, "T1,T2,V5,V7")); ok += 1
-    assert context(pack("stdok.md", f"unit: u1\nsegment: seg-2\nsegment_index: 2\nstandards: T1 T2 V5 V7\ncarry_in: u1/seg-1 state\n- c cite: src.md @{gsha}\n"), "u1", "seg-2", 2, "seg-1", g, "T1,T2,V5,V7") == []; ok += 1
-    assert any("duplicate header" in e for e in context(pack("dup.md", f"unit: u1\nunit: u9\nsegment: seg-2\nsegment_index: 2\ncarry_in: u1/seg-1 state\n- c cite: src.md @{gsha}\n"), "u1", "seg-2", 2, "seg-1", g)); ok += 1
+    good_pack = pack("pack.md", f"unit: unit-01\nsegment: seg-2\nsegment_index: 2\ncarry_in: unit-01/seg-1 state\n- claim one cite: src.md @{gsha}\n")
+    assert context(good_pack, "unit-01", "seg-2", 2, "seg-1", g) == []; ok += 1
+    assert context(pack("packc.md", f"unit: unit-01\nsegment: seg-1\nsegment_index: 1\ncarry_in: none\n- c cite: src.md @{gsha}\n", crlf=True), "unit-01", "seg-1", 1, None, g) == []; ok += 1
+    assert any("does not resolve" in e for e in context(pack("fake.md", "unit: unit-01\nsegment: seg-2\nsegment_index: 2\ncarry_in: unit-01/seg-7 wrong\n- c cite: NOPE_2099.md @deadbeefcafe\n"), "unit-01", "seg-2", 2, "seg-1", g)); ok += 1
+    assert any("uncited" in e for e in context(pack("unc.md", "unit: unit-01\nsegment: seg-1\nsegment_index: 1\ncarry_in: \n- invented claim\n- another\n"), "unit-01", "seg-1", 1, None, g)); ok += 1
+    assert any("!= scope segment" in e for e in context(good_pack, "unit-01", "seg-9", 2, "seg-1", g)); ok += 1
+    assert any("carry_in" in e for e in context(pack("ci.md", f"unit: unit-01\nsegment: seg-2\nsegment_index: 2\ncarry_in: none\n- c cite: src.md @{gsha}\n"), "unit-01", "seg-2", 2, "seg-1", g)); ok += 1
+    assert any("prose" in e for e in context(pack("prose.md", f"unit: unit-01\nsegment: seg-2\nsegment_index: 2\ncarry_in: unit-01/seg-1 state\n- c cite: src.md @{gsha}\ninvented uncited paragraph\n"), "unit-01", "seg-2", 2, "seg-1", g)); ok += 1
+    assert any("exact" in e for e in context(pack("sub.md", f"unit: unit-01\nsegment: seg-2\nsegment_index: 2\ncarry_in: unit-10/seg-10 state\n- c cite: src.md @{gsha}\n"), "unit-01", "seg-2", 2, "seg-1", g)); ok += 1
+    assert any("standards" in e for e in context(pack("std.md", f"unit: unit-01\nsegment: seg-2\nsegment_index: 2\nstandards: X9 Z9\ncarry_in: unit-01/seg-1 state\n- c cite: src.md @{gsha}\n"), "unit-01", "seg-2", 2, "seg-1", g, "T1,T2,V5,V7")); ok += 1
+    assert context(pack("stdok.md", f"unit: unit-01\nsegment: seg-2\nsegment_index: 2\nstandards: T1 T2 V5 V7\ncarry_in: unit-01/seg-1 state\n- c cite: src.md @{gsha}\n"), "unit-01", "seg-2", 2, "seg-1", g, "T1,T2,V5,V7") == []; ok += 1
+    for bad in ("U6", "unit-6", "unit-006"):
+        assert any("canonical" in e for e in context(pack(f"bad{bad}.md", f"unit: {bad}\nsegment: seg-1\nsegment_index: 1\ncarry_in: none\n- c cite: src.md @{gsha}\n"), bad, "seg-1", 1, None, g)); ok += 1
+    assert any("duplicate header" in e for e in context(pack("dup.md", f"unit: unit-01\nunit: unit-09\nsegment: seg-2\nsegment_index: 2\ncarry_in: unit-01/seg-1 state\n- c cite: src.md @{gsha}\n"), "unit-01", "seg-2", 2, "seg-1", g)); ok += 1
     tx2 = os.path.join(d, "tx2.md"); open(tx2, "w").write("The purple door opens slowly today.")
     assert verbatim(j("vd.json", {"panels": [{"balloons": ["purple door opens"]}]}), tx2) == []; ok += 1
     assert any("not verbatim" in e for e in verbatim(j("vi.json", {"panels": [{"balloons": ["purple elephant dances"]}]}), tx2)); ok += 1

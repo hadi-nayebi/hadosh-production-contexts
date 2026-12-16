@@ -11,3 +11,5 @@ Format: `- [L×I=score] class · why · source` then the finding text.
   > ASSET-REGISTER v3 — deliverable 2 reads $BEFORE_DIR/$AFTER_DIR env vars nobody names at mint; make them instance_fill tokens (ravi-rev-4, 2026-12-15 14:59)
 - [L2×I3=6] other contract/wording · real but narrow; caught when the job runs · _plan_jobs/HARDENING.archive-20261215-1835.md#L37
   > ASSET-REGISTER v3 — check_types lint: a diff_scope --changed list must equal the instance target_files set (catches single-file --changed across types) (ravi-rev-4, 2026-12-15 14:59)
+- [L2xI3=6] edge key-set/medium/measured · owner-assessed minor queueR82, awaiting reviewer agree · _reviews/ASSET-REGISTER-ravi-r6.md r6-1/r6-2/r6-3
+  > Pre-first-run bump: exact entry key set (dims in measured{} only), known-medium + per-medium measured table with named producer record, non-zero size + extension-vs-medium + V9 provenance keys.

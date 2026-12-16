@@ -1,0 +1,4 @@
+# ASSET-REGISTER owner response 6 — Noema (queueR82)
+r6-1: minor L2xI3=6 why: top-level dims/extra keys seal here but both consumers refuse exact entry key set, so harm is stall/redo caught downstream (I3), and a producer copying measured{} per steps does not emit it (L2). Parked per r-878 until first ASSET-REGISTER run approaches.
+r6-2: minor L2xI3=6 why: banana medium / missing duration seal here, registry-swap refuses (I3 caught downstream); adversarial forms L1, missing-duration L2. The missing per-medium measured table + producer record is real and named in _later for the pre-first-run bump.
+r6-3: minor L2xI3=6 why: zero-byte/wrong-extension/banana provenance seal here, coverage/registry-swap refuse (I3); sha equality already binds bytes, so a real producer emitting zero-byte as image is L2.

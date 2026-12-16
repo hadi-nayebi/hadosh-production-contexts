@@ -3,7 +3,7 @@ type_id: DATA-FIND
 title: "Find data/fact with source"
 group: asset
 subgroup: readiness
-version: 6
+version: 7
 status: draft-for-review
 kind: atomic
 children: []
@@ -25,7 +25,7 @@ review_method: "sample 5 claims from report; pass only if <=1/5 wrong, with evid
 film_or_system: film
 skills_to_load: []
 standards_groups: [transcript, structure]
-instance_fill: [objective, source, scope, target_files, target_paths, may_create_paths, fact_record, consumer_beat, licence_allow, found_provenance_keys, lead_inbox]
+instance_fill: [objective, source, scope, target_files, target_paths, may_create_paths, fact_record, consumer_beat, "licence_allow (JSON array minted from S4 comma string, e.g. [\"cc0\",\"cc-by\"]; comma string verbatim refuses --argjson, r7-3)", "found_provenance_keys (JSON array minted from S5 comma string, same derivation)", lead_inbox]
 compartment: beat
 info_flow: "PDF->assets"
 deliverables: [{"kind": "fact_record", "path": "<fact_record>", "check": "jq -e --arg beat <consumer_beat> --argjson licences '<licence_allow>' --argjson provkeys '<found_provenance_keys>' '([.claim,.unit,.publisher,.cite]|all(type==\"string\" and length>0)) and ((.accessed|type==\"string\") and (.accessed|test(\"^[0-9]{4}-[0-9]{2}-[0-9]{2}$\")) and ((try ((.accessed+\"T00:00:00Z\")|fromdateiso8601) catch false)|type==\"number\")) and (.verdict|IN(\"match\",\"correct\")) and .consumer_beat==$beat and (.source_url|test(\"^https://\")) and (.source_url|ascii_downcase|test(\"example\\\\.(com|org|net)\")|not) and ((.value|tostring) as $v | (.quote|index($v)) as $i | $i!=null and ($i==0 or (.quote[$i-1:$i]|test(\"[0-9]\")|not)) and (($i+($v|length))>=(.quote|length) or (.quote[$i+($v|length):$i+($v|length)+1]|test(\"[0-9]\")|not))) and ((.unit) as $u | (.quote|index($u)) as $j | $j!=null and ($j==0 or (.quote[$j-1:$j]|test(\"[A-Za-z]\")|not)) and (($j+($u|length))>=(.quote|length) or (.quote[$j+($u|length):$j+($u|length)+1]|test(\"[A-Za-z]\")|not))) and (.dataset|type==\"boolean\") and (if .dataset then ((.licence as $l | $licences|index($l))!=null and (.provenance|type==\"object\") and (.provenance as $pr | $provkeys|all(. as $k | ($pr[$k]|type==\"string\" and length>0)))) else true end)' <fact_record>"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/note_check.py plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require verdict && grep -Eq '^verdict: (match|correct)$' plans/hq/<lead_inbox>/<instance_id>-submit.md"}]

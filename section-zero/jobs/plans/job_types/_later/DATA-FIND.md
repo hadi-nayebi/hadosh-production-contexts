@@ -9,3 +9,5 @@ Format: `- [L×I=score] class · why · source` then the finding text.
 
 - [L2×I3=6] other contract/wording · real but narrow; caught when the job runs · _plan_jobs/HARDENING.archive-20261215-1835.md#L77
   > DATA-FIND v6 — accessed future date (2999-01-01) and bare https://x pass exit 0; value token boundary checks digit neighbours only (x5300 passes); add accessed <= today + host-with-dot + letter boundary (manifesto-1600, 2026-12-15)
+- [L2xI4=8] edge claim/cite/provenance binding · owner-assessed minor queueR82, awaiting reviewer agree · _reviews/DATA-FIND-ravi-r7.md r7-1/r7-2/r7-4
+  > Pre-first-run bump: plan_row/claim/cite instance_fill bound in deliverable 1, provenance pinned to source_url/licence/publisher + plan/pdf/transcript sha, register-shaped measured/provenance for medium data.
