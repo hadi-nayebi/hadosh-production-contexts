@@ -30,7 +30,21 @@ JOBS = [('1', 'PDF-SEGMENT', 'pdf'), ('2', 'PDF-SEG-CONTEXT', 'pdf'), ('3', 'PDF
         # Test-unit TLDR types (Hadi 22:55): stars come from Context TLDR+response
         # pairs in hq/lane_tldr/Context/ once cross-reviewed; no complete pair yet = 0.
         ('5', 'OPS-LANE-TLDR', 'ops'), ('6', 'OPS-LANE-RESPOND', 'ops')]
-TOTAL_JOBS = 98  # ASSIGNMENT denominator (n-1980); OPS-LANE pair enters it when ratified
+TOTAL_JOBS = 100  # fallback only; main() derives the denominator from ASSIGNMENT.md at the pinned ref
+# (wake0008: the hardcoded 98 went stale when rows 99/100 OPS-LANE-TLDR/RESPOND were ratified,
+# undercounting remaining stars by 10; a constant denominator will drift again, so count the rows)
+
+
+def count_assignment_rows(text):
+    """Denominator = numbered ASSIGNMENT.md table rows, exactly 1..N with no gap or duplicate."""
+    nums = [int(m.group(1)) for m in re.finditer(r'^\|\s*(\d+)\s*\|', text, re.M)]
+    if not nums or nums != list(range(1, len(nums) + 1)):
+        raise ValueError(f'ASSIGNMENT.md rows are not exactly 1..N: {nums[:5]}...{nums[-3:] if nums else []}')
+    return len(nums)
+
+
+def total_jobs(repo, ref):
+    return count_assignment_rows(git(repo, 'show', f'{ref}:{PREFIX}job_types/ASSIGNMENT.md'))
 STARS_TO_GRADUATE = 5  # Hadi 2026-12-15 22:55/23:00, r-910 (was 3)
 # Same-input rule since Hadi 19:49 EST (one job, same input both sides); Ravi decision 21:50:
 # a different-input or different-version pair is a FAILED round regardless of date. No legacy stars.
@@ -250,7 +264,7 @@ def review_files(repo, ref, typ, since):
 
 
 # ---------------------------------------------------------------- ledger
-def build(attempts_by_job, versions_by_job, reviews_by_job, now, load=None):
+def build(attempts_by_job, versions_by_job, reviews_by_job, now, load=None, total=TOTAL_JOBS):
     jobs, all_stars, all_runs = [], [], []
     for num, typ, _ in JOBS:
         atts = sorted(attempts_by_job.get(typ, []), key=lambda a: start_of(a) or now)
@@ -299,7 +313,7 @@ def build(attempts_by_job, versions_by_job, reviews_by_job, now, load=None):
                      'current_version': cur_v, 'versions_since_last_star': pending_v,
                      'review_files': [(n, t.isoformat()) for n, t in reviews_by_job.get(typ, [])]})
         all_stars += stars; all_runs += atts
-    return {'generated': now.isoformat(), 'jobs': jobs, 'totals': totals(jobs, all_stars, all_runs, now, load)}
+    return {'generated': now.isoformat(), 'jobs': jobs, 'totals': totals(jobs, all_stars, all_runs, now, load, total)}
 
 
 def busy_union(intervals):
@@ -328,11 +342,11 @@ def peak_concurrency(atts):
     return peak
 
 
-def totals(jobs, stars, runs, now, load):
+def totals(jobs, stars, runs, now, load, total=TOTAL_JOBS):
     n = len(stars)
     graduated = sum(1 for j in jobs if j['graduated'])
-    remaining = TOTAL_JOBS * STARS_TO_GRADUATE - n
-    t = {'stars': n, 'graduated': graduated, 'remaining_stars': remaining,
+    remaining = total * STARS_TO_GRADUATE - n
+    t = {'stars': n, 'graduated': graduated, 'total_jobs': total, 'remaining_stars': remaining,
          'runs_total': len(runs), 'runs_untimed': sum(1 for a in runs if a['own_minutes'] is None),
          'failed_rounds': sum(1 for j in jobs for r in j['rounds'] if r['result'] == 'failed'),
          'worker_min_total': round(sum(a['own_minutes'] or 0 for a in runs), 1),
@@ -403,7 +417,7 @@ def render(L):
     T = L['totals']; P = T['projection']
     o = [f"# Star ledger — {STARS_TO_GRADUATE} stars to graduate", '',
          f"Generated {L['generated']} from git (`muse/sz-jobs`), by `_plan_jobs/star_ledger.py`. "
-         f"Stars {T['stars']} · graduated {T['graduated']}/{TOTAL_JOBS} · {T['remaining_stars']} stars to go.", '',
+         f"Stars {T['stars']} · graduated {T['graduated']}/{T.get('total_jobs', TOTAL_JOBS)} · {T['remaining_stars']} stars to go.", '',
          '## Stars', '',
          '| Job | Type | ★ | Result | Versions R/N | Same input | Ravi min | Noema min | Runs used | Failed rounds | Versions landed in round | Worker min | Wall (round) | Wall since prev ★ |',
          '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|']
@@ -479,7 +493,7 @@ def main(argv):
     ref = argv[argv.index('--ref') + 1] if '--ref' in argv else 'FETCH_HEAD'
     ref = pin_ref(repo, ref)  # one head for the whole run (r-910 fetch race)
     by, vers, revs = load_git(repo, ref)
-    L = build(by, vers, revs, datetime.now(timezone.utc), machine_load())
+    L = build(by, vers, revs, datetime.now(timezone.utc), machine_load(), total_jobs(repo, ref))
     L['git_ref'] = git(repo, 'rev-parse', '--short', ref).strip()
     md = render(L)
     if '--print' in argv:
@@ -556,6 +570,16 @@ def selftest():
     check('projection shown at 3 stars', L['totals']['projection']['shown'], True)
     check('busy union counts overlap once', round(busy_union([(ts('2026-12-16T03:00:00Z'), ts('2026-12-16T03:10:00Z')),
                                                             (ts('2026-12-16T03:05:00Z'), ts('2026-12-16T03:15:00Z'))]), 1), 15.0)
+    check('assignment rows counted', count_assignment_rows('| # | Type |\n|---|---|\n| 1 | A |\n| 2 | B |\n| 3 | C |\n'), 3)
+    for bad in ('| 1 | A |\n| 2 | B |\n| 2 | B2 |\n', '| 1 | A |\n| 3 | C |\n', 'no rows\n'):
+        try:
+            count_assignment_rows(bad); got = 'no raise'
+        except ValueError:
+            got = 'ValueError'
+        check('assignment gap/duplicate/empty refused', got, 'ValueError')
+    L7 = build({'T': more}, {'T': {}}, {}, ts('2026-12-16T04:00:00Z'), total=7)
+    check('denominator from assignment, not constant', (L7['totals']['total_jobs'], L7['totals']['remaining_stars']), (7, 32))
+    check('render denominator from totals', 'graduated 0/7' in render(L7), True)
     JOBS = saved
     # fetch-race plants: transient lock retries, genuine miss does not
     global _run_git
