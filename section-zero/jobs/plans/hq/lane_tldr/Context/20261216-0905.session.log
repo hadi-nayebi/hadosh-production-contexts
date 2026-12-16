@@ -1,0 +1,19 @@
+session_id: 770ae0c5-730e-423a-a9ec-b836a9e907f1
+09:06:25 step 1 RUN ls plans/hq/lane_tldr/Context/ | tail -20; head OPS-LANE-TLDR.md
+09:06:25 step 1 EXIT 0 OPS-LANE-TLDR v11 read; previous 0902 TLDR present, 0856 resp present
+09:06:45 step 2 RUN cat 20261216-0902.md + session log head; date
+09:06:45 step 2 EXIT 0 0902 picked none, no resp yet (one wake, not >1); stamp from scheduled 0905
+09:07:00 step 3 RUN env session id check
+09:07:00 step 3 EXIT 0 JARVIS_SESSION_ID 770ae0c5-730e-423a-a9ec-b836a9e907f1
+09:07:00 DECIDE wake stamp 0905 from scheduled_for 09:05:12; worker Context-0905; previous response missing one wake only, claim allowed
+09:07:21 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse FETCH_HEAD
+09:07:30 step 4 EXIT 0 fresh head 8a84242a59a3
+09:07:30 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0905 --side ravi --claim
+09:07:55 step 5 EXIT 3 NONE claimable for Context ravi; killed none, running own none, blocked own none
+09:07:55 DECIDE exit 3 = picked none MINIMAL and stop per cron body Part A step 1
+09:07:55 step 6 RUN write plans/hq/lane_tldr/Context/20261216-0905.md TLDR
+09:07:55 step 6 EXIT 0 TLDR written
+09:07:55 step 7 RUN OPS-LANE-TLDR v11 deliverable-1 check, report_file=plans/hq/lane_tldr/Context/20261216-0905.md
+09:08:37 step 7 EXIT 0 deliverable-1 TLDR check exit 0 (extracted v11 check)
+09:08:37 step 8 RUN python3 plans/context/jobcommit.py TLDR-0905 "Context 0905 picked none TLDR" --files plans/hq/lane_tldr/Context/20261216-0905.md plans/hq/lane_tldr/Context/20261216-0905.session.log --author ravi
+09:08:54 step 8 EXIT 0 QUEUED TLDR-0905 (3 files, depth 2)

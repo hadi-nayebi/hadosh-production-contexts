@@ -1,3 +1,6 @@
+# PIPELINE — testing / graduated / next (generated 2026-12-16T14:08:02Z by core/jobs/pipeline.py; do not hand-edit)
+
+Instances 298: BLOCKED 1, CLAIMABLE 16, CLAIMED 1, DONE 253, HELD 8, INVALIDATED 13, REJECTED 6. Claimable now 16 (noema/production 8, noema/test 1, ravi/production 7); awaiting cross-review 0.
 # PIPELINE — testing / graduated / next (generated 2026-12-16T14:08:08Z by core/jobs/pipeline.py; do not hand-edit)
 
 Instances 290: BLOCKED 1, CLAIMABLE 9, DONE 253, HELD 8, INVALIDATED 13, REJECTED 6. Claimable now 9 (noema/production 8, noema/test 1); awaiting cross-review 0.
@@ -11,7 +14,15 @@ Instances 290: BLOCKED 1, CLAIMABLE 9, DONE 253, HELD 8, INVALIDATED 13, REJECTE
 
 ## GRADUATED (production instances minted for this video)
 
-- PDF-PANEL-IMAGE v8 stars 5/5 | BLOCKED 1, CLAIMABLE 8, DONE 62, REJECTED 2
+- PDF-PANEL-IMAGE v8 stars 5/5 | BLOCKED 1, CLAIMABLE 15, CLAIMED 1, DONE 62, REJECTED 2
+  - PDF-PANEL-IMAGE-U10S3P11-ravi-PROD CLAIMED
+  - PDF-PANEL-IMAGE-U10S3P12-ravi-PROD CLAIMABLE
+  - PDF-PANEL-IMAGE-U10S3P13-ravi-PROD CLAIMABLE
+  - PDF-PANEL-IMAGE-U10S3P14-ravi-PROD CLAIMABLE
+  - PDF-PANEL-IMAGE-U10S3P15-ravi-PROD CLAIMABLE
+  - PDF-PANEL-IMAGE-U10S4P16-ravi-PROD CLAIMABLE
+  - PDF-PANEL-IMAGE-U10S4P17-ravi-PROD CLAIMABLE
+  - PDF-PANEL-IMAGE-U10S4P18-ravi-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U11S2P6-noema-PROD CLAIMABLE held_on prompt fix landed upstream queueR221, awaiting reactivate
   - PDF-PANEL-IMAGE-U11S3P8-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U11S4P10-noema-PROD CLAIMABLE
