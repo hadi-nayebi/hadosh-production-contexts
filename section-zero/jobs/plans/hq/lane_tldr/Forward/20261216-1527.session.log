@@ -1,0 +1,10 @@
+session_id: fwd1527-d5b3a19fc3f7
+RUN sync head 9d21ef45b14bf67f242c396e9322fad38638c3dc fetch 69 exit 0, all five sync-set present
+DECIDE fresh types OPS-LANE-TLDR v11 / OPS-LANE-RESPOND v11 (body said v10/v9); follow fresh, name versions
+DECIDE previous 1515 TLDR now paired with 1515-resp at head; missing-response stop does not apply
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v11 lanes.noema.yaml Forward builder max_claimed 1 exit 0
+RUN read previous 1515 TLDR + 1515-resp at head 9d21ef45b14b exit 0
+RUN python3 plans/core/jobs/lane_wake.py --lane Forward --worker Forward-1527 --side noema --claim exit 6
+BLOCKED claim-commit failed ASSET-PLAN-U3-noema-R13 jobcommit REFUSED path job_instances/ASSET-PLAN-U3-noema-R13.md exists neither locally nor on muse/sz-jobs although instance at fresh head; do not work job, exit-6 route to agent
+SKIP landing unlanded local R13 CLAIMED flip in TLDR commit (gate bypass); kill-scan killed none this wake
+DECIDE picked none MINIMAL queued TLDR-1527; repeat of 1515 exit-6 mechanism on a new instance, actions carry claim re-queue + mechanism fix + resp pair
