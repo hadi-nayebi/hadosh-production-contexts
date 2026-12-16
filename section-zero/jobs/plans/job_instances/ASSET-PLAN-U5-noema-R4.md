@@ -133,6 +133,7 @@ redo_of: ''
 deadline: ''
 claimed_by: Execute-1331
 claimed_at: '2026-12-16T18:42:48+00:00'
+claimed_head: 8f42598af1a06321e6e0f951446ba95cd48653bf
 maker_run: ''
 held_since: '2026-12-16T18:32:45+00:00'
 held_minutes: 0
