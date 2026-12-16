@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U9S1P4-ravi-R7
 type_version: 8
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'Mint-ahead mirror (n-2068 ask, D24 lanes x2): panel P4 image Unit 9 S1 from DONE PDF-SEG-DRAFT-U9S1-ravi-CONF, same input as noema R7 for cross-side agreement; skill pinned at claim; Context/TestB
   lane picks CLAIMABLE'
@@ -133,10 +133,20 @@ history:
 - 2026-12-16T09:08:46+00:00 CLAIMABLE->CLAIMED by Context-0408
 - 2026-12-16T09:10:29+00:00 CLAIMED->RUNNING
 - 2026-12-16T09:10:29+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U9S1P4-ravi-R7/P4.png
+- 2026-12-16T09:15:34+00:00 SUBMITTED->IN_REVIEW by noema
+- 2026-12-16T09:15:34+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T09:18:46+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 5341d575488ecaed8c0a8ed5b8ef27d9f955ccbcfc62ef93ba7a820155b55409
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U9S1P4-ravi-R7/P4.png
+reviewed_at: '2026-12-16T09:15:34+00:00'
+review_wait_minutes: 5.1
+review:
+  by: noema
+  verdict: 'yes'
+  evidence: checks 3/3 exit 0; sample 5 claims vs P4 brief in pixels 1/5 wrong (arrow count ~11/object vs thirteen; two glowing local-space objects, boat at matching tip of second, faint path between, dark
+    void, no text hold); image_sha f945468c = provenance
+  at: '2026-12-16T09:15:34+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start

@@ -30,7 +30,12 @@ Two defect classes, both seen 2026-12-15, both refused before any GitHub call:
    Resp scores were overwritten between streams (r-865: JSON-CHECK major12/9
    -> minor6/6), making the dispute record unstable. A resp path already in
    the existing tree is refused; a correction is a new resp<N+1> round.
-6. Split seal (queueR177): a NEW instance output under
+6. Duplicate front-matter keys (queueR185): a job_instances/<id>.md in the
+   manifest whose front matter repeats a top-level key is refused — parallel
+   mints of PDF-SEG-IMAGE-U8S1-ravi-R2 union-merged into duplicate
+   lifecycle/claimed_by blocks, YAML-unreadable, picker WARNs and the claimed
+   instance cannot seal. Content required (missing = refused unproven).
+7. Split seal (queueR177): a NEW instance output under
    plans/job_instances/<instance_id>/ or a NEW <instance_id>-submit.md note
    must carry plans/job_instances/<instance_id>.md in the same manifest.
    Context 0330 landed SEG-IMAGE pages.json + submit note while the instance
@@ -54,6 +59,7 @@ ALLOC_RX = re.compile(r"(^|/)hq/inbox_(noema|ravi)/_alloc/([nr])-(\d+)\.lock$", 
 NOTE_RX = re.compile(r"(^|/)hq/inbox_(noema|ravi)/([nr])-(\d+)(-[^/]*)?\.md$", re.I)
 LANE_RESP_RX = re.compile(r"(^|/)hq/lane_tldr/[^/]+/[^/]+-resp\.md$")
 RESP_KEYS = ("picked", "tldr_commit", "agent_session", "session_log")
+INSTANCE_RX = re.compile(r"(^|/)plans/job_instances/[^/]+\.md$")
 INSTANCE_OUTPUT_RX = re.compile(r"^(.*/)plans/job_instances/([^/]+)/.+$")
 SUBMIT_RX = re.compile(r"^(.*/)plans/hq/inbox_(?:noema|ravi)/(.+)-submit\.md$")
 
@@ -105,6 +111,17 @@ def validate(paths, existing=None, contents=None):
                             errs.append(f"lane resp paired TLDR needs exactly one {tk}: line (found {len(tv)}): {tldr}")
                         elif rk in vals and vals[rk] != tv[0].strip():
                             errs.append(f"lane resp {rk} {vals[rk]!r} != TLDR {tk} {tv[0].strip()!r} (exact copy): {p}")
+    for p in paths:
+        if isinstance(p, str) and INSTANCE_RX.search(p):
+            text = (contents or {}).get(p)
+            if text is None:
+                errs.append(f"instance duplicate-key check unproven (no content given): {p}")
+            else:
+                fm = text.split("---", 2)[1] if text.startswith("---") and text.count("---") >= 2 else ""
+                keys = re.findall(r"(?m)^([A-Za-z_][\w-]*):", fm)
+                dup = sorted({k for k in keys if keys.count(k) > 1})
+                if dup:
+                    errs.append(f"instance duplicate front-matter keys {dup} (union-merged parallel mint?): {p}")
     # split seal: new instance output/submit note must carry its instance
     pathset = {p for p in paths if isinstance(p, str)}
     for p in pathset:
@@ -199,9 +216,12 @@ def selftest():
     sub = "section-zero/jobs/plans/hq/inbox_ravi/PDF-SEG-IMAGE-U7S1-ravi-R1-submit.md"
     assert validate([out, sub], {inst}); ok += 1                     # Context 0330 split seal refused
     assert validate([sub], {inst}); ok += 1                          # submit alone refused
-    assert validate([inst, out, sub], {inst}) == []; ok += 1         # one-seal manifest ok
+    assert validate([inst, out, sub], {inst}, {inst: "---\nlifecycle: SUBMITTED\n---\n"}) == []; ok += 1         # one-seal manifest ok
     assert validate([out], {inst, out}) == []; ok += 1               # existing output correction exempt
-    print(f"batch_gate selftest {ok}/36 PASS"); return 0
+    assert validate([inst], {inst}, {inst: "---\nlifecycle: CLAIMED\nlifecycle: CLAIMABLE\n---\n"}); ok += 1  # queueR185 dup keys
+    assert validate([inst], {inst}, {inst: "---\nlifecycle: CLAIMABLE\nclaimed_by: ''\n---\n"}) == []; ok += 1
+    assert validate([inst], {inst}); ok += 1                          # no content unproven
+    print(f"batch_gate selftest {ok}/39 PASS"); return 0
 
 def main(argv):
     if "--selftest" in argv: return selftest()
@@ -220,7 +240,7 @@ def main(argv):
         except Exception as e: print(f"usage: bad tree file: {e}", file=sys.stderr); return 2
     contents = {}
     for path, local in files.items():
-        if LANE_RESP_RX.search(path):
+        if LANE_RESP_RX.search(path) or INSTANCE_RX.search(path):
             try: contents[path] = open(local, encoding="utf-8", errors="replace").read()
             except Exception: pass  # missing content -> refused unproven in validate
             # paired TLDR: in manifest, else beside the resp local file
