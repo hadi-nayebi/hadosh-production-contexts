@@ -1,0 +1,11 @@
+session_id: prod-1808-a5f499dac5a4
+18:08:41 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-TLDR v11 + prev 1805 pair
+18:08:41 step 1 EXIT 0 prev paired, fresh head 62312d435
+18:08:41 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1808 --side ravi --run-kind production --claim
+18:10:01 step 2 EXIT 4 NONE claimable, 2 candidates skipped side noema != ravi
+18:10:01 DECIDE picked none MINIMAL, mint fault ask
+18:10:01 step 3 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+18:10:01 step 3 EXIT 0 no open asks, lens production
+18:10:13 step 4 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind MINT --resp production --what mint graduated production for ravi side
+18:10:32 step 4 EXIT 0 ask A-1
+18:10:32 step 5 RUN write TLDR 20261216-1808.md + jobcommit TLDR-P1808

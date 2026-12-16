@@ -1,0 +1,5 @@
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-16T23:08:57Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-16T23:08:58Z"}
+{"ev": "add", "id": "A-1", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "mint graduated production instances claimable by ravi side into shared pool; Production lane starved again 1808", "evidence": "lane_wake exit 4 NONE claimable; SKIPPED ASSET-ADOPT-U4-noema-T2 and ASSET-PLAN-U1-noema-R16-R side noema != ravi; repeat of 1805/1802 starvation", "ts": "2026-12-16T23:10:13Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-16T23:11:38Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-16T23:11:39Z"}

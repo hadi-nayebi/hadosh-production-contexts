@@ -1,0 +1,58 @@
+[
+ {
+  "job_id": "TLDR-1808",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1808.md",
+   "hq/lane_tldr/Context/20261216-1808.session.log",
+   "hq/lane_tldr/TestB/20261216-1807-resp.md",
+   "hq/lane_tldr/TestB/20261216-1807-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 48,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 1808 picked none exit4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1807 idle",
+  "enqueued_at": 1797462626.9978232
+ },
+ {
+  "job_id": "TLDR-B1807",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1807.md",
+   "hq/lane_tldr/TestB/20261216-1807.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1807 lane TLDR picked none exit4",
+  "enqueued_at": 1797462627.000882
+ },
+ {
+  "job_id": "TLDR-P1808",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/Production/20261216-1808.md",
+   "hq/lane_tldr/Production/20261216-1808.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1808 picked none exit4 starved",
+  "enqueued_at": 1797462642.333014
+ }
+]
