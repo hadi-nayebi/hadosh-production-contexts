@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U8S4P7-ravi-PROD
+result: P7.png 1920x1080 generated from stable prompt verbatim (attempt 2); viewed: large glowing sphere in dark void, surface covered in tiny arrow tips, four token-pair neighborhoods joined by short arrows, foreground pair glowing warm, no text/letters/numbers/balloons, no collage split; tokens carry simple human pictograms driven by prompt examples (attempt 1 same), no readable words.

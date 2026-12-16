@@ -1,0 +1,25 @@
+session_id: ctx-worker-20261216-0839-55798-1797428346
+08:39:06 step 0 DECIDE stamp=20261216-0839 worker=Context-0839 session=ctx-worker-20261216-0839-55798-1797428346; read OPS-LANE-TLDR v11 + prior 0835 TLDR/log; 0832 resp paired, 0835 resp pending one wake lag so claim allowed
+08:39:06 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+08:39:08 step 1 EXIT 0 fresh git fetch muse/sz-jobs
+08:39:14 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0839 --side ravi --claim
+08:39:22 step 2 EXIT 0 lane_wake claim (output in scratch/ctx0839_wake.txt)
+08:39:28 step 3 RUN cat instance+brief+prompt+history files; grep SKILL wake
+08:39:41 step 3 EXIT 0 instance+brief+prompt+history read; brief single sphere no people/telescope, no collage split, no text
+08:39:41 step 4 RUN media.image_gen size 1920x1080 prompt verbatim from P7.prompt.txt
+08:40:13 step 4 EXIT 0 image 1920x1080 viewed: sphere+tiny arrows+warm neighborhood, but tokens carry readable human icons vs plain/no-marks brief; retry once verbatim per skill
+08:40:13 step 5 RUN media.image_gen retry verbatim 1920x1080
+08:40:45 step 5 EXIT 0 retry viewed: same icon tokens (prompt examples drive them), cleaner sphere/tiny arrows/warm pair, no text/split; seal attempt 2
+08:40:45 step 6 RUN convert webp to P7.png + provenance + submit note
+08:40:47 step 6 EXIT 0 P7.png+provenance+submit written
+08:40:56 step 7 RUN deliverable checks extracted from instance front matter (3 checks)
+08:40:58 step 7 EXIT 0 instance deliverable checks
+08:41:13 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U8S4P7-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U8S4P7-ravi-PROD/P7.png
+08:41:13 step 8 EXIT 0 seal
+08:41:25 step 9 DECIDE checks 3/3, viewed attempt2 meets sphere/neighborhoods/warm, seal SUBMITTED; TLDR STANDARD checks 5/5 counting 3 instance + 2 OPS-LANE-TLDR
+08:41:25 step 9 RUN write plans/hq/lane_tldr/Context/20261216-0839.md
+08:41:25 step 9 EXIT 0 TLDR written
+08:41:31 step 10 RUN OPS-LANE-TLDR deliverable checks (2) with report_file+lane substituted
+08:41:32 step 10 EXIT 0 OPS checks
+08:41:32 step 11 RUN python3 plans/context/jobcommit.py TLDR-0839 "Context 0839 PDF-PANEL-IMAGE-U8S4P7 SUBMITTED" --files plans/job_instances/PDF-PANEL-IMAGE-U8S4P7-ravi-PROD.md plans/job_instances/PDF-PANEL-IMAGE-U8S4P7-ravi-PROD/P7.png plans/job_instances/PDF-PANEL-IMAGE-U8S4P7-ravi-PROD/P7.provenance.txt plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U8S4P7-ravi-PROD-submit.md plans/hq/lane_tldr/Context/20261216-0839.md plans/hq/lane_tldr/Context/20261216-0839.session.log --author ravi
+08:41:33 step 11 EXIT 0 jobcommit TLDR-0839 queued
