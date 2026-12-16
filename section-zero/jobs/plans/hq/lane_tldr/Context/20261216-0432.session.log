@@ -1,0 +1,18 @@
+session_id: worker-context-20261216-0432-c154b142
+04:32:31 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md; ls previous TLDR/resp
+04:32:31 step 1 EXIT 0 OPS-LANE-TLDR v10 read; 0429 resp exists
+04:32:31 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+04:32:33 step 2 EXIT 0 fresh git fetched
+04:32:33 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0432 --side ravi --claim
+04:32:41 step 3 EXIT 0 claimed PDF-SEGMENT-U14-ravi-PROD; 4 SKIPPED PDF-SEG-CONTEXT v12 not graduated v10
+04:32:41 step 4 RUN read history files + instance + transcript unit-14
+04:33:06 step 4 EXIT 0 history read; U14 was BLOCKED 0412 checker refused changelog bullets, segments.json pre-exists 4seg/10panels, submit note absent
+04:33:06 step 5 DECIDE reuse existing segments.json for same instance/sha, verify beats==transcript order, write submit note segments 4, rerun checks; never overwrite variant
+04:33:06 step 5 RUN write submit note + beat-order assert + 3 deliverable checks
+04:33:16 step 5 EXIT 0 beats equal transcript order B106-B107.4, checks 3/3 exit 0, checker now PASS on changelog bullets
+04:33:16 step 6 RUN python3 plans/core/jobs/jobs.py seal PDF-SEGMENT-U14-ravi-PROD --output plans/job_instances/PDF-SEGMENT-U14-ravi-PROD/segments.json
+04:33:24 step 6 EXIT 0 sealed SUBMITTED own 0.7 min done 2026-12-16T09:33:16+00:00
+04:33:24 step 7 RUN write TLDR 20261216-0432.md
+04:33:35 step 7 EXIT 0 TLDR written
+04:33:35 step 8 RUN python3 plans/context/jobcommit.py TLDR-0432 "Context 0432 PDF-SEGMENT-U14 SUBMITTED" --files plans/job_instances/PDF-SEGMENT-U14-ravi-PROD.md plans/job_instances/PDF-SEGMENT-U14-ravi-PROD/segments.json plans/hq/inbox_ravi/PDF-SEGMENT-U14-ravi-PROD-submit.md plans/hq/lane_tldr/Context/20261216-0432.md plans/hq/lane_tldr/Context/20261216-0432.session.log --author ravi
+04:33:36 step 8 EXIT 0 jobcommit queued TLDR-0432
