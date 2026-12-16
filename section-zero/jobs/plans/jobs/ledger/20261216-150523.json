@@ -1,0 +1,73 @@
+[
+ {
+  "job_id": "TLDR-1503",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1458-resp.md",
+   "hq/lane_tldr/TestB/20261216-1458-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1458 panel",
+  "enqueued_at": 1797451468.1856103
+ },
+ {
+  "job_id": "MAIN-1503n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1143.lock",
+   "hq/inbox_ravi/r-1143.md"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D37 draft to Noema",
+  "enqueued_at": 1797451498.6806133
+ },
+ {
+  "job_id": "TLDR-1502",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-PANEL-IMAGE-U4S1P4-ravi-CAL-submit.md",
+   "hq/lane_tldr/Context/20261216-1502.md",
+   "hq/lane_tldr/Context/20261216-1502.session.log",
+   "job_instances/PDF-PANEL-IMAGE-U4S1P4-ravi-CAL.md",
+   "job_instances/PDF-PANEL-IMAGE-U4S1P4-ravi-CAL/P4.png",
+   "job_instances/PDF-PANEL-IMAGE-U4S1P4-ravi-CAL/P4.provenance.txt",
+   "jobs/ctx/TLDR-1502.md"
+  ],
+  "deletes": [],
+  "lines_added": 66,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 1502 PDF-PANEL-IMAGE-U4S1P4-ravi-CAL submitted",
+  "enqueued_at": 1797451510.6706467
+ },
+ {
+  "job_id": "SWEEP-1505",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261216-1502__context__1502.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

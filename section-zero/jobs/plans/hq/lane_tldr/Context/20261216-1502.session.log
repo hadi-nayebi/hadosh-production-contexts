@@ -1,0 +1,22 @@
+session_id: ctx-worker-20261216-1502-56314-1797451356
+15:02:46 step 1 RUN git fetch muse/sz-jobs; ls previous Context TLDR/resp
+15:02:48 step 1 EXIT 0 fetch done, previous listed
+15:02:53 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1502 --side ravi --claim
+15:03:17 step 2 EXIT 0 lane_wake claim
+15:03:23 step 3 RUN read history files + instance + brief/prompt P4
+15:03:23 step 3 EXIT 0 history+instance+brief read
+15:03:48 step 4 RUN media.image_gen verbatim P4.prompt.txt 1920x1080
+15:03:48 DECIDE follow prompt_file over objective balloons/footer and skill dark-void line; calibration layer split is finding F1/F2 like 1459
+15:04:06 step 4 EXIT 0 image_gen d9b17177-ed3e-4c7c-9ca8-17ac6a3e16dd 1920x1080 webp
+15:04:06 step 5 RUN convert webp to P4.png + identify
+15:04:07 step 5 EXIT 0 P4.png written
+15:04:29 step 6 RUN write provenance + submit note P4 (viewed pixels: speedboat above grid, houseboat below, rod centre, guide lines, warm workshop, no text/collage)
+15:04:29 step 6 EXIT 0 provenance+submit written
+15:04:34 step 7 RUN 3 deliverable checks verbatim from instance
+15:04:36 step 7 EXIT 0 deliverable checks
+15:04:41 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U4S1P4-ravi-CAL --output plans/job_instances/PDF-PANEL-IMAGE-U4S1P4-ravi-CAL/P4.png
+15:04:41 step 8 EXIT 0 seal
+15:04:52 step 9 RUN write TLDR 20261216-1502.md
+15:04:52 step 9 EXIT 0 TLDR written
+15:05:08 step 10 RUN python3 plans/context/jobcommit.py TLDR-1502 "Context 1502 PDF-PANEL-IMAGE-U4S1P4-ravi-CAL submitted" --files instance P4.png provenance submit-note TLDR session-log --author ravi
+15:05:10 step 10 EXIT 0 jobcommit TLDR-1502
