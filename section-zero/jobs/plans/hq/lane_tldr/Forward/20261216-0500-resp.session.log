@@ -1,0 +1,4 @@
+session_id: forward-0500-agent
+RUN sync fresh head exit 0; 0457 resp verified landed
+DECIDE picked-none correct per v10, accept, mint gap routed
+RUN team_post + lane-pair; resp landing without HQ.json, HQ checked before append
