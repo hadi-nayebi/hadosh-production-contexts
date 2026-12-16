@@ -12,3 +12,5 @@
 {"ts":"2026-12-16T23:32:00+00:00","stream":"watchdog1823","unit":"r1262-deviation-round3-answers","sha":"n-2280","minutes":3,"side":"noema"}
 {"ts":"2026-12-16T23:32:00+00:00","stream":"watchdog1823","unit":"resp-debt+stale-object-verify-fresh-head","sha":"n-2280","minutes":2.5,"side":"noema"}
 {"ts":"2026-12-16T23:27:00+00:00","stream":"queueR310","unit":"same-round-registry-gate+u5t-mirror+u1t-stamp","sha":"n-2281","minutes":9,"side":"noema"}
+{"ts":"2026-12-16T23:35:00+00:00","stream":"watchdog1828","unit":"resp-debt-pick-blocked-census","sha":"n-2282","minutes":3,"side":"noema"}
+{"ts":"2026-12-16T23:35:00+00:00","stream":"watchdog1828","unit":"condenser-mint-starvation-verify","sha":"n-2282","minutes":2,"side":"noema"}

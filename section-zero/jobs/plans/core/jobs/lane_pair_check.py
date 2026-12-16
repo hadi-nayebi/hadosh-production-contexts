@@ -126,6 +126,16 @@ def census(names_by_lane):
         rows.append((lane, len(wakes), debt, pending))
     return rows
 
+def blocked_lanes(rows):
+    """watchdog1828: resp-debt is not just a count -- OPS-LANE-TLDR
+    do_not_pick_when makes a lane with debt claim nothing, so debt
+    cascades: Reviews 6 wakes/0 resps blocked itself, then Execute
+    1819 debt blocked Execute 1825 (picked none) while SUBMITTED work
+    waited. A census that prints debt but not the pick-block lets the
+    next wake re-derive the mechanism from prose. Blocked = debt
+    non-empty (resp missing with a later wake already landed)."""
+    return [(lane, debt) for lane, _n, debt, _p in rows if debt]
+
 def census_selftest():
     cases = [
         ("clean lane no debt", {"L": ["20261216-1000.md", "20261216-1000-resp.md", "20261216-1010.md"]}, []),
@@ -135,6 +145,11 @@ def census_selftest():
         ("reviews shape 5/0 debt 4", {"Reviews": [f"20261216-{h}.md" for h in ("1728","1738","1748","1758","1808")]},
          ["20261216-1728","20261216-1738","20261216-1748","20261216-1758"]),
     ]
+    # watchdog1828 pick-blocked plants: debt lane blocked, pending-only not
+    rows = census({"Reviews": [f"20261216-{h}.md" for h in ("1728","1738","1818")],
+                   "Forward": ["20261216-1809.md", "20261216-1809-resp.md", "20261216-1824.md"]})
+    assert blocked_lanes(rows) == [("Reviews", ["20261216-1728", "20261216-1738"])], blocked_lanes(rows)
+    assert blocked_lanes(census({"L": ["20261216-1000.md"]})) == []
     fails = 0
     for name, inp, want in cases:
         got = census(inp)[0][2]
@@ -206,9 +221,12 @@ if __name__ == "__main__":
         by = {d: os.listdir(os.path.join(a.census, d)) for d in os.listdir(a.census)
               if os.path.isdir(os.path.join(a.census, d))}
         debt_total = 0
-        for lane, n, debt, pending in census(by):
+        rows = census(by)
+        for lane, n, debt, pending in rows:
             debt_total += len(debt)
             print(f"{lane}: wakes {n} resp-debt {len(debt)} {debt} pending {pending}")
+        for lane, debt in blocked_lanes(rows):
+            print(f"RED LANE PICK-BLOCKED {lane}: resp-debt {len(debt)} oldest {debt[0]} -- noema do_not_pick_when claims nothing until resps close (ravi lanes: debt named, own rule)")
         print("lane_pair_check census:", "RED debt" if debt_total else "PASS", debt_total)
         sys.exit(1 if debt_total else 0)
     errs = check_pair(open(a.tldr).read(), open(a.resp).read(), a.strict_session, tldr_path=a.tldr)
