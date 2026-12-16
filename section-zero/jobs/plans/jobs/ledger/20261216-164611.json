@@ -1,0 +1,44 @@
+[
+ {
+  "job_id": "TLDR-1644",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1644-resp.md",
+   "hq/lane_tldr/Context/20261216-1644-resp.session.log",
+   "hq/lane_tldr/Context/20261216-1644.md",
+   "hq/lane_tldr/Context/20261216-1644.session.log",
+   "hq/lane_tldr/TestB/20261216-1643-resp.md",
+   "hq/lane_tldr/TestB/20261216-1643-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 73,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 1643 idle",
+   "catalog/done: Context 1644 picked none exit 4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1644",
+  "enqueued_at": 1797457518.557139
+ },
+ {
+  "job_id": "LIAISON-1643",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261216-1645-2__liaison__1645.md",
+   "hq/team_ravi/liaison-20261216-1645__liaison__1645.md",
+   "jobs/ctx/LIAISON-1643.md"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 16:43: n-2233 brief, audit 12 sent/1 missing",
+  "enqueued_at": 1797457544.8984807
+ }
+]
