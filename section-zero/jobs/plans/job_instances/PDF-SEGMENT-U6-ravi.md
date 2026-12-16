@@ -129,8 +129,8 @@ review:
   evidence: 'cross-review PASS n-1939 wake2013: pdf_segment_check rerun PASS exit 0, transcript blob 63f7522f standards 903f9070 = packet pins, boundaries read vs locked transcript; divergences unit spelling
     (v11 pin + resp12 gate) + consolidation _later; engine stamp transcribed by ravi per n-1939/n-1940 request'
   at: '2026-12-16T01:22:57+00:00'
-  evidence: queueR80 rerun D1 PASS exit0 D3 exit0 transcript blob 63f7522f eq pin; boundary read n-1939-wake2013 PASS
-  at: '2026-12-16T01:20:29+00:00'
+  second_evidence: queueR80 rerun D1 PASS exit0 D3 exit0 transcript blob 63f7522f eq pin; boundary read n-1939-wake2013 PASS
+  second_at: '2026-12-16T01:20:29+00:00'
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into page-sized segments

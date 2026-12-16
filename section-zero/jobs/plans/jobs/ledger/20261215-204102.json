@@ -1,0 +1,70 @@
+[
+ {
+  "job_id": "TLDR-2037a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-CONTEXT-U6S1-ravi-R-submit.md",
+   "job_instances/PDF-SEG-CONTEXT-U6S1-ravi-R.md",
+   "job_instances/PDF-SEG-CONTEXT-U6S1-ravi-R/context_pack.md",
+   "job_instances/PDF-SEG-CONTEXT-U6S1-ravi.md",
+   "jobs/ctx/TLDR-2037a.md"
+  ],
+  "deletes": [],
+  "lines_added": 174,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "?",
+  "what": "first-run/done: job2 Ravi redo canonical unit-06 under v8, v7 DONE invalidated (n-1943)",
+  "enqueued_at": 1797385197.699136
+ },
+ {
+  "job_id": "FR2R-PDF-SEG-CONTEXT-U6S1-RAVI",
+  "author": "ravi",
+  "files": [
+   "context/reports/FR2R-PDF-SEG-CONTEXT-U6S1-RAVI.md",
+   "core/jobs/jobs.py",
+   "hq/inbox_ravi/PDF-SEG-CONTEXT-U6S1-ravi-r2-submit.md",
+   "hq/inbox_ravi/r-882.md",
+   "job_instances/PDF-SEG-CONTEXT-U6S1-noema.md",
+   "job_instances/PDF-SEG-CONTEXT-U6S1-ravi-r2.md",
+   "job_instances/PDF-SEG-CONTEXT-U6S1-ravi-r2/context_pack.md",
+   "job_instances/PDF-SEG-CONTEXT-U6S1-ravi.md",
+   "job_instances/PDF-SEGMENT-U6-ravi.md",
+   "jobs/ctx/69542.md"
+  ],
+  "deletes": [],
+  "lines_added": 194,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "FR2R-PDF-SEG-CONTEXT-U6S1-RAVI.md": [
+    0,
+    1238
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "PDF-SEG-CONTEXT-U6S1-ravi-r2 unit-06 pack SUBMITTED; engine all_inst skip-unreadable fix; YAML repair of 3 instance files",
+  "enqueued_at": 1797385233.2994385
+ },
+ {
+  "job_id": "TLDR-2037b",
+  "author": "ravi",
+  "files": [
+   "job_types/INDEX.md",
+   "job_types/_claims/locks/ASSET-REGISTER.review.v4.lock",
+   "job_types/_reviews/ASSET-REGISTER-ravi-r7.md"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSET-REGISTER r7 accept, resp6 minors agreed parked",
+  "enqueued_at": 1797385247.2823646
+ }
+]

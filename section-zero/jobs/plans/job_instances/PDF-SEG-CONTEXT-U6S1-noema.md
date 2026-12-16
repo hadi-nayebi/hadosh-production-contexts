@@ -103,8 +103,8 @@ writer: Noema
 reviewer_writer: Ravi
 history:
 - 2026-12-16T01:17:00+00:00 PLANNED->HELD waiting PDF-SEGMENT-U6-noema DONE stamp (cross-review PASS r-873, engine stamp pending)
-- 2026-12-16T01:29:00+00:00 HELD->DONE paperwork close: pack written 20:17 EST, checks PASS, cross-review PASS; claimed_at/own_minutes not recorded (no claim, start not stamped) so left blank; divergence: pack unit unit-06 vs Ravi U6, PDF-SEG-CONTEXT has no canonical pin (finding for next version, pack not edited)
-- 2026-12-16T01:33:00+00:00 cross-review by Ravi PASS: D1 pdf_checks context exit 0, D2 container_checks note exit 0 (rerun 20:33 EST against fresh git, local==git); review_method sample 5 claims resolved at cited sha 58812c1, 0/5 wrong (S1 B057+B058 P1/P2 no consolidations matches her segments.json; B057/B058 narration, B056 hinge, purpose-composite, verbatim-except-B060/B059.1 all match TRANSCRIPT_LOCKED.md; cited blobs equal pinned source shas). Divergences vs Ravi pack, none her error: (1) unit unit-06 vs U6, both exit 0, type v7 has no canonical pin = ambiguity, v8 pin owed; (2) S1 covers B057-B058 vs Ravi B057-B059 + B059 narration line, inherited from job-1 segmentation divergence, each pack faithful to its own segments.json input; (3) cite sha differs per side, type requires only a resolving sha. Lifecycle stays DONE.
+- '2026-12-16T01:29:00+00:00 HELD->DONE paperwork close: pack written 20:17 EST, checks PASS, cross-review PASS; claimed_at/own_minutes not recorded (no claim, start not stamped) so left blank; divergence: pack unit unit-06 vs Ravi U6, PDF-SEG-CONTEXT has no canonical pin (finding for next version, pack not edited)'
+- '2026-12-16T01:33:00+00:00 cross-review by Ravi PASS: D1 pdf_checks context exit 0, D2 container_checks note exit 0 (rerun 20:33 EST against fresh git, local==git); review_method sample 5 claims resolved at cited sha 58812c1, 0/5 wrong (S1 B057+B058 P1/P2 no consolidations matches her segments.json; B057/B058 narration, B056 hinge, purpose-composite, verbatim-except-B060/B059.1 all match TRANSCRIPT_LOCKED.md; cited blobs equal pinned source shas). Divergences vs Ravi pack, none her error: (1) unit unit-06 vs U6, both exit 0, type v7 has no canonical pin = ambiguity, v8 pin owed; (2) S1 covers B057-B058 vs Ravi B057-B059 + B059 narration line, inherited from job-1 segmentation divergence, each pack faithful to its own segments.json input; (3) cite sha differs per side, type requires only a resolving sha. Lifecycle stays DONE.'
 held_since: '2026-12-16T01:17:00+00:00'
 held_count: 1
 ---
@@ -119,13 +119,13 @@ Instance front matter; producer outputs for depends_on; locked transcript + inje
 3. Seal final commit; readback `git show FETCH_HEAD:<path> | cmp - <path>` per target file; submit note carries `instance: <instance_id>` and `result: <...>` lines. (~1 min)
 ## 4. Done-check (deterministic)
 - Commit touches exactly target_files; JSON diff inside target_paths (+may_create_paths CREATE only); FILL/LINK no key add/remove.
-- Deliverable checks pass; pdf_checks context refuses fake cite, uncited claim, non-claim prose line, duplicate header, carry_in substring (U10/seg-10 for U1/seg-1), standards ids != minted set (X9 Z9 plant), header segment != scope; CRLF pack passes; empty note refuses; good pack with space-joined standards_ids substituted into the quoted check exits 0 (r5: unquoted space form exited 2 'unrecognized arguments').
+- 'Deliverable checks pass; pdf_checks context refuses fake cite, uncited claim, non-claim prose line, duplicate header, carry_in substring (U10/seg-10 for U1/seg-1), standards ids != minted set (X9 Z9 plant), header segment != scope; CRLF pack passes; empty note refuses; good pack with space-joined standards_ids substituted into the quoted check exits 0 (r5: unquoted space form exited 2 ''''unrecognized arguments'''').'
 ## 5. Report + git stamp
 Subject instance_id change. Trailers Job-Type:PDF-SEG-CONTEXT@v7 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
 ## 6. Failure
 Checker refusal fix once, second FAILED cause. Kill at 20 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.
 
 ## Step stamps (EST)
-- step1 claim: 20:17 refused/not attempted HELD (dependency SUBMITTED, cross-review PASS in r-873, DONE stamp pending in engine) — mirrors Ravi side HELD r-875
-- step2 pack: 20:17 written from Noema job-1 segments S1 B057-B058
-- step3 checks+note: wake2013 note n-1939; seal NOT done (no claim)
+- 'step1 claim: 20:17 refused/not attempted HELD (dependency SUBMITTED, cross-review PASS in r-873, DONE stamp pending in engine) — mirrors Ravi side HELD r-875'
+- 'step2 pack: 20:17 written from Noema job-1 segments S1 B057-B058'
+- 'step3 checks+note: wake2013 note n-1939; seal NOT done (no claim)'

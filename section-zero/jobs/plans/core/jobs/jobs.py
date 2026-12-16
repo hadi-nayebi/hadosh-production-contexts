@@ -101,7 +101,11 @@ def type_path(tid):
 def inst_path(iid): return os.path.join(INST, iid + ".md")
 def all_inst():
     for p in sorted(glob.glob(os.path.join(INST, "*.md"))):
-        fm, body = read(p); yield p, fm, body
+        try:
+            fm, body = read(p)
+        except Exception as e:  # FR2-2038: one hand-edited instance (unquoted ": " in history) crashed readiness for every job
+            print(f"WARN unreadable instance {p}: {str(e).splitlines()[0] if str(e) else e}", file=sys.stderr); continue
+        yield p, fm, body
 
 def bucket(m):
     for b in BUCKETS:

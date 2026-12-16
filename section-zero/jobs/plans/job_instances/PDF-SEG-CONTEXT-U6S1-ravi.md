@@ -67,7 +67,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U6S1-ravi
 type_version: 7
-lifecycle: DONE
+lifecycle: INVALIDATED
 held_on: ''
 objective: Context pack for Unit 6 segment 1 (B057-B059) from Ravi job 1 segments (first-run job 2)
 source:
@@ -105,7 +105,8 @@ history:
 - 2026-12-16T01:13:00+00:00 PLANNED->PENDING minted
 - 2026-12-16T01:13:04+00:00 PENDING->HELD waiting PDF-SEGMENT-U6-ravi
 - 2026-12-16T01:20:35+00:00 HELD->CLAIMABLE inputs ready
-- 2026-12-16T01:29:00+00:00 CLAIMABLE->DONE paperwork close: pack written 20:12:45 EST, D1/D2 exit 0 20:13:10 EST, cross-review PASS; claimed_at is first claim attempt (refused HELD), own_minutes claim-attempt->checks; divergence: pack unit U6 vs Noema unit-06, PDF-SEG-CONTEXT has no canonical pin (finding for next version, pack not edited)
+- '2026-12-16T01:29:00+00:00 CLAIMABLE->DONE paperwork close: pack written 20:12:45 EST, D1/D2 exit 0 20:13:10 EST, cross-review PASS; claimed_at is first claim attempt (refused HELD), own_minutes claim-attempt->checks; divergence: pack unit U6 vs Noema unit-06, PDF-SEG-CONTEXT has no canonical pin (finding for next version, pack not edited)'
+- 2026-12-16T01:40:00+00:00 DONE->INVALIDATED superseded by PDF-SEG-CONTEXT-U6S1-ravi-R under v8; v7 stamp contradicted r-879 hold (n-1943)
 held_since: '2026-12-16T01:13:04+00:00'
 held_count: 1
 ---
@@ -120,13 +121,13 @@ Instance front matter; producer outputs for depends_on; locked transcript + inje
 3. Seal final commit; readback `git show FETCH_HEAD:<path> | cmp - <path>` per target file; submit note carries `instance: <instance_id>` and `result: <...>` lines. (~1 min)
 ## 4. Done-check (deterministic)
 - Commit touches exactly target_files; JSON diff inside target_paths (+may_create_paths CREATE only); FILL/LINK no key add/remove.
-- Deliverable checks pass; pdf_checks context refuses fake cite, uncited claim, non-claim prose line, duplicate header, carry_in substring (U10/seg-10 for U1/seg-1), standards ids != minted set (X9 Z9 plant), header segment != scope; CRLF pack passes; empty note refuses; good pack with space-joined standards_ids substituted into the quoted check exits 0 (r5: unquoted space form exited 2 'unrecognized arguments').
+- 'Deliverable checks pass; pdf_checks context refuses fake cite, uncited claim, non-claim prose line, duplicate header, carry_in substring (U10/seg-10 for U1/seg-1), standards ids != minted set (X9 Z9 plant), header segment != scope; CRLF pack passes; empty note refuses; good pack with space-joined standards_ids substituted into the quoted check exits 0 (r5: unquoted space form exited 2 ''''unrecognized arguments'''').'
 ## 5. Report + git stamp
 Subject instance_id change. Trailers Job-Type:PDF-SEG-CONTEXT@v7 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
 ## 6. Failure
 Checker refusal fix once, second FAILED cause. Kill at 20 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.
 
 ## Step stamps (EST)
-- step1 claim: 20:12:22 refused HELD (dependency not DONE in engine); retried 20:12:26, 20:12:5x after v7 re-mint, still HELD
-- step2 pack: 20:12:45 written (claims decided while reading type+transcript 20:11:50-20:12:45)
-- step3 checks+note: 20:13:10 D1/D2 exit 0; seal NOT done (no claim)
+- 'step1 claim: 20:12:22 refused HELD (dependency not DONE in engine); retried 20:12:26, 20:12:5x after v7 re-mint, still HELD'
+- 'step2 pack: 20:12:45 written (claims decided while reading type+transcript 20:11:50-20:12:45)'
+- 'step3 checks+note: 20:13:10 D1/D2 exit 0; seal NOT done (no claim)'
