@@ -1,0 +1,21 @@
+session_id: caa86421-44ca-45f6-b2d7-1689c3746455
+07:53:56 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+07:54:03 step 1 EXIT 0 fetched muse/sz-jobs head c820f5de2
+07:54:03 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0752 --side ravi --claim
+07:54:19 step 2 EXIT 0 claimed PDF-PANEL-IMAGE-U12S4P10-ravi-PROD
+07:54:19 step 3 RUN read history files + instance + brief + prompt
+07:54:30 step 3 EXIT 0 history+brief+prompt read; P10 stacked word-tile rows, backward threads from final tile, plain paper sheet beside, no text
+07:54:30 DECIDE generate P10 from prompt file verbatim single full-frame; reject collage-split/text/human figures per history, retry once verbatim if split, else BLOCKED
+07:54:30 step 4 RUN media.image_gen prompt verbatim size 1920x1080 output_dir ~/workspace/scratch
+07:55:18 step 4 EXIT 0 generated 1920x1080 webp 2fd05eec; viewed: stacked tile rows, glowing threads from final top tile back to earlier tiles, plain paper sheet blank blocks beside, no readable text/balloons/seam
+07:55:18 DECIDE attempt 1 meets brief core; seal it, binary+seal same commit
+07:55:18 step 5 RUN convert to P10.png, write provenance+submit with full shas
+07:55:51 step 5 EXIT 0 P10.png+provenance+submit written prompt_sha eac87d65 image_sha 8492743e
+07:55:51 step 6 RUN 3 instance deliverable checks
+07:56:02 step 6 EXIT 0 checks 3/3 pass
+07:56:02 step 7 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U12S4P10-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U12S4P10-ravi-PROD/P10.png
+07:56:26 step 7 EXIT 0 seal SUBMITTED own 1.9
+07:56:26 step 8 RUN OPS-LANE-TLDR v11 deliverable checks 1-2 with report_file substituted
+07:56:48 step 8 EXIT 0 TLDR checks 2/2 pass
+07:56:48 step 9 RUN python3 plans/context/jobcommit.py TLDR-B0752 "TestB 0752 PDF-PANEL-IMAGE-U12S4P10 SUBMITTED" --files instance P10.png provenance submit TLDR sessionlog --author ravi
+07:56:50 step 9 EXIT 0 QUEUED TLDR-B0752
