@@ -1,0 +1,19 @@
+[
+ {
+  "job_id": "TLDR-2214a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U6S1-ravi-R3.md",
+   "job_instances/PDF-SEGMENT-U6-ravi-R3.md"
+  ],
+  "deletes": [],
+  "lines_added": 336,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint round3 job1 SEGMENT v16 + job3 DRAFT v8 ravi sides CLAIMABLE (stars 2/1/2)",
+  "enqueued_at": 1797390883.160723
+ }
+]
