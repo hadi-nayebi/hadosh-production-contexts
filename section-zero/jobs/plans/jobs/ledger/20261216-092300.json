@@ -1,0 +1,72 @@
+[
+ {
+  "job_id": "TLDR-B0920",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0920.md",
+   "hq/lane_tldr/TestB/20261216-0920.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0920 MINIMAL picked none, respond gate",
+  "enqueued_at": 1797430907.922143
+ },
+ {
+  "job_id": "TLDR-0920",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0911-resp.md",
+   "hq/lane_tldr/TestB/20261216-0911-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0911 gate",
+  "enqueued_at": 1797430928.909642
+ },
+ {
+  "job_id": "TLDR-0917a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1034.lock",
+   "hq/inbox_ravi/r-1034.md",
+   "job_types/_claims/locks/OPS-LANE-TLDR.review.v11.lock",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "OPS round-1 cross-review r-1034, PIPELINE regen",
+  "enqueued_at": 1797430937.0872786
+ },
+ {
+  "job_id": "SWEEP-0923",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-0913-resp.md",
+   "hq/team_ravi/context-20261216-0920__context__0920.md",
+   "hq/team_ravi/production-20261216-0918__production__0918.md"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 14 drifted text files"
+ }
+]
