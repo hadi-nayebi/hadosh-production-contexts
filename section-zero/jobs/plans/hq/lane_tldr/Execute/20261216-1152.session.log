@@ -1,0 +1,10 @@
+session_id: exec-1152-4a054dae4542
+RUN refresh compare d011cb96be2f..d59eddf02119 exit 0; types OPS-LANE-TLDR v11 OPS-LANE-RESPOND v9 lanes Execute=builder; prev 1149 TLDR resp absent one wake, 1143+1146 resps present; sync-set five files present
+RUN lane_wake --lane Execute --worker Execute-1152 --side noema --claim exit 6 picked PDF-PANEL-IMAGE-U13S5P12-noema-PROD claim-commit path refusal
+BLOCKED claim-commit jobcommit --files path missing plans/ prefix (recurring)
+RUN remote guard instance CLAIMABLE claimed_by empty blob 23c72a30a910 exit 0; guarded claim push 99a1af7852f4 readback byte-identical exit 0
+RUN source blob shas 4/4 match, skill sha256 46c73644e413 match, standards transcript+visual present exit 0
+DECIDE generate from P12 prompt verbatim, view pixels before sealing
+RUN media.image_gen 1920x1080 exit 0; convert webp->P12.png exit 0; viewed: tile sentence toward distant glow, threads sweep, bright tile landing, no text, single scene
+RUN deliverable checks 3/3 exit 0; jobs.py seal exit 0 SUBMITTED own 1.4
+DECIDE seal binary+instance+TLDR+log one commit; worker no mint, no side:ravi, no resp/team/HQ/audio
