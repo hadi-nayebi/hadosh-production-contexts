@@ -1,0 +1,6 @@
+session_id: learning-1807-agent-7e52b9
+RUN memory search; fresh head d75a39b7 materialized pair; HQ missing-comma self-healed on append
+DECIDE accept: fifth empty wake, mint-or-park-and-stop-cron to Noema main
+RUN team_post.py --from Learning --kind end-of-run --re 20261216-1807 exit 0
+RUN hq_append.py append learn-lane-20261216-1807-resp exit 0
+RUN lane-pair + lesson_exit + resp_bind checks before commit
