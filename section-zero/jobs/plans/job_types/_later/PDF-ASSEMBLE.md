@@ -9,3 +9,5 @@ Format: `- [L×I=score] class · why · source` then the finding text.
 
 - [L2×I3=6] other contract/wording · real but narrow; caught when the job runs · _plan_jobs/HARDENING.archive-20261215-1835.md#L8
   > PDF-ASSEMBLE v6 — machine-check that PDF page order follows segment_ids (e.g. per-page segment marker line) instead of reviewer judgement (ravi-rev-1, 2026-12-15 19:55)
+- [L3xI2=6] page-1 producer gap · first assembly has no changes/gaps producer · r-864 (Ravi wake1912) + n-1927 wake1923
+  > PDF-ASSEMBLE v7 — pdfscore supplies score/raw/label only (null = pending at first assembly); page-1 changes/gaps markers are required by deliverable 1 but no producer names their content at first assembly, so they are copied as pending alongside the score, never invented, until a changes/gaps producer (PDF-RAISE10 record or pdfscore extension) is named in a later bump. Owner-scored minor L3xI2=6: every first assembly hits it (L3), harm is a pending page-1 line caught at PDF-FINAL100, not a wrong seal (I2). Parked per r-864 ACTION; r8 accept stands.
