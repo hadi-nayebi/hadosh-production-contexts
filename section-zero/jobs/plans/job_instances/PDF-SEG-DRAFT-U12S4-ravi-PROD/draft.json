@@ -1,0 +1,26 @@
+{
+  "panels": [
+    {
+      "panel_id": "P10",
+      "beat_ids": [
+        "B101"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P10",
+          "text": "This looking back is called attention."
+        },
+        {
+          "panel_id": "P10",
+          "text": "Google's 2017 paper put it right in the title: Attention Is All You Need."
+        }
+      ],
+      "purpose": "name this looking back attention and anchor the name in Google's 2017 paper title, Attention Is All You Need",
+      "panel_brief": "name this looking back attention and anchor the name in Google's 2017 paper title, Attention Is All You Need. Generated comic collage panel in a dark void: stacked copies of one row of word tiles, fine glowing threads running back from the final tile of the top copy to every earlier tile, beside it a plain research paper sheet with a blank cover block rising into view, the backward threads brightening as the paper arrives.",
+      "effect": "The backward threads from the final tile brighten across the stacked sentence copies while a plain research paper sheet rises beside them.",
+      "axis_labels": [],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U12S4-ravi-PROD/briefs/P10.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U12S4-ravi-PROD/briefs/P10.prompt.txt"
+    }
+  ]
+}

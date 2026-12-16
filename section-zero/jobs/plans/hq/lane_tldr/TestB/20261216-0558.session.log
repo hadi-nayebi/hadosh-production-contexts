@@ -1,0 +1,34 @@
+session_id: dc30813d-f71c-442c-9d8c-d8e2660b54d7
+05:58:48 step 0 RUN cd ~/workspace/section-zero/polish && pwd && date && env|grep session; ls OPS-LANE-TLDR and TestB dir
+05:58:48 step 0 EXIT 0 stamp 20261216-0558, session dc30813d-f71c-442c-9d8c-d8e2660b54d7
+05:59:10 step 1 RUN ls -t plans/hq/lane_tldr/TestB/*.md | head; cat latest TLDR and resp
+05:59:10 step 1 EXIT 0 previous TLDR/resp read
+05:59:22 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+05:59:23 step 2 EXIT 128 fresh git fetched
+05:59:33 step 2 EXIT 128 shallow.lock exists, concurrent fetch
+05:59:33 step 3 RUN sleep 5; cd repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+05:59:40 step 3 EXIT 0 fetch retry
+05:59:53 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0558 --side ravi --claim
+05:59:58 step 4 EXIT 0 lane_wake claim output in scratch/testb-0558-wake.txt
+06:00:20 step 5 RUN cat instance, context_pack, history files, _later, previous draft.json/briefs
+06:00:20 step 5 EXIT 0 instance/pack/history read
+06:00:32 step 6 RUN cat U12S2 draft.json+briefs+submit; git hash-object sources; grep B101 transcript
+06:00:32 step 6 EXIT 0 shape and shas read
+06:00:55 step 7 RUN python3 write draft.json briefs/P10.txt briefs/P10.prompt.txt submit note
+06:00:55 step 7 EXIT 0 draft files written
+06:01:05 step 8 RUN run 5 instance deliverable checks extracted from front matter
+06:01:06 step 8 EXIT 0 instance checks done
+06:01:18 step 9 RUN python3 plans/core/jobs/jobs.py --help / seal --help
+06:01:18 step 9 EXIT 0 seal usage read
+06:01:27 step 10 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U12S4-ravi-PROD --output plans/job_instances/PDF-SEG-DRAFT-U12S4-ravi-PROD/draft.json
+06:01:27 step 10 EXIT 0 sealed
+06:02:08 DECIDE purpose copied verbatim from pack, blank paper sheet in brief so generation invents no title text, axis_labels empty (no axis words)
+06:02:08 step 11 RUN write TLDR plans/hq/lane_tldr/TestB/20261216-0558.md
+06:02:08 step 11 EXIT 0 TLDR written
+06:02:19 step 12 RUN run 2 OPS-LANE-TLDR v11 deliverable checks with report_file/lane substituted
+06:02:19 step 12 EXIT 1 OPS checks done
+06:02:32 step 12 EXIT 1 yaml split on --- inside check; retry line-boundary parse (same step)
+06:02:32 step 12 RUN run 2 OPS-LANE-TLDR checks, front matter split on --- line only
+06:02:32 step 12 EXIT 0 OPS checks done
+06:02:46 step 13 RUN sed session RUN 15 in TLDR; python3 plans/context/jobcommit.py TLDR-B0558 "TestB 0558 PDF-SEG-DRAFT-U12S4-ravi-PROD submitted" --files instance draft brief prompt submit TLDR sessionlog --author ravi
+06:02:48 step 13 EXIT 0 jobcommit queued TLDR-B0558
