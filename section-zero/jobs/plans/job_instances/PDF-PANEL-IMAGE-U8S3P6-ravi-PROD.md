@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U8S3P6-ravi-PROD
 type_version: 8
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: tldr0710 prompt fixed upstream single full-frame, reactivating
 objective: PANEL-IMAGE production panel P6 image for Unit 8 S3 from DONE PDF-SEG-DRAFT-U8S3-ravi-PROD draft; graduated type, mint-ahead tldr0642 (D24 depth, ravi claimable 2); CLAIMABLE lane pick, not a
   star round; not shown to Hadi before Unit 6 stamped
@@ -110,8 +110,8 @@ redo_of: ''
 deadline: ''
 claimed_by: Production-0719
 claimed_at: '2026-12-16T12:19:53+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T12:21:37+00:00'
+own_minutes: 1.7
 attempts: 0
 writer: Ravi
 reviewer_writer: Ravi
@@ -142,12 +142,15 @@ history:
 - 2026-12-16T12:19:36+00:00 BLOCKED->HELD tldr0710 prompt fixed upstream single full-frame, reactivating
 - 2026-12-16T12:19:36+00:00 HELD->CLAIMABLE tldr0710 reactivated with changed input
 - 2026-12-16T12:19:53+00:00 CLAIMABLE->CLAIMED by Production-0719
+- 2026-12-16T12:21:37+00:00 CLAIMED->RUNNING
+- 2026-12-16T12:21:37+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U8S3P6-ravi-PROD/P6.png
 kill_at: '2026-12-16T12:29:53+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
 held_since: '2026-12-16T12:19:36+00:00'
 paused_minutes: 0.0
 held_count: 2
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U8S3P6-ravi-PROD/P6.png
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start

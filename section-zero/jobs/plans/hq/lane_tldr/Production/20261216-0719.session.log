@@ -1,0 +1,22 @@
+session_id: prod-20261216-0719-778ac0a1
+07:19:36 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+07:19:47 step 1 EXIT 0 fresh head acc4b270e
+07:19:47 step 2 RUN read OPS-LANE-TLDR v11 and previous Production 0711 TLDR (no resp yet, one wake only)
+07:19:47 step 2 EXIT 0 proceed to claim; stamp 20261216-0719 worker Production-0719
+07:19:47 step 2 DECIDE previous TLDR unanswered for one wake, not more than one, so claim allowed
+07:19:47 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0719 --side ravi --run-kind production --claim
+07:20:08 step 3 EXIT 0 claimed PDF-PANEL-IMAGE-U8S3P6-ravi-PROD PDF-PANEL-IMAGE@v8 kill 07:29:53 EST history 4 lines skill 46c73644e413
+07:20:08 step 4 RUN read history files + instance + brief/prompt + existing P6 provenance/submit
+07:20:32 step 4 EXIT 0 history read; held_on says prompt fixed upstream single full-frame reactivating; current prompt_sha 7d4e25e1a871 differs old ccd2b68fe74f; existing P6 is old split evidence, never seal it
+07:20:32 step 4 DECIDE generate once verbatim from current prompt_file 1920x1080, view pixels, seal SUBMITTED only if single scene no text/seam, else BLOCKED
+07:20:32 step 5 RUN media.image_gen prompt=briefs/P6.prompt.txt verbatim size 1920x1080
+07:21:08 step 5 EXIT 0 generated 821b2883-6093-4c30-90ea-b452b2043629 1920x1080; viewed pixels single full-frame dark sphere filling frame, glowing points on curved shell, interior black closed, no text/balloons/seam/sub-panels
+07:21:08 step 6 RUN convert webp to P6.png, write provenance + submit note, sha256
+07:21:18 step 6 EXIT 0 P6.png written image_sha f39a7de967c0 prompt_sha 7d4e25e1a871 provenance+submit updated
+07:21:18 step 7 RUN 3 instance deliverable checks from instance front matter
+07:21:36 step 7 EXIT 0 3/3 instance deliverable checks exit 0
+07:21:36 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U8S3P6-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U8S3P6-ravi-PROD/P6.png
+07:22:19 step 8 EXIT 0 lifecycle SUBMITTED claimed_by Production-0719 own 1.7 min
+07:22:19 step 9 RUN write TLDR 20261216-0719.md and run OPS-LANE-TLDR v11 deliverable checks
+07:22:37 step 9 EXIT 0 OPS-LANE-TLDR v11 deliverable checks 2/2 exit 0
+07:22:37 step 10 RUN python3 plans/context/jobcommit.py TLDR-P0719 "Production 0719 SUBMITTED U8S3P6 panel single scene" --files plans/job_instances/PDF-PANEL-IMAGE-U8S3P6-ravi-PROD.md plans/job_instances/PDF-PANEL-IMAGE-U8S3P6-ravi-PROD/P6.png plans/job_instances/PDF-PANEL-IMAGE-U8S3P6-ravi-PROD/P6.provenance.txt plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U8S3P6-ravi-PROD-submit.md plans/hq/lane_tldr/Production/20261216-0719.md plans/hq/lane_tldr/Production/20261216-0719.session.log --author ravi
