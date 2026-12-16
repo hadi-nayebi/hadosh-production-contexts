@@ -1,0 +1,100 @@
+{
+  "segment": "S1",
+  "panel_ids": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+  ],
+  "panel_count": 4,
+  "panel_images": [
+    {
+      "panel_id": "P1",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U4S1P1-ravi-CAL/P1.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U4S1P1-ravi-CAL/P1.provenance.txt",
+      "prompt_sha": "a8b2de6b31f96e554975c54f3fef3ab4ad9c7a6117e7ccd3fe44dc64f5d599ce",
+      "image_sha": "0640410aea2c61d4f3ecd92d40e254cb81e5fc45b1ef84f0b1b2d4c76244d8c6"
+    },
+    {
+      "panel_id": "P2",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-ravi-CAL/P2.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-ravi-CAL/P2.provenance.txt",
+      "prompt_sha": "b9adb9b0fec43faa2c4ccacde856f3474edbae1fbd0e62e1ddcea9203b32505a",
+      "image_sha": "b5a4e7b21dde93e8d447342b0bc4e59ccbe5d20f56f8b57e28830aeaf8436436"
+    },
+    {
+      "panel_id": "P3",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U4S1P3-ravi-CAL/P3.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U4S1P3-ravi-CAL/P3.provenance.txt",
+      "prompt_sha": "42a911e89320ab263e8da441e77eb8b694750a5f4685e5a1c9f90ad75722f127",
+      "image_sha": "f24088162a8f761cc9c0f795f080b42c69fbef0536a9862280c9b983f4fc9e02"
+    },
+    {
+      "panel_id": "P4",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U4S1P4-ravi-CAL/P4.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U4S1P4-ravi-CAL/P4.provenance.txt",
+      "prompt_sha": "8bfd9579568f83437b124db132cb1c83c5f1d9bc1105a05e6eea4f81f09b6732",
+      "image_sha": "09b1a1fedaf015e114bf1ca9406f0c92cbdbd3e65262992624ece522c468c358"
+    }
+  ],
+  "silent_panel_ids": [],
+  "pages": [
+    {
+      "panel_ids": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P1",
+          "lettering": "You **guessed** it again."
+        },
+        {
+          "panel_id": "P2",
+          "lettering": "We need a **third number**, pointing straight up from the tray."
+        },
+        {
+          "panel_id": "P3",
+          "lettering": "Let this grid mark a **reference speed**."
+        },
+        {
+          "panel_id": "P4",
+          "lettering": "The speedboat points **above** it."
+        },
+        {
+          "panel_id": "P4",
+          "lettering": "The slower houseboat points **below**."
+        }
+      ],
+      "axis_labels": [
+        {
+          "panel_id": "P1",
+          "labels": [
+            "Size",
+            "History"
+          ]
+        },
+        {
+          "panel_id": "P2",
+          "labels": [
+            "SPEED"
+          ]
+        },
+        {
+          "panel_id": "P3",
+          "labels": [
+            "SPEED"
+          ]
+        },
+        {
+          "panel_id": "P4",
+          "labels": [
+            "SPEED"
+          ]
+        }
+      ]
+    }
+  ]
+}

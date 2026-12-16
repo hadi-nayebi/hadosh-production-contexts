@@ -1,0 +1,22 @@
+session_id: worker-TestB-20261216-1540-91d7d14e
+15:40:29 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; check prev TLDR resp
+15:40:30 step 1 EXIT 0 fresh git fetch; prev TLDR 1536 resp present
+15:40:33 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1540 --side ravi --claim
+15:40:51 step 2 EXIT 0 lane_wake output in scratch/testb-1540-wake.txt
+15:41:07 step 3 RUN read HISTORY 13 files + claimed instance front matter/deliverables
+15:41:29 step 3 EXIT 0 history 13 files read; draft P1-P4 balloons 5 axis Size/History,SPEED,SPEED,SPEED
+15:41:29 step 4 RUN verify source git shas; jobs.py --help; contact sheet P1-P4
+15:41:30 step 4 EXIT 0 sources verified; contact sheet scratch/testb-1540-panels.jpg
+15:41:55 step 5 RUN write pages.json + submit note from draft/provenance shas
+15:41:55 step 5 EXIT 0 pages.json + submit note written
+15:42:00 step 6 RUN instance deliverable checks (4) extracted from front matter
+15:42:08 step 6 EXIT 0 deliverable checks run
+15:42:15 step 7 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U4S1-ravi-CAL --output plans/job_instances/PDF-SEG-IMAGE-U4S1-ravi-CAL/pages.json
+15:42:15 step 7 EXIT 0 seal
+15:42:32 DECIDE bold guessed/third number/reference speed/above/below, words verbatim from draft; calibration drawn-balloon gap is finding not hand-patch
+15:42:32 step 8 RUN write TLDR 20261216-1540.md
+15:42:32 step 8 EXIT 0 TLDR written
+15:42:36 step 9 RUN OPS-LANE-TLDR deliverable checks (2) on TLDR file
+15:42:36 step 9 EXIT 0 TLDR checks run
+15:42:48 step 10 RUN python3 plans/context/jobcommit.py TLDR-B1540 "TestB 1540 PDF-SEG-IMAGE-U4S1-ravi-CAL SUBMITTED" --files plans/job_instances/PDF-SEG-IMAGE-U4S1-ravi-CAL.md plans/job_instances/PDF-SEG-IMAGE-U4S1-ravi-CAL/pages.json plans/hq/inbox_ravi/PDF-SEG-IMAGE-U4S1-ravi-CAL-submit.md plans/hq/lane_tldr/TestB/20261216-1540.md plans/hq/lane_tldr/TestB/20261216-1540.session.log --author ravi
+15:42:50 step 10 EXIT 0 jobcommit queued TLDR-B1540

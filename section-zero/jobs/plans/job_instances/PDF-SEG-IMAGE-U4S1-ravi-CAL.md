@@ -98,7 +98,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-IMAGE-U4S1-ravi-CAL
 type_version: 11
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'PDF-SEG-IMAGE unit-04 S1: place panels P1-P4 and letter balloons from PDF-SEG-DRAFT-U4S1-ravi-CAL + PDF-PANEL-IMAGE-U4S1P1-ravi-CAL, PDF-PANEL-IMAGE-U4S1P2-ravi-CAL, PDF-PANEL-IMAGE-U4S1P3-ravi-CAL,
   PDF-PANEL-IMAGE-U4S1P4-ravi-CAL; page compared to approved U4 page 2; CALIBRATION (deviation C173, Hadi 2026-12-16 12:53 + 13:54; no star, no production): expected output is the same kind as approved
@@ -153,8 +153,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T20:42:15+00:00'
+own_minutes: 1.4
 attempts: 1
 writer: Ravi
 reviewer_writer: Ravi
@@ -182,6 +182,8 @@ history:
 - '2026-12-16T19:50:53+00:00 HELD->ESCALATED producer held twice: PDF-PANEL-IMAGE-U4S1P1-ravi-CAL,PDF-PANEL-IMAGE-U4S1P2-ravi-CAL,PDF-PANEL-IMAGE-U4S1P3-ravi-CAL,PDF-PANEL-IMAGE-U4S1P4-ravi-CAL'
 - '2026-12-16T20:31:12+00:00 ESCALATED->CLAIMABLE attempt 1: all depends_on DONE stamped (DRAFT CAL + PANEL P1-P4 CAL, P3/P4 n-2219); escalation was producer-held-twice, inputs now landed'
 - 2026-12-16T20:40:50+00:00 CLAIMABLE->CLAIMED by TestB-1540
+- 2026-12-16T20:42:15+00:00 CLAIMED->RUNNING
+- 2026-12-16T20:42:15+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-IMAGE-U4S1-ravi-CAL/pages.json
 held_since: '2026-12-16T19:14:08+00:00'
 held_count: 1
 chain_strikes: 0
@@ -198,6 +200,7 @@ claimed_at: '2026-12-16T20:40:50+00:00'
 kill_at: '2026-12-16T21:00:50+00:00'
 skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
 skill_sha: f563cd7b84114e4a327b15e26fa8437e5890d9cfe518c8d118b227e96dd22b61
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-IMAGE-U4S1-ravi-CAL/pages.json
 ---
 # PDF-SEG-IMAGE — Place panels and letter balloons
 ## 1. Start

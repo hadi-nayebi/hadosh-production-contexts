@@ -1,0 +1,90 @@
+[
+ {
+  "job_id": "TLDR-1541",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1541.md",
+   "hq/lane_tldr/Context/20261216-1541.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1541 picked none exit5 own ASSET-PLAN-U4-ravi-R14",
+  "enqueued_at": 1797453741.7931476
+ },
+ {
+  "job_id": "TLDR-P1541",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1541.md",
+   "hq/lane_tldr/Production/20261216-1541.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1541 picked none exit4",
+  "enqueued_at": 1797453745.27075
+ },
+ {
+  "job_id": "TLDR-B1540",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-IMAGE-U4S1-ravi-CAL-submit.md",
+   "hq/lane_tldr/TestB/20261216-1540.md",
+   "hq/lane_tldr/TestB/20261216-1540.session.log",
+   "job_instances/PDF-SEG-IMAGE-U4S1-ravi-CAL.md",
+   "job_instances/PDF-SEG-IMAGE-U4S1-ravi-CAL/pages.json"
+  ],
+  "deletes": [],
+  "lines_added": 145,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1540 PDF-SEG-IMAGE-U4S1-ravi-CAL SUBMITTED",
+  "enqueued_at": 1797453770.6185865
+ },
+ {
+  "job_id": "TLDR-1541resp",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1541-resp.md",
+   "hq/lane_tldr/Context/20261216-1541-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1541 agent response",
+  "enqueued_at": 1797453775.4441416
+ },
+ {
+  "job_id": "SWEEP-1543",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1539-resp.md",
+   "hq/team_ravi/context-20261216-1540__context__1540.md",
+   "hq/team_ravi/production-20261216-1540__production__1540.md"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
