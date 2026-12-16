@@ -1,0 +1,13 @@
+session_id: worker-forward-1054-3951d13e
+RUN sync head 73305d026ea33a19abbcb5385517760c13d309fa fetch 38 exit 0; first sync attempt fetch_gate exit 3 refused 292 (other lanes lane_tldr missing locally) narrowed to Forward lane_tldr + sync set
+DECIDE OPS-LANE-TLDR v11 fresh (body v10) follow v11; OPS-LANE-RESPOND v9; lanes Forward builder max_claimed 1
+DECIDE previous Forward 1048 TLDR no resp at sync head = one wake gap named not blocking; 1036 pair closed
+RUN ls five sync-set files exit 0 all present
+start 10:58:08 EST
+RUN lane_wake Forward-1054 --side noema --claim exit 6 CLAIM-COMMIT FAILED PDF-PANEL-IMAGE-U11S6P14-noema-PROD jobcommit path missing plans/ prefix, no HISTORY block
+RUN source blob sha verify draft/brief/prompt/STANDARDS exit 0 all match; skill_sha 46c73644 matches pinned
+RUN push.py claim exit 0 remote CLAIMABLE verified, claim commit cbc3a3738372ebe1325f327cb0f9d659e234cbd5 read back byte-identical
+RUN media.image_gen prompt verbatim attempt 1 exit 0 1920x1080; viewed P14.png same card two windows arrows opposite no text
+RUN instance deliverable checks 1-3 verbatim exit 0
+RUN jobs.py seal exit 0 SUBMITTED own 1.9 min
+RUN OPS-LANE-TLDR v11 deliverable checks exit 0 (see above)

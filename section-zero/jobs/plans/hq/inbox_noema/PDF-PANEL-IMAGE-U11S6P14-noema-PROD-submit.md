@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U11S6P14-noema-PROD
+result: SUBMITTED P14.png 1920x1080 viewed: one plain glowing card above two open context window frames side by side, left frame card arrow up-right, right frame same card arrow down-left, different stacked pages in each frame, dark void, no readable text; provenance prompt_sha/image_sha bound; claim landed cbc3a3738372 before generation, seal in one commit with TLDR+session log
