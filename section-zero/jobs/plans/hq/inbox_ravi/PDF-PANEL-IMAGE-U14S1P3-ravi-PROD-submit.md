@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U14S1P3-ravi-PROD
+result: P3.png 1920x1080 single full-frame dark void, shallow wooden tray with two solid arrows rising side by side up-right at visibly different angles, tiny canoe on blue arrow, tiny kayak on dark arrow with warm-lit tip; no text/letters/numbers/balloons/collage split/seam seen on viewing attempt 1; provenance prompt_sha 3f7117799075 image_sha f52f225823f8

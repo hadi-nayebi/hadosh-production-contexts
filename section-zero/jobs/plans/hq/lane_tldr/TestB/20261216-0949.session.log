@@ -1,0 +1,33 @@
+session_id: TestB-0949-worker-1797432595
+09:49:46 step 1 RUN ls plans/hq/lane_tldr/TestB/; cat plans/job_types/ops/OPS-LANE-TLDR.md
+09:49:46 step 1 EXIT 0 OPS-LANE-TLDR v11 read; latest 0946 with resp present
+09:49:55 step 2 RUN cat plans/hq/lane_tldr/TestB/20261216-0946.md; head plans/hq/lane_tldr/TestB/20261216-0946.session.log
+09:49:55 step 2 EXIT 0 0946 picked none mint-starved, paired resp present; proceed
+09:50:01 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log --oneline -3 FETCH_HEAD
+09:50:02 step 3 EXIT 0 fresh git fetched
+09:50:07 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0949 --side ravi --claim
+09:50:17 step 4 EXIT 0 lane_wake output in scratch/testb-0949-wake.txt
+09:50:24 step 5 RUN cat history files + instance + briefs/P3.txt + briefs/P3.prompt.txt
+09:50:33 step 5 EXIT 0 claimed TestB-0949; brief two tray arrows canoe/kayak single full-frame dark void, kayak tip warm, no text
+09:50:33 step 6 RUN cat prior provenance+submit example
+09:50:33 step 6 EXIT 0 provenance/submit shape read
+09:50:33 DECIDE generate verbatim prompt file, single full-frame, avoid collage split/off-brief figures per history
+09:50:33 step 7 RUN media.image_gen prompt=briefs/P3.prompt.txt verbatim size=1920x1080
+09:50:51 step 7 EXIT 0 media.image_gen 1920x1080 webp id a19044a7-5458-4d38-829b-60083ee16215
+09:50:51 step 8 RUN convert webp to plans/job_instances/PDF-PANEL-IMAGE-U14S1P3-ravi-PROD/P3.png
+09:50:52 step 8 EXIT 0 P3.png written
+09:51:02 DECIDE viewed P3.png attempt 1: single full-frame dark void, wooden tray, two solid arrows up-right at visibly different angles, canoe on blue arrow, kayak on dark arrow with warm-lit tip, no text/letters/numbers/balloons/split/seam; seal attempt 1, no re-prompt
+09:51:10 step 9 RUN write provenance+submit note; sha256 prompt+image
+09:51:10 step 9 EXIT 0 provenance+submit written
+09:51:18 step 10 RUN 3 instance deliverable checks from front matter
+09:51:20 step 10 EXIT 0 deliverable checks
+09:51:36 step 11 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U14S1P3-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U14S1P3-ravi-PROD/P3.png
+09:51:36 step 11 EXIT 0 sealed
+09:51:59 step 12 RUN write TLDR plans/hq/lane_tldr/TestB/20261216-0949.md
+09:51:59 step 12 EXIT 0 TLDR written
+09:51:59 step 13 RUN OPS-LANE-TLDR v11 deliverable checks 1+2 with report_file/lane fills
+09:51:59 step 13 EXIT 1 TLDR checks
+09:52:08 step 13b RUN OPS-LANE-TLDR checks with line-delimited front matter parse (13 failed on yaml split, not TLDR)
+09:52:08 step 13b EXIT 0 TLDR checks
+09:52:19 step 14 RUN python3 plans/context/jobcommit.py TLDR-B0949 "TestB 0949 PDF-PANEL-IMAGE-U14S1P3-ravi-PROD submitted" --files instance P3.png provenance submit TLDR session.log --author ravi
+09:52:20 step 14 EXIT 0 jobcommit queued TLDR-B0949 (verify in fresh git, agent action 2)
