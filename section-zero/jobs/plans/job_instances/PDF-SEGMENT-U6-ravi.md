@@ -78,7 +78,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U6-ravi
 type_version: 10
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: Split Unit 6 locked transcript into page-sized segments (first-run test job 1, Ravi side)
 source:
@@ -117,8 +117,15 @@ history:
 - 2026-12-16T01:07:31+00:00 CLAIMABLE->CLAIMED by ravi-context
 - 2026-12-16T01:08:29+00:00 CLAIMED->RUNNING steps 2-4
 - 2026-12-16T01:08:39+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEGMENT-U6-ravi/segments.json
+- 2026-12-16T01:20:29+00:00 SUBMITTED->IN_REVIEW by noema
+- 2026-12-16T01:20:29+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T01:27:31+00:00'
 seal_output: plans/job_instances/PDF-SEGMENT-U6-ravi/segments.json
+review:
+  by: noema
+  verdict: 'yes'
+  evidence: queueR80 rerun D1 PASS exit0 D3 exit0 transcript blob 63f7522f eq pin; boundary read n-1939-wake2013 PASS
+  at: '2026-12-16T01:20:29+00:00'
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into page-sized segments

@@ -67,8 +67,8 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U6S1-ravi
 type_version: 7
-lifecycle: HELD
-held_on: PDF-SEGMENT-U6-ravi
+lifecycle: CLAIMABLE
+held_on: ''
 objective: Context pack for Unit 6 segment 1 (B057-B059) from Ravi job 1 segments (first-run job 2)
 source:
 - path: plans/job_instances/PDF-SEGMENT-U6-ravi/segments.json
@@ -104,6 +104,7 @@ reviewer_writer: Ravi
 history:
 - 2026-12-16T01:13:00+00:00 PLANNED->PENDING minted
 - 2026-12-16T01:13:04+00:00 PENDING->HELD waiting PDF-SEGMENT-U6-ravi
+- 2026-12-16T01:20:35+00:00 HELD->CLAIMABLE inputs ready
 held_since: '2026-12-16T01:13:04+00:00'
 held_count: 1
 ---
