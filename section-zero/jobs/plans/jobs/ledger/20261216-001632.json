@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "TLDR-0016m",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-919.md"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-919: Noema side chat onto real lane path; U8 + DRAFT R4 mints owed",
+  "enqueued_at": 1797398153.6952188
+ },
+ {
+  "job_id": "SWEEP-0016",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0010-resp.md",
+   "hq/team_ravi/context-20261216-0013__context__0013.md",
+   "hq/team_ravi/liaison-20261216-0014__liaison__0014.md"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
