@@ -35,6 +35,13 @@ either, claimed_head refuses naming both routes (watchdog1308).
 Repeated identical elements are separate rows distinguished by an integer
 occurrence field (r7); depends cycles refuse (r7); cites must exist inside
 the PDF page/panel bounds and transcript beat ids given on the CLI (r7).
+--row-shape unique (ASSET-PLAN v20, watchdog1313, r-1081): one row per
+unique asset (medium+role unique, occurrence refused), cite is the list of
+every occurrence cite, and the header carries panels_walked (every panel
+in bounds exactly once) + empty_panels [{panel, reason}] with reason in
+{score-page, appendix, repeat, blank}; a non-empty panel no row cites and
+an empty panel a row cites both refuse. Default occurrence shape keeps
+v19-and-earlier instances checkable verbatim.
 Exit: 0 ok · 3 refused (printed) · 2 usage/unreadable.
 """
 import datetime, hashlib, json, os, re, subprocess, sys
@@ -81,12 +88,22 @@ def load_strict(path):
         return json.load(fh, object_pairs_hook=hook)
 
 
-def check(plan, registry, catalog_ids, expect=None, bounds=None):
+EMPTY_REASONS = {"score-page", "appendix", "repeat", "blank"}
+def check(plan, registry, catalog_ids, expect=None, bounds=None, row_shape="occurrence"):
+    unique = row_shape == "unique"
     if not isinstance(plan, dict):
         return "plan is not an object"
-    extra = set(plan) - {"unit", "pdf_sha", "registry_sha", "transcript_sha", "assets"}
+    header_keys = {"unit", "pdf_sha", "registry_sha", "transcript_sha", "assets"}
+    if unique:
+        header_keys |= {"panels_walked", "empty_panels"}
+        if bounds is None:
+            return "row-shape unique needs PDF bounds to bind panels_walked"
+        for k in ("panels_walked", "empty_panels"):
+            if k not in plan:
+                return f"plan header missing {k} (row-shape unique binds the panel walk)"
+    extra = set(plan) - header_keys
     if extra:
-        return f"plan header extra keys {sorted(extra)} (header is unit/pdf_sha/registry_sha/transcript_sha/assets only)"
+        return f"plan header extra keys {sorted(extra)} (header is {sorted(header_keys)} only)"
     for k in ("unit", "pdf_sha", "registry_sha", "transcript_sha"):
         if not isinstance(plan.get(k), str) or not plan[k].strip():
             return f"plan header missing {k}"
@@ -108,7 +125,7 @@ def check(plan, registry, catalog_ids, expect=None, bounds=None):
         if a["id"] in reg:
             return f"duplicate registry id: {a['id']}"
         reg[a["id"]] = a
-    seen, seen_cites, base_occs = set(), set(), {}
+    seen, seen_cites, base_occs, seen_assets, cited_panels = set(), set(), {}, set(), set()
     for r in rows:
         if not isinstance(r, dict):
             return "asset row is not an object"
@@ -123,36 +140,56 @@ def check(plan, registry, catalog_ids, expect=None, bounds=None):
             return f"{rid}: medium {r.get('medium')!r} not in {sorted(MEDIA)}"
         if not isinstance(r.get("role"), str) or not r["role"].strip():
             return f"{rid}: role is not a non-empty string"
-        cite = r.get("cite")
-        if not isinstance(cite, str) or not CITE.match(cite):
-            return f"{rid}: cite {cite!r} is not p<page>.<panel> or cue:<beat>"
-        if cite.startswith("p"):
-            page, panel = cite[1:].split(".")
-            if int(page) < 1 or int(panel) < 1:
-                return f"{rid}: cite {cite} has a zero page or panel"
-            if bounds and (int(page) > bounds["pdf_pages"]
-                           or int(panel) > bounds["panels_per_page"]):
-                return f"{rid}: cite {cite} outside PDF bounds {bounds['pdf_pages']} pages x {bounds['panels_per_page']} panels"
-        elif r["medium"] != "audio":
-            return f"{rid}: cue cite on a {r['medium']} row (cue is audio-only)"
-        elif bounds is not None and cite[4:] not in bounds["beat_ids"]:
-            return f"{rid}: cue cite {cite} names no transcript beat"
+        if unique:
+            # v20: one row per unique asset; a second medium+role row is
+            # the per-occurrence shape that diverged 61 vs 556 (r-1081).
+            asset_key = (r["medium"], norm_role(r["role"]))
+            if asset_key in seen_assets:
+                return (f"{rid}: duplicate unique asset {asset_key} "
+                        "(row-shape unique: one row per asset, every "
+                        "occurrence cite in its cite list)")
+            seen_assets.add(asset_key)
+            if "occurrence" in r:
+                return f"{rid}: occurrence refused in row-shape unique"
+            cites = r.get("cite")
+            if not isinstance(cites, list) or not cites:
+                return f"{rid}: cite {cites!r} is not a non-empty list of occurrence cites (row-shape unique)"
+            if len(set(map(str, cites))) != len(cites):
+                return f"{rid}: duplicate cite in cite list {cites!r}"
+        else:
+            cites = [r.get("cite")]
+        for cite in cites:
+            if not isinstance(cite, str) or not CITE.match(cite):
+                return f"{rid}: cite {cite!r} is not p<page>.<panel> or cue:<beat>"
+            if cite.startswith("p"):
+                page, panel = cite[1:].split(".")
+                if int(page) < 1 or int(panel) < 1:
+                    return f"{rid}: cite {cite} has a zero page or panel"
+                if bounds and (int(page) > bounds["pdf_pages"]
+                               or int(panel) > bounds["panels_per_page"]):
+                    return f"{rid}: cite {cite} outside PDF bounds {bounds['pdf_pages']} pages x {bounds['panels_per_page']} panels"
+                cited_panels.add(cite)
+            elif r["medium"] != "audio":
+                return f"{rid}: cue cite on a {r['medium']} row (cue is audio-only)"
+            elif bounds is not None and cite[4:] not in bounds["beat_ids"]:
+                return f"{rid}: cue cite {cite} names no transcript beat"
         occ = r.get("occurrence")
         if occ is not None and (not isinstance(occ, int) or isinstance(occ, bool) or occ < 1):
             return f"{rid}: occurrence {occ!r} is not a positive integer"
-        key = (cite, norm_role(r["role"]), r["medium"], occ)
-        if key in seen_cites:
-            return f"{rid}: duplicate cite+role+medium+occurrence row {key} (repeated identical elements need distinct occurrence)"
-        seen_cites.add(key)
-        # r12: identical rows distinguished only by occurrence null vs 1
-        # passed; null counts as no occurrence, so every repeated
-        # cite+role+medium row needs its own positive-integer occurrence.
-        base = key[:3]
-        if base in base_occs and (occ is None or None in base_occs[base]):
-            return (f"{rid}: repeated identical cite+role+medium row {base} "
-                    "needs a distinct positive-integer occurrence on every "
-                    "such row (occurrence null counts as no occurrence)")
-        base_occs.setdefault(base, []).append(occ)
+        for cite in cites:
+            key = (cite, norm_role(r["role"]), r["medium"], occ)
+            if key in seen_cites:
+                return f"{rid}: duplicate cite+role+medium+occurrence row {key} (repeated identical elements need distinct occurrence)"
+            seen_cites.add(key)
+            # r12: identical rows distinguished only by occurrence null vs 1
+            # passed; null counts as no occurrence, so every repeated
+            # cite+role+medium row needs its own positive-integer occurrence.
+            base = key[:3]
+            if base in base_occs and (occ is None or None in base_occs[base]):
+                return (f"{rid}: repeated identical cite+role+medium row {base} "
+                        "needs a distinct positive-integer occurrence on every "
+                        "such row (occurrence null counts as no occurrence)")
+            base_occs.setdefault(base, []).append(occ)
         prod, reuse = r.get("producer"), r.get("reuse")
         if prod is not None and not isinstance(prod, str):
             return f"{rid}: producer is not a string"
@@ -196,6 +233,34 @@ def check(plan, registry, catalog_ids, expect=None, bounds=None):
             if a.get("medium") != r["medium"] or norm_role(a.get("role","")) != norm_role(r["role"]):
                 return (f"{rid}: reuse {reuse!r} is {a.get('medium')}/"
                         f"{a.get('role')}, row needs {r['medium']}/{r['role']}")
+    if unique:
+        walked = plan["panels_walked"]
+        want = {f"p{pg}.{pn}" for pg in range(1, bounds["pdf_pages"] + 1)
+                for pn in range(1, bounds["panels_per_page"] + 1)}
+        if not isinstance(walked, list) or len(walked) != len(set(map(str, walked))) \
+                or set(walked) != want:
+            return (f"panels_walked does not cover every panel in bounds "
+                    f"exactly once (missing {sorted(want - set(map(str, walked)))[:5]}, "
+                    f"extra {sorted(set(map(str, walked)) - want)[:5]})")
+        empty = plan["empty_panels"]
+        if not isinstance(empty, list):
+            return "empty_panels is not a list"
+        empty_set = set()
+        for e in empty:
+            if not isinstance(e, dict) or set(e) != {"panel", "reason"}:
+                return f"empty_panels entry {e!r} is not {{panel, reason}}"
+            if e["panel"] not in want or e["panel"] in empty_set:
+                return f"empty_panels panel {e['panel']!r} outside bounds or duplicate"
+            if e["reason"] not in EMPTY_REASONS:
+                return (f"empty_panels {e['panel']} reason {e['reason']!r} "
+                        f"not in {sorted(EMPTY_REASONS)} (closed enum, n-2196)")
+            empty_set.add(e["panel"])
+        uncited = want - empty_set - cited_panels
+        if uncited:
+            return f"panels walked but no row cites them and not declared empty: {sorted(uncited)[:5]}"
+        cited_empty = empty_set & cited_panels
+        if cited_empty:
+            return f"panels declared empty but a row cites them: {sorted(cited_empty)[:5]}"
     graph = {r["id"]: r["depends"] for r in rows if r.get("depends")}
     for start in graph:
         path, cur = [], start
@@ -498,23 +563,6 @@ def selftest():
         os.environ["SZ_GIT_ROOT"] = d
         t(claimed_head_error(_sjob, _hs) is None,
           "sync-layout job verified via SZ_GIT_ROOT sibling clone (r-1078)")
-        # tldr1313: clone checked out on an unrelated HEAD (main), jobs
-        # branch only fetched -- FETCH_HEAD carries the claim history.
-        _branch = subprocess.run(["git", "-C", d, "branch", "--show-current"],
-                                 capture_output=True, text=True).stdout.strip()
-        _tip = subprocess.run(["git", "-C", d, "rev-parse", "HEAD"],
-                              capture_output=True, text=True).stdout.strip()
-        open(os.path.join(d, ".git", "FETCH_HEAD"), "w").write(_tip + "\n")
-        subprocess.run(["git", "-C", d, "checkout", "-q", "--orphan", "other"],
-                       capture_output=True)
-        subprocess.run(["git", "-C", d, "-c", "user.email=t@t", "-c",
-                        "user.name=t", "commit", "-q", "--allow-empty",
-                        "-m", "unrelated"], capture_output=True)
-        t(claimed_head_error(_sjob, _hs) is None,
-          "claimed_head verified via FETCH_HEAD when HEAD is another branch (tldr1313)")
-        subprocess.run(["git", "-C", d, "checkout", "-q", _branch],
-                       capture_output=True)
-        os.remove(os.path.join(d, ".git", "FETCH_HEAD"))
         os.environ["SZ_GIT_ROOT"] = _sync
         t(claimed_head_error(_sjob, _hs) is not None,
           "SZ_GIT_ROOT without .git refused (r-1078)")
@@ -789,8 +837,37 @@ def selftest():
            "reuse": "a1", "sticker": True}]),
     ]:
         t(check(dict(base, assets=rows), reg, catalog_ids(d)) is not None, label)
-    print(f"plan_check selftest {ok}/145")
-    return 0 if ok == 145 else 3
+    # v20 row-shape unique plants (watchdog1313, r-1081 divergence)
+    ub = {"pdf_pages": 1, "panels_per_page": 2, "beat_ids": {"B057"}}
+    urow = {"id": "u1", "medium": "image", "role": "chair",
+            "cite": ["p1.1", "p1.2"], "producer": "IMG-GENERATE"}
+    uplan = dict(base, assets=[urow], panels_walked=["p1.1", "p1.2"],
+                 empty_panels=[])
+    t(check(uplan, reg, catalog_ids(d), bounds=ub, row_shape="unique") is None,
+      "unique row with every occurrence cite + full panel walk accepted (v20)")
+    t(check(dict(uplan, assets=[urow, dict(urow, id="u2", cite=["p1.2"])]),
+            reg, catalog_ids(d), bounds=ub, row_shape="unique") is not None,
+      "second medium+role row refused in unique shape (61-vs-556 divergence)")
+    t(check(dict(uplan, assets=[dict(urow, occurrence=1)]),
+            reg, catalog_ids(d), bounds=ub, row_shape="unique") is not None,
+      "occurrence field refused in unique shape (v20)")
+    t(check(dict(uplan, panels_walked=["p1.1"]),
+            reg, catalog_ids(d), bounds=ub, row_shape="unique") is not None,
+      "panels_walked missing a panel refused (v20)")
+    t(check(dict(uplan, assets=[dict(urow, cite=["p1.1"])],
+                 empty_panels=[{"panel": "p1.2", "reason": "banana"}]),
+            reg, catalog_ids(d), bounds=ub, row_shape="unique") is not None,
+      "empty_panels free-text reason refused, closed enum (n-2196)")
+    t(check(dict(uplan, empty_panels=[{"panel": "p1.2", "reason": "blank"}]),
+            reg, catalog_ids(d), bounds=ub, row_shape="unique") is not None,
+      "panel declared empty but cited by a row refused (v20)")
+    t(check(dict(uplan, assets=[dict(urow, cite=["p1.1"])]),
+            reg, catalog_ids(d), bounds=ub, row_shape="unique") is not None,
+      "walked panel uncited and not declared empty refused (v20)")
+    t(check(uplan, reg, catalog_ids(d), bounds=ub) is not None,
+      "unique-shape header refused under legacy occurrence shape (v20)")
+    print(f"plan_check selftest {ok}/153")
+    return 0 if ok == 153 else 3
 
 
 def note_rows(path, n):
@@ -978,16 +1055,9 @@ def claimed_head_error(path, expect):
     if subprocess.run(["git", "-C", root, "cat-file", "-e", f"{expect}^{{commit}}"],
                       capture_output=True).returncode:
         return f"claimed_head {expect} is not a commit in {root}"
-    # tldr1313: the sibling clone's checked-out HEAD is main, not the
-    # jobs branch the claim came from; the fetched branch head is
-    # FETCH_HEAD. Ancestor + claim-commit search run against it when it
-    # resolves, else HEAD (normal layout, selftest repos).
-    _ref = "FETCH_HEAD" if subprocess.run(
-        ["git", "-C", root, "rev-parse", "-q", "--verify", "FETCH_HEAD^{commit}"],
-        capture_output=True).returncode == 0 else "HEAD"
     if subprocess.run(["git", "-C", root, "merge-base", "--is-ancestor",
-                       expect, _ref], capture_output=True).returncode:
-        return (f"claimed_head {expect} is not an ancestor of {_ref} in {root} "
+                       expect, "HEAD"], capture_output=True).returncode:
+        return (f"claimed_head {expect} is not an ancestor of HEAD in {root} "
                 "(not the head this history was claimed from)")
     # r12: claimed_at 2020 inside the claim commit passed; it must not
     # predate the claimed_head commit (120 s skew, as json_checks
@@ -1006,7 +1076,7 @@ def claimed_head_error(path, expect):
         return (f"claimed_at {fm['claimed_at']} predates the claimed_head "
                 f"commit {head_time} (claimed before that head existed)")
     log = subprocess.run(["git", "-C", root, "log", "--reverse", "--format=%H",
-                          _ref, f"-S{expect}", "--", rel], capture_output=True, text=True)
+                          f"-S{expect}", "--", rel], capture_output=True, text=True)
     claim_commit = None
     for commit in log.stdout.split():
         show = subprocess.run(["git", "-C", root, "show", f"{commit}:{rel}"],
@@ -1205,7 +1275,7 @@ def main(a):
             expect[x[9:].replace("-", "_")] = next(it, "")
         elif x in ("--pdf-pages", "--panels-per-page", "--beat-ids", "--note",
                    "--pdf-file", "--transcript-file", "--job-file",
-                   "--claimed-head", "--standards-file"):
+                   "--claimed-head", "--standards-file", "--row-shape"):
             opts[x] = next(it, "")
         else:
             pos.append(x)
@@ -1264,7 +1334,8 @@ def main(a):
         except (OSError, ValueError) as e:
             print(f"REFUSED standards file missing/unreadable: {e}"); return 3
     if not bad:
-        bad = check(plan, registry, catalog_ids(pos[2]), expect or None, bounds)
+        bad = check(plan, registry, catalog_ids(pos[2]), expect or None, bounds,
+                    row_shape=opts.get("--row-shape", "occurrence"))
     if not bad and "--note" in opts:
         bad = note_rows(opts["--note"], len(plan["assets"]))
     if not bad:
