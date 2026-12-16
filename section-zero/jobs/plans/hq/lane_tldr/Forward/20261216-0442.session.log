@@ -1,0 +1,7 @@
+session_id: forward-895abfb8de3f4434
+RUN sync head 97f99eb326f111a70b0545825e2c20c2b521e3e5 fetch 58 exit 0; five sync-set files present
+RUN read OPS-LANE-TLDR v10 OPS-LANE-RESPOND v9 lanes.noema.yaml Forward=builder max_claimed 1 exit 0
+DECIDE previous Forward 0433 TLDR no resp at sync head = one wake unanswered, claim allowed; 0427 resp landed
+RUN lane_wake.py --lane Forward --worker Forward-0442 --side noema --claim exit 3 NONE claimable; killed none, unlocked 0, running own none, blocked own none
+RUN claimable census exit 0: 5 CLAIMABLE all side:ravi, 0 side:noema
+DECIDE picked none, mint-ahead gap is the finding; review-instead list is non-maker review work, not a builder claim
