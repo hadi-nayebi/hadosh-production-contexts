@@ -1,0 +1,12 @@
+session_id: testb-worker-f9e0509a-1801
+18:02:13 step 1 RUN ls plans/hq/lane_tldr/TestB | tail -20; cat plans/AGENTS.md plans/job_types/AGENTS.md (heads)
+18:02:13 step 1 EXIT 0 previous lane files listed, house rules read
+18:02:20 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1801 --side ravi --claim
+18:02:58 step 2 EXIT 4 lane_wake output saved scratch/testb-1801-wake.txt
+18:03:06 step 3 RUN cat plans/hq/lane_tldr/TestB/20261216-1758.md
+18:03:06 step 3 EXIT 0 previous TLDR shape read
+18:03:18 DECIDE picked none per lane_wake exit 4; worker does not take review-instead list or route blocked own, both go in actions
+18:03:18 step 4 RUN write plans/hq/lane_tldr/TestB/20261216-1801.md
+18:03:18 step 4 EXIT 0 TLDR written
+18:03:26 step 5 RUN python3 plans/context/jobcommit.py TLDR-B1801 "TestB 1801 picked none exit4" --files plans/hq/lane_tldr/TestB/20261216-1801.md plans/hq/lane_tldr/TestB/20261216-1801.session.log --author ravi
+18:03:29 step 5 EXIT 0 jobcommit TLDR-B1801 queued/landed as printed

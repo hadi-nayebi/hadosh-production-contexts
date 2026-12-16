@@ -1,21 +1,21 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T22:55:53Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T23:04:56Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 470: BLOCKED 4, CLAIMABLE 4, CLAIMED 1, DONE 399, HELD 23, INVALIDATED 26, KILLED 3, REJECTED 6, SUBMITTED 4. Claimable now 4 (noema/test 4); awaiting cross-review 4.
+Instances 470: BLOCKED 4, CLAIMABLE 2, DONE 399, HELD 23, INVALIDATED 26, KILLED 3, REJECTED 6, SUBMITTED 7. Claimable now 2 (noema/test 2); awaiting cross-review 7.
 Catalog: 101 counted + 1 unlisted draft (TLDR-NOEMA); star denominator 505.
 
 TEST SLOTS OPEN: 0 (non-TLDR types in testing 3/3: ASSET-ADOPT, PDF-FRESH-CHECK, PDF-LEGIBILITY, Hadi 2026-12-16 12:19; TLDR/lane types 2, uncapped)
 MINT-AHEAD THIN (<2 open+queued test depth): per-lane owed: noema-builder PDF-LEGIBILITY 1/2 (open 1 + queued 0), noema-reviewer PDF-FRESH-CHECK 0/2 (open 0 + queued 0), noema-reviewer PDF-LEGIBILITY 1/2 (open 1 + queued 0) — mint-on-claim consumes queue fills at claim and queued fills count toward depth; still thin = lead/sprint enqueues fills for the owed side
-CLAIMABLE-AHEAD PER LANE: ravi-builder 0, ravi-reviewer 0, noema-builder 4, noema-reviewer 4 (role x side, picker classification: test rounds side-bound, production pool both sides)
+CLAIMABLE-AHEAD PER LANE: ravi-builder 0, ravi-reviewer 0, noema-builder 2, noema-reviewer 2 (role x side, picker classification: test rounds side-bound, production pool both sides)
 CAP-BOUND ASSET-ADOPT: stars 0/5, 6 round(s) in flight, room -1 — graduation cap forbids new rounds; waiting on pair completion, mint-ahead yields
 COVERAGE COMPLETE ASSET-PLAN: graduated, 0 production instances, coverage owed 5 gaps 0 — no production mint owed
 
 ## TESTING (in star rounds, not graduated)
 
-- ASSET-ADOPT v5 stars 0/5 | CLAIMABLE 4, CLAIMED 1, HELD 5, SUBMITTED 3
+- ASSET-ADOPT v5 stars 0/5 | CLAIMABLE 2, HELD 5, SUBMITTED 6
   - ASSET-ADOPT-U1-noema-R1 HELD held_on ASSET-ADOPT not graduated (star ledger) — production instance held until graduation, then reactivate (r-1208/r-1211, queueR302)
-  - ASSET-ADOPT-U1T-noema-R3 CLAIMABLE
-  - ASSET-ADOPT-U1T-ravi-R3 CLAIMED
-  - ASSET-ADOPT-U2-noema-T1 CLAIMABLE
+  - ASSET-ADOPT-U1T-noema-R3 SUBMITTED
+  - ASSET-ADOPT-U1T-ravi-R3 SUBMITTED
+  - ASSET-ADOPT-U2-noema-T1 SUBMITTED
   - ASSET-ADOPT-U2-ravi-R1 HELD held_on ASSET-ADOPT not graduated: absent from star ledger (0 stars; graduated 6/101 are the PDF types), so lane_wake run_kind_gate refuses run_kind production; minted early sprint 1638. Release: ASSET-ADOPT earns 5 stars + real-path confirmation at this pinned v4 (or re-mint at graduated version), then HELD->CLAIMABLE; do not run as production before that
   - ASSET-ADOPT-U2-ravi-T1 SUBMITTED held_on diff_scope check exit 1: registry list append ptr /entries/0 not allowed vs may_create /entries/ADOPT-U2-APPROVED-PDF; entry+note checks pass 2/3
   - ASSET-ADOPT-U3-noema-R1 HELD held_on ASSET-ADOPT not graduated (star ledger) — production instance held until graduation, then reactivate (r-1208/r-1211, queueR302)
@@ -28,7 +28,7 @@ COVERAGE COMPLETE ASSET-PLAN: graduated, 0 production instances, coverage owed 5
 - OPS-LANE-RESPOND v12 stars 0/5 | no instances
 - OPS-LANE-TLDR v11 stars 0/5 | no instances
 - PDF-FRESH-CHECK v11 stars 0/5 post-star versions [10, 11] | BLOCKED 1, DONE 4, INVALIDATED 3
-- PDF-LEGIBILITY v14 stars 0/5 post-star versions [9, 10, 11, 12, 13, 14] | BLOCKED 3, DONE 15, HELD 3, INVALIDATED 5, KILLED 1
+- PDF-LEGIBILITY v15 stars 0/5 post-star versions [9, 10, 11, 12, 13, 14] | BLOCKED 3, DONE 15, HELD 3, INVALIDATED 5, KILLED 1
   - PDF-LEGIBILITY-U12-noema-R4C HELD held_on superseded v12 (type at v14); parked queueR305 per r-1230 agreement, drain v13/v14 pairs first
   - PDF-LEGIBILITY-U12-ravi-R4V11 HELD held_on superseded by PDF-LEGIBILITY-U12-ravi-R4C at v12 (same pins); v11 cannot seal measure_method, never rerun mixed version
   - PDF-LEGIBILITY-U14-ravi-R3V11 HELD held_on superseded by PDF-LEGIBILITY-U14-ravi-R3C at v12 (same pins); v11 cannot seal measure_method, never rerun mixed version

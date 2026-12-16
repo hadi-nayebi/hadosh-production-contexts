@@ -1,0 +1,14 @@
+session_id: prod-worker-20261216-175926
+17:59:26 step 1 RUN date '+%Y%m%d-%H%M %H:%M:%S %Z'; ls ~/workspace/section-zero/polish/plans/job_types/ops/OPS-LANE-TLDR.md ~/workspace/section-zero/polish/plans/core/jobs/lane_wake.py
+17:59:26 step 1 EXIT 0 stamp 20261216-1759; type and lane_wake present
+17:59:27 step 2 RUN cd ~/workspace/section-zero/polish && mkdir -p plans/hq/lane_tldr/Production ~/workspace/scratch && ls plans/hq/lane_tldr/Production/ | tail -20; uuidgen
+17:59:27 step 2 EXIT 127 no 1759 lane files yet; uuidgen not found, session id from timestamp
+18:00:10 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short FETCH_HEAD
+18:00:13 step 3 EXIT 0 57de1a0e5
+18:00:13 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1759 --side ravi --run-kind production --claim
+18:00:38 step 4 EXIT 4 lane_wake output in scratch prod1759-wake.txt
+18:00:54 DECIDE lane_wake exit 4 picked none; MINIMAL TLDR, stamps none/none, no claim; F1 mint starvation repeat
+18:01:23 step 5 RUN python3 scratch check: OPS-LANE-TLDR deliverable1 with report_file=plans/hq/lane_tldr/Production/20261216-1759.md lane=Production
+18:01:24 step 5 EXIT 0 OPS-LANE-TLDR deliverable1 TLDR shape check
+18:01:31 step 6 RUN python3 plans/context/jobcommit.py TLDR-P1759 "Production 1759 picked none exit 4 mint starvation" --files plans/hq/lane_tldr/Production/20261216-1759.md plans/hq/lane_tldr/Production/20261216-1759.session.log --author ravi
+18:01:33 step 6 EXIT 0 2026-12-16 18:01:33 QUEUED TLDR-P1759 catalog/done (rowless): Production 1759 picked none exit 4 mint starvation (2 files, depth 2) 
