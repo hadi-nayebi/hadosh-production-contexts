@@ -1,0 +1,87 @@
+[
+ {
+  "job_id": "TLDR-P0935",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-0935.session.log",
+   "job_instances/PDF-PANEL-IMAGE-U10S5P21-ravi-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U10S5P21-ravi-PROD/P21.png",
+   "job_instances/PDF-PANEL-IMAGE-U10S5P21-ravi-PROD/P21.provenance.txt",
+   "jobs/ctx/TLDR-P0935.md"
+  ],
+  "deletes": [],
+  "lines_added": 60,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Production 0935 PDF-PANEL-IMAGE-U10S5P21-ravi-PROD SUBMITTED",
+  "enqueued_at": 1797431921.5836034
+ },
+ {
+  "job_id": "CLAIM-TestB-0937",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U10S5P22-ravi-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-PANEL-IMAGE-U10S5P22-ravi-PROD by TestB-0937 before work",
+  "enqueued_at": 1797431984.7289464
+ },
+ {
+  "job_id": "CLAIM-Context-0939",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U10S6P23-ravi-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-PANEL-IMAGE-U10S6P23-ravi-PROD by Context-0939 before work",
+  "enqueued_at": 1797432002.762275
+ },
+ {
+  "job_id": "CLAIM-Production-0940",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U10S6P24-ravi-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 8,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-PANEL-IMAGE-U10S6P24-ravi-PROD by Production-0940 before work",
+  "enqueued_at": 1797432032.2603095
+ },
+ {
+  "job_id": "SWEEP-0941",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-0935-resp.md",
+   "hq/team_ravi/production-20261216-0939__production__0939.md",
+   "hq/team_ravi/testb-20261216-0939__testb__0939.md"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 16 drifted text files"
+ }
+]

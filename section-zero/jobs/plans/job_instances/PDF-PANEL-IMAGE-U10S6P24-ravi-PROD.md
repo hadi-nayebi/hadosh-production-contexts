@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U10S6P24-ravi-PROD
 type_version: 8
-lifecycle: PENDING
+lifecycle: CLAIMED
 held_on: ''
 objective: PANEL-IMAGE production panel P24 image for Unit 10 S6 from DONE PDF-SEG-DRAFT-U10S6-ravi-PROD draft; graduated type, mint-ahead tldr0903 (D24 depth, ravi claimable was 0, Context 0902 picked
   none); collage wording fixed upstream single full-frame before mint (split evidence U8S3P6/U9S4P11); CLAIMABLE lane pick, not a star round; not shown to Hadi before Unit 6 stamped
@@ -108,8 +108,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Production-0940
+claimed_at: '2026-12-16T14:40:31+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -130,6 +130,11 @@ std_min: 12
 lead_inbox: inbox_ravi
 history:
 - 2026-12-16T14:10:14+00:00 PLANNED->PENDING minted
+- 2026-12-16T14:12:59+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-16T14:40:31+00:00 CLAIMABLE->CLAIMED by Production-0940
+kill_at: '2026-12-16T14:50:31+00:00'
+skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
+skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start
