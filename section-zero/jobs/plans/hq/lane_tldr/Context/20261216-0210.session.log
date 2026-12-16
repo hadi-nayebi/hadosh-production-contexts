@@ -1,0 +1,16 @@
+session_id: sz-ctx-0210-worker
+02:10:07 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+02:10:07 step 1 EXIT 0 fetch done
+02:10:12 step 2 RUN ls -t plans/hq/lane_tldr/Context/*.md | head -20
+02:10:12 step 2 EXIT 0 prev listed
+02:10:15 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0210 --side ravi --claim
+02:10:27 step 3 EXIT 3 lane_wake output in scratch
+02:10:44 step 4 RUN cat 0200 TLDR, wake output, jobcommit --help
+02:10:44 step 4 EXIT 0 prior shape confirmed
+02:10:44 DECIDE picked none exit3, MINIMAL TLDR, no claim
+02:10:44 step 5 RUN write TLDR 20261216-0210.md
+02:10:44 step 5 EXIT 0 TLDR written
+02:10:44 step 6 RUN deliverable-1 check on TLDR (OPS-LANE-TLDR v10)
+02:10:44 step 6 EXIT 0 check done
+02:10:48 step 7 RUN python3 plans/context/jobcommit.py TLDR-0210 "Context 0210 picked none" --files plans/hq/lane_tldr/Context/20261216-0210.md plans/hq/lane_tldr/Context/20261216-0210.session.log --author ravi
+02:10:52 step 7 EXIT 0 jobcommit done
