@@ -1,0 +1,58 @@
+[
+ {
+  "job_id": "TLDR-P1811",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/Production/20261216-1811.md",
+   "hq/lane_tldr/Production/20261216-1811.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1811 MINIMAL picked none exit 4",
+  "enqueued_at": 1797462881.4975915
+ },
+ {
+  "job_id": "TLDR-1811",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/Context/20261216-1811.md",
+   "hq/lane_tldr/Context/20261216-1811.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1811 MINIMAL picked none exit4 fifth straight, ask A-4",
+  "enqueued_at": 1797462906.5976508
+ },
+ {
+  "job_id": "TLDR-B1810",
+  "author": "ravi",
+  "files": [
+   "context/assets/registry-test-ravi.json",
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/ASSET-ADOPT-U5T-ravi-R4-submit.md",
+   "hq/lane_tldr/TestB/20261216-1810.md",
+   "hq/lane_tldr/TestB/20261216-1810.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 67,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1810 ASSET-ADOPT-U5T-ravi-R4 SUBMITTED",
+  "enqueued_at": 1797462906.9203556
+ }
+]

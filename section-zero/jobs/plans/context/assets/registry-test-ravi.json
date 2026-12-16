@@ -83,6 +83,27 @@
     "pages": 16,
     "bytes": 11137388
    }
+  },
+  {
+   "id": "ADOPT-U5-APPROVED-PDF",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "pdf",
+   "role": "approved-unit-pdf",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05-APPROVED-v7.pdf",
+   "asset_sha256": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "evidence_path": "plans/context/units/unit-05/APPROVED.md",
+   "evidence_sha": "ded62534daa15343114242ea024e161648555a7fe178781af693289c52b30785",
+   "provenance": {
+    "adopted_from": "plans/context/units/unit-05/APPROVED.md",
+    "prior_use": "Unit 5 approved at 100% reference for Unit 5 build and verification jobs"
+   },
+   "measured": {
+    "pages": 37,
+    "bytes": 20849056
+   }
   }
  ]
 }

@@ -3,3 +3,19 @@
 {"ev": "add", "id": "A-1", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "mint graduated production instances claimable by ravi side into shared pool; Production lane starved again 1808", "evidence": "lane_wake exit 4 NONE claimable; SKIPPED ASSET-ADOPT-U4-noema-T2 and ASSET-PLAN-U1-noema-R16-R side noema != ravi; repeat of 1805/1802 starvation", "ts": "2026-12-16T23:10:13Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-16T23:11:38Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-16T23:11:39Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-16T23:12:01Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-16T23:12:01Z"}
+{"ev": "seen", "job": "sz-deviation-top10", "ts": "2026-12-16T23:12:21Z"}
+{"ev": "lens", "job": "sz-deviation-top10", "resp": "production", "ts": "2026-12-16T23:12:21Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-16T23:12:37Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-16T23:12:37Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-16T23:13:35Z"}
+{"ev": "add", "id": "A-2", "job": "sz-tldr-5min", "kind": "NOEMA", "resp": "communication", "what": "Noema mint U5T mirror + cross-review U1T-ravi-R3 + D49 view", "evidence": "r-1260; Context picked none 1759/1802 ravi claimable 0", "ts": "2026-12-16T23:13:35Z"}
+{"ev": "add", "id": "A-3", "job": "sz-tldr-5min", "kind": "MINT", "resp": "growth", "what": "Mint PANEL-IMAGE R1/R2 both sides + registry-test refusal plant", "evidence": "n-2270 action required, still owed", "ts": "2026-12-16T23:13:36Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-16T23:13:36Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-16T23:13:53Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "production", "ts": "2026-12-16T23:13:53Z"}
+{"ev": "add", "id": "A-4", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint a ravi-side Context-lane instance (or remap lane) so Context lane stops idling; both candidates are noema-side", "evidence": "lane_wake exit 4 at 1811, fifth straight picked-none wake 1759-1811, SKIPPED ASSET-ADOPT-U4-noema-T2 and ASSET-PLAN-U1-noema-R16-R side noema != ravi", "ts": "2026-12-16T23:13:56Z"}
+{"ev": "add", "id": "A-5", "job": "sz-prod-lane-tldr", "kind": "LANE", "resp": "growth", "what": "graduate a testing type to feed production: complete in-flight ASSET-ADOPT/PDF-FRESH-CHECK/PDF-LEGIBILITY pairs (all 0/5 stars, slots 3/3) or name why none can star", "evidence": "PIPELINE 23:04Z graduated 7 types production DONE/no instances, claimable 2 noema/test only; Production 1811 lane_wake exit 4", "ts": "2026-12-16T23:14:11Z"}
+{"ev": "add", "id": "A-6", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "ASSET-ADOPT mint-ahead: copy-mint noema mirror failed (registry_file side ravi vs mint side noema) and depth short ravi 2 noema 1, no usable fill in mint_queue.json", "evidence": "TestB 1810 lane_wake MINT-ON-CLAIM lines claiming ASSET-ADOPT-U5T-ravi-R4", "ts": "2026-12-16T23:14:30Z"}
+{"ev": "add", "id": "A-7", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "Route blocked own PDF-FRESH-CHECK-U8-ravi-R1 still agent-routed on TestB", "evidence": "TestB 1810 lane_wake blocked own list, repeat of 1807/1804", "ts": "2026-12-16T23:14:31Z"}

@@ -1,0 +1,24 @@
+session_id: worker-testb-20261216-1810-600707-2681
+18:11:21 step 1 RUN read OPS-LANE-TLDR v11 and previous TestB 1807 TLDR (resp pending one wake)
+18:11:21 step 1 EXIT 0 type v11 read, 1807 TLDR picked none exit4
+18:11:34 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+18:11:38 step 2 EXIT 0 fresh git fetched
+18:11:38 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+18:11:51 step 3 EXIT 0 asks seen, no open asks, lens production
+18:11:51 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1810 --side ravi --claim
+18:12:46 step 4 EXIT 0 lane_wake output in scratch/testb-1810-wake.txt
+18:12:57 step 5 RUN read history 6 files + instance + _later
+18:13:10 step 5 EXIT 0 history read: measured pages+bytes not panels, exact keys
+18:13:49 step 6 RUN snapshot before; append ADOPT-U5 entry measured pages+bytes; write submit note
+18:13:49 step 6 EXIT 0 entry appended, submit note written
+18:13:57 step 7 RUN 3 deliverable checks from instance front matter with BEFORE/AFTER snapshots
+18:13:59 step 7 EXIT 0 deliverable checks run
+18:14:07 step 8 RUN python3 plans/core/jobs/jobs.py state ASSET-ADOPT-U5T-ravi-R4 SUBMITTED --note checks-3of3-registry-entry-diff_scope-hq_note
+18:14:08 step 8 EXIT 0 instance SUBMITTED
+18:14:30 step 9 RUN asks.py add MINT copy-mint/depth + LANE blocked-own
+18:14:31 step 9 EXIT 0 asks registered
+18:14:50 DECIDE measured {pages,bytes} per objective, not panels (history divergence), exact key set, provenance only adopted_from+prior_use
+18:14:50 step 10 RUN write TLDR plans/hq/lane_tldr/TestB/20261216-1810.md
+18:14:50 step 10 EXIT 0 TLDR written
+18:15:04 step 11 RUN python3 plans/context/jobcommit.py TLDR-B1810 TestB-1810-ASSET-ADOPT-U5-SUBMITTED --files registry instance submit TLDR sessionlog asks --author ravi
+18:15:07 step 11 EXIT 0 jobcommit queued TLDR-B1810
