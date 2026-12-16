@@ -1,0 +1,5 @@
+session_id: execute-0211-agent
+RUN verify TLDR landed de19ec25 read back head exit 0
+RUN team_post end-of-run exit 0 execute-20261216-0214
+RUN fetch fresh HQ.json + hq_append pointer exit 0 messages 2490
+DECIDE accept idle, flow none; F1 mint need routed main
