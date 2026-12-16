@@ -568,3 +568,7 @@ routed same run, no star with unrouted finding.
   canonical inputs as round 3. Noema round-4 sides asked wake2312.
 - Star ledger now /5 with OPS pair in JOBS: 10 stars, graduated
   0/98, 480 to go (selftest 20/20).
+
+
+## Vary the input (Hadi 2026-12-15 23:28)
+Rounds 1-4 all ran Unit 6 (R4 minted U6 before the rule landed, ea74eaf77; kept to avoid churning Noema's asked R4). From round 5 every round takes a NEW real input, never the same unit/segment twice in a row: PDF-SEGMENT r5 = unit-07, r6 = unit-08; PDF-SEG-CONTEXT and PDF-SEG-DRAFT then run on a segment that PDF-SEGMENT produced for that unit. Both sides same input within a round; never rebuild Units 1-5; outputs kept as real drafts closing gaps; Unit 7+ drafts shown to Hadi only after Unit 6 is stamped.

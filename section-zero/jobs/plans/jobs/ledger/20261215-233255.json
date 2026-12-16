@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "TLDR-2329b",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEGMENT-U7-ravi-R4.md"
+  ],
+  "deletes": [],
+  "lines_added": 177,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint PDF-SEGMENT-U7-ravi-R4 CLAIMABLE v16 unit-07 vary-input",
+  "enqueued_at": 1797395531.3010836
+ },
+ {
+  "job_id": "TLDR-2332v",
+  "author": "ravi",
+  "files": [
+   "plan/first-run-campaign-draft.md"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "vary-the-input rule into campaign draft (r5 unit-07)",
+  "enqueued_at": 1797395540.976084
+ },
+ {
+  "job_id": "TLDR-2330",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261215-2330.md",
+   "hq/lane_tldr/Context/20261215-2330.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 2330 lane TLDR picked none own BLOCKED",
+  "enqueued_at": 1797395547.528264
+ }
+]

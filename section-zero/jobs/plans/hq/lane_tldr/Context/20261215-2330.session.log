@@ -1,0 +1,29 @@
+23:30:07 step 1 RUN cd ~/workspace/section-zero/polish && ls plans/job_types/ops/OPS-LANE-TLDR.md plans/core/jobs/lane_wake.py plans/core/jobs/jobs.py plans/context/jobcommit.py; date
+23:30:07 step 1 EXIT 0 all four paths exist; stamp 20261215-2330 EST
+23:30:15 step 2 DECIDE worker PART A only; PART B is Context agent on delivery, not this worker session
+23:30:20 step 3 RUN cat plans/AGENTS.md plans/job_types/AGENTS.md; ls -t plans/hq/lane_tldr/Context/ | head -20
+23:30:20 step 3 EXIT 0 house rules read; lane listing above
+23:30:26 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; cat plans/hq/lane_tldr/Context/20261215-2320.md; cat plans/hq/lane_tldr/Context/20261215-2320-resp.md
+23:30:36 step 4 EXIT 0 fresh fetch done; previous 2320 TLDR has paired resp
+23:30:40 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2330 --claim
+23:30:43 step 5 EXIT 0 lane_wake claim result above
+23:30:51 step 6 RUN python3 plans/core/jobs/jobs.py show PDF-PANEL-IMAGE-U6S1P2-noema-R1; python3 plans/core/jobs/lane_wake.py --help; ls plans/job_instances/ | grep -i PANEL
+23:30:51 step 6 EXIT 0 instance state above
+23:30:57 step 7 RUN sed -n 1,120p plans/job_instances/PDF-PANEL-IMAGE-U6S1P2-noema-R1.md; python3 plans/core/jobs/jobs.py list --help; python3 plans/core/jobs/jobs.py state --help; python3 plans/core/jobs/jobs.py seal --help
+23:30:58 step 7 EXIT 0 instance + engine help above; jobs.py has no show subcommand
+23:31:08 step 8 RUN check remote instance lifecycle, video.json, lane_wake standards handling, list Context
+23:31:10 step 8 EXIT 0 remote/local standards state above
+23:31:17 step 9 RUN sed -n 1,220p plans/core/jobs/lane_wake.py
+23:31:17 step 9 EXIT 0 lane_wake source read
+23:31:26 step 10 RUN python3 plans/context/jobcommit.py --help; python3 plans/core/jobs/jobs.py list 2>&1 | head -80
+23:31:27 step 10 EXIT 0 jobcommit help + instance list above
+23:31:27 step 11 DECIDE picked none this wake: lane_wake FINISH OWN FIRST on BLOCKED instance whose standards cause is unchanged (no video.json, no video_json fill, remote BLOCKED); worker must not reactivate/hand-edit/rerun unchanged, that is agent flow in actions
+23:31:41 step 12 RUN grep -l "picked: none" plans/hq/lane_tldr/Context/*.md; grep -A2 "^commit:" plans/hq/lane_tldr/Context/*.md | head -40; date
+23:31:41 step 12 EXIT 0 prior commit lines above
+23:32:19 BLOCKED step 5 own BLOCKED instance standards cause unchanged; worker cannot reactivate or rerun unchanged
+23:32:19 step 13 RUN write TLDR 20261215-2330.md and run OPS-LANE-TLDR deliverable checks adapted to report_file
+23:32:19 step 13 EXIT 0 TLDR written; deliverable checks 2/2 exit 0 (picked none branch)
+23:32:26 step 14 RUN python3 plans/context/jobcommit.py TLDR-2330 "Context 2330 lane TLDR picked none own BLOCKED" --files hq/lane_tldr/Context/20261215-2330.md hq/lane_tldr/Context/20261215-2330.session.log --author ravi
+23:32:27 step 14 EXIT 0 jobcommit result above (queued is not landed)
+23:32:37 step 15 RUN /opt/hatch/bin/tts speak --output ~/workspace/your_files/voice/ctx-lane-20261215-2330.mp3
+23:32:47 step 15 EXIT 0 voice note written
