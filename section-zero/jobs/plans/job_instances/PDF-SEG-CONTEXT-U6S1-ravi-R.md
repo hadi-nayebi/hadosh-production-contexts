@@ -67,7 +67,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U6S1-ravi-R
 type_version: 8
-lifecycle: DONE
+lifecycle: INVALIDATED
 held_on: ''
 objective: Context pack for Unit 6 segment 1 (B057-B059) from Ravi job 1 segments (first-run job 2)
 source:
@@ -103,6 +103,7 @@ writer: Noema
 reviewer_writer: Ravi
 history:
 - 2026-12-16T01:39:00+00:00 PLANNED->DONE redo under v8: v7 DONE stamp (20:29 EST paperwork close) contradicted r-879 hold (neither side seals on v7, re-mint canonical under v8); own fault, stamped before owner resp landed. Pack content unchanged except header unit U6 -> unit-06; scope unit-06, type_version 8. D1 pdf_checks context --unit unit-06 exit 0, D2 note exit 0 (rerun wake2037). Cross-review of pack content PASS already (v7, divergence was spelling only). Noema side pack/scope already canonical unit-06 and passes v8 gate exit 0, so her v7 DONE stands unless she mints -R for symmetry.
+- 2026-12-16T01:43:00+00:00 DONE->INVALIDATED duplicate: main/Context minted engine-claimed PDF-SEG-CONTEXT-U6S1-ravi-r2 v8 re-run SUBMITTED (r-882) in parallel; -r2 is the canonical redo, this paperwork copy is withdrawn so one redo stands
 held_since: '2026-12-16T01:13:04+00:00'
 held_count: 1
 ---

@@ -22,8 +22,10 @@ between, planned from measured times. Nothing mints until Hadi says go.
 ### Status 2026-12-15 20:42 — job 2 redo canonical, proven 2/98 pending Noema confirm
 - Job 2 PDF-SEG-CONTEXT: v7 DONE stamps (20:29 paperwork close) contradicted
   r-879 hold (n-1943 finding, Ravi fault). Ravi side redone canonical:
-  PDF-SEG-CONTEXT-U6S1-ravi-R DONE under v8, pack diff exactly header
-  U6 -> unit-06, D1/D2 exit 0 wake2037, original INVALIDATED (TLDR-2037a).
+  PDF-SEG-CONTEXT-U6S1-ravi-r2 SUBMITTED under v8 (r-882, engine-claimed
+  20:39:59, pack header unit-06, D1/D2 exit 0); duplicate paperwork -R
+  minted in parallel wake2037 withdrawn INVALIDATED, original v7
+  INVALIDATED. Noema cross-review of -r2 is the proven gate.
   Noema pack/scope already unit-06, v8 gate exit 0 rerun wake2037; her v7
   DONE stands unless she mints -R for symmetry. Cross-review PASS both ways
   already. Proven 2/98 once she confirms; then job-2 explainer, then job 3

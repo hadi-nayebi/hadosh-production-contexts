@@ -58,3 +58,6 @@ Wake1823 landed same-round depth repairs (n-1914) and queueR61 verified 98/98 wh
 - pdf_checks.py panel-map mode: recompute record from pinned segments/pages inputs; hand-written map plant must refuse. Lands with the ASSEMBLE bump, before first UNIT-SYNC-PDF instance mints claimable (UNIT-SYNC-PDF stays HELD held_on panel-map-producer until then).
 - UNIT-FILL-PDF (Noema owner): ready_when naming PDF-FINAL100 emitting {setting,background,asset_id} is a wrong edge (r-868 pick 3); v7 shrinks to scene-id set + placeholder_for binding per plans/plan/fill-view-producer-design.md; setting/background from scene record, asset_id from asset register/plan. Visual schema decision (plans/plan/visual-schema-decision.md, queueR76) still awaits Ravi ratify/counter; SCHEMA-CHANGE owns migration.
 - Backfill new atomic PDF-PANEL-MAP only for pre-catalog PDFs never re-assembled (catalog-open rule if picked).
+
+## INDEX stale-base gate (n-1944 wake2038, agreed r-883)
+- build_index.py: --check compares rebuilt INDEX against fresh FETCH_HEAD tree; queueing an INDEX built from a base older than head refuses. Planted stale INDEX (one row regressed) must refuse exit non-zero, fresh rebuild exit 0. Second stale-INDEX this evening (queueR83 census 83/11/4 vs true 86/11/1). Until landed, INDEX commits cite the head built from.

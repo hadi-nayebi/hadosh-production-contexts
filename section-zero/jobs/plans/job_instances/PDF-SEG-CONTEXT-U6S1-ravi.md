@@ -106,7 +106,7 @@ history:
 - 2026-12-16T01:13:04+00:00 PENDING->HELD waiting PDF-SEGMENT-U6-ravi
 - 2026-12-16T01:20:35+00:00 HELD->CLAIMABLE inputs ready
 - '2026-12-16T01:29:00+00:00 CLAIMABLE->DONE paperwork close: pack written 20:12:45 EST, D1/D2 exit 0 20:13:10 EST, cross-review PASS; claimed_at is first claim attempt (refused HELD), own_minutes claim-attempt->checks; divergence: pack unit U6 vs Noema unit-06, PDF-SEG-CONTEXT has no canonical pin (finding for next version, pack not edited)'
-- 2026-12-16T01:40:00+00:00 DONE->INVALIDATED superseded by PDF-SEG-CONTEXT-U6S1-ravi-R under v8; v7 stamp contradicted r-879 hold (n-1943)
+- 2026-12-16T01:40:00+00:00 DONE->INVALIDATED superseded by PDF-SEG-CONTEXT-U6S1-ravi-r2 v8 re-run (r-882); duplicate -R withdrawn wake2037; v7 stamp contradicted r-879 hold (n-1943)
 held_since: '2026-12-16T01:13:04+00:00'
 held_count: 1
 ---

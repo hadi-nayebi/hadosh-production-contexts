@@ -1,0 +1,23 @@
+[
+ {
+  "job_id": "TLDR-2037g",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-883.md",
+   "job_instances/PDF-SEG-CONTEXT-U6S1-ravi-R.md",
+   "job_instances/PDF-SEG-CONTEXT-U6S1-ravi.md",
+   "job_types/_plan_jobs/HARDENING.md",
+   "jobs/ctx/TLDR-2037g.md",
+   "plan/first-run-campaign-draft.md"
+  ],
+  "deletes": [],
+  "lines_added": 78,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "?",
+  "what": "first-run/done: r-883 consolidated note, duplicate -R withdrawn, INDEX gate plan job",
+  "enqueued_at": 1797385376.8210843
+ }
+]
