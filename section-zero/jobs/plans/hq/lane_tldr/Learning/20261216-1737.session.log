@@ -1,0 +1,11 @@
+session_id: learning-1737-worker-f4cd59a3965e
+RUN sync.py exit 0 head dae9e516d7ea9c23b188cfb46c2fb8977185aa9d copied 13416 base execute-1734 fetch-wanted 1697 prioritized 4 fetch_gate targeted sync-set all present
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 lanes.noema.yaml Learning=condenser
+RUN read previous Learning 20261216-1727 TLDR+log; no 1727-resp in head tree
+DECIDE missing resp 1 wake old, not >1, proceed and name it; next wake unanswered = MINIMAL
+RUN lane_wake.py --lane Learning --worker Learning-1737 --side noema --claim SZ_HEAD_SHA=dae9e516 exit 3 NONE claimable review-instead ASSET-PLAN-U1-noema-R16
+SKIP review-instead builder instance, condenser lane picks condenser only
+BLOCKED no condenser instance exists; minting is lead work
+RUN bounded audit head-tree pairing census all lanes; claimable 6 builder/reviewer condenser 0/462; duplicate front-matter keys 0; LESSONS tail L-909
+DECIDE audit lands in TLDR findings + this log, no extra file
+RUN OPS-LANE-TLDR v11 deliverable 1 check verbatim on TLDR before commit
