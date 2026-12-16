@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U14S3P7-ravi-PROD
 type_version: 8
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: PANEL-IMAGE production panel P7 image for Unit 14 S3 from DONE PDF-SEG-DRAFT-U14S3-ravi-PROD draft; graduated type, mint-ahead tldr0944 (D24 depth, ravi claimable drained to 0 as lanes finished
   U10 panels); collage wording fixed upstream single full-frame before mint; CLAIMABLE lane pick, not a star round; not shown to Hadi before Unit 6 stamped
@@ -108,8 +108,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Context-0953
+claimed_at: '2026-12-16T14:55:26+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -131,7 +131,10 @@ lead_inbox: inbox_ravi
 history:
 - 2026-12-16T14:47:33+00:00 PLANNED->PENDING minted
 - 2026-12-16T14:47:41+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T14:55:26+00:00 CLAIMABLE->CLAIMED by Context-0953
+kill_at: '2026-12-16T15:05:26+00:00'
+skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
+skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start

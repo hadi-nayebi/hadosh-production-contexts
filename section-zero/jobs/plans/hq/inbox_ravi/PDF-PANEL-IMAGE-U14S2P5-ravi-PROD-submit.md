@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U14S2P5-ravi-PROD
+result: P5.png 1920x1080 single full-frame dark void, short row of four plain warm tiles with no readable marks from the left, larger centre tile carrying one bright arrow, thin glowing threads from each earlier tile curving to the arrow; no readable text/letters/numbers/balloons/collage split/seam seen on viewing attempt 1; provenance prompt_sha ea2639b82d52 image_sha a36170e8ef7f

@@ -1,0 +1,30 @@
+session_id: worker-prod-20261216-0950-7d9ad03d
+09:51:51 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (in ~/workspace/section-zero/repo)
+09:52:06 step 1 EXIT 0 fresh head c80e5d6e4 batch 09:51:42
+09:52:10 step 2 RUN read plans/job_types/ops/OPS-LANE-TLDR.md and previous Production 0947 TLDR+resp
+09:52:20 step 2 EXIT 0 previous wake answered; OPS-LANE-TLDR v11
+09:52:29 DECIDE stamp 0950 from scheduled_for 09:50:12; no 0950 files exist
+09:52:40 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0950 --side ravi --run-kind production --claim
+09:52:59 step 3 EXIT 0 claimed PDF-PANEL-IMAGE-U14S2P5-ravi-PROD kill 10:02:50 EST
+09:53:16 step 4 RUN read instance+brief+prompt+6 history files named by lane_wake
+09:53:16 step 4 EXIT 0 brief: row plain warm tiles left, larger centre tile one bright arrow, glowing threads from earlier tiles turning it; no text
+09:53:16 DECIDE generate verbatim prompt, view attempt 1 for collage-split/off-brief figures (U8S3P4/P5), retry once verbatim only if split/off-brief
+09:53:16 step 5 RUN media.image_gen prompt=P5.prompt.txt verbatim size=1920x1080
+09:53:33 step 5 EXIT 0 media.image_gen 1920x1080 webp id 7ec428ce-f1cd-4686-8b7e-a708af627e9f
+09:53:33 step 6 RUN convert webp to plans/job_instances/PDF-PANEL-IMAGE-U14S2P5-ravi-PROD/P5.png
+09:53:52 step 6 EXIT 0 P5.png 1920x1080 sha256 a36170e8ef7f
+09:53:52 DECIDE viewed P5.png attempt 1: single full-frame dark void, four plain warm tiles left, larger centre tile one bright arrow, glowing threads from each earlier tile to arrow, no text/letters/numbers/balloons/collage split/seam; seal attempt 1
+09:53:52 step 7 RUN write provenance + submit note
+09:53:52 step 7 EXIT 0 provenance+submit written
+09:53:52 step 8 RUN deliverable1 dims+content+still-ext
+09:54:04 step 8 EXIT 0 dims/content/still-ext OK
+09:54:04 step 9 RUN deliverable2 provenance jq+record-sha+keys+awk tokens
+09:54:04 step 9 EXIT 0 provenance check OK
+09:54:04 step 10 RUN deliverable3 container_checks note
+09:54:11 step 10 EXIT 0 note PASS
+09:54:11 step 11 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U14S2P5-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U14S2P5-ravi-PROD/P5.png
+09:54:32 step 11 EXIT 0 SUBMITTED own 1.4
+09:54:32 step 12 RUN write TLDR 20261216-0950.md and run 2 OPS-LANE-TLDR v11 deliverable checks
+09:54:44 step 12 EXIT 0 TLDR written OPS checks above
+09:54:53 step 13 RUN python3 plans/context/jobcommit.py TLDR-P0950 "Production 0950 PDF-PANEL-IMAGE-U14S2P5-ravi-PROD submitted" --files plans/job_instances/PDF-PANEL-IMAGE-U14S2P5-ravi-PROD.md plans/job_instances/PDF-PANEL-IMAGE-U14S2P5-ravi-PROD/P5.png plans/job_instances/PDF-PANEL-IMAGE-U14S2P5-ravi-PROD/P5.provenance.txt plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U14S2P5-ravi-PROD-submit.md plans/hq/lane_tldr/Production/20261216-0950.md plans/hq/lane_tldr/Production/20261216-0950.session.log --author ravi
+09:55:03 step 13 EXIT 0 jobcommit queued TLDR-P0950 (7 files, verify in fresh git agent action 2)

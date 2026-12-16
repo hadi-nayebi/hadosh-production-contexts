@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U14S3P6-ravi-PROD
+result: P6.png 1920x1080 single full-frame dark void, one plain blank warm paper card large in centre lit from within, single glowing arrow behind it holding its direction with thin threads from plain neighbour tiles, two small blank glowing window frames at far right edge; no text/letters/numbers/balloons/collage split/seam seen on viewing attempt 1; provenance prompt_sha 4ecd1aa7e7f4 image_sha 5e994689cc7e
