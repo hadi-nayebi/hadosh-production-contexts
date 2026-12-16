@@ -1,0 +1,22 @@
+[
+ {
+  "job_id": "PDF-PANEL-IMAGE-U7S1P1-ravi-R2",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-PANEL-IMAGE-U7S1P1-ravi-R2-submit.md",
+   "hq/lane_tldr/Context/20261216-0120.md",
+   "hq/lane_tldr/Context/20261216-0120.session.log",
+   "job_instances/PDF-PANEL-IMAGE-U7S1P1-ravi-R2.md",
+   "job_instances/PDF-PANEL-IMAGE-U7S1P1-ravi-R2/P1.provenance.txt"
+  ],
+  "deletes": [],
+  "lines_added": 62,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "P1 panel image sealed SUBMITTED, checks 3/3, TLDR Context 0120",
+  "enqueued_at": 1797402162.0398943
+ }
+]

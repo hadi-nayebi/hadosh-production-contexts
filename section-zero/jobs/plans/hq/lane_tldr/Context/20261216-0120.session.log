@@ -1,0 +1,29 @@
+01:20:19 step 1 RUN cd ~/workspace/section-zero/polish && mkdir -p plans/hq/lane_tldr/Context ~/workspace/scratch && date; ls OPS-LANE-TLDR.md lane_wake.py; git fetch repo muse/sz-jobs
+01:20:19 step 1 EXIT 0 stamp 20261216-0120, files present, fetch ok
+01:20:29 step 2 RUN ls -t plans/hq/lane_tldr/Context/ | head -20; read OPS-LANE-TLDR v9 + plans AGENTS files
+01:20:29 step 2 EXIT 0 previous 0110 TLDR has paired -resp; type v9 read
+01:20:29 DECIDE claim via lane_wake picker, never choose by hand
+01:20:29 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0120 --side ravi --claim
+01:20:36 step 3 EXIT 0 lane_wake claim (see output)
+01:20:42 step 4 RUN cat instance + history files + brief/prompt/draft sources
+01:20:42 step 4 EXIT 0 instance/brief/prompt read
+01:20:47 step 5 RUN head history files listed by lane_wake
+01:20:47 step 5 EXIT 0 history files read (heads)
+01:20:52 step 6 RUN media.image_gen size 1920x1080 prompt=prompt_file contents output_dir instance dir
+01:20:52 DECIDE no text/axis labels per prompt file; standards injected ok this wake (history standards STOP not repeated)
+01:21:12 step 6 EXIT 0 media.image_gen 1920x1080 webp returned
+01:21:12 step 7 RUN python PIL convert webp->P1.png; cat earlier provenance; jobs.py --help
+01:21:13 step 7 EXIT 0 P1.png written
+01:21:29 step 8 RUN git ls-tree FETCH_HEAD earlier P1.png; grep commit/actions in 2310/2320 TLDRs
+01:21:29 step 8 EXIT 0 checked binary route
+01:21:54 step 9 RUN write provenance + submit note with sha256s
+01:21:54 DECIDE PNG excluded from jobcommit --files: binary gate exit29, pusher skips non-UTF8; cite image_sha in text, route landing in actions [L:engine]
+01:21:55 step 9 EXIT 0 provenance+submit written
+01:22:01 step 10 RUN deliverable checks verbatim from instance front matter (3 checks)
+01:22:04 step 10 EXIT 0 checks run (see exits)
+01:22:11 step 11 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U7S1P1-ravi-R2 --output plans/job_instances/PDF-PANEL-IMAGE-U7S1P1-ravi-R2/P1.png
+01:22:11 step 11 EXIT 0 seal
+01:22:30 step 12 RUN write TLDR plans/hq/lane_tldr/Context/20261216-0120.md
+01:22:30 step 12 EXIT 0 TLDR written
+01:22:30 step 13 RUN python3 plans/context/jobcommit.py PDF-PANEL-IMAGE-U7S1P1-ravi-R2 "P1 panel image sealed SUBMITTED, checks 3/3" --files instance provenance submit TLDR sessionlog --author ravi
+01:22:42 step 13 EXIT 0 jobcommit queued (text files; PNG binary excluded F1)

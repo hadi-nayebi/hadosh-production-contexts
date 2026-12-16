@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U7S1P1-ravi-R2
+result: P1 panel image 1920x1080 at plans/job_instances/PDF-PANEL-IMAGE-U7S1P1-ravi-R2/P1.png image_sha 2883eebb14f973e83da2c2f65205cc670585f388ad48ab35d75cc6ca1f32fd3f; provenance plans/job_instances/PDF-PANEL-IMAGE-U7S1P1-ravi-R2/P1.provenance.txt; house arrow tip foreground opening into flat local map plane, varied homes spread across unlabelled axes, warm light, no text/labels/balloons in image
