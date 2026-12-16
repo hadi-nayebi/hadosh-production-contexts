@@ -1,0 +1,87 @@
+[
+ {
+  "job_id": "TLDR-1253",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1253-resp.md",
+   "hq/lane_tldr/Context/20261216-1253-resp.session.log",
+   "hq/lane_tldr/Context/20261216-1253.md",
+   "hq/lane_tldr/Context/20261216-1253.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 61,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "done-unreviewed/done: Context 1253 picked none"
+  ],
+  "stage": "?",
+  "status": "?",
+  "what": "done-unreviewed/done: Context lane response 1253 picked none",
+  "enqueued_at": 1797443687.110181
+ },
+ {
+  "job_id": "MAIN-1253a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U12-ravi-R4.md",
+   "job_instances/PDF-LEGIBILITY-U14-ravi-R3.md"
+  ],
+  "deletes": [],
+  "lines_added": 409,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "LEGIBILITY ravi R3/R4 copy-mints on noema canonical pins (n-2190)",
+  "enqueued_at": 1797443705.1970716
+ },
+ {
+  "job_id": "MAIN-1256a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1077.lock",
+   "hq/inbox_ravi/r-1077.md"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "reply n-2190/n-2191 legibility adjudication",
+  "enqueued_at": 1797443754.9189208
+ },
+ {
+  "job_id": "SYNC-MERGE-1256",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1256",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261216-1254__testb__1254.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 21 drifted text files"
+ }
+]

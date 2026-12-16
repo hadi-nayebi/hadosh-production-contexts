@@ -1,0 +1,25 @@
+session_id: ravi-ctx-20261216-1253-worker
+12:53:26 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit:$?; git log --oneline -3 FETCH_HEAD 2>/dev/null || git log --oneline -3 origin/muse/sz-jobs
+12:53:36 step 1 EXIT 0
+12:53:38 step 2 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+12:53:38 step 2 EXIT 0
+12:53:43 step 3 RUN bash -c cat plans/hq/lane_tldr/Context/20261216-1250.md; echo ---RESP---; cat plans/hq/lane_tldr/Context/20261216-1250-resp.md
+12:53:43 step 3 EXIT 0
+12:53:45 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1253 --side ravi --claim
+12:54:03 step 4 EXIT 4
+12:54:09 step 5 RUN bash -c cat plans/hq/lane_tldr/Context/20261216-1250.session.log; echo ---; cat plans/hq/lane_tldr/Context/20261216-1253.session.log
+12:54:09 step 5 EXIT 0
+12:54:19 DECIDE lane_wake exit 4 picked none same SKIPPED set as 1250, write MINIMAL TLDR per OPS-LANE-TLDR v11, previous 1250 TLDR has paired resp
+12:54:23 step 6 RUN write TLDR plans/hq/lane_tldr/Context/20261216-1253.md
+12:54:34 step 6 EXIT 0 TLDR written
+12:54:34 step 7 RUN read plans/AGENTS.md
+12:54:41 step 7 EXIT 0 plans AGENTS read
+12:54:41 step 8 RUN python3 -c 
+import re,sys
+t=open('plans/hq/lane_tldr/Context/20261216-1253.md').read(); L=t.splitlines()
+ok=L[0].startswith('[LANE TLDR') and any(x.startswith('picked: none') for x in L) and any(re.match(r'^stamps: handoff-free; claimed none · submitted none · own [0-9.]+ min · wall [0-9.]+ min',x) for x in L) and 'checks: 1/1 exit 0' in L and 'commit: queued TLDR-1253' in L and any(x.startswith('findings: F1') and '[L:mint]' in x for x in L) and any(x.startswith('worker_session: ravi-ctx-20261216-1253-worker') for x in L) and 'history_read: none injected' in L and any(x.startswith('1. Review') for x in L)
+print('TLDR shape check', 'PASS' if ok else 'FAIL'); sys.exit(0 if ok else 1)
+
+12:54:41 step 8 EXIT 0
+12:54:45 step 9 RUN python3 plans/context/jobcommit.py TLDR-1253 Context 1253 picked none --files plans/hq/lane_tldr/Context/20261216-1253.md plans/hq/lane_tldr/Context/20261216-1253.session.log --author ravi
+12:54:47 step 9 EXIT 0
