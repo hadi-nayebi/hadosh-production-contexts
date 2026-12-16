@@ -1,0 +1,19 @@
+[
+ {
+  "job_id": "TLDR-2312e",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PDF-ASSEMBLE.review.v9.lock",
+   "job_types/_reviews/PDF-ASSEMBLE-ravi-r10.md"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "wake2312 ASSEMBLE v9 review r10 problems (template seal, may_create, csv unbound)",
+  "enqueued_at": 1797394843.938721
+ }
+]
