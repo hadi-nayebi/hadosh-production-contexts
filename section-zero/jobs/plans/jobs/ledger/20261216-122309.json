@@ -1,0 +1,106 @@
+[
+ {
+  "job_id": "TLDR-1222",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1219-resp.md",
+   "hq/lane_tldr/TestB/20261216-1219-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1219 idle",
+  "enqueued_at": 1797441638.1579297
+ },
+ {
+  "job_id": "TLDR-1220",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1220-resp.md",
+   "hq/lane_tldr/Context/20261216-1220-resp.session.log",
+   "hq/lane_tldr/Context/20261216-1220.md",
+   "hq/lane_tldr/Context/20261216-1220.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 1220 picked none"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1220 picked none",
+  "enqueued_at": 1797441668.8453574
+ },
+ {
+  "job_id": "TLDR-P1220",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1220.md",
+   "hq/lane_tldr/Production/20261216-1220.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1220 picked none",
+  "enqueued_at": 1797441685.368256
+ },
+ {
+  "job_id": "MAIN-1219a",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/_alloc/r-1056.lock",
+   "hq/inbox_ravi/r-1056.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "share Hadi 12:19 test-capacity ruling",
+  "enqueued_at": 1797441687.0876253
+ },
+ {
+  "job_id": "SYNC-MERGE-1223",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1223",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261216-1219__testb__1219.md",
+   "hq/team_ravi/testb-20261216-1220__testb__1220.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 22 drifted text files"
+ }
+]

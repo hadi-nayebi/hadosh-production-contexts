@@ -1,0 +1,10 @@
+session_id: ctx-worker-3dc191b915ee
+12:20:28 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log --oneline -3 FETCH_HEAD
+12:20:31 step 1 EXIT 0 0c00b3834 batch 12:19:46: 3 jobs (+56 -1 lines, 8 files)
+12:20:31 step 2 RUN ls -t plans/hq/lane_tldr/Context/ | head -20
+12:20:31 step 2 EXIT 0 20261216-1220.session.log
+12:20:36 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1220 --side ravi --claim
+12:20:53 step 3 EXIT 3 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+12:21:00 DECIDE picked none exit3, MINIMAL TLDR, review candidate routed as action
+12:21:08 step 4 RUN python3 plans/context/jobcommit.py TLDR-1220 "Context 1220 picked none" --files plans/hq/lane_tldr/Context/20261216-1220.md plans/hq/lane_tldr/Context/20261216-1220.session.log --author ravi
+12:21:08 step 4 EXIT 0 jobcommit TLDR-1220

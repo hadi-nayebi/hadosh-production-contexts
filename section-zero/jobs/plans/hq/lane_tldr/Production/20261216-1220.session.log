@@ -1,0 +1,13 @@
+session_id: prod1220-9e9a2bea
+12:20:23 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+12:20:26 step 1 EXIT 0 fresh head 0c00b3834012 batch 12:19:46
+12:20:26 step 2 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md and previous TLDR 20261216-1217 + resp and plans AGENTS files
+12:20:35 step 2 EXIT 0 OPS-LANE-TLDR v11; previous wake paired (1217 resp present)
+12:20:38 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1220 --side ravi --run-kind production --claim
+12:20:52 step 3 EXIT 3 NONE claimable; killed none unlocked 0 running own none blocked own none; review-instead PDF-ASSEMBLE-U8-ravi-R5 (test, SUBMITTED)
+12:20:59 step 4 RUN python3 count production instances by side/lifecycle in plans/job_instances
+12:20:59 step 4 EXIT 0 ravi 213 DONE / 5 REJECTED / 3 INVALIDATED, noema 39 DONE / 3 INVALIDATED, 0 CLAIMABLE either side (unchanged since 1217)
+DECIDE picked none per lane_wake exit 3; mint-fault judgement and review-instead routing are agent layer
+12:21:12 step 5 RUN OPS-LANE-TLDR v11 deliverable-1 check on 20261216-1220.md
+12:21:20 step 5 EXIT 0 TLDR check passes (first extraction attempt failed on regex, reran direct: check_exit 0)
+12:21:20 step 6 RUN python3 plans/context/jobcommit.py TLDR-P1220 "Production 1220 picked none" --files plans/hq/lane_tldr/Production/20261216-1220.md plans/hq/lane_tldr/Production/20261216-1220.session.log --author ravi
