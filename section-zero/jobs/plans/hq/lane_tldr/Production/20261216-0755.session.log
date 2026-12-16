@@ -1,0 +1,30 @@
+session_id: prod-worker-20261216-0755-108487-09
+07:55:17 step 1 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+07:55:19 step 1 EXIT 0 fresh fetch
+07:55:31 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0755 --side ravi --run-kind production --claim
+07:55:40 step 2 EXIT 0 lane_wake claim
+07:55:50 step 3 RUN cat instance brief prompt history files
+07:55:50 step 3 EXIT 0 instance+brief+prompt read
+07:55:59 step 4 RUN read history files _later TestB0750 passed instances
+07:55:59 step 4 EXIT 0 history read, prompt sha matches pinned
+07:56:12 step 5 RUN media.image_gen verbatim P12.prompt.txt size 1920x1080
+07:56:40 step 5 EXIT 0 generated webp 1920x1080 785fa2bd-bd48-4ef4-b388-88e82b170f0d
+07:56:40 step 6 RUN convert webp to target P12.png and identify
+07:56:41 step 6 EXIT 0 P12.png written
+07:57:05 DECIDE attempt1 single-scene token row threads uneven beside brass knobs no text, seal SUBMITTED
+07:57:05 step 7 RUN cat precedent provenance+submit, jobs.py seal help
+07:57:05 step 7 EXIT 0 precedent read
+07:57:20 step 8 RUN write provenance+submit note, sha256s
+07:57:20 step 8 EXIT 0 provenance+note written
+07:59:42 step 9 RUN 3 instance deliverable checks
+07:59:45 step 9 EXIT 0 instance checks done
+08:00:04 step 10 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U12S5P12-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U12S5P12-ravi-PROD/P12.png
+08:00:04 step 10 EXIT 0 seal SUBMITTED
+08:00:43 step 11 RUN write TLDR file
+08:00:43 step 11 EXIT 0 TLDR written
+08:00:54 step 12 RUN OPS-LANE-TLDR v11 deliverable checks on TLDR
+08:00:55 step 12 EXIT 0 TLDR checks
+08:01:10 step 12 RUN TLDR checks extracted via json scan retry
+08:01:10 step 12 EXIT 0 TLDR checks retry
+08:01:29 step 13 RUN jobcommit TLDR-P0755 with instance+image+provenance+note+TLDR+log
+08:01:30 step 13 EXIT 0 jobcommit queued TLDR-P0755
