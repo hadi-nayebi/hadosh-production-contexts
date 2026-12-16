@@ -1,0 +1,158 @@
+{
+ "transcript_sha": "f120a07aba8fe00715412cc6377198afaec66cff",
+ "unit": "unit-08",
+ "segments": [
+  {
+   "id": "S1",
+   "beats": [
+    "B079.1",
+    "B079.2"
+   ],
+   "panels": [
+    {
+     "id": "P1",
+     "beats": [
+      "B079.1"
+     ]
+    },
+    {
+     "id": "P2",
+     "beats": [
+      "B079.2"
+     ]
+    }
+   ],
+   "consolidations": []
+  },
+  {
+   "id": "S2",
+   "beats": [
+    "B079.3",
+    "B079.4",
+    "B079.5",
+    "B079.6"
+   ],
+   "panels": [
+    {
+     "id": "P3",
+     "beats": [
+      "B079.3"
+     ]
+    },
+    {
+     "id": "P4",
+     "beats": [
+      "B079.4"
+     ]
+    },
+    {
+     "id": "P5",
+     "beats": [
+      "B079.5"
+     ]
+    },
+    {
+     "id": "P6",
+     "beats": [
+      "B079.6"
+     ]
+    }
+   ],
+   "consolidations": []
+  },
+  {
+   "id": "S3",
+   "beats": [
+    "B080",
+    "B080.1",
+    "B082.1"
+   ],
+   "panels": [
+    {
+     "id": "P7",
+     "beats": [
+      "B080"
+     ]
+    },
+    {
+     "id": "P8",
+     "beats": [
+      "B080.1"
+     ]
+    },
+    {
+     "id": "P9",
+     "beats": [
+      "B082.1"
+     ]
+    }
+   ],
+   "consolidations": []
+  },
+  {
+   "id": "S4",
+   "beats": [
+    "B082.2"
+   ],
+   "panels": [
+    {
+     "id": "P10",
+     "beats": [
+      "B082.2"
+     ]
+    }
+   ],
+   "consolidations": []
+  },
+  {
+   "id": "S5",
+   "beats": [
+    "B082.4",
+    "B082.5",
+    "B082.6",
+    "B082.7",
+    "B082.8"
+   ],
+   "panels": [
+    {
+     "id": "P11",
+     "beats": [
+      "B082.4",
+      "B082.5"
+     ]
+    },
+    {
+     "id": "P12",
+     "beats": [
+      "B082.6",
+      "B082.7"
+     ]
+    },
+    {
+     "id": "P13",
+     "beats": [
+      "B082.8"
+     ]
+    }
+   ],
+   "consolidations": [
+    {
+     "panel": "P11",
+     "beats": [
+      "B082.4",
+      "B082.5"
+     ],
+     "why": "silent rise reveals scattered familiar arrows"
+    },
+    {
+     "panel": "P12",
+     "beats": [
+      "B082.6",
+      "B082.7"
+     ],
+     "why": "far pullback reveals shared leaning direction"
+    }
+   ]
+  }
+ ]
+}

@@ -9,3 +9,11 @@
   owed from r2: refuse when lifecycle or claimed_by occurs more
   than once in front matter, or parse via jobs.py read().
   Planted: D2 verbatim on the duplicate instance exit 0.
+
+- v5 residuals (Noema r4, n-1994, owner Ravi minor pending agree):
+  claimed_by `Contextual-evil` passes the <lane> prefix test in D2
+  exit 0 (L2xI2=4: needs a maker disobeying an explicit step, lane
+  names are fixed by lanes map); a second numbered action line
+  seals exit 0 (L2xI1=2: actions are read whole by RESPOND, a
+  duplicate number misleads nothing machine-checked). Fix at next
+  bump owed by a run, not alone.

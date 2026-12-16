@@ -95,7 +95,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U8-ravi-R5
 type_version: 16
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'Job 1 round 5 (star 5/5 graduation attempt) on PDF-SEGMENT v16: segment unit-08 locked transcript, new real input per vary-input ruling Hadi 23:28 (round 4 was unit-07); Ravi side, Context TLDR
   worker picks CLAIMABLE; output kept as real draft, not shown to Hadi before Unit 6 stamped'
@@ -128,8 +128,8 @@ claimed_at: '2026-12-16T05:10:32+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T05:12:21+00:00'
+own_minutes: 1.8
 attempts: 0
 side: ravi
 priority: 10
@@ -139,7 +139,10 @@ history:
 - 2026-12-16T05:07:58+00:00 PLANNED->PENDING minted
 - 2026-12-16T05:07:59+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T05:10:32+00:00 CLAIMABLE->CLAIMED by Context-0010
+- 2026-12-16T05:12:21+00:00 CLAIMED->RUNNING
+- 2026-12-16T05:12:21+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEGMENT-U8-ravi-R5/segments.json
 kill_at: '2026-12-16T05:30:32+00:00'
+seal_output: plans/job_instances/PDF-SEGMENT-U8-ravi-R5/segments.json
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments

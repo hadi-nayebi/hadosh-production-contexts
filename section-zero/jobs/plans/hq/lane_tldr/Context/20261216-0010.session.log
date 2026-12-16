@@ -1,0 +1,41 @@
+00:10:13 step 0 RUN mkdir/date/ls lane files
+00:10:13 step 0 EXIT 0 stamp 20261216-0010
+00:10:13 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+00:10:14 step 1 EXIT 0 fresh git fetch
+00:10:20 step 2 RUN ls -t plans/hq/lane_tldr/Context | head -20
+00:10:20 step 2 EXIT 0 listed previous lane files
+00:10:27 DECIDE previous TLDR 20261216-0000 has paired resp, claim allowed
+00:10:27 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0010 --side ravi --claim
+00:10:32 step 3 EXIT 0 lane_wake claim output in scratch
+00:10:38 step 4 RUN read history files + instance front matter (head/wc)
+00:10:38 step 4 EXIT 0 history file sizes
+00:10:42 step 5 RUN cat history TLDRs + _later + prior segments examples
+00:10:42 step 5 EXIT 0 history read
+00:10:50 step 6 RUN cat transcript unit-08 + unit.id + source hash-object checks
+00:10:50 step 6 EXIT 0 transcript read, hashes printed
+00:11:07 step 7 RUN ls instance dir + claimed_by/lifecycle grep + prior instance lifecycle check
+00:11:07 step 7 EXIT 0 no prior segments expected, claim verified
+00:11:22 DECIDE 5 segments at meaning turns: hypersphere forms, twelve-thousand hidden paths, gender steps, plurality step, pullback reveals English; silent beats consolidated with following picture, no segment ends on silent beat (checker sentence-end, history F1 empty-cell class avoided)
+00:11:22 step 8 RUN write segments.json and submit note via python3 heredoc stdin
+00:11:22 step 8 EXIT 0 segments and submit note written
+00:11:30 step 9 RUN deliverable check 1 pdf_segment_check.py
+00:11:30 step 9 EXIT 0 check1
+00:11:30 step 10 RUN deliverable check 2 transcript sha + jq
+00:11:30 step 10 EXIT 0 check2
+00:11:30 step 11 RUN deliverable check 3 asset_checks note + record-eq
+00:11:31 step 11 EXIT 0 check3
+00:11:34 step 12 RUN python3 plans/core/jobs/jobs.py --help
+00:11:35 step 12 EXIT 0 jobs help
+00:11:38 step 13 RUN python3 plans/core/jobs/jobs.py seal --help
+00:11:38 step 13 EXIT 0 seal help
+00:11:43 step 14 RUN grep seal/jobcommit prior 2350 session log
+00:11:43 step 14 EXIT 0 prior seal method
+00:12:07 step 15 RUN grep objective/lifecycle prior instances + cat noema segments summary
+00:12:07 step 15 EXIT 0 prior instances read
+00:12:21 step 16 RUN python3 plans/core/jobs/jobs.py seal PDF-SEGMENT-U8-ravi-R5 --output plans/job_instances/PDF-SEGMENT-U8-ravi-R5/segments.json
+00:12:21 step 16 EXIT 0 sealed
+00:12:39 step 17 RUN write TLDR plans/hq/lane_tldr/Context/20261216-0010.md via python3 stdin
+00:12:39 step 17 EXIT 0 TLDR written
+00:12:44 DECIDE commit under TLDR-0010 per 2350 F2 proven rowless refusal, not instance id
+00:12:44 step 18 RUN python3 plans/context/jobcommit.py TLDR-0010 segments-unit-08 --files instance segments submit TLDR log --author ravi
+00:12:52 step 18 EXIT 0 jobcommit TLDR-0010 queued

@@ -1,0 +1,44 @@
+[
+ {
+  "job_id": "TLDR-0010",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEGMENT-U8-ravi-R5-submit.md",
+   "hq/lane_tldr/Context/20261216-0010.md",
+   "hq/lane_tldr/Context/20261216-0010.session.log",
+   "job_instances/PDF-SEGMENT-U8-ravi-R5.md",
+   "job_instances/PDF-SEGMENT-U8-ravi-R5/segments.json"
+  ],
+  "deletes": [],
+  "lines_added": 225,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "PDF-SEGMENT-U8-ravi-R5 segments unit-08 5seg/13panels lane TLDR 0010",
+  "enqueued_at": 1797397972.079004
+ },
+ {
+  "job_id": "TLDR-0011a",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/OPS-LANE-TLDR.fix.v5.lock",
+   "job_types/_later/OPS-LANE-TLDR.md",
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json",
+   "job_types/_reviews/OPS-LANE-TLDR-ravi-resp4.md",
+   "job_types/_writer/specs_ravi_ops-lane-tldr_tldr0011_fix_v6.json",
+   "job_types/ops/OPS-LANE-TLDR.md"
+  ],
+  "deletes": [],
+  "lines_added": 254,
+  "lines_removed": 45,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "OPS-LANE-TLDR v6 fix r4 major/major + resp4 + later residuals + ledger 11 stars",
+  "enqueued_at": 1797397995.231708
+ }
+]
