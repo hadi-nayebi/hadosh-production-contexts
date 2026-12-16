@@ -1,0 +1,15 @@
+session_id: execute-0658-da403ba7df92
+RUN sync muse/sz-jobs head ff5a3ae3529e9e97274d1e9b5096645a8183becb fetch 454 exit 0
+DECIDE fresh OPS-LANE-TLDR v11 over body v10; RESPOND v9; Execute=builder; 0649 resp missing one wake, pick allowed
+RUN lane_wake --lane Execute --worker Execute-0658 --side noema --claim exit 0 picked PDF-PANEL-IMAGE-U11S2P4-noema-PROD
+RUN head recheck P4 instance blob exit 0 SUBMITTED Forward-0654
+BLOCKED duplicate claim P4 caught before generation, local claim discarded, head version restored
+RUN head check P5/P6/P7/P8 CLAIMABLE unclaimed exit 0
+RUN lane_wake claim again exit 0 picked PDF-PANEL-IMAGE-U11S2P5-noema-PROD kill 12:16:46Z
+RUN read HISTORY files + P5 prompt exit 0
+RUN media.image_gen verbatim prompt 1920x1080 exit 0 seed ada4df2d-35c6-4f94-baf7-9eeb2d82c44f
+RUN convert webp to P5.png 1920x1080 exit 0; pixels viewed
+RUN provenance + submit note written exit 0
+RUN deliverable checks 1 image exit 0, 2 provenance exit 0, 3 hq_note exit 0
+RUN jobs.py seal P5 exit 0 SUBMITTED own 2.5
+DECIDE commit instance+P5.png+provenance+submit+TLDR+session log together with P5 head guard
