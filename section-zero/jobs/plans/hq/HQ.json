@@ -8152,6 +8152,7 @@
 {"id": "exec-lane-20261216-1237-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 1237 blocked; resp plans/hq/lane_tldr/Execute/20261216-1237-resp.md", "at": "2026-12-16 12:48 EST"},
 {"id": "exec-lane-20261216-1246-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 1246 accept; resp plans/hq/lane_tldr/Execute/20261216-1246-resp.md", "at": "2026-12-16 12:59 EST"},
 {"id": "exec-lane-20261216-1258-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 1258 accept; resp plans/hq/lane_tldr/Execute/20261216-1258-resp.md", "at": "2026-12-16 13:04 EST"},
-{"id": "fwd-lane-20261216-1257-resp", "lane": "Forward", "tldr": "20261216-1257", "decision": "accept", "flow": "none", "findings_routed": "execution-risk sync route to leads", "resp": "plans/hq/lane_tldr/Forward/20261216-1257-resp.md", "at": "2026-12-16 13:05 EST"}
+{"id": "fwd-lane-20261216-1257-resp", "lane": "Forward", "tldr": "20261216-1257", "decision": "accept", "flow": "none", "findings_routed": "execution-risk sync route to leads", "resp": "plans/hq/lane_tldr/Forward/20261216-1257-resp.md", "at": "2026-12-16 13:05 EST"},
+{"id": "fwd-lane-20261216-1302-resp", "lane": "Forward", "tldr": "20261216-1302", "decision": "accept", "flow": "none", "findings_routed": "execution-risk sync route to leads", "resp": "plans/hq/lane_tldr/Forward/20261216-1302-resp.md", "at": "2026-12-16 13:07 EST"}
 ]
 }
