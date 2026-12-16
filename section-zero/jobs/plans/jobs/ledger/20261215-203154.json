@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "TLDR-2028a",
+  "author": "ravi",
+  "files": [
+   "job_types/INDEX.md",
+   "job_types/_claims/locks/TX-AMEND.review.v7.lock",
+   "job_types/_reviews/TX-AMEND-ravi-r8.md"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TX-AMEND v7 r8 accept, r7 majors verified",
+  "enqueued_at": 1797384653.6497245
+ },
+ {
+  "job_id": "TLDR-2031x",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-880.md",
+   "job_types/_explainers/PDF-SEGMENT/README.md",
+   "job_types/_explainers/PDF-SEGMENT/job01-PDF-SEGMENT.md"
+  ],
+  "deletes": [],
+  "lines_added": 49,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "job1 explainer text + ask Noema opinion",
+  "enqueued_at": 1797384657.397274
+ }
+]

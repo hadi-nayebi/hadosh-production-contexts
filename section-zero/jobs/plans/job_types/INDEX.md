@@ -7,7 +7,7 @@ Do not edit by hand. Rebuild: `python3 build_index.py`. Check: `python3 build_in
 
 **By owner (writer):** Noema 52 · Ravi 46
 
-**Verdict now:** accept 83 · problems 15  ·  **Kind:** atomic 91 · composite 7
+**Verdict now:** accept 84 · problems 14  ·  **Kind:** atomic 91 · composite 7
 
 Verdict = latest review by the assigned reviewer: accept, problems, or stale (it reviewed an older version).
 Later = parked DO LATER findings in `_later/<TYPE>.md`.
@@ -16,7 +16,7 @@ Later = parked DO LATER findings in `_later/<TYPE>.md`.
 
 | Type | Purpose | Owner | Reviewer | Kind | Min | Flow | Depth | v | Verdict | Later |
 |---|---|---|---|---|---|---|---|---|---|---|
-| [TX-AMEND](transcript/TX-AMEND.md) | Apply Hadi-approved wording change | Noema | Ravi | atomic | 8 | transcript | unit | 6 | problems (r7) | 1 |
+| [TX-AMEND](transcript/TX-AMEND.md) | Apply Hadi-approved wording change | Noema | Ravi | atomic | 8 | transcript | unit | 7 | accept (r8) | 1 |
 
 ## pdf (13)
 
