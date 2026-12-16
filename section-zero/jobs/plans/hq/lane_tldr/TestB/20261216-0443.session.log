@@ -1,0 +1,14 @@
+session_id: 1a1368d1-fac0-478c-9c6c-1624e2faf6b1
+04:43:50 step 1 RUN read OPS-LANE-TLDR v10 + previous TestB TLDR/resp 0440
+04:43:50 step 1 EXIT 0 v10 read; 0440 picked none exit 4, resp present
+04:43:50 DECIDE jobcommit id TLDR-0443b not TLDR-B0443 because OPS-LANE-TLDR v10 commit regex refuses B form (0440 precedent); worker TestB-0443
+04:43:57 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+04:43:58 step 2 EXIT 0 fresh head fetched
+04:44:01 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0443 --side ravi --claim
+04:44:04 step 3 EXIT 4 lane_wake output in scratch/testb-0443-lane_wake.txt
+04:44:11 step 4 RUN write TLDR plans/hq/lane_tldr/TestB/20261216-0443.md MINIMAL picked none
+04:44:11 step 4 EXIT 0 TLDR written
+04:44:15 step 5 RUN OPS-LANE-TLDR v10 deliverable checks on 20261216-0443.md (report_file substituted, lane TestB)
+04:44:30 step 5 EXIT 0 TLDR deliverable checks 2/2 (first extraction script fault, yaml rerun tldr 0 instance 0; bound checks line 1/1 per picked-none coherence n<=1)
+04:44:39 step 6 RUN python3 plans/context/jobcommit.py TLDR-0443b "TestB 0443 picked none exit4" --files plans/hq/lane_tldr/TestB/20261216-0443.md plans/hq/lane_tldr/TestB/20261216-0443.session.log --author ravi
+04:44:39 step 6 EXIT 0 jobcommit queued TLDR-0443b

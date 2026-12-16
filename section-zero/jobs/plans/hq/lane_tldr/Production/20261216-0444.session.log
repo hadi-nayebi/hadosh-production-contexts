@@ -1,0 +1,13 @@
+session_id: prod-worker-20261216-0444-7a552974
+04:44:18 step 1 RUN ls plans/hq/lane_tldr/Production + read OPS-LANE-TLDR v10 + previous 0441 TLDR/resp + plans AGENTS files
+04:44:37 step 1 EXIT 0 stamp 20261216-0444 free, previous 0441 pair present, type v10 read
+04:44:45 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+04:44:46 step 2 EXIT 0 fresh git fetched
+04:44:48 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0444 --side ravi --run-kind production --claim
+04:44:54 step 3 EXIT 4 NONE claimable; SKIPPED PDF-SEG-CONTEXT U11S1/U6S1/U8S1/U9S2-ravi-PROD v12 not graduated v10; blocked own none
+04:44:54 DECIDE exit 4 per body step 1: TLDR MINIMAL picked none, claim nothing, route mint fault in actions
+04:44:54 step 4 RUN write plans/hq/lane_tldr/Production/20261216-0444.md
+04:45:04 step 4 EXIT 0 TLDR written
+04:45:04 step 5 RUN python3 shape check on TLDR (bound lines once, picked-none stamps none/none, worker_session matches log)
+04:45:04 step 5 EXIT 0 TLDR shape check
+04:45:08 step 6 RUN python3 plans/context/jobcommit.py TLDR-P0444 "Production 0444 MINIMAL picked none starved" --files plans/hq/lane_tldr/Production/20261216-0444.md plans/hq/lane_tldr/Production/20261216-0444.session.log --author ravi

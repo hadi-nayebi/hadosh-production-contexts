@@ -1,0 +1,7 @@
+session_id: ctx-20261216-0438-agent
+04:39:43 step 1 RUN read TLDR
+04:39:55 step 1 EXIT 0 starved v12 CONF not yet registered
+04:39:55 step 2 RUN lane_pair_check gate
+04:39:55 step 2 EXIT gate above
+04:39:55 step 3 RUN team+HQ+commit+voice
+04:40:08 step 3 EXIT 0 above

@@ -1,0 +1,143 @@
+[
+ {
+  "job_id": "TLDR-0438",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/lane_tldr/Context/20261216-0438-resp.session.log",
+   "hq/lane_tldr/Context/20261216-0438.session.log",
+   "jobs/ctx/TLDR-0438.md"
+  ],
+  "deletes": [],
+  "lines_added": 61,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 0438 picked none exit 4"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0438 picked none accept",
+  "enqueued_at": 1797413971.1132348
+ },
+ {
+  "job_id": "MAIN-0448a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/mint_followons.py"
+  ],
+  "deletes": [],
+  "lines_added": 256,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint_followons.py promoted to core/jobs: one link per wake (producer must exist + not held), dry-run default, idempotent (covered skip), --scan DONE production segments, fills in goal hidden_files; planted selftest 6/6",
+  "enqueued_at": 1797414262.821414
+ },
+ {
+  "job_id": "LIAISON-0443",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261216-0444-2__liaison__0444.md",
+   "hq/team_ravi/liaison-20261216-0444__liaison__0444.md",
+   "jobs/ctx/LIAISON-0443.md"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison sweep n-2073..n-2083 answered r-983..r-989",
+  "enqueued_at": 1797414273.9425097
+ },
+ {
+  "job_id": "TLDR-0443b",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0443.md",
+   "hq/lane_tldr/TestB/20261216-0443.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0443 picked none exit4",
+  "enqueued_at": 1797414279.6496112
+ },
+ {
+  "job_id": "MAIN-0448b",
+  "author": "ravi",
+  "files": [
+   "core/jobs/mint_followons.py"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint_followons --scan: ravi-side production segments only (r-975 each side mints its own follow-ons; avoided duplicate U10 chain from Noema's U10 PROD); selftest 6/6",
+  "enqueued_at": 1797414280.9314787
+ },
+ {
+  "job_id": "TLDR-0445",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0443-resp.md",
+   "hq/lane_tldr/TestB/20261216-0443-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0443 picked none",
+  "enqueued_at": 1797414298.6078923
+ },
+ {
+  "job_id": "TLDR-0444",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0444.md",
+   "hq/lane_tldr/Context/20261216-0444.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 0444 picked none exit 4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0444 picked none exit 4",
+  "enqueued_at": 1797414306.1360376
+ },
+ {
+  "job_id": "TLDR-P0444",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-0444.md",
+   "hq/lane_tldr/Production/20261216-0444.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0444 MINIMAL picked none starved",
+  "enqueued_at": 1797414309.2521882
+ }
+]
