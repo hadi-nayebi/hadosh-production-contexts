@@ -1,0 +1,21 @@
+session_id: worker-TestB-1052-d0651c5f
+10:52:51 step 1 RUN ls plans/hq/lane_tldr/TestB/ + head OPS-LANE-TLDR + cat prev 1049 TLDR/log/resp
+10:52:51 step 1 EXIT 0 prev 1049 has resp; type v11 read; stamp 1052
+10:53:04 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+10:53:08 step 2 EXIT 0 fetch done
+10:53:15 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1052 --side ravi --claim
+10:53:27 step 3 EXIT 0 lane_wake output saved scratch/testb1052-wake.txt
+10:53:33 step 4 RUN cat history files + instance + draft.json + prior pages.json
+10:53:38 step 4 EXIT 0 history read; draft P23-P25 4 balloons axis [] silent []
+10:53:50 step 5 RUN verify source git hash-object vs mint pins + build pages.json + submit note
+10:53:51 step 5 EXIT 0 sources 6/6 match; pages.json 1 page 4 balloons silent []; submit note written
+10:53:57 step 6 RUN instance deliverable checks (4) from front matter
+10:54:03 step 6 EXIT 0 deliverables 4/4 exit 0
+10:54:09 step 7 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U10S6-ravi-PROD --output plans/job_instances/PDF-SEG-IMAGE-U10S6-ravi-PROD/pages.json
+10:54:09 step 7 EXIT 0 sealed
+10:54:19 DECIDE STANDARD TLDR; checks counted 4 instance + 2 OPS-LANE-TLDR
+10:54:24 step 8 RUN OPS-LANE-TLDR v11 deliverable checks substituted report_file=plans/hq/lane_tldr/TestB/20261216-1052.md lane=TestB
+10:54:24 step 8 EXIT 1 OPS-LANE-TLDR checks 2/2 (total 6/6)
+10:54:30 step 8 EXIT 0 OPS-LANE-TLDR checks 2/2 rerun with line-anchored front-matter parse (first parse split on --- inside check string) (total 6/6)
+10:54:36 step 9 RUN python3 plans/context/jobcommit.py TLDR-B1052 "PDF-SEG-IMAGE-U10S6-ravi-PROD submitted" --files plans/job_instances/PDF-SEG-IMAGE-U10S6-ravi-PROD.md plans/job_instances/PDF-SEG-IMAGE-U10S6-ravi-PROD/pages.json plans/hq/inbox_ravi/PDF-SEG-IMAGE-U10S6-ravi-PROD-submit.md plans/hq/lane_tldr/TestB/20261216-1052.md plans/hq/lane_tldr/TestB/20261216-1052.session.log --author ravi
+10:54:37 step 9 EXIT 0 jobcommit TLDR-B1052 queued

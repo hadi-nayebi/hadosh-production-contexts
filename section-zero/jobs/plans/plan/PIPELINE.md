@@ -1,3 +1,6 @@
+# PIPELINE — testing / graduated / next (generated 2026-12-16T15:55:22Z by core/jobs/pipeline.py; do not hand-edit)
+
+Instances 345: CLAIMABLE 20, CLAIMED 2, DONE 294, HELD 8, INVALIDATED 13, REJECTED 6, SUBMITTED 2. Claimable now 20 (noema/production 19, ravi/production 1); awaiting cross-review 2.
 # PIPELINE — testing / graduated / next (generated 2026-12-16T15:54:01Z by core/jobs/pipeline.py; do not hand-edit)
 
 Instances 345: CLAIMABLE 26, DONE 289, HELD 8, INVALIDATED 13, REJECTED 6, SUBMITTED 3. Claimable now 26 (noema/production 19, noema/test 1, ravi/production 6); awaiting cross-review 3.
@@ -6,6 +9,12 @@ Instances 345: CLAIMABLE 26, DONE 289, HELD 8, INVALIDATED 13, REJECTED 6, SUBMI
 
 - OPS-LANE-RESPOND v9 stars 0/5 | no instances
 - OPS-LANE-TLDR v11 stars 0/5 | no instances
+- PDF-ASSEMBLE v10 stars 1/5 | CLAIMED 1, DONE 3
+  - PDF-ASSEMBLE-U9-noema-R2 CLAIMED
+
+## GRADUATED (production instances minted for this video)
+
+- PDF-PANEL-IMAGE v8 stars 5/5 | CLAIMABLE 19, DONE 94, REJECTED 2
 - PDF-ASSEMBLE v10 stars 0/5 | CLAIMABLE 1, DONE 3
   - PDF-ASSEMBLE-U9-noema-R2 CLAIMABLE
 
@@ -35,6 +44,10 @@ Instances 345: CLAIMABLE 26, DONE 289, HELD 8, INVALIDATED 13, REJECTED 6, SUBMI
   - PDF-PANEL-IMAGE-U13S8P17-noema-PROD CLAIMABLE
 - PDF-SEG-CONTEXT v12 stars 5/5 | DONE 44, INVALIDATED 2
 - PDF-SEG-DRAFT v15 stars 5/5 post-star versions [15] | DONE 45, INVALIDATED 1
+- PDF-SEG-IMAGE v11 stars 5/5 | CLAIMABLE 1, CLAIMED 1, DONE 25, INVALIDATED 3, SUBMITTED 2
+  - PDF-SEG-IMAGE-U10S6-ravi-PROD SUBMITTED
+  - PDF-SEG-IMAGE-U8S4-ravi-PROD SUBMITTED
+  - PDF-SEG-IMAGE-U8S5-ravi-PROD CLAIMED
 - PDF-SEG-IMAGE v11 stars 5/5 | CLAIMABLE 6, DONE 22, INVALIDATED 3, SUBMITTED 1
   - PDF-SEG-IMAGE-U10S3-ravi-PROD SUBMITTED
   - PDF-SEG-IMAGE-U10S4-ravi-PROD CLAIMABLE

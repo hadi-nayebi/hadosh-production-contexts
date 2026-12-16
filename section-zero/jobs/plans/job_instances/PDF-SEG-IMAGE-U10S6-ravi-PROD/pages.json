@@ -1,0 +1,74 @@
+{
+  "segment": "S6",
+  "panel_ids": [
+    "P23",
+    "P24",
+    "P25"
+  ],
+  "panel_count": 3,
+  "panel_images": [
+    {
+      "panel_id": "P23",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S6P23-ravi-PROD/P23.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S6P23-ravi-PROD/P23.provenance.txt",
+      "prompt_sha": "7a2dd51167022d9eac2709f50cb508a770efd505c335c60eb44f8762cbd9fee3",
+      "image_sha": "e50ce6c682374d0f0944ec5cff34ce89423b0f687853bfef879d3e33ac030c2e"
+    },
+    {
+      "panel_id": "P24",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S6P24-ravi-PROD/P24.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S6P24-ravi-PROD/P24.provenance.txt",
+      "prompt_sha": "1ec2df832980367b68f389920b3ee7936c3795fe13a43e34601be988b5f49b94",
+      "image_sha": "bb53edf0499e02d6d83895b47510491b2c236641759992ad654284ae56432f03"
+    },
+    {
+      "panel_id": "P25",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S6P25-ravi-PROD/P25.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S6P25-ravi-PROD/P25.provenance.txt",
+      "prompt_sha": "54eff35cee6018a156e093336c1bcdab7077c7a39b7fa85d905eb2a21c60bc40",
+      "image_sha": "903b0ab86513a38d50af754cbe88013a52b1dc1069daa9d2da8bf0f03034f08e"
+    }
+  ],
+  "silent_panel_ids": [],
+  "pages": [
+    {
+      "panel_ids": [
+        "P23",
+        "P24",
+        "P25"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P23",
+          "lettering": "Boat's **direction** passes through every one of them."
+        },
+        {
+          "panel_id": "P23",
+          "lettering": "In twelve thousand dimensions, it's still **one straight direction**."
+        },
+        {
+          "panel_id": "P24",
+          "lettering": "And inside a language model, this concept space is a **token space**."
+        },
+        {
+          "panel_id": "P25",
+          "lettering": "And if small pieces like ness can add up, so can **whole words**."
+        }
+      ],
+      "axis_labels": [
+        {
+          "panel_id": "P23",
+          "labels": []
+        },
+        {
+          "panel_id": "P24",
+          "labels": []
+        },
+        {
+          "panel_id": "P25",
+          "labels": []
+        }
+      ]
+    }
+  ]
+}
