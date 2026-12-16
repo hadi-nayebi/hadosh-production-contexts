@@ -14,7 +14,20 @@ existed simply have no "deletes" key.
 import os, json, time, fcntl, contextlib, hashlib, re, datetime
 from zoneinfo import ZoneInfo
 
-L = os.path.expanduser('~/workspace/section-zero/polish/plans/')
+def plans_root(env=None, here=None):
+    """Plans root = $SZ_PLANS_ROOT, else the tree this file lives in
+    (plans/context/gitq.py -> plans/). Must match jobcommit.plans_root:
+    the old hardcoded polish path is Ravi-VM-only and stale on Noema's,
+    so queued claim files resolved against the wrong tree (exit 33,
+    ASSET-PLAN-U3-noema-R13 four wakes). Identical on Ravi's VM."""
+    env = os.environ if env is None else env
+    root = env.get('SZ_PLANS_ROOT', '').strip()
+    if root:
+        return os.path.join(os.path.expanduser(root), '')
+    here = here or os.path.dirname(os.path.realpath(__file__))
+    return os.path.join(os.path.dirname(here), '')
+
+L = plans_root()
 QD = L + 'context/gitq/'
 QUEUE = QD + 'QUEUE.jsonl'
 LOCK = QD + 'QUEUE.lock'

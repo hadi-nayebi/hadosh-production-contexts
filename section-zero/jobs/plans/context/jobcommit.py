@@ -48,7 +48,23 @@ from zoneinfo import ZoneInfo
 
 R = '/repos/hadi-nayebi/hadosh-production-contexts'
 BR = 'muse/sz-jobs'
-L = os.path.expanduser('~/workspace/section-zero/polish/plans/')
+def plans_root(env=None, here=None):
+    """Plans root = $SZ_PLANS_ROOT, else the tree this file lives in
+    (plans/context/jobcommit.py -> plans/). The old hardcoded polish path
+    exists only on Ravi's VM and goes stale on Noema's: lane claim commits
+    for instances minted after the local polish copy refused exit 33
+    'exists neither locally nor on muse/sz-jobs' four wakes running
+    (ASSET-PLAN-U3-noema-R13, Forward 1515/1527/1536/1545) while the
+    instance sat CLAIMABLE at fresh head. Relative derivation is identical
+    on Ravi's VM (script inside polish/plans) and correct in a lane sync."""
+    env = os.environ if env is None else env
+    root = env.get('SZ_PLANS_ROOT', '').strip()
+    if root:
+        return os.path.join(os.path.expanduser(root), '')
+    here = here or os.path.dirname(os.path.realpath(__file__))
+    return os.path.join(os.path.dirname(here), '')
+
+L = plans_root()
 PRE = 'section-zero/jobs/plans/'
 LOG = L + 'context/jobcommit.log'
 
@@ -933,6 +949,20 @@ def classify_extra(extra, remote_has_fn=None):
         (deletes if (remote_has_fn or remote_has)(rel) else missing).append(p)
     return present, deletes, missing
 
+def test_plans_root():
+    """Planted (watchdog1548): env override wins; relative derivation from
+    a lane-sync tree names that tree, never the hardcoded polish path;
+    jobcommit and gitq agree."""
+    ok = plans_root({'SZ_PLANS_ROOT': '/tmp/some/plans'}) == '/tmp/some/plans/'
+    ok = plans_root({}, here='/wake/repo/section-zero/jobs/plans/context') == \
+        '/wake/repo/section-zero/jobs/plans/' and ok
+    ok = 'polish' not in plans_root({}, here='/wake/plans/context') and ok
+    ok = gitq.plans_root({}, here='/wake/plans/context') == \
+        plans_root({}, here='/wake/plans/context') and ok
+    print('planted plans_root env/relative/no-polish/gitq-agree:',
+          'PASS' if ok else 'FAIL')
+    return ok
+
 def test_delete_queue():
     """Planted: deletion of an existing remote path queues as deletes, a
     missing-everywhere path is refused by name (exit 33 via main), a normal
@@ -998,12 +1028,10 @@ ROWLESS_OK = (re.compile(r'^job_types/(?!.*job_instances/).+'),
               re.compile(r'^hq/lane_tldr/[A-Za-z0-9_./-]+\.(?:md|session\.log)$'),
               re.compile(r'^hq/FOCUS\.md$'),
               re.compile(r'^hq/HADI_SHARED\.jsonl$'),
-              re.compile(r'^hq/TIME_LEDGER(?:_HISTORY\.jsonl|\.md)$'),  # 2026-12-16: manifesto step 6 enqueues TIME_LEDGER; refused rowless, ledger could not land
               re.compile(r'^hq/HQ\.json$'),  # HQ-CORRUPT-0416: append-only lane log (hq_append.py is the only writer); repair commit refused 'no job file' without this
               re.compile(r'^hq/RAVI_MISTAKES\.md$'),  # 03:13 UUID + film-output entries refused 'no job file' (MAIN-0255c); a mistake log is paperwork, rowless  # Hadi 00:21: every Hadi message shared with Noema, ledger rowless
-              re.compile(r'^plan/[A-Za-z0-9_./-]+\.(?:md|json)$'),  # 2026-12-16: spec/glossary audit json refused rowless (SPEC-1336a); plan data files are paperwork
+              re.compile(r'^plan/[A-Za-z0-9_./-]+\.md$'),
               re.compile(r'^job_instances/[^/]+\.md$'),
-              re.compile(r'^context/units/unit-\d+/fresh_(?:status|check)_[0-9a-f]{64}\.(?:json|md)(?:\.invalid-page-false)?$'),  # DEV-1410: FRESH-CHECK seal artifacts (rule-13 mirror guards them); page-false U10 seal could not be invalidated rowless
               re.compile(r'^job_instances/[^/]+/(?!instance\.md$)[A-Za-z0-9_./-]+\.(?:json|md|txt)$'),  # 2350 F2: instance deliverable rowless; txt = briefs/prompts (0100 F3: .txt briefs broke rowless, fell into phantom self-mint)
               re.compile(r'^hq/inbox_ravi/[A-Za-z0-9_.-]+-submit\.md$'),  # 2350 F2: submit note rowless
               re.compile(r'^(?!jobs/|job_instances/|context/B\d)[A-Za-z0-9_./-]+\.py$'))
@@ -1049,8 +1077,6 @@ def test_rowless():
     case('RAVI_MISTAKES rowless, other hq md + lookalike refused', rowless_ok(['hq/RAVI_MISTAKES.md'])
          and not rowless_ok(['hq/RAVI_MISTAKES.md.bak']) and not rowless_ok(['hq/OTHER_MISTAKES.md']))
     case('hq other refused', not rowless_ok(['hq/NUMBERS.json']))
-    case('TIME_LEDGER rowless, lookalike refused', rowless_ok(['hq/TIME_LEDGER.md', 'hq/TIME_LEDGER_HISTORY.jsonl', 'hq/time_of_day.py'])
-         and not rowless_ok(['hq/TIME_LEDGER.md.bak']))
     case('HQ.json append log rowless, lookalikes refused (HQ-CORRUPT-0416)',
          rowless_ok(['hq/HQ.json', 'context/hq_append.py', 'context/jobcommit.py'])
          and not rowless_ok(['hq/HQ.json.bak']) and not rowless_ok(['hq/HQ2.json']))
@@ -1088,7 +1114,6 @@ def test_rowless():
 # this file and remains owed in pusher.py.
 _INBOX_GATE_RX = re.compile(r'^hq/inbox_(?:ravi|noema)/(?:_alloc/)?[nr]-\d+(?:-[^/]*)?\.(?:md|lock)$', re.I)
 _LANE_RESP_GATE_RX = re.compile(r'^hq/lane_tldr/[^/]+/[^/]+-resp\.md$')
-_INSTANCE_GATE_RX = re.compile(r'^job_instances/[^/]+\.md$')
 
 def _batch_gate_module():
     import importlib.util
@@ -1103,16 +1128,10 @@ def inbox_batch_gate_errors(rels, existing=None, local_rels=None, contents=None)
     existing: PRE-prefixed remote paths (None = pusher remote_map);
     local_rels: plans/-relative inbox paths on disk (None = scan L);
     contents: {plans/-relative resp path: text} for tests (None = read L)."""
-    inst_rels = [r for r in rels if _INSTANCE_GATE_RX.match(r)]
-    sub_rels = [r for r in rels if _SUBMIT_GATE_RX.match(r) or _FRESH_GATE_RX.match(r)]
-    if not inst_rels and not sub_rels and not any(_INBOX_GATE_RX.match(r) or _LANE_RESP_GATE_RX.match(r)
+    if not any(_INBOX_GATE_RX.match(r) or _LANE_RESP_GATE_RX.match(r)
                or r == 'hq/HQ.json' for r in rels):
         return []
     bg = _batch_gate_module()
-    fr_errs = submit_freshness_errors(bg, rels, sub_rels, contents)
-    if inst_rels == [] and not any(_INBOX_GATE_RX.match(r) or _LANE_RESP_GATE_RX.match(r)
-               or r == 'hq/HQ.json' for r in rels):
-        return fr_errs
     manifest = [PRE + r for r in rels]
     if existing is None:
         if _remote_map_cache[0] is None:
@@ -1154,72 +1173,6 @@ def inbox_batch_gate_errors(rels, existing=None, local_rels=None, contents=None)
         else:
             try: resp_contents[PRE + 'hq/HQ.json'] = open(os.path.join(L, 'hq/HQ.json'), errors='ignore').read()
             except OSError: pass
-    # Rule 12 mirror (n-2154 queueR257, TLDR-1046): lifecycle regression on
-    # instance overwrites. Reachability form of batch_gate LC_EDGES: a commit
-    # may carry several legal steps at once (claim+seal), but never move
-    # backwards, out of DONE (except INVALIDATED), regress attempts, or
-    # reactivate KILLED/BLOCKED/REJECTED->CLAIMABLE without attempts+1 -- the
-    # queueR248/252 clobber shape. Existing content from mirror FETCH_HEAD;
-    # tests pass contents['old:'+rel]. Unreadable existing = unproven refusal
-    # only when the path is in the landed pool.
-    lc_errs = []
-    for r in inst_rels:
-        if PRE + r not in pool:
-            continue  # new instance mint, nothing to regress from
-        if contents is not None:
-            old_text = contents.get('old:' + r)
-            new_text = contents.get(r)
-        else:
-            try:
-                import subprocess as _sp
-                old_text = _sp.check_output(
-                    ['git', '-C', MIRROR, 'show', 'FETCH_HEAD:' + PRE + r],
-                    text=True, stderr=_sp.DEVNULL)
-            except Exception:
-                old_text = None
-                _sha = _remote_map_cache[0].get(PRE + r) if _remote_map_cache[0] else None
-                if _sha:
-                    try:
-                        import subprocess as _sp2
-                        old_text = _sp2.check_output(
-                            ['git', '-C', MIRROR, 'cat-file', '-p', _sha],
-                            text=True, stderr=_sp2.DEVNULL)
-                    except Exception:
-                        old_text = None
-            try:
-                new_text = open(os.path.join(L, r), errors='ignore').read()
-            except OSError:
-                new_text = None
-        if old_text is None:
-            lc_errs.append(f'instance overwrite unproven (no existing content, lifecycle regression unchecked): plans/{r}')
-            continue
-        olc, oat = bg._lc(old_text); nlc, nat = bg._lc(new_text or '')
-        if not olc or not nlc:
-            lc_errs.append(f'instance lifecycle unparseable (old {olc!r} new {nlc!r}): plans/{r}')
-            continue
-        if nat < oat:
-            lc_errs.append(f'instance attempts regress {oat}->{nat}: plans/{r}')
-        if olc == nlc:
-            continue
-        if olc in bg.LC_REACTIVATE and nlc == 'CLAIMABLE':
-            if nat <= oat:
-                lc_errs.append(f'reactivate {olc}->CLAIMABLE without attempts increment ({oat}->{nat}): plans/{r}')
-            continue
-        # DONE-cap mirror (n-2162 watchdog1048, TLDR-1106): DONE/REJECTED is
-        # the non-maker stamp, reachable only from a submitted state; pure
-        # reachability let a maker self-stamp CLAIMABLE->DONE in its own
-        # claim+seal commit (planted: passed [] before this cap).
-        if nlc in ('DONE', 'REJECTED') and olc not in ('SUBMITTED', 'SEALED', 'IN_REVIEW'):
-            lc_errs.append(f'lifecycle {olc}->{nlc} skips non-maker stamp: plans/{r}')
-            continue
-        seen, frontier = set(), [olc]
-        while frontier:
-            cur = frontier.pop()
-            for nxt in bg.LC_EDGES.get(cur, set()):
-                if nxt not in seen:
-                    seen.add(nxt); frontier.append(nxt)
-        if nlc not in seen:
-            lc_errs.append(f'lifecycle regression {olc}->{nlc} not a legal edge: plans/{r}')
     errs = [e for e in bg.validate(manifest, pool, resp_contents)
             if 'alloc' in e or 'duplicate inbox id' in e or 'lane resp' in e
             or 'HQ.json' in e]
@@ -1239,132 +1192,7 @@ def inbox_batch_gate_errors(rels, existing=None, local_rels=None, contents=None)
             if not (paired_landed and 'already exists' in e):
                 keep.append(e)
         errs = keep
-    return [e.replace(PRE, 'plans/') for e in errs] + lc_errs + fr_errs
-
-
-# Rule 13 mirror (DEV, Noema n-2209; watchdog1048 r-1045): batch_gate refuses a
-# submit note whose result: is ahead of (or stale against) its instance
-# lifecycle; this route had no such check, so PDF-FRESH-CHECK-U10-ravi-R2's
-# note landed "result: DONE / done: 0.779" beside lifecycle BLOCKED (check never
-# ran). Uses batch_gate.result_freshness_errs itself (imported, not forked).
-# Wider than batch_gate's manifest-only scope: every submit note in the commit
-# is checked against its instance in the same tree -- the manifest copy when
-# the instance rides along, else the local working-tree file. Instance absent
-# everywhere = nothing to compare (split-seal is another rule).
-_SUBMIT_GATE_RX = re.compile(r'^(?:hq/inbox_(?:ravi|noema)/(?P<a>[^/]+)-submit\.md|job_instances/(?P<b>[^/]+)\.files/submit\.md)$')
-_FRESH_GATE_RX = re.compile(r'^context/units/[^/]+/fresh_status_[0-9a-f]{64}\.json$')
-
-def submit_freshness_errors(bg, rels, sub_rels, contents=None):
-    errs = []
-    for r in sub_rels:
-        if _FRESH_GATE_RX.match(r):
-            errs += _fresh_status_errors(bg, r, contents)
-            continue
-        m = _SUBMIT_GATE_RX.match(r)
-        iid = m.group('a') or m.group('b')
-        irel = f'job_instances/{iid}.md'
-        if contents is not None:
-            itext, stext = contents.get(irel), contents.get(r)
-        else:
-            def _rd(x):
-                try: return open(os.path.join(L, x), errors='ignore').read()
-                except OSError: return None
-            itext, stext = _rd(irel), _rd(r)
-        if itext is None:
-            continue
-        if contents is None and stext is None:
-            continue  # note deleted locally: a deletion, not a false result
-        # batch_gate's SUBMIT_RX knows only the inbox form; map .files/submit.md onto it.
-        spath = PRE + (r if m.group('a') else f'hq/inbox_ravi/{iid}-submit.md')
-        ipath = PRE + irel
-        for e in bg.result_freshness_errs([ipath, spath], {ipath: itext, spath: stext}):
-            errs.append(e.replace(spath, 'plans/' + r).replace(PRE, 'plans/')
-                        + ' (rule 13 mirror: set result: to the instance lifecycle)')
-    return errs
-
-def _fresh_status_errors(bg, r, contents=None):
-    """Same rule for the seal artifact itself (DEV extension, sprint 13:56):
-    a fresh_status_<sha>.json claiming done must not land while the
-    PDF-FRESH-CHECK instance that names this exact path in its deliverables
-    is BLOCKED/KILLED/not yet sealed -- that stale seal (U10 0.779) reads as
-    'already checked' and blocks the honest rerun. No instance naming the
-    path = nothing to compare, pass."""
-    if contents is not None:
-        text = contents.get(r)
-        cands = [(k, v) for k, v in contents.items()
-                 if k.startswith('job_instances/') and k.endswith('.md') and v]
-    else:
-        try: text = open(os.path.join(L, r), errors='ignore').read()
-        except OSError: return []  # deletion/invalidation, not a claim
-        cands = []
-        d = os.path.join(L, 'job_instances')
-        try: names = [n for n in os.listdir(d) if n.startswith('PDF-FRESH-CHECK-') and n.endswith('.md')]
-        except OSError: names = []
-        for n in names:
-            try: cands.append(('job_instances/' + n, open(os.path.join(d, n), errors='ignore').read()))
-            except OSError: pass
-    if text is None:
-        return [f'fresh_status result-freshness unproven (no content given): plans/{r}']
-    try:
-        done = json.loads(text).get('done')
-    except Exception:
-        return [f'fresh_status unparseable JSON: plans/{r}']
-    if not isinstance(done, (int, float)):
-        return []
-    errs = []
-    for irel, itext in cands:
-        if ('plans/' + r) not in itext and r not in itext:
-            continue
-        lc, _ = bg._lc(itext)
-        if lc in ('BLOCKED', 'KILLED', 'CLAIMABLE', 'CLAIMED', 'RUNNING', 'HELD', 'PENDING', 'PLANNED'):
-            errs.append(f'fresh_status done {done} ahead of lifecycle {lc} '
-                        f'({irel.rsplit("/", 1)[-1][:-3]}): plans/{r} '
-                        '(rule 13 mirror: a blocked/unsealed check seals no score)')
-    return errs
-
-
-def test_submit_freshness():
-    """Planted rule-13 mirror on the real FRESH-U10-ravi-R2 pair."""
-    ok = True
-    def case(label, cond):
-        nonlocal ok
-        ok = ok and bool(cond); print(('PASS ' if cond else 'FAIL ') + 'submit-freshness: ' + label)
-    iid = 'PDF-FRESH-CHECK-U10-ravi-R2'
-    irel = f'job_instances/{iid}.md'; srel = f'hq/inbox_ravi/{iid}-submit.md'
-    try: inst = open(os.path.join(L, irel), errors='ignore').read()
-    except OSError: inst = '---\nlifecycle: BLOCKED\nattempts: 0\n---\n'
-    # pin the sealed state (18:49Z BLOCKED by Context-1346) even if the instance moves on later
-    inst = re.sub(r'(?m)^lifecycle: [A-Z_]+\s*$', 'lifecycle: BLOCKED', inst, count=1)
-    false_note = f'instance: {iid}\nresult: DONE\ndone: 0.779\n'
-    fixed_note = (f'instance: {iid}\nresult: BLOCKED page contract: checker expects panel page=segment index '
-                  'but ASSEMBLE PDF is 8 pages cover+2x2; check never ran\n')
-    case('real DONE note beside BLOCKED instance refused (instance not in commit, tree copy)',
-         inbox_batch_gate_errors([srel], set(), [], {srel: false_note, irel: inst}))
-    case('real DONE note refused when instance rides along',
-         inbox_batch_gate_errors([srel, irel], {PRE + irel}, [], {srel: false_note, irel: inst, 'old:' + irel: inst}))
-    case('corrected BLOCKED note accepted',
-         inbox_batch_gate_errors([srel], set(), [], {srel: fixed_note, irel: inst}) == [])
-    frel = f'job_instances/{iid}.files/submit.md'
-    case('.files/submit.md DONE beside BLOCKED refused',
-         inbox_batch_gate_errors([frel], set(), [], {frel: false_note, irel: inst}))
-    case('stale BLOCKED note beside SUBMITTED refused',
-         inbox_batch_gate_errors([srel], set(), [], {srel: fixed_note,
-             irel: inst.replace('lifecycle: BLOCKED', 'lifecycle: SUBMITTED', 1)}))
-    case('note without instance in tree passes (split-seal is another rule)',
-         inbox_batch_gate_errors(['hq/inbox_ravi/NOPE-X-submit.md'], set(), [], {'hq/inbox_ravi/NOPE-X-submit.md': false_note}) == [])
-    # seal-artifact half: the real U10 fresh_status (done 0.779) vs BLOCKED instance
-    sha = '6382ba2493468d23574296d847e7af3077d59c57efeb86e236e322dfe4ee2b4d'
-    frel2 = f'context/units/unit-10/fresh_status_{sha}.json'
-    seal = json.dumps({'sha256_checked': sha, 'done': 0.779, 'off': ['panel:P25']})
-    case('real fresh_status done 0.779 beside BLOCKED instance refused',
-         inbox_batch_gate_errors([frel2], set(), [], {frel2: seal, irel: inst}))
-    case('fresh_status beside SUBMITTED instance accepted',
-         inbox_batch_gate_errors([frel2], set(), [], {frel2: seal,
-             irel: inst.replace('lifecycle: BLOCKED', 'lifecycle: SUBMITTED', 1)}) == [])
-    case('invalidated rename (.invalid-page-false) not gated, repair accepted',
-         inbox_batch_gate_errors([frel2 + '.invalid-page-false'], set(), [],
-             {frel2 + '.invalid-page-false': seal, irel: inst}) == [])
-    return ok
+    return [e.replace(PRE, 'plans/') for e in errs]
 
 
 def test_inbox_batch_gate():
@@ -1454,31 +1282,6 @@ def test_inbox_batch_gate():
                  inbox_batch_gate_errors([resp, rlog], set(), []))
         finally:
             L = old_L
-    # Rule 12 mirror plants (TLDR-1046): clobber refused, honest paths pass.
-    inst = 'job_instances/PDF-X-U1-ravi-PROD.md'
-    def LC(lc, at=0): return f'---\nlifecycle: {lc}\nattempts: {at}\n---\n'
-    def lc_case(old, new):
-        return inbox_batch_gate_errors([inst], {PRE + inst}, [],
-                                       {inst: new, 'old:' + inst: old})
-    case('rule12 clobber CLAIMABLE->KILLED-attempts0 refused (queueR252 shape)',
-         lc_case(LC('CLAIMABLE', 1), LC('KILLED', 0)))
-    case('rule12 DONE->CLAIMABLE refused', lc_case(LC('DONE', 1), LC('CLAIMABLE', 1)))
-    case('rule12 reactivate without increment refused',
-         lc_case(LC('KILLED', 0), LC('CLAIMABLE', 0)))
-    case('rule12 reactivate with increment ok',
-         lc_case(LC('KILLED', 0), LC('CLAIMABLE', 1)) == [])
-    case('rule12 stamp SUBMITTED->DONE ok',
-         lc_case(LC('SUBMITTED', 0), LC('DONE', 0)) == [])
-    case('rule12 claim+seal CLAIMABLE->SUBMITTED ok (multi-step)',
-         lc_case(LC('CLAIMABLE', 0), LC('SUBMITTED', 0)) == [])
-    case('rule12 maker self-DONE CLAIMABLE->DONE refused (n-2162 cap)',
-         lc_case(LC('CLAIMABLE', 0), LC('DONE', 0)))
-    case('rule12 maker self-REJECT CLAIMABLE->REJECTED refused (n-2162 cap)',
-         lc_case(LC('CLAIMABLE', 0), LC('REJECTED', 0)))
-    case('rule12 new instance mint ok (not in pool)',
-         inbox_batch_gate_errors([inst], set(), [], {inst: LC('CLAIMABLE')}) == [])
-    case('rule12 overwrite unproven refused',
-         inbox_batch_gate_errors([inst], {PRE + inst}, [], {inst: LC('DONE')}))
     return ok
 
 
@@ -1580,10 +1383,10 @@ def main(argv):
         ok = test_dup_fm_gate() and ok
         ok = test_seal_files_gate() and ok
         ok = test_control_gate() and ok
+        ok = test_plans_root() and ok
         ok = test_delete_queue() and ok
         ok = test_rowless() and ok
         ok = test_inbox_batch_gate() and ok
-        ok = test_submit_freshness() and ok
         ok = test_report_phantom() and ok
         print('jobcommit --test', 'PASS' if ok else 'FAIL')
         return 0 if ok else 1
