@@ -1,6 +1,6 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T18:49:13Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T18:51:28Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 406: BLOCKED 1, CLAIMABLE 6, CLAIMED 3, DONE 360, HELD 10, INVALIDATED 17, REJECTED 6, SUBMITTED 3. Claimable now 6 (noema/test 4, ravi/test 2); awaiting cross-review 3.
+Instances 406: BLOCKED 1, CLAIMABLE 5, CLAIMED 4, DONE 360, HELD 10, INVALIDATED 17, REJECTED 6, SUBMITTED 3. Claimable now 5 (noema/test 4, ravi/test 1); awaiting cross-review 3.
 Catalog: 101 counted + 1 unlisted draft (TLDR-NOEMA); star denominator 505.
 
 TEST SLOTS OPEN: 0 (non-TLDR types in testing 4/3, Hadi 2026-12-16 12:19; TLDR/lane types 2, uncapped)
@@ -16,8 +16,8 @@ MINT-AHEAD THIN (<2 open test instances): PDF-FRESH-CHECK 1
 - PDF-ASSEMBLE v12 stars 4/5 post-star versions [12] | DONE 10, SUBMITTED 2
   - PDF-ASSEMBLE-U13-noema-R6 SUBMITTED
   - PDF-ASSEMBLE-U13-ravi-R6 SUBMITTED
-- PDF-FRESH-CHECK v9 stars 0/5 | BLOCKED 1, CLAIMABLE 1
-  - PDF-FRESH-CHECK-U10-ravi-R2 CLAIMABLE
+- PDF-FRESH-CHECK v9 stars 0/5 | BLOCKED 1, CLAIMED 1
+  - PDF-FRESH-CHECK-U10-ravi-R2 CLAIMED
 - PDF-LEGIBILITY v13 stars 0/5 | CLAIMABLE 4, CLAIMED 2, DONE 7, HELD 2, INVALIDATED 4, SUBMITTED 1
   - PDF-LEGIBILITY-U1-noema-CAL1 CLAIMABLE
   - PDF-LEGIBILITY-U1-ravi-CAL1 CLAIMABLE
