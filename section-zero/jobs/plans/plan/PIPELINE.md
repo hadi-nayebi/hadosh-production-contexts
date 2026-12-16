@@ -1,6 +1,6 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T14:00:58Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T14:03:32Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 289: BLOCKED 1, CLAIMABLE 11, DONE 249, HELD 8, INVALIDATED 13, REJECTED 6, SUBMITTED 1. Claimable now 11 (noema/production 8, noema/test 1, ravi/production 1, ravi/test 1); awaiting cross-review 1.
+Instances 290: BLOCKED 1, CLAIMABLE 11, DONE 251, HELD 8, INVALIDATED 13, REJECTED 6. Claimable now 11 (noema/production 8, noema/test 1, ravi/production 1, ravi/test 1); awaiting cross-review 0.
 
 ## TESTING (in star rounds, not graduated)
 
@@ -12,7 +12,7 @@ Instances 289: BLOCKED 1, CLAIMABLE 11, DONE 249, HELD 8, INVALIDATED 13, REJECT
 
 ## GRADUATED (production instances minted for this video)
 
-- PDF-PANEL-IMAGE v8 stars 5/5 | BLOCKED 1, CLAIMABLE 9, DONE 60, REJECTED 2, SUBMITTED 1
+- PDF-PANEL-IMAGE v8 stars 5/5 | BLOCKED 1, CLAIMABLE 8, DONE 62, REJECTED 2
   - PDF-PANEL-IMAGE-U11S2P6-noema-PROD CLAIMABLE held_on prompt fix landed upstream queueR221, awaiting reactivate
   - PDF-PANEL-IMAGE-U11S3P8-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U11S4P10-noema-PROD CLAIMABLE
@@ -21,11 +21,10 @@ Instances 289: BLOCKED 1, CLAIMABLE 11, DONE 249, HELD 8, INVALIDATED 13, REJECT
   - PDF-PANEL-IMAGE-U11S5P12-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U11S5P13-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U11S6P14-noema-PROD CLAIMABLE
-  - PDF-PANEL-IMAGE-U8S6P15-ravi-PROD CLAIMABLE
-  - PDF-PANEL-IMAGE-U9S5P12-noema-PROD SUBMITTED
 - PDF-SEG-CONTEXT v12 stars 5/5 | DONE 44, INVALIDATED 2
 - PDF-SEG-DRAFT v15 stars 5/5 post-star versions [15] | DONE 45, INVALIDATED 1
-- PDF-SEG-IMAGE v11 stars 5/5 | DONE 17, INVALIDATED 3
+- PDF-SEG-IMAGE v11 stars 5/5 | CLAIMABLE 1, DONE 17, INVALIDATED 3
+  - PDF-SEG-IMAGE-U9S5-ravi-PROD CLAIMABLE
 - PDF-SEGMENT v16 stars 5/5 | DONE 8, REJECTED 3
 
 ## NEXT-TO-TEST (94 catalog types, no instance yet; upstream group first, rank inside a group by instances graduation unlocks — set at mint planning)
