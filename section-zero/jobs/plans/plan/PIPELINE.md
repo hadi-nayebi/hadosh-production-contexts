@@ -1,20 +1,20 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T16:05:35Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T16:08:18Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 350: CLAIMABLE 19, CLAIMED 2, DONE 300, HELD 8, INVALIDATED 13, REJECTED 6, SUBMITTED 2. Claimable now 19 (noema/production 19); awaiting cross-review 2.
+Instances 350: CLAIMABLE 19, DONE 300, HELD 8, INVALIDATED 13, REJECTED 6, SUBMITTED 4. Claimable now 19 (noema/production 19); awaiting cross-review 4.
 
 ## TESTING (in star rounds, not graduated)
 
 - OPS-LANE-RESPOND v9 stars 0/5 | no instances
 - OPS-LANE-TLDR v11 stars 0/5 | no instances
-- PDF-ASSEMBLE v10 stars 1/5 | CLAIMED 1, DONE 4
-  - PDF-ASSEMBLE-U14-ravi-R3 CLAIMED
+- PDF-ASSEMBLE v10 stars 1/5 | DONE 4, SUBMITTED 1
+  - PDF-ASSEMBLE-U14-ravi-R3 SUBMITTED
 
 ## GRADUATED (production instances minted for this video)
 
-- PDF-PANEL-IMAGE v8 stars 5/5 | CLAIMABLE 15, CLAIMED 1, DONE 95, REJECTED 2, SUBMITTED 2
+- PDF-PANEL-IMAGE v8 stars 5/5 | CLAIMABLE 15, DONE 95, REJECTED 2, SUBMITTED 3
   - PDF-PANEL-IMAGE-U11S6P14-noema-PROD SUBMITTED
   - PDF-PANEL-IMAGE-U13S1P1-noema-PROD SUBMITTED
-  - PDF-PANEL-IMAGE-U13S1P2-noema-PROD CLAIMED
+  - PDF-PANEL-IMAGE-U13S1P2-noema-PROD SUBMITTED
   - PDF-PANEL-IMAGE-U13S1P3-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U13S2P4-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U13S2P5-noema-PROD CLAIMABLE
