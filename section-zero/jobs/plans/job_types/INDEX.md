@@ -7,7 +7,7 @@ Do not edit by hand. Rebuild: `python3 build_index.py`. Check: `python3 build_in
 
 **By owner (writer):** Noema 52 · Ravi 48
 
-**Verdict now:** accept 98 · stale 2  ·  **Kind:** atomic 93 · composite 7
+**Verdict now:** accept 96 · stale 4  ·  **Kind:** atomic 93 · composite 7
 
 Verdict = latest review by the assigned reviewer: accept, problems, or stale (it reviewed an older version).
 Later = parked DO LATER findings in `_later/<TYPE>.md`.
@@ -24,7 +24,7 @@ Later = parked DO LATER findings in `_later/<TYPE>.md`.
 |---|---|---|---|---|---|---|---|---|---|---|
 | [UNIT-PDF](pdf/UNIT-PDF.md) | Grow one unit's storyboard PDF from locked transcript to Hadi's 100 | Ravi | Noema | composite | 10 | transcript->PDF | unit | 10 | accept (r9) | 4 |
 | [PDF-SEGMENT](pdf/PDF-SEGMENT.md) | Split a unit's locked transcript into scene-sized segments | Ravi | Noema | atomic | 9 | transcript->PDF | segment | 16 | accept (r18) | 0 |
-| [PDF-SEG-CONTEXT](pdf/PDF-SEG-CONTEXT.md) | Segment context pack | Noema | Ravi | atomic | 7 | transcript->PDF | segment | 10 | accept (r10) | 2 |
+| [PDF-SEG-CONTEXT](pdf/PDF-SEG-CONTEXT.md) | Segment context pack | Noema | Ravi | atomic | 7 | transcript->PDF | segment | 12 | stale (r11) | 2 |
 | [PDF-SEG-DRAFT](pdf/PDF-SEG-DRAFT.md) | Segment draft layout+balloons+effects | Noema | Ravi | atomic | 9 | transcript->PDF | segment | 14 | accept (r15) | 4 |
 | [PDF-PANEL-IMAGE](pdf/PDF-PANEL-IMAGE.md) | One generated panel image | Noema | Ravi | atomic | 4 | transcript->PDF | segment | 8 | accept (r9) | 0 |
 | [PDF-SEG-IMAGE](pdf/PDF-SEG-IMAGE.md) | Place panels and letter balloons | Noema | Ravi | atomic | 6 | transcript->PDF | segment | 10 | accept (r11) | 1 |
@@ -71,7 +71,7 @@ Later = parked DO LATER findings in `_later/<TYPE>.md`.
 
 | Type | Purpose | Owner | Reviewer | Kind | Min | Flow | Depth | v | Verdict | Later |
 |---|---|---|---|---|---|---|---|---|---|---|
-| [ASSET-PLAN](asset/ASSET-PLAN.md) | List every asset a stamped unit PDF needs, one row per asset with its producing type | Ravi | Noema | atomic | 14 | PDF->assets | unit | 17 | accept (r17) | 5 |
+| [ASSET-PLAN](asset/ASSET-PLAN.md) | List every asset a stamped unit PDF needs, one row per asset with its producing type | Ravi | Noema | atomic | 14 | PDF->assets | unit | 18 | stale (r17) | 5 |
 | [ASSET-REGISTER](asset/ASSET-REGISTER.md) | Register asset manifest/provenance | Noema | Ravi | atomic | 5 | PDF->assets | unit | 4 | accept (r7) | 3 |
 | [ASSET-PACK](asset/ASSET-PACK.md) | Composite: produce and register every planned asset for one unit | Ravi | Noema | composite | 9 | PDF->assets | unit | 11 | accept (r14) | 5 |
 | [ASSET-PACK-REVIEW](asset/ASSET-PACK-REVIEW.md) | Receiver review per unit pack | Noema | Ravi | atomic | 8 | PDF->assets | unit | 5 | accept (r6) | 1 |
@@ -148,7 +148,7 @@ Later = parked DO LATER findings in `_later/<TYPE>.md`.
 | [OPS-INFRA-REPAIR](ops/OPS-INFRA-REPAIR.md) | Infra repair of a named failing probe (provisioning is a dispatcher probe, not this type) | Noema | Ravi | atomic | 10 | ops | none | 4 | accept (r6) | 1 |
 | [OPS-CONDENSE](ops/OPS-CONDENSE.md) | Condense finished work into lessons, standards and type fixes | Ravi | Noema | atomic | 10 | ops | none | 7 | accept (r9) | 5 |
 | [OPS-LANE-TLDR](ops/OPS-LANE-TLDR.md) | Side-chat TLDR wake: pick one pending job, run it, drop a TLDR with actions | Ravi | Noema | atomic | 6 | ops | none | 10 | stale (r10) | 0 |
-| [OPS-LANE-RESPOND](ops/OPS-LANE-RESPOND.md) | Side-chat agent reviews every job its TLDR job did, acts, and communicates | Ravi | Noema | atomic | 7 | review | none | 7 | stale (r2) | 0 |
+| [OPS-LANE-RESPOND](ops/OPS-LANE-RESPOND.md) | Side-chat agent reviews every job its TLDR job did, acts, and communicates | Ravi | Noema | atomic | 7 | review | none | 9 | stale (r2) | 0 |
 
 ## system (2)
 
