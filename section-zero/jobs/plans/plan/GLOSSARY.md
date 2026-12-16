@@ -1,6 +1,6 @@
 # Section Zero concept glossary — the one gap list
 
-Source of truth: `plan/glossary.json` (regenerated 2026-12-16 19:33). 413 concepts. The 52 workflow-spec rules (R-xx) are folded in; `spec_gaps.json` is no longer a separate list. Status: 🟢 implemented · 🟠 partial · 🔴 described only · ⚪ idea (nothing to build).
+Source of truth: `plan/glossary.json` (regenerated 2026-12-16 14:37). 413 concepts. The 52 workflow-spec rules (R-xx) are folded in; `spec_gaps.json` is no longer a separate list. Status: 🟢 implemented · 🟠 partial · 🔴 described only · ⚪ idea (nothing to build).
 
 Counts: {'N-A': 25, 'IMPLEMENTED': 150, 'PARTIAL': 214, 'DESCRIBED-ONLY': 24} · **deviation (partial + described-only) = 238**
 
@@ -405,9 +405,9 @@ Counts: {'N-A': 25, 'IMPLEMENTED': 150, 'PARTIAL': 214, 'DESCRIBED-ONLY': 24} ·
 - 🟠 **One numbers source** (C238, measurement) — Every reported number comes from one checked source and is recomputed from raw lines. _Source:_ SOUL. _Lives in:_ `NUMBERS.json, numbers_gate.py`. _Status:_ PARTIAL — gate exists; ledger vs instance files disagree
 - 🟢 **Census ≠ accepted** (C239, measurement) — A type passing census is not the same as accepted by its reviewer. _Source:_ 12-16. _Lives in:_ `manifesto`. _Status:_ IMPLEMENTED — census output split
 - 🟢 **Planted test / selftest** (C240, gates) — Each script ships a self-test including a deliberately bad input it must refuse. _Source:_ 2026-12-13. _Lives in:_ `scripts`. _Status:_ IMPLEMENTED — standard practice
-- 🟠 **Spec gap auditor** (C241, supervision) — Hourly worker compares the workflow spec in Hadi's words with what actually runs and flags gaps. _Source:_ Hadi 2026-12-16 13:31. _Lives in:_ `cron sz-spec-gap-audit, WORKFLOW_SPEC.md`. _Status:_ PARTIAL — cron created; spec not yet in git _Spec:_ R-51.
+- 🟠 **Spec gap auditor** (C241, supervision) — Hourly worker compares the workflow spec in Hadi's words with what actually runs and flags gaps. _Source:_ Hadi 2026-12-16 13:31. _Lives in:_ `cron sz-spec-gap-audit, WORKFLOW_SPEC.md`. _Status:_ PARTIAL — fresh git 9e42fd564: WORKFLOW_SPEC+glossary in git, this audit running; still no last_checked rotation field, deviation 238 _Spec:_ R-51.
 - 🟠 **Workflow spec** (C242, supervision) — Numbered requirements in Hadi's words, each with where it lives and how to prove it. _Source:_ Hadi 13:31. _Lives in:_ `plan/WORKFLOW_SPEC.md`. _Status:_ PARTIAL — WORKFLOW_SPEC.md landed; 52 rules audited hourly by spec-gap audit, statuses hand-set
-- 🟠 **Concept glossary** (C243, supervision) — This list: every concept discussed, with implemented/not flags. _Source:_ Hadi 2026-12-16 13:33. _Lives in:_ `plan/GLOSSARY.md`. _Status:_ PARTIAL — this document _Spec:_ R-52.
+- 🟠 **Concept glossary** (C243, supervision) — This list: every concept discussed, with implemented/not flags. _Source:_ Hadi 2026-12-16 13:33. _Lives in:_ `plan/GLOSSARY.md`. _Status:_ PARTIAL — fresh git 9e42fd564: 413 concepts in git (<500), statuses present, no last_checked field on any concept _Spec:_ R-52.
 - 🟢 **Secure Vault / credentials** (C244, safety) — Credentials stay in the connector; never in files or chat. _Source:_ runtime. _Lives in:_ `gh.py connector`. _Status:_ IMPLEMENTED — token via connector
 - 🟢 **Security check on fresh repos** (C245, safety) — Git commands on freshly fetched content in a new repo are flagged; no workaround without Hadi's yes. _Source:_ 12-16. _Lives in:_ `TOOLS.md`. _Status:_ IMPLEMENTED — repo-dash removed
 - 🟢 **Voice-once gate** (C246, gates) — Each voice note is checked as never sent before. _Source:_ Hadi 2026-12-15 23:50. _Lives in:_ `tools/voice_once.py`. _Status:_ IMPLEMENTED — in use

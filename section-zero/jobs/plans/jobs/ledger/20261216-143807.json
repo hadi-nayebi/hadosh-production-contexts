@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "MAIN-1437g",
+  "author": "ravi",
+  "files": [
+   "plan/GLOSSARY.md",
+   "plan/glossary.json",
+   "plan/glossary_tools.py"
+  ],
+  "deletes": [],
+  "lines_added": 233,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "one gap list: fold 52 spec rules into glossary.json (413 concepts, deviation 238), glossary_tools.py selftest 6/6, GLOSSARY.md regen",
+  "enqueued_at": 1797449834.7131264
+ },
+ {
+  "job_id": "TLDR-1437",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1432-resp.md",
+   "hq/lane_tldr/TestB/20261216-1432-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1432 idle",
+  "enqueued_at": 1797449835.8559372
+ },
+ {
+  "job_id": "MAIN-1438n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1124.lock",
+   "hq/inbox_ravi/r-1124.md"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary one-list to Noema",
+  "enqueued_at": 1797449865.9079766
+ }
+]

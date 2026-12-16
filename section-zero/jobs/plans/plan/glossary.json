@@ -3118,7 +3118,7 @@
    "source": "Hadi 2026-12-16 13:31",
    "where": "cron sz-spec-gap-audit, WORKFLOW_SPEC.md",
    "status": "PARTIAL",
-   "evidence": "cron created; spec not yet in git",
+   "evidence": "fresh git 9e42fd564: WORKFLOW_SPEC+glossary in git, this audit running; still no last_checked rotation field, deviation 238",
    "aliases": "",
    "id": "C241",
    "spec_rules": [
@@ -3148,7 +3148,7 @@
    "source": "Hadi 2026-12-16 13:33",
    "where": "plan/GLOSSARY.md",
    "status": "PARTIAL",
-   "evidence": "this document",
+   "evidence": "fresh git 9e42fd564: 413 concepts in git (<500), statuses present, no last_checked field on any concept",
    "aliases": "",
    "id": "C243",
    "spec_rules": [
