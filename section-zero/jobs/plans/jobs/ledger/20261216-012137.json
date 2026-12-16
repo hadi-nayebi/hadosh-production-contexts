@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "TLDR-0117a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-943.md",
+   "job_types/_skills/PDF-SEG-CONTEXT.skill.md",
+   "job_types/_skills/PDF-SEGMENT.skill.md"
+  ],
+  "deletes": [],
+  "lines_added": 48,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "wake0117: DRAFT R5 minted U8S1, CONTEXT skill seed, SEGMENT skill D17 fix, r-943 answering n-2010-2012",
+  "enqueued_at": 1797401952.9775205
+ },
+ {
+  "job_id": "TLDR-0120e",
+  "author": "ravi",
+  "files": [
+   "job_types/_explainers/PDF-SEG-CONTEXT/README.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "CONTEXT graduation explainer rev 01:20",
+  "enqueued_at": 1797402005.1122947
+ }
+]

@@ -18,7 +18,7 @@ You are making an editorial and directorial move: deciding where the film's scen
 
 ## Known mistakes (from runs)
 - On the same input, the two sides chose the same scene count in only 1 of 5 rounds (Units 6, 7, 8), so boundaries were judged differently each time. Before submitting, write one line per boundary: which turn or world change justifies it. [run PDF-SEGMENT r1–r5]
-- Unit 7 transcript rows are out of story order in the compartment. Order by story position, never by file row. [run U7-R4]
+- Compartment beats[] array order IS locked story order (D17 settled fact). Never sort by beat id; ids like B079.1 sort wrong. [D17, n-2011]
 
 ## Hadi's feedback (highest authority; add as it arrives)
 - (none yet; lines here carry Hadi-Ref)

@@ -1,3 +1,14 @@
+# PDF-SEG-CONTEXT graduation explainer — revision 01:20 EST (supersedes the 01:12 draft below)
+
+- Infographic: goal files/explainers/PDF-SEG-CONTEXT-graduation-20261216-0120.png (copy beside this file), 1800x3286
+- Audio: goal files/explainers/PDF-SEG-CONTEXT-graduation-20261216-0120.mp3, 3 min 58 s (238.0 s), opens "Ravi to Hadi."
+- Maker: goal hidden_files/explainers/make_graduation.py (added: 2-value round cards, green bump band, post-graduation band, optional skill panel, edge/mint tags); facts facts/grad-PDF-SEG-CONTEXT.json
+- Source: fresh git muse/sz-jobs @3ce2378f, downstream re-checked @33ad9f7a (01:18 EST).
+- Changes vs 01:12: runs = 14 actually run (16 instances minus 2 HELD unrun U6S1 R4); "learned" now leads with the purpose broken edge (r-933, L3xI3=9, fixed in v10 at 814dc25e) and notes only 3 of 10 packs carried a Purpose line (grep counts below); skill panel states Ravi's read with Noema's view pending, plus Hadi 01:11's skill-at-graduation run as owed; downstream line updated per Noema's wake0113 opinion (DRAFT U7S1 R4 DONE both sides, ledger 15 stars).
+- Purpose-line counts (grep '^- Purpose' in context_pack.md): R1 0/0, R2 Ravi 0 Noema 1, R3 Ravi 0 Noema 1, R4 0/0, R5 Ravi 0 Noema 1.
+- Star 5 time: 05:53:08Z (00:53 EST) = star_ledger.json star_at (later of both DONE and both reviews).
+- Not established: review minutes (ledger review_minutes null); Noema's view on a CONTEXT skill (her opinion file mentions "thin skill" under r-940/r-941, not verified here).
+
 # PDF-SEG-CONTEXT graduation explainer — 5 of 5 stars (2026-12-16 01:12 EST)
 
 Supersedes the proven-2/98 checkpoint below (kept, not deleted). Second graduation, after PDF-SEGMENT.
