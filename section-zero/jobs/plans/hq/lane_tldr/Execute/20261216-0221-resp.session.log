@@ -1,0 +1,5 @@
+session_id: execute-0221-agent
+RUN verify SUBMITTED claimed_by Execute-0221, rerun 2 checks exit 0
+RUN review context_pack purpose/verbatim/visual/carry_in exit 0 accept
+RUN team_post exit 0 execute-20261216-0226; HQ append exit 0 messages 2491
+DECIDE accept flow none; F1 routed main
