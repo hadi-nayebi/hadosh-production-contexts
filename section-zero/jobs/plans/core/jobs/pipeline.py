@@ -16,6 +16,8 @@ from datetime import datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PLANS = os.path.normpath(os.path.join(HERE, "..", ".."))
+if HERE not in sys.path: sys.path.insert(0, HERE)
+import production_holds   # one reader for active production holds (fail-closed)
 # upstream-first layer order: context/PDF before assets before assembly/render
 GROUP_ORDER = ["ops", "pdf", "transcript", "audio", "visual", "asset",
                "structure", "json", "render", "review", "plan"]
@@ -96,7 +98,9 @@ def collect(plans=PLANS):
         for e in json.load(open(os.path.join(plans, "job_types", "_plan_jobs", "mint_queue.json")))["queue"]:
             if e.get("type"): queue[e["type"]] += 1
     except Exception: pass
-    return inst, ledger, counted, drafts, queue
+    holds = production_holds.load(os.path.join(plans, "job_types", "_plan_jobs",
+                                               "production_holds.json"))
+    return inst, ledger, counted, drafts, queue, holds
 
 TEST_SLOTS = 3   # Hadi 2026-12-16 12:19: up to three non-TLDR types in testing at all times
 MINT_AHEAD = 2   # Hadi 2026-12-16 12:19: each minted >=2 rounds ahead
@@ -175,7 +179,7 @@ def pickable_lanes(i):
         return set()
     return {(s, r) for s in sides for r in roles_of(i)}
 
-def render(inst, ledger, catalog, now=None, gaps=None, drafts=(), queue=None):
+def render(inst, ledger, catalog, now=None, gaps=None, drafts=(), queue=None, holds=()):
     now = now or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     by_type = defaultdict(list)
     for i in inst: by_type[i.get("type_id", "?")].append(i)

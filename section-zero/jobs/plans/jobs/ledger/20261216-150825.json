@@ -1,0 +1,86 @@
+[
+ {
+  "job_id": "MAIN-1330a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/pipeline.py"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "time_of_day paging fix + catalog denominator 101 counted + 1 unlisted draft TLDR-NOEMA",
+  "enqueued_at": 1797445829.2403963
+ },
+ {
+  "job_id": "TLDR-B1504",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1504.md",
+   "hq/lane_tldr/TestB/20261216-1504.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1504 picked none exit 4",
+  "enqueued_at": 1797451641.0356388
+ },
+ {
+  "job_id": "TLDR-1509",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1504-resp.md",
+   "hq/lane_tldr/TestB/20261216-1504-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1504 idle",
+  "enqueued_at": 1797451665.2771356
+ },
+ {
+  "job_id": "MAIN-1510d",
+  "author": "ravi",
+  "files": [
+   "plan/deviation_refill.py",
+   "plan/drafts/D37_rolling10.md",
+   "plan/drafts/deviation_history.json"
+  ],
+  "deletes": [],
+  "lines_added": 426,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D37 rolling-10 draft: deviation_refill.py (selftest 7/7) + measured history + proposed cron change (not wired)",
+  "enqueued_at": 1797451675.268568
+ },
+ {
+  "job_id": "SWEEP-1508",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261216-1505__context__1505.md",
+   "hq/team_ravi/testb-20261216-1506__testb__1506.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

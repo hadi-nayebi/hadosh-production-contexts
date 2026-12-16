@@ -1,0 +1,19 @@
+session_id: 76a7c48e-8537-4b92-af12-5ff1f2dae96f
+15:06:08 step 1 RUN ls plans/hq/lane_tldr/TestB + head OPS-LANE-TLDR.md
+15:06:08 step 1 EXIT 0 OPS-LANE-TLDR v11 read; latest TLDR 1501 picked none, resp pending one wake
+15:06:20 step 2 RUN cat 20261216-1501.md + 1458.md + session log head
+15:06:20 step 2 EXIT 0 shapes confirmed: handoff-free stamps, queued TLDR-B<HHMM>, worker_session uuid
+15:06:30 DECIDE stamp 1504 from scheduled_for 15:04:40, cadence 1458/1501/1504; previous resp missing one wake only, claim allowed
+15:06:40 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+15:06:45 step 3 EXIT 0 fetch ok, FETCH_HEAD 984e05a681bd batch 15:05:23
+15:06:45 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1504 --side ravi --claim
+15:07:00 step 4 EXIT 4 NONE claimable, 9 SKIPPED side noema != ravi, blocked own PDF-FRESH-CHECK-U8-ravi-R1 agent-routed, review-instead 4 ravi CAL instances
+15:07:00 DECIDE picked none MINIMAL per OPS-LANE-TLDR exit 4; stamps none/none; no instance run, no hand pick
+15:07:05 step 5 RUN write plans/hq/lane_tldr/TestB/20261216-1504.md
+15:07:10 step 5 EXIT 0 TLDR written 1719 bytes MINIMAL picked none
+15:07:10 step 6 RUN OPS-LANE-TLDR v11 deliverable-1 check extracted from type, report_file=20261216-1504.md
+15:07:15 step 6 EXIT 0 deliverable-1 check exit 0
+15:07:15 step 7 RUN tail 1501 session log; fix session RUN count to 8; rerun deliverable-1 check
+15:07:20 step 7 EXIT 0 RUN count 8, deliverable-1 check exit 0 again
+15:07:20 step 8 RUN python3 plans/context/jobcommit.py TLDR-B1504 "TestB 1504 picked none exit 4" --files plans/hq/lane_tldr/TestB/20261216-1504.md plans/hq/lane_tldr/TestB/20261216-1504.session.log --author ravi
+15:07:21 step 8 EXIT 0 jobcommit queued TLDR-B1504 (2 files, depth 1)
