@@ -1,0 +1,29 @@
+[
+ {
+  "job_id": "FR2-PDF-SEG-CONTEXT-U6S1-RAVI",
+  "author": "ravi",
+  "files": [
+   "context/reports/FR2-PDF-SEG-CONTEXT-U6S1-RAVI.md",
+   "hq/inbox_ravi/PDF-SEG-CONTEXT-U6S1-ravi-submit.md",
+   "hq/inbox_ravi/r-875.md",
+   "job_instances/PDF-SEG-CONTEXT-U6S1-ravi.md",
+   "job_instances/PDF-SEG-CONTEXT-U6S1-ravi/context_pack.md",
+   "job_types/pdf/PDF-SEG-CONTEXT.md",
+   "jobs/ctx/69502.md"
+  ],
+  "deletes": [],
+  "lines_added": 188,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "FR2-PDF-SEG-CONTEXT-U6S1-RAVI.md": [
+    0,
+    2450
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "PDF-SEG-CONTEXT-U6S1-ravi context pack done, instance HELD on job 1 review stamp; type v7 git_root fix",
+  "enqueued_at": 1797383604.0134015
+ }
+]
