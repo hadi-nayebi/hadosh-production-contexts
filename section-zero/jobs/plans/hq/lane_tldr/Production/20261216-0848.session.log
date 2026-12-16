@@ -1,0 +1,19 @@
+session_id: prod-0848-c09e35c0
+08:48:15 step 1 RUN cd ~/workspace/section-zero/polish && ls OPS-LANE-TLDR lane_wake jobcommit; date
+08:48:15 step 1 EXIT 0 type v11 present, stamp 20261216-0848
+08:48:20 step 2 RUN read plans/job_types/ops/OPS-LANE-TLDR.md; git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+08:48:22 step 2 EXIT 0 fetch ok head 7f722bb61; previous Production 0844 has -resp
+08:48:50 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0848 --side ravi --run-kind production --claim
+08:49:07 step 3 EXIT 0 CLAIMED PDF-PANEL-IMAGE-U8S6P13-ravi-PROD kill 08:58 EST
+08:49:07 step 4 RUN read history files + instance + brief/prompt/draft
+08:49:39 step 4 EXIT 0 history+instance+brief read; sources git-hash match pinned; claimed_by Production-0848
+08:49:39 DECIDE generate verbatim prompt, view, retry once verbatim only if collage/off-brief, else BLOCKED
+08:49:39 step 5 RUN media.image_gen size 1920x1080 prompt=verbatim P13.prompt.txt
+08:50:41 step 5 EXIT 0 image_gen attempt1 1920x1080 webp viewed: 6 glowing arrows, boats masts leaning same way, one warm light, no text/collage
+08:50:41 step 6 RUN convert webp to target P13.png; write provenance + submit note; run 3 deliverable checks
+08:51:18 step 6 EXIT 0 3/3 deliverable checks exit 0
+08:51:18 step 7 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U8S6P13-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U8S6P13-ravi-PROD/P13.png
+08:51:35 step 7 EXIT 0 seal SUBMITTED own 2.4
+08:51:35 step 8 RUN write TLDR 20261216-0848.md; run OPS-LANE-TLDR v11 deliverable checks
+08:52:12 step 8 EXIT 0 OPS-LANE-TLDR v11 checks 2/2 exit 0 (total 5/5)
+08:52:12 step 9 RUN python3 plans/context/jobcommit.py TLDR-P0848 "Production 0848 PDF-PANEL-IMAGE-U8S6P13-ravi-PROD submitted" --files <instance P13.png provenance submit TLDR sessionlog> --author ravi
