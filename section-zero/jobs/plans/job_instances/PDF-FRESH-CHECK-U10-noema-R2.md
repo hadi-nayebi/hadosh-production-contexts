@@ -81,7 +81,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U10-noema-R2
 type_version: 11
-lifecycle: CLAIMABLE
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-FRESH-CHECK v11 noema copy-mint of PDF-FRESH-CHECK-U10-ravi-R2-R same input (r-1128/r-1129/r-1132 owed, noema-reviewer FRESH 0/2): independently score the DONE PDF-ASSEMBLE output plans/job_instances/PDF-ASSEMBLE-U10-ravi-R4/unit-10.pdf
   (sha256 6382ba2493468d23574296d847e7af3077d59c57efeb86e236e322dfe4ee2b4d) cold against transcript/visual/structure standards and the locked transcript; blind, non-maker; same pdf/transcript/standards/segments/panel_map/assemble_record/chain_makers
@@ -108,13 +108,13 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-maker_run: ''
+claimed_by: Ravi-fresh-1730
+claimed_at: '2026-12-16T22:41:38+00:00'
+maker_run: Ravi-fresh-1730
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T22:41:38+00:00'
+own_minutes: 0.0
 attempts: 0
 unit: unit-10
 unit_dir: plans/context/units/unit-10
@@ -140,7 +140,21 @@ priority: 6
 history:
 - 2026-12-16T19:58:06+00:00 PLANNED->PENDING minted
 - 2026-12-16T19:58:28+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T22:41:38+00:00 CLAIMABLE->CLAIMED by Ravi-fresh-1730
+- 2026-12-16T22:41:38+00:00 CLAIMED->RUNNING
+- 2026-12-16T22:41:38+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-FRESH-CHECK-U10-noema-R2/fresh_check_6382ba2493468d23574296d847e7af3077d59c57efeb86e236e322dfe4ee2b4d.md
+- 2026-12-16T22:41:48+00:00 SUBMITTED->IN_REVIEW by ravi-main-1737f
+- 2026-12-16T22:41:48+00:00 IN_REVIEW->DONE
+kill_at: '2026-12-16T23:01:38+00:00'
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-FRESH-CHECK-U10-noema-R2/fresh_check_6382ba2493468d23574296d847e7af3077d59c57efeb86e236e322dfe4ee2b4d.md
+reviewed_at: '2026-12-16T22:41:48+00:00'
+review_wait_minutes: 0.2
+review:
+  by: ravi-main-1737f
+  verdict: 'yes'
+  evidence: 'run by Ravi under Hadi 2026-12-16 17:15 rule, Noema lanes did not claim; 4 deliverable checks exit 0; lead sample 5 vs pages: P22 defensible, V8 right (391x220 < 1920x1080), V22 right vs proposed
+    36px, T2 defensible, S1 defensible = 0 wrong -> pass; 16/86 verdicts differ from ravi R2-V11, 13 of them non-PDF-layer standards with no N/A token [L:type-body] major'
+  at: '2026-12-16T22:41:48+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

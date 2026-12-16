@@ -1,0 +1,132 @@
+[
+ {
+  "job_id": "TLDR-1738",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1738-resp.md",
+   "hq/lane_tldr/Context/20261216-1738-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1738",
+  "enqueued_at": 1797461081.5196133
+ },
+ {
+  "job_id": "TLDR-1748v",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1241.lock",
+   "hq/inbox_ravi/r-1241.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "v9 landed note r-1241",
+  "enqueued_at": 1797461082.7983418
+ },
+ {
+  "job_id": "TLDR-1741",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1741-resp.md",
+   "hq/lane_tldr/Context/20261216-1741-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1741",
+  "enqueued_at": 1797461093.1023548
+ },
+ {
+  "job_id": "TLDR-1747f",
+  "author": "ravi",
+  "files": [
+   "job_types/_skills/PDF-ASSEMBLE.skill.md",
+   "job_types/_skills/PDF-SEG-CONTEXT.skill.md",
+   "job_types/_skills/PDF-SEG-DRAFT.skill.md",
+   "job_types/_skills/PDF-SEG-IMAGE.skill.md",
+   "job_types/_skills/PDF-SEGMENT.skill.md"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 49,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "floor-lint retag sweep: 5 skills retagged floor:/decision:, 5 lines contested-parked; all 7 skills lint-pass and inject",
+  "enqueued_at": 1797461136.2281334
+ },
+ {
+  "job_id": "TLDR-1737f",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U10-noema-R2.md",
+   "job_instances/PDF-FRESH-CHECK-U10-noema-R2/fresh_check_6382ba2493468d23574296d847e7af3077d59c57efeb86e236e322dfe4ee2b4d.md",
+   "job_instances/PDF-FRESH-CHECK-U10-noema-R2/fresh_status_6382ba2493468d23574296d847e7af3077d59c57efeb86e236e322dfe4ee2b4d.json",
+   "job_instances/PDF-FRESH-CHECK-U8-noema-R1.md",
+   "job_instances/PDF-FRESH-CHECK-U8-noema-R1/fresh_check_95c50a7491a2f76b70678c8afcfe533bae3d763417ff742e68eb7479fe1046b3.md",
+   "job_instances/PDF-FRESH-CHECK-U8-noema-R1/fresh_status_95c50a7491a2f76b70678c8afcfe533bae3d763417ff742e68eb7479fe1046b3.json",
+   "job_types/_claims/locks/PDF-FRESH-CHECK.review.v11.lock",
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json",
+   "jobs/ctx/TLDR-1737f.md",
+   "plan/first-run-campaign-draft.md"
+  ],
+  "deletes": [],
+  "lines_added": 427,
+  "lines_removed": 163,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "FRESH-CHECK U8-noema-R1 + U10-noema-R2 run by Ravi (Hadi 17:15 rule), sealed+cross-reviewed DONE; N/A-verdict type ambiguity logged",
+  "enqueued_at": 1797461138.3043294
+ },
+ {
+  "job_id": "TLDR-B1743",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1743.md",
+   "hq/lane_tldr/TestB/20261216-1743.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1743 lane TLDR picked none exit3",
+  "enqueued_at": 1797461140.3179262
+ },
+ {
+  "job_id": "SWEEP-1746",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1741-resp.md",
+   "hq/team_ravi/production-20261216-1743__production__1743.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

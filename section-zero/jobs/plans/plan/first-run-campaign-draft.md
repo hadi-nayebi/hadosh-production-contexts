@@ -1092,3 +1092,9 @@ Picker now injects HISTORY like standards (`core/jobs/history.py`, selftest 7/7;
 - R2 U9 both DONE: ravi own 1.3 (Noema watchdog stamp), noema own 2.7 cross-reviewed TLDR-1057 checks 6/6 exit 0, sample 5/5. Score_source diverged again (ravi v4 79/91, noema null) — 2/2 rounds, argued major L4xI3=12 [L:input], pin at mint on bump between R3/R4 (r-1047).
 - R3 minted CLAIMABLE PDF-ASSEMBLE-U14-ravi-R3 (S1-S4 DONE, 10 panels, 4 pages, priority 10), claimed Context-1102 same wake; Noema asked to mint hers. Stars 27 on stamp landing, graduated 5/101, ASSEMBLE 2/5, OPS pair 0/5.
 - PANEL U11S5P13 stamped DONE; U11S4P11/U11S5P12 already DONE; U10S3 split seal healed (DONE, pages.json present).
+
+### Status 2026-12-16 17:45 — PDF-FRESH-CHECK R1 U8 + R2 U10 cross-reviewed (MAIN-1737f)
+- Noema copies U8-noema-R1 / U10-noema-R2 run by Ravi worker Ravi-fresh-1730 under Hadi 2026-12-16 17:15 rule (Noema lanes did not claim); claimed/sealed/reviewed through jobs.py, DONE. Hand run: earns stars, never graduation.
+- Pairs vs ravi R1-V11 / R2-V11 (v11/v11, same PDF sha): U8 0.750 vs 0.776, 20/76 verdicts differ; U10 0.837 vs 0.860, 16/86 differ. Lead sample 5 each: U8 1 wrong (P7), U10 0 wrong -> both pass review_method.
+- Major finding [L:type-body] L5xI4=20: standards whose layer is not the PDF (S1-S3, S5, S6, S9, V3, V6, V17, V21, V22, V25-V27) have no N/A verdict; sides split PASS/FAIL in opposite directions (11/20 U8, 13/16 U10 disagreements). done score not comparable across sides. Owner bump v12 (applies_to/N-A token or PDF-only standard set) before R3/R4 mint.
+- Stars count when stamps land in git (ledger reads git): FRESH-CHECK expected 0/5 -> 2/5.
