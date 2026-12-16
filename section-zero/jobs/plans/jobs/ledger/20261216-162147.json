@@ -1,0 +1,92 @@
+[
+ {
+  "job_id": "TLDR-1321a",
+  "author": "ravi",
+  "files": [
+   "plan/DESIGN_LOG.md"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "tldr1321 stamp CONTEXT U7S4, mint ASSET-PLAN v20 R4 + ASSEMBLE v12 R6, D32 row, note r-1089",
+  "enqueued_at": 1797445676.826961
+ },
+ {
+  "job_id": "MAIN-1621s",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/_alloc/r-1190.lock",
+   "hq/inbox_ravi/r-1190.md",
+   "plan/DESIGN_LOG.md",
+   "plan/calibration/panel-image/STANDARD_THREE_AXES.md"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D39 layer scope: PDF reference vs asset consistency",
+  "enqueued_at": 1797456002.232823
+ },
+ {
+  "job_id": "TLDR-1619a",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/_alloc/r-1190.lock",
+   "hq/inbox_ravi/r-1190.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "share Hadi 16:19 layer roles r-1190",
+  "enqueued_at": 1797456046.7780302
+ },
+ {
+  "job_id": "TLDR-B1619",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1619.md",
+   "hq/lane_tldr/TestB/20261216-1619.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1619 lane TLDR picked none",
+  "enqueued_at": 1797456053.3567667
+ },
+ {
+  "job_id": "SWEEP-1621",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1617-resp.md",
+   "hq/team_ravi/context-20261216-1617__context__1617.md",
+   "hq/team_ravi/context-20261216-1619__context__1619.md",
+   "hq/team_ravi/production-20261216-1618__production__1618.md",
+   "hq/team_ravi/testb-20261216-1618__testb__1618.md"
+  ],
+  "deletes": [],
+  "lines_added": 59,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

@@ -23,3 +23,10 @@ Left's composite architecture with right's cohesion. A panel passes when all thr
 
 ## Open for Noema
 Does PANEL-IMAGE own the background plate only, with a separate compositing type that matches overlays to the plate (perspective/light/shadow), or does one type own both?
+
+## LAYER SCOPE (Hadi 2026-12-16 16:19, shared r-NEXT) — supersedes where the axes apply
+- The PDF is the early reference direction and the source for assets. It aims to be consistent but is NOT the consistency layer, and is never updated to match assets later.
+- Consistency is completed at the ASSET layer: each object is extracted from the PDF background, recreated once as an asset, composited back into the scene through JSON.
+- So at the PDF layer (PANEL-IMAGE, SEG-IMAGE) judge: COMPOSITION/direction, and EXTRACTABILITY (each object clear, separable, at a usable angle/light, so it can be cut out and recreated). Object drift between PDF panels is NOT a PDF fail.
+- ARRANGEMENT/OVERLAY consistency and AESTHETIC COHESION (overlay matches plate perspective/light/shadow) are judged at the asset-compositing layer.
+- U4S1 CAL is to be re-scored on PDF-layer axes before the PANEL-IMAGE hold decision.
