@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U12S2P6-ravi-PROD
+result: SUBMITTED P6.png 1920x1080, two rows of five context tiles in a dark void, fine glowing threads running back from the final tile of each row to every earlier tile, identical final bank tile in both rows, upper final arrow turning toward flowing river water, lower final arrow turning toward stacked coins, no text, no letters, no numbers, no speech balloons, no captions (viewed pixels; tiles 5+5, final arrows 2 turning apart). Generated verbatim from prompt_file attempt 1. prompt_sha 7f8ec46ec4f2 image_sha 7cf9adf50e35.

@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "TLDR-P0741",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-0741.session.log",
+   "job_instances/PDF-PANEL-IMAGE-U12S1P1-ravi-PROD/P1.png",
+   "job_instances/PDF-PANEL-IMAGE-U12S1P1-ravi-PROD/P1.provenance.txt",
+   "jobs/ctx/TLDR-P0741.md"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Production 0741 PDF-PANEL-IMAGE-U12S1P1-ravi-PROD SUBMITTED",
+  "enqueued_at": 1797425073.1139026
+ },
+ {
+  "job_id": "SYNC-MERGE-0752",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0752",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-PANEL-IMAGE-U12S2P6-ravi-PROD-submit.md",
+   "hq/lane_tldr/Production/20261216-0745-resp.md",
+   "hq/lane_tldr/TestB/20261216-0745.md",
+   "hq/team_ravi/production-20261216-0749__production__0749.md"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 13 drifted text files"
+ }
+]
