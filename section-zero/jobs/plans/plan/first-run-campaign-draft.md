@@ -65,7 +65,7 @@ PDF-APPLY (depends_on PDF-STAMP80 DONE; est 5) -> PDF-FINAL100
 - PDF-SEGMENT r15 EDGE assessed major L3xI4=12, resp15 + v15 names the
   repair (draft accepts any panel count, never re-cut the segment);
   PDF-SEG-DRAFT v7 removing >12 STOP owed by Noema (Ravi r7 review).
-- Stars: job1 1, job2 1, job3 0 (pending); graduated 0/98.
+- Stars: job1 1, job2 1, job3 1 (n-1952 cross-review PASS, ravi-R DONE, v5); graduated 0/98. Next: round 2 on v6 same S1 input both sides; job 4 PDF-PANEL-IMAGE may mint in parallel.
 
 ### Status 2026-12-15 21:13 — job 3 both pass, NOT same input, no star yet; B059 settled to S2
 - Cross-review wake2111: Noema PDF-SEG-DRAFT-U6S1-noema all 5 checks
