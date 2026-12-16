@@ -1,0 +1,47 @@
+session_id: ctx-worker-83e204af-0bec-42bf-a032-a50bae3a201e
+08:50:18 step 1 RUN bootstrap: choose stamp, create session log, list recent Context lane files
+08:50:18 step 1 EXIT 0 stamp and session log created, recent lane files listed
+08:50:34 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+08:50:35 step 2 EXIT 0 fresh git fetched
+08:50:35 step 3 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+08:50:35 step 3 EXIT 0 OPS-LANE-TLDR type read
+08:50:50 step 4 RUN cat plans/hq/lane_tldr/Context/20261216-0844.md; ls plans/hq/lane_tldr/Context/20261216-0844-resp.md 2>&1; cat plans/hq/lane_tldr/Context/20261216-0841.md
+08:50:50 step 4 EXIT 0 previous TLDR read; 0844 resp.md absent, resp session log present
+08:50:50 DECIDE previous wake 0844 response not yet landed but only one wake old, not more than one wake, so claiming proceeds per OPS-LANE-TLDR do_not_pick_when
+08:51:08 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0847 --side ravi --claim
+08:51:16 step 5 EXIT 0 picker output saved to scratch ctx-0847-picker.txt
+08:51:33 step 6 RUN wc -c history files; cat history files listed by picker
+08:51:33 step 6 EXIT 0 all six history files read
+08:51:46 step 7 RUN grep instance fields; cat brief P14; cat prompt P14; cat P12 provenance and submit note examples
+08:51:46 step 7 EXIT 0 instance fields, brief, prompt, examples read
+08:52:11 step 8 RUN sha256sum source files and compare to picker SOURCE shas
+08:52:11 step 8 EXIT 0 source shas printed for comparison
+08:52:11 DECIDE generate attempt 1 from P14.prompt.txt verbatim via media image generation, 1920x1080, then view pixels and count/check same-direction arrows, single warm glow, no text, no collage split; retry once verbatim only if composition fails, never quiet re-prompt
+08:52:11 step 9 RUN media image generation with prompt file plans/job_instances/PDF-SEG-DRAFT-U8S6-ravi-PROD/briefs/P14.prompt.txt verbatim
+08:52:48 step 9 EXIT 0 generated workspace/imagine_media/media-generation-p14-purpose-pull-back-from-a-f-0-b1f2cb7c-231f-4168-9ff2-da671467f27b.webp 1920x1080 attempt 1
+08:52:48 step 10 RUN convert generated webp to plans/job_instances/PDF-PANEL-IMAGE-U8S6P14-ravi-PROD/P14.png via PIL; git hash-object source files
+08:52:49 step 10 EXIT 0 P14.png written, source blob shas printed
+08:53:02 step 11 RUN read/view plans/job_instances/PDF-PANEL-IMAGE-U8S6P14-ravi-PROD/P14.png pixels before sealing
+08:53:22 step 11 EXIT 0 viewed attempt 1: dark void, hundreds of small glowing arrows leaning up-right toward one warm glow upper-right, no readable text/letters/numbers/balloons, no collage split
+08:53:22 DECIDE attempt 1 meets brief composition, seal it; no retry, no re-prompt
+08:53:22 step 12 RUN cat plans/AGENTS.md
+08:53:22 step 12 EXIT 0 plans house rules read
+08:53:38 step 13 RUN write P14.provenance.txt and submit note with computed prompt_sha/image_sha
+08:53:38 step 13 EXIT 0 provenance and submit note written
+08:53:51 step 14 RUN run 3 instance deliverable checks extracted from instance front matter
+08:53:53 step 14 EXIT 0 instance deliverable checks run
+08:54:06 step 15 RUN python3 plans/core/jobs/jobs.py --help; python3 plans/core/jobs/jobs.py seal --help
+08:54:06 step 15 EXIT 0 jobs.py seal usage read
+08:54:18 step 16 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U8S6P14-ravi-PROD --output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U8S6P14-ravi-PROD/P14.png
+08:54:19 step 16 EXIT 0 seal run
+08:54:39 step 17 RUN tail previous session log 20261216-0844 and count its RUN/DECIDE lines
+08:54:39 step 17 EXIT 0 previous log pattern read
+08:55:03 step 18 RUN write TLDR plans/hq/lane_tldr/Context/20261216-0847.md
+08:55:03 step 18 EXIT 0 TLDR written
+08:55:12 step 19 RUN python3 run OPS-LANE-TLDR v11 deliverable checks with report_file/lane substituted
+08:55:12 step 19 EXIT 1 TLDR checks run
+08:55:31 DECIDE step 19 failure was my front-matter split on --- inside check strings, not the TLDR; fix runner to split on delimiter lines, session RUN count becomes 21
+08:55:31 step 20 RUN sed session RUN 20 to 21 in TLDR; rerun OPS-LANE-TLDR v11 checks with delimiter-line front-matter parse
+08:55:31 step 20 EXIT 0 TLDR checks rerun
+08:55:45 step 21 RUN sed DECIDE 3 to 4 in TLDR session line; python3 plans/context/jobcommit.py TLDR-0847 "Context 0847 PDF-PANEL-IMAGE-U8S6P14-ravi-PROD SUBMITTED" --files plans/job_instances/PDF-PANEL-IMAGE-U8S6P14-ravi-PROD.md plans/job_instances/PDF-PANEL-IMAGE-U8S6P14-ravi-PROD/P14.png plans/job_instances/PDF-PANEL-IMAGE-U8S6P14-ravi-PROD/P14.provenance.txt plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U8S6P14-ravi-PROD-submit.md plans/hq/lane_tldr/Context/20261216-0847.md plans/hq/lane_tldr/Context/20261216-0847.session.log --author ravi
+08:55:46 step 21 EXIT 0 jobcommit TLDR-0847 run
