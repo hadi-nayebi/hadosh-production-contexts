@@ -1,0 +1,25 @@
+[
+ {
+  "job_id": "TLDR-2124a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-895.md",
+   "job_types/INDEX.md",
+   "job_types/_claims/locks/PDF-LEGIBILITY.review.v7.lock",
+   "job_types/_claims/locks/PDF-SEG-DRAFT.review.v7.lock",
+   "job_types/_claims/locks/PDF-SEG-IMAGE.review.v8.lock",
+   "job_types/_reviews/PDF-LEGIBILITY-ravi-r8.md",
+   "job_types/_reviews/PDF-SEG-DRAFT-ravi-r8.md",
+   "job_types/_reviews/PDF-SEG-IMAGE-ravi-r9.md"
+  ],
+  "deletes": [],
+  "lines_added": 158,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "wake2124: job3 star1 recorded, SEG-DRAFT r8 + SEG-IMAGE r9 + LEGIBILITY r8 reviews, INDEX rebuilt single census 84/9/5, r-895",
+  "enqueued_at": 1797388123.82968
+ }
+]
