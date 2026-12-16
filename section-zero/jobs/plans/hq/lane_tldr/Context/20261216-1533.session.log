@@ -1,0 +1,12 @@
+session_id: ctx-worker-20261216-1533-a7f3
+15:33:18 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+15:33:19 step 1 EXIT 0 fresh git fetched
+15:33:19 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1533 --side ravi --claim
+15:33:45 step 2 EXIT 5 lane_wake output in scratch ctx1533-lanewake.txt
+15:33:51 step 3 RUN grep lifecycle/claimed_by ASSET-PLAN-U4-ravi-R14; ls 1531 resp; tail 1511 session log
+15:33:51 step 3 EXIT 0 own job still claimed, no 1531 resp yet
+15:34:02 DECIDE picked none per lane_wake exit 5; do not duplicate own live job ASSET-PLAN-U4-ravi-R14
+15:34:02 step 4 RUN write plans/hq/lane_tldr/Context/20261216-1533.md
+15:34:02 step 4 EXIT 0 TLDR written
+15:34:07 step 5 RUN python3 plans/context/jobcommit.py TLDR-1533 Context 1533 picked none exit5 own job --files plans/hq/lane_tldr/Context/20261216-1533.md plans/hq/lane_tldr/Context/20261216-1533.session.log --author ravi
+15:34:08 step 5 EXIT 0 jobcommit TLDR-1533 queued
