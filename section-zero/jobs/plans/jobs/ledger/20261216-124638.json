@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "TLDR-1246",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1243-resp.md",
+   "hq/lane_tldr/TestB/20261216-1243-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 1243 idle",
+  "enqueued_at": 1797443128.9611495
+ },
+ {
+  "job_id": "MAIN-1245a",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/_alloc/r-1068.lock",
+   "hq/inbox_ravi/r-1068.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "share Hadi 12:45 rolling slots",
+  "enqueued_at": 1797443134.047859
+ },
+ {
+  "job_id": "TLDR-1242b",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-PLAN-U5-ravi-R3.md"
+  ],
+  "deletes": [],
+  "lines_added": 195,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSET-PLAN-U5-ravi-R3 mint-ahead git-tree APPROVED path",
+  "enqueued_at": 1797443172.6535099
+ }
+]
