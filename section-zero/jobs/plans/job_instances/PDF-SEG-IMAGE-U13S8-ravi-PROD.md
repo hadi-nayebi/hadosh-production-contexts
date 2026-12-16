@@ -95,8 +95,9 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-IMAGE-U13S8-ravi-PROD
 type_version: 11
-lifecycle: CLAIMABLE
-held_on: ''
+lifecycle: BLOCKED
+held_on: 'lettering check cannot pass: transcript_sha minted 64-hex sha256 891091586b0b068682b802edec3de8a8dee53aabd6b800b49771fd1f278d3d3f but check compares git hash-object 488d3f029de7db0a78ede58e71da295b69a67f91;
+  mint fix then reactivate'
 objective: 'PDF-SEG-IMAGE production unit-13 S8: place panels P17 and letter balloons from DONE draft + DONE panel images'
 source:
 - path: plans/job_instances/PDF-SEG-DRAFT-U13S8-ravi-PROD/draft.json
@@ -124,8 +125,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Context-1205
+claimed_at: '2026-12-16T17:05:59+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -150,7 +151,13 @@ lead_inbox: inbox_ravi
 history:
 - 2026-12-16T17:00:48+00:00 PLANNED->PENDING minted
 - 2026-12-16T17:01:01+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T17:05:59+00:00 CLAIMABLE->CLAIMED by Context-1205
+- '2026-12-16T17:06:50+00:00 CLAIMED->BLOCKED lettering check cannot pass: transcript_sha minted 64-hex sha256 891091586b0b068682b802edec3de8a8dee53aabd6b800b49771fd1f278d3d3f but check compares git hash-object
+  488d3f029de7db0a78ede58e71da295b69a67f91; mint fix then reactivate'
+kill_at: '2026-12-16T17:25:59+00:00'
+skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
+skill_sha: f563cd7b84114e4a327b15e26fa8437e5890d9cfe518c8d118b227e96dd22b61
+held_since: '2026-12-16T17:06:50+00:00'
 ---
 # PDF-SEG-IMAGE — Place panels and letter balloons
 ## 1. Start

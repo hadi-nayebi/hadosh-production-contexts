@@ -1,0 +1,50 @@
+[
+ {
+  "job_id": "CLAIM-TestB-1204",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U13S5-ravi-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-IMAGE-U13S5-ravi-PROD by TestB-1204 before work",
+  "enqueued_at": 1797440745.92573
+ },
+ {
+  "job_id": "CLAIM-Context-1205",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U13S8-ravi-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-IMAGE-U13S8-ravi-PROD by Context-1205 before work",
+  "enqueued_at": 1797440761.0274093
+ },
+ {
+  "job_id": "SWEEP-1207",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-ASSEMBLE-U8-ravi-R5-submit.md",
+   "hq/lane_tldr/TestB/20261216-1201.md"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 17 drifted text files"
+ }
+]
