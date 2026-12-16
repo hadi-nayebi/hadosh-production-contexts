@@ -1,0 +1,30 @@
+session_id: sz-testb-20261216-0831-2577a9dc
+08:32:02 step 1 RUN read plans/job_types/ops/OPS-LANE-TLDR.md (v11) and previous TLDR 20261216-0829.md
+08:32:02 step 1 EXIT 0 type v11 present; previous 0829 picked none, resp not yet present (one wake, not >1)
+08:32:10 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+08:32:11 step 2 EXIT 0 fresh git fetch
+08:32:18 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0831 --side ravi --claim
+08:32:28 step 3 EXIT 0 lane_wake claim
+08:32:36 step 4 RUN read history files + instance + brief/prompt/draft
+08:32:36 step 4 EXIT 0 history/instance/brief read
+08:32:49 step 5 RUN read history instances U12S7P16 U12S5P11 lifecycle + verify source shas
+08:32:49 step 5 EXIT 0 source shas match pins; history passed pattern noted
+08:32:49 DECIDE generate verbatim prompt; brief counts three warm dials, houseboat+cutter centre, no text/collage split/human figures; view before seal, retry once verbatim if split/off-brief
+08:32:59 step 6 RUN media.image_gen verbatim P3.prompt.txt size 1920x1080
+08:33:35 step 6 EXIT 0 image generated 1920x1080 webp, viewed: houseboat+cutter centre, exactly 3 large warm dials, dim small tiles, no readable text/balloons/collage split
+08:33:35 step 7 RUN convert webp to plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-ravi-PROD/P3.png + write provenance + submit note
+08:33:36 step 7 EXIT 0 P3.png+provenance+submit written
+08:33:49 step 8 RUN 3 instance deliverable checks verbatim
+08:33:51 step 8 EXIT 0 checks 3/3 exit 0
+08:34:04 DECIDE attempt 1 meets brief, exactly 3 warm dials; seal, binary+seal same commit
+08:34:04 step 9 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U6S2P3-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-ravi-PROD/P3.png
+08:34:04 step 9 EXIT 0 seal
+08:34:21 step 10 RUN write plans/hq/lane_tldr/TestB/20261216-0831.md STANDARD
+08:34:21 step 10 EXIT 0 TLDR written
+08:34:27 step 11 RUN OPS-LANE-TLDR v11 deliverable checks 1+2 on 20261216-0831.md lane TestB
+08:34:27 step 11 EXIT 2 OPS checks
+08:34:36 step 11 EXIT 2 superseded: yaml front-matter parse failed, retry JSON deliverables line parse
+08:34:36 step 12 RUN OPS-LANE-TLDR v11 checks retry JSON parse
+08:34:36 step 12 EXIT 0 OPS checks retry
+08:34:44 step 13 RUN python3 plans/context/jobcommit.py TLDR-B0831 "TestB 0831 PDF-PANEL-IMAGE-U6S2P3-ravi-PROD SUBMITTED" --files plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-ravi-PROD.md plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-ravi-PROD/P3.png plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-ravi-PROD/P3.provenance.txt plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U6S2P3-ravi-PROD-submit.md plans/hq/lane_tldr/TestB/20261216-0831.md plans/hq/lane_tldr/TestB/20261216-0831.session.log --author ravi
+08:34:45 step 13 EXIT 0 jobcommit queued TLDR-B0831
