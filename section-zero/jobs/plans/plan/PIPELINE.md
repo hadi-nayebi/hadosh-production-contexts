@@ -1,6 +1,6 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T12:14:50Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T12:17:21Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 225: BLOCKED 2, CLAIMABLE 9, DONE 187, HELD 8, INVALIDATED 10, REJECTED 6, SUBMITTED 3. Claimable now 9 (noema/production 5, ravi/production 4); awaiting cross-review 3.
+Instances 226: BLOCKED 2, CLAIMABLE 10, DONE 187, HELD 8, INVALIDATED 10, REJECTED 6, SUBMITTED 3. Claimable now 10 (noema/production 6, ravi/production 4); awaiting cross-review 3.
 
 ## TESTING (in star rounds, not graduated)
 
@@ -10,7 +10,7 @@ Instances 225: BLOCKED 2, CLAIMABLE 9, DONE 187, HELD 8, INVALIDATED 10, REJECTE
 
 ## GRADUATED (production instances minted for this video)
 
-- PDF-PANEL-IMAGE v8 stars 5/5 | BLOCKED 2, CLAIMABLE 9, DONE 17, REJECTED 2, SUBMITTED 3
+- PDF-PANEL-IMAGE v8 stars 5/5 | BLOCKED 2, CLAIMABLE 10, DONE 17, REJECTED 2, SUBMITTED 3
   - PDF-PANEL-IMAGE-U11S1P3-noema-PROD SUBMITTED
   - PDF-PANEL-IMAGE-U11S2P4-noema-PROD SUBMITTED
   - PDF-PANEL-IMAGE-U11S2P5-noema-PROD SUBMITTED
@@ -18,6 +18,7 @@ Instances 225: BLOCKED 2, CLAIMABLE 9, DONE 187, HELD 8, INVALIDATED 10, REJECTE
   - PDF-PANEL-IMAGE-U11S3P7-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U11S3P8-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U11S4P10-noema-PROD CLAIMABLE
+  - PDF-PANEL-IMAGE-U11S4P11-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U11S4P9-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U8S2P3-ravi-PROD CLAIMABLE held_on lead_inbox fixed inbox_ravi tldr0647 [L:mint]; image+provenance+note already pass, re-pick to seal
   - PDF-PANEL-IMAGE-U8S3P6-ravi-PROD CLAIMABLE held_on watchdog0658 mint fix landed in this commit: hq_note check path inbox_ravi (U9S2P6 also upstream prompt wording)
