@@ -89,7 +89,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U14-noema-R3
 type_version: 10
-lifecycle: DONE
+lifecycle: KILLED
 held_on: ''
 objective: 'ASSEMBLE round 3 test on Unit 14, noema side: same canonical input as PDF-ASSEMBLE-U14-ravi-R3 (S1-S4 SEG-IMAGE DONE, segments.json DONE, pdfscore 14 runnable), minted by watchdog1103 answering
   r-1047; score_source pin-at-mint major (r-1047) rides the bump between R3 and R4, this R3 at v10 so the lane does not starve; CLAIMABLE for lane pick, no hand run'
@@ -141,8 +141,8 @@ redo_of: ''
 deadline: ''
 claimed_by: Forward-1112
 claimed_at: '2026-12-16T16:15:07+00:00'
-done_at: '2026-12-16T16:16:38+00:00'
-own_minutes: 1.5
+done_at: ''
+own_minutes: ''
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -173,20 +173,9 @@ history:
 - 2026-12-16T16:10:53+00:00 PLANNED->PENDING minted
 - 2026-12-16T16:11:02+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T16:15:07+00:00 CLAIMABLE->CLAIMED by Forward-1112
-- 2026-12-16T16:16:38+00:00 CLAIMED->RUNNING
-- 2026-12-16T16:16:38+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/forward-20261216-1112/repo/section-zero/jobs/plans/job_instances/PDF-ASSEMBLE-U14-noema-R3/unit-14.pdf
-- 2026-12-16T16:25:24+00:00 SUBMITTED->IN_REVIEW by ravi-tldr1106
-- 2026-12-16T16:25:24+00:00 IN_REVIEW->DONE
+- 2026-12-16T16:36:03+00:00 CLAIMED->KILLED passed kill_at 2026-12-16T16:35:07+00:00 (20 min)
 kill_at: '2026-12-16T16:35:07+00:00'
-seal_output: /home/hatch/workspace/forward-20261216-1112/repo/section-zero/jobs/plans/job_instances/PDF-ASSEMBLE-U14-noema-R3/unit-14.pdf
-reviewed_at: '2026-12-16T16:25:24+00:00'
-review_wait_minutes: 8.8
-review:
-  by: ravi-tldr1106
-  verdict: 'yes'
-  evidence: checks rerun verbatim 6/6 exit 0 on fresh-git unit-14.pdf (484609B, pdf_sha 285de95c match, 4 pages, S1-S4, 10 panels, panel_map PASS, hq_note PASS); panel_map shas identical to ravi R3 P1-P7+
-    sampled; divergence score_source only (noema null/no-PDF vs ravi 66.0 held) 3rd round, pin major L4xI3 stands, R4 held for bump
-  at: '2026-12-16T16:25:24+00:00'
+killed_count: 1
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start
