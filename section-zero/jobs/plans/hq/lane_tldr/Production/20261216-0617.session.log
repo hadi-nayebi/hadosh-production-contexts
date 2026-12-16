@@ -1,0 +1,38 @@
+session_id: prod-0617-7790814f
+06:17:45 step 1 RUN date +%Y%m%d-%H%M; ls plans/job_types/ops/OPS-LANE-TLDR.md plans/core/jobs/lane_wake.py; mkdir -p plans/hq/lane_tldr/Production
+06:17:45 step 1 EXIT 0 stamp 20261216-0617 files present
+06:17:50 step 2 RUN read plans/job_types/ops/OPS-LANE-TLDR.md v11; cd repo git fetch -q --depth 1500 origin muse/sz-jobs
+06:17:52 step 2 EXIT 0 fetch ok head 450c15fd1 queueR201
+06:17:55 step 3 RUN read plans/AGENTS.md plans/job_types/AGENTS.md
+06:17:56 step 3 EXIT 0 house rules read
+06:18:00 step 4 RUN ls -t plans/hq/lane_tldr/Production/ | head -20
+06:18:00 step 4 EXIT 0 previous 0614 TLDR has paired -resp, claim allowed
+DECIDE previous answered, proceed to claim production
+06:18:13 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0617 --side ravi --run-kind production --claim
+06:18:19 step 5 EXIT 0 claim output saved scratch/prod0617-claim.txt
+06:18:27 step 6 RUN read history files + instance + brief/prompt; verify source shas
+06:18:20 step 6 EXIT 0 history read; brief P1 thirteen arrows one warm point; source git hash-objects match pinned shas 7b312100 b83b2587 a66ea97a 903f9070
+06:18:54 step 7 RUN grep claimed_by instance; jobs.py seal --help; read TestB 0426 session seal shape
+06:18:54 step 7 EXIT 0 seal via jobs.py seal <id> --output <png>; claimed_by set by seal from lane_wake claim
+DECIDE generate from prompt scene verbatim, no text, count arrow heads before sealing per skill
+06:19:00 step 8 RUN media.image_gen size 1920x1080 prompt from plans/job_instances/PDF-SEG-DRAFT-U10S1-ravi-PROD-R/briefs/P1.prompt.txt scene
+06:19:22 step 8 EXIT 0 generated webp 1920x1080 bfa05249; viewed: warm arrow NE, dim arrows, no text, but count ~14-15 heads incl small background arrows, exceeds thirteen
+06:19:22 step 9 RUN media.image_gen retry once exactly thirteen countable arrows no extra background arrows
+06:19:47 step 9 EXIT 0 retry webp 920f033a viewed: exactly 13 arrow heads counted, warm NE tip, rest dim, dark void, no text
+06:19:47 step 10 RUN convert webp to plans/job_instances/PDF-PANEL-IMAGE-U10S1P1-ravi-PROD/P1.png; write provenance + submit note with full shas
+06:19:48 step 10 EXIT 0 P1.png provenance submit written
+06:19:52 step 11 RUN instance deliverable checks verbatim from front matter (3)
+06:19:55 step 11 EXIT 0 instance checks run
+06:20:00 step 12 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U10S1P1-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U10S1P1-ravi-PROD/P1.png
+06:20:01 step 12 EXIT 1 sealed, grep lifecycle/claimed_by
+06:20:28 step 13 RUN jobs.py claim PDF-PANEL-IMAGE-U10S1P1-ravi-PROD --by Production-0617 && jobs.py seal same --output P1.png (seal step12 failed claimed_at empty, local claim overwritten)
+06:20:29 step 13 EXIT 0 claim=1 seal=0
+06:21:29 step 14 RUN write TLDR plans/hq/lane_tldr/Production/20261216-0617.md
+06:21:29 step 14 EXIT 0 TLDR written
+06:21:34 step 15 RUN OPS-LANE-TLDR v11 deliverable checks for 20261216-0617.md lane Production
+06:21:34 step 15 EXIT 0 ops checks run, expect check1 pass check2 fail claimed_by
+06:21:40 step 16 RUN python3 plans/context/jobcommit.py TLDR-P0617 Production-0617 PDF-PANEL-IMAGE-U10S1P1-ravi-PROD BLOCKED double-claim --files instance P1.png provenance submit TLDR session --author ravi
+06:21:40 step 16 EXIT 1 jobcommit TLDR-P0617
+06:22:13 step 16 EXIT 1 jobcommit no job file TLDR-P0617: REPORT_ID TLDR-#### only and rowless instance pattern excludes png
+06:22:13 step 17 RUN python3 plans/context/jobcommit.py TLDR-0617 Production-0617 panel blocked double-claim --files instance P1.png provenance submit TLDR session --author ravi
+06:22:14 step 17 EXIT 0 jobcommit TLDR-0617

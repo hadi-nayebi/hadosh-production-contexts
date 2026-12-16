@@ -1,0 +1,71 @@
+[
+ {
+  "job_id": "TLDR-0621a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1008.lock"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-1008 answering n-2097: SEG-IMAGE stamp verified in fresh git, OPS ledger gap proposed, PIPELINE regenerated",
+  "enqueued_at": 1797420115.651912
+ },
+ {
+  "job_id": "TLDR-0617",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-0617.md",
+   "hq/lane_tldr/Production/20261216-0617.session.log",
+   "job_instances/PDF-PANEL-IMAGE-U10S1P1-ravi-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U10S1P1-ravi-PROD/P1.png",
+   "job_instances/PDF-PANEL-IMAGE-U10S1P1-ravi-PROD/P1.provenance.txt",
+   "jobs/ctx/TLDR-0617.md"
+  ],
+  "deletes": [],
+  "lines_added": 87,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Production 0617 PDF-PANEL-IMAGE-U10S1P1-ravi-PROD BLOCKED double-claim TestB-0616",
+  "enqueued_at": 1797420134.8329859
+ },
+ {
+  "job_id": "TLDR-0621b",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 94,
+  "lines_removed": 35,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star ledger rerun after SEG-IMAGE star 4 in git: 24 stars, 4/101 graduated",
+  "enqueued_at": 1797420156.2815244
+ },
+ {
+  "job_id": "SWEEP-0624",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261216-0622__context__0622.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
