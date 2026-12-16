@@ -1,0 +1,33 @@
+session_id: prod-0620-f26c434a
+06:22:49 step 1 RUN cd ~/workspace/section-zero/polish && pwd && ls plans/job_types/ops/OPS-LANE-TLDR.md && date
+06:22:49 step 1 EXIT 0 polish tree, OPS-LANE-TLDR present, 20261216-0622
+06:23:00 step 2 RUN read plans/job_types/ops/OPS-LANE-TLDR.md plans/AGENTS.md plans/job_types/AGENTS.md
+06:23:00 step 2 EXIT 0 OPS-LANE-TLDR v11 read; house rules read
+06:23:06 step 3 RUN ls -t plans/hq/lane_tldr/Production/ and head previous TLDRs
+06:23:06 step 3 EXIT 0 previous 0617 TLDR present, resp appeared by 06:23; 0614/0610 resp accept
+06:23:17 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+06:23:18 step 4 EXIT 0 fresh fetch done (see rev in output)
+06:23:22 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0620 --side ravi --run-kind production --claim
+06:23:34 step 5 EXIT 0 CLAIMED PDF-PANEL-IMAGE-U10S1P3-ravi-PROD kill 11:33:27Z injected history1 skill5341d575488e type v8
+06:23:34 step 6 RUN read history files + instance + brief/prompt/draft
+06:23:44 step 6 EXIT 0 history files read, brief P3 boats+warm thread, 4 pinned shas match git hash-object, P2 provenance/submit shape noted
+06:23:44 step 7 RUN media.image_gen size=1920x1080 prompt verbatim from P3.prompt.txt
+06:24:05 step 7 EXIT 0 generated 1920x1080 webp 35589527; viewed: many varied wooden boats, warm threads to single glowing point, dark void, no text
+06:24:05 step 8 RUN convert webp to plans/job_instances/PDF-PANEL-IMAGE-U10S1P3-ravi-PROD/P3.png + provenance + submit note + sha256
+06:24:12 step 8 EXIT 0 P3.png written prompt_sha c828fb14ab15 image_sha 82a857f6be9a provenance+submit written
+06:24:20 step 9 RUN 3 instance deliverable checks (dims/content/still-ext, provenance jq+sha+awk, note)
+06:24:27 step 9 EXIT 0 check1/2/3 all exit 0 dims1920 content provenance shas note PASS
+06:24:30 step 10 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U10S1P3-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U10S1P3-ravi-PROD/P3.png
+06:24:49 step 10 EXIT 0 sealed SUBMITTED claimed_by Production-0620 own_minutes 1.1 done 11:24:31Z
+06:24:49 step 11 RUN write TLDR plans/hq/lane_tldr/Production/20261216-0620.md
+06:24:49 step 11 EXIT 0 TLDR written checks 5/5 commit queued TLDR-P0620
+06:24:58 step 12 RUN OPS-LANE-TLDR v11 deliverable checks 1+2 against TLDR (report_file=20261216-0620.md lane=Production)
+06:25:09 step 12 EXIT 0 ops_check1 0 ops_check2 0 SUBMITTED Production-0620
+06:25:09 step 13 RUN python3 plans/context/jobcommit.py TLDR-P0620 "Production 0620 PDF-PANEL-IMAGE-U10S1P3-ravi-PROD" --files plans/job_instances/PDF-PANEL-IMAGE-U10S1P3-ravi-PROD.md plans/job_instances/PDF-PANEL-IMAGE-U10S1P3-ravi-PROD/P3.png plans/job_instances/PDF-PANEL-IMAGE-U10S1P3-ravi-PROD/P3.provenance.txt plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U10S1P3-ravi-PROD-submit.md plans/hq/lane_tldr/Production/20261216-0620.md plans/hq/lane_tldr/Production/20261216-0620.session.log --author ravi
+06:25:16 step 13 EXIT 1 jobcommit: no job file with id TLDR-P0620 (same as 0617 F4)
+06:25:16 step 14 RUN update TLDR commit to queued TLDR-0620, add F2 [L:engine], fix stamps/session counts
+06:25:16 step 14 EXIT 0 TLDR updated commit queued TLDR-0620 F2 added
+06:25:25 step 15 RUN rerun OPS-LANE-TLDR v11 checks after TLDR update
+06:25:25 step 15 EXIT 0 ops rerun ok commit queued TLDR-0620
+06:25:25 step 16 RUN python3 plans/context/jobcommit.py TLDR-0620 "Production 0620 PDF-PANEL-IMAGE-U10S1P3-ravi-PROD" --files <instance files> <TLDR> <session log> --author ravi
+06:25:25 step 16 EXIT 0 jobcommit queued TLDR-0620

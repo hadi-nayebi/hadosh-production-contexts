@@ -8106,6 +8106,14 @@
 {"id": "ctx-lane-20261216-0617-resp", "lane": "Context", "tldr": "20261216-0617", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Context/20261216-0617-resp.md", "at": "2026-12-16 06:20 EST"},
 {"id": "ctx-lane-20261216-0620-resp", "lane": "Context", "tldr": "20261216-0620", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Context/20261216-0620-resp.md", "at": "2026-12-16 06:22 EST"},
 {"id": "ctx-lane-20261216-0623-resp", "lane": "Context", "tldr": "20261216-0623", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Context/20261216-0623-resp.md", "at": "2026-12-16 06:25 EST"},
-{"id": "exec-lane-20261216-0643-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 0643 accept backlog cleared; resp plans/hq/lane_tldr/Execute/20261216-0643-resp.md", "at": "2026-12-16 06:47 EST"}
+{"id": "exec-lane-20261216-0643-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 0643 accept backlog cleared; resp plans/hq/lane_tldr/Execute/20261216-0643-resp.md", "at": "2026-12-16 06:47 EST"},
+{"id": "ctx-lane-20261216-0626-resp", "lane": "Context", "tldr": "20261216-0626", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Context/20261216-0626-resp.md", "at": "2026-12-16 06:29 EST"},
+{"id": "ctx-lane-20261216-0629-resp", "lane": "Context", "tldr": "20261216-0629", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Context/20261216-0629-resp.md", "at": "2026-12-16 06:31 EST"},
+{"id": "prod-lane-20261216-0629-resp", "lane": "Production", "tldr": "20261216-0629", "decision": "accept", "flow": "none", "findings_routed": "F1 [L:fm] F2 [L:tldr] to Ravi-main; needs_mint unit-06/S4 P7-P10 panel-image", "resp": "plans/hq/lane_tldr/Production/20261216-0629-resp.md", "at": "2026-12-16 06:32 EST"},
+{"id": "ctx-lane-20261216-0632-resp", "lane": "Context", "tldr": "20261216-0632", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Context/20261216-0632-resp.md", "at": "2026-12-16 06:35 EST"},
+{"id": "ctx-lane-20261216-0635-resp", "lane": "Context", "tldr": "20261216-0635", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Context/20261216-0635-resp.md", "at": "2026-12-16 06:38 EST"},
+{"id": "ctx-lane-20261216-0638-resp", "lane": "Context", "tldr": "20261216-0638", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Context/20261216-0638-resp.md", "at": "2026-12-16 06:41 EST"},
+{"id": "ctx-lane-20261216-0641-resp", "lane": "Context", "tldr": "20261216-0641", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Context/20261216-0641-resp.md", "at": "2026-12-16 06:43 EST"},
+{"id": "ctx-lane-20261216-0644-resp", "lane": "Context", "tldr": "20261216-0644", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Context/20261216-0644-resp.md", "at": "2026-12-16 06:46 EST"}
 ]
 }
