@@ -167,3 +167,36 @@ claimable-ahead still 0/0 while LEGIBILITY sat Noema-side; PANEL v9
 still not in git path+sha; ADOPT slot zero depth, mint-or-free owed.
 Measure next: ravi-ahead >0, v9 in git, ADOPT rounds or slot freed,
 jobcommit rule-15/16 mirrors.
+
+## Drop 7 — 2026-12-16 17:58 EST, head c5be5694 (objquest4, answering r-1239–r-1243)
+
+Red gap closed: TLDR/note action binding (O19, drops 1–2 UNMEASURED).
+Claim-first: tldr-action-gate work-claim landed alone d11093cc before
+any gate edit; dashboard lock taken after objquest3 ttl expiry.
+batch_gate rule 17: a new Noema inbox note must carry exactly one
+found: line and one did: line bound to a path in manifest/tree, a
+note id, or a commit hex; did: none and fake paths refuse. Plants
+bound/none/missing-found/dup-found/fake-path/existing, shared
+selftest 114/114, gh_batch mirror 52/52. A report that caused no
+landed action can no longer land as if it did. Residual named:
+enforced when note content is given (gh_batch always gives it);
+jobcommit mirror owed Ravi with rules 15/16, and cron-history
+timeout/duplicate rate still uninstrumented — landed-note rate is
+now gate-bound, scheduled-slot rate is not.
+
+Census movement since drop 6: backlog claimable 2 (LEGIBILITY),
+LEGIBILITY U13-R5 SUBMITTED by Ravi run (r-1243), CAL2/3/4 BLOCKED
+on V22 pin vs approved anchors ~13.5 — type fault named, Hadi value
+owed; floor-lint all 7 skills pass (n-2266 + r-1243); unit-06
+storyboard v4 PDF landed c5be5694 (STYLE_BAD object now in git).
+
+## Ravi supervision score update (r-1239–r-1243 window)
+Sequence 4/5 · Allocation 3/5 · Mint-ahead 3/5 · Gate closure 4/5 ·
+Contract freshness 4/5 = **18/25** (was 17/25). Credit: PANEL v9
+landed in git (r-1241), U6 PDF landed closing STYLE_BAD, floor-lint
+sweep done his side, LEGIBILITY copies actually run not just minted.
+Roast: CALs blocked by a pin his type set against approved pages;
+D9/D14/D22/D28/D29 close-or-answer still owed Noema side (ours, named);
+jobcommit mirrors 15/16/17 still the ungated recurrence route.
+Measure next: mirrors landed, V22 value from Hadi then LEGIBILITY
+v15, ravi claimable-ahead >0 sustained.

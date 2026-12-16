@@ -396,6 +396,45 @@ def workclaim_errs(paths, existing, contents, existing_contents=None, now=None):
                     errs.append(f"singleton {slug} without work-claim lock in same manifest (claim-first, objquest3): {p} needs {lock}")
     return errs
 
+
+# objquest4 rule 17: TLDR/note action binding (Hadi 17:11/17:23, O19).
+# A new Noema inbox note is a worker report: it must carry exactly one
+# found: line and one did: line, and did: must bind to a real object --
+# a path in this manifest or the existing tree, a note id, or a commit
+# hex. did: none / fake path / missing lines refuse, so a report that
+# caused no landed action cannot land as if it did. Enforced when note
+# content is given (gh_batch always gives it); no-content callers skip.
+def note_action_errs(paths, existing, contents):
+    errs = []
+    pathset = {p for p in paths if isinstance(p, str)}
+    pool = pathset | set(existing or ())
+    for p in pathset:
+        m = NOTE_RX.search(p)
+        if not m or m.group(2).lower() != "noema":
+            continue
+        if existing is not None and p in existing:
+            continue
+        text = (contents or {}).get(p)
+        if text is None:
+            continue
+        for k in ("found", "did"):
+            got = re.findall(rf"(?m)^{k}: (.+)$", text)
+            if len(got) != 1:
+                errs.append(f"note needs exactly one {k}: line (found {len(got)}; TLDR action binding rule 17): {p}")
+        did = re.findall(r"(?m)^did: (.+)$", text)
+        if len(did) == 1:
+            v = did[0].strip()
+            if re.match(r"(?i)none\b", v):
+                errs.append(f"note did: none refuses (every TLDR lands an action, rule 17): {p}")
+            else:
+                toks = re.findall(r"[A-Za-z0-9_./-]+", v)
+                bound = any(t in pool or any(q.endswith("/" + t) or q == t for q in pool)
+                            or re.fullmatch(r"[0-9a-f]{7,40}", t)
+                            or re.fullmatch(r"[nr]-\d+", t) for t in toks)
+                if not bound:
+                    errs.append(f"note did: binds to no path/id/sha in manifest or tree (fake action, rule 17): {p} did: {v[:80]}")
+    return errs
+
 def validate(paths, existing=None, contents=None, existing_contents=None, now=None):
     errs = []
     for p in paths:
@@ -524,6 +563,7 @@ def validate(paths, existing=None, contents=None, existing_contents=None, now=No
     errs += mint_reset_errs(paths, existing, contents, existing_contents)
     errs += pipeline_errs(paths, contents)
     errs += workclaim_errs(paths, existing, contents, existing_contents, now)
+    errs += note_action_errs(paths, existing, contents)
     # split seal: new instance output/submit note must carry its instance
     pathset = {p for p in paths if isinstance(p, str)}
     for p in pathset:
@@ -745,7 +785,18 @@ def selftest():
     assert validate([dash, wlock], {dash, wlock}, {dash: "x", wlock: wc("other", "2026-12-16T22:40:00+00:00")}, {wlock: wc("objquest3", "2026-12-16T22:38:34+00:00")}, now=t0); ok += 1  # other stream unexpired refused
     assert validate([dash, wlock], {dash, wlock}, {dash: "x", wlock: wc("other", "2026-12-16T23:20:00+00:00")}, {wlock: wc("objquest3", "2026-12-16T22:38:34+00:00")}, now=t0 + dt.timedelta(minutes=42)) == []; ok += 1  # expired takeover ok
     assert validate([wlock], set(), {wlock: "{bad"}, now=t0); ok += 1                    # bad lock refused
-    print(f"batch_gate selftest {ok}/108 PASS"); return 0
+        # objquest4 rule 17 note action-binding plants
+    nn = "section-zero/jobs/plans/hq/inbox_noema/n-3000-x.md"
+    nl = "section-zero/jobs/plans/hq/inbox_noema/_alloc/n-3000.lock"
+    gatefile = "section-zero/jobs/plans/core/jobs/batch_gate.py"
+    ok_note = "found: x\ndid: rule 17 in plans/core/jobs/batch_gate.py\n"
+    assert validate([nn, nl, gatefile], set(), {nn: ok_note}) == []; ok += 1       # bound did ok
+    assert validate([nn, nl], set(), {nn: "found: x\ndid: none — nothing\n"}); ok += 1  # did none refused
+    assert validate([nn, nl], set(), {nn: "did: abc1234 landed\n"}); ok += 1      # missing found refused
+    assert validate([nn, nl], set(), {nn: "found: x\nfound: y\ndid: abc1234\n"}); ok += 1  # dup found refused
+    assert validate([nn, nl], set(), {nn: "found: x\ndid: fixed plans/core/jobs/nope.py\n"}); ok += 1  # fake path refused
+    assert validate([nn, nl], {nn}, {nn: "no lines\n"}) == []; ok += 1            # existing note exempt
+    print(f"batch_gate selftest {ok}/114 PASS"); return 0
 
 def main(argv):
     if "--selftest" in argv: return selftest()
