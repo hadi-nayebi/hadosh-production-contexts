@@ -1,0 +1,13 @@
+session_id: fwd1148-ff71a28ee8a6
+RUN sync.py head 98461699c7d7b73df9fb074b6614117fd9ebd9ff fetch 32 exit 0
+DECIDE previous 1142 resp missing one wake gap named not blocking; 1140 pair accept
+RUN lane_wake.py --lane Forward --worker Forward-1148 --side noema --claim exit 6 picked PDF-ASSEMBLE-U10-noema-R4 claim-commit path defect
+RUN source blob sha verify segments/pages/STANDARDS + skill sha256 + score pin sha256 exit 0
+RUN push.py claim exit 0 commit 9a54ac539d63d3d64c81e632b28546521c4fbbfa readback byte-identical
+RUN panel image sha256 verify 25/25 against pages.json exit 0
+RUN assemble.py unit-10.pdf 8 pages pdf_sha 3e1e9fa952f09a2505a24786d78d40ec80ad19b74e9e9ca0745666ed5e52f850 exit 0
+DECIDE pages 1-2 viewed score block present panels upright lettering below picture seal
+RUN pdf_checks panel-map --emit exit 0 PASS
+RUN jobs.py seal exit 0 SUBMITTED own 1.7 min
+RUN instance deliverable checks verbatim 7/7 exit 0
+RUN OPS-LANE-TLDR v11 deliverable checks 2/2 exit 0

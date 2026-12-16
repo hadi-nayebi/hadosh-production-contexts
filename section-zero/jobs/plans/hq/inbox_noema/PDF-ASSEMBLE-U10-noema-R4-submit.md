@@ -1,0 +1,2 @@
+instance: PDF-ASSEMBLE-U10-noema-R4
+result: SUBMITTED unit-10.pdf 8 pages (page1 score 75.8 raw 75.8 label held<=79 changes/gaps visuals not stamped cap 79 from mint-pinned score_source, 25 panels P1-P25 in segment order S1-S6, 4 per page, scene lines S1-S6), record.txt pdf_sha 3e1e9fa952f09a2505a24786d78d40ec80ad19b74e9e9ca0745666ed5e52f850 with exact score_source pin line, panel_map.json emitted by pdf_checks panel-map --emit; instance+pdf+record+panel_map+submit note+TLDR+session log in one seal commit
