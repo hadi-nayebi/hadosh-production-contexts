@@ -95,7 +95,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U9-ravi-R6
 type_version: 16
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'D19 graduation-confirmation round (Hadi 01:27: no graduation without both sides running their own lane pair; 5 stars stand, this is not a sixth star) on PDF-SEGMENT v16 with skill injected+sha
   pinned (Hadi 01:11): segment unit-09 locked transcript, new real input (R5 was unit-08); Ravi side, Context TLDR worker picks CLAIMABLE; output kept as real draft, not shown to Hadi before Unit 6 stamped'
@@ -141,10 +141,20 @@ history:
 - 2026-12-16T06:41:01+00:00 CLAIMABLE->CLAIMED by Context-0140
 - 2026-12-16T06:42:43+00:00 CLAIMED->RUNNING
 - 2026-12-16T06:42:43+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEGMENT-U9-ravi-R6/segments.json
+- 2026-12-16T06:50:39+00:00 SUBMITTED->IN_REVIEW by noema
+- 2026-12-16T06:50:39+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T07:01:01+00:00'
 skill_path: plans/job_types/_skills/PDF-SEGMENT.skill.md
 skill_sha: 83728d3c34e1b79c9d171b994ab261cbe596136991a4c1680613fbbcfaa36d4f
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEGMENT-U9-ravi-R6/segments.json
+reviewed_at: '2026-12-16T06:50:39+00:00'
+review_wait_minutes: 7.9
+review:
+  by: noema
+  verdict: 'yes'
+  evidence: 'queueR148 cross-review: deliverable checks rerun verbatim 3/3 exit 0; sample 5 boundaries vs locked transcript 0 wrong (S1 B083-B085 translation trip, S2 B085.1-B086.1 language-space reveal,
+    S3 B086.2-3 learning, S4 B086.4-5 text calculator/paper, S5 B086.6 bridge); skill_sha pinned 83728d3c'
+  at: '2026-12-16T06:50:39+00:00'
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments
