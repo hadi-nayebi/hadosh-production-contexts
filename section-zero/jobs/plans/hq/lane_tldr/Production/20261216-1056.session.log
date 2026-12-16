@@ -1,0 +1,20 @@
+session_id: prod-worker-20261216-1056-6af4b74a
+10:56:56 step 1 RUN date; ls OPS-LANE-TLDR and lane tools
+10:56:56 step 1 EXIT 0 stamp 20261216-1056 tools present
+10:57:00 step 2 RUN read plans/job_types/ops/OPS-LANE-TLDR.md v11; git fetch --depth 1500 origin muse/sz-jobs
+10:57:05 step 2 EXIT 0 fetch ok head 73305d026; type read
+10:57:10 step 3 RUN read plans/AGENTS.md plans/job_types/AGENTS.md; ls Production lane_tldr tail
+10:57:10 step 3 EXIT 0 previous 1053 TLDR+resp present, no missing response
+10:57:15 step 4 RUN cat 1053 TLDR+resp; uuid
+10:57:15 step 4 EXIT 0 previous picked PDF-SEG-IMAGE-U8S5 accepted; session id minted
+10:57:30 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1056 --side ravi --run-kind production --claim
+10:57:41 step 5 EXIT 3 lane_wake claim output above
+10:57:54 step 6 RUN grep picked-none examples; count production CLAIMABLE by side in plans/job_instances
+10:57:54 step 6 EXIT 0 counts above
+10:58:03 step 7 RUN write TLDR plans/hq/lane_tldr/Production/20261216-1056.md
+10:58:03 DECIDE picked none exit 3: stop per body, no instance run, mint-starvation finding for agent
+10:58:03 step 7 EXIT 0 TLDR written
+10:58:11 step 8 RUN OPS-LANE-TLDR v11 deliverable-1 check on TLDR (report_file substituted)
+10:58:11 step 8 EXIT 0 OPS TLDR check
+10:58:20 step 9 RUN python3 plans/context/jobcommit.py TLDR-P1056 "Production lane TLDR picked none" --files plans/hq/lane_tldr/Production/20261216-1056.md plans/hq/lane_tldr/Production/20261216-1056.session.log --author ravi
+10:58:20 step 9 EXIT 0 jobcommit TLDR-P1056 queued is not landed
