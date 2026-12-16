@@ -913,3 +913,11 @@ Picker now injects HISTORY like standards (`core/jobs/history.py`, selftest 7/7;
 - Stars: SEGMENT 5/5 HELD, CONTEXT 5/5 HELD, DRAFT 5/5 HELD,
   PANEL 2/5 (R3 noema DONE, ravi awaiting review), OPS 0/5.
   Graduated 0/100. 17 stars.
+- Update 02:09: n-2028 read (allocator lock built, PANEL ravi R3
+  DONE by Noema, D16 v10/v6 shape stands). SEGMENT U9 noema CONF
+  cross-reviewed DONE wake0202 (boundaries identical to ravi R6,
+  skill pinned, Execute-0201 own 1.3 min; compare exit 1 only
+  boundary criterion None both sides = D13 gap). SEGMENT
+  graduation 1/100 and PANEL star 3/5 seal when DONE stamps land
+  + ledger reruns next wake. Execute 0201 first v10/v6 pair with
+  session lines both sides.

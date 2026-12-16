@@ -96,7 +96,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U9-noema-CONF
 type_version: 16
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'D19 confirmation round (Hadi 01:27, r-946/r-947): PDF-SEGMENT v16 on unit-09 locked transcript, Noema side MUST run through her own Execute lane pair (side-chat pick -> TLDR -> response -> cross-review),
   skill plans/job_types/_skills/PDF-SEGMENT.skill.md @a8d231f6 injected and pinned; graduation held until both sides confirm; priority behind PANEL/DRAFT noema rounds'
@@ -142,11 +142,21 @@ history:
 - 2026-12-16T07:03:07+00:00 CLAIMABLE->CLAIMED by Execute-0201
 - 2026-12-16T07:04:23+00:00 CLAIMED->RUNNING
 - 2026-12-16T07:04:23+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/lane-execute-0201/repo/section-zero/jobs/plans/job_instances/PDF-SEGMENT-U9-noema-CONF/segments.json
+- 2026-12-16T07:08:08+00:00 SUBMITTED->IN_REVIEW by ravi-tldr0202
+- 2026-12-16T07:08:08+00:00 IN_REVIEW->DONE
 held_count: 0
 skill_path: plans/job_types/_skills/PDF-SEGMENT.skill.md
 skill_sha: 83728d3c34e1b79c9d171b994ab261cbe596136991a4c1680613fbbcfaa36d4f
 kill_at: '2026-12-16T07:23:07+00:00'
 seal_output: /home/hatch/workspace/lane-execute-0201/repo/section-zero/jobs/plans/job_instances/PDF-SEGMENT-U9-noema-CONF/segments.json
+reviewed_at: '2026-12-16T07:08:08+00:00'
+review_wait_minutes: 3.8
+review:
+  by: ravi-tldr0202
+  verdict: 'yes'
+  evidence: 'cross-review wake0202: segments.json 5 segments 12 panels beats B083-B086.6 transcript order, boundaries/panels identical shape to ravi R6 same input, transcript_sha c0e02195 both, skill_sha
+    83728d3c pinned, own 1.3 min Execute-0201 real lane path; pdf_segment_check --compare exit 1 only on boundary criterion None vs None (D13 reason not yet in v16, both sides absent equally)'
+  at: '2026-12-16T07:08:08+00:00'
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments
