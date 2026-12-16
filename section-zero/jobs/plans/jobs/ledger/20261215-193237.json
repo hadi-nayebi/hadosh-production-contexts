@@ -1,0 +1,39 @@
+[
+ {
+  "job_id": "TLDR-1922d",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/CAPTURE-JOIN.review.v4.lock",
+   "job_types/_reviews/CAPTURE-JOIN-ravi-r6.md",
+   "jobs/ctx/TLDR-1922d.md"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "CAPTURE-JOIN v4 verify review r6 accept, r5-1 verified",
+  "enqueued_at": 1797381074.0627346
+ },
+ {
+  "job_id": "TLDR-1922f",
+  "author": "ravi",
+  "files": [
+   "job_types/INDEX.md",
+   "job_types/_claims/locks/UNIT-AUDIO-POLISH.review.v7.lock",
+   "job_types/_reviews/UNIT-AUDIO-POLISH-ravi-r8.md",
+   "jobs/ctx/TLDR-1922f.md"
+  ],
+  "deletes": [],
+  "lines_added": 46,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "UNIT-AUDIO-POLISH v7 review r8 accept, r7-1/r7-2 agree (owner minor, fixed in v7, plants proven)",
+  "enqueued_at": 1797381124.8586764
+ }
+]
