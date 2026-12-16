@@ -1,0 +1,16 @@
+session_id: worker-forward-0654-7a0aac02
+RUN sync.py head e6f0f7be5b6920e6b25e5c050d0b75de43f19f01 fetch 85 exit 0
+DECIDE local copy completed via rsync --ignore-existing (first cp truncated by pipe); all five sync-set files present
+RUN read OPS-LANE-TLDR v11 + OPS-LANE-RESPOND v9 + lanes.noema.yaml exit 0
+DECIDE previous 0645 TLDR no resp, one wake outstanding, pick allowed
+RUN lane_wake.py --lane Forward --worker Forward-0654 --side noema --claim exit 0 claimed PDF-PANEL-IMAGE-U11S2P4-noema-PROD kill 12:07:45Z
+RUN read instance + brief + prompt + HISTORY files exit 0
+RUN media.image_gen prompt verbatim gen1 seed 06317661-9741-42e6-9f14-c9ec6171ab0b exit 0
+DECIDE gen1 discarded: collage sub-panel split, HISTORY U8S3P4 reject shape
+RUN media.image_gen prompt verbatim gen2 seed 0f1ad720-3224-4304-8eb4-35590e143186 exit 0
+DECIDE gen2 discarded: collage split + book + graph
+RUN media.image_gen prompt verbatim gen3 seed fec6d934-15c9-40ff-ae92-ee108b520067 exit 0
+DECIDE gen3 kept: single scene tokens left stack right, busy right background noted honestly
+RUN deliverable checks 1-3 verbatim exit 0/0/0
+RUN jobs.py seal --output P4.png exit 0 SUBMITTED own 3.4
+RUN OPS-LANE-TLDR v11 deliverable checks exit 0 (see push log)

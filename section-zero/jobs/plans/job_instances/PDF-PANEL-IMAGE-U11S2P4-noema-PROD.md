@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U11S2P4-noema-PROD
 type_version: 8
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: PANEL-IMAGE production panel P4 image for Unit 11 S2 from DONE PDF-SEG-DRAFT-U11S2-ravi-PROD draft; graduated type, odd-unit Noema scope, mint-ahead by queueR200 (lanes x2 depth) so Execute/Forward
   never idle picked-none; CLAIMABLE for lane pick, not a star round, no hand run
@@ -108,10 +108,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Forward-0654
+claimed_at: '2026-12-16T11:57:45+00:00'
+done_at: '2026-12-16T12:01:11+00:00'
+own_minutes: 3.4
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -121,7 +121,13 @@ priority: 33
 history:
 - 2026-12-16T11:14:02+00:00 PLANNED->PENDING minted
 - 2026-12-16T11:14:07+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T11:57:45+00:00 CLAIMABLE->CLAIMED by Forward-0654
+- 2026-12-16T12:01:11+00:00 CLAIMED->RUNNING
+- 2026-12-16T12:01:11+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/forward-20261216-0654/repo/section-zero/jobs/plans/job_instances/PDF-PANEL-IMAGE-U11S2P4-noema-PROD/P4.png
+kill_at: '2026-12-16T12:07:45+00:00'
+skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
+skill_sha: 5341d575488ecaed8c0a8ed5b8ef27d9f955ccbcfc62ef93ba7a820155b55409
+seal_output: /home/hatch/workspace/forward-20261216-0654/repo/section-zero/jobs/plans/job_instances/PDF-PANEL-IMAGE-U11S2P4-noema-PROD/P4.png
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start
