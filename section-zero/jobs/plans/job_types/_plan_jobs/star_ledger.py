@@ -27,8 +27,8 @@ PREFIX = 'section-zero/jobs/plans/'
 JOBS = [('1', 'PDF-SEGMENT', 'pdf'), ('2', 'PDF-SEG-CONTEXT', 'pdf'), ('3', 'PDF-SEG-DRAFT', 'pdf')]
 TOTAL_JOBS = 98
 STARS_TO_GRADUATE = 3
-# Hadi 21:07 EST three-star rule: from then on a star needs the same input on both sides.
-RULE_CUTOFF = datetime(2026, 12, 16, 2, 7, tzinfo=timezone.utc)
+# Same-input rule since Hadi 19:49 EST (one job, same input both sides); Ravi decision 21:50:
+# a different-input or different-version pair is a FAILED round regardless of date. No legacy stars.
 MIN_STARS_FOR_PROJECTION = 3
 NO_LOOPS_SECTION = '''
 ## No star loops (round_check.py)
@@ -153,9 +153,8 @@ def rounds_for(attempts):
     - INVALIDATED/CANCELLED attempts are runs (cost) but never part of a round;
     - an arriving DONE attempt pairs with an unused DONE attempt of the other side
       on the same input and version -> round; star if both cross-reviews pass;
-    - if only differing-input/version attempts exist on the other side: a round
-      completed before the 21:07 rule is a legacy star (flagged); after it, a
-      FAILED round that does not consume the other side's attempt."""
+    - if only differing-input/version attempts exist on the other side: a FAILED
+      round (any date) that does not consume the other side's attempt."""
     live = sorted([a for a in attempts if a['lifecycle'] == 'DONE' and a['done']], key=lambda a: a['done'])
     used, rounds = set(), []
     for a in live:
@@ -174,12 +173,10 @@ def rounds_for(attempts):
             r['result'] = 'star'
         elif same:
             r['result'] = 'pending-review'
-        elif ok and end_t < RULE_CUTOFF:
-            r['result'] = 'legacy-star'
         else:
             r['result'] = 'failed'
         rounds.append(r)
-        if r['result'] in ('star', 'legacy-star'):
+        if r['result'] == 'star':
             used.update({a['instance'], pair['instance']})
     return rounds
 
@@ -227,7 +224,7 @@ def build(attempts_by_job, versions_by_job, reviews_by_job, now, load=None):
         vfirst = versions_by_job.get(typ, {})
         stars, prev_t, prev_cost_idx = [], first_mint, 0
         for i, r in enumerate(rds):
-            if r['result'] not in ('star', 'legacy-star'):
+            if r['result'] != 'star':
                 continue
             # cost = every run of this job finished since the previous star, up to this star
             runs = [a for a in atts if a['done'] and prev_t and prev_t <= (a['done']) <= r['end']] if stars else \
@@ -303,7 +300,6 @@ def totals(jobs, stars, runs, now, load):
     t = {'stars': n, 'graduated': graduated, 'remaining_stars': remaining,
          'runs_total': len(runs), 'runs_untimed': sum(1 for a in runs if a['own_minutes'] is None),
          'failed_rounds': sum(1 for j in jobs for r in j['rounds'] if r['result'] == 'failed'),
-         'legacy_stars': sum(1 for s in stars if s['result'] == 'legacy-star'),
          'worker_min_total': round(sum(a['own_minutes'] or 0 for a in runs), 1),
          'peak_concurrent_runs': peak_concurrency(runs)}
     if n:
@@ -393,7 +389,7 @@ def render(L):
             o.append(f"| {a['instance']} | v{a['version']} | {a['lifecycle']} | {fmt(a['own_minutes']) if a['own_minutes'] is not None else 'untimed'} | "
                      f"{a['input_sha'] or '-'} | {est(ts(a['done']))} | {', '.join(a['reviews']) or '-'} |")
     o += ['', '## Totals', '',
-          f"- Runs: {T['runs_total']} ({T['runs_untimed']} untimed) · failed rounds {T['failed_rounds']} · legacy stars {T['legacy_stars']}",
+          f"- Runs: {T['runs_total']} ({T['runs_untimed']} untimed) · failed rounds {T['failed_rounds']}",
           f"- Cost: worker-minutes per star {fmt(T.get('worker_min_per_star'))} (runs only; cross-reviews and owner fixes carry no start stamp yet, so they are not in this number)",
           f"- Runs per star {fmt(T.get('runs_per_star'))} · fix versions per star {fmt(T.get('fix_versions_per_star'))}",
           f"- Duration: mean wall-minutes per star {fmt(T.get('wall_min_per_star_mean'))} (round start or previous star → star, waits included)",
@@ -412,7 +408,7 @@ def render(L):
     if 'load_ratio' in C:
         o.append(f"- Machine now: load {C['load1']} on {C['cpus']} CPUs = {int(C['load_ratio']*100)}% (ceiling {int(LOAD_CEILING*100)}%) → {'room' if C['under_ceiling'] else 'over ceiling'}.")
     o += ['', '## How the estimate is computed', '',
-          '- A star = one round: both sides DONE on the same input and version, and both cross-reviews say yes. A round finishing before the 21:07 rule on different inputs is a legacy star (flagged); after it, a different-input pair is a failed round and earns nothing.',
+          '- A star = one round: both sides DONE on the same input and version, and both cross-reviews say yes. A pair on different inputs or versions is a failed round and earns nothing, whatever its date (same-input rule since 19:49; Ravi 21:50).',
           '- Cost (worker-minutes) sums every run of that job since its previous star, invalidated and failed runs included. Reviews and fixes add nothing until they carry start stamps.',
           '- Duration (wall-minutes) comes from git/instance timestamps: round start (first mint of the pair) or previous star → the later of both DONE and both reviews.',
           '- Throughput is stars per wall-hour of the whole phase (three windows: first mint of any open job → now, → last star, and first star → last star; the lowest and highest give the range, first mint → last star is the middle). Overlapping rounds of different jobs count once in time, so parallel work raises the rate instead of adding minutes. Phase end = stars to go ÷ rate.',
@@ -476,7 +472,9 @@ def selftest():
     r = rounds_for([A('T-ravi', '1', 'x', '2026-12-16T03:00:00Z', 'noema'), A('T-noema', '1', 'y', '2026-12-16T03:01:00Z', 'ravi')])
     check('diverged input after 21:07 -> failed', [x['result'] for x in r], ['failed'])
     r = rounds_for([A('T-ravi', '1', 'x', '2026-12-16T01:00:00Z', 'noema'), A('T-noema', '1', 'y', '2026-12-16T01:01:00Z', 'ravi')])
-    check('diverged input before 21:07 -> legacy star', [x['result'] for x in r], ['legacy-star'])
+    check('diverged input before 21:07 -> failed (no legacy star)', [x['result'] for x in r], ['failed'])
+    r = rounds_for([A('T-ravi', '8', 'x', '2026-12-16T01:00:00Z', 'noema'), A('T-noema', '7', 'y', '2026-12-16T01:30:00Z', 'ravi')])
+    check('job2 shape: early round, different input+version, both reviewed -> failed', [x['result'] for x in r], ['failed'])
     r = rounds_for([A('T-ravi', '1', 'x', '2026-12-16T03:00:00Z', 'noema'), A('T-noema', '1', 'y', '2026-12-16T03:01:00Z', 'ravi'),
                     A('T-ravi-R', '1', 'y', '2026-12-16T03:05:00Z', 'noema')])
     check('failed round does not consume; -R on same input -> star', [x['result'] for x in r], ['failed', 'star'])

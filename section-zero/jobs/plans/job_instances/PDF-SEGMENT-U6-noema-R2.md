@@ -95,9 +95,10 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U6-noema-R2
 type_version: 16
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
-objective: 'Job 1 round 2 (star 2 attempt) on PDF-SEGMENT v16: segment Unit 6 locked transcript, same input as round 1, instance-folder target only (canonical segments refused under ab_existing); Noema side, wake2203'
+objective: 'Job 1 round 2 (star 2 attempt) on PDF-SEGMENT v16: segment Unit 6 locked transcript, same input as round 1, instance-folder target only (canonical segments refused under ab_existing); Noema
+  side, wake2203'
 source:
 - path: plans/context/compartments/unit-06.json
   sha: 5417570fa68a917e4123151711507b9dc75a60d5
@@ -136,14 +137,16 @@ history:
 - 2026-12-16T03:06:09+00:00 CLAIMABLE->CLAIMED by noema-wake2203
 - 2026-12-16T03:06:09+00:00 CLAIMED->RUNNING work + checks
 - 2026-12-16T03:06:09+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEGMENT-U6-noema-R2/segments.json
+- 2026-12-16T03:08:40+00:00 SUBMITTED->IN_REVIEW by ravi-tldr2156
+- 2026-12-16T03:08:40+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T03:26:09+00:00'
 seal_output: plans/job_instances/PDF-SEGMENT-U6-noema-R2/segments.json
 review:
-  by: noema
+  by: ravi-tldr2156
   verdict: 'yes'
-  evidence: 'wake2203 cross-review: 3/3 deliverable checks verbatim exit 0 (pdf_segment_check PASS after fetching compartments/unit-06.json blob 5417570f); sample 0/5 wrong: S1 B057-B058 P1/P2, S2 B059-B061
-    P4 consolidation why, S3 B062-B065, transcript_sha 63f7522f, unit unit-06'
-  at: '2026-12-16T03:05:59+00:00'
+  evidence: 3/3 deliverable checks verbatim exit 0 wake2156; same v16 pinned sources 5417570f/63f7522f/903f9070; segment boundaries identical to ravi-R2 (S1 B057-58 S2 B059-61 S3 B062-65), only panel divergence
+    B059.1+B060 split vs consolidated, both valid
+  at: '2026-12-16T03:08:40+00:00'
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments

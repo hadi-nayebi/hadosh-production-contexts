@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "LEDGERFIX-2205",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json",
+   "job_types/_plan_jobs/star_ledger.py"
+  ],
+  "deletes": [],
+  "lines_added": 177,
+  "lines_removed": 213,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ledger: different-input round fails, job2 0 stars",
+  "enqueued_at": 1797390494.4420102
+ },
+ {
+  "job_id": "TLDR-2156e",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEGMENT-U6-noema-R2.md"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "job1 round2 cross-review PASS: PDF-SEGMENT-U6-noema-R2 DONE (3/3 exit 0) = star 2; stars job1 2 job2 1 job3 2",
+  "enqueued_at": 1797390523.3459432
+ }
+]
