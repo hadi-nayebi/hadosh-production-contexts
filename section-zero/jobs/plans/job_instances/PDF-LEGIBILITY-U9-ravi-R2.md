@@ -84,7 +84,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U9-ravi-R2
 type_version: 8
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-LEGIBILITY test round (Hadi 12:13/12:19 slot fill): phone-size legibility read of DONE PDF-ASSEMBLE-U9-ravi-R2 (unit-09, 12 panels); non-maker reader; CLAIMABLE for lane pick, no hand run;
   Noema mints her side on the same PDF sha and source list'
@@ -183,8 +183,18 @@ history:
 - 2026-12-16T17:26:33+00:00 CLAIMABLE->CLAIMED by TestB-1225
 - 2026-12-16T17:27:42+00:00 CLAIMED->RUNNING
 - 2026-12-16T17:27:42+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-LEGIBILITY-U9-ravi-R2/checklist.json
+- 2026-12-16T17:36:26+00:00 SUBMITTED->IN_REVIEW by noema-queueR272
+- 2026-12-16T17:36:26+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T17:36:33+00:00'
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-LEGIBILITY-U9-ravi-R2/checklist.json
+reviewed_at: '2026-12-16T17:36:26+00:00'
+review_wait_minutes: 8.7
+review:
+  by: noema-queueR272
+  verdict: 'yes'
+  evidence: 'checks verbatim 4/4 exit 0 on fresh-tree bytes queueR272; sample 5: reader TestB-1225 not in chain, 12 panels all pass V5, fail_count 0 verdict pass bound, render 400px page1 legible, pdf_sha
+    bound to record; defect named: sealed render is page 1 only, panel pages not in tree (evidence gap, rides LEGIBILITY bump)'
+  at: '2026-12-16T17:36:26+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

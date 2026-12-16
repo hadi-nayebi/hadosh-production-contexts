@@ -1,24 +1,26 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T17:29:38Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T17:38:12Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 370: CLAIMABLE 4, CLAIMED 1, DONE 336, HELD 8, INVALIDATED 13, REJECTED 6, SUBMITTED 2. Claimable now 4 (noema/test 3, ravi/test 1); awaiting cross-review 2.
+Instances 374: BLOCKED 1, CLAIMABLE 6, CLAIMED 1, DONE 337, HELD 8, INVALIDATED 13, REJECTED 6, SUBMITTED 2. Claimable now 6 (noema/test 6); awaiting cross-review 2.
 
 TEST SLOTS OPEN: 0 (non-TLDR types in testing 3/3, Hadi 2026-12-16 12:19; TLDR/lane types 2, uncapped)
 MINT-AHEAD OK (every non-TLDR testing type has >=2 open test instances)
 
 ## TESTING (in star rounds, not graduated)
 
-- ASSET-PLAN v19 stars 0/5 | CLAIMABLE 1, CLAIMED 1
-  - ASSET-PLAN-U3-ravi-R1 CLAIMED
-  - ASSET-PLAN-U4-ravi-R2 CLAIMABLE
+- ASSET-PLAN v19 stars 0/5 | BLOCKED 1, CLAIMABLE 2, SUBMITTED 1
+  - ASSET-PLAN-U3-noema-R1 CLAIMABLE
+  - ASSET-PLAN-U3-ravi-R1 SUBMITTED
+  - ASSET-PLAN-U4-noema-R2 CLAIMABLE
 - OPS-LANE-RESPOND v9 stars 0/5 | no instances
 - OPS-LANE-TLDR v11 stars 0/5 | no instances
-- PDF-ASSEMBLE v11 stars 4/5 | CLAIMABLE 1, DONE 8, SUBMITTED 1
+- PDF-ASSEMBLE v11 stars 4/5 | CLAIMABLE 1, CLAIMED 1, DONE 8
   - PDF-ASSEMBLE-U8-noema-R5 CLAIMABLE
-  - PDF-ASSEMBLE-U8-ravi-R5 SUBMITTED
-- PDF-LEGIBILITY v9 stars 0/5 | CLAIMABLE 2, DONE 1, SUBMITTED 1
+  - PDF-ASSEMBLE-U8-ravi-R5 CLAIMED
+- PDF-LEGIBILITY v9 stars 0/5 | CLAIMABLE 3, DONE 2, SUBMITTED 1
   - PDF-LEGIBILITY-U10-noema-R1 CLAIMABLE
-  - PDF-LEGIBILITY-U9-noema-R2 CLAIMABLE
-  - PDF-LEGIBILITY-U9-ravi-R2 SUBMITTED
+  - PDF-LEGIBILITY-U12-noema-R4 CLAIMABLE
+  - PDF-LEGIBILITY-U14-noema-R3 CLAIMABLE
+  - PDF-LEGIBILITY-U9-noema-R2 SUBMITTED
 
 ## GRADUATED (production instances minted for this video)
 

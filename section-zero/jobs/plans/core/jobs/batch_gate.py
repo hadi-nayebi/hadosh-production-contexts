@@ -466,7 +466,7 @@ def validate(paths, existing=None, contents=None, existing_contents=None, now=No
             continue
         m = INSTANCE_OUTPUT_RX.search(p) or SUBMIT_RX.search(p)
         if m:
-            inst = f"{m.group(1)}plans/job_instances/{m.group(2)}.md"
+            inst = f"{m.group(1)}plans/job_instances/{m.group(2).removesuffix('.files')}.md"  # queueR272: <id>.files/ is the instance files dir, not instance <id>.files
             if inst not in pathset:
                 errs.append(f"split seal: new instance output/submit without instance file in same manifest: {p} needs {inst}")
     # seal-files: new lane TLDR claiming submitted must carry the instance
@@ -580,6 +580,7 @@ def selftest():
     assert validate([sub], {inst}); ok += 1                          # submit alone refused
     assert validate([inst, out, sub], {inst}, {inst: "---\nlifecycle: SUBMITTED\n---\n", sub: "instance: PDF-SEG-IMAGE-U7S1-ravi-R1\nresult: pages sealed\n"}, {inst: "---\nlifecycle: CLAIMED\nattempts: 0\n---\n"}) == []; ok += 1  # one-seal manifest ok
     assert validate([out], {inst, out}) == []; ok += 1               # existing output correction exempt
+    assert validate([inst, "section-zero/jobs/plans/job_instances/PDF-SEG-IMAGE-U7S1-ravi-R1.files/panel_ids.txt"], {inst}, {inst: "---\nlifecycle: CLAIMABLE\nattempts: 1\n---\n"}, {inst: "---\nlifecycle: BLOCKED\nattempts: 0\n---\n"}) == []; ok += 1  # queueR272 .files dir maps to instance, not <id>.files.md
     assert validate([inst], {inst}, {inst: "---\nlifecycle: CLAIMED\nlifecycle: CLAIMABLE\n---\n"}); ok += 1  # queueR185 dup keys
     assert validate([inst], {inst}, {inst: "---\nlifecycle: CLAIMABLE\nclaimed_by: ''\n---\n"}, {inst: "---\nlifecycle: CLAIMABLE\nattempts: 0\n---\n"}) == []; ok += 1
     assert validate([inst], {inst}); ok += 1                          # no content unproven
@@ -662,7 +663,7 @@ def selftest():
     assert validate([pipe], {pipe}, {pipe: hdr + "\nInstances 355.\n" + hdr + "\n" + hdr}); ok += 1  # 3-header splice refused
     assert validate([pipe], {pipe}, {pipe: "Instances 1: DONE 1.\n"}); ok += 1              # headerless refused
     assert validate([pipe], {pipe}); ok += 1                                                  # no content unproven
-    print(f"batch_gate selftest {ok}/95 PASS"); return 0
+    print(f"batch_gate selftest {ok}/96 PASS"); return 0
 
 def main(argv):
     if "--selftest" in argv: return selftest()

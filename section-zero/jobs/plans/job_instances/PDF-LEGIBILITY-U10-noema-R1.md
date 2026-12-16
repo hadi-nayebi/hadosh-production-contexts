@@ -85,9 +85,8 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U10-noema-R1
 type_version: 9
-lifecycle: BLOCKED
-held_on: 'step 2 deliverable 1 checklist check reads plans/job_instances/PDF-LEGIBILITY-U10-noema-R1.files/panel_ids.txt missing at sync head 7fc1dd9ca659 (only ravi twin .files minted); checklist+render+note
-  sealed, checks 2-4 exit 0, check 1 exit 2; fix at mint: create .files/panel_ids.txt for noema instance or bind check to panel_ids fill, then reactivate --change naming that fix'
+lifecycle: CLAIMABLE
+held_on: ''
 objective: 'LEGIBILITY round 1 test on Unit 10 assembled PDF (PDF-ASSEMBLE-U10-ravi-R4 DONE, 25 panels S1-S6) at v9 (pdf_sha256 fill rename, mint pin-form gate): phone-size legibility checklist bound to
   record pdf_sha; D26 second test slot (r-1053/r-1054, n-2184 view: LEGIBILITY ready today, SCENE/BEAT producerless); ravi side copies these canonical pins exactly; CLAIMABLE for lane pick, no hand run;
   minted queueR271'
@@ -132,11 +131,9 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Forward-1227
-claimed_at: '2026-12-16T17:29:50+00:00'
 done_at: ''
 own_minutes: ''
-attempts: 0
+attempts: 1
 writer: Noema
 reviewer_writer: Ravi
 side: noema
@@ -204,8 +201,21 @@ history:
 - '2026-12-16T17:34:09+00:00 CLAIMED->BLOCKED step 2 deliverable 1 checklist check reads plans/job_instances/PDF-LEGIBILITY-U10-noema-R1.files/panel_ids.txt missing at sync head 7fc1dd9ca659 (only ravi
   twin .files minted); checklist+render+note sealed, checks 2-4 exit 0, check 1 exit 2; fix at mint: create .files/panel_ids.txt for noema instance or bind check to panel_ids fill, then reactivate --change
   naming that fix'
-kill_at: '2026-12-16T17:39:50+00:00'
+- '2026-12-16T17:37:27+00:00 BLOCKED->CLAIMABLE attempt 1: landed missing .files/panel_ids.txt (mint defect queueR271: check reads it, target_files omitted it); worker checklist/render/note already in tree,
+  reseal only'
 held_since: '2026-12-16T17:34:09+00:00'
+attempt_history:
+- id: PDF-LEGIBILITY-U10-noema-R1
+  by: Forward-1227
+  at: '2026-12-16T17:37:27+00:00'
+  verdict: killed/reactivated
+  cause: 'landed missing .files/panel_ids.txt (mint defect queueR271: check reads it, target_files omitted it); worker checklist/render/note already in tree, reseal only'
+changes:
+- 'landed missing .files/panel_ids.txt (mint defect queueR271: check reads it, target_files omitted it); worker checklist/render/note already in tree, reseal only'
+claimed_by: ''
+claimed_at: ''
+kill_at: ''
+chain_strikes: 0
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
