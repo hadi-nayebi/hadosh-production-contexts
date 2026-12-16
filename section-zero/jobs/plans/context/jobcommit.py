@@ -700,14 +700,13 @@ def test_review_claim_flip_gate():
     return ok
 
 def binary_offenders(paths):
-    """BINARY-QUEUE GATE (GATE-BINARY-QUEUE-0643, row 46020): pusher.py
-    silently skips non-UTF8 files at push (data.decode() except
-    UnicodeDecodeError: continue, plan_batch + batch builder), but
-    jobcommit QUEUED counted them -- rows queued png/jpg evidence paths
-    that never land on muse/sz-jobs (false landed claim). Refuse at
-    enqueue instead: any --files entry (directories expanded the way
-    gitq.enqueue expands them, .pyc excluded there) whose bytes are
-    non-UTF8 or contain a NUL byte. Returns [(path, reason)]."""
+    """BINARY-QUEUE GATE (GATE-BINARY-QUEUE-0643, row 46020; BINARY-ROUTE
+    2026-12-16, Noema n-2017): pusher.py now lands queued binary as a
+    base64 blob in the same commit, but only instance outputs may ride
+    that route -- a PNG under job_instances/<id>/ seals with its
+    instance; binary anywhere else still refuses at enqueue (evidence
+    png/jpg paths outside instances never land, false landed claim).
+    Returns [(path, reason)]."""
     out = []
     for p in paths:
         if os.path.isdir(p):
@@ -718,6 +717,8 @@ def binary_offenders(paths):
         for f in cands:
             if not os.path.isfile(f):
                 continue
+            if '/job_instances/' in f.replace(os.sep, '/'):
+                continue   # BINARY-ROUTE: instance output seals with its instance
             data = open(f, 'rb').read()
             try:
                 data.decode('utf-8')
@@ -735,15 +736,16 @@ def refuse_binary(job_id, paths):
     for f, why in bad:
         rel = os.path.relpath(f, L) if f.startswith(os.path.realpath(L)) else f
         print(f'jobcommit: REFUSED {job_id} - binary/non-UTF8 --files entry {rel} ({why}): '
-              'pusher.py silently skips non-UTF8 files at push (decode() except: continue), '
-              'so it would never land on muse/sz-jobs while QUEUED counted it; deliver binary '
-              'evidence via Drive/shared pack and cite its link/hash in a text file, remove it '
-              'from --files, then commit again')
+              'the pusher binary route carries only job_instances/<id>/ outputs (sealed with '
+              'their instance); binary elsewhere never lands on muse/sz-jobs while QUEUED '
+              'counted it; move it under its instance folder, or deliver it via Drive/shared '
+              'pack and cite its link/hash in a text file, then commit again')
     return bool(bad)
 
 def test_binary_queue_gate():
-    """Planted: binary png refused at enqueue (helper + main wiring,
-    exit 29 before any job lookup), UTF-8 text passes the gate."""
+    """Planted: loose binary png refused at enqueue (helper + main wiring,
+    exit 29 before any job lookup), UTF-8 text passes, and a png under
+    job_instances/<id>/ passes (BINARY-ROUTE seals it with its instance)."""
     with tempfile.TemporaryDirectory() as d:
         png = os.path.join(d, 'planted.png')
         open(png, 'wb').write(b'\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\xff\xd8\xff\xe0')
@@ -758,7 +760,12 @@ def test_binary_queue_gate():
         rc_txt = main(['PLANTED-BINARY-TEST', 'planted', '--files', txt])
         print('planted text md via main --files: exit', rc_txt,
               '(want != 29; 1 = no such job, gate passed)')
+        inst = os.path.join(d, 'job_instances', 'PLANTED-1', 'P1.png')
+        os.makedirs(os.path.dirname(inst))
+        open(inst, 'wb').write(b'\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\xff\xd8')
+        print('planted instance png:', 'PASS' if not binary_offenders([inst]) else 'REFUSED-BAD')
         ok = bool(bad) and not good and bool(binary_offenders([d])) \
+            and not binary_offenders([inst]) \
             and rc_bad == 29 and rc_txt != 29
     print('BINARY-QUEUE-GATE-TEST', 'PASS' if ok else 'FAIL')
     return ok

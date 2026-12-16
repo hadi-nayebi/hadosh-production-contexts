@@ -408,14 +408,20 @@ def build_commit(api, parent, tree, rem, job_id, msgs, author, rels, overlay, de
         cur_sha = blob_sha(cur) if cur is not None else rem.get(rp)
         if cur_sha == blob_sha(data): continue
         try: txt = data.decode()
-        except UnicodeDecodeError: continue
+        except UnicodeDecodeError: txt = None   # BINARY-ROUTE: queued binary lands as a base64 blob, never skipped
         # FIX-2136: never GET blobs back for line counts (150 GETs/12 min); local cache or nothing
         old = cur if cur is not None else (open(CACHE + cur_sha, 'rb').read() if cur_sha and os.path.exists(CACHE + cur_sha) else None)
-        a, d = counts(old, data) if old is not None else (txt.count('\n'), 0) if cur_sha is None else (0, 0)
+        a, d = (0, 0) if txt is None else counts(old, data) if old is not None else (txt.count('\n'), 0) if cur_sha is None else (0, 0)
         ta += a; td += d; names.append(os.path.basename(rel)); ledger_files.append([rp, a, d])
         if rel.startswith('context/') and rel.endswith('.md'):
             trailers.append(f'beat-bytes: {os.path.basename(rel)} {len(old or b"")}->{len(data)} +{a} -{d}')
-        items.append({'path': rp, 'mode': '100644', 'type': 'blob', 'content': txt}); changed[rp] = data
+        if txt is None:
+            code, b = api('POST', R + '/git/blobs', {'content': base64.b64encode(data).decode(), 'encoding': 'base64'})
+            if code not in (200, 201): raise Stop(f'binary blob failed {code} {rel}')
+            items.append({'path': rp, 'mode': '100644', 'type': 'blob', 'sha': b['sha']})
+        else:
+            items.append({'path': rp, 'mode': '100644', 'type': 'blob', 'content': txt})
+        changed[rp] = data
     for rel in deletes:
         rp = PRE + rel
         if os.path.exists(L + rel) or (rp not in rem and rp not in overlay): continue
@@ -666,17 +672,17 @@ def plan_batch(groups, sweep, rem):
             if inbox_create_only_offender(rel, rem, data):
                 INBOX_REFUSED.append(rel); continue
             try: txt = data.decode()
-            except UnicodeDecodeError: continue
+            except UnicodeDecodeError: txt = None   # BINARY-ROUTE: items value bytes = binary, land() blobs it
             e['files'].append(rel)
             if rp in seen: continue
             seen.add(rp)
             cur_sha = rem.get(rp)
             old = open(CACHE + cur_sha, 'rb').read() if cur_sha and os.path.exists(CACHE + cur_sha) else None
-            a, d = counts(old, data) if old is not None else ((txt.count('\n'), 0) if cur_sha is None else (0, 0))
+            a, d = (0, 0) if txt is None else counts(old, data) if old is not None else ((txt.count('\n'), 0) if cur_sha is None else (0, 0))
             e['lines_added'] += a; e['lines_removed'] += d; ta += a; td += d
             if rel.startswith('context/') and rel.endswith('.md'):
                 e['beat_bytes'][os.path.basename(rel)] = [len(old or b''), len(data)]
-            items[rp] = txt; size += len(data)
+            items[rp] = txt if txt is not None else data; size += len(data)
         for rel in sorted(g.get('deletes', [])):
             rp = PRE + rel
             if rel in content_rels:
@@ -723,11 +729,21 @@ def batch_message(ledger, ta, td, nfiles, ledger_rel):
 
 def land(api, head, base_tree, items, msg):
     """ONE tree POST + ONE commit POST on head. Returns (commit_sha, tree_sha).
-    items value None = deletion: Trees API entry with sha: null (no content)."""
-    code, t = api('POST', R + '/git/trees', {'base_tree': base_tree, 'tree': [
-        {'path': rp, 'mode': '100644', 'type': 'blob', 'sha': None} if txt is None else
-        {'path': rp, 'mode': '100644', 'type': 'blob', 'content': txt}
-        for rp, txt in sorted(items.items())]})
+    items value None = deletion (sha: null); bytes = binary (BINARY-ROUTE:
+    one base64 blob POST per binary file, tree entry by sha, so a PNG seals
+    in the same commit as its instance); str = text content."""
+    tree_items = []
+    for rp, txt in sorted(items.items()):
+        if txt is None:
+            tree_items.append({'path': rp, 'mode': '100644', 'type': 'blob', 'sha': None})
+        elif isinstance(txt, bytes):
+            code, b = api('POST', R + '/git/blobs',
+                          {'content': base64.b64encode(txt).decode(), 'encoding': 'base64'})
+            if code not in (200, 201): raise Stop(f'binary blob failed {code} {rp}')
+            tree_items.append({'path': rp, 'mode': '100644', 'type': 'blob', 'sha': b['sha']})
+        else:
+            tree_items.append({'path': rp, 'mode': '100644', 'type': 'blob', 'content': txt})
+    code, t = api('POST', R + '/git/trees', {'base_tree': base_tree, 'tree': tree_items})
     if code not in (200, 201): raise Stop(f'tree failed {code} {str(t)[:200]}')
     ts = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
     who = {'name': SWEEP_NAME[0], 'email': SWEEP_NAME[1], 'date': ts}
@@ -916,7 +932,7 @@ def cycle(dry=False):
                     if txt is None:
                         rem.pop(rp, None)   # landed deletion
                         continue
-                    d = txt.encode(); rem[rp] = blob_sha(d); cache_put(d)
+                    d = txt if isinstance(txt, bytes) else txt.encode(); rem[rp] = blob_sha(d); cache_put(d)
                 try:
                     import branchsync; branchsync.mark_pushed(items)
                 except Exception as ex: notes.append(f'base update failed {ex}')
@@ -954,6 +970,33 @@ def cycle(dry=False):
                + (f' | {"; ".join(notes)}' if notes else ''))
     if sha or notes or entries: log_line(summary)
     return summary
+
+
+def selftest_binary_route():
+    """Planted (BINARY-ROUTE, Noema n-2017): land() with a bytes item POSTs
+    one base64 blob and puts its sha in the tree beside text content and a
+    deletion; the old decode-skip would have dropped the PNG silently."""
+    calls = []
+    png = b'\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\xff\xd8'
+    def fake(method, path, body=None):
+        calls.append((method, path, body))
+        if path.endswith('/git/blobs'):
+            assert base64.b64decode(body['content']) == png and body['encoding'] == 'base64'
+            return 201, {'sha': blob_sha(png)}
+        if path.endswith('/git/trees'): return 201, {'sha': 'tree1'}
+        if path.endswith('/git/commits'):
+            return 201, {'sha': 'commit1', 'author': {'name': 'ravi'}, 'committer': {'name': 'ravi'}}
+        return 404, {}
+    items = {'x/P1.png': png, 'x/a.md': 'text\n', 'x/gone.md': None}
+    sha, tsha, _ = land(fake, 'head1', 'base1', items, 'planted')
+    tree = next(b for m, p, b in calls if p.endswith('/git/trees'))['tree']
+    by = {e['path']: e for e in tree}
+    ok = (sha == 'commit1' and by['x/P1.png'].get('sha') == blob_sha(png)
+          and 'content' not in by['x/P1.png'] and by['x/a.md'].get('content') == 'text\n'
+          and by['x/gone.md'].get('sha') is None
+          and sum(1 for m, p, b in calls if p.endswith('/git/blobs')) == 1)
+    print('pusher binary-route selftest', 'PASS' if ok else f'FAIL tree={tree}')
+    return 0 if ok else 1
 
 
 def main(a):
@@ -998,6 +1041,7 @@ def main(a):
     if '--selftest-noema-pull' in a: return selftest_noema_pull()
     if '--selftest-inbox-create-only' in a: return selftest_inbox_create_only()
     if '--selftest-delete' in a: return selftest_delete()
+    if '--selftest-binary' in a: return selftest_binary_route()
     if '--dry-run' in a: print(cycle(dry=True)); return 0
     print(cycle()); return 0
 
