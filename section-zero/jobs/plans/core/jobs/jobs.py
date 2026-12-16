@@ -388,12 +388,29 @@ def next_for(lane, tags=None, top=0, side=None):
     if top: return [c[1:] for c in cands[:top]]
     return cands[0][1:]   # same tuple shape callers expect (deadline, est, id, path, fm, body)
 
+def convention_skill(fm):
+    """(relpath, sha256) of _skills/<TYPE>.skill.md if present, else None.
+    Same body rule as lane_wake.skill_for: contested lines park out, sha of
+    the injected body. Declared `skill:` front matter is lane_wake's STOP
+    gate; this only covers the convention file so a direct jobs.py claim
+    (recovery re-claim after a sync overwrite, Context-0320) pins the same
+    craft instead of clearing the pin lane_wake set."""
+    import hashlib
+    rel = os.path.join("_skills", f"{fm.get('type_id')}.skill.md")
+    path = os.path.join(TYPES, rel)
+    if not os.path.exists(path): return None
+    text = open(path).read()
+    if not text.strip(): return None
+    body = "\n".join(ln for ln in text.splitlines() if "[contested" not in ln.lower()).strip() + "\n"
+    return (os.path.join("plans/job_types", rel), hashlib.sha256(body.encode()).hexdigest())
+
 def claim(iid, by, skill=None):
     p = inst_path(iid); fm, body = read(p)
     if fm.get("lifecycle") != "CLAIMABLE": raise SystemExit(f"{iid} is {fm.get('lifecycle')}, not CLAIMABLE")
     if fm.get("redo_of") and by in (fm.get("not_by") or []): raise SystemExit(f"{iid}: {by} may not redo this (maker/failed worker)")
     # D18: skill_sha pinned at claim (path, sha256) so both sides of a round
-    # provably ran the same craft; no skill -> no stale pin survives.
+    # provably ran the same craft; no skill file -> no stale pin survives.
+    if skill is None: skill = convention_skill(fm)
     if skill: fm["skill_path"], fm["skill_sha"] = skill
     else: fm.pop("skill_path", None); fm.pop("skill_sha", None)
     t = now(); fm["claimed_by"], fm["claimed_at"] = by, iso(t)
@@ -648,6 +665,18 @@ def selftest():
     write(inst_path("S-NOSKILL"), {"instance_id": "S-NOSKILL", "type_id": "T", "lifecycle": "CLAIMABLE",
           "kill_at_minutes": 20, "skill_path": "old", "skill_sha": "old"}, "# b\n")
     fm = claim("S-NOSKILL", "w9"); assert "skill_sha" not in fm and "skill_path" not in fm; ok += 1
+    # TLDR-0335: direct claim (no skill arg) pins the convention skill itself —
+    # recovery re-claim after sync overwrite must not clear lane_wake's pin
+    import hashlib as _h
+    _types = globals()["TYPES"]; _sk = os.path.join(d, "_skills"); os.makedirs(_sk, exist_ok=True)
+    open(os.path.join(_sk, "T2.skill.md"), "w").write("craft line\ndisputed [contested by noema]\n")
+    globals()["TYPES"] = d
+    try:
+        write(inst_path("S-CONV"), {"instance_id": "S-CONV", "type_id": "T2", "lifecycle": "CLAIMABLE",
+              "kill_at_minutes": 20}, "# b\n")
+        fm = claim("S-CONV", "w9")
+        assert fm["skill_sha"] == _h.sha256(b"craft line\n").hexdigest() and fm["skill_path"].endswith("T2.skill.md"); ok += 1
+    finally: globals()["TYPES"] = _types
     shutil.rmtree(d); print(f"selftest PASS {ok}/{ok}")
 
 def quoting_selftest(d, base):

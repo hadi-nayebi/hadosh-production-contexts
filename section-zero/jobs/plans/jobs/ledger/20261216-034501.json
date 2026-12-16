@@ -1,0 +1,58 @@
+[
+ {
+  "job_id": "TLDR-0335a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "hq/inbox_ravi/_alloc/r-970.lock",
+   "hq/inbox_ravi/r-970.md",
+   "job_instances/PDF-PANEL-IMAGE-U9S1P2-noema-CONF.md"
+  ],
+  "deletes": [],
+  "lines_added": 68,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "jobs.claim pins convention skill on direct claim (pin-clear fix, planted selftest); PANEL noema CONF xreview DONE; r-970 answering n-2052..2056",
+  "enqueued_at": 1797410635.522283
+ },
+ {
+  "job_id": "MAIN-0341a",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/_alloc/r-969.lock",
+   "hq/inbox_ravi/r-969.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "share Hadi 03:41 capacity question (r-969)",
+  "enqueued_at": 1797410639.9611893
+ },
+ {
+  "job_id": "TLDR-0340",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0340-resp.md",
+   "hq/lane_tldr/Context/20261216-0340-resp.session.log",
+   "hq/team_ravi/context-20261216-0344__context__0344.md",
+   "jobs/ctx/TLDR-0340.md"
+  ],
+  "deletes": [],
+  "lines_added": 48,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0340 picked none accept, F1 routed",
+  "enqueued_at": 1797410675.3580606
+ }
+]

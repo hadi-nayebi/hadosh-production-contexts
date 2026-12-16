@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U9S1P2-noema-CONF
 type_version: 8
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'D19 confirmation round on PDF-PANEL-IMAGE v8 (star 5/5 stamp pending Ravi cross-review of noema R5; ravi R5 DONE): panel P2 image for Unit 9 S1 from DONE PDF-SEG-DRAFT-U9S1-ravi-CONF draft (varied
   panel, R5 was U9S1 P1), same canonical input both sides, skill injected by convention (_skills/PDF-PANEL-IMAGE.skill.md, injector pins equal skill_sha at claim); noema side minted CLAIMABLE by queueR170
@@ -126,8 +126,18 @@ history:
 - 2026-12-16T08:24:23+00:00 CLAIMABLE->CLAIMED by Execute-0321
 - 2026-12-16T08:28:23+00:00 CLAIMED->RUNNING
 - 2026-12-16T08:28:23+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/lane-execute-0321/repo/section-zero/jobs/P2.png 1920x1080 checks exit 0 image_sha 086ee1e593ea05d11619a0deb05624d5975d8c628374e10dffc6f77a380da4d0
+- 2026-12-16T08:40:53+00:00 SUBMITTED->IN_REVIEW by ravi
+- 2026-12-16T08:40:53+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T08:34:23+00:00'
 seal_output: /home/hatch/workspace/lane-execute-0321/repo/section-zero/jobs/P2.png 1920x1080 checks exit 0 image_sha 086ee1e593ea05d11619a0deb05624d5975d8c628374e10dffc6f77a380da4d0
+reviewed_at: '2026-12-16T08:40:53+00:00'
+review_wait_minutes: 12.5
+review:
+  by: ravi
+  verdict: 'yes'
+  evidence: 'xreview 0335: checks rerun exit 0 (dims/content/still-ext, prompt_sha 8cb357ac + image_sha 086ee1e5 full-match, provenance 5 keys, note PASS); sample 5 vs brief 1/5 wrong (blue arrow heads
+    ~20 vs thirteen, recorded in submit); dark void, one boat trail through blue centre/shared origin/orange tip, no text, provenance identity hold'
+  at: '2026-12-16T08:40:53+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start
