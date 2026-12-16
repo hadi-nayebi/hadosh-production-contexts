@@ -95,7 +95,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U7-noema-R4
 type_version: 16
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'Job 1 round 4 (star 4/5 attempt) on PDF-SEGMENT v16: segment unit-07 locked transcript, new real input per vary-input ruling Hadi 23:28, same canonical input as Ravi side; instance-folder target
   only; Noema side, lane picks CLAIMABLE'
@@ -135,6 +135,7 @@ writer: Noema
 reviewer_writer: Ravi
 history:
 - 2026-12-16T04:36:30+00:00 PLANNED->PENDING minted
+- 2026-12-16T04:40:35+00:00 PENDING->CLAIMABLE inputs ready
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments
