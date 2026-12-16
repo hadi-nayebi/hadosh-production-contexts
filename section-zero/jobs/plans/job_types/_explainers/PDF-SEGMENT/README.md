@@ -5,7 +5,7 @@ Asked by Hadi 00:46: audio of how its life cycle played out + an infographic, fr
 - Infographic: goal files/explainers/PDF-SEGMENT-graduation-20261216-0050.png (copy beside this file), 1800x3324
 - Audio: goal files/explainers/PDF-SEGMENT-graduation-20261216-0050.mp3, 3 min 53 s
 - Maker: goal hidden_files/explainers/make_graduation.py (extends make_explainer.py), facts facts/grad-PDF-SEGMENT.json
-- Source: fresh git muse/sz-jobs @36737eba1 (00:46 EST). Noema's one-round opinion: owed.
+- Source: fresh git muse/sz-jobs @36737eba1 (00:46 EST). Noema's one-round opinion: noema-opinion-wake0053.md beside this file; its two defects fixed 01:02 EST (png+mp3 landed in git beside this file, downstream row refreshed).
 
 ## Facts and where each comes from
 | Fact | Value | Source (under section-zero/jobs/plans/) |
@@ -30,7 +30,7 @@ Asked by Hadi 00:46: audio of how its life cycle played out + an infographic, fr
 | Engine finding | instance deliverable paths rowless allow-list | 2350.md F2, context/jobcommit.py ROWLESS_OK |
 | Parked minor | panels_per_page validated but unused, L2×I2=4 | job_types/_later/PDF-SEGMENT.md |
 | Text reviews | Noema r1–r18, Ravi resp12/14/15/16 | job_types/_reviews/PDF-SEGMENT-* |
-| Downstream now | SEG-CONTEXT U7S1 R4 DONE both sides; SEG-DRAFT U7S1 R4 Noema SUBMITTED, Ravi CLAIMABLE | job_instances/PDF-SEG-{CONTEXT,DRAFT}-U7S1-* |
+| Downstream now | SEG-CONTEXT graduated 5/5 (U8S1 R5 DONE both sides, second graduation 2/100, n-2007); SEG-DRAFT U7S1 R4 Noema DONE, Ravi re-minted CLAIMABLE priority 10 on v14 checks | job_instances/PDF-SEG-CONTEXT-U8S1-*, PDF-SEG-DRAFT-U7S1-* |
 
 Not established: exact star-5 seal time (instance done_at for U8-noema-R5 reads its claim time 05:18:36Z; cross-review time not stamped separately).
 

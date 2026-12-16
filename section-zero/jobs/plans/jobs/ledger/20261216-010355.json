@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "TLDR-0102a",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/OPS-LANE-TLDR.fix.v8.lock",
+   "job_types/_writer/specs_ravi_ops-lane-tldr_tldr0102_fix_v9.json",
+   "job_types/ops/OPS-LANE-TLDR.md"
+  ],
+  "deletes": [],
+  "lines_added": 94,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "OPS-LANE-TLDR v9 picked-none stamps coherence (Noema r7 owner-assessed major)",
+  "enqueued_at": 1797400963.2027059
+ },
+ {
+  "job_id": "TLDR-0102b",
+  "author": "ravi",
+  "files": [
+   "job_types/_explainers/PDF-SEGMENT/README.md"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "explainer README downstream row + opinion defects fixed",
+  "enqueued_at": 1797400997.6581578
+ }
+]
