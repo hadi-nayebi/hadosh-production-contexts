@@ -1,0 +1,12 @@
+session_id: fwd1551-845feca18396
+RUN sync.py head d509635d1971d159d5c4ee6f4424930565552bc6 fetch 12 exit 0
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v11 lanes.noema.yaml Forward builder max_claimed 1 exit 0
+RUN read previous 1545 TLDR + 1545-resp accept exit 0
+DECIDE previous resp present, no missing-response stop; body PREPPED/DISABLED not enabled from inside, fresh v11 types followed
+RUN grep CLAIMABLE side:noema instances exit 0
+RUN lane_wake.py --lane Forward --worker Forward-1551 --side noema --claim exit 6
+SKIP ASSET-PLAN-U4-ravi-R14 side ravi (picker)
+BLOCKED claim-commit failed ASSET-PLAN-U3-noema-R13 jobcommit REFUSED path job_instances/ASSET-PLAN-U3-noema-R13.md; do not work this job
+DECIDE picked none, claim nothing landed, no hand-pick past picker, no bypass-land
+RUN grep local R13 claim fields CLAIMED Forward-1551 claimed_at 2026-12-16T20:56:55+00:00 kill_at 2026-12-16T21:36:55+00:00 skill pin present exit 0
+DECIDE write MINIMAL TLDR queued TLDR-1551, actions route R13 HELD/re-queue, exit-6 code gate, pair close to Forward agent
