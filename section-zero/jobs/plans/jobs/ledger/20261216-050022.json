@@ -1,0 +1,45 @@
+[
+ {
+  "job_id": "TLDR-0457a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U10S3-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U12S2-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U13S1-noema-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U13S2-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U14S2-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U10S2-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U12S1-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U13S1-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U14S1-ravi-PROD.md",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 688,
+  "lines_removed": 29,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "stamp CONTEXT U13S1 noema DONE, mint U12/U14 followons, readiness flips claimable 7",
+  "enqueued_at": 1797415156.139599
+ },
+ {
+  "job_id": "SWEEP-0500",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0456-resp.md",
+   "hq/lane_tldr/TestB/20261216-0455-resp.md",
+   "hq/team_ravi/context-20261216-0458__context__0458.md",
+   "hq/team_ravi/testb-20261216-0458__testb__0458.md"
+  ],
+  "deletes": [],
+  "lines_added": 53,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]

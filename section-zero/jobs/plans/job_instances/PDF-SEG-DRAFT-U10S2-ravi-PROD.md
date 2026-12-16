@@ -104,8 +104,8 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-DRAFT-U10S2-ravi-PROD
 type_version: 14
-lifecycle: HELD
-held_on: PDF-SEG-CONTEXT-U10S2-ravi-PROD-R
+lifecycle: CLAIMABLE
+held_on: ''
 objective: 'PDF-SEG-DRAFT draft unit-10 S2 panels P6,P7,P8,P9,P10 (B090,B090.1,B091,B091.1,B091.2) from PDF-SEG-CONTEXT-U10S2-ravi-PROD-R context pack; production run (Hadi 03:13 D21: graduated type, all
   remaining instances for this video minted; one run, side-chat agent review, no both-sides cross-run); output kept as real draft, not shown to Hadi before Unit 6 stamped'
 source:
@@ -157,8 +157,10 @@ run_kind: production
 history:
 - 2026-12-16T09:53:14+00:00 PLANNED->PENDING minted
 - 2026-12-16T09:53:18+00:00 PENDING->HELD waiting PDF-SEG-CONTEXT-U10S2-ravi-PROD-R
+- 2026-12-16T09:59:10+00:00 HELD->CLAIMABLE inputs ready
 held_since: '2026-12-16T09:53:18+00:00'
 held_count: 1
+kill_at: ''
 ---
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
 ## 1. Start

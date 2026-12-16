@@ -72,8 +72,8 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U13S2-ravi-PROD
 type_version: 12
-lifecycle: HELD
-held_on: PDF-SEG-CONTEXT-U13S1-noema-PROD
+lifecycle: CLAIMED
+held_on: ''
 objective: 'PDF-SEG-CONTEXT context pack unit-13 S2 (beats B103.3 B103.4) from graduated PDF-SEGMENT U13 production output PDF-SEGMENT-U13-ravi-PROD; production run (Hadi 03:13 D21: graduated type, all
   remaining instances for this video minted; one run, side-chat agent review, no both-sides cross-run); output kept as real draft, not shown to Hadi before Unit 6 stamped'
 source:
@@ -101,8 +101,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Production-0459
+claimed_at: '2026-12-16T09:59:52+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -123,8 +123,13 @@ lead_inbox: inbox_ravi
 history:
 - 2026-12-16T09:53:15+00:00 PLANNED->PENDING minted
 - 2026-12-16T09:53:18+00:00 PENDING->HELD waiting PDF-SEG-CONTEXT-U13S1-noema-PROD
+- 2026-12-16T09:59:10+00:00 HELD->CLAIMABLE inputs ready
+- 2026-12-16T09:59:52+00:00 CLAIMABLE->CLAIMED by Production-0459
 held_since: '2026-12-16T09:53:18+00:00'
 held_count: 1
+kill_at: '2026-12-16T10:19:52+00:00'
+skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
+skill_sha: f3229ad058d438069458475f7cd86f74be709f92bc3f9d1b5493740948ad2a51
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
