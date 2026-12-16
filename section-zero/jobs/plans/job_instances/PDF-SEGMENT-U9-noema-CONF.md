@@ -88,17 +88,18 @@ deliverables:
 - kind: hq_note
   path: plans/hq/inbox_noema/PDF-SEGMENT-U9-noema-CONF-submit.md
   check: test -s plans/hq/inbox_noema/PDF-SEGMENT-U9-noema-CONF-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/inbox_noema/PDF-SEGMENT-U9-noema-CONF-submit.md --instance PDF-SEGMENT-U9-noema-CONF
-    --require unit,segments,transcript_sha,result --words result:3 --no-failed --exact-keys && python3 plans/core/jobs/asset_checks.py record-eq plans/hq/inbox_noema/PDF-SEGMENT-U9-noema-CONF-submit.md --equal
-    'unit=unit-09;transcript_sha=c0e021955a241ad5c656ccdcf1f85d74431e20f1'
+    --require unit,segments,transcript_sha,result --words result:3 --no-failed --exact-keys && python3 plans/core/jobs/asset_checks.py record-eq plans/hq/inbox_noema/PDF-SEGMENT-U9-noema-CONF-submit.md
+    --equal 'unit=unit-09;transcript_sha=c0e021955a241ad5c656ccdcf1f85d74431e20f1'
 hadi_verdict: false
 git_schema: {}
 written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U9-noema-CONF
 type_version: 16
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
-objective: 'D19 confirmation round (Hadi 01:27, r-946/r-947): PDF-SEGMENT v16 on unit-09 locked transcript, Noema side MUST run through her own Execute lane pair (side-chat pick -> TLDR -> response -> cross-review), skill plans/job_types/_skills/PDF-SEGMENT.skill.md @a8d231f6 injected and pinned; graduation held until both sides confirm; priority behind PANEL/DRAFT noema rounds'
+objective: 'D19 confirmation round (Hadi 01:27, r-946/r-947): PDF-SEGMENT v16 on unit-09 locked transcript, Noema side MUST run through her own Execute lane pair (side-chat pick -> TLDR -> response -> cross-review),
+  skill plans/job_types/_skills/PDF-SEGMENT.skill.md @a8d231f6 injected and pinned; graduation held until both sides confirm; priority behind PANEL/DRAFT noema rounds'
 source:
 - path: plans/context/compartments/unit-09.json
   sha: 74d4ab0e6416334c05e5bb47d589dd752f766a2c
@@ -123,8 +124,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Execute-0201
+claimed_at: '2026-12-16T07:03:07+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -138,7 +139,11 @@ reviewer_writer: Ravi
 history:
 - 2026-12-16T06:34:00+00:00 PLANNED->PENDING minted wake0128 D19 confirmation, Noema side
 - 2026-12-16T06:34:00+00:00 PENDING->CLAIMABLE inputs ready at pinned shas
+- 2026-12-16T07:03:07+00:00 CLAIMABLE->CLAIMED by Execute-0201
 held_count: 0
+skill_path: plans/job_types/_skills/PDF-SEGMENT.skill.md
+skill_sha: 83728d3c34e1b79c9d171b994ab261cbe596136991a4c1680613fbbcfaa36d4f
+kill_at: '2026-12-16T07:23:07+00:00'
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments
