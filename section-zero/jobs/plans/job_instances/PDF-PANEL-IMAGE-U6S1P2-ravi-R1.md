@@ -76,6 +76,7 @@ deliverables:
 git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U6S1P2-ravi-R1
+side: ravi  # wake2348: side-less HELD pair would be unpickable by sided lanes after fail-closed filter
 type_version: 8
 lifecycle: HELD
 held_on: 'unit-of-five cap (Hadi 22:55): PANEL-IMAGE waits until one of jobs1-3/OPS pair graduates at star5; r-911 supersedes r-910 P2 mint; restored wake2323 after readiness auto-unlock (Context 2320 F2),

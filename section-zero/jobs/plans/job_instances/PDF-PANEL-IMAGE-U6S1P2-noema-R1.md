@@ -76,6 +76,7 @@ deliverables:
 git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U6S1P2-noema-R1
+side: noema  # wake2348: side-less HELD pair would be unpickable by sided lanes after fail-closed filter
 type_version: 8
 lifecycle: HELD
 held_on: 'unit-of-five cap park (Hadi 22:55) + standards video_json fill missing (Context 2320 F1): BLOCKED own-instance blocks Context lane picks (2330 picked none); parked HELD by Ravi-main, reactivate

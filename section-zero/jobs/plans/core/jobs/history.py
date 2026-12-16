@@ -43,6 +43,29 @@ def lane_files(ids):
         if any(p.search(txt) for p in pats): hits.append(f)
     return hits
 
+def history_flags(fm, allfm=None, _lane_cache=None):
+    """(own, type) history split for lane_wake --top (r-913, wake2348): own/redo
+    history is the signal a picker must not miss; type-level history saturates
+    (36/36 sweep), so one HAS HISTORY flag hid the difference. own = this
+    instance reactivated/killed, attempt_history, redo chain, carried reviewer
+    cause. type = other instances of the type (BAD or passed-with-evidence),
+    parked _later file, lane logs naming the type. Peer-only must never read own."""
+    iid, tid = fm["instance_id"], fm.get("type_id")
+    own = bool(fm.get("changes") or fm.get("killed_count") or fm.get("attempt_history")
+               or fm.get("redo_of") or fm.get("reviewer_cause"))
+    if allfm is None: allfm = [ofm for _, ofm, _ in jobs.all_inst()]
+    typ = any(ofm.get("type_id") == tid and ofm["instance_id"] != iid and
+              (ofm.get("lifecycle") in BAD or
+               (ofm.get("lifecycle") in ("DONE", "SUBMITTED", "SEALED") and (ofm.get("review") or {}).get("evidence")))
+              for ofm in allfm)
+    if not typ and tid:
+        if os.path.exists(os.path.join(jobs.TYPES, "_later", f"{tid}.md")): typ = True
+        elif _lane_cache is not None:
+            if tid not in _lane_cache: _lane_cache[tid] = bool(lane_files([tid]))
+            typ = _lane_cache[tid]
+        else: typ = bool(lane_files([tid]))
+    return own, typ
+
 def history_block(fm):
     iid, tid = fm["instance_id"], fm.get("type_id")
     lines, read = [], []
@@ -95,7 +118,7 @@ def selftest():
     d = tempfile.mkdtemp(); jobs.INST = os.path.join(d, "inst"); jobs.TYPES = os.path.join(d, "types")
     global LANE_TLDR; LANE_TLDR = os.path.join(d, "lane"); os.makedirs(os.path.join(LANE_TLDR, "X")); os.makedirs(jobs.INST)
     os.makedirs(os.path.join(jobs.TYPES, "_later"))
-    w = lambda i, fm: jobs.write(jobs.inst_path(i), dict(instance_id=i, type_id="T", **fm), "# b\n")
+    w = lambda i, fm: jobs.write(jobs.inst_path(i), {"instance_id": i, "type_id": "T", **fm}, "# b\n")
     ok = 0
     w("A", {"lifecycle": "CLAIMABLE", "type_id_x": 1}); assert history_block(jobs.read(jobs.inst_path("A"))[0]) == ""; ok += 1     # fresh job: no block
     w("B", {"lifecycle": "REJECTED", "claimed_by": "w1", "review": {"by": "agent", "evidence": "segment ended mid-sentence at B9"}})
@@ -121,7 +144,16 @@ def selftest():
     assert "mid-sentence" in history_block(jobs.read(jobs.inst_path("F"))[0]); ok += 1   # wake2338: string attempt entry, no crash
     w("G", {"lifecycle": "KILLED", "history": "killed: checker timed out"})
     assert "checker timed out" in history_block(jobs.read(jobs.inst_path("F"))[0]); ok += 1  # wake2338: string history is the cause, not its last char
-    print(f"history selftest PASS {ok}/10")
+    # wake2348 r-913 split plants: peer-only is TYPE not OWN; redo is OWN; fresh peer of clean type is neither
+    w("H", {"lifecycle": "CLAIMABLE", "type_id": "T2"}); w("H-PEER", {"lifecycle": "KILLED", "type_id": "T2", "history": "x"})
+    assert history_flags(jobs.read(jobs.inst_path("H"))[0]) == (False, True); ok += 1   # peer-only: TYPE, never OWN
+    w("H-R", {"lifecycle": "CLAIMABLE", "type_id": "T3", "redo_of": "H"})
+    assert history_flags(jobs.read(jobs.inst_path("H-R"))[0])[0] is True; ok += 1       # redo chain: OWN
+    w("H-FRESH", {"lifecycle": "CLAIMABLE", "type_id": "T4"})
+    assert history_flags(jobs.read(jobs.inst_path("H-FRESH"))[0]) == (False, False); ok += 1  # clean type: neither
+    w("H-BOTH", {"lifecycle": "CLAIMABLE", "type_id": "T2", "killed_count": 1, "changes": ["split"]})
+    assert history_flags(jobs.read(jobs.inst_path("H-BOTH"))[0]) == (True, True); ok += 1    # reactivated + peers: both
+    print(f"history selftest PASS {ok}/14")
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["--selftest"]: selftest()

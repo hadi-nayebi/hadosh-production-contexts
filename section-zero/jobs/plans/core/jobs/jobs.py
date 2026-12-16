@@ -103,7 +103,7 @@ def all_inst():
     for p in sorted(glob.glob(os.path.join(INST, "*.md"))):
         try:
             fm, body = read(p)
-        except Exception as e:  # FR2-2038: one hand-edited instance (unquoted ": " in history) crashed readiness for every job
+        except (Exception, SystemExit) as e:  # FR2-2038 + wake2348: read() raises SystemExit (duplicate keys), which Exception missed — one bad instance crashed the picker
             print(f"WARN unreadable instance {p}: {str(e).splitlines()[0] if str(e) else e}", file=sys.stderr); continue
         yield p, fm, body
 
@@ -347,7 +347,7 @@ def next_for(lane, tags=None, top=0, side=None):
     busy = busy_scopes(); cands = []
     for p, fm, body in all_inst():
         if fm.get("lifecycle") != "CLAIMABLE": continue
-        if side and fm.get("side") and fm["side"] != side: continue  # 2340: lane picks only its own side
+        if side and fm.get("side") != side: continue  # 2340 + wake2348: fail closed — a side-less instance is pickable by NEITHER side (was: both, recreating 2340); mint side+priority (r-913)
         names = set(fm.get("side_chats") or []) | {fm.get("default_lane")}
         if not (names & lane_names(lane)): continue
         if tags and not set(tags) <= set(fm.get("filter_tags") or []): continue
@@ -579,6 +579,14 @@ def selftest():
     open(dup_inst, "w").write("---\ninstance_id: DUP\ntarget_paths: [/x]\n"
                               "target_paths: [/]\n---\n")
     ok += expect_fail(read, dup_inst)
+    # wake2348: side filter fail-closed — side-less CLAIMABLE picked by neither side, own side only
+    for iid, sd in (("S-NOSIDE", None), ("S-RAVI", "ravi"), ("S-NOEMA", "noema")):
+        fm = {"instance_id": iid, "type_id": "T", "lifecycle": "CLAIMABLE", "default_lane": "builder", "priority": 1}
+        if sd: fm["side"] = sd
+        write(inst_path(iid), fm, "# b\n")
+    assert [c[2] for c in next_for("builder", top=9, side="ravi") if c[2].startswith("S-")] == ["S-RAVI"]; ok += 1
+    assert [c[2] for c in next_for("builder", top=9, side="noema") if c[2].startswith("S-")] == ["S-NOEMA"]; ok += 1
+    assert "S-NOSIDE" in [c[2] for c in next_for("builder", top=9)]; ok += 1   # no --side: legacy/manual pick unchanged
     shutil.rmtree(d); print(f"selftest PASS {ok}/{ok}")
 
 def quoting_selftest(d, base):

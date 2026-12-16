@@ -55,8 +55,11 @@ def main():
         print("NONE claimable." + (f" Review instead (non-maker): {subs[:5]}" if subs else "")); sys.exit(3)
     _, _, iid, p, fm, body = n
     if a.top:
+        allfm = [fm for _, fm, _ in jobs.all_inst()]; lane_cache = {}
         for c in jobs.next_for(a.lane, a.tags.split(",") if a.tags else None, top=a.top, side=a.side):
-            hb = history.history_block(c[4]); print(f"CANDIDATE {c[2]} ({c[4].get('type_id')}, prio {c[4].get('priority', 50)})" + (" · HAS HISTORY" if hb else ""))
+            own, typ = history.history_flags(c[4], allfm, lane_cache)   # r-913 split: OWN is the signal, TYPE saturates
+            flag = " · OWN HISTORY" + (" + TYPE HISTORY" if typ else "") if own else (" · TYPE HISTORY" if typ else "")
+            print(f"CANDIDATE {c[2]} ({c[4].get('type_id')}, prio {c[4].get('priority', 50)})" + flag)
     if not a.claim: print(f"NEXT {iid} ({fm.get('type_id')}, {fm.get('estimated_minutes')}m)"); sys.exit(0)
     req = fm.get("standards_groups") or fm.get("requires_standards") or []
     vj = std = None
