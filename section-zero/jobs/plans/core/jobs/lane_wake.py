@@ -21,7 +21,7 @@ def main():
     killed = jobs.kill_scan(); unlocked = jobs.readiness()
     mine = [(fm["instance_id"], fm["lifecycle"]) for _, fm, _ in jobs.all_inst()
             if fm.get("lifecycle") in ("CLAIMED", "RUNNING", "BLOCKED") and (fm.get("claimed_by") or "").startswith(a.lane)]
-    print(f"[lane {a.lane}] killed now: {killed or 'none'} · unlocked: {len(unlocked)} · open own: {mine or 'none'}")
+    print(f"[lane {a.lane}] killed now: {killed or 'none'} · unlocked: {len(unlocked)} {unlocked or '[]'} · open own: {mine or 'none'}")  # wake2333 F3: name unlocked ids, cap-HELD audit per wake
     if mine:
         print("FINISH OWN FIRST:", ", ".join(i for i, _ in mine)); sys.exit(0)
     n = jobs.next_for(a.lane, a.tags.split(",") if a.tags else None)
