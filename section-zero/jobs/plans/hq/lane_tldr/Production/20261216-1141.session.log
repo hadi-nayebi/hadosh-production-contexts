@@ -1,0 +1,24 @@
+session_id: prod-1141-d68b90da
+11:41:58 step 1 RUN cd ~/workspace/section-zero/polish && date && ls plans/job_types/ops/OPS-LANE-TLDR.md plans/core/jobs/lane_wake.py && mkdir -p plans/hq/lane_tldr/Production ~/workspace/scratch
+11:41:58 step 1 EXIT 0 stamp 20261216-1141
+11:42:00 step 2 RUN read plans/job_types/ops/OPS-LANE-TLDR.md (v11)
+11:42:00 step 2 EXIT 0 type read
+11:42:00 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+11:42:04 step 3 EXIT 0 head 7ccf0c888 batch 11:41:29
+11:42:10 step 4 RUN read plans/AGENTS.md and plans/job_types/AGENTS.md; ls -t plans/hq/lane_tldr/Production/
+11:42:10 step 4 EXIT 0 previous 1139 has resp
+11:42:20 step 5 RUN cat 20261216-1139.md + head resp; check 1141 free
+11:42:20 step 5 EXIT 0 prev picked none, queue starved F1 [L:mint]; 1141 free
+11:42:30 step 6 DECIDE previous TLDR answered, proceed to claim production
+11:42:44 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1141 --side ravi --run-kind production --claim
+11:42:53 step 7 EXIT 3 lane_wake claim
+11:43:02 step 8 RUN count production instances by side/lifecycle in plans/job_instances
+11:43:02 step 8 EXIT 0 counts printed
+11:43:09 step 9 RUN write TLDR 20261216-1141.md
+11:43:09 step 9 EXIT 0 TLDR written
+11:43:15 step 10 RUN OPS-LANE-TLDR v11 deliverable-1 check on 20261216-1141.md
+11:43:15 step 10 EXIT 2 deliverable-1 check
+11:43:23 step 11 RUN deliverable-1 check via json parse; EXIT 0
+11:43:30 step 12 RUN grep deliverable in plans/core/jobs/*.py (check extraction diagnosis)
+11:43:30 step 12 EXIT 0 found ops_checks/lane_pair_check
+11:43:36 step 13 RUN python3 plans/context/jobcommit.py TLDR-P1141 "Production 1141 picked none queue starved" --files plans/hq/lane_tldr/Production/20261216-1141.md plans/hq/lane_tldr/Production/20261216-1141.session.log --author ravi

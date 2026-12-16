@@ -1,0 +1,108 @@
+[
+ {
+  "job_id": "TLDR-1106a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U14-noema-R3.md",
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 274,
+  "lines_removed": 153,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSEMBLE R3 star3 stamp + 8 production stamps + U11S6 SEG-IMAGE mint + ASSEMBLE U10 R4 v11 mint with score pin + ledger/pipeline",
+  "enqueued_at": 1797438861.312019
+ },
+ {
+  "job_id": "TLDR-1141",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1141-resp.md",
+   "hq/lane_tldr/Context/20261216-1141-resp.session.log",
+   "hq/lane_tldr/Context/20261216-1141.md",
+   "hq/lane_tldr/Context/20261216-1141.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 1141 picked none exit 3"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1141 picked none",
+  "enqueued_at": 1797439356.5114536
+ },
+ {
+  "job_id": "TLDR-1135b",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PDF-ASSEMBLE.review.v11.lock",
+   "job_types/_reviews/PDF-ASSEMBLE-ravi-r12.md"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "PDF-ASSEMBLE v11 review r12: pin plants pass, same-pin mint gate missing",
+  "enqueued_at": 1797439372.1142638
+ },
+ {
+  "job_id": "TLDR-P1141",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1141.md",
+   "hq/lane_tldr/Production/20261216-1141.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1141 picked none queue starved",
+  "enqueued_at": 1797439416.5846236
+ },
+ {
+  "job_id": "SYNC-MERGE-1144",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1145",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1139-resp.md",
+   "hq/team_ravi/context-20261216-1141__context__1141.md",
+   "hq/team_ravi/production-20261216-1142__production__1142.md"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 18 drifted text files"
+ }
+]

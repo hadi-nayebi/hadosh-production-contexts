@@ -89,23 +89,23 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U14-noema-R3
 type_version: 10
-lifecycle: KILLED
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'ASSEMBLE round 3 test on Unit 14, noema side: same canonical input as PDF-ASSEMBLE-U14-ravi-R3 (S1-S4 SEG-IMAGE DONE, segments.json DONE, pdfscore 14 runnable), minted by watchdog1103 answering
   r-1047; score_source pin-at-mint major (r-1047) rides the bump between R3 and R4, this R3 at v10 so the lane does not starve; CLAIMABLE for lane pick, no hand run'
 source:
 - path: plans/job_instances/PDF-SEGMENT-U14-ravi-PROD/segments.json
-  sha: f24a162d158ea988c9c42e3fe2d9ed599eb70c9f26c2fa32f6ba809441552c26
+  sha: 4da04a1ea9751985a0eb45abba3eb5ec891a4a0b
 - path: plans/job_instances/PDF-SEG-IMAGE-U14S1-ravi-PROD/pages.json
-  sha: 924c0a8d401120254f19134bbca115f0a402f17a874775fbb3b3fe81428f39f7
+  sha: a8dea15507a1ec3c69cddde62401521ff15f58ae
 - path: plans/job_instances/PDF-SEG-IMAGE-U14S2-ravi-PROD/pages.json
-  sha: cc45a9de7aeb6ad41a461bc090eed390e033256def5dd1618ce85c320c1e4682
+  sha: 242dbcf730de4cfe31cae85dfe6d8458af0a0b5d
 - path: plans/job_instances/PDF-SEG-IMAGE-U14S3-ravi-PROD/pages.json
-  sha: 5bcb496cf47954df57883b8f67bfb59f5a98a56cdcc8862ca782f1809429c971
+  sha: a1e6eeb836f9eaee1ced05404476cb24aac8210a
 - path: plans/job_instances/PDF-SEG-IMAGE-U14S4-ravi-PROD/pages.json
-  sha: 9c19a1bc17ec8bbca1471a7331c6f6242da3e4c2363fdcef06ba630245f951c3
+  sha: 0d53961dba7ed65083b483af0a63d0934eba91aa
 - path: plans/context/STANDARDS.draft.json
-  sha: 2e94a43691abd42278a06a103fcf1276e626aacb0a5531a04cc98d22bf1617ba
+  sha: 903f9070b37e40fd317949a1bc73db23c023922d
 scope:
   video: section-zero
   unit: unit-14
@@ -139,11 +139,9 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Forward-1112
-claimed_at: '2026-12-16T16:15:07+00:00'
 done_at: ''
 own_minutes: ''
-attempts: 0
+attempts: 1
 writer: Noema
 reviewer_writer: Ravi
 lead_inbox: inbox_noema
@@ -167,15 +165,27 @@ pages_files:
 segments_file: plans/job_instances/PDF-SEGMENT-U14-ravi-PROD/segments.json
 unit_num: 14
 panel_map_file: plans/job_instances/PDF-ASSEMBLE-U14-noema-R3/panel_map.json
-skill_path: plans/job_types/_skills/PDF-ASSEMBLE.skill.md
-skill_sha: 62f65827833bd8e095e4e09fc0c626d4cf5f1fc2eb2d9ae166dfe503254c1556
 history:
 - 2026-12-16T16:10:53+00:00 PLANNED->PENDING minted
 - 2026-12-16T16:11:02+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T16:15:07+00:00 CLAIMABLE->CLAIMED by Forward-1112
 - 2026-12-16T16:36:03+00:00 CLAIMED->KILLED passed kill_at 2026-12-16T16:35:07+00:00 (20 min)
-kill_at: '2026-12-16T16:35:07+00:00'
+- '2026-12-16T16:44:12+00:00 KILLED->CLAIMABLE attempt 1: sealed unit-14.pdf+record+panel_map already in git, checks 6/6 exit 0 verified n-2172 and r-1048 stamp; kill-scan 16:36Z raced the seal flip. Next
+  claim verifies existing seal and re-seals, never reassembles.'
 killed_count: 1
+attempt_history:
+- id: PDF-ASSEMBLE-U14-noema-R3
+  by: Forward-1112
+  at: '2026-12-16T16:44:12+00:00'
+  verdict: killed/reactivated
+  cause: sealed unit-14.pdf+record+panel_map already in git, checks 6/6 exit 0 verified n-2172 and r-1048 stamp; kill-scan 16:36Z raced the seal flip. Next claim verifies existing seal and re-seals, never
+    reassembles.
+changes:
+- sealed unit-14.pdf+record+panel_map already in git, checks 6/6 exit 0 verified n-2172 and r-1048 stamp; kill-scan 16:36Z raced the seal flip. Next claim verifies existing seal and re-seals, never reassembles.
+claimed_by: ''
+claimed_at: ''
+kill_at: ''
+chain_strikes: 0
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start
