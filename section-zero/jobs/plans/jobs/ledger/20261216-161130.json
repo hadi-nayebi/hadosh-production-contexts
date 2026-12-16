@@ -1,0 +1,50 @@
+[
+ {
+  "job_id": "MAIN-1612n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1184.lock",
+   "hq/inbox_ravi/r-1184.md"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 1602 flags to Noema",
+  "enqueued_at": 1797455447.8772652
+ },
+ {
+  "job_id": "CLAIM-Context-1610",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U13-ravi-R5.md"
+  ],
+  "deletes": [],
+  "lines_added": 250,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-LEGIBILITY-U13-ravi-R5 by Context-1610 before work",
+  "enqueued_at": 1797455466.5075657
+ },
+ {
+  "job_id": "SWEEP-1611",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261216-1609__testb__1609.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
