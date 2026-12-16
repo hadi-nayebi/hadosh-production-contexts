@@ -13,7 +13,16 @@ Exit codes: 0 = job claimed/printed, 3 = nothing claimable (lane may review othe
 """
 import os, sys, argparse, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-import jobs, history
+import jobs, history, json as _j
+
+
+def standards_for(fm):
+    """(path, {group: value}) from env / instance fill / the instance's pinned STANDARDS source / video.json.
+    Both shapes: {standards:{...}} and groups-at-top-level (Context 2340 BLOCKED on this, 2026-12-15 23:40)."""
+    pinned = next((x["path"] for x in (fm.get("source") or []) if isinstance(x, dict) and "STANDARDS" in x.get("path", "")), None)
+    vj = os.environ.get("JOBS_VIDEO_JSON") or fm.get("video_json") or pinned or "video.json"
+    doc = _j.load(open(vj))
+    return vj, doc.get("standards") or {k: v for k, v in doc.items() if not k.startswith("_")}
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--lane", required=True); ap.add_argument("--worker", required=True)
@@ -45,13 +54,11 @@ def main():
     if os.path.exists(overlay): print("LANE OVERLAY:\n" + open(overlay).read())
     req = fm.get("standards_groups") or fm.get("requires_standards") or []
     if req:
-        import json as _j
-        vj = os.environ.get("JOBS_VIDEO_JSON") or fm.get("video_json") or "video.json"
-        try: std = _j.load(open(vj)).get("standards", {})
-        except Exception as e: print(f"STANDARDS: cannot read {vj}: {e} — STOP, do not run without them"); sys.exit(4)
+        try: vj, std = standards_for(fm)
+        except Exception as e: print(f"STANDARDS: cannot read: {e} — STOP, do not run without them"); sys.exit(4)
         miss = [k for k in req if k not in std]
         if miss: print(f"STANDARDS MISSING in {vj}: {miss} — STOP, held_on standards"); sys.exit(4)
-        print("PROJECT STANDARDS — defined for this project; apply them where relevant:")
+        print(f"PROJECT STANDARDS from {vj} — defined for this project; apply them where relevant:")
         for k in req: print(f"--- video · {k} ---\n" + _j.dumps(std[k], indent=1, ensure_ascii=False))
         # Unit (and rare beat) standards are APPENDED, never replace the video's (Hadi 2026-12-15 02:07).
         import re as _re

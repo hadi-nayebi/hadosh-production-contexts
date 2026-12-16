@@ -1,0 +1,18 @@
+[
+ {
+  "job_id": "LANE-2347",
+  "author": "ravi",
+  "files": [
+   "core/jobs/lane_wake.py"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 2340 BLOCKED fix: lane_wake standards injection reads the instance pinned STANDARDS source, both shapes (selftest 8/8)",
+  "enqueued_at": 1797396254.5154142
+ }
+]
