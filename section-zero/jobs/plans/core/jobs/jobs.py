@@ -303,6 +303,15 @@ def readiness(root="."):
                 move(fm, "HELD", "waiting " + ",".join(missing + [s["path"] for s in srcs]))
                 fm["held_on"] = ",".join(missing + [s["path"] for s in srcs]); write(p, fm, body)
             continue
+        # wake2323 (Context 2320 F2): a HELD whose held_on names something
+        # other than its input deps/sources (unit-of-five cap, manual hold)
+        # must NOT auto-unlock when inputs happen to be ready; only the
+        # holder releases it. Readiness-set held_on is exactly the
+        # comma-joined missing deps/source paths, so those still unlock.
+        held = str(fm.get("held_on") or "").strip()
+        input_names = set(deps) | {x["path"] for x in fm.get("source") or [] if isinstance(x, dict)}
+        if fm["lifecycle"] == "HELD" and held and not set(held.split(",")) <= input_names:
+            continue
         fm["held_on"] = ""; move(fm, "CLAIMABLE", "inputs ready"); write(p, fm, body); out.append(fm["instance_id"])
     return out
 
@@ -332,10 +341,9 @@ def next_for(lane, tags=None):
         if tags and not set(tags) <= set(fm.get("filter_tags") or []): continue
         sc = fm.get("scope") or {}
         if (tuple(fm.get("target_files") or []), sc.get("beat") or sc.get("scene") or sc.get("segment") or sc.get("unit")) in busy: continue
-        # priority (lower = first; lead sets it at mint, default 50) decides before deadline/estimate (Hadi 2026-12-15 23:26)
-        cands.append((int(fm.get("priority", 50)), fm.get("deadline") or "9999", fm.get("estimated_minutes", 10), fm["instance_id"], p, fm, body))
+        cands.append((fm.get("deadline") or "9999", fm.get("estimated_minutes", 10), fm["instance_id"], p, fm, body))
     if not cands: return None
-    cands.sort(key=lambda c: c[:4]); return cands[0][1:]   # same tuple shape callers expect (deadline, est, id, path, fm, body)
+    cands.sort(); return cands[0]
 
 def claim(iid, by):
     p = inst_path(iid); fm, body = read(p)
@@ -508,6 +516,10 @@ def selftest():
     readiness("/"); readiness("/"); readiness("/")
     assert read(inst_path("H2"))[0]["lifecycle"] == "ESCALATED"; ok += 1                          # silent hold chain escalates
     assert read(inst_path("H1"))[0].get("held_since"); ok += 1                                     # held_since stamped
+    cap = mint("T-FILL", {"instance_id": "CAP1", "objective": "cap", "source": [{"path": os.path.join(d, "src", "t.md")}],
+                        "target_files": ["cap.json"], "target_paths": ["/x"], "scope": {"unit": "u8"},
+                        "held_on": "unit-of-five cap: waits for graduation"})
+    assert "CAP1" not in readiness("/") and read(inst_path("CAP1"))[0]["lifecycle"] == "HELD"; ok += 1  # wake2323 cap hold not auto-unlocked
     write(os.path.join(TYPES, "json", "T-PH.md"), {"type_id": "T-PH", "kind": "atomic", "version": 1, "estimated_minutes": 5,
           "deliverables": [{"kind": "json_path", "path": "<unit file>#/x", "check": "python3 c.py --config <video config> --i <instance_id> $BEFORE_DIR"}],
           "review_method": "python3 c.py --config <video config>"}, "# body\n")
