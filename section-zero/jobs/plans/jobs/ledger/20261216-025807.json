@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "MAIN-0257a",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/_alloc/r-963.lock",
+   "hq/inbox_ravi/r-963.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "share Hadi 02:57 unbroken-system definition r-963",
+  "enqueued_at": 1797407872.709549
+ },
+ {
+  "job_id": "SWEEP-0258",
+  "author": "ravi",
+  "files": [
+   "hq/RAVI_MISTAKES.md"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
