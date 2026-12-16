@@ -1,0 +1,61 @@
+{
+  "segment": "S6",
+  "panel_ids": [
+    "P13",
+    "P14"
+  ],
+  "panel_count": 2,
+  "panel_images": [
+    {
+      "panel_id": "P13",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U12S6P13-ravi-PROD/P13.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U12S6P13-ravi-PROD/P13.provenance.txt",
+      "prompt_sha": "25396de6fc467a4974f57f46721f957aeef4fd43e65f04cd169eacaffb3ad53b",
+      "image_sha": "7464c7862bf22a3ff061fb27e1d2a15c0a3edee3e475e9bccbd334fe816f3d88"
+    },
+    {
+      "panel_id": "P14",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U12S6P14-ravi-PROD/P14.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U12S6P14-ravi-PROD/P14.provenance.txt",
+      "prompt_sha": "fedc2d92162696828ce07bca57a1f0e6288c3533dd4a6ea31bfa7fa8a560331c",
+      "image_sha": "30cd494f8f3a190243b191ba6daa88e12103655ddb002c9bc9646349dd433af5"
+    }
+  ],
+  "silent_panel_ids": [],
+  "pages": [
+    {
+      "panel_ids": [
+        "P13",
+        "P14"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P13",
+          "lettering": "**Translations** helped set the first ones."
+        },
+        {
+          "panel_id": "P13",
+          "lettering": "But there are only so many translations, and there are a lot of knobs. We need **far more equations**."
+        },
+        {
+          "panel_id": "P14",
+          "lettering": "Luckily, there's one kind we have **plenty** of, and it's **simple**."
+        },
+        {
+          "panel_id": "P14",
+          "lettering": "**Hide the next word**, and **guess it**."
+        }
+      ],
+      "axis_labels": [
+        {
+          "panel_id": "P13",
+          "labels": []
+        },
+        {
+          "panel_id": "P14",
+          "labels": []
+        }
+      ]
+    }
+  ]
+}
