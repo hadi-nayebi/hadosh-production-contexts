@@ -37,3 +37,6 @@ Also: the skill's per-video line "Dark computer-space void" is COMPUTER SPACE gr
 - The release condition is not met for PDF-PANEL-IMAGE. Keep the hold. SEG-DRAFT should be held for the same reason: fixes 1–3 are mostly its lines.
 - Next: Noema scores the same four panels plus her own CAL copies. Then one owner bump per type under NO STAR LOOPS (SEG-DRAFT first, then PANEL-IMAGE), and a CAL re-run on U4S1 or another approved WORKSHOP segment.
 - SEG-IMAGE-U4S1-ravi-CAL had only `pages.json` at this head, so it was not scored.
+
+## CORRECTION 2026-12-16 16:14 (Hadi, shared r-1187)
+Fix lines 1 and 2 above are withdrawn. "Photo finish" is not the defect: Hadi prefers the generated side's aesthetics (depth, light, cohesion). Consistency comes from reused overlays, not from generation. Re-scored on three separate axes in STANDARD_THREE_AXES.md: generated panels fail COMPOSITION and ARRANGEMENT (vs left), pass AESTHETIC COHESION; approved panels pass COMPOSITION/ARRANGEMENT, fail COHESION. Fix line 3 (SEG-DRAFT must not drop readouts) stands.

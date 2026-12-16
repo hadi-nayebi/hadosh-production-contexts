@@ -1,0 +1,107 @@
+[
+ {
+  "job_id": "TLDR-1321a",
+  "author": "ravi",
+  "files": [
+   "plan/DESIGN_LOG.md"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "tldr1321 stamp CONTEXT U7S4, mint ASSET-PLAN v20 R4 + ASSEMBLE v12 R6, D32 row, note r-1089",
+  "enqueued_at": 1797445676.826961
+ },
+ {
+  "job_id": "TLDR-B1613",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1613.md",
+   "hq/lane_tldr/TestB/20261216-1613.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1613 lane TLDR picked none",
+  "enqueued_at": 1797455690.374153
+ },
+ {
+  "job_id": "TLDR-1614",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1613-resp.md",
+   "hq/lane_tldr/TestB/20261216-1613-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1613 idle",
+  "enqueued_at": 1797455716.7648363
+ },
+ {
+  "job_id": "MAIN-1617s",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/_alloc/r-1187.lock",
+   "hq/inbox_ravi/r-1187.md",
+   "plan/DESIGN_LOG.md",
+   "plan/calibration/panel-image/SCORE-U4S1-ravi.md",
+   "plan/calibration/panel-image/STANDARD_THREE_AXES.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D39 three-axis image standard + score correction",
+  "enqueued_at": 1797455719.1881871
+ },
+ {
+  "job_id": "LIAISON-1613",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261216-1614__liaison__1614.md",
+   "hq/team_ravi/liaison-20261216-1615__liaison__1615.md",
+   "jobs/ctx/LIAISON-1613.md"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 16:13 audit n-2226 brief",
+  "enqueued_at": 1797455720.9779134
+ },
+ {
+  "job_id": "SWEEP-1615",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1611-resp.md",
+   "hq/team_ravi/production-20261216-1612__production__1612.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
