@@ -1,0 +1,10 @@
+session_id: reviews1758-4e5926a1fd9b
+RUN sync.py exit 0 head a60c928988a2412876150354a231f8c4fd9dfe93 fetch 31 fetch_gate exit 0 syncset verified
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 lanes.noema.yaml Reviews=reviewer exit 0
+RUN ls plans/hq/lane_tldr/Reviews exit 0 only 1728+1738+1748 pairs, no resp for any
+DECIDE 1728 resp missing more than one wake -> MINIMAL claim nothing per v11 do_not_pick_when
+RUN lane_wake --lane Reviews --worker Reviews-1758 --side noema --top 10 (no --claim) exit 0 NEXT ASSET-ADOPT-U1T-noema-R3
+RUN file scan CLAIMABLE side:noema exit 0 count 3 all ASSET-ADOPT; storyboard-v4 in remote tree, absent locally (pdf excluded from diff sync)
+BLOCKED paired resp missing 1728/1738/1748; backlog 3 waiting behind the block
+SKIP claim/mint/side:ravi/own-production review
+RUN deliverable checks v11 (see TLDR checks line)
