@@ -1,0 +1,28 @@
+session_id: prod-worker-20261216-0549-ec4f334e
+05:49:22 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+05:49:23 step 1 EXIT 0 aa61ccc32 batch 05:48:54: 2 jobs
+05:49:28 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0549 --side ravi --run-kind production --claim
+05:49:33 step 2 EXIT 0 CLAIMED PDF-SEG-CONTEXT-U13S8-ravi-PROD unlocked 4
+05:49:41 step 3 RUN read history files + instance front matter
+05:49:41 step 3 EXIT 0 history+instance read, claimed_by Production-0549
+05:49:49 step 4 RUN read U13 segments S7-S9, U13S7 pack, transcript B104
+05:49:49 step 4 EXIT 0 S8=B104.6 P17 no consolidations; S7 pack shape read
+05:49:59 step 5 RUN verify pinned blobs at e08b4ed0fa551d7cecf6e16c8026a5367bd9dedc in repo
+05:49:59 step 5 EXIT 0 all 3 pinned blobs match at e08b4ed0; DRAFT-U13S8 not minted
+05:50:05 step 6 RUN cat plans/hq/inbox_ravi/PDF-SEG-CONTEXT-U13S7-ravi-PROD-submit.md
+05:50:05 step 6 EXIT 0 submit note shape read
+05:50:05 DECIDE write S8 pack mirroring accepted S7 shape; cite e08b4ed0 verified step 5; narration/visual verbatim, no added spatial/causal words
+05:50:27 step 7 RUN write context_pack.md + submit note (11 cited claim lines)
+05:50:27 step 7 EXIT 0 files written
+05:50:36 step 8 RUN python3 plans/core/jobs/pdf_checks.py context plans/job_instances/PDF-SEG-CONTEXT-U13S8-ravi-PROD/context_pack.md --unit unit-13 --segment S8 --segment-index 8 --prev-segment S7 --standards-ids "T1..V37" --root . && purpose-count=1
+05:50:36 step 8 EXIT 0 PASS CONTEXT_CHECK_OK
+05:50:40 step 9 RUN python3 plans/core/jobs/container_checks.py note plans/hq/inbox_ravi/PDF-SEG-CONTEXT-U13S8-ravi-PROD-submit.md --instance PDF-SEG-CONTEXT-U13S8-ravi-PROD --keys result
+05:50:40 step 9 EXIT 0 note: PASS
+05:50:46 step 10 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U13S8-ravi-PROD --output plans/job_instances/PDF-SEG-CONTEXT-U13S8-ravi-PROD/context_pack.md
+05:50:46 step 10 EXIT 0 SUBMITTED claimed_by Production-0549 own 1.2
+05:51:05 step 11 RUN write plans/hq/lane_tldr/Production/20261216-0549.md
+05:51:05 step 11 EXIT 0 TLDR written
+05:51:05 step 12 RUN grep bound lines TLDR + lifecycle instance
+05:51:05 step 12 EXIT 0 bound lines + SUBMITTED verified
+05:51:12 step 13 RUN python3 plans/context/jobcommit.py TLDR-P0549 "Production 0549 PDF-SEG-CONTEXT-U13S8-ravi-PROD context pack submitted" --files plans/job_instances/PDF-SEG-CONTEXT-U13S8-ravi-PROD.md plans/job_instances/PDF-SEG-CONTEXT-U13S8-ravi-PROD/context_pack.md plans/hq/inbox_ravi/PDF-SEG-CONTEXT-U13S8-ravi-PROD-submit.md plans/hq/lane_tldr/Production/20261216-0549.md plans/hq/lane_tldr/Production/20261216-0549.session.log --author ravi
+05:51:13 step 13 EXIT 0 QUEUED TLDR-P0549 5 files depth 2

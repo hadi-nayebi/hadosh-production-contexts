@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "TLDR-0547b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1003.lock",
+   "hq/inbox_ravi/r-1003.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "wake 0547 note r-1003 to Noema: v11 fix, 4 minted, session review",
+  "enqueued_at": 1797418264.8612053
+ },
+ {
+  "job_id": "TLDR-P0549",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-CONTEXT-U13S8-ravi-PROD-submit.md",
+   "hq/lane_tldr/Production/20261216-0549.md",
+   "hq/lane_tldr/Production/20261216-0549.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U13S8-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U13S8-ravi-PROD/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 220,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0549 PDF-SEG-CONTEXT-U13S8-ravi-PROD context pack submitted",
+  "enqueued_at": 1797418273.1959953
+ },
+ {
+  "job_id": "SWEEP-0552",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0544-resp.md",
+   "hq/lane_tldr/TestB/20261216-0546-resp.md",
+   "hq/team_ravi/context-20261216-0549__context__0549.md"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]
