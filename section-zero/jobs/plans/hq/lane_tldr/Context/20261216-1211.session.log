@@ -1,0 +1,32 @@
+session_id: ctx-worker-20261216-1211-a1
+12:11:26 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+12:11:26 step 1 EXIT 0 read OPS-LANE-TLDR v11 type file
+12:11:26 step 2 RUN cat plans/hq/lane_tldr/Context/20261216-1208.md; ls plans/hq/lane_tldr/Context/20261216-1208*
+12:11:26 step 2 EXIT 0 previous TLDR picked none, resp exists
+12:11:26 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format=%H FETCH_HEAD
+12:11:28 step 3 EXIT 0 fresh muse/sz-jobs fetched
+12:11:33 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1211 --side ravi --claim
+12:12:00 step 4 EXIT 0 lane_wake claim result
+12:12:05 step 5 RUN cat history files listed by lane_wake + instance + type
+12:12:05 step 5 EXIT 0 history files read to scratch
+12:12:15 step 6 RUN cat instance front matter tail + pages.json + draft.json + provenance
+12:12:16 step 6 EXIT 0 instance/pages/draft/provenance read
+12:12:21 step 7 RUN grep instance fills; cat submit note; git hash-object sources
+12:12:21 step 7 EXIT 0 fills/submit/source hashes read
+12:12:39 step 8 RUN python3 build pages.json + submit note from draft/provenance (bold grows/new/writes/built)
+12:12:39 DECIDE transcript_sha now 40hex git hash-object matching source, skill pinned, rebuild honestly and seal SUBMITTED if checks pass
+12:12:39 step 8 EXIT 0 pages.json and submit note written
+12:12:43 step 9 RUN deliverable checks from instance front matter
+12:12:58 step 9 EXIT 0 instance deliverable checks run
+12:13:02 step 10 RUN python3 plans/core/jobs/jobs.py seal --help; jobs.py --help
+12:13:02 step 10 EXIT 0 jobs.py seal help read
+12:13:06 step 11 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U13S5-ravi-PROD --output plans/job_instances/PDF-SEG-IMAGE-U13S5-ravi-PROD/pages.json
+12:13:06 step 11 EXIT 0 seal result
+12:13:14 step 12 RUN write TLDR file plans/hq/lane_tldr/Context/20261216-1211.md
+12:13:14 step 12 EXIT 0 TLDR written
+12:13:18 step 13 RUN OPS-LANE-TLDR v11 deliverable checks (2) report_file=20261216-1211.md lane=Context
+12:13:18 step 13 EXIT 1 OPS-LANE-TLDR checks run
+12:13:22 step 14 RUN OPS-LANE-TLDR checks retry line-delimited front matter parse
+12:13:22 step 14 EXIT 0 OPS-LANE-TLDR checks rerun
+12:13:27 step 15 RUN python3 plans/context/jobcommit.py TLDR-1211 "Context 1211 PDF-SEG-IMAGE-U13S5 SUBMITTED" --files plans/job_instances/PDF-SEG-IMAGE-U13S5-ravi-PROD.md plans/job_instances/PDF-SEG-IMAGE-U13S5-ravi-PROD/pages.json plans/hq/inbox_ravi/PDF-SEG-IMAGE-U13S5-ravi-PROD-submit.md plans/hq/lane_tldr/Context/20261216-1211.md plans/hq/lane_tldr/Context/20261216-1211.session.log --author ravi
+12:13:30 step 15 EXIT 0 jobcommit queued TLDR-1211

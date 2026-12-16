@@ -1,0 +1,73 @@
+[
+ {
+  "job_id": "TLDR-1106a",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 583,
+  "lines_removed": 637,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSEMBLE R3 star3 stamp + 8 production stamps + U11S6 SEG-IMAGE mint + ASSEMBLE U10 R4 v11 mint with score pin + ledger/pipeline",
+  "enqueued_at": 1797438861.312019
+ },
+ {
+  "job_id": "TLDR-1213",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1210-resp.md",
+   "hq/lane_tldr/TestB/20261216-1210-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 1210 U13 pages",
+  "enqueued_at": 1797441182.721687
+ },
+ {
+  "job_id": "TLDR-1202d",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1052.lock",
+   "hq/inbox_ravi/r-1052.md",
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star ledger hash-format normalization (ASSEMBLE 4/5, 29 stars) + r-1052 to Noema",
+  "enqueued_at": 1797441203.2526228
+ },
+ {
+  "job_id": "TLDR-1211",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1211.md",
+   "hq/lane_tldr/Context/20261216-1211.session.log",
+   "job_instances/PDF-SEG-IMAGE-U13S5-ravi-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 53,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 1211 PDF-SEG-IMAGE-U13S5 SUBMITTED",
+  "enqueued_at": 1797441210.559183
+ }
+]
