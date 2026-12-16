@@ -347,6 +347,33 @@ def mint(tid, fill):
                     if v == _hl253.sha1(data).hexdigest():
                         blob = _hl253.sha1(b"blob %d\0" % len(data) + data).hexdigest()
                         raise SystemExit(f"mint {tid}: {k}={v} is plain sha1 of {sib} — checks compare git blob form {blob}; refill with the blob sha (queueR253)")
+    # r12-1 (PDF-ASSEMBLE v11): score pin was lead procedure only — a mint
+    # could carry an empty/mismatched pin, or the second round side could
+    # pin a fresh ambient pdfscore and self-bind, returning R1-R3 page-1
+    # divergence. Refuse at mint: sha must hash the JSON, JSON unit must
+    # equal unit_num, and a same type+unit+round instance already minted
+    # pins the round — a differing pin refuses, copy it exactly.
+    for src in (fill, fill.get("resolve") or {}):
+        _sj, _ss = src.get("score_source_json"), src.get("score_source_sha256")
+        if _sj is None and _ss is None: continue
+        if not str(_sj or "").strip() or not str(_ss or "").strip():
+            raise SystemExit(f"mint {tid}: score_source pin empty (json/sha256) — pin the lead pdfscore JSON at mint (r12-1)")
+        import hashlib as _hpin
+        if _hpin.sha256(str(_sj).encode()).hexdigest() != str(_ss).strip():
+            raise SystemExit(f"mint {tid}: score_source_sha256 does not hash score_source_json — refill both from the same pin (r12-1)")
+        try: _pin = json.loads(str(_sj))
+        except Exception: raise SystemExit(f"mint {tid}: score_source_json is not JSON (r12-1)")
+        _un = src.get("unit_num", fill.get("unit_num"))
+        if _un is not None and _pin.get("unit") != _un:
+            raise SystemExit(f"mint {tid}: score_source_json unit {_pin.get('unit')!r} != unit_num {_un!r} — wrong-unit pin (r12-1)")
+        _iid = str(fill.get("instance_id") or ""); _rm = re.search(r"-R(\d+)$", _iid)
+        if _rm and _un is not None and os.path.isdir(INST):
+            for _p, _fm, _b in all_inst():
+                if _fm.get("instance_id") == _iid or _fm.get("type_id") != tid: continue
+                if _fm.get("unit_num") != _un: continue
+                _om = re.search(r"-R(\d+)$", str(_fm.get("instance_id") or ""))
+                if _om and _om.group(1) == _rm.group(1) and _fm.get("score_source_sha256") and _fm["score_source_sha256"] != str(_ss).strip():
+                    raise SystemExit(f"mint {tid}: score pin differs from same-round {_fm['instance_id']} pin — both sides copy the round pin exactly, never re-run pdfscore (r12-1)")
     if tfm.get("subgroup", "").startswith("containers") is False and tfm.get("kind") == "atomic" and not (fill.get("target_paths") or fill.get("may_create_paths")) and any(f.endswith(".json") for f in fill["target_files"]):
         raise SystemExit(f"mint {tid}: JSON target without target_paths/may_create_paths")
     fm = dict(tfm)
@@ -704,6 +731,17 @@ def selftest():
     ok += expect_fail(mint, "T-DECL", dict(_decl, instance_id="DECLEMPTY", panel_ids='["P1"]', lead_inbox=""))  # empty refused
     ok += expect_fail(mint, "T-DECL", dict(_decl, instance_id="DECLNOSIDE", panel_ids='["P1"]', lead_inbox="inbox_noema", run_kind="production"))  # run_kind w/o side refused
     assert mint("T-DECL", dict(_decl, instance_id="DECLOK", panel_ids='["P1"]', lead_inbox="inbox_noema", run_kind="production", side="noema")) == "DECLOK"; ok += 1  # complete fill mints
+    import hashlib as _hpin2
+    _pinj = '{"unit": 10, "score": 75.8}'; _pins = _hpin2.sha256(_pinj.encode()).hexdigest()
+    _pinbase = dict(_decl, panel_ids='["P1"]', lead_inbox="inbox_noema", unit_num=10)
+    ok += expect_fail(mint, "T-DECL", dict(_pinbase, instance_id="PINEMPTY-R4", score_source_json="", score_source_sha256=_pins))  # r12-1 empty pin refused
+    ok += expect_fail(mint, "T-DECL", dict(_pinbase, instance_id="PINBADHASH-R4", score_source_json=_pinj, score_source_sha256="0"*64))  # r12-1 sha-not-hashing refused
+    _wrongj = '{"unit": 11, "score": 75.8}'
+    ok += expect_fail(mint, "T-DECL", dict(_pinbase, instance_id="PINWRONGUNIT-R4", score_source_json=_wrongj, score_source_sha256=_hpin2.sha256(_wrongj.encode()).hexdigest()))  # r12-1 wrong-unit refused
+    assert mint("T-DECL", dict(_pinbase, instance_id="PINOK-ravi-R4", score_source_json=_pinj, score_source_sha256=_pins)) == "PINOK-ravi-R4"; ok += 1  # honest pin mints
+    _ambj = '{"unit": 10, "score": 99.0}'
+    ok += expect_fail(mint, "T-DECL", dict(_pinbase, instance_id="PINOK-noema-R4", score_source_json=_ambj, score_source_sha256=_hpin2.sha256(_ambj.encode()).hexdigest()))  # r12-1 same-round ambient pin refused
+    assert mint("T-DECL", dict(_pinbase, instance_id="PINOK-noema-R5", score_source_json=_ambj, score_source_sha256=_hpin2.sha256(_ambj.encode()).hexdigest())) == "PINOK-noema-R5"; ok += 1  # new round may re-pin
     a = mint("T-FILL", {"instance_id": "A", "objective": "fill", "source": [{"path": os.path.join(d, "src", "t.md")}],
                         "target_files": ["u.json"], "target_paths": ["/beats/*/text"], "scope": {"unit": "u1", "beat": "B1"}})
     b = mint("T-FILL", {"instance_id": "B", "objective": "fill", "source": [{"path": os.path.join(d, "src", "t.md")}],
