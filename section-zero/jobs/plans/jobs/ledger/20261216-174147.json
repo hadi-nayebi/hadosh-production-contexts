@@ -1,0 +1,59 @@
+[
+ {
+  "job_id": "TLDR-1738",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1738.md",
+   "hq/lane_tldr/Context/20261216-1738.session.log",
+   "hq/lane_tldr/TestB/20261216-1737-resp.md",
+   "hq/lane_tldr/TestB/20261216-1737-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 48,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: picked-none-exit3"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1737 idle",
+  "enqueued_at": 1797460818.498657
+ },
+ {
+  "job_id": "TLDR-B1737",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1737.md",
+   "hq/lane_tldr/TestB/20261216-1737.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1737 lane TLDR picked none exit4",
+  "enqueued_at": 1797460825.3400407
+ },
+ {
+  "job_id": "TLDR-1740a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/plan_check.py",
+   "hq/inbox_ravi/_alloc/r-1238.lock",
+   "hq/inbox_ravi/r-1238.md",
+   "job_types/_claims/locks/ASSET-PLAN.fix.v21.lock"
+  ],
+  "deletes": [],
+  "lines_added": 142,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSET-PLAN r19 checker fix 170/170 + D48 + answer n-2248/2249/2250 r-1238",
+  "enqueued_at": 1797460876.6329296
+ }
+]

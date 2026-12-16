@@ -40,8 +40,12 @@ unique asset (medium+role unique, occurrence refused), cite is the list of
 every occurrence cite, and the header carries panels_walked (every panel
 in bounds exactly once) + empty_panels [{panel, reason}] with reason in
 {score-page, appendix, repeat, blank}; a non-empty panel no row cites and
-an empty panel a row cites both refuse. Default occurrence shape keeps
-v19-and-earlier instances checkable verbatim.
+an empty panel a row cites both refuse. A repeat entry additionally
+carries repeats naming the original panel a row cites (r19: repeat bound
+to nothing); a role slug encoding panel location (hero-p1-1) refuses,
+flag_reason background-once binds to exactly one cite, and reuse binds
+the registry role as the canonical slug exactly, never case-folded (r19).
+Default occurrence shape keeps v19-and-earlier instances checkable verbatim.
 Exit: 0 ok · 3 refused (printed) · 2 usage/unreadable.
 """
 import datetime, hashlib, json, os, re, subprocess, sys
@@ -70,6 +74,11 @@ EDIT_OPS = {"cutout", "cleanup", "crop"}  # IMG-EDIT's one named operation
 MODIFIERS = {"BL-MATERIAL", "BL-LIGHT-CAMERA", "BL-ANIMATE", "VID-EDIT", "MG-RIG",
              "IMG-EDIT"}  # IMG-EDIT edits its depends source row (r7-2)
 def norm_role(x): return " ".join(str(x).strip().casefold().split())
+# r19-1: a slug segment naming a page/panel by number (hero-p1-1,
+# hero-page-1, hero-panel-2) encodes location in identity, splitting one
+# element into per-panel rows. A bare page/panel word (page-background)
+# names a function and stays legal.
+ROLE_PANEL_REF = re.compile(r"(?:^|-)(?:p\d+|p-\d+|page-?\d+|panel-?\d+)(?:-|$)")
 
 
 class DupKey(ValueError):
@@ -160,6 +169,10 @@ def check(plan, registry, catalog_ids, expect=None, bounds=None, row_shape="occu
                 return (f"{rid}: role {r['role']!r} is not a canonical slug "
                         "(lowercase hyphenated function name, no panel/page "
                         "reference; v21)")
+            if ROLE_PANEL_REF.search(r["role"]):
+                return (f"{rid}: role {r['role']!r} encodes panel location "
+                        "(hero-p1-1 form; location lives in cite, the same "
+                        "element keeps one role in every panel; r19)")
             # v20: one row per unique asset; a second medium+role row is
             # the per-occurrence shape that diverged 61 vs 556 (r-1081).
             asset_key = (r["medium"], norm_role(r["role"]))
@@ -175,6 +188,13 @@ def check(plan, registry, catalog_ids, expect=None, bounds=None, row_shape="occu
                 return f"{rid}: cite {cites!r} is not a non-empty list of occurrence cites (row-shape unique)"
             if len(set(map(str, cites))) != len(cites):
                 return f"{rid}: duplicate cite in cite list {cites!r}"
+            # r19-2: background-once claims a single occurrence; citing
+            # every panel contradicts the reason (enum check alone let
+            # the D40 reason and the row disagree).
+            if r.get("flag_reason") == "background-once" and len(cites) != 1:
+                return (f"{rid}: flag_reason background-once with "
+                        f"{len(cites)} cites {cites!r} (background-once "
+                        "binds to exactly one cite; r19)")
         else:
             cites = [r.get("cite")]
         for cite in cites:
@@ -249,7 +269,18 @@ def check(plan, registry, catalog_ids, expect=None, bounds=None, row_shape="occu
             a = reg.get(reuse)
             if not a or a.get("status") != "approved":
                 return f"{rid}: reuse {reuse!r} is not an approved registry asset"
-            if a.get("medium") != r["medium"] or norm_role(a.get("role","")) != norm_role(r["role"]):
+            if a.get("medium") != r["medium"]:
+                return (f"{rid}: reuse {reuse!r} is {a.get('medium')}/"
+                        f"{a.get('role')}, row needs {r['medium']}/{r['role']}")
+            # r19-4: in unique shape identity is the canonical slug on
+            # both sides; a registry role "Hero" case-folding onto row
+            # hero left the registry side unbound. Legacy shape keeps
+            # norm_role so v19-and-earlier instances recheck verbatim.
+            if unique and a.get("role") != r["role"]:
+                return (f"{rid}: reuse {reuse!r} registry role "
+                        f"{a.get('role')!r} is not the canonical slug "
+                        f"{r['role']!r} exactly (r19)")
+            if not unique and norm_role(a.get("role","")) != norm_role(r["role"]):
                 return (f"{rid}: reuse {reuse!r} is {a.get('medium')}/"
                         f"{a.get('role')}, row needs {r['medium']}/{r['role']}")
     if unique:
@@ -266,13 +297,28 @@ def check(plan, registry, catalog_ids, expect=None, bounds=None, row_shape="occu
             return "empty_panels is not a list"
         empty_set = set()
         for e in empty:
-            if not isinstance(e, dict) or set(e) != {"panel", "reason"}:
-                return f"empty_panels entry {e!r} is not {{panel, reason}}"
+            # r19-3: reason repeat binds to the original panel it
+            # repeats, named in repeats and cited by a row; every other
+            # reason is exactly {panel, reason} (repeats there refuses).
+            if not isinstance(e, dict) or set(e) not in (
+                    {"panel", "reason"}, {"panel", "reason", "repeats"}):
+                return (f"empty_panels entry {e!r} is not {{panel, reason}} "
+                        "or, for reason repeat, {panel, reason, repeats}")
             if e["panel"] not in want or e["panel"] in empty_set:
                 return f"empty_panels panel {e['panel']!r} outside bounds or duplicate"
             if e["reason"] not in EMPTY_REASONS:
                 return (f"empty_panels {e['panel']} reason {e['reason']!r} "
                         f"not in {sorted(EMPTY_REASONS)} (closed enum, n-2196)")
+            if e["reason"] == "repeat":
+                if e.get("repeats") not in cited_panels \
+                        or e.get("repeats") == e["panel"]:
+                    return (f"empty_panels {e['panel']} reason repeat "
+                            f"repeats {e.get('repeats')!r} names no original "
+                            "panel a row cites (repeat binds to its cited "
+                            "original; r19)")
+            elif "repeats" in e:
+                return (f"empty_panels {e['panel']} reason {e['reason']} "
+                        "carries repeats (repeats is repeat-only; r19)")
             empty_set.add(e["panel"])
         uncited = want - empty_set - cited_panels
         if uncited:
@@ -904,10 +950,12 @@ def selftest():
     t(check(uplan, reg, catalog_ids(d), bounds=ub) is not None,
       "unique-shape header refused under legacy occurrence shape (v20)")
     # D40 flag_reason plants (Hadi 16:24, n-2230)
-    t(check(dict(uplan, assets=[dict(urow, flag_reason="background-once")]),
+    t(check(dict(uplan, assets=[dict(urow, cite=["p1.1"],
+                                     flag_reason="background-once")],
+                 empty_panels=[{"panel": "p1.2", "reason": "blank"}]),
             reg, catalog_ids(d), bounds=ub, row_shape="unique",
             require_flag_reason=True) is None,
-      "flag_reason background-once accepted under require (D40)")
+      "flag_reason background-once single cite accepted under require (D40, r19)")
     t(check(dict(uplan, assets=[dict(urow, flag_reason="banana")]),
             reg, catalog_ids(d), bounds=ub, row_shape="unique") is not None,
       "flag_reason free-text refused, closed enum (D40)")
@@ -920,8 +968,68 @@ def selftest():
     t(check(dict(uplan, assets=[dict(urow, role="hero-chair")]),
             reg, catalog_ids(d), bounds=ub, row_shape="unique") is None,
       "hyphenated slug role accepted (v21)")
-    print(f"plan_check selftest {ok}/159")
-    return 0 if ok == 159 else 3
+    # r19 plants (Noema review r19, owner-major x4)
+    t(check(dict(uplan, assets=[
+                dict(urow, role="hero-p1-1", cite=["p1.1"],
+                     flag_reason="consistency"),
+                dict(urow, id="u2", role="hero-p1-2", cite=["p1.2"],
+                     flag_reason="consistency")]),
+            reg, catalog_ids(d), bounds=ub, row_shape="unique",
+            require_flag_reason=True) is not None,
+      "role slug hero-p1-1/hero-p1-2 panel-location split refused (r19-1)")
+    t(check(dict(uplan, assets=[dict(urow, role="hero-page-1")]),
+            reg, catalog_ids(d), bounds=ub, row_shape="unique") is not None,
+      "role slug hero-page-1 panel-location refused (r19-1)")
+    t(check(dict(uplan, assets=[dict(urow, role="page-background")]),
+            reg, catalog_ids(d), bounds=ub, row_shape="unique") is None,
+      "bare page word role page-background accepted, function not location (r19-1)")
+    t(check(dict(uplan, assets=[dict(urow, flag_reason="background-once")]),
+            reg, catalog_ids(d), bounds=ub, row_shape="unique",
+            require_flag_reason=True) is not None,
+      "flag_reason background-once citing every panel refused (r19-2)")
+    t(check(dict(uplan, assets=[dict(urow, flag_reason="consistency")]),
+            reg, catalog_ids(d), bounds=ub, row_shape="unique",
+            require_flag_reason=True) is None,
+      "flag_reason consistency multi-cite accepted (r19-2)")
+    t(check(dict(uplan, assets=[dict(urow, cite=["p1.1"])],
+                 empty_panels=[{"panel": "p1.2", "reason": "repeat"}]),
+            reg, catalog_ids(d), bounds=ub, row_shape="unique") is not None,
+      "empty repeat with no cited original named refused (r19-3)")
+    t(check(dict(uplan, assets=[dict(urow, cite=["p1.1"])],
+                 empty_panels=[{"panel": "p1.2", "reason": "repeat",
+                                "repeats": "p1.1"}]),
+            reg, catalog_ids(d), bounds=ub, row_shape="unique") is None,
+      "empty repeat bound to cited original panel accepted (r19-3)")
+    ub3 = {"pdf_pages": 1, "panels_per_page": 3, "beat_ids": {"B057"}}
+    t(check(dict(uplan, assets=[dict(urow, cite=["p1.1"])],
+                 panels_walked=["p1.1", "p1.2", "p1.3"],
+                 empty_panels=[{"panel": "p1.2", "reason": "repeat",
+                                "repeats": "p1.3"},
+                               {"panel": "p1.3", "reason": "blank"}]),
+            reg, catalog_ids(d), bounds=ub3, row_shape="unique") is not None,
+      "empty repeat naming an uncited original panel refused (r19-3)")
+    t(check(dict(uplan, assets=[dict(urow, cite=["p1.1"])],
+                 empty_panels=[{"panel": "p1.2", "reason": "blank",
+                                "repeats": "p1.1"}]),
+            reg, catalog_ids(d), bounds=ub, row_shape="unique") is not None,
+      "repeats key on non-repeat empty reason refused (r19-3)")
+    _reuse = {k: v for k, v in dict(urow, role="hero", cite=["p1.1"]).items()
+              if k != "producer"}
+    _reuse["reuse"] = "reg1"
+    _uplan_reuse = dict(uplan, assets=[_reuse],
+                        empty_panels=[{"panel": "p1.2", "reason": "blank"}])
+    t(check(_uplan_reuse,
+            {"entries": [{"id": "reg1", "status": "approved",
+                          "medium": "image", "role": "Hero"}]},
+            catalog_ids(d), bounds=ub, row_shape="unique") is not None,
+      "reuse registry role Hero non-slug refused, exact slug only (r19-4)")
+    t(check(_uplan_reuse,
+            {"entries": [{"id": "reg1", "status": "approved",
+                          "medium": "image", "role": "hero"}]},
+            catalog_ids(d), bounds=ub, row_shape="unique") is None,
+      "reuse registry role hero exact canonical slug accepted (r19-4)")
+    print(f"plan_check selftest {ok}/170")
+    return 0 if ok == 170 else 3
 
 
 def note_rows(path, n):

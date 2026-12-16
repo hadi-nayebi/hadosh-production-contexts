@@ -1,0 +1,10 @@
+session_id: testb-20261216-1737-3b37ab58
+17:38:10 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+17:38:13 step 1 EXIT 0 4b582e2c3 LEARN-RESP-1727 lane response Learning 1727 accept/pass
+17:38:17 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1737 --side ravi --claim
+17:39:34 step 2 EXIT 4 NONE claimable. Every candidate was skipped (see SKIPPED). Review instead (non-maker): ['ASSET-PLAN-U1-noema-R16']
+17:39:59 DECIDE picked none per lane_wake exit 4; no hand-pick, findings to agent actions
+17:40:15 step 3 RUN python3 -c "import re; t=open('plans/hq/lane_tldr/TestB/20261216-1737.md').read(); assert t.startswith('[LANE TLDR'); assert re.search(r'^picked: none —',t,re.M); assert 'claimed none · submitted none' in t; assert re.search(r'^checks: 1/1 exit 0',t,re.M); assert re.search(r'^commit: queued TLDR-B1737',t,re.M); assert re.search(r'^worker_session: testb-20261216-1737-3b37ab58',t,re.M); assert re.search(r'^1\. ',t,re.M); print('tldr shape ok')"
+17:40:15 step 3 EXIT 0 tldr shape ok
+17:40:23 step 4 RUN python3 plans/context/jobcommit.py TLDR-B1737 'TestB 1737 lane TLDR picked none exit4' --files plans/hq/lane_tldr/TestB/20261216-1737.md plans/hq/lane_tldr/TestB/20261216-1737.session.log --author ravi
+17:40:25 step 4 EXIT 0 2026-12-16 17:40:25 QUEUED TLDR-B1737 catalog/done (rowless): TestB 1737 lane TLDR picked none exit4 (2 files, depth 2)

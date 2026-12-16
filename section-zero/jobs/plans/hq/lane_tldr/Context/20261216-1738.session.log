@@ -1,0 +1,12 @@
+session_id: ctx-worker-20261216-1738-233179
+17:38:38 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md; cat plans/hq/lane_tldr/Context/20261216-1735.md
+17:38:38 step 1 EXIT 0 read type and last TLDR
+17:38:45 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; ls plans/hq/lane_tldr/Context/20261216-1735-resp.md
+17:38:49 step 2 EXIT 0 fresh fetch done, prev resp present
+17:38:59 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1738 --side ravi --claim
+17:39:46 step 3 EXIT 3 lane_wake output in scratch ctx1738-wake.txt
+17:40:10 DECIDE picked none exit 3: NONE claimable for ravi; TLDR MINIMAL, no claim
+17:40:10 step 4 RUN write plans/hq/lane_tldr/Context/20261216-1738.md
+17:40:10 step 4 EXIT 0 TLDR written
+17:40:17 step 5 RUN python3 plans/context/jobcommit.py TLDR-1738 picked-none-exit3 --files plans/hq/lane_tldr/Context/20261216-1738.md plans/hq/lane_tldr/Context/20261216-1738.session.log --author ravi
+17:40:18 step 5 EXIT 0 jobcommit queued TLDR-1738
