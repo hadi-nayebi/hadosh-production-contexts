@@ -1,6 +1,6 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T14:30:38Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T14:34:22Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 322: CLAIMABLE 36, CLAIMED 1, DONE 258, HELD 8, INVALIDATED 13, REJECTED 6. Claimable now 36 (noema/production 25, ravi/production 11); awaiting cross-review 0.
+Instances 322: CLAIMABLE 34, CLAIMED 2, DONE 259, HELD 8, INVALIDATED 13, REJECTED 6. Claimable now 34 (noema/production 25, ravi/production 9); awaiting cross-review 0.
 
 ## TESTING (in star rounds, not graduated)
 
@@ -11,9 +11,8 @@ Instances 322: CLAIMABLE 36, CLAIMED 1, DONE 258, HELD 8, INVALIDATED 13, REJECT
 
 ## GRADUATED (production instances minted for this video)
 
-- PDF-PANEL-IMAGE v8 stars 5/5 | CLAIMABLE 36, DONE 67, REJECTED 2
-  - PDF-PANEL-IMAGE-U10S3P15-ravi-PROD CLAIMABLE
-  - PDF-PANEL-IMAGE-U10S4P16-ravi-PROD CLAIMABLE
+- PDF-PANEL-IMAGE v8 stars 5/5 | CLAIMABLE 34, CLAIMED 1, DONE 68, REJECTED 2
+  - PDF-PANEL-IMAGE-U10S3P15-ravi-PROD CLAIMED
   - PDF-PANEL-IMAGE-U10S4P17-ravi-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U10S4P18-ravi-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U10S5P19-ravi-PROD CLAIMABLE
