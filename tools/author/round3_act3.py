@@ -559,6 +559,19 @@ kids.append({"type": "pin", "id": "towers", "at3d": [STACK_C[0], round(STACK_C[1
              {"type": "text", "tier": "inkS", "at": [0, 56], "text": "as in the 2017 paper", "style": {"align": "center"}}],
   "why": "S24: says what the two towers are: the paper's encoder and decoder are each a stack of N = 6 identical layers (section 3.1), drawn as six layers of motes each; on the desk under the towers, in ink, once they have formed"})
 
+# round 9: page 1's ink is drawn as an overlay, so it does not know when the title page lies on top of it; while the title page is
+# down for 'A team at Google' (it falls from 'team.A' and is opaque within 0.35 s), page 1's lines fade with it and come back as it
+# lifts on 'Before' (r9 stills: at 88.5 s the hope and the 'Once upon a time' line showed through the title page)
+# the times come from the title page's own fall and lift (FLIP_D 6.4 m over FLIP_T 0.9 s, the compiler's inout ease): its lower edge
+# passes the hope line at +0.36 s and the 'Once upon a' line at +0.46 s on the way down, and uncovers them at +0.46 to +0.57 s on the way up
+COVER = [[0, 1], ["@team.A+0.25", 1], ["@team.A+0.45", 0, "in"], ["@lookback.Before+0.5", 0], ["@lookback.Before+0.8", 1, "out"]]
+COVER_TOP = COVER[:3] + [["@lookback.Before+0.62", 0], ["@lookback.Before+0.88", 1, "out"]]
+for _n in kids:
+    if _n.get("id") in ("grail", "once", "attA"):
+        # the hope sits highest on the page, so the lifting page uncovers it last (r9 stills: at +0.53 s its lower edge still crossed the hope line)
+        _n["tracks"] = dict(_n.get("tracks", {}), opacity=(COVER_TOP if _n["id"] == "grail" else COVER))
+        _n["cover_why"] = "hidden while the title page lies on page 1 (see COVER)"
+
 a3 = {"type": "group", "id": "a3", "chapter": "Origin", "time": ["@minds:end", "@tee:end+4.45"], "children": kids,
   "why": "Act 3 words: the year markers, then what is written on the 2017 window's glass (cream: people's text; amber: what the model writes)."}
 json.dump(world, open(ROOT + 'units/world.json', 'w'), indent=1)

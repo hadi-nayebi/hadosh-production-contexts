@@ -948,10 +948,11 @@
     120
    ],
    "in": {
-    "at": "@minds.start",
+    "at": "@minds.something:end+0.2",
     "dur": "std",
     "preset": "fade"
    },
+   "in_why": "round 9: the caption waits until the wide camera move has nearly landed (it ends at 'something' + 0.7), because the old district stands left of the frame until then (r9 text check: at 'start' it showed outside title-safe); the two captions then come as a pair, hands first, minds on 'reach'",
    "out": {
     "at": "@minds.minds:end+0.3",
     "dur": "quick"

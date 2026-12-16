@@ -115,7 +115,34 @@
      "why": "the blank where the French will go, the same amber underline as the blanks on pages 2 and 3"
     }
    ],
-   "why": "S19: an English sentence (understand) and the empty place where its French should be (translate): the goal, not yet reached; the same sentence is translated in S23 (written in ink on the paper's page 1)"
+   "why": "S19: an English sentence (understand) and the empty place where its French should be (translate): the goal, not yet reached; the same sentence is translated in S23 (written in ink on the paper's page 1)",
+   "tracks": {
+    "opacity": [
+     [
+      0,
+      1
+     ],
+     [
+      "@team.A+0.25",
+      1
+     ],
+     [
+      "@team.A+0.45",
+      0,
+      "in"
+     ],
+     [
+      "@lookback.Before+0.62",
+      0
+     ],
+     [
+      "@lookback.Before+0.88",
+      1,
+      "out"
+     ]
+    ]
+   },
+   "cover_why": "hidden while the title page lies on page 1 (see COVER)"
   },
   {
    "type": "pin",
@@ -217,7 +244,34 @@
      "wrap": 400
     }
    ],
-   "why": "S20: 'learn to predict the next word': a sentence a person began (dark ink) and the next word the model writes (amber ink), on 'next word', under the hope on the same page; the title page comes down over it for the team, and as it lifts again the line becomes the look-back sentence in place (written in ink on the paper's page 1)"
+   "why": "S20: 'learn to predict the next word': a sentence a person began (dark ink) and the next word the model writes (amber ink), on 'next word', under the hope on the same page; the title page comes down over it for the team, and as it lifts again the line becomes the look-back sentence in place (written in ink on the paper's page 1)",
+   "tracks": {
+    "opacity": [
+     [
+      0,
+      1
+     ],
+     [
+      "@team.A+0.25",
+      1
+     ],
+     [
+      "@team.A+0.45",
+      0,
+      "in"
+     ],
+     [
+      "@lookback.Before+0.5",
+      0
+     ],
+     [
+      "@lookback.Before+0.8",
+      1,
+      "out"
+     ]
+    ]
+   },
+   "cover_why": "hidden while the title page lies on page 1 (see COVER)"
   },
   {
    "type": "pin",
@@ -459,7 +513,34 @@
     "at": "@lookback.Before",
     "dur": "std",
     "preset": "fade"
-   }
+   },
+   "tracks": {
+    "opacity": [
+     [
+      0,
+      1
+     ],
+     [
+      "@team.A+0.25",
+      1
+     ],
+     [
+      "@team.A+0.45",
+      0,
+      "in"
+     ],
+     [
+      "@lookback.Before+0.5",
+      0
+     ],
+     [
+      "@lookback.Before+0.8",
+      1,
+      "out"
+     ]
+    ]
+   },
+   "cover_why": "hidden while the title page lies on page 1 (see COVER)"
   },
   {
    "type": "pin",
