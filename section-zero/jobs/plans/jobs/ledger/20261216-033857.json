@@ -1,0 +1,20 @@
+[
+ {
+  "job_id": "TLDR-0330",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0330-resp.md",
+   "hq/lane_tldr/Context/20261216-0330-resp.session.log",
+   "hq/team_ravi/context-20261216-0338__context__0338.md"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "review-failed",
+  "what": "Context lane response 0330 accept landed",
+  "enqueued_at": 1797410309.8301425
+ }
+]
