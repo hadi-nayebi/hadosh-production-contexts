@@ -1,13 +1,11 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T21:36:15Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T21:36:16Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 457: BLOCKED 1, CLAIMABLE 21, DONE 392, HELD 10, INVALIDATED 23, KILLED 3, REJECTED 6, SUBMITTED 1. Claimable now 21 (noema/test 21); awaiting cross-review 1.
+Instances 459: BLOCKED 1, CLAIMABLE 23, DONE 393, HELD 10, INVALIDATED 23, KILLED 3, REJECTED 6. Claimable now 23 (noema/production 2, noema/test 21); awaiting cross-review 0.
 Catalog: 101 counted + 1 unlisted draft (TLDR-NOEMA); star denominator 505.
 
 TEST SLOTS OPEN: 0 (non-TLDR types in testing 3/3: ASSET-PLAN, PDF-FRESH-CHECK, PDF-LEGIBILITY, Hadi 2026-12-16 12:19; TLDR/lane types 2, uncapped)
-MINT-AHEAD THIN (<2 open test instances): per-lane owed: ravi-builder ASSET-PLAN 0/2, ravi-reviewer PDF-FRESH-CHECK 1/2 — mint-on-claim consumes queue fills at claim; thin with queue 0 = lead/sprint enqueues fills
-CLAIMABLE-AHEAD PER LANE: ravi-builder 0, ravi-reviewer 0, noema-builder 19, noema-reviewer 7 (role x side, picker classification: test rounds side-bound, production pool both sides)
-RED LANE EMPTY ravi-builder: 0 claimable while rounds owed: ASSET-PLAN (stars 3/5, ravi open test depth 0/2) — mint for ravi-builder this run; another lane's claimable does not feed it
-RED LANE EMPTY ravi-reviewer: 0 claimable while rounds owed: PDF-FRESH-CHECK (stars 0/5, ravi open test depth 1/2) — mint for ravi-reviewer this run; another lane's claimable does not feed it
+MINT-AHEAD THIN (<2 open test instances): per-lane owed: ravi-builder ASSET-PLAN 0/2, ravi-reviewer PDF-FRESH-CHECK 0/2 — mint-on-claim consumes queue fills at claim; thin with queue 0 = lead/sprint enqueues fills
+CLAIMABLE-AHEAD PER LANE: ravi-builder 2, ravi-reviewer 2, noema-builder 21, noema-reviewer 9 (role x side, picker classification: test rounds side-bound, production pool both sides)
 
 ## TESTING (in star rounds, not graduated)
 
@@ -28,9 +26,8 @@ RED LANE EMPTY ravi-reviewer: 0 claimable while rounds owed: PDF-FRESH-CHECK (st
   - ASSET-PLAN-U5-noema-R19 CLAIMABLE
 - OPS-LANE-RESPOND v12 stars 0/5 | no instances
 - OPS-LANE-TLDR v11 stars 0/5 | no instances
-- PDF-FRESH-CHECK v11 stars 0/5 post-star versions [10, 11] | BLOCKED 1, CLAIMABLE 2, DONE 1, INVALIDATED 3, SUBMITTED 1
+- PDF-FRESH-CHECK v11 stars 0/5 post-star versions [10, 11] | BLOCKED 1, CLAIMABLE 2, DONE 2, INVALIDATED 3
   - PDF-FRESH-CHECK-U10-noema-R2 CLAIMABLE
-  - PDF-FRESH-CHECK-U10-ravi-R2-V11 SUBMITTED
   - PDF-FRESH-CHECK-U8-noema-R1 CLAIMABLE
 - PDF-LEGIBILITY v13 stars 0/5 post-star versions [9, 10, 11, 12, 13] | CLAIMABLE 5, DONE 14, HELD 2, INVALIDATED 5, KILLED 1
   - PDF-LEGIBILITY-U12-noema-R4C CLAIMABLE
@@ -50,7 +47,7 @@ RED LANE EMPTY ravi-reviewer: 0 claimable while rounds owed: PDF-FRESH-CHECK (st
 - PDF-SEG-IMAGE v11 stars 5/5 | DONE 42, INVALIDATED 3
 - PDF-SEGMENT v16 stars 5/5 | DONE 7, INVALIDATED 1, REJECTED 3
 
-## NEXT-TO-TEST (89 catalog types, no instance yet; upstream group first, rank inside a group by instances graduation unlocks — set at mint planning)
+## NEXT-TO-TEST (88 catalog types, no instance yet; upstream group first, rank inside a group by instances graduation unlocks — set at mint planning)
 
 - OPS-COMMS (ops/comms)
 - OPS-CONDENSE (ops/condense)
@@ -69,7 +66,6 @@ RED LANE EMPTY ravi-reviewer: 0 claimable while rounds owed: PDF-FRESH-CHECK (st
 - PDF-STAMP80 (pdf/hadi-gate)
 - UNIT-PDF (pdf/composite)
 - TX-AMEND (transcript/readiness)
-- ASSET-ADOPT (asset/readiness)
 - ASSET-PACK (asset/pack)
 - ASSET-PACK-REVIEW (asset/readiness)
 - ASSET-REGISTER (asset/readiness)
