@@ -1,0 +1,9 @@
+session_id: prod-worker-20261216-1432-369524-1797449560
+14:32:40 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-TLDR v11 + prev 1429 pair
+14:32:40 step 1 EXIT 0 prev paired
+14:32:40 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1432 --side ravi --run-kind production --claim
+14:33:27 step 2 EXIT 4 NONE claimable; all candidates side noema != ravi
+14:33:27 DECIDE picked none MINIMAL per exit 4; repeat of 1429 starvation
+14:33:27 step 3 RUN write TLDR 20261216-1432.md
+14:33:27 step 3 EXIT 0 TLDR written
+14:33:27 step 4 RUN python3 plans/context/jobcommit.py TLDR-P1432 "Production 1432 picked none exit4" --files plans/hq/lane_tldr/Production/20261216-1432.md plans/hq/lane_tldr/Production/20261216-1432.session.log --author ravi
