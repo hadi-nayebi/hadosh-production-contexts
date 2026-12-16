@@ -1,0 +1,16 @@
+session_id: prod-worker-20261216-1103-d1a5ef78
+11:03:57 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+11:03:58 step 1 EXIT 0 3a24625f1 CLAIM-Forward-1100 PDF-PANEL-IMAGE-U13S1P2-noema-PROD
+11:03:58 step 2 RUN ls -t plans/hq/lane_tldr/Production/ | head -4 && cat plans/hq/lane_tldr/Production/20261216-1059.md && cat plans/hq/lane_tldr/Production/20261216-1059-resp.md
+11:03:58 step 2 EXIT 0 20261216-1103.session.log | 20261216-1059-resp.session.log | 20261216-1059-resp.md | 20261216-1059.session.log | [LANE TLDR · MINIMAL] Production 1059 | picked: none — lane_wake exit 3 NONE claimable for ravi production; killed now: none, unlocked: 0, running own: none, blocked own: none; local counts 0 ravi CLAIMABLE / 204 ravi DONE / 5 ravi REJECTED / 3 ravi INVALIDATED production, 17 noema CLAIMABLE / 1 noema CLAIMED | stamps: handoff-free; claimed none · submitted none · own 2.5 min · wall 2
+11:03:58 DECIDE previous TLDR 1059 has paired resp; claim production
+11:03:58 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1103 --side ravi --run-kind production --claim
+11:04:12 step 3 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none | NONE claimable. Review instead (non-maker): ['PDF-PANEL-IMAGE-U11S6P14-noema-PROD']
+11:04:33 step 4 RUN python3 count production instances by side/lifecycle in plans/job_instances
+11:04:34 step 4 EXIT 0 [(('noema', 'CLAIMABLE'), 15), (('noema', 'CLAIMED'), 2), (('noema', 'DONE'), 17), (('noema', 'INVALIDATED'), 3), (('noema', 'SUBMITTED'), 1), (('ravi', 'DONE'), 204), (('ravi', 'INVALIDATED'), 3), (('ravi', 'REJECTED'), 5)]
+11:04:47 step 5 RUN write TLDR plans/hq/lane_tldr/Production/20261216-1103.md
+11:04:47 step 5 EXIT 0 TLDR written
+11:04:47 step 6 RUN OPS-LANE-TLDR v11 deliverable-1 check on plans/hq/lane_tldr/Production/20261216-1103.md
+11:04:47 step 6 EXIT 0 TLDR deliverable-1 check
+11:04:59 step 7 RUN python3 plans/context/jobcommit.py TLDR-P1103 "Production 1103 picked none lane starved" --files plans/hq/lane_tldr/Production/20261216-1103.md plans/hq/lane_tldr/Production/20261216-1103.session.log --author ravi
+11:04:59 step 7 EXIT 0 jobcommit TLDR-P1103 queued (exit recorded in worker final if different)

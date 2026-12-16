@@ -1,0 +1,57 @@
+[
+ {
+  "job_id": "TLDR-1057b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1047.lock",
+   "hq/inbox_ravi/r-1047.md",
+   "job_instances/PDF-ASSEMBLE-U14-ravi-R3.md",
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json",
+   "plan/first-run-campaign-draft.md"
+  ],
+  "deletes": [],
+  "lines_added": 184,
+  "lines_removed": 53,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-1047 ASSEMBLE star2 + R3 U14 mint + ledger rerun",
+  "enqueued_at": 1797437081.989681
+ },
+ {
+  "job_id": "TLDR-P1103",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1103.md",
+   "hq/lane_tldr/Production/20261216-1103.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1103 picked none lane starved",
+  "enqueued_at": 1797437099.9096527
+ },
+ {
+  "job_id": "SWEEP-1106",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1059-resp.md",
+   "hq/team_ravi/context-20261216-1102__context__1102.md",
+   "hq/team_ravi/production-20261216-1103__production__1103.md"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 18 drifted text files"
+ }
+]

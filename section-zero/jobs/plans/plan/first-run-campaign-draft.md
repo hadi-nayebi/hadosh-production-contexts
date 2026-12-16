@@ -1087,3 +1087,8 @@ Picker now injects HISTORY like standards (`core/jobs/history.py`, selftest 7/7;
 ### Status 2026-12-16 10:21 — PDF-ASSEMBLE R1 star 1, R2 U9 minted both sides
 - R1 U12 both DONE: ravi own 4.6, noema own 15.2 (kill + reactivate-with-change, split-seal diagnosis). Cross-review TLDR-1021: checks verbatim 6/6 exit 0 on sealed bytes, panel_map identical both sides. Divergence: score_source only — pdfscore reads ambient unit-PDF state (ravi 66 held<=79, noema null pending), so same-input rounds are not reproducible on page 1 unless the score source is pinned at mint; routed to Noema in r-note, owner score pending, no bump yet (NO STAR LOOPS).
 - R2 minted CLAIMABLE both sides on Unit 9 (S1-S5 SEG-IMAGE DONE, 12 panels, 4 pages, priority 10): PDF-ASSEMBLE-U9-ravi-R2, PDF-ASSEMBLE-U9-noema-R2. Stars 26, graduated 5/101, ASSEMBLE 1/5, OPS pair 0/5.
+
+### Status 2026-12-16 10:57 — PDF-ASSEMBLE R2 star 2, R3 U14 minted
+- R2 U9 both DONE: ravi own 1.3 (Noema watchdog stamp), noema own 2.7 cross-reviewed TLDR-1057 checks 6/6 exit 0, sample 5/5. Score_source diverged again (ravi v4 79/91, noema null) — 2/2 rounds, argued major L4xI3=12 [L:input], pin at mint on bump between R3/R4 (r-1047).
+- R3 minted CLAIMABLE PDF-ASSEMBLE-U14-ravi-R3 (S1-S4 DONE, 10 panels, 4 pages, priority 10), claimed Context-1102 same wake; Noema asked to mint hers. Stars 27 on stamp landing, graduated 5/101, ASSEMBLE 2/5, OPS pair 0/5.
+- PANEL U11S5P13 stamped DONE; U11S4P11/U11S5P12 already DONE; U10S3 split seal healed (DONE, pages.json present).
