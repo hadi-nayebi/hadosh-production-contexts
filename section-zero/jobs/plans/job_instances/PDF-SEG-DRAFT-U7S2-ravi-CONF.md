@@ -105,7 +105,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-DRAFT-U7S2-ravi-CONF
 type_version: 15
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'PDF-SEG-DRAFT v15 confirmation round (post-graduation bump, production blocked until confirmed, Context 1238/1241 F1): same input as PDF-SEG-DRAFT-U7S2-ravi-PROD (unit-07 S2 P3,P4 B068,B068.1);
   both sides run v15, cross-review, then production unblocks'
@@ -140,8 +140,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T17:51:23+00:00'
+own_minutes: 0.4
 attempts: 1
 writer: Noema
 reviewer_writer: Ravi
@@ -173,6 +173,9 @@ history:
   jobs.py seal requires os.path.isfile for every non-note deliverable; fix seal to accept non-empty dir or fm path to a file, then reactivate'
 - '2026-12-16T17:48:48+00:00 BLOCKED->CLAIMABLE attempt 1: tldr1247 engine seal now accepts non-empty directory deliverable briefs/ (jobs.py _deliverable_present, selftest 122/122); reseal only, output
   already in tree'
+- 2026-12-16T17:50:59+00:00 CLAIMABLE->CLAIMED by TestB-1250
+- 2026-12-16T17:51:23+00:00 CLAIMED->RUNNING
+- 2026-12-16T17:51:23+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-CONF/draft.json
 held_since: '2026-12-16T17:46:11+00:00'
 attempt_history:
 - id: PDF-SEG-DRAFT-U7S2-ravi-CONF
@@ -182,10 +185,13 @@ attempt_history:
   cause: tldr1247 engine seal now accepts non-empty directory deliverable briefs/ (jobs.py _deliverable_present, selftest 122/122); reseal only, output already in tree
 changes:
 - tldr1247 engine seal now accepts non-empty directory deliverable briefs/ (jobs.py _deliverable_present, selftest 122/122); reseal only, output already in tree
-claimed_by: ''
-claimed_at: ''
-kill_at: ''
+claimed_by: TestB-1250
+claimed_at: '2026-12-16T17:50:59+00:00'
+kill_at: '2026-12-16T18:10:59+00:00'
 chain_strikes: 0
+skill_path: plans/job_types/_skills/PDF-SEG-DRAFT.skill.md
+skill_sha: ccdc00e60b3e56a45b334c285066358996be43e82e5445186477325f0a6bdf6a
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-CONF/draft.json
 ---
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
 ## 1. Start

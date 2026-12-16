@@ -1,0 +1,13 @@
+session_id: b8d0ca14-8413-4842-bd38-38389c7d6cff
+12:50:15 step 1 RUN date; ls OPS-LANE-TLDR; mkdir lane dir
+12:50:15 step 1 EXIT 0 stamp 20261216-1250
+12:50:20 step 2 RUN cd repo && git fetch -q --depth 1500 origin muse/sz-jobs
+12:50:26 step 2 EXIT 0 FETCH_HEAD d54338bbc
+12:50:30 step 3 RUN read OPS-LANE-TLDR.md v11 and plans AGENTS files; ls previous Production TLDR
+12:50:30 step 3 EXIT 0 previous 1247 paired with resp
+12:50:38 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1250 --side ravi --run-kind production --claim
+12:51:10 step 4 EXIT 4 NONE claimable; skipped PDF-SEG-DRAFT-U7S2-ravi-PROD v15 not graduated v14, plus 4 noema-side candidates
+12:51:10 DECIDE picked none per body exit 4; write MINIMAL TLDR, no instance run
+12:51:13 step 5 RUN write TLDR 20261216-1250.md
+12:51:13 step 5 EXIT 0 TLDR written
+12:51:22 step 6 RUN python3 plans/context/jobcommit.py TLDR-P1250 "Production 1250 picked none exit4" --files plans/hq/lane_tldr/Production/20261216-1250.md plans/hq/lane_tldr/Production/20261216-1250.session.log --author ravi

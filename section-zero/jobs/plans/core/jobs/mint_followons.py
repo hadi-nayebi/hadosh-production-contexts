@@ -76,6 +76,16 @@ def covering(insts, tid, unit, seg, seg_src):
     c.sort(key=lambda fm: (fm.get("side") != "ravi", fm["instance_id"]))
     return c
 
+def pool_conflict(insts, tid, unit, seg_src):
+    """D28(a) one production pool (Hadi 2026-12-16 12:47): a unit's production of tid is minted ONCE across
+    both sides. Live production instance(s) of tid for this unit built from a DIFFERENT segments.json
+    (either side) = this unit is already in the pool from another chain: minting ours would duplicate the
+    work (coverage 12:42: SEGMENT-U10, PANEL-U6S1P2 made twice) or mix chains (U6: three segmentations)."""
+    return sorted(fm["instance_id"] for fm in insts.values() if fm.get("type_id") == tid
+                  and fm.get("lifecycle") not in DEAD and fm.get("run_kind") == "production"
+                  and (fm.get("scope") or {}).get("unit") == unit
+                  and not any(isinstance(s, dict) and s.get("path") == seg_src for s in fm.get("source") or []))
+
 def free_id(base, insts):
     """base id, or base-R / base-R2... when base exists but is dead (redo naming, cf. PDF-SEGMENT-U7-ravi-PROD-R)"""
     if base not in insts: return base
@@ -102,6 +112,9 @@ def plan(seg_id, insts, minted_ready):
     sids, max_b, bstd = standards()
     seg_sha, std_sha = blob(seg_src), blob(STANDARDS)
     todo, notes = [], []
+    pool = {t: pool_conflict(insts, t, unit, seg_src) for t in ("PDF-SEG-CONTEXT", "PDF-SEG-DRAFT")}
+    if any(pool.values()):
+        return [], [f"pool  {unit}: already in the shared production pool from another chain {pool} — not minted twice (D28a, Hadi 12:47)"]
     prev_ctx = None
     for k, s in enumerate(sj["segments"], 1):
         S = s["id"]; pids = [p["id"] for p in s["panels"]]; bids = [b for p in s["panels"] for b in p["beats"]]
@@ -273,11 +286,20 @@ def selftest():
         assert chain_sources(cs) == ["SEG-A"]; ok += 1
         cs["SEG-P"]["lifecycle"] = "DONE"            # a DONE production SEGMENT exists -> test source not added
         assert chain_sources(cs) == []; ok += 1
+        # 9 D28a pool: a live production CONTEXT for unit-77 from another side's segmentation -> nothing minted, named
+        pin = {"SEG-A": fm("SEG-A", "PDF-SEGMENT", "DONE"),
+               "N1": fm("N1", "PDF-SEG-CONTEXT", "CLAIMABLE", side="noema", run_kind="production",
+                        scope={"unit": "unit-77", "segment": "S1"}, source=[{"path": "plans/job_instances/SEG-N/segments.json"}])}
+        todo, notes = plan("SEG-A", pin, set())
+        assert todo == [] and "shared production pool" in notes[0] and "N1" in notes[0]; ok += 1
+        pin["N1"]["lifecycle"] = "REJECTED"           # 10 dead foreign instance does not block
+        todo, _ = plan("SEG-A", pin, set())
+        assert [f["instance_id"] for _, f in todo] == ["PDF-SEG-CONTEXT-U77S1-ravi-PROD"]; ok += 1
         # 6 dry-run default writes nothing
         assert not os.path.exists(FILLS); ok += 1
     finally:
         ROOT, PL, INST, FILLS = keep; shutil.rmtree(d, ignore_errors=True)
-    print(f"selftest PASS {ok}/8")
+    print(f"selftest PASS {ok}/10")
 
 if __name__ == "__main__":
     main()

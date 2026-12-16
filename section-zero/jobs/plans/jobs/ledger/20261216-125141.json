@@ -1,0 +1,103 @@
+[
+ {
+  "job_id": "CLAIM-TestB-1250",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U7S2-ravi-CONF.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-DRAFT-U7S2-ravi-CONF by TestB-1250 before work",
+  "enqueued_at": 1797443460.817163
+ },
+ {
+  "job_id": "TLDR-1250",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1250.md",
+   "hq/lane_tldr/Context/20261216-1250.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1250 picked none",
+  "enqueued_at": 1797443476.031808
+ },
+ {
+  "job_id": "MAIN-1251a",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/_alloc/r-1074.lock",
+   "hq/inbox_ravi/_alloc/r-1075.lock",
+   "hq/inbox_ravi/r-1074.md",
+   "hq/inbox_ravi/r-1075.md"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "share Hadi 12:50 x2 dashboard Noema data",
+  "enqueued_at": 1797443477.3496282
+ },
+ {
+  "job_id": "MAIN-1250p",
+  "author": "ravi",
+  "files": [
+   "core/jobs/mint_followons.py"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D28a one production pool (Hadi 12:47): lane_wake offers either side's CLAIMABLE production to fitting lanes (test rounds own side), CLAIMABLE-only guard, claimer authors claim; mint_followons refuses unit already in pool from another chain; selftests 36/36, 10/10",
+  "enqueued_at": 1797443480.2489257
+ },
+ {
+  "job_id": "TLDR-P1250",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1250.md",
+   "hq/lane_tldr/Production/20261216-1250.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1250 picked none exit4",
+  "enqueued_at": 1797443483.2096817
+ },
+ {
+  "job_id": "SWEEP-1251",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261216-1249__context__1249.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 21 drifted text files"
+ }
+]

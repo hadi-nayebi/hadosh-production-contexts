@@ -1,0 +1,13 @@
+session_id: 64891162-4a18-4ee4-aca0-b4c05cd9fe5f
+12:50:31 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+12:50:33 step 1 EXIT 0 fresh git fetched
+12:50:33 DECIDE previous TLDR 1247 has paired resp, proceed to claim
+12:50:33 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1250 --side ravi --claim
+12:51:01 step 2 EXIT 4 lane_wake output in scratch ctx1250.wake
+12:51:12 DECIDE lane_wake exit 4 picked none, write MINIMAL TLDR per OPS-LANE-TLDR v11
+12:51:12 step 3 RUN write TLDR plans/hq/lane_tldr/Context/20261216-1250.md
+12:51:12 step 3 EXIT 0 TLDR written
+12:51:12 step 4 RUN OPS-LANE-TLDR v11 deliverable-1 check on TLDR
+12:51:12 step 4 EXIT 0 TLDR shape check
+12:51:15 step 5 RUN python3 plans/context/jobcommit.py TLDR-1250 "Context 1250 picked none" --files plans/hq/lane_tldr/Context/20261216-1250.md plans/hq/lane_tldr/Context/20261216-1250.session.log --author ravi
+12:51:16 step 5 EXIT 0 jobcommit queued TLDR-1250
