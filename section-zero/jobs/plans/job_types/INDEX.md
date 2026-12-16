@@ -7,7 +7,7 @@ Do not edit by hand. Rebuild: `python3 build_index.py`. Check: `python3 build_in
 
 **By owner (writer):** Noema 52 · Ravi 46
 
-**Verdict now:** accept 85 · problems 12 · stale 1  ·  **Kind:** atomic 91 · composite 7
+**Verdict now:** accept 85 · problems 13  ·  **Kind:** atomic 91 · composite 7
 
 Verdict = latest review by the assigned reviewer: accept, problems, or stale (it reviewed an older version).
 Later = parked DO LATER findings in `_later/<TYPE>.md`.
@@ -48,7 +48,7 @@ Later = parked DO LATER findings in `_later/<TYPE>.md`.
 | [BEAT-AUDIO-LINK](json/BEAT-AUDIO-LINK.md) | Link one beat's voice take and word timings | Ravi | Noema | atomic | 6 | assets->JSON | beat | 7 | accept (r8) | 0 |
 | [UNIT-AUDIO-FEEL](json/UNIT-AUDIO-FEEL.md) | Set the unit's pauses by ear for rhythm | Ravi | Noema | atomic | 10 | assets->JSON | unit | 8 | problems (r8) | 2 |
 | [UNIT-AUDIO-PASS](json/UNIT-AUDIO-PASS.md) | Own one unit's audio line to an audio-only unit | Ravi | Noema | composite | 7 | assets->JSON | unit | 7 | accept (r5) | 3 |
-| [UNIT-FILL-PDF](json/UNIT-FILL-PDF.md) | Fill unit visual from PDF | Noema | Ravi | atomic | 9 | assets+PDF->JSON | unit | 6 | stale (r7) | 0 |
+| [UNIT-FILL-PDF](json/UNIT-FILL-PDF.md) | Fill unit visual from PDF | Noema | Ravi | atomic | 9 | assets+PDF->JSON | unit | 6 | accept (r8) | 0 |
 | [UNIT-TRANSITION](json/UNIT-TRANSITION.md) | Unit transition carry in/out | Noema | Ravi | atomic | 6 | assets+PDF->JSON | unit | 5 | accept (r5) | 2 |
 | [SCENE-FILL](json/SCENE-FILL.md) | Fill one scene: beat range, background state, camera and motion | Ravi | Noema | atomic | 9 | assets+PDF->JSON | scene | 7 | accept (r6) | 4 |
 | [UNIT-SYNC-PDF](json/UNIT-SYNC-PDF.md) | Sync unit JSON vs PDF diff | Noema | Ravi | composite | 8 | assets+PDF->JSON | unit | 5 | accept (r5) | 1 |
@@ -129,7 +129,7 @@ Later = parked DO LATER findings in `_later/<TYPE>.md`.
 | [FINAL-CAPTURE](delivery/FINAL-CAPTURE.md) | Capture final MP4 from live build (composite) | Noema | Ravi | composite | 10 | JSON->live | video | 7 | problems (r8) | 1 |
 | [PUBLISH-PACK](delivery/PUBLISH-PACK.md) | Prepare publish pack (Hadi publishes) | Noema | Ravi | atomic | 8 | JSON->live | video | 6 | accept (r5) | 1 |
 | [CAPTURE-UNIT](delivery/CAPTURE-UNIT.md) | Capture one unit from live build | Noema | Ravi | atomic | 8 | JSON->live | unit | 2 | problems (r3) | 0 |
-| [CAPTURE-JOIN](delivery/CAPTURE-JOIN.md) | Join unit captures into final MP4 | Noema | Ravi | atomic | 8 | JSON->live | video | 3 | accept (r4) | 0 |
+| [CAPTURE-JOIN](delivery/CAPTURE-JOIN.md) | Join unit captures into final MP4 | Noema | Ravi | atomic | 8 | JSON->live | video | 3 | problems (r5) | 0 |
 
 ## ops (12)
 
