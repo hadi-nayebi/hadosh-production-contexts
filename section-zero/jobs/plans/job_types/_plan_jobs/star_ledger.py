@@ -85,7 +85,10 @@ TRANSIENT = ('shallow.lock', 'cannot lock ref', 'FETCH_HEAD')
 
 
 def _run_git(repo, args):
-    return subprocess.run(['git', '-C', repo, *args], capture_output=True, text=True)
+    # errors='replace': git show on a binary file in a commit (explainer
+    # PNG/mp3) must not crash evidence scans (round_check 2026-12-16 00:03).
+    return subprocess.run(['git', '-C', repo, *args], capture_output=True,
+                          text=True, errors='replace')
 
 
 def git(repo, *args):
@@ -573,6 +576,18 @@ def selftest():
         got = e.returncode
     check('genuine miss raises at once, no retry', (got, len(calls)), (128, 1))
     _run_git = real_run
+    # binary blob in a commit must decode with replacement, never crash
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        subprocess.run(['git', 'init', '-q', td], check=True)
+        with open(os.path.join(td, 'bin.dat'), 'wb') as fh:
+            fh.write(bytes([0xbe, 0xff, 0x00]) + b'run_evidence: none')
+        subprocess.run(['git', '-C', td, 'add', '.'], check=True)
+        subprocess.run(['git', '-C', td, '-c', 'user.email=t@t', '-c',
+                        'user.name=t', 'commit', '-qm', 'bin'], check=True)
+        out = git(td, 'show', 'HEAD:bin.dat')
+    check('binary blob git show decodes, no crash',
+          'run_evidence: none' in out, True)
     fm = front_matter("---\ninstance_id: X-ravi\ntype_id: T\nhistory:\n- '2026-12-16T01:33:00+00:00 cross-review by Noema PASS: ok'\n---\n")
     check('history-only cross-review parsed', review_ok(parse_attempt(fm)), True)
     print('\n'.join(cases))

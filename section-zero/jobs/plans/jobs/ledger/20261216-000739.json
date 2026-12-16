@@ -1,0 +1,21 @@
+[
+ {
+  "job_id": "MANIFESTO-0005",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/manifesto-20261216-0005__manifesto__0005.md",
+   "job_types/_plan_jobs/star_ledger.py",
+   "jobs/ctx/MANIFESTO-0005.md",
+   "manifesto/20261216-00.md"
+  ],
+  "deletes": [],
+  "lines_added": 76,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 00:00 stars10 round_check decode fix",
+  "enqueued_at": 1797397584.5134563
+ }
+]
