@@ -1,0 +1,24 @@
+session_id: ctx-worker-20261216-0821-34631-1797427344
+08:22:24 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-TLDR v11 + prev TLDR 0818
+08:22:24 step 1 EXIT 0 fetch ok head 3a03c30de, prev 0818 resp in progress (resp.session.log, no resp.md yet, one wake)
+08:22:32 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0821 --side ravi --claim
+08:22:50 step 2 EXIT 0 claimed PDF-SEG-IMAGE-U8S3-ravi-PROD PDF-SEG-IMAGE@v11 skill f563cd7b8411 history 2 lines
+08:22:50 step 3 RUN read history files + instance + draft.json
+08:23:00 step 3 EXIT 0 history+instance+draft read; P4 1 balloon, P5/P6 2 each, axis twelve thousand dimensions each
+08:23:00 step 4 RUN git hash-object source pins + cat prior pages U8S2 + provenance heads
+08:23:33 step 4 EXIT 0 all 6 source pins match; viewed P4/P5/P6 no readable text, match briefs
+08:23:33 DECIDE bold single point / whole path / stay hidden / new way of looking / stay on the surface, words unchanged per skill
+08:23:33 step 5 RUN write pages.json + submit note via python sha-bound
+08:23:39 step 5 EXIT 0 pages.json + submit note written
+08:23:39 step 6 RUN python3 plans/core/jobs/jobs.py check PDF-SEG-IMAGE-U8S3-ravi-PROD
+08:23:46 step 6 EXIT 2 jobs.py check needs --changed (usage, not a deliverable failure)
+08:23:46 step 7 RUN extract 4 deliverable checks from instance front matter and run each
+08:24:12 step 7 EXIT 0 deliverables 4/4 exit 0
+08:24:12 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U8S3-ravi-PROD --output plans/job_instances/PDF-SEG-IMAGE-U8S3-ravi-PROD/pages.json
+08:24:20 step 8 EXIT 0 sealed SUBMITTED own 1.6
+08:24:30 step 9 RUN write TLDR 20261216-0821.md
+08:24:30 step 9 EXIT 0 TLDR written
+08:24:43 step 10 RUN OPS-LANE-TLDR v11 deliverable checks on TLDR
+08:25:00 step 10 EXIT 0 OPS checks 2/2 (first front-matter split parse failed on embedded ---, reparsed by line boundary)
+08:25:00 step 11 RUN python3 plans/context/jobcommit.py TLDR-0821 "Context 0821 PDF-SEG-IMAGE-U8S3-ravi-PROD submitted" --files instance pages note TLDR log --author ravi
+08:25:00 step 11 EXIT 0 jobcommit queued TLDR-0821 (recorded before queue so log ships with TLDR)

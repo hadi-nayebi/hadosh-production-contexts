@@ -1,0 +1,2 @@
+instance: PDF-SEG-IMAGE-U8S3-ravi-PROD
+result: SUBMITTED pages.json placing P4,P5,P6 on one page (panels_per_page 4, V7), 5 lettered balloons with bold keywords and words unchanged from draft, axis_labels twelve thousand dimensions for P4,P5,P6 exact from draft, silent_panel_ids [], panel_images prompt_sha/image_sha bound to draft prompts, image bytes and provenance records; viewed P4/P5/P6, no readable text in images, balloons are lettering layer only and do not cover picture subjects in the pages record

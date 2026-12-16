@@ -1,0 +1,84 @@
+{
+  "segment": "S3",
+  "panel_ids": [
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "panel_count": 3,
+  "panel_images": [
+    {
+      "panel_id": "P4",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U8S3P4-ravi-PROD/P4.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U8S3P4-ravi-PROD/P4.provenance.txt",
+      "prompt_sha": "51f47d8ed98d0e2e6b2b8d10b7309f91f383df158f73a9f34217f23463cf31fd",
+      "image_sha": "76777edd5733b1ad55144ee0883761b4d25e12077fcd7f26af0db7a2daccc649"
+    },
+    {
+      "panel_id": "P5",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U8S3P5-ravi-PROD/P5.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U8S3P5-ravi-PROD/P5.provenance.txt",
+      "prompt_sha": "af6921b3351a6664b9cb17f091e4e68ef7d0c3545ce3dc4e7ec2c739e3d921f0",
+      "image_sha": "f9402ac3ee33ffcb87c33060764b513f4f36281f5bc38c3d44b1c8049c448062"
+    },
+    {
+      "panel_id": "P6",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U8S3P6-ravi-PROD/P6.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U8S3P6-ravi-PROD/P6.provenance.txt",
+      "prompt_sha": "7d4e25e1a8710c094188ce1041c7eb096073b520c6235d24270e495c667ad916",
+      "image_sha": "f39a7de967c04ce0f33a8bd6d6c67f5dc4d790616d553c4fdabdcd87d4682fe6"
+    }
+  ],
+  "silent_panel_ids": [],
+  "pages": [
+    {
+      "panel_ids": [
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P4",
+          "lettering": "From out here, each arrow shows up as a **single point**, where it reaches the surface."
+        },
+        {
+          "panel_id": "P5",
+          "lettering": "But every arrow is a **whole path** through those twelve thousand dimensions."
+        },
+        {
+          "panel_id": "P5",
+          "lettering": "Where it begins, and the local maps it passes through on the way, **stay hidden**."
+        },
+        {
+          "panel_id": "P6",
+          "lettering": "Seeing inside takes a **new way of looking**, and we'll build it later."
+        },
+        {
+          "panel_id": "P6",
+          "lettering": "For now, let's **stay on the surface**."
+        }
+      ],
+      "axis_labels": [
+        {
+          "panel_id": "P4",
+          "labels": [
+            "twelve thousand dimensions"
+          ]
+        },
+        {
+          "panel_id": "P5",
+          "labels": [
+            "twelve thousand dimensions"
+          ]
+        },
+        {
+          "panel_id": "P6",
+          "labels": [
+            "twelve thousand dimensions"
+          ]
+        }
+      ]
+    }
+  ]
+}

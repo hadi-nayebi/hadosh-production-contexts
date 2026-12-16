@@ -1,0 +1,61 @@
+{
+  "segment": "S3",
+  "panel_ids": [
+    "P8",
+    "P9"
+  ],
+  "panel_count": 2,
+  "panel_images": [
+    {
+      "panel_id": "P8",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U9S3P8-ravi-PROD/P8.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U9S3P8-ravi-PROD/P8.provenance.txt",
+      "prompt_sha": "8cb322bcd2b4d8a60052ace8e6a795e7aa8bc89c5e16df3bac688dae9fba09af",
+      "image_sha": "3a262a60a3a8c0b6eaba8c581442bf7234964a7c939a37358a8b39aeceaeaad9"
+    },
+    {
+      "panel_id": "P9",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U9S3P9-ravi-PROD/P9.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U9S3P9-ravi-PROD/P9.provenance.txt",
+      "prompt_sha": "32c45cfc291eed6e54aebd8bdd9280f66a0f1a380412e2c435344b2e9fd0f5e6",
+      "image_sha": "8d8cd1fd990f4e8395b52dc82045202c468d46c4f354acae201d9c6f2241d83f"
+    }
+  ],
+  "silent_panel_ids": [],
+  "pages": [
+    {
+      "panel_ids": [
+        "P8",
+        "P9"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P8",
+          "lettering": "No one **drew** these directions."
+        },
+        {
+          "panel_id": "P8",
+          "lettering": "**Millions of sentences**, said in multiple languages."
+        },
+        {
+          "panel_id": "P9",
+          "lettering": "Each pair is a **small equation** the directions have to satisfy."
+        },
+        {
+          "panel_id": "P9",
+          "lettering": "**Millions** can."
+        }
+      ],
+      "axis_labels": [
+        {
+          "panel_id": "P8",
+          "labels": []
+        },
+        {
+          "panel_id": "P9",
+          "labels": []
+        }
+      ]
+    }
+  ]
+}
