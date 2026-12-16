@@ -1,0 +1,31 @@
+session_id: context-worker-20261216-1353-2e331fd2
+13:53:44 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+13:53:44 step 1 EXIT 0 - A checker refusal is fixed once only if the fault is in the run itself; a fault in the type or the mint is a finding, never patched.
+13:53:47 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+13:53:47 step 3 RUN ls -t plans/hq/lane_tldr/Context/*.md | head -20
+13:53:47 step 3 EXIT 0 plans/hq/lane_tldr/Context/20261216-1314.md
+13:53:49 step 2 EXIT 0 ba290664c TLDR-1347b land PDF-ASSEMBLE-U13-ravi-R6 record split-seal fix
+13:53:53 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1353 --side ravi --claim
+13:54:07 step 4 EXIT 4 NONE claimable. Every candidate was skipped (see SKIPPED). Review instead (non-maker): ['PDF-ASSEMBLE-U13-ravi-R6', 'PDF-LEGIBILITY-U14-noema-R3C', 'PDF-LEGIBILITY-U4-ravi-CAL2']
+13:54:11 step 5 RUN cat plans/hq/lane_tldr/Context/20261216-1350.md; echo ---; cat plans/hq/lane_tldr/Context/20261216-1346.md
+13:54:11 step 5 EXIT 0 3. Verify queued TLDR-1346 and CLAIM-Context-1346 landed in fresh git; post end-of-run to team channel and HQ pointer (agent only, OPS-LANE-RESPOND step 6).
+13:54:15 step 6 RUN date '+%H:%M:%S'; cat plans/hq/lane_tldr/Context/20261216-1353.session.log
+13:54:15 step 6 EXIT 0 13:54:15 step 6 RUN date '+%H:%M:%S'; cat plans/hq/lane_tldr/Context/20261216-1353.session.log
+13:54:23 step 7 RUN cat plans/hq/lane_tldr/Context/20261216-1350.session.log
+13:54:23 step 7 EXIT 0 13:51:09 step 4 EXIT 0 jobcommit queued TLDR-1350
+13:54:30 DECIDE picked none exit 4; TLDR MINIMAL stamps none/none per v9/v11; no claim made
+13:54:45 step 8 RUN python3 -c "
+import re,sys
+t=open('plans/hq/lane_tldr/Context/20261216-1353.md').read(); L=t.splitlines()
+assert L[0].startswith('[LANE TLDR')
+assert re.search(r'^picked: none — ',t,re.M)
+assert re.search(r'^stamps: handoff-free; claimed none · submitted none · own [0-9.]+ min · wall [0-9.]+ min',t,re.M)
+assert re.search(r'^checks: 1/1 exit 0',t,re.M)
+assert re.search(r'^commit: queued TLDR-1353',t,re.M)
+assert re.search(r'^worker_session: context-worker-20261216-1353-2e331fd2',t,re.M)
+assert re.search(r'^actions:',t,re.M) and re.search(r'^1\. ',t,re.M)
+print('deliverable-1 shape ok')
+"
+13:54:45 step 8 EXIT 0 deliverable-1 shape ok
+13:54:48 step 9 RUN python3 plans/context/jobcommit.py TLDR-1353 'Context 1353 picked none exit 4 all candidates noema-side' --files plans/hq/lane_tldr/Context/20261216-1353.md plans/hq/lane_tldr/Context/20261216-1353.session.log --author ravi
+13:54:48 step 9 EXIT 0 2026-12-16 13:54:48 QUEUED TLDR-1353 catalog/done (rowless): Context 1353 picked none exit 4 all candidates noema-side (2 files, depth 1)
