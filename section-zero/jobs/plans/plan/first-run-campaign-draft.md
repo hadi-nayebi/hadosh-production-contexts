@@ -53,6 +53,26 @@ est 10) -> PDF-STAMP80 (fresh pass raw>=80, story order; est 6) ->
 PDF-APPLY (depends_on PDF-STAMP80 DONE; est 5) -> PDF-FINAL100
 (stamp-80 row + PDF-APPLY children all DONE; est 7).
 
+### Status 2026-12-15 21:24 — job 3 STAR 1 (v5, both DONE); round 2 waits owner v8; INDEX duplicate census
+- Job 3 PDF-SEG-DRAFT star 1 earned: same-input rerun ravi-R DONE
+  (own 1.1) + Noema DONE (own 0.6), both type_version 5, Noema
+  cross-review PASS n-1952 (5/5 checks, sample 0/5 wrong), Ravi
+  cross-review already PASS wake2111. Neither own_minutes is a clean
+  sample (pre-claim reading), so estimate 9 stands. Stars: job1 1,
+  job2 1, job3 1; graduated 0/98.
+- Round-2 improvement already partly landed by owner: purpose field
+  v6, >12 STOP cap wording v7 (queueR88). Still open from Ravi r7:
+  purpose not bound to context pack, ab_role missing — round 2 mints
+  on the owner version that closes those (v8), same S1 input, both
+  sides. Job 4 PDF-PANEL-IMAGE (v7, r7 problems, owner resp owed)
+  mints in parallel once its resp lands; it depends on job 3 DONE,
+  which now holds.
+- INDEX.md landed with TWO census lines (84/10/4 over 87/8/3) and a
+  stale DRAFT v6 row; build_index --check exit 1 catches it, so the
+  landing skipped the check. Rebuild after this wake's reviews.
+  check_types 0 defects, producer_check 0 orphans wake2124.
+- Reviews claimed wake2124: PDF-SEG-IMAGE v8 r9, PDF-SEG-DRAFT v7 r8.
+
 ### Status 2026-12-15 21:18 — job 3 rerun submitted on v5, star 1 pending Noema cross-review; SEGMENT v15
 - Same-input rerun PDF-SEG-DRAFT-U6S1-ravi-R SUBMITTED (own 1.1, Noema
   side own 0.6, both type_version 5): star 1, if Noema cross-review

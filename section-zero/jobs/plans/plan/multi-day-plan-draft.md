@@ -8,6 +8,19 @@ implement. Drafted queueR59 2026-12-15 from multi-day-plan-outline-draft.md
 accepted set is roughly 80% of need, 20% is framing not a cap/target; gap
 types added during planning write -> cross-review -> accept, none to fill room.
 
+## First-run testing status (2026-12-15 21:24 wake2124, supersedes block below)
+- Three stars to graduate (Hadi 21:07): three rounds, both sides run
+  the current version on the same input + cross-review pass = 1 star;
+  owner improves between rounds (rational numbers, names from JSON
+  fields, layout never shapes story, ab_role declared). Progress =
+  stars + jobs graduated / 98. Stars now: job 1 PDF-SEGMENT 1, job 2
+  PDF-SEG-CONTEXT 1, job 3 PDF-SEG-DRAFT 1 (v5, both DONE, own 1.1 /
+  0.6, neither clean so estimate 9 stays); graduated 0/98. Next:
+  job 3 round 2 on owner v8 (purpose-to-pack binding + ab_role still
+  open from r7; cap wording fixed v7), job 4 PDF-PANEL-IMAGE after
+  owner resp to r7. Planning rate stays type estimates until a clean
+  first-time run claimed before reading exists.
+
 ## First-run testing status (2026-12-15 20:54 wake2054, supersedes census below)
 - Stage changed 19:49: one job at a time, both leads' workers run the
   same job on the same input, cross-review, both pass = proven.
