@@ -72,7 +72,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U4S1-ravi-CAL
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'PDF-SEG-CONTEXT context pack unit-04 S1 (beats B036 B037) from the approved-page segmentation; CALIBRATION (deviation C173, Hadi 2026-12-16 12:53 + 13:54; no star, no production): expected output
   is the same kind as approved Unit 4 page 2 (unit-04-APPROVED-v7.pdf sha256 f9f8d28dd1d7, panels P1-P4): fully raster comic panels, hand-lettered speech balloons drawn on the art (no typed captions under
@@ -104,8 +104,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Context-1426
+claimed_at: '2026-12-16T19:27:25+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -127,7 +127,10 @@ standards_ids: T1 T2 T3 T4 V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V1
 history:
 - 2026-12-16T19:13:35+00:00 PLANNED->PENDING minted
 - 2026-12-16T19:14:08+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T19:27:25+00:00 CLAIMABLE->CLAIMED by Context-1426
+kill_at: '2026-12-16T19:47:25+00:00'
+skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
+skill_sha: f3229ad058d438069458475f7cd86f74be709f92bc3f9d1b5493740948ad2a51
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
