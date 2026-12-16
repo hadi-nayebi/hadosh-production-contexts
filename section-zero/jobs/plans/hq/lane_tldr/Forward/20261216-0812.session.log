@@ -1,0 +1,10 @@
+session_id: worker-forward-0812-42617afa
+RUN sync head 39216ed44a86669cba83a27a9fcd10fed229598f fetch 171 exit 0
+DECIDE OPS-LANE-TLDR v11 fresh (body v10), OPS-LANE-RESPOND v9, Forward builder max_claimed 1, prev 0748 resp accept present
+RUN lane_wake.py --lane Forward --worker Forward-0812 --side noema --claim exit 0 CLAIMED PDF-SEG-IMAGE-U9S2-noema-PROD kill_at 2026-12-16T13:40:39Z
+RUN read instance+draft+history files exit 0
+DECIDE bold keywords direction / same idea / language space, P5 silent, axis_labels [] all panels
+RUN viewed P5.png P6.png P7.png pixels exit 0
+RUN instance deliverable checks verbatim 4/4 exit 0
+RUN jobs.py seal PDF-SEG-IMAGE-U9S2-noema-PROD --output pages.json exit 0 SUBMITTED own 5.3 skill pin preserved
+RUN OPS-LANE-TLDR v11 deliverable checks 2/2 exit 0

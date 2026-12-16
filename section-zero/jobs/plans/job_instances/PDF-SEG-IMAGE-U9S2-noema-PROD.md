@@ -97,7 +97,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-IMAGE-U9S2-noema-PROD
 type_version: 11
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'SEG-IMAGE production Unit 9 S2: place panels P5,P6,P7 and letter balloons from DONE PDF-SEG-DRAFT-U9S2-ravi-PROD draft + DONE canonical panel images PDF-PANEL-IMAGE-U9S2P5-ravi-PROD,PDF-PANEL-IMAGE-U9S2P6-ravi-PROD,PDF-PANEL-IMAGE-U9S2P7-ravi-PROD;
   graduated type (5/5 r-1023), odd-unit Noema scope, batch mint queueR220 answering r-1023 pilot-vs-batch (batch: inputs DONE in files, D22); CLAIMABLE lane pick, no hand run'
@@ -135,33 +135,26 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Forward-0812
+claimed_at: '2026-12-16T13:20:39+00:00'
+done_at: '2026-12-16T13:25:58+00:00'
+own_minutes: 5.3
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
 side: noema
 run_kind: production
 priority: 20
-pages_file: plans/job_instances/PDF-SEG-IMAGE-U9S2-noema-PROD/pages.json
-segment: S2
-panel_ids: '["P5", "P6", "P7"]'
-image_files: '["plans/job_instances/PDF-PANEL-IMAGE-U9S2P5-ravi-PROD/P5.png", "plans/job_instances/PDF-PANEL-IMAGE-U9S2P6-ravi-PROD/P6.png", "plans/job_instances/PDF-PANEL-IMAGE-U9S2P7-ravi-PROD/P7.png"]'
-provenance_files: '["plans/job_instances/PDF-PANEL-IMAGE-U9S2P5-ravi-PROD/P5.provenance.txt", "plans/job_instances/PDF-PANEL-IMAGE-U9S2P6-ravi-PROD/P6.provenance.txt", "plans/job_instances/PDF-PANEL-IMAGE-U9S2P7-ravi-PROD/P7.provenance.txt"]'
-draft_file: plans/job_instances/PDF-SEG-DRAFT-U9S2-ravi-PROD/draft.json
-transcript: plans/context/units/unit-09/TRANSCRIPT_LOCKED.md
-transcript_sha: c0e021955a241ad5c656ccdcf1f85d74431e20f1
-panels_per_page: 4
-image_min_w: 1920
-image_min_h: 1080
-image_min_std: 12
-lead_inbox: inbox_noema
 history:
 - 2026-12-16T13:08:12+00:00 PLANNED->PENDING minted
 - 2026-12-16T13:08:19+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T13:20:39+00:00 CLAIMABLE->CLAIMED by Forward-0812
+- 2026-12-16T13:25:58+00:00 CLAIMED->RUNNING
+- 2026-12-16T13:25:58+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/forward-20261216-0812/repo/section-zero/jobs/pages.json
+kill_at: '2026-12-16T13:40:39+00:00'
+skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
+skill_sha: f563cd7b84114e4a327b15e26fa8437e5890d9cfe518c8d118b227e96dd22b61
+seal_output: /home/hatch/workspace/forward-20261216-0812/repo/section-zero/jobs/pages.json
 ---
 # PDF-SEG-IMAGE — Place panels and letter balloons
 ## 1. Start

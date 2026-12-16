@@ -1,0 +1,72 @@
+{
+  "segment": "S2",
+  "panel_ids": [
+    "P5",
+    "P6",
+    "P7"
+  ],
+  "panel_count": 3,
+  "panel_images": [
+    {
+      "panel_id": "P5",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U9S2P5-ravi-PROD/P5.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U9S2P5-ravi-PROD/P5.provenance.txt",
+      "prompt_sha": "d81315f3f002fbc5a5375ab355809391f4be896e5bed05fda2392c4af3ce6d71",
+      "image_sha": "2eea6166b6a6e573937f6f83aea74b1020e5ef5f09e15b13f817ddaefc0e7542"
+    },
+    {
+      "panel_id": "P6",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U9S2P6-ravi-PROD/P6.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U9S2P6-ravi-PROD/P6.provenance.txt",
+      "prompt_sha": "4f604ea6c047e2e0ddfe81ae2d333f23c890a60dba3bbffcff8a3e7e5977dd7a",
+      "image_sha": "4f02035938d0c3bc72bb4e3481cb3d556e1ebca75eac1c7ce0ce0fb05496c99e"
+    },
+    {
+      "panel_id": "P7",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U9S2P7-ravi-PROD/P7.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U9S2P7-ravi-PROD/P7.provenance.txt",
+      "prompt_sha": "33940d26428f2e7972bb016dc7753a320a28012aad721f51e0913eebda6c0ba2",
+      "image_sha": "72a4ece8470dadf8340ec30067a16bb1a97cc4d2841806d5925ff30bd963ec6e"
+    }
+  ],
+  "silent_panel_ids": [
+    "P5"
+  ],
+  "pages": [
+    {
+      "panel_ids": [
+        "P5",
+        "P6",
+        "P7"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P6",
+          "lettering": "Every language has a **direction** of its own,"
+        },
+        {
+          "panel_id": "P6",
+          "lettering": "and the **same idea** waits in each of them: bateau, Boot, fune, ghayegh."
+        },
+        {
+          "panel_id": "P7",
+          "lettering": "This is **language space**."
+        }
+      ],
+      "axis_labels": [
+        {
+          "panel_id": "P5",
+          "labels": []
+        },
+        {
+          "panel_id": "P6",
+          "labels": []
+        },
+        {
+          "panel_id": "P7",
+          "labels": []
+        }
+      ]
+    }
+  ]
+}
