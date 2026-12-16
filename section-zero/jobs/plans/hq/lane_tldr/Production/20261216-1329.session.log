@@ -1,0 +1,20 @@
+session_id: prod-1329-1c59722a
+13:29:17 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+13:29:19 step 1 EXIT 0 FETCH_HEAD 6f686f32d batch 13:28:48
+13:29:20 step 2 RUN read plans/job_types/ops/OPS-LANE-TLDR.md v11 and plans AGENTS files; ls -t plans/hq/lane_tldr/Production/ | head -20
+13:29:25 step 2 EXIT 0 previous 20261216-1326 TLDR has -resp paired
+13:29:40 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1329 --side ravi --run-kind production --claim
+13:29:54 step 3 EXIT 0 [lane Production] killed now: ['PDF-LEGIBILITY-U14-ravi-R3C'] · unlocked: 0 [] · running own: none · blocked own (agent's to route): none SKIPPED ASSET-PLAN-U5-ravi-R4: test run: a production lane 
+13:29:58 step 4 RUN read history files + instance + context_pack + segments
+13:30:32 step 4 EXIT 0 history CONF passed both sides; pack P3 B068 P4 B068.1; transcript verbatim checked
+13:30:32 step 5 RUN write draft.json briefs prompts submit note via python
+13:30:32 step 5 EXIT 0 draft+briefs+prompts+submit written
+13:30:41 step 6 RUN python3 plans/core/jobs/jobs.py check PDF-SEG-DRAFT-U7S2-ravi-PROD
+13:30:41 step 6 EXIT 2 jobs.py check
+13:30:53 step 7 RUN python extract deliverable checks from instance front matter and run each
+13:30:54 step 7 EXIT 0 deliverable checks run
+13:31:01 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U7S2-ravi-PROD --output plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-PROD/draft.json
+13:31:02 step 8 EXIT 0 seal
+13:31:17 DECIDE P3 axis_labels floor area/age/what it's built from verbatim from transcript; P4 empty, no axis trigger words
+13:31:24 step 9 RUN python3 plans/context/jobcommit.py TLDR-P1329 "Production 1329 PDF-SEG-DRAFT-U7S2-ravi-PROD submitted" --files <instance files> <TLDR> <session log> --author ravi
+13:31:25 step 9 EXIT 0 jobcommit TLDR-P1329

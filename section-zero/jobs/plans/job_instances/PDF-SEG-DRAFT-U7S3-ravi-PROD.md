@@ -105,7 +105,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-DRAFT-U7S3-ravi-PROD
 type_version: 15
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'PDF-SEG-DRAFT draft unit-07 S3 panels P5,P6,P7,P8 (B071,B076,B073,B075.1,B072) from PDF-SEG-CONTEXT-U7S3-ravi-PROD context pack; production run (Hadi 03:13 D21: graduated type, all remaining
   instances for this video minted; one run, side-chat agent review, no both-sides cross-run); output kept as real draft, not shown to Hadi before Unit 6 stamped'
@@ -143,10 +143,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: TestB-1330
+claimed_at: '2026-12-16T18:30:50+00:00'
+done_at: '2026-12-16T18:31:41+00:00'
+own_minutes: 0.8
 attempts: 0
 writer: Ravi
 reviewer_writer: Ravi
@@ -178,7 +178,13 @@ lead_inbox: inbox_ravi
 history:
 - 2026-12-16T18:23:43+00:00 PLANNED->PENDING minted
 - 2026-12-16T18:23:45+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T18:30:50+00:00 CLAIMABLE->CLAIMED by TestB-1330
+- 2026-12-16T18:31:41+00:00 CLAIMED->RUNNING
+- 2026-12-16T18:31:41+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-DRAFT-U7S3-ravi-PROD/draft.json
+kill_at: '2026-12-16T18:50:50+00:00'
+skill_path: plans/job_types/_skills/PDF-SEG-DRAFT.skill.md
+skill_sha: ccdc00e60b3e56a45b334c285066358996be43e82e5445186477325f0a6bdf6a
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-DRAFT-U7S3-ravi-PROD/draft.json
 ---
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
 ## 1. Start
