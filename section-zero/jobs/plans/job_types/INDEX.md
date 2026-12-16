@@ -7,7 +7,7 @@ Do not edit by hand. Rebuild: `python3 build_index.py`. Check: `python3 build_in
 
 **By owner (writer):** Noema 52 · Ravi 46
 
-**Verdict now:** accept 92 · stale 6  ·  **Kind:** atomic 91 · composite 7
+**Verdict now:** accept 95 · problems 1 · stale 2  ·  **Kind:** atomic 91 · composite 7
 
 Verdict = latest review by the assigned reviewer: accept, problems, or stale (it reviewed an older version).
 Later = parked DO LATER findings in `_later/<TYPE>.md`.
@@ -24,8 +24,8 @@ Later = parked DO LATER findings in `_later/<TYPE>.md`.
 |---|---|---|---|---|---|---|---|---|---|---|
 | [UNIT-PDF](pdf/UNIT-PDF.md) | Grow one unit's storyboard PDF from locked transcript to Hadi's 100 | Ravi | Noema | composite | 10 | transcript->PDF | unit | 10 | accept (r9) | 4 |
 | [PDF-SEGMENT](pdf/PDF-SEGMENT.md) | Split a unit's locked transcript into scene-sized segments | Ravi | Noema | atomic | 9 | transcript->PDF | segment | 16 | accept (r18) | 0 |
-| [PDF-SEG-CONTEXT](pdf/PDF-SEG-CONTEXT.md) | Segment context pack | Noema | Ravi | atomic | 7 | transcript->PDF | segment | 9 | stale (r8) | 0 |
-| [PDF-SEG-DRAFT](pdf/PDF-SEG-DRAFT.md) | Segment draft layout+balloons+effects | Noema | Ravi | atomic | 9 | transcript->PDF | segment | 8 | accept (r9) | 2 |
+| [PDF-SEG-CONTEXT](pdf/PDF-SEG-CONTEXT.md) | Segment context pack | Noema | Ravi | atomic | 7 | transcript->PDF | segment | 9 | accept (r9) | 0 |
+| [PDF-SEG-DRAFT](pdf/PDF-SEG-DRAFT.md) | Segment draft layout+balloons+effects | Noema | Ravi | atomic | 9 | transcript->PDF | segment | 9 | stale (r9) | 2 |
 | [PDF-PANEL-IMAGE](pdf/PDF-PANEL-IMAGE.md) | One generated panel image | Noema | Ravi | atomic | 4 | transcript->PDF | segment | 8 | accept (r9) | 0 |
 | [PDF-SEG-IMAGE](pdf/PDF-SEG-IMAGE.md) | Place panels and letter balloons | Noema | Ravi | atomic | 6 | transcript->PDF | segment | 9 | accept (r10) | 1 |
 | [PDF-ASSEMBLE](pdf/PDF-ASSEMBLE.md) | Assemble unit PDF | Noema | Ravi | atomic | 8 | transcript->PDF | unit | 8 | accept (r9) | 2 |
@@ -48,7 +48,7 @@ Later = parked DO LATER findings in `_later/<TYPE>.md`.
 | [BEAT-AUDIO-LINK](json/BEAT-AUDIO-LINK.md) | Link one beat's voice take and word timings | Ravi | Noema | atomic | 6 | assets->JSON | beat | 7 | accept (r8) | 0 |
 | [UNIT-AUDIO-FEEL](json/UNIT-AUDIO-FEEL.md) | Set the unit's pauses by ear for rhythm | Ravi | Noema | atomic | 10 | assets->JSON | unit | 8 | accept (r9) | 2 |
 | [UNIT-AUDIO-PASS](json/UNIT-AUDIO-PASS.md) | Own one unit's audio line to an audio-only unit | Ravi | Noema | composite | 7 | assets->JSON | unit | 7 | accept (r5) | 3 |
-| [UNIT-FILL-PDF](json/UNIT-FILL-PDF.md) | Fill unit visual from PDF | Noema | Ravi | atomic | 9 | assets+PDF->JSON | unit | 8 | stale (r10) | 0 |
+| [UNIT-FILL-PDF](json/UNIT-FILL-PDF.md) | Fill unit visual from PDF | Noema | Ravi | atomic | 9 | assets+PDF->JSON | unit | 8 | accept (r11) | 0 |
 | [UNIT-TRANSITION](json/UNIT-TRANSITION.md) | Unit transition carry in/out | Noema | Ravi | atomic | 6 | assets+PDF->JSON | unit | 5 | accept (r5) | 2 |
 | [SCENE-FILL](json/SCENE-FILL.md) | Fill one scene: beat range, background state, camera and motion | Ravi | Noema | atomic | 9 | assets+PDF->JSON | scene | 7 | accept (r6) | 4 |
 | [UNIT-SYNC-PDF](json/UNIT-SYNC-PDF.md) | Sync unit JSON vs PDF diff | Noema | Ravi | composite | 8 | assets+PDF->JSON | unit | 6 | accept (r8) | 1 |
@@ -63,7 +63,7 @@ Later = parked DO LATER findings in `_later/<TYPE>.md`.
 | [UNIT-FINAL100](json/UNIT-FINAL100.md) | Bring a stamped unit to a real 99, record Hadi's 100 and lock the unit | Ravi | Noema | atomic | 7 | review | unit | 7 | accept (r7) | 2 |
 | [JSON-CHECK](json/JSON-CHECK.md) | Independent JSON check incl empty-play | Noema | Ravi | atomic | 8 | review | unit | 7 | accept (r8) | 4 |
 | [SCHEMA-DIAGNOSE](json/SCHEMA-DIAGNOSE.md) | Name the exact schema gap behind a checker refusal or a missing field | Ravi | Noema | atomic | 10 | review | none | 6 | accept (r5) | 0 |
-| [SCHEMA-CHANGE](json/SCHEMA-CHANGE.md) | Schema change after Hadi yes | Noema | Ravi | atomic | 17 | ops | video | 9 | stale (r10) | 3 |
+| [SCHEMA-CHANGE](json/SCHEMA-CHANGE.md) | Schema change after Hadi yes | Noema | Ravi | atomic | 17 | ops | video | 9 | problems (r11) | 3 |
 | [SCHEMA-MIGRATE](json/SCHEMA-MIGRATE.md) | Migrate one unit schema | Noema | Ravi | atomic | 10 | ops | unit | 5 | accept (r7) | 1 |
 | [JSON-REVIEW](json/JSON-REVIEW.md) | Independent review of one unit's JSON against its final PDF | Ravi | Noema | atomic | 10 | review | unit | 7 | accept (r10) | 3 |
 
@@ -82,7 +82,7 @@ Later = parked DO LATER findings in `_later/<TYPE>.md`.
 | [AUD-EDIT](asset/AUD-EDIT.md) | Edit one audio asset: trim, bar-edit/loop (music only), loudness-match | Noema | Ravi | atomic | 7 | assets->assets | beat | 4 | accept (r6) | 1 |
 | [AUD-EAR-VERDICT](asset/AUD-EAR-VERDICT.md) | Final-run ear check of one beat's audio: keep or swap, never a hold | Ravi | Noema | atomic | 10 | review | beat | 7 | accept (r7) | 0 |
 | [IMG-GENERATE](asset/IMG-GENERATE.md) | Generate one image for one planned asset from the stable prompt | Ravi | Noema | atomic | 14 | PDF->assets | scene | 14 | accept (r12) | 4 |
-| [IMG-EDIT](asset/IMG-EDIT.md) | Edit one image: cutout, cleanup, or crop (one named operation) | Noema | Ravi | atomic | 7 | assets->assets | scene | 9 | stale (r9) | 2 |
+| [IMG-EDIT](asset/IMG-EDIT.md) | Edit one image: cutout, cleanup, or crop (one named operation) | Noema | Ravi | atomic | 7 | assets->assets | scene | 9 | accept (r10) | 2 |
 | [IMG-FIND](asset/IMG-FIND.md) | Find one licensed existing image for one planned asset | Ravi | Noema | atomic | 14 | PDF->assets | scene | 10 | accept (r11) | 0 |
 | [VID-BLENDER-RENDER](asset/VID-BLENDER-RENDER.md) | Render one approved Blender scene setup to a clip | Ravi | Noema | atomic | 12 | PDF->assets | scene | 9 | accept (r9) | 6 |
 | [VID-FIND](asset/VID-FIND.md) | Find and licence one footage clip | Noema | Ravi | atomic | 10 | PDF->assets | none | 7 | accept (r8) | 0 |
@@ -94,7 +94,7 @@ Later = parked DO LATER findings in `_later/<TYPE>.md`.
 | [BL-STILL](asset/BL-STILL.md) | Render one still from a lit blend at a named frame | Noema | Ravi | atomic | 10 | PDF->assets | scene | 5 | accept (r5) | 1 |
 | [MG-ELEMENT](asset/MG-ELEMENT.md) | One flat vector element (icon, callout, diagram mark) | Noema | Ravi | atomic | 10 | PDF->assets | none | 5 | accept (r5) | 1 |
 | [MG-LABEL](asset/MG-LABEL.md) | Label set for one scene from locked narration | Noema | Ravi | atomic | 10 | PDF->assets | scene | 5 | accept (r7) | 1 |
-| [MG-RIG](asset/MG-RIG.md) | Parameterised rig (arrows, fan, sphere) from keyed standards | Noema | Ravi | atomic | 9 | PDF->assets | scene | 6 | stale (r6) | 1 |
+| [MG-RIG](asset/MG-RIG.md) | Parameterised rig (arrows, fan, sphere) from keyed standards | Noema | Ravi | atomic | 9 | PDF->assets | scene | 6 | accept (r7) | 1 |
 | [MG-EFFECT](asset/MG-EFFECT.md) | Effect preset pulse/halo/glow/mask | Noema | Ravi | atomic | 8 | PDF->assets | scene | 4 | accept (r6) | 1 |
 | [DATA-FIND](asset/DATA-FIND.md) | Find data/fact with source | Noema | Ravi | atomic | 6 | PDF->assets | beat | 7 | accept (r8) | 2 |
 
