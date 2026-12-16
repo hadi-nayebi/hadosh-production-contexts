@@ -1,0 +1,10 @@
+session_id: execute-0449-83fbfc2e849c4110
+RUN probe remote head/tree exit 0 head d374fc64c737176841cd6159e37230e797165802, 0446-resp present in tree
+RUN fetch sync set (core/jobs, top-level job_instances md, ops types, lanes map, Execute lane_tldr latest, five sync-set files, STANDARDS.draft.json) exit 0, all five present
+RUN read fresh OPS-LANE-TLDR v10 / OPS-LANE-RESPOND v9 / lanes.noema.yaml Execute=builder, prev 0446 TLDR + 0446-resp accept, team_post.py PLANS relative exit 0
+DECIDE previous pair closed (0446-resp accept), no missing-response stop; proceed to pick
+RUN lane_wake.py --lane Execute --worker Execute-0449 --side noema --claim exit 3 NONE claimable, running/blocked own none, killed none, unlocked 0
+SKIP review candidate PDF-SEGMENT-U7-ravi-PROD-R-R named by lane_wake (worker does not review, picked none)
+DECIDE picked none MINIMAL, claim nothing, never mint / never pick side:ravi
+RUN write TLDR + session log, v10 deliverable checks, push one commit + readback
+RUN OPS-LANE-TLDR v10 deliverable checks tldr exit 0 instance exit 0 (checks 1/1 picked-none coherence)
