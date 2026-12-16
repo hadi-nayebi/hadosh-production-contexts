@@ -88,7 +88,7 @@ deliverables:
     and ([.pages[]|.panel_ids as $p|.balloons[]?|select(.panel_id as $x|($p|index($x))==null)]|length)==0 and ([$ids[]|. as $id|select(([$b[]|select(.==$id)]|length)>2)]|length)==0 and ([.pages[].balloons[]?|select((.panel_id|type)!="string"
     or (.lettering|type)!="string" or ((.lettering|test("\\*\\*[^*[:space:]][^*]*\\*\\*"))|not))]|length==0)' plans/job_instances/PDF-SEG-IMAGE-U14S1-ravi-PROD/pages.json && jq -e --slurpfile draft plans/job_instances/PDF-SEG-DRAFT-U14S1-ravi-PROD/draft.json
     '([$draft[0].panels[]|.panel_id as $p|.balloons[]|[$p,.text]]|sort)==([.pages[].balloons[]?|[.panel_id,(.lettering|gsub("\\*\\*";""))]]|sort)' plans/job_instances/PDF-SEG-IMAGE-U14S1-ravi-PROD/pages.json
-    && test $(git hash-object plans/context/units/unit-14/TRANSCRIPT_LOCKED.md) = 8f681c828e4e9623cea7a391f04f41616480547f && python3 plans/core/jobs/pdf_checks.py verbatim plans/job_instances/PDF-SEG-DRAFT-U14S1-ravi-PROD/draft.json
+    && test $(git hash-object plans/context/units/unit-14/TRANSCRIPT_LOCKED.md) = c7f202d1bdd409bf52b4c0c71abdfb293973e734 && python3 plans/core/jobs/pdf_checks.py verbatim plans/job_instances/PDF-SEG-DRAFT-U14S1-ravi-PROD/draft.json
     --transcript plans/context/units/unit-14/TRANSCRIPT_LOCKED.md && jq -e --slurpfile draft plans/job_instances/PDF-SEG-DRAFT-U14S1-ravi-PROD/draft.json '([.pages[].axis_labels[]?|{panel_id,labels}]|sort_by(.panel_id))==([$draft[0].panels[]|{panel_id,labels:(.axis_labels//[])}]|sort_by(.panel_id))'
     plans/job_instances/PDF-SEG-IMAGE-U14S1-ravi-PROD/pages.json
 - kind: hq_note
@@ -98,27 +98,26 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-IMAGE-U14S1-ravi-PROD
 type_version: 11
-lifecycle: BLOCKED
-held_on: 'step 2 lettering check cannot pass: mint pinned transcript_sha 8f681c828e4e9623cea7a391f04f41616480547f plain sha1, check compares git hash-object c7f202d1bdd409bf52b4c0c71abdfb293973e734; pages.json
-  evidence complete, reactivate only after mint/check sha form fixed'
+lifecycle: CLAIMABLE
+held_on: ''
 objective: 'PDF-SEG-IMAGE production unit-14 S1: place panels P1-P4 and letter balloons from DONE PDF-SEG-DRAFT-U14S1-ravi-PROD draft + DONE panel images PDF-PANEL-IMAGE-U14S1P1-ravi-PROD, PDF-PANEL-IMAGE-U14S1P2-ravi-PROD,
   PDF-PANEL-IMAGE-U14S1P3-ravi-PROD, PDF-PANEL-IMAGE-U14S1P4-ravi-PROD; graduated v11 (5/5 both sides real-path 2026-12-16), production run once, side-chat agent review; minted TLDR-0957 mint-ahead (ravi/production
   claimable depth 1, Hadi 04:10 graduated list never empty)'
 source:
 - path: plans/job_instances/PDF-SEG-DRAFT-U14S1-ravi-PROD/draft.json
-  sha: e244b47ee8df5b0f8d0085e0e07166e56bf79f50
+  sha: 6a7a996e06d96c7fda9c06d4d4cd850abaa613fd
 - path: plans/job_instances/PDF-PANEL-IMAGE-U14S1P1-ravi-PROD/P1.png
-  sha: 8427af7bfaaad0953e703fbca2e93c965dfacfa8
+  sha: 7e42b8729c845dc5db5c2c3d8bf2254a5770fa99
 - path: plans/job_instances/PDF-PANEL-IMAGE-U14S1P2-ravi-PROD/P2.png
-  sha: 9ef7066aa240593a1b740b0ff0ad43affd9c5150
+  sha: b91427e6d5b7aaea1db3ed14628a47b800b2f458
 - path: plans/job_instances/PDF-PANEL-IMAGE-U14S1P3-ravi-PROD/P3.png
-  sha: 974762bb3348a672d45848d9e6940e60e84c770a
+  sha: 0453df7f63d8eee7b2f50fd39dd16d5a348bcbff
 - path: plans/job_instances/PDF-PANEL-IMAGE-U14S1P4-ravi-PROD/P4.png
-  sha: 639698ffdcef8e35c423f68b04a2b2e45a42d507
+  sha: 056722fd69ba45ff8da1a293b22af3175c7a228e
 - path: plans/context/units/unit-14/TRANSCRIPT_LOCKED.md
-  sha: 8f681c828e4e9623cea7a391f04f41616480547f
+  sha: c7f202d1bdd409bf52b4c0c71abdfb293973e734
 - path: plans/context/STANDARDS.draft.json
-  sha: 2e285a0f2d3d5ce45ca0fdd72d6e00ac5bbfefdc
+  sha: 903f9070b37e40fd317949a1bc73db23c023922d
 scope:
   video: section-zero
   unit: unit-14
@@ -141,11 +140,9 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Production-0959
-claimed_at: '2026-12-16T15:03:37+00:00'
 done_at: ''
 own_minutes: ''
-attempts: 0
+attempts: 1
 writer: Ravi
 reviewer_writer: Ravi
 side: ravi
@@ -160,7 +157,7 @@ provenance_files: '["plans/job_instances/PDF-PANEL-IMAGE-U14S1P1-ravi-PROD/P1.pr
   "plans/job_instances/PDF-PANEL-IMAGE-U14S1P4-ravi-PROD/P4.provenance.txt"]'
 draft_file: plans/job_instances/PDF-SEG-DRAFT-U14S1-ravi-PROD/draft.json
 transcript: plans/context/units/unit-14/TRANSCRIPT_LOCKED.md
-transcript_sha: 8f681c828e4e9623cea7a391f04f41616480547f
+transcript_sha: c7f202d1bdd409bf52b4c0c71abdfb293973e734
 panels_per_page: 4
 image_min_w: 1920
 image_min_h: 1080
@@ -172,10 +169,23 @@ history:
 - 2026-12-16T15:03:37+00:00 CLAIMABLE->CLAIMED by Production-0959
 - '2026-12-16T15:09:01+00:00 CLAIMED->BLOCKED step 2 lettering check cannot pass: mint pinned transcript_sha 8f681c828e4e9623cea7a391f04f41616480547f plain sha1, check compares git hash-object c7f202d1bdd409bf52b4c0c71abdfb293973e734;
   pages.json evidence complete, reactivate only after mint/check sha form fixed'
-kill_at: '2026-12-16T15:23:37+00:00'
-skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
-skill_sha: f563cd7b84114e4a327b15e26fa8437e5890d9cfe518c8d118b227e96dd22b61
+- '2026-12-16T15:24:01+00:00 BLOCKED->CLAIMABLE attempt 1: queueR254: transcript_sha fill + lettering check literal corrected plain-sha1 to git blob form c7f202d1; source pins re-pinned blob form by reactivate;
+  pages.json evidence already in tree, lane seals with submit note in one commit'
 held_since: '2026-12-16T15:09:01+00:00'
+attempt_history:
+- id: PDF-SEG-IMAGE-U14S1-ravi-PROD
+  by: Production-0959
+  at: '2026-12-16T15:24:01+00:00'
+  verdict: killed/reactivated
+  cause: 'queueR254: transcript_sha fill + lettering check literal corrected plain-sha1 to git blob form c7f202d1; source pins re-pinned blob form by reactivate; pages.json evidence already in tree, lane
+    seals with submit note in one commit'
+changes:
+- 'queueR254: transcript_sha fill + lettering check literal corrected plain-sha1 to git blob form c7f202d1; source pins re-pinned blob form by reactivate; pages.json evidence already in tree, lane seals
+  with submit note in one commit'
+claimed_by: ''
+claimed_at: ''
+kill_at: ''
+chain_strikes: 0
 ---
 # PDF-SEG-IMAGE — Place panels and letter balloons
 ## 1. Start

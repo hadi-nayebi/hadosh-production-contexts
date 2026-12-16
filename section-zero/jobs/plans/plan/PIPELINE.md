@@ -1,6 +1,6 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T15:20:50Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T15:25:07Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 336: BLOCKED 2, CLAIMABLE 24, CLAIMED 1, DONE 281, HELD 8, INVALIDATED 13, REJECTED 6, SUBMITTED 1. Claimable now 24 (noema/production 24); awaiting cross-review 1.
+Instances 336: CLAIMABLE 26, CLAIMED 1, DONE 281, HELD 8, INVALIDATED 13, REJECTED 6, SUBMITTED 1. Claimable now 26 (noema/production 24, ravi/production 2); awaiting cross-review 1.
 
 ## TESTING (in star rounds, not graduated)
 
@@ -38,7 +38,9 @@ Instances 336: BLOCKED 2, CLAIMABLE 24, CLAIMED 1, DONE 281, HELD 8, INVALIDATED
   - PDF-PANEL-IMAGE-U13S8P17-noema-PROD CLAIMABLE
 - PDF-SEG-CONTEXT v12 stars 5/5 | DONE 44, INVALIDATED 2
 - PDF-SEG-DRAFT v15 stars 5/5 post-star versions [15] | DONE 45, INVALIDATED 1
-- PDF-SEG-IMAGE v11 stars 5/5 | BLOCKED 2, CLAIMED 1, DONE 19, INVALIDATED 3
+- PDF-SEG-IMAGE v11 stars 5/5 | CLAIMABLE 2, CLAIMED 1, DONE 19, INVALIDATED 3
+  - PDF-SEG-IMAGE-U14S1-ravi-PROD CLAIMABLE
+  - PDF-SEG-IMAGE-U14S2-ravi-PROD CLAIMABLE
   - PDF-SEG-IMAGE-U14S4-ravi-PROD CLAIMED
 - PDF-SEGMENT v16 stars 5/5 | DONE 8, REJECTED 3
 
