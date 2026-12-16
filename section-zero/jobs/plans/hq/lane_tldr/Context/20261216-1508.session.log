@@ -1,0 +1,14 @@
+session_id: ctx-20261216-1508-1797451700-81906
+15:08:22 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+15:08:27 step 1 EXIT 0 read OPS-LANE-TLDR v11
+15:08:27 step 2 RUN git fetch repo + ls previous Context TLDRs
+15:08:31 step 2 EXIT 0 fetch ok prev 1505 paired
+15:08:31 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1508 --side ravi --claim
+15:09:12 step 3 EXIT 4 NONE claimable, 9 candidates SKIPPED side noema != ravi; review candidates ASSET-PLAN-U2-ravi-R12, PDF-PANEL-IMAGE-U4S1P3-ravi-CAL
+15:09:12 DECIDE picked none MINIMAL per exit 4; no hand-pick, no review by worker
+15:09:12 step 4 RUN write TLDR plans/hq/lane_tldr/Context/20261216-1508.md
+15:09:12 step 4 EXIT 0 TLDR written
+15:09:12 step 5 RUN validate TLDR picked-none shape
+15:09:16 step 5 EXIT 0 tldr shape ok
+15:09:16 step 6 RUN python3 plans/context/jobcommit.py TLDR-1508 "Context 1508 picked none exit4" --files plans/hq/lane_tldr/Context/20261216-1508.md plans/hq/lane_tldr/Context/20261216-1508.session.log --author ravi
+15:09:19 step 6 EXIT 0 QUEUED TLDR-1508 depth 14

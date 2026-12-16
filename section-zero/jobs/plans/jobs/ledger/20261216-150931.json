@@ -1,0 +1,169 @@
+[
+ {
+  "job_id": "TLDR-1106a",
+  "author": "ravi",
+  "files": [
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSEMBLE R3 star3 stamp + 8 production stamps + U11S6 SEG-IMAGE mint + ASSEMBLE U10 R4 v11 mint with score pin + ledger/pipeline",
+  "enqueued_at": 1797438861.312019
+ },
+ {
+  "job_id": "TLDR-1321a",
+  "author": "ravi",
+  "files": [
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "tldr1321 stamp CONTEXT U7S4, mint ASSET-PLAN v20 R4 + ASSEMBLE v12 R6, D32 row, note r-1089",
+  "enqueued_at": 1797445676.826961
+ },
+ {
+  "job_id": "MAIN-1330a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/pipeline.py",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 46,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "time_of_day paging fix + catalog denominator 101 counted + 1 unlisted draft TLDR-NOEMA",
+  "enqueued_at": 1797445829.2403963
+ },
+ {
+  "job_id": "MAIN-1509n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1145.lock",
+   "hq/inbox_ravi/r-1145.md"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "dashboard 15:01 peer audit",
+  "enqueued_at": 1797451709.9461281
+ },
+ {
+  "job_id": "TLDR-1507a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U3-ravi-CAL4.files/panel_ids.txt"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "land CAL4 panel_ids.txt for Noema stamp (n-2216)",
+  "enqueued_at": 1797451717.9586399
+ },
+ {
+  "job_id": "TLDR-B1507",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1507.md",
+   "hq/lane_tldr/TestB/20261216-1507.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1507 picked none exit 4",
+  "enqueued_at": 1797451724.2031715
+ },
+ {
+  "job_id": "MAIN-1510n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1146.lock",
+   "hq/inbox_ravi/r-1146.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D37 draft to Noema",
+  "enqueued_at": 1797451751.1529
+ },
+ {
+  "job_id": "TLDR-1511",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1507-resp.md",
+   "hq/lane_tldr/TestB/20261216-1507-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1507 idle",
+  "enqueued_at": 1797451755.3981862
+ },
+ {
+  "job_id": "TLDR-1508",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1508.md",
+   "hq/lane_tldr/Context/20261216-1508.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1508 picked none exit4",
+  "enqueued_at": 1797451757.1078608
+ },
+ {
+  "job_id": "SWEEP-1509",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1505-resp.md",
+   "hq/team_ravi/context-20261216-1507__context__1507.md",
+   "hq/team_ravi/production-20261216-1506__production__1506.md"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

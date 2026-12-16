@@ -271,6 +271,27 @@ def render(inst, ledger, catalog, now=None, gaps=None, drafts=(), queue=None, ho
                        + ", ".join(f"{t} (stars {stars}/5, {side} open test depth {d}/{MINT_AHEAD})"
                                    for t, stars, d in owed[(side, role)])
                        + f" — mint for {side}-{role} this run; another lane's claimable does not feed it")
+    # D25 defect (2026-12-16 manifesto): PDF-ASSEMBLE graduated 5/5 with 0
+    # production instances and no production hold, and this board only said
+    # "no instances" under GRADUATED — a graduated type owing its whole
+    # production pool read as a neutral fact. Graduated + 0 production + no
+    # active hold is a mint fault and gets a RED line naming the type; a held
+    # type (production_holds.json, e.g. calibration) stays quiet, as does one
+    # with any production instance. Shared-layer change: Noema's view is owed
+    # before this is settled (D25 co-design); landed as a defect fix first.
+    if production_holds.BROKEN in holds:
+        out.append(f"RED PRODUCTION HOLDS UNREADABLE: {holds[production_holds.BROKEN]}"
+                   " — graduated-without-production cannot be judged until the hold file reads")
+    else:
+        for t in graduated:
+            prod_n = sum(1 for i in by_type.get(t, [])
+                         if (i.get("run_kind") or "test") == "production")
+            if prod_n == 0 and t not in holds:
+                stars = len(ledger.get(t, {}).get("stars") or [])
+                out.append(f"RED GRADUATED NO PRODUCTION {t}: graduated (stars {stars}/5) with "
+                           "0 production instances and no active production hold — mint its "
+                           "production pool this run or record a hold in "
+                           "job_types/_plan_jobs/production_holds.json")
     out.append("")
     out += ["## TESTING (in star rounds, not graduated)", ""]; rows(testing)
     out += ["", "## GRADUATED (production instances minted for this video)", ""]; rows(graduated, kind="production")
@@ -332,7 +353,12 @@ def main(argv):
                 "| 1 | REAL-TYPE | pdf | Ravi | Noema | written |\n")
             os.makedirs(os.path.join(td, "job_types", "_reviews"))
             open(os.path.join(td, "job_types", "_reviews", "REAL-TYPE-noema-r1.md"), "w").write("review\n")
-            _, _, cat2, drafts2, _q2 = collect(plans=td)
+            os.makedirs(os.path.join(td, "job_types", "_plan_jobs"))
+            json.dump({"holds": [{"type": "REAL-TYPE", "status": "active"}]},
+                      open(os.path.join(td, "job_types", "_plan_jobs",
+                                        "production_holds.json"), "w"))
+            _, _, cat2, drafts2, _q2, holds2 = collect(plans=td)
+            assert set(holds2) == {"REAL-TYPE"}, holds2  # collect reads active holds
             assert list(cat2) == ["REAL-TYPE"], cat2  # template placeholder is not a type
             # 16-18 denominator: unlisted+unreviewed draft excluded + named
             assert drafts2 == ["TLDR-NOEMA"], drafts2
@@ -406,9 +432,25 @@ def main(argv):
             assert fm(p1)["side_chats"] == ["builder", "reviewer"] and fm(p1)["side"] == "ravi"
             open(p1, "w").write('---\ntype_id: BP\nside_chats: ["builder"]\ndefault_lane: builder\n---\n')
             assert fm(p1)["side_chats"] == ["builder"] and roles_of(fm(p1)) == {"builder"}
-        print("pipeline selftest 23/23 PASS"); return 0
-    _inst, _ledger, _catalog, _drafts, _queue = collect()
-    text = render(_inst, _ledger, _catalog, drafts=_drafts, queue=_queue)
+        # 24 D25 graduated-no-production RED: graduated + 0 production + no hold
+        # -> RED naming the type; held -> quiet; with production -> quiet;
+        # broken hold file -> its own RED, per-type judgement withheld
+        led24 = {t: {"graduated": True, "stars": [1]*5, "current_version": 1}
+                 for t in ("G-NOPROD", "G-HELD", "G-PROD")}
+        cat24 = {t: {"group": "pdf"} for t in led24}
+        inst24 = [{"type_id": "G-PROD", "instance_id": "G-PROD-U1-PROD",
+                   "lifecycle": "DONE", "run_kind": "production"},
+                  {"type_id": "G-NOPROD", "instance_id": "G-NOPROD-U1-ravi-R5",
+                   "lifecycle": "DONE", "run_kind": "test"}]
+        s7 = render(inst24, led24, cat24, now="T", gaps=set(), holds={"G-HELD": {}})
+        assert "RED GRADUATED NO PRODUCTION G-NOPROD: graduated (stars 5/5) with 0 production instances" in s7, s7
+        assert s7.count("RED GRADUATED NO PRODUCTION") == 1, s7  # held + has-production stay quiet
+        s8 = render(inst24, led24, cat24, now="T", gaps=set(),
+                    holds={production_holds.BROKEN: "h unreadable: production refused (fail closed)"})
+        assert "RED PRODUCTION HOLDS UNREADABLE" in s8 and "RED GRADUATED NO PRODUCTION" not in s8, s8
+        print("pipeline selftest 24/24 PASS"); return 0
+    _inst, _ledger, _catalog, _drafts, _queue, _holds = collect()
+    text = render(_inst, _ledger, _catalog, drafts=_drafts, queue=_queue, holds=_holds)
     dest = os.path.join(PLANS, "plan", "PIPELINE.md")
     if "--check" in argv:
         try: cur = open(dest, encoding="utf-8").read()
