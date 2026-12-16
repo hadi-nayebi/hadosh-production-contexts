@@ -1,4 +1,4 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T20:18:20Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T20:18:56Z by core/jobs/pipeline.py; do not hand-edit)
 
 Instances 438: BLOCKED 1, CLAIMABLE 13, CLAIMED 3, DONE 376, ESCALATED 1, HELD 10, INVALIDATED 21, KILLED 3, REJECTED 6, SUBMITTED 4. Claimable now 13 (noema/test 10, ravi/test 3); awaiting cross-review 4.
 Catalog: 101 counted + 1 unlisted draft (TLDR-NOEMA); star denominator 505.
@@ -6,7 +6,6 @@ Catalog: 101 counted + 1 unlisted draft (TLDR-NOEMA); star denominator 505.
 TEST SLOTS OPEN: 0 (non-TLDR types in testing 3/3: ASSET-PLAN, PDF-FRESH-CHECK, PDF-LEGIBILITY, Hadi 2026-12-16 12:19; TLDR/lane types 2, uncapped)
 MINT-AHEAD THIN (<2 open test instances): per-lane owed: noema-reviewer PDF-FRESH-CHECK 1/2 — mint-on-claim consumes queue fills at claim; thin with queue 0 = lead/sprint enqueues fills
 CLAIMABLE-AHEAD PER LANE: ravi-builder 1, ravi-reviewer 2, noema-builder 9, noema-reviewer 5 (role x side, picker classification: test rounds side-bound, production pool both sides)
-RED GRADUATED NO PRODUCTION PDF-ASSEMBLE: graduated (stars 5/5) with 0 production instances and no active production hold — mint its production pool this run or record a hold in job_types/_plan_jobs/production_holds.json
 
 ## TESTING (in star rounds, not graduated)
 

@@ -1,0 +1,16 @@
+session_id: prod-20261216-1517-7d33689b
+15:17:21 step 1 RUN date; ls OPS-LANE-TLDR.md; mkdir lane/scratch
+15:17:21 step 1 EXIT 0 OPS-LANE-TLDR present, stamp 20261216-1517
+15:17:30 step 2 RUN read OPS-LANE-TLDR.md (v11) and plans/job_types AGENTS.md; git fetch muse/sz-jobs in repo
+15:17:35 step 2 EXIT 0 fresh head 78b89f9bc084 batch 15:16:30; type v11 read
+15:17:33 step 3 RUN ls -t plans/hq/lane_tldr/Production/ | head -30
+15:17:33 step 3 EXIT 0 previous 1514 TLDR+resp present
+15:17:40 DECIDE worker layer only: claim, run, seal, commit, TLDR; no review/voice/HQ
+15:17:46 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1517 --side ravi --run-kind production --claim
+15:18:02 step 4 EXIT 4 claim output in scratch/prod1517-claim.txt
+15:18:26 step 5 RUN write plans/hq/lane_tldr/Production/20261216-1517.md
+15:18:26 step 5 EXIT 0 TLDR written MINIMAL picked none, candidate list corrected to claim output
+15:18:26 step 6 RUN python3 TLDR shape check (picked-none coherence, bound lines once)
+15:18:26 step 6 EXIT 0 TLDR shape check
+15:18:33 step 7 RUN python3 plans/context/jobcommit.py TLDR-P1517 "Production 1517 picked none exit 4" --files plans/hq/lane_tldr/Production/20261216-1517.md plans/hq/lane_tldr/Production/20261216-1517.session.log --author ravi
+15:18:34 step 7 EXIT 0 jobcommit done (see TLDR commit line queued TLDR-P1517)
