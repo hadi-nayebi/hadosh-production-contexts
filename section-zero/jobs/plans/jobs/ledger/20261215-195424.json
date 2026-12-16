@@ -1,0 +1,60 @@
+[
+ {
+  "job_id": "TLDR-1942b",
+  "author": "ravi",
+  "files": [
+   "job_types/INDEX.md",
+   "job_types/_claims/locks/AUD-EDIT.review.v4.lock",
+   "job_types/_claims/locks/BL-MATERIAL.review.v5.lock",
+   "job_types/_claims/locks/LIVE-PROMOTE.review.v6.lock",
+   "job_types/_claims/locks/MG-EFFECT.review.v4.lock",
+   "job_types/_claims/locks/MG-LABEL.review.v5.lock",
+   "job_types/_claims/locks/OPS-INFRA-REPAIR.review.v4.lock",
+   "job_types/_claims/locks/OPS-INSTANCE-CREATE.review.v4.lock",
+   "job_types/_claims/locks/OPS-SELF-MAINT.review.v5.lock",
+   "job_types/_claims/locks/PDF-APPLY.review.v6.lock",
+   "job_types/_claims/locks/SCHEMA-CHANGE.review.v6.lock",
+   "job_types/_claims/locks/SCHEMA-MIGRATE.review.v5.lock",
+   "job_types/_claims/locks/UNIT-APPLY.review.v5.lock",
+   "job_types/_reviews/AUD-EDIT-ravi-r6.md",
+   "job_types/_reviews/BL-MATERIAL-ravi-r7.md",
+   "job_types/_reviews/LIVE-PROMOTE-ravi-r8.md",
+   "job_types/_reviews/MG-EFFECT-ravi-r6.md",
+   "job_types/_reviews/MG-LABEL-ravi-r7.md",
+   "job_types/_reviews/OPS-INFRA-REPAIR-ravi-r6.md",
+   "job_types/_reviews/OPS-INSTANCE-CREATE-ravi-r6.md",
+   "job_types/_reviews/OPS-SELF-MAINT-ravi-r7.md",
+   "job_types/_reviews/PDF-APPLY-ravi-r8.md",
+   "job_types/_reviews/SCHEMA-CHANGE-ravi-r8.md",
+   "job_types/_reviews/SCHEMA-MIGRATE-ravi-r7.md",
+   "job_types/_reviews/UNIT-APPLY-ravi-r6.md",
+   "jobs/ctx/TLDR-1942b.md"
+  ],
+  "deletes": [],
+  "lines_added": 337,
+  "lines_removed": 27,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "12 minor agree rounds accept; catalog 98/98 accepted, INDEX rebuilt (n-1928..n-1932)",
+  "enqueued_at": 1797382397.2673535
+ },
+ {
+  "job_id": "TLDR-1942c",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-868.md",
+   "jobs/ctx/TLDR-1942c.md"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "r-868: 98/98 accepted, panel-map picks, first-run one job at a time (n-1928..n-1932)",
+  "enqueued_at": 1797382422.8438175
+ }
+]
