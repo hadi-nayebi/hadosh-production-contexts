@@ -1,24 +1,20 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T15:59:36Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T16:05:35Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 345: CLAIMABLE 18, DONE 298, HELD 8, INVALIDATED 13, REJECTED 6, SUBMITTED 2. Claimable now 18 (noema/production 18); awaiting cross-review 2.
-# PIPELINE — testing / graduated / next (generated 2026-12-16T15:59:09Z by core/jobs/pipeline.py; do not hand-edit)
-
-Instances 345: CLAIMABLE 19, DONE 296, HELD 8, INVALIDATED 13, REJECTED 6, SUBMITTED 3. Claimable now 19 (noema/production 18, ravi/production 1); awaiting cross-review 3.
+Instances 350: CLAIMABLE 19, CLAIMED 2, DONE 300, HELD 8, INVALIDATED 13, REJECTED 6, SUBMITTED 2. Claimable now 19 (noema/production 19); awaiting cross-review 2.
 
 ## TESTING (in star rounds, not graduated)
 
 - OPS-LANE-RESPOND v9 stars 0/5 | no instances
 - OPS-LANE-TLDR v11 stars 0/5 | no instances
-- PDF-ASSEMBLE v10 stars 1/5 | DONE 3, SUBMITTED 1
-  - PDF-ASSEMBLE-U9-noema-R2 SUBMITTED
+- PDF-ASSEMBLE v10 stars 1/5 | CLAIMED 1, DONE 4
+  - PDF-ASSEMBLE-U14-ravi-R3 CLAIMED
 
 ## GRADUATED (production instances minted for this video)
 
-- PDF-PANEL-IMAGE v8 stars 5/5 | CLAIMABLE 18, DONE 94, REJECTED 2, SUBMITTED 1
-  - PDF-PANEL-IMAGE-U11S5P13-noema-PROD SUBMITTED
-  - PDF-PANEL-IMAGE-U11S6P14-noema-PROD CLAIMABLE
-  - PDF-PANEL-IMAGE-U13S1P1-noema-PROD CLAIMABLE
-  - PDF-PANEL-IMAGE-U13S1P2-noema-PROD CLAIMABLE
+- PDF-PANEL-IMAGE v8 stars 5/5 | CLAIMABLE 15, CLAIMED 1, DONE 95, REJECTED 2, SUBMITTED 2
+  - PDF-PANEL-IMAGE-U11S6P14-noema-PROD SUBMITTED
+  - PDF-PANEL-IMAGE-U13S1P1-noema-PROD SUBMITTED
+  - PDF-PANEL-IMAGE-U13S1P2-noema-PROD CLAIMED
   - PDF-PANEL-IMAGE-U13S1P3-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U13S2P4-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U13S2P5-noema-PROD CLAIMABLE
@@ -36,10 +32,11 @@ Instances 345: CLAIMABLE 19, DONE 296, HELD 8, INVALIDATED 13, REJECTED 6, SUBMI
   - PDF-PANEL-IMAGE-U13S8P17-noema-PROD CLAIMABLE
 - PDF-SEG-CONTEXT v12 stars 5/5 | DONE 44, INVALIDATED 2
 - PDF-SEG-DRAFT v15 stars 5/5 post-star versions [15] | DONE 45, INVALIDATED 1
-- PDF-SEG-IMAGE v11 stars 5/5 | DONE 29, INVALIDATED 3
-- PDF-SEG-IMAGE v11 stars 5/5 | CLAIMABLE 1, DONE 27, INVALIDATED 3, SUBMITTED 1
-  - PDF-SEG-IMAGE-U8S5-ravi-PROD SUBMITTED
-  - PDF-SEG-IMAGE-U8S6-ravi-PROD CLAIMABLE
+- PDF-SEG-IMAGE v11 stars 5/5 | CLAIMABLE 4, DONE 29, INVALIDATED 3
+  - PDF-SEG-IMAGE-U11S2-noema-PROD CLAIMABLE
+  - PDF-SEG-IMAGE-U11S3-noema-PROD CLAIMABLE
+  - PDF-SEG-IMAGE-U11S4-noema-PROD CLAIMABLE
+  - PDF-SEG-IMAGE-U11S5-noema-PROD CLAIMABLE
 - PDF-SEGMENT v16 stars 5/5 | DONE 8, REJECTED 3
 
 ## NEXT-TO-TEST (94 catalog types, no instance yet; upstream group first, rank inside a group by instances graduation unlocks — set at mint planning)
