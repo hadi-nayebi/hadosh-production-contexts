@@ -1,0 +1,122 @@
+{
+  "segment": "S3",
+  "panel_ids": [
+    "P11",
+    "P12",
+    "P13",
+    "P14",
+    "P15"
+  ],
+  "panel_count": 5,
+  "panel_images": [
+    {
+      "panel_id": "P11",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S3P11-ravi-PROD/P11.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S3P11-ravi-PROD/P11.provenance.txt",
+      "prompt_sha": "53e42e140402e5f115858b5b8f37f41d56b8ab0aa7c7ac509f51fc24f5767d78",
+      "image_sha": "a3b2f3cd7b624966085a31a25a1e9ffde3ad9ef6855c9bbe6c3f47501b34fca6"
+    },
+    {
+      "panel_id": "P12",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S3P12-ravi-PROD/P12.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S3P12-ravi-PROD/P12.provenance.txt",
+      "prompt_sha": "8fce6721944f9d60e32e561fead5d11b4e39e1a66d9df5290d254e0029a8b02a",
+      "image_sha": "4d49b4d3c2fb86c6423c93a6b8552045cd4022aff727ffeeae99004dc24a5c18"
+    },
+    {
+      "panel_id": "P13",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S3P13-ravi-PROD/P13.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S3P13-ravi-PROD/P13.provenance.txt",
+      "prompt_sha": "b40503a7e222d0bedfff6fa45950b3f062a9372e1ab001084c4c9252c440ee2d",
+      "image_sha": "9eddc8a39d15d67714020a8a9655db79d93041f2f1a1d9fe08e5abe6467dfd89"
+    },
+    {
+      "panel_id": "P14",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S3P14-ravi-PROD/P14.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S3P14-ravi-PROD/P14.provenance.txt",
+      "prompt_sha": "7e023d77ec9c5e26dac025651beb58aaacf289b8ac481b576ebf8915f0c5bcd1",
+      "image_sha": "cf3b7757f588735d38f9780d531c53ba64c3355af4c618546c532df779e0a35e"
+    },
+    {
+      "panel_id": "P15",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S3P15-ravi-PROD/P15.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S3P15-ravi-PROD/P15.provenance.txt",
+      "prompt_sha": "b7bfdeeba472f280f19867e823a9e0e5612a77f592f13425d33e6a0bfeaa12d0",
+      "image_sha": "7db5d61188cd46ad81796e16435681f89a9b7a347c3fc147bcbdb80528ab766f"
+    }
+  ],
+  "silent_panel_ids": [
+    "P13"
+  ],
+  "pages": [
+    {
+      "panel_ids": [
+        "P11",
+        "P12",
+        "P13",
+        "P14"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P11",
+          "lettering": "And every invention starts as an **idea**."
+        },
+        {
+          "panel_id": "P12",
+          "lettering": "Ideas can be **new, useful, clever**."
+        },
+        {
+          "panel_id": "P12",
+          "lettering": "**Newness, usefulness, cleverness**."
+        },
+        {
+          "panel_id": "P14",
+          "lettering": "Take away the words, and what's left is **ness itself**:"
+        },
+        {
+          "panel_id": "P14",
+          "lettering": "the **quality of being**."
+        }
+      ],
+      "axis_labels": [
+        {
+          "panel_id": "P11",
+          "labels": []
+        },
+        {
+          "panel_id": "P12",
+          "labels": []
+        },
+        {
+          "panel_id": "P13",
+          "labels": []
+        },
+        {
+          "panel_id": "P14",
+          "labels": []
+        }
+      ]
+    },
+    {
+      "panel_ids": [
+        "P15"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P15",
+          "lettering": "All of these ness steps point the **same way**."
+        },
+        {
+          "panel_id": "P15",
+          "lettering": "That's the direction boat borrowed to make **boatness**."
+        }
+      ],
+      "axis_labels": [
+        {
+          "panel_id": "P15",
+          "labels": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+session_id: worker-TestB-1049-b1175684
+10:49:49 step 1 RUN ls plans/hq/lane_tldr/TestB/ + head plans/job_types/ops/OPS-LANE-TLDR.md
+10:49:49 step 1 EXIT 0 prev TLDR 1046 present no resp yet (one wake); type v11 read
+10:49:49 step 2 RUN cat 20261216-1046.md + session log + date
+10:49:49 step 2 EXIT 0 prev picked none exit3; stamp 1049 EST
+10:49:57 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+10:50:02 step 3 EXIT 0 fetch done
+10:50:04 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1049 --side ravi --claim
+10:50:34 step 4 EXIT 0 claimed PDF-SEG-IMAGE-U10S3-ravi-PROD PDF-SEG-IMAGE@v11 injected history+skill+standards
+10:50:34 step 5 RUN cat history files + instance + draft
+10:50:55 step 5 EXIT 0 history read; draft P11-P15, P13 silent, axis [] all
+10:50:55 step 6 RUN verify source git hash-object vs mint pins + build pages.json + submit note
+10:51:11 step 6 EXIT 0 sources 8/8 git-hash match; pages.json 2 pages 7 balloons silent P13; submit note written
+10:51:11 step 7 RUN instance deliverable checks (4) from front matter
+10:51:25 step 7 EXIT 0 deliverables 4/4 exit 0
+10:51:25 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U10S3-ravi-PROD --output plans/job_instances/PDF-SEG-IMAGE-U10S3-ravi-PROD/pages.json
+10:51:25 step 8 EXIT 0 sealed SUBMITTED own 1.0 min
+10:51:25 DECIDE STANDARD TLDR; checks counted 4 instance + 2 OPS-LANE-TLDR
+10:51:36 step 9 RUN OPS-LANE-TLDR v11 deliverable checks substituted report_file=plans/hq/lane_tldr/TestB/20261216-1049.md lane=TestB
+10:51:47 step 9 EXIT 0 OPS-LANE-TLDR checks 2/2 (total 6/6)
+10:51:47 step 10 RUN python3 plans/context/jobcommit.py TLDR-B1049 --files instance pages submit TLDR session-log --author ravi
+10:51:51 step 10 EXIT 0 jobcommit TLDR-B1049 queued
