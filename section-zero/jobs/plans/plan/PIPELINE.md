@@ -1,9 +1,6 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T13:13:05Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T13:14:51Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 265: BLOCKED 1, CLAIMABLE 18, CLAIMED 1, DONE 217, HELD 8, INVALIDATED 10, REJECTED 6, SUBMITTED 4. Claimable now 18 (noema/production 7, ravi/production 11); awaiting cross-review 4.
-# PIPELINE — testing / graduated / next (generated 2026-12-16T13:12:02Z by core/jobs/pipeline.py; do not hand-edit)
-
-Instances 253: CLAIMABLE 11, CLAIMED 1, DONE 217, HELD 8, INVALIDATED 10, REJECTED 6. Claimable now 11 (noema/production 9, ravi/production 2); awaiting cross-review 0.
+Instances 253: CLAIMABLE 10, DONE 218, HELD 8, INVALIDATED 10, REJECTED 6, SUBMITTED 1. Claimable now 10 (noema/production 8, ravi/production 2); awaiting cross-review 1.
 
 ## TESTING (in star rounds, not graduated)
 
@@ -12,39 +9,21 @@ Instances 253: CLAIMABLE 11, CLAIMED 1, DONE 217, HELD 8, INVALIDATED 10, REJECT
 
 ## GRADUATED (production instances minted for this video)
 
-- PDF-PANEL-IMAGE v8 stars 5/5 | BLOCKED 1, CLAIMABLE 4, DONE 45, REJECTED 2, SUBMITTED 4
-  - PDF-PANEL-IMAGE-U11S3P7-noema-PROD SUBMITTED
-- PDF-PANEL-IMAGE v8 stars 5/5 | CLAIMABLE 8, CLAIMED 1, DONE 45, REJECTED 2
+- PDF-PANEL-IMAGE v8 stars 5/5 | CLAIMABLE 7, DONE 46, REJECTED 2, SUBMITTED 1
   - PDF-PANEL-IMAGE-U11S2P6-noema-PROD CLAIMABLE held_on prompt fix landed upstream queueR221, awaiting reactivate
-  - PDF-PANEL-IMAGE-U11S3P7-noema-PROD CLAIMABLE
+  - PDF-PANEL-IMAGE-U11S3P7-noema-PROD SUBMITTED
   - PDF-PANEL-IMAGE-U11S3P8-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U11S4P10-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U11S4P11-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U11S4P9-noema-PROD CLAIMABLE
-  - PDF-PANEL-IMAGE-U12S3P7-ravi-PROD SUBMITTED held_on prompt fix landed upstream, awaiting reactivate
-  - PDF-PANEL-IMAGE-U12S5P11-ravi-PROD SUBMITTED held_on prompt fix landed upstream, awaiting reactivate
-  - PDF-PANEL-IMAGE-U12S7P16-ravi-PROD SUBMITTED
-  - PDF-PANEL-IMAGE-U12S3P7-ravi-PROD CLAIMED held_on prompt fix landed upstream, awaiting reactivate
   - PDF-PANEL-IMAGE-U12S5P11-ravi-PROD CLAIMABLE held_on prompt fix landed upstream, awaiting reactivate
   - PDF-PANEL-IMAGE-U12S7P16-ravi-PROD CLAIMABLE
 - PDF-SEG-CONTEXT v12 stars 5/5 | DONE 44, INVALIDATED 2
 - PDF-SEG-DRAFT v15 stars 5/5 post-star versions [15] | DONE 45, INVALIDATED 1
-- PDF-SEG-IMAGE v11 stars 5/5 | CLAIMABLE 14, CLAIMED 1
-  - PDF-SEG-IMAGE-U10S1-ravi-PROD CLAIMABLE
-  - PDF-SEG-IMAGE-U10S2-ravi-PROD CLAIMABLE
-  - PDF-SEG-IMAGE-U12S1-ravi-PROD CLAIMABLE
-  - PDF-SEG-IMAGE-U12S2-ravi-PROD CLAIMABLE
-  - PDF-SEG-IMAGE-U12S4-ravi-PROD CLAIMABLE
-  - PDF-SEG-IMAGE-U12S6-ravi-PROD CLAIMABLE
-  - PDF-SEG-IMAGE-U6S4-ravi-PROD CLAIMABLE
-  - PDF-SEG-IMAGE-U8S2-ravi-PROD CLAIMABLE
-  - PDF-SEG-IMAGE-U8S3-ravi-PROD CLAIMABLE
+- PDF-SEG-IMAGE v11 stars 5/5 | CLAIMABLE 3
   - PDF-SEG-IMAGE-U9S2-noema-PROD CLAIMABLE
-  - PDF-SEG-IMAGE-U9S2-ravi-PROD CLAIMED
   - PDF-SEG-IMAGE-U9S3-noema-PROD CLAIMABLE
-  - PDF-SEG-IMAGE-U9S3-ravi-PROD CLAIMABLE
   - PDF-SEG-IMAGE-U9S4-noema-PROD CLAIMABLE
-  - PDF-SEG-IMAGE-U9S4-ravi-PROD CLAIMABLE
 - PDF-SEGMENT v16 stars 5/5 | DONE 8, REJECTED 3
 
 ## NEXT-TO-TEST (95 catalog types, no instance yet; upstream group first, rank inside a group by instances graduation unlocks — set at mint planning)

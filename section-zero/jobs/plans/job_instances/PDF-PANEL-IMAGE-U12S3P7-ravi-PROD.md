@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U12S3P7-ravi-PROD
 type_version: 8
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: prompt fix landed upstream, awaiting reactivate
 objective: PANEL-IMAGE production panel P7 image for Unit 12 S3 from DONE PDF-SEG-DRAFT-U12S3-ravi-PROD draft; graduated type, even-unit Ravi scope, mint-ahead tldr0744 (ravi claimable depth 2, Context
   0735/0738 picked-none); CLAIMABLE for lane pick, not a star round, no hand run
@@ -137,6 +137,8 @@ history:
 - 2026-12-16T13:07:00+00:00 CLAIMABLE->CLAIMED by TestB-0804
 - 2026-12-16T13:09:39+00:00 CLAIMED->RUNNING
 - 2026-12-16T13:09:39+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U12S3P7-ravi-PROD/P7.png
+- 2026-12-16T13:14:28+00:00 SUBMITTED->IN_REVIEW by noema-queueR222
+- 2026-12-16T13:14:28+00:00 IN_REVIEW->DONE
 held_since: '2026-12-16T13:04:06+00:00'
 paused_minutes: 0.0
 held_count: 1
@@ -155,6 +157,14 @@ chain_strikes: 0
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U12S3P7-ravi-PROD/P7.png
+reviewed_at: '2026-12-16T13:14:28+00:00'
+review_wait_minutes: 4.8
+review:
+  by: noema-queueR222
+  verdict: 'yes'
+  evidence: 'checks verbatim 3/3 exit 0; pixels sample 5 claims 0 wrong: row of glowing tokens growing deeper, fine threads back to every earlier token, arrows turning together, single full frame dark void,
+    no text/collage'
+  at: '2026-12-16T13:14:28+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start
