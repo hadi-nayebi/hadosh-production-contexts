@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "TLDR-P1011",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1011.md",
+   "hq/lane_tldr/Production/20261216-1011.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1011 picked none lane_wake exit 3",
+  "enqueued_at": 1797434090.7795203
+ },
+ {
+  "job_id": "TLDR-1011",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1011-resp.md",
+   "hq/lane_tldr/Context/20261216-1011-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1011 picked none",
+  "enqueued_at": 1797434101.2176828
+ },
+ {
+  "job_id": "SWEEP-1015",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261216-1013__context__1013.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 14 drifted text files"
+ }
+]
