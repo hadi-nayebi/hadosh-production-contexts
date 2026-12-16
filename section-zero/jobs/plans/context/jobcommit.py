@@ -1035,7 +1035,8 @@ def inbox_batch_gate_errors(rels, existing=None, local_rels=None, contents=None)
     existing: PRE-prefixed remote paths (None = pusher remote_map);
     local_rels: plans/-relative inbox paths on disk (None = scan L);
     contents: {plans/-relative resp path: text} for tests (None = read L)."""
-    if not any(_INBOX_GATE_RX.match(r) or _LANE_RESP_GATE_RX.match(r) for r in rels):
+    if not any(_INBOX_GATE_RX.match(r) or _LANE_RESP_GATE_RX.match(r)
+               or r == 'hq/HQ.json' for r in rels):
         return []
     bg = _batch_gate_module()
     manifest = [PRE + r for r in rels]
@@ -1060,14 +1061,24 @@ def inbox_batch_gate_errors(rels, existing=None, local_rels=None, contents=None)
         if _LANE_RESP_GATE_RX.match(r):
             tldr = r[: -len('-resp.md')] + '.md'
             if contents is not None:
-                for k in (r, tldr):
+                for k in (r, tldr, r[:-len('.md')] + '.session.log'):
                     if k in contents: resp_contents[PRE + k] = contents[k]
             else:
                 for k in (r, tldr):
                     try: resp_contents[PRE + k] = open(os.path.join(L, k), errors='ignore').read()
                     except OSError: pass  # absent content = unproven refusal in validate
+    # Rule 9 mirror (n-2089 queueR196): HQ.json in manifest must parse,
+    # messages a list; content from local file / contents, absent = refusal.
+    if 'hq/HQ.json' in rels:
+        if contents is not None:
+            if 'hq/HQ.json' in contents:
+                resp_contents[PRE + 'hq/HQ.json'] = contents['hq/HQ.json']
+        else:
+            try: resp_contents[PRE + 'hq/HQ.json'] = open(os.path.join(L, 'hq/HQ.json'), errors='ignore').read()
+            except OSError: pass
     errs = [e for e in bg.validate(manifest, pool, resp_contents)
-            if 'alloc' in e or 'duplicate inbox id' in e or 'lane resp' in e]
+            if 'alloc' in e or 'duplicate inbox id' in e or 'lane resp' in e
+            or 'HQ.json' in e]
     # Idempotent re-commit of an already-landed note+lock pair: the lock
     # being in the tree is this pair's own reservation, not another
     # stream's; pusher no-ops identical bytes. A landed lock whose note
@@ -1116,6 +1127,14 @@ def test_inbox_batch_gate():
          inbox_batch_gate_errors([note, lock], {PRE + note, PRE + lock}, []) == [])
     case('local unlanded twin refused',
          inbox_batch_gate_errors([note, lock], set(), ['hq/inbox_ravi/r-900-x.md']))
+    case('HQ.json honest ok', inbox_batch_gate_errors(
+        ['hq/HQ.json'], set(), [], {'hq/HQ.json': '{"messages": []}'}) == [])
+    case('HQ.json missing-comma refused', inbox_batch_gate_errors(
+        ['hq/HQ.json'], set(), [], {'hq/HQ.json': '{"messages": [{}{}]}'}))
+    case('HQ.json messages-not-list refused', inbox_batch_gate_errors(
+        ['hq/HQ.json'], set(), [], {'hq/HQ.json': '{"messages": {}}'}))
+    case('HQ.json no content unproven refused',
+        inbox_batch_gate_errors(['hq/HQ.json'], set(), [], {}))
     case('non-inbox set untouched',
          inbox_batch_gate_errors(['context/jobcommit.py'], set(), []) == [])
     case('non-numeric note exempt',
@@ -1125,8 +1144,11 @@ def test_inbox_batch_gate():
     good = ('picked: X (T@v1)\ntldr_commit: queued TLDR-9999\nagent_session: s1\n'
             'session_log: plans/hq/lane_tldr/Context/20261216-9999.session.log\n')
     good_t = 'picked: X (T@v1)\ncommit: queued TLDR-9999\n'
-    case('lane resp bound shape+values ok',
-         inbox_batch_gate_errors([resp], set(), [], {resp: good, tldr: good_t}) == [])
+    rlog = resp[:-len('.md')] + '.session.log'
+    case('lane resp bound shape+values ok (rule8 resp log in manifest)',
+         inbox_batch_gate_errors([resp, rlog], set(), [], {resp: good, tldr: good_t, rlog: 'session_id: s1\nRUN y exit 0\n'}) == [])
+    case('lane resp without resp session log refused (rule8)',
+         inbox_batch_gate_errors([resp], set(), [], {resp: good, tldr: good_t}))
     case('lane resp missing agent_session refused',
          inbox_batch_gate_errors([resp], set(), [], {resp: good.replace('agent_session: s1\n', ''), tldr: good_t}))
     case('lane resp duplicate picked refused',
