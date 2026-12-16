@@ -1,0 +1,8 @@
+session_id: prod-worker-20261216-1435-c812d55e
+14:35:47 step 1 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1435 --side ravi --run-kind production --claim
+14:36:14 step 1 EXIT 4 lane_wake
+14:36:36 DECIDE exit 4 picked none, MINIMAL TLDR per body step 1
+14:36:36 step 2 RUN write TLDR plans/hq/lane_tldr/Production/20261216-1435.md
+14:36:36 step 2 EXIT 0 TLDR written
+14:36:36 step 3 RUN python3 plans/context/jobcommit.py TLDR-P1435 "Production 1435 picked none exit 4" --files plans/hq/lane_tldr/Production/20261216-1435.md plans/hq/lane_tldr/Production/20261216-1435.session.log --author ravi
+14:36:36 step 3 EXIT 0 jobcommit
