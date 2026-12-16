@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "TLDR-B1746",
+  "author": "ravi",
+  "files": [
+   "context/assets/registry-test-ravi.json",
+   "hq/inbox_ravi/ASSET-ADOPT-U2-ravi-T1-submit.md",
+   "hq/lane_tldr/TestB/20261216-1746.md",
+   "hq/lane_tldr/TestB/20261216-1746.session.log",
+   "job_instances/ASSET-ADOPT-U2-ravi-T1.md",
+   "jobs/ctx/TLDR-B1746.md"
+  ],
+  "deletes": [],
+  "lines_added": 85,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 1746 ASSET-ADOPT-U2-ravi-T1 BLOCKED diff_scope entries/0",
+  "enqueued_at": 1797461447.319489
+ },
+ {
+  "job_id": "SWEEP-1751",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1246.md"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

@@ -1,0 +1,27 @@
+session_id: testb-20261216-1746-edc6b70d
+17:47:05 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+17:47:07 step 1 EXIT 0 fresh head fetched
+17:47:15 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1746 --side ravi --claim
+17:48:13 step 2 EXIT 0 lane_wake done
+17:48:23 step 3 RUN cat plans/job_instances/ASSET-ADOPT-U2-ravi-T1.md; cat plans/hq/lane_tldr/TestB/20261216-1707-resp.md plans/hq/lane_tldr/TestB/20261216-1707.md plans/hq/lane_tldr/TestB/20261216-1707.session.log plans/job_types/_later/ASSET-ADOPT.md
+17:48:24 step 3 EXIT 0 instance and history read
+17:48:31 step 4 RUN sha256sum asset+evidence; grep -F asset_path evidence; cat registry; cat evidence
+17:48:31 step 4 EXIT 0 evidence and registry read
+17:48:38 step 5 RUN grep -rl ADOPT- plans/context/assets/ plans/hq/inbox_ravi/ | head
+17:48:38 step 5 EXIT 0 prior adopt examples searched
+17:49:07 step 6 RUN snapshot before; append registry entry ADOPT-U2-APPROVED-PDF; write submit note
+17:49:08 step 6 EXIT 0 entry appended, submit note written
+17:49:15 step 7 RUN deliverable checks from instance front matter (3) with BEFORE/AFTER snapshots
+17:49:18 step 7 EXIT 1 deliverable checks run
+17:50:02 BLOCKED step 7 diff_scope check exit 1: /entries/0 key add not allowed vs may_create /entries/ADOPT-U2-APPROVED-PDF; list append cannot pass, no hand-edit
+17:50:02 step 8 RUN python3 plans/core/jobs/jobs.py state ASSET-ADOPT-U2-ravi-T1 BLOCKED --note diff_scope-entries-0-vs-may_create-id
+17:50:02 step 8 EXIT 0 instance BLOCKED
+17:50:21 DECIDE BLOCKED not SUBMITTED: checks 2/3, diff_scope cannot pass list append; no hand-edit of instance/type
+17:50:21 step 9 RUN write TLDR plans/hq/lane_tldr/TestB/20261216-1746.md
+17:50:21 step 9 EXIT 0 TLDR written
+17:50:26 step 10 RUN OPS-LANE-TLDR deliverable checks on TLDR
+17:50:26 step 10 EXIT 1 tldr shape checks
+17:50:35 step 10b RUN bound-line counts on TLDR
+17:50:36 step 10b EXIT 0 bound lines once each
+17:50:42 step 11 RUN python3 plans/context/jobcommit.py TLDR-B1746 'TestB 1746 ASSET-ADOPT-U2 BLOCKED diff_scope' --files registry instance submit TLDR sessionlog --author ravi
+17:50:47 step 11 EXIT 0 jobcommit queued TLDR-B1746

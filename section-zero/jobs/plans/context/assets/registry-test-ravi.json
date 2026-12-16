@@ -20,6 +20,27 @@
         "pages": 16,
         "panels": 25
       }
+    },
+    {
+      "id": "ADOPT-U4-APPROVED-PDF",
+      "status": "registered",
+      "origin": "adopted",
+      "medium": "pdf",
+      "role": "approved-unit-pdf",
+      "unit": "unit-04",
+      "pdf_sha": "f9f8d28dd1d788b00c9641c1e940ccb118d544d31b97c6a2aadde23155c18044",
+      "asset_path": "plans/context/units/unit-04-APPROVED-v7.pdf",
+      "asset_sha256": "f9f8d28dd1d788b00c9641c1e940ccb118d544d31b97c6a2aadde23155c18044",
+      "evidence_path": "plans/context/units/unit-04/APPROVED.md",
+      "evidence_sha": "295e7fcc074a1cdb982940d216f394bf837fe08f593b2c090efa069ffe1ad5ad",
+      "provenance": {
+        "adopted_from": "plans/context/units/unit-04/APPROVED.md",
+        "prior_use": "Unit 4 approved at 100% reference for Unit 4 build and verification jobs"
+      },
+      "measured": {
+        "pages": 29,
+        "panels": 18
+      }
     }
   ]
 }
