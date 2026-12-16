@@ -1,0 +1,35 @@
+session_id: ctx-20261216-0230-worker
+02:30:10 step 0 RUN cd ~/workspace/section-zero/polish && mkdir -p plans/hq/lane_tldr/Context
+02:30:10 step 0 EXIT 0 stamp 20261216-0230
+02:30:10 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+02:30:14 step 1 EXIT 0 fresh git fetch muse/sz-jobs
+02:30:22 step 2 RUN ls -t plans/hq/lane_tldr/Context | head -20
+02:30:22 step 2 EXIT 0 listed previous lane files
+02:30:26 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0230 --side ravi --claim
+02:30:37 step 3 EXIT 0 lane_wake claim output in scratch ctx-wake-0230.txt
+02:30:44 step 4 RUN read history files + instance + sources (cat/head)
+02:30:44 step 4 EXIT 0 history and instance read
+02:30:50 step 5 RUN cat context_pack + segments S1 + transcript B083-B085
+02:30:50 step 5 EXIT 0 sources read
+02:30:55 step 6 RUN cat prior draft.json R5 + brief example
+02:30:55 step 6 EXIT 0 prior shape read
+02:31:13 DECIDE purpose verbatim from pack Purpose claim in all briefs; axis_labels empty, no trigger words; balloons verbatim per beat
+02:31:13 step 7 RUN python3 write draft.json briefs prompts submit note
+02:31:13 step 7 EXIT 0 draft briefs prompts submit written
+02:31:17 step 8 RUN python3 plans/core/jobs/jobs.py --help
+02:31:17 step 8 EXIT 0 jobs help read
+02:31:20 step 9 RUN python3 plans/core/jobs/jobs.py check PDF-SEG-DRAFT-U9S1-ravi-CONF
+02:31:20 step 9 EXIT 2 deliverable checks
+02:31:26 step 10 RUN extract deliverable checks from front matter and run each verbatim
+02:31:27 step 10 EXIT 0 verbatim checks run
+02:31:32 step 11 RUN python3 plans/core/jobs/jobs.py seal --help
+02:31:32 step 11 EXIT 0 seal help
+02:31:35 step 12 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U9S1-ravi-CONF --output plans/job_instances/PDF-SEG-DRAFT-U9S1-ravi-CONF/draft.json
+02:31:36 step 12 EXIT 0 seal
+02:31:41 step 13 RUN python3 plans/context/jobcommit.py --help
+02:31:41 step 13 EXIT 0 jobcommit help
+02:32:01 DECIDE queue under TLDR-0230 not instance id, prior wakes proved instance-id jobcommit rowless refusal
+02:32:01 step 14 RUN write TLDR plans/hq/lane_tldr/Context/20261216-0230.md
+02:32:01 step 14 EXIT 0 TLDR written
+02:32:10 step 15 RUN python3 plans/context/jobcommit.py TLDR-0230 context-draft-unit09-s1-conf --files <instance files> <TLDR> <session log> --author ravi
+02:32:11 step 15 EXIT 0 jobcommit TLDR-0230 queued

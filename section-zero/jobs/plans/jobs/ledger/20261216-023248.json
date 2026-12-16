@@ -1,0 +1,30 @@
+[
+ {
+  "job_id": "TLDR-0230",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-DRAFT-U9S1-ravi-CONF-submit.md",
+   "hq/lane_tldr/Context/20261216-0230.md",
+   "hq/lane_tldr/Context/20261216-0230.session.log",
+   "job_instances/PDF-SEG-DRAFT-U9S1-ravi-CONF.md",
+   "job_instances/PDF-SEG-DRAFT-U9S1-ravi-CONF/briefs/P1.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U9S1-ravi-CONF/briefs/P1.txt",
+   "job_instances/PDF-SEG-DRAFT-U9S1-ravi-CONF/briefs/P2.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U9S1-ravi-CONF/briefs/P2.txt",
+   "job_instances/PDF-SEG-DRAFT-U9S1-ravi-CONF/briefs/P3.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U9S1-ravi-CONF/briefs/P3.txt",
+   "job_instances/PDF-SEG-DRAFT-U9S1-ravi-CONF/briefs/P4.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U9S1-ravi-CONF/briefs/P4.txt",
+   "job_instances/PDF-SEG-DRAFT-U9S1-ravi-CONF/draft.json"
+  ],
+  "deletes": [],
+  "lines_added": 175,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "context-draft-unit09-s1-conf",
+  "enqueued_at": 1797406331.3745584
+ }
+]
