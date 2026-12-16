@@ -1,0 +1,21 @@
+session_id: prod-0844-1797428683
+08:44:53 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+08:44:54 step 1 EXIT 0 fresh fetch muse/sz-jobs
+08:45:02 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0844 --side ravi --run-kind production --claim
+08:45:10 step 2 EXIT 0 lane_wake claim output in scratch
+08:45:22 step 3 RUN cat instance + history files + draft.json
+08:45:40 step 4 RUN git hash-object sources + cat prior pages.json + sha256 prompt/image
+08:46:10 step 5 RUN write pages.json + submit note (python3 heredoc via stdin file)
+08:46:10 step 5 EXIT 0 pages+note written
+08:46:30 step 6 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U6S3-ravi-PROD --output plans/job_instances/PDF-SEG-IMAGE-U6S3-ravi-PROD/pages.json
+08:46:30 step 6 EXIT 0 seal
+08:46:38 step 7 RUN python3 extract+run 4 instance deliverable checks from front matter
+08:46:41 step 7 EXIT 0 instance checks
+08:46:56 step 8 RUN write TLDR file 20261216-0844.md
+08:46:56 DECIDE bold keywords goods/sport/patrol and cruise ship/houseboat/stay aboard, words unchanged per skill
+08:46:56 step 8 EXIT 0 TLDR written
+08:47:08 step 9 RUN python3 extract+run 2 OPS-LANE-TLDR v11 deliverable checks report_file=20261216-0844.md lane=Production
+08:47:08 step 9 EXIT 1 OPS checks
+08:47:31 step 9 EXIT 0 OPS checks rerun via json extract (yaml split failed in runner, checks themselves 0/0)
+08:47:31 step 10 RUN sed RUN count + python3 plans/context/jobcommit.py TLDR-P0844 "Production 0844 PDF-SEG-IMAGE-U6S3-ravi-PROD SUBMITTED" --files instance pages.json submit TLDR sessionlog --author ravi
+08:47:32 step 10 EXIT 0 jobcommit

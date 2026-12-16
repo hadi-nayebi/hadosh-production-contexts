@@ -1,0 +1,40 @@
+{
+  "segment": "S3",
+  "panel_ids": [
+    "P6"
+  ],
+  "panel_count": 1,
+  "panel_images": [
+    {
+      "panel_id": "P6",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U6S3P6-ravi-PROD/P6.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U6S3P6-ravi-PROD/P6.provenance.txt",
+      "prompt_sha": "4904f9e6c1ac46067c91c31307a13bc537cdf361239848675ab57cc1665ab34f",
+      "image_sha": "d3079086618991eb888f0ccb8c9cd192402aa10572f3644fb0cf97fc0fb1bf92"
+    }
+  ],
+  "silent_panel_ids": [],
+  "pages": [
+    {
+      "panel_ids": [
+        "P6"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P6",
+          "lettering": "Some boats carry **goods**. Others are built for **sport** or **patrol**."
+        },
+        {
+          "panel_id": "P6",
+          "lettering": "A **cruise ship** and a **houseboat** both make room for people to **stay aboard**."
+        }
+      ],
+      "axis_labels": [
+        {
+          "panel_id": "P6",
+          "labels": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+session_id: worker-testb-0845-a591321b12a8
+08:45:08 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md; ls TestB; git fetch origin muse/sz-jobs
+08:45:30 step 1 EXIT 0 type v11 read, prev 0840 TLDR no resp yet (one wake), fresh head 3351a30e2
+08:45:38 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0845 --side ravi --claim
+08:45:57 step 2 EXIT 0 claimed PDF-PANEL-IMAGE-U8S6P11-ravi-PROD kill 08:55 EST
+08:45:57 step 3 RUN cat instance, brief, prompt, history files
+08:46:14 step 3 EXIT 0 brief/prompt/history read, 0840-resp exists
+08:46:14 DECIDE verbatim prompt, view before seal, reject collage-split/off-brief, retry once verbatim only
+08:46:22 step 4 RUN media.image_gen verbatim P11.prompt.txt 1920x1080
+08:47:14 step 4 RUN true # media.image_gen attempt1 viewed: curved sphere, local maps+arrows, warm horizon glow, no text/collage
+08:47:14 step 4 EXIT 0 ok
+08:47:14 step 5 RUN python3 -c "from PIL import Image; im=Image.open('/home/hatch/workspace/imagine_media/media-generation-p11-purpose-pull-back-from-a-f-0-801d6c4d-688f-4a3b-89e5-1f34ad39142a.webp').convert('RGB'); im=im.resize((1920,1080)); im.save('plans/job_instances/PDF-PANEL-IMAGE-U8S6P11-ravi-PROD/P11.png')" && python3 -c "from PIL import Image; print(Image.open('plans/job_instances/PDF-PANEL-IMAGE-U8S6P11-ravi-PROD/P11.png').size)"
+08:47:15 step 5 EXIT 0 (1920, 1080)
+08:47:15 step 6 RUN write provenance+submit note prompt_sha 948cb898fa22 image_sha 6ffa844c1d9c
+08:47:15 step 6 EXIT 0 written
+08:47:15 step 7 RUN python3 plans/core/jobs/asset_checks.py dims plans/job_instances/PDF-PANEL-IMAGE-U8S6P11-ravi-PROD/P11.png --min-w 1920 --min-h 1080 && python3 plans/core/jobs/asset_checks.py content plans/job_instances/PDF-PANEL-IMAGE-U8S6P11-ravi-PROD/P11.png --min-std 12 && python3 plans/core/jobs/asset_checks.py still-ext plans/job_instances/PDF-PANEL-IMAGE-U8S6P11-ravi-PROD/P11.png
+08:47:17 step 7 EXIT 0 OK still png matches .png
+08:47:17 step 8 RUN jq -e --arg pid P11 --arg bf plans/job_instances/PDF-SEG-DRAFT-U8S6-ravi-PROD/briefs/P11.txt --arg pf plans/job_instances/PDF-SEG-DRAFT-U8S6-ravi-PROD/briefs/P11.prompt.txt '([.panels[]|select(.panel_id==$pid)]|length)==1 and ([.panels[]|select(.panel_id==$pid)][0]|.brief_file==$bf and .prompt_file==$pf)' plans/job_instances/PDF-SEG-DRAFT-U8S6-ravi-PROD/draft.json && python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-U8S6P11-ravi-PROD/P11.provenance.txt prompt_sha plans/job_instances/PDF-SEG-DRAFT-U8S6-ravi-PROD/briefs/P11.prompt.txt && python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-U8S6P11-ravi-PROD/P11.provenance.txt image_sha plans/job_instances/PDF-PANEL-IMAGE-U8S6P11-ravi-PROD/P11.png && python3 plans/core/jobs/asset_checks.py provenance plans/job_instances/PDF-PANEL-IMAGE-U8S6P11-ravi-PROD/P11.provenance.txt --require prompt,model,seed_or_id,plan_row,cite && awk -v t='plans/job_instances/PDF-SEG-DRAFT-U8S6-ravi-PROD/briefs/P11.prompt.txt' '{for(i=1;i<=NF;i++) if($i==t) f=1} END{exit !f}' plans/job_instances/PDF-SEG-DRAFT-U8S6-ravi-PROD/briefs/P11.txt && awk -v t='P11' '{for(i=1;i<=NF;i++) if($i==t) f=1} END{exit !f}' plans/job_instances/PDF-SEG-DRAFT-U8S6-ravi-PROD/briefs/P11.txt
+08:47:17 step 8 EXIT 0 OK 5 keys ok
+08:47:17 step 9 RUN python3 plans/core/jobs/container_checks.py note plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U8S6P11-ravi-PROD-submit.md --instance PDF-PANEL-IMAGE-U8S6P11-ravi-PROD --keys result
+08:47:17 step 9 EXIT 0 note: PASS
+08:47:25 step 10 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U8S6P11-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U8S6P11-ravi-PROD/P11.png
+08:47:43 step 10 EXIT 0 seal SUBMITTED own 1.6
+08:47:51 step 11 RUN OPS-LANE-TLDR v11 deliverable checks (2) on TLDR
+08:47:51 step 11 EXIT 0 OPS checks pass
+08:47:59 step 12 RUN python3 plans/context/jobcommit.py TLDR-B0845 TestB 0845 PDF-PANEL-IMAGE-U8S6P11-ravi-PROD submitted P11 --files instance P11.png provenance submit TLDR session --author ravi
