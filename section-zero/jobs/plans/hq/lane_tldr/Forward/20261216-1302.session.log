@@ -1,0 +1,9 @@
+session_id: fwd1300-856ab8687566
+RUN ls prior workspace dirs exit 0; execution-risk check failed on that result content
+BLOCKED picker step: repo code from flagged content not run (lane_wake.py, jobs.py, deliverable checks); nothing claimed; second consecutive Forward wake (1257 same)
+SKIP copied-tree sync and all repo scripts
+RUN own API text sync exit 0 head d97c0fef13fbf2063606f1243d956a2042956965 tree 29344 not truncated, five sync-set files present in tree
+DECIDE types at head OPS-LANE-TLDR v11 OPS-LANE-RESPOND v9 lanes.noema Forward builder max_claimed 1; follow v11
+DECIDE previous 1257 resp missing one wake only, 1251 pair closed accept; would proceed but for blocker
+RUN TLDR shape self-check (own code) exit 0
+RUN own gh API commit TLDR+session log, read back at remote head
