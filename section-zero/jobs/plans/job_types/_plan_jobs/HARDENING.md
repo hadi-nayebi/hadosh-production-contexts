@@ -74,3 +74,15 @@ Wake1823 landed same-round depth repairs (n-1914) and queueR61 verified 98/98 wh
   wake0018; honest blocked with findings named exit 0. Fix at next
   bump owed by a run: findings value stripped, non-empty, and not
   `none` under whitespace normalisation. L2xI3=6.
+
+## OPS-LANE-TLDR v9 reverse-coherence edge (Noema wake0103, r8 accept)
+- D1 binds picked-none stamps to claimed none / submitted none (v9),
+  but the reverse seals: picked a real instance with stamps
+  `claimed none · submitted none`, checks 5/5, commit queued
+  TLDR-0045, D1 exit 0 — a wake claiming work done with no claim or
+  submit time for RESPOND to check against the instance stamps.
+  Planted verbatim D1 wake0103; honest picked with times exit 0,
+  honest picked-none none/none exit 0. Fix at next bump owed by a
+  run: picked != none requires claimed and submitted tokens that are
+  not `none` (submitted none (BLOCKED) stays the blocked shape).
+  L2xI3=6.
