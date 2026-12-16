@@ -1,0 +1,14 @@
+session_id: testb-worker-20261216-1143-a1
+11:43:53 step 1 RUN read OPS-LANE-TLDR type + git fetch
+11:44:04 step 1 EXIT 0 type v11 read fetch d96ceba6e
+11:44:04 step 2 RUN check prev 1140 resp in fresh git + local
+11:44:09 step 2 EXIT 0 prev 1140 resp missing one wake only proceed
+11:44:09 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1143 --side ravi --claim
+11:44:28 step 3 EXIT 3 NONE claimable review-list 4
+11:44:28 DECIDE picked none exit3 stop per OPS-LANE-TLDR, prev 1140 resp still missing named in findings
+11:44:28 step 4 RUN write TLDR 20261216-1143.md
+11:44:28 step 4 EXIT 0 TLDR written
+11:44:28 step 5 RUN shape check via lane_pair bound lines grep
+11:44:33 step 5 EXIT 0 shape 9 bound lines session_id first
+11:44:33 step 6 RUN python3 plans/context/jobcommit.py TLDR-B1143 TestB-1143-picked-none --files plans/hq/lane_tldr/TestB/20261216-1143.md plans/hq/lane_tldr/TestB/20261216-1143.session.log --author ravi
+11:44:34 step 6 EXIT 0 jobcommit queued TLDR-B1143

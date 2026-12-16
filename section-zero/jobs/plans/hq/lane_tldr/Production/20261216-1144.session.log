@@ -1,0 +1,14 @@
+session_id: prod-1144-fe34a9be364c
+11:44:31 step 1 RUN cat plans/hq/lane_tldr/Production/20261216-1141.md and resp check
+plans/hq/lane_tldr/Production/20261216-1141-resp.md
+11:44:31 step 1 EXIT 0 previous TLDR 1141 has resp
+11:44:39 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+11:44:39 step 2 EXIT 0 FETCH_HEAD bffddbfbb
+11:44:39 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1144 --side ravi --run-kind production --claim
+11:45:04 step 3 EXIT 3 NONE claimable; review-instead 5 listed
+11:45:04 step 4 RUN python3 count production instances by side/lifecycle in plans/job_instances
+11:45:11 step 4 EXIT 0 ravi 0 CLAIMABLE/205 DONE/5 REJECTED/3 INVALIDATED; noema 4 CLAIMABLE/4 SUBMITTED/31 DONE/3 INVALIDATED
+11:45:11 DECIDE exit 3 picked none, stop per body step 1
+11:45:11 step 5 RUN write TLDR 20261216-1144.md and run OPS-LANE-TLDR v11 deliverable-1 check
+11:45:15 step 5 EXIT 0 TLDR_CHECK_OK
+11:45:15 step 6 RUN python3 plans/context/jobcommit.py TLDR-P1144 "Production 1144 picked none" --files plans/hq/lane_tldr/Production/20261216-1144.md plans/hq/lane_tldr/Production/20261216-1144.session.log --author ravi

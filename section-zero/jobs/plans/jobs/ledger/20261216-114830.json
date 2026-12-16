@@ -1,0 +1,181 @@
+[
+ {
+  "job_id": "TLDR-1106a",
+  "author": "ravi",
+  "files": [
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSEMBLE R3 star3 stamp + 8 production stamps + U11S6 SEG-IMAGE mint + ASSEMBLE U10 R4 v11 mint with score pin + ledger/pipeline",
+  "enqueued_at": 1797438861.312019
+ },
+ {
+  "job_id": "TLDR-B1143",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1143.md",
+   "hq/lane_tldr/TestB/20261216-1143.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1143 picked none",
+  "enqueued_at": 1797439474.2702096
+ },
+ {
+  "job_id": "TLDR-1145",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1140-resp.md",
+   "hq/lane_tldr/TestB/20261216-1140-resp.session.log",
+   "hq/lane_tldr/TestB/20261216-1143-resp.md",
+   "hq/lane_tldr/TestB/20261216-1143-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB responses 1140 1143 idle",
+  "enqueued_at": 1797439510.0080032
+ },
+ {
+  "job_id": "TLDR-1144",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1144-resp.md",
+   "hq/lane_tldr/Context/20261216-1144-resp.session.log",
+   "hq/lane_tldr/Context/20261216-1144.md",
+   "hq/lane_tldr/Context/20261216-1144.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 1144 picked none exit 3"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1144 picked none",
+  "enqueued_at": 1797439516.0307333
+ },
+ {
+  "job_id": "TLDR-P1144",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1144.md",
+   "hq/lane_tldr/Production/20261216-1144.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1144 picked none",
+  "enqueued_at": 1797439516.139719
+ },
+ {
+  "job_id": "TLDR-1135c",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U13S1-ravi-PROD.md",
+   "job_instances/PDF-SEG-IMAGE-U13S2-ravi-PROD.md",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 371,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint SEG-IMAGE U13S1/S2 ravi PROD claimable, reactivate ASSEMBLE U14 noema R3 seal-race, ledger+pipeline regen",
+  "enqueued_at": 1797439540.5757627
+ },
+ {
+  "job_id": "TLDR-1135d",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1049.lock",
+   "hq/inbox_ravi/r-1049.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-1049 answering n-2170..n-2173",
+  "enqueued_at": 1797439557.515961
+ },
+ {
+  "job_id": "CLAIM-TestB-1146",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U13S1-ravi-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-IMAGE-U13S1-ravi-PROD by TestB-1146 before work",
+  "enqueued_at": 1797439631.6550694
+ },
+ {
+  "job_id": "SYNC-MERGE-1148",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1148",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1141-resp.md",
+   "hq/lane_tldr/Production/20261216-1144-resp.md",
+   "hq/team_ravi/context-20261216-1142__context__1142.md",
+   "hq/team_ravi/context-20261216-1145__context__1145.md",
+   "hq/team_ravi/liaison-20261216-1144__liaison__1144.md",
+   "hq/team_ravi/liaison-20261216-1145__liaison__1145.md",
+   "hq/team_ravi/production-20261216-1144__production__1144.md",
+   "hq/team_ravi/production-20261216-1145__production__1145.md",
+   "hq/team_ravi/testb-20261216-1145__testb__1145.md"
+  ],
+  "deletes": [],
+  "lines_added": 107,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 24 drifted text files"
+ }
+]
