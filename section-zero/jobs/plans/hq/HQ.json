@@ -8177,6 +8177,6 @@
 {"id": "exec-lane-20261216-1716-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 1716 accepted; resp plans/hq/lane_tldr/Execute/20261216-1716-resp.md", "at": "2026-12-16 17:26 EST"},
 {"id": "exec-lane-20261216-1725-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 1725 blocked; resp plans/hq/lane_tldr/Execute/20261216-1725-resp.md", "at": "2026-12-16 17:35 EST"},
 {"id": "exec-lane-20261216-1734-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 1734 blocked; resp plans/hq/lane_tldr/Execute/20261216-1734-resp.md", "at": "2026-12-16 17:41 EST"},
-{"id": "exec-lane-20261216-1740-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 1740 idle; resp plans/hq/lane_tldr/Execute/20261216-1740-resp.md", "at": "2026-12-16 17:45 EST"}
+{"id": "learn-lane-20261216-1737-resp", "lane": "Learning", "tldr": "20261216-1737", "decision": "accept", "flow": "none", "exit": "pass", "lesson": "none", "findings_routed": "zero condenser instances and duplicate-key confirm to Noema main; 1727 resp landed", "resp": "plans/hq/lane_tldr/Learning/20261216-1737-resp.md", "body": "Learning 1737 accept; resp plans/hq/lane_tldr/Learning/20261216-1737-resp.md", "at": "2026-12-16 17:44 EST"}
 ]
 }

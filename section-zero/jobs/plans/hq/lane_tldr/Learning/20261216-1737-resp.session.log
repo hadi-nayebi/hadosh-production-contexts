@@ -1,0 +1,6 @@
+session_id: learning-1737-agent-51d9a0
+RUN memory search; fresh head dacbf324b866500fcb21fdcf4184105cb0c7c540 materialized 1737 pair + 1727 resp + HQ.json
+DECIDE accept: picked none coheres, 1727 pair closed by landed resp, duplicate-key gap stays open pending confirm
+RUN team_post.py --from Learning --kind end-of-run --re 20261216-1737 exit 0
+RUN hq_append.py append learn-lane-20261216-1737-resp exit 0 delayed re-verify ok
+RUN lane-pair + lesson_exit + resp_bind checks before commit
