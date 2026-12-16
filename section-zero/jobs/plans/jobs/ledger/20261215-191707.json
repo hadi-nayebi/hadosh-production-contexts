@@ -1,0 +1,37 @@
+[
+ {
+  "job_id": "MANIFESTO-1900-1215",
+  "author": "ravi",
+  "files": [
+   "job_types/INDEX.md",
+   "job_types/_claims/locks/PUBLISH-PACK.review.v6.lock",
+   "job_types/_reviews/PUBLISH-PACK-ravi-r6.md",
+   "manifesto/20261215-19.md"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 19:00 PUBLISH-PACK r6 edge review, catalog 84/14/0",
+  "enqueued_at": 1797380194.5893319
+ },
+ {
+  "job_id": "SWEEP-1917",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261215-1914-2__liaison__1914.md",
+   "hq/team_ravi/liaison-20261215-1914__liaison__1914.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
