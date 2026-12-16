@@ -44,6 +44,28 @@ ASSIGNMENT_RE = re.compile(
 SHADOW_EXCLUDE = {"_reviews", "_writer", "__pycache__"}
 
 
+def catalog_phrase(written, assigned, reviewed):
+    """Denominator rule (Ravi 2026-12-16): counted = ASSIGNMENT row AND
+    canonical cross-review; other written files are unlisted drafts."""
+    counted = set(written) & set(assigned) & set(reviewed)
+    drafts = sorted(set(written) - counted)
+    phrase = f"{len(counted)} counted"
+    if drafts:
+        phrase += f" + {len(drafts)} unlisted draft{'s' if len(drafts) != 1 else ''} ({', '.join(drafts)})"
+    return phrase, counted, drafts
+
+
+def written_types(root):
+    out = set()
+    for path in sorted(root.glob("*/*.md")):
+        if path.parent.name.startswith("_"):
+            continue
+        match = re.search(r"^type_id:\s*(\S+)", path.read_text(encoding="utf-8", errors="replace"), re.M)
+        if match and re.fullmatch(r"[A-Z][A-Z0-9-]*", match.group(1)):
+            out.add(match.group(1))
+    return out
+
+
 def assignment_map(root):
     text = (root / "ASSIGNMENT.md").read_text(encoding="utf-8")
     return {type_id: group for type_id, group in ASSIGNMENT_RE.findall(text)}
@@ -143,9 +165,13 @@ def run_census(root=ROOT, checker=None):
             }
         )
 
+    phrase, counted, drafts = catalog_phrase(written_types(root), set(groups), set(latest))
     return {
         "review_files": len(reviews),
         "types_reviewed": len(latest),
+        "counted": len(counted),
+        "unlisted_drafts": drafts,
+        "catalog_phrase": phrase,
         "pass": sum(1 for item in results if item["pass"]),
         "stale": [item for item in results if not item["pass"]],
         "results": results,
@@ -172,7 +198,7 @@ def print_text(census):
         return
     print(
         "review_census: "
-        f"{census['review_files']} files, {census['types_reviewed']} types, "
+        f"{census['review_files']} files, {census['catalog_phrase']}, "
         f"{census['pass']} PASS, {len(census['stale'])} stale"
     )
     for item in census["stale"]:
@@ -197,7 +223,9 @@ def selftest():
         (root / "ASSIGNMENT.md").write_text(
             "| 1 | X-ONE | asset | Ravi | Noema | written |\n", encoding="utf-8"
         )
-        (root / "asset" / "X-ONE.md").write_text("canonical\n", encoding="utf-8")
+        (root / "asset" / "X-ONE.md").write_text("---\ntype_id: X-ONE\n---\ncanonical\n", encoding="utf-8")
+        (root / "tldr").mkdir()
+        (root / "tldr" / "TLDR-NOEMA.md").write_text("---\ntype_id: TLDR-NOEMA\n---\ndraft\n", encoding="utf-8")
         (root / "assets" / "X-ONE.md").write_text("stale duplicate\n", encoding="utf-8")
         (root / "reviews" / "X-ONE.md").write_text("superseded review\n", encoding="utf-8")
         (root / "_reviews" / "X-ONE-noema-r1.md").write_text("old\n", encoding="utf-8")
@@ -222,6 +250,9 @@ def selftest():
             census["errors"] == [],
             census["review_files"] == 2,
             census["types_reviewed"] == 1,
+            census["counted"] == 1,
+            census["unlisted_drafts"] == ["TLDR-NOEMA"],
+            census["catalog_phrase"] == "1 counted + 1 unlisted draft (TLDR-NOEMA)",
             census["pass"] == 1,
             seen == [("X-ONE-noema-r2.md", "asset/X-ONE.md")],
             census["shadow_files"] == ["assets/X-ONE.md", "reviews/X-ONE.md"],

@@ -1,6 +1,6 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T18:28:19Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T18:29:42Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 398: BLOCKED 1, CLAIMABLE 7, CLAIMED 2, DONE 354, HELD 10, INVALIDATED 17, REJECTED 6, SUBMITTED 1. Claimable now 7 (noema/test 1, ravi/production 3, ravi/test 3); awaiting cross-review 1.
+Instances 398: BLOCKED 1, CLAIMABLE 6, CLAIMED 1, DONE 354, HELD 10, INVALIDATED 17, KILLED 1, REJECTED 6, SUBMITTED 2. Claimable now 6 (ravi/production 3, ravi/test 3); awaiting cross-review 2.
 Catalog: 101 counted + 1 unlisted draft (TLDR-NOEMA); star denominator 505.
 
 TEST SLOTS OPEN: 1 (non-TLDR types in testing 2/3, Hadi 2026-12-16 12:19; TLDR/lane types 2, uncapped) — MINT FAULT: refill from NEXT-TO-TEST this run
@@ -12,12 +12,11 @@ MINT-AHEAD THIN (<2 open test instances): ASSET-PLAN 1
   - ASSET-PLAN-U5-ravi-R4 CLAIMABLE
 - OPS-LANE-RESPOND v9 stars 0/5 | no instances
 - OPS-LANE-TLDR v11 stars 0/5 | no instances
-- PDF-LEGIBILITY v12 stars 0/5 | BLOCKED 1, CLAIMABLE 3, CLAIMED 1, DONE 6, HELD 2, INVALIDATED 4, SUBMITTED 1
+- PDF-LEGIBILITY v12 stars 0/5 | BLOCKED 1, CLAIMABLE 2, CLAIMED 1, DONE 6, HELD 2, INVALIDATED 4, KILLED 1, SUBMITTED 1
   - PDF-LEGIBILITY-U1-ravi-CAL1 CLAIMABLE
   - PDF-LEGIBILITY-U10-noema-R1 SUBMITTED
   - PDF-LEGIBILITY-U12-ravi-R4V11 HELD held_on superseded by PDF-LEGIBILITY-U12-ravi-R4C at v12 (same pins); v11 cannot seal measure_method, never rerun mixed version
-  - PDF-LEGIBILITY-U14-noema-R3C CLAIMABLE
-  - PDF-LEGIBILITY-U14-ravi-R3C CLAIMED
+  - PDF-LEGIBILITY-U14-noema-R3C CLAIMED
   - PDF-LEGIBILITY-U14-ravi-R3V11 HELD held_on superseded by PDF-LEGIBILITY-U14-ravi-R3C at v12 (same pins); v11 cannot seal measure_method, never rerun mixed version
   - PDF-LEGIBILITY-U4-ravi-CAL2 CLAIMABLE
 
@@ -26,7 +25,7 @@ MINT-AHEAD THIN (<2 open test instances): ASSET-PLAN 1
 - PDF-ASSEMBLE v12 stars 5/5 post-star versions [12] | no instances
 - PDF-PANEL-IMAGE v8 stars 5/5 | DONE 113, REJECTED 2
 - PDF-SEG-CONTEXT v12 stars 5/5 | DONE 47, INVALIDATED 2
-- PDF-SEG-DRAFT v15 stars 5/5 post-star versions [15] | CLAIMABLE 3, DONE 45, INVALIDATED 1
+- PDF-SEG-DRAFT v15 stars 5/5 | CLAIMABLE 3, DONE 45, INVALIDATED 1
   - PDF-SEG-DRAFT-U7S2-ravi-PROD CLAIMABLE
   - PDF-SEG-DRAFT-U7S3-ravi-PROD CLAIMABLE
   - PDF-SEG-DRAFT-U7S4-ravi-PROD CLAIMABLE

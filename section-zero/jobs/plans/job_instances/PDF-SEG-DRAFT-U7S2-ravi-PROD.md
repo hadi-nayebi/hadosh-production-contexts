@@ -105,7 +105,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-DRAFT-U7S2-ravi-PROD
 type_version: 15
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'PDF-SEG-DRAFT draft unit-07 S2 panels P3,P4 (B068,B068.1) from PDF-SEG-CONTEXT-U7S2-ravi-PROD context pack; production run (Hadi 03:13 D21: graduated type, all remaining instances for this video
   minted; one run, side-chat agent review, no both-sides cross-run); output kept as real draft, not shown to Hadi before Unit 6 stamped'
@@ -139,8 +139,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Production-1329
+claimed_at: '2026-12-16T18:29:53+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -169,7 +169,10 @@ lead_inbox: inbox_ravi
 history:
 - 2026-12-16T17:36:28+00:00 PLANNED->PENDING minted
 - 2026-12-16T17:38:30+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T18:29:53+00:00 CLAIMABLE->CLAIMED by Production-1329
+kill_at: '2026-12-16T18:49:53+00:00'
+skill_path: plans/job_types/_skills/PDF-SEG-DRAFT.skill.md
+skill_sha: ccdc00e60b3e56a45b334c285066358996be43e82e5445186477325f0a6bdf6a
 ---
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
 ## 1. Start

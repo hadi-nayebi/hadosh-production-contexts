@@ -222,8 +222,24 @@ def check_text(name, text):
             errs.append(f"{name}: video-specific token /{pat}/ (types are video-agnostic)")
     return errs
 
+def catalog_phrase(written, assigned, reviewed):
+    """Denominator rule (Ravi 2026-12-16): a type counts only with an
+    ASSIGNMENT row AND a canonical cross-review; every other written
+    type file is an unlisted draft (TLDR-NOEMA), named, never counted."""
+    counted = set(written) & set(assigned) & set(reviewed)
+    drafts = sorted(set(written) - counted)
+    phrase = f"{len(counted)} counted"
+    if drafts:
+        phrase += f" + {len(drafts)} unlisted draft{'s' if len(drafts) != 1 else ''} ({', '.join(drafts)})"
+    return phrase, counted, drafts
+
 def main():
     if "--test" in sys.argv:
+        # denominator plants: unlisted draft + listed-but-unreviewed excluded
+        ph, ct, dr = catalog_phrase({"A", "B", "TLDR-NOEMA"}, {"A", "B"}, {"A"})
+        assert ph == "1 counted + 2 unlisted drafts (B, TLDR-NOEMA)" and ct == {"A"} and dr == ["B", "TLDR-NOEMA"], ph
+        ph2, _, dr2 = catalog_phrase({"A"}, {"A"}, {"A"})
+        assert ph2 == "1 counted" and dr2 == [], ph2
         good = "---\n" + "\n".join(f"{f}: x" for f in REQUIRED) + \
                "\n" + \
                'instance_id: ""\nlifecycle: ""\nclaimed_by: ""\n---\n' + \
@@ -286,18 +302,24 @@ def main():
         print(f"check_types --test PASS (good clean, bad refused x{len(got)}; gates W-EST/W-NOTE/W-EQUAL/W-FILL planted 12/12; run_kind instance-field plant 2/2)")
         return 0
     files = sorted(p for p in ROOT.rglob("*.md") if not any(part.startswith("_") for part in p.relative_to(ROOT).parts[:-1]))  # skip _writer, _retired_drafts, _reviews, _claims (2026-12-15: retired drafts were counted)
-    errs, warns, checked = [], [], 0
+    errs, warns, checked, written = [], [], 0, set()
     for p in files:
         text = p.read_text(errors="replace")
         if re.search(r"^written_by:", text, re.M):  # template-shape written types only; older drafts are starting material
             checked += 1
+            m = re.search(r"^type_id:\s*(\S+)", text, re.M)
+            if m: written.add(m.group(1))
             errs += check_text(str(p.relative_to(ROOT)), text)
             warns += warn_text(str(p.relative_to(ROOT)), text)
     strict = "--strict" in sys.argv
     for e in errs: print("DEFECT", e)
     for w in warns: print(("DEFECT " if strict else "WARN ") + w)
     by = {k: len({w.split(":")[0].split(" ", 1)[1] for w in warns if w.startswith(k)}) for k in ("W-EST", "W-NOTE", "W-EQUAL", "W-FILL", "W-LAYER")}
-    print(f"check_types: {checked} written type files, {len(errs)} defects; gates (types flagged) "
+    assigned = set(re.findall(r"^\|\s*\d+\s*\|\s*([A-Z0-9-]+)\s*\|", (ROOT / "ASSIGNMENT.md").read_text(), re.M))
+    reviewed = {m.group(1) for p in (ROOT / "_reviews").glob("*.md")
+                if (m := re.match(r"(.+)-(?:ravi|noema)-r\d+\.md$", p.name))}
+    phrase, _, _ = catalog_phrase(written, assigned, reviewed)
+    print(f"check_types: {phrase} ({checked} written type files checked), {len(errs)} defects; gates (types flagged) "
           + " ".join(f"{k}={v}" for k, v in by.items()) + (" [STRICT]" if strict else " [warn mode; --strict refuses]"))
     return 1 if errs or (strict and warns) else 0
 

@@ -30,6 +30,14 @@ def fm(path):
         if m: d[m.group(1)] = m.group(2).strip("'\"")
     return d
 
+def catalog_phrase(counted_n, drafts):
+    """Denominator rule (Ravi 2026-12-16): counted = ASSIGNMENT row AND
+    canonical cross-review; other written files are unlisted drafts."""
+    phrase = f"{counted_n} counted"
+    if drafts:
+        phrase += f" + {len(drafts)} unlisted draft{'s' if len(drafts) != 1 else ''} ({', '.join(drafts)})"
+    return phrase
+
 def collect(plans=PLANS):
     inst = []
     idir = os.path.join(plans, "job_instances")
@@ -53,7 +61,22 @@ def collect(plans=PLANS):
                 # (2026-12-16 12:00 manifesto); a real type_id is one token
                 if d.get("type_id") and re.fullmatch(r"[A-Z][A-Z0-9-]*", d["type_id"]):
                     catalog[d["type_id"]] = d
-    return inst, ledger, catalog
+    # Denominator rule: only ASSIGNMENT + canonical cross-review counts;
+    # TLDR-NOEMA (neither) is an unlisted draft, never NEXT-TO-TEST.
+    assigned = set()
+    try:
+        assigned = set(re.findall(r"^\|\s*\d+\s*\|\s*([A-Z0-9-]+)\s*\|",
+                                  open(os.path.join(tdir, "ASSIGNMENT.md")).read(), re.M))
+    except OSError:
+        pass
+    reviewed = set()
+    rdir = os.path.join(tdir, "_reviews")
+    for f in os.listdir(rdir) if os.path.isdir(rdir) else []:
+        m = re.match(r"(.+)-(?:ravi|noema)-r\d+\.md$", f)
+        if m: reviewed.add(m.group(1))
+    counted = {t: d for t, d in catalog.items() if t in assigned and t in reviewed}
+    drafts = sorted(set(catalog) - set(counted))
+    return inst, ledger, counted, drafts
 
 TEST_SLOTS = 3   # Hadi 2026-12-16 12:19: up to three non-TLDR types in testing at all times
 MINT_AHEAD = 2   # Hadi 2026-12-16 12:19: each minted >=2 rounds ahead
@@ -73,7 +96,7 @@ def is_lane_type(t, cat):
     """TLDR/lane types are uncapped (Hadi 12:19): OPS-LANE-*, *TLDR*, group tldr."""
     return t.startswith("OPS-LANE-") or "TLDR" in t or cat.get("group") == "tldr"
 
-def render(inst, ledger, catalog, now=None, gaps=None):
+def render(inst, ledger, catalog, now=None, gaps=None, drafts=()):
     now = now or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     by_type = defaultdict(list)
     for i in inst: by_type[i.get("type_id", "?")].append(i)
@@ -85,7 +108,8 @@ def render(inst, ledger, catalog, now=None, gaps=None):
            + f". Claimable now {len(claimable)}"
            + " (" + ", ".join(f"{k} {v}" for k, v in sorted(Counter(
                (i.get('side','?') + '/' + (i.get('run_kind') or 'test')) for i in claimable).items())) + ")"
-           + f"; awaiting cross-review {len(submitted)}.", ""]
+           + f"; awaiting cross-review {len(submitted)}.",
+           f"Catalog: {catalog_phrase(len(catalog), list(drafts))}; star denominator {5 * len(catalog)}.", ""]
     def rows(types, kind=None):
         for t in types:
             j = ledger.get(t, {})
@@ -179,8 +203,19 @@ def main(argv):
                 "---\ntype_id: GROUP-NAME            # unique, sortable\ngroup: pdf\n---\n")
             open(os.path.join(td, "job_types", "pdf", "REAL-TYPE.md"), "w").write(
                 "---\ntype_id: REAL-TYPE\ngroup: pdf\n---\n")
-            _, _, cat2 = collect(plans=td)
+            os.makedirs(os.path.join(td, "job_types", "tldr"))
+            open(os.path.join(td, "job_types", "tldr", "TLDR-NOEMA.md"), "w").write(
+                "---\ntype_id: TLDR-NOEMA\ngroup: tldr\n---\n")
+            open(os.path.join(td, "job_types", "ASSIGNMENT.md"), "w").write(
+                "| 1 | REAL-TYPE | pdf | Ravi | Noema | written |\n")
+            os.makedirs(os.path.join(td, "job_types", "_reviews"))
+            open(os.path.join(td, "job_types", "_reviews", "REAL-TYPE-noema-r1.md"), "w").write("review\n")
+            _, _, cat2, drafts2 = collect(plans=td)
             assert list(cat2) == ["REAL-TYPE"], cat2  # template placeholder is not a type
+            # 16-18 denominator: unlisted+unreviewed draft excluded + named
+            assert drafts2 == ["TLDR-NOEMA"], drafts2
+            assert catalog_phrase(len(cat2), drafts2) == "1 counted + 1 unlisted draft (TLDR-NOEMA)"
+            assert "TLDR-NOEMA" not in render([], {}, cat2, now="T", gaps=set(), drafts=drafts2).split("NEXT-TO-TEST")[1]
         # 9-11 MAIN-1213 slot guard: planted 1 atomic + 2 lane types -> 2 open, thin flagged
         led2 = {"X": {"stars": []}, "OPS-LANE-TLDR": {"stars": []}, "OPS-LANE-RESPOND": {"stars": []}}
         cat2b = {k: {"group": "ops" if k.startswith("OPS") else "pdf"} for k in led2}
@@ -200,8 +235,9 @@ def main(argv):
         assert "CATALOG GAP REVIEW DUE (graduated=10): write plan/gap_reviews/GAP-10.md" in sg, sg
         sq = render([], ledg, {t: {"group": "pdf"} for t in ledg}, now="T", gaps={"GAP-10.md"})
         assert "CATALOG GAP REVIEW DUE" not in sq
-        print("pipeline selftest 15/15 PASS"); return 0
-    text = render(*collect())
+        print("pipeline selftest 18/18 PASS"); return 0
+    _inst, _ledger, _catalog, _drafts = collect()
+    text = render(_inst, _ledger, _catalog, drafts=_drafts)
     dest = os.path.join(PLANS, "plan", "PIPELINE.md")
     if "--check" in argv:
         try: cur = open(dest, encoding="utf-8").read()

@@ -998,6 +998,7 @@ ROWLESS_OK = (re.compile(r'^job_types/(?!.*job_instances/).+'),
               re.compile(r'^hq/lane_tldr/[A-Za-z0-9_./-]+\.(?:md|session\.log)$'),
               re.compile(r'^hq/FOCUS\.md$'),
               re.compile(r'^hq/HADI_SHARED\.jsonl$'),
+              re.compile(r'^hq/TIME_LEDGER(?:_HISTORY\.jsonl|\.md)$'),  # 2026-12-16: manifesto step 6 enqueues TIME_LEDGER; refused rowless, ledger could not land
               re.compile(r'^hq/HQ\.json$'),  # HQ-CORRUPT-0416: append-only lane log (hq_append.py is the only writer); repair commit refused 'no job file' without this
               re.compile(r'^hq/RAVI_MISTAKES\.md$'),  # 03:13 UUID + film-output entries refused 'no job file' (MAIN-0255c); a mistake log is paperwork, rowless  # Hadi 00:21: every Hadi message shared with Noema, ledger rowless
               re.compile(r'^plan/[A-Za-z0-9_./-]+\.md$'),
@@ -1047,6 +1048,8 @@ def test_rowless():
     case('RAVI_MISTAKES rowless, other hq md + lookalike refused', rowless_ok(['hq/RAVI_MISTAKES.md'])
          and not rowless_ok(['hq/RAVI_MISTAKES.md.bak']) and not rowless_ok(['hq/OTHER_MISTAKES.md']))
     case('hq other refused', not rowless_ok(['hq/NUMBERS.json']))
+    case('TIME_LEDGER rowless, lookalike refused', rowless_ok(['hq/TIME_LEDGER.md', 'hq/TIME_LEDGER_HISTORY.jsonl', 'hq/time_of_day.py'])
+         and not rowless_ok(['hq/TIME_LEDGER.md.bak']))
     case('HQ.json append log rowless, lookalikes refused (HQ-CORRUPT-0416)',
          rowless_ok(['hq/HQ.json', 'context/hq_append.py', 'context/jobcommit.py'])
          and not rowless_ok(['hq/HQ.json.bak']) and not rowless_ok(['hq/HQ2.json']))

@@ -28,6 +28,33 @@ def catalog():
     return types
 
 
+def catalog_phrase(written, assigned, reviewed):
+    """Denominator rule (Ravi 2026-12-16): counted = ASSIGNMENT row AND
+    canonical cross-review; other written files are unlisted drafts."""
+    counted = set(written) & set(assigned) & set(reviewed)
+    drafts = sorted(set(written) - counted)
+    phrase = f"{len(counted)} counted"
+    if drafts:
+        phrase += f" + {len(drafts)} unlisted draft{'s' if len(drafts) != 1 else ''} ({', '.join(drafts)})"
+    return phrase, counted, drafts
+
+
+def written_types():
+    out = set()
+    for p in HERE.glob("*/*.md"):
+        if p.parent.name.startswith("_"):
+            continue
+        m = re.search(r"^type_id:\s*(\S+)", p.read_text(errors="replace"), re.M)
+        if m and re.fullmatch(r"[A-Z][A-Z0-9-]*", m.group(1)):
+            out.add(m.group(1))
+    return out
+
+
+def reviewed_types():
+    return {m.group(1) for p in (HERE / "_reviews").glob("*.md")
+            if (m := re.match(r"(.+)-(?:ravi|noema)-r\d+\.md$", p.name))}
+
+
 def orphans(types):
     bad = []
     for tid, path in sorted(types.items()):
@@ -58,7 +85,10 @@ def selftest():
     finally:
         fake.unlink()
     assert got == [("FAKE", "PDF200")], got
-    print("producer_check selftest PASS (planted PDF100 + PDF200 caught, REAL-TYPE clean, prose 'X refusal' ignored)")
+    # denominator plants: unlisted draft + listed-unreviewed never counted
+    ph, ct, dr = catalog_phrase({"A", "B", "TLDR-NOEMA"}, {"A", "B"}, {"A"})
+    assert ph == "1 counted + 2 unlisted drafts (B, TLDR-NOEMA)" and ct == {"A"}, ph
+    print("producer_check selftest PASS (planted PDF100 + PDF200 caught, REAL-TYPE clean, prose 'X refusal' ignored, denominator draft plant)")
 
 
 if __name__ == "__main__":
@@ -71,5 +101,6 @@ if __name__ == "__main__":
     bad = orphans(types)
     for tid, tok in bad:
         print(f"ORPHAN {tid} ready_when names {tok}: no such type")
-    print(f"producer_check: {len(types)} types, {len(bad)} orphan ready tokens")
+    phrase, _, _ = catalog_phrase(written_types(), set(types), reviewed_types())
+    print(f"producer_check: {phrase}, {len(bad)} orphan ready tokens")
     sys.exit(1 if bad else 0)
