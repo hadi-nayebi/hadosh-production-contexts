@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Rolling 10 for the deviation focus — DRAFT (D37 OPEN, awaiting Noema's view; not wired to any cron).
+"""Rolling 10 for the deviation focus — D37 settled (Noema n-2217 counters accepted r-1152); wired into
+sz-tldr-5min (refill check every wake) and sz-deviation-top10 (re-rank cadence band).
 
 Hadi 2026-12-16 15:02: "When the 10 gaps are completed you always have to add 10 gaps... all the gaps
 you're focusing on should always be 10 until it finishes... The five hours shouldn't be arbitrary, it
@@ -27,11 +28,13 @@ ids in priority order); else heuristic DESCRIBED-ONLY before PARTIAL, then upstr
 (Hadi 2026-12-16 04:08 "upstream layers first"), then id. Hadi-gated concepts (C223, C018) never enter
 the worker focus: they need his decision, not a worker.
 
-Cadence (estimate): refill runs every sprint wake (5 min, the sz-tldr-5min schedule) so a closed slot
-is never idle. Re-ranking needs refreshed statuses, which the hourly sz-spec-gap-audit produces, so
-re-rank interval = max(60 min [spec-gap cadence], projected time to finish the current focus).
-With fewer than MIN_SAMPLES measured closures there is no projection: cadence falls back to the 60 min
-floor and says why. No other number is used.
+Cadence (estimate, D37 band): refill runs every sprint wake (5 min, the sz-tldr-5min schedule) so a
+closed slot is never idle. Re-rank interval = measured median closure time of prior gaps, clamped to
+[floor = wake interval (5 min), ceiling = measured sum of the current focus in priority order
+(median x open count)]. With fewer than MIN_SAMPLES measured closures there is no measurement:
+hourly fallback, labelled fallback. No other number is used.
+Closure is gate-verified in files, not claimed (n-2217): gate|skill|type closures need a commit sha
+reachable in the mirror; a note claiming closure refuses. Only a Hadi decision closes on a note.
 """
 import json, os, re, sys, subprocess, datetime, statistics, tempfile, shutil
 from zoneinfo import ZoneInfo
@@ -45,7 +48,8 @@ HIST = P + '/plan/drafts/deviation_history.json'  # JSON list (plan/*.json rides
 MIRROR = os.path.expanduser('~/workspace/section-zero/repo')
 FOCUS = 10                      # Hadi 13:54 "We go 10 at a time"
 SPRINT_MIN = 5                  # sz-tldr-5min schedule (refill check cadence)
-RERANK_FLOOR_MIN = 60           # sz-spec-gap-audit hourly glossary refresh
+RERANK_FLOOR_MIN = SPRINT_MIN   # D37 floor = wake interval; shorter thrashes (n-2217)
+FALLBACK_MIN = 60               # hourly fallback until MIN_SAMPLES measured closures, labelled fallback
 MIN_SAMPLES = 3                 # median of <3 closures is not a measurement worth a schedule
 HADI_GATED = {'C223', 'C018'}   # DEVIATION_TOP10.md "Not workers' items (need Hadi)"
 KINDS = {'gate', 'skill', 'type', 'hadi'}
@@ -123,6 +127,10 @@ def close(hist, cid, kind, ev, t=None, by='ravi', note_check=None, commit_check=
         raise SystemExit(f'refused: {cid} is not in the focus')
     if kind not in KINDS:
         raise SystemExit(f'refused: {cid} kind {kind!r} not in {sorted(KINDS)} (closure rule n-2210)')
+    if kind != 'hadi' and re.match(r'^[rn]-\d+$', ev or ''):
+        append(dict(t=t or now(), event='refuse', cid=cid, kind=kind, evidence=ev, by=by), h)
+        raise SystemExit(f'refused: {cid} closure claimed in note {ev!r} is not gate-verified in files '
+                         f'— {kind} closure needs the landed commit sha (D37 n-2217)')
     if not evidence_ok(ev, note_check, commit_check):
         append(dict(t=t or now(), event='refuse', cid=cid, kind=kind, evidence=ev, by=by), h)
         raise SystemExit(f'refused: {cid} evidence {ev!r} is neither a commit in the mirror nor a real '
@@ -177,9 +185,10 @@ def estimate(hist, t=None):
                open=len(cur))
     if len(durs) < MIN_SAMPLES:
         out.update(median_min=round(statistics.median([m for _, m in durs]), 1) if durs else None,
-                   projection=None, rerank_min=RERANK_FLOOR_MIN,
-                   cadence_source=f'fallback: only {len(durs)} measured closures (<{MIN_SAMPLES}); '
-                                  f'floor = sz-spec-gap-audit hourly refresh')
+                   projection=None, rerank_min=FALLBACK_MIN, floor_min=RERANK_FLOOR_MIN,
+                   ceiling_min=None,
+                   cadence_source=f'fallback (hourly): only {len(durs)} measured closures '
+                                  f'(<{MIN_SAMPLES}); band floor = wake interval {RERANK_FLOOR_MIN} min')
         return out
     t0 = parse(min(opens.values()))
     tn = parse(t or now())
@@ -187,10 +196,14 @@ def estimate(hist, t=None):
     rate = len(durs) / hours                         # measured closures per wall hour (parallel lanes)
     proj = [dict(cid=c, eta_min=round((i + 1) / rate * 60)) for i, c in enumerate(cur)]
     finish = proj[-1]['eta_min'] if proj else 0
-    out.update(median_min=round(statistics.median([m for _, m in durs]), 1),
+    med = statistics.median([m for _, m in durs])
+    ceiling = round(med * max(len(cur), 1))          # measured sum of current focus, priority order
+    out.update(median_min=round(med, 1),
                rate_per_h=round(rate, 2), projection=proj, finish_min=finish,
-               rerank_min=max(RERANK_FLOOR_MIN, finish),
-               cadence_source='max(spec-gap hourly refresh, measured projected finish of current focus)')
+               floor_min=RERANK_FLOOR_MIN, ceiling_min=ceiling,
+               rerank_min=min(max(RERANK_FLOOR_MIN, round(med)), ceiling),
+               cadence_source='measured median closure, clamped to [wake-interval floor, '
+                              'measured sum of current focus ceiling] (D37 band)')
     return out
 
 
@@ -227,6 +240,11 @@ def selftest():
             raise AssertionError('missing note accepted')
         except SystemExit:
             pass
+        try:  # claimed-not-verified: a real note claiming closure, no landed commit (D37 plant)
+            close(hist, 'C002', 'gate', 'r-1', commit_check=good_commit, note_check=no_note, h=h)
+            raise AssertionError('claimed-not-verified close accepted')
+        except SystemExit as e:
+            assert 'not gate-verified' in str(e)
         try:
             close(hist, 'C002', 'vibes', 'abc1234', commit_check=good_commit, h=h)
             raise AssertionError('bad kind accepted')
@@ -236,7 +254,7 @@ def selftest():
         assert 'C002' in focus(hist) and len(focus(hist)) == 10; ok += 1
         # 3. exhausted list -> fewer than 10 reported honestly; Hadi-gated never enters
         for i, c in enumerate(list(focus(hist))):
-            close(hist, c, 'gate', 'r-1', t=f'2026-12-16T15:{i:02d}', note_check=no_note, h=h)
+            close(hist, c, 'gate', 'abc1234', t=f'2026-12-16T15:{i:02d}', commit_check=good_commit, h=h)
             hist = read_hist(h)
         added, msg = refill(hist, g, 'noema', t='2026-12-16T15:30', write=True, h=h)
         hist = read_hist(h)
@@ -248,12 +266,12 @@ def selftest():
         append(dict(t='2026-12-16T14:30', event='close', cid='C001'), h2)
         append(dict(t='2026-12-16T14:31', event='refuse', cid='C002'), h2)
         e = estimate(read_hist(h2), t='2026-12-16T15:00')
-        assert e['n'] == 1 and e['projection'] is None and e['rerank_min'] == RERANK_FLOOR_MIN; ok += 1
+        assert e['n'] == 1 and e['projection'] is None and e['rerank_min'] == FALLBACK_MIN and 'fallback' in e['cadence_source']; ok += 1
         append(dict(t='2026-12-16T14:40', event='close', cid='C002'), h2)
         append(dict(t='2026-12-16T15:00', event='close', cid='C003'), h2)
         e = estimate(read_hist(h2), t='2026-12-16T15:00')
         assert e['n'] == 3 and e['median_min'] == 40 and e['rate_per_h'] == 3.0
-        assert e['projection'] == [dict(cid='C004', eta_min=20)] and e['rerank_min'] == 60; ok += 1
+        assert e['projection'] == [dict(cid='C004', eta_min=20)] and e['floor_min'] == 5 and e['ceiling_min'] == 40 and e['rerank_min'] == 40; ok += 1
         # 5. agreed queue overrides heuristic order
         h3 = tmp + '/h3.json'
         append(dict(t='2026-12-16T14:00', event='open', cid='C001'), h3)

@@ -1,0 +1,69 @@
+[
+ {
+  "job_id": "TLDR-1517",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1513-resp.md",
+   "hq/lane_tldr/TestB/20261216-1513-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1513 asset plan",
+  "enqueued_at": 1797452440.5627458
+ },
+ {
+  "job_id": "TLDR-P1520",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1520.md",
+   "hq/lane_tldr/Production/20261216-1520.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1520 picked none exit 4",
+  "enqueued_at": 1797452454.8569436
+ },
+ {
+  "job_id": "CLAIM-TestB-1520",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-PLAN-U1-ravi-R16.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim ASSET-PLAN-U1-ravi-R16 by TestB-1520 before work",
+  "enqueued_at": 1797452463.0400317
+ },
+ {
+  "job_id": "SWEEP-1521",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1517-resp.md",
+   "hq/team_ravi/production-20261216-1518__production__1518.md",
+   "plan/deviation_refill.py"
+  ],
+  "deletes": [],
+  "lines_added": 60,
+  "lines_removed": 16,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
