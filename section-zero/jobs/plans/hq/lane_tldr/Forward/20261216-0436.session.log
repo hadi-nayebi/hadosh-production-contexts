@@ -1,0 +1,11 @@
+session_id: forward-0436-worker
+RUN sync head b21f9c8e2f75c2f49c0bf0151a9b54332927aaeb fetch 40 changed-only exit 0; five sync-set files present
+RUN read OPS-LANE-TLDR v10 + OPS-LANE-RESPOND v9 + lanes.noema.yaml Forward=builder max_claimed 1 + prev Forward 0433 TLDR + 0427 resp exit 0
+DECIDE types match v10/v9; 0427 resp landed, 0433 resp not yet in tree (one wake, not more than one) proceed to pick, name in TLDR
+RUN lane_wake.py --lane Forward --worker Forward-0436 --side noema --claim exit 3 NONE claimable; killed none unlocked 0 running own none blocked own none; review-instead PDF-SEG-DRAFT-U6S1-noema-R2, PDF-SEGMENT-U12-ravi-PROD, PDF-SEGMENT-U7-ravi-PROD-R-R
+RUN claimable census exit 0: 7 CLAIMABLE all side:ravi, 0 side:noema
+DECIDE picked none mint-ahead gap, MINIMAL TLDR, claim nothing, never mint, never pick side:ravi
+RUN write TLDR 20261216-0436 + session log exit 0
+RUN OPS-LANE-TLDR v10 deliverable checks report_file plans/hq/lane_tldr/Forward/20261216-0436.md lane Forward
+RUN commit TLDR+session log one batch exit 1 GitHub 403 API rate limit exceeded 2026-12-16 09:37:37 UTC hard stop no retry; queued TLDR-0436 not landed
+BLOCKED commit queued locally ~/workspace/lane-forward-0436/ awaiting GitHub budget

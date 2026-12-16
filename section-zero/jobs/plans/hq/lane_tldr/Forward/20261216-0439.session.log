@@ -1,0 +1,9 @@
+session_id: forward-0439-worker
+RUN sync attempt GET muse/sz-jobs ref exit 403 GitHub API rate limit exceeded 2026-12-16 09:39:40 UTC hard stop no retry no further GitHub calls
+RUN read previous Forward 0436 + 0433 TLDRs plain text from last sync copy exit 0; last head b21f9c8e2f75c2f49c0bf0151a9b54332927aaeb types v10/v9 Forward=builder max_claimed 1
+DECIDE missing resp spans 0433 and 0436 wakes, more than one, claim nothing MINIMAL TLDR per OPS-LANE-TLDR v10 do_not_pick_when
+SKIP picker lane_wake not run: no fresh tree and claiming barred by missing resp
+DECIDE queued TLDR-0439 locally, never mint, never pick side:ravi
+RUN write TLDR 20261216-0439 + session log + manifest exit 0
+RUN own TLDR shape check (v10 deliverable shape re-implemented) exit 0
+BLOCKED fresh sync, census, five-file verify and commit queued locally ~/workspace/lane-forward-0439b/ awaiting GitHub budget
