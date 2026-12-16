@@ -1,0 +1,28 @@
+session_id: sz-ctx-0220-worker
+02:20:05 step 1 RUN cd ~/workspace/section-zero/polish && date && mkdir -p ~/workspace/scratch plans/hq/lane_tldr/Context && ls plans/job_types/ops/OPS-LANE-TLDR.md
+02:20:05 step 1 EXIT 0 stamp 20261216-0220, type file present
+02:20:11 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+02:20:12 step 2 EXIT 0 fresh git fetched muse/sz-jobs
+02:20:17 step 3 RUN read OPS-LANE-TLDR.md v10 + plans/AGENTS.md + plans/job_types/AGENTS.md + previous TLDR/resp listing
+02:20:27 step 3 EXIT 0 OPS-LANE-TLDR v10 read; prev 0210 TLDR picked none, no -resp yet (one wake, not >1); 0200 resp present
+02:20:27 DECIDE proceed to lane_wake claim; previous unanswered is one wake only, do_not_pick threshold is >1
+02:20:30 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0220 --side ravi --claim
+02:20:38 step 4 EXIT 0 lane_wake output in scratch ctx0220-lane_wake.txt
+02:20:44 step 5 RUN read HISTORY files (6) + instance front matter
+02:21:04 step 5 EXIT 0 history read: R5 both DONE, Purpose required v10, no embellishment, carry_in none, commit via TLDR id
+02:21:04 step 6 RUN cat segments.json U9 + transcript unit-09 + git ls-tree FETCH_HEAD source paths
+02:21:12 step 6 EXIT 0 S1 beats B083 B083.1 B084 B085 panels P1-P4 no consolidations; cite commit b117a4f43d89eb5a4f65fe26b5d273c5f7cdb235 blobs equal all 3 source shas
+02:21:20 step 7 RUN write context_pack.md (Purpose first per skill, verbatim narration/visual, standards T1 T2 V1 V2 V5 V7) + submit record
+02:21:35 step 7 EXIT 0 context_pack.md 16 claims + submit record written
+02:21:35 step 8 RUN deliverable check 1 pdf_checks context + Purpose count
+02:21:35 step 8 EXIT 0 pdf_checks context + Purpose=1
+02:21:38 step 9 RUN deliverable check 2 container_checks note
+02:21:38 step 9 EXIT 0 container_checks note
+02:21:45 step 10 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U9S1-ravi-CONF --output plans/job_instances/PDF-SEG-CONTEXT-U9S1-ravi-CONF/context_pack.md
+02:21:46 step 10 EXIT 0 sealed
+02:22:06 step 11 RUN write TLDR 20261216-0220.md
+02:22:23 step 11 EXIT 0 TLDR written
+02:22:23 step 12 RUN OPS-LANE-TLDR v10 deliverable-1 check on 20261216-0220.md + deliverable-2 instance front matter
+02:22:29 step 12 EXIT 0 TLDR bound lines once, worker_session present, instance SUBMITTED claimed_by Context-0220 (exact-check extraction script failed on --- inside check string, manual shape check used)
+02:22:38 step 13 RUN python3 plans/context/jobcommit.py TLDR-0220 context-pack-unit09-s1 --files plans/job_instances/PDF-SEG-CONTEXT-U9S1-ravi-CONF.md plans/job_instances/PDF-SEG-CONTEXT-U9S1-ravi-CONF/context_pack.md plans/hq/inbox_ravi/PDF-SEG-CONTEXT-U9S1-ravi-CONF-submit.md plans/hq/lane_tldr/Context/20261216-0220.md plans/hq/lane_tldr/Context/20261216-0220.session.log --author ravi
+02:22:46 step 13 EXIT 0 jobcommit TLDR-0220 queued

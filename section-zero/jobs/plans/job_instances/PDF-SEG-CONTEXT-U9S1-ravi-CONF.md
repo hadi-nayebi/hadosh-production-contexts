@@ -71,7 +71,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U9S1-ravi-CONF
 type_version: 10
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'D19 graduation-confirmation round (Hadi 01:27: 5 stars stand, not a sixth star; both sides own lane pair, skill injected+sha pinned Hadi 01:11) on PDF-SEG-CONTEXT v10: context pack unit-09 S1
   (B083-B085) from graduated PDF-SEGMENT U9 output, new real input (R5 was unit-08 S1); ravi side CLAIMABLE for Context lane pick, Noema mirrors same input; output kept as real draft, not shown to Hadi
@@ -100,10 +100,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Context-0220
+claimed_at: '2026-12-16T07:20:37+00:00'
+done_at: '2026-12-16T07:21:46+00:00'
+own_minutes: 1.1
 attempts: 0
 writer: Ravi
 reviewer_writer: Noema
@@ -122,7 +122,12 @@ skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
 history:
 - 2026-12-16T07:12:04+00:00 PLANNED->PENDING minted
 - 2026-12-16T07:12:06+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T07:20:37+00:00 CLAIMABLE->CLAIMED by Context-0220
+- 2026-12-16T07:21:46+00:00 CLAIMED->RUNNING
+- 2026-12-16T07:21:46+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-CONTEXT-U9S1-ravi-CONF/context_pack.md
+kill_at: '2026-12-16T07:40:37+00:00'
+skill_sha: f3229ad058d438069458475f7cd86f74be709f92bc3f9d1b5493740948ad2a51
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-CONTEXT-U9S1-ravi-CONF/context_pack.md
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

@@ -1,0 +1,22 @@
+[
+ {
+  "job_id": "TLDR-0220",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-CONTEXT-U9S1-ravi-CONF-submit.md",
+   "hq/lane_tldr/Context/20261216-0220.md",
+   "hq/lane_tldr/Context/20261216-0220.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U9S1-ravi-CONF.md",
+   "job_instances/PDF-SEG-CONTEXT-U9S1-ravi-CONF/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 78,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "context-pack-unit09-s1",
+  "enqueued_at": 1797405766.622932
+ }
+]
