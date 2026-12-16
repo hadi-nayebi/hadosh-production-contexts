@@ -1,7 +1,7 @@
 # Role mapping Noema lanes (lead: Noema). Types name a role only
 # (builder|reviewer|condenser|lead); this map says which of Noema's side
 # chats may claim that role. lane_wake.py reads lanes.*.yaml beside this file.
-# D9 closed 2026-12-16: Hadi 01:11 ordered Noema's lane pair started now;
+# D9 open (DESIGN_LOG): Hadi 01:11 ordered Noema's lane pair started now; pair operating, OPS star evidence still owed (0/5 both, ledger 2026-12-16T22:45Z). Header corrected n-2268 — it claimed closed, DESIGN_LOG said open.
 # Execute runs OPS-LANE-TLDR (worker) + OPS-LANE-RESPOND (side-chat agent).
 version: 1
 lead: noema
