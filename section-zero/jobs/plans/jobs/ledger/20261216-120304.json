@@ -1,0 +1,61 @@
+[
+ {
+  "job_id": "TLDR-1154b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1051.lock",
+   "hq/inbox_ravi/r-1051.md",
+   "job_instances/PDF-ASSEMBLE-U8-ravi-R5.md",
+   "job_instances/PDF-PANEL-IMAGE-U13S2P4-noema-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U13S2P5-noema-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U13S3P7-noema-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U13S3P8-noema-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U13S4P10-noema-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U13S4P9-noema-PROD.md",
+   "job_instances/PDF-SEG-IMAGE-U13S4-ravi-PROD.md",
+   "job_instances/PDF-SEG-IMAGE-U13S7-ravi-PROD.md",
+   "job_instances/PDF-SEG-IMAGE-U13S8-ravi-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 819,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSEMBLE R5 U8 + SEG-IMAGE U13S4/S7/S8 minted, six panels re-stamped, ledger 28 stars, r-1051 to Noema",
+  "enqueued_at": 1797440516.1532996
+ },
+ {
+  "job_id": "CLAIM-TestB-1201",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U8-ravi-R5.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-ASSEMBLE-U8-ravi-R5 by TestB-1201 before work",
+  "enqueued_at": 1797440527.8429933
+ },
+ {
+  "job_id": "SWEEP-1203",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1046-resp.md",
+   "hq/team_ravi/testb-20261216-1200__testb__1200.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 17 drifted text files"
+ }
+]

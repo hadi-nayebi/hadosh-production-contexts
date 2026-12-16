@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U13S2P4-noema-PROD
 type_version: 8
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: PANEL-IMAGE production panel P4 image for Unit 13 S2 from DONE PDF-SEG-DRAFT-U13S2-ravi-PROD draft; graduated type, odd-unit Noema scope, mint-ahead by queueR240 (lanes x2 depth) so Execute/Forward
   never idle picked-none; CLAIMABLE for lane pick, not a star round, no hand run
@@ -134,10 +134,20 @@ history:
 - 2026-12-16T16:22:24+00:00 CLAIMABLE->CLAIMED by Forward-1121
 - 2026-12-16T16:23:26+00:00 CLAIMED->RUNNING
 - 2026-12-16T16:23:26+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/forward-20261216-1121/repo/section-zero/jobs/plans/job_instances/PDF-PANEL-IMAGE-U13S2P4-noema-PROD/P4.png
+- 2026-12-16T17:01:38+00:00 SUBMITTED->IN_REVIEW by ravi-main
+- 2026-12-16T17:01:38+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T16:32:24+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
 seal_output: /home/hatch/workspace/forward-20261216-1121/repo/section-zero/jobs/plans/job_instances/PDF-PANEL-IMAGE-U13S2P4-noema-PROD/P4.png
+reviewed_at: '2026-12-16T17:01:38+00:00'
+review_wait_minutes: 38.2
+review:
+  by: ravi-main
+  verdict: 'yes'
+  evidence: 're-stamp tldr1154 per n-2180: prior six-stamp batch lost in files; 3/3 checks exit 0 on fresh-git bytes (1920x1080 still png, provenance prompt+image sha bound, hq note PASS); seals verified
+    n-2170..n-2173'
+  at: '2026-12-16T17:01:38+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start
