@@ -98,7 +98,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-IMAGE-U4S1-ravi-CAL
 type_version: 11
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'PDF-SEG-IMAGE unit-04 S1: place panels P1-P4 and letter balloons from PDF-SEG-DRAFT-U4S1-ravi-CAL + PDF-PANEL-IMAGE-U4S1P1-ravi-CAL, PDF-PANEL-IMAGE-U4S1P2-ravi-CAL, PDF-PANEL-IMAGE-U4S1P3-ravi-CAL,
   PDF-PANEL-IMAGE-U4S1P4-ravi-CAL; page compared to approved U4 page 2; CALIBRATION (deviation C173, Hadi 2026-12-16 12:53 + 13:54; no star, no production): expected output is the same kind as approved
@@ -181,6 +181,7 @@ history:
 - 2026-12-16T19:14:08+00:00 PENDING->HELD waiting PDF-SEG-DRAFT-U4S1-ravi-CAL,PDF-PANEL-IMAGE-U4S1P1-ravi-CAL,PDF-PANEL-IMAGE-U4S1P2-ravi-CAL,PDF-PANEL-IMAGE-U4S1P3-ravi-CAL,PDF-PANEL-IMAGE-U4S1P4-ravi-CAL,plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL/draft.json,plans/job_instances/PDF-PANEL-IMAGE-U4S1P1-ravi-CAL/P1.png,plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-ravi-CAL/P2.png,plans/job_instances/PDF-PANEL-IMAGE-U4S1P3-ravi-CAL/P3.png,plans/job_instances/PDF-PANEL-IMAGE-U4S1P4-ravi-CAL/P4.png,plans/job_instances/PDF-PANEL-IMAGE-U4S1P1-ravi-CAL/P1.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-ravi-CAL/P2.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U4S1P3-ravi-CAL/P3.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U4S1P4-ravi-CAL/P4.provenance.txt
 - '2026-12-16T19:50:53+00:00 HELD->ESCALATED producer held twice: PDF-PANEL-IMAGE-U4S1P1-ravi-CAL,PDF-PANEL-IMAGE-U4S1P2-ravi-CAL,PDF-PANEL-IMAGE-U4S1P3-ravi-CAL,PDF-PANEL-IMAGE-U4S1P4-ravi-CAL'
 - '2026-12-16T20:31:12+00:00 ESCALATED->CLAIMABLE attempt 1: all depends_on DONE stamped (DRAFT CAL + PANEL P1-P4 CAL, P3/P4 n-2219); escalation was producer-held-twice, inputs now landed'
+- 2026-12-16T20:40:50+00:00 CLAIMABLE->CLAIMED by TestB-1540
 held_since: '2026-12-16T19:14:08+00:00'
 held_count: 1
 chain_strikes: 0
@@ -192,9 +193,11 @@ attempt_history:
   cause: all depends_on DONE stamped (DRAFT CAL + PANEL P1-P4 CAL, P3/P4 n-2219); escalation was producer-held-twice, inputs now landed
 changes:
 - all depends_on DONE stamped (DRAFT CAL + PANEL P1-P4 CAL, P3/P4 n-2219); escalation was producer-held-twice, inputs now landed
-claimed_by: ''
-claimed_at: ''
-kill_at: ''
+claimed_by: TestB-1540
+claimed_at: '2026-12-16T20:40:50+00:00'
+kill_at: '2026-12-16T21:00:50+00:00'
+skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
+skill_sha: f563cd7b84114e4a327b15e26fa8437e5890d9cfe518c8d118b227e96dd22b61
 ---
 # PDF-SEG-IMAGE — Place panels and letter balloons
 ## 1. Start

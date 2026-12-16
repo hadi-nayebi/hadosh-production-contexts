@@ -1,0 +1,100 @@
+[
+ {
+  "job_id": "TLDR-1535",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1536-resp.md",
+   "hq/lane_tldr/TestB/20261216-1536-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1536 asset plan",
+  "enqueued_at": 1797453631.1192303
+ },
+ {
+  "job_id": "TLDR-1538a",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1538-resp.md",
+   "hq/lane_tldr/Context/20261216-1538-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1538",
+  "enqueued_at": 1797453634.192019
+ },
+ {
+  "job_id": "MAIN-1541n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1167.lock",
+   "hq/inbox_ravi/r-1167.md"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "spec-gap 1536 to Noema",
+  "enqueued_at": 1797453637.5682592
+ },
+ {
+  "job_id": "CLAIM-TestB-1540",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U4S1-ravi-CAL.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-IMAGE-U4S1-ravi-CAL by TestB-1540 before work",
+  "enqueued_at": 1797453651.0865173
+ },
+ {
+  "job_id": "SYNC-MERGE-1541",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1541",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1535-resp.md",
+   "hq/team_ravi/production-20261216-1539__production__1539.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
