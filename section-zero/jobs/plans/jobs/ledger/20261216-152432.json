@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "TLDR-1521",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1520-resp.md",
+   "hq/lane_tldr/TestB/20261216-1520-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1520 asset plan",
+  "enqueued_at": 1797452644.6725402
+ },
+ {
+  "job_id": "TLDR-P1523",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1523.md",
+   "hq/lane_tldr/Production/20261216-1523.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1523 picked none exit 4",
+  "enqueued_at": 1797452646.135939
+ }
+]

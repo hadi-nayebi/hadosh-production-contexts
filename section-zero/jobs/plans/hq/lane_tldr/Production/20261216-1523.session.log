@@ -1,0 +1,12 @@
+session_id: prod-20261216-1523-110b7aff
+15:23:17 step 1 RUN date; ls plans/hq/lane_tldr/Production/
+15:23:17 step 1 EXIT 0 stamp 20261216-1523; previous 1520 TLDR+resp present
+15:23:20 step 2 RUN read plans/job_types/ops/OPS-LANE-TLDR.md and 20261216-1520.md; cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+15:23:22 step 2 EXIT 0 OPS-LANE-TLDR v11 read; fresh head ded59ca9ea82 batch 15:22:45
+15:23:31 step 3 RUN read plans/AGENTS.md, plans/job_types/AGENTS.md, 20261216-1520-resp.md, 20261216-1520.session.log
+15:23:31 step 3 EXIT 0 previous response present; picked-none shape confirmed
+15:23:31 DECIDE worker layer only: claim, run, seal, commit, TLDR; no review/voice/HQ
+15:23:41 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1523 --side ravi --run-kind production --claim
+15:23:53 step 4 EXIT 4 NONE claimable; 13 noema-side skipped; review list ASSET-PLAN-U1-ravi-R16, ASSET-PLAN-U5-ravi-R15
+15:23:53 step 5 RUN write plans/hq/lane_tldr/Production/20261216-1523.md and .session.log; jobcommit TLDR-P1523
+15:23:53 step 5 EXIT 0 TLDR written MINIMAL picked none (jobcommit in next command)
