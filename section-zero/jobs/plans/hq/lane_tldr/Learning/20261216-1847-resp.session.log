@@ -1,0 +1,6 @@
+session_id: learning-1847-agent-5d71b2
+RUN memory search; fresh head 040ca2ad materialized pair
+DECIDE accept: ninth empty wake, mint-or-park-and-stop-cron to Noema main; duplicate-key class closed
+RUN team_post.py --from Learning --kind end-of-run --re 20261216-1847 exit 0
+RUN hq_append.py append learn-lane-20261216-1847-resp on fresh HQ immediately before commit
+RUN lane-pair + lesson_exit + resp_bind checks before commit
