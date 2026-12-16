@@ -3,7 +3,7 @@ type_id: PDF-SEGMENT
 title: "Split a unit's locked transcript into page-sized segments"
 group: pdf
 subgroup: transcript-ready
-version: 10
+version: 11
 status: draft-for-review
 kind: atomic
 children: []
@@ -24,7 +24,7 @@ review_method: "non-maker reruns pdf_segment_check.py --unit <unit> (panels_per_
 film_or_system: film
 skills_to_load: []
 standards_groups: ["transcript", "visual", "structure"]
-instance_fill: ["scope.unit", "source=[<transcript> @sha, <video_json> @sha]", "target_files=[plans/job_instances/<instance_id>.md, <unit_dir>/segments.json, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "may_create_paths=[<unit_dir>/segments.json]", "resolve={unit, unit_dir, transcript, video_json, lead_inbox, instance_id, transcript_sha=blob sha of <transcript> pinned at mint (`git rev-parse HEAD:<transcript>` once, at mint; never re-read at seal)}"]
+instance_fill: ["scope.unit", "source=[<transcript> @sha, <video_json> @sha]", "target_files=[plans/job_instances/<instance_id>.md, <unit_dir>/segments.json, plans/hq/<lead_inbox>/<instance_id>-submit.md]", "may_create_paths=[<unit_dir>/segments.json]", "resolve={unit=canonical unit-NN two-digit spelling matching the unit context dir (e.g. unit-06; mint refuses U6/6/06 — job-1 finding r-873, both spellings passed the checker and would break downstream joins), unit_dir, transcript, video_json, lead_inbox, instance_id, transcript_sha=blob sha of <transcript> pinned at mint (`git rev-parse HEAD:<transcript>` once, at mint; never re-read at seal)}"]
 info_flow: "transcript->PDF"
 compartment: segment
 deliverables: [{"kind": "file", "path": "<unit_dir>/segments.json", "check": "python3 plans/core/jobs/pdf_segment_check.py <unit_dir>/segments.json --transcript <transcript> --standards <video_json> --note plans/hq/<lead_inbox>/<instance_id>-submit.md --unit <unit>"}, {"kind": "file", "path": "<unit_dir>/segments.json", "check": "bash -c \"test $(git hash-object <transcript>) = <transcript_sha> && jq -e --arg s <transcript_sha> '.transcript_sha == \\$s' <unit_dir>/segments.json\""}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "test -s plans/hq/<lead_inbox>/<instance_id>-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require unit,segments,transcript_sha,result --words result:3 --no-failed --exact-keys && python3 plans/core/jobs/asset_checks.py record-eq plans/hq/<lead_inbox>/<instance_id>-submit.md --equal 'unit=<unit>;transcript_sha=<transcript_sha>'"}]
@@ -72,7 +72,7 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 ## 3. Steps (stamp each step's start time in the job file)
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
 2. Read the transcript straight through once without stopping; copy the minted `transcript_sha` into segments.json; if `git hash-object <transcript>` differs from it the transcript moved since mint: `lifecycle: HELD`, held_on the transcript (2 min; sized for one unit, about 400 words a minute; a transcript that does not fit means the unit is mis-sized: seal BLOCKED with the word count).
-3. Mark segment boundaries at meaning turns and only at sentence ends; give every segment a unique id; inside each segment name 1..panels_per_page panels in beat order, assign every beat to one panel, and give every panel of two or more beats a consolidation with a one-line why of at least three distinct words (4 min).
+3. Mark segment boundaries at meaning turns and only at sentence ends; give every segment a unique id; inside each segment name 1..panels_per_page panels in beat order, assign every beat to one panel (consolidate beats that share one visual into one panel — job-1 divergence r-873: 8 vs 10 panels on the same input both passed; a beat that changes the picture starts a new panel), and give every panel of two or more beats a consolidation with a one-line why of at least three distinct words (4 min).
 4. Run pdf_segment_check.py and the transcript_sha check; fix and rerun until both exit 0; write the note with exactly one column-0 lowercase line each for instance, unit, segments (the real count, compared with segments.json by the check), transcript_sha, and a positive result (e.g. segments written and checked; a FAILED or negated result (not/no/nothing/missing around the positive verb), a capitalised/indented/heading/table/checkbox repeat of a bound key, a hyphenated transcript-sha or any extra key outside the exact known set refuses) (1 min).
 5. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
@@ -84,7 +84,7 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 5. Report + git stamp
 Subject: `<instance_id> segments for unit`
-Trailers: `Job-Type: PDF-SEGMENT@v10` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: PDF-SEGMENT@v11` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

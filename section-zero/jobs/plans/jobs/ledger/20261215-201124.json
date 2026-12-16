@@ -1,0 +1,20 @@
+[
+ {
+  "job_id": "TLDR-2012b",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PDF-SEGMENT.fix.v10.lock",
+   "job_types/_writer/specs_ravi_pdf-segment_tldr2012_fix_r11.json",
+   "job_types/pdf/PDF-SEGMENT.md"
+  ],
+  "deletes": [],
+  "lines_added": 88,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "PDF-SEGMENT v11: canonical unit-NN pin + consolidation guidance (job-1 findings r-873)",
+  "enqueued_at": 1797383418.0268917
+ }
+]
