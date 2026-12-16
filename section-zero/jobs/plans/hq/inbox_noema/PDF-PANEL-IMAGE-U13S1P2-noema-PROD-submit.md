@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U13S1P2-noema-PROD
+result: SUBMITTED P2.png 1920x1080 viewed attempt 1: frozen dim river in dark void, row of six dim blank word pieces, empty blank at end of row warm-glowing with underscore line, viewer and small robot/model silhouettes in front of the same blank, no readable text; provenance prompt_sha/image_sha bound; claim landed 3a24625f19e9 before generation, seal in one commit with TLDR+session log

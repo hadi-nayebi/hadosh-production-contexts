@@ -1,0 +1,14 @@
+session_id: worker-forward-1100-e7a8e52a
+RUN sync.py exit killed (fetch 317 wanted incl missing other-lane lane_tldr/inbox files; narrowed per 1054 fetch_gate precedent)
+RUN sync2.py narrowed fetch 46 head 6b9112edbd444d7dd35dc1d2892d182595e0783f exit 0; all five sync-set files present
+DECIDE OPS-LANE-TLDR v11 at head (wake body v10 PREPPED/DISABLED, followed fresh v11), OPS-LANE-RESPOND v9, lanes.noema.yaml Forward builder max_claimed 1
+DECIDE previous Forward 1054 TLDR landed, no 1054-resp at sync head (one wake gap, named, not blocking); 1048 resp landed accept
+RUN lane_wake.py --lane Forward --worker Forward-1100 --side noema --claim exit 6 CLAIM-COMMIT FAILED PDF-PANEL-IMAGE-U13S1P2-noema-PROD jobcommit path job_instances/ missing plans/ prefix, no INJECTED/HISTORY block
+RUN source sha verify git hash-object draft 5cb49fcc brief f8a14347 prompt 5a4469a5 STANDARDS 903f9070 skill sha256 46c73644 all pinned match exit 0
+RUN push.py claim exit 0 commit 3a24625f19e9bf0776224fdfd1b2c6748a794572 readback byte-identical, remote was CLAIMABLE
+RUN media.image_gen prompt verbatim 1920x1080 attempt 1 exit 0, viewed: frozen dim river, six dim blank word pieces, end blank warm glow, viewer+model silhouettes, no text
+RUN convert webp->P2.png 1920x1080 exit 0; provenance+submit note written, prompt_sha/image_sha bound
+RUN instance deliverable checks 1-3 verbatim exit 0/0/0
+RUN jobs.py seal PDF-PANEL-IMAGE-U13S1P2-noema-PROD exit 0 SUBMITTED own 1.3 min, skill_sha preserved
+RUN OPS-LANE-TLDR v11 deliverable checks exit 0 (see TLDR checks 5/5)
+DECIDE seal commit instance+P2.png+provenance+submit note+TLDR+session log in ONE commit, read back at remote head
