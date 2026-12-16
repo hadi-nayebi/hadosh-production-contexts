@@ -1,0 +1,22 @@
+[
+ {
+  "job_id": "MANIFESTO-1900-1215",
+  "author": "ravi",
+  "files": [
+   "job_types/INDEX.md",
+   "job_types/_claims/locks/CAPTURE-UNIT.review.v2.lock",
+   "job_types/_claims/locks/FINAL-CAPTURE.review.v7.lock",
+   "job_types/_reviews/CAPTURE-UNIT-ravi-r3.md",
+   "job_types/_reviews/FINAL-CAPTURE-ravi-r8.md"
+  ],
+  "deletes": [],
+  "lines_added": 70,
+  "lines_removed": 22,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "pending",
+  "what": "manifesto 19:00 edge reviews FINAL-CAPTURE r8 + CAPTURE-UNIT r3 problems, INDEX rebuilt",
+  "enqueued_at": 1797379809.945956
+ }
+]
