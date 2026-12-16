@@ -1,0 +1,25 @@
+session_id: worker-testb-0541-2db4561b
+05:41:43 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; read OPS-LANE-TLDR v10 and previous TestB 0538 TLDR (resp pending, one wake)
+05:41:51 step 1 EXIT 0 fetched fresh muse/sz-jobs at 58aa88d46, previous 0538 TLDR present resp not yet (one wake, claim allowed)
+05:41:51 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0541 --side ravi --claim
+05:42:04 step 2 EXIT 0 claimed PDF-SEG-CONTEXT-U8S3-ravi-PROD
+05:42:04 step 3 RUN read history files + instance + type inputs
+05:42:13 step 3 EXIT 0 history and instance read
+05:42:13 step 4 RUN extract S3 segment, B079.4-B079.6 transcript; verify pinned blobs at FETCH_HEAD
+05:42:40 step 4 EXIT 0 S3 P4-P6 B079.4-B079.6 extracted, pinned blobs match at FETCH_HEAD 58aa88d46
+05:42:40 step 5 RUN write context_pack.md and submit note for U8S3
+05:42:40 DECIDE purpose names surface point vs hidden whole path and staying on surface, no added spatial/causal words beyond transcript
+05:42:40 step 5 EXIT 0 pack and submit written
+05:42:45 step 6 RUN instance deliverable checks as written
+05:42:52 step 6 EXIT 0 checks 2/2 instance deliverables pass
+05:42:52 step 7 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U8S3-ravi-PROD --output $PWD/plans/job_instances/PDF-SEG-CONTEXT-U8S3-ravi-PROD/context_pack.md
+05:43:09 step 7 EXIT 0 sealed SUBMITTED
+05:43:09 DECIDE jobcommit id TLDR-0541b not TLDR-B0541 because OPS-LANE-TLDR v10 commit regex refuses B form (0513-0538 precedent)
+05:43:09 step 8 RUN write TLDR plans/hq/lane_tldr/TestB/20261216-0541.md
+05:43:09 step 8 EXIT 0 TLDR written
+05:43:17 step 9 RUN OPS-LANE-TLDR v10 deliverable checks 1+2 substituted report_file/lane
+05:43:24 step 9 EXIT 0 OPS deliverable checks 1+2 exit 0
+05:43:24 step 10 RUN python3 plans/context/jobcommit.py TLDR-0541b "TestB 0541 PDF-SEG-CONTEXT-U8S3-ravi-PROD submitted" --files instance pack submit-note TLDR session-log --author ravi
+05:43:30 step 10 EXIT 0 jobcommit queued TLDR-0541b
+05:43:30 step 11 RUN fetch fresh muse/sz-jobs; check TLDR file at FETCH_HEAD
+05:43:32 step 11 EXIT 0 fresh head checked, queued not landed unless listed above

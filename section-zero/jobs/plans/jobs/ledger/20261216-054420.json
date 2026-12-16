@@ -1,0 +1,59 @@
+[
+ {
+  "job_id": "TLDR-0541b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-CONTEXT-U8S3-ravi-PROD-submit.md",
+   "hq/lane_tldr/TestB/20261216-0541.md",
+   "hq/lane_tldr/TestB/20261216-0541.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U8S3-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U8S3-ravi-PROD/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 68,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0541 PDF-SEG-CONTEXT-U8S3-ravi-PROD submitted",
+  "enqueued_at": 1797417804.70746
+ },
+ {
+  "job_id": "TLDR-0542a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U13S7-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U12S7-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U13S6-ravi-PROD.md",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 502,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint 3 follow-ons DRAFT U12S7 U13S6 CONTEXT U13S7; pipeline 186",
+  "enqueued_at": 1797417829.3507535
+ },
+ {
+  "job_id": "SWEEP-0544",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-0538-resp.md",
+   "hq/lane_tldr/TestB/20261216-0538-resp.md",
+   "hq/team_ravi/production-20261216-0542__production__0542.md",
+   "hq/team_ravi/testb-20261216-0541__testb__0541.md"
+  ],
+  "deletes": [],
+  "lines_added": 54,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]
