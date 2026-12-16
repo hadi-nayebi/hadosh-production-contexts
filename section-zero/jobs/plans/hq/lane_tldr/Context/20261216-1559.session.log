@@ -1,0 +1,68 @@
+session_id: ctx-worker-c69cd423a9bd4640
+15:59:22 step 1 RUN date; ls lane_tldr/Context; head plans/job_types/ops/OPS-LANE-TLDR.md
+15:59:22 step 1 EXIT 0 stamp 20261216-1559; OPS-LANE-TLDR v11; previous 1556 paired
+15:59:30 step 2 RUN cat plans/hq/lane_tldr/Context/20261216-1556.md and head its session log
+15:59:30 step 2 EXIT 0 previous TLDR shape and picked-none exit4 read
+15:59:53 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+15:59:55 step 3 EXIT 0 fresh fetch
+15:59:55 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1559 --side ravi --claim
+16:00:21 step 4 EXIT 0 lane_wake output in scratch/context-1559-wake.txt
+16:00:32 step 5 RUN wc -l scratch/context-1559-wake.txt; sed -n "1,120p" scratch/context-1559-wake.txt
+16:00:32 step 5 EXIT 0 wake head read
+16:00:40 step 6 RUN sed -n "120,420p" scratch/context-1559-wake.txt
+16:00:40 step 6 EXIT 0 standards skill instance read part1
+16:00:49 step 7 RUN grep -n -E "SKILL|TYPE |INSTANCE|ASSET-PLAN|deliverables|## " scratch/context-1559-wake.txt | head -80
+16:00:49 step 7 EXIT 0 wake section markers listed
+16:00:54 step 8 RUN sed -n "660,726p" scratch/context-1559-wake.txt
+16:00:54 step 8 EXIT 0 skill and type body read
+16:00:59 step 9 RUN cat plans/job_instances/ASSET-PLAN-U4-ravi-R14.md
+16:00:59 step 9 EXIT 0 instance front matter and fills read
+16:01:11 step 10 RUN ls -la plans/job_instances/ASSET-PLAN-U4-ravi-R14/ 2>&1; ls plans/job_types/asset/; cat plans/context/assets/registry.json; sha256sum plans/context/units/unit-04-APPROVED-v7.pdf plans/context/assets/registry.json plans/context/units/unit-04/TRANSCRIPT_LOCKED.md
+16:01:11 step 10 EXIT 0 instance dir asset types registry shas read
+16:01:21 step 11 RUN timeout 30 python3 bounded history reader over 45 listed files
+16:01:21 step 11 EXIT 0 history files read bounded
+16:01:32 step 12 RUN tail -30 plans/hq/lane_tldr/Context/20261216-1511.session.log; cat plans/job_types/_later/ASSET-PLAN.md
+16:01:32 step 12 EXIT 0 killed log tail and later read
+16:01:40 step 13 RUN cat plans/context/units/unit-04/TRANSCRIPT_LOCKED.md
+16:01:40 step 13 EXIT 0 transcript read
+16:01:49 step 14 RUN timeout 60 pdftoppm -png -r 90 unit-04 PDF to scratch/u4-1559; ls count
+16:02:17 step 15 RUN timeout 30 grep -n -E "MEDIUM|mediums|PRODUCER|modifier|MODIFIER" plans/core/jobs/plan_check.py | head -40
+16:02:17 step 15 EXIT 0 plan_check medium producer constants read
+16:02:21 step 14 EXIT 0 pages rendered sheets made
+16:02:29 step 16 RUN timeout 30 sed -n "40,80p" plans/core/jobs/plan_check.py
+16:02:29 step 16 EXIT 0 producer whitelist read
+16:03:13 step 17 RUN timeout 30 python3 shape summary of ASSET-PLAN-U5-ravi-R19 asset_plan.json
+16:03:13 step 17 EXIT 0 prior passed plan shape read
+16:03:41 step 18 RUN cat plans/hq/lane_tldr/TestB/20261216-1536.md; timeout 30 python3 plans/core/jobs/jobs.py --help
+16:03:41 step 18 EXIT 0 prior TLDR and jobs help read
+16:03:49 step 19 RUN timeout 30 git -C ~/workspace/section-zero/repo log -5 --format="%H %cI %s" FETCH_HEAD
+16:03:49 step 19 EXIT 0 fresh head read
+16:03:56 step 20 RUN timeout 30 git -C repo show FETCH_HEAD:plans/job_instances/ASSET-PLAN-U4-ravi-R14.md | grep -E "^(lifecycle|claimed_by|claimed_at|claimed_head):"
+16:03:56 step 20 EXIT 1 remote instance claim fields read
+16:04:02 step 21 RUN timeout 30 git -C repo ls-tree FETCH_HEAD job_instances/ASSET-PLAN-U4-ravi-R14.md; timeout 30 git -C repo show FETCH_HEAD:job_instances/ASSET-PLAN-U4-ravi-R14.md | grep claim fields
+16:04:02 step 21 EXIT 1 remote claim fields checked
+16:04:11 step 22 RUN timeout 30 git -C repo log -12 --format="%H %cI %s" FETCH_HEAD
+16:04:11 step 22 EXIT 0 head history around claim read
+16:04:17 step 23 RUN timeout 30 ls -lt plans/context/gitq | head -20
+16:04:17 step 23 EXIT 0 gitq listed bounded
+16:04:24 step 24 RUN timeout 30 grep -n CLAIM-Context-1559 plans/context/gitq/QUEUE.jsonl plans/context/gitq/RECENT.keys
+16:04:24 step 24 EXIT 2 claim queue record checked
+16:05:15 DECIDE claimed_head stamp head fetched step3 85f2dbd before claim; picker did not stamp it
+16:05:15 step 25 RUN timeout 30 python3 scratch/u4-1559/make_plan.py; timeout 30 cat plans/hq/inbox_ravi/ASSET-PLAN-U5-ravi-R19-submit.md
+16:05:15 step 25 EXIT 0 plan written submit note shape read
+16:05:24 step 26 RUN write submit note; insert claimed_head beside claimed_by in instance
+16:05:24 step 26 EXIT 0 submit note and claimed_head written
+16:05:48 step 27 RUN timeout 60 python3 plans/core/jobs/plan_check.py plans/job_instances/ASSET-PLAN-U4-ravi-R14/asset_plan.json plans/context/assets/registry.json plans/job_types --pdf-pages 29 --panels-per-page 4 --beat-ids B036,B037,B038,B039,B040,B041,B042,B043,B044,B045,B046,B047,B048 --pdf-file plans/context/units/unit-04-APPROVED-v7.pdf --transcript-file plans/context/units/unit-04/TRANSCRIPT_LOCKED.md --job-file plans/job_instances/ASSET-PLAN-U4-ravi-R14.md --claimed-head job --standards-file plans/context/STANDARDS.draft.json --expect-unit unit-04 --expect-pdf-sha f9f8d28dd1d788b0 --expect-registry-sha eb9689f4e89f0b8b --expect-transcript-sha e086e795e688f7f1 --row-shape unique --note plans/hq/inbox_ravi/ASSET-PLAN-U4-ravi-R14-submit.md
+16:05:49 step 27 EXIT 3 plan_check verbatim
+16:05:55 step 28 RUN timeout 60 env SZ_GIT_ROOT=~/workspace/section-zero/repo python3 plans/core/jobs/plan_check.py (same args step27)
+16:05:57 step 28 EXIT 3 plan_check with SZ_GIT_ROOT
+16:06:09 step 29 RUN timeout 60 python3 plans/core/jobs/asset_checks.py note plans/hq/inbox_ravi/ASSET-PLAN-U4-ravi-R14-submit.md --instance ASSET-PLAN-U4-ravi-R14 --require rows,result --words result:3 --no-failed
+16:06:09 step 29 EXIT 0 note check verbatim
+16:06:15 step 30 RUN timeout 30 grep -n seal plans/hq/lane_tldr/TestB/20261216-1536.session.log
+16:06:15 step 30 EXIT 0 seal command shape read
+16:06:21 step 31 RUN timeout 60 python3 plans/core/jobs/jobs.py seal ASSET-PLAN-U4-ravi-R14 --output plans/job_instances/ASSET-PLAN-U4-ravi-R14/asset_plan.json
+16:06:21 step 31 EXIT 0 seal
+16:06:37 step 32 RUN write plans/hq/lane_tldr/Context/20261216-1559.md
+16:07:02 step 32 EXIT 0 TLDR written
+16:07:02 step 33 RUN timeout 60 python3 plans/context/jobcommit.py TLDR-1559 "Context 1559 ASSET-PLAN-U4-ravi-R14 submitted 65 rows" --files plans/job_instances/ASSET-PLAN-U4-ravi-R14.md plans/job_instances/ASSET-PLAN-U4-ravi-R14/asset_plan.json plans/hq/inbox_ravi/ASSET-PLAN-U4-ravi-R14-submit.md plans/hq/lane_tldr/Context/20261216-1559.md plans/hq/lane_tldr/Context/20261216-1559.session.log --author ravi
+16:07:03 step 33 EXIT 0 jobcommit done

@@ -1,0 +1,1416 @@
+{
+ "unit": "unit-04",
+ "pdf_sha": "f9f8d28dd1d788b0",
+ "registry_sha": "eb9689f4e89f0b8b",
+ "transcript_sha": "e086e795e688f7f1",
+ "panels_walked": [
+  "p1.1",
+  "p1.2",
+  "p1.3",
+  "p1.4",
+  "p2.1",
+  "p2.2",
+  "p2.3",
+  "p2.4",
+  "p3.1",
+  "p3.2",
+  "p3.3",
+  "p3.4",
+  "p4.1",
+  "p4.2",
+  "p4.3",
+  "p4.4",
+  "p5.1",
+  "p5.2",
+  "p5.3",
+  "p5.4",
+  "p6.1",
+  "p6.2",
+  "p6.3",
+  "p6.4",
+  "p7.1",
+  "p7.2",
+  "p7.3",
+  "p7.4",
+  "p8.1",
+  "p8.2",
+  "p8.3",
+  "p8.4",
+  "p9.1",
+  "p9.2",
+  "p9.3",
+  "p9.4",
+  "p10.1",
+  "p10.2",
+  "p10.3",
+  "p10.4",
+  "p11.1",
+  "p11.2",
+  "p11.3",
+  "p11.4",
+  "p12.1",
+  "p12.2",
+  "p12.3",
+  "p12.4",
+  "p13.1",
+  "p13.2",
+  "p13.3",
+  "p13.4",
+  "p14.1",
+  "p14.2",
+  "p14.3",
+  "p14.4",
+  "p15.1",
+  "p15.2",
+  "p15.3",
+  "p15.4",
+  "p16.1",
+  "p16.2",
+  "p16.3",
+  "p16.4",
+  "p17.1",
+  "p17.2",
+  "p17.3",
+  "p17.4",
+  "p18.1",
+  "p18.2",
+  "p18.3",
+  "p18.4",
+  "p19.1",
+  "p19.2",
+  "p19.3",
+  "p19.4",
+  "p20.1",
+  "p20.2",
+  "p20.3",
+  "p20.4",
+  "p21.1",
+  "p21.2",
+  "p21.3",
+  "p21.4",
+  "p22.1",
+  "p22.2",
+  "p22.3",
+  "p22.4",
+  "p23.1",
+  "p23.2",
+  "p23.3",
+  "p23.4",
+  "p24.1",
+  "p24.2",
+  "p24.3",
+  "p24.4",
+  "p25.1",
+  "p25.2",
+  "p25.3",
+  "p25.4",
+  "p26.1",
+  "p26.2",
+  "p26.3",
+  "p26.4",
+  "p27.1",
+  "p27.2",
+  "p27.3",
+  "p27.4",
+  "p28.1",
+  "p28.2",
+  "p28.3",
+  "p28.4",
+  "p29.1",
+  "p29.2",
+  "p29.3",
+  "p29.4"
+ ],
+ "empty_panels": [
+  {
+   "panel": "p1.1",
+   "reason": "score-page"
+  },
+  {
+   "panel": "p1.2",
+   "reason": "score-page"
+  },
+  {
+   "panel": "p1.3",
+   "reason": "score-page"
+  },
+  {
+   "panel": "p1.4",
+   "reason": "score-page"
+  },
+  {
+   "panel": "p6.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p6.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p7.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p7.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p7.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p7.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p8.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p8.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p8.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p8.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p9.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p9.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p9.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p9.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p10.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p10.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p10.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p10.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p11.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p11.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p11.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p11.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p12.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p12.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p12.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p12.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p13.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p13.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p13.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p13.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p14.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p14.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p14.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p14.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p15.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p15.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p15.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p15.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p16.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p16.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p16.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p16.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p17.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p17.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p17.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p17.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p18.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p18.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p18.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p18.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p19.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p19.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p19.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p19.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p20.1",
+   "reason": "repeat"
+  },
+  {
+   "panel": "p20.2",
+   "reason": "repeat"
+  },
+  {
+   "panel": "p20.3",
+   "reason": "repeat"
+  },
+  {
+   "panel": "p20.4",
+   "reason": "repeat"
+  },
+  {
+   "panel": "p21.1",
+   "reason": "repeat"
+  },
+  {
+   "panel": "p21.2",
+   "reason": "repeat"
+  },
+  {
+   "panel": "p21.3",
+   "reason": "repeat"
+  },
+  {
+   "panel": "p21.4",
+   "reason": "repeat"
+  },
+  {
+   "panel": "p22.1",
+   "reason": "repeat"
+  },
+  {
+   "panel": "p22.2",
+   "reason": "repeat"
+  },
+  {
+   "panel": "p22.3",
+   "reason": "repeat"
+  },
+  {
+   "panel": "p22.4",
+   "reason": "repeat"
+  },
+  {
+   "panel": "p23.1",
+   "reason": "repeat"
+  },
+  {
+   "panel": "p23.2",
+   "reason": "repeat"
+  },
+  {
+   "panel": "p23.3",
+   "reason": "repeat"
+  },
+  {
+   "panel": "p23.4",
+   "reason": "repeat"
+  },
+  {
+   "panel": "p24.1",
+   "reason": "repeat"
+  },
+  {
+   "panel": "p24.2",
+   "reason": "repeat"
+  },
+  {
+   "panel": "p24.3",
+   "reason": "repeat"
+  },
+  {
+   "panel": "p24.4",
+   "reason": "repeat"
+  },
+  {
+   "panel": "p25.1",
+   "reason": "repeat"
+  },
+  {
+   "panel": "p25.2",
+   "reason": "repeat"
+  },
+  {
+   "panel": "p25.3",
+   "reason": "repeat"
+  },
+  {
+   "panel": "p25.4",
+   "reason": "repeat"
+  },
+  {
+   "panel": "p26.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p26.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p26.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p26.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p27.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p27.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p27.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p27.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p28.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p28.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p28.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p28.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p29.1",
+   "reason": "score-page"
+  },
+  {
+   "panel": "p29.2",
+   "reason": "score-page"
+  },
+  {
+   "panel": "p29.3",
+   "reason": "score-page"
+  },
+  {
+   "panel": "p29.4",
+   "reason": "score-page"
+  }
+ ],
+ "assets": [
+  {
+   "id": "u4-001",
+   "medium": "blender",
+   "role": "celadon ceramic tray with raised rim",
+   "cite": [
+    "p2.1",
+    "p2.2",
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-002",
+   "medium": "image",
+   "role": "warm workshop background with window shelves and vase",
+   "cite": [
+    "p2.1",
+    "p2.2",
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2"
+   ],
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u4-003",
+   "medium": "image",
+   "role": "wooden tabletop surface",
+   "cite": [
+    "p2.1",
+    "p2.2",
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2"
+   ],
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u4-004",
+   "medium": "motion",
+   "role": "written size and history grid on tray floor",
+   "cite": [
+    "p2.1"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u4-005",
+   "medium": "motion",
+   "role": "floating teal wireframe reference speed grid",
+   "cite": [
+    "p2.2",
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.2"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u4-006",
+   "medium": "blender",
+   "role": "size and history axis arrows on tray",
+   "cite": [
+    "p2.1",
+    "p5.4",
+    "p6.1"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-007",
+   "medium": "blender",
+   "role": "vertical speed axis pole with cone head",
+   "cite": [
+    "p2.2",
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.2"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-008",
+   "medium": "blender",
+   "role": "small speedboat model",
+   "cite": [
+    "p2.1",
+    "p2.2",
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.2"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-009",
+   "medium": "blender",
+   "role": "small houseboat model on tray",
+   "cite": [
+    "p2.1",
+    "p2.2",
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.2"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-010",
+   "medium": "blender",
+   "role": "ceramic houseboat toy",
+   "cite": [
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-011",
+   "medium": "blender",
+   "role": "ceramic patrol cutter toy",
+   "cite": [
+    "p4.3",
+    "p4.4",
+    "p5.1"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-012",
+   "medium": "blender",
+   "role": "thirteen vessel arrows flower from one origin",
+   "cite": [
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-013",
+   "medium": "blender",
+   "role": "dark teal origin post from tray to arrow flower",
+   "cite": [
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-014",
+   "medium": "image",
+   "role": "closed brown book on table",
+   "cite": [
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1"
+   ],
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u4-015",
+   "medium": "image",
+   "role": "botanical key cards beside tray",
+   "cite": [
+    "p2.1"
+   ],
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u4-016",
+   "medium": "motion",
+   "role": "readout card [6, 2]",
+   "cite": [
+    "p2.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-017",
+   "medium": "motion",
+   "role": "readout card [6, 2, 0]",
+   "cite": [
+    "p2.2"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-018",
+   "medium": "motion",
+   "role": "readout card [6, 2, 3]",
+   "cite": [
+    "p2.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-019",
+   "medium": "motion",
+   "role": "bracket label [ size, history, speed ]",
+   "cite": [
+    "p5.2",
+    "p5.3",
+    "p6.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-020",
+   "medium": "motion",
+   "role": "bracket label [ size, history, speed, ? ]",
+   "cite": [
+    "p5.4"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-021",
+   "medium": "motion",
+   "role": "history axis handwritten label",
+   "cite": [
+    "p2.1",
+    "p5.2"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-022",
+   "medium": "motion",
+   "role": "size axis handwritten label",
+   "cite": [
+    "p2.1",
+    "p5.2"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-023",
+   "medium": "motion",
+   "role": "SPEED up handwritten label",
+   "cite": [
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p5.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-024",
+   "medium": "motion",
+   "role": "speedboat cream name plate",
+   "cite": [
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-025",
+   "medium": "motion",
+   "role": "runabout cream name plate",
+   "cite": [
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-026",
+   "medium": "motion",
+   "role": "hovercraft cream name plate",
+   "cite": [
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-027",
+   "medium": "motion",
+   "role": "yacht cream name plate",
+   "cite": [
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-028",
+   "medium": "motion",
+   "role": "trireme cream name plate",
+   "cite": [
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-029",
+   "medium": "motion",
+   "role": "longship cream name plate",
+   "cite": [
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-030",
+   "medium": "motion",
+   "role": "galleon cream name plate",
+   "cite": [
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-031",
+   "medium": "motion",
+   "role": "carrack cream name plate",
+   "cite": [
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-032",
+   "medium": "motion",
+   "role": "kayak cream name plate",
+   "cite": [
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-033",
+   "medium": "motion",
+   "role": "canoe cream name plate",
+   "cite": [
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-034",
+   "medium": "motion",
+   "role": "coracle cream name plate",
+   "cite": [
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-035",
+   "medium": "motion",
+   "role": "houseboat cream name plate",
+   "cite": [
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-036",
+   "medium": "motion",
+   "role": "cutter cream name plate",
+   "cite": [
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-037",
+   "medium": "image",
+   "role": "keepsake snapshot card of thirteen ray map",
+   "cite": [
+    "p3.4",
+    "p4.1",
+    "p4.2"
+   ],
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u4-038",
+   "medium": "image",
+   "role": "full frame snapshot photograph of thirteen ray map",
+   "cite": [
+    "p3.4"
+   ],
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u4-039",
+   "medium": "motion",
+   "role": "camera flash effect",
+   "cite": [
+    "p3.4"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u4-040",
+   "medium": "audio",
+   "role": "camera shutter sound",
+   "cite": [
+    "cue:B040",
+    "p3.4"
+   ],
+   "producer": "AUD-SFX-FIND"
+  },
+  {
+   "id": "u4-041",
+   "medium": "motion",
+   "role": "orange foot ring mark on tray",
+   "cite": [
+    "p3.1",
+    "p3.2",
+    "p5.3"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u4-042",
+   "medium": "motion",
+   "role": "dashed orange drop line to foot ring",
+   "cite": [
+    "p3.1",
+    "p3.2",
+    "p5.3"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u4-043",
+   "medium": "motion",
+   "role": "thin guide lines tying boats to speed axis",
+   "cite": [
+    "p2.3",
+    "p2.4"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u4-044",
+   "medium": "motion",
+   "role": "dashed leader lines from toys to name plates",
+   "cite": [
+    "p4.4"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u4-045",
+   "medium": "motion",
+   "role": "glowing arrow tips where houseboat and cutter almost touch",
+   "cite": [
+    "p4.4"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u4-046",
+   "medium": "motion",
+   "role": "pulse rings at houseboat and cutter arrow tips",
+   "cite": [
+    "p4.2"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u4-047",
+   "medium": "motion",
+   "role": "dimmed eleven other rays and name plates",
+   "cite": [
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u4-048",
+   "medium": "motion",
+   "role": "active green houseboat and cutter plates",
+   "cite": [
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u4-049",
+   "medium": "motion",
+   "role": "pale wake behind cutter",
+   "cite": [
+    "p4.3"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u4-050",
+   "medium": "motion",
+   "role": "ghost copies of houseboat along size and history",
+   "cite": [
+    "p5.2",
+    "p5.3"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u4-051",
+   "medium": "motion",
+   "role": "right angle mark at houseboat corner",
+   "cite": [
+    "p6.1"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u4-052",
+   "medium": "motion",
+   "role": "three faint dashed orange trial direction lines",
+   "cite": [
+    "p6.1"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u4-053",
+   "medium": "motion",
+   "role": "speedboat orange brown direction arrow on tray",
+   "cite": [
+    "p2.1"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u4-054",
+   "medium": "blender",
+   "role": "cream retro computer with keyboard and dark screen",
+   "cite": [
+    "p6.2"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-055",
+   "medium": "motion",
+   "role": "tiny pale dot on computer screen",
+   "cite": [
+    "p6.2"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u4-056",
+   "medium": "blender",
+   "role": "warm workshop lighting and camera rig",
+   "cite": [
+    "p2.1",
+    "p2.2",
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2"
+   ],
+   "producer": "BL-LIGHT-CAMERA",
+   "depends": "u4-001"
+  },
+  {
+   "id": "u4-057",
+   "medium": "blender",
+   "role": "camera drop from overhead to table height",
+   "cite": [
+    "p2.1",
+    "p2.2"
+   ],
+   "producer": "BL-ANIMATE",
+   "depends": "u4-001"
+  },
+  {
+   "id": "u4-058",
+   "medium": "blender",
+   "role": "floating grid lift and settle animation",
+   "cite": [
+    "p2.2",
+    "p2.3"
+   ],
+   "producer": "BL-ANIMATE",
+   "depends": "u4-005"
+  },
+  {
+   "id": "u4-059",
+   "medium": "blender",
+   "role": "speedboat rise along speed axis animation",
+   "cite": [
+    "p2.4",
+    "p3.1",
+    "p3.2"
+   ],
+   "producer": "BL-ANIMATE",
+   "depends": "u4-008"
+  },
+  {
+   "id": "u4-060",
+   "medium": "blender",
+   "role": "arrow flower growing ray by ray animation",
+   "cite": [
+    "p3.3",
+    "p3.4"
+   ],
+   "producer": "BL-ANIMATE",
+   "depends": "u4-012"
+  },
+  {
+   "id": "u4-061",
+   "medium": "blender",
+   "role": "houseboat sliding and lifting animation",
+   "cite": [
+    "p5.2",
+    "p5.3"
+   ],
+   "producer": "BL-ANIMATE",
+   "depends": "u4-010"
+  },
+  {
+   "id": "u4-062",
+   "medium": "blender",
+   "role": "cutter gliding along tray front rim animation",
+   "cite": [
+    "p4.3"
+   ],
+   "producer": "BL-ANIMATE",
+   "depends": "u4-011"
+  },
+  {
+   "id": "u4-063",
+   "medium": "blender",
+   "role": "camera travel and push into computer screen animation",
+   "cite": [
+    "p6.2"
+   ],
+   "producer": "BL-ANIMATE",
+   "depends": "u4-054"
+  },
+  {
+   "id": "u4-064",
+   "medium": "blender",
+   "role": "keepsake card shrinking and leaving animation",
+   "cite": [
+    "p3.4",
+    "p4.1",
+    "p4.2"
+   ],
+   "producer": "BL-ANIMATE",
+   "depends": "u4-037"
+  },
+  {
+   "id": "u4-065",
+   "medium": "blender",
+   "role": "houseboat home details warm portholes plant chimney smoke washing line",
+   "cite": [
+    "p5.1"
+   ],
+   "producer": "BL-MATERIAL",
+   "depends": "u4-010"
+  }
+ ]
+}

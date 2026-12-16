@@ -95,7 +95,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: ASSET-PLAN-U4-ravi-R14
 type_version: 20
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'ASSET-PLAN v20 test round 14 mint-ahead (Context 1505 picked none, ravi builder 0 claimable): list every asset the FINAL-stamped unit-04 PDF needs, one row per unique asset; empty canonical
   registry; missing slots blank in empty_panels; CLAIMABLE lane pick, no hand run; Noema copy-mints same input from fills_noema/ASSET-PLAN-U4-noema-R14.json'
@@ -134,8 +134,8 @@ deadline: ''
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T21:06:21+00:00'
+own_minutes: 6.0
 attempts: 1
 unit_pdf: plans/context/units/unit-04-APPROVED-v7.pdf
 unit_transcript: plans/context/units/unit-04/TRANSCRIPT_LOCKED.md
@@ -161,6 +161,8 @@ history:
 - '2026-12-16T20:53:51+00:00 KILLED->CLAIMABLE attempt 1: worker hung step16 whole-tree grep -rl over plans+scratch, no EXIT in 40m kill bound [L:picker]; re-claim only with bounded-path explicit-timeout
   command guard injected and claimed_head stamped at claim (n-2222 agreed shape), never rerun unchanged'
 - 2026-12-16T21:00:19+00:00 CLAIMABLE->CLAIMED by Context-1559
+- 2026-12-16T21:06:21+00:00 CLAIMED->RUNNING
+- 2026-12-16T21:06:21+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/ASSET-PLAN-U4-ravi-R14/asset_plan.json
 killed_count: 1
 attempt_history:
 - id: ASSET-PLAN-U4-ravi-R14
@@ -173,11 +175,13 @@ changes:
 - worker hung step16 whole-tree grep -rl over plans+scratch, no EXIT in 40m kill bound [L:picker]; re-claim only with bounded-path explicit-timeout command guard injected and claimed_head stamped at claim
   (n-2222 agreed shape), never rerun unchanged
 claimed_by: Context-1559
+claimed_head: 85f2dbd9dbecd3f61c383325d65897b1a54e3b2a
 claimed_at: '2026-12-16T21:00:19+00:00'
 kill_at: '2026-12-16T21:40:19+00:00'
 chain_strikes: 0
 skill_path: plans/job_types/_skills/ASSET-PLAN.skill.md
 skill_sha: 7aca7dae18b3dfae87f867feef2043cda791bc93c2ac89a1e26c95a857ef99fb
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/ASSET-PLAN-U4-ravi-R14/asset_plan.json
 ---
 
 # ASSET-PLAN — List every asset a stamped unit PDF needs, one row per asset with its producing type

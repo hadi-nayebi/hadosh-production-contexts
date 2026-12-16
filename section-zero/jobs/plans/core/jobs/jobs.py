@@ -691,11 +691,11 @@ class _ClaimLock:
         try: os.unlink(self.path)
         except FileNotFoundError: pass
 
-def claim(iid, by, skill=None):
+def claim(iid, by, skill=None, style=None):
     with _ClaimLock(iid):
-        return _claim_locked(iid, by, skill)
+        return _claim_locked(iid, by, skill, style)
 
-def _claim_locked(iid, by, skill=None):
+def _claim_locked(iid, by, skill=None, style=None):
     p = inst_path(iid); fm, body = read(p)
     if fm.get("lifecycle") != "CLAIMABLE": raise SystemExit(f"{iid} is {fm.get('lifecycle')}, not CLAIMABLE")
     if fm.get("redo_of") and by in (fm.get("not_by") or []): raise SystemExit(f"{iid}: {by} may not redo this (maker/failed worker)")
@@ -704,6 +704,10 @@ def _claim_locked(iid, by, skill=None):
     if skill is None: skill = convention_skill(fm)
     if skill: fm["skill_path"], fm["skill_sha"] = skill
     else: fm.pop("skill_path", None); fm.pop("skill_sha", None)
+    # D32/C164: style_sha pinned at claim (lane_wake style_for); False = no examples, clear stale pin.
+    # None (direct claim, no picker) leaves any pin untouched rather than silently unpinning examples.
+    if style: fm["style_sha"] = style
+    elif style is False: fm.pop("style_sha", None)
     # queueR274: claimed_head must ride the claim commit (plan_check binds it
     # parent/grandparent of that commit); lane_wake never wrote it, so
     # ASSET-PLAN noema R1 sealed BLOCKED. Stamp from SZ_HEAD_SHA (lane sync
@@ -821,7 +825,7 @@ def review(iid, by, verdict, evidence, hold=""):
     if iid.endswith("-R"):
         return f"ESCALATE {iid}: second failure — diagnose type vs input, no third blind retry"
     new = dict(fm); rid = iid + "-R"
-    for k in ("claimed_by", "claimed_at", "done_at", "own_minutes", "kill_at", "review", "reviewed_at", "review_wait_minutes", "history", "seal_output", "skill_path", "skill_sha"): new.pop(k, None)
+    for k in ("claimed_by", "claimed_at", "done_at", "own_minutes", "kill_at", "review", "reviewed_at", "review_wait_minutes", "history", "seal_output", "skill_path", "skill_sha", "style_sha"): new.pop(k, None)
     trail = list(fm.get("attempt_history") or []) + [{"id": iid, "by": fm.get("claimed_by"), "at": fm["review"]["at"], "verdict": verdict, "cause": evidence}]
     new.update(instance_id=rid, redo_of=iid, not_by=[fm.get("claimed_by")], reviewer_cause=evidence, attempt_history=trail, lifecycle="PLANNED")
     move(new, "PENDING", f"redo of {iid}")
@@ -887,7 +891,7 @@ def reactivate(iid, change):
     if fm.get("killed_count", 0) >= 2 and fm.get("lifecycle") == "KILLED":
         move(fm, "ESCALATED", "killed twice"); write(p, fm, body); raise SystemExit(f"{iid} killed twice -> ESCALATED: diagnose type vs input")
     fm.setdefault("attempt_history", []).append({"id": iid, "by": fm.get("claimed_by"), "at": iso(now()), "verdict": "killed/reactivated", "cause": change})
-    for k in ("claimed_by", "claimed_at", "claimed_head", "kill_at", "skill_path", "skill_sha"): fm.pop(k, None)  # TLDR-1232: stale claimed_head would duplicate/refuse next claim
+    for k in ("claimed_by", "claimed_at", "claimed_head", "kill_at", "skill_path", "skill_sha", "style_sha"): fm.pop(k, None)  # TLDR-1232: stale claimed_head would duplicate/refuse next claim
     fm["attempts"] = fm.get("attempts", 0) + 1; fm.setdefault("changes", []).append(change)
     move(fm, "CLAIMABLE", f"attempt {fm['attempts']}: {change}", via_reactivate=True)
     # MAIN-0440: a reactivated job whose inputs are not ready goes back to HELD on them (readiness
