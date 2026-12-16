@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "TLDR-0447",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/lane_tldr/Context/20261216-0447-resp.md",
+   "hq/lane_tldr/Context/20261216-0447-resp.session.log",
+   "hq/team_ravi/context-20261216-0448__context__0448.md",
+   "jobs/ctx/TLDR-0447.md"
+  ],
+  "deletes": [],
+  "lines_added": 50,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0447 picked none accept",
+  "enqueued_at": 1797414524.806556
+ },
+ {
+  "job_id": "TLDR-P0447",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-DRAFT-U10S1-ravi-PROD-R-submit.md",
+   "hq/lane_tldr/Production/20261216-0447.md",
+   "hq/lane_tldr/Production/20261216-0447.session.log",
+   "job_instances/PDF-SEG-DRAFT-U10S1-ravi-PROD-R.md",
+   "job_instances/PDF-SEG-DRAFT-U10S1-ravi-PROD-R/briefs/P1.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S1-ravi-PROD-R/briefs/P1.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S1-ravi-PROD-R/briefs/P2.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S1-ravi-PROD-R/briefs/P2.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S1-ravi-PROD-R/briefs/P3.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S1-ravi-PROD-R/briefs/P3.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S1-ravi-PROD-R/briefs/P4.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S1-ravi-PROD-R/briefs/P4.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S1-ravi-PROD-R/briefs/P5.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S1-ravi-PROD-R/briefs/P5.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S1-ravi-PROD-R/draft.json"
+  ],
+  "deletes": [],
+  "lines_added": 210,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0447 PDF-SEG-DRAFT-U10S1-ravi-PROD-R submitted",
+  "enqueued_at": 1797414536.9224257
+ }
+]

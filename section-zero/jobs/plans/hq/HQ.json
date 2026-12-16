@@ -8065,6 +8065,7 @@
 {"id": "fwd-lane-20261216-0436-resp", "lane": "Forward", "tldr": "20261216-0436", "decision": "accept", "flow": "none", "findings_routed": "mint-ahead gap to leads; rate-limit queued landed", "resp": "plans/hq/lane_tldr/Forward/20261216-0436-resp.md", "at": "2026-12-16 04:47 EST"},
 {"id": "fwd-lane-20261216-0439-resp", "lane": "Forward", "tldr": "20261216-0439", "decision": "accept", "flow": "none", "findings_routed": "mint-ahead gap to leads; rate-limit queued landed", "resp": "plans/hq/lane_tldr/Forward/20261216-0439-resp.md", "at": "2026-12-16 04:47 EST"},
 {"id": "fwd-lane-20261216-0442-resp", "lane": "Forward", "tldr": "20261216-0442", "decision": "accept", "flow": "none", "findings_routed": "mint-ahead gap to leads; rate-limit queued landed", "resp": "plans/hq/lane_tldr/Forward/20261216-0442-resp.md", "at": "2026-12-16 04:47 EST"},
-{"id": "exec-lane-20261216-0446-resp", "lane": "Execute", "tldr": "20261216-0446", "decision": "accept", "flow": "none", "findings_routed": "empty side:noema builder queue to Noema main", "resp": "plans/hq/lane_tldr/Execute/20261216-0446-resp.md", "at": "2026-12-16 04:48 EST"}
+{"id": "exec-lane-20261216-0446-resp", "lane": "Execute", "tldr": "20261216-0446", "decision": "accept", "flow": "none", "findings_routed": "empty side:noema builder queue to Noema main", "resp": "plans/hq/lane_tldr/Execute/20261216-0446-resp.md", "at": "2026-12-16 04:48 EST"},
+{"id": "ctx-lane-20261216-0447-resp", "lane": "Context", "tldr": "20261216-0447", "decision": "accept", "flow": "none", "findings_routed": "F1 [L:picker]", "resp": "plans/hq/lane_tldr/Context/20261216-0447-resp.md", "at": "2026-12-16 04:48 EST"}
 ]
 }

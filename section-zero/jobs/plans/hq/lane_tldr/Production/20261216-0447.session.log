@@ -1,0 +1,22 @@
+session_id: prod-worker-20261216-0447-f94ff8ce
+04:47:36 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+04:47:38 step 1 EXIT 0 fresh git fetched read-only
+04:47:40 step 2 RUN cat plans/hq/lane_tldr/Production/20261216-0444.md + -resp.md (previous pair)
+04:47:40 step 2 EXIT 0 previous TLDR paired with resp, same starved queue
+04:47:40 DECIDE previous pair present, claim allowed
+04:47:45 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0447 --side ravi --run-kind production --claim
+04:47:48 step 3 EXIT 0 [lane Production] killed now: none · unlocked: 2 ['PDF-SEG-CONTEXT-U10S2-ravi-PROD-R', 'PDF-SEG-DRAFT-U10S1-ravi-PROD-R'] · running own: none · blocked own (agent's to route): none SKIPPED PDF-SEG-CONTEXT-U10S2-ravi-PROD-R: type PDF-SEG-CONTEXT@v12 is not the graduated version v10 (post-graduatio
+04:47:52 step 4 RUN ls/cat instance + history files listed by lane_wake
+04:48:17 step 4 EXIT 0 instance/context/segments/transcript/history read; claimed_by Production-0447 verified
+04:48:17 DECIDE purpose verbatim from pack, axis_labels empty (no axis named), balloons verbatim, image-only briefs per skill
+04:48:17 step 5 RUN python3 ~/workspace/scratch/make_draft0447.py
+04:48:17 step 5 EXIT 0 draft.json + 5 briefs + 5 prompts written
+04:48:23 step 6 RUN write submit record plans/hq/inbox_ravi/PDF-SEG-DRAFT-U10S1-ravi-PROD-R-submit.md
+04:48:23 step 6 EXIT 0 submit record written (instance+result lines)
+04:48:26 step 7 RUN deliverable checks verbatim from instance front matter (5 checks)
+04:48:27 step 7 EXIT 0 deliverable checks run (see TLDR count)
+04:48:30 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U10S1-ravi-PROD-R --output plans/job_instances/PDF-SEG-DRAFT-U10S1-ravi-PROD-R/draft.json
+04:48:30 step 8 EXIT 0 seal attempted
+04:48:46 step 9 RUN write TLDR plans/hq/lane_tldr/Production/20261216-0447.md
+04:48:46 step 9 EXIT 0 TLDR written
+04:48:56 step 10 RUN python3 plans/context/jobcommit.py TLDR-P0447 "Production 0447 PDF-SEG-DRAFT-U10S1-ravi-PROD-R submitted" --files <target_files> <TLDR> <session log> --author ravi
