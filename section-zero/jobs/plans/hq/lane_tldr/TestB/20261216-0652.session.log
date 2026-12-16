@@ -1,0 +1,19 @@
+session_id: 5b6f9ab6-696e-4327-a819-68a3b78d1569
+06:52:54 step 1 RUN git fetch muse/sz-jobs; read OPS-LANE-TLDR
+06:52:55 step 1 EXIT 0 fetch done
+06:53:00 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0652 --side ravi --claim
+06:53:05 step 2 EXIT 0 wake output scratch/testb-0652-wake.txt
+06:53:11 step 3 RUN read instance+history+brief/prompt, verify pinned shas
+06:53:18 step 3 EXIT 0 pinned shas checked; hq_note check plans/hq/ravi vs target inbox_ravi noted
+06:53:18 DECIDE generate verbatim prompt, view pixels, retry once if collage/figures/text, seal BLOCKED if hq_note fails
+06:53:22 step 4 RUN media.image_gen size 1920x1080 prompt verbatim P5.prompt.txt
+06:53:47 step 4 EXIT 0 webp 1920x1080 viewed: many boat clusters loose colour families dark void no text no seams single panel
+06:54:01 step 5 RUN convert webp to P5.png, write provenance+submit, run 3 deliverable checks
+06:54:18 step 5 EXIT 1 image 0 provenance 0 hq_note 1 (plans/hq/ravi missing)
+06:54:18 BLOCKED step 5 hq_note check reads plans/hq/ravi/... vs target_files plans/hq/inbox_ravi/... lead_inbox=inbox_ravi; no hand-edit
+06:54:18 step 6 RUN python3 plans/core/jobs/jobs.py state PDF-PANEL-IMAGE-U9S2P5-ravi-PROD BLOCKED --note hq_note mint path mismatch
+06:54:18 step 6 EXIT 0 lifecycle BLOCKED
+06:54:36 step 7 RUN write TLDR 20261216-0652.md + OPS-LANE-TLDR v11 checks
+06:54:48 step 7 EXIT 0 TLDR written; OPS-LANE-TLDR v11 checks 2/2 (total 4/5)
+06:54:52 step 8 RUN python3 plans/context/jobcommit.py TLDR-B0652 TestB-0652-U9S2P5-BLOCKED --files instance P5.png provenance submit TLDR session.log --author ravi
+06:54:57 step 8 EXIT 0 jobcommit done
