@@ -1,0 +1,12 @@
+session_id: prod-2d7037780273
+14:56:34 step 1 RUN ls plans/hq/lane_tldr/Production/ previous TLDR+resp check
+14:56:34 step 1 EXIT 0 previous 1453 TLDR+resp present
+14:56:34 step 2 RUN git fetch in repo (read-only verify)
+14:56:36 step 2 EXIT 0 fresh git fetched
+14:56:45 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1456 --side ravi --run-kind production --claim
+14:56:57 step 3 EXIT 4 lane_wake output in scratch/prod1456-wake.txt
+14:57:21 DECIDE exit 4 picked none, MINIMAL TLDR, no instance run
+14:57:21 step 4 RUN write TLDR plans/hq/lane_tldr/Production/20261216-1456.md
+14:57:21 step 4 EXIT 0 TLDR written
+14:57:26 step 5 RUN python3 plans/context/jobcommit.py TLDR-P1456 "Production 1456 picked none exit4" --files plans/hq/lane_tldr/Production/20261216-1456.md plans/hq/lane_tldr/Production/20261216-1456.session.log --author ravi
+14:57:26 step 5 EXIT 0 jobcommit queued/landed as printed
