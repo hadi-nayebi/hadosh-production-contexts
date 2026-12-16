@@ -107,7 +107,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-DRAFT-U4S1-ravi-CAL
 type_version: 16
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'PDF-SEG-DRAFT draft unit-04 S1 panels P1,P2,P3,P4 (B036,B036,B037,B037) from PDF-SEG-CONTEXT-U4S1-ravi-CAL; CALIBRATION (deviation C173, Hadi 2026-12-16 12:53 + 13:54; no star, no production):
   expected output is the same kind as approved Unit 4 page 2 (unit-04-APPROVED-v7.pdf sha256 f9f8d28dd1d7, panels P1-P4): fully raster comic panels, hand-lettered speech balloons drawn on the art (no typed
@@ -148,8 +148,8 @@ redo_of: ''
 deadline: ''
 claimed_by: Context-1435
 claimed_at: '2026-12-16T19:36:22+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T19:38:43+00:00'
+own_minutes: 2.4
 attempts: 0
 writer: Ravi
 reviewer_writer: Ravi
@@ -183,11 +183,14 @@ history:
 - 2026-12-16T19:14:08+00:00 PENDING->HELD waiting PDF-SEG-CONTEXT-U4S1-ravi-CAL,plans/job_instances/PDF-SEG-CONTEXT-U4S1-ravi-CAL/context_pack.md
 - 2026-12-16T19:36:21+00:00 HELD->CLAIMABLE inputs ready
 - 2026-12-16T19:36:22+00:00 CLAIMABLE->CLAIMED by Context-1435
+- 2026-12-16T19:38:43+00:00 CLAIMED->RUNNING
+- 2026-12-16T19:38:43+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL/draft.json
 held_since: '2026-12-16T19:14:08+00:00'
 held_count: 1
 kill_at: '2026-12-16T19:56:22+00:00'
 skill_path: plans/job_types/_skills/PDF-SEG-DRAFT.skill.md
 skill_sha: b6f56784caa1611a653e25fc1372b6ef6eaba660277df7792a33d62017bdd2b3
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL/draft.json
 ---
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
 ## 1. Start

@@ -1,0 +1,13 @@
+session_id: c8c6725d-0877-4561-ae7e-b729406b17bc
+14:38:17 step 1 RUN date; head OPS-LANE-TLDR.md v11
+14:38:17 step 1 EXIT 0 read type v11, stamp 20261216-1438
+14:38:20 step 2 RUN ls plans/hq/lane_tldr/Production/ | head -20
+14:38:20 step 2 EXIT 0 previous 1435 TLDR has -resp, paired
+14:38:30 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+14:38:31 step 3 EXIT 0 FETCH_HEAD 6ef7cbe5f
+14:38:35 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1438 --side ravi --run-kind production --claim
+14:38:48 step 4 EXIT 4 NONE claimable; all candidates skipped side noema != ravi; review instead PDF-SEG-DRAFT-U4S1-ravi-CAL
+14:39:03 step 5 RUN cat previous picked-none TLDR 1435 for shape
+14:39:03 step 5 EXIT 0 shape confirmed, repeat pattern
+DECIDE picked none MINIMAL per body exit 4, stamps none/none, finding F1 mint
+14:39:10 step 6 RUN write TLDR 20261216-1438.md and jobcommit TLDR-P1438

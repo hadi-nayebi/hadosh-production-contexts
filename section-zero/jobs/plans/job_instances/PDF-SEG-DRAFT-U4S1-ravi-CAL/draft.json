@@ -1,0 +1,89 @@
+{
+ "panels": [
+  {
+   "panel_id": "P1",
+   "beat_ids": [
+    "B036"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P1",
+     "text": "You guessed it again."
+    }
+   ],
+   "effect": "From high above, the tray fills the frame with the speedboat and its orange-brown arrow near the centre and the small houseboat token at the right, held still for a beat before the view begins to drop.",
+   "purpose": "camera looks down on the tray from high above",
+   "panel_brief": "Purpose: camera looks down on the tray from high above. Single full-frame generated image, one continuous scene, no sub-panels, no collage, warm illustrated workshop set: a wooden worktable seen from directly overhead, a shallow tray at the centre holding a small speedboat model with one orange-brown arrow rising from it and a small houseboat token at the right edge, two plain crossing direction lines drawn on the tray surface, warm lamplight and soft workshop shelves at the frame edges, every surface blank with no readable marks anywhere.",
+   "axis_labels": [
+    "Size",
+    "History"
+   ],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL/briefs/P1.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL/briefs/P1.prompt.txt"
+  },
+  {
+   "panel_id": "P2",
+   "beat_ids": [
+    "B036"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P2",
+     "text": "We need a third number, pointing straight up from the tray."
+    }
+   ],
+   "effect": "The view drops smoothly to table height as the written grid lifts off the tray into a floating teal-blue wireframe and a short vertical rod rises straight up from the tray centre.",
+   "purpose": "introduce the third number pointing straight up from the tray",
+   "panel_brief": "Purpose: introduce the third number pointing straight up from the tray. Single full-frame generated image, one continuous scene, no sub-panels, no collage, warm illustrated workshop set: a low view at table height across a wooden worktable, a shallow tray holding small speedboat and houseboat models, a glowing teal-blue wireframe grid floating just above the tray, one short vertical rod standing at the tray centre and pointing straight up through the grid, warm lamplight and blurred workshop shelves behind, every surface blank with no readable marks anywhere.",
+   "axis_labels": [
+    "SPEED"
+   ],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL/briefs/P2.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL/briefs/P2.prompt.txt"
+  },
+  {
+   "panel_id": "P3",
+   "beat_ids": [
+    "B037"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P3",
+     "text": "Let this grid mark a reference speed."
+    }
+   ],
+   "effect": "The floating grid rises high over the tray, the speedboat lifts above it and the houseboat hangs just below it, thin guide lines dropping from both boats to the vertical rod.",
+   "purpose": "let the floating grid mark a reference speed",
+   "panel_brief": "Purpose: let the floating grid mark a reference speed. Single full-frame generated image, one continuous scene, no sub-panels, no collage, warm illustrated workshop set: a shallow tray on a wooden worktable, a glowing teal-blue wireframe grid floating high above the tray, a small speedboat model lifted above the grid, a small houseboat model hanging just below it, thin guide lines running from both boats to one vertical rod at the tray centre, warm lamplight and soft workshop shelves behind, every surface blank with no readable marks anywhere.",
+   "axis_labels": [
+    "SPEED"
+   ],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL/briefs/P3.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL/briefs/P3.prompt.txt"
+  },
+  {
+   "panel_id": "P4",
+   "beat_ids": [
+    "B037"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P4",
+     "text": "The speedboat points above it."
+    },
+    {
+     "panel_id": "P4",
+     "text": "The slower houseboat points below."
+    }
+   ],
+   "effect": "The speedboat rests clearly above the floating grid while the slower houseboat rests clearly below it, both boats tied by guide lines to the vertical rod so their heights can be compared at a glance.",
+   "purpose": "the speedboat above it and the slower houseboat below",
+   "panel_brief": "Purpose: the speedboat above it and the slower houseboat below. Single full-frame generated image, one continuous scene, no sub-panels, no collage, warm illustrated workshop set: a closer view over a shallow tray on a wooden worktable, a glowing teal-blue wireframe grid floating across the middle of the frame, a small speedboat model above the grid, a small houseboat model below the grid, thin guide lines from both boats meeting one vertical rod at the tray centre, warm lamplight and soft workshop shelves behind, every surface blank with no readable marks anywhere.",
+   "axis_labels": [
+    "SPEED"
+   ],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL/briefs/P4.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL/briefs/P4.prompt.txt"
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+[
+ {
+  "job_id": "MAIN-1439c",
+  "author": "ravi",
+  "files": [
+   "plan/glossary_tools.py"
+  ],
+  "deletes": [],
+  "lines_added": 79,
+  "lines_removed": 19,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary_tools chart: HH:MM ticks over 24h..+6h window, stacked composition bars per reading, projection >=2 pts, chart selftest 1pt/3pt (10/10)",
+  "enqueued_at": 1797449942.9774559
+ },
+ {
+  "job_id": "TLDR-1439",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1437-resp.md",
+   "hq/lane_tldr/TestB/20261216-1437-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1437 idle",
+  "enqueued_at": 1797449952.6507595
+ },
+ {
+  "job_id": "TLDR-1438b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1125.lock",
+   "hq/inbox_ravi/r-1125.md"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-1125: n-2213 answered, beat-id plant, Context session review, OPEN rows re-asked",
+  "enqueued_at": 1797449955.5939367
+ },
+ {
+  "job_id": "TLDR-P1438",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1438.md",
+   "hq/lane_tldr/Production/20261216-1438.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1438 picked none exit4",
+  "enqueued_at": 1797449958.7568989
+ },
+ {
+  "job_id": "TLDR-1435",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-DRAFT-U4S1-ravi-CAL-submit.md",
+   "hq/lane_tldr/Context/20261216-1435.md",
+   "hq/lane_tldr/Context/20261216-1435.session.log",
+   "job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL.md",
+   "job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL/briefs/P1.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL/briefs/P1.txt",
+   "job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL/briefs/P2.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL/briefs/P2.txt",
+   "job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL/briefs/P3.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL/briefs/P3.txt",
+   "job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL/briefs/P4.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL/briefs/P4.txt",
+   "job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL/draft.json"
+  ],
+  "deletes": [],
+  "lines_added": 166,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1435 PDF-SEG-DRAFT-U4S1-ravi-CAL submitted",
+  "enqueued_at": 1797449968.5901308
+ },
+ {
+  "job_id": "MAIN-1441n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1126.lock",
+   "hq/inbox_ravi/r-1126.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "spec-gap 14:36 to Noema",
+  "enqueued_at": 1797449971.1941626
+ },
+ {
+  "job_id": "SWEEP-1440",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261216-1437__testb__1437.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

@@ -1,0 +1,18 @@
+session_id: context-worker-20261216-1435-6889
+14:35:43 step 1 RUN read OPS-LANE-TLDR v11; check previous 1432 TLDR+resp paired; git fetch muse/sz-jobs
+14:35:54 step 1 EXIT 0 previous 1432 TLDR+resp present; OPS-LANE-TLDR v11 read; fetched muse/sz-jobs
+14:35:54 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1435 --side ravi --claim
+14:36:33 step 2 EXIT 0 CLAIMED PDF-SEG-DRAFT-U4S1-ravi-CAL PDF-SEG-DRAFT@v16; unlocked 1; blocked own PDF-FRESH-CHECK-U10-ravi-R2; 7 noema skipped
+14:36:33 step 3 RUN read history files + instance + context_pack + segments json
+14:37:33 step 3 EXIT 0 history 6 files read; instance CLAIMED Context-1435 v16 panels P1-P4 beats B036,B036,B037,B037 max_balloons 2; context pack + segments + transcript B036/B037 read
+14:37:33 DECIDE warm illustrated workshop set (calibration anchor), not dark void; balloons verbatim from pack/transcript; prompt image-only no balloon/speech wording per skill floor; axis_labels Size/History P1, SPEED P2-P4 from pack
+14:38:09 step 4 RUN write draft.json + briefs/P1-P4.txt + briefs/P1-P4.prompt.txt + submit note
+14:38:16 step 4 EXIT 0 draft.json + 4 briefs + 4 prompts + submit note written
+14:38:16 step 5 RUN python3 plans/core/jobs/jobs.py check PDF-SEG-DRAFT-U4S1-ravi-CAL
+14:38:43 step 5 EXIT 0 deliverable checks 5/5 exit 0 (panel_beat_map, balloons_effects_briefs, balloons_verbatim, brief_files, hq_note)
+14:38:43 step 6 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U4S1-ravi-CAL --output plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL/draft.json
+14:39:15 step 6 EXIT 0 sealed SUBMITTED own_minutes 2.4 done_at 2026-12-16T19:38:43+00:00
+14:39:16 DECIDE F1 calibration anchor final-page traits vs draft-layer prompt ban logged for agent/non-maker scoring; F2 blocked own routed in actions, worker does not route
+14:39:16 step 7 RUN write TLDR 20261216-1435.md
+14:39:27 step 7 EXIT 0 TLDR written checks 5/5 commit queued TLDR-1435
+14:39:27 step 8 RUN python3 plans/context/jobcommit.py TLDR-1435 "Context 1435 PDF-SEG-DRAFT-U4S1-ravi-CAL submitted" --files <instance+draft+briefs+prompts+submit+TLDR+log> --author ravi

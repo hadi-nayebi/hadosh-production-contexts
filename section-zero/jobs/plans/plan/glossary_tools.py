@@ -130,40 +130,99 @@ def log(d, fresh=''):
     return row
 
 
-def chart(out=None):
+ORDER = ['IMPLEMENTED', 'PARTIAL', 'DESCRIBED-ONLY', 'N-A']
+COL = {'IMPLEMENTED': '#2ecc71', 'PARTIAL': '#f5a623', 'DESCRIBED-ONLY': '#ff4d4d', 'N-A': '#7f8c9a'}
+LBL = {'IMPLEMENTED': 'implemented', 'PARTIAL': 'partial', 'DESCRIBED-ONLY': 'described only', 'N-A': 'idea'}
+PROJ_H = 5  # projection = the deviation cron's 5-hour round (sz-deviation-top10, Hadi 13:54)
+
+
+def _window(t):
+    """x window: last 24 h of history at most (at least 6 h back) through +6 h ahead."""
+    last = t[-1]
+    start = max(t[0] - datetime.timedelta(hours=1), last - datetime.timedelta(hours=24))
+    start = min(start, last - datetime.timedelta(hours=6))
+    return start, last + datetime.timedelta(hours=6)
+
+
+def chart(out=None, rows=None, info=None):
     import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-    rows = [json.loads(l) for l in open(HIST)] if os.path.exists(HIST) else []
+    import matplotlib.dates as mdt
+    if rows is None:
+        rows = [json.loads(l) for l in open(HIST)] if os.path.exists(HIST) else []
     if not rows:
         raise SystemExit('no history')
+    rows = sorted(rows, key=lambda r: r['t'])
     t = [datetime.datetime.fromisoformat(r['t']) for r in rows]
     dev = [r['deviation'] for r in rows]
     out = out or f"{CHART_DIR}/glossary-deviation-{rows[-1]['t'].replace('-', '').replace('T', '-').replace(':', '')}.png"
     os.makedirs(os.path.dirname(out), exist_ok=True)
+    x0, x1 = _window(t)
+    span_h = (x1 - x0).total_seconds() / 3600
     bg, fg = '#10151f', '#e8edf2'
     plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 22, 'text.color': fg, 'axes.labelcolor': fg,
                          'xtick.color': fg, 'ytick.color': fg})
     fig, (a, b) = plt.subplots(2, 1, figsize=(18, 14), facecolor=bg, gridspec_kw=dict(height_ratios=[3, 2]))
     for ax in (a, b):
         ax.set_facecolor(bg); [s.set_visible(False) for s in ax.spines.values()]
-    a.plot(t, dev, color='#ff4d4d', lw=5, marker='o', ms=10, label='deviation')
-    if len(t) >= 2:  # projection ahead: last-segment slope, 5 h
-        dt = (t[-1] - t[0]).total_seconds() / 3600 or 1
-        slope = (dev[-1] - dev[0]) / dt
-        t2 = t[-1] + datetime.timedelta(hours=5)
-        a.plot([t[-1], t2], [dev[-1], max(0, dev[-1] + slope * 5)], color='#ff4d4d', lw=4, ls='--', label='next 5 h at this pace')
+    # top: deviation line + projection + target
+    a.plot(t, dev, color='#ff4d4d', lw=5, marker='o', ms=12, label='deviation', zorder=3)
+    if len(t) >= 2:
+        dt = (t[-1] - t[0]).total_seconds() / 3600
+        slope = (dev[-1] - dev[0]) / dt if dt > 0 else 0.0
+        tp = t[-1] + datetime.timedelta(hours=PROJ_H)
+        yp = min(max(0, dev[-1] + slope * PROJ_H), rows[-1].get('total', dev[-1]))
+        a.plot([t[-1], tp], [dev[-1], yp], color='#ff4d4d', lw=4, ls='--', label=f'next {PROJ_H} h at this pace')
     a.axhline(0, color='#2ecc71', lw=3, label='target 0')
+    a.set_ylim(-0.04 * max(dev), max(dev) * 1.25)
     a.set_title(f'Deviation {dev[-1]}', loc='left', fontsize=44, weight='bold')
-    a.legend(frameon=False, fontsize=20, labelcolor=fg, loc='upper right'); a.grid(alpha=.15)
-    COL = {'IMPLEMENTED': '#2ecc71', 'PARTIAL': '#f5a623', 'DESCRIBED-ONLY': '#ff4d4d', 'N-A': '#7f8c9a'}
-    b.stackplot(t, *[[r.get(s, 0) for r in rows] for s in ['IMPLEMENTED', 'PARTIAL', 'DESCRIBED-ONLY', 'N-A']],
-                colors=[COL[s] for s in ['IMPLEMENTED', 'PARTIAL', 'DESCRIBED-ONLY', 'N-A']],
-                labels=['implemented', 'partial', 'described only', 'idea'])
-    b.legend(frameon=False, fontsize=18, labelcolor=fg, loc='lower left', ncol=4); b.set_ylabel('concepts')
-    import matplotlib.dates as md_
+    a.legend(frameon=False, fontsize=20, labelcolor=fg, loc='lower left', ncol=3); a.grid(alpha=.15)
+    # bottom: stacked composition, one bar per time bin (last reading in each bin)
+    nb = 48
+    bw = (x1 - x0) / nb
+    bins = collections.OrderedDict()
+    for r, ti in zip(rows, t):
+        bins[int((ti - x0) / bw)] = (ti, r)
+    xs = [mdt.date2num(x0 + bw * (k + 0.5)) for k in bins]
+    width = mdt.date2num(x0 + bw * 0.85) - mdt.date2num(x0)
+    bottom = [0] * len(xs)
+    n_art = 0
+    for s in ORDER:
+        vals = [r.get(s, 0) for _, r in bins.values()]
+        cont = b.bar(xs, vals, width=width, bottom=bottom, color=COL[s], label=LBL[s], zorder=2)
+        n_art += sum(1 for p in cont.patches if p.get_height() > 0)
+        bottom = [u + v for u, v in zip(bottom, vals)]
+    b.set_ylim(0, max(bottom) * 1.35)
+    b.legend(frameon=False, fontsize=18, labelcolor=fg, loc='upper left', ncol=4); b.set_ylabel('concepts')
+    b.grid(alpha=.15, axis='y', zorder=0)
+    step = max(1, int(round(span_h / 8)))
     for ax in (a, b):
-        ax.xaxis.set_major_formatter(md_.DateFormatter('%H:%M'))
-    plt.tight_layout(); plt.savefig(out, dpi=100, facecolor=bg); plt.close()
+        ax.set_xlim(x0, x1)
+        ax.xaxis.set_major_locator(mdt.HourLocator(interval=step))
+        ax.xaxis.set_major_formatter(mdt.DateFormatter('%H:%M'))
+        ax.axvline(t[-1], color=fg, lw=1.5, alpha=.35)
+    fig.canvas.draw()
+    labels = [l.get_text() for l in b.get_xticklabels() if l.get_text()]
+    if info is not None:
+        info.update(composition=n_art, ticks=labels)
+    plt.tight_layout(); plt.savefig(out, dpi=100, facecolor=bg); plt.close(fig)
     return out
+
+
+def chart_selftest():
+    ok = 0
+    base = dict(total=413, deviation=238, **{'IMPLEMENTED': 150, 'PARTIAL': 214, 'DESCRIBED-ONLY': 24, 'N-A': 25})
+    d0 = os.path.expanduser('~/workspace/scratch/gloss/selftest')
+    for n in (1, 3):
+        rows = []
+        for i in range(n):
+            r = dict(base, t=(datetime.datetime(2026, 12, 16, 14, 0) + datetime.timedelta(hours=2 * i)).strftime('%Y-%m-%dT%H:%M'))
+            r['PARTIAL'] -= 10 * i; r['deviation'] -= 10 * i; r['IMPLEMENTED'] += 10 * i
+            rows.append(r)
+        info = {}
+        chart(out=f'{d0}/chart-{n}pt.png', rows=rows, info=info)
+        assert info['composition'] > 0, f'{n}pt: empty composition'; ok += 1
+        assert len(info['ticks']) >= 3 and len(set(info['ticks'])) > 1, f'{n}pt: ticks {info["ticks"]}'; ok += 1
+    return ok
 
 
 def pdf():
@@ -201,7 +260,8 @@ def selftest():
             ok += 1                                                           # unmapped rule refused
     finally:
         MAP, NEW = m0, n0
-    print(f'selftest {ok}/6 PASS'); return 0 if ok == 6 else 1
+    ok += chart_selftest()                                                    # 1pt + 3pt: bars drawn, ticks distinct
+    print(f'selftest {ok}/10 PASS'); return 0 if ok == 10 else 1
 
 
 if __name__ == '__main__':
@@ -221,7 +281,7 @@ if __name__ == '__main__':
         if '--log' in a:
             print(log(d, a[a.index('--log') + 1] if len(a) > a.index('--log') + 1 else ''))
     elif a[0] == 'chart':
-        print(chart())
+        print(chart(a[1] if len(a) > 1 else None))
     elif a[0] == 'pdf':
         sys.exit(pdf())
     elif a[0] == 'selftest':
