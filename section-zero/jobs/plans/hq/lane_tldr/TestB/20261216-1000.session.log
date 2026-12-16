@@ -1,0 +1,16 @@
+session_id: TestB-1000-worker-1797433267
+10:01:21 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+10:01:22 step 1 EXIT 0 fresh fetch
+10:01:22 DECIDE previous TLDR 0956 has resp, claim allowed
+10:01:32 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1000 --side ravi --claim
+10:01:41 step 2 EXIT 3 lane_wake claim
+10:01:57 step 3 RUN grep lifecycle counts plans/job_instances/*.md
+10:01:58 step 3 EXIT 0 queue counts
+10:02:16 step 4 RUN write TLDR plans/hq/lane_tldr/TestB/20261216-1000.md
+10:02:16 step 4 EXIT 0 TLDR written
+10:02:24 step 5 RUN OPS-LANE-TLDR v11 deliverable1 check on TLDR
+10:02:24 step 5 EXIT 1 deliverable1
+10:02:41 step 5b RUN deliverable1 check via single-line json parse
+10:02:41 step 5b EXIT 0 deliverable1
+10:02:52 step 6 RUN python3 plans/context/jobcommit.py TLDR-B1000 picked-none --files plans/hq/lane_tldr/TestB/20261216-1000.md plans/hq/lane_tldr/TestB/20261216-1000.session.log --author ravi
+10:02:53 step 6 EXIT 0 jobcommit queued

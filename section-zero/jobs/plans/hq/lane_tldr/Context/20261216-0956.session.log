@@ -1,0 +1,24 @@
+session_id: ctx-worker-20261216-0956-ebc6f462
+09:59:31 DECIDE stamp 20261216-0956 from scheduled_for 09:56
+09:59:47 DECIDE stamp 20261216-0956 from scheduled_for 09:56; OPS-LANE-TLDR v11 read
+09:59:47 step 1 RUN ls-095x-and-read-OPS-LANE-TLDR-v11
+09:59:47 step 1 EXIT 0 v11 read, prev listed
+09:59:47 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs in repo
+09:59:47 step 2 EXIT 0 fresh head 4e70f4d46
+09:59:56 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0956 --side ravi --claim
+10:00:37 step 3 EXIT 0 claimed PDF-PANEL-IMAGE-U14S4P10-ravi-PROD INJECTED history 2 lines skill 46c73644e413 type v8
+10:00:37 step 4 RUN cat instance brief prompt and 6 history files
+10:00:54 step 4 EXIT 0 history brief prompt read
+10:01:14 step 5 RUN media.image_gen prompt=P10.prompt.txt verbatim size=1920x1080
+10:01:43 step 5 EXIT 0 media.image_gen 1920x1080 webp media-generation-p10-purpose-start-that-journey-0-8c3bae9b-b789-41cc-a790-d1a92a3dcf9e.webp
+10:01:43 step 6 RUN convert webp to plans/job_instances/PDF-PANEL-IMAGE-U14S4P10-ravi-PROD/P10.png via PIL
+10:01:44 step 6 EXIT 0 P10.png written 1920x1080
+10:02:25 DECIDE viewed P10.png attempt 1: single full-frame dark workshop, wooden table lower frame, one small shallow tray centre glowing warmly and slightly lifted, light pooling on tabletop, workshop shadow behind, no text/letters/numbers/balloons/figures/collage split/seam; seal attempt 1, no re-prompt
+10:02:25 step 7 RUN write P10.provenance.txt + submit note with computed prompt_sha/image_sha; run 3 instance deliverable checks
+10:02:34 step 7 EXIT 0 provenance+submit written, 3 instance checks exit 0
+10:02:34 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U14S4P10-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U14S4P10-ravi-PROD/P10.png
+10:02:45 step 8 EXIT 0 sealed SUBMITTED claimed_by Context-0956
+10:02:45 step 9 RUN write TLDR 20261216-0956.md; run 2 OPS-LANE-TLDR v11 deliverable checks with report_file/lane substituted
+10:03:28 step 9 EXIT 0 TLDR written; OPS-LANE-TLDR v11 checks 2/2 exit 0
+10:03:28 step 10 RUN python3 plans/context/jobcommit.py TLDR-0956 "Context 0956 PDF-PANEL-IMAGE-U14S4P10-ravi-PROD submitted" --files instance P10.png provenance submit TLDR session.log --author ravi
+10:03:28 step 10 EXIT 0 jobcommit queued TLDR-0956

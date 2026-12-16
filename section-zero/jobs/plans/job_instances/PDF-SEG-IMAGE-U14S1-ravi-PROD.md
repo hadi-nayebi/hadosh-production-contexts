@@ -98,7 +98,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-IMAGE-U14S1-ravi-PROD
 type_version: 11
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'PDF-SEG-IMAGE production unit-14 S1: place panels P1-P4 and letter balloons from DONE PDF-SEG-DRAFT-U14S1-ravi-PROD draft + DONE panel images PDF-PANEL-IMAGE-U14S1P1-ravi-PROD, PDF-PANEL-IMAGE-U14S1P2-ravi-PROD,
   PDF-PANEL-IMAGE-U14S1P3-ravi-PROD, PDF-PANEL-IMAGE-U14S1P4-ravi-PROD; graduated v11 (5/5 both sides real-path 2026-12-16), production run once, side-chat agent review; minted TLDR-0957 mint-ahead (ravi/production
@@ -140,8 +140,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Production-0959
+claimed_at: '2026-12-16T15:03:37+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -168,7 +168,10 @@ lead_inbox: inbox_ravi
 history:
 - 2026-12-16T15:01:47+00:00 PLANNED->PENDING minted
 - 2026-12-16T15:02:01+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T15:03:37+00:00 CLAIMABLE->CLAIMED by Production-0959
+kill_at: '2026-12-16T15:23:37+00:00'
+skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
+skill_sha: f563cd7b84114e4a327b15e26fa8437e5890d9cfe518c8d118b227e96dd22b61
 ---
 # PDF-SEG-IMAGE — Place panels and letter balloons
 ## 1. Start

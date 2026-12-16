@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U14S4P10-ravi-PROD
+result: P10.png 1920x1080 single full-frame dark workshop, plain wooden table fills lower frame, one small shallow tray at centre glowing warmly from within and slightly lifted, soft light pooling on tabletop, rest of workshop in quiet shadow behind; no readable text/letters/numbers/balloons/figures/collage split/seam seen on viewing attempt 1; provenance prompt_sha 9e2ac64c8931 image_sha 1d8843d2094d
