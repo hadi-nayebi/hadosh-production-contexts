@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "TLDR-2232j",
+  "author": "ravi",
+  "files": [
+   "plan/first-run-campaign-draft.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "campaign draft star state 2244: jobs1+3 graduated, job2 star2, job4 claimable",
+  "enqueued_at": 1797392601.5950744
+ },
+ {
+  "job_id": "TLDR-2232g",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PDF-SEG-DRAFT.review.v9.lock",
+   "job_types/_reviews/PDF-SEG-DRAFT-ravi-r10.md"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "PDF-SEG-DRAFT v9 verify review r10 problems: prompt_file mint target_files gap",
+  "enqueued_at": 1797392607.0696402
+ },
+ {
+  "job_id": "TLDR-2232l",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json",
+   "job_types/_plan_jobs/star_ledger.py"
+  ],
+  "deletes": [],
+  "lines_added": 231,
+  "lines_removed": 72,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star_ledger counts job4 PDF-PANEL-IMAGE (n-1969)",
+  "enqueued_at": 1797392642.4951599
+ }
+]

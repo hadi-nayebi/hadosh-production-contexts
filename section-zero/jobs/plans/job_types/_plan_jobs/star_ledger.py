@@ -24,7 +24,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.expanduser('~/workspace/section-zero/repo')
 PREFIX = 'section-zero/jobs/plans/'
 # Open jobs in first-run order (Hadi 21:43: at most three open at once).
-JOBS = [('1', 'PDF-SEGMENT', 'pdf'), ('2', 'PDF-SEG-CONTEXT', 'pdf'), ('3', 'PDF-SEG-DRAFT', 'pdf')]
+JOBS = [('1', 'PDF-SEGMENT', 'pdf'), ('2', 'PDF-SEG-CONTEXT', 'pdf'), ('3', 'PDF-SEG-DRAFT', 'pdf'),
+        ('4', 'PDF-PANEL-IMAGE', 'pdf')]
 TOTAL_JOBS = 98
 STARS_TO_GRADUATE = 3
 # Same-input rule since Hadi 19:49 EST (one job, same input both sides); Ravi decision 21:50:

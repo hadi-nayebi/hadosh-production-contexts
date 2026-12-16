@@ -541,3 +541,16 @@ major-fixed-unverified, resp gate exit 0, check_types 99 files 0 defects.
 22-wave table still not in this file at head 36844326 (Ravi section
 placeholder; r-862 Hadi reviewing campaign order) — Noema section slots
 in unchanged; nothing launches until Hadi says go.
+
+### Star state 2026-12-15 22:44 EST (TLDR wake2232, from STAR_LEDGER.md)
+Job 1 PDF-SEGMENT 3/3 GRADUATED (v16). Job 3 PDF-SEG-DRAFT 3/3
+GRADUATED (v8 rounds; v9 prompt-producer fix after graduation, job-4
+edge). Job 2 PDF-SEG-CONTEXT 2/3 (star 2 both DONE v9 same input
+bbac75a0, 0.5+0.5 min; round 3 = graduation attempt, Ravi side
+launched wake2232). Job 4 PDF-PANEL-IMAGE round 1 CLAIMABLE
+(prompt repair queueR97, readiness queueR98), Ravi side launched
+wake2232. Open = jobs 2+4 (cap 3, one slot free; job 5 sequencing
+with Noema). Stars 8, graduated 2/98, 286 to go; throughput
+3.11-3.21 stars/wall-hour (ledger, trend only per Hadi 22:15).
+Whole-job rule (Hadi 22:38): sprint reads Context report, snags
+routed same run, no star with unrouted finding.
