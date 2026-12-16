@@ -195,8 +195,53 @@ def lifecycle_errs(paths, existing, contents, existing_contents=None):
             if nat <= oat:
                 errs.append(f"reactivate {olc}->CLAIMABLE without attempts increment ({oat}->{nat}): {p}")
             continue
-        if nlc not in LC_EDGES.get(olc, set()):
-            errs.append(f"lifecycle regression {olc}->{nlc} not a legal edge: {p}")
+        # watchdog1048 answering r-1045: reachability, not single-edge -- an honest
+        # claim+seal commit moves CLAIMABLE->CLAIMED->RUNNING->SUBMITTED in one
+        # manifest and single-edge refused it (planted). Cap: DONE/REJECTED is the
+        # non-maker stamp, reachable only from a submitted state, never in the
+        # maker's own claim+seal commit (maker-as-reviewer hole in pure reachability).
+        if nlc in ("DONE", "REJECTED") and olc not in ("SUBMITTED", "SEALED", "IN_REVIEW"):
+            errs.append(f"lifecycle {olc}->{nlc} skips non-maker stamp: {p}"); continue
+        seen, frontier = {olc}, [olc]
+        while frontier:
+            cur = frontier.pop()
+            for nxt in LC_EDGES.get(cur, set()):
+                if nxt not in seen: seen.add(nxt); frontier.append(nxt)
+        if nlc not in seen:
+            errs.append(f"lifecycle regression {olc}->{nlc} not reachable: {p}")
+    return errs
+
+def result_freshness_errs(paths, contents):
+    """watchdog1048 answering r-1045 (3rd occurrence, major L3xI3=9): a submit
+    note in the same manifest as its instance must not carry a stale result:
+    BLOCKED/KILLED/FAILED text beside a SUBMITTED/DONE lifecycle, nor a
+    submitted/done result beside BLOCKED/KILLED. Note without its instance in
+    the manifest is the split-seal rule's case, not this one."""
+    errs = []
+    inst_lc = {}
+    for p in paths:
+        if isinstance(p, str) and INSTANCE_RX.search(p):
+            lc, _ = _lc((contents or {}).get(p) or "")
+            inst_lc[p.rsplit("/", 1)[-1][:-3]] = lc
+    for p in paths:
+        if not isinstance(p, str): continue
+        m = SUBMIT_RX.search(p)
+        if not m: continue
+        iid, lc = m.group(2), inst_lc.get(m.group(2))
+        if not lc: continue
+        text = (contents or {}).get(p)
+        if text is None:
+            errs.append(f"submit note result-freshness unproven (no content given): {p}"); continue
+        rm = re.search(r"(?mi)^result:\s*(.+)$", text)
+        if not rm:
+            errs.append(f"submit note missing result line: {p}"); continue
+        res = rm.group(1).strip().upper()
+        stale_bad = res.startswith(("BLOCKED", "KILLED", "FAILED"))
+        stale_good = res.startswith(("SUBMITTED", "DONE", "SEALED"))
+        if stale_bad and lc in ("SUBMITTED", "SEALED", "IN_REVIEW", "DONE"):
+            errs.append(f"submit note stale result {res[:40]!r} beside lifecycle {lc}: {p}")
+        if stale_good and lc in ("BLOCKED", "KILLED", "CLAIMABLE", "CLAIMED", "RUNNING"):
+            errs.append(f"submit note result {res[:40]!r} ahead of lifecycle {lc}: {p}")
     return errs
 
 def validate(paths, existing=None, contents=None, existing_contents=None, now=None):
@@ -315,6 +360,7 @@ def validate(paths, existing=None, contents=None, existing_contents=None, now=No
                         errs.append(f"HQ.json messages is not a list: {p}")
     errs += claim_errs(paths, existing, contents, existing_contents, now)
     errs += lifecycle_errs(paths, existing, contents, existing_contents)
+    errs += result_freshness_errs(paths, contents)
     # split seal: new instance output/submit note must carry its instance
     pathset = {p for p in paths if isinstance(p, str)}
     for p in pathset:
@@ -434,7 +480,7 @@ def selftest():
     sub = "section-zero/jobs/plans/hq/inbox_ravi/PDF-SEG-IMAGE-U7S1-ravi-R1-submit.md"
     assert validate([out, sub], {inst}); ok += 1                     # Context 0330 split seal refused
     assert validate([sub], {inst}); ok += 1                          # submit alone refused
-    assert validate([inst, out, sub], {inst}, {inst: "---\nlifecycle: SUBMITTED\n---\n"}, {inst: "---\nlifecycle: CLAIMED\nattempts: 0\n---\n"}) == []; ok += 1         # one-seal manifest ok
+    assert validate([inst, out, sub], {inst}, {inst: "---\nlifecycle: SUBMITTED\n---\n", sub: "instance: PDF-SEG-IMAGE-U7S1-ravi-R1\nresult: pages sealed\n"}, {inst: "---\nlifecycle: CLAIMED\nattempts: 0\n---\n"}) == []; ok += 1  # one-seal manifest ok
     assert validate([out], {inst, out}) == []; ok += 1               # existing output correction exempt
     assert validate([inst], {inst}, {inst: "---\nlifecycle: CLAIMED\nlifecycle: CLAIMABLE\n---\n"}); ok += 1  # queueR185 dup keys
     assert validate([inst], {inst}, {inst: "---\nlifecycle: CLAIMABLE\nclaimed_by: ''\n---\n"}, {inst: "---\nlifecycle: CLAIMABLE\nattempts: 0\n---\n"}) == []; ok += 1
@@ -479,7 +525,18 @@ def selftest():
     assert validate([inst], {inst}, {inst: LC("HELD",0)}, {inst: LC("CLAIMABLE",0)}) == []; ok += 1     # CLAIMABLE->HELD ok
     assert validate([inst], {inst}, {inst: LC("DONE",0)}, {inst: LC("SUBMITTED",0)}) == []; ok += 1     # stamp ok
     assert validate([inst], {inst}, {inst: LC("CLAIMED",0)}); ok += 1                             # overwrite unproven refused
-    print(f"batch_gate selftest {ok}/74 PASS"); return 0
+    # watchdog1048 reachability plants (r-1045 divergence, scored + capped)
+    assert validate([inst], {inst}, {inst: LC("SUBMITTED",0)}, {inst: LC("CLAIMABLE",0)}) == []; ok += 1  # claim+seal one commit ok
+    assert validate([inst], {inst}, {inst: LC("DONE",0)}, {inst: LC("CLAIMABLE",0)}); ok += 1            # maker self-DONE refused
+    assert validate([inst], {inst}, {inst: LC("REJECTED",0)}, {inst: LC("CLAIMED",0)}); ok += 1          # maker self-REJECT refused
+    assert validate([inst], {inst}, {inst: LC("CLAIMABLE",1)}, {inst: LC("SUBMITTED",0)}); ok += 1       # submitted->claimable no path refused
+    # watchdog1048 result-freshness plants (r-1045)
+    inst = "section-zero/jobs/plans/job_instances/X-U1-noema-PROD.md"
+    sub = "section-zero/jobs/plans/hq/inbox_noema/X-U1-noema-PROD-submit.md"
+    assert validate([inst, sub], {inst}, {inst: LC("SUBMITTED",0), sub: "instance: X-U1-noema-PROD\nresult: BLOCKED on input\n"}, {inst: LC("CLAIMED",0)}); ok += 1  # stale BLOCKED refused
+    assert validate([inst, sub], {inst}, {inst: LC("SUBMITTED",0), sub: "instance: X-U1-noema-PROD\nresult: assembled 4 pages\n"}, {inst: LC("CLAIMED",0)}) == []; ok += 1  # honest seal ok
+    assert validate([inst, sub], {inst}, {inst: LC("BLOCKED",0), sub: "instance: X-U1-noema-PROD\nresult: SUBMITTED done\n"}, {inst: LC("CLAIMED",0)}); ok += 1  # result ahead refused
+    print(f"batch_gate selftest {ok}/81 PASS"); return 0
 
 def main(argv):
     if "--selftest" in argv: return selftest()
@@ -498,7 +555,7 @@ def main(argv):
         except Exception as e: print(f"usage: bad tree file: {e}", file=sys.stderr); return 2
     contents = {}
     for path, local in files.items():
-        if LANE_RESP_RX.search(path) or LANE_TLDR_RX.search(path) or INSTANCE_RX.search(path) or CLAIM_RX.search(path) or path.endswith("plans/hq/HQ.json"):
+        if LANE_RESP_RX.search(path) or LANE_TLDR_RX.search(path) or INSTANCE_RX.search(path) or CLAIM_RX.search(path) or SUBMIT_RX.search(path) or path.endswith("plans/hq/HQ.json"):
             try: contents[path] = open(local, encoding="utf-8", errors="replace").read()
             except Exception: pass  # missing content -> refused unproven in validate
             # paired TLDR: in manifest, else beside the resp local file
