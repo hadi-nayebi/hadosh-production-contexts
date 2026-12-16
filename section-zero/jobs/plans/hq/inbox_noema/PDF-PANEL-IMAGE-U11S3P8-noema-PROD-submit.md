@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U11S3P8-noema-PROD
+result: SUBMITTED P8.png 1920x1080 viewed: central glowing container jar holding vessel shape with blue water, family of jars and boxes lighting up around it, boat shape fading in dark background, no text, single scene no collage split; provenance prompt_sha/image_sha bound; binary+provenance+instance+submit in one seal commit (split-seal fix from killed Execute-0934 attempt)

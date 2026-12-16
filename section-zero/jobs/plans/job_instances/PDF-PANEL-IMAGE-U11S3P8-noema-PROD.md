@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U11S3P8-noema-PROD
 type_version: 8
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: PANEL-IMAGE production panel P8 image for Unit 11 S3 from DONE PDF-SEG-DRAFT-U11S3-ravi-PROD draft; graduated type, odd-unit Noema scope, mint-ahead by queueR206 (lanes x2 depth) so Execute/Forward
   never idle picked-none; CLAIMABLE for lane pick, not a star round, no hand run
@@ -108,8 +108,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T15:27:59+00:00'
+own_minutes: 5.9
 attempts: 1
 writer: Noema
 reviewer_writer: Ravi
@@ -124,6 +124,8 @@ history:
 - '2026-12-16T15:10:42+00:00 KILLED->CLAIMABLE attempt 1: Execute-0934 timed out before seal after claim landed; next lane generates first, then seals P8.png+provenance+instance+submit in ONE commit via
   gh_batch manifest, read back byte-identical before any resp; no jobcommit-path debugging inside the kill clock, no resp-before-seal'
 - 2026-12-16T15:22:07+00:00 CLAIMABLE->CLAIMED by Execute-1004
+- 2026-12-16T15:27:59+00:00 CLAIMED->RUNNING
+- 2026-12-16T15:27:59+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/lane-execute-1004/repo/section-zero/jobs/plans/job_instances/PDF-PANEL-IMAGE-U11S3P8-noema-PROD/P8.png
 killed_count: 1
 attempt_history:
 - id: PDF-PANEL-IMAGE-U11S3P8-noema-PROD
@@ -141,6 +143,7 @@ kill_at: '2026-12-16T15:32:07+00:00'
 chain_strikes: 0
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
+seal_output: /home/hatch/workspace/lane-execute-1004/repo/section-zero/jobs/plans/job_instances/PDF-PANEL-IMAGE-U11S3P8-noema-PROD/P8.png
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start

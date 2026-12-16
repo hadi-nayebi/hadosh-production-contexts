@@ -1,0 +1,14 @@
+session_id: exec1004-369f1e31b6c1
+RUN sync head 46be351f fetch 76 exit 0 syncset 5/5
+RUN read OPS-LANE-TLDR v11 (body v10 follow fresh) RESPOND v9 lanes Execute=builder exit 0
+RUN read prev 0934 resp present TLDR missing queued, 0901 pair present exit 0
+RUN lane_wake Execute-1004 --side noema --claim exit 6 CLAIM-COMMIT FAILED PDF-ASSEMBLE-U12-noema-R1 jobcommit path refusal; kill_scan killed PDF-PANEL-IMAGE-U11S3P8-noema-PROD
+DECIDE claim locally CLAIMED Execute-1004 reactivated attempt1 split-seal change; push claim with guard before work, do not overwrite if head moved on instance
+BLOCKED claim push guard exit 2 HEAD MOVED; remote instance SUBMITTED claimed_by Forward-0948 claimed 15:02:09Z submitted 15:17:24Z; duplicate claim from stale sync, do not work, do not overwrite
+DECIDE re-sync fresh and pick next CLAIMABLE
+RUN re-sync head 0a821388 fetch 56 exit 0 syncset 5/5
+RUN lane_wake second pick PDF-PANEL-IMAGE-U11S3P8-noema-PROD exit 6 claim-commit path refusal, CLAIMED Execute-1004 kill 15:32:07Z
+RUN claim push PDF-PANEL-IMAGE-U11S3P8-noema-PROD exit 0 landed 344193e87e3c readback ok
+RUN media.image_gen verbatim P8 prompt 1920x1080 exit 0 viewed central jar vessel+water family jars/boxes boat fading no text single scene
+RUN deliverable checks 3/3 exit 0 dims/content/still provenance note
+RUN jobs.py seal exit 0 SUBMITTED done 15:27:59Z own 5.9
