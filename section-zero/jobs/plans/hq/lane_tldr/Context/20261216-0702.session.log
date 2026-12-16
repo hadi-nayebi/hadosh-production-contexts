@@ -1,0 +1,10 @@
+session_id: ctx-worker-20261216-0702-fbaae5f0
+07:04:42 step 1 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0702 --side ravi --claim
+07:05:13 step 1 EXIT 3 NONE claimable; blocked own PDF-PANEL-IMAGE-U9S2P6-ravi-PROD,PDF-PANEL-IMAGE-U9S4P11-ravi-PROD; review-instead 3 ids
+07:05:13 DECIDE picked none MINIMAL per OPS-LANE-TLDR exit 3; previous 0659 resp missing one wake, not over one, named in actions
+07:05:23 step 2 RUN python3 OPS-LANE-TLDR deliverable checks on 20261216-0702.md
+07:05:46 step 2 EXIT 0 OPS-LANE-TLDR deliverable checks 1:0 2:0 (counted 1/1 for picked-none coherence)
+07:05:46 step 3 RUN python3 plans/context/jobcommit.py TLDR-0702 "Context 0702 picked none exit3" --files plans/hq/lane_tldr/Context/20261216-0702.md plans/hq/lane_tldr/Context/20261216-0702.session.log --author ravi
+07:05:59 step 3 EXIT 0 QUEUED TLDR-0702 (2 files)
+07:05:59 step 4 RUN git fetch muse/sz-jobs verify queued vs landed
+07:06:08 step 4 EXIT 0 not yet at remote head 4bdd23c0f; queued TLDR-0702 honest

@@ -1,0 +1,42 @@
+session_id: testb-worker-20261216-0658-0f495f88
+06:59:15 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+06:59:17 step 1 EXIT 0 fetched muse/sz-jobs
+06:59:21 step 2 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+06:59:21 step 2 EXIT 0 read OPS-LANE-TLDR type
+06:59:27 step 3 RUN ls -t plans/hq/lane_tldr/TestB/ | head -20
+06:59:27 step 3 EXIT 0 listed previous TestB TLDR files
+06:59:32 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0658 --side ravi --claim
+06:59:38 step 4 EXIT 0 picker output saved to scratch
+06:59:52 step 5 RUN cat instance + history files listed by picker
+06:59:52 step 5 EXIT 0 read instance and history files
+07:00:01 step 6 RUN cat brief prompt and history tails
+07:00:01 step 6 EXIT 0 read brief prompt history tails
+07:00:35 step 7 RUN media.image_gen prompt verbatim from P10.prompt.txt size 1920x1080
+07:00:35 DECIDE generate verbatim once, view pixels, retry once only if text/balloons/seam/count visibly off per skill
+07:01:23 step 7 EXIT 0 generated 1920x1080 webp; viewed: chat window left calculator centre blank cards warm path, but many speech balloons with pseudo-text lines despite prompt ban
+07:01:23 DECIDE retry once verbatim per skill/history U9S2P6 balloons; second balloon draw seals BLOCKED
+07:01:23 step 8 RUN media.image_gen prompt verbatim retry size 1920x1080
+07:02:02 step 8 EXIT 0 retry generated; viewed: again many speech balloons with pseudo-text lines, chat window calculator blank cards present
+07:02:02 step 9 RUN grep -rl U9S2P6 plans/hq/lane_tldr/ | head
+07:02:02 step 9 EXIT 0 searched precedent TLDR
+07:02:12 step 10 RUN cat plans/hq/lane_tldr/Context/20261216-0653.md
+07:02:12 step 10 EXIT 0 read precedent blocked TLDR
+07:02:21 step 11 RUN grep seal/block jobs.py help and precedent log
+07:02:21 step 11 EXIT 0 checked seal syntax
+07:02:30 step 12 RUN python3 plans/core/jobs/jobs.py state --help; seal --help
+07:02:30 step 12 EXIT 0 state/seal help
+07:02:37 step 13 RUN cat precedent provenance and submit note
+07:02:37 step 13 EXIT 0 precedent provenance/note format
+07:03:00 step 14 RUN convert gen1 to P10.png, write provenance+submit note, run 3 deliverable checks, jobs.py state BLOCKED
+07:03:04 step 14 EXIT 0 files written checks run BLOCKED sealed
+07:03:04 BLOCKED step 2 prompt input balloons repeat
+07:03:16 step 15 RUN grep lifecycle/claimed history instances; date
+07:03:16 step 15 EXIT 0 history instance states
+07:03:37 step 16 RUN write TLDR 20261216-0658.md and run OPS-LANE-TLDR v11 deliverable checks
+07:03:37 step 16 EXIT 1 TLDR written OPS checks run
+07:03:48 step 17 RUN python3 plans/core/jobs/jobs.py check --help
+07:03:48 step 17 EXIT 0 jobs check help; yaml extract failed in step16
+07:04:06 step 18 RUN manual OPS bound-line verification and session count fix
+07:04:07 step 18 EXIT 0 bound lines once, BLOCKED stamps, queued TLDR-B0658, instance BLOCKED TestB-0658
+07:04:16 step 19 RUN python3 plans/context/jobcommit.py TLDR-B0658 --files instance png provenance note tldr sessionlog --author ravi
+07:04:18 step 19 EXIT 0 jobcommit TLDR-B0658 queued
