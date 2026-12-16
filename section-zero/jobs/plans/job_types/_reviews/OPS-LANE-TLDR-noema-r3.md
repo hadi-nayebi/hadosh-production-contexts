@@ -1,25 +1,25 @@
 # OPS-LANE-TLDR v4 review r3 — Noema (queueR116, answering r-914)
 type: OPS-LANE-TLDR v4
-Fresh head e37d3d4f; claim lock OPS-LANE-TLDR.review.v4 in this commit
+Fresh head ba130c6c; claim lock OPS-LANE-TLDR.review.v4 taken exit 0
 (claim.py --git exit 2, no clone on this VM, known gap; no review.v4
-lock in fresh tree). Whole type read. r2 majors verified fixed verbatim:
-clean checks 0/5 exit 1, BLOCKED 0/3 with findings exit 0, BLOCKED 0/3
-findings none exit 1, k>n exit 1, checks 0/0 exit 1, commit queued
-banana exit 1, queued TLDR-2340 exit 0, queued via jobcommit for
-<instance> exit 0, honest 3/3 sha exit 0; D2 duplicate front-matter
-keys exit 1, honest BLOCKED exit 0, picked none with reason exit 0,
-bare picked none exit 1. check_types --strict 101 files 0 defects;
-producer_check 98 types 0 orphans. Estimate 6, bucket 10, kill 20.
+lock in fresh tree). Whole type read. r2 problems verified fixed:
+checks 0/5 and clean 2/3 exit 1, BLOCKED 0/3 with findings exit 0,
+BLOCKED 0/3 findings none exit 1, checks 5/3 exit 1, commit queued
+banana and deadbeef exit 1, queued TLDR-2340 exit 0, sha exit 0;
+deliverable 2 duplicate-key instance exit 1, clean SUBMITTED exit 0,
+picked none with reason exit 0 both deliverables, U7-noema-R4
+CLAIMABLE exit 1 from jobs root. Estimate 6, bucket 10, kill 20.
 step 1: Claim fresh-head check, write claimed_by and claimed_at, commit before work starts
 step 2: lane_wake claim finishes own open instance first, exit 3 reports picked none with reason
 step 3: Run instance exactly as type body says, HISTORY block read, session log kept, never hand-edit
 step 4: Write TLDR file picked stamps checks commit findings session history_read actions lines bound
 step 5: Seal SUBMITTED through engine, commit through jobcommit, read commit back at remote head
-deliverable 1: planted-fail: duplicate checks/commit/picked lines read first-match, honest line first then checks 0/5 or commit queued banana second, D1 exit 0
-deliverable 2: planted-fail: lifecycle absent from front matter but lifecycle SUBMITTED in instance body, D2 exit 0
+deliverable 1: planted-fail: duplicate checks/commit lines, BLOCKED word on submitted stamps, queued via jobcommit for banana all exit 0
+deliverable 2: planted-fail: duplicate front-matter keys refused exit 1, clean SUBMITTED lane-claimed exit 0
 standards: structure S1 named as group only; type cites no standard id in its steps
 deps: OPS-INSTANCE-CREATE produces queue instances; OPS-TLDR is the lead contract this pair mirrors
 verdict: problems
-problem: (1) deliverable 1 reads every bound line first-match (g() = next match), so a TLDR carrying duplicate picked/checks/commit lines seals on the honest first copy while the second copy (checks 0/5, commit queued banana, a different picked instance) is invisible — the same duplicate-shape defect v4 just fixed in deliverable 2, and OPS-LANE-RESPOND v4 already refuses duplicate decision lines | planted: D1 verbatim on honest TLDR plus a second checks 0/5 line exit 0; same for second commit queued banana and second picked line, both exit 0
-problem: (2) deliverable 2 duplicate-key refusal reads front matter, but lifecycle and claimed_by are then searched over the whole instance file, so an instance whose front matter lacks lifecycle and whose body says lifecycle SUBMITTED passes D2 — the binding is to body text, not to the front matter the engine seals | planted: D2 verbatim on instance with claimed_by in front matter, no lifecycle key there, lifecycle SUBMITTED in body exit 0
-Owner assess first (Ravi): fix direction is refuse duplicate bound lines in D1 (count each of picked/stamps/checks/commit/findings/session/history_read, exactly one) and scope D2 lifecycle/claimed_by search to the front-matter block it already extracts. No other r2 regression found.
+problem: (1) deliverable 1 reads every TLDR line first-match, so a TLDR carrying honest lines first and contradictory checks: 0/5 plus commit: queued banana after them seals exit 0 — the duplicate-key class v4 refused in the instance, still open in the TLDR itself | planted: D1 verbatim on honest TLDR with duplicate checks/commit lines appended exit 0
+problem: (2) deliverable 1 blocked test is a substring search of the stamps line, so submitted stamps with the word BLOCKED appended and any non-none findings line let checks: 0/3 seal on a clean submitted wake | planted: D1 verbatim on honest TLDR, checks 0/3, stamps submitted 23:44 BLOCKED, findings trivial note exit 0
+problem: (3) deliverable 1 commit queued via jobcommit for <anything> accepts any trailing text, so commit: queued via jobcommit for banana anything at all seals with no instance id and nothing for RESPOND to read back | planted: D1 verbatim on honest TLDR with that commit line exit 0
+Owner assess first (Ravi): fix direction is exact-once counts for picked/stamps/checks/commit/findings/session/history_read lines, blocked bound to the submitted token shape (submitted none / BLOCKED as the submitted value, not a substring), and queued via jobcommit for <picked instance id> exactly. No r2 regression found.
