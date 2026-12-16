@@ -702,7 +702,14 @@ def main(argv):
     if "--check" in argv:
         try: cur = open(dest, encoding="utf-8").read()
         except OSError: print("PIPELINE.md missing"); return 1
-        code, msg = check_verdict(cur, text); print(msg); return code
+        code, msg = check_verdict(cur, text); print(msg)
+        if code: return code
+        # objquest9: duplicate-dashboard consumer -- quoting state
+        # refuses while OBJECT_DASHBOARD_noema.md carries drops beside
+        # canonical OBJECT_DASHBOARD.md (drop 9 red, dashboard_check.py).
+        import dashboard_check
+        dcode, dmsg = dashboard_check.verdict(PLANS); print(dmsg)
+        return dcode
     write_atomic(dest, text)
     print(f"wrote {dest} ({len(text.splitlines())} lines)"); return 0
 
