@@ -1,0 +1,6 @@
+instance: PDF-ASSEMBLE-U13-ravi-R6
+pdf_sha: 15b6a7d802a55951e5efc62efaa7f45ab3e9ea48f203a41189abc18997bd3a32
+segment_ids: ["S1","S2","S3","S4","S5","S6","S7","S8"]
+panel_count: 17
+expected_pages: 6
+score_source: {"unit":13,"ver":"pending","raw":null,"score":null,"label":"score pending first assembly","fresh":"unverified","fresh_same_pdf":false,"narration":true,"stamped":false,"why":["visuals not stamped"]}
