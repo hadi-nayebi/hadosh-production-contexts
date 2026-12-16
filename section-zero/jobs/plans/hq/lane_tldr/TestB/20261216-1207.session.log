@@ -1,0 +1,15 @@
+session_id: sz-testb-20261216-1207-worker
+12:08:05 step 1 RUN cat OPS-LANE-TLDR v11 + prev TLDR 1204 (no resp yet, one wake only) + ls TestB
+12:08:05 step 1 EXIT 0 type read; prev resp missing one wake, proceed
+12:08:05 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (in repo)
+12:08:13 step 2 EXIT 0 FETCH_HEAD 6f8babed0ca5
+12:08:13 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1207 --side ravi --claim
+12:08:35 step 3 EXIT 3 NONE claimable; killed none unlocked 0 running own none blocked own PDF-ASSEMBLE-U8-ravi-R5, PDF-SEG-IMAGE-U13S5-ravi-PROD
+12:08:35 step 4 RUN grep picked-none example 1158
+12:08:35 step 4 EXIT 0 picked-none TLDR shape read
+12:08:35 DECIDE picked none MINIMAL per exit 3, stamps none/none, blocked own are agent to route
+12:08:35 step 5 RUN write TLDR 20261216-1207.md
+12:08:35 step 5 EXIT 0 TLDR written
+12:08:39 step 6 RUN OPS-LANE-TLDR v11 deliverable checks (2) with report_file/lane substituted
+12:08:52 step 6 EXIT 0 both OPS-LANE-TLDR v11 deliverable checks exit 0 (first extraction regex failed, reran via json loads; TLDR reports 1/1 picked-none coherence)
+12:08:52 step 7 RUN python3 plans/context/jobcommit.py TLDR-B1207 "TestB 1207 picked none" --files plans/hq/lane_tldr/TestB/20261216-1207.md plans/hq/lane_tldr/TestB/20261216-1207.session.log --author ravi
