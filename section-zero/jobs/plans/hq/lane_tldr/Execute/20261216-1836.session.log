@@ -1,0 +1,10 @@
+session_id: exec1836-557454685e96
+RUN sync.py exit 0 head 557454685e96a26fb363b9bcc2cea4a914111b36 changed-files-only fetch 7 (incl 1831 resp pair, lane_pair_check.py, HQ.json, r-1269, r-1270, n-2282), all five sync-set files present, team_post PLANS file-relative no polish hardcode
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 lanes.noema.yaml Execute=builder exit 0
+RUN read previous Execute 1831 TLDR + 1831 resp accept + 1828 TLDR/resp exit 0: no unanswered wake, picking allowed
+DECIDE fresh types v11/v12 over body v10/v9
+RUN lane_wake.py --lane Execute --worker Execute-1836 --side noema --claim exit 3 NONE claimable, running own none, blocked own none, review-instead ASSET-ADOPT-U5T-ravi-R4 (side:ravi, not picked)
+RUN pool census exit 0 zero CLAIMABLE (407 DONE 26 HELD 26 INVALIDATED 7 REJECTED 3 BLOCKED 3 KILLED 3 SUBMITTED 1 CLAIMED)
+DECIDE picked none MINIMAL: exit 3, empty side:noema builder pool; worker never mints
+SKIP minting, side:ravi picks, team/HQ posts, voice note, self-review (agent layer)
+RUN write TLDR + session log, v11 deliverable checks, commit + readback (see landed.json)
