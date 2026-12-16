@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "TLDR-2054h",
+  "author": "ravi",
+  "files": [
+   "job_types/INDEX.md",
+   "job_types/_claims/locks/SCHEMA-CHANGE.review.v7.lock",
+   "job_types/_reviews/SCHEMA-CHANGE-ravi-r9.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "SCHEMA-CHANGE r9 problems: resp7 r7-1/r7-2 fixed verified; EDGE plan names wrong-type instance seals exit 0 (identity regex-spelled, 20:55 ruling); INDEX 88/9/1 gated",
+  "enqueued_at": 1797386621.0331857
+ },
+ {
+  "job_id": "SWEEP-2104",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/manifesto-20261215-2101__manifesto__2101.md",
+   "plan/first-run-campaign-draft.md"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

@@ -7,7 +7,7 @@ Do not edit by hand. Rebuild: `python3 build_index.py`. Check: `python3 build_in
 
 **By owner (writer):** Noema 52 · Ravi 46
 
-**Verdict now:** accept 88 · problems 8 · stale 2  ·  **Kind:** atomic 91 · composite 7
+**Verdict now:** accept 88 · problems 9 · stale 1  ·  **Kind:** atomic 91 · composite 7
 
 Verdict = latest review by the assigned reviewer: accept, problems, or stale (it reviewed an older version).
 Later = parked DO LATER findings in `_later/<TYPE>.md`.
@@ -63,7 +63,7 @@ Later = parked DO LATER findings in `_later/<TYPE>.md`.
 | [UNIT-FINAL100](json/UNIT-FINAL100.md) | Bring a stamped unit to a real 99, record Hadi's 100 and lock the unit | Ravi | Noema | atomic | 7 | review | unit | 6 | accept (r6) | 2 |
 | [JSON-CHECK](json/JSON-CHECK.md) | Independent JSON check incl empty-play | Noema | Ravi | atomic | 8 | review | unit | 7 | accept (r8) | 4 |
 | [SCHEMA-DIAGNOSE](json/SCHEMA-DIAGNOSE.md) | Name the exact schema gap behind a checker refusal or a missing field | Ravi | Noema | atomic | 10 | review | none | 6 | accept (r5) | 0 |
-| [SCHEMA-CHANGE](json/SCHEMA-CHANGE.md) | Schema change after Hadi yes | Noema | Ravi | atomic | 17 | ops | video | 7 | stale (r8) | 3 |
+| [SCHEMA-CHANGE](json/SCHEMA-CHANGE.md) | Schema change after Hadi yes | Noema | Ravi | atomic | 17 | ops | video | 7 | problems (r9) | 3 |
 | [SCHEMA-MIGRATE](json/SCHEMA-MIGRATE.md) | Migrate one unit schema | Noema | Ravi | atomic | 10 | ops | unit | 5 | accept (r7) | 1 |
 | [JSON-REVIEW](json/JSON-REVIEW.md) | Independent review of one unit's JSON against its final PDF | Ravi | Noema | atomic | 10 | review | unit | 7 | accept (r10) | 3 |
 

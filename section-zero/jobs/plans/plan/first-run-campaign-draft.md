@@ -19,6 +19,40 @@ next job. Composites only after their children pass. Every run is timed
 (claimed_at → done_at, own_minutes) and the multi-day plan continues in
 between, planned from measured times. Nothing mints until Hadi says go.
 
+### Measured minutes (manifesto 2026-12-15 21:00)
+Source: instance front matter + history/step stamps in plans/job_instances/
+(times UTC in files, EST = UTC-5; done_at below is the submit stamp the
+engine wrote, review wait to IN_REVIEW->DONE excluded). Jobs 1-2 figures
+already stood in the 20:14/20:44 status blocks; job 3 is new since then.
+No sample is clean, so NO estimate is replaced: every run either did work
+before claim, sealed pre-written work, or is a redo/carry-over. Planning
+keeps the type estimates until a first-time run claimed before reading.
+
+| instance | lifecycle | claimed_at -> done_at | own_min | estimate | clean? |
+|---|---|---|---|---|---|
+| PDF-SEGMENT-U6-ravi v10 | DONE | 01:07:31 -> 01:08:39 (68 s) | 1.1 | 9 | no — already judged not a clean rate sample (20:14) |
+| PDF-SEGMENT-U6-noema v10 | DONE | 01:08:00 -> 01:08:14 (14 s) | 0.2 | 9 | no — seal-only, ~5 min wake-to-seal (20:14) |
+| PDF-SEG-CONTEXT-U6S1-ravi v7 | INVALIDATED | 01:12:22 -> 01:13:10 (48 s) | 0.8 | 7 | no — paperwork close; claimed_at is first refused HELD attempt, pack pre-written |
+| PDF-SEG-CONTEXT-U6S1-noema v7 | DONE | claimed_at blank -> 01:17:00 | blank | 7 | no — paperwork HELD->DONE 01:29, no claim/start stamp, pack written 20:17 EST |
+| PDF-SEG-CONTEXT-U6S1-ravi-r2 v8 | DONE | 01:39:59 -> 01:40:18 (19 s) | 0.3 | 7 | no — redo carry-over, pack content pre-existed (header spelling only) |
+| PDF-SEG-CONTEXT-U6S1-ravi-R v8 | INVALIDATED | 01:39:00 -> 01:39:00 | 2 | 7 | no — duplicate paperwork copy, withdrawn; excluded |
+| PDF-SEG-DRAFT-U6S1-ravi v5 | SUBMITTED | 01:55:41 -> 01:56:31 (50 s) | 0.8 | 9 | no — handoff read 20:54:49 EST, two mint refusals + engine fix and layout decisions while reading type+pack all pre-claim; own_minutes is claim->submit only |
+
+Next dependency order after PDF-SEG-DRAFT (ready_when edges in
+plans/job_types/pdf/, UNIT-PDF children order agrees): PDF-SEG-DRAFT
+proven both sides first (Ravi SUBMITTED only, Noema side not yet in
+job_instances/, cross-review owed) -> PDF-PANEL-IMAGE (ready_when:
+depends_on PDF-SEG-DRAFT DONE, one per panel; est 4) -> PDF-SEG-IMAGE
+(depends_on PDF-PANEL-IMAGE DONE for every panel; est 6) -> PDF-ASSEMBLE
+(depends_on PDF-SEG-IMAGE DONE for every segment + PDF-SEGMENT
+segments.json; est 8 — full unit needs all segments, not S1 alone) ->
+PDF-LEGIBILITY (depends_on PDF-ASSEMBLE + PDF-SEG-IMAGE pages; est 5)
+-> PDF-RAISE10 (ready_when: PDF-LEGIBILITY DONE + pdfscore held<=79;
+est 10) -> PDF-FRESH-CHECK (PDF sha made by PDF-ASSEMBLE/RAISE10/APPLY;
+est 10) -> PDF-STAMP80 (fresh pass raw>=80, story order; est 6) ->
+PDF-APPLY (depends_on PDF-STAMP80 DONE; est 5) -> PDF-FINAL100
+(stamp-80 row + PDF-APPLY children all DONE; est 7).
+
 ### Status 2026-12-15 20:54 — proven 2/98, job 3 Hadi's; INDEX dup census fixed
 - n-1946 answered wake2054: her stale-base gate + corrected INDEX
   verified in git (bc5f6e9aa); SCENE-CREATE r8 already accept (r-884),
