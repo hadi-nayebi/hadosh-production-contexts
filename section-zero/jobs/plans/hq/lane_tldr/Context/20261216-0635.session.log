@@ -1,0 +1,32 @@
+session_id: worker-context-20261216-0635-a7f3c91e
+06:35:20 step 1 RUN cd ~/workspace/section-zero/polish && ls plans/hq/lane_tldr/Context/ | tail -30; head -n 200 plans/job_types/ops/OPS-LANE-TLDR.md
+06:35:20 step 1 EXIT 0 OPS-LANE-TLDR v11 read; previous TLDR 0632 present, resp not yet listed
+06:35:24 step 2 RUN cat plans/hq/lane_tldr/Context/20261216-0632.md and its session log; cat 20261216-0629.md and 20261216-0629-resp.md
+06:35:24 step 2 EXIT 0 0632 PDF-SEG-DRAFT-U8S3-ravi-PROD SUBMITTED queued TLDR-0632; 0629 paired accept
+06:35:29 step 3 RUN TZ=America/New_York date; ls 20261216-0635*; ls 20261216-0632-resp.md
+06:35:29 step 3 EXIT 0 06:35:29 EST; 0632-resp.md now present, previous wake paired
+06:35:47 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD; head -20 plans/hq/lane_tldr/Context/20261216-0632-resp.md
+06:35:51 step 4 EXIT 0 FETCH_HEAD 912b4f553 batch 06:25:47; 0632 resp accept flow none
+06:35:52 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0635 --side ravi --claim
+06:36:02 step 5 EXIT 0 CLAIMED PDF-PANEL-IMAGE-U6S4P9-ravi-PROD (PDF-PANEL-IMAGE@v8) kill 11:46:02Z; INJECTED instance/layer/history(2)/standards(transcript,visual)/skill/type
+06:36:03 step 6 RUN cat instance, brief P9, prompt P9, draft.json panel P9, type file front matter
+06:36:10 step 6 EXIT 0 instance CLAIMED claimed_by Context-0635; brief/prompt P9 houseboat step-arrow to warm house, houseboat below; 3 deliverable checks read
+06:36:14 step 7 RUN git hash-object 4 pinned sources; read HISTORY instances U10S1P4/U10S1P3 heads, TestB 0616 TLDR+resp, _later PDF-PANEL-IMAGE, P3 provenance example
+06:36:14 step 7 EXIT 0 all 4 source shas match pinned; history: viewed pixels, no text, count named items, binary+seal one commit
+06:36:19 step 8 RUN cat TestB 0616 session log; cat U10S1P3 submit note example
+06:36:19 step 8 EXIT 0 session log shape + submit note shape read; count recorded in submit note
+06:36:25 DECIDE generate from P9 prompt file verbatim at 1920x1080, no text/lettering, one long step-arrow lower-left to warm house upper-right, houseboat below with matching cabin light; view pixels before sealing
+06:36:25 step 9 RUN media.image_gen size=1920x1080 prompt=P9.prompt.txt verbatim
+06:36:50 step 9 EXIT 0 media.image_gen webp 1920x1080 edda571f-681a-470d-81f1-15a731350b8d
+06:36:52 step 10 RUN read generated webp pixels
+06:36:52 step 10 EXIT 0 viewed: one bright step-arrow (4 glowing steps) lower-left to warm pitched-roof house upper-right glowing windows, houseboat below on calm water matching cabin light, diagonal, no text/letters/numbers/balloons/labels
+06:36:58 step 11 RUN convert webp to P9.png, write P9.provenance.txt + submit note with prompt_sha/image_sha
+06:36:58 step 11 EXIT 0 P9.png 1920x1080 prompt_sha 2f54e732fdf1 image_sha 98fde8be0e76 provenance+submit written
+06:37:04 step 12 RUN instance deliverable checks (3) from front matter
+06:37:04 step 12 EXIT 0 instance deliverable checks 3/3 (image, provenance, hq_note)
+06:37:10 step 13 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U6S4P9-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U6S4P9-ravi-PROD/P9.png
+06:37:10 step 13 EXIT 0 SUBMITTED claimed_by Context-0635 own 1.1 done_at 2026-12-16T11:37:10Z
+06:37:15 step 14 RUN OPS-LANE-TLDR v11 deliverable checks (2) for plans/hq/lane_tldr/Context/20261216-0635.md
+06:37:37 step 14 EXIT 0 OPS-LANE-TLDR v11 checks 2/2; total checks 5/5
+06:37:40 step 15 RUN python3 plans/context/jobcommit.py TLDR-0635 "Context-0635 PDF-PANEL-IMAGE-U6S4P9-ravi-PROD submitted" --files plans/job_instances/PDF-PANEL-IMAGE-U6S4P9-ravi-PROD.md plans/job_instances/PDF-PANEL-IMAGE-U6S4P9-ravi-PROD/P9.png plans/job_instances/PDF-PANEL-IMAGE-U6S4P9-ravi-PROD/P9.provenance.txt plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U6S4P9-ravi-PROD-submit.md plans/hq/lane_tldr/Context/20261216-0635.md plans/hq/lane_tldr/Context/20261216-0635.session.log --author ravi
+06:37:45 step 15 EXIT 0 QUEUED TLDR-0635 (7 files, depth 26); queued is not landed, agent verifies at remote head
