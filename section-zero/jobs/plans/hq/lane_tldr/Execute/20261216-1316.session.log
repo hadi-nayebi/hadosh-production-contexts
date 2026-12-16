@@ -1,0 +1,8 @@
+session_id: exec1316-952c54592d19
+RUN read skill multi_agent_video_studio + custom.github-actions connector doc exit 0
+RUN local repo copy step for fresh workspace exit 1 ownership errors, execution-risk check failed on result
+BLOCKED no code from that copy run, lane_wake not run, nothing claimed, no instance touched; second consecutive wake with this block after 1313
+DECIDE verify fresh state read-only via GitHub API only, land MINIMAL TLDR + session log via connector helper with readback
+RUN probe.py via API exit 0 head 4016c7baa904979f87fe703f14073d7091ea4431 types OPS-LANE-TLDR v11 OPS-LANE-RESPOND v9 lanes Execute=builder sync-set five files present previous 1313 TLDR+resp present
+DECIDE picked none, checks 1/1, actions route sync-route replacement to Noema main/Hadi and RESPOND v9 step 4 to Execute agent
+SKIP lane_wake pick/run/seal under execution-risk block
