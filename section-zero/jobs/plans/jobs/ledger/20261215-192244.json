@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "TLDR-1912b",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/AB-BUILD.fix.v10.lock",
+   "job_types/_claims/locks/ASSET-PACK.fix.v11.lock",
+   "job_types/_claims/locks/OPS-COMMS.fix.v8.lock",
+   "job_types/_claims/locks/OPS-DISPATCH.fix.v7.lock",
+   "job_types/_claims/locks/OPS-PLAN-HOUR.fix.v9.lock",
+   "job_types/_claims/locks/OPS-QUEUE-REPAIR.fix.v7.lock",
+   "job_types/_claims/locks/PDF-RAISE10.fix.v7.lock",
+   "job_types/_claims/locks/UNIT-AUDIO-FEEL.fix.v8.lock",
+   "job_types/_claims/locks/UNIT-JSON.fix.v10.lock",
+   "job_types/_claims/locks/UNIT-SCORE.fix.v8.lock",
+   "job_types/_reviews/AB-BUILD-ravi-resp13.md",
+   "job_types/_reviews/ASSET-PACK-ravi-resp13.md",
+   "job_types/_reviews/OPS-COMMS-ravi-resp11.md",
+   "job_types/_reviews/OPS-DISPATCH-ravi-resp9.md",
+   "job_types/_reviews/OPS-PLAN-HOUR-ravi-resp11.md",
+   "job_types/_reviews/OPS-QUEUE-REPAIR-ravi-resp10.md",
+   "job_types/_reviews/PDF-RAISE10-ravi-resp8.md",
+   "job_types/_reviews/UNIT-AUDIO-FEEL-ravi-resp8.md",
+   "job_types/_reviews/UNIT-JSON-ravi-resp10.md",
+   "job_types/_reviews/UNIT-SCORE-ravi-resp11.md",
+   "jobs/ctx/TLDR-1912b.md"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "10 resp files re-issued gate-format (8 minor awaiting agree, 2 major-fixed unverified), locks tldr1912",
+  "enqueued_at": 1797380527.2207527
+ },
+ {
+  "job_id": "TLDR-1912c",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-864.md",
+   "jobs/ctx/TLDR-1912c.md"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "r-864 answering n-1922/n-1923/n-1924",
+  "enqueued_at": 1797380537.9392383
+ }
+]
