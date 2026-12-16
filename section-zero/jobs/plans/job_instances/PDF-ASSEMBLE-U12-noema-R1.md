@@ -88,7 +88,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U12-noema-R1
 type_version: 10
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'ASSEMBLE round 1 test on Unit 12: every segment SEG-IMAGE DONE in files (S1-S7), segments.json DONE, pdfscore 12 runnable null score; same canonical input both sides, skill seeded pre-R1, mint
   by queueR233; CLAIMABLE for lane pick, no hand run'
@@ -192,6 +192,7 @@ history:
 - 2026-12-16T14:38:14+00:00 CLAIMED->KILLED passed kill_at 2026-12-16T14:36:46+00:00 (20 min)
 - '2026-12-16T14:44:48+00:00 KILLED->CLAIMABLE attempt 1: diagnosed split seal: Execute-0901 resp claims SUBMITTED 5-page pdf but only panel_map.json landed, unit-12.pdf/record/submit absent, resp landed
   without seal; change steps: binary+instance+record+submit land in ONE seal commit and read back byte-identical at head BEFORE resp is written, resp refused on unsealed claim'
+- 2026-12-16T15:02:09+00:00 CLAIMABLE->CLAIMED by Forward-0948
 killed_count: 1
 attempt_history:
 - id: PDF-ASSEMBLE-U12-noema-R1
@@ -203,10 +204,12 @@ attempt_history:
 changes:
 - 'diagnosed split seal: Execute-0901 resp claims SUBMITTED 5-page pdf but only panel_map.json landed, unit-12.pdf/record/submit absent, resp landed without seal; change steps: binary+instance+record+submit
   land in ONE seal commit and read back byte-identical at head BEFORE resp is written, resp refused on unsealed claim'
-claimed_by: ''
-claimed_at: ''
-kill_at: ''
+claimed_by: Forward-0948
+claimed_at: '2026-12-16T15:02:09+00:00'
+kill_at: '2026-12-16T15:22:09+00:00'
 chain_strikes: 0
+skill_path: plans/job_types/_skills/PDF-ASSEMBLE.skill.md
+skill_sha: 62f65827833bd8e095e4e09fc0c626d4cf5f1fc2eb2d9ae166dfe503254c1556
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start
