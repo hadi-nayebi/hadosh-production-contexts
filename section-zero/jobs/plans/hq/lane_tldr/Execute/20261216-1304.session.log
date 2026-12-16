@@ -1,0 +1,12 @@
+session_id: execute-1304-e4efe9ae34ff44bf
+RUN sync head fb1932424669886a2acccc7c84b99ef82af8a811 fetch 16 exit 0 syncset 5/5 present
+DECIDE fresh OPS-LANE-TLDR v11 (body v10) / RESPOND v9, lanes Execute=builder; previous 1258 resp missing one wake only, proceed
+RUN lane_wake --lane Execute --worker Execute-1304 --side noema --claim exit 6 CLAIM-COMMIT FAILED ASSET-PLAN-U5-noema-R3 jobcommit path defect; killed none unlocked 0 running own none blocked own none, no HISTORY block
+DECIDE remote verified CLAIMABLE side:noema; claim landed via gh helper commit 102acb9104f4f2bdc954a211c9f3c822f2c259cf parent aa5fd94dc69f94a7bc6ee7ab9146d677a2780614 readback byte-identical; claimed_head fb1932424669886a2acccc7c84b99ef82af8a811 via SZ_HEAD_SHA, kill_at 13:45 ET
+RUN materialize pinned sources from remote tree exit 0: pdf ca143188 blob sha256 cb3f9141f9ea73fb, registry eb9689f4e89f0b8b, transcript aae7dd683e8ba8e6, standards 903f9070 blob; STAMPS FINAL row on pdf sha; registry entries empty
+DECIDE standards visual+audio+structure present whole (V6 void background, V7 panels_per_page 4, A2 one music track, A3 no sfx in unit-05); walk storyboard pages 4-30 two panels each rendered contact sheets, 856 rows occurrence-numbered
+RUN plan_check verbatim exit 3 REFUSED job file not in git repo (no clone on VM)
+DECIDE materialize real git objects via API sha-verified: claimed_head+intervening+claim commits and tree chain, 971 tree objects reconstructed from recursive listing sha-identical, shallow boundary at claimed_head; no synthetic history
+RUN plan_check verbatim exit 0 OK plan unit-05 856 rows; asset_checks note exit 0
+RUN jobs.py seal ASSET-PLAN-U5-noema-R3 exit 0 SUBMITTED own 7.6 min; checks rerun post-seal 2/2 exit 0
+SKIP none

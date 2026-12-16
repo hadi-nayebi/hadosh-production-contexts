@@ -1,0 +1,6890 @@
+{
+ "unit": "unit-05",
+ "pdf_sha": "cb3f9141f9ea73fb",
+ "registry_sha": "eb9689f4e89f0b8b",
+ "transcript_sha": "aae7dd683e8ba8e6",
+ "assets": [
+  {
+   "id": "u5-001",
+   "medium": "blender",
+   "role": "cream retro computer on workshop table",
+   "cite": "p4.1",
+   "producer": "BL-MODEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-002",
+   "medium": "image",
+   "role": "warm workshop background",
+   "cite": "p4.1",
+   "producer": "IMG-GENERATE",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-003",
+   "medium": "motion",
+   "role": "soft glowing dot at screen centre",
+   "cite": "p4.1",
+   "producer": "MG-EFFECT",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-004",
+   "medium": "motion",
+   "role": "handwritten balloon lets step inside the computer",
+   "cite": "p4.1",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-005",
+   "medium": "motion",
+   "role": "handwritten balloon and look at our map another way",
+   "cite": "p4.1",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-006",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p4.2",
+   "producer": "IMG-GENERATE",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-007",
+   "medium": "motion",
+   "role": "camera push into screen dot opening into print ease",
+   "cite": "p4.2",
+   "producer": "MG-EFFECT",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-008",
+   "medium": "image",
+   "role": "first print emerging from dot",
+   "cite": "p4.2",
+   "producer": "IMG-GENERATE",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-009",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p5.1",
+   "producer": "IMG-GENERATE",
+   "occurrence": 2
+  },
+  {
+   "id": "u5-010",
+   "medium": "blender",
+   "role": "coracle coloured lit tube arrow with cone head",
+   "cite": "p5.1",
+   "producer": "BL-MODEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-011",
+   "medium": "blender",
+   "role": "kayak coloured lit tube arrow with cone head",
+   "cite": "p5.1",
+   "producer": "BL-MODEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-012",
+   "medium": "blender",
+   "role": "canoe coloured lit tube arrow with cone head",
+   "cite": "p5.1",
+   "producer": "BL-MODEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-013",
+   "medium": "blender",
+   "role": "longship coloured lit tube arrow with cone head",
+   "cite": "p5.1",
+   "producer": "BL-MODEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-014",
+   "medium": "blender",
+   "role": "trireme coloured lit tube arrow with cone head",
+   "cite": "p5.1",
+   "producer": "BL-MODEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-015",
+   "medium": "blender",
+   "role": "carrack coloured lit tube arrow with cone head",
+   "cite": "p5.1",
+   "producer": "BL-MODEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-016",
+   "medium": "blender",
+   "role": "galleon coloured lit tube arrow with cone head",
+   "cite": "p5.1",
+   "producer": "BL-MODEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-017",
+   "medium": "blender",
+   "role": "runabout coloured lit tube arrow with cone head",
+   "cite": "p5.1",
+   "producer": "BL-MODEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-018",
+   "medium": "blender",
+   "role": "speedboat coloured lit tube arrow with cone head",
+   "cite": "p5.1",
+   "producer": "BL-MODEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-019",
+   "medium": "blender",
+   "role": "houseboat coloured lit tube arrow with cone head",
+   "cite": "p5.1",
+   "producer": "BL-MODEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-020",
+   "medium": "blender",
+   "role": "hovercraft coloured lit tube arrow with cone head",
+   "cite": "p5.1",
+   "producer": "BL-MODEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-021",
+   "medium": "blender",
+   "role": "yacht coloured lit tube arrow with cone head",
+   "cite": "p5.1",
+   "producer": "BL-MODEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-022",
+   "medium": "blender",
+   "role": "cutter coloured lit tube arrow with cone head",
+   "cite": "p5.1",
+   "producer": "BL-MODEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-023",
+   "medium": "image",
+   "role": "first kept print size by history tray photograph",
+   "cite": "p5.1",
+   "producer": "IMG-GENERATE",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-024",
+   "medium": "motion",
+   "role": "tray grid with size and history axes",
+   "cite": "p5.1",
+   "producer": "MG-ELEMENT",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-025",
+   "medium": "motion",
+   "role": "size axis label",
+   "cite": "p5.1",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-026",
+   "medium": "motion",
+   "role": "history axis labels longer history and more recent designs",
+   "cite": "p5.1",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-027",
+   "medium": "image",
+   "role": "second print dimmed behind in void",
+   "cite": "p5.1",
+   "producer": "IMG-GENERATE",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-028",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p5.1",
+   "producer": "BL-LIGHT-CAMERA",
+   "occurrence": 1,
+   "depends": "u5-010"
+  },
+  {
+   "id": "u5-029",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p5.2",
+   "producer": "IMG-GENERATE",
+   "occurrence": 3
+  },
+  {
+   "id": "u5-030",
+   "medium": "blender",
+   "role": "coracle coloured lit tube arrow with cone head",
+   "cite": "p5.2",
+   "producer": "BL-MODEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u5-031",
+   "medium": "motion",
+   "role": "cream coracle word tag at arrow tip",
+   "cite": "p5.2",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-032",
+   "medium": "blender",
+   "role": "kayak coloured lit tube arrow with cone head",
+   "cite": "p5.2",
+   "producer": "BL-MODEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u5-033",
+   "medium": "motion",
+   "role": "cream kayak word tag at arrow tip",
+   "cite": "p5.2",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-034",
+   "medium": "blender",
+   "role": "canoe coloured lit tube arrow with cone head",
+   "cite": "p5.2",
+   "producer": "BL-MODEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u5-035",
+   "medium": "motion",
+   "role": "cream canoe word tag at arrow tip",
+   "cite": "p5.2",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-036",
+   "medium": "blender",
+   "role": "longship coloured lit tube arrow with cone head",
+   "cite": "p5.2",
+   "producer": "BL-MODEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u5-037",
+   "medium": "motion",
+   "role": "cream longship word tag at arrow tip",
+   "cite": "p5.2",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-038",
+   "medium": "blender",
+   "role": "trireme coloured lit tube arrow with cone head",
+   "cite": "p5.2",
+   "producer": "BL-MODEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u5-039",
+   "medium": "motion",
+   "role": "cream trireme word tag at arrow tip",
+   "cite": "p5.2",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-040",
+   "medium": "blender",
+   "role": "carrack coloured lit tube arrow with cone head",
+   "cite": "p5.2",
+   "producer": "BL-MODEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u5-041",
+   "medium": "motion",
+   "role": "cream carrack word tag at arrow tip",
+   "cite": "p5.2",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-042",
+   "medium": "blender",
+   "role": "galleon coloured lit tube arrow with cone head",
+   "cite": "p5.2",
+   "producer": "BL-MODEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u5-043",
+   "medium": "motion",
+   "role": "cream galleon word tag at arrow tip",
+   "cite": "p5.2",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-044",
+   "medium": "blender",
+   "role": "runabout coloured lit tube arrow with cone head",
+   "cite": "p5.2",
+   "producer": "BL-MODEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u5-045",
+   "medium": "motion",
+   "role": "cream runabout word tag at arrow tip",
+   "cite": "p5.2",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-046",
+   "medium": "blender",
+   "role": "speedboat coloured lit tube arrow with cone head",
+   "cite": "p5.2",
+   "producer": "BL-MODEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u5-047",
+   "medium": "motion",
+   "role": "cream speedboat word tag at arrow tip",
+   "cite": "p5.2",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-048",
+   "medium": "blender",
+   "role": "houseboat coloured lit tube arrow with cone head",
+   "cite": "p5.2",
+   "producer": "BL-MODEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u5-049",
+   "medium": "motion",
+   "role": "cream houseboat word tag at arrow tip",
+   "cite": "p5.2",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-050",
+   "medium": "blender",
+   "role": "hovercraft coloured lit tube arrow with cone head",
+   "cite": "p5.2",
+   "producer": "BL-MODEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u5-051",
+   "medium": "motion",
+   "role": "cream hovercraft word tag at arrow tip",
+   "cite": "p5.2",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-052",
+   "medium": "blender",
+   "role": "yacht coloured lit tube arrow with cone head",
+   "cite": "p5.2",
+   "producer": "BL-MODEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u5-053",
+   "medium": "motion",
+   "role": "cream yacht word tag at arrow tip",
+   "cite": "p5.2",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-054",
+   "medium": "blender",
+   "role": "cutter coloured lit tube arrow with cone head",
+   "cite": "p5.2",
+   "producer": "BL-MODEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u5-055",
+   "medium": "image",
+   "role": "first kept print size by history tray photograph",
+   "cite": "p5.2",
+   "producer": "IMG-GENERATE",
+   "occurrence": 2
+  },
+  {
+   "id": "u5-056",
+   "medium": "motion",
+   "role": "tray grid with size and history axes",
+   "cite": "p5.2",
+   "producer": "MG-ELEMENT",
+   "occurrence": 2
+  },
+  {
+   "id": "u5-057",
+   "medium": "motion",
+   "role": "size axis label",
+   "cite": "p5.2",
+   "producer": "MG-LABEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u5-058",
+   "medium": "motion",
+   "role": "history axis labels longer history and more recent designs",
+   "cite": "p5.2",
+   "producer": "MG-LABEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u5-059",
+   "medium": "motion",
+   "role": "handwritten balloon remember this photograph",
+   "cite": "p5.2",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-060",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p5.2",
+   "producer": "BL-LIGHT-CAMERA",
+   "occurrence": 2,
+   "depends": "u5-030"
+  },
+  {
+   "id": "u5-061",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p6.1",
+   "producer": "IMG-GENERATE",
+   "occurrence": 4
+  },
+  {
+   "id": "u5-062",
+   "medium": "blender",
+   "role": "coracle coloured lit tube arrow with cone head",
+   "cite": "p6.1",
+   "producer": "BL-MODEL",
+   "occurrence": 3
+  },
+  {
+   "id": "u5-063",
+   "medium": "motion",
+   "role": "cream coracle word tag at arrow tip",
+   "cite": "p6.1",
+   "producer": "MG-LABEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u5-064",
+   "medium": "blender",
+   "role": "kayak coloured lit tube arrow with cone head",
+   "cite": "p6.1",
+   "producer": "BL-MODEL",
+   "occurrence": 3
+  },
+  {
+   "id": "u5-065",
+   "medium": "motion",
+   "role": "cream kayak word tag at arrow tip",
+   "cite": "p6.1",
+   "producer": "MG-LABEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u5-066",
+   "medium": "blender",
+   "role": "canoe coloured lit tube arrow with cone head",
+   "cite": "p6.1",
+   "producer": "BL-MODEL",
+   "occurrence": 3
+  },
+  {
+   "id": "u5-067",
+   "medium": "motion",
+   "role": "cream canoe word tag at arrow tip",
+   "cite": "p6.1",
+   "producer": "MG-LABEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u5-068",
+   "medium": "blender",
+   "role": "longship coloured lit tube arrow with cone head",
+   "cite": "p6.1",
+   "producer": "BL-MODEL",
+   "occurrence": 3
+  },
+  {
+   "id": "u5-069",
+   "medium": "motion",
+   "role": "cream longship word tag at arrow tip",
+   "cite": "p6.1",
+   "producer": "MG-LABEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u5-070",
+   "medium": "blender",
+   "role": "trireme coloured lit tube arrow with cone head",
+   "cite": "p6.1",
+   "producer": "BL-MODEL",
+   "occurrence": 3
+  },
+  {
+   "id": "u5-071",
+   "medium": "motion",
+   "role": "cream trireme word tag at arrow tip",
+   "cite": "p6.1",
+   "producer": "MG-LABEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u5-072",
+   "medium": "blender",
+   "role": "carrack coloured lit tube arrow with cone head",
+   "cite": "p6.1",
+   "producer": "BL-MODEL",
+   "occurrence": 3
+  },
+  {
+   "id": "u5-073",
+   "medium": "motion",
+   "role": "cream carrack word tag at arrow tip",
+   "cite": "p6.1",
+   "producer": "MG-LABEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u5-074",
+   "medium": "blender",
+   "role": "galleon coloured lit tube arrow with cone head",
+   "cite": "p6.1",
+   "producer": "BL-MODEL",
+   "occurrence": 3
+  },
+  {
+   "id": "u5-075",
+   "medium": "motion",
+   "role": "cream galleon word tag at arrow tip",
+   "cite": "p6.1",
+   "producer": "MG-LABEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u5-076",
+   "medium": "blender",
+   "role": "runabout coloured lit tube arrow with cone head",
+   "cite": "p6.1",
+   "producer": "BL-MODEL",
+   "occurrence": 3
+  },
+  {
+   "id": "u5-077",
+   "medium": "motion",
+   "role": "cream runabout word tag at arrow tip",
+   "cite": "p6.1",
+   "producer": "MG-LABEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u5-078",
+   "medium": "blender",
+   "role": "speedboat coloured lit tube arrow with cone head",
+   "cite": "p6.1",
+   "producer": "BL-MODEL",
+   "occurrence": 3
+  },
+  {
+   "id": "u5-079",
+   "medium": "motion",
+   "role": "cream speedboat word tag at arrow tip",
+   "cite": "p6.1",
+   "producer": "MG-LABEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u5-080",
+   "medium": "blender",
+   "role": "houseboat coloured lit tube arrow with cone head",
+   "cite": "p6.1",
+   "producer": "BL-MODEL",
+   "occurrence": 3
+  },
+  {
+   "id": "u5-081",
+   "medium": "motion",
+   "role": "cream houseboat word tag at arrow tip",
+   "cite": "p6.1",
+   "producer": "MG-LABEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u5-082",
+   "medium": "blender",
+   "role": "hovercraft coloured lit tube arrow with cone head",
+   "cite": "p6.1",
+   "producer": "BL-MODEL",
+   "occurrence": 3
+  },
+  {
+   "id": "u5-083",
+   "medium": "motion",
+   "role": "cream hovercraft word tag at arrow tip",
+   "cite": "p6.1",
+   "producer": "MG-LABEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u5-084",
+   "medium": "blender",
+   "role": "yacht coloured lit tube arrow with cone head",
+   "cite": "p6.1",
+   "producer": "BL-MODEL",
+   "occurrence": 3
+  },
+  {
+   "id": "u5-085",
+   "medium": "motion",
+   "role": "cream yacht word tag at arrow tip",
+   "cite": "p6.1",
+   "producer": "MG-LABEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u5-086",
+   "medium": "blender",
+   "role": "cutter coloured lit tube arrow with cone head",
+   "cite": "p6.1",
+   "producer": "BL-MODEL",
+   "occurrence": 3
+  },
+  {
+   "id": "u5-087",
+   "medium": "image",
+   "role": "first kept print size by history tray photograph",
+   "cite": "p6.1",
+   "producer": "IMG-GENERATE",
+   "occurrence": 3
+  },
+  {
+   "id": "u5-088",
+   "medium": "motion",
+   "role": "tray grid with size and history axes",
+   "cite": "p6.1",
+   "producer": "MG-ELEMENT",
+   "occurrence": 3
+  },
+  {
+   "id": "u5-089",
+   "medium": "motion",
+   "role": "size axis label",
+   "cite": "p6.1",
+   "producer": "MG-LABEL",
+   "occurrence": 3
+  },
+  {
+   "id": "u5-090",
+   "medium": "motion",
+   "role": "history axis labels longer history and more recent designs",
+   "cite": "p6.1",
+   "producer": "MG-LABEL",
+   "occurrence": 3
+  },
+  {
+   "id": "u5-091",
+   "medium": "motion",
+   "role": "handwritten balloon we gave each boat word two numbers",
+   "cite": "p6.1",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-092",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p6.1",
+   "producer": "BL-LIGHT-CAMERA",
+   "occurrence": 3,
+   "depends": "u5-062"
+  },
+  {
+   "id": "u5-093",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p6.2",
+   "producer": "IMG-GENERATE",
+   "occurrence": 5
+  },
+  {
+   "id": "u5-094",
+   "medium": "blender",
+   "role": "coracle coloured lit tube arrow with cone head",
+   "cite": "p6.2",
+   "producer": "BL-MODEL",
+   "occurrence": 4
+  },
+  {
+   "id": "u5-095",
+   "medium": "motion",
+   "role": "cream coracle word tag at arrow tip",
+   "cite": "p6.2",
+   "producer": "MG-LABEL",
+   "occurrence": 3
+  },
+  {
+   "id": "u5-096",
+   "medium": "blender",
+   "role": "kayak coloured lit tube arrow with cone head",
+   "cite": "p6.2",
+   "producer": "BL-MODEL",
+   "occurrence": 4
+  },
+  {
+   "id": "u5-097",
+   "medium": "motion",
+   "role": "cream kayak word tag at arrow tip",
+   "cite": "p6.2",
+   "producer": "MG-LABEL",
+   "occurrence": 3
+  },
+  {
+   "id": "u5-098",
+   "medium": "blender",
+   "role": "canoe coloured lit tube arrow with cone head",
+   "cite": "p6.2",
+   "producer": "BL-MODEL",
+   "occurrence": 4
+  },
+  {
+   "id": "u5-099",
+   "medium": "motion",
+   "role": "cream canoe word tag at arrow tip",
+   "cite": "p6.2",
+   "producer": "MG-LABEL",
+   "occurrence": 3
+  },
+  {
+   "id": "u5-100",
+   "medium": "blender",
+   "role": "longship coloured lit tube arrow with cone head",
+   "cite": "p6.2",
+   "producer": "BL-MODEL",
+   "occurrence": 4
+  },
+  {
+   "id": "u5-101",
+   "medium": "motion",
+   "role": "cream longship word tag at arrow tip",
+   "cite": "p6.2",
+   "producer": "MG-LABEL",
+   "occurrence": 3
+  },
+  {
+   "id": "u5-102",
+   "medium": "blender",
+   "role": "trireme coloured lit tube arrow with cone head",
+   "cite": "p6.2",
+   "producer": "BL-MODEL",
+   "occurrence": 4
+  },
+  {
+   "id": "u5-103",
+   "medium": "motion",
+   "role": "cream trireme word tag at arrow tip",
+   "cite": "p6.2",
+   "producer": "MG-LABEL",
+   "occurrence": 3
+  },
+  {
+   "id": "u5-104",
+   "medium": "blender",
+   "role": "carrack coloured lit tube arrow with cone head",
+   "cite": "p6.2",
+   "producer": "BL-MODEL",
+   "occurrence": 4
+  },
+  {
+   "id": "u5-105",
+   "medium": "motion",
+   "role": "cream carrack word tag at arrow tip",
+   "cite": "p6.2",
+   "producer": "MG-LABEL",
+   "occurrence": 3
+  },
+  {
+   "id": "u5-106",
+   "medium": "blender",
+   "role": "galleon coloured lit tube arrow with cone head",
+   "cite": "p6.2",
+   "producer": "BL-MODEL",
+   "occurrence": 4
+  },
+  {
+   "id": "u5-107",
+   "medium": "motion",
+   "role": "cream galleon word tag at arrow tip",
+   "cite": "p6.2",
+   "producer": "MG-LABEL",
+   "occurrence": 3
+  },
+  {
+   "id": "u5-108",
+   "medium": "blender",
+   "role": "runabout coloured lit tube arrow with cone head",
+   "cite": "p6.2",
+   "producer": "BL-MODEL",
+   "occurrence": 4
+  },
+  {
+   "id": "u5-109",
+   "medium": "motion",
+   "role": "cream runabout word tag at arrow tip",
+   "cite": "p6.2",
+   "producer": "MG-LABEL",
+   "occurrence": 3
+  },
+  {
+   "id": "u5-110",
+   "medium": "blender",
+   "role": "speedboat coloured lit tube arrow with cone head",
+   "cite": "p6.2",
+   "producer": "BL-MODEL",
+   "occurrence": 4
+  },
+  {
+   "id": "u5-111",
+   "medium": "motion",
+   "role": "cream speedboat word tag at arrow tip",
+   "cite": "p6.2",
+   "producer": "MG-LABEL",
+   "occurrence": 3
+  },
+  {
+   "id": "u5-112",
+   "medium": "blender",
+   "role": "houseboat coloured lit tube arrow with cone head",
+   "cite": "p6.2",
+   "producer": "BL-MODEL",
+   "occurrence": 4
+  },
+  {
+   "id": "u5-113",
+   "medium": "motion",
+   "role": "cream houseboat word tag at arrow tip",
+   "cite": "p6.2",
+   "producer": "MG-LABEL",
+   "occurrence": 3
+  },
+  {
+   "id": "u5-114",
+   "medium": "blender",
+   "role": "hovercraft coloured lit tube arrow with cone head",
+   "cite": "p6.2",
+   "producer": "BL-MODEL",
+   "occurrence": 4
+  },
+  {
+   "id": "u5-115",
+   "medium": "motion",
+   "role": "cream hovercraft word tag at arrow tip",
+   "cite": "p6.2",
+   "producer": "MG-LABEL",
+   "occurrence": 3
+  },
+  {
+   "id": "u5-116",
+   "medium": "blender",
+   "role": "yacht coloured lit tube arrow with cone head",
+   "cite": "p6.2",
+   "producer": "BL-MODEL",
+   "occurrence": 4
+  },
+  {
+   "id": "u5-117",
+   "medium": "motion",
+   "role": "cream yacht word tag at arrow tip",
+   "cite": "p6.2",
+   "producer": "MG-LABEL",
+   "occurrence": 3
+  },
+  {
+   "id": "u5-118",
+   "medium": "blender",
+   "role": "cutter coloured lit tube arrow with cone head",
+   "cite": "p6.2",
+   "producer": "BL-MODEL",
+   "occurrence": 4
+  },
+  {
+   "id": "u5-119",
+   "medium": "image",
+   "role": "first kept print size by history tray photograph",
+   "cite": "p6.2",
+   "producer": "IMG-GENERATE",
+   "occurrence": 4
+  },
+  {
+   "id": "u5-120",
+   "medium": "motion",
+   "role": "tray grid with size and history axes",
+   "cite": "p6.2",
+   "producer": "MG-ELEMENT",
+   "occurrence": 4
+  },
+  {
+   "id": "u5-121",
+   "medium": "motion",
+   "role": "size axis label",
+   "cite": "p6.2",
+   "producer": "MG-LABEL",
+   "occurrence": 4
+  },
+  {
+   "id": "u5-122",
+   "medium": "motion",
+   "role": "history axis labels longer history and more recent designs",
+   "cite": "p6.2",
+   "producer": "MG-LABEL",
+   "occurrence": 4
+  },
+  {
+   "id": "u5-123",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p6.2",
+   "producer": "BL-LIGHT-CAMERA",
+   "occurrence": 4,
+   "depends": "u5-094"
+  },
+  {
+   "id": "u5-124",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p7.1",
+   "producer": "IMG-GENERATE",
+   "occurrence": 6
+  },
+  {
+   "id": "u5-125",
+   "medium": "blender",
+   "role": "coracle coloured lit tube arrow with cone head",
+   "cite": "p7.1",
+   "producer": "BL-MODEL",
+   "occurrence": 5
+  },
+  {
+   "id": "u5-126",
+   "medium": "motion",
+   "role": "cream coracle word tag at arrow tip",
+   "cite": "p7.1",
+   "producer": "MG-LABEL",
+   "occurrence": 4
+  },
+  {
+   "id": "u5-127",
+   "medium": "blender",
+   "role": "kayak coloured lit tube arrow with cone head",
+   "cite": "p7.1",
+   "producer": "BL-MODEL",
+   "occurrence": 5
+  },
+  {
+   "id": "u5-128",
+   "medium": "motion",
+   "role": "cream kayak word tag at arrow tip",
+   "cite": "p7.1",
+   "producer": "MG-LABEL",
+   "occurrence": 4
+  },
+  {
+   "id": "u5-129",
+   "medium": "blender",
+   "role": "canoe coloured lit tube arrow with cone head",
+   "cite": "p7.1",
+   "producer": "BL-MODEL",
+   "occurrence": 5
+  },
+  {
+   "id": "u5-130",
+   "medium": "motion",
+   "role": "cream canoe word tag at arrow tip",
+   "cite": "p7.1",
+   "producer": "MG-LABEL",
+   "occurrence": 4
+  },
+  {
+   "id": "u5-131",
+   "medium": "blender",
+   "role": "longship coloured lit tube arrow with cone head",
+   "cite": "p7.1",
+   "producer": "BL-MODEL",
+   "occurrence": 5
+  },
+  {
+   "id": "u5-132",
+   "medium": "motion",
+   "role": "cream longship word tag at arrow tip",
+   "cite": "p7.1",
+   "producer": "MG-LABEL",
+   "occurrence": 4
+  },
+  {
+   "id": "u5-133",
+   "medium": "blender",
+   "role": "trireme coloured lit tube arrow with cone head",
+   "cite": "p7.1",
+   "producer": "BL-MODEL",
+   "occurrence": 5
+  },
+  {
+   "id": "u5-134",
+   "medium": "motion",
+   "role": "cream trireme word tag at arrow tip",
+   "cite": "p7.1",
+   "producer": "MG-LABEL",
+   "occurrence": 4
+  },
+  {
+   "id": "u5-135",
+   "medium": "blender",
+   "role": "carrack coloured lit tube arrow with cone head",
+   "cite": "p7.1",
+   "producer": "BL-MODEL",
+   "occurrence": 5
+  },
+  {
+   "id": "u5-136",
+   "medium": "motion",
+   "role": "cream carrack word tag at arrow tip",
+   "cite": "p7.1",
+   "producer": "MG-LABEL",
+   "occurrence": 4
+  },
+  {
+   "id": "u5-137",
+   "medium": "blender",
+   "role": "galleon coloured lit tube arrow with cone head",
+   "cite": "p7.1",
+   "producer": "BL-MODEL",
+   "occurrence": 5
+  },
+  {
+   "id": "u5-138",
+   "medium": "motion",
+   "role": "cream galleon word tag at arrow tip",
+   "cite": "p7.1",
+   "producer": "MG-LABEL",
+   "occurrence": 4
+  },
+  {
+   "id": "u5-139",
+   "medium": "blender",
+   "role": "runabout coloured lit tube arrow with cone head",
+   "cite": "p7.1",
+   "producer": "BL-MODEL",
+   "occurrence": 5
+  },
+  {
+   "id": "u5-140",
+   "medium": "motion",
+   "role": "cream runabout word tag at arrow tip",
+   "cite": "p7.1",
+   "producer": "MG-LABEL",
+   "occurrence": 4
+  },
+  {
+   "id": "u5-141",
+   "medium": "blender",
+   "role": "speedboat coloured lit tube arrow with cone head",
+   "cite": "p7.1",
+   "producer": "BL-MODEL",
+   "occurrence": 5
+  },
+  {
+   "id": "u5-142",
+   "medium": "motion",
+   "role": "cream speedboat word tag at arrow tip",
+   "cite": "p7.1",
+   "producer": "MG-LABEL",
+   "occurrence": 4
+  },
+  {
+   "id": "u5-143",
+   "medium": "blender",
+   "role": "houseboat coloured lit tube arrow with cone head",
+   "cite": "p7.1",
+   "producer": "BL-MODEL",
+   "occurrence": 5
+  },
+  {
+   "id": "u5-144",
+   "medium": "motion",
+   "role": "cream houseboat word tag at arrow tip",
+   "cite": "p7.1",
+   "producer": "MG-LABEL",
+   "occurrence": 4
+  },
+  {
+   "id": "u5-145",
+   "medium": "blender",
+   "role": "hovercraft coloured lit tube arrow with cone head",
+   "cite": "p7.1",
+   "producer": "BL-MODEL",
+   "occurrence": 5
+  },
+  {
+   "id": "u5-146",
+   "medium": "motion",
+   "role": "cream hovercraft word tag at arrow tip",
+   "cite": "p7.1",
+   "producer": "MG-LABEL",
+   "occurrence": 4
+  },
+  {
+   "id": "u5-147",
+   "medium": "blender",
+   "role": "yacht coloured lit tube arrow with cone head",
+   "cite": "p7.1",
+   "producer": "BL-MODEL",
+   "occurrence": 5
+  },
+  {
+   "id": "u5-148",
+   "medium": "motion",
+   "role": "cream yacht word tag at arrow tip",
+   "cite": "p7.1",
+   "producer": "MG-LABEL",
+   "occurrence": 4
+  },
+  {
+   "id": "u5-149",
+   "medium": "blender",
+   "role": "cutter coloured lit tube arrow with cone head",
+   "cite": "p7.1",
+   "producer": "BL-MODEL",
+   "occurrence": 5
+  },
+  {
+   "id": "u5-150",
+   "medium": "image",
+   "role": "first kept print size by history tray photograph",
+   "cite": "p7.1",
+   "producer": "IMG-GENERATE",
+   "occurrence": 5
+  },
+  {
+   "id": "u5-151",
+   "medium": "motion",
+   "role": "tray grid with size and history axes",
+   "cite": "p7.1",
+   "producer": "MG-ELEMENT",
+   "occurrence": 5
+  },
+  {
+   "id": "u5-152",
+   "medium": "motion",
+   "role": "size axis label",
+   "cite": "p7.1",
+   "producer": "MG-LABEL",
+   "occurrence": 5
+  },
+  {
+   "id": "u5-153",
+   "medium": "motion",
+   "role": "history axis labels longer history and more recent designs",
+   "cite": "p7.1",
+   "producer": "MG-LABEL",
+   "occurrence": 5
+  },
+  {
+   "id": "u5-154",
+   "medium": "motion",
+   "role": "print background fade to quarter brightness",
+   "cite": "p7.1",
+   "producer": "MG-EFFECT",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-155",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p7.1",
+   "producer": "BL-LIGHT-CAMERA",
+   "occurrence": 5,
+   "depends": "u5-125"
+  },
+  {
+   "id": "u5-156",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p7.2",
+   "producer": "IMG-GENERATE",
+   "occurrence": 7
+  },
+  {
+   "id": "u5-157",
+   "medium": "motion",
+   "role": "glowing shared origin hub",
+   "cite": "p7.2",
+   "producer": "MG-EFFECT",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-158",
+   "medium": "motion",
+   "role": "handwritten balloon together they gave each word a direction",
+   "cite": "p7.2",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-159",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p8.1",
+   "producer": "IMG-GENERATE",
+   "occurrence": 8
+  },
+  {
+   "id": "u5-160",
+   "medium": "blender",
+   "role": "coracle coloured lit tube arrow with cone head",
+   "cite": "p8.1",
+   "producer": "BL-MODEL",
+   "occurrence": 6
+  },
+  {
+   "id": "u5-161",
+   "medium": "blender",
+   "role": "kayak coloured lit tube arrow with cone head",
+   "cite": "p8.1",
+   "producer": "BL-MODEL",
+   "occurrence": 6
+  },
+  {
+   "id": "u5-162",
+   "medium": "blender",
+   "role": "canoe coloured lit tube arrow with cone head",
+   "cite": "p8.1",
+   "producer": "BL-MODEL",
+   "occurrence": 6
+  },
+  {
+   "id": "u5-163",
+   "medium": "blender",
+   "role": "longship coloured lit tube arrow with cone head",
+   "cite": "p8.1",
+   "producer": "BL-MODEL",
+   "occurrence": 6
+  },
+  {
+   "id": "u5-164",
+   "medium": "blender",
+   "role": "trireme coloured lit tube arrow with cone head",
+   "cite": "p8.1",
+   "producer": "BL-MODEL",
+   "occurrence": 6
+  },
+  {
+   "id": "u5-165",
+   "medium": "blender",
+   "role": "carrack coloured lit tube arrow with cone head",
+   "cite": "p8.1",
+   "producer": "BL-MODEL",
+   "occurrence": 6
+  },
+  {
+   "id": "u5-166",
+   "medium": "blender",
+   "role": "galleon coloured lit tube arrow with cone head",
+   "cite": "p8.1",
+   "producer": "BL-MODEL",
+   "occurrence": 6
+  },
+  {
+   "id": "u5-167",
+   "medium": "blender",
+   "role": "runabout coloured lit tube arrow with cone head",
+   "cite": "p8.1",
+   "producer": "BL-MODEL",
+   "occurrence": 6
+  },
+  {
+   "id": "u5-168",
+   "medium": "blender",
+   "role": "speedboat coloured lit tube arrow with cone head",
+   "cite": "p8.1",
+   "producer": "BL-MODEL",
+   "occurrence": 6
+  },
+  {
+   "id": "u5-169",
+   "medium": "blender",
+   "role": "houseboat coloured lit tube arrow with cone head",
+   "cite": "p8.1",
+   "producer": "BL-MODEL",
+   "occurrence": 6
+  },
+  {
+   "id": "u5-170",
+   "medium": "blender",
+   "role": "hovercraft coloured lit tube arrow with cone head",
+   "cite": "p8.1",
+   "producer": "BL-MODEL",
+   "occurrence": 6
+  },
+  {
+   "id": "u5-171",
+   "medium": "blender",
+   "role": "yacht coloured lit tube arrow with cone head",
+   "cite": "p8.1",
+   "producer": "BL-MODEL",
+   "occurrence": 6
+  },
+  {
+   "id": "u5-172",
+   "medium": "blender",
+   "role": "cutter coloured lit tube arrow with cone head",
+   "cite": "p8.1",
+   "producer": "BL-MODEL",
+   "occurrence": 6
+  },
+  {
+   "id": "u5-173",
+   "medium": "motion",
+   "role": "glowing shared origin hub",
+   "cite": "p8.1",
+   "producer": "MG-EFFECT",
+   "occurrence": 2
+  },
+  {
+   "id": "u5-174",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p8.1",
+   "producer": "BL-LIGHT-CAMERA",
+   "occurrence": 6,
+   "depends": "u5-160"
+  },
+  {
+   "id": "u5-175",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p8.2",
+   "producer": "IMG-GENERATE",
+   "occurrence": 9
+  },
+  {
+   "id": "u5-176",
+   "medium": "blender",
+   "role": "coracle coloured lit tube arrow with cone head",
+   "cite": "p8.2",
+   "producer": "BL-MODEL",
+   "occurrence": 7
+  },
+  {
+   "id": "u5-177",
+   "medium": "motion",
+   "role": "cream coracle word tag at arrow tip",
+   "cite": "p8.2",
+   "producer": "MG-LABEL",
+   "occurrence": 5
+  },
+  {
+   "id": "u5-178",
+   "medium": "blender",
+   "role": "kayak coloured lit tube arrow with cone head",
+   "cite": "p8.2",
+   "producer": "BL-MODEL",
+   "occurrence": 7
+  },
+  {
+   "id": "u5-179",
+   "medium": "motion",
+   "role": "cream kayak word tag at arrow tip",
+   "cite": "p8.2",
+   "producer": "MG-LABEL",
+   "occurrence": 5
+  },
+  {
+   "id": "u5-180",
+   "medium": "blender",
+   "role": "canoe coloured lit tube arrow with cone head",
+   "cite": "p8.2",
+   "producer": "BL-MODEL",
+   "occurrence": 7
+  },
+  {
+   "id": "u5-181",
+   "medium": "motion",
+   "role": "cream canoe word tag at arrow tip",
+   "cite": "p8.2",
+   "producer": "MG-LABEL",
+   "occurrence": 5
+  },
+  {
+   "id": "u5-182",
+   "medium": "blender",
+   "role": "longship coloured lit tube arrow with cone head",
+   "cite": "p8.2",
+   "producer": "BL-MODEL",
+   "occurrence": 7
+  },
+  {
+   "id": "u5-183",
+   "medium": "motion",
+   "role": "cream longship word tag at arrow tip",
+   "cite": "p8.2",
+   "producer": "MG-LABEL",
+   "occurrence": 5
+  },
+  {
+   "id": "u5-184",
+   "medium": "blender",
+   "role": "trireme coloured lit tube arrow with cone head",
+   "cite": "p8.2",
+   "producer": "BL-MODEL",
+   "occurrence": 7
+  },
+  {
+   "id": "u5-185",
+   "medium": "motion",
+   "role": "cream trireme word tag at arrow tip",
+   "cite": "p8.2",
+   "producer": "MG-LABEL",
+   "occurrence": 5
+  },
+  {
+   "id": "u5-186",
+   "medium": "blender",
+   "role": "carrack coloured lit tube arrow with cone head",
+   "cite": "p8.2",
+   "producer": "BL-MODEL",
+   "occurrence": 7
+  },
+  {
+   "id": "u5-187",
+   "medium": "motion",
+   "role": "cream carrack word tag at arrow tip",
+   "cite": "p8.2",
+   "producer": "MG-LABEL",
+   "occurrence": 5
+  },
+  {
+   "id": "u5-188",
+   "medium": "blender",
+   "role": "galleon coloured lit tube arrow with cone head",
+   "cite": "p8.2",
+   "producer": "BL-MODEL",
+   "occurrence": 7
+  },
+  {
+   "id": "u5-189",
+   "medium": "motion",
+   "role": "cream galleon word tag at arrow tip",
+   "cite": "p8.2",
+   "producer": "MG-LABEL",
+   "occurrence": 5
+  },
+  {
+   "id": "u5-190",
+   "medium": "blender",
+   "role": "runabout coloured lit tube arrow with cone head",
+   "cite": "p8.2",
+   "producer": "BL-MODEL",
+   "occurrence": 7
+  },
+  {
+   "id": "u5-191",
+   "medium": "motion",
+   "role": "cream runabout word tag at arrow tip",
+   "cite": "p8.2",
+   "producer": "MG-LABEL",
+   "occurrence": 5
+  },
+  {
+   "id": "u5-192",
+   "medium": "blender",
+   "role": "speedboat coloured lit tube arrow with cone head",
+   "cite": "p8.2",
+   "producer": "BL-MODEL",
+   "occurrence": 7
+  },
+  {
+   "id": "u5-193",
+   "medium": "motion",
+   "role": "cream speedboat word tag at arrow tip",
+   "cite": "p8.2",
+   "producer": "MG-LABEL",
+   "occurrence": 5
+  },
+  {
+   "id": "u5-194",
+   "medium": "blender",
+   "role": "houseboat coloured lit tube arrow with cone head",
+   "cite": "p8.2",
+   "producer": "BL-MODEL",
+   "occurrence": 7
+  },
+  {
+   "id": "u5-195",
+   "medium": "motion",
+   "role": "cream houseboat word tag at arrow tip",
+   "cite": "p8.2",
+   "producer": "MG-LABEL",
+   "occurrence": 5
+  },
+  {
+   "id": "u5-196",
+   "medium": "blender",
+   "role": "hovercraft coloured lit tube arrow with cone head",
+   "cite": "p8.2",
+   "producer": "BL-MODEL",
+   "occurrence": 7
+  },
+  {
+   "id": "u5-197",
+   "medium": "motion",
+   "role": "cream hovercraft word tag at arrow tip",
+   "cite": "p8.2",
+   "producer": "MG-LABEL",
+   "occurrence": 5
+  },
+  {
+   "id": "u5-198",
+   "medium": "blender",
+   "role": "yacht coloured lit tube arrow with cone head",
+   "cite": "p8.2",
+   "producer": "BL-MODEL",
+   "occurrence": 7
+  },
+  {
+   "id": "u5-199",
+   "medium": "motion",
+   "role": "cream yacht word tag at arrow tip",
+   "cite": "p8.2",
+   "producer": "MG-LABEL",
+   "occurrence": 5
+  },
+  {
+   "id": "u5-200",
+   "medium": "blender",
+   "role": "cutter coloured lit tube arrow with cone head",
+   "cite": "p8.2",
+   "producer": "BL-MODEL",
+   "occurrence": 7
+  },
+  {
+   "id": "u5-201",
+   "medium": "motion",
+   "role": "glowing shared origin hub",
+   "cite": "p8.2",
+   "producer": "MG-EFFECT",
+   "occurrence": 3
+  },
+  {
+   "id": "u5-202",
+   "medium": "motion",
+   "role": "unlabelled cutter dot at arrow tip",
+   "cite": "p8.2",
+   "producer": "MG-ELEMENT",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-203",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p8.2",
+   "producer": "BL-LIGHT-CAMERA",
+   "occurrence": 7,
+   "depends": "u5-176"
+  },
+  {
+   "id": "u5-204",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p9.1",
+   "producer": "IMG-GENERATE",
+   "occurrence": 10
+  },
+  {
+   "id": "u5-205",
+   "medium": "blender",
+   "role": "coracle coloured lit tube arrow with cone head",
+   "cite": "p9.1",
+   "producer": "BL-MODEL",
+   "occurrence": 8
+  },
+  {
+   "id": "u5-206",
+   "medium": "blender",
+   "role": "kayak coloured lit tube arrow with cone head",
+   "cite": "p9.1",
+   "producer": "BL-MODEL",
+   "occurrence": 8
+  },
+  {
+   "id": "u5-207",
+   "medium": "blender",
+   "role": "canoe coloured lit tube arrow with cone head",
+   "cite": "p9.1",
+   "producer": "BL-MODEL",
+   "occurrence": 8
+  },
+  {
+   "id": "u5-208",
+   "medium": "blender",
+   "role": "longship coloured lit tube arrow with cone head",
+   "cite": "p9.1",
+   "producer": "BL-MODEL",
+   "occurrence": 8
+  },
+  {
+   "id": "u5-209",
+   "medium": "blender",
+   "role": "trireme coloured lit tube arrow with cone head",
+   "cite": "p9.1",
+   "producer": "BL-MODEL",
+   "occurrence": 8
+  },
+  {
+   "id": "u5-210",
+   "medium": "blender",
+   "role": "carrack coloured lit tube arrow with cone head",
+   "cite": "p9.1",
+   "producer": "BL-MODEL",
+   "occurrence": 8
+  },
+  {
+   "id": "u5-211",
+   "medium": "blender",
+   "role": "galleon coloured lit tube arrow with cone head",
+   "cite": "p9.1",
+   "producer": "BL-MODEL",
+   "occurrence": 8
+  },
+  {
+   "id": "u5-212",
+   "medium": "blender",
+   "role": "runabout coloured lit tube arrow with cone head",
+   "cite": "p9.1",
+   "producer": "BL-MODEL",
+   "occurrence": 8
+  },
+  {
+   "id": "u5-213",
+   "medium": "blender",
+   "role": "speedboat coloured lit tube arrow with cone head",
+   "cite": "p9.1",
+   "producer": "BL-MODEL",
+   "occurrence": 8
+  },
+  {
+   "id": "u5-214",
+   "medium": "blender",
+   "role": "houseboat coloured lit tube arrow with cone head",
+   "cite": "p9.1",
+   "producer": "BL-MODEL",
+   "occurrence": 8
+  },
+  {
+   "id": "u5-215",
+   "medium": "blender",
+   "role": "hovercraft coloured lit tube arrow with cone head",
+   "cite": "p9.1",
+   "producer": "BL-MODEL",
+   "occurrence": 8
+  },
+  {
+   "id": "u5-216",
+   "medium": "blender",
+   "role": "yacht coloured lit tube arrow with cone head",
+   "cite": "p9.1",
+   "producer": "BL-MODEL",
+   "occurrence": 8
+  },
+  {
+   "id": "u5-217",
+   "medium": "blender",
+   "role": "cutter coloured lit tube arrow with cone head",
+   "cite": "p9.1",
+   "producer": "BL-MODEL",
+   "occurrence": 8
+  },
+  {
+   "id": "u5-218",
+   "medium": "motion",
+   "role": "glowing shared origin hub",
+   "cite": "p9.1",
+   "producer": "MG-EFFECT",
+   "occurrence": 4
+  },
+  {
+   "id": "u5-219",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p9.1",
+   "producer": "BL-LIGHT-CAMERA",
+   "occurrence": 8,
+   "depends": "u5-205"
+  },
+  {
+   "id": "u5-220",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p9.2",
+   "producer": "IMG-GENERATE",
+   "occurrence": 11
+  },
+  {
+   "id": "u5-221",
+   "medium": "motion",
+   "role": "white speed axis tube with cone head",
+   "cite": "p9.2",
+   "producer": "MG-ELEMENT",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-222",
+   "medium": "motion",
+   "role": "handwritten speed axis label",
+   "cite": "p9.2",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-223",
+   "medium": "motion",
+   "role": "handwritten balloon then we gave speed its own axis",
+   "cite": "p9.2",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-224",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p10.1",
+   "producer": "IMG-GENERATE",
+   "occurrence": 12
+  },
+  {
+   "id": "u5-225",
+   "medium": "blender",
+   "role": "coracle coloured lit tube arrow with cone head",
+   "cite": "p10.1",
+   "producer": "BL-MODEL",
+   "occurrence": 9
+  },
+  {
+   "id": "u5-226",
+   "medium": "blender",
+   "role": "kayak coloured lit tube arrow with cone head",
+   "cite": "p10.1",
+   "producer": "BL-MODEL",
+   "occurrence": 9
+  },
+  {
+   "id": "u5-227",
+   "medium": "blender",
+   "role": "canoe coloured lit tube arrow with cone head",
+   "cite": "p10.1",
+   "producer": "BL-MODEL",
+   "occurrence": 9
+  },
+  {
+   "id": "u5-228",
+   "medium": "blender",
+   "role": "longship coloured lit tube arrow with cone head",
+   "cite": "p10.1",
+   "producer": "BL-MODEL",
+   "occurrence": 9
+  },
+  {
+   "id": "u5-229",
+   "medium": "blender",
+   "role": "trireme coloured lit tube arrow with cone head",
+   "cite": "p10.1",
+   "producer": "BL-MODEL",
+   "occurrence": 9
+  },
+  {
+   "id": "u5-230",
+   "medium": "blender",
+   "role": "carrack coloured lit tube arrow with cone head",
+   "cite": "p10.1",
+   "producer": "BL-MODEL",
+   "occurrence": 9
+  },
+  {
+   "id": "u5-231",
+   "medium": "blender",
+   "role": "galleon coloured lit tube arrow with cone head",
+   "cite": "p10.1",
+   "producer": "BL-MODEL",
+   "occurrence": 9
+  },
+  {
+   "id": "u5-232",
+   "medium": "blender",
+   "role": "runabout coloured lit tube arrow with cone head",
+   "cite": "p10.1",
+   "producer": "BL-MODEL",
+   "occurrence": 9
+  },
+  {
+   "id": "u5-233",
+   "medium": "blender",
+   "role": "speedboat coloured lit tube arrow with cone head",
+   "cite": "p10.1",
+   "producer": "BL-MODEL",
+   "occurrence": 9
+  },
+  {
+   "id": "u5-234",
+   "medium": "blender",
+   "role": "houseboat coloured lit tube arrow with cone head",
+   "cite": "p10.1",
+   "producer": "BL-MODEL",
+   "occurrence": 9
+  },
+  {
+   "id": "u5-235",
+   "medium": "blender",
+   "role": "hovercraft coloured lit tube arrow with cone head",
+   "cite": "p10.1",
+   "producer": "BL-MODEL",
+   "occurrence": 9
+  },
+  {
+   "id": "u5-236",
+   "medium": "blender",
+   "role": "yacht coloured lit tube arrow with cone head",
+   "cite": "p10.1",
+   "producer": "BL-MODEL",
+   "occurrence": 9
+  },
+  {
+   "id": "u5-237",
+   "medium": "blender",
+   "role": "cutter coloured lit tube arrow with cone head",
+   "cite": "p10.1",
+   "producer": "BL-MODEL",
+   "occurrence": 9
+  },
+  {
+   "id": "u5-238",
+   "medium": "motion",
+   "role": "white speed axis tube with cone head",
+   "cite": "p10.1",
+   "producer": "MG-ELEMENT",
+   "occurrence": 2
+  },
+  {
+   "id": "u5-239",
+   "medium": "motion",
+   "role": "handwritten speed axis label",
+   "cite": "p10.1",
+   "producer": "MG-LABEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u5-240",
+   "medium": "motion",
+   "role": "faint ghost drop lines on fastest and slowest arrows",
+   "cite": "p10.1",
+   "producer": "MG-EFFECT",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-241",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p10.1",
+   "producer": "BL-LIGHT-CAMERA",
+   "occurrence": 9,
+   "depends": "u5-225"
+  },
+  {
+   "id": "u5-242",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p10.2",
+   "producer": "IMG-GENERATE",
+   "occurrence": 13
+  },
+  {
+   "id": "u5-243",
+   "medium": "motion",
+   "role": "white speed axis tube with cone head",
+   "cite": "p10.2",
+   "producer": "MG-ELEMENT",
+   "occurrence": 3
+  },
+  {
+   "id": "u5-244",
+   "medium": "motion",
+   "role": "faint ghost drop lines on fastest and slowest arrows",
+   "cite": "p10.2",
+   "producer": "MG-EFFECT",
+   "occurrence": 2
+  },
+  {
+   "id": "u5-245",
+   "medium": "motion",
+   "role": "handwritten balloon that third number lifted some arrows above the plane",
+   "cite": "p10.2",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-246",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p11.1",
+   "producer": "IMG-GENERATE",
+   "occurrence": 14
+  },
+  {
+   "id": "u5-247",
+   "medium": "blender",
+   "role": "coracle coloured lit tube arrow with cone head",
+   "cite": "p11.1",
+   "producer": "BL-MODEL",
+   "occurrence": 10
+  },
+  {
+   "id": "u5-248",
+   "medium": "blender",
+   "role": "kayak coloured lit tube arrow with cone head",
+   "cite": "p11.1",
+   "producer": "BL-MODEL",
+   "occurrence": 10
+  },
+  {
+   "id": "u5-249",
+   "medium": "blender",
+   "role": "canoe coloured lit tube arrow with cone head",
+   "cite": "p11.1",
+   "producer": "BL-MODEL",
+   "occurrence": 10
+  },
+  {
+   "id": "u5-250",
+   "medium": "blender",
+   "role": "longship coloured lit tube arrow with cone head",
+   "cite": "p11.1",
+   "producer": "BL-MODEL",
+   "occurrence": 10
+  },
+  {
+   "id": "u5-251",
+   "medium": "blender",
+   "role": "trireme coloured lit tube arrow with cone head",
+   "cite": "p11.1",
+   "producer": "BL-MODEL",
+   "occurrence": 10
+  },
+  {
+   "id": "u5-252",
+   "medium": "blender",
+   "role": "carrack coloured lit tube arrow with cone head",
+   "cite": "p11.1",
+   "producer": "BL-MODEL",
+   "occurrence": 10
+  },
+  {
+   "id": "u5-253",
+   "medium": "blender",
+   "role": "galleon coloured lit tube arrow with cone head",
+   "cite": "p11.1",
+   "producer": "BL-MODEL",
+   "occurrence": 10
+  },
+  {
+   "id": "u5-254",
+   "medium": "blender",
+   "role": "runabout coloured lit tube arrow with cone head",
+   "cite": "p11.1",
+   "producer": "BL-MODEL",
+   "occurrence": 10
+  },
+  {
+   "id": "u5-255",
+   "medium": "blender",
+   "role": "speedboat coloured lit tube arrow with cone head",
+   "cite": "p11.1",
+   "producer": "BL-MODEL",
+   "occurrence": 10
+  },
+  {
+   "id": "u5-256",
+   "medium": "blender",
+   "role": "houseboat coloured lit tube arrow with cone head",
+   "cite": "p11.1",
+   "producer": "BL-MODEL",
+   "occurrence": 10
+  },
+  {
+   "id": "u5-257",
+   "medium": "blender",
+   "role": "hovercraft coloured lit tube arrow with cone head",
+   "cite": "p11.1",
+   "producer": "BL-MODEL",
+   "occurrence": 10
+  },
+  {
+   "id": "u5-258",
+   "medium": "blender",
+   "role": "yacht coloured lit tube arrow with cone head",
+   "cite": "p11.1",
+   "producer": "BL-MODEL",
+   "occurrence": 10
+  },
+  {
+   "id": "u5-259",
+   "medium": "blender",
+   "role": "cutter coloured lit tube arrow with cone head",
+   "cite": "p11.1",
+   "producer": "BL-MODEL",
+   "occurrence": 10
+  },
+  {
+   "id": "u5-260",
+   "medium": "image",
+   "role": "second kept print speed pattern photograph",
+   "cite": "p11.1",
+   "producer": "IMG-GENERATE",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-261",
+   "medium": "motion",
+   "role": "print fade leaving arrows registered",
+   "cite": "p11.1",
+   "producer": "MG-EFFECT",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-262",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p11.1",
+   "producer": "BL-LIGHT-CAMERA",
+   "occurrence": 10,
+   "depends": "u5-247"
+  },
+  {
+   "id": "u5-263",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p11.2",
+   "producer": "IMG-GENERATE",
+   "occurrence": 15
+  },
+  {
+   "id": "u5-264",
+   "medium": "blender",
+   "role": "coracle coloured lit tube arrow with cone head",
+   "cite": "p11.2",
+   "producer": "BL-MODEL",
+   "occurrence": 11
+  },
+  {
+   "id": "u5-265",
+   "medium": "motion",
+   "role": "cream coracle word tag at arrow tip",
+   "cite": "p11.2",
+   "producer": "MG-LABEL",
+   "occurrence": 6
+  },
+  {
+   "id": "u5-266",
+   "medium": "blender",
+   "role": "kayak coloured lit tube arrow with cone head",
+   "cite": "p11.2",
+   "producer": "BL-MODEL",
+   "occurrence": 11
+  },
+  {
+   "id": "u5-267",
+   "medium": "motion",
+   "role": "cream kayak word tag at arrow tip",
+   "cite": "p11.2",
+   "producer": "MG-LABEL",
+   "occurrence": 6
+  },
+  {
+   "id": "u5-268",
+   "medium": "blender",
+   "role": "canoe coloured lit tube arrow with cone head",
+   "cite": "p11.2",
+   "producer": "BL-MODEL",
+   "occurrence": 11
+  },
+  {
+   "id": "u5-269",
+   "medium": "motion",
+   "role": "cream canoe word tag at arrow tip",
+   "cite": "p11.2",
+   "producer": "MG-LABEL",
+   "occurrence": 6
+  },
+  {
+   "id": "u5-270",
+   "medium": "blender",
+   "role": "longship coloured lit tube arrow with cone head",
+   "cite": "p11.2",
+   "producer": "BL-MODEL",
+   "occurrence": 11
+  },
+  {
+   "id": "u5-271",
+   "medium": "motion",
+   "role": "cream longship word tag at arrow tip",
+   "cite": "p11.2",
+   "producer": "MG-LABEL",
+   "occurrence": 6
+  },
+  {
+   "id": "u5-272",
+   "medium": "blender",
+   "role": "trireme coloured lit tube arrow with cone head",
+   "cite": "p11.2",
+   "producer": "BL-MODEL",
+   "occurrence": 11
+  },
+  {
+   "id": "u5-273",
+   "medium": "motion",
+   "role": "cream trireme word tag at arrow tip",
+   "cite": "p11.2",
+   "producer": "MG-LABEL",
+   "occurrence": 6
+  },
+  {
+   "id": "u5-274",
+   "medium": "blender",
+   "role": "carrack coloured lit tube arrow with cone head",
+   "cite": "p11.2",
+   "producer": "BL-MODEL",
+   "occurrence": 11
+  },
+  {
+   "id": "u5-275",
+   "medium": "motion",
+   "role": "cream carrack word tag at arrow tip",
+   "cite": "p11.2",
+   "producer": "MG-LABEL",
+   "occurrence": 6
+  },
+  {
+   "id": "u5-276",
+   "medium": "blender",
+   "role": "galleon coloured lit tube arrow with cone head",
+   "cite": "p11.2",
+   "producer": "BL-MODEL",
+   "occurrence": 11
+  },
+  {
+   "id": "u5-277",
+   "medium": "motion",
+   "role": "cream galleon word tag at arrow tip",
+   "cite": "p11.2",
+   "producer": "MG-LABEL",
+   "occurrence": 6
+  },
+  {
+   "id": "u5-278",
+   "medium": "blender",
+   "role": "runabout coloured lit tube arrow with cone head",
+   "cite": "p11.2",
+   "producer": "BL-MODEL",
+   "occurrence": 11
+  },
+  {
+   "id": "u5-279",
+   "medium": "motion",
+   "role": "cream runabout word tag at arrow tip",
+   "cite": "p11.2",
+   "producer": "MG-LABEL",
+   "occurrence": 6
+  },
+  {
+   "id": "u5-280",
+   "medium": "blender",
+   "role": "speedboat coloured lit tube arrow with cone head",
+   "cite": "p11.2",
+   "producer": "BL-MODEL",
+   "occurrence": 11
+  },
+  {
+   "id": "u5-281",
+   "medium": "motion",
+   "role": "cream speedboat word tag at arrow tip",
+   "cite": "p11.2",
+   "producer": "MG-LABEL",
+   "occurrence": 6
+  },
+  {
+   "id": "u5-282",
+   "medium": "blender",
+   "role": "houseboat coloured lit tube arrow with cone head",
+   "cite": "p11.2",
+   "producer": "BL-MODEL",
+   "occurrence": 11
+  },
+  {
+   "id": "u5-283",
+   "medium": "motion",
+   "role": "cream houseboat word tag at arrow tip",
+   "cite": "p11.2",
+   "producer": "MG-LABEL",
+   "occurrence": 6
+  },
+  {
+   "id": "u5-284",
+   "medium": "blender",
+   "role": "hovercraft coloured lit tube arrow with cone head",
+   "cite": "p11.2",
+   "producer": "BL-MODEL",
+   "occurrence": 11
+  },
+  {
+   "id": "u5-285",
+   "medium": "motion",
+   "role": "cream hovercraft word tag at arrow tip",
+   "cite": "p11.2",
+   "producer": "MG-LABEL",
+   "occurrence": 6
+  },
+  {
+   "id": "u5-286",
+   "medium": "blender",
+   "role": "yacht coloured lit tube arrow with cone head",
+   "cite": "p11.2",
+   "producer": "BL-MODEL",
+   "occurrence": 11
+  },
+  {
+   "id": "u5-287",
+   "medium": "motion",
+   "role": "cream yacht word tag at arrow tip",
+   "cite": "p11.2",
+   "producer": "MG-LABEL",
+   "occurrence": 6
+  },
+  {
+   "id": "u5-288",
+   "medium": "blender",
+   "role": "cutter coloured lit tube arrow with cone head",
+   "cite": "p11.2",
+   "producer": "BL-MODEL",
+   "occurrence": 11
+  },
+  {
+   "id": "u5-289",
+   "medium": "motion",
+   "role": "white speed axis tube with cone head",
+   "cite": "p11.2",
+   "producer": "MG-ELEMENT",
+   "occurrence": 4
+  },
+  {
+   "id": "u5-290",
+   "medium": "motion",
+   "role": "handwritten balloon here each boat sits at the tip of its arrow",
+   "cite": "p11.2",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-291",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p11.2",
+   "producer": "BL-LIGHT-CAMERA",
+   "occurrence": 11,
+   "depends": "u5-264"
+  },
+  {
+   "id": "u5-292",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p12.1",
+   "producer": "IMG-GENERATE",
+   "occurrence": 16
+  },
+  {
+   "id": "u5-293",
+   "medium": "blender",
+   "role": "coracle coloured lit tube arrow with cone head",
+   "cite": "p12.1",
+   "producer": "BL-MODEL",
+   "occurrence": 12
+  },
+  {
+   "id": "u5-294",
+   "medium": "motion",
+   "role": "cream coracle word tag at arrow tip",
+   "cite": "p12.1",
+   "producer": "MG-LABEL",
+   "occurrence": 7
+  },
+  {
+   "id": "u5-295",
+   "medium": "blender",
+   "role": "kayak coloured lit tube arrow with cone head",
+   "cite": "p12.1",
+   "producer": "BL-MODEL",
+   "occurrence": 12
+  },
+  {
+   "id": "u5-296",
+   "medium": "motion",
+   "role": "cream kayak word tag at arrow tip",
+   "cite": "p12.1",
+   "producer": "MG-LABEL",
+   "occurrence": 7
+  },
+  {
+   "id": "u5-297",
+   "medium": "blender",
+   "role": "canoe coloured lit tube arrow with cone head",
+   "cite": "p12.1",
+   "producer": "BL-MODEL",
+   "occurrence": 12
+  },
+  {
+   "id": "u5-298",
+   "medium": "motion",
+   "role": "cream canoe word tag at arrow tip",
+   "cite": "p12.1",
+   "producer": "MG-LABEL",
+   "occurrence": 7
+  },
+  {
+   "id": "u5-299",
+   "medium": "blender",
+   "role": "longship coloured lit tube arrow with cone head",
+   "cite": "p12.1",
+   "producer": "BL-MODEL",
+   "occurrence": 12
+  },
+  {
+   "id": "u5-300",
+   "medium": "motion",
+   "role": "cream longship word tag at arrow tip",
+   "cite": "p12.1",
+   "producer": "MG-LABEL",
+   "occurrence": 7
+  },
+  {
+   "id": "u5-301",
+   "medium": "blender",
+   "role": "trireme coloured lit tube arrow with cone head",
+   "cite": "p12.1",
+   "producer": "BL-MODEL",
+   "occurrence": 12
+  },
+  {
+   "id": "u5-302",
+   "medium": "motion",
+   "role": "cream trireme word tag at arrow tip",
+   "cite": "p12.1",
+   "producer": "MG-LABEL",
+   "occurrence": 7
+  },
+  {
+   "id": "u5-303",
+   "medium": "blender",
+   "role": "carrack coloured lit tube arrow with cone head",
+   "cite": "p12.1",
+   "producer": "BL-MODEL",
+   "occurrence": 12
+  },
+  {
+   "id": "u5-304",
+   "medium": "motion",
+   "role": "cream carrack word tag at arrow tip",
+   "cite": "p12.1",
+   "producer": "MG-LABEL",
+   "occurrence": 7
+  },
+  {
+   "id": "u5-305",
+   "medium": "blender",
+   "role": "galleon coloured lit tube arrow with cone head",
+   "cite": "p12.1",
+   "producer": "BL-MODEL",
+   "occurrence": 12
+  },
+  {
+   "id": "u5-306",
+   "medium": "motion",
+   "role": "cream galleon word tag at arrow tip",
+   "cite": "p12.1",
+   "producer": "MG-LABEL",
+   "occurrence": 7
+  },
+  {
+   "id": "u5-307",
+   "medium": "blender",
+   "role": "runabout coloured lit tube arrow with cone head",
+   "cite": "p12.1",
+   "producer": "BL-MODEL",
+   "occurrence": 12
+  },
+  {
+   "id": "u5-308",
+   "medium": "motion",
+   "role": "cream runabout word tag at arrow tip",
+   "cite": "p12.1",
+   "producer": "MG-LABEL",
+   "occurrence": 7
+  },
+  {
+   "id": "u5-309",
+   "medium": "blender",
+   "role": "speedboat coloured lit tube arrow with cone head",
+   "cite": "p12.1",
+   "producer": "BL-MODEL",
+   "occurrence": 12
+  },
+  {
+   "id": "u5-310",
+   "medium": "motion",
+   "role": "cream speedboat word tag at arrow tip",
+   "cite": "p12.1",
+   "producer": "MG-LABEL",
+   "occurrence": 7
+  },
+  {
+   "id": "u5-311",
+   "medium": "blender",
+   "role": "houseboat coloured lit tube arrow with cone head",
+   "cite": "p12.1",
+   "producer": "BL-MODEL",
+   "occurrence": 12
+  },
+  {
+   "id": "u5-312",
+   "medium": "motion",
+   "role": "cream houseboat word tag at arrow tip",
+   "cite": "p12.1",
+   "producer": "MG-LABEL",
+   "occurrence": 7
+  },
+  {
+   "id": "u5-313",
+   "medium": "blender",
+   "role": "hovercraft coloured lit tube arrow with cone head",
+   "cite": "p12.1",
+   "producer": "BL-MODEL",
+   "occurrence": 12
+  },
+  {
+   "id": "u5-314",
+   "medium": "motion",
+   "role": "cream hovercraft word tag at arrow tip",
+   "cite": "p12.1",
+   "producer": "MG-LABEL",
+   "occurrence": 7
+  },
+  {
+   "id": "u5-315",
+   "medium": "blender",
+   "role": "yacht coloured lit tube arrow with cone head",
+   "cite": "p12.1",
+   "producer": "BL-MODEL",
+   "occurrence": 12
+  },
+  {
+   "id": "u5-316",
+   "medium": "motion",
+   "role": "cream yacht word tag at arrow tip",
+   "cite": "p12.1",
+   "producer": "MG-LABEL",
+   "occurrence": 7
+  },
+  {
+   "id": "u5-317",
+   "medium": "blender",
+   "role": "cutter coloured lit tube arrow with cone head",
+   "cite": "p12.1",
+   "producer": "BL-MODEL",
+   "occurrence": 12
+  },
+  {
+   "id": "u5-318",
+   "medium": "motion",
+   "role": "white speed axis tube with cone head",
+   "cite": "p12.1",
+   "producer": "MG-ELEMENT",
+   "occurrence": 5
+  },
+  {
+   "id": "u5-319",
+   "medium": "motion",
+   "role": "handwritten speed axis label",
+   "cite": "p12.1",
+   "producer": "MG-LABEL",
+   "occurrence": 3
+  },
+  {
+   "id": "u5-320",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p12.1",
+   "producer": "BL-LIGHT-CAMERA",
+   "occurrence": 12,
+   "depends": "u5-293"
+  },
+  {
+   "id": "u5-321",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p12.2",
+   "producer": "IMG-GENERATE",
+   "occurrence": 17
+  },
+  {
+   "id": "u5-322",
+   "medium": "blender",
+   "role": "coracle coloured lit tube arrow with cone head",
+   "cite": "p12.2",
+   "producer": "BL-MODEL",
+   "occurrence": 13
+  },
+  {
+   "id": "u5-323",
+   "medium": "motion",
+   "role": "cream coracle word tag at arrow tip",
+   "cite": "p12.2",
+   "producer": "MG-LABEL",
+   "occurrence": 8
+  },
+  {
+   "id": "u5-324",
+   "medium": "blender",
+   "role": "kayak coloured lit tube arrow with cone head",
+   "cite": "p12.2",
+   "producer": "BL-MODEL",
+   "occurrence": 13
+  },
+  {
+   "id": "u5-325",
+   "medium": "motion",
+   "role": "cream kayak word tag at arrow tip",
+   "cite": "p12.2",
+   "producer": "MG-LABEL",
+   "occurrence": 8
+  },
+  {
+   "id": "u5-326",
+   "medium": "blender",
+   "role": "canoe coloured lit tube arrow with cone head",
+   "cite": "p12.2",
+   "producer": "BL-MODEL",
+   "occurrence": 13
+  },
+  {
+   "id": "u5-327",
+   "medium": "motion",
+   "role": "cream canoe word tag at arrow tip",
+   "cite": "p12.2",
+   "producer": "MG-LABEL",
+   "occurrence": 8
+  },
+  {
+   "id": "u5-328",
+   "medium": "blender",
+   "role": "longship coloured lit tube arrow with cone head",
+   "cite": "p12.2",
+   "producer": "BL-MODEL",
+   "occurrence": 13
+  },
+  {
+   "id": "u5-329",
+   "medium": "motion",
+   "role": "cream longship word tag at arrow tip",
+   "cite": "p12.2",
+   "producer": "MG-LABEL",
+   "occurrence": 8
+  },
+  {
+   "id": "u5-330",
+   "medium": "blender",
+   "role": "trireme coloured lit tube arrow with cone head",
+   "cite": "p12.2",
+   "producer": "BL-MODEL",
+   "occurrence": 13
+  },
+  {
+   "id": "u5-331",
+   "medium": "motion",
+   "role": "cream trireme word tag at arrow tip",
+   "cite": "p12.2",
+   "producer": "MG-LABEL",
+   "occurrence": 8
+  },
+  {
+   "id": "u5-332",
+   "medium": "blender",
+   "role": "carrack coloured lit tube arrow with cone head",
+   "cite": "p12.2",
+   "producer": "BL-MODEL",
+   "occurrence": 13
+  },
+  {
+   "id": "u5-333",
+   "medium": "motion",
+   "role": "cream carrack word tag at arrow tip",
+   "cite": "p12.2",
+   "producer": "MG-LABEL",
+   "occurrence": 8
+  },
+  {
+   "id": "u5-334",
+   "medium": "blender",
+   "role": "galleon coloured lit tube arrow with cone head",
+   "cite": "p12.2",
+   "producer": "BL-MODEL",
+   "occurrence": 13
+  },
+  {
+   "id": "u5-335",
+   "medium": "motion",
+   "role": "cream galleon word tag at arrow tip",
+   "cite": "p12.2",
+   "producer": "MG-LABEL",
+   "occurrence": 8
+  },
+  {
+   "id": "u5-336",
+   "medium": "blender",
+   "role": "runabout coloured lit tube arrow with cone head",
+   "cite": "p12.2",
+   "producer": "BL-MODEL",
+   "occurrence": 13
+  },
+  {
+   "id": "u5-337",
+   "medium": "motion",
+   "role": "cream runabout word tag at arrow tip",
+   "cite": "p12.2",
+   "producer": "MG-LABEL",
+   "occurrence": 8
+  },
+  {
+   "id": "u5-338",
+   "medium": "blender",
+   "role": "speedboat coloured lit tube arrow with cone head",
+   "cite": "p12.2",
+   "producer": "BL-MODEL",
+   "occurrence": 13
+  },
+  {
+   "id": "u5-339",
+   "medium": "motion",
+   "role": "cream speedboat word tag at arrow tip",
+   "cite": "p12.2",
+   "producer": "MG-LABEL",
+   "occurrence": 8
+  },
+  {
+   "id": "u5-340",
+   "medium": "blender",
+   "role": "houseboat coloured lit tube arrow with cone head",
+   "cite": "p12.2",
+   "producer": "BL-MODEL",
+   "occurrence": 13
+  },
+  {
+   "id": "u5-341",
+   "medium": "motion",
+   "role": "cream houseboat word tag at arrow tip",
+   "cite": "p12.2",
+   "producer": "MG-LABEL",
+   "occurrence": 8
+  },
+  {
+   "id": "u5-342",
+   "medium": "blender",
+   "role": "hovercraft coloured lit tube arrow with cone head",
+   "cite": "p12.2",
+   "producer": "BL-MODEL",
+   "occurrence": 13
+  },
+  {
+   "id": "u5-343",
+   "medium": "motion",
+   "role": "cream hovercraft word tag at arrow tip",
+   "cite": "p12.2",
+   "producer": "MG-LABEL",
+   "occurrence": 8
+  },
+  {
+   "id": "u5-344",
+   "medium": "blender",
+   "role": "yacht coloured lit tube arrow with cone head",
+   "cite": "p12.2",
+   "producer": "BL-MODEL",
+   "occurrence": 13
+  },
+  {
+   "id": "u5-345",
+   "medium": "motion",
+   "role": "cream yacht word tag at arrow tip",
+   "cite": "p12.2",
+   "producer": "MG-LABEL",
+   "occurrence": 8
+  },
+  {
+   "id": "u5-346",
+   "medium": "blender",
+   "role": "cutter coloured lit tube arrow with cone head",
+   "cite": "p12.2",
+   "producer": "BL-MODEL",
+   "occurrence": 13
+  },
+  {
+   "id": "u5-347",
+   "medium": "motion",
+   "role": "size history speed axis labels",
+   "cite": "p12.2",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-348",
+   "medium": "motion",
+   "role": "three axis tubes size history speed",
+   "cite": "p12.2",
+   "producer": "MG-ELEMENT",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-349",
+   "medium": "motion",
+   "role": "handwritten balloon size history and speed show how one differs",
+   "cite": "p12.2",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-350",
+   "medium": "motion",
+   "role": "handwritten balloon but what makes them all boats",
+   "cite": "p12.2",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-351",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p12.2",
+   "producer": "BL-LIGHT-CAMERA",
+   "occurrence": 13,
+   "depends": "u5-322"
+  },
+  {
+   "id": "u5-352",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p13.1",
+   "producer": "IMG-GENERATE",
+   "occurrence": 18
+  },
+  {
+   "id": "u5-353",
+   "medium": "blender",
+   "role": "coracle coloured lit tube arrow with cone head",
+   "cite": "p13.1",
+   "producer": "BL-MODEL",
+   "occurrence": 14
+  },
+  {
+   "id": "u5-354",
+   "medium": "blender",
+   "role": "kayak coloured lit tube arrow with cone head",
+   "cite": "p13.1",
+   "producer": "BL-MODEL",
+   "occurrence": 14
+  },
+  {
+   "id": "u5-355",
+   "medium": "blender",
+   "role": "canoe coloured lit tube arrow with cone head",
+   "cite": "p13.1",
+   "producer": "BL-MODEL",
+   "occurrence": 14
+  },
+  {
+   "id": "u5-356",
+   "medium": "blender",
+   "role": "longship coloured lit tube arrow with cone head",
+   "cite": "p13.1",
+   "producer": "BL-MODEL",
+   "occurrence": 14
+  },
+  {
+   "id": "u5-357",
+   "medium": "blender",
+   "role": "trireme coloured lit tube arrow with cone head",
+   "cite": "p13.1",
+   "producer": "BL-MODEL",
+   "occurrence": 14
+  },
+  {
+   "id": "u5-358",
+   "medium": "blender",
+   "role": "carrack coloured lit tube arrow with cone head",
+   "cite": "p13.1",
+   "producer": "BL-MODEL",
+   "occurrence": 14
+  },
+  {
+   "id": "u5-359",
+   "medium": "blender",
+   "role": "galleon coloured lit tube arrow with cone head",
+   "cite": "p13.1",
+   "producer": "BL-MODEL",
+   "occurrence": 14
+  },
+  {
+   "id": "u5-360",
+   "medium": "blender",
+   "role": "runabout coloured lit tube arrow with cone head",
+   "cite": "p13.1",
+   "producer": "BL-MODEL",
+   "occurrence": 14
+  },
+  {
+   "id": "u5-361",
+   "medium": "blender",
+   "role": "speedboat coloured lit tube arrow with cone head",
+   "cite": "p13.1",
+   "producer": "BL-MODEL",
+   "occurrence": 14
+  },
+  {
+   "id": "u5-362",
+   "medium": "blender",
+   "role": "houseboat coloured lit tube arrow with cone head",
+   "cite": "p13.1",
+   "producer": "BL-MODEL",
+   "occurrence": 14
+  },
+  {
+   "id": "u5-363",
+   "medium": "blender",
+   "role": "hovercraft coloured lit tube arrow with cone head",
+   "cite": "p13.1",
+   "producer": "BL-MODEL",
+   "occurrence": 14
+  },
+  {
+   "id": "u5-364",
+   "medium": "blender",
+   "role": "yacht coloured lit tube arrow with cone head",
+   "cite": "p13.1",
+   "producer": "BL-MODEL",
+   "occurrence": 14
+  },
+  {
+   "id": "u5-365",
+   "medium": "blender",
+   "role": "cutter coloured lit tube arrow with cone head",
+   "cite": "p13.1",
+   "producer": "BL-MODEL",
+   "occurrence": 14
+  },
+  {
+   "id": "u5-366",
+   "medium": "motion",
+   "role": "axes fade out during swing head on",
+   "cite": "p13.1",
+   "producer": "MG-EFFECT",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-367",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p13.1",
+   "producer": "BL-LIGHT-CAMERA",
+   "occurrence": 14,
+   "depends": "u5-353"
+  },
+  {
+   "id": "u5-368",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p13.2",
+   "producer": "IMG-GENERATE",
+   "occurrence": 19
+  },
+  {
+   "id": "u5-369",
+   "medium": "motion",
+   "role": "soft glowing origin hub",
+   "cite": "p13.2",
+   "producer": "MG-EFFECT",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-370",
+   "medium": "motion",
+   "role": "handwritten balloon what they share needs one more direction perpendicular to all three",
+   "cite": "p13.2",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-371",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p14.1",
+   "producer": "IMG-GENERATE",
+   "occurrence": 20
+  },
+  {
+   "id": "u5-372",
+   "medium": "blender",
+   "role": "coracle coloured lit tube arrow with cone head",
+   "cite": "p14.1",
+   "producer": "BL-MODEL",
+   "occurrence": 15
+  },
+  {
+   "id": "u5-373",
+   "medium": "blender",
+   "role": "kayak coloured lit tube arrow with cone head",
+   "cite": "p14.1",
+   "producer": "BL-MODEL",
+   "occurrence": 15
+  },
+  {
+   "id": "u5-374",
+   "medium": "blender",
+   "role": "canoe coloured lit tube arrow with cone head",
+   "cite": "p14.1",
+   "producer": "BL-MODEL",
+   "occurrence": 15
+  },
+  {
+   "id": "u5-375",
+   "medium": "blender",
+   "role": "longship coloured lit tube arrow with cone head",
+   "cite": "p14.1",
+   "producer": "BL-MODEL",
+   "occurrence": 15
+  },
+  {
+   "id": "u5-376",
+   "medium": "blender",
+   "role": "trireme coloured lit tube arrow with cone head",
+   "cite": "p14.1",
+   "producer": "BL-MODEL",
+   "occurrence": 15
+  },
+  {
+   "id": "u5-377",
+   "medium": "blender",
+   "role": "carrack coloured lit tube arrow with cone head",
+   "cite": "p14.1",
+   "producer": "BL-MODEL",
+   "occurrence": 15
+  },
+  {
+   "id": "u5-378",
+   "medium": "blender",
+   "role": "galleon coloured lit tube arrow with cone head",
+   "cite": "p14.1",
+   "producer": "BL-MODEL",
+   "occurrence": 15
+  },
+  {
+   "id": "u5-379",
+   "medium": "blender",
+   "role": "runabout coloured lit tube arrow with cone head",
+   "cite": "p14.1",
+   "producer": "BL-MODEL",
+   "occurrence": 15
+  },
+  {
+   "id": "u5-380",
+   "medium": "blender",
+   "role": "speedboat coloured lit tube arrow with cone head",
+   "cite": "p14.1",
+   "producer": "BL-MODEL",
+   "occurrence": 15
+  },
+  {
+   "id": "u5-381",
+   "medium": "blender",
+   "role": "houseboat coloured lit tube arrow with cone head",
+   "cite": "p14.1",
+   "producer": "BL-MODEL",
+   "occurrence": 15
+  },
+  {
+   "id": "u5-382",
+   "medium": "blender",
+   "role": "hovercraft coloured lit tube arrow with cone head",
+   "cite": "p14.1",
+   "producer": "BL-MODEL",
+   "occurrence": 15
+  },
+  {
+   "id": "u5-383",
+   "medium": "blender",
+   "role": "yacht coloured lit tube arrow with cone head",
+   "cite": "p14.1",
+   "producer": "BL-MODEL",
+   "occurrence": 15
+  },
+  {
+   "id": "u5-384",
+   "medium": "blender",
+   "role": "cutter coloured lit tube arrow with cone head",
+   "cite": "p14.1",
+   "producer": "BL-MODEL",
+   "occurrence": 15
+  },
+  {
+   "id": "u5-385",
+   "medium": "motion",
+   "role": "ghost rectangular workshop print frame",
+   "cite": "p14.1",
+   "producer": "MG-ELEMENT",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-386",
+   "medium": "motion",
+   "role": "warm white fourth direction shaft",
+   "cite": "p14.1",
+   "producer": "MG-ELEMENT",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-387",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p14.1",
+   "producer": "BL-LIGHT-CAMERA",
+   "occurrence": 15,
+   "depends": "u5-372"
+  },
+  {
+   "id": "u5-388",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p14.2",
+   "producer": "IMG-GENERATE",
+   "occurrence": 21
+  },
+  {
+   "id": "u5-389",
+   "medium": "motion",
+   "role": "faint recede rings in void",
+   "cite": "p14.2",
+   "producer": "MG-EFFECT",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-390",
+   "medium": "motion",
+   "role": "handwritten balloon in the workshop there was no room for it",
+   "cite": "p14.2",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-391",
+   "medium": "motion",
+   "role": "handwritten balloon in here there is",
+   "cite": "p14.2",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-392",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p15.1",
+   "producer": "IMG-GENERATE",
+   "occurrence": 22
+  },
+  {
+   "id": "u5-393",
+   "medium": "motion",
+   "role": "glowing shared origin hub",
+   "cite": "p15.1",
+   "producer": "MG-EFFECT",
+   "occurrence": 5
+  },
+  {
+   "id": "u5-394",
+   "medium": "motion",
+   "role": "handwritten balloon look closer",
+   "cite": "p15.1",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-395",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p15.2",
+   "producer": "IMG-GENERATE",
+   "occurrence": 23
+  },
+  {
+   "id": "u5-396",
+   "medium": "motion",
+   "role": "glowing shared origin hub",
+   "cite": "p15.2",
+   "producer": "MG-EFFECT",
+   "occurrence": 6
+  },
+  {
+   "id": "u5-397",
+   "medium": "motion",
+   "role": "handwritten balloon keep the tips where they are and follow the arrows back",
+   "cite": "p15.2",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-398",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p16.1",
+   "producer": "IMG-GENERATE",
+   "occurrence": 24
+  },
+  {
+   "id": "u5-399",
+   "medium": "blender",
+   "role": "coracle coloured lit tube arrow with cone head",
+   "cite": "p16.1",
+   "producer": "BL-MODEL",
+   "occurrence": 16
+  },
+  {
+   "id": "u5-400",
+   "medium": "blender",
+   "role": "kayak coloured lit tube arrow with cone head",
+   "cite": "p16.1",
+   "producer": "BL-MODEL",
+   "occurrence": 16
+  },
+  {
+   "id": "u5-401",
+   "medium": "blender",
+   "role": "canoe coloured lit tube arrow with cone head",
+   "cite": "p16.1",
+   "producer": "BL-MODEL",
+   "occurrence": 16
+  },
+  {
+   "id": "u5-402",
+   "medium": "blender",
+   "role": "longship coloured lit tube arrow with cone head",
+   "cite": "p16.1",
+   "producer": "BL-MODEL",
+   "occurrence": 16
+  },
+  {
+   "id": "u5-403",
+   "medium": "blender",
+   "role": "trireme coloured lit tube arrow with cone head",
+   "cite": "p16.1",
+   "producer": "BL-MODEL",
+   "occurrence": 16
+  },
+  {
+   "id": "u5-404",
+   "medium": "blender",
+   "role": "carrack coloured lit tube arrow with cone head",
+   "cite": "p16.1",
+   "producer": "BL-MODEL",
+   "occurrence": 16
+  },
+  {
+   "id": "u5-405",
+   "medium": "blender",
+   "role": "galleon coloured lit tube arrow with cone head",
+   "cite": "p16.1",
+   "producer": "BL-MODEL",
+   "occurrence": 16
+  },
+  {
+   "id": "u5-406",
+   "medium": "blender",
+   "role": "runabout coloured lit tube arrow with cone head",
+   "cite": "p16.1",
+   "producer": "BL-MODEL",
+   "occurrence": 16
+  },
+  {
+   "id": "u5-407",
+   "medium": "blender",
+   "role": "speedboat coloured lit tube arrow with cone head",
+   "cite": "p16.1",
+   "producer": "BL-MODEL",
+   "occurrence": 16
+  },
+  {
+   "id": "u5-408",
+   "medium": "blender",
+   "role": "houseboat coloured lit tube arrow with cone head",
+   "cite": "p16.1",
+   "producer": "BL-MODEL",
+   "occurrence": 16
+  },
+  {
+   "id": "u5-409",
+   "medium": "blender",
+   "role": "hovercraft coloured lit tube arrow with cone head",
+   "cite": "p16.1",
+   "producer": "BL-MODEL",
+   "occurrence": 16
+  },
+  {
+   "id": "u5-410",
+   "medium": "blender",
+   "role": "yacht coloured lit tube arrow with cone head",
+   "cite": "p16.1",
+   "producer": "BL-MODEL",
+   "occurrence": 16
+  },
+  {
+   "id": "u5-411",
+   "medium": "blender",
+   "role": "cutter coloured lit tube arrow with cone head",
+   "cite": "p16.1",
+   "producer": "BL-MODEL",
+   "occurrence": 16
+  },
+  {
+   "id": "u5-412",
+   "medium": "motion",
+   "role": "shafts fading into dark toward far origin",
+   "cite": "p16.1",
+   "producer": "MG-EFFECT",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-413",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p16.1",
+   "producer": "BL-LIGHT-CAMERA",
+   "occurrence": 16,
+   "depends": "u5-399"
+  },
+  {
+   "id": "u5-414",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p16.2",
+   "producer": "IMG-GENERATE",
+   "occurrence": 25
+  },
+  {
+   "id": "u5-415",
+   "medium": "motion",
+   "role": "distant glowing far origin",
+   "cite": "p16.2",
+   "producer": "MG-EFFECT",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-416",
+   "medium": "motion",
+   "role": "handwritten balloon they dont start here",
+   "cite": "p16.2",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-417",
+   "medium": "motion",
+   "role": "handwritten balloon their origin is much much farther away",
+   "cite": "p16.2",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-418",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p17.1",
+   "producer": "IMG-GENERATE",
+   "occurrence": 26
+  },
+  {
+   "id": "u5-419",
+   "medium": "blender",
+   "role": "coracle coloured lit tube arrow with cone head",
+   "cite": "p17.1",
+   "producer": "BL-MODEL",
+   "occurrence": 17
+  },
+  {
+   "id": "u5-420",
+   "medium": "blender",
+   "role": "kayak coloured lit tube arrow with cone head",
+   "cite": "p17.1",
+   "producer": "BL-MODEL",
+   "occurrence": 17
+  },
+  {
+   "id": "u5-421",
+   "medium": "blender",
+   "role": "canoe coloured lit tube arrow with cone head",
+   "cite": "p17.1",
+   "producer": "BL-MODEL",
+   "occurrence": 17
+  },
+  {
+   "id": "u5-422",
+   "medium": "blender",
+   "role": "longship coloured lit tube arrow with cone head",
+   "cite": "p17.1",
+   "producer": "BL-MODEL",
+   "occurrence": 17
+  },
+  {
+   "id": "u5-423",
+   "medium": "blender",
+   "role": "trireme coloured lit tube arrow with cone head",
+   "cite": "p17.1",
+   "producer": "BL-MODEL",
+   "occurrence": 17
+  },
+  {
+   "id": "u5-424",
+   "medium": "blender",
+   "role": "carrack coloured lit tube arrow with cone head",
+   "cite": "p17.1",
+   "producer": "BL-MODEL",
+   "occurrence": 17
+  },
+  {
+   "id": "u5-425",
+   "medium": "blender",
+   "role": "galleon coloured lit tube arrow with cone head",
+   "cite": "p17.1",
+   "producer": "BL-MODEL",
+   "occurrence": 17
+  },
+  {
+   "id": "u5-426",
+   "medium": "blender",
+   "role": "runabout coloured lit tube arrow with cone head",
+   "cite": "p17.1",
+   "producer": "BL-MODEL",
+   "occurrence": 17
+  },
+  {
+   "id": "u5-427",
+   "medium": "blender",
+   "role": "speedboat coloured lit tube arrow with cone head",
+   "cite": "p17.1",
+   "producer": "BL-MODEL",
+   "occurrence": 17
+  },
+  {
+   "id": "u5-428",
+   "medium": "blender",
+   "role": "houseboat coloured lit tube arrow with cone head",
+   "cite": "p17.1",
+   "producer": "BL-MODEL",
+   "occurrence": 17
+  },
+  {
+   "id": "u5-429",
+   "medium": "blender",
+   "role": "hovercraft coloured lit tube arrow with cone head",
+   "cite": "p17.1",
+   "producer": "BL-MODEL",
+   "occurrence": 17
+  },
+  {
+   "id": "u5-430",
+   "medium": "blender",
+   "role": "yacht coloured lit tube arrow with cone head",
+   "cite": "p17.1",
+   "producer": "BL-MODEL",
+   "occurrence": 17
+  },
+  {
+   "id": "u5-431",
+   "medium": "blender",
+   "role": "cutter coloured lit tube arrow with cone head",
+   "cite": "p17.1",
+   "producer": "BL-MODEL",
+   "occurrence": 17
+  },
+  {
+   "id": "u5-432",
+   "medium": "motion",
+   "role": "distant glowing far origin",
+   "cite": "p17.1",
+   "producer": "MG-EFFECT",
+   "occurrence": 2
+  },
+  {
+   "id": "u5-433",
+   "medium": "motion",
+   "role": "parallel bundle shafts converging to far origin",
+   "cite": "p17.1",
+   "producer": "MG-ELEMENT",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-434",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p17.1",
+   "producer": "BL-LIGHT-CAMERA",
+   "occurrence": 17,
+   "depends": "u5-419"
+  },
+  {
+   "id": "u5-435",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p17.2",
+   "producer": "IMG-GENERATE",
+   "occurrence": 27
+  },
+  {
+   "id": "u5-436",
+   "medium": "motion",
+   "role": "distant glowing far origin",
+   "cite": "p17.2",
+   "producer": "MG-EFFECT",
+   "occurrence": 3
+  },
+  {
+   "id": "u5-437",
+   "medium": "motion",
+   "role": "handwritten balloon from the side most of each arrow runs together",
+   "cite": "p17.2",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-438",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p18.1",
+   "producer": "IMG-GENERATE",
+   "occurrence": 28
+  },
+  {
+   "id": "u5-439",
+   "medium": "blender",
+   "role": "coracle coloured lit tube arrow with cone head",
+   "cite": "p18.1",
+   "producer": "BL-MODEL",
+   "occurrence": 18
+  },
+  {
+   "id": "u5-440",
+   "medium": "blender",
+   "role": "kayak coloured lit tube arrow with cone head",
+   "cite": "p18.1",
+   "producer": "BL-MODEL",
+   "occurrence": 18
+  },
+  {
+   "id": "u5-441",
+   "medium": "blender",
+   "role": "canoe coloured lit tube arrow with cone head",
+   "cite": "p18.1",
+   "producer": "BL-MODEL",
+   "occurrence": 18
+  },
+  {
+   "id": "u5-442",
+   "medium": "blender",
+   "role": "longship coloured lit tube arrow with cone head",
+   "cite": "p18.1",
+   "producer": "BL-MODEL",
+   "occurrence": 18
+  },
+  {
+   "id": "u5-443",
+   "medium": "blender",
+   "role": "trireme coloured lit tube arrow with cone head",
+   "cite": "p18.1",
+   "producer": "BL-MODEL",
+   "occurrence": 18
+  },
+  {
+   "id": "u5-444",
+   "medium": "blender",
+   "role": "carrack coloured lit tube arrow with cone head",
+   "cite": "p18.1",
+   "producer": "BL-MODEL",
+   "occurrence": 18
+  },
+  {
+   "id": "u5-445",
+   "medium": "blender",
+   "role": "galleon coloured lit tube arrow with cone head",
+   "cite": "p18.1",
+   "producer": "BL-MODEL",
+   "occurrence": 18
+  },
+  {
+   "id": "u5-446",
+   "medium": "blender",
+   "role": "runabout coloured lit tube arrow with cone head",
+   "cite": "p18.1",
+   "producer": "BL-MODEL",
+   "occurrence": 18
+  },
+  {
+   "id": "u5-447",
+   "medium": "blender",
+   "role": "speedboat coloured lit tube arrow with cone head",
+   "cite": "p18.1",
+   "producer": "BL-MODEL",
+   "occurrence": 18
+  },
+  {
+   "id": "u5-448",
+   "medium": "blender",
+   "role": "houseboat coloured lit tube arrow with cone head",
+   "cite": "p18.1",
+   "producer": "BL-MODEL",
+   "occurrence": 18
+  },
+  {
+   "id": "u5-449",
+   "medium": "blender",
+   "role": "hovercraft coloured lit tube arrow with cone head",
+   "cite": "p18.1",
+   "producer": "BL-MODEL",
+   "occurrence": 18
+  },
+  {
+   "id": "u5-450",
+   "medium": "blender",
+   "role": "yacht coloured lit tube arrow with cone head",
+   "cite": "p18.1",
+   "producer": "BL-MODEL",
+   "occurrence": 18
+  },
+  {
+   "id": "u5-451",
+   "medium": "blender",
+   "role": "cutter coloured lit tube arrow with cone head",
+   "cite": "p18.1",
+   "producer": "BL-MODEL",
+   "occurrence": 18
+  },
+  {
+   "id": "u5-452",
+   "medium": "motion",
+   "role": "close side view of thirteen separated tips",
+   "cite": "p18.1",
+   "producer": "MG-ELEMENT",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-453",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p18.1",
+   "producer": "BL-LIGHT-CAMERA",
+   "occurrence": 18,
+   "depends": "u5-439"
+  },
+  {
+   "id": "u5-454",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p18.2",
+   "producer": "IMG-GENERATE",
+   "occurrence": 29
+  },
+  {
+   "id": "u5-455",
+   "medium": "motion",
+   "role": "distant glowing far origin",
+   "cite": "p18.2",
+   "producer": "MG-EFFECT",
+   "occurrence": 4
+  },
+  {
+   "id": "u5-456",
+   "medium": "motion",
+   "role": "handwritten balloon there are two ways to draw these arrows",
+   "cite": "p18.2",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-457",
+   "medium": "motion",
+   "role": "handwritten balloon as straight lines from the distant origin",
+   "cite": "p18.2",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-458",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p19.1",
+   "producer": "IMG-GENERATE",
+   "occurrence": 30
+  },
+  {
+   "id": "u5-459",
+   "medium": "blender",
+   "role": "coracle coloured lit tube arrow with cone head",
+   "cite": "p19.1",
+   "producer": "BL-MODEL",
+   "occurrence": 19
+  },
+  {
+   "id": "u5-460",
+   "medium": "blender",
+   "role": "kayak coloured lit tube arrow with cone head",
+   "cite": "p19.1",
+   "producer": "BL-MODEL",
+   "occurrence": 19
+  },
+  {
+   "id": "u5-461",
+   "medium": "blender",
+   "role": "canoe coloured lit tube arrow with cone head",
+   "cite": "p19.1",
+   "producer": "BL-MODEL",
+   "occurrence": 19
+  },
+  {
+   "id": "u5-462",
+   "medium": "blender",
+   "role": "longship coloured lit tube arrow with cone head",
+   "cite": "p19.1",
+   "producer": "BL-MODEL",
+   "occurrence": 19
+  },
+  {
+   "id": "u5-463",
+   "medium": "blender",
+   "role": "trireme coloured lit tube arrow with cone head",
+   "cite": "p19.1",
+   "producer": "BL-MODEL",
+   "occurrence": 19
+  },
+  {
+   "id": "u5-464",
+   "medium": "blender",
+   "role": "carrack coloured lit tube arrow with cone head",
+   "cite": "p19.1",
+   "producer": "BL-MODEL",
+   "occurrence": 19
+  },
+  {
+   "id": "u5-465",
+   "medium": "blender",
+   "role": "galleon coloured lit tube arrow with cone head",
+   "cite": "p19.1",
+   "producer": "BL-MODEL",
+   "occurrence": 19
+  },
+  {
+   "id": "u5-466",
+   "medium": "blender",
+   "role": "runabout coloured lit tube arrow with cone head",
+   "cite": "p19.1",
+   "producer": "BL-MODEL",
+   "occurrence": 19
+  },
+  {
+   "id": "u5-467",
+   "medium": "blender",
+   "role": "speedboat coloured lit tube arrow with cone head",
+   "cite": "p19.1",
+   "producer": "BL-MODEL",
+   "occurrence": 19
+  },
+  {
+   "id": "u5-468",
+   "medium": "blender",
+   "role": "houseboat coloured lit tube arrow with cone head",
+   "cite": "p19.1",
+   "producer": "BL-MODEL",
+   "occurrence": 19
+  },
+  {
+   "id": "u5-469",
+   "medium": "blender",
+   "role": "hovercraft coloured lit tube arrow with cone head",
+   "cite": "p19.1",
+   "producer": "BL-MODEL",
+   "occurrence": 19
+  },
+  {
+   "id": "u5-470",
+   "medium": "blender",
+   "role": "yacht coloured lit tube arrow with cone head",
+   "cite": "p19.1",
+   "producer": "BL-MODEL",
+   "occurrence": 19
+  },
+  {
+   "id": "u5-471",
+   "medium": "blender",
+   "role": "cutter coloured lit tube arrow with cone head",
+   "cite": "p19.1",
+   "producer": "BL-MODEL",
+   "occurrence": 19
+  },
+  {
+   "id": "u5-472",
+   "medium": "motion",
+   "role": "distant glowing far origin",
+   "cite": "p19.1",
+   "producer": "MG-EFFECT",
+   "occurrence": 5
+  },
+  {
+   "id": "u5-473",
+   "medium": "motion",
+   "role": "single straight bundle of thirteen shafts",
+   "cite": "p19.1",
+   "producer": "MG-ELEMENT",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-474",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p19.1",
+   "producer": "BL-LIGHT-CAMERA",
+   "occurrence": 19,
+   "depends": "u5-459"
+  },
+  {
+   "id": "u5-475",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p19.2",
+   "producer": "IMG-GENERATE",
+   "occurrence": 31
+  },
+  {
+   "id": "u5-476",
+   "medium": "blender",
+   "role": "coracle coloured lit tube arrow with cone head",
+   "cite": "p19.2",
+   "producer": "BL-MODEL",
+   "occurrence": 20
+  },
+  {
+   "id": "u5-477",
+   "medium": "blender",
+   "role": "kayak coloured lit tube arrow with cone head",
+   "cite": "p19.2",
+   "producer": "BL-MODEL",
+   "occurrence": 20
+  },
+  {
+   "id": "u5-478",
+   "medium": "blender",
+   "role": "canoe coloured lit tube arrow with cone head",
+   "cite": "p19.2",
+   "producer": "BL-MODEL",
+   "occurrence": 20
+  },
+  {
+   "id": "u5-479",
+   "medium": "blender",
+   "role": "longship coloured lit tube arrow with cone head",
+   "cite": "p19.2",
+   "producer": "BL-MODEL",
+   "occurrence": 20
+  },
+  {
+   "id": "u5-480",
+   "medium": "blender",
+   "role": "trireme coloured lit tube arrow with cone head",
+   "cite": "p19.2",
+   "producer": "BL-MODEL",
+   "occurrence": 20
+  },
+  {
+   "id": "u5-481",
+   "medium": "blender",
+   "role": "carrack coloured lit tube arrow with cone head",
+   "cite": "p19.2",
+   "producer": "BL-MODEL",
+   "occurrence": 20
+  },
+  {
+   "id": "u5-482",
+   "medium": "blender",
+   "role": "galleon coloured lit tube arrow with cone head",
+   "cite": "p19.2",
+   "producer": "BL-MODEL",
+   "occurrence": 20
+  },
+  {
+   "id": "u5-483",
+   "medium": "blender",
+   "role": "runabout coloured lit tube arrow with cone head",
+   "cite": "p19.2",
+   "producer": "BL-MODEL",
+   "occurrence": 20
+  },
+  {
+   "id": "u5-484",
+   "medium": "blender",
+   "role": "speedboat coloured lit tube arrow with cone head",
+   "cite": "p19.2",
+   "producer": "BL-MODEL",
+   "occurrence": 20
+  },
+  {
+   "id": "u5-485",
+   "medium": "blender",
+   "role": "houseboat coloured lit tube arrow with cone head",
+   "cite": "p19.2",
+   "producer": "BL-MODEL",
+   "occurrence": 20
+  },
+  {
+   "id": "u5-486",
+   "medium": "blender",
+   "role": "hovercraft coloured lit tube arrow with cone head",
+   "cite": "p19.2",
+   "producer": "BL-MODEL",
+   "occurrence": 20
+  },
+  {
+   "id": "u5-487",
+   "medium": "blender",
+   "role": "yacht coloured lit tube arrow with cone head",
+   "cite": "p19.2",
+   "producer": "BL-MODEL",
+   "occurrence": 20
+  },
+  {
+   "id": "u5-488",
+   "medium": "blender",
+   "role": "cutter coloured lit tube arrow with cone head",
+   "cite": "p19.2",
+   "producer": "BL-MODEL",
+   "occurrence": 20
+  },
+  {
+   "id": "u5-489",
+   "medium": "motion",
+   "role": "distant glowing far origin",
+   "cite": "p19.2",
+   "producer": "MG-EFFECT",
+   "occurrence": 6
+  },
+  {
+   "id": "u5-490",
+   "medium": "motion",
+   "role": "ghosted local origin marker splitting off shaft",
+   "cite": "p19.2",
+   "producer": "MG-EFFECT",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-491",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p19.2",
+   "producer": "BL-LIGHT-CAMERA",
+   "occurrence": 20,
+   "depends": "u5-476"
+  },
+  {
+   "id": "u5-492",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p20.1",
+   "producer": "IMG-GENERATE",
+   "occurrence": 32
+  },
+  {
+   "id": "u5-493",
+   "medium": "motion",
+   "role": "local origin marker hub",
+   "cite": "p20.1",
+   "producer": "MG-EFFECT",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-494",
+   "medium": "motion",
+   "role": "handwritten local origin label",
+   "cite": "p20.1",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-495",
+   "medium": "motion",
+   "role": "curved arrow shafts bending into local origin",
+   "cite": "p20.1",
+   "producer": "MG-ELEMENT",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-496",
+   "medium": "motion",
+   "role": "handwritten balloon or curving in toward a local origin",
+   "cite": "p20.1",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-497",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p20.2",
+   "producer": "IMG-GENERATE",
+   "occurrence": 33
+  },
+  {
+   "id": "u5-498",
+   "medium": "blender",
+   "role": "coracle coloured lit tube arrow with cone head",
+   "cite": "p20.2",
+   "producer": "BL-MODEL",
+   "occurrence": 21
+  },
+  {
+   "id": "u5-499",
+   "medium": "blender",
+   "role": "kayak coloured lit tube arrow with cone head",
+   "cite": "p20.2",
+   "producer": "BL-MODEL",
+   "occurrence": 21
+  },
+  {
+   "id": "u5-500",
+   "medium": "blender",
+   "role": "canoe coloured lit tube arrow with cone head",
+   "cite": "p20.2",
+   "producer": "BL-MODEL",
+   "occurrence": 21
+  },
+  {
+   "id": "u5-501",
+   "medium": "blender",
+   "role": "longship coloured lit tube arrow with cone head",
+   "cite": "p20.2",
+   "producer": "BL-MODEL",
+   "occurrence": 21
+  },
+  {
+   "id": "u5-502",
+   "medium": "blender",
+   "role": "trireme coloured lit tube arrow with cone head",
+   "cite": "p20.2",
+   "producer": "BL-MODEL",
+   "occurrence": 21
+  },
+  {
+   "id": "u5-503",
+   "medium": "blender",
+   "role": "carrack coloured lit tube arrow with cone head",
+   "cite": "p20.2",
+   "producer": "BL-MODEL",
+   "occurrence": 21
+  },
+  {
+   "id": "u5-504",
+   "medium": "blender",
+   "role": "galleon coloured lit tube arrow with cone head",
+   "cite": "p20.2",
+   "producer": "BL-MODEL",
+   "occurrence": 21
+  },
+  {
+   "id": "u5-505",
+   "medium": "blender",
+   "role": "runabout coloured lit tube arrow with cone head",
+   "cite": "p20.2",
+   "producer": "BL-MODEL",
+   "occurrence": 21
+  },
+  {
+   "id": "u5-506",
+   "medium": "blender",
+   "role": "speedboat coloured lit tube arrow with cone head",
+   "cite": "p20.2",
+   "producer": "BL-MODEL",
+   "occurrence": 21
+  },
+  {
+   "id": "u5-507",
+   "medium": "blender",
+   "role": "houseboat coloured lit tube arrow with cone head",
+   "cite": "p20.2",
+   "producer": "BL-MODEL",
+   "occurrence": 21
+  },
+  {
+   "id": "u5-508",
+   "medium": "blender",
+   "role": "hovercraft coloured lit tube arrow with cone head",
+   "cite": "p20.2",
+   "producer": "BL-MODEL",
+   "occurrence": 21
+  },
+  {
+   "id": "u5-509",
+   "medium": "blender",
+   "role": "yacht coloured lit tube arrow with cone head",
+   "cite": "p20.2",
+   "producer": "BL-MODEL",
+   "occurrence": 21
+  },
+  {
+   "id": "u5-510",
+   "medium": "blender",
+   "role": "cutter coloured lit tube arrow with cone head",
+   "cite": "p20.2",
+   "producer": "BL-MODEL",
+   "occurrence": 21
+  },
+  {
+   "id": "u5-511",
+   "medium": "motion",
+   "role": "local origin marker hub",
+   "cite": "p20.2",
+   "producer": "MG-EFFECT",
+   "occurrence": 2
+  },
+  {
+   "id": "u5-512",
+   "medium": "motion",
+   "role": "dashed straight shared shaft line behind fan",
+   "cite": "p20.2",
+   "producer": "MG-ELEMENT",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-513",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p20.2",
+   "producer": "BL-LIGHT-CAMERA",
+   "occurrence": 21,
+   "depends": "u5-498"
+  },
+  {
+   "id": "u5-514",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p21.1",
+   "producer": "IMG-GENERATE",
+   "occurrence": 34
+  },
+  {
+   "id": "u5-515",
+   "medium": "motion",
+   "role": "distant glowing far origin",
+   "cite": "p21.1",
+   "producer": "MG-EFFECT",
+   "occurrence": 7
+  },
+  {
+   "id": "u5-516",
+   "medium": "motion",
+   "role": "handwritten balloon we will stay with the straight lines and bring the local view back",
+   "cite": "p21.1",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-517",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p21.2",
+   "producer": "IMG-GENERATE",
+   "occurrence": 35
+  },
+  {
+   "id": "u5-518",
+   "medium": "blender",
+   "role": "coracle coloured lit tube arrow with cone head",
+   "cite": "p21.2",
+   "producer": "BL-MODEL",
+   "occurrence": 22
+  },
+  {
+   "id": "u5-519",
+   "medium": "blender",
+   "role": "kayak coloured lit tube arrow with cone head",
+   "cite": "p21.2",
+   "producer": "BL-MODEL",
+   "occurrence": 22
+  },
+  {
+   "id": "u5-520",
+   "medium": "blender",
+   "role": "canoe coloured lit tube arrow with cone head",
+   "cite": "p21.2",
+   "producer": "BL-MODEL",
+   "occurrence": 22
+  },
+  {
+   "id": "u5-521",
+   "medium": "blender",
+   "role": "longship coloured lit tube arrow with cone head",
+   "cite": "p21.2",
+   "producer": "BL-MODEL",
+   "occurrence": 22
+  },
+  {
+   "id": "u5-522",
+   "medium": "blender",
+   "role": "trireme coloured lit tube arrow with cone head",
+   "cite": "p21.2",
+   "producer": "BL-MODEL",
+   "occurrence": 22
+  },
+  {
+   "id": "u5-523",
+   "medium": "blender",
+   "role": "carrack coloured lit tube arrow with cone head",
+   "cite": "p21.2",
+   "producer": "BL-MODEL",
+   "occurrence": 22
+  },
+  {
+   "id": "u5-524",
+   "medium": "blender",
+   "role": "galleon coloured lit tube arrow with cone head",
+   "cite": "p21.2",
+   "producer": "BL-MODEL",
+   "occurrence": 22
+  },
+  {
+   "id": "u5-525",
+   "medium": "blender",
+   "role": "runabout coloured lit tube arrow with cone head",
+   "cite": "p21.2",
+   "producer": "BL-MODEL",
+   "occurrence": 22
+  },
+  {
+   "id": "u5-526",
+   "medium": "blender",
+   "role": "speedboat coloured lit tube arrow with cone head",
+   "cite": "p21.2",
+   "producer": "BL-MODEL",
+   "occurrence": 22
+  },
+  {
+   "id": "u5-527",
+   "medium": "blender",
+   "role": "houseboat coloured lit tube arrow with cone head",
+   "cite": "p21.2",
+   "producer": "BL-MODEL",
+   "occurrence": 22
+  },
+  {
+   "id": "u5-528",
+   "medium": "blender",
+   "role": "hovercraft coloured lit tube arrow with cone head",
+   "cite": "p21.2",
+   "producer": "BL-MODEL",
+   "occurrence": 22
+  },
+  {
+   "id": "u5-529",
+   "medium": "blender",
+   "role": "yacht coloured lit tube arrow with cone head",
+   "cite": "p21.2",
+   "producer": "BL-MODEL",
+   "occurrence": 22
+  },
+  {
+   "id": "u5-530",
+   "medium": "blender",
+   "role": "cutter coloured lit tube arrow with cone head",
+   "cite": "p21.2",
+   "producer": "BL-MODEL",
+   "occurrence": 22
+  },
+  {
+   "id": "u5-531",
+   "medium": "motion",
+   "role": "distant glowing far origin",
+   "cite": "p21.2",
+   "producer": "MG-EFFECT",
+   "occurrence": 8
+  },
+  {
+   "id": "u5-532",
+   "medium": "motion",
+   "role": "marker sliding back collapsing fan into bundle",
+   "cite": "p21.2",
+   "producer": "MG-EFFECT",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-533",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p21.2",
+   "producer": "BL-LIGHT-CAMERA",
+   "occurrence": 22,
+   "depends": "u5-518"
+  },
+  {
+   "id": "u5-534",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p22.1",
+   "producer": "IMG-GENERATE",
+   "occurrence": 36
+  },
+  {
+   "id": "u5-535",
+   "medium": "blender",
+   "role": "coracle coloured lit tube arrow with cone head",
+   "cite": "p22.1",
+   "producer": "BL-MODEL",
+   "occurrence": 23
+  },
+  {
+   "id": "u5-536",
+   "medium": "motion",
+   "role": "cream coracle word tag at arrow tip",
+   "cite": "p22.1",
+   "producer": "MG-LABEL",
+   "occurrence": 9
+  },
+  {
+   "id": "u5-537",
+   "medium": "blender",
+   "role": "kayak coloured lit tube arrow with cone head",
+   "cite": "p22.1",
+   "producer": "BL-MODEL",
+   "occurrence": 23
+  },
+  {
+   "id": "u5-538",
+   "medium": "motion",
+   "role": "cream kayak word tag at arrow tip",
+   "cite": "p22.1",
+   "producer": "MG-LABEL",
+   "occurrence": 9
+  },
+  {
+   "id": "u5-539",
+   "medium": "blender",
+   "role": "canoe coloured lit tube arrow with cone head",
+   "cite": "p22.1",
+   "producer": "BL-MODEL",
+   "occurrence": 23
+  },
+  {
+   "id": "u5-540",
+   "medium": "motion",
+   "role": "cream canoe word tag at arrow tip",
+   "cite": "p22.1",
+   "producer": "MG-LABEL",
+   "occurrence": 9
+  },
+  {
+   "id": "u5-541",
+   "medium": "blender",
+   "role": "longship coloured lit tube arrow with cone head",
+   "cite": "p22.1",
+   "producer": "BL-MODEL",
+   "occurrence": 23
+  },
+  {
+   "id": "u5-542",
+   "medium": "motion",
+   "role": "cream longship word tag at arrow tip",
+   "cite": "p22.1",
+   "producer": "MG-LABEL",
+   "occurrence": 9
+  },
+  {
+   "id": "u5-543",
+   "medium": "blender",
+   "role": "trireme coloured lit tube arrow with cone head",
+   "cite": "p22.1",
+   "producer": "BL-MODEL",
+   "occurrence": 23
+  },
+  {
+   "id": "u5-544",
+   "medium": "motion",
+   "role": "cream trireme word tag at arrow tip",
+   "cite": "p22.1",
+   "producer": "MG-LABEL",
+   "occurrence": 9
+  },
+  {
+   "id": "u5-545",
+   "medium": "blender",
+   "role": "carrack coloured lit tube arrow with cone head",
+   "cite": "p22.1",
+   "producer": "BL-MODEL",
+   "occurrence": 23
+  },
+  {
+   "id": "u5-546",
+   "medium": "motion",
+   "role": "cream carrack word tag at arrow tip",
+   "cite": "p22.1",
+   "producer": "MG-LABEL",
+   "occurrence": 9
+  },
+  {
+   "id": "u5-547",
+   "medium": "blender",
+   "role": "galleon coloured lit tube arrow with cone head",
+   "cite": "p22.1",
+   "producer": "BL-MODEL",
+   "occurrence": 23
+  },
+  {
+   "id": "u5-548",
+   "medium": "motion",
+   "role": "cream galleon word tag at arrow tip",
+   "cite": "p22.1",
+   "producer": "MG-LABEL",
+   "occurrence": 9
+  },
+  {
+   "id": "u5-549",
+   "medium": "blender",
+   "role": "runabout coloured lit tube arrow with cone head",
+   "cite": "p22.1",
+   "producer": "BL-MODEL",
+   "occurrence": 23
+  },
+  {
+   "id": "u5-550",
+   "medium": "motion",
+   "role": "cream runabout word tag at arrow tip",
+   "cite": "p22.1",
+   "producer": "MG-LABEL",
+   "occurrence": 9
+  },
+  {
+   "id": "u5-551",
+   "medium": "blender",
+   "role": "speedboat coloured lit tube arrow with cone head",
+   "cite": "p22.1",
+   "producer": "BL-MODEL",
+   "occurrence": 23
+  },
+  {
+   "id": "u5-552",
+   "medium": "motion",
+   "role": "cream speedboat word tag at arrow tip",
+   "cite": "p22.1",
+   "producer": "MG-LABEL",
+   "occurrence": 9
+  },
+  {
+   "id": "u5-553",
+   "medium": "blender",
+   "role": "houseboat coloured lit tube arrow with cone head",
+   "cite": "p22.1",
+   "producer": "BL-MODEL",
+   "occurrence": 23
+  },
+  {
+   "id": "u5-554",
+   "medium": "motion",
+   "role": "cream houseboat word tag at arrow tip",
+   "cite": "p22.1",
+   "producer": "MG-LABEL",
+   "occurrence": 9
+  },
+  {
+   "id": "u5-555",
+   "medium": "blender",
+   "role": "hovercraft coloured lit tube arrow with cone head",
+   "cite": "p22.1",
+   "producer": "BL-MODEL",
+   "occurrence": 23
+  },
+  {
+   "id": "u5-556",
+   "medium": "motion",
+   "role": "cream hovercraft word tag at arrow tip",
+   "cite": "p22.1",
+   "producer": "MG-LABEL",
+   "occurrence": 9
+  },
+  {
+   "id": "u5-557",
+   "medium": "blender",
+   "role": "yacht coloured lit tube arrow with cone head",
+   "cite": "p22.1",
+   "producer": "BL-MODEL",
+   "occurrence": 23
+  },
+  {
+   "id": "u5-558",
+   "medium": "motion",
+   "role": "cream yacht word tag at arrow tip",
+   "cite": "p22.1",
+   "producer": "MG-LABEL",
+   "occurrence": 9
+  },
+  {
+   "id": "u5-559",
+   "medium": "blender",
+   "role": "cutter coloured lit tube arrow with cone head",
+   "cite": "p22.1",
+   "producer": "BL-MODEL",
+   "occurrence": 23
+  },
+  {
+   "id": "u5-560",
+   "medium": "motion",
+   "role": "glowing shared origin hub",
+   "cite": "p22.1",
+   "producer": "MG-EFFECT",
+   "occurrence": 7
+  },
+  {
+   "id": "u5-561",
+   "medium": "motion",
+   "role": "handwritten balloon on the tray those tips looked far apart",
+   "cite": "p22.1",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-562",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p22.1",
+   "producer": "BL-LIGHT-CAMERA",
+   "occurrence": 23,
+   "depends": "u5-535"
+  },
+  {
+   "id": "u5-563",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p22.2",
+   "producer": "IMG-GENERATE",
+   "occurrence": 37
+  },
+  {
+   "id": "u5-564",
+   "medium": "blender",
+   "role": "coracle coloured lit tube arrow with cone head",
+   "cite": "p22.2",
+   "producer": "BL-MODEL",
+   "occurrence": 24
+  },
+  {
+   "id": "u5-565",
+   "medium": "blender",
+   "role": "kayak coloured lit tube arrow with cone head",
+   "cite": "p22.2",
+   "producer": "BL-MODEL",
+   "occurrence": 24
+  },
+  {
+   "id": "u5-566",
+   "medium": "blender",
+   "role": "canoe coloured lit tube arrow with cone head",
+   "cite": "p22.2",
+   "producer": "BL-MODEL",
+   "occurrence": 24
+  },
+  {
+   "id": "u5-567",
+   "medium": "blender",
+   "role": "longship coloured lit tube arrow with cone head",
+   "cite": "p22.2",
+   "producer": "BL-MODEL",
+   "occurrence": 24
+  },
+  {
+   "id": "u5-568",
+   "medium": "blender",
+   "role": "trireme coloured lit tube arrow with cone head",
+   "cite": "p22.2",
+   "producer": "BL-MODEL",
+   "occurrence": 24
+  },
+  {
+   "id": "u5-569",
+   "medium": "blender",
+   "role": "carrack coloured lit tube arrow with cone head",
+   "cite": "p22.2",
+   "producer": "BL-MODEL",
+   "occurrence": 24
+  },
+  {
+   "id": "u5-570",
+   "medium": "blender",
+   "role": "galleon coloured lit tube arrow with cone head",
+   "cite": "p22.2",
+   "producer": "BL-MODEL",
+   "occurrence": 24
+  },
+  {
+   "id": "u5-571",
+   "medium": "blender",
+   "role": "runabout coloured lit tube arrow with cone head",
+   "cite": "p22.2",
+   "producer": "BL-MODEL",
+   "occurrence": 24
+  },
+  {
+   "id": "u5-572",
+   "medium": "blender",
+   "role": "speedboat coloured lit tube arrow with cone head",
+   "cite": "p22.2",
+   "producer": "BL-MODEL",
+   "occurrence": 24
+  },
+  {
+   "id": "u5-573",
+   "medium": "blender",
+   "role": "houseboat coloured lit tube arrow with cone head",
+   "cite": "p22.2",
+   "producer": "BL-MODEL",
+   "occurrence": 24
+  },
+  {
+   "id": "u5-574",
+   "medium": "blender",
+   "role": "hovercraft coloured lit tube arrow with cone head",
+   "cite": "p22.2",
+   "producer": "BL-MODEL",
+   "occurrence": 24
+  },
+  {
+   "id": "u5-575",
+   "medium": "blender",
+   "role": "yacht coloured lit tube arrow with cone head",
+   "cite": "p22.2",
+   "producer": "BL-MODEL",
+   "occurrence": 24
+  },
+  {
+   "id": "u5-576",
+   "medium": "blender",
+   "role": "cutter coloured lit tube arrow with cone head",
+   "cite": "p22.2",
+   "producer": "BL-MODEL",
+   "occurrence": 24
+  },
+  {
+   "id": "u5-577",
+   "medium": "image",
+   "role": "first kept print size by history tray photograph",
+   "cite": "p22.2",
+   "producer": "IMG-GENERATE",
+   "occurrence": 6
+  },
+  {
+   "id": "u5-578",
+   "medium": "motion",
+   "role": "tray grid with size and history axes",
+   "cite": "p22.2",
+   "producer": "MG-ELEMENT",
+   "occurrence": 6
+  },
+  {
+   "id": "u5-579",
+   "medium": "motion",
+   "role": "size axis label",
+   "cite": "p22.2",
+   "producer": "MG-LABEL",
+   "occurrence": 6
+  },
+  {
+   "id": "u5-580",
+   "medium": "motion",
+   "role": "history axis labels longer history and more recent designs",
+   "cite": "p22.2",
+   "producer": "MG-LABEL",
+   "occurrence": 6
+  },
+  {
+   "id": "u5-581",
+   "medium": "motion",
+   "role": "faint ghost of first print behind tips",
+   "cite": "p22.2",
+   "producer": "MG-EFFECT",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-582",
+   "medium": "motion",
+   "role": "distant glowing far origin",
+   "cite": "p22.2",
+   "producer": "MG-EFFECT",
+   "occurrence": 9
+  },
+  {
+   "id": "u5-583",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p22.2",
+   "producer": "BL-LIGHT-CAMERA",
+   "occurrence": 24,
+   "depends": "u5-564"
+  },
+  {
+   "id": "u5-584",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p23.1",
+   "producer": "IMG-GENERATE",
+   "occurrence": 38
+  },
+  {
+   "id": "u5-585",
+   "medium": "motion",
+   "role": "distant glowing far origin",
+   "cite": "p23.1",
+   "producer": "MG-EFFECT",
+   "occurrence": 10
+  },
+  {
+   "id": "u5-586",
+   "medium": "motion",
+   "role": "handwritten balloon they have been pointing the same way all along",
+   "cite": "p23.1",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-587",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p23.2",
+   "producer": "IMG-GENERATE",
+   "occurrence": 39
+  },
+  {
+   "id": "u5-588",
+   "medium": "motion",
+   "role": "thick warm white average arrow",
+   "cite": "p23.2",
+   "producer": "MG-ELEMENT",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-589",
+   "medium": "motion",
+   "role": "distant glowing far origin",
+   "cite": "p23.2",
+   "producer": "MG-EFFECT",
+   "occurrence": 11
+  },
+  {
+   "id": "u5-590",
+   "medium": "motion",
+   "role": "handwritten balloon this middle arrow is their average",
+   "cite": "p23.2",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-591",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p24.1",
+   "producer": "IMG-GENERATE",
+   "occurrence": 40
+  },
+  {
+   "id": "u5-592",
+   "medium": "blender",
+   "role": "coracle coloured lit tube arrow with cone head",
+   "cite": "p24.1",
+   "producer": "BL-MODEL",
+   "occurrence": 25
+  },
+  {
+   "id": "u5-593",
+   "medium": "blender",
+   "role": "kayak coloured lit tube arrow with cone head",
+   "cite": "p24.1",
+   "producer": "BL-MODEL",
+   "occurrence": 25
+  },
+  {
+   "id": "u5-594",
+   "medium": "blender",
+   "role": "canoe coloured lit tube arrow with cone head",
+   "cite": "p24.1",
+   "producer": "BL-MODEL",
+   "occurrence": 25
+  },
+  {
+   "id": "u5-595",
+   "medium": "blender",
+   "role": "longship coloured lit tube arrow with cone head",
+   "cite": "p24.1",
+   "producer": "BL-MODEL",
+   "occurrence": 25
+  },
+  {
+   "id": "u5-596",
+   "medium": "blender",
+   "role": "trireme coloured lit tube arrow with cone head",
+   "cite": "p24.1",
+   "producer": "BL-MODEL",
+   "occurrence": 25
+  },
+  {
+   "id": "u5-597",
+   "medium": "blender",
+   "role": "carrack coloured lit tube arrow with cone head",
+   "cite": "p24.1",
+   "producer": "BL-MODEL",
+   "occurrence": 25
+  },
+  {
+   "id": "u5-598",
+   "medium": "blender",
+   "role": "galleon coloured lit tube arrow with cone head",
+   "cite": "p24.1",
+   "producer": "BL-MODEL",
+   "occurrence": 25
+  },
+  {
+   "id": "u5-599",
+   "medium": "blender",
+   "role": "runabout coloured lit tube arrow with cone head",
+   "cite": "p24.1",
+   "producer": "BL-MODEL",
+   "occurrence": 25
+  },
+  {
+   "id": "u5-600",
+   "medium": "blender",
+   "role": "speedboat coloured lit tube arrow with cone head",
+   "cite": "p24.1",
+   "producer": "BL-MODEL",
+   "occurrence": 25
+  },
+  {
+   "id": "u5-601",
+   "medium": "blender",
+   "role": "houseboat coloured lit tube arrow with cone head",
+   "cite": "p24.1",
+   "producer": "BL-MODEL",
+   "occurrence": 25
+  },
+  {
+   "id": "u5-602",
+   "medium": "blender",
+   "role": "hovercraft coloured lit tube arrow with cone head",
+   "cite": "p24.1",
+   "producer": "BL-MODEL",
+   "occurrence": 25
+  },
+  {
+   "id": "u5-603",
+   "medium": "blender",
+   "role": "yacht coloured lit tube arrow with cone head",
+   "cite": "p24.1",
+   "producer": "BL-MODEL",
+   "occurrence": 25
+  },
+  {
+   "id": "u5-604",
+   "medium": "blender",
+   "role": "cutter coloured lit tube arrow with cone head",
+   "cite": "p24.1",
+   "producer": "BL-MODEL",
+   "occurrence": 25
+  },
+  {
+   "id": "u5-605",
+   "medium": "motion",
+   "role": "thick warm white average arrow growing from origin",
+   "cite": "p24.1",
+   "producer": "MG-ELEMENT",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-606",
+   "medium": "motion",
+   "role": "distant glowing far origin",
+   "cite": "p24.1",
+   "producer": "MG-EFFECT",
+   "occurrence": 12
+  },
+  {
+   "id": "u5-607",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p24.1",
+   "producer": "BL-LIGHT-CAMERA",
+   "occurrence": 25,
+   "depends": "u5-592"
+  },
+  {
+   "id": "u5-608",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p24.2",
+   "producer": "IMG-GENERATE",
+   "occurrence": 41
+  },
+  {
+   "id": "u5-609",
+   "medium": "blender",
+   "role": "coracle coloured lit tube arrow with cone head",
+   "cite": "p24.2",
+   "producer": "BL-MODEL",
+   "occurrence": 26
+  },
+  {
+   "id": "u5-610",
+   "medium": "blender",
+   "role": "kayak coloured lit tube arrow with cone head",
+   "cite": "p24.2",
+   "producer": "BL-MODEL",
+   "occurrence": 26
+  },
+  {
+   "id": "u5-611",
+   "medium": "blender",
+   "role": "canoe coloured lit tube arrow with cone head",
+   "cite": "p24.2",
+   "producer": "BL-MODEL",
+   "occurrence": 26
+  },
+  {
+   "id": "u5-612",
+   "medium": "blender",
+   "role": "longship coloured lit tube arrow with cone head",
+   "cite": "p24.2",
+   "producer": "BL-MODEL",
+   "occurrence": 26
+  },
+  {
+   "id": "u5-613",
+   "medium": "blender",
+   "role": "trireme coloured lit tube arrow with cone head",
+   "cite": "p24.2",
+   "producer": "BL-MODEL",
+   "occurrence": 26
+  },
+  {
+   "id": "u5-614",
+   "medium": "blender",
+   "role": "carrack coloured lit tube arrow with cone head",
+   "cite": "p24.2",
+   "producer": "BL-MODEL",
+   "occurrence": 26
+  },
+  {
+   "id": "u5-615",
+   "medium": "blender",
+   "role": "galleon coloured lit tube arrow with cone head",
+   "cite": "p24.2",
+   "producer": "BL-MODEL",
+   "occurrence": 26
+  },
+  {
+   "id": "u5-616",
+   "medium": "blender",
+   "role": "runabout coloured lit tube arrow with cone head",
+   "cite": "p24.2",
+   "producer": "BL-MODEL",
+   "occurrence": 26
+  },
+  {
+   "id": "u5-617",
+   "medium": "blender",
+   "role": "speedboat coloured lit tube arrow with cone head",
+   "cite": "p24.2",
+   "producer": "BL-MODEL",
+   "occurrence": 26
+  },
+  {
+   "id": "u5-618",
+   "medium": "blender",
+   "role": "houseboat coloured lit tube arrow with cone head",
+   "cite": "p24.2",
+   "producer": "BL-MODEL",
+   "occurrence": 26
+  },
+  {
+   "id": "u5-619",
+   "medium": "blender",
+   "role": "hovercraft coloured lit tube arrow with cone head",
+   "cite": "p24.2",
+   "producer": "BL-MODEL",
+   "occurrence": 26
+  },
+  {
+   "id": "u5-620",
+   "medium": "blender",
+   "role": "yacht coloured lit tube arrow with cone head",
+   "cite": "p24.2",
+   "producer": "BL-MODEL",
+   "occurrence": 26
+  },
+  {
+   "id": "u5-621",
+   "medium": "blender",
+   "role": "cutter coloured lit tube arrow with cone head",
+   "cite": "p24.2",
+   "producer": "BL-MODEL",
+   "occurrence": 26
+  },
+  {
+   "id": "u5-622",
+   "medium": "motion",
+   "role": "coracle wire diagram boat streaming across top band",
+   "cite": "p24.2",
+   "producer": "MG-ELEMENT",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-623",
+   "medium": "motion",
+   "role": "kayak wire diagram boat streaming across top band",
+   "cite": "p24.2",
+   "producer": "MG-ELEMENT",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-624",
+   "medium": "motion",
+   "role": "canoe wire diagram boat streaming across top band",
+   "cite": "p24.2",
+   "producer": "MG-ELEMENT",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-625",
+   "medium": "motion",
+   "role": "longship wire diagram boat streaming across top band",
+   "cite": "p24.2",
+   "producer": "MG-ELEMENT",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-626",
+   "medium": "motion",
+   "role": "trireme wire diagram boat streaming across top band",
+   "cite": "p24.2",
+   "producer": "MG-ELEMENT",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-627",
+   "medium": "motion",
+   "role": "carrack wire diagram boat streaming across top band",
+   "cite": "p24.2",
+   "producer": "MG-ELEMENT",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-628",
+   "medium": "motion",
+   "role": "galleon wire diagram boat streaming across top band",
+   "cite": "p24.2",
+   "producer": "MG-ELEMENT",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-629",
+   "medium": "motion",
+   "role": "runabout wire diagram boat streaming across top band",
+   "cite": "p24.2",
+   "producer": "MG-ELEMENT",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-630",
+   "medium": "motion",
+   "role": "speedboat wire diagram boat streaming across top band",
+   "cite": "p24.2",
+   "producer": "MG-ELEMENT",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-631",
+   "medium": "motion",
+   "role": "houseboat wire diagram boat streaming across top band",
+   "cite": "p24.2",
+   "producer": "MG-ELEMENT",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-632",
+   "medium": "motion",
+   "role": "hovercraft wire diagram boat streaming across top band",
+   "cite": "p24.2",
+   "producer": "MG-ELEMENT",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-633",
+   "medium": "motion",
+   "role": "yacht wire diagram boat streaming across top band",
+   "cite": "p24.2",
+   "producer": "MG-ELEMENT",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-634",
+   "medium": "motion",
+   "role": "cutter wire diagram boat streaming across top band",
+   "cite": "p24.2",
+   "producer": "MG-ELEMENT",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-635",
+   "medium": "motion",
+   "role": "thick warm white average arrow",
+   "cite": "p24.2",
+   "producer": "MG-ELEMENT",
+   "occurrence": 2
+  },
+  {
+   "id": "u5-636",
+   "medium": "motion",
+   "role": "distant glowing far origin",
+   "cite": "p24.2",
+   "producer": "MG-EFFECT",
+   "occurrence": 13
+  },
+  {
+   "id": "u5-637",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p24.2",
+   "producer": "BL-LIGHT-CAMERA",
+   "occurrence": 26,
+   "depends": "u5-609"
+  },
+  {
+   "id": "u5-638",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p25.1",
+   "producer": "IMG-GENERATE",
+   "occurrence": 42
+  },
+  {
+   "id": "u5-639",
+   "medium": "blender",
+   "role": "coracle coloured lit tube arrow with cone head",
+   "cite": "p25.1",
+   "producer": "BL-MODEL",
+   "occurrence": 27
+  },
+  {
+   "id": "u5-640",
+   "medium": "motion",
+   "role": "cream coracle word tag at arrow tip",
+   "cite": "p25.1",
+   "producer": "MG-LABEL",
+   "occurrence": 10
+  },
+  {
+   "id": "u5-641",
+   "medium": "blender",
+   "role": "kayak coloured lit tube arrow with cone head",
+   "cite": "p25.1",
+   "producer": "BL-MODEL",
+   "occurrence": 27
+  },
+  {
+   "id": "u5-642",
+   "medium": "motion",
+   "role": "cream kayak word tag at arrow tip",
+   "cite": "p25.1",
+   "producer": "MG-LABEL",
+   "occurrence": 10
+  },
+  {
+   "id": "u5-643",
+   "medium": "blender",
+   "role": "canoe coloured lit tube arrow with cone head",
+   "cite": "p25.1",
+   "producer": "BL-MODEL",
+   "occurrence": 27
+  },
+  {
+   "id": "u5-644",
+   "medium": "motion",
+   "role": "cream canoe word tag at arrow tip",
+   "cite": "p25.1",
+   "producer": "MG-LABEL",
+   "occurrence": 10
+  },
+  {
+   "id": "u5-645",
+   "medium": "blender",
+   "role": "longship coloured lit tube arrow with cone head",
+   "cite": "p25.1",
+   "producer": "BL-MODEL",
+   "occurrence": 27
+  },
+  {
+   "id": "u5-646",
+   "medium": "motion",
+   "role": "cream longship word tag at arrow tip",
+   "cite": "p25.1",
+   "producer": "MG-LABEL",
+   "occurrence": 10
+  },
+  {
+   "id": "u5-647",
+   "medium": "blender",
+   "role": "trireme coloured lit tube arrow with cone head",
+   "cite": "p25.1",
+   "producer": "BL-MODEL",
+   "occurrence": 27
+  },
+  {
+   "id": "u5-648",
+   "medium": "motion",
+   "role": "cream trireme word tag at arrow tip",
+   "cite": "p25.1",
+   "producer": "MG-LABEL",
+   "occurrence": 10
+  },
+  {
+   "id": "u5-649",
+   "medium": "blender",
+   "role": "carrack coloured lit tube arrow with cone head",
+   "cite": "p25.1",
+   "producer": "BL-MODEL",
+   "occurrence": 27
+  },
+  {
+   "id": "u5-650",
+   "medium": "motion",
+   "role": "cream carrack word tag at arrow tip",
+   "cite": "p25.1",
+   "producer": "MG-LABEL",
+   "occurrence": 10
+  },
+  {
+   "id": "u5-651",
+   "medium": "blender",
+   "role": "galleon coloured lit tube arrow with cone head",
+   "cite": "p25.1",
+   "producer": "BL-MODEL",
+   "occurrence": 27
+  },
+  {
+   "id": "u5-652",
+   "medium": "motion",
+   "role": "cream galleon word tag at arrow tip",
+   "cite": "p25.1",
+   "producer": "MG-LABEL",
+   "occurrence": 10
+  },
+  {
+   "id": "u5-653",
+   "medium": "blender",
+   "role": "runabout coloured lit tube arrow with cone head",
+   "cite": "p25.1",
+   "producer": "BL-MODEL",
+   "occurrence": 27
+  },
+  {
+   "id": "u5-654",
+   "medium": "motion",
+   "role": "cream runabout word tag at arrow tip",
+   "cite": "p25.1",
+   "producer": "MG-LABEL",
+   "occurrence": 10
+  },
+  {
+   "id": "u5-655",
+   "medium": "blender",
+   "role": "speedboat coloured lit tube arrow with cone head",
+   "cite": "p25.1",
+   "producer": "BL-MODEL",
+   "occurrence": 27
+  },
+  {
+   "id": "u5-656",
+   "medium": "motion",
+   "role": "cream speedboat word tag at arrow tip",
+   "cite": "p25.1",
+   "producer": "MG-LABEL",
+   "occurrence": 10
+  },
+  {
+   "id": "u5-657",
+   "medium": "blender",
+   "role": "houseboat coloured lit tube arrow with cone head",
+   "cite": "p25.1",
+   "producer": "BL-MODEL",
+   "occurrence": 27
+  },
+  {
+   "id": "u5-658",
+   "medium": "motion",
+   "role": "cream houseboat word tag at arrow tip",
+   "cite": "p25.1",
+   "producer": "MG-LABEL",
+   "occurrence": 10
+  },
+  {
+   "id": "u5-659",
+   "medium": "blender",
+   "role": "hovercraft coloured lit tube arrow with cone head",
+   "cite": "p25.1",
+   "producer": "BL-MODEL",
+   "occurrence": 27
+  },
+  {
+   "id": "u5-660",
+   "medium": "motion",
+   "role": "cream hovercraft word tag at arrow tip",
+   "cite": "p25.1",
+   "producer": "MG-LABEL",
+   "occurrence": 10
+  },
+  {
+   "id": "u5-661",
+   "medium": "blender",
+   "role": "yacht coloured lit tube arrow with cone head",
+   "cite": "p25.1",
+   "producer": "BL-MODEL",
+   "occurrence": 27
+  },
+  {
+   "id": "u5-662",
+   "medium": "motion",
+   "role": "cream yacht word tag at arrow tip",
+   "cite": "p25.1",
+   "producer": "MG-LABEL",
+   "occurrence": 10
+  },
+  {
+   "id": "u5-663",
+   "medium": "blender",
+   "role": "cutter coloured lit tube arrow with cone head",
+   "cite": "p25.1",
+   "producer": "BL-MODEL",
+   "occurrence": 27
+  },
+  {
+   "id": "u5-664",
+   "medium": "motion",
+   "role": "thick warm white average arrow",
+   "cite": "p25.1",
+   "producer": "MG-ELEMENT",
+   "occurrence": 3
+  },
+  {
+   "id": "u5-665",
+   "medium": "motion",
+   "role": "cream boatness word tag",
+   "cite": "p25.1",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-666",
+   "medium": "motion",
+   "role": "handwritten balloon here in concept space it stands for what these boats share",
+   "cite": "p25.1",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-667",
+   "medium": "motion",
+   "role": "handwritten balloon we will call it boatness",
+   "cite": "p25.1",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-668",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p25.1",
+   "producer": "BL-LIGHT-CAMERA",
+   "occurrence": 27,
+   "depends": "u5-639"
+  },
+  {
+   "id": "u5-669",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p25.2",
+   "producer": "IMG-GENERATE",
+   "occurrence": 43
+  },
+  {
+   "id": "u5-670",
+   "medium": "blender",
+   "role": "coracle coloured lit tube arrow with cone head",
+   "cite": "p25.2",
+   "producer": "BL-MODEL",
+   "occurrence": 28
+  },
+  {
+   "id": "u5-671",
+   "medium": "blender",
+   "role": "kayak coloured lit tube arrow with cone head",
+   "cite": "p25.2",
+   "producer": "BL-MODEL",
+   "occurrence": 28
+  },
+  {
+   "id": "u5-672",
+   "medium": "blender",
+   "role": "canoe coloured lit tube arrow with cone head",
+   "cite": "p25.2",
+   "producer": "BL-MODEL",
+   "occurrence": 28
+  },
+  {
+   "id": "u5-673",
+   "medium": "blender",
+   "role": "longship coloured lit tube arrow with cone head",
+   "cite": "p25.2",
+   "producer": "BL-MODEL",
+   "occurrence": 28
+  },
+  {
+   "id": "u5-674",
+   "medium": "blender",
+   "role": "trireme coloured lit tube arrow with cone head",
+   "cite": "p25.2",
+   "producer": "BL-MODEL",
+   "occurrence": 28
+  },
+  {
+   "id": "u5-675",
+   "medium": "blender",
+   "role": "carrack coloured lit tube arrow with cone head",
+   "cite": "p25.2",
+   "producer": "BL-MODEL",
+   "occurrence": 28
+  },
+  {
+   "id": "u5-676",
+   "medium": "blender",
+   "role": "galleon coloured lit tube arrow with cone head",
+   "cite": "p25.2",
+   "producer": "BL-MODEL",
+   "occurrence": 28
+  },
+  {
+   "id": "u5-677",
+   "medium": "blender",
+   "role": "runabout coloured lit tube arrow with cone head",
+   "cite": "p25.2",
+   "producer": "BL-MODEL",
+   "occurrence": 28
+  },
+  {
+   "id": "u5-678",
+   "medium": "blender",
+   "role": "speedboat coloured lit tube arrow with cone head",
+   "cite": "p25.2",
+   "producer": "BL-MODEL",
+   "occurrence": 28
+  },
+  {
+   "id": "u5-679",
+   "medium": "blender",
+   "role": "houseboat coloured lit tube arrow with cone head",
+   "cite": "p25.2",
+   "producer": "BL-MODEL",
+   "occurrence": 28
+  },
+  {
+   "id": "u5-680",
+   "medium": "blender",
+   "role": "hovercraft coloured lit tube arrow with cone head",
+   "cite": "p25.2",
+   "producer": "BL-MODEL",
+   "occurrence": 28
+  },
+  {
+   "id": "u5-681",
+   "medium": "blender",
+   "role": "yacht coloured lit tube arrow with cone head",
+   "cite": "p25.2",
+   "producer": "BL-MODEL",
+   "occurrence": 28
+  },
+  {
+   "id": "u5-682",
+   "medium": "blender",
+   "role": "cutter coloured lit tube arrow with cone head",
+   "cite": "p25.2",
+   "producer": "BL-MODEL",
+   "occurrence": 28
+  },
+  {
+   "id": "u5-683",
+   "medium": "motion",
+   "role": "coracle wire diagram boat streaming across top band",
+   "cite": "p25.2",
+   "producer": "MG-ELEMENT",
+   "occurrence": 2
+  },
+  {
+   "id": "u5-684",
+   "medium": "motion",
+   "role": "kayak wire diagram boat streaming across top band",
+   "cite": "p25.2",
+   "producer": "MG-ELEMENT",
+   "occurrence": 2
+  },
+  {
+   "id": "u5-685",
+   "medium": "motion",
+   "role": "canoe wire diagram boat streaming across top band",
+   "cite": "p25.2",
+   "producer": "MG-ELEMENT",
+   "occurrence": 2
+  },
+  {
+   "id": "u5-686",
+   "medium": "motion",
+   "role": "cream boatness word tag",
+   "cite": "p25.2",
+   "producer": "MG-LABEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u5-687",
+   "medium": "motion",
+   "role": "dashed leader line from boatness tag to average tip",
+   "cite": "p25.2",
+   "producer": "MG-ELEMENT",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-688",
+   "medium": "motion",
+   "role": "distant glowing far origin",
+   "cite": "p25.2",
+   "producer": "MG-EFFECT",
+   "occurrence": 14
+  },
+  {
+   "id": "u5-689",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p25.2",
+   "producer": "BL-LIGHT-CAMERA",
+   "occurrence": 28,
+   "depends": "u5-670"
+  },
+  {
+   "id": "u5-690",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p26.1",
+   "producer": "IMG-GENERATE",
+   "occurrence": 44
+  },
+  {
+   "id": "u5-691",
+   "medium": "motion",
+   "role": "thick warm white average arrow",
+   "cite": "p26.1",
+   "producer": "MG-ELEMENT",
+   "occurrence": 4
+  },
+  {
+   "id": "u5-692",
+   "medium": "motion",
+   "role": "cream boatness word tag",
+   "cite": "p26.1",
+   "producer": "MG-LABEL",
+   "occurrence": 3
+  },
+  {
+   "id": "u5-693",
+   "medium": "motion",
+   "role": "handwritten a made up word note",
+   "cite": "p26.1",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-694",
+   "medium": "motion",
+   "role": "handwritten balloon you wont find it in a typical dictionary",
+   "cite": "p26.1",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-695",
+   "medium": "motion",
+   "role": "handwritten balloon we made it up",
+   "cite": "p26.1",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-696",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p26.2",
+   "producer": "IMG-GENERATE",
+   "occurrence": 45
+  },
+  {
+   "id": "u5-697",
+   "medium": "motion",
+   "role": "kindness darkness boatness ness column labels",
+   "cite": "p26.2",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-698",
+   "medium": "motion",
+   "role": "thick warm white average arrow",
+   "cite": "p26.2",
+   "producer": "MG-ELEMENT",
+   "occurrence": 5
+  },
+  {
+   "id": "u5-699",
+   "medium": "motion",
+   "role": "handwritten balloon ness usually goes on qualities like kindness or darkness",
+   "cite": "p26.2",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-700",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p27.1",
+   "producer": "IMG-GENERATE",
+   "occurrence": 46
+  },
+  {
+   "id": "u5-701",
+   "medium": "blender",
+   "role": "coracle coloured lit tube arrow with cone head",
+   "cite": "p27.1",
+   "producer": "BL-MODEL",
+   "occurrence": 29
+  },
+  {
+   "id": "u5-702",
+   "medium": "blender",
+   "role": "kayak coloured lit tube arrow with cone head",
+   "cite": "p27.1",
+   "producer": "BL-MODEL",
+   "occurrence": 29
+  },
+  {
+   "id": "u5-703",
+   "medium": "blender",
+   "role": "canoe coloured lit tube arrow with cone head",
+   "cite": "p27.1",
+   "producer": "BL-MODEL",
+   "occurrence": 29
+  },
+  {
+   "id": "u5-704",
+   "medium": "blender",
+   "role": "longship coloured lit tube arrow with cone head",
+   "cite": "p27.1",
+   "producer": "BL-MODEL",
+   "occurrence": 29
+  },
+  {
+   "id": "u5-705",
+   "medium": "blender",
+   "role": "trireme coloured lit tube arrow with cone head",
+   "cite": "p27.1",
+   "producer": "BL-MODEL",
+   "occurrence": 29
+  },
+  {
+   "id": "u5-706",
+   "medium": "blender",
+   "role": "carrack coloured lit tube arrow with cone head",
+   "cite": "p27.1",
+   "producer": "BL-MODEL",
+   "occurrence": 29
+  },
+  {
+   "id": "u5-707",
+   "medium": "blender",
+   "role": "galleon coloured lit tube arrow with cone head",
+   "cite": "p27.1",
+   "producer": "BL-MODEL",
+   "occurrence": 29
+  },
+  {
+   "id": "u5-708",
+   "medium": "blender",
+   "role": "runabout coloured lit tube arrow with cone head",
+   "cite": "p27.1",
+   "producer": "BL-MODEL",
+   "occurrence": 29
+  },
+  {
+   "id": "u5-709",
+   "medium": "blender",
+   "role": "speedboat coloured lit tube arrow with cone head",
+   "cite": "p27.1",
+   "producer": "BL-MODEL",
+   "occurrence": 29
+  },
+  {
+   "id": "u5-710",
+   "medium": "blender",
+   "role": "houseboat coloured lit tube arrow with cone head",
+   "cite": "p27.1",
+   "producer": "BL-MODEL",
+   "occurrence": 29
+  },
+  {
+   "id": "u5-711",
+   "medium": "blender",
+   "role": "hovercraft coloured lit tube arrow with cone head",
+   "cite": "p27.1",
+   "producer": "BL-MODEL",
+   "occurrence": 29
+  },
+  {
+   "id": "u5-712",
+   "medium": "blender",
+   "role": "yacht coloured lit tube arrow with cone head",
+   "cite": "p27.1",
+   "producer": "BL-MODEL",
+   "occurrence": 29
+  },
+  {
+   "id": "u5-713",
+   "medium": "blender",
+   "role": "cutter coloured lit tube arrow with cone head",
+   "cite": "p27.1",
+   "producer": "BL-MODEL",
+   "occurrence": 29
+  },
+  {
+   "id": "u5-714",
+   "medium": "motion",
+   "role": "kindness darkness boatness ness column labels",
+   "cite": "p27.1",
+   "producer": "MG-LABEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u5-715",
+   "medium": "motion",
+   "role": "dashed leader line from boatness tag to average tip",
+   "cite": "p27.1",
+   "producer": "MG-ELEMENT",
+   "occurrence": 2
+  },
+  {
+   "id": "u5-716",
+   "medium": "motion",
+   "role": "soft glow on boatness tag",
+   "cite": "p27.1",
+   "producer": "MG-EFFECT",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-717",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p27.1",
+   "producer": "BL-LIGHT-CAMERA",
+   "occurrence": 29,
+   "depends": "u5-701"
+  },
+  {
+   "id": "u5-718",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p27.2",
+   "producer": "IMG-GENERATE",
+   "occurrence": 47
+  },
+  {
+   "id": "u5-719",
+   "medium": "blender",
+   "role": "coracle coloured lit tube arrow with cone head",
+   "cite": "p27.2",
+   "producer": "BL-MODEL",
+   "occurrence": 30
+  },
+  {
+   "id": "u5-720",
+   "medium": "motion",
+   "role": "cream coracle word tag at arrow tip",
+   "cite": "p27.2",
+   "producer": "MG-LABEL",
+   "occurrence": 11
+  },
+  {
+   "id": "u5-721",
+   "medium": "blender",
+   "role": "kayak coloured lit tube arrow with cone head",
+   "cite": "p27.2",
+   "producer": "BL-MODEL",
+   "occurrence": 30
+  },
+  {
+   "id": "u5-722",
+   "medium": "motion",
+   "role": "cream kayak word tag at arrow tip",
+   "cite": "p27.2",
+   "producer": "MG-LABEL",
+   "occurrence": 11
+  },
+  {
+   "id": "u5-723",
+   "medium": "blender",
+   "role": "canoe coloured lit tube arrow with cone head",
+   "cite": "p27.2",
+   "producer": "BL-MODEL",
+   "occurrence": 30
+  },
+  {
+   "id": "u5-724",
+   "medium": "motion",
+   "role": "cream canoe word tag at arrow tip",
+   "cite": "p27.2",
+   "producer": "MG-LABEL",
+   "occurrence": 11
+  },
+  {
+   "id": "u5-725",
+   "medium": "blender",
+   "role": "longship coloured lit tube arrow with cone head",
+   "cite": "p27.2",
+   "producer": "BL-MODEL",
+   "occurrence": 30
+  },
+  {
+   "id": "u5-726",
+   "medium": "motion",
+   "role": "cream longship word tag at arrow tip",
+   "cite": "p27.2",
+   "producer": "MG-LABEL",
+   "occurrence": 11
+  },
+  {
+   "id": "u5-727",
+   "medium": "blender",
+   "role": "trireme coloured lit tube arrow with cone head",
+   "cite": "p27.2",
+   "producer": "BL-MODEL",
+   "occurrence": 30
+  },
+  {
+   "id": "u5-728",
+   "medium": "motion",
+   "role": "cream trireme word tag at arrow tip",
+   "cite": "p27.2",
+   "producer": "MG-LABEL",
+   "occurrence": 11
+  },
+  {
+   "id": "u5-729",
+   "medium": "blender",
+   "role": "carrack coloured lit tube arrow with cone head",
+   "cite": "p27.2",
+   "producer": "BL-MODEL",
+   "occurrence": 30
+  },
+  {
+   "id": "u5-730",
+   "medium": "motion",
+   "role": "cream carrack word tag at arrow tip",
+   "cite": "p27.2",
+   "producer": "MG-LABEL",
+   "occurrence": 11
+  },
+  {
+   "id": "u5-731",
+   "medium": "blender",
+   "role": "galleon coloured lit tube arrow with cone head",
+   "cite": "p27.2",
+   "producer": "BL-MODEL",
+   "occurrence": 30
+  },
+  {
+   "id": "u5-732",
+   "medium": "motion",
+   "role": "cream galleon word tag at arrow tip",
+   "cite": "p27.2",
+   "producer": "MG-LABEL",
+   "occurrence": 11
+  },
+  {
+   "id": "u5-733",
+   "medium": "blender",
+   "role": "runabout coloured lit tube arrow with cone head",
+   "cite": "p27.2",
+   "producer": "BL-MODEL",
+   "occurrence": 30
+  },
+  {
+   "id": "u5-734",
+   "medium": "motion",
+   "role": "cream runabout word tag at arrow tip",
+   "cite": "p27.2",
+   "producer": "MG-LABEL",
+   "occurrence": 11
+  },
+  {
+   "id": "u5-735",
+   "medium": "blender",
+   "role": "speedboat coloured lit tube arrow with cone head",
+   "cite": "p27.2",
+   "producer": "BL-MODEL",
+   "occurrence": 30
+  },
+  {
+   "id": "u5-736",
+   "medium": "motion",
+   "role": "cream speedboat word tag at arrow tip",
+   "cite": "p27.2",
+   "producer": "MG-LABEL",
+   "occurrence": 11
+  },
+  {
+   "id": "u5-737",
+   "medium": "blender",
+   "role": "houseboat coloured lit tube arrow with cone head",
+   "cite": "p27.2",
+   "producer": "BL-MODEL",
+   "occurrence": 30
+  },
+  {
+   "id": "u5-738",
+   "medium": "motion",
+   "role": "cream houseboat word tag at arrow tip",
+   "cite": "p27.2",
+   "producer": "MG-LABEL",
+   "occurrence": 11
+  },
+  {
+   "id": "u5-739",
+   "medium": "blender",
+   "role": "hovercraft coloured lit tube arrow with cone head",
+   "cite": "p27.2",
+   "producer": "BL-MODEL",
+   "occurrence": 30
+  },
+  {
+   "id": "u5-740",
+   "medium": "motion",
+   "role": "cream hovercraft word tag at arrow tip",
+   "cite": "p27.2",
+   "producer": "MG-LABEL",
+   "occurrence": 11
+  },
+  {
+   "id": "u5-741",
+   "medium": "blender",
+   "role": "yacht coloured lit tube arrow with cone head",
+   "cite": "p27.2",
+   "producer": "BL-MODEL",
+   "occurrence": 30
+  },
+  {
+   "id": "u5-742",
+   "medium": "motion",
+   "role": "cream yacht word tag at arrow tip",
+   "cite": "p27.2",
+   "producer": "MG-LABEL",
+   "occurrence": 11
+  },
+  {
+   "id": "u5-743",
+   "medium": "blender",
+   "role": "cutter coloured lit tube arrow with cone head",
+   "cite": "p27.2",
+   "producer": "BL-MODEL",
+   "occurrence": 30
+  },
+  {
+   "id": "u5-744",
+   "medium": "motion",
+   "role": "cream boatness word tag",
+   "cite": "p27.2",
+   "producer": "MG-LABEL",
+   "occurrence": 4
+  },
+  {
+   "id": "u5-745",
+   "medium": "motion",
+   "role": "thick warm white average arrow",
+   "cite": "p27.2",
+   "producer": "MG-ELEMENT",
+   "occurrence": 6
+  },
+  {
+   "id": "u5-746",
+   "medium": "motion",
+   "role": "handwritten balloon still you can guess what it means what makes a boat a boat",
+   "cite": "p27.2",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-747",
+   "medium": "motion",
+   "role": "handwritten balloon hold on to that word we will come back to it",
+   "cite": "p27.2",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-748",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p27.2",
+   "producer": "BL-LIGHT-CAMERA",
+   "occurrence": 30,
+   "depends": "u5-719"
+  },
+  {
+   "id": "u5-749",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p28.1",
+   "producer": "IMG-GENERATE",
+   "occurrence": 48
+  },
+  {
+   "id": "u5-750",
+   "medium": "blender",
+   "role": "coracle coloured lit tube arrow with cone head",
+   "cite": "p28.1",
+   "producer": "BL-MODEL",
+   "occurrence": 31
+  },
+  {
+   "id": "u5-751",
+   "medium": "motion",
+   "role": "cream coracle word tag at arrow tip",
+   "cite": "p28.1",
+   "producer": "MG-LABEL",
+   "occurrence": 12
+  },
+  {
+   "id": "u5-752",
+   "medium": "blender",
+   "role": "kayak coloured lit tube arrow with cone head",
+   "cite": "p28.1",
+   "producer": "BL-MODEL",
+   "occurrence": 31
+  },
+  {
+   "id": "u5-753",
+   "medium": "motion",
+   "role": "cream kayak word tag at arrow tip",
+   "cite": "p28.1",
+   "producer": "MG-LABEL",
+   "occurrence": 12
+  },
+  {
+   "id": "u5-754",
+   "medium": "blender",
+   "role": "canoe coloured lit tube arrow with cone head",
+   "cite": "p28.1",
+   "producer": "BL-MODEL",
+   "occurrence": 31
+  },
+  {
+   "id": "u5-755",
+   "medium": "motion",
+   "role": "cream canoe word tag at arrow tip",
+   "cite": "p28.1",
+   "producer": "MG-LABEL",
+   "occurrence": 12
+  },
+  {
+   "id": "u5-756",
+   "medium": "blender",
+   "role": "longship coloured lit tube arrow with cone head",
+   "cite": "p28.1",
+   "producer": "BL-MODEL",
+   "occurrence": 31
+  },
+  {
+   "id": "u5-757",
+   "medium": "motion",
+   "role": "cream longship word tag at arrow tip",
+   "cite": "p28.1",
+   "producer": "MG-LABEL",
+   "occurrence": 12
+  },
+  {
+   "id": "u5-758",
+   "medium": "blender",
+   "role": "trireme coloured lit tube arrow with cone head",
+   "cite": "p28.1",
+   "producer": "BL-MODEL",
+   "occurrence": 31
+  },
+  {
+   "id": "u5-759",
+   "medium": "motion",
+   "role": "cream trireme word tag at arrow tip",
+   "cite": "p28.1",
+   "producer": "MG-LABEL",
+   "occurrence": 12
+  },
+  {
+   "id": "u5-760",
+   "medium": "blender",
+   "role": "carrack coloured lit tube arrow with cone head",
+   "cite": "p28.1",
+   "producer": "BL-MODEL",
+   "occurrence": 31
+  },
+  {
+   "id": "u5-761",
+   "medium": "motion",
+   "role": "cream carrack word tag at arrow tip",
+   "cite": "p28.1",
+   "producer": "MG-LABEL",
+   "occurrence": 12
+  },
+  {
+   "id": "u5-762",
+   "medium": "blender",
+   "role": "galleon coloured lit tube arrow with cone head",
+   "cite": "p28.1",
+   "producer": "BL-MODEL",
+   "occurrence": 31
+  },
+  {
+   "id": "u5-763",
+   "medium": "motion",
+   "role": "cream galleon word tag at arrow tip",
+   "cite": "p28.1",
+   "producer": "MG-LABEL",
+   "occurrence": 12
+  },
+  {
+   "id": "u5-764",
+   "medium": "blender",
+   "role": "runabout coloured lit tube arrow with cone head",
+   "cite": "p28.1",
+   "producer": "BL-MODEL",
+   "occurrence": 31
+  },
+  {
+   "id": "u5-765",
+   "medium": "motion",
+   "role": "cream runabout word tag at arrow tip",
+   "cite": "p28.1",
+   "producer": "MG-LABEL",
+   "occurrence": 12
+  },
+  {
+   "id": "u5-766",
+   "medium": "blender",
+   "role": "speedboat coloured lit tube arrow with cone head",
+   "cite": "p28.1",
+   "producer": "BL-MODEL",
+   "occurrence": 31
+  },
+  {
+   "id": "u5-767",
+   "medium": "motion",
+   "role": "cream speedboat word tag at arrow tip",
+   "cite": "p28.1",
+   "producer": "MG-LABEL",
+   "occurrence": 12
+  },
+  {
+   "id": "u5-768",
+   "medium": "blender",
+   "role": "houseboat coloured lit tube arrow with cone head",
+   "cite": "p28.1",
+   "producer": "BL-MODEL",
+   "occurrence": 31
+  },
+  {
+   "id": "u5-769",
+   "medium": "motion",
+   "role": "cream houseboat word tag at arrow tip",
+   "cite": "p28.1",
+   "producer": "MG-LABEL",
+   "occurrence": 12
+  },
+  {
+   "id": "u5-770",
+   "medium": "blender",
+   "role": "hovercraft coloured lit tube arrow with cone head",
+   "cite": "p28.1",
+   "producer": "BL-MODEL",
+   "occurrence": 31
+  },
+  {
+   "id": "u5-771",
+   "medium": "motion",
+   "role": "cream hovercraft word tag at arrow tip",
+   "cite": "p28.1",
+   "producer": "MG-LABEL",
+   "occurrence": 12
+  },
+  {
+   "id": "u5-772",
+   "medium": "blender",
+   "role": "yacht coloured lit tube arrow with cone head",
+   "cite": "p28.1",
+   "producer": "BL-MODEL",
+   "occurrence": 31
+  },
+  {
+   "id": "u5-773",
+   "medium": "motion",
+   "role": "cream yacht word tag at arrow tip",
+   "cite": "p28.1",
+   "producer": "MG-LABEL",
+   "occurrence": 12
+  },
+  {
+   "id": "u5-774",
+   "medium": "blender",
+   "role": "cutter coloured lit tube arrow with cone head",
+   "cite": "p28.1",
+   "producer": "BL-MODEL",
+   "occurrence": 31
+  },
+  {
+   "id": "u5-775",
+   "medium": "motion",
+   "role": "cream boatness word tag with steady warm glow",
+   "cite": "p28.1",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-776",
+   "medium": "motion",
+   "role": "single soft pulse ring from boatness tag",
+   "cite": "p28.1",
+   "producer": "MG-EFFECT",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-777",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p28.1",
+   "producer": "BL-LIGHT-CAMERA",
+   "occurrence": 31,
+   "depends": "u5-750"
+  },
+  {
+   "id": "u5-778",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p28.2",
+   "producer": "IMG-GENERATE",
+   "occurrence": 49
+  },
+  {
+   "id": "u5-779",
+   "medium": "motion",
+   "role": "local origin marker hub",
+   "cite": "p28.2",
+   "producer": "MG-EFFECT",
+   "occurrence": 3
+  },
+  {
+   "id": "u5-780",
+   "medium": "motion",
+   "role": "handwritten balloon now look back down that arrow toward the local origin",
+   "cite": "p28.2",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-781",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p29.1",
+   "producer": "IMG-GENERATE",
+   "occurrence": 50
+  },
+  {
+   "id": "u5-782",
+   "medium": "blender",
+   "role": "coracle coloured lit tube arrow with cone head",
+   "cite": "p29.1",
+   "producer": "BL-MODEL",
+   "occurrence": 32
+  },
+  {
+   "id": "u5-783",
+   "medium": "blender",
+   "role": "kayak coloured lit tube arrow with cone head",
+   "cite": "p29.1",
+   "producer": "BL-MODEL",
+   "occurrence": 32
+  },
+  {
+   "id": "u5-784",
+   "medium": "blender",
+   "role": "canoe coloured lit tube arrow with cone head",
+   "cite": "p29.1",
+   "producer": "BL-MODEL",
+   "occurrence": 32
+  },
+  {
+   "id": "u5-785",
+   "medium": "blender",
+   "role": "longship coloured lit tube arrow with cone head",
+   "cite": "p29.1",
+   "producer": "BL-MODEL",
+   "occurrence": 32
+  },
+  {
+   "id": "u5-786",
+   "medium": "blender",
+   "role": "trireme coloured lit tube arrow with cone head",
+   "cite": "p29.1",
+   "producer": "BL-MODEL",
+   "occurrence": 32
+  },
+  {
+   "id": "u5-787",
+   "medium": "blender",
+   "role": "carrack coloured lit tube arrow with cone head",
+   "cite": "p29.1",
+   "producer": "BL-MODEL",
+   "occurrence": 32
+  },
+  {
+   "id": "u5-788",
+   "medium": "blender",
+   "role": "galleon coloured lit tube arrow with cone head",
+   "cite": "p29.1",
+   "producer": "BL-MODEL",
+   "occurrence": 32
+  },
+  {
+   "id": "u5-789",
+   "medium": "blender",
+   "role": "runabout coloured lit tube arrow with cone head",
+   "cite": "p29.1",
+   "producer": "BL-MODEL",
+   "occurrence": 32
+  },
+  {
+   "id": "u5-790",
+   "medium": "blender",
+   "role": "speedboat coloured lit tube arrow with cone head",
+   "cite": "p29.1",
+   "producer": "BL-MODEL",
+   "occurrence": 32
+  },
+  {
+   "id": "u5-791",
+   "medium": "blender",
+   "role": "houseboat coloured lit tube arrow with cone head",
+   "cite": "p29.1",
+   "producer": "BL-MODEL",
+   "occurrence": 32
+  },
+  {
+   "id": "u5-792",
+   "medium": "blender",
+   "role": "hovercraft coloured lit tube arrow with cone head",
+   "cite": "p29.1",
+   "producer": "BL-MODEL",
+   "occurrence": 32
+  },
+  {
+   "id": "u5-793",
+   "medium": "blender",
+   "role": "yacht coloured lit tube arrow with cone head",
+   "cite": "p29.1",
+   "producer": "BL-MODEL",
+   "occurrence": 32
+  },
+  {
+   "id": "u5-794",
+   "medium": "blender",
+   "role": "cutter coloured lit tube arrow with cone head",
+   "cite": "p29.1",
+   "producer": "BL-MODEL",
+   "occurrence": 32
+  },
+  {
+   "id": "u5-795",
+   "medium": "motion",
+   "role": "ghosted local origin marker",
+   "cite": "p29.1",
+   "producer": "MG-EFFECT",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-796",
+   "medium": "motion",
+   "role": "long average shaft receding to marker",
+   "cite": "p29.1",
+   "producer": "MG-ELEMENT",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-797",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p29.1",
+   "producer": "BL-LIGHT-CAMERA",
+   "occurrence": 32,
+   "depends": "u5-782"
+  },
+  {
+   "id": "u5-798",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p29.2",
+   "producer": "IMG-GENERATE",
+   "occurrence": 51
+  },
+  {
+   "id": "u5-799",
+   "medium": "blender",
+   "role": "coracle coloured lit tube arrow with cone head",
+   "cite": "p29.2",
+   "producer": "BL-MODEL",
+   "occurrence": 33
+  },
+  {
+   "id": "u5-800",
+   "medium": "motion",
+   "role": "cream coracle word tag at arrow tip",
+   "cite": "p29.2",
+   "producer": "MG-LABEL",
+   "occurrence": 13
+  },
+  {
+   "id": "u5-801",
+   "medium": "blender",
+   "role": "kayak coloured lit tube arrow with cone head",
+   "cite": "p29.2",
+   "producer": "BL-MODEL",
+   "occurrence": 33
+  },
+  {
+   "id": "u5-802",
+   "medium": "motion",
+   "role": "cream kayak word tag at arrow tip",
+   "cite": "p29.2",
+   "producer": "MG-LABEL",
+   "occurrence": 13
+  },
+  {
+   "id": "u5-803",
+   "medium": "blender",
+   "role": "canoe coloured lit tube arrow with cone head",
+   "cite": "p29.2",
+   "producer": "BL-MODEL",
+   "occurrence": 33
+  },
+  {
+   "id": "u5-804",
+   "medium": "motion",
+   "role": "cream canoe word tag at arrow tip",
+   "cite": "p29.2",
+   "producer": "MG-LABEL",
+   "occurrence": 13
+  },
+  {
+   "id": "u5-805",
+   "medium": "blender",
+   "role": "longship coloured lit tube arrow with cone head",
+   "cite": "p29.2",
+   "producer": "BL-MODEL",
+   "occurrence": 33
+  },
+  {
+   "id": "u5-806",
+   "medium": "motion",
+   "role": "cream longship word tag at arrow tip",
+   "cite": "p29.2",
+   "producer": "MG-LABEL",
+   "occurrence": 13
+  },
+  {
+   "id": "u5-807",
+   "medium": "blender",
+   "role": "trireme coloured lit tube arrow with cone head",
+   "cite": "p29.2",
+   "producer": "BL-MODEL",
+   "occurrence": 33
+  },
+  {
+   "id": "u5-808",
+   "medium": "motion",
+   "role": "cream trireme word tag at arrow tip",
+   "cite": "p29.2",
+   "producer": "MG-LABEL",
+   "occurrence": 13
+  },
+  {
+   "id": "u5-809",
+   "medium": "blender",
+   "role": "carrack coloured lit tube arrow with cone head",
+   "cite": "p29.2",
+   "producer": "BL-MODEL",
+   "occurrence": 33
+  },
+  {
+   "id": "u5-810",
+   "medium": "motion",
+   "role": "cream carrack word tag at arrow tip",
+   "cite": "p29.2",
+   "producer": "MG-LABEL",
+   "occurrence": 13
+  },
+  {
+   "id": "u5-811",
+   "medium": "blender",
+   "role": "galleon coloured lit tube arrow with cone head",
+   "cite": "p29.2",
+   "producer": "BL-MODEL",
+   "occurrence": 33
+  },
+  {
+   "id": "u5-812",
+   "medium": "motion",
+   "role": "cream galleon word tag at arrow tip",
+   "cite": "p29.2",
+   "producer": "MG-LABEL",
+   "occurrence": 13
+  },
+  {
+   "id": "u5-813",
+   "medium": "blender",
+   "role": "runabout coloured lit tube arrow with cone head",
+   "cite": "p29.2",
+   "producer": "BL-MODEL",
+   "occurrence": 33
+  },
+  {
+   "id": "u5-814",
+   "medium": "motion",
+   "role": "cream runabout word tag at arrow tip",
+   "cite": "p29.2",
+   "producer": "MG-LABEL",
+   "occurrence": 13
+  },
+  {
+   "id": "u5-815",
+   "medium": "blender",
+   "role": "speedboat coloured lit tube arrow with cone head",
+   "cite": "p29.2",
+   "producer": "BL-MODEL",
+   "occurrence": 33
+  },
+  {
+   "id": "u5-816",
+   "medium": "motion",
+   "role": "cream speedboat word tag at arrow tip",
+   "cite": "p29.2",
+   "producer": "MG-LABEL",
+   "occurrence": 13
+  },
+  {
+   "id": "u5-817",
+   "medium": "blender",
+   "role": "houseboat coloured lit tube arrow with cone head",
+   "cite": "p29.2",
+   "producer": "BL-MODEL",
+   "occurrence": 33
+  },
+  {
+   "id": "u5-818",
+   "medium": "motion",
+   "role": "cream houseboat word tag at arrow tip",
+   "cite": "p29.2",
+   "producer": "MG-LABEL",
+   "occurrence": 13
+  },
+  {
+   "id": "u5-819",
+   "medium": "blender",
+   "role": "hovercraft coloured lit tube arrow with cone head",
+   "cite": "p29.2",
+   "producer": "BL-MODEL",
+   "occurrence": 33
+  },
+  {
+   "id": "u5-820",
+   "medium": "motion",
+   "role": "cream hovercraft word tag at arrow tip",
+   "cite": "p29.2",
+   "producer": "MG-LABEL",
+   "occurrence": 13
+  },
+  {
+   "id": "u5-821",
+   "medium": "blender",
+   "role": "yacht coloured lit tube arrow with cone head",
+   "cite": "p29.2",
+   "producer": "BL-MODEL",
+   "occurrence": 33
+  },
+  {
+   "id": "u5-822",
+   "medium": "motion",
+   "role": "cream yacht word tag at arrow tip",
+   "cite": "p29.2",
+   "producer": "MG-LABEL",
+   "occurrence": 13
+  },
+  {
+   "id": "u5-823",
+   "medium": "blender",
+   "role": "cutter coloured lit tube arrow with cone head",
+   "cite": "p29.2",
+   "producer": "BL-MODEL",
+   "occurrence": 33
+  },
+  {
+   "id": "u5-824",
+   "medium": "motion",
+   "role": "glowing shared origin hub",
+   "cite": "p29.2",
+   "producer": "MG-EFFECT",
+   "occurrence": 8
+  },
+  {
+   "id": "u5-825",
+   "medium": "motion",
+   "role": "handwritten balloon as the shafts line up the pattern from our second photograph comes back into view",
+   "cite": "p29.2",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-826",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p29.2",
+   "producer": "BL-LIGHT-CAMERA",
+   "occurrence": 33,
+   "depends": "u5-799"
+  },
+  {
+   "id": "u5-827",
+   "medium": "image",
+   "role": "dark void background",
+   "cite": "p30.1",
+   "producer": "IMG-GENERATE",
+   "occurrence": 52
+  },
+  {
+   "id": "u5-828",
+   "medium": "blender",
+   "role": "coracle coloured lit tube arrow with cone head",
+   "cite": "p30.1",
+   "producer": "BL-MODEL",
+   "occurrence": 34
+  },
+  {
+   "id": "u5-829",
+   "medium": "motion",
+   "role": "cream coracle word tag at arrow tip",
+   "cite": "p30.1",
+   "producer": "MG-LABEL",
+   "occurrence": 14
+  },
+  {
+   "id": "u5-830",
+   "medium": "blender",
+   "role": "kayak coloured lit tube arrow with cone head",
+   "cite": "p30.1",
+   "producer": "BL-MODEL",
+   "occurrence": 34
+  },
+  {
+   "id": "u5-831",
+   "medium": "motion",
+   "role": "cream kayak word tag at arrow tip",
+   "cite": "p30.1",
+   "producer": "MG-LABEL",
+   "occurrence": 14
+  },
+  {
+   "id": "u5-832",
+   "medium": "blender",
+   "role": "canoe coloured lit tube arrow with cone head",
+   "cite": "p30.1",
+   "producer": "BL-MODEL",
+   "occurrence": 34
+  },
+  {
+   "id": "u5-833",
+   "medium": "motion",
+   "role": "cream canoe word tag at arrow tip",
+   "cite": "p30.1",
+   "producer": "MG-LABEL",
+   "occurrence": 14
+  },
+  {
+   "id": "u5-834",
+   "medium": "blender",
+   "role": "longship coloured lit tube arrow with cone head",
+   "cite": "p30.1",
+   "producer": "BL-MODEL",
+   "occurrence": 34
+  },
+  {
+   "id": "u5-835",
+   "medium": "motion",
+   "role": "cream longship word tag at arrow tip",
+   "cite": "p30.1",
+   "producer": "MG-LABEL",
+   "occurrence": 14
+  },
+  {
+   "id": "u5-836",
+   "medium": "blender",
+   "role": "trireme coloured lit tube arrow with cone head",
+   "cite": "p30.1",
+   "producer": "BL-MODEL",
+   "occurrence": 34
+  },
+  {
+   "id": "u5-837",
+   "medium": "motion",
+   "role": "cream trireme word tag at arrow tip",
+   "cite": "p30.1",
+   "producer": "MG-LABEL",
+   "occurrence": 14
+  },
+  {
+   "id": "u5-838",
+   "medium": "blender",
+   "role": "carrack coloured lit tube arrow with cone head",
+   "cite": "p30.1",
+   "producer": "BL-MODEL",
+   "occurrence": 34
+  },
+  {
+   "id": "u5-839",
+   "medium": "motion",
+   "role": "cream carrack word tag at arrow tip",
+   "cite": "p30.1",
+   "producer": "MG-LABEL",
+   "occurrence": 14
+  },
+  {
+   "id": "u5-840",
+   "medium": "blender",
+   "role": "galleon coloured lit tube arrow with cone head",
+   "cite": "p30.1",
+   "producer": "BL-MODEL",
+   "occurrence": 34
+  },
+  {
+   "id": "u5-841",
+   "medium": "motion",
+   "role": "cream galleon word tag at arrow tip",
+   "cite": "p30.1",
+   "producer": "MG-LABEL",
+   "occurrence": 14
+  },
+  {
+   "id": "u5-842",
+   "medium": "blender",
+   "role": "runabout coloured lit tube arrow with cone head",
+   "cite": "p30.1",
+   "producer": "BL-MODEL",
+   "occurrence": 34
+  },
+  {
+   "id": "u5-843",
+   "medium": "motion",
+   "role": "cream runabout word tag at arrow tip",
+   "cite": "p30.1",
+   "producer": "MG-LABEL",
+   "occurrence": 14
+  },
+  {
+   "id": "u5-844",
+   "medium": "blender",
+   "role": "speedboat coloured lit tube arrow with cone head",
+   "cite": "p30.1",
+   "producer": "BL-MODEL",
+   "occurrence": 34
+  },
+  {
+   "id": "u5-845",
+   "medium": "motion",
+   "role": "cream speedboat word tag at arrow tip",
+   "cite": "p30.1",
+   "producer": "MG-LABEL",
+   "occurrence": 14
+  },
+  {
+   "id": "u5-846",
+   "medium": "blender",
+   "role": "houseboat coloured lit tube arrow with cone head",
+   "cite": "p30.1",
+   "producer": "BL-MODEL",
+   "occurrence": 34
+  },
+  {
+   "id": "u5-847",
+   "medium": "motion",
+   "role": "cream houseboat word tag at arrow tip",
+   "cite": "p30.1",
+   "producer": "MG-LABEL",
+   "occurrence": 14
+  },
+  {
+   "id": "u5-848",
+   "medium": "blender",
+   "role": "hovercraft coloured lit tube arrow with cone head",
+   "cite": "p30.1",
+   "producer": "BL-MODEL",
+   "occurrence": 34
+  },
+  {
+   "id": "u5-849",
+   "medium": "motion",
+   "role": "cream hovercraft word tag at arrow tip",
+   "cite": "p30.1",
+   "producer": "MG-LABEL",
+   "occurrence": 14
+  },
+  {
+   "id": "u5-850",
+   "medium": "blender",
+   "role": "yacht coloured lit tube arrow with cone head",
+   "cite": "p30.1",
+   "producer": "BL-MODEL",
+   "occurrence": 34
+  },
+  {
+   "id": "u5-851",
+   "medium": "motion",
+   "role": "cream yacht word tag at arrow tip",
+   "cite": "p30.1",
+   "producer": "MG-LABEL",
+   "occurrence": 14
+  },
+  {
+   "id": "u5-852",
+   "medium": "blender",
+   "role": "cutter coloured lit tube arrow with cone head",
+   "cite": "p30.1",
+   "producer": "BL-MODEL",
+   "occurrence": 34
+  },
+  {
+   "id": "u5-853",
+   "medium": "image",
+   "role": "second kept print speed pattern photograph",
+   "cite": "p30.1",
+   "producer": "IMG-GENERATE",
+   "occurrence": 2
+  },
+  {
+   "id": "u5-854",
+   "medium": "motion",
+   "role": "ghost of second print fading under fan",
+   "cite": "p30.1",
+   "producer": "MG-EFFECT",
+   "occurrence": 1
+  },
+  {
+   "id": "u5-855",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p30.1",
+   "producer": "BL-LIGHT-CAMERA",
+   "occurrence": 34,
+   "depends": "u5-828"
+  },
+  {
+   "id": "u5-856",
+   "medium": "audio",
+   "role": "continuous music track under unit narration",
+   "cite": "cue:B049",
+   "producer": "AUD-MUSIC-FIND",
+   "occurrence": 1
+  }
+ ]
+}
