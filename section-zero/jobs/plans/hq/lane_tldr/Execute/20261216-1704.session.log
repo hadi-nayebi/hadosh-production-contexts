@@ -1,0 +1,12 @@
+session_id: execute-1704-dfdeea1dc52b
+RUN sync.py from lane-execute-1643 tree exit 0 head 8c3a1515df0b5c4aa71a4ee773f1be5c843cfbb3 fetch 48 sync-set five present
+DECIDE fresh types OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 (body v10/v9, follow fresh); lanes.noema.yaml Execute=builder; previous Execute 1655 TLDR+resp at head
+RUN lane_wake.py --lane Execute --worker Execute-1704 --side noema --claim exit 6 CLAIM-COMMIT STALE ASSET-PLAN-U4-noema-R9 stale context/jobcommit.py, instance not burned
+DECIDE fetch fresh context/jobcommit.py+context/gitq.py from remote tree, plans_root present, re-pick same wake
+RUN lane_wake.py --lane Execute --worker Execute-1704 --side noema --claim exit 0 CLAIMED ASSET-PLAN-U4-noema-R9 kill_at 2026-12-16T22:48:34+00:00, ledger refusals R13/R11/R14/R20/R5/R12, PDF-LEGIBILITY missing PDFs, ASSET-ADOPT not graduated
+RUN fetch unit-04 PDF blob 706cbec7 sha256 f9f8d28dd1d788b0 matches pin; registry/transcript pins match; rendered p1-p12, walked P1-P18 own walk, ravi R9 plan not opened
+RUN plan_check.py verbatim exit 3 MG-RIG depends missing; added depends to 9 MG-RIG rows; rerun exit 3 sole refusal SZ_GIT_ROOT unset claimed_head unverifiable
+BLOCKED plan_check claimed_head git binding unprovable pre-commit on API-sync VM (known, routed in actions); asset_checks note exit 0
+RUN jobs.py seal ASSET-PLAN-U4-noema-R9 exit 0 SUBMITTED own 3.0 min
+SKIP no side:ravi instance touched, no resp pre-written, no team/HQ post, no voice note (worker layer)
+RUN OPS-LANE-TLDR v11 deliverable checks verbatim report_file=plans/hq/lane_tldr/Execute/20261216-1704.md lane=Execute (see TLDR checks line)
