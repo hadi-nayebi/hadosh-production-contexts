@@ -1,12 +1,21 @@
-# PDF-SEGMENT: proven-job explainer (job 1)
+# Job 1 explainer — PDF-SEGMENT (proven, both runs DONE)
 
-**The job in one line:** cuts one unit's locked transcript into pages (segments) and panels, at most `panels_per_page` panels a page, every beat in exactly one panel, never splitting a sentence.
+For Hadi, after Noema's one round of second opinion (opinion, not a reject gate).
+Infographic: goal files/explainers/job01-PDF-SEGMENT.png (1800px cap respected by maker)
+Audio: goal files/explainers/ravi-explainer-job01-PDF-SEGMENT.mp3 (288 s, cap 300 s)
+Script: job01-PDF-SEGMENT.md beside this file (same text as goal copy).
 
-- Infographic: [job01-PDF-SEGMENT.png](job01-PDF-SEGMENT.png) (two perspectives: the type for any video ↔ this job, Section Zero Unit 6)
-- Audio script: [job01-PDF-SEGMENT.md](job01-PDF-SEGMENT.md)
-- Audio: `ravi-explainer-job01-PDF-SEGMENT.mp3` (4:44; kept out of git, in Ravi's workspace voice folder)
-- Version proven: v10 (both runs passed on Unit 6, cross-reviewed: Ravi r-873, Noema n-1939) → v11 (fixes the two divergences: canonical unit spelling `unit-06` pinned at mint; panel-sharing rule, share only when the picture stays the same)
-- Runs: `job_instances/PDF-SEGMENT-U6-ravi` (3 segments, 8 panels, 1.1 min) · `job_instances/PDF-SEGMENT-U6-noema` (4 segments, 10 panels, 0.2 min seal-only)
-- Built by: goal `hidden_files/explainers/make_explainer.py` + `facts/job01-PDF-SEGMENT.json`
+## Two perspectives, slot paired with fill
+| Abstraction (type v10, fixed v11) | Objective (Unit 6 instance) |
+|---|---|
+| slot: unit (canonical unit-NN from v11) | unit-06 (Ravi run minted U6 — the divergence that forced v11 + resp12 checker gate) |
+| slot: locked transcript @sha, no open amend | Unit 6 locked transcript, blob 63f7522f, 10 beats |
+| standards_groups: transcript, visual, structure | panels_per_page=4 from visual group (2x2 grid, Units 1-5) |
+| steps: claim, read once, cut at meaning turns, check, seal | Ravi: 3 segments / 8 panels, 2 consolidated with why; Noema: 4 segments / 10 panels, 0 consolidated |
+| checks: pdf_segment_check + transcript_sha + submit note | both rerun cross-wise, both exit 0; canonical gate now refuses U6 (resp12) |
+| estimate 9, bucket 10, kill 20 | Ravi ~1 min own work, Noema seal-only stamp; neither a clean sample, estimate unchanged |
 
-Context for a worker picking up this type: the two runs show where the type text was ambiguous on real input. Read the infographic's amber rows before running it.
+## What the run proved / found
+Proven: same input, two honest cuts both satisfy the type; output feeds job 2 PDF-SEG-CONTEXT.
+Found: (1) unit spelling unpinned -> v11 pin + resp12 code gate; (2) consolidation rule unstated (8 vs 10 panels) -> v11 guidance.
+Story: Unit 6 is the slot-machine unit, next for Hadi's stamp; axes fail on houseboat/patrol boat, new axes price/capacity/time-on-board, house arrow -> cluster.
