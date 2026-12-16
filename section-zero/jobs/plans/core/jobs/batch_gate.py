@@ -188,6 +188,41 @@ def _lc(text):
     m = re.search(r"(?m)^lifecycle: ([A-Z_]+)\s*$", fm)
     a = re.search(r"(?m)^attempts: (\d+)\s*$", fm)
     return (m.group(1) if m else None), (int(a.group(1)) if a else 0)
+def _restore_ok(old, new, nlc):
+    """queueR267 clobber restore: stale-base batch overwrote a landed
+    SUBMITTED/DONE instance with its CLAIMED copy and kill-scan killed it
+    (ASSEMBLE U14 noema R3 DONE + PANEL U13S3P6 SUBMITTED -> KILLED in the
+    Execute-1134 commit). KILLED->SUBMITTED/DONE is allowed only as a
+    restore of that landed file: same claimed_by, every old history entry
+    except the kill present in the new history, and the new history proves
+    the seal (and, for DONE, the stamp) before the kill timestamp."""
+    def hist(text):
+        if not text or not text.startswith("---"): return []
+        fm = text.split("---", 2)[1] if text.count("---") >= 2 else ""
+        m = re.search(r"(?m)^history:\s*$", fm)
+        if not m: return []
+        out = []
+        for line in fm[m.end():].splitlines():
+            if line.startswith("- "): out.append(line[2:].strip())
+            elif line.strip() and not line.startswith((" ", "\t")): break
+        return out
+    def field(text, name):
+        fm = text.split("---", 2)[1] if text and text.count("---") >= 2 else ""
+        m = re.search(r"(?m)^" + name + r":\s*(\S+)\s*$", fm)
+        return m.group(1) if m else None
+    oh, nh = hist(old), hist(new)
+    kills = [e for e in oh if "->KILLED" in e]
+    if not kills or not nh: return False
+    kill_at = kills[-1].split()[0]
+    if any(e not in nh for e in oh if "->KILLED" not in e): return False
+    cb_old, cb_new = field(old, "claimed_by"), field(new, "claimed_by")
+    if not cb_old or cb_old != cb_new: return False
+    def before(needle):
+        return any(needle in e and e.split()[0] < kill_at for e in nh)
+    if not before("->SUBMITTED"): return False
+    if nlc == "DONE" and not (before("->DONE") and field(new, "reviewed_at")): return False
+    return True
+
 def lifecycle_errs(paths, existing, contents, existing_contents=None):
     errs = []
     for p in paths:
@@ -202,6 +237,9 @@ def lifecycle_errs(paths, existing, contents, existing_contents=None):
         if nat < oat:
             errs.append(f"instance attempts regress {oat}->{nat}: {p}")
         if olc == nlc: continue
+        if olc == "KILLED" and nlc in ("SUBMITTED", "DONE"):
+            if _restore_ok(old, (contents or {}).get(p) or "", nlc): continue
+            errs.append(f"lifecycle KILLED->{nlc} not a proven clobber restore (history/claimed_by/seal-before-kill): {p}"); continue
         if olc in LC_REACTIVATE and nlc == "CLAIMABLE":
             if nat <= oat:
                 errs.append(f"reactivate {olc}->CLAIMABLE without attempts increment ({oat}->{nat}): {p}")
@@ -588,7 +626,16 @@ def selftest():
     assert validate([inst], {inst}, {inst: HIST("CLAIMED", [m1, ready, "2026-12-16T16:10:00+00:00 CLAIMABLE->CLAIMED lane"])}, {inst: landed}) == []; ok += 1  # append ok
     assert validate([inst], set(), {inst: HIST("CLAIMABLE", [m2, ready])}) == []; ok += 1             # first mint ok
     assert validate([inst], {inst}, {inst: HIST("HELD", [m1, ready, "2026-12-16T16:12:00+00:00 CLAIMABLE->HELD waiting x"])}, {inst: landed}) == []; ok += 1  # held append ok
-    print(f"batch_gate selftest {ok}/87 PASS"); return 0
+    # queueR267 clobber-restore plants (R3 DONE + P6 SUBMITTED -> KILLED)
+    def RHIST(lc, entries, extra=""): return "---\nlifecycle: " + lc + "\nattempts: 0\nclaimed_by: Forward-1112\n" + extra + "history:\n" + "".join("- " + e + "\n" for e in entries) + "---\n"
+    base = [m1, ready, "2026-12-16T16:15:07+00:00 CLAIMABLE->CLAIMED by Forward-1112"]
+    killed = RHIST("KILLED", base + ["2026-12-16T16:36:03+00:00 CLAIMED->KILLED passed kill_at"])
+    sealed = base + ["2026-12-16T16:16:38+00:00 RUNNING->SUBMITTED output x"]
+    assert validate([inst], {inst}, {inst: RHIST("SUBMITTED", sealed)}, {inst: killed}) == []; ok += 1  # restore SUBMITTED ok
+    assert validate([inst], {inst}, {inst: RHIST("DONE", sealed + ["2026-12-16T16:25:24+00:00 IN_REVIEW->DONE"], "reviewed_at: '2026-12-16T16:25:24+00:00'\n")}, {inst: killed}) == []; ok += 1  # restore DONE ok
+    assert validate([inst], {inst}, {inst: RHIST("DONE", sealed)}, {inst: killed}); ok += 1             # DONE without stamp history refused
+    assert validate([inst], {inst}, {inst: RHIST("SUBMITTED", base + ["2026-12-16T16:40:00+00:00 RUNNING->SUBMITTED output x"])}, {inst: killed}); ok += 1  # seal after kill refused
+    print(f"batch_gate selftest {ok}/91 PASS"); return 0
 
 def main(argv):
     if "--selftest" in argv: return selftest()
