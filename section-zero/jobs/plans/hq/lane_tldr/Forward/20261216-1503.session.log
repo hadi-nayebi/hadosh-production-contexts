@@ -1,0 +1,7 @@
+session_id: fwd1503-af83609d41e7
+RUN sync.py (fresh head da50f7be1a64, fetch 88 allow-large catch-up-1503-head-moved-since-1445, five sync-set files present) exit 0
+RUN head OPS-LANE-TLDR.md / OPS-LANE-RESPOND.md / lanes.noema.yaml (v11/v10, Forward builder max_claimed 1) exit 0
+RUN grep claimed_by Forward job_instances + read 20261216-1445.md (two CLAIMED past kill_at, no 1345/1415/1445 resp at head) exit 0
+DECIDE previous TLDRs unanswered more than one wake and claimed count 2 over max_claimed 1: MINIMAL, claim nothing per OPS-LANE-TLDR v11 do_not_pick_when
+SKIP lane_wake.py --claim (would pick over max_claimed while resps missing)
+DECIDE write 20261216-1503 TLDR + session log, run v11 deliverable check, commit queued TLDR-1503, read back at remote head
