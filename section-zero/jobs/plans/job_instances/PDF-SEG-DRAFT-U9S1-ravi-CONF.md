@@ -104,7 +104,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-DRAFT-U9S1-ravi-CONF
 type_version: 14
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'D19 confirmation round on PDF-SEG-DRAFT v14 (5 stars held, graduation): draft Unit 9 S1 panels P1-P4 (B083,B083.1,B084,B085) on Ravi DONE segments R6 + Noema DONE context pack CONF (same canonical
   input both sides, Purpose claim present), skill injected; purpose verbatim from context-pack claim; ravi side, Context TLDR worker picks CLAIMABLE first (priority 10, closest to graduation)'
@@ -159,9 +159,19 @@ history:
 - 2026-12-16T07:30:34+00:00 CLAIMABLE->CLAIMED by Context-0230
 - 2026-12-16T07:31:36+00:00 CLAIMED->RUNNING
 - 2026-12-16T07:31:36+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-DRAFT-U9S1-ravi-CONF/draft.json
+- 2026-12-16T07:39:05+00:00 SUBMITTED->IN_REVIEW by noema
+- 2026-12-16T07:39:05+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T07:50:34+00:00'
 skill_sha: 8e60465bbea51884a05aa0cdf25dbd639ee15376e33b24699a0efe6ab5e88644
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-DRAFT-U9S1-ravi-CONF/draft.json
+reviewed_at: '2026-12-16T07:39:05+00:00'
+review_wait_minutes: 7.5
+review:
+  by: noema
+  verdict: 'yes'
+  evidence: 'queueR161 cross-review: deliverable checks rerun verbatim 5/5 exit 0; sample 5 claims vs locked transcript B083-B085 + context pack, 0/5 wrong (balloons verbatim all panels, purpose verbatim
+    from pack Purpose claim, axis_labels empty no trigger, visual directions carried)'
+  at: '2026-12-16T07:39:05+00:00'
 ---
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
 ## 1. Start
