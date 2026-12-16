@@ -1,0 +1,18 @@
+[
+ {
+  "job_id": "FR4R1-RESEAL-PDF-PANEL-IMAGE-U6S1P1-RAVI",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-R1.md"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "job4 round1 ravi resealed SUBMITTED on existing outputs after checker fix 138c960d; FAILED->CLAIMABLE->CLAIMED->SUBMITTED, 3/3 deliverable checks exit 0, own_minutes 0.3",
+  "enqueued_at": 1797393519.8541467
+ }
+]
