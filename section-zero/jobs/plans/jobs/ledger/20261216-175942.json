@@ -1,0 +1,90 @@
+[
+ {
+  "job_id": "TLDR-1756",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1756-resp.md",
+   "hq/lane_tldr/Context/20261216-1756-resp.session.log",
+   "hq/lane_tldr/Context/20261216-1756.md",
+   "hq/lane_tldr/Context/20261216-1756.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 52,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 1756 picked none exit 4",
+   "catalog/done: Context 1756 picked none exit 4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1756",
+  "enqueued_at": 1797461900.7194614
+ },
+ {
+  "job_id": "TLDR-1755",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1756-resp.md",
+   "hq/lane_tldr/TestB/20261216-1756-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "note",
+  "status": "done",
+  "what": "TestB response 1756 idle",
+  "enqueued_at": 1797461923.7095177
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-20261216-1716-2",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/71357.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-16 18:29 EST",
+  "enqueued_at": 1797461958.0875278
+ },
+ {
+  "job_id": "SYNC-MERGE-1759",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/71216.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1759",
+  "author": "ravi",
+  "files": [
+   "hq/ASK_CONTRACT.md",
+   "hq/inbox_ravi/r-1251.md",
+   "hq/team_ravi/context-20261216-1757__context__1757.md",
+   "hq/team_ravi/testb-20261216-1756__testb__1756.md"
+  ],
+  "deletes": [],
+  "lines_added": 54,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

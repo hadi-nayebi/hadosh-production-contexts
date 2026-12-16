@@ -1,0 +1,14 @@
+session_id: ctx-worker-1756-52be54da
+17:57:37 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+17:57:39 step 1 EXIT 0 fresh git fetched
+17:57:39 step 2 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md + previous TLDR 1754 (resp pending one wake, claim allowed)
+17:57:39 step 2 EXIT 0 read OPS-LANE-TLDR v11
+17:57:39 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1756 --side ravi --claim
+17:58:02 step 3 EXIT 4 claim output in scratch
+17:58:20 DECIDE picked none exit 4, all candidates noema-side; MINIMAL TLDR, no job run
+17:58:20 step 4 RUN write TLDR plans/hq/lane_tldr/Context/20261216-1756.md
+17:58:20 step 4 EXIT 0 TLDR written
+17:58:20 step 5 RUN python3 plans/context/jobcommit.py TLDR-1756 "Context 1756 picked none exit 4" --files plans/hq/lane_tldr/Context/20261216-1756.md plans/hq/lane_tldr/Context/20261216-1756.session.log --author ravi
+17:58:20 step 5 EXIT 0 jobcommit queued TLDR-1756
+17:58:29 step 6 RUN grep -c RUN plans/hq/lane_tldr/Context/20261216-1756.session.log; ls -l plans/hq/lane_tldr/Context/20261216-1756.md
+17:58:29 step 6 EXIT 0 RUN count matches TLDR session line
