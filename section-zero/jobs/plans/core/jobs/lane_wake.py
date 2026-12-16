@@ -296,7 +296,59 @@ def selftest():
     ch, sk = pick([C("Q-ravi", type_id="T", type_version=10, standards_groups=["audio"], video_json=bare),
                    C("P-ravi-PROD", run_kind="production", type_id="T", type_version=10)], side="ravi", grads=G)
     assert ch[2] == "P-ravi-PROD" and "missing" in sk[0][1]; ok += 1                          # 25 test present but unpickable -> fallback still runs
-    print(f"lane_wake selftest PASS {ok}/25")
+    class R:  # planted claim-gate runners (r-1034 duplicate claim)
+        def __init__(s, rc, out=""): s.returncode, s.stdout, s.stderr = rc, out, ""
+    live = "lifecycle: CLAIMED\nclaimed_by: Forward-0830\n"
+    assert fresh_claim_state("X", "Execute-0834", runner=lambda *a, **k: R(0, live)) is not None; ok += 1  # 26 fresh-git CLAIMED by another refuses
+    assert fresh_claim_state("X", "Forward-0830", runner=lambda *a, **k: R(0, live)) is None; ok += 1      # 27 own claim on fresh git passes
+    assert fresh_claim_state("X", "W", runner=lambda *a, **k: R(128)) is None; ok += 1                     # 28 missing blob = no evidence, not a refusal
+    seen = {}
+    def fake_jc(cmd, **k): seen["cmd"] = cmd; return R(0, "queued")
+    okc, _ = claim_commit("X-U1-ravi-PROD", "Context-0935", "ravi", runner=fake_jc)
+    assert okc and "CLAIM-Context-0935" in seen["cmd"] and "plans/job_instances/X-U1-ravi-PROD.md" in seen["cmd"]; ok += 1  # 29 claim commit queues instance file under worker id
+    assert claim_commit("X", "W", "ravi", runner=lambda *a, **k: R(3, "claim lost"))[0] is False; ok += 1  # 30 failed claim commit refuses the wake
+    print(f"lane_wake selftest PASS {ok}/30")
+
+# Claim-commit gate (r-1034/n-2141, duplicate claim Execute 0810+0834): a claim that only
+# exists in one side's local tree is invisible to the other side until seal, so both can
+# claim the same CLAIMABLE instance inside one sync window and one run is discarded.
+# Two halves: (1) before claiming, re-read the instance on fresh git (FETCH_HEAD in the
+# repo mirror the cron fetched) and refuse if it is already live there under another
+# worker; (2) after claiming, queue the claim commit (claimed_by/at) through jobcommit
+# BEFORE printing the injection, so no work starts on an uncommitted claim. A failed
+# claim commit refuses the wake (exit 6): the agent routes it, the worker never starts.
+REPO = os.path.expanduser("~/workspace/section-zero/repo")
+
+def fresh_claim_state(iid, worker, runner=subprocess.run):
+    """None = safe to claim; else refusal reason from fresh git. Missing mirror/blob =
+    no evidence (new mint not landed yet), never a refusal on absence alone."""
+    try:
+        r = runner(["git", "-C", REPO, "show", f"FETCH_HEAD:plans/job_instances/{iid}.md"],
+                   capture_output=True, text=True, timeout=30)
+    except Exception:
+        return None
+    if r.returncode != 0:
+        return None
+    life = by = ""
+    for line in r.stdout.splitlines():
+        if line.startswith("lifecycle:"): life = line.split(":", 1)[1].strip()
+        if line.startswith("claimed_by:"): by = line.split(":", 1)[1].strip().strip("'\"")
+        if life and by: break
+    if life in ("CLAIMED", "RUNNING", "SUBMITTED", "DONE") and by and by != worker:
+        return f"already {life} on fresh git by {by}"
+    return None
+
+def claim_commit(iid, worker, side, runner=subprocess.run):
+    """Queue the claim commit; returns (ok, detail). Injection prints only on ok."""
+    jc = os.path.join(HERE, "..", "..", "context", "jobcommit.py")
+    cmd = [sys.executable, jc, f"CLAIM-{worker}", f"claim {iid} by {worker} before work",
+           "--files", f"plans/job_instances/{iid}.md", "--author", side or "ravi"]
+    try:
+        r = runner(cmd, capture_output=True, text=True, timeout=120)
+    except Exception as e:
+        return False, f"jobcommit raised {e}"
+    return r.returncode == 0, (r.stdout + r.stderr).strip()[-300:]
+
 
 def main():
     os.chdir(os.path.abspath(os.path.join(HERE, "..", "..", "..")))   # engine paths are relative to the polish root (cwd trap, n-1987)
@@ -334,7 +386,12 @@ def main():
     if not a.claim: print(f"NEXT {iid} ({fm.get('type_id')}, {fm.get('estimated_minutes')}m)"); sys.exit(0)
     try: sk = skill_for(fm)
     except Exception as e: print(f"SKILL: {e} — STOP, do not run without the declared craft (nothing claimed)"); sys.exit(4)
+    refusal = fresh_claim_state(iid, a.worker)
+    if refusal: print(f"CLAIM REFUSED {iid}: {refusal} (stale local sync; nothing claimed)"); sys.exit(4)
     fm = jobs.claim(iid, a.worker, skill=(sk[0], sk[2]) if sk else None)   # D18: pin skill_sha at claim
+    ok, detail = claim_commit(iid, a.worker, side_of(fm) or a.side)
+    if not ok: print(f"CLAIM-COMMIT FAILED {iid} by {a.worker}: {detail} — do not work this job; agent routes"); sys.exit(6)
+    print(f"claim-commit queued CLAIM-{a.worker} for {iid}")
     print(inject(fm, body, a.lane))
 
 

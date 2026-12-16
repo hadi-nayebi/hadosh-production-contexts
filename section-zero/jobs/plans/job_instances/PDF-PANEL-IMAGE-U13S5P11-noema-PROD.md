@@ -83,11 +83,11 @@ objective: PANEL-IMAGE production panel P11 image for Unit 13 S5 from DONE PDF-S
   r-1035 (lanes x2 depth) so Execute/Forward never idle picked-none; CLAIMABLE for lane pick, not a star round, no hand run
 source:
 - path: plans/job_instances/PDF-SEG-DRAFT-U13S5-ravi-PROD/draft.json
-  sha: 5c6bbc3a40618f694463ca99472fc60ffd63d81a
+  sha: 8c9119b4abbb67c86d9280c342168dba480c5af7
 - path: plans/job_instances/PDF-SEG-DRAFT-U13S5-ravi-PROD/briefs/P11.txt
-  sha: 05bfcebfa9fa250e94171d5633ebeb542c9c2484
+  sha: 420922d2046463e4ce81e0c69bdcfa8e805dfa00
 - path: plans/job_instances/PDF-SEG-DRAFT-U13S5-ravi-PROD/briefs/P11.prompt.txt
-  sha: a1bd1b48bfdd8959bc0846787bb486a207646eba
+  sha: 20ebedc6e8c57f52a1667da07ee7ed87dec75ed7
 - path: plans/context/STANDARDS.draft.json
   sha: 903f9070b37e40fd317949a1bc73db23c023922d
 scope:

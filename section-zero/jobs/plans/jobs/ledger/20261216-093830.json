@@ -1,0 +1,42 @@
+[
+ {
+  "job_id": "TLDR-0932a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/lane_wake.py",
+   "hq/inbox_ravi/_alloc/r-1037.lock",
+   "hq/inbox_ravi/r-1037.md",
+   "job_instances/PDF-PANEL-IMAGE-U13S5P11-noema-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U13S5P12-noema-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U13S5-ravi-PROD/briefs/P11.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U13S5-ravi-PROD/briefs/P11.txt",
+   "job_instances/PDF-SEG-DRAFT-U13S5-ravi-PROD/draft.json"
+  ],
+  "deletes": [],
+  "lines_added": 92,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "U13S5 wording aligned + pins refreshed, claim-commit gate in lane_wake (selftest 30/30), r-1037 answering n-2141+n-2142",
+  "enqueued_at": 1797431849.3579895
+ },
+ {
+  "job_id": "SWEEP-0938",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-0930-resp.md",
+   "hq/team_ravi/context-20261216-0935__context__0935.md",
+   "hq/team_ravi/production-20261216-0935__production__0935.md"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 16 drifted text files"
+ }
+]
