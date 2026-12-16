@@ -1,0 +1,6 @@
+session_id: forward-0424-agent
+RUN sync fresh head fetch changed-only, five sync-set files present exit 0
+RUN materialize pair from git exit 0
+RUN deliverable checks: note exit 0, context exit 1 cite root unprovisioned on this VM; verbatim spot-check vs transcript table ok
+DECIDE review 5/5 claims ok accept; provisioning finding routed
+RUN team_post end-of-run + lane-pair; resp landing without HQ.json, HQ pointer on fresh head after
