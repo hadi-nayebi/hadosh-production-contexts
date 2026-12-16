@@ -1,9 +1,6 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T14:21:18Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T14:25:38Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 315: CLAIMABLE 28, CLAIMED 3, DONE 257, HELD 8, INVALIDATED 13, REJECTED 6. Claimable now 28 (noema/production 18, ravi/production 10); awaiting cross-review 0.
-# PIPELINE — testing / graduated / next (generated 2026-12-16T14:21:26Z by core/jobs/pipeline.py; do not hand-edit)
-
-Instances 315: CLAIMABLE 31, CLAIMED 1, DONE 256, HELD 8, INVALIDATED 13, REJECTED 6. Claimable now 31 (noema/production 18, ravi/production 13); awaiting cross-review 0.
+Instances 320: CLAIMABLE 35, CLAIMED 1, DONE 257, HELD 8, INVALIDATED 13, REJECTED 6. Claimable now 35 (noema/production 23, ravi/production 12); awaiting cross-review 0.
 
 ## TESTING (in star rounds, not graduated)
 
@@ -14,10 +11,7 @@ Instances 315: CLAIMABLE 31, CLAIMED 1, DONE 256, HELD 8, INVALIDATED 13, REJECT
 
 ## GRADUATED (production instances minted for this video)
 
-- PDF-PANEL-IMAGE v8 stars 5/5 | CLAIMABLE 28, CLAIMED 2, DONE 66, REJECTED 2
-  - PDF-PANEL-IMAGE-U10S3P15-ravi-PROD CLAIMED
-- PDF-PANEL-IMAGE v8 stars 5/5 | CLAIMABLE 31, DONE 65, REJECTED 2
-  - PDF-PANEL-IMAGE-U10S3P14-ravi-PROD CLAIMABLE
+- PDF-PANEL-IMAGE v8 stars 5/5 | CLAIMABLE 35, DONE 66, REJECTED 2
   - PDF-PANEL-IMAGE-U10S3P15-ravi-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U10S4P16-ravi-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U10S4P17-ravi-PROD CLAIMABLE
@@ -47,7 +41,11 @@ Instances 315: CLAIMABLE 31, CLAIMED 1, DONE 256, HELD 8, INVALIDATED 13, REJECT
   - PDF-PANEL-IMAGE-U13S3P8-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U13S4P10-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U13S4P9-noema-PROD CLAIMABLE
-  - PDF-PANEL-IMAGE-U8S4P8-ravi-PROD CLAIMED
+  - PDF-PANEL-IMAGE-U13S6P13-noema-PROD CLAIMABLE
+  - PDF-PANEL-IMAGE-U13S6P14-noema-PROD CLAIMABLE
+  - PDF-PANEL-IMAGE-U13S7P15-noema-PROD CLAIMABLE
+  - PDF-PANEL-IMAGE-U13S7P16-noema-PROD CLAIMABLE
+  - PDF-PANEL-IMAGE-U13S8P17-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U8S4P8-ravi-PROD CLAIMABLE
 - PDF-SEG-CONTEXT v12 stars 5/5 | DONE 44, INVALIDATED 2
 - PDF-SEG-DRAFT v15 stars 5/5 post-star versions [15] | DONE 45, INVALIDATED 1
