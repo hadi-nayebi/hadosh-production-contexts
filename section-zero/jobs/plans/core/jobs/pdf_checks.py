@@ -33,6 +33,13 @@
       refuses, r4); carry_in: none only at index 1, else first token exactly
       "<unit>/<prev-segment>" (substring U10/seg-10 refuses for U1/seg-1); with
       --standards-ids the standards: line token set must equal it exactly; CRLF ok.
+  panel-diff <diff_record.json> --old-map <old.json> --new-map <new.json>
+             --old-sha SHA --new-sha SHA [--child-types A,B]
+      UNIT-SYNC-PDF diff proof: both panel maps are non-empty {panel_id: sha256}
+      objects (empty map / banana hash / duplicate key refuses), record old_sha/
+      new_sha equal the minted shas and differ, changed_panels recomputes exactly
+      as added+removed+hash-differing panels, minted is one entry per changed
+      panel with unique instance_id and type_id in --child-types when given.
   verbatim <draft.json> --transcript <TRANSCRIPT_LOCKED.md>
       every panel balloon's word sequence occurs contiguously in the transcript.
 Exit 0 = pass, 1 = findings (printed). --selftest plants failures."""
@@ -261,6 +268,56 @@ def scene_lines(path, expect_count=None, expect_count_from=None, status=None, ex
         errs.append(f"scene list has {len(ids)} scene lines, expected {expect_count}")
     if want_ids is not None and ids != want_ids:
         errs.append(f"scene ids {ids} != segment scene ids {want_ids} from {expect_ids_from} (same ids, same order; invented ids refuse)")
+    return errs
+
+def panel_diff(record, old_map, new_map, old_sha, new_sha, child_types=""):
+    """UNIT-SYNC-PDF r6-2: the diff step's checker. Maps are panel_id -> content
+    sha256; the record must recompute from them, never merely claim a diff.
+    Empty maps refuse (r6-1: an empty sync must not seal vacuously)."""
+    errs = []
+    def load_map(path, label):
+        try: m = _strict_json(path)
+        except Exception as e: errs.append(f"{label} unreadable: {path}: {e}"); return None
+        if not isinstance(m, dict) or not m:
+            errs.append(f"{label} must be a non-empty panel_id -> sha256 object"); return None
+        for k, v in m.items():
+            if not isinstance(k, str) or not k.strip() or k != k.strip():
+                errs.append(f"{label} panel id {k!r} is not a clean non-empty string")
+            if not isinstance(v, str) or not re.fullmatch(r"[0-9a-f]{64}", v):
+                errs.append(f"{label}[{k!r}] is not a full sha256 content hash: {str(v)[:40]!r}")
+        return m
+    old = load_map(old_map, "old panel map"); new = load_map(new_map, "new panel map")
+    try: rec = _strict_json(record)
+    except Exception as e: return errs + [f"diff record unreadable: {record}: {e}"]
+    if not isinstance(rec, dict): return errs + ["diff record is not a JSON object"]
+    if set(rec) != {"old_sha", "new_sha", "changed_panels", "minted"}:
+        errs.append(f"diff record keys {sorted(rec)} != [changed_panels, minted, new_sha, old_sha]")
+    if rec.get("old_sha") != old_sha: errs.append("diff record old_sha != minted old sha")
+    if rec.get("new_sha") != new_sha: errs.append("diff record new_sha != minted new sha")
+    if old_sha == new_sha: errs.append("old and new PDF sha are identical: nothing to sync")
+    changed = rec.get("changed_panels"); minted = rec.get("minted")
+    if not isinstance(changed, list) or not all(isinstance(x, str) and x for x in changed):
+        errs.append("changed_panels must be a list of panel id strings"); changed = []
+    if len(set(changed)) != len(changed): errs.append("changed_panels has duplicates")
+    if old is not None and new is not None:
+        want = sorted(k for k in set(old) | set(new) if old.get(k) != new.get(k))
+        if sorted(changed) != want:
+            errs.append(f"changed_panels {sorted(changed)} != recomputed panel diff {want} (added/removed/hash-differing)")
+    if not isinstance(minted, list):
+        errs.append("minted must be a list"); minted = []
+    types = [x for x in child_types.split(",") if x]
+    panels, insts = [], []
+    for i, m in enumerate(minted):
+        if not isinstance(m, dict) or set(m) != {"panel_id", "instance_id", "type_id"}:
+            errs.append(f"minted[{i}] must carry exactly panel_id/instance_id/type_id"); continue
+        panels.append(m["panel_id"]); insts.append(m["instance_id"])
+        if not isinstance(m["instance_id"], str) or not m["instance_id"].strip():
+            errs.append(f"minted[{i}] instance_id is empty")
+        if types and m["type_id"] not in types:
+            errs.append(f"minted[{i}] type_id {m['type_id']!r} not in child types {types}")
+    if sorted(panels) != sorted(changed):
+        errs.append("minted panel_ids do not equal changed_panels (one child per changed panel)")
+    if len(set(insts)) != len(insts): errs.append("minted instance_ids are not unique")
     return errs
 
 def apply_diff(path, before_sha, item, before_file=None, allowed_pages=""):
@@ -539,6 +596,24 @@ def selftest():
     assert verbatim(j("vd.json", {"panels": [{"balloons": ["purple door opens"]}]}), tx2) == []; ok += 1
     assert any("not verbatim" in e for e in verbatim(j("vi.json", {"panels": [{"balloons": ["purple elephant dances"]}]}), tx2)); ok += 1
     assert any("empty balloon" in e for e in verbatim(j("ve.json", {"panels": [{"balloons": [""]}]}), tx2)); ok += 1
+    # panel-diff (UNIT-SYNC-PDF r6-2): good diff passes, every fake refuses
+    ha, hb, hc = "a" * 64, "b" * 64, "c" * 64
+    om = j("om.json", {"p1": ha, "p2": hb}); nm = j("nm.json", {"p1": ha, "p2": hc, "p3": hb})
+    rec = lambda ch, mi, o="old1", n="new2": j("rec.json", {"old_sha": o, "new_sha": n, "changed_panels": ch, "minted": mi})
+    good_mi = [{"panel_id": "p2", "instance_id": "SYNC-1", "type_id": "SCENE-CREATE"},
+               {"panel_id": "p3", "instance_id": "SYNC-2", "type_id": "UNIT-FILL-PDF"}]
+    assert panel_diff(rec(["p2", "p3"], good_mi), om, nm, "old1", "new2", "SCENE-CREATE,UNIT-FILL-PDF") == []; ok += 1
+    assert panel_diff(rec([], []), om, nm, "old1", "new2") != []; ok += 1  # empty claim vs differing maps
+    assert panel_diff(rec(["p2", "p3"], good_mi), j("em.json", {}), nm, "old1", "new2") != []; ok += 1  # empty old map
+    assert panel_diff(rec(["p2", "p3"], good_mi), om, j("em2.json", {}), "old1", "new2") != []; ok += 1  # empty new map
+    assert panel_diff(rec(["p2", "p3"], good_mi[:1]), om, nm, "old1", "new2") != []; ok += 1  # missing child
+    dup_mi = [dict(good_mi[0]), dict(good_mi[1], instance_id="SYNC-1")]
+    assert panel_diff(rec(["p2", "p3"], dup_mi), om, nm, "old1", "new2") != []; ok += 1  # duplicate instance
+    assert panel_diff(rec(["p2", "p3"], good_mi), j("bm.json", {"p1": "banana", "p2": hb}), nm, "old1", "new2") != []; ok += 1
+    assert panel_diff(rec(["p2", "p3"], good_mi, o="same", n="same"), om, nm, "same", "same") != []; ok += 1
+    bad_mi = [dict(good_mi[0], type_id="BANANA"), good_mi[1]]
+    assert panel_diff(rec(["p2", "p3"], bad_mi), om, nm, "old1", "new2", "SCENE-CREATE,UNIT-FILL-PDF") != []; ok += 1
+    assert panel_diff(rec([], []), om, om, "old1", "new2") == []; ok += 1  # identical maps, empty diff seals
     print(f"pdf_checks selftest PASS {ok}/{ok}")
 
 if __name__ == "__main__":
@@ -556,6 +631,10 @@ if __name__ == "__main__":
     x.add_argument("--segment", required=True); x.add_argument("--segment-index", type=int, required=True)
     x.add_argument("--prev-segment", default=None); x.add_argument("--root", default="."); x.add_argument("--standards-ids", default=None)
     x = s.add_parser("verbatim"); x.add_argument("file"); x.add_argument("--transcript", required=True)
+    x = s.add_parser("panel-diff"); x.add_argument("file")
+    x.add_argument("--old-map", required=True); x.add_argument("--new-map", required=True)
+    x.add_argument("--old-sha", required=True); x.add_argument("--new-sha", required=True)
+    x.add_argument("--child-types", default="")
     a = ap.parse_args()
     e = (segments(a.file, a.transcript, a.standards) if a.cmd == "segments" else
          changes(a.file) if a.cmd == "changes" else
@@ -563,5 +642,6 @@ if __name__ == "__main__":
          scene_lines(a.file, a.expect_count, a.expect_count_from, a.status, a.expect_ids_from) if a.cmd == "scene-lines" else
          apply_diff(a.file, a.before_sha, a.item, a.before_file, a.allowed_pages) if a.cmd == "apply-diff" else
          context(a.file, a.unit, a.segment, a.segment_index, a.prev_segment, a.root, a.standards_ids) if a.cmd == "context" else
+         panel_diff(a.file, a.old_map, a.new_map, a.old_sha, a.new_sha, a.child_types) if a.cmd == "panel-diff" else
          verbatim(a.file, a.transcript))
     print("\n".join(e) or "PASS"); sys.exit(1 if e else 0)

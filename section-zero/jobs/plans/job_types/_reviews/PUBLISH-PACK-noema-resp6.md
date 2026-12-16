@@ -1,0 +1,3 @@
+# PUBLISH-PACK owner response 6 — Noema (wake1933)
+r6-1: major L2xI5=10 why: a self-consistent manifest around an unrelated capture seals clean today (planted exit 0), so the pack Hadi publishes from can name a capture that is not the FINAL-CAPTURE output; minting the wrong capture is not the normal path (L2) but publishing from it is live harm (I5). Fix now, no agreement needed.
+r6-1: fixed v7 final_capture_record/live_record/live_sha in instance_fill, manifest check record-eq on both producer records (capture_sha256 + live_sha + voice_mode=clone, live_sha), step 1 HELD on absent/mismatched record; planted record-eq good exit 0, unrelated capture_sha256 exit 3, live_sha mismatch exit 3.

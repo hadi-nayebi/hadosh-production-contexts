@@ -28,6 +28,22 @@ import jobs  # _ptrs, _inside, read, OK_NEXT
 TYPES = os.environ.get("JOBS_TYPES_DIR", "plans/job_types")
 INST_PREFIX = os.environ.get("JOBS_INST_REL", "job_instances/")
 INBOX_RX = re.compile(r"^hq/(inbox_ravi|inbox_noema|team_ravi|team_noema)/")
+RESP_RX = re.compile(r"^job_types/_reviews/[A-Z0-9]+(?:-[A-Z0-9]+)+-(ravi|noema)-resp\d+\.md$")
+RESP_MOVE = re.compile(r"^r\d+-\d+:\s*(major|minor)\s+L([1-5])xI([1-5])=(\d+)\s+why:\s*(\S+(?:\s+\S+){2,})", re.M)
+
+def _resp_gate_valid(text):
+    """A resp whose every assessment line is gate-valid (arithmetic, bar, why).
+    r-865: valid owner scores are create-only — wake1923/queueR70 overwrote
+    each other's resp files with different scores and the dispute record
+    moved under the reviewer. A gate-INVALID resp (e.g. minor scored 9)
+    never counted in dispute_state, so correcting it once is allowed."""
+    moves = re.findall(r"^r\d+-\d+:\s*(major|minor)\b.*$", text, re.M)
+    if not moves: return False
+    for kind, l, i, s, _why in RESP_MOVE.findall(text):
+        if int(l) * int(i) != int(s): return False
+        if kind == "major" and int(s) < 9: return False
+        if kind == "minor" and int(s) >= 9: return False
+    return len(RESP_MOVE.findall(text)) == len(moves)
 
 def kind_of(a, b):
     if b == "CLAIMED" and a == "CLAIMABLE": return "claim"
@@ -97,6 +113,17 @@ def check(files, msg, before, after, now, types_dir=TYPES):
     for f in files:
         if f in live_targets and live_targets[f] not in files:
             errs.append(f"orphan_target_edit: {f} belongs to {live_targets[f]}, which is not in this commit")
+    # r-865 resp create-only: a landed valid owner assessment never changes
+    # or disappears in a later commit; a new assessment is a new resp round.
+    for f in sorted(files):
+        if not RESP_RX.match(f): continue
+        bp, ap = os.path.join(before, f), os.path.join(after, f)
+        if not os.path.exists(bp): continue
+        before_text = open(bp, encoding="utf-8", errors="replace").read()
+        if not os.path.exists(ap):
+            errs.append(f"resp_create_only: {f} deleted (owner scores are create-only, r-865)")
+        elif open(ap, encoding="utf-8", errors="replace").read() != before_text and _resp_gate_valid(before_text):
+            errs.append(f"resp_create_only: {f} rewritten (valid owner scores are create-only, r-865; file a new resp round)")
     if len(jobfiles) > 1 and not any("INVALIDATED" == fm_of(os.path.join(after, j)).get("lifecycle") for j in jobfiles):
         errs.append(f"more than one job file in one commit: {sorted(jobfiles)}")
     for jf in jobfiles:
@@ -331,7 +358,22 @@ def selftest():
         assert any("requires trailer Lifecycle: HELD" in x for x in check(["job_instances/J1.md"], "J1 held\n", B, A, now, T)); ok += 1  # planted (r9): HELD seal without trailer refused
         tree("RUNNING", "HELD", u0, u0, held_on="check_all: unit-02")
         assert any("illegal_status_jump: RUNNING->HELD" in x for x in check(["job_instances/J1.md"], held_msg, B, A, now, T)); ok += 1  # RUNNING->HELD illegal, must pass BLOCKED
-        print(f"commit_check selftest PASS {ok}/33")
+        # r-865 resp create-only plants
+        rd = "job_types/_reviews/T-FILL-noema-resp1.md"
+        for d in (B, A): os.makedirs(os.path.join(d, "job_types/_reviews"), exist_ok=True)
+        valid = "# resp\nr1-1: minor L2xI3=6 why: needs a forged mint to reach\n"
+        open(os.path.join(B, rd), "w").write(valid)
+        open(os.path.join(A, rd), "w").write(valid.replace("L2xI3=6", "L3xI4=12").replace("minor", "major"))
+        assert any("resp_create_only" in x for x in check([rd], "x", B, A, now, T)); ok += 1  # valid score rewritten refused
+        open(os.path.join(A, rd), "w").write(valid)
+        assert check([rd], "x", B, A, now, T) == []; ok += 1  # unchanged resp passes
+        invalid = "# resp\nr1-1: minor L3xI3=9 why: scored at the bar but parked\n"
+        open(os.path.join(B, rd), "w").write(invalid)
+        open(os.path.join(A, rd), "w").write(invalid.replace("minor", "major"))
+        assert check([rd], "x", B, A, now, T) == []; ok += 1  # gate-invalid resp may be corrected once
+        os.remove(os.path.join(A, rd))
+        assert any("resp_create_only" in x for x in check([rd], "x", B, A, now, T)); ok += 1  # deletion refused
+        print(f"commit_check selftest PASS {ok}/37")
     finally:
         shutil.rmtree(td, True)
 
@@ -344,7 +386,7 @@ def main():
     now = jobs.parse_t(a.now) if a.now else jobs.now()
     errs = check(a.files.split(","), open(a.message_file).read(), a.before_dir, a.after_dir, now)
     job_commit = any(f.startswith(INST_PREFIX) for f in a.files.split(","))
-    refuse = a.mode == "refuse" and job_commit
+    refuse = a.mode == "refuse" and (job_commit or any(e.startswith("resp_create_only") for e in errs))
     tag = "REFUSED" if refuse else "WARN"
     for e in errs: print(tag, e)
     print("PASS" if not errs else f"{tag} {len(errs)}"); return 1 if (errs and refuse) else 0
