@@ -1,11 +1,13 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T21:36:16Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T21:48:30Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 459: BLOCKED 1, CLAIMABLE 23, DONE 393, HELD 10, INVALIDATED 23, KILLED 3, REJECTED 6. Claimable now 23 (noema/production 2, noema/test 21); awaiting cross-review 0.
+Instances 462: BLOCKED 1, CLAIMABLE 26, DONE 393, HELD 10, INVALIDATED 23, KILLED 3, REJECTED 6. Claimable now 26 (noema/production 3, noema/test 21, ravi/production 2); awaiting cross-review 0.
 Catalog: 101 counted + 1 unlisted draft (TLDR-NOEMA); star denominator 505.
 
 TEST SLOTS OPEN: 0 (non-TLDR types in testing 3/3: ASSET-PLAN, PDF-FRESH-CHECK, PDF-LEGIBILITY, Hadi 2026-12-16 12:19; TLDR/lane types 2, uncapped)
-MINT-AHEAD THIN (<2 open test instances): per-lane owed: ravi-builder ASSET-PLAN 0/2, ravi-reviewer PDF-FRESH-CHECK 0/2 — mint-on-claim consumes queue fills at claim; thin with queue 0 = lead/sprint enqueues fills
-CLAIMABLE-AHEAD PER LANE: ravi-builder 2, ravi-reviewer 2, noema-builder 21, noema-reviewer 9 (role x side, picker classification: test rounds side-bound, production pool both sides)
+MINT-AHEAD THIN (<2 open test instances): per-lane owed: ravi-reviewer PDF-FRESH-CHECK 0/2 — mint-on-claim consumes queue fills at claim; thin with queue 0 = lead/sprint enqueues fills
+CLAIMABLE-AHEAD PER LANE: ravi-builder 5, ravi-reviewer 5, noema-builder 24, noema-reviewer 12 (role x side, picker classification: test rounds side-bound, production pool both sides)
+CAP-BOUND ASSET-PLAN: stars 3/5, 14 round(s) in flight, room -12 — graduation cap forbids new rounds; waiting on pair completion, mint-ahead yields
+CAP-BOUND PDF-LEGIBILITY: stars 0/5, 6 round(s) in flight, room -1 — graduation cap forbids new rounds; waiting on pair completion, mint-ahead yields
 
 ## TESTING (in star rounds, not graduated)
 
