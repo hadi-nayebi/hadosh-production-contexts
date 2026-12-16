@@ -1103,10 +1103,15 @@ def inbox_batch_gate_errors(rels, existing=None, local_rels=None, contents=None)
     local_rels: plans/-relative inbox paths on disk (None = scan L);
     contents: {plans/-relative resp path: text} for tests (None = read L)."""
     inst_rels = [r for r in rels if _INSTANCE_GATE_RX.match(r)]
-    if not inst_rels and not any(_INBOX_GATE_RX.match(r) or _LANE_RESP_GATE_RX.match(r)
+    sub_rels = [r for r in rels if _SUBMIT_GATE_RX.match(r)]
+    if not inst_rels and not sub_rels and not any(_INBOX_GATE_RX.match(r) or _LANE_RESP_GATE_RX.match(r)
                or r == 'hq/HQ.json' for r in rels):
         return []
     bg = _batch_gate_module()
+    fr_errs = submit_freshness_errors(bg, rels, sub_rels, contents)
+    if inst_rels == [] and not any(_INBOX_GATE_RX.match(r) or _LANE_RESP_GATE_RX.match(r)
+               or r == 'hq/HQ.json' for r in rels):
+        return fr_errs
     manifest = [PRE + r for r in rels]
     if existing is None:
         if _remote_map_cache[0] is None:
@@ -1233,7 +1238,74 @@ def inbox_batch_gate_errors(rels, existing=None, local_rels=None, contents=None)
             if not (paired_landed and 'already exists' in e):
                 keep.append(e)
         errs = keep
-    return [e.replace(PRE, 'plans/') for e in errs] + lc_errs
+    return [e.replace(PRE, 'plans/') for e in errs] + lc_errs + fr_errs
+
+
+# Rule 13 mirror (DEV, Noema n-2209; watchdog1048 r-1045): batch_gate refuses a
+# submit note whose result: is ahead of (or stale against) its instance
+# lifecycle; this route had no such check, so PDF-FRESH-CHECK-U10-ravi-R2's
+# note landed "result: DONE / done: 0.779" beside lifecycle BLOCKED (check never
+# ran). Uses batch_gate.result_freshness_errs itself (imported, not forked).
+# Wider than batch_gate's manifest-only scope: every submit note in the commit
+# is checked against its instance in the same tree -- the manifest copy when
+# the instance rides along, else the local working-tree file. Instance absent
+# everywhere = nothing to compare (split-seal is another rule).
+_SUBMIT_GATE_RX = re.compile(r'^(?:hq/inbox_(?:ravi|noema)/(?P<a>[^/]+)-submit\.md|job_instances/(?P<b>[^/]+)\.files/submit\.md)$')
+
+def submit_freshness_errors(bg, rels, sub_rels, contents=None):
+    errs = []
+    for r in sub_rels:
+        m = _SUBMIT_GATE_RX.match(r)
+        iid = m.group('a') or m.group('b')
+        irel = f'job_instances/{iid}.md'
+        if contents is not None:
+            itext, stext = contents.get(irel), contents.get(r)
+        else:
+            def _rd(x):
+                try: return open(os.path.join(L, x), errors='ignore').read()
+                except OSError: return None
+            itext, stext = _rd(irel), _rd(r)
+        if itext is None:
+            continue
+        # batch_gate's SUBMIT_RX knows only the inbox form; map .files/submit.md onto it.
+        spath = PRE + (r if m.group('a') else f'hq/inbox_ravi/{iid}-submit.md')
+        ipath = PRE + irel
+        for e in bg.result_freshness_errs([ipath, spath], {ipath: itext, spath: stext}):
+            errs.append(e.replace(spath, 'plans/' + r).replace(PRE, 'plans/')
+                        + ' (rule 13 mirror: set result: to the instance lifecycle)')
+    return errs
+
+
+def test_submit_freshness():
+    """Planted rule-13 mirror on the real FRESH-U10-ravi-R2 pair."""
+    ok = True
+    def case(label, cond):
+        nonlocal ok
+        ok = ok and bool(cond); print(('PASS ' if cond else 'FAIL ') + 'submit-freshness: ' + label)
+    iid = 'PDF-FRESH-CHECK-U10-ravi-R2'
+    irel = f'job_instances/{iid}.md'; srel = f'hq/inbox_ravi/{iid}-submit.md'
+    try: inst = open(os.path.join(L, irel), errors='ignore').read()
+    except OSError: inst = '---\nlifecycle: BLOCKED\nattempts: 0\n---\n'
+    # pin the sealed state (18:49Z BLOCKED by Context-1346) even if the instance moves on later
+    inst = re.sub(r'(?m)^lifecycle: [A-Z_]+\s*$', 'lifecycle: BLOCKED', inst, count=1)
+    false_note = f'instance: {iid}\nresult: DONE\ndone: 0.779\n'
+    fixed_note = (f'instance: {iid}\nresult: BLOCKED page contract: checker expects panel page=segment index '
+                  'but ASSEMBLE PDF is 8 pages cover+2x2; check never ran\n')
+    case('real DONE note beside BLOCKED instance refused (instance not in commit, tree copy)',
+         inbox_batch_gate_errors([srel], set(), [], {srel: false_note, irel: inst}))
+    case('real DONE note refused when instance rides along',
+         inbox_batch_gate_errors([srel, irel], {PRE + irel}, [], {srel: false_note, irel: inst, 'old:' + irel: inst}))
+    case('corrected BLOCKED note accepted',
+         inbox_batch_gate_errors([srel], set(), [], {srel: fixed_note, irel: inst}) == [])
+    frel = f'job_instances/{iid}.files/submit.md'
+    case('.files/submit.md DONE beside BLOCKED refused',
+         inbox_batch_gate_errors([frel], set(), [], {frel: false_note, irel: inst}))
+    case('stale BLOCKED note beside SUBMITTED refused',
+         inbox_batch_gate_errors([srel], set(), [], {srel: fixed_note,
+             irel: inst.replace('lifecycle: BLOCKED', 'lifecycle: SUBMITTED', 1)}))
+    case('note without instance in tree passes (split-seal is another rule)',
+         inbox_batch_gate_errors(['hq/inbox_ravi/NOPE-X-submit.md'], set(), [], {'hq/inbox_ravi/NOPE-X-submit.md': false_note}) == [])
+    return ok
 
 
 def test_inbox_batch_gate():
