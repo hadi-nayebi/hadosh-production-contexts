@@ -72,7 +72,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U4S1-ravi-CAL
 type_version: 12
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'PDF-SEG-CONTEXT context pack unit-04 S1 (beats B036 B037) from the approved-page segmentation; CALIBRATION (deviation C173, Hadi 2026-12-16 12:53 + 13:54; no star, no production): expected output
   is the same kind as approved Unit 4 page 2 (unit-04-APPROVED-v7.pdf sha256 f9f8d28dd1d7, panels P1-P4): fully raster comic panels, hand-lettered speech balloons drawn on the art (no typed captions under
@@ -106,8 +106,8 @@ redo_of: ''
 deadline: ''
 claimed_by: Context-1426
 claimed_at: '2026-12-16T19:27:25+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T19:28:54+00:00'
+own_minutes: 1.5
 attempts: 0
 writer: Ravi
 reviewer_writer: Ravi
@@ -128,9 +128,12 @@ history:
 - 2026-12-16T19:13:35+00:00 PLANNED->PENDING minted
 - 2026-12-16T19:14:08+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T19:27:25+00:00 CLAIMABLE->CLAIMED by Context-1426
+- 2026-12-16T19:28:54+00:00 CLAIMED->RUNNING
+- 2026-12-16T19:28:54+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-CONTEXT-U4S1-ravi-CAL/context_pack.md
 kill_at: '2026-12-16T19:47:25+00:00'
 skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
 skill_sha: f3229ad058d438069458475f7cd86f74be709f92bc3f9d1b5493740948ad2a51
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-CONTEXT-U4S1-ravi-CAL/context_pack.md
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

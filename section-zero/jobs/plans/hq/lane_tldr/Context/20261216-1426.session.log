@@ -1,0 +1,14 @@
+session_id: context-worker-20261216-1426-76c5
+14:27:01 step 1 RUN git fetch muse/sz-jobs; read OPS-LANE-TLDR v11; check previous TLDR/resp
+14:27:02 step 1 EXIT 0 fetched; previous 1422 files listed above
+14:27:07 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1426 --side ravi --claim
+14:27:31 step 2 EXIT 0 claimed PDF-SEG-CONTEXT-U4S1-ravi-CAL PDF-SEG-CONTEXT@v12 kill 14:47 EST; blocked own PDF-FRESH-CHECK-U10-ravi-R2 noted
+14:27:31 step 3 RUN read instance + 6 HISTORY files + sources
+14:28:33 step 3 EXIT 0 history read; all 5 pinned blobs match at FETCH_HEAD 6d2f381ede24262ae91717ee99dc2d83940b29e8
+14:28:33 step 4 RUN write context_pack.md + submit note
+14:28:33 step 4 EXIT 0 pack + submit note written
+14:28:39 step 5 RUN 2 deliverable checks from instance front matter
+14:28:54 step 5 EXIT 0 checks 2/2 instance deliverables PASS
+14:28:54 step 6 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U4S1-ravi-CAL --output plans/job_instances/PDF-SEG-CONTEXT-U4S1-ravi-CAL/context_pack.md
+14:29:22 step 6 EXIT 0 sealed SUBMITTED own 1.5 min
+14:29:22 step 7 RUN write TLDR 20261216-1426.md; jobcommit TLDR-1426 instance+pack+submit+TLDR+session log

@@ -1,11 +1,12 @@
 {
- "generated": "2026-12-16T17:40:14Z",
+ "generated": "2026-12-16T19:28:29Z",
  "summary": {
   "PDF-SEGMENT": {
    "owed": 9,
    "minted": 9,
    "done": 9,
    "gaps": 0,
+   "held_gaps": 0,
    "dups": 1,
    "prod_by_side": {
     "ravi": 7,
@@ -14,30 +15,34 @@
   },
   "PDF-SEG-CONTEXT": {
    "owed": 50,
-   "minted": 49,
-   "done": 48,
-   "gaps": 1,
+   "minted": 50,
+   "done": 50,
+   "gaps": 0,
+   "held_gaps": 0,
    "dups": 0,
    "prod_by_side": {
     "ravi": 45,
+    "pool": 1,
     "noema": 1
    }
   },
   "PDF-SEG-DRAFT": {
-   "owed": 48,
-   "minted": 48,
-   "done": 47,
+   "owed": 50,
+   "minted": 50,
+   "done": 50,
    "gaps": 0,
+   "held_gaps": 0,
    "dups": 0,
    "prod_by_side": {
-    "ravi": 46
+    "ravi": 48
    }
   },
   "PDF-PANEL-IMAGE": {
-   "owed": 121,
+   "owed": 131,
    "minted": 121,
    "done": 121,
    "gaps": 0,
+   "held_gaps": 10,
    "dups": 1,
    "prod_by_side": {
     "ravi": 80,
@@ -45,10 +50,11 @@
    }
   },
   "PDF-SEG-IMAGE": {
-   "owed": 47,
+   "owed": 50,
    "minted": 47,
    "done": 47,
    "gaps": 0,
+   "held_gaps": 3,
    "dups": 0,
    "prod_by_side": {
     "ravi": 38,
@@ -121,7 +127,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -199,7 +207,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-DRAFT",
@@ -271,7 +281,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-IMAGE",
@@ -295,7 +307,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -319,7 +333,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -355,7 +371,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": true
+   "dup": true,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -373,7 +391,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-DRAFT",
@@ -391,7 +411,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-IMAGE",
@@ -409,7 +431,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -427,7 +451,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -445,7 +471,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -463,7 +491,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -481,7 +511,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-DRAFT",
@@ -499,7 +531,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-IMAGE",
@@ -517,7 +551,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -535,7 +571,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -553,7 +591,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-DRAFT",
@@ -571,7 +611,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-IMAGE",
@@ -589,7 +631,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -607,7 +651,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -625,7 +671,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -643,7 +691,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -661,7 +711,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEGMENT",
@@ -685,7 +737,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -709,7 +763,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-DRAFT",
@@ -733,7 +789,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-IMAGE",
@@ -757,7 +815,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -781,7 +841,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -805,7 +867,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -823,7 +887,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-DRAFT",
@@ -833,15 +899,68 @@
    "why": "context DONE",
    "instances": [
     {
+     "id": "PDF-SEG-DRAFT-U7S2-ravi-CONF",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-DRAFT-U7S2-noema-CONF",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
      "id": "PDF-SEG-DRAFT-U7S2-ravi-PROD",
      "side": "ravi",
      "run_kind": "production",
-     "lifecycle": "CLAIMABLE"
+     "lifecycle": "DONE"
     }
    ],
    "minted": true,
+   "done": true,
+   "dup": false,
+   "held": false,
+   "gap_kind": null
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-07",
+   "segment": "S2",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [],
+   "minted": false,
    "done": false,
-   "dup": false
+   "dup": false,
+   "held": true,
+   "gap_kind": "owed-after-calibration (C173 hold)"
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-07",
+   "segment": "S2",
+   "panel": "P3",
+   "why": "draft PDF-SEG-DRAFT-U7S2-ravi-PROD",
+   "instances": [],
+   "minted": false,
+   "done": false,
+   "dup": false,
+   "held": true,
+   "gap_kind": "owed-after-calibration (C173 hold)"
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-07",
+   "segment": "S2",
+   "panel": "P4",
+   "why": "draft PDF-SEG-DRAFT-U7S2-ravi-PROD",
+   "instances": [],
+   "minted": false,
+   "done": false,
+   "dup": false,
+   "held": true,
+   "gap_kind": "owed-after-calibration (C173 hold)"
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -854,12 +973,99 @@
      "id": "PDF-SEG-CONTEXT-U7S3-ravi-PROD",
      "side": "ravi",
      "run_kind": "production",
-     "lifecycle": "SUBMITTED"
+     "lifecycle": "DONE"
     }
    ],
    "minted": true,
+   "done": true,
+   "dup": false,
+   "held": false,
+   "gap_kind": null
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-07",
+   "segment": "S3",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U7S3-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false,
+   "held": false,
+   "gap_kind": null
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-07",
+   "segment": "S3",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [],
+   "minted": false,
    "done": false,
-   "dup": false
+   "dup": false,
+   "held": true,
+   "gap_kind": "owed-after-calibration (C173 hold)"
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-07",
+   "segment": "S3",
+   "panel": "P5",
+   "why": "draft PDF-SEG-DRAFT-U7S3-ravi-PROD",
+   "instances": [],
+   "minted": false,
+   "done": false,
+   "dup": false,
+   "held": true,
+   "gap_kind": "owed-after-calibration (C173 hold)"
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-07",
+   "segment": "S3",
+   "panel": "P6",
+   "why": "draft PDF-SEG-DRAFT-U7S3-ravi-PROD",
+   "instances": [],
+   "minted": false,
+   "done": false,
+   "dup": false,
+   "held": true,
+   "gap_kind": "owed-after-calibration (C173 hold)"
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-07",
+   "segment": "S3",
+   "panel": "P7",
+   "why": "draft PDF-SEG-DRAFT-U7S3-ravi-PROD",
+   "instances": [],
+   "minted": false,
+   "done": false,
+   "dup": false,
+   "held": true,
+   "gap_kind": "owed-after-calibration (C173 hold)"
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-07",
+   "segment": "S3",
+   "panel": "P8",
+   "why": "draft PDF-SEG-DRAFT-U7S3-ravi-PROD",
+   "instances": [],
+   "minted": false,
+   "done": false,
+   "dup": false,
+   "held": true,
+   "gap_kind": "owed-after-calibration (C173 hold)"
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -867,10 +1073,104 @@
    "segment": "S4",
    "panel": "",
    "why": "plans/job_instances/PDF-SEGMENT-U7-ravi-R4/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U7S4-pool-PROD",
+     "side": "pool",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false,
+   "held": false,
+   "gap_kind": null
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-07",
+   "segment": "S4",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U7S4-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false,
+   "held": false,
+   "gap_kind": null
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-07",
+   "segment": "S4",
+   "panel": "",
+   "why": "draft DONE",
    "instances": [],
    "minted": false,
    "done": false,
-   "dup": false
+   "dup": false,
+   "held": true,
+   "gap_kind": "owed-after-calibration (C173 hold)"
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-07",
+   "segment": "S4",
+   "panel": "P9",
+   "why": "draft PDF-SEG-DRAFT-U7S4-ravi-PROD",
+   "instances": [],
+   "minted": false,
+   "done": false,
+   "dup": false,
+   "held": true,
+   "gap_kind": "owed-after-calibration (C173 hold)"
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-07",
+   "segment": "S4",
+   "panel": "P10",
+   "why": "draft PDF-SEG-DRAFT-U7S4-ravi-PROD",
+   "instances": [],
+   "minted": false,
+   "done": false,
+   "dup": false,
+   "held": true,
+   "gap_kind": "owed-after-calibration (C173 hold)"
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-07",
+   "segment": "S4",
+   "panel": "P11",
+   "why": "draft PDF-SEG-DRAFT-U7S4-ravi-PROD",
+   "instances": [],
+   "minted": false,
+   "done": false,
+   "dup": false,
+   "held": true,
+   "gap_kind": "owed-after-calibration (C173 hold)"
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-07",
+   "segment": "S4",
+   "panel": "P12",
+   "why": "draft PDF-SEG-DRAFT-U7S4-ravi-PROD",
+   "instances": [],
+   "minted": false,
+   "done": false,
+   "dup": false,
+   "held": true,
+   "gap_kind": "owed-after-calibration (C173 hold)"
   },
   {
    "type": "PDF-SEGMENT",
@@ -900,7 +1200,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -930,7 +1232,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-DRAFT",
@@ -960,7 +1264,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-IMAGE",
@@ -984,7 +1290,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -1008,7 +1316,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -1032,7 +1342,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -1050,7 +1362,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-DRAFT",
@@ -1068,7 +1382,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-IMAGE",
@@ -1086,7 +1402,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -1104,7 +1422,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -1122,7 +1442,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-DRAFT",
@@ -1140,7 +1462,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-IMAGE",
@@ -1158,7 +1482,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -1176,7 +1502,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -1194,7 +1522,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -1212,7 +1542,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -1230,7 +1562,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-DRAFT",
@@ -1248,7 +1582,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-IMAGE",
@@ -1266,7 +1602,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -1284,7 +1622,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -1302,7 +1642,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -1320,7 +1662,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -1338,7 +1682,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-DRAFT",
@@ -1356,7 +1702,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-IMAGE",
@@ -1374,7 +1722,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -1392,7 +1742,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -1410,7 +1762,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-DRAFT",
@@ -1428,7 +1782,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-IMAGE",
@@ -1446,7 +1802,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -1464,7 +1822,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -1482,7 +1842,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -1500,7 +1862,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -1518,7 +1882,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -1536,7 +1902,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEGMENT",
@@ -1560,7 +1928,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -1584,7 +1954,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-DRAFT",
@@ -1608,7 +1980,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-IMAGE",
@@ -1632,7 +2006,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -1656,7 +2032,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -1686,7 +2064,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -1710,7 +2090,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -1734,7 +2116,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -1752,7 +2136,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-DRAFT",
@@ -1770,7 +2156,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-IMAGE",
@@ -1788,7 +2176,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -1806,7 +2196,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -1824,7 +2216,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -1842,7 +2236,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -1860,7 +2256,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-DRAFT",
@@ -1878,7 +2276,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-IMAGE",
@@ -1896,7 +2296,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -1914,7 +2316,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -1932,7 +2336,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -1950,7 +2356,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-DRAFT",
@@ -1968,7 +2376,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-IMAGE",
@@ -1986,7 +2396,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -2004,7 +2416,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -2022,7 +2436,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -2040,7 +2456,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-DRAFT",
@@ -2058,7 +2476,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-IMAGE",
@@ -2076,7 +2496,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -2094,7 +2516,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEGMENT",
@@ -2118,7 +2542,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": true
+   "dup": true,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -2142,7 +2568,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-DRAFT",
@@ -2160,7 +2588,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-IMAGE",
@@ -2178,7 +2608,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -2196,7 +2628,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -2214,7 +2648,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -2232,7 +2668,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -2250,7 +2688,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -2268,7 +2708,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -2286,7 +2728,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-DRAFT",
@@ -2304,7 +2748,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-IMAGE",
@@ -2322,7 +2768,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -2340,7 +2788,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -2358,7 +2808,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -2376,7 +2828,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -2394,7 +2848,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -2412,7 +2868,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -2430,7 +2888,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-DRAFT",
@@ -2448,7 +2908,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-IMAGE",
@@ -2466,7 +2928,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -2484,7 +2948,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -2502,7 +2968,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -2520,7 +2988,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -2538,7 +3008,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -2556,7 +3028,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -2574,7 +3048,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-DRAFT",
@@ -2592,7 +3068,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-IMAGE",
@@ -2610,7 +3088,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -2628,7 +3108,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -2646,7 +3128,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -2664,7 +3148,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -2682,7 +3168,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-DRAFT",
@@ -2700,7 +3188,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-IMAGE",
@@ -2718,7 +3208,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -2736,7 +3228,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -2754,7 +3248,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -2772,7 +3268,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -2790,7 +3288,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -2808,7 +3308,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-DRAFT",
@@ -2826,7 +3328,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-IMAGE",
@@ -2844,7 +3348,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -2862,7 +3368,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -2880,7 +3388,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -2898,7 +3408,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEGMENT",
@@ -2916,7 +3428,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -2934,7 +3448,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-DRAFT",
@@ -2952,7 +3468,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-IMAGE",
@@ -2976,7 +3494,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -2994,7 +3514,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -3012,7 +3534,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -3030,7 +3554,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -3048,7 +3574,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-DRAFT",
@@ -3066,7 +3594,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-IMAGE",
@@ -3084,7 +3614,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -3102,7 +3634,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -3120,7 +3654,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -3138,7 +3674,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -3156,7 +3694,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-DRAFT",
@@ -3174,7 +3714,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-IMAGE",
@@ -3192,7 +3734,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -3210,7 +3754,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -3228,7 +3774,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -3246,7 +3794,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-DRAFT",
@@ -3264,7 +3814,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-IMAGE",
@@ -3282,7 +3834,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -3300,7 +3854,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -3318,7 +3874,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -3336,7 +3894,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -3354,7 +3914,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-DRAFT",
@@ -3372,7 +3934,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-IMAGE",
@@ -3390,7 +3954,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -3408,7 +3974,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -3426,7 +3994,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -3444,7 +4014,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-DRAFT",
@@ -3462,7 +4034,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-IMAGE",
@@ -3480,7 +4054,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -3498,7 +4074,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEGMENT",
@@ -3516,7 +4094,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -3534,7 +4114,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-DRAFT",
@@ -3552,7 +4134,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-IMAGE",
@@ -3570,7 +4154,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -3588,7 +4174,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -3606,7 +4194,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -3624,7 +4214,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -3642,7 +4234,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-DRAFT",
@@ -3660,7 +4254,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-IMAGE",
@@ -3678,7 +4274,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -3696,7 +4294,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -3714,7 +4314,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -3732,7 +4334,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -3750,7 +4354,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-DRAFT",
@@ -3768,7 +4374,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-IMAGE",
@@ -3786,7 +4394,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -3804,7 +4414,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -3822,7 +4434,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -3840,7 +4454,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -3858,7 +4474,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-DRAFT",
@@ -3876,7 +4494,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-IMAGE",
@@ -3894,7 +4514,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -3912,7 +4534,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -3930,7 +4554,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-DRAFT",
@@ -3948,7 +4574,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-IMAGE",
@@ -3966,7 +4594,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -3984,7 +4614,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -4002,7 +4634,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -4020,7 +4654,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-DRAFT",
@@ -4038,7 +4674,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-IMAGE",
@@ -4056,7 +4694,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -4074,7 +4714,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -4092,7 +4734,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -4110,7 +4754,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-DRAFT",
@@ -4128,7 +4774,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-IMAGE",
@@ -4146,7 +4794,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -4164,7 +4814,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -4182,7 +4834,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEGMENT",
@@ -4200,7 +4854,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -4218,7 +4874,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-DRAFT",
@@ -4236,7 +4894,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-IMAGE",
@@ -4254,7 +4914,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -4272,7 +4934,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -4290,7 +4954,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -4308,7 +4974,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -4326,7 +4994,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-DRAFT",
@@ -4344,7 +5014,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-IMAGE",
@@ -4362,7 +5034,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -4380,7 +5054,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -4398,7 +5074,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -4416,7 +5094,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-DRAFT",
@@ -4434,7 +5114,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-IMAGE",
@@ -4452,7 +5134,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -4470,7 +5154,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -4488,7 +5174,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -4506,7 +5194,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -4524,7 +5214,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-DRAFT",
@@ -4542,7 +5234,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-IMAGE",
@@ -4560,7 +5254,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -4578,7 +5274,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -4596,7 +5294,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -4614,7 +5314,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-DRAFT",
@@ -4632,7 +5334,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-IMAGE",
@@ -4650,7 +5354,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -4668,7 +5374,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -4686,7 +5394,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -4704,7 +5414,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-DRAFT",
@@ -4722,7 +5434,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-IMAGE",
@@ -4740,7 +5454,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -4758,7 +5474,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -4776,7 +5494,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -4794,7 +5514,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-DRAFT",
@@ -4812,7 +5534,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-IMAGE",
@@ -4830,7 +5554,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -4848,7 +5574,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -4866,7 +5594,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -4884,7 +5614,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-DRAFT",
@@ -4902,7 +5634,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-IMAGE",
@@ -4920,7 +5654,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -4938,7 +5674,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEGMENT",
@@ -4956,7 +5694,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -4974,7 +5714,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-DRAFT",
@@ -4992,7 +5734,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-IMAGE",
@@ -5010,7 +5754,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -5028,7 +5774,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -5046,7 +5794,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -5064,7 +5814,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -5082,7 +5834,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -5100,7 +5854,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-DRAFT",
@@ -5118,7 +5874,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-IMAGE",
@@ -5136,7 +5894,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -5154,7 +5914,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -5172,7 +5934,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-DRAFT",
@@ -5190,7 +5954,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-IMAGE",
@@ -5208,7 +5974,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -5226,7 +5994,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -5244,7 +6014,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -5262,7 +6034,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-CONTEXT",
@@ -5280,7 +6054,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-DRAFT",
@@ -5298,7 +6074,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-SEG-IMAGE",
@@ -5316,7 +6094,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -5334,7 +6114,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   },
   {
    "type": "PDF-PANEL-IMAGE",
@@ -5352,7 +6134,9 @@
    ],
    "minted": true,
    "done": true,
-   "dup": false
+   "dup": false,
+   "held": false,
+   "gap_kind": null
   }
  ],
  "notes": [
@@ -5365,5 +6149,10 @@
   "unit-12: canonical segmentation plans/job_instances/PDF-SEGMENT-U12-ravi-PROD/segments.json",
   "unit-13: canonical segmentation plans/job_instances/PDF-SEGMENT-U13-ravi-PROD/segments.json",
   "unit-14: canonical segmentation plans/job_instances/PDF-SEGMENT-U14-ravi-PROD/segments.json"
+ ],
+ "holds": [
+  "PDF-PANEL-IMAGE",
+  "PDF-SEG-DRAFT",
+  "PDF-SEG-IMAGE"
  ]
 }

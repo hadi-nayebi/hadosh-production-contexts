@@ -1,0 +1,139 @@
+[
+ {
+  "job_id": "TLDR-1106a",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 29,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSEMBLE R3 star3 stamp + 8 production stamps + U11S6 SEG-IMAGE mint + ASSEMBLE U10 R4 v11 mint with score pin + ledger/pipeline",
+  "enqueued_at": 1797438861.312019
+ },
+ {
+  "job_id": "TLDR-1202d",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star ledger hash-format normalization (ASSEMBLE 4/5, 29 stars) + r-1052 to Noema",
+  "enqueued_at": 1797441203.2526228
+ },
+ {
+  "job_id": "MAIN-1336h",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star holds: ASSEMBLE R5 HELD (r-1082, font open/diverged) excluded from totals; ledger 29 stars 5/101 ASSEMBLE 4/5",
+  "enqueued_at": 1797446183.6421082
+ },
+ {
+  "job_id": "TLDR-1414d",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star ledger JOBS derived from test instances (n-2211 agreement), selftest 60/60, ledger rerun",
+  "enqueued_at": 1797448932.6455655
+ },
+ {
+  "job_id": "TLDR-1426b",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U4-ravi-CAL2.files/panel_ids.txt"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "land CAL2 panel_ids.txt missing from tree (n-2212 seal defect)",
+  "enqueued_at": 1797449317.0533638
+ },
+ {
+  "job_id": "DEV-1428a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/coverage.py",
+   "plan/GRADUATED_COVERAGE.md",
+   "plan/coverage.json"
+  ],
+  "deletes": [],
+  "lines_added": 1149,
+  "lines_removed": 312,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "coverage.py reads production_holds.json: held-type unminted work is owed-after-calibration (C173 hold), not plain gaps; regenerate GRADUATED_COVERAGE",
+  "enqueued_at": 1797449334.2426395
+ },
+ {
+  "job_id": "TLDR-1426",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-CONTEXT-U4S1-ravi-CAL-submit.md",
+   "hq/lane_tldr/Context/20261216-1426.md",
+   "hq/lane_tldr/Context/20261216-1426.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U4S1-ravi-CAL.md",
+   "job_instances/PDF-SEG-CONTEXT-U4S1-ravi-CAL/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 61,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1426 PDF-SEG-CONTEXT-U4S1-ravi-CAL submitted",
+  "enqueued_at": 1797449363.47164
+ },
+ {
+  "job_id": "SWEEP-1429",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261216-1426__context__1426.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

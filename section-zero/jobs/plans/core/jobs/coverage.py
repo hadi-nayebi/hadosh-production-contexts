@@ -16,6 +16,8 @@ Canonical segmentation of a unit = the segments.json most cited by that unit's l
 minted  = a live (not INVALIDATED/REJECTED/CANCELLED) instance covers the key, any side, any run_kind
 dup     = >1 live PRODUCTION instance on the same key (test/CONF rounds run both sides by design)
 gap     = key owed and no live instance covers it
+held gap = a gap of a type under an active production hold (job_types/_plan_jobs/production_holds.json,
+           C173 calibration): owed-after-calibration, NOT a plain gap and NOT to be minted until release
 
 Usage: python3 plans/core/jobs/coverage.py [--write] [--json] | --selftest
 --write regenerates plans/plan/GRADUATED_COVERAGE.md and plans/plan/coverage.json.
@@ -71,7 +73,16 @@ def read_json(plans, rel):
     try: return json.load(open(p))
     except Exception: return None
 
+HELD_LABEL = "owed-after-calibration (C173 hold)"
+
+def load_holds(plans=PLANS):
+    """Active production holds {type: entry} via production_holds.py (one reader; broken file fails closed)."""
+    if HERE not in sys.path: sys.path.insert(0, HERE)
+    import production_holds
+    return production_holds.load(os.path.join(plans, "job_types", "_plan_jobs", "production_holds.json"))
+
 def compute(insts, plans=PLANS):
+    holds = load_holds(plans)
     live = [f for f in insts if f.get("lifecycle") not in DEAD]
     by_key = defaultdict(list)
     for f in live: by_key[key_of(f)].append(f)
@@ -108,31 +119,41 @@ def compute(insts, plans=PLANS):
     for k, why in owed:
         cov = by_key.get(k, [])
         prod = [f for f in cov if f.get("run_kind") == "production"]
+        held = not cov and (k[0] in holds or "__broken__" in holds)
         rows.append({"type": k[0], "unit": k[1], "segment": k[2], "panel": k[3], "why": why,
                      "instances": [{"id": f["instance_id"], "side": f.get("side") or "?", "run_kind": f.get("run_kind") or "test",
                                     "lifecycle": f.get("lifecycle")} for f in cov],
                      "minted": bool(cov), "done": any(f.get("lifecycle") in DONE for f in cov),
-                     "dup": len(prod) > 1})
+                     "dup": len(prod) > 1, "held": held,
+                     "gap_kind": HELD_LABEL if held else ("gap" if not cov else None)})
+    if "__broken__" in holds: notes.append(f"production_holds.json unreadable, fail closed: {holds['__broken__']}")
     summ = {}
     for t in GRAD:
         r = [x for x in rows if x["type"] == t]
         sides = Counter(i["side"] for x in r for i in x["instances"] if i["run_kind"] == "production")
         summ[t] = {"owed": len(r), "minted": sum(x["minted"] for x in r), "done": sum(x["done"] for x in r),
-                   "gaps": sum(not x["minted"] for x in r), "dups": sum(x["dup"] for x in r),
+                   "gaps": sum(not x["minted"] and not x["held"] for x in r),
+                   "held_gaps": sum(x["held"] for x in r), "dups": sum(x["dup"] for x in r),
                    "prod_by_side": dict(sides)}
-    return {"summary": summ, "rows": rows, "notes": notes}
+    return {"summary": summ, "rows": rows, "notes": notes,
+            "holds": sorted(t for t in holds if t != "__broken__")}
 
 def render(res, now):
     out = [f"# GRADUATED COVERAGE — generated {now} by core/jobs/coverage.py (do not hand-edit)", "",
            "Hadi 2026-12-16 12:29 (D28): every graduated type's production minted once across both sides, never duplicated; either side claims.",
-           "Owed grows from DONE inputs only. dup = >1 live production instance on one unit of work.", "",
-           "| type | owed | minted | done | gaps | dups | production by side |", "|---|---|---|---|---|---|---|"]
+           "Owed grows from DONE inputs only. dup = >1 live production instance on one unit of work.",
+           f"Production holds (job_types/_plan_jobs/production_holds.json): {', '.join(res.get('holds') or []) or 'none'} — "
+           f"unminted work of a held type is {HELD_LABEL}, not a plain gap; do not mint it until the hold releases.", "",
+           "| type | owed | minted | done | gaps | held gaps | dups | production by side |", "|---|---|---|---|---|---|---|---|"]
     for t, s in res["summary"].items():
-        out.append(f"| {t} | {s['owed']} | {s['minted']} | {s['done']} | {s['gaps']} | {s['dups']} | "
+        out.append(f"| {t} | {s['owed']} | {s['minted']} | {s['done']} | {s['gaps']} | {s.get('held_gaps', 0)} | {s['dups']} | "
                    + ", ".join(f"{k} {v}" for k, v in sorted(s["prod_by_side"].items())) + " |")
     out += ["", "## Notes"] + [f"- {n}" for n in res["notes"]]
-    gaps = [r for r in res["rows"] if not r["minted"]]
+    gaps = [r for r in res["rows"] if not r["minted"] and not r.get("held")]
     out += ["", f"## Gaps ({len(gaps)})"] + [f"- {r['type']} {r['unit']} {r['segment']}{r['panel']} ({r['why']})" for r in gaps]
+    held = [r for r in res["rows"] if r.get("held")]
+    out += ["", f"## {HELD_LABEL} ({len(held)})"] + [
+        f"- {r['type']} {r['unit']} {r['segment']}{r['panel']} ({r['why']}) — {HELD_LABEL}" for r in held]
     dups = [r for r in res["rows"] if r["dup"]]
     out += ["", f"## Duplicates ({len(dups)})"] + [
         f"- {r['type']} {r['unit']} {r['segment']}{r['panel']}: " + ", ".join(f"{i['id']} ({i['side']}, {i['lifecycle']})" for i in r["instances"] if i["run_kind"] == "production")
@@ -153,7 +174,8 @@ def main():
     else: print(md)
 
 def selftest():
-    """planted: one duplicate (two live production SEG-IMAGE on one segment) and one unminted gap (panel P2) both flagged."""
+    """planted: one duplicate (two live production SEG-IMAGE on one segment) and one unminted gap (panel P2) both flagged;
+    with PDF-PANEL-IMAGE under a production hold, that same P2 is owed-after-calibration, not a plain gap."""
     import tempfile, shutil
     d = tempfile.mkdtemp(); pl = os.path.join(d, "plans"); ji = os.path.join(pl, "job_instances")
     ok = 0
@@ -181,9 +203,20 @@ def selftest():
         assert rows[("PDF-PANEL-IMAGE", "unit-06", "S1", "P1")]["minted"] is True and not rows[("PDF-PANEL-IMAGE", "unit-06", "S1", "P1")]["dup"]; ok += 1
         assert res["summary"]["PDF-SEG-IMAGE"]["dups"] == 1 and res["summary"]["PDF-PANEL-IMAGE"]["gaps"] == 1; ok += 1
         assert rows[("PDF-SEGMENT", "unit-07", "", "")]["minted"] is False; ok += 1   # unit with nothing = gap
+        # planted hold: PANEL-IMAGE P2 stops being a plain gap, SEGMENT unit-07 stays one
+        hd = os.path.join(pl, "job_types", "_plan_jobs"); os.makedirs(hd)
+        json.dump({"holds": [{"type": "PDF-PANEL-IMAGE", "status": "active", "reason": "calibration"}]},
+                  open(os.path.join(hd, "production_holds.json"), "w"))
+        res2 = compute(load(pl), pl)
+        rows2 = {(r["type"], r["unit"], r["segment"], r["panel"]): r for r in res2["rows"]}
+        p2 = rows2[("PDF-PANEL-IMAGE", "unit-06", "S1", "P2")]
+        assert p2["held"] is True and p2["gap_kind"] == HELD_LABEL; ok += 1
+        assert res2["summary"]["PDF-PANEL-IMAGE"]["gaps"] == 0 and res2["summary"]["PDF-PANEL-IMAGE"]["held_gaps"] == 1; ok += 1
+        md = render(res2, "T")
+        assert f"## {HELD_LABEL} (1)" in md and "PDF-PANEL-IMAGE unit-06 S1P2" in md.split(f"## {HELD_LABEL} (1)")[-1].split("## Duplicates")[0]; ok += 1
     finally:
         shutil.rmtree(d, ignore_errors=True)
-    print(f"selftest PASS {ok}/5")
+    print(f"selftest PASS {ok}/8")
 
 if __name__ == "__main__":
     main()
