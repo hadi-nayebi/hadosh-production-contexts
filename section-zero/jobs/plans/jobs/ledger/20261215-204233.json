@@ -1,0 +1,70 @@
+[
+ {
+  "job_id": "TLDR-2037c",
+  "author": "ravi",
+  "files": [
+   "job_types/INDEX.md",
+   "job_types/_claims/locks/PDF-SEG-DRAFT.review.v5.lock",
+   "job_types/_reviews/PDF-SEG-DRAFT-ravi-r6.md"
+  ],
+  "deletes": [],
+  "lines_added": 44,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "PDF-SEG-DRAFT v5 r6 accept, resp5 majors verified",
+  "enqueued_at": 1797385282.5293655
+ },
+ {
+  "job_id": "TLDR-2037d",
+  "author": "ravi",
+  "files": [
+   "job_types/_reviews/PDF-SEG-DRAFT-ravi-r6.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "PDF-SEG-DRAFT r6 standards ids cited, review_check OK",
+  "enqueued_at": 1797385289.6990178
+ },
+ {
+  "job_id": "TLDR-2037e",
+  "author": "ravi",
+  "files": [
+   "job_types/_reviews/PDF-SEG-DRAFT-ravi-r6.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "PDF-SEG-DRAFT r6 standards one line, review_check OK verified",
+  "enqueued_at": 1797385298.5279207
+ },
+ {
+  "job_id": "TLDR-2037f",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/TLDR-2037f.md",
+   "plan/consent-ask-draft.md",
+   "plan/first-run-campaign-draft.md"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "?",
+  "what": "first-run/done: campaign+consent status 20:42 job2 redo, census 88/10",
+  "enqueued_at": 1797385316.474736
+ }
+]

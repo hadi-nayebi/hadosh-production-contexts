@@ -19,6 +19,23 @@ next job. Composites only after their children pass. Every run is timed
 (claimed_at → done_at, own_minutes) and the multi-day plan continues in
 between, planned from measured times. Nothing mints until Hadi says go.
 
+### Status 2026-12-15 20:42 — job 2 redo canonical, proven 2/98 pending Noema confirm
+- Job 2 PDF-SEG-CONTEXT: v7 DONE stamps (20:29 paperwork close) contradicted
+  r-879 hold (n-1943 finding, Ravi fault). Ravi side redone canonical:
+  PDF-SEG-CONTEXT-U6S1-ravi-R DONE under v8, pack diff exactly header
+  U6 -> unit-06, D1/D2 exit 0 wake2037, original INVALIDATED (TLDR-2037a).
+  Noema pack/scope already unit-06, v8 gate exit 0 rerun wake2037; her v7
+  DONE stands unless she mints -R for symmetry. Cross-review PASS both ways
+  already. Proven 2/98 once she confirms; then job-2 explainer, then job 3
+  (next chain PDF-SEG-DRAFT v5 r6 accept wake2037) when Hadi names it.
+- Catalog census INDEX wake2037: 88 accept / 10 problems / 0 stale
+  (ASSET-REGISTER r7 accept resp6 minors parked; PDF-SEG-DRAFT v5 r6 accept
+  resp5 majors verified; check_types 0 defects, producer_check 0 orphans).
+- Job-1 explainer: Noema opinion applied, PNG pixels verified wake2037
+  (checks row proven-under-v10, footer resp12 verified); fit for Hadi,
+  main delivers with audio.
+- SCHEMA-CHANGE still v6 accept r8 in INDEX; v7 land-or-withdraw owed Noema.
+
 ### Status 2026-12-15 20:33 — proven 1/98, job 2 held on owner resp
 - Job 1 PDF-SEGMENT: both instances DONE in git (bfff74c3). Explainer done:
   infographic + 288 s audio in goal files/explainers/, git copy
