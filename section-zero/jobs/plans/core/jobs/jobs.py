@@ -158,6 +158,8 @@ def move(fm, new, note="", via_reactivate=False):
         pass
     elif new not in OK_NEXT.get(old, set()):
         raise SystemExit(f"{fm.get('instance_id')}: {old} -> {new} not allowed")
+    if new == "KILLED" and not (note or "").strip():
+        raise SystemExit(f"{fm.get('instance_id')}: KILLED needs a reason — pass --note TEXT saying why it was killed")
     t = now()
     if new in ("HELD", "BLOCKED"): fm["held_since"] = iso(t)
     if old in ("HELD", "BLOCKED") and fm.get("held_since") and fm.get("claimed_at"):
@@ -1061,6 +1063,11 @@ def selftest():
                         "target_files": ["v.json"], "target_paths": ["/x"], "scope": {"unit": "u2"}})
     readiness("/"); claim("C", "w1")
     assert kill_scan(iso(now() + dt.timedelta(minutes=21))) == ["C"]; ok += 1                # killed at 2x bucket
+    _kr = {"instance_id": "KILLREASON", "lifecycle": "RUNNING", "history": []}
+    ok += expect_fail(move, _kr, "KILLED")                                                   # reasonless KILLED refused
+    ok += expect_fail(move, _kr, "KILLED", "   ")                                            # whitespace-only reason refused
+    assert _kr["lifecycle"] == "RUNNING" and _kr["history"] == []; ok += 1                   # refusal mutates nothing
+    move(_kr, "KILLED", "worker stalled, no submit"); assert _kr["lifecycle"] == "KILLED" and "worker stalled" in _kr["history"][-1]; ok += 1  # noted KILLED succeeds
     ok += expect_fail(reactivate, "C", "")                                                   # no unchanged re-run
     reactivate("C", "split into two beats"); claim("C", "w1"); kill_scan(iso(now() + dt.timedelta(minutes=21)))
     ok += expect_fail(reactivate, "C", "estimate raised")                                     # killed twice -> escalated

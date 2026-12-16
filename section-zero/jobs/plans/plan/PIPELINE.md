@@ -1,3 +1,6 @@
+# PIPELINE — testing / graduated / next (generated 2026-12-16T22:08:24Z by core/jobs/pipeline.py; do not hand-edit)
+
+Instances 462: BLOCKED 1, CLAIMABLE 22, DONE 393, HELD 12, INVALIDATED 23, KILLED 3, REJECTED 6, SUBMITTED 2. Claimable now 22 (noema/production 3, noema/test 19); awaiting cross-review 2.
 # PIPELINE — testing / graduated / next (generated 2026-12-16T22:07:20Z by core/jobs/pipeline.py; do not hand-edit)
 
 Instances 462: BLOCKED 1, CLAIMABLE 20, DONE 393, HELD 15, INVALIDATED 23, KILLED 3, REJECTED 6, SUBMITTED 1. Claimable now 20 (noema/test 20); awaiting cross-review 1.
@@ -5,6 +8,7 @@ Catalog: 101 counted + 1 unlisted draft (TLDR-NOEMA); star denominator 505.
 
 TEST SLOTS OPEN: 0 (non-TLDR types in testing 3/3: ASSET-PLAN, PDF-FRESH-CHECK, PDF-LEGIBILITY, Hadi 2026-12-16 12:19; TLDR/lane types 2, uncapped)
 MINT-AHEAD THIN (<2 open test instances): per-lane owed: ravi-reviewer PDF-FRESH-CHECK 0/2 — mint-on-claim consumes queue fills at claim; thin with queue 0 = lead/sprint enqueues fills
+CLAIMABLE-AHEAD PER LANE: ravi-builder 3, ravi-reviewer 3, noema-builder 20, noema-reviewer 10 (role x side, picker classification: test rounds side-bound, production pool both sides)
 CLAIMABLE-AHEAD PER LANE: ravi-builder 0, ravi-reviewer 0, noema-builder 18, noema-reviewer 7 (role x side, picker classification: test rounds side-bound, production pool both sides)
 CAP-BOUND ASSET-PLAN: stars 3/5, 14 round(s) in flight, room -12 — graduation cap forbids new rounds; waiting on pair completion, mint-ahead yields
 CAP-BOUND PDF-LEGIBILITY: stars 0/5, 6 round(s) in flight, room -1 — graduation cap forbids new rounds; waiting on pair completion, mint-ahead yields
@@ -12,6 +16,7 @@ RED LANE EMPTY ravi-reviewer: 0 claimable while rounds owed: PDF-FRESH-CHECK (st
 
 ## TESTING (in star rounds, not graduated)
 
+- ASSET-PLAN v20 stars 3/5 post-star versions [20] | CLAIMABLE 12, DONE 25, KILLED 2, SUBMITTED 2
 - ASSET-PLAN v20 stars 3/5 post-star versions [20] | CLAIMABLE 13, DONE 25, KILLED 2, SUBMITTED 1
   - ASSET-PLAN-U1-noema-R11 CLAIMABLE
   - ASSET-PLAN-U1-noema-R16 CLAIMABLE
@@ -19,6 +24,7 @@ RED LANE EMPTY ravi-reviewer: 0 claimable while rounds owed: PDF-FRESH-CHECK (st
   - ASSET-PLAN-U2-noema-R12 CLAIMABLE
   - ASSET-PLAN-U2-noema-R17 CLAIMABLE
   - ASSET-PLAN-U2-noema-R21 SUBMITTED
+  - ASSET-PLAN-U2-noema-R6 SUBMITTED
   - ASSET-PLAN-U2-noema-R6 CLAIMABLE
   - ASSET-PLAN-U3-noema-R13 CLAIMABLE
   - ASSET-PLAN-U3-noema-R18 CLAIMABLE
