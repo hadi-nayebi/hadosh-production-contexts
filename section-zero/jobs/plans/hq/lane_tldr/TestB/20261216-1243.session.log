@@ -1,0 +1,20 @@
+session_id: testb-worker-20261216124349-6a76172d
+12:43:52 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+12:43:52 step 1 EXIT 0 read OPS-LANE-TLDR type
+12:43:56 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; ls plans/hq/lane_tldr/TestB/20261216-1241*
+12:44:08 step 2 EXIT 0 fresh git fetched, previous TLDR+resp present
+12:44:12 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1243 --side ravi --claim
+12:44:22 step 3 EXIT 4 lane_wake claim (see wake output)
+12:44:44 step 4 RUN cat plans/hq/lane_tldr/TestB/20261216-1241.md (retro-logged)
+12:44:44 step 4 EXIT 0 previous picked-none TLDR shape read
+12:44:44 step 5 RUN write TLDR file plans/hq/lane_tldr/TestB/20261216-1243.md
+12:44:44 DECIDE picked none per lane_wake exit 4, stop per body step 1, stamps none/none
+12:44:44 step 5 EXIT 0 TLDR written
+12:44:48 step 6 RUN OPS-LANE-TLDR deliverable1 check on plans/hq/lane_tldr/TestB/20261216-1243.md
+12:44:49 step 6 EXIT 1 deliverable1 check
+12:44:54 step 6 RUN retry deliverable1 check via yaml front-matter parse (first parse failed JSONDecodeError)
+12:44:54 step 6 EXIT 1 deliverable1 check retry
+12:44:58 step 6 RUN retry deliverable1 check splitting front matter on newline--- (prior splits hit --- inside check)
+12:44:58 step 6 EXIT 0 deliverable1 check
+12:45:05 step 7 RUN sed session RUN count to 9 (step6 parse retries), rerun deliverable1 check, python3 plans/context/jobcommit.py TLDR-B1243 "TestB 1243 picked none lane_wake exit 4" --files plans/hq/lane_tldr/TestB/20261216-1243.md plans/hq/lane_tldr/TestB/20261216-1243.session.log --author ravi
+12:45:06 step 7 EXIT 0 check+jobcommit queued TLDR-B1243

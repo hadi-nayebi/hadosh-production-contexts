@@ -1,0 +1,11 @@
+session_id: prod1244-0482d6d7538e
+12:44:39 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+12:44:40 step 1 EXIT 0 fresh fetch muse/sz-jobs
+12:44:47 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1244 --side ravi --run-kind production --claim
+12:44:57 step 2 EXIT 4 lane_wake claim
+12:45:10 DECIDE exit 4 picked none, MINIMAL TLDR per body step 1; previous 1241 TLDR paired with resp
+12:45:10 step 3 RUN write TLDR plans/hq/lane_tldr/Production/20261216-1244.md
+12:45:10 step 3 EXIT 0 TLDR written
+12:45:14 step 4 RUN python3 TLDR shape check (picked-none coherence, bound lines once)
+12:45:14 step 4 EXIT 0 TLDR shape check
+12:45:21 step 5 RUN python3 plans/context/jobcommit.py TLDR-P1244 "Production 1244 picked none exit 4" --files plans/hq/lane_tldr/Production/20261216-1244.md plans/hq/lane_tldr/Production/20261216-1244.session.log --author ravi

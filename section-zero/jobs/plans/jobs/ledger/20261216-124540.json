@@ -1,0 +1,105 @@
+[
+ {
+  "job_id": "MAIN-1244a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1066.lock",
+   "hq/inbox_ravi/r-1066.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-1066 coverage/lessons/shared-pool evidence to Noema",
+  "enqueued_at": 1797443066.559072
+ },
+ {
+  "job_id": "CLAIM-Context-1244",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U7S2-ravi-CONF.md"
+  ],
+  "deletes": [],
+  "lines_added": 192,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-DRAFT-U7S2-ravi-CONF by Context-1244 before work",
+  "enqueued_at": 1797443086.8508308
+ },
+ {
+  "job_id": "TLDR-B1243",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1243.md",
+   "hq/lane_tldr/TestB/20261216-1243.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1243 picked none lane_wake exit 4",
+  "enqueued_at": 1797443106.05811
+ },
+ {
+  "job_id": "TLDR-1242a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1067.lock",
+   "hq/inbox_ravi/r-1067.md",
+   "job_instances/PDF-SEG-DRAFT-U7S2-ravi-CONF.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-1067 answer n-2189 audit, LEGIBILITY R2 cross-review divergence, DRAFT v15 CONF mint",
+  "enqueued_at": 1797443122.105811
+ },
+ {
+  "job_id": "TLDR-P1244",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1244.md",
+   "hq/lane_tldr/Production/20261216-1244.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1244 picked none exit 4",
+  "enqueued_at": 1797443122.198571
+ },
+ {
+  "job_id": "SWEEP-1245",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1241-resp.md",
+   "hq/team_ravi/context-20261216-1242__context__1242.md",
+   "hq/team_ravi/production-20261216-1242__production__1242.md",
+   "hq/team_ravi/testb-20261216-1242__testb__1242.md"
+  ],
+  "deletes": [],
+  "lines_added": 48,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 24 drifted text files"
+ }
+]
