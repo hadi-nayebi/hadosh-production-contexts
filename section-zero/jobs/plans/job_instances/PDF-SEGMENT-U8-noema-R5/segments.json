@@ -1,0 +1,18 @@
+{
+ "transcript_sha": "f120a07aba8fe00715412cc6377198afaec66cff",
+ "unit": "unit-08",
+ "segments": [
+  {"id": "S1", "beats": ["B079.1", "B079.2"],
+   "panels": [{"id": "P1", "beats": ["B079.1"]}, {"id": "P2", "beats": ["B079.2"]}],
+   "consolidations": []},
+  {"id": "S2", "beats": ["B079.3", "B079.4", "B079.5", "B079.6"],
+   "panels": [{"id": "P3", "beats": ["B079.3"]}, {"id": "P4", "beats": ["B079.4", "B079.5"]}, {"id": "P5", "beats": ["B079.6"]}],
+   "consolidations": [{"panel": "P4", "beats": ["B079.4", "B079.5"], "why": "surface point hides whole interior path"}]},
+  {"id": "S3", "beats": ["B080", "B080.1", "B082.1", "B082.2"],
+   "panels": [{"id": "P6", "beats": ["B080", "B080.1"]}, {"id": "P7", "beats": ["B082.1"]}, {"id": "P8", "beats": ["B082.2"]}],
+   "consolidations": [{"panel": "P6", "beats": ["B080", "B080.1"], "why": "descend into readable gender neighborhoods"}]},
+  {"id": "S4", "beats": ["B082.4", "B082.5", "B082.6", "B082.7", "B082.8"],
+   "panels": [{"id": "P9", "beats": ["B082.4", "B082.5"]}, {"id": "P10", "beats": ["B082.6", "B082.7"]}, {"id": "P11", "beats": ["B082.8"]}],
+   "consolidations": [{"panel": "P9", "beats": ["B082.4", "B082.5"], "why": "silent rise reveals scattered familiar arrows"}, {"panel": "P10", "beats": ["B082.6", "B082.7"], "why": "far pullback reveals shared leaning direction"}]}
+ ]
+}

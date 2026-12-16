@@ -95,7 +95,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U8-noema-R5
 type_version: 16
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'Job 1 round 5 (star 5/5 graduation attempt) on PDF-SEGMENT v16: segment unit-08 locked transcript, new real input per vary-input ruling Hadi 23:28 (round 4 was unit-07); Noema side, lane TLDR
   picks CLAIMABLE; output kept as real draft, not shown to Hadi before Unit 6 stamped'
@@ -123,13 +123,13 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: noema-queueR121
+claimed_at: '2026-12-16T05:17:54+00:00'
 maker_run: ''
 held_since: '2026-12-16T05:14:02+00:00'
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T05:18:36+00:00'
+own_minutes: 0.7
 attempts: 0
 side: noema
 priority: 20
@@ -139,8 +139,12 @@ history:
 - 2026-12-16T05:14:00+00:00 PLANNED->PENDING minted
 - 2026-12-16T05:14:02+00:00 PENDING->HELD waiting plans/context/compartments/unit-08.json
 - 2026-12-16T05:14:21+00:00 HELD->CLAIMABLE inputs ready
+- 2026-12-16T05:17:54+00:00 CLAIMABLE->CLAIMED by noema-queueR121
+- 2026-12-16T05:18:36+00:00 CLAIMED->RUNNING
+- 2026-12-16T05:18:36+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEGMENT-U8-noema-R5/segments.json
 held_count: 1
-kill_at: ''
+kill_at: '2026-12-16T05:37:54+00:00'
+seal_output: plans/job_instances/PDF-SEGMENT-U8-noema-R5/segments.json
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments

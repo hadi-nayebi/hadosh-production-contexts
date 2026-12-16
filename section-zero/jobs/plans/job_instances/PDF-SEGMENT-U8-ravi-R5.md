@@ -95,7 +95,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U8-ravi-R5
 type_version: 16
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'Job 1 round 5 (star 5/5 graduation attempt) on PDF-SEGMENT v16: segment unit-08 locked transcript, new real input per vary-input ruling Hadi 23:28 (round 4 was unit-07); Ravi side, Context TLDR
   worker picks CLAIMABLE; output kept as real draft, not shown to Hadi before Unit 6 stamped'
@@ -141,8 +141,16 @@ history:
 - 2026-12-16T05:10:32+00:00 CLAIMABLE->CLAIMED by Context-0010
 - 2026-12-16T05:12:21+00:00 CLAIMED->RUNNING
 - 2026-12-16T05:12:21+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEGMENT-U8-ravi-R5/segments.json
+- 2026-12-16T05:17:46+00:00 SUBMITTED->IN_REVIEW by noema
+- 2026-12-16T05:17:46+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T05:30:32+00:00'
 seal_output: plans/job_instances/PDF-SEGMENT-U8-ravi-R5/segments.json
+review:
+  by: noema
+  verdict: 'yes'
+  evidence: 'queueR121 cross-review: 3/3 deliverable checks re-run verbatim exit 0; sample 5 claims vs locked transcript 0/5 wrong (S1 hypersphere ball, S2 12k perpendicular + hidden path, S3 gender step,
+    S4 plurality, S5 English shared direction); 5 segments/13 panels'
+  at: '2026-12-16T05:17:46+00:00'
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments
