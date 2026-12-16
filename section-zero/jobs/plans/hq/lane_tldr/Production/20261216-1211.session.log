@@ -1,0 +1,24 @@
+session_id: prod1211-1c82f7285a8d
+12:11:36 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+12:11:36 step 1 EXIT 0 fetched ccf501bce batch 12:10:45
+12:11:36 step 2 RUN read plans/job_types/ops/OPS-LANE-TLDR.md v11 and previous 20261216-1208 TLDR+resp
+12:11:36 step 2 EXIT 0 previous resp present
+12:11:39 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1211 --side ravi --run-kind production --claim
+12:12:14 step 3 EXIT 0 claimed PDF-SEG-IMAGE-U13S7-ravi-PROD kill 17:32:04Z
+12:12:14 DECIDE history: transcript_sha now git hash 488d3f02, verify before lettering; skill pinned f563cd7b
+12:12:16 step 4 RUN read history files + instance + draft + provenance + existing pages.json
+12:12:29 step 4 EXIT 0 draft P15/P16 2 balloons each axis [] pages.json present correct transcript hash 488d3f02 images viewed match briefs
+12:12:29 step 5 RUN python3 plans/core/jobs/jobs.py --help
+12:12:42 step 5 EXIT 0 seal --output pages.json pattern confirmed
+12:12:42 step 6 RUN write submit note result SUBMITTED pages S7 P15+P16
+12:12:42 step 6 EXIT 0 submit note written
+12:12:46 step 7 RUN python3 deliverable checks from instance front matter (4 checks)
+12:13:07 step 7 EXIT 0 4/4 deliverable checks exit 0
+12:13:07 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U13S7-ravi-PROD --output plans/job_instances/PDF-SEG-IMAGE-U13S7-ravi-PROD/pages.json
+12:13:15 step 8 EXIT 0 SUBMITTED own 1.1 done 17:13:08Z
+12:13:15 step 9 RUN read remaining HISTORY files (heads) Context1205log Prod1202log 1205resp 1208resp 1208log U13S4 U13S6 TestB1152 1204 1204resp
+12:13:15 step 9 EXIT 0 history files read
+12:13:23 step 10 RUN write TLDR 20261216-1211.md and run OPS-LANE-TLDR v11 checks
+12:13:34 step 10 EXIT 0 OPS-LANE-TLDR checks 2/2 exit 0 total 6/6
+12:13:34 step 11 RUN python3 plans/context/jobcommit.py TLDR-P1211 "Production 1211 PDF-SEG-IMAGE-U13S7 SUBMITTED" --files plans/job_instances/PDF-SEG-IMAGE-U13S7-ravi-PROD.md plans/job_instances/PDF-SEG-IMAGE-U13S7-ravi-PROD/pages.json plans/hq/inbox_ravi/PDF-SEG-IMAGE-U13S7-ravi-PROD-submit.md plans/hq/lane_tldr/Production/20261216-1211.md plans/hq/lane_tldr/Production/20261216-1211.session.log --author ravi
+12:13:46 step 11 EXIT 0 QUEUED TLDR-P1211 depth 1

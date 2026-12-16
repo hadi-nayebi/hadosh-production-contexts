@@ -96,7 +96,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-IMAGE-U13S7-ravi-PROD
 type_version: 11
-lifecycle: CLAIMED
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-SEG-IMAGE production unit-13 S7: place panels P15, P16 and letter balloons from DONE draft + DONE panel images'
 source:
@@ -127,8 +127,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T17:13:08+00:00'
+own_minutes: 1.1
 attempts: 1
 writer: Noema
 reviewer_writer: Ravi
@@ -157,6 +157,10 @@ history:
 - '2026-12-16T17:09:27+00:00 BLOCKED->CLAIMABLE attempt 1: transcript_sha pin corrected sha256 89109158 -> git hash-object 488d3f02 (lettering check compares git hash-object; same bytes, mint fill format
   fault tldr1202; S1-S3/S6 already 40hex)'
 - 2026-12-16T17:12:04+00:00 CLAIMABLE->CLAIMED by Production-1211
+- 2026-12-16T17:13:08+00:00 CLAIMED->RUNNING
+- 2026-12-16T17:13:08+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-IMAGE-U13S7-ravi-PROD/pages.json
+- 2026-12-16T17:14:21+00:00 SUBMITTED->IN_REVIEW by Production-agent
+- 2026-12-16T17:14:21+00:00 IN_REVIEW->DONE
 held_since: '2026-12-16T17:04:19+00:00'
 attempt_history:
 - id: PDF-SEG-IMAGE-U13S7-ravi-PROD
@@ -172,6 +176,14 @@ kill_at: '2026-12-16T17:32:04+00:00'
 chain_strikes: 0
 skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
 skill_sha: f563cd7b84114e4a327b15e26fa8437e5890d9cfe518c8d118b227e96dd22b61
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-IMAGE-U13S7-ravi-PROD/pages.json
+reviewed_at: '2026-12-16T17:14:21+00:00'
+review_wait_minutes: 1.2
+review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: checks 6/6
+  at: '2026-12-16T17:14:21+00:00'
 ---
 # PDF-SEG-IMAGE — Place panels and letter balloons
 ## 1. Start
