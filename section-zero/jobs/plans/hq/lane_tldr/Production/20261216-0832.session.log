@@ -1,0 +1,37 @@
+session_id: prod-0832-42cc4433
+08:32:19 step 1 RUN cd ~/workspace/section-zero/polish && ls plans/job_types/ops/OPS-LANE-TLDR.md plans/core/jobs/lane_wake.py && date
+08:32:19 step 1 EXIT 0 type and picker present, stamp 20261216-0832
+08:32:25 step 2 RUN read plans/job_types/ops/OPS-LANE-TLDR.md (v11) ; cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+08:32:27 step 2 EXIT 0 fetch ok, FETCH_HEAD 569c2adbb
+08:32:36 step 3 RUN ls -t plans/hq/lane_tldr/Production/ | head -30
+08:32:36 step 3 EXIT 0 previous TLDR 20261216-0829 with -resp present
+08:32:45 step 4 RUN cat plans/hq/lane_tldr/Production/20261216-0829.md and -resp.md; uuidgen
+08:32:45 step 4 EXIT 127 previous picked none exit 3, resp present (blocked mint fault); uuidgen missing, used python uuid instead
+08:32:55 step 5 RUN mkdir -p plans/hq/lane_tldr/Production ~/workspace/scratch && python3 uuid
+08:32:55 step 5 EXIT 0 worker_session prod-0832-42cc4433
+DECIDE previous TLDR answered, proceed to claim production instance
+08:33:08 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0832 --side ravi --run-kind production --claim
+08:33:20 step 6 EXIT 0 CLAIMED PDF-PANEL-IMAGE-U6S2P4-ravi-PROD kill 08:43 EST, INJECTED history/skill/type v8
+08:33:27 step 7 RUN cat instance + briefs/P4.txt + briefs/P4.prompt.txt
+08:33:27 step 7 EXIT 0 brief: slot machine three dials blurred shapes, houseboat+cutter small below, no text
+08:33:33 step 8 RUN head history files (U12S7P16, U12S5P11, TestB 0800, 0804-resp, 0804, _later/PDF-PANEL-IMAGE) + sha256sum sources
+08:33:33 step 8 EXIT 0 all 4 source shas match instance pins
+DECIDE history: avoid collage split (U8S3P4), extra figures/telescope mostly-black (U8S3P5), no text; single scene, count dials=3
+08:34:00 step 9 RUN media.image_gen prompt verbatim from P4.prompt.txt size 1920x1080 attempt 1
+08:34:20 step 9 EXIT 0 webp 1920x1080 id 47b8b827; viewed: extra boat fleets + axis grid + coins not in brief
+DECIDE attempt 1 composition miss, retry once verbatim per skill, never re-prompt
+08:34:30 step 10 RUN media.image_gen prompt verbatim attempt 2
+08:34:45 step 10 EXIT 0 webp 1920x1080 id a7eb3952; viewed: single scene, 3 dials blurred plain shapes, houseboat small below left, cutter small below right, dark void, no readable text
+08:34:58 step 11 RUN PIL convert attempt2 webp to plans/job_instances/PDF-PANEL-IMAGE-U6S2P4-ravi-PROD/P4.png + sha256
+08:34:58 step 11 EXIT 0 1920x1080 image_sha 95ca2dad prompt_sha 45c28774
+08:35:05 step 12 RUN write P4.provenance.txt (V9 keys + prompt_sha + image_sha) and inbox_ravi submit note
+08:35:05 step 12 EXIT 0 both written
+08:35:17 step 13 RUN three instance deliverable checks verbatim (dims/content/still-ext; jq+record-sha-full x2+provenance+awk x2; container note)
+08:35:20 step 13 EXIT 0 CHECK1:0 CHECK2:0 CHECK3:0
+08:35:36 step 14 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U6S2P4-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U6S2P4-ravi-PROD/P4.png
+08:35:36 step 14 EXIT 0 lifecycle SUBMITTED claimed_by Production-0832 own_minutes 2.3
+08:35:47 step 15 RUN write TLDR plans/hq/lane_tldr/Production/20261216-0832.md
+08:35:47 step 15 EXIT 0 TLDR written checks 5/5 claimed queued TLDR-P0832
+08:36:03 step 16 RUN OPS-LANE-TLDR v11 deliverable checks 1+2 extracted from type deliverables line, report_file/lane substituted (first yaml split attempt failed on embedded ---, retried line parse)
+08:36:26 step 16 EXIT 0 TLDRCHECK 1 0, TLDRCHECK 2 0; total checks 5/5
+08:36:30 step 17 RUN python3 plans/context/jobcommit.py TLDR-P0832 "Production 0832 PDF-PANEL-IMAGE-U6S2P4-ravi-PROD SUBMITTED" --files plans/job_instances/PDF-PANEL-IMAGE-U6S2P4-ravi-PROD.md plans/job_instances/PDF-PANEL-IMAGE-U6S2P4-ravi-PROD/P4.png plans/job_instances/PDF-PANEL-IMAGE-U6S2P4-ravi-PROD/P4.provenance.txt plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U6S2P4-ravi-PROD-submit.md plans/hq/lane_tldr/Production/20261216-0832.md plans/hq/lane_tldr/Production/20261216-0832.session.log --author ravi
