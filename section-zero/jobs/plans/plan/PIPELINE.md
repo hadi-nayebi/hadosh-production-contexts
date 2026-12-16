@@ -1,17 +1,13 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T14:04:19Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T14:05:48Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 290: BLOCKED 1, CLAIMABLE 9, CLAIMED 1, DONE 251, HELD 8, INVALIDATED 13, REJECTED 6, SUBMITTED 1. Claimable now 9 (noema/production 8, noema/test 1); awaiting cross-review 1.
-# PIPELINE — testing / graduated / next (generated 2026-12-16T14:03:32Z by core/jobs/pipeline.py; do not hand-edit)
-
-Instances 290: BLOCKED 1, CLAIMABLE 11, DONE 251, HELD 8, INVALIDATED 13, REJECTED 6. Claimable now 11 (noema/production 8, noema/test 1, ravi/production 1, ravi/test 1); awaiting cross-review 0.
+Instances 290: BLOCKED 1, CLAIMABLE 10, DONE 252, HELD 8, INVALIDATED 13, REJECTED 6. Claimable now 10 (noema/production 8, noema/test 1, ravi/production 1); awaiting cross-review 0.
 
 ## TESTING (in star rounds, not graduated)
 
 - OPS-LANE-RESPOND v9 stars 0/5 | no instances
 - OPS-LANE-TLDR v11 stars 0/5 | no instances
-- PDF-ASSEMBLE v10 stars 0/5 | CLAIMABLE 1, SUBMITTED 1
+- PDF-ASSEMBLE v10 stars 0/5 | CLAIMABLE 1, DONE 1
   - PDF-ASSEMBLE-U12-noema-R1 CLAIMABLE
-  - PDF-ASSEMBLE-U12-ravi-R1 SUBMITTED
 
 ## GRADUATED (production instances minted for this video)
 
@@ -26,8 +22,6 @@ Instances 290: BLOCKED 1, CLAIMABLE 11, DONE 251, HELD 8, INVALIDATED 13, REJECT
   - PDF-PANEL-IMAGE-U11S6P14-noema-PROD CLAIMABLE
 - PDF-SEG-CONTEXT v12 stars 5/5 | DONE 44, INVALIDATED 2
 - PDF-SEG-DRAFT v15 stars 5/5 post-star versions [15] | DONE 45, INVALIDATED 1
-- PDF-SEG-IMAGE v11 stars 5/5 | CLAIMED 1, DONE 17, INVALIDATED 3
-  - PDF-SEG-IMAGE-U9S5-ravi-PROD CLAIMED
 - PDF-SEG-IMAGE v11 stars 5/5 | CLAIMABLE 1, DONE 17, INVALIDATED 3
   - PDF-SEG-IMAGE-U9S5-ravi-PROD CLAIMABLE
 - PDF-SEGMENT v16 stars 5/5 | DONE 8, REJECTED 3

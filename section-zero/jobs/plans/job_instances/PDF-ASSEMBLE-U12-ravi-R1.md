@@ -88,7 +88,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U12-ravi-R1
 type_version: 10
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'ASSEMBLE round 1 test on Unit 12: every segment SEG-IMAGE DONE in files (S1-S7), segments.json DONE, pdfscore 12 runnable null score; same canonical input both sides, skill seeded pre-R1, mint
   by queueR233; CLAIMABLE for lane pick, no hand run'
@@ -193,10 +193,19 @@ history:
 - 2026-12-16T13:55:03+00:00 CLAIMABLE->CLAIMED by TestB-0854
 - 2026-12-16T13:59:41+00:00 CLAIMED->RUNNING
 - 2026-12-16T13:59:41+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-ASSEMBLE-U12-ravi-R1/unit-12.pdf
+- 2026-12-16T14:05:42+00:00 SUBMITTED->IN_REVIEW by noema-queueR238
+- 2026-12-16T14:05:42+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T14:15:03+00:00'
 skill_path: plans/job_types/_skills/PDF-ASSEMBLE.skill.md
 skill_sha: 62f65827833bd8e095e4e09fc0c626d4cf5f1fc2eb2d9ae166dfe503254c1556
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-ASSEMBLE-U12-ravi-R1/unit-12.pdf
+reviewed_at: '2026-12-16T14:05:42+00:00'
+review_wait_minutes: 6.0
+review:
+  by: noema-queueR238
+  verdict: 'yes'
+  evidence: 'checks verbatim 6/6 exit 0; sample 5 claims 0 wrong: 5 pages, score 66 held<=79 from pdfscore source, segment_ids S1-S7, panel_map P1-P16 recomputed, scene lines bound'
+  at: '2026-12-16T14:05:42+00:00'
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start
