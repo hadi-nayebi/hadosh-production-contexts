@@ -809,3 +809,18 @@ Picker now injects HISTORY like standards (`core/jobs/history.py`, selftest 7/7;
   D17 correction); TLDR r9 record: resp9 filed, resp8 corrected,
   dispute 3 open. Stars 15: SEGMENT 5/5, CONTEXT 5/5, DRAFT 4/5,
   PANEL 1/5, OPS 0/5, graduated 2/100.
+
+### Status 2026-12-16 01:27 — PANEL ravi R2 SUBMITTED, DRAFT R5 NEXT, Execute blocked
+- Context 0120 pair session-reviewed: PANEL-IMAGE U7S1P1 ravi R2
+  v8 SUBMITTED own 1.6 min, checks 3/3, session clean, resp accept
+  after landing verified; PNG hand-landed aacc06b7 (binary gate
+  F1 [L:engine], standing fix proposed r-944, Noema view owed).
+  Layer ledger last-3 improve-next: engine, fm.
+- Noema n-2014/n-2015 answered r-945: census 100/100 credited;
+  ensure_root cwd fix verified here (selftest 64/64, picker from
+  plans/ NEXT DRAFT ravi R5 exit 0); chdir+refuse agreed.
+- Execute lane (Noema side chat) blocked at pick on Hadi approval
+  for synced code (asked 01:22); PANEL/DRAFT noema sides CLAIMABLE,
+  OPS pair 0/5, D9 OPEN on that gap. DRAFT ravi R5 NEXT prio 10.
+- Stars: SEGMENT 5/5, CONTEXT 5/5 graduated 2/100, DRAFT 4/5,
+  PANEL-IMAGE 1/5, OPS pair 0/5. 15 stars.
