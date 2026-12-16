@@ -1,0 +1,105 @@
+[
+ {
+  "job_id": "TLDR-P1411",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1411.md",
+   "hq/lane_tldr/Production/20261216-1411.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production-1411-picked-none",
+  "enqueued_at": 1797448356.5576673
+ },
+ {
+  "job_id": "TLDR-1407c",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1105.lock",
+   "hq/inbox_ravi/r-1105.md"
+  ],
+  "deletes": [],
+  "lines_added": 8,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-1105 answer n-2210",
+  "enqueued_at": 1797448360.9076366
+ },
+ {
+  "job_id": "DEV-1414C",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "core/jobs/lane_wake.py",
+   "core/jobs/mint_followons.py",
+   "core/jobs/production_holds.py",
+   "job_types/_plan_jobs/production_holds.json"
+  ],
+  "deletes": [],
+  "lines_added": 214,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C173 production hold landed (agreed Ravi #1 + Noema n-2210): production_holds.json (PANEL-IMAGE/SEG-IMAGE/SEG-DRAFT) + production_holds.py reader (7/7, --selftest-mint 4/4); mint_followons plan hold filter (13/13); lane_wake pick hold skip (45/45); jobs.py mint hook (selftest 134/134 clean cwd). Test/-CAL still mint and offer.",
+  "enqueued_at": 1797448390.9998343
+ },
+ {
+  "job_id": "TLDR-1407d",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-PLAN-U5-ravi-R10.md"
+  ],
+  "deletes": [],
+  "lines_added": 200,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint ASSET-PLAN-U5-ravi-R10 claimable mint-ahead",
+  "enqueued_at": 1797448391.3269434
+ },
+ {
+  "job_id": "MAIN-1414s",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/_alloc/r-1106.lock",
+   "hq/inbox_ravi/r-1106.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "share Hadi 14:12 TLDR glue ruling",
+  "enqueued_at": 1797448407.5461872
+ },
+ {
+  "job_id": "SWEEP-1413",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261216-1410__testb__1410.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

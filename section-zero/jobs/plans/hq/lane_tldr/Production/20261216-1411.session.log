@@ -1,0 +1,10 @@
+session_id: prod-worker-1411-1797448293
+14:11:42 step 0 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+14:11:45 step 0 EXIT 0 fresh fetch muse/sz-jobs
+14:11:45 step 1 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1411 --side ravi --run-kind production --claim
+14:12:14 step 1 EXIT 4 lane_wake output in scratch
+14:12:36 step 2 RUN write TLDR picked-none
+14:12:36 DECIDE exit 4 per body stop, no instance run
+14:12:36 step 2 EXIT 0 TLDR written
+14:12:36 step 3 RUN python3 plans/context/jobcommit.py TLDR-P1411 Production-1411-picked-none --files plans/hq/lane_tldr/Production/20261216-1411.md plans/hq/lane_tldr/Production/20261216-1411.session.log --author ravi
+14:12:36 step 3 EXIT 0 jobcommit queued TLDR-P1411

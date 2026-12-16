@@ -1,0 +1,44 @@
+{
+ "_about": "Production holds (deviation C173). A hold binds run_kind production of the type only; test rounds and -CAL calibration instances stay offered. Readers: core/jobs/production_holds.py (mint_followons, lane_wake pick, jobs mint). Release = set status released with both leads in agreed_by. Agreed: Ravi DEVIATION_TOP10 #1 + Noema n-2210 (production hold agreed; hold must live in files).",
+ "holds": [
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "status": "active",
+   "since": "2026-12-16",
+   "reason": "calibration vs approved U1-U5, Hadi 2026-12-16 12:53 + 13:54",
+   "release_condition": "calibration round per type scored against approved pages by a non-maker, both leads agree",
+   "agreed_by": [
+    "ravi",
+    "noema"
+   ],
+   "noema_view": "n-2210",
+   "source": "n-2210"
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "status": "active",
+   "since": "2026-12-16",
+   "reason": "calibration vs approved U1-U5, Hadi 2026-12-16 12:53 + 13:54",
+   "release_condition": "calibration round per type scored against approved pages by a non-maker, both leads agree",
+   "agreed_by": [
+    "ravi",
+    "noema"
+   ],
+   "noema_view": "n-2210",
+   "source": "n-2210"
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "status": "active",
+   "since": "2026-12-16",
+   "reason": "calibration vs approved U1-U5, Hadi 2026-12-16 12:53 + 13:54",
+   "release_condition": "calibration round per type scored against approved pages by a non-maker, both leads agree",
+   "agreed_by": [
+    "ravi",
+    "noema"
+   ],
+   "noema_view": "n-2210",
+   "source": "n-2210"
+  }
+ ]
+}

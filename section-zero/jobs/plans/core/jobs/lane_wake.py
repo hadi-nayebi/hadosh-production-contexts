@@ -15,6 +15,7 @@ Injection pipeline: INJECTORS (instance, history, lane+role overlay, standards) 
 import os, sys, argparse, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import jobs, history, json as _j
+import production_holds   # C173 production hold (read in pick)
 
 
 def standards_for(fm):
@@ -122,7 +123,7 @@ def in_pool(fm):
     side-owned; a side-less production instance still passes neither side (wake2348 fail-closed)."""
     return fm.get("run_kind") == "production" and side_of(fm) in ("ravi", "noema", "pool")
 
-def pick(cands, side=None, gate=standards_gate, run_kind=None, grads=None):
+def pick(cands, side=None, gate=standards_gate, run_kind=None, grads=None, holds=None):
     """cands = next_for(top=N) tuples (deadline, est, id, path, fm, body), already priority-sorted.
     Returns (chosen or None, skipped [(id, reason)]). Pure: the selftest plants every rule.
     Test lane: best pickable test instance first; graduated production only as fallback when
@@ -130,6 +131,7 @@ def pick(cands, side=None, gate=standards_gate, run_kind=None, grads=None):
     Production lane: production only. Ineligible production is reported skipped either way."""
     chosen_test, chosen_prod, skipped = None, None, []
     if grads is None: grads = graduated_types()
+    if holds is None: holds = production_holds.load()   # C173: held types offer no production (test/CAL still offered)
     for c in cands:
         fm = c[4]
         # watchdog1243 (Hadi 12:47, r-1070, D28 ruled): ONE production pool —
@@ -138,7 +140,8 @@ def pick(cands, side=None, gate=standards_gate, run_kind=None, grads=None):
         if fm.get("lifecycle", "CLAIMABLE") != "CLAIMABLE": skipped.append((c[2], f"lifecycle {fm.get('lifecycle')}: only CLAIMABLE is offered")); continue
         if side and side_of(fm) not in (side, "pool") and not in_pool(fm):
             skipped.append((c[2], f"side {side_of(fm)} != {side}")); continue
-        why = run_kind_gate(fm, run_kind, grads) or gate(fm)
+        why = (run_kind_gate(fm, run_kind, grads)
+               or production_holds.why_held(fm.get("type_id"), fm.get("run_kind"), fm.get("instance_id"), holds) or gate(fm))
         if why: skipped.append((c[2], why)); continue
         if (fm.get("run_kind") or "test") == "production":
             if chosen_prod is None: chosen_prod = c
@@ -351,7 +354,20 @@ def selftest():
     finally:
         os.chdir(_cwd3)
         if _sv is not None: os.environ["JOBS_VIDEO_JSON"] = _sv
-    print(f"lane_wake selftest PASS {ok}/40")
+    # C173 production hold (Hadi 2026-12-16 12:53 + 13:54): planted
+    H = {"T": {"reason": "calibration", "release_condition": "both agree", "agreed_by": ["ravi"]}}
+    ch, sk = pick([C("P-ravi-PROD", run_kind="production", type_id="T", type_version=10)], side="ravi", gate=lambda fm: None, run_kind="production", grads=G, holds=H)
+    assert ch is None and "production hold on T" in sk[0][1]; ok += 1                       # 41 held type: CLAIMABLE production not offered
+    ch, sk = pick([C("P-ravi-PROD", run_kind="production", type_id="T", type_version=10)], side="ravi", gate=lambda fm: None, run_kind="production", grads=G, holds={})
+    assert ch and ch[2] == "P-ravi-PROD"; ok += 1                                             # 42 same instance offered when no hold (hold is the only cause)
+    ch, sk = pick([C("Q-ravi-R5", run_kind="test", type_id="T", type_version=10)], side="ravi", gate=lambda fm: None, grads=G, holds=H)
+    assert ch and ch[2] == "Q-ravi-R5"; ok += 1                                               # 43 test round of a held type still offered
+    ch, sk = pick([C("T-U4S1-ravi-CAL", run_kind="test", type_id="T", type_version=10)], side="ravi", gate=lambda fm: None, grads=G, holds=H)
+    assert ch and ch[2] == "T-U4S1-ravi-CAL"; ok += 1                                         # 44 calibration instance still offered
+    ch, sk = pick([C("P-ravi-PROD", run_kind="production", type_id="T", type_version=10)], side="ravi", gate=lambda fm: None, run_kind="production", grads=G,
+                  holds={production_holds.BROKEN: "h unreadable: production refused (fail closed)"})
+    assert ch is None and "fail closed" in sk[0][1]; ok += 1                                  # 45 broken hold file: production refused
+    print(f"lane_wake selftest PASS {ok}/45")
 
 # Claim-commit gate (r-1034/n-2141, duplicate claim Execute 0810+0834): a claim that only
 # exists in one side's local tree is invisible to the other side until seal, so both can

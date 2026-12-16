@@ -313,6 +313,15 @@ def mint(tid, fill):
         raise SystemExit(f"mint {tid}: declared instance_fill missing/null/empty {missing} — refill from producer instances, never mint unsealable (r-1025)")
     if fill.get("run_kind") and not str(fill.get("side") or "").strip():
         raise SystemExit(f"mint {tid}: run_kind {fill.get('run_kind')!r} without side — side-less instance is pickable by neither team (r-1025)")
+    # C173 (Hadi 2026-12-16 12:53 + 13:54): a type under a production hold
+    # (job_types/_plan_jobs/production_holds.json) mints no production
+    # instance — PANEL-IMAGE/SEG-IMAGE production is minted ad hoc through
+    # this path, not only by mint_followons. Test rounds and -CAL
+    # calibration instances still mint (calibration lifts the hold).
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import production_holds as _ph
+    _why = _ph.why_held(tid, fill.get("run_kind"), fill.get("instance_id"), _ph.load())
+    if _why: raise SystemExit(f"mint {tid}: {_why}")
     # n-1951 (job-3 rerun): an empty sha pin and a full-path lead_inbox both
     # sealed at mint and only failed at seal; refuse both shapes here.
     for s in fill.get("source") or []:

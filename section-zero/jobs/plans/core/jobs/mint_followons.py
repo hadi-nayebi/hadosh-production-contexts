@@ -28,6 +28,8 @@ scratch/pipe10/fills/ and calls jobs.py mint; --readiness then runs `jobs.py rea
 Exit 0 ok, 2 refused input (prints why).
 """
 import os, sys, re, json, subprocess, glob
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import production_holds   # C173: held graduated types mint no new production
 
 ROOT = os.path.expanduser("~/workspace/section-zero/polish")
 PL = os.path.join(ROOT, "plans")
@@ -95,7 +97,7 @@ def free_id(base, insts):
         if c not in insts: return c
         n += 1
 
-def plan(seg_id, insts, minted_ready):
+def plan(seg_id, insts, minted_ready, holds=None):
     if seg_id not in insts: raise SystemExit(f"STOP: {seg_id} not found in job_instances")
     sfm = insts[seg_id]
     if sfm.get("type_id") != "PDF-SEGMENT": raise SystemExit(f"STOP: {seg_id} is {sfm.get('type_id')}, not PDF-SEGMENT")
@@ -185,7 +187,15 @@ def plan(seg_id, insts, minted_ready):
                 notes.append(f"flag  {did}: {len(pids)} panels in one instance (U9 max was 4) — whole segment kept, size bucket risk")
             todo.append(("PDF-SEG-DRAFT", fill))
         prev_ctx = cid
-    return todo, notes
+    # C173 (Hadi 2026-12-16 12:53 + 13:54): a type under a production hold mints no new production
+    # instance; the note names the hold so the sprint report shows why the chain stopped.
+    if holds is None: holds = production_holds.load()
+    kept = []
+    for tid, fill in todo:
+        why = production_holds.why_held(tid, fill.get("run_kind"), fill.get("instance_id"), holds)
+        if why: notes.append(f"hold  {fill['instance_id']}: {why}")
+        else: kept.append((tid, fill))
+    return kept, notes
 
 def chain_sources(insts):
     """tldr1232 (D28 coverage): a unit whose production PDF-SEGMENT never reached DONE (Unit 7: PROD,
@@ -257,27 +267,27 @@ def selftest():
             x = {"instance_id": i, "type_id": t, "lifecycle": lc}; x.update(k); return x
         src = "plans/job_instances/SEG-A/segments.json"
         # 1 producer not DONE -> nothing
-        todo, notes = plan("SEG-A", {"SEG-A": fm("SEG-A", "PDF-SEGMENT", "SUBMITTED")}, set())
+        todo, notes = plan("SEG-A", {"SEG-A": fm("SEG-A", "PDF-SEGMENT", "SUBMITTED")}, set(), holds={})
         assert todo == [] and "lifecycle SUBMITTED" in notes[0]; ok += 1
         # 2 DONE -> exactly one link: S1 CONTEXT only (no S1 DRAFT, no S2 CONTEXT in the same wake)
         ins = {"SEG-A": fm("SEG-A", "PDF-SEGMENT", "DONE")}
-        todo, _ = plan("SEG-A", ins, set())
+        todo, _ = plan("SEG-A", ins, set(), holds={})
         assert [f["instance_id"] for _, f in todo] == ["PDF-SEG-CONTEXT-U77S1-ravi-PROD"], todo; ok += 1
         # 3 next wake: S1 CONTEXT exists CLAIMABLE (live) -> S1 DRAFT + S2 CONTEXT (each producer exists, not held)
         ins["PDF-SEG-CONTEXT-U77S1-ravi-PROD"] = fm("PDF-SEG-CONTEXT-U77S1-ravi-PROD", "PDF-SEG-CONTEXT", "CLAIMABLE",
             scope={"unit": "unit-77", "segment": "S1"}, source=[{"path": src}])
-        todo, _ = plan("SEG-A", ins, set())
+        todo, _ = plan("SEG-A", ins, set(), holds={})
         assert sorted(f["instance_id"] for _, f in todo) == ["PDF-SEG-CONTEXT-U77S2-ravi-PROD", "PDF-SEG-DRAFT-U77S1-ravi-PROD"], todo; ok += 1
         # 4 producer HELD -> its follow-on waits
         ins["PDF-SEG-CONTEXT-U77S1-ravi-PROD"]["lifecycle"] = "HELD"
-        todo, _ = plan("SEG-A", ins, set())
+        todo, _ = plan("SEG-A", ins, set(), holds={})
         assert "PDF-SEG-DRAFT-U77S1-ravi-PROD" not in [f["instance_id"] for _, f in todo]; ok += 1
         # 5 idempotent: everything covered -> nothing minted again
         ins["PDF-SEG-CONTEXT-U77S1-ravi-PROD"]["lifecycle"] = "DONE"
         for i, t, s in (("PDF-SEG-DRAFT-U77S1-ravi-PROD", "PDF-SEG-DRAFT", "S1"), ("PDF-SEG-CONTEXT-U77S2-ravi-PROD", "PDF-SEG-CONTEXT", "S2"),
                         ("PDF-SEG-DRAFT-U77S2-ravi-PROD", "PDF-SEG-DRAFT", "S2")):
             ins[i] = fm(i, t, "CLAIMABLE", scope={"unit": "unit-77", "segment": s}, source=[{"path": src}])
-        todo, _ = plan("SEG-A", ins, set())
+        todo, _ = plan("SEG-A", ins, set(), holds={})
         assert todo == [], todo; ok += 1
         # 7 tldr1232: a DONE ravi test segmentation cited by a live CONTEXT, unit with no DONE production SEGMENT -> scanned
         cs = {"SEG-A": fm("SEG-A", "PDF-SEGMENT", "DONE", side="ravi", scope={"unit": "unit-77"}),
@@ -290,16 +300,28 @@ def selftest():
         pin = {"SEG-A": fm("SEG-A", "PDF-SEGMENT", "DONE"),
                "N1": fm("N1", "PDF-SEG-CONTEXT", "CLAIMABLE", side="noema", run_kind="production",
                         scope={"unit": "unit-77", "segment": "S1"}, source=[{"path": "plans/job_instances/SEG-N/segments.json"}])}
-        todo, notes = plan("SEG-A", pin, set())
+        todo, notes = plan("SEG-A", pin, set(), holds={})
         assert todo == [] and "shared production pool" in notes[0] and "N1" in notes[0]; ok += 1
         pin["N1"]["lifecycle"] = "REJECTED"           # 10 dead foreign instance does not block
-        todo, _ = plan("SEG-A", pin, set())
+        todo, _ = plan("SEG-A", pin, set(), holds={})
         assert [f["instance_id"] for _, f in todo] == ["PDF-SEG-CONTEXT-U77S1-ravi-PROD"]; ok += 1
+        # 11 C173 production hold: DRAFT held -> S1 DRAFT not minted, named; CONTEXT (not held) still minted
+        ins11 = {"SEG-A": fm("SEG-A", "PDF-SEGMENT", "DONE"),
+                 "PDF-SEG-CONTEXT-U77S1-ravi-PROD": fm("PDF-SEG-CONTEXT-U77S1-ravi-PROD", "PDF-SEG-CONTEXT", "CLAIMABLE",
+                     scope={"unit": "unit-77", "segment": "S1"}, source=[{"path": src}])}
+        H = {"PDF-SEG-DRAFT": {"reason": "calibration", "release_condition": "both agree", "agreed_by": ["ravi"]}}
+        todo, notes = plan("SEG-A", ins11, set(), holds=H)
+        assert [f["instance_id"] for _, f in todo] == ["PDF-SEG-CONTEXT-U77S2-ravi-PROD"], todo
+        assert any(n.startswith("hold  PDF-SEG-DRAFT-U77S1-ravi-PROD") for n in notes), notes; ok += 1
+        todo, _ = plan("SEG-A", ins11, set(), holds={})          # 12 no hold -> DRAFT minted again (hold is the only cause)
+        assert "PDF-SEG-DRAFT-U77S1-ravi-PROD" in [f["instance_id"] for _, f in todo]; ok += 1
+        todo, notes = plan("SEG-A", ins11, set(), holds={production_holds.BROKEN: "x unreadable: production refused (fail closed)"})
+        assert todo == [] and sum("fail closed" in n for n in notes) == 2; ok += 1   # 13 broken hold file mints no production
         # 6 dry-run default writes nothing
         assert not os.path.exists(FILLS); ok += 1
     finally:
         ROOT, PL, INST, FILLS = keep; shutil.rmtree(d, ignore_errors=True)
-    print(f"selftest PASS {ok}/10")
+    print(f"selftest PASS {ok}/13")
 
 if __name__ == "__main__":
     main()
