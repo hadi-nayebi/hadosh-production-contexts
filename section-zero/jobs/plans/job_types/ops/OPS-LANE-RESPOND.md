@@ -3,7 +3,7 @@ type_id: OPS-LANE-RESPOND
 title: "Side-chat agent reviews every job its TLDR job did, acts, and communicates"
 group: ops
 subgroup: wake
-version: 3
+version: 4
 status: draft-for-review
 kind: atomic
 children: []
@@ -17,9 +17,9 @@ filter_tags: [ops, lane, respond, tldr]
 side_chats: [builder, reviewer, condenser]
 inputs: ["the delivered TLDR text and its file (OPS-LANE-TLDR)", "fresh muse/sz-jobs head", "the picked instance folder and its type file"]
 output: "one response file plans/hq/lane_tldr/<lane>/<stamp>-resp.md: verification of the TLDR against git, each action done (with commit) or routed (with destination), each finding routed to the owning type or a plan job; the same text posted in the side chat with a voice note"
-estimated_minutes: 4
-size_bucket: 5
-kill_at_minutes: 10
+estimated_minutes: 7
+size_bucket: 10
+kill_at_minutes: 20
 reviewer: non-maker
 review_method: "the lead's sprint reads the TLDR + response pair against git; pass only if every action in the TLDR has a matching done/routed line and every cited commit exists at remote head"
 film_or_system: system
@@ -30,7 +30,7 @@ ab_existing: record
 instance_fill: [objective, source, scope, target_files, target_paths, may_create_paths, tldr_file, response_file, lane]
 compartment: none
 info_flow: "review"
-deliverables: [{"kind": "response", "path": "<response_file>", "check": "bash -c \"r=<response_file>; t=<tldr_file>; test -s \\$r && head -1 \\$r | grep -q '^\\[LANE RESPONSE\\] ' && grep -q '^decision: ' \\$r && grep -q \\\"^re: \\$(basename \\$t .md)\\\" \\$r && n=\\$(sed -n '/^actions:/,\\$p' \\$t | grep -cE '^[0-9]+\\. '); m=\\$(grep -cE '^a[0-9]+: (done|routed) ' \\$r); test \\$m -ge \\$n\""}]
+deliverables: [{"kind": "response", "path": "<response_file>", "check": "python3 -c 'import re,sys,os; r=open(\"<response_file>\").read(); t=open(\"<tldr_file>\").read(); L=r.splitlines(); one=lambda k: [x[len(k)+2:] for x in L if x.startswith(k+\": \")]; req=[\"re\",\"picked\",\"tldr_commit\",\"verified\",\"review\",\"decision\",\"flow\",\"findings routed\"]; v={k:one(k) for k in req}; ok=bool(L) and re.fullmatch(r\"\\[LANE RESPONSE\\] <lane> [0-9]{4}\",L[0]) and all(len(v[k])==1 and len(v[k][0].strip())>=3 for k in req); stem=os.path.basename(\"<tldr_file>\")[:-3]; tp=re.search(r\"^picked: (.+)$\",t,re.M); tc=re.search(r\"^commit: (.+)$\",t,re.M); ok=ok and tp and tc and v[\"re\"][0]==stem and v[\"picked\"][0]==tp.group(1).strip() and v[\"tldr_commit\"][0]==tc.group(1).strip(); d=v[\"decision\"][0] if v[\"decision\"] else \"\"; ok=ok and bool(re.fullmatch(r\"accept|blocked \\u2014 .{10,}|rerun \\u2014 .{10,}\",d)); ok=ok and bool(re.fullmatch(r\"none|redo \\S+-R|reactivated \\S+|escalated .{3,}\",v[\"flow\"][0] if v[\"flow\"] else \"\")) and (d==\"accept\" or v[\"flow\"][0]!=\"none\"); acts=re.findall(r\"^([0-9]+)\\. \",t.split(\"\\nactions:\\n\",1)[1],re.M) if \"\\nactions:\\n\" in t else []; none=\"actions: none\" in t.splitlines(); al=[x for x in L if re.match(r\"a[0-9]+: \",x)]; ok=ok and (none and not al or not none and len(al)==len(acts)>0 and all(re.fullmatch(r\"a%d: (done (queued|TLDR-[0-9]{4}|[0-9a-f]{12,40})|routed .{3,})\"%(i+1),al[i]) for i in range(len(al)))); sys.exit(0 if ok else 1)'"}]
 git_schema: {}
 written_by: Ravi
 instance_id: ""
@@ -68,10 +68,10 @@ The picked instance folder, its type file at type_version, its deliverables and 
 3. Do every numbered action the TLDR lists, in order; each ends `done <commit>` or `routed <destination>` (owning type's `_later/` or problem line, plan job, lead inbox via the lead). Never hand-patch the instance or the type: defects go to their owner. (~2 min)
 3b. Manage the flow (Hadi 23:26): if decision is blocked/rerun because the output failed review, run `python3 plans/core/jobs/jobs.py review <instance_id> <lane>-agent reject "<evidence>"` so the engine mints `<instance_id>-R` back into the pending list (never hand-copy). If lane_wake reported KILLED, or the worker died or left an instance CLAIMED/RUNNING past its kill time, diagnose the step from its session log and run `jobs.py reactivate <id> "<what changed>"`; never reactivate unchanged; a second kill escalates to the lead. (~2 min)
 4. Communicate: post the run to the team channel (`python3 plans/hq/mailbox_tools/team_post.py --from <lane> --kind end-of-run ...`) and the HQ pointer to the lead (`python3 plans/context/hq_append.py append <msg.json>` into hq/HQ.json: lane, tldr stem, decision, -R or reactivation ids); this is the side chat's job, never the worker's. (~1 min)
-5. Write the response file and post the same text in the side chat: first line `[LANE RESPONSE] <lane> <HHMM>`, `re: <tldr file stem>`, `verified: <what held / what did not>`, `review: <findings on the output>`, `decision: <accept|blocked|rerun>`, one line per action `a<k>: done <commit>` or `a<k>: routed <where>`, `findings routed: <each with destination, or none>`, plus a voice note. Commit it with jobcommit. (~1 min)
+5. Write the response file and post the same text in the side chat: first line `[LANE RESPONSE] <lane> <HHMM>`, `re: <tldr file stem>`, `re: <tldr file stem>`, `picked: <the TLDR picked line, copied exactly>`, `tldr_commit: <the TLDR commit line, copied exactly>`, `verified: <what held / what did not, naming the commit read back at remote head>`, `review: <findings on the output>`, `decision: accept` or `decision: blocked — <fix needed, owner>` or `decision: rerun — <what changes>`, `flow: none` (accept only) or `flow: redo <instance_id>-R` / `flow: reactivated <instance_id>` / `flow: escalated <where>`, exactly one line per TLDR action in order `a<k>: done <commit sha, queued id or TLDR-HHMM>` or `a<k>: routed <where>` (no a-lines when the TLDR says `actions: none`), `findings routed: <each with destination, or none>`, plus a voice note. Commit it with jobcommit. (~1 min)
 ## 4. Done-check (deterministic)
-Deliverable check exits 0: response names the TLDR, and has at least as many done/routed lines as the TLDR has numbered actions.
+Deliverable check exits 0 (v4, r-912 decision/sha binding): first line `[LANE RESPONSE] <lane> HHMM`; each of re/picked/tldr_commit/verified/review/decision/flow/findings routed exactly once and non-empty; re equals the TLDR file stem and picked/tldr_commit equal the TLDR's own lines exactly (a response to a different run, or citing a commit the TLDR never claimed, refuses); decision is accept, or blocked/rerun with a reason, and blocked/rerun requires a non-none flow line naming the redo/reactivation/escalation the engine made; exactly one a<k> line per numbered TLDR action, in order, done carrying a sha/queued/TLDR id and routed carrying a destination (extra, missing, reordered or bare done lines refuse; `actions: none` takes no a-lines). Estimate v4: 7 min = step sum 1+2+2+1+1, bucket 10, kill 20 (v3 said 4 against a 7-min step sum, the standing W-EST).
 ## 5. Report + git stamp
-Trailers Job-Type:OPS-LANE-RESPOND@v3 Lifecycle:SUBMITTED Own-Minutes Schema-Version:1.
+Trailers Job-Type:OPS-LANE-RESPOND@v4 Lifecycle:SUBMITTED Own-Minutes Schema-Version:1.
 ## 6. Failure
-Cannot verify (git unreachable) → response says which check could not run; never silent. Kill at 10 min.
+Cannot verify (git unreachable) → response says which check could not run; never silent. Kill at 20 min.
