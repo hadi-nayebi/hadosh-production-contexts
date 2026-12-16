@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T16:01:57.613617+00:00",
+ "generated": "2026-12-16T16:08:59.464148+00:00",
  "jobs": [
   {
    "job": "1",
@@ -4234,20 +4234,22 @@
      "instance": "PDF-PANEL-IMAGE-U11S5P13-noema-PROD",
      "side": "noema",
      "version": "8",
-     "lifecycle": "SUBMITTED",
+     "lifecycle": "DONE",
      "own_minutes": 1.8,
      "input_sha": "903f9070,52e857ce,2d9c8c54,e6939877",
      "done": "2026-12-16T15:55:30+00:00",
-     "reviews": []
+     "reviews": [
+      "ravi-main:yes"
+     ]
     },
     {
      "instance": "PDF-PANEL-IMAGE-U11S6P14-noema-PROD",
      "side": "noema",
      "version": "8",
-     "lifecycle": "CLAIMED",
-     "own_minutes": null,
+     "lifecycle": "SUBMITTED",
+     "own_minutes": 1.9,
      "input_sha": "903f9070,8abd7952,6bc48bf4,000fc5b5",
-     "done": null,
+     "done": "2026-12-16T16:00:16+00:00",
      "reviews": []
     },
     {
@@ -4494,20 +4496,20 @@
      "instance": "PDF-PANEL-IMAGE-U13S1P1-noema-PROD",
      "side": "noema",
      "version": "8",
-     "lifecycle": "CLAIMABLE",
-     "own_minutes": null,
+     "lifecycle": "SUBMITTED",
+     "own_minutes": 2.1,
      "input_sha": "903f9070,642a998e,1b19b09e,5cb49fcc",
-     "done": null,
+     "done": "2026-12-16T16:03:51+00:00",
      "reviews": []
     },
     {
      "instance": "PDF-PANEL-IMAGE-U13S1P2-noema-PROD",
      "side": "noema",
      "version": "8",
-     "lifecycle": "CLAIMABLE",
-     "own_minutes": null,
+     "lifecycle": "SUBMITTED",
+     "own_minutes": 1.3,
      "input_sha": "903f9070,5a4469a5,f8a14347,5cb49fcc",
-     "done": null,
+     "done": "2026-12-16T16:04:43+00:00",
      "reviews": []
     },
     {
@@ -5581,6 +5583,14 @@
      "same_input": false,
      "same_version": true,
      "end": "2026-12-16T15:54:57+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U14S4P10-ravi-PROD",
+     "noema": "PDF-PANEL-IMAGE-U11S5P13-noema-PROD",
+     "result": "failed",
+     "same_input": false,
+     "same_version": true,
+     "end": "2026-12-16T16:00:20+00:00"
     }
    ],
    "stars": [
@@ -6398,11 +6408,13 @@
      "instance": "PDF-SEG-IMAGE-U8S4-ravi-PROD",
      "side": "ravi",
      "version": "11",
-     "lifecycle": "SUBMITTED",
+     "lifecycle": "DONE",
      "own_minutes": 0.8,
      "input_sha": "903f9070,f120a07a,76d3a312,726d842d,172ad1ed,c7f203b0",
      "done": "2026-12-16T15:54:40+00:00",
-     "reviews": []
+     "reviews": [
+      "noema-queueR262:yes"
+     ]
     },
     {
      "instance": "PDF-SEG-IMAGE-U8S5-ravi-PROD",
@@ -6432,21 +6444,25 @@
      "instance": "PDF-SEG-IMAGE-U10S3-ravi-PROD",
      "side": "ravi",
      "version": "11",
-     "lifecycle": "SUBMITTED",
+     "lifecycle": "DONE",
      "own_minutes": 1.0,
      "input_sha": "903f9070,42c28f33,b8b2a87a,fd1a4be7,d278bb58,792ddab3,6c97c400,4249b9c2",
      "done": "2026-12-16T15:51:25+00:00",
-     "reviews": []
+     "reviews": [
+      "noema-queueR262:yes"
+     ]
     },
     {
      "instance": "PDF-SEG-IMAGE-U10S4-ravi-PROD",
      "side": "ravi",
      "version": "11",
-     "lifecycle": "SUBMITTED",
+     "lifecycle": "DONE",
      "own_minutes": 0.8,
      "input_sha": "903f9070,42c28f33,06baf079,4d8d01f0,bc99d9a0,04ebd00f",
      "done": "2026-12-16T15:51:50+00:00",
-     "reviews": []
+     "reviews": [
+      "noema-queueR262:yes"
+     ]
     },
     {
      "instance": "PDF-SEG-IMAGE-U10S5-ravi-PROD",
@@ -6464,10 +6480,52 @@
      "instance": "PDF-SEG-IMAGE-U10S6-ravi-PROD",
      "side": "ravi",
      "version": "11",
-     "lifecycle": "SUBMITTED",
+     "lifecycle": "DONE",
      "own_minutes": 0.7,
      "input_sha": "903f9070,42c28f33,fa016e8a,01352b17,fb6e7440,d5570524",
      "done": "2026-12-16T15:54:09+00:00",
+     "reviews": [
+      "noema-queueR262:yes"
+     ]
+    },
+    {
+     "instance": "PDF-SEG-IMAGE-U11S2-noema-PROD",
+     "side": "noema",
+     "version": "11",
+     "lifecycle": "CLAIMED",
+     "own_minutes": null,
+     "input_sha": "903f9070,c3276094,62d74d89,6a8bbc82,b9dd4717,a503a353",
+     "done": null,
+     "reviews": []
+    },
+    {
+     "instance": "PDF-SEG-IMAGE-U11S3-noema-PROD",
+     "side": "noema",
+     "version": "11",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "903f9070,c3276094,e37f5b5a,1133232d,213ab0e6",
+     "done": null,
+     "reviews": []
+    },
+    {
+     "instance": "PDF-SEG-IMAGE-U11S4-noema-PROD",
+     "side": "noema",
+     "version": "11",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "903f9070,c3276094,d95c67f6,598b6c23,794edc92,df758377",
+     "done": null,
+     "reviews": []
+    },
+    {
+     "instance": "PDF-SEG-IMAGE-U11S5-noema-PROD",
+     "side": "noema",
+     "version": "11",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "903f9070,c3276094,39c290a7,f91b3f97,e6939877",
+     "done": null,
      "reviews": []
     }
    ],
@@ -6745,11 +6803,13 @@
      "instance": "PDF-ASSEMBLE-U9-noema-R2",
      "side": "noema",
      "version": "10",
-     "lifecycle": "SUBMITTED",
+     "lifecycle": "DONE",
      "own_minutes": 2.7,
      "input_sha": "903f9070,dc6eea62,17af0a33,e5cded56,dadbf851,c3dcdb71,58959399",
      "done": "2026-12-16T15:54:18+00:00",
-     "reviews": []
+     "reviews": [
+      "ravi-main:yes"
+     ]
     },
     {
      "instance": "PDF-ASSEMBLE-U9-ravi-R2",
@@ -6762,6 +6822,16 @@
      "reviews": [
       "noema-watchdog1038:yes"
      ]
+    },
+    {
+     "instance": "PDF-ASSEMBLE-U14-ravi-R3",
+     "side": "ravi",
+     "version": "10",
+     "lifecycle": "SUBMITTED",
+     "own_minutes": 2.8,
+     "input_sha": "2e94a436,924c0a8d,cc45a9de,5bcb496c,9c19a1bc,f24a162d",
+     "done": "2026-12-16T16:05:41+00:00",
+     "reviews": []
     }
    ],
    "rounds": [
@@ -6772,6 +6842,14 @@
      "same_input": true,
      "same_version": true,
      "end": "2026-12-16T15:38:47+00:00"
+    },
+    {
+     "ravi": "PDF-ASSEMBLE-U9-ravi-R2",
+     "noema": "PDF-ASSEMBLE-U9-noema-R2",
+     "result": "star",
+     "same_input": true,
+     "same_version": true,
+     "end": "2026-12-16T16:00:20+00:00"
     }
    ],
    "stars": [
@@ -6810,6 +6888,42 @@
      "star_at": "2026-12-16T15:38:47+00:00",
      "wall_round_min": 107.5,
      "wall_since_prev_min": 107.5
+    },
+    {
+     "job": "8",
+     "type": "PDF-ASSEMBLE",
+     "star": 2,
+     "result": "star",
+     "version_ravi": "10",
+     "version_noema": "10",
+     "same_input": true,
+     "same_version": true,
+     "ravi_run": "PDF-ASSEMBLE-U9-ravi-R2",
+     "ravi_min": 1.3,
+     "noema_run": "PDF-ASSEMBLE-U9-noema-R2",
+     "noema_min": 2.7,
+     "reviews": [
+      {
+       "by": "noema-watchdog1038",
+       "verdict": "yes",
+       "at": "2026-12-16T15:49:41+00:00"
+      },
+      {
+       "by": "ravi-main",
+       "verdict": "yes",
+       "at": "2026-12-16T16:00:20+00:00"
+      }
+     ],
+     "review_minutes": null,
+     "runs_used": 2,
+     "runs_untimed": [],
+     "failed_rounds": 0,
+     "fix_versions": [],
+     "worker_min": 4.0,
+     "round_start": "2026-12-16T15:42:38+00:00",
+     "star_at": "2026-12-16T16:00:20+00:00",
+     "wall_round_min": 17.7,
+     "wall_since_prev_min": 21.6
     }
    ],
    "confirmation": false,
@@ -6820,41 +6934,41 @@
   }
  ],
  "totals": {
-  "stars": 26,
+  "stars": 27,
   "graduated": 5,
   "total_jobs": 101,
-  "remaining_stars": 479,
-  "runs_total": 340,
-  "runs_untimed": 46,
-  "failed_rounds": 143,
-  "worker_min_total": 534.0,
+  "remaining_stars": 478,
+  "runs_total": 345,
+  "runs_untimed": 47,
+  "failed_rounds": 144,
+  "worker_min_total": 542.1,
   "peak_concurrent_runs": 4,
-  "worker_min_per_star": 20.54,
-  "runs_per_star": 13.08,
-  "fix_versions_per_star": 0.73,
-  "wall_min_per_star_mean": 57.6,
+  "worker_min_per_star": 20.08,
+  "runs_per_star": 12.78,
+  "fix_versions_per_star": 0.7,
+  "wall_min_per_star_mean": 56.2,
   "projection": {
    "shown": true,
    "window_start": "2026-12-16T01:07:30+00:00",
-   "rate_low": 1.74,
-   "rate_mid": 1.79,
-   "rate_high": 1.79,
-   "hours_low_rate": 274.6,
-   "hours_mid_rate": 267.5,
-   "hours_high_rate": 267.5,
-   "ceiling_rate_3_open": 3.01,
-   "hours_ceiling": 159.3,
-   "busy_run_min": 362.5
+   "rate_low": 1.78,
+   "rate_mid": 1.81,
+   "rate_high": 1.81,
+   "hours_low_rate": 268.8,
+   "hours_mid_rate": 263.4,
+   "hours_high_rate": 263.4,
+   "ceiling_rate_3_open": 3.08,
+   "hours_ceiling": 155.1,
+   "busy_run_min": 368.3
   },
   "capacity": {
    "max_concurrent_workers_model": 12,
    "peak_concurrent_runs_measured": 4,
-   "load1": 2.7,
+   "load1": 1.7,
    "cpus": 4,
-   "load_ratio": 0.68,
+   "load_ratio": 0.42,
    "under_ceiling": true
   }
  },
- "git_ref": "4890bfa39",
+ "git_ref": "1c523325f",
  "untracked_test_types": []
 }

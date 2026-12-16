@@ -1,0 +1,154 @@
+[
+ {
+  "job_id": "TLDR-1123",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1123.md",
+   "hq/lane_tldr/Context/20261216-1123.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1123 picked none TLDR",
+  "enqueued_at": 1797438555.0010707
+ },
+ {
+  "job_id": "TLDR-B1125",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1125.md",
+   "hq/lane_tldr/TestB/20261216-1125.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1125 picked none lane_wake exit 3",
+  "enqueued_at": 1797438660.7345843
+ },
+ {
+  "job_id": "TLDR-1130",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1130-resp.md",
+   "hq/lane_tldr/Context/20261216-1130-resp.session.log",
+   "hq/lane_tldr/Context/20261216-1130.md",
+   "hq/lane_tldr/Context/20261216-1130.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 1130 picked none"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1130 picked none",
+  "enqueued_at": 1797438773.0420601
+ },
+ {
+  "job_id": "TLDR-P1129",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1129.md",
+   "hq/lane_tldr/Production/20261216-1129.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1129 picked none lane_wake exit 3",
+  "enqueued_at": 1797438813.1623454
+ },
+ {
+  "job_id": "CLAIM-Context-1132",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U10-ravi-R4.md"
+  ],
+  "deletes": [],
+  "lines_added": 230,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-ASSEMBLE-U10-ravi-R4 by Context-1132 before work",
+  "enqueued_at": 1797438847.788092
+ },
+ {
+  "job_id": "TLDR-1106a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U10-ravi-R4.md",
+   "job_instances/PDF-ASSEMBLE-U10-ravi-R4/panel_map.json",
+   "job_instances/PDF-ASSEMBLE-U14-noema-R3.md",
+   "job_instances/PDF-PANEL-IMAGE-U11S6P14-noema-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U13S1P1-noema-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U13S1P2-noema-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U13S1P3-noema-PROD.md",
+   "job_instances/PDF-SEG-IMAGE-U11S2-noema-PROD.md",
+   "job_instances/PDF-SEG-IMAGE-U11S3-noema-PROD.md",
+   "job_instances/PDF-SEG-IMAGE-U11S4-noema-PROD.md",
+   "job_instances/PDF-SEG-IMAGE-U11S5-noema-PROD.md",
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 314,
+  "lines_removed": 81,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSEMBLE R3 star3 stamp + 8 production stamps + U11S6 SEG-IMAGE mint + ASSEMBLE U10 R4 v11 mint with score pin + ledger/pipeline",
+  "enqueued_at": 1797438861.312019
+ },
+ {
+  "job_id": "TLDR-1106c",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1048.lock",
+   "hq/inbox_ravi/r-1048.md"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-1048 answering n-2161..n-2169: star3, R4 mint ask, DONE-cap, exit-6/rules13-14 owed",
+  "enqueued_at": 1797438869.3801532
+ },
+ {
+  "job_id": "SWEEP-1135",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1120-resp.md",
+   "hq/team_ravi/context-20261216-1133__context__1133.md",
+   "hq/team_ravi/production-20261216-1127__production__1127.md",
+   "hq/team_ravi/testb-20261216-1126__testb__1126.md"
+  ],
+  "deletes": [],
+  "lines_added": 48,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 19 drifted text files"
+ }
+]

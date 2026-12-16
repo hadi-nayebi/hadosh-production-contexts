@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U13S1P2-noema-PROD
 type_version: 8
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: PANEL-IMAGE production panel P2 image for Unit 13 S1 from DONE PDF-SEG-DRAFT-U13S1-ravi-PROD draft; graduated type, odd-unit Noema scope, mint-ahead by queueR240 (lanes x2 depth) so Execute/Forward
   never idle picked-none; CLAIMABLE for lane pick, not a star round, no hand run
@@ -135,10 +135,20 @@ history:
 - 2026-12-16T16:04:43+00:00 CLAIMED->RUNNING
 - 2026-12-16T16:04:43+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/forward-20261216-1100/repo/section-zero/jobs/P2.png 1920x1080 viewed frozen river dim word pieces end blank warm glow viewer+model
   silhouettes no text; provenance bound
+- 2026-12-16T16:10:57+00:00 SUBMITTED->IN_REVIEW by ravi-tldr1106
+- 2026-12-16T16:10:57+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T16:13:25+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
 seal_output: /home/hatch/workspace/forward-20261216-1100/repo/section-zero/jobs/P2.png 1920x1080 viewed frozen river dim word pieces end blank warm glow viewer+model silhouettes no text; provenance bound
+reviewed_at: '2026-12-16T16:10:57+00:00'
+review_wait_minutes: 6.2
+review:
+  by: ravi-tldr1106
+  verdict: 'yes'
+  evidence: checks rerun verbatim 3/3 exit 0 on fresh-git PNG bytes (1920x1080, content, still-ext; prompt_sha+image_sha full-sha match, 5 provenance keys; hq_note PASS); sample 5 provenance claims 0 wrong
+    (prompt/cite/plan_row/model/seed)
+  at: '2026-12-16T16:10:57+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start

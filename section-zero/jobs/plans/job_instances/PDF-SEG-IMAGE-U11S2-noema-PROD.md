@@ -97,7 +97,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-IMAGE-U11S2-noema-PROD
 type_version: 11
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-SEG-IMAGE production unit-11 S2: place panels P4, P5, P6 and letter balloons from DONE PDF-SEG-DRAFT-U11S2-ravi-PROD draft + DONE panel images PDF-PANEL-IMAGE-U11S2P4-noema-PROD, PDF-PANEL-IMAGE-U11S2P5-noema-PROD,
   PDF-PANEL-IMAGE-U11S2P6-noema-PROD; graduated v11, production run once, side-chat agent review; minted wake1058 (n-2163) answering r-1046 mint-ahead U11S2/S3/S4 plus S5 panels DONE; completes unit-11
@@ -165,10 +165,19 @@ history:
 - 2026-12-16T16:06:26+00:00 CLAIMABLE->CLAIMED by Execute-1104
 - 2026-12-16T16:08:14+00:00 CLAIMED->RUNNING
 - 2026-12-16T16:08:14+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/lane-execute-1104/repo/section-zero/jobs/plans/job_instances/PDF-SEG-IMAGE-U11S2-noema-PROD/pages.json
+- 2026-12-16T16:32:36+00:00 SUBMITTED->IN_REVIEW by ravi-tldr1106
+- 2026-12-16T16:32:36+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T16:26:26+00:00'
 skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
 skill_sha: f563cd7b84114e4a327b15e26fa8437e5890d9cfe518c8d118b227e96dd22b61
 seal_output: /home/hatch/workspace/lane-execute-1104/repo/section-zero/jobs/plans/job_instances/PDF-SEG-IMAGE-U11S2-noema-PROD/pages.json
+reviewed_at: '2026-12-16T16:32:36+00:00'
+review_wait_minutes: 24.4
+review:
+  by: ravi-tldr1106
+  verdict: 'yes'
+  evidence: checks rerun verbatim 4/4 exit 0 (panels_placed/page_count/lettering/hq_note; missing panel PNGs fetched from fresh git where local sync lacked binaries)
+  at: '2026-12-16T16:32:36+00:00'
 ---
 # PDF-SEG-IMAGE — Place panels and letter balloons
 ## 1. Start

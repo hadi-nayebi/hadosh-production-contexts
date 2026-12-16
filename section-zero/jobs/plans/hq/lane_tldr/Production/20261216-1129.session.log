@@ -1,0 +1,22 @@
+session_id: prod-1129-9f0a033a
+11:27:12 step 1 RUN cd ~/workspace/section-zero/polish && pwd && ls plans/job_types/ops/OPS-LANE-TLDR.md && date
+11:27:12 step 1 EXIT 0 polish tree present, OPS-LANE-TLDR.md present, stamp 20261216-1127
+11:27:30 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+11:27:33 step 2 EXIT 0 fetch ok, head bae567c88 batch 11:26:50
+11:27:33 step 3 RUN read plans/job_types/ops/OPS-LANE-TLDR.md (v11), plans/AGENTS.md, plans/job_types/AGENTS.md
+11:27:40 step 3 EXIT 0 worker layer only, no voice, no team post, no self-review
+11:28:00 step 4 RUN ls -t plans/hq/lane_tldr/Production/ | head -20; cat 20261216-1120.md and -resp.md
+11:28:00 step 4 EXIT 0 previous 1120 TLDR + resp present, claim not barred
+11:29:20 step 5 DECIDE stamp 20261216-1129 worker Production-1129 session prod-1129-9f0a033a
+11:30:37 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1129 --side ravi --run-kind production --claim
+11:30:49 step 6 EXIT 3 lane_wake output in scratch/prod-1129-lane_wake.txt
+11:32:35 step 7 RUN python count production instances by side/lifecycle in plans/job_instances
+11:32:36 step 7 EXIT 0 production counts printed
+11:32:57 step 8 RUN write TLDR plans/hq/lane_tldr/Production/20261216-1129.md
+11:32:58 step 8 EXIT 0 TLDR written picked none
+11:32:58 step 9 RUN python extract OPS-LANE-TLDR v11 deliverable 1 check, substitute report_file, run it
+11:32:58 step 9 EXIT 1 OPS-LANE-TLDR deliverable1 check
+11:33:06 step 9 RUN python extract OPS check with line-delimited front matter (first parse split on --- inside check)
+11:33:06 step 9 EXIT 0 OPS-LANE-TLDR deliverable1 check rerun
+11:33:26 step 10 RUN python3 plans/context/jobcommit.py TLDR-P1129 "Production 1129 picked none lane_wake exit 3" --files plans/hq/lane_tldr/Production/20261216-1129.md plans/hq/lane_tldr/Production/20261216-1129.session.log --author ravi
+11:33:33 step 10 EXIT 0 jobcommit TLDR-P1129

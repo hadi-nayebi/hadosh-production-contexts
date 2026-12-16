@@ -1,0 +1,9 @@
+session_id: ctx-worker-20261216-1130
+11:31:01 step 1 RUN git fetch muse/sz-jobs + read prev TLDR 1123
+11:31:04 step 1 EXIT 0 fetched; prev 1123 resp missing one wake only
+11:32:32 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1130 --side ravi --claim
+11:32:52 step 2 EXIT 3 NONE claimable; review-only noema prod candidates
+11:32:52 DECIDE picked none MINIMAL per OPS-LANE-TLDR exit3; no HISTORY injected
+11:32:52 step 3 RUN write TLDR 20261216-1130.md
+11:32:52 step 3 EXIT 0 TLDR written
+11:32:52 step 4 RUN jobcommit TLDR-1130

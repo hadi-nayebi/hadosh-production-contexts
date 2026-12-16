@@ -1,0 +1,13 @@
+session_id: 1b018588-06b2-471a-b89c-3f53a9932c82
+11:27:27 step 1 RUN cat OPS-LANE-TLDR.md; ls lane_tldr/TestB; cat 1119 TLDR+resp
+11:27:27 step 1 EXIT 0 type v11 read, 1119 resp present, gate clear
+11:27:27 DECIDE claim via lane_wake TestB-1125 ravi side
+11:27:27 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+11:27:41 step 2 EXIT 0 fresh head bae567c88035
+11:27:41 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1125 --side ravi --claim
+11:29:05 step 3 EXIT 3 NONE claimable, review-instead 5 noema PROD instances
+11:29:05 DECIDE picked none MINIMAL per body exit 3, stamps none/none
+11:30:40 step 4 RUN OPS-LANE-TLDR v11 deliverable1 check on 20261216-1125.md (report_file substituted)
+11:30:57 step 4 EXIT 0 deliverable1 check passes 1/1
+11:30:57 step 5 RUN python3 plans/context/jobcommit.py TLDR-B1125 "TestB 1125 picked none lane_wake exit 3" --files plans/hq/lane_tldr/TestB/20261216-1125.md plans/hq/lane_tldr/TestB/20261216-1125.session.log --author ravi
+11:32:43 step 5 EXIT 0 QUEUED TLDR-B1125 depth 1
