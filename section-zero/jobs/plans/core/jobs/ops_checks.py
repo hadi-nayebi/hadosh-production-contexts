@@ -47,6 +47,11 @@ Subcommands (exit 0 pass, 1 refused with reason, 2 usage/unreadable):
           duplicate done-ids refuse; carried-by must EQUAL a standard id parsed from the
           standards file (never a substring); each lesson line cites a DONE instance id
           from the window or a ruling in the record (Noema OPS-CONDENSE r2).
+  condense-inputs RULINGS --standards FILE --lessons-board FILE --catalog FILE
+          [--watermark W --instances-dir DIR]  mint preflight (objquest13): rulings
+          structured rows, canonical (non-draft) standards groups, board exact-row
+          uniqueness, catalog non-empty, genesis/prior watermark bound; a prose
+          rulings source or draft standards refuses before mint, not after work.
   note NOTE --instance ID [--contains a,b] [--differs-from FILE]
           contains tokens match on word boundaries at word-char edges (r-100 does not
           match inside r-1000).
@@ -3113,9 +3118,129 @@ def cmd_lane_pair(a):
     print(f"lane-pair OK: worker {w} != agent {ag}, both session logs bound")
     return 0
 
+def cmd_condense_inputs(a):
+    """objquest13 mint preflight: OPS-CONDENSE inputs must exist in checker
+    grammar BEFORE mint, else the first condense is BLOCKED bait (Learning
+    woke empty while rulings/standards/board inputs were prose-shaped).
+    record = rulings source; --standards/--lessons-board/--catalog required;
+    --watermark + --instances-dir optional genesis/prior binding."""
+    rulings_path = a["record"]
+    for key in ("standards", "lessons-board", "catalog"):
+        if not a.get(key):
+            return fail(f"condense-inputs needs --{key}; mint inputs never skip")
+    # Rulings: same structured grammar cmd_condense joins (DESIGN_LOG table
+    # rows are not ruling rows; pinning one mints a job that cannot pass).
+    ruling_rows = {}
+    for ln in read(rulings_path).splitlines():
+        if not ln.strip():
+            continue
+        rm = re.fullmatch(r"ruling:\s*([A-Za-z][\w.-]*)\s+(.+)", ln.strip())
+        if not rm or len(distinct_words(rm.group(2))) < 3:
+            return fail(f"rulings source line is not a structured ruling row "
+                        f"'ruling: <id> <text>': {ln.strip()!r}")
+        if rm.group(1) in ruling_rows:
+            return fail(f"duplicate ruling row {rm.group(1)} in rulings source")
+        ruling_rows[rm.group(1)] = rm.group(2).strip()
+    if not ruling_rows:
+        return fail("rulings source holds no ruling rows (empty source refuses)")
+    # Standards: canonical file only. A .draft. standards file is superseded
+    # by video.json standards{}; rulings carried into a draft are carried
+    # into a file scheduled for replacement, so mint refuses it by name.
+    if ".draft." in os.path.basename(a["standards"]):
+        return fail(f"standards {a['standards']} is a draft file; condense "
+                    "mint needs the canonical standards file rulings survive in")
+    try:
+        doc = strict_json(read(a["standards"]), "standards")
+    except ValueError as e:
+        return fail(str(e))
+    if isinstance(doc, dict) and "standards" in doc:
+        extra = sorted(set(doc) - {"standards", "meta", "_about"})
+        if extra:
+            return fail(f"standards file extra top-level groups {extra} beside standards{{}} refuse")
+        src = doc["standards"]
+    else:
+        src = doc if isinstance(doc, dict) else None
+    if not isinstance(src, dict):
+        return fail("standards file is not a JSON object of standard groups")
+    std_rows = {}
+    for group, rows in src.items():
+        if group in ("meta", "_about"):
+            continue
+        if group not in STD_GROUPS:
+            return fail(f"standards group {group!r} is not one of {sorted(STD_GROUPS)}")
+        if not isinstance(rows, list) or not rows or \
+                not all(isinstance(r, dict) and isinstance(r.get("id"), str) for r in rows):
+            return fail(f"standards group {group!r} is not a list of {{id,...}} rows")
+        for r in rows:
+            if r["id"] in std_rows:
+                return fail(f"duplicate standard id {r['id']} (rows are unique)")
+            std_rows[r["id"]] = r
+    if not std_rows:
+        return fail("standards collection holds no standard ids")
+    # Board: same exact-row uniqueness cmd_condense joins; a board already
+    # carrying duplicate/leading-zero/two-Applied-by rows refuses at mint,
+    # not after the condenser has done the window's work.
+    board = read(a["lessons-board"])
+    if not board.strip():
+        return fail("lessons board is empty")
+    board_rows = {}
+    for bl in board.splitlines():
+        cells = [c.strip() for c in bl.strip().strip("|").split("|")]
+        if cells and re.fullmatch(r"L-\d+", cells[0]):
+            if not re.fullmatch(r"L-[1-9]\d*", cells[0]):
+                return fail(f"lessons board row {cells[0]} has a leading-zero lesson id")
+            if cells[0] in board_rows:
+                return fail(f"duplicate lessons board row {cells[0]} (rows are unique)")
+            if sum(len(re.findall(r"[Aa]pplied[-_ ]by\s*:", c))
+                   for c in cells[1:]) > 1:
+                return fail(f"lessons board row {cells[0]} carries more than one Applied-by cell")
+            board_rows[cells[0]] = cells
+    for bl in board.splitlines():
+        cells = [c.strip() for c in bl.strip().strip("|").split("|")]
+        if cells and re.fullmatch(r"L-\d+", cells[0]):
+            continue
+        if bl.strip().startswith(("#", "**")) or "**L-" in bl:
+            for lid in re.findall(r"(?<![\w-])L-\d+(?![\w-])", bl):
+                if lid in board_rows:
+                    return fail(f"lessons board heading/bold line duplicates lesson row {lid}")
+    catalog = catalog_types(a.get("catalog"))
+    if not catalog:
+        return fail("catalog is empty/missing; the catalog join never skips")
+    wm = a.get("watermark") or ""
+    if wm:
+        m = re.fullmatch(r"([\w-]+)@([0-9a-f]{64})", wm)
+        if not m:
+            return fail(f"watermark {wm!r} is not <prior-condense-instance>@<full sha256>")
+        if not a.get("instances-dir"):
+            return fail("condense-inputs --watermark needs --instances-dir to bind")
+        try:
+            inst = instances_strict(a["instances-dir"])
+        except ValueError as e:
+            return fail(str(e))
+        if m.group(1) == "genesis":
+            if any(fm.get("type_id") == "OPS-CONDENSE" and
+                   fm.get("lifecycle") in ("DONE", "CONDENSED")
+                   for fm, _ in inst.values()):
+                return fail("genesis watermark refused: a DONE/CONDENSED "
+                            "OPS-CONDENSE exists (bootstrap is one-shot)")
+            if sha_of(a["catalog"]) != m.group(2):
+                return fail("genesis watermark sha does not bind to catalog bytes")
+        else:
+            entry = inst.get(m.group(1))
+            if entry is None or entry[0].get("type_id") != "OPS-CONDENSE" or \
+                    entry[0].get("lifecycle") not in ("DONE", "CONDENSED"):
+                return fail(f"watermark {m.group(1)} is not a DONE/CONDENSED "
+                            "OPS-CONDENSE instance in instances dir")
+            if sha_of(entry[1]) != m.group(2):
+                return fail("watermark sha does not bind to prior instance file bytes")
+    print(f"condense-inputs OK: rulings={len(ruling_rows)} standards={len(std_rows)} "
+          f"board_rows={len(board_rows)} catalog={len(catalog)} watermark={wm or 'none'}")
+    return 0
+
+
 CMDS = {"queue-repair": cmd_queue_repair, "dispatch": cmd_dispatch,
         "plan-hour": cmd_plan_hour, "comms": cmd_comms,
-        "condense": cmd_condense, "note": cmd_note,
+        "condense": cmd_condense, "condense-inputs": cmd_condense_inputs, "note": cmd_note,
         "manifesto-report": cmd_manifesto_report, "manifesto-history": cmd_manifesto_history,
         "manifesto-note": cmd_manifesto_note,
         "chart-columns": cmd_chart_columns, "spoken-script": cmd_spoken_script,
@@ -4589,6 +4714,27 @@ def selftest():
     t(run(cmd_condense, dict(gbase, record=w("kg3.md", gen_k.replace(gen_sha, "0" * 64)),
                              watermark="genesis@" + "0" * 64)) != 0,
       "objquest12: genesis format-only sha refused")
+
+    # objquest13 condense-inputs mint preflight plants: honest inputs pass;
+    # DESIGN_LOG-shaped rulings, draft standards, duplicate board rows and
+    # genesis-after-DONE refuse at mint instead of after the window's work.
+    ci = {"record": rulings, "standards": std, "lessons-board": board,
+          "catalog": catalog, "watermark": f"genesis@{gen_sha}",
+          "instances-dir": os.path.join(d, "ginst")}
+    t(run(cmd_condense_inputs, dict(ci)) == 0,
+      "objquest13: condense-inputs honest genesis inputs accepted")
+    t(run(cmd_condense_inputs, dict(ci, record=w("DESIGN_LOG.md",
+        "| D1 | ruling | estimates cap at ten minutes |\n"))) != 0,
+      "objquest13: table-row rulings source refused at mint")
+    t(run(cmd_condense_inputs, dict(ci, standards=w("STANDARDS.draft.json",
+        '{"structure":[{"id":"S9","text":"estimates cap every estimate"}]}'))) != 0,
+      "objquest13: draft standards refused at mint")
+    t(run(cmd_condense_inputs, dict(ci, **{"lessons-board": w("LESSONS3.md",
+        "| L-101 | check the board row exists | Applied-by: IMG-FIND |\n"
+        "| L-101 | contradictory duplicate row here | Applied-by: builder |\n")})) != 0,
+      "objquest13: duplicate board row refused at mint")
+    t(run(cmd_condense_inputs, dict(ci, **{"instances-dir": os.path.join(d, "cinst")})) != 0,
+      "objquest13: genesis after DONE condense refused at mint")
     t(run(cmd_condense, dict(kbase, record=w("k2.md",
         "minutes: some\nlesson: be careful\n"))) != 0, "condense planted vague record refused")
     t(run(cmd_condense, dict(kbase, record=w("k3.md",
