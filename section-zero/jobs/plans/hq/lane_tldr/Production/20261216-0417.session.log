@@ -1,0 +1,8 @@
+session_id: prod-worker-20261216-0417-041758
+04:17:58 step 1 RUN git fetch muse/sz-jobs; read OPS-LANE-TLDR v10; previous TLDR 20261216-0414 (no resp yet, one wake, proceed)
+04:17:58 step 1 EXIT 0 fresh head 2d949648
+%s step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0417 --side ravi --run-kind production --claim 04:17:58
+04:18:00 step 2 EXIT 4 claim output in scratch
+04:18:18 DECIDE exit 4 picked none MINIMAL per body step 1; queue state: blocked own U12/U13 SEGMENT, only candidate PDF-SEG-CONTEXT-U9S2-ravi-PROD skipped v12 not graduated v10
+04:18:18 step 3 RUN write TLDR 20261216-0417.md + jobcommit TLDR-P0417
+04:18:18 step 3 EXIT 0 jobcommit TLDR-P0417 queued

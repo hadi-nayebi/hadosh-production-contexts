@@ -95,8 +95,9 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U13-ravi-PROD
 type_version: 16
-lifecycle: CLAIMABLE
-held_on: ''
+lifecycle: BLOCKED
+held_on: 'step 4 pdf_segment_check exit 1: unit-13 transcript changelog bullets lines 33-36 (- B103 etc) refused as beat-like lines; checker vs pinned transcript conflict, fix is lead-owned (checker scope
+  or TX-AMEND), segments.json written 8 seg/17 panels order-asserted'
 objective: 'PDF-SEGMENT v16 segment unit-13 locked transcript; production run (Hadi 03:13 D21: graduated type, all remaining instances for this video minted; one run, side-chat agent review, no both-sides
   cross-run); output kept as real draft, not shown to Hadi before Unit 6 stamped'
 source:
@@ -123,10 +124,10 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Production-0414
+claimed_at: '2026-12-16T09:15:14+00:00'
 maker_run: ''
-held_since: ''
+held_since: '2026-12-16T09:16:24+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -138,7 +139,18 @@ writer: Ravi
 history:
 - 2026-12-16T08:25:17+00:00 PLANNED->PENDING minted
 - 2026-12-16T08:26:47+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T09:12:13+00:00 CLAIMABLE->CLAIMED by Context-0411
+- 2026-12-16T09:15:11+00:00 CLAIMED->BLOCKED Context-0411 safety-blocked at picker output before any job step
+- 2026-12-16T09:15:11+00:00 BLOCKED->HELD no output; releasing claim for re-pick
+- 2026-12-16T09:15:11+00:00 HELD->CLAIMABLE re-pick next lane wake; picker safety finding routed in note
+- 2026-12-16T09:15:14+00:00 CLAIMABLE->CLAIMED by Production-0414
+- '2026-12-16T09:16:24+00:00 CLAIMED->BLOCKED step 4 pdf_segment_check exit 1: unit-13 transcript changelog bullets lines 33-36 (- B103 etc) refused as beat-like lines; checker vs pinned transcript conflict,
+  fix is lead-owned (checker scope or TX-AMEND), segments.json written 8 seg/17 panels order-asserted'
+kill_at: '2026-12-16T09:35:14+00:00'
+skill_path: plans/job_types/_skills/PDF-SEGMENT.skill.md
+skill_sha: 83728d3c34e1b79c9d171b994ab261cbe596136991a4c1680613fbbcfaa36d4f
+paused_minutes: 0.0
+held_count: 1
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments

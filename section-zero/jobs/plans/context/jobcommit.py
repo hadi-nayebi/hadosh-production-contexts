@@ -151,7 +151,8 @@ def test_dup_fm_gate():
     bad = '---\nid: X-1\nupdated: "2026-12-14 09:38 EST"\nupdated: "2026-12-13 19:30 EST"\n---\nbody\n'
     bad2 = '---\nid: X-1\nstatus: pending\nstatus: done\n---\nbody\n'
     good = '---\nid: X-1\nstatus: pending\nreview:\n  effective: yes\nupdated: "2026-12-14 09:38 EST"\n---\nbody\n'
-    ok = dup_fm_keys(bad) == ['updated'] and dup_fm_keys(bad2) == ['status'] and dup_fm_keys(good) == []
+    bad3 = '---\ninstance_id: X-ravi-R2\nlifecycle: CLAIMED\nlifecycle: CLAIMABLE\nclaimed_by: TestB-0407\nclaimed_by: \'\'\n---\nbody\n'
+    ok = dup_fm_keys(bad) == ['updated'] and dup_fm_keys(bad2) == ['status'] and dup_fm_keys(good) == [] and dup_fm_keys(bad3) == ['lifecycle', 'claimed_by']
     print('DUP-FM-GATE-TEST', 'PASS' if ok else 'FAIL', dup_fm_keys(bad), dup_fm_keys(bad2), dup_fm_keys(good))
     return ok
 
@@ -934,6 +935,7 @@ ROWLESS_OK = (re.compile(r'^job_types/(?!.*job_instances/).+'),
               re.compile(r'^hq/lane_tldr/[A-Za-z0-9_./-]+\.(?:md|session\.log)$'),
               re.compile(r'^hq/FOCUS\.md$'),
               re.compile(r'^hq/HADI_SHARED\.jsonl$'),
+              re.compile(r'^hq/HQ\.json$'),  # HQ-CORRUPT-0416: append-only lane log (hq_append.py is the only writer); repair commit refused 'no job file' without this
               re.compile(r'^hq/RAVI_MISTAKES\.md$'),  # 03:13 UUID + film-output entries refused 'no job file' (MAIN-0255c); a mistake log is paperwork, rowless  # Hadi 00:21: every Hadi message shared with Noema, ledger rowless
               re.compile(r'^plan/[A-Za-z0-9_./-]+\.md$'),
               re.compile(r'^job_instances/[^/]+\.md$'),
@@ -982,6 +984,9 @@ def test_rowless():
     case('RAVI_MISTAKES rowless, other hq md + lookalike refused', rowless_ok(['hq/RAVI_MISTAKES.md'])
          and not rowless_ok(['hq/RAVI_MISTAKES.md.bak']) and not rowless_ok(['hq/OTHER_MISTAKES.md']))
     case('hq other refused', not rowless_ok(['hq/NUMBERS.json']))
+    case('HQ.json append log rowless, lookalikes refused (HQ-CORRUPT-0416)',
+         rowless_ok(['hq/HQ.json', 'context/hq_append.py', 'context/jobcommit.py'])
+         and not rowless_ok(['hq/HQ.json.bak']) and not rowless_ok(['hq/HQ2.json']))
     case('lane TLDR non-report refused', not rowless_ok(['hq/lane_tldr/Context/state.json']))
     case('job instance refused', not rowless_ok(['job_types/_reviews/X.md', 'job_instances/X-1/instance.md']))
     case('production row refused', not rowless_ok(['jobs/ctx/123.md']))
@@ -1426,9 +1431,10 @@ def main(argv):
     _fid = fmval(jt, 'id') or ''
     if not re.match(r'^[A-Z0-9][A-Za-z0-9-]*$', _fid) or _fid != job_id:
         print(f'jobcommit: REFUSED {job_id} - front-matter id {_fid!r} malformed or != job id; fix plans/jobs/ctx row id first'); return 6
-    # DUP-FM GATE (48079): scan commit set ctx rows; duplicate fm keys refuse.
+    # DUP-FM GATE (48079; extended 2026-12-16 n-2073 SEG-IMAGE R2 union-merge):
+    # scan ctx rows AND job_instances; duplicate fm keys refuse either route.
     for _f in files:
-        if re.search(r'jobs/ctx/[^/]+\.md$', _f):
+        if re.search(r'(jobs/ctx|job_instances)/[^/]+\.md$', _f):
             _dk = dup_fm_keys(open(_f, errors='ignore').read())
             if _dk:
                 print(f'jobcommit: REFUSED {job_id} - duplicate front-matter key(s) {", ".join(_dk)} in {os.path.basename(_f)}; dedupe to one key (freshest updated) and commit again'); return 31

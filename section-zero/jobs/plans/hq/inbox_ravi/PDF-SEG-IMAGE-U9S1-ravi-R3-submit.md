@@ -1,0 +1,4 @@
+instance: PDF-SEG-IMAGE-U9S1-ravi-R3
+result: pages.json placed P1,P2,P3,P4 on one page in draft order, lettering exactly the draft balloons with bold keywords added and no words changed (P1 boat, P2 same/language, P3 Barco/Spanish, P4 translation), axis_labels P1 [] P2 [] P3 [] P4 [] copied exactly from draft, silent_panel_ids [], panel_images in panel_ids order with prompt_sha/image_sha matching draft prompt files, image bytes and provenance lines; P1-P4 images viewed before sealing (boat lifts on glowing arrow; boat travels between two arrow fans; boat settles on globe arrow tip; both spaces glow with boat at matching tip); balloons are lettering records in pages.json, not drawn over the pictures, so they do not cover the picture (never-cover judged at assembly); run with skill PDF-SEG-IMAGE@f563cd7b8411 pinned at claim (skill_sha in instance front matter)
+segment: S1
+panel_count: 4

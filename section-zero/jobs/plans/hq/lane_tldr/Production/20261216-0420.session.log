@@ -1,0 +1,16 @@
+session_id: prod-worker-20261216-0420-814366ad
+04:20:26 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit=$?; git log -1 --oneline FETCH_HEAD
+04:20:27 step 1 EXIT 0 d4af9eacb queueR186b: SEG-IMAGE R3 minted ahead both sides, n-2075 answering r-982
+04:20:33 step 2 RUN ls -1t plans/hq/lane_tldr/Production/ | head -30
+04:20:33 step 2 EXIT 0 20261216-0356-resp.session.log
+04:20:36 step 3 RUN cat plans/hq/lane_tldr/Production/20261216-0417.md; echo ---RESP---; cat plans/hq/lane_tldr/Production/20261216-0417-resp.md
+04:20:36 step 3 EXIT 0 findings routed: [L:mint] starved queue + unreadable instance; [L:check] P-id regex
+04:20:38 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0420 --side ravi --run-kind production --claim
+04:20:42 step 4 EXIT 4 NONE claimable. Every candidate was skipped (see SKIPPED). Review instead (non-maker): ['PDF-SEG-IMAGE-U8S1-ravi-R2', 'PDF-SEGMENT-U10-noema-PROD', 'PDF-SEGMENT-U7-ravi-PROD-R']
+04:20:47 step 5 RUN date '+%H:%M:%S'; cat plans/hq/lane_tldr/Production/20261216-0420.session.log
+04:20:47 step 5 EXIT 0 04:20:47 step 5 RUN date '+%H:%M:%S'; cat plans/hq/lane_tldr/Production/20261216-0420.session.log
+04:20:50 DECIDE picked none exit 4, MINIMAL TLDR, no instance run, route mint fault to agent/Ravi-main
+04:21:03 step 6 RUN write TLDR plans/hq/lane_tldr/Production/20261216-0420.md
+04:21:03 step 6 EXIT 0 TLDR written
+04:21:17 step 7 RUN python3 plans/context/jobcommit.py TLDR-P0420 "Production 0420 TLDR picked none" --files plans/hq/lane_tldr/Production/20261216-0420.md plans/hq/lane_tldr/Production/20261216-0420.session.log --author ravi
+04:21:17 step 7 EXIT 0 jobcommit TLDR-P0420 queued

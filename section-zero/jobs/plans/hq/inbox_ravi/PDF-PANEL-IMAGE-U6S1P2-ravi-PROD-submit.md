@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U6S1P2-ravi-PROD
+result: P2.png 1920x1080 generated first generation kept; viewed pixels: warm glowing houseboat home left and cool patrol cutter with searchlight beam right, side by side on dark water in dark void, split warm/cool light, dim translucent axes arrows behind (4 arrow heads visible), top-right clear for balloons, no text/labels/lettering; image_sha 4282c64c4178a4b92c6bce6bdbf13bb74f508d5010357fd136e35a51e8fa16cf; prompt_sha 42d588a7ddbf578e2b2faa3fb816dc792e453e4772b85d97c331ec6f99ada422

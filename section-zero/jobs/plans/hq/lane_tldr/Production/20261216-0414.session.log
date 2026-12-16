@@ -1,0 +1,64 @@
+session_id: prod-worker-20261216-0414-032914
+04:15:06 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format="%h %ci %s" FETCH_HEAD; ls -l ~/workspace/section-zero/polish/plans/hq/lane_tldr/Production/20261216-0411-resp.md
+04:15:08 step 1 EXIT 0 -rw-rw---- 1 root nogroup 866 Dec 16 04:14 /home/hatch/workspace/section-zero/polish/plans/hq/lane_tldr/Production/20261216-0411-resp.md
+04:15:12 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0414 --side ravi --run-kind production --claim
+04:15:15 step 2 EXIT 0 WARN unreadable instance plans/job_instances/PDF-SEG-IMAGE-U8S1-ravi-R2.md: while parsing a block mapping
+04:15:22 step 3 RUN sed -n "1,80p" plans/job_instances/PDF-SEGMENT-U13-ravi-PROD.md; echo ---HISTORY---; for f in plans/job_instances/PDF-SEGMENT-U11-ravi-PROD.md plans/job_instances/PDF-SEGMENT-U10-ravi-PROD.md plans/hq/lane_tldr/TestB/20261216-0405-resp.md plans/hq/lane_tldr/TestB/20261216-0405.md plans/hq/lane_tldr/TestB/20261216-0412.md plans/job_types/_later/PDF-SEGMENT.md; do echo "== $f"; head -c 700 "$f"; echo; done
+04:15:22 step 3 EXIT 0 Score = L (likelihood a real instance hi
+04:15:26 step 4 RUN grep -nE "^(instance_id|type_version|lifecycle|claimed_by|claimed_at|objective|transcript_sha|scope|target_files|may_create_paths|source):" -A3 plans/job_instances/PDF-SEGMENT-U13-ravi-PROD.md | head -60; echo ---DELIVERABLES---; python3 -c "
+import yaml
+fm=yaml.safe_load(open(\"plans/job_instances/PDF-SEGMENT-U13-ravi-PROD.md\").read().split(\"---\",2)[1])
+for k in (\"instance_id\",\"lifecycle\",\"claimed_by\",\"claimed_at\"): print(k, fm.get(k))
+for i,d in enumerate(fm[\"deliverables\"],1): print(i, d.get(\"kind\"), d.get(\"path\")); print(\"  check:\", d.get(\"check\"))
+"
+04:15:26 step 4 EXIT 0   check: test -s plans/hq/inbox_ravi/PDF-SEGMENT-U13-ravi-PROD-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/inbox_ravi/PDF-SEGMENT-U13-ravi-PROD-submit.md --instance PDF-SEGMENT-U13-ravi-PROD --requ
+04:15:30 step 5 RUN cat plans/context/units/unit-13/TRANSCRIPT_LOCKED.md; echo ===U12SEG===; cat plans/job_instances/PDF-SEGMENT-U12-ravi-PROD/segments.json 2>/dev/null; echo ===UNITID===; python3 -c "import json;print(json.load(open(\"plans/context/compartments/unit-13.json\"))[\"unit\"][\"id\"] )"; git hash-object plans/context/units/unit-13/TRANSCRIPT_LOCKED.md plans/context/compartments/unit-13.json plans/context/STANDARDS.draft.json; ls plans/job_instances/PDF-SEGMENT-U13-ravi-PROD 2>&1
+04:15:30 step 5 EXIT 2 ls: cannot access 'plans/job_instances/PDF-SEGMENT-U13-ravi-PROD': No such file or directory
+DECIDE boundary S1|S2 after B103.2: blank in the river sentence (viewer then model) turns to camera rising back to the concept sphere surface - world changes sentence to sphere
+DECIDE boundary S2|S3 after B103.4: guess established as one point on surface turns to zooming in on that point and picking among nearby candidate words
+DECIDE boundary S3|S4 after B103.7: pick lands on town, question turns to why town - ghost pages behind bank, bias idea
+DECIDE boundary S4|S5 after B103.9: bias named and held, turns to the loop running: pick, sentence grows, look back again
+DECIDE boundary S5|S6 after B104.1: writing loop complete, turns back to training where the real next word is known and knobs are nudged
+DECIDE boundary S6|S7 after B104.3: training mechanism complete, reveal cut to scale: small job, sea of text, five thousand years / twelve thousand dimensions
+DECIDE boundary S7|S8 after B104.5: scale claim lands on dense sphere, closing hinge returns to Unit 12 bank sentences turning into families toward Unit 14 (deliberate one-panel closing scene)
+DECIDE panels one per beat (17): transcript visual column gives each beat a distinct picture (blank hold, pulse, arrow past blank, rise to sphere, single point, zoom hold, shrinking candidate area, weighted pick, ghost pages pull, hold on pull, threads redraw, loop writing, guess-vs-real flick, text streams tightening, sea of text, dense sphere, bank families), so no consolidation
+04:15:58 step 6 RUN python3 - <<PY
+import json,re,os
+tx=open("plans/context/units/unit-13/TRANSCRIPT_LOCKED.md").read()
+order=re.findall(r"^\| (B\d+(?:\.\d+)?) \|",tx,re.M)
+print("transcript order",order)
+segs=[("S1",["B103","B103.1","B103.2"]),("S2",["B103.3","B103.4"]),("S3",["B103.5","B103.6","B103.7"]),("S4",["B103.8","B103.9"]),("S5",["B104","B104.1"]),("S6",["B104.2","B104.3"]),("S7",["B104.4","B104.5"]),("S8",["B104.6"])]
+flat=[b for _,bs in segs for b in bs]
+assert flat==order, (flat,order)
+p=0; out=[]
+for sid,bs in segs:
+    panels=[]
+    for b in bs:
+        p+=1; panels.append({"id":f"P{p}","beats":[b]})
+    out.append({"id":sid,"beats":bs,"panels":panels,"consolidations":[]})
+doc={"transcript_sha":"488d3f029de7db0a78ede58e71da295b69a67f91","unit":"unit-13","segments":out}
+os.makedirs("plans/job_instances/PDF-SEGMENT-U13-ravi-PROD",exist_ok=True)
+open("plans/job_instances/PDF-SEGMENT-U13-ravi-PROD/segments.json","w").write(json.dumps(doc,indent=1)+"\n")
+open("plans/hq/inbox_ravi/PDF-SEGMENT-U13-ravi-PROD-submit.md","w").write("instance: PDF-SEGMENT-U13-ravi-PROD\nunit: unit-13\nsegments: 8\ntranscript_sha: 488d3f029de7db0a78ede58e71da295b69a67f91\nresult: segments written and checked successfully\n")
+print("wrote 8 segments",p,"panels",len(flat),"beats order asserted equal")
+PY
+04:15:58 step 6 EXIT 0 wrote 8 segments 17 panels 17 beats order asserted equal
+04:16:02 step 7 RUN python3 plans/core/jobs/pdf_segment_check.py plans/job_instances/PDF-SEGMENT-U13-ravi-PROD/segments.json --transcript plans/context/units/unit-13/TRANSCRIPT_LOCKED.md --standards plans/context/STANDARDS.draft.json --note plans/hq/inbox_ravi/PDF-SEGMENT-U13-ravi-PROD-submit.md --unit-from plans/context/compartments/unit-13.json
+04:16:03 step 7 EXIT 1 transcript beat lines that do not parse as a beat id (refused, never ignored): ["line 33: '- B103: the sentence stops on the blank '", "line 34: '- B103.4: candidates fields, town, villa'", "line 35: '- B103.6–B103.7 NEW
+04:16:07 step 8 RUN bash -c "test $(git hash-object plans/context/units/unit-13/TRANSCRIPT_LOCKED.md) = 488d3f029de7db0a78ede58e71da295b69a67f91 && jq -e --arg s 488d3f029de7db0a78ede58e71da295b69a67f91 '.transcript_sha == $s' plans/job_instances/PDF-SEGMENT-U13-ravi-PROD/segments.json"
+04:16:07 step 8 EXIT 3 jq: 1 compile error
+04:16:07 step 9 RUN test -s plans/hq/inbox_ravi/PDF-SEGMENT-U13-ravi-PROD-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/inbox_ravi/PDF-SEGMENT-U13-ravi-PROD-submit.md --instance PDF-SEGMENT-U13-ravi-PROD --require unit,segments,transcript_sha,result --words result:3 --no-failed --exact-keys && python3 plans/core/jobs/asset_checks.py record-eq plans/hq/inbox_ravi/PDF-SEGMENT-U13-ravi-PROD-submit.md --equal 'unit=unit-13;transcript_sha=488d3f029de7db0a78ede58e71da295b69a67f91'
+04:16:08 step 9 EXIT 0 OK 2 values equal
+04:16:12 step 10 RUN python3 ~/workspace/scratch/prod0414/checks.py
+04:16:13 step 10 EXIT 0 OK 2 values equal
+DECIDE step 8 exit 3 was worker shell quoting of $s inside the wrapper, not the deliverable check; step 10 reran all three instance deliverable checks extracted verbatim from front matter: d1 exit 1, d2 exit 0, d3 exit 0
+DECIDE seal BLOCKED: pdf_segment_check exit 1 on transcript changelog bullets lines 33-36 (input/check conflict, same as U12 0411 and U14 0412; worker cannot edit pinned transcript, type or checker); submit note removed because its format forces a positive result a blocked run cannot claim; segments.json kept for agent review
+BLOCKED step 4 pdf_segment_check.py exit 1: transcript beat lines that do not parse (changelog bullets - B103/- B103.4/- B103.6-B103.7/- B104.4-B104.6 lines 33-36)
+04:16:24 step 11 RUN rm plans/hq/inbox_ravi/PDF-SEGMENT-U13-ravi-PROD-submit.md && python3 plans/core/jobs/jobs.py state PDF-SEGMENT-U13-ravi-PROD BLOCKED --note "step 4 pdf_segment_check exit 1: unit-13 transcript changelog bullets lines 33-36 (- B103 etc) refused as beat-like lines; checker vs pinned transcript conflict, fix is lead-owned (checker scope or TX-AMEND), segments.json written 8 seg/17 panels order-asserted" && grep -E "^(lifecycle|claimed_by|held_on|own_minutes):" plans/job_instances/PDF-SEGMENT-U13-ravi-PROD.md
+04:16:24 step 11 EXIT 0 own_minutes: ''
+04:16:52 step 12 RUN python3 ~/workspace/scratch/prod0414/allchecks.py
+04:16:52 step 12 EXIT 1                                          ^
+04:16:59 step 12 RUN python3 ~/workspace/scratch/prod0414/tldrchecks.py
+04:16:59 step 12 EXIT 0 tldr-d2 exit 0
+04:17:07 step 13 RUN python3 plans/context/jobcommit.py TLDR-P0414 "Production 0414 PDF-SEGMENT-U13-ravi-PROD BLOCKED step4 checker vs transcript changelog" --files plans/job_instances/PDF-SEGMENT-U13-ravi-PROD.md plans/job_instances/PDF-SEGMENT-U13-ravi-PROD/segments.json plans/hq/lane_tldr/Production/20261216-0414.md plans/hq/lane_tldr/Production/20261216-0414.session.log --author ravi
+04:17:07 step 13 EXIT 0 2026-12-16 04:17:07 QUEUED TLDR-P0414 catalog/done (rowless): Production 0414 PDF-SEGMENT-U13-ravi-PROD BLOCKED step4 checker vs transcript changelog (4 files, depth 1)

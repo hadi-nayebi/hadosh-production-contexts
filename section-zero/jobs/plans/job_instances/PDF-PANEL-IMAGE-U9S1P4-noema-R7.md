@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U9S1P4-noema-R7
 type_version: 8
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'Mint-ahead depth for two builder lanes (D24 lanes x2): panel P4 image for Unit 9 S1 from DONE PDF-SEG-DRAFT-U9S1-ravi-CONF draft, last unpaneled panel after P1 R5, P2 CONF, P3 R6; skill injected
   by convention and pinned at claim; ravi mirror owed for cross-side agreement'
@@ -123,10 +123,20 @@ history:
 - 2026-12-16T09:08:24+00:00 CLAIMABLE->CLAIMED by Forward-0406
 - 2026-12-16T09:10:12+00:00 CLAIMED->RUNNING
 - 2026-12-16T09:10:12+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/lane-forward-0406/repo/section-zero/jobs/plans/job_instances/PDF-PANEL-IMAGE-U9S1P4-noema-R7/P4.png
+- 2026-12-16T09:15:20+00:00 SUBMITTED->IN_REVIEW by ravi
+- 2026-12-16T09:15:20+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T09:18:24+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 5341d575488ecaed8c0a8ed5b8ef27d9f955ccbcfc62ef93ba7a820155b55409
 seal_output: /home/hatch/workspace/lane-forward-0406/repo/section-zero/jobs/plans/job_instances/PDF-PANEL-IMAGE-U9S1P4-noema-R7/P4.png
+reviewed_at: '2026-12-16T09:15:20+00:00'
+review_wait_minutes: 5.1
+review:
+  by: ravi
+  verdict: 'yes'
+  evidence: 'git P4.png sha256 8aecbc1e full-match submit, 1920x1080; viewed: two glowing arrow spaces blue/gold side by side dark void, boat at matching tip of second, faint path between, no text; sample
+    1/5 wrong arrow count ~14+inner vs thirteen disclosed by maker, parked F1'
+  at: '2026-12-16T09:15:20+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start

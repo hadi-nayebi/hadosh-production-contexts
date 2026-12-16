@@ -67,12 +67,65 @@ itself delayed-verified; original zero credit. Token present but id
 duplicated -> detected id-reuse, exit 1, no restate. Second clobber ->
 exit 1, zero credit. Residual, named not closed: a clobber after the delayed
 re-read is undetectable in-process; next poster's fresh-tail/watchdog catches.
+ATOMIC WRITE + MISSING-COMMA SELF-HEAL (HQ-CORRUPT-0416, liaison 04:16):
+ctx-lane-20261216-0411-resp (Ravi) and fwd-lane-20261216-0406-resp (Noema)
+were appended on the same tail on two VMs; the sync textual merge spliced
+both tail inserts and dropped the comma between them, so HQ.json was
+invalid JSON and every hq_append exited 1. The flock only serializes this
+VM, so it cannot prevent a cross-VM splice. Two structural fixes here:
+(1) writes are atomic (temp file in the same directory + fsync +
+os.replace), never open('w') truncating the 2 MB file in place, so a
+concurrent reader/sync never sees a torn file; (2) on load, a missing
+comma between two message objects (the splice signature) is repaired in
+memory and persisted by the same atomic write, so one bad splice cannot
+brick every later append. Repair is conservative: only `}` + `{` object
+boundaries at the exact JSON error position, bounded, and the result must
+parse or the original error stands.
 """
 import fcntl, hashlib, json, sys, os, shutil, re, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from clock import stamp  # FIX-FUTURESTAMP-1410: `at` comes from the clock at append time, never typed
 
 HQ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'hq', 'HQ.json')
+
+
+def repair_missing_commas(t):
+    """HQ-CORRUPT-0416: return (text, n_inserted). If t parses, unchanged.
+    Else repeatedly insert a comma only where the JSON error sits exactly
+    on a `}` ... `{` message-object boundary (the cross-VM tail-splice
+    signature); any other corruption re-raises, nothing guessed."""
+    try:
+        json.loads(t)
+        return t, 0
+    except json.JSONDecodeError:
+        pass
+    fixed, n = t, 0
+    for _ in range(50):
+        try:
+            json.loads(fixed)
+            return fixed, n
+        except json.JSONDecodeError as e:
+            i = e.pos
+            j = i - 1
+            while j >= 0 and fixed[j] in ' \t\r\n':
+                j -= 1
+            if i >= len(fixed) or fixed[i] != '{' or j < 0 or fixed[j] != '}':
+                raise
+            fixed = fixed[:j + 1] + ',' + fixed[j + 1:]
+            n += 1
+    json.loads(fixed)  # still broken: raise the real error
+    return fixed, n
+
+
+def atomic_write(path, text):
+    """HQ-CORRUPT-0416: temp in same dir + fsync + os.replace, so readers
+    and the sync never observe a truncated/torn HQ.json."""
+    tmp = f'{path}.tmp-{os.getpid()}'
+    with open(tmp, 'w', encoding='utf-8') as f:
+        f.write(text)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(tmp, path)
 
 
 def msg_spans(t):
@@ -441,7 +494,10 @@ def main(a, _before_write=None, _attempt=0, _delay_s=None, _sleep_fn=None, _rest
 
 
 def _main_locked(a, _before_write=None, _attempt=0, _delay_s=None, _sleep_fn=None, _restated=False):
-    t = open(HQ, encoding='utf-8').read()
+    t, _repaired = repair_missing_commas(open(HQ, encoding='utf-8').read())
+    if _repaired:
+        print(f'HQ-CORRUPT-0416 self-heal: inserted {_repaired} missing '
+              f'comma(s) between message objects; repair persists on write')
     spans, close = msg_spans(t)
     byid = {m[0]: m for m in spans}
     edits = []
@@ -537,7 +593,7 @@ def _main_locked(a, _before_write=None, _attempt=0, _delay_s=None, _sleep_fn=Non
         print('verify failed'); return 1
     if _before_write is not None:
         _before_write()  # planted-test hook: concurrent writer lands here
-    _fresh_t = open(HQ, encoding='utf-8').read()
+    _fresh_t, _ = repair_missing_commas(open(HQ, encoding='utf-8').read())
     _stale = stale_tail_refusal(tail_fingerprint(t), _fresh_t)
     if _stale:
         print(_stale + f' attempt {_attempt}')
@@ -547,7 +603,7 @@ def _main_locked(a, _before_write=None, _attempt=0, _delay_s=None, _sleep_fn=Non
             return _main_locked(a, _before_write, _attempt + 1, _delay_s, _sleep_fn, _restated)
         return 3
     shutil.copy(HQ, HQ + '.bak')
-    open(HQ, 'w', encoding='utf-8').write(new_t)
+    atomic_write(HQ, new_t)
     # final re-read check: id+token, never id alone (L-717, learn0227-1214)
     chk = json.load(open(HQ))
     if a[0] == 'append':
@@ -839,6 +895,53 @@ if __name__ == '__main__':
                 assert delayed_verify_failures([{'from': 'x'}, {'id': 'r-509', 're': 'n-1305'}],
                                                [{'id': 'r-509', 're': 'n-1305'}],
                                                [None, 'r-508']), 'named base loss still detected'
+                # 10. HQ-CORRUPT-0416 planted: missing comma between two
+                # message objects (cross-VM tail splice) self-heals on
+                # append: exit 0, all messages present in order, valid JSON.
+                _corrupt = ('{"messages": [\n'
+                            '{"id": "ctx-0411", "body": "ravi tail"}\n'
+                            '{"id": "fwd-0406", "body": "noema tail"}\n]}\n')
+                open(HQ, 'w').write(_corrupt)
+                try:
+                    json.load(open(HQ)); raise AssertionError('planted corrupt file parsed')
+                except json.JSONDecodeError:
+                    pass
+                json.dump({'id': 'r-600', 'from': 'ravi', 're': 'fwd-0406',
+                           'body': 'append after splice'}, open(_msgf, 'w'))
+                assert main(['append', _msgf], _delay_s=0,
+                            _sleep_fn=lambda _s: None) == 0, 'splice must self-heal, not exit 1'
+                assert _read_ids() == ['ctx-0411', 'fwd-0406', 'r-600'], _read_ids()
+                # non-splice corruption is NOT guessed at: it raises.
+                try:
+                    repair_missing_commas('{"messages": [{"id": "x"} garbage]}')
+                    raise AssertionError('garbage corruption must raise')
+                except json.JSONDecodeError:
+                    pass
+                # 11. HQ-CORRUPT-0416 planted: two CONCURRENT append
+                # processes (separate interpreters, flock + atomic rename):
+                # both land, file stays valid, no temp litter.
+                _write_hq(list(_base['messages']))
+                import subprocess as _sp
+                _driver = (
+                    'import sys, os; sys.path.insert(0, %r); '
+                    'os.environ["HQ_VERIFY_DELAY_S"] = "0"; '
+                    'import hq_append; hq_append.HQ = %r; '
+                    'sys.exit(hq_append.main(["append", sys.argv[1]]))'
+                    % (os.path.dirname(os.path.abspath(__file__)), HQ))
+                _procs = []
+                for _i in (1, 2):
+                    _mf = os.path.join(_td, f'conc{_i}.json')
+                    json.dump({'id': f'conc-{_i}', 'from': 'ravi',
+                               're': 'r-508', 'body': f'concurrent append {_i}'},
+                              open(_mf, 'w'))
+                    _procs.append(_sp.Popen([sys.executable, '-c', _driver, _mf],
+                                            stdout=_sp.PIPE, stderr=_sp.STDOUT,
+                                            text=True))
+                _outs = [p.communicate(timeout=120) for p in _procs]
+                assert [p.returncode for p in _procs] == [0, 0], _outs
+                _ids = _read_ids()
+                assert _ids[0] == 'r-508' and sorted(_ids[1:]) == ['conc-1', 'conc-2'], _ids
+                assert not [f for f in os.listdir(_td) if '.tmp-' in f], 'temp litter left'
         finally:
             HQ = _saved_hq
         print('hq_append --test PASS collision/own/duplicate/missing (learn0227-1214) '
@@ -849,6 +952,7 @@ if __name__ == '__main__':
               '+ stale-tail concurrent-preserved/id-reuse-refused/always-stale-exit3 (ESC-HQ-STALE-TAIL-0630) '
               '+ delayed-verify clobber-after-readback-restated-new-id/double-clobber-exit1/concurrent-pass (ESC-HQ-VERIFY-DELAY-0640) '
               '+ idless-base no-false-clobber/named-loss-caught (HQ-IDLESS-FALSE-CLOBBER-0030) '
-              '+ new-idless-append refused-exit3-unchanged (HQ-ID-REQUIRED-0033)')
+              '+ new-idless-append refused-exit3-unchanged (HQ-ID-REQUIRED-0033) '
+              '+ missing-comma splice self-heals/garbage-raises + two-concurrent-processes both-land-valid (HQ-CORRUPT-0416)')
         sys.exit(0)
     sys.exit(main(sys.argv[1:]))

@@ -1,0 +1,9 @@
+session_id: prod-worker-20261216-0423-51062ff4
+04:23:37 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-TLDR v10 + prev 0420 pair
+04:23:37 step 1 EXIT 0 fresh head b354ee2a1, prev paired
+04:23:37 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0423 --side ravi --run-kind production --claim
+04:23:40 step 2 EXIT 4 NONE claimable, 5 CONTEXT v12 skipped, SEGMENT U12/U13 blocked own, WARN unreadable PDF-SEGMENT-U7-ravi-PROD-R-R.md
+04:23:54 DECIDE picked none MINIMAL per body exit 4, no instance run, route mint fault in actions
+04:23:54 step 3 RUN write TLDR 20261216-0423.md + jobcommit TLDR-P0423
+04:23:54 step 3 EXIT 0 TLDR written
+04:23:58 step 4 RUN python3 plans/context/jobcommit.py TLDR-P0423 "Production 0423 picked none starved" --files plans/hq/lane_tldr/Production/20261216-0423.md plans/hq/lane_tldr/Production/20261216-0423.session.log --author ravi

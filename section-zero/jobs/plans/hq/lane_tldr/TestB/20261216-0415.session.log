@@ -1,0 +1,26 @@
+session_id: sz-testb-20261216-0415-worker
+04:15:27 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+04:15:27 step 1 EXIT 0 read OPS-LANE-TLDR type file
+04:15:49 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+04:15:50 step 2 EXIT 0 fresh muse/sz-jobs fetched
+04:15:54 step 3 RUN ls -1 plans/hq/lane_tldr/TestB | tail -30
+04:15:54 step 3 EXIT 0 listed previous TestB lane files
+04:15:59 step 4 RUN cat plans/hq/lane_tldr/TestB/20261216-0412.md plans/hq/lane_tldr/TestB/20261216-0412-resp.md
+04:15:59 step 4 EXIT 0 previous TLDR paired with response
+04:16:07 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0415 --side ravi --claim
+04:16:09 step 5 EXIT 4 lane_wake claim completed
+04:16:14 step 6 RUN grep -l "^picked: none" plans/hq/lane_tldr/TestB/*.md | tail -5
+04:16:14 step 6 EXIT 0 found prior picked-none TLDR examples
+04:16:21 step 7 RUN cat plans/hq/lane_tldr/TestB/20261216-0352.md
+04:16:21 step 7 EXIT 0 read prior picked-none shape
+04:16:29 step 8 RUN grep -R "^commit:" -n plans/hq/lane_tldr/TestB/20261216-04*.md
+04:16:29 step 8 EXIT 0 checked recent TestB commit id shapes
+04:16:37 step 9 RUN tail -20 plans/hq/lane_tldr/TestB/20261216-0412.session.log
+04:16:37 step 9 EXIT 0 inspected prior session log ending
+04:17:04 DECIDE picked none on lane_wake exit 4 and stop; queue TLDR-0415b because cron TLDR-B0415 fails OPS-LANE-TLDR v10 commit regex (repeat finding)
+04:17:04 step 10 RUN write TLDR 20261216-0415.md + run OPS-LANE-TLDR v10 deliverable-1 check
+04:17:05 step 10 EXIT 1 TLDR written and deliverable-1 check run
+04:17:12 step 11 RUN fix session RUN count to 12 + rerun OPS-LANE-TLDR v10 deliverable-1 check with line-based front-matter parse
+04:17:12 step 11 EXIT 0 deliverable-1 check rerun
+04:17:16 step 12 RUN python3 plans/context/jobcommit.py TLDR-0415b "TestB 0415 picked none lane_wake exit 4" --files plans/hq/lane_tldr/TestB/20261216-0415.md plans/hq/lane_tldr/TestB/20261216-0415.session.log --author ravi
+04:17:16 step 12 EXIT 0 jobcommit queued TLDR-0415b

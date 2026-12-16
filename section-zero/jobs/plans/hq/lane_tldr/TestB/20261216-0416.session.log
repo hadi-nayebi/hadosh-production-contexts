@@ -1,0 +1,20 @@
+session_id: worker-20261216-0416-testb-7f3a
+04:17:48 step 1 RUN ls lane dir + date (bootstrap mkdir/log)
+04:17:48 step 1 EXIT 0 prior stamps through 0415; now 0417 EST
+04:17:48 step 2 RUN cat plans/hq/lane_tldr/TestB/20261216-0415.md; cat plans/job_types/ops/OPS-LANE-TLDR.md
+04:17:57 step 2 EXIT 0 read 0415 TLDR (picked none exit4) + OPS-LANE-TLDR v10; commit regex refuses TLDR-B0416 shape
+04:17:57 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; ls plans/hq/lane_tldr/TestB/20261216-0415-resp.md
+04:18:05 step 3 EXIT 0 fetch ok head 2d949648; 0415-resp.md exists locally
+04:18:05 DECIDE previous TLDR answered, so claim per body step 1; use TLDR-0416b queue id because v10 check regex refuses TLDR-B0416 (0415 F3)
+04:18:05 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0416 --side ravi --claim
+04:18:13 step 4 EXIT 4 NONE claimable; candidate PDF-SEG-CONTEXT-U9S2-ravi-PROD skipped v12 not graduated v10; 7 WARN unreadable PDF-SEG-IMAGE-U8S1-ravi-R2.md
+04:18:13 step 5 RUN grep jobcommit plans/hq/lane_tldr/TestB/20261216-0415.session.log
+04:18:21 step 5 EXIT 0 jobcommit shape confirmed from 0415 log step 12
+04:18:21 step 6 RUN write plans/hq/lane_tldr/TestB/20261216-0416.md (MINIMAL picked none)
+04:18:31 step 6 EXIT 0 TLDR written 1927 bytes
+04:18:31 step 7 RUN read plans/AGENTS.md (house rules) + extract OPS-LANE-TLDR v10 deliverable-1 check and run it on 20261216-0416.md
+04:18:47 step 7 EXIT 0 deliverable-1 check_exit=0 (first extraction attempt failed yaml split on --- inside check string; reran parsing deliverables JSON line)
+04:18:47 step 8 RUN python3 plans/context/jobcommit.py TLDR-0416b "TestB 0416 picked none lane_wake exit 4" --files plans/hq/lane_tldr/TestB/20261216-0416.md plans/hq/lane_tldr/TestB/20261216-0416.session.log --author ravi
+04:18:56 step 8 EXIT 0 QUEUED TLDR-0416b catalog/done (rowless) 2 files depth 14; queued not landed
+04:18:56 step 9 RUN grep -c RUN/DECIDE counts in session log; cat TLDR
+04:18:56 step 9 EXIT 0 counts match TLDR session line RUN 9 DECIDE 1
