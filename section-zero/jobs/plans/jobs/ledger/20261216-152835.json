@@ -1,0 +1,61 @@
+[
+ {
+  "job_id": "TLDR-P1526",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1526.md",
+   "hq/lane_tldr/Production/20261216-1526.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1526 picked none exit 4",
+  "enqueued_at": 1797452845.105678
+ },
+ {
+  "job_id": "TLDR-1522a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1158.lock",
+   "hq/inbox_ravi/r-1158.md",
+   "job_instances/ASSET-PLAN-U2-ravi-R17.md",
+   "job_instances/PDF-FRESH-CHECK-U10-ravi-R2-R.md",
+   "job_instances/PDF-FRESH-CHECK-U10-ravi-R2-V11.md",
+   "job_instances/PDF-FRESH-CHECK-U8-ravi-R1-R.md",
+   "job_instances/PDF-FRESH-CHECK-U8-ravi-R1-V11.md",
+   "job_types/_plan_jobs/production_holds.json",
+   "plan/calibration/asset-plan/fills_noema/ASSET-PLAN-U2-noema-R17.json",
+   "plan/calibration/asset-plan/fills_noema/ASSET-PLAN-U3-noema-R18.json",
+   "plan/calibration/asset-plan/fills_ravi/ASSET-PLAN-U2-ravi-R17.json",
+   "plan/calibration/asset-plan/fills_ravi/ASSET-PLAN-U3-ravi-R18.json"
+  ],
+  "deletes": [],
+  "lines_added": 824,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "sprint 1522: ASSEMBLE hold both-agreed n-2219, FRESH v11 supersedes U10/U8, ASSET R17/R18 mint-ahead, note r-1158",
+  "enqueued_at": 1797452856.5625613
+ },
+ {
+  "job_id": "SWEEP-1528",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261216-1525__testb__1525.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

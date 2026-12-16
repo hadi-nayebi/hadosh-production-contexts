@@ -47,9 +47,10 @@
    "reason": "inputs are pre-calibration PDF-SEG-IMAGE output under C173 hold; production assembly would bake uncalibrated segment images into unit PDFs (Hadi 2026-12-16 12:53 + 13:54)",
    "release_condition": "PDF-SEG-IMAGE calibration round scored against approved U1-U5 by a non-maker and its hold released, both leads agree; then mint one production instance per unit whose segment images are DONE",
    "agreed_by": [
-    "ravi"
+    "ravi",
+    "noema"
    ],
-   "noema_view": "owed (proposed r-1148/r-1150/r-1153, sprint 1517)",
+   "noema_view": "n-2219 (agree hold until calibration round passes; scope one instance per unit whose segment images are DONE)",
    "source": "r-1148"
   }
  ]

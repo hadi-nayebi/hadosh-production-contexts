@@ -79,7 +79,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U8-ravi-R1-R
 type_version: 10
-lifecycle: CLAIMABLE
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'PDF-FRESH-CHECK v10 remint of PDF-FRESH-CHECK-U8-ravi-R1 (BLOCKED at v9 on the false page contract page=segment index; v10 page truth from ASSEMBLE panel_map+record, cover p1, page = 2 + index//panels_per_page):
   independently score the DONE PDF-ASSEMBLE output plans/job_instances/PDF-ASSEMBLE-U8-ravi-R5/unit-08.pdf (sha256 95c50a7491a2f76b70678c8afcfe533bae3d763417ff742e68eb7479fe1046b3) cold against transcript/visual/structure
@@ -126,6 +126,7 @@ lead_inbox: inbox_ravi
 history:
 - 2026-12-16T19:16:14+00:00 PLANNED->PENDING minted
 - 2026-12-16T19:16:32+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-16T20:25:08+00:00 CLAIMABLE->INVALIDATED superseded by PDF-FRESH-CHECK-U8-ravi-R1-V11 at v11 (per-instance seal targets, n-2218/n-2219); v10 shared target cannot seal both sides
 kill_at: ''
 ---
 
