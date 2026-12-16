@@ -1,0 +1,119 @@
+[
+ {
+  "job_id": "TLDR-P1135",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1135.md",
+   "hq/lane_tldr/Production/20261216-1135.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1135 lane TLDR picked none",
+  "enqueued_at": 1797439139.4525928
+ },
+ {
+  "job_id": "TLDR-B1137",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1137.md",
+   "hq/lane_tldr/TestB/20261216-1137.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1137 picked none",
+  "enqueued_at": 1797439150.0442889
+ },
+ {
+  "job_id": "TLDR-1140",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1137-resp.md",
+   "hq/lane_tldr/TestB/20261216-1137-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 1137 idle",
+  "enqueued_at": 1797439189.9258807
+ },
+ {
+  "job_id": "TLDR-1123",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1123-resp.md",
+   "hq/lane_tldr/Context/20261216-1123-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1123 picked none late",
+  "enqueued_at": 1797439199.9479659
+ },
+ {
+  "job_id": "TLDR-1139",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1139.md",
+   "hq/lane_tldr/Context/20261216-1139.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1139 picked none exit3",
+  "enqueued_at": 1797439235.5163093
+ },
+ {
+  "job_id": "SYNC-MERGE-1141",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 8,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1141",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-ASSEMBLE-U10-ravi-R4-submit.md",
+   "hq/lane_tldr/Context/20261216-1132.md",
+   "hq/team_ravi/testb-20261216-1137__testb__1137.md"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 18 drifted text files"
+ }
+]

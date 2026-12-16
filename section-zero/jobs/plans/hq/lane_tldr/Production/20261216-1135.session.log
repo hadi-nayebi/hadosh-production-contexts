@@ -1,0 +1,22 @@
+session_id: prod-1135-3f05c6d2
+11:36:27 step 1 RUN cd ~/workspace/section-zero/polish && pwd; ls plans/job_types/ops/OPS-LANE-TLDR.md plans/core/jobs/lane_wake.py; date; ls plans/hq/lane_tldr/Production/ | tail -20
+11:36:27 step 1 EXIT 0 OPS-LANE-TLDR present; previous TLDRs 1129 and 1134 present
+11:36:40 step 2 RUN read plans/job_types/ops/OPS-LANE-TLDR.md, 20261216-1134.md, 20261216-1129.md, plans/AGENTS.md, plans/job_types/AGENTS.md
+11:37:07 step 2 EXIT 0 type v11 read; both previous wakes picked none exit 3; 1129-resp and 1134-resp now present, claim not barred
+11:37:07 step 3 DECIDE stamp 20261216-1135 (scheduled 11:35) worker Production-1135 session prod-1135-3f05c6d2
+11:37:21 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+11:37:24 step 4 EXIT 0 fresh muse/sz-jobs fetched (head in command output)
+11:37:31 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1135 --side ravi --run-kind production --claim
+11:37:41 step 5 EXIT 3 lane_wake output in ~/workspace/scratch/prod-1135-lane_wake.txt
+11:37:49 step 6 RUN python3 count production instances by side/lifecycle in plans/job_instances
+11:37:49 step 6 EXIT 0 production counts printed
+11:37:59 step 7 RUN write TLDR plans/hq/lane_tldr/Production/20261216-1135.md
+11:38:25 step 7 EXIT 0 TLDR written picked none
+11:38:25 step 8 RUN python3 extract OPS-LANE-TLDR v11 deliverable 1 check, substitute report_file and lane, run it
+11:38:26 step 8 EXIT 1 OPS-LANE-TLDR deliverable1 check
+11:38:43 step 9 RUN grep/sed diagnose deliverables extraction failure (front-matter split hit the instance-fields separator)
+11:38:43 step 9 EXIT 0 cause found: naive split on --- truncated front matter; parse by --- lines instead
+11:38:52 step 10 RUN python3 extract OPS-LANE-TLDR v11 deliverable 1 check by --- lines, substitute report_file and lane, run it
+11:38:52 step 10 EXIT 0 OPS-LANE-TLDR deliverable1 check
+11:38:59 step 11 RUN python3 plans/context/jobcommit.py TLDR-P1135 "Production 1135 lane TLDR picked none" --files plans/hq/lane_tldr/Production/20261216-1135.md plans/hq/lane_tldr/Production/20261216-1135.session.log --author ravi
+11:38:59 step 11 EXIT 0 jobcommit TLDR-P1135 queued
