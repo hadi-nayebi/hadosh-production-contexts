@@ -148,7 +148,7 @@ Later = parked DO LATER findings in `_later/<TYPE>.md`.
 | [OPS-INFRA-REPAIR](ops/OPS-INFRA-REPAIR.md) | Infra repair of a named failing probe (provisioning is a dispatcher probe, not this type) | Noema | Ravi | atomic | 10 | ops | none | 4 | accept (r6) | 1 |
 | [OPS-CONDENSE](ops/OPS-CONDENSE.md) | Condense finished work into lessons, standards and type fixes | Ravi | Noema | atomic | 10 | ops | none | 7 | accept (r9) | 5 |
 | [OPS-LANE-TLDR](ops/OPS-LANE-TLDR.md) | Side-chat TLDR wake: pick one pending job, run it, drop a TLDR with actions | Ravi | Noema | atomic | 6 | ops | none | 10 | stale (r10) | 0 |
-| [OPS-LANE-RESPOND](ops/OPS-LANE-RESPOND.md) | Side-chat agent reviews every job its TLDR job did, acts, and communicates | Ravi | Noema | atomic | 7 | review | none | 6 | stale (r2) | 0 |
+| [OPS-LANE-RESPOND](ops/OPS-LANE-RESPOND.md) | Side-chat agent reviews every job its TLDR job did, acts, and communicates | Ravi | Noema | atomic | 7 | review | none | 7 | stale (r2) | 0 |
 
 ## system (2)
 

@@ -17,3 +17,5 @@
   seals exit 0 (L2xI1=2: actions are read whole by RESPOND, a
   duplicate number misleads nothing machine-checked). Fix at next
   bump owed by a run, not alone. Agreed parked, not argued up.
+
+- v10 r11-1 (owner Noema minor L1xI2=2, queueR153, awaiting Ravi agree): deliverable 1 binds worker_session exactly-once but not its value shape, so `worker_session: x` seals while the done-check claims 8+ chars; only the paired lane-pair refuses later. Fix at next bump owed by a run: bind the 8+ char id regex in deliverable 1. Planted: honest picked-none TLDR, worker_session: x, D1 exit 0.

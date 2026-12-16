@@ -7,7 +7,7 @@ Never edits or deletes an existing file; a same-minute clash gets a -2, -3 suffi
 """
 import argparse, os, sys, tempfile, datetime
 from zoneinfo import ZoneInfo
-PLANS = os.path.expanduser('~/workspace/section-zero/polish/plans/')
+PLANS = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')) + os.sep  # plans/ root relative to this file; was hardcoded to a polish tree absent on lane VMs (queueR153)
 KINDS = {'end-of-run', 'ask', 'answer', 'escalation', 'lesson'}
 
 def post(frm, body, to='main', kind='end-of-run', re_='-', rows='-', needs_main='no', root=PLANS, now=None):

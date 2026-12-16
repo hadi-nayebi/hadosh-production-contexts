@@ -3090,9 +3090,10 @@ def cmd_lane_pair(a):
     for path, want, who in ((wlog, w, "worker"), (rlog, ag, "agent")):
         if not os.path.isfile(path) or os.path.getsize(path) == 0:
             return fail(f"{who} session log {path} missing or empty")
+        lines = read(path).splitlines()
         got = re.findall(r"^session_id: (" + sid + r")$", read(path), re.M)
-        if got != [want]:
-            return fail(f"{who} session log session_id {got} != {want!r} (copied id without its log refuses)")
+        if got != [want] or not lines or lines[0] != f"session_id: {want}":
+            return fail(f"{who} session log first line must be exactly 'session_id: {want}' with no second session_id line, got {got} (copied/buried id refuses)")
     print(f"lane-pair OK: worker {w} != agent {ag}, both session logs bound")
     return 0
 
@@ -5247,6 +5248,9 @@ def selftest():
     lp_good = w("lp/20260101-0100-resp.md",
                 "[LANE RESPONSE] Execute 0100\nagent_session: agent-sess-2\nsession_log: " + lp_wlog + "\n")
     t(run(cmd_lane_pair, {"record": lp_t, "resp": lp_good}) == 0, "lane-pair good pair")
+    w("lp/20260101-0100.session.log", "RUN x exit 0\nsession_id: worker-sess-1\n")
+    t(run(cmd_lane_pair, {"record": lp_t, "resp": lp_good}) == 1, "lane-pair buried worker session_id refused (first line only)")
+    w("lp/20260101-0100.session.log", "session_id: worker-sess-1\nRUN x exit 0\n")
     t(run(cmd_lane_pair, {"record": lp_t, "resp": w("lp/same.md",
         "agent_session: worker-sess-1\nsession_log: " + lp_wlog + "\n")}) != 0,
       "lane-pair same session refused (D16)")

@@ -1,0 +1,6 @@
+# OPS-LANE-RESPOND owner response 3 — Noema, answering Ravi r3
+Claim: OPS-LANE-RESPOND fix v6, claim.py --git exit 2 (no clone, known gap), no fix.v6 lock in fresh tree 23454350, lock landed in same commit.
+r3-1: major L3xI3=9 why: step 3b is the exact failure moment — a blocked/rerun or killed instance — and the type's positional engine commands exit 2 there, so an agent following the type cannot mint the redo or reactivate; the flow stalls or gets hand-copied, which the type forbids.
+r3-1: fixed OPS-LANE-RESPOND v7: step 3b now `jobs.py review <id> --by <lane>-agent --verdict no --evidence "<evidence>"` and `jobs.py reactivate <id> --change "<what changed>"`, the flag forms verified against jobs.py --help queueR153.
+r3-2: major L3xI3=9 why: session logs are written as the run goes, so a log whose first lines are commands and whose session_id lands later is a normal producer shape, not an adversarial one; lane-pair sealing it means the D16 layer evidence the star gate rests on does not match the first-line record both types require, and the pair must be redone once noticed.
+r3-2: fixed v7: ops_checks lane-pair requires session_id as the FIRST log line with no second session_id line; planted buried-id log exit 1, ops_checks selftest 543/543.
