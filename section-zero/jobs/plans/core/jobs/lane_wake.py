@@ -11,7 +11,7 @@
                    kill time, lane overlay (plans/job_types/lanes/<lane>.md if present), type body
 Exit codes: 0 = job claimed/printed, 3 = nothing claimable (lane may review other lanes' SUBMITTED work), 2 = usage.
 """
-import os, sys, argparse, subprocess
+import os, sys, argparse, subprocess, hashlib
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import jobs, history, json as _j
 
@@ -25,6 +25,33 @@ def standards_for(fm):
     return vj, doc.get("standards") or {k: v for k, v in doc.items() if not k.startswith("_")}
 
 
+def skill_for(fm):
+    """D18 injector source: (relpath, text, sha256) or None.
+    Declared `skill:` in type/instance front matter must exist non-empty or
+    raise (STOP before claim — a declared craft doc missing is a broken
+    contract, never a silent no-skill run). Undeclared: the convention file
+    _skills/<TYPE>.skill.md injects when present (graduated seeds), absent
+    means no skill. Lines marked [contested ...] are parked out of the
+    injection until settled (owner curates, either lead contests)."""
+    declared = fm.get("skill")
+    rel = None
+    if declared:
+        rel = str(declared)
+        for pre in ("plans/job_types/", "job_types/"):
+            if rel.startswith(pre): rel = rel[len(pre):]
+    else:
+        cand = os.path.join("_skills", f"{fm.get('type_id')}.skill.md")
+        if os.path.exists(os.path.join(jobs.TYPES, cand)): rel = cand
+    if not rel: return None
+    path = os.path.join(jobs.TYPES, rel)
+    text = open(path).read()  # declared-but-missing raises here, before claim
+    if not text.strip(): raise ValueError(f"skill file empty: {path}")
+    kept = [ln for ln in text.splitlines() if "[contested" not in ln.lower()]
+    body = "\n".join(kept).strip() + "\n"
+    return (os.path.join("plans/job_types", rel), body,
+            hashlib.sha256(body.encode()).hexdigest())
+
+
 def selftest():
     import tempfile
     d = tempfile.mkdtemp(); ok = 0
@@ -35,7 +62,22 @@ def selftest():
     assert standards_for({"video_json": wrap})[1]["transcript"] == [1]; ok += 1                                # wrapped shape
     try: standards_for({"video_json": os.path.join(d, "nope.json")}); raise AssertionError
     except Exception: ok += 1                                                                                  # unreadable refuses
-    print(f"lane_wake selftest PASS {ok}/3")
+    # D18 skill injector plants
+    import os as _os
+    _t = jobs.TYPES; jobs.TYPES = _os.path.join(d, "types")
+    _os.makedirs(_os.path.join(jobs.TYPES, "_skills"))
+    open(_os.path.join(jobs.TYPES, "_skills", "T-JUDGE.skill.md"), "w").write(
+        "# craft\n- weigh the turn [run x]\n- disputed line [contested by noema 2026-12-16]\n")
+    got = skill_for({"type_id": "T-JUDGE"})
+    assert got and "weigh the turn" in got[1] and "disputed" not in got[1] and len(got[2]) == 64; ok += 1
+    assert skill_for({"type_id": "T-MECH"}) is None; ok += 1          # no seed, no skill
+    try: skill_for({"type_id": "T-X", "skill": "_skills/NOPE.skill.md"}); raise AssertionError
+    except Exception: ok += 1                                          # declared missing refuses
+    open(_os.path.join(jobs.TYPES, "_skills", "T-EMPTY.skill.md"), "w").write("  \n")
+    try: skill_for({"type_id": "T-EMPTY"}); raise AssertionError
+    except Exception: ok += 1                                          # empty seed refuses
+    jobs.TYPES = _t
+    print(f"lane_wake selftest PASS {ok}/{ok}")
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--lane", required=True); ap.add_argument("--worker", required=True)
@@ -68,7 +110,9 @@ def main():
         except Exception as e: print(f"STANDARDS: cannot read: {e} — STOP, do not run without them (nothing claimed)"); sys.exit(4)
         miss = [k for k in req if k not in std]
         if miss: print(f"STANDARDS MISSING in {vj}: {miss} — STOP, held_on standards (nothing claimed)"); sys.exit(4)
-    fm = jobs.claim(iid, a.worker)
+    try: sk = skill_for(fm)
+    except Exception as e: print(f"SKILL: {e} — STOP, do not run without the declared craft (nothing claimed)"); sys.exit(4)
+    fm = jobs.claim(iid, a.worker, skill=(sk[0], sk[2]) if sk else None)
     overlay = os.path.join(jobs.TYPES, "lanes", a.lane + ".md")
     print(f"CLAIMED {iid} · kill at {fm['kill_at']} ({fm['kill_at_minutes']} min)\n"
           f"OBJECTIVE: {fm.get('objective')}\nTARGET FILES: {fm.get('target_files')}\nTARGET PATHS: {fm.get('target_paths')}\n"
@@ -99,6 +143,9 @@ def main():
                     bstd = beats[i].get("standards") or {}
                     for k in [k for k in req if bstd.get(k)]:
                         print(f"--- beat {beats[i].get('id', i)} · {k} (rare, this beat only) ---\n" + _j.dumps(bstd[k], indent=1, ensure_ascii=False))
+    if sk:
+        print(f"injected: skill {sk[0]} sha256:{sk[2]} (pinned in instance as skill_sha)")
+        print("SKILL (craft, not contract — the type's checks still rule; Hadi lines outrank):\n" + sk[1])
     print("TYPE INSTRUCTIONS:\n" + body)
 
 if __name__ == "__main__":

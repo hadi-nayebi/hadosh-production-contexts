@@ -381,10 +381,14 @@ def next_for(lane, tags=None, top=0, side=None):
     if top: return [c[1:] for c in cands[:top]]
     return cands[0][1:]   # same tuple shape callers expect (deadline, est, id, path, fm, body)
 
-def claim(iid, by):
+def claim(iid, by, skill=None):
     p = inst_path(iid); fm, body = read(p)
     if fm.get("lifecycle") != "CLAIMABLE": raise SystemExit(f"{iid} is {fm.get('lifecycle')}, not CLAIMABLE")
     if fm.get("redo_of") and by in (fm.get("not_by") or []): raise SystemExit(f"{iid}: {by} may not redo this (maker/failed worker)")
+    # D18: skill_sha pinned at claim (path, sha256) so both sides of a round
+    # provably ran the same craft; no skill -> no stale pin survives.
+    if skill: fm["skill_path"], fm["skill_sha"] = skill
+    else: fm.pop("skill_path", None); fm.pop("skill_sha", None)
     t = now(); fm["claimed_by"], fm["claimed_at"] = by, iso(t)
     fm["kill_at"] = iso(t + dt.timedelta(minutes=fm["kill_at_minutes"]))
     move(fm, "CLAIMED", f"by {by}"); write(p, fm, body); return fm
@@ -460,7 +464,7 @@ def review(iid, by, verdict, evidence):
     if iid.endswith("-R"):
         return f"ESCALATE {iid}: second failure — diagnose type vs input, no third blind retry"
     new = dict(fm); rid = iid + "-R"
-    for k in ("claimed_by", "claimed_at", "done_at", "own_minutes", "kill_at", "review", "reviewed_at", "review_wait_minutes", "history", "seal_output"): new.pop(k, None)
+    for k in ("claimed_by", "claimed_at", "done_at", "own_minutes", "kill_at", "review", "reviewed_at", "review_wait_minutes", "history", "seal_output", "skill_path", "skill_sha"): new.pop(k, None)
     trail = list(fm.get("attempt_history") or []) + [{"id": iid, "by": fm.get("claimed_by"), "at": fm["review"]["at"], "verdict": verdict, "cause": evidence}]
     new.update(instance_id=rid, redo_of=iid, not_by=[fm.get("claimed_by")], reviewer_cause=evidence, attempt_history=trail, lifecycle="PLANNED")
     move(new, "PENDING", f"redo of {iid}"); write(inst_path(rid), new, body); return rid
@@ -479,7 +483,7 @@ def reactivate(iid, change):
     if fm.get("killed_count", 0) >= 2 and fm.get("lifecycle") == "KILLED":
         move(fm, "ESCALATED", "killed twice"); write(p, fm, body); raise SystemExit(f"{iid} killed twice -> ESCALATED: diagnose type vs input")
     fm.setdefault("attempt_history", []).append({"id": iid, "by": fm.get("claimed_by"), "at": iso(now()), "verdict": "killed/reactivated", "cause": change})
-    for k in ("claimed_by", "claimed_at", "kill_at"): fm.pop(k, None)
+    for k in ("claimed_by", "claimed_at", "kill_at", "skill_path", "skill_sha"): fm.pop(k, None)
     fm["attempts"] = fm.get("attempts", 0) + 1; fm.setdefault("changes", []).append(change)
     move(fm, "CLAIMABLE", f"attempt {fm['attempts']}: {change}"); write(p, fm, body)
 
@@ -625,6 +629,14 @@ def selftest():
     assert [c[2] for c in next_for("builder", top=9, side="ravi") if c[2].startswith("S-")] == ["S-RAVI"]; ok += 1
     assert [c[2] for c in next_for("builder", top=9, side="noema") if c[2].startswith("S-")] == ["S-NOEMA"]; ok += 1
     assert "S-NOSIDE" in [c[2] for c in next_for("builder", top=9)]; ok += 1   # no --side: legacy/manual pick unchanged
+    # D18: claim pins skill_path/skill_sha; claim without skill clears a stale pin
+    write(inst_path("S-SKILL"), {"instance_id": "S-SKILL", "type_id": "T", "lifecycle": "CLAIMABLE",
+          "kill_at_minutes": 20, "skill_path": "old", "skill_sha": "old"}, "# b\n")
+    fm = claim("S-SKILL", "w9", skill=("plans/job_types/_skills/T.skill.md", "abc123"))
+    assert fm["skill_path"].endswith("T.skill.md") and fm["skill_sha"] == "abc123"; ok += 1
+    write(inst_path("S-NOSKILL"), {"instance_id": "S-NOSKILL", "type_id": "T", "lifecycle": "CLAIMABLE",
+          "kill_at_minutes": 20, "skill_path": "old", "skill_sha": "old"}, "# b\n")
+    fm = claim("S-NOSKILL", "w9"); assert "skill_sha" not in fm and "skill_path" not in fm; ok += 1
     shutil.rmtree(d); print(f"selftest PASS {ok}/{ok}")
 
 def quoting_selftest(d, base):
