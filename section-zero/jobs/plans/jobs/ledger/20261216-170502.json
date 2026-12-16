@@ -1,0 +1,122 @@
+[
+ {
+  "job_id": "TLDR-1321a",
+  "author": "ravi",
+  "files": [
+   "plan/DESIGN_LOG.md"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "tldr1321 stamp CONTEXT U7S4, mint ASSET-PLAN v20 R4 + ASSEMBLE v12 R6, D32 row, note r-1089",
+  "enqueued_at": 1797445676.826961
+ },
+ {
+  "job_id": "MAIN-1700r",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "plan/DESIGN_LOG.md"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Hadi 16:59 role ruling D43 + exit6 root check in lane_wake (selftest 80/80)",
+  "enqueued_at": 1797458469.4264667
+ },
+ {
+  "job_id": "TLDR-1653",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1653-resp.md",
+   "hq/lane_tldr/Context/20261216-1653-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1653",
+  "enqueued_at": 1797458634.5871215
+ },
+ {
+  "job_id": "TLDR-1659",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1659-resp.md",
+   "hq/lane_tldr/Context/20261216-1659-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1659",
+  "enqueued_at": 1797458642.4507928
+ },
+ {
+  "job_id": "TLDR-1701b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1211.lock",
+   "hq/inbox_ravi/r-1211.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "answer n-2236 n-2237, D43 view ask, ASSET-ADOPT mint gate proposal r-1211",
+  "enqueued_at": 1797458644.7288947
+ },
+ {
+  "job_id": "MAIN-1705o",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/_alloc/r-1212.lock",
+   "hq/inbox_ravi/r-1212.md",
+   "plan/DESIGN_LOG.md"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Hadi 17:03 D44 object-of-thought register ask",
+  "enqueued_at": 1797458654.8193762
+ },
+ {
+  "job_id": "TLDR-B1703",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1703.md",
+   "hq/lane_tldr/TestB/20261216-1703.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1703 picked none exit4",
+  "enqueued_at": 1797458670.7296863
+ }
+]
