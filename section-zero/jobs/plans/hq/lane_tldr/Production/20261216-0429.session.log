@@ -1,0 +1,17 @@
+session_id: prod0429-cca3e9b24880
+04:29:16 step 1 RUN cd ~/workspace/section-zero/polish && pwd && date && ls plans/job_types/ops/OPS-LANE-TLDR.md plans/core/jobs/lane_wake.py && mkdir -p plans/hq/lane_tldr/Production ~/workspace/scratch
+04:29:16 step 1 EXIT 0 stamp 20261216-0429, type and picker present
+04:29:20 step 2 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+04:29:20 step 2 EXIT 0 OPS-LANE-TLDR v10 read
+04:29:24 step 3 RUN ls -t plans/hq/lane_tldr/Production/ | head -20; cat previous three TLDRs
+04:29:24 step 3 EXIT 0 previous 0426/0423/0420 all picked none, starved queue
+04:29:28 step 4 RUN create session log with unique id; cat 20261216-0426-resp.md
+04:29:28 step 4 EXIT 0 previous TLDR paired with response, decision blocked routed Ravi-main
+04:29:45 step 5 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+04:29:47 step 5 EXIT 0 fresh muse/sz-jobs fetched
+04:29:51 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0429 --side ravi --run-kind production --claim
+04:29:55 step 6 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-SEGMENT-U12-ravi-PROD', 'PDF-SEGMENT-U13-ravi-PROD'] SKIPPED PDF-SEG-CONTEXT-U11S1-ra
+04:30:25 DECIDE exit 4 per body: MINIMAL picked none, stamps none/none, stop; no instance to run or seal
+04:30:25 step 7 RUN write plans/hq/lane_tldr/Production/20261216-0429.md
+04:30:25 step 7 EXIT 0 TLDR written, 2070 bytes
+04:30:25 step 8 RUN python3 plans/context/jobcommit.py TLDR-P0429 "Production 0429 picked none starved" --files plans/hq/lane_tldr/Production/20261216-0429.md plans/hq/lane_tldr/Production/20261216-0429.session.log --author ravi

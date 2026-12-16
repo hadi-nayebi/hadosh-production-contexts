@@ -1,0 +1,44 @@
+session_id: TestB-0422-1797412968-35866
+04:22:52 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+04:22:52 step 1 EXIT 0 read OPS-LANE-TLDR type
+04:22:58 step 2 RUN git fetch repo muse/sz-jobs; ls lane TestB previous
+04:22:59 step 2 EXIT 0 fresh fetch and previous lane files listed
+04:23:03 step 3 RUN cat previous TLDR 0419 and resp
+04:23:03 step 3 EXIT 0 previous pair read, resp present
+04:23:09 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0422 --side ravi --claim
+04:23:13 step 4 EXIT 0 picker output in scratch/testb-0422-picker.txt
+04:23:19 step 5 RUN cat instance PDF-SEG-IMAGE-U9S1-ravi-R3 and history files
+04:23:19 step 5 EXIT 0 instance and history files read
+04:23:25 step 6 RUN cat draft.json + provenance files + source sha verify
+04:23:25 step 6 EXIT 0 draft and provenance read, source shas printed
+04:23:33 step 7 RUN cat prior submit note example + DECIDE bold keywords
+04:23:33 DECIDE bold keywords boat/same/language/Barco/Spanish/translation, words unchanged; one page P1-P4 ppp4 V7
+04:23:33 step 7 EXIT 0 submit format read
+04:23:36 step 8 RUN view P1 P2 P3 P4 images before sealing
+04:23:47 step 8 EXIT 0 images viewed P1 boat lifts, P2 boat travels between arrow fans, P3 boat on globe arrow, P4 both spaces glow boat at tip; balloons are records not drawn over
+04:23:47 step 9 RUN cat plans/AGENTS.md
+04:23:47 step 9 EXIT 0 plans house rules read
+04:23:58 step 10 RUN python3 generate pages.json from draft+provenance asserts, write submit note
+04:23:59 step 10 EXIT 0 pages.json 1 page P1-P4 6 balloons axis all empty silent none; submit note written
+04:24:04 step 11 RUN 4 instance deliverable checks verbatim from front matter
+04:24:13 step 11 EXIT 0 deliverable checks result printed above
+04:24:17 step 12 RUN jobs.py seal --help / grep prior seal usage
+04:24:17 step 12 EXIT 0 seal usage read
+04:24:21 step 13 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U9S1-ravi-R3 --output pages.json
+04:24:22 step 13 EXIT 0 seal result printed, lifecycle grepped
+04:24:27 step 14 RUN date + count session log lines
+04:24:27 step 14 EXIT 0 clock and counts read
+04:24:35 step 15 RUN grep checks lines prior successful TLDRs
+04:24:35 step 15 EXIT 0 prior checks convention read
+04:24:54 DECIDE queue jobcommit TLDR-0422b because cron TLDR-B0422 fails OPS-LANE-TLDR v10 commit regex
+04:24:54 step 16 RUN write TLDR 20261216-0422.md
+04:24:54 step 16 EXIT 0 TLDR written
+04:24:59 step 17 RUN OPS-LANE-TLDR v10 deliverable checks with report_file and lane substituted
+04:24:59 step 17 EXIT 1 TLDR deliverable checks result printed above
+04:25:10 step 17 EXIT 1 check extraction split on --- inside check string, TLDR itself untested
+04:25:10 step 18 RUN OPS-LANE-TLDR v10 deliverable checks line-delimited front matter
+04:25:10 step 18 EXIT 0 TLDR deliverable checks result printed above
+04:25:15 step 19 RUN sed TLDR session RUN 20 own/wall 3.1 findings step 20
+04:25:15 step 19 EXIT 0 TLDR counts updated
+04:25:24 step 20 RUN python3 plans/context/jobcommit.py TLDR-0422b "TestB 0422 PDF-SEG-IMAGE-U9S1-ravi-R3 SUBMITTED" --files plans/job_instances/PDF-SEG-IMAGE-U9S1-ravi-R3.md plans/job_instances/PDF-SEG-IMAGE-U9S1-ravi-R3/pages.json plans/hq/inbox_ravi/PDF-SEG-IMAGE-U9S1-ravi-R3-submit.md plans/hq/lane_tldr/TestB/20261216-0422.md plans/hq/lane_tldr/TestB/20261216-0422.session.log --author ravi
+04:25:24 step 20 EXIT 0 jobcommit result printed above

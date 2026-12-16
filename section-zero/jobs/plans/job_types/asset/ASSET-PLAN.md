@@ -3,7 +3,7 @@ type_id: ASSET-PLAN
 title: "List every asset a stamped unit PDF needs, one row per asset with its producing type"
 group: asset
 subgroup: plan
-version: 17
+version: 18
 status: draft-for-review
 kind: atomic
 children: []
@@ -11,10 +11,10 @@ owner: lane
 default_lane: lead
 side_chats: ["lead"]
 filter_tags: ["asset", "plan", "pdf-approved"]
-ready_when: "the unit PDF has Hadi's stamp 80 (PDF-STAMP80 DONE for this unit) AND the asset registry and unit transcript exist at sha; planning runs in parallel with the 80->99 cleanup"
+ready_when: "the unit's <unit_dir>/STAMPS.md carries a STAMP row (stage 80) or a FINAL row (stage 100) on the unit PDF sha (a FINAL row recorded by an adopted PDF-FINAL100 instance stands for a unit Hadi approved at 100 before the catalog existed) AND the asset registry and unit transcript exist at sha; planning runs in parallel with the 80->99 cleanup"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
-do_not_pick_when: "unit PDF not stamped 80; an asset plan for this unit on this PDF sha already exists; unit locked at stage 100 and this is not an A/B instance"
-inputs: ["the unit PDF @sha (stamp-80 or final)", "asset registry @sha", "unit transcript/narration (sound cues)", "video + unit standards{}", "re-plan only: prior plan + stamp-80 PDF @sha + final PDF @sha"]
+do_not_pick_when: "unit PDF sha has neither a STAMP nor a FINAL row in <unit_dir>/STAMPS.md; an asset plan for this unit on this PDF sha already exists; unit locked at stage 100 with an asset plan already on its final sha and this is not an A/B instance (v18: a FINAL unit with no plan on its final sha is planned once on that sha, because ASSET-PACK needs a plan whose pdf_sha equals the final PDF sha)"
+inputs: ["the unit PDF @sha (stamp-80 or final: the sha a STAMP or FINAL row in <unit_dir>/STAMPS.md names)", "asset registry @sha", "unit transcript/narration (sound cues)", "video + unit standards{}", "re-plan only: prior plan + stamp-80 PDF @sha + final PDF @sha"]
 output: "one asset plan JSON file for the unit with header unit/pdf_sha/registry_sha/transcript_sha (each sha 12-64 hex chars, a sha256 prefix of the actual source file bytes; plan_check binds pdf_sha, registry_sha and transcript_sha to the files, never only to mint-supplied expect values): one row per element occurrence the PDF shows or narration needs (repeated identical elements are separate rows each carrying a distinct positive-integer occurrence field (occurrence null counts as no occurrence); downstream dedupes by medium+role), each row = id ([A-Za-z0-9_-]+), medium, role, cite p<page>.<panel> canonical within the PDF bounds in resolve or cue:<beat_id> naming a transcript beat in resolve, exactly one of producer or reuse:<registry id>, depends:<row id> only when the producer is a modifier (BL-MATERIAL, BL-LIGHT-CAMERA, BL-ANIMATE, VID-EDIT, MG-RIG, IMG-EDIT), never on a reuse row; an IMG-EDIT row additionally carries exactly the edit instruction operation (cutout|cleanup|crop), anchor_x/anchor_y (numbers 0..1), sticker (bool, absent = false) and depends naming its source image row, and those four keys on any other producer or a reuse row refuse in plan_check; no AUD-VOICE-TAKE/AUD-WORD-ONSETS row (UNIT-AUDIO-PASS owns voice/onsets, ASSET-PACK refuses them), depends graph acyclic; no extra row keys and no extra header keys, duplicate JSON keys refused at any level in plan and registry; reuse reads the canonical entries registry ASSET-REGISTER writes (assets-shaped registry refused); completeness is reviewer-only"
 estimated_minutes: 14
 size_bucket: 20
@@ -89,7 +89,7 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 5. Report + git stamp
 Subject: `<instance_id> asset plan written`
-Trailers: `Job-Type: ASSET-PLAN@v17` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: ASSET-PLAN@v18` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

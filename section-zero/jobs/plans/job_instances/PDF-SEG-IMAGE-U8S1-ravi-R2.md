@@ -67,11 +67,6 @@ ab_existing: refuse
 deliverables:
 - kind: panels_placed
   path: plans/job_instances/PDF-SEG-IMAGE-U8S1-ravi-R2/pages.json
-  check: 'jq -e --argjson ids ''''"''"''["P1","P2"]''"''"'''' ''(($ids|length)>0 and (($ids|unique|length)==($ids|length)) and [.pages[].panel_ids[]]==$ids)'' plans/job_instances/PDF-SEG-IMAGE-U8S1-ravi-R2/pages.json
-    && jq -e --argjson ids ''''"''"''["P1","P2"]''"''"'''' ''([.panels[].panel_id]==$ids)'' plans/job_instances/PDF-SEG-DRAFT-U8S1-ravi-R5/draft.json && python3 -c ''import subprocess,sys; ids=''\''''["P1","P2"]''\'''';
-    imgs=["plans/job_instances/PDF-PANEL-IMAGE-U8S1P1-ravi-R4/P1.png","plans/job_instances/PDF-PANEL-IMAGE-U8S1P2-ravi-PROD/P2.png"]; provs=["plans/job_instances/PDF-PANEL-IMAGE-U8S1P1-ravi-R4/P1.provenance.txt","plans/job_instances/PDF-PANEL-IMAGE-U8S1P2-ravi-PROD/P2.provenance.txt"];
-    cmds=[lambda f:["python3","plans/core/jobs/asset_checks.py","dims",f,"--min-w","1920","--min-h","1080"],lambda f:["python3","plans/core/jobs/asset_checks.py","content",f,"--min-std","12"],lambda f:["python3","plans/core/jobs/asset_checks.py","still-ext",f]];
-    ok=len(ids)>0 and len(ids)==len(imgs)==len(provs) and all(subprocess.run(c(f)).returncode==0 for f in imgs for c in cmds) and all(subprocess.run(["python3","plans/core/jobs/asset_checks.py","provenance",f,"--require","prompt,model,seed_or_id,plan_row,cite"]).returncode==0
   check: 'jq -e --argjson ids ''["P1","P2"]'' ''(($ids|length)>0 and (($ids|unique|length)==($ids|length)) and [.pages[].panel_ids[]]==$ids)'' plans/job_instances/PDF-SEG-IMAGE-U8S1-ravi-R2/pages.json &&
     jq -e --argjson ids ''["P1","P2"]'' ''([.panels[].panel_id]==$ids)'' plans/job_instances/PDF-SEG-DRAFT-U8S1-ravi-R5/draft.json && python3 -c ''import subprocess,sys; ids=["P1","P2"]; imgs=["plans/job_instances/PDF-PANEL-IMAGE-U8S1P1-ravi-R4/P1.png","plans/job_instances/PDF-PANEL-IMAGE-U8S1P2-ravi-PROD/P2.png"];
     provs=["plans/job_instances/PDF-PANEL-IMAGE-U8S1P1-ravi-R4/P1.provenance.txt","plans/job_instances/PDF-PANEL-IMAGE-U8S1P2-ravi-PROD/P2.provenance.txt"]; cmds=[lambda f:["python3","plans/core/jobs/asset_checks.py","dims",f,"--min-w","1920","--min-h","1080"],lambda
@@ -83,13 +78,7 @@ deliverables:
     and ("image_sha: "+x["image_sha"]) in open(x["provenance_file"]).read() for x,dp in zip(pi,dr["panels"])); sys.exit(0 if ok else 1)'''
 - kind: page_count
   path: plans/job_instances/PDF-SEG-IMAGE-U8S1-ravi-R2/pages.json
-  check: jq -e --argjson ppp 2 --argjson ids ''"'"'["P1","P2"]'"'"'' --arg seg '"S1"' '(.segment==$seg) and (.panel_ids==$ids) and (.panel_count==($ids|length)) and (.pages|length)==((($ids|length)+$ppp-1)/$ppp|floor)
-    and ([.pages[]|select((.panel_ids|length)==0 or (.panel_ids|length)>$ppp)]|length==0)' plans/job_instances/PDF-SEG-IMAGE-U8S1-ravi-R2/pages.json
-- kind: lettering
-  path: plans/job_instances/PDF-SEG-IMAGE-U8S1-ravi-R2/pages.json
-  check: jq -e --argjson ids ''"'"'["P1","P2"]'"'"'' '([.pages[].balloons[]?.panel_id]) as $b | (.silent_panel_ids//[]) as $s | ((($b|unique)+$s)|sort)==($ids|sort) and (($s|unique|length)==($s|length))
-    and ([.pages[]|.panel_ids as $p|.balloons[]?|select(.panel_id as $x|($p|index($x))==null)]|length)==0 and ([$ids[]|. as $id|select(([$b[]|select(.==$id)]|length)>2)]|length)==0 and ([.pages[].balloons[]?|select((.panel_id|type)!="string"
-  check: jq -e --argjson ppp 4 --argjson ids '["P1","P2"]' --arg seg S1 '(.segment==$seg) and (.panel_ids==$ids) and (.panel_count==($ids|length)) and (.pages|length)==((($ids|length)+$ppp-1)/$ppp|floor)
+  check: jq -e --argjson ppp 2 --argjson ids '["P1","P2"]' --arg seg S1 '(.segment==$seg) and (.panel_ids==$ids) and (.panel_count==($ids|length)) and (.pages|length)==((($ids|length)+$ppp-1)/$ppp|floor)
     and ([.pages[]|select((.panel_ids|length)==0 or (.panel_ids|length)>$ppp)]|length==0)' plans/job_instances/PDF-SEG-IMAGE-U8S1-ravi-R2/pages.json
 - kind: lettering
   path: plans/job_instances/PDF-SEG-IMAGE-U8S1-ravi-R2/pages.json
@@ -107,14 +96,10 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-IMAGE-U8S1-ravi-R2
 type_version: 10
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'PDF-SEG-IMAGE test round 2 (varied input U8S1 vs R1 U7S1): place panels P1+P2 and letter balloons for Unit 8 S1 from DONE PDF-SEG-DRAFT-U8S1-ravi-R5 draft + DONE panel images P1 ravi-R4 / P2
   ravi-PROD (P2 DONE both sides 04:05), same canonical input both sides; ravi side CLAIMABLE for Context/TestB lane'
-lifecycle: CLAIMABLE
-held_on: ''
-objective: 'PDF-SEG-IMAGE test round 2 varied segment U8S1: place panels P1+P2 and letter balloons from DONE PDF-SEG-DRAFT-U8S1-ravi-R5 draft + DONE panel images (P1 ravi R4, P2 ravi PROD), same canonical
-  input both sides; ravi side minted CLAIMABLE by queueR184 after P2 DONE both sides'
 source:
 - path: plans/job_instances/PDF-SEG-DRAFT-U8S1-ravi-R5/draft.json
   sha: 6b0418deb3d21e6074a03d892d4d21bec1811f36
@@ -148,8 +133,8 @@ redo_of: ''
 deadline: ''
 claimed_by: TestB-0407
 claimed_at: '2026-12-16T09:08:25+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T09:20:03+00:00'
+own_minutes: 11.6
 attempts: 0
 writer: Ravi
 reviewer_writer: Noema
@@ -173,22 +158,12 @@ history:
 - 2026-12-16T09:08:03+00:00 PLANNED->PENDING minted
 - 2026-12-16T09:08:05+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T09:08:25+00:00 CLAIMABLE->CLAIMED by TestB-0407
+- 2026-12-16T09:20:03+00:00 CLAIMED->RUNNING
+- 2026-12-16T09:20:03+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-IMAGE-U8S1-ravi-R2/pages.json
 kill_at: '2026-12-16T09:28:25+00:00'
 skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
 skill_sha: f563cd7b84114e4a327b15e26fa8437e5890d9cfe518c8d118b227e96dd22b61
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
-attempts: 0
-writer: Noema
-reviewer_writer: Noema
-side: ravi
-priority: 20
-history:
-- 2026-12-16T09:08:13+00:00 PLANNED->PENDING minted
-- 2026-12-16T09:08:15+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-IMAGE-U8S1-ravi-R2/pages.json
 ---
 # PDF-SEG-IMAGE — Place panels and letter balloons
 ## 1. Start
