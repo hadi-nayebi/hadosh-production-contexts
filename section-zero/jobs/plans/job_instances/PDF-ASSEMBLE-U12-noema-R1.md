@@ -88,7 +88,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U12-noema-R1
 type_version: 10
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'ASSEMBLE round 1 test on Unit 12: every segment SEG-IMAGE DONE in files (S1-S7), segments.json DONE, pdfscore 12 runnable null score; same canonical input both sides, skill seeded pre-R1, mint
   by queueR233; CLAIMABLE for lane pick, no hand run'
@@ -153,8 +153,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Execute-0901
+claimed_at: '2026-12-16T14:16:46+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -190,7 +190,10 @@ lead_inbox: inbox_noema
 history:
 - 2026-12-16T13:51:18+00:00 PLANNED->PENDING minted
 - 2026-12-16T13:51:25+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T14:16:46+00:00 CLAIMABLE->CLAIMED by Execute-0901
+kill_at: '2026-12-16T14:36:46+00:00'
+skill_path: plans/job_types/_skills/PDF-ASSEMBLE.skill.md
+skill_sha: 62f65827833bd8e095e4e09fc0c626d4cf5f1fc2eb2d9ae166dfe503254c1556
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start
