@@ -1,0 +1,26 @@
+session_id: ctx-worker-bdfeac36ea6b4988
+16:07:44 step 1 RUN pwd; ls plans/job_types/ops/OPS-LANE-TLDR.md; date; ls plans/hq/lane_tldr/Context/ | tail -20
+16:07:44 step 1 EXIT 0 stamp scheduled 20261216-1605, now 16:07 EST; previous wakes to 1559
+16:07:50 step 2 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+16:07:50 step 2 EXIT 0 OPS-LANE-TLDR v11 read; stamps handoff-free shape, picked-none none/none
+16:07:55 step 3 RUN ls -t plans/hq/lane_tldr/Context/*.md | head -10; cat 20261216-1559.md; head 20261216-1556-resp.md
+16:07:55 step 3 EXIT 0 previous 1559 TLDR SUBMITTED ASSET-PLAN-U4-ravi-R14, resp pending one wake only, claim allowed
+16:07:59 step 4 RUN mkdir -p lane_tldr/Context scratch; uuid; date
+16:07:59 step 4 EXIT 0 worker_session ctx-worker-bdfeac36ea6b4988
+16:08:05 step 5 RUN head -30 plans/hq/lane_tldr/Context/20261216-1559.session.log
+16:08:05 step 5 EXIT 0 session log format confirmed
+16:08:17 step 6 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse FETCH_HEAD
+16:08:19 step 6 EXIT 0 fresh fetch done
+16:08:23 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1605 --side ravi --claim > ~/workspace/scratch/context-1605-wake.txt 2>&1
+16:08:55 step 7 EXIT 4 wake output in scratch/context-1605-wake.txt
+16:09:05 step 8 RUN cat 20261216-1556.md; date; cat scratch/context-1605-wake.txt
+16:09:05 step 8 EXIT 0 picked-none shape confirmed; 18 SKIPPED side noema != ravi; review-instead ASSET-PLAN-U1-ravi-R20
+16:09:05 DECIDE picked none MINIMAL per exit 4, no instance to run
+16:09:15 step 9 RUN write plans/hq/lane_tldr/Context/20261216-1605.md
+16:09:15 step 9 EXIT 0 TLDR written
+16:09:29 step 10 RUN OPS-LANE-TLDR deliverable-1 check with report_file=plans/hq/lane_tldr/Context/20261216-1605.md
+16:09:30 step 10 EXIT 1 deliverable-1 TLDR shape check
+16:09:43 step 11 RUN deliverable-1 check via json-parsed deliverables, report 1605 and control 1556
+16:09:43 step 11 EXIT 0 deliverable-1 passes; step10 exit1 was worker extraction unescape fault, not TLDR shape
+16:09:48 step 12 RUN python3 plans/context/jobcommit.py TLDR-1605 "Context 1605 picked none exit4" --files plans/hq/lane_tldr/Context/20261216-1605.md plans/hq/lane_tldr/Context/20261216-1605.session.log --author ravi
+16:09:48 step 12 EXIT 0 jobcommit TLDR-1605 queued

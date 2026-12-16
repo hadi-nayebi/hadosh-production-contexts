@@ -1,0 +1,117 @@
+[
+ {
+  "job_id": "TLDR-1608",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1607-resp.md",
+   "hq/lane_tldr/TestB/20261216-1607-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1607 idle",
+  "enqueued_at": 1797455364.6876512
+ },
+ {
+  "job_id": "TLDR-P1608",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1608.md",
+   "hq/lane_tldr/Production/20261216-1608.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production-1608-picked-none",
+  "enqueued_at": 1797455379.6887949
+ },
+ {
+  "job_id": "TLDR-1605",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1605.md",
+   "hq/lane_tldr/Context/20261216-1605.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1605 picked none exit4",
+  "enqueued_at": 1797455388.6995869
+ },
+ {
+  "job_id": "DEV-1605a",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/C145_DIVERGENT_STARS.md"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C145 divergent-pair gate: seal-verdict divergence refuses star (Noema n-2222/n-2223) + 9-star definition list",
+  "enqueued_at": 1797455397.11236
+ },
+ {
+  "job_id": "TLDR-1605-resp",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1605-resp.md",
+   "hq/lane_tldr/Context/20261216-1605-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1605 accept picked none",
+  "enqueued_at": 1797455410.6613226
+ },
+ {
+  "job_id": "SYNC-MERGE-1610",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1610",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261216-1607__context__1607.md",
+   "hq/team_ravi/testb-20261216-1607__testb__1607.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
