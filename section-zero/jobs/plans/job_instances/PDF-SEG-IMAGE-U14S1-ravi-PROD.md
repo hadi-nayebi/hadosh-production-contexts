@@ -98,7 +98,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-IMAGE-U14S1-ravi-PROD
 type_version: 11
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'PDF-SEG-IMAGE production unit-14 S1: place panels P1-P4 and letter balloons from DONE PDF-SEG-DRAFT-U14S1-ravi-PROD draft + DONE panel images PDF-PANEL-IMAGE-U14S1P1-ravi-PROD, PDF-PANEL-IMAGE-U14S1P2-ravi-PROD,
   PDF-PANEL-IMAGE-U14S1P3-ravi-PROD, PDF-PANEL-IMAGE-U14S1P4-ravi-PROD; graduated v11 (5/5 both sides real-path 2026-12-16), production run once, side-chat agent review; minted TLDR-0957 mint-ahead (ravi/production
@@ -171,6 +171,7 @@ history:
   pages.json evidence complete, reactivate only after mint/check sha form fixed'
 - '2026-12-16T15:24:01+00:00 BLOCKED->CLAIMABLE attempt 1: queueR254: transcript_sha fill + lettering check literal corrected plain-sha1 to git blob form c7f202d1; source pins re-pinned blob form by reactivate;
   pages.json evidence already in tree, lane seals with submit note in one commit'
+- 2026-12-16T15:27:16+00:00 CLAIMABLE->CLAIMED by Context-1023
 held_since: '2026-12-16T15:09:01+00:00'
 attempt_history:
 - id: PDF-SEG-IMAGE-U14S1-ravi-PROD
@@ -182,10 +183,12 @@ attempt_history:
 changes:
 - 'queueR254: transcript_sha fill + lettering check literal corrected plain-sha1 to git blob form c7f202d1; source pins re-pinned blob form by reactivate; pages.json evidence already in tree, lane seals
   with submit note in one commit'
-claimed_by: ''
-claimed_at: ''
-kill_at: ''
+claimed_by: Context-1023
+claimed_at: '2026-12-16T15:27:16+00:00'
+kill_at: '2026-12-16T15:47:16+00:00'
 chain_strikes: 0
+skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
+skill_sha: f563cd7b84114e4a327b15e26fa8437e5890d9cfe518c8d118b227e96dd22b61
 ---
 # PDF-SEG-IMAGE — Place panels and letter balloons
 ## 1. Start
