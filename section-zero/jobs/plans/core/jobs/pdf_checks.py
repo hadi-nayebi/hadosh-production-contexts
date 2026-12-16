@@ -456,6 +456,23 @@ def _render_hashes(path):
         return [hashlib.sha256(open(f, "rb").read()).hexdigest() for f in files], None
 
 CITE = re.compile(r"\bcite:\s*(\S+)\s+@([0-9a-f]{7,40})\s*$")
+def _git_root(root, pack):
+    """queueR159: minted --root may name a minter-machine path absent on
+    the picking lane. Resolve: given root if it is a git repo, else
+    $SZ_GIT_ROOT, else .git ancestors of cwd then of the pack. None =
+    no repo provisioned (caller errors naming the provision, never a
+    silent cite pass)."""
+    cands = [root, os.environ.get("SZ_GIT_ROOT", "")]
+    for start in (os.getcwd(), os.path.dirname(os.path.abspath(pack))):
+        d = start
+        while True:
+            cands.append(d)
+            if os.path.dirname(d) == d: break
+            d = os.path.dirname(d)
+    for c in cands:
+        if c and os.path.isdir(os.path.join(c, ".git")): return c
+    return None
+
 def context(path, unit, segment, index, prev_segment=None, root=".", standards_ids=None):
     raw = open(path, "rb").read().decode("utf-8", "replace").replace("\r\n", "\n").replace("\r", "\n")
     lines = [l.rstrip() for l in raw.split("\n")]
@@ -495,7 +512,10 @@ def context(path, unit, segment, index, prev_segment=None, root=".", standards_i
         m = CITE.search(l)
         if not m: errs.append(f"uncited claim: {l.strip()[:80]}"); continue
         src, sha = m.groups()
-        r = subprocess.run(["git", "-C", root, "cat-file", "-e", f"{sha}:{src}"],
+        groot = _git_root(root, path)
+        if groot is None:
+            errs.append(f"cite root unprovisioned: --root {root!r} is not a git repo here and no SZ_GIT_ROOT/.git ancestor — lane sync must provision the cited repo"); continue
+        r = subprocess.run(["git", "-C", groot, "cat-file", "-e", f"{sha}:{src}"],
                            capture_output=True, text=True)
         if r.returncode != 0: errs.append(f"cite does not resolve: {src} @{sha}")
     return errs
@@ -682,6 +702,11 @@ def selftest():
     assert any("prose" in e for e in context(pack("prose.md", f"unit: unit-01\nsegment: seg-2\nsegment_index: 2\ncarry_in: unit-01/seg-1 state\n- c cite: src.md @{gsha}\ninvented uncited paragraph\n"), "unit-01", "seg-2", 2, "seg-1", g)); ok += 1
     assert any("exact" in e for e in context(pack("sub.md", f"unit: unit-01\nsegment: seg-2\nsegment_index: 2\ncarry_in: unit-10/seg-10 state\n- c cite: src.md @{gsha}\n"), "unit-01", "seg-2", 2, "seg-1", g)); ok += 1
     assert any("standards" in e for e in context(pack("std.md", f"unit: unit-01\nsegment: seg-2\nsegment_index: 2\nstandards: X9 Z9\ncarry_in: unit-01/seg-1 state\n- c cite: src.md @{gsha}\n"), "unit-01", "seg-2", 2, "seg-1", g, "T1,T2,V5,V7")); ok += 1
+    # queueR159: absent machine root falls back to SZ_GIT_ROOT; no repo anywhere refuses named
+    os.environ["SZ_GIT_ROOT"] = g
+    assert context(good_pack, "unit-01", "seg-2", 2, "seg-1", "/nonexistent/machine/repo") == []; ok += 1
+    del os.environ["SZ_GIT_ROOT"]
+    assert any("unprovisioned" in e for e in context(good_pack, "unit-01", "seg-2", 2, "seg-1", "/nonexistent/machine/repo")); ok += 1
     assert context(pack("stdok.md", f"unit: unit-01\nsegment: seg-2\nsegment_index: 2\nstandards: T1 T2 V5 V7\ncarry_in: unit-01/seg-1 state\n- c cite: src.md @{gsha}\n"), "unit-01", "seg-2", 2, "seg-1", g, "T1,T2,V5,V7") == []; ok += 1
     for bad in ("U6", "unit-6", "unit-006"):
         assert any("canonical" in e for e in context(pack(f"bad{bad}.md", f"unit: {bad}\nsegment: seg-1\nsegment_index: 1\ncarry_in: none\n- c cite: src.md @{gsha}\n"), bad, "seg-1", 1, None, g)); ok += 1

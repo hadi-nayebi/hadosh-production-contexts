@@ -273,7 +273,14 @@ def mint(tid, fill):
     for s in fill.get("source") or []:
         if isinstance(s, dict) and "sha" in s and not str(s.get("sha") or "").strip():
             raise SystemExit(f"mint {tid}: source {s.get('path')} has empty sha — pin it or drop the key")
+    # queueR159 (Execute 0221): a minted check naming a minter-machine
+    # absolute root (/home/.../repo) cannot run verbatim on the picking
+    # lane. git_root fills must be lane-relative ('.') or env form; the
+    # checker resolves SZ_GIT_ROOT / .git ancestors at run time.
     for src in (fill, fill.get("resolve") or {}):
+        gr = src.get("git_root")
+        if gr and str(gr).startswith("/"):
+            raise SystemExit(f"mint {tid}: git_root '{gr}' is a machine absolute path — fill '.' (lane sync root) or an env form, never the minter's repo")
         li = src.get("lead_inbox")
         if li and "/" in str(li):
             raise SystemExit(f"mint {tid}: lead_inbox '{li}' must be a bare inbox name, not a path")

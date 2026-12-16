@@ -3,7 +3,7 @@ type_id: PDF-SEG-CONTEXT
 title: "Segment context pack"
 group: pdf
 subgroup: production
-version: 10
+version: 11
 status: draft-for-review
 kind: atomic
 children: []
@@ -25,7 +25,7 @@ review_method: "sample 5 claims from the pack (not the report), resolve each cit
 film_or_system: film
 skills_to_load: []
 standards_groups: [transcript, visual]
-instance_fill: [objective, source, "scope (scope.unit canonical unit-NN, two digits, e.g. unit-06; U6/unit-6/unit-006 refuse at seal)", target_files, target_paths, unit_dir, transcript, standards_file, context_pack, segment_index, prev_segment, git_root (a git repo holding the cited commits, e.g. the sz-jobs mirror; plans/ working tree is not a repo), "standards_ids (space-joined ids, e.g. T1 T2 V5 V7; the deliverable check quotes it so the space form stays one argument)", lead_inbox]
+instance_fill: [objective, source, "scope (scope.unit canonical unit-NN, two digits, e.g. unit-06; U6/unit-6/unit-006 refuse at seal)", target_files, target_paths, unit_dir, transcript, standards_file, context_pack, segment_index, prev_segment, git_root (fill '.' — the picking lane's sync root; NEVER a machine absolute path, mint refuses it queueR159; pdf_checks resolves $SZ_GIT_ROOT/.git ancestors, lane sync provisions the cited repo), "standards_ids (space-joined ids, e.g. T1 T2 V5 V7; the deliverable check quotes it so the space form stays one argument)", lead_inbox]
 ab_role: none
 ab_existing: refuse
 compartment: segment
