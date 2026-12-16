@@ -1,0 +1,66 @@
+[
+ {
+  "job_id": "TLDR-1703",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1703-resp.md",
+   "hq/lane_tldr/Context/20261216-1703-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1703",
+  "enqueued_at": 1797458764.4214225
+ },
+ {
+  "job_id": "TLDR-B1704",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1704.md",
+   "hq/lane_tldr/TestB/20261216-1704.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1704 picked none exit4",
+  "enqueued_at": 1797458789.4360793
+ },
+ {
+  "job_id": "SYNC-MERGE-1706",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 8,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1706",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

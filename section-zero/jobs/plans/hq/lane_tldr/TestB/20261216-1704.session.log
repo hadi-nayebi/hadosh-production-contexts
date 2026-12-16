@@ -1,0 +1,9 @@
+session_id: TestB-1704-0fae249541d2
+17:05:01 step 1 RUN ls plans/hq/lane_tldr/TestB | tail -20; git fetch
+17:05:11 step 1 EXIT 0 prev 1703 resp exists, fetch ok
+17:05:11 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1704 --side ravi --claim
+17:06:02 step 2 EXIT 4 NONE claimable, 23 SKIPPED (20 side noema, 3 ASSET-ADOPT not graduated), blocked own PDF-FRESH-CHECK-U8-ravi-R1
+17:06:02 DECIDE picked none MINIMAL per exit 4, no hand pick
+17:06:02 step 3 RUN write TLDR 20261216-1704.md and run deliverable-1 check
+17:06:28 step 3 EXIT 0 tldr_check 0
+17:06:28 step 4 RUN python3 plans/context/jobcommit.py TLDR-B1704 "TestB 1704 picked none exit4" --files plans/hq/lane_tldr/TestB/20261216-1704.md plans/hq/lane_tldr/TestB/20261216-1704.session.log --author ravi
