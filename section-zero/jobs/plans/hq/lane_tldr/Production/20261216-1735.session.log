@@ -1,0 +1,7 @@
+session_id: prod-worker-20261216-1735-7d41aed1
+17:35:39 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo) + read OPS-LANE-TLDR v11 + prev TLDR 1732/resp present
+17:35:39 step 1 EXIT 0 FETCH_HEAD aa4d646870be; prev resp exists
+17:35:45 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1735 --side ravi --run-kind production --claim
+17:36:00 step 2 EXIT 4 lane_wake claim result above
+17:36:16 DECIDE picked none MINIMAL per exit 4; repeat mint starvation
+17:36:16 step 3 RUN write TLDR 20261216-1735.md + jobcommit TLDR-P1735
