@@ -1,0 +1,68 @@
+[
+ {
+  "job_id": "TLDR-1734s",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1233.lock",
+   "hq/inbox_ravi/r-1233.md"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 17:07 closed r-1233",
+  "enqueued_at": 1797460320.1345541
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-20261216-1515",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/71263.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-16 18:02 EST (62028)",
+  "enqueued_at": 1797460356.1962123
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1513-1216",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/71310.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-16 18:02 EST (62028)",
+  "enqueued_at": 1797460358.4902463
+ },
+ {
+  "job_id": "SWEEP-1732",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1729-resp.md",
+   "hq/team_ravi/context-20261216-1730__context__1730.md",
+   "hq/team_ravi/production-20261216-1730__production__1730.md"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
