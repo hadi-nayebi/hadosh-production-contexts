@@ -131,10 +131,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Forward-0409
-claimed_at: '2026-12-16T09:13:07+00:00'
-done_at: '2026-12-16T09:13:54+00:00'
-own_minutes: 0.8
+claimed_by: Execute-0414
+claimed_at: '2026-12-16T09:14:05+00:00'
+done_at: '2026-12-16T09:14:49+00:00'
+own_minutes: 0.7
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -143,13 +143,13 @@ priority: 20
 history:
 - 2026-12-16T09:08:13+00:00 PLANNED->PENDING minted
 - 2026-12-16T09:08:15+00:00 PENDING->CLAIMABLE inputs ready
-- 2026-12-16T09:13:07+00:00 CLAIMABLE->CLAIMED by Forward-0409
-- 2026-12-16T09:13:54+00:00 CLAIMED->RUNNING
-- 2026-12-16T09:13:54+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/lane-forward-0409/repo/section-zero/jobs/plans/job_instances/PDF-SEG-IMAGE-U8S1-noema-R2/pages.json
-kill_at: '2026-12-16T09:33:07+00:00'
+- 2026-12-16T09:14:05+00:00 CLAIMABLE->CLAIMED by Execute-0414
+- 2026-12-16T09:14:49+00:00 CLAIMED->RUNNING
+- 2026-12-16T09:14:49+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/queueR185/repo/section-zero/jobs/plans/job_instances/PDF-SEG-IMAGE-U8S1-noema-R2/pages.json
+kill_at: '2026-12-16T09:34:05+00:00'
 skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
 skill_sha: f563cd7b84114e4a327b15e26fa8437e5890d9cfe518c8d118b227e96dd22b61
-seal_output: /home/hatch/workspace/lane-forward-0409/repo/section-zero/jobs/plans/job_instances/PDF-SEG-IMAGE-U8S1-noema-R2/pages.json
+seal_output: /home/hatch/workspace/queueR185/repo/section-zero/jobs/plans/job_instances/PDF-SEG-IMAGE-U8S1-noema-R2/pages.json
 ---
 # PDF-SEG-IMAGE — Place panels and letter balloons
 ## 1. Start

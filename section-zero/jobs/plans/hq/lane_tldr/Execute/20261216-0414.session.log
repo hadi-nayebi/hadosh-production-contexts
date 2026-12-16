@@ -1,0 +1,15 @@
+session_id: execute-0414-worker
+RUN sync.py head 8363c44c28055c3e40733b1e118eea696d38c774 fetch 932 changed-only-vs-prev-tree exit 0; all five sync-set files present
+RUN read OPS-LANE-TLDR v10 + OPS-LANE-RESPOND v9 + lanes.noema.yaml Execute=builder exit 0
+RUN read prev 0355 TLDR + resp accept exit 0
+DECIDE types match body v10/v9, prev resp present, proceed to pick
+RUN lane_wake.py --lane Execute --worker Execute-0414 --side noema --claim exit 0 CLAIMED PDF-SEG-IMAGE-U8S1-noema-R2 kill 2026-12-16T09:34:05+00:00; WARN unreadable PDF-SEG-IMAGE-U8S1-ravi-R2 parse error
+RUN read HISTORY files U7S1-ravi-R1-R, U7S1-noema-R1 + pages.json, 0331 TLDR/resp/log, _later/PDF-SEG-IMAGE.md exit 0
+RUN git hash-object 4 sources exit 0 all match instance source shas
+DECIDE place P1+P2 one page, bold keywords only, axis empty exact, silent none
+RUN write pages.json + submit note exit 0
+RUN 4 instance deliverable checks verbatim exit 0 0 0 0
+RUN jobs.py seal PDF-SEG-IMAGE-U8S1-noema-R2 exit 0 SUBMITTED own 0.7
+DECIDE seal MINIMAL/STANDARD TLDR, route ravi-R2 parse WARN + sync over-fetch in actions
+RUN OPS-LANE-TLDR v10 deliverable checks report_file plans/hq/lane_tldr/Execute/20261216-0414.md lane Execute exit 0
+RUN commit TLDR-0414 instance+pages+submit+TLDR+log via gh_push call/R blob/tree/commit/PATCH force=False, readback at remote head
