@@ -1,0 +1,23 @@
+session_id: worker-context-20261216-0617-39c9f5fa
+06:17:47 step 1 RUN git fetch fresh + read OPS-LANE-TLDR.md
+06:17:53 step 1 EXIT 0 fetch ok OPS-LANE-TLDR v11 read
+06:17:54 step 2 RUN ls -t plans/hq/lane_tldr/Context/*.md | head -20
+06:17:58 step 2 EXIT 0 prev 0614 resp pending one wake only
+06:17:58 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0617 --side ravi --claim
+06:18:12 step 3 EXIT 0 claimed PDF-SEG-DRAFT-U14S3-ravi-PROD
+06:18:12 step 4 RUN read history files + instance + context_pack + segments
+06:18:20 step 4 EXIT 0 history read
+06:18:20 step 5 RUN instance tail + context_pack + segments + transcript B107 + prior draft shape + sha verify
+06:18:50 step 5 EXIT 0 shas match pack beats P6/B107 P7/B107.1 P8/B107.2
+06:18:50 DECIDE purpose copied verbatim from pack into all panel_briefs; blank paper card and blank window with no readable marks so generation invents no text; no balloon/lettering/axis/scale/spread/dimension words in brief or effect so axis_labels empty; beats 1:1 per panel
+06:18:50 step 6 RUN python3 write draft.json briefs P6-P8 prompts submit note
+06:18:55 step 6 EXIT 0 draft briefs prompts submit written
+06:18:55 step 7 RUN run 5 instance deliverable checks from front matter
+06:19:00 step 7 EXIT 0 instance checks 5/5
+06:19:00 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U14S3-ravi-PROD --output plans/job_instances/PDF-SEG-DRAFT-U14S3-ravi-PROD/draft.json
+06:19:14 step 8 EXIT 0 sealed SUBMITTED own 0.9
+06:19:14 step 9 RUN write TLDR plans/hq/lane_tldr/Context/20261216-0617.md
+06:19:18 step 9 EXIT 0 TLDR written
+06:19:18 step 10 RUN run 2 OPS-LANE-TLDR v11 checks substituted
+06:19:33 step 10 EXIT 0 OPS checks 2/2 total 7/7
+06:19:33 step 11 RUN python3 plans/context/jobcommit.py TLDR-0617 Context-0617-PDF-SEG-DRAFT-U14S3-submitted --files instance draft briefs prompts submit TLDR sessionlog --author ravi
