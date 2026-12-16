@@ -9,6 +9,7 @@ ROOT = '/home/claude/q4/wt/'
 W, H, FOV = 1920, 1080, 40.0
 Fpx = (H/2)/math.tan(math.radians(FOV/2))
 def add(a, b): return [a[i]+b[i] for i in range(3)]
+def mul(a, k): return [x*k for x in a]
 def sub(a, b): return [a[i]-b[i] for i in range(3)]
 def lerp(a, b, k): return [a[i] + (b[i]-a[i])*k for i in range(3)]
 def r1(v): return [round(x, 2) for x in v]
@@ -401,18 +402,45 @@ win['wave']['lit_why'] = "act 2's wave lit the city (the four jobs in every wind
 city['tint']['gain'] = city['tint']['gain'] + [["@begin.trail", 1], ["@begin.seventeen", 0, "inout"]]
 win['coldGain'] = win['coldGain'] + [["@begin.trail", 4.0], ["@begin.seventeen", 1, "inout"]]
 win['coldLit'] = win['coldLit'] + [["@begin.trail", 0.75], ["@begin.seventeen", 0, "inout"]]
-world['fog']['density'] = world['fog']['density'] + [["@begin.trail", 0.00024], ["@begin.Attention", 0.0009, "inout"]]
-world['fog']['density_why'] += "; low over the avenue (act 3) the haze returns, so the far end of the river fades into the distance (depth)"
+world['fog']['density'] = world['fog']['density'] + [[CUT3, 0.0028, "hold"], ["@begin.seventeen", 0.0009, "sine"]]   # round 7: thick at the cut, thinning on the way down
+world['fog']['density_why'] += ("; act 3 opens in haze (round 7, review B4: the misty aerial at the end of act 2, mean brightness 69, cut to a dark, sharp street, 55): "
+  "at 210 m the same mauve haze as the 2.8 km aerial needs about 12 times the density (stills: 15 times brightened the cut from 69 to 79), so the cut keeps the light and the haze thins on the way down "
+  "to the 2017 window, as if the past comes into focus; low over the avenue a light haze stays, so the far end of the river fades into the distance (depth)")
 # ---------------- camera ----------------
 cam = world['camera']; pos, tgt = cam['pos'], cam['target']
 def key(lst, t, v, e=None, *extra): lst.append([t, r1(v) if max(abs(x) for x in v) > 50 else r3(v)] + ([e] if e else []) + list(extra))
+def _proj(Pc, Tc, X):
+    f = [Tc[i]-Pc[i] for i in range(3)]; n = math.sqrt(sum(a*a for a in f)); f = [a/n for a in f]
+    r = [-f[2], 0.0, f[0]]; rn = math.sqrt(r[0]**2 + r[2]**2); r = [a/rn for a in r]
+    u = [r[1]*f[2]-r[2]*f[1], r[2]*f[0]-r[0]*f[2], r[0]*f[1]-r[1]*f[0]]
+    d = [X[i]-Pc[i] for i in range(3)]; z = sum(d[i]*f[i] for i in range(3))
+    return 960 + Fpx*sum(d[i]*r[i] for i in range(3))/z, 540 - Fpx*sum(d[i]*u[i] for i in range(3))/z
+def _aim(Pc, X, sx, sy):   # a look direction from Pc that puts X at screen (sx, sy), no roll
+    d = [X[i]-Pc[i] for i in range(3)]; D = math.sqrt(sum(a*a for a in d))
+    yaw = math.atan2(d[0], -d[2]); pit = math.asin(d[1]/D)
+    for _ in range(40):
+        Tc = [Pc[0] + math.sin(yaw)*math.cos(pit), Pc[1] + math.sin(pit), Pc[2] - math.cos(yaw)*math.cos(pit)]
+        x, y = _proj(Pc, Tc, X); yaw += math.atan((x - sx)/Fpx)*0.8; pit -= math.atan((y - sy)/Fpx)*0.8
+    return [Pc[0] + D*math.sin(yaw)*math.cos(pit), Pc[1] + D*math.sin(pit), Pc[2] - D*math.cos(yaw)*math.cos(pit)]
 # S18: a cut on the paragraph break to high over the river near 2019, looking west along it to the 2017 building (the trail); one
 # orbit-dolly about the paper's title (glide: even speed in its middle) comes down the trail, through the 2017 window and into the
 # room, landing 7 m from the paper as 'Attention Is All You Need' ends, so the title is read on the page as it is named.
 R3 = [XY(2018.8), 76.76, 7.9]
 IN_T = [PX, PAPER[1] + 0.15, PL_Z + 7.0]
-key(pos, CUT3, R3, "hold"); key(tgt, CUT3, PAPER, "hold")
-key(pos, "@begin.Need:end", IN_T, "glide", "dolly", r3(PAPER)); key(tgt, "@begin.Need:end", PAPER, "glide")
+# round 7 (review B4: the act 2 aerial cut to an unrelated street): act 3's first frame puts the 2017 window's paper on the same
+# screen point where act 2's last frame (2.8 km out, the whole city) has it, so the cut is a jump in toward one place, and the aim
+# then slides the paper to the frame's centre on the descent's own glide (solved every 0.15 s, so it moves one way only)
+_P2, _T2, _ = camsim.camera(world)
+_t3 = camsim.resolve(CUT3); _sx, _sy = _proj(_P2(_t3 - 0.05), _T2(_t3 - 0.05), PAPER)
+key(pos, CUT3, R3, "hold"); key(tgt, CUT3, _aim(R3, PAPER, _sx, _sy), "hold")
+key(pos, "@begin.Need:end", IN_T, "glide", "dolly", r3(PAPER))
+_a, _b = camsim.resolve(CUT3), camsim.resolve("@begin.Need:end")
+_Pd, _ = camsim.track([[_a, R3], [_b, IN_T, "glide", "dolly", PAPER]])
+_N3 = int(round((_b - _a)/0.15))
+for _i in range(1, _N3):
+    _t = _a + (_b - _a)*_i/_N3; _e = camsim.EASE['glide'](_i/_N3)
+    key(tgt, round(_t, 3), _aim(_Pd(_t, lambda _x: PAPER), PAPER, _sx + (960 - _sx)*_e, _sy + (540 - _sy)*_e), "linear")
+key(tgt, "@begin.Need:end", PAPER, "linear")
 key(pos, "@hope.People", add(IN_T, [0, 0, -0.25]), "sine"); key(tgt, "@hope.People", PAPER, "sine")
 # reading the pages: one slow eased move per idea. Each page is read from 6.0 m with the writing line a little below the frame's centre,
 # and the camera eases 0.3-0.4 m closer while the idea is said, so the frame is never frozen and the move ends as the idea does.
@@ -440,7 +468,26 @@ key(pos, "@inside.That", add(ROOMW, [0, 0, -0.3]), "sine"); key(tgt, "@inside.Th
 # S25: back out through the window to the street, 10 m from the glass, where the name of today's model is written on it
 TWOp, TWOt = [X17 - 0.5, WIN_Y + 0.6, GLASS_Z + 10.0], [X17 - 0.2, WIN_Y - 0.3, GLASS_Z]
 key(pos, "@inside:end", TWOp, "sine"); key(tgt, "@inside:end", TWOt, "sine")
-key(pos, "@tee.Transformer:end+0.4", add(TWOp, [0, 0, -0.5]), "sine"); key(tgt, "@tee.Transformer:end+0.4", TWOt, "sine")
+key(pos, "@tee:end+0.9", add(TWOp, [0, 0, -0.5]), "sine"); key(tgt, "@tee:end+0.9", TWOt, "sine")
+# S25 to S26 (round 7, review B4: the cut to act 4 jumped from the glass to a city seen from 260 m, with nothing on screen in both):
+# once the glass words have left, one orbit-dolly about the window backs out and up across the avenue, ending looking north 28 degrees
+# down (act 4's first angle), with the river running straight across the frame at y 664 px and the 2017 window at x 352 px: the
+# same two places they hold in act 4's first frame, so the cut keeps the river and the building still and only the distance changes.
+PB_T = "@tee:end+4.45"                 # 3.55 s: the move also turns about 35 degrees (level to 28 degrees down, and right to keep the window at x 352), so it takes 3.55 s to stay under 0.8 of its depth and 25 degrees per second
+_el = math.radians(28); _f = [0.0, -math.sin(_el), -math.cos(_el)]
+PB_p = [X17 + 20.0, RIVER_Y + 25*math.tan(math.radians(28 + math.degrees(math.atan(124/Fpx)))), 25.0]   # 25 m south of the river
+PB_t = add(PB_p, mul(_f, 49.0))
+key(pos, PB_T, PB_p, "glide", "dolly", r3(TWOt))
+# the look during the move: a lookAt that eased straight from the window to the end view swung the window left to x 222 px and back to
+# 356 (round 7 stills); instead the aim is solved every 0.15 s so the window slides one way only, from the centre to its end place,
+# on the same glide as the move itself, and the look tilts down with it
+_t0, _t1 = camsim.resolve("@tee:end+0.9"), camsim.resolve(PB_T)
+_Pt, _ = camsim.track([[_t0, add(TWOp, [0, 0, -0.5])], [_t1, PB_p, "glide", "dolly", TWOt]])
+_ex, _ey = _proj(PB_p, PB_t, TWOt)
+_N = int(round((_t1 - _t0)/0.15))
+for _i in range(1, _N + 1):
+    _t = _t0 + (_t1 - _t0)*_i/_N; _e = camsim.EASE['glide'](_i/_N)
+    key(tgt, round(_t, 3), _aim(_Pt(_t, lambda _x: TWOt), TWOt, 960 + (_ex - 960)*_e, 540 + (_ey - 540)*_e), "linear")
 cam['why'] += (" Act 3: a cut on the paragraph break to high over the river near 2019, looking west along it to 2017 (the trail); one move comes down the trail, "
   "through the 2017 window and into the lamp-lit room, landing on the paper as its title is said (L18); each idea is read on its own page with one slow push, "
   "the title page coming back for the team (L21); it steps back so the Transformer forming on the desk shares the frame (L23), then backs out through the window to the street for the name (N32).")
@@ -483,21 +530,21 @@ def gpin(id, at_px, children, t_out, why, ref):
 ct1, ct2 = tw("ChatGP", 104), tw("T", 104)
 x0 = -(ct1 + ct2)/2
 kids.append(gpin("gpt", (x0, -40), [
-  {"type": "text", "tier": "titleL", "at": [0, 0], "text": "ChatGP", "words": [{"text": "ChatGP", "t": round(s('tee', 'the'), 3)}], "wrap": 1400, "backing": BACK},
+  {"type": "text", "tier": "titleL", "at": [0, 0], "text": "ChatGP", "words": [{"text": "ChatGP", "t": round(s('tee', 'ChatGPT'), 3)}], "wrap": 1400, "backing": BACK},
   {"type": "text", "tier": "titleAmberL", "at": [round(ct1, 1), 0], "text": "T", "words": [{"text": "T", "t": round(s('tee', 't'), 3)}], "wrap": 300}],
-  "@series.In-0.3", "S25: 'the T in ChatGPT': the name, with its T in the token colour", REF2))
+  "@tee:end+0.9", "S25: 'the T in ChatGPT': the amber T is written first, as 'T' is said, and the rest of the name forms around it as 'ChatGPT' is said (round 6 review note 4: 'ChatGP' had appeared on 'The', before its word)", REF2))
 g1 = "Generative Pre-trained"
 kids.append(gpin("gptx", (0, 60), [
-  {"type": "text", "tier": "source", "at": [0, 0], "text": g1, "style": {"align": "center"}, "in": {"at": "@tee.stands", "dur": "std", "preset": "fade"}},
-  {"type": "text", "tier": "amber", "at": [0, 85], "text": "Transformer", "style": {"align": "center"}, "in": {"at": "@tee.Transformer", "dur": "std", "preset": "fade"}}],
-  "@series.In-0.3", "S25: what GPT stands for; 'Transformer' in amber as it is said", REF2))
+  {"type": "text", "tier": "source", "at": [0, 0], "text": g1, "style": {"align": "center"}, "backing": BACK, "in": {"at": "@tee.stands", "dur": "std", "preset": "fade"}},
+  {"type": "text", "tier": "amber", "at": [0, 85], "text": "Transformer", "style": {"align": "center"}, "backing": BACK, "in": {"at": "@tee.Transformer", "dur": "std", "preset": "fade"}}],
+  "@tee:end+0.9", "S25: what GPT stands for; 'Transformer' in amber as it is said (round 7 stills: without a backing, both lines sat on the lit page behind the glass and were hard to read)", REF2))
 kids.append({"type": "pin", "id": "towers", "at3d": [STACK_C[0], round(STACK_C[1] - 1.8, 3), STACK_C[2]],   # 0.34 m under the towers' lowest layer, so no mote crosses the words
   "in": {"at": "@named.Transformer+1.0", "dur": "std", "preset": "fade"}, "out": {"at": "@inside.That", "dur": "quick"},
   "pinned": [{"type": "text", "tier": "inkS", "at": [0, 0], "text": "two stacks of six layers,", "style": {"align": "center"}},
              {"type": "text", "tier": "inkS", "at": [0, 56], "text": "as in the 2017 paper", "style": {"align": "center"}}],
   "why": "S24: says what the two towers are: the paper's encoder and decoder are each a stack of N = 6 identical layers (section 3.1), drawn as six layers of motes each; on the desk under the towers, in ink, once they have formed"})
 
-a3 = {"type": "group", "id": "a3", "chapter": "Origin", "time": ["@minds:end", "@tee:end+0.6"], "children": kids,
+a3 = {"type": "group", "id": "a3", "chapter": "Origin", "time": ["@minds:end", "@tee:end+4.45"], "children": kids,
   "why": "Act 3 words: the year markers, then what is written on the 2017 window's glass (cream: people's text; amber: what the model writes)."}
 json.dump(world, open(ROOT + 'units/world.json', 'w'), indent=1)
 json.dump(a3, open(ROOT + 'units/a3.json', 'w'), indent=1, ensure_ascii=False)

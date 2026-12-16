@@ -321,7 +321,7 @@
     0.0
    ],
    "in": {
-    "at": "@series.predicting",
+    "at": "@series.writing+0.5",
     "dur": "std",
     "preset": "fade"
    },
@@ -347,7 +347,7 @@
      }
     }
    ],
-   "why": "the two ends of the river, under it: where the stages are placed means a year, so the line says which way time runs ('today' starts just right of its point, so it stays clear of 'using tools', the label below the line beside it)"
+   "why": "the two ends of the river, under it: where the stages are placed means a year, so the line says which way time runs ('today' starts just right of its point, so it stays clear of 'using tools', the label below the line beside it). Round 7: they fade in as the pull-out comes to rest, since while it moves the river's two ends are still outside the title-safe area"
   },
   {
    "type": "pin",
@@ -358,7 +358,7 @@
     0.0
    ],
    "in": {
-    "at": "@series.predicting",
+    "at": "@series.writing+0.5",
     "dur": "std",
     "preset": "fade"
    },
@@ -384,7 +384,7 @@
      }
     }
    ],
-   "why": "the two ends of the river, under it: where the stages are placed means a year, so the line says which way time runs ('today' starts just right of its point, so it stays clear of 'using tools', the label below the line beside it)"
+   "why": "the two ends of the river, under it: where the stages are placed means a year, so the line says which way time runs ('today' starts just right of its point, so it stays clear of 'using tools', the label below the line beside it). Round 7: they fade in as the pull-out comes to rest, since while it moves the river's two ends are still outside the title-safe area"
   },
   {
    "type": "text",

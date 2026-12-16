@@ -4,7 +4,7 @@
  "chapter": "Origin",
  "time": [
   "@minds:end",
-  "@tee:end+0.6"
+  "@tee:end+4.45"
  ],
  "children": [
   {
@@ -1491,7 +1491,7 @@
    ],
    "scaleWithDepth": 10.0,
    "out": {
-    "at": "@series.In-0.3",
+    "at": "@tee:end+0.9",
     "dur": "quick"
    },
    "pinned": [
@@ -1506,7 +1506,7 @@
      "words": [
       {
        "text": "ChatGP",
-       "t": 121.771
+       "t": 122.291
       }
      ],
      "wrap": 1400,
@@ -1536,7 +1536,7 @@
      "wrap": 300
     }
    ],
-   "why": "S25: 'the T in ChatGPT': the name, with its T in the token colour (written on the 2017 window's glass)"
+   "why": "S25: 'the T in ChatGPT': the amber T is written first, as 'T' is said, and the rest of the name forms around it as 'ChatGPT' is said (round 6 review note 4: 'ChatGP' had appeared on 'The', before its word) (written on the 2017 window's glass)"
   },
   {
    "type": "pin",
@@ -1548,7 +1548,7 @@
    ],
    "scaleWithDepth": 10.0,
    "out": {
-    "at": "@series.In-0.3",
+    "at": "@tee:end+0.9",
     "dur": "quick"
    },
    "pinned": [
@@ -1562,6 +1562,14 @@
      "text": "Generative Pre-trained",
      "style": {
       "align": "center"
+     },
+     "backing": {
+      "fill": "rgba(22,18,30,0.80)",
+      "pad": [
+       30,
+       16
+      ],
+      "feather": 29.7
      },
      "in": {
       "at": "@tee.stands",
@@ -1580,6 +1588,14 @@
      "style": {
       "align": "center"
      },
+     "backing": {
+      "fill": "rgba(22,18,30,0.80)",
+      "pad": [
+       30,
+       16
+      ],
+      "feather": 29.7
+     },
      "in": {
       "at": "@tee.Transformer",
       "dur": "std",
@@ -1587,7 +1603,7 @@
      }
     }
    ],
-   "why": "S25: what GPT stands for; 'Transformer' in amber as it is said (written on the 2017 window's glass)"
+   "why": "S25: what GPT stands for; 'Transformer' in amber as it is said (round 7 stills: without a backing, both lines sat on the lit page behind the glass and were hard to read) (written on the 2017 window's glass)"
   },
   {
    "type": "pin",

@@ -198,7 +198,7 @@ TA = [920.0, 200.0, -235.0]                                   # under the month,
 B0 = add(GRID, [0, 22*0.2588, 22*0.9659])
 CUT = "@where.small"  # cut as "a small job" is said (the jobs are seen as they are named); measured on the real take (Dec 15): the first hero tokens cross the new frame's top edge (y 16 m at the facade) at 37.8 s (lower windows) and 38.0 s (upper), so at the cut they are falling into it; at "part" (37.38) the frame stayed empty for 0.4 s
 key(pos, "@where.Each", add(pos[-1][1], [-2, -4, 4]), "sine"); key(tgt, "@where.Each", TA, "sine")
-key(pos, CUT, B0, "hold"); key(tgt, CUT, GRID, "hold")
+key(pos, CUT, B0, "hold"); key(tgt, CUT, add(GRID, [0, 6.0, 0]), "hold")   # round 7 (review B4: the falling streams, central in act 1's last frame, were missing from act 2's first; stills: the first hero tokens enter the frame's top only at 40.2 s): the first frame looks 6 m higher up the facade, so the streams are already falling through it at the cut, and the look comes down with them to the first shop
 # round 7: one shop at a time. In to the first shop as 'a search comes back' is said, then a walk along the street to each next shop in the
 # pause after its job (sine, 1.5-1.6 s for 6.2 m), once the job's last word has been written and read (0.35-0.6 s after the line ends),
 # landing as the next job is named; between walks a slow 0.2-0.25 m push keeps it alive. Each shop's words fade as the walk leaves it

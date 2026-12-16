@@ -692,7 +692,7 @@
     "sine"
    ],
    [
-    "@tee.Transformer:end+0.4",
+    "@tee:end+0.9",
     [
      -300.5,
      6.6,
@@ -701,16 +701,31 @@
     "sine"
    ],
    [
-    "@tee:end+0.6",
+    "@tee:end+4.45",
     [
-     -200.0,
-     131.06,
-     189.57
+     -280.0,
+     25.1,
+     25.0
+    ],
+    "glide",
+    "dolly",
+    [
+     -300.2,
+     5.7,
+     -20.5
+    ]
+   ],
+   [
+    "@tee:end+4.45",
+    [
+     -173.08,
+     163.93,
+     240.6
     ],
     "hold"
    ],
    [
-    "@series.predicting",
+    "@series.writing+0.8",
     [
      276.0,
      991.98,
@@ -865,7 +880,7 @@
     "@where.small",
     [
      775.0,
-     6.0,
+     12.0,
      -20.5
     ],
     "hold"
@@ -1242,11 +1257,389 @@
    [
     "@minds:end+0.85",
     [
+     -300.51,
+     24.01,
+     -49.7
+    ],
+    "hold"
+   ],
+   [
+    71.776,
+    [
+     -300.5,
+     24.0,
+     -49.68
+    ],
+    "linear"
+   ],
+   [
+    71.926,
+    [
+     -300.45,
+     23.87,
+     -49.54
+    ],
+    "linear"
+   ],
+   [
+    72.076,
+    [
+     -300.33,
+     23.56,
+     -49.2
+    ],
+    "linear"
+   ],
+   [
+    72.227,
+    [
+     -300.1,
+     22.98,
+     -48.56
+    ],
+    "linear"
+   ],
+   [
+    72.377,
+    [
+     -299.77,
+     22.12,
+     -47.61
+    ],
+    "linear"
+   ],
+   [
+    72.527,
+    [
+     -299.37,
+     21.0,
+     -46.35
+    ],
+    "linear"
+   ],
+   [
+    72.677,
+    [
+     -298.94,
+     19.67,
+     -44.86
+    ],
+    "linear"
+   ],
+   [
+    72.827,
+    [
+     -298.52,
+     18.22,
+     -43.21
+    ],
+    "linear"
+   ],
+   [
+    72.977,
+    [
+     -298.16,
+     16.76,
+     -41.54
+    ],
+    "linear"
+   ],
+   [
+    73.128,
+    [
+     -297.89,
+     15.36,
+     -39.92
+    ],
+    "linear"
+   ],
+   [
+    73.278,
+    [
+     -297.7,
+     14.1,
+     -38.45
+    ],
+    "linear"
+   ],
+   [
+    73.428,
+    [
+     -297.61,
+     12.98,
+     -37.15
+    ],
+    "linear"
+   ],
+   [
+    73.578,
+    [
+     -297.58,
+     12.01,
+     -36.01
+    ],
+    "linear"
+   ],
+   [
+    73.728,
+    [
+     -297.6,
+     11.16,
+     -35.02
+    ],
+    "linear"
+   ],
+   [
+    73.878,
+    [
+     -297.66,
+     10.41,
+     -34.15
+    ],
+    "linear"
+   ],
+   [
+    74.029,
+    [
+     -297.75,
+     9.77,
+     -33.4
+    ],
+    "linear"
+   ],
+   [
+    74.179,
+    [
+     -297.86,
+     9.2,
+     -32.76
+    ],
+    "linear"
+   ],
+   [
+    74.329,
+    [
+     -297.99,
+     8.7,
+     -32.21
+    ],
+    "linear"
+   ],
+   [
+    74.479,
+    [
+     -298.12,
+     8.27,
+     -31.73
+    ],
+    "linear"
+   ],
+   [
+    74.629,
+    [
+     -298.26,
+     7.9,
+     -31.33
+    ],
+    "linear"
+   ],
+   [
+    74.779,
+    [
+     -298.4,
+     7.57,
+     -30.99
+    ],
+    "linear"
+   ],
+   [
+    74.93,
+    [
+     -298.53,
+     7.29,
+     -30.7
+    ],
+    "linear"
+   ],
+   [
+    75.08,
+    [
+     -298.66,
+     7.04,
+     -30.46
+    ],
+    "linear"
+   ],
+   [
+    75.23,
+    [
+     -298.78,
+     6.83,
+     -30.26
+    ],
+    "linear"
+   ],
+   [
+    75.38,
+    [
+     -298.89,
+     6.65,
+     -30.1
+    ],
+    "linear"
+   ],
+   [
+    75.53,
+    [
+     -299.0,
+     6.49,
+     -29.96
+    ],
+    "linear"
+   ],
+   [
+    75.68,
+    [
+     -299.1,
+     6.35,
+     -29.85
+    ],
+    "linear"
+   ],
+   [
+    75.831,
+    [
+     -299.19,
+     6.24,
+     -29.76
+    ],
+    "linear"
+   ],
+   [
+    75.981,
+    [
+     -299.26,
+     6.14,
+     -29.69
+    ],
+    "linear"
+   ],
+   [
+    76.131,
+    [
+     -299.34,
+     6.05,
+     -29.64
+    ],
+    "linear"
+   ],
+   [
+    76.281,
+    [
+     -299.4,
+     5.98,
+     -29.59
+    ],
+    "linear"
+   ],
+   [
+    76.431,
+    [
+     -299.45,
+     5.92,
+     -29.56
+    ],
+    "linear"
+   ],
+   [
+    76.581,
+    [
+     -299.5,
+     5.87,
+     -29.54
+    ],
+    "linear"
+   ],
+   [
+    76.732,
+    [
+     -299.54,
+     5.82,
+     -29.52
+    ],
+    "linear"
+   ],
+   [
+    76.882,
+    [
+     -299.57,
+     5.79,
+     -29.51
+    ],
+    "linear"
+   ],
+   [
+    77.032,
+    [
+     -299.6,
+     5.77,
+     -29.51
+    ],
+    "linear"
+   ],
+   [
+    77.182,
+    [
+     -299.61,
+     5.75,
+     -29.5
+    ],
+    "linear"
+   ],
+   [
+    77.332,
+    [
+     -299.63,
+     5.73,
+     -29.5
+    ],
+    "linear"
+   ],
+   [
+    77.482,
+    [
+     -299.64,
+     5.73,
+     -29.5
+    ],
+    "linear"
+   ],
+   [
+    77.633,
+    [
      -299.64,
      5.72,
      -29.5
     ],
-    "hold"
+    "linear"
+   ],
+   [
+    77.783,
+    [
+     -299.64,
+     5.72,
+     -29.5
+    ],
+    "linear"
+   ],
+   [
+    77.933,
+    [
+     -299.64,
+     5.72,
+     -29.5
+    ],
+    "linear"
    ],
    [
     "@begin.Need:end",
@@ -1255,7 +1648,7 @@
      5.72,
      -29.5
     ],
-    "glide"
+    "linear"
    ],
    [
     "@hope.People",
@@ -1420,7 +1813,7 @@
     "sine"
    ],
    [
-    "@tee.Transformer:end+0.4",
+    "@tee:end+0.9",
     [
      -300.2,
      5.7,
@@ -1429,16 +1822,232 @@
     "sine"
    ],
    [
-    "@tee:end+0.6",
+    125.604,
     [
-     -200.0,
+     -300.2,
+     5.7,
+     -20.5
+    ],
+    "linear"
+   ],
+   [
+    125.752,
+    [
+     -300.16,
+     5.69,
+     -20.5
+    ],
+    "linear"
+   ],
+   [
+    125.9,
+    [
+     -300.08,
+     5.67,
+     -20.49
+    ],
+    "linear"
+   ],
+   [
+    126.048,
+    [
+     -299.92,
+     5.64,
+     -20.49
+    ],
+    "linear"
+   ],
+   [
+    126.196,
+    [
+     -299.67,
+     5.59,
+     -20.48
+    ],
+    "linear"
+   ],
+   [
+    126.344,
+    [
+     -299.33,
+     5.52,
+     -20.48
+    ],
+    "linear"
+   ],
+   [
+    126.491,
+    [
+     -298.93,
+     5.43,
+     -20.48
+    ],
+    "linear"
+   ],
+   [
+    126.639,
+    [
+     -298.46,
+     5.32,
+     -20.48
+    ],
+    "linear"
+   ],
+   [
+    126.787,
+    [
+     -297.91,
+     5.2,
+     -20.49
+    ],
+    "linear"
+   ],
+   [
+    126.935,
+    [
+     -297.26,
+     5.04,
+     -20.51
+    ],
+    "linear"
+   ],
+   [
+    127.083,
+    [
+     -296.52,
+     4.87,
+     -20.54
+    ],
+    "linear"
+   ],
+   [
+    127.231,
+    [
+     -295.67,
+     4.65,
+     -20.59
+    ],
+    "linear"
+   ],
+   [
+    127.379,
+    [
+     -294.68,
+     4.4,
+     -20.65
+    ],
+    "linear"
+   ],
+   [
+    127.527,
+    [
+     -293.56,
+     4.11,
+     -20.73
+    ],
+    "linear"
+   ],
+   [
+    127.675,
+    [
+     -292.27,
+     3.76,
+     -20.83
+    ],
+    "linear"
+   ],
+   [
+    127.823,
+    [
+     -290.81,
+     3.35,
+     -20.96
+    ],
+    "linear"
+   ],
+   [
+    127.971,
+    [
+     -289.15,
+     2.87,
+     -21.12
+    ],
+    "linear"
+   ],
+   [
+    128.119,
+    [
+     -287.26,
+     2.31,
+     -21.32
+    ],
+    "linear"
+   ],
+   [
+    128.266,
+    [
+     -285.18,
+     1.67,
+     -21.55
+    ],
+    "linear"
+   ],
+   [
+    128.414,
+    [
+     -283.15,
+     1.04,
+     -21.78
+    ],
+    "linear"
+   ],
+   [
+    128.562,
+    [
+     -281.52,
+     0.51,
+     -21.98
+    ],
+    "linear"
+   ],
+   [
+    128.71,
+    [
+     -280.49,
+     0.18,
+     -22.11
+    ],
+    "linear"
+   ],
+   [
+    128.858,
+    [
+     -280.06,
+     0.04,
+     -22.17
+    ],
+    "linear"
+   ],
+   [
+    129.006,
+    [
+     -280.0,
+     0.01,
+     -22.17
+    ],
+    "linear"
+   ],
+   [
+    "@tee:end+4.45",
+    [
+     -173.08,
      9.0,
-     -40.0
+     -50.77
     ],
     "hold"
    ],
    [
-    "@series.predicting",
+    "@series.writing+0.8",
     [
      276.0,
      9.0,
@@ -1522,17 +2131,18 @@
     "inout"
    ],
    [
-    "@begin.trail",
-    0.000173
+    "@minds:end+0.85",
+    0.002016,
+    "hold"
    ],
    [
-    "@begin.Attention",
+    "@begin.seventeen",
     0.000648,
-    "inout"
+    "sine"
    ]
   ],
   "why": "distance haze in the horizon's mauve: far blocks soften into the sky instead of ending in a hard dark line",
-  "density_why": "the haze thins a little on 'run a factory', so the factory district on the horizon (2.2 km) can be seen lighting, and more for the widest shot of the film (both eras, 4 km apart, in one frame); elsewhere it keeps far blocks quiet; low over the avenue (act 3) the haze returns, so the far end of the river fades into the distance (depth)",
+  "density_why": "the haze thins a little on 'run a factory', so the factory district on the horizon (2.2 km) can be seen lighting, and more for the widest shot of the film (both eras, 4 km apart, in one frame); elsewhere it keeps far blocks quiet; act 3 opens in haze (round 7, review B4: the misty aerial at the end of act 2, mean brightness 69, cut to a dark, sharp street, 55): at 210 m the same mauve haze as the 2.8 km aerial needs about 12 times the density (stills: 15 times brightened the cut from 69 to 79), so the cut keeps the light and the haze thins on the way down to the 2017 window, as if the past comes into focus; low over the avenue a light haze stays, so the far end of the river fades into the distance (depth)",
   "soft_why": "the haze is 28% thinner than the night look's: a light fog colour needs less density to soften the distance, and the far districts must still read"
  },
  "bloom": {
@@ -1556,13 +2166,18 @@
    ],
    [
     "@inside:end",
-    0.55,
+    0.25,
     "inout"
+   ],
+   [
+    "@tee:end+4.45",
+    0.55,
+    "hold"
    ]
   ],
   "radius": 0.8,
   "threshold": 0.45,
-  "why": "a wide, low glow only around real lights (windows, motes): light spreads into the air the way it does at dusk, and nothing flares to white. Round 7: inside the 2017 room the lit paper fills most of the frame and is a surface, not a light, so the glow eases down to 0.1 as the camera comes in (at 0.55 the page flared to white and the ink lost its contrast) and back up as it leaves"
+  "why": "a wide, low glow only around real lights (windows, motes): light spreads into the air the way it does at dusk, and nothing flares to white. Round 7: inside the 2017 room the lit paper fills most of the frame and is a surface, not a light, so the glow eases down to 0.1 as the camera comes in (at 0.55 the page flared to white and the ink lost its contrast), to 0.25 while the lit page is seen from the street through the glass (at 0.55 the window read as a white lightbox behind 'ChatGPT'), and back to 0.55 at the cut to the river"
  },
  "city": {
   "seed": 7,
@@ -17236,7 +17851,23 @@
    1.0,
    0.94
   ],
-  "vignette": 0.16,
+  "vignette": [
+   [
+    0,
+    0.16
+   ],
+   [
+    "@minds:end+0.85",
+    0.36,
+    "hold"
+   ],
+   [
+    "@begin.trail",
+    0.16,
+    "sine"
+   ]
+  ],
+  "vignette_why": "0.16 everywhere but the start of act 3 (round 7, review B4: no act change may jump in brightness by more than 10%): act 3 opens facing the sunset end of the avenue, so a quarter of its first frame is the brightest sky of the film (mean 78 against act 2's last frame, 69); a deeper vignette at the cut holds that sky down, and it eases back to the film's own by 'the trail', as the camera comes down out of the sky",
   "why": "the soft grade over every frame: highlights roll off before white (knee 0.55), the darkest value is lifted to a warm grey-violet (about 9%), a slight warmth, and a gentle vignette that keeps the eye in the middle of the frame"
  }
 }

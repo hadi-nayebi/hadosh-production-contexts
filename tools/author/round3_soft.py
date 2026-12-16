@@ -17,11 +17,17 @@ W['fog']['density'] = scale_track(W['fog']['density'], 0.72)
 W['fog']['soft_why'] = "the haze is 28% thinner than the night look's: a light fog colour needs less density to soften the distance, and the far districts must still read"
 W['fog']['why'] = "distance haze in the horizon's mauve: far blocks soften into the sky instead of ending in a hard dark line"
 W['ground'] = {"color": "#1b1d2b", "why": "a dark slate street, lifted like the walls, so the ground never reads as a black hole"}
-W['bloom'] = {"strength": [[0, 0.55], ["@begin.seventeen", 0.55], ["@begin.Need:end", 0.1, "inout"], ["@inside.That", 0.1], ["@inside:end", 0.55, "inout"]], "radius": 0.8, "threshold": 0.45,
+W['bloom'] = {"strength": [[0, 0.55], ["@begin.seventeen", 0.55], ["@begin.Need:end", 0.1, "inout"], ["@inside.That", 0.1], ["@inside:end", 0.25, "inout"], ["@tee:end+4.45", 0.55, "hold"]], "radius": 0.8, "threshold": 0.45,
               "why": "a wide, low glow only around real lights (windows, motes): light spreads into the air the way it does at dusk, and nothing flares to white. "
                      "Round 7: inside the 2017 room the lit paper fills most of the frame and is a surface, not a light, so the glow eases down to 0.1 as the camera comes in "
-                     "(at 0.55 the page flared to white and the ink lost its contrast) and back up as it leaves"}
-W['grade'] = {"knee": 0.55, "lift": "#17141f", "warm": [1.04, 1.0, 0.94], "vignette": 0.16,
+                     "(at 0.55 the page flared to white and the ink lost its contrast), to 0.25 while the lit page is seen from the street through the glass "
+                     "(at 0.55 the window read as a white lightbox behind 'ChatGPT'), and back to 0.55 at the cut to the river"}
+W['grade'] = {"knee": 0.55, "lift": "#17141f", "warm": [1.04, 1.0, 0.94],
+              "vignette": [[0, 0.16], ["@minds:end+0.85", 0.36, "hold"], ["@begin.trail", 0.16, "sine"]],
+              "vignette_why": ("0.16 everywhere but the start of act 3 (round 7, review B4: no act change may jump in brightness by more than 10%): "
+                               "act 3 opens facing the sunset end of the avenue, so a quarter of its first frame is the brightest sky of the film "
+                               "(mean 78 against act 2's last frame, 69); a deeper vignette at the cut holds that sky down, and it eases back "
+                               "to the film's own by 'the trail', as the camera comes down out of the sky"),
               "why": "the soft grade over every frame: highlights roll off before white (knee 0.55), the darkest value is lifted to a warm grey-violet "
                      "(about 9%), a slight warmth, and a gentle vignette that keeps the eye in the middle of the frame"}
 C = W['city']

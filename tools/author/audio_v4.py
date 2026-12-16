@@ -66,9 +66,11 @@ V['audio'] = {
                      f"at the end of the series promise, carries the invitation, and its last chord dies away at {end_film:.2f} s, as the "
                      f"film ends ({V['duration']} s). The film starts {-START + P1[0]:.2f} s into the score; the fade-in covers that.")},
     "under_voice_db": 22,
-    "duck": {"depth": 6, "attack": 0.05, "release": 0.7,
-             "why": ("6 dB, the gentle end of the 6-12 dB range, and a slow 0.7 s release: the music barely rises in the 0.6 s gaps "
-                     "between sentences, so it never pumps; the 22 dB separation is set on the line with the least margin")},
+    "duck": {"depth": 8, "attack": 0.05, "release": 0.7,
+             "why": ("8 dB, low in the 6-12 dB range, and a slow 0.7 s release: the music barely rises in the 0.6 s gaps "
+                     "between sentences, so it never pumps; the 22 dB separation is set on the line with the least margin. Round 7: 8 dB, "
+                     "not 6 (round 6 review: the quietest tenth of seven lines, tee, series, power, hook, named, predict and simple, "
+                     "fell to 17.5-19.5 dB over the music)")},
     "automation": [[0, -60], [1.4, 0], [round(V['duration'] - 0.8, 2), 0], [V['duration'], -40]],
     "automation_why": ("only two moves: the bed fades in under the first token, before the first word (1.6 s), and fades out over the "
                        "last 0.8 s of the end title as the score's last chord ends; every other change in the music is the score's own")

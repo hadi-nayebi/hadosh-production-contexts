@@ -43,10 +43,15 @@ SIDEp = [SIDEt[0], RIVER_Y + DIST*math.sin(EL), -90.0 + DIST*math.cos(EL)]
 EL4 = math.radians(28)
 A4t = [-200.0, RIVER_Y, -40.0]
 A4p = [A4t[0], RIVER_Y + 260*math.sin(EL4), A4t[2] + 260*math.cos(EL4)]
+# round 7: act 3 now ends backed out over the avenue with the river across the frame at y 664 px. Act 4 opens on the same river line
+# from 1.27 times farther (330 m): the frame is scaled about the river under the 2017 window, so the river stays on its row and the
+# window keeps its column, and the pull-out to 1.2 km that follows is a smaller step (ratio 3.9, not 4.6)
+Q4 = [X17, RIVER_Y, 0.0]; K4 = 330.0/260.0
+A4p = [Q4[i] + K4*(A4p[i] - Q4[i]) for i in range(3)]; A4t = [Q4[i] + K4*(A4t[i] - Q4[i]) for i in range(3)]
 def dist(a, b): return math.sqrt(sum((a[i]-b[i])**2 for i in range(3)))
-CUT4 = "@tee:end+0.6"
+CUT4 = "@tee:end+4.45"   # round 7: the cut comes after act 3 has backed out to the river (see round3_act3.py, PB_T)
 key(pos, CUT4, A4p, "hold"); key(tgt, CUT4, A4t, "hold")
-key(pos, "@series.predicting", SIDEp, "sine", "dolly"); key(tgt, "@series.predicting", SIDEt, "sine")
+key(pos, "@series.writing+0.8", SIDEp, "sine", "dolly"); key(tgt, "@series.writing+0.8", SIDEt, "sine")   # round 7: 3.1 s after the later cut, so the pull-out stays under 0.8 of its depth per second; it is easing to rest as the first two stages are named
 key(pos, "@along:end", add(SIDEp, mul(sub(SIDEp, SIDEt), 0.03)), "sine"); key(tgt, "@along:end", SIDEt, "sine")   # held while the words are read: only a 3% breath outward, so nothing leaves the frame
 # S28-S29: the bookend. A cut in the pause after 'alongside it' back to the sky over the east district where the film began, 130 m from
 # the one token left there, on the same line of sight as the opening frame; the camera comes in to the opening's 42 m framing over
@@ -120,9 +125,9 @@ for i, (id, txt, word, yr, why) in enumerate(STAGES):
 def screen(id, tier, x, y, txt, t_in, t_out, why, align="left"):
     return {"type": "text", "id": id, "tier": tier, "at": [x, y], "text": txt, "style": {"align": align}, "in": {"at": t_in, "dur": "std", "preset": "rise"}, "out": {"at": t_out, "dur": "std"}, "why": why}
 for id, yr, txt in [("y17", 2017, "2017"), ("y26", 2026, "today")]:
-    kids.append({"type": "pin", "id": id, "at3d": [XY(yr), RIVER_Y, 0.0], "in": {"at": "@series.predicting", "dur": "std", "preset": "fade"}, "out": {"at": STAGES_OUT, "dur": "std"},
+    kids.append({"type": "pin", "id": id, "at3d": [XY(yr), RIVER_Y, 0.0], "in": {"at": "@series.writing+0.5", "dur": "std", "preset": "fade"}, "out": {"at": STAGES_OUT, "dur": "std"},
                  "pinned": [{"type": "text", "tier": "source", "at": [0, 70] if yr == 2017 else [20, 70], "text": txt, "style": {"align": "center" if yr == 2017 else "left"}, "backing": "rgba(6,8,14,0.6)"}],
-                 "why": "the two ends of the river, under it: where the stages are placed means a year, so the line says which way time runs ('today' starts just right of its point, so it stays clear of 'using tools', the label below the line beside it)"})
+                 "why": "the two ends of the river, under it: where the stages are placed means a year, so the line says which way time runs ('today' starts just right of its point, so it stays clear of 'using tools', the label below the line beside it). Round 7: they fade in as the pull-out comes to rest, since while it moves the river's two ends are still outside the title-safe area"})
 kids += [
   screen("al1", "mustL", 150, 140, "how it works", "@along.how", "@simple.And", "S27: what the series gives the viewer, each part as it is said, upper left (the river and its stages fill the lower frame)"),
   screen("al2", "mustL", 150, 225, "how to use it well", "@along.how#2", "@simple.And", "S27: the second part, under the first"),
