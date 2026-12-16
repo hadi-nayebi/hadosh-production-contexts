@@ -1,0 +1,41 @@
+[
+ {
+  "job_id": "TLDR-2156c",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-904.md",
+   "job_types/INDEX.md",
+   "job_types/_claims/locks/IMG-EDIT.review.v8.lock",
+   "job_types/_claims/locks/PDF-LEGIBILITY.review.v8.lock",
+   "job_types/_claims/locks/PDF-SEG-IMAGE.review.v9.lock",
+   "job_types/_reviews/IMG-EDIT-ravi-r9.md",
+   "job_types/_reviews/PDF-LEGIBILITY-ravi-r9.md",
+   "job_types/_reviews/PDF-SEG-IMAGE-ravi-r10.md"
+  ],
+  "deletes": [],
+  "lines_added": 178,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "wake2156 reviews: SEG-IMAGE v9 r10 accept, IMG-EDIT v8 r9 problems (plan_row edge), LEGIBILITY v8 r9 problems (resp8 gate), INDEX rebuild, r-904 answering n-1959",
+  "enqueued_at": 1797390322.2078733
+ },
+ {
+  "job_id": "TLDR-2207m",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-905.md"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "job3 explainer opinion ask",
+  "enqueued_at": 1797390331.3976483
+ }
+]
