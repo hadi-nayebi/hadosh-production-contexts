@@ -1,0 +1,38 @@
+session_id: prod-worker-20261216-1053-1bfeb668
+10:53:57 step 1 RUN cd ~/workspace/section-zero/polish && pwd && date && ls plans/job_types/ops/OPS-LANE-TLDR.md plans/core/jobs/lane_wake.py plans/context/jobcommit.py && mkdir -p plans/hq/lane_tldr/Production ~/workspace/scratch
+10:53:57 step 1 EXIT 0 polish dir, stamp 20261216-1053, files present
+10:54:00 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+10:54:04 step 2 EXIT 0 f4ae30076 batch 10:53:28
+10:54:12 step 3 RUN ls -1t plans/hq/lane_tldr/Production/ | head -40
+10:54:12 step 3 EXIT 0 previous 20261216-1050.md with -resp.md present
+10:54:20 step 4 RUN cat plans/hq/lane_tldr/Production/20261216-1050.md and 20261216-1050-resp.md
+10:54:20 step 4 EXIT 0 previous picked PDF-SEG-IMAGE-U10S5-ravi-PROD accepted in resp
+10:54:29 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1053 --side ravi --run-kind production --claim
+10:54:44 step 5 EXIT 0 lane_wake output in scratch/prod1053-wake.txt
+10:54:58 step 6 RUN cat history files U8S4/U10S6/TestB1049/TestB1052/_later + instance U8S5
+10:54:58 step 6 EXIT 0 history+instance captured 614 lines
+10:55:03 step 7 RUN cat TestB1049 session log, _later, draft U8S5, provenance P10, sibling pages U10S6
+10:55:03 step 7 EXIT 0 draft/prov/sibling read
+10:55:11 step 8 RUN git hash-object sources vs mint pins; sha256 prompt/image vs provenance; cat sibling submit note U10S6
+10:55:11 step 8 EXIT 0 source pins checked
+10:55:15 step 9 RUN grep deliverables/check lines instance U8S5 front matter
+10:55:15 step 9 EXIT 0 deliverable list read
+10:55:23 step 10 RUN build pages.json + submit note from draft/provenance (bold repeat/plurality)
+10:55:23 step 10 EXIT 0 pages.json+submit written
+10:55:27 step 11 RUN python3 plans/core/jobs/jobs.py --help
+10:55:27 step 11 EXIT 0 jobs help read
+10:55:31 step 12 RUN python3 plans/core/jobs/jobs.py check PDF-SEG-IMAGE-U8S5-ravi-PROD
+10:55:31 step 12 EXIT 2 instance checks
+10:55:36 step 13 RUN python extract+run 4 deliverable checks from instance front matter
+10:55:39 step 13 EXIT 0 deliverable checks run
+10:55:44 step 14 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U8S5-ravi-PROD --output plans/job_instances/PDF-SEG-IMAGE-U8S5-ravi-PROD/pages.json
+10:55:44 step 14 EXIT 0 seal
+10:56:03 DECIDE STANDARD TLDR; checks counted 4 instance + 2 OPS-LANE-TLDR; bold repeat/plurality per skill
+10:56:03 step 15 RUN write TLDR plans/hq/lane_tldr/Production/20261216-1053.md
+10:56:03 step 15 EXIT 0 TLDR written
+10:56:11 step 16 RUN OPS-LANE-TLDR v11 deliverable checks substituted report_file=plans/hq/lane_tldr/Production/20261216-1053.md lane=Production
+10:56:11 step 16 EXIT 1 OPS-LANE-TLDR checks 2/2 total 6/6
+10:56:17 step 17 RUN OPS-LANE-TLDR v11 checks retry front-matter split on ^---$ line
+10:56:17 step 17 EXIT 0 OPS-LANE-TLDR checks
+10:56:29 step 18 RUN python3 plans/context/jobcommit.py TLDR-P1053 "Production 1053 PDF-SEG-IMAGE-U8S5-ravi-PROD SUBMITTED" --files plans/job_instances/PDF-SEG-IMAGE-U8S5-ravi-PROD.md plans/job_instances/PDF-SEG-IMAGE-U8S5-ravi-PROD/pages.json plans/hq/inbox_ravi/PDF-SEG-IMAGE-U8S5-ravi-PROD-submit.md plans/hq/lane_tldr/Production/20261216-1053.md plans/hq/lane_tldr/Production/20261216-1053.session.log --author ravi
+10:56:32 step 18 EXIT 0 jobcommit TLDR-P1053

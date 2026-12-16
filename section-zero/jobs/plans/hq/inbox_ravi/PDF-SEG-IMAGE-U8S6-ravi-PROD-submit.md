@@ -1,0 +1,2 @@
+instance: PDF-SEG-IMAGE-U8S6-ravi-PROD
+result: SUBMITTED pages.json segment S6 panels P11-P15 (page1 P11-P14, page2 P15), 6 balloons verbatim from draft with bold keyword only, silent_panel_ids [P11, P14], axis_labels [] all panels, panel_images prompt_sha ['948cb898fa22', '4de2a67b5c8a', '6690b25b1a23', '7b146116a142', 'a210e2749258'] image_sha ['6ffa844c1d9c', '1466eba7cc36', '7ae5f80dc9d8', '0e57be1bd6a0', '9f4e1b8ff9dc']

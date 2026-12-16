@@ -1,0 +1,14 @@
+session_id: context-1056-1797436577-52048
+10:56:22 step 1 RUN git fetch + ls previous TLDR
+10:56:26 step 1 EXIT 0 fetch done, listed previous
+10:56:30 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1056 --side ravi --claim
+10:56:38 step 2 EXIT 3 lane_wake output in scratch
+10:56:43 step 3 RUN grep -l "picked: none" plans/hq/lane_tldr/Context/20261216-10*.md | tail -1 | xargs cat
+10:56:43 step 3 EXIT 0 read prior picked-none shape
+10:56:43 DECIDE picked none exit3, write MINIMAL TLDR, no claim
+10:56:52 step 4 RUN write TLDR file
+10:56:52 step 4 EXIT 0 TLDR written
+10:56:52 step 5 RUN grep bound lines TLDR
+10:56:52 step 5 EXIT 0 bound lines present once each
+10:56:57 step 6 RUN python3 plans/context/jobcommit.py TLDR-1056 "Context 1056 picked none" --files plans/hq/lane_tldr/Context/20261216-1056.md plans/hq/lane_tldr/Context/20261216-1056.session.log --author ravi
+10:56:58 step 6 EXIT 0 jobcommit queued TLDR-1056

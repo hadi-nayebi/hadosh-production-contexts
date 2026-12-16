@@ -1,0 +1,18 @@
+session_id: testb-1055-211f39cdd7df
+10:55:54 step 0 RUN read OPS-LANE-TLDR v11 + prev TLDR/resp listing
+10:55:54 step 0 EXIT 0 prev 1052 has resp; type v11 read
+10:55:58 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo) ; lane_wake --lane TestB --worker TestB-1055 --side ravi --claim
+10:56:18 step 1 EXIT 0 claimed PDF-SEG-IMAGE-U8S6-ravi-PROD v11 skill pinned
+10:56:18 step 2 RUN read history files + instance + draft + provenance + prev pages
+10:56:44 step 2 EXIT 0 history read; draft P11-P15 silent P11,P14 axis [] all; sources 8/8 pins match
+10:56:44 step 3 RUN build pages.json (2 pages, 6 balloons bold keyword) + submit note
+10:56:50 step 3 EXIT 0 pages.json + submit note written
+10:56:50 step 4 RUN instance deliverable checks (4) from front matter
+10:57:06 step 4 EXIT 0 deliverables 4/4 exit 0
+10:57:06 step 5 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U8S6-ravi-PROD --output plans/job_instances/PDF-SEG-IMAGE-U8S6-ravi-PROD/pages.json
+10:57:18 step 5 EXIT 0 sealed SUBMITTED own 0.9 min
+10:57:18 DECIDE STANDARD TLDR; checks counted 4 instance + 2 OPS-LANE-TLDR
+10:57:18 step 6 RUN OPS-LANE-TLDR v11 deliverable checks substituted report_file=plans/hq/lane_tldr/TestB/20261216-1055.md lane=TestB
+10:57:29 step 6 EXIT 0 OPS-LANE-TLDR checks 2/2 (total 6/6); first extraction split on --- inside check string, reran with line-anchored split
+10:57:29 step 7 RUN python3 plans/context/jobcommit.py TLDR-B1055 --files instance pages submit TLDR session-log --author ravi
+10:57:31 step 7 EXIT 0 jobcommit TLDR-B1055 queued

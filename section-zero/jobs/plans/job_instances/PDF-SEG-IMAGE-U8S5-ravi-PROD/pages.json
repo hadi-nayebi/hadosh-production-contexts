@@ -1,0 +1,40 @@
+{
+  "segment": "S5",
+  "panel_ids": [
+    "P10"
+  ],
+  "panel_count": 1,
+  "panel_images": [
+    {
+      "panel_id": "P10",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U8S5P10-ravi-PROD/P10.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U8S5P10-ravi-PROD/P10.provenance.txt",
+      "prompt_sha": "916b13e2effffbbcc63617d089e2634692805ca1a1eac7fb19b9f2cfd35ee405",
+      "image_sha": "1f504c8c747b07a606a202ad892ede5903a5783eef38ec6b7541b16129e78915"
+    }
+  ],
+  "silent_panel_ids": [],
+  "pages": [
+    {
+      "panel_ids": [
+        "P10"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P10",
+          "lettering": "Other steps **repeat** too."
+        },
+        {
+          "panel_id": "P10",
+          "lettering": "Boat to boats, house to houses: one direction, toward **plurality**."
+        }
+      ],
+      "axis_labels": [
+        {
+          "panel_id": "P10",
+          "labels": []
+        }
+      ]
+    }
+  ]
+}

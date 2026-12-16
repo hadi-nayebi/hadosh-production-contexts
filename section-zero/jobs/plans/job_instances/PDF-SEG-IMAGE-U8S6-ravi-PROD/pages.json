@@ -1,0 +1,119 @@
+{
+  "segment": "S6",
+  "panel_ids": [
+    "P11",
+    "P12",
+    "P13",
+    "P14",
+    "P15"
+  ],
+  "panel_count": 5,
+  "panel_images": [
+    {
+      "panel_id": "P11",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U8S6P11-ravi-PROD/P11.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U8S6P11-ravi-PROD/P11.provenance.txt",
+      "prompt_sha": "948cb898fa22e52d2a557cea60f460e2b24d1c3f934e29aa62cec13ac04cfd85",
+      "image_sha": "6ffa844c1d9cb22d7f9a3e5bf91215725b9d51a79315a9f53e18c63447fe8056"
+    },
+    {
+      "panel_id": "P12",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U8S6P12-ravi-PROD/P12.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U8S6P12-ravi-PROD/P12.provenance.txt",
+      "prompt_sha": "4de2a67b5c8a0cee7eee8377675a89401fe30b7ad3eae56c9809306b29012452",
+      "image_sha": "1466eba7cc3674bb0f34e52599fd87286bade76c8d43262a1c5dda7c896d8c16"
+    },
+    {
+      "panel_id": "P13",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U8S6P13-ravi-PROD/P13.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U8S6P13-ravi-PROD/P13.provenance.txt",
+      "prompt_sha": "6690b25b1a237492137d9dda3aeb2f7bfd2ca453ec16a851485817f0071917f7",
+      "image_sha": "7ae5f80dc9d825e181a3e4f5c1cadbe014bad0e67bd0a8efb77ca050ca029c3a"
+    },
+    {
+      "panel_id": "P14",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U8S6P14-ravi-PROD/P14.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U8S6P14-ravi-PROD/P14.provenance.txt",
+      "prompt_sha": "7b146116a142f239ad2cbfcf46839cbd980d40e16c9d8e031486d1c5fa039ab3",
+      "image_sha": "0e57be1bd6a0b55f2392c21effa215d62e2e9bf1ecf6bd29c034d55c390ba8db"
+    },
+    {
+      "panel_id": "P15",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U8S6P15-ravi-PROD/P15.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U8S6P15-ravi-PROD/P15.provenance.txt",
+      "prompt_sha": "a210e274925836a73eab88903e7f5b9726232d304d920e3b8263c34336c28434",
+      "image_sha": "9f4e1b8ff9dc90c3643949e057eeb9d0413189f76bc7934334482c721c2b7326"
+    }
+  ],
+  "silent_panel_ids": [
+    "P11",
+    "P14"
+  ],
+  "pages": [
+    {
+      "panel_ids": [
+        "P11",
+        "P12",
+        "P13",
+        "P14"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P12",
+          "lettering": "Look back at a few of these **concepts**."
+        },
+        {
+          "panel_id": "P12",
+          "lettering": "Up close, each seems to point its **own way**."
+        },
+        {
+          "panel_id": "P13",
+          "lettering": "But just like our **boats**, from far enough away,"
+        },
+        {
+          "panel_id": "P13",
+          "lettering": "they've been **leaning the same way** all along."
+        }
+      ],
+      "axis_labels": [
+        {
+          "panel_id": "P11",
+          "labels": []
+        },
+        {
+          "panel_id": "P12",
+          "labels": []
+        },
+        {
+          "panel_id": "P13",
+          "labels": []
+        },
+        {
+          "panel_id": "P14",
+          "labels": []
+        }
+      ]
+    },
+    {
+      "panel_ids": [
+        "P15"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P15",
+          "lettering": "What they share is **English**."
+        },
+        {
+          "panel_id": "P15",
+          "lettering": "And English is only **one language**."
+        }
+      ],
+      "axis_labels": [
+        {
+          "panel_id": "P15",
+          "labels": []
+        }
+      ]
+    }
+  ]
+}
