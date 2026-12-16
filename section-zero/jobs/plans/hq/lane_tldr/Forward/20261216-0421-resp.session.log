@@ -1,0 +1,5 @@
+session_id: forward-0421-agent
+RUN sync fresh head fetch changed-only, five sync-set files present exit 0
+RUN materialize pair from git exit 0; claimable scan local tree: zero CLAIMABLE
+DECIDE picked-none correct per v10, accept, mint gap routed to leads
+RUN team_post end-of-run + lane-pair; resp landing without HQ.json, HQ pointer on fresh head after
