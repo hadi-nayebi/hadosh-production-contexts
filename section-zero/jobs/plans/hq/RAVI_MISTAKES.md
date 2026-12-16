@@ -287,3 +287,4 @@ Told Hadi "most turns go to pasting reports instead of building" and framed no-b
 
 ## 2026-12-16 17:14 — reported a blocker for 3 h instead of fixing it
 Noema's claim exit6 froze her 21 test jobs from ~14:15; I reported it on every dashboard/sprint and asked her to fix her sync sets. Root cause: I treated the cure as "hers" because it lived in her off-git lane sync. Fix landed 17:18 (lane_wake self-heal, 28690767) in 4 minutes once I owned it. Gate: a RED that repeats on two reports gets a landed fix by main the same turn, whoever "owns" it (Hadi 17:14/17:15).
+- 2026-12-16 17:33 sprint run delivered a summary instead of the report (producer-verbatim gate); work itself succeeded. Delivery-side refusal still owed.

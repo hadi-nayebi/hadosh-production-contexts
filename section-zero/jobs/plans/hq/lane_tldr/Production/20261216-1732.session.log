@@ -1,0 +1,7 @@
+session_id: prod-worker-20261216-1732-c72d16ce
+17:32:44 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-TLDR v11 + prev 1729 TLDR/resp paired
+17:32:44 step 1 EXIT 0 FETCH_HEAD 63f782c28da7; prev paired
+17:32:49 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1732 --side ravi --run-kind production --claim
+17:33:29 step 2 EXIT 4 NONE claimable; 5 noema-side PDF-LEGIBILITY skipped, unlocked 0
+17:33:29 DECIDE picked none MINIMAL per exit 4; repeat mint starvation
+17:33:29 step 3 RUN write TLDR 20261216-1732.md + jobcommit TLDR-P1732

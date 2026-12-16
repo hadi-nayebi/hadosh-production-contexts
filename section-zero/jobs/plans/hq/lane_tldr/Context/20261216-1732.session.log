@@ -1,0 +1,12 @@
+session_id: ctx-worker-20261216-1732-847531
+17:32:45 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+17:32:46 step 1 EXIT 0 fresh git fetched
+17:32:51 step 2 RUN ls plans/hq/lane_tldr/Context/20261216-1729.md plans/hq/lane_tldr/Context/20261216-1729-resp.md && head -n 20 plans/hq/lane_tldr/Context/20261216-1729-resp.md
+17:32:51 step 2 EXIT 0 previous TLDR 1729 has paired resp
+17:32:57 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1732 --side ravi --claim
+17:33:21 step 3 EXIT 4 lane_wake claim output in scratch ctx1732-lane_wake.out
+17:33:33 DECIDE picked none exit 4: all 5 candidates SKIPPED side noema != ravi; TLDR MINIMAL, no claim
+17:33:33 step 4 RUN write plans/hq/lane_tldr/Context/20261216-1732.md
+17:33:33 step 4 EXIT 0 TLDR written
+17:33:41 step 5 RUN python3 plans/context/jobcommit.py TLDR-1732 picked-none-exit4 --files plans/hq/lane_tldr/Context/20261216-1732.md plans/hq/lane_tldr/Context/20261216-1732.session.log --author ravi
+17:33:41 step 5 EXIT 0 jobcommit queued
