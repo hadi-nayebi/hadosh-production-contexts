@@ -1,0 +1,40 @@
+session_id: ravi-testb-20261216-1234-w1
+12:34:50 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+12:34:52 step 1 EXIT 0 fetched muse/sz-jobs
+12:34:55 step 2 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+12:34:55 step 2 EXIT 0 read OPS-LANE-TLDR type
+12:34:59 step 3 RUN ls -t plans/hq/lane_tldr/TestB/*.md | head -20
+12:34:59 step 3 EXIT 0 listed previous TestB TLDR files
+12:35:03 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1234 --side ravi --claim
+12:35:25 step 4 EXIT 0 lane_wake claim result in scratch/testb-1234-wake.txt
+12:35:29 step 5 RUN cat history files + instance PDF-SEG-CONTEXT-U7S2-ravi-PROD
+12:35:29 step 5 EXIT 0 read history and instance
+12:35:36 step 6 RUN cat example pack U9S5, prev pack U7S1, segments.json S2, transcript B068
+12:35:36 step 6 EXIT 0 read packs segments transcript
+12:35:43 step 7 RUN git ls-tree 850fcd6909c302192bcac8396cc5fedc00283d73 for 3 pinned sources in repo mirror
+12:35:43 step 7 EXIT 0 checked pinned blobs at cite commit
+12:35:48 step 8 RUN cat U9S5 submit note; tail instance standards_ids
+12:35:48 DECIDE cite sha 850fcd6909c302192bcac8396cc5fedc00283d73 all 3 pinned blobs match; claims verbatim per _later embellishment
+12:35:48 step 8 EXIT 0 submit note shape read
+12:35:51 step 9 RUN write context_pack.md + submit note for U7S2
+12:36:01 step 9 EXIT 0 context_pack.md (12 claims) + submit note written
+12:36:01 step 10 RUN head -60 plans/AGENTS.md
+12:36:01 step 10 EXIT 0 house rules read
+12:36:07 step 11 RUN pdf_checks context U7S2 + container_checks note
+12:36:09 step 11 EXIT 0/0 deliverable checks
+12:36:11 step 12 RUN python3 plans/core/jobs/jobs.py --help
+12:36:12 step 12 EXIT 0 jobs.py usage
+12:36:14 step 13 RUN python3 plans/core/jobs/jobs.py seal --help
+12:36:15 step 13 EXIT 0 seal usage
+12:36:18 step 14 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U7S2-ravi-PROD --output plans/job_instances/PDF-SEG-CONTEXT-U7S2-ravi-PROD/context_pack.md
+12:36:18 step 14 EXIT 0 sealed
+12:36:30 step 15 RUN grep -c RUN/DECIDE session log
+12:36:30 step 15 EXIT 0 RUN 14 DECIDE 1 before TLDR
+12:36:30 step 16 RUN write TLDR plans/hq/lane_tldr/TestB/20261216-1234.md
+12:36:41 step 16 EXIT 0 TLDR written
+12:36:41 step 17 RUN OPS-LANE-TLDR v11 deliverable checks (report_file=20261216-1234.md lane=TestB)
+12:36:41 step 17 EXIT 2 OPS-LANE-TLDR checks
+12:36:49 step 17b RUN OPS-LANE-TLDR checks via deliverables JSON line
+12:36:49 step 17b EXIT 0 OPS-LANE-TLDR checks rerun after yaml parse fail in my harness
+12:36:54 step 18 RUN python3 plans/context/jobcommit.py TLDR-B1234 --files instance pack submit TLDR sessionlog --author ravi
+12:36:57 step 18 EXIT 0 jobcommit TLDR-B1234 queued

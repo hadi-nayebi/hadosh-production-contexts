@@ -1,0 +1,16 @@
+session_id: 2cad7ed2-d2e1-41c2-8777-877b5b90d122
+12:38:25 step 1 RUN ls lane dir + date + env session check (pre-log exploration, recorded here)
+12:38:25 step 1 EXIT 0 stamp 20261216-1238, prior TLDR 1235 present
+12:38:30 step 2 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+12:38:33 step 2 EXIT 0 OPS-LANE-TLDR v11 read
+12:38:33 step 3 RUN cat 20261216-1235-resp.md; cd repo git fetch muse/sz-jobs
+12:38:39 step 3 EXIT 0 prev 1235 paired accept flow none, fresh head 6c8f2cba1
+12:38:39 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1238 --side ravi --claim
+12:39:11 step 4 EXIT 4 NONE claimable, candidate SKIPPED PDF-SEG-DRAFT-U7S2-ravi-PROD type v15 not graduated v14; review instead ASSET-PLAN-U3-ravi-R1 PDF-ASSEMBLE-U8-ravi-R5 PDF-LEGIBILITY-U9-noema-R2 PDF-LEGIBILITY-U9-ravi-R2; blocked own none
+12:39:11 DECIDE picked none per lane_wake exit 4, do not choose by hand; skipped production instance is agent/Ravi-main routing
+12:39:11 step 5 RUN write TLDR 20261216-1238.md
+12:39:11 step 5 EXIT 0 TLDR written picked none
+12:39:17 step 6 RUN python3 shape check TLDR picked-none stamps/commit/actions
+12:39:20 step 6 EXIT 0 shape ok
+12:39:20 step 7 RUN python3 plans/context/jobcommit.py TLDR-1238 "Context 1238 picked none lane_wake exit 4" --files plans/hq/lane_tldr/Context/20261216-1238.md plans/hq/lane_tldr/Context/20261216-1238.session.log --author ravi
+12:39:26 step 7 EXIT 0 queued TLDR-1238

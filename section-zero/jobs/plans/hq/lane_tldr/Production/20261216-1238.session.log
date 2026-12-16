@@ -1,0 +1,29 @@
+session_id: prod-worker-20261216-1238-a7f1
+12:38:21 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD; ls plans/hq/lane_tldr/Production/
+12:38:21 step 1 EXIT 0 FETCH_HEAD 6c8f2cba1 Forward 1227 resp HQ pointer; previous 1235 TLDR+resp present
+12:38:25 step 2 RUN cat plans/hq/lane_tldr/Production/20261216-1235.md and 20261216-1235-resp.md
+12:38:25 step 2 EXIT 0 previous wake answered (blocked mint fault routed), claim allowed
+12:38:30 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1238 --side ravi --run-kind production --claim
+12:38:53 step 3 EXIT 0 CLAIMED PDF-SEG-CONTEXT-U7S3-ravi-PROD kill 17:58:51Z; SKIPPED PDF-SEG-DRAFT-U7S2-ravi-PROD v15 not graduated v14; WARN instance not on FETCH_HEAD; INJECTED history(2 lines) standards(transcript,visual) skill f3229ad058d4 type v12
+12:38:58 step 4 RUN cat plans/job_instances/PDF-SEG-CONTEXT-U7S3-ravi-PROD.md
+12:38:58 step 4 EXIT 0 claimed_by Production-1238, scope unit-07 S3 index 3 prev S2, standards_ids T1-T4 V1-V37, 2 deliverable checks
+12:39:02 step 5 RUN head history files (U7S2/U9S5 instances, TestB 0643, TestB 1234 + resp, _later/PDF-SEG-CONTEXT.md); cat U7S2 context_pack.md
+12:39:02 step 5 EXIT 0 earlier rounds passed backlog review; _later warns claim-text embellishment; U7S2 pack shape noted
+12:39:06 step 6 RUN python3 read PDF-SEGMENT-U7-ravi-R4/segments.json; grep B071-B076 plans/context/units/unit-07/TRANSCRIPT_LOCKED.md
+12:39:06 step 6 EXIT 0 S3 beats B071 B076 B073 B075.1 B072 panels P5-P8, P7 consolidates B073+B075.1; narration+visual notes read verbatim
+12:39:10 step 7 RUN git ls-tree 850fcd6909c302192bcac8396cc5fedc00283d73 and FETCH_HEAD for 3 pinned sources; grep lifecycle of depends_on
+12:39:10 step 7 EXIT 0 all 3 pinned blobs match at 850fcd69 and FETCH_HEAD; PDF-SEGMENT-U7-ravi-R4 DONE, U7S2 DONE
+12:39:10 DECIDE cite every claim at 850fcd6909c302192bcac8396cc5fedc00283d73 (all pinned blobs match there, same cite commit as U7S2 pack); claim text kept verbatim-faithful per _later embellishment warning
+12:39:14 step 8 RUN cat U7S2 submit note; python3 plans/core/jobs/jobs.py --help
+12:39:14 step 8 EXIT 0 submit note shape instance:/result:; seal subcommand confirmed
+12:39:25 step 9 RUN write plans/job_instances/PDF-SEG-CONTEXT-U7S3-ravi-PROD/context_pack.md and plans/hq/inbox_ravi/PDF-SEG-CONTEXT-U7S3-ravi-PROD-submit.md
+12:39:25 step 9 EXIT 0 pack 23 lines, 18 cited claim lines incl exactly one Purpose, carry_in unit-07/S2
+12:39:30 step 10 RUN pdf_checks.py context (deliverable 1 check verbatim) && Purpose count = 1; container_checks.py note (deliverable 2); jobs.py seal --help
+12:39:30 step 10 EXIT 0 CHECK1:0 PASS; CHECK2:0 note PASS
+12:39:34 step 11 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U7S3-ravi-PROD --output plans/job_instances/PDF-SEG-CONTEXT-U7S3-ravi-PROD/context_pack.md
+12:39:35 step 11 EXIT 0 SUBMITTED claimed_by Production-1238 done_at 2026-12-16T17:39:35Z own_minutes 0.7
+12:39:50 step 12 RUN write plans/hq/lane_tldr/Production/20261216-1238.md and 20261216-1238.session.log
+12:39:50 step 12 EXIT 0 TLDR STANDARD written, commit line queued TLDR-P1238 pending jobcommit
+12:40:30 step 13 RUN OPS-LANE-TLDR v11 deliverable checks via jobs.read parse, <report_file>=20261216-1238.md <lane>=Production (first naive split-on---- parse failed, retried with engine parser)
+12:40:39 step 13 EXIT 0 OPSCHECK1:0 OPSCHECK2:0; total checks 4/4 exit 0
+12:40:45 step 14 RUN python3 plans/context/jobcommit.py TLDR-P1238 "Production 1238 PDF-SEG-CONTEXT-U7S3-ravi-PROD submitted" --files plans/job_instances/PDF-SEG-CONTEXT-U7S3-ravi-PROD.md plans/job_instances/PDF-SEG-CONTEXT-U7S3-ravi-PROD/context_pack.md plans/hq/inbox_ravi/PDF-SEG-CONTEXT-U7S3-ravi-PROD-submit.md plans/hq/lane_tldr/Production/20261216-1238.md plans/hq/lane_tldr/Production/20261216-1238.session.log --author ravi

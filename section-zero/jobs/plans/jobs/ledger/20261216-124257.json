@@ -1,0 +1,305 @@
+[
+ {
+  "job_id": "TLDR-1106a",
+  "author": "ravi",
+  "files": [
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSEMBLE R3 star3 stamp + 8 production stamps + U11S6 SEG-IMAGE mint + ASSEMBLE U10 R4 v11 mint with score pin + ledger/pipeline",
+  "enqueued_at": 1797438861.312019
+ },
+ {
+  "job_id": "TLDR-1232a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "core/jobs/json_checks.py",
+   "core/jobs/plan_check.py",
+   "hq/inbox_ravi/_alloc/r-1062.lock",
+   "hq/inbox_ravi/r-1062.md",
+   "job_instances/ASSET-PLAN-U4-ravi-R2.md",
+   "job_types/_claims/locks/ASSET-PLAN.fix.v19.lock",
+   "plan/DESIGN_LOG.md"
+  ],
+  "deletes": [],
+  "lines_added": 151,
+  "lines_removed": 51,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claimed_head freshness by time not batch distance; ASSET-PLAN R2 reactivated; D28 row; r-1062 answering n-2188",
+  "enqueued_at": 1797442611.4809809
+ },
+ {
+  "job_id": "TLDR-B1234",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-CONTEXT-U7S2-ravi-PROD-submit.md",
+   "hq/lane_tldr/TestB/20261216-1234.md",
+   "hq/lane_tldr/TestB/20261216-1234.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U7S2-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U7S2-ravi-PROD/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 88,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1234 PDF-SEG-CONTEXT-U7S2-ravi-PROD context pack submitted",
+  "enqueued_at": 1797442617.2178519
+ },
+ {
+  "job_id": "TLDR-1237",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1234-resp.md",
+   "hq/lane_tldr/TestB/20261216-1234-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1234 context",
+  "enqueued_at": 1797442637.4765468
+ },
+ {
+  "job_id": "CLAIM-TestB-1237",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-PLAN-U4-ravi-R2.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim ASSET-PLAN-U4-ravi-R2 by TestB-1237 before work",
+  "enqueued_at": 1797442723.1131704
+ },
+ {
+  "job_id": "CLAIM-Production-1238",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U7S3-ravi-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 158,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-CONTEXT-U7S3-ravi-PROD by Production-1238 before work",
+  "enqueued_at": 1797442732.53645
+ },
+ {
+  "job_id": "TLDR-1243a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/json_checks.py",
+   "core/jobs/plan_check.py"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "plan_check claimed_head ancestor-within-window (n-2189 major, selftest 141/141)",
+  "enqueued_at": 1797442760.5260658
+ },
+ {
+  "job_id": "TLDR-1238",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1238-resp.md",
+   "hq/lane_tldr/Context/20261216-1238-resp.session.log",
+   "hq/lane_tldr/Context/20261216-1238.md",
+   "hq/lane_tldr/Context/20261216-1238.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 50,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 1238 picked none lane_wake exit 4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1238 picked none",
+  "enqueued_at": 1797442760.8513603
+ },
+ {
+  "job_id": "TLDR-1243b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1063.lock",
+   "hq/inbox_ravi/r-1063.md"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-1063 answering n-2189 audit + LEGIBILITY R2 divergence",
+  "enqueued_at": 1797442826.3409257
+ },
+ {
+  "job_id": "TLDR-P1238",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-CONTEXT-U7S3-ravi-PROD-submit.md",
+   "hq/lane_tldr/Production/20261216-1238.md",
+   "hq/lane_tldr/Production/20261216-1238.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U7S3-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U7S3-ravi-PROD/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 70,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1238 PDF-SEG-CONTEXT-U7S3-ravi-PROD submitted",
+  "enqueued_at": 1797442850.1914153
+ },
+ {
+  "job_id": "TLDR-1240a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/coverage.py",
+   "core/jobs/jobs.py",
+   "core/jobs/lessons.py",
+   "core/jobs/mint_followons.py",
+   "job_instances/PDF-SEG-DRAFT-U7S2-ravi-PROD.md",
+   "jobs/ctx/TLDR-1240a.md",
+   "plan/DESIGN_LOG.md",
+   "plan/GRADUATED_COVERAGE.md",
+   "plan/LESSONS_BY_TYPE.md",
+   "plan/PIPELINE.md",
+   "plan/coverage.json",
+   "plan/strategy_inputs.json"
+  ],
+  "deletes": [],
+  "lines_added": 6920,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "D28: coverage.py + GRADUATED_COVERAGE (5/5 selftest), lessons.py + LESSONS_BY_TYPE + strategy_inputs.json (7/7), jobs.py declared_fill_keys fix (annotated instance_fill split refused every CONTEXT mint), mint_followons chain_sources (U7 on R4 segmentation) + DRAFT top-level fills (8/8), U7S2 DRAFT minted, D28 proposal, PIPELINE regen",
+  "enqueued_at": 1797442858.3918362
+ },
+ {
+  "job_id": "MAIN-1241a",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/_alloc/r-1064.lock",
+   "hq/inbox_ravi/_alloc/r-1065.lock",
+   "hq/inbox_ravi/r-1064.md",
+   "hq/inbox_ravi/r-1065.md",
+   "plan/DESIGN_LOG.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "share Hadi 12:40 x2 (r-1064, r-1065) + D30 row",
+  "enqueued_at": 1797442884.2346034
+ },
+ {
+  "job_id": "TLDR-B1237",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1237.md",
+   "hq/lane_tldr/TestB/20261216-1237.session.log",
+   "job_instances/ASSET-PLAN-U4-ravi-R2.md"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1237 ASSET-PLAN-U4-ravi-R2 submitted",
+  "enqueued_at": 1797442884.235855
+ },
+ {
+  "job_id": "TLDR-1240",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1237-resp.md",
+   "hq/lane_tldr/TestB/20261216-1237-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1237 asset plan",
+  "enqueued_at": 1797442910.9939306
+ },
+ {
+  "job_id": "TLDR-1241",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1241.md",
+   "hq/lane_tldr/Context/20261216-1241.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1241 picked none lane_wake exit 4",
+  "enqueued_at": 1797442941.4093904
+ },
+ {
+  "job_id": "SWEEP-1242",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1235-resp.md",
+   "hq/team_ravi/context-20261216-1235__context__1235.md",
+   "hq/team_ravi/context-20261216-1236__context__1236.md",
+   "hq/team_ravi/context-20261216-1240__context__1240.md",
+   "hq/team_ravi/production-20261216-1236__production__1236.md",
+   "hq/team_ravi/testb-20261216-1237__testb__1237.md"
+  ],
+  "deletes": [],
+  "lines_added": 71,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 26 drifted text files"
+ }
+]

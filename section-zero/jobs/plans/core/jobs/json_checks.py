@@ -57,8 +57,8 @@ Usage:
                  timezone-aware instant not before that commit's time
                  (120 s skew) and not future, no duplicate keys in any
                  case/indent spelling) and CLAIMED_HEAD is the parent (or
-                 grandparent, when claimed_head lands in the commit right
-                 after the claim commit) of the first commit that
+                 ancestor with no intervening commit predating
+                 claimed_at, TLDR-1232) of the first commit that
                  introduces the claimed_head line into JOB — bound to the
                  claim itself, so a stale ancestor refuses (AD-HOC r6);
                  an uncommitted claim refuses
@@ -901,8 +901,8 @@ def cmd_claimed_head(job_file, claimed_head):
     # Noema AD-HOC r6: a stale ancestor planted as claimed_head passed;
     # ancestor-of-HEAD proves nothing about the claim. Bind it to the
     # claim commit: the first commit introducing the claimed_head line
-    # must have claimed_head as its parent (claimed_head written in the
-    # claim commit) or grandparent (written in the next commit).
+    # must descend from claimed_head with no intervening commit
+    # predating claimed_at (TLDR-1232: batch-pusher distance is arbitrary).
     rel = os.path.relpath(os.path.abspath(job_file), root)
     log = subprocess.run(['git', '-C', root, 'log', '--reverse', '--format=%H',
                           f'-S{claimed_head}', '--', rel],
@@ -922,19 +922,31 @@ def cmd_claimed_head(job_file, claimed_head):
               f'into {rel}; the claim is not committed, so claimed_head is '
               f'not bound to any claim')
         return 1
-    parents = subprocess.run(['git', '-C', root, 'rev-list', '--parents',
-                              '-n', '1', claim_commit],
-                             capture_output=True, text=True).stdout.split()[1:]
-    bound = set(parents)
-    for parent in parents:
-        bound.update(subprocess.run(
-            ['git', '-C', root, 'rev-list', '--parents', '-n', '1', parent],
-            capture_output=True, text=True).stdout.split()[1:])
-    if claimed_head not in bound:
-        print(f'claimed-head: {claimed_head} is not the parent/grandparent of '
-              f'the claim commit {claim_commit[:12]} that introduces it '
-              f'(stale ancestor, not the head checked at claim)')
+    # TLDR-1232: distance (parent/grandparent) is arbitrary under the
+    # batch pusher; freshness is time. Ancestor of the claim commit
+    # with no intervening commit predating claimed_at (120 s skew).
+    if subprocess.run(['git', '-C', root, 'merge-base', '--is-ancestor',
+                       claimed_head, claim_commit],
+                      capture_output=True).returncode:
+        print(f'claimed-head: {claimed_head} is not an ancestor of the '
+              f'claim commit {claim_commit[:12]} that introduces it')
         return 1
+    between = subprocess.run(
+        ['git', '-C', root, 'rev-list', '--format=%cI',
+         f'{claimed_head}..{claim_commit}'],
+        capture_output=True, text=True).stdout
+    times = [ln for ln in between.splitlines() if not ln.startswith('commit ')]
+    for tline in times[1:]:  # first is the claim commit itself
+        try:
+            t = datetime.fromisoformat(tline.replace('Z', '+00:00'))
+        except ValueError:
+            print(f'claimed-head: cannot read intervening commit time {tline!r}')
+            return 1
+        if t < claimed_at - timedelta(seconds=120):
+            print(f'claimed-head: {claimed_head} was already superseded '
+                  f'before claimed_at (intervening commit {tline}; stale '
+                  'ancestor, not the head checked at claim)')
+            return 1
     # AD-HOC r10: claimed_by swapped to someone-else in a later commit
     # sealed; claim identity is bound to the claim commit that
     # introduces claimed_head, where claimed_by/claimed_at were written
@@ -1488,6 +1500,12 @@ def selftest():
         return subprocess.run(['git', '-C', repo, '-c', 'user.email=t@t', '-c', 'user.name=t'] + list(args),
                               capture_output=True, text=True)
     git('init', '-q')
+    # TLDR-1232: head1/head2 are hours old at claim time (real timing),
+    # so the stale-ancestor plant below has intervening commits that
+    # predate claimed_at, as a real stale claim would.
+    from datetime import datetime, timezone, timedelta
+    _old = (datetime.now(timezone.utc) - timedelta(hours=2)).isoformat()
+    os.environ['GIT_AUTHOR_DATE'] = os.environ['GIT_COMMITTER_DATE'] = _old
     live = os.path.join(repo, 'unit.json')
     open(live, 'w').write('{"unit": {"beats": [{"visual": {"asset": "old1"}}]}}\n')
     git('add', '-A'); git('commit', '-qm', 'one')
@@ -1512,6 +1530,7 @@ def selftest():
     open(live, 'w').write('{"unit": {"beats": [{"visual": {"asset": "new1"}}]}}\n')
     git('add', '-A'); git('commit', '-qm', 'two')
     head2 = git('rev-parse', 'HEAD').stdout.strip()
+    del os.environ['GIT_AUTHOR_DATE']; del os.environ['GIT_COMMITTER_DATE']
     srcjobfile(head2)
     assert cmd_before_at_sha(before, pin, live, head2, srcjob) == 1; ok += 1  # planted: before not the file at that sha
     assert cmd_before_at_sha(before, pin, live, head1, srcjob) == 1; ok += 1  # planted (r9): before at old sha, source pins newer sha, refused

@@ -1,3 +1,6 @@
+# PIPELINE — testing / graduated / next (generated 2026-12-16T17:40:36Z by core/jobs/pipeline.py; do not hand-edit)
+
+Instances 375: BLOCKED 1, CLAIMABLE 4, CLAIMED 1, DONE 337, HELD 8, INVALIDATED 13, REJECTED 6, SUBMITTED 5. Claimable now 4 (noema/test 3, ravi/production 1); awaiting cross-review 5.
 # PIPELINE — testing / graduated / next (generated 2026-12-16T17:38:12Z by core/jobs/pipeline.py; do not hand-edit)
 
 Instances 374: BLOCKED 1, CLAIMABLE 6, CLAIMED 1, DONE 337, HELD 8, INVALIDATED 13, REJECTED 6, SUBMITTED 2. Claimable now 6 (noema/test 6); awaiting cross-review 2.
@@ -7,6 +10,11 @@ MINT-AHEAD OK (every non-TLDR testing type has >=2 open test instances)
 
 ## TESTING (in star rounds, not graduated)
 
+- ASSET-PLAN v19 stars 0/5 | CLAIMABLE 2, CLAIMED 1, SUBMITTED 1
+  - ASSET-PLAN-U3-noema-R1 CLAIMABLE
+  - ASSET-PLAN-U3-ravi-R1 SUBMITTED
+  - ASSET-PLAN-U4-noema-R2 CLAIMABLE
+  - ASSET-PLAN-U4-ravi-R2 CLAIMED
 - ASSET-PLAN v19 stars 0/5 | BLOCKED 1, CLAIMABLE 2, SUBMITTED 1
   - ASSET-PLAN-U3-noema-R1 CLAIMABLE
   - ASSET-PLAN-U3-ravi-R1 SUBMITTED
@@ -15,6 +23,10 @@ MINT-AHEAD OK (every non-TLDR testing type has >=2 open test instances)
 - OPS-LANE-TLDR v11 stars 0/5 | no instances
 - PDF-ASSEMBLE v11 stars 4/5 | CLAIMABLE 1, CLAIMED 1, DONE 8
   - PDF-ASSEMBLE-U8-noema-R5 CLAIMABLE
+  - PDF-ASSEMBLE-U8-ravi-R5 SUBMITTED
+- PDF-LEGIBILITY v9 stars 0/5 | BLOCKED 1, DONE 1, SUBMITTED 2
+  - PDF-LEGIBILITY-U9-noema-R2 SUBMITTED
+  - PDF-LEGIBILITY-U9-ravi-R2 SUBMITTED
   - PDF-ASSEMBLE-U8-ravi-R5 CLAIMED
 - PDF-LEGIBILITY v9 stars 0/5 | CLAIMABLE 3, DONE 2, SUBMITTED 1
   - PDF-LEGIBILITY-U10-noema-R1 CLAIMABLE
@@ -25,8 +37,10 @@ MINT-AHEAD OK (every non-TLDR testing type has >=2 open test instances)
 ## GRADUATED (production instances minted for this video)
 
 - PDF-PANEL-IMAGE v8 stars 5/5 | DONE 113, REJECTED 2
-- PDF-SEG-CONTEXT v12 stars 5/5 | DONE 44, INVALIDATED 2
-- PDF-SEG-DRAFT v15 stars 5/5 post-star versions [15] | DONE 45, INVALIDATED 1
+- PDF-SEG-CONTEXT v12 stars 5/5 | DONE 45, INVALIDATED 2, SUBMITTED 1
+  - PDF-SEG-CONTEXT-U7S3-ravi-PROD SUBMITTED
+- PDF-SEG-DRAFT v15 stars 5/5 post-star versions [15] | CLAIMABLE 1, DONE 45, INVALIDATED 1
+  - PDF-SEG-DRAFT-U7S2-ravi-PROD CLAIMABLE
 - PDF-SEG-IMAGE v11 stars 5/5 | DONE 42, INVALIDATED 3
 - PDF-SEGMENT v16 stars 5/5 | DONE 8, REJECTED 3
 

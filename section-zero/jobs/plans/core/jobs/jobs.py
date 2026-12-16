@@ -285,6 +285,18 @@ def resolve_placeholders(tid, fm, resolve, fill=None):
     fm.pop("resolve", None)
 
 # ---------- mint ----------
+def declared_fill_keys(raw):
+    """tldr1232 (D28 coverage run): type files annotate fills, e.g. "scope (scope.unit canonical unit-NN…)"
+    and an unquoted annotation containing commas splits into prose fragments in flow YAML
+    (PDF-SEG-CONTEXT: "mint refuses it queueR159; …", "lane sync provisions the cited repo)").
+    The r-1025 gate then demanded those fragments as fields and refused EVERY CONTEXT mint.
+    Field name = the leading identifier; a fragment with prose before any "(" is not a field."""
+    out = []
+    for k in raw:
+        m = re.match(r"^\s*([A-Za-z_][A-Za-z0-9_]*)\s*(\(.*)?$", str(k))
+        if m and m.group(1) not in out: out.append(m.group(1))
+    return out
+
 def mint(tid, fill):
     tfm, body = read(type_path(tid))
     for k in ("objective", "source", "target_files"):
@@ -295,7 +307,7 @@ def mint(tid, fill):
     # declared field must arrive top-level, non-null, non-empty-string
     # ([] stays legal: target_paths). run_kind mints must name side, else
     # picker fail-closed makes them pickable by neither team.
-    declared = tfm.get("instance_fill") or []
+    declared = declared_fill_keys(tfm.get("instance_fill") or [])
     missing = [k for k in declared if k not in fill or fill[k] is None or (isinstance(fill[k], str) and not fill[k].strip())]
     if missing:
         raise SystemExit(f"mint {tid}: declared instance_fill missing/null/empty {missing} — refill from producer instances, never mint unsealable (r-1025)")
@@ -759,7 +771,7 @@ def reactivate(iid, change):
     if fm.get("killed_count", 0) >= 2 and fm.get("lifecycle") == "KILLED":
         move(fm, "ESCALATED", "killed twice"); write(p, fm, body); raise SystemExit(f"{iid} killed twice -> ESCALATED: diagnose type vs input")
     fm.setdefault("attempt_history", []).append({"id": iid, "by": fm.get("claimed_by"), "at": iso(now()), "verdict": "killed/reactivated", "cause": change})
-    for k in ("claimed_by", "claimed_at", "kill_at", "skill_path", "skill_sha"): fm.pop(k, None)
+    for k in ("claimed_by", "claimed_at", "claimed_head", "kill_at", "skill_path", "skill_sha"): fm.pop(k, None)  # TLDR-1232: stale claimed_head would duplicate/refuse next claim
     fm["attempts"] = fm.get("attempts", 0) + 1; fm.setdefault("changes", []).append(change)
     move(fm, "CLAIMABLE", f"attempt {fm['attempts']}: {change}", via_reactivate=True)
     # MAIN-0440: a reactivated job whose inputs are not ready goes back to HELD on them (readiness
@@ -828,6 +840,8 @@ def selftest():
     ok += expect_fail(mint, "T-DECL", dict(_decl, instance_id="DECLNULL", panel_ids=None, lead_inbox="inbox_noema"))  # null refused
     ok += expect_fail(mint, "T-DECL", dict(_decl, instance_id="DECLEMPTY", panel_ids='["P1"]', lead_inbox=""))  # empty refused
     ok += expect_fail(mint, "T-DECL", dict(_decl, instance_id="DECLNOSIDE", panel_ids='["P1"]', lead_inbox="inbox_noema", run_kind="production"))  # run_kind w/o side refused
+    assert declared_fill_keys(["objective", "scope (scope.unit canonical unit-NN, e.g. unit-06)", "git_root (fill '.' NEVER absolute", "mint refuses it queueR159; x", "lane sync provisions the cited repo)", "lead_inbox"]) == ["objective", "scope", "git_root", "lead_inbox"]; ok += 1  # tldr1232 annotated/split fills normalised
+    assert declared_fill_keys(["panel_ids", "panel_ids (dup)"]) == ["panel_ids"]; ok += 1
     assert mint("T-DECL", dict(_decl, instance_id="DECLOK", panel_ids='["P1"]', lead_inbox="inbox_noema", run_kind="production", side="noema")) == "DECLOK"; ok += 1  # complete fill mints
     import hashlib as _hpin2
     _pinj = '{"unit": 10, "score": 75.8}'; _pins = _hpin2.sha256(_pinj.encode()).hexdigest()
@@ -936,12 +950,12 @@ def selftest():
     mint("T-FILL", {"instance_id": "BLK1", "objective": "b", "source": [{"path": os.path.join(d, "src", "t.md"), "sha": "stale-pin"}],
                     "target_files": ["blk.json"], "target_paths": ["/x"], "scope": {"unit": "ublk"}})
     _p, _fm, _b = inst_path("BLK1"), *read(inst_path("BLK1"))
-    _fm["lifecycle"] = "BLOCKED"; _fm["held_on"] = "prompt fix landed upstream, awaiting reactivate"; write(_p, _fm, _b)
+    _fm["lifecycle"] = "BLOCKED"; _fm["held_on"] = "prompt fix landed upstream, awaiting reactivate"; _fm["claimed_head"] = "a" * 40; write(_p, _fm, _b)
     ok += expect_fail(reactivate, "BLK1", "")                                                # empty change refused
     reactivate("BLK1", "upstream prompt fixed single-frame")
     _blk = read(inst_path("BLK1"))[0]
     import hashlib as _h2
-    assert _blk["lifecycle"] == "CLAIMABLE" and _blk["held_on"] == "" and \
+    assert _blk["lifecycle"] == "CLAIMABLE" and _blk["held_on"] == "" and "claimed_head" not in _blk and \
         _blk["source"][0]["sha"] == _h2.sha1(b"blob 1\0x").hexdigest() and len(_blk["source"][0]["sha"]) == 40; ok += 1  # queueR229 git-blob pin
     ok += expect_fail(reactivate, "BLK1", "again with a change")                             # CLAIMABLE not reactivatable
     e1 = mint("T-FILL", {"instance_id": "E1", "objective": "e", "source": [{"path": os.path.join(d, "src", "t.md")}], "target_files": ["w.json"], "target_paths": ["/x"], "scope": {"unit": "u3"}})

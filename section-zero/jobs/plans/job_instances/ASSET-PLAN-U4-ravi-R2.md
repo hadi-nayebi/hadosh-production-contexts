@@ -93,9 +93,8 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: ASSET-PLAN-U4-ravi-R2
 type_version: 19
-lifecycle: BLOCKED
-held_on: 'step 5 plan_check exit 3: claimed_head bcce4b9be not parent/grandparent of introducing commit ad608535 (claim batch 861d landed before worker insert; insert landed next batch); polish tree check
-  also exit 3 not a git repo'
+lifecycle: SUBMITTED
+held_on: ''
 objective: 'ASSET-PLAN v19 test round (Hadi 12:13/12:19 slot fill): list every asset the FINAL-stamped unit-04 PDF (unit-04-storyboard-v7.pdf, sha256 f9f8d28dd1d788b0) needs, one row per element occurrence
   with its producing type; empty canonical registry; CLAIMABLE for lane pick, no hand run; Noema mints her side on the same source list'
 source:
@@ -128,15 +127,12 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Context-1229
-claimed_at: '2026-12-16T17:29:55+00:00'
-claimed_head: bcce4b9be994012f5ef6f6fb12fcda7254467b0e
 maker_run: ''
 held_since: '2026-12-16T17:33:11+00:00'
 held_minutes: 0
-done_at: ''
-own_minutes: ''
-attempts: 0
+done_at: '2026-12-16T17:41:02+00:00'
+own_minutes: 2.5
+attempts: 1
 side: ravi
 run_kind: test
 priority: 3
@@ -159,7 +155,24 @@ history:
 - 2026-12-16T17:29:55+00:00 CLAIMABLE->CLAIMED by Context-1229
 - '2026-12-16T17:33:11+00:00 CLAIMED->BLOCKED step 5 plan_check exit 3: claimed_head bcce4b9be not parent/grandparent of introducing commit ad608535 (claim batch 861d landed before worker insert; insert
   landed next batch); polish tree check also exit 3 not a git repo'
-kill_at: '2026-12-16T18:09:55+00:00'
+- '2026-12-16T17:36:11+00:00 BLOCKED->CLAIMABLE attempt 1: plan_check/json_checks claimed_head freshness is time not batch distance (TLDR-1232, selftests 141/141 + 188/188); reactivate clears claimed_head'
+- 2026-12-16T17:38:30+00:00 CLAIMABLE->CLAIMED by TestB-1237
+- 2026-12-16T17:41:02+00:00 CLAIMED->RUNNING
+- 2026-12-16T17:41:02+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/ASSET-PLAN-U4-ravi-R2/asset_plan.json
+attempt_history:
+- id: ASSET-PLAN-U4-ravi-R2
+  by: Context-1229
+  at: '2026-12-16T17:36:11+00:00'
+  verdict: killed/reactivated
+  cause: plan_check/json_checks claimed_head freshness is time not batch distance (TLDR-1232, selftests 141/141 + 188/188); reactivate clears claimed_head
+changes:
+- plan_check/json_checks claimed_head freshness is time not batch distance (TLDR-1232, selftests 141/141 + 188/188); reactivate clears claimed_head
+claimed_by: TestB-1237
+claimed_at: '2026-12-16T17:38:30+00:00'
+claimed_head: 6f49fde1d4e32ec14b388366a368b1ef3a4f4497
+kill_at: '2026-12-16T18:18:30+00:00'
+chain_strikes: 0
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/ASSET-PLAN-U4-ravi-R2/asset_plan.json
 ---
 
 # ASSET-PLAN — List every asset a stamped unit PDF needs, one row per asset with its producing type

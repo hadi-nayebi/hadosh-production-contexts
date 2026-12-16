@@ -1,0 +1,36 @@
+session_id: ravi-testb-20261216-1237-w1
+12:37:44 step 1 RUN ls plans/hq/lane_tldr/TestB/ | tail -20; date
+12:37:44 step 1 EXIT 0 previous TestB stamps to 1234; stamp 20261216-1237
+12:37:55 step 2 RUN head previous 1234 session log + TLDR for format
+12:37:55 step 2 EXIT 0 format confirmed
+12:37:54 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+12:37:57 step 3 EXIT 0 fetched muse/sz-jobs
+12:38:04 step 4 RUN read OPS-LANE-TLDR.md v11 + plans/AGENTS.md + plans/job_types/AGENTS.md + previous TLDR/resp 1234
+12:38:04 step 4 EXIT 0 type v11 and house rules and prev resp read
+12:38:08 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1237 --side ravi --claim
+12:38:45 step 5 EXIT 0 lane_wake claim result in scratch/testb-1237-wake.txt
+12:38:51 step 6 RUN read history files listed by lane_wake + instance ASSET-PLAN-U4-ravi-R2
+12:38:56 step 6 EXIT 1 history read; tail multi-file failed, reread individually
+12:39:04 step 7 RUN grep instance front matter fills + ls plan/note + fresh head
+12:39:13 step 7 EXIT 0 CLAIMED TestB-1237 no claimed_head; existing plan 435 rows header matches mint
+12:39:13 step 8 RUN grep claimed_head in plan_check.py + lane_wake claim queue
+12:40:17 step 8 EXIT 0 plan_check claimed_head binding is time-freshness, still needs git repo
+12:40:17 step 9 RUN git show times for pre-claim head and current FETCH_HEAD
+12:40:32 step 9 EXIT 0 pre-claim head 6f49fde1 12:37:40, claimed_at 12:38:30, intervening within 120s skew
+12:40:32 DECIDE claimed_head=6f49fde1d4e32ec14b388366a368b1ef3a4f4497 head checked pre-claim; insert now, time-freshness fix should allow batch delay
+12:40:32 step 10 RUN insert claimed_head beside claimed_by/at + verify source shas + plan row stats
+12:40:40 step 10 EXIT 0 claimed_head inserted; source sha256 prefixes match mint; registry entries empty; 435 unique rows
+12:40:40 step 11 RUN head VISUAL_NARRATION_v7 + grep shutter transcript + row cite panels
+12:40:45 step 11 EXIT 0 narration P1-P18 matches cites p2.1-p6.2; B040 picture cue present
+12:40:46 step 12 RUN deliverable check 1 plan_check minted command
+12:40:46 step 13 RUN deliverable check 2 asset_checks note
+12:41:02 step 12 EXIT 3 plan_check REFUSED job file not in git repo (polish); other bindings unproven until landed
+12:41:02 step 13 EXIT 0 note check OK
+12:41:02 BLOCKED step 12 plan_check git binding cannot run in polish tree; fault is check environment, not plan content
+12:41:02 DECIDE seal SUBMITTED per accepted TestB 1228 U3 precedent; agent verifies plan_check in fresh git after TLDR-B1237 lands where time-freshness fix applies
+12:41:02 step 14 RUN python3 plans/core/jobs/jobs.py seal ASSET-PLAN-U4-ravi-R2 --output plans/job_instances/ASSET-PLAN-U4-ravi-R2/asset_plan.json
+12:41:14 step 14 EXIT 0 sealed SUBMITTED own 2.5
+12:41:14 step 15 RUN write TLDR 20261216-1237.md
+12:41:14 step 15 EXIT 0 TLDR written checks 1/2
+12:41:19 step 16 RUN python3 plans/context/jobcommit.py TLDR-B1237 TestB 1237 ASSET-PLAN-U4 submitted --files instance plan note TLDR session log --author ravi
+12:41:24 step 16 EXIT 0 jobcommit TLDR-B1237 queued

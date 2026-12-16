@@ -167,11 +167,30 @@ def plan(seg_id, insts, minted_ready):
                             "unit": unit, "segment": S, "brief_dir": bd, "max_balloons": max_b,
                             "max_panels": len(pids), "lead_inbox": "inbox_ravi"},
             }
+            fill.update(fill["resolve"])   # r-1025: every declared instance_fill field must arrive top-level too (tldr1232)
             if len(pids) > 4:
                 notes.append(f"flag  {did}: {len(pids)} panels in one instance (U9 max was 4) — whole segment kept, size bucket risk")
             todo.append(("PDF-SEG-DRAFT", fill))
         prev_ctx = cid
     return todo, notes
+
+def chain_sources(insts):
+    """tldr1232 (D28 coverage): a unit whose production PDF-SEGMENT never reached DONE (Unit 7: PROD,
+    -R, -R-R all REJECTED) is built on the DONE ravi test segmentation its live CONTEXT chain already
+    cites (U7-ravi-R4). --scan skipped it, so U7 S2-S4 sat unminted. Add that source, ravi side only,
+    and only for units with no DONE production PDF-SEGMENT on either side."""
+    prod_units = {(fm.get("scope") or {}).get("unit") for fm in insts.values() if fm.get("type_id") == "PDF-SEGMENT"
+                  and fm.get("run_kind") == "production" and fm.get("lifecycle") in DONE}
+    out = []
+    for i, fm in sorted(insts.items()):
+        u = (fm.get("scope") or {}).get("unit")
+        if fm.get("type_id") != "PDF-SEGMENT" or fm.get("side") != "ravi" or fm.get("lifecycle") not in DONE or u in prod_units:
+            continue
+        src = f"plans/job_instances/{i}/segments.json"
+        if any(c.get("type_id") == "PDF-SEG-CONTEXT" and c.get("lifecycle") not in DEAD
+               and any(isinstance(s, dict) and s.get("path") == src for s in c.get("source") or []) for c in insts.values()):
+            out.append(i)
+    return out
 
 def main():
     if "--selftest" in sys.argv: return selftest()
@@ -183,6 +202,7 @@ def main():
         a += sorted(i for i, fm in insts.items() if fm.get("type_id") == "PDF-SEGMENT"
                     and fm.get("run_kind") == "production" and fm.get("lifecycle") in DONE and i not in a
                     and fm.get("side") == "ravi")   # r-975: each side mints only its own side's follow-ons
+        a += [i for i in chain_sources(insts) if i not in a]
     if not a: print(__doc__ if "--scan" not in sys.argv else "scan: no DONE PDF-SEGMENT production instance yet"); sys.exit(0 if "--scan" in sys.argv else 2)
     for sid in a:
         todo, notes = plan(sid, insts, minted_ready)
@@ -246,11 +266,18 @@ def selftest():
             ins[i] = fm(i, t, "CLAIMABLE", scope={"unit": "unit-77", "segment": s}, source=[{"path": src}])
         todo, _ = plan("SEG-A", ins, set())
         assert todo == [], todo; ok += 1
+        # 7 tldr1232: a DONE ravi test segmentation cited by a live CONTEXT, unit with no DONE production SEGMENT -> scanned
+        cs = {"SEG-A": fm("SEG-A", "PDF-SEGMENT", "DONE", side="ravi", scope={"unit": "unit-77"}),
+              "C1": fm("C1", "PDF-SEG-CONTEXT", "DONE", source=[{"path": src}]),
+              "SEG-P": fm("SEG-P", "PDF-SEGMENT", "REJECTED", side="ravi", run_kind="production", scope={"unit": "unit-77"})}
+        assert chain_sources(cs) == ["SEG-A"]; ok += 1
+        cs["SEG-P"]["lifecycle"] = "DONE"            # a DONE production SEGMENT exists -> test source not added
+        assert chain_sources(cs) == []; ok += 1
         # 6 dry-run default writes nothing
         assert not os.path.exists(FILLS); ok += 1
     finally:
         ROOT, PL, INST, FILLS = keep; shutil.rmtree(d, ignore_errors=True)
-    print(f"selftest PASS {ok}/6")
+    print(f"selftest PASS {ok}/8")
 
 if __name__ == "__main__":
     main()

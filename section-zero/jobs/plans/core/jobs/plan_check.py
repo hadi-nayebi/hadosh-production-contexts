@@ -410,12 +410,18 @@ def selftest():
       "fake twelve-hex transcript_sha refused (r8)")
     # r9/r10: claimed_head bound to claim commit; front matter only
     subprocess.run(["git", "-C", d, "init", "-q"], capture_output=True)
-    def commit(msg):
+    def commit(msg, when=None):
+        env = dict(os.environ)
+        if when:
+            env["GIT_AUTHOR_DATE"] = env["GIT_COMMITTER_DATE"] = when
         subprocess.run(["git", "-C", d, "-c", "user.email=t@t", "-c", "user.name=t",
-                        "commit", "-q", "--allow-empty", "-m", msg], capture_output=True)
+                        "commit", "-q", "--allow-empty", "-m", msg],
+                       capture_output=True, env=env)
         return subprocess.run(["git", "-C", d, "rev-parse", "HEAD"],
                               capture_output=True, text=True).stdout.strip()
-    root = commit("root"); commit("mid1"); head = commit("head")
+    _old = (datetime.datetime.now(datetime.timezone.utc)
+            - datetime.timedelta(hours=2)).isoformat()
+    root = commit("root", _old); commit("mid1", _old); head = commit("head", _old)
     job = os.path.join(d, "job.md")
     def write_job(head_sha, by='"w"', at=None, body=""):
         # r12: claimed_at must not predate the claimed_head commit, so the
@@ -450,6 +456,15 @@ def selftest():
     write_job(root); commit_job("stale claim")
     t(claimed_head_error(job, root) is not None,
       "stale root ancestor claimed_head refused (r10)")
+    # TLDR-1232 honest batch plant: claimed_head fresh at claimed_at,
+    # three unrelated batch commits land before the claim commit --
+    # great-grandparent distance must pass (ASSET-PLAN-U4-ravi-R2).
+    hb2 = commit("batch head")
+    write_job(hb2)
+    commit("batch1"); commit("batch2"); commit("batch3")
+    commit_job("batch claim")
+    t(claimed_head_error(job, hb2) is None,
+      "batch-delayed honest claimed_head accepted (TLDR-1232)")
     # body-line claimed_head (front matter has none)
     open(job, "w").write(f'---\nclaimed_by: "w"\nclaimed_at: "{_now}"\n---\nclaimed_head: "{head}"\n')
     t(claimed_head_error(job, head) is not None,
@@ -711,8 +726,8 @@ def selftest():
            "reuse": "a1", "sticker": True}]),
     ]:
         t(check(dict(base, assets=rows), reg, catalog_ids(d)) is not None, label)
-    print(f"plan_check selftest {ok}/140")
-    return 0 if ok == 140 else 3
+    print(f"plan_check selftest {ok}/141")
+    return 0 if ok == 141 else 3
 
 
 def note_rows(path, n):
@@ -825,7 +840,7 @@ def resolve_claimed_head(path, value):
     """MAIN-1219 (ASSET-PLAN v19): the claim head is unknown at mint, so a
     minted check passes the literal `job`; the single front-matter
     claimed_head is then read from the job file and must still pass every
-    claimed_head_error binding (40-hex, parent/grandparent of the claim
+    claimed_head_error binding (40-hex, fresh-at-claim ancestor of the claim
     commit). Any other value is returned unchanged."""
     if value != "job":
         return value
@@ -835,8 +850,9 @@ def resolve_claimed_head(path, value):
 
 def claimed_head_error(path, expect):
     """None iff front-matter claimed_head == expect, claimed_by/at are
-    non-blank, expect is a real ancestor commit AND parent/grandparent of
-    the first commit introducing that claimed_head line (r10: stale root
+    non-blank, expect is a real ancestor of the first commit introducing
+    that claimed_head line with no intervening commit predating
+    claimed_at (r10/TLDR-1232: stale root
     ancestor, body-line claimed_head and quoted-space claim fields all
     passed r9; same claim-commit binding as json_checks claimed-head)."""
     if not re.fullmatch(r"[0-9a-f]{40}", str(expect)):
@@ -909,18 +925,32 @@ def claimed_head_error(path, expect):
         if cfm.get(k) != fm.get(k):
             return (f"{k} {fm.get(k)!r} != claim-commit value {cfm.get(k)!r} "
                     "(claim fields rewritten after the claim commit)")
-    parents = subprocess.run(["git", "-C", root, "rev-list", "--parents",
-                              "-n", "1", claim_commit],
-                             capture_output=True, text=True).stdout.split()[1:]
-    bound = set(parents)
-    for parent in parents:
-        bound.update(subprocess.run(
-            ["git", "-C", root, "rev-list", "--parents", "-n", "1", parent],
-            capture_output=True, text=True).stdout.split()[1:])
-    if expect not in bound:
-        return (f"claimed_head {expect} is not the parent/grandparent of the "
-                f"claim commit {claim_commit[:12]} (stale ancestor, not the "
-                "fresh head checked at claim)")
+    # TLDR-1232 run evidence (ASSET-PLAN-U4-ravi-R2 BLOCKED): the old
+    # parent/grandparent distance rule is arbitrary under the batch
+    # pusher -- unrelated lanes' commits land between claimed_head and
+    # the claim commit, so an honest claim refused. Freshness is time,
+    # not distance: claimed_head must be an ancestor of the claim
+    # commit and no intervening commit may predate claimed_at (120 s
+    # fetch-to-claim skew, same as the head-time check above); a stale
+    # ancestor has intervening commits from before the claim.
+    if subprocess.run(["git", "-C", root, "merge-base", "--is-ancestor",
+                       expect, claim_commit], capture_output=True).returncode:
+        return (f"claimed_head {expect} is not an ancestor of the claim "
+                f"commit {claim_commit[:12]} (not the head checked at claim)")
+    between = subprocess.run(
+        ["git", "-C", root, "rev-list", "--format=%cI",
+         f"{expect}..{claim_commit}"], capture_output=True, text=True).stdout
+    times = [ln for ln in between.splitlines() if not ln.startswith("commit ")]
+    # first time is the claim commit itself (batch delay is not staleness)
+    for tline in times[1:]:
+        try:
+            t = datetime.datetime.fromisoformat(tline.replace("Z", "+00:00"))
+        except ValueError:
+            return f"cannot read intervening commit time {tline!r}"
+        if t < claimed_at - datetime.timedelta(seconds=120):
+            return (f"claimed_head {expect} was already superseded before "
+                    f"claimed_at {fm['claimed_at']} (intervening commit "
+                    f"{tline}; stale ancestor, not the fresh head at claim)")
     return None
 
 

@@ -1,0 +1,554 @@
+{
+ "generated": "2026-12-16T17:40:20Z",
+ "since": "2026-12-16T00:00:00+00:00",
+ "source": "core/jobs/lessons.py",
+ "S5_lessons": {
+  "findings": 647,
+  "lessons": 368,
+  "action": 47,
+  "action_items": [
+   {
+    "type": "OPS-LANE-TLDR",
+    "layer": "mint",
+    "count": 16,
+    "first": "2026-12-16T15:58:00+00:00",
+    "last": "2026-12-16T17:31:00+00:00",
+    "example": "F1 step 1 lane_wake exit 3 NONE claimable for TestB ravi side, review-instead list named above not claimed by worker [L:mint]",
+    "key": "OPS-LANE-TLDR|mint|step lane wake exit none claimable testb ravi"
+   },
+   {
+    "type": "PDF-SEG-CONTEXT",
+    "layer": "check",
+    "count": 13,
+    "first": "2026-12-16T09:50:00+00:00",
+    "last": "2026-12-16T10:49:00+00:00",
+    "example": "F1 commit line queued TLDR-P0450 required by this lane body fails OPS-LANE-TLDR v10 deliverable-1 regex (allows TLDR-<HHMM>, not TLDR-P<HHMM>), repeat [L:check]",
+    "key": "PDF-SEG-CONTEXT|check|commit line queued tldr required lane body fails"
+   },
+   {
+    "type": "PDF-SEG-CONTEXT",
+    "layer": "fm",
+    "count": 13,
+    "first": "2026-12-16T09:50:00+00:00",
+    "last": "2026-12-16T10:49:00+00:00",
+    "example": "F3 submit record still names lead inbox plans/hq/inbox_ravi/ instead of <instance_id>.files/submit.md, written exactly there as check requires [L:fm]",
+    "key": "PDF-SEG-CONTEXT|fm|submit record names lead inbox instead written exactly"
+   },
+   {
+    "type": "PDF-SEG-CONTEXT",
+    "layer": "cron",
+    "count": 13,
+    "first": "2026-12-16T09:52:00+00:00",
+    "last": "2026-12-16T10:41:00+00:00",
+    "example": "F2 step 1 cron-mandated jobcommit id TLDR-B0452 still fails the OPS-LANE-TLDR v10 commit regex, so this wake queues TLDR-0452b [L:cron]",
+    "key": "PDF-SEG-CONTEXT|cron|step cron mandated jobcommit tldr fails ops lane"
+   },
+   {
+    "type": "OPS-LANE-TLDR",
+    "layer": "mint",
+    "count": 11,
+    "first": "2026-12-16T11:41:00+00:00",
+    "last": "2026-12-16T15:32:00+00:00",
+    "example": "F1 Ravi-side production queue empty this wake while 3 noema-side CLAIMABLE remain \u2014 agent to judge mint fault / lane starvation [L:mint]",
+    "key": "OPS-LANE-TLDR|mint|ravi side production queue empty wake while noema"
+   },
+   {
+    "type": "OPS-LANE-TLDR",
+    "layer": "cron",
+    "count": 11,
+    "first": "2026-12-16T09:15:00+00:00",
+    "last": "2026-12-16T10:16:00+00:00",
+    "example": "F3 step 3 cron-mandated jobcommit id TLDR-B0415 still fails the OPS-LANE-TLDR v10 commit regex, so this wake queues TLDR-0415b [L:cron]",
+    "key": "OPS-LANE-TLDR|cron|step cron mandated jobcommit tldr fails ops lane"
+   },
+   {
+    "type": "OPS-LANE-TLDR",
+    "layer": "mint",
+    "count": 6,
+    "first": "2026-12-16T15:56:00+00:00",
+    "last": "2026-12-16T16:29:00+00:00",
+    "example": "F1 Ravi-side production queue empty this wake (0 CLAIMABLE, 203 DONE) while 18 noema-side CLAIMABLE production instances remain \u2014 agent to judge mint fault / lane starvation [L:mint]",
+    "key": "OPS-LANE-TLDR|mint|ravi side production queue empty wake claimable done"
+   },
+   {
+    "type": "OPS-LANE-RESPOND",
+    "layer": "respond",
+    "count": 5,
+    "first": "2026-12-16T08:56:00+00:00",
+    "last": "2026-12-16T09:11:00+00:00",
+    "example": "F2 [L:respond] step 1 previous TLDR 20261216-0353 had no paired -resp.md at this wake start (one wake old, so claim proceeded per OPS-LANE-TLDR v10)",
+    "key": "OPS-LANE-RESPOND|respond|step previous tldr had paired resp wake start"
+   },
+   {
+    "type": "OPS-LANE-RESPOND",
+    "layer": "respond",
+    "count": 5,
+    "first": "2026-12-16T14:07:00+00:00",
+    "last": "2026-12-16T14:25:00+00:00",
+    "example": "F1 step 1/claim previous TLDRs 0902 and 0904 have no -resp file locally or in fresh git e8736a211, gating this wake under do_not_pick_when while a candidate waits [L:respond]",
+    "key": "OPS-LANE-RESPOND|respond|step previous tldrs have resp file locally fresh"
+   },
+   {
+    "type": "OPS-LANE-TLDR",
+    "layer": "mint",
+    "count": 5,
+    "first": "2026-12-16T14:42:00+00:00",
+    "last": "2026-12-16T15:11:00+00:00",
+    "example": "F1 step 6/claim lane_wake exit 3 NONE claimable; queue holds 25 CLAIMABLE all noema-PROD and 0 ravi-PROD claimable while TestB (ravi) wakes on a 3-min cadence, so ravi-side mint-ahead is empty [L:mint]",
+    "key": "OPS-LANE-TLDR|mint|step lane wake exit none claimable queue holds"
+   },
+   {
+    "type": "PDF-SEG-CONTEXT",
+    "layer": "cron",
+    "count": 5,
+    "first": "2026-12-16T09:52:00+00:00",
+    "last": "2026-12-16T10:05:00+00:00",
+    "example": "F1 step 6 context deliverable check exit 1 as minted in this lane (cite root unprovisioned: --root . is not a git repo here, no SZ_GIT_ROOT), passes verbatim once SZ_GIT_ROOT points at the fetched repo mirror; lane provisioning should set i",
+    "key": "PDF-SEG-CONTEXT|cron|step context deliverable check exit minted lane cite"
+   },
+   {
+    "type": "PDF-SEG-CONTEXT",
+    "layer": "cron",
+    "count": 5,
+    "first": "2026-12-16T10:13:00+00:00",
+    "last": "2026-12-16T10:23:00+00:00",
+    "example": "F1 step 7 context deliverable check needs SZ_GIT_ROOT provisioned to the repo mirror in this lane (--root . is not a git repo here), passes verbatim once set; lane provisioning should set it so the minted check runs as written [L:cron]",
+    "key": "PDF-SEG-CONTEXT|cron|step context deliverable check needs git root provisioned"
+   },
+   {
+    "type": "OPS-LANE-TLDR",
+    "layer": "mint",
+    "count": 4,
+    "first": "2026-12-16T12:02:00+00:00",
+    "last": "2026-12-16T12:11:00+00:00",
+    "example": "F1 step 1 lane_wake exit 3 NONE claimable while 2 own BLOCKED await agent routing and 3 review-instead ids exist \u2014 mint-ahead/lane queue starved for Context/ravi [L:mint]",
+    "key": "OPS-LANE-TLDR|mint|step lane wake exit none claimable while own"
+   },
+   {
+    "type": "OPS-LANE-TLDR",
+    "layer": "mint",
+    "count": 4,
+    "first": "2026-12-16T17:23:00+00:00",
+    "last": "2026-12-16T17:32:00+00:00",
+    "example": "F1 production queue still empty (0 CLAIMABLE, counts unchanged since 1220) \u2014 agent to judge mint fault / lane starvation vs production complete for graduated types [L:mint]",
+    "key": "OPS-LANE-TLDR|mint|production queue empty claimable counts unchanged since agent"
+   },
+   {
+    "type": "PDF-PANEL-IMAGE",
+    "layer": "fm",
+    "count": 4,
+    "first": "2026-12-16T11:17:00+00:00",
+    "last": "2026-12-16T11:57:00+00:00",
+    "example": "F3 submit record still names lead inbox plans/hq/inbox_ravi/ instead of <instance_id>.files/submit.md, written exactly there as check requires, repeat [L:fm]",
+    "key": "PDF-PANEL-IMAGE|fm|submit record names lead inbox instead written exactly"
+   },
+   {
+    "type": "PDF-SEG-DRAFT",
+    "layer": "cron",
+    "count": 4,
+    "first": "2026-12-16T10:01:00+00:00",
+    "last": "2026-12-16T10:46:00+00:00",
+    "example": "F1 step 9 cron-mandated jobcommit id TLDR-B0501 still fails the OPS-LANE-TLDR v10 commit regex, so this wake queues TLDR-0501b [L:cron]",
+    "key": "PDF-SEG-DRAFT|cron|step cron mandated jobcommit tldr fails ops lane"
+   },
+   {
+    "type": "PDF-SEGMENT",
+    "layer": "cron",
+    "count": 4,
+    "first": "2026-12-16T09:01:00+00:00",
+    "last": "2026-12-16T09:31:00+00:00",
+    "example": "F1 step 11 cron-mandated jobcommit id TLDR-B0401 still fails OPS-LANE-TLDR v10 commit regex and jobcommit REPORT_ID (0355 F2, unfixed), so this wake queues TLDR-0401b [L:cron]",
+    "key": "PDF-SEGMENT|cron|step cron mandated jobcommit tldr fails ops lane"
+   },
+   {
+    "type": "OPS-LANE-TLDR",
+    "layer": "mint",
+    "count": 3,
+    "first": "2026-12-16T12:35:00+00:00",
+    "last": "2026-12-16T15:02:00+00:00",
+    "example": "F1 step3 lane_wake exit 3 NONE claimable while 6 CLAIMABLE exist all noema-side; ravi Context queue empty, mint-ahead/lane balance fault to route [L:mint]",
+    "key": "OPS-LANE-TLDR|mint|step lane wake exit none claimable while claimable"
+   },
+   {
+    "type": "OPS-LANE-TLDR",
+    "layer": "picker",
+    "count": 3,
+    "first": "2026-12-16T17:20:00+00:00",
+    "last": "2026-12-16T17:29:00+00:00",
+    "example": "F2 lane_wake suggested review-instead PDF-ASSEMBLE-U8-ravi-R5, a test SUBMITTED instance, to the production lane that never picks test instances \u2014 routing is agent's [L:picker]",
+    "key": "OPS-LANE-TLDR|picker|lane wake suggested review instead pdf assemble ravi"
+   },
+   {
+    "type": "PDF-ASSEMBLE",
+    "layer": "mint",
+    "count": 3,
+    "first": "2026-12-16T15:42:00+00:00",
+    "last": "2026-12-16T16:32:00+00:00",
+    "example": "F1 step 2 lane_wake WARN instance not on FETCH_HEAD (unlanded mint, half 1 no evidence) yet claim proceeded [L:mint]",
+    "key": "PDF-ASSEMBLE|mint|step lane wake warn instance fetch head unlanded"
+   },
+   {
+    "type": "PDF-PANEL-IMAGE",
+    "layer": "input",
+    "count": 3,
+    "first": "2026-12-16T12:49:00+00:00",
+    "last": "2026-12-16T13:40:00+00:00",
+    "example": "F1 step 2 prompt input: pinned prompt verbatim twice both collage-split (gen1 fbc9486e-0b94-4096-b870-cb49e18ad8ff bottom strip of 4 sub-panels plus right inset, gen2 573aee9e-d04e-4603-904e-7ddee4fb4f15 top panel plus 3 bottom sub-panels k",
+    "key": "PDF-PANEL-IMAGE|input|step prompt input pinned prompt verbatim twice both"
+   },
+   {
+    "type": "PDF-SEG-CONTEXT",
+    "layer": "cron",
+    "count": 3,
+    "first": "2026-12-16T05:20:00+00:00",
+    "last": "2026-12-16T07:20:00+00:00",
+    "example": "F2 [L:cron] step commit: cron body PART A step 3 still names jobcommit <instance_id>, contradicting the proven TLDR-<HHMM> route until the engine rowless allowlist lands",
+    "key": "PDF-SEG-CONTEXT|cron|step commit cron body part step names jobcommit"
+   },
+   {
+    "type": "PDF-SEG-CONTEXT",
+    "layer": "check",
+    "count": 3,
+    "first": "2026-12-16T09:26:00+00:00",
+    "last": "2026-12-16T09:53:00+00:00",
+    "example": "F4 [L:check] step 8 deliverable check --root . is not a git repo in polish tree, passed only with SZ_GIT_ROOT=repo mirror set",
+    "key": "PDF-SEG-CONTEXT|check|step deliverable check root git repo polish tree"
+   },
+   {
+    "type": "PDF-SEG-DRAFT",
+    "layer": "cron",
+    "count": 3,
+    "first": "2026-12-16T06:00:00+00:00",
+    "last": "2026-12-16T07:30:00+00:00",
+    "example": "F2 [L:cron] step commit: cron PART A step 3 names jobcommit <instance_id>, proven rowless refusal in prior wakes, so queued under TLDR-0100 instead of repeating the failed call",
+    "key": "PDF-SEG-DRAFT|cron|step commit cron part step names jobcommit instance"
+   },
+   {
+    "type": "PDF-SEG-IMAGE",
+    "layer": "mint",
+    "count": 3,
+    "first": "2026-12-16T16:52:00+00:00",
+    "last": "2026-12-16T17:02:00+00:00",
+    "example": "F2 step 3 lane_wake WARN fresh-git claim check instance not on FETCH_HEAD (unlanded mint or no mirror) [L:mint]",
+    "key": "PDF-SEG-IMAGE|mint|step lane wake warn fresh git claim check"
+   },
+   {
+    "type": "PDF-SEG-IMAGE",
+    "layer": "cron",
+    "count": 3,
+    "first": "2026-12-16T09:07:00+00:00",
+    "last": "2026-12-16T09:49:00+00:00",
+    "example": "F3 step 10 cron-mandated jobcommit id TLDR-B0407 still fails OPS-LANE-TLDR v10 commit regex (0401 F1, 0405 F2, unfixed), so this wake queues TLDR-0407b [L:cron]",
+    "key": "PDF-SEG-IMAGE|cron|step cron mandated jobcommit tldr fails ops lane"
+   },
+   {
+    "type": "PDF-SEG-IMAGE",
+    "layer": "history:blocked",
+    "count": 3,
+    "first": "2026-12-16T17:04:19+00:00",
+    "last": "2026-12-16T17:06:50+00:00",
+    "example": "lettering check cannot pass: transcript_sha minted 64-hex sha256 488d3f029de7db0a78ede58e71da295b69a67f91 but check compares git hash-object blob 488d3f029de7db0a78ede58e71da295b69a67f91; pages.json built, other 3 deliverables pass; fix min",
+    "key": "PDF-SEG-IMAGE|history:blocked|lettering check cannot pass transcript sha minted hex"
+   },
+   {
+    "type": "PDF-SEGMENT",
+    "layer": "fm",
+    "count": 3,
+    "first": "2026-12-16T09:29:00+00:00",
+    "last": "2026-12-16T09:35:00+00:00",
+    "example": "F3 [L:fm] step 5 deliverable submit record still names lead inbox plans/hq/inbox_ravi/... instead of <instance_id>.files/submit.md, written exactly there as check requires",
+    "key": "PDF-SEGMENT|fm|step deliverable submit record names lead inbox instead"
+   },
+   {
+    "type": "PDF-SEGMENT",
+    "layer": "check",
+    "count": 3,
+    "first": "2026-12-16T09:02:00+00:00",
+    "last": "2026-12-16T09:09:00+00:00",
+    "example": "F1 [L:check] step 9 OPS-LANE-TLDR v10 deliverable-1 check refuses this lane's queued TLDR-P0402 commit id (regex allows only TLDR-<HHMM>), repeat of 0359 F2, so checks 4/5: instance deliverables 3/3 and TLDR deliverable 2 pass, deliverable ",
+    "key": "PDF-SEGMENT|check|step ops lane tldr deliverable check refuses lane"
+   },
+   {
+    "type": "PDF-SEGMENT",
+    "layer": "input",
+    "count": 3,
+    "first": "2026-12-16T09:11:00+00:00",
+    "last": "2026-12-16T09:14:00+00:00",
+    "example": "F1 [L:input] step 4 pdf_segment_check.py exit 1: unit-12 TRANSCRIPT_LOCKED.md changelog bullets lines 32-35 (- B099.2 / - B100.1 / - B102 / - B102.1 objective-fix notes) refused as markdown beat-like lines, so deliverable check 1 cannot pas",
+    "key": "PDF-SEGMENT|input|step pdf segment check exit unit transcript locked"
+   },
+   {
+    "type": "PDF-SEGMENT",
+    "layer": "history:blocked",
+    "count": 3,
+    "first": "2026-12-16T09:13:14+00:00",
+    "last": "2026-12-16T09:16:24+00:00",
+    "example": "step 4 pdf_segment_check exit 1: unit-12 transcript changelog bullets lines 32-35 (- B099.2 etc) refused as beat-like lines; checker vs pinned transcript conflict, fix is lead-owned (checker scope or TX-AMEND), segments.json written 7 seg/1",
+    "key": "PDF-SEGMENT|history:blocked|step pdf segment check exit unit transcript changelog"
+   },
+   {
+    "type": "OPS-LANE-RESPOND",
+    "layer": "respond",
+    "count": 2,
+    "first": "2026-12-16T13:29:00+00:00",
+    "last": "2026-12-16T14:43:00+00:00",
+    "example": "F2 previous TLDR 20261216-0826 had no -resp file at this wake start [L:respond]",
+    "key": "OPS-LANE-RESPOND|respond|previous tldr had resp file wake start"
+   },
+   {
+    "type": "OPS-LANE-TLDR",
+    "layer": "mint",
+    "count": 2,
+    "first": "2026-12-16T16:41:00+00:00",
+    "last": "2026-12-16T16:44:00+00:00",
+    "example": "F1 step 3 lane_wake exit 3 NONE claimable, review-instead PDF-PANEL-IMAGE-U13S6P13-noema-PROD and PDF-PANEL-IMAGE-U13S6P14-noema-PROD [L:mint]",
+    "key": "OPS-LANE-TLDR|mint|step lane wake exit none claimable review instead"
+   },
+   {
+    "type": "OPS-LANE-TLDR",
+    "layer": "mint",
+    "count": 2,
+    "first": "2026-12-16T12:08:00+00:00",
+    "last": "2026-12-16T16:34:00+00:00",
+    "example": "F1 Ravi-side production queue empty second consecutive wake (0706, 0708) while 4 noema-side CLAIMABLE remain \u2014 agent to judge mint fault / lane starvation [L:mint]",
+    "key": "OPS-LANE-TLDR|mint|ravi side production queue empty second consecutive wake"
+   },
+   {
+    "type": "OPS-LANE-TLDR",
+    "layer": "mint",
+    "count": 2,
+    "first": "2026-12-16T15:44:00+00:00",
+    "last": "2026-12-16T15:47:00+00:00",
+    "example": "F1 Ravi-side production queue empty this wake (consecutive starved wakes incl. 1017, 1032, 1041, 1044) while 20 noema-side CLAIMABLE production instances remain \u2014 agent to judge mint fault / lane starvation [L:mint]",
+    "key": "OPS-LANE-TLDR|mint|ravi side production queue empty wake consecutive starved"
+   },
+   {
+    "type": "OPS-LANE-TLDR",
+    "layer": "picker",
+    "count": 2,
+    "first": "2026-12-16T17:32:00+00:00",
+    "last": "2026-12-16T17:35:00+00:00",
+    "example": "F2 lane_wake suggested review-instead ASSET-PLAN-U3-ravi-R1, PDF-ASSEMBLE-U8-ravi-R5 and PDF-LEGIBILITY-U9-ravi-R2, test instances, to the production lane \u2014 routing is agent's [L:picker]",
+    "key": "OPS-LANE-TLDR|picker|lane wake suggested review instead asset plan ravi"
+   },
+   {
+    "type": "OPS-LANE-TLDR",
+    "layer": "mint",
+    "count": 2,
+    "first": "2026-12-16T10:11:00+00:00",
+    "last": "2026-12-16T10:16:00+00:00",
+    "example": "F1 step 3 picker found no claimable instance for TestB this wake, leaving the lane idle while review-instead candidates exist [L:mint]",
+    "key": "OPS-LANE-TLDR|mint|step picker found claimable instance testb wake leaving"
+   },
+   {
+    "type": "OPS-LANE-TLDR",
+    "layer": "mint",
+    "count": 2,
+    "first": "2026-12-16T12:05:00+00:00",
+    "last": "2026-12-16T12:07:00+00:00",
+    "example": "F1 step 3 picker found no claimable instance for TestB this wake, lane idle while 3 own BLOCKED instances await agent routing and review-instead candidates exist [L:mint]",
+    "key": "OPS-LANE-TLDR|mint|step picker found claimable instance testb wake lane"
+   },
+   {
+    "type": "PDF-PANEL-IMAGE",
+    "layer": "fm",
+    "count": 2,
+    "first": "2026-12-16T06:50:00+00:00",
+    "last": "2026-12-16T07:40:00+00:00",
+    "example": "F2 [L:fm] step 6: deliverable submit record still names lead inbox path instead of <instance_id>.files/submit.md, written exactly there as check requires, migration at next bump",
+    "key": "PDF-PANEL-IMAGE|fm|step deliverable submit record names lead inbox path"
+   },
+   {
+    "type": "PDF-PANEL-IMAGE",
+    "layer": "input",
+    "count": 2,
+    "first": "2026-12-16T11:53:00+00:00",
+    "last": "2026-12-16T11:58:00+00:00",
+    "example": "F1 step 2 pinned prompt_file briefs/P6.prompt.txt bans speech balloons yet 2 verbatim generations both drew them (gen1 empty balloons, gen2 balloons with pseudo-text marks); language-cluster/comic-collage wording invites balloons, skill for",
+    "key": "PDF-PANEL-IMAGE|input|step pinned prompt file prompt txt bans speech"
+   },
+   {
+    "type": "PDF-PANEL-IMAGE",
+    "layer": "mint",
+    "count": 2,
+    "first": "2026-12-16T11:46:00+00:00",
+    "last": "2026-12-16T11:49:00+00:00",
+    "example": "F1 step 6 hq_note check exit 1: lead_inbox fill is ravi so minted deliverable path/check is plans/hq/ravi/PDF-PANEL-IMAGE-U8S2P3-ravi-PROD-submit.md, but target_files names plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U8S2P3-ravi-PROD-submit.md (cor",
+    "key": "PDF-PANEL-IMAGE|mint|step note check exit lead inbox fill ravi"
+   },
+   {
+    "type": "PDF-PANEL-IMAGE",
+    "layer": "history:blocked",
+    "count": 2,
+    "first": "2026-12-16T11:55:22+00:00",
+    "last": "2026-12-16T12:03:04+00:00",
+    "example": "step 2 prompt input: 2 verbatim generations both drew speech balloons despite prompt ban (gen1 empty balloons kept as evidence, gen2 pseudo-text); language-cluster/comic-collage wording invites balloons, upstream prompt fix needed, never qu",
+    "key": "PDF-PANEL-IMAGE|history:blocked|step prompt input verbatim generations both drew speech"
+   },
+   {
+    "type": "PDF-PANEL-IMAGE",
+    "layer": "history:blocked",
+    "count": 2,
+    "first": "2026-12-16T12:52:44+00:00",
+    "last": "2026-12-16T12:59:46+00:00",
+    "example": "step 2 prompt input: 2 verbatim generations both collage-split (gen1 bottom strip+right inset, gen2 top+3 bottom sub-panels kept evidence); skill collage-split seal BLOCKED route prompt upstream",
+    "key": "PDF-PANEL-IMAGE|history:blocked|step prompt input verbatim generations both collage split"
+   },
+   {
+    "type": "PDF-SEG-CONTEXT",
+    "layer": "history:escalated",
+    "count": 2,
+    "first": "2026-12-16T08:32:17+00:00",
+    "last": "2026-12-16T08:32:17+00:00",
+    "example": "producer held twice: PDF-SEG-CONTEXT-U9S3-ravi-PROD",
+    "key": "PDF-SEG-CONTEXT|history:escalated|producer held twice pdf seg context ravi prod"
+   },
+   {
+    "type": "PDF-SEG-IMAGE",
+    "layer": "mint",
+    "count": 2,
+    "first": "2026-12-16T17:02:00+00:00",
+    "last": "2026-12-16T17:05:00+00:00",
+    "example": "F1 step 8 lettering check cannot pass: transcript_sha minted as sha256 891091586b0b068682b802edec3de8a8dee53aabd6b800b49771fd1f278d3d3f but check compares git hash-object 488d3f029de7db0a78ede58e71da295b69a67f91 (siblings U13S1/S2/S3/S6 car",
+    "key": "PDF-SEG-IMAGE|mint|step lettering check cannot pass transcript sha minted"
+   },
+   {
+    "type": "PDF-SEGMENT",
+    "layer": "check",
+    "count": 2,
+    "first": "2026-12-16T09:11:00+00:00",
+    "last": "2026-12-16T09:14:00+00:00",
+    "example": "F2 [L:check] OPS-LANE-TLDR v10 deliverable-1 regex refuses queued TLDR-P0411 (allows only TLDR-<HHMM>), repeat of 0405/0409 F1; lane_wake also SKIPPED PDF-SEG-CONTEXT-U9S2-ravi-PROD (PDF-SEG-CONTEXT@v12 not graduated v10)",
+    "key": "PDF-SEGMENT|check|ops lane tldr deliverable regex refuses queued tldr"
+   },
+   {
+    "type": "PDF-SEGMENT",
+    "layer": "history:rejected",
+    "count": 2,
+    "first": "2026-12-16T09:22:00+00:00",
+    "last": "2026-12-16T09:22:00+00:00",
+    "example": "stale submit note segments 6 != real 7, check1 exit 1",
+    "key": "PDF-SEGMENT|history:rejected|stale submit note segments real check exit"
+   }
+  ]
+ },
+ "S4_rates": {
+  "PDF-SEGMENT": {
+   "runs": 26,
+   "redo": 14,
+   "kill": 0,
+   "redo_rate": 0.538,
+   "kill_rate": 0.0
+  },
+  "PDF-SEG-CONTEXT": {
+   "runs": 68,
+   "redo": 11,
+   "kill": 0,
+   "redo_rate": 0.162,
+   "kill_rate": 0.0
+  },
+  "PDF-SEG-DRAFT": {
+   "runs": 62,
+   "redo": 11,
+   "kill": 0,
+   "redo_rate": 0.177,
+   "kill_rate": 0.0
+  },
+  "PDF-PANEL-IMAGE": {
+   "runs": 138,
+   "redo": 23,
+   "kill": 1,
+   "redo_rate": 0.167,
+   "kill_rate": 0.007
+  },
+  "PDF-SEG-IMAGE": {
+   "runs": 58,
+   "redo": 13,
+   "kill": 0,
+   "redo_rate": 0.224,
+   "kill_rate": 0.0
+  },
+  "PDF-ASSEMBLE": {
+   "runs": 10,
+   "redo": 10,
+   "kill": 2,
+   "redo_rate": 1.0,
+   "kill_rate": 0.2
+  },
+  "PDF-LEGIBILITY": {
+   "runs": 4,
+   "redo": 4,
+   "kill": 0,
+   "redo_rate": 1.0,
+   "kill_rate": 0.0
+  },
+  "ASSET-PLAN": {
+   "runs": 4,
+   "redo": 4,
+   "kill": 0,
+   "redo_rate": 1.0,
+   "kill_rate": 0.0
+  }
+ },
+ "S3_coverage": {
+  "generated": "2026-12-16T17:40:14Z",
+  "summary": {
+   "PDF-SEGMENT": {
+    "owed": 9,
+    "minted": 9,
+    "done": 9,
+    "gaps": 0,
+    "dups": 1,
+    "prod_by_side": {
+     "ravi": 7,
+     "noema": 1
+    }
+   },
+   "PDF-SEG-CONTEXT": {
+    "owed": 50,
+    "minted": 49,
+    "done": 48,
+    "gaps": 1,
+    "dups": 0,
+    "prod_by_side": {
+     "ravi": 45,
+     "noema": 1
+    }
+   },
+   "PDF-SEG-DRAFT": {
+    "owed": 48,
+    "minted": 48,
+    "done": 47,
+    "gaps": 0,
+    "dups": 0,
+    "prod_by_side": {
+     "ravi": 46
+    }
+   },
+   "PDF-PANEL-IMAGE": {
+    "owed": 121,
+    "minted": 121,
+    "done": 121,
+    "gaps": 0,
+    "dups": 1,
+    "prod_by_side": {
+     "ravi": 80,
+     "noema": 33
+    }
+   },
+   "PDF-SEG-IMAGE": {
+    "owed": 47,
+    "minted": 47,
+    "done": 47,
+    "gaps": 0,
+    "dups": 0,
+    "prod_by_side": {
+     "ravi": 38,
+     "noema": 4
+    }
+   }
+  },
+  "gaps": 1,
+  "dups": 2
+ }
+}

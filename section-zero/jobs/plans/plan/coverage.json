@@ -1,0 +1,5369 @@
+{
+ "generated": "2026-12-16T17:40:14Z",
+ "summary": {
+  "PDF-SEGMENT": {
+   "owed": 9,
+   "minted": 9,
+   "done": 9,
+   "gaps": 0,
+   "dups": 1,
+   "prod_by_side": {
+    "ravi": 7,
+    "noema": 1
+   }
+  },
+  "PDF-SEG-CONTEXT": {
+   "owed": 50,
+   "minted": 49,
+   "done": 48,
+   "gaps": 1,
+   "dups": 0,
+   "prod_by_side": {
+    "ravi": 45,
+    "noema": 1
+   }
+  },
+  "PDF-SEG-DRAFT": {
+   "owed": 48,
+   "minted": 48,
+   "done": 47,
+   "gaps": 0,
+   "dups": 0,
+   "prod_by_side": {
+    "ravi": 46
+   }
+  },
+  "PDF-PANEL-IMAGE": {
+   "owed": 121,
+   "minted": 121,
+   "done": 121,
+   "gaps": 0,
+   "dups": 1,
+   "prod_by_side": {
+    "ravi": 80,
+    "noema": 33
+   }
+  },
+  "PDF-SEG-IMAGE": {
+   "owed": 47,
+   "minted": 47,
+   "done": 47,
+   "gaps": 0,
+   "dups": 0,
+   "prod_by_side": {
+    "ravi": 38,
+    "noema": 4
+   }
+  }
+ },
+ "rows": [
+  {
+   "type": "PDF-SEGMENT",
+   "unit": "unit-06",
+   "segment": "",
+   "panel": "",
+   "why": "unit",
+   "instances": [
+    {
+     "id": "PDF-SEGMENT-U6-ravi",
+     "side": "?",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEGMENT-U6-noema",
+     "side": "?",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEGMENT-U6-ravi-R2",
+     "side": "?",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEGMENT-U6-noema-R2",
+     "side": "?",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEGMENT-U6-ravi-R3",
+     "side": "?",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEGMENT-U6-noema-R3",
+     "side": "?",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEGMENT-U6-ravi-R4",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "HELD"
+    },
+    {
+     "id": "PDF-SEGMENT-U6-noema-R4",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "HELD"
+    },
+    {
+     "id": "PDF-SEGMENT-U6-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-06",
+   "segment": "S1",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U6-noema/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U6S1-noema",
+     "side": "?",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U6S1-ravi-r2",
+     "side": "?",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U6S1-ravi-R1",
+     "side": "?",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U6S1-noema-r2",
+     "side": "?",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U6S1-ravi-R2",
+     "side": "?",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U6S1-noema-round2",
+     "side": "?",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U6S1-ravi-R3",
+     "side": "?",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U6S1-noema-round3",
+     "side": "?",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U6S1-ravi-R4",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "HELD"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U6S1-noema-R4",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "HELD"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U6S1-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-06",
+   "segment": "S1",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U6S1-ravi",
+     "side": "?",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-DRAFT-U6S1-noema",
+     "side": "?",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-DRAFT-U6S1-ravi-R",
+     "side": "?",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-DRAFT-U6S1-ravi-R2",
+     "side": "?",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-DRAFT-U6S1-noema-r2",
+     "side": "?",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-DRAFT-U6S1-ravi-R3",
+     "side": "?",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-DRAFT-U6S1-noema-R3",
+     "side": "?",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-DRAFT-U6S1-ravi-R4",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "HELD"
+    },
+    {
+     "id": "PDF-SEG-DRAFT-U6S1-noema-R4",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "HELD"
+    },
+    {
+     "id": "PDF-SEG-DRAFT-U6S1-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-06",
+   "segment": "S1",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-IMAGE-U6S1-ravi-R4-R",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-IMAGE-U6S1-noema-R4-R",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-06",
+   "segment": "S1",
+   "panel": "P1",
+   "why": "draft PDF-SEG-DRAFT-U6S1-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U6S1P1-ravi-R1",
+     "side": "?",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-PANEL-IMAGE-U6S1P1-noema-R1",
+     "side": "?",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-06",
+   "segment": "S1",
+   "panel": "P2",
+   "why": "draft PDF-SEG-DRAFT-U6S1-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U6S1P2-noema-R1",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "HELD"
+    },
+    {
+     "id": "PDF-PANEL-IMAGE-U6S1P2-ravi-R1",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "HELD"
+    },
+    {
+     "id": "PDF-PANEL-IMAGE-U6S1P2-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-PANEL-IMAGE-U6S1P2-noema-PROD",
+     "side": "noema",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": true
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-06",
+   "segment": "S2",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U6-noema/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U6S2-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-06",
+   "segment": "S2",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U6S2-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-06",
+   "segment": "S2",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-IMAGE-U6S2-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-06",
+   "segment": "S2",
+   "panel": "P3",
+   "why": "draft PDF-SEG-DRAFT-U6S2-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U6S2P3-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-06",
+   "segment": "S2",
+   "panel": "P4",
+   "why": "draft PDF-SEG-DRAFT-U6S2-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U6S2P4-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-06",
+   "segment": "S2",
+   "panel": "P5",
+   "why": "draft PDF-SEG-DRAFT-U6S2-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U6S2P5-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-06",
+   "segment": "S3",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U6-noema/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U6S3-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-06",
+   "segment": "S3",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U6S3-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-06",
+   "segment": "S3",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-IMAGE-U6S3-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-06",
+   "segment": "S3",
+   "panel": "P6",
+   "why": "draft PDF-SEG-DRAFT-U6S3-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U6S3P6-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-06",
+   "segment": "S4",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U6-noema/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U6S4-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-06",
+   "segment": "S4",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U6S4-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-06",
+   "segment": "S4",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-IMAGE-U6S4-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-06",
+   "segment": "S4",
+   "panel": "P7",
+   "why": "draft PDF-SEG-DRAFT-U6S4-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U6S4P7-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-06",
+   "segment": "S4",
+   "panel": "P8",
+   "why": "draft PDF-SEG-DRAFT-U6S4-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U6S4P8-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-06",
+   "segment": "S4",
+   "panel": "P9",
+   "why": "draft PDF-SEG-DRAFT-U6S4-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U6S4P9-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-06",
+   "segment": "S4",
+   "panel": "P10",
+   "why": "draft PDF-SEG-DRAFT-U6S4-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U6S4P10-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEGMENT",
+   "unit": "unit-07",
+   "segment": "",
+   "panel": "",
+   "why": "unit",
+   "instances": [
+    {
+     "id": "PDF-SEGMENT-U7-ravi-R4",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEGMENT-U7-noema-R4",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-07",
+   "segment": "S1",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U7-ravi-R4/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U7S1-noema-R4",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U7S1-ravi-R4",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-07",
+   "segment": "S1",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U7S1-noema-R4",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-DRAFT-U7S1-ravi-R4",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-07",
+   "segment": "S1",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-IMAGE-U7S1-noema-R1",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-IMAGE-U7S1-ravi-R1-R",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-07",
+   "segment": "S1",
+   "panel": "P1",
+   "why": "draft PDF-SEG-DRAFT-U7S1-ravi-R4",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U7S1P1-noema-R2",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-PANEL-IMAGE-U7S1P1-ravi-R2",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-07",
+   "segment": "S1",
+   "panel": "P2",
+   "why": "draft PDF-SEG-DRAFT-U7S1-ravi-R4",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U7S1P2-ravi-R3",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-PANEL-IMAGE-U7S1P2-noema-R3",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-07",
+   "segment": "S2",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U7-ravi-R4/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U7S2-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-07",
+   "segment": "S2",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U7S2-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "CLAIMABLE"
+    }
+   ],
+   "minted": true,
+   "done": false,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-07",
+   "segment": "S3",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U7-ravi-R4/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U7S3-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "SUBMITTED"
+    }
+   ],
+   "minted": true,
+   "done": false,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-07",
+   "segment": "S4",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U7-ravi-R4/segments.json",
+   "instances": [],
+   "minted": false,
+   "done": false,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEGMENT",
+   "unit": "unit-08",
+   "segment": "",
+   "panel": "",
+   "why": "unit",
+   "instances": [
+    {
+     "id": "PDF-SEGMENT-U8-ravi-R5",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEGMENT-U8-noema-R5",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEGMENT-U8-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-08",
+   "segment": "S1",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U8-ravi-PROD/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U8S1-ravi-R5",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U8S1-noema-R5",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U8S1-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-08",
+   "segment": "S1",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U8S1-ravi-R5",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-DRAFT-U8S1-noema-R5",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-DRAFT-U8S1-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-08",
+   "segment": "S1",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-IMAGE-U8S1-ravi-R2",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-IMAGE-U8S1-noema-R2",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-08",
+   "segment": "S1",
+   "panel": "P1",
+   "why": "draft PDF-SEG-DRAFT-U8S1-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U8S1P1-ravi-R4",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-PANEL-IMAGE-U8S1P1-noema-R4",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-08",
+   "segment": "S1",
+   "panel": "P2",
+   "why": "draft PDF-SEG-DRAFT-U8S1-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U8S1P2-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-PANEL-IMAGE-U8S1P2-noema-PROD",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-08",
+   "segment": "S2",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U8-ravi-PROD/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U8S2-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-08",
+   "segment": "S2",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U8S2-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-08",
+   "segment": "S2",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-IMAGE-U8S2-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-08",
+   "segment": "S2",
+   "panel": "P3",
+   "why": "draft PDF-SEG-DRAFT-U8S2-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U8S2P3-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-08",
+   "segment": "S3",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U8-ravi-PROD/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U8S3-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-08",
+   "segment": "S3",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U8S3-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-08",
+   "segment": "S3",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-IMAGE-U8S3-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-08",
+   "segment": "S3",
+   "panel": "P4",
+   "why": "draft PDF-SEG-DRAFT-U8S3-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U8S3P4-ravi-PROD-R",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-08",
+   "segment": "S3",
+   "panel": "P5",
+   "why": "draft PDF-SEG-DRAFT-U8S3-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U8S3P5-ravi-PROD-R",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-08",
+   "segment": "S3",
+   "panel": "P6",
+   "why": "draft PDF-SEG-DRAFT-U8S3-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U8S3P6-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-08",
+   "segment": "S4",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U8-ravi-PROD/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U8S4-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-08",
+   "segment": "S4",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U8S4-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-08",
+   "segment": "S4",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-IMAGE-U8S4-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-08",
+   "segment": "S4",
+   "panel": "P7",
+   "why": "draft PDF-SEG-DRAFT-U8S4-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U8S4P7-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-08",
+   "segment": "S4",
+   "panel": "P8",
+   "why": "draft PDF-SEG-DRAFT-U8S4-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U8S4P8-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-08",
+   "segment": "S4",
+   "panel": "P9",
+   "why": "draft PDF-SEG-DRAFT-U8S4-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U8S4P9-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-08",
+   "segment": "S5",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U8-ravi-PROD/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U8S5-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-08",
+   "segment": "S5",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U8S5-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-08",
+   "segment": "S5",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-IMAGE-U8S5-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-08",
+   "segment": "S5",
+   "panel": "P10",
+   "why": "draft PDF-SEG-DRAFT-U8S5-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U8S5P10-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-08",
+   "segment": "S6",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U8-ravi-PROD/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U8S6-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-08",
+   "segment": "S6",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U8S6-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-08",
+   "segment": "S6",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-IMAGE-U8S6-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-08",
+   "segment": "S6",
+   "panel": "P11",
+   "why": "draft PDF-SEG-DRAFT-U8S6-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U8S6P11-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-08",
+   "segment": "S6",
+   "panel": "P12",
+   "why": "draft PDF-SEG-DRAFT-U8S6-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U8S6P12-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-08",
+   "segment": "S6",
+   "panel": "P13",
+   "why": "draft PDF-SEG-DRAFT-U8S6-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U8S6P13-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-08",
+   "segment": "S6",
+   "panel": "P14",
+   "why": "draft PDF-SEG-DRAFT-U8S6-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U8S6P14-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-08",
+   "segment": "S6",
+   "panel": "P15",
+   "why": "draft PDF-SEG-DRAFT-U8S6-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U8S6P15-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEGMENT",
+   "unit": "unit-09",
+   "segment": "",
+   "panel": "",
+   "why": "unit",
+   "instances": [
+    {
+     "id": "PDF-SEGMENT-U9-ravi-R6",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEGMENT-U9-noema-CONF",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-09",
+   "segment": "S1",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U9-ravi-R6/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U9S1-ravi-CONF",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U9S1-noema-CONF",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-09",
+   "segment": "S1",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U9S1-ravi-CONF",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-DRAFT-U9S1-noema-CONF",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-09",
+   "segment": "S1",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-IMAGE-U9S1-ravi-R3",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-IMAGE-U9S1-noema-R3",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-09",
+   "segment": "S1",
+   "panel": "P1",
+   "why": "draft PDF-SEG-DRAFT-U9S1-ravi-CONF",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U9S1P1-ravi-R5",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-PANEL-IMAGE-U9S1P1-noema-R5",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-09",
+   "segment": "S1",
+   "panel": "P2",
+   "why": "draft PDF-SEG-DRAFT-U9S1-ravi-CONF",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U9S1P2-ravi-CONF",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-PANEL-IMAGE-U9S1P2-noema-CONF",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-PANEL-IMAGE-U9S1P2-ravi-CONF-R",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-09",
+   "segment": "S1",
+   "panel": "P3",
+   "why": "draft PDF-SEG-DRAFT-U9S1-ravi-CONF",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U9S1P3-ravi-R6",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-PANEL-IMAGE-U9S1P3-noema-R6",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-09",
+   "segment": "S1",
+   "panel": "P4",
+   "why": "draft PDF-SEG-DRAFT-U9S1-ravi-CONF",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U9S1P4-ravi-R7",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-PANEL-IMAGE-U9S1P4-noema-R7",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-09",
+   "segment": "S2",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U9-ravi-R6/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U9S2-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-09",
+   "segment": "S2",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U9S2-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-09",
+   "segment": "S2",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-IMAGE-U9S2-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-09",
+   "segment": "S2",
+   "panel": "P5",
+   "why": "draft PDF-SEG-DRAFT-U9S2-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U9S2P5-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-09",
+   "segment": "S2",
+   "panel": "P6",
+   "why": "draft PDF-SEG-DRAFT-U9S2-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U9S2P6-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-09",
+   "segment": "S2",
+   "panel": "P7",
+   "why": "draft PDF-SEG-DRAFT-U9S2-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U9S2P7-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-09",
+   "segment": "S3",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U9-ravi-R6/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U9S3-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-09",
+   "segment": "S3",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U9S3-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-09",
+   "segment": "S3",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-IMAGE-U9S3-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-09",
+   "segment": "S3",
+   "panel": "P8",
+   "why": "draft PDF-SEG-DRAFT-U9S3-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U9S3P8-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-09",
+   "segment": "S3",
+   "panel": "P9",
+   "why": "draft PDF-SEG-DRAFT-U9S3-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U9S3P9-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-09",
+   "segment": "S4",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U9-ravi-R6/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U9S4-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-09",
+   "segment": "S4",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U9S4-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-09",
+   "segment": "S4",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-IMAGE-U9S4-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-09",
+   "segment": "S4",
+   "panel": "P10",
+   "why": "draft PDF-SEG-DRAFT-U9S4-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U9S4P10-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-09",
+   "segment": "S4",
+   "panel": "P11",
+   "why": "draft PDF-SEG-DRAFT-U9S4-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U9S4P11-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-09",
+   "segment": "S5",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U9-ravi-R6/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U9S5-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-09",
+   "segment": "S5",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U9S5-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-09",
+   "segment": "S5",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-IMAGE-U9S5-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-09",
+   "segment": "S5",
+   "panel": "P12",
+   "why": "draft PDF-SEG-DRAFT-U9S5-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U9S5P12-noema-PROD",
+     "side": "noema",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEGMENT",
+   "unit": "unit-10",
+   "segment": "",
+   "panel": "",
+   "why": "unit",
+   "instances": [
+    {
+     "id": "PDF-SEGMENT-U10-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEGMENT-U10-noema-PROD",
+     "side": "noema",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": true
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-10",
+   "segment": "S1",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U10-ravi-PROD/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U10S1-ravi-CONF",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U10S1-noema-CONF",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-10",
+   "segment": "S1",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U10S1-ravi-PROD-R",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-10",
+   "segment": "S1",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-IMAGE-U10S1-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-10",
+   "segment": "S1",
+   "panel": "P1",
+   "why": "draft PDF-SEG-DRAFT-U10S1-ravi-PROD-R",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U10S1P1-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-10",
+   "segment": "S1",
+   "panel": "P2",
+   "why": "draft PDF-SEG-DRAFT-U10S1-ravi-PROD-R",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U10S1P2-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-10",
+   "segment": "S1",
+   "panel": "P3",
+   "why": "draft PDF-SEG-DRAFT-U10S1-ravi-PROD-R",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U10S1P3-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-10",
+   "segment": "S1",
+   "panel": "P4",
+   "why": "draft PDF-SEG-DRAFT-U10S1-ravi-PROD-R",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U10S1P4-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-10",
+   "segment": "S1",
+   "panel": "P5",
+   "why": "draft PDF-SEG-DRAFT-U10S1-ravi-PROD-R",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U10S1P5-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-10",
+   "segment": "S2",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U10-ravi-PROD/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U10S2-ravi-PROD-R",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-10",
+   "segment": "S2",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U10S2-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-10",
+   "segment": "S2",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-IMAGE-U10S2-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-10",
+   "segment": "S2",
+   "panel": "P6",
+   "why": "draft PDF-SEG-DRAFT-U10S2-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U10S2P6-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-10",
+   "segment": "S2",
+   "panel": "P7",
+   "why": "draft PDF-SEG-DRAFT-U10S2-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U10S2P7-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-10",
+   "segment": "S2",
+   "panel": "P8",
+   "why": "draft PDF-SEG-DRAFT-U10S2-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U10S2P8-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-10",
+   "segment": "S2",
+   "panel": "P9",
+   "why": "draft PDF-SEG-DRAFT-U10S2-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U10S2P9-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-10",
+   "segment": "S2",
+   "panel": "P10",
+   "why": "draft PDF-SEG-DRAFT-U10S2-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U10S2P10-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-10",
+   "segment": "S3",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U10-ravi-PROD/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U10S3-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-10",
+   "segment": "S3",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U10S3-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-10",
+   "segment": "S3",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-IMAGE-U10S3-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-10",
+   "segment": "S3",
+   "panel": "P11",
+   "why": "draft PDF-SEG-DRAFT-U10S3-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U10S3P11-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-10",
+   "segment": "S3",
+   "panel": "P12",
+   "why": "draft PDF-SEG-DRAFT-U10S3-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U10S3P12-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-10",
+   "segment": "S3",
+   "panel": "P13",
+   "why": "draft PDF-SEG-DRAFT-U10S3-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U10S3P13-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-10",
+   "segment": "S3",
+   "panel": "P14",
+   "why": "draft PDF-SEG-DRAFT-U10S3-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U10S3P14-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-10",
+   "segment": "S3",
+   "panel": "P15",
+   "why": "draft PDF-SEG-DRAFT-U10S3-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U10S3P15-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-10",
+   "segment": "S4",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U10-ravi-PROD/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U10S4-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-10",
+   "segment": "S4",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U10S4-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-10",
+   "segment": "S4",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-IMAGE-U10S4-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-10",
+   "segment": "S4",
+   "panel": "P16",
+   "why": "draft PDF-SEG-DRAFT-U10S4-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U10S4P16-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-10",
+   "segment": "S4",
+   "panel": "P17",
+   "why": "draft PDF-SEG-DRAFT-U10S4-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U10S4P17-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-10",
+   "segment": "S4",
+   "panel": "P18",
+   "why": "draft PDF-SEG-DRAFT-U10S4-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U10S4P18-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-10",
+   "segment": "S5",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U10-ravi-PROD/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U10S5-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-10",
+   "segment": "S5",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U10S5-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-10",
+   "segment": "S5",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-IMAGE-U10S5-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-10",
+   "segment": "S5",
+   "panel": "P19",
+   "why": "draft PDF-SEG-DRAFT-U10S5-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U10S5P19-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-10",
+   "segment": "S5",
+   "panel": "P20",
+   "why": "draft PDF-SEG-DRAFT-U10S5-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U10S5P20-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-10",
+   "segment": "S5",
+   "panel": "P21",
+   "why": "draft PDF-SEG-DRAFT-U10S5-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U10S5P21-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-10",
+   "segment": "S5",
+   "panel": "P22",
+   "why": "draft PDF-SEG-DRAFT-U10S5-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U10S5P22-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-10",
+   "segment": "S6",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U10-ravi-PROD/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U10S6-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-10",
+   "segment": "S6",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U10S6-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-10",
+   "segment": "S6",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-IMAGE-U10S6-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-10",
+   "segment": "S6",
+   "panel": "P23",
+   "why": "draft PDF-SEG-DRAFT-U10S6-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U10S6P23-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-10",
+   "segment": "S6",
+   "panel": "P24",
+   "why": "draft PDF-SEG-DRAFT-U10S6-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U10S6P24-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-10",
+   "segment": "S6",
+   "panel": "P25",
+   "why": "draft PDF-SEG-DRAFT-U10S6-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U10S6P25-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEGMENT",
+   "unit": "unit-11",
+   "segment": "",
+   "panel": "",
+   "why": "unit",
+   "instances": [
+    {
+     "id": "PDF-SEGMENT-U11-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-11",
+   "segment": "S1",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U11-ravi-PROD/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U11S1-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-11",
+   "segment": "S1",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U11S1-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-11",
+   "segment": "S1",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-IMAGE-U11S1-ravi-R5",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-IMAGE-U11S1-noema-R5",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-11",
+   "segment": "S1",
+   "panel": "P1",
+   "why": "draft PDF-SEG-DRAFT-U11S1-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U11S1P1-noema-PROD",
+     "side": "noema",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-11",
+   "segment": "S1",
+   "panel": "P2",
+   "why": "draft PDF-SEG-DRAFT-U11S1-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U11S1P2-noema-PROD",
+     "side": "noema",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-11",
+   "segment": "S1",
+   "panel": "P3",
+   "why": "draft PDF-SEG-DRAFT-U11S1-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U11S1P3-noema-PROD",
+     "side": "noema",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-11",
+   "segment": "S2",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U11-ravi-PROD/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U11S2-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-11",
+   "segment": "S2",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U11S2-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-11",
+   "segment": "S2",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-IMAGE-U11S2-noema-PROD",
+     "side": "noema",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-11",
+   "segment": "S2",
+   "panel": "P4",
+   "why": "draft PDF-SEG-DRAFT-U11S2-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U11S2P4-noema-PROD",
+     "side": "noema",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-11",
+   "segment": "S2",
+   "panel": "P5",
+   "why": "draft PDF-SEG-DRAFT-U11S2-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U11S2P5-noema-PROD",
+     "side": "noema",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-11",
+   "segment": "S2",
+   "panel": "P6",
+   "why": "draft PDF-SEG-DRAFT-U11S2-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U11S2P6-noema-PROD",
+     "side": "noema",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-11",
+   "segment": "S3",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U11-ravi-PROD/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U11S3-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-11",
+   "segment": "S3",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U11S3-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-11",
+   "segment": "S3",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-IMAGE-U11S3-noema-PROD",
+     "side": "noema",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-11",
+   "segment": "S3",
+   "panel": "P7",
+   "why": "draft PDF-SEG-DRAFT-U11S3-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U11S3P7-noema-PROD",
+     "side": "noema",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-11",
+   "segment": "S3",
+   "panel": "P8",
+   "why": "draft PDF-SEG-DRAFT-U11S3-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U11S3P8-noema-PROD",
+     "side": "noema",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-11",
+   "segment": "S4",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U11-ravi-PROD/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U11S4-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-11",
+   "segment": "S4",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U11S4-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-11",
+   "segment": "S4",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-IMAGE-U11S4-noema-PROD",
+     "side": "noema",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-11",
+   "segment": "S4",
+   "panel": "P9",
+   "why": "draft PDF-SEG-DRAFT-U11S4-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U11S4P9-noema-PROD",
+     "side": "noema",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-11",
+   "segment": "S4",
+   "panel": "P10",
+   "why": "draft PDF-SEG-DRAFT-U11S4-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U11S4P10-noema-PROD",
+     "side": "noema",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-11",
+   "segment": "S4",
+   "panel": "P11",
+   "why": "draft PDF-SEG-DRAFT-U11S4-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U11S4P11-noema-PROD",
+     "side": "noema",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-11",
+   "segment": "S5",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U11-ravi-PROD/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U11S5-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-11",
+   "segment": "S5",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U11S5-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-11",
+   "segment": "S5",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-IMAGE-U11S5-noema-PROD",
+     "side": "noema",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-11",
+   "segment": "S5",
+   "panel": "P12",
+   "why": "draft PDF-SEG-DRAFT-U11S5-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U11S5P12-noema-PROD",
+     "side": "noema",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-11",
+   "segment": "S5",
+   "panel": "P13",
+   "why": "draft PDF-SEG-DRAFT-U11S5-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U11S5P13-noema-PROD",
+     "side": "noema",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-11",
+   "segment": "S6",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U11-ravi-PROD/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U11S6-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-11",
+   "segment": "S6",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U11S6-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-11",
+   "segment": "S6",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-IMAGE-U11S6-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-11",
+   "segment": "S6",
+   "panel": "P14",
+   "why": "draft PDF-SEG-DRAFT-U11S6-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U11S6P14-noema-PROD",
+     "side": "noema",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEGMENT",
+   "unit": "unit-12",
+   "segment": "",
+   "panel": "",
+   "why": "unit",
+   "instances": [
+    {
+     "id": "PDF-SEGMENT-U12-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-12",
+   "segment": "S1",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U12-ravi-PROD/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U12S1-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-12",
+   "segment": "S1",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U12S1-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-12",
+   "segment": "S1",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-IMAGE-U12S1-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-12",
+   "segment": "S1",
+   "panel": "P1",
+   "why": "draft PDF-SEG-DRAFT-U12S1-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U12S1P1-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-12",
+   "segment": "S1",
+   "panel": "P2",
+   "why": "draft PDF-SEG-DRAFT-U12S1-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U12S1P2-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-12",
+   "segment": "S1",
+   "panel": "P3",
+   "why": "draft PDF-SEG-DRAFT-U12S1-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U12S1P3-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-12",
+   "segment": "S2",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U12-ravi-PROD/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U12S2-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-12",
+   "segment": "S2",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U12S2-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-12",
+   "segment": "S2",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-IMAGE-U12S2-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-12",
+   "segment": "S2",
+   "panel": "P4",
+   "why": "draft PDF-SEG-DRAFT-U12S2-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U12S2P4-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-12",
+   "segment": "S2",
+   "panel": "P5",
+   "why": "draft PDF-SEG-DRAFT-U12S2-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U12S2P5-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-12",
+   "segment": "S2",
+   "panel": "P6",
+   "why": "draft PDF-SEG-DRAFT-U12S2-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U12S2P6-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-12",
+   "segment": "S3",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U12-ravi-PROD/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U12S3-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-12",
+   "segment": "S3",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U12S3-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-12",
+   "segment": "S3",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-IMAGE-U12S3-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-12",
+   "segment": "S3",
+   "panel": "P7",
+   "why": "draft PDF-SEG-DRAFT-U12S3-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U12S3P7-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-12",
+   "segment": "S3",
+   "panel": "P8",
+   "why": "draft PDF-SEG-DRAFT-U12S3-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U12S3P8-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-12",
+   "segment": "S3",
+   "panel": "P9",
+   "why": "draft PDF-SEG-DRAFT-U12S3-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U12S3P9-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-12",
+   "segment": "S4",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U12-ravi-PROD/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U12S4-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-12",
+   "segment": "S4",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U12S4-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-12",
+   "segment": "S4",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-IMAGE-U12S4-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-12",
+   "segment": "S4",
+   "panel": "P10",
+   "why": "draft PDF-SEG-DRAFT-U12S4-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U12S4P10-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-12",
+   "segment": "S5",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U12-ravi-PROD/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U12S5-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-12",
+   "segment": "S5",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U12S5-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-12",
+   "segment": "S5",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-IMAGE-U12S5-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-12",
+   "segment": "S5",
+   "panel": "P11",
+   "why": "draft PDF-SEG-DRAFT-U12S5-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U12S5P11-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-12",
+   "segment": "S5",
+   "panel": "P12",
+   "why": "draft PDF-SEG-DRAFT-U12S5-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U12S5P12-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-12",
+   "segment": "S6",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U12-ravi-PROD/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U12S6-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-12",
+   "segment": "S6",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U12S6-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-12",
+   "segment": "S6",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-IMAGE-U12S6-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-12",
+   "segment": "S6",
+   "panel": "P13",
+   "why": "draft PDF-SEG-DRAFT-U12S6-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U12S6P13-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-12",
+   "segment": "S6",
+   "panel": "P14",
+   "why": "draft PDF-SEG-DRAFT-U12S6-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U12S6P14-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-12",
+   "segment": "S7",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U12-ravi-PROD/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U12S7-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-12",
+   "segment": "S7",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U12S7-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-12",
+   "segment": "S7",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-IMAGE-U12S7-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-12",
+   "segment": "S7",
+   "panel": "P15",
+   "why": "draft PDF-SEG-DRAFT-U12S7-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U12S7P15-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-12",
+   "segment": "S7",
+   "panel": "P16",
+   "why": "draft PDF-SEG-DRAFT-U12S7-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U12S7P16-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEGMENT",
+   "unit": "unit-13",
+   "segment": "",
+   "panel": "",
+   "why": "unit",
+   "instances": [
+    {
+     "id": "PDF-SEGMENT-U13-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-13",
+   "segment": "S1",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U13-ravi-PROD/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U13S1-noema-PROD",
+     "side": "noema",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-13",
+   "segment": "S1",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U13S1-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-13",
+   "segment": "S1",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-IMAGE-U13S1-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-13",
+   "segment": "S1",
+   "panel": "P1",
+   "why": "draft PDF-SEG-DRAFT-U13S1-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U13S1P1-noema-PROD",
+     "side": "noema",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-13",
+   "segment": "S1",
+   "panel": "P2",
+   "why": "draft PDF-SEG-DRAFT-U13S1-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U13S1P2-noema-PROD",
+     "side": "noema",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-13",
+   "segment": "S1",
+   "panel": "P3",
+   "why": "draft PDF-SEG-DRAFT-U13S1-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U13S1P3-noema-PROD",
+     "side": "noema",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-13",
+   "segment": "S2",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U13-ravi-PROD/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U13S2-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-13",
+   "segment": "S2",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U13S2-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-13",
+   "segment": "S2",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-IMAGE-U13S2-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-13",
+   "segment": "S2",
+   "panel": "P4",
+   "why": "draft PDF-SEG-DRAFT-U13S2-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U13S2P4-noema-PROD",
+     "side": "noema",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-13",
+   "segment": "S2",
+   "panel": "P5",
+   "why": "draft PDF-SEG-DRAFT-U13S2-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U13S2P5-noema-PROD",
+     "side": "noema",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-13",
+   "segment": "S3",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U13-ravi-PROD/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U13S3-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-13",
+   "segment": "S3",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U13S3-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-13",
+   "segment": "S3",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-IMAGE-U13S3-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-13",
+   "segment": "S3",
+   "panel": "P6",
+   "why": "draft PDF-SEG-DRAFT-U13S3-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U13S3P6-noema-PROD",
+     "side": "noema",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-13",
+   "segment": "S3",
+   "panel": "P7",
+   "why": "draft PDF-SEG-DRAFT-U13S3-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U13S3P7-noema-PROD",
+     "side": "noema",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-13",
+   "segment": "S3",
+   "panel": "P8",
+   "why": "draft PDF-SEG-DRAFT-U13S3-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U13S3P8-noema-PROD",
+     "side": "noema",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-13",
+   "segment": "S4",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U13-ravi-PROD/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U13S4-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-13",
+   "segment": "S4",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U13S4-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-13",
+   "segment": "S4",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-IMAGE-U13S4-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-13",
+   "segment": "S4",
+   "panel": "P9",
+   "why": "draft PDF-SEG-DRAFT-U13S4-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U13S4P9-noema-PROD",
+     "side": "noema",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-13",
+   "segment": "S4",
+   "panel": "P10",
+   "why": "draft PDF-SEG-DRAFT-U13S4-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U13S4P10-noema-PROD",
+     "side": "noema",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-13",
+   "segment": "S5",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U13-ravi-PROD/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U13S5-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-13",
+   "segment": "S5",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U13S5-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-13",
+   "segment": "S5",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-IMAGE-U13S5-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-13",
+   "segment": "S5",
+   "panel": "P11",
+   "why": "draft PDF-SEG-DRAFT-U13S5-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U13S5P11-noema-PROD",
+     "side": "noema",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-13",
+   "segment": "S5",
+   "panel": "P12",
+   "why": "draft PDF-SEG-DRAFT-U13S5-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U13S5P12-noema-PROD",
+     "side": "noema",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-13",
+   "segment": "S6",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U13-ravi-PROD/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U13S6-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-13",
+   "segment": "S6",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U13S6-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-13",
+   "segment": "S6",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-IMAGE-U13S6-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-13",
+   "segment": "S6",
+   "panel": "P13",
+   "why": "draft PDF-SEG-DRAFT-U13S6-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U13S6P13-noema-PROD",
+     "side": "noema",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-13",
+   "segment": "S6",
+   "panel": "P14",
+   "why": "draft PDF-SEG-DRAFT-U13S6-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U13S6P14-noema-PROD",
+     "side": "noema",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-13",
+   "segment": "S7",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U13-ravi-PROD/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U13S7-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-13",
+   "segment": "S7",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U13S7-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-13",
+   "segment": "S7",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-IMAGE-U13S7-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-13",
+   "segment": "S7",
+   "panel": "P15",
+   "why": "draft PDF-SEG-DRAFT-U13S7-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U13S7P15-noema-PROD",
+     "side": "noema",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-13",
+   "segment": "S7",
+   "panel": "P16",
+   "why": "draft PDF-SEG-DRAFT-U13S7-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U13S7P16-noema-PROD",
+     "side": "noema",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-13",
+   "segment": "S8",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U13-ravi-PROD/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U13S8-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-13",
+   "segment": "S8",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U13S8-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-13",
+   "segment": "S8",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-IMAGE-U13S8-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-13",
+   "segment": "S8",
+   "panel": "P17",
+   "why": "draft PDF-SEG-DRAFT-U13S8-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U13S8P17-noema-PROD",
+     "side": "noema",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEGMENT",
+   "unit": "unit-14",
+   "segment": "",
+   "panel": "",
+   "why": "unit",
+   "instances": [
+    {
+     "id": "PDF-SEGMENT-U14-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-14",
+   "segment": "S1",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U14-ravi-PROD/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U14S1-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-14",
+   "segment": "S1",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U14S1-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-14",
+   "segment": "S1",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-IMAGE-U14S1-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-14",
+   "segment": "S1",
+   "panel": "P1",
+   "why": "draft PDF-SEG-DRAFT-U14S1-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U14S1P1-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-14",
+   "segment": "S1",
+   "panel": "P2",
+   "why": "draft PDF-SEG-DRAFT-U14S1-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U14S1P2-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-14",
+   "segment": "S1",
+   "panel": "P3",
+   "why": "draft PDF-SEG-DRAFT-U14S1-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U14S1P3-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-14",
+   "segment": "S1",
+   "panel": "P4",
+   "why": "draft PDF-SEG-DRAFT-U14S1-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U14S1P4-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-14",
+   "segment": "S2",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U14-ravi-PROD/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U14S2-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-14",
+   "segment": "S2",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U14S2-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-14",
+   "segment": "S2",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-IMAGE-U14S2-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-14",
+   "segment": "S2",
+   "panel": "P5",
+   "why": "draft PDF-SEG-DRAFT-U14S2-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U14S2P5-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-14",
+   "segment": "S3",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U14-ravi-PROD/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U14S3-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-14",
+   "segment": "S3",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U14S3-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-14",
+   "segment": "S3",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-IMAGE-U14S3-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-14",
+   "segment": "S3",
+   "panel": "P6",
+   "why": "draft PDF-SEG-DRAFT-U14S3-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U14S3P6-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-14",
+   "segment": "S3",
+   "panel": "P7",
+   "why": "draft PDF-SEG-DRAFT-U14S3-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U14S3P7-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-14",
+   "segment": "S3",
+   "panel": "P8",
+   "why": "draft PDF-SEG-DRAFT-U14S3-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U14S3P8-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-CONTEXT",
+   "unit": "unit-14",
+   "segment": "S4",
+   "panel": "",
+   "why": "plans/job_instances/PDF-SEGMENT-U14-ravi-PROD/segments.json",
+   "instances": [
+    {
+     "id": "PDF-SEG-CONTEXT-U14S4-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-DRAFT",
+   "unit": "unit-14",
+   "segment": "S4",
+   "panel": "",
+   "why": "context DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-DRAFT-U14S4-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-SEG-IMAGE",
+   "unit": "unit-14",
+   "segment": "S4",
+   "panel": "",
+   "why": "draft DONE",
+   "instances": [
+    {
+     "id": "PDF-SEG-IMAGE-U14S4-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-14",
+   "segment": "S4",
+   "panel": "P9",
+   "why": "draft PDF-SEG-DRAFT-U14S4-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U14S4P9-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  },
+  {
+   "type": "PDF-PANEL-IMAGE",
+   "unit": "unit-14",
+   "segment": "S4",
+   "panel": "P10",
+   "why": "draft PDF-SEG-DRAFT-U14S4-ravi-PROD",
+   "instances": [
+    {
+     "id": "PDF-PANEL-IMAGE-U14S4P10-ravi-PROD",
+     "side": "ravi",
+     "run_kind": "production",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false
+  }
+ ],
+ "notes": [
+  "unit-06: canonical segmentation plans/job_instances/PDF-SEGMENT-U6-noema/segments.json",
+  "unit-07: canonical segmentation plans/job_instances/PDF-SEGMENT-U7-ravi-R4/segments.json",
+  "unit-08: canonical segmentation plans/job_instances/PDF-SEGMENT-U8-ravi-PROD/segments.json",
+  "unit-09: canonical segmentation plans/job_instances/PDF-SEGMENT-U9-ravi-R6/segments.json",
+  "unit-10: canonical segmentation plans/job_instances/PDF-SEGMENT-U10-ravi-PROD/segments.json",
+  "unit-11: canonical segmentation plans/job_instances/PDF-SEGMENT-U11-ravi-PROD/segments.json",
+  "unit-12: canonical segmentation plans/job_instances/PDF-SEGMENT-U12-ravi-PROD/segments.json",
+  "unit-13: canonical segmentation plans/job_instances/PDF-SEGMENT-U13-ravi-PROD/segments.json",
+  "unit-14: canonical segmentation plans/job_instances/PDF-SEGMENT-U14-ravi-PROD/segments.json"
+ ]
+}
