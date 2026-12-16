@@ -1,0 +1,57 @@
+[
+ {
+  "job_id": "TLDR-0557a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1005.lock",
+   "hq/inbox_ravi/r-1005.md",
+   "job_instances/PDF-SEG-DRAFT-U8S6-ravi-PROD.md",
+   "job_instances/PDF-SEG-IMAGE-U6S1-noema-R4-R.md",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 248,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "SEG-IMAGE R4 cross-review pass noema (DONE, 4/4 checks), mint DRAFT-U8S6, pipeline regen, r-1005 answering n-2093",
+  "enqueued_at": 1797418898.8402288
+ },
+ {
+  "job_id": "SYNC-MERGE-0602",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0602",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0556-resp.md",
+   "hq/lane_tldr/Production/20261216-0555-resp.md",
+   "hq/lane_tldr/TestB/20261216-0555-resp.md",
+   "hq/team_ravi/context-20261216-0559__context__0559.md",
+   "hq/team_ravi/production-20261216-0558__production__0558.md",
+   "hq/team_ravi/testb-20261216-0558__testb__0558.md"
+  ],
+  "deletes": [],
+  "lines_added": 79,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 9 drifted text files"
+ }
+]

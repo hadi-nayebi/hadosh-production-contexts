@@ -8097,6 +8097,12 @@
 {"id": "fwd-lane-20261216-0512-resp", "lane": "Forward", "tldr": "20261216-0512", "decision": "accept", "flow": "none", "findings_routed": "budget/queued closed", "resp": "plans/hq/lane_tldr/Forward/20261216-0512-resp.md", "at": "2026-12-16 06:00 EST"},
 {"id": "fwd-lane-20261216-0515-resp", "lane": "Forward", "tldr": "20261216-0515", "decision": "accept", "flow": "none", "findings_routed": "budget/queued closed", "resp": "plans/hq/lane_tldr/Forward/20261216-0515-resp.md", "at": "2026-12-16 06:00 EST"},
 {"id": "fwd-lane-20261216-0530-resp", "lane": "Forward", "tldr": "20261216-0530", "decision": "accept", "flow": "none", "findings_routed": "budget/queued closed", "resp": "plans/hq/lane_tldr/Forward/20261216-0530-resp.md", "at": "2026-12-16 06:00 EST"},
-{"id": "fwd-lane-20261216-0548-resp", "lane": "Forward", "tldr": "20261216-0548", "decision": "accept", "flow": "none", "findings_routed": "queued closed, budget cadence", "resp": "plans/hq/lane_tldr/Forward/20261216-0548-resp.md", "at": "2026-12-16 06:00 EST"}
+{"id": "fwd-lane-20261216-0548-resp", "lane": "Forward", "tldr": "20261216-0548", "decision": "accept", "flow": "none", "findings_routed": "queued closed, budget cadence", "resp": "plans/hq/lane_tldr/Forward/20261216-0548-resp.md", "at": "2026-12-16 06:00 EST"},
+{"id": "ctx-lane-20261216-0539-resp", "lane": "Context", "tldr": "20261216-0539", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Context/20261216-0539-resp.md", "at": "2026-12-16 05:43 EST"},
+{"id": "ctx-lane-20261216-0542-resp", "lane": "Context", "tldr": "20261216-0542", "decision": "accept", "flow": "none", "findings_routed": "F1 [L:engine]", "resp": "plans/hq/lane_tldr/Context/20261216-0542-resp.md", "at": "2026-12-16 05:46 EST"},
+{"id": "ctx-lane-20261216-0544-resp", "lane": "Context", "tldr": "20261216-0544", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Context/20261216-0544-resp.md", "at": "2026-12-16 05:49 EST"},
+{"id": "ctx-lane-20261216-0547-resp", "lane": "Context", "tldr": "20261216-0547", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Context/20261216-0547-resp.md", "at": "2026-12-16 05:53 EST"},
+{"id": "ctx-lane-20261216-0553-resp", "lane": "Context", "tldr": "20261216-0553", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Context/20261216-0553-resp.md", "at": "2026-12-16 05:56 EST"},
+{"id": "ctx-lane-20261216-0556-resp", "lane": "Context", "tldr": "20261216-0556", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Context/20261216-0556-resp.md", "at": "2026-12-16 05:59 EST"}
 ]
 }
