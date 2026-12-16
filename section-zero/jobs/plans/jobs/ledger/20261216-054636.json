@@ -1,0 +1,86 @@
+[
+ {
+  "job_id": "TLDR-0542b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-CONTEXT-U13S7-ravi-PROD-submit.md",
+   "hq/lane_tldr/Context/20261216-0542.md",
+   "hq/lane_tldr/Context/20261216-0542.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U13S7-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U13S7-ravi-PROD/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 88,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0542 PDF-SEG-CONTEXT-U13S7-ravi-PROD submitted",
+  "enqueued_at": 1797417946.8077784
+ },
+ {
+  "job_id": "TLDR-0544b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-DRAFT-U10S4-ravi-PROD-submit.md",
+   "hq/lane_tldr/TestB/20261216-0544.md",
+   "hq/lane_tldr/TestB/20261216-0544.session.log",
+   "job_instances/PDF-SEG-DRAFT-U10S4-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U10S4-ravi-PROD/briefs/P16.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S4-ravi-PROD/briefs/P16.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S4-ravi-PROD/briefs/P17.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S4-ravi-PROD/briefs/P17.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S4-ravi-PROD/briefs/P18.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S4-ravi-PROD/briefs/P18.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S4-ravi-PROD/draft.json"
+  ],
+  "deletes": [],
+  "lines_added": 133,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: PDF-SEG-DRAFT-U10S4 draft P16-P18 TestB 0544"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "PDF-SEG-DRAFT-U10S4 draft P16-P18 TestB 0544",
+  "enqueued_at": 1797417959.0986705
+ },
+ {
+  "job_id": "TLDR-0542c",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-CONTEXT-U13S7-ravi-PROD-submit.md",
+   "hq/lane_tldr/Context/20261216-0542.md",
+   "hq/lane_tldr/Context/20261216-0542.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U13S7-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U13S7-ravi-PROD/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0542 PDF-SEG-CONTEXT-U13S7-ravi-PROD submitted, session counts corrected",
+  "enqueued_at": 1797417961.2581587
+ },
+ {
+  "job_id": "SWEEP-0546",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0541-resp.md",
+   "hq/team_ravi/testb-20261216-0544__testb__0544.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

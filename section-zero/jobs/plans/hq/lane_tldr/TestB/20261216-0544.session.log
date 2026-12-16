@@ -1,0 +1,22 @@
+session_id: worker-testb-0544-25d13dad
+05:44:16 step 1 RUN git fetch fresh muse/sz-jobs; read OPS-LANE-TLDR v10 and previous TestB 0541 TLDR (resp pending, one wake)
+05:44:24 step 1 EXIT 0 fetched fresh muse/sz-jobs at e08b4ed0f, previous 0541 TLDR resp pending one wake claim allowed
+05:44:24 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0544 --side ravi --claim
+05:44:35 step 2 EXIT 0 claimed PDF-SEG-DRAFT-U10S4-ravi-PROD
+05:44:35 step 3 RUN read history files + instance + context pack
+05:44:50 step 3 EXIT 0 history+instance+pack read, prior U10S3 draft shape followed
+05:44:50 step 4 RUN verify pinned source shas (segments, transcript, standards) via git hash-object
+05:45:02 step 4 EXIT 0 all 3 pinned shas match
+05:45:02 step 5 RUN write draft.json briefs prompts submit note via scratch script
+05:45:12 step 5 EXIT 0 draft+briefs+prompts+submit written
+05:45:12 step 6 RUN 5 instance deliverable checks as written
+05:45:27 step 6 EXIT 0 checks 5/5
+05:45:27 step 7 RUN python3 plans/core/jobs/jobs.py state PDF-SEG-DRAFT-U10S4-ravi-PROD SUBMITTED --note draft unit-10 S4 P16-P18 checks 5/5
+05:45:43 step 7 EXIT 0 SUBMITTED claimed_by TestB-0544
+05:45:43 DECIDE queue TLDR-0544b not TLDR-B0544: v10 commit regex refuses B form (F1)
+05:45:43 step 8 RUN write TLDR 20261216-0544.md and run OPS-LANE-TLDR v10 deliverable checks
+05:45:58 step 8 EXIT 0 OPS-LANE-TLDR checks 2/2 (total 7/7)
+05:45:58 step 9 RUN python3 plans/context/jobcommit.py TLDR-0544b draft unit-10 S4 P16-P18 --files instance TLDR session-log --author ravi
+05:46:04 step 9 EXIT 0 jobcommit queued TLDR-0544b (11 files, depth 2)
+05:46:04 step 10 RUN fetch fresh muse/sz-jobs; check TLDR file at FETCH_HEAD
+05:46:10 step 10 EXIT 0 fresh head a4fb22595, TLDR not yet landed, queued honestly

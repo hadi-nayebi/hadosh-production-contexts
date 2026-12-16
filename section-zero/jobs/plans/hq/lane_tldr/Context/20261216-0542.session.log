@@ -1,0 +1,37 @@
+session_id: context-worker-20261216054315-478559
+05:43:26 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md + ls plans/hq/lane_tldr/Context/
+05:43:26 step 1 EXIT 0 read OPS-LANE-TLDR v10 and previous TLDRs (0539 present, resp in progress)
+05:43:26 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+05:43:27 step 2 EXIT 0 fresh git fetch muse/sz-jobs 
+05:43:27 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0542 --side ravi --claim
+05:43:35 step 3 EXIT 0 lane_wake claim output saved to scratch/context-0542-lane_wake.txt
+05:43:45 step 4 RUN cat history files + instance plans/job_instances/PDF-SEG-CONTEXT-U8S3-ravi-PROD.md plans/job_instances/PDF-SEG-CONTEXT-U6S4-ravi-PROD.md plans/hq/lane_tldr/TestB/20261216-0538-resp.md plans/hq/lane_tldr/TestB/20261216-0538.md plans/hq/lane_tldr/TestB/20261216-0541.md plans/job_types/_later/PDF-SEG-CONTEXT.md plans/job_instances/PDF-SEG-CONTEXT-U13S7-ravi-PROD.md
+05:43:45 step 4 EXIT 0 history+instance read, saved scratch
+05:43:59 step 5 RUN inspect segments.json S7 + transcript B104.4/B104.5 + prev pack U13S6 + example U6S4 pack + verify pinned blobs at FETCH_HEAD
+05:43:59 step 5 EXIT 0 sources inspected, FETCH_HEAD e08b4ed0fa55
+05:44:28 DECIDE write pack following U13S6 shape; claims copy transcript/segments/standards wording only, include T3 because B104.5 is its exact line, no B104.6 lookahead
+05:44:28 step 6 RUN write context_pack.md + submit note for PDF-SEG-CONTEXT-U13S7-ravi-PROD
+05:44:28 step 6 EXIT 0 pack+submit note written, 13 cited claim lines
+05:44:28 step 7 RUN instance deliverable checks as written (pdf_checks context + container_checks note)
+05:44:28 step 7 EXIT 0 context+note checks run (see stdout)
+05:44:36 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U13S7-ravi-PROD --output plans/job_instances/PDF-SEG-CONTEXT-U13S7-ravi-PROD/context_pack.md
+05:44:36 step 8 EXIT 0 sealed instance
+05:44:53 step 9 RUN write TLDR plans/hq/lane_tldr/Context/20261216-0542.md
+05:44:53 step 9 EXIT 0 TLDR written
+05:44:53 step 10 RUN OPS-LANE-TLDR v10 deliverable checks with report_file=plans/hq/lane_tldr/Context/20261216-0542.md lane=Context
+05:44:53 step 10 EXIT 0 OPS-LANE-TLDR checks done
+05:45:04 step 10 EXIT 1 correction: yaml parse failed splitting front matter on --- inside check string; checks not yet run
+05:45:04 step 11 RUN OPS-LANE-TLDR v10 deliverable checks retry (front matter split on standalone --- line; session count corrected to RUN 12)
+05:45:04 step 11 EXIT 0 OPS-LANE-TLDR checks passed
+05:45:12 step 12 RUN python3 plans/context/jobcommit.py TLDR-0542 "Context 0542 PDF-SEG-CONTEXT-U13S7-ravi-PROD submitted" --files plans/job_instances/PDF-SEG-CONTEXT-U13S7-ravi-PROD.md plans/job_instances/PDF-SEG-CONTEXT-U13S7-ravi-PROD/context_pack.md plans/hq/inbox_ravi/PDF-SEG-CONTEXT-U13S7-ravi-PROD-submit.md plans/hq/lane_tldr/Context/20261216-0542.md plans/hq/lane_tldr/Context/20261216-0542.session.log --author ravi
+05:45:13 step 12 EXIT 14 jobcommit queued TLDR-0542
+05:45:46 step 12 EXIT 14 correction: jobcommit REFUSED TLDR-0542 review block missing keys (not queued)
+05:45:46 step 13 RUN grep id TLDR-0542 plans/jobs/ctx + sed jobcommit short_review_block
+05:45:46 step 13 EXIT 0 plans/jobs/ctx/6177.md already carries id TLDR-0542 with short review block; wake id collides in ctx namespace
+05:45:46 DECIDE queue as TLDR-0542b (commit regex allows suffix), record F1 finding, never edit ctx row 6177
+05:45:46 step 14 RUN update TLDR commit/findings/actions/session for TLDR-0542b + rerun OPS-LANE-TLDR v10 checks
+05:45:46 step 14 EXIT 0 TLDR updated, OPS checks passed
+05:45:46 step 15 RUN python3 plans/context/jobcommit.py TLDR-0542b "Context 0542 PDF-SEG-CONTEXT-U13S7-ravi-PROD submitted" --files plans/job_instances/PDF-SEG-CONTEXT-U13S7-ravi-PROD.md plans/job_instances/PDF-SEG-CONTEXT-U13S7-ravi-PROD/context_pack.md plans/hq/inbox_ravi/PDF-SEG-CONTEXT-U13S7-ravi-PROD-submit.md plans/hq/lane_tldr/Context/20261216-0542.md plans/hq/lane_tldr/Context/20261216-0542.session.log --author ravi
+05:45:46 step 15 EXIT 0 jobcommit queued TLDR-0542b
+05:46:00 step 16 RUN python3 plans/context/jobcommit.py TLDR-0542c "Context 0542 PDF-SEG-CONTEXT-U13S7-ravi-PROD submitted, session counts corrected" --files plans/job_instances/PDF-SEG-CONTEXT-U13S7-ravi-PROD.md plans/job_instances/PDF-SEG-CONTEXT-U13S7-ravi-PROD/context_pack.md plans/hq/inbox_ravi/PDF-SEG-CONTEXT-U13S7-ravi-PROD-submit.md plans/hq/lane_tldr/Context/20261216-0542.md plans/hq/lane_tldr/Context/20261216-0542.session.log --author ravi (DECIDE count corrected to 2 in TLDR)
+05:46:01 step 16 EXIT 0 jobcommit queued TLDR-0542c
