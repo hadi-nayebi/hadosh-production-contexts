@@ -84,7 +84,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U9-noema-R2
 type_version: 9
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY round 2 test on Unit 9 assembled PDF (PDF-ASSEMBLE-U9-ravi-R2 DONE, 12 panels) at v9: canonical pins copied exactly from PDF-LEGIBILITY-U9-ravi-R2 (source set, panel_ids, rule_ids,
   fix_type_ids, chain_makers); D27 mint-ahead same wake (r-1056); CLAIMABLE for lane pick, no hand run; minted queueR271'
@@ -184,8 +184,17 @@ history:
 - 2026-12-16T17:33:46+00:00 CLAIMABLE->CLAIMED by Execute-1228
 - 2026-12-16T17:36:16+00:00 CLAIMED->RUNNING
 - 2026-12-16T17:36:16+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/lane-execute-1228/repo/section-zero/jobs/plans/job_instances/PDF-LEGIBILITY-U9-noema-R2/checklist.json
+- 2026-12-16T18:11:51+00:00 SUBMITTED->IN_REVIEW by ravi-tldr1305
+- 2026-12-16T18:11:51+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T17:43:46+00:00'
 seal_output: /home/hatch/workspace/lane-execute-1228/repo/section-zero/jobs/plans/job_instances/PDF-LEGIBILITY-U9-noema-R2/checklist.json
+reviewed_at: '2026-12-16T18:11:51+00:00'
+review_wait_minutes: 35.6
+review:
+  by: ravi-tldr1305
+  verdict: 'yes'
+  evidence: 'cross-review tldr1305: 12/12 fail V22 at 400px, adjudicated correct r-1077 (ravi pass was wrong reader), divergent pair no star, v11 threshold bound'
+  at: '2026-12-16T18:11:51+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

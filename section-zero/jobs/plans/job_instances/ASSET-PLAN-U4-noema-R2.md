@@ -93,7 +93,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: ASSET-PLAN-U4-noema-R2
 type_version: 19
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'ASSET-PLAN v19 test round (Hadi 12:13/12:19 slot fill): list every asset the FINAL-stamped unit-04 PDF (unit-04-storyboard-v7.pdf, sha256 f9f8d28dd1d788b0) needs, one row per element occurrence
   with its producing type; empty canonical registry; CLAIMABLE for lane pick, no hand run; noema side copy-minted same source list watchdog1228'
@@ -158,8 +158,18 @@ history:
 - 2026-12-16T17:54:19+00:00 CLAIMABLE->CLAIMED by Forward-1251
 - 2026-12-16T17:58:48+00:00 CLAIMED->RUNNING
 - 2026-12-16T17:58:48+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/forward1251/repo/section-zero/jobs/plans/job_instances/ASSET-PLAN-U4-noema-R2/asset_plan.json
+- 2026-12-16T18:11:50+00:00 SUBMITTED->IN_REVIEW by ravi-tldr1305
+- 2026-12-16T18:11:50+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T18:34:19+00:00'
 seal_output: /home/hatch/workspace/forward1251/repo/section-zero/jobs/plans/job_instances/ASSET-PLAN-U4-noema-R2/asset_plan.json
+reviewed_at: '2026-12-16T18:11:50+00:00'
+review_wait_minutes: 13.0
+review:
+  by: ravi-tldr1305
+  verdict: 'yes'
+  evidence: 'cross-review tldr1305: 486 assets pdf f9f8d28dd1d7 same input as ravi R2 435; producer mix diverges BL-MODEL 226 vs 64 = type ambiguity, no star R2; panels_walked/empty_panels enum fix agreed
+    n-2196'
+  at: '2026-12-16T18:11:50+00:00'
 ---
 
 # ASSET-PLAN — List every asset a stamped unit PDF needs, one row per asset with its producing type

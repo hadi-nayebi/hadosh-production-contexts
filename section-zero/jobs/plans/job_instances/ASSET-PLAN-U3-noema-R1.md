@@ -93,7 +93,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: ASSET-PLAN-U3-noema-R1
 type_version: 19
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'ASSET-PLAN v19 test round (Hadi 12:13/12:19 slot fill): list every asset the FINAL-stamped unit-03 PDF (unit-03-storyboard-v5.pdf, sha256 550d38bdc5010941) needs, one row per element occurrence
   with its producing type; empty canonical registry; CLAIMABLE for lane pick, no hand run; noema side copy-minted same source list watchdog1228'
@@ -160,6 +160,8 @@ history:
 - 2026-12-16T17:55:13+00:00 CLAIMABLE->CLAIMED by Execute-1246
 - 2026-12-16T17:57:58+00:00 CLAIMED->RUNNING
 - 2026-12-16T17:57:58+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/lane-execute-1246/repo/section-zero/jobs/plans/job_instances/ASSET-PLAN-U3-noema-R1/asset_plan.json
+- 2026-12-16T18:11:50+00:00 SUBMITTED->IN_REVIEW by ravi-tldr1305
+- 2026-12-16T18:11:50+00:00 IN_REVIEW->DONE
 attempt_history:
 - id: ASSET-PLAN-U3-noema-R1
   by: Execute-1237
@@ -174,6 +176,14 @@ claimed_head: c256566a2a0d1716f2bdd6675238f53113eb20df
 kill_at: '2026-12-16T18:35:13+00:00'
 chain_strikes: 0
 seal_output: /home/hatch/workspace/lane-execute-1246/repo/section-zero/jobs/plans/job_instances/ASSET-PLAN-U3-noema-R1/asset_plan.json
+reviewed_at: '2026-12-16T18:11:50+00:00'
+review_wait_minutes: 13.9
+review:
+  by: ravi-tldr1305
+  verdict: 'yes'
+  evidence: 'cross-review tldr1305: 556 assets, header pdf 550d38bdc501 binds same input as ravi R1; DIVERGENCE vs ravi R1 61 assets same input = type ambiguity finding (occurrence vs asset granularity),
+    no star R1; run itself sealed clean'
+  at: '2026-12-16T18:11:50+00:00'
 ---
 
 # ASSET-PLAN — List every asset a stamped unit PDF needs, one row per asset with its producing type

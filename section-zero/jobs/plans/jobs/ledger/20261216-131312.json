@@ -1,0 +1,20 @@
+[
+ {
+  "job_id": "TLDR-1305b",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-PLAN-U3-noema-R1.md",
+   "job_instances/ASSET-PLAN-U4-noema-R2.md",
+   "job_instances/PDF-LEGIBILITY-U9-noema-R2.md"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "cross-review stamps ASSET-PLAN noema R1/R2 + LEGIBILITY U9 noema R2 DONE, divergence no star",
+  "enqueued_at": 1797444726.9045103
+ }
+]
