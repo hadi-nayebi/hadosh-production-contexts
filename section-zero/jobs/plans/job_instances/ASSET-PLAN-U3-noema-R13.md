@@ -98,7 +98,6 @@ type_version: 20
 lifecycle: HELD
 held_on: 'ASSET-PLAN graduated 5/5 (star ledger 17:24 EST, stars 35); further test rounds earn nothing and starve PDF-LEGIBILITY/PDF-FRESH-CHECK pairs. Release only if both leads re-open ASSET-PLAN testing at a new version (Ravi main 17:25, Hadi 17:20 no-star blocker)'
 held_since: '2026-12-16T22:24:58+00:00'
-held_on: ''
 objective: 'ASSET-PLAN v20 test round 13 mint-ahead (Context 1505 picked none, noema copy-mint 0 claimable): list every asset the FINAL-stamped unit-03 PDF needs, one row per unique asset; empty canonical
   registry; missing slots blank in empty_panels; CLAIMABLE lane pick, no hand run; Noema copy-mints same input from fills_noema/ASSET-PLAN-U3-noema-R13.json'
 source:
@@ -136,7 +135,6 @@ deadline: ''
 claimed_by: ''
 claimed_at: ''
 maker_run: ''
-held_since: ''
 held_minutes: 0
 done_at: ''
 own_minutes: ''

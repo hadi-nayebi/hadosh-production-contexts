@@ -95,7 +95,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: ASSET-PLAN-U5-noema-R19
 type_version: 20
-lifecycle: SUBMITTED
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'ASSET-PLAN v20 test round 19 mint-ahead (sprint 1532: ravi-builder claimable-ahead 1, R17 CLAIMED R18 SUBMITTED, R14 stuck CLAIMED silent since 15:13 kill 15:52): list every asset the FINAL-stamped
   unit-05 PDF needs, one row per unique asset; CLAIMABLE lane pick, no hand run; Noema copy-mints same input (fills_noema/ASSET-PLAN-U5-noema-R19.json)'
@@ -162,6 +162,8 @@ history:
 - 2026-12-16T22:08:54+00:00 CLAIMABLE->CLAIMED by Forward-1706
 - 2026-12-16T22:11:56+00:00 CLAIMED->RUNNING
 - 2026-12-16T22:11:56+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/forward-20261216-1706/repo/section-zero/jobs/plans/job_instances/ASSET-PLAN-U5-noema-R19/asset_plan.json
+- 2026-12-16T22:29:07+00:00 SUBMITTED->INVALIDATED ASSET-PLAN graduated 5/5 (ledger 17:24, stars 35); surplus test copy earns nothing and blocks reviewer lanes; output kept in instance folder (sprint 1727,
+  Hadi 17:20)
 kill_at: '2026-12-16T22:48:54+00:00'
 skill_path: plans/job_types/_skills/ASSET-PLAN.skill.md
 skill_sha: 7aca7dae18b3dfae87f867feef2043cda791bc93c2ac89a1e26c95a857ef99fb

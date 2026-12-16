@@ -95,7 +95,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: ASSET-PLAN-U2-noema-R17
 type_version: 20
-lifecycle: SUBMITTED
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'ASSET-PLAN v20 test round 17 mint-ahead (sprint 1522, ravi-builder CLAIMABLE 0, production lane starved 1521): same pinned source as ASSET-PLAN-U2-noema-R12; CLAIMABLE lane pick, no hand run;
   both sides run this same input (copy fill in plan/calibration/asset-plan/fills_ravi/ASSET-PLAN-U2-ravi-R17.json)'
@@ -162,6 +162,8 @@ history:
 - 2026-12-16T22:14:20+00:00 CLAIMABLE->CLAIMED by Execute-1710
 - 2026-12-16T22:16:05+00:00 CLAIMED->RUNNING
 - 2026-12-16T22:16:05+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/lane-execute-1710/repo/section-zero/jobs/plans/job_instances/ASSET-PLAN-U2-noema-R17/asset_plan.json
+- 2026-12-16T22:28:55+00:00 SUBMITTED->INVALIDATED ASSET-PLAN graduated 5/5 (ledger 17:24, stars 35); surplus test copy earns nothing and blocks reviewer lanes; output kept in instance folder (sprint 1727,
+  Hadi 17:20)
 kill_at: '2026-12-16T22:54:20+00:00'
 skill_path: plans/job_types/_skills/ASSET-PLAN.skill.md
 skill_sha: 7aca7dae18b3dfae87f867feef2043cda791bc93c2ac89a1e26c95a857ef99fb

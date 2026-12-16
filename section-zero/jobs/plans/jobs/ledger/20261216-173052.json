@@ -1,0 +1,85 @@
+[
+ {
+  "job_id": "TLDR-1729",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1729.md",
+   "hq/lane_tldr/Context/20261216-1729.session.log",
+   "hq/lane_tldr/TestB/20261216-1728-resp.md",
+   "hq/lane_tldr/TestB/20261216-1728-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 50,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 1728 idle"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1729 picked none exit 4 noema-only queue",
+  "enqueued_at": 1797460197.025256
+ },
+ {
+  "job_id": "TLDR-1732s",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1231.lock",
+   "hq/inbox_ravi/r-1231.md"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 17:12 closed; Ravi runs Noema FRESH-CHECK pair r-1231",
+  "enqueued_at": 1797460201.4417717
+ },
+ {
+  "job_id": "TLDR-1727a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1230.lock",
+   "hq/inbox_ravi/r-1230.md",
+   "job_instances/ASSET-PLAN-U1-noema-R11.md",
+   "job_instances/ASSET-PLAN-U1-noema-R16.md",
+   "job_instances/ASSET-PLAN-U1-noema-R20.md",
+   "job_instances/ASSET-PLAN-U2-noema-R12.md",
+   "job_instances/ASSET-PLAN-U2-noema-R17.md",
+   "job_instances/ASSET-PLAN-U3-noema-R13.md",
+   "job_instances/ASSET-PLAN-U3-noema-R18.md",
+   "job_instances/ASSET-PLAN-U4-noema-R14.md",
+   "job_instances/ASSET-PLAN-U4-noema-R5.md",
+   "job_instances/ASSET-PLAN-U5-noema-R15.md",
+   "job_instances/ASSET-PLAN-U5-noema-R19.md"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 19,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint1727: invalidate 3 surplus ASSET-PLAN submitted, fix dup held keys x8, answer n-2247 r-1230, pipeline regen",
+  "enqueued_at": 1797460202.6300714
+ },
+ {
+  "job_id": "TLDR-P1729",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1729.md",
+   "hq/lane_tldr/Production/20261216-1729.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1729 picked none exit 4",
+  "enqueued_at": 1797460203.8065517
+ }
+]

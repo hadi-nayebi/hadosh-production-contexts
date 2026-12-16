@@ -98,7 +98,6 @@ type_version: 20
 lifecycle: HELD
 held_on: 'ASSET-PLAN graduated 5/5 (star ledger 17:24 EST, stars 35); further test rounds earn nothing and starve PDF-LEGIBILITY/PDF-FRESH-CHECK pairs. Release only if both leads re-open ASSET-PLAN testing at a new version (Ravi main 17:25, Hadi 17:20 no-star blocker)'
 held_since: '2026-12-16T22:24:58+00:00'
-held_on: ''
 objective: 'ASSET-PLAN v20 test round 5 (unique-asset rows, panels_walked+empty_panels bound, n-2202): list every asset the FINAL-stamped unit-04 PDF (unit-04-APPROVED-v7.pdf, sha256 f9f8d28dd1d788b0) needs,
   one row per unique asset; empty canonical registry; CLAIMABLE for lane pick, no hand run; noema copy-mint on ravi R5 pins r-1091, same source list; blank-slot convention: panels_per_page 4, storyboard
   pages with fewer panels declare the missing slots blank in empty_panels (r-1093 F3), same as ravi side'
@@ -137,7 +136,6 @@ deadline: ''
 claimed_by: ''
 claimed_at: ''
 maker_run: ''
-held_since: ''
 held_minutes: 0
 done_at: ''
 own_minutes: ''

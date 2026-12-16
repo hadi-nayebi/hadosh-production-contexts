@@ -95,7 +95,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: ASSET-PLAN-U5-noema-R15
 type_version: 20
-lifecycle: SUBMITTED
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'ASSET-PLAN v20 test round 15 mint-ahead (sprint 1512: noema-builder 0 claimable, R13/R14 claimed): list every asset the FINAL-stamped unit-05 PDF needs, one row per unique asset; empty canonical
   registry; CLAIMABLE lane pick, no hand run; Noema copy-mints same input on her side'
@@ -162,6 +162,8 @@ history:
 - 2026-12-16T22:21:21+00:00 CLAIMABLE->CLAIMED by Execute-1716
 - 2026-12-16T22:25:32+00:00 CLAIMED->RUNNING
 - 2026-12-16T22:25:32+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/lane-execute-1716/repo/section-zero/jobs/asset_plan.json
+- 2026-12-16T22:28:42+00:00 SUBMITTED->INVALIDATED ASSET-PLAN graduated 5/5 (ledger 17:24, stars 35); surplus test copy earns nothing and blocks reviewer lanes; output kept in instance folder (sprint 1727,
+  Hadi 17:20)
 kill_at: '2026-12-16T23:01:21+00:00'
 skill_path: plans/job_types/_skills/ASSET-PLAN.skill.md
 skill_sha: 7aca7dae18b3dfae87f867feef2043cda791bc93c2ac89a1e26c95a857ef99fb

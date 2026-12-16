@@ -1,0 +1,7 @@
+session_id: prod-worker-20261216-1729-172927-162879
+17:29:31 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; ls previous Production TLDR+resp
+17:29:36 step 1 EXIT 0 previous 1726 TLDR+resp present, FETCH_HEAD 8cf46196f
+17:29:36 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1729 --side ravi --run-kind production --claim
+17:29:59 step 2 EXIT 4 NONE claimable; 5 PDF-LEGIBILITY noema-side skipped; unlocked 0; running own none; blocked own none
+17:29:59 DECIDE exit 4 -> TLDR MINIMAL picked none, stamps none/none, stop per Part A step 1
+17:30:03 step 3 RUN write 20261216-1729.md; python3 plans/context/jobcommit.py TLDR-P1729 "Production 1729 picked none exit 4" --files plans/hq/lane_tldr/Production/20261216-1729.md plans/hq/lane_tldr/Production/20261216-1729.session.log --author ravi
