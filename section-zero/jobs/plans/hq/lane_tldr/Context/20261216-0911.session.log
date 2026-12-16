@@ -1,0 +1,30 @@
+session_id: ctx-worker-20261216-0911-a1
+09:14:46 step 1 RUN git fetch + read OPS-LANE-TLDR + list lane dir
+09:14:47 step 1 EXIT 0 fetched and read type
+09:15:01 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0911 --side ravi --claim
+09:15:14 step 2 EXIT 0 lane_wake claim
+09:15:29 step 3 RUN read history files + instance + brief + prompt
+09:15:30 step 3 EXIT 0 read instance brief prompt history
+09:15:47 step 4 RUN read prior provenance+submit example P12
+09:15:47 step 4 EXIT 0 example read
+09:16:01 step 5 RUN media.image_gen prompt verbatim from P14.prompt.txt size 1920x1080 attempt 1
+09:16:01 DECIDE verbatim prompt, no re-prompt; view before seal per skill (collage-split history)
+09:16:27 step 5 EXIT 0 image generated webp 1920x1080 id 55ebbe25-76a8-49ee-a4ce-0f11f797fafa
+09:16:27 step 6 RUN convert webp to target P14.png + identify
+09:16:28 step 6 EXIT 0 png written
+09:16:47 step 7 RUN read plans/AGENTS.md + view P14.png (attempt1 single tower arrows, faint tokens edges, no text/collage)
+09:16:47 step 7 EXIT 0 viewed ok
+09:17:00 step 8 RUN write provenance + submit note with shas
+09:17:00 step 8 EXIT 0 provenance+submit written
+09:17:13 step 9 RUN jobs.py check PDF-PANEL-IMAGE-U10S3P14-ravi-PROD
+09:17:13 step 9 EXIT 2 jobs check
+09:17:26 step 10 RUN 3 deliverable checks from instance front matter
+09:17:31 step 10 EXIT 0 deliverable checks run (see output)
+09:18:05 step 11 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U10S3P14-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U10S3P14-ravi-PROD/P14.png
+09:18:05 step 11 EXIT 0 seal
+09:18:42 step 12 RUN write TLDR 20261216-0911.md + run 2 OPS-LANE-TLDR v11 deliverable checks
+09:18:42 step 12 EXIT 0 TLDR written, OPS checks run
+09:19:02 step 13 RUN python3 plans/context/jobcommit.py TLDR-0911 "Context 0911 PDF-PANEL-IMAGE-U10S3P14-ravi-PROD SUBMITTED" --files instance md P14.png provenance submit TLDR session log --author ravi
+09:19:04 step 13 EXIT 0 jobcommit queued TLDR-0911
+09:19:04 step 14 RUN final log counts + cat TLDR
+09:19:04 step 14 EXIT 0 RUN 14 DECIDE 1 UNCLEAR 0 BLOCKED 0 SKIP 0 matches TLDR session line
