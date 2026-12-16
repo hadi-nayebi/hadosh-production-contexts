@@ -1,0 +1,40 @@
+session_id: TestB-worker-20261216152554-96201
+15:25:54 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+15:25:56 step 1 EXIT 0 fresh git fetch ok
+15:26:07 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1525 --side ravi --claim
+15:26:26 step 2 EXIT 0 lane_wake output in ~/workspace/scratch/testb-1525-wake.txt
+15:26:39 step 3 RUN read HISTORY files + claimed instance front matter
+15:26:39 step 3 EXIT 0 history+instance read to scratch
+15:26:45 step 4 RUN tail history scratch (1520 TLDR/resp, _later)
+15:26:45 step 4 EXIT 0 history tail read
+15:27:08 step 5 RUN inspect registry, asset producer types, unit-03 beats, source sha256 prefixes, FETCH_HEAD
+15:27:08 step 5 EXIT 0 context inspected
+15:27:20 step 6 RUN extract unit-03 beat texts + render PDF pages to scratch
+15:27:29 step 6 EXIT 0 beats=0 render=0 pages=38
+15:27:37 step 7 RUN inspect beat record shape + build page contact sheets
+15:27:39 step 7 EXIT 0 beats+contact sheets
+15:28:07 step 8 RUN inspect plan_check medium/producer/row-key rules
+15:28:07 step 8 EXIT 0 plan_check rules grep
+15:28:12 step 9 RUN sed plan_check PRODUCERS whitelist
+15:28:12 step 9 EXIT 0 whitelist read
+15:28:17 step 10 RUN render storyboard pages 2-7 at 110dpi
+15:28:32 step 10 EXIT 0 hi-res storyboard renders
+15:29:25 step 11 RUN jobs.py help (seal usage)
+15:29:26 step 11 EXIT 0 jobs.py usage read
+15:29:33 step 12 RUN jobs.py seal --help
+15:29:33 step 12 EXIT 0 seal usage read
+15:29:57 DECIDE slot map spatial per collage page (2.1=P3 2.2=P1+P2 2.3=P4 2.4=P5+P6; 3.1=P7+P8 3.2=P9 3.3=P9a 3.4=P10a+P10; 4.1=P12 4.2=P11+P13 4.3=P14 4.4=P15; 5.1=P16+P17 5.2=P19 5.3=P18 5.4=P20; 6.1=P22 6.2=P21+P24 6.3=P25 6.4=blank; 7.1=P26+P27 7.2=P29 7.3=P30 7.4=P31); p1 score-page, p8-p19 appendix; panels_per_page 4 bound vs 4-6 collage panels/page is a finding
+15:29:57 step 13 RUN python3 ~/workspace/scratch/testb-1525-gen.py
+15:29:57 step 13 EXIT 0 plan+note generated, claimed_head written
+15:30:05 step 14 RUN plan_check deliverable command verbatim
+15:30:05 step 14 EXIT 3 plan_check: REFUSED job file is not in a git repo and SZ_GIT_ROOT is unset; claimed_head cannot be verified (set SZ_GIT_ROOT to the sibling clone, r-1078) 
+15:30:06 step 15 RUN asset_checks note deliverable command verbatim
+15:30:06 step 15 EXIT 0 note check: OK note names ASSET-PLAN-U3-ravi-R18 with 2 keys 
+15:30:15 step 16 RUN SZ_GIT_ROOT=~/workspace/section-zero/repo plan_check verbatim (skill floor: claim not landed)
+15:30:19 step 16 EXIT 3 plan_check SZ_GIT_ROOT: REFUSED no commit introduces claimed_head d2956559bd0815e0e6a3bebb9d3ae233c5ca4401 into section-zero/jobs/plans/job_instances/ASSET-PLAN-U3-ravi-R18.md; the claim is not committed, so claimed_head is unbound 
+15:30:28 step 17 RUN python3 plans/core/jobs/jobs.py seal ASSET-PLAN-U3-ravi-R18 --output plans/job_instances/ASSET-PLAN-U3-ravi-R18/asset_plan.json
+15:30:28 step 17 EXIT 0 seal: ASSET-PLAN-U3-ravi-R18 ASSET-PLAN v20 test round 18 mint-ahead (sprint 1522, ravi-builder CLAIMABLE 0, production lane starved 1521): same pinned source as ASSET-PLAN-U3-ravi-R13; CLAIMABLE lane pick, no hand run; both sides run this same i
+15:30:56 step 18 RUN write TLDR plans/hq/lane_tldr/TestB/20261216-1525.md
+15:30:56 step 18 EXIT 0 TLDR written
+15:31:03 step 19 RUN python3 plans/context/jobcommit.py TLDR-B1525 "ASSET-PLAN-U3-ravi-R18 asset plan + TestB 1525 TLDR" --files plans/job_instances/ASSET-PLAN-U3-ravi-R18/asset_plan.json plans/job_instances/ASSET-PLAN-U3-ravi-R18.md plans/hq/inbox_ravi/ASSET-PLAN-U3-ravi-R18-submit.md plans/hq/lane_tldr/TestB/20261216-1525.md plans/hq/lane_tldr/TestB/20261216-1525.session.log --author ravi
+15:31:04 step 19 EXIT 0 jobcommit: 2026-12-16 15:31:04 QUEUED TLDR-B1525 catalog/done (rowless): ASSET-PLAN-U3-ravi-R18 asset plan + TestB 1525 TLDR (5 files, depth 10) 

@@ -1,0 +1,40 @@
+[
+ {
+  "job_id": "TLDR-1528a",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/_alloc/r-1159.lock",
+   "hq/inbox_ravi/r-1159.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "share Hadi 15:27 briefing ask r-1159",
+  "enqueued_at": 1797453035.87954
+ },
+ {
+  "job_id": "TLDR-B1525",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/ASSET-PLAN-U3-ravi-R18-submit.md",
+   "hq/lane_tldr/TestB/20261216-1525.md",
+   "hq/lane_tldr/TestB/20261216-1525.session.log",
+   "job_instances/ASSET-PLAN-U3-ravi-R18.md",
+   "job_instances/ASSET-PLAN-U3-ravi-R18/asset_plan.json"
+  ],
+  "deletes": [],
+  "lines_added": 1183,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSET-PLAN-U3-ravi-R18 asset plan + TestB 1525 TLDR",
+  "enqueued_at": 1797453064.3549037
+ }
+]
