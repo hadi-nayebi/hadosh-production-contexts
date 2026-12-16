@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "LIAISON-0713",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261216-0715-2__liaison__0715.md",
+   "hq/team_ravi/liaison-20261216-0715__liaison__0715.md",
+   "jobs/ctx/LIAISON-0713.md"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison sweep n-2100..n-2107 brief",
+  "enqueued_at": 1797423344.511676
+ },
+ {
+  "job_id": "SWEEP-0716",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261216-0713__context__0713.md",
+   "hq/team_ravi/testb-20261216-0713__testb__0713.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]
