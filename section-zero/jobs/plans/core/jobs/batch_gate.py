@@ -354,8 +354,14 @@ def pipeline_errs(paths, contents):
 # JSON {slug, stream, at, ttl_min} matches the touched slug; landing the
 # lock alone first is the claim. An unexpired lock in the tree held by
 # another stream refuses (existing content required to prove expiry).
+# objquest5: n-2273 duplicate-unit-no-workclaim -- objquest4 and
+# watchdog1805 built rule17 parity in parallel because claim slugs covered
+# only dashboard/register. Checker/gate objects are singletons too.
 SINGLETONS = {"plans/plan/OBJECT_DASHBOARD.md": "object-dashboard",
-              "plans/plan/OBJECT_REGISTER.md": "object-register"}
+              "plans/plan/OBJECT_REGISTER.md": "object-register",
+              "plans/core/jobs/batch_gate.py": "batch-gate",
+              "plans/core/jobs/lane_wake.py": "lane-wake",
+              "plans/core/jobs/jobs.py": "jobs-engine"}
 WORKCLAIM_RX = re.compile(r"(^|/)hq/_workclaims/([a-z0-9-]+)\.lock$")
 
 def _wc_parse(text):
@@ -391,7 +397,7 @@ def workclaim_errs(paths, existing, contents, existing_contents=None, now=None):
     for p in pathset:
         for suffix, slug in SINGLETONS.items():
             if p.endswith(suffix):
-                lock = p.split("plans/plan/")[0] + f"plans/hq/_workclaims/{slug}.lock"
+                lock = p.split("plans/")[0] + f"plans/hq/_workclaims/{slug}.lock"
                 if lock not in pathset:
                     errs.append(f"singleton {slug} without work-claim lock in same manifest (claim-first, objquest3): {p} needs {lock}")
     return errs
@@ -434,6 +440,48 @@ def note_action_errs(paths, existing, contents):
                             or re.fullmatch(r"[nr]-\d+", t) for t in toks)
                 if not bound:
                     errs.append(f"note did: binds to no path/id/sha in manifest or tree (fake action, rule 17): {p} did: {v[:80]}")
+    return errs
+
+# objquest5 rule 18: expiry binding (queueR309 expiry-not-enforced).
+# A temporary degradation in code with a prose expiry stayed live until a
+# queue remembered it. Now: a .py file in the manifest whose content says
+# "temporary degradation" / "TEMPORARY:" must carry an "expiry:" line --
+# an ISO date/datetime (refused once past) or "expiry: when <path> lands"
+# with <path> already in manifest/tree (refused: the event already
+# happened, restore the refusal instead of re-landing the degradation).
+# batch_gate.py itself is exempt: it carries these plants as strings.
+EXPIRY_RX = re.compile(r"(?mi)^\s*#?\s*expiry:\s*(.+)$")
+TEMP_RX = re.compile(r"(?i)temporary degradation|TEMPORARY:")
+def expiry_errs(paths, existing, contents, now=None):
+    errs = []
+    now = now or dt.datetime.now(dt.timezone.utc)
+    if isinstance(now, (int, float)):
+        now = dt.datetime.fromtimestamp(now, dt.timezone.utc)
+    pool = {p for p in paths if isinstance(p, str)} | set(existing or ())
+    for p in pool:
+        if not p.endswith(".py") or p.endswith("batch_gate.py"):
+            continue
+        if p not in {q for q in paths if isinstance(q, str)}:
+            continue
+        text = (contents or {}).get(p)
+        if text is None or not TEMP_RX.search(text):
+            continue
+        got = EXPIRY_RX.findall(text)
+        if len(got) != 1:
+            errs.append(f"temporary degradation without exactly one expiry: line (rule 18): {p}"); continue
+        v = got[0].strip()
+        m = re.match(r"when\s+(\S+)\s+lands$", v)
+        if m:
+            if any(q == m.group(1) or q.endswith("/" + m.group(1)) for q in pool):
+                errs.append(f"expiry event already landed, degradation expired (rule 18): {p} expiry when {m.group(1)} lands")
+            continue
+        try:
+            when = dt.datetime.fromisoformat(v.replace("Z", "+00:00"))
+            if when.tzinfo is None: when = when.replace(tzinfo=dt.timezone.utc)
+        except Exception:
+            errs.append(f"expiry: unparseable, want ISO date or 'when <path> lands' (rule 18): {p} expiry: {v[:60]}"); continue
+        if when <= now:
+            errs.append(f"expiry: {v} already past, temporary degradation expired (rule 18): {p}")
     return errs
 
 def validate(paths, existing=None, contents=None, existing_contents=None, now=None):
@@ -565,6 +613,7 @@ def validate(paths, existing=None, contents=None, existing_contents=None, now=No
     errs += pipeline_errs(paths, contents)
     errs += workclaim_errs(paths, existing, contents, existing_contents, now)
     errs += note_action_errs(paths, existing, contents)
+    errs += expiry_errs(paths, existing, contents, now)
     # split seal: new instance output/submit note must carry its instance
     pathset = {p for p in paths if isinstance(p, str)}
     for p in pathset:
@@ -791,13 +840,29 @@ def selftest():
     nl = "section-zero/jobs/plans/hq/inbox_noema/_alloc/n-3000.lock"
     gatefile = "section-zero/jobs/plans/core/jobs/batch_gate.py"
     ok_note = "found: x\ndid: rule 17 in plans/core/jobs/batch_gate.py\n"
-    assert validate([nn, nl, gatefile], set(), {nn: ok_note}) == []; ok += 1       # bound did ok
+    gl = "section-zero/jobs/plans/hq/_workclaims/batch-gate.lock"
+    assert validate([nn, nl, gatefile, gl], set(), {nn: ok_note, gl: json.dumps({"slug": "batch-gate", "stream": "objquest5", "at": "2026-12-16T23:13:26+00:00", "ttl_min": 30})}) == []; ok += 1  # bound did ok (gatefile now singleton, claim carried)
     assert validate([nn, nl], set(), {nn: "found: x\ndid: none — nothing\n"}); ok += 1  # did none refused
     assert validate([nn, nl], set(), {nn: "did: abc1234 landed\n"}); ok += 1      # missing found refused
     assert validate([nn, nl], set(), {nn: "found: x\nfound: y\ndid: abc1234\n"}); ok += 1  # dup found refused
     assert validate([nn, nl], set(), {nn: "found: x\ndid: fixed plans/core/jobs/nope.py\n"}); ok += 1  # fake path refused
     assert validate([nn, nl], {nn}, {nn: "no lines\n"}) == []; ok += 1            # existing note exempt
-    print(f"batch_gate selftest {ok}/114 PASS"); return 0
+    # objquest5 rule16-extension + rule18 expiry plants
+    bg = "section-zero/jobs/plans/core/jobs/batch_gate.py"
+    bgl = "section-zero/jobs/plans/hq/_workclaims/batch-gate.lock"
+    assert validate([bg], {bg}, {bg: "x"}, now=t0); ok += 1                       # checker singleton no claim refused
+    assert validate([bg, bgl], {bg, bgl}, {bg: "x", bgl: json.dumps({"slug": "batch-gate", "stream": "objquest5", "at": "2026-12-16T23:13:26+00:00", "ttl_min": 30})}, now=t0) == []; ok += 1  # checker singleton with claim ok
+    deg = "section-zero/jobs/plans/core/jobs/lane_wake.py"
+    degl = "section-zero/jobs/plans/hq/_workclaims/lane-wake.lock"
+    dl = json.dumps({"slug": "lane-wake", "stream": "objquest5", "at": "2026-12-16T23:13:26+00:00", "ttl_min": 30})
+    base = {deg: "# temporary degradation\n", degl: dl}
+    assert validate([deg, degl], {deg, degl}, base, now=t0); ok += 1              # degradation no expiry refused
+    assert validate([deg, degl], {deg, degl}, {deg: "# temporary degradation\n# expiry: 2026-12-16T00:00:00+00:00\n", degl: dl}, now=t0); ok += 1  # past expiry refused
+    assert validate([deg, degl], {deg, degl}, {deg: "# temporary degradation\n# expiry: 2027-01-01T00:00:00+00:00\n", degl: dl}, now=t0) == []; ok += 1  # future expiry ok
+    assert validate([deg, degl], {deg, degl, "section-zero/jobs/plans/context/unit-06.pdf"}, {deg: "# temporary degradation\n# expiry: when plans/context/unit-06.pdf lands\n", degl: dl}, now=t0); ok += 1  # event landed refused
+    assert validate([deg, degl], {deg, degl}, {deg: "# temporary degradation\n# expiry: when plans/context/unit-99.pdf lands\n", degl: dl}, now=t0) == []; ok += 1  # event pending ok
+    assert validate([deg, degl], {deg, degl}, {deg: "# temporary degradation\n# expiry: someday\n", degl: dl}, now=t0); ok += 1  # unparseable refused
+    print(f"batch_gate selftest {ok}/122 PASS"); return 0
 
 def main(argv):
     if "--selftest" in argv: return selftest()
