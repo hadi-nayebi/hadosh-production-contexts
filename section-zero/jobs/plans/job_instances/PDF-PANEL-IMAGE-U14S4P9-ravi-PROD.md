@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U14S4P9-ravi-PROD
 type_version: 8
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: PANEL-IMAGE production panel P9 image for Unit 14 S4 from DONE PDF-SEG-DRAFT-U14S4-ravi-PROD draft; graduated type, mint-ahead tldr0944 (D24 depth, ravi claimable drained to 0 as lanes finished
   U10 panels); collage wording fixed upstream single full-frame before mint; CLAIMABLE lane pick, not a star round; not shown to Hadi before Unit 6 stamped
@@ -110,8 +110,8 @@ redo_of: ''
 deadline: ''
 claimed_by: TestB-0956
 claimed_at: '2026-12-16T14:56:51+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T14:58:52+00:00'
+own_minutes: 2.0
 attempts: 0
 writer: Ravi
 reviewer_writer: Ravi
@@ -132,9 +132,12 @@ history:
 - 2026-12-16T14:47:33+00:00 PLANNED->PENDING minted
 - 2026-12-16T14:47:41+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T14:56:51+00:00 CLAIMABLE->CLAIMED by TestB-0956
+- 2026-12-16T14:58:52+00:00 CLAIMED->RUNNING
+- 2026-12-16T14:58:52+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U14S4P9-ravi-PROD/P9.png
 kill_at: '2026-12-16T15:06:51+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U14S4P9-ravi-PROD/P9.png
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start

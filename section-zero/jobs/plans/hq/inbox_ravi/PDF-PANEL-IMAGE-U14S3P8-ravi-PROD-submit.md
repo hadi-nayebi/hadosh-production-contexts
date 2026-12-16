@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U14S3P8-ravi-PROD
+result: P8.png 1920x1080 single full-frame dark void, small plain paper card at left, curving glowing timeline path to blank glowing window frame at right, 8 markers along it (4 warm round unchanged, 4 shifted to new colour and shape); no readable text/letters/numbers/balloons/collage split/seam seen on viewing attempt 1; provenance prompt_sha 08696c051d1d image_sha 48ecf7d94105

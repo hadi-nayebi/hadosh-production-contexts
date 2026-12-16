@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U14S4P9-ravi-PROD
+result: P9.png 1920x1080 single full-frame dark void, one plain warm door at centre open toward bright warm light beyond it, short path of plain stepping stones from lower foreground through the doorway with stones glowing warm; no text/letters/numbers/balloons/collage split/seam seen on viewing attempt 1; provenance prompt_sha 88fbf2494932 image_sha 84565a8ea22f

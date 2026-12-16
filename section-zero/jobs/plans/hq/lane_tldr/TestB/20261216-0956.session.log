@@ -1,0 +1,28 @@
+session_id: TestB-0956-worker-1797432988
+09:56:28 step 1 RUN cat OPS-LANE-TLDR.md; ls TestB; cat 0952 TLDR + 0949 resp
+09:56:28 step 1 EXIT 0 v11 read; prev 0952 unanswered one wake only, claim allowed
+09:56:33 step 2 RUN cd repo && git fetch -q --depth 1500 origin muse/sz-jobs
+09:56:35 step 2 EXIT 0 fresh git fetched
+09:56:41 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0956 --side ravi --claim
+09:56:52 step 3 EXIT 0 claim output saved scratch/testb0956-claim.txt
+09:57:01 step 4 RUN cat history files + instance + brief + prompt
+09:57:12 step 4 EXIT 0 history+instance+brief+prompt read; claimed_by TestB-0956 verified
+09:57:12 DECIDE generate verbatim prompt, view attempt 1, no quiet re-prompt; avoid collage split and off-brief figures
+09:57:12 step 5 RUN media.image_gen verbatim P9.prompt.txt 1920x1080
+09:57:37 step 5 EXIT 0 generated webp 1920x1080
+09:57:37 step 6 RUN convert webp to P9.png + identify
+09:57:38 step 6 EXIT 0 P9.png written
+09:58:13 step 7 RUN view P9.png
+09:58:13 step 7 EXIT 0 single full-frame dark void, plain warm door centre open to bright warm light, stepping-stone path foreground through doorway glowing, no text/balloons/collage split
+09:58:13 step 8 RUN write provenance + submit note with shas
+09:58:13 step 8 EXIT 0 provenance+note written prompt_sha 88fbf2494932 image_sha 84565a8ea22f
+09:58:28 step 9 RUN 3 instance deliverable checks
+09:58:52 step 9 EXIT 0 checks 3/3 instance deliverables
+09:58:52 step 10 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U14S4P9-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U14S4P9-ravi-PROD/P9.png
+09:58:52 step 10 EXIT 0 sealed
+09:59:14 step 11 RUN write TLDR 20261216-0956.md
+09:59:14 step 11 EXIT 0 TLDR written
+09:59:36 step 12 RUN OPS-LANE-TLDR v11 deliverable checks via jobs.py check on instance + TLDR shape
+09:59:36 step 12 EXIT 0 OPS-LANE-TLDR checks 2/2 (total 5/5)
+09:59:51 step 13 RUN python3 plans/context/jobcommit.py TLDR-B0956 ... --files instance P9.png provenance submit TLDR session.log --author ravi
+09:59:52 step 13 EXIT 0 jobcommit queued TLDR-B0956 (verify in fresh git, agent action 2)
