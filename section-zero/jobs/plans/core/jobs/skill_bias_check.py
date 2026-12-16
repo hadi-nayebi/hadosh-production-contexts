@@ -1,0 +1,165 @@
+#!/usr/bin/env python3
+"""skill_bias_check — one-sided skill bias gate (Hadi 2026-12-16 13:21-13:22, D32).
+
+Hadi: skills/examples are the project's growing memory, but the bias is
+ONE-SIDED — it may only exclude bad/low-quality traits; it must never narrow
+legitimate variation (composition, metaphor, colour within palette, framing).
+
+Every craft bullet in a skill file must therefore declare which side it is on:
+
+  - [floor: <defect excluded>] <line> [<example/run evidence>]
+        Forbids a named defect. Must carry evidence (a bad example or a run
+        where the defect shipped). Narrowing language ("copy this look",
+        "same composition", "always use <style>") in a floor line refuses:
+        that is taste narrowing wearing a floor tag.
+  - [decision: <source>] <line>
+        A choice Hadi (or an approved stamp) actually made, e.g. 13 arrows.
+        Source must name Hadi, an approved/stamped artifact, a standards id,
+        or an r-/n- note. An unsourced "decision" is the author's taste
+        promoted to law, so it refuses.
+  - example: category=workshop|computer-space verdict=good|bad
+             trait=<trait shown/excluded> ref=<path or sha>
+        Example-set entries. A bad example must name the trait it excludes;
+        a good example must name the trait it demonstrates (never "the look").
+        Categories are Hadi's two: workshop vs computer space, shown paired
+        so shared grammar and real differences are both visible.
+
+Untagged bullets refuse in strict mode. --audit reports counts and exits 0,
+for measuring migration debt on skills written before D32 without pretending
+they pass.
+
+Usage: skill_bias_check.py [--audit] SKILL.md [SKILL.md ...]
+       skill_bias_check.py --selftest
+Exit 0 pass / audit, 1 violations, 2 usage.
+"""
+import os
+import re
+import sys
+import tempfile
+
+BULLET = re.compile(r"^- (.*\S)\s*$")
+FLOOR = re.compile(r"^\[floor:\s*([^\]]+)\]\s*(.+)$", re.I)
+DECISION = re.compile(r"^\[decision:\s*([^\]]+)\]\s*(.+)$", re.I)
+EXAMPLE = re.compile(r"^example:\s*(.+)$", re.I)
+EVIDENCE = re.compile(r"\[[^\]]+\]\s*$")
+SOURCE_OK = re.compile(
+    r"(hadi|approved|stamp|standards?\b|\b[TVAS]\d+\b|\br-\d+\b|\bn-\d+\b|unit[- ]?\d+)",
+    re.I,
+)
+NARROWING = re.compile(
+    r"(copy (this|the) (look|style|composition)|same (look|style|composition|framing) as"
+    r"|match the (look|style)|always use|in the style of|look like the example)",
+    re.I,
+)
+DEFECT_WORDS = re.compile(
+    r"(illegib|unreadab|typed|stock|continuity|split|seam|double|missing|wrong|"
+    r"off-brief|noise|covering|covers|overlap|clutter|invisible|unlabelled|unlabeled|"
+    r"generic|flat|pretend|repeat|duplicat|break|fail|reject|defect|error|drift)",
+    re.I,
+)
+
+
+def check_text(text, name="<text>"):
+    errs = []
+    counts = {"floor": 0, "decision": 0, "example": 0, "untagged": 0}
+    for i, raw in enumerate(text.splitlines(), 1):
+        m = BULLET.match(raw)
+        if not m:
+            continue
+        body = m.group(1).strip()
+        if body.startswith("("):  # placeholder lines like "(none yet...)"
+            continue
+        ex = EXAMPLE.match(body)
+        if ex:
+            counts["example"] += 1
+            fields = dict(re.findall(r"(\w+)=([^\s]+(?: [^=\s]+)*?)(?=\s+\w+=|$)", ex.group(1)))
+            cat = fields.get("category", "")
+            verdict = fields.get("verdict", "")
+            if cat not in ("workshop", "computer-space"):
+                errs.append(f"{name}:{i}: example category must be workshop|computer-space, got {cat!r}")
+            if verdict not in ("good", "bad"):
+                errs.append(f"{name}:{i}: example verdict must be good|bad, got {verdict!r}")
+            if not fields.get("trait"):
+                errs.append(f"{name}:{i}: example without trait= (a {verdict or '?'} example must name the trait it {'excludes' if verdict == 'bad' else 'demonstrates'}, never 'the look')")
+            if not fields.get("ref"):
+                errs.append(f"{name}:{i}: example without ref= (path or sha of the page shown)")
+            continue
+        fl = FLOOR.match(body)
+        if fl:
+            counts["floor"] += 1
+            defect, line = fl.group(1).strip(), fl.group(2).strip()
+            if len(defect) < 3 or not DEFECT_WORDS.search(defect):
+                errs.append(f"{name}:{i}: floor tag does not name a defect: {defect!r}")
+            if not EVIDENCE.search(line):
+                errs.append(f"{name}:{i}: floor line without [evidence] (bad example or run where the defect shipped)")
+            if NARROWING.search(line):
+                errs.append(f"{name}:{i}: floor line narrows legitimate variation (one-sided bias only): {line[:80]}")
+            continue
+        de = DECISION.match(body)
+        if de:
+            counts["decision"] += 1
+            source, line = de.group(1).strip(), de.group(2).strip()
+            if not SOURCE_OK.search(source):
+                errs.append(f"{name}:{i}: decision without a sourced origin (Hadi/approved/standards id/r-/n-): {source!r}")
+            continue
+        counts["untagged"] += 1
+        errs.append(f"{name}:{i}: untagged craft line (must be [floor: defect], [decision: source], or example:): {body[:80]}")
+    return errs, counts
+
+
+def selftest():
+    cases = [
+        # (text, should_pass, label)
+        ("- [floor: typed captions under art] Lettering lives in balloons, never typed under the picture. [U6 draft r2]\n", True, "floor ok"),
+        ("- [decision: Hadi 13:21, V1] Every local space is an object with 13 arrows.\n", True, "decision ok"),
+        ("- example: category=computer-space verdict=bad trait=typed-caption-under-art ref=plans/x/p3.png\n", True, "bad example ok"),
+        ("- example: category=workshop verdict=good trait=hand-lettered-balloon-clear-of-art ref=unit-01/p2.png\n", True, "good example ok"),
+        ("- Use a warm palette and centred composition.\n", False, "untagged taste refused"),
+        ("- [floor: style] Copy this look for every panel. [r1]\n", False, "floor without defect + narrowing refused"),
+        ("- [floor: illegible lettering] Balloons must stay readable at phone width.\n", False, "floor without evidence refused"),
+        ("- [floor: split frame] Always use the same composition as the example. [U8S3P4]\n", False, "narrowing floor refused"),
+        ("- [decision: my preference] Arrows are always gold.\n", False, "unsourced decision refused"),
+        ("- example: category=computer-space verdict=bad ref=plans/x/p3.png\n", False, "bad example without trait refused"),
+        ("- example: category=space verdict=good trait=glow ref=x.png\n", False, "bad category refused"),
+        ("- (none yet; lines here carry Hadi-Ref)\n", True, "placeholder skipped"),
+        ("# heading\n\nprose is not a craft line\n", True, "prose skipped"),
+    ]
+    ok = 0
+    for text, should_pass, label in cases:
+        errs, _ = check_text(text, "plant")
+        passed = not errs
+        if passed == should_pass:
+            ok += 1
+        else:
+            print(f"FAIL {label}: expected pass={should_pass} errs={errs}")
+    print(f"selftest {ok}/{len(cases)}")
+    return 0 if ok == len(cases) else 1
+
+
+def main(argv):
+    if "--selftest" in argv:
+        return selftest()
+    audit = "--audit" in argv
+    files = [a for a in argv if not a.startswith("--")]
+    if not files:
+        print(__doc__)
+        return 2
+    all_errs = []
+    for f in files:
+        if not os.path.isfile(f):
+            print(f"{f}: not a file")
+            return 2
+        errs, counts = check_text(open(f, encoding="utf-8").read(), f)
+        print(f"{f}: floor={counts['floor']} decision={counts['decision']} "
+              f"example={counts['example']} untagged={counts['untagged']} violations={len(errs)}")
+        all_errs += errs
+    for e in all_errs:
+        print(" ", e)
+    if audit:
+        print(f"audit: {len(all_errs)} violation(s) across {len(files)} file(s) (exit 0, migration debt)")
+        return 0
+    return 1 if all_errs else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
