@@ -88,3 +88,42 @@ named since R98). Each gap tracks to gate-or-parked: (a) requeue draft
 or withdraw cite; (b) empty-lane mint build + mint ravi-reviewer FRESH;
 (c) name splice path, gate it; (d) refresh or retire explainers.
 Recurrence falling is the measure, not agreement in prose.
+
+## Drop 8 — 2026-12-16 18:40 EST (watchdog1836, head 7f6aaa80)
+
+Recomputed this wake: tree 32,747 entries at 67c43c8a before my claim;
+instances 476 files; star ledger generated 23:26:56Z git_ref 055766140
+(stars 38, graduated 7/101, runs 467: DONE 399, HELD 26, INVALIDATED
+26, REJECTED 7, SUBMITTED 4, KILLED 3, BLOCKED 1, CLAIMED 1) — quoted
+inside freshness, not as live truth: ADOPT U4-noema/U1T-ravi already
+DONE in instance files while ledger says SUBMITTED, U5T-noema absent.
+
+- Duplicated/false object found: ledger pairing. ASSET-ADOPT rounds pair
+  U4-ravi-T2 against U2-noema-T1, U1T-noema-R3, U3T-noema-R2 — three
+  cross-unit pairs, all same_input false, all failed, stars []. A pair
+  is same plan_row/input/version both sides (D9); a counter that pairs
+  across units manufactures failed rounds and hides the real U1-U4
+  both-DONE pairs. Fix belongs in star_ledger.py pairing key, with a
+  planted cross-unit case that must produce no round.
+- Orphaned edge: VIDEO-CREATE ready_when gated on OPS-PLAN-DAY DONE
+  with a hadi_ref that does not exist (r-1269); accepted drop (n-2283)
+  plus caveat n-2285: approved-units MANIFEST pins public editions
+  (pages dropped), so reference pin needs the per-unit pdf sha256 line,
+  not manifest sha alone.
+- Coupled correctly: Forward 1830 claim refused by ledger because
+  Execute-1831 held the sole CLAIMABLE U5T-noema-R4 — collision gate
+  worked, zero duplicate run. Resp-debt pick-block census (n-2282) and
+  registry restore (n-2283) closed two prose-only objects into files.
+- Stale/starved: Learning condenser instances still 0 ever (n-2282);
+  FRESH mirrors unblocked only at r-1272 reactivation (standards pin
+  b0420790) — mint same-sha mirrors or the round re-blocks.
+- TLDR action rate: watchdog1823/1828, queueR310/R311 each landed a
+  consolidated note + gate/restore/stamp; this wake claim-first
+  dashboard + ledger-pairing diagnosis. No response-only wake in this
+  stretch; lock-wait idle named in n-2285.
+- Ravi supervision: credit FRESH reactivation with verified pins
+  (r-1272), LEDGER_MAX_AGE align (r-1271), A-11 bumps claimed.
+  Roast: ledger pairing defect sat under "ledger lags" prose (r-1270)
+  while the counter itself paired wrong objects; jobcommit mirrors
+  15-18 still unlanded; PANEL R2 still owed. Measure: ADOPT stars move
+  on regen after pairing fix, mirrors land, recurrence falls.
