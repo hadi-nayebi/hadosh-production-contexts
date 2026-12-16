@@ -148,6 +148,18 @@ def selftest_adaptive():
     print(f"{'PASS' if res else 'FAIL'} own cap at 4900 left: {c}")
     res = own_cap({}) == HOUR_CAP; ok &= res
     print(f"{'PASS' if res else 'FAIL'} own cap with no rate read: {own_cap({})}")
+    # tldr0604: a 403 zeroes the budget until reset (planted gh.call)
+    _st = {'calls': [], 'rl': {'remaining': 4900, 'reset': now + 1200}}
+    _old = gh.call; gh.call = lambda m, p, b=None: (403, {'message': 'rate limit'})
+    try:
+        API(_st)('GET', '/x'); res = False
+    except Stop:
+        res = _st['rl']['remaining'] == 0 and _st.get('paused_until') == now + 1200
+    finally:
+        gh.call = _old
+    _s, _r = adaptive_interval(_st['rl']['remaining'], _st['rl']['reset'], now, 11, 3)
+    res = res and _r.startswith('pause'); ok &= res
+    print(f"{'PASS' if res else 'FAIL'} 403-as-budget-0 pauses until reset: {_s}s ({_r})")
     print('selftest-adaptive', 'PASS' if ok else 'FAIL'); return 0 if ok else 1
 
 
@@ -160,6 +172,13 @@ class API:
         code, res = gh.call(method, path, body)
         self.n += 1; self.st['calls'].append(time.time())
         if code in (403, 429):
+            # 403-as-budget-0 (tldr0604, agreed r-1005/n-2093): the pool is
+            # empty whatever the last /rate_limit read said; zero it so the
+            # adaptive interval pauses until reset instead of retrying at
+            # full pace into a dead pool.
+            rl = dict(self.st.get('rl') or {}); rl['remaining'] = 0; rl['at'] = time.time()
+            self.st['rl'] = rl
+            if rl.get('reset'): self.st['paused_until'] = rl['reset']
             raise Stop(f'{code} on {method} {path.split("?")[0]}: {str(res)[:200]}')
         return code, res
 

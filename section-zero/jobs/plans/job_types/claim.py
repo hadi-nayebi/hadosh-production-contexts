@@ -148,6 +148,29 @@ def git_list(fetch=True, ref=None):
     return [x for x in r.stdout.split() if x.endswith(".lock")] if r.returncode == 0 else []
 
 
+def git_type_version(tid, ref):
+    """Version of tid in the pinned git head, or None (tldr0604, agreed
+    r-1005/n-2093: fresh-git version authoritative, local fallback).
+    A stale local tree otherwise mints a lock for a superseded version
+    while the other lead claims the current one — both 'win'."""
+    types_root = os.path.dirname(os.path.dirname(GITDIR))
+    r = subprocess.run(["git", "-C", REPO, "ls-tree", "-r", "--name-only",
+                        f"{ref}:{types_root}"], capture_output=True, text=True)
+    if r.returncode != 0:
+        return None
+    for rel in r.stdout.split():
+        parts = rel.split("/")
+        if parts[-1] == f"{tid}.md" and not any(p.startswith("_") for p in parts[:-1]):
+            s = subprocess.run(["git", "-C", REPO, "show", f"{ref}:{types_root}/{rel}"],
+                               capture_output=True, text=True)
+            if s.returncode == 0:
+                m = re.search(r"^version:\s*(\d+)", s.stdout, re.M)
+                if m:
+                    return int(m.group(1))
+            return None
+    return None
+
+
 def take(tid, kind, lead, stream, use_git=False, ttl=TTL, fetch=True):
     ver = type_version(tid)
     if ver is None:
@@ -155,7 +178,19 @@ def take(tid, kind, lead, stream, use_git=False, ttl=TTL, fetch=True):
     name = lock_name(tid, kind, ver)
     if use_git:
         try:
-            g = git_lock(name, fetch)
+            require_repo()
+            if fetch:
+                git_fetch()
+            ref = pinned_head()
+            gver = git_type_version(tid, ref)
+            if gver is None:
+                print(f"claim: WARNING {tid} version unreadable in fresh git; "
+                      f"falling back to local v{ver}")
+            elif gver != ver:
+                print(f"claim: WARNING local {tid} v{ver} != fresh git v{gver}; "
+                      f"claiming v{gver} (sync your tree)")
+                ver = gver; name = lock_name(tid, kind, ver)
+            g = git_lock(name, fetch=False, ref=ref)
         except FetchError as e:
             print(f"claim: {e} -- refusing on a possibly stale head"); return 2
         if g and g.get("lead") != lead and age_min(g) < ttl:
@@ -347,6 +382,27 @@ def selftest():
     run("add", "-A"); run("-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "y")
     run("update-ref", "FETCH_HEAD", "HEAD")
     case("expired git lock of other lead does not block", take("Y-TWO", "fix", "ravi", "s8", use_git=True, fetch=False) == 0)
+    # tldr0604 fresh-git version: git says Y-TWO v5, local tree stale v1 ->
+    # lock must be v5 with a warning, never a v1 lock beside the real round
+    import io as _io, contextlib as _cl
+    os.makedirs(os.path.join(g, "section-zero/jobs/plans/job_types/pdf"), exist_ok=True)
+    open(os.path.join(g, "section-zero/jobs/plans/job_types/pdf/Y-TWO.md"), "w").write(
+        "---\ntype_id: Y-TWO\nversion: 5\n---\n")
+    run("add", "-A"); run("-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "v5")
+    run("update-ref", "FETCH_HEAD", "HEAD")
+    _buf = _io.StringIO()
+    with _cl.redirect_stdout(_buf):
+        _rc = take("Y-TWO", "review", "ravi", "s8b", use_git=True, fetch=False)
+    case("fresh-git v5 beats stale local v1 (lock v5 + warning)",
+         _rc == 0 and os.path.exists(os.path.join(LOCKS, "Y-TWO.review.v5.lock"))
+         and "fresh git v5" in _buf.getvalue())
+    open(os.path.join(types, "pdf", "W-THREE.md"), "w").write("---\ntype_id: W-THREE\nversion: 2\n---\n")
+    _buf = _io.StringIO()
+    with _cl.redirect_stdout(_buf):
+        _rc = take("W-THREE", "review", "ravi", "s8c", use_git=True, fetch=False)
+    case("type absent in git falls back to local version + warning",
+         _rc == 0 and os.path.exists(os.path.join(LOCKS, "W-THREE.review.v2.lock"))
+         and "falling back to local v2" in _buf.getvalue())
     # concurrent takeover of one expired lock: exactly one contender wins
     pz = os.path.join(LOCKS, lock_name("X-ONE", "fix", 3))
     open(tf, "w").write("---\ntype_id: X-ONE\nversion: 3\n---\n")

@@ -1,0 +1,109 @@
+[
+ {
+  "job_id": "TLDR-0604c",
+  "author": "ravi",
+  "files": [
+   "job_types/claim.py"
+  ],
+  "deletes": [],
+  "lines_added": 57,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "tldr0604 claim.py fresh-git version authoritative, local fallback+warning, planted selftest 29/29",
+  "enqueued_at": 1797419526.0828276
+ },
+ {
+  "job_id": "TLDR-B0608",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-DRAFT-U13S3-ravi-PROD-submit.md",
+   "hq/lane_tldr/TestB/20261216-0608.md",
+   "hq/lane_tldr/TestB/20261216-0608.session.log",
+   "job_instances/PDF-SEG-DRAFT-U13S3-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U13S3-ravi-PROD/briefs/P6.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U13S3-ravi-PROD/briefs/P6.txt",
+   "job_instances/PDF-SEG-DRAFT-U13S3-ravi-PROD/briefs/P7.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U13S3-ravi-PROD/briefs/P7.txt",
+   "job_instances/PDF-SEG-DRAFT-U13S3-ravi-PROD/briefs/P8.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U13S3-ravi-PROD/briefs/P8.txt",
+   "job_instances/PDF-SEG-DRAFT-U13S3-ravi-PROD/draft.json"
+  ],
+  "deletes": [],
+  "lines_added": 141,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0608 PDF-SEG-DRAFT-U13S3-ravi-PROD submitted",
+  "enqueued_at": 1797419526.633363
+ },
+ {
+  "job_id": "TLDR-0612",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0608-resp.md",
+   "hq/lane_tldr/TestB/20261216-0608-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0608 accept U13S3 draft",
+  "enqueued_at": 1797419611.6228907
+ },
+ {
+  "job_id": "TLDR-0604d",
+  "author": "ravi",
+  "files": [
+   "context/pusher.py"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "tldr0604 pusher 403-as-budget-0 until reset, planted selftest-adaptive PASS",
+  "enqueued_at": 1797419611.8766022
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0443-1216",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/70513.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-16 06:43 EST (62028)",
+  "enqueued_at": 1797419616.8143072
+ },
+ {
+  "job_id": "SWEEP-0614",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-0605-resp.md",
+   "hq/team_ravi/production-20261216-0610__production__0610.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
