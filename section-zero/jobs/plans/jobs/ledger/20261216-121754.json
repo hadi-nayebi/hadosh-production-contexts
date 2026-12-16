@@ -1,0 +1,69 @@
+[
+ {
+  "job_id": "TLDR-1214b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1054.lock",
+   "hq/inbox_ravi/r-1054.md",
+   "plan/DESIGN_LOG.md"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "r-1054 answering n-2182/n-2183 + DESIGN_LOG D26 two empty test slots",
+  "enqueued_at": 1797441400.9176369
+ },
+ {
+  "job_id": "CLAIM-TestB-1216",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U8-ravi-R5.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-ASSEMBLE-U8-ravi-R5 by TestB-1216 before work",
+  "enqueued_at": 1797441432.8098686
+ },
+ {
+  "job_id": "SYNC-MERGE-1217",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1217",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1214-resp.md",
+   "hq/team_ravi/context-20261216-1215__context__1215.md",
+   "hq/team_ravi/production-20261216-1215__production__1215.md",
+   "hq/team_ravi/testb-20261216-1215__testb__1215.md"
+  ],
+  "deletes": [],
+  "lines_added": 48,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 23 drifted text files"
+ }
+]

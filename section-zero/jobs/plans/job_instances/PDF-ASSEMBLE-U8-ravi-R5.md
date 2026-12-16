@@ -97,7 +97,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U8-ravi-R5
 type_version: 11
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'ASSEMBLE round 5 test on Unit 8 at v11: every segment SEG-IMAGE DONE (S1-S6, 15 panels), segments.json DONE, score_source pinned at mint (pdfscore 8 by minting lead, same pin both sides); new
   input per vary rule (R4=U10); CLAIMABLE for Context lane pick, no hand run; minted tldr1154, ledger ASSEMBLE 3/5'
@@ -191,6 +191,7 @@ history:
 - 2026-12-16T17:04:25+00:00 CLAIMED->BLOCKED score_source pin minted as pretty multiline JSON; deliverable 7 hashes single score_source line, impossible as minted - remint with compact pin (same pin both
   sides)
 - '2026-12-16T17:15:46+00:00 BLOCKED->CLAIMABLE attempt 1: score pin compacted to single-line JSON (same values, sha b802cb46) + deliverable-7 hash updated both sides; mint now refuses multiline pin (tldr1214)'
+- 2026-12-16T17:17:11+00:00 CLAIMABLE->CLAIMED by TestB-1216
 held_since: '2026-12-16T17:04:25+00:00'
 attempt_history:
 - id: PDF-ASSEMBLE-U8-ravi-R5
@@ -200,10 +201,12 @@ attempt_history:
   cause: score pin compacted to single-line JSON (same values, sha b802cb46) + deliverable-7 hash updated both sides; mint now refuses multiline pin (tldr1214)
 changes:
 - score pin compacted to single-line JSON (same values, sha b802cb46) + deliverable-7 hash updated both sides; mint now refuses multiline pin (tldr1214)
-claimed_by: ''
-claimed_at: ''
-kill_at: ''
+claimed_by: TestB-1216
+claimed_at: '2026-12-16T17:17:11+00:00'
+kill_at: '2026-12-16T17:37:11+00:00'
 chain_strikes: 0
+skill_path: plans/job_types/_skills/PDF-ASSEMBLE.skill.md
+skill_sha: 62f65827833bd8e095e4e09fc0c626d4cf5f1fc2eb2d9ae166dfe503254c1556
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start
