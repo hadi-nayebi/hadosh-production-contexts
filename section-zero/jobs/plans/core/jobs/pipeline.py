@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""PIPELINE.md generator (Hadi 2026-12-16 04:10, r-981): three lists, always current.
+
+TESTING      types in star rounds (star ledger, not graduated) + their live instances
+GRADUATED    graduated types + every production instance minted/waiting/done
+NEXT-TO-TEST catalog types with no instance yet, upstream layers first
+
+Generated from job_instances/*.md front matter + star_ledger.json + catalog
+type files. Never hand-edit PIPELINE.md; rerun this. A stale list is a defect:
+--check refuses when the file on disk differs from a fresh generation
+(timestamp line excluded).
+"""
+import json, os, re, sys
+from collections import Counter, defaultdict
+from datetime import datetime, timezone
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PLANS = os.path.normpath(os.path.join(HERE, "..", ".."))
+# upstream-first layer order: context/PDF before assets before assembly/render
+GROUP_ORDER = ["ops", "pdf", "transcript", "audio", "visual", "asset",
+               "structure", "json", "render", "review", "plan"]
+
+def fm(path):
+    d = {}
+    try: text = open(path, encoding="utf-8", errors="replace").read()
+    except OSError: return d
+    if not text.startswith("---"): return d
+    for line in text.split("\n---", 1)[0].splitlines()[1:]:
+        m = re.match(r"^([a-z_]+):\s*(.*?)\s*$", line)
+        if m: d[m.group(1)] = m.group(2).strip("'\"")
+    return d
+
+def collect(plans=PLANS):
+    inst = []
+    idir = os.path.join(plans, "job_instances")
+    for f in sorted(os.listdir(idir)) if os.path.isdir(idir) else []:
+        if f.endswith(".md"):
+            d = fm(os.path.join(idir, f)); d["_file"] = f; inst.append(d)
+    ledger = {}
+    try:
+        doc = json.load(open(os.path.join(plans, "job_types", "_plan_jobs", "star_ledger.json")))
+        ledger = {j["type"]: j for j in doc.get("jobs") or []}
+    except Exception: pass
+    catalog = {}
+    tdir = os.path.join(plans, "job_types")
+    for root, dirs, files in os.walk(tdir):
+        dirs[:] = [d for d in dirs if not d.startswith("_")]
+        for f in files:
+            if f.endswith(".md"):
+                d = fm(os.path.join(root, f))
+                if d.get("type_id"): catalog[d["type_id"]] = d
+    return inst, ledger, catalog
+
+def render(inst, ledger, catalog, now=None):
+    now = now or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    by_type = defaultdict(list)
+    for i in inst: by_type[i.get("type_id", "?")].append(i)
+    states = Counter(i.get("lifecycle", "?") for i in inst)
+    claimable = [i for i in inst if i.get("lifecycle") == "CLAIMABLE"]
+    submitted = [i for i in inst if i.get("lifecycle") == "SUBMITTED"]
+    out = [f"# PIPELINE — testing / graduated / next (generated {now} by core/jobs/pipeline.py; do not hand-edit)",
+           "", f"Instances {len(inst)}: " + ", ".join(f"{k} {v}" for k, v in sorted(states.items()))
+           + f". Claimable now {len(claimable)}"
+           + " (" + ", ".join(f"{k} {v}" for k, v in sorted(Counter(
+               (i.get('side','?') + '/' + (i.get('run_kind') or 'test')) for i in claimable).items())) + ")"
+           + f"; awaiting cross-review {len(submitted)}.", ""]
+    def rows(types, kind=None):
+        for t in types:
+            j = ledger.get(t, {})
+            live = [i for i in by_type.get(t, []) if kind is None or (i.get("run_kind") or "test") == kind]
+            c = Counter(i.get("lifecycle", "?") for i in live)
+            stars = len(j.get("stars") or [])
+            out.append(f"- {t} v{j.get('current_version','?')} stars {stars}/5"
+                       + (f" post-star versions {j['versions_since_last_star']}" if j.get("versions_since_last_star") else "")
+                       + " | " + (", ".join(f"{k} {v}" for k, v in sorted(c.items())) or "no instances"))
+            for i in sorted(live, key=lambda x: x.get("instance_id", "")):
+                if i.get("lifecycle") in ("CLAIMABLE", "SUBMITTED", "HELD", "CLAIMED", "RUNNING", "ESCALATED"):
+                    out.append(f"  - {i.get('instance_id')} {i.get('lifecycle')}"
+                               + (f" held_on {i['held_on']}" if i.get("held_on") else ""))
+    testing = sorted(t for t, j in ledger.items() if not j.get("graduated"))
+    graduated = sorted(t for t, j in ledger.items() if j.get("graduated"))
+    out += ["## TESTING (in star rounds, not graduated)", ""]; rows(testing)
+    out += ["", "## GRADUATED (production instances minted for this video)", ""]; rows(graduated, kind="production")
+    tested = set(ledger) | set(by_type)
+    nxt = [t for t in catalog if t not in tested]
+    nxt.sort(key=lambda t: (GROUP_ORDER.index(catalog[t].get("group", ""))
+                            if catalog[t].get("group") in GROUP_ORDER else 99, t))
+    out += ["", f"## NEXT-TO-TEST ({len(nxt)} catalog types, no instance yet; upstream group first, "
+            "rank inside a group by instances graduation unlocks — set at mint planning)", ""]
+    for t in nxt:
+        out.append(f"- {t} ({catalog[t].get('group','?')}/{catalog[t].get('subgroup','?')})")
+    out.append("")
+    return "\n".join(out)
+
+def main(argv):
+    if "--selftest" in argv:
+        inst = [{"type_id": "A", "instance_id": "A-1", "lifecycle": "CLAIMABLE", "side": "noema"},
+                {"type_id": "B", "instance_id": "B-1", "lifecycle": "DONE", "run_kind": "production"}]
+        led = {"A": {"graduated": False, "stars": [1, 2], "current_version": 3},
+               "B": {"graduated": True, "stars": [1]*5, "current_version": 2}}
+        cat = {"A": {"group": "pdf"}, "B": {"group": "pdf"}, "C": {"group": "asset"}}
+        s = render(inst, led, cat, now="T")
+        assert "## TESTING" in s and "- A v3 stars 2/5" in s and "A-1 CLAIMABLE" in s
+        assert "- B v2 stars 5/5" in s and "- C (asset/?)" in s and "Claimable now 1" in s
+        print("pipeline selftest 4/4 PASS"); return 0
+    text = render(*collect())
+    dest = os.path.join(PLANS, "plan", "PIPELINE.md")
+    if "--check" in argv:
+        try: cur = open(dest, encoding="utf-8").read()
+        except OSError: print("PIPELINE.md missing"); return 1
+        strip = lambda s: "\n".join(l for l in s.splitlines() if not l.startswith("# PIPELINE"))
+        if strip(cur) != strip(text): print("PIPELINE.md stale: rerun pipeline.py"); return 1
+        print("PIPELINE.md current"); return 0
+    open(dest, "w", encoding="utf-8").write(text)
+    print(f"wrote {dest} ({len(text.splitlines())} lines)"); return 0
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
