@@ -1,0 +1,10 @@
+session_id: fwd1642-071d1bed2264cbdc
+RUN sync.py head 16137f313ef2792e677bba1c0e8015ccdc378589 fetch 17 exit 0
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 lanes.noema.yaml Forward builder max_claimed 1 exit 0
+DECIDE 1636-resp landed since 1639 wake, 1639-resp missing first wake after it, picker may run; R13/R18/R19 CLAIMABLE at head
+RUN grep jobcommit.py:51 hardcoded polish L, polish/plans only hq/ exit 0
+RUN lane_wake.py --lane Forward --worker Forward-1642 --side noema --claim exit 6 (ledger-skip R13 Forward-1639, R11 Execute-1640, claim-commit failed R14)
+BLOCKED claim-commit failed R14 jobcommit REFUSED path job_instances/ASSET-PLAN-U4-noema-R14.md; do not work job, claim nothing landed
+DECIDE picked none, MINIMAL TLDR, actions route resp pairs + HELD/requeue + leads code gate
+RUN verify ~/.sz_claim_ledger.jsonl recorded R14 Forward-1642 exit 0
+RUN write TLDR+session log exit 0
