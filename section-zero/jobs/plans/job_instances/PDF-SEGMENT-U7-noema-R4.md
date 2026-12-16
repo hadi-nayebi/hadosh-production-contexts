@@ -95,6 +95,8 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U7-noema-R4
 type_version: 16
+lifecycle: BLOCKED
+held_on: 'standards injection: lane_wake exit 4 cannot read video.json (no video_json fill; pinned STANDARDS.draft.json not injected, no standards{} wrapper) — STOP before segmentation'
 lifecycle: CLAIMABLE
 held_on: ''
 objective: 'Job 1 round 4 (star 4/5 attempt) on PDF-SEGMENT v16: segment unit-07 locked transcript, new real input per vary-input ruling Hadi 23:28, same canonical input as Ravi side; instance-folder target
@@ -123,10 +125,10 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Context-2340
+claimed_at: '2026-12-16T04:41:01+00:00'
 maker_run: ''
-held_since: ''
+held_since: '2026-12-16T04:41:49+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -135,6 +137,11 @@ writer: Noema
 reviewer_writer: Ravi
 history:
 - 2026-12-16T04:36:30+00:00 PLANNED->PENDING minted
+- 2026-12-16T04:40:59+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-16T04:41:01+00:00 CLAIMABLE->CLAIMED by Context-2340
+- '2026-12-16T04:41:49+00:00 CLAIMED->BLOCKED standards injection: lane_wake exit 4 cannot read video.json (no video_json fill; pinned STANDARDS.draft.json not injected, no standards{} wrapper) — STOP before
+  segmentation'
+kill_at: '2026-12-16T05:01:01+00:00'
 - 2026-12-16T04:40:35+00:00 PENDING->CLAIMABLE inputs ready
 ---
 

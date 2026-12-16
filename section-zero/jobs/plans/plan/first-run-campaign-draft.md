@@ -19,6 +19,26 @@ next job. Composites only after their children pass. Every run is timed
 (claimed_at → done_at, own_minutes) and the multi-day plan continues in
 between, planned from measured times. Nothing mints until Hadi says go.
 
+### Status 2026-12-15 23:40 — unit of five, round 4 on unit-07 (vary-input)
+- Stars: PDF-SEGMENT 3/5, PDF-SEG-DRAFT 3/5, PDF-SEG-CONTEXT 3/5,
+  OPS-LANE-TLDR 0/5, OPS-LANE-RESPOND 0/5; graduated 0/98, 480 stars to go.
+- Vary-input (Hadi 23:28): round 4 = unit-07, round 5 = unit-08, never the
+  same unit/segment twice in a row, never Units 1-5; outputs kept as real
+  drafts, Unit 7+ reaches Hadi only after Unit 6 is stamped. All six U6 R4
+  instances HELD superseded; PDF-SEGMENT-U7-ravi-R4 v16 CLAIMABLE minted
+  (transcript b7665d70, compartment a6ac1a10); Noema U7 side owed by her
+  lead; CONTEXT/DRAFT U7 mint after segment output exists, on its S1.
+- Context pairs: 2310 cross-reviewed PASS by Noema (minors: stamps
+  handoff-free + commit sha unbound, worker voice note, resp decision mix);
+  2320 BLOCKED correct (standards STOP F1, cap auto-unlock F2 fixed in
+  jobs.py readiness wake2323); 2330 picked none (own BLOCKED blocks lane)
+  — P2-noema parked BLOCKED->HELD cap+standards 23:36 so the lane picks
+  U7 R4 next wake. OPS-LANE-TLDR v3 fixes r1 majors (D1 bound, D2 front
+  matter + claimed_by, history_read Hadi 23:34).
+- Catalog: accept 97 / stale 1 of 98 (PDF-ASSEMBLE r11 accept v10;
+  PDF-SEG-DRAFT v12 review still owed Ravi). OPS pair enters ASSIGNMENT
+  when the frame is ratified; denominator then 100.
+
 ### Measured minutes (manifesto 2026-12-15 21:00)
 Source: instance front matter + history/step stamps in plans/job_instances/
 (times UTC in files, EST = UTC-5; done_at below is the submit stamp the
