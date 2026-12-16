@@ -1,0 +1,1007 @@
+{
+ "unit": "unit-02",
+ "pdf_sha": "b07e4a918420ea08",
+ "registry_sha": "eb9689f4e89f0b8b",
+ "transcript_sha": "71f409d05aaaa245",
+ "panels_walked": [
+  "p1.1",
+  "p1.2",
+  "p1.3",
+  "p1.4",
+  "p2.1",
+  "p2.2",
+  "p2.3",
+  "p2.4",
+  "p3.1",
+  "p3.2",
+  "p3.3",
+  "p3.4",
+  "p4.1",
+  "p4.2",
+  "p4.3",
+  "p4.4",
+  "p5.1",
+  "p5.2",
+  "p5.3",
+  "p5.4",
+  "p6.1",
+  "p6.2",
+  "p6.3",
+  "p6.4",
+  "p7.1",
+  "p7.2",
+  "p7.3",
+  "p7.4",
+  "p8.1",
+  "p8.2",
+  "p8.3",
+  "p8.4",
+  "p9.1",
+  "p9.2",
+  "p9.3",
+  "p9.4",
+  "p10.1",
+  "p10.2",
+  "p10.3",
+  "p10.4",
+  "p11.1",
+  "p11.2",
+  "p11.3",
+  "p11.4",
+  "p12.1",
+  "p12.2",
+  "p12.3",
+  "p12.4",
+  "p13.1",
+  "p13.2",
+  "p13.3",
+  "p13.4",
+  "p14.1",
+  "p14.2",
+  "p14.3",
+  "p14.4",
+  "p15.1",
+  "p15.2",
+  "p15.3",
+  "p15.4",
+  "p16.1",
+  "p16.2",
+  "p16.3",
+  "p16.4"
+ ],
+ "empty_panels": [
+  {
+   "panel": "p1.1",
+   "reason": "score-page"
+  },
+  {
+   "panel": "p1.2",
+   "reason": "score-page"
+  },
+  {
+   "panel": "p1.3",
+   "reason": "score-page"
+  },
+  {
+   "panel": "p1.4",
+   "reason": "score-page"
+  },
+  {
+   "panel": "p7.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p7.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p7.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p7.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p8.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p8.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p8.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p8.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p9.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p9.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p9.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p9.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p10.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p10.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p10.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p10.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p11.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p11.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p11.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p11.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p12.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p12.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p12.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p12.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p13.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p13.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p13.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p13.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p14.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p14.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p14.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p14.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p15.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p15.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p15.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p15.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p16.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p16.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p16.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p16.4",
+   "reason": "appendix"
+  }
+ ],
+ "assets": [
+  {
+   "id": "u2-001",
+   "medium": "blender",
+   "role": "pale green-grey tray with green rim on wooden table",
+   "cite": [
+    "p2.1",
+    "p2.2",
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u2-002",
+   "medium": "image",
+   "role": "warm wooden tabletop surface background",
+   "cite": [
+    "p2.1",
+    "p2.2",
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4"
+   ],
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u2-003",
+   "medium": "blender",
+   "role": "closed red book at table top left corner",
+   "cite": [
+    "p2.2",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p6.3",
+    "p6.4"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u2-004",
+   "medium": "blender",
+   "role": "cream computer keyboard corner at table top right",
+   "cite": [
+    "p2.2"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u2-005",
+   "medium": "blender",
+   "role": "canoe vessel sticker",
+   "cite": [
+    "p2.1",
+    "p2.2",
+    "p2.3",
+    "p2.4",
+    "p3.3",
+    "p3.4",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u2-006",
+   "medium": "blender",
+   "role": "yacht vessel sticker",
+   "cite": [
+    "p2.1",
+    "p2.3",
+    "p2.4",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u2-007",
+   "medium": "blender",
+   "role": "galleon vessel sticker with sails",
+   "cite": [
+    "p2.1",
+    "p2.3",
+    "p2.4",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u2-008",
+   "medium": "motion",
+   "role": "canoe cream label card",
+   "cite": [
+    "p2.1",
+    "p2.2",
+    "p2.3",
+    "p2.4",
+    "p3.3",
+    "p3.4",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u2-009",
+   "medium": "motion",
+   "role": "yacht cream label card",
+   "cite": [
+    "p2.1",
+    "p2.3",
+    "p2.4",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u2-010",
+   "medium": "motion",
+   "role": "galleon cream label card",
+   "cite": [
+    "p2.1",
+    "p2.3",
+    "p2.4",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u2-011",
+   "medium": "motion",
+   "role": "anything cream label card over eight",
+   "cite": [
+    "p4.1",
+    "p4.2"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u2-012",
+   "medium": "motion",
+   "role": "c. 1600 era tag on brass clip above galleon",
+   "cite": [
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u2-013",
+   "medium": "motion",
+   "role": "hand-lettered speech balloon lettering",
+   "cite": [
+    "p2.1",
+    "p2.2",
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u2-014",
+   "medium": "motion",
+   "role": "thin green number line with ticks on tray",
+   "cite": [
+    "p2.1",
+    "p2.2",
+    "p2.3",
+    "p2.4",
+    "p3.1"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u2-015",
+   "medium": "motion",
+   "role": "numerals 2 4 8 under the number line",
+   "cite": [
+    "p2.1",
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u2-016",
+   "medium": "motion",
+   "role": "brass rule 0 to 8 with stops on tray",
+   "cite": [
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u2-017",
+   "medium": "motion",
+   "role": "quoted twice token on the number line between 4 and 8",
+   "cite": [
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u2-018",
+   "medium": "blender",
+   "role": "wooden size guide with arrow groove and stops",
+   "cite": [
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u2-019",
+   "medium": "motion",
+   "role": "brass index arrow marker travelling in size guide groove",
+   "cite": [
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u2-020",
+   "medium": "motion",
+   "role": "order register with three teal keys set into size guide",
+   "cite": [
+    "p6.2",
+    "p6.3",
+    "p6.4"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u2-021",
+   "medium": "motion",
+   "role": "leaf card standing on table left",
+   "cite": [
+    "p6.2",
+    "p6.3",
+    "p6.4"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u2-022",
+   "medium": "motion",
+   "role": "key card standing beside leaf card",
+   "cite": [
+    "p6.2",
+    "p6.3",
+    "p6.4"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u2-023",
+   "medium": "motion",
+   "role": "small dark-green 4 counter disc",
+   "cite": [
+    "p2.3",
+    "p2.4",
+    "p6.1",
+    "p6.2"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u2-024",
+   "medium": "motion",
+   "role": "red ribbon hanging from c. 1600 tag",
+   "cite": [
+    "p6.3",
+    "p6.4"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u2-025",
+   "medium": "motion",
+   "role": "bracketed 8 galleon tag under order register",
+   "cite": [
+    "p6.4"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u2-026",
+   "medium": "blender",
+   "role": "small brass setting tool lowering anything label",
+   "cite": [
+    "p4.1"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u2-027",
+   "medium": "motion",
+   "role": "brass keeper latching onto galleon key",
+   "cite": [
+    "p6.2"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u2-028",
+   "medium": "motion",
+   "role": "carriage marker with left right arrows under galleon",
+   "cite": [
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u2-029",
+   "medium": "motion",
+   "role": "ink link arc from 4 to 8 under numerals",
+   "cite": [
+    "p4.2"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u2-030",
+   "medium": "motion",
+   "role": "thin lookup stroke from 4 counter up to yacht label",
+   "cite": [
+    "p2.3"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u2-031",
+   "medium": "motion",
+   "role": "name-tag tie string from 4 counter to yacht label",
+   "cite": [
+    "p2.4",
+    "p6.1"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u2-032",
+   "medium": "blender",
+   "role": "overhead locked camera and warm tabletop lighting setup",
+   "cite": [
+    "p2.1",
+    "p2.2",
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4"
+   ],
+   "producer": "BL-LIGHT-CAMERA",
+   "depends": "u2-001"
+  },
+  {
+   "id": "u2-033",
+   "medium": "blender",
+   "role": "camera push settling overhead on tray animation",
+   "cite": [
+    "p2.2"
+   ],
+   "producer": "BL-ANIMATE",
+   "depends": "u2-001"
+  },
+  {
+   "id": "u2-034",
+   "medium": "motion",
+   "role": "canoe sticker landing on tray with cream label",
+   "cite": [
+    "p2.2"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u2-035",
+   "medium": "motion",
+   "role": "yacht sticker landing above 4 with label",
+   "cite": [
+    "p2.1"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u2-036",
+   "medium": "motion",
+   "role": "galleon sticker landing above 8 with label",
+   "cite": [
+    "p2.1"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u2-037",
+   "medium": "motion",
+   "role": "numeral 8 fading in under galleon",
+   "cite": [
+    "p2.1"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u2-038",
+   "medium": "motion",
+   "role": "dark-green 4 counter arriving under the 4",
+   "cite": [
+    "p2.3"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u2-039",
+   "medium": "motion",
+   "role": "yacht label turning dark green with cream letters",
+   "cite": [
+    "p2.4",
+    "p6.1"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u2-040",
+   "medium": "motion",
+   "role": "boats and labels lifted away leaving bare line and numerals",
+   "cite": [
+    "p3.1"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u2-041",
+   "medium": "motion",
+   "role": "brass rule folding out over number line arm swinging to 8",
+   "cite": [
+    "p3.1"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u2-042",
+   "medium": "motion",
+   "role": "twice token pulse and glow on stressed word",
+   "cite": [
+    "p3.1",
+    "p3.4",
+    "p4.2"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u2-043",
+   "medium": "motion",
+   "role": "vessel labels trading places above the line",
+   "cite": [
+    "p3.3",
+    "p3.4"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u2-044",
+   "medium": "motion",
+   "role": "setting tool lowering anything label over eight",
+   "cite": [
+    "p4.1"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u2-045",
+   "medium": "motion",
+   "role": "word cards dimming while ink link draws beneath numerals",
+   "cite": [
+    "p4.2"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u2-046",
+   "medium": "motion",
+   "role": "cards rule numerals and twice token clearing from tray",
+   "cite": [
+    "p4.2",
+    "p4.3"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u2-047",
+   "medium": "motion",
+   "role": "wooden size guide sliding into empty tray",
+   "cite": [
+    "p4.3",
+    "p4.4"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u2-048",
+   "medium": "motion",
+   "role": "three vessels landing in size order on guide stops",
+   "cite": [
+    "p4.4"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u2-049",
+   "medium": "motion",
+   "role": "brass index arrow travelling right as farther right means larger",
+   "cite": [
+    "p4.4"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u2-050",
+   "medium": "motion",
+   "role": "c. 1600 era tag dropping above galleon",
+   "cite": [
+    "p5.1"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u2-051",
+   "medium": "motion",
+   "role": "galleon label sliding left on carriage impression toward yacht",
+   "cite": [
+    "p5.2"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u2-052",
+   "medium": "motion",
+   "role": "galleon sliding back right on carriage with teal arrow pointing right",
+   "cite": [
+    "p5.3"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u2-053",
+   "medium": "motion",
+   "role": "small 4 counter moving up beside c. 1600 tag",
+   "cite": [
+    "p6.1",
+    "p6.2"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u2-054",
+   "medium": "motion",
+   "role": "order register setting into guide keeper latching galleon key",
+   "cite": [
+    "p6.2"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u2-055",
+   "medium": "motion",
+   "role": "leaf and key cards folding open on table left",
+   "cite": [
+    "p6.2"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u2-056",
+   "medium": "motion",
+   "role": "small red ribbon dropping from c. 1600 tag",
+   "cite": [
+    "p6.3"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u2-057",
+   "medium": "motion",
+   "role": "bracketed 8 tag appearing under register hinge-out",
+   "cite": [
+    "p6.4"
+   ],
+   "producer": "MG-EFFECT"
+  }
+ ]
+}

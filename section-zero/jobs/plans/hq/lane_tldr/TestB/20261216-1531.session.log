@@ -1,0 +1,40 @@
+session_id: worker-TestB-20261216-1531-f2b442c1
+15:31:57 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; read plans/job_types/ops/OPS-LANE-TLDR.md
+15:31:59 step 1 EXIT 0 fresh git fetch
+15:32:11 step 2 RUN ls lane_tldr/TestB tail; grep picked-none recent; git ls-tree FETCH_HEAD plans/hq/lane_tldr/TestB/ | tail
+15:32:12 step 2 EXIT 0 prev TLDR 1525 resp check
+15:32:15 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1531 --side ravi --claim
+15:32:41 step 3 EXIT 0 lane_wake output in scratch/testb-1531-wake.txt
+15:32:47 step 4 RUN read HISTORY 6 files + claimed instance ASSET-PLAN-U2-ravi-R17.md front matter/deliverables
+15:32:47 step 4 EXIT 0 history+instance to scratch
+15:32:52 step 5 RUN grep claimed_head/history resp/later; cat registry; ls asset types; sha256 sources; FETCH_HEAD
+15:32:52 step 5 EXIT 0 context inspected
+15:32:59 step 6 RUN render unit-02 PDF pages to scratch (pdftoppm) + contact sheets
+15:33:15 step 6 EXIT 0 pages rendered
+15:33:21 step 7 RUN python PIL contact sheets 4-up
+15:33:32 step 7 EXIT 0 contact sheets
+15:33:50 step 8 RUN ls prior U2 asset plans + plan_check producer/medium rules
+15:33:50 step 8 EXIT 0 prior plans listed
+15:33:54 step 9 RUN sed plan_check PRODUCERS/MEDIA; inspect prior U2 R12 plan shape (rows/panels)
+15:33:54 step 9 EXIT 0 producers+prior shape
+15:34:14 step 10 RUN list prior U2 R12 row medium/producer/role (convention check only)
+15:34:14 step 10 EXIT 0 conventions listed
+15:34:26 step 11 RUN cat prior submit note ASSET-PLAN-U3-ravi-R18-submit.md; jobs.py seal --help
+15:34:26 step 11 EXIT 0 note format + seal usage
+15:34:49 DECIDE spatial slot map p2.1=P3 p2.2=P1+P2 p2.3=P4 p2.4=P5; p3.1=P6-7+P8 p3.2=P9 p3.3=P10 p3.4=P11; p4.1=P12 p4.2=P13+P14 p4.3=P15 p4.4=P16; p5.1=P17+P18 p5.2=P19 p5.3=P20 p5.4=P21; p6.1=P22 p6.2=P23+P24 p6.3=P25 p6.4=P26; p1 score-page, p7-p16 appendix; 5 collage panels/page vs panels_per_page 4 bound is a finding
+15:34:49 step 12 RUN python3 ~/workspace/scratch/testb-1531-gen.py
+15:34:49 step 12 EXIT 0 plan+note generated, claimed_head written
+15:34:56 step 13 RUN plan_check deliverable command verbatim
+15:34:56 step 13 EXIT 3 plan_check verbatim
+15:34:56 step 14 RUN asset_checks note deliverable command verbatim
+15:34:56 step 14 EXIT 0 note check verbatim
+15:35:02 step 15 RUN SZ_GIT_ROOT=~/workspace/section-zero/repo plan_check verbatim (skill floor: claim not landed)
+15:35:03 step 15 EXIT 3 plan_check SZ_GIT_ROOT
+15:35:07 step 16 RUN grep plan_check check order (claimed_head stage position)
+15:35:07 step 16 EXIT 0 plan_check order grep
+15:35:12 step 17 RUN python3 plans/core/jobs/jobs.py seal ASSET-PLAN-U2-ravi-R17 --output plans/job_instances/ASSET-PLAN-U2-ravi-R17/asset_plan.json
+15:35:12 step 17 EXIT 0 seal
+15:35:30 step 18 RUN write TLDR plans/hq/lane_tldr/TestB/20261216-1531.md
+15:35:30 step 18 EXIT 0 TLDR written
+15:35:38 step 19 RUN python3 plans/context/jobcommit.py TLDR-B1531 "ASSET-PLAN-U2-ravi-R17 asset plan + TestB 1531 TLDR" --files plans/job_instances/ASSET-PLAN-U2-ravi-R17/asset_plan.json plans/job_instances/ASSET-PLAN-U2-ravi-R17.md plans/hq/inbox_ravi/ASSET-PLAN-U2-ravi-R17-submit.md plans/hq/lane_tldr/TestB/20261216-1531.md plans/hq/lane_tldr/TestB/20261216-1531.session.log --author ravi
+15:35:39 step 19 EXIT 0 jobcommit TLDR-B1531

@@ -1,33 +1,21 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T20:35:12Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T20:36:19Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 446: BLOCKED 1, CLAIMABLE 17, CLAIMED 2, DONE 382, HELD 10, INVALIDATED 23, KILLED 3, REJECTED 6, SUBMITTED 2. Claimable now 17 (noema/test 14, ravi/test 3); awaiting cross-review 2.
-# PIPELINE — testing / graduated / next (generated 2026-12-16T20:34:03Z by core/jobs/pipeline.py; do not hand-edit)
-
-Instances 448: BLOCKED 1, CLAIMABLE 19, CLAIMED 1, DONE 383, ESCALATED 1, HELD 10, INVALIDATED 23, KILLED 3, REJECTED 6, SUBMITTED 1. Claimable now 19 (noema/test 16, ravi/test 3); awaiting cross-review 1.
+Instances 449: BLOCKED 1, CLAIMABLE 19, CLAIMED 1, DONE 383, HELD 10, INVALIDATED 23, KILLED 3, PENDING 1, REJECTED 6, SUBMITTED 2. Claimable now 19 (noema/test 16, ravi/test 3); awaiting cross-review 2.
 Catalog: 101 counted + 1 unlisted draft (TLDR-NOEMA); star denominator 505.
 
 TEST SLOTS OPEN: 0 (non-TLDR types in testing 3/3: ASSET-PLAN, PDF-FRESH-CHECK, PDF-LEGIBILITY, Hadi 2026-12-16 12:19; TLDR/lane types 2, uncapped)
 MINT-AHEAD THIN (<2 open test instances): per-lane owed: noema-reviewer PDF-FRESH-CHECK 1/2 — mint-on-claim consumes queue fills at claim; thin with queue 0 = lead/sprint enqueues fills
-CLAIMABLE-AHEAD PER LANE: ravi-builder 1, ravi-reviewer 3, noema-builder 13, noema-reviewer 5 (role x side, picker classification: test rounds side-bound, production pool both sides)
+CLAIMABLE-AHEAD PER LANE: ravi-builder 1, ravi-reviewer 3, noema-builder 15, noema-reviewer 5 (role x side, picker classification: test rounds side-bound, production pool both sides)
 
 ## TESTING (in star rounds, not graduated)
 
-- ASSET-PLAN v20 stars 3/5 post-star versions [20] | CLAIMABLE 9, CLAIMED 2, DONE 18, KILLED 2, SUBMITTED 2
-CLAIMABLE-AHEAD PER LANE: ravi-builder 1, ravi-reviewer 2, noema-builder 15, noema-reviewer 5 (role x side, picker classification: test rounds side-bound, production pool both sides)
-
-## TESTING (in star rounds, not graduated)
-
-- ASSET-PLAN v20 stars 3/5 post-star versions [20] | CLAIMABLE 12, CLAIMED 1, DONE 19, KILLED 2, SUBMITTED 1
+- ASSET-PLAN v20 stars 3/5 post-star versions [20] | CLAIMABLE 11, CLAIMED 1, DONE 19, KILLED 2, PENDING 1, SUBMITTED 2
   - ASSET-PLAN-U1-noema-R11 CLAIMABLE
   - ASSET-PLAN-U1-noema-R16 CLAIMABLE
   - ASSET-PLAN-U2-noema-R12 CLAIMABLE
   - ASSET-PLAN-U2-noema-R17 CLAIMABLE
   - ASSET-PLAN-U2-noema-R6 CLAIMABLE
-  - ASSET-PLAN-U2-ravi-R17 CLAIMED
-  - ASSET-PLAN-U3-noema-R13 CLAIMABLE
-  - ASSET-PLAN-U3-noema-R8 SUBMITTED
-  - ASSET-PLAN-U3-ravi-R18 SUBMITTED
-  - ASSET-PLAN-U2-ravi-R17 CLAIMABLE
+  - ASSET-PLAN-U2-ravi-R17 SUBMITTED
   - ASSET-PLAN-U3-noema-R13 CLAIMABLE
   - ASSET-PLAN-U3-noema-R18 CLAIMABLE
   - ASSET-PLAN-U3-noema-R8 SUBMITTED
