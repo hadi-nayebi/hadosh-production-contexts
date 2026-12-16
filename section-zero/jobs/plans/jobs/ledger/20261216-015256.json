@@ -1,0 +1,86 @@
+[
+ {
+  "job_id": "TLDR-0150",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-PANEL-IMAGE-U7S1P2-ravi-R3-submit.md",
+   "hq/lane_tldr/Context/20261216-0150.md",
+   "hq/lane_tldr/Context/20261216-0150.session.log",
+   "job_instances/PDF-PANEL-IMAGE-U7S1P2-ravi-R3.md",
+   "job_instances/PDF-PANEL-IMAGE-U7S1P2-ravi-R3/P2.provenance.txt"
+  ],
+  "deletes": [],
+  "lines_added": 57,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "panel-image-u7s1p2",
+  "enqueued_at": 1797403948.7072597
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0113-1216",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/70278.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-16 02:22 EST",
+  "enqueued_at": 1797403950.1638784
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-2213-2214",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/70043.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-16 02:22 EST (62028)",
+  "enqueued_at": 1797403951.2630146
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-2143-2144",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/70090.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-16 02:22 EST (62028)",
+  "enqueued_at": 1797403952.3297725
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-2313-2315",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/70184.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-16 02:22 EST (62028)",
+  "enqueued_at": 1797403953.4057577
+ }
+]

@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U7S1P2-ravi-R3
+result: P2 panel image 1920x1080 at plans/job_instances/PDF-PANEL-IMAGE-U7S1P2-ravi-R3/P2.png image_sha a32cb6474e0140507babd0009fce8a4273b948541728ff0ac8bf9de52641e095; timber cabin and stone cottage matching size centre both warmly glowing, surrounding homes dimmed in shadow, no text, no axis labels; provenance plans/job_instances/PDF-PANEL-IMAGE-U7S1P2-ravi-R3/P2.provenance.txt
