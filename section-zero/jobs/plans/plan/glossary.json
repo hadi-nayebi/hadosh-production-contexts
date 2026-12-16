@@ -2432,9 +2432,9 @@
    "group": "git",
    "definition": "A queued commit isn't done until verified in fresh git.",
    "source": "SOUL",
-   "where": "verify step",
-   "status": "PARTIAL",
-   "evidence": "practice; queue lag 16–18 deep",
+   "where": "context/pusher.py LANDED-VERIFY-1410 (verify_landed, admit_groups) + hidden_files/gitq/ALARMS.jsonl",
+   "status": "IMPLEMENTED",
+   "evidence": "DEV-1409a 33567ba: pusher reads each landed commit's new tree once and checks every gate-passing queued path's blob sha; missing/mismatch keeps the entry queued + ALARMS.jsonl line; payload-cap deferral >15 min alarms (root cause of the U13-ravi-R6 split seal: binary bytes counted in the 2.4 MB tree cap, job deferred silently 13:29-14:08); pusher.py --selftest-verify PASS 7/7; live: verified 81/126/46 queued paths in gitq LOG 14:08-14:11",
    "aliases": "",
    "id": "C203"
   },

@@ -1,0 +1,99 @@
+[
+ {
+  "job_id": "TLDR-1407b",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-PLAN-U4-ravi-R9.md"
+  ],
+  "deletes": [],
+  "lines_added": 203,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint ASSET-PLAN-U4-ravi-R9 claimable mint-ahead second-deep",
+  "enqueued_at": 1797448317.1219637
+ },
+ {
+  "job_id": "CLAIM-Context-1411",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-PLAN-U3-ravi-R8.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim ASSET-PLAN-U3-ravi-R8 by Context-1411 before work",
+  "enqueued_at": 1797448323.1970105
+ },
+ {
+  "job_id": "DEV-1412a",
+  "author": "ravi",
+  "files": [
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary C203 Queued is not landed -> IMPLEMENTED (pusher LANDED-VERIFY-1410, DEV-1409a 33567ba)",
+  "enqueued_at": 1797448327.5436969
+ },
+ {
+  "job_id": "CLAIM-TestB-1411",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-PLAN-U4-ravi-R9.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim ASSET-PLAN-U4-ravi-R9 by TestB-1411 before work",
+  "enqueued_at": 1797448335.7038958
+ },
+ {
+  "job_id": "DEV-1412b",
+  "author": "ravi",
+  "files": [
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary C203 Queued is not landed -> IMPLEMENTED (pusher LANDED-VERIFY-1410, DEV-1409a 33567ba)",
+  "enqueued_at": 1797448340.9029746
+ },
+ {
+  "job_id": "SWEEP-1412",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1408-resp.md",
+   "hq/team_ravi/context-20261216-1410__context__1410.md",
+   "hq/team_ravi/production-20261216-1410__production__1410.md"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

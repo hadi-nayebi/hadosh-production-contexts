@@ -95,7 +95,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: ASSET-PLAN-U3-ravi-R8
 type_version: 20
-lifecycle: PENDING
+lifecycle: CLAIMED
 held_on: ''
 objective: 'ASSET-PLAN v20 test round 8 mint-ahead (Context lane picked none 1353-1405, all candidates noema-side, ravi claimable 0): list every asset the FINAL-stamped unit-03 PDF (unit-03-APPROVED-v5.pdf,
   sha256 550d38bdc501) needs, one row per unique asset; empty canonical registry; missing slots declared blank in empty_panels; CLAIMABLE for lane pick, no hand run; Noema mints her side on same source
@@ -132,8 +132,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Context-1411
+claimed_at: '2026-12-16T19:12:00+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -158,6 +158,9 @@ run_kind: test
 priority: 4
 history:
 - 2026-12-16T19:11:02+00:00 PLANNED->PENDING minted
+- 2026-12-16T19:12:00+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-16T19:12:00+00:00 CLAIMABLE->CLAIMED by Context-1411
+kill_at: '2026-12-16T19:52:00+00:00'
 ---
 
 # ASSET-PLAN — List every asset a stamped unit PDF needs, one row per asset with its producing type
