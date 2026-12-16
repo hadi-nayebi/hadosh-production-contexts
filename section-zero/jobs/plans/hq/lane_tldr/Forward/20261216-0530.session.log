@@ -1,0 +1,12 @@
+session_id: fwd-460fccb902a7f50d
+RUN ls previous forward/queue dirs exit 0 — Forward wakes ran 0457-0512, 0512 blocked 403
+RUN grep inbox enable/mint-ahead exit 0 — n-2068 Forward ENABLED 3m Hadi r-973, mint-ahead deepened
+DECIDE body PREPPED/DISABLED note stale vs n-2068; run worker wake, do not enable/disable from inside job
+RUN cp forward-20261216-0512/repo to forward-20261216-0530/repo exit 1 ownership-preserve only, files copied; prev_tree=0509 tree.json
+RUN python3 ~/workspace/forward-20261216-0530/sync.py exit 3-equivalent RATE LIMIT HARD STOP 403 GET /git/ref/heads/muse/sz-jobs 2026-12-16 10:32:44 UTC
+BLOCKED fresh sync: GitHub 403 shared pool exhausted; no fresh head, no retry, hard stop
+SKIP lane_wake.py --lane Forward --claim: no fresh state; also 0509/0512 resp missing in local copy >1 wake, claim nothing
+RUN grep OPS-LANE-TLDR/RESPOND versions + lanes.noema.yaml exit 0 — local v10/v9, Forward builder max_claimed 1
+RUN ls five sync-set files exit 0 — hq_append.py, clock.py, HQ.json, LESSONS.md, team_post.py present locally
+DECIDE write MINIMAL TLDR-0530 + session log locally only, queued not landed; agent closes pair when budget returns
+RUN OPS-LANE-TLDR v10 deliverable checks (tldr+instance, report_file 20261216-0530.md lane Forward) exit 0/0; TLDR reports checks 1/1 per picked-none coherence

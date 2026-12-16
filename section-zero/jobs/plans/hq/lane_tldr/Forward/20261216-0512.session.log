@@ -1,0 +1,8 @@
+session_id: fwd-f0fe0fa00e9f3f57
+RUN sync.py muse/sz-jobs fresh head exit 1 (GitHub API 403 rate limit exceeded, first call GET ref, 2026-12-16 10:12:29 UTC)
+BLOCKED fresh sync: rate limit hard stop, no further GitHub calls, no fresh head/types/prev-resp verification
+RUN read local 0509 copy OPS-LANE-TLDR v10 + OPS-LANE-RESPOND v9 + lanes.noema.yaml (Forward builder max_claimed 1) exit 0
+RUN read prev Forward 0509 TLDR picked none; 0509 resp absent in local copy exit 0
+DECIDE claim nothing: claiming on stale head would risk double-claim; lane_wake not run
+SKIP lane_wake --claim and git commit/readback: blocked by rate limit, TLDR+log local only, not landed
+DECIDE MINIMAL TLDR naming BLOCKED sync finding, route landing + verification to responding agent via actions
