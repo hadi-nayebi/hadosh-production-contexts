@@ -1,0 +1,84 @@
+[
+ {
+  "job_id": "TLDR-P1041",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1041.md",
+   "hq/lane_tldr/Production/20261216-1041.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1041 lane TLDR picked none queue starved",
+  "enqueued_at": 1797435750.493035
+ },
+ {
+  "job_id": "TLDR-1040",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1040.md",
+   "hq/lane_tldr/Context/20261216-1040.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 1040 picked none exit3",
+  "enqueued_at": 1797435753.3823972
+ },
+ {
+  "job_id": "TLDR-1043",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1039-resp.md",
+   "hq/lane_tldr/TestB/20261216-1039-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1039 idle",
+  "enqueued_at": 1797435763.3314843
+ },
+ {
+  "job_id": "CLAIM-TestB-1042",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U9-ravi-R2.md"
+  ],
+  "deletes": [],
+  "lines_added": 200,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-ASSEMBLE-U9-ravi-R2 by TestB-1042 before work",
+  "enqueued_at": 1797435781.9661238
+ },
+ {
+  "job_id": "SWEEP-1043",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261216-1041__context__1041.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 16 drifted text files"
+ }
+]
