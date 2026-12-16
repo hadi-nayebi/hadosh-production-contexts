@@ -1,0 +1,440 @@
+{
+ "unit": "unit-03",
+ "pdf_sha": "550d38bdc5010941",
+ "registry_sha": "eb9689f4e89f0b8b",
+ "transcript_sha": "fdd7f93d90dadf02",
+ "assets": [
+  {
+   "id": "tray-plane",
+   "medium": "blender",
+   "role": "tray plane board the boats stand on",
+   "cite": "p2.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "size-guide",
+   "medium": "blender",
+   "role": "wooden size guide on tray",
+   "cite": "p2.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "tray-material",
+   "medium": "blender",
+   "role": "tray wood material",
+   "cite": "p2.2",
+   "producer": "BL-MATERIAL",
+   "depends": "tray-plane"
+  },
+  {
+   "id": "camera-rig",
+   "medium": "blender",
+   "role": "tray camera top-down to low tilt and B036 drop",
+   "cite": "p2.1",
+   "producer": "BL-LIGHT-CAMERA",
+   "depends": "tray-plane"
+  },
+  {
+   "id": "galleon",
+   "medium": "blender",
+   "role": "galleon boat model",
+   "cite": "p2.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "yacht",
+   "medium": "blender",
+   "role": "yacht boat model",
+   "cite": "p2.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "canoe",
+   "medium": "blender",
+   "role": "canoe boat model",
+   "cite": "p2.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "runabout",
+   "medium": "blender",
+   "role": "runabout motorboat model",
+   "cite": "p3.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "kayak",
+   "medium": "blender",
+   "role": "teal kayak model",
+   "cite": "p4.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "houseboat-3d",
+   "medium": "blender",
+   "role": "houseboat model B036 low angle",
+   "cite": "p7.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "speedboat-3d",
+   "medium": "blender",
+   "role": "speedboat model B036 low angle",
+   "cite": "p7.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "galleon-lift",
+   "medium": "blender",
+   "role": "galleon lifts up history guide animation",
+   "cite": "p2.4",
+   "producer": "BL-ANIMATE",
+   "depends": "galleon"
+  },
+  {
+   "id": "runabout-glide",
+   "medium": "blender",
+   "role": "runabout glides to modern side animation",
+   "cite": "p3.4",
+   "producer": "BL-ANIMATE",
+   "depends": "runabout"
+  },
+  {
+   "id": "kayak-canoe-hover",
+   "medium": "blender",
+   "role": "kayak and canoe hover on tethers animation",
+   "cite": "p4.4",
+   "producer": "BL-ANIMATE",
+   "depends": "kayak"
+  },
+  {
+   "id": "background-table",
+   "medium": "image",
+   "role": "wooden table background around tray",
+   "cite": "p2.2",
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "grid",
+   "medium": "motion",
+   "role": "faint grid on plane",
+   "cite": "p2.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "size-axis",
+   "medium": "motion",
+   "role": "teal size number line axis",
+   "cite": "p2.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "history-axis",
+   "medium": "motion",
+   "role": "history axis through centre",
+   "cite": "p2.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "centre-dot",
+   "medium": "motion",
+   "role": "centre dot where axes cross",
+   "cite": "p4.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "readout-8",
+   "medium": "motion",
+   "role": "readout box [8]",
+   "cite": "p2.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "readout-8-5",
+   "medium": "motion",
+   "role": "readout box [8, -5] second number",
+   "cite": "p2.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "readout-6-2",
+   "medium": "motion",
+   "role": "readout box [6, 2] B036",
+   "cite": "p7.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "label-size",
+   "medium": "motion",
+   "role": "Size axis label",
+   "cite": "p2.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "label-longer-history",
+   "medium": "motion",
+   "role": "Longer history handwritten label",
+   "cite": "p2.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "label-more-recent",
+   "medium": "motion",
+   "role": "More recent designs handwritten label",
+   "cite": "p2.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "loop-galleon",
+   "medium": "motion",
+   "role": "hand-drawn loop circling galleon base",
+   "cite": "p2.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "dashed-guide-vertical",
+   "medium": "motion",
+   "role": "dashed vertical guide through galleon",
+   "cite": "p2.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "dashed-guide-history",
+   "medium": "motion",
+   "role": "dashed galleon-yacht same-size guide",
+   "cite": "p3.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "dashed-guide-size",
+   "medium": "motion",
+   "role": "dashed runabout-yacht guide",
+   "cite": "p3.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "arrow-galleon",
+   "medium": "motion",
+   "role": "arrow from centre to galleon",
+   "cite": "p4.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "arrow-yacht",
+   "medium": "motion",
+   "role": "arrow from centre to yacht",
+   "cite": "p4.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "arrow-runabout",
+   "medium": "motion",
+   "role": "arrow from centre to runabout",
+   "cite": "p4.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "arrow-kayak",
+   "medium": "motion",
+   "role": "arrow from centre to kayak",
+   "cite": "p5.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "arrow-canoe",
+   "medium": "motion",
+   "role": "arrow from centre to canoe",
+   "cite": "p5.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "arrow-hovercraft",
+   "medium": "motion",
+   "role": "arrow from centre to hovercraft",
+   "cite": "p6.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "arrow-houseboat",
+   "medium": "motion",
+   "role": "arrow from centre to houseboat",
+   "cite": "p7.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "arrow-speedboat",
+   "medium": "motion",
+   "role": "arrow from centre to speedboat",
+   "cite": "p7.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "arrow-projections",
+   "medium": "motion",
+   "role": "dashed projections from arrows to axes",
+   "cite": "p4.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "tether-kayak",
+   "medium": "motion",
+   "role": "dotted tether and pin ring kayak",
+   "cite": "p4.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "tether-canoe",
+   "medium": "motion",
+   "role": "dotted tether and pin ring canoe",
+   "cite": "p4.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "size-drops",
+   "medium": "motion",
+   "role": "dashed drops kayak canoe to size axis with chevron",
+   "cite": "p5.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "loop-kayak-canoe",
+   "medium": "motion",
+   "role": "loop circling kayak and canoe",
+   "cite": "p5.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "tag-coracle",
+   "medium": "motion",
+   "role": "paper word tag coracle",
+   "cite": "p5.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "tag-kayak",
+   "medium": "motion",
+   "role": "paper word tag kayak",
+   "cite": "p5.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "tag-canoe",
+   "medium": "motion",
+   "role": "paper word tag canoe",
+   "cite": "p5.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "tag-longship",
+   "medium": "motion",
+   "role": "paper word tag longship",
+   "cite": "p5.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "tag-galleon",
+   "medium": "motion",
+   "role": "paper word tag galleon",
+   "cite": "p5.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "tag-runabout",
+   "medium": "motion",
+   "role": "paper word tag runabout",
+   "cite": "p5.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "tag-yacht",
+   "medium": "motion",
+   "role": "paper word tag yacht",
+   "cite": "p5.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "tag-trireme",
+   "medium": "motion",
+   "role": "paper word tag trireme",
+   "cite": "p6.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "tag-carrack",
+   "medium": "motion",
+   "role": "paper word tag carrack",
+   "cite": "p6.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "tag-speedboat",
+   "medium": "motion",
+   "role": "paper word tag speedboat",
+   "cite": "p6.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "tag-houseboat",
+   "medium": "motion",
+   "role": "paper word tag houseboat",
+   "cite": "p6.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "tag-hovercraft",
+   "medium": "motion",
+   "role": "paper word tag hovercraft",
+   "cite": "p6.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "tag-fan-lines",
+   "medium": "motion",
+   "role": "thin lines centre to word tags fan",
+   "cite": "p6.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "green-bar",
+   "medium": "motion",
+   "role": "green bar canoe through centre to hovercraft",
+   "cite": "p6.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "photo-thumbnail",
+   "medium": "motion",
+   "role": "small photo thumbnail pinned top-left for later",
+   "cite": "p6.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "speedboat-pulse",
+   "medium": "motion",
+   "role": "speedboat chip pulse on SPEED-boat",
+   "cite": "p7.3",
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "speedboat-slide",
+   "medium": "motion",
+   "role": "speedboat tag slide across tray and snap back",
+   "cite": "p7.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "shutter-sfx",
+   "medium": "audio",
+   "role": "camera shutter sound B033 keep picture",
+   "cite": "cue:B033",
+   "producer": "AUD-SFX-FIND"
+  },
+  {
+   "id": "music-track",
+   "medium": "audio",
+   "role": "continuous music track under unit",
+   "cite": "cue:B021",
+   "producer": "AUD-MUSIC-FIND"
+  }
+ ]
+}

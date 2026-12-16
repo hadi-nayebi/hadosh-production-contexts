@@ -1,0 +1,57 @@
+[
+ {
+  "job_id": "MAIN-1213e",
+  "author": "ravi",
+  "files": [
+   "core/jobs/pipeline.py",
+   "hq/inbox_ravi/_alloc/r-1060.lock",
+   "hq/inbox_ravi/r-1060.md"
+  ],
+  "deletes": [],
+  "lines_added": 57,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-1060 two test slots filled + pipeline TEST SLOTS OPEN guard (selftest 11/11)",
+  "enqueued_at": 1797442276.1348417
+ },
+ {
+  "job_id": "TLDR-B1228",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/ASSET-PLAN-U3-ravi-R1-submit.md",
+   "hq/lane_tldr/TestB/20261216-1228.md",
+   "hq/lane_tldr/TestB/20261216-1228.session.log",
+   "job_instances/ASSET-PLAN-U3-ravi-R1.md",
+   "job_instances/ASSET-PLAN-U3-ravi-R1/asset_plan.json"
+  ],
+  "deletes": [],
+  "lines_added": 498,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1228 ASSET-PLAN-U3-ravi-R1 61 rows submitted, plan_check git-binding refused",
+  "enqueued_at": 1797442293.4104915
+ },
+ {
+  "job_id": "SWEEP-1233",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1058.md",
+   "hq/lane_tldr/Production/20261216-1229-resp.md",
+   "hq/team_ravi/production-20261216-1230__production__1230.md"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 23 drifted text files"
+ }
+]

@@ -93,7 +93,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: ASSET-PLAN-U3-ravi-R1
 type_version: 19
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'ASSET-PLAN v19 test round (Hadi 12:13/12:19 slot fill): list every asset the FINAL-stamped unit-03 PDF (unit-03-storyboard-v5.pdf, sha256 550d38bdc5010941) needs, one row per element occurrence
   with its producing type; empty canonical registry; CLAIMABLE for lane pick, no hand run; Noema mints her side on the same source list'
@@ -133,8 +133,8 @@ claimed_head: 7fc1dd9ca65900388390dae502d1ba70a68f751f
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T17:31:10+00:00'
+own_minutes: 1.9
 attempts: 0
 side: ravi
 run_kind: test
@@ -156,7 +156,10 @@ history:
 - 2026-12-16T17:28:16+00:00 PLANNED->PENDING minted
 - 2026-12-16T17:28:46+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T17:29:13+00:00 CLAIMABLE->CLAIMED by TestB-1228
+- 2026-12-16T17:31:10+00:00 CLAIMED->RUNNING
+- 2026-12-16T17:31:10+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/ASSET-PLAN-U3-ravi-R1/asset_plan.json
 kill_at: '2026-12-16T18:09:13+00:00'
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/ASSET-PLAN-U3-ravi-R1/asset_plan.json
 ---
 
 # ASSET-PLAN — List every asset a stamped unit PDF needs, one row per asset with its producing type

@@ -55,6 +55,14 @@ def collect(plans=PLANS):
                     catalog[d["type_id"]] = d
     return inst, ledger, catalog
 
+TEST_SLOTS = 3   # Hadi 2026-12-16 12:19: up to three non-TLDR types in testing at all times
+MINT_AHEAD = 2   # Hadi 2026-12-16 12:19: each minted >=2 rounds ahead
+OPEN_STATES = ("CLAIMABLE", "CLAIMED", "RUNNING", "SUBMITTED", "HELD")
+
+def is_lane_type(t, cat):
+    """TLDR/lane types are uncapped (Hadi 12:19): OPS-LANE-*, *TLDR*, group tldr."""
+    return t.startswith("OPS-LANE-") or "TLDR" in t or cat.get("group") == "tldr"
+
 def render(inst, ledger, catalog, now=None):
     now = now or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     by_type = defaultdict(list)
@@ -89,6 +97,21 @@ def render(inst, ledger, catalog, now=None):
                      | {t for t, ii in by_type.items() if t in catalog and t not in grad
                         and any((i.get("run_kind") or "test") == "test" for i in ii)})
     graduated = sorted(t for t, j in ledger.items() if j.get("graduated"))
+    # MAIN-1213 guard (Hadi 12:13 "why only two jobs", 12:19 "up to three
+    # non-TLDR types in testing at all times, minted >=2 rounds ahead"): an
+    # empty atomic slot or a testing type with fewer than 2 open rounds is a
+    # minting fault that must be visible in the first lines, never silent.
+    lane_t = [t for t in testing if is_lane_type(t, catalog.get(t, {}))]
+    atomic_t = [t for t in testing if t not in lane_t]
+    openn = {t: sum(1 for i in by_type.get(t, []) if i.get("lifecycle") in OPEN_STATES
+                    and (i.get("run_kind") or "test") == "test") for t in testing}
+    slots_open = max(0, TEST_SLOTS - len(atomic_t))
+    thin = [t for t in atomic_t if openn[t] < MINT_AHEAD]
+    out += [f"TEST SLOTS OPEN: {slots_open} (non-TLDR types in testing {len(atomic_t)}/{TEST_SLOTS}, Hadi 2026-12-16 12:19; "
+            f"TLDR/lane types {len(lane_t)}, uncapped)"
+            + (f" — MINT FAULT: refill from NEXT-TO-TEST this run" if slots_open else ""),
+            (f"MINT-AHEAD THIN (<{MINT_AHEAD} open test instances): " + ", ".join(f"{t} {openn[t]}" for t in thin)) if thin
+            else f"MINT-AHEAD OK (every non-TLDR testing type has >={MINT_AHEAD} open test instances)", ""]
     out += ["## TESTING (in star rounds, not graduated)", ""]; rows(testing)
     out += ["", "## GRADUATED (production instances minted for this video)", ""]; rows(graduated, kind="production")
     tested = set(ledger) | set(by_type)
@@ -144,7 +167,17 @@ def main(argv):
                 "---\ntype_id: REAL-TYPE\ngroup: pdf\n---\n")
             _, _, cat2 = collect(plans=td)
             assert list(cat2) == ["REAL-TYPE"], cat2  # template placeholder is not a type
-        print("pipeline selftest 8/8 PASS"); return 0
+        # 9-11 MAIN-1213 slot guard: planted 1 atomic + 2 lane types -> 2 open, thin flagged
+        led2 = {"X": {"stars": []}, "OPS-LANE-TLDR": {"stars": []}, "OPS-LANE-RESPOND": {"stars": []}}
+        cat2b = {k: {"group": "ops" if k.startswith("OPS") else "pdf"} for k in led2}
+        s2 = render([{"type_id": "X", "instance_id": "X-1", "lifecycle": "CLAIMABLE"}], led2, cat2b, now="T")
+        assert "TEST SLOTS OPEN: 2 (non-TLDR types in testing 1/3" in s2 and "MINT FAULT" in s2, s2
+        assert "MINT-AHEAD THIN (<2 open test instances): X 1" in s2
+        led3 = dict(led2, Y={"stars": []}, Z={"stars": []}); cat3 = dict(cat2b, Y={"group": "asset"}, Z={"group": "pdf"})
+        inst3 = [{"type_id": t, "instance_id": f"{t}-{n}", "lifecycle": "CLAIMABLE"} for t in "XYZ" for n in (1, 2)]
+        s3 = render(inst3, led3, cat3, now="T")
+        assert "TEST SLOTS OPEN: 0" in s3 and "MINT FAULT" not in s3 and "MINT-AHEAD OK" in s3, s3
+        print("pipeline selftest 11/11 PASS"); return 0
     text = render(*collect())
     dest = os.path.join(PLANS, "plan", "PIPELINE.md")
     if "--check" in argv:

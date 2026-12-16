@@ -1,0 +1,33 @@
+session_id: sz-testb-20261216-1228-worker
+12:28:43 step 1 RUN date; ls TestB lane; cat OPS-LANE-TLDR.md
+12:28:43 step 1 EXIT 0 stamp 1228, prev 1225 TLDR+resp present, type v11 read
+12:29:00 step 2 RUN cat 1225 TLDR + session log head
+12:29:00 step 2 EXIT 0 format confirmed
+12:29:03 step 3 RUN git fetch origin muse/sz-jobs (repo)
+12:29:03 step 3 EXIT 0 FETCH_HEAD 7fc1dd9ca
+12:29:03 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1228 --side ravi --claim
+12:29:20 step 4 EXIT 0 CLAIMED ASSET-PLAN-U3-ravi-R1 ASSET-PLAN@v19, WARN not on FETCH_HEAD
+12:29:20 step 5 RUN cat _later/ASSET-PLAN.md + instance + type front matter
+12:29:25 step 5 EXIT 0 _later read (parked text-tricks, plain ASCII note), instance CLAIMED TestB-1228, no claimed_head yet
+12:29:25 step 6 RUN ls prior asset_plan.json + grep claimed_head instances; registry; shas; transcript head
+12:29:59 step 6 EXIT 0 registry empty entries, header shas match mint, no prior asset_plan
+12:29:59 DECIDE claimed_head=7fc1dd9ca65900388390dae502d1ba70a68f751f (fresh head fetched pre-claim) written now so queued claim commit may carry it
+12:29:59 step 7 RUN insert claimed_head into instance front matter
+12:30:03 step 7 EXIT 0 claimed_head inserted; transcript B021-B035.1 read
+12:30:03 step 8 RUN pdftotext layout unit-03 v5 PDF to scratch + desc_v5 panel moves summary
+12:30:53 step 8 EXIT 0 19 pages rendered/read; collage pages 2-7 hold 6/6/5/5/4/5 panels vs minted panels_per_page 4
+12:30:53 DECIDE cite each element at a layout slot <=4 panel where it appears; slot 5-6 panels cannot be cited under minted bound, finding
+12:30:53 step 9 RUN write asset_plan.json + submit note via python
+12:30:58 step 9 EXIT 0 asset_plan.json 61 rows + submit note written
+12:30:58 step 10 RUN deliverable check 1 plan_check (minted command)
+12:31:10 step 10 EXIT 3 plan_check REFUSED job file not in a git repo; claimed_head cannot be verified; check2 note exit 0
+12:31:10 BLOCKED step 10 plan_check claimed_head git binding cannot run in polish (no .git); fault is check/mint environment, not run
+12:31:10 step 11 RUN jobs.py seal ASSET-PLAN-U3-ravi-R1 --output asset_plan.json
+12:31:31 step 11 EXIT 0 sealed SUBMITTED own 1.9 (engine does not run deliverable checks)
+12:31:31 step 12 RUN fresh git fetch; instance not yet at FETCH_HEAD ad608535
+12:31:31 step 12 EXIT 0 claim/mint not landed yet
+12:31:31 DECIDE keep claimed_head at pre-claim fresh head 7fc1dd9c, do not re-point at later head to game parent binding
+12:31:31 step 13 RUN write TLDR 1228
+12:31:31 step 13 EXIT 0 TLDR written checks 1/2
+12:31:31 step 14 RUN jobcommit TLDR-B1228 instance+plan+note+TLDR+session log
+12:31:37 step 14 EXIT 0 QUEUED TLDR-B1228 5 files depth 11
