@@ -1,0 +1,24 @@
+session_id: prod-20261216-0728-90af63b0
+07:28:11 step 1 RUN cd ~/workspace/section-zero/polish && pwd; ls plans/job_types/ops/OPS-LANE-TLDR.md plans/job_types/lanes/RESPONSIBILITIES.md; date
+07:28:11 step 1 EXIT 0 stamp 20261216-0728 worker Production-0728
+07:28:20 step 2 RUN read OPS-LANE-TLDR v11, RESPONSIBILITIES.md, plans/AGENTS.md, plans/job_types/AGENTS.md, previous Production 0723 TLDR+resp+log
+07:28:39 step 2 EXIT 0 0723 TLDR has -resp file, no unanswered-wake block; proceed
+07:28:39 step 2 DECIDE previous TLDR answered, claim allowed
+07:29:14 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+07:29:27 step 3 EXIT 0 fresh head 719468504
+07:29:27 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0728 --side ravi --run-kind production --claim
+07:29:41 step 4 EXIT 0 claimed PDF-PANEL-IMAGE-U10S2P8-ravi-PROD PDF-PANEL-IMAGE@v8 kill 07:39:33 EST history 4 lines skill 46c73644e413
+07:29:41 step 5 RUN read history files + instance front matter + brief/prompt files
+07:30:07 step 5 EXIT 0 history read; prompt single full-frame boat centred in large soft glowing halo ring, faint invented shapes dim at halo edge, no text/balloons/collage/seam, prompt_sha 64f5e0fb796a, no existing P8 image
+07:30:07 step 5 DECIDE generate once verbatim from prompt_file 1920x1080, view pixels, seal SUBMITTED only if single scene boat in halo no text/balloons/seam/human figures, else retry once verbatim then BLOCKED
+07:30:07 step 6 RUN media.image_gen prompt=briefs/P8.prompt.txt verbatim size 1920x1080
+07:30:53 step 6 EXIT 0 generated db630c6f-4af5-4949-a1d3-40f6e10ef1b4 1920x1080; viewed pixels single full-frame, small wooden boat centred inside one large soft glowing halo ring, faint invented shapes dim at halo edge, dark void, no text/balloons/seam/sub-panels/human figures
+07:30:53 step 7 RUN convert webp to P8.png, write provenance + submit note, sha256
+07:31:07 step 7 EXIT 0 P8.png written image_sha 56e96fa0221e prompt_sha 64f5e0fb796a provenance+submit written
+07:31:07 step 8 RUN 3 instance deliverable checks from instance front matter
+07:31:20 step 8 EXIT 0 3/3 instance deliverable checks exit 0
+07:31:20 step 9 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U10S2P8-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U10S2P8-ravi-PROD/P8.png
+07:31:40 step 9 EXIT 0 lifecycle SUBMITTED claimed_by Production-0728 own 1.8 min
+07:31:40 step 10 RUN write TLDR 20261216-0728.md and run OPS-LANE-TLDR v11 deliverable checks
+07:32:16 step 10 EXIT 0 OPS-LANE-TLDR v11 deliverable checks 2/2 exit 0
+07:32:16 step 11 RUN python3 plans/context/jobcommit.py TLDR-P0728 "Production 0728 SUBMITTED U10S2P8 panel boat in halo" --files plans/job_instances/PDF-PANEL-IMAGE-U10S2P8-ravi-PROD.md plans/job_instances/PDF-PANEL-IMAGE-U10S2P8-ravi-PROD/P8.png plans/job_instances/PDF-PANEL-IMAGE-U10S2P8-ravi-PROD/P8.provenance.txt plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U10S2P8-ravi-PROD-submit.md plans/hq/lane_tldr/Production/20261216-0728.md plans/hq/lane_tldr/Production/20261216-0728.session.log --author ravi
