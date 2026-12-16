@@ -95,7 +95,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: ASSET-PLAN-U4-ravi-R14
 type_version: 20
-lifecycle: CLAIMED
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'ASSET-PLAN v20 test round 14 mint-ahead (Context 1505 picked none, ravi builder 0 claimable): list every asset the FINAL-stamped unit-04 PDF needs, one row per unique asset; empty canonical
   registry; missing slots blank in empty_panels; CLAIMABLE lane pick, no hand run; Noema copy-mints same input from fills_noema/ASSET-PLAN-U4-noema-R14.json'
@@ -131,14 +131,12 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Context-1511
-claimed_at: '2026-12-16T20:12:04+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
 done_at: ''
 own_minutes: ''
-attempts: 0
+attempts: 1
 unit_pdf: plans/context/units/unit-04-APPROVED-v7.pdf
 unit_transcript: plans/context/units/unit-04/TRANSCRIPT_LOCKED.md
 asset_registry: plans/context/assets/registry.json
@@ -159,7 +157,24 @@ history:
 - 2026-12-16T20:09:52+00:00 PLANNED->PENDING minted
 - 2026-12-16T20:10:06+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T20:12:04+00:00 CLAIMABLE->CLAIMED by Context-1511
-kill_at: '2026-12-16T20:52:04+00:00'
+- 2026-12-16T20:53:00+00:00 CLAIMED->KILLED passed kill_at 2026-12-16T20:52:04+00:00 (40 min)
+- '2026-12-16T20:53:51+00:00 KILLED->CLAIMABLE attempt 1: worker hung step16 whole-tree grep -rl over plans+scratch, no EXIT in 40m kill bound [L:picker]; re-claim only with bounded-path explicit-timeout
+  command guard injected and claimed_head stamped at claim (n-2222 agreed shape), never rerun unchanged'
+killed_count: 1
+attempt_history:
+- id: ASSET-PLAN-U4-ravi-R14
+  by: Context-1511
+  at: '2026-12-16T20:53:51+00:00'
+  verdict: killed/reactivated
+  cause: worker hung step16 whole-tree grep -rl over plans+scratch, no EXIT in 40m kill bound [L:picker]; re-claim only with bounded-path explicit-timeout command guard injected and claimed_head stamped
+    at claim (n-2222 agreed shape), never rerun unchanged
+changes:
+- worker hung step16 whole-tree grep -rl over plans+scratch, no EXIT in 40m kill bound [L:picker]; re-claim only with bounded-path explicit-timeout command guard injected and claimed_head stamped at claim
+  (n-2222 agreed shape), never rerun unchanged
+claimed_by: ''
+claimed_at: ''
+kill_at: ''
+chain_strikes: 0
 ---
 
 # ASSET-PLAN — List every asset a stamped unit PDF needs, one row per asset with its producing type

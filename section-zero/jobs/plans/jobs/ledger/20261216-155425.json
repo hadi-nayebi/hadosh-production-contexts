@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "TLDR-1552a",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-PLAN-U4-ravi-R14.md"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "reactivate ASSET-PLAN-U4-ravi-R14 after grep hang kill, command-guard change named",
+  "enqueued_at": 1797454449.5701294
+ },
+ {
+  "job_id": "SWEEP-1554",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1550-resp.md",
+   "hq/team_ravi/context-20261216-1551__context__1551.md",
+   "hq/team_ravi/production-20261216-1551__production__1551.md"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
