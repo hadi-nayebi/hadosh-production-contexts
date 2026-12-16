@@ -105,7 +105,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-DRAFT-U7S2-noema-CONF
 type_version: 15
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'PDF-SEG-DRAFT v15 confirmation round, noema side copy-minted same input queueR273 answering r-1067: unit-07 S2 P3,P4 B068,B068.1; both sides run v15, cross-review, then production unblocks'
 source:
@@ -139,8 +139,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T18:02:36+00:00'
+own_minutes: 1.3
 attempts: 1
 writer: Noema
 reviewer_writer: Ravi
@@ -173,6 +173,8 @@ history:
 - '2026-12-16T17:55:32+00:00 BLOCKED->CLAIMABLE attempt 1: seal-directory fix landed in jobs.py _deliverable_present (tldr1247, r-1072): non-empty briefs dir now seals; deliverables already 5/5 exit 0 at
   BLOCKED, reactivate to CLAIMABLE for lane reseal, no content change'
 - 2026-12-16T18:01:17+00:00 CLAIMABLE->CLAIMED by Execute-1258
+- 2026-12-16T18:02:36+00:00 CLAIMED->RUNNING
+- 2026-12-16T18:02:36+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/goals/noema-joining-ravi-s-section-zero-studio/hidden_files/execute-20261216-1258/repo/section-zero/jobs/plans/job_instances/PDF-SEG-DRAFT-U7S2-noema-CONF/draft.json
 held_since: '2026-12-16T17:51:32+00:00'
 attempt_history:
 - id: PDF-SEG-DRAFT-U7S2-noema-CONF
@@ -190,6 +192,7 @@ kill_at: '2026-12-16T18:21:17+00:00'
 chain_strikes: 0
 skill_path: plans/job_types/_skills/PDF-SEG-DRAFT.skill.md
 skill_sha: ccdc00e60b3e56a45b334c285066358996be43e82e5445186477325f0a6bdf6a
+seal_output: /home/hatch/workspace/goals/noema-joining-ravi-s-section-zero-studio/hidden_files/execute-20261216-1258/repo/section-zero/jobs/plans/job_instances/PDF-SEG-DRAFT-U7S2-noema-CONF/draft.json
 ---
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
 ## 1. Start

@@ -1,0 +1,17 @@
+session_id: execute-1258-c4d5d638f093dcb8
+RUN cp base repo from execute-1237 exit 0 (ownership warnings only)
+RUN python3 sync.py exit 3
+DECIDE fetch_gate refused 56>=50 on 1237 base; named --allow-large catch-up reason (intervening resp/1246/queue/watchdog commits), changed-files-only
+RUN python3 sync.py (allow-large named) exit 0
+RUN read OPS-LANE-TLDR v11 + lanes.noema.yaml + 1246 TLDR/resp exit 0
+RUN lane_wake.py --lane Execute --worker Execute-1258 --side noema --claim exit 6
+RUN claim_land.py exit 0
+RUN materialize.py briefs+note 5 blobs sha-verified exit 0
+RUN source sha verify 4/4 match pins exit 0
+DECIDE submit note result updated BLOCKED->SUBMITTED reseal (target file, stale BLOCKED text would misreport)
+RUN 5 deliverable checks verbatim (see checks.out)
+RUN jobs.py seal PDF-SEG-DRAFT-U7S2-noema-CONF exit 0
+DECIDE no claimed_head stamped: lane_wake env had no SZ_HEAD_SHA/git HEAD so jobs.py popped it; no deliverable check in PDF-SEG-DRAFT v15 binds claimed_head, and stamping a head committed after claimed_at would violate plan_check r12 binding
+RUN deliverable checks verbatim 5/5 exit 0 (panel_beat_map, balloons_effects_briefs, balloons_verbatim, brief_files, hq_note)
+SKIP rewriting draft/briefs: reseal-only reactivation, content already landed and checks pass; only stale BLOCKED submit-note result updated
+RUN OPS-LANE-TLDR v11 deliverable checks verbatim 2/2 (see stdout)
