@@ -1,0 +1,35 @@
+session_id: 280b2ce6-1464-4c7c-a0bb-629da679bd00
+14:39:48 step 1 RUN ls plans/hq/lane_tldr/TestB; head plans/job_types/ops/OPS-LANE-TLDR.md
+14:39:48 step 1 EXIT 0 OPS-LANE-TLDR v11 read; previous 1437 TLDR+resp present
+14:39:48 step 2 RUN date; cat plans/hq/lane_tldr/TestB/20261216-1437.md and -resp.md and session log head
+14:39:48 step 2 EXIT 0 stamp 20261216-1439; 1437 picked none exit 4, resp present
+14:39:48 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+14:39:50 step 3 EXIT 0 b894795c5 ASSET-PLAN-U1-noema-R7 claim Forward-1415
+14:39:56 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1439 --side ravi --claim > ~/workspace/scratch/testb-1439-lane_wake.txt 2>&1; echo exit:$?; cat ~/workspace/scratch/testb-1439-lane_wake.txt
+14:40:09 step 4 EXIT 0 NONE claimable. Every candidate was skipped (see SKIPPED). Review instead (non-maker): ['PDF-SEG-DRAFT-U4S1-ravi-CAL']
+DECIDE picked none exit 4 all candidates noema-side, fourth consecutive wake; stop per OPS-LANE-TLDR, no hand-pick
+14:40:31 step 5 RUN write plans/hq/lane_tldr/TestB/20261216-1439.md
+14:40:31 step 5 EXIT 0 TLDR written
+14:40:37 step 6 RUN python3 - <<'PY'
+import re, subprocess, ast
+t=open('plans/job_types/ops/OPS-LANE-TLDR.md').read()
+fm=t.split('---',2)[1]
+# deliverables line is a python-like list with JSON objects
+m=re.search(r'^deliverables: (\[.*\])$', fm, re.M)
+d=ast.literal_eval(m.group(1))
+cmd=d[0]['check'].replace('<report_file>','plans/hq/lane_tldr/TestB/20261216-1439.md')
+print(cmd[:120])
+r=subprocess.run(cmd, shell=True)
+print('deliverable1 exit', r.returncode)
+raise SystemExit(r.returncode)
+PY
+14:40:37 step 6 EXIT 1 AttributeError: 'NoneType' object has no attribute 'group'
+UNCLEAR step 6 checker-extraction regex failed in worker scratch script, not TLDR; rerun as step 7 with file script
+14:40:58 step 7 RUN python3 ~/workspace/scratch/check_tldr_1439.py
+14:40:58 step 7 EXIT 1 SyntaxError: unterminated string literal (detected at line 1)
+14:41:15 step 8 RUN python3 ~/workspace/scratch/check_tldr_1439.py
+14:41:15 step 8 EXIT 0 deliverable1 exit 0
+14:41:21 step 9 RUN python3 plans/context/jobcommit.py TLDR-B1439 'TestB 1439 lane TLDR picked none' --files plans/hq/lane_tldr/TestB/20261216-1439.md plans/hq/lane_tldr/TestB/20261216-1439.session.log --author ravi
+14:41:22 step 9 EXIT 0 2026-12-16 14:41:22 QUEUED TLDR-B1439 catalog/done (rowless): TestB 1439 lane TLDR picked none (2 files, depth 9)
+14:41:34 step 10 RUN cat plans/hq/lane_tldr/TestB/20261216-1439.md; echo ---LOG---; cat plans/hq/lane_tldr/TestB/20261216-1439.session.log
+14:41:34 step 10 EXIT 0 14:41:34 step 10 RUN cat plans/hq/lane_tldr/TestB/20261216-1439.md; echo ---LOG---; cat plans/hq/lane_tldr/TestB/20261216-1439.session.log

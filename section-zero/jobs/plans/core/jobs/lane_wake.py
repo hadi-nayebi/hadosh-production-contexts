@@ -148,6 +148,186 @@ def pick(cands, side=None, gate=standards_gate, run_kind=None, grads=None, holds
         elif chosen_test is None: chosen_test = c
     return (chosen_prod if run_kind == "production" else chosen_test or chosen_prod), skipped
 
+# ── mint-on-claim (sprint 14:27/14:34, Hadi 12:19 mint >=2 rounds ahead): lanes claim faster
+# than the 5-min sprint mints, so depth collapses between sprints and a lane sits empty while
+# rounds are owed. The claim itself tops the type up: after a test claim stands, mint until each
+# side holds >=2 open (CLAIMABLE/HELD/PENDING) test instances of the type. Mechanical sources
+# only, never a guessed input: (1) pair copy-mint — the claimed round missing its other side is
+# copy-minted on the claimed round's exact pins (existing practice, n-2184); (2) next-round fills
+# leads/sprint authored ahead in job_types/_plan_jobs/mint_queue.json (same fill shape jobs.mint
+# takes; pipeline.py/mint_followons.py hold no next-input source for test rounds — pipeline only
+# prints MINT-AHEAD THIN, mint_followons mints graduated production follow-ons). No queue entry =
+# mint nothing and log why. Never production, never a held type, never past graduation (stars +
+# distinct rounds in flight capped at 5), never at a moved type version. A mint failure logs and
+# the claim stands. OPEN FOR NOEMA (D36 mint-on-claim proposal): queue as the next-input source,
+# both-sides top-up on either side's claim, held type mints no test top-up either, cap arithmetic.
+MINT_QUEUE = os.path.join(HERE, "..", "..", "job_types", "_plan_jobs", "mint_queue.json")
+MINT_AHEAD_DEPTH = 2
+DEPTH_STATES = ("CLAIMABLE", "HELD", "PENDING")          # open ahead: claimable now + HELD-chain
+INFLIGHT_STATES = DEPTH_STATES + ("CLAIMED", "RUNNING", "SUBMITTED")
+import re as _re_moc
+ROUND_RE = _re_moc.compile(r"-(ravi|noema)-R(\d+)([A-Z])?$")
+
+def round_of(iid):
+    m = ROUND_RE.search(str(iid or ""))
+    return (m.group(1), int(m.group(2))) if m else None
+
+def ledger_stars(path=None):
+    """{type: stars earned} from the star ledger; unreadable = {} (cap then rests on rounds in flight)."""
+    try: doc = _j.load(open(path or LEDGER))
+    except Exception: return {}
+    return {j["type"]: len(j.get("stars") or []) for j in doc.get("jobs") or [] if j.get("type")}
+
+def load_mint_queue(path=None):
+    """(entries, error): entries = [{type, fill}] authored ahead; missing file = empty, no error."""
+    p = path or MINT_QUEUE
+    if not os.path.exists(p): return [], None
+    try:
+        doc = _j.load(open(p)); q = doc["queue"]
+        if not isinstance(q, list): raise ValueError("queue is not a list")
+        return q, None
+    except Exception as e:
+        return [], f"mint_queue.json unreadable ({e})"
+
+def _swap_fill(fm, new_iid, new_side):
+    """Copy-mint fill from the claimed instance: declared instance_fill keys + routing fields,
+    instance id and lead inbox swapped everywhere they occur. Same source pins, same input."""
+    import copy
+    old_iid, old_side = fm["instance_id"], side_of(fm)
+    keys = jobs.declared_fill_keys(fm.get("instance_fill") or [])
+    fill = {k: copy.deepcopy(fm[k]) for k in keys if k in fm}
+    for k in ("scope", "priority", "depends_on_instances", "parent_instance", "deadline"):
+        if k in fm: fill[k] = copy.deepcopy(fm[k])
+    def swap(v):
+        if isinstance(v, str):
+            return (v.replace(old_iid, new_iid)
+                     .replace(f"inbox_{old_side}", f"inbox_{new_side}")
+                     .replace(f"{old_side} side", f"{new_side} side"))
+        if isinstance(v, list): return [swap(x) for x in v]
+        if isinstance(v, dict): return {k: swap(x) for k, x in v.items()}
+        return v
+    fill = swap(fill)
+    fill.update(instance_id=new_iid, side=new_side, run_kind="test")
+    if fill.get("lead_inbox"): fill["lead_inbox"] = f"inbox_{new_side}"
+    return fill
+
+def mint_on_claim(claimed, instances, mint_fn=None, grads=None, holds=None, stars=None,
+                  queue=None, queue_path=None, type_version=None):
+    """Top up after a test claim stands. instances = fm dicts (claimed included, CLAIMED).
+    Returns (minted_ids, log_lines, queue_changed). Never raises: a mint failure logs, claim stands.
+    queue given = in-memory (selftest; caller owns it, mutated copy returned via queue_changed flag
+    only) — pass queue_path=None with queue to keep it off disk. Default: read/write MINT_QUEUE."""
+    logs, minted = [], []
+    try:
+        tid = claimed.get("type_id"); iid = claimed.get("instance_id")
+        if (claimed.get("run_kind") or "test") != "test":
+            return [], [f"{iid}: run_kind {claimed.get('run_kind')} — mint-on-claim tops up test rounds only"], False
+        if grads is None: grads = graduated_types()
+        if tid in grads:
+            return [], [f"{tid} graduated (v{grads[tid]}): no test top-up past graduation"], False
+        if holds is None: holds = production_holds.load()
+        if production_holds.BROKEN in holds or tid in holds:
+            return [], [f"{tid} under production hold: mint-on-claim mints nothing for a held type"], False
+        got = round_of(iid)
+        if not got:
+            return [], [f"{iid}: no -(ravi|noema)-R<n> round in id — next round not mechanical, mint nothing"], False
+        side, rnd = got
+        if type_version is None:
+            type_version = jobs.read(jobs.type_path(tid))[0].get("version")
+        if str(type_version) != str(claimed.get("type_version")):
+            return [], [f"{tid} type file v{type_version} != claimed round v{claimed.get('type_version')} "
+                        f"— version moved, lead mints the next round, mint nothing"], False
+        if mint_fn is None: mint_fn = jobs.mint
+        mine = [f for f in instances if f.get("type_id") == tid and (f.get("run_kind") or "test") == "test"]
+        depth = {s: sum(1 for f in mine if side_of(f) == s and f.get("lifecycle") in DEPTH_STATES
+                        and f.get("instance_id") != iid) for s in ("ravi", "noema")}
+        inflight_rounds = {round_of(f.get("instance_id"))[1] for f in mine
+                           if f.get("lifecycle") in INFLIGHT_STATES and round_of(f.get("instance_id"))}
+        if stars is None: stars = ledger_stars().get(tid, 0)
+        room = 5 - stars - len(inflight_rounds)   # new rounds that can still earn a star before graduation
+        existing = {f.get("instance_id") for f in instances}
+        # (1) pair copy-mint: claimed round missing its other side
+        other = "noema" if side == "ravi" else "ravi"
+        pair_iid = ROUND_RE.sub(lambda m: f"-{other}-R{m.group(2)}{m.group(3) or ''}", iid)
+        if pair_iid not in existing and depth[other] < MINT_AHEAD_DEPTH:
+            try:
+                mint_fn(tid, _swap_fill(claimed, pair_iid, other))
+                minted.append(pair_iid); existing.add(pair_iid); depth[other] += 1
+                logs.append(f"copy-minted pair {pair_iid} on {iid} pins (depth {other} {depth[other]})")
+            except BaseException as e:
+                logs.append(f"copy-mint {pair_iid} failed ({str(e).splitlines()[0] if str(e) else e}); claim stands")
+        # (2) next rounds from the authored-ahead queue, both sides to depth
+        need = {s: MINT_AHEAD_DEPTH - depth[s] for s in depth if depth[s] < MINT_AHEAD_DEPTH}
+        if not need:
+            logs.append(f"{tid} depth ravi {depth['ravi']} noema {depth['noema']} >= {MINT_AHEAD_DEPTH}: nothing minted")
+            return minted, logs, False
+        if room <= 0:
+            logs.append(f"{tid} stars {stars} + rounds in flight {sorted(inflight_rounds)} reach graduation: "
+                        f"no new round minted (depth short {need} until a round resolves)")
+            return minted, logs, False
+        on_disk = queue is None
+        if on_disk:
+            queue, err = load_mint_queue(queue_path)
+            if err: logs.append(f"{err}: mint nothing"); return minted, logs, False
+        queue = list(queue); changed = False; new_rounds = set()
+        i = 0
+        while need and i < len(queue):
+            entry = queue[i]; fill = (entry or {}).get("fill") or {}
+            fiid = fill.get("instance_id"); fgot = round_of(fiid)
+            if entry.get("type") != tid or not fgot or fgot[0] not in need:
+                i += 1; continue
+            if (fill.get("run_kind") or "test") != "test":
+                logs.append(f"queue {fiid}: run_kind {fill.get('run_kind')} — mint-on-claim never mints production; entry left"); i += 1; continue
+            if fill.get("side") != fgot[0]:
+                logs.append(f"queue {fiid}: side {fill.get('side')!r} != id side {fgot[0]}; entry left"); i += 1; continue
+            if fiid in existing:
+                logs.append(f"queue {fiid}: already minted — entry dropped"); queue.pop(i); changed = True; continue
+            if fgot[1] <= rnd:
+                logs.append(f"queue {fiid}: round {fgot[1]} <= claimed round {rnd}; entry left for lead"); i += 1; continue
+            if fgot[1] not in inflight_rounds and fgot[1] not in new_rounds and len(new_rounds) >= room:
+                logs.append(f"queue {fiid}: round would pass graduation cap (stars {stars}, room {room}); entry left"); i += 1; continue
+            try:
+                mint_fn(tid, dict(fill))
+            except BaseException as e:
+                logs.append(f"mint {fiid} failed ({str(e).splitlines()[0] if str(e) else e}); claim stands, entry left at queue head")
+                break
+            queue.pop(i); changed = True; minted.append(fiid); existing.add(fiid)
+            new_rounds.add(fgot[1]); depth[fgot[0]] += 1
+            need[fgot[0]] -= 1
+            if need[fgot[0]] <= 0: del need[fgot[0]]
+            logs.append(f"minted {fiid} from mint_queue (depth {fgot[0]} {depth[fgot[0]]})")
+        if need:
+            logs.append(f"{tid} depth short {need}: no mechanical next-input source "
+                        f"(mint_queue.json holds no usable {tid} fill for {sorted(need)}) — mint nothing, "
+                        f"lead/sprint enqueues fills ahead; inputs are never guessed")
+        if changed and on_disk:
+            p = queue_path or MINT_QUEUE
+            tmp = p + ".tmp"
+            with open(tmp, "w") as fh: _j.dump({"_about": MINT_QUEUE_ABOUT, "queue": queue}, fh, indent=1)
+            os.replace(tmp, p)
+        return minted, logs, changed
+    except BaseException as e:
+        logs.append(f"mint-on-claim failed ({str(e).splitlines()[0] if str(e) else e}); claim stands")
+        return minted, logs, False
+
+MINT_QUEUE_ABOUT = ("Next-input fills authored ahead by leads/sprint, consumed by lane_wake mint-on-claim "
+                    "(claim tops each side to >=2 open test instances). Entry: {type, fill} with fill in "
+                    "jobs.mint shape, run_kind test, instance_id <TYPE>-<scope>-<side>-R<n>. No entry = "
+                    "picker mints nothing and logs why; inputs are never guessed.")
+
+def mint_commit(iids, worker, side, queue_changed=False, runner=subprocess.run):
+    """Queue the mint-on-claim commit (minted instances + queue) so the other side sees them."""
+    jc = os.path.join(HERE, "..", "..", "context", "jobcommit.py")
+    files = [f"plans/job_instances/{i}.md" for i in iids]
+    if queue_changed: files.append("plans/job_types/_plan_jobs/mint_queue.json")
+    cmd = [sys.executable, jc, f"MINTONCLAIM-{worker}", f"mint-on-claim top-up {', '.join(iids)}",
+           "--files", ",".join(files), "--author", side or "ravi"]
+    try:
+        r = runner(cmd, capture_output=True, text=True, timeout=120)
+    except Exception as e:
+        return False, f"jobcommit raised {e}"
+    return r.returncode == 0, (r.stdout + r.stderr).strip()[-300:]
+
 # ── instruction injection pipeline: fixed order, each injector returns (name, summary, text) or None
 def inj_instance(fm, lane):
     return ("instance", fm["instance_id"], f"CLAIMED {fm['instance_id']} · kill at {fm.get('kill_at')} ({fm.get('kill_at_minutes')} min)\n"
@@ -472,6 +652,17 @@ def main():
     ok, detail = claim_commit(iid, a.worker, a.side or side_of(fm))   # claimer's side authors the claim (pool: may be the other side's mint)
     if not ok: print(f"CLAIM-COMMIT FAILED {iid} by {a.worker}: {detail} — do not work this job; {EXIT6_ROUTE}"); sys.exit(6)
     print(f"claim-commit queued CLAIM-{a.worker} for {iid}")
+    # mint-on-claim: claim stands first; top-up failure never breaks it (logs only)
+    try:
+        minted, mlogs, qchanged = mint_on_claim(fm, [f for _, f, _ in jobs.all_inst()])
+        for line in mlogs: print(f"MINT-ON-CLAIM {line}")
+        if minted:
+            jobs.readiness()   # flip fresh mints CLAIMABLE/HELD-chain before committing them
+            mok, mdetail = mint_commit(minted, a.worker, a.side or side_of(fm), qchanged)
+            print(f"mint-on-claim commit {'queued' if mok else 'FAILED'} MINTONCLAIM-{a.worker}: {mdetail}"
+                  + ("" if mok else " — minted files local only, sprint commits them; claim stands"))
+    except BaseException as e:
+        print(f"MINT-ON-CLAIM failed ({e}); claim stands")
     print(inject(fm, body, a.lane))
 
 

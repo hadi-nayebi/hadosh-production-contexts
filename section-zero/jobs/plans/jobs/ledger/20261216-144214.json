@@ -1,0 +1,85 @@
+[
+ {
+  "job_id": "TLDR-B1439",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1439.md",
+   "hq/lane_tldr/TestB/20261216-1439.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 50,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1439 lane TLDR picked none",
+  "enqueued_at": 1797450082.388119
+ },
+ {
+  "job_id": "TLDR-1440",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1440.md",
+   "hq/lane_tldr/Context/20261216-1440.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1440 picked none exit 4",
+  "enqueued_at": 1797450082.5985336
+ },
+ {
+  "job_id": "MAIN-1444n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1127.lock",
+   "hq/inbox_ravi/r-1127.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 14:41 findings to Noema",
+  "enqueued_at": 1797450082.7955334
+ },
+ {
+  "job_id": "SYNC-MERGE-1442",
+  "author": "ravi",
+  "files": [
+   "core/jobs/lane_wake.py"
+  ],
+  "deletes": [],
+  "lines_added": 191,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1442",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1438-resp.md",
+   "hq/team_ravi/production-20261216-1439__production__1439.md",
+   "hq/team_ravi/testb-20261216-1439__testb__1439.md"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
