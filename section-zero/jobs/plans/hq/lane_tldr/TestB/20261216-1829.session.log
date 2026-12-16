@@ -1,0 +1,11 @@
+session_id: TestB-1829-5439b330
+18:29:45 step 1 RUN git fetch muse/sz-jobs; read OPS-LANE-TLDR v11; read prev 1824 TLDR (resp missing, one wake)
+18:29:45 step 1 EXIT 0 fetch fdd5b1a81, prev 1824 BLOCKED no resp yet
+18:29:52 step 2 RUN asks seen/open/lens
+18:29:52 step 2 EXIT 0 open A-6,A-7,A-9,A-14 repeated, A-15; lens truth
+18:29:52 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1829 --side ravi --claim
+18:31:02 step 3 EXIT 4 NONE claimable, SKIPPED PDF-PANEL-IMAGE-u4p2-P1-noema-R1 side noema, blocked own U12/U8/U9
+18:31:02 step 4 RUN asks add MINT picked-none; write TLDR 20261216-1829.md
+18:31:17 step 4 EXIT 0 ask A-16 added, TLDR written
+18:31:17 step 5 RUN jobcommit TLDR-B1829 TLDR+session log+asks.jsonl
+18:31:24 step 5 EXIT 0 queued TLDR-B1829

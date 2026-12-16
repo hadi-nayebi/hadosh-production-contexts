@@ -66,3 +66,7 @@
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-16T23:30:38Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-16T23:30:39Z"}
 {"ev": "add", "id": "A-16", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "TestB picked none exit 4: only candidate PDF-PANEL-IMAGE-u4p2-P1-noema-R1 skipped side noema, mint ravi-side claimable work for TestB (repeat pattern A-9); blocked own U12/U8/U9 still agent-routed", "evidence": "TestB 1829 lane_wake NONE claimable SKIPPED side noema, blocked own PDF-FRESH-CHECK-U12-ravi-R4/U8-ravi-R1/U9-ravi-R3", "ts": "2026-12-16T23:31:02Z"}
+{"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-16T23:32:09Z"}
+{"ev": "lens", "job": "sz-dashboard-30min", "resp": "production", "ts": "2026-12-16T23:32:10Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-16T23:32:57Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-16T23:32:58Z"}

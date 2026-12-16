@@ -1,0 +1,71 @@
+[
+ {
+  "job_id": "TLDR-1836a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1269.lock",
+   "hq/inbox_ravi/r-1269.md"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "a10 decisions",
+  "enqueued_at": 1797463791.003662
+ },
+ {
+  "job_id": "TLDR-1838s",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1270.lock",
+   "hq/inbox_ravi/r-1270.md"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint answer",
+  "enqueued_at": 1797463869.0951042
+ },
+ {
+  "job_id": "TLDR-B1829",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/TestB/20261216-1829.md",
+   "hq/lane_tldr/TestB/20261216-1829.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1829 picked none exit4 no ravi-side claimable",
+  "enqueued_at": 1797463884.2888045
+ },
+ {
+  "job_id": "SWEEP-1833",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1826-resp.md",
+   "hq/team_ravi/production-20261216-1829__production__1829.md",
+   "hq/team_ravi/testb-20261216-1829__testb__1829.md"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
