@@ -1,0 +1,75 @@
+[
+ {
+  "job_id": "TLDR-1714",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1714-resp.md",
+   "hq/lane_tldr/Context/20261216-1714-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1714",
+  "enqueued_at": 1797459355.54886
+ },
+ {
+  "job_id": "DEV-1709a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/pipeline.py"
+  ],
+  "deletes": [],
+  "lines_added": 127,
+  "lines_removed": 24,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C156 pipeline NEXT-TO-TEST unlocks computed from ready_when whole-token naming, ranked in group, planted selftest",
+  "enqueued_at": 1797459367.5974135
+ },
+ {
+  "job_id": "LIAISON-1713",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/team_ravi/liaison-20261216-1716-2__liaison__1716.md",
+   "hq/team_ravi/liaison-20261216-1716-3__liaison__1716.md",
+   "hq/team_ravi/liaison-20261216-1716__liaison__1716.md",
+   "jobs/ctx/LIAISON-1713.md"
+  ],
+  "deletes": [],
+  "lines_added": 50,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 17:13 audit n-2242/n-2243 briefs",
+  "enqueued_at": 1797459389.0847003
+ },
+ {
+  "job_id": "TLDR-1716a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1218.lock",
+   "hq/inbox_ravi/r-1218.md",
+   "job_instances/ASSET-PLAN-U2-noema-R21.md",
+   "job_instances/ASSET-PLAN-U2-noema-R6.md",
+   "job_instances/ASSET-PLAN-U4-noema-R9.md"
+  ],
+  "deletes": [],
+  "lines_added": 46,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "stamp ASSET-PLAN R6/R9/R21 DONE + r-1218 answer n-2242/n-2243",
+  "enqueued_at": 1797459397.3717818
+ }
+]

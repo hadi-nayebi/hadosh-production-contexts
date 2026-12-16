@@ -92,11 +92,19 @@ def collect(plans=PLANS):
         if m: reviewed.add(m.group(1))
     counted = {t: d for t, d in catalog.items() if t in assigned and t in reviewed}
     drafts = sorted(set(catalog) - set(counted))
-    # mint-on-claim next-input source: fills authored ahead, consumed at claim
+    # mint-on-claim next-input source: fills authored ahead, consumed at claim.
+    # Keyed (type, side): a fill feeds only its own side's mint-ahead depth
+    # (lane_wake refuses a fill whose side != its id side, and non-test
+    # fills), so a side-less/pool/mismatched/non-test entry nets nothing.
     queue = Counter()
     try:
         for e in json.load(open(os.path.join(plans, "job_types", "_plan_jobs", "mint_queue.json")))["queue"]:
-            if e.get("type"): queue[e["type"]] += 1
+            fill = (e or {}).get("fill") or {}
+            if not e.get("type") or (fill.get("run_kind") or "test") != "test": continue
+            side = side_of(fill)
+            id_side = side_of({"instance_id": fill.get("instance_id", "")})
+            if side in ("ravi", "noema") and id_side in (None, side):
+                queue[(e["type"], side)] += 1
     except Exception: pass
     holds = production_holds.load(os.path.join(plans, "job_types", "_plan_jobs",
                                                "production_holds.json"))
@@ -183,6 +191,27 @@ def pickable_lanes(i):
         return set()
     return {(s, r) for s in sides for r in roles_of(i)}
 
+def unlocks(catalog):
+    """{type: sorted [catalog types whose ready_when names it]} (C156).
+
+    Computed from the catalog, never hand-set: a type unlocks the downstream
+    types that wait on it. Naming means the type id as a whole token in
+    ready_when — bounded by non-[A-Z0-9-] on both sides, so an instance
+    id prefix (UP-U1-ravi-R1), a longer type id (UP-EXTRA), or a glued
+    word never counts, and a type naming itself never counts.
+    """
+    out = {}
+    for t in catalog:
+        pat = re.compile(r"(?<![A-Z0-9-])" + re.escape(t) + r"(?![A-Z0-9-])")
+        naming = []
+        for other, d in catalog.items():
+            if other == t: continue
+            rw = d.get("ready_when") or ""
+            if isinstance(rw, list): rw = " ".join(str(x) for x in rw)
+            if pat.search(str(rw)): naming.append(other)
+        out[t] = sorted(naming)
+    return out
+
 def render(inst, ledger, catalog, now=None, gaps=None, drafts=(), queue=None, holds=()):
     now = now or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     by_type = defaultdict(list)
@@ -228,17 +257,28 @@ def render(inst, ledger, catalog, now=None, gaps=None, drafts=(), queue=None, ho
     # minting fault that must be visible in the first lines, never silent.
     lane_t = [t for t in testing if is_lane_type(t, catalog.get(t, {}))]
     atomic_t = [t for t in testing if t not in lane_t]
+    # Queued mint fills count toward mint-ahead depth (2026-12-16 17:12:
+    # 2 FRESH-CHECK ravi fills queued, board still printed ravi-reviewer
+    # owed 0/2 + RED LANE EMPTY + "thin with queue 0" — a metric demanding
+    # fills that already exist manufactures the next deviation, same shape
+    # as cap-bound). queue is {(type, side): n} from collect(); a fill
+    # nets only its own side. Depth everywhere below = open + queued.
+    queue = queue or {}
+    def queued(t, side=None):
+        if side: return queue.get((t, side), 0)
+        return sum(v for k, v in queue.items()
+                   if isinstance(k, tuple) and len(k) == 2 and k[0] == t)
     openn = {t: sum(1 for i in by_type.get(t, []) if i.get("lifecycle") in OPEN_STATES
                     and (i.get("run_kind") or "test") == "test") for t in testing}
     slots_open = max(0, TEST_SLOTS - len(atomic_t))
-    thin = [t for t in atomic_t if openn[t] < MINT_AHEAD]
+    thin = [t for t in atomic_t if openn[t] + queued(t) < MINT_AHEAD]
     gd = gap_due(len(graduated), gap_files() if gaps is None else gaps)
     if gd:
         out += [f"CATALOG GAP REVIEW DUE (graduated={len(graduated)}): write plan/gap_reviews/GAP-{gd}.md "
                 f"(both leads; 0+ new types, added to the list, never worked straight away; Hadi 2026-12-16 12:40)", ""]
     # Per-lane depth: a type owes a lane rounds while it is still earning
     # stars, names the lane's role, and that side holds fewer than
-    # MINT_AHEAD open test instances of it (mint-on-claim's target is per
+    # MINT_AHEAD open+queued test depth of it (mint-on-claim's target is per
     # side; both sides together hid the empty ravi builder lane, 14:29).
     lane_claimable = {lane: sum(1 for i in inst if lane in pickable_lanes(i)) for lane in LANES}
     # Cap-aware owed (n-2231, watchdog1628): room = 5 - stars - in-flight
@@ -269,21 +309,26 @@ def render(inst, ledger, catalog, now=None, gaps=None, drafts=(), queue=None, ho
             if not roles:  # ledger-only type: read the role off its instances
                 for i in by_type.get(t, []): roles |= roles_of(i)
             if role not in roles: continue
-            depth = sum(1 for i in by_type.get(t, [])
-                        if i.get("lifecycle") in OPEN_STATES
-                        and (i.get("run_kind") or "test") == "test"
-                        and side_of(i) in (side, "pool"))
-            if depth < MINT_AHEAD and t not in cap_bound: rows_owed.append((t, stars, depth))
+            open_depth = sum(1 for i in by_type.get(t, [])
+                             if i.get("lifecycle") in OPEN_STATES
+                             and (i.get("run_kind") or "test") == "test"
+                             and side_of(i) in (side, "pool"))
+            depth = open_depth + queued(t, side)
+            if depth < MINT_AHEAD and t not in cap_bound:
+                rows_owed.append((t, stars, depth, open_depth, queued(t, side)))
         owed[(side, role)] = rows_owed
     thin = [t for t in thin if t not in cap_bound]
-    owed_flat = [f"{s}-{r} {t} {d}/{MINT_AHEAD}" for (s, r) in LANES for t, _, d in owed[(s, r)]]
+    owed_flat = [f"{s}-{r} {t} {d}/{MINT_AHEAD} (open {o} + queued {q})"
+                 for (s, r) in LANES for t, _, d, o, q in owed[(s, r)]]
     if thin or owed_flat:
-        parts = [f"{t} {openn[t]} (mint_queue {(queue or {}).get(t, 0)})" for t in thin]
+        parts = [f"{t} {openn[t]} open + {queued(t)} queued" for t in thin]
         if owed_flat: parts.append(f"per-lane owed: {', '.join(owed_flat)}")
-        mint_line = (f"MINT-AHEAD THIN (<{MINT_AHEAD} open test instances): " + ", ".join(parts)
-                     + " — mint-on-claim consumes queue fills at claim; thin with queue 0 = lead/sprint enqueues fills")
+        mint_line = (f"MINT-AHEAD THIN (<{MINT_AHEAD} open+queued test depth): " + ", ".join(parts)
+                     + " — mint-on-claim consumes queue fills at claim and queued fills count"
+                       " toward depth; still thin = lead/sprint enqueues fills for the owed side")
     else:
-        mint_line = f"MINT-AHEAD OK (every non-TLDR testing type has >={MINT_AHEAD} open test instances per lane/side)"
+        mint_line = (f"MINT-AHEAD OK (every non-TLDR testing type has >={MINT_AHEAD} open+queued"
+                     " test depth per lane/side, cap-bound types excepted)")
     out += [f"TEST SLOTS OPEN: {slots_open} (non-TLDR types in testing {len(atomic_t)}/{TEST_SLOTS}: "
             f"{', '.join(sorted(atomic_t)) or 'none'}, Hadi 2026-12-16 12:19; "
             f"TLDR/lane types {len(lane_t)}, uncapped)"
@@ -306,8 +351,9 @@ def render(inst, ledger, catalog, now=None, gaps=None, drafts=(), queue=None, ho
     for side, role in LANES:
         if lane_claimable[(side, role)] == 0 and owed[(side, role)]:
             out.append(f"RED LANE EMPTY {side}-{role}: 0 claimable while rounds owed: "
-                       + ", ".join(f"{t} (stars {stars}/5, {side} open test depth {d}/{MINT_AHEAD})"
-                                   for t, stars, d in owed[(side, role)])
+                       + ", ".join(f"{t} (stars {stars}/5, {side} open+queued test depth {d}/{MINT_AHEAD}"
+                                   f" = open {o} + queued {q})"
+                                   for t, stars, d, o, q in owed[(side, role)])
                        + f" — mint for {side}-{role} this run; another lane's claimable does not feed it")
     # D25 defect (2026-12-16 manifesto): PDF-ASSEMBLE graduated 5/5 with 0
     # production instances and no production hold, and this board only said
@@ -335,12 +381,16 @@ def render(inst, ledger, catalog, now=None, gaps=None, drafts=(), queue=None, ho
     out += ["", "## GRADUATED (production instances minted for this video)", ""]; rows(graduated, kind="production")
     tested = set(ledger) | set(by_type)
     nxt = [t for t in catalog if t not in tested]
+    unl = unlocks(catalog)
     nxt.sort(key=lambda t: (GROUP_ORDER.index(catalog[t].get("group", ""))
-                            if catalog[t].get("group") in GROUP_ORDER else 99, t))
+                            if catalog[t].get("group") in GROUP_ORDER else 99,
+                            -len(unl[t]), t))
     out += ["", f"## NEXT-TO-TEST ({len(nxt)} catalog types, no instance yet; upstream group first, "
-            "rank inside a group by instances graduation unlocks — set at mint planning)", ""]
+            "rank inside a group by unlocks = catalog types whose ready_when names it)", ""]
     for t in nxt:
-        out.append(f"- {t} ({catalog[t].get('group','?')}/{catalog[t].get('subgroup','?')})")
+        out.append(f"- {t} ({catalog[t].get('group','?')}/{catalog[t].get('subgroup','?')})"
+                   f" unlocks {len(unl[t])}"
+                   + (f" ({', '.join(unl[t])})" if unl[t] else ""))
     out.append("")
     return "\n".join(out)
 
@@ -395,7 +445,17 @@ def main(argv):
             json.dump({"holds": [{"type": "REAL-TYPE", "status": "active"}]},
                       open(os.path.join(td, "job_types", "_plan_jobs",
                                         "production_holds.json"), "w"))
+            # 27a collect keys queue fills (type, side); lane_wake-unusable
+            # fills (side != id side, pool, production) net nothing
+            json.dump({"queue": [
+                {"type": "FC", "fill": {"instance_id": "FC-U9-ravi-R3", "side": "ravi", "run_kind": "test"}},
+                {"type": "FC", "fill": {"instance_id": "FC-U12-ravi-R4", "side": "ravi", "run_kind": "test"}},
+                {"type": "FC", "fill": {"instance_id": "FC-U9-noema-R3", "side": "ravi", "run_kind": "test"}},
+                {"type": "FC", "fill": {"instance_id": "FC-U9-pool-R3", "side": "pool", "run_kind": "test"}},
+                {"type": "FC", "fill": {"instance_id": "FC-U9-ravi-PROD", "side": "ravi", "run_kind": "production"}},
+            ]}, open(os.path.join(td, "job_types", "_plan_jobs", "mint_queue.json"), "w"))
             _, _, cat2, drafts2, _q2, holds2 = collect(plans=td)
+            assert dict(_q2) == {("FC", "ravi"): 2}, _q2
             assert set(holds2) == {"REAL-TYPE"}, holds2  # collect reads active holds
             assert list(cat2) == ["REAL-TYPE"], cat2  # template placeholder is not a type
             # 16-18 denominator: unlisted+unreviewed draft excluded + named
@@ -407,7 +467,7 @@ def main(argv):
         cat2b = {k: {"group": "ops" if k.startswith("OPS") else "pdf"} for k in led2}
         s2 = render([{"type_id": "X", "instance_id": "X-1", "lifecycle": "CLAIMABLE"}], led2, cat2b, now="T")
         assert "TEST SLOTS OPEN: 2 (non-TLDR types in testing 1/3: X," in s2 and "MINT FAULT" in s2, s2
-        assert "MINT-AHEAD THIN (<2 open test instances): X 1" in s2
+        assert "MINT-AHEAD THIN (<2 open+queued test depth): X 1 open + 0 queued" in s2
         led3 = dict(led2, Y={"stars": []}, Z={"stars": []}); cat3 = dict(cat2b, Y={"group": "asset"}, Z={"group": "pdf"})
         inst3 = [{"type_id": t, "instance_id": f"{t}-{n}", "lifecycle": "CLAIMABLE"} for t in "XYZ" for n in (1, 2)]
         s3 = render(inst3, led3, cat3, now="T")
@@ -422,9 +482,11 @@ def main(argv):
         sq = render([], ledg, {t: {"group": "pdf"} for t in ledg}, now="T", gaps={"GAP-10.md"})
         assert "CATALOG GAP REVIEW DUE" not in sq
         # 19 mint-on-claim queue visibility: thin type names its queued fills
-        s4 = render([{"type_id": "X", "instance_id": "X-1", "lifecycle": "CLAIMABLE"}],
-                    {"X": {"stars": []}}, {"X": {"group": "pdf"}}, now="T", gaps=set(), queue={"X": 2})
-        assert "MINT-AHEAD THIN (<2 open test instances): X 1 (mint_queue 2)" in s4, s4
+        # (queue keyed (type, side) since plant 27; 0 open + 1 queued is
+        # still thin, and the line must show the queued fill, not hide it)
+        s4 = render([], {"X": {"stars": []}}, {"X": {"group": "pdf"}}, now="T", gaps=set(),
+                    queue={("X", "ravi"): 1})
+        assert "MINT-AHEAD THIN (<2 open+queued test depth): X 0 open + 1 queued" in s4, s4
         # 20 per-lane claimable-ahead, planted 2026-12-16 14:29 case: ravi-builder
         # 0 vs noema-builder 7 with rounds owed -> RED naming lane + owed type,
         # and no MINT-AHEAD OK hiding it behind the combined count
@@ -515,7 +577,48 @@ def main(argv):
                      {"BP": {"group": "asset", "default_lane": "builder"}},
                      now="T", gaps=set())
         assert "RED LANE EMPTY ravi-builder" in s11 and "CAP-BOUND" not in s11, s11
-        print("pipeline selftest 26/26 PASS"); return 0
+        # 27 queued fills net owed/RED (2026-12-16 17:12 FRESH-CHECK shape:
+        # ravi open 0 + 2 queued ravi fills, noema pair CLAIMABLE -> owed 0,
+        # no RED, no "queue 0" claim; empty queue -> RED still fires; one
+        # fill -> owed 1/2 with breakdown; wrong-side fills net nothing)
+        fc_inst = [{"type_id": "FC", "instance_id": f"FC-U{n}-noema-R{n}",
+                    "lifecycle": "CLAIMABLE", "side": "noema",
+                    "default_lane": "reviewer", "run_kind": "test"} for n in (8, 10)]
+        fc_cat = {"FC": {"group": "pdf", "default_lane": "reviewer"}}
+        s12 = render(fc_inst, {"FC": {"stars": []}}, fc_cat, now="T", gaps=set(),
+                     queue={("FC", "ravi"): 2})
+        assert "per-lane owed" not in s12 and "RED LANE EMPTY" not in s12, s12
+        assert "MINT-AHEAD OK" in s12 and "queue 0" not in s12, s12
+        s13 = render(fc_inst, {"FC": {"stars": []}}, fc_cat, now="T", gaps=set(), queue={})
+        assert "ravi-reviewer FC 0/2 (open 0 + queued 0)" in s13, s13
+        assert "RED LANE EMPTY ravi-reviewer" in s13, s13
+        s14 = render(fc_inst, {"FC": {"stars": []}}, fc_cat, now="T", gaps=set(),
+                     queue={("FC", "ravi"): 1})
+        assert "ravi-reviewer FC 1/2 (open 0 + queued 1)" in s14, s14
+        assert "RED LANE EMPTY ravi-reviewer" in s14 and "queue 0" not in s14, s14
+        s15 = render(fc_inst, {"FC": {"stars": []}}, fc_cat, now="T", gaps=set(),
+                     queue={("FC", "noema"): 2})
+        assert "ravi-reviewer FC 0/2 (open 0 + queued 0)" in s15, s15
+        assert "RED LANE EMPTY ravi-reviewer" in s15, s15
+        # 28 C156 unlocks computed from ready_when, never mint-planning prose:
+        # UP named whole-token by DOWN-A/DOWN-B = 2; its self-mention and
+        # DOWN-C's instance-id prefix (UP-U1-ravi-R1) never count; LONE named
+        # by nobody (LONE-EXTRA is a different token) = 0; inside the pdf
+        # group UP ranks above LONE despite alphabetical order.
+        cat28 = {"UP": {"group": "pdf", "ready_when": "UP instance DONE (self-mention)"},
+                 "LONE": {"group": "pdf", "ready_when": "clock wake"},
+                 "DOWN-A": {"group": "asset", "ready_when": "UP instance DONE at sha"},
+                 "DOWN-B": {"group": "asset", "ready_when": "depends_on UP, LONE-EXTRA DONE"},
+                 "DOWN-C": {"group": "asset", "ready_when": "UP-U1-ravi-R1 DONE"}}
+        unl28 = unlocks(cat28)
+        assert unl28["UP"] == ["DOWN-A", "DOWN-B"] and unl28["LONE"] == [], unl28
+        s16 = render([], {}, cat28, now="T", gaps=set())
+        nxt16 = s16.split("## NEXT-TO-TEST")[1]
+        assert "- UP (pdf/?) unlocks 2 (DOWN-A, DOWN-B)" in nxt16, s16
+        assert "- LONE (pdf/?) unlocks 0" in nxt16, s16
+        assert nxt16.index("- UP ") < nxt16.index("- LONE "), s16  # rank by unlocks desc
+        assert "set at mint planning" not in s16, s16
+        print("pipeline selftest 28/28 PASS"); return 0
     _inst, _ledger, _catalog, _drafts, _queue, _holds = collect()
     text = render(_inst, _ledger, _catalog, drafts=_drafts, queue=_queue, holds=_holds)
     dest = os.path.join(PLANS, "plan", "PIPELINE.md")

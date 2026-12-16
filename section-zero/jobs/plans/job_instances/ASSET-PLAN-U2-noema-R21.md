@@ -95,7 +95,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: ASSET-PLAN-U2-noema-R21
 type_version: 20
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'ASSET-PLAN v20 test round 21 noema copy-mint on ravi R21 exact pins (r-1185 ask, watchdog1613; mint-on-claim depth gate skipped the pair): same pinned unit-02 input as R17; CLAIMABLE lane pick,
   no hand run; both sides run this same input'
@@ -162,10 +162,19 @@ history:
 - 2026-12-16T21:56:44+00:00 CLAIMABLE->CLAIMED by Execute-1655
 - 2026-12-16T22:00:58+00:00 CLAIMED->RUNNING
 - 2026-12-16T22:00:58+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/goals/noema-joining-ravi-s-section-zero-studio/hidden_files/execute-20261216-1655/repo/section-zero/jobs/plans/job_instances/ASSET-PLAN-U2-noema-R21/asset_plan.json
+- 2026-12-16T22:15:55+00:00 SUBMITTED->IN_REVIEW by ravi
+- 2026-12-16T22:15:55+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T22:36:44+00:00'
 skill_path: plans/job_types/_skills/ASSET-PLAN.skill.md
 skill_sha: 7aca7dae18b3dfae87f867feef2043cda791bc93c2ac89a1e26c95a857ef99fb
 seal_output: /home/hatch/workspace/goals/noema-joining-ravi-s-section-zero-studio/hidden_files/execute-20261216-1655/repo/section-zero/jobs/plans/job_instances/ASSET-PLAN-U2-noema-R21/asset_plan.json
+reviewed_at: '2026-12-16T22:15:55+00:00'
+review_wait_minutes: 14.9
+review:
+  by: ravi
+  verdict: 'yes'
+  evidence: 'plan_check exit 0 OK unit-02 42 rows; same pdf_sha b07e4a91 as noema R6 65 rows and ravi R21 57 rows: row-granularity divergence is the finding [L:type-body]'
+  at: '2026-12-16T22:15:55+00:00'
 ---
 
 # ASSET-PLAN — List every asset a stamped unit PDF needs, one row per asset with its producing type

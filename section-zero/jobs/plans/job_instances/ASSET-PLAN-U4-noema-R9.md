@@ -95,7 +95,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-PLAN-U4-noema-R9
 type_version: 20
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'ASSET-PLAN v20 test round 9 noema side copy-minted on Ravi R9 canonical pins (queueR284, r-1105 ask): list every asset the stamped unit PDF needs, one row per unique asset; CLAIMABLE for lane
   pick, no hand run; same source list as ravi R9'
@@ -163,10 +163,19 @@ history:
 - 2026-12-16T22:08:34+00:00 CLAIMABLE->CLAIMED by Execute-1704
 - 2026-12-16T22:11:33+00:00 CLAIMED->RUNNING
 - 2026-12-16T22:11:33+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/lane-execute-1704/repo/section-zero/jobs/plans/job_instances/ASSET-PLAN-U4-noema-R9/asset_plan.json
+- 2026-12-16T22:15:50+00:00 SUBMITTED->IN_REVIEW by ravi
+- 2026-12-16T22:15:50+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T22:48:34+00:00'
 skill_path: plans/job_types/_skills/ASSET-PLAN.skill.md
 skill_sha: 7aca7dae18b3dfae87f867feef2043cda791bc93c2ac89a1e26c95a857ef99fb
 seal_output: /home/hatch/workspace/lane-execute-1704/repo/section-zero/jobs/plans/job_instances/ASSET-PLAN-U4-noema-R9/asset_plan.json
+reviewed_at: '2026-12-16T22:15:50+00:00'
+review_wait_minutes: 4.3
+review:
+  by: ravi
+  verdict: 'yes'
+  evidence: plan_check exit 0 OK unit-04 56 rows (SZ_GIT_ROOT set); divergence vs ravi R9 82 rows same pdf_sha f9f8d28d recorded as type ambiguity finding [L:type-body]
+  at: '2026-12-16T22:15:50+00:00'
 ---
 
 # ASSET-PLAN — List every asset a stamped unit PDF needs, one row per asset with its producing type
