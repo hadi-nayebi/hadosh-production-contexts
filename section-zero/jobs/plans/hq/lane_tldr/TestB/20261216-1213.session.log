@@ -1,0 +1,25 @@
+session_id: sz-testb-20261216-1213-worker
+12:13:43 step 1 RUN cd ~/workspace/section-zero/polish && date && ls plans/hq/lane_tldr/TestB/ && head plans/job_types/ops/OPS-LANE-TLDR.md
+12:13:43 step 1 EXIT 0 type v11 read; prev 1210 has paired resp
+12:13:50 step 2 RUN cat plans/hq/lane_tldr/TestB/20261216-1210.md + session.log + resp
+12:13:50 step 2 EXIT 0 previous TLDR shape and paired resp confirmed
+12:13:55 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs (in repo)
+12:13:56 step 3 EXIT 0 FETCH_HEAD 09220436f09f
+12:14:00 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1213 --side ravi --claim
+12:14:16 step 4 EXIT 0 CLAIMED PDF-SEG-IMAGE-U13S8-ravi-PROD kill 17:34:08Z blocked own PDF-ASSEMBLE-U8-ravi-R5
+12:14:16 step 5 RUN read HISTORY files + instance + draft + provenance + existing pages
+12:14:20 step 5 EXIT 0 history read: transcript pin corrected to 488d3f02, skill pinned, lettering verbatim bold only; existing pages P17 guessing/learned axis [] silent []
+12:14:20 step 6 RUN source hash-objects + provenance + submit note check
+12:14:30 step 6 EXIT 0 source hash-objects all match pins incl transcript 488d3f02; provenance prompt/image shas match pages
+DECIDE keep pages.json as built (verified vs draft/provenance), rewrite submit note without stale blocked line, skill pinned f563cd7b
+12:14:30 step 7 RUN write submit note plans/hq/inbox_ravi/PDF-SEG-IMAGE-U13S8-ravi-PROD-submit.md
+12:14:30 step 7 EXIT 0 submit note written
+12:14:30 step 8 RUN run 4 instance deliverable checks from front matter
+12:14:35 step 8 EXIT 0 deliverable checks 4/4 exit 0 (lettering now passes with corrected transcript pin)
+12:14:35 step 9 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U13S8-ravi-PROD --output plans/job_instances/PDF-SEG-IMAGE-U13S8-ravi-PROD/pages.json
+12:14:46 step 9 EXIT 0 sealed SUBMITTED claimed_by TestB-1213 own 0.5
+12:14:46 step 10 RUN write TLDR 20261216-1213.md
+12:14:46 step 10 EXIT 0 TLDR written
+12:14:46 step 11 RUN OPS-LANE-TLDR v11 deliverable checks (2) report_file/lane substituted
+12:14:58 step 11 EXIT 0 OPS-LANE-TLDR v11 checks 2/2 exit 0
+12:14:58 step 12 RUN python3 plans/context/jobcommit.py TLDR-B1213 "TestB 1213 PDF-SEG-IMAGE-U13S8-ravi-PROD submitted" --files plans/job_instances/PDF-SEG-IMAGE-U13S8-ravi-PROD.md plans/job_instances/PDF-SEG-IMAGE-U13S8-ravi-PROD/pages.json plans/hq/inbox_ravi/PDF-SEG-IMAGE-U13S8-ravi-PROD-submit.md plans/hq/lane_tldr/TestB/20261216-1213.md plans/hq/lane_tldr/TestB/20261216-1213.session.log --author ravi

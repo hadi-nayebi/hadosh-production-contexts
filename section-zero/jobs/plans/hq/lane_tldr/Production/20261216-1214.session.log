@@ -1,0 +1,14 @@
+session_id: prod1214-9cd28615
+12:14:35 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+12:14:36 step 1 EXIT 0 fetched muse/sz-jobs
+12:14:39 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1214 --side ravi --run-kind production --claim
+12:14:53 step 2 EXIT 3 lane_wake claim output in scratch
+12:15:03 step 3 RUN python3 count production instances by side/lifecycle in plans/job_instances
+12:15:03 step 3 EXIT 0 production counts printed
+12:15:11 DECIDE lane_wake exit 3 picked none per cron body; queue verified 0 CLAIMABLE production either side, 1 SUBMITTED awaiting review
+12:15:11 step 4 RUN write TLDR plans/hq/lane_tldr/Production/20261216-1214.md
+12:15:11 step 4 EXIT 0 TLDR written
+12:15:18 step 5 RUN OPS-LANE-TLDR v11 deliverable-1 check on TLDR
+12:15:18 step 5 EXIT 0 deliverable-1 check
+12:15:26 step 6 RUN python3 plans/context/jobcommit.py TLDR-P1214 "Production 1214 picked none exit 3" --files plans/hq/lane_tldr/Production/20261216-1214.md plans/hq/lane_tldr/Production/20261216-1214.session.log --author ravi
+12:15:26 step 6 EXIT 0 jobcommit queued TLDR-P1214
