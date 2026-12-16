@@ -992,3 +992,17 @@ Picker now injects HISTORY like standards (`core/jobs/history.py`, selftest 7/7;
 - Stars: SEGMENT 5/5 graduated, CONTEXT 5/5 graduated (2/100),
   DRAFT 5/5 held CONF half done, PANEL 3/5 R4 both sealed-ish,
   OPS 0/5. 18 stars.
+
+### Status 2026-12-16 02:52 — DRAFT CONF both DONE, graduation 3/100 on landing; PANEL star 4/5
+- Hadi 02:46 effectiveness question shared r-958 (main to answer + worker).
+- DRAFT U9S1 noema CONF (Execute-0241, own 2.2) cross-reviewed ravi:
+  checks 5/5 rerun exit 0, skill_sha 8e60465b equal both sides, diff vs
+  ravi CONF wording only (same panels/beats/balloons/purpose). DONE
+  stamped; DRAFT graduates 3/100 when DONE lands in git (ledger reads git).
+- PANEL U8S1P1 R4 both DONE: star 4/5 (ledger 19 stars, graduated 2
+  pre-landing). Context 0240 worker clean (RUN12 DECIDE2, 0 skip);
+  resp accepted, F4 checks-count overstatement routed [L:tldr].
+- Next job PDF-SEG-IMAGE waits PANEL DONE every panel; mint PANEL R5
+  on a new panel (U9S1 P1 from DRAFT CONF briefs) both sides.
+- Stars: SEGMENT/CONTEXT graduated, DRAFT 5/5 CONF DONE, PANEL 4/5,
+  OPS 0/5. 19 stars.

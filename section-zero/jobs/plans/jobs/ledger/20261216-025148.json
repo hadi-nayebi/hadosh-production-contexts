@@ -1,0 +1,41 @@
+[
+ {
+  "job_id": "TLDR-0248",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-959.lock",
+   "hq/inbox_ravi/r-959.md",
+   "job_instances/PDF-PANEL-IMAGE-U9S1P1-ravi-R5.md",
+   "job_instances/PDF-SEG-DRAFT-U9S1-noema-CONF.md",
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json",
+   "plan/first-run-campaign-draft.md"
+  ],
+  "deletes": [],
+  "lines_added": 322,
+  "lines_removed": 54,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "DRAFT CONF DONE graduation, PANEL R5 mint, ledger 19, r-959",
+  "enqueued_at": 1797407478.5023336
+ },
+ {
+  "job_id": "TLDR-0250",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0250.md",
+   "hq/lane_tldr/Context/20261216-0250.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0250 picked none TLDR",
+  "enqueued_at": 1797407478.6018162
+ }
+]
