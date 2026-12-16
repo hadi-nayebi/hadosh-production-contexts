@@ -1,0 +1,1303 @@
+{
+ "unit": "unit-03",
+ "pdf_sha": "550d38bdc5010941",
+ "registry_sha": "eb9689f4e89f0b8b",
+ "transcript_sha": "8b4b848a69289e5c",
+ "panels_walked": [
+  "p1.1",
+  "p1.2",
+  "p1.3",
+  "p1.4",
+  "p2.1",
+  "p2.2",
+  "p2.3",
+  "p2.4",
+  "p3.1",
+  "p3.2",
+  "p3.3",
+  "p3.4",
+  "p4.1",
+  "p4.2",
+  "p4.3",
+  "p4.4",
+  "p5.1",
+  "p5.2",
+  "p5.3",
+  "p5.4",
+  "p6.1",
+  "p6.2",
+  "p6.3",
+  "p6.4",
+  "p7.1",
+  "p7.2",
+  "p7.3",
+  "p7.4",
+  "p8.1",
+  "p8.2",
+  "p8.3",
+  "p8.4",
+  "p9.1",
+  "p9.2",
+  "p9.3",
+  "p9.4",
+  "p10.1",
+  "p10.2",
+  "p10.3",
+  "p10.4",
+  "p11.1",
+  "p11.2",
+  "p11.3",
+  "p11.4",
+  "p12.1",
+  "p12.2",
+  "p12.3",
+  "p12.4",
+  "p13.1",
+  "p13.2",
+  "p13.3",
+  "p13.4",
+  "p14.1",
+  "p14.2",
+  "p14.3",
+  "p14.4",
+  "p15.1",
+  "p15.2",
+  "p15.3",
+  "p15.4",
+  "p16.1",
+  "p16.2",
+  "p16.3",
+  "p16.4",
+  "p17.1",
+  "p17.2",
+  "p17.3",
+  "p17.4",
+  "p18.1",
+  "p18.2",
+  "p18.3",
+  "p18.4",
+  "p19.1",
+  "p19.2",
+  "p19.3",
+  "p19.4"
+ ],
+ "empty_panels": [
+  {
+   "panel": "p1.1",
+   "reason": "score-page"
+  },
+  {
+   "panel": "p1.2",
+   "reason": "score-page"
+  },
+  {
+   "panel": "p1.3",
+   "reason": "score-page"
+  },
+  {
+   "panel": "p1.4",
+   "reason": "score-page"
+  },
+  {
+   "panel": "p8.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p8.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p8.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p8.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p9.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p9.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p9.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p9.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p10.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p10.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p10.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p10.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p11.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p11.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p11.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p11.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p12.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p12.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p12.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p12.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p13.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p13.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p13.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p13.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p14.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p14.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p14.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p14.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p15.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p15.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p15.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p15.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p16.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p16.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p16.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p16.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p17.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p17.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p17.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p17.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p18.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p18.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p18.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p18.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p19.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p19.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p19.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p19.4",
+   "reason": "appendix"
+  }
+ ],
+ "assets": [
+  {
+   "id": "tray-plane",
+   "medium": "blender",
+   "role": "pale-green rimmed tray plane board the boats stand on",
+   "cite": [
+    "p2.1",
+    "p2.2",
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3",
+    "p7.4"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "tray-material",
+   "medium": "blender",
+   "role": "tray felt and rim material",
+   "cite": [
+    "p2.1",
+    "p2.2",
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3",
+    "p7.4"
+   ],
+   "producer": "BL-MATERIAL",
+   "depends": "tray-plane"
+  },
+  {
+   "id": "camera-rig",
+   "medium": "blender",
+   "role": "tray camera overhead to low tilt and B036 drop",
+   "cite": [
+    "p2.1",
+    "p2.2",
+    "p2.3",
+    "p7.4"
+   ],
+   "producer": "BL-LIGHT-CAMERA",
+   "depends": "tray-plane"
+  },
+  {
+   "id": "size-guide",
+   "medium": "blender",
+   "role": "wooden size guide on tray",
+   "cite": [
+    "p2.1",
+    "p2.2"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "background-table",
+   "medium": "image",
+   "role": "warm wooden table background around tray",
+   "cite": [
+    "p2.1",
+    "p2.2",
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3",
+    "p7.4"
+   ],
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "book-left",
+   "medium": "blender",
+   "role": "closed red-brown book cropped at left edge",
+   "cite": [
+    "p2.1",
+    "p2.2",
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "leaf-key-cards",
+   "medium": "image",
+   "role": "cream leaf and key cards at lower left",
+   "cite": [
+    "p2.1",
+    "p2.2",
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4"
+   ],
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "name-labels",
+   "medium": "motion",
+   "role": "cream boat name labels on size guide",
+   "cite": [
+    "p2.1",
+    "p2.2"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "tag-c1600",
+   "medium": "motion",
+   "role": "brass c. 1600 tag above galleon",
+   "cite": [
+    "p2.1",
+    "p2.2"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "galleon",
+   "medium": "blender",
+   "role": "galleon boat model",
+   "cite": [
+    "p2.1",
+    "p2.2",
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "yacht",
+   "medium": "blender",
+   "role": "white motor yacht boat model",
+   "cite": [
+    "p2.1",
+    "p2.2",
+    "p2.3",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "canoe",
+   "medium": "blender",
+   "role": "red-brown canoe boat model",
+   "cite": [
+    "p2.1",
+    "p2.2",
+    "p2.3",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "runabout",
+   "medium": "blender",
+   "role": "small cream runabout motorboat model",
+   "cite": [
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "kayak",
+   "medium": "blender",
+   "role": "teal kayak model",
+   "cite": [
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "houseboat-3d",
+   "medium": "blender",
+   "role": "houseboat model B036 low angle",
+   "cite": [
+    "p7.4"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "speedboat-3d",
+   "medium": "blender",
+   "role": "teal speedboat model B036 low angle",
+   "cite": [
+    "p7.4"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "galleon-lift",
+   "medium": "blender",
+   "role": "galleon lifts up history guide animation",
+   "cite": [
+    "p2.4"
+   ],
+   "producer": "BL-ANIMATE",
+   "depends": "galleon"
+  },
+  {
+   "id": "runabout-glide",
+   "medium": "blender",
+   "role": "runabout glides to modern side animation",
+   "cite": [
+    "p3.3",
+    "p3.4"
+   ],
+   "producer": "BL-ANIMATE",
+   "depends": "runabout"
+  },
+  {
+   "id": "kayak-canoe-hover",
+   "medium": "blender",
+   "role": "kayak and canoe hover lift on tethers animation",
+   "cite": [
+    "p4.3",
+    "p4.4"
+   ],
+   "producer": "BL-ANIMATE",
+   "depends": "kayak"
+  },
+  {
+   "id": "grid",
+   "medium": "motion",
+   "role": "faint grid on plane",
+   "cite": [
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3",
+    "p7.4"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "size-axis",
+   "medium": "motion",
+   "role": "teal size number line axis",
+   "cite": [
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3",
+    "p7.4"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "history-axis",
+   "medium": "motion",
+   "role": "vertical history axis through centre",
+   "cite": [
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3",
+    "p7.4"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "centre-dot",
+   "medium": "motion",
+   "role": "centre dot where axes cross",
+   "cite": [
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "readout-8",
+   "medium": "motion",
+   "role": "readout chip [8]",
+   "cite": [
+    "p2.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "readout-8-5",
+   "medium": "motion",
+   "role": "readout chip widening to [8, -5]",
+   "cite": [
+    "p2.2",
+    "p2.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "readout-6-2",
+   "medium": "motion",
+   "role": "readout box [6, 2] B036",
+   "cite": [
+    "p7.4"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "label-size",
+   "medium": "motion",
+   "role": "handwritten Size axis label",
+   "cite": [
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3",
+    "p7.4"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "label-longer-history",
+   "medium": "motion",
+   "role": "Longer history handwritten label",
+   "cite": [
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3",
+    "p7.4"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "label-more-recent",
+   "medium": "motion",
+   "role": "More recent designs handwritten label",
+   "cite": [
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3",
+    "p7.4"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "loop-galleon",
+   "medium": "motion",
+   "role": "hand-drawn loop circling galleon base",
+   "cite": [
+    "p2.3"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "dashed-guide-vertical",
+   "medium": "motion",
+   "role": "dashed vertical guide through galleon",
+   "cite": [
+    "p2.4",
+    "p3.1",
+    "p3.2"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "dashed-guide-size",
+   "medium": "motion",
+   "role": "dashed horizontal runabout-yacht guide",
+   "cite": [
+    "p3.4",
+    "p4.1"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "solid-guides",
+   "medium": "motion",
+   "role": "solid comparison guides line against plane",
+   "cite": [
+    "p3.4"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "arrow-galleon",
+   "medium": "motion",
+   "role": "brown arrow centre to galleon",
+   "cite": [
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "arrow-yacht",
+   "medium": "motion",
+   "role": "brown arrow centre to yacht",
+   "cite": [
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "arrow-runabout",
+   "medium": "motion",
+   "role": "brown arrow centre to runabout",
+   "cite": [
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "arrow-kayak",
+   "medium": "motion",
+   "role": "arrow centre to kayak",
+   "cite": [
+    "p5.1",
+    "p5.2",
+    "p5.3"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "arrow-canoe",
+   "medium": "motion",
+   "role": "arrow centre to canoe",
+   "cite": [
+    "p5.1",
+    "p5.2",
+    "p5.3"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "arrow-projections",
+   "medium": "motion",
+   "role": "dashed projections from arrows to axes",
+   "cite": [
+    "p4.2"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "tether-kayak",
+   "medium": "motion",
+   "role": "dotted tether and pin ring kayak",
+   "cite": [
+    "p4.3",
+    "p4.4",
+    "p5.1"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "tether-canoe",
+   "medium": "motion",
+   "role": "dotted tether and pin ring canoe",
+   "cite": [
+    "p4.3",
+    "p4.4",
+    "p5.1"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "size-drops",
+   "medium": "motion",
+   "role": "dashed drops kayak canoe to size axis with double chevron",
+   "cite": [
+    "p5.4"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "loop-kayak-canoe",
+   "medium": "motion",
+   "role": "brown loop circling kayak and canoe pair",
+   "cite": [
+    "p5.4"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "tag-coracle",
+   "medium": "motion",
+   "role": "paper word tag coracle",
+   "cite": [
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "tag-kayak",
+   "medium": "motion",
+   "role": "paper word tag kayak",
+   "cite": [
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "tag-canoe",
+   "medium": "motion",
+   "role": "paper word tag canoe",
+   "cite": [
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "tag-longship",
+   "medium": "motion",
+   "role": "paper word tag longship",
+   "cite": [
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "tag-galleon",
+   "medium": "motion",
+   "role": "paper word tag galleon",
+   "cite": [
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "tag-runabout",
+   "medium": "motion",
+   "role": "paper word tag runabout",
+   "cite": [
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "tag-yacht",
+   "medium": "motion",
+   "role": "paper word tag yacht",
+   "cite": [
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "tag-trireme",
+   "medium": "motion",
+   "role": "paper word tag trireme",
+   "cite": [
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "tag-carrack",
+   "medium": "motion",
+   "role": "paper word tag carrack",
+   "cite": [
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "tag-speedboat",
+   "medium": "motion",
+   "role": "paper word tag speedboat",
+   "cite": [
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "tag-houseboat",
+   "medium": "motion",
+   "role": "paper word tag houseboat",
+   "cite": [
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "tag-hovercraft",
+   "medium": "motion",
+   "role": "paper word tag hovercraft",
+   "cite": [
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "tag-fan-lines",
+   "medium": "motion",
+   "role": "thin lines centre to twelve word tags fan",
+   "cite": [
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "green-kayak-canoe-lines",
+   "medium": "motion",
+   "role": "green glowing kayak and canoe fan lines",
+   "cite": [
+    "p6.1"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "green-bar",
+   "medium": "motion",
+   "role": "green bar canoe through centre to hovercraft",
+   "cite": [
+    "p6.2"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "photo-thumbnail",
+   "medium": "motion",
+   "role": "small photo thumbnail of fan pinned top-left",
+   "cite": [
+    "p6.3",
+    "p6.4"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "arrow-speedboat",
+   "medium": "motion",
+   "role": "red-orange arrow centre to speedboat tag",
+   "cite": [
+    "p7.1",
+    "p7.2",
+    "p7.3"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "arrow-houseboat",
+   "medium": "motion",
+   "role": "teal arrow centre to houseboat tag",
+   "cite": [
+    "p7.1",
+    "p7.2",
+    "p7.3"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "tag-tints",
+   "medium": "motion",
+   "role": "orange speedboat and mint houseboat tag tints",
+   "cite": [
+    "p7.1",
+    "p7.2",
+    "p7.3"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "speedboat-pulse",
+   "medium": "motion",
+   "role": "speedboat chip pulse on SPEED-boat",
+   "cite": [
+    "p7.2"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "speedboat-slide",
+   "medium": "motion",
+   "role": "speedboat tag slide across tray and return home",
+   "cite": [
+    "p7.2",
+    "p7.3"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "shutter-sfx",
+   "medium": "audio",
+   "role": "camera shutter sound B033 keep picture",
+   "cite": [
+    "cue:B033"
+   ],
+   "producer": "AUD-SFX-FIND"
+  },
+  {
+   "id": "music-track",
+   "medium": "audio",
+   "role": "continuous music track under unit",
+   "cite": [
+    "cue:B022"
+   ],
+   "producer": "AUD-MUSIC-FIND"
+  }
+ ]
+}

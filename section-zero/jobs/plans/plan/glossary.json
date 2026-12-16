@@ -2073,8 +2073,8 @@
    "definition": "Each graduated visual type gets a round on an approved unit's context judged against approved pages.",
    "source": "Ravi r-1079",
    "where": "calibration rounds",
-   "status": "DESCRIBED-ONLY",
-   "evidence": "proposed",
+   "status": "PARTIAL",
+   "evidence": "hold landed DEV-1414C (996457f31): job_types/_plan_jobs/production_holds.json PANEL-IMAGE/SEG-IMAGE/SEG-DRAFT agreed ravi+noema n-2210, enforced in jobs.py mint, lane_wake pick, mint_followons plan (selftests 7/7, mint 4/4, 45/45, 13/13, jobs 134/134); 7 ravi -CAL instances U4S1 minted DEV-1418C on plan/calibration/C173/unit-04-approved-S1-segments.json; open: Noema copy-mint, runs, non-maker scoring vs approved U4 p2, star_ledger counts -CAL rounds",
    "aliases": "",
    "id": "C173"
   },

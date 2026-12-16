@@ -1,0 +1,44 @@
+{
+ "unit": "unit-04",
+ "transcript_sha": "d69ac59501487d46cd37bf0628a1c75f516fa998",
+ "_about": "Known-answer segmentation taken from approved unit-04-APPROVED-v7.pdf page 2 (desc_v7.json panels 1-4); C173 calibration input, not a PDF-SEGMENT output.",
+ "approved_pdf": "plans/context/units/unit-04-APPROVED-v7.pdf",
+ "approved_pdf_sha256": "f9f8d28dd1d788b00c9641c1e940ccb118d544d31b97c6a2aadde23155c18044",
+ "approved_page": 2,
+ "segments": [
+  {
+   "id": "S1",
+   "beats": [
+    "B036",
+    "B037"
+   ],
+   "panels": [
+    {
+     "id": "P1",
+     "beats": [
+      "B036"
+     ]
+    },
+    {
+     "id": "P2",
+     "beats": [
+      "B036"
+     ]
+    },
+    {
+     "id": "P3",
+     "beats": [
+      "B037"
+     ]
+    },
+    {
+     "id": "P4",
+     "beats": [
+      "B037"
+     ]
+    }
+   ],
+   "consolidations": []
+  }
+ ]
+}

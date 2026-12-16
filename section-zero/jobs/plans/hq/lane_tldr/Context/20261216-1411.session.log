@@ -1,0 +1,26 @@
+session_id: context-worker-20261216-1411-a7f3
+14:11:28 step 1 RUN git fetch muse/sz-jobs; ls previous lane_tldr
+14:11:30 step 1 EXIT 0 fetched; previous listed
+14:11:35 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1411 --side ravi --claim
+14:12:04 step 2 EXIT 0 lane_wake output saved scratch/context-1411-wake.txt
+14:12:14 step 3 RUN read history files + instance front matter
+14:12:14 step 3 EXIT 0 history+instance read
+14:12:22 step 4 RUN tail instance; registry; shas; pdf info; prior U3 R1 plan if exists
+14:12:22 step 4 EXIT 0 fills read
+14:12:33 step 5 RUN extract PDF text per page; read VISUAL_NARRATION_v5; inspect R1 plan shape
+14:12:33 step 5 EXIT 0 pdf walked textually
+14:12:57 step 6 RUN render PDF pages contact sheet
+14:13:04 step 6 EXIT 0 contact sheet rendered
+14:15:03 step 7 DECIDE collage p2-p7 cited slots, p1 score-page, p8-p19 appendix; unique rows from panel walk P1-P31, cite lists expanded
+14:15:03 step 8 RUN write asset_plan.json + claimed_head + submit note
+14:15:03 step 8 EXIT 0 plan+note+claimed_head written
+14:15:11 step 9 RUN deliverable checks verbatim plan_check + asset_checks note
+14:15:12 step 9 EXIT recorded above plan_check+note
+14:15:42 step 10 DECIDE music cue B021 absent from transcript compartment; cite cue:B022 in-bounds, mint beat_ids B021 is finding not patched
+14:15:42 step 10 RUN rerun plan_check verbatim
+14:15:43 step 10 EXIT 3 plan_check REFUSED beat B021 mint only at this stage
+14:15:51 step 11 RUN jobs.py seal ASSET-PLAN-U3-ravi-R8
+14:15:51 step 11 EXIT 0 sealed
+14:16:10 step 12 RUN write TLDR plans/hq/lane_tldr/Context/20261216-1411.md
+14:16:10 step 13 RUN jobcommit TLDR-1411
+14:16:11 step 13 EXIT recorded jobcommit TLDR-1411 queued

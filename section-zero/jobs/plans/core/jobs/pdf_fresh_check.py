@@ -12,7 +12,12 @@
       the report names the full sha256 of the PDF (`sha256: <64 hex>`); `## Standards` has exactly one line
       `- <id> PASS|FAIL p<n>[,p<n>]: <evidence>` per standard id of the named groups (no unknown id, pages
       inside the PDF); `## Panels` has one line `- <panel id> p<n> PASS|FAIL: <what is seen>` per panel, at
-      least one panel per page; `## Panels without a visual` is present (list or `none`) and every panel
+      least one panel per page (page 1 is the panel-less cover); panel pages are derived from the
+      PDF-ASSEMBLE producer pinned at mint (--panel-map order = panel order, --assemble-record
+      expected_pages/panel_count/pdf_sha, visual panels_per_page): page = 2 + index//panels_per_page.
+      PDF-SEGMENT segments.json (--panels) is panel identity only, never pages (v10, Noema n-2208:
+      segment index as page refused honest U8/U10 reports and would pass wrong U10 pages);
+      `## Panels without a visual` is present (list or `none`) and every panel
       listed there is FAIL in `## Panels`.
   status <fresh_status.json> --pdf <pdf> --report <fresh_check_<sha>.md>
       the scorer input pdfscore reads: sha256_checked equals the PDF's full sha256; done is a number 0..1;
@@ -374,7 +379,9 @@ def expected_panels(path):
     else:
         d = None
     if d is not None:
-        # PDF-SEGMENT segments.json: page = segment index + 1 (segment = one page).
+        # PDF-SEGMENT segments.json: panel IDENTITY only (v10). A segment is
+        # not a page: ASSEMBLE lays panels out cover + panels_per_page grid,
+        # so page truth comes from assemble_pages() below, never from here.
         # r8: extra winner/evil/page-99/verdict keys, numeric panel ids and
         # missing unit/transcript_sha all passed. Exact key sets as
         # PDF-SEGMENT names them, string ids, no surrounding whitespace.
@@ -411,7 +418,7 @@ def expected_panels(path):
                         raise ValueError(f"segments.json panel {r['id']} beats is not a list of beat ids")
                     pid = r["id"]
                     if pid in out: raise ValueError(f"duplicate panel id {pid} in panel list")
-                    out[pid] = si
+                    out[pid] = None  # identity only; page from ASSEMBLE panel_map
             if not out: raise ValueError("panel list is empty")
             return out
         rows = d.get("panels") if isinstance(d, dict) else d
@@ -448,7 +455,71 @@ def expected_panels(path):
     return out
 
 
-def parse_report(path, pdf, stdp, groups, panels_file=None, panels_sha=None):
+def panels_per_page(stdp):
+    """visual panels_per_page from standards; exactly one positive int
+    (missing/duplicate/banana refuses, same discipline as std_weight)."""
+    d = load_json_strict(stdp); d = d.get("standards", d) if isinstance(d, dict) else {}
+    v = d.get("visual") if isinstance(d, dict) else None
+    if v is not None and not (isinstance(v, dict) or
+                              (isinstance(v, list) and all(isinstance(x, dict) for x in v))):
+        raise ValueError(f"standards group 'visual' is not a group shape (got {v!r}) — job must STOP")
+    hits = []
+    if isinstance(v, dict):
+        hits = [e.get("value") for e in v.values()
+                if isinstance(e, dict) and str(e.get("key") or "").casefold() == "panels_per_page"]
+    elif isinstance(v, list):
+        hits = [x.get("value") for x in v
+                if str(x.get("key") or "").casefold() == "panels_per_page"]
+    if len(hits) != 1:
+        raise ValueError(f"visual panels_per_page entries {hits} != exactly one — job must STOP")
+    ppp = hits[0]
+    if isinstance(ppp, bool) or not isinstance(ppp, int) or ppp < 1:
+        raise ValueError(f"visual panels_per_page {ppp!r} is not a positive integer — job must STOP")
+    return ppp
+
+
+def assemble_pages(panel_map_file, record_file, stdp, pdf):
+    """Expected panel pages from the ASSEMBLE producer (v10, Noema n-2208):
+    panel_map.json {panel_id: content_sha256} in PDF order + record.txt
+    (pdf_sha/panel_count/expected_pages, each exactly once) + visual
+    panels_per_page. Cover is page 1 (panel-less); page = 2 + index//ppp.
+    Returns {panel_id: page}; any inconsistency refuses."""
+    pm = load_json_strict(panel_map_file)
+    if not isinstance(pm, dict) or not pm:
+        raise ValueError("ASSEMBLE panel_map is not a non-empty {panel_id: content_sha256} object")
+    for pid, h in pm.items():
+        if not isinstance(pid, str) or not pid.strip() or pid != pid.strip():
+            raise ValueError(f"ASSEMBLE panel_map panel id {pid!r} is not a string id")
+        if not isinstance(h, str) or not re.fullmatch(r"[0-9a-f]{64}", h):
+            raise ValueError(f"ASSEMBLE panel_map {pid} value is not a content sha256")
+    rec = {}
+    for ln in open(record_file).read().splitlines():
+        m = re.match(r"^(pdf_sha|panel_count|expected_pages):[ \t]+(\S+)[ \t]*$", ln)
+        if m:
+            if m.group(1) in rec:
+                raise ValueError(f"ASSEMBLE record {m.group(1)} present more than once")
+            rec[m.group(1)] = m.group(2)
+    for k in ("pdf_sha", "panel_count", "expected_pages"):
+        if k not in rec:
+            raise ValueError(f"ASSEMBLE record has no {k} line")
+    if rec["pdf_sha"] != sha256(pdf):
+        raise ValueError("ASSEMBLE record pdf_sha != judged PDF sha256 (panel_map is for another PDF)")
+    if not rec["panel_count"].isdigit() or int(rec["panel_count"]) != len(pm):
+        raise ValueError(f"ASSEMBLE record panel_count {rec['panel_count']} != panel_map panels {len(pm)}")
+    ppp = panels_per_page(stdp)
+    want_pages = 1 + -(-len(pm) // ppp)
+    if not rec["expected_pages"].isdigit() or int(rec["expected_pages"]) != want_pages:
+        raise ValueError(f"ASSEMBLE record expected_pages {rec['expected_pages']} != cover + "
+                         f"ceil({len(pm)}/{ppp}) = {want_pages}")
+    n = pages(pdf)
+    if n is not None and int(rec["expected_pages"]) != n:
+        raise ValueError(f"ASSEMBLE record expected_pages {rec['expected_pages']} != PDF pages {n}")
+    return {pid: 2 + i // ppp for i, pid in enumerate(pm)}
+
+
+def parse_report(path, pdf, stdp, groups, panels_file=None, panels_sha=None,
+                 panel_map_file=None, panel_map_sha=None,
+                 record_file=None, record_sha=None):
     errs = []; verdicts = {}
     text = open(path).read(); n = pages(pdf)
     if n is None: return ["PDF page count unreadable (pdfinfo)"], verdicts
@@ -513,6 +584,7 @@ def parse_report(path, pdf, stdp, groups, panels_file=None, panels_sha=None):
         if pg < 1 or pg > n: errs.append(f"panel {pid}: page {pg} outside 1..{n}")
         panels[pid] = v; pp.add(pg); panel_pages[pid] = pg
     if not panels: errs.append("no panel lines in ## Panels")
+    cover_only = False
     if panels_file:
         if not panels_sha:
             errs.append("panel list sha pin not supplied (--panels-sha): invented panel_list unprovable")
@@ -522,14 +594,35 @@ def parse_report(path, pdf, stdp, groups, panels_file=None, panels_sha=None):
             want_panels = expected_panels(panels_file)
         except (OSError, ValueError) as ex:
             errs.append(f"expected panel list unreadable: {ex}"); want_panels = None
+        if want_panels is not None and panel_map_file:
+            # v10: pages from the ASSEMBLE producer; segments = identity.
+            for label, f, pin in (("panel_map", panel_map_file, panel_map_sha),
+                                  ("assemble record", record_file, record_sha)):
+                if not f or not pin:
+                    errs.append(f"{label} pin not supplied (--{label.replace(' ', '-')}/"
+                                f"--{label.replace(' ', '-')}-sha): page truth unprovable")
+                elif not os.path.isfile(f) or sha256(f) != pin:
+                    errs.append(f"{label} sha != pinned sha (PDF-ASSEMBLE producer)")
+            try:
+                want_panels = assemble_pages(panel_map_file, record_file, stdp, pdf) \
+                    if panel_map_file and record_file else want_panels
+            except (OSError, ValueError) as ex:
+                errs.append(f"ASSEMBLE panel pages unreadable: {ex}"); want_panels = None
+            cover_only = want_panels is not None
+        elif want_panels is not None and any(pg is None for pg in want_panels.values()):
+            errs.append("panel list carries identity without pages and no ASSEMBLE "
+                        "panel_map pin supplied (--panel-map/--assemble-record): "
+                        "segment index is not a page (v10)")
+            want_panels = None
         if want_panels is not None:
             if set(panels) != set(want_panels):
                 errs.append(f"panel ids {sorted(panels)} != expected panel list "
                             f"{sorted(want_panels)} (segments/consolidation producer)")
             for pid, pg in want_panels.items():
                 if pg is not None and pid in panel_pages and panel_pages[pid] != pg:
-                    errs.append(f"panel {pid}: page {panel_pages[pid]} != expected page {pg}")
-    nop = [p for p in range(1, n + 1) if p not in pp]
+                    errs.append(f"panel {pid}: page {panel_pages[pid]} != expected page {pg} "
+                                f"(ASSEMBLE panel_map order, cover p1)")
+    nop = [p for p in range(2 if cover_only else 1, n + 1) if p not in pp]
     if panels and nop: errs.append(f"pages with no panel described: {nop}")
     if "panels without a visual" not in sec:
         errs.append("section '## Panels without a visual' missing")
@@ -554,11 +647,14 @@ def parse_report(path, pdf, stdp, groups, panels_file=None, panels_sha=None):
     return errs, verdicts
 
 
-def report(path, pdf, stdp, groups, panels_file=None, panels_sha=None):
-    return parse_report(path, pdf, stdp, groups, panels_file, panels_sha)[0]
+def report(path, pdf, stdp, groups, panels_file=None, panels_sha=None,
+           panel_map_file=None, panel_map_sha=None, record_file=None, record_sha=None):
+    return parse_report(path, pdf, stdp, groups, panels_file, panels_sha,
+                        panel_map_file, panel_map_sha, record_file, record_sha)[0]
 
 
-def status(path, pdf, rep, stdp=None, groups=None, panels_file=None, panels_sha=None):
+def status(path, pdf, rep, stdp=None, groups=None, panels_file=None, panels_sha=None,
+           panel_map_file=None, panel_map_sha=None, record_file=None, record_sha=None):
     errs = []
     try: st = load_json_strict(path)
     except Exception as e: return [f"fresh_status unreadable (duplicate JSON keys refuse): {e}"]
@@ -573,7 +669,9 @@ def status(path, pdf, rep, stdp=None, groups=None, panels_file=None, panels_sha=
     off = st.get("off")
     if not isinstance(off, list): errs.append("off is not a list"); off = None
     if stdp:
-        rerr, v = parse_report(rep, pdf, stdp, groups or ["transcript", "visual", "structure"], panels_file, panels_sha)
+        rerr, v = parse_report(rep, pdf, stdp, groups or ["transcript", "visual", "structure"],
+                               panels_file, panels_sha, panel_map_file, panel_map_sha,
+                               record_file, record_sha)
         try:
             w = std_weight(stdp)
         except Exception as e:
@@ -778,7 +876,8 @@ def selftest():
     segf = w(os.path.join(U, "segments.json"), json.dumps({"transcript_sha": "x", "unit": "unit-07", "segments": [
         {"id": "S1", "beats": ["B001"], "panels": [{"id": "P1", "beats": ["B001"]}, {"id": "P2", "beats": ["B001"]}]},
         {"id": "S2", "beats": ["B002"], "panels": [{"id": "P3", "beats": ["B002"]}]}]}))
-    assert report(R, P, st, G, segf, sha256(segf)) == [], report(R, P, st, G, segf, sha256(segf)); n += 1
+    # v10: segments alone no longer prove pages (identity only)
+    bad(report(R, P, st, G, segf, sha256(segf)), "segment index is not a page")
     bad(report(R, P, st, G, segf, "0" * 64), "sha != pinned")
     # duplicate standard id across groups
     stdup = w(os.path.join(t, "stdup.json"), json.dumps({"standards": {"transcript": [{"id": "T1"}], "visual": [{"id": "T1"}, {"id": "V7"}], "structure": [{"id": "S1"}, {"key": "fresh_standard_weight", "value": 3}]}}))
@@ -883,6 +982,49 @@ def selftest():
         bad(blind(w(os.path.join(t, nm + ".md"),
                     f"---\nclaimed_by: w9\nmaker_run: {who}\nscope: {{unit: unit-07}}\nchain_makers: [run-1]\n" + SRC + "\n---\n"),
                   REG2, MINTED), "made or edited")
+    # v10 page contract (Noema n-2208) on the REAL U8/U10 ASSEMBLE files:
+    # honest pages pass, segment-index pages refuse, U10 P25 p6 refuses/p8 passes.
+    INST = os.path.normpath(os.path.join(HERE, "..", "..", "job_instances"))
+    STD_REAL = os.path.normpath(os.path.join(HERE, "..", "..", "context", "STANDARDS.draft.json"))
+    def real_report(unit, pdf_path, seg_path, page_of):
+        seg = load_json_strict(seg_path)
+        pids = [pn["id"] for sg in seg["segments"] for pn in sg["panels"]]
+        _sd = load_json_strict(STD_REAL); std = _sd.get("standards", _sd)
+        lines = [f"sha256: {sha256(pdf_path)}", "## Standards"]
+        for g in G:
+            for e in std[g]:
+                if isinstance(e, dict) and e.get("id"):
+                    lines.append(f"- {e['id']} PASS p2: evidence words here now")
+        lines.append("## Panels")
+        for pid in pids:
+            lines.append(f"- {pid} p{page_of(pid, pids, seg)} PASS: panel visual described here")
+        lines += ["## Panels without a visual", "none"]
+        return w(os.path.join(t, f"real_{unit}_{page_of.__name__}.md"), "\n".join(lines) + "\n")
+    def honest(pid, pids, seg): return 2 + pids.index(pid) // 4
+    def seg_index(pid, pids, seg):
+        return next(i for i, sg in enumerate(seg["segments"], 1)
+                    if pid in [pn["id"] for pn in sg["panels"]])
+    for unit, asm, segd in (("u8", "PDF-ASSEMBLE-U8-ravi-R5", "PDF-SEGMENT-U8-ravi-PROD"),
+                            ("u10", "PDF-ASSEMBLE-U10-ravi-R4", "PDF-SEGMENT-U10-ravi-PROD")):
+        pdf_r = os.path.join(INST, asm, f"unit-{unit[1:]:0>2}.pdf")
+        seg_r = os.path.join(INST, segd, "segments.json")
+        pm_r = os.path.join(INST, asm, "panel_map.json")
+        rec_r = os.path.join(INST, asm, "record.txt")
+        pins = (seg_r, sha256(seg_r), pm_r, sha256(pm_r), rec_r, sha256(rec_r))
+        ok_r = real_report(unit, pdf_r, seg_r, honest)
+        assert report(ok_r, pdf_r, STD_REAL, G, *pins) == [], report(ok_r, pdf_r, STD_REAL, G, *pins); n += 1
+        bad(report(real_report(unit, pdf_r, seg_r, seg_index), pdf_r, STD_REAL, G, *pins),
+            "expected page")
+    # U10 P25: old segment rule says p6 (inside the 8-page PDF, would pass);
+    # ASSEMBLE truth is p8.
+    pdf10 = os.path.join(INST, "PDF-ASSEMBLE-U10-ravi-R4", "unit-10.pdf")
+    seg10 = os.path.join(INST, "PDF-SEGMENT-U10-ravi-PROD", "segments.json")
+    pm10 = os.path.join(INST, "PDF-ASSEMBLE-U10-ravi-R4", "panel_map.json")
+    rec10 = os.path.join(INST, "PDF-ASSEMBLE-U10-ravi-R4", "record.txt")
+    pins10 = (seg10, sha256(seg10), pm10, sha256(pm10), rec10, sha256(rec10))
+    p25_p6 = w(os.path.join(t, "u10_p25p6.md"),
+               open(real_report("u10", pdf10, seg10, honest)).read().replace("- P25 p8 PASS", "- P25 p6 PASS"))
+    bad(report(p25_p6, pdf10, STD_REAL, G, *pins10), "panel P25: page 6 != expected page 8")
     # r9: second front-matter block carrying claimed_by: run-1
     bad(blind(w(os.path.join(t, "i27.md"),
                 open(ok2).read() + "---\nclaimed_by: run-1\n---\n"),
@@ -926,14 +1068,20 @@ if __name__ == "__main__":
     x.add_argument("--transcript", required=True); x.add_argument("--transcript-sha", required=True)
     x.add_argument("--video-json", required=True); x.add_argument("--video-json-sha", required=True)
     x = s.add_parser("report"); x.add_argument("file"); x.add_argument("--pdf", required=True); x.add_argument("--standards", required=True); x.add_argument("--panels", required=True); x.add_argument("--panels-sha", required=True)
+    x.add_argument("--panel-map", required=True); x.add_argument("--panel-map-sha", required=True)
+    x.add_argument("--assemble-record", required=True); x.add_argument("--assemble-record-sha", required=True)
     x.add_argument("--groups", default="transcript,visual,structure")
     x = s.add_parser("status"); x.add_argument("file"); x.add_argument("--pdf", required=True); x.add_argument("--report", required=True)
     x.add_argument("--standards", required=True); x.add_argument("--groups", default="transcript,visual,structure"); x.add_argument("--panels", required=True); x.add_argument("--panels-sha", required=True)
+    x.add_argument("--panel-map", required=True); x.add_argument("--panel-map-sha", required=True)
+    x.add_argument("--assemble-record", required=True); x.add_argument("--assemble-record-sha", required=True)
     x = s.add_parser("note"); x.add_argument("file"); x.add_argument("--instance", required=True); x.add_argument("--status", required=True)
     a = ap.parse_args()
     if a.cmd == "blind": e = blind(a.instance, a.instances_dir,
                                    minted=[(a.pdf, a.sha), (a.transcript, a.transcript_sha), (a.video_json, a.video_json_sha)])
-    elif a.cmd == "report": e = report(a.file, a.pdf, a.standards, a.groups.split(","), a.panels, a.panels_sha)
+    elif a.cmd == "report": e = report(a.file, a.pdf, a.standards, a.groups.split(","), a.panels, a.panels_sha,
+                                       a.panel_map, a.panel_map_sha, a.assemble_record, a.assemble_record_sha)
     elif a.cmd == "note": e = note(a.file, a.instance, a.status)
-    else: e = status(a.file, a.pdf, a.report, a.standards, a.groups.split(","), a.panels, a.panels_sha)
+    else: e = status(a.file, a.pdf, a.report, a.standards, a.groups.split(","), a.panels, a.panels_sha,
+                     a.panel_map, a.panel_map_sha, a.assemble_record, a.assemble_record_sha)
     print("\n".join(e) or "PASS"); sys.exit(1 if e else 0)

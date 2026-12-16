@@ -1,0 +1,84 @@
+[
+ {
+  "job_id": "DEV-1418C",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U4S1P1-ravi-CAL.md",
+   "job_instances/PDF-PANEL-IMAGE-U4S1P2-ravi-CAL.md",
+   "job_instances/PDF-PANEL-IMAGE-U4S1P3-ravi-CAL.md",
+   "job_instances/PDF-PANEL-IMAGE-U4S1P4-ravi-CAL.md",
+   "job_instances/PDF-SEG-CONTEXT-U4S1-ravi-CAL.md",
+   "job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL.md",
+   "job_instances/PDF-SEG-IMAGE-U4S1-ravi-CAL.md",
+   "plan/DEVIATION_TOP10.md",
+   "plan/calibration/C173/unit-04-approved-S1-segments.json",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 1208,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C173 calibration mint: plan/calibration/C173/unit-04-approved-S1-segments.json (known-answer U4 approved p2) + 7 ravi -CAL instances U4S1 (SEG-CONTEXT CLAIMABLE; SEG-DRAFT, PANEL-IMAGE P1-P4, SEG-IMAGE HELD on chain); glossary C173 PARTIAL; DEVIATION_TOP10 #1 status",
+  "enqueued_at": 1797448536.7223678
+ },
+ {
+  "job_id": "LIAISON-1413",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261216-1415__liaison__1415.md",
+   "jobs/ctx/LIAISON-1413.md"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 1413 sweep n2206-2210 all answered",
+  "enqueued_at": 1797448541.0446987
+ },
+ {
+  "job_id": "DEV-1416a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/pdf_fresh_check.py",
+   "job_types/INDEX.md",
+   "job_types/_claims/locks/PDF-FRESH-CHECK.fix.v9.lock",
+   "job_types/_writer/specs_ravi_pdf-fresh-check_dev1412_v10.json",
+   "job_types/pdf/PDF-FRESH-CHECK.md"
+  ],
+  "deletes": [],
+  "lines_added": 270,
+  "lines_removed": 27,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "PDF-FRESH-CHECK v10 page contract (n-2208 shape, Noema confirm n-2210): segments.json = panel identity only; page truth from ASSEMBLE panel_map+record pinned at mint, cover p1, page = 2 + index//panels_per_page; checker selftest 110/110 (plants: U8/U10 honest pages pass, segment-index pages refuse, U10 P25 p8 pass/p6 refuse); INDEX rebuilt",
+  "enqueued_at": 1797448569.7269967
+ },
+ {
+  "job_id": "TLDR-1411",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/ASSET-PLAN-U3-ravi-R8-submit.md",
+   "hq/lane_tldr/Context/20261216-1411.md",
+   "hq/lane_tldr/Context/20261216-1411.session.log",
+   "job_instances/ASSET-PLAN-U3-ravi-R8.md",
+   "job_instances/ASSET-PLAN-U3-ravi-R8/asset_plan.json"
+  ],
+  "deletes": [],
+  "lines_added": 1353,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSET-PLAN-U3-ravi-R8 asset plan written, Context 1411 TLDR",
+  "enqueued_at": 1797448571.5986557
+ }
+]
