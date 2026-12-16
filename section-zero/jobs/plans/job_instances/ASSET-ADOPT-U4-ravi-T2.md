@@ -88,7 +88,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U4-ravi-T2
 type_version: 4
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: diff_scope-entries-1-vs-may_create-id
 objective: 'ASSET-ADOPT v4 TEST round T2 per-side registry (r-1230/n-2251/n-2262 accept): adopt plans/context/units/unit-04-APPROVED-v7.pdf into TEST registry plans/context/assets/registry-test-ravi.json
   as ADOPT-U4-APPROVED-PDF; same pins both sides, Noema mints mirror into registry-test-noema.json; test entries never merge into canonical registry.json; CLAIMABLE lane pick, no hand run; sprint 1742'
@@ -150,9 +150,18 @@ history:
 - 2026-12-16T22:50:49+00:00 CLAIMED->BLOCKED diff_scope-entries-1-vs-may_create-id
 - 2026-12-16T22:55:26+00:00 BLOCKED->RUNNING sprint1751 engine diff_scope id-pairing fix TLDR-1751a; checks rerun exit 0
 - 2026-12-16T22:55:27+00:00 RUNNING->SUBMITTED output plans/context/assets/registry-test-ravi.json
+- 2026-12-16T23:05:39+00:00 SUBMITTED->IN_REVIEW by main-1805s
+- 2026-12-16T23:05:39+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T23:03:26+00:00'
 paused_minutes: 4.6
 seal_output: plans/context/assets/registry-test-ravi.json
+reviewed_at: '2026-12-16T23:05:39+00:00'
+review_wait_minutes: 10.2
+review:
+  by: main-1805s
+  verdict: 'yes'
+  evidence: 'reran all 3 deliverable checks 2026-12-16: registry_entry exit0 true, diff_scope CHECK PASS exit0 (engine id-segment pairing sprint1751 resolves v4 /entries/<plan_row>), hq_note PASS exit0'
+  at: '2026-12-16T23:05:39+00:00'
 ---
 
 # ASSET-ADOPT — Adopt a pre-existing live asset into the registry

@@ -1,0 +1,98 @@
+[
+ {
+  "job_id": "MAIN-1805s",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-ADOPT-U2-ravi-T1.md",
+   "job_instances/ASSET-ADOPT-U3T-ravi-R2.md",
+   "job_instances/ASSET-ADOPT-U4-ravi-T2.md",
+   "job_instances/ASSET-PLAN-U1-noema-R16-R.md",
+   "job_instances/ASSET-PLAN-U1-noema-R16.md",
+   "job_instances/PDF-LEGIBILITY-U2-noema-CAL3.md",
+   "job_instances/PDF-LEGIBILITY-U3-noema-CAL4.md",
+   "job_instances/PDF-LEGIBILITY-U4-noema-CAL2.md"
+  ],
+  "deletes": [],
+  "lines_added": 280,
+  "lines_removed": 29,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "stamp ADOPT U3T-R2/T1/T2 DONE, reject ASSET-PLAN U1-noema-R16 plan_check slug, hold LEGIBILITY CAL2/3/4 on V22 research",
+  "enqueued_at": 1797462352.5156062
+ },
+ {
+  "job_id": "MANIFESTO-1805",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/manifesto-20261216-1805-2__manifesto__1805.md",
+   "hq/team_ravi/manifesto-20261216-1805__manifesto__1805.md",
+   "job_types/INDEX.md",
+   "job_types/pdf/PDF-LEGIBILITY.md",
+   "jobs/ctx/MANIFESTO-1805.md",
+   "manifesto/20261216-18.md"
+  ],
+  "deletes": [],
+  "lines_added": 68,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 18:00: LEGIBILITY v15 kill fix, D44/D47/D48 consolidation, 7/101 graduated 35/505",
+  "enqueued_at": 1797462374.795306
+ },
+ {
+  "job_id": "TLDR-1808s",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1259.lock",
+   "hq/inbox_ravi/r-1259.md"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "stamps",
+  "enqueued_at": 1797462400.3214612
+ },
+ {
+  "job_id": "TLDR-B1804",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1804.md",
+   "hq/lane_tldr/TestB/20261216-1804.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1804 picked none exit4",
+  "enqueued_at": 1797462404.2070763
+ },
+ {
+  "job_id": "SWEEP-1807",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1802-resp.md",
+   "hq/team_ravi/context-20261216-1804__context__1804.md",
+   "hq/team_ravi/context-20261216-1805__context__1805.md",
+   "hq/team_ravi/production-20261216-1805__production__1805.md"
+  ],
+  "deletes": [],
+  "lines_added": 48,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

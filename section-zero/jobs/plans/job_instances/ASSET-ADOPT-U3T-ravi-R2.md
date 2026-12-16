@@ -89,7 +89,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U3T-ravi-R2
 type_version: 5
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'ASSET-ADOPT v5 test round R2 (ravi): adopt Hadi-approved unit-03 PDF plans/context/units/unit-03-APPROVED-v5.pdf into per-side test registry plans/context/assets/registry-test-ravi.json as ADOPT-U3-APPROVED-PDF;
   evidence plans/context/units/unit-03/APPROVED.md names asset_path verbatim; same input both sides, per-side copy so duplicate-adoption refusal does not collide (r-1230/n-2251); test entries never merge
@@ -148,7 +148,15 @@ history:
 - 2026-12-16T22:51:19+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T22:52:22+00:00 CLAIMABLE->CLAIMED by TestB-1749
 - 2026-12-16T22:53:33+00:00 CLAIMED->SUBMITTED checks-3of3-registry-entry-diff_scope-hq_note
+- 2026-12-16T23:05:37+00:00 SUBMITTED->IN_REVIEW by main-1805s
+- 2026-12-16T23:05:37+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T23:02:22+00:00'
+reviewed_at: '2026-12-16T23:05:37+00:00'
+review:
+  by: main-1805s
+  verdict: 'yes'
+  evidence: 'reran all 3 deliverable checks 2026-12-16: registry_entry exit0 true, diff_scope CHECK PASS exit0 (before=registry minus ADOPT-U3 entry), hq_note PASS exit0'
+  at: '2026-12-16T23:05:37+00:00'
 ---
 
 # ASSET-ADOPT — Adopt a pre-existing live asset into the registry

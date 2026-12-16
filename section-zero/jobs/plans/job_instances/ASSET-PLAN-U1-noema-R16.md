@@ -95,7 +95,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: ASSET-PLAN-U1-noema-R16
 type_version: 20
-lifecycle: SUBMITTED
+lifecycle: REJECTED
 held_on: ''
 objective: 'ASSET-PLAN v20 test round 16 mint-ahead (sprint 1512: noema-builder 0 claimable, R13/R14 claimed): list every asset the FINAL-stamped unit-01 PDF needs, one row per unique asset; empty canonical
   registry; CLAIMABLE lane pick, no hand run; Noema copy-mints same input on her side'
@@ -162,10 +162,21 @@ history:
 - 2026-12-16T22:21:23+00:00 CLAIMABLE->CLAIMED by Forward-1718
 - 2026-12-16T22:22:56+00:00 CLAIMED->RUNNING
 - 2026-12-16T22:22:56+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/forward-20261216-1718/repo/section-zero/jobs/plans/job_instances/ASSET-PLAN-U1-noema-R16/asset_plan.json
+- 2026-12-16T23:05:39+00:00 SUBMITTED->IN_REVIEW by main-1805s
+- '2026-12-16T23:05:39+00:00 IN_REVIEW->REJECTED plan_check exit3 REFUSED workshop-background: role ''workshop room background'' not canonical slug (v21); slug-fixing that in scratch next refusal open-dictionary
+  role ''open dictionary book'' same rule; hq_note exit0. v20 instance, current checker canonical-slug rule; redo at current version with slug roles'
 kill_at: '2026-12-16T23:01:23+00:00'
 skill_path: plans/job_types/_skills/ASSET-PLAN.skill.md
 skill_sha: 7aca7dae18b3dfae87f867feef2043cda791bc93c2ac89a1e26c95a857ef99fb
 seal_output: /home/hatch/workspace/forward-20261216-1718/repo/section-zero/jobs/plans/job_instances/ASSET-PLAN-U1-noema-R16/asset_plan.json
+reviewed_at: '2026-12-16T23:05:39+00:00'
+review_wait_minutes: 42.7
+review:
+  by: main-1805s
+  verdict: 'no'
+  evidence: 'plan_check exit3 REFUSED workshop-background: role ''workshop room background'' not canonical slug (v21); slug-fixing that in scratch next refusal open-dictionary role ''open dictionary book''
+    same rule; hq_note exit0. v20 instance, current checker canonical-slug rule; redo at current version with slug roles'
+  at: '2026-12-16T23:05:39+00:00'
 ---
 
 # ASSET-PLAN — List every asset a stamped unit PDF needs, one row per asset with its producing type
