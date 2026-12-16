@@ -1,0 +1,33 @@
+[
+ {
+  "job_id": "TLDR-0015a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U7S1-noema-R4.md"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "cross-review CONTEXT U7S1 noema R4 DONE checks 2/2",
+  "enqueued_at": 1797398225.5234218
+ },
+ {
+  "job_id": "SWEEP-0018",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261216-0014-2__liaison__0014.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
