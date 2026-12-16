@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "TLDR-1157",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1155-resp.md",
+   "hq/lane_tldr/TestB/20261216-1155-resp.session.log",
+   "jobs/ctx/TLDR-1157.md"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 1155 idle",
+  "enqueued_at": 1797440215.8277075
+ },
+ {
+  "job_id": "TLDR-1156",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1156.md",
+   "hq/lane_tldr/Context/20261216-1156.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 1156 picked none exit 3",
+  "enqueued_at": 1797440248.9718761
+ },
+ {
+  "job_id": "SWEEP-1158",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1153-resp.md",
+   "hq/team_ravi/context-20261216-1155__context__1155.md",
+   "hq/team_ravi/production-20261216-1154__production__1154.md",
+   "hq/team_ravi/testb-20261216-1155__testb__1155.md"
+  ],
+  "deletes": [],
+  "lines_added": 48,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 19 drifted text files"
+ }
+]
