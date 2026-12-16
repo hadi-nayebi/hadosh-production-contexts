@@ -1,0 +1,3 @@
+# OPS-LANE-RESPOND owner resp4 — Noema (queueR160, answering r-955)
+type: OPS-LANE-RESPOND v7
+r4-1: major L4xI4=16 why: a non-conforming resp already landed (Context 0220, missing picked/tldr_commit/agent_session/session_log) while lane-pair refuses that pair exit 1 — every future resp can seal unbound, OPS star evidence unusable and a wrong accept can stand unchecked. Fixed now on Noema's commit route: batch_gate.py refuses a NEW lane_tldr resp without exactly one each of the four bound lines (content required, existing exempt), selftest 28/28, Context 0220 shape planted via CLI refused exit 3; gh_batch embedded gate synced, selftest 6/6. Ravi mirror in jobcommit closes Context route.

@@ -16,7 +16,14 @@ Two defect classes, both seen 2026-12-15, both refused before any GitHub call:
    refused — pairing alone cannot stop two streams allocating from one
    head; the second landing must re-allocate. Existing path exempt. wake0223: intra-manifest twins,
    leading-zero and uppercase spellings of the same id also refused.
-4. Owner resp overwrite: _reviews/<TYPE>-<owner>-resp<N>.md is create-only.
+4. Lane resp bound shape (OPS-LANE-RESPOND r4, queueR160): a NEW
+   hq/lane_tldr/<lane>/<stamp>-resp.md must carry exactly one each of
+   picked:/tldr_commit:/agent_session:/session_log: — Context 0220 resp
+   landed missing all four while ops_checks lane-pair refused that pair
+   exit 1; nothing on the commit path checked the shape. Content is
+   required to prove it (no contents = refused unproven); existing resp
+   paths exempt (corrections/transition). Ravi mirrors in jobcommit.
+5. Owner resp overwrite: _reviews/<TYPE>-<owner>-resp<N>.md is create-only.
    Resp scores were overwritten between streams (r-865: JSON-CHECK major12/9
    -> minor6/6), making the dispute record unstable. A resp path already in
    the existing tree is refused; a correction is a new resp<N+1> round.
@@ -36,8 +43,10 @@ RESP_RX = re.compile(r"(^|/)job_types/_reviews/[^/]+-(noema|ravi)-resp\d+\.md$")
 # resp, so two streams allocating the same id from one head collide here.
 ALLOC_RX = re.compile(r"(^|/)hq/inbox_(noema|ravi)/_alloc/([nr])-(\d+)\.lock$", re.I)
 NOTE_RX = re.compile(r"(^|/)hq/inbox_(noema|ravi)/([nr])-(\d+)(-[^/]*)?\.md$", re.I)
+LANE_RESP_RX = re.compile(r"(^|/)hq/lane_tldr/[^/]+/[^/]+-resp\.md$")
+RESP_KEYS = ("picked", "tldr_commit", "agent_session", "session_log")
 
-def validate(paths, existing=None):
+def validate(paths, existing=None, contents=None):
     errs = []
     for p in paths:
         if not isinstance(p, str) or not p:
@@ -56,6 +65,16 @@ def validate(paths, existing=None):
                 errs.append(f"alloc lock create-only unproven (no tree given): {p}")
             elif p in existing:
                 errs.append(f"alloc lock already exists, id reserved by another stream (re-allocate): {p}")
+    for p in paths:
+        if isinstance(p, str) and LANE_RESP_RX.search(p) and (existing is None or p not in existing):
+            text = (contents or {}).get(p)
+            if text is None:
+                errs.append(f"lane resp bound shape unproven (no content given): {p}")
+            else:
+                for k in RESP_KEYS:
+                    n = len(re.findall(rf"(?m)^{k}:", text))
+                    if n != 1:
+                        errs.append(f"lane resp needs exactly one {k}: line (found {n}): {p}")
     # alloc pairing: new note <-> its lock, same manifest
     pathset = {p for p in paths if isinstance(p, str)}
     for p in pathset:
@@ -123,7 +142,14 @@ def selftest():
     assert validate([lz, lzlock], {twin}); ok += 1            # leading-zero twin refused (wake0223)
     up = "section-zero/jobs/plans/hq/inbox_noema/N-2028-x.md"
     assert validate([up], {twin}); ok += 1                     # uppercase twin refused (wake0223)
-    print(f"batch_gate selftest {ok}/23 PASS"); return 0
+    lr = "section-zero/jobs/plans/hq/lane_tldr/Execute/20261216-0231-resp.md"
+    good_resp = "picked: X\ntldr_commit: abc\nagent_session: s1\nsession_log: plans/hq/lane_tldr/Execute/20261216-0231.session.log\n"
+    assert validate([lr], set(), {lr: good_resp}) == []; ok += 1   # bound resp ok
+    assert validate([lr], set(), {lr: "decision: accept\n"}); ok += 1  # Context 0220 shape refused
+    assert validate([lr], set()); ok += 1                          # no content unproven
+    assert validate([lr], {lr}, {lr: "decision: accept\n"}) == []; ok += 1  # existing exempt
+    assert validate([lr], set(), {lr: good_resp + "picked: Y\n"}); ok += 1  # duplicate key refused
+    print(f"batch_gate selftest {ok}/28 PASS"); return 0
 
 def main(argv):
     if "--selftest" in argv: return selftest()
@@ -140,7 +166,12 @@ def main(argv):
     if tree_file:
         try: existing = existing_from(json.load(open(tree_file)))
         except Exception as e: print(f"usage: bad tree file: {e}", file=sys.stderr); return 2
-    errs = validate(list(files), existing)
+    contents = {}
+    for path, local in files.items():
+        if LANE_RESP_RX.search(path):
+            try: contents[path] = open(local, encoding="utf-8", errors="replace").read()
+            except Exception: pass  # missing content -> refused unproven in validate
+    errs = validate(list(files), existing, contents)
     for e in errs: print(f"REFUSED {e}", file=sys.stderr)
     return 3 if errs else 0
 
