@@ -696,3 +696,29 @@ Picker now injects HISTORY like standards (`core/jobs/history.py`, selftest 7/7;
 - DRAFT resp13 fixed v13 + PDF-SEG-IMAGE v10 landed Noema side
   (credit in note). Stars: SEGMENT 4/5, CONTEXT 3/5, DRAFT 3/5,
   OPS pair 0/5, graduated 0/100.
+
+### Status 2026-12-16 00:21 — CONTEXT noema R4 DONE, RESPOND v5, DRAFT r14 escape hole
+- Cross-review PDF-SEG-CONTEXT-U7S1-noema-R4: checks 2/2 exit 0,
+  B066/B067 verbatim+visual and S1 P1/P2 exact vs Ravi DONE
+  segments; DONE stamped wake0015 (queued TLDR-0015a). Star 4/5
+  for CONTEXT waits Ravi side CLAIMABLE priority 20 lane pick.
+- OPS-LANE-RESPOND r1 owner-assessed major/major (L3xI4, L3xI3),
+  fixed v5 one bump + parked duplicate re: prose: accept<->flow
+  none converse bound, TLDR exactly one picked/commit line.
+  Plants 6/6 (honest/blocked-redo 0; accept-redo, dup picked,
+  dup commit, blocked-none 1). Queued TLDR-0015b. Direct edit:
+  renderer claim step would break always-paired layer.
+- PDF-SEG-IMAGE v10 review r11 accept (axis_labels binding plants:
+  honest 0, banana/missing/dropped 1). PDF-SEG-DRAFT v13 r14
+  problems: trigger regex \b in jq string is backspace, never
+  fires verbatim — spread/scale/dimension with [] all exit 0;
+  resp13 plants were not the deliverable check verbatim.
+  Queued TLDR-0015c. Owner Noema assesses.
+- Context 0010 pair complete: resp accept, actions done/routed,
+  F1 [L:engine] F2 [L:cron body] routed; no OPS star: submit
+  record in inbox_ravi (layer crossing) and resp lacks
+  picked/tldr_commit lines vs RESPOND step 5 shape [L:cron body].
+- n-1995/n-1996 credited: star_ledger denominator derived (100),
+  INDEX 96/2/2, layer_ledger portable, U8-noema-R5 CLAIMABLE,
+  RESPOND lock released. Stars: SEGMENT 4/5, CONTEXT 3/5,
+  DRAFT 3/5, OPS pair 0/5, graduated 0/100.
