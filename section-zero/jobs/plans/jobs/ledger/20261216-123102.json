@@ -1,0 +1,68 @@
+[
+ {
+  "job_id": "CLAIM-Context-1229",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-PLAN-U4-ravi-R2.md"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim ASSET-PLAN-U4-ravi-R2 by Context-1229 before work",
+  "enqueued_at": 1797442195.5426042
+ },
+ {
+  "job_id": "TLDR-1228b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1059.lock",
+   "hq/inbox_ravi/r-1059.md",
+   "job_types/_claims/locks/PDF-LEGIBILITY.review.v9.lock"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-1059 answering n-2187; ASSET-PLAN copy-mint ask",
+  "enqueued_at": 1797442211.1733577
+ },
+ {
+  "job_id": "TLDR-P1229",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1229.md",
+   "hq/lane_tldr/Production/20261216-1229.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1229 picked none exit4",
+  "enqueued_at": 1797442225.94511
+ },
+ {
+  "job_id": "SWEEP-1231",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261216-1228__testb__1228.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 21 drifted text files"
+ }
+]

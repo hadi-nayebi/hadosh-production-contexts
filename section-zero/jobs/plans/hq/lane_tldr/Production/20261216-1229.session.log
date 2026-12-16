@@ -1,0 +1,15 @@
+session_id: prod-worker-20261216-1229-a7f3
+12:29:15 step 1 RUN ls plans/job_types/ops/OPS-LANE-TLDR.md; cat OPS-LANE-TLDR.md; ls -t plans/hq/lane_tldr/Production/ | head -20
+12:29:40 step 1 EXIT 0 type v11 read; previous 1226 TLDR has paired resp
+12:29:40 step 2 DECIDE previous response present, claim allowed; stamp 20261216-1229
+12:29:31 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+12:29:33 step 3 EXIT 0 fresh fetch done
+12:29:36 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1229 --side ravi --run-kind production --claim
+12:29:51 step 4 EXIT 4 NONE claimable; SKIPPED ASSET-PLAN-U4-ravi-R2 test run; review candidates listed
+12:29:59 step 5 RUN count production instances by side/lifecycle in plans/job_instances
+12:29:59 step 5 EXIT 0 counts printed
+12:30:18 step 6 RUN write plans/hq/lane_tldr/Production/20261216-1229.md
+12:30:18 step 6 EXIT 0 TLDR written
+12:30:18 step 7 RUN OPS-LANE-TLDR v11 deliverable-1 check on TLDR
+12:30:25 step 7 EXIT 0 deliverable-1 check exit 0
+12:30:25 step 8 RUN python3 plans/context/jobcommit.py TLDR-P1229 "Production 1229 picked none exit4" --files plans/hq/lane_tldr/Production/20261216-1229.md plans/hq/lane_tldr/Production/20261216-1229.session.log --author ravi
