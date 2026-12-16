@@ -1,0 +1,14 @@
+session_id: ctx-worker-20261216-1635-39b5920b
+16:35:51 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs
+16:35:52 step 1 EXIT 0 no output
+16:35:52 step 2 RUN ls -t plans/hq/lane_tldr/Context/ | head -4
+16:35:52 step 2 EXIT 0 20261216-1635.session.log
+16:35:52 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1635 --side ravi --claim
+16:36:09 step 3 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+16:36:25 DECIDE picked none exit 4, 19 SKIPPED side noema != ravi, repeat empty ravi queue; write MINIMAL TLDR per OPS-LANE-TLDR v11
+16:36:37 step 4 RUN cat plans/hq/lane_tldr/Context/20261216-1635.md
+16:36:37 step 4 EXIT 0 [LANE TLDR · MINIMAL] Context 1635
+16:36:37 step 5 RUN python3 -c "import re,sys; t=open('plans/hq/lane_tldr/Context/20261216-1635.md').read(); print('picked-none shape ok' if 'picked: none' in t and 'claimed none' in t else 'bad'); sys.exit(0 if 'picked: none' in t else 1)"
+16:36:37 step 5 EXIT 0 picked-none shape ok
+16:36:37 step 6 RUN python3 plans/context/jobcommit.py TLDR-1635 'Context 1635 picked none exit4' --files plans/hq/lane_tldr/Context/20261216-1635.md plans/hq/lane_tldr/Context/20261216-1635.session.log --author ravi
+16:36:38 step 6 EXIT 0 2026-12-16 16:36:38 QUEUED TLDR-1635 catalog/done (rowless): Context 1635 picked none exit4 (2 files, depth 1)

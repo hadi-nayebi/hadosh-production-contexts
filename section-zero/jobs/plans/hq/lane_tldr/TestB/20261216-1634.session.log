@@ -1,0 +1,26 @@
+session_id: TestB-20261216-1634-1797456901-343211
+16:35:01 step 1 RUN mkdir -p plans/hq/lane_tldr/TestB and create session log
+16:35:01 step 1 EXIT 0 session log created sid=TestB-20261216-1634-1797456901-343211
+16:35:15 step 2 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+16:35:15 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+16:35:15 step 2 EXIT 0 OPS-LANE-TLDR read
+16:35:16 step 3 EXIT 0 fresh git fetched
+16:35:26 step 4 RUN ls -t plans/hq/lane_tldr/TestB | head -20
+16:35:26 step 4 EXIT 0 previous lane files listed
+16:35:37 step 5 RUN cat plans/hq/lane_tldr/TestB/20261216-1631.md plans/hq/lane_tldr/TestB/20261216-1631-resp.md
+16:35:37 step 5 EXIT 0 previous pair read, resp present
+16:35:52 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1634 --side ravi --claim
+16:36:10 step 6 EXIT 4 lane_wake output in scratch/testb-1634-lane_wake.out
+16:36:18 step 7 RUN tail -5 plans/hq/lane_tldr/TestB/20261216-1634.session.log; grep -c '^SKIPPED' ~/workspace/scratch/testb-1634-lane_wake.out; date +%T
+16:36:18 step 7 EXIT 0 lane_wake exit and skip count confirmed
+16:36:34 step 8 RUN cat plans/hq/lane_tldr/TestB/20261216-1631.session.log
+16:36:34 step 8 EXIT 0 prior session log shape read
+16:36:51 DECIDE picked none MINIMAL, empty Ravi queue is mint fault not worker choice
+16:36:51 step 9 RUN write TLDR plans/hq/lane_tldr/TestB/20261216-1634.md
+16:36:51 step 9 EXIT 0 TLDR written
+16:37:00 step 10 RUN OPS-LANE-TLDR v11 deliverable-1 check on 20261216-1634.md
+16:37:00 step 10 EXIT 1 deliverable-1 check
+16:37:11 step 11 RUN sed session RUN 11 to 12 in TLDR; OPS-LANE-TLDR v11 deliverable-1 check retry (front-matter parse fix)
+16:37:11 step 11 EXIT 0 deliverable-1 check retry
+16:37:16 step 12 RUN python3 plans/context/jobcommit.py TLDR-B1634 "TestB 1634 picked none exit4" --files plans/hq/lane_tldr/TestB/20261216-1634.md plans/hq/lane_tldr/TestB/20261216-1634.session.log --author ravi
+16:37:17 step 12 EXIT 0 jobcommit TLDR-B1634

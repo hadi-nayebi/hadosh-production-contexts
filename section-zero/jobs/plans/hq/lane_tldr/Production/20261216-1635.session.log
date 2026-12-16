@@ -1,0 +1,11 @@
+session_id: prod-20261216-1635-1c0ec6ff
+16:36:18 step 1 RUN ls -t plans/hq/lane_tldr/Production/*.md | head -20
+16:36:18 step 1 EXIT 0 listed previous
+16:36:29 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+16:36:30 step 2 EXIT 0 fetch done or noted
+16:36:41 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1635 --side ravi --run-kind production --claim
+16:36:57 step 3 EXIT 4 lane_wake output in scratch/prod1635.wake
+16:37:26 step 4 RUN write plans/hq/lane_tldr/Production/20261216-1635.md
+16:37:26 DECIDE picked none exit 4, MINIMAL TLDR, stop per body
+16:37:26 step 4 EXIT 0 TLDR written
+16:37:26 step 5 RUN python3 plans/context/jobcommit.py TLDR-P1635 "Production 1635 picked none" --files plans/hq/lane_tldr/Production/20261216-1635.md plans/hq/lane_tldr/Production/20261216-1635.session.log --author ravi
