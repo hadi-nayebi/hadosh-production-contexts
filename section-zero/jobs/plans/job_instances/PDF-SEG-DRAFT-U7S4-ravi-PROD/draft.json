@@ -1,0 +1,102 @@
+{
+ "panels": [
+  {
+   "panel_id": "P9",
+   "beat_ids": [
+    "B078"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P9",
+     "text": "Size, age, and speed join them, each with a direction of its own."
+    }
+   ],
+   "effect": "Three new glowing arrows for size, age and speed rise beside the boat and house objects and join the existing direction arrows, each arrow pointing its own way in real 3D.",
+   "purpose": "Size, age, and speed join them, each with a direction of its own.",
+   "panel_brief": "Purpose: Size, age, and speed join them, each with a direction of its own. Single full-frame generated image, one continuous scene, no sub-panels, no collage, in a dark void: a small boat and a small house in real 3D at the centre with their existing glowing direction arrows, three new bright arrows rising and joining them, one beside a growing boat hull, one beside an ageing house wall and one trailing a fast boat wake, every surface blank with no readable marks anywhere.",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U7S4-ravi-PROD/briefs/P9.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U7S4-ravi-PROD/briefs/P9.prompt.txt"
+  },
+  {
+   "panel_id": "P10",
+   "beat_ids": [
+    "B081"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P10",
+     "text": "Now the directions regroup."
+    },
+    {
+     "panel_id": "P10",
+     "text": "Wood and stone come from nature. Boats, houses, and bricks are things people make. Size, age, and speed are how we describe them."
+    }
+   ],
+   "effect": "The direction arrows slide into three glowing family clusters: wood and stone from nature, boats houses and bricks people make, and size age and speed describing them.",
+   "purpose": "directions cluster into families",
+   "panel_brief": "Purpose: directions cluster into families. Single full-frame generated image, one continuous scene, no sub-panels, no collage, in a dark void: glowing direction arrows in real 3D regrouping into three clear clusters, raw wood logs and rough stone in one cluster, a small boat, a small house and stacked bricks in the next, and three plain arrows beside a large-to-small boat, an old-to-new house and a slow-to-fast wake in the third, every surface blank with no readable marks anywhere.",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U7S4-ravi-PROD/briefs/P10.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U7S4-ravi-PROD/briefs/P10.prompt.txt"
+  },
+  {
+   "panel_id": "P11",
+   "beat_ids": [
+    "B082"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P11",
+     "text": "Patrol, sport, and transport gather too."
+    },
+    {
+     "panel_id": "P11",
+     "text": "They're things people do."
+    }
+   ],
+   "effect": "Patrol, sport and transport boats gather into one glowing family cluster beside the earlier direction families, their arrows pointing together.",
+   "purpose": "Patrol, sport, and transport gather too.",
+   "panel_brief": "Purpose: Patrol, sport, and transport gather too. Single full-frame generated image, one continuous scene, no sub-panels, no collage, in a dark void: three small boats in real 3D gathering into one cluster at the centre, a patrol boat with a searchlight, a sleek sport sailboat and a cargo transport boat, their glowing direction arrows swinging to point together while the earlier family clusters glow softly behind them, every surface blank with no readable marks anywhere.",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U7S4-ravi-PROD/briefs/P11.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U7S4-ravi-PROD/briefs/P11.prompt.txt"
+  },
+  {
+   "panel_id": "P12",
+   "beat_ids": [
+    "B079"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P12",
+     "text": "Together, these directions make our concept space."
+    },
+    {
+     "panel_id": "P12",
+     "text": "And there's room for many more."
+    }
+   ],
+   "effect": "All thirteen direction arrows stand together around the boat and house objects forming one concept space, with wide empty dark space beyond them for many more directions.",
+   "purpose": "Together, these directions make our concept space.",
+   "panel_brief": "Purpose: Together, these directions make our concept space. Single full-frame generated image, one continuous scene, no sub-panels, no collage, in a dark void: thirteen glowing arrows in real 3D fanning from one origin around a small boat and a small house, the family clusters of nature, made things, describing arrows and people-doing boats held together in one wide arrangement, broad empty darkness beyond them suggesting room for many more arrows, every surface blank with no readable marks anywhere.",
+   "axis_labels": [
+    "boat",
+    "house",
+    "floor area",
+    "age",
+    "size",
+    "speed",
+    "wood",
+    "brick",
+    "stone",
+    "patrol",
+    "sport",
+    "transport",
+    "home"
+   ],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U7S4-ravi-PROD/briefs/P12.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U7S4-ravi-PROD/briefs/P12.prompt.txt"
+  }
+ ]
+}

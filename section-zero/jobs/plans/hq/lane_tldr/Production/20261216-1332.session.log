@@ -1,0 +1,25 @@
+session_id: 022843c4-8da4-4d4c-8cc2-3ac527079383
+13:32:16 step 1 RUN date; ls OPS-LANE-TLDR lane_wake; mkdir lane/scratch
+13:32:16 step 1 EXIT 0 stamp 20261216-1332
+13:32:20 step 2 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+13:32:20 step 2 EXIT 0 v11 read
+13:32:30 step 3 RUN cat plans/AGENTS.md plans/job_types/AGENTS.md; ls -t Production
+13:32:30 step 3 EXIT 0 prev 1329 has resp
+13:32:36 step 4 EXIT 0 fresh fetch done
+13:32:35 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+13:32:36 step 4 EXIT 0 fresh fetch done
+13:32:40 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1332 --side ravi --run-kind production --claim
+13:33:11 step 5 EXIT 0 claimed PDF-SEG-DRAFT-U7S4-ravi-PROD
+13:33:11 step 6 RUN read history files + instance + context_pack
+13:33:50 step 6 EXIT 0 history+instance+pack+transcript read; P9 B078 P10 B081 P11 B082 P12 B079
+DECIDE purpose verbatim from pack per panel, axis_labels [] except P12 13 labelled directions from pack, no axis/scale/spread/dimension trigger words, prompt single full-frame no-text/no-axis lines
+13:33:50 step 7 RUN write draft.json briefs prompts submit note via python
+13:33:55 step 7 EXIT 0 draft+briefs+prompts+submit written
+13:33:55 step 8 RUN python3 plans/core/jobs/jobs.py --help; deliverable checks from instance
+13:34:06 step 8 EXIT 0 deliverable checks 5/5 exit 0
+13:34:06 step 9 RUN python3 plans/core/jobs/jobs.py seal --help
+13:34:10 step 9 EXIT 0 seal usage known
+13:34:10 step 10 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U7S4-ravi-PROD --output plans/job_instances/PDF-SEG-DRAFT-U7S4-ravi-PROD/draft.json
+13:34:24 step 10 EXIT 0 sealed SUBMITTED own 1.1
+13:34:24 step 11 RUN write TLDR file; jobcommit TLDR-P1332 --files instance+draft+briefs+prompts+submit+TLDR+sessionlog --author ravi
+13:34:30 step 11 EXIT 0 jobcommit TLDR-P1332 queued

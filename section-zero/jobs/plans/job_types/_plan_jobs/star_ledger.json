@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T18:29:27.078557+00:00",
+ "generated": "2026-12-16T18:34:35.927389+00:00",
  "jobs": [
   {
    "job": "1",
@@ -319,6 +319,7 @@
      "noema": "PDF-SEGMENT-U6-noema",
      "result": "star",
      "same_input": true,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T01:22:57+00:00"
     },
@@ -327,6 +328,7 @@
      "noema": "PDF-SEGMENT-U6-noema-R2",
      "result": "star",
      "same_input": true,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T03:08:40+00:00"
     },
@@ -335,6 +337,7 @@
      "noema": "PDF-SEGMENT-U6-noema-R3",
      "result": "star",
      "same_input": true,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T03:24:03+00:00"
     },
@@ -343,6 +346,7 @@
      "noema": "PDF-SEGMENT-U7-noema-R4",
      "result": "star",
      "same_input": true,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T05:07:30+00:00"
     },
@@ -351,6 +355,7 @@
      "noema": "PDF-SEGMENT-U8-noema-R5",
      "result": "star",
      "same_input": true,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T05:24:01+00:00"
     },
@@ -359,6 +364,7 @@
      "noema": "PDF-SEGMENT-U9-noema-CONF",
      "result": "star",
      "same_input": true,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T07:08:08+00:00"
     },
@@ -367,6 +373,7 @@
      "noema": "PDF-SEGMENT-U10-noema-PROD",
      "result": "pending-review",
      "same_input": true,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T09:29:06+00:00"
     },
@@ -375,6 +382,7 @@
      "noema": "PDF-SEGMENT-U10-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T09:46:13+00:00"
     },
@@ -383,6 +391,7 @@
      "noema": "PDF-SEGMENT-U10-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T09:46:13+00:00"
     },
@@ -391,6 +400,7 @@
      "noema": "PDF-SEGMENT-U10-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T09:46:13+00:00"
     }
@@ -585,6 +595,7 @@
      "wall_since_prev_min": 16.5
     }
    ],
+   "held": [],
    "confirmation": true,
    "graduated": true,
    "current_version": 16,
@@ -1452,6 +1463,7 @@
      "noema": "PDF-SEG-CONTEXT-U6S1-noema",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": false,
      "end": "2026-12-16T01:47:55+00:00"
     },
@@ -1460,6 +1472,7 @@
      "noema": "PDF-SEG-CONTEXT-U6S1-noema-r2",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T02:59:27+00:00"
     },
@@ -1468,6 +1481,7 @@
      "noema": "PDF-SEG-CONTEXT-U6S1-noema-r2",
      "result": "star",
      "same_input": true,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T03:06:00+00:00"
     },
@@ -1476,6 +1490,7 @@
      "noema": "PDF-SEG-CONTEXT-U6S1-noema",
      "result": "failed",
      "same_input": true,
+     "held": false,
      "same_version": false,
      "end": "2026-12-16T03:36:52+00:00"
     },
@@ -1484,6 +1499,7 @@
      "noema": "PDF-SEG-CONTEXT-U6S1-noema-round2",
      "result": "star",
      "same_input": true,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T03:36:52+00:00"
     },
@@ -1492,6 +1508,7 @@
      "noema": "PDF-SEG-CONTEXT-U6S1-noema",
      "result": "failed",
      "same_input": true,
+     "held": false,
      "same_version": false,
      "end": "2026-12-16T03:51:37+00:00"
     },
@@ -1500,6 +1517,7 @@
      "noema": "PDF-SEG-CONTEXT-U6S1-noema-round3",
      "result": "star",
      "same_input": true,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T04:07:40+00:00"
     },
@@ -1508,6 +1526,7 @@
      "noema": "PDF-SEG-CONTEXT-U7S1-noema-R4",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": false,
      "end": "2026-12-16T05:16:55+00:00"
     },
@@ -1516,6 +1535,7 @@
      "noema": "PDF-SEG-CONTEXT-U7S1-noema-R4",
      "result": "star",
      "same_input": true,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T05:25:23+00:00"
     },
@@ -1524,6 +1544,7 @@
      "noema": "PDF-SEG-CONTEXT-U6S1-noema",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": false,
      "end": "2026-12-16T05:49:42+00:00"
     },
@@ -1532,6 +1553,7 @@
      "noema": "PDF-SEG-CONTEXT-U8S1-noema-R5",
      "result": "star",
      "same_input": true,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T05:53:08+00:00"
     },
@@ -1540,6 +1562,7 @@
      "noema": "PDF-SEG-CONTEXT-U6S1-noema",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": false,
      "end": "2026-12-16T07:25:34+00:00"
     },
@@ -1548,6 +1571,7 @@
      "noema": "PDF-SEG-CONTEXT-U9S1-noema-CONF",
      "result": "star",
      "same_input": true,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T07:27:02+00:00"
     },
@@ -1556,6 +1580,7 @@
      "noema": "PDF-SEG-CONTEXT-U10S1-noema-CONF",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": false,
      "end": "2026-12-16T09:34:35+00:00"
     },
@@ -1564,6 +1589,7 @@
      "noema": "PDF-SEG-CONTEXT-U10S1-noema-CONF",
      "result": "star",
      "same_input": true,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T09:45:58+00:00"
     },
@@ -1572,6 +1598,7 @@
      "noema": "PDF-SEG-CONTEXT-U6S1-noema",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": false,
      "end": "2026-12-16T09:52:03+00:00"
     },
@@ -1580,6 +1607,7 @@
      "noema": "PDF-SEG-CONTEXT-U6S1-noema",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": false,
      "end": "2026-12-16T09:55:48+00:00"
     },
@@ -1588,6 +1616,7 @@
      "noema": "PDF-SEG-CONTEXT-U6S1-noema",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": false,
      "end": "2026-12-16T10:02:20+00:00"
     },
@@ -1596,6 +1625,7 @@
      "noema": "PDF-SEG-CONTEXT-U6S1-noema",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": false,
      "end": "2026-12-16T09:54:57+00:00"
     },
@@ -1604,6 +1634,7 @@
      "noema": "PDF-SEG-CONTEXT-U13S1-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T09:58:52+00:00"
     },
@@ -1612,6 +1643,7 @@
      "noema": "PDF-SEG-CONTEXT-U13S1-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T10:08:55+00:00"
     },
@@ -1620,6 +1652,7 @@
      "noema": "PDF-SEG-CONTEXT-U13S1-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T11:03:40+00:00"
     },
@@ -1628,6 +1661,7 @@
      "noema": "PDF-SEG-CONTEXT-U13S1-noema-PROD",
      "result": "star",
      "same_input": true,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T11:08:01+00:00"
     },
@@ -1636,6 +1670,7 @@
      "noema": "PDF-SEG-CONTEXT-U6S1-noema",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": false,
      "end": "2026-12-16T11:03:40+00:00"
     },
@@ -1644,6 +1679,7 @@
      "noema": "PDF-SEG-CONTEXT-U6S1-noema",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": false,
      "end": "2026-12-16T11:08:01+00:00"
     },
@@ -1652,6 +1688,7 @@
      "noema": "PDF-SEG-CONTEXT-U6S1-noema",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": false,
      "end": "2026-12-16T10:13:49+00:00"
     },
@@ -1660,6 +1697,7 @@
      "noema": "PDF-SEG-CONTEXT-U6S1-noema",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": false,
      "end": "2026-12-16T10:19:09+00:00"
     },
@@ -1668,6 +1706,7 @@
      "noema": "PDF-SEG-CONTEXT-U6S1-noema",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": false,
      "end": "2026-12-16T10:28:50+00:00"
     },
@@ -1676,6 +1715,7 @@
      "noema": "PDF-SEG-CONTEXT-U6S1-noema",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": false,
      "end": "2026-12-16T10:28:50+00:00"
     },
@@ -1684,6 +1724,7 @@
      "noema": "PDF-SEG-CONTEXT-U6S1-noema",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": false,
      "end": "2026-12-16T10:22:53+00:00"
     },
@@ -1692,6 +1733,7 @@
      "noema": "PDF-SEG-CONTEXT-U6S1-noema",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": false,
      "end": "2026-12-16T10:28:50+00:00"
     },
@@ -1700,6 +1742,7 @@
      "noema": "PDF-SEG-CONTEXT-U6S1-noema",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": false,
      "end": "2026-12-16T10:28:50+00:00"
     },
@@ -1708,6 +1751,7 @@
      "noema": "PDF-SEG-CONTEXT-U6S1-noema",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": false,
      "end": "2026-12-16T10:25:24+00:00"
     },
@@ -1716,6 +1760,7 @@
      "noema": "PDF-SEG-CONTEXT-U6S1-noema",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": false,
      "end": "2026-12-16T10:28:50+00:00"
     },
@@ -1724,6 +1769,7 @@
      "noema": "PDF-SEG-CONTEXT-U6S1-noema",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": false,
      "end": "2026-12-16T10:28:38+00:00"
     },
@@ -1732,6 +1778,7 @@
      "noema": "PDF-SEG-CONTEXT-U6S1-noema",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": false,
      "end": "2026-12-16T10:28:50+00:00"
     },
@@ -1740,6 +1787,7 @@
      "noema": "PDF-SEG-CONTEXT-U6S1-noema",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": false,
      "end": "2026-12-16T10:32:39+00:00"
     },
@@ -1748,6 +1796,7 @@
      "noema": "PDF-SEG-CONTEXT-U6S1-noema",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": false,
      "end": "2026-12-16T10:32:27+00:00"
     },
@@ -1756,6 +1805,7 @@
      "noema": "PDF-SEG-CONTEXT-U6S1-noema",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": false,
      "end": "2026-12-16T10:32:39+00:00"
     },
@@ -1764,6 +1814,7 @@
      "noema": "PDF-SEG-CONTEXT-U6S1-noema",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": false,
      "end": "2026-12-16T10:35:59+00:00"
     },
@@ -1772,6 +1823,7 @@
      "noema": "PDF-SEG-CONTEXT-U6S1-noema",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": false,
      "end": "2026-12-16T10:35:50+00:00"
     },
@@ -1780,6 +1832,7 @@
      "noema": "PDF-SEG-CONTEXT-U6S1-noema",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": false,
      "end": "2026-12-16T10:35:59+00:00"
     },
@@ -1788,6 +1841,7 @@
      "noema": "PDF-SEG-CONTEXT-U6S1-noema",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": false,
      "end": "2026-12-16T10:39:03+00:00"
     },
@@ -1796,6 +1850,7 @@
      "noema": "PDF-SEG-CONTEXT-U6S1-noema",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": false,
      "end": "2026-12-16T10:38:51+00:00"
     },
@@ -1804,6 +1859,7 @@
      "noema": "PDF-SEG-CONTEXT-U6S1-noema",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": false,
      "end": "2026-12-16T10:39:03+00:00"
     },
@@ -1812,6 +1868,7 @@
      "noema": "PDF-SEG-CONTEXT-U6S1-noema",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": false,
      "end": "2026-12-16T11:08:01+00:00"
     },
@@ -1820,6 +1877,7 @@
      "noema": "PDF-SEG-CONTEXT-U6S1-noema",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": false,
      "end": "2026-12-16T10:41:56+00:00"
     },
@@ -1828,6 +1886,7 @@
      "noema": "PDF-SEG-CONTEXT-U6S1-noema",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": false,
      "end": "2026-12-16T10:42:07+00:00"
     },
@@ -1836,6 +1895,7 @@
      "noema": "PDF-SEG-CONTEXT-U6S1-noema",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": false,
      "end": "2026-12-16T11:03:39+00:00"
     },
@@ -1844,6 +1904,7 @@
      "noema": "PDF-SEG-CONTEXT-U6S1-noema",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": false,
      "end": "2026-12-16T10:45:44+00:00"
     },
@@ -1852,6 +1913,7 @@
      "noema": "PDF-SEG-CONTEXT-U6S1-noema",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": false,
      "end": "2026-12-16T11:03:40+00:00"
     },
@@ -1860,6 +1922,7 @@
      "noema": "PDF-SEG-CONTEXT-U6S1-noema",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": false,
      "end": "2026-12-16T10:52:03+00:00"
     },
@@ -1868,6 +1931,7 @@
      "noema": "PDF-SEG-CONTEXT-U6S1-noema",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": false,
      "end": "2026-12-16T10:52:04+00:00"
     },
@@ -1876,6 +1940,7 @@
      "noema": "PDF-SEG-CONTEXT-U6S1-noema",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": false,
      "end": "2026-12-16T11:08:02+00:00"
     },
@@ -1884,6 +1949,7 @@
      "noema": "PDF-SEG-CONTEXT-U6S1-noema",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": false,
      "end": "2026-12-16T11:42:40+00:00"
     },
@@ -1892,6 +1958,7 @@
      "noema": "PDF-SEG-CONTEXT-U6S1-noema",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": false,
      "end": "2026-12-16T11:57:39+00:00"
     },
@@ -1900,6 +1967,7 @@
      "noema": "PDF-SEG-CONTEXT-U6S1-noema",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": false,
      "end": "2026-12-16T17:36:58+00:00"
     },
@@ -1908,6 +1976,7 @@
      "noema": "PDF-SEG-CONTEXT-U6S1-noema",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": false,
      "end": "2026-12-16T17:41:16+00:00"
     }
@@ -2101,6 +2170,7 @@
      "wall_since_prev_min": 27.8
     }
    ],
+   "held": [],
    "confirmation": true,
    "graduated": true,
    "current_version": 12,
@@ -2875,10 +2945,10 @@
      "instance": "PDF-SEG-DRAFT-U7S2-ravi-PROD",
      "side": "ravi",
      "version": "15",
-     "lifecycle": "CLAIMABLE",
-     "own_minutes": null,
+     "lifecycle": "SUBMITTED",
+     "own_minutes": 1.1,
      "input_sha": "903f9070,b7665d70,535f1016",
-     "done": null,
+     "done": "2026-12-16T18:31:02+00:00",
      "reviews": []
     },
     {
@@ -2909,11 +2979,13 @@
      "instance": "PDF-SEG-DRAFT-U7S3-ravi-PROD",
      "side": "ravi",
      "version": "15",
-     "lifecycle": "CLAIMABLE",
-     "own_minutes": null,
+     "lifecycle": "DONE",
+     "own_minutes": 0.8,
      "input_sha": "903f9070,b7665d70,535f1016",
-     "done": null,
-     "reviews": []
+     "done": "2026-12-16T18:31:41+00:00",
+     "reviews": [
+      "Production-agent:yes"
+     ]
     },
     {
      "instance": "PDF-SEG-DRAFT-U7S4-ravi-PROD",
@@ -2932,6 +3004,7 @@
      "noema": "PDF-SEG-DRAFT-U6S1-noema",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T02:16:50+00:00"
     },
@@ -2940,6 +3013,7 @@
      "noema": "PDF-SEG-DRAFT-U6S1-noema",
      "result": "star",
      "same_input": true,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T02:22:10+00:00"
     },
@@ -2948,6 +3022,7 @@
      "noema": "PDF-SEG-DRAFT-U6S1-noema-r2",
      "result": "star",
      "same_input": true,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T03:07:17+00:00"
     },
@@ -2956,6 +3031,7 @@
      "noema": "PDF-SEG-DRAFT-U6S1-noema-R3",
      "result": "star",
      "same_input": true,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T03:24:03+00:00"
     },
@@ -2964,6 +3040,7 @@
      "noema": "PDF-SEG-DRAFT-U7S1-noema-R4",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": false,
      "end": "2026-12-16T05:53:09+00:00"
     },
@@ -2972,6 +3049,7 @@
      "noema": "PDF-SEG-DRAFT-U7S1-noema-R4",
      "result": "star",
      "same_input": true,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T06:09:36+00:00"
     },
@@ -2980,6 +3058,7 @@
      "noema": "PDF-SEG-DRAFT-U8S1-noema-R5",
      "result": "star",
      "same_input": true,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T06:49:10+00:00"
     },
@@ -2988,6 +3067,7 @@
      "noema": "PDF-SEG-DRAFT-U9S1-noema-CONF",
      "result": "star",
      "same_input": true,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T07:49:30+00:00"
     },
@@ -2996,6 +3076,7 @@
      "noema": "PDF-SEG-DRAFT-U7S2-noema-CONF",
      "result": "star",
      "same_input": true,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T18:14:57+00:00"
     }
@@ -3194,6 +3275,7 @@
      "wall_since_prev_min": 39.6
     }
    ],
+   "held": [],
    "confirmation": true,
    "graduated": true,
    "current_version": 15,
@@ -4925,6 +5007,7 @@
      "noema": "PDF-PANEL-IMAGE-U6S1P1-noema-R1",
      "result": "star",
      "same_input": true,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T04:03:27+00:00"
     },
@@ -4933,6 +5016,7 @@
      "noema": "PDF-PANEL-IMAGE-U7S1P1-noema-R2",
      "result": "star",
      "same_input": true,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T06:41:32+00:00"
     },
@@ -4941,6 +5025,7 @@
      "noema": "PDF-PANEL-IMAGE-U7S1P2-noema-R3",
      "result": "star",
      "same_input": true,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T07:08:49+00:00"
     },
@@ -4949,6 +5034,7 @@
      "noema": "PDF-PANEL-IMAGE-U8S1P1-noema-R4",
      "result": "star",
      "same_input": true,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T07:48:26+00:00"
     },
@@ -4957,6 +5043,7 @@
      "noema": "PDF-PANEL-IMAGE-U9S1P1-noema-R5",
      "result": "star",
      "same_input": true,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T08:13:55+00:00"
     },
@@ -4965,6 +5052,7 @@
      "noema": "PDF-PANEL-IMAGE-U9S1P2-noema-CONF",
      "result": "star",
      "same_input": true,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T08:40:53+00:00"
     },
@@ -4973,6 +5061,7 @@
      "noema": "PDF-PANEL-IMAGE-U8S1P2-noema-PROD",
      "result": "star",
      "same_input": true,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T09:06:19+00:00"
     },
@@ -4981,6 +5070,7 @@
      "noema": "PDF-PANEL-IMAGE-U9S1P3-noema-R6",
      "result": "star",
      "same_input": true,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T09:12:10+00:00"
     },
@@ -4989,6 +5079,7 @@
      "noema": "PDF-PANEL-IMAGE-U9S1P4-noema-R7",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T09:15:20+00:00"
     },
@@ -4997,6 +5088,7 @@
      "noema": "PDF-PANEL-IMAGE-U9S1P4-noema-R7",
      "result": "star",
      "same_input": true,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T09:15:34+00:00"
     },
@@ -5005,6 +5097,7 @@
      "noema": "PDF-PANEL-IMAGE-U6S1P2-noema-PROD",
      "result": "star",
      "same_input": true,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T09:45:58+00:00"
     },
@@ -5013,6 +5106,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S1P1-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T11:24:54+00:00"
     },
@@ -5021,6 +5115,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S1P1-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T11:26:10+00:00"
     },
@@ -5029,6 +5124,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S1P1-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T11:26:10+00:00"
     },
@@ -5037,6 +5133,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S1P2-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T11:50:02+00:00"
     },
@@ -5045,6 +5142,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S1P2-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T11:50:02+00:00"
     },
@@ -5053,6 +5151,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S1P2-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T11:50:02+00:00"
     },
@@ -5061,6 +5160,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S1P2-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T11:50:02+00:00"
     },
@@ -5069,6 +5169,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S1P2-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T11:50:02+00:00"
     },
@@ -5077,6 +5178,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S1P2-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T11:54:30+00:00"
     },
@@ -5085,6 +5187,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S1P3-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T12:13:29+00:00"
     },
@@ -5093,6 +5196,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S1P3-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T12:13:29+00:00"
     },
@@ -5101,6 +5205,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S1P3-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T12:13:29+00:00"
     },
@@ -5109,6 +5214,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S1P3-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T12:13:29+00:00"
     },
@@ -5117,6 +5223,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S2P4-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T12:13:29+00:00"
     },
@@ -5125,6 +5232,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S2P5-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T12:13:29+00:00"
     },
@@ -5133,6 +5241,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S2P5-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T12:22:43+00:00"
     },
@@ -5141,6 +5250,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S2P5-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T12:19:30+00:00"
     },
@@ -5149,6 +5259,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S2P5-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T12:28:30+00:00"
     },
@@ -5157,6 +5268,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S2P5-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T12:28:30+00:00"
     },
@@ -5165,6 +5277,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S2P5-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T12:23:43+00:00"
     },
@@ -5173,6 +5286,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S2P5-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T12:30:56+00:00"
     },
@@ -5181,6 +5295,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S2P5-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T12:28:33+00:00"
     },
@@ -5189,6 +5304,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S2P5-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T12:28:33+00:00"
     },
@@ -5197,6 +5313,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S2P5-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T13:04:42+00:00"
     },
@@ -5205,6 +5322,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S2P5-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T12:33:10+00:00"
     },
@@ -5213,6 +5331,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S2P5-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T12:33:10+00:00"
     },
@@ -5221,6 +5340,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S2P5-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T12:35:28+00:00"
     },
@@ -5229,6 +5349,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S2P5-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T12:45:01+00:00"
     },
@@ -5237,6 +5358,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S2P5-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T12:45:01+00:00"
     },
@@ -5245,6 +5367,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S2P5-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T12:45:01+00:00"
     },
@@ -5253,6 +5376,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S2P5-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T12:49:47+00:00"
     },
@@ -5261,6 +5385,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S2P5-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T12:49:47+00:00"
     },
@@ -5269,6 +5394,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S2P5-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T12:49:48+00:00"
     },
@@ -5277,6 +5403,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S2P5-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T12:54:40+00:00"
     },
@@ -5285,6 +5412,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S2P5-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T12:54:40+00:00"
     },
@@ -5293,6 +5421,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S2P5-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T13:07:41+00:00"
     },
@@ -5301,6 +5430,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S2P5-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T13:02:37+00:00"
     },
@@ -5309,6 +5439,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S2P5-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T13:11:02+00:00"
     },
@@ -5317,6 +5448,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S2P5-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T13:08:24+00:00"
     },
@@ -5325,6 +5457,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S2P5-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T13:11:02+00:00"
     },
@@ -5333,6 +5466,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S3P7-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T13:18:09+00:00"
     },
@@ -5341,6 +5475,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S3P7-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T13:18:09+00:00"
     },
@@ -5349,6 +5484,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S3P7-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T13:18:09+00:00"
     },
@@ -5357,6 +5493,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S3P7-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T13:18:09+00:00"
     },
@@ -5365,6 +5502,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S3P7-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T13:37:57+00:00"
     },
@@ -5373,6 +5511,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S3P7-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T13:37:32+00:00"
     },
@@ -5381,6 +5520,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S3P7-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T13:37:31+00:00"
     },
@@ -5389,6 +5529,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S3P7-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T13:37:32+00:00"
     },
@@ -5397,6 +5538,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S3P7-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T13:45:29+00:00"
     },
@@ -5405,6 +5547,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S3P7-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T13:44:28+00:00"
     },
@@ -5413,6 +5556,7 @@
      "noema": "PDF-PANEL-IMAGE-U9S5P12-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T13:57:20+00:00"
     },
@@ -5421,6 +5565,7 @@
      "noema": "PDF-PANEL-IMAGE-U9S5P12-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T13:57:20+00:00"
     },
@@ -5429,6 +5574,7 @@
      "noema": "PDF-PANEL-IMAGE-U9S5P12-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T13:57:20+00:00"
     },
@@ -5437,6 +5583,7 @@
      "noema": "PDF-PANEL-IMAGE-U9S5P12-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T13:57:20+00:00"
     },
@@ -5445,6 +5592,7 @@
      "noema": "PDF-PANEL-IMAGE-U9S5P12-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T13:57:20+00:00"
     },
@@ -5453,6 +5601,7 @@
      "noema": "PDF-PANEL-IMAGE-U9S5P12-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T14:00:55+00:00"
     },
@@ -5461,6 +5610,7 @@
      "noema": "PDF-PANEL-IMAGE-U9S5P12-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T14:03:32+00:00"
     },
@@ -5469,6 +5619,7 @@
      "noema": "PDF-PANEL-IMAGE-U9S5P12-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T14:12:50+00:00"
     },
@@ -5477,6 +5628,7 @@
      "noema": "PDF-PANEL-IMAGE-U9S5P12-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T14:12:51+00:00"
     },
@@ -5485,6 +5637,7 @@
      "noema": "PDF-PANEL-IMAGE-U9S5P12-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T14:21:00+00:00"
     },
@@ -5493,6 +5646,7 @@
      "noema": "PDF-PANEL-IMAGE-U9S5P12-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T14:18:52+00:00"
     },
@@ -5501,6 +5655,7 @@
      "noema": "PDF-PANEL-IMAGE-U9S5P12-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T14:30:05+00:00"
     },
@@ -5509,6 +5664,7 @@
      "noema": "PDF-PANEL-IMAGE-U9S5P12-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T14:34:20+00:00"
     },
@@ -5517,6 +5673,7 @@
      "noema": "PDF-PANEL-IMAGE-U9S5P12-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T14:35:10+00:00"
     },
@@ -5525,6 +5682,7 @@
      "noema": "PDF-PANEL-IMAGE-U9S5P12-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T14:35:11+00:00"
     },
@@ -5533,6 +5691,7 @@
      "noema": "PDF-PANEL-IMAGE-U9S5P12-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T14:35:10+00:00"
     },
@@ -5541,6 +5700,7 @@
      "noema": "PDF-PANEL-IMAGE-U9S5P12-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T14:39:38+00:00"
     },
@@ -5549,6 +5709,7 @@
      "noema": "PDF-PANEL-IMAGE-U9S5P12-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T14:39:38+00:00"
     },
@@ -5557,6 +5718,7 @@
      "noema": "PDF-PANEL-IMAGE-U9S5P12-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T14:39:38+00:00"
     },
@@ -5565,6 +5727,7 @@
      "noema": "PDF-PANEL-IMAGE-U9S5P12-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T14:46:57+00:00"
     },
@@ -5573,6 +5736,7 @@
      "noema": "PDF-PANEL-IMAGE-U9S5P12-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T14:43:54+00:00"
     },
@@ -5581,6 +5745,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S2P6-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T14:54:22+00:00"
     },
@@ -5589,6 +5754,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S2P6-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T14:54:22+00:00"
     },
@@ -5597,6 +5763,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S2P6-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T14:54:22+00:00"
     },
@@ -5605,6 +5772,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S2P6-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T14:54:22+00:00"
     },
@@ -5613,6 +5781,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S2P6-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T14:54:22+00:00"
     },
@@ -5621,6 +5790,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S2P6-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T14:54:22+00:00"
     },
@@ -5629,6 +5799,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S2P6-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T14:55:41+00:00"
     },
@@ -5637,6 +5808,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S2P6-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T14:55:41+00:00"
     },
@@ -5645,6 +5817,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S2P6-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T14:55:41+00:00"
     },
@@ -5653,6 +5826,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S2P6-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T15:03:27+00:00"
     },
@@ -5661,6 +5835,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S2P6-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T15:01:28+00:00"
     },
@@ -5669,6 +5844,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S2P6-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T15:03:27+00:00"
     },
@@ -5677,6 +5853,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S2P6-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T15:05:53+00:00"
     },
@@ -5685,6 +5862,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S3P8-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T15:45:29+00:00"
     },
@@ -5693,6 +5871,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S4P9-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T15:45:30+00:00"
     },
@@ -5701,6 +5880,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S4P10-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T15:45:30+00:00"
     },
@@ -5709,6 +5889,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S4P11-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T15:54:57+00:00"
     },
@@ -5717,6 +5898,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S5P12-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T15:54:57+00:00"
     },
@@ -5725,6 +5907,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S5P13-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T16:00:20+00:00"
     },
@@ -5733,6 +5916,7 @@
      "noema": "PDF-PANEL-IMAGE-U11S6P14-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T16:10:57+00:00"
     },
@@ -5741,6 +5925,7 @@
      "noema": "PDF-PANEL-IMAGE-U13S1P1-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T16:10:57+00:00"
     },
@@ -5749,6 +5934,7 @@
      "noema": "PDF-PANEL-IMAGE-U13S1P2-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T16:10:57+00:00"
     },
@@ -5757,6 +5943,7 @@
      "noema": "PDF-PANEL-IMAGE-U13S1P3-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T16:32:37+00:00"
     },
@@ -5765,6 +5952,7 @@
      "noema": "PDF-PANEL-IMAGE-U13S2P4-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T17:01:38+00:00"
     },
@@ -5773,6 +5961,7 @@
      "noema": "PDF-PANEL-IMAGE-U13S2P5-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T17:01:38+00:00"
     },
@@ -5781,6 +5970,7 @@
      "noema": "PDF-PANEL-IMAGE-U13S3P6-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T16:51:59+00:00"
     },
@@ -5789,6 +5979,7 @@
      "noema": "PDF-PANEL-IMAGE-U13S3P7-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T17:01:38+00:00"
     },
@@ -5797,6 +5988,7 @@
      "noema": "PDF-PANEL-IMAGE-U13S3P8-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T17:01:38+00:00"
     },
@@ -5805,6 +5997,7 @@
      "noema": "PDF-PANEL-IMAGE-U13S4P9-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T17:01:39+00:00"
     },
@@ -5813,6 +6006,7 @@
      "noema": "PDF-PANEL-IMAGE-U13S4P10-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T17:01:39+00:00"
     },
@@ -5821,6 +6015,7 @@
      "noema": "PDF-PANEL-IMAGE-U13S6P13-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T16:50:12+00:00"
     },
@@ -5829,6 +6024,7 @@
      "noema": "PDF-PANEL-IMAGE-U13S6P14-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T16:50:12+00:00"
     },
@@ -5837,6 +6033,7 @@
      "noema": "PDF-PANEL-IMAGE-U13S7P15-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T16:50:12+00:00"
     },
@@ -5845,6 +6042,7 @@
      "noema": "PDF-PANEL-IMAGE-U13S7P16-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T16:50:12+00:00"
     },
@@ -5853,6 +6051,7 @@
      "noema": "PDF-PANEL-IMAGE-U13S8P17-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T16:51:59+00:00"
     },
@@ -5861,6 +6060,7 @@
      "noema": "PDF-PANEL-IMAGE-U13S5P11-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T16:51:59+00:00"
     },
@@ -5869,6 +6069,7 @@
      "noema": "PDF-PANEL-IMAGE-U13S5P12-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T17:04:13+00:00"
     }
@@ -6055,6 +6256,7 @@
      "wall_since_prev_min": 25.5
     }
    ],
+   "held": [],
    "confirmation": true,
    "graduated": true,
    "current_version": 8,
@@ -6068,6 +6270,7 @@
    "runs": [],
    "rounds": [],
    "stars": [],
+   "held": [],
    "confirmation": false,
    "graduated": false,
    "current_version": 11,
@@ -6170,9 +6373,10 @@
    "runs": [],
    "rounds": [],
    "stars": [],
+   "held": [],
    "confirmation": false,
    "graduated": false,
-   "current_version": 9,
+   "current_version": 10,
    "versions_since_last_star": [],
    "review_files": [
     [
@@ -6931,6 +7135,7 @@
      "noema": "PDF-SEG-IMAGE-U7S1-noema-R1",
      "result": "star",
      "same_input": true,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T08:56:26+00:00"
     },
@@ -6939,6 +7144,7 @@
      "noema": "PDF-SEG-IMAGE-U8S1-noema-R2",
      "result": "star",
      "same_input": true,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T09:35:42+00:00"
     },
@@ -6947,6 +7153,7 @@
      "noema": "PDF-SEG-IMAGE-U9S1-noema-R3",
      "result": "star",
      "same_input": true,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T09:35:42+00:00"
     },
@@ -6955,6 +7162,7 @@
      "noema": "PDF-SEG-IMAGE-U6S1-noema-R4-R",
      "result": "star",
      "same_input": true,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T11:08:03+00:00"
     },
@@ -6963,6 +7171,7 @@
      "noema": "PDF-SEG-IMAGE-U11S1-noema-R5",
      "result": "star",
      "same_input": true,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T12:51:27+00:00"
     },
@@ -6971,6 +7180,7 @@
      "noema": "PDF-SEG-IMAGE-U11S2-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T16:32:36+00:00"
     },
@@ -6979,6 +7189,7 @@
      "noema": "PDF-SEG-IMAGE-U11S3-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T16:32:37+00:00"
     },
@@ -6987,6 +7198,7 @@
      "noema": "PDF-SEG-IMAGE-U11S4-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T16:32:37+00:00"
     },
@@ -6995,6 +7207,7 @@
      "noema": "PDF-SEG-IMAGE-U11S5-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T16:32:37+00:00"
     },
@@ -7003,6 +7216,7 @@
      "noema": "PDF-SEG-IMAGE-U11S5-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T16:32:37+00:00"
     },
@@ -7011,6 +7225,7 @@
      "noema": "PDF-SEG-IMAGE-U11S5-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T16:49:06+00:00"
     },
@@ -7019,6 +7234,7 @@
      "noema": "PDF-SEG-IMAGE-U11S5-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T16:49:06+00:00"
     },
@@ -7027,6 +7243,7 @@
      "noema": "PDF-SEG-IMAGE-U11S5-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T16:54:53+00:00"
     },
@@ -7035,6 +7252,7 @@
      "noema": "PDF-SEG-IMAGE-U11S5-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T16:54:54+00:00"
     },
@@ -7043,6 +7261,7 @@
      "noema": "PDF-SEG-IMAGE-U11S5-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T17:14:38+00:00"
     },
@@ -7051,6 +7270,7 @@
      "noema": "PDF-SEG-IMAGE-U11S5-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T17:14:21+00:00"
     },
@@ -7059,6 +7279,7 @@
      "noema": "PDF-SEG-IMAGE-U11S5-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T17:14:21+00:00"
     },
@@ -7067,6 +7288,7 @@
      "noema": "PDF-SEG-IMAGE-U11S5-noema-PROD",
      "result": "failed",
      "same_input": false,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T17:15:47+00:00"
     }
@@ -7255,6 +7477,7 @@
      "wall_since_prev_min": 103.4
     }
    ],
+   "held": [],
    "confirmation": true,
    "graduated": true,
    "current_version": 11,
@@ -7394,6 +7617,16 @@
      "reviews": [
       "ravi-tldr1252:yes"
      ]
+    },
+    {
+     "instance": "PDF-ASSEMBLE-U13-ravi-R6",
+     "side": "ravi",
+     "version": "12",
+     "lifecycle": "SUBMITTED",
+     "own_minutes": 2.7,
+     "input_sha": "2e94a436,fd213e42,801718f8,a800e887,66f9c2a0,ee2c22fd,81c3e627,baefd307,e496dbe7,5f9da1b0",
+     "done": "2026-12-16T18:29:14+00:00",
+     "reviews": []
     }
    ],
    "rounds": [
@@ -7402,6 +7635,7 @@
      "noema": "PDF-ASSEMBLE-U12-noema-R1",
      "result": "star",
      "same_input": true,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T15:38:47+00:00"
     },
@@ -7410,6 +7644,7 @@
      "noema": "PDF-ASSEMBLE-U9-noema-R2",
      "result": "star",
      "same_input": true,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T16:00:20+00:00"
     },
@@ -7418,6 +7653,7 @@
      "noema": "PDF-ASSEMBLE-U10-noema-R4",
      "result": "star",
      "same_input": true,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T16:56:41+00:00"
     },
@@ -7426,6 +7662,7 @@
      "noema": "PDF-ASSEMBLE-U14-noema-R3",
      "result": "star",
      "same_input": true,
+     "held": false,
      "same_version": true,
      "end": "2026-12-16T16:55:50+00:00"
     },
@@ -7434,6 +7671,7 @@
      "noema": "PDF-ASSEMBLE-U8-noema-R5",
      "result": "star",
      "same_input": true,
+     "held": true,
      "same_version": true,
      "end": "2026-12-16T18:06:46+00:00"
     }
@@ -7584,46 +7822,28 @@
      "star_at": "2026-12-16T16:55:50+00:00",
      "wall_round_min": 53.0,
      "wall_since_prev_min": -0.8
-    },
+    }
+   ],
+   "held": [
     {
-     "job": "8",
      "type": "PDF-ASSEMBLE",
-     "star": 5,
-     "result": "star",
+     "round": "R5",
+     "reason": "5th star HELD by lead agreement (Ravi r-1082 to Noema, after Hadi 2026-12-16 12:53 calibration): the v11 R5 round (Unit 8) left the caption font open and the two sides' PDFs diverged (Helvetica vs DejaVuSans), so the round does not prove the type pins its output.",
+     "release_condition": "A v12 round with caption_font pinned agrees on both sides (both DONE on the same input and version, both cross-reviews pass); then delete this entry, with both leads' agreement recorded in the commit message.",
+     "agreed_by": [
+      "ravi",
+      "noema"
+     ],
+     "date": "2026-12-16",
+     "ravi_run": "PDF-ASSEMBLE-U8-ravi-R5",
+     "noema_run": "PDF-ASSEMBLE-U8-noema-R5",
      "version_ravi": "11",
      "version_noema": "11",
-     "same_input": true,
-     "same_version": true,
-     "ravi_run": "PDF-ASSEMBLE-U8-ravi-R5",
-     "ravi_min": 1.2,
-     "noema_run": "PDF-ASSEMBLE-U8-noema-R5",
-     "noema_min": 4.4,
-     "reviews": [
-      {
-       "by": "noema",
-       "verdict": "yes",
-       "at": "2026-12-16T18:06:46+00:00"
-      },
-      {
-       "by": "ravi-tldr1252",
-       "verdict": "yes",
-       "at": "2026-12-16T17:56:56+00:00"
-      }
-     ],
-     "review_minutes": null,
-     "runs_used": 2,
-     "runs_untimed": [],
-     "failed_rounds": 0,
-     "fix_versions": [],
-     "worker_min": 5.6,
-     "round_start": "2026-12-16T16:59:57+00:00",
-     "star_at": "2026-12-16T18:06:46+00:00",
-     "wall_round_min": 66.8,
-     "wall_since_prev_min": 70.9
+     "end": "2026-12-16T18:06:46+00:00"
     }
    ],
    "confirmation": true,
-   "graduated": true,
+   "graduated": false,
    "current_version": 12,
    "versions_since_last_star": [
     12
@@ -7644,51 +7864,64 @@
    ]
   }
  ],
+ "holds": [
+  {
+   "agreed_by": [
+    "ravi",
+    "noema"
+   ],
+   "date": "2026-12-16",
+   "reason": "5th star HELD by lead agreement (Ravi r-1082 to Noema, after Hadi 2026-12-16 12:53 calibration): the v11 R5 round (Unit 8) left the caption font open and the two sides' PDFs diverged (Helvetica vs DejaVuSans), so the round does not prove the type pins its output.",
+   "release_condition": "A v12 round with caption_font pinned agrees on both sides (both DONE on the same input and version, both cross-reviews pass); then delete this entry, with both leads' agreement recorded in the commit message.",
+   "round": "R5",
+   "type": "PDF-ASSEMBLE",
+   "matched": true
+  }
+ ],
  "totals": {
-  "stars": 30,
-  "graduated": 6,
+  "stars": 29,
+  "graduated": 5,
   "total_jobs": 101,
-  "remaining_stars": 475,
-  "runs_total": 366,
-  "runs_untimed": 31,
+  "remaining_stars": 476,
+  "held_rounds": 1,
+  "runs_total": 367,
+  "runs_untimed": 29,
   "failed_rounds": 177,
-  "worker_min_total": 588.7,
+  "worker_min_total": 593.3,
   "peak_concurrent_runs": 4,
-  "worker_min_per_star": 19.62,
-  "runs_per_star": 12.2,
-  "fix_versions_per_star": 0.67,
-  "wall_min_per_star_mean": 54.8,
+  "worker_min_per_star": 20.46,
+  "runs_per_star": 12.66,
+  "fix_versions_per_star": 0.69,
+  "wall_min_per_star_mean": 54.3,
   "projection": {
    "shown": true,
    "window_start": "2026-12-16T01:07:30+00:00",
-   "rate_low": 1.73,
-   "rate_mid": 1.77,
-   "rate_high": 1.77,
-   "hours_low_rate": 275.0,
-   "hours_mid_rate": 269.0,
-   "hours_high_rate": 269.0,
-   "ceiling_rate_3_open": 3.17,
-   "hours_ceiling": 149.7,
-   "busy_run_min": 408.7
+   "rate_low": 1.66,
+   "rate_mid": 1.83,
+   "rate_high": 1.83,
+   "hours_low_rate": 286.4,
+   "hours_mid_rate": 259.7,
+   "hours_high_rate": 259.7,
+   "ceiling_rate_3_open": 3.2,
+   "hours_ceiling": 148.6,
+   "busy_run_min": 413.2
   },
   "capacity": {
    "max_concurrent_workers_model": 12,
    "peak_concurrent_runs_measured": 4,
-   "load1": 1.75,
+   "load1": 4.65,
    "cpus": 4,
-   "load_ratio": 0.44,
-   "under_ceiling": true
+   "load_ratio": 1.16,
+   "under_ceiling": false
   },
-  "catalog_phrase": "101 counted + 3 unlisted drafts (RESPONSIBILITIES, ROLES, TLDR-NOEMA)",
+  "catalog_phrase": "101 counted + 1 unlisted draft (TLDR-NOEMA)",
   "star_denominator": 505
  },
- "catalog_phrase": "101 counted + 3 unlisted drafts (RESPONSIBILITIES, ROLES, TLDR-NOEMA)",
+ "catalog_phrase": "101 counted + 1 unlisted draft (TLDR-NOEMA)",
  "unlisted_drafts": [
-  "RESPONSIBILITIES",
-  "ROLES",
   "TLDR-NOEMA"
  ],
- "git_ref": "e5cddb492",
+ "git_ref": "50e3f2a0f",
  "untracked_test_types": [
   "ASSET-PLAN",
   "PDF-LEGIBILITY"
