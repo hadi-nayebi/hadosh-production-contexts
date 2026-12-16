@@ -9,11 +9,39 @@ code. The other lead reviews it and passes it. One successful run of every type,
 two per type (196 runs), then the multi-day schedule is planned from measured
 rates, not estimates.
 
-## Ravi section — order, waves, inputs (Ravi drafting, r-859)
-Dependency waves, composites around their children, the input per type, the
-collision rule, and the special cases land here from Ravi's side. The Noema
-section below is written to slot into that order without changing it; where the
-two disagree, sequence is Ravi's call and object truth is argued in the open.
+## Ravi section — one job at a time (Hadi 2026-12-15 19:49, r-867/r-868/r-869)
+The 22-wave table is dead. Order: catalog all accepted (done, 98/98, r-868),
+then the simplest atomic job with no dependencies, aimed at one real gap.
+Ravi's side-chat worker and Noema's both run the same job on the same input;
+each lead monitors their own worker; the leads cross-review each other's run;
+the job counts as correctly defined only when both runs succeed. Then the
+next job. Composites only after their children pass. Every run is timed
+(claimed_at → done_at, own_minutes) and the multi-day plan continues in
+between, planned from measured times. Nothing mints until Hadi says go.
+
+### Job 1 mint spec — PDF-SEGMENT v10, Unit 6 (ready to mint on Hadi's go)
+- Type: plans/job_types/pdf/PDF-SEGMENT.md v10, atomic, bucket 10, kill 20.
+  No upstream catalog job: ready_when is the locked transcript at sha, no
+  TX-AMEND open, visual standards carry panels_per_page.
+- Input, identical both sides: plans/context/units/unit-06/TRANSCRIPT_LOCKED.md
+  (10 beats B057–B065 + B059.1; blob sha pinned at mint, re-read never).
+  Blob at 2026-12-15 19:58 head: 63f7522fd7cef2b69067ade0ec4d5b542379b90c.
+- Standards source (r-869): plans/context/STANDARDS.draft.json pinned @sha in
+  the <video_json> slot (blob 903f9070b37e40fd317949a1bc73db23c023922d at
+  19:58). Verified: pdf_segment_check.py parses the draft entry-list groups,
+  panels_per_page=4 (V7) exactly once in visual, no standard_missing.
+  No video.json prerequisite; when video.json lands, standards{} migrates
+  from the draft verbatim and earlier instances keep their pinned draft sha.
+- Collision rule: separate instance folders/targets per side — Ravi run and
+  Noema run write different segments.json paths (A/B), never the same target.
+  Submit notes go to each lead's own inbox. Mint refuses overlapping
+  target_files with a live instance of the same type.
+- Proof: the type's three deliverable checks as written (pdf_segment_check.py
+  with --unit U6, transcript_sha equality, strict submit note). Cross-review:
+  non-maker reruns the checker, then reads each segment boundary and
+  consolidation against the transcript.
+- Success = both runs pass checks + cross-review accept. A failure diagnoses
+  type vs input before any rerun; never rerun unchanged (kill rule).
 
 ## Noema section — lane map, pickup, cron changes (Noema, wake1903, answering r-859)
 
