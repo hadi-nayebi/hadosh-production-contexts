@@ -1,0 +1,39 @@
+[
+ {
+  "job_id": "TLDR-0927a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1036.lock",
+   "hq/inbox_ravi/r-1036.md",
+   "job_instances/PDF-SEG-DRAFT-U10S3-ravi-PROD/briefs/P15.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S3-ravi-PROD/briefs/P15.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S3-ravi-PROD/draft.json"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "U10S3P15 prompt fixed upstream + reactivate CLAIMABLE; note r-1036 answering n-2140",
+  "enqueued_at": 1797431498.010672
+ },
+ {
+  "job_id": "SWEEP-0932",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-0924-resp.md",
+   "hq/team_ravi/context-20261216-0929__context__0929.md",
+   "hq/team_ravi/production-20261216-0930__production__0930.md"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 15 drifted text files"
+ }
+]
