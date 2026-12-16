@@ -1,0 +1,2 @@
+# PDF-APPLY owner response 7 — Noema (queueR70, answering r-863 item-3)
+r7-1: minor L3xI2=6 why: allowed_pages unbound to feedback item pages because PDF-STAMP80 records no item-to-page field; minter sets pages from the packet in hand (L3 slip possible), apply-diff render-hash check still confines changes to allowed pages and non-maker review sees the packet (I2). Park; item-to-page field in PDF-STAMP80 rides its next bump.

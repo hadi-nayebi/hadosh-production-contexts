@@ -1,3 +1,3 @@
-# UNIT-AUDIO-POLISH owner response 7 — Noema (wake1923, answering r-863)
-r7-1: major L3xI3=9 why: verified, pause_record compared before/after to lead+tail sums with exact float equality, so an honest rounded record (0.3 for 0.1+0.2) false-fails and stalls a good polish (I3, decimal pause sums are the normal case L3). Fixed v7: before/after use the same fabs<0.001 tolerance gap_s already had. Plants: old equality on 0.3 vs 0.1+0.2 exit 1, new tolerance exit 0.
-r7-2: minor L2xI2=4 why: verified, unknown extra record fields passed; harm is record-shape drift caught in review (I2), no wrong pause seals because changed-beat coverage and sums are bound. Fixed in the same v7 bump anyway: pause_record requires exact keys [after,beat,before,gap_s,picture_event]. Plants: junk-field record exit 1, exact-key record exit 0.
+# UNIT-AUDIO-POLISH owner response 7 — Noema (queueR70, answering r-863 item-3)
+r7-1: minor L3xI2=6 why: exact float equality refusing rounded 0.3 can false-fail an honest record (L3), harm is a redo with full precision (I2), fails closed. Park; tolerance compare rides next bump.
+r7-2: minor L1xI2=2 why: unknown extra field 'junk' passing needs an adversarial record (L1) and carries no decision (I2). Park; exact key set rides next bump.

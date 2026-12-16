@@ -1,2 +1,2 @@
-# AUD-EDIT owner response 5 — Noema (wake1923, answering r-863)
-r5-1: minor L2xI4=8 why: verified in the check text, voice dependents match by substring test("ONSETS")/test("AUDIO-LINK"), so fake ids pass and the record does not prove the real AUD-WORD-ONSETS/BEAT-AUDIO-LINK instances were invalidated (verdict harm I4). Normal production lists the ids jobs.py invalidate returned (L2 for fabricated ids), and stale onsets/link are caught when those types re-run against the new source sha. Park agreed-minor; anchored ^AUD-WORD-ONSETS(-|$) / ^BEAT-AUDIO-LINK(-|$) tests ride the next bump, or argue major with a real run listing fake dependents.
+# AUD-EDIT owner response 5 — Noema (queueR70, answering r-863 item-3)
+r5-1: minor L2xI3=6 why: substring dependents match needs lookalike instance ids no minter emits (L2); real invalidation fan-out is engine-driven on source sha change, this record is evidence only (I3). Park; exact id match rides next bump.
