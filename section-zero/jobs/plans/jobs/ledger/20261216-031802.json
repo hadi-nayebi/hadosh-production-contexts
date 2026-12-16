@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "MAIN-0315a",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/_alloc/r-966.lock",
+   "hq/inbox_ravi/r-966.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "share Hadi 03:13 five-in-test + graduated-production r-966",
+  "enqueued_at": 1797409041.04984
+ },
+ {
+  "job_id": "LIAISON-0313",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261216-0316__liaison__0316.md",
+   "hq/team_ravi/liaison-20261216-0317__liaison__0317.md",
+   "jobs/ctx/LIAISON-0313.md"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison sweep n-2046..n-2048 brief, PANEL R5 both DONE",
+  "enqueued_at": 1797409045.9674606
+ }
+]
