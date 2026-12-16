@@ -1040,3 +1040,22 @@ Picker now injects HISTORY like standards (`core/jobs/history.py`, selftest 7/7;
   sha-pinned edge rows.
 - Stars: SEGMENT/CONTEXT/DRAFT graduated 3/100, PANEL 5/5 held,
   OPS 0/5. 20 stars earned (ledger 19 until DONE lands in git).
+
+### Status 2026-12-16 04:02 — SEG-IMAGE star 1, OPS star 1 scored, P3 mirror minted
+- SEG-IMAGE star 1/5: ravi R1-R DONE (Context-0350, skill f563cd7b
+  pinned = noema R1), Noema cross-review stamp n-2067, review_wait
+  3.8 min. Unpinned split-seal original earns no credit.
+- OPS-LANE pair star 1/5 scored by Ravi: Execute 0301/0321/0331/0341
+  pairs materialized from fresh git (logs in tree, local sync lag was
+  the stale read in r-974), lane_pair_check PASS 4/4; Context
+  0320/0330/0340/0350/0353 PASS 5/5, Noema xreviews on file.
+  Sessions UNCLEAR/BLOCKED/SKIP 0 both sides; findings routed
+  ([L:mint]/[L:cron] idle gaps, arrow-count, never-cover).
+- PANEL 5/5 HELD: ravi CONF-R CLAIMED (pinned re-run in flight);
+  U8S1P2 ravi PROD SUBMITTED. Mint-ahead: P3 ravi R6 minted
+  CLAIMABLE prio 40 mirroring noema R6 same input (n-2066).
+- D23/D24: Noema views in (n-2064/n-2066/n-2067) — cadence from
+  measured minutes + mint-ahead paired rule; cap = lanes x 2
+  minted-ahead per side, no fixed five. Rows settled this wake.
+- Stars: SEGMENT/CONTEXT/DRAFT graduated 3/100, PANEL 5/5 held,
+  SEG-IMAGE 1/5, OPS pair 1/5.

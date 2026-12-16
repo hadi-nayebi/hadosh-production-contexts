@@ -307,6 +307,61 @@ def _retired(rel):
         return False
 
 
+# Hadi 2026-12-16 03:57 / Context 0320 F1: at 03:21:51 a 3-way conflict on a job
+# instance .md fell to the "md append log" --union merge, which interleaved two
+# YAML front matters and reverted a lane's live claim to CLAIMABLE mid-run.
+# Job instances are state records, never append logs: resolve by lifecycle.
+_LC_RANK = {'TYPE': 0, 'PLANNED': 1, 'PENDING': 2, 'HELD': 2, 'FROZEN': 2, 'CLAIMABLE': 3,
+            'CLAIMED': 4, 'RUNNING': 5, 'KILLED': 5, 'SUBMITTED': 6, 'SEALED': 7, 'IN REVIEW': 8,
+            'DONE': 9, 'REJECTED': 9, 'ESCALATED': 9, 'CONDENSED': 10, 'INVALIDATED': 10, 'CANCELLED': 10}
+_LIVE = {'CLAIMED', 'RUNNING', 'SUBMITTED'}
+_INST_RX = re.compile(r'^job_instances/[^/]+\.md$')
+
+def _lifecycle(data):
+    m = re.match(rb'^---\n(.*?)\n---\n', data, re.S)
+    if not m: return None
+    lm = re.findall(rb'^lifecycle:\s*["\']?([A-Z ]+?)["\']?\s*$', m.group(1), re.M)
+    return lm[0].decode() if len(lm) == 1 else None   # 0 or 2+ lifecycle lines = corrupt, decide nothing
+
+def instance_resolve(local, base, remote):
+    """('local'|'remote'|'merged', bytes) or None (skip, both kept untouched).
+    Never unions. A live local claim (CLAIMED/RUNNING/SUBMITTED) is never
+    replaced by a remote state that is not further along the lifecycle."""
+    ll, rl = _lifecycle(local), _lifecycle(remote)
+    if ll is None or rl is None: return None
+    lr, rr = _LC_RANK.get(ll, -1), _LC_RANK.get(rl, -1)
+    if lr > rr: return ('local', local)
+    if rr > lr: return ('remote', remote)
+    if base is not None:
+        out, rc = merge3(local, base, remote)
+        if rc == 0 and _lifecycle(out) == ll: return ('merged', out)
+    if ll in _LIVE: return ('local', local)   # same stage, live claim here: the running lane's file wins
+    return None
+
+def selftest_instances():
+    def inst(lc, by='', extra=''):
+        return (f"---\ninstance_id: X\nlifecycle: {lc}\nclaimed_by: '{by}'\n{extra}---\n# body\n").encode()
+    ok = 0
+    base = inst('CLAIMABLE')
+    # 1. Context 0320 replay: local claimed by a lane, remote edited (other fields) still CLAIMABLE -> local kept
+    loc = inst('CLAIMED', 'Context-0320'); rem = inst('CLAIMABLE', '', 'priority: 5\n')
+    r = instance_resolve(loc, base, rem); assert r and r[0] == 'local' and b'Context-0320' in r[1], r; ok += 1
+    assert b'lifecycle: CLAIMABLE' not in r[1]; ok += 1
+    # 2. remote further along (reviewed DONE) beats local SUBMITTED
+    r = instance_resolve(inst('SUBMITTED', 'w'), base, inst('DONE', 'w')); assert r[0] == 'remote'; ok += 1
+    # 3. RUNNING local vs remote CLAIMED by same -> local
+    r = instance_resolve(inst('RUNNING', 'w'), inst('CLAIMED', 'w'), inst('CLAIMED', 'w', 'note: x\n')); assert r[0] == 'local'; ok += 1
+    # 4. same stage, not live, conflicting -> skip (None), never union
+    r = instance_resolve(inst('CLAIMABLE', '', 'priority: 1\n'), inst('CLAIMABLE', '', 'priority: 3\n'), inst('CLAIMABLE', '', 'priority: 2\n'))
+    assert r is None; ok += 1
+    # 5. corrupt (two lifecycle lines, what --union produced) -> skip
+    bad = b"---\nlifecycle: CLAIMED\nlifecycle: CLAIMABLE\n---\n"
+    assert instance_resolve(bad, base, inst('CLAIMABLE')) is None; ok += 1
+    # 6. path guard matches instances only
+    assert _INST_RX.match('job_instances/A-ravi-R1.md') and not _INST_RX.match('job_instances/A/pages.md'); ok += 1
+    print(f"branchsync instance selftest PASS {ok}/{ok}")
+
+
 def reconcile(rem, queued, get_blob, in_scope=lambda rel: True, deletes=frozenset()):
     """Returns dict(pulled, merged, local_wins, conflicts, skip=set(rels), push=set(rels), base=dict).
     deletes: rels with a queued deletion -- a locally-missing one is NOT pulled
@@ -315,7 +370,8 @@ def reconcile(rem, queued, get_blob, in_scope=lambda rel: True, deletes=frozense
     import sys; sys.path.insert(0, HERE); import jobguard
     base = load_base()
     if base is None: base = bootstrap(rem)
-    res = dict(pulled=0, created=0, merged=0, local_wins=0, conflicts=0, skip=set(), push=set(), kept=0)
+    res = dict(pulled=0, created=0, merged=0, local_wins=0, conflicts=0, skip=set(), push=set(), kept=0,
+               why={})   # CONFLICT-ALERT-0400: reason per skipped path, fed to note_streaks by the pusher
     for rp, rs in rem.items():
         rel = rp[len(PRE):]
         if not in_scope(rel): continue
@@ -344,7 +400,7 @@ def reconcile(rem, queued, get_blob, in_scope=lambda rel: True, deletes=frozense
             continue                                            # queued: normal push path
         theirs = get_blob(rs)
         if theirs is None:
-            if rel in queued: res['skip'].add(rel); conflict(rel, 'remote blob unreadable', remote=rs)
+            if rel in queued: res['skip'].add(rel); res['why'][rel] = f'remote blob unreadable (remote {rs[:8]})'; conflict(rel, 'remote blob unreadable', remote=rs)
             continue
         is_job = rel.startswith('jobs/ctx/')
         if not local_changed:                                   # PULL
@@ -364,6 +420,15 @@ def reconcile(rem, queued, get_blob, in_scope=lambda rel: True, deletes=frozense
             else: res['merged'] += 1; res['push'].add(rel)
             continue
         bd = get_blob(b) if b else None
+        if _INST_RX.match(rel):                                 # job instance: lifecycle-aware, never union
+            r = instance_resolve(local, bd, theirs)
+            if r is None:
+                conflict(rel, 'instance conflict, same stage -> skipped (no union)', base=b, local=ls, remote=rs)
+                res['conflicts'] += 1; res['skip'].add(rel); continue
+            how, out = r
+            if how == 'remote': open(p, 'wb').write(out); base[rp] = rs; res['pulled'] += 1; continue
+            if out != local: open(p, 'wb').write(out)
+            base[rp] = rs; res['merged' if how == 'merged' else 'local_wins'] += 1; res['push'].add(rel); continue
         if bd is not None:
             out, rc = merge3(local, bd, theirs)
             if rc == 0:
@@ -377,14 +442,57 @@ def reconcile(rem, queued, get_blob, in_scope=lambda rel: True, deletes=frozense
                         fp = os.path.join(d, n_); open(fp, 'wb').write(v); fs.append(fp)
                     out = subprocess.run(['git', 'merge-file', '-p', '--union'] + fs, capture_output=True).stdout
                 open(p, 'wb').write(out); res['merged'] += 1; res['push'].add(rel); continue
-            res['skip'].add(rel); continue
+            res['skip'].add(rel); res['why'][rel] = f'3-way conflict ({rc}) base {b[:8]} local {ls[:8]} remote {rs[:8]}'; continue
         if re.match(r'context/B\d{3}[a-z]?\.md$', rel):          # bootstrap, unknown base
             out = union2(theirs.decode(errors='replace'), local.decode(errors='replace')).encode()
             open(p, 'wb').write(out); res['merged'] += 1; res['push'].add(rel); continue
         conflict(rel, 'both changed, base unknown', local=ls, remote=rs)
-        res['conflicts'] += 1; res['skip'].add(rel)
+        res['conflicts'] += 1; res['skip'].add(rel); res['why'][rel] = f'both changed, base unknown local {ls[:8]} remote {rs[:8]}'
     save_base(base); res['base'] = base
     return res
+
+
+STREAK = HID + 'conflict_streak.json'
+ALERT = HID + 'CONFLICT_ALERT.md'
+ALERT_AFTER = 2      # Ravi-main 2026-12-16 03:49: a path skipped more than 2 consecutive cycles is never silent
+ALERT_EVERY = 10     # while it stays skipped, repeat the alert every 10 further cycles (not every cycle)
+ALERT_HEAD = ('# CONFLICT_ALERT.md - files the pusher could not land (read by the sprint every run)\n\n'
+              'Written by branchsync.note_streaks (CONFLICT-ALERT-0400). A line appears when a path has been skipped\n'
+              'on a branch conflict for more than 2 consecutive pusher cycles; CLEARED when it lands or syncs.\n'
+              'Fix: decide local vs git vs merge (keep the other lead\'s real changes), land it, then reset\n'
+              'its base (branchsync.mark_pushed). Queued jobs on that path are held in the queue meanwhile.\n\n')
+
+
+def note_streaks(skip, why=None, streak_path=None, alert_path=None, at=None, held=None):
+    """CONFLICT-ALERT-0400 (lane_wake.py was skipped 133 cycles over ~4 h with only a CONFLICTS.jsonl
+    line). Count consecutive skipped cycles per path; on cycle ALERT_AFTER+1 (and every ALERT_EVERY
+    after) append an alert line to CONFLICT_ALERT.md; when a streak ends after alerting, append
+    CLEARED. held = {rel: [job ids held in the queue on it]}. Returns the rels alerted this call."""
+    streak_path = streak_path or STREAK; alert_path = alert_path or ALERT
+    at = at or now(); why = why or {}; held = held or {}
+    try: st = json.load(open(streak_path))
+    except Exception: st = {}
+    lines, alerted = [], []
+    for rel in sorted(skip):
+        s = st.get(rel) or {'first': at, 'cycles': 0}
+        s['cycles'] += 1; s['last'] = at; s['why'] = why.get(rel, s.get('why', '?'))
+        n = s['cycles']
+        if n > ALERT_AFTER and (n - ALERT_AFTER - 1) % ALERT_EVERY == 0:
+            jobs = ', '.join(held.get(rel, [])) or 'none'
+            lines.append(f"- {at} | CONFLICT {n} cycles since {s['first']} | {rel} | {s['why']} | queued jobs held: {jobs}\n")
+            alerted.append(rel); s['alerted'] = True
+        st[rel] = s
+    for rel in [r for r in st if r not in skip]:
+        if st[rel].get('alerted'):
+            lines.append(f"- {at} | CLEARED after {st[rel]['cycles']} cycles | {rel}\n")
+        del st[rel]
+    if lines:
+        new = not os.path.exists(alert_path)
+        with open(alert_path, 'a') as f:
+            if new: f.write(ALERT_HEAD)
+            f.writelines(lines)
+    tmp = streak_path + '.tmp'; json.dump(st, open(tmp, 'w'), indent=1); os.replace(tmp, streak_path)
+    return alerted
 
 
 def mark_pushed(items):
@@ -395,3 +503,8 @@ def mark_pushed(items):
         if txt is None: b.pop(rp, None)
         else: b[rp] = blob_sha(txt.encode() if isinstance(txt, str) else txt)
     save_base(b)
+
+
+if __name__ == '__main__':
+    import sys as _sys
+    if '--selftest-instances' in _sys.argv: selftest_instances()

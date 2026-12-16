@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U9S1P2-ravi-CONF-R
 type_version: 8
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'D19 pinned re-run of PDF-PANEL-IMAGE v8 confirmation (5/5 HELD, n-2061 agreed re-run over equivalence): ravi CONF sealed DONE without skill_sha, so re-run same canonical input U9S1 P2 through
   lane injector so skill_sha pins at claim; graduation reads off instance record alone'
@@ -110,10 +110,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: PDF-PANEL-IMAGE-U9S1P2-ravi-CONF
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: TestB-0355
+claimed_at: '2026-12-16T08:57:42+00:00'
+done_at: '2026-12-16T08:59:49+00:00'
+own_minutes: 2.1
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -123,7 +123,13 @@ run_kind: test
 history:
 - 2026-12-16T08:55:11+00:00 PLANNED->PENDING minted
 - 2026-12-16T08:55:18+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T08:57:42+00:00 CLAIMABLE->CLAIMED by TestB-0355
+- 2026-12-16T08:59:49+00:00 CLAIMED->RUNNING
+- 2026-12-16T08:59:49+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U9S1P2-ravi-CONF-R/P2.png
+kill_at: '2026-12-16T09:07:42+00:00'
+skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
+skill_sha: 5341d575488ecaed8c0a8ed5b8ef27d9f955ccbcfc62ef93ba7a820155b55409
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U9S1P2-ravi-CONF-R/P2.png
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start

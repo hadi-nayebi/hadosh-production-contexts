@@ -1,0 +1,26 @@
+session_id: testb-worker-20261216-0355-a1
+03:56:20 step 0 RUN cat OPS-LANE-TLDR v10; ls TestB (prev 0352, no resp yet)
+03:56:20 step 0 EXIT 0 v10 read; prev TLDR 0352 unanswered for one wake, claim allowed, will name in findings/actions if still missing
+03:56:20 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+03:56:35 step 1 EXIT 0 fetched head 9569ec0a2c51 Execute lane response 0352
+03:56:48 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0355 --side ravi --claim
+03:57:59 step 2 EXIT 0 CLAIMED PDF-PANEL-IMAGE-U9S1P2-ravi-CONF-R type v8 skill 5341d575488e kill 04:07 EST; 9 PROD skipped
+03:57:59 step 3 RUN read history files listed + instance + brief/prompt/draft
+03:58:14 step 3 EXIT 0 history 12 files read; prior: arrow count ~14/20 vs 13, light ground, skill_sha absent (now pinned 5341d575); brief/prompt read prompt_sha 8cb357ac
+03:58:14 step 4 RUN media.image_gen prompt verbatim from P2.prompt.txt size 1920x1080
+DECIDE verbatim prompt only per skill; count heads + check dark void/no text before seal, retry once if count visibly off
+03:58:37 step 4 EXIT 0 webp 1920x1080 viewed: light collage ground, 3 boat positions on trail, blue ~14 orange ~13 heads, no text
+DECIDE retry once verbatim: blue count visibly off thirteen + light ground repeats prior wrong claim
+03:58:37 step 5 RUN media.image_gen retry verbatim prompt 1920x1080
+03:59:11 step 5 EXIT 0 retry viewed: one boat at far tip, trail through both centres + middle glow, blue ~13 orange ~13 large heads, no text, ground light right/dark left
+DECIDE keep retry (count + one boat + shared-origin glow closer than first)
+03:59:11 step 6 RUN convert retry webp to P2.png + provenance + submit note + deliverable checks; jobs.py seal --help
+03:59:49 step 6 EXIT 0 P2.png 1920x1080 image_sha 7f4865cd provenance+submit written; deliverable checks 3/3 exit 0
+03:59:49 step 7 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U9S1P2-ravi-CONF-R --output plans/job_instances/PDF-PANEL-IMAGE-U9S1P2-ravi-CONF-R/P2.png
+04:00:01 step 7 EXIT 0 sealed SUBMITTED own_minutes 2.1 skill_sha pinned
+04:00:01 step 8 RUN write TLDR 20261216-0355.md + OPS-LANE-TLDR v10 checks (report_file=TLDR lane=TestB)
+04:00:35 step 8 EXIT 1 TLDR written; job checks 3/3 exit 0; TLDR v10 check1 fails commit-id regex TLDR-B0355 (F2), check2 instance SUBMITTED/TestB-0355 passes manually; yaml extract of type failed on embedded --- (not a check)
+04:00:35 step 9 RUN python3 plans/context/jobcommit.py TLDR-B0355 "TestB lane TLDR 0355 PDF-PANEL-IMAGE-U9S1P2-ravi-CONF-R submitted" --files instance P2.png provenance submit TLDR session-log --author ravi
+04:01:06 step 9 EXIT 1 jobcommit: no job file with id TLDR-B0355 (PNG not rowless, TLDR-B not REPORT_ID TLDR-<4digits>[a-z])
+DECIDE fallback TLDR-0355b (REPORT_ID + v10 regex) so binary+seal land together; cron TLDR-B shape is finding F2 [L:cron]/[L:engine], TLDR commit/checks lines updated to match reality
+04:01:06 step 10 RUN update TLDR commit/checks/findings/action2 to TLDR-0355b, rerun manual shape, jobcommit TLDR-0355b all 6 files
