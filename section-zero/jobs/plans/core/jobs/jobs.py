@@ -306,11 +306,21 @@ def busy_scopes():
             sc = fm.get("scope") or {}; s.add((tuple(fm.get("target_files") or []), sc.get("beat") or sc.get("scene") or sc.get("segment") or sc.get("unit")))
     return s
 
+def lane_names(lane):
+    """A side chat matches an instance by its own name or by any role the lead's lanes map gives it
+    (types name roles only; job_types/lanes/lanes.<lead>.yaml maps role -> side chats). 2026-12-15 23:00."""
+    out = {lane}
+    for f in glob.glob(os.path.join(TYPES, "lanes", "lanes.*.yaml")):
+        roles = (yaml.safe_load(open(f)) or {}).get("roles") or {}
+        out |= {r for r, chats in roles.items() if lane in (chats or [])}
+    return out
+
 def next_for(lane, tags=None):
     busy = busy_scopes(); cands = []
     for p, fm, body in all_inst():
         if fm.get("lifecycle") != "CLAIMABLE": continue
-        if lane not in (fm.get("side_chats") or [fm.get("default_lane")]) and fm.get("default_lane") != lane: continue
+        names = set(fm.get("side_chats") or []) | {fm.get("default_lane")}
+        if not (names & lane_names(lane)): continue
         if tags and not set(tags) <= set(fm.get("filter_tags") or []): continue
         sc = fm.get("scope") or {}
         if (tuple(fm.get("target_files") or []), sc.get("beat") or sc.get("scene") or sc.get("segment") or sc.get("unit")) in busy: continue

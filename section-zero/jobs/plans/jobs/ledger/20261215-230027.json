@@ -1,0 +1,21 @@
+[
+ {
+  "job_id": "LANE-2300",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "job_types/INDEX.md",
+   "job_types/ops/OPS-LANE-RESPOND.md",
+   "job_types/ops/OPS-LANE-TLDR.md"
+  ],
+  "deletes": [],
+  "lines_added": 161,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "OPS-LANE-TLDR v1 + OPS-LANE-RESPOND v1 (Hadi 22:55 paired side-chat TLDR/response); jobs.next_for matches lanes by role map (selftest 53/53)",
+  "enqueued_at": 1797393582.8735065
+ }
+]
