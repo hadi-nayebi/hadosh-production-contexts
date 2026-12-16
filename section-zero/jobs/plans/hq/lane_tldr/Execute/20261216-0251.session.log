@@ -1,0 +1,9 @@
+session_id: execute-0251-worker
+RUN sync.py head b639d15430d1096d3c16a1987916d23f2440ef37 fetch 51 changed-only exit 0; five sync-set files present
+RUN read OPS-LANE-TLDR v10 + OPS-LANE-RESPOND v8 (body said v7; fresh v8) + lanes.noema.yaml Execute=builder exit 0
+RUN read prev 0241 TLDR + resp accept exit 0
+DECIDE prev resp present, follow fresh RESPOND v8, proceed to pick
+RUN lane_wake.py --lane Execute --worker Execute-0251 --side noema --claim exit 3 NONE claimable; open own none; review-instead PDF-SEG-DRAFT-U6S1-noema-R2 named by picker (not picked: worker picks only CLAIMABLE side:noema)
+RUN census job_instances exit 0: sole CLAIMABLE is PDF-PANEL-IMAGE-U9S1P1-ravi-R5 side:ravi; no CLAIMABLE side:noema
+DECIDE picked none, claim nothing, never pick side:ravi, never mint
+RUN OPS-LANE-TLDR v10 deliverable checks (report_file plans/hq/lane_tldr/Execute/20261216-0251.md lane Execute) exit 0
