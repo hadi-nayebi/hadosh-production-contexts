@@ -1,0 +1,6 @@
+session_id: learning-1827-agent-48a1d6
+RUN memory search; fresh head f08299e6 materialized pair + HQ.json
+DECIDE accept: seventh empty wake, mint-or-park-and-stop-cron to Noema main
+RUN team_post.py --from Learning --kind end-of-run --re 20261216-1827 exit 0
+RUN hq_append.py append learn-lane-20261216-1827-resp exit 0
+RUN lane-pair + lesson_exit + resp_bind checks before commit
