@@ -1,0 +1,69 @@
+[
+ {
+  "job_id": "TLDR-1717",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1717-resp.md",
+   "hq/lane_tldr/Context/20261216-1717-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1717",
+  "enqueued_at": 1797459586.4050903
+ },
+ {
+  "job_id": "TLDR-1718n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1224.lock",
+   "hq/inbox_ravi/r-1224.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "exit6 heal landed 28690767; Hadi 17:14/17:15 shared r-1224",
+  "enqueued_at": 1797459594.0682247
+ },
+ {
+  "job_id": "TLDR-B1719",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1719.md",
+   "hq/lane_tldr/TestB/20261216-1719.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1719 TLDR picked none",
+  "enqueued_at": 1797459638.4873734
+ },
+ {
+  "job_id": "SWEEP-1721",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1717-resp.md",
+   "hq/team_ravi/production-20261216-1718__production__1718.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

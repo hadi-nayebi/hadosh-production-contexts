@@ -1,0 +1,12 @@
+session_id: 4e86e9c2-02e5-4914-8859-26a7a85af5e0
+17:19:56 step 1 RUN date; ls OPS-LANE-TLDR.md; cat prev 1716 TLDR+resp
+17:19:56 step 1 EXIT 0 stamp 20261216-1719, OPS-LANE-TLDR v11 read, prev 1716 has resp
+17:19:59 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short FETCH_HEAD
+17:20:01 step 2 EXIT 128 fresh muse/sz-jobs fetched
+17:20:08 step 2 EXIT 0 retry fresh fetch (first attempt shallow.lock contention)
+17:20:12 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1719 --side ravi --claim
+17:20:25 step 3 EXIT 4 see wake output
+17:20:33 DECIDE picked none MINIMAL per OPS-LANE-TLDR exit 4, no hand pick; 16 candidates SKIPPED side noema != ravi
+17:20:33 step 4 RUN write TLDR 20261216-1719.md picked none
+17:20:33 step 4 EXIT 0 TLDR written
+17:20:37 step 5 RUN python3 plans/context/jobcommit.py TLDR-B1719 "TestB 1719 TLDR picked none" --files plans/hq/lane_tldr/TestB/20261216-1719.md plans/hq/lane_tldr/TestB/20261216-1719.session.log --author ravi
