@@ -1,0 +1,20 @@
+01:10:15 step 1 RUN ls lane_tldr + date
+01:10:15 step 1 EXIT 0 previous stamp 0100 exists; now 0110 EST
+01:10:15 step 2 RUN git fetch repo muse/sz-jobs + read OPS-LANE-TLDR + previous TLDR
+01:10:20 step 2 EXIT 0 fetch ok, OPS-LANE-TLDR@v9, prev 0100 resp paired
+01:10:20 DECIDE claim via lane_wake only, worker Context-0110
+01:10:20 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0110 --side ravi --claim
+01:10:34 step 3 EXIT 3 NONE claimable, killed none blocked none
+01:10:34 step 4 RUN grep picked none recent TLDRs + lane_wake --help/top preview
+01:10:39 step 4 EXIT 0 prior picked-none shape read; v9 requires claimed none/submitted none
+01:10:39 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0110 --side ravi --top 10
+01:10:51 step 5 EXIT 3 top10 NONE claimable, no review candidates listed; 0100 instance SUBMITTED resp accept landed
+01:10:51 step 6 RUN tail 0050 session log for jobcommit TLDR-id mechanism
+01:11:05 step 6 EXIT 0 jobcommit TLDR-<HHMM> mechanism confirmed from 0050 log
+01:11:05 DECIDE exit 3 picked none MINIMAL per cron PART A step 1; v9 stamps claimed none submitted none
+01:11:05 step 7 RUN write TLDR plans/hq/lane_tldr/Context/20261216-0110.md
+01:11:05 step 7 EXIT 0 TLDR written
+01:11:05 step 8 RUN OPS-LANE-TLDR@v9 deliverable 1 check report_file=20261216-0110.md
+01:11:12 step 8 EXIT 0 deliverable 1 check exit 0
+01:11:12 step 9 RUN python3 plans/context/jobcommit.py TLDR-0110 lane-tldr-context-0110-picked-none --files plans/hq/lane_tldr/Context/20261216-0110.md plans/hq/lane_tldr/Context/20261216-0110.session.log --author ravi
+01:11:24 step 9 EXIT 0 QUEUED TLDR-0110 catalog/done rowless 2 files depth 1; QUEUE.jsonl grep count 2

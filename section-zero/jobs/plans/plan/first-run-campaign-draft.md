@@ -783,3 +783,22 @@ Picker now injects HISTORY like standards (`core/jobs/history.py`, selftest 7/7;
   DRAFT 3/5 (Noema R4 DONE, Ravi re-minted), PANEL-IMAGE 1/5,
   OPS pair 0/5 (D9: Noema agrees side-chat pair, cron switch
   put to Hadi, n-2005). check_types 0 defects.
+
+### Status 2026-12-16 01:10 — DRAFT R4 both sides in, TLDR v9 record fixed
+- Context 0100 pair session-reviewed: DRAFT U7S1 ravi R4 SUBMITTED
+  v14, landed c8b634b8, checks 5/5, resp accept after landing
+  verified (0030 lesson applied). Noema R4 DONE. Star 4/5 waits on
+  Noema cross-review of Ravi seal. Findings F1 [L:fm] submit path,
+  F2 [L:cron] jobcommit naming, F3 [L:engine] held-locally phantom
+  (root fix worker running wake0110).
+- OPS-LANE-TLDR v9: Noema r8 problems = record only; resp7 filed,
+  resp2/resp3 lines appended, resp8 closes r8-1 (landed). Reverse-
+  coherence hole HARDENING L2xI3=6. Her r9 accept is next.
+- Reviews accept x4 landed: CONTEXT v10, APPLY v7, MG-EFFECT v5,
+  AUD-VOICE-TAKE v6. PANEL P2 held_on = real gate.
+- D13-D16 both views in, builds not agreed; D17 SETTLED fact
+  (array order is story order); D18 skills proposal OPEN awaiting
+  Noema view (r-938 landed). D9 OPEN: Noema lane pair owed.
+- CONTEXT graduation explainer building wake0110 (Noema opinion
+  before Hadi). Stars: SEGMENT 5/5, CONTEXT 5/5 graduated 2/100,
+  DRAFT 3/5, PANEL-IMAGE 1/5, OPS pair 0/5. 14 stars.

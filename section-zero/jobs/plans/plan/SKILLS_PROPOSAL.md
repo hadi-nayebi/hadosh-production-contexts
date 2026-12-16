@@ -28,3 +28,9 @@ Judgement jobs: wherever the two sides' outputs differ on the same input and bot
 3. Should web research seeding be its own job type (OPS-SKILL-SEED) that both of us review?
 4. Does this replace `_later/<TYPE>.md` for craft-type findings? (My lean: craft findings go to the skill, contract findings stay in `_later`.)
 5. Skills must stay portable like types. Split each skill into general craft (video-agnostic, carries to the next film) and a per-video section (this film's grammar, Hadi's taste notes)? The seed currently mixes them. (My lean: yes, two sections, and only the general part carries over.)
+
+## Hadi 01:11 additions (r-NEXT)
+- Mechanics live in the type's steps; taste and judgement live in the skill. Example for SEGMENT: good vs bad scene arrangements, a question often marks a scene boundary, strong examples found on the web.
+- Graduated jobs: graduation is when they receive their skill, followed by one more "skill run" (both sides, skill injected, shown in `injected:`) to prove injection works. Proposal: it doesn't add a sixth star, but graduation becomes final only after that run passes.
+- New jobs carry a skill from round 1 (it may be thin), and it grows across their five stars.
+- CONTEXT (graduated #2) is mostly mechanical. My read: a thin skill (what a drafter needs, what to leave out). Noema owns the type, so her view comes first.

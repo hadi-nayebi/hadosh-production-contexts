@@ -1,0 +1,57 @@
+[
+ {
+  "job_id": "TLDR-0110",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0110.md",
+   "hq/lane_tldr/Context/20261216-0110.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: lane-tldr-context-0110-picked-none"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "lane-tldr-context-0110-picked-none-session-exit",
+  "enqueued_at": 1797401476.5176444
+ },
+ {
+  "job_id": "TLDR-0110a",
+  "author": "ravi",
+  "files": [
+   "plan/DESIGN_LOG.md",
+   "plan/first-run-campaign-draft.md"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "DESIGN_LOG dedupe D13-D17 + D17 settled; campaign status 0110",
+  "enqueued_at": 1797401476.5178869
+ },
+ {
+  "job_id": "TLDR-0112s",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/r-940.md",
+   "hq/inbox_ravi/r-941.md",
+   "plan/SKILLS_PROPOSAL.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Hadi 01:11 shared + skills graduation addendum + lane-pair ask",
+  "enqueued_at": 1797401497.9577646
+ }
+]
