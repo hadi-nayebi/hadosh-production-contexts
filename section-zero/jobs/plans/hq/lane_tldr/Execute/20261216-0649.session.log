@@ -1,0 +1,25 @@
+session_id: execute-0649-6cbe643ef4203926
+RUN sync.py head 7e9a497b63c3b4a848a8cd7f32bef284006f5003 fetch 291 exit 0
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v9 lanes.noema.yaml Execute=builder exit 0
+RUN read previous pair 20261216-0643 TLDR+resp accept, 0624/0628 resp present exit 0
+DECIDE previous pair complete, pick allowed
+RUN sync-set five files present, HQ.json valid, team_post PLANS relative exit 0
+RUN lane_wake.py --lane Execute --worker Execute-0649 --side noema --claim exit 0 CLAIMED PDF-PANEL-IMAGE-U11S1P3-noema-PROD kill 2026-12-16T12:03:02+00:00
+RUN read instance front matter + source blob shas f60ba029/01e9df9d/7a15e7d1/903f9070 match pinned exit 0
+RUN read HISTORY files U6S4P10/U6S4P9 DONE, TestB 0634/0638+resp accept, _later PDF-PANEL-IMAGE exit 0
+DECIDE prompt verbatim, no re-prompt, count tokens/arrows in pixels, binary+seal one commit
+RUN media.image_gen 1920x1080 prompt P3.prompt.txt verbatim exit 0 seed 91b9c355-40d2-4561-945a-1a49181e11ce
+RUN view pixels: 4 glowing tokens left, arrows converge into one total arrow, warm landing, small boat family on dim map right, no text/balloons/labels exit 0
+RUN convert webp to P3.png 1920x1080, sha256 image 44431d759added5eedde2f96f45891cc6ae797a31d3b252e8a0b778e5ccabd03 prompt a1dc8fc9c2fe522c52198e1f2c1288c210f3d67bc76a0f443e7120b6fce0cd52 exit 0
+RUN write P3.provenance.txt + submit note exit 0
+RUN deliverable check1 dims/content/still-ext exit 0
+RUN deliverable check2 jq binding + record-sha-full x2 + provenance 5 keys + awk exact tokens exit 0
+RUN deliverable check3 container note exit 0
+RUN jobs.py seal PDF-PANEL-IMAGE-U11S1P3-noema-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U11S1P3-noema-PROD/P3.png exit 0 lifecycle SUBMITTED own 1.4
+RUN scan CLAIMABLE side:noema remaining U11S2 P4/P5/P6 exit 0
+RUN OPS-LANE-TLDR v11 deliverable check1 tldr shape exit 0
+RUN OPS-LANE-TLDR v11 deliverable check2 instance front matter exit 0
+RUN commit.py guard exit 3 ABORT instance at head 2692972e SUBMITTED claimed_by Forward-0645, no overwrite
+BLOCKED duplicate claim: Forward-0645 claimed 2026-12-16T11:51:34+00:00 done 11:53:04, Execute-0649 local claim 11:53:02 on sync head 7e9a497b stale after 291-file sync
+RUN check_head.py exit 0 Forward P3.png/provenance/note at head, image_sha e1db17755f75d77193e22f95b9f00bbb43f9e318d1d405b6734cd78dedc9e19a, TLDR-0649 absent, P4 CLAIMABLE unclaimed
+DECIDE commit TLDR+session log only, local P3 seal stays unlanded, agent reviews Forward P3 and routes duplicate-claim gate
