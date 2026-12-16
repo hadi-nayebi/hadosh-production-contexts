@@ -93,7 +93,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: ASSET-PLAN-U4-noema-R2
 type_version: 19
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'ASSET-PLAN v19 test round (Hadi 12:13/12:19 slot fill): list every asset the FINAL-stamped unit-04 PDF (unit-04-storyboard-v7.pdf, sha256 f9f8d28dd1d788b0) needs, one row per element occurrence
   with its producing type; empty canonical registry; CLAIMABLE for lane pick, no hand run; noema side copy-minted same source list watchdog1228'
@@ -133,8 +133,8 @@ claimed_head: e996b5ab4b52573a10d1698a300834c0234c9089
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T17:58:48+00:00'
+own_minutes: 4.5
 attempts: 0
 side: noema
 run_kind: test
@@ -156,7 +156,10 @@ history:
 - 2026-12-16T17:35:46+00:00 PLANNED->PENDING minted copy of ASSET-PLAN-U4-ravi-R2 same source pins (watchdog1228 answering r-1059/r-1060)
 - 2026-12-16T17:35:46+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T17:54:19+00:00 CLAIMABLE->CLAIMED by Forward-1251
+- 2026-12-16T17:58:48+00:00 CLAIMED->RUNNING
+- 2026-12-16T17:58:48+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/forward1251/repo/section-zero/jobs/plans/job_instances/ASSET-PLAN-U4-noema-R2/asset_plan.json
 kill_at: '2026-12-16T18:34:19+00:00'
+seal_output: /home/hatch/workspace/forward1251/repo/section-zero/jobs/plans/job_instances/ASSET-PLAN-U4-noema-R2/asset_plan.json
 ---
 
 # ASSET-PLAN — List every asset a stamped unit PDF needs, one row per asset with its producing type

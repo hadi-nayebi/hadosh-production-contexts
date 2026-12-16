@@ -1,0 +1,3428 @@
+{
+ "unit": "unit-04",
+ "pdf_sha": "f9f8d28dd1d788b0",
+ "registry_sha": "eb9689f4e89f0b8b",
+ "transcript_sha": "e086e795e688f7f1",
+ "assets": [
+  {
+   "id": "u4-001",
+   "medium": "image",
+   "role": "warm workshop background with window and shelf",
+   "cite": "p2.1",
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u4-002",
+   "medium": "blender",
+   "role": "wooden workshop table",
+   "cite": "p2.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-003",
+   "medium": "blender",
+   "role": "celadon ceramic tray",
+   "cite": "p2.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-004",
+   "medium": "blender",
+   "role": "closed book on table beside tray",
+   "cite": "p2.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-005",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p2.1",
+   "producer": "BL-LIGHT-CAMERA",
+   "depends": "u4-003"
+  },
+  {
+   "id": "u4-006",
+   "medium": "motion",
+   "role": "tray floor grid lines",
+   "cite": "p2.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u4-007",
+   "medium": "motion",
+   "role": "Size axis arrow on tray floor",
+   "cite": "p2.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u4-008",
+   "medium": "motion",
+   "role": "History axis arrow on tray floor",
+   "cite": "p2.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u4-009",
+   "medium": "motion",
+   "role": "Size handwritten axis label",
+   "cite": "p2.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-010",
+   "medium": "motion",
+   "role": "History handwritten axis label",
+   "cite": "p2.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-011",
+   "medium": "blender",
+   "role": "small speedboat toy on tray",
+   "cite": "p2.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-012",
+   "medium": "blender",
+   "role": "teal houseboat toy on tray",
+   "cite": "p2.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-013",
+   "medium": "blender",
+   "role": "speedboat orange-brown arrow from origin",
+   "cite": "p2.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-014",
+   "medium": "motion",
+   "role": "cream readout card [6, 2]",
+   "cite": "p2.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-015",
+   "medium": "image",
+   "role": "key card beside tray at left",
+   "cite": "p2.1",
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u4-016",
+   "medium": "image",
+   "role": "leaf card beside tray at left",
+   "cite": "p2.1",
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u4-017",
+   "medium": "image",
+   "role": "warm workshop background with window and shelf",
+   "cite": "p2.2",
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u4-018",
+   "medium": "blender",
+   "role": "wooden workshop table",
+   "cite": "p2.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-019",
+   "medium": "blender",
+   "role": "celadon ceramic tray",
+   "cite": "p2.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-020",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p2.2",
+   "producer": "BL-LIGHT-CAMERA",
+   "depends": "u4-019"
+  },
+  {
+   "id": "u4-021",
+   "medium": "motion",
+   "role": "floating teal wireframe grid above tray",
+   "cite": "p2.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u4-022",
+   "medium": "motion",
+   "role": "short vertical speed axis at tray centre",
+   "cite": "p2.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u4-023",
+   "medium": "blender",
+   "role": "small speedboat toy under floating grid",
+   "cite": "p2.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-024",
+   "medium": "blender",
+   "role": "teal houseboat toy under floating grid",
+   "cite": "p2.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-025",
+   "medium": "motion",
+   "role": "cream readout card [6, 2, 0]",
+   "cite": "p2.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-026",
+   "medium": "motion",
+   "role": "camera drop from overhead to table height",
+   "cite": "p2.2",
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u4-027",
+   "medium": "motion",
+   "role": "window rack out of focus",
+   "cite": "p2.2",
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u4-028",
+   "medium": "image",
+   "role": "warm workshop background with window and shelf",
+   "cite": "p2.3",
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u4-029",
+   "medium": "blender",
+   "role": "wooden workshop table",
+   "cite": "p2.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-030",
+   "medium": "blender",
+   "role": "celadon ceramic tray",
+   "cite": "p2.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-031",
+   "medium": "blender",
+   "role": "closed book on table beside tray",
+   "cite": "p2.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-032",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p2.3",
+   "producer": "BL-LIGHT-CAMERA",
+   "depends": "u4-030"
+  },
+  {
+   "id": "u4-033",
+   "medium": "motion",
+   "role": "floating reference grid high over tray",
+   "cite": "p2.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u4-034",
+   "medium": "motion",
+   "role": "vertical speed axis with guide lines",
+   "cite": "p2.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u4-035",
+   "medium": "blender",
+   "role": "speedboat toy above reference grid",
+   "cite": "p2.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-036",
+   "medium": "blender",
+   "role": "houseboat toy below reference grid",
+   "cite": "p2.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-037",
+   "medium": "motion",
+   "role": "cream readout card [6, 2, 3]",
+   "cite": "p2.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-038",
+   "medium": "motion",
+   "role": "SPEED up handwritten label beside axis",
+   "cite": "p2.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-039",
+   "medium": "image",
+   "role": "warm workshop background with window and shelf",
+   "cite": "p2.4",
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u4-040",
+   "medium": "blender",
+   "role": "wooden workshop table",
+   "cite": "p2.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-041",
+   "medium": "blender",
+   "role": "celadon ceramic tray",
+   "cite": "p2.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-042",
+   "medium": "blender",
+   "role": "closed book on table beside tray",
+   "cite": "p2.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-043",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p2.4",
+   "producer": "BL-LIGHT-CAMERA",
+   "depends": "u4-041"
+  },
+  {
+   "id": "u4-044",
+   "medium": "motion",
+   "role": "floating reference grid high over tray",
+   "cite": "p2.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u4-045",
+   "medium": "motion",
+   "role": "vertical speed axis with guide lines",
+   "cite": "p2.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u4-046",
+   "medium": "blender",
+   "role": "speedboat toy climbing above grid",
+   "cite": "p2.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-047",
+   "medium": "blender",
+   "role": "houseboat toy hanging below grid",
+   "cite": "p2.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-048",
+   "medium": "motion",
+   "role": "SPEED up handwritten label beside axis",
+   "cite": "p2.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-049",
+   "medium": "motion",
+   "role": "orange foot ring mark on tray floor",
+   "cite": "p2.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u4-050",
+   "medium": "image",
+   "role": "warm workshop background with window and shelf",
+   "cite": "p3.1",
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u4-051",
+   "medium": "blender",
+   "role": "wooden workshop table",
+   "cite": "p3.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-052",
+   "medium": "blender",
+   "role": "celadon ceramic tray",
+   "cite": "p3.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-053",
+   "medium": "blender",
+   "role": "closed book on table beside tray",
+   "cite": "p3.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-054",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p3.1",
+   "producer": "BL-LIGHT-CAMERA",
+   "depends": "u4-052"
+  },
+  {
+   "id": "u4-055",
+   "medium": "motion",
+   "role": "floating reference grid high over tray",
+   "cite": "p3.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u4-056",
+   "medium": "motion",
+   "role": "vertical speed axis",
+   "cite": "p3.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u4-057",
+   "medium": "blender",
+   "role": "speedboat toy high at top of frame",
+   "cite": "p3.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-058",
+   "medium": "blender",
+   "role": "houseboat toy mid-air at axis",
+   "cite": "p3.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-059",
+   "medium": "motion",
+   "role": "dashed orange drop line from speedboat to mark",
+   "cite": "p3.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u4-060",
+   "medium": "motion",
+   "role": "orange foot ring mark on tray floor",
+   "cite": "p3.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u4-061",
+   "medium": "motion",
+   "role": "SPEED up handwritten label beside axis",
+   "cite": "p3.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-062",
+   "medium": "image",
+   "role": "warm workshop background with window and shelf",
+   "cite": "p3.2",
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u4-063",
+   "medium": "blender",
+   "role": "wooden workshop table",
+   "cite": "p3.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-064",
+   "medium": "blender",
+   "role": "celadon ceramic tray",
+   "cite": "p3.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-065",
+   "medium": "blender",
+   "role": "closed book on table beside tray",
+   "cite": "p3.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-066",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p3.2",
+   "producer": "BL-LIGHT-CAMERA",
+   "depends": "u4-064"
+  },
+  {
+   "id": "u4-067",
+   "medium": "motion",
+   "role": "floating reference grid high over tray",
+   "cite": "p3.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u4-068",
+   "medium": "motion",
+   "role": "vertical speed axis",
+   "cite": "p3.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u4-069",
+   "medium": "blender",
+   "role": "speedboat toy high at top of frame",
+   "cite": "p3.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-070",
+   "medium": "blender",
+   "role": "houseboat toy mid-air at axis",
+   "cite": "p3.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-071",
+   "medium": "motion",
+   "role": "dashed orange drop line from speedboat to mark",
+   "cite": "p3.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u4-072",
+   "medium": "motion",
+   "role": "fading orange foot ring mark on tray floor",
+   "cite": "p3.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u4-073",
+   "medium": "motion",
+   "role": "SPEED up handwritten label beside axis",
+   "cite": "p3.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-074",
+   "medium": "image",
+   "role": "warm workshop background with window and shelf",
+   "cite": "p3.3",
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u4-075",
+   "medium": "blender",
+   "role": "wooden workshop table",
+   "cite": "p3.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-076",
+   "medium": "blender",
+   "role": "celadon ceramic tray",
+   "cite": "p3.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-077",
+   "medium": "blender",
+   "role": "closed book on table beside tray",
+   "cite": "p3.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-078",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p3.3",
+   "producer": "BL-LIGHT-CAMERA",
+   "depends": "u4-076"
+  },
+  {
+   "id": "u4-079",
+   "medium": "blender",
+   "role": "speedboat lit arrow tube with cone head",
+   "cite": "p3.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-080",
+   "medium": "motion",
+   "role": "speedboat cream name plate",
+   "cite": "p3.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-081",
+   "medium": "blender",
+   "role": "runabout lit arrow tube with cone head",
+   "cite": "p3.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-082",
+   "medium": "motion",
+   "role": "runabout cream name plate",
+   "cite": "p3.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-083",
+   "medium": "blender",
+   "role": "hovercraft lit arrow tube with cone head",
+   "cite": "p3.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-084",
+   "medium": "motion",
+   "role": "hovercraft cream name plate",
+   "cite": "p3.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-085",
+   "medium": "blender",
+   "role": "yacht lit arrow tube with cone head",
+   "cite": "p3.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-086",
+   "medium": "motion",
+   "role": "yacht cream name plate",
+   "cite": "p3.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-087",
+   "medium": "blender",
+   "role": "trireme lit arrow tube with cone head",
+   "cite": "p3.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-088",
+   "medium": "motion",
+   "role": "trireme cream name plate",
+   "cite": "p3.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-089",
+   "medium": "blender",
+   "role": "longship lit arrow tube with cone head",
+   "cite": "p3.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-090",
+   "medium": "motion",
+   "role": "longship cream name plate",
+   "cite": "p3.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-091",
+   "medium": "blender",
+   "role": "galleon lit arrow tube with cone head",
+   "cite": "p3.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-092",
+   "medium": "motion",
+   "role": "galleon cream name plate",
+   "cite": "p3.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-093",
+   "medium": "blender",
+   "role": "carrack lit arrow tube with cone head",
+   "cite": "p3.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-094",
+   "medium": "motion",
+   "role": "carrack cream name plate",
+   "cite": "p3.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-095",
+   "medium": "blender",
+   "role": "kayak lit arrow tube with cone head",
+   "cite": "p3.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-096",
+   "medium": "motion",
+   "role": "kayak cream name plate",
+   "cite": "p3.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-097",
+   "medium": "blender",
+   "role": "canoe lit arrow tube with cone head",
+   "cite": "p3.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-098",
+   "medium": "motion",
+   "role": "canoe cream name plate",
+   "cite": "p3.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-099",
+   "medium": "blender",
+   "role": "coracle lit arrow tube with cone head",
+   "cite": "p3.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-100",
+   "medium": "motion",
+   "role": "coracle cream name plate",
+   "cite": "p3.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-101",
+   "medium": "blender",
+   "role": "houseboat lit arrow tube with cone head",
+   "cite": "p3.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-102",
+   "medium": "motion",
+   "role": "houseboat cream name plate",
+   "cite": "p3.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-103",
+   "medium": "motion",
+   "role": "arrow flower common origin marker",
+   "cite": "p3.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u4-104",
+   "medium": "motion",
+   "role": "vertical axis stem below flower origin",
+   "cite": "p3.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u4-105",
+   "medium": "image",
+   "role": "warm workshop background with window and shelf",
+   "cite": "p3.4",
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u4-106",
+   "medium": "blender",
+   "role": "wooden workshop table",
+   "cite": "p3.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-107",
+   "medium": "blender",
+   "role": "celadon ceramic tray",
+   "cite": "p3.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-108",
+   "medium": "blender",
+   "role": "closed book on table beside tray",
+   "cite": "p3.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-109",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p3.4",
+   "producer": "BL-LIGHT-CAMERA",
+   "depends": "u4-107"
+  },
+  {
+   "id": "u4-110",
+   "medium": "blender",
+   "role": "speedboat lit arrow tube with cone head",
+   "cite": "p3.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-111",
+   "medium": "motion",
+   "role": "speedboat cream name plate",
+   "cite": "p3.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-112",
+   "medium": "blender",
+   "role": "runabout lit arrow tube with cone head",
+   "cite": "p3.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-113",
+   "medium": "motion",
+   "role": "runabout cream name plate",
+   "cite": "p3.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-114",
+   "medium": "blender",
+   "role": "hovercraft lit arrow tube with cone head",
+   "cite": "p3.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-115",
+   "medium": "motion",
+   "role": "hovercraft cream name plate",
+   "cite": "p3.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-116",
+   "medium": "blender",
+   "role": "yacht lit arrow tube with cone head",
+   "cite": "p3.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-117",
+   "medium": "motion",
+   "role": "yacht cream name plate",
+   "cite": "p3.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-118",
+   "medium": "blender",
+   "role": "trireme lit arrow tube with cone head",
+   "cite": "p3.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-119",
+   "medium": "motion",
+   "role": "trireme cream name plate",
+   "cite": "p3.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-120",
+   "medium": "blender",
+   "role": "longship lit arrow tube with cone head",
+   "cite": "p3.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-121",
+   "medium": "motion",
+   "role": "longship cream name plate",
+   "cite": "p3.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-122",
+   "medium": "blender",
+   "role": "galleon lit arrow tube with cone head",
+   "cite": "p3.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-123",
+   "medium": "motion",
+   "role": "galleon cream name plate",
+   "cite": "p3.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-124",
+   "medium": "blender",
+   "role": "carrack lit arrow tube with cone head",
+   "cite": "p3.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-125",
+   "medium": "motion",
+   "role": "carrack cream name plate",
+   "cite": "p3.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-126",
+   "medium": "blender",
+   "role": "kayak lit arrow tube with cone head",
+   "cite": "p3.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-127",
+   "medium": "motion",
+   "role": "kayak cream name plate",
+   "cite": "p3.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-128",
+   "medium": "blender",
+   "role": "canoe lit arrow tube with cone head",
+   "cite": "p3.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-129",
+   "medium": "motion",
+   "role": "canoe cream name plate",
+   "cite": "p3.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-130",
+   "medium": "blender",
+   "role": "coracle lit arrow tube with cone head",
+   "cite": "p3.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-131",
+   "medium": "motion",
+   "role": "coracle cream name plate",
+   "cite": "p3.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-132",
+   "medium": "blender",
+   "role": "houseboat lit arrow tube with cone head",
+   "cite": "p3.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-133",
+   "medium": "motion",
+   "role": "houseboat cream name plate",
+   "cite": "p3.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-134",
+   "medium": "blender",
+   "role": "cutter lit arrow tube with cone head",
+   "cite": "p3.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-135",
+   "medium": "motion",
+   "role": "cutter cream name plate",
+   "cite": "p3.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-136",
+   "medium": "motion",
+   "role": "arrow flower common origin marker",
+   "cite": "p3.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u4-137",
+   "medium": "image",
+   "role": "cream-bordered snapshot keepsake card of 13-ray map at lower right",
+   "cite": "p3.4",
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u4-138",
+   "medium": "motion",
+   "role": "camera flash on picture",
+   "cite": "p3.4",
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u4-139",
+   "medium": "motion",
+   "role": "snapshot shrink toward lower right",
+   "cite": "p3.4",
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u4-140",
+   "medium": "image",
+   "role": "warm workshop background with window and shelf",
+   "cite": "p4.1",
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u4-141",
+   "medium": "blender",
+   "role": "wooden workshop table",
+   "cite": "p4.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-142",
+   "medium": "blender",
+   "role": "celadon ceramic tray",
+   "cite": "p4.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-143",
+   "medium": "blender",
+   "role": "closed book on table beside tray",
+   "cite": "p4.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-144",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p4.1",
+   "producer": "BL-LIGHT-CAMERA",
+   "depends": "u4-142"
+  },
+  {
+   "id": "u4-145",
+   "medium": "blender",
+   "role": "speedboat lit arrow tube with cone head",
+   "cite": "p4.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-146",
+   "medium": "motion",
+   "role": "speedboat cream name plate",
+   "cite": "p4.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-147",
+   "medium": "blender",
+   "role": "runabout lit arrow tube with cone head",
+   "cite": "p4.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-148",
+   "medium": "motion",
+   "role": "runabout cream name plate",
+   "cite": "p4.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-149",
+   "medium": "blender",
+   "role": "hovercraft lit arrow tube with cone head",
+   "cite": "p4.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-150",
+   "medium": "motion",
+   "role": "hovercraft cream name plate",
+   "cite": "p4.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-151",
+   "medium": "blender",
+   "role": "yacht lit arrow tube with cone head",
+   "cite": "p4.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-152",
+   "medium": "motion",
+   "role": "yacht cream name plate",
+   "cite": "p4.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-153",
+   "medium": "blender",
+   "role": "trireme lit arrow tube with cone head",
+   "cite": "p4.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-154",
+   "medium": "motion",
+   "role": "trireme cream name plate",
+   "cite": "p4.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-155",
+   "medium": "blender",
+   "role": "longship lit arrow tube with cone head",
+   "cite": "p4.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-156",
+   "medium": "motion",
+   "role": "longship cream name plate",
+   "cite": "p4.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-157",
+   "medium": "blender",
+   "role": "galleon lit arrow tube with cone head",
+   "cite": "p4.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-158",
+   "medium": "motion",
+   "role": "galleon cream name plate",
+   "cite": "p4.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-159",
+   "medium": "blender",
+   "role": "carrack lit arrow tube with cone head",
+   "cite": "p4.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-160",
+   "medium": "motion",
+   "role": "carrack cream name plate",
+   "cite": "p4.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-161",
+   "medium": "blender",
+   "role": "kayak lit arrow tube with cone head",
+   "cite": "p4.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-162",
+   "medium": "motion",
+   "role": "kayak cream name plate",
+   "cite": "p4.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-163",
+   "medium": "blender",
+   "role": "canoe lit arrow tube with cone head",
+   "cite": "p4.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-164",
+   "medium": "motion",
+   "role": "canoe cream name plate",
+   "cite": "p4.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-165",
+   "medium": "blender",
+   "role": "coracle lit arrow tube with cone head",
+   "cite": "p4.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-166",
+   "medium": "motion",
+   "role": "coracle cream name plate",
+   "cite": "p4.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-167",
+   "medium": "blender",
+   "role": "houseboat lit arrow tube with cone head",
+   "cite": "p4.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-168",
+   "medium": "motion",
+   "role": "houseboat cream name plate",
+   "cite": "p4.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-169",
+   "medium": "blender",
+   "role": "cutter lit arrow tube with cone head",
+   "cite": "p4.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-170",
+   "medium": "motion",
+   "role": "cutter cream name plate",
+   "cite": "p4.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-171",
+   "medium": "motion",
+   "role": "arrow flower common origin marker",
+   "cite": "p4.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u4-172",
+   "medium": "image",
+   "role": "small keepsake card of 13-ray map at lower right",
+   "cite": "p4.1",
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u4-173",
+   "medium": "image",
+   "role": "warm workshop background with window and shelf",
+   "cite": "p4.2",
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u4-174",
+   "medium": "blender",
+   "role": "wooden workshop table",
+   "cite": "p4.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-175",
+   "medium": "blender",
+   "role": "celadon ceramic tray",
+   "cite": "p4.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-176",
+   "medium": "blender",
+   "role": "closed book on table beside tray",
+   "cite": "p4.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-177",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p4.2",
+   "producer": "BL-LIGHT-CAMERA",
+   "depends": "u4-175"
+  },
+  {
+   "id": "u4-178",
+   "medium": "blender",
+   "role": "speedboat dimmed arrow tube with cone head",
+   "cite": "p4.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-179",
+   "medium": "motion",
+   "role": "speedboat dimmed cream name plate",
+   "cite": "p4.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-180",
+   "medium": "blender",
+   "role": "runabout dimmed arrow tube with cone head",
+   "cite": "p4.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-181",
+   "medium": "motion",
+   "role": "runabout dimmed cream name plate",
+   "cite": "p4.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-182",
+   "medium": "blender",
+   "role": "hovercraft dimmed arrow tube with cone head",
+   "cite": "p4.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-183",
+   "medium": "motion",
+   "role": "hovercraft dimmed cream name plate",
+   "cite": "p4.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-184",
+   "medium": "blender",
+   "role": "yacht dimmed arrow tube with cone head",
+   "cite": "p4.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-185",
+   "medium": "motion",
+   "role": "yacht dimmed cream name plate",
+   "cite": "p4.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-186",
+   "medium": "blender",
+   "role": "trireme dimmed arrow tube with cone head",
+   "cite": "p4.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-187",
+   "medium": "motion",
+   "role": "trireme dimmed cream name plate",
+   "cite": "p4.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-188",
+   "medium": "blender",
+   "role": "longship dimmed arrow tube with cone head",
+   "cite": "p4.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-189",
+   "medium": "motion",
+   "role": "longship dimmed cream name plate",
+   "cite": "p4.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-190",
+   "medium": "blender",
+   "role": "galleon dimmed arrow tube with cone head",
+   "cite": "p4.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-191",
+   "medium": "motion",
+   "role": "galleon dimmed cream name plate",
+   "cite": "p4.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-192",
+   "medium": "blender",
+   "role": "carrack dimmed arrow tube with cone head",
+   "cite": "p4.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-193",
+   "medium": "motion",
+   "role": "carrack dimmed cream name plate",
+   "cite": "p4.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-194",
+   "medium": "blender",
+   "role": "kayak dimmed arrow tube with cone head",
+   "cite": "p4.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-195",
+   "medium": "motion",
+   "role": "kayak dimmed cream name plate",
+   "cite": "p4.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-196",
+   "medium": "blender",
+   "role": "canoe dimmed arrow tube with cone head",
+   "cite": "p4.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-197",
+   "medium": "motion",
+   "role": "canoe dimmed cream name plate",
+   "cite": "p4.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-198",
+   "medium": "blender",
+   "role": "coracle dimmed arrow tube with cone head",
+   "cite": "p4.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-199",
+   "medium": "motion",
+   "role": "coracle dimmed cream name plate",
+   "cite": "p4.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-200",
+   "medium": "blender",
+   "role": "houseboat dark green active arrow tube with cone head",
+   "cite": "p4.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-201",
+   "medium": "motion",
+   "role": "houseboat light-green active name plate",
+   "cite": "p4.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-202",
+   "medium": "blender",
+   "role": "cutter dark green active arrow tube with cone head",
+   "cite": "p4.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-203",
+   "medium": "motion",
+   "role": "cutter light-green active name plate",
+   "cite": "p4.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-204",
+   "medium": "motion",
+   "role": "arrow flower common origin marker",
+   "cite": "p4.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u4-205",
+   "medium": "motion",
+   "role": "ring pulse at houseboat arrow tip",
+   "cite": "p4.2",
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u4-206",
+   "medium": "motion",
+   "role": "ring pulse at cutter arrow tip",
+   "cite": "p4.2",
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u4-207",
+   "medium": "motion",
+   "role": "focus ease dimming eleven rays",
+   "cite": "p4.2",
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u4-208",
+   "medium": "image",
+   "role": "warm workshop background with window and shelf",
+   "cite": "p4.3",
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u4-209",
+   "medium": "blender",
+   "role": "wooden workshop table",
+   "cite": "p4.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-210",
+   "medium": "blender",
+   "role": "celadon ceramic tray",
+   "cite": "p4.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-211",
+   "medium": "blender",
+   "role": "closed book on table beside tray",
+   "cite": "p4.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-212",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p4.3",
+   "producer": "BL-LIGHT-CAMERA",
+   "depends": "u4-210"
+  },
+  {
+   "id": "u4-213",
+   "medium": "blender",
+   "role": "speedboat dimmed background arrow tube with cone head",
+   "cite": "p4.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-214",
+   "medium": "motion",
+   "role": "speedboat dimmed cream name plate",
+   "cite": "p4.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-215",
+   "medium": "blender",
+   "role": "runabout dimmed background arrow tube with cone head",
+   "cite": "p4.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-216",
+   "medium": "motion",
+   "role": "runabout dimmed cream name plate",
+   "cite": "p4.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-217",
+   "medium": "blender",
+   "role": "hovercraft dimmed background arrow tube with cone head",
+   "cite": "p4.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-218",
+   "medium": "motion",
+   "role": "hovercraft dimmed cream name plate",
+   "cite": "p4.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-219",
+   "medium": "blender",
+   "role": "yacht dimmed background arrow tube with cone head",
+   "cite": "p4.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-220",
+   "medium": "motion",
+   "role": "yacht dimmed cream name plate",
+   "cite": "p4.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-221",
+   "medium": "blender",
+   "role": "trireme dimmed background arrow tube with cone head",
+   "cite": "p4.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-222",
+   "medium": "motion",
+   "role": "trireme dimmed cream name plate",
+   "cite": "p4.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-223",
+   "medium": "blender",
+   "role": "longship dimmed background arrow tube with cone head",
+   "cite": "p4.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-224",
+   "medium": "motion",
+   "role": "longship dimmed cream name plate",
+   "cite": "p4.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-225",
+   "medium": "blender",
+   "role": "galleon dimmed background arrow tube with cone head",
+   "cite": "p4.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-226",
+   "medium": "motion",
+   "role": "galleon dimmed cream name plate",
+   "cite": "p4.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-227",
+   "medium": "blender",
+   "role": "carrack dimmed background arrow tube with cone head",
+   "cite": "p4.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-228",
+   "medium": "motion",
+   "role": "carrack dimmed cream name plate",
+   "cite": "p4.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-229",
+   "medium": "blender",
+   "role": "kayak dimmed background arrow tube with cone head",
+   "cite": "p4.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-230",
+   "medium": "motion",
+   "role": "kayak dimmed cream name plate",
+   "cite": "p4.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-231",
+   "medium": "blender",
+   "role": "canoe dimmed background arrow tube with cone head",
+   "cite": "p4.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-232",
+   "medium": "motion",
+   "role": "canoe dimmed cream name plate",
+   "cite": "p4.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-233",
+   "medium": "blender",
+   "role": "coracle dimmed background arrow tube with cone head",
+   "cite": "p4.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-234",
+   "medium": "motion",
+   "role": "coracle dimmed cream name plate",
+   "cite": "p4.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-235",
+   "medium": "blender",
+   "role": "houseboat dark green active arrow tube with cone head",
+   "cite": "p4.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-236",
+   "medium": "motion",
+   "role": "houseboat light-green active name plate",
+   "cite": "p4.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-237",
+   "medium": "blender",
+   "role": "cutter dark green active arrow tube with cone head",
+   "cite": "p4.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-238",
+   "medium": "motion",
+   "role": "cutter light-green active name plate",
+   "cite": "p4.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-239",
+   "medium": "motion",
+   "role": "arrow flower common origin marker",
+   "cite": "p4.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u4-240",
+   "medium": "blender",
+   "role": "white-and-blue ceramic toy patrol cutter gliding on tray",
+   "cite": "p4.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-241",
+   "medium": "blender",
+   "role": "ceramic houseboat toy on tray",
+   "cite": "p4.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-242",
+   "medium": "motion",
+   "role": "pale wake behind patrol cutter",
+   "cite": "p4.3",
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u4-243",
+   "medium": "image",
+   "role": "warm workshop background with window and shelf",
+   "cite": "p4.4",
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u4-244",
+   "medium": "blender",
+   "role": "wooden workshop table",
+   "cite": "p4.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-245",
+   "medium": "blender",
+   "role": "celadon ceramic tray",
+   "cite": "p4.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-246",
+   "medium": "blender",
+   "role": "closed book on table beside tray",
+   "cite": "p4.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-247",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p4.4",
+   "producer": "BL-LIGHT-CAMERA",
+   "depends": "u4-245"
+  },
+  {
+   "id": "u4-248",
+   "medium": "blender",
+   "role": "speedboat dimmed background arrow tube with cone head",
+   "cite": "p4.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-249",
+   "medium": "motion",
+   "role": "speedboat dimmed cream name plate",
+   "cite": "p4.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-250",
+   "medium": "blender",
+   "role": "runabout dimmed background arrow tube with cone head",
+   "cite": "p4.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-251",
+   "medium": "motion",
+   "role": "runabout dimmed cream name plate",
+   "cite": "p4.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-252",
+   "medium": "blender",
+   "role": "hovercraft dimmed background arrow tube with cone head",
+   "cite": "p4.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-253",
+   "medium": "motion",
+   "role": "hovercraft dimmed cream name plate",
+   "cite": "p4.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-254",
+   "medium": "blender",
+   "role": "yacht dimmed background arrow tube with cone head",
+   "cite": "p4.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-255",
+   "medium": "motion",
+   "role": "yacht dimmed cream name plate",
+   "cite": "p4.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-256",
+   "medium": "blender",
+   "role": "trireme dimmed background arrow tube with cone head",
+   "cite": "p4.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-257",
+   "medium": "motion",
+   "role": "trireme dimmed cream name plate",
+   "cite": "p4.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-258",
+   "medium": "blender",
+   "role": "longship dimmed background arrow tube with cone head",
+   "cite": "p4.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-259",
+   "medium": "motion",
+   "role": "longship dimmed cream name plate",
+   "cite": "p4.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-260",
+   "medium": "blender",
+   "role": "galleon dimmed background arrow tube with cone head",
+   "cite": "p4.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-261",
+   "medium": "motion",
+   "role": "galleon dimmed cream name plate",
+   "cite": "p4.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-262",
+   "medium": "blender",
+   "role": "carrack dimmed background arrow tube with cone head",
+   "cite": "p4.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-263",
+   "medium": "motion",
+   "role": "carrack dimmed cream name plate",
+   "cite": "p4.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-264",
+   "medium": "blender",
+   "role": "kayak dimmed background arrow tube with cone head",
+   "cite": "p4.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-265",
+   "medium": "motion",
+   "role": "kayak dimmed cream name plate",
+   "cite": "p4.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-266",
+   "medium": "blender",
+   "role": "canoe dimmed background arrow tube with cone head",
+   "cite": "p4.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-267",
+   "medium": "motion",
+   "role": "canoe dimmed cream name plate",
+   "cite": "p4.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-268",
+   "medium": "blender",
+   "role": "coracle dimmed background arrow tube with cone head",
+   "cite": "p4.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-269",
+   "medium": "motion",
+   "role": "coracle dimmed cream name plate",
+   "cite": "p4.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-270",
+   "medium": "blender",
+   "role": "houseboat dark green active arrow tube with cone head",
+   "cite": "p4.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-271",
+   "medium": "motion",
+   "role": "houseboat light-green active name plate",
+   "cite": "p4.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-272",
+   "medium": "blender",
+   "role": "cutter dark green active arrow tube with cone head",
+   "cite": "p4.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-273",
+   "medium": "motion",
+   "role": "cutter light-green active name plate",
+   "cite": "p4.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-274",
+   "medium": "motion",
+   "role": "arrow flower common origin marker",
+   "cite": "p4.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u4-275",
+   "medium": "blender",
+   "role": "ceramic houseboat toy on tray",
+   "cite": "p4.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-276",
+   "medium": "blender",
+   "role": "white-and-blue ceramic toy patrol cutter on tray",
+   "cite": "p4.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-277",
+   "medium": "motion",
+   "role": "dashed leader line from houseboat toy to its plate",
+   "cite": "p4.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u4-278",
+   "medium": "motion",
+   "role": "dashed leader line from cutter toy to its plate",
+   "cite": "p4.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u4-279",
+   "medium": "motion",
+   "role": "glow where houseboat and cutter arrow tips almost touch",
+   "cite": "p4.4",
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u4-280",
+   "medium": "image",
+   "role": "warm workshop background with window and shelf",
+   "cite": "p5.1",
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u4-281",
+   "medium": "blender",
+   "role": "wooden workshop table",
+   "cite": "p5.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-282",
+   "medium": "blender",
+   "role": "celadon ceramic tray",
+   "cite": "p5.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-283",
+   "medium": "blender",
+   "role": "closed book on table beside tray",
+   "cite": "p5.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-284",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p5.1",
+   "producer": "BL-LIGHT-CAMERA",
+   "depends": "u4-282"
+  },
+  {
+   "id": "u4-285",
+   "medium": "blender",
+   "role": "speedboat dimmed background arrow tube with cone head",
+   "cite": "p5.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-286",
+   "medium": "motion",
+   "role": "speedboat dimmed cream name plate",
+   "cite": "p5.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-287",
+   "medium": "blender",
+   "role": "runabout dimmed background arrow tube with cone head",
+   "cite": "p5.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-288",
+   "medium": "motion",
+   "role": "runabout dimmed cream name plate",
+   "cite": "p5.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-289",
+   "medium": "blender",
+   "role": "hovercraft dimmed background arrow tube with cone head",
+   "cite": "p5.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-290",
+   "medium": "motion",
+   "role": "hovercraft dimmed cream name plate",
+   "cite": "p5.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-291",
+   "medium": "blender",
+   "role": "yacht dimmed background arrow tube with cone head",
+   "cite": "p5.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-292",
+   "medium": "motion",
+   "role": "yacht dimmed cream name plate",
+   "cite": "p5.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-293",
+   "medium": "blender",
+   "role": "trireme dimmed background arrow tube with cone head",
+   "cite": "p5.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-294",
+   "medium": "motion",
+   "role": "trireme dimmed cream name plate",
+   "cite": "p5.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-295",
+   "medium": "blender",
+   "role": "longship dimmed background arrow tube with cone head",
+   "cite": "p5.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-296",
+   "medium": "motion",
+   "role": "longship dimmed cream name plate",
+   "cite": "p5.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-297",
+   "medium": "blender",
+   "role": "galleon dimmed background arrow tube with cone head",
+   "cite": "p5.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-298",
+   "medium": "motion",
+   "role": "galleon dimmed cream name plate",
+   "cite": "p5.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-299",
+   "medium": "blender",
+   "role": "carrack dimmed background arrow tube with cone head",
+   "cite": "p5.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-300",
+   "medium": "motion",
+   "role": "carrack dimmed cream name plate",
+   "cite": "p5.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-301",
+   "medium": "blender",
+   "role": "kayak dimmed background arrow tube with cone head",
+   "cite": "p5.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-302",
+   "medium": "motion",
+   "role": "kayak dimmed cream name plate",
+   "cite": "p5.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-303",
+   "medium": "blender",
+   "role": "canoe dimmed background arrow tube with cone head",
+   "cite": "p5.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-304",
+   "medium": "motion",
+   "role": "canoe dimmed cream name plate",
+   "cite": "p5.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-305",
+   "medium": "blender",
+   "role": "coracle dimmed background arrow tube with cone head",
+   "cite": "p5.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-306",
+   "medium": "motion",
+   "role": "coracle dimmed cream name plate",
+   "cite": "p5.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-307",
+   "medium": "blender",
+   "role": "houseboat dark green active arrow tube with cone head",
+   "cite": "p5.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-308",
+   "medium": "motion",
+   "role": "houseboat light-green active name plate",
+   "cite": "p5.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-309",
+   "medium": "blender",
+   "role": "cutter dark green active arrow tube with cone head",
+   "cite": "p5.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-310",
+   "medium": "motion",
+   "role": "cutter light-green active name plate",
+   "cite": "p5.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-311",
+   "medium": "motion",
+   "role": "arrow flower common origin marker",
+   "cite": "p5.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u4-312",
+   "medium": "blender",
+   "role": "houseboat toy as a home on tray",
+   "cite": "p5.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-313",
+   "medium": "blender",
+   "role": "plain ceramic cutter toy on tray",
+   "cite": "p5.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-314",
+   "medium": "motion",
+   "role": "warm lit portholes on houseboat",
+   "cite": "p5.1",
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u4-315",
+   "medium": "blender",
+   "role": "potted plant on houseboat roof",
+   "cite": "p5.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-316",
+   "medium": "motion",
+   "role": "chimney smoke drifting up from houseboat",
+   "cite": "p5.1",
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u4-317",
+   "medium": "blender",
+   "role": "washing line on houseboat",
+   "cite": "p5.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-318",
+   "medium": "image",
+   "role": "warm workshop background with window and shelf",
+   "cite": "p5.2",
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u4-319",
+   "medium": "blender",
+   "role": "wooden workshop table",
+   "cite": "p5.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-320",
+   "medium": "blender",
+   "role": "celadon ceramic tray",
+   "cite": "p5.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-321",
+   "medium": "blender",
+   "role": "closed book on table beside tray",
+   "cite": "p5.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-322",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p5.2",
+   "producer": "BL-LIGHT-CAMERA",
+   "depends": "u4-320"
+  },
+  {
+   "id": "u4-323",
+   "medium": "blender",
+   "role": "speedboat dimmed background arrow tube with cone head",
+   "cite": "p5.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-324",
+   "medium": "motion",
+   "role": "speedboat dimmed cream name plate",
+   "cite": "p5.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-325",
+   "medium": "blender",
+   "role": "runabout dimmed background arrow tube with cone head",
+   "cite": "p5.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-326",
+   "medium": "motion",
+   "role": "runabout dimmed cream name plate",
+   "cite": "p5.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-327",
+   "medium": "blender",
+   "role": "hovercraft dimmed background arrow tube with cone head",
+   "cite": "p5.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-328",
+   "medium": "motion",
+   "role": "hovercraft dimmed cream name plate",
+   "cite": "p5.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-329",
+   "medium": "blender",
+   "role": "yacht dimmed background arrow tube with cone head",
+   "cite": "p5.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-330",
+   "medium": "motion",
+   "role": "yacht dimmed cream name plate",
+   "cite": "p5.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-331",
+   "medium": "blender",
+   "role": "trireme dimmed background arrow tube with cone head",
+   "cite": "p5.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-332",
+   "medium": "motion",
+   "role": "trireme dimmed cream name plate",
+   "cite": "p5.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-333",
+   "medium": "blender",
+   "role": "longship dimmed background arrow tube with cone head",
+   "cite": "p5.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-334",
+   "medium": "motion",
+   "role": "longship dimmed cream name plate",
+   "cite": "p5.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-335",
+   "medium": "blender",
+   "role": "galleon dimmed background arrow tube with cone head",
+   "cite": "p5.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-336",
+   "medium": "motion",
+   "role": "galleon dimmed cream name plate",
+   "cite": "p5.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-337",
+   "medium": "blender",
+   "role": "carrack dimmed background arrow tube with cone head",
+   "cite": "p5.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-338",
+   "medium": "motion",
+   "role": "carrack dimmed cream name plate",
+   "cite": "p5.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-339",
+   "medium": "blender",
+   "role": "kayak dimmed background arrow tube with cone head",
+   "cite": "p5.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-340",
+   "medium": "motion",
+   "role": "kayak dimmed cream name plate",
+   "cite": "p5.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-341",
+   "medium": "blender",
+   "role": "canoe dimmed background arrow tube with cone head",
+   "cite": "p5.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-342",
+   "medium": "motion",
+   "role": "canoe dimmed cream name plate",
+   "cite": "p5.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-343",
+   "medium": "blender",
+   "role": "coracle dimmed background arrow tube with cone head",
+   "cite": "p5.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-344",
+   "medium": "motion",
+   "role": "coracle dimmed cream name plate",
+   "cite": "p5.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-345",
+   "medium": "blender",
+   "role": "houseboat dark green active arrow tube with cone head",
+   "cite": "p5.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-346",
+   "medium": "motion",
+   "role": "houseboat light-green active name plate",
+   "cite": "p5.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-347",
+   "medium": "blender",
+   "role": "cutter dark green active arrow tube with cone head",
+   "cite": "p5.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-348",
+   "medium": "motion",
+   "role": "cutter light-green active name plate",
+   "cite": "p5.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-349",
+   "medium": "motion",
+   "role": "arrow flower common origin marker",
+   "cite": "p5.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u4-350",
+   "medium": "blender",
+   "role": "houseboat toy at tray centre",
+   "cite": "p5.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-351",
+   "medium": "motion",
+   "role": "bracket label [ size, history, speed ] under plates",
+   "cite": "p5.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-352",
+   "medium": "motion",
+   "role": "handwritten teal Size arrow on tray floor",
+   "cite": "p5.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u4-353",
+   "medium": "motion",
+   "role": "handwritten teal History arrow on tray floor",
+   "cite": "p5.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u4-354",
+   "medium": "motion",
+   "role": "Size handwritten label at floor arrow",
+   "cite": "p5.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-355",
+   "medium": "motion",
+   "role": "history handwritten label at floor arrow",
+   "cite": "p5.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-356",
+   "medium": "blender",
+   "role": "ghost copy of houseboat slid along Size arrow",
+   "cite": "p5.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-357",
+   "medium": "blender",
+   "role": "ghost copy of houseboat slid along History arrow",
+   "cite": "p5.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-358",
+   "medium": "image",
+   "role": "warm workshop background with window and shelf",
+   "cite": "p5.3",
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u4-359",
+   "medium": "blender",
+   "role": "wooden workshop table",
+   "cite": "p5.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-360",
+   "medium": "blender",
+   "role": "celadon ceramic tray",
+   "cite": "p5.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-361",
+   "medium": "blender",
+   "role": "closed book on table beside tray",
+   "cite": "p5.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-362",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p5.3",
+   "producer": "BL-LIGHT-CAMERA",
+   "depends": "u4-360"
+  },
+  {
+   "id": "u4-363",
+   "medium": "blender",
+   "role": "speedboat dimmed background arrow tube with cone head",
+   "cite": "p5.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-364",
+   "medium": "motion",
+   "role": "speedboat dimmed cream name plate",
+   "cite": "p5.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-365",
+   "medium": "blender",
+   "role": "runabout dimmed background arrow tube with cone head",
+   "cite": "p5.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-366",
+   "medium": "motion",
+   "role": "runabout dimmed cream name plate",
+   "cite": "p5.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-367",
+   "medium": "blender",
+   "role": "hovercraft dimmed background arrow tube with cone head",
+   "cite": "p5.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-368",
+   "medium": "motion",
+   "role": "hovercraft dimmed cream name plate",
+   "cite": "p5.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-369",
+   "medium": "blender",
+   "role": "yacht dimmed background arrow tube with cone head",
+   "cite": "p5.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-370",
+   "medium": "motion",
+   "role": "yacht dimmed cream name plate",
+   "cite": "p5.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-371",
+   "medium": "blender",
+   "role": "trireme dimmed background arrow tube with cone head",
+   "cite": "p5.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-372",
+   "medium": "motion",
+   "role": "trireme dimmed cream name plate",
+   "cite": "p5.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-373",
+   "medium": "blender",
+   "role": "longship dimmed background arrow tube with cone head",
+   "cite": "p5.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-374",
+   "medium": "motion",
+   "role": "longship dimmed cream name plate",
+   "cite": "p5.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-375",
+   "medium": "blender",
+   "role": "galleon dimmed background arrow tube with cone head",
+   "cite": "p5.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-376",
+   "medium": "motion",
+   "role": "galleon dimmed cream name plate",
+   "cite": "p5.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-377",
+   "medium": "blender",
+   "role": "carrack dimmed background arrow tube with cone head",
+   "cite": "p5.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-378",
+   "medium": "motion",
+   "role": "carrack dimmed cream name plate",
+   "cite": "p5.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-379",
+   "medium": "blender",
+   "role": "kayak dimmed background arrow tube with cone head",
+   "cite": "p5.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-380",
+   "medium": "motion",
+   "role": "kayak dimmed cream name plate",
+   "cite": "p5.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-381",
+   "medium": "blender",
+   "role": "canoe dimmed background arrow tube with cone head",
+   "cite": "p5.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-382",
+   "medium": "motion",
+   "role": "canoe dimmed cream name plate",
+   "cite": "p5.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-383",
+   "medium": "blender",
+   "role": "coracle dimmed background arrow tube with cone head",
+   "cite": "p5.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-384",
+   "medium": "motion",
+   "role": "coracle dimmed cream name plate",
+   "cite": "p5.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-385",
+   "medium": "blender",
+   "role": "houseboat dark green active arrow tube with cone head",
+   "cite": "p5.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-386",
+   "medium": "motion",
+   "role": "houseboat light-green active name plate",
+   "cite": "p5.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-387",
+   "medium": "blender",
+   "role": "cutter dark green active arrow tube with cone head",
+   "cite": "p5.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-388",
+   "medium": "motion",
+   "role": "cutter light-green active name plate",
+   "cite": "p5.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-389",
+   "medium": "motion",
+   "role": "arrow flower common origin marker",
+   "cite": "p5.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u4-390",
+   "medium": "blender",
+   "role": "houseboat toy lifted above tray",
+   "cite": "p5.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-391",
+   "medium": "blender",
+   "role": "ghost copy of houseboat left on tray floor",
+   "cite": "p5.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-392",
+   "medium": "motion",
+   "role": "dashed drop line from lifted houseboat to ring",
+   "cite": "p5.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u4-393",
+   "medium": "motion",
+   "role": "ring mark on tray floor under houseboat",
+   "cite": "p5.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u4-394",
+   "medium": "motion",
+   "role": "SPEED up handwritten label beside drop line",
+   "cite": "p5.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-395",
+   "medium": "motion",
+   "role": "bracket label [ size, history, speed ] under plates",
+   "cite": "p5.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-396",
+   "medium": "motion",
+   "role": "lift motion lines under houseboat",
+   "cite": "p5.3",
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u4-397",
+   "medium": "image",
+   "role": "warm workshop background with window and shelf",
+   "cite": "p5.4",
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u4-398",
+   "medium": "blender",
+   "role": "wooden workshop table",
+   "cite": "p5.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-399",
+   "medium": "blender",
+   "role": "celadon ceramic tray",
+   "cite": "p5.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-400",
+   "medium": "blender",
+   "role": "closed book on table beside tray",
+   "cite": "p5.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-401",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p5.4",
+   "producer": "BL-LIGHT-CAMERA",
+   "depends": "u4-399"
+  },
+  {
+   "id": "u4-402",
+   "medium": "blender",
+   "role": "speedboat dimmed background arrow tube with cone head",
+   "cite": "p5.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-403",
+   "medium": "motion",
+   "role": "speedboat dimmed cream name plate",
+   "cite": "p5.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-404",
+   "medium": "blender",
+   "role": "runabout dimmed background arrow tube with cone head",
+   "cite": "p5.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-405",
+   "medium": "motion",
+   "role": "runabout dimmed cream name plate",
+   "cite": "p5.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-406",
+   "medium": "blender",
+   "role": "hovercraft dimmed background arrow tube with cone head",
+   "cite": "p5.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-407",
+   "medium": "motion",
+   "role": "hovercraft dimmed cream name plate",
+   "cite": "p5.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-408",
+   "medium": "blender",
+   "role": "yacht dimmed background arrow tube with cone head",
+   "cite": "p5.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-409",
+   "medium": "motion",
+   "role": "yacht dimmed cream name plate",
+   "cite": "p5.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-410",
+   "medium": "blender",
+   "role": "trireme dimmed background arrow tube with cone head",
+   "cite": "p5.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-411",
+   "medium": "motion",
+   "role": "trireme dimmed cream name plate",
+   "cite": "p5.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-412",
+   "medium": "blender",
+   "role": "longship dimmed background arrow tube with cone head",
+   "cite": "p5.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-413",
+   "medium": "motion",
+   "role": "longship dimmed cream name plate",
+   "cite": "p5.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-414",
+   "medium": "blender",
+   "role": "galleon dimmed background arrow tube with cone head",
+   "cite": "p5.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-415",
+   "medium": "motion",
+   "role": "galleon dimmed cream name plate",
+   "cite": "p5.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-416",
+   "medium": "blender",
+   "role": "carrack dimmed background arrow tube with cone head",
+   "cite": "p5.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-417",
+   "medium": "motion",
+   "role": "carrack dimmed cream name plate",
+   "cite": "p5.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-418",
+   "medium": "blender",
+   "role": "kayak dimmed background arrow tube with cone head",
+   "cite": "p5.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-419",
+   "medium": "motion",
+   "role": "kayak dimmed cream name plate",
+   "cite": "p5.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-420",
+   "medium": "blender",
+   "role": "canoe dimmed background arrow tube with cone head",
+   "cite": "p5.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-421",
+   "medium": "motion",
+   "role": "canoe dimmed cream name plate",
+   "cite": "p5.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-422",
+   "medium": "blender",
+   "role": "coracle dimmed background arrow tube with cone head",
+   "cite": "p5.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-423",
+   "medium": "motion",
+   "role": "coracle dimmed cream name plate",
+   "cite": "p5.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-424",
+   "medium": "blender",
+   "role": "houseboat dark green active arrow tube with cone head",
+   "cite": "p5.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-425",
+   "medium": "motion",
+   "role": "houseboat light-green active name plate",
+   "cite": "p5.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-426",
+   "medium": "blender",
+   "role": "cutter dark green active arrow tube with cone head",
+   "cite": "p5.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-427",
+   "medium": "motion",
+   "role": "cutter light-green active name plate",
+   "cite": "p5.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-428",
+   "medium": "motion",
+   "role": "arrow flower common origin marker",
+   "cite": "p5.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u4-429",
+   "medium": "blender",
+   "role": "small houseboat toy at tray corner axes",
+   "cite": "p5.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-430",
+   "medium": "motion",
+   "role": "three teal right-angle axes at houseboat corner",
+   "cite": "p5.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u4-431",
+   "medium": "motion",
+   "role": "bracket label [ size, history, speed, ? ] under plates",
+   "cite": "p5.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-432",
+   "medium": "motion",
+   "role": "orange question mark in fourth bracket slot",
+   "cite": "p5.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-433",
+   "medium": "image",
+   "role": "warm workshop background with window and shelf",
+   "cite": "p6.1",
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u4-434",
+   "medium": "blender",
+   "role": "wooden workshop table",
+   "cite": "p6.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-435",
+   "medium": "blender",
+   "role": "celadon ceramic tray",
+   "cite": "p6.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-436",
+   "medium": "blender",
+   "role": "closed book on table beside tray",
+   "cite": "p6.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-437",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p6.1",
+   "producer": "BL-LIGHT-CAMERA",
+   "depends": "u4-435"
+  },
+  {
+   "id": "u4-438",
+   "medium": "blender",
+   "role": "speedboat dimmed background arrow tube with cone head",
+   "cite": "p6.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-439",
+   "medium": "motion",
+   "role": "speedboat dimmed cream name plate",
+   "cite": "p6.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-440",
+   "medium": "blender",
+   "role": "runabout dimmed background arrow tube with cone head",
+   "cite": "p6.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-441",
+   "medium": "motion",
+   "role": "runabout dimmed cream name plate",
+   "cite": "p6.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-442",
+   "medium": "blender",
+   "role": "hovercraft dimmed background arrow tube with cone head",
+   "cite": "p6.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-443",
+   "medium": "motion",
+   "role": "hovercraft dimmed cream name plate",
+   "cite": "p6.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-444",
+   "medium": "blender",
+   "role": "yacht dimmed background arrow tube with cone head",
+   "cite": "p6.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-445",
+   "medium": "motion",
+   "role": "yacht dimmed cream name plate",
+   "cite": "p6.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-446",
+   "medium": "blender",
+   "role": "trireme dimmed background arrow tube with cone head",
+   "cite": "p6.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-447",
+   "medium": "motion",
+   "role": "trireme dimmed cream name plate",
+   "cite": "p6.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-448",
+   "medium": "blender",
+   "role": "longship dimmed background arrow tube with cone head",
+   "cite": "p6.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-449",
+   "medium": "motion",
+   "role": "longship dimmed cream name plate",
+   "cite": "p6.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-450",
+   "medium": "blender",
+   "role": "galleon dimmed background arrow tube with cone head",
+   "cite": "p6.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-451",
+   "medium": "motion",
+   "role": "galleon dimmed cream name plate",
+   "cite": "p6.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-452",
+   "medium": "blender",
+   "role": "carrack dimmed background arrow tube with cone head",
+   "cite": "p6.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-453",
+   "medium": "motion",
+   "role": "carrack dimmed cream name plate",
+   "cite": "p6.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-454",
+   "medium": "blender",
+   "role": "kayak dimmed background arrow tube with cone head",
+   "cite": "p6.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-455",
+   "medium": "motion",
+   "role": "kayak dimmed cream name plate",
+   "cite": "p6.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-456",
+   "medium": "blender",
+   "role": "canoe dimmed background arrow tube with cone head",
+   "cite": "p6.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-457",
+   "medium": "motion",
+   "role": "canoe dimmed cream name plate",
+   "cite": "p6.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-458",
+   "medium": "blender",
+   "role": "coracle dimmed background arrow tube with cone head",
+   "cite": "p6.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-459",
+   "medium": "motion",
+   "role": "coracle dimmed cream name plate",
+   "cite": "p6.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-460",
+   "medium": "blender",
+   "role": "houseboat dark green active arrow tube with cone head",
+   "cite": "p6.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-461",
+   "medium": "motion",
+   "role": "houseboat light-green active name plate",
+   "cite": "p6.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-462",
+   "medium": "blender",
+   "role": "cutter dark green active arrow tube with cone head",
+   "cite": "p6.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-463",
+   "medium": "motion",
+   "role": "cutter light-green active name plate",
+   "cite": "p6.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-464",
+   "medium": "motion",
+   "role": "arrow flower common origin marker",
+   "cite": "p6.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u4-465",
+   "medium": "blender",
+   "role": "small houseboat toy at tray corner axes",
+   "cite": "p6.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-466",
+   "medium": "motion",
+   "role": "three teal right-angle axes at houseboat corner",
+   "cite": "p6.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u4-467",
+   "medium": "motion",
+   "role": "small right-angle mark at houseboat corner",
+   "cite": "p6.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u4-468",
+   "medium": "motion",
+   "role": "bracket label [ size, history, speed ] under plates",
+   "cite": "p6.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-469",
+   "medium": "motion",
+   "role": "faint dashed orange trial line back-right on tray floor",
+   "cite": "p6.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u4-470",
+   "medium": "motion",
+   "role": "faint dashed orange trial line front-left on tray floor",
+   "cite": "p6.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u4-471",
+   "medium": "motion",
+   "role": "faint dashed orange trial line front-right on tray floor",
+   "cite": "p6.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u4-472",
+   "medium": "image",
+   "role": "warm workshop background with motion blur",
+   "cite": "p6.2",
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u4-473",
+   "medium": "blender",
+   "role": "wooden workshop table",
+   "cite": "p6.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-474",
+   "medium": "blender",
+   "role": "celadon ceramic tray edge at left",
+   "cite": "p6.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-475",
+   "medium": "blender",
+   "role": "camera and lighting for panel view",
+   "cite": "p6.2",
+   "producer": "BL-LIGHT-CAMERA",
+   "depends": "u4-474"
+  },
+  {
+   "id": "u4-476",
+   "medium": "blender",
+   "role": "galleon arrow drifting out at upper left",
+   "cite": "p6.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-477",
+   "medium": "motion",
+   "role": "galleon cream name plate",
+   "cite": "p6.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-478",
+   "medium": "blender",
+   "role": "carrack arrow drifting out at upper left",
+   "cite": "p6.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-479",
+   "medium": "motion",
+   "role": "carrack cream name plate",
+   "cite": "p6.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u4-480",
+   "medium": "blender",
+   "role": "small cream retro computer on table",
+   "cite": "p6.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-481",
+   "medium": "blender",
+   "role": "retro computer keyboard",
+   "cite": "p6.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u4-482",
+   "medium": "image",
+   "role": "dark computer screen with one tiny pale dot",
+   "cite": "p6.2",
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u4-483",
+   "medium": "motion",
+   "role": "camera track right along table to computer",
+   "cite": "p6.2",
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u4-484",
+   "medium": "motion",
+   "role": "camera push-in until screen fills frame",
+   "cite": "p6.2",
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u4-485",
+   "medium": "audio",
+   "role": "continuous music track ducking under speech",
+   "cite": "cue:B036",
+   "producer": "AUD-MUSIC-FIND"
+  },
+  {
+   "id": "u4-486",
+   "medium": "audio",
+   "role": "camera shutter sound effect",
+   "cite": "cue:B040",
+   "producer": "AUD-SFX-FIND"
+  }
+ ]
+}

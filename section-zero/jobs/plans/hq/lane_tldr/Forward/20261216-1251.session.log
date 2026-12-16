@@ -1,0 +1,10 @@
+session_id: fwd1251-18404b1115db
+RUN sync head e996b5ab4b52573a10d1698a300834c0234c9089 fetch 26 gate exit 0; five sync files present
+DECIDE previous 1245 resp missing one wake only, 1233 resp present; proceed
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v9 lanes.noema Forward builder max_claimed 1
+RUN lane_wake Forward-1251 exit 6 CLAIM-COMMIT FAILED path defect, picked ASSET-PLAN-U4-noema-R2; no HISTORY block printed
+DECIDE claim landed via gh helper against CLAIMABLE blob 177c9a528f71, claimed_head sync head e996b5ab, commit 743ad96dc6b8
+RUN verified source sha256 prefixes pdf f9f8d28dd1d788b0 registry eb9689f4e89f0b8b transcript e086e795e688f7f1, FINAL stamp row, registry empty
+RUN walked storyboard pages 2-6 panels P1-P18 visually plus visual narration v7, wrote 486-row asset_plan.json
+RUN asset_checks note exit 0; plan_check verbatim exit 0 (486 rows) with local git shim only for git show -s %cI in materialized partial git, all other git calls real
+RUN jobs.py seal exit 0 SUBMITTED own 4.5
