@@ -796,7 +796,16 @@ def selftest_queue_drop():
         branchsync.note_streaks(set(), {}, sp, ap, at='c5')
         if 'CLEARED after 4 cycles | core/jobs/lane_wake.py' not in open(ap).read(): ok = False; why.append('no CLEARED')
         if json.load(open(sp)): ok = False; why.append('streak not reset')
-    print('pusher queue-drop + conflict-alert selftest', 'PASS 5/5' if ok else 'FAIL ' + '; '.join(why))
+    # (6) HQ.json append-only id-union: both sides appended at the tail (the 3-way always collides there)
+    base_hq = '{\n"messages": [\n{"id": "a", "t": 1}\n]\n}\n'
+    rem_hq = '{\n"messages": [\n{"id": "a", "t": 1},\n{"id": "n-1", "t": 2}\n]\n}\n'
+    loc_hq = '{\n"messages": [\n{"id": "a", "t": 1},\n{"id": "r-1", "t": 3}\n]\n}\n'
+    hu = branchsync.hq_union(rem_hq.encode(), loc_hq.encode())
+    try: ids = [m['id'] for m in json.loads(hu)['messages']]
+    except Exception: ids = None
+    if ids != ['a', 'n-1', 'r-1'] or not hu.decode().startswith(rem_hq[:-6]): ok = False; why.append(f'hq_union {ids}')
+    if branchsync.hq_union(rem_hq.encode(), b'{broken') is not None: ok = False; why.append('hq_union accepted broken local')
+    print('pusher queue-drop + conflict-alert selftest', 'PASS 6/6' if ok else 'FAIL ' + '; '.join(why))
     return 0 if ok else 1
 
 
@@ -964,7 +973,8 @@ def cycle(dry=False):
             | {r for _, g, _ in groups for r in g.get('deletes', [])}
         sweep, unowned = drift(rem, skip) if not dry else ([], 0)
         items, ledger, (ta, td), psize = plan_batch(groups, sweep, rem)
-        noop = unlanded_groups(groups, ledger)
+        _held_ids = {e['job_id'] for e in held_conf}
+        noop = [(j, g) for j, g in unlanded_groups(groups, ledger) if j not in _held_ids]   # held != dropped
         if noop:   # QUEUE-DROP-0400: an entry that leaves the queue without a ledger row is logged with why
             notes.append('QUEUE-NOOP (entry closed, nothing to land: files equal to branch, missing, or refused above): ' + ', '.join(j for j, _ in noop)[:400])
             if not dry: log_dropped([e for _, g in noop for e in g.get('entries', [])], 'no-op: every file equal to branch, missing locally, or refused by a gate named in LOG.md')

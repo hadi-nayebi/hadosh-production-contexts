@@ -25,6 +25,7 @@ Defaults resolve against the jobs root (ensure_root): run from plans/ and the pi
 used to seal picked-none on a full queue (queueR112/R138 cwd trap); now main() chdirs
 to the script's jobs root when the cwd-relative defaults are missing, or refuses exit 2.
 """
+import time
 import sys, os, re, json, glob, argparse, shlex, datetime as dt, tempfile, shutil, copy
 import yaml
 
@@ -124,8 +125,11 @@ def _strict_json(path):
 def write(path, fm, body):
     _READ_CACHE.pop(os.path.abspath(path), None)  # wake0353: never serve a pre-write parse
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w") as f:
+    tmp = f"{path}.tmp{os.getpid()}"  # atomic replace: a concurrent reader never sees a half-written instance
+    with open(tmp, "w") as f:
         f.write("---\n" + yaml.safe_dump(fm, sort_keys=False, allow_unicode=True, width=200) + "---\n" + body)
+    os.replace(tmp, path)
+    _READ_CACHE.pop(os.path.abspath(path), None)  # Hadi 03:57: drop again after replace (mtime_ns may tie)
 
 def type_path(tid):
     hits = [h for h in glob.glob(os.path.join(TYPES, "*", tid + ".md"))
@@ -418,7 +422,36 @@ def convention_skill(fm):
     body = "\n".join(ln for ln in text.splitlines() if "[contested" not in ln.lower()).strip() + "\n"
     return (os.path.join("plans/job_types", rel), hashlib.sha256(body.encode()).hexdigest())
 
+CLAIM_LOCK_STALE_S = 120  # Hadi 2026-12-16 03:57: three 3-min lanes may wake together; a lock older than 2 min is a dead claimer
+
+class _ClaimLock:
+    """O_EXCL lock file per instance around claim's read-check-write, so two
+    lanes waking in the same second cannot both claim one instance."""
+    def __init__(self, iid):
+        self.path = inst_path(iid) + ".claimlock"
+    def __enter__(self):
+        for _ in range(2):
+            try:
+                fd = os.open(self.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o644)
+                os.write(fd, f"{os.getpid()} {iso(now())}\n".encode()); os.close(fd); return self
+            except FileExistsError:
+                try: age = time.time() - os.path.getmtime(self.path)
+                except FileNotFoundError: continue
+                if age > CLAIM_LOCK_STALE_S:
+                    try: os.unlink(self.path)
+                    except FileNotFoundError: pass
+                    continue
+                raise SystemExit(f"{os.path.basename(self.path)[:-10]} is being claimed by another lane (lock {int(age)}s old), not CLAIMABLE")
+        raise SystemExit("claim lock could not be taken")
+    def __exit__(self, *a):
+        try: os.unlink(self.path)
+        except FileNotFoundError: pass
+
 def claim(iid, by, skill=None):
+    with _ClaimLock(iid):
+        return _claim_locked(iid, by, skill)
+
+def _claim_locked(iid, by, skill=None):
     p = inst_path(iid); fm, body = read(p)
     if fm.get("lifecycle") != "CLAIMABLE": raise SystemExit(f"{iid} is {fm.get('lifecycle')}, not CLAIMABLE")
     if fm.get("redo_of") and by in (fm.get("not_by") or []): raise SystemExit(f"{iid}: {by} may not redo this (maker/failed worker)")
@@ -700,6 +733,25 @@ def selftest():
     assert read(_cp)[0]["lifecycle"] == "HELD"; ok += 1
     write(_cp, {"instance_id": "CACHE", "lifecycle": "PENDING"}, "# b\n")
     assert read(_cp)[0]["lifecycle"] == "PENDING"; ok += 1
+    # Hadi 03:57 lane race: two concurrent claims on one instance -> exactly one wins
+    import multiprocessing as _mp
+    write(inst_path("RACE"), {"instance_id": "RACE", "type_id": "T", "lifecycle": "CLAIMABLE", "kill_at_minutes": 20}, "# b\n")
+    q = _mp.Queue(); barrier = _mp.Barrier(4)
+    def _racer(who):
+        barrier.wait()
+        try: claim("RACE", who); q.put(("won", who))
+        except SystemExit as e: q.put(("lost", str(e)))
+    ps = [_mp.Process(target=_racer, args=(f"lane{i}",)) for i in range(4)]
+    [p.start() for p in ps]; [p.join() for p in ps]
+    res = [q.get() for _ in ps]; wins = [r for r in res if r[0] == "won"]
+    assert len(wins) == 1, res; assert read(inst_path("RACE"))[0]["claimed_by"] == wins[0][1]; ok += 1
+    assert not os.path.exists(inst_path("RACE") + ".claimlock"); ok += 1          # lock released
+    # stale lock (dead claimer) is broken; fresh lock refuses
+    write(inst_path("STALE"), {"instance_id": "STALE", "type_id": "T", "lifecycle": "CLAIMABLE", "kill_at_minutes": 20}, "# b\n")
+    lk = inst_path("STALE") + ".claimlock"; open(lk, "w").write("dead\n")
+    ok += expect_fail(claim, "STALE", "w1")                                         # fresh foreign lock refuses
+    old = time.time() - CLAIM_LOCK_STALE_S - 5; os.utime(lk, (old, old))
+    claim("STALE", "w1"); assert read(inst_path("STALE"))[0]["lifecycle"] == "CLAIMED"; ok += 1
     shutil.rmtree(d); print(f"selftest PASS {ok}/{ok}")
 
 def quoting_selftest(d, base):

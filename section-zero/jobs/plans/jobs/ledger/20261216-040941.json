@@ -1,0 +1,86 @@
+[
+ {
+  "job_id": "TLDR-0356",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0356 accept landed, F1 F2 routed",
+  "enqueued_at": 1797411710.3564024
+ },
+ {
+  "job_id": "MAIN-0400a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py"
+  ],
+  "deletes": [],
+  "lines_added": 53,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "lane race protections: atomic claim lock (jobs selftest 77/77), sync never unions/reverts a live instance (branchsync 7/7), lane_speed.py (5/5), Timing and concurrency section",
+  "enqueued_at": 1797411742.7322562
+ },
+ {
+  "job_id": "MAIN-0400b",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "jobs.py: claim lock + atomic write merged onto Noema's wake0353 read cache (kept), selftest 80/80, lane_wake 25/25",
+  "enqueued_at": 1797411943.2151754
+ },
+ {
+  "job_id": "TLDR-P0405",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEGMENT-U10-ravi-PROD-submit.md",
+   "hq/lane_tldr/Production/20261216-0405.md",
+   "hq/lane_tldr/Production/20261216-0405.session.log",
+   "job_instances/PDF-SEGMENT-U10-ravi-PROD.md",
+   "job_instances/PDF-SEGMENT-U10-ravi-PROD/segments.json"
+  ],
+  "deletes": [],
+  "lines_added": 304,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0405 PDF-SEGMENT-U10-ravi-PROD submitted",
+  "enqueued_at": 1797412123.2901294
+ },
+ {
+  "job_id": "MAIN-0409a",
+  "author": "ravi",
+  "files": [
+   "context/pusher.py"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "catalog/done: CONFLICT-ALERT-0400 r2: hq/HQ.json conflicts auto-resolve by id-union (remote bytes kept, local-only messages spliced; never json.dump), held entries no longer double-logged as no-op drops; selftest-queue-drop PASS 6/6, branchsync instances 7/7, stamp_loss 12/12",
+  "enqueued_at": 1797412141.4102368
+ }
+]

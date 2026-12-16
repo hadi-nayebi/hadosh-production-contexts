@@ -1,0 +1,33 @@
+session_id: prod-worker-20261216-0405-4d11
+04:06:16 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+04:06:17 step 1 EXIT 0 fresh head fetched (see worker output)
+04:06:17 step 2 RUN read OPS-LANE-TLDR v10 + previous Production 0402 TLDR; check 0402-resp presence
+04:06:17 step 2 EXIT 0 0402 resp missing but only one wake old, claim allowed per do_not_pick_when (>1 wake)
+DECIDE correction step 2: 0402-resp.md exists (ls printed it); previous response present, claim allowed
+04:06:21 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0405 --side ravi --run-kind production --claim
+04:06:30 step 3 EXIT 0 claimed PDF-SEGMENT-U10-ravi-PROD (PDF-SEGMENT@v16); SKIPPED PDF-SEG-CONTEXT-U9S2-ravi-PROD v12 not graduated v10
+04:06:30 step 4 RUN read HISTORY files + instance + unit-10 transcript/compartment + source sha verify
+04:07:16 step 4 EXIT 0 sources hash-match pinned shas; unit-10, 25 beats transcript order B087..B094.1 (B094.3 before B094.2, B088 block after); no existing PROD segments.json; history U7 rejected out-of-order/gaps, U9 CONF passed one-panel-per-picture-change, TestB 0401 U6 accepted unsorted order, _later no findings
+DECIDE boundary S1|S2 after B087.4: tokens named in close-up -> question posed, follow boat home, world changes to the ride
+DECIDE boundary S2|S3 after B091.2: inventions level complete, ness arrows combine -> level turn to ideas, halo 2
+DECIDE boundary S3|S4 after B094.3: ness itself landed as one direction -> silent pull-back, reveal world widens
+DECIDE boundary S4|S5 after B088.1: traveled path named boat direction -> explanation turn, how more than three dimensions are pictured, origin moves
+DECIDE boundary S5|S6 after B088.5: phantom-origin picture counted -> payoff, straight in twelve thousand, token space named, bridge to whole words
+DECIDE panels one per beat: each beat changes the picture (lights, camera in, made-up word, join, tokens, ride, halos, arrows combine, skyscraper ness, pull back, phantom origins, counter, straight highlight, settle); no consolidation, beats in transcript order never sorted by id
+04:07:16 step 5 RUN write segments.json (6 segments, 25 panels) + submit note via python, beats transcribed in transcript order
+04:07:22 step 5 EXIT 0 segments.json + submit note written; flat beat list asserted equal to transcript table order (25 beats)
+04:07:22 step 6 RUN python3 plans/core/jobs/pdf_segment_check.py plans/job_instances/PDF-SEGMENT-U10-ravi-PROD/segments.json --transcript plans/context/units/unit-10/TRANSCRIPT_LOCKED.md --standards plans/context/STANDARDS.draft.json --note plans/hq/inbox_ravi/PDF-SEGMENT-U10-ravi-PROD-submit.md --unit-from plans/context/compartments/unit-10.json
+04:07:27 step 6 EXIT 0 pdf_segment_check PASS
+04:07:27 step 7 RUN bash -c transcript_sha hash+jq check (deliverable 2 verbatim)
+04:07:27 step 7 EXIT 0 transcript_sha hash matches pinned
+04:07:27 step 8 RUN submit-note asset_checks (deliverable 3 verbatim)
+04:08:02 step 8 EXIT 3 first record-eq run REFUSED identical-looking sha; rerun of same check exit 0 OK 2 values equal (worker command transcription suspected)
+04:08:02 step 9 RUN deliverable-3 check extracted verbatim from instance front matter and evaluated
+04:08:07 step 9 EXIT 0 all 3 instance deliverable checks verbatim exit 0
+04:08:07 step 10 RUN python3 plans/core/jobs/jobs.py seal PDF-SEGMENT-U10-ravi-PROD --output plans/job_instances/PDF-SEGMENT-U10-ravi-PROD/segments.json
+04:08:24 step 10 EXIT 0 sealed SUBMITTED own_minutes 1.7
+04:08:24 step 11 RUN write TLDR plans/hq/lane_tldr/Production/20261216-0405.md
+04:08:24 step 11 EXIT 0 TLDR written checks 4/5 (F1 P-id regex)
+04:08:24 step 12 RUN OPS-LANE-TLDR v10 deliverable checks with report_file/lane substituted
+04:08:42 step 12 EXIT 1 OPS deliverable1 exit 1 (P-id regex, F1), deliverable2 exit 0; total checks 4/5
+04:08:42 step 13 RUN python3 plans/context/jobcommit.py TLDR-P0405 "Production 0405 PDF-SEGMENT-U10-ravi-PROD submitted" --files plans/job_instances/PDF-SEGMENT-U10-ravi-PROD.md plans/job_instances/PDF-SEGMENT-U10-ravi-PROD/segments.json plans/hq/inbox_ravi/PDF-SEGMENT-U10-ravi-PROD-submit.md plans/hq/lane_tldr/Production/20261216-0405.md plans/hq/lane_tldr/Production/20261216-0405.session.log --author ravi
