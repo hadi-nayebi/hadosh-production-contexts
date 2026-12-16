@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "TLDR-0717",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0717-resp.md",
+   "hq/lane_tldr/Context/20261216-0717-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0717 accept",
+  "enqueued_at": 1797423698.4568653
+ },
+ {
+  "job_id": "TLDR-B0718",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0718.md",
+   "hq/lane_tldr/TestB/20261216-0718.session.log",
+   "job_instances/PDF-PANEL-IMAGE-U9S2P6-ravi-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U9S2P6-ravi-PROD/P6.png",
+   "job_instances/PDF-PANEL-IMAGE-U9S2P6-ravi-PROD/P6.provenance.txt",
+   "jobs/ctx/TLDR-B0718.md"
+  ],
+  "deletes": [],
+  "lines_added": 145,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0718 PDF-PANEL-IMAGE-U9S2P6 SUBMITTED",
+  "enqueued_at": 1797423720.6100564
+ },
+ {
+  "job_id": "SYNC-MERGE-0722",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ }
+]

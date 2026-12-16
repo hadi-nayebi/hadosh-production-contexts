@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U9S2P6-ravi-PROD
 type_version: 8
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: 'watchdog0658 mint fix landed in this commit: hq_note check path inbox_ravi (U9S2P6 also upstream prompt wording)'
 objective: PANEL-IMAGE production panel P6 image for Unit 9 S2 from DONE PDF-SEG-DRAFT-U9S2-ravi-PROD draft; graduated type, mint-ahead tldr0647 (D24 depth, ravi claimable drained to 1 as lanes claimed
   U8 panels); CLAIMABLE lane pick, not a star round; not shown to Hadi before Unit 6 stamped
@@ -108,10 +108,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: TestB-0718
+claimed_at: '2026-12-16T12:18:53+00:00'
+done_at: '2026-12-16T12:21:10+00:00'
+own_minutes: 2.3
 attempts: 0
 writer: Ravi
 reviewer_writer: Ravi
@@ -136,12 +136,16 @@ history:
   wording invites balloons, upstream prompt fix needed, never quietly re-prompt; hq_note check path plans/hq/ravi vs target inbox_ravi mint mismatch, both notes written'
 - '2026-12-16T12:08:02+00:00 BLOCKED->HELD watchdog0658 mint fix landed in this commit: hq_note check path inbox_ravi (U9S2P6 also upstream prompt wording)'
 - 2026-12-16T12:08:02+00:00 HELD->CLAIMABLE
-kill_at: ''
+- 2026-12-16T12:18:53+00:00 CLAIMABLE->CLAIMED by TestB-0718
+- 2026-12-16T12:21:10+00:00 CLAIMED->RUNNING
+- 2026-12-16T12:21:10+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U9S2P6-ravi-PROD/P6.png
+kill_at: '2026-12-16T12:28:53+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
-skill_sha: 5341d575488ecaed8c0a8ed5b8ef27d9f955ccbcfc62ef93ba7a820155b55409
+skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
 held_since: '2026-12-16T12:08:02+00:00'
 paused_minutes: 0.0
 held_count: 1
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U9S2P6-ravi-PROD/P6.png
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start

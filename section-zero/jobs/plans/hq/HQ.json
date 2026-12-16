@@ -8135,6 +8135,9 @@
 {"id": "ctx-lane-20261216-0708-resp", "lane": "Context", "tldr": "20261216-0708", "decision": "accept", "flow": "none", "findings_routed": "F1 [L:mint]", "resp": "plans/hq/lane_tldr/Context/20261216-0708-resp.md", "at": "2026-12-16 07:11 EST"},
 {"id": "ctx-lane-20261216-0711-resp", "lane": "Context", "tldr": "20261216-0711", "decision": "accept", "flow": "none", "findings_routed": "F1 [L:mint]", "resp": "plans/hq/lane_tldr/Context/20261216-0711-resp.md", "at": "2026-12-16 07:13 EST"},
 {"id": "fwd-lane-20261216-0703-resp", "lane": "Forward", "tldr": "20261216-0703", "decision": "accept", "flow": "none", "findings_routed": "double-claim to leads; claim-commit-before-work gate", "resp": "plans/hq/lane_tldr/Forward/20261216-0703-resp.md", "at": "2026-12-16 07:21 EST"},
+{"id": "liaison-esc-0713-1216", "kind": "liaison-escalation", "to": "HQ (main chat)", "body": "brief hq/team_ravi/liaison-20261216-0715__liaison__0715.md item n-2100..n-2107 age oldest ~30m unanswered by Ravi-main", "at": "2026-12-16 07:15 EST"},
+{"id": "ctx-lane-20261216-0714-resp", "lane": "Context", "tldr": "20261216-0714", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Context/20261216-0714-resp.md", "at": "2026-12-16 07:17 EST"},
+{"id": "ctx-lane-20261216-0717-resp", "lane": "Context", "tldr": "20261216-0717", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Context/20261216-0717-resp.md", "at": "2026-12-16 07:21 EST"}
 {"id": "fwd-lane-20261216-0654-resp", "lane": "Forward", "tldr": "20261216-0654", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Forward/20261216-0654-resp.md", "at": "2026-12-16 07:22 EST"}
 ]
 }
