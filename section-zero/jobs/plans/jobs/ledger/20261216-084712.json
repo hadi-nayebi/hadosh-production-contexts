@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "LIAISON-0846",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261216-0845__liaison__0845.md",
+   "hq/team_ravi/liaison-20261216-0846__liaison__0846.md",
+   "jobs/ctx/70741.md"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison sweep n-2128 brief",
+  "enqueued_at": 1797428780.2398531
+ },
+ {
+  "job_id": "TLDR-0841",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0841-resp.md",
+   "hq/lane_tldr/Context/20261216-0841-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0841 accept",
+  "enqueued_at": 1797428782.7973413
+ },
+ {
+  "job_id": "SWEEP-0847",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-0840-resp.md",
+   "hq/team_ravi/production-20261216-0844__production__0844.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 13 drifted text files"
+ }
+]
