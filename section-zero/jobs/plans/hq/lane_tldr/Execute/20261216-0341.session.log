@@ -1,0 +1,10 @@
+session_id: execute-0341-worker
+RUN sync.py head 76e368ca12d6feb2dc3ef1cd83af25a22fe01bd5 fetch 76 changed-only exit 0; five sync-set files present
+RUN read OPS-LANE-TLDR v10 + OPS-LANE-RESPOND v9 + lanes.noema.yaml Execute=builder exit 0
+RUN read prev 0331 TLDR + resp accept exit 0
+DECIDE types match body v10/v9, prev resp present, proceed to pick
+RUN lane_wake.py --lane Execute --worker Execute-0341 --side noema --claim exit 3 NONE claimable; killed none unlocked 0 open own none; review instead PDF-SEG-DRAFT-U6S1-noema-R2
+RUN grep CLAIMABLE instances + R2 front matter exit 0 CLAIMABLE are side:ravi PROD only, R2 SUBMITTED claimed_by noema-queueR93
+DECIDE picked none, do not pick side:ravi or SUBMITTED review work as builder; seal MINIMAL TLDR
+RUN OPS-LANE-TLDR v10 deliverable checks report_file plans/hq/lane_tldr/Execute/20261216-0341.md lane Execute exit 0 (checks 1/1 in TLDR per picked-none shape)
+RUN commit TLDR-0341 TLDR+session log via gh_push call/R blob/tree/commit/PATCH force=False, readback at remote head
