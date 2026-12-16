@@ -1,0 +1,511 @@
+{
+ "audited": "2026-12-16",
+ "fresh_git": "0764a73fa",
+ "counts": {
+  "IMPLEMENTED": 15,
+  "PARTIAL": 23,
+  "DESCRIBED-ONLY": 12
+ },
+ "rows": [
+  {
+   "id": "R-01",
+   "stage": "MINT",
+   "req": "Mint >=2 rounds ahead per open test type",
+   "hadi": "\"each minted >=2 rounds ahead\u2026 full capacity\" 12-16 12:19",
+   "where": "pipeline.py + sprint cron mints",
+   "prove": "grep MINT_AHEAD core/jobs/pipeline.py; claimable per test lane >0",
+   "status": "PARTIAL",
+   "evidence": "pipeline.py:82 MINT_AHEAD=2 only PRINTS a gap; nothing mints; lanes starved 6x today"
+  },
+  {
+   "id": "R-02",
+   "stage": "MINT",
+   "req": "Up to 3 non-TLDR types in testing; refill a slot the same wake",
+   "hadi": "\"up to three non TLDR jobs\u2026 at full capacity\" 12:19; refill same wake 12:45",
+   "where": "pipeline.py slots + sprint cron",
+   "prove": "pipeline.py TEST SLOTS OPEN line == 0",
+   "status": "PARTIAL",
+   "evidence": "pipeline.py:142 counts open slots; refill is prose in sprint body, no gate"
+  },
+  {
+   "id": "R-03",
+   "stage": "MINT",
+   "req": "One production pool; any fitting lane on either side claims",
+   "hadi": "\"one pool\u2026 whoever is ready picks it up\" 12:47",
+   "where": "lane_wake.py next_for(side=None)",
+   "prove": "lane_wake.py --selftest 39/39",
+   "status": "IMPLEMENTED",
+   "evidence": "lane_wake.py:416 side=None, selftest pool e; first cross-side claim not yet seen"
+  },
+  {
+   "id": "R-04",
+   "stage": "MINT",
+   "req": "Graduation mints ALL production instances for this video",
+   "hadi": "\"if something is graduated\u2026 all its jobs\u2026 must be already defined, minted\" 03:13",
+   "where": "generic graduation->mint gate",
+   "prove": "every graduated type has production minted",
+   "status": "PARTIAL",
+   "evidence": "mint_followons.py covers SEGMENT chain only; no generic gate (SEG-IMAGE gap 08:02)"
+  },
+  {
+   "id": "R-05",
+   "stage": "MINT",
+   "req": "Production minted once, never duplicated",
+   "hadi": "\"minted once\u2026 not duplicated\" 12:29",
+   "where": "mint_followons pool_conflict + coverage.py",
+   "prove": "coverage.json duplicates == 0",
+   "status": "PARTIAL",
+   "evidence": "pool_conflict blocks new; 2 duplicates still DONE (SEGMENT U10, PANEL U6S1P2)"
+  },
+  {
+   "id": "R-06",
+   "stage": "MINT",
+   "req": "Next type ranked by instances its graduation unlocks, upstream first",
+   "hadi": "\"pipeline opens dozens on graduation, upstream layers first\" 04:10",
+   "where": "pipeline.py NEXT-TO-TEST ranking",
+   "prove": "pipeline.json next[].unlocks not null",
+   "status": "DESCRIBED-ONLY",
+   "evidence": "pipeline.py:160 says rank 'set at mint planning'; unlocks never computed"
+  },
+  {
+   "id": "R-07",
+   "stage": "MINT",
+   "req": "Every limit names its source; unsourced limit removed",
+   "hadi": "\"stop creating arbitrary constraints\" 12:19",
+   "where": "gate over cron bodies/picker/engine",
+   "prove": "a planted unsourced cap fails a check",
+   "status": "PARTIAL",
+   "evidence": "dashboard S3 lists limits; nothing refuses an unsourced one"
+  },
+  {
+   "id": "R-08",
+   "stage": "MINT",
+   "req": "New input each round; never same unit twice in a row",
+   "hadi": "\"don't get fixated on any examples\" 12-15 23:28",
+   "where": "mint gate on input",
+   "prove": "consecutive rounds' input_sha differ",
+   "status": "DESCRIBED-ONLY",
+   "evidence": "sprint-body prose only; no mint check found"
+  },
+  {
+   "id": "R-09",
+   "stage": "PICK",
+   "req": "Picker is the only claimer",
+   "hadi": "\"the picker is the instruction hub\" 12-15 23:50",
+   "where": "lane_wake.py + check_types W-LAYER",
+   "prove": "W-LAYER claim warnings",
+   "status": "IMPLEMENTED",
+   "evidence": "lane_wake.py LAYER_CONTRACT + check_types.py:118"
+  },
+  {
+   "id": "R-10",
+   "stage": "PICK",
+   "req": "Picker injects instance, history, layer, overlay, standards, skill",
+   "hadi": "\"injected when they pick a job\" 13:21; D6 23:50",
+   "where": "lane_wake.py INJECTORS",
+   "prove": "grep INJECTORS lane_wake.py",
+   "status": "IMPLEMENTED",
+   "evidence": "lane_wake.py:233 six injectors, INJECTED manifest"
+  },
+  {
+   "id": "R-11",
+   "stage": "PICK",
+   "req": "Skills carry approved GOOD + rejected BAD examples",
+   "hadi": "\"look into what was approved and what are good and bad examples\" 13:21",
+   "where": "skill files + example injector",
+   "prove": "injected text has example paths",
+   "status": "DESCRIBED-ONLY",
+   "evidence": "no example injector; 6 skill files have no example sets (style_library draft running)"
+  },
+  {
+   "id": "R-12",
+   "stage": "PICK",
+   "req": "Workshop vs computer space shown as a pair: shared + different",
+   "hadi": "\"two different categories but they share some similarities\" 13:21",
+   "where": "style library + injector by unit space",
+   "prove": "pair injected for U1-U14 jobs",
+   "status": "DESCRIBED-ONLY",
+   "evidence": "nothing exists in git"
+  },
+  {
+   "id": "R-13",
+   "stage": "PICK",
+   "req": "One-sided bias: skill lines only forbid defects or carry decisions",
+   "hadi": "\"only bias for bad or low quality aspects\" 13:22",
+   "where": "skill lint gate",
+   "prove": "lint refuses copy-this-look line",
+   "status": "PARTIAL",
+   "evidence": "lesson_exit_check gates NEW lines; existing 6 skill files untagged, no lint"
+  },
+  {
+   "id": "R-14",
+   "stage": "PICK",
+   "req": "Video decisions (13 arrows) live in video.json standards, injected",
+   "hadi": "\"a visual choice like 13 arrows\u2026 skills information\" 13:21",
+   "where": "lane_wake inj_standards",
+   "prove": "standards block in INJECTED",
+   "status": "IMPLEMENTED",
+   "evidence": "lane_wake.py:163 inj_standards video+unit+beat"
+  },
+  {
+   "id": "R-15",
+   "stage": "PICK",
+   "req": "Lane cadence derived from measured job minutes",
+   "hadi": "\"pace of TLDR jobs should match the job\" 03:48",
+   "where": "lane cron every: from lane_speed.py",
+   "prove": "every: recomputed each sprint",
+   "status": "PARTIAL",
+   "evidence": "all lanes fixed 3m; lane_speed.py measures, nothing sets cadence"
+  },
+  {
+   "id": "R-16",
+   "stage": "RUN",
+   "req": "Worker only does the job; never reviews or communicates",
+   "hadi": "\"layers respected in template + atomic types\" 12-15 23:57",
+   "where": "TEMPLATE + W-LAYER gate strict",
+   "prove": "check_types W-LAYER == 0",
+   "status": "PARTIAL",
+   "evidence": "W-LAYER ~40 types warn, gate not strict"
+  },
+  {
+   "id": "R-17",
+   "stage": "RUN",
+   "req": "Submit record at <instance_id>.files/submit.md",
+   "hadi": "D7 23:57",
+   "where": "type deliverable paths",
+   "prove": "no type names inbox_ravi submit",
+   "status": "PARTIAL",
+   "evidence": "TEMPLATE.md:85 right; 5 graduated types still lead-inbox path (pusher exempted)"
+  },
+  {
+   "id": "R-18",
+   "stage": "RUN",
+   "req": "Long job not killed by cadence; kill at 2x size bucket",
+   "hadi": "\"a longer job is not killed by cadence\" 03:57",
+   "where": "jobs.py kill_at",
+   "prove": "kill_at = 2x bucket in claim",
+   "status": "PARTIAL",
+   "evidence": "jobs.py stamps kill_at; 2x rule not verified; seal race killed 2 sealed jobs 11:36"
+  },
+  {
+   "id": "R-19",
+   "stage": "TLDR",
+   "req": "Worker drops TLDR with actions + full session log",
+   "hadi": "\"review the full session for the worker\" 12-15 23:00",
+   "where": "OPS-LANE-TLDR checks",
+   "prove": "worker_session bound in TLDR",
+   "status": "PARTIAL",
+   "evidence": "OPS-LANE-TLDR v11; worker_session binding parked r11-1"
+  },
+  {
+   "id": "R-20",
+   "stage": "TLDR",
+   "req": "Leads review the whole session, not only output",
+   "hadi": "\"review the full session\u2026 where it's hiccuping\" 23:00",
+   "where": "sprint cron + ops_checks",
+   "prove": "a star refused without session review record",
+   "status": "PARTIAL",
+   "evidence": "sprint-body prose; ops_checks lane-pair only"
+  },
+  {
+   "id": "R-21",
+   "stage": "REVIEW",
+   "req": "Side-chat agent always answers each TLDR",
+   "hadi": "\"the side chat agent always answers\" 12-15 22:55",
+   "where": "OPS-LANE-RESPOND + missing-response gate",
+   "prove": "every TLDR has a response next wake",
+   "status": "PARTIAL",
+   "evidence": "type exists; 26 missing-response sightings, 12 open, no gate"
+  },
+  {
+   "id": "R-22",
+   "stage": "REVIEW",
+   "req": "PASS exit captures lesson into skill/type/template or lesson:none",
+   "hadi": "\"if a job passes review\u2026 capture the lessons into skill\" 12:40; again 13:24",
+   "where": "OPS-LANE-RESPOND v10 + lesson_exit_check + LANE CRON BODIES",
+   "prove": "lesson: line in every v10 response",
+   "status": "PARTIAL",
+   "evidence": "v10 + check landed 13:31; lane cron bodies still say 'decide accept/blocked/rerun', no lesson step; no live v10 response yet"
+  },
+  {
+   "id": "R-23",
+   "stage": "REVIEW",
+   "req": "FAIL exit: REJECTED + diagnosis; input->remint, type->owner fix list",
+   "hadi": "\"if it fails\u2026 reminted or recreated\" 12:40",
+   "where": "OPS-LANE-RESPOND v10 + jobs.py",
+   "prove": "held -R never claimable",
+   "status": "PARTIAL",
+   "evidence": "v10 written; engine has no hold-on-redo: -R claimable in a race"
+  },
+  {
+   "id": "R-24",
+   "stage": "REVIEW",
+   "req": "Production pass sealed DONE by agent; lead spot-checks a sample",
+   "hadi": "n-2193 on Hadi 12:40",
+   "where": "v10 + spot-check sampler",
+   "prove": "sample log per hour",
+   "status": "PARTIAL",
+   "evidence": "v10 says it; spot-check is prose in prod cron, no sampler"
+  },
+  {
+   "id": "R-25",
+   "stage": "REVIEW",
+   "req": "Repeated lesson with no landed change escalates major",
+   "hadi": "\"every completed run leaves a lesson\" 12:29",
+   "where": "lesson_exit_check + lessons.py",
+   "prove": "ACTION lessons == 0",
+   "status": "PARTIAL",
+   "evidence": "check refuses repeat w/o owner request; 47 ACTION lessons open"
+  },
+  {
+   "id": "R-26",
+   "stage": "CROSS",
+   "req": "Both sides run the same job on the same input",
+   "hadi": "\"both run the same job on the same input\" 12-15 19:49",
+   "where": "star_ledger same-input",
+   "prove": "STAR_LEDGER 'Same input' column",
+   "status": "IMPLEMENTED",
+   "evidence": "star_ledger.json every star 'yes'"
+  },
+  {
+   "id": "R-27",
+   "stage": "CROSS",
+   "req": "Leads cross-review each other's run before a star",
+   "hadi": "\"leads cross-review, both must succeed\" 19:49",
+   "where": "jobs.py review + ledger",
+   "prove": "reviewed_at on both instances",
+   "status": "IMPLEMENTED",
+   "evidence": "jobs.py:743 review stamps reviewed_at"
+  },
+  {
+   "id": "R-28",
+   "stage": "CROSS",
+   "req": "Outputs differ on same input = type ambiguity; no star until adjudicated",
+   "hadi": "\"where outputs differ\u2026 that is the finding\" 12-15 20:05",
+   "where": "star_ledger divergent-pair gate",
+   "prove": "planted divergent pair refused",
+   "status": "DESCRIBED-ONLY",
+   "evidence": "no adjudication gate in star_ledger.py"
+  },
+  {
+   "id": "R-29",
+   "stage": "CROSS",
+   "req": "Agreed star holds respected by the counter",
+   "hadi": "\"take a star and double check\" 01:27",
+   "where": "star_ledger holds file",
+   "prove": "held ASSEMBLE R5 not counted",
+   "status": "DESCRIBED-ONLY",
+   "evidence": "ledger counts ASSEMBLE 5/5 (30 stars, 6 grad) despite hold; fix running"
+  },
+  {
+   "id": "R-30",
+   "stage": "CROSS",
+   "req": "At most one bump between rounds (no star loops)",
+   "hadi": "\"no star loops\" 12-15 21:53",
+   "where": "round_check.py",
+   "prove": "round_check exit 0",
+   "status": "IMPLEMENTED",
+   "evidence": "job_types/_plan_jobs/round_check.py"
+  },
+  {
+   "id": "R-31",
+   "stage": "GRAD",
+   "req": "Graduate = 5 stars + real path through both lane pairs",
+   "hadi": "\"How does this graduate without Noema\u2026 its own pair\" 01:27",
+   "where": "star_ledger lane_pair_run",
+   "prove": "graduated requires lane_pair_run both",
+   "status": "IMPLEMENTED",
+   "evidence": "star_ledger.py:219-222"
+  },
+  {
+   "id": "R-32",
+   "stage": "GRAD",
+   "req": "Skill injected and pinned in graduation round",
+   "hadi": "D18 01:11",
+   "where": "star_ledger skill_sha equal",
+   "prove": "skill_sha non-empty+equal",
+   "status": "IMPLEMENTED",
+   "evidence": "star_ledger.py:222"
+  },
+  {
+   "id": "R-33",
+   "stage": "GRAD",
+   "req": "Explainer after every graduation, Noema opinion first",
+   "hadi": "12-15 explainer ruling",
+   "where": "gate: graduated type has explainer+opinion",
+   "prove": "explainer file per graduated type",
+   "status": "DESCRIBED-ONLY",
+   "evidence": "no gate; SEGMENT/CONTEXT explainers owed, 3 await opinion"
+  },
+  {
+   "id": "R-34",
+   "stage": "LESSON",
+   "req": "Every finding tagged [L:layer]; busiest layer improves next",
+   "hadi": "\"every jigsaw layer improves on its own\" 00:09",
+   "where": "layer_ledger.py + sprint",
+   "prove": "next bump on top layer",
+   "status": "PARTIAL",
+   "evidence": "layer_ledger counts (warn on unknown); nothing routes next bump to top layer"
+  },
+  {
+   "id": "R-35",
+   "stage": "LESSON",
+   "req": "Every completed run leaves a lesson that lands",
+   "hadi": "\"every completed run leaves a lesson\" 12:29",
+   "where": "lessons.py + LESSONS_DONE",
+   "prove": "runs without lesson == 0",
+   "status": "PARTIAL",
+   "evidence": "lessons.py counts; landing is manual LESSONS_DONE.json"
+  },
+  {
+   "id": "R-36",
+   "stage": "LESSON",
+   "req": "A mistake seen twice gets a code gate with planted test",
+   "hadi": "SOUL 12-13 22:57",
+   "where": "lessons.py ACTION -> gate",
+   "prove": "ACTION list empty",
+   "status": "PARTIAL",
+   "evidence": "lessons.py flags ACTION; no enforcement"
+  },
+  {
+   "id": "R-37",
+   "stage": "GAP",
+   "req": "Every 10 graduations: gap review, 0+ new types, queued not worked",
+   "hadi": "\"every 10 graduated jobs\u2026 add one job or zero\" 12:40",
+   "where": "pipeline.py gap gate",
+   "prove": "CATALOG GAP REVIEW DUE prints at 10",
+   "status": "IMPLEMENTED",
+   "evidence": "pipeline.py:146 + selftest"
+  },
+  {
+   "id": "R-38",
+   "stage": "GAP",
+   "req": "New types written + cross-reviewed before testing",
+   "hadi": "12:40",
+   "where": "check_types + review_check",
+   "prove": "ASSIGNMENT row + valid review",
+   "status": "IMPLEMENTED",
+   "evidence": "check_types/review_check"
+  },
+  {
+   "id": "R-39",
+   "stage": "CALIB",
+   "req": "Judges calibrated on Hadi-approved PDFs (expected PASS)",
+   "hadi": "\"consider my approved PDFs as good quality or show me\" 12:53",
+   "where": "calibration rounds + graduation gate",
+   "prove": "CAL rounds DONE before judge star",
+   "status": "PARTIAL",
+   "evidence": "LEGIBILITY v12 anchor mode; CAL1/CAL2 CLAIMABLE; no gate; graduated visual types never calibrated"
+  },
+  {
+   "id": "R-40",
+   "stage": "CALIB",
+   "req": "Judgment types get context-based skills defining good",
+   "hadi": "\"jobs that need skills\u2026 based on context\" 12:53",
+   "where": "_skills for judges",
+   "prove": "skill file per judge type",
+   "status": "DESCRIBED-ONLY",
+   "evidence": "drafts only (LEGIBILITY, FRESH-CHECK), not in _skills"
+  },
+  {
+   "id": "R-41",
+   "stage": "CALIB",
+   "req": "Half-built inputs fed at the stage that consumes them",
+   "hadi": "\"use your half built production system\" 12:53",
+   "where": "mint inputs",
+   "prove": "judge rounds cite stage inputs",
+   "status": "DESCRIBED-ONLY",
+   "evidence": "no mint rule found"
+  },
+  {
+   "id": "R-42",
+   "stage": "TEAM",
+   "req": "Every Hadi message shared with Noema same turn",
+   "hadi": "\"never keep Noema in dark\" 00:21",
+   "where": "share_hadi.py + sprint check",
+   "prove": "share_hadi.py check ids -> 0 unshared",
+   "status": "IMPLEMENTED",
+   "evidence": "share_hadi.py + sprint-body check"
+  },
+  {
+   "id": "R-43",
+   "stage": "TEAM",
+   "req": "Shared mechanism not settled before Noema's view",
+   "hadi": "\"design these things\u2026 both perspectives\" 00:19",
+   "where": "DESIGN_LOG gate",
+   "prove": "SETTLED rows cite n-id",
+   "status": "DESCRIBED-ONLY",
+   "evidence": "prose; D28-D33 OPEN, rows duplicated"
+  },
+  {
+   "id": "R-44",
+   "stage": "TEAM",
+   "req": "Peer audit both ways each run",
+   "hadi": "\"Noema evaluates your supervising\u2026 you do the same\" 12:33",
+   "where": "dashboard cron + Noema job",
+   "prove": "peer_to_noema.md each run; her audit note",
+   "status": "PARTIAL",
+   "evidence": "Ravi side in cron; file skipped 12:42; Noema job not named"
+  },
+  {
+   "id": "R-45",
+   "stage": "TEAM",
+   "req": "One inbox note per wake",
+   "hadi": "12-15 14:39",
+   "where": "new_note.py --wake",
+   "prove": "exit 4 on second",
+   "status": "IMPLEMENTED",
+   "evidence": "hq/new_note.py:7"
+  },
+  {
+   "id": "R-46",
+   "stage": "TEAM",
+   "req": "A warning that repeats is a bug fixed same turn",
+   "hadi": "\"a warning that repeats\" 12:50",
+   "where": "dashboard repeat detector",
+   "prove": "same RED twice -> fail",
+   "status": "DESCRIBED-ONLY",
+   "evidence": "AGENTS prose; no repeat detector"
+  },
+  {
+   "id": "R-47",
+   "stage": "REPORT",
+   "req": "Charts not text: time series, ahead, compositions",
+   "hadi": "\"I want line charts\u2026 not a wall of text\" 13:17",
+   "where": "draw.py budget + all report bodies",
+   "prove": "draw.py budget_check exit 3 >40",
+   "status": "PARTIAL",
+   "evidence": "dashboard gated (20 words); sprint/liaison/manifesto still text"
+  },
+  {
+   "id": "R-48",
+   "stage": "REPORT",
+   "req": "Fresh voice note on every reply",
+   "hadi": "\"never without audio\" 12-09",
+   "where": "voice_once.py + cron bodies",
+   "prove": "voice_once exit 0",
+   "status": "IMPLEMENTED",
+   "evidence": "tools/voice_once.py; tts in cron bodies"
+  },
+  {
+   "id": "R-49",
+   "stage": "REPORT",
+   "req": "Dashboard every 30 min, <=1800x3360",
+   "hadi": "12-15 13:10 / 18:53",
+   "where": "dashboard cron + draw.py",
+   "prove": "canvas check",
+   "status": "IMPLEMENTED",
+   "evidence": "sz-dashboard-30min cron, draw.py size assert"
+  },
+  {
+   "id": "R-50",
+   "stage": "REPORT",
+   "req": "Unit 6 stamped before any Unit 7+ PDF shown",
+   "hadi": "\"approved in story order\" 12-14 14:15",
+   "where": "report gate",
+   "prove": "no U7+ image in Hadi report before U6 stamp",
+   "status": "DESCRIBED-ONLY",
+   "evidence": "no gate found"
+  }
+ ]
+}

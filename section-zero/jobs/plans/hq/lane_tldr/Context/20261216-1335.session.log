@@ -1,0 +1,21 @@
+session_id: 7c71f007-51cf-4ca0-8403-b71364241b44
+13:36:05 step 1 RUN cd ~/workspace/section-zero/polish && pwd && ls plans/job_types/ops/OPS-LANE-TLDR.md && date && ls -t plans/hq/lane_tldr/Context/
+13:36:05 step 1 EXIT 0 polish tree present; previous 1329 TLDR, no 1329 resp yet (one wake), 1326 resp present
+13:36:13 step 2 RUN read plans/job_types/ops/OPS-LANE-TLDR.md (v11), 20261216-1329.md, 20261216-1329.session.log; cat plans/AGENTS.md plans/job_types/AGENTS.md; uuid4
+13:36:13 step 2 EXIT 0 OPS-LANE-TLDR v11 read; worker session id generated; stamp 20261216-1335 free
+13:36:24 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log --oneline -3 FETCH_HEAD
+13:36:26 step 3 EXIT 0 fresh muse/sz-jobs fetched, head above
+13:36:29 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1335 --side ravi --claim
+13:37:00 step 4 EXIT 4 lane_wake NONE claimable; SKIPPED PDF-ASSEMBLE-U13-noema-R6 and ASSET-PLAN-U5-noema-R4 side noema, PDF-LEGIBILITY-U1-ravi-CAL1 and PDF-LEGIBILITY-U4-ravi-CAL2 standards unreadable video.json missing; review-instead list printed
+13:37:00 DECIDE picked none exit 4; write MINIMAL TLDR none/none stamps, route legibility standards fault to agent, claim nothing by hand
+13:37:00 step 5 RUN grep -l picked-none Context TLDRs tail-3 cat (shape check)
+13:37:00 step 5 EXIT 0 picked-none TLDR shape confirmed from 1323/1326
+13:37:00 step 6 RUN write TLDR plans/hq/lane_tldr/Context/20261216-1335.md
+13:37:00 step 6 EXIT 0 TLDR written
+13:37:03 step 7 RUN OPS-LANE-TLDR v11 deliverable checks 1-2 report_file=plans/hq/lane_tldr/Context/20261216-1335.md lane=Context (yaml front-matter parse)
+13:37:03 step 7 EXIT 0 TLDR deliverable checks run, exits printed above
+13:37:09 step 7 EXIT 1 yaml parse failed: split on --- broke inside check string; retry line-delimited front matter
+13:37:09 step 8 RUN OPS-LANE-TLDR v11 deliverable checks 1-2 retry line-delimited front matter
+13:37:09 step 8 EXIT 0 TLDR deliverable checks run, exits printed above
+13:37:14 step 9 RUN python3 plans/context/jobcommit.py TLDR-1335 "Context1335 picked none exit4 legibility standards unreadable" --files plans/hq/lane_tldr/Context/20261216-1335.md plans/hq/lane_tldr/Context/20261216-1335.session.log --author ravi
+13:37:14 step 9 EXIT 0 jobcommit queued TLDR-1335 (see output above)

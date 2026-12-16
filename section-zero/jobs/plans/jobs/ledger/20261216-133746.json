@@ -1,0 +1,70 @@
+[
+ {
+  "job_id": "TLDR-1329",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1329-resp.md",
+   "hq/lane_tldr/Context/20261216-1329-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1329",
+  "enqueued_at": 1797446196.191628
+ },
+ {
+  "job_id": "TLDR-P1335",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1335.md",
+   "hq/lane_tldr/Production/20261216-1335.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1335 picked none exit 4",
+  "enqueued_at": 1797446219.2064676
+ },
+ {
+  "job_id": "TLDR-1335",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1335.md",
+   "hq/lane_tldr/Context/20261216-1335.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context1335 picked none exit4 legibility standards unreadable",
+  "enqueued_at": 1797446234.5981648
+ },
+ {
+  "job_id": "SWEEP-1337",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1332-resp.md",
+   "hq/team_ravi/production-20261216-1335__production__1335.md",
+   "plan/spec_gaps.json"
+  ],
+  "deletes": [],
+  "lines_added": 536,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
