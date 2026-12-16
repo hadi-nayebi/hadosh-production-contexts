@@ -1,0 +1,136 @@
+[
+ {
+  "job_id": "TLDR-P1226",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1226.md",
+   "hq/lane_tldr/Production/20261216-1226.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1226 TLDR picked none",
+  "enqueued_at": 1797442053.5355642
+ },
+ {
+  "job_id": "TLDR-1226",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1226.md",
+   "hq/lane_tldr/Context/20261216-1226.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1226 picked none",
+  "enqueued_at": 1797442057.6547132
+ },
+ {
+  "job_id": "TLDR-B1225",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-LEGIBILITY-U9-ravi-R2-submit.md",
+   "hq/lane_tldr/TestB/20261216-1225.md",
+   "hq/lane_tldr/TestB/20261216-1225.session.log",
+   "job_instances/PDF-LEGIBILITY-U9-ravi-R2/checklist.json",
+   "job_instances/PDF-LEGIBILITY-U9-ravi-R2/render-1.png",
+   "jobs/ctx/TLDR-B1225.md"
+  ],
+  "deletes": [],
+  "lines_added": 141,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "PDF-LEGIBILITY-U9-ravi-R2 submitted TestB 1225",
+  "enqueued_at": 1797442085.497298
+ },
+ {
+  "job_id": "ESC-ALARM-N-2051-QUEUER170B",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/70788.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-16 12:58 EST (62028)",
+  "enqueued_at": 1797442103.149444
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0843-1216",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/70835.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-16 12:58 EST (62028)",
+  "enqueued_at": 1797442104.718084
+ },
+ {
+  "job_id": "ESC-ALARM-MANIFESTO-20261216-1003",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/70882.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-16 12:58 EST (62028)",
+  "enqueued_at": 1797442106.2393816
+ },
+ {
+  "job_id": "SYNC-MERGE-1229",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/70935.md",
+   "jobs/ctx/70988.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1229",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261216-1225__testb__1225.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 21 drifted text files"
+ }
+]

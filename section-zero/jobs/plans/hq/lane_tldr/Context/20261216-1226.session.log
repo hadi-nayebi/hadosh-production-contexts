@@ -1,0 +1,11 @@
+session_id: 428a8ff4-283a-401e-a418-cdc3bf4a1258
+12:26:30 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log --oneline -3 FETCH_HEAD
+12:26:53 step 1 EXIT 0 fresh head 0b85162ac
+12:26:53 step 2 RUN ls plans/hq/lane_tldr/Context/20261216-1223* && cat plans/job_types/ops/OPS-LANE-TLDR.md (v11 read)
+12:26:53 step 2 EXIT 0 prev TLDR 1223 has resp, type v11 read
+12:26:53 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1226 --side ravi --claim
+12:27:08 step 3 EXIT 3 NONE claimable, review-instead PDF-ASSEMBLE-U8-ravi-R5 not claimable by picker
+12:27:08 DECIDE picked none per picker exit 3, do not hand-pick review instance
+12:27:24 step 4 RUN deliverable-1 check from OPS-LANE-TLDR@v11 against 20261216-1226.md
+12:27:37 step 4 EXIT 0 deliverable-1 exit 0 (first extraction regex failed, line-based retry passed)
+12:27:37 step 5 RUN python3 plans/context/jobcommit.py TLDR-1226 "Context 1226 picked none" --files plans/hq/lane_tldr/Context/20261216-1226.md plans/hq/lane_tldr/Context/20261216-1226.session.log --author ravi
