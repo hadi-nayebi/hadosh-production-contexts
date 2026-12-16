@@ -521,6 +521,36 @@ def render(L):
     return '\n'.join(o) + '\n'
 
 
+def canon_pin(pin, data):
+    """watchdog1203 (r-1051/n-2182): a 64-hex sha256 source pin naming the
+    same bytes as the 40-hex git-blob pin canonicalises to the blob form,
+    verified against the actual bytes — never by string shape alone. A
+    pin matching neither form of the current bytes stays raw (the file
+    moved since mint; same-input then rightly fails)."""
+    import hashlib
+    pin = str(pin or '')
+    if data is not None and len(pin) == 64 and hashlib.sha256(data).hexdigest() == pin:
+        return hashlib.sha1(b'blob %d\\0' % len(data) + data).hexdigest()
+    return pin
+
+
+def canonicalise_inputs(attempts, fetch):
+    cache = {}
+    for a in attempts:
+        out = []
+        for path, pin in a['input']:
+            if len(str(pin)) == 64:
+                if path not in cache:
+                    try:
+                        cache[path] = fetch(path)
+                    except Exception:
+                        cache[path] = None
+                pin = canon_pin(pin, cache[path])
+            out.append((path, pin))
+        a['input'] = tuple(sorted(out))
+    return attempts
+
+
 # ---------------------------------------------------------------- io
 def load_git(repo, ref):
     names = git(repo, 'ls-tree', '--name-only', ref, f'{PREFIX}job_instances/').split()
@@ -533,6 +563,12 @@ def load_git(repo, ref):
         a = parse_attempt(fm)
         if a['type'] in types and a['side']:
             by.setdefault(a['type'], []).append(a)
+    def _fetch(path):
+        r = subprocess.run(['git', '-C', repo, 'show', f'{ref}:section-zero/jobs/{path}'],
+                           capture_output=True)
+        return r.stdout if r.returncode == 0 else None
+    for atts in by.values():
+        canonicalise_inputs(atts, _fetch)
     vers, revs = {}, {}
     for _, typ, grp in JOBS:
         vers[typ] = version_history(repo, ref, typ, grp)
@@ -704,6 +740,28 @@ def selftest():
         out = git(td, 'show', 'HEAD:bin.dat')
     check('binary blob git show decodes, no crash',
           'run_evidence: none' in out, True)
+    # watchdog1203 (r-1051): killed-then-resealed is NOT excluded — a DONE
+    # attempt whose history passed through KILLED pairs and stars on the
+    # same input (ASSEMBLE R3 failed on differing source shas, not the kill)
+    _kr = parse_attempt({'instance_id': 'T-U14-noema-R3', 'type_id': 'T', 'type_version': 10,
+        'lifecycle': 'DONE', 'done_at': '2026-12-16T16:53:27+00:00', 'own_minutes': 0.8,
+        'source': [{'path': 'in', 'sha': 'x'}], 'review': {'by': 'ravi-main', 'verdict': 'yes', 'at': '2026-12-16T16:55:50+00:00'},
+        'history': ['2026-12-16T16:36:00+00:00 CLAIMED->KILLED kill-scan',
+                    '2026-12-16T16:40:00+00:00 KILLED->CLAIMABLE reactivated',
+                    '2026-12-16T16:53:27+00:00 CLAIMED->SUBMITTED sealed']})
+    r = rounds_for([A('T-U14-ravi-R3', '10', 'x', '2026-12-16T16:05:41Z', 'noema'), _kr])
+    check('killed-then-resealed DONE same input -> star (watchdog1203)', [x['result'] for x in r], ['star'])
+    import hashlib as _hc
+    _data = b'{"segments": []}'
+    _sha256 = _hc.sha256(_data).hexdigest()
+    _blob = _hc.sha1(b'blob %d\\0' % len(_data) + _data).hexdigest()
+    check('sha256 pin of same bytes canonicalises to blob (watchdog1203)', canon_pin(_sha256, _data), _blob)
+    check('sha256 pin of other bytes stays raw (watchdog1203)', canon_pin(_sha256, b'other'), _sha256)
+    _a1 = A('T-U14-ravi-R3', '10', _sha256, '2026-12-16T16:05:41Z', 'noema')
+    _a2 = A('T-U14-noema-R3', '10', _blob, '2026-12-16T16:53:27Z', 'ravi')
+    canonicalise_inputs([_a1, _a2], lambda path: _data)
+    r = rounds_for([_a1, _a2])
+    check('R3 pin-form pair stars after canonicalisation (watchdog1203)', [x['result'] for x in r], ['star'])
     fm = front_matter("---\ninstance_id: X-ravi\ntype_id: T\nhistory:\n- '2026-12-16T01:33:00+00:00 cross-review by Noema PASS: ok'\n---\n")
     check('history-only cross-review parsed', review_ok(parse_attempt(fm)), True)
     print('\n'.join(cases))

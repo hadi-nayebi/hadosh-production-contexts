@@ -347,6 +347,18 @@ def mint(tid, fill):
                     if v == _hl253.sha1(data).hexdigest():
                         blob = _hl253.sha1(b"blob %d\0" % len(data) + data).hexdigest()
                         raise SystemExit(f"mint {tid}: {k}={v} is plain sha1 of {sib} — checks compare git blob form {blob}; refill with the blob sha (queueR253)")
+    # watchdog1203 pin-form gate (n-2182, third surface SEG-IMAGE U13
+    # BLOCKED x4): a 64-hex sha256 in a source pin or a *_sha fill can
+    # never match the git-blob form checks/ledger compare against.
+    # Refuse at mint naming the conversion; *_sha256 fields are exempt
+    # (score_source_sha256 is sha256 by design).
+    for s in fill.get("source") or []:
+        if isinstance(s, dict) and re.fullmatch(r"[0-9a-f]{64}", str(s.get("sha") or "")):
+            raise SystemExit(f"mint {tid}: source {s.get('path')} sha is 64-hex sha256 form — source pins are git blob sha1 (40 hex, queueR229); convert with git hash-object (watchdog1203)")
+    for src in (fill, fill.get("resolve") or {}):
+        for k, v in src.items():
+            if k.endswith("_sha") and isinstance(v, str) and re.fullmatch(r"[0-9a-f]{64}", v):
+                raise SystemExit(f"mint {tid}: {k} is 64-hex sha256 form — *_sha fills compare git blob sha1 (40 hex); convert with git hash-object, or name it {k}256 if sha256 is meant (watchdog1203)")
     # r12-1 (PDF-ASSEMBLE v11): score pin was lead procedure only — a mint
     # could carry an empty/mismatched pin, or the second round side could
     # pin a fresh ambient pdfscore and self-bind, returning R1-R3 page-1
@@ -374,6 +386,33 @@ def mint(tid, fill):
                 _om = re.search(r"-R(\d+)$", str(_fm.get("instance_id") or ""))
                 if _om and _om.group(1) == _rm.group(1) and _fm.get("score_source_sha256") and _fm["score_source_sha256"] != str(_ss).strip():
                     raise SystemExit(f"mint {tid}: score pin differs from same-round {_fm['instance_id']} pin — both sides copy the round pin exactly, never re-run pdfscore (r12-1)")
+    # watchdog1203 (r-1051/n-2182): ASSEMBLE R3 earned no star not because
+    # the noema side was killed-then-resealed, but because the two sides
+    # pinned the SAME source bytes in different hash forms — ravi 64-hex
+    # sha256, noema 40-hex git blob, all 6 sources verified both ways
+    # against the tree. Canonical source pin is the git blob (queueR229).
+    # Same-round test mints (…-(ravi|noema)-R<n>, same type + unit) must
+    # carry the identical (path, sha) source set as the side already
+    # minted, or the round reads failed before it runs.
+    _iid2 = str(fill.get("instance_id") or "")
+    _rm2 = re.search(r"-(ravi|noema)-R(\d+)$", _iid2)
+    if _rm2 and os.path.isdir(INST):
+        def _srckey(srcs):
+            return sorted((str(x.get("path")), str(x.get("sha") or "")) for x in (srcs or []) if isinstance(x, dict))
+        _mine, _unit = _srckey(fill.get("source")), fill.get("unit_num")
+        if _unit is None: _unit = (fill.get("scope") or {}).get("unit")
+        for _p, _fm, _b in all_inst():
+            if _fm.get("instance_id") == _iid2 or _fm.get("type_id") != tid: continue
+            _om2 = re.search(r"-(ravi|noema)-R(\d+)$", str(_fm.get("instance_id") or ""))
+            if not _om2 or _om2.group(2) != _rm2.group(2) or _om2.group(1) == _rm2.group(1): continue
+            _ounit = _fm.get("unit_num")
+            if _ounit is None: _ounit = (_fm.get("scope") or {}).get("unit")
+            if _unit is not None and _ounit is not None and _ounit != _unit: continue
+            _theirs = _srckey(_fm.get("source"))
+            if _theirs and _mine != _theirs:
+                _diff = sorted({a for a, _ in _mine} ^ {a for a, _ in _theirs} |
+                               {a for a, b in _mine if (a, b) not in _theirs})
+                raise SystemExit(f"mint {tid}: source differs from same-round {_fm['instance_id']} at {_diff} — both sides copy the round source list exactly, never re-pin fresh shas (watchdog1203, ASSEMBLE R3)")
     if tfm.get("subgroup", "").startswith("containers") is False and tfm.get("kind") == "atomic" and not (fill.get("target_paths") or fill.get("may_create_paths")) and any(f.endswith(".json") for f in fill["target_files"]):
         raise SystemExit(f"mint {tid}: JSON target without target_paths/may_create_paths")
     fm = dict(tfm)
@@ -792,6 +831,11 @@ def selftest():
     _ambj = '{"unit": 10, "score": 99.0}'
     ok += expect_fail(mint, "T-DECL", dict(_pinbase, instance_id="PINOK-noema-R4", score_source_json=_ambj, score_source_sha256=_hpin2.sha256(_ambj.encode()).hexdigest()))  # r12-1 same-round ambient pin refused
     assert mint("T-DECL", dict(_pinbase, instance_id="PINOK-noema-R5", score_source_json=_ambj, score_source_sha256=_hpin2.sha256(_ambj.encode()).hexdigest())) == "PINOK-noema-R5"; ok += 1  # new round may re-pin
+    ok += expect_fail(mint, "T-DECL", dict(_pinbase, instance_id="PINOK-noema-R4", source=[{"path": "src/t.md", "sha": "xyz"}], score_source_json=_pinj, score_source_sha256=_pins))  # watchdog1203 same-round differing source sha refused (R3 shape)
+    ok += expect_fail(mint, "T-DECL", dict(_pinbase, instance_id="PINOK-noema-R4", source=[{"path": "src/other.md", "sha": "abc"}], score_source_json=_pinj, score_source_sha256=_pins))  # watchdog1203 same-round differing source path refused
+    assert mint("T-DECL", dict(_pinbase, instance_id="PINOK-noema-R4", score_source_json=_pinj, score_source_sha256=_pins)) == "PINOK-noema-R4"; ok += 1  # watchdog1203 exact source+pin copy mints
+    ok += expect_fail(mint, "T-FILL", {"instance_id": "SRC64", "objective": "x", "source": [{"path": "src/t.md", "sha": "a" * 64}], "target_files": ["u.md"]})  # watchdog1203 sha256-form source pin refused
+    ok += expect_fail(mint, "T-FILL", {"instance_id": "TSHA64", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "transcript_sha": "b" * 64})  # watchdog1203 sha256-form *_sha refused (SEG-IMAGE U13 shape)
     a = mint("T-FILL", {"instance_id": "A", "objective": "fill", "source": [{"path": os.path.join(d, "src", "t.md")}],
                         "target_files": ["u.json"], "target_paths": ["/beats/*/text"], "scope": {"unit": "u1", "beat": "B1"}})
     b = mint("T-FILL", {"instance_id": "B", "objective": "fill", "source": [{"path": os.path.join(d, "src", "t.md")}],
