@@ -1,0 +1,37 @@
+[
+ {
+  "job_id": "TLDR-0547a",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/OPS-LANE-TLDR.fix.v10.lock",
+   "job_types/_writer/specs_ravi_ops-lane-tldr_tldr0547_fix_v11.json",
+   "job_types/ops/OPS-LANE-TLDR.md",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 104,
+  "lines_removed": 17,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "OPS-LANE-TLDR v11: commit regex allows TLDR-B/TLDR-P lane id families (Production 0545 F1 repeat); plants TLDR-P pass, TLDR-X refuse; check_types 0 defects",
+  "enqueued_at": 1797418228.828035
+ },
+ {
+  "job_id": "SWEEP-0551",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-0545-resp.md",
+   "hq/team_ravi/production-20261216-0549__production__0549.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
