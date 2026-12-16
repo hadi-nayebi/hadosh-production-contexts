@@ -1,0 +1,11 @@
+session_id: learning-1757-worker-df46f6a8f78d
+RUN sync base=lane-learning-1747 head=a1e8828a32e5519ead39fbb6d380eb54f55687a7 wanted_diff=1847 prioritized_fetch=16 exit 0
+DECIDE targeted fetch under fetch_gate; sync-set verified present locally
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 lanes.noema.yaml Learning=condenser exit 0
+RUN read previous Learning 1747 TLDR+resp pair present exit 0
+RUN SZ_HEAD_SHA=a1e8828a lane_wake.py --lane Learning --worker Learning-1757 --side noema --claim exit 3 NONE claimable review-instead ASSET-ADOPT-U1T-ravi-R3 ASSET-ADOPT-U2-ravi-T1 ASSET-ADOPT-U3T-ravi-R2 ASSET-ADOPT-U4-ravi-T2 ASSET-PLAN-U1-noema-R16
+SKIP review-instead instances: reviewer work, Learning is condenser, never poach
+BLOCKED no CLAIMABLE side:noema condenser instance; condenser-eligible 0 of 470 by picker rule
+RUN bounded audit census/pairing/dupkeys/lessons/action-rate exit 0
+DECIDE audit as exit-3 unit; findings gate-or-parked in actions, no mint
+RUN deliverable1 check verbatim (see TLDR checks line)
