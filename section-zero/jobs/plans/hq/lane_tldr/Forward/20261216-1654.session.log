@@ -1,0 +1,13 @@
+session_id: fwd1654-18351aa1ea2a1042
+RUN sync.py head 8c062d72e5a7fd5c2c00181fff803c0b4fa0ea80 fetch 12 exit 0; five sync-set files present; 1642-resp landed, 1648-resp missing first wake
+DECIDE types OPS-LANE-TLDR v11 / OPS-LANE-RESPOND v12 fresh supersede body v10/v9; Forward builder max_claimed 1; picker may run
+RUN lane_wake.py --lane Forward --worker Forward-1654 --side noema --claim exit 6 CLAIM-COMMIT STALE ASSET-PLAN-U2-noema-R6 not burned
+BLOCKED stale context/jobcommit.py hardcoded polish/plans no plans_root; sync extra set missing jobcommit.py+gitq.py
+RUN fetch context/jobcommit.py+context/gitq.py at head blob shas exit 0; plans_root at jobcommit.py:51 verified
+RUN lane_wake.py rerun exit 0 CLAIMED ASSET-PLAN-U2-noema-R6 kill_at 2026-12-16T22:38:00+00:00 claim-commit queued CLAIM-Forward-1654
+DECIDE HISTORY read; R21 asset_plan not read (test independence); quadrant cite convention p2-p6, p1 score-page, p7-p16 appendix
+RUN fetch transcript+PDF at pinned blob shas exit 0; sha256 prefixes bind b07e4a918420ea08/71f409d05aaaa245/eb9689f4e89f0b8b
+RUN render PDF 16 pages, walked 64 panels; make_plan.py rows 65 walked 64 empty 44 exit 0
+RUN claimed_head inserted beside claimed_by; plan_check verbatim exit 3 claimed_head git step only (no clone); note check exit 0
+RUN jobs.py seal ASSET-PLAN-U2-noema-R6 exit 0 SUBMITTED own 5.6 min
+DECIDE checks 2/2 counts note+TLDR exit 0; plan_check exit 3 disclosed in findings per skill floor

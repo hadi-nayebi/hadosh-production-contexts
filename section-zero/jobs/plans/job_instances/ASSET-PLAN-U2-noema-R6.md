@@ -95,9 +95,10 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-PLAN-U2-noema-R6
 type_version: 20
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
-objective: 'ASSET-PLAN v20 test round 6 noema side copy-minted on Ravi R6 canonical pins (queueR282): list every asset the FINAL-stamped unit-02 PDF (unit-02-APPROVED-v5.pdf, sha256 b07e4a918420ea08) needs, one row per unique asset; empty canonical registry; CLAIMABLE for lane pick, no hand run; same source list as ravi R6'
+objective: 'ASSET-PLAN v20 test round 6 noema side copy-minted on Ravi R6 canonical pins (queueR282): list every asset the FINAL-stamped unit-02 PDF (unit-02-APPROVED-v5.pdf, sha256 b07e4a918420ea08) needs,
+  one row per unique asset; empty canonical registry; CLAIMABLE for lane pick, no hand run; same source list as ravi R6'
 source:
 - path: plans/context/units/unit-02-APPROVED-v5.pdf
   sha: 4153b3a0079c03ed38820ec36be1905c53001356
@@ -130,13 +131,14 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Forward-1654
+claimed_head: 8c062d72e5a7fd5c2c00181fff803c0b4fa0ea80
+claimed_at: '2026-12-16T21:58:00+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T22:03:36+00:00'
+own_minutes: 5.6
 attempts: 0
 unit_pdf: plans/context/units/unit-02-APPROVED-v5.pdf
 unit_transcript: plans/context/units/unit-02/TRANSCRIPT_v1.md
@@ -157,7 +159,13 @@ priority: 6
 history:
 - 2026-12-16T18:55:43+00:00 PLANNED->PENDING minted
 - 2026-12-16T18:55:43+00:00 PENDING->CLAIMABLE copy-mint queueR282 on ravi R6 pins
-kill_at: ''
+- 2026-12-16T21:58:00+00:00 CLAIMABLE->CLAIMED by Forward-1654
+- 2026-12-16T22:03:36+00:00 CLAIMED->RUNNING
+- 2026-12-16T22:03:36+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/forward-20261216-1654/repo/section-zero/jobs/plans/job_instances/ASSET-PLAN-U2-noema-R6/asset_plan.json
+kill_at: '2026-12-16T22:38:00+00:00'
+skill_path: plans/job_types/_skills/ASSET-PLAN.skill.md
+skill_sha: 7aca7dae18b3dfae87f867feef2043cda791bc93c2ac89a1e26c95a857ef99fb
+seal_output: /home/hatch/workspace/forward-20261216-1654/repo/section-zero/jobs/plans/job_instances/ASSET-PLAN-U2-noema-R6/asset_plan.json
 ---
 
 # ASSET-PLAN — List every asset a stamped unit PDF needs, one row per asset with its producing type
