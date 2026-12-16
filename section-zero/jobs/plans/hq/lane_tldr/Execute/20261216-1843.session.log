@@ -1,0 +1,8 @@
+session_id: exec1843-58ac6bf2bb8e
+RUN sync.py head fd917886061b5c4d49d6b2fdbbc638a3755a4e17 fetch 71 changed-files-only exit 0
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 lanes.noema.yaml Execute=builder exit 0
+RUN read previous Execute 1837 TLDR resp missing one wake, 1836-resp accept exit 0
+DECIDE previous resp missing one wake not more than one, picking allowed; 1837 resp still owed by agent
+RUN lane_wake.py --lane Execute --worker Execute-1843 --side noema --claim exit 3 NONE claimable running own none blocked own none
+RUN census job_instances CLAIMABLE 2 both side:ravi exit 0
+SKIP minting (leads mint, lanes pick) and side:ravi instances
