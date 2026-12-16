@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "TLDR-B0929",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0929.md",
+   "hq/lane_tldr/TestB/20261216-0929.session.log",
+   "job_instances/PDF-PANEL-IMAGE-U10S4P17-ravi-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U10S4P17-ravi-PROD/P17.png",
+   "job_instances/PDF-PANEL-IMAGE-U10S4P17-ravi-PROD/P17.provenance.txt",
+   "jobs/ctx/TLDR-B0929.md"
+  ],
+  "deletes": [],
+  "lines_added": 87,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0929 PDF-PANEL-IMAGE-U10S4P17-ravi-PROD submitted",
+  "enqueued_at": 1797431668.8459864
+ },
+ {
+  "job_id": "TLDR-0929",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0929-resp.md",
+   "hq/lane_tldr/Context/20261216-0929-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0929 accept",
+  "enqueued_at": 1797431734.3246782
+ },
+ {
+  "job_id": "SWEEP-0936",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261216-0933__testb__0933.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 13 drifted text files"
+ }
+]

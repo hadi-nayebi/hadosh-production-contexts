@@ -1,0 +1,30 @@
+session_id: testb-worker-20261216093008-125074-28335
+09:30:09 step 0 RUN mkdir lane dir; create session log
+09:30:09 step 0 EXIT 0 log plans/hq/lane_tldr/TestB/20261216-0929.session.log sid testb-worker-20261216093008-125074-28335
+09:30:22 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md; git fetch repo
+09:30:34 step 1 EXIT 0 OPS-LANE-TLDR v11 read; fetch 3d3a3abf4
+09:30:34 step 2 RUN ls -t plans/hq/lane_tldr/TestB | head -20
+09:30:47 step 2 EXIT 0 prev 0925 no resp yet, 0923 resp present - one wake only, proceed
+09:30:47 DECIDE claim despite 0925 unanswered: rule bars >1 wake
+09:30:47 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0929 --side ravi --claim
+09:31:11 step 3 EXIT 0 CLAIMED PDF-PANEL-IMAGE-U10S4P17-ravi-PROD
+09:31:11 step 4 RUN read history files + instance + brief/prompt
+09:31:23 step 4 EXIT 0 history+brief read; single full-frame winding glowing steps behind tiny boat, no collage/text
+09:31:23 step 5 RUN media.image_gen verbatim P17.prompt.txt 1920x1080
+09:31:59 step 5 EXIT 0 generated webp 1920x1080 d86fffb7
+09:31:59 step 6 RUN convert webp to P17.png via PIL; dims/content checks
+09:32:21 step 6 EXIT 0 viewed P17.png single full-frame dark void tiny boat centre long winding glowing step markers whole route visible no text/balloons/collage/seam
+09:32:21 step 7 RUN cat P16 provenance+submit; jobs.py --help seal
+09:32:36 step 7 EXIT 0 provenance/submit format from P16
+09:32:36 step 8 RUN write provenance+submit; run 3 deliverable checks; jobs.py seal --help
+09:32:52 step 8 EXIT 0 provenance+submit written prompt_sha 01ffd8d6 image_sha dc54f8f4; jobs check needs --changed
+09:32:52 step 9 RUN grep seal in 0845 session log; run 3 deliverable checks verbatim
+09:33:08 step 9 EXIT 0 deliverable checks 3/3 exit 0
+09:33:08 step 10 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U10S4P17-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U10S4P17-ravi-PROD/P17.png
+09:33:46 step 10 EXIT 0 seal SUBMITTED own 2.2
+09:33:46 step 11 RUN write TLDR 20261216-0929.md; run OPS-LANE-TLDR v11 deliverable checks
+09:33:46 step 12 RUN jobcommit TLDR-B0929 with instance+png+provenance+submit+TLDR+session log
+09:33:54 UNCLEAR step 11 yaml split on --- inside check string; using engine parser instead
+09:34:12 step 11 RUN OPS checks via jobs.read parser
+09:34:27 step 11 EXIT 0 OPS-LANE-TLDR checks 2/2 exit 0; total 5/5
+09:34:35 step 12 EXIT 0 QUEUED TLDR-B0929 depth 3
