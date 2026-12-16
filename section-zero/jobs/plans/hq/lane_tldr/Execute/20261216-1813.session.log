@@ -1,0 +1,13 @@
+session_id: exec1813-5635e2212619
+RUN sync.py exit 0 head 45bea6f24614e537476e859d34828cf7ad8e739c copied from lane-execute-1801 changed-files-only fetch 32, all five sync-set files present, 1758+1801 resp landed, 1807 TLDR resp missing
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 lanes.noema.yaml Execute=builder exit 0
+RUN read Execute 1807 TLDR (resp missing one wake) + 1801 resp accept exit 0
+RUN lane_wake --lane Execute --worker Execute-1813 --side noema --claim exit 0 CLAIMED ASSET-PLAN-U1-noema-R16-R kill_at 2026-12-16T23:56:12+00:00, claim-commit queued CLAIM-Execute-1813 local gitq, WARN fresh-git claim check instance not on FETCH_HEAD, MINT-ON-CLAIM ASSET-PLAN graduated v20 no test top-up
+RUN read instance + HISTORY (redo of R16 REJECTED Forward-1718 plan_check slug refusal) exit 0
+RUN verify source sha256 prefixes pdf 3900601ba7b6d3c8 registry eb9689f4e89f0b8b transcript 48a8f60b939b6724 match mint pins exit 0
+RUN slugify all 39 asset roles in R16 asset_plan.json (only role values changed) exit 0
+RUN plan_check verbatim on original plan exit 3 slug refusal workshop-background (proves slug check precedes git binding); on fixed plan exit 3 sole SZ_GIT_ROOT unset claimed_head cannot be verified; asset_checks note exit 0
+RUN jobs.py seal ASSET-PLAN-U1-noema-R16-R exit 0 SUBMITTED own_minutes 1.4 done 2026-12-16T23:17:36+00:00
+DECIDE submit: redo cause fixed, all content binds pass before sole SZ_GIT_ROOT refusal (same pattern Execute 1716)
+SKIP minting, team/HQ posts, voice note, self-review (agent layer)
+RUN write TLDR + session log, v11 checks, commit + readback (see landed.json)

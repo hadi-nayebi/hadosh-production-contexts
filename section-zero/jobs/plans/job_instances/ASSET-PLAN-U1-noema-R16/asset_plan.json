@@ -7,7 +7,7 @@
     {
       "id": "workshop-background",
       "medium": "image",
-      "role": "workshop room background",
+      "role": "workshop-room-background",
       "cite": [
         "p2.1",
         "p2.2",
@@ -31,7 +31,7 @@
     {
       "id": "open-dictionary",
       "medium": "image",
-      "role": "open dictionary book",
+      "role": "open-dictionary-book",
       "cite": [
         "p2.1",
         "p2.2",
@@ -51,7 +51,7 @@
     {
       "id": "closed-book",
       "medium": "image",
-      "role": "closed brown book",
+      "role": "closed-brown-book",
       "cite": [
         "p5.2",
         "p5.4"
@@ -61,7 +61,7 @@
     {
       "id": "crt-computer",
       "medium": "image",
-      "role": "CRT computer with keyboard",
+      "role": "crt-computer-with-keyboard",
       "cite": [
         "p2.1",
         "p2.2",
@@ -85,7 +85,7 @@
     {
       "id": "llm-screen",
       "medium": "motion",
-      "role": "LLM screen label",
+      "role": "llm-screen-label",
       "cite": [
         "p2.1",
         "p2.2",
@@ -101,7 +101,7 @@
     {
       "id": "google-screen",
       "medium": "motion",
-      "role": "Google screen label",
+      "role": "google-screen-label",
       "cite": [
         "p5.1",
         "p5.3"
@@ -111,7 +111,7 @@
     {
       "id": "crt-fork-diagram",
       "medium": "motion",
-      "role": "fork diagram on CRT screen",
+      "role": "fork-diagram-on-crt-screen",
       "cite": [
         "p4.1",
         "p4.3",
@@ -122,7 +122,7 @@
     {
       "id": "words-tag",
       "medium": "motion",
-      "role": "WORDS table tag",
+      "role": "words-table-tag",
       "cite": [
         "p2.3",
         "p2.4",
@@ -140,7 +140,7 @@
     {
       "id": "numbers-tag",
       "medium": "motion",
-      "role": "NUMBERS table tag",
+      "role": "numbers-table-tag",
       "cite": [
         "p2.3"
       ],
@@ -149,7 +149,7 @@
     {
       "id": "english-tag",
       "medium": "motion",
-      "role": "ENGLISH table tag",
+      "role": "english-table-tag",
       "cite": [
         "p2.4"
       ],
@@ -158,7 +158,7 @@
     {
       "id": "numerals-tag",
       "medium": "motion",
-      "role": "1 2 3 numerals tag",
+      "role": "1-2-3-numerals-tag",
       "cite": [
         "p3.1",
         "p3.2",
@@ -176,7 +176,7 @@
     {
       "id": "language-models-sign",
       "medium": "motion",
-      "role": "LANGUAGE MODELS bench sign",
+      "role": "language-models-bench-sign",
       "cite": [
         "p4.3",
         "p4.4",
@@ -188,7 +188,7 @@
     {
       "id": "curl-arrow",
       "medium": "motion",
-      "role": "green curl arrow from WORDS to numerals",
+      "role": "green-curl-arrow-from-words-to-numerals",
       "cite": [
         "p3.1"
       ],
@@ -197,7 +197,7 @@
     {
       "id": "route-card",
       "medium": "image",
-      "role": "white route card",
+      "role": "white-route-card",
       "cite": [
         "p3.3",
         "p3.4",
@@ -212,7 +212,7 @@
     {
       "id": "pencil",
       "medium": "image",
-      "role": "pencil beside route card",
+      "role": "pencil-beside-route-card",
       "cite": [
         "p3.3",
         "p3.4",
@@ -227,7 +227,7 @@
     {
       "id": "fork-route",
       "medium": "motion",
-      "role": "forked route drawing on card",
+      "role": "forked-route-drawing-on-card",
       "cite": [
         "p3.3",
         "p3.4",
@@ -242,7 +242,7 @@
     {
       "id": "junction-ring",
       "medium": "motion",
-      "role": "glowing junction ring on fork route",
+      "role": "glowing-junction-ring-on-fork-route",
       "cite": [
         "p3.4",
         "p4.1",
@@ -256,7 +256,7 @@
     {
       "id": "ceramic-tray",
       "medium": "image",
-      "role": "pale ceramic tray",
+      "role": "pale-ceramic-tray",
       "cite": [
         "p5.2",
         "p5.4"
@@ -266,7 +266,7 @@
     {
       "id": "bench-lamp",
       "medium": "image",
-      "role": "bare bulb bench lamp lit",
+      "role": "bare-bulb-bench-lamp-lit",
       "cite": [
         "p4.3",
         "p4.4"
@@ -276,7 +276,7 @@
     {
       "id": "inset-frame",
       "medium": "motion",
-      "role": "inset close-up frame of route card",
+      "role": "inset-close-up-frame-of-route-card",
       "cite": [
         "p3.4"
       ],
@@ -285,7 +285,7 @@
     {
       "id": "camera-drop-arrow",
       "medium": "motion",
-      "role": "camera drop arrow",
+      "role": "camera-drop-arrow",
       "cite": [
         "p5.2",
         "p5.4"
@@ -295,7 +295,7 @@
     {
       "id": "balloon-1",
       "medium": "motion",
-      "role": "speech balloon have you ever wondered",
+      "role": "speech-balloon-have-you-ever-wondered",
       "cite": [
         "p2.1",
         "p2.2"
@@ -305,7 +305,7 @@
     {
       "id": "balloon-2",
       "medium": "motion",
-      "role": "speech balloon turns words into numbers",
+      "role": "speech-balloon-turns-words-into-numbers",
       "cite": [
         "p2.3"
       ],
@@ -314,7 +314,7 @@
     {
       "id": "balloon-3",
       "medium": "motion",
-      "role": "speech balloon without losing their meaning",
+      "role": "speech-balloon-without-losing-their-meaning",
       "cite": [
         "p2.3"
       ],
@@ -323,7 +323,7 @@
     {
       "id": "balloon-4",
       "medium": "motion",
-      "role": "speech balloon suppose i gave you every word",
+      "role": "speech-balloon-suppose-i-gave-you-every-word",
       "cite": [
         "p2.4"
       ],
@@ -332,7 +332,7 @@
     {
       "id": "balloon-5",
       "medium": "motion",
-      "role": "speech balloon turn each word into numbers",
+      "role": "speech-balloon-turn-each-word-into-numbers",
       "cite": [
         "p3.1"
       ],
@@ -341,7 +341,7 @@
     {
       "id": "balloon-6",
       "medium": "motion",
-      "role": "speech balloon computer could understand",
+      "role": "speech-balloon-computer-could-understand",
       "cite": [
         "p3.2"
       ],
@@ -350,7 +350,7 @@
     {
       "id": "balloon-7",
       "medium": "motion",
-      "role": "speech balloon where would you begin",
+      "role": "speech-balloon-where-would-you-begin",
       "cite": [
         "p3.3"
       ],
@@ -359,7 +359,7 @@
     {
       "id": "balloon-8",
       "medium": "motion",
-      "role": "speech balloon at a few points trouble",
+      "role": "speech-balloon-at-a-few-points-trouble",
       "cite": [
         "p3.4"
       ],
@@ -368,7 +368,7 @@
     {
       "id": "balloon-9",
       "medium": "motion",
-      "role": "speech balloon before the answer appears",
+      "role": "speech-balloon-before-the-answer-appears",
       "cite": [
         "p4.1"
       ],
@@ -377,7 +377,7 @@
     {
       "id": "balloon-10",
       "medium": "motion",
-      "role": "speech balloon starting with what you already know",
+      "role": "speech-balloon-starting-with-what-you-already-know",
       "cite": [
         "p4.2"
       ],
@@ -386,7 +386,7 @@
     {
       "id": "balloon-11",
       "medium": "motion",
-      "role": "speech balloon discover the reasoning",
+      "role": "speech-balloon-discover-the-reasoning",
       "cite": [
         "p4.3",
         "p4.4"
@@ -396,7 +396,7 @@
     {
       "id": "balloon-12",
       "medium": "motion",
-      "role": "speech balloon researchers at google built",
+      "role": "speech-balloon-researchers-at-google-built",
       "cite": [
         "p5.1"
       ],
@@ -405,7 +405,7 @@
     {
       "id": "balloon-13",
       "medium": "motion",
-      "role": "speech balloon picture you develop tools",
+      "role": "speech-balloon-picture-you-develop-tools",
       "cite": [
         "p5.3"
       ],
@@ -414,7 +414,7 @@
     {
       "id": "balloon-14",
       "medium": "motion",
-      "role": "speech balloon throughout the rest of the series",
+      "role": "speech-balloon-throughout-the-rest-of-the-series",
       "cite": [
         "p5.2"
       ],
@@ -423,7 +423,7 @@
     {
       "id": "balloon-15",
       "medium": "motion",
-      "role": "speech balloon lets try the simplest thing",
+      "role": "speech-balloon-lets-try-the-simplest-thing",
       "cite": [
         "p5.4"
       ],
@@ -432,7 +432,7 @@
     {
       "id": "crt-flash",
       "medium": "motion",
-      "role": "CRT flash glare effect",
+      "role": "crt-flash-glare-effect",
       "cite": [
         "p2.1",
         "p2.2",
@@ -443,7 +443,7 @@
     {
       "id": "word-pulse",
       "medium": "motion",
-      "role": "word tag pulse effect",
+      "role": "word-tag-pulse-effect",
       "cite": [
         "p2.3",
         "p2.4",
@@ -454,7 +454,7 @@
     {
       "id": "music-bed",
       "medium": "audio",
-      "role": "continuous music bed",
+      "role": "continuous-music-bed",
       "cite": [
         "cue:B001"
       ],
