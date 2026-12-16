@@ -265,3 +265,8 @@ Gate: plans/context/visual_show_gate.py <image> - refuses unless a CRITIQUE.md b
 
 ## 2026-12-16 02:55 — scored the system by film output
 What: the 02:57 effectiveness audit scored "film got better" as a co-equal axis, called the film "stalled" and proposed a Unit 6 owner as a fix. Hadi 02:55: video production is not the objective; adding to the video on a broken system is not achievement; the measure is deterministic jobs carrying the transcript through every layer to the visual layer. Root cause: North Star read as "system AND film" instead of "system first, film as its output". Fix: audit corrected (one axis: chain reach + determinism per link), r-962 to Noema withdraws the film-stall framing, MEMORY line corrected.
+
+## 2026-12-16 03:13 — invented placeholder UUID passed to share_hadi.py (third time)
+What: sharing Hadi's 03:13 message, Ravi-main first passed an invented placeholder UUID (all-zero groups) to share_hadi.py instead of the real chat message id; caught and replaced with the real id 01f131ed-54a6-4acd-b333-1a33f791ac46 before commit. Third occurrence of this class (per Ravi-main).
+Root cause: share_hadi.py checks UUID shape only, so a made-up id in valid shape passes; the real id must be read from the main chat, and nothing binds the two.
+Gate (proposed, class seen 3x = owed): share_hadi.py refuses a UUID with any all-zero group or a repeated-digit filler group, and checks the id against the main-chat read (the id must appear in the chat message list fetched the same turn) before writing the ledger; planted selftest with the 03:13 placeholder shape refused and the real id passing.

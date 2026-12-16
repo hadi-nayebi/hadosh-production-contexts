@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "TLDR-0320",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0320-resp.md",
+   "hq/lane_tldr/Context/20261216-0320-resp.session.log",
+   "hq/team_ravi/context-20261216-0331__context__0331.md"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0320 accept landed, F1 F2 routed",
+  "enqueued_at": 1797409901.4007103
+ },
+ {
+  "job_id": "SWEEP-0332",
+  "author": "ravi",
+  "files": [
+   "hq/RAVI_MISTAKES.md"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
