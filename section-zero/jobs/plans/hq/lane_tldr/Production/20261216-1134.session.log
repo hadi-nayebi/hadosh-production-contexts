@@ -1,0 +1,22 @@
+session_id: prod-1134-797f9fe2
+11:34:01 step 1 RUN cd ~/workspace/section-zero/polish && date && ls plans/hq/lane_tldr/Production/ | tail -20; cat plans/job_types/ops/OPS-LANE-TLDR.md
+11:34:01 step 1 EXIT 0 OPS-LANE-TLDR v11 read; previous 1129 TLDR present, no 1129-resp yet
+11:34:25 step 2 RUN cat 20261216-1129.md and 20261216-1129.session.log; ls 20261216-1129-resp.md
+11:34:25 step 2 EXIT 2 previous picked none exit3, resp missing for one wake only, claim not barred (>1 wake rule)
+11:34:25 step 3 DECIDE stamp 20261216-1134 worker Production-1134 session prod-1134-797f9fe2
+11:34:40 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+11:34:40 step 4 EXIT 0 fetch ok head cad3408be queueR266
+11:34:47 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1134 --side ravi --run-kind production --claim
+11:34:56 step 5 EXIT 3 lane_wake output in scratch/prod-1134-lane_wake.txt
+11:35:02 step 6 RUN python count production instances by side/lifecycle in plans/job_instances
+11:35:03 step 6 EXIT 0 production counts printed
+11:35:13 step 7 RUN write TLDR plans/hq/lane_tldr/Production/20261216-1134.md
+11:35:13 step 7 EXIT 0 TLDR written picked none
+11:35:24 step 8 RUN python extract OPS-LANE-TLDR v11 deliverable 1 check, substitute report_file, run it
+11:35:24 step 8 EXIT 0 OPS-LANE-TLDR deliverable1 check
+11:35:35 step 9 RUN sed session RUN count to match log RUN lines and rerun deliverable1 check
+11:35:36 step 9 EXIT 0 session count fixed, check rerun
+11:35:45 step 10 RUN grep count step lines in session log
+11:35:45 step 10 EXIT 0 eight step lines; earlier count double-counted words in step 9 text
+11:35:59 step 11 RUN fix session count to ten, rerun deliverable1 check, jobcommit TLDR-P1134 with TLDR and session log
+11:36:00 step 11 EXIT 0 jobcommit TLDR-P1134 queued

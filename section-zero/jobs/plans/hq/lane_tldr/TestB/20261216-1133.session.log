@@ -1,0 +1,15 @@
+session_id: d3a35ee3-004a-47a5-88dc-b3b5175e2931
+11:33:47 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+11:33:51 step 1 EXIT 0 fresh head fetched
+11:33:58 step 2 RUN ls plans/hq/lane_tldr/TestB/20261216-1125* ; git -C ~/workspace/section-zero/repo ls-tree --name-only FETCH_HEAD section-zero/jobs/plans/hq/lane_tldr/TestB/ | tail -20
+11:33:58 step 2 EXIT 0 previous 1125 TLDR present, no resp yet (one wake only, claim allowed)
+11:33:58 DECIDE claim allowed: 1125 unanswered for one wake, not more than one per OPS-LANE-TLDR v11 do_not_pick_when
+11:34:05 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1133 --side ravi --claim
+11:34:16 step 3 EXIT 3 lane_wake output in scratch/testb-1133-lane_wake.txt
+11:34:33 DECIDE picked none exit 3, write MINIMAL TLDR, no instance run
+11:34:44 step 4 RUN OPS-LANE-TLDR v11 deliverable1 check on plans/hq/lane_tldr/TestB/20261216-1133.md
+11:34:44 step 4 EXIT 1 deliverable1 TLDR shape check
+11:34:54 step 4b RUN deliverable1 check via JSON-parsed command (4 extraction escaping failed, TLDR unchanged)
+11:34:54 step 4b EXIT 0 deliverable1 TLDR shape check
+11:35:21 step 5 RUN python3 plans/context/jobcommit.py TLDR-B1133 "TestB 1133 picked none lane_wake exit 3" --files plans/hq/lane_tldr/TestB/20261216-1133.md plans/hq/lane_tldr/TestB/20261216-1133.session.log --author ravi
+11:35:25 step 5 EXIT 0 jobcommit TLDR-B1133

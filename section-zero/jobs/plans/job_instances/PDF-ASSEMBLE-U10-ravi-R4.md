@@ -97,7 +97,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U10-ravi-R4
 type_version: 11
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'ASSEMBLE round 4 test on Unit 10 at v11: every segment SEG-IMAGE DONE (S1-S6, 25 panels P1-P25), segments.json DONE, score_source pinned at mint (pdfscore 10 run by minting lead, JSON+sha256
   fills, same pin both sides; R3 diverged score_source 3rd round, v11 pin is the fix under test); same canonical input both sides, CLAIMABLE for lane pick, no hand run; minted wake1106 after R3 star 3 (ravi
@@ -171,8 +171,8 @@ redo_of: ''
 deadline: ''
 claimed_by: Context-1132
 claimed_at: '2026-12-16T16:34:03+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T16:37:31+00:00'
+own_minutes: 3.5
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -208,9 +208,12 @@ history:
 - 2026-12-16T16:32:58+00:00 PLANNED->PENDING minted
 - 2026-12-16T16:33:16+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T16:34:03+00:00 CLAIMABLE->CLAIMED by Context-1132
+- 2026-12-16T16:37:31+00:00 CLAIMED->RUNNING
+- 2026-12-16T16:37:31+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-ASSEMBLE-U10-ravi-R4/unit-10.pdf
 kill_at: '2026-12-16T16:54:03+00:00'
 skill_path: plans/job_types/_skills/PDF-ASSEMBLE.skill.md
 skill_sha: 62f65827833bd8e095e4e09fc0c626d4cf5f1fc2eb2d9ae166dfe503254c1556
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-ASSEMBLE-U10-ravi-R4/unit-10.pdf
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start

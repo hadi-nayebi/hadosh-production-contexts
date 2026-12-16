@@ -1,0 +1,184 @@
+[
+ {
+  "job_id": "TLDR-1106a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U10-ravi-R4.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSEMBLE R3 star3 stamp + 8 production stamps + U11S6 SEG-IMAGE mint + ASSEMBLE U10 R4 v11 mint with score pin + ledger/pipeline",
+  "enqueued_at": 1797438861.312019
+ },
+ {
+  "job_id": "TLDR-B1133",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1133.md",
+   "hq/lane_tldr/TestB/20261216-1133.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1133 picked none lane_wake exit 3",
+  "enqueued_at": 1797438925.4800868
+ },
+ {
+  "job_id": "TLDR-P1134",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1134.md",
+   "hq/lane_tldr/Production/20261216-1134.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1134 picked none lane_wake exit 3",
+  "enqueued_at": 1797438960.3431816
+ },
+ {
+  "job_id": "ESC-ALARM-R-1008",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/70935.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane noema dl 2026-12-16 12:05 EST",
+  "enqueued_at": 1797438962.1370747
+ },
+ {
+  "job_id": "ESC-ALARM-R-1009",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/70988.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane noema dl 2026-12-16 12:05 EST",
+  "enqueued_at": 1797438963.923017
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0713-1216",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/70701.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-16 12:05 EST (62028)",
+  "enqueued_at": 1797438965.7221174
+ },
+ {
+  "job_id": "ESC-ALARM-N-2051-QUEUER170B",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/70788.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-16 12:05 EST (62028)",
+  "enqueued_at": 1797438967.4360983
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0843-1216",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/70835.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-16 12:05 EST (62028)",
+  "enqueued_at": 1797438969.455383
+ },
+ {
+  "job_id": "ESC-ALARM-MANIFESTO-20261216-1003",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/70882.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-16 12:05 EST (62028)",
+  "enqueued_at": 1797438971.3301022
+ },
+ {
+  "job_id": "TLDR-1135",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1125-resp.md",
+   "hq/lane_tldr/TestB/20261216-1125-resp.session.log",
+   "hq/lane_tldr/TestB/20261216-1133-resp.md",
+   "hq/lane_tldr/TestB/20261216-1133-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB responses 1125 1133 idle",
+  "enqueued_at": 1797438972.209635
+ },
+ {
+  "job_id": "TLDR-B1135",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1135.md",
+   "hq/lane_tldr/TestB/20261216-1135.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1135 picked none",
+  "enqueued_at": 1797439025.037101
+ }
+]

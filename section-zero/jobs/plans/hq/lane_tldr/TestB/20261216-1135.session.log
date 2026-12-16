@@ -1,0 +1,15 @@
+session_id: testb-worker-20261216-1135-a1
+11:36:00 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+11:36:06 step 1 EXIT 0 read OPS-LANE-TLDR v11
+11:36:06 step 2 RUN git fetch muse/sz-jobs; ls -t plans/hq/lane_tldr/TestB | head -20
+11:36:17 step 2 EXIT 0 fetch ok prev 1133 resp present
+11:36:17 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1135 --side ravi --claim
+11:36:42 step 3 EXIT 3 NONE claimable review-list 5 noema PROD
+11:36:56 step 4 EXIT 0 prior picked-none shape read
+11:36:56 DECIDE picked none exit3 stop per OPS-LANE-TLDR step2, do not claim review-instead list
+11:36:56 step 5 RUN write plans/hq/lane_tldr/TestB/20261216-1135.md
+11:36:56 step 5 EXIT 0 TLDR written
+11:36:56 step 6 RUN python3 shape check TLDR
+11:37:04 step 6 EXIT 0 shape ok
+11:37:04 step 7 RUN python3 plans/context/jobcommit.py TLDR-B1135 'TestB 1135 picked none' --files plans/hq/lane_tldr/TestB/20261216-1135.md plans/hq/lane_tldr/TestB/20261216-1135.session.log --author ravi
+11:37:12 step 7 EXIT 0 QUEUED TLDR-B1135 depth 1
