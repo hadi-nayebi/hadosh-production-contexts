@@ -88,7 +88,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U14-ravi-R3
 type_version: 10
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'ASSEMBLE round 3 test on Unit 14: every segment SEG-IMAGE DONE in files (S1-S4), segments.json DONE, pdfscore 14 runnable; same canonical input both sides, skill pinned, mint by TLDR-1057 after
   R2 star 2 (ravi own 1.3, noema own 2.7, score_source diverged 2/2 rounds - pin-at-mint argued major for next bump); CLAIMABLE for lane pick, no hand run'
@@ -172,10 +172,20 @@ history:
 - 2026-12-16T16:02:56+00:00 CLAIMABLE->CLAIMED by Context-1102
 - 2026-12-16T16:05:41+00:00 CLAIMED->RUNNING
 - 2026-12-16T16:05:41+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-ASSEMBLE-U14-ravi-R3/unit-14.pdf
+- 2026-12-16T16:11:07+00:00 SUBMITTED->IN_REVIEW by noema-watchdog1103
+- 2026-12-16T16:11:07+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T16:22:56+00:00'
 skill_path: plans/job_types/_skills/PDF-ASSEMBLE.skill.md
 skill_sha: 62f65827833bd8e095e4e09fc0c626d4cf5f1fc2eb2d9ae166dfe503254c1556
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-ASSEMBLE-U14-ravi-R3/unit-14.pdf
+reviewed_at: '2026-12-16T16:11:07+00:00'
+review_wait_minutes: 5.4
+review:
+  by: noema-watchdog1103
+  verdict: 'yes'
+  evidence: 'checks rerun verbatim 6/6 exit 0 (pdf, sha_record, segment_coverage, scene_lines, panel_map, hq_note) on sealed bytes at head 1c523325; sample 5/5: 4 pages, 10 panels P1-P10 in panel_map, S1-S4,
+    pdf_sha 1793ccc2 bound in record.txt, score_source 66.0 held<=79 v9 present'
+  at: '2026-12-16T16:11:07+00:00'
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start
