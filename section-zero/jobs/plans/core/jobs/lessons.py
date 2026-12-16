@@ -184,6 +184,20 @@ def render(lessons, stats, since, now):
         out += ["", f"### {t}"] + [f"- [{l['layer']}] ×{l['count']}{' **ACTION**' if l['action'] else ''}{(' — changed: ' + l['change']) if l['changed'] else ''}: {l['example']}" for l in ls[:15]]
     return "\n".join(out) + "\n"
 
+def s3_coverage(c):
+    """Dashboard S3 input from coverage.json. Held gaps (C173 production
+    hold, agreed n-2210) ride as owed_after_calibration, never inside
+    gaps: the 14:31 dashboard read SEG-IMAGE U7S2-S4 as ready-unminted
+    RED because this input dropped the hold split coverage.py made."""
+    summ = c.get("summary") or {}
+    owed = [f"{r['type']} {r['unit']} {r.get('segment') or ''}{r.get('panel') or ''}"
+            for r in c.get("rows") or [] if r.get("held")]
+    return {"generated": c.get("generated"), "summary": summ,
+            "gaps": sum(v["gaps"] for v in summ.values()),
+            "held_gaps": sum(v.get("held_gaps", 0) for v in summ.values()),
+            "owed_after_calibration": owed, "holds": c.get("holds") or [],
+            "dups": sum(v["dups"] for v in summ.values())}
+
 def main():
     if "--selftest" in sys.argv: return selftest()
     from datetime import datetime, timezone
@@ -204,8 +218,7 @@ def main():
           "S4_rates": per}
     cov = os.path.join(PLANS, "plan", "coverage.json")
     if os.path.exists(cov):
-        c = json.load(open(cov)); si["S3_coverage"] = {"generated": c.get("generated"), "summary": c.get("summary"),
-                                                       "gaps": sum(v["gaps"] for v in c["summary"].values()), "dups": sum(v["dups"] for v in c["summary"].values())}
+        si["S3_coverage"] = s3_coverage(json.load(open(cov)))
     if "--write" in sys.argv:
         open(os.path.join(PLANS, "plan", "LESSONS_BY_TYPE.md"), "w").write(md)
         json.dump(si, open(os.path.join(PLANS, "plan", "strategy_inputs.json"), "w"), indent=1)
@@ -243,9 +256,23 @@ def selftest():
         assert L2[("T-B", "engine")]["action"]; ok += 1                                                            # no commit -> ACTION
         assert not L[("OPS-LANE-TLDR", "body")]["action"]; ok += 1                                                 # seen once
         assert stats["T-A"]["redo"] == 2 and stats["T-A"]["kill"] == 1 and stats["T-B"]["redo"] == 0; ok += 1
+        # planted S3 hold split: SEG-IMAGE U7S2-S4 held -> owed-after-calibration, gaps stay 0
+        cov = {"generated": "T", "holds": ["PDF-SEG-IMAGE"],
+               "summary": {"PDF-SEG-IMAGE": {"owed": 3, "minted": 0, "done": 0, "gaps": 0, "held_gaps": 3, "dups": 0}},
+               "rows": [{"type": "PDF-SEG-IMAGE", "unit": "unit-07", "segment": s, "panel": "", "held": True}
+                        for s in ("S2", "S3", "S4")]}
+        s3 = s3_coverage(cov)
+        assert s3["gaps"] == 0 and s3["held_gaps"] == 3 and s3["holds"] == ["PDF-SEG-IMAGE"]; ok += 1
+        assert s3["owed_after_calibration"] == ["PDF-SEG-IMAGE unit-07 S2", "PDF-SEG-IMAGE unit-07 S3",
+                                                "PDF-SEG-IMAGE unit-07 S4"]; ok += 1
+        cov2 = {"generated": "T", "holds": [], "summary": {"PDF-SEG-IMAGE": {"gaps": 3, "held_gaps": 0, "dups": 0}},
+                "rows": [{"type": "PDF-SEG-IMAGE", "unit": "unit-07", "segment": s, "panel": "", "held": False}
+                         for s in ("S2", "S3", "S4")]}
+        s3b = s3_coverage(cov2)
+        assert s3b["gaps"] == 3 and s3b["held_gaps"] == 0 and s3b["owed_after_calibration"] == []; ok += 1  # no hold -> plain gaps
     finally:
         shutil.rmtree(d, ignore_errors=True)
-    print(f"selftest PASS {ok}/7")
+    print(f"selftest PASS {ok}/10")
 
 if __name__ == "__main__":
     main()

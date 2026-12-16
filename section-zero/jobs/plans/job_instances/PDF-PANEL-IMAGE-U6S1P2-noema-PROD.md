@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U6S1P2-noema-PROD
 type_version: 8
-lifecycle: DONE
+lifecycle: INVALIDATED
 held_on: ''
 objective: PANEL-IMAGE production panel P2 image Unit 6 S1 from DONE PDF-SEG-DRAFT-U6S1-ravi-R3, same canonical input both sides; graduated type production (PIPELINE showed zero PANEL production instances),
   mint-ahead queueR187 both sides one commit; noema side CLAIMABLE lane pick, not a star round
@@ -126,6 +126,7 @@ history:
 - 2026-12-16T09:31:59+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/lane-forward-0427/repo/section-zero/jobs/plans/job_instances/PDF-PANEL-IMAGE-U6S1P2-noema-PROD/P2.png
 - 2026-12-16T09:34:35+00:00 SUBMITTED->IN_REVIEW by ravi-main
 - 2026-12-16T09:34:35+00:00 IN_REVIEW->DONE
+- '2026-12-16T19:53:16+00:00 DONE->INVALIDATED SUPERSEDED-DUP: earlier DONE ravi copy stands (one production pool D28, agreed n-2212/n-2215)'
 kill_at: '2026-12-16T09:40:40+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 5341d575488ecaed8c0a8ed5b8ef27d9f955ccbcfc62ef93ba7a820155b55409

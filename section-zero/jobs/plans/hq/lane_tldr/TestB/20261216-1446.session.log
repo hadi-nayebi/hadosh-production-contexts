@@ -1,0 +1,117 @@
+session_id: ba516dd0-0056-4a0f-8707-5e1c902f4e65
+14:48:17 step 1 RUN date/env/ls TestB lane dir (session discovery)
+14:48:17 step 1 EXIT 0 stamp 20261216-1448, last TLDR 1443, type file present
+DECIDE use scheduled stamp 20261216-1446 / HHMM 1446 for lane files, worker TestB-1446, jobcommit TLDR-B1446
+14:48:41 step 2 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format="%h %ci %s" FETCH_HEAD
+14:48:43 step 2 EXIT 0
+14:48:53 step 3 RUN bash -c cd ~/workspace/section-zero/repo && git ls-tree --name-only FETCH_HEAD plans/hq/lane_tldr/TestB/ | tail -12; echo ---LOCAL---; ls ~/workspace/section-zero/polish/plans/hq/lane_tldr/TestB/ | tail -12; echo ---1443---; cat ~/workspace/section-zero/polish/plans/hq/lane_tldr/TestB/20261216-1443.md
+14:48:53 step 3 EXIT 0
+14:48:59 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1446 --side ravi --claim
+14:49:33 step 4 EXIT 0
+14:49:42 step 5 RUN bash -c ls -la plans/job_instances/PDF-LEGIBILITY-U2-ravi-CAL3* 2>/dev/null; echo ===INSTANCE===; sed -n "1,220p" plans/job_instances/PDF-LEGIBILITY-U2-ravi-CAL3.md
+14:49:43 step 5 EXIT 0
+14:49:54 step 6 RUN bash -c 
+for f in plans/job_instances/PDF-LEGIBILITY-U14-ravi-R3D.md plans/job_instances/PDF-LEGIBILITY-U4-ravi-CAL2.md plans/job_types/_later/PDF-LEGIBILITY.md; do echo "=== $f ==="; grep -E "^(instance_id|lifecycle|claimed_by|objective|min_caption_px|expected_pages):" "$f" | head -8; done
+echo ===U4-checklist===; cat plans/job_instances/PDF-LEGIBILITY-U4-ravi-CAL2/checklist.json 2>/dev/null | head -c 3000; echo
+echo ===later===; cat plans/job_types/_later/PDF-LEGIBILITY.md
+for f in plans/hq/lane_tldr/TestB/20261216-1345.session.log plans/hq/lane_tldr/TestB/20261216-1348.session.log plans/hq/lane_tldr/TestB/20261216-1350.session.log; do echo "=== $f ==="; head -3 "$f"; grep -cE "RUN" "$f"; tail -5 "$f"; done
+
+14:49:54 step 6 EXIT 0
+14:50:04 step 7 RUN bash -c 
+cat plans/job_instances/PDF-LEGIBILITY-U2-ravi-CAL3/anchor-record.txt; echo ---
+pdfinfo plans/context/units/unit-02-APPROVED-v5.pdf; echo ---fonts---; pdffonts plans/context/units/unit-02-APPROVED-v5.pdf; echo ---shas---;
+sha256sum plans/context/units/unit-02-APPROVED-v5.pdf
+git hash-object plans/context/units/unit-02-APPROVED-v5.pdf plans/job_instances/PDF-LEGIBILITY-U2-ravi-CAL3/anchor-record.txt plans/context/units/unit-02/STAMPS.md plans/context/STANDARDS.draft.json
+
+14:50:05 step 7 EXIT 0
+14:50:12 step 8 RUN bash -c cat plans/hq/lane_tldr/TestB/20261216-1345.session.log
+14:50:12 step 8 EXIT 0
+14:50:20 step 9 RUN bash -c pdftoppm -png -scale-to-x 400 -scale-to-y -1 plans/context/units/unit-02-APPROVED-v5.pdf plans/job_instances/PDF-LEGIBILITY-U2-ravi-CAL3/render && ls plans/job_instances/PDF-LEGIBILITY-U2-ravi-CAL3/ && python3 - <<PY
+from PIL import Image
+import glob
+fs=sorted(glob.glob("plans/job_instances/PDF-LEGIBILITY-U2-ravi-CAL3/render-*.png"))
+print(len(fs), [Image.open(f).size for f in fs[:2]])
+# contact sheet 4x4 at native 400 each -> 1600 wide, downscale view maybe
+sheet=Image.new("RGB",(1600,1132),"white")
+for i,f in enumerate(fs):
+    sheet.paste(Image.open(f).convert("RGB"),((i%4)*400,(i//4)*283))
+sheet.save("/home/hatch/workspace/scratch/testb1446/contact.png")
+print("contact saved")
+PY
+14:50:23 step 9 EXIT 0
+14:50:43 step 10 RUN bash -c python3 - <<PY
+from PIL import Image
+for p in [2,3,4,5,6]:
+    im=Image.open(f"plans/job_instances/PDF-LEGIBILITY-U2-ravi-CAL3/render-{p:02d}.png").convert("RGB")
+    im.resize((1200,849),Image.NEAREST).save(f"/home/hatch/workspace/scratch/testb1446/zoom{p}.png")
+print("zooms")
+PY
+which tesseract || true
+14:50:44 step 10 EXIT 0
+14:51:08 step 11 RUN bash -c python3 - <<PY
+from PIL import Image
+import numpy as np
+# crops (400-coords) around smallest inset balloon per balloon page, estimated from contact sheet
+crops={2:(270,14,365,36),3:(14,14,120,40),4:(320,14,395,40),5:(14,14,110,42),6:(320,14,395,42)}
+for p,(x0,y0,x1,y1) in crops.items():
+    im=Image.open(f"plans/job_instances/PDF-LEGIBILITY-U2-ravi-CAL3/render-{p:02d}.png").convert("RGB")
+    c=im.crop((x0,y0,x1,y1))
+    c.resize((c.width*8,c.height*8),Image.NEAREST).save(f"/home/hatch/workspace/scratch/testb1446/crop{p}.png")
+    a=np.asarray(c.convert("L"))
+    dark=(a<110)
+    rows=np.where(dark.sum(axis=1)>=2)[0]
+    print(p,"crop",c.size,"dark rows",rows.tolist(),"rowcounts",dark.sum(axis=1).tolist())
+PY
+14:51:08 step 11 EXIT 0
+14:51:44 step 12 RUN python3 -
+14:51:44 step 12 EXIT 0
+14:51:54 DECIDE honest verdict fail all 16 vs proposed V22 pin (5px@400=13.5<36 balloon p2-6, null elsewhere); expected PASS at mint falsified, never fake pass
+14:51:54 step 13 RUN python3 -
+14:51:54 step 13 EXIT 0
+14:52:01 step 14 RUN bash -c grep -h "jobs.py seal" plans/hq/lane_tldr/TestB/20261216-14*.session.log | tail -5; python3 plans/core/jobs/jobs.py seal --help 2>&1 | head -20
+14:52:02 step 14 EXIT 0
+14:52:07 step 15 RUN python3 plans/core/jobs/jobs.py seal PDF-LEGIBILITY-U2-ravi-CAL3 --output checklist.json
+14:52:07 step 15 EXIT 0
+14:52:42 step 16 RUN bash -c date "+%H:%M:%S"; cat > plans/hq/lane_tldr/TestB/20261216-1446.md <<EOF
+[LANE TLDR · STANDARD] TestB 1446
+picked: PDF-LEGIBILITY-U2-ravi-CAL3 (PDF-LEGIBILITY@v13)
+stamps: handoff-free; claimed 14:49 · submitted 14:52 · own 2.6 min · wall 5.0 min
+injected: INJECTED: instance(PDF-LEGIBILITY-U2-ravi-CAL3) · layer(worker) · history(3 lines, 6 files) · standards(transcript,visual) · type(PDF-LEGIBILITY@v13)
+checks: 6/6 exit 0
+commit: queued TLDR-B1446
+output: plans/job_instances/PDF-LEGIBILITY-U2-ravi-CAL3/checklist.json 16 anchor panels fail V22 (balloon p2-p6 caption_px 5 at render_width_px 400 = 13.5 normalised < proposed min 36, p1+p7-p16 caption_px null no balloon lettering), 16 renders 400px, submit note fail_count 16 verdict fail; instance SUBMITTED
+findings: F1 mint expected verdict PASS falsified by measurement: smallest balloon cap 5px@400 (13.5 normalised) on p2-p6 and null caption on 11 non-balloon pages cannot pass proposed V22 pin 36, repeat of U4 CAL2/U1 CAL1 anchor result, anchor-derived min still underived [L:mint]; F2 picker skipped 6 candidates side noema != ravi, blocked own PDF-FRESH-CHECK-U8-ravi-R1 still agent-routed [L:picker]; F3 submit record path is plans/hq/inbox_ravi/ per v13 deliverable check, not <instance_id>.files/submit.md layer shape [L:fm]
+session: RUN 17 · DECIDE 2 · UNCLEAR 0 · BLOCKED 0 · SKIP 0
+worker_session: ba516dd0-0056-4a0f-8707-5e1c902f4e65
+history_read: plans/job_instances/PDF-LEGIBILITY-U14-ravi-R3D.md (typed-caption fail shape, n/a anchor raster; finished well inside 20-min kill, unlike KILLED U1-noema-CAL1), plans/job_instances/PDF-LEGIBILITY-U4-ravi-CAL2.md (same anchor shape: balloon p2-p6 caption_px 5, null elsewhere, honest fail vs proposed pin — repeated that honest shape, no fake PASS), plans/hq/lane_tldr/TestB/20261216-1345.session.log + 20261216-1348.session.log + 20261216-1350.session.log (session-log-first-line and queued-not-landed shapes followed), plans/job_types/_later/PDF-LEGIBILITY.md (anchor cap 13.5 normalised below proposed V22 36 already parked — this run adds U2 same value, route to owner)
+actions:
+1. Review the output against its input and type (OPS-LANE-RESPOND step 2), decide, and take the step-4 exit: PASS → capture the lesson (lesson: line, skill line in the same commit when ≥9 craft); FAIL → REJECTED with diagnosis:.
+2. Verify queued TLDR-B1446 and CLAIM-TestB-1446 landed in fresh git and rerun the 6 deliverable checks on git bytes; route F1 to PDF-LEGIBILITY owner/Ravi-main (derive anchor min or restamp expected verdict), F3 to type owner.
+3. Post end-of-run to team channel and HQ pointer (agent only); route blocked own PDF-FRESH-CHECK-U8-ravi-R1.
+EOF
+python3 - <<PY
+import subprocess, yaml
+text=open("plans/job_types/ops/OPS-LANE-TLDR.md").read()
+fm=yaml.safe_load(text.split("---",2)[1])
+for d in fm["deliverables"]:
+    cmd=d["check"].replace("<report_file>","plans/hq/lane_tldr/TestB/20261216-1446.md").replace("<lane>","TestB")
+    r=subprocess.run(cmd,shell=True,capture_output=True,text=True)
+    print(d["kind"],"exit",r.returncode,(r.stdout+r.stderr).strip()[:160])
+PY
+14:52:42 step 16 EXIT 1
+14:52:58 step 17 RUN bash -c ls -l plans/hq/lane_tldr/TestB/20261216-1446.md && python3 - <<PY
+import subprocess, json, re
+text=open("plans/job_types/ops/OPS-LANE-TLDR.md").read()
+i=text.index("deliverables:")+len("deliverables:")
+j=text.index("[",i)
+delivs,_=json.JSONDecoder().raw_decode(text[j:])
+for d in delivs:
+    cmd=d["check"].replace("<report_file>","plans/hq/lane_tldr/TestB/20261216-1446.md").replace("<lane>","TestB")
+    r=subprocess.run(cmd,shell=True,capture_output=True,text=True)
+    print(d["kind"],"exit",r.returncode,(r.stdout+r.stderr).strip()[:160])
+PY
+sed -i "s/wall 5.0 min/wall 4.4 min/; s/session: RUN 17/session: RUN 18/" plans/hq/lane_tldr/TestB/20261216-1446.md
+grep -E "^(stamps|session):" plans/hq/lane_tldr/TestB/20261216-1446.md
+14:52:58 step 17 EXIT 0
+14:53:09 step 18 RUN bash -c python3 plans/context/jobcommit.py TLDR-B1446 "TestB 1446 PDF-LEGIBILITY-U2-ravi-CAL3 submitted" --files plans/job_instances/PDF-LEGIBILITY-U2-ravi-CAL3.md plans/job_instances/PDF-LEGIBILITY-U2-ravi-CAL3/checklist.json plans/job_instances/PDF-LEGIBILITY-U2-ravi-CAL3/render-01.png plans/job_instances/PDF-LEGIBILITY-U2-ravi-CAL3/render-02.png plans/job_instances/PDF-LEGIBILITY-U2-ravi-CAL3/render-03.png plans/job_instances/PDF-LEGIBILITY-U2-ravi-CAL3/render-04.png plans/job_instances/PDF-LEGIBILITY-U2-ravi-CAL3/render-05.png plans/job_instances/PDF-LEGIBILITY-U2-ravi-CAL3/render-06.png plans/job_instances/PDF-LEGIBILITY-U2-ravi-CAL3/render-07.png plans/job_instances/PDF-LEGIBILITY-U2-ravi-CAL3/render-08.png plans/job_instances/PDF-LEGIBILITY-U2-ravi-CAL3/render-09.png plans/job_instances/PDF-LEGIBILITY-U2-ravi-CAL3/render-10.png plans/job_instances/PDF-LEGIBILITY-U2-ravi-CAL3/render-11.png plans/job_instances/PDF-LEGIBILITY-U2-ravi-CAL3/render-12.png plans/job_instances/PDF-LEGIBILITY-U2-ravi-CAL3/render-13.png plans/job_instances/PDF-LEGIBILITY-U2-ravi-CAL3/render-14.png plans/job_instances/PDF-LEGIBILITY-U2-ravi-CAL3/render-15.png plans/job_instances/PDF-LEGIBILITY-U2-ravi-CAL3/render-16.png plans/hq/inbox_ravi/PDF-LEGIBILITY-U2-ravi-CAL3-submit.md plans/hq/lane_tldr/TestB/20261216-1446.md plans/hq/lane_tldr/TestB/20261216-1446.session.log --author ravi
+14:53:12 step 18 EXIT 0

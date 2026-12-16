@@ -95,7 +95,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U10-noema-PROD
 type_version: 16
-lifecycle: DONE
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'Mint-ahead depth for two builder lanes (D24 lanes x2): PDF-SEGMENT production segmentation unit-10 locked transcript, graduated type, mirror of ravi PROD same canonical input for cross-side
   agreement; skill pinned at claim'
@@ -143,6 +143,7 @@ history:
 - 2026-12-16T09:21:00+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/lane-execute-0416/repo/section-zero/jobs/plans/job_instances/PDF-SEGMENT-U10-noema-PROD/segments.json
 - 2026-12-16T09:29:06+00:00 SUBMITTED->IN_REVIEW by ravi
 - 2026-12-16T09:29:06+00:00 IN_REVIEW->DONE
+- '2026-12-16T19:53:16+00:00 DONE->INVALIDATED SUPERSEDED-DUP: earlier DONE ravi copy stands (one production pool D28, agreed n-2212/n-2215)'
 held_count: 1
 kill_at: '2026-12-16T09:39:43+00:00'
 skill_path: plans/job_types/_skills/PDF-SEGMENT.skill.md

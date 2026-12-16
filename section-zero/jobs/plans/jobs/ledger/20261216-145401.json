@@ -1,0 +1,106 @@
+[
+ {
+  "job_id": "TLDR-B1446",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-LEGIBILITY-U2-ravi-CAL3-submit.md",
+   "hq/lane_tldr/TestB/20261216-1446.md",
+   "hq/lane_tldr/TestB/20261216-1446.session.log",
+   "job_instances/PDF-LEGIBILITY-U2-ravi-CAL3.md",
+   "job_instances/PDF-LEGIBILITY-U2-ravi-CAL3/checklist.json",
+   "job_instances/PDF-LEGIBILITY-U2-ravi-CAL3/render-01.png",
+   "job_instances/PDF-LEGIBILITY-U2-ravi-CAL3/render-02.png",
+   "job_instances/PDF-LEGIBILITY-U2-ravi-CAL3/render-03.png",
+   "job_instances/PDF-LEGIBILITY-U2-ravi-CAL3/render-04.png",
+   "job_instances/PDF-LEGIBILITY-U2-ravi-CAL3/render-05.png",
+   "job_instances/PDF-LEGIBILITY-U2-ravi-CAL3/render-06.png",
+   "job_instances/PDF-LEGIBILITY-U2-ravi-CAL3/render-07.png",
+   "job_instances/PDF-LEGIBILITY-U2-ravi-CAL3/render-08.png",
+   "job_instances/PDF-LEGIBILITY-U2-ravi-CAL3/render-09.png",
+   "job_instances/PDF-LEGIBILITY-U2-ravi-CAL3/render-10.png",
+   "job_instances/PDF-LEGIBILITY-U2-ravi-CAL3/render-11.png",
+   "job_instances/PDF-LEGIBILITY-U2-ravi-CAL3/render-12.png",
+   "job_instances/PDF-LEGIBILITY-U2-ravi-CAL3/render-13.png",
+   "job_instances/PDF-LEGIBILITY-U2-ravi-CAL3/render-14.png",
+   "job_instances/PDF-LEGIBILITY-U2-ravi-CAL3/render-15.png",
+   "job_instances/PDF-LEGIBILITY-U2-ravi-CAL3/render-16.png",
+   "jobs/ctx/TLDR-B1446.md"
+  ],
+  "deletes": [],
+  "lines_added": 292,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 1446 PDF-LEGIBILITY-U2-ravi-CAL3 submitted",
+  "enqueued_at": 1797450792.2597427
+ },
+ {
+  "job_id": "DEV-1453a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/lessons.py"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "dashboard S4 false RED: strategy_inputs S3 carries C173 held gaps as owed_after_calibration (compute.py S4 split fixed locally, not in git)",
+  "enqueued_at": 1797450797.706308
+ },
+ {
+  "job_id": "TLDR-1451a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/lane_wake.py",
+   "job_instances/PDF-PANEL-IMAGE-U6S1P2-noema-PROD.md",
+   "job_instances/PDF-SEGMENT-U10-noema-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim ledger refuses sync-overwritten duplicate claim (Context-1441/TestB-1443) + SUPERSEDED-DUP invalidate later noema PROD copies",
+  "enqueued_at": 1797450802.1709032
+ },
+ {
+  "job_id": "TLDR-1451b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1135.lock",
+   "hq/inbox_ravi/r-1135.md"
+  ],
+  "deletes": [],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-1135 answering n-2215",
+  "enqueued_at": 1797450832.311581
+ },
+ {
+  "job_id": "SWEEP-1454",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1450-resp.md",
+   "hq/team_ravi/production-20261216-1451__production__1451.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

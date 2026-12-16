@@ -605,7 +605,14 @@ def selftest():
     minted, logs, _ = mint_on_claim(prod, [prod], mint_fn=boom, grads={}, holds={}, stars=0,
                                     queue=list(queue), type_version=3)
     assert minted == [] and "test rounds only" in logs[0]; ok += 1  # 56 production claim never tops up
-    print(f"lane_wake selftest PASS {ok}/56")
+    import tempfile as _tf
+    _lp = os.path.join(_tf.mkdtemp(), "ledger.jsonl")
+    record_claim("T-U1-ravi-R1", "Context-1441", path=_lp, now=1000.0)
+    assert "Context-1441" in (claim_ledger_refusal("T-U1-ravi-R1", "TestB-1443", path=_lp, now=1100.0) or ""); ok += 1  # 57 collision refused
+    assert claim_ledger_refusal("T-U1-ravi-R1", "Context-1441", path=_lp, now=1100.0) is None; ok += 1  # 58 same worker allowed
+    assert claim_ledger_refusal("T-U1-ravi-R1", "TestB-1443", path=_lp, now=1000.0 + CLAIM_WINDOW_S + 1) is None; ok += 1  # 59 stale claim expires
+    assert claim_ledger_refusal("T-OTHER", "TestB-1443", path=_lp, now=1100.0) is None; ok += 1  # 60 other instance unaffected
+    print(f"lane_wake selftest PASS {ok}/60")
 
 # Claim-commit gate (r-1034/n-2141, duplicate claim Execute 0810+0834): a claim that only
 # exists in one side's local tree is invisible to the other side until seal, so both can
@@ -644,6 +651,36 @@ def fresh_claim_state(iid, worker, runner=subprocess.run):
     if life in ("CLAIMED", "RUNNING", "SUBMITTED", "DONE") and by and by != worker:
         return f"already {life} on fresh git by {by}", None
     return None, None
+
+# Local claim ledger (Context-1441/TestB-1443 collision, 2026-12-16): mint+claim not yet
+# landed, sync overwrote the local CLAIMED file back to CLAIMABLE, second lane on the
+# same machine claimed the same instance. The ledger lives OUTSIDE the synced tree
+# (~/.sz_claim_ledger.jsonl, env SZ_CLAIM_LEDGER) so sync cannot erase it; a claim by
+# another worker inside the window refuses the pick even if the instance file reads
+# CLAIMABLE again. Same-worker re-claim (reactivate path) is allowed.
+import time as _time
+CLAIM_LEDGER = os.environ.get("SZ_CLAIM_LEDGER") or os.path.expanduser("~/.sz_claim_ledger.jsonl")
+CLAIM_WINDOW_S = 3600  # kill rule: instances run <=60m; older claim = dead, re-claimable
+
+def claim_ledger_refusal(iid, worker, path=None, now=None):
+    path = path or CLAIM_LEDGER; now = now or _time.time()
+    try: lines = open(path).read().splitlines()
+    except OSError: return None
+    for line in reversed(lines):
+        try: r = _j.loads(line)
+        except Exception: continue
+        if r.get("iid") != iid: continue
+        if now - float(r.get("ts", 0)) > CLAIM_WINDOW_S: return None
+        if r.get("worker") and r["worker"] != worker:
+            return f"claimed by {r['worker']} {int((now-float(r['ts']))/60)}m ago (local claim ledger; instance file may have been sync-overwritten)"
+        return None
+    return None
+
+def record_claim(iid, worker, path=None, now=None):
+    path = path or CLAIM_LEDGER
+    with open(path, "a") as f:
+        f.write(_j.dumps({"iid": iid, "worker": worker, "ts": now or _time.time()}) + "\n")
+
 
 def claim_commit(iid, worker, side, runner=subprocess.run):
     """Queue the claim commit; returns (ok, detail). Injection prints only on ok."""
@@ -695,12 +732,15 @@ def main():
     if not a.claim: print(f"NEXT {iid} ({fm.get('type_id')}, {fm.get('estimated_minutes')}m)"); sys.exit(0)
     try: sk = skill_for(fm)
     except Exception as e: print(f"SKILL: {e} — STOP, do not run without the declared craft (nothing claimed)"); sys.exit(4)
+    refusal = claim_ledger_refusal(iid, a.worker)
+    if refusal: print(f"CLAIM REFUSED {iid}: {refusal} (nothing claimed)"); sys.exit(4)
     refusal, _note = fresh_claim_state(iid, a.worker)
     if _note: print(f"WARN {iid}: {_note}")
     if refusal: print(f"CLAIM REFUSED {iid}: {refusal} (stale local sync; nothing claimed)"); sys.exit(4)
     fm = jobs.claim(iid, a.worker, skill=(sk[0], sk[2]) if sk else None)   # D18: pin skill_sha at claim
     ok, detail = claim_commit(iid, a.worker, a.side or side_of(fm))   # claimer's side authors the claim (pool: may be the other side's mint)
     if not ok: print(f"CLAIM-COMMIT FAILED {iid} by {a.worker}: {detail} — do not work this job; {EXIT6_ROUTE}"); sys.exit(6)
+    record_claim(iid, a.worker)
     print(f"claim-commit queued CLAIM-{a.worker} for {iid}")
     # mint-on-claim: claim stands first; top-up failure never breaks it (logs only)
     try:
