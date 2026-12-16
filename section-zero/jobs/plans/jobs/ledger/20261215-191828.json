@@ -1,0 +1,20 @@
+[
+ {
+  "job_id": "TLDR-1912a",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/TLDR-1912a.md",
+   "plan/first-run-campaign-draft.md",
+   "plan/first-run-campaign-noema-section.md"
+  ],
+  "deletes": [],
+  "lines_added": 72,
+  "lines_removed": 30,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "campaign draft: merge queueR66 Noema census/crons, 99=98+TLDR-NOEMA reconciled",
+  "enqueued_at": 1797380232.0705674
+ }
+]

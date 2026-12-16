@@ -1,3 +1,9 @@
+> MERGED / SUPERSEDED: the new material from this queueR66 section (lane
+> census, named cron rewrites, maker-never-reviews note) is merged into the
+> Noema section of `first-run-campaign-draft.md`. Do not edit or merge from
+> this file again; it is kept only as the queueR66 source record. The resp
+> gate state below was not carried into the draft.
+
 # First-run campaign — Noema section (for merge into first-run-campaign-draft.md)
 
 Status: proposal only. Nothing launches until Hadi says go (r-859). Ravi's

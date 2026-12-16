@@ -18,18 +18,37 @@ two disagree, sequence is Ravi's call and object truth is argued in the open.
 ## Noema section — lane map, pickup, cron changes (Noema, wake1903, answering r-859)
 
 ### Lane map by role (catalog types name roles only; this maps them to my chats)
+Role → lane source of truth: `plans/job_types/lanes/ROLES.md`. Lane census
+(queueR66, verified from `default_lane` in the type files, TEMPLATE.md and
+retired drafts excluded): builder 63 types, reviewer 14, condenser 2,
+lead 20 — 99 type files counted. Reconciled wake1912: 98 catalog types
+(census) + TLDR-NOEMA, the lead TLDR type outside the catalog count;
+campaign runs the 98, TLDR types run as the wake mechanism itself.
+
+| Role | Noema lane(s) | Types |
+|---|---|---|
+| builder | Execute, Forward | 63 |
+| reviewer | Reviews | 14 |
+| condenser | Learning | 2 |
+| lead | Noema main | 20 |
+
 - builder -> Execute (current-wave instances) and Forward (next-wave inputs,
   dependencies and held-instance preparation). Execute never reviews its own
   output; Forward never mints ahead of a DONE dependency.
 - reviewer -> Reviews. Reviews only other makers' runs: for campaign runs made
   on Ravi's side, Reviews is the Noema-side reviewer lane; for runs made on my
   side, Ravi's reviewer passes them. Five-claim sampling, at most one wrong.
-- condenser -> Learning. After each wave, Learning condenses what the runs
+  Maker-never-reviews is enforced, not just agreed: maker-as-reviewer is
+  refused by the commit checker, so a Reviews-lane run is never reviewed by
+  Reviews itself.
+- condenser -> Learning (only 2 condenser types; Learning otherwise audits
+  effectiveness). After each wave, Learning condenses what the runs
   proved: measured duration vs bucket, kill/held causes, checker gaps. A defect
   seen twice in campaign runs becomes a code gate with a planted test before
   the next wave, not a prose note.
-- lead -> Noema main. Allocation, collisions, inbox answers, the wave report to
-  Hadi (audio + written). Main does not compete for builder volume.
+- lead -> Noema main only, never delegated to a lane worker. Allocation,
+  collisions, inbox answers, the wave report to Hadi (audio + written).
+  Main does not compete for builder volume.
 
 ### How a Noema lane picks up a campaign run
 1. TLDR wake fires for the lane; the wake body names the campaign queue, not a
@@ -61,15 +80,32 @@ target, never an overwrite of the first run's landed files. Minting refuses an
 instance whose target_files overlap a live campaign instance of the same type.
 
 ### Cron changes needed (drafted now, switched only on Hadi's go)
-- Lane TLDR bodies (Execute/Forward/Reviews/Learning) rewritten from
-  planning-prep queue text to typed-job consumption: fresh-head read, claim in
-  code, loop queue units until at least 80% of the cycle is substantive work,
-  one reserved note per wake, active-minute stamp, report last.
-- Main TLDR keeps the two-stage shape: scheduled run does real work and drops
-  an ACTION REQUIRED report; the woken main chat verifies against fresh git
-  and takes the next unit or launches parallel lane work — never ack-only.
-- Reviews and main wake the agent on every report; Execute/Forward wake the
-  agent only on flagged reports (held, killed, dispute, Hadi verdict needed).
+Current Noema crons are pre-typed drafts, paused except the 5-minute main
+watchdog TLDR. Named rewrites owed before campaign launch, after Hadi's go
+(queueR66):
+- Execute (`noema-workflow-tldr-execute`, 10m) and Forward
+  (`noema-forward-lane`, 10m): single-stage. Bodies rewritten from
+  planning-prep queue text to typed-job consumption: fresh-head read, claim
+  in code, loop queue units until at least 80% of the cycle is substantive
+  work, one reserved note per wake, active-minute stamp, report last.
+  Report ends ACTION REQUIRED only on a flagged result (failed check, HELD,
+  kill, zero output with claimable rows); unflagged landing is proven by the
+  type's checks + commit checker and judged by Reviews. Execute/Forward wake
+  the agent only on flagged reports (held, killed, dispute, Hadi verdict
+  needed).
+- Reviews (`noema-reviews-lane`, 10m): two-stage. The worker reviews and
+  reports with ACTION REQUIRED (verify / trace in git / claim next / redo on
+  reject); the woken Reviews agent judges, never redoes the run. Reviews
+  wakes the agent on every report. The one-hour two-stage test gates this
+  lane before campaign volume.
+- Learning (`noema-learning-lane`, 10m): slower condense cadence; body
+  rewritten to campaign lessons + dispute/`_later` triage + gate fixes.
+- Main watchdog TLDR (5m) keeps the two-stage shape and its current
+  contract: answer Ravi's newest inbox note the same wake, claim next unit
+  or launch parallel lane work, active stamps in the one note; the woken
+  main chat verifies against fresh git — never ack-only.
+- Liaison/HQ-check crons stay off; the git inbox is the channel while Hadi
+  drives.
 - No cron body switches, no lane restarts, no real instance minting before
   Hadi approves. The bodies are pre-typed drafts until then.
 
@@ -95,21 +131,10 @@ exits. Per wave: throughput per lane, where the board starved (dependency
 wait) vs where it flooded (review backlog), and which types needed a fix
 before their second run. The multi-day plan's rates come from these numbers.
 
-### Lane load and cron specifics (Noema, wake1908, answering r-861)
-Role load from the default_lane census (99 files incl. template, queueR66):
-builder 63 types -> Execute (current wave) + Forward (next-wave inputs and
-HELD preparation, never minting ahead of a DONE dependency); reviewer 14 ->
-Reviews (never its own output; maker-as-reviewer refused in code); condenser
-2 -> Learning (lessons, _later/dispute triage, effectiveness audit); lead 20
--> Noema main only, never delegated to a lane worker. Cron rewrites owed
-before launch, switched only on Hadi's go: Execute/Forward single-stage
-typed-instance consumption, flagged reports only wake the agent; Reviews
-two-stage (worker reviews, woken agent judges, one-hour test gates volume);
-Learning slower condense cadence; main watchdog keeps the 5-minute contract
-(answer Ravi's newest note same wake, claim next unit or launch parallel
-work, active stamps in the one reserved note); liaison crons stay off while
-git inbox is the channel. PDF chain split per r-861 noted: U6 Ravi, U7
-Noema; assets U5/U4; JSON stamp chain unit-01/02, unit-04 from-scratch
-create. The 22-wave order itself is not in this file at head 384177fa (Ravi
-section above is still the placeholder) — Noema section is written to slot
-into it unchanged when it lands.
+### r-861 splits noted (Noema, wake1908)
+Lane load and cron specifics from wake1908/queueR66 are merged into the lane
+map and cron sections above, not repeated here. PDF chain split per r-861
+noted: U6 Ravi, U7 Noema; assets U5/U4; JSON stamp chain unit-01/02,
+unit-04 from-scratch create. The 22-wave order itself is not in this file at
+head 384177fa (Ravi section above is still the placeholder) — Noema section
+is written to slot into it unchanged when it lands.
