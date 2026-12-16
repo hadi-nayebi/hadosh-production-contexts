@@ -1,0 +1,11 @@
+session_id: prod-worker-20261216-1738-4aca2092
+17:38:18 step 1 RUN date + ls OPS-LANE-TLDR.md head
+17:38:18 step 1 EXIT 0 type v11 read
+17:38:30 step 2 RUN git fetch muse/sz-jobs; ls Production lane
+17:38:33 step 2 EXIT 0 fetch 0; prev 1735 paired resp exists
+17:38:40 step 3 RUN cat 1735 TLDR+resp
+17:38:40 step 3 EXIT 0 picked none starvation repeat
+17:38:42 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1738 --side ravi --run-kind production --claim
+17:39:40 step 4 EXIT 3 NONE claimable; unlocked 0, running own none, blocked own none; review-instead ASSET-PLAN-U1-noema-R16
+17:39:40 DECIDE picked none MINIMAL per exit 3; no instance to run/seal
+17:39:58 step 5 RUN python3 plans/context/jobcommit.py TLDR-P1738 "Production 1738 picked none exit3" --files plans/hq/lane_tldr/Production/20261216-1738.md plans/hq/lane_tldr/Production/20261216-1738.session.log --author ravi
