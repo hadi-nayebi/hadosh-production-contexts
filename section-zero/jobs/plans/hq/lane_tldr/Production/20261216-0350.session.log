@@ -1,0 +1,12 @@
+session_id: prod-0350-becdcb822e33
+03:50:51 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+03:50:51 step 1 EXIT 0 fetched f387b7a2d
+03:50:56 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0350 --side ravi --run-kind production --claim
+03:51:48 step 2 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none SKIPPED PDF-SEGMENT-U6-ravi-PROD: type PDF-SEGMENT@v16 is a post-graduation bump (unproven): confirm it before production SKIPPED PDF-SEGMENT-U7-ravi-PROD: type PDF-SEGMENT@v16 is a post
+03:52:21 step 3 RUN write plans/hq/lane_tldr/Production/20261216-0350.md (picked none, exit 4)
+03:52:21 step 3 EXIT 0 TLDR written
+03:52:21 DECIDE follow Production cron body TLDR-P0350 over OPS-LANE-TLDR v10 commit regex; flag as F2 [L:check]
+03:52:27 step 4 RUN OPS-LANE-TLDR v10 deliverable checks 1+2 with report_file=plans/hq/lane_tldr/Production/20261216-0350.md lane=Production
+03:52:27 step 4 EXIT 0 checks run: deliverable1 exit 1 (TLDR-P0350 regex, F2), deliverable2 exit 0
+03:52:35 step 5 RUN python3 plans/context/jobcommit.py TLDR-P0350 "Production 0350 lane TLDR picked none exit 4" --files plans/hq/lane_tldr/Production/20261216-0350.md plans/hq/lane_tldr/Production/20261216-0350.session.log --author ravi
+03:52:37 step 5 EXIT 0 jobcommit TLDR-P0350 (queued is not landed, agent verifies)
