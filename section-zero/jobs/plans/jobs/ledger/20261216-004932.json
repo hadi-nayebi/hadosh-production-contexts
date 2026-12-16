@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "TLDR-0051n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-932.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-note: D12 credited, DRAFT R4 v14 both sides, cross-reviews",
+  "enqueued_at": 1797400112.206104
+ },
+ {
+  "job_id": "SWEEP-0049",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261216-0046-2__liaison__0046.md",
+   "hq/team_ravi/liaison-20261216-0046-3__liaison__0046.md",
+   "hq/team_ravi/liaison-20261216-0046__liaison__0046.md"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
