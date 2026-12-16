@@ -1,0 +1,37 @@
+[
+ {
+  "job_id": "TLDR-0225c",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/OPS-LANE-RESPOND.review.v7.lock",
+   "job_types/_reviews/OPS-LANE-RESPOND-ravi-r4.md"
+  ],
+  "deletes": [],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "OPS-LANE-RESPOND v7 review r4: r3 fixes verified, resp-shape commit gate problem",
+  "enqueued_at": 1797406105.2819152
+ },
+ {
+  "job_id": "TLDR-0225d",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json",
+   "plan/first-run-campaign-draft.md"
+  ],
+  "deletes": [],
+  "lines_added": 354,
+  "lines_removed": 146,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "campaign 0230 CONTEXT CONF DONE pending landing, DRAFT CONF minted, ledger rerun",
+  "enqueued_at": 1797406158.9866679
+ }
+]

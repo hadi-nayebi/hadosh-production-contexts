@@ -936,3 +936,23 @@ Picker now injects HISTORY like standards (`core/jobs/history.py`, selftest 7/7;
   Context 0200+0210 picked none = mint fault, fixed by these mints.
   Noema mirrors both same input. DRAFT CONF after CONTEXT CONF
   segment exists. OPS pair 0/5.
+
+### Status 2026-12-16 02:30 — CONTEXT CONF pair DONE, graduation pending landing; DRAFT CONF minted
+- CONTEXT U9S1 CONF: ravi Context-0220 own 1.1 DONE (Noema cross-review
+  queueR158), noema Execute-0221 own 2.2 DONE (Ravi cross-review tldr0225,
+  checks rerun PASS, Purpose=1 both, skill_sha f3229ad0 equal). Divergence:
+  standards subset (noema T1 V1 V5 V7 vs ravi T1 T2 V1 V2 V5 V7) + carry_in
+  claim = parked standards-subset ambiguity, not blocking. Graduation 2/100
+  seals when TLDR-0225a lands + ledger rerun (ledger reads git ref; rerun
+  02:30 still 18 stars graduated 1/100).
+- Minted PDF-SEG-DRAFT-U9S1-ravi-CONF CLAIMABLE prio 10, skill_path named,
+  canonical input = Noema DONE CONTEXT pack + ravi R6 segments (P1-P4
+  B083-B085). Noema mirrors same input. PANEL R4 CLAIMABLE both prio 20.
+- Context 0220 pair session review: worker followed type (13 RUN, DECIDE 1,
+  UNCLEAR/BLOCKED/SKIP 0; findings F1 engine F2 cron F3 fm F4 respond);
+  resp landed missing bound lines (picked/tldr_commit/agent_session) —
+  lane-pair refuses it exit 1, nothing gates resp shape at commit.
+  OPS-LANE-RESPOND v7 review r4 filed (r3 fixes verified, 1 problem
+  [L:cron]); TLDR r11 park agreed. OPS pair 0/5.
+- Stars: SEGMENT 5/5 graduated, CONTEXT 5/5 CONF DONE pending landing,
+  DRAFT 5/5 held (CONF minted), PANEL 3/5, OPS 0/5. 18 stars, graduated 1/100.
