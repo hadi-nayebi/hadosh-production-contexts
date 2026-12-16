@@ -1,0 +1,4 @@
+01:23:16 step 1 RUN verify instance+image+checks+git
+01:24:05 step 1 EXIT 0 checks 3/3 rerun, image viewed, text landed 2eaa6dd0, PNG not landed (binary gate)
+01:24:05 step 2 RUN team+HQ+commit+voice
+01:24:15 step 2 EXIT 0 above
