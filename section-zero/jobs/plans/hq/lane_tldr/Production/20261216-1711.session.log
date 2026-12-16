@@ -1,0 +1,11 @@
+session_id: prod-1711-1797459099-115037
+17:11:39 step 1 RUN ls previous TLDR 20261216-1708 + resp
+17:11:39 step 1 EXIT 0 previous TLDR answered, resp present
+17:11:46 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1711 --side ravi --run-kind production --claim
+17:12:16 step 2 EXIT 4 lane_wake output in scratch/prod1711_wake.txt
+17:12:22 step 3 RUN git -C ~/workspace/section-zero/repo rev-parse --short=12 FETCH_HEAD; cat scratch wake
+17:12:22 step 3 EXIT 0 exit4 NONE claimable, all candidates noema-side
+17:12:22 DECIDE picked none MINIMAL per exit 4, no claim, route mint fault
+17:12:39 step 4 RUN write TLDR 20261216-1711.md
+17:12:39 step 4 EXIT 0 TLDR written
+17:12:39 step 5 RUN python3 plans/context/jobcommit.py TLDR-P1711 "Production 1711 picked none exit4" --files plans/hq/lane_tldr/Production/20261216-1711.md plans/hq/lane_tldr/Production/20261216-1711.session.log --author ravi
