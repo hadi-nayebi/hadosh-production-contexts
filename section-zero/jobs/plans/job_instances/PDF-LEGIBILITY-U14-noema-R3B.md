@@ -95,7 +95,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U14-noema-R3B
 type_version: 11
-lifecycle: CLAIMABLE
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'LEGIBILITY 3B test on unit-14 assembled PDF at v11 (supersedes PDF-LEGIBILITY-U14-noema-R3 v9 CLAIMABLE, invalidated queueR276: v9 carries no min_caption_px/caption_px so verdict unbound to
   V22, R2 divergence); min_caption_px 36 raw 1080p pin normalised in check (v11 queueR275), banned_fonts [Helvetica]; same source/panel_ids/rule_ids/fix_type_ids/chain_makers as PDF-LEGIBILITY-U14-noema-R3;
@@ -191,6 +191,7 @@ banned_fonts:
 history:
 - 2026-12-16T18:04:05+00:00 PLANNED->PENDING minted
 - 2026-12-16T18:04:32+00:00 PENDING->CLAIMABLE inputs ready
+- '2026-12-16T18:12:30+00:00 CLAIMABLE->INVALIDATED superseded by PDF-LEGIBILITY-U14-noema-R3C at v12 watchdog1308: v11 checklist has no measure_method (r-1079)'
 kill_at: ''
 ---
 # PDF-LEGIBILITY — Legibility proof phone size

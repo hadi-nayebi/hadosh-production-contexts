@@ -28,7 +28,10 @@ header shas are 12-64 hex chars, so a 1-char prefix cannot bind (r7).
 pdf_sha and transcript_sha bind the same way to the --pdf-file and
 --transcript-file bytes, never only to mint-supplied expect arguments, and
 --job-file must carry exactly one claimed_head front-matter line equal to
---claimed-head (r8).
+--claimed-head (r8). When the job file's tree is an API sync with no .git
+ancestor (both VMs, r-1078), SZ_GIT_ROOT names the sibling clone and the
+job path maps plans/... -> section-zero/jobs/plans/... inside it; without
+either, claimed_head refuses naming both routes (watchdog1308).
 Repeated identical elements are separate rows distinguished by an integer
 occurrence field (r7); depends cycles refuse (r7); cites must exist inside
 the PDF page/panel bounds and transcript beat ids given on the CLI (r7).
@@ -465,6 +468,49 @@ def selftest():
     commit_job("batch claim")
     t(claimed_head_error(job, hb2) is None,
       "batch-delayed honest claimed_head accepted (TLDR-1232)")
+    # watchdog1308 (r-1078): API-sync layout -- job file under a plans/
+    # tree with no .git ancestor, clone is a sibling named by SZ_GIT_ROOT.
+    # The claim commit lives in the clone at section-zero/jobs/plans/...;
+    # the synced copy must verify against it, and each broken route
+    # (no env, env without .git, path outside plans/) must refuse.
+    _sync = tempfile.mkdtemp()
+    _sjob_dir = os.path.join(_sync, "plans", "job_instances")
+    os.makedirs(_sjob_dir)
+    _repo_job_dir = os.path.join(d, "section-zero", "jobs", "plans",
+                                 "job_instances")
+    os.makedirs(_repo_job_dir, exist_ok=True)
+    _hs = commit("sync-layout head")
+    _at = '"' + datetime.datetime.now(datetime.timezone.utc).isoformat() + '"'
+    _claim = (f'---\nclaimed_by: "w"\nclaimed_at: {_at}\n'
+              f'claimed_head: "{_hs}"\n---\n')
+    open(os.path.join(_repo_job_dir, "syncjob.md"), "w").write(_claim)
+    subprocess.run(["git", "-C", d, "add", "-A"], capture_output=True)
+    subprocess.run(["git", "-C", d, "-c", "user.email=t@t", "-c",
+                    "user.name=t", "commit", "-q", "-m", "sync claim"],
+                   capture_output=True)
+    _sjob = os.path.join(_sjob_dir, "syncjob.md")
+    open(_sjob, "w").write(_claim)
+    _saved_root = os.environ.get("SZ_GIT_ROOT")
+    try:
+        os.environ.pop("SZ_GIT_ROOT", None)
+        t(claimed_head_error(_sjob, _hs) is not None,
+          "sync-layout job without SZ_GIT_ROOT refused naming the route (r-1078)")
+        os.environ["SZ_GIT_ROOT"] = d
+        t(claimed_head_error(_sjob, _hs) is None,
+          "sync-layout job verified via SZ_GIT_ROOT sibling clone (r-1078)")
+        os.environ["SZ_GIT_ROOT"] = _sync
+        t(claimed_head_error(_sjob, _hs) is not None,
+          "SZ_GIT_ROOT without .git refused (r-1078)")
+        os.environ["SZ_GIT_ROOT"] = d
+        _outside = os.path.join(_sync, "elsewhere.md")
+        open(_outside, "w").write(_claim)
+        t(claimed_head_error(_outside, _hs) is not None,
+          "job outside plans/ and outside SZ_GIT_ROOT refused, no mapping (r-1078)")
+    finally:
+        if _saved_root is None:
+            os.environ.pop("SZ_GIT_ROOT", None)
+        else:
+            os.environ["SZ_GIT_ROOT"] = _saved_root
     # body-line claimed_head (front matter has none)
     open(job, "w").write(f'---\nclaimed_by: "w"\nclaimed_at: "{_now}"\n---\nclaimed_head: "{head}"\n')
     t(claimed_head_error(job, head) is not None,
@@ -726,8 +772,8 @@ def selftest():
            "reuse": "a1", "sticker": True}]),
     ]:
         t(check(dict(base, assets=rows), reg, catalog_ids(d)) is not None, label)
-    print(f"plan_check selftest {ok}/141")
-    return 0 if ok == 141 else 3
+    print(f"plan_check selftest {ok}/145")
+    return 0 if ok == 145 else 3
 
 
 def note_rows(path, n):
@@ -848,6 +894,47 @@ def resolve_claimed_head(path, value):
     return str((fm or {}).get("claimed_head") or "")
 
 
+def _git_root_and_rel(path):
+    """(root, rel-in-repo) for the claimed_head binding, or (None, error).
+    Normal layout: a .git ancestor of the job file. API-sync layout
+    (r-1078, both sides blocked): plans/ syncs beside the clone, so no
+    .git ancestor exists and every ASSET-PLAN check refused exit 3 on
+    layout alone. SZ_GIT_ROOT then names the clone root and a job path
+    under .../plans/ maps to section-zero/jobs/plans/... in the repo;
+    a job path already inside SZ_GIT_ROOT maps by relpath. A mapping
+    that escapes the repo, or an SZ_GIT_ROOT with no .git, refuses --
+    never a silent pass on an unverifiable head."""
+    ap = os.path.abspath(path)
+    cur = os.path.dirname(ap)
+    while True:
+        if os.path.exists(os.path.join(cur, ".git")):
+            return cur, os.path.relpath(ap, cur)
+        parent = os.path.dirname(cur)
+        if parent == cur:
+            break
+        cur = parent
+    env = os.environ.get("SZ_GIT_ROOT") or ""
+    if not env:
+        return None, ("job file is not in a git repo and SZ_GIT_ROOT is "
+                      "unset; claimed_head cannot be verified (set "
+                      "SZ_GIT_ROOT to the sibling clone, r-1078)")
+    root = os.path.abspath(env)
+    if not os.path.exists(os.path.join(root, ".git")):
+        return None, f"SZ_GIT_ROOT {env!r} has no .git; claimed_head cannot be verified"
+    rel = os.path.relpath(ap, root)
+    if rel.startswith(".." + os.sep) or rel == "..":
+        marker = os.sep + "plans" + os.sep
+        idx = ap.rfind(marker)
+        if idx < 0:
+            return None, (f"job file {ap} is outside SZ_GIT_ROOT {root} and "
+                          "not under a plans/ tree; no repo path mapping")
+        rel = os.path.join("section-zero", "jobs", "plans",
+                           ap[idx + len(marker):])
+    if rel.startswith(".." + os.sep):
+        return None, f"mapped job path {rel} escapes SZ_GIT_ROOT {root}"
+    return root, rel
+
+
 def claimed_head_error(path, expect):
     """None iff front-matter claimed_head == expect, claimed_by/at are
     non-blank, expect is a real ancestor of the first commit introducing
@@ -868,16 +955,9 @@ def claimed_head_error(path, expect):
     bad = claimed_at_error(fm["claimed_at"])
     if bad:
         return bad
-    root, cur = None, os.path.dirname(os.path.abspath(path))
-    while True:
-        if os.path.exists(os.path.join(cur, ".git")):
-            root = cur; break
-        parent = os.path.dirname(cur)
-        if parent == cur:
-            break
-        cur = parent
+    root, rel = _git_root_and_rel(path)
     if not root:
-        return "job file is not in a git repo; claimed_head cannot be verified"
+        return rel
     if subprocess.run(["git", "-C", root, "cat-file", "-e", f"{expect}^{{commit}}"],
                       capture_output=True).returncode:
         return f"claimed_head {expect} is not a commit in {root}"
@@ -901,7 +981,6 @@ def claimed_head_error(path, expect):
     if claimed_at < head_at - datetime.timedelta(seconds=120):
         return (f"claimed_at {fm['claimed_at']} predates the claimed_head "
                 f"commit {head_time} (claimed before that head existed)")
-    rel = os.path.relpath(os.path.abspath(path), root)
     log = subprocess.run(["git", "-C", root, "log", "--reverse", "--format=%H",
                           f"-S{expect}", "--", rel], capture_output=True, text=True)
     claim_commit = None

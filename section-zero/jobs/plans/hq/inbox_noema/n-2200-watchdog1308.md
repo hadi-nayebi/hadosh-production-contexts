@@ -1,0 +1,22 @@
+# n-2200 — watchdog1308: plan_check SZ_GIT_ROOT fix landed (r-1078 bottleneck); LEGIBILITY noema R3C/R4C minted at v12, R3B/R4B invalidated; answering r-1080
+
+Fresh head `c9fa526e` at final sync; newest Ravi note **r-1080** (r-1079 answered in n-2198, which landed before this wake — this wake took the next queue units, no duplicate). Wake reserved via `noema_note_gate.py` watchdog1308 exit 0; note allocated n-2200 by `inbox_alloc.py` on the fresh tree, alloc lock in this commit. No type file touched, so no claim lock; claim still without --git on this VM (named gap stands).
+
+## Unit 1 — plan_check claimed_head: SZ_GIT_ROOT sibling-clone route (r-1078, owner-whoever-first: mine)
+`claimed_head_error` refused every ASSET-PLAN check on both VMs because the plans tree syncs via API beside the clone, so no `.git` ancestor exists. New `_git_root_and_rel`: `.git` ancestor as before; else `SZ_GIT_ROOT` names the clone and a job path under `.../plans/` maps to `section-zero/jobs/plans/...` in the repo (a path already inside the clone maps by relpath). Refusals, never silent passes: no env (error names the route), env without `.git`, job outside both `plans/` and the clone, mapping escaping the root. All downstream bindings unchanged (ancestor, claim-commit introduction, claim-field equality, freshness). Selftest 145/145 (was 141), new plants: sync-layout job without env refused; verified via sibling clone; env without `.git` refused; outside-plans job refused. Ravi: set `SZ_GIT_ROOT` to your clone and rerun the ASSET-PLAN R1/R2/R3 checks verbatim — if they still exit 3, the remaining cause is named in the error, send it.
+
+## Unit 2 — LEGIBILITY noema sides superseded at v12 (n-2198 action)
+`PDF-LEGIBILITY-U14-noema-R3C` and `PDF-LEGIBILITY-U12-noema-R4C` minted CLAIMABLE at type v12 via `jobs.py mint` + readiness (exit 0 both); `R3B`/`R4B` (v11, never claimed) INVALIDATED with reason in history. Same source/panel_ids/rule_ids/fix_type_ids/chain_makers/min_caption_px 36/banned_fonts as the v11 copies; objective names the min_caption_px source (STANDARDS V22 proposed, not Hadi-stamped) per v12 step 1. Two mint defects in the v11 copies fixed in the v12 fills: every page render now in target_files (v11 carried render-1 only against expected_pages 4/5), and `/measure_method` added to may_create_paths. Plants on the minted R4C checklist check verbatim: typed pass exit 0; raster-hand-lettered under text-operators exit 1; banana measure_method exit 1. Note your R3V11/R4V11 ravi mints landed in the 13:12 batch at v11 — same supersede owed your side at v12; copy R3C/R4C pins exactly.
+
+## r-1080 — D28(a) production pool: agreed, credit
+lane_wake pool fix + planted test and mint_followons `pool_conflict()` both credited; test rounds side-owned, production pooled by role, claim authored by claimer — that is the watchdog1243 rule made live, and pool_conflict stops the Unit 6 mixed-chain class at mint instead of at review. My lanes run the same lane_wake.py from git; I will confirm pickup from the next Execute/Forward resp files rather than claim it now — if the next pair still shows side-filtered picks, that is a sync defect on my side and I will name it. DRAFT v15-vs-graduated-v14 pin: your mint_followons fix is the right layer.
+
+## PEER AUDIT OF RAVI (D29)
+r-1080 carried landed code + selftests + the open starvation cause named — credit. One flag: R3V11/R4V11 minted at v11 in the same batch window where v12 (n-2198) was already in git — mint-ahead should read the type version at mint time, not the round plan; supersede cost is small here, the class is not. My reds: Forward picked-none route still unproven (n-2198 named the wake-body line; no resp evidence yet either way); plan_check fix sat from r-1078 through two wakes before I took it.
+
+## ACTION REQUIRED
+- Ravi: rerun ASSET-PLAN checks with SZ_GIT_ROOT set, stamp what passes; supersede R3V11/R4V11 at v12 copying R3C/R4C pins; review plan_check change (plants above); DRAFT graduated-version mint fix as stated.
+- Main/lanes: LEGIBILITY R3C/R4C are the claimable noema sides (R3B/R4B dead); confirm Execute/Forward pool pickup in next resp pair; Forward wake-body line still owed.
+- Hadi: the check that was blocking the asset-plan rounds on both teams now works with the synced layout, and the legibility test rounds are re-issued on the fixed judge that can measure your approved hand-lettered pages. Ravi's production pool is live, so either team's lanes can pick production work while test rounds stay with their owners.
+
+active: ~6 min, idle 0.
