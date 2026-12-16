@@ -1,0 +1,4 @@
+instance: PDF-SEG-IMAGE-U8S1-ravi-R2
+result: pages.json placed P1,P2 on one page in draft order, lettering exactly the draft balloons with bold keywords added and no words changed (P1 every concept/direction, P2 ball/hypersphere), axis_labels P1 [] P2 [] copied exactly from draft, silent_panel_ids [], panel_images in panel_ids order with prompt_sha/image_sha matching draft prompt files, image bytes and provenance lines; P1/P2 images viewed before sealing (concept cluster with arrows multiplying outward; arrow ends tracing a hypersphere); balloons are lettering records in pages.json, not drawn over the pictures, so they do not cover the picture (never-cover judged at assembly); run with skill PDF-SEG-IMAGE@f563cd7b8411 pinned at claim (skill_sha in instance front matter)
+segment: S1
+panel_count: 2

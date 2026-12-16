@@ -1,0 +1,26 @@
+session_id: worker-TestB-0407-1797412086
+04:08:11 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-TLDR + plans/AGENTS.md
+04:08:19 step 1 EXIT 0 fetch 902a2b00d, OPS-LANE-TLDR v10 read
+04:08:19 step 2 RUN check prev TLDR/resp pairing + plans/AGENTS head
+04:08:23 step 2 EXIT 0 prev 0405 TLDR+resp paired
+04:08:23 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0407 --side ravi --claim
+04:08:31 step 3 EXIT 0 claimed PDF-SEG-IMAGE-U8S1-ravi-R2 PDF-SEG-IMAGE@v10, 1 skipped ungraduated-version
+04:08:31 step 4 RUN read history files + instance + type file
+04:08:53 step 4 EXIT 0 history 6 files read; instance CLAIMED TestB-0407 skill_sha f563cd7b pinned; draft P1 1 balloon P2 2 balloons axis []/[] silent none; 5/5 source shas match; P1/P2 images viewed match briefs
+04:09:09 DECIDE bold keywords: P1 every concept + direction, P2 ball / hypersphere; one page P1+P2 (ppp fill 2 and V7 4 both give 1 page for 2 panels)
+04:09:09 step 5 RUN write pages.json generated from draft + provenance sha asserts, write submit note
+04:09:15 step 5 EXIT 0 pages.json 1 page P1+P2 3 balloons axis []/[] silent []; submit note written
+04:09:15 step 6 RUN 4 instance deliverable checks verbatim from front matter
+04:10:49 step 6 EXIT 1 deliverable extraction failed: instance front matter has duplicate keys (lifecycle CLAIMED+CLAIMABLE, claimed_by x2, deliverable kinds x2, ppp 2 vs 4) in git at head a0a3f0e02; jobs.read refuses; noema twin parses clean
+04:10:49 step 7 RUN extract clean-generation check lines 75/92/96/105 and run them
+04:10:58 step 7 EXIT 0 clean-generation checks 4/4 exit 0 (panels_placed,page_count ppp4,lettering,hq_note)
+04:10:58 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U8S1-ravi-R2 --output pages.json
+04:11:04 step 8 EXIT 1 seal refused YAML ParserError fm line 67/74 duplicate keys; instance unsealed CLAIMED; hand-edit forbidden
+04:11:04 DECIDE seal-blocked: artifact clean 4/4 but engine cannot read minted instance; TLDR blocked shape, route dedupe/re-mint to agent/Ravi-main
+04:11:27 BLOCKED step 8 seal: duplicate front-matter keys in minted instance, engine read refuses, worker must not hand-edit
+04:11:27 step 9 RUN write TLDR 20261216-0407.md + OPS-LANE-TLDR v10 checks
+04:11:33 step 9 EXIT 0 TLDR written; OPS checks tldr exit 0, instance exit 1 (duplicate keys, F1); total checks 5/6
+04:11:33 step 10 RUN jobcommit TLDR-0407b pages+submit+TLDR+session log
+04:11:40 step 10 EXIT 0 jobcommit queued TLDR-0407b
+04:11:40 step 11 RUN verify session counts + requeue final session log under TLDR-0407b
+04:11:40 step 11 EXIT 0 counts match TLDR; requeue final log

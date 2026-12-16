@@ -1,0 +1,29 @@
+session_id: prod-worker-20261216-0409-9c2e
+04:09:11 step 1 RUN head OPS-LANE-TLDR.md type file
+04:09:11 step 1 EXIT 0 OPS-LANE-TLDR v10 read
+04:09:20 step 2 RUN ls plans/hq/lane_tldr/Production/ previous TLDRs
+04:09:20 step 2 EXIT 0 previous 0405 picked PDF-SEGMENT-U10-ravi-PROD, no resp yet (one wake, not >1, proceed)
+04:09:20 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo mirror)
+04:09:21 step 3 EXIT 0 fresh head d8a8b78d199d
+04:09:29 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0409 --side ravi --run-kind production --claim
+04:09:42 step 4 EXIT 0 CLAIMED PDF-SEGMENT-U11-ravi-PROD kill 04:29:35 EST
+04:09:40 step 5 RUN read history files + instance + unit-11 transcript straight through
+04:10:04 step 5 EXIT 0 16 beats B095..B098.3 in table order; unit-11; transcript hash matches pinned sha; no existing segments.json
+DECIDE S1 zoom-out/words-add-to-boat | S2 dictionary equations to training | S3 one-word change to container | S4 sentences to book | S5 prompt in context window steers | S6 one-panel hinge catch (deliberate reveal)
+DECIDE panels one per picture change; B097.2 shares B097.1 stacking picture, B098.2 shares B098.1 tilted-window picture, each consolidated with why
+04:10:16 step 6 RUN write segments.json + submit record with flat-order assertion vs transcript table
+04:10:16 step 6 EXIT 0 segments.json 6 segments 14 panels, flat beats asserted equal transcript table order
+04:10:22 step 7 RUN pdf_segment_check.py deliverable 1 verbatim
+04:10:22 step 7 EXIT 0 deliverable1
+04:10:22 step 8 RUN transcript_sha deliverable 2 verbatim
+04:10:22 step 8 EXIT 0 deliverable2
+04:10:22 step 9 RUN submit-note deliverable 3 verbatim
+04:10:23 step 9 EXIT 0 deliverable3
+04:10:29 step 10 RUN python3 plans/core/jobs/jobs.py seal PDF-SEGMENT-U11-ravi-PROD --output plans/job_instances/PDF-SEGMENT-U11-ravi-PROD/segments.json
+04:10:29 step 10 EXIT 0 sealed SUBMITTED
+04:10:46 step 11 RUN write TLDR 20261216-0409.md
+04:10:46 step 11 EXIT 0 TLDR written
+04:10:46 step 12 RUN OPS-LANE-TLDR v10 deliverable checks 1+2 against TLDR
+04:10:47 step 12 EXIT 1 deliverable1 refuses TLDR-P0409 id as F1, deliverable2 exit 0; checks 4/5 total
+04:10:56 step 13 RUN python3 plans/context/jobcommit.py TLDR-P0409 "Production 0409 PDF-SEGMENT-U11-ravi-PROD submitted" --files instance segments submit TLDR sessionlog --author ravi
+04:10:56 step 13 EXIT 0 jobcommit queued TLDR-P0409 (not landed until pusher)

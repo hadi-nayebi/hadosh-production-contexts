@@ -1,0 +1,57 @@
+{
+  "segment": "S1",
+  "panel_ids": [
+    "P1",
+    "P2"
+  ],
+  "panel_count": 2,
+  "panel_images": [
+    {
+      "panel_id": "P1",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U8S1P1-ravi-R4/P1.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U8S1P1-ravi-R4/P1.provenance.txt",
+      "prompt_sha": "836c8e364f5b2963a3e51be5c5c8dc3c9eb74637c04f4f71b5ab3bdbd9eda26e",
+      "image_sha": "38b988e351896c0fa4ab8e130132c88d5df2f517d5866bd9ed6ff4156282aae1"
+    },
+    {
+      "panel_id": "P2",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U8S1P2-ravi-PROD/P2.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U8S1P2-ravi-PROD/P2.provenance.txt",
+      "prompt_sha": "e459a8148724b5e87a572dfbe73b5c9a19e9f80a57f27ecbd3087ef0aacb548a",
+      "image_sha": "a2ad366c0042d6035512ba2179ba84b65ca116db879670299b9baf1ce46a10fd"
+    }
+  ],
+  "pages": [
+    {
+      "panel_ids": [
+        "P1",
+        "P2"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P1",
+          "lettering": "Now add **every concept** we know, each with a **direction** of its own."
+        },
+        {
+          "panel_id": "P2",
+          "lettering": "Together, they shape a **ball**."
+        },
+        {
+          "panel_id": "P2",
+          "lettering": "Not an ordinary ball: a **hypersphere**."
+        }
+      ],
+      "axis_labels": [
+        {
+          "panel_id": "P1",
+          "labels": []
+        },
+        {
+          "panel_id": "P2",
+          "labels": []
+        }
+      ]
+    }
+  ],
+  "silent_panel_ids": []
+}

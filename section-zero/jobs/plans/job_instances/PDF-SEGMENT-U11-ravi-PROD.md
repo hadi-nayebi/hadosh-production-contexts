@@ -95,7 +95,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U11-ravi-PROD
 type_version: 16
-lifecycle: CLAIMABLE
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-SEGMENT v16 segment unit-11 locked transcript; production run (Hadi 03:13 D21: graduated type, all remaining instances for this video minted; one run, side-chat agent review, no both-sides
   cross-run); output kept as real draft, not shown to Hadi before Unit 6 stamped'
@@ -123,13 +123,13 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Production-0409
+claimed_at: '2026-12-16T09:09:35+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T09:10:29+00:00'
+own_minutes: 0.9
 attempts: 0
 side: ravi
 priority: 55
@@ -138,7 +138,22 @@ writer: Ravi
 history:
 - 2026-12-16T08:25:16+00:00 PLANNED->PENDING minted
 - 2026-12-16T08:26:47+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T09:09:35+00:00 CLAIMABLE->CLAIMED by Production-0409
+- 2026-12-16T09:10:29+00:00 CLAIMED->RUNNING
+- 2026-12-16T09:10:29+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEGMENT-U11-ravi-PROD/segments.json
+- 2026-12-16T09:11:38+00:00 SUBMITTED->IN_REVIEW by Production-agent
+- 2026-12-16T09:11:38+00:00 IN_REVIEW->DONE
+kill_at: '2026-12-16T09:29:35+00:00'
+skill_path: plans/job_types/_skills/PDF-SEGMENT.skill.md
+skill_sha: 83728d3c34e1b79c9d171b994ab261cbe596136991a4c1680613fbbcfaa36d4f
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEGMENT-U11-ravi-PROD/segments.json
+reviewed_at: '2026-12-16T09:11:38+00:00'
+review_wait_minutes: 1.1
+review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: segments.json 6 seg/14 panels/16 beats B095-B098.3 monotonic complete, read directly
+  at: '2026-12-16T09:11:38+00:00'
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments

@@ -1,0 +1,81 @@
+[
+ {
+  "job_id": "TLDR-0405",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0405-resp.session.log",
+   "jobs/ctx/TLDR-0405.md"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0405 accept landed, F1 F2 routed",
+  "enqueued_at": 1797412159.3315883
+ },
+ {
+  "job_id": "TLDR-P0409",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEGMENT-U11-ravi-PROD-submit.md",
+   "hq/lane_tldr/Production/20261216-0409.md",
+   "hq/lane_tldr/Production/20261216-0409.session.log",
+   "job_instances/PDF-SEGMENT-U11-ravi-PROD.md",
+   "job_instances/PDF-SEGMENT-U11-ravi-PROD/segments.json"
+  ],
+  "deletes": [],
+  "lines_added": 245,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0409 PDF-SEGMENT-U11-ravi-PROD submitted",
+  "enqueued_at": 1797412256.9228466
+ },
+ {
+  "job_id": "MAIN-0411a",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/_alloc/r-980.lock",
+   "hq/inbox_ravi/_alloc/r-981.lock",
+   "hq/inbox_ravi/r-980.md",
+   "hq/inbox_ravi/r-981.md"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "share Hadi 04:08 + 04:10 (10h target, pipeline lists) r-980 r-981",
+  "enqueued_at": 1797412262.3228264
+ },
+ {
+  "job_id": "TLDR-0407b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-IMAGE-U8S1-ravi-R2-submit.md",
+   "hq/lane_tldr/TestB/20261216-0407.md",
+   "hq/lane_tldr/TestB/20261216-0407.session.log",
+   "job_instances/PDF-SEG-IMAGE-U8S1-ravi-R2/pages.json"
+  ],
+  "deletes": [],
+  "lines_added": 103,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: TestB 0407 PDF-SEG-IMAGE-U8S1-ravi-R2 pages.json clean 4/4, seal BLOCKED duplicate front-matter keys",
+   "report/done: TestB 0407 final session log"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0407 final session log counts",
+  "enqueued_at": 1797412295.8973832
+ }
+]
