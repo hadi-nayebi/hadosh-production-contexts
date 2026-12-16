@@ -1,0 +1,62 @@
+[
+ {
+  "job_id": "TLDR-2111d",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PDF-ASSEMBLE.review.v8.lock",
+   "job_types/_reviews/PDF-ASSEMBLE-ravi-r9.md"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "review PDF-ASSEMBLE v8 r9 accept (segment_coverage plants refuse)",
+  "enqueued_at": 1797387286.5785875
+ },
+ {
+  "job_id": "FR3R-PDF-SEG-DRAFT-U6S1-RAVI",
+  "author": "ravi",
+  "files": [
+   "context/reports/FR3R-PDF-SEG-DRAFT-U6S1-RAVI.md",
+   "hq/inbox_ravi/PDF-SEG-DRAFT-U6S1-ravi-R-submit.md",
+   "job_instances/PDF-SEG-DRAFT-U6S1-ravi-R.md",
+   "job_instances/PDF-SEG-DRAFT-U6S1-ravi-R/briefs/P1.txt",
+   "job_instances/PDF-SEG-DRAFT-U6S1-ravi-R/briefs/P2.txt",
+   "job_instances/PDF-SEG-DRAFT-U6S1-ravi-R/draft.json",
+   "jobs/ctx/69622.md"
+  ],
+  "deletes": [],
+  "lines_added": 63,
+  "lines_removed": 6,
+  "beat_bytes": {
+   "FR3R-PDF-SEG-DRAFT-U6S1-RAVI.md": [
+    0,
+    675
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "PDF-SEG-DRAFT-U6S1-ravi-R same-input rerun SUBMITTED 5/5 checks",
+  "enqueued_at": 1797387286.8537838
+ },
+ {
+  "job_id": "TLDR-2115m",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-891.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-891 A/B model flags + v14 + segment=page correction",
+  "enqueued_at": 1797387316.4720898
+ }
+]

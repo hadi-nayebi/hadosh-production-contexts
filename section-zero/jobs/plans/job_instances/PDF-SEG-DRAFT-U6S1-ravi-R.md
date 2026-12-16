@@ -79,13 +79,13 @@ deliverables:
   check: 'python3 -c ''import json,sys; d=json.load(open("plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-R/draft.json")); ok=bool(d["panels"]) and all((lambda t,p: p["panel_id"] in t.split() and p["prompt_file"]
     in t.split() and p["panel_brief"] in t)(open(p["brief_file"]).read(),p) for p in d["panels"]); sys.exit(0 if ok else 1)'''
 - kind: hq_note
-  path: plans/hq/plans/hq/inbox_ravi/PDF-SEG-DRAFT-U6S1-ravi-R-submit.md
-  check: python3 plans/core/jobs/container_checks.py note plans/hq/plans/hq/inbox_ravi/PDF-SEG-DRAFT-U6S1-ravi-R-submit.md --instance PDF-SEG-DRAFT-U6S1-ravi-R --keys result
+  path: plans/hq/inbox_ravi/PDF-SEG-DRAFT-U6S1-ravi-R-submit.md
+  check: python3 plans/core/jobs/container_checks.py note plans/hq/inbox_ravi/PDF-SEG-DRAFT-U6S1-ravi-R-submit.md --instance PDF-SEG-DRAFT-U6S1-ravi-R --keys result
 git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-DRAFT-U6S1-ravi-R
 type_version: 5
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'Same-input rerun job 3 round 1: draft Unit 6 S1 (B057-B058) on canonical Noema segments+context pack (B059 settled to S2, n-1950); Ravi side'
 source:
@@ -119,8 +119,8 @@ redo_of: PDF-SEG-DRAFT-U6S1-ravi
 deadline: ''
 claimed_by: ravi-context
 claimed_at: '2026-12-16T02:13:22+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T02:14:30+00:00'
+own_minutes: 1.1
 attempts: 0
 writer: Ravi
 reviewer_writer: Noema
@@ -135,12 +135,15 @@ segment: S1
 brief_dir: plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-R/briefs
 max_balloons: '2'
 max_panels: '2'
-lead_inbox: plans/hq/inbox_ravi
+lead_inbox: inbox_ravi
 history:
 - 2026-12-16T02:13:01+00:00 PLANNED->PENDING minted
 - 2026-12-16T02:13:05+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T02:13:22+00:00 CLAIMABLE->CLAIMED by ravi-context
+- 2026-12-16T02:14:30+00:00 CLAIMED->RUNNING draft + checks
+- 2026-12-16T02:14:30+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-R/draft.json
 kill_at: '2026-12-16T02:33:22+00:00'
+seal_output: plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-R/draft.json
 ---
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
 ## 1. Start
@@ -158,3 +161,8 @@ Instance front matter; producer outputs for depends_on; locked transcript + inje
 Subject instance_id change. Trailers Job-Type:PDF-SEG-DRAFT@v5 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
 ## 6. Failure
 Checker refusal fix once, second FAILED cause. Kill at 20 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.
+
+## Step stamps (EST, from clock)
+- step1 claim: 21:13:22 (before reading inputs)
+- step2 draft: 21:14:01 (pack + segments read after claim; own layout/balloons)
+- step3 checks/seal: 4/5 exit 0 first run; hq_note exit 1 (lead_inbox fill held full path plans/hq/inbox_ravi, check resolved plans/hq/plans/hq/...); fill corrected to inbox_ravi in instance (not an identity field), 5/5 exit 0 at 21:14:22

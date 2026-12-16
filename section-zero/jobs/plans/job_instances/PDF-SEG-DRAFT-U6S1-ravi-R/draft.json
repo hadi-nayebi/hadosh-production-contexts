@@ -1,0 +1,18 @@
+{
+  "unit": "unit-06",
+  "segment": "S1",
+  "panels": [
+    {"panel_id": "P1", "beat_ids": ["B057"],
+     "balloons": [{"panel_id": "P1", "text": "Our workshop map had a limit."},
+                  {"panel_id": "P1", "text": "The houseboat and the cutter came close on size, age, and speed."}],
+     "effect": "camera glides over the workshop 3D boat map and settles where the houseboat and cutter nearly overlap; the three axes light in turn as they are named",
+     "panel_brief": "Comic panel, generated collage style, one stable prompt. 3D workshop map: boats placed in a space with three axes labelled size, age, speed. Houseboat and patrol cutter almost touching. Camera glides in and settles on the pair. Balloons top-left, never covering the boats. Lettering: Noema handwritten, dyslexia-friendly, keywords bigger.",
+     "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-R/briefs/P1.txt", "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-R/briefs/P1.prompt.txt"},
+    {"panel_id": "P2", "beat_ids": ["B058"],
+     "balloons": [{"panel_id": "P2", "text": "One was designed to be a home. The other was built to patrol."},
+                  {"panel_id": "P2", "text": "Where could we put that difference on our three axes?"}],
+     "effect": "hold on the pair; a warm window glow on the houseboat and a cool searchlight sweep on the cutter, then both fade, leaving the two boats still neighbours on the map",
+     "panel_brief": "Comic panel, same generated collage style and prompt as P1. Closer view of the houseboat and cutter side by side in the 3D space, axes visible behind them. Warm lit windows on the houseboat, a patrol searchlight on the cutter. Camera holds. Balloons top-right, clear of the boats. Lettering: Noema handwritten, dyslexia-friendly, keywords bigger.",
+     "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-R/briefs/P2.txt", "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-R/briefs/P2.prompt.txt"}
+  ]
+}
