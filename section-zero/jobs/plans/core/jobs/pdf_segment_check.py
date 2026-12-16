@@ -163,6 +163,13 @@ def check(seg_path, tx_path, std_path, note=None, unit=None):
         if "unit" in S and (not isinstance(S["unit"], str) or S["unit"] != S["unit"].strip() or not S["unit"].strip()
                             or (unit is not None and S["unit"] != unit)):
             errs.append(f"unit field {S.get('unit')!r} is not exactly the minted unit {unit!r}")
+        # r12 (job-1 divergence, r-873): canonical spelling is unit-NN; the
+        # v11 pin was instance_fill prose only and job 1 itself minted U6
+        # on one side and sealed. Refuse any non-canonical unit field or
+        # --unit argument here, so the pin holds in code, not prose.
+        for label, val in (("unit field", S.get("unit")), ("--unit", unit)):
+            if val is not None and not (isinstance(val, str) and re.fullmatch(r"unit-\d{2}", val)):
+                errs.append(f"{label} {val!r} is not canonical unit-NN (two digits, e.g. unit-06)")
     else:
         errs.append("segments.json top level is not an object (shape is transcript_sha/segments/unit)")
     segs = S.get("segments") if isinstance(S, dict) else S
@@ -325,12 +332,12 @@ def selftest():
         p = os.path.join(d, name); open(p, "w").write(o if isinstance(o, str) else json.dumps(o)); return p
     tx = j("t.md", "# header mentions B999 in prose\nB001  Hello there.\nB002  World is big.\nB003  More words\nB004  end of it.\n")
     st = j("std.json", {"standards": {"transcript": {"locked": True}, "visual": {"panels_per_page": 4}, "structure": {"segmentation": "segments.json"}}})
-    good = {"transcript_sha": "abc123", "unit": "U1", "segments": [
+    good = {"transcript_sha": "abc123", "unit": "unit-01", "segments": [
         {"id": "S1", "beats": ["B001", "B002"], "panels": [{"id": "P1", "beats": ["B001", "B002"]}],
          "consolidations": [{"panel": "P1", "beats": ["B001", "B002"], "why": "one idea carried across both lines"}]},
         {"id": "S2", "beats": ["B003", "B004"], "panels": [{"id": "P2", "beats": ["B003"]}, {"id": "P3", "beats": ["B004"]}]}]}
     assert check(j("g.json", good), tx, st) == [], check(j("g.json", good), tx, st); n += 1
-    assert check(j("g.json", good), tx, j("l.json", {"transcript": [{"id": "T1", "key": "locked", "value": True}], "visual": [{"id": "V7", "key": "panels_per_page", "value": 4}], "structure": [{"id": "S1", "key": "segmentation", "value": "segments.json"}]}), unit="U1") == []; n += 1
+    assert check(j("g.json", good), tx, j("l.json", {"transcript": [{"id": "T1", "key": "locked", "value": True}], "visual": [{"id": "V7", "key": "panels_per_page", "value": 4}], "structure": [{"id": "S1", "key": "segmentation", "value": "segments.json"}]}), unit="unit-01") == []; n += 1
     def bad(name, obj, want, txp=tx, stp=st):
         nonlocal n
         e = check(j(name, obj) if not isinstance(obj, str) or not obj.startswith("/") else obj, txp, stp)
@@ -405,7 +412,7 @@ def selftest():
     gw = json.loads(json.dumps(good)); gw["segments"][0]["beats"] = ["B 001", "B002"]
     bad("r6d.json", gw, "not exact")
     gx = json.loads(json.dumps(good)); gx["unit"] = 999; gx["surprise"] = True
-    e = check(j("r6e.json", gx), tx, st, unit="U1")
+    e = check(j("r6e.json", gx), tx, st, unit="unit-01")
     assert any("unknown top-level" in x for x in e) and any("not exactly the minted unit" in x for x in e), e; n += 1
     bad("r6f.json", good, "standard_missing", stp=j("struct.json", {"standards": {"structure": {"panels_per_page": 4}}}))
     bad("r6g.json", good, "not a positive integer", stp=j("float.json", {"standards": {"transcript": {"locked": True}, "visual": {"panels_per_page": 4.0}, "structure": {"segmentation": "x"}}}))
@@ -419,15 +426,19 @@ def selftest():
     import copy as _cp
     raw_dup_sha = json.dumps(good).replace('"transcript_sha": "abc123"', '"transcript_sha": "wrong", "transcript_sha": "abc123"')
     bad("r7a.json", raw_dup_sha, "duplicate JSON keys")
-    raw_dup_seg = '{"transcript_sha": "abc123", "unit": "U1", "segments": [], "segments": ' + json.dumps(good["segments"]) + '}'
+    raw_dup_seg = '{"transcript_sha": "abc123", "unit": "unit-01", "segments": [], "segments": ' + json.dumps(good["segments"]) + '}'
     bad("r7b.json", raw_dup_seg, "duplicate JSON keys")
     gmiss = _cp.deepcopy(good); del gmiss["unit"]
-    e = check(j("r7c.json", gmiss), tx, st, unit="U1"); assert any("missing top-level key 'unit'" in x for x in e), e; n += 1
+    e = check(j("r7c.json", gmiss), tx, st, unit="unit-01"); assert any("missing top-level key 'unit'" in x for x in e), e; n += 1
     gint = _cp.deepcopy(good); gint["unit"] = 1
     e = check(j("r7d.json", gint), tx, st, unit="1"); assert any("not exactly the minted unit" in x for x in e), e; n += 1
+    for k, bad_unit in enumerate(["U6", "unit-6", "unit-006", "06", "unit_06"]):
+        gbad = _cp.deepcopy(good); gbad["unit"] = bad_unit
+        e = check(j(f"r12{k}.json", gbad), tx, st, unit=bad_unit)
+        assert any("not canonical unit-NN" in x for x in e), (bad_unit, e); n += 1  # planted r12: job-1 U6 spelling refuses even when minted so
     for k, ending in enumerate(["approx.", "Fig.", "No.", "J."]):
         txa = j(f"tab{k}.md", f"B001  It ended {ending}\nB002  Smith at dawn.\nB003  More words\nB004  end of it.\n")
-        bad(f"r7e{k}.json", {"transcript_sha": "x", "unit": "U1", "segments": [
+        bad(f"r7e{k}.json", {"transcript_sha": "x", "unit": "unit-01", "segments": [
             {"id": "S1", "beats": ["B001"], "panels": [{"id": "P1", "beats": ["B001"]}]},
             {"id": "S2", "beats": ["B002", "B003", "B004"],
              "panels": [{"id": "P2", "beats": ["B002"]}, {"id": "P3", "beats": ["B003"]}, {"id": "P4", "beats": ["B004"]}]}]},
@@ -446,7 +457,7 @@ def selftest():
     bad("r7l.json", good, "duplicate JSON keys", stp=j("dupstd.json", '{"standards": {"transcript": {"locked": true}, "visual": {"panels_per_page": 1, "panels_per_page": 4}, "structure": {"segmentation": "x"}}}'))
     bad("r7m.json", good, "exactly once", stp=j("duplist.json", {"standards": {"transcript": {"locked": True}, "visual": [{"key": "panels_per_page", "value": 1}, {"key": "panels_per_page", "value": 4}], "structure": {"segmentation": "x"}}}))
     # Noema PDF-SEGMENT r8 plants
-    seg2 = {"transcript_sha": "x", "unit": "U1", "segments": [
+    seg2 = {"transcript_sha": "x", "unit": "unit-01", "segments": [
         {"id": "S1", "beats": ["B001"], "panels": [{"id": "P1", "beats": ["B001"]}]},
         {"id": "S2", "beats": ["B002", "B003", "B004"],
          "panels": [{"id": "P2", "beats": ["B002"]}, {"id": "P3", "beats": ["B003"]}, {"id": "P4", "beats": ["B004"]}]}]}
@@ -465,7 +476,7 @@ def selftest():
     bad("r8pad1.json", gpad, "surrounding whitespace")
     gpad2 = _cp.deepcopy(good); gpad2["segments"][0]["panels"][0]["id"] = " P1 "
     bad("r8pad2.json", gpad2, "surrounding whitespace")
-    honest_note = "instance: I-1\nunit: U1\nsegments: 2\ntranscript_sha: abc123\nresult: segments written and checked\n"
+    honest_note = "instance: I-1\nunit: unit-01\nsegments: 2\ntranscript_sha: abc123\nresult: segments written and checked\n"
     assert check(gpath, tx, st, note=j("r8n-ok.md", honest_note)) == []; n += 1
     for k, extra in enumerate(["Segments: 999\n", " segments: 999\n", "Unit: WRONG\n", " unit: WRONG\n",
                                "Transcript_sha: wrong\n", "Result: FAILED nothing segmented\n", "Instance: I-2\n"]):
