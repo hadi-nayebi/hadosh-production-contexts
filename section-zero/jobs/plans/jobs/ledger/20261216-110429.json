@@ -1,0 +1,142 @@
+[
+ {
+  "job_id": "TLDR-1100",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1058-resp.md",
+   "hq/lane_tldr/TestB/20261216-1058-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 1058 idle",
+  "enqueued_at": 1797436885.900287
+ },
+ {
+  "job_id": "TLDR-1059",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1059-resp.md",
+   "hq/lane_tldr/Context/20261216-1059-resp.session.log",
+   "hq/lane_tldr/Context/20261216-1059.md",
+   "hq/lane_tldr/Context/20261216-1059.session.log",
+   "jobs/ctx/48973.md"
+  ],
+  "deletes": [],
+  "lines_added": 53,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [
+   "end/done: Context 1059 picked none"
+  ],
+  "stage": "end",
+  "status": "done",
+  "what": "Context lane response 1059 picked none",
+  "enqueued_at": 1797436906.9540477
+ },
+ {
+  "job_id": "MANIFESTO-1102",
+  "author": "ravi",
+  "files": [
+   "core/jobs/pipeline.py",
+   "hq/FOCUS.md",
+   "hq/LESSONS.md",
+   "hq/team_ravi/manifesto-20261216-1101__manifesto__1101.md",
+   "jobs/ctx/MANIFESTO-1102.md",
+   "manifesto/20261216-11.md"
+  ],
+  "deletes": [],
+  "lines_added": 92,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 11:00: pipeline atomic write + L-907 + FOCUS 11:02",
+  "enqueued_at": 1797436946.7036033
+ },
+ {
+  "job_id": "TLDR-P1059",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1059.md",
+   "hq/lane_tldr/Production/20261216-1059.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1059 picked none lane starved",
+  "enqueued_at": 1797436957.4912486
+ },
+ {
+  "job_id": "TLDR-B1101",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1101.md",
+   "hq/lane_tldr/TestB/20261216-1101.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1101 TLDR picked none",
+  "enqueued_at": 1797436967.4281223
+ },
+ {
+  "job_id": "CLAIM-Context-1102",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U14-ravi-R3.md"
+  ],
+  "deletes": [],
+  "lines_added": 192,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-ASSEMBLE-U14-ravi-R3 by Context-1102 before work",
+  "enqueued_at": 1797436976.709075
+ },
+ {
+  "job_id": "SYNC-MERGE-1104",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1104",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261216-1101__testb__1101.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 16 drifted text files"
+ }
+]

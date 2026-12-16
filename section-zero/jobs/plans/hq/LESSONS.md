@@ -3231,3 +3231,13 @@ Applied by:
 | Lane | Applied | Evidence |
 |---|---|---|
 | Ravi | 2026-12-15 12:04 EST | local shadows deleted, census re-run shadows 0 |
+
+## L-907 generated-file-splice-needs-atomic-write · 2026-12-16 11:02 EST · Ravi MANIFESTO-1100
+- Mistake: PIPELINE.md splice repaired by hand at 10:02 (r-1041) recurred by 10:55 — two interleaved generations (15:54Z + 15:55Z headers, PDF-ASSEMBLE both testing 1/5 and graduated 0/5) because pipeline.py wrote with open("w") while lanes regenerate it concurrently; repairing the output never touched the cause.
+- Fix: pipeline.py write_atomic() — sibling temp file + os.replace, so readers see one whole generation; selftest 7/7 plants single-header + atomic replace with no temp left; PIPELINE.md regenerated clean (1 header, 134 lines).
+- Apply: any generated file more than one lane/run can regenerate is written temp+rename, never open("w") in place; a repaired splice without the write fix is not closed.
+- Evidence: MANIFESTO-1100 grep -c '^# PIPELINE' 2→1 after fix + regen; selftest 7/7 PASS.
+Applied by:
+| Lane | Applied | Evidence |
+|---|---|---|
+| Ravi | 2026-12-16 11:02 EST | pipeline.py write_atomic + selftest, PIPELINE.md regenerated |

@@ -1,0 +1,20 @@
+session_id: prod-worker-20261216-1059-05d4d5bd
+10:59:59 DECIDE worker Production-1059, stamp 20261216-1059, OPS-LANE-TLDR v11 read, previous 1056 TLDR+resp present
+11:00:17 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+11:00:21 step 1 EXIT 0 fresh fetch muse/sz-jobs
+11:00:29 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1059 --side ravi --run-kind production --claim
+11:00:42 step 2 EXIT 3 lane_wake claim output in scratch/prod-1059-lane_wake.txt
+11:00:54 step 3 RUN python3 count production instances by side/lifecycle in plans/job_instances
+11:00:55 step 3 EXIT 0 counts printed
+11:01:18 step 4 RUN OPS-LANE-TLDR v11 deliverable-1 check on plans/hq/lane_tldr/Production/20261216-1059.md
+11:01:19 step 4 EXIT 1 TLDR deliverable-1 check
+11:02:02 step 5 RUN grep deliverables line shape after extraction regex failed (worker script fault, not TLDR)
+11:02:02 step 5 EXIT 0 deliverables is one 2902-char line at line 33
+11:02:02 step 6 RUN OPS-LANE-TLDR v11 deliverable-1 check retry with line-based extraction
+11:02:02 step 6 EXIT 0 TLDR deliverable-1 check
+11:02:26 step 7 RUN update TLDR stamps/session counts to match log (own/wall 2.5, RUN 9 planned)
+11:02:26 step 7 EXIT 0 TLDR updated
+11:02:26 step 8 RUN OPS-LANE-TLDR v11 deliverable-1 check final TLDR
+11:02:27 step 8 EXIT 0 TLDR deliverable-1 check final
+11:02:37 step 9 RUN python3 plans/context/jobcommit.py TLDR-P1059 "Production 1059 picked none lane starved" --files plans/hq/lane_tldr/Production/20261216-1059.md plans/hq/lane_tldr/Production/20261216-1059.session.log --author ravi
+11:02:37 step 9 EXIT 0 jobcommit TLDR-P1059 queued

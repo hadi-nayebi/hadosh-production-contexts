@@ -98,6 +98,20 @@ def render(inst, ledger, catalog, now=None):
     out.append("")
     return "\n".join(out)
 
+def write_atomic(dest, text):
+    # concurrent generators must never interleave into one file (2026-12-16
+    # 10:55 EST: two headers, ASSEMBLE both testing and graduated, from two
+    # overlapping open("w") writes); write a sibling temp, then rename
+    import tempfile
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(dest), prefix=".pipeline-", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f: f.write(text)
+        os.replace(tmp, dest)
+    except BaseException:
+        try: os.unlink(tmp)
+        except OSError: pass
+        raise
+
 def main(argv):
     if "--selftest" in argv:
         inst = [{"type_id": "A", "instance_id": "A-1", "lifecycle": "CLAIMABLE", "side": "noema"},
@@ -111,7 +125,13 @@ def main(argv):
         assert "## TESTING" in s and "- A v3 stars 2/5" in s and "A-1 CLAIMABLE" in s
         assert "- B v2 stars 5/5" in s and "- C (asset/?)" in s and "Claimable now 2" in s
         assert "- D v7 stars 0/5" in s and "D-1 CLAIMABLE" in s  # first-round type, no ledger row yet
-        print("pipeline selftest 5/5 PASS"); return 0
+        assert s.count("# PIPELINE") == 1 and s.count("## GRADUATED") == 1
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            dest = os.path.join(td, "PIPELINE.md")
+            write_atomic(dest, "one\n"); write_atomic(dest, "two\n")
+            assert open(dest).read() == "two\n" and os.listdir(td) == ["PIPELINE.md"]
+        print("pipeline selftest 7/7 PASS"); return 0
     text = render(*collect())
     dest = os.path.join(PLANS, "plan", "PIPELINE.md")
     if "--check" in argv:
@@ -120,7 +140,7 @@ def main(argv):
         strip = lambda s: "\n".join(l for l in s.splitlines() if not l.startswith("# PIPELINE"))
         if strip(cur) != strip(text): print("PIPELINE.md stale: rerun pipeline.py"); return 1
         print("PIPELINE.md current"); return 0
-    open(dest, "w", encoding="utf-8").write(text)
+    write_atomic(dest, text)
     print(f"wrote {dest} ({len(text.splitlines())} lines)"); return 0
 
 if __name__ == "__main__":

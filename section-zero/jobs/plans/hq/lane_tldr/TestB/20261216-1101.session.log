@@ -1,0 +1,9 @@
+session_id: testb-1101-e672bd4a99f8
+11:02:02 step 0 RUN read OPS-LANE-TLDR v11 + prev TLDR 1058 + resp listing
+11:02:02 step 0 EXIT 0 prev 1058 has resp; type v11 read
+11:02:14 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo); python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1101 --side ravi --claim
+11:02:40 step 1 EXIT 3 NONE claimable; review-instead PDF-PANEL-IMAGE-U11S6P14-noema-PROD (not claimed, worker stops per exit 3)
+11:02:40 DECIDE picked none per lane_wake exit 3; no instance run
+11:02:40 step 2 RUN write TLDR 20261216-1101.md; validate picked-none shape (grep checks)
+11:02:40 step 2 EXIT 0 TLDR shape ok
+11:02:47 step 3 RUN python3 plans/context/jobcommit.py TLDR-B1101 "TestB 1101 TLDR picked none" --files plans/hq/lane_tldr/TestB/20261216-1101.md plans/hq/lane_tldr/TestB/20261216-1101.session.log --author ravi

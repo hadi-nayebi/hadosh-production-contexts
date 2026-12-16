@@ -1,0 +1,16 @@
+session_id: context-1059-202612161059-w1
+10:59:12 step 1 RUN ls plans/hq/lane_tldr/Context/ | tail -30; cat plans/job_types/ops/OPS-LANE-TLDR.md
+10:59:20 step 1 EXIT 0 OPS-LANE-TLDR v11 read; previous TLDR 1056 with resp present
+10:59:34 step 2 RUN date; cat plans/hq/lane_tldr/Context/20261216-1056.md; head session log
+10:59:34 step 2 EXIT 0 stamp 20261216-1059; prior picked-none shape read
+11:00:00 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+11:00:06 step 3 EXIT 0 fresh head 4890bfa391bb batch 10:59:53
+11:00:06 step 4 RUN cd ~/workspace/section-zero/polish && python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1059 --side ravi --claim
+11:00:42 step 4 EXIT 3 NONE claimable (killed none, running own none, blocked own none)
+11:00:42 DECIDE picked none exit 3, write MINIMAL TLDR, claim nothing
+11:01:00 step 5 RUN write TLDR file plans/hq/lane_tldr/Context/20261216-1059.md
+11:01:05 step 5 EXIT 0 TLDR written
+11:01:05 step 6 RUN grep -c bound lines in TLDR (picked/stamps/checks/commit/findings/session/history_read/actions/worker_session)
+11:01:15 step 6 EXIT 0 each bound line exactly once
+11:01:15 step 7 RUN python3 plans/context/jobcommit.py TLDR-1059 "Context 1059 picked none" --files plans/hq/lane_tldr/Context/20261216-1059.md plans/hq/lane_tldr/Context/20261216-1059.session.log --author ravi
+11:01:46 step 7 EXIT 0 jobcommit QUEUED TLDR-1059
