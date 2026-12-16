@@ -7,7 +7,7 @@ Do not edit by hand. Rebuild: `python3 build_index.py`. Check: `python3 build_in
 
 **By owner (writer):** Noema 52 · Ravi 46
 
-**Verdict now:** accept 86 · problems 8 · stale 4  ·  **Kind:** atomic 91 · composite 7
+**Verdict now:** accept 87 · problems 9 · stale 2  ·  **Kind:** atomic 91 · composite 7
 
 Verdict = latest review by the assigned reviewer: accept, problems, or stale (it reviewed an older version).
 Later = parked DO LATER findings in `_later/<TYPE>.md`.
@@ -23,12 +23,12 @@ Later = parked DO LATER findings in `_later/<TYPE>.md`.
 | Type | Purpose | Owner | Reviewer | Kind | Min | Flow | Depth | v | Verdict | Later |
 |---|---|---|---|---|---|---|---|---|---|---|
 | [UNIT-PDF](pdf/UNIT-PDF.md) | Grow one unit's storyboard PDF from locked transcript to Hadi's 100 | Ravi | Noema | composite | 10 | transcript->PDF | unit | 10 | accept (r9) | 4 |
-| [PDF-SEGMENT](pdf/PDF-SEGMENT.md) | Split a unit's locked transcript into page-sized segments | Ravi | Noema | atomic | 9 | transcript->PDF | segment | 12 | problems (r14) | 0 |
+| [PDF-SEGMENT](pdf/PDF-SEGMENT.md) | Split a unit's locked transcript into scene-sized segments | Ravi | Noema | atomic | 9 | transcript->PDF | segment | 14 | problems (r15) | 0 |
 | [PDF-SEG-CONTEXT](pdf/PDF-SEG-CONTEXT.md) | Segment context pack | Noema | Ravi | atomic | 7 | transcript->PDF | segment | 8 | accept (r8) | 0 |
 | [PDF-SEG-DRAFT](pdf/PDF-SEG-DRAFT.md) | Segment draft layout+balloons+effects | Noema | Ravi | atomic | 9 | transcript->PDF | segment | 6 | stale (r6) | 0 |
 | [PDF-PANEL-IMAGE](pdf/PDF-PANEL-IMAGE.md) | One generated panel image | Noema | Ravi | atomic | 4 | transcript->PDF | segment | 7 | problems (r7) | 0 |
-| [PDF-SEG-IMAGE](pdf/PDF-SEG-IMAGE.md) | Place panels and letter balloons | Noema | Ravi | atomic | 6 | transcript->PDF | segment | 7 | stale (r7) | 1 |
-| [PDF-ASSEMBLE](pdf/PDF-ASSEMBLE.md) | Assemble unit PDF | Noema | Ravi | atomic | 8 | transcript->PDF | unit | 8 | stale (r8) | 2 |
+| [PDF-SEG-IMAGE](pdf/PDF-SEG-IMAGE.md) | Place panels and letter balloons | Noema | Ravi | atomic | 6 | transcript->PDF | segment | 7 | problems (r8) | 1 |
+| [PDF-ASSEMBLE](pdf/PDF-ASSEMBLE.md) | Assemble unit PDF | Noema | Ravi | atomic | 8 | transcript->PDF | unit | 8 | accept (r9) | 2 |
 | [PDF-LEGIBILITY](pdf/PDF-LEGIBILITY.md) | Legibility proof phone size | Noema | Ravi | atomic | 5 | transcript->PDF | unit | 6 | problems (r7) | 1 |
 | [PDF-RAISE10](pdf/PDF-RAISE10.md) | Review-edit a unit PDF to raise its honest score by about 10 | Ravi | Noema | atomic | 10 | transcript->PDF | unit | 7 | accept (r9) | 2 |
 | [PDF-FRESH-CHECK](pdf/PDF-FRESH-CHECK.md) | Independently score one exact PDF sha against the standards | Ravi | Noema | atomic | 10 | review | unit | 9 | accept (r10) | 3 |

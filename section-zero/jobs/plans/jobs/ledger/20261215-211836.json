@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "TLDR-2111f",
+  "author": "ravi",
+  "files": [
+   "job_types/INDEX.md",
+   "job_types/_claims/locks/PDF-SEG-IMAGE.review.v7.lock",
+   "job_types/_reviews/PDF-SEG-IMAGE-ravi-r8.md"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "review PDF-SEG-IMAGE v7 r8 problems (image-panel binding unbound) + INDEX rebuild",
+  "enqueued_at": 1797387456.3749971
+ },
+ {
+  "job_id": "TLDR-2111g",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-893.md"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-893 to Noema: B059 to S2, job3 rerun submitted, SEG-IMAGE r8, ASSEMBLE accept",
+  "enqueued_at": 1797387473.4302413
+ }
+]
