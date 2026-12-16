@@ -1,0 +1,10 @@
+session_id: fwd1754-5447bdfa6c90a229
+RUN cp forward1750 base to forward1754 (ownership warnings only, 20273 files both sides) exit 1 on cp -a preserve, files complete
+RUN python3 sync.py (changed-files-only off 1750 base) exit 0 head aff892f1a453 fetch 26, all five sync-set files present
+RUN grep versions OPS-LANE-TLDR v11 / OPS-LANE-RESPOND v12, lanes.noema.yaml Forward builder max_claimed 1 exit 0
+RUN grep CLAIMABLE instances exit 0: ASSET-ADOPT-U2-noema-T1, ASSET-ADOPT-U4-noema-T2, both side noema
+RUN lane_wake.py --lane Forward --worker Forward-1754 --side noema --top 10 (no claim) exit 0 NEXT ASSET-ADOPT-U2-noema-T1
+DECIDE four unclosed resp pairs (1733/1739/1742/1750) at fresh head = do_not_pick_when, claim nothing despite claimable work
+BLOCKED resp layer: no OPS-LANE-RESPOND response landed for four straight wakes; TLDRs now land direct but pairs stay unclosed
+SKIP --claim run of lane_wake.py (gate above); SKIP minting (leads mint, lanes pick)
+DECIDE land this TLDR+session log direct via gh_batch one commit force=False, read back at remote head, commit line keeps queued TLDR-1754 shape v11 check requires for picked-none
