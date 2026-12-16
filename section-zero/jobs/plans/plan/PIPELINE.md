@@ -1,18 +1,22 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T09:17:46Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T09:24:46Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 95: BLOCKED 2, CLAIMABLE 4, DONE 63, ESCALATED 5, HELD 10, INVALIDATED 5, REJECTED 2, SUBMITTED 4. Claimable now 4 (noema/production 1, ravi/production 2, ravi/test 1); awaiting cross-review 4.
+Instances 102: BLOCKED 2, CLAIMABLE 9, DONE 63, ESCALATED 5, HELD 10, INVALIDATED 5, REJECTED 3, SUBMITTED 5. Claimable now 9 (noema/production 1, noema/test 1, ravi/production 4, ravi/test 3); awaiting cross-review 5.
 
 ## TESTING (in star rounds, not graduated)
 
 - OPS-LANE-RESPOND v9 stars 0/5 | no instances
 - OPS-LANE-TLDR v10 stars 0/5 | no instances
-- PDF-SEG-IMAGE v10 stars 1/5 | CLAIMABLE 1, DONE 2, REJECTED 1, SUBMITTED 1
+- PDF-SEG-IMAGE v10 stars 1/5 | CLAIMABLE 2, DONE 2, REJECTED 1, SUBMITTED 2
   - PDF-SEG-IMAGE-U8S1-noema-R2 SUBMITTED
   - PDF-SEG-IMAGE-U8S1-ravi-R2 CLAIMABLE
+  - PDF-SEG-IMAGE-U9S1-noema-R3 SUBMITTED
+  - PDF-SEG-IMAGE-U9S1-ravi-R3 CLAIMABLE
 
 ## GRADUATED (production instances minted for this video)
 
-- PDF-PANEL-IMAGE v8 stars 5/5 | no instances
+- PDF-PANEL-IMAGE v8 stars 5/5 | CLAIMABLE 2
+  - PDF-PANEL-IMAGE-U6S1P2-noema-PROD CLAIMABLE
+  - PDF-PANEL-IMAGE-U6S1P2-ravi-PROD CLAIMABLE
 - PDF-SEG-CONTEXT v12 stars 5/5 post-star versions [11, 12] | CLAIMABLE 1, ESCALATED 2, HELD 1
   - PDF-SEG-CONTEXT-U9S2-ravi-PROD CLAIMABLE
   - PDF-SEG-CONTEXT-U9S3-ravi-PROD HELD held_on PDF-SEG-CONTEXT-U9S2-ravi-PROD
@@ -23,10 +27,10 @@ Instances 95: BLOCKED 2, CLAIMABLE 4, DONE 63, ESCALATED 5, HELD 10, INVALIDATED
   - PDF-SEG-DRAFT-U9S3-ravi-PROD ESCALATED held_on PDF-SEG-CONTEXT-U9S3-ravi-PROD,plans/job_instances/PDF-SEG-CONTEXT-U9S3-ravi-PROD/context_pack.md
   - PDF-SEG-DRAFT-U9S4-ravi-PROD ESCALATED held_on PDF-SEG-CONTEXT-U9S4-ravi-PROD,plans/job_instances/PDF-SEG-CONTEXT-U9S4-ravi-PROD/context_pack.md
   - PDF-SEG-DRAFT-U9S5-ravi-PROD ESCALATED held_on PDF-SEG-CONTEXT-U9S5-ravi-PROD,plans/job_instances/PDF-SEG-CONTEXT-U9S5-ravi-PROD/context_pack.md
-- PDF-SEGMENT v16 stars 5/5 | BLOCKED 2, CLAIMABLE 2, DONE 4, REJECTED 1, SUBMITTED 1
-  - PDF-SEGMENT-U10-noema-PROD CLAIMABLE
+- PDF-SEGMENT v16 stars 5/5 | BLOCKED 2, CLAIMABLE 2, DONE 4, REJECTED 2, SUBMITTED 1
+  - PDF-SEGMENT-U10-noema-PROD SUBMITTED
   - PDF-SEGMENT-U13-ravi-PROD CLAIMABLE
-  - PDF-SEGMENT-U7-ravi-PROD-R SUBMITTED
+  - PDF-SEGMENT-U7-ravi-PROD-R-R CLAIMABLE
 
 ## NEXT-TO-TEST (95 catalog types, no instance yet; upstream group first, rank inside a group by instances graduation unlocks — set at mint planning)
 
