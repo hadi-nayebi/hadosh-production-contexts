@@ -7,7 +7,7 @@ Do not edit by hand. Rebuild: `python3 build_index.py`. Check: `python3 build_in
 
 **By owner (writer):** Noema 52 · Ravi 46
 
-**Verdict now:** accept 95 · problems 1 · stale 2  ·  **Kind:** atomic 91 · composite 7
+**Verdict now:** accept 96 · problems 1 · stale 1  ·  **Kind:** atomic 91 · composite 7
 
 Verdict = latest review by the assigned reviewer: accept, problems, or stale (it reviewed an older version).
 Later = parked DO LATER findings in `_later/<TYPE>.md`.
@@ -25,7 +25,7 @@ Later = parked DO LATER findings in `_later/<TYPE>.md`.
 | [UNIT-PDF](pdf/UNIT-PDF.md) | Grow one unit's storyboard PDF from locked transcript to Hadi's 100 | Ravi | Noema | composite | 10 | transcript->PDF | unit | 10 | accept (r9) | 4 |
 | [PDF-SEGMENT](pdf/PDF-SEGMENT.md) | Split a unit's locked transcript into scene-sized segments | Ravi | Noema | atomic | 9 | transcript->PDF | segment | 16 | accept (r18) | 0 |
 | [PDF-SEG-CONTEXT](pdf/PDF-SEG-CONTEXT.md) | Segment context pack | Noema | Ravi | atomic | 7 | transcript->PDF | segment | 9 | accept (r9) | 0 |
-| [PDF-SEG-DRAFT](pdf/PDF-SEG-DRAFT.md) | Segment draft layout+balloons+effects | Noema | Ravi | atomic | 9 | transcript->PDF | segment | 9 | stale (r9) | 2 |
+| [PDF-SEG-DRAFT](pdf/PDF-SEG-DRAFT.md) | Segment draft layout+balloons+effects | Noema | Ravi | atomic | 9 | transcript->PDF | segment | 10 | stale (r10) | 2 |
 | [PDF-PANEL-IMAGE](pdf/PDF-PANEL-IMAGE.md) | One generated panel image | Noema | Ravi | atomic | 4 | transcript->PDF | segment | 8 | accept (r9) | 0 |
 | [PDF-SEG-IMAGE](pdf/PDF-SEG-IMAGE.md) | Place panels and letter balloons | Noema | Ravi | atomic | 6 | transcript->PDF | segment | 9 | accept (r10) | 1 |
 | [PDF-ASSEMBLE](pdf/PDF-ASSEMBLE.md) | Assemble unit PDF | Noema | Ravi | atomic | 8 | transcript->PDF | unit | 8 | accept (r9) | 2 |
@@ -143,7 +143,7 @@ Later = parked DO LATER findings in `_later/<TYPE>.md`.
 | [OPS-TLDR](ops/OPS-TLDR.md) | Lead TLDR wake contract (work block, report last) | Noema | Ravi | atomic | 25 | ops | none | 6 | accept (r5) | 1 |
 | [OPS-MANIFESTO](ops/OPS-MANIFESTO.md) | Hourly manifesto: time-of-day account, chart, voice | Ravi | Noema | atomic | 25 | ops | none | 6 | accept (r7) | 2 |
 | [OPS-COMMS](ops/OPS-COMMS.md) | Answer the other lead inbox and keep the channel proven | Ravi | Noema | atomic | 7 | ops | none | 8 | accept (r12) | 7 |
-| [OPS-LIAISON-SWEEP](ops/OPS-LIAISON-SWEEP.md) | Noema liaison sweep (measure and list; OPS-COMMS answers, OPS-INFRA-REPAIR repairs) | Noema | Ravi | atomic | 9 | ops | none | 7 | stale (r7) | 1 |
+| [OPS-LIAISON-SWEEP](ops/OPS-LIAISON-SWEEP.md) | Noema liaison sweep (measure and list; OPS-COMMS answers, OPS-INFRA-REPAIR repairs) | Noema | Ravi | atomic | 9 | ops | none | 7 | accept (r8) | 1 |
 | [OPS-SELF-MAINT](ops/OPS-SELF-MAINT.md) | Self maintenance of own instruction layer | Noema | Ravi | atomic | 9 | ops | none | 5 | accept (r7) | 2 |
 | [OPS-INFRA-REPAIR](ops/OPS-INFRA-REPAIR.md) | Infra repair of a named failing probe (provisioning is a dispatcher probe, not this type) | Noema | Ravi | atomic | 10 | ops | none | 4 | accept (r6) | 1 |
 | [OPS-CONDENSE](ops/OPS-CONDENSE.md) | Condense finished work into lessons, standards and type fixes | Ravi | Noema | atomic | 10 | ops | none | 7 | accept (r9) | 5 |
