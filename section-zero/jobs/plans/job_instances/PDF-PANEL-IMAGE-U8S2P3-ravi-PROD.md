@@ -72,12 +72,12 @@ deliverables:
     && awk -v t='P3' '{for(i=1;i<=NF;i++) if($i==t) f=1} END{exit !f}' plans/job_instances/PDF-SEG-DRAFT-U8S2-ravi-PROD/briefs/P3.txt
 - kind: hq_note
   path: plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U8S2P3-ravi-PROD-submit.md
-  check: python3 plans/core/jobs/container_checks.py note plans/hq/ravi/PDF-PANEL-IMAGE-U8S2P3-ravi-PROD-submit.md --instance PDF-PANEL-IMAGE-U8S2P3-ravi-PROD --keys result
+  check: python3 plans/core/jobs/container_checks.py note plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U8S2P3-ravi-PROD-submit.md --instance PDF-PANEL-IMAGE-U8S2P3-ravi-PROD --keys result
 git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U8S2P3-ravi-PROD
 type_version: 8
-lifecycle: HELD
+lifecycle: CLAIMABLE
 held_on: lead_inbox fixed inbox_ravi tldr0647 [L:mint]; image+provenance+note already pass, re-pick to seal
 objective: PANEL-IMAGE production panel P3 image for Unit 8 S2 from DONE PDF-SEG-DRAFT-U8S2-ravi-PROD draft; graduated type, mint-ahead tldr0642 (D24 depth, ravi claimable 2); CLAIMABLE lane pick, not a
   star round; not shown to Hadi before Unit 6 stamped
@@ -108,8 +108,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: TestB-0646
-claimed_at: '2026-12-16T11:47:16+00:00'
+claimed_by: ''
+claimed_at: ''
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -135,11 +135,12 @@ history:
 - '2026-12-16T11:48:40+00:00 CLAIMED->BLOCKED hq_note mint mismatch: lead_inbox=ravi gives plans/hq/ravi/PDF-PANEL-IMAGE-U8S2P3-ravi-PROD-submit.md but target_files names plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U8S2P3-ravi-PROD-submit.md;
   fix mint lead_inbox=inbox_ravi (also U8S3P4-P6) then reactivate, image+provenance already pass'
 - 2026-12-16T11:49:19+00:00 BLOCKED->HELD lead_inbox fixed inbox_ravi tldr0647 [L:mint]; image+provenance+note already pass, re-pick to seal
-kill_at: '2026-12-16T11:57:16+00:00'
+- 2026-12-16T12:08:02+00:00 HELD->CLAIMABLE
+kill_at: ''
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 5341d575488ecaed8c0a8ed5b8ef27d9f955ccbcfc62ef93ba7a820155b55409
 held_since: '2026-12-16T11:49:19+00:00'
-paused_minutes: 0.0
+paused_minutes: 18.7
 held_count: 1
 ---
 # PDF-PANEL-IMAGE — One generated panel image

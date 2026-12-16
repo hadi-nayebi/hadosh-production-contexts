@@ -72,23 +72,22 @@ deliverables:
     && awk -v t='P6' '{for(i=1;i<=NF;i++) if($i==t) f=1} END{exit !f}' plans/job_instances/PDF-SEG-DRAFT-U9S2-ravi-PROD/briefs/P6.txt
 - kind: hq_note
   path: plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U9S2P6-ravi-PROD-submit.md
-  check: python3 plans/core/jobs/container_checks.py note plans/hq/ravi/PDF-PANEL-IMAGE-U9S2P6-ravi-PROD-submit.md --instance PDF-PANEL-IMAGE-U9S2P6-ravi-PROD --keys result
+  check: python3 plans/core/jobs/container_checks.py note plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U9S2P6-ravi-PROD-submit.md --instance PDF-PANEL-IMAGE-U9S2P6-ravi-PROD --keys result
 git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U9S2P6-ravi-PROD
 type_version: 8
-lifecycle: BLOCKED
-held_on: 'step 2 prompt input: 2 verbatim generations both drew speech balloons despite prompt ban (gen1 empty balloons kept as evidence, gen2 pseudo-text); language-cluster/comic-collage wording invites
-  balloons, upstream prompt fix needed, never quietly re-prompt; hq_note check path plans/hq/ravi vs target inbox_ravi mint mismatch, both notes written'
+lifecycle: CLAIMABLE
+held_on: 'watchdog0658 mint fix landed in this commit: hq_note check path inbox_ravi (U9S2P6 also upstream prompt wording)'
 objective: PANEL-IMAGE production panel P6 image for Unit 9 S2 from DONE PDF-SEG-DRAFT-U9S2-ravi-PROD draft; graduated type, mint-ahead tldr0647 (D24 depth, ravi claimable drained to 1 as lanes claimed
   U8 panels); CLAIMABLE lane pick, not a star round; not shown to Hadi before Unit 6 stamped
 source:
 - path: plans/job_instances/PDF-SEG-DRAFT-U9S2-ravi-PROD/draft.json
-  sha: 640f4557b2c5ead099158aded1890b3bbadad960
+  sha: 02c24b14340e816364468167cc7ff753c169cf45
 - path: plans/job_instances/PDF-SEG-DRAFT-U9S2-ravi-PROD/briefs/P6.txt
-  sha: de207a598d9179af4e161918064dbde2f948d06f
+  sha: f2936b056ea1142675391b96f656d01e84ef41ab
 - path: plans/job_instances/PDF-SEG-DRAFT-U9S2-ravi-PROD/briefs/P6.prompt.txt
-  sha: d028882d3c38117bc46adb36b433884c4c3d4af0
+  sha: a35b5cc9da1156cb86570a2dfcac22e3e41891ae
 - path: plans/context/STANDARDS.draft.json
   sha: 903f9070b37e40fd317949a1bc73db23c023922d
 scope:
@@ -109,8 +108,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Context-0653
-claimed_at: '2026-12-16T11:53:37+00:00'
+claimed_by: ''
+claimed_at: ''
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -135,10 +134,14 @@ history:
 - 2026-12-16T11:53:37+00:00 CLAIMABLE->CLAIMED by Context-0653
 - '2026-12-16T11:55:22+00:00 CLAIMED->BLOCKED step 2 prompt input: 2 verbatim generations both drew speech balloons despite prompt ban (gen1 empty balloons kept as evidence, gen2 pseudo-text); language-cluster/comic-collage
   wording invites balloons, upstream prompt fix needed, never quietly re-prompt; hq_note check path plans/hq/ravi vs target inbox_ravi mint mismatch, both notes written'
-kill_at: '2026-12-16T12:03:37+00:00'
+- '2026-12-16T12:08:02+00:00 BLOCKED->HELD watchdog0658 mint fix landed in this commit: hq_note check path inbox_ravi (U9S2P6 also upstream prompt wording)'
+- 2026-12-16T12:08:02+00:00 HELD->CLAIMABLE
+kill_at: ''
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 5341d575488ecaed8c0a8ed5b8ef27d9f955ccbcfc62ef93ba7a820155b55409
-held_since: '2026-12-16T11:55:22+00:00'
+held_since: '2026-12-16T12:08:02+00:00'
+paused_minutes: 0.0
+held_count: 1
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start
