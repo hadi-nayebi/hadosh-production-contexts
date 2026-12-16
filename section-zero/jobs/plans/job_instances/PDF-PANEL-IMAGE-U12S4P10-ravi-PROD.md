@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U12S4P10-ravi-PROD
 type_version: 8
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: PANEL-IMAGE production panel P10 image for Unit 12 S4 from DONE PDF-SEG-DRAFT-U12S4-ravi-PROD draft; graduated type, even-unit Ravi scope, mint-ahead tldr0744 (ravi claimable depth 2, Context
   0735/0738 picked-none); CLAIMABLE for lane pick, not a star round, no hand run
@@ -134,10 +134,20 @@ history:
 - 2026-12-16T12:54:10+00:00 CLAIMABLE->CLAIMED by TestB-0752
 - 2026-12-16T12:56:02+00:00 CLAIMED->RUNNING
 - 2026-12-16T12:56:02+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U12S4P10-ravi-PROD/P10.png
+- 2026-12-16T13:07:41+00:00 SUBMITTED->IN_REVIEW by noema-queueR220
+- 2026-12-16T13:07:41+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T13:04:10+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U12S4P10-ravi-PROD/P10.png
+reviewed_at: '2026-12-16T13:07:41+00:00'
+review_wait_minutes: 11.7
+review:
+  by: noema-queueR220
+  verdict: 'yes'
+  evidence: 'checks verbatim 3/3 exit 0; pixels sample 5 claims 0 wrong: stacked tile rows, glowing threads back from final top tile to earlier tiles, blank-cover paper sheet right, dark void, no readable
+    text'
+  at: '2026-12-16T13:07:41+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start
