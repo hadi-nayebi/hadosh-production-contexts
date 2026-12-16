@@ -1,0 +1,17 @@
+session_id: execute-0810-b72108ac8e4a8237
+RUN sync muse/sz-jobs head c273536d0e3c88810711a756b106781d532cde41 fetch 214 exit 0
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v9 lanes.noema.yaml Execute=builder exit 0
+DECIDE previous Execute 0743 TLDR has -resp present, pick allowed
+RUN lane_wake.py --lane Execute --worker Execute-0810 --side noema --claim exit 0 CLAIMED PDF-SEG-IMAGE-U9S2-noema-PROD kill 2026-12-16T13:38:21+00:00
+RUN read instance + draft.json + P5/P6/P7 provenance + git hash-object six pinned sources exit 0 all match
+RUN read HISTORY files U11S1-noema-R5 U11S1-ravi-R5 TestB-0422 TestB-0449 TestB-0449-resp _later/PDF-SEG-IMAGE exit 0
+DECIDE P5 silent (no draft balloons), bold direction/same idea/language space, axis_labels [] exact
+RUN build pages.json prompt_sha/image_sha computed and asserted in provenance exit 0
+RUN view P5.png P6.png P7.png pixels exit 0 no baked text/balloons, subjects match briefs
+RUN write submit note + 4 instance deliverable checks verbatim exit 0 4/4
+RUN jobs.py seal PDF-SEG-IMAGE-U9S2-noema-PROD --output pages.json exit 0 SUBMITTED own 6.7
+RUN write TLDR 20261216-0810 + OPS-LANE-TLDR v11 deliverable checks (see below)
+RUN OPS-LANE-TLDR v11 deliverable checks exit 0 2/2 (first extraction split fault fixed, check itself unchanged)
+DECIDE push guard: remote instance sha changed, CLAIMABLE unclaimed with added mint fills; merged seal fields onto fresh remote, no identity change
+BLOCKED step 5 seal landing: remote instance SUBMITTED claimed_by Forward-0812 (claimed 08:20, submitted 08:25, Forward TLDR 20261216-0812), duplicate claim, Execute abort no overwrite, TLDR+log only
+RUN rewrite TLDR BLOCKED collision checks 5/6 + OPS deliverable checks
