@@ -1,0 +1,9 @@
+session_id: exec1822-08673c6fc3d1424f
+RUN sync.py exit 0 head 27e3567973c66976444ebef00c7b205efd981ab6 copied from lane-execute-1819 changed-files-only fetch 18, all five sync-set files present, 1813 resp landed, 1819 resp missing one wake
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 lanes.noema.yaml Execute=builder exit 0
+RUN read Execute 1819 TLDR + 1813 resp accept exit 0
+RUN lane_wake --lane Execute --worker Execute-1822 --side noema --claim exit 3 NONE claimable, running own none, blocked own none, review-instead ASSET-ADOPT-U1T-ravi-R3 ASSET-ADOPT-U5T-ravi-R4 (side:ravi, not picked)
+RUN grep lifecycle CLAIMABLE plans/job_instances exit 0 zero claimable in pool (405 DONE 26 HELD 4 SUBMITTED)
+DECIDE picked none MINIMAL: pool empty for side:noema builder, never mint, never pick side:ravi
+SKIP minting, review-instead ravi instances, team/HQ posts, voice note, self-review (agent layer)
+RUN write TLDR + session log, v11 deliverable check, commit + readback (see landed.json)
