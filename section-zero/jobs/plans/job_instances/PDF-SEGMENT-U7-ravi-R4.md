@@ -94,6 +94,8 @@ git_schema: {}
 written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U7-ravi-R4
+side: ravi
+priority: 10
 type_version: 16
 lifecycle: CLAIMABLE
 held_on: ''

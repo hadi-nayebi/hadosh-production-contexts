@@ -24,9 +24,23 @@ def standards_for(fm):
     doc = _j.load(open(vj))
     return vj, doc.get("standards") or {k: v for k, v in doc.items() if not k.startswith("_")}
 
+
+def selftest():
+    import tempfile
+    d = tempfile.mkdtemp(); ok = 0
+    bare = os.path.join(d, "STANDARDS.draft.json"); _j.dump({"transcript": [1], "visual": [2], "_about": "x"}, open(bare, "w"))
+    wrap = os.path.join(d, "video.json"); _j.dump({"standards": {"transcript": [1]}}, open(wrap, "w"))
+    fm = {"source": [{"path": "plans/context/compartments/unit-07.json"}, {"path": bare}]}
+    vj, std = standards_for(fm); assert vj == bare and std["visual"] == [2] and "_about" not in std; ok += 1  # pinned bare shape (2340 F1)
+    assert standards_for({"video_json": wrap})[1]["transcript"] == [1]; ok += 1                                # wrapped shape
+    try: standards_for({"video_json": os.path.join(d, "nope.json")}); raise AssertionError
+    except Exception: ok += 1                                                                                  # unreadable refuses
+    print(f"lane_wake selftest PASS {ok}/3")
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--lane", required=True); ap.add_argument("--worker", required=True)
     ap.add_argument("--tags"); ap.add_argument("--claim", action="store_true")
+    ap.add_argument("--side", help="only pick instances minted for this side (ravi|noema); 2340 Ravi lane picked Noema instance")
     ap.add_argument("--top", type=int, default=0, help="also list the next N candidates with a history flag (Hadi 23:34)"); a = ap.parse_args()
     killed = jobs.kill_scan(); unlocked = jobs.readiness()
     mine = [(fm["instance_id"], fm["lifecycle"]) for _, fm, _ in jobs.all_inst()
@@ -34,16 +48,23 @@ def main():
     print(f"[lane {a.lane}] killed now: {killed or 'none'} · unlocked: {len(unlocked)} {unlocked or '[]'} · open own: {mine or 'none'}")  # wake2333 F3: name unlocked ids, cap-HELD audit per wake
     if mine:
         print("FINISH OWN FIRST:", ", ".join(i for i, _ in mine)); sys.exit(0)
-    n = jobs.next_for(a.lane, a.tags.split(",") if a.tags else None)
+    n = jobs.next_for(a.lane, a.tags.split(",") if a.tags else None, side=a.side)
     if not n:
         subs = [fm["instance_id"] for _, fm, _ in jobs.all_inst() if fm.get("lifecycle") == "SUBMITTED"
                 and not (fm.get("claimed_by") or "").startswith(a.lane)]
         print("NONE claimable." + (f" Review instead (non-maker): {subs[:5]}" if subs else "")); sys.exit(3)
     _, _, iid, p, fm, body = n
     if a.top:
-        for c in jobs.next_for(a.lane, a.tags.split(",") if a.tags else None, top=a.top):
+        for c in jobs.next_for(a.lane, a.tags.split(",") if a.tags else None, top=a.top, side=a.side):
             hb = history.history_block(c[4]); print(f"CANDIDATE {c[2]} ({c[4].get('type_id')}, prio {c[4].get('priority', 50)})" + (" · HAS HISTORY" if hb else ""))
     if not a.claim: print(f"NEXT {iid} ({fm.get('type_id')}, {fm.get('estimated_minutes')}m)"); sys.exit(0)
+    req = fm.get("standards_groups") or fm.get("requires_standards") or []
+    vj = std = None
+    if req:
+        try: vj, std = standards_for(fm)
+        except Exception as e: print(f"STANDARDS: cannot read: {e} — STOP, do not run without them (nothing claimed)"); sys.exit(4)
+        miss = [k for k in req if k not in std]
+        if miss: print(f"STANDARDS MISSING in {vj}: {miss} — STOP, held_on standards (nothing claimed)"); sys.exit(4)
     fm = jobs.claim(iid, a.worker)
     overlay = os.path.join(jobs.TYPES, "lanes", a.lane + ".md")
     print(f"CLAIMED {iid} · kill at {fm['kill_at']} ({fm['kill_at_minutes']} min)\n"
@@ -52,12 +73,7 @@ def main():
     hb = history.history_block(fm)          # injected like the standards: past attempts, causes, session logs, parked problems
     if hb: print(hb)
     if os.path.exists(overlay): print("LANE OVERLAY:\n" + open(overlay).read())
-    req = fm.get("standards_groups") or fm.get("requires_standards") or []
     if req:
-        try: vj, std = standards_for(fm)
-        except Exception as e: print(f"STANDARDS: cannot read: {e} — STOP, do not run without them"); sys.exit(4)
-        miss = [k for k in req if k not in std]
-        if miss: print(f"STANDARDS MISSING in {vj}: {miss} — STOP, held_on standards"); sys.exit(4)
         print(f"PROJECT STANDARDS from {vj} — defined for this project; apply them where relevant:")
         for k in req: print(f"--- video · {k} ---\n" + _j.dumps(std[k], indent=1, ensure_ascii=False))
         # Unit (and rare beat) standards are APPENDED, never replace the video's (Hadi 2026-12-15 02:07).
@@ -82,4 +98,6 @@ def main():
                         print(f"--- beat {beats[i].get('id', i)} · {k} (rare, this beat only) ---\n" + _j.dumps(bstd[k], indent=1, ensure_ascii=False))
     print("TYPE INSTRUCTIONS:\n" + body)
 
-if __name__ == "__main__": main()
+if __name__ == "__main__":
+    if sys.argv[1:] == ["--selftest"]: selftest()
+    else: main()

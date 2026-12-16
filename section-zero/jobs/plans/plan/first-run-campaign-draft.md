@@ -595,3 +595,24 @@ Rounds 1-4 all ran Unit 6 (R4 minted U6 before the rule landed, ea74eaf77; kept 
 
 ## History injection (Hadi 2026-12-15 23:34) — owed type text
 Picker now injects HISTORY like standards (`core/jobs/history.py`, selftest 7/7; lane_wake prints it after claim, `--top N` flags candidates with history). Redo `-R` and reactivate keep `attempt_history` + `redo_of` link in git. Owed at the next allowed bump (no star loops, run_evidence = first history-injected pair): OPS-LANE-TLDR step 1/TLDR shape gets `history_read:`; OPS-LANE-RESPOND step 2 checks it. Already live in the Context cron body Parts A/B.
+
+### Status 2026-12-15 23:46 — standards injection fixed, side filter added
+- Context 2340 picked PDF-SEGMENT-U7-noema-R4 (Ravi lane, Noema instance:
+  no side field, alphabetical tie-break) and BLOCKED correctly: lane_wake
+  read ./video.json, ignoring the pinned STANDARDS.draft.json (bare groups).
+  Same root as 2320 PANEL-IMAGE. Session clean (RUN 16, no SKIP/shortcut),
+  history_read answered; pair earns no TLDR star while F1/F2 were unrouted,
+  both now fixed/routed this wake.
+- Fix: lane_wake standards_for (env/fill/pinned source, both shapes) +
+  validate BEFORE claim (STOP no longer leaves a BLOCKED own-instance that
+  makes the next wake pick none, cf. 2330) + --selftest 3/3; jobs.next_for
+  side filter + lane_wake --side; CLAIMABLE clears stale claimed_by.
+  jobs selftest 59/59, history 10/10, check_types 0 defects.
+- U7-noema-R4 front matter was sync-corrupted (duplicate lifecycle/held_on,
+  kill_at inside history, stray history line): repaired, BLOCKED->HELD->
+  CLAIMABLE with the fix as the change. All 8 R4 instances now carry
+  side + priority (ravi 10, noema 20). Probe: --side ravi NEXT U7-ravi-R4,
+  --side noema NEXT U7-noema-R4. Context cron mirror: --side ravi added,
+  PART A voice-note order already removed (F2); live cron body needs the
+  same two edits from main.
+- Stars unchanged: SEGMENT/CONTEXT/DRAFT 3/5, OPS pair 0/5, graduated 0/98.

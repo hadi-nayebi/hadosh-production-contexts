@@ -123,6 +123,7 @@ def move(fm, new, note=""):
         fm["paused_minutes"] = round(fm.get("paused_minutes", 0) + paused, 1)
         if fm.get("kill_at"): fm["kill_at"] = iso(parse_t(fm["kill_at"]) + dt.timedelta(minutes=paused))
     if new == "HELD": fm["held_count"] = fm.get("held_count", 0) + 1
+    if new == "CLAIMABLE": fm["claimed_by"] = fm["claimed_at"] = fm["kill_at"] = ""  # clear stale claim (2340 reactivation kept Context-2340)
     fm["lifecycle"] = new
     fm.setdefault("history", []).append(f"{iso(t)} {old}->{new}" + (f" {note}" if note else ""))
 
@@ -342,10 +343,11 @@ def lane_names(lane):
         out |= {r for r, chats in roles.items() if lane in (chats or [])}
     return out
 
-def next_for(lane, tags=None, top=0):
+def next_for(lane, tags=None, top=0, side=None):
     busy = busy_scopes(); cands = []
     for p, fm, body in all_inst():
         if fm.get("lifecycle") != "CLAIMABLE": continue
+        if side and fm.get("side") and fm["side"] != side: continue  # 2340: lane picks only its own side
         names = set(fm.get("side_chats") or []) | {fm.get("default_lane")}
         if not (names & lane_names(lane)): continue
         if tags and not set(tags) <= set(fm.get("filter_tags") or []): continue

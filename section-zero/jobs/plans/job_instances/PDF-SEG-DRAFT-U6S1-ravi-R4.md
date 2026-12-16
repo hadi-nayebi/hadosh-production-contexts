@@ -96,6 +96,8 @@ deliverables:
 git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-DRAFT-U6S1-ravi-R4
+side: ravi
+priority: 10
 type_version: 11
 lifecycle: HELD
 held_on: 'vary-input ruling Hadi 23:28: round 4 takes new real input unit-07, never same unit twice; U6 R4 superseded, re-mint on unit-07'

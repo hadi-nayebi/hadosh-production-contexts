@@ -1,0 +1,46 @@
+[
+ {
+  "job_id": "TLDR-2346a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "core/jobs/lane_wake.py",
+   "job_instances/PDF-SEG-CONTEXT-U6S1-noema-R4.md",
+   "job_instances/PDF-SEG-CONTEXT-U6S1-ravi-R4.md",
+   "job_instances/PDF-SEG-DRAFT-U6S1-noema-R4.md",
+   "job_instances/PDF-SEG-DRAFT-U6S1-ravi-R4.md",
+   "job_instances/PDF-SEGMENT-U6-noema-R4.md",
+   "job_instances/PDF-SEGMENT-U6-ravi-R4.md",
+   "job_instances/PDF-SEGMENT-U7-noema-R4.md",
+   "job_instances/PDF-SEGMENT-U7-ravi-R4.md",
+   "plan/first-run-campaign-draft.md"
+  ],
+  "deletes": [],
+  "lines_added": 75,
+  "lines_removed": 17,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "lane_wake standards pre-claim + side filter; U7-noema repaired+reactivated; R4 side/priority",
+  "enqueued_at": 1797396438.9977248
+ },
+ {
+  "job_id": "SWEEP-2348",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261215-2340-resp.md",
+   "hq/team_ravi/context-20261215-2343__context__2343.md",
+   "hq/team_ravi/liaison-20261215-2344-2__liaison__2344.md",
+   "hq/team_ravi/liaison-20261215-2344__liaison__2344.md"
+  ],
+  "deletes": [],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

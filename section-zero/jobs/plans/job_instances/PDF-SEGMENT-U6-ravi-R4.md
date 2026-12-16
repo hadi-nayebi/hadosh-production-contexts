@@ -94,6 +94,8 @@ git_schema: {}
 written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U6-ravi-R4
+side: ravi
+priority: 10
 type_version: 16
 lifecycle: HELD
 held_on: 'vary-input ruling Hadi 23:28: round 4 takes new real input unit-07, never same unit twice; U6 R4 superseded, re-mint on unit-07'
