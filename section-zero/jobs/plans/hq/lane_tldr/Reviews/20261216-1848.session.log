@@ -1,0 +1,10 @@
+session_id: reviews1848-90bad8dd73d1
+RUN sync.py exit 0 head 133d2f746767f7f640ed99d9e78ad1127338e7a0 fetch 21 fetch_gate exit 0 syncset verified
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 lanes.noema.yaml Reviews=reviewer exit 0
+RUN ls plans/hq/lane_tldr/Reviews remote tree exit 0 previous 1838 TLDR + -resp both present
+RUN lane_wake --lane Reviews --worker Reviews-1848 --side noema --claim exit 4 all candidates skipped side:ravi, killed PDF-PANEL-IMAGE-u4p2-P1-ravi-R1, review-instead 2 SUBMITTED
+RUN file scan CLAIMABLE/SUBMITTED exit 0 claimable 2 (both side:ravi) submitted 2 (both side:noema)
+RUN grep lane_wake.py exit-code table exit 0 exit 4 = candidates exist but all skipped, SKIPPED lines side-only not standards
+DECIDE exit 4 side-skips with 0 CLAIMABLE side:noema = picked none, no picker fault; submitted backlog to responding agent oldest first; engine kill flip committed with TLDR
+SKIP mint/side:ravi pick/own-production review/worker review of submitted (no claim path)
+RUN deliverable checks v11 (see TLDR checks line)
