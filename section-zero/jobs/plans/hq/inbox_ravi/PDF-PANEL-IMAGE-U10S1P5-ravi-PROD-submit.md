@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U10S1P5-ravi-PROD
+result: P5.png 1920x1080 single full-frame dark void, warm joined glowing piece clear in foreground among a vast field of many small glowing pieces in ordered rows receding into countless tiny lights, no text/letters/numbers/balloons/captions/labels, no sub-panels/collage/seam; generated once verbatim from prompt_file generation 9a68a452-7cdb-4168-a6eb-3d2fe83f3e35; image_sha d507c4ab8796f04fa75f724001d84b171963152b590672b73af9c87afdd85cd8 prompt_sha f75e4e3778234d89de07de4e2efcd42298112f94b667fa8f2979a5b04ec2ab70

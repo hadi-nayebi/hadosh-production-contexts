@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "TLDR-P0723",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-PANEL-IMAGE-U10S1P5-ravi-PROD-submit.md",
+   "hq/lane_tldr/Production/20261216-0723.md",
+   "hq/lane_tldr/Production/20261216-0723.session.log",
+   "job_instances/PDF-PANEL-IMAGE-U10S1P5-ravi-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U10S1P5-ravi-PROD/P5.png",
+   "job_instances/PDF-PANEL-IMAGE-U10S1P5-ravi-PROD/P5.provenance.txt",
+   "jobs/ctx/TLDR-P0723.md"
+  ],
+  "deletes": [],
+  "lines_added": 228,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Production 0723 SUBMITTED U10S1P5 panel joined piece receding field",
+  "enqueued_at": 1797424044.438892
+ },
+ {
+  "job_id": "TLDR-0728",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0722-resp.md",
+   "hq/lane_tldr/TestB/20261216-0722-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0722 U9 panel11",
+  "enqueued_at": 1797424062.294235
+ },
+ {
+  "job_id": "SWEEP-0728",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261216-0725__context__0725.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 10 drifted text files"
+ }
+]

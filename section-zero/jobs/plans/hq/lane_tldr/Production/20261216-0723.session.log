@@ -1,0 +1,24 @@
+session_id: prod-20261216-0723-b8bcad20
+07:23:28 step 1 RUN cd ~/workspace/section-zero/polish && date '+%Y%m%d-%H%M %H:%M:%S %Z' && mkdir -p plans/hq/lane_tldr/Production ~/workspace/scratch && ls plans/job_types/ops/OPS-LANE-TLDR.md plans/core/jobs/lane_wake.py
+07:23:28 step 1 EXIT 0 stamp 20261216-0723 worker Production-0723
+07:23:40 step 2 RUN read OPS-LANE-TLDR v11, previous Production 0719 TLDR + session log, plans/AGENTS.md, plans/job_types/AGENTS.md; ls Production lane dir
+07:23:56 step 2 EXIT 0 0719 TLDR has -resp file, so no unanswered-wake block; proceed
+07:23:56 step 2 DECIDE previous TLDR answered, claim allowed
+07:24:19 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+07:24:21 step 3 EXIT 0 fresh head 6701429f3
+07:24:29 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0723 --side ravi --run-kind production --claim
+07:24:35 step 4 EXIT 0 claimed PDF-PANEL-IMAGE-U10S1P5-ravi-PROD PDF-PANEL-IMAGE@v8 kill 07:34:35 EST history 4 lines skill 46c73644e413
+07:24:45 step 5 RUN read history files + instance front matter + brief/prompt files
+07:25:07 step 5 EXIT 0 history read; prompt single full-frame no collage/seam/text/balloons, prompt_sha f75e4e377823, no existing P5 image; brief = joined glowing piece among vast receding field of small glowing pieces in ordered rows
+07:25:07 step 5 DECIDE generate once verbatim from prompt_file 1920x1080, view pixels, seal SUBMITTED only if single scene no text/balloons/seam and subject present, else retry once verbatim then BLOCKED
+07:25:20 step 6 RUN media.image_gen prompt=briefs/P5.prompt.txt verbatim size 1920x1080
+07:25:58 step 6 EXIT 0 generated 9a68a452-7cdb-4168-a6eb-3d2fe83f3e35 1920x1080; viewed pixels single full-frame, warm joined piece foreground left, vast ordered rows of small glowing pieces receding to countless tiny lights, dark void, no text/balloons/seam/sub-panels
+07:25:58 step 7 RUN convert webp to P5.png, write provenance + submit note, sha256
+07:26:15 step 7 EXIT 0 P5.png written image_sha d507c4ab8796 prompt_sha f75e4e377823 provenance+submit written
+07:26:15 step 8 RUN 3 instance deliverable checks from instance front matter
+07:26:25 step 8 EXIT 0 3/3 instance deliverable checks exit 0
+07:26:25 step 9 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U10S1P5-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U10S1P5-ravi-PROD/P5.png
+07:26:38 step 9 EXIT 0 lifecycle SUBMITTED claimed_by Production-0723 own 1.8 min
+07:26:38 step 10 RUN write TLDR 20261216-0723.md and run OPS-LANE-TLDR v11 deliverable checks
+07:27:07 step 10 EXIT 0 OPS-LANE-TLDR v11 deliverable checks 2/2 exit 0
+07:27:23 step 11 RUN python3 plans/context/jobcommit.py TLDR-P0723 "Production 0723 SUBMITTED U10S1P5 panel joined piece receding field" --files plans/job_instances/PDF-PANEL-IMAGE-U10S1P5-ravi-PROD.md plans/job_instances/PDF-PANEL-IMAGE-U10S1P5-ravi-PROD/P5.png plans/job_instances/PDF-PANEL-IMAGE-U10S1P5-ravi-PROD/P5.provenance.txt plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U10S1P5-ravi-PROD-submit.md plans/hq/lane_tldr/Production/20261216-0723.md plans/hq/lane_tldr/Production/20261216-0723.session.log --author ravi
