@@ -1,0 +1,9 @@
+session_id: reviews-1828-worker-f1826a94-809
+RUN sync.py diff-first from lane-reviews-1818 copy exit 0 head 8ab6d71720de4af306cb7e330999f5ad81e6fe95 fetch 24 syncset verified
+RUN read OPS-LANE-TLDR v11 + OPS-LANE-RESPOND v12 + lanes.noema.yaml Reviews=reviewer exit 0
+RUN read previous TLDR 20261216-1818; Reviews dir holds 1728/1738/1748/1758/1808/1818 pairs, zero -resp exit 0
+BLOCKED missing resp >1 wake (1728 unanswered through 1818/1828) do_not_pick_when, claim nothing
+RUN SZ_HEAD_SHA=8ab6d71720de4af306cb7e330999f5ad81e6fe95 lane_wake.py --lane Reviews --worker Reviews-1828 --side noema --top 10 (no --claim) exit 3 NONE claimable, review-instead 4 SUBMITTED
+RUN claimable scan exit 0: 0 CLAIMABLE, 4 SUBMITTED (2 side:noema, 2 side:ravi), 1 CLAIMED side:ravi, no picker fault
+DECIDE MINIMAL picked none, review backlog 4 waiting on resp pairs
+SKIP claim/run/seal of any instance per missing-resp rule; no mint, no side:ravi, no own-production review
