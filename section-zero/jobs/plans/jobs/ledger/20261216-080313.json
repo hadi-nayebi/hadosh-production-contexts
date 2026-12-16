@@ -1,0 +1,50 @@
+[
+ {
+  "job_id": "TLDR-0755a",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 461,
+  "lines_removed": 342,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "SEG-IMAGE graduation landed, stars 25 (5/5) graduated; Context 0750 lane pair clean; ledger + PIPELINE refreshed",
+  "enqueued_at": 1797425934.8280358
+ },
+ {
+  "job_id": "TLDR-0758",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0752-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0752 U12 panel10",
+  "enqueued_at": 1797426023.9731426
+ },
+ {
+  "job_id": "SWEEP-0803",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-0755.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 10 drifted text files"
+ }
+]
