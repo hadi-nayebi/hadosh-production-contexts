@@ -714,7 +714,13 @@ def main(argv):
         # claim-first cannot bind locks the claimant cannot see.
         import workclaim_check
         wcode, wmsg = workclaim_check.verdict(PLANS); print(wmsg)
-        return dcode or wcode
+        # objquest11: resp-debt consumer -- census counted missing
+        # resps (watchdog1813/1828) and r-1272 accepted it into
+        # generation, but no consumer ran it; Noema-lane debt
+        # pick-blocks that lane, so quoting state refuses on it.
+        import resp_debt_check
+        rcode, rmsg = resp_debt_check.verdict(PLANS); print(rmsg)
+        return dcode or wcode or rcode
     write_atomic(dest, text)
     print(f"wrote {dest} ({len(text.splitlines())} lines)"); return 0
 
