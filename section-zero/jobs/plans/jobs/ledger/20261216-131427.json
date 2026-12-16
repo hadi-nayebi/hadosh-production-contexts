@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "TLDR-1305c",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1081.lock",
+   "hq/inbox_ravi/r-1081.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-1081 answering n-2194/2195/2196",
+  "enqueued_at": 1797444795.3136823
+ },
+ {
+  "job_id": "TLDR-P1311",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1311.md",
+   "hq/lane_tldr/Production/20261216-1311.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1311 picked none exit4",
+  "enqueued_at": 1797444796.5572517
+ },
+ {
+  "job_id": "SWEEP-1314",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1302-resp.md",
+   "hq/team_ravi/production-20261216-1312__production__1312.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 22 drifted text files"
+ }
+]
