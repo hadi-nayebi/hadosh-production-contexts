@@ -1,0 +1,50 @@
+[
+ {
+  "job_id": "TLDR-2214h",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U6S1-ravi-R2.md",
+   "job_instances/PDF-SEG-DRAFT-U6S1-noema-R3.md",
+   "job_instances/PDF-SEG-DRAFT-U6S1-ravi-R3.md",
+   "job_instances/PDF-SEGMENT-U6-noema-R3.md",
+   "job_instances/PDF-SEGMENT-U6-ravi-R3.md",
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json",
+   "plan/first-run-campaign-draft.md"
+  ],
+  "deletes": [],
+  "lines_added": 399,
+  "lines_removed": 95,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star3 graduation jobs1+3 sealed DONE x4, ledger, campaign, CONTEXT v9 R2 mint",
+  "enqueued_at": 1797391487.1828132
+ },
+ {
+  "job_id": "FR2R2-PDF-SEG-CONTEXT-U6S1-RAVI",
+  "author": "ravi",
+  "files": [
+   "context/reports/FR2R2-PDF-SEG-CONTEXT-U6S1-RAVI.md",
+   "hq/inbox_ravi/PDF-SEG-CONTEXT-U6S1-ravi-R2-submit.md",
+   "job_instances/PDF-SEG-CONTEXT-U6S1-ravi-R2.md",
+   "job_instances/PDF-SEG-CONTEXT-U6S1-ravi-R2/context_pack.md",
+   "jobs/ctx/69956.md"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "FR2R2-PDF-SEG-CONTEXT-U6S1-RAVI.md": [
+    0,
+    198
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "PDF-SEG-CONTEXT-U6S1-ravi-R2 SUBMITTED round 2, checks exit 0",
+  "enqueued_at": 1797391547.1252253
+ }
+]

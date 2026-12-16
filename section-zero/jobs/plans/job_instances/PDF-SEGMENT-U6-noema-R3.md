@@ -95,9 +95,10 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U6-noema-R3
 type_version: 16
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
-objective: 'Job 1 round 3 (star 3 attempt) on PDF-SEGMENT v16: segment Unit 6 locked transcript, same input as round 1, instance-folder target only (canonical segments refused under ab_existing); Noema side, queueR95 fresh cut'
+objective: 'Job 1 round 3 (star 3 attempt) on PDF-SEGMENT v16: segment Unit 6 locked transcript, same input as round 1, instance-folder target only (canonical segments refused under ab_existing); Noema
+  side, queueR95 fresh cut'
 source:
 - path: plans/context/compartments/unit-06.json
   sha: 5417570fa68a917e4123151711507b9dc75a60d5
@@ -136,8 +137,16 @@ history:
 - 2026-12-16T03:20:54+00:00 CLAIMABLE->CLAIMED by noema-queueR95
 - 2026-12-16T03:20:54+00:00 CLAIMED->RUNNING fresh cut + checks
 - 2026-12-16T03:20:54+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEGMENT-U6-noema-R3/segments.json
+- 2026-12-16T03:23:20+00:00 SUBMITTED->IN_REVIEW by ravi
+- 2026-12-16T03:23:20+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T03:45:00+00:00'
 seal_output: plans/job_instances/PDF-SEGMENT-U6-noema-R3/segments.json
+review:
+  by: ravi
+  verdict: 'yes'
+  evidence: 'wake2214 cross-review: 3/3 checks verbatim exit 0; 5 seg/10 panels vs ravi 3 seg/8 panels same input v16, divergence is scene-boundary pinning finding already assessed, both valid cuts; sample
+    S1 B057-B058, transcript_sha 63f7522f'
+  at: '2026-12-16T03:23:20+00:00'
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments

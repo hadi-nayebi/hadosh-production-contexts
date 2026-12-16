@@ -53,6 +53,21 @@ est 10) -> PDF-STAMP80 (fresh pass raw>=80, story order; est 6) ->
 PDF-APPLY (depends_on PDF-STAMP80 DONE; est 5) -> PDF-FINAL100
 (stamp-80 row + PDF-APPLY children all DONE; est 7).
 
+### Status 2026-12-15 22:24 — JOBS 1+3 GRADUATED star 3; job 2 round 2 + job 4 PANEL-IMAGE open
+- Round 3 both DONE same input/version, cross-reviews yes: job 1
+  SEGMENT v16 (ravi 1.0 3seg/8panels, noema 1.0 5seg/10panels —
+  boundary divergence assessed, both valid, no bump r-903), job 3
+  DRAFT v8 (ravi 1.0, noema 1.0). Stars 3/3, 1/3, 3/3; graduated
+  2/98. Ledger regenerated wake2214.
+- Open (<=3): job 2 CONTEXT round 2 v9 ravi-R2 minted CLAIMABLE
+  (checks substituted --unit unit-06 --segment S1, v9 mint fix
+  verified), Noema side owed; job 4 PDF-PANEL-IMAGE v8 P1 minted
+  next (DRAFT DONE dependency met, r9 accept published TLDR-2214e).
+- Census stale cleared: PANEL r9 accept, ASSET-PLAN r17 (Noema),
+  SEGMENT resp16 fixed line (Noema r18 verified line owed).
+  Explainer job03 PNG landed 2928fe6f, star-2 refresh, audio stale
+  flagged for main. Hadi 22:15: finish cycle first, rate second.
+
 ### Status 2026-12-15 22:14 — round 3 minted jobs 1+3 (graduation), job 2 waits CONTEXT v9
 - Stars job1 2/3, job2 1/3, job3 2/3; graduated 0/98. Ravi R3 sides
   minted CLAIMABLE + dispatched Context parallel: SEGMENT-U6-ravi-R3

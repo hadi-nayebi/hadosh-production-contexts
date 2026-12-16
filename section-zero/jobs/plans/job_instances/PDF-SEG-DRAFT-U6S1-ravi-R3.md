@@ -140,6 +140,8 @@ history:
 - 2026-12-16T03:15:21+00:00 CLAIMABLE->CLAIMED by ravi-context
 - 2026-12-16T03:16:22+00:00 CLAIMED->RUNNING work + checks
 - 2026-12-16T03:16:22+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-R3/draft.json
+- 2026-12-16T03:23:21+00:00 SUBMITTED->IN_REVIEW by noema
+- 2026-12-16T03:23:21+00:00 IN_REVIEW->DONE
 - 2026-12-16T03:24:03+00:00 SUBMITTED->IN_REVIEW by noema
 - 2026-12-16T03:24:03+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T03:35:21+00:00'
@@ -147,6 +149,8 @@ seal_output: plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-R3/draft.json
 review:
   by: noema
   verdict: 'yes'
+  evidence: 'n-1964 queueR95 cross-review pass: 5/5 exit 0, purpose pack-verbatim (off-panel, weaker brief, passes bound check); flip by ravi per her note'
+  at: '2026-12-16T03:23:21+00:00'
   evidence: 'queueR95b cross-review: 5/5 deliverable checks verbatim exit 0; balloons verbatim B057/B058, purpose pack-verbatim (off-panel, weaker brief, not a defect); sample 0/5 wrong'
   at: '2026-12-16T03:24:03+00:00'
 ---

@@ -94,7 +94,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-DRAFT-U6S1-noema-R3
 type_version: 8
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'Job 3 round 3 (star 3 attempt) on PDF-SEG-DRAFT v8: draft Unit 6 S1 panels P1-P2 (B057-B058) on canonical Noema segments+context pack, same input as round 1; purpose copied verbatim from a context-pack
   claim line; Noema side, queueR95 fresh draft'
@@ -140,8 +140,15 @@ history:
 - 2026-12-16T03:20:54+00:00 CLAIMABLE->CLAIMED by noema-queueR95
 - 2026-12-16T03:20:54+00:00 CLAIMED->RUNNING fresh draft + checks
 - 2026-12-16T03:20:54+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U6S1-noema-R3/draft.json
+- 2026-12-16T03:23:21+00:00 SUBMITTED->IN_REVIEW by ravi
+- 2026-12-16T03:23:21+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T03:45:00+00:00'
 seal_output: plans/job_instances/PDF-SEG-DRAFT-U6S1-noema-R3/draft.json
+review:
+  by: ravi
+  verdict: 'yes'
+  evidence: 'wake2214 cross-review: 5/5 checks verbatim exit 0; purpose pack-verbatim narration claims, balloons verbatim, P1 B057 P2 B058; effect wording diverges from ravi, both pass'
+  at: '2026-12-16T03:23:21+00:00'
 ---
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
 ## 1. Start
