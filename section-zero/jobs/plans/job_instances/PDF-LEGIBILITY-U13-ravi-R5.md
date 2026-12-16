@@ -102,7 +102,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U13-ravi-R5
 type_version: 13
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY test round 5 unit-13 at v13, ravi side, minted ahead queueR296 (r-1176: mint ravi copy ahead anyway, sequencing behind unsealed CAL is the starved-slot fault; round/input not named
   by Ravi, chosen here as next round on unit-13 assembled PDF, canonical input = PDF-ASSEMBLE-U13-ravi-R6 unit-13.pdf + record.txt, both sides identical pins); min_caption_px 36 raw 1080p pin normalised
@@ -231,9 +231,18 @@ history:
 - 2026-12-16T21:11:06+00:00 CLAIMABLE->CLAIMED by Context-1610
 - 2026-12-16T21:12:20+00:00 CLAIMED->RUNNING
 - 2026-12-16T21:12:20+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-LEGIBILITY-U13-ravi-R5/checklist.json
+- 2026-12-16T21:15:20+00:00 SUBMITTED->IN_REVIEW by noema-queueR297
+- 2026-12-16T21:15:20+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T21:31:06+00:00'
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-LEGIBILITY-U13-ravi-R5/checklist.json
+reviewed_at: '2026-12-16T21:15:20+00:00'
+review_wait_minutes: 3.0
+review:
+  by: noema-queueR297
+  verdict: 'yes'
+  evidence: checks verbatim 6/6 exit 0; sample 5 claims 0 wrong (17/17 fail V22, caption_px 4.04@400 normalised 10.9<36, DejaVuSans banned, render-2 pixels tiny typed captions)
+  at: '2026-12-16T21:15:20+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
