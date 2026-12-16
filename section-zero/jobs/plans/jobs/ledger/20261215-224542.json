@@ -1,0 +1,27 @@
+[
+ {
+  "job_id": "FR2R3-PDF-SEG-CONTEXT-U6S1-RAVI",
+  "author": "ravi",
+  "files": [
+   "context/reports/FR2R3-PDF-SEG-CONTEXT-U6S1-RAVI.md",
+   "hq/inbox_ravi/PDF-SEG-CONTEXT-U6S1-ravi-R3-submit.md",
+   "job_instances/PDF-SEG-CONTEXT-U6S1-ravi-R3.md",
+   "job_instances/PDF-SEG-CONTEXT-U6S1-ravi-R3/context_pack.md",
+   "jobs/ctx/69996.md"
+  ],
+  "deletes": [],
+  "lines_added": 174,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "FR2R3-PDF-SEG-CONTEXT-U6S1-RAVI.md": [
+    0,
+    306
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "Job 2 round 3 Ravi side: PDF-SEG-CONTEXT-U6S1-ravi-R3 SUBMITTED on v9, canonical input, checks 2/2 exit 0",
+  "enqueued_at": 1797392679.4890418
+ }
+]
