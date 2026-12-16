@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "TLDR-1544",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1543-resp.md",
+   "hq/lane_tldr/TestB/20261216-1543-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1543 idle",
+  "enqueued_at": 1797453873.2438886
+ },
+ {
+  "job_id": "LIAISON-1543",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261216-1545__liaison__1545.md",
+   "jobs/ctx/LIAISON-1543.md"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 15:43 n-2218..n-2221 answered, audit clean",
+  "enqueued_at": 1797453919.3125603
+ },
+ {
+  "job_id": "SWEEP-1545",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261216-1543__testb__1543.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
