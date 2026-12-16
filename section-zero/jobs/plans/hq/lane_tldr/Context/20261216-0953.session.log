@@ -1,0 +1,23 @@
+session_id: ctx-worker-20261216-0953-9ce8c8d3
+09:55:09 DECIDE stamp 20261216-0953 from scheduled_for 09:53; OPS-LANE-TLDR v11 read; prev 0950 TLDR resp absent locally, 0947 resp present, 0944 resp absent (agent lag; picker is claim authority per BODY Part A step 1)
+09:55:09 step 1 RUN ls lane_tldr/Context tail; head OPS-LANE-TLDR.md; cat 0950 TLDR+log head, 0944 TLDR
+09:55:09 step 1 EXIT 0 v11 read; prev TLDRs read
+09:55:09 step 2 RUN cd repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -5 FETCH_HEAD
+09:55:09 step 2 EXIT 0 fresh head 5bd432514
+09:55:15 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0953 --side ravi --claim
+09:55:27 step 3 EXIT 0 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none claim-commit queued CLAIM-Context-0953 for PDF-PANEL-IMAGE-U14S3P7-ravi-PROD INJECTED: instance(PDF-PANEL-IMAGE-U14S3P7-ravi-PROD) · layer(worker) · history(2 lines) · standards(transcri
+09:55:37 step 4 RUN cat instance + brief + prompt + 6 history files
+09:55:37 step 4 EXIT 0 history+brief+prompt read
+09:55:48 step 5 RUN media.image_gen prompt=P7.prompt.txt verbatim size=1920x1080
+09:56:12 step 5 EXIT 0 media.image_gen 1920x1080 webp media-generation-p7-purpose-name-that-design-as-0-22f2bc8d-2c95-48e1-bc83-d1fba39097ff.webp
+09:56:12 step 6 RUN convert webp to plans/job_instances/PDF-PANEL-IMAGE-U14S3P7-ravi-PROD/P7.png via PIL
+09:56:13 step 6 EXIT 0 P7.png written 1920x1080
+09:56:43 DECIDE viewed P7.png attempt 1: single full-frame dark void, one plain warm paper card no marks left-centre, curving glowing timeline path to one large blank glowing window frame right, round markers brighter and crowding near window, no text/letters/numbers/balloons/figures/collage split/seam; seal attempt 1, no re-prompt
+09:56:43 step 7 RUN write P7.provenance.txt + submit note with computed prompt_sha/image_sha; run 3 instance deliverable checks
+09:56:55 step 7 EXIT 0 provenance+submit written, 3 instance checks exit 0
+09:56:55 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U14S3P7-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U14S3P7-ravi-PROD/P7.png
+09:56:55 step 8 EXIT 0 sealed
+09:57:23 step 9 RUN write TLDR 20261216-0953.md; run 2 OPS-LANE-TLDR v11 deliverable checks with report_file/lane substituted
+09:57:23 step 9 EXIT 0 TLDR written; first check-parse split on --- inside check string (yaml error), reran same step with front-matter regex, OPS-LANE-TLDR v11 checks 2/2 exit 0
+09:57:51 step 10 RUN python3 plans/context/jobcommit.py TLDR-0953 "Context 0953 PDF-PANEL-IMAGE-U14S3P7-ravi-PROD submitted" --files instance P7.png provenance submit TLDR session.log --author ravi
+09:57:52 step 10 EXIT 0 jobcommit queued TLDR-0953

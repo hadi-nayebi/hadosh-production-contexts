@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U14S3P7-ravi-PROD
+result: P7.png 1920x1080 single full-frame dark void, one plain warm paper card with no readable marks sliding along a curving glowing timeline path toward one large blank glowing window frame at right, small round markers along the path brighter and crowding closer near the window; no readable text/letters/numbers/balloons/figures/collage split/seam seen on viewing attempt 1; provenance prompt_sha 9da5089158d9 image_sha e471e50d928c
