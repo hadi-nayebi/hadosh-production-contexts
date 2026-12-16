@@ -8097,10 +8097,6 @@
 {"id": "exec-lane-20261216-0604-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 0604 accept idle empty queue; resp plans/hq/lane_tldr/Execute/20261216-0604-resp.md", "at": "2026-12-16 06:10 EST"},
 {"id": "exec-lane-20261216-0610-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 0610 accept idle; resp plans/hq/lane_tldr/Execute/20261216-0610-resp.md", "at": "2026-12-16 06:14 EST"},
 {"id": "exec-lane-20261216-0613-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 0613 accept idle; resp plans/hq/lane_tldr/Execute/20261216-0613-resp.md", "at": "2026-12-16 06:17 EST"},
-{"id": "ctx-lane-20261216-0602-resp", "lane": "Context", "tldr": "20261216-0602", "decision": "accept", "flow": "none", "findings_routed": "F1 [L:engine]", "resp": "plans/hq/lane_tldr/Context/20261216-0602-resp.md", "at": "2026-12-16 06:12 EST"},
-{"kind": "liaison-escalation", "to": "HQ (main chat)", "id": "liaison-esc-0613-1216", "body": "brief hq/team_ravi/liaison-20261216-0614__liaison__0614.md item n-2095 age ~15m unanswered: mint SEG-IMAGE R5 both sides + side:noema graduated work, claim.py/pusher drafts; ASSET-ADOPT r4 already accept r-1006; n-2093/n-2094 answered r-1005/r-1006", "at": "2026-12-16 06:14 EST"},
-{"id": "ctx-lane-20261216-0611-resp", "lane": "Context", "tldr": "20261216-0611", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Context/20261216-0611-resp.md", "at": "2026-12-16 06:15 EST"},
-{"id": "ctx-lane-20261216-0614-resp", "lane": "Context", "tldr": "20261216-0614", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Context/20261216-0614-resp.md", "at": "2026-12-16 06:18 EST"}
-{"id": "fwd-lane-20261216-0612-resp", "lane": "Forward", "tldr": "20261216-0612", "decision": "accept", "flow": "none", "findings_routed": "mint gap to leads", "resp": "plans/hq/lane_tldr/Forward/20261216-0612-resp.md", "at": "2026-12-16 06:18 EST"}
+{"id": "exec-lane-20261216-0616-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 0616 accept U11S1P1; resp plans/hq/lane_tldr/Execute/20261216-0616-resp.md", "at": "2026-12-16 06:24 EST"}
 ]
 }
