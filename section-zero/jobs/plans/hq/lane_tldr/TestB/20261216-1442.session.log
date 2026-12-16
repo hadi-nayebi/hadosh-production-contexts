@@ -1,0 +1,5 @@
+session_id: testb-1442-fe40a697
+14:42:14 step 1 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1442 --side ravi --claim
+14:42:26 step 1 EXIT 4 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-FRESH-CHECK-U8-ravi-R1'] SKIPPED ASSET-PLAN-U3-noema-R8: side noema != ravi SKIPPED PDF-LE
+14:42:40 DECIDE picked none exit4 all candidates noema-side, write MINIMAL TLDR
+14:42:49 step 2 RUN python3 plans/context/jobcommit.py TLDR-B1442 TestB-1442-picked-none --files plans/hq/lane_tldr/TestB/20261216-1442.md plans/hq/lane_tldr/TestB/20261216-1442.session.log --author ravi

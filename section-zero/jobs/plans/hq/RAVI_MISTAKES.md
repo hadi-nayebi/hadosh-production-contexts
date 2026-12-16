@@ -273,3 +273,4 @@ Gate (proposed, class seen 3x = owed): share_hadi.py refuses a UUID with any all
 
 ## 2026-12-16 03:48 — lane pace never matched to job length (Hadi named it)
 Test lanes woke every 10 min for 1–3 min jobs; Panel Image took ~5.7 h wall for ~22 worker-min (~6% active). I reported the waiting as a cause instead of removing it. Root cause: cadence picked once (10 min) and never re-derived from measured run length. Fix 03:49: Context + Production lanes 3 min. Gate: sprint compares each lane's cadence to median measured worker+response minutes and flags cadence > 1.5× (to build).
+- 2026-12-16 14:40 Hadi-unseen self-catch: told Hadi deviation chart had 00:00 ticks + empty panel; image I had read already showed correct ticks/bars. Misreported a flaw from my own look. Fix: quote what the image shows, re-read before claiming a defect.

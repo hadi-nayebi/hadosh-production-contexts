@@ -1,0 +1,13 @@
+session_id: f891c330-5664-4ff1-83ba-3923a4c452f8
+14:41:21 step 1 RUN ls plans/hq/lane_tldr/Production/ and read OPS-LANE-TLDR.md
+14:41:21 step 1 EXIT 0 type v11, previous 1438 TLDR has -resp paired
+14:41:43 step 2 RUN mkdir -p lane dir; uuid; ls 20261216-1438*
+14:41:43 step 2 EXIT 0 session f891c330, paired confirmed
+14:41:46 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+14:41:47 step 3 EXIT 0 FETCH_HEAD 1b8ff9427
+14:41:52 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1441 --side ravi --run-kind production --claim
+14:42:02 step 4 EXIT 4 NONE claimable; all candidates skipped side noema != ravi; review instead PDF-SEG-DRAFT-U4S1-ravi-CAL
+14:42:09 step 5 RUN python3 plans/context/jobcommit.py --help
+14:42:09 step 5 EXIT 0 queued commit shape confirmed
+DECIDE picked none MINIMAL per body exit 4, stamps none/none, finding F1 mint repeat
+14:42:15 step 6 RUN write TLDR 20261216-1441.md and jobcommit TLDR-P1441
