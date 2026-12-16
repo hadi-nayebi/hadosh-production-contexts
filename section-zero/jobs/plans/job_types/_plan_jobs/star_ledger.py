@@ -796,9 +796,25 @@ def load_git(repo, ref):
     return by, vers, revs
 
 
+def ledger_age_minutes(text, now):
+    m = re.search(r'Generated ([0-9T:.+-]+) from git', text)
+    if not m: return None
+    try: gen = datetime.fromisoformat(m.group(1))
+    except ValueError: return None
+    if gen.tzinfo is None: gen = gen.replace(tzinfo=timezone.utc)
+    return (now - gen).total_seconds() / 60.0
+
 def main(argv):
     if '--selftest' in argv:
         return selftest()
+    if '--check-fresh' in argv:
+        limit = float(argv[argv.index('--check-fresh') + 1])
+        path = argv[argv.index('--ledger') + 1] if '--ledger' in argv else os.path.join(HERE, 'STAR_LEDGER.md')
+        age = ledger_age_minutes(open(path).read(), datetime.now(timezone.utc))
+        if age is None:
+            print(f'STALE-LEDGER unparseable Generated line in {path}'); return 3
+        print(f'ledger age {age:.1f}m limit {limit:g}m')
+        return 0 if age <= limit else 3
     repo = argv[argv.index('--repo') + 1] if '--repo' in argv else REPO
     ref = argv[argv.index('--ref') + 1] if '--ref' in argv else 'FETCH_HEAD'
     ref = pin_ref(repo, ref)  # one head for the whole run (r-910 fetch race)
@@ -895,6 +911,10 @@ def selftest():
                     A('T-U3-noema-R8', '1', 'x', '2026-12-16T03:01:00Z', 'ravi'),
                     A('T-U3-noema-R13', '1', 'x', '2026-12-16T03:09:00Z', 'ravi')])
     check('watchdog1613 true R13 pair still stars after cross-round refusal', [x['result'] for x in r], ['star'])
+    _now = datetime(2026,12,16,22,30,tzinfo=timezone.utc)
+    check('fresh ledger age parses', round(ledger_age_minutes('Generated 2026-12-16T22:24:40+00:00 from git', _now),1), 5.3)
+    check('stale ledger age >60 (r-1227 false zero-star class)', ledger_age_minutes('Generated 2026-12-16T21:26:00+00:00 from git', _now) > 60, True)
+    check('unparseable ledger -> None refuses', ledger_age_minutes('no stamp', _now), None)
     blob = {'a' * 40: 'b' * 64}
     check('sha1 pin normalizes to sha256 of same bytes',
           normalize_input((('in', 'a' * 40),), blob.get), (('in', 'b' * 64),))
