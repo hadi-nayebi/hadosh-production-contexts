@@ -1,0 +1,22 @@
+02:00:09 step 1 RUN cd ~/workspace/section-zero/polish && pwd && ls plans/job_types/ops/OPS-LANE-TLDR.md && date && mkdir -p plans/hq/lane_tldr/Context ~/workspace/scratch
+02:00:09 step 1 EXIT 0 polish dir, type exists, stamp 20261216-0200
+02:00:15 step 2 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+02:00:15 step 2 EXIT 0 read OPS-LANE-TLDR v9 fully
+02:00:20 step 3 RUN ls -t plans/hq/lane_tldr/Context/ | head -20
+02:00:20 step 3 EXIT 0 previous 0150 TLDR has paired -resp
+02:00:25 DECIDE previous response present, proceed to fresh fetch then claim per cron PART A
+02:00:37 step 4 RUN cat plans/hq/lane_tldr/Context/20261216-0150.md + resp head
+02:00:37 step 4 EXIT 0 previous paired, accept with PNG binary blocked
+02:00:37 step 5 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+02:00:45 step 5 EXIT 0 FETCH_HEAD 0ef649df TLDR-0151 Execute
+02:00:45 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0200 --side ravi --claim
+02:00:57 step 6 EXIT 3 NONE claimable, killed none, blocked own none
+02:00:57 DECIDE picked none per exit 3, write MINIMAL TLDR none/none stamps, commit TLDR+log only
+02:01:04 step 7 RUN grep picked-none prior + cat 0110; jobcommit --help
+02:01:04 step 7 EXIT 0 TLDR-0110 queued shape confirmed
+02:01:13 step 8 RUN write TLDR plans/hq/lane_tldr/Context/20261216-0200.md
+02:01:13 step 8 EXIT 0 TLDR written
+02:01:22 step 9 RUN python3 shape-check TLDR (picked none, none/none stamps, checks 1/1, queued TLDR-0200, actions numbered)
+02:01:22 step 9 EXIT 0 shape ok
+02:01:28 step 10 RUN python3 plans/context/jobcommit.py TLDR-0200 lane-tldr-context-0200-picked-none --files plans/hq/lane_tldr/Context/20261216-0200.md plans/hq/lane_tldr/Context/20261216-0200.session.log --author ravi
+02:01:34 step 10 EXIT 0 QUEUED TLDR-0200 (queued is not landed)
