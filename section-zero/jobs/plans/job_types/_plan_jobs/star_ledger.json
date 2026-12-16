@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T21:15:47.283853+00:00",
+ "generated": "2026-12-16T21:26:18.680322+00:00",
  "jobs": [
   {
    "job": "1",
@@ -435,9 +435,7 @@
      "runs_used": 2,
      "runs_untimed": [],
      "failed_rounds": 0,
-     "fix_versions": [
-      16
-     ],
+     "fix_versions": [],
      "worker_min": 2.8,
      "round_start": "2026-12-16T02:54:30+00:00",
      "star_at": "2026-12-16T03:08:40+00:00",
@@ -473,7 +471,9 @@
      "runs_used": 2,
      "runs_untimed": [],
      "failed_rounds": 0,
-     "fix_versions": [],
+     "fix_versions": [
+      16
+     ],
      "worker_min": 2.0,
      "round_start": "2026-12-16T03:14:27+00:00",
      "star_at": "2026-12-16T03:24:03+00:00",
@@ -561,39 +561,39 @@
    "review_files": [
     [
      "PDF-SEGMENT-noema-r1.md",
-     "2026-12-15T21:51:02-05:00"
+     "2026-12-15T22:21:34-05:00"
     ],
     [
      "PDF-SEGMENT-noema-r10.md",
-     "2026-12-15T21:51:02-05:00"
+     "2026-12-15T22:21:34-05:00"
     ],
     [
      "PDF-SEGMENT-noema-r11.md",
-     "2026-12-15T21:51:02-05:00"
+     "2026-12-15T22:21:34-05:00"
     ],
     [
      "PDF-SEGMENT-noema-r12.md",
-     "2026-12-15T21:51:02-05:00"
+     "2026-12-15T22:21:34-05:00"
     ],
     [
      "PDF-SEGMENT-noema-r13.md",
-     "2026-12-15T21:51:02-05:00"
+     "2026-12-15T22:21:34-05:00"
     ],
     [
      "PDF-SEGMENT-noema-r14.md",
-     "2026-12-15T21:51:02-05:00"
+     "2026-12-15T22:21:34-05:00"
     ],
     [
      "PDF-SEGMENT-noema-r15.md",
-     "2026-12-15T21:51:02-05:00"
+     "2026-12-15T22:21:34-05:00"
     ],
     [
      "PDF-SEGMENT-noema-r16.md",
-     "2026-12-15T21:51:02-05:00"
+     "2026-12-15T22:21:34-05:00"
     ],
     [
      "PDF-SEGMENT-noema-r17.md",
-     "2026-12-15T21:51:02-05:00"
+     "2026-12-15T22:21:34-05:00"
     ],
     [
      "PDF-SEGMENT-noema-r18.md",
@@ -601,51 +601,51 @@
     ],
     [
      "PDF-SEGMENT-noema-r2.md",
-     "2026-12-15T21:51:02-05:00"
+     "2026-12-15T22:21:34-05:00"
     ],
     [
      "PDF-SEGMENT-noema-r3.md",
-     "2026-12-15T21:51:02-05:00"
+     "2026-12-15T22:21:34-05:00"
     ],
     [
      "PDF-SEGMENT-noema-r4.md",
-     "2026-12-15T21:51:02-05:00"
+     "2026-12-15T22:21:34-05:00"
     ],
     [
      "PDF-SEGMENT-noema-r5.md",
-     "2026-12-15T21:51:02-05:00"
+     "2026-12-15T22:21:34-05:00"
     ],
     [
      "PDF-SEGMENT-noema-r6.md",
-     "2026-12-15T21:51:02-05:00"
+     "2026-12-15T22:21:34-05:00"
     ],
     [
      "PDF-SEGMENT-noema-r7.md",
-     "2026-12-15T21:51:02-05:00"
+     "2026-12-15T22:21:34-05:00"
     ],
     [
      "PDF-SEGMENT-noema-r8.md",
-     "2026-12-15T21:51:02-05:00"
+     "2026-12-15T22:21:34-05:00"
     ],
     [
      "PDF-SEGMENT-noema-r9.md",
-     "2026-12-15T21:51:02-05:00"
+     "2026-12-15T22:21:34-05:00"
     ],
     [
      "PDF-SEGMENT-ravi-resp12.md",
-     "2026-12-15T21:51:02-05:00"
+     "2026-12-15T22:21:34-05:00"
     ],
     [
      "PDF-SEGMENT-ravi-resp14.md",
-     "2026-12-15T21:51:02-05:00"
+     "2026-12-15T22:21:34-05:00"
     ],
     [
      "PDF-SEGMENT-ravi-resp15.md",
-     "2026-12-15T21:51:02-05:00"
+     "2026-12-15T22:21:34-05:00"
     ],
     [
      "PDF-SEGMENT-ravi-resp16.md",
-     "2026-12-15T21:51:02-05:00"
+     "2026-12-15T22:21:34-05:00"
     ]
    ]
   },
@@ -2036,9 +2036,7 @@
       "PDF-SEG-CONTEXT-U6S1-noema"
      ],
      "failed_rounds": 2,
-     "fix_versions": [
-      8
-     ],
+     "fix_versions": [],
      "worker_min": 5.3,
      "round_start": "2026-12-16T02:54:30+00:00",
      "star_at": "2026-12-16T03:06:00+00:00",
@@ -2204,11 +2202,11 @@
     ],
     [
      "PDF-SEG-CONTEXT-noema-resp7.md",
-     "2026-12-15T21:51:02-05:00"
+     "2026-12-15T22:21:34-05:00"
     ],
     [
      "PDF-SEG-CONTEXT-ravi-r1.md",
-     "2026-12-15T21:51:02-05:00"
+     "2026-12-15T22:21:34-05:00"
     ],
     [
      "PDF-SEG-CONTEXT-ravi-r10.md",
@@ -2224,31 +2222,31 @@
     ],
     [
      "PDF-SEG-CONTEXT-ravi-r2.md",
-     "2026-12-15T21:51:02-05:00"
+     "2026-12-15T22:21:34-05:00"
     ],
     [
      "PDF-SEG-CONTEXT-ravi-r3.md",
-     "2026-12-15T21:51:02-05:00"
+     "2026-12-15T22:21:34-05:00"
     ],
     [
      "PDF-SEG-CONTEXT-ravi-r4.md",
-     "2026-12-15T21:51:02-05:00"
+     "2026-12-15T22:21:34-05:00"
     ],
     [
      "PDF-SEG-CONTEXT-ravi-r5.md",
-     "2026-12-15T21:51:02-05:00"
+     "2026-12-15T22:21:34-05:00"
     ],
     [
      "PDF-SEG-CONTEXT-ravi-r6.md",
-     "2026-12-15T21:51:02-05:00"
+     "2026-12-15T22:21:34-05:00"
     ],
     [
      "PDF-SEG-CONTEXT-ravi-r7.md",
-     "2026-12-15T21:51:02-05:00"
+     "2026-12-15T22:21:34-05:00"
     ],
     [
      "PDF-SEG-CONTEXT-ravi-r8.md",
-     "2026-12-15T21:51:02-05:00"
+     "2026-12-15T22:21:34-05:00"
     ],
     [
      "PDF-SEG-CONTEXT-ravi-r9.md",
@@ -3209,9 +3207,7 @@
      "runs_used": 2,
      "runs_untimed": [],
      "failed_rounds": 0,
-     "fix_versions": [
-      8
-     ],
+     "fix_versions": [],
      "worker_min": 3.3,
      "round_start": "2026-12-16T02:52:52+00:00",
      "star_at": "2026-12-16T03:07:17+00:00",
@@ -3247,7 +3243,9 @@
      "runs_used": 2,
      "runs_untimed": [],
      "failed_rounds": 0,
-     "fix_versions": [],
+     "fix_versions": [
+      8
+     ],
      "worker_min": 2.0,
      "round_start": "2026-12-16T03:14:27+00:00",
      "star_at": "2026-12-16T03:24:03+00:00",
@@ -3365,19 +3363,19 @@
     ],
     [
      "PDF-SEG-DRAFT-noema-resp5.md",
-     "2026-12-15T21:51:02-05:00"
+     "2026-12-15T22:21:34-05:00"
     ],
     [
      "PDF-SEG-DRAFT-noema-resp8.md",
-     "2026-12-15T21:51:02-05:00"
+     "2026-12-15T22:21:34-05:00"
     ],
     [
      "PDF-SEG-DRAFT-ravi-crossreview-job3.md",
-     "2026-12-15T21:51:02-05:00"
+     "2026-12-15T22:21:34-05:00"
     ],
     [
      "PDF-SEG-DRAFT-ravi-r1.md",
-     "2026-12-15T21:51:02-05:00"
+     "2026-12-15T22:21:34-05:00"
     ],
     [
      "PDF-SEG-DRAFT-ravi-r10.md",
@@ -3412,36 +3410,40 @@
      "2026-12-16T19:19:59+00:00"
     ],
     [
+     "PDF-SEG-DRAFT-ravi-r18.md",
+     "2026-12-16T21:17:49+00:00"
+    ],
+    [
      "PDF-SEG-DRAFT-ravi-r2.md",
-     "2026-12-15T21:51:02-05:00"
+     "2026-12-15T22:21:34-05:00"
     ],
     [
      "PDF-SEG-DRAFT-ravi-r3.md",
-     "2026-12-15T21:51:02-05:00"
+     "2026-12-15T22:21:34-05:00"
     ],
     [
      "PDF-SEG-DRAFT-ravi-r4.md",
-     "2026-12-15T21:51:02-05:00"
+     "2026-12-15T22:21:34-05:00"
     ],
     [
      "PDF-SEG-DRAFT-ravi-r5.md",
-     "2026-12-15T21:51:02-05:00"
+     "2026-12-15T22:21:34-05:00"
     ],
     [
      "PDF-SEG-DRAFT-ravi-r6.md",
-     "2026-12-15T21:51:02-05:00"
+     "2026-12-15T22:21:34-05:00"
     ],
     [
      "PDF-SEG-DRAFT-ravi-r7.md",
-     "2026-12-15T21:51:02-05:00"
+     "2026-12-15T22:21:34-05:00"
     ],
     [
      "PDF-SEG-DRAFT-ravi-r8.md",
-     "2026-12-15T21:51:02-05:00"
+     "2026-12-15T22:21:34-05:00"
     ],
     [
      "PDF-SEG-DRAFT-ravi-r9.md",
-     "2026-12-16T02:55:34+00:00"
+     "2026-12-15T22:21:34-05:00"
     ]
    ]
   },
@@ -6549,7 +6551,7 @@
    "held": [],
    "confirmation": false,
    "graduated": false,
-   "current_version": 11,
+   "current_version": 12,
    "versions_since_last_star": [],
    "review_files": [
     [
@@ -6619,6 +6621,10 @@
     [
      "OPS-LANE-RESPOND-ravi-resp8.md",
      "2026-12-16T20:20:30+00:00"
+    ],
+    [
+     "OPS-LANE-RESPOND-ravi-resp9.md",
+     "2026-12-16T21:17:49+00:00"
     ]
    ]
   },
@@ -8396,11 +8402,13 @@
      "instance": "ASSET-PLAN-U4-ravi-R14",
      "side": "ravi",
      "version": "20",
-     "lifecycle": "SUBMITTED",
+     "lifecycle": "DONE",
      "own_minutes": 6.0,
      "input_sha": "903f9070,6d749a92,706cbec7,d69ac595",
      "done": "2026-12-16T21:06:21+00:00",
-     "reviews": []
+     "reviews": [
+      "noema-queueR297:yes"
+     ]
     },
     {
      "instance": "ASSET-PLAN-U3-noema-R13",
@@ -8546,15 +8554,29 @@
      "instance": "ASSET-PLAN-U1-ravi-R20",
      "side": "ravi",
      "version": "20",
-     "lifecycle": "SUBMITTED",
+     "lifecycle": "DONE",
      "own_minutes": 4.2,
      "input_sha": "903f9070,6d749a92,9a1a7c6a,99451b01",
      "done": "2026-12-16T21:06:51+00:00",
-     "reviews": []
+     "reviews": [
+      "noema-queueR297:yes"
+     ]
     },
     {
      "instance": "ASSET-PLAN-U2-ravi-R21",
      "side": "ravi",
+     "version": "20",
+     "lifecycle": "DONE",
+     "own_minutes": 1.4,
+     "input_sha": "903f9070,6d749a92,4153b3a0,d0196a10",
+     "done": "2026-12-16T21:15:19+00:00",
+     "reviews": [
+      "noema-queueR297:yes"
+     ]
+    },
+    {
+     "instance": "ASSET-PLAN-U2-noema-R21",
+     "side": "noema",
      "version": "20",
      "lifecycle": "CLAIMABLE",
      "own_minutes": null,
@@ -8592,9 +8614,9 @@
      "end": "2026-12-16T18:19:28+00:00"
     },
     {
-     "ravi": "ASSET-PLAN-U3-ravi-R13",
+     "ravi": "ASSET-PLAN-U3-ravi-R8",
      "noema": "ASSET-PLAN-U3-noema-R8",
-     "result": "star",
+     "result": "pending-review",
      "same_input": true,
      "held": false,
      "same_version": true,
@@ -8711,51 +8733,15 @@
      "star_at": "2026-12-16T18:19:28+00:00",
      "wall_round_min": 33.4,
      "wall_since_prev_min": 2.8
-    },
-    {
-     "job": "9",
-     "type": "ASSET-PLAN",
-     "star": 4,
-     "result": "star",
-     "version_ravi": "20",
-     "version_noema": "20",
-     "same_input": true,
-     "same_version": true,
-     "ravi_run": "ASSET-PLAN-U3-ravi-R13",
-     "ravi_min": 2.5,
-     "noema_run": "ASSET-PLAN-U3-noema-R8",
-     "noema_min": 35.1,
-     "reviews": [
-      {
-       "by": "noema",
-       "verdict": "yes",
-       "at": "2026-12-16T20:16:44+00:00"
-      },
-      {
-       "by": "ravi-sprint-1538",
-       "verdict": "yes",
-       "at": "2026-12-16T20:39:50+00:00"
-      }
-     ],
-     "review_minutes": null,
-     "runs_used": 16,
-     "runs_untimed": [],
-     "failed_rounds": 0,
-     "fix_versions": [
-      20
-     ],
-     "worker_min": 85.6,
-     "round_start": "2026-12-16T19:11:02+00:00",
-     "star_at": "2026-12-16T20:39:50+00:00",
-     "wall_round_min": 88.8,
-     "wall_since_prev_min": 140.4
     }
    ],
    "held": [],
    "confirmation": false,
    "graduated": false,
    "current_version": 20,
-   "versions_since_last_star": [],
+   "versions_since_last_star": [
+    20
+   ],
    "review_files": []
   },
   {
@@ -8827,7 +8813,7 @@
      "instance": "PDF-FRESH-CHECK-U8-ravi-R1-V11",
      "side": "ravi",
      "version": "11",
-     "lifecycle": "CLAIMABLE",
+     "lifecycle": "CLAIMED",
      "own_minutes": null,
      "input_sha": "",
      "done": null,
@@ -9151,11 +9137,13 @@
      "instance": "PDF-LEGIBILITY-U13-ravi-R5",
      "side": "ravi",
      "version": "13",
-     "lifecycle": "SUBMITTED",
+     "lifecycle": "DONE",
      "own_minutes": 1.2,
      "input_sha": "903f9070,04ace914,ac317ebb,fd213e42,801718f8,a800e887,66f9c2a0,ee2c22fd,81c3e627,baefd307,e496dbe7",
      "done": "2026-12-16T21:12:20+00:00",
-     "reviews": []
+     "reviews": [
+      "noema-queueR297:yes"
+     ]
     }
    ],
    "rounds": [
@@ -9169,48 +9157,21 @@
      "end": "2026-12-16T18:11:51+00:00"
     },
     {
-     "ravi": "PDF-LEGIBILITY-U12-ravi-R4",
-     "noema": "PDF-LEGIBILITY-U9-noema-R2",
-     "result": "failed",
-     "same_input": false,
-     "held": false,
-     "same_version": true,
-     "end": "2026-12-16T18:11:51+00:00"
-    },
-    {
-     "ravi": "PDF-LEGIBILITY-U14-ravi-R3",
-     "noema": "PDF-LEGIBILITY-U9-noema-R2",
-     "result": "failed",
-     "same_input": false,
-     "held": false,
-     "same_version": true,
-     "end": "2026-12-16T18:11:51+00:00"
-    },
-    {
-     "ravi": "PDF-LEGIBILITY-U14-ravi-R3",
+     "ravi": "PDF-LEGIBILITY-U10-ravi-R1",
      "noema": "PDF-LEGIBILITY-U10-noema-R1",
      "result": "failed",
-     "same_input": false,
-     "held": false,
-     "same_version": true,
-     "end": "2026-12-16T18:45:04+00:00"
-    },
-    {
-     "ravi": "PDF-LEGIBILITY-U12-ravi-R4C",
-     "noema": "PDF-LEGIBILITY-U10-noema-R1",
-     "result": "failed",
-     "same_input": false,
+     "same_input": true,
      "held": false,
      "same_version": false,
      "end": "2026-12-16T18:45:04+00:00"
     },
     {
-     "ravi": "PDF-LEGIBILITY-U12-ravi-R4C",
+     "ravi": "PDF-LEGIBILITY-U14-ravi-R3",
      "noema": "PDF-LEGIBILITY-U14-noema-R3C",
      "result": "failed",
-     "same_input": false,
+     "same_input": true,
      "held": false,
-     "same_version": true,
+     "same_version": false,
      "end": "2026-12-16T19:17:53+00:00"
     },
     {
@@ -9285,41 +9246,41 @@
  ],
  "holds": [],
  "totals": {
-  "stars": 34,
+  "stars": 33,
   "graduated": 6,
   "total_jobs": 101,
-  "remaining_stars": 471,
+  "remaining_stars": 472,
   "held_rounds": 0,
   "divergent_rounds": 0,
-  "runs_total": 450,
+  "runs_total": 451,
   "runs_untimed": 65,
-  "failed_rounds": 191,
-  "worker_min_total": 753.4,
+  "failed_rounds": 188,
+  "worker_min_total": 754.8,
   "peak_concurrent_runs": 4,
-  "worker_min_per_star": 22.16,
-  "runs_per_star": 13.24,
-  "fix_versions_per_star": 0.41,
-  "wall_min_per_star_mean": 54.0,
+  "worker_min_per_star": 22.87,
+  "runs_per_star": 13.67,
+  "fix_versions_per_star": 0.36,
+  "wall_min_per_star_mean": 51.4,
   "projection": {
    "shown": true,
    "window_start": "2026-12-16T01:07:30+00:00",
-   "rate_low": 1.69,
-   "rate_mid": 1.74,
-   "rate_high": 1.74,
-   "hours_low_rate": 279.0,
-   "hours_mid_rate": 270.7,
-   "hours_high_rate": 270.7,
-   "ceiling_rate_3_open": 3.14,
-   "hours_ceiling": 150.2,
-   "busy_run_min": 528.5
+   "rate_low": 1.62,
+   "rate_mid": 1.92,
+   "rate_high": 1.92,
+   "hours_low_rate": 290.5,
+   "hours_mid_rate": 246.0,
+   "hours_high_rate": 246.0,
+   "ceiling_rate_3_open": 3.29,
+   "hours_ceiling": 143.5,
+   "busy_run_min": 529.9
   },
   "capacity": {
    "max_concurrent_workers_model": 12,
    "peak_concurrent_runs_measured": 4,
-   "load1": 5.38,
+   "load1": 1.7,
    "cpus": 4,
-   "load_ratio": 1.34,
-   "under_ceiling": false
+   "load_ratio": 0.42,
+   "under_ceiling": true
   },
   "catalog_phrase": "101 counted + 1 unlisted draft (TLDR-NOEMA)",
   "star_denominator": 505
@@ -9328,6 +9289,6 @@
  "unlisted_drafts": [
   "TLDR-NOEMA"
  ],
- "git_ref": "165525371",
+ "git_ref": "f25cdc8a6",
  "untracked_test_types": []
 }
