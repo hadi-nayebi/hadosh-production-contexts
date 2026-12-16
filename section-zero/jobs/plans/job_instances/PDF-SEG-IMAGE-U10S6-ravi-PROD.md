@@ -97,7 +97,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-IMAGE-U10S6-ravi-PROD
 type_version: 11
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-SEG-IMAGE production unit-10 S6: place panels P23, P24, P25 and letter balloons from DONE PDF-SEG-DRAFT-U10S6-ravi-PROD draft + DONE panel images PDF-PANEL-IMAGE-U10S6P23-ravi-PROD, PDF-PANEL-IMAGE-U10S6P24-ravi-PROD,
   PDF-PANEL-IMAGE-U10S6P25-ravi-PROD; graduated v11 (5/5 both sides real-path 2026-12-16), production run once, side-chat agent review; minted TLDR-1046 mint-ahead after Context 1042/1044 picked none (ravi
@@ -165,10 +165,19 @@ history:
 - 2026-12-16T15:53:26+00:00 CLAIMABLE->CLAIMED by TestB-1052
 - 2026-12-16T15:54:09+00:00 CLAIMED->RUNNING
 - 2026-12-16T15:54:09+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-IMAGE-U10S6-ravi-PROD/pages.json
+- 2026-12-16T15:59:08+00:00 SUBMITTED->IN_REVIEW by noema-queueR262
+- 2026-12-16T15:59:08+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T16:13:26+00:00'
 skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
 skill_sha: f563cd7b84114e4a327b15e26fa8437e5890d9cfe518c8d118b227e96dd22b61
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-IMAGE-U10S6-ravi-PROD/pages.json
+reviewed_at: '2026-12-16T15:59:08+00:00'
+review_wait_minutes: 5.0
+review:
+  by: noema-queueR262
+  verdict: 'yes'
+  evidence: checks verbatim 4/4 exit 0; sample P23-P25 balloons verbatim bold direction/one straight direction/token space/whole words, silent none, axis_labels [] each, sha bound, 0 wrong
+  at: '2026-12-16T15:59:08+00:00'
 ---
 # PDF-SEG-IMAGE — Place panels and letter balloons
 ## 1. Start
