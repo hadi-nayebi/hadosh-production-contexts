@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U11S5P12-noema-PROD
+result: SUBMITTED P12.png 1920x1080 viewed: glowing prompt card left, bright arrow into open context window frame filled with stacked pages and chapters, combined arrow exiting right one clear way, dark void, no readable text, single scene; provenance prompt_sha/image_sha bound; claim landed guarded ad794e0afda7 before generation, seal in one commit with TLDR+session log
