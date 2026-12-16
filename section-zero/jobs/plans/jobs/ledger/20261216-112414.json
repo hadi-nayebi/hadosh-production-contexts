@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "LIAISON-1113",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/team_ravi/liaison-20261216-1122__liaison__1122.md",
+   "hq/team_ravi/liaison-20261216-1123__liaison__1123.md",
+   "jobs/ctx/LIAISON-1113.md"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison sweep n-2161..2166 brief",
+  "enqueued_at": 1797438182.2907012
+ },
+ {
+  "job_id": "TLDR-1117",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1117.md",
+   "hq/lane_tldr/Context/20261216-1117.session.log",
+   "jobs/ctx/TLDR-1117.md"
+  ],
+  "deletes": [],
+  "lines_added": 47,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 1117 picked none TLDR",
+  "enqueued_at": 1797438204.5745285
+ },
+ {
+  "job_id": "SWEEP-1124",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261216-1121__context__1121.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 16 drifted text files"
+ }
+]

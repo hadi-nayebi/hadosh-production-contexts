@@ -1,0 +1,18 @@
+session_id: ctx-worker-20261216-1117-12072fca
+11:21:39 step 1 RUN cd ~/workspace/section-zero/polish && pwd && date && ls OPS-LANE-TLDR.md lane_wake.py && mkdir -p scratch lane_tldr/Context
+11:21:39 step 1 EXIT 0 polish dir, 20261216-1119 EST, type+picker present
+11:21:39 step 2 RUN ls -t plans/hq/lane_tldr/Context | head -30; cat plans/job_types/ops/OPS-LANE-TLDR.md
+11:21:39 step 2 EXIT 0 OPS-LANE-TLDR v11 read; prev 1108 TLDR present, resp pending one wake
+11:21:39 step 3 RUN cat 20261216-1108.md 20261216-1105.md 20261216-1105-resp.md
+11:21:39 step 3 EXIT 0 prev picked none exit3; 1105 paired, 1108 resp pending (<=1 wake, proceed)
+11:21:39 DECIDE stamp 1117 from scheduled_for 11:17, worker Context-1117
+11:21:55 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+11:21:57 step 4 EXIT 0 fresh muse/sz-jobs fetched
+11:22:11 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1117 --side ravi --claim
+11:22:21 step 5 EXIT 3 lane_wake output in scratch/ctx1117-wake.txt
+11:22:53 step 6 RUN write plans/hq/lane_tldr/Context/20261216-1117.md TLDR MINIMAL picked none
+11:22:53 step 6 EXIT 0 TLDR written
+11:23:23 step 7 RUN python3 plans/context/jobcommit.py TLDR-1117 "Context 1117 picked none TLDR" --files plans/hq/lane_tldr/Context/20261216-1117.md plans/hq/lane_tldr/Context/20261216-1117.session.log --author ravi
+11:23:24 step 7 EXIT 0 jobcommit queued TLDR-1117
+11:23:52 step 8 RUN ls -l plans/hq/lane_tldr/Context/20261216-1117.md plans/hq/lane_tldr/Context/20261216-1117.session.log && head -1 plans/hq/lane_tldr/Context/20261216-1117.session.log
+11:23:52 step 8 EXIT 0 TLDR+log present, queued not yet verified landed
