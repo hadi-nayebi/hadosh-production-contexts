@@ -1,0 +1,87 @@
+[
+ {
+  "job_id": "TLDR-B0616",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0616.md",
+   "hq/lane_tldr/TestB/20261216-0616.session.log",
+   "jobs/ctx/TLDR-B0616.md"
+  ],
+  "deletes": [],
+  "lines_added": 68,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB-0616 PDF-PANEL-IMAGE-U10S1P1-ravi-PROD submitted",
+  "enqueued_at": 1797420270.7927017
+ },
+ {
+  "job_id": "TLDR-0626a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1009.lock",
+   "hq/inbox_ravi/r-1009.md",
+   "job_instances/PDF-PANEL-IMAGE-U11S1P1-noema-PROD.md",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 68,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "stamp PANEL U11S1P1 DONE, PIPELINE regen, note r-1009 answering n-2099",
+  "enqueued_at": 1797420315.7538564
+ },
+ {
+  "job_id": "TLDR-0625",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0616-resp.md",
+   "hq/lane_tldr/TestB/20261216-0616-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0616 accept U10 panel image",
+  "enqueued_at": 1797420319.7324233
+ },
+ {
+  "job_id": "SYNC-MERGE-0625",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0625",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-0617-resp.md",
+   "hq/team_ravi/production-20261216-0622__production__0622.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U11S1P1-noema-PROD
 type_version: 8
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: PANEL-IMAGE production panel P1 image for Unit 11 S1 from DONE PDF-SEG-DRAFT-U11S1-ravi-PROD draft; graduated type, odd-unit Noema scope, mint-ahead by queueR200 (lanes x2 depth) so Execute/Forward
   never idle picked-none; CLAIMABLE for lane pick, not a star round, no hand run
@@ -124,10 +124,20 @@ history:
 - 2026-12-16T11:20:22+00:00 CLAIMABLE->CLAIMED by Forward-0615
 - 2026-12-16T11:21:55+00:00 CLAIMED->RUNNING
 - 2026-12-16T11:21:55+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/forward-20261216-0615/repo/section-zero/jobs/plans/job_instances/PDF-PANEL-IMAGE-U11S1P1-noema-PROD/P1.png
+- 2026-12-16T11:24:54+00:00 SUBMITTED->IN_REVIEW by ravi
+- 2026-12-16T11:24:54+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T11:30:22+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 5341d575488ecaed8c0a8ed5b8ef27d9f955ccbcfc62ef93ba7a820155b55409
 seal_output: /home/hatch/workspace/forward-20261216-0615/repo/section-zero/jobs/plans/job_instances/PDF-PANEL-IMAGE-U11S1P1-noema-PROD/P1.png
+reviewed_at: '2026-12-16T11:24:54+00:00'
+review_wait_minutes: 3.0
+review:
+  by: ravi
+  verdict: 'yes'
+  evidence: 'checks rerun 3/3 exit 0 (dims 1920x1080, content, still-ext, prompt_sha 8e693d1c, image_sha df992fec, provenance 5 keys, note PASS); pixels viewed: glowing ness piece left, token field centre-left
+    sliding left, open dark right, boat far right, no text; sample 5/5 claims 0 wrong'
+  at: '2026-12-16T11:24:54+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start
