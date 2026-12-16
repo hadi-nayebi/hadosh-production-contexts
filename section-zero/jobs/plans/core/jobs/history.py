@@ -32,11 +32,15 @@ def chain(fm):
     return out
 
 def lane_files(ids):
+    # wake2338 plants: bare substring claimed JOB-R10's log for JOB-R1 and
+    # type T-EXTENDED's log for type T. Ids match on token boundaries only.
+    pats = [re.compile(r"(?<![A-Za-z0-9_-])" + re.escape(i) + r"(?![A-Za-z0-9_-])") for i in ids if i]
+    if not pats: return []
     hits = []
     for f in sorted(glob.glob(os.path.join(LANE_TLDR, "*", "*"))):
         try: txt = open(f, errors="replace").read()
         except Exception: continue
-        if any(i and i in txt for i in ids): hits.append(f)
+        if any(p.search(txt) for p in pats): hits.append(f)
     return hits
 
 def history_block(fm):
@@ -45,7 +49,9 @@ def history_block(fm):
     if fm.get("changes") or fm.get("killed_count"):
         lines.append(f"- this instance was reactivated {fm.get('attempts', 0)}x, killed {fm.get('killed_count', 0)}x; changes made: {fm.get('changes')}")
     for h in fm.get("attempt_history") or []:
-        lines.append(f"- earlier attempt {h.get('id')} by {h.get('by')} at {h.get('at')}: {h.get('verdict')} — {h.get('cause')}")
+        if isinstance(h, dict):
+            lines.append(f"- earlier attempt {h.get('id')} by {h.get('by')} at {h.get('at')}: {h.get('verdict')} — {h.get('cause')}")
+        else: lines.append(f"- earlier attempt: {h}")   # wake2338 plant: string entry crashed the injection
     ch = chain(fm)
     for pid, prev in ch:
         p = jobs.inst_path(pid); read.append(p)
@@ -58,16 +64,18 @@ def history_block(fm):
     own_ids = [iid] + [pid for pid, _ in ch] if (ch or fm.get("changes") or fm.get("killed_count")) else [pid for pid, _ in ch]
     lf = lane_files(own_ids) if own_ids else []
     read += lf
-    peers = []
-    for p, ofm, _ in jobs.all_inst():
+    peers, done, allfm = [], [], [ofm for _, ofm, _ in jobs.all_inst()]  # wake2338: one scan, was two (1.5s/block on 36 instances)
+    for ofm in allfm:
         if ofm.get("type_id") == tid and ofm["instance_id"] != iid and ofm.get("lifecycle") in BAD:
-            cause = (ofm.get("review") or {}).get("evidence") or ofm.get("reviewer_cause") or (ofm.get("history") or [""])[-1]
+            hist = ofm.get("history")
+            cause = ((ofm.get("review") or {}).get("evidence") or ofm.get("reviewer_cause")
+                     or (hist if isinstance(hist, str) else (hist or [""])[-1]))  # wake2338: string history gave last char
             peers.append((ofm.get("done_at") or ofm.get("claimed_at") or "", ofm["instance_id"], ofm.get("lifecycle"), str(cause)[:240]))
     peers.sort(reverse=True)
     for _, pid, lc, cause in peers[:3]:
         lines.append(f"- same type, other job {pid} ({lc}): {cause}")
     done = sorted(((ofm.get("done_at") or "", ofm["instance_id"], (ofm.get("review") or {}).get("evidence"))
-                   for _, ofm, _ in jobs.all_inst() if ofm.get("type_id") == tid and ofm["instance_id"] != iid
+                   for ofm in allfm if ofm.get("type_id") == tid and ofm["instance_id"] != iid
                    and ofm.get("lifecycle") in ("DONE", "SUBMITTED", "SEALED")), reverse=True)[:2]
     for _, pid, ev in done:
         read.append(jobs.inst_path(pid))
@@ -107,7 +115,13 @@ def selftest():
     for i in "ABCDE": w(i, {"lifecycle": "DONE"})
     w("B-R", {"lifecycle": "DONE"})
     assert jobs.next_for("X")[2] == "P2" and [c[2] for c in jobs.next_for("X", top=2)] == ["P2", "P1"]; ok += 1  # picker sorts by priority (guards against a sync overwriting it)
-    print(f"history selftest PASS {ok}/7")
+    open(os.path.join(LANE_TLDR, "X", "r10.log"), "w").write("RUN B-R10 only\n")
+    assert "r10.log" not in history_block(jobs.read(jobs.inst_path("B-R"))[0]); ok += 1  # wake2338: R1 must not claim R10's log
+    w("F", {"lifecycle": "CLAIMABLE", "attempt_history": ["w1 failed: mid-sentence"]})
+    assert "mid-sentence" in history_block(jobs.read(jobs.inst_path("F"))[0]); ok += 1   # wake2338: string attempt entry, no crash
+    w("G", {"lifecycle": "KILLED", "history": "killed: checker timed out"})
+    assert "checker timed out" in history_block(jobs.read(jobs.inst_path("F"))[0]); ok += 1  # wake2338: string history is the cause, not its last char
+    print(f"history selftest PASS {ok}/10")
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["--selftest"]: selftest()
