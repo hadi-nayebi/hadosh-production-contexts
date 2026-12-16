@@ -1,7 +1,7 @@
-prompt: plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-R3/briefs/P2.prompt.txt (stable prompt, pair side by side split warm/cool light axes dimmed, 1920x1080, no text or balloons per skill lettering downstream)
+prompt: plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-R3/briefs/P2.prompt.txt (stable prompt verbatim, 1920x1080)
 model: Muse media.image_gen (image model, no model name exposed to worker)
-seed_or_id: 28ca74da-5151-49d7-9e90-53608f30d526
+seed_or_id: 3057140f-e708-4765-9f46-a3fb2fc3b9c3
 plan_row: PDF-PANEL-IMAGE-U6S1P2-noema-PROD
 cite: plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-R3/briefs/P2.txt
 prompt_sha: 42d588a7ddbf578e2b2faa3fb816dc792e453e4772b85d97c331ec6f99ada422
-image_sha: cddc89d0418d660a58d0a20956ff85fb08b61de47e440c9b5432962950a8e54d
+image_sha: 4842b9307002836f100bfea2c655f85c59fe0587edf2a01810806e3db53028b4
