@@ -1,0 +1,20 @@
+[
+ {
+  "job_id": "SWEEP-1624",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1620-resp.md",
+   "hq/team_ravi/context-20261216-1622__context__1622.md",
+   "hq/team_ravi/production-20261216-1621__production__1621.md",
+   "plan/deviation_queue.json"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
