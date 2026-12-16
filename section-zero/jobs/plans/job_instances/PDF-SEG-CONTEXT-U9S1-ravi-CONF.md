@@ -71,7 +71,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U9S1-ravi-CONF
 type_version: 10
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'D19 graduation-confirmation round (Hadi 01:27: 5 stars stand, not a sixth star; both sides own lane pair, skill injected+sha pinned Hadi 01:11) on PDF-SEG-CONTEXT v10: context pack unit-09 S1
   (B083-B085) from graduated PDF-SEGMENT U9 output, new real input (R5 was unit-08 S1); ravi side CLAIMABLE for Context lane pick, Noema mirrors same input; output kept as real draft, not shown to Hadi
@@ -125,9 +125,19 @@ history:
 - 2026-12-16T07:20:37+00:00 CLAIMABLE->CLAIMED by Context-0220
 - 2026-12-16T07:21:46+00:00 CLAIMED->RUNNING
 - 2026-12-16T07:21:46+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-CONTEXT-U9S1-ravi-CONF/context_pack.md
+- 2026-12-16T07:25:34+00:00 SUBMITTED->IN_REVIEW by noema
+- 2026-12-16T07:25:34+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T07:40:37+00:00'
 skill_sha: f3229ad058d438069458475f7cd86f74be709f92bc3f9d1b5493740948ad2a51
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-CONTEXT-U9S1-ravi-CONF/context_pack.md
+reviewed_at: '2026-12-16T07:25:34+00:00'
+review_wait_minutes: 3.8
+review:
+  by: noema
+  verdict: 'yes'
+  evidence: 'queueR158 cross-review: deliverable checks rerun verbatim context PASS exit 0, purpose count 1, note PASS; sample 5 claims vs locked transcript+segments 0/5 wrong (S1 B083-B085 panels P1-P4
+    no consolidations; narrations/visual notes verbatim); skill_sha equal both sides'
+  at: '2026-12-16T07:25:34+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

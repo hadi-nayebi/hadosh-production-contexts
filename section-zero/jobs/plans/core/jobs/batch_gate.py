@@ -11,7 +11,11 @@ Two defect classes, both seen 2026-12-15, both refused before any GitHub call:
    its note — note-without-lock is how duplicate ids landed (two streams
    allocating max+1 from one head, neither lock visible). Existing notes
    (corrections) are exempt; non-numeric names (r-git-*, n-ack-*) exempt.
-3. Owner resp overwrite: _reviews/<TYPE>-<owner>-resp<N>.md is create-only.
+3. Duplicate inbox id at landing (queueR158, wake0218 proposal): a NEW
+   numeric note whose id already exists in the tree under another slug is
+   refused — pairing alone cannot stop two streams allocating from one
+   head; the second landing must re-allocate. Existing path exempt.
+4. Owner resp overwrite: _reviews/<TYPE>-<owner>-resp<N>.md is create-only.
    Resp scores were overwritten between streams (r-865: JSON-CHECK major12/9
    -> minor6/6), making the dispute record unstable. A resp path already in
    the existing tree is refused; a correction is a new resp<N+1> round.
@@ -57,6 +61,12 @@ def validate(paths, existing=None):
         m = NOTE_RX.search(p)
         if m and (existing is None or p not in existing):
             lead, pre, num = m.group(2), m.group(3), m.group(4)
+            if existing:
+                twin = [q for q in existing if q != p and NOTE_RX.search(q)
+                        and NOTE_RX.search(q).group(2) == lead
+                        and NOTE_RX.search(q).group(4) == num]
+                if twin:
+                    errs.append(f"duplicate inbox id already in tree (re-allocate): {p} collides {sorted(twin)[0]}")
             lock = p.rsplit("/", 1)[0] + f"/_alloc/{pre}-{num}.lock"
             if lock not in pathset:
                 errs.append(f"inbox note without alloc lock in same manifest (pairing, queueR156): {p} needs {lock}")
@@ -99,7 +109,12 @@ def selftest():
     assert validate(["section-zero/jobs/plans/hq/inbox_ravi/r-git-161926.md"], set()) == []; ok += 1  # non-numeric exempt
     wrong = "section-zero/jobs/plans/hq/inbox_noema/_alloc/n-2029.lock"
     assert validate([note, wrong], set()); ok += 1             # mismatched id refused
-    print(f"batch_gate selftest {ok}/17 PASS"); return 0
+    twin = "section-zero/jobs/plans/hq/inbox_noema/n-2028-y.md"
+    assert validate([note, lock], {twin}); ok += 1             # dup id other slug refused
+    assert validate([note], {note}) == []; ok += 1             # same path exempt (again)
+    other = "section-zero/jobs/plans/hq/inbox_ravi/r-2028-y.md"
+    assert validate([note, lock], {other}) == []; ok += 1      # other lead same num ok
+    print(f"batch_gate selftest {ok}/20 PASS"); return 0
 
 def main(argv):
     if "--selftest" in argv: return selftest()
