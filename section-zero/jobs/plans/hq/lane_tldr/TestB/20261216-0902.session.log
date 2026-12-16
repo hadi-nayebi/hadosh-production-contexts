@@ -1,0 +1,14 @@
+session_id: sz-testb-20261216-0902-worker
+09:02:40 step 1 RUN git fetch muse/sz-jobs; ls previous TLDR; cat OPS-LANE-TLDR.md
+09:02:57 step 1 EXIT 0 fetch ok; 0854 TLDR no resp yet (one wake), 0848 resp present
+09:02:57 DECIDE one missing resp only, proceed to claim per OPS-LANE-TLDR v11 do_not_pick only >1 wake
+09:02:57 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0902 --side ravi --claim
+09:03:17 step 2 EXIT 3 NONE claimable; killed none unlocked 0 running own none blocked own none
+09:03:17 DECIDE picked none MINIMAL, stamps none/none, checks 1/1 per OPS-LANE-TLDR v11 picked-none coherence
+09:03:35 step 3 RUN write TLDR 20261216-0902.md picked none
+09:03:35 step 3 EXIT 0 TLDR written
+09:03:35 step 4 RUN OPS-LANE-TLDR v11 deliverable checks extracted report_file=20261216-0902.md lane=TestB
+09:03:57 step 4 EXIT 1 check-extraction parse error (front-matter split), TLDR itself unchecked yet
+09:03:57 step 5 RUN OPS-LANE-TLDR v11 checks via line-33 deliverables parse
+09:04:14 step 5 EXIT 0 tldr check 0 instance check 0 (counted 1/1 picked-none coherence)
+09:04:14 step 6 RUN python3 plans/context/jobcommit.py TLDR-B0902 "TestB 0902 picked none" --files plans/hq/lane_tldr/TestB/20261216-0902.md plans/hq/lane_tldr/TestB/20261216-0902.session.log --author ravi

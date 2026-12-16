@@ -1,0 +1,98 @@
+[
+ {
+  "job_id": "ESC-ALARM-N-2051-QUEUER170B",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/70788.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-16 09:33 EST",
+  "enqueued_at": 1797429836.0196354
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0613-1216",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/70607.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-16 09:33 EST (62028)",
+  "enqueued_at": 1797429837.1602504
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0713-1216",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/70701.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-16 09:33 EST (62028)",
+  "enqueued_at": 1797429838.3508997
+ },
+ {
+  "job_id": "TLDR-B0902",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0902.md",
+   "hq/lane_tldr/TestB/20261216-0902.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0902 picked none",
+  "enqueued_at": 1797429854.8084872
+ },
+ {
+  "job_id": "SYNC-MERGE-0905",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 59,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0905",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261216-0902__context__0902.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 12 drifted text files"
+ }
+]
