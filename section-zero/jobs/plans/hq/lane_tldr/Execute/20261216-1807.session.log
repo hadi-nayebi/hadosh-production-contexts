@@ -1,0 +1,12 @@
+session_id: exec1807-0f340ae512dc
+RUN sync.py head 62312d435d0947e01450837c0d052265f025e0c1 fetch 48 exit 0
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 lanes.noema.yaml Execute=builder exit 0
+RUN read previous Execute 1801 TLDR resp missing one wake, 1758 resp accept exit 0
+DECIDE previous resp missing one wake not more, claim allowed
+RUN lane_wake.py --lane Execute --worker Execute-1807 --side noema --claim exit 0 CLAIMED ASSET-ADOPT-U4-noema-T2 kill_at 2026-12-16T23:20:01+00:00
+RUN read instance + history files (U3T-R2, U1T-R3, 1758.session.log, 1801.md, 1801.session.log, _later/ASSET-ADOPT.md) exit 0
+SKIP MINT-ON-CLAIM no R round in id, mint nothing; canonical registry.json untouched
+RUN fetch APPROVED.md + registry-test-noema.json by pinned blob sha, verify blob+sha256 exit 0 (absent from sync set)
+RUN pdfinfo pages 29 bytes 20775243, append one registry entry exact keys exit 0
+RUN deliverable checks verbatim registry_entry/diff_scope(BEFORE_DIR snapshot)/hq_note 3/3 exit 0
+RUN jobs.py seal ASSET-ADOPT-U4-noema-T2 --output plans/context/assets/registry-test-noema.json exit 0 SUBMITTED own_minutes 1.0
