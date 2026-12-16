@@ -1,6 +1,6 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T14:05:48Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T14:08:08Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 290: BLOCKED 1, CLAIMABLE 10, DONE 252, HELD 8, INVALIDATED 13, REJECTED 6. Claimable now 10 (noema/production 8, noema/test 1, ravi/production 1); awaiting cross-review 0.
+Instances 290: BLOCKED 1, CLAIMABLE 9, DONE 253, HELD 8, INVALIDATED 13, REJECTED 6. Claimable now 9 (noema/production 8, noema/test 1); awaiting cross-review 0.
 
 ## TESTING (in star rounds, not graduated)
 
@@ -22,8 +22,7 @@ Instances 290: BLOCKED 1, CLAIMABLE 10, DONE 252, HELD 8, INVALIDATED 13, REJECT
   - PDF-PANEL-IMAGE-U11S6P14-noema-PROD CLAIMABLE
 - PDF-SEG-CONTEXT v12 stars 5/5 | DONE 44, INVALIDATED 2
 - PDF-SEG-DRAFT v15 stars 5/5 post-star versions [15] | DONE 45, INVALIDATED 1
-- PDF-SEG-IMAGE v11 stars 5/5 | CLAIMABLE 1, DONE 17, INVALIDATED 3
-  - PDF-SEG-IMAGE-U9S5-ravi-PROD CLAIMABLE
+- PDF-SEG-IMAGE v11 stars 5/5 | DONE 18, INVALIDATED 3
 - PDF-SEGMENT v16 stars 5/5 | DONE 8, REJECTED 3
 
 ## NEXT-TO-TEST (94 catalog types, no instance yet; upstream group first, rank inside a group by instances graduation unlocks — set at mint planning)
