@@ -1,0 +1,51 @@
+{
+  "panels": [
+    {
+      "panel_id": "P1",
+      "beat_ids": [
+        "B066"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P1",
+          "text": "At the tip of the house arrow, we have a local map again."
+        },
+        {
+          "panel_id": "P1",
+          "text": "Just like the boats, homes spread out by floor area and age."
+        }
+      ],
+      "purpose": "B066 visual direction: camera arrives at house tip; local 2D map opens as with boats.",
+      "panel_brief": "B066 visual direction: camera arrives at house tip; local 2D map opens as with boats. Generated comic collage panel: a large house arrow tip in the foreground opening into a flat local map plane, varied small homes spread across it by floor area and age, clear unlabelled axes, warm light on the map.",
+      "effect": "Camera arrives at the house arrow tip as the local map opens; homes settle across the floor area and age axes with a warm glow on the map plane.",
+      "axis_labels": [
+        "floor area",
+        "age"
+      ],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U7S1-ravi-R4/briefs/P1.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U7S1-ravi-R4/briefs/P1.prompt.txt"
+    },
+    {
+      "panel_id": "P2",
+      "beat_ids": [
+        "B067"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P2",
+          "text": "A timber cabin and a stone cottage land close together."
+        },
+        {
+          "panel_id": "P2",
+          "text": "Same size, same age. What would tell them apart?"
+        }
+      ],
+      "purpose": "B067 visual direction: the two homes glow, rest dims (mirrors houseboat/cutter, B042-B043).",
+      "panel_brief": "B067 visual direction: the two homes glow, rest dims (mirrors houseboat/cutter, B042-B043). Generated comic collage panel: one timber cabin and one stone cottage of matching size standing close together at centre, both warmly lit, the surrounding homes dimmed into soft shadow.",
+      "effect": "The timber cabin and stone cottage glow side by side while the surrounding homes dim into shadow, holding the pair as the only bright subjects.",
+      "axis_labels": [],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U7S1-ravi-R4/briefs/P2.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U7S1-ravi-R4/briefs/P2.prompt.txt"
+    }
+  ]
+}

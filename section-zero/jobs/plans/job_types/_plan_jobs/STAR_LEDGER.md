@@ -1,6 +1,6 @@
 # Star ledger — 5 stars to graduate
 
-Generated 2026-12-16T05:57:01.697572+00:00 from git (`muse/sz-jobs`), by `_plan_jobs/star_ledger.py`. Stars 14 · graduated 2/100 · 486 stars to go.
+Generated 2026-12-16T06:03:29.738366+00:00 from git (`muse/sz-jobs`), by `_plan_jobs/star_ledger.py`. Stars 14 · graduated 2/100 · 486 stars to go.
 
 ## Stars
 
@@ -26,7 +26,7 @@ Generated 2026-12-16T05:57:01.697572+00:00 from git (`muse/sz-jobs`), by `_plan_
 | Job | Type | Stars | Runs (all) | Rounds failed | Current version | Versions since last ★ | Review/resp files since first mint |
 |---|---|---|---|---|---|---|---|
 | 1 | PDF-SEGMENT | 5/5 | 12 | 0 | v16 | none | 11 |
-| 2 | PDF-SEG-CONTEXT | 5/5 | 16 | 6 | v9 | none | 4 |
+| 2 | PDF-SEG-CONTEXT | 5/5 | 16 | 6 | v10 | v10 | 4 |
 | 3 | PDF-SEG-DRAFT | 3/5 | 11 | 2 | v14 | v9, v10, v11, v12, v13, v14 | 14 |
 | 4 | PDF-PANEL-IMAGE | 1/5 | 4 | 0 | v8 | none | 0 |
 | 5 | OPS-LANE-TLDR | 0/5 | 0 | 0 | v8 | none | 13 |
@@ -90,15 +90,15 @@ Generated 2026-12-16T05:57:01.697572+00:00 from git (`muse/sz-jobs`), by `_plan_
 
 ## Projection (estimate)
 
-- Throughput across open jobs together: 2.89–2.94 stars per wall-hour (middle 2.94).
-- 486 stars to go → about 165.3–168.3 wall-hours (middle 165.3), if the rate holds. An estimate, not a commitment.
+- Throughput across open jobs together: 2.84–2.94 stars per wall-hour (middle 2.94).
+- 486 stars to go → about 165.3–171.3 wall-hours (middle 165.3), if the rate holds. An estimate, not a commitment.
 - Ceiling if all three open jobs keep one round in flight at the measured per-star pace: 3.81 stars/h → about 127.7 wall-hours. Not reached yet: rounds have mostly waited on reviews and fixes, not run side by side.
 - Based on 14 stars, 10 untimed run(s); first rounds of easy PDF jobs, so later jobs may be slower.
 
 ## Capacity check
 
 - Model: 3 open jobs × (2 runs + 2 cross-reviews) = up to 12 concurrent workers; measured peak concurrent runs 3.
-- Machine now: load 1.49 on 4 CPUs = 37% (ceiling 80%) → room.
+- Machine now: load 1.82 on 4 CPUs = 46% (ceiling 80%) → room.
 
 ## How the estimate is computed
 

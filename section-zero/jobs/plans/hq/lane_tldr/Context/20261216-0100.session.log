@@ -1,0 +1,31 @@
+01:00:23 step 0 RUN git fetch + read OPS-LANE-TLDR
+01:00:26 step 0 EXIT 0 fetched and type present
+01:00:44 step 1 RUN ls -t plans/hq/lane_tldr/Context | head -20
+01:00:44 step 1 EXIT 0 listed previous
+01:00:53 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0100 --side ravi --claim
+01:00:59 step 2 EXIT 0 lane_wake output saved
+01:01:07 DECIDE claimed PDF-SEG-DRAFT-U7S1-ravi-R4 v14, read history+instance+sources before drafting
+01:01:07 step 3 RUN cat history files + instance
+01:01:07 step 3 EXIT 0 history+instance read
+01:01:17 step 4 RUN read noema R4/R3 instances, context pack, segments, transcript B066-067
+01:01:17 step 4 EXIT 0 sources read
+01:01:24 step 5 RUN git hash-object sources
+01:01:25 step 5 EXIT 0 shas checked
+01:01:36 step 6 RUN check draft presence in FETCH_HEAD
+01:01:37 step 6 EXIT 0 checked remote tree
+01:01:37 DECIDE write fresh draft from pack+transcript, not copy Noema mirror; P1 axis_labels floor area/age verbatim, P2 empty
+01:02:04 step 7 RUN python3 write draft.json briefs prompts submit note
+01:02:04 step 7 EXIT 0 files written
+01:02:11 step 8 RUN extract deliverable checks verbatim and run each
+01:02:12 step 8 EXIT 0 deliverable checks run
+01:02:18 step 9 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U7S1-ravi-R4 --output plans/job_instances/PDF-SEG-DRAFT-U7S1-ravi-R4/draft.json
+01:02:18 step 9 EXIT 0 sealed
+01:02:24 step 10 RUN python3 plans/context/jobcommit.py --help
+01:02:24 step 10 EXIT 0 help read
+01:02:57 step 11 RUN write TLDR 20261216-0100.md
+01:02:57 step 11 EXIT 0 TLDR written
+01:03:09 step 12 RUN python3 plans/context/jobcommit.py TLDR-0100 context-draft-unit07-s1-r4 --files instance draft briefs prompts submit TLDR log --author ravi
+01:03:09 step 12 EXIT 0 jobcommit TLDR-0100 queued
+01:04:06 DECIDE jobcommit held TLDR-0100 locally (row status running, not queued) - that is the 0030 phantom mechanism; flip own report row to done and make the end call so it actually queues
+01:04:06 step 13 RUN flip TLDR-0100 row status done, amend TLDR F3/session, jobcommit end call
+01:04:08 step 13 EXIT 0 jobcommit end call

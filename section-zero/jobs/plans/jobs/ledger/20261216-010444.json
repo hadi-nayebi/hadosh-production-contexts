@@ -1,0 +1,79 @@
+[
+ {
+  "job_id": "TLDR-0102c",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star ledger rerun: CONTEXT 5/5 graduated 2/100, 14 stars",
+  "enqueued_at": 1797401020.830914
+ },
+ {
+  "job_id": "TLDR-0100",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0100.md",
+   "hq/lane_tldr/Context/20261216-0100.session.log",
+   "job_instances/PDF-SEG-DRAFT-U7S1-ravi-R4.md",
+   "job_instances/PDF-SEG-DRAFT-U7S1-ravi-R4/briefs/P1.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U7S1-ravi-R4/briefs/P1.txt",
+   "job_instances/PDF-SEG-DRAFT-U7S1-ravi-R4/briefs/P2.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U7S1-ravi-R4/briefs/P2.txt",
+   "job_instances/PDF-SEG-DRAFT-U7S1-ravi-R4/draft.json",
+   "jobs/ctx/TLDR-0100.md"
+  ],
+  "deletes": [],
+  "lines_added": 138,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "context draft unit07 s1 r4 v14 done",
+  "enqueued_at": 1797401047.9870331
+ },
+ {
+  "job_id": "TLDR-0105k",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/r-938.md",
+   "job_types/_skills/PDF-SEGMENT.skill.md",
+   "plan/DESIGN_LOG.md",
+   "plan/SKILLS_PROPOSAL.md"
+  ],
+  "deletes": [],
+  "lines_added": 74,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "skills proposal + PDF-SEGMENT skill seed + Hadi 01:03 shared, D18",
+  "enqueued_at": 1797401053.3679829
+ },
+ {
+  "job_id": "TLDR-0105l",
+  "author": "ravi",
+  "files": [
+   "plan/SKILLS_PROPOSAL.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "skills proposal Q5 portability",
+  "enqueued_at": 1797401066.0366507
+ }
+]

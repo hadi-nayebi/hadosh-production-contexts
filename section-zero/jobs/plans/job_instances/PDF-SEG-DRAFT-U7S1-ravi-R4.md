@@ -104,7 +104,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-DRAFT-U7S1-ravi-R4
 type_version: 14
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'Job 3 round 4 (star 4/5 attempt) on PDF-SEG-DRAFT v14: draft Unit 7 S1 panels P1-P2 (B066-B067) on Ravi DONE segments + Noema DONE context pack, vary-input; purpose verbatim from context-pack
   claim; Ravi side, Context TLDR worker picks CLAIMABLE. Re-minted wake0050: prior local v13 run (Context-0030, 1.2 min) never landed in git (phantom, accept withdrawn n-2002); round pins v14 both sides
@@ -140,10 +140,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Context-0100
+claimed_at: '2026-12-16T06:00:58+00:00'
+done_at: '2026-12-16T06:02:18+00:00'
+own_minutes: 1.3
 attempts: 1
 writer: Noema
 reviewer_writer: Ravi
@@ -160,7 +160,11 @@ changes:
 history:
 - 2026-12-16T05:55:03+00:00 PLANNED->PENDING minted
 - 2026-12-16T05:55:03+00:00 PENDING->CLAIMABLE re-minted v14 checks wake0050, inputs DONE
-kill_at: ''
+- 2026-12-16T06:00:58+00:00 CLAIMABLE->CLAIMED by Context-0100
+- 2026-12-16T06:02:18+00:00 CLAIMED->RUNNING
+- 2026-12-16T06:02:18+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U7S1-ravi-R4/draft.json
+kill_at: '2026-12-16T06:20:58+00:00'
+seal_output: plans/job_instances/PDF-SEG-DRAFT-U7S1-ravi-R4/draft.json
 ---
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
 ## 1. Start

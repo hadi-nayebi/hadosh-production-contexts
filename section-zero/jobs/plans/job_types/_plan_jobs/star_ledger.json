@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T05:57:01.697572+00:00",
+ "generated": "2026-12-16T06:03:29.738366+00:00",
  "jobs": [
   {
    "job": "1",
@@ -899,8 +899,10 @@
     }
    ],
    "graduated": true,
-   "current_version": 9,
-   "versions_since_last_star": [],
+   "current_version": 10,
+   "versions_since_last_star": [
+    10
+   ],
    "review_files": [
     [
      "PDF-SEG-CONTEXT-noema-resp7.md",
@@ -1493,10 +1495,10 @@
   "projection": {
    "shown": true,
    "window_start": "2026-12-16T01:07:30+00:00",
-   "rate_low": 2.89,
+   "rate_low": 2.84,
    "rate_mid": 2.94,
    "rate_high": 2.94,
-   "hours_low_rate": 168.3,
+   "hours_low_rate": 171.3,
    "hours_mid_rate": 165.3,
    "hours_high_rate": 165.3,
    "ceiling_rate_3_open": 3.81,
@@ -1506,11 +1508,11 @@
   "capacity": {
    "max_concurrent_workers_model": 12,
    "peak_concurrent_runs_measured": 3,
-   "load1": 1.49,
+   "load1": 1.82,
    "cpus": 4,
-   "load_ratio": 0.37,
+   "load_ratio": 0.46,
    "under_ceiling": true
   }
  },
- "git_ref": "431c7ae4"
+ "git_ref": "5f8efacb"
 }
