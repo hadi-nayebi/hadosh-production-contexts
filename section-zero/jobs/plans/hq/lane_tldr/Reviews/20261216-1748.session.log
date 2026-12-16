@@ -1,0 +1,10 @@
+session_id: reviews-1748-worker-2c2ba4833489
+RUN sync.py exit 0 head 3c015d9e4b054e9a81d7584899006cd1e163cec5 fetch 50 syncset verified
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 lanes.noema.yaml Reviews=reviewer exit 0
+RUN ls plans/hq/lane_tldr/Reviews exit 0 only 1728+1738 pairs, no resp either
+DECIDE 1728 resp missing more than one wake -> MINIMAL claim nothing per v11 do_not_pick_when
+RUN lane_wake --lane Reviews --worker Reviews-1748 --side noema --top 10 (no --claim) exit 3 NONE claimable
+RUN file scan CLAIMABLE side:noema exit 0 count 0; U8/U10/U13 DONE, U2/U3/U4 BLOCKED Ravi-side claimed_by
+BLOCKED paired resp missing 1728 (>1 wake) and 1738 (1 wake); STYLE_BAD storyboard-v4 absent but no claimable backlog
+SKIP claim/mint/side:ravi/own-production review
+RUN deliverable checks v11 (see TLDR checks line)
