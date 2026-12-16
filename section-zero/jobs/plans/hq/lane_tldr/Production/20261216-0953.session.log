@@ -1,0 +1,30 @@
+session_id: worker-prod-20261216-0953-8c8928d2
+09:56:24 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (in ~/workspace/section-zero/repo)
+09:56:26 step 1 EXIT 0 fresh head fetched
+09:56:34 step 2 RUN read plans/job_types/ops/OPS-LANE-TLDR.md and previous Production 0950 TLDR+resp
+09:56:34 step 2 EXIT 0 previous wake answered; OPS-LANE-TLDR v11
+09:56:34 DECIDE stamp 0953 from scheduled_for 09:53:12; no 0953 files existed
+09:56:34 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0953 --side ravi --run-kind production --claim
+09:56:45 step 3 EXIT 0 lane_wake output in scratch/prod0953.wake.txt
+09:56:55 step 4 RUN read instance+brief+prompt+6 history files named by lane_wake
+09:57:23 step 4 EXIT 0 brief: curving glowing timeline path, plain paper card left, blank glowing window frame right, round markers lighting one by one some new colour/shape others warm unchanged; no text
+09:57:23 DECIDE generate verbatim prompt, view attempt 1 for collage-split/off-brief figures (U8S3P4/P5), retry once verbatim only if split/off-brief
+09:57:34 step 5 RUN media.image_gen prompt=P8.prompt.txt verbatim size=1920x1080
+09:57:57 step 5 EXIT 0 media.image_gen 1920x1080 webp id 45e5e75d-4469-44ac-a708-05abdcd55873
+09:57:57 step 6 RUN convert webp to plans/job_instances/PDF-PANEL-IMAGE-U14S3P8-ravi-PROD/P8.png
+09:57:57 step 6 EXIT 0 P8.png converted
+09:58:21 DECIDE viewed P8.png attempt 1: single full-frame dark void, plain paper card left, curving glowing timeline with 8 markers (4 warm round unchanged, 4 new colour/shape), blank glowing window frame right, no readable text/letters/numbers/balloons/collage split/seam; seal attempt 1
+09:58:21 step 7 RUN write provenance + submit note
+09:58:21 step 7 EXIT 0 provenance+submit written
+09:58:38 step 8 RUN deliverable1 dims+content+still-ext
+09:58:40 step 8 EXIT 0 dims/content/still-ext
+09:58:40 step 9 RUN deliverable2 provenance jq+record-sha+keys+awk tokens
+09:58:40 step 9 EXIT 0 provenance check
+09:58:40 step 10 RUN deliverable3 container_checks note
+09:58:41 step 10 EXIT 0 note check
+09:58:51 step 11 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U14S3P8-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U14S3P8-ravi-PROD/P8.png
+09:58:51 step 11 EXIT 0 seal
+09:59:13 step 12 RUN write TLDR 20261216-0953.md and run 2 OPS-LANE-TLDR v11 deliverable checks
+09:59:25 step 12 EXIT 0 TLDR written; OPS deliverable1 exit 0, deliverable2 exit 0 (first extraction attempt failed on --- inside check strings, reran via deliverables line)
+09:59:57 step 13 RUN python3 plans/context/jobcommit.py TLDR-P0953 "Production 0953 PDF-PANEL-IMAGE-U14S3P8-ravi-PROD submitted" --files plans/job_instances/PDF-PANEL-IMAGE-U14S3P8-ravi-PROD.md plans/job_instances/PDF-PANEL-IMAGE-U14S3P8-ravi-PROD/P8.png plans/job_instances/PDF-PANEL-IMAGE-U14S3P8-ravi-PROD/P8.provenance.txt plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U14S3P8-ravi-PROD-submit.md plans/hq/lane_tldr/Production/20261216-0953.md plans/hq/lane_tldr/Production/20261216-0953.session.log --author ravi
+09:59:59 step 13 EXIT 0 jobcommit queued TLDR-P0953 (verify in fresh git agent action 2)
