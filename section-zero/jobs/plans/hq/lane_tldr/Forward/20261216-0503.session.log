@@ -1,0 +1,9 @@
+session_id: forward-14f6ed6f1f924097
+RUN sync head 96599a9ee9a5c88f75dd300d429b0dbe0a6689b8 fetch31 extra5 True exit 0
+RUN read OPS-LANE-TLDR v10 OPS-LANE-RESPOND v9 lanes.noema Forward builder max_claimed1 exit 0
+DECIDE prev 0500 TLDR picked none, resp missing one wake only; claiming allowed this wake
+RUN lane_wake.py --lane Forward --worker Forward-0503 --side noema --claim exit 3 NONE claimable; WARN unreadable PDF-SEG-IMAGE-U6S1-noema-R4-R duplicate objective,writer and PDF-SEG-IMAGE-U6S1-ravi-R4-R duplicate lifecycle,held_on,objective,claimed_by,claimed_at,reviewer_writer,side,priority,history,kill_at
+SKIP review-instead list non-maker review work, not builder pick
+DECIDE picked none, findings name unreadable R4-R mints + 0500 resp missing one wake; claiming stops next wake if 0500+0503 both unanswered
+RUN write TLDR 20261216-0503.md exit 0
+RUN OPS-LANE-TLDR v10 deliverable checks tldr+instance exit 0
