@@ -1,0 +1,41 @@
+[
+ {
+  "job_id": "TLDR-0300",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-PANEL-IMAGE-U9S1P1-ravi-R5-submit.md",
+   "hq/lane_tldr/Context/20261216-0300.md",
+   "hq/lane_tldr/Context/20261216-0300.session.log",
+   "job_instances/PDF-PANEL-IMAGE-U9S1P1-ravi-R5.md",
+   "job_instances/PDF-PANEL-IMAGE-U9S1P1-ravi-R5/P1.png",
+   "job_instances/PDF-PANEL-IMAGE-U9S1P1-ravi-R5/P1.provenance.txt",
+   "jobs/ctx/TLDR-0300.md"
+  ],
+  "deletes": [],
+  "lines_added": 85,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 0300 PDF-PANEL-IMAGE-U9S1P1-ravi-R5 submitted",
+  "enqueued_at": 1797408364.4572873
+ },
+ {
+  "job_id": "TLDR-0305a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/batch_gate.py",
+   "core/jobs/lane_pair_check.py"
+  ],
+  "deletes": [],
+  "lines_added": 83,
+  "lines_removed": 19,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "resp value-binding gate: batch_gate+jobcommit mirror+lane_pair_check bind picked/tldr_commit/session_log exact (n-2043 L4xI3=12), plants 32/32+12/12, real 0240/0250 refused",
+  "enqueued_at": 1797408381.0313601
+ }
+]

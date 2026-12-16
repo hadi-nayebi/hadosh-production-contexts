@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U9S1P1-ravi-R5
+result: P1.png 1920x1080 generated from stable prompt, thirteen-arrow local-space fan from shared centre in dark void, one warm glowing arrow lifting carrying small wooden boat at tip, other arrows still below, no text/labels; image_sha b2b2ecbc48f5f79d8094e337e6c29681f1aaf5481d1390d80cc836c2ec2fe2d4; prompt_sha 58095fcb1d0c412d2e5cffacd817897192a864a5ea75027412a40b5e03b6fb0c

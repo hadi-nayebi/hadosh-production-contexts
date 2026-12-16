@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U9S1P1-ravi-R5
 type_version: 8
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'PANEL-IMAGE round 5 (star 5/5): panel P1 image for Unit 9 S1 from DONE PDF-SEG-DRAFT-U9S1-ravi-CONF draft (varied input, R4 was U8S1 P1), same canonical input both sides; ravi side minted CLAIMABLE
   by tldr0248 for Context lane pick, Noema mirrors'
@@ -108,10 +108,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Context-0300
+claimed_at: '2026-12-16T08:01:03+00:00'
+done_at: '2026-12-16T08:03:03+00:00'
+own_minutes: 2.0
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -130,7 +130,11 @@ lead_inbox: inbox_ravi
 history:
 - 2026-12-16T07:50:57+00:00 PLANNED->PENDING minted
 - 2026-12-16T07:51:09+00:00 PENDING->CLAIMABLE tldr0248 mint R5 star5, DRAFT CONF DONE input
-kill_at: ''
+- 2026-12-16T08:01:03+00:00 CLAIMABLE->CLAIMED by Context-0300
+- 2026-12-16T08:03:03+00:00 CLAIMED->RUNNING
+- 2026-12-16T08:03:03+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U9S1P1-ravi-R5/P1.png
+kill_at: '2026-12-16T08:11:03+00:00'
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U9S1P1-ravi-R5/P1.png
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start

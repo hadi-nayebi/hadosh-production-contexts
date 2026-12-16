@@ -22,8 +22,32 @@ A_LINE = re.compile(r"a(\d+): (done (queued|TLDR-[0-9]{4}|[0-9a-f]{12,40})|route
 def field(text, key):
     return [l[len(key) + 2:].strip() for l in text.splitlines() if l.startswith(key + ": ")]
 
-def check_pair(tldr_text, resp_text, strict_session=False, exists=os.path.exists):
+def check_pair(tldr_text, resp_text, strict_session=False, exists=os.path.exists, tldr_path=""):
     errs = []
+    # Bound values (OPS-LANE-RESPOND v9; wake0243): picked/tldr_commit copy
+    # the TLDR lines exactly, session_log names the derived worker log,
+    # agent_session differs from worker_session. Context 0240/0250 resp
+    # passed shape-only gates with all three wrong.
+    for rk, tk in (("picked", "picked"), ("tldr_commit", "commit")):
+        rv, tv = field(resp_text, rk), field(tldr_text, tk)
+        if len(rv) != 1:
+            errs.append(f"resp needs exactly one {rk}: line (found {len(rv)})")
+        elif len(tv) != 1:
+            errs.append(f"TLDR needs exactly one {tk}: line (found {len(tv)})")
+        elif rv[0] != tv[0]:
+            errs.append(f"resp {rk} {rv[0]!r} != TLDR {tk} {tv[0]!r} (exact copy)")
+    ag, wk = field(resp_text, "agent_session"), field(tldr_text, "worker_session")
+    if len(ag) != 1:
+        errs.append(f"resp needs exactly one agent_session: line (found {len(ag)})")
+    elif len(wk) == 1 and ag[0] == wk[0]:
+        errs.append("D16: agent_session == worker_session (layer crossing)")
+    slog = field(resp_text, "session_log")
+    if len(slog) != 1:
+        errs.append(f"resp needs exactly one session_log: line (found {len(slog)})")
+    elif tldr_path:
+        m = re.search(r"(hq/lane_tldr/[^/]+/[^/]+)\.md$", tldr_path)
+        if m and slog[0] != "plans/" + m.group(1) + ".session.log":
+            errs.append(f"resp session_log {slog[0]!r} != worker log {'plans/' + m.group(1) + '.session.log'!r}")
     dec, flow = field(resp_text, "decision"), field(resp_text, "flow")
     if len(dec) != 1 or not DECISION.fullmatch(dec[0] if dec else ""):
         errs.append(f"decision shape refuses: {dec!r} (want accept | blocked — … | rerun — …)")
@@ -51,8 +75,8 @@ def check_pair(tldr_text, resp_text, strict_session=False, exists=os.path.exists
     return errs
 
 def selftest():
-    good_t = "picked: X\nsession: sess-worker plans/hq/lane_tldr/Context/20261216-0150.session.log\nactions:\n1. do\n2. route\n"
-    good_r = "decision: accept\nflow: none\nsession: sess-agent plans/hq/lane_tldr/Context/20261216-0150-resp.session.log\na1: done TLDR-0150\na2: routed owner\n"
+    good_t = "picked: X (T@v1)\ncommit: queued TLDR-0150\nworker_session: sess-worker-1\nsession: sess-worker plans/hq/lane_tldr/Context/20261216-0150.session.log\nactions:\n1. do\n2. route\n"
+    good_r = "picked: X (T@v1)\ntldr_commit: queued TLDR-0150\nagent_session: sess-agent-1\nsession_log: plans/hq/lane_tldr/Context/20261216-0150.session.log\ndecision: accept\nflow: none\nsession: sess-agent plans/hq/lane_tldr/Context/20261216-0150-resp.session.log\na1: done TLDR-0150\na2: routed owner\n"
     cases = [
         ("clean pair passes", good_t, good_r, True, 0),
         ("accept (landed) refuses", good_t, good_r.replace("decision: accept", "decision: accept (landed)"), True, 1),
@@ -62,11 +86,16 @@ def selftest():
         ("copied id, dead log refuses", good_t, good_r.replace("20261216-0150-resp.session.log", "20990101-0000-resp.session.log"), True, 1),
         ("accept with redo flow refuses", good_t, good_r.replace("flow: none", "flow: redo X-R"), True, 1),
         ("missing a-line refuses", good_t, good_r.replace("a2: routed owner\n", ""), True, 1),
+        ("inexact picked refuses", good_t, good_r.replace("picked: X (T@v1)", "picked: X"), True, 1),
+        ("inexact tldr_commit refuses", good_t, good_r.replace("tldr_commit: queued TLDR-0150", "tldr_commit: 95d32cf9"), True, 1),
+        ("resp-log session_log refuses", good_t, good_r.replace("20261216-0150.session.log\ndecision", "20261216-0150-resp.session.log\ndecision"), True, 1),
+        ("missing bound lines refuses", good_t, "decision: accept\nflow: none\na1: done TLDR-0150\na2: routed owner\n", True, 1),
     ]
     # log existence: run from plans/ parent so relative paths resolve; fall back to always-true for the clean cases
     fails = 0
     for name, t, r, strict, want in cases:
-        errs = check_pair(t, r, strict, exists=lambda p: "2099" not in p)
+        errs = check_pair(t, r, strict, exists=lambda p: "2099" not in p,
+                          tldr_path="plans/hq/lane_tldr/Context/20261216-0150.md")
         got = 1 if errs else 0
         print(("PASS " if got == want else "FAIL ") + name + (f" {errs}" if got != want else ""))
         fails += got != want
@@ -81,7 +110,7 @@ if __name__ == "__main__":
     a = ap.parse_args()
     if a.selftest:
         sys.exit(selftest())
-    errs = check_pair(open(a.tldr).read(), open(a.resp).read(), a.strict_session)
+    errs = check_pair(open(a.tldr).read(), open(a.resp).read(), a.strict_session, tldr_path=a.tldr)
     for e in errs:
         print("REFUSE", e)
     print("lane_pair_check:", "FAIL" if errs else "PASS", a.tldr, a.resp)

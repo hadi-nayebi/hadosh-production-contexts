@@ -16,12 +16,15 @@ Two defect classes, both seen 2026-12-15, both refused before any GitHub call:
    refused — pairing alone cannot stop two streams allocating from one
    head; the second landing must re-allocate. Existing path exempt. wake0223: intra-manifest twins,
    leading-zero and uppercase spellings of the same id also refused.
-4. Lane resp bound shape (OPS-LANE-RESPOND r4, queueR160): a NEW
-   hq/lane_tldr/<lane>/<stamp>-resp.md must carry exactly one each of
-   picked:/tldr_commit:/agent_session:/session_log: — Context 0220 resp
-   landed missing all four while ops_checks lane-pair refused that pair
-   exit 1; nothing on the commit path checked the shape. Content is
-   required to prove it (no contents = refused unproven); existing resp
+4. Lane resp bound shape + values (OPS-LANE-RESPOND r4 queueR160; values
+   wake0243/n-2043, L4xI3=12): a NEW hq/lane_tldr/<lane>/<stamp>-resp.md
+   must carry exactly one each of picked:/tldr_commit:/agent_session:/
+   session_log:, session_log must name the derived worker log
+   plans/hq/lane_tldr/<lane>/<stamp>.session.log exactly, and
+   picked:/tldr_commit: must copy the paired TLDR's picked:/commit:
+   lines exactly — Context 0240/0250 resp landed with the resp log named
+   and inexact copies while lane-pair refused exit 1. Resp + paired TLDR
+   content both required (missing = refused unproven); existing resp
    paths exempt (corrections/transition). Ravi mirrors in jobcommit.
 5. Owner resp overwrite: _reviews/<TYPE>-<owner>-resp<N>.md is create-only.
    Resp scores were overwritten between streams (r-865: JSON-CHECK major12/9
@@ -71,10 +74,29 @@ def validate(paths, existing=None, contents=None):
             if text is None:
                 errs.append(f"lane resp bound shape unproven (no content given): {p}")
             else:
+                vals = {}
                 for k in RESP_KEYS:
-                    n = len(re.findall(rf"(?m)^{k}:", text))
-                    if n != 1:
-                        errs.append(f"lane resp needs exactly one {k}: line (found {n}): {p}")
+                    got = re.findall(rf"(?m)^{k}: (.+)$", text)
+                    if len(got) != 1:
+                        errs.append(f"lane resp needs exactly one {k}: line (found {len(got)}): {p}")
+                    else:
+                        vals[k] = got[0].strip()
+                m = re.search(r"(hq/lane_tldr/[^/]+/[^/]+)-resp\.md$", p)
+                if m and "session_log" in vals:
+                    want = "plans/" + m.group(1) + ".session.log"
+                    if vals["session_log"] != want:
+                        errs.append(f"lane resp session_log {vals['session_log']!r} != worker log {want!r}: {p}")
+                tldr = p[: -len("-resp.md")] + ".md"
+                ttext = (contents or {}).get(tldr)
+                if ttext is None:
+                    errs.append(f"lane resp value binding unproven (paired TLDR content not given): {p} needs {tldr}")
+                else:
+                    for rk, tk in (("picked", "picked"), ("tldr_commit", "commit")):
+                        tv = re.findall(rf"(?m)^{tk}: (.+)$", ttext)
+                        if len(tv) != 1:
+                            errs.append(f"lane resp paired TLDR needs exactly one {tk}: line (found {len(tv)}): {tldr}")
+                        elif rk in vals and vals[rk] != tv[0].strip():
+                            errs.append(f"lane resp {rk} {vals[rk]!r} != TLDR {tk} {tv[0].strip()!r} (exact copy): {p}")
     # alloc pairing: new note <-> its lock, same manifest
     pathset = {p for p in paths if isinstance(p, str)}
     for p in pathset:
@@ -143,13 +165,19 @@ def selftest():
     up = "section-zero/jobs/plans/hq/inbox_noema/N-2028-x.md"
     assert validate([up], {twin}); ok += 1                     # uppercase twin refused (wake0223)
     lr = "section-zero/jobs/plans/hq/lane_tldr/Execute/20261216-0231-resp.md"
-    good_resp = "picked: X\ntldr_commit: abc\nagent_session: s1\nsession_log: plans/hq/lane_tldr/Execute/20261216-0231.session.log\n"
-    assert validate([lr], set(), {lr: good_resp}) == []; ok += 1   # bound resp ok
-    assert validate([lr], set(), {lr: "decision: accept\n"}); ok += 1  # Context 0220 shape refused
+    lt = lr[: -len("-resp.md")] + ".md"
+    good_resp = "picked: X (T@v1)\ntldr_commit: queued TLDR-0231\nagent_session: s1\nsession_log: plans/hq/lane_tldr/Execute/20261216-0231.session.log\n"
+    good_tldr = "picked: X (T@v1)\ncommit: queued TLDR-0231\n"
+    assert validate([lr], set(), {lr: good_resp, lt: good_tldr}) == []; ok += 1   # bound resp ok
+    assert validate([lr], set(), {lr: "decision: accept\n", lt: good_tldr}); ok += 1  # Context 0220 shape refused
     assert validate([lr], set()); ok += 1                          # no content unproven
     assert validate([lr], {lr}, {lr: "decision: accept\n"}) == []; ok += 1  # existing exempt
-    assert validate([lr], set(), {lr: good_resp + "picked: Y\n"}); ok += 1  # duplicate key refused
-    print(f"batch_gate selftest {ok}/28 PASS"); return 0
+    assert validate([lr], set(), {lr: good_resp + "picked: Y\n", lt: good_tldr}); ok += 1  # duplicate key refused
+    assert validate([lr], set(), {lr: good_resp}); ok += 1  # no paired TLDR content unproven (wake0243)
+    assert validate([lr], set(), {lr: good_resp.replace(".session.log", "-resp.session.log"), lt: good_tldr}); ok += 1  # resp log named refused (Context 0240/0250)
+    assert validate([lr], set(), {lr: good_resp.replace("picked: X (T@v1)", "picked: X"), lt: good_tldr}); ok += 1  # inexact picked copy refused
+    assert validate([lr], set(), {lr: good_resp.replace("queued TLDR-0231", "95d32cf9"), lt: good_tldr}); ok += 1  # inexact tldr_commit copy refused
+    print(f"batch_gate selftest {ok}/32 PASS"); return 0
 
 def main(argv):
     if "--selftest" in argv: return selftest()
@@ -171,6 +199,13 @@ def main(argv):
         if LANE_RESP_RX.search(path):
             try: contents[path] = open(local, encoding="utf-8", errors="replace").read()
             except Exception: pass  # missing content -> refused unproven in validate
+            # paired TLDR: in manifest, else beside the resp local file
+            tldr = path[: -len("-resp.md")] + ".md"
+            tlocal = files.get(tldr) or (local[: -len("-resp.md")] + ".md"
+                                         if local.endswith("-resp.md") else None)
+            if tlocal:
+                try: contents[tldr] = open(tlocal, encoding="utf-8", errors="replace").read()
+                except Exception: pass  # missing -> value binding refused unproven
     errs = validate(list(files), existing, contents)
     for e in errs: print(f"REFUSED {e}", file=sys.stderr)
     return 3 if errs else 0
