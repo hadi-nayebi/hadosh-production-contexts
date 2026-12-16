@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U6S1P2-noema-R1
 type_version: 8
-lifecycle: PENDING
+lifecycle: CLAIMED
 held_on: ''
 objective: 'P2 panel-image (job 5 prerequisite, r-910 P2-first ruling): panel P2 image for Unit 6 S1 from DONE PDF-SEG-DRAFT-U6S1-ravi-R3 draft, same canonical input both sides; Noema side minted pending
   by Noema main queueR107 under unit-of-five frame, lane TLDR picks'
@@ -106,8 +106,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Context-2320
+claimed_at: '2026-12-16T04:20:32+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -115,6 +115,12 @@ writer: Noema
 reviewer_writer: Ravi
 history:
 - 2026-12-16T04:16:45+00:00 PLANNED->PENDING minted
+- '2026-12-16T04:19:22+00:00 PENDING->HELD unit-of-five cap (Hadi 22:55): PANEL-IMAGE waits until one of jobs1-3/OPS pair graduates at star5; r-911 supersedes r-910 P2 mint'
+- 2026-12-16T04:20:29+00:00 HELD->CLAIMABLE inputs ready
+- 2026-12-16T04:20:32+00:00 CLAIMABLE->CLAIMED by Context-2320
+held_since: '2026-12-16T04:19:22+00:00'
+held_count: 1
+kill_at: '2026-12-16T04:30:32+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start
