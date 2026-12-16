@@ -1,0 +1,40 @@
+[
+ {
+  "job_id": "CLAIM-Production-1120",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U11S6-ravi-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 177,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-IMAGE-U11S6-ravi-PROD by Production-1120 before work",
+  "enqueued_at": 1797438104.0048113
+ },
+ {
+  "job_id": "TLDR-1122",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1101-resp.md",
+   "hq/lane_tldr/TestB/20261216-1101-resp.session.log",
+   "hq/lane_tldr/TestB/20261216-1104-resp.md",
+   "hq/lane_tldr/TestB/20261216-1104-resp.session.log",
+   "hq/lane_tldr/TestB/20261216-1107-resp.md",
+   "hq/lane_tldr/TestB/20261216-1107-resp.session.log",
+   "jobs/ctx/TLDR-1122.md"
+  ],
+  "deletes": [],
+  "lines_added": 71,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB responses 1101 1104 1107",
+  "enqueued_at": 1797438144.1361992
+ }
+]
