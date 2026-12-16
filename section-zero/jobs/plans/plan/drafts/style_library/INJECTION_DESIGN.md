@@ -1,5 +1,5 @@
 # D32 injection design — style examples + floor/decision skills at pickup (DRAFT, Ravi worker 2026-12-16 ~13:40 EST)
-Status: proposal only. No change to `plans/core/jobs/lane_wake.py`. Shared mechanism → Noema's view goes in DESIGN_LOG D32
+Status: IMPLEMENTED slice DEV-1605b (C164, 2026-12-16): inj_style in lane_wake (STYLE_TYPES set + style_examples fm), style_sha pinned at claim (jobs.claim style=), library promoted to plan/style_library/STYLE_PAIRS.md pointing at git-landed approved/bad PDFs (example PNGs cannot land via jobcommit binary route). Remaining gaps: type front-matter style_examples at next type bumps, skill floor/decision lint gate, U6 example (Q4), space field in unit compartment (Q3). Shared mechanism → Noema's view goes in DESIGN_LOG D32
 before anything is wired. Hadi 2026-12-16 13:21–13:22 (verbatim in the D32 row / share note).
 
 ## What a worker would see at pickup (added after the existing INJECTORS, same INJECTED: manifest line)

@@ -1,0 +1,12 @@
+session_id: TestB-20261216-1601-worker
+16:01:59 step 1 RUN git fetch fresh muse/sz-jobs + read prev TLDR/resp 1558
+16:02:01 step 1 EXIT 0 prev 1558 resp present, fetch done
+16:02:06 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1601 --side ravi --claim
+16:02:48 step 2 EXIT 0 claimed ASSET-PLAN-U1-ravi-R20
+16:03:07 step 3 RUN read history files + extract U1 PDF text
+16:06:32 step 4 RUN write claimed_head + submit note, run deliverable checks verbatim
+16:06:51 step 4 EXIT 0 plan_check exit3 claimed_head-uncommitted only, note exit0; DECIDE seal SUBMITTED per R17/R19 pattern
+16:06:51 step 5 RUN jobs.py seal ASSET-PLAN-U1-ravi-R20
+16:07:00 step 5 EXIT 0 sealed SUBMITTED own 4.2
+16:07:00 step 6 RUN write TLDR + jobcommit TLDR-B1601
+16:07:20 step 6 EXIT 0 TLDR written, committing

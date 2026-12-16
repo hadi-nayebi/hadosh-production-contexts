@@ -1,0 +1,107 @@
+[
+ {
+  "job_id": "TLDR-B1601",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/ASSET-PLAN-U1-ravi-R20-submit.md",
+   "hq/lane_tldr/TestB/20261216-1601.md",
+   "hq/lane_tldr/TestB/20261216-1601.session.log",
+   "job_instances/ASSET-PLAN-U1-ravi-R20.md",
+   "job_instances/ASSET-PLAN-U1-ravi-R20/asset_plan.json"
+  ],
+  "deletes": [],
+  "lines_added": 982,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1601 ASSET-PLAN-U1-ravi-R20 submitted 54 rows",
+  "enqueued_at": 1797455241.8578246
+ },
+ {
+  "job_id": "DEV-1605b",
+  "author": "ravi",
+  "files": [
+   "core/jobs/lane_wake.py",
+   "plan/drafts/style_library/INJECTION_DESIGN.md",
+   "plan/style_library/STYLE_PAIRS.md"
+  ],
+  "deletes": [],
+  "lines_added": 150,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C164 inj_style: style examples injection (workshop/computer_space by unit, contrast+bad, one-sided), style_sha pinned at claim, library promoted to plan/style_library",
+  "enqueued_at": 1797455257.4092155
+ },
+ {
+  "job_id": "TLDR-1605",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1601-resp.md",
+   "hq/lane_tldr/TestB/20261216-1601-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1601 asset plan",
+  "enqueued_at": 1797455290.7877076
+ },
+ {
+  "job_id": "MAIN-1612c",
+  "author": "ravi",
+  "files": [
+   "plan/calibration/panel-image/SCORE-U4S1-ravi.md"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C173 PANEL-IMAGE CAL score",
+  "enqueued_at": 1797455292.2913826
+ },
+ {
+  "job_id": "TLDR-1602a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1182.lock",
+   "hq/inbox_ravi/r-1182.md",
+   "plan/C145_DIVERGENT_PAIR.md"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C145 divergent seal-verdict gate + star list, ledger rerun 34 stars, r-1182 answering n-2224/n-2225",
+  "enqueued_at": 1797455298.389266
+ },
+ {
+  "job_id": "SWEEP-1608",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1605-resp.md",
+   "hq/team_ravi/production-20261216-1606__production__1606.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

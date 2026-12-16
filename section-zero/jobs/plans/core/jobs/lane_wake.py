@@ -181,7 +181,11 @@ MINT_AHEAD_DEPTH = 2
 DEPTH_STATES = ("CLAIMABLE", "HELD", "PENDING")          # open ahead: claimable now + HELD-chain
 INFLIGHT_STATES = DEPTH_STATES + ("CLAIMED", "RUNNING", "SUBMITTED")
 import re as _re_moc
-ROUND_RE = _re_moc.compile(r"-(ravi|noema)-R(\d+)([A-Z])?$")
+# Suffix (group 3, preserved verbatim by the pair copy-mint swap): optional variant
+# letter (R4C) and/or hyphen segments (redo -R1-R, version -R2-V11; 15:00 manifesto:
+# redo ids never matched, so their Noema counterpart was never copy-minted). Segments
+# are uppercase-led alnum only — trailing hyphen / lowercase / digit-led = junk, no match.
+ROUND_RE = _re_moc.compile(r"-(ravi|noema)-R(\d+)((?:[A-Z])?(?:-[A-Z][A-Z0-9]*)*)$")
 
 def round_of(iid):
     m = ROUND_RE.search(str(iid or ""))
@@ -434,7 +438,64 @@ def inj_skill(fm, lane):
     return ("skill", f"{fm.get('type_id')}@{sha[:12]}",
             f"JOB SKILL ({p}, sha256 {sha} — craft, not contract; the type's checks still decide):\n" + body)
 
-INJECTORS = [inj_instance, inj_layer, inj_history, inj_overlay, inj_standards, inj_skill]   # add a new injection here, with a selftest plant
+# D32/C164 style examples (Hadi 2026-12-16 13:21-13:22; Noema queueR278): approved pages of the
+# unit's space + contrast pair + BAD examples at pickup, pinned by sha like skill_sha so both
+# sides of a round saw the same examples. One-sided bias only: examples show the approved RANGE,
+# never a target to copy; floors (skill) forbid bad traits, decisions cite sourced Hadi rulings.
+STYLE_TYPES = {"PDF-SEG-DRAFT", "PDF-PANEL-IMAGE", "PDF-SEG-IMAGE", "PDF-ASSEMBLE",
+               "PDF-LEGIBILITY", "PDF-FRESH-CHECK"}   # design set; a type may also declare style_examples: true (false = opt out)
+STYLE_EXAMPLES = {  # git-landed approved PDFs (example PNGs cannot land: jobcommit binary route is job_instances-only)
+    "workshop": [("context/units/unit-01/unit-01-APPROVED-v9.pdf", 3, "U1 v9 FINAL 100"),
+                 ("context/units/unit-03-APPROVED-v5.pdf", 6, "U3 v5 FINAL"),
+                 ("context/units/unit-04-APPROVED-v7.pdf", 2, "U4 v7 FINAL")],
+    "computer_space": [("context/units/unit-05-APPROVED-v7.pdf", 4, "U5 v7 FINAL"),
+                       ("context/units/unit-05-APPROVED-v7.pdf", 17, "U5 v7 FINAL")],
+}
+STYLE_BAD = [("job_instances/PDF-ASSEMBLE-U12-ravi-R1/unit-12.pdf", 2, "photo/cinematic, typed captions, no balloons (~30/100 Ravi, shown Hadi 12-16)"),
+             ("context/units/unit-06/unit-06-storyboard-v4.pdf", 2, "bent arrows, no fading grid, confusable axes (Hadi 75, 2026-12-14)")]
+
+def style_space(unit):
+    """Unit id -> space (Hadi 2026-12-13 07:13); outside 1-14 is a STOP, never a guess."""
+    if unit is None or not 1 <= unit <= 14: raise ValueError(f"style: unit {unit!r} outside 1-14, space unknown (STOP, not a guess)")
+    return "workshop" if unit <= 4 or unit == 14 else "computer_space"
+
+def style_for(fm, root=None):
+    """(space, text, sha256) or None. Declared/opted types only; missing library/example raises
+    (STOP before claim, same place skill_for raises). sha covers STYLE_PAIRS.md + every listed
+    example/bad file's bytes, so a moved example after claim is a pin mismatch, never silent."""
+    import hashlib, re as _re
+    if fm.get("style_examples") is False: return None
+    if not fm.get("style_examples") and fm.get("type_id") not in STYLE_TYPES: return None
+    raw = (fm.get("scope") or {}).get("unit") or fm.get("unit")
+    m = _re.search(r"(\d+)", str(raw or ""))
+    space = style_space(int(m.group(1)) if m else None)
+    root = root or os.path.abspath(os.path.join(HERE, "..", ".."))
+    pairs = open(os.path.join(root, "plan", "style_library", "STYLE_PAIRS.md"), "rb").read()
+    h = hashlib.sha256(pairs); lines = []
+    for kind, items in (("APPROVED RANGE (examples, not targets — render the named page, do not copy the look)", STYLE_EXAMPLES[space]),
+                        ("BAD (what the floors refuse; measured defect + source in STYLE_PAIRS.md)", STYLE_BAD)):
+        lines.append(kind + ":")
+        for rel, page, label in items:
+            h.update(open(os.path.join(root, rel), "rb").read())   # missing example raises before claim
+            lines.append(f"- plans/{rel} p{page} ({label})")
+    other = "computer_space" if space == "workshop" else "workshop"
+    text = (f"STYLE EXAMPLES (D32, space={space}; contrast space={other} — read the pair in STYLE_PAIRS below, "
+            f"do not copy the other space's setting into this unit; one-sided bias: floors forbid bad traits, "
+            f"nothing here narrows legitimate variation):\n" + "\n".join(lines) +
+            "\n--- plans/plan/style_library/STYLE_PAIRS.md ---\n" + pairs.decode())
+    return (space, text, h.hexdigest())
+
+def inj_style(fm, lane, root=None):
+    got = style_for(fm, root)
+    if not got: return None
+    space, text, sha = got
+    if fm.get("style_sha") and fm["style_sha"] != sha:
+        return ("style", f"{space}@PIN-MISMATCH",
+                f"STYLE EXAMPLES STOP: library sha {sha[:12]} != pinned style_sha {fm['style_sha'][:12]}. "
+                "Do not run on unpinned examples; BLOCKED in your TLDR actions for the agent.")
+    return ("style", f"{space}@{sha[:12]}", text)
+
+INJECTORS = [inj_instance, inj_layer, inj_history, inj_overlay, inj_standards, inj_skill, inj_style]   # add a new injection here, with a selftest plant
 
 def inject(fm, body, lane, injectors=None):
     parts = [r for r in (f(fm, lane) for f in (injectors or INJECTORS)) if r]
@@ -635,7 +696,40 @@ def selftest():
     assert _ch is None and len(_ref) == 3; ok += 1  # 63 all refused = none, every refusal named
     record_release("T-U1-ravi-R1", "sprint", path=_lp, now=1200.0)
     assert claim_ledger_refusal("T-U1-ravi-R1", "TestB-1443", path=_lp, now=1300.0) is None; ok += 1  # 64 release unblocks reactivated instance
-    print(f"lane_wake selftest PASS {ok}/64")
+    redo = MF("PDF-FRESH-CHECK-U8-ravi-R1-R", "CLAIMED", objective="redo ravi side",
+              source=[{"path": "s.md"}], lead_inbox="inbox_ravi",
+              target_files=["plans/job_instances/PDF-FRESH-CHECK-U8-ravi-R1-R.md"],
+              instance_fill=["objective", "source", "target_files", "lead_inbox"])
+    _fills = []
+    minted, logs, _ = mint_on_claim(redo, [redo], mint_fn=lambda t, f: _fills.append(f) or f["instance_id"],
+                                    grads={}, holds={}, stars=0, queue=[], type_version=3)
+    assert minted == ["PDF-FRESH-CHECK-U8-noema-R1-R"] \
+        and _fills[0]["target_files"] == ["plans/job_instances/PDF-FRESH-CHECK-U8-noema-R1-R.md"] \
+        and _fills[0]["lead_inbox"] == "inbox_noema", (minted, logs); ok += 1  # 65 redo id (-R1-R) copy-mints its Noema counterpart, suffix preserved
+    assert round_of("PDF-FRESH-CHECK-U10-ravi-R2-V11") == ("ravi", 2) \
+        and ROUND_RE.sub(r"-noema-R\2\3", "PDF-FRESH-CHECK-U10-ravi-R2-V11") == "PDF-FRESH-CHECK-U10-noema-R2-V11" \
+        and round_of("PDF-LEGIBILITY-U14-noema-R3C") == ("noema", 3); ok += 1  # 66 similar suffixes (-V11, variant letter) still parse + swap
+    assert all(round_of(i) is None for i in ("T-ravi-R1-", "T-ravi-R1-r", "T-ravi-R1-1",
+                                             "T-ravi-R1-R-", "T-ravi-R1XYZ", "T-ravi-R-1")); ok += 1  # 67 junk suffixes never match (no guessed round)
+    # 68-74 D32/C164 inj_style: space by unit, opt-in types only, pin mismatch STOPs, unknown unit STOPs
+    _sr = os.path.join(d, "style_root"); os.makedirs(os.path.join(_sr, "plan", "style_library"))
+    open(os.path.join(_sr, "plan", "style_library", "STYLE_PAIRS.md"), "w").write("SHARED x DIFFERENT y BAD z\n")
+    for _rel, _pg, _lb in STYLE_EXAMPLES["workshop"] + STYLE_EXAMPLES["computer_space"] + STYLE_BAD:
+        os.makedirs(os.path.dirname(os.path.join(_sr, _rel)), exist_ok=True)
+        open(os.path.join(_sr, _rel), "wb").write(b"%PDF planted " + _rel.encode())
+    _sf = lambda u, **k: dict(type_id="PDF-PANEL-IMAGE", scope={"unit": f"unit-{u:02d}"}, **k)
+    r = inj_style(_sf(3), "Zz", _sr); assert r[1].startswith("workshop@") and "unit-01-APPROVED" in r[2] and "not targets" in r[2]; ok += 1  # 68 U3 workshop set
+    r = inj_style(_sf(9), "Zz", _sr); assert r[1].startswith("computer_space@") and "unit-05-APPROVED" in r[2] and "do not copy the other space" in r[2]; ok += 1  # 69 U9 computer set + contrast warning
+    assert inj_style(_sf(14), "Zz", _sr)[1].startswith("workshop@"); ok += 1  # 70 U14 workshop again (exit)
+    assert inj_style({"type_id": "PDF-SEGMENT", "scope": {"unit": "unit-09"}}, "Zz", _sr) is None \
+        and inj_style(_sf(9, style_examples=False), "Zz", _sr) is None; ok += 1  # 71 undeclared type / opt-out gets nothing
+    _sha = style_for(_sf(9), _sr)[2]
+    r = inj_style(_sf(9, style_sha="0" * 64), "Zz", _sr); assert "PIN-MISMATCH" in r[1] and "STOP" in r[2]; ok += 1  # 72 moved library refuses, never silent
+    assert inj_style(_sf(9, style_sha=_sha), "Zz", _sr)[1].endswith(_sha[:12]); ok += 1  # 73 pinned sha injects
+    try: style_for(_sf(15), _sr); raise AssertionError
+    except AssertionError: raise
+    except ValueError: ok += 1  # 74 unit outside 1-14 STOPs before claim, no guessed space
+    print(f"lane_wake selftest PASS {ok}/74")
 
 # Claim-commit gate (r-1034/n-2141, duplicate claim Execute 0810+0834): a claim that only
 # exists in one side's local tree is invisible to the other side until seal, so both can
@@ -762,8 +856,8 @@ def main():
     _, _, iid, p, fm, body = chosen
     if not a.claim: print(f"NEXT {iid} ({fm.get('type_id')}, {fm.get('estimated_minutes')}m)"); sys.exit(0)
     def _refuse(c):
-        try: skill_for(c[4])
-        except Exception as e: return f"SKILL: {e} — do not run without the declared craft"
+        try: skill_for(c[4]); style_for(c[4])
+        except Exception as e: return f"SKILL/STYLE: {e} — do not run without the declared craft/examples"
         r = claim_ledger_refusal(c[2], a.worker)
         if r: return r
         r, note = fresh_claim_state(c[2], a.worker)
@@ -773,8 +867,9 @@ def main():
     for _iid, _why in refused: print(f"CLAIM REFUSED {_iid}: {_why} (trying next candidate)")
     if not chosen: print("NONE claimable: every eligible candidate refused (see CLAIM REFUSED)."); sys.exit(4)
     _, _, iid, p, fm, body = chosen
-    sk = skill_for(fm)
-    fm = jobs.claim(iid, a.worker, skill=(sk[0], sk[2]) if sk else None)   # D18: pin skill_sha at claim
+    sk = skill_for(fm); st = style_for(fm)
+    fm = jobs.claim(iid, a.worker, skill=(sk[0], sk[2]) if sk else None,
+                    style=st[2] if st else False)   # D18 skill_sha + D32 style_sha pinned at claim
     ok, detail = claim_commit(iid, a.worker, a.side or side_of(fm))   # claimer's side authors the claim (pool: may be the other side's mint)
     if not ok: print(f"CLAIM-COMMIT FAILED {iid} by {a.worker}: {detail} — do not work this job; {EXIT6_ROUTE}"); sys.exit(6)
     record_claim(iid, a.worker)
