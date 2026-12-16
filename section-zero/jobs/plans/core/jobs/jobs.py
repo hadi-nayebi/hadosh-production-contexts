@@ -407,6 +407,24 @@ def mint(tid, fill):
                 _om = re.search(r"-R(\d+)$", str(_fm.get("instance_id") or ""))
                 if _om and _om.group(1) == _rm.group(1) and _fm.get("score_source_sha256") and _fm["score_source_sha256"] != str(_ss).strip():
                     raise SystemExit(f"mint {tid}: score pin differs from same-round {_fm['instance_id']} pin — both sides copy the round pin exactly, never re-run pdfscore (r12-1)")
+    # queueR279 (PDF-ASSEMBLE r13-1/r13-3): caption_font pin was lead
+    # procedure only — same-round sides could mint Helvetica vs
+    # DejaVuSans and both seal, the exact v12 divergence; and a pin in
+    # non-pdffonts form (DejaVu Sans) can never match the check.
+    for src in (fill, fill.get("resolve") or {}):
+        _cf = src.get("caption_font")
+        if _cf is None: continue
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9-]*", str(_cf)):
+            raise SystemExit(f"mint {tid}: caption_font {_cf!r} is not canonical pdffonts name form (no spaces, e.g. DejaVuSans) — the deliverable check compares pdffonts names exactly (r13-3)")
+        _iid3 = str(fill.get("instance_id") or ""); _rm3 = re.search(r"-R(\d+)$", _iid3)
+        _un3 = src.get("unit_num", fill.get("unit_num"))
+        if _rm3 and _un3 is not None and os.path.isdir(INST):
+            for _p, _fm, _b in all_inst():
+                if _fm.get("instance_id") == _iid3 or _fm.get("type_id") != tid: continue
+                if _fm.get("unit_num") != _un3: continue
+                _om3 = re.search(r"-R(\d+)$", str(_fm.get("instance_id") or ""))
+                if _om3 and _om3.group(1) == _rm3.group(1) and _fm.get("caption_font") and _fm["caption_font"] != str(_cf):
+                    raise SystemExit(f"mint {tid}: caption_font {str(_cf)!r} differs from same-round {_fm['instance_id']} pin {_fm['caption_font']!r} — both sides copy the round pin exactly (r13-1)")
     # watchdog1203 (r-1051/n-2182): ASSEMBLE R3 earned no star not because
     # the noema side was killed-then-resealed, but because the two sides
     # pinned the SAME source bytes in different hash forms — ravi 64-hex
@@ -909,6 +927,10 @@ def selftest():
     ok += expect_fail(mint, "T-DECL", dict(_pinbase, instance_id="PINOK-noema-R4", source=[{"path": "src/t.md", "sha": "xyz"}], score_source_json=_pinj, score_source_sha256=_pins))  # watchdog1203 same-round differing source sha refused (R3 shape)
     ok += expect_fail(mint, "T-DECL", dict(_pinbase, instance_id="PINOK-noema-R4", source=[{"path": "src/other.md", "sha": "abc"}], score_source_json=_pinj, score_source_sha256=_pins))  # watchdog1203 same-round differing source path refused
     assert mint("T-DECL", dict(_pinbase, instance_id="PINOK-noema-R4", score_source_json=_pinj, score_source_sha256=_pins)) == "PINOK-noema-R4"; ok += 1  # watchdog1203 exact source+pin copy mints
+    assert mint("T-DECL", dict(_pinbase, instance_id="FONTOK-ravi-R4", caption_font="DejaVuSans")) == "FONTOK-ravi-R4"; ok += 1  # r13-1 honest font pin mints
+    ok += expect_fail(mint, "T-DECL", dict(_pinbase, instance_id="FONTOK-noema-R4", caption_font="Helvetica"))  # r13-1 same-round differing caption_font refused
+    assert mint("T-DECL", dict(_pinbase, instance_id="FONTOK-noema-R4", caption_font="DejaVuSans")) == "FONTOK-noema-R4"; ok += 1  # r13-1 exact font pin copy mints
+    ok += expect_fail(mint, "T-DECL", dict(_pinbase, instance_id="FONTBAD-ravi-R5", caption_font="DejaVu Sans"))  # r13-3 non-canonical pin form refused
     ok += expect_fail(mint, "T-FILL", {"instance_id": "SRC64", "objective": "x", "source": [{"path": "src/t.md", "sha": "a" * 64}], "target_files": ["u.md"]})  # watchdog1203 sha256-form source pin refused
     ok += expect_fail(mint, "T-FILL", {"instance_id": "TSHA64", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "transcript_sha": "b" * 64})  # watchdog1203 sha256-form *_sha refused (SEG-IMAGE U13 shape)
     a = mint("T-FILL", {"instance_id": "A", "objective": "fill", "source": [{"path": os.path.join(d, "src", "t.md")}],

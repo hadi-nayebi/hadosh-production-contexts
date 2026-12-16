@@ -1,9 +1,9 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T18:35:05Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T18:37:44Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 401: BLOCKED 1, CLAIMABLE 4, CLAIMED 1, DONE 357, HELD 10, INVALIDATED 17, KILLED 1, REJECTED 6, SUBMITTED 4. Claimable now 4 (noema/test 2, ravi/test 2); awaiting cross-review 4.
+Instances 403: CLAIMABLE 7, CLAIMED 2, DONE 355, HELD 10, INVALIDATED 17, REJECTED 6, SUBMITTED 6. Claimable now 7 (noema/test 5, ravi/test 2); awaiting cross-review 6.
 Catalog: 101 counted + 1 unlisted draft (TLDR-NOEMA); star denominator 505.
 
-TEST SLOTS OPEN: 0 (non-TLDR types in testing 3/3, Hadi 2026-12-16 12:19; TLDR/lane types 2, uncapped)
+TEST SLOTS OPEN: 1 (non-TLDR types in testing 2/3, Hadi 2026-12-16 12:19; TLDR/lane types 2, uncapped) — MINT FAULT: refill from NEXT-TO-TEST this run
 MINT-AHEAD OK (every non-TLDR testing type has >=2 open test instances)
 
 ## TESTING (in star rounds, not graduated)
@@ -12,24 +12,28 @@ MINT-AHEAD OK (every non-TLDR testing type has >=2 open test instances)
   - ASSET-PLAN-U4-ravi-R5 CLAIMED
   - ASSET-PLAN-U5-noema-R4 CLAIMABLE
   - ASSET-PLAN-U5-ravi-R4 SUBMITTED
-- OPS-LANE-RESPOND v10 stars 0/5 | no instances
+- OPS-LANE-RESPOND v9 stars 0/5 | no instances
 - OPS-LANE-TLDR v11 stars 0/5 | no instances
-- PDF-ASSEMBLE v12 stars 4/5 post-star versions [12] | CLAIMABLE 1, DONE 10, SUBMITTED 1
-  - PDF-ASSEMBLE-U13-noema-R6 CLAIMABLE
-  - PDF-ASSEMBLE-U13-ravi-R6 SUBMITTED
-- PDF-LEGIBILITY v12 stars 0/5 | BLOCKED 1, CLAIMABLE 2, DONE 6, HELD 2, INVALIDATED 4, KILLED 1, SUBMITTED 2
+- PDF-LEGIBILITY v13 stars 0/5 | CLAIMABLE 5, CLAIMED 1, DONE 6, HELD 2, INVALIDATED 4, SUBMITTED 2
+  - PDF-LEGIBILITY-U1-noema-CAL1 CLAIMABLE
   - PDF-LEGIBILITY-U1-ravi-CAL1 CLAIMABLE
   - PDF-LEGIBILITY-U10-noema-R1 SUBMITTED
+  - PDF-LEGIBILITY-U12-noema-R4C CLAIMABLE
   - PDF-LEGIBILITY-U12-ravi-R4V11 HELD held_on superseded by PDF-LEGIBILITY-U12-ravi-R4C at v12 (same pins); v11 cannot seal measure_method, never rerun mixed version
   - PDF-LEGIBILITY-U14-noema-R3C SUBMITTED
+  - PDF-LEGIBILITY-U14-ravi-R3C CLAIMED
   - PDF-LEGIBILITY-U14-ravi-R3V11 HELD held_on superseded by PDF-LEGIBILITY-U14-ravi-R3C at v12 (same pins); v11 cannot seal measure_method, never rerun mixed version
+  - PDF-LEGIBILITY-U4-noema-CAL2 CLAIMABLE
   - PDF-LEGIBILITY-U4-ravi-CAL2 CLAIMABLE
 
 ## GRADUATED (production instances minted for this video)
 
+- PDF-ASSEMBLE v12 stars 5/5 post-star versions [12] | no instances
 - PDF-PANEL-IMAGE v8 stars 5/5 | DONE 113, REJECTED 2
 - PDF-SEG-CONTEXT v12 stars 5/5 | DONE 47, INVALIDATED 2
-- PDF-SEG-DRAFT v15 stars 5/5 | DONE 48, INVALIDATED 1
+- PDF-SEG-DRAFT v15 stars 5/5 post-star versions [15] | DONE 46, INVALIDATED 1, SUBMITTED 2
+  - PDF-SEG-DRAFT-U7S2-ravi-PROD SUBMITTED
+  - PDF-SEG-DRAFT-U7S4-ravi-PROD SUBMITTED
 - PDF-SEG-IMAGE v11 stars 5/5 | DONE 42, INVALIDATED 3
 - PDF-SEGMENT v16 stars 5/5 | DONE 8, REJECTED 3
 

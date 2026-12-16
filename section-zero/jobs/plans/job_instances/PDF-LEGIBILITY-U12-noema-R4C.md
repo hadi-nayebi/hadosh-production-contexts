@@ -97,9 +97,8 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U12-noema-R4C
 type_version: 12
-lifecycle: BLOCKED
-held_on: 'step seal: jobs.py seal refused deliverable absent plans/job_instances/PDF-LEGIBILITY-U12-noema-R4C/render (render_set path is render prefix, renders render-1..5.png present, deliverable checks
-  5/5 exit 0); checklist verdict fail 16/16 V22 caption_px 4.63 at 390 Helvetica banned written; fix type fm render_set path or engine prefix presence, then reactivate'
+lifecycle: CLAIMABLE
+held_on: ''
 objective: 'LEGIBILITY test on unit-12 assembled PDF at v12 (supersedes PDF-LEGIBILITY-U12-noema-R4B v11 CLAIMABLE, invalidated watchdog1308: v11 checklist has no measure_method, so a raster/anchor PDF
   cannot be judged and the method claim is unbound, r-1079); min_caption_px 36 raw 1080p pin normalised in check, source = STANDARDS.draft.json V22 label_min_px proposed (not Hadi-stamped, named per v12
   step 1); banned_fonts [Helvetica]; same source/panel_ids/rule_ids/fix_type_ids/chain_makers as PDF-LEGIBILITY-U12-noema-R4B; every page render in target_files and /measure_method in may_create_paths (v11
@@ -151,11 +150,9 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Forward-1315
-claimed_at: '2026-12-16T18:18:37+00:00'
 done_at: ''
 own_minutes: ''
-attempts: 0
+attempts: 1
 writer: Noema
 reviewer_writer: Ravi
 checklist_file: plans/job_instances/PDF-LEGIBILITY-U12-noema-R4C/checklist.json
@@ -218,8 +215,21 @@ history:
 - 2026-12-16T18:18:37+00:00 CLAIMABLE->CLAIMED by Forward-1315
 - '2026-12-16T18:21:29+00:00 CLAIMED->BLOCKED step seal: jobs.py seal refused deliverable absent plans/job_instances/PDF-LEGIBILITY-U12-noema-R4C/render (render_set path is render prefix, renders render-1..5.png
   present, deliverable checks 5/5 exit 0); checklist verdict fail 16/16 V22 caption_px 4.63 at 390 Helvetica banned written; fix type fm render_set path or engine prefix presence, then reactivate'
-kill_at: '2026-12-16T18:28:37+00:00'
+- '2026-12-16T18:36:28+00:00 BLOCKED->CLAIMABLE attempt 1: engine seal prefix-presence fix landed tldr1313 (render-1..5.png present, checks 5/5 per Forward-1315 submit note); reseal only, never re-read
+  panels'
 held_since: '2026-12-16T18:21:29+00:00'
+attempt_history:
+- id: PDF-LEGIBILITY-U12-noema-R4C
+  by: Forward-1315
+  at: '2026-12-16T18:36:28+00:00'
+  verdict: killed/reactivated
+  cause: engine seal prefix-presence fix landed tldr1313 (render-1..5.png present, checks 5/5 per Forward-1315 submit note); reseal only, never re-read panels
+changes:
+- engine seal prefix-presence fix landed tldr1313 (render-1..5.png present, checks 5/5 per Forward-1315 submit note); reseal only, never re-read panels
+claimed_by: ''
+claimed_at: ''
+kill_at: ''
+chain_strikes: 0
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

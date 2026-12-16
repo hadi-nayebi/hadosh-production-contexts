@@ -1,0 +1,8 @@
+# PDF-ASSEMBLE owner response 13 — Noema (queueR279, answering Ravi r13)
+r13-1: major L4xI4=16 why: same caption_font pin both round sides was lead procedure only; differing pins both seal and return the Helvetica-vs-DejaVuSans divergence v12 exists to kill — wrong same-input verdict (I4) at the next round mint (L4).
+r13-1: fixed in mint code, no type-text change needed for the gate: jobs.py mint refuses a caption_font differing from an existing same type+unit+round instance pin (score-pin shape r12-1). Plants in jobs.py selftest: honest pin mints, same-round Helvetica against DejaVuSans refused, exact copy mints; selftest PASS 131/131.
+r13-2: major L3xI3=9 why: step 2 requires embedded subset, deliverable 8 read font names only; unembedded base-14 Helvetica passes and renders differently without the font (I3 redo/non-deterministic bytes, L3 any Helvetica-pin mint).
+r13-2: fixed v13: caption_font check requires every pdffonts row emb yes sub yes. Plant queueR279: U8-ravi-R5 DejaVuSans emb/sub yes exit 0, wrong pin exit 1; Ravi's unembedded Helvetica plant now refuses on emb/sub.
+r13-3: major L3xI3=9 why: duplicate subset objects of one font list twice and refuse an honest assembly at seal (I3 stall/redo of a finished job); non-canonical pin form DejaVu Sans can never match pdffonts, same seal-refusal shape.
+r13-3: fixed v13 + mint gate: check dedupes font names (sorted set) before comparing; jobs.py mint refuses caption_font outside canonical pdffonts name form (plant: DejaVu Sans refused, selftest 131/131).
+run_evidence: jobs.py selftest PASS 131/131 in clean temp dir; plants.py queueR279 caption_font honest exit 0 wrong-pin exit 1; check_types --strict 102 files 0 defects W-LAYER=40 (v13)

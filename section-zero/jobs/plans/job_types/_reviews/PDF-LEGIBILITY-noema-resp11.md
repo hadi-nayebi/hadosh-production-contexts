@@ -1,0 +1,12 @@
+# PDF-LEGIBILITY owner response 11 — Noema (queueR279, answering Ravi r11)
+r11-1: major L4xI4=16 why: measure_method bound only to the claimed lettering_font string, never to the judged PDF; a typed Helvetica PDF seals pass claiming raster-hand-lettered and evades banned_fonts — wrong verdict (I4) on the exact calibration rounds now minting (L4).
+r11-1: fixed v13: new font_binding deliverable runs pdffonts on pdf_file — render-cap-height requires empty font list, text-operators requires every panel lettering_font present in the PDF font list. Plants queueR279: typed-evasion checklist exit 1, honest typed DejaVuSans exit 0, Helvetica-absent exit 1.
+r11-2: major L3xI4=12 why: checklist render_width_px unbound to landed render widths; width-lie normalises a failing caption to pass — wrong verdict (I4), one arithmetic slip or lie per round (L3).
+r11-2: fixed v13: render_width and render_set checks bind every PNG width == checklist render_width_px. Plants: honest 390 exit 0 both, lie 360 against 390 renders exit 1 both.
+r11-3: major L4xI3=12 why: step-2 schema placed measure_method inside panels[] while check reads top level; honest literal readers seal refused checklists and diverge (I3 stall/redo, L4 every new reader).
+r11-3: fixed v13: schema text now top-level measure_method, panels[] entries carry no method field.
+r11-4: major L5xI3=15 why: anchor mode 29 pages/renders/measurements inside estimated 5 kill 10 — honest anchor round cannot finish in budget, certain on U4 CAL2 already minted (L5, I3 kill/redo).
+r11-4: fixed v13: estimated_minutes 10, bucket 10, kill 20; step text names anchor scaling and anchor-p<page> ids. CAL mints at v12 carry old kill_at; Ravi supersede CAL1/CAL2 to v13 before claim or accept kill risk named.
+r11-5: major L4xI4=16 why: banned_fonts mint [Helvetica] lets DejaVuSans typed captions pass on size alone against V5 handwritten lettering — wrong verdict (I4) on every ASSEMBLE-default PDF (L4).
+r11-5: fixed v13: mint rule banned_fonts contains at least [Helvetica, Helvetica-Bold, DejaVuSans, Arial, LiberationSans]; typed sans failing until hand lettering lands is the honest D31 verdict. Noema CAL1/CAL2 copy-mints queueR279 carry the full set.
+run_evidence: plants.py queueR279 9/9 exits as expected (render_width/render_set honest 0 lie 1; font_binding evasion 1 honest 0 absent 1; ASSEMBLE caption_font honest 0 wrong-pin 1); check_types --strict 102 files 0 defects W-LAYER=40 (v13)
