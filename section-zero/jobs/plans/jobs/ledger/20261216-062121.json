@@ -1,0 +1,49 @@
+[
+ {
+  "job_id": "TLDR-0617",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0617-resp.md",
+   "hq/lane_tldr/Context/20261216-0617-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0617 accept",
+  "enqueued_at": 1797420011.6418102
+ },
+ {
+  "job_id": "SYNC-MERGE-0621",
+  "author": "ravi",
+  "files": [
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0621",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261216-0618__context__0618.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
