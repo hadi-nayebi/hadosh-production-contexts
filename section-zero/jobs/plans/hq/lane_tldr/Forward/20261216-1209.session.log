@@ -1,0 +1,15 @@
+session_id: fwd1209-6e50e0e2e897
+RUN sync.py exit 0 head 7c3e4fff4653b4517987678eb3594c52b9320d81 fetch 12 changed wanted, all five sync-set files present; nested repo/repo copy removed, hardlinks broken before claim edits
+DECIDE OPS-LANE-TLDR v11 at head (wake body said v10 PREPPED/DISABLED - followed fresh v11), OPS-LANE-RESPOND v9, lanes.noema.yaml Forward builder max_claimed 1; previous 1202 TLDR landed, 1202-resp missing (one wake, named not blocking), 1151 pair closed accept
+RUN grep CLAIMABLE full 364-instance set exit 0: PDF-ASSEMBLE-U8-noema-R5 side:noema + PDF-SEG-IMAGE-U13S8-ravi-PROD side:ravi
+SKIP side:ravi claimable never pick
+RUN fetch_inputs.py exit 0 segments.json + 6 pages.json + panel_map.json blobs, shas match instance source pins exactly (sync filter misses instance subdirs)
+RUN lane_wake.py --lane Forward --worker Forward-1209 --side noema --claim exit 6 CLAIM-COMMIT FAILED missing plans/context/jobcommit.py in sync set; claim written locally claimed_by Forward-1209 kill_at 17:32:18Z, skill pin PDF-ASSEMBLE.skill.md sha256 matches 62f65827
+DECIDE close sync gap, claim visible before work: direct helper claim commit per wake contract (fresh-head guard instance unchanged), landed 09220436f09f2193cbc12f48e0c8e8ff2051009b read back byte-identical
+RUN fetch_panels.py exit 0 P1-P15 pngs, every sha256 matches pages.json image_sha
+RUN assemble.py exit 0 unit-08.pdf 5pp 924862 bytes sha256 df77b4134be3128ce92c599f3ccb73600b55990179e576f62e2caebe123a1c01, panels_per_page 4 visual V7, page1 score 79.0/raw 82.5/label/changes/gaps from pin, scene S1-S6 lines; pdftoppm page1+2 visually checked upright no blank
+RUN pdf_checks.py panel-map --emit exit 0 PASS map P1-P15 filled from nulls
+RUN deliverable checks verbatim 1-6 exit 0, 7 score_source exit 1
+BLOCKED step 2 deliverable 7: score_source_json pretty multiline, pin 8cbde8e8 = sha256 of multiline form, check hashes single score_source: line - preimage contains newlines a single line cannot carry, no honest record passes; ravi twin R5 submit note BLOCKED same cause at sync head
+RUN jobs.py state PDF-ASSEMBLE-U8-noema-R5 BLOCKED exit 0 held_on exact step+cause
+DECIDE seal BLOCKED with PDF/record/panel_map/submit note in one commit, never hand-edit instance/check to pass, never reactivate unchanged

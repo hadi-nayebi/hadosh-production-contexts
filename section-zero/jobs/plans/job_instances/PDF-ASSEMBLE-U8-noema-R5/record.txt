@@ -1,0 +1,6 @@
+instance: PDF-ASSEMBLE-U8-noema-R5
+pdf_sha: df77b4134be3128ce92c599f3ccb73600b55990179e576f62e2caebe123a1c01
+segment_ids: ["S1","S2","S3","S4","S5","S6"]
+panel_count: 15
+expected_pages: 5
+score_source: { "unit": 8, "ver": "v2", "raw": 82.5, "score": 79.0, "label": "held≤79", "fresh": "unverified (no fresh_status json with sha)", "fresh_same_pdf": false, "narration": true, "stamped": false, "pdf_sha256": "94ccdef73c77ae06e48745c0378d913886b6736c032296f4027f0d77313f181a", "why": [  "visuals not stamped → cap 79" ]}
