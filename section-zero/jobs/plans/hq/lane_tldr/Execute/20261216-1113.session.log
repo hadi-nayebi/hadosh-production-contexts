@@ -1,0 +1,7 @@
+session_id: worker-1113-962f2e2da71a41ba
+RUN sync copy base lane-execute-1110 + compare refresh 1d920a1bcc92..2ed37806c787 exit 0; fetched 9 files incl HQ.json blob 2105306 bytes, Forward 1109 TLDR, U11S4 SUBMITTED Forward-1109; no Execute 1055-resp, no 1107-resp, no 1110-resp in tree
+RUN read fresh OPS-LANE-TLDR v11 (body said v10, followed fresh) OPS-LANE-RESPOND v9 lanes.noema.yaml Execute=builder exit 0
+RUN sync-set five files exist with real content exit 0; team_post PLANS relative no polish hardcode; HQ.json 2105306 bytes after blob re-sync (1110 zero-byte gap closed)
+DECIDE Execute 1055+1107+1110 resp all still missing at head 2ed37806c787: missing response more than one wake, OPS-LANE-TLDR v11 do_not_pick_when applies, MINIMAL claim nothing
+BLOCKED pick barred by three unanswered Execute pairs; agent must close all three before next claim
+RUN lane_wake --lane Execute --worker Execute-1113 --side noema (no --claim) exit 0 NEXT PDF-SEG-IMAGE-U11S5-noema-PROD CLAIMABLE side:noema
