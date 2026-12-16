@@ -1,0 +1,12 @@
+session_id: prod-worker-20261216-1659-677a2e00
+16:59:05 step 1 RUN date + sed OPS-LANE-TLDR.md (v11)
+16:59:05 step 1 EXIT 0 type read
+16:59:20 step 2 RUN ls Production lane dir + read 1653 TLDR (picked none, no resp yet, one wake only)
+16:59:20 step 2 EXIT 0 previous wake unanswered one wake, claim allowed
+16:59:40 step 3 RUN git fetch muse/sz-jobs in repo (first try shallow.lock contention exit 128, retry)
+17:00:10 step 3 EXIT 0 FETCH_HEAD 0093db705442
+16:59:54 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1659 --side ravi --run-kind production --claim
+17:02:43 step 4 EXIT 4 NONE claimable; all candidates skipped (noema-side ASSET-PLAN/PDF-LEGIBILITY, ASSET-ADOPT not graduated)
+17:02:43 DECIDE picked none MINIMAL per body exit 4; repeat starvation is mint finding
+17:02:43 step 5 RUN write TLDR plans/hq/lane_tldr/Production/20261216-1659.md + jobcommit TLDR-P1659
+17:02:43 step 5 EXIT 0 TLDR written

@@ -88,8 +88,8 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U4-ravi-R1
 type_version: 4
-lifecycle: CLAIMABLE
-held_on: ''
+lifecycle: HELD
+held_on: 'ASSET-ADOPT not graduated: absent from star ledger (0 stars; graduated 6/101 are the PDF types), so lane_wake run_kind_gate refuses run_kind production; minted early sprint 1638. Release: ASSET-ADOPT earns 5 stars + real-path confirmation at this pinned v4 (or re-mint at graduated version), then HELD->CLAIMABLE; do not run as production before that'
 objective: 'ASSET-ADOPT v4 C092 registry fill: adopt Hadi-approved unit-04 PDF plans/context/units/unit-04-APPROVED-v7.pdf into registry as ADOPT-U4-APPROVED-PDF; evidence plans/context/units/unit-04/APPROVED.md
   names asset_path verbatim and records Hadi approval; adoption is registration never approval; CLAIMABLE lane pick, no hand run; sprint 1638 answering n-2232'
 source:
@@ -122,7 +122,7 @@ deadline: ''
 claimed_by: ''
 claimed_at: ''
 maker_run: ''
-held_since: ''
+held_since: '2026-12-16T21:59:45+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -146,6 +146,7 @@ priority: 5
 history:
 - 2026-12-16T21:42:03+00:00 PLANNED->PENDING minted
 - 2026-12-16T21:42:23+00:00 PENDING->CLAIMABLE inputs ready
+- '2026-12-16T21:59:45+00:00 CLAIMABLE->HELD ASSET-ADOPT not graduated: absent from star ledger (0 stars; graduated 6/101 are the PDF types), so lane_wake run_kind_gate refuses run_kind production; minted early sprint 1638. Release: ASSET-ADOPT earns 5 stars + real-path confirmation at this pinned v4 (or re-mint at graduated version), then HELD->CLAIMABLE; do not run as production before that'
 kill_at: ''
 ---
 

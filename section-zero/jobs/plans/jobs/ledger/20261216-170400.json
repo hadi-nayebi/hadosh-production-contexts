@@ -1,0 +1,129 @@
+[
+ {
+  "job_id": "TLDR-B1658",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1658.md",
+   "hq/lane_tldr/TestB/20261216-1658.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1658 picked none exit4",
+  "enqueued_at": 1797458556.0963254
+ },
+ {
+  "job_id": "MAIN-1703s",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1208.lock",
+   "hq/inbox_ravi/r-1208.md",
+   "job_instances/ASSET-ADOPT-U2-ravi-R1.md",
+   "job_instances/ASSET-ADOPT-U4-ravi-R1.md"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Hadi 17:01 lanes/multitask share; ASSET-ADOPT U2/U4 HELD (not graduated)",
+  "enqueued_at": 1797458561.591717
+ },
+ {
+  "job_id": "TLDR-P1659",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1659.md",
+   "hq/lane_tldr/Production/20261216-1659.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1659 picked none exit4 repeat starvation",
+  "enqueued_at": 1797458570.0080721
+ },
+ {
+  "job_id": "TLDR-1659",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1659.md",
+   "hq/lane_tldr/Context/20261216-1659.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1659 TLDR picked none",
+  "enqueued_at": 1797458578.8327906
+ },
+ {
+  "job_id": "MAIN-1704s",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1209.lock",
+   "hq/inbox_ravi/_alloc/r-1210.lock",
+   "hq/inbox_ravi/r-1209.md",
+   "hq/inbox_ravi/r-1210.md"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Hadi 17:01 multitask + Noema-share messages",
+  "enqueued_at": 1797458579.0528784
+ },
+ {
+  "job_id": "TLDR-1701a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1208.lock",
+   "hq/inbox_ravi/_alloc/r-1209.lock",
+   "hq/inbox_ravi/_alloc/r-1210.lock",
+   "hq/inbox_ravi/r-1208.md",
+   "hq/inbox_ravi/r-1209.md",
+   "hq/inbox_ravi/r-1210.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "share Hadi 17:01 supervisor/multitasking msgs r-1208 r-1209 r-1210",
+  "enqueued_at": 1797458581.6957448
+ },
+ {
+  "job_id": "TLDR-1702",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1658-resp.md",
+   "hq/lane_tldr/TestB/20261216-1658-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1658 idle",
+  "enqueued_at": 1797458593.2738156
+ }
+]
