@@ -1,0 +1,82 @@
+[
+ {
+  "job_id": "TLDR-0542b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1002.lock",
+   "hq/inbox_ravi/r-1002.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-1002 wake 0542 note to Noema",
+  "enqueued_at": 1797417860.4497366
+ },
+ {
+  "job_id": "TLDR-P0541",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-DRAFT-U10S3-ravi-PROD-submit.md",
+   "hq/lane_tldr/Production/20261216-0541.md",
+   "hq/lane_tldr/Production/20261216-0541.session.log",
+   "job_instances/PDF-SEG-DRAFT-U10S3-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U10S3-ravi-PROD/briefs/P11.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S3-ravi-PROD/briefs/P11.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S3-ravi-PROD/briefs/P12.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S3-ravi-PROD/briefs/P12.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S3-ravi-PROD/briefs/P13.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S3-ravi-PROD/briefs/P13.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S3-ravi-PROD/briefs/P14.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S3-ravi-PROD/briefs/P14.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S3-ravi-PROD/briefs/P15.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S3-ravi-PROD/briefs/P15.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S3-ravi-PROD/draft.json"
+  ],
+  "deletes": [],
+  "lines_added": 183,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0541 PDF-SEG-DRAFT-U10S3 draft P11-P15",
+  "enqueued_at": 1797417887.9435618
+ },
+ {
+  "job_id": "LIAISON-0543",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261216-0544__liaison__0544.md",
+   "jobs/ctx/LIAISON-0543.md"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison sweep 0543: no new Noema, n-2091/2092 answered r-996-1002",
+  "enqueued_at": 1797417890.8522193
+ },
+ {
+  "job_id": "SWEEP-0545",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0539-resp.md",
+   "hq/team_ravi/context-20261216-0543__context__0543.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

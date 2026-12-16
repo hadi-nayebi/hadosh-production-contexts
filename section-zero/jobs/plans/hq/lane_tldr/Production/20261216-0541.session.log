@@ -1,0 +1,17 @@
+session_id: prod-worker-20261216-0541-34836a00
+05:42:21 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+05:42:28 step 1 EXIT 0 FETCH_HEAD f35de54e752afb70293ee0f7b0fe47cb1f225a93
+05:42:28 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0541 --side ravi --run-kind production --claim
+05:42:39 step 2 EXIT 0 claimed PDF-SEG-DRAFT-U10S3-ravi-PROD
+05:42:39 step 3 RUN read instance+history+context_pack+segments
+05:43:30 step 3 EXIT 0 history+pack+segments read, pinned shas match
+05:43:30 DECIDE axis_labels empty all panels, no axis/scale/spread/dimension words in brief/effect; P13 silent so zero balloons
+05:43:30 step 4 RUN python3 ~/workspace/scratch/prod0541_make.py
+05:43:50 step 4 EXIT 0 wrote 5 panels
+05:43:50 step 5 RUN python3 ~/workspace/scratch/prod0541_checks.py (5 deliverable checks as written in instance)
+05:43:56 step 5 EXIT 0 checks 5/5
+05:43:56 step 6 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U10S3-ravi-PROD --output plans/job_instances/PDF-SEG-DRAFT-U10S3-ravi-PROD/draft.json
+05:44:22 step 6 EXIT 0 SUBMITTED own 1.4
+05:44:22 step 7 RUN write TLDR plans/hq/lane_tldr/Production/20261216-0541.md
+05:44:47 step 7 EXIT 0 TLDR written
+05:44:47 step 8 RUN python3 plans/context/jobcommit.py TLDR-P0541 "Production 0541 PDF-SEG-DRAFT-U10S3 draft P11-P15" --files <instance target_files> plans/hq/lane_tldr/Production/20261216-0541.md plans/hq/lane_tldr/Production/20261216-0541.session.log --author ravi
