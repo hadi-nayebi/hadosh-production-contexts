@@ -520,20 +520,12 @@ def style_for(fm, root=None):
                         ("BAD (what the floors refuse; measured defect + source in STYLE_PAIRS.md)", STYLE_BAD)):
         lines.append(kind + ":")
         for rel, page, label in items:
-            try:
-                h.update(open(os.path.join(root, rel), "rb").read())
-            except FileNotFoundError:
-                # queueR306: a BAD example absent from git (unit-06-storyboard-v4.pdf
-                # never landed) raised here and exit-4 refused EVERY LEGIBILITY/FRESH
-                # claim — the contrast object blocked the drain it exists to serve.
-                # Approved-range absence still STOPs (no range = no injection);
-                # BAD absence degrades loudly: named MISSING in the injection and
-                # hashed as a marker, so landing the file later moves the pin.
-                if not kind.startswith("BAD"):
-                    raise
-                h.update(f"MISSING:{rel}".encode())
-                lines.append(f"- plans/{rel} p{page} ({label}) MISSING FROM GIT — contrast degraded, defect text in STYLE_PAIRS.md still binds")
-                continue
+            # queueR309: queueR306 degraded a missing BAD example loudly while
+            # unit-06-storyboard-v4.pdf was absent from git; that file landed
+            # (r-1248/r-1250), so the degradation expiry is met — absence of
+            # ANY listed example, approved or BAD, STOPs before claim again.
+            # A contrast object that silently vanishes is a false pin.
+            h.update(open(os.path.join(root, rel), "rb").read())
             lines.append(f"- plans/{rel} p{page} ({label})")
     other = "computer_space" if space == "workshop" else "workshop"
     text = (f"STYLE EXAMPLES (D32, space={space}; contrast space={other} — read the pair in STYLE_PAIRS below, "
@@ -824,11 +816,12 @@ def selftest():
     open(_jp, "w").write("def plans_root(env=None, here=None): pass\nL = plans_root()\n")
     assert jobcommit_stale(_jp) is None; ok += 1
     assert _jc_env()["SZ_PLANS_ROOT"].endswith("plans"); ok += 1
-    # 87 queueR306: BAD example absent from git degrades loudly, never exit-4
-    # refuses the whole drain; approved-range absence still STOPs
+    # 87 queueR309: BAD example absence STOPs again (R306 degradation expired
+    # when unit-06-storyboard-v4.pdf landed, r-1248); approved absence STOPs
     _bad0 = os.path.join(_sr, STYLE_BAD[1][0]); os.unlink(_bad0)
-    r = inj_style(_sf(13), "Zz", _sr)
-    assert "MISSING FROM GIT" in r[2] and "STOP" not in r[2].split("STYLE_PAIRS")[0]; ok += 1
+    try:
+        inj_style(_sf(13), "Zz", _sr); raise AssertionError
+    except FileNotFoundError: ok += 1
     open(_bad0, "wb").write(b"%PDF planted " + STYLE_BAD[1][0].encode())
     _ap0 = os.path.join(_sr, STYLE_EXAMPLES["computer_space"][0][0]); os.unlink(_ap0)
     try:
