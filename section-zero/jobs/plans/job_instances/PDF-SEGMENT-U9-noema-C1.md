@@ -95,7 +95,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U9-noema-C1
 type_version: 16
-lifecycle: CLAIMABLE
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'D19 graduation confirmation round (Hadi 2026-12-16 01:27, r-946/r-947): segment unit-09 locked transcript on PDF-SEGMENT v16 with skill injected; Noema side MUST run through Execute lane pair
   (side-chat pick -> TLDR -> response -> cross-review), no hand run from main; graduation held until both sides confirm through own lane pair'
@@ -136,6 +136,7 @@ priority: 30
 history:
 - 2026-12-16T06:31:33+00:00 PLANNED->PENDING minted
 - 2026-12-16T06:31:38+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-16T06:43:58+00:00 CLAIMABLE->INVALIDATED duplicate twin of PDF-SEGMENT-U9-noema-CONF (same unit-09 confirmation, CONF carries skill pin); queueR146
 kill_at: ''
 ---
 
