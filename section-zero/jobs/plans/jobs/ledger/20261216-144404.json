@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "MAIN-1445n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1128.lock",
+   "hq/inbox_ravi/r-1128.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "dashboard 14:31 peer audit to Noema",
+  "enqueued_at": 1797450187.2675595
+ },
+ {
+  "job_id": "CLAIM-Context-1441",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-PLAN-U1-ravi-R11.md"
+  ],
+  "deletes": [],
+  "lines_added": 203,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim ASSET-PLAN-U1-ravi-R11 by Context-1441 before work",
+  "enqueued_at": 1797450195.3012366
+ },
+ {
+  "job_id": "TLDR-1444",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1442-resp.md",
+   "hq/lane_tldr/TestB/20261216-1442-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1442 idle",
+  "enqueued_at": 1797450198.8189795
+ }
+]
