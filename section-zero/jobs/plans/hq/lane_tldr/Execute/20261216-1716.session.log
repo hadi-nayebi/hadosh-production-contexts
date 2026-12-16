@@ -1,0 +1,13 @@
+session_id: execute-1716-worker-0a9e58559705
+RUN sync head 2869076745e9eeace9b8ca0e8e6b285f34ce7ea1 fetch 25 exit 0 syncset 5/5 present
+DECIDE fresh types OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 lanes Execute=builder; 1704 resp landed, 1710 resp missing one wake so claim allowed
+RUN lane_wake --lane Execute --worker Execute-1716 --side noema --claim exit 0 claimed ASSET-PLAN-U5-noema-R15 after ledger/PDF-LEGIBILITY refusals
+RUN read history files + instance + ASSET-PLAN v20 steps exit 0
+RUN fetch unit-05 PDF by blob sha ca143188 exit 0 sha256 prefix cb3f9141f9ea73fb matches pin; registry/transcript prefixes match
+RUN render 37 pages pdftoppm exit 0 walked storyboard p4-p30 own walk, p1 score, p2-3 choreography, p31-37 narration appendix
+DECIDE cite mapping top visual slot1 bottom slot3, narration slots 2/4 empty appendix; 70 unique medium+role rows, 148 walked, 95 empty, 53 cited
+RUN plan_check verbatim exit 3 first BL-MATERIAL depends refusal, fixed depends u5-002, rerun exit 3 sole SZ_GIT_ROOT unset claimed_head cannot be verified
+RUN asset_checks note exit 0
+RUN jobs.py seal ASSET-PLAN-U5-noema-R15 exit 0 SUBMITTED own 4.2 min
+BLOCKED plan_check claimed_head git binding unprovable on API-sync VM without SZ_GIT_ROOT clone (same as history)
+SKIP PDF-LEGIBILITY candidates refused by picker for missing declared SKILL/STYLE PDFs on this VM

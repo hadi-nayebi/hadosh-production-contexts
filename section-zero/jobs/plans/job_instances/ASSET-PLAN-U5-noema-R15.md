@@ -95,9 +95,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: ASSET-PLAN-U5-noema-R15
 type_version: 20
-lifecycle: HELD
-held_on: 'ASSET-PLAN graduated 5/5 (star ledger 17:24 EST, stars 35); further test rounds earn nothing and starve PDF-LEGIBILITY/PDF-FRESH-CHECK pairs. Release only if both leads re-open ASSET-PLAN testing at a new version (Ravi main 17:25, Hadi 17:20 no-star blocker)'
-held_since: '2026-12-16T22:24:58+00:00'
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'ASSET-PLAN v20 test round 15 mint-ahead (sprint 1512: noema-builder 0 claimable, R13/R14 claimed): list every asset the FINAL-stamped unit-05 PDF needs, one row per unique asset; empty canonical
   registry; CLAIMABLE lane pick, no hand run; Noema copy-mints same input on her side'
@@ -133,13 +131,14 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Execute-1716
+claimed_head: 2869076745e9eeace9b8ca0e8e6b285f34ce7ea1
+claimed_at: '2026-12-16T22:21:21+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T22:25:32+00:00'
+own_minutes: 4.2
 attempts: 0
 unit_pdf: plans/context/units/unit-05-APPROVED-v7.pdf
 unit_transcript: plans/context/units/unit-05/TRANSCRIPT_LOCKED.md
@@ -160,7 +159,13 @@ priority: 15
 history:
 - 2026-12-16T20:19:37+00:00 PLANNED->PENDING minted
 - 2026-12-16T20:19:58+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T22:21:21+00:00 CLAIMABLE->CLAIMED by Execute-1716
+- 2026-12-16T22:25:32+00:00 CLAIMED->RUNNING
+- 2026-12-16T22:25:32+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/lane-execute-1716/repo/section-zero/jobs/asset_plan.json
+kill_at: '2026-12-16T23:01:21+00:00'
+skill_path: plans/job_types/_skills/ASSET-PLAN.skill.md
+skill_sha: 7aca7dae18b3dfae87f867feef2043cda791bc93c2ac89a1e26c95a857ef99fb
+seal_output: /home/hatch/workspace/lane-execute-1716/repo/section-zero/jobs/asset_plan.json
 ---
 
 # ASSET-PLAN — List every asset a stamped unit PDF needs, one row per asset with its producing type
