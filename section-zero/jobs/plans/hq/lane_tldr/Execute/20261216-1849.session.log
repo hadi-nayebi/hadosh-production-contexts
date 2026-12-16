@@ -1,0 +1,8 @@
+session_id: exec1849-7b00752d767f
+RUN sync.py head 2e1f37b0601abf1724c58d36a2058fce9e67843b fetch 17 exit 0; five sync-set files present
+RUN read OPS-LANE-TLDR v11 / OPS-LANE-RESPOND v12 / lanes.noema.yaml Execute=builder exit 0
+RUN read previous 20261216-1846.md (resp missing one wake) + 20261216-1843-resp.md accept exit 0
+DECIDE picking allowed (resp missing one wake only); claim nothing if picker returns none
+RUN lane_wake.py --lane Execute --worker Execute-1849 --side noema --claim exit 3 NONE claimable; kill-scan marked side:ravi PDF-PANEL-IMAGE-u4p2-P1-ravi-R1 KILLED locally, not committed
+RUN census + CLAIMABLE inspection exit 0: 4 CLAIMABLE, side:noema pair reviewer-role PDF-FRESH-CHECK@v11, side:ravi pair not picked
+SKIP minting and reviewer-role pick (builder lane, leads mint)
