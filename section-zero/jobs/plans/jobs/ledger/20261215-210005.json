@@ -1,0 +1,21 @@
+[
+ {
+  "job_id": "UNITID-2100a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/pdf_segment_check.py",
+   "job_types/_claims/locks/PDF-SEGMENT.fix.v11.lock",
+   "job_types/_writer/specs_ravi_pdf-segment_unitid2100_fix_v12.json",
+   "job_types/pdf/PDF-SEGMENT.md"
+  ],
+  "deletes": [],
+  "lines_added": 151,
+  "lines_removed": 19,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "PDF-SEGMENT v12: unit name read from compartment .unit.id (--unit-from), checker 173/173",
+  "enqueued_at": 1797386374.090744
+ }
+]

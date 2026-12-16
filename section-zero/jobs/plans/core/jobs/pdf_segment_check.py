@@ -2,7 +2,9 @@
 """pdf_segment_check.py — proof command for PDF-SEGMENT (video-agnostic; Noema review PDF-SEGMENT r1).
 
   pdf_segment_check.py <segments.json> --transcript <TRANSCRIPT_LOCKED.md> --standards <video.json|standards.json>
-                       [--note <submit.md>]
+                       [--note <submit.md>] [--unit-from <unit-NN.json>]
+  --unit-from (v12): the unit name is read from that compartment's .unit.id and
+          segments.json `unit` must equal it exactly (no typed spelling, no regex).
   --note: the submit note's single `segments: N` line must equal the real segment count
           (Noema PDF-SEGMENT r3: segments: 999 sealed exit 0 on a two-segment file).
 
@@ -63,6 +65,20 @@ def load_json_no_dup(path):
         return out
     with open(path, encoding="utf-8") as f:
         return json.load(f, object_pairs_hook=hook), dups
+
+
+def unit_id_from(path):
+    """v12 (Hadi 2026-12-15 20:55: names tied to the JSON field, never typed):
+    return (id, errors) where id is `.unit.id` of the unit compartment file."""
+    try:
+        U, dups = load_json_no_dup(path)
+    except Exception as e:
+        return None, [f"--unit-from {path}: unreadable ({e})"]
+    errs = [f"--unit-from {path}: duplicate JSON keys {sorted(set(dups))}"] if dups else []
+    uid = U.get("unit", {}).get("id") if isinstance(U, dict) and isinstance(U.get("unit"), dict) else None
+    if not isinstance(uid, str) or not uid.strip() or uid != uid.strip() or not PLAIN_ID.match(uid):
+        return None, errs + [f"--unit-from {path}: no usable .unit.id (got {uid!r}); the unit name is read from this field, never typed"]
+    return uid, errs
 
 
 def norm(b):
@@ -134,8 +150,16 @@ def std_panels(path):
         return None, f"standard_missing: panels_per_page={val!r} is not a positive integer — job must STOP"
     return val, None
 
-def check(seg_path, tx_path, std_path, note=None, unit=None):
-    errs = []
+def check(seg_path, tx_path, std_path, note=None, unit=None, unit_from=None):
+    pre = []
+    if unit_from is not None:
+        uid, pre = unit_id_from(unit_from)
+        if uid is None:
+            return pre
+        if unit is not None and unit != uid:
+            pre.append(f"--unit {unit!r} disagrees with .unit.id {uid!r} in {unit_from} (the field wins; drop --unit)")
+        unit = uid
+    errs = list(pre)
     cap, e = std_panels(std_path)
     if e: errs.append(e)
     tx = transcript_beats(tx_path)
@@ -167,9 +191,13 @@ def check(seg_path, tx_path, std_path, note=None, unit=None):
         # v11 pin was instance_fill prose only and job 1 itself minted U6
         # on one side and sealed. Refuse any non-canonical unit field or
         # --unit argument here, so the pin holds in code, not prose.
-        for label, val in (("unit field", S.get("unit")), ("--unit", unit)):
-            if val is not None and not (isinstance(val, str) and re.fullmatch(r"unit-\d{2}", val)):
-                errs.append(f"{label} {val!r} is not canonical unit-NN (two digits, e.g. unit-06)")
+        # v12: with --unit-from the unit name is the compartment's .unit.id
+        # (read, never typed) and segments.json must equal it exactly; the
+        # unit-NN regex is only the legacy fallback when no unit file is named.
+        if unit_from is None:
+            for label, val in (("unit field", S.get("unit")), ("--unit", unit)):
+                if val is not None and not (isinstance(val, str) and re.fullmatch(r"unit-\d{2}", val)):
+                    errs.append(f"{label} {val!r} is not canonical unit-NN (two digits, e.g. unit-06)")
     else:
         errs.append("segments.json top level is not an object (shape is transcript_sha/segments/unit)")
     segs = S.get("segments") if isinstance(S, dict) else S
@@ -563,6 +591,23 @@ def selftest():
                            "visual": [{"key": "panels_per_page", "value": 4},
                                       {"key": dupkey, "value": 1}],
                            "structure": {"segmentation": "x"}}}))
+    # v12 unit-from-field plants (Hadi 2026-12-15 20:55: names tied to the JSON field)
+    uf = j("unit06.json", {"schema": 1, "unit": {"id": "unit-01", "beats": []}})
+    assert check(j("v12ok.json", good), tx, st, unit_from=uf) == [], check(j("v12ok.json", good), tx, st, unit_from=uf); n += 1
+    gU = json.loads(json.dumps(good)); gU["unit"] = "U1"
+    e = check(j("v12U.json", gU), tx, st, unit_from=uf)
+    assert any("not exactly the minted unit" in x for x in e), e; n += 1
+    e = check(j("v12miss.json", good), tx, st, unit_from=j("noid.json", {"unit": {"beats": []}}))
+    assert any("no usable .unit.id" in x for x in e), e; n += 1
+    e = check(j("v12blank.json", good), tx, st, unit_from=j("blank.json", {"unit": {"id": " unit-01"}}))
+    assert any("no usable .unit.id" in x for x in e), e; n += 1
+    e = check(j("v12dis.json", good), tx, st, unit="unit-02", unit_from=uf)
+    assert any("disagrees with .unit.id" in x for x in e), e; n += 1
+    # field mode follows whatever spelling the compartment holds (no regex), still exact
+    ufU = j("unitU.json", {"unit": {"id": "U1"}})
+    assert check(j("v12U2.json", gU), tx, st, unit_from=ufU) == [], check(j("v12U2.json", gU), tx, st, unit_from=ufU); n += 1
+    e = check(j("v12U3.json", good), tx, st, unit_from=ufU)
+    assert any("not exactly the minted unit" in x for x in e), e; n += 1
     print(f"pdf_segment_check selftest PASS {n}/{n}")
 
 
@@ -572,6 +617,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("file"); ap.add_argument("--transcript", required=True); ap.add_argument("--standards", required=True)
     ap.add_argument("--note"); ap.add_argument("--unit")
+    ap.add_argument("--unit-from", help="unit compartment JSON; the unit name is its .unit.id (v12)")
     a = ap.parse_args()
-    e = check(a.file, a.transcript, a.standards, note=a.note, unit=a.unit)
+    e = check(a.file, a.transcript, a.standards, note=a.note, unit=a.unit, unit_from=a.unit_from)
     print("\n".join(e) or "PASS"); sys.exit(1 if e else 0)
