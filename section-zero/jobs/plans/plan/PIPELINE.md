@@ -1,22 +1,16 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T12:18:10Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T12:19:48Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 227: BLOCKED 1, CLAIMABLE 9, CLAIMED 1, DONE 190, HELD 8, INVALIDATED 10, REJECTED 6, SUBMITTED 2. Claimable now 9 (noema/production 5, noema/test 1, ravi/production 3); awaiting cross-review 2.
-# PIPELINE — testing / graduated / next (generated 2026-12-16T12:17:21Z by core/jobs/pipeline.py; do not hand-edit)
-
-Instances 226: BLOCKED 2, CLAIMABLE 10, DONE 187, HELD 8, INVALIDATED 10, REJECTED 6, SUBMITTED 3. Claimable now 10 (noema/production 6, ravi/production 4); awaiting cross-review 3.
+Instances 226: BLOCKED 2, CLAIMABLE 9, DONE 188, HELD 8, INVALIDATED 10, REJECTED 6, SUBMITTED 3. Claimable now 9 (noema/production 6, ravi/production 3); awaiting cross-review 3.
 
 ## TESTING (in star rounds, not graduated)
 
 - OPS-LANE-RESPOND v9 stars 0/5 | no instances
-- OPS-LANE-TLDR v11 stars 0/5 | no instances
-- PDF-SEG-IMAGE v11 stars 4/5 | CLAIMABLE 1, CLAIMED 1, DONE 8, INVALIDATED 2, REJECTED 1
-  - PDF-SEG-IMAGE-U11S1-noema-R5 CLAIMABLE
-  - PDF-SEG-IMAGE-U11S1-ravi-R5 CLAIMED
+- OPS-LANE-TLDR v10 stars 0/5 | no instances
+- PDF-SEG-IMAGE v10 stars 3/5 | DONE 8, INVALIDATED 2, REJECTED 1
 
 ## GRADUATED (production instances minted for this video)
 
-- PDF-PANEL-IMAGE v8 stars 5/5 | BLOCKED 1, CLAIMABLE 8, DONE 20, REJECTED 2, SUBMITTED 2
-- PDF-PANEL-IMAGE v8 stars 5/5 | BLOCKED 2, CLAIMABLE 10, DONE 17, REJECTED 2, SUBMITTED 3
+- PDF-PANEL-IMAGE v8 stars 5/5 | BLOCKED 2, CLAIMABLE 9, DONE 18, REJECTED 2, SUBMITTED 3
   - PDF-PANEL-IMAGE-U11S1P3-noema-PROD SUBMITTED
   - PDF-PANEL-IMAGE-U11S2P4-noema-PROD SUBMITTED
   - PDF-PANEL-IMAGE-U11S2P5-noema-PROD SUBMITTED
@@ -26,11 +20,9 @@ Instances 226: BLOCKED 2, CLAIMABLE 10, DONE 187, HELD 8, INVALIDATED 10, REJECT
   - PDF-PANEL-IMAGE-U11S4P10-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U11S4P11-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U11S4P9-noema-PROD CLAIMABLE
-  - PDF-PANEL-IMAGE-U8S2P3-ravi-PROD SUBMITTED held_on lead_inbox fixed inbox_ravi tldr0647 [L:mint]; image+provenance+note already pass, re-pick to seal
-  - PDF-PANEL-IMAGE-U9S2P5-ravi-PROD SUBMITTED held_on watchdog0658 mint fix landed in this commit: hq_note check path inbox_ravi (U9S2P6 also upstream prompt wording)
+  - PDF-PANEL-IMAGE-U8S2P3-ravi-PROD CLAIMABLE held_on lead_inbox fixed inbox_ravi tldr0647 [L:mint]; image+provenance+note already pass, re-pick to seal
+  - PDF-PANEL-IMAGE-U8S3P6-ravi-PROD CLAIMABLE held_on watchdog0658 mint fix landed in this commit: hq_note check path inbox_ravi (U9S2P6 also upstream prompt wording)
   - PDF-PANEL-IMAGE-U9S2P6-ravi-PROD CLAIMABLE held_on watchdog0658 mint fix landed in this commit: hq_note check path inbox_ravi (U9S2P6 also upstream prompt wording)
-  - PDF-PANEL-IMAGE-U9S4P10-ravi-PROD CLAIMABLE held_on tldr0710 prompt fixed upstream (chat-window removed, single full-frame), reactivating
-  - PDF-PANEL-IMAGE-U9S4P11-ravi-PROD CLAIMABLE held_on tldr0710 prompt fixed upstream (single-frame, sequence removed), reactivating
 - PDF-SEG-CONTEXT v12 stars 5/5 | DONE 44, INVALIDATED 2
 - PDF-SEG-DRAFT v14 stars 5/5 | DONE 45, INVALIDATED 1
 - PDF-SEGMENT v16 stars 5/5 | DONE 8, REJECTED 3

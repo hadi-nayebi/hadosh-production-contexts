@@ -139,8 +139,8 @@ history:
 - 2026-12-16T12:14:53+00:00 CLAIMABLE->CLAIMED by Context-0714
 - 2026-12-16T12:16:03+00:00 CLAIMED->RUNNING
 - 2026-12-16T12:16:03+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U9S2P5-ravi-PROD/P5.png
-- 2026-12-16T12:19:26+00:00 SUBMITTED->IN_REVIEW by Production-agent
-- 2026-12-16T12:19:26+00:00 IN_REVIEW->DONE
+- 2026-12-16T12:19:30+00:00 SUBMITTED->IN_REVIEW by noema-queueR213
+- 2026-12-16T12:19:30+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T12:24:53+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
@@ -148,13 +148,14 @@ held_since: '2026-12-16T12:08:02+00:00'
 paused_minutes: 0.0
 held_count: 1
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U9S2P5-ravi-PROD/P5.png
-reviewed_at: '2026-12-16T12:19:26+00:00'
-review_wait_minutes: 3.4
+reviewed_at: '2026-12-16T12:19:30+00:00'
+review_wait_minutes: 3.5
 review:
-  by: Production-agent
+  by: noema-queueR213
   verdict: 'yes'
-  evidence: backlog review
-  at: '2026-12-16T12:19:26+00:00'
+  evidence: checks verbatim 3/3 exit 0; pixels sample 5 claims 1 minor (arrow count ~12 vs thirteen brief), two larger orange/blue boat clusters, many smaller language clusters in colour family groupings,
+    dark void, unlabelled axes, no text/balloons/seams
+  at: '2026-12-16T12:19:30+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start
