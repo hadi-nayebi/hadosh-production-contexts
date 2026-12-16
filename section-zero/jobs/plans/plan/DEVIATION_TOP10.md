@@ -13,6 +13,8 @@ Hadi 2026-12-16 13:54: deviation to zero, 10 at a time, agreed with Noema. Round
 | 7 | C165 Lesson capture into skills | both | both | PASS lesson ≥9 as tagged skill line; repeated list down | IN PROGRESS: first lesson DEV-1407a |
 | 8 | C172 V22 minimum lettering | ravi only (Noema #11) | Ravi measure, Hadi decides | CAL both sides; number to Hadi | IN PROGRESS: Ravi 13.5 vs 36px; Noema CAL + Hadi value owed |
 | 9 | C143 Vary the input | ravi only | Ravi | Mint check: consecutive rounds input_sha differ, planted | OPEN: prose only |
-| 10 | C156 NEXT-TO-TEST ranking | both | Noema built, Ravi reland | pipeline next[].unlocks computed, not null, in git | STUCK landing: n-2240 claim absent from git; reland worker |
+| 10 | C412 Judge skill defines good | ravi only (refill on C156 close) | both | Skill file per judge type in _skills defining good from context | OPEN: drafts only (LEGIBILITY, FRESH-CHECK), not in _skills |
 
 Refill queue: plan/deviation_queue.json (next C412, C413, C414, C415, C416). For Hadi: C172 value; C092 ASSET-ADOPT exception vs graduation; C223 plan approval. Discussed r-1216.
+
+C156 CLOSED gate-verified 59b9f3a1c (DEV-1709a reland, pipeline selftest 28/28) 17:16, refilled C412 proposed by ravi. C164 floor lint DEV-1709b queued (lane_wake 86/86; 55/57 real skill lines untagged will refuse until retagged — Ravi+Noema scope decision).

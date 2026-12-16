@@ -1,8 +1,8 @@
 # Section Zero concept glossary — the one gap list
 
-Source of truth: `plan/glossary.json` (regenerated 2026-12-16 17:12). 416 concepts. The 52 workflow-spec rules (R-xx) are folded in; `spec_gaps.json` is no longer a separate list. Status: 🟢 implemented · 🟠 partial · 🔴 described only · ⚪ idea (nothing to build).
+Source of truth: `plan/glossary.json` (regenerated 2026-12-16 17:17). 416 concepts. The 52 workflow-spec rules (R-xx) are folded in; `spec_gaps.json` is no longer a separate list. Status: 🟢 implemented · 🟠 partial · 🔴 described only · ⚪ idea (nothing to build).
 
-Counts: {'N-A': 25, 'IMPLEMENTED': 151, 'PARTIAL': 219, 'DESCRIBED-ONLY': 21} · **deviation (partial + described-only) = 240**
+Counts: {'N-A': 25, 'IMPLEMENTED': 152, 'PARTIAL': 219, 'DESCRIBED-ONLY': 20} · **deviation (partial + described-only) = 239**
 
 ## Information flows
 
@@ -214,7 +214,7 @@ Counts: {'N-A': 25, 'IMPLEMENTED': 151, 'PARTIAL': 219, 'DESCRIBED-ONLY': 21} ·
 - 🟢 **Pool conflict** (C153, flow) — No second production chain is minted for a unit that already has one live. _Source:_ 12-16. _Lives in:_ `mint_followons pool_conflict()`. _Status:_ IMPLEMENTED — selftest
 - 🟠 **Duplicate production** (C154, flow) — The same production job done on both sides; should never happen. _Source:_ 12:29. _Lives in:_ `coverage.py`. _Status:_ PARTIAL — 2 duplicates found, not resolved _Spec:_ R-05.
 - 🟢 **Graduated coverage** (C155, flow) — For each graduated type: instances owed, minted, done, gaps, duplicates. _Source:_ 12-16. _Lives in:_ `coverage.py, GRADUATED_COVERAGE.md`. _Status:_ IMPLEMENTED — in git
-- 🔴 **NEXT-TO-TEST ranking** (C156, flow) — Next types ranked by how many real jobs graduation unlocks now, upstream first. _Source:_ Hadi 04:10. _Lives in:_ `pipeline.py`. _Status:_ DESCRIBED-ONLY — n-2240 claims unlocks computed pipeline 27/27 but fresh git a41e4d96e pipeline.py has no unlocks code (still set-at-mint-planning) and 094417cfd does not touch pipeline.py; not landed, gate-verify FAILS; reland worker launched round4 _Spec:_ R-06.
+- 🟢 **NEXT-TO-TEST ranking** (C156, flow) — Next types ranked by how many real jobs graduation unlocks now, upstream first. _Source:_ Hadi 04:10. _Lives in:_ `pipeline.py`. _Status:_ IMPLEMENTED — unlocks computed in pipeline.py (whole-token ready_when naming, rank by unlocks desc, plant UP=2/LONE=0), selftest 28/28, landed fresh git 59b9f3a1c batch 17:16 (DEV-1709a reland of n-2240 claim) _Spec:_ R-06.
 - 🟢 **Two flows** (C157, flow) — Testing list and graduated list both always working until no work remains. _Source:_ Hadi 03:13. _Lives in:_ `PIPELINE.md`. _Status:_ IMPLEMENTED — both running
 - 🟠 **Gap review every 10 graduations** (C158, growth) — At each 10th graduation both leads look for missing types and add 0+ to the catalog. _Source:_ Hadi 2026-12-16 12:40. _Lives in:_ `plan/gap_reviews/README.md`. _Status:_ PARTIAL — gate written; not yet triggered _Spec:_ R-37.
 - 🟢 **Skill** (C159, skills) — A per-type craft document grown from runs and Hadi decisions, pinned at claim and injected. _Source:_ D18; Hadi 01:11. _Lives in:_ `job_types/_skills/`. _Status:_ IMPLEMENTED — 6 skill files; inj_skill in picker

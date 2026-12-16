@@ -2010,8 +2010,8 @@
    "definition": "Next types ranked by how many real jobs graduation unlocks now, upstream first.",
    "source": "Hadi 04:10",
    "where": "pipeline.py",
-   "status": "DESCRIBED-ONLY",
-   "evidence": "n-2240 claims unlocks computed pipeline 27/27 but fresh git a41e4d96e pipeline.py has no unlocks code (still set-at-mint-planning) and 094417cfd does not touch pipeline.py; not landed, gate-verify FAILS; reland worker launched round4",
+   "status": "IMPLEMENTED",
+   "evidence": "unlocks computed in pipeline.py (whole-token ready_when naming, rank by unlocks desc, plant UP=2/LONE=0), selftest 28/28, landed fresh git 59b9f3a1c batch 17:16 (DEV-1709a reland of n-2240 claim)",
    "aliases": "",
    "id": "C156",
    "spec_rules": [
@@ -2021,7 +2021,8 @@
    "spec_prove": {
     "R-06": "pipeline.json next[].unlocks not null"
    },
-   "last_checked": "2026-12-16T17:11"
+   "last_checked": "2026-12-16T17:17",
+   "last_checked_by": "ravi r-1216"
   },
   {
    "term": "Two flows",
