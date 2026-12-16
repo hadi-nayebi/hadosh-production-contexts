@@ -8179,6 +8179,7 @@
 {"id": "liaison-esc-0913-1216", "kind": "liaison-escalation", "to": "HQ (main chat)", "body": "brief hq/team_ravi/liaison-20261216-0915__liaison__0915.md re n-2134..n-2137 unanswered oldest ~12m; mint-ahead resolved U10S5/S6, ASSEMBLE noema R1 CLAIMABLE, U13S5P12 prompt decision owed", "at": "2026-12-16 09:15 EST"},
 {"id": "fwd-lane-20261216-0848-resp", "lane": "Forward", "tldr": "20261216-0848", "decision": "accept", "flow": "none", "findings_routed": "double-claim/timeout to leads; claim-commit-before-work gate", "resp": "plans/hq/lane_tldr/Forward/20261216-0848-resp.md", "at": "2026-12-16 09:24 EST"},
 {"id": "ctx-lane-20261216-0911-resp", "lane": "Context", "tldr": "20261216-0911", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Context/20261216-0911-resp.md", "at": "2026-12-16 09:20 EST"},
-{"id": "ctx-lane-20261216-0920-resp", "lane": "Context", "tldr": "20261216-0920", "decision": "blocked", "flow": "escalated Ravi-main", "findings_routed": "F1 [L:input]", "resp": "plans/hq/lane_tldr/Context/20261216-0920-resp.md", "at": "2026-12-16 09:29 EST"}
+{"id": "ctx-lane-20261216-0920-resp", "lane": "Context", "tldr": "20261216-0920", "decision": "blocked", "flow": "escalated Ravi-main", "findings_routed": "F1 [L:input]", "resp": "plans/hq/lane_tldr/Context/20261216-0920-resp.md", "at": "2026-12-16 09:29 EST"},
+{"id": "fwd-lane-20261216-0918-resp", "lane": "Forward", "tldr": "20261216-0918", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Forward/20261216-0918-resp.md", "at": "2026-12-16 09:54 EST"}
 ]
 }
