@@ -8,7 +8,9 @@ Exit 0 = queued, 1 = failed, 3 = claim lost (another owner holds the local claim
 29 = binary/non-UTF8 --files refused (pusher would silently skip it; row 46020),
 30 = status-done flip under another lane's live review claim (row 46194), 31 = duplicate front-matter keys (row 48079),
 33 = --files path missing locally AND on muse/sz-jobs (refused by name, never silently dropped;
-a path missing locally but present on the branch queues as a deletion). --test runs planted tests.
+a path missing locally but present on the branch queues as a deletion),
+34 = inbox alloc-pairing / duplicate-id refusal (batch_gate mirror, r-955/n-2035/n-2036).
+--test runs planted tests.
 Old direct-to-GitHub version: jobcommit_direct.DISABLED.py (do not use).
 
 
@@ -928,6 +930,7 @@ def test_delete_queue():
 # beat/context files keep the row requirement.
 ROWLESS_OK = (re.compile(r'^job_types/(?!.*job_instances/).+'),
               re.compile(r'^hq/inbox_ravi/r-\d+\.md$'),
+              re.compile(r'^hq/inbox_ravi/_alloc/r-\d+\.lock$'),  # alloc lock rides its note rowless (batch-gate pairing, n-2036)
               re.compile(r'^hq/lane_tldr/[A-Za-z0-9_./-]+\.(?:md|session\.log)$'),
               re.compile(r'^hq/FOCUS\.md$'),
               re.compile(r'^hq/HADI_SHARED\.jsonl$'),  # Hadi 00:21: every Hadi message shared with Noema, ledger rowless
@@ -984,6 +987,114 @@ def test_rowless():
     case('python under jobs/ refused', not rowless_ok(['jobs/tool.py']))
     case('noema inbox refused (hers, not ours)', not rowless_ok(['hq/inbox_noema/n-1.md']))
     case('path escaping plans/ refused', not rowless_ok(['../x.py']))
+    case('inbox note + alloc lock rowless', rowless_ok(
+        ['hq/inbox_ravi/r-900.md', 'hq/inbox_ravi/_alloc/r-900.lock']))
+    return ok
+
+
+# BATCH-GATE MIRROR (r-955/n-2035/n-2036): Noema's batch route refuses alloc
+# pairing + duplicate inbox id via core/jobs/batch_gate.validate against the
+# push-time tree; Ravi's route (this file -> gitq -> pusher) had neither, so
+# an r-note could queue without its _alloc lock or with an id already used
+# under another slug. Reuse the shared validate() (imported, not copied) at
+# enqueue time: existing tree = pusher remote_map (last landed head) plus
+# the local inbox listing (a twin created locally but not yet landed still
+# collides), minus the manifest itself (a note never twins/exempts itself;
+# only the remote map can exempt an already-landed note). Ids compare as
+# integers, case-insensitively, intra-manifest twins included -- all inside
+# validate(). Scope is pairing/dup/alloc only: resp/prefix rules stay with
+# Noema's route. Push-time recheck: pusher.plan_batch already refuses an
+# exact-path inbox overwrite against the commit-head map
+# (inbox_create_only_offender); a twin-slug/pairing recheck there is NOT in
+# this file and remains owed in pusher.py.
+_INBOX_GATE_RX = re.compile(r'^hq/inbox_(?:ravi|noema)/(?:_alloc/)?[nr]-\d+(?:-[^/]*)?\.(?:md|lock)$', re.I)
+
+def _batch_gate_module():
+    import importlib.util
+    p = os.path.join(os.path.dirname(os.path.dirname(os.path.realpath(__file__))),
+                     'core', 'jobs', 'batch_gate.py')
+    spec = importlib.util.spec_from_file_location('batch_gate', p)
+    mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+    return mod
+
+def inbox_batch_gate_errors(rels, existing=None, local_rels=None):
+    """[refusal] for plans/-relative rels in one commit set, [] when clean.
+    existing: PRE-prefixed remote paths (None = pusher remote_map);
+    local_rels: plans/-relative inbox paths on disk (None = scan L)."""
+    if not any(_INBOX_GATE_RX.match(r) for r in rels):
+        return []
+    bg = _batch_gate_module()
+    manifest = [PRE + r for r in rels]
+    if existing is None:
+        if _remote_map_cache[0] is None:
+            try: _remote_map_cache[0] = json.load(open(REMOTE_MAP))
+            except Exception: _remote_map_cache[0] = {}
+        existing = set(_remote_map_cache[0])
+    if local_rels is None:
+        local_rels = []
+        for lead in ('ravi', 'noema'):
+            for sub in ('', '_alloc/'):
+                d = os.path.join(L, 'hq', 'inbox_' + lead, sub)
+                try: names = os.listdir(d)
+                except OSError: continue
+                local_rels += [f'hq/inbox_{lead}/{sub}{n}' for n in names]
+    # Landed manifest paths stay in the pool (existing-note exemption +
+    # alloc-exists); local-only manifest paths leave it (no self-twin).
+    pool = set(existing) | ({PRE + r for r in local_rels} - set(manifest))
+    errs = [e for e in bg.validate(manifest, pool)
+            if 'alloc' in e or 'duplicate inbox id' in e]
+    # Idempotent re-commit of an already-landed note+lock pair: the lock
+    # being in the tree is this pair's own reservation, not another
+    # stream's; pusher no-ops identical bytes. A landed lock whose note
+    # is NOT landed still refuses (re-allocate; never split the pair).
+    landed_notes = {p for p in manifest if p in existing and bg.NOTE_RX.search(p)}
+    if landed_notes:
+        keep = []
+        for e in errs:
+            m = bg.ALLOC_RX.search(e)
+            paired_landed = m and any(
+                bg.NOTE_RX.search(q).group(2).lower() == m.group(2).lower()
+                and int(bg.NOTE_RX.search(q).group(4)) == int(m.group(4))
+                for q in landed_notes)
+            if not (paired_landed and 'already exists' in e):
+                keep.append(e)
+        errs = keep
+    return [e.replace(PRE, 'plans/') for e in errs]
+
+
+def test_inbox_batch_gate():
+    """Planted batch-gate mirror cases (explicit tree/local, no GitHub)."""
+    ok = True
+    def case(label, cond):
+        nonlocal ok
+        ok = ok and bool(cond); print(('PASS ' if cond else 'FAIL ') + 'inbox-batch-gate: ' + label)
+    note = 'hq/inbox_ravi/r-900.md'; lock = 'hq/inbox_ravi/_alloc/r-900.lock'
+    twin = PRE + 'hq/inbox_ravi/r-900-other.md'
+    case('paired new note+lock ok', inbox_batch_gate_errors([note, lock], set(), []) == [])
+    case('note without lock refused', inbox_batch_gate_errors([note], set(), []))
+    case('lock without note refused', inbox_batch_gate_errors([lock], set(), []))
+    case('dup id other slug in tree refused',
+         inbox_batch_gate_errors([note, lock], {twin}, []))
+    case('intra-manifest twins refused', inbox_batch_gate_errors(
+        [note, 'hq/inbox_ravi/r-900-x.md', lock], set(), []))
+    case('leading-zero twin refused', inbox_batch_gate_errors(
+        ['hq/inbox_ravi/r-0900.md', 'hq/inbox_ravi/_alloc/r-0900.lock'], {twin}, []))
+    case('uppercase twin refused', inbox_batch_gate_errors(
+        ['hq/inbox_ravi/R-900.md', 'hq/inbox_ravi/_alloc/R-900.lock'], {twin}, []))
+    case('other lead same num ok', inbox_batch_gate_errors(
+        [note, lock], {PRE + 'hq/inbox_noema/n-900-x.md'}, []) == [])
+    case('existing note alone exempt',
+         inbox_batch_gate_errors([note], {PRE + note}, []) == [])
+    case('landed lock + new note refused (split pair)',
+         inbox_batch_gate_errors([note, lock], {PRE + lock}, []))
+    case('landed pair re-commit ok',
+         inbox_batch_gate_errors([note, lock], {PRE + note, PRE + lock}, []) == [])
+    case('local unlanded twin refused',
+         inbox_batch_gate_errors([note, lock], set(), ['hq/inbox_ravi/r-900-x.md']))
+    case('non-inbox set untouched',
+         inbox_batch_gate_errors(['context/jobcommit.py'], set(), []) == [])
+    case('non-numeric note exempt',
+         inbox_batch_gate_errors(['hq/inbox_ravi/r-git-123.md'], set(), []) == [])
     return ok
 
 
@@ -1083,6 +1194,7 @@ def main(argv):
         ok = test_control_gate() and ok
         ok = test_delete_queue() and ok
         ok = test_rowless() and ok
+        ok = test_inbox_batch_gate() and ok
         ok = test_report_phantom() and ok
         print('jobcommit --test', 'PASS' if ok else 'FAIL')
         return 0 if ok else 1
@@ -1100,6 +1212,8 @@ def main(argv):
         return 0 if test_review_claim_flip_gate() else 1
     if argv == ['--test-rowless']:
         return 0 if test_rowless() else 1
+    if argv == ['--test-inbox-batch-gate']:
+        return 0 if test_inbox_batch_gate() else 1
     if argv == ['--test-delete-queue']:
         return 0 if test_delete_queue() else 1
     if argv == ['--test-report-phantom']:
@@ -1137,6 +1251,16 @@ def main(argv):
                       f'exists neither locally nor on {BR}; fix the path (or fetch the mirror if it '
                       'landed remotely since), then commit again')
             return 33
+    # BATCH-GATE MIRROR (exit 34): alloc pairing + duplicate inbox id,
+    # before any row mint/held-locally side effect. See inbox_batch_gate_errors.
+    if extra_present and job_only is not True:
+        _ibg = inbox_batch_gate_errors(
+            [os.path.relpath(p, os.path.realpath(L)) for p in extra_present])
+        if _ibg:
+            for _e in _ibg: print(f'jobcommit: REFUSED {job_id} - {_e}')
+            print('jobcommit: commit the note with its _alloc lock in the same '
+                  '--files set (new_note.py allocates both), or re-allocate a fresh id')
+            return 34
     hits = find_jobs(job_id)
     _rl_rels = [os.path.relpath(p, os.path.realpath(L)) for p in extra_present + extra_deletes]
     if not hits and job_only is not True and rowless_ok(_rl_rels):
@@ -1508,6 +1632,15 @@ def main(argv):
     if _ctl:
         for _e in _ctl: print(f'jobcommit: REFUSED {job_id} - control seal/schema: {_e}')
         print('jobcommit: seal only with receiver proof (valid seal: line / Job-Type trailers per plans/context/control/job_schemas.json), then commit again'); return 32
+    # BATCH-GATE MIRROR at enqueue (exit 34): whole commit set, so a note
+    # held in <row>.files without its lock also refuses here.
+    _ibg = inbox_batch_gate_errors(
+        [os.path.relpath(os.path.realpath(_f), os.path.realpath(L)) for _f in files])
+    if _ibg:
+        for _e in _ibg: print(f'jobcommit: REFUSED {job_id} - {_e}')
+        print('jobcommit: commit the note with its _alloc lock in the same '
+              '--files set (new_note.py allocates both), or re-allocate a fresh id')
+        return 34
     e = gitq.enqueue(job_id, f'{stage}/{status}: {what}', author, files, deletes=delete_rels)
     _del = f', {len(e["deletes"])} deletions' if e.get('deletes') else ''
     line = f'{datetime.datetime.now(ZoneInfo("America/New_York")):%Y-%m-%d %H:%M:%S} QUEUED {job_id} {stage}/{status}: {what} ({len(e["files"])} files{_del}, depth {gitq.depth()})'

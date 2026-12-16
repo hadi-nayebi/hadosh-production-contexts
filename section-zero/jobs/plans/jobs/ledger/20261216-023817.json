@@ -1,0 +1,18 @@
+[
+ {
+  "job_id": "TLDR-0231b",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py"
+  ],
+  "deletes": [],
+  "lines_added": 134,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "batch_gate mirror in jobcommit: alloc pairing + duplicate inbox id refused exit 34 (shared validate, remote_map+local pool), alloc lock rowless, 14 planted cases (r-955/n-2035/n-2036)",
+  "enqueued_at": 1797406638.37454
+ }
+]
