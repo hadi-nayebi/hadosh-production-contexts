@@ -1,0 +1,2 @@
+instance: PDF-SEG-IMAGE-U13S8-ravi-PROD
+result: BLOCKED lettering check cannot pass: transcript_sha minted 64-hex sha256 891091586b0b068682b802edec3de8a8dee53aabd6b800b49771fd1f278d3d3f but check compares git hash-object blob 488d3f029de7db0a78ede58e71da295b69a67f91; pages.json built at plans/job_instances/PDF-SEG-IMAGE-U13S8-ravi-PROD/pages.json (S8 P17, 2 balloons, axis_labels []), mint fix then reactivate

@@ -1,0 +1,18 @@
+session_id: prod-worker-20261216-1205-szprod
+12:05:23 step 1 RUN date; ls OPS-LANE-TLDR/lane_wake/jobs/jobcommit; mkdir lane/scratch
+12:05:23 step 1 EXIT 0 stamp 20261216-1205 paths present
+12:05:34 step 2 RUN ls plans/hq/lane_tldr/Production tail; git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 FETCH_HEAD
+12:05:36 step 2 EXIT 0 previous 1202 TLDR+resp present; FETCH_HEAD f765708d62ce
+12:05:48 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1205 --side ravi --run-kind production --claim
+12:06:08 step 3 EXIT 3 see scratch/prod1205-wake.txt
+12:06:22 step 4 RUN grep lifecycle/run_kind counts in plans/job_instances/*.md
+12:06:23 step 4 EXIT 0 counts printed
+12:06:28 step 5 RUN write TLDR 20261216-1205.md; run OPS-LANE-TLDR v11 deliverable checks
+12:06:28 DECIDE picked none exit 3 -> MINIMAL TLDR, no instance run
+12:06:29 step 5 EXIT 0 TLDR written, deliverable checks run (see stdout)
+12:06:32 step 6 RUN rerun OPS-LANE-TLDR v11 checks via yaml front-matter parse
+12:06:32 step 6 EXIT 1 checks rerun
+12:06:37 step 7 RUN rerun OPS-LANE-TLDR v11 checks, line-wise front-matter split
+12:06:37 step 7 EXIT 0 checks rerun
+12:06:45 step 8 RUN sed session/stamps in TLDR; rerun deliverable1 check; python3 plans/context/jobcommit.py TLDR-P1205 "Production 1205 picked none exit 3" --files plans/hq/lane_tldr/Production/20261216-1205.md plans/hq/lane_tldr/Production/20261216-1205.session.log --author ravi
+12:06:52 step 8 EXIT 0 jobcommit done (queued vs landed as printed)

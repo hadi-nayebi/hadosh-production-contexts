@@ -1,0 +1,39 @@
+session_id: sz-testb-20261216-120455-worker
+12:05:13 step 1 RUN git fetch muse/sz-jobs; cat plans/job_types/ops/OPS-LANE-TLDR.md; cat plans/hq/lane_tldr/TestB/20261216-1201.md
+12:05:15 step 1 EXIT 0 fetched fresh git, read OPS-LANE-TLDR and prev TLDR
+12:05:26 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1204 --side ravi --claim
+12:05:46 step 2 EXIT 0 lane_wake claim output in scratch/testb-1204-wake.txt
+12:05:50 step 3 RUN cat instance + history files + type file
+12:05:51 step 3 EXIT 0 read instance and history files
+12:06:00 step 4 RUN cat draft.json provenance passed pages.json; sha256 sources; git hash-object transcript
+12:06:00 step 4 EXIT 0 draft/provenance read; transcript sha256 matches mint pin but git hash-object differs (history defect present)
+12:06:01 DECIDE build pages honestly then seal BLOCKED if lettering check fails on impossible transcript_sha pin, per history S4/S7; never hand-edit instance
+12:06:06 step 5 RUN cat passed submit note; ls target dirs
+12:06:06 step 5 EXIT 0 submit note shape read
+12:06:12 step 6 RUN python3 build pages.json + submit note from draft/provenance
+12:06:12 step 6 EXIT 0 pages.json and submit note written
+12:06:18 step 7 RUN deliverable checks from instance front matter (4 checks)
+12:06:26 step 7 EXIT 0 checks run, exits printed above
+12:06:29 step 8 RUN python3 plans/core/jobs/jobs.py --help
+12:06:29 step 8 EXIT 0 jobs.py help read
+12:06:31 step 9 RUN python3 plans/core/jobs/jobs.py seal --help
+12:06:31 step 9 EXIT 0 seal help read
+12:06:35 step 10 RUN grep seal/block in 1201 session log and U13S4 instance
+12:06:35 step 10 EXIT 0 prior BLOCKED seal pattern read
+12:06:39 step 11 RUN python3 plans/core/jobs/jobs.py state --help
+12:06:39 step 11 EXIT 0 state help read
+12:06:44 step 12 RUN jobs.py state PDF-SEG-IMAGE-U13S5-ravi-PROD BLOCKED --note transcript_sha defect; date
+12:06:45 step 12 EXIT 0 instance BLOCKED
+12:06:45 BLOCKED step 3 lettering deliverable check exit 1 on impossible transcript_sha pin [L:mint]
+12:07:00 step 13 RUN write TLDR file plans/hq/lane_tldr/TestB/20261216-1204.md
+12:07:00 step 13 EXIT 0 TLDR written
+12:07:04 step 14 RUN OPS-LANE-TLDR v11 deliverable checks (2) with report_file/lane fills
+12:07:04 step 14 EXIT 0 TLDR checks run, exits printed above
+12:07:10 step 15 RUN OPS-LANE-TLDR checks retry with line-delimited front matter parse (step14 parse split on --- inside check)
+12:07:10 step 15 EXIT 0 TLDR checks run, exits printed above
+12:07:13 step 16 RUN update TLDR session count to RUN 18 (steps 16-18 planned) and recount log tokens
+12:07:13 step 16 EXIT 0 session count updated
+12:07:19 step 17 RUN jobcommit TLDR-B1204 with instance/pages/submit/TLDR/session log
+12:07:21 step 17 EXIT 0 jobcommit queued TLDR-B1204
+12:07:30 step 18 RUN cat TLDR and session log for final report
+12:07:30 step 18 EXIT 0 TLDR verified for delivery

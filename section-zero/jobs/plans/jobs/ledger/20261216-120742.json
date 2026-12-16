@@ -1,0 +1,75 @@
+[
+ {
+  "job_id": "TLDR-P1205",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1205.md",
+   "hq/lane_tldr/Production/20261216-1205.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1205 picked none exit 3",
+  "enqueued_at": 1797440812.746317
+ },
+ {
+  "job_id": "TLDR-B1204",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-IMAGE-U13S5-ravi-PROD-submit.md",
+   "hq/lane_tldr/TestB/20261216-1204.md",
+   "hq/lane_tldr/TestB/20261216-1204.session.log",
+   "job_instances/PDF-SEG-IMAGE-U13S5-ravi-PROD/pages.json"
+  ],
+  "deletes": [],
+  "lines_added": 119,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1204 PDF-SEG-IMAGE-U13S5-ravi-PROD BLOCKED transcript_sha mint pin; pages P11-P12 placed, checks 5/6",
+  "enqueued_at": 1797440841.0615144
+ },
+ {
+  "job_id": "TLDR-1205",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-IMAGE-U13S8-ravi-PROD-submit.md",
+   "hq/lane_tldr/Context/20261216-1205.md",
+   "hq/lane_tldr/Context/20261216-1205.session.log",
+   "job_instances/PDF-SEG-IMAGE-U13S8-ravi-PROD/pages.json"
+  ],
+  "deletes": [],
+  "lines_added": 116,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 1205 PDF-SEG-IMAGE-U13S8 BLOCKED transcript_sha mint mismatch",
+  "enqueued_at": 1797440853.9334214
+ },
+ {
+  "job_id": "SWEEP-1207",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1202-resp.md",
+   "hq/team_ravi/context-20261216-1205__context__1205.md",
+   "hq/team_ravi/production-20261216-1205__production__1205.md",
+   "hq/team_ravi/testb-20261216-1205__testb__1205.md"
+  ],
+  "deletes": [],
+  "lines_added": 49,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 19 drifted text files"
+ }
+]

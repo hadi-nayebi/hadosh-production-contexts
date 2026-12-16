@@ -1,0 +1,58 @@
+session_id: ctx-worker-20261216-1205-a1
+12:05:23 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+12:05:23 step 1 EXIT 0 - A checker refusal is fixed once only if the fault is in the run itself; a fault in the type or the mint is a finding, never patched.
+12:05:28 step 2 RUN ls -t plans/hq/lane_tldr/Context/*.md | head -20
+12:05:28 step 2 EXIT 0 plans/hq/lane_tldr/Context/20261216-1130-resp.md
+12:05:31 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log --oneline -3 FETCH_HEAD
+12:05:33 step 3 EXIT 0 292f04913 Execute 1200 resp accept idle; 1152 resp
+12:05:37 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1205 --side ravi --claim 2>&1 | tee ~/workspace/scratch/ctx1205-wake.txt; echo EXIT:${PIPESTATUS[0]}
+12:06:01 step 4 EXIT 2 /bin/sh: 1: Bad substitution
+12:06:06 step 5 RUN cat plans/job_instances/PDF-SEG-IMAGE-U13S8-ravi-PROD.md
+12:06:06 step 5 EXIT 0 Checker refusal fix once, second FAILED cause. Kill at 20 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R d
+12:06:11 step 6 RUN head -c 2000 plans/job_instances/PDF-SEG-IMAGE-U13S6-ravi-PROD.md; echo ---; head -c 2000 plans/job_instances/PDF-SEG-IMAGE-U13S3-ravi-PROD.md; echo ---; cat plans/hq/lane_tldr/TestB/20261216-1146.md; echo ---; cat plans/hq/lane_tldr/TestB/20261216-1152-resp.md; echo ---; cat plans/hq/lane_tldr/TestB/20261216-1152.md; echo ---; cat plans/job_types/_later/PDF-SEG-IMAGE.md
+12:06:11 step 6 EXIT 0   mechanical gate.
+12:06:15 step 7 RUN git hash-object plans/context/units/unit-13/TRANSCRIPT_LOCKED.md; sha256sum plans/context/units/unit-13/TRANSCRIPT_LOCKED.md; grep -m1 transcript_sha plans/job_instances/PDF-SEG-IMAGE-U13S3-ravi-PROD.md; grep -m1 transcript_sha plans/job_instances/PDF-SEG-IMAGE-U13S8-ravi-PROD.md; cat plans/job_instances/PDF-SEG-DRAFT-U13S8-ravi-PROD/draft.json; cat plans/job_instances/PDF-PANEL-IMAGE-U13S8P17-noema-PROD/P17.provenance.txt
+12:06:15 step 7 EXIT 0 image_sha: 695c0d0450ea4d8e58ce265223377bd0ee88c93fc9b9a484b304fb5f73064dcb
+12:06:19 step 8 RUN grep -E '^(lifecycle|claimed_by):' plans/job_instances/PDF-SEG-IMAGE-U13S7-ravi-PROD.md; ls plans/job_instances/PDF-SEG-IMAGE-U13S7-ravi-PROD/ 2>&1; grep -A3 '^history:' plans/job_instances/PDF-SEG-IMAGE-U13S7-ravi-PROD.md | tail -5; python3 plans/core/jobs/jobs.py --help 2>&1 | head -60
+12:06:19 step 8 EXIT 0   -h, --help            show this help message and exit
+12:06:21 step 9 RUN cat plans/job_instances/PDF-SEG-IMAGE-U13S7-ravi-PROD/pages.json; echo ---; python3 plans/core/jobs/jobs.py seal --help; echo ---; python3 plans/core/jobs/jobs.py check --help
+12:06:22 step 9 EXIT 0   --after-dir AFTER_DIR
+12:06:25 step 10 RUN grep -rn 'BLOCKED' plans/core/jobs/jobs.py | head -40
+12:06:25 step 10 EXIT 0 1172:        if a.new in ("BLOCKED", "HELD") and a.note: fm["held_on"] = a.note
+12:06:33 DECIDE build pages.json then seal BLOCKED: lettering check compares git hash-object (40-hex 488d3f02) to minted transcript_sha (64-hex sha256 89109158), cannot pass, never hand-edit instance/type
+12:06:36 step 11 RUN python3 - <<'PY'
+import yaml, subprocess
+t=open('plans/job_instances/PDF-SEG-IMAGE-U13S8-ravi-PROD.md').read()
+fm=yaml.safe_load(t.split('---',2)[1])
+for d in fm['deliverables']:
+    r=subprocess.run(d['check'],shell=True,capture_output=True,text=True)
+    print(d['kind'],r.returncode,(r.stdout+r.stderr).strip()[:200])
+PY
+12:06:44 step 11 EXIT 0 hq_note 0 note: PASS
+12:06:47 step 12 RUN python3 plans/core/jobs/jobs.py state --help
+12:06:47 step 12 EXIT 0   --note NOTE
+12:06:50 step 13 RUN python3 plans/core/jobs/jobs.py state PDF-SEG-IMAGE-U13S8-ravi-PROD BLOCKED --note 'lettering check cannot pass: transcript_sha minted 64-hex sha256 891091586b0b068682b802edec3de8a8dee53aabd6b800b49771fd1f278d3d3f but check compares git hash-object 488d3f029de7db0a78ede58e71da295b69a67f91; mint fix then reactivate' && grep -E '^(lifecycle|claimed_by|held_on):' plans/job_instances/PDF-SEG-IMAGE-U13S8-ravi-PROD.md
+12:06:50 step 13 EXIT 0 claimed_by: Context-1205
+12:06:59 BLOCKED step 3 lettering check transcript_sha mint mismatch, sealed BLOCKED
+12:07:13 step 14 RUN python3 - <<'PY'
+import yaml, subprocess
+t=open('plans/job_types/ops/OPS-LANE-TLDR.md').read()
+fm=yaml.safe_load(t.split('---',2)[1])
+for d in fm['deliverables']:
+    c=d['check'].replace('<report_file>','plans/hq/lane_tldr/Context/20261216-1205.md').replace('<lane>','Context')
+    r=subprocess.run(c,shell=True,capture_output=True,text=True)
+    print(d['kind'],r.returncode,(r.stdout+r.stderr).strip()[:200])
+PY
+12:07:13 step 14 EXIT 1                                          ^
+12:07:20 step 15 RUN python3 - <<'PY'
+import yaml, subprocess, re
+t=open('plans/job_types/ops/OPS-LANE-TLDR.md').read()
+fm=yaml.safe_load(re.split(r'^---$',t,flags=re.M)[1])
+for d in fm['deliverables']:
+    c=d['check'].replace('<report_file>','plans/hq/lane_tldr/Context/20261216-1205.md').replace('<lane>','Context')
+    r=subprocess.run(c,shell=True,capture_output=True,text=True)
+    print(d['kind'],r.returncode,(r.stdout+r.stderr).strip()[:200])
+PY
+12:07:20 step 15 EXIT 0 instance 0
+12:07:31 step 16 RUN python3 plans/context/jobcommit.py TLDR-1205 'Context 1205 PDF-SEG-IMAGE-U13S8 BLOCKED transcript_sha mint mismatch' --files plans/job_instances/PDF-SEG-IMAGE-U13S8-ravi-PROD.md plans/job_instances/PDF-SEG-IMAGE-U13S8-ravi-PROD/pages.json plans/hq/inbox_ravi/PDF-SEG-IMAGE-U13S8-ravi-PROD-submit.md plans/hq/lane_tldr/Context/20261216-1205.md plans/hq/lane_tldr/Context/20261216-1205.session.log --author ravi
+12:07:33 step 16 EXIT 0 2026-12-16 12:07:33 QUEUED TLDR-1205 report/done: Context 1205 PDF-SEG-IMAGE-U13S8 BLOCKED transcript_sha mint mismatch (6 files, depth 9)

@@ -1,0 +1,61 @@
+{
+  "segment": "S5",
+  "panel_ids": [
+    "P11",
+    "P12"
+  ],
+  "panel_count": 2,
+  "panel_images": [
+    {
+      "panel_id": "P11",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U13S5P11-noema-PROD/P11.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U13S5P11-noema-PROD/P11.provenance.txt",
+      "prompt_sha": "f523113101cf7d4fd95227a12a6db9c97777607742a558f39ec6f508dc7751f7",
+      "image_sha": "e1d65273fcee2d564b2cbe7749dc1ac7ec7d9b18c069a31b418fbf3e4a98e7a8"
+    },
+    {
+      "panel_id": "P12",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U13S5P12-noema-PROD/P12.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U13S5P12-noema-PROD/P12.provenance.txt",
+      "prompt_sha": "d020ded57e5f346d6ef2c53a3fadd07bd144e2ba14e110f3322316a9aaadf5ff",
+      "image_sha": "e9d8593ab63eb03f83e5c15b21e8ab5ef4470bebd7730218a6f8bf5e3e34e588"
+    }
+  ],
+  "silent_panel_ids": [],
+  "pages": [
+    {
+      "panel_ids": [
+        "P11",
+        "P12"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P11",
+          "lettering": "Pick one, and the sentence **grows** by a word."
+        },
+        {
+          "panel_id": "P11",
+          "lettering": "Then every word looks back again, borrows again, and the next guess points somewhere **new**."
+        },
+        {
+          "panel_id": "P12",
+          "lettering": "Word by word, that's how a model **writes**."
+        },
+        {
+          "panel_id": "P12",
+          "lettering": "Every answer you've read from a chatbot was **built** this way."
+        }
+      ],
+      "axis_labels": [
+        {
+          "panel_id": "P11",
+          "labels": []
+        },
+        {
+          "panel_id": "P12",
+          "labels": []
+        }
+      ]
+    }
+  ]
+}

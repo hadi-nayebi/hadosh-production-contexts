@@ -1,0 +1,40 @@
+{
+  "segment": "S8",
+  "panel_ids": [
+    "P17"
+  ],
+  "panel_count": 1,
+  "panel_images": [
+    {
+      "panel_id": "P17",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U13S8P17-noema-PROD/P17.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U13S8P17-noema-PROD/P17.provenance.txt",
+      "prompt_sha": "06d2a81e1a3491e584e8436280ade553b546ec42e507fbb17adc9ef81d96e4ee",
+      "image_sha": "695c0d0450ea4d8e58ce265223377bd0ee88c93fc9b9a484b304fb5f73064dcb"
+    }
+  ],
+  "silent_panel_ids": [],
+  "pages": [
+    {
+      "panel_ids": [
+        "P17"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P17",
+          "lettering": "So **guessing**, again and again, set every knob."
+        },
+        {
+          "panel_id": "P17",
+          "lettering": "Everything the model knows, it **learned** from what people wrote."
+        }
+      ],
+      "axis_labels": [
+        {
+          "panel_id": "P17",
+          "labels": []
+        }
+      ]
+    }
+  ]
+}
