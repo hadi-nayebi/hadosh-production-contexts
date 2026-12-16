@@ -8,6 +8,7 @@ The type binds the draft's shape: balloons verbatim, purpose copied from the pac
 - Axis labels are evidence, not decoration: label only when the transcript names the quantities; an unlabelled axis pair still reads as a graph. [v12-v14 axis trigger rounds]
 - Glow/highlight marks the one element the narration is about in that panel; two glows means the panel has two subjects. [run r4 P2 glow pair]
 - Prompt wording names one full-frame scene: say 'single full-frame generated image, one continuous scene, no sub-panels, no collage'. Never 'comic collage panel' — generators take it literally and split the frame. [U8S3P4: 4/4 verbatim generations split, Context 0647+0650, tldr0652]
+- floor: never put speech, dialogue, language-cluster or comic wording in a panel prompt that bans balloons; generators drew balloons from it on 2 of 2 verbatim generations (empty balloons, then pseudo-text) and the seal blocked. Name what is shown, not that someone speaks; balloons are a later lettering layer. bad: plans/job_instances/PDF-PANEL-IMAGE-U9S2P6-ravi-PROD/P6.png (Context 0653, L3×I3=9, lesson DEV-1407)
 - Prompt file is composition only: subject, arrangement, style anchors from standards. Words belong in balloons, never in the image. [v11 no-text round]
 
 ## Per-video grammar (Section Zero only; does not carry to the next film)

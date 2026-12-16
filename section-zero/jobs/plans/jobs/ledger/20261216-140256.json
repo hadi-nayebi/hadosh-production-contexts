@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "MAIN-1330a",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER.md",
+   "hq/TIME_LEDGER_HISTORY.jsonl",
+   "hq/time_of_day.py"
+  ],
+  "deletes": [],
+  "lines_added": 50,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "time_of_day paging fix + catalog denominator 101 counted + 1 unlisted draft TLDR-NOEMA",
+  "enqueued_at": 1797445829.2403963
+ },
+ {
+  "job_id": "MAIN-1402d",
+  "author": "ravi",
+  "files": [
+   "plan/DEVIATION_TOP10.md"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "deviation top10 marked proposal, not agreed",
+  "enqueued_at": 1797447737.2017298
+ },
+ {
+  "job_id": "DEV-1407a",
+  "author": "ravi",
+  "files": [
+   "job_types/_skills/PDF-SEG-DRAFT.skill.md",
+   "plan/LESSONS_OWNERS.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 55,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C165 lesson landed as floor: line in PDF-SEG-DRAFT skill + 47 repeated lessons with owners",
+  "enqueued_at": 1797447752.0381525
+ }
+]

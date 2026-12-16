@@ -1,5 +1,7 @@
 # Deviation top 10 — round 1 (Hadi 2026-12-16 13:54: "this deviation must get to zero as soon as possible. We go 10 at a time, fix them, discuss them")
 
+**Status: RAVI PROPOSAL, NOT AGREED** (Hadi 14:00 asked; Noema has not ranked yet — her list asked in r-1101). Only fixes Noema already asked for (n-2208/n-2209: FRESH-CHECK page contract, jobcommit rule-13 mirror + false DONE note, pusher queued-never-landed alarm) land now; the items below are drafts until merged with her list.
+
 Source: plan/glossary.json (409 concepts: 158 implemented, 209 partial, 17 described-only, 25 idea). Ranked by: how many later layers rest on it being wrong (drift multiplies upward) × how directly Hadi asked for it. Every 5 hours the list is re-ranked and the next 10 are taken. Each item: owner, done-when (checkable in git), Noema's view.
 
 | # | Concept | Why it ranks here | Done when |

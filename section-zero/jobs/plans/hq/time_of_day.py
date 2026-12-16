@@ -57,6 +57,12 @@ def sql(page, seq):
     for a, b in (("'g'), 400) AS trigger_text", "'g'), 120) AS trigger_text"), ("), 400) AS reply_text", "), 120) AS reply_text"),
                  ("'g'), 500) AS trigger_body", "'g'), 120) AS trigger_body")):
         q = q.replace(a, b)
+    # MANIFESTO-1400: untruncated text_content made the page query hit the
+    # db tool's 3s statement timeout (900 items since 08:00, huge handoff
+    # rows) even with a seq floor, so pages froze again. Truncate in the
+    # CTE: classification only ever reads the first 120 chars.
+    assert "text_content AS t" in q, "time_turns.sql text column changed"
+    q = q.replace("text_content AS t", "left(text_content,3000) AS t")
     q = q.replace("LIMIT 200", "LIMIT 100")
     return q.replace("WHERE tu.turn_no BETWEEN 0 AND 100000", f"WHERE tu.turn_no BETWEEN {page*100} AND {page*100+99}")
 
@@ -141,7 +147,8 @@ if __name__ == "__main__":
                 assert e.code == 2, e.code
             q = sql(0, 28848)
             assert "120) AS trigger_text" in q and "120) AS reply_text" in q and "400) AS" not in q, q[-400:]
-        print("time_of_day selftest 4/4 PASS (stale refused with refresh steps, status, sql truncation)")
+            assert "left(text_content,3000) AS t" in q and ", text_content AS t" not in q, q[:400]
+        print("time_of_day selftest 5/5 PASS (stale refused with refresh steps, status, sql truncation, text truncated in CTE)")
     elif len(sys.argv) > 1 and sys.argv[1] == "pages-status":
         for pg, n, when in pages_status(sorted(glob.glob(os.path.join(G, "day_p*.json")))):
             print(f"{os.path.basename(pg)}: {n} rows, newest turn {when} EST")
