@@ -1,0 +1,15 @@
+session_id: exec0834-a311b5b2054f
+RUN sync head df5a46703fe6fdc96d921574d4c4afa48a579a8b fetch 39 exit 0; syncset 5/5 present
+RUN read OPS-LANE-TLDR v11 (body v10, follow fresh) OPS-LANE-RESPOND v9 lanes.noema Execute=builder exit 0
+RUN read prev Execute 0810 TLDR+resp present exit 0
+DECIDE pick via lane_wake --side noema claim
+RUN lane_wake Execute-0834 --side noema --claim exit 0 claimed PDF-PANEL-IMAGE-U9S5P12-noema-PROD 08:42 kill 08:52
+RUN read instance/brief/prompt/history files exit 0; source shas 4/4 match; draft DONE
+DECIDE generate attempt 1 prompt verbatim 1920x1080, no re-prompt
+RUN media.image_gen exit 0 seed 587a5523-7ea7-43a4-bb7b-125170c27a41; viewed: calculator centre blank card through, arrows wobbly to aligned, cords paired blank cards, warm foreground cluster, no text/collage
+RUN convert webp to P12.png + provenance + submit note exit 0 image_sha a72425922573 prompt_sha 99f4f5bbb5d7
+RUN instance deliverable checks 3/3 exit 0
+RUN jobs.py seal exit 0 SUBMITTED 08:49 own 7.0
+RUN OPS-LANE-TLDR v11 deliverable checks 2/2 exit 0
+BLOCKED push guard remote instance sha moved Forward-0830 SUBMITTED first; abort overwrite, TLDR+log only
+RUN commit TLDR-0834 TLDR+session log only, readback byte-identical
