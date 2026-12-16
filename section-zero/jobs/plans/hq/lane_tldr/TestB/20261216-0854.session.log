@@ -1,0 +1,42 @@
+session_id: sz-testb-20261216-0854-worker
+08:54:32 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+08:54:34 step 1 EXIT 0 no output
+08:54:54 DECIDE previous TLDR 0848 has no resp yet, only one wake, proceed to claim per OPS-LANE-TLDR v11
+08:54:54 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0854 --side ravi --claim
+08:55:04 step 2 EXIT 0 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+08:55:16 step 3 RUN cat plans/hq/lane_tldr/Production/20261216-0844.md plans/job_types/_later/PDF-ASSEMBLE.md
+08:55:16 step 3 EXIT 0 [LANE TLDR · STANDARD] Production 0844
+08:55:26 step 4 RUN cat plans/job_instances/PDF-ASSEMBLE-U12-ravi-R1.md
+08:55:26 step 4 EXIT 0 ---
+08:55:37 step 5 RUN python3 plans/context/pdfscore.py 12
+08:55:37 step 5 EXIT 0 {
+08:55:57 step 6 RUN inspect segments/pages json structure
+08:55:57 step 6 EXIT 0 S1-S7 P1-P16 lettering+image_file per panel
+08:55:57 step 7 RUN python3 plans/core/jobs/pdf_checks.py --help
+08:55:57 step 7 EXIT 0 usage: pdf_checks.py [-h]
+08:57:37 DECIDE source shas all match pinned, panels P1-P16 images present, pdfscore 12 score 66.0 (objective said null, copy verbatim current), assemble 2x2 panels_per_page=4
+08:57:37 step 8 RUN python3 /home/hatch/workspace/scratch/assemble_u12_0854.py
+08:57:40 step 8 EXIT 0 pdf 941089 sha 30c767fc778bbb7b2a51eb43d44d38de367c4fe5b2ace41176ca436c642f00e4 pages 5 score 66.0 held≤79
+08:57:50 step 9 RUN python3 -c import subprocess,sys; files=["plans/job_instances/PDF-SEG-IMAGE-U12S1-ravi-PROD/pages.json","plans/job_instances/PDF-SEG-IMAGE-U12S2-ravi-PROD/pages.json","plans/job_instances/PDF-SEG-IMAGE-U12S3-ravi-PROD/pages.json","plans/job_instances/PDF-SEG-IMAGE-U12S4-ravi-PROD/pages.json","plans/job_instances/PDF-SEG-IMAGE-U12S5-ravi-PROD/pages.json","plans/job_instances/PDF-SEG-IMAGE-U12S6-ravi-PROD/pages.json","plans/job_instances/PDF-SEG-IMAGE-U12S7-ravi-PROD/pages.json"]; sys.exit(subprocess.call([sys.executable,"plans/core/jobs/pdf_checks.py","panel-map","plans/job_instances/PDF-ASSEMBLE-U12-ravi-R1/panel_map.json","--segments","plans/job_instances/PDF-SEGMENT-U12-ravi-PROD/segments.json","--pages",",".join(files),"--pdf","plans/job_instances/PDF-ASSEMBLE-U12-ravi-R1/unit-12.pdf","--map-name","panel_map.json","--record","plans/job_instances/PDF-ASSEMBLE-U12-ravi-R1/record.txt","--emit"]))
+08:57:50 step 9 EXIT 0 PASS
+08:58:03 step 10 RUN pdftoppm -png -r 60 -f 1 -l 2 plans/job_instances/PDF-ASSEMBLE-U12-ravi-R1/unit-12.pdf /home/hatch/workspace/scratch/u12-0854
+08:58:05 step 10 EXIT 0 no output
+08:58:42 step 11 RUN python3 plans/core/jobs/pdf_checks.py assembled plans/job_instances/PDF-ASSEMBLE-U12-ravi-R1/unit-12.pdf --pages 5 --require-page1 score,changes,gaps
+08:58:42 step 11 EXIT 0 PASS
+08:58:42 step 12 RUN python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-ASSEMBLE-U12-ravi-R1/record.txt pdf_sha plans/job_instances/PDF-ASSEMBLE-U12-ravi-R1/unit-12.pdf
+08:58:42 step 12 EXIT 3 REFUSED duplicate key: unit
+08:58:42 step 14 RUN python3 plans/core/jobs/pdf_checks.py scene-lines plans/job_instances/PDF-ASSEMBLE-U12-ravi-R1/unit-12.pdf --expect-ids-from plans/job_instances/PDF-SEGMENT-U12-ravi-PROD/segments.json
+08:58:42 step 14 EXIT 0 PASS
+08:58:43 step 16 RUN python3 plans/core/jobs/container_checks.py note plans/hq/inbox_ravi/PDF-ASSEMBLE-U12-ravi-R1-submit.md --instance PDF-ASSEMBLE-U12-ravi-R1 --keys result
+08:58:43 step 16 EXIT 0 note: PASS
+08:58:56 UNCLEAR step 12 record-sha duplicate key unit from score_source JSON, removing own unit line
+08:58:57 step 17 RUN python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-ASSEMBLE-U12-ravi-R1/record.txt pdf_sha plans/job_instances/PDF-ASSEMBLE-U12-ravi-R1/unit-12.pdf
+08:58:57 step 17 EXIT 0 OK pdf_sha full sha matches 30c767fc778b
+08:59:22 step 18 RUN all 6 instance deliverable checks extracted from front matter
+08:59:22 step 18 EXIT 0 6/6 PASS
+08:59:41 step 19 RUN python3 plans/core/jobs/jobs.py seal PDF-ASSEMBLE-U12-ravi-R1 --output plans/job_instances/PDF-ASSEMBLE-U12-ravi-R1/unit-12.pdf
+08:59:41 step 19 EXIT 0 PDF-ASSEMBLE-U12-ravi-R1 ASSEMBLE round 1 test on Unit 12: every segment SEG-IMAGE DONE in files (S1-S7), segments.json DONE, pdfscore 12 runnable null score; s
+09:01:12 step 20 RUN OPS-LANE-TLDR deliverable checks via jobs.py check / extracted
+09:01:29 step 20 EXIT 0 OPS-LANE-TLDR 2/2 exit 0
+09:01:29 step 21 RUN python3 plans/context/jobcommit.py TLDR-B0854 PDF-ASSEMBLE-U12-ravi-R1 assembled unit-12.pdf TestB 0854 --files plans/job_instances/PDF-ASSEMBLE-U12-ravi-R1.md plans/job_instances/PDF-ASSEMBLE-U12-ravi-R1/unit-12.pdf plans/job_instances/PDF-ASSEMBLE-U12-ravi-R1/record.txt plans/job_instances/PDF-ASSEMBLE-U12-ravi-R1/panel_map.json plans/hq/inbox_ravi/PDF-ASSEMBLE-U12-ravi-R1-submit.md plans/hq/lane_tldr/TestB/20261216-0854.md plans/hq/lane_tldr/TestB/20261216-0854.session.log --author ravi
+09:01:31 step 21 EXIT 0 2026-12-16 09:01:31 QUEUED TLDR-B0854 report/done: PDF-ASSEMBLE-U12-ravi-R1 assembled unit-12.pdf TestB 0854 (8 files, depth 2)

@@ -1,0 +1,33 @@
+session_id: 5ba30ff5-a2e4-4454-a0bd-74ca00f32fb8
+08:57:01 step 1 RUN muse.skill_search bounded agent jobs lane worker TLDR
+08:57:10 step 1 EXIT 0 bounded_agent_jobs matched
+08:57:10 step 2 RUN read bounded_agent_jobs SKILL.md + OPS-LANE-TLDR.md + ls lane_tldr/Context + env session + date
+08:57:24 step 2 EXIT 0 OPS-LANE-TLDR v11; previous wake 0847 paired; session id from JARVIS_SESSION_ID
+08:57:24 DECIDE wake stamp 0856 from scheduled_for 08:56:12; worker Context-0856
+08:57:51 step 3 RUN read plans/AGENTS.md plans/job_types/AGENTS.md + previous TLDR 0847 + resp
+08:58:16 step 3 EXIT 0 house rules read; previous 0847 TLDR+resp paired accept
+08:58:16 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse FETCH_HEAD
+08:58:17 step 4 EXIT 0 fresh head fetched
+08:58:27 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0856 --side ravi --claim
+08:58:34 step 5 EXIT 3 lane_wake output in scratch/ctx0856-lane_wake.txt
+08:58:49 step 6 RUN grep -l '^picked: none' plans/hq/lane_tldr/Context/20261216-*.md | tail -3
+08:58:49 step 6 EXIT 0 picked-none examples listed
+08:59:28 step 7 RUN read plans/hq/lane_tldr/Context/20261216-0830.md picked-none example
+08:59:28 step 7 EXIT 0 shape mirrored: checks 1/1, stamps none/none, queued TLDR id
+08:59:28 DECIDE exit 3 = picked none MINIMAL and stop per cron body Part A step 1; review candidate routed to agent in actions
+08:59:28 step 8 RUN write plans/hq/lane_tldr/Context/20261216-0856.md TLDR
+08:59:28 step 8 EXIT 0 TLDR written
+08:59:42 step 9 RUN OPS-LANE-TLDR v11 deliverable-1 check extracted from type front matter, report_file=plans/hq/lane_tldr/Context/20261216-0856.md
+08:59:42 step 9 EXIT 1 deliverable-1 TLDR check
+08:59:56 step 10 RUN diagnose deliverables line parse in OPS-LANE-TLDR front matter
+08:59:56 step 10 EXIT 0 deliverables line located
+09:00:21 step 11 RUN OPS-LANE-TLDR v11 deliverable-1 check via line parse, report_file=plans/hq/lane_tldr/Context/20261216-0856.md
+09:00:21 step 11 EXIT 0 deliverable-1 TLDR check
+09:00:59 step 12 RUN update TLDR session counts RUN 14 DECIDE 2 and own/wall stamps
+09:00:59 step 12 EXIT 0 TLDR counts updated
+09:01:10 step 13 RUN OPS-LANE-TLDR v11 deliverable-1 check final TLDR
+09:01:10 step 13 EXIT 0 final TLDR check
+09:01:51 step 14 RUN tail previous session logs for jobcommit EXIT-line convention
+09:01:51 step 14 EXIT 0 final EXIT appended after jobcommit, syncs with tree
+09:01:51 step 15 RUN sed session RUN 14 to 15 in TLDR; python3 plans/context/jobcommit.py TLDR-0856 "Context 0856 picked none exit 3" --files plans/hq/lane_tldr/Context/20261216-0856.md plans/hq/lane_tldr/Context/20261216-0856.session.log --author ravi
+09:01:51 step 15 EXIT 0 jobcommit TLDR-0856 queued
