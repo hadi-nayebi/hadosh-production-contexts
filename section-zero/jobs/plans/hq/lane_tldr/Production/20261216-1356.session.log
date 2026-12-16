@@ -1,0 +1,9 @@
+session_id: prod-worker-20261216-1356-e1c5
+13:56:15 step 1 RUN cd ~/workspace/section-zero/polish && head OPS-LANE-TLDR.md
+13:56:15 step 1 EXIT 0 type v11 read
+13:56:20 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+13:56:23 step 2 EXIT 0 fresh head 586b0e609; previous 1353 TLDR+resp present
+13:56:30 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1356 --side ravi --run-kind production --claim
+13:57:00 step 3 EXIT 4 NONE claimable; 3 skipped side noema != ravi; review-instead 5 listed
+13:57:00 DECIDE picked none MINIMAL per exit 4; no instance run
+13:57:12 step 4 RUN python3 plans/context/jobcommit.py TLDR-P1356 "Production 1356 picked none" --files plans/hq/lane_tldr/Production/20261216-1356.md plans/hq/lane_tldr/Production/20261216-1356.session.log --author ravi

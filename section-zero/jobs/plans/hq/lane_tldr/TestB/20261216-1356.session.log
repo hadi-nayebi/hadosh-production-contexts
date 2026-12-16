@@ -1,0 +1,13 @@
+session_id: sz-testb-20261216-1356-w1
+13:56:17 step 1 RUN date; ls TestB tail; head OPS-LANE-TLDR.md; cat 1352+1350 TLDRs
+13:56:17 step 1 EXIT 0 stamp 1356; previous 1352 TLDR present no resp yet (one wake, not >1); OPS-LANE-TLDR v11 read
+DECIDE picker is only claimer; worker TestB-1356
+13:56:25 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+13:56:33 step 2 EXIT 0 fetched muse/sz-jobs head 586b0e609f98
+13:56:33 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1356 --side ravi --claim
+13:57:00 step 3 EXIT 4 NONE claimable; SKIPPED PDF-LEGIBILITY-U4-noema-CAL2, ASSET-PLAN-U4-noema-R5, PDF-LEGIBILITY-U12-noema-R4C all side noema != ravi; blocked own PDF-FRESH-CHECK-U8-ravi-R1 agent-routed
+DECIDE picked none MINIMAL; never hand-pick review candidates
+13:57:16 step 4 RUN write TLDR 20261216-1356.md; OPS-LANE-TLDR v11 deliverable-1 check on it
+13:57:20 step 4 EXIT 0 TLDR written, picked-none shape check OK 1/1
+13:57:20 step 5 RUN python3 plans/context/jobcommit.py TLDR-B1356 "TestB 1356 lane TLDR picked none" --files plans/hq/lane_tldr/TestB/20261216-1356.md plans/hq/lane_tldr/TestB/20261216-1356.session.log --author ravi
+13:57:26 step 5 EXIT 0 QUEUED TLDR-B1356 catalog/done rowless 2 files depth 25

@@ -1,0 +1,14 @@
+session_id: context-worker-20261216-1356-c1a7796d
+13:56:17 step 1 RUN date; ls plans/hq/lane_tldr/Context/ | tail -20
+13:56:17 step 1 EXIT 0 stamp 20261216-1356, previous wake 1353 with resp present
+13:56:20 step 2 RUN cat 20261216-1353.md + session log + OPS-LANE-TLDR.md (v11)
+13:56:20 step 2 EXIT 0 previous picked none exit 4 all noema-side; type v11 read
+13:56:35 step 3 RUN git fetch muse/sz-jobs; head 1353-resp.md
+13:56:37 step 3 EXIT 0 fresh head fetched, previous resp present
+13:56:44 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1356 --side ravi --claim
+13:57:05 step 4 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-FRESH-CHECK-U10-ravi-R2'] SKIPPED PDF-LEGIBILITY-U4-noema-CAL2: side noema != ravi SKIPPED ASSET-PLAN-U4-noema-R5: side noema != ravi SKIPPED PDF-LEGIBILITY-U12-noema-R4C: side noema != ra
+13:57:21 DECIDE picked none exit 4; TLDR MINIMAL stamps none/none per v11; no claim made
+13:57:21 step 5 RUN write TLDR 20261216-1356.md; python shape check (OPS-LANE-TLDR v11 deliverable 1 fields)
+13:57:21 step 5 EXIT 0 deliverable-1 shape ok
+13:57:26 step 6 RUN python3 plans/context/jobcommit.py TLDR-1356 'Context 1356 picked none exit 4 all candidates noema-side' --files plans/hq/lane_tldr/Context/20261216-1356.md plans/hq/lane_tldr/Context/20261216-1356.session.log --author ravi
+13:57:26 step 6 EXIT 0 jobcommit queued TLDR-1356

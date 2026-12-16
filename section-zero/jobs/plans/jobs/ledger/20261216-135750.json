@@ -1,0 +1,100 @@
+[
+ {
+  "job_id": "TLDR-1321a",
+  "author": "ravi",
+  "files": [
+   "plan/DESIGN_LOG.md"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "tldr1321 stamp CONTEXT U7S4, mint ASSET-PLAN v20 R4 + ASSEMBLE v12 R6, D32 row, note r-1089",
+  "enqueued_at": 1797445676.826961
+ },
+ {
+  "job_id": "TLDR-P1356",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1356.md",
+   "hq/lane_tldr/Production/20261216-1356.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1356 picked none",
+  "enqueued_at": 1797447433.0349748
+ },
+ {
+  "job_id": "TLDR-1356b",
+  "author": "ravi",
+  "files": [
+   "plan/DESIGN_LOG.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "DESIGN_LOG D34 deviation-to-zero 10-at-a-time OPEN",
+  "enqueued_at": 1797447437.3639376
+ },
+ {
+  "job_id": "TLDR-B1356",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1356.md",
+   "hq/lane_tldr/TestB/20261216-1356.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1356 lane TLDR picked none",
+  "enqueued_at": 1797447440.4976575
+ },
+ {
+  "job_id": "TLDR-1356",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1356.md",
+   "hq/lane_tldr/Context/20261216-1356.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1356 picked none exit 4 all candidates noema-side",
+  "enqueued_at": 1797447446.7077923
+ },
+ {
+  "job_id": "SWEEP-1357",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261216-1355__context__1355.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
