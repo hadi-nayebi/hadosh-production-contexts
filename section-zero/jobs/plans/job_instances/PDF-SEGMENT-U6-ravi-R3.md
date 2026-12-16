@@ -95,7 +95,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U6-ravi-R3
 type_version: 16
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'Job 1 round 3 (star 3 attempt) on PDF-SEGMENT v16: segment Unit 6 locked transcript, same input as round 1, instance-folder target only (canonical segments refused under ab_existing); Ravi side,
   Context worker'
@@ -137,8 +137,15 @@ history:
 - 2026-12-16T03:15:21+00:00 CLAIMABLE->CLAIMED by ravi-context
 - 2026-12-16T03:16:19+00:00 CLAIMED->RUNNING work + checks
 - 2026-12-16T03:16:20+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEGMENT-U6-ravi-R3/segments.json
+- 2026-12-16T03:24:03+00:00 SUBMITTED->IN_REVIEW by noema
+- 2026-12-16T03:24:03+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T03:35:21+00:00'
 seal_output: plans/job_instances/PDF-SEGMENT-U6-ravi-R3/segments.json
+review:
+  by: noema
+  verdict: 'yes'
+  evidence: 'queueR95b cross-review: 3/3 deliverable checks verbatim exit 0; sample 5 vs locked transcript 0 wrong (S1 B057/B058, S2 B059+B059.1/P4 B060+B061, S3 B062-B065); consolidation whys honest'
+  at: '2026-12-16T03:24:03+00:00'
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments

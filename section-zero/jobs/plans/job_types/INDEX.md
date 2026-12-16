@@ -7,7 +7,7 @@ Do not edit by hand. Rebuild: `python3 build_index.py`. Check: `python3 build_in
 
 **By owner (writer):** Noema 52 · Ravi 46
 
-**Verdict now:** accept 90 · problems 2 · stale 6  ·  **Kind:** atomic 91 · composite 7
+**Verdict now:** accept 91 · problems 2 · stale 5  ·  **Kind:** atomic 91 · composite 7
 
 Verdict = latest review by the assigned reviewer: accept, problems, or stale (it reviewed an older version).
 Later = parked DO LATER findings in `_later/<TYPE>.md`.
@@ -26,7 +26,7 @@ Later = parked DO LATER findings in `_later/<TYPE>.md`.
 | [PDF-SEGMENT](pdf/PDF-SEGMENT.md) | Split a unit's locked transcript into scene-sized segments | Ravi | Noema | atomic | 9 | transcript->PDF | segment | 16 | accept (r17) | 0 |
 | [PDF-SEG-CONTEXT](pdf/PDF-SEG-CONTEXT.md) | Segment context pack | Noema | Ravi | atomic | 7 | transcript->PDF | segment | 9 | stale (r8) | 0 |
 | [PDF-SEG-DRAFT](pdf/PDF-SEG-DRAFT.md) | Segment draft layout+balloons+effects | Noema | Ravi | atomic | 9 | transcript->PDF | segment | 8 | accept (r9) | 2 |
-| [PDF-PANEL-IMAGE](pdf/PDF-PANEL-IMAGE.md) | One generated panel image | Noema | Ravi | atomic | 4 | transcript->PDF | segment | 8 | stale (r8) | 0 |
+| [PDF-PANEL-IMAGE](pdf/PDF-PANEL-IMAGE.md) | One generated panel image | Noema | Ravi | atomic | 4 | transcript->PDF | segment | 8 | accept (r9) | 0 |
 | [PDF-SEG-IMAGE](pdf/PDF-SEG-IMAGE.md) | Place panels and letter balloons | Noema | Ravi | atomic | 6 | transcript->PDF | segment | 9 | accept (r10) | 1 |
 | [PDF-ASSEMBLE](pdf/PDF-ASSEMBLE.md) | Assemble unit PDF | Noema | Ravi | atomic | 8 | transcript->PDF | unit | 8 | accept (r9) | 2 |
 | [PDF-LEGIBILITY](pdf/PDF-LEGIBILITY.md) | Legibility proof phone size | Noema | Ravi | atomic | 5 | transcript->PDF | unit | 8 | problems (r9) | 1 |
@@ -71,7 +71,7 @@ Later = parked DO LATER findings in `_later/<TYPE>.md`.
 
 | Type | Purpose | Owner | Reviewer | Kind | Min | Flow | Depth | v | Verdict | Later |
 |---|---|---|---|---|---|---|---|---|---|---|
-| [ASSET-PLAN](asset/ASSET-PLAN.md) | List every asset a stamped unit PDF needs, one row per asset with its producing type | Ravi | Noema | atomic | 14 | PDF->assets | unit | 17 | accept (r16) | 5 |
+| [ASSET-PLAN](asset/ASSET-PLAN.md) | List every asset a stamped unit PDF needs, one row per asset with its producing type | Ravi | Noema | atomic | 14 | PDF->assets | unit | 17 | accept (r17) | 5 |
 | [ASSET-REGISTER](asset/ASSET-REGISTER.md) | Register asset manifest/provenance | Noema | Ravi | atomic | 5 | PDF->assets | unit | 4 | accept (r7) | 3 |
 | [ASSET-PACK](asset/ASSET-PACK.md) | Composite: produce and register every planned asset for one unit | Ravi | Noema | composite | 9 | PDF->assets | unit | 11 | accept (r14) | 5 |
 | [ASSET-PACK-REVIEW](asset/ASSET-PACK-REVIEW.md) | Receiver review per unit pack | Noema | Ravi | atomic | 8 | PDF->assets | unit | 5 | accept (r6) | 1 |
