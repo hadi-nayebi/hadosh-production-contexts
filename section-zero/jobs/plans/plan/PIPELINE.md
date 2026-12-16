@@ -1,3 +1,6 @@
+# PIPELINE — testing / graduated / next (generated 2026-12-16T15:09:15Z by core/jobs/pipeline.py; do not hand-edit)
+
+Instances 335: BLOCKED 2, CLAIMABLE 24, CLAIMED 1, DONE 279, HELD 8, INVALIDATED 13, KILLED 1, REJECTED 6, SUBMITTED 1. Claimable now 24 (noema/production 23, noema/test 1); awaiting cross-review 1.
 # PIPELINE — testing / graduated / next (generated 2026-12-16T15:05:54Z by core/jobs/pipeline.py; do not hand-edit)
 
 Instances 334: CLAIMABLE 25, CLAIMED 2, DONE 280, HELD 8, INVALIDATED 13, REJECTED 6. Claimable now 25 (noema/production 23, noema/test 1, ravi/production 1); awaiting cross-review 0.
@@ -11,6 +14,7 @@ Instances 334: CLAIMABLE 25, CLAIMED 2, DONE 280, HELD 8, INVALIDATED 13, REJECT
 
 ## GRADUATED (production instances minted for this video)
 
+- PDF-PANEL-IMAGE v8 stars 5/5 | CLAIMABLE 23, DONE 88, KILLED 1, REJECTED 2, SUBMITTED 1
 - PDF-PANEL-IMAGE v8 stars 5/5 | CLAIMABLE 23, CLAIMED 1, DONE 89, REJECTED 2
   - PDF-PANEL-IMAGE-U11S3P8-noema-PROD CLAIMED
   - PDF-PANEL-IMAGE-U11S4P10-noema-PROD CLAIMABLE
@@ -36,6 +40,11 @@ Instances 334: CLAIMABLE 25, CLAIMED 2, DONE 280, HELD 8, INVALIDATED 13, REJECT
   - PDF-PANEL-IMAGE-U13S7P15-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U13S7P16-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U13S8P17-noema-PROD CLAIMABLE
+  - PDF-PANEL-IMAGE-U14S4P10-ravi-PROD SUBMITTED
+- PDF-SEG-CONTEXT v12 stars 5/5 | DONE 44, INVALIDATED 2
+- PDF-SEG-DRAFT v15 stars 5/5 post-star versions [15] | DONE 45, INVALIDATED 1
+- PDF-SEG-IMAGE v11 stars 5/5 | BLOCKED 2, CLAIMED 1, DONE 18, INVALIDATED 3
+  - PDF-SEG-IMAGE-U14S3-ravi-PROD CLAIMED
 - PDF-SEG-CONTEXT v12 stars 5/5 | DONE 44, INVALIDATED 2
 - PDF-SEG-DRAFT v15 stars 5/5 post-star versions [15] | DONE 45, INVALIDATED 1
 - PDF-SEG-IMAGE v11 stars 5/5 | CLAIMABLE 1, CLAIMED 1, DONE 18, INVALIDATED 3

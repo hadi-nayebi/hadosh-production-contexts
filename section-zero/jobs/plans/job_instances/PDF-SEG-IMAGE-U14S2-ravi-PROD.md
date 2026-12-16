@@ -95,8 +95,8 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-IMAGE-U14S2-ravi-PROD
 type_version: 11
-lifecycle: CLAIMED
-held_on: ''
+lifecycle: BLOCKED
+held_on: 'step 1 sources sha-mismatch: draft e1060c vs 47d6cd, panel png ab2ba1 vs bdddfd, transcript 8f681c vs c7f202, std 2e285a vs 903f90'
 objective: 'PDF-SEG-IMAGE production unit-14 S2: place panels P5-P5 and letter balloons from DONE PDF-SEG-DRAFT-U14S2-ravi-PROD draft + DONE panel images PDF-PANEL-IMAGE-U14S2P5-ravi-PROD; graduated v11
   (5/5 both sides real-path 2026-12-16), production run once, side-chat agent review; minted TLDR-0957 mint-ahead (ravi/production claimable depth 1, Hadi 04:10 graduated list never empty)'
 source:
@@ -154,9 +154,11 @@ history:
 - 2026-12-16T15:01:48+00:00 PLANNED->PENDING minted
 - 2026-12-16T15:02:01+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T15:04:41+00:00 CLAIMABLE->CLAIMED by TestB-1003
+- '2026-12-16T15:08:13+00:00 CLAIMED->BLOCKED step 1 sources sha-mismatch: draft e1060c vs 47d6cd, panel png ab2ba1 vs bdddfd, transcript 8f681c vs c7f202, std 2e285a vs 903f90'
 kill_at: '2026-12-16T15:24:41+00:00'
 skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
 skill_sha: f563cd7b84114e4a327b15e26fa8437e5890d9cfe518c8d118b227e96dd22b61
+held_since: '2026-12-16T15:08:13+00:00'
 ---
 # PDF-SEG-IMAGE — Place panels and letter balloons
 ## 1. Start

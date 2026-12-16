@@ -1,0 +1,146 @@
+[
+ {
+  "job_id": "TLDR-1002",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1002-resp.md",
+   "hq/lane_tldr/Context/20261216-1002-resp.session.log",
+   "hq/lane_tldr/Context/20261216-1002.md",
+   "hq/lane_tldr/Context/20261216-1002.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 54,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: Context 1002 picked none lane_wake exit 3"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 1002 picked none",
+  "enqueued_at": 1797433601.6481938
+ },
+ {
+  "job_id": "TLDR-B1003",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-IMAGE-U14S2-ravi-PROD-submit.md",
+   "hq/lane_tldr/TestB/20261216-1003.md",
+   "hq/lane_tldr/TestB/20261216-1003.session.log",
+   "job_instances/PDF-SEG-IMAGE-U14S2-ravi-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1003 PDF-SEG-IMAGE-U14S2 submitted BLOCKED",
+  "enqueued_at": 1797433727.9391263
+ },
+ {
+  "job_id": "CLAIM-Context-1005",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U14S3-ravi-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 187,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-IMAGE-U14S3-ravi-PROD by Context-1005 before work",
+  "enqueued_at": 1797433727.9404259
+ },
+ {
+  "job_id": "TLDR-1004a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U14S3-ravi-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint PDF-SEG-IMAGE-U14S3-ravi-PROD claimable mint-ahead",
+  "enqueued_at": 1797433731.4352896
+ },
+ {
+  "job_id": "TLDR-1006",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1003-resp.md",
+   "hq/lane_tldr/TestB/20261216-1003-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 1003 blocked",
+  "enqueued_at": 1797433748.972063
+ },
+ {
+  "job_id": "TLDR-1004b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1042.lock",
+   "hq/inbox_ravi/r-1042.md",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "answer n-2146, pipeline regen 335",
+  "enqueued_at": 1797433791.1968644
+ },
+ {
+  "job_id": "TLDR-P0959",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-IMAGE-U14S1-ravi-PROD-submit.md",
+   "hq/lane_tldr/Production/20261216-0959.md",
+   "hq/lane_tldr/Production/20261216-0959.session.log",
+   "job_instances/PDF-SEG-IMAGE-U14S1-ravi-PROD.md",
+   "job_instances/PDF-SEG-IMAGE-U14S1-ravi-PROD/pages.json"
+  ],
+  "deletes": [],
+  "lines_added": 59,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0959 PDF-SEG-IMAGE-U14S1-ravi-PROD BLOCKED mint transcript_sha form",
+  "enqueued_at": 1797433846.8080244
+ },
+ {
+  "job_id": "SWEEP-1011",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261216-1005__context__1005.md",
+   "hq/team_ravi/context-20261216-1007__context__1007.md",
+   "hq/team_ravi/testb-20261216-1009__testb__1009.md"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 16 drifted text files"
+ }
+]

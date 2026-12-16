@@ -1,0 +1,18 @@
+session_id: ctx-worker-20261216-1002-7f21fcfd
+10:04:57 DECIDE stamp 20261216-1002 from scheduled_for 10:02; worker Context-1002
+10:04:57 step 1 RUN ls Context lane dir + cat OPS-LANE-TLDR.md
+10:04:57 step 1 EXIT 0 OPS-LANE-TLDR v11 read; prev 0956 TLDR present, resp pending one wake only
+10:04:57 step 2 RUN cat 20261216-0956.md + head its session log + date
+10:04:57 step 2 EXIT 0 prev format confirmed; now 10:04:57 EST
+10:05:04 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+10:05:06 step 3 EXIT 0 fresh fetch muse/sz-jobs
+10:05:13 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1002 --side ravi --claim
+10:05:23 step 4 EXIT 3 lane_wake claim; output in scratch ctx-1002-wake.txt
+10:05:34 step 5 RUN grep lifecycle counts in plans/job_instances/*.md
+10:05:34 step 5 EXIT 0 lifecycle counts read
+10:06:08 step 6 RUN write TLDR plans/hq/lane_tldr/Context/20261216-1002.md MINIMAL picked none
+10:06:08 step 6 EXIT 0 TLDR written
+10:06:16 step 7 RUN OPS-LANE-TLDR v11 deliverable-1 check on 20261216-1002.md (extracted from type front matter)
+10:06:17 step 7 EXIT 0 deliverable-1 picked-none check
+10:06:40 step 8 RUN python3 plans/context/jobcommit.py TLDR-1002 "Context 1002 picked none lane_wake exit 3" --files plans/hq/lane_tldr/Context/20261216-1002.md plans/hq/lane_tldr/Context/20261216-1002.session.log --author ravi
+10:06:40 step 8 EXIT 0 jobcommit queued TLDR-1002

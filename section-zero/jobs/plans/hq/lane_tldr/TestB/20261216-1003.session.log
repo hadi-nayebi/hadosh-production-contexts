@@ -1,0 +1,14 @@
+session_id: TestB-1003-worker-0a47d00d
+10:04:06 step 1 RUN read OPS-LANE-TLDR v11 + prev TLDR 20261216-1000 + resp (paired)
+10:04:06 step 1 EXIT 0 prev paired, claim allowed
+10:04:16 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+10:04:17 step 2 EXIT 0 fresh fetch muse/sz-jobs
+10:04:30 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1003 --side ravi --claim
+10:04:44 step 3 EXIT 0 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none claim-commit queued CLAIM-TestB-1003 for PDF-SEG-IMAGE-U14S2-ravi-PROD INJECTED: instance(P
+10:04:53 step 4 RUN read history files + instance + draft
+10:05:15 step 5 RUN git hash-object source files vs pinned shas
+10:05:15 step 5 EXIT 0 shas checked
+10:08:06 step 6 RUN write BLOCKED submit note + pages (empty failing) ?
+10:08:21 step 7 RUN write TLDR file
+10:08:26 step 8 RUN jobcommit TLDR-B1003
+10:08:27 step 8 EXIT 0 jobcommit queued

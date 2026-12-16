@@ -98,8 +98,9 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-IMAGE-U14S1-ravi-PROD
 type_version: 11
-lifecycle: CLAIMED
-held_on: ''
+lifecycle: BLOCKED
+held_on: 'step 2 lettering check cannot pass: mint pinned transcript_sha 8f681c828e4e9623cea7a391f04f41616480547f plain sha1, check compares git hash-object c7f202d1bdd409bf52b4c0c71abdfb293973e734; pages.json
+  evidence complete, reactivate only after mint/check sha form fixed'
 objective: 'PDF-SEG-IMAGE production unit-14 S1: place panels P1-P4 and letter balloons from DONE PDF-SEG-DRAFT-U14S1-ravi-PROD draft + DONE panel images PDF-PANEL-IMAGE-U14S1P1-ravi-PROD, PDF-PANEL-IMAGE-U14S1P2-ravi-PROD,
   PDF-PANEL-IMAGE-U14S1P3-ravi-PROD, PDF-PANEL-IMAGE-U14S1P4-ravi-PROD; graduated v11 (5/5 both sides real-path 2026-12-16), production run once, side-chat agent review; minted TLDR-0957 mint-ahead (ravi/production
   claimable depth 1, Hadi 04:10 graduated list never empty)'
@@ -169,9 +170,12 @@ history:
 - 2026-12-16T15:01:47+00:00 PLANNED->PENDING minted
 - 2026-12-16T15:02:01+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T15:03:37+00:00 CLAIMABLE->CLAIMED by Production-0959
+- '2026-12-16T15:09:01+00:00 CLAIMED->BLOCKED step 2 lettering check cannot pass: mint pinned transcript_sha 8f681c828e4e9623cea7a391f04f41616480547f plain sha1, check compares git hash-object c7f202d1bdd409bf52b4c0c71abdfb293973e734;
+  pages.json evidence complete, reactivate only after mint/check sha form fixed'
 kill_at: '2026-12-16T15:23:37+00:00'
 skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
 skill_sha: f563cd7b84114e4a327b15e26fa8437e5890d9cfe518c8d118b227e96dd22b61
+held_since: '2026-12-16T15:09:01+00:00'
 ---
 # PDF-SEG-IMAGE — Place panels and letter balloons
 ## 1. Start

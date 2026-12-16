@@ -1,0 +1,36 @@
+session_id: worker-prod-20261216-0959-7f3a91c4
+10:01:13 DECIDE stamp 0959 from scheduled_for 09:59:12; previous Production 0953 TLDR has paired response; OPS-LANE-TLDR v11 read
+10:02:57 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+10:02:58 step 1 EXIT 0 fresh head fetched
+10:03:07 step 2 RUN cd ~/workspace/section-zero/repo && git ls-tree -r --name-only FETCH_HEAD | grep -E "(OPS-LANE-TLDR.md|20261216-0953.md|20261216-0953-resp.md)$" | head -20
+10:03:07 step 2 EXIT 0 fresh tree paths listed
+10:03:15 step 3 RUN cd ~/workspace/section-zero/repo && git show FETCH_HEAD:section-zero/jobs/plans/job_types/ops/OPS-LANE-TLDR.md | sha256sum && sha256sum ~/workspace/section-zero/polish/plans/job_types/ops/OPS-LANE-TLDR.md
+10:03:15 step 3 EXIT 0 fresh vs local OPS-LANE-TLDR hashes compared
+10:03:29 step 4 RUN cd ~/workspace/section-zero/polish && python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0959 --side ravi --run-kind production --claim | tee ~/workspace/scratch/prod0959.wake.txt; exit ${PIPESTATUS[0]}
+10:03:38 step 4 EXIT 0 lane_wake output in scratch/prod0959.wake.txt
+10:04:52 step 5 RUN cd ~/workspace/section-zero/polish && for f in plans/job_instances/PDF-SEG-DRAFT-U14S1-ravi-PROD/draft.json plans/job_instances/PDF-PANEL-IMAGE-U14S1P1-ravi-PROD/P1.png plans/job_instances/PDF-PANEL-IMAGE-U14S1P2-ravi-PROD/P2.png plans/job_instances/PDF-PANEL-IMAGE-U14S1P3-ravi-PROD/P3.png plans/job_instances/PDF-PANEL-IMAGE-U14S1P4-ravi-PROD/P4.png plans/context/units/unit-14/TRANSCRIPT_LOCKED.md plans/context/STANDARDS.draft.json; do echo "$f $(git hash-object "$f")"; done && sha256sum plans/job_instances/PDF-SEG-DRAFT-U14S1-ravi-PROD/briefs/P1.prompt.txt plans/job_instances/PDF-SEG-DRAFT-U14S1-ravi-PROD/briefs/P2.prompt.txt plans/job_instances/PDF-SEG-DRAFT-U14S1-ravi-PROD/briefs/P3.prompt.txt plans/job_instances/PDF-SEG-DRAFT-U14S1-ravi-PROD/briefs/P4.prompt.txt
+10:04:53 step 5 EXIT 0 source git shas and prompt sha256 listed
+10:05:10 step 6 RUN cd ~/workspace/section-zero/polish && sha1sum plans/job_instances/PDF-SEG-DRAFT-U14S1-ravi-PROD/draft.json plans/job_instances/PDF-PANEL-IMAGE-U14S1P1-ravi-PROD/P1.png plans/context/units/unit-14/TRANSCRIPT_LOCKED.md plans/context/STANDARDS.draft.json
+10:05:10 step 6 EXIT 0 plain sha1 of sources listed
+10:05:19 step 7 RUN cd ~/workspace/section-zero/polish && echo plain $(sha1sum plans/context/units/unit-09/TRANSCRIPT_LOCKED.md) && echo git $(git hash-object plans/context/units/unit-09/TRANSCRIPT_LOCKED.md) && echo plain14 $(sha1sum plans/context/units/unit-14/TRANSCRIPT_LOCKED.md) && echo git14 $(git hash-object plans/context/units/unit-14/TRANSCRIPT_LOCKED.md)
+10:05:19 step 7 EXIT 0 transcript sha forms compared
+10:05:36 step 8 RUN cd ~/workspace/section-zero/polish && grep -R "transcript_sha" -n plans/hq/lane_tldr/Production plans/hq/lane_tldr/TestB plans/hq/lane_tldr/Context 2>/dev/null | head -40; python3 plans/core/jobs/jobs.py seal --help 2>&1 | head -60
+10:05:36 step 8 EXIT 0 prior transcript_sha findings and seal help checked
+10:05:51 step 9 RUN cd ~/workspace/section-zero/polish && grep -l "submitted none (BLOCKED)" plans/hq/lane_tldr/Production/*.md plans/hq/lane_tldr/TestB/*.md plans/hq/lane_tldr/Context/*.md 2>/dev/null | tail -5
+10:05:51 step 9 EXIT 0 prior BLOCKED TLDRs listed
+10:06:20 step 10 RUN cd ~/workspace/section-zero/polish && sha1sum plans/job_instances/PDF-SEG-DRAFT-U14S1-ravi-PROD/draft.json plans/job_instances/PDF-PANEL-IMAGE-U14S1P1-ravi-PROD/P1.png plans/job_instances/PDF-PANEL-IMAGE-U14S1P2-ravi-PROD/P2.png plans/job_instances/PDF-PANEL-IMAGE-U14S1P3-ravi-PROD/P3.png plans/job_instances/PDF-PANEL-IMAGE-U14S1P4-ravi-PROD/P4.png plans/context/units/unit-14/TRANSCRIPT_LOCKED.md plans/context/STANDARDS.draft.json
+10:06:20 step 10 EXIT 0 all source plain sha1 match instance pins
+10:08:24 step 11 RUN cd ~/workspace/section-zero/polish && printf "%s DECIDE viewed P1-P4 matching briefs, no readable text/balloons; wrote pages.json+submit note as BLOCKED evidence, lettering verbatim bold keyword only, axis [] exact\n%s step 2 BLOCKED mint transcript_sha plain sha1 8f681c82 vs check git hash-object c7f202d1, check cannot pass, never hand-edit instance\n" "$(date +%H:%M:%S)" "$(date +%H:%M:%S)" >> plans/hq/lane_tldr/Production/20261216-0959.session.log && python3 ~/workspace/scratch/prod0959_checks.py plans/job_instances/PDF-SEG-IMAGE-U14S1-ravi-PROD.md
+10:08:24 DECIDE viewed P1-P4 matching briefs, no readable text/balloons; wrote pages.json+submit note as BLOCKED evidence, lettering verbatim bold keyword only, axis [] exact
+10:08:24 step 2 BLOCKED mint transcript_sha plain sha1 8f681c82 vs check git hash-object c7f202d1, check cannot pass, never hand-edit instance
+10:08:38 step 11 EXIT 0 instance deliverable checks run
+10:08:49 step 12 RUN cd ~/workspace/section-zero/polish && python3 plans/core/jobs/pdf_checks.py verbatim plans/job_instances/PDF-SEG-DRAFT-U14S1-ravi-PROD/draft.json --transcript plans/context/units/unit-14/TRANSCRIPT_LOCKED.md && jq -e --slurpfile draft plans/job_instances/PDF-SEG-DRAFT-U14S1-ravi-PROD/draft.json "([.pages[].axis_labels[]?|{panel_id,labels}]|sort_by(.panel_id))==([\$draft[0].panels[]|{panel_id,labels:(.axis_labels//[])}]|sort_by(.panel_id))" plans/job_instances/PDF-SEG-IMAGE-U14S1-ravi-PROD/pages.json && test $(git hash-object plans/context/units/unit-14/TRANSCRIPT_LOCKED.md) = c7f202d1bdd409bf52b4c0c71abdfb293973e734 && echo transcript-git-hash-ok
+10:08:49 step 12 EXIT 0 verbatim+axis+git-hash subchecks pass
+10:09:01 step 13 RUN cd ~/workspace/section-zero/polish && python3 plans/core/jobs/jobs.py state PDF-SEG-IMAGE-U14S1-ravi-PROD BLOCKED --note "step 2 lettering check cannot pass: mint pinned transcript_sha 8f681c828e4e9623cea7a391f04f41616480547f plain sha1, check compares git hash-object c7f202d1bdd409bf52b4c0c71abdfb293973e734; pages.json evidence complete, reactivate only after mint/check sha form fixed" && grep -E "^(lifecycle|claimed_by|held_on):" plans/job_instances/PDF-SEG-IMAGE-U14S1-ravi-PROD.md
+10:09:01 step 13 EXIT 0 instance BLOCKED
+10:10:03 step 14 RUN cd ~/workspace/section-zero/polish && python3 ~/workspace/scratch/prod0959_ops_checks.py
+10:10:03 step 14 EXIT 1 OPS-LANE-TLDR v11 checks run
+10:10:24 step 14 RUN cd ~/workspace/section-zero/polish && python3 ~/workspace/scratch/prod0959_ops_checks.py
+10:10:24 step 14 EXIT 0 OPS-LANE-TLDR v11 checks rerun via deliverables line
+10:10:45 step 15 RUN cd ~/workspace/section-zero/polish && python3 plans/context/jobcommit.py TLDR-P0959 "Production 0959 PDF-SEG-IMAGE-U14S1-ravi-PROD BLOCKED mint transcript_sha form" --files plans/job_instances/PDF-SEG-IMAGE-U14S1-ravi-PROD.md plans/job_instances/PDF-SEG-IMAGE-U14S1-ravi-PROD/pages.json plans/hq/inbox_ravi/PDF-SEG-IMAGE-U14S1-ravi-PROD-submit.md plans/hq/lane_tldr/Production/20261216-0959.md plans/hq/lane_tldr/Production/20261216-0959.session.log --author ravi
+10:10:46 step 15 EXIT 0 jobcommit queued TLDR-P0959
