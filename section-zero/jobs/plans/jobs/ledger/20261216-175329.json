@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "CLAIM-TestB-1749",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-ADOPT-U3T-ravi-R2.md"
+  ],
+  "deletes": [],
+  "lines_added": 186,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim ASSET-ADOPT-U3T-ravi-R2 by TestB-1749 before work",
+  "enqueued_at": 1797461543.9011428
+ },
+ {
+  "job_id": "TLDR-1747",
+  "author": "ravi",
+  "files": [
+   "context/assets/registry-test-ravi.json",
+   "hq/lane_tldr/Context/20261216-1747-resp.md",
+   "hq/lane_tldr/Context/20261216-1747-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 1747",
+  "enqueued_at": 1797461551.6267643
+ },
+ {
+  "job_id": "TLDR-1759r",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1248.lock",
+   "hq/inbox_ravi/r-1248.md"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "rates/U6 note r-1248",
+  "enqueued_at": 1797461570.5116916
+ }
+]

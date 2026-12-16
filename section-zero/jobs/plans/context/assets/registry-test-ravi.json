@@ -41,6 +41,27 @@
         "pages": 29,
         "panels": 18
       }
+    },
+    {
+      "id": "ADOPT-U3-APPROVED-PDF",
+      "status": "registered",
+      "origin": "adopted",
+      "medium": "pdf",
+      "role": "approved-unit-pdf",
+      "unit": "unit-03",
+      "pdf_sha": "550d38bdc50109416dad65339834aeb5cb2f8643b87f800014c85169a8eef721",
+      "asset_path": "plans/context/units/unit-03-APPROVED-v5.pdf",
+      "asset_sha256": "550d38bdc50109416dad65339834aeb5cb2f8643b87f800014c85169a8eef721",
+      "evidence_path": "plans/context/units/unit-03/APPROVED.md",
+      "evidence_sha": "dd7f7e88b5cba82592c44aadd9e7aad6f56f7ec84cae1decaade1a2b2426f72e",
+      "provenance": {
+        "adopted_from": "plans/context/units/unit-03/APPROVED.md",
+        "prior_use": "Unit 3 approved at 100% reference for Unit 3 build and verification jobs"
+      },
+      "measured": {
+        "pages": 19,
+        "bytes": 14105484
+      }
     }
   ]
 }
