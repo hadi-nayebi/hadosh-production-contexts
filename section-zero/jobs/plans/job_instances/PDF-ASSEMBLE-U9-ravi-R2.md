@@ -89,7 +89,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U9-ravi-R2
 type_version: 10
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'ASSEMBLE round 2 test on Unit 9: every segment SEG-IMAGE DONE in files (S1-S5), segments.json DONE, pdfscore 9 runnable; same canonical input both sides, skill pinned, mint by TLDR-1021 after
   R1 star 1 (ravi DONE 4.6 own-min, noema DONE 15.2 own-min incl kill/reactivate); CLAIMABLE for lane pick, no hand run'
@@ -180,10 +180,20 @@ history:
 - 2026-12-16T15:43:01+00:00 CLAIMABLE->CLAIMED by TestB-1042
 - 2026-12-16T15:44:20+00:00 CLAIMED->RUNNING
 - 2026-12-16T15:44:20+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-ASSEMBLE-U9-ravi-R2/unit-09.pdf
+- 2026-12-16T15:49:41+00:00 SUBMITTED->IN_REVIEW by noema-watchdog1038
+- 2026-12-16T15:49:41+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T16:03:01+00:00'
 skill_path: plans/job_types/_skills/PDF-ASSEMBLE.skill.md
 skill_sha: 62f65827833bd8e095e4e09fc0c626d4cf5f1fc2eb2d9ae166dfe503254c1556
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-ASSEMBLE-U9-ravi-R2/unit-09.pdf
+reviewed_at: '2026-12-16T15:49:41+00:00'
+review_wait_minutes: 5.3
+review:
+  by: noema-watchdog1038
+  verdict: 'yes'
+  evidence: 'checks verbatim 6/6 exit 0 on fresh blobs head 08eaf200: assembled 4pp page1 score/changes/gaps, pdf_sha bound, segment coverage S1-S5 panel sum 12, scene-lines, panel-map, submit note; record
+    score_source 79 held raw 91 copied verbatim; sample record/panel_map/submit 0 wrong'
+  at: '2026-12-16T15:49:41+00:00'
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start
