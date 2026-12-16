@@ -79,8 +79,7 @@ instance_id: PDF-PANEL-IMAGE-U6S1P2-ravi-R1
 side: ravi  # wake2348: side-less HELD pair would be unpickable by sided lanes after fail-closed filter
 type_version: 8
 lifecycle: HELD
-held_on: 'unit-of-five cap (Hadi 22:55): PANEL-IMAGE waits until one of jobs1-3/OPS pair graduates at star5; r-911 supersedes r-910 P2 mint; restored wake2323 after readiness auto-unlock (Context 2320 F2),
-  jobs.py now refuses to auto-unlock non-input holds'
+held_on: 'real gate (n-2008 queueR132, Ravi agrees 01:02): DRAFT U7S1 R4 DONE both sides, then PANEL-IMAGE U7S1P1 both sides on v14 composition prompts; this U6S1P2 pair stays parked behind that on old lettering-inviting prompts - reactivate only with changed input, never unchanged. Prior park reason (waits for a graduation) stale: SEGMENT+CONTEXT graduated 2/100.'
 objective: 'P2 panel-image (job 5 prerequisite, r-910 P2-first ruling): panel P2 image for Unit 6 S1 from DONE PDF-SEG-DRAFT-U6S1-ravi-R3 draft, same canonical input both sides; Ravi side minted pending
   by Noema main queueR107 under unit-of-five frame, lane TLDR picks'
 source:
