@@ -1,0 +1,87 @@
+[
+ {
+  "job_id": "TLDR-0903b",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U10S5P19-ravi-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U10S5P20-ravi-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U10S5P21-ravi-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U10S5P22-ravi-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U10S6P23-ravi-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U10S6P24-ravi-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U10S6P25-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U10S5-ravi-PROD/briefs/P19.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S5-ravi-PROD/briefs/P19.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S5-ravi-PROD/briefs/P20.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S5-ravi-PROD/briefs/P20.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S5-ravi-PROD/briefs/P21.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S5-ravi-PROD/briefs/P21.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S5-ravi-PROD/briefs/P22.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S5-ravi-PROD/briefs/P22.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S6-ravi-PROD/briefs/P23.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S6-ravi-PROD/briefs/P23.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S6-ravi-PROD/briefs/P24.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S6-ravi-PROD/briefs/P24.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S6-ravi-PROD/briefs/P25.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S6-ravi-PROD/briefs/P25.txt"
+  ],
+  "deletes": [],
+  "lines_added": 1057,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint U10S5/S6 panels P19-P25 ravi production, collage wording fix",
+  "enqueued_at": 1797430231.0038056
+ },
+ {
+  "job_id": "TLDR-0909",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0902-resp.md",
+   "hq/lane_tldr/TestB/20261216-0902-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0902 picked none",
+  "enqueued_at": 1797430247.7328086
+ },
+ {
+  "job_id": "TLDR-B0907",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0907.md",
+   "hq/lane_tldr/TestB/20261216-0907.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0907 MINIMAL picked none respond gate",
+  "enqueued_at": 1797430253.7998343
+ },
+ {
+  "job_id": "SWEEP-0911",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261216-0909__context__0909.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 12 drifted text files"
+ }
+]
