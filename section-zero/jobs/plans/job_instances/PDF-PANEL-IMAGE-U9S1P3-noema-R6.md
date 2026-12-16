@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U9S1P3-noema-R6
 type_version: 8
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'Mint-ahead (wake0348, paired rule with D23 3m lane): panel P3 image for Unit 9 S1 from DONE PDF-SEG-DRAFT-U9S1-ravi-CONF draft, next unpaneled panel after P1 R5 and P2 CONF, so Execute at 3m
   cadence never idles picked-none; skill injected by convention (_skills/PDF-PANEL-IMAGE.skill.md) and pinned at claim; ravi mirror on same input owed for cross-side agreement'
@@ -123,10 +123,20 @@ history:
 - 2026-12-16T09:04:02+00:00 CLAIMABLE->CLAIMED by Forward-0403
 - 2026-12-16T09:05:41+00:00 CLAIMED->RUNNING
 - 2026-12-16T09:05:41+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/lane-forward-0403/repo/section-zero/jobs/plans/job_instances/PDF-PANEL-IMAGE-U9S1P3-noema-R6/P3.png
+- 2026-12-16T09:10:58+00:00 SUBMITTED->IN_REVIEW by ravi
+- 2026-12-16T09:10:58+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T09:14:02+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 5341d575488ecaed8c0a8ed5b8ef27d9f955ccbcfc62ef93ba7a820155b55409
 seal_output: /home/hatch/workspace/lane-forward-0403/repo/section-zero/jobs/plans/job_instances/PDF-PANEL-IMAGE-U9S1P3-noema-R6/P3.png
+reviewed_at: '2026-12-16T09:10:58+00:00'
+review_wait_minutes: 5.3
+review:
+  by: ravi
+  verdict: 'yes'
+  evidence: 'checks rerun on git-materialized P3.png dims/content exit0, image_sha 3ca7a18d full-match, prompt_sha 3ad7a382 full-match; viewed: boat at glowing arrow tip, radial rig, Spanish collage, dark
+    void, no text; sample 1/5 wrong (~15 heads vs thirteen, maker disclosed)'
+  at: '2026-12-16T09:10:58+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start

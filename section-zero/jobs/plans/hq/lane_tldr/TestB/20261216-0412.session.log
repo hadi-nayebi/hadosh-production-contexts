@@ -1,0 +1,28 @@
+session_id: worker-TestB-0412-1797412372
+04:12:33 step 1 RUN cd ~/workspace/section-zero/polish && ls plans/hq/lane_tldr/TestB/ && head -n 200 plans/job_types/ops/OPS-LANE-TLDR.md
+04:12:33 step 1 EXIT 0 OPS-LANE-TLDR v10 read; previous TestB TLDR 0407, no resp yet
+04:12:40 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log --oneline -3 FETCH_HEAD; cat plans/hq/lane_tldr/TestB/20261216-0407.md plans/hq/lane_tldr/TestB/20261216-0405-resp.md
+04:12:41 step 2 EXIT 0 fetch ok head 17070a8b; 0407 picked PDF-SEG-IMAGE-U8S1-ravi-R2 BLOCKED duplicate-key mint, still CLAIMED, resp missing one wake (not >1, proceed to picker)
+04:12:55 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0412 --side ravi --claim
+04:12:58 step 3 EXIT 0 lane_wake output saved scratch/testb-0412-lane_wake.txt
+04:13:03 step 4 RUN cat history files + instance PDF-SEGMENT-U14-ravi-PROD.md
+04:13:03 step 4 EXIT 0 history+instance read
+04:13:08 step 5 RUN grep instance fills/deliverables + transcript unit-14 + compartment unit id + source shas
+04:13:08 step 5 EXIT 0 fills/transcript read
+04:13:32 step 6 RUN sed instance deliverables + grep beats unit-14 + read U11 segments.json example
+04:13:32 step 6 EXIT 0 11 beats B106..B107.4 in transcript table order; 3 deliverable checks; transcript_sha c7f202d1bdd409bf52b4c0c71abdfb293973e734
+04:13:32 DECIDE 4 segments at meaning/world turns: S1 recap question to directions differ (B106-B106.3, 4 panels distinct pictures), S2 answer landing (B106.4+B106.5 one held panel), S3 transformers birth to next-episode journey (B107-B107.2, 3 panels), S4 Chapter One invitation/end card (B107.3-B107.4, 2 panels); beats kept in transcript table order, never sorted (U7 reject / U10-U11 passes)
+04:13:32 step 7 RUN write segments.json + submit note, verify source shas
+04:13:32 step 7 EXIT 0 segments.json + submit note written, source shas match mint
+04:13:40 step 8 RUN 3 deliverable checks from instance front matter
+04:13:40 step 8 EXIT 0 checks run (see TLDR checks line)
+04:13:46 step 9 RUN diagnose check1: grep changelog beat lines in unit transcripts, check jobs.py seal usage
+04:13:46 step 9 EXIT 0 diagnosis gathered
+04:14:17 step 10 RUN diagnose precedent: U12 PROD BLOCKED same changelog-bullet refusal (Production 0411 TLDR); assert flat beat order; remove submit note (format forces positive result); jobs.py state BLOCKED
+04:14:17 step 10 EXIT 0 BLOCKED sealed via engine, order asserted B106..B107.4
+04:14:17 BLOCKED step 4 pdf_segment_check changelog bullets in pinned unit-14 transcript
+04:14:39 DECIDE seal BLOCKED not SUBMITTED, remove submit note, queue TLDR-0412b (cron TLDR-B0412 fails OPS-LANE-TLDR v10 commit regex, 0407 F3 repeat)
+04:14:39 step 11 RUN write TLDR 20261216-0412.md + run OPS-LANE-TLDR v10 deliverable checks
+04:14:39 step 11 EXIT 0 TLDR written, checks run
+04:14:59 step 12 RUN python3 plans/context/jobcommit.py TLDR-0412b "TestB 0412 PDF-SEGMENT-U14 BLOCKED changelog bullets" --files plans/job_instances/PDF-SEGMENT-U14-ravi-PROD.md plans/job_instances/PDF-SEGMENT-U14-ravi-PROD/segments.json plans/hq/lane_tldr/TestB/20261216-0412.md plans/hq/lane_tldr/TestB/20261216-0412.session.log --author ravi
+04:15:02 step 12 EXIT 0 queued TLDR-0412b (queued, not landed)

@@ -156,7 +156,9 @@ def front_matter(text):
 
 # ---------------------------------------------------------------- attempts
 def side_of(inst_id):
-    m = re.search(r'-(ravi|noema)(-[A-Za-z0-9]+)?$', inst_id)
+    # redo suffixes stack (-ravi-R1-R, -ravi-PROD-R): one optional group made
+    # side_of return None and the SEG-IMAGE R1 star never paired (2026-12-16 04:12)
+    m = re.search(r'-(ravi|noema)(-[A-Za-z0-9]+)*$', inst_id)
     return m.group(1) if m else None
 
 
@@ -595,6 +597,10 @@ def selftest():
     check('stream-named reviewer (ravi-tldr2156) counts as ravi', [x['result'] for x in r], ['star'])
     r = rounds_for([A('T-ravi', '1', 'x', '2026-12-16T03:00:00Z', 'ravi-ctx'), A('T-noema', '1', 'x', '2026-12-16T03:01:00Z', 'ravi')])
     check('stream-named self-review still never counts', [x['result'] for x in r], ['pending-review'])
+    check('side_of stacked redo suffix', side_of('PDF-SEG-IMAGE-U7S1-ravi-R1-R'), 'ravi')
+    check('side_of prod redo suffix', side_of('PDF-SEGMENT-U7-noema-PROD-R'), 'noema')
+    r = rounds_for([A('T-U7-ravi-R1-R', '1', 'x', '2026-12-16T03:05:00Z', 'noema'), A('T-U7-noema-R1', '1', 'x', '2026-12-16T03:01:00Z', 'ravi')])
+    check('redo-named run pairs -> star', [x['result'] for x in r], ['star'])
     check('PDF-SEG-IMAGE tracked (D21 five-in-test)', 'PDF-SEG-IMAGE' in [t for _, t, _ in globals()['JOBS']], True)
     check('untracked test type flagged, tracked + -R redo not', untracked_test_types(
         ['PDF-SEG-IMAGE-U7S1-ravi-R1.md', 'PDF-SEG-IMAGE-U7S1-ravi-R1-R.md', 'NEW-TYPE-U8-noema-R2.md', 'PDF-SEGMENT-U11-ravi-PROD.md']),

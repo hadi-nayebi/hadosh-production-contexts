@@ -1,0 +1,136 @@
+[
+ {
+  "job_id": "TLDR-0411",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0411-resp.md",
+   "hq/lane_tldr/Context/20261216-0411-resp.session.log",
+   "hq/lane_tldr/Context/20261216-0411.md",
+   "hq/lane_tldr/Context/20261216-0411.session.log",
+   "hq/team_ravi/context-20261216-0413__context__0413.md",
+   "jobs/ctx/TLDR-0411.md"
+  ],
+  "deletes": [],
+  "lines_added": 75,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 0411 BLOCKED safety check"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0411 blocked escalated",
+  "enqueued_at": 1797412368.1037652
+ },
+ {
+  "job_id": "TLDR-0413",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0407-resp.md",
+   "hq/lane_tldr/TestB/20261216-0407-resp.session.log",
+   "hq/team_ravi/testb-20261216-0412__testb__0412.md",
+   "jobs/ctx/TLDR-0413.md"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 0407 blocked duplicate fm",
+  "enqueued_at": 1797412371.4728076
+ },
+ {
+  "job_id": "TLDR-0412a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-982.lock",
+   "hq/inbox_ravi/r-982.md",
+   "job_instances/PDF-PANEL-IMAGE-U9S1P3-noema-R6.md",
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json",
+   "job_types/_plan_jobs/star_ledger.py"
+  ],
+  "deletes": [],
+  "lines_added": 359,
+  "lines_removed": 120,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "wake0412: share Hadi 04:08 r-980, stamp noema R6 DONE, ledger side_of fix 21 stars 4 graduated, note r-982",
+  "enqueued_at": 1797412383.1213448
+ },
+ {
+  "job_id": "TLDR-P0411",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-0411.md",
+   "hq/lane_tldr/Production/20261216-0411.session.log",
+   "job_instances/PDF-SEGMENT-U12-ravi-PROD.md",
+   "job_instances/PDF-SEGMENT-U12-ravi-PROD/segments.json"
+  ],
+  "deletes": [],
+  "lines_added": 278,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0411 PDF-SEGMENT-U12-ravi-PROD BLOCKED step4 checker vs transcript changelog",
+  "enqueued_at": 1797412441.2526412
+ },
+ {
+  "job_id": "TLDR-0414",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0414.md",
+   "hq/lane_tldr/Context/20261216-0414.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0414 picked none exit5",
+  "enqueued_at": 1797412495.4199529
+ },
+ {
+  "job_id": "TLDR-0412b",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0412.md",
+   "hq/lane_tldr/TestB/20261216-0412.session.log",
+   "job_instances/PDF-SEGMENT-U14-ravi-PROD.md",
+   "job_instances/PDF-SEGMENT-U14-ravi-PROD/segments.json"
+  ],
+  "deletes": [],
+  "lines_added": 175,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0412 PDF-SEGMENT-U14 BLOCKED changelog bullets",
+  "enqueued_at": 1797412502.1883621
+ },
+ {
+  "job_id": "SWEEP-0415",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-0409-resp.md",
+   "hq/team_ravi/production-20261216-0411__production__0411.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

@@ -1,0 +1,11 @@
+session_id: worker-ctx-20261216-0414-01
+04:14:27 step 1 RUN git fetch fresh muse/sz-jobs + check previous TLDR 0411 resp presence + read OPS-LANE-TLDR v10
+04:14:35 step 1 EXIT 0 fetch done; 0411 resp present
+04:14:35 DECIDE proceed claim: previous TLDR paired
+04:14:36 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0414 --side ravi --claim
+04:14:40 step 2 EXIT 5 FINISH OWN FIRST PDF-SEGMENT-U13-ravi-PROD; WARN unreadable PDF-SEG-IMAGE-U8S1-ravi-R2.md
+04:14:40 DECIDE picked none per cron body exit 5 rule; stop, do not claim new
+04:14:41 step 3 RUN write TLDR 20261216-0414.md MINIMAL picked none
+04:14:42 step 3 EXIT 0 TLDR written MINIMAL picked none
+04:14:43 step 4 RUN python3 plans/context/jobcommit.py TLDR-0414 "Context 0414 picked none exit5" --files plans/hq/lane_tldr/Context/20261216-0414.md plans/hq/lane_tldr/Context/20261216-0414.session.log --author ravi
+04:14:55 step 4 EXIT 0 QUEUED TLDR-0414 catalog/done rowless 2 files depth 6
