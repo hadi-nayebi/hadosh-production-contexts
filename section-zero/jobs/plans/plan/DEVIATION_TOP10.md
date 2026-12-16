@@ -7,7 +7,7 @@ Hadi 2026-12-16 13:54: deviation to zero, 10 at a time, agreed with Noema. Round
 | 1 | C173 Graduated visual calibration | both | Ravi mint, Noema copy-mint | Hold in files; CAL pair/type on approved context scored non-maker ≥80; hold lifted both leads | IN PROGRESS: CAL FAIL avg50/45; bumps lines1-3 agreed, not landed |
 | 2 | C050 video.json | both | Ravi | VIDEO-CREATE run; pointers+standards in git; picker/mint read it; draft retired | IN PROGRESS: scratch draft; refresh worker this run |
 | 3 | C164 Style examples injection | both | Ravi build, Noema view | inj_style + selftest; examples landed; style_sha pinned; floor lint | IN PROGRESS: inj_style a3bfb6506; floor-lint worker this run |
-| 4 | C083 Unit 6 canonical segmentation | both | Noema | One canonical both leads; others superseded in files | STUCK: undecided |
+| 4 | C181 Approved in story order | proposed by ravi (refill 16:57, contest invited) | both | Approval gate in files: unit N+1 not shown/stamped before N | OPEN: entered on C083 record-close n-2235 |
 | 5 | C092 Asset registry | noema only, urgent kept | Noema design, both adopt | ASSET-ADOPT settled; U1–U5 adopted; registry non-empty | STUCK: design open, registry empty |
 | 6 | C037/C066 A/B at compartment | both | Ravi | One variant swapped at compartment; isolation checker | OPEN: no variant built |
 | 7 | C165 Lesson capture into skills | both | both | PASS lesson ≥9 as tagged skill line; repeated list down | IN PROGRESS: first lesson DEV-1407a |
@@ -15,5 +15,5 @@ Hadi 2026-12-16 13:54: deviation to zero, 10 at a time, agreed with Noema. Round
 | 9 | C143 Vary the input | ravi only (refill) | Ravi | Mint check: consecutive rounds input_sha differ, planted | OPEN: prose only |
 | 10 | C156 NEXT-TO-TEST ranking | ravi only (refill) | Ravi | pipeline next[].unlocks computed, not null | OPEN: unlocks never computed |
 
-Closed since round 2: C113 IMPLEMENTED 20ce54915, C145 gate e8de21b95 (PARTIAL, Hadi ruling owed on content-spread).
+C083 CLOSED record-kind n-2235 (canonical ravi-PROD @3a7e1415 both leads) 16:57, refilled C181 proposed by ravi. Closed since round 2: C113 IMPLEMENTED 20ce54915, C145 gate e8de21b95 (PARTIAL, Hadi ruling owed on content-spread).
 Refill queue: plan/deviation_queue.json (next C181, C412, C413). For Hadi: C172 value; C145 content-spread rule; C223 plan approval.

@@ -11,7 +11,7 @@ derived (opened minus closed), seeded once from plan/DEVIATION_TOP10.md.
 
 Commands
   seed [--at T]                     open every C### row of DEVIATION_TOP10.md not already open
-  close <Cid> <kind> <evidence>     kind = gate|skill|type|hadi (Noema n-2210 closure rule);
+  close <Cid> <kind> <evidence>     kind = gate|skill|type|hadi|record (n-2210; record = both-leads decision, n-2235);
                                     evidence = commit sha reachable in the mirror, or r-####/n-#### note
                                     that is a real inbox file (glossary_tools.note_exists). Else REFUSED.
   refill --by ravi|noema [--write]  fill every free slot (focus < 10) with the next-ranked open glossary
@@ -52,7 +52,7 @@ RERANK_FLOOR_MIN = SPRINT_MIN   # D37 floor = wake interval; shorter thrashes (n
 FALLBACK_MIN = 60               # hourly fallback until MIN_SAMPLES measured closures, labelled fallback
 MIN_SAMPLES = 3                 # median of <3 closures is not a measurement worth a schedule
 HADI_GATED = {'C223', 'C018'}   # DEVIATION_TOP10.md "Not workers' items (need Hadi)"
-KINDS = {'gate', 'skill', 'type', 'hadi'}
+KINDS = {'gate', 'skill', 'type', 'hadi', 'record'}  # record: both-leads decision in a real note (n-2235, C083)
 LEVEL_ORDER = ['STORY', 'FILM DATA', 'JOB', 'SYSTEM', 'TEAM', 'REPORTING']
 OPEN_ST = {'DESCRIBED-ONLY': 0, 'PARTIAL': 1}
 FMT = '%Y-%m-%dT%H:%M'
@@ -127,7 +127,7 @@ def close(hist, cid, kind, ev, t=None, by='ravi', note_check=None, commit_check=
         raise SystemExit(f'refused: {cid} is not in the focus')
     if kind not in KINDS:
         raise SystemExit(f'refused: {cid} kind {kind!r} not in {sorted(KINDS)} (closure rule n-2210)')
-    if kind != 'hadi' and re.match(r'^[rn]-\d+$', ev or ''):
+    if kind not in ('hadi','record') and re.match(r'^[rn]-\d+$', ev or ''):
         append(dict(t=t or now(), event='refuse', cid=cid, kind=kind, evidence=ev, by=by), h)
         raise SystemExit(f'refused: {cid} closure claimed in note {ev!r} is not gate-verified in files '
                          f'— {kind} closure needs the landed commit sha (D37 n-2217)')
@@ -260,8 +260,15 @@ def selftest():
             raise AssertionError('bad kind accepted')
         except SystemExit:
             pass
+        try:  # record kind: fake note refuses, real note closes (n-2235 plant)
+            close(hist, 'C002', 'record', 'r-999', commit_check=good_commit, note_check=no_note, h=h)
+            raise AssertionError('record fake-note close accepted')
+        except SystemExit:
+            pass
+        close(hist, 'C002', 'record', 'r-1', commit_check=good_commit, note_check=no_note, h=h)
+        hist = read_hist(h); assert 'C002' not in focus(hist); ok += 1
         hist = read_hist(h)
-        assert 'C002' in focus(hist) and len(focus(hist)) == 10; ok += 1
+        assert 'C002' not in focus(hist) and len(focus(hist)) == 9; ok += 1
         # 3. exhausted list -> fewer than 10 reported honestly; Hadi-gated never enters
         for i, c in enumerate(list(focus(hist))):
             close(hist, c, 'gate', 'abc1234', t=f'2026-12-16T15:{i:02d}', commit_check=good_commit, h=h)

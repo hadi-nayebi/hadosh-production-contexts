@@ -1,0 +1,10 @@
+session_id: prod-worker-20261216-1653-a1
+16:55:02 step 1 RUN git fetch muse/sz-jobs; ls previous Production TLDR (1650 has -resp)
+16:55:02 step 1 EXIT 0 fresh head 1960f3c451ef; previous paired
+16:55:02 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1653 --side ravi --run-kind production --claim
+16:58:07 step 2 EXIT 4 NONE claimable; candidates skipped: noema-side ASSET-PLAN/PDF-LEGIBILITY, ASSET-ADOPT not graduated (incl ravi R1s U2/U4)
+16:58:07 DECIDE exit 4 picked none per body step 1: stop, TLDR MINIMAL stamps none/none; repeat starvation is a mint finding
+16:58:07 step 3 RUN write plans/hq/lane_tldr/Production/20261216-1653.md
+16:58:07 step 3 EXIT 0 TLDR written
+16:58:07 step 4 RUN python3 plans/context/jobcommit.py TLDR-P1653 "Production 1653 picked none exit 4" --files plans/hq/lane_tldr/Production/20261216-1653.md plans/hq/lane_tldr/Production/20261216-1653.session.log --author ravi
+16:58:25 step 4 EXIT 0 QUEUED TLDR-P1653 catalog/done (rowless), 2 files, depth 3

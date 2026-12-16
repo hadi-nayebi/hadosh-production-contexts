@@ -1,0 +1,16 @@
+session_id: worker-TestB-1653-40335-1797458032
+16:54:01 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+16:54:07 step 1 EXIT 0 git fetch done
+16:54:18 step 2 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+16:54:18 step 2 EXIT 0 read OPS-LANE-TLDR
+16:54:30 step 3 RUN cat plans/hq/lane_tldr/TestB/20261216-1650.md; ls plans/hq/lane_tldr/TestB/20261216-1650-resp.md
+16:54:30 step 3 EXIT 0 previous TLDR read, resp absent one wake
+16:54:40 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1653 --side ravi --claim
+16:57:16 step 4 EXIT 4 lane_wake output in scratch/testb-wake.txt
+16:57:26 step 5 RUN grep -c SKIPPED ~/workspace/scratch/testb-wake.txt; grep -c "side noema" ~/workspace/scratch/testb-wake.txt; grep -c "not graduated" ~/workspace/scratch/testb-wake.txt; date +%H:%M:%S
+16:57:26 step 5 EXIT 0 counts recorded
+16:57:39 DECIDE picked none exit 4, write MINIMAL TLDR per OPS-LANE-TLDR v11
+16:57:39 step 6 RUN write plans/hq/lane_tldr/TestB/20261216-1653.md
+16:57:39 step 6 EXIT 0 TLDR written
+16:57:51 step 7 RUN python3 plans/context/jobcommit.py TLDR-B1653 "TestB 1653 picked none exit4" --files plans/hq/lane_tldr/TestB/20261216-1653.md plans/hq/lane_tldr/TestB/20261216-1653.session.log --author ravi
+16:58:00 step 7 EXIT 0 jobcommit queued TLDR-B1653
