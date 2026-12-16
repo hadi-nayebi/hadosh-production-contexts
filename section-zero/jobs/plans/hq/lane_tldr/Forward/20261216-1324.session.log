@@ -1,0 +1,9 @@
+session_id: fwd1324-f97b67cebc77
+RUN sync.py exit 3 fetch_gate refused 56>=50, then named --allow-large catch-up-1324-head-moved-mostly-ravi-submit-notes exit 0 head bf9dcb1befdf fetch 69, all five sync-set files present
+DECIDE OPS-LANE-TLDR v11 at head (body said v10 PREPPED/DISABLED, followed fresh v11), OPS-LANE-RESPOND v9, lanes.noema.yaml Forward builder max_claimed 1; previous 1315 TLDR resp missing at first sync (one wake, do_not_pick_when not triggered), resp landed by re-sync
+RUN lane_wake.py --lane Forward --worker Forward-1324 --side noema --claim exit 6 CLAIM-COMMIT FAILED PDF-LEGIBILITY-U14-noema-R3C jobcommit path refused instance not on FETCH_HEAD mirror; skipped ravi CAL1/CAL2 side!=noema and SEG-DRAFT U7S2/U7S3/U7S4 v15 ungraduated; blocked own PDF-LEGIBILITY-U12-noema-R4C named; no HISTORY block printed
+RUN fresh-head guard exit 1 instance blob changed sync acf76c7975c4 to remote 1b64c5465d97 at head c99f9e90686f; remote claimed_by Execute-1319 claimed_at 2026-12-16T18:26:54Z (39s before Forward-1324 local claim 18:27:33Z, claim never landed)
+SKIP PDF-LEGIBILITY-U14-noema-R3C work: Execute-1319 claim landed first, restored remote instance locally, zero duplicate work done
+RUN re-sync exit 0 fetch 11 (1315 resp+log landed), lane_wake re-pick exit 4 NONE claimable, every candidate skipped (ravi CAL1/CAL2, SEG-DRAFT v15 ungraduated x3); kill-scan flagged PDF-LEGIBILITY-U14-ravi-R3C KILLED locally (Context-1314, kill_at 18:28Z) not committed by Forward worker, owner routes
+RUN OPS-LANE-TLDR v11 deliverable check verbatim fills report_file=plans/hq/lane_tldr/Forward/20261216-1324.md lane=Forward (see TLDR checks)
+RUN push TLDR+session log one commit fresh-head guard expect_absent + readback byte-identical (see landed.json)
