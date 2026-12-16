@@ -72,7 +72,7 @@ deliverables:
     && awk -v t='P8' '{for(i=1;i<=NF;i++) if($i==t) f=1} END{exit !f}' plans/job_instances/PDF-SEG-DRAFT-U9S3-ravi-PROD/briefs/P8.txt
 - kind: hq_note
   path: plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U9S3P8-ravi-PROD-submit.md
-  check: python3 plans/core/jobs/container_checks.py note plans/hq/ravi/PDF-PANEL-IMAGE-U9S3P8-ravi-PROD-submit.md --instance PDF-PANEL-IMAGE-U9S3P8-ravi-PROD --keys result
+  check: python3 plans/core/jobs/container_checks.py note plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U9S3P8-ravi-PROD-submit.md --instance PDF-PANEL-IMAGE-U9S3P8-ravi-PROD --keys result
 git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U9S3P8-ravi-PROD

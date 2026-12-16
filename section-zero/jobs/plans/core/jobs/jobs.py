@@ -343,6 +343,15 @@ def mint(tid, fill):
         resolve_placeholders(tid, fm, fill.get("resolve", {}), fill)
     except SystemExit:
         shutil.rmtree(os.path.join(INST, f"{iid}.files"), ignore_errors=True); raise   # no orphan sidecars
+    # queueR207 (U9S2P5/P6 BLOCKED, r-1015): hq_note check named
+    # plans/hq/ravi/<id>-submit.md while target_files named
+    # plans/hq/inbox_ravi/... — seal impossible, found only after claim.
+    # Every submit-note path a deliverable check reads must be a target.
+    for d in fm.get("deliverables") or []:
+        for note in re.findall(r"plans/hq/[\w.-]+/[\w.-]+-submit\.md", str(d.get("check") or "")):
+            if note not in (fm.get("target_files") or []):
+                shutil.rmtree(os.path.join(INST, f"{iid}.files"), ignore_errors=True)
+                raise SystemExit(f"mint {tid}: deliverable check reads submit note {note} not in target_files {fm.get('target_files')} — check/target inbox mismatch seals never (queueR207)")
     write(p, fm, body); return iid
 
 # ---------- readiness ----------
@@ -636,6 +645,8 @@ def selftest():
     ok += expect_fail(mint, "T-FILL", {"objective": "x", "source": [{"path": "src/t.md"}], "target_files": ["u.json"]})  # json w/o paths
     ok += expect_fail(mint, "T-FILL", {"objective": "x", "source": [{"path": "src/t.md", "sha": ""}], "target_files": ["u.md"]})  # n-1951 empty sha refused
     ok += expect_fail(mint, "T-FILL", {"objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "lead_inbox": "plans/hq/inbox_ravi"})  # n-1951 path lead_inbox refused
+    ok += expect_fail(mint, "T-FILL", {"instance_id": "BADNOTE", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["plans/hq/inbox_ravi/BADNOTE-submit.md"], "deliverables": [{"kind": "hq_note", "path": "plans/hq/inbox_ravi/BADNOTE-submit.md", "check": "python3 plans/core/jobs/container_checks.py note plans/hq/ravi/BADNOTE-submit.md --instance BADNOTE --keys result"}]})  # queueR207 check/target inbox mismatch refused
+    _gn = mint("T-FILL", {"instance_id": "GOODNOTE", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["plans/hq/inbox_ravi/GOODNOTE-submit.md"], "deliverables": [{"kind": "hq_note", "path": "plans/hq/inbox_ravi/GOODNOTE-submit.md", "check": "python3 plans/core/jobs/container_checks.py note plans/hq/inbox_ravi/GOODNOTE-submit.md --instance GOODNOTE --keys result"}]}); assert _gn == "GOODNOTE"; ok += 1  # queueR207 matching note path mints
     a = mint("T-FILL", {"instance_id": "A", "objective": "fill", "source": [{"path": os.path.join(d, "src", "t.md")}],
                         "target_files": ["u.json"], "target_paths": ["/beats/*/text"], "scope": {"unit": "u1", "beat": "B1"}})
     b = mint("T-FILL", {"instance_id": "B", "objective": "fill", "source": [{"path": os.path.join(d, "src", "t.md")}],
