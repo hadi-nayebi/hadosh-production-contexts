@@ -1,0 +1,10 @@
+session_id: ravi-testb-20261216-1431-w1
+14:31:34 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-TLDR v11 + previous TLDR 1411 (no resp yet)
+14:31:34 step 1 EXIT 0 FETCH_HEAD ef76f56d6 batch 14:30
+14:31:38 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1431 --side ravi --claim
+14:32:01 step 2 EXIT 4 NONE claimable, 7 SKIPPED side noema != ravi, blocked own PDF-FRESH-CHECK-U8-ravi-R1
+14:32:01 DECIDE picked none MINIMAL per exit 4; previous 1411 TLDR still has no -resp file
+14:32:22 step 3 RUN write TLDR plans/hq/lane_tldr/TestB/20261216-1431.md (MINIMAL picked none)
+14:32:22 step 3 EXIT 0 TLDR written
+14:32:22 step 4 RUN python3 plans/context/jobcommit.py TLDR-B1431 "TestB 1431 lane TLDR picked none exit4" --files plans/hq/lane_tldr/TestB/20261216-1431.md plans/hq/lane_tldr/TestB/20261216-1431.session.log --author ravi
+14:32:28 step 4 EXIT 0 QUEUED TLDR-B1431 (2 files, depth 10)
