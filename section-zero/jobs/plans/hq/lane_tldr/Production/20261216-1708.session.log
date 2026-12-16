@@ -1,0 +1,9 @@
+session_id: prod-1708-1797458917-91542
+17:08:42 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+17:08:43 step 1 EXIT 0 094417cfd7ff
+17:08:47 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1708 --side ravi --run-kind production --claim
+17:09:21 step 2 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none SKIPPED ASSET-PLAN-U3-noema-R13: side noema != ravi SKIPPED ASSET-PLAN-U1-noema-R11: side noema != ravi SKIPPED ASSET-PLAN-U4-noema-R14: side noema != ravi SKIPPED PDF-LEGIBILITY-U13-noe
+17:09:35 DECIDE exit 4 picked none per body step 1; stop, no claim
+17:09:35 step 3 RUN write TLDR plans/hq/lane_tldr/Production/20261216-1708.md
+17:09:35 step 3 EXIT 0 TLDR written
+17:09:48 step 4 RUN python3 plans/context/jobcommit.py TLDR-P1708 "Production 1708 picked none exit 4" --files plans/hq/lane_tldr/Production/20261216-1708.md plans/hq/lane_tldr/Production/20261216-1708.session.log --author ravi
