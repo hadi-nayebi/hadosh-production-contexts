@@ -1,0 +1,7 @@
+session_id: fwd1445-ea816538ea9a
+RUN sync.py exit 0 head 6852d83d3c22a7ce71593b706ae1228ad9ec6111 fetch 105 allow-large catch-up-1445-head-moved-since-1415 all five sync-set files present
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v10 lanes.noema.yaml Forward builder max_claimed 1 exit 0
+DECIDE previous Forward TLDR 20261216-1345 has no -resp at fresh head and intervening 1415 wake claimed ASSET-PLAN-U1-noema-R7, so missing response for more than one wake: MINIMAL, claim nothing
+DECIDE Forward already holds CLAIMED ASSET-PLAN-U1-noema-R7 claimed_by Forward-1415 claimed_at 2026-12-16T19:29:05Z kill_at 2026-12-16T20:09:05Z and PDF-LEGIBILITY-U1-noema-CAL1 CLAIMED claimed_by Forward-1345 past kill_at 2026-12-16T19:11:07Z; do not pick new, do not steal R7 from possibly active 1415 worker
+SKIP lane_wake --claim not run: claim nothing under missing-resp rule and max_claimed already exceeded in state
+RUN v11 TLDR shape components (picked/stamps/checks/commit/findings/session/history_read/actions/worker_session each once, stamps-none regex, queued TLDR-1445) exit 0
