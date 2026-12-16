@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T19:23:43.410031+00:00",
+ "generated": "2026-12-16T19:24:22.973384+00:00",
  "jobs": [
   {
    "job": "1",
@@ -3360,6 +3360,10 @@
      "2026-12-16T12:31:08+00:00"
     ],
     [
+     "PDF-SEG-DRAFT-ravi-r17.md",
+     "2026-12-16T19:19:59+00:00"
+    ],
+    [
      "PDF-SEG-DRAFT-ravi-r7.md",
      "2026-12-16T02:23:17+00:00"
     ],
@@ -6458,6 +6462,10 @@
      "2026-12-16T07:36:02-05:00"
     ],
     [
+     "OPS-LANE-RESPOND-noema-r8.md",
+     "2026-12-16T14:19:03-05:00"
+    ],
+    [
      "OPS-LANE-RESPOND-noema-resp3.md",
      "2026-12-16T02:13:15-05:00"
     ],
@@ -8130,11 +8138,13 @@
      "instance": "ASSET-PLAN-U1-ravi-R7",
      "side": "ravi",
      "version": "20",
-     "lifecycle": "SUBMITTED",
+     "lifecycle": "DONE",
      "own_minutes": 3.7,
      "input_sha": "903f9070,6d749a92,9a1a7c6a,99451b01",
      "done": "2026-12-16T19:03:35+00:00",
-     "reviews": []
+     "reviews": [
+      "noema-queueR284:yes"
+     ]
     },
     {
      "instance": "ASSET-PLAN-U1-noema-R7",
@@ -8147,33 +8157,57 @@
      "reviews": []
     },
     {
-     "instance": "ASSET-PLAN-U3-ravi-R8",
-     "side": "ravi",
+     "instance": "ASSET-PLAN-U3-noema-R8",
+     "side": "noema",
      "version": "20",
-     "lifecycle": "SUBMITTED",
-     "own_minutes": 3.9,
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
      "input_sha": "903f9070,6d749a92,e28a7417,6782d2d6",
-     "done": "2026-12-16T19:15:51+00:00",
+     "done": null,
      "reviews": []
     },
     {
-     "instance": "ASSET-PLAN-U4-ravi-R9",
+     "instance": "ASSET-PLAN-U3-ravi-R8",
      "side": "ravi",
      "version": "20",
-     "lifecycle": "CLAIMED",
+     "lifecycle": "DONE",
+     "own_minutes": 3.9,
+     "input_sha": "903f9070,6d749a92,e28a7417,6782d2d6",
+     "done": "2026-12-16T19:15:51+00:00",
+     "reviews": [
+      "ravi-tldr1414:yes"
+     ]
+    },
+    {
+     "instance": "ASSET-PLAN-U4-noema-R9",
+     "side": "noema",
+     "version": "20",
+     "lifecycle": "CLAIMABLE",
      "own_minutes": null,
      "input_sha": "903f9070,6d749a92,706cbec7,d69ac595",
      "done": null,
      "reviews": []
     },
     {
+     "instance": "ASSET-PLAN-U4-ravi-R9",
+     "side": "ravi",
+     "version": "20",
+     "lifecycle": "DONE",
+     "own_minutes": 5.4,
+     "input_sha": "903f9070,6d749a92,706cbec7,d69ac595",
+     "done": "2026-12-16T19:17:41+00:00",
+     "reviews": [
+      "ravi-tldr1414:yes"
+     ]
+    },
+    {
      "instance": "ASSET-PLAN-U5-ravi-R10",
      "side": "ravi",
      "version": "20",
-     "lifecycle": "PENDING",
-     "own_minutes": null,
+     "lifecycle": "SUBMITTED",
+     "own_minutes": 3.7,
      "input_sha": "903f9070,6d749a92,ca143188,5ada5f9b",
-     "done": null,
+     "done": "2026-12-16T19:21:12+00:00",
      "reviews": []
     }
    ],
@@ -8351,6 +8385,26 @@
      "input_sha": "",
      "done": null,
      "reviews": []
+    },
+    {
+     "instance": "PDF-FRESH-CHECK-U10-ravi-R2-R",
+     "side": "ravi",
+     "version": "10",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "",
+     "done": null,
+     "reviews": []
+    },
+    {
+     "instance": "PDF-FRESH-CHECK-U8-ravi-R1-R",
+     "side": "ravi",
+     "version": "10",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "",
+     "done": null,
+     "reviews": []
     }
    ],
    "rounds": [],
@@ -8515,11 +8569,13 @@
      "instance": "PDF-LEGIBILITY-U14-noema-R3C",
      "side": "noema",
      "version": "12",
-     "lifecycle": "SUBMITTED",
+     "lifecycle": "DONE",
      "own_minutes": 3.0,
      "input_sha": "903f9070,6b0834fa,bdba6e4f,a8dea155,242dbcf7,a1e6eeb8,0d53961d",
      "done": "2026-12-16T18:29:53+00:00",
-     "reviews": []
+     "reviews": [
+      "ravi-tldr1414:yes"
+     ]
     },
     {
      "instance": "PDF-LEGIBILITY-U12-ravi-R4C",
@@ -8537,7 +8593,7 @@
      "instance": "PDF-LEGIBILITY-U14-ravi-R3C",
      "side": "ravi",
      "version": "12",
-     "lifecycle": "CLAIMED",
+     "lifecycle": "INVALIDATED",
      "own_minutes": null,
      "input_sha": "903f9070,6b0834fa,bdba6e4f,a8dea155,242dbcf7,a1e6eeb8,0d53961d",
      "done": null,
@@ -8581,6 +8637,16 @@
      "own_minutes": 1.9,
      "input_sha": "903f9070,706cbec7,2f96a743,785970ac",
      "done": "2026-12-16T18:47:12+00:00",
+     "reviews": []
+    },
+    {
+     "instance": "PDF-LEGIBILITY-U14-ravi-R3D",
+     "side": "ravi",
+     "version": "13",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "903f9070,6b0834fa,bdba6e4f,a8dea155,242dbcf7,a1e6eeb8,0d53961d",
+     "done": null,
      "reviews": []
     }
    ],
@@ -8629,6 +8695,15 @@
      "held": false,
      "same_version": false,
      "end": "2026-12-16T18:45:04+00:00"
+    },
+    {
+     "ravi": "PDF-LEGIBILITY-U12-ravi-R4C",
+     "noema": "PDF-LEGIBILITY-U14-noema-R3C",
+     "result": "failed",
+     "same_input": false,
+     "held": false,
+     "same_version": true,
+     "end": "2026-12-16T19:17:53+00:00"
     }
    ],
    "stars": [],
@@ -8662,13 +8737,13 @@
   "total_jobs": 101,
   "remaining_stars": 472,
   "held_rounds": 0,
-  "runs_total": 414,
-  "runs_untimed": 53,
-  "failed_rounds": 182,
-  "worker_min_total": 655.4,
+  "runs_total": 419,
+  "runs_untimed": 56,
+  "failed_rounds": 183,
+  "worker_min_total": 664.5,
   "peak_concurrent_runs": 4,
-  "worker_min_per_star": 19.86,
-  "runs_per_star": 12.55,
+  "worker_min_per_star": 20.14,
+  "runs_per_star": 12.7,
   "fix_versions_per_star": 0.64,
   "wall_min_per_star_mean": 51.4,
   "projection": {
@@ -8677,19 +8752,19 @@
    "rate_low": 1.81,
    "rate_mid": 1.92,
    "rate_high": 1.92,
-   "hours_low_rate": 261.3,
+   "hours_low_rate": 261.5,
    "hours_mid_rate": 246.0,
    "hours_high_rate": 246.0,
    "ceiling_rate_3_open": 3.29,
    "hours_ceiling": 143.5,
-   "busy_run_min": 459.8
+   "busy_run_min": 465.1
   },
   "capacity": {
    "max_concurrent_workers_model": 12,
    "peak_concurrent_runs_measured": 4,
-   "load1": 6.32,
+   "load1": 5.34,
    "cpus": 4,
-   "load_ratio": 1.58,
+   "load_ratio": 1.33,
    "under_ceiling": false
   },
   "catalog_phrase": "101 counted + 1 unlisted draft (TLDR-NOEMA)",
@@ -8699,6 +8774,6 @@
  "unlisted_drafts": [
   "TLDR-NOEMA"
  ],
- "git_ref": "5c2a94bd6",
+ "git_ref": "2f02d9065",
  "untracked_test_types": []
 }

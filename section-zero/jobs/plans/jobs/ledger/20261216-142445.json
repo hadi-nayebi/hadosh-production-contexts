@@ -1,0 +1,142 @@
+[
+ {
+  "job_id": "TLDR-1106a",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 125,
+  "lines_removed": 45,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSEMBLE R3 star3 stamp + 8 production stamps + U11S6 SEG-IMAGE mint + ASSEMBLE U10 R4 v11 mint with score pin + ledger/pipeline",
+  "enqueued_at": 1797438861.312019
+ },
+ {
+  "job_id": "TLDR-1202d",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star ledger hash-format normalization (ASSEMBLE 4/5, 29 stars) + r-1052 to Noema",
+  "enqueued_at": 1797441203.2526228
+ },
+ {
+  "job_id": "MAIN-1336h",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star holds: ASSEMBLE R5 HELD (r-1082, font open/diverged) excluded from totals; ledger 29 stars 5/101 ASSEMBLE 4/5",
+  "enqueued_at": 1797446183.6421082
+ },
+ {
+  "job_id": "TLDR-1414d",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star ledger JOBS derived from test instances (n-2211 agreement), selftest 60/60, ledger rerun",
+  "enqueued_at": 1797448932.6455655
+ },
+ {
+  "job_id": "TLDR-1414e",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star ledger rerun derived JOBS: 33 stars, ASSET-PLAN 3/5 now counted, FRESH/LEGIBILITY 0/5 listed",
+  "enqueued_at": 1797449030.2540987
+ },
+ {
+  "job_id": "MAIN-1424n",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/_alloc/r-1110.lock",
+   "hq/inbox_ravi/_alloc/r-1111.lock",
+   "hq/inbox_ravi/_alloc/r-1112.lock",
+   "hq/inbox_ravi/r-1110.md",
+   "hq/inbox_ravi/r-1111.md",
+   "hq/inbox_ravi/r-1112.md"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "shares Hadi 14:19+14:23 (r-1110/r-1111) + main decisions 14:19-14:24 (r-1112)",
+  "enqueued_at": 1797449055.9084086
+ },
+ {
+  "job_id": "TLDR-P1423",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1423.md",
+   "hq/lane_tldr/Production/20261216-1423.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1423 picked none",
+  "enqueued_at": 1797449074.307659
+ },
+ {
+  "job_id": "SWEEP-1424",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1420-resp.md",
+   "hq/team_ravi/production-20261216-1422__production__1422.md"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

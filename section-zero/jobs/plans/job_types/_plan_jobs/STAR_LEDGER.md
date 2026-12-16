@@ -1,6 +1,6 @@
 # Star ledger — 5 stars to graduate
 
-Generated 2026-12-16T19:23:43.410031+00:00 from git (`muse/sz-jobs`), by `_plan_jobs/star_ledger.py`. Stars 33 · graduated 6/101 · 472 stars to go. Catalog: 101 counted + 1 unlisted draft (TLDR-NOEMA); star denominator 505.
+Generated 2026-12-16T19:24:22.973384+00:00 from git (`muse/sz-jobs`), by `_plan_jobs/star_ledger.py`. Stars 33 · graduated 6/101 · 472 stars to go. Catalog: 101 counted + 1 unlisted draft (TLDR-NOEMA); star denominator 505.
 
 ## Stars
 
@@ -46,15 +46,15 @@ Generated 2026-12-16T19:23:43.410031+00:00 from git (`muse/sz-jobs`), by `_plan_
 |---|---|---|---|---|---|---|---|
 | 1 | PDF-SEGMENT | 5/5 | 26 | 3 | v16 | none | 11 |
 | 2 | PDF-SEG-CONTEXT | 5/5 | 69 | 50 | v12 | none | 8 |
-| 3 | PDF-SEG-DRAFT | 5/5 | 67 | 2 | v16 | v16 | 16 |
+| 3 | PDF-SEG-DRAFT | 5/5 | 67 | 2 | v16 | v16 | 17 |
 | 4 | PDF-PANEL-IMAGE | 5/5 | 142 | 109 | v8 | none | 0 |
 | 5 | OPS-LANE-TLDR | 0/5 | 0 | 0 | v11 | none | 22 |
-| 6 | OPS-LANE-RESPOND | 0/5 | 0 | 0 | v10 | none | 14 |
+| 6 | OPS-LANE-RESPOND | 0/5 | 0 | 0 | v10 | none | 15 |
 | 7 | PDF-SEG-IMAGE | 5/5 | 59 | 13 | v11 | none | 2 |
 | 8 | PDF-ASSEMBLE | 5/5 | 12 | 0 | v13 | none | 4 |
-| 9 | ASSET-PLAN | 3/5 | 17 | 0 | v20 | v20 | 0 |
-| 10 | PDF-FRESH-CHECK | 0/5 | 2 | 0 | v10 | v10 | 0 |
-| 11 | PDF-LEGIBILITY | 0/5 | 20 | 5 | v13 | v9, v10, v11, v12, v13 | 2 |
+| 9 | ASSET-PLAN | 3/5 | 19 | 0 | v20 | v20 | 0 |
+| 10 | PDF-FRESH-CHECK | 0/5 | 4 | 0 | v10 | v10 | 0 |
+| 11 | PDF-LEGIBILITY | 0/5 | 21 | 6 | v13 | v9, v10, v11, v12, v13 | 2 |
 
 ## Every run
 
@@ -447,13 +447,17 @@ Generated 2026-12-16T19:23:43.410031+00:00 from git (`muse/sz-jobs`), by `_plan_
 | ASSET-PLAN-U4-noema-R5 | v20 | CLAIMABLE | untimed | 903f9070,6d749a92,706cbec7,d69ac595 | - | - |
 | ASSET-PLAN-U2-ravi-R6 | v20 | DONE | 2.3 | 903f9070,6d749a92,4153b3a0,d0196a10 | 13:55 | noema-queueR283:yes |
 | ASSET-PLAN-U2-noema-R6 | v20 | CLAIMABLE | untimed | 903f9070,6d749a92,4153b3a0,d0196a10 | - | - |
-| ASSET-PLAN-U1-ravi-R7 | v20 | SUBMITTED | 3.7 | 903f9070,6d749a92,9a1a7c6a,99451b01 | 14:03 | - |
+| ASSET-PLAN-U1-ravi-R7 | v20 | DONE | 3.7 | 903f9070,6d749a92,9a1a7c6a,99451b01 | 14:03 | noema-queueR284:yes |
 | ASSET-PLAN-U1-noema-R7 | v20 | CLAIMABLE | untimed | 903f9070,6d749a92,9a1a7c6a,99451b01 | - | - |
-| ASSET-PLAN-U3-ravi-R8 | v20 | SUBMITTED | 3.9 | 903f9070,6d749a92,e28a7417,6782d2d6 | 14:15 | - |
-| ASSET-PLAN-U4-ravi-R9 | v20 | CLAIMED | untimed | 903f9070,6d749a92,706cbec7,d69ac595 | - | - |
-| ASSET-PLAN-U5-ravi-R10 | v20 | PENDING | untimed | 903f9070,6d749a92,ca143188,5ada5f9b | - | - |
+| ASSET-PLAN-U3-noema-R8 | v20 | CLAIMABLE | untimed | 903f9070,6d749a92,e28a7417,6782d2d6 | - | - |
+| ASSET-PLAN-U3-ravi-R8 | v20 | DONE | 3.9 | 903f9070,6d749a92,e28a7417,6782d2d6 | 14:15 | ravi-tldr1414:yes |
+| ASSET-PLAN-U4-noema-R9 | v20 | CLAIMABLE | untimed | 903f9070,6d749a92,706cbec7,d69ac595 | - | - |
+| ASSET-PLAN-U4-ravi-R9 | v20 | DONE | 5.4 | 903f9070,6d749a92,706cbec7,d69ac595 | 14:17 | ravi-tldr1414:yes |
+| ASSET-PLAN-U5-ravi-R10 | v20 | SUBMITTED | 3.7 | 903f9070,6d749a92,ca143188,5ada5f9b | 14:21 | - |
 | PDF-FRESH-CHECK-U8-ravi-R1 | v9 | BLOCKED | untimed | - | - | - |
 | PDF-FRESH-CHECK-U10-ravi-R2 | v9 | BLOCKED | untimed | - | - | - |
+| PDF-FRESH-CHECK-U10-ravi-R2-R | v10 | CLAIMABLE | untimed | - | - | - |
+| PDF-FRESH-CHECK-U8-ravi-R1-R | v10 | CLAIMABLE | untimed | - | - | - |
 | PDF-LEGIBILITY-U10-ravi-R1 | v8 | DONE | 0.8 | 903f9070,7125ffa9,6964f6bc,67367eb6,e3cd8e93,e1a77c7f,ce0d0669,d8fcf85d,ba64f711 | 12:24 | tldr1222:yes |
 | PDF-LEGIBILITY-U9-ravi-R2 | v8 | DONE | 1.1 | 903f9070,edd88029,e84955f1,dc6eea62,17af0a33,e5cded56,dadbf851,c3dcdb71 | 12:27 | noema-queueR272:yes |
 | PDF-LEGIBILITY-U10-noema-R1 | v9 | DONE | 2.1 | 903f9070,7125ffa9,6964f6bc,67367eb6,e3cd8e93,e1a77c7f,ce0d0669,d8fcf85d,ba64f711 | 13:15 | ravi-tldr1343:yes |
@@ -467,33 +471,34 @@ Generated 2026-12-16T19:23:43.410031+00:00 from git (`muse/sz-jobs`), by `_plan_
 | PDF-LEGIBILITY-U14-ravi-R3V11 | v11 | HELD | untimed | 903f9070,6b0834fa,bdba6e4f,a8dea155,242dbcf7,a1e6eeb8,0d53961d | - | - |
 | PDF-LEGIBILITY-U12-ravi-R4V11 | v11 | HELD | untimed | 903f9070,85fa04d7,64288c9a,58dbcc31,374d870a,253d78a4,86202867,1fa7bbc6,52fc77e5,5d70bd6b | - | - |
 | PDF-LEGIBILITY-U12-noema-R4C | v12 | CLAIMABLE | untimed | 903f9070,85fa04d7,64288c9a,58dbcc31,374d870a,253d78a4,86202867,1fa7bbc6,52fc77e5,5d70bd6b | - | - |
-| PDF-LEGIBILITY-U14-noema-R3C | v12 | SUBMITTED | 3.0 | 903f9070,6b0834fa,bdba6e4f,a8dea155,242dbcf7,a1e6eeb8,0d53961d | 13:29 | - |
+| PDF-LEGIBILITY-U14-noema-R3C | v12 | DONE | 3.0 | 903f9070,6b0834fa,bdba6e4f,a8dea155,242dbcf7,a1e6eeb8,0d53961d | 13:29 | ravi-tldr1414:yes |
 | PDF-LEGIBILITY-U12-ravi-R4C | v12 | DONE | 1.6 | 903f9070,85fa04d7,64288c9a,58dbcc31,374d870a,253d78a4,86202867,1fa7bbc6,52fc77e5,5d70bd6b | 13:19 | noema-queueR278:yes |
-| PDF-LEGIBILITY-U14-ravi-R3C | v12 | CLAIMED | untimed | 903f9070,6b0834fa,bdba6e4f,a8dea155,242dbcf7,a1e6eeb8,0d53961d | - | - |
+| PDF-LEGIBILITY-U14-ravi-R3C | v12 | INVALIDATED | untimed | 903f9070,6b0834fa,bdba6e4f,a8dea155,242dbcf7,a1e6eeb8,0d53961d | - | - |
 | PDF-LEGIBILITY-U1-noema-CAL1 | v13 | CLAIMED | untimed | 903f9070,e5f751ae,99451b01,aba87e70 | - | - |
 | PDF-LEGIBILITY-U1-ravi-CAL1 | v13 | SUBMITTED | 0.2 | 903f9070,e5f751ae,99451b01,aba87e70 | 13:45 | - |
 | PDF-LEGIBILITY-U4-noema-CAL2 | v13 | CLAIMABLE | untimed | 903f9070,706cbec7,2f96a743,785970ac | - | - |
 | PDF-LEGIBILITY-U4-ravi-CAL2 | v13 | SUBMITTED | 1.9 | 903f9070,706cbec7,2f96a743,785970ac | 13:47 | - |
+| PDF-LEGIBILITY-U14-ravi-R3D | v13 | CLAIMABLE | untimed | 903f9070,6b0834fa,bdba6e4f,a8dea155,242dbcf7,a1e6eeb8,0d53961d | - | - |
 
 ## Totals
 
-- Runs: 414 (53 untimed) · failed rounds 182
-- Cost: worker-minutes per star 19.86 (runs only; cross-reviews and owner fixes carry no start stamp yet, so they are not in this number)
-- Runs per star 12.55 · fix versions per star 0.64
+- Runs: 419 (56 untimed) · failed rounds 183
+- Cost: worker-minutes per star 20.14 (runs only; cross-reviews and owner fixes carry no start stamp yet, so they are not in this number)
+- Runs per star 12.7 · fix versions per star 0.64
 - Duration: mean wall-minutes per star 51.4 (round start or previous star → star, waits included)
 - Peak concurrent runs measured 4
 
 ## Projection (estimate)
 
 - Throughput across open jobs together: 1.81–1.92 stars per wall-hour (middle 1.92).
-- 472 stars to go → about 246.0–261.3 wall-hours (middle 246.0), if the rate holds. An estimate, not a commitment.
+- 472 stars to go → about 246.0–261.5 wall-hours (middle 246.0), if the rate holds. An estimate, not a commitment.
 - Ceiling if all three open jobs keep one round in flight at the measured per-star pace: 3.29 stars/h → about 143.5 wall-hours. Not reached yet: rounds have mostly waited on reviews and fixes, not run side by side.
-- Based on 33 stars, 53 untimed run(s); first rounds of easy PDF jobs, so later jobs may be slower.
+- Based on 33 stars, 56 untimed run(s); first rounds of easy PDF jobs, so later jobs may be slower.
 
 ## Capacity check
 
 - Model: 3 open jobs × (2 runs + 2 cross-reviews) = up to 12 concurrent workers; measured peak concurrent runs 4.
-- Machine now: load 6.32 on 4 CPUs = 158% (ceiling 80%) → over ceiling.
+- Machine now: load 5.34 on 4 CPUs = 133% (ceiling 80%) → over ceiling.
 
 ## How the estimate is computed
 
