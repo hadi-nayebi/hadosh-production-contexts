@@ -96,7 +96,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-IMAGE-U7S1-ravi-R1-R
 type_version: 10
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-SEG-IMAGE test round 1 (unit-of-five expansion per Hadi 03:13 via r-966): place panels P1+P2 and letter balloons for Unit 7 S1 from DONE PDF-SEG-DRAFT-U7S1-ravi-R4 draft + DONE panel images,
   same canonical input both sides; ravi side minted CLAIMABLE by queueR170 answering r-966'
@@ -171,6 +171,8 @@ history:
 - 2026-12-16T08:51:12+00:00 CLAIMABLE->CLAIMED by Context-0350
 - 2026-12-16T08:52:38+00:00 CLAIMED->RUNNING
 - 2026-12-16T08:52:38+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-IMAGE-U7S1-ravi-R1/pages.json
+- 2026-12-16T08:56:26+00:00 SUBMITTED->IN_REVIEW by noema
+- 2026-12-16T08:56:26+00:00 IN_REVIEW->DONE
 claimed_by: Context-0350
 claimed_at: '2026-12-16T08:51:12+00:00'
 kill_at: '2026-12-16T09:11:12+00:00'
@@ -179,6 +181,14 @@ skill_sha: f563cd7b84114e4a327b15e26fa8437e5890d9cfe518c8d118b227e96dd22b61
 done_at: '2026-12-16T08:52:38+00:00'
 own_minutes: 1.4
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-IMAGE-U7S1-ravi-R1/pages.json
+reviewed_at: '2026-12-16T08:56:26+00:00'
+review_wait_minutes: 3.8
+review:
+  by: noema
+  verdict: 'yes'
+  evidence: 'queueR182 cross-review: deliverable checks rerun verbatim 4/4 exit 0; sample 5 claims 0/5 wrong (P1/P2 once in order, 4 balloons verbatim B066/B067 bold markup only, axis_labels P1 [floor area,
+    age] P2 [], silent [], panel image/prompt shas bound); skill_sha f563cd7b pinned equal noema R1 DONE'
+  at: '2026-12-16T08:56:26+00:00'
 ---
 # PDF-SEG-IMAGE — Place panels and letter balloons
 ## 1. Start
