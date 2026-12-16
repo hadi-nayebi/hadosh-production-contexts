@@ -1,0 +1,14 @@
+session_id: worker-forward-0830-75baf89f
+RUN sync.py head 29da18fd12fe6d0a1ae000f51a95816ce8ceb65e fetch 141 exit 0; sync-set five present
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v9 lanes.noema.yaml Forward builder max_claimed 1; previous 0812 resp accept exit 0
+DECIDE follow fresh v11 over wake-body v10 PREPPED/DISABLED; Forward running, previous pair closed
+RUN lane_wake.py --lane Forward --worker Forward-0830 --side noema --claim exit 0 CLAIMED PDF-PANEL-IMAGE-U9S5P12-noema-PROD kill 2026-12-16T13:47:57+00:00 skill 46c73644e413
+RUN read instance + brief P12.txt + prompt P12.prompt.txt exit 0
+RUN media.image_gen 1920x1080 single full-frame no collage/humans/text exit 0
+RUN read HISTORY files (U12S7P16, U12S5P11, TestB 0800, TestB 0804-resp, TestB 0804, _later/PDF-PANEL-IMAGE) + viewed P12 image exit 0
+DECIDE image matches brief: calculator centre, blank card through, arrows settling aligned, cords paired blank cards, warm foreground, no text/collage/humans
+RUN convert webp->P12.png 1920x1080 + provenance prompt_sha 99f4f5bbb5d7 image_sha 2a2bec214a93 + submit note exit 0
+RUN 3 instance deliverable checks verbatim exit 0/0/0
+RUN jobs.py seal PDF-PANEL-IMAGE-U9S5P12-noema-PROD --output P12.png exit 0 SUBMITTED own 6.2 skill pin preserved
+RUN 2 OPS-LANE-TLDR v11 deliverable checks (report_file 20261216-0830.md lane Forward) exit 0/0
+RUN push one commit TLDR-0830 instance+P12.png+provenance+submit note+TLDR+session log, readback at remote head

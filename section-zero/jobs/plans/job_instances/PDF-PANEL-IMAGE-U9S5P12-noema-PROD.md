@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U9S5P12-noema-PROD
 type_version: 8
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: PANEL-IMAGE production panel P12 image for Unit 9 S5 from DONE PDF-SEG-DRAFT-U9S5-ravi-PROD draft; graduated type, last U9 panel so SEG-IMAGE S5 then ASSEMBLE can qualify (n-2117/n-2119); CLAIMABLE
   lane pick, not a star round; not shown to Hadi before Unit 6 stamped
@@ -108,10 +108,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Forward-0830
+claimed_at: '2026-12-16T13:37:57+00:00'
+done_at: '2026-12-16T13:44:12+00:00'
+own_minutes: 6.2
 attempts: 0
 writer: Ravi
 reviewer_writer: Noema
@@ -131,7 +131,13 @@ priority: 19
 history:
 - 2026-12-16T13:21:13+00:00 PLANNED->PENDING minted
 - 2026-12-16T13:21:20+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T13:37:57+00:00 CLAIMABLE->CLAIMED by Forward-0830
+- 2026-12-16T13:44:12+00:00 CLAIMED->RUNNING
+- 2026-12-16T13:44:12+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/forward-20261216-0830/repo/section-zero/jobs/P12.png
+kill_at: '2026-12-16T13:47:57+00:00'
+skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
+skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
+seal_output: /home/hatch/workspace/forward-20261216-0830/repo/section-zero/jobs/P12.png
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start
