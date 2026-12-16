@@ -1,0 +1,10 @@
+session_id: exec1031-6a29ffd2f9b9
+RUN sync head 0951fa3139 fetch 37 exit 0 syncset 5/5
+RUN read OPS-LANE-TLDR v11 (body v10 follow fresh) RESPOND v9 lanes Execute=builder exit 0
+RUN read prev 1004 TLDR+resp pair complete decision accept exit 0
+RUN lane_wake Execute-1031 --side noema --claim exit 6 picked PDF-PANEL-IMAGE-U11S4P10-noema-PROD claim-commit path refusal jobcommit missing plans/ prefix
+DECIDE push claim guarded before work; abort if head moved on instance
+RUN claim push exit 0 landed 4410e2f529e9 readback ok
+RUN media.image_gen verbatim P10 prompt 1920x1080 exit 0 viewed sentence-arrow joining stack above boat+keeper total arrow to lantern no text
+RUN deliverable checks 3/3 exit 0 dims/content/still provenance note
+RUN jobs.py seal exit 0 SUBMITTED done 15:41:15Z own 4.4
