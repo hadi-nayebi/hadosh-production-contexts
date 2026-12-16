@@ -50,9 +50,7 @@
    "id": "S3",
    "beats": [
     "B071",
-    "B076",
-    "B073",
-    "B075.1"
+    "B076"
    ],
    "panels": [
     {
@@ -66,7 +64,17 @@
      "beats": [
       "B076"
      ]
-    },
+    }
+   ],
+   "consolidations": []
+  },
+  {
+   "id": "S4",
+   "beats": [
+    "B073",
+    "B075.1"
+   ],
+   "panels": [
     {
      "id": "P7",
      "beats": [
@@ -83,7 +91,7 @@
    "consolidations": []
   },
   {
-   "id": "S4",
+   "id": "S5",
    "beats": [
     "B072",
     "B078"
@@ -105,7 +113,7 @@
    "consolidations": []
   },
   {
-   "id": "S5",
+   "id": "S6",
    "beats": [
     "B081",
     "B082"
@@ -127,7 +135,7 @@
    "consolidations": []
   },
   {
-   "id": "S6",
+   "id": "S7",
    "beats": [
     "B079"
    ],

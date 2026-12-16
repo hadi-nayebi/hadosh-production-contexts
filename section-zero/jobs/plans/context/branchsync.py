@@ -433,6 +433,11 @@ def reconcile(rem, queued, get_blob, in_scope=lambda rel: True, deletes=frozense
             out, rc = merge3(local, bd, theirs)
             if rc == 0:
                 open(p, 'wb').write(out); res['merged'] += 1; res['push'].add(rel); continue
+            if rel == 'hq/HQ.json':                             # CONFLICT-ALERT-0400: append-only message log
+                hu = hq_union(theirs, local)                    # (both leads append; 3-way always collides at the tail)
+                if hu is not None:
+                    conflict(rel, f'3-way conflict ({rc}) -> HQ id-union (remote + local-only messages)', base=b, local=ls, remote=rs)
+                    open(p, 'wb').write(hu); res['merged'] += 1; res['push'].add(rel); continue
             conflict(rel, f'3-way conflict ({rc})' + (' -> union (md append log, nothing dropped)' if rel.endswith('.md') else ' -> skipped'), base=b, local=ls, remote=rs)
             res['conflicts'] += 1
             if rel.endswith('.md'):                             # .md here = append logs: union keeps both sides
@@ -450,6 +455,30 @@ def reconcile(rem, queued, get_blob, in_scope=lambda rel: True, deletes=frozense
         res['conflicts'] += 1; res['skip'].add(rel); res['why'][rel] = f'both changed, base unknown local {ls[:8]} remote {rs[:8]}'
     save_base(base); res['base'] = base
     return res
+
+
+def hq_union(remote, local):
+    """CONFLICT-ALERT-0400: hq/HQ.json is an append-only message list. Result = the remote bytes untouched
+    with every local-only message (by id) spliced before the closing tail, one compact line each (the
+    hq_append.py shape; never json.dump the whole file). Shared ids keep the remote version. Returns
+    None (caller skips + alerts) if either side does not parse or the tail is not the expected shape."""
+    try:
+        rt, lt = remote.decode(), local.decode()
+        rm, lm = json.loads(rt)['messages'], json.loads(lt)['messages']
+    except Exception:
+        return None
+    rid = {m.get('id') for m in rm if isinstance(m, dict)}
+    extra = [m for m in lm if isinstance(m, dict) and m.get('id') and m['id'] not in rid]
+    m = re.search(r'\n?\s*\]\s*\}\s*$', rt)
+    if not m: return None
+    if not extra: return remote
+    out = rt[:m.start()] + ''.join(',\n' + json.dumps(x, ensure_ascii=False) for x in extra) + rt[m.start():]
+    try:
+        chk = json.loads(out)['messages']
+    except Exception:
+        return None
+    if chk[:len(rm)] != rm or len(chk) != len(rm) + len(extra): return None
+    return out.encode()
 
 
 STREAK = HID + 'conflict_streak.json'

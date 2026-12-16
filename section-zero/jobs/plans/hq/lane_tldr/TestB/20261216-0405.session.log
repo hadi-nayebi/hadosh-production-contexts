@@ -1,0 +1,22 @@
+session_id: worker-TestB-0405-1797411939
+04:05:39 step 1 RUN git fetch + read OPS-LANE-TLDR
+04:05:51 step 1 EXIT 0 fetch e1a851579, OPS-LANE-TLDR v10 read
+04:05:51 step 2 RUN read plans AGENTS + prev TLDR/resp
+04:06:02 step 2 EXIT 0 prev 0401 TLDR+resp paired
+04:06:02 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0405 --side ravi --claim
+04:06:05 step 3 EXIT 0 lane_wake claim (see scratch)
+04:06:09 step 4 RUN read history files + instance -R + transcript
+04:06:51 step 4 EXIT 0 history read; transcript 13 beats flipped order B066 B067 B068 B068.1 B071 B076 B073 B075.1 B072 B078 B081 B082 B079; B069/B070/B074/B077/B080 absent from transcript
+04:06:51 DECIDE boundaries: S1 local map+question | S2 material axis splits | S3 pullback house+material steps | S4 boat steps+kinds | S5 one origin+measure directions | S6 families regroup | S7 concept space reveal; one panel per picture change, 13 panels
+04:06:51 step 5 RUN write segments.json generated from transcript beat order + submit note
+04:06:51 step 5 EXIT 0 segments.json 7 segments 13 panels, flat beats == transcript order asserted
+04:06:56 step 6 RUN 3 deliverable checks + jobs.py seal --help
+04:07:00 step 6 EXIT 0 deliverable checks 3/3 PASS
+04:07:00 step 7 RUN jobs.py seal PDF-SEGMENT-U7-ravi-PROD-R --output segments.json
+04:07:00 step 7 EXIT 0 seal
+04:07:08 step 8 RUN write TLDR 20261216-0405.md + OPS-LANE-TLDR v10 checks
+04:07:25 step 8 EXIT 0 TLDR written, OPS checks run (see above)
+04:07:25 step 9 RUN jobcommit TLDR-0405b instance+segments+submit+TLDR+session log
+04:07:35 step 9 EXIT 0 jobcommit queued TLDR-0405b (OPS checks 2/2 exit 0 before commit)
+04:07:35 step 10 RUN verify queued state in log counts
+04:07:41 step 10 EXIT 0 RUN count 10 matches TLDR; requeue final session log under TLDR-0405b

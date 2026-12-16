@@ -1,0 +1,90 @@
+[
+ {
+  "job_id": "MAIN-0400a",
+  "author": "ravi",
+  "files": [
+   "context/branchsync.py"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "lane race protections: atomic claim lock (jobs selftest 77/77), sync never unions/reverts a live instance (branchsync 7/7), lane_speed.py (5/5), Timing and concurrency section",
+  "enqueued_at": 1797411742.7322562
+ },
+ {
+  "job_id": "TLDR-0405b",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0405.md",
+   "hq/lane_tldr/TestB/20261216-0405.session.log",
+   "job_instances/PDF-SEGMENT-U7-ravi-PROD-R.md",
+   "job_instances/PDF-SEGMENT-U7-ravi-PROD/segments.json"
+  ],
+  "deletes": [],
+  "lines_added": 249,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB 0405 PDF-SEGMENT-U7-ravi-PROD-R segments unit-07"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0405 session log final",
+  "enqueued_at": 1797412055.0336697
+ },
+ {
+  "job_id": "TLDR-0407c",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U8S1-ravi-R2.md"
+  ],
+  "deletes": [],
+  "lines_added": 180,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint PDF-SEG-IMAGE-U8S1-ravi-R2 CLAIMABLE prio20 (P2 DONE both, round 2 varied input)",
+  "enqueued_at": 1797412095.3200624
+ },
+ {
+  "job_id": "TLDR-0409",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0405-resp.md",
+   "hq/lane_tldr/TestB/20261216-0405-resp.session.log",
+   "hq/team_ravi/testb-20261216-0408__testb__0408.md",
+   "jobs/ctx/TLDR-0409.md"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 0405 accept segment U7",
+  "enqueued_at": 1797412095.7894692
+ },
+ {
+  "job_id": "SWEEP-0408",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-0402-resp.md",
+   "hq/team_ravi/production-20261216-0406__production__0406.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
