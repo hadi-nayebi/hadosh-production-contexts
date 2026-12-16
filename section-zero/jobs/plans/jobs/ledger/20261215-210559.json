@@ -1,0 +1,73 @@
+[
+ {
+  "job_id": "ESC-ALARM-LIAISON-20261215-1814",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/69335.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 21:35 EST (62028)",
+  "enqueued_at": 1797386709.9975622
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1813-1814",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/69382.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 21:35 EST (62028)",
+  "enqueued_at": 1797386711.1788678
+ },
+ {
+  "job_id": "MANIFESTO-2100-1215",
+  "author": "ravi",
+  "files": [
+   "context/reports/MANIFESTO-2100-1215.md",
+   "jobs/ctx/MANIFESTO-2100-1215.md",
+   "manifesto/20261215-21.md"
+  ],
+  "deletes": [],
+  "lines_added": 54,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "MANIFESTO-2100-1215.md": [
+    0,
+    277
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 21:00 first-run testing job3 verification",
+  "enqueued_at": 1797386722.4116979
+ },
+ {
+  "job_id": "NUMAUDIT-2105",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/NUMBERS_AUDIT_20261215.md"
+  ],
+  "deletes": [],
+  "lines_added": 175,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "numbers audit (read-only): 34/51 standard numbers NONE-sourced; V7 contradicted by approved units; 400wpm NONE; scene/page coupling confirmed",
+  "enqueued_at": 1797386752.4141078
+ }
+]
