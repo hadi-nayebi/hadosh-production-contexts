@@ -1,0 +1,12 @@
+session_id: 09a04b09-88ab-47f4-ab94-db1d3f8aa64e
+RUN sync from stale 1831 base exit fetch-gate refused 255
+DECIDE diff-first against nearer lane-execute-1836 base
+RUN sync2.py head eb0e9a6c35a3107612401b6e3985aa3c8f121f6e fetch 8 exit 0, five sync-set files present
+RUN read OPS-LANE-TLDR v11 / OPS-LANE-RESPOND v12 / lanes.noema.yaml Execute=builder exit 0
+RUN read previous 20261216-1836.md + 20261216-1836-resp.md accept exit 0
+RUN python3 plans/core/jobs/lane_wake.py --lane Execute --worker Execute-1837 --side noema --claim exit 3 NONE claimable
+RUN pool census exit 0 CLAIMABLE 2 both side:ravi
+SKIP PDF-FRESH-CHECK-U9-ravi-R3 and PDF-FRESH-CHECK-U12-ravi-R4 side:ravi never pick
+DECIDE picked none MINIMAL, worker never mints, builder starved finding for agent to route
+RUN v11 deliverable check on TLDR (see below)
+RUN OPS-LANE-TLDR v11 deliverable checks tldr exit 0 instance exit 0
