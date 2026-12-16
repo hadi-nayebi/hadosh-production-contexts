@@ -189,7 +189,14 @@ def lane_pair_run(a):
     side-chat lane claimed it — claimed_by names a lane (Execute-0121,
     ravi-context, Context-0120) and no main stream (wake/queue/tldr)."""
     by = (a.get('claimed_by') or '').lower()
-    return bool(by) and not MAIN_STREAM.search(by) and any(n in by for n in LANE_NAMES)
+    # wake0133 attack: substring matching counted 'mycontextual-main' and a
+    # bare 'context'/'reviews' as lane-pair. A lane claim is a whole token
+    # (Context-0120, ravi-context, Execute-0121) plus another token naming
+    # the stream; a lane word inside another word, or standing alone, is not
+    # evidence a side-chat pair ran it.
+    toks = [t for t in re.split(r'[^a-z0-9]+', by) if t]
+    return (len(toks) >= 2 and not MAIN_STREAM.search(by)
+            and any(t in LANE_NAMES for t in toks))
 def confirmation_round(r):
     """D19: both sides lane-pair, same skill_sha pinned (non-empty, equal)."""
     x, y = r['ravi'], r['noema']
@@ -587,6 +594,13 @@ def selftest():
     bad2 = five + [A('T-ravi-c1', '5', 'c', '2026-12-16T04:50:00Z', 'noema', by='Context-0450', skill='abc'),
                    A('T-noema-c1', '5', 'c', '2026-12-16T04:51:00Z', 'ravi', by='Execute-0450', skill='xyz')]
     check('D19 unequal skill_sha refused', build({'T': bad2}, {'T': {}}, {}, ts('2026-12-16T05:00:00Z'))['totals']['graduated'], 0)
+    check('D19 lane word inside another word refused (wake0133)',
+          lane_pair_run({'claimed_by': 'mycontextual-main'}), False)
+    check('D19 bare lane word alone refused (wake0133)',
+          [lane_pair_run({'claimed_by': b}) for b in ('context', 'reviews')], [False, False])
+    check('D19 real lane claim shapes still count (wake0133)',
+          [lane_pair_run({'claimed_by': b}) for b in ('Context-0120', 'ravi-context', 'Execute-0121')],
+          [True, True, True])
     check('render shows /5', '/5' in render(L5) and '/3' not in render(L5).split('Open jobs now')[1].split('Every run')[0], True)
     check('three stars -> NOT graduated (five-star frame)', (L['totals']['stars'], L['totals']['graduated']), (3, 0))
     check('remaining counts five per job', L['totals']['remaining_stars'], TOTAL_JOBS * 5 - 3)
