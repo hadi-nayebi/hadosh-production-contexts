@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "TLDR-0823",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0810-resp.md",
+   "hq/lane_tldr/TestB/20261216-0810-resp.session.log",
+   "hq/lane_tldr/TestB/20261216-0819-resp.md",
+   "hq/lane_tldr/TestB/20261216-0819-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB responses 0810 0819 pages",
+  "enqueued_at": 1797427410.9223075
+ },
+ {
+  "job_id": "SWEEP-0824",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261216-0822__context__0822.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 12 drifted text files"
+ }
+]
