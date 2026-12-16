@@ -8008,6 +8008,7 @@
 {"id": "exec-lane-20261216-0241-resp", "lane": "Execute", "tldr": "20261216-0241", "decision": "accept", "flow": "none", "findings_routed": "OPS-LANE-RESPOND v8 trailer still @v7 to Noema main", "resp": "plans/hq/lane_tldr/Execute/20261216-0241-resp.md", "at": "2026-12-16 02:48 EST"},
 {"id": "exec-lane-20261216-0251-resp", "lane": "Execute", "tldr": "20261216-0251", "decision": "accept", "flow": "none", "findings_routed": "mint gap Execute builder to Noema main; RESPOND v8 trailer @v7 to main", "resp": "plans/hq/lane_tldr/Execute/20261216-0251-resp.md", "at": "2026-12-16 02:58 EST"},
 {"id": "exec-lane-20261216-0301-resp", "lane": "Execute", "tldr": "20261216-0301", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Execute/20261216-0301-resp.md", "at": "2026-12-16 03:09 EST"},
-{"id": "exec-lane-20261216-0311-resp", "lane": "Execute", "tldr": "20261216-0311", "decision": "accept", "flow": "none", "findings_routed": "mint gap Execute builder to Noema main", "resp": "plans/hq/lane_tldr/Execute/20261216-0311-resp.md", "at": "2026-12-16 03:17 EST"}
+{"id": "exec-lane-20261216-0311-resp", "lane": "Execute", "tldr": "20261216-0311", "decision": "accept", "flow": "none", "findings_routed": "mint gap Execute builder to Noema main", "resp": "plans/hq/lane_tldr/Execute/20261216-0311-resp.md", "at": "2026-12-16 03:17 EST"},
+{"id": "exec-lane-20261216-0321-resp", "lane": "Execute", "tldr": "20261216-0321", "decision": "accept", "flow": "none", "findings_routed": "arrow count inexact first object ~20 vs thirteen to Noema main/_later PDF-PANEL-IMAGE", "resp": "plans/hq/lane_tldr/Execute/20261216-0321-resp.md", "at": "2026-12-16 03:31 EST"}
 ]
 }
