@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "TLDR-0728b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1018.lock",
+   "hq/inbox_ravi/r-1018.md"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-1018 answering n-2111",
+  "enqueued_at": 1797424263.0349267
+ },
+ {
+  "job_id": "TLDR-0732",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0727-resp.md",
+   "hq/lane_tldr/TestB/20261216-0727-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0727 U10 panel7",
+  "enqueued_at": 1797424313.126584
+ },
+ {
+  "job_id": "SWEEP-0732",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-PANEL-IMAGE-U10S2P7-ravi-PROD-submit.md",
+   "hq/team_ravi/context-20261216-0730__context__0730.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 11 drifted text files"
+ }
+]
