@@ -1,0 +1,14 @@
+session_id: worker-context-20261216-0441-a40c2c9c
+04:41:12 step 1 RUN cd ~/workspace/section-zero/polish && pwd && ls plans/hq/lane_tldr/Context/ | tail -20; ls plans/job_types/ops/OPS-LANE-TLDR.md && head -n 200 plans/job_types/ops/OPS-LANE-TLDR.md
+04:41:13 step 1 EXIT 0 OPS-LANE-TLDR v10 read; previous wake 0438 paired
+04:41:20 step 2 RUN cd ~/workspace/section-zero/polish && cat plans/hq/lane_tldr/Context/20261216-0438.md; cat plans/hq/lane_tldr/Context/20261216-0438.session.log; cat plans/hq/lane_tldr/Context/20261216-0438-resp.md
+04:41:20 step 2 EXIT 0 previous TLDR picked none exit 4, resp accept flow none
+04:41:24 step 3 RUN date "+%Y%m%d-%H%M %H:%M:%S %Z"; python3 -c "import uuid; print(uuid.uuid4().hex[:8])"
+04:41:24 step 3 EXIT 0 stamp 20261216-0441 sid suffix a40c2c9c
+04:41:32 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log --oneline -3 FETCH_HEAD
+04:41:38 step 4 EXIT 0 fresh head f2a85a5d batch 04:40:54
+04:41:38 step 5 RUN cd ~/workspace/section-zero/polish && python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0441 --side ravi --claim
+04:41:49 step 5 EXIT 4 lane_wake NONE claimable, 4 SKIPPED PDF-SEG-CONTEXT v12 not graduated v10; review candidates PDF-PANEL-IMAGE-U6S1P2-ravi-PROD PDF-SEGMENT-U12-ravi-PROD
+04:41:49 step 6 RUN write TLDR 20261216-0441.md and shape-check it
+04:41:53 step 6 EXIT 0 TLDR shape check PASS
+04:41:53 step 7 RUN cd ~/workspace/section-zero/polish && python3 plans/context/jobcommit.py TLDR-0441 "Context 0441 picked none exit 4" --files plans/hq/lane_tldr/Context/20261216-0441.md plans/hq/lane_tldr/Context/20261216-0441.session.log --author ravi
