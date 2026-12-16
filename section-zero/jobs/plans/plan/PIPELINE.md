@@ -1,6 +1,6 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T15:28:38Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T15:33:00Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 336: CLAIMABLE 25, CLAIMED 1, DONE 282, HELD 8, INVALIDATED 13, REJECTED 6, SUBMITTED 1. Claimable now 25 (noema/production 23, ravi/production 2); awaiting cross-review 1.
+Instances 336: CLAIMABLE 22, CLAIMED 3, DONE 282, HELD 8, INVALIDATED 13, REJECTED 6, SUBMITTED 2. Claimable now 22 (noema/production 22); awaiting cross-review 2.
 
 ## TESTING (in star rounds, not graduated)
 
@@ -11,11 +11,11 @@ Instances 336: CLAIMABLE 25, CLAIMED 1, DONE 282, HELD 8, INVALIDATED 13, REJECT
 
 ## GRADUATED (production instances minted for this video)
 
-- PDF-PANEL-IMAGE v8 stars 5/5 | CLAIMABLE 23, CLAIMED 1, DONE 89, REJECTED 2
-  - PDF-PANEL-IMAGE-U11S3P8-noema-PROD CLAIMED
+- PDF-PANEL-IMAGE v8 stars 5/5 | CLAIMABLE 22, CLAIMED 1, DONE 89, REJECTED 2, SUBMITTED 1
+  - PDF-PANEL-IMAGE-U11S3P8-noema-PROD SUBMITTED
   - PDF-PANEL-IMAGE-U11S4P10-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U11S4P11-noema-PROD CLAIMABLE
-  - PDF-PANEL-IMAGE-U11S4P9-noema-PROD CLAIMABLE
+  - PDF-PANEL-IMAGE-U11S4P9-noema-PROD CLAIMED
   - PDF-PANEL-IMAGE-U11S5P12-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U11S5P13-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U11S6P14-noema-PROD CLAIMABLE
@@ -38,9 +38,9 @@ Instances 336: CLAIMABLE 25, CLAIMED 1, DONE 282, HELD 8, INVALIDATED 13, REJECT
   - PDF-PANEL-IMAGE-U13S8P17-noema-PROD CLAIMABLE
 - PDF-SEG-CONTEXT v12 stars 5/5 | DONE 44, INVALIDATED 2
 - PDF-SEG-DRAFT v15 stars 5/5 post-star versions [15] | DONE 45, INVALIDATED 1
-- PDF-SEG-IMAGE v11 stars 5/5 | CLAIMABLE 2, DONE 20, INVALIDATED 3
-  - PDF-SEG-IMAGE-U14S1-ravi-PROD CLAIMABLE
-  - PDF-SEG-IMAGE-U14S2-ravi-PROD CLAIMABLE
+- PDF-SEG-IMAGE v11 stars 5/5 | CLAIMED 2, DONE 20, INVALIDATED 3
+  - PDF-SEG-IMAGE-U14S1-ravi-PROD CLAIMED
+  - PDF-SEG-IMAGE-U14S2-ravi-PROD CLAIMED
 - PDF-SEGMENT v16 stars 5/5 | DONE 8, REJECTED 3
 
 ## NEXT-TO-TEST (94 catalog types, no instance yet; upstream group first, rank inside a group by instances graduation unlocks — set at mint planning)
