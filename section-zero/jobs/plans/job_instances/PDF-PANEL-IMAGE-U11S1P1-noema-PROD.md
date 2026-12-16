@@ -108,10 +108,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Execute-0616
-claimed_at: '2026-12-16T11:19:12+00:00'
-done_at: '2026-12-16T11:21:23+00:00'
-own_minutes: 2.2
+claimed_by: Forward-0615
+claimed_at: '2026-12-16T11:20:22+00:00'
+done_at: '2026-12-16T11:21:55+00:00'
+own_minutes: 1.6
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -121,11 +121,13 @@ priority: 30
 history:
 - 2026-12-16T11:14:01+00:00 PLANNED->PENDING minted
 - 2026-12-16T11:14:07+00:00 PENDING->CLAIMABLE inputs ready
-- 2026-12-16T11:19:12+00:00 CLAIMABLE->CLAIMED by Execute-0616
-- 2026-12-16T11:21:23+00:00 CLAIMED->RUNNING
-- 2026-12-16T11:21:23+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/lane-execute-0616/repo/section-zero/jobs/plans/job_instances/PDF-PANEL-IMAGE-U11S1P1-noema-PROD/P1.png
-kill_at: '2026-12-16T11:29:12+00:00'
-seal_output: /home/hatch/workspace/lane-execute-0616/repo/section-zero/jobs/plans/job_instances/PDF-PANEL-IMAGE-U11S1P1-noema-PROD/P1.png
+- 2026-12-16T11:20:22+00:00 CLAIMABLE->CLAIMED by Forward-0615
+- 2026-12-16T11:21:55+00:00 CLAIMED->RUNNING
+- 2026-12-16T11:21:55+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/forward-20261216-0615/repo/section-zero/jobs/plans/job_instances/PDF-PANEL-IMAGE-U11S1P1-noema-PROD/P1.png
+kill_at: '2026-12-16T11:30:22+00:00'
+skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
+skill_sha: 5341d575488ecaed8c0a8ed5b8ef27d9f955ccbcfc62ef93ba7a820155b55409
+seal_output: /home/hatch/workspace/forward-20261216-0615/repo/section-zero/jobs/plans/job_instances/PDF-PANEL-IMAGE-U11S1P1-noema-PROD/P1.png
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start

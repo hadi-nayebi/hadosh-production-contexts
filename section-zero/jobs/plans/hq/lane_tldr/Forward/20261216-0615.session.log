@@ -1,0 +1,10 @@
+session_id: worker-forward-0615-f3a83d3e
+RUN sync.py head b8bfb0a9773c1af2452b57423833ed4493e2d3b6 fetch 87 exit 0; five sync-set files present
+DECIDE OPS-LANE-TLDR v11 at head (body said v10) follow fresh v11; OPS-LANE-RESPOND v9; Forward builder max_claimed 1
+DECIDE previous Forward 0612 resp landed accept; no missing-response block
+RUN lane_wake.py --lane Forward --worker Forward-0615 --side noema --claim exit 0 CLAIMED PDF-PANEL-IMAGE-U11S1P1-noema-PROD kill 2026-12-16T11:30:22+00:00 skill pin 5341d575488e
+RUN history files read (U6S1P2 both sides, TestB 0426 pair+log, _later/PDF-PANEL-IMAGE) exit 0
+RUN media.image_gen prompt verbatim 1920x1080 seed 598348ad-a4a9-403a-bf2d-113fd55bc34e exit 0; converted webp to P1.png; pixels viewed fit brief no text
+DECIDE seal: provenance+submit note written, prompt_sha/image_sha full-match
+RUN deliverable checks 1 dims/content/still-ext exit 0; 2 jq+record-sha-full x2+provenance+awk tokens exit 0; 3 note PASS exit 0
+RUN jobs.py seal PDF-PANEL-IMAGE-U11S1P1-noema-PROD exit 0 SUBMITTED own 1.6

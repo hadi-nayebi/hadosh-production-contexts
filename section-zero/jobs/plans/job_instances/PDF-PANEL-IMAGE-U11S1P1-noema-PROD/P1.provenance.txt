@@ -1,7 +1,7 @@
-prompt: P1 Purpose: bridge from boat and ness adding up to boatness to whole words adding up the same way, so a phrase's words each carry a direction and together point toward boat. Generated comic collage panel in a dark void: the view pulls back from a single glowing ness piece to reveal the whole exploded token space around it, a dim map of many small glowing points sliding to the left while open dark space widens on the right, one warm point holding focus as the wider field appears. The view zooms out from ness to the whole token space; the map slides left and space opens on the right. No text, no letters, no numbers, no speech balloons, no captions in the image. No axis labels in the image; any axes are drawn unlabelled.
-model: Muse image generation (media.image_gen)
-seed_or_id: 0eb07f24-5e47-4299-bc72-51201acb6c8c
-plan_row: PDF-PANEL-IMAGE-U11S1P1-noema-PROD panel P1 unit-11 S1 beat B095
-cite: plans/job_instances/PDF-SEG-DRAFT-U11S1-ravi-PROD/briefs/P1.txt and plans/job_instances/PDF-SEG-DRAFT-U11S1-ravi-PROD/draft.json panels P1
+prompt: plans/job_instances/PDF-SEG-DRAFT-U11S1-ravi-PROD/briefs/P1.prompt.txt (stable prompt verbatim, 1920x1080)
+model: Muse media.image_gen (image model, no model name exposed to worker)
+seed_or_id: 598348ad-a4a9-403a-bf2d-113fd55bc34e
+plan_row: PDF-PANEL-IMAGE-U11S1P1-noema-PROD
+cite: plans/job_instances/PDF-SEG-DRAFT-U11S1-ravi-PROD/briefs/P1.txt
 prompt_sha: 8e693d1c49ec960d0aa7376579321c7c8ffa6acf925d5f47fca5fd191832ff8c
-image_sha: abf436c46a10ff8e4abe79962fe7fa623f448db8965a31faf140d8ade76d6c26
+image_sha: df992fec846bb1c6441dac438b8b029c559e947416318ab5a674dd06933d264a
