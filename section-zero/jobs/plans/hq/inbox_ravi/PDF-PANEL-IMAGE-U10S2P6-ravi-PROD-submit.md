@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U10S2P6-ravi-PROD
+result: SUBMITTED P6.png 1920x1080, small warm wooden boat left, one glowing line running from boat to a bright centre right, tiny cyan arrow alongside boat line, dim house/tree/cloud outlines, dark void, single full frame, no text, no speech balloons, no collage seam (viewed pixels); a second tiny cyan arrow near dim house lower right. Generated verbatim from prompt_file attempt 1. prompt_sha 16ff063f0631 image_sha d94da606d151.
