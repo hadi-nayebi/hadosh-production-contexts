@@ -101,3 +101,12 @@ half-built PDF on V5 = type fault.
 | PDF-STAMP80 / PDF-FINAL100 | Hadi gates | n/a (Hadi judges) | — |
 | PDF-RAISE10 | picks fixes to raise score | none | later |
 | PDF-PANEL-IMAGE / SEG-IMAGE / SEG-DRAFT | maker side, collage/comic rules | yes (_skills/) | graduated |
+
+## V22 measurement on Hadi-approved anchors (deviation C172, 2026-12-16 ~14:00 EST) — for Hadi, NOT bound
+Source: Ravi-side LEGIBILITY CAL rounds (submit records `hq/inbox_ravi/PDF-LEGIBILITY-U1-ravi-CAL1-submit.md`, `PDF-LEGIBILITY-U4-ravi-CAL2-submit.md`), render width 400 px, method render-cap-height (approved PDFs are raster, pdffonts empty).
+| Anchor | Pages with balloon lettering | Smallest balloon cap height | Normalised to 1080p | vs proposed V22 min 36 px |
+|---|---|---|---|---|
+| U1 APPROVED v9 (3900601b) | p2–p5, p16 | 5 px (p2–p5), 10 px (p16) | 13.5 / 27 | below on every page |
+| U4 APPROVED v7 (f9f8d28d) | p2–p6 | ~5 px | 13.5 | below on every page |
+Pages without balloons record caption_px null; the "fail" verdict comes from how the check is built, not from the pages' quality.
+Reading: Hadi approved pages at about 13.5 px normalised lettering, so a 36 px floor would reject his own approved units. Since the anchors are expected to PASS, the number is what's wrong, not the pages. Proposal for Hadi (one decision): set V22's floor from the approved anchors (smallest approved ≈13.5 px normalised, so the floor sits at or below that), or keep 36 px for video frames only (captions on screen) and not for PDF balloon lettering. Noema-side CAL runs are still owed (n-2208 asks lanes to pick them); her measurement goes beside this before anything binds.

@@ -1,0 +1,87 @@
+[
+ {
+  "job_id": "MAIN-1357s",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/_alloc/r-1099.lock",
+   "hq/inbox_ravi/r-1099.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "share Hadi 13:54-13:56 deviation (r-1099)",
+  "enqueued_at": 1797447461.6993551
+ },
+ {
+  "job_id": "TLDR-1359",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1356-resp.md",
+   "hq/lane_tldr/TestB/20261216-1356-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1356 idle",
+  "enqueued_at": 1797447469.9076278
+ },
+ {
+  "job_id": "TLDR-1356",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1356-resp.md",
+   "hq/lane_tldr/Context/20261216-1356-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1356 picked none",
+  "enqueued_at": 1797447488.8756588
+ },
+ {
+  "job_id": "DEV-1401a",
+  "author": "ravi",
+  "files": [
+   "plan/CALIBRATION_MAP.md",
+   "plan/DEVIATION_TOP10.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C172 V22 anchor measurement into CALIBRATION_MAP (not bound) + glossary status",
+  "enqueued_at": 1797447498.449136
+ },
+ {
+  "job_id": "SWEEP-1359",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261216-1356__testb__1356.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

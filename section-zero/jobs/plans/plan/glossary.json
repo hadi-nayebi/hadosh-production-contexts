@@ -2061,8 +2061,8 @@
    "definition": "Minimum caption size, to be derived from the smallest approved balloon and shown to Hadi before binding.",
    "source": "D31",
    "where": "standards",
-   "status": "DESCRIBED-ONLY",
-   "evidence": "measurement not done",
+   "status": "PARTIAL",
+   "evidence": "Measured 2026-12-16 on approved U1 (CAL1) and U4 (CAL2), Ravi side: smallest balloon lettering ~13.5 px normalised at 1080p vs proposed V22 36 px, so V22 rejects Hadi-approved pages; recorded in plan/CALIBRATION_MAP.md for Hadi; Noema side owed; not bound",
    "aliases": "",
    "id": "C172"
   },
