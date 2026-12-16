@@ -1,6 +1,6 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T12:05:58Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T12:08:58Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 223: BLOCKED 3, CLAIMABLE 9, DONE 184, HELD 9, INVALIDATED 10, REJECTED 6, SUBMITTED 2. Claimable now 9 (noema/production 4, ravi/production 5); awaiting cross-review 2.
+Instances 223: BLOCKED 5, CLAIMABLE 4, DONE 187, HELD 9, INVALIDATED 10, REJECTED 6, SUBMITTED 2. Claimable now 4 (noema/production 4); awaiting cross-review 2.
 
 ## TESTING (in star rounds, not graduated)
 
@@ -10,7 +10,7 @@ Instances 223: BLOCKED 3, CLAIMABLE 9, DONE 184, HELD 9, INVALIDATED 10, REJECTE
 
 ## GRADUATED (production instances minted for this video)
 
-- PDF-PANEL-IMAGE v8 stars 5/5 | BLOCKED 3, CLAIMABLE 8, DONE 15, HELD 1, REJECTED 2, SUBMITTED 2
+- PDF-PANEL-IMAGE v8 stars 5/5 | BLOCKED 5, CLAIMABLE 4, DONE 17, HELD 1, REJECTED 2, SUBMITTED 2
   - PDF-PANEL-IMAGE-U11S1P3-noema-PROD SUBMITTED
   - PDF-PANEL-IMAGE-U11S2P4-noema-PROD SUBMITTED
   - PDF-PANEL-IMAGE-U11S2P5-noema-PROD CLAIMABLE
@@ -18,13 +18,8 @@ Instances 223: BLOCKED 3, CLAIMABLE 9, DONE 184, HELD 9, INVALIDATED 10, REJECTE
   - PDF-PANEL-IMAGE-U11S3P7-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U11S3P8-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U8S2P3-ravi-PROD HELD held_on lead_inbox fixed inbox_ravi tldr0647 [L:mint]; image+provenance+note already pass, re-pick to seal
-  - PDF-PANEL-IMAGE-U9S3P8-ravi-PROD CLAIMABLE
-  - PDF-PANEL-IMAGE-U9S3P9-ravi-PROD CLAIMABLE
-  - PDF-PANEL-IMAGE-U9S4P10-ravi-PROD CLAIMABLE
-  - PDF-PANEL-IMAGE-U9S4P11-ravi-PROD CLAIMABLE
 - PDF-SEG-CONTEXT v12 stars 5/5 | DONE 44, INVALIDATED 2
-- PDF-SEG-DRAFT v14 stars 5/5 | CLAIMABLE 1, DONE 44, INVALIDATED 1
-  - PDF-SEG-DRAFT-U9S5-ravi-PROD CLAIMABLE
+- PDF-SEG-DRAFT v14 stars 5/5 | DONE 45, INVALIDATED 1
 - PDF-SEGMENT v16 stars 5/5 | DONE 8, REJECTED 3
 
 ## NEXT-TO-TEST (95 catalog types, no instance yet; upstream group first, rank inside a group by instances graduation unlocks — set at mint planning)

@@ -104,7 +104,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-DRAFT-U9S5-ravi-PROD
 type_version: 14
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-SEG-DRAFT draft unit-09 S5 panels P12 (B086.6) from PDF-SEG-CONTEXT-U9S5-ravi-PROD context pack; production run (Hadi 03:13 D21: graduated type, all remaining instances for this video minted;
   one run, side-chat agent review, no both-sides cross-run); output kept as real draft, not shown to Hadi before Unit 6 stamped'
@@ -154,6 +154,8 @@ history:
 - 2026-12-16T12:03:23+00:00 CLAIMABLE->CLAIMED by Production-0702
 - 2026-12-16T12:04:31+00:00 CLAIMED->RUNNING
 - 2026-12-16T12:04:31+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-DRAFT-U9S5-ravi-PROD/draft.json
+- 2026-12-16T12:08:57+00:00 SUBMITTED->IN_REVIEW by noema-queueR209
+- 2026-12-16T12:08:57+00:00 IN_REVIEW->DONE
 held_since: '2026-12-16T09:37:32+00:00'
 held_count: 2
 chain_strikes: 1
@@ -171,6 +173,13 @@ kill_at: '2026-12-16T12:23:23+00:00'
 skill_path: plans/job_types/_skills/PDF-SEG-DRAFT.skill.md
 skill_sha: ccdc00e60b3e56a45b334c285066358996be43e82e5445186477325f0a6bdf6a
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-DRAFT-U9S5-ravi-PROD/draft.json
+reviewed_at: '2026-12-16T12:08:57+00:00'
+review_wait_minutes: 4.4
+review:
+  by: noema-queueR209
+  verdict: 'yes'
+  evidence: checks verbatim 5/5 exit 0; sample P12/B086.6, balloons verbatim, purpose in pack, axis_labels [] 0 wrong
+  at: '2026-12-16T12:08:57+00:00'
 ---
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
 ## 1. Start
