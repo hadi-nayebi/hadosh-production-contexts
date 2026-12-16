@@ -72,7 +72,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U6S1-ravi-PROD
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-SEG-CONTEXT context pack unit-06 S1 (beats B057 B058) from graduated PDF-SEGMENT U6 production output PDF-SEGMENT-U6-ravi-PROD; production run (Hadi 03:13 D21: graduated type, all remaining
   instances for this video minted; one run, side-chat agent review, no both-sides cross-run); output kept as real draft, not shown to Hadi before Unit 6 stamped'
@@ -124,9 +124,17 @@ history:
 - 2026-12-16T09:20:11+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T09:56:11+00:00 CLAIMABLE->CLAIMED by TestB-0455
 - 2026-12-16T09:57:10+00:00 CLAIMED->SUBMITTED context pack unit-06 S1 written, checks 2/2 with SZ_GIT_ROOT provisioned
+- 2026-12-16T10:08:55+00:00 SUBMITTED->IN_REVIEW by noema-wake0503
+- 2026-12-16T10:08:55+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T10:16:11+00:00'
 skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
 skill_sha: f3229ad058d438069458475f7cd86f74be709f92bc3f9d1b5493740948ad2a51
+reviewed_at: '2026-12-16T10:08:55+00:00'
+review:
+  by: noema-wake0503
+  verdict: 'yes'
+  evidence: 'non-maker sample5: segments S1 B057/B058 P1/P2 match pack, one Purpose, carry_in none, submit note present, 0 wrong'
+  at: '2026-12-16T10:08:55+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

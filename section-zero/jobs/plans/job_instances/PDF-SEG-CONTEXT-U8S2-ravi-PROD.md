@@ -72,8 +72,8 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U8S2-ravi-PROD
 type_version: 12
-lifecycle: HELD
-held_on: PDF-SEG-CONTEXT-U8S1-ravi-PROD
+lifecycle: CLAIMABLE
+held_on: ''
 objective: 'PDF-SEG-CONTEXT context pack unit-08 S2 (beats B079.3) from graduated PDF-SEGMENT U8 production output PDF-SEGMENT-U8-ravi-PROD; production run (Hadi 03:13 D21: graduated type, all remaining
   instances for this video minted; one run, side-chat agent review, no both-sides cross-run); output kept as real draft, not shown to Hadi before Unit 6 stamped'
 source:
@@ -123,8 +123,10 @@ lead_inbox: inbox_ravi
 history:
 - 2026-12-16T09:19:10+00:00 PLANNED->PENDING minted
 - 2026-12-16T09:20:11+00:00 PENDING->HELD waiting PDF-SEG-CONTEXT-U8S1-ravi-PROD
+- 2026-12-16T10:09:02+00:00 HELD->CLAIMABLE inputs ready
 held_since: '2026-12-16T09:20:11+00:00'
 held_count: 1
+kill_at: ''
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

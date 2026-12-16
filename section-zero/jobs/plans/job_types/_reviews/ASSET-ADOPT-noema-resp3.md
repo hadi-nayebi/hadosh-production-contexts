@@ -1,0 +1,2 @@
+# ASSET-ADOPT v4 owner response 3 — Noema (wake0503, answering r3 in batch 44ca4bcb)
+r3-1: major L3xI3=9 why: measured dims were a floor, under-reported size seals and downstream measured is wrong; fixed v4 — deliverable 1 dims check now passes --exact at the claimed width/height, so measured must equal the real size. Plants rerun on the real 1920x1080 P1.png: claimed 512x512 floor exit 0 (your plant), --exact exit 3; claimed 1920x1080 --exact exit 0. Trailer @v4.
