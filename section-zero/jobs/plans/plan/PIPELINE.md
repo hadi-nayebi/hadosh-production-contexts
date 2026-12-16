@@ -1,18 +1,17 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T22:12:53Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T22:15:15Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 462: BLOCKED 1, CLAIMABLE 18, DONE 393, HELD 15, INVALIDATED 23, KILLED 3, REJECTED 6, SUBMITTED 3. Claimable now 18 (noema/test 18); awaiting cross-review 3.
+Instances 462: BLOCKED 1, CLAIMABLE 17, DONE 393, HELD 15, INVALIDATED 23, KILLED 3, REJECTED 6, SUBMITTED 4. Claimable now 17 (noema/test 17); awaiting cross-review 4.
 Catalog: 101 counted + 1 unlisted draft (TLDR-NOEMA); star denominator 505.
 
 TEST SLOTS OPEN: 0 (non-TLDR types in testing 3/3: ASSET-PLAN, PDF-FRESH-CHECK, PDF-LEGIBILITY, Hadi 2026-12-16 12:19; TLDR/lane types 2, uncapped)
-MINT-AHEAD THIN (<2 open test instances): per-lane owed: ravi-reviewer PDF-FRESH-CHECK 0/2 — mint-on-claim consumes queue fills at claim; thin with queue 0 = lead/sprint enqueues fills
-CLAIMABLE-AHEAD PER LANE: ravi-builder 0, ravi-reviewer 0, noema-builder 16, noema-reviewer 7 (role x side, picker classification: test rounds side-bound, production pool both sides)
+MINT-AHEAD OK (every non-TLDR testing type has >=2 open+queued test depth per lane/side, cap-bound types excepted)
+CLAIMABLE-AHEAD PER LANE: ravi-builder 0, ravi-reviewer 0, noema-builder 15, noema-reviewer 7 (role x side, picker classification: test rounds side-bound, production pool both sides)
 CAP-BOUND ASSET-PLAN: stars 3/5, 14 round(s) in flight, room -12 — graduation cap forbids new rounds; waiting on pair completion, mint-ahead yields
 CAP-BOUND PDF-LEGIBILITY: stars 0/5, 6 round(s) in flight, room -1 — graduation cap forbids new rounds; waiting on pair completion, mint-ahead yields
-RED LANE EMPTY ravi-reviewer: 0 claimable while rounds owed: PDF-FRESH-CHECK (stars 0/5, ravi open test depth 0/2) — mint for ravi-reviewer this run; another lane's claimable does not feed it
 
 ## TESTING (in star rounds, not graduated)
 
-- ASSET-PLAN v20 stars 3/5 post-star versions [20] | CLAIMABLE 11, DONE 25, KILLED 2, SUBMITTED 3
+- ASSET-PLAN v20 stars 3/5 post-star versions [20] | CLAIMABLE 10, DONE 25, KILLED 2, SUBMITTED 4
   - ASSET-PLAN-U1-noema-R11 CLAIMABLE
   - ASSET-PLAN-U1-noema-R16 CLAIMABLE
   - ASSET-PLAN-U1-noema-R20 CLAIMABLE
@@ -26,7 +25,7 @@ RED LANE EMPTY ravi-reviewer: 0 claimable while rounds owed: PDF-FRESH-CHECK (st
   - ASSET-PLAN-U4-noema-R5 CLAIMABLE
   - ASSET-PLAN-U4-noema-R9 SUBMITTED
   - ASSET-PLAN-U5-noema-R15 CLAIMABLE
-  - ASSET-PLAN-U5-noema-R19 CLAIMABLE
+  - ASSET-PLAN-U5-noema-R19 SUBMITTED
 - OPS-LANE-RESPOND v12 stars 0/5 | no instances
 - OPS-LANE-TLDR v11 stars 0/5 | no instances
 - PDF-FRESH-CHECK v11 stars 0/5 post-star versions [10, 11] | BLOCKED 1, CLAIMABLE 2, DONE 2, INVALIDATED 3
@@ -50,93 +49,93 @@ RED LANE EMPTY ravi-reviewer: 0 claimable while rounds owed: PDF-FRESH-CHECK (st
 - PDF-SEG-IMAGE v11 stars 5/5 | DONE 42, INVALIDATED 3
 - PDF-SEGMENT v16 stars 5/5 | DONE 7, INVALIDATED 1, REJECTED 3
 
-## NEXT-TO-TEST (88 catalog types, no instance yet; upstream group first, rank inside a group by instances graduation unlocks — set at mint planning)
+## NEXT-TO-TEST (88 catalog types, no instance yet; upstream group first, rank inside a group by unlocks = catalog types whose ready_when names it)
 
-- OPS-COMMS (ops/comms)
-- OPS-CONDENSE (ops/condense)
-- OPS-DISPATCH (ops/dispatch)
-- OPS-INFRA-REPAIR (ops/infra)
-- OPS-INSTANCE-CREATE (ops/readiness)
-- OPS-LIAISON-SWEEP (ops/comms)
-- OPS-MANIFESTO (ops/reporting)
-- OPS-PLAN-DAY (ops/planning)
-- OPS-PLAN-HOUR (ops/plan)
-- OPS-QUEUE-REPAIR (ops/queue)
-- OPS-SELF-MAINT (ops/instruction-layer)
-- OPS-TLDR (ops/wake)
-- PDF-APPLY (pdf/production)
-- PDF-RAISE10 (pdf/pdf-80-path)
-- PDF-STAMP80 (pdf/hadi-gate)
-- UNIT-PDF (pdf/composite)
-- TX-AMEND (transcript/readiness)
-- ASSET-PACK (asset/pack)
-- ASSET-PACK-REVIEW (asset/readiness)
-- ASSET-REGISTER (asset/readiness)
-- AUD-EAR-VERDICT (asset/audio)
-- AUD-EDIT (asset/audio)
-- AUD-MUSIC-FIND (asset/audio)
-- AUD-SFX-FIND (asset/audio)
-- AUD-VOICE-TAKE (asset/audio)
-- AUD-WORD-ONSETS (asset/audio)
-- BL-ANIMATE (asset/blender)
-- BL-LIGHT-CAMERA (asset/blender)
-- BL-MATERIAL (asset/blender)
-- BL-MODEL (asset/blender)
-- BL-STILL (asset/blender)
-- DATA-FIND (asset/readiness)
-- IMG-EDIT (asset/image)
-- IMG-FIND (asset/image)
-- IMG-GENERATE (asset/image)
-- MG-EFFECT (asset/motion)
-- MG-ELEMENT (asset/motion)
-- MG-LABEL (asset/motion)
-- MG-RIG (asset/motion)
-- VID-BLENDER-RENDER (asset/video)
-- VID-EDIT (asset/video)
-- VID-FIND (asset/found)
-- ASSET-RELINK (json/assets)
-- BEAT-AUDIO-LINK (json/audio-line)
-- BEAT-CHOREO-ADD (json/visual-line-asset-ready)
-- BEAT-CREATE (json/containers-A1)
-- BEAT-TEXT-FILL (json/production)
-- BEAT-VISUAL-ADD (json/visual-line-asset-ready)
-- JSON-CHECK (json/review)
-- JSON-REVIEW (json/review)
-- SCENE-CREATE (json/production)
-- SCENE-FILL (json/visual-line-pdf-ready)
-- SCHEMA-CHANGE (json/production)
-- SCHEMA-DIAGNOSE (json/schema)
-- SCHEMA-MIGRATE (json/production)
-- UNIT-APPLY (json/production)
-- UNIT-AUDIO-FEEL (json/audio-line)
-- UNIT-AUDIO-PASS (json/audio-line)
-- UNIT-AUDIO-POLISH (json/production)
-- UNIT-CREATE (json/containers-A0)
-- UNIT-FILL-PDF (json/production)
-- UNIT-FINAL100 (json/hadi-gate)
-- UNIT-JSON (json/unit-readiness)
-- UNIT-SCORE (json/unit-readiness)
-- UNIT-STAMP80 (json/hadi-gate)
-- UNIT-SYNC-PDF (json/production)
-- UNIT-TRANSITION (json/production)
-- VIDEO-CREATE (json/containers-A0)
-- REV-CHECK-ALL (review/readiness)
-- REV-CUT-CHECK (review/cut)
-- REV-FRAME-PROOF (review/frame)
-- REV-GATE-BUILD (review/gate)
-- REV-PHONE-WATCH (review/playback)
-- REV-ROW (review/row)
-- REV-SAMPLE (review/readiness)
-- AB-BUILD (ab/build)
-- AB-FORK (ab/readiness)
-- AB-PICK (ab/pick)
-- AB-RETIRE (ab/readiness)
-- AB-SPEC (ab/readiness)
-- AD-HOC (system/adhoc)
-- CAPTURE-JOIN (delivery/delivery)
-- CAPTURE-UNIT (delivery/delivery)
-- FINAL-CAPTURE (delivery/delivery)
-- LIVE-PROMOTE (delivery/delivery)
-- PUBLISH-PACK (delivery/delivery)
-- RUNTIME-TRIM (delivery/delivery)
-- SYS-LENS (system/lens)
+- OPS-PLAN-DAY (ops/planning) unlocks 3 (OPS-INSTANCE-CREATE, OPS-PLAN-HOUR, VIDEO-CREATE)
+- OPS-CONDENSE (ops/condense) unlocks 2 (OPS-SELF-MAINT, SYS-LENS)
+- OPS-INFRA-REPAIR (ops/infra) unlocks 2 (AUD-WORD-ONSETS, IMG-EDIT)
+- OPS-INSTANCE-CREATE (ops/readiness) unlocks 2 (OPS-DISPATCH, UNIT-CREATE)
+- OPS-PLAN-HOUR (ops/plan) unlocks 2 (OPS-DISPATCH, OPS-INSTANCE-CREATE)
+- OPS-QUEUE-REPAIR (ops/queue) unlocks 2 (OPS-INFRA-REPAIR, SCHEMA-DIAGNOSE)
+- OPS-COMMS (ops/comms) unlocks 1 (TX-AMEND)
+- OPS-DISPATCH (ops/dispatch) unlocks 1 (OPS-QUEUE-REPAIR)
+- OPS-LIAISON-SWEEP (ops/comms) unlocks 0
+- OPS-MANIFESTO (ops/reporting) unlocks 0
+- OPS-SELF-MAINT (ops/instruction-layer) unlocks 0
+- OPS-TLDR (ops/wake) unlocks 0
+- PDF-APPLY (pdf/production) unlocks 2 (PDF-FINAL100, PDF-FRESH-CHECK)
+- PDF-STAMP80 (pdf/hadi-gate) unlocks 2 (PDF-APPLY, PDF-RAISE10)
+- UNIT-PDF (pdf/composite) unlocks 2 (DATA-FIND, REV-CUT-CHECK)
+- PDF-RAISE10 (pdf/pdf-80-path) unlocks 1 (PDF-FRESH-CHECK)
+- TX-AMEND (transcript/readiness) unlocks 4 (BEAT-CREATE, PDF-SEGMENT, UNIT-CREATE, UNIT-PDF)
+- AUD-WORD-ONSETS (asset/audio) unlocks 5 (ASSET-PACK, BEAT-AUDIO-LINK, BEAT-CHOREO-ADD, BEAT-TEXT-FILL, MG-EFFECT)
+- BL-MODEL (asset/blender) unlocks 5 (BL-ANIMATE, BL-LIGHT-CAMERA, BL-MATERIAL, MG-RIG, VID-BLENDER-RENDER)
+- AUD-VOICE-TAKE (asset/audio) unlocks 4 (ASSET-PACK, AUD-EDIT, AUD-WORD-ONSETS, BEAT-AUDIO-LINK)
+- ASSET-REGISTER (asset/readiness) unlocks 3 (ASSET-PACK-REVIEW, ASSET-RELINK, BEAT-VISUAL-ADD)
+- ASSET-PACK (asset/pack) unlocks 2 (ASSET-PACK-REVIEW, ASSET-REGISTER)
+- BL-ANIMATE (asset/blender) unlocks 2 (BL-STILL, VID-BLENDER-RENDER)
+- BL-LIGHT-CAMERA (asset/blender) unlocks 2 (BL-STILL, VID-BLENDER-RENDER)
+- BL-MATERIAL (asset/blender) unlocks 2 (BL-LIGHT-CAMERA, VID-BLENDER-RENDER)
+- BL-STILL (asset/blender) unlocks 2 (REV-FRAME-PROOF, VID-BLENDER-RENDER)
+- VID-BLENDER-RENDER (asset/video) unlocks 2 (REV-FRAME-PROOF, VID-EDIT)
+- AUD-MUSIC-FIND (asset/audio) unlocks 1 (AUD-EDIT)
+- AUD-SFX-FIND (asset/audio) unlocks 1 (AUD-EDIT)
+- IMG-FIND (asset/image) unlocks 1 (IMG-EDIT)
+- IMG-GENERATE (asset/image) unlocks 1 (IMG-EDIT)
+- MG-ELEMENT (asset/motion) unlocks 1 (MG-EFFECT)
+- MG-LABEL (asset/motion) unlocks 1 (MG-RIG)
+- MG-RIG (asset/motion) unlocks 1 (MG-EFFECT)
+- VID-FIND (asset/found) unlocks 1 (VID-EDIT)
+- ASSET-PACK-REVIEW (asset/readiness) unlocks 0
+- AUD-EAR-VERDICT (asset/audio) unlocks 0
+- AUD-EDIT (asset/audio) unlocks 0
+- DATA-FIND (asset/readiness) unlocks 0
+- IMG-EDIT (asset/image) unlocks 0
+- MG-EFFECT (asset/motion) unlocks 0
+- VID-EDIT (asset/video) unlocks 0
+- UNIT-FINAL100 (json/hadi-gate) unlocks 6 (AUD-EAR-VERDICT, CAPTURE-UNIT, FINAL-CAPTURE, JSON-REVIEW, LIVE-PROMOTE, PUBLISH-PACK)
+- BEAT-CREATE (json/containers-A1) unlocks 5 (BEAT-TEXT-FILL, DATA-FIND, SCENE-CREATE, UNIT-AUDIO-PASS, UNIT-JSON)
+- SCHEMA-CHANGE (json/production) unlocks 5 (BEAT-CHOREO-ADD, SCENE-CREATE, SCENE-FILL, SCHEMA-MIGRATE, UNIT-SYNC-PDF)
+- VIDEO-CREATE (json/containers-A0) unlocks 5 (BEAT-CHOREO-ADD, BEAT-CREATE, BEAT-VISUAL-ADD, UNIT-CREATE, UNIT-SCORE)
+- BEAT-AUDIO-LINK (json/audio-line) unlocks 4 (BEAT-CHOREO-ADD, BEAT-TEXT-FILL, BEAT-VISUAL-ADD, UNIT-AUDIO-FEEL)
+- UNIT-AUDIO-PASS (json/audio-line) unlocks 4 (ASSET-PACK, AUD-VOICE-TAKE, AUD-WORD-ONSETS, JSON-REVIEW)
+- UNIT-CREATE (json/containers-A0) unlocks 4 (BEAT-CREATE, PDF-SEGMENT, SCENE-CREATE, UNIT-JSON)
+- BEAT-TEXT-FILL (json/production) unlocks 3 (AUD-VOICE-TAKE, AUD-WORD-ONSETS, BEAT-AUDIO-LINK)
+- SCHEMA-MIGRATE (json/production) unlocks 3 (SCENE-CREATE, SCENE-FILL, UNIT-SYNC-PDF)
+- UNIT-SCORE (json/unit-readiness) unlocks 3 (REV-PHONE-WATCH, UNIT-FINAL100, UNIT-STAMP80)
+- BEAT-VISUAL-ADD (json/visual-line-asset-ready) unlocks 2 (BEAT-CHOREO-ADD, UNIT-AUDIO-POLISH)
+- JSON-CHECK (json/review) unlocks 2 (REV-CHECK-ALL, UNIT-SCORE)
+- SCENE-CREATE (json/production) unlocks 2 (SCENE-FILL, UNIT-FILL-PDF)
+- SCHEMA-DIAGNOSE (json/schema) unlocks 2 (OPS-INFRA-REPAIR, SCHEMA-CHANGE)
+- UNIT-JSON (json/unit-readiness) unlocks 2 (REV-CUT-CHECK, UNIT-SCORE)
+- UNIT-STAMP80 (json/hadi-gate) unlocks 2 (UNIT-APPLY, UNIT-AUDIO-POLISH)
+- BEAT-CHOREO-ADD (json/visual-line-asset-ready) unlocks 1 (UNIT-AUDIO-POLISH)
+- SCENE-FILL (json/visual-line-pdf-ready) unlocks 1 (BEAT-VISUAL-ADD)
+- UNIT-APPLY (json/production) unlocks 1 (UNIT-FINAL100)
+- UNIT-AUDIO-FEEL (json/audio-line) unlocks 1 (JSON-REVIEW)
+- UNIT-AUDIO-POLISH (json/production) unlocks 1 (UNIT-FINAL100)
+- ASSET-RELINK (json/assets) unlocks 0
+- JSON-REVIEW (json/review) unlocks 0
+- UNIT-FILL-PDF (json/production) unlocks 0
+- UNIT-SYNC-PDF (json/production) unlocks 0
+- UNIT-TRANSITION (json/production) unlocks 0
+- REV-GATE-BUILD (review/gate) unlocks 5 (MG-EFFECT, MG-ELEMENT, MG-LABEL, MG-RIG, OPS-INFRA-REPAIR)
+- REV-ROW (review/row) unlocks 1 (REV-SAMPLE)
+- REV-CHECK-ALL (review/readiness) unlocks 0
+- REV-CUT-CHECK (review/cut) unlocks 0
+- REV-FRAME-PROOF (review/frame) unlocks 0
+- REV-PHONE-WATCH (review/playback) unlocks 0
+- REV-SAMPLE (review/readiness) unlocks 0
+- FINAL-CAPTURE (delivery/delivery) unlocks 3 (CAPTURE-JOIN, CAPTURE-UNIT, PUBLISH-PACK)
+- LIVE-PROMOTE (delivery/delivery) unlocks 3 (FINAL-CAPTURE, PUBLISH-PACK, RUNTIME-TRIM)
+- AB-BUILD (ab/build) unlocks 2 (AB-FORK, AB-PICK)
+- AB-SPEC (ab/readiness) unlocks 2 (AB-BUILD, AB-FORK)
+- CAPTURE-UNIT (delivery/delivery) unlocks 2 (CAPTURE-JOIN, FINAL-CAPTURE)
+- SYS-LENS (system/lens) unlocks 2 (OPS-INFRA-REPAIR, OPS-SELF-MAINT)
+- AB-PICK (ab/pick) unlocks 1 (AB-RETIRE)
+- AD-HOC (system/adhoc) unlocks 1 (OPS-INFRA-REPAIR)
+- CAPTURE-JOIN (delivery/delivery) unlocks 1 (FINAL-CAPTURE)
+- RUNTIME-TRIM (delivery/delivery) unlocks 1 (FINAL-CAPTURE)
+- AB-FORK (ab/readiness) unlocks 0
+- AB-RETIRE (ab/readiness) unlocks 0
+- PUBLISH-PACK (delivery/delivery) unlocks 0

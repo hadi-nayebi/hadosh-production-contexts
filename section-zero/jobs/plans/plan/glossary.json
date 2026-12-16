@@ -1124,11 +1124,12 @@
    "definition": "One list of every asset with provenance, producing type and where it is used.",
    "source": "catalog",
    "where": "context/assets/registry.json",
-   "status": "DESCRIBED-ONLY",
-   "evidence": "registry empty; ASSET-ADOPT blocked on design; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it",
+   "status": "PARTIAL",
+   "evidence": "ASSET-ADOPT U1-U5 minted both sides, all HELD ungraduated-production gate 094417cfd (jobs.py plant, n-2240); registry.json entries [] still empty; fills wait ASSET-ADOPT graduation or Hadi exception; checked fresh git a41e4d96e 2026-12-16 17:11",
    "aliases": "",
    "id": "C092",
-   "last_checked": "2026-12-16T16:40"
+   "last_checked": "2026-12-16T17:12",
+   "last_checked_by": "ravi r-1216"
   },
   {
    "term": "Asset plan",
@@ -2010,7 +2011,7 @@
    "source": "Hadi 04:10",
    "where": "pipeline.py",
    "status": "DESCRIBED-ONLY",
-   "evidence": "R-06 DESCRIBED-ONLY: pipeline.py:160 says rank 'set at mint planning'; unlocks never computed | was: list exists; unlock counts null; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it",
+   "evidence": "n-2240 claims unlocks computed pipeline 27/27 but fresh git a41e4d96e pipeline.py has no unlocks code (still set-at-mint-planning) and 094417cfd does not touch pipeline.py; not landed, gate-verify FAILS; reland worker launched round4",
    "aliases": "",
    "id": "C156",
    "spec_rules": [
@@ -2020,7 +2021,7 @@
    "spec_prove": {
     "R-06": "pipeline.json next[].unlocks not null"
    },
-   "last_checked": "2026-12-16T16:40"
+   "last_checked": "2026-12-16T17:11"
   },
   {
    "term": "Two flows",

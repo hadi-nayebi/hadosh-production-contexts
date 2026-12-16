@@ -1,8 +1,8 @@
 # Section Zero concept glossary — the one gap list
 
-Source of truth: `plan/glossary.json` (regenerated 2026-12-16 16:40). 416 concepts. The 52 workflow-spec rules (R-xx) are folded in; `spec_gaps.json` is no longer a separate list. Status: 🟢 implemented · 🟠 partial · 🔴 described only · ⚪ idea (nothing to build).
+Source of truth: `plan/glossary.json` (regenerated 2026-12-16 17:12). 416 concepts. The 52 workflow-spec rules (R-xx) are folded in; `spec_gaps.json` is no longer a separate list. Status: 🟢 implemented · 🟠 partial · 🔴 described only · ⚪ idea (nothing to build).
 
-Counts: {'N-A': 25, 'IMPLEMENTED': 151, 'PARTIAL': 218, 'DESCRIBED-ONLY': 22} · **deviation (partial + described-only) = 240**
+Counts: {'N-A': 25, 'IMPLEMENTED': 151, 'PARTIAL': 219, 'DESCRIBED-ONLY': 21} · **deviation (partial + described-only) = 240**
 
 ## Information flows
 
@@ -145,7 +145,7 @@ Counts: {'N-A': 25, 'IMPLEMENTED': 151, 'PARTIAL': 218, 'DESCRIBED-ONLY': 22} ·
 - 🟢 **Portrait/landscape layout** (C089, player) — Portrait: controls always below video; landscape: full screen. _Source:_ Hadi 2026-12-10. _Lives in:_ `player`. _Status:_ IMPLEMENTED — live
 - 🟢 **Voice modes** (C090, player) — MIXED (clone where a take exists, else Ravi) and RAVI ONLY. _Source:_ 2026-12-11. _Lives in:_ `player`. _Status:_ IMPLEMENTED — live player
 - 🟢 **Beat jump (?t=B021)** (C091, player) — The live link can jump straight to a beat. _Source:_ 2026-12-13. _Lives in:_ `player`. _Status:_ IMPLEMENTED — live
-- 🔴 **Asset registry** (C092, assets) — One list of every asset with provenance, producing type and where it is used. _Source:_ catalog. _Lives in:_ `context/assets/registry.json`. _Status:_ DESCRIBED-ONLY — registry empty; ASSET-ADOPT blocked on design; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it
+- 🟠 **Asset registry** (C092, assets) — One list of every asset with provenance, producing type and where it is used. _Source:_ catalog. _Lives in:_ `context/assets/registry.json`. _Status:_ PARTIAL — ASSET-ADOPT U1-U5 minted both sides, all HELD ungraduated-production gate 094417cfd (jobs.py plant, n-2240); registry.json entries [] still empty; fills wait ASSET-ADOPT graduation or Hadi exception; checked fresh git a41e4d96e 2026-12-16 17:11
 - 🟠 **Asset plan** (C093, assets) — From a stamped PDF, one row per needed asset and the type that will make it. _Source:_ catalog. _Lives in:_ `ASSET-PLAN`. _Status:_ PARTIAL — in testing 0/5; sides diverge 1256 vs 856 rows
 - 🟠 **Stable prompt** (C094, assets) — Generated images come from one stable prompt so the look stays consistent. _Source:_ Hadi 2026-12-14 23:51. _Lives in:_ `IMG-GENERATE / PANEL-IMAGE`. _Status:_ PARTIAL — used in PANEL-IMAGE; not for final assets
 - 🟢 **Shared pack** (C095, delivery) — Folder for all producer groups: locked transcript, story, only 100%-approved PDFs. _Source:_ Hadi 2026-12-13 15:49. _Lives in:_ `plans/shared/`. _Status:_ IMPLEMENTED — in git with U1–U5
@@ -214,7 +214,7 @@ Counts: {'N-A': 25, 'IMPLEMENTED': 151, 'PARTIAL': 218, 'DESCRIBED-ONLY': 22} ·
 - 🟢 **Pool conflict** (C153, flow) — No second production chain is minted for a unit that already has one live. _Source:_ 12-16. _Lives in:_ `mint_followons pool_conflict()`. _Status:_ IMPLEMENTED — selftest
 - 🟠 **Duplicate production** (C154, flow) — The same production job done on both sides; should never happen. _Source:_ 12:29. _Lives in:_ `coverage.py`. _Status:_ PARTIAL — 2 duplicates found, not resolved _Spec:_ R-05.
 - 🟢 **Graduated coverage** (C155, flow) — For each graduated type: instances owed, minted, done, gaps, duplicates. _Source:_ 12-16. _Lives in:_ `coverage.py, GRADUATED_COVERAGE.md`. _Status:_ IMPLEMENTED — in git
-- 🔴 **NEXT-TO-TEST ranking** (C156, flow) — Next types ranked by how many real jobs graduation unlocks now, upstream first. _Source:_ Hadi 04:10. _Lives in:_ `pipeline.py`. _Status:_ DESCRIBED-ONLY — R-06 DESCRIBED-ONLY: pipeline.py:160 says rank 'set at mint planning'; unlocks never computed | was: list exists; unlock counts null; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it _Spec:_ R-06.
+- 🔴 **NEXT-TO-TEST ranking** (C156, flow) — Next types ranked by how many real jobs graduation unlocks now, upstream first. _Source:_ Hadi 04:10. _Lives in:_ `pipeline.py`. _Status:_ DESCRIBED-ONLY — n-2240 claims unlocks computed pipeline 27/27 but fresh git a41e4d96e pipeline.py has no unlocks code (still set-at-mint-planning) and 094417cfd does not touch pipeline.py; not landed, gate-verify FAILS; reland worker launched round4 _Spec:_ R-06.
 - 🟢 **Two flows** (C157, flow) — Testing list and graduated list both always working until no work remains. _Source:_ Hadi 03:13. _Lives in:_ `PIPELINE.md`. _Status:_ IMPLEMENTED — both running
 - 🟠 **Gap review every 10 graduations** (C158, growth) — At each 10th graduation both leads look for missing types and add 0+ to the catalog. _Source:_ Hadi 2026-12-16 12:40. _Lives in:_ `plan/gap_reviews/README.md`. _Status:_ PARTIAL — gate written; not yet triggered _Spec:_ R-37.
 - 🟢 **Skill** (C159, skills) — A per-type craft document grown from runs and Hadi decisions, pinned at claim and injected. _Source:_ D18; Hadi 01:11. _Lives in:_ `job_types/_skills/`. _Status:_ IMPLEMENTED — 6 skill files; inj_skill in picker
