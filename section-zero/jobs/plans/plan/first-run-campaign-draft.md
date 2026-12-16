@@ -891,3 +891,25 @@ Picker now injects HISTORY like standards (`core/jobs/history.py`, selftest 7/7;
   1920x1080); noema R3 CLAIMED Execute-0151; SEGMENT CONF CLAIMABLE.
 - Stars: SEGMENT 5/5 HELD, CONTEXT 5/5 HELD, DRAFT 5/5 HELD,
   PANEL 2/5, OPS 0/5. Graduated 0/100. 17 stars.
+
+### Status 2026-12-16 02:06 — PANEL noema R3 DONE, OPS v10/v6 problems, Context 0200 idle correct
+- Cross-review PDF-PANEL-IMAGE-U7S1P2-noema-R3 (Execute-0151, own
+  2.7 min): PNG from fresh git blob sha256 685e4282 exact vs
+  provenance, 1920x1080, dims/content/still-ext/provenance exit 0,
+  prompt_sha exact; image matches brief + ravi direction. DONE
+  stamped 07:06:35Z. Star 3/5 waits Noema review of ravi R3.
+  Binary sync gap: noema P2.png in git, absent local tree.
+- OPS reviews filed r-953 answering n-2027: TLDR v10 r11 problem
+  worker_session shape unbound in D1 (x seals, planted exit 0);
+  RESPOND v6 r3 problems step-3b jobs.py positional syntax exit 2,
+  lane-pair session_id anywhere not first line (planted exit 0).
+  Owner assesses first; no star loop.
+- Context 0200 session-reviewed: picked none correct (ravi side
+  nothing claimable, F1 [L:mint]), worker clean 1.5 min; resp shape
+  fails again (accept (picked none), a1 done review above, no
+  session lines) [L:cron] gate owed Ravi-main. Execute 0151 pair
+  scored pass v9/v5 transition; Execute-0201 claimed SEGMENT CONF.
+- D18 settled (injector + skill_sha pin proven, DRAFT seed in).
+- Stars: SEGMENT 5/5 HELD, CONTEXT 5/5 HELD, DRAFT 5/5 HELD,
+  PANEL 2/5 (R3 noema DONE, ravi awaiting review), OPS 0/5.
+  Graduated 0/100. 17 stars.

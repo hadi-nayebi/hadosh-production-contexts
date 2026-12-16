@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U7S1P2-noema-R3
 type_version: 8
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'PANEL-IMAGE round 3 (star 3/5): panel P2 image for Unit 7 S1 from DONE PDF-SEG-DRAFT-U7S1-ravi-R4 draft (varied input, P1 was round 2), same canonical input both sides; noema side minted CLAIMABLE
   by wake0145 mirroring ravi R3 (r-949) for Execute lane pick'
@@ -134,8 +134,18 @@ history:
 - 2026-12-16T06:58:33+00:00 CLAIMED->RUNNING
 - 2026-12-16T06:58:33+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/lane-execute-0151/repo/section-zero/jobs/P2.png 1920x1080 image_sha 685e4282066cf39bead026e1f3ae352433d3eee02cbc99ed07af8ef8ab8f08b4
   provenance+note checks 3/3 exit 0
+- 2026-12-16T07:06:35+00:00 SUBMITTED->IN_REVIEW by ravi-tldr0202
+- 2026-12-16T07:06:35+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T07:05:51+00:00'
 seal_output: /home/hatch/workspace/lane-execute-0151/repo/section-zero/jobs/P2.png 1920x1080 image_sha 685e4282066cf39bead026e1f3ae352433d3eee02cbc99ed07af8ef8ab8f08b4 provenance+note checks 3/3 exit 0
+reviewed_at: '2026-12-16T07:06:35+00:00'
+review_wait_minutes: 8.0
+review:
+  by: ravi-tldr0202
+  verdict: 'yes'
+  evidence: 'cross-review wake0202: P2.png from fresh git blob sha256 685e4282 exact vs provenance image_sha, 1920x1080, asset dims/content/still-ext exit 0, provenance 5 keys exit 0, prompt_sha 648c3d44
+    exact vs P2.prompt.txt; image viewed timber cabin + stone cottage glowing centre, surrounding homes dim, no text, matches brief/prompt and ravi R3 direction; own 2.7 min'
+  at: '2026-12-16T07:06:35+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start
