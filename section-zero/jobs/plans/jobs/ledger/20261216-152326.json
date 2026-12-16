@@ -1,0 +1,72 @@
+[
+ {
+  "job_id": "MAIN-1523n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1156.lock",
+   "hq/inbox_ravi/r-1156.md"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D37 wired to Noema",
+  "enqueued_at": 1797452560.8385193
+ },
+ {
+  "job_id": "MAIN-1525n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1157.lock",
+   "hq/inbox_ravi/r-1157.md"
+  ],
+  "deletes": [],
+  "lines_added": 8,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "coordinator final to Noema",
+  "enqueued_at": 1797452594.9264593
+ },
+ {
+  "job_id": "TLDR-B1520",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/ASSET-PLAN-U1-ravi-R16-submit.md",
+   "hq/lane_tldr/TestB/20261216-1520.md",
+   "hq/lane_tldr/TestB/20261216-1520.session.log",
+   "job_instances/ASSET-PLAN-U1-ravi-R16.md",
+   "job_instances/ASSET-PLAN-U1-ravi-R16/asset_plan.json"
+  ],
+  "deletes": [],
+  "lines_added": 980,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSET-PLAN-U1-ravi-R16 asset plan 51 rows, TestB 1520 TLDR",
+  "enqueued_at": 1797452599.4557922
+ },
+ {
+  "job_id": "SWEEP-1523",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1520-resp.md",
+   "hq/team_ravi/production-20261216-1521__production__1521.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

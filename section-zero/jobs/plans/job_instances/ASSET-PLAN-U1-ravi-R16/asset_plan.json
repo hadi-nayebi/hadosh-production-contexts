@@ -1,0 +1,926 @@
+{
+ "unit": "unit-01",
+ "pdf_sha": "3900601ba7b6d3c8",
+ "registry_sha": "eb9689f4e89f0b8b",
+ "transcript_sha": "48a8f60b939b6724",
+ "panels_walked": [
+  "p1.1",
+  "p1.2",
+  "p1.3",
+  "p1.4",
+  "p2.1",
+  "p2.2",
+  "p2.3",
+  "p2.4",
+  "p3.1",
+  "p3.2",
+  "p3.3",
+  "p3.4",
+  "p4.1",
+  "p4.2",
+  "p4.3",
+  "p4.4",
+  "p5.1",
+  "p5.2",
+  "p5.3",
+  "p5.4",
+  "p6.1",
+  "p6.2",
+  "p6.3",
+  "p6.4",
+  "p7.1",
+  "p7.2",
+  "p7.3",
+  "p7.4",
+  "p8.1",
+  "p8.2",
+  "p8.3",
+  "p8.4",
+  "p9.1",
+  "p9.2",
+  "p9.3",
+  "p9.4",
+  "p10.1",
+  "p10.2",
+  "p10.3",
+  "p10.4",
+  "p11.1",
+  "p11.2",
+  "p11.3",
+  "p11.4",
+  "p12.1",
+  "p12.2",
+  "p12.3",
+  "p12.4",
+  "p13.1",
+  "p13.2",
+  "p13.3",
+  "p13.4",
+  "p14.1",
+  "p14.2",
+  "p14.3",
+  "p14.4",
+  "p15.1",
+  "p15.2",
+  "p15.3",
+  "p15.4",
+  "p16.1",
+  "p16.2",
+  "p16.3",
+  "p16.4"
+ ],
+ "empty_panels": [
+  {
+   "panel": "p1.1",
+   "reason": "score-page"
+  },
+  {
+   "panel": "p1.2",
+   "reason": "score-page"
+  },
+  {
+   "panel": "p1.3",
+   "reason": "score-page"
+  },
+  {
+   "panel": "p1.4",
+   "reason": "score-page"
+  },
+  {
+   "panel": "p5.3",
+   "reason": "blank"
+  },
+  {
+   "panel": "p5.4",
+   "reason": "blank"
+  },
+  {
+   "panel": "p6.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p6.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p6.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p6.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p7.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p7.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p7.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p7.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p8.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p8.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p8.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p8.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p9.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p9.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p9.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p9.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p10.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p10.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p10.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p10.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p11.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p11.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p11.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p11.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p12.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p12.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p12.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p12.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p13.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p13.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p13.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p13.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p14.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p14.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p14.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p14.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p15.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p15.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p15.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p15.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p16.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p16.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p16.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p16.4",
+   "reason": "appendix"
+  }
+ ],
+ "assets": [
+  {
+   "id": "u1-001",
+   "medium": "image",
+   "role": "sunlit workshop room background with tall windows pottery shelves and back bench",
+   "cite": [
+    "p2.1",
+    "p2.2",
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1"
+   ],
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u1-002",
+   "medium": "blender",
+   "role": "big wooden workshop table",
+   "cite": [
+    "p2.1",
+    "p2.2",
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u1-003",
+   "medium": "blender",
+   "role": "open dictionary book on table left",
+   "cite": [
+    "p2.1",
+    "p2.2",
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u1-004",
+   "medium": "blender",
+   "role": "closed red-covered book on table left",
+   "cite": [
+    "p4.4",
+    "p5.1",
+    "p5.2"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u1-005",
+   "medium": "blender",
+   "role": "beige CRT computer monitor on table right",
+   "cite": [
+    "p2.1",
+    "p2.2",
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u1-006",
+   "medium": "blender",
+   "role": "cream computer keyboard in front of CRT",
+   "cite": [
+    "p2.1",
+    "p2.2",
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u1-007",
+   "medium": "blender",
+   "role": "dark green CRT screen glass",
+   "cite": [
+    "p2.1",
+    "p2.2",
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u1-008",
+   "medium": "motion",
+   "role": "LLM text on green CRT screen",
+   "cite": [
+    "p2.1",
+    "p2.2",
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u1-009",
+   "medium": "motion",
+   "role": "CRT flash glare and glow spill over bezel",
+   "cite": [
+    "p2.1",
+    "p3.1"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u1-010",
+   "medium": "motion",
+   "role": "LLM wiping onto screen left to right",
+   "cite": [
+    "p2.1"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u1-011",
+   "medium": "motion",
+   "role": "teal 3D WORDS word object on table front left",
+   "cite": [
+    "p2.1",
+    "p2.2",
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u1-012",
+   "medium": "motion",
+   "role": "teal 3D NUMBERS word object on table centre",
+   "cite": [
+    "p2.2",
+    "p2.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u1-013",
+   "medium": "motion",
+   "role": "teal 3D ENGLISH word object beside WORDS",
+   "cite": [
+    "p2.3",
+    "p2.4"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u1-014",
+   "medium": "motion",
+   "role": "teal 1, 2, 3 numeral object on table centre",
+   "cite": [
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u1-015",
+   "medium": "motion",
+   "role": "green curl arrow looping from WORDS toward numerals",
+   "cite": [
+    "p2.4"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u1-016",
+   "medium": "blender",
+   "role": "white route card on table front right",
+   "cite": [
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u1-017",
+   "medium": "blender",
+   "role": "teal pencil on route card",
+   "cite": [
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u1-018",
+   "medium": "motion",
+   "role": "wavy route line drawn across card",
+   "cite": [
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u1-019",
+   "medium": "motion",
+   "role": "orange junction ring glow at route end and fork",
+   "cite": [
+    "p3.3",
+    "p3.4"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u1-020",
+   "medium": "motion",
+   "role": "dashed fork branches upper and lower on card",
+   "cite": [
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u1-021",
+   "medium": "motion",
+   "role": "fork route diagram on CRT screen",
+   "cite": [
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u1-022",
+   "medium": "motion",
+   "role": "next-step dot on screen fork diagram",
+   "cite": [
+    "p3.4",
+    "p4.1"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u1-023",
+   "medium": "blender",
+   "role": "bare light bulb on brass base atop CRT",
+   "cite": [
+    "p4.2",
+    "p4.3"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u1-024",
+   "medium": "motion",
+   "role": "warm bulb glow with rear daylight brightening",
+   "cite": [
+    "p4.2",
+    "p4.3"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u1-025",
+   "medium": "motion",
+   "role": "LANGUAGE MODELS sign standing on back bench",
+   "cite": [
+    "p4.2",
+    "p4.3",
+    "p4.4"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u1-026",
+   "medium": "motion",
+   "role": "Google text on green CRT screen",
+   "cite": [
+    "p4.3",
+    "p4.4"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u1-027",
+   "medium": "blender",
+   "role": "pale ceramic tray with teal rim on table centre",
+   "cite": [
+    "p5.1",
+    "p5.2"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u1-028",
+   "medium": "blender",
+   "role": "brush jar with brushes on table left",
+   "cite": [
+    "p2.1",
+    "p2.2",
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u1-029",
+   "medium": "blender",
+   "role": "small bowl and cloth on table beside book",
+   "cite": [
+    "p2.1",
+    "p2.2",
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u1-030",
+   "medium": "blender",
+   "role": "wide locked camera and warm sunlight lighting setup",
+   "cite": [
+    "p2.1",
+    "p2.2",
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1"
+   ],
+   "producer": "BL-LIGHT-CAMERA",
+   "depends": "u1-002"
+  },
+  {
+   "id": "u1-031",
+   "medium": "blender",
+   "role": "camera push down from wide room to overhead tray animation",
+   "cite": [
+    "p5.2"
+   ],
+   "producer": "BL-ANIMATE",
+   "depends": "u1-027"
+  },
+  {
+   "id": "u1-032",
+   "medium": "motion",
+   "role": "WORDS growing out of open book and landing bounce",
+   "cite": [
+    "p2.1",
+    "p2.2"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u1-033",
+   "medium": "motion",
+   "role": "NUMBERS flying out of computer and landing centre",
+   "cite": [
+    "p2.2"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u1-034",
+   "medium": "motion",
+   "role": "NUMBERS shrinking and fading out exit",
+   "cite": [
+    "p2.3"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u1-035",
+   "medium": "motion",
+   "role": "three dictionary pages turning",
+   "cite": [
+    "p2.3"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u1-036",
+   "medium": "motion",
+   "role": "ENGLISH rising out of book and landing beside WORDS",
+   "cite": [
+    "p2.3"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u1-037",
+   "medium": "motion",
+   "role": "ENGLISH shrinking away exit",
+   "cite": [
+    "p2.4"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u1-038",
+   "medium": "motion",
+   "role": "1, 2, 3 flying out of computer and landing centre",
+   "cite": [
+    "p2.4"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u1-039",
+   "medium": "motion",
+   "role": "white card dropping onto table front right",
+   "cite": [
+    "p3.2"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u1-040",
+   "medium": "blender",
+   "role": "pencil arriving tilting and drawing route animation",
+   "cite": [
+    "p3.2",
+    "p3.3"
+   ],
+   "producer": "BL-ANIMATE",
+   "depends": "u1-017"
+  },
+  {
+   "id": "u1-041",
+   "medium": "motion",
+   "role": "hand-lettered speech balloon lettering",
+   "cite": [
+    "p2.1",
+    "p2.2",
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u1-042",
+   "medium": "motion",
+   "role": "WORDS pulse once on spoken cue",
+   "cite": [
+    "p4.1"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u1-043",
+   "medium": "motion",
+   "role": "1, 2, 3 brightening reflection sweep and enlarge",
+   "cite": [
+    "p4.1"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u1-044",
+   "medium": "motion",
+   "role": "fork diagram slowly fading from CRT screen",
+   "cite": [
+    "p4.1",
+    "p4.2",
+    "p4.3"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u1-045",
+   "medium": "motion",
+   "role": "LANGUAGE MODELS sign settling onto back bench",
+   "cite": [
+    "p4.2"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u1-046",
+   "medium": "motion",
+   "role": "Google wiping down onto green screen",
+   "cite": [
+    "p4.3"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u1-047",
+   "medium": "motion",
+   "role": "WORDS and numerals shrinking fading table clearing",
+   "cite": [
+    "p4.4"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u1-048",
+   "medium": "blender",
+   "role": "dictionary closing animation",
+   "cite": [
+    "p4.4"
+   ],
+   "producer": "BL-ANIMATE",
+   "depends": "u1-003"
+  },
+  {
+   "id": "u1-049",
+   "medium": "motion",
+   "role": "Google fading sign leaving and screen going dark",
+   "cite": [
+    "p4.4"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u1-050",
+   "medium": "motion",
+   "role": "ceramic tray dropping onto table centre landing",
+   "cite": [
+    "p5.1"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u1-051",
+   "medium": "motion",
+   "role": "inset magnified fork crop frame top right",
+   "cite": [
+    "p3.3"
+   ],
+   "producer": "MG-ELEMENT"
+  }
+ ]
+}

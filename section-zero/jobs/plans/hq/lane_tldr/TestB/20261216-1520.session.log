@@ -1,0 +1,30 @@
+session_id: worker-TestB-1520-7aa2c026
+15:20:48 step 1 RUN git fetch repo muse/sz-jobs; read OPS-LANE-TLDR v11; check prev TLDR 1513 resp exists
+15:20:49 step 1 EXIT 0 fetched, prev resp present
+15:20:49 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1520 --side ravi --claim
+15:21:03 step 2 EXIT 0 lane_wake output in scratch
+15:21:09 step 3 RUN read instance + history files + prior asset plans list
+15:21:09 step 3 EXIT 0 instance+history read
+15:21:17 step 4 RUN inspect R15/R13 claimed_head + U1 R11 plan shape + registry + transcript beats
+15:21:17 step 4 EXIT 0 shapes read
+15:21:25 step 5 RUN extract U1 PDF text per page + R11 empty/cite summary + verify source shas
+15:21:25 step 5 EXIT 0 pdf walked text
+15:21:33 step 6 RUN pdftotext/pdfinfo U1 + narration files list
+15:21:33 step 6 EXIT 0 pdf info
+15:21:37 step 7 RUN pdftoppm pages 1-6,16 at 80dpi to scratch
+15:21:41 step 7 EXIT 0 rendered
+15:22:17 step 8 RUN check jobs.py seal syntax from prior session log
+15:22:18 step 8 EXIT 0 seal syntax read
+15:22:43 step 9 RUN write asset_plan.json 51 rows + claimed_head + submit note
+15:22:43 step 9 EXIT 0 plan+note written
+15:22:53 step 10 RUN plan_check deliverable 1 verbatim
+15:22:53 step 10 EXIT 3 plan_check
+15:22:53 step 11 RUN asset_checks note deliverable 2; plan_check with SZ_GIT_ROOT sibling clone
+15:22:55 step 11 EXIT 0 note check; gitroot plan_check 3
+15:23:00 step 12 RUN jobs.py seal ASSET-PLAN-U1-ravi-R16 --output asset_plan.json
+15:23:01 step 12 EXIT 0 sealed
+15:23:18 DECIDE sequential slot map P1-P14 = p2.1-p5.2 (14 storyboard panels, pages hold 3/4/3/4); white camera-drop arrow is storyboard annotation, no film row; no sfx row per A3
+15:23:18 step 13 RUN write TLDR 20261216-1520.md
+15:23:18 step 13 EXIT 0 TLDR written
+15:23:18 step 14 RUN python3 plans/context/jobcommit.py TLDR-B1520 --files instance plan note TLDR log --author ravi
+15:23:19 step 14 EXIT 0 jobcommit TLDR-B1520
