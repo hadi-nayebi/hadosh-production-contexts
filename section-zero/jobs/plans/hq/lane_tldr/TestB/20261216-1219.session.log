@@ -1,0 +1,16 @@
+session_id: sz-testb-20261216-1219-worker
+12:19:46 step 1 RUN ls plans/hq/lane_tldr/TestB/ + cat plans/job_types/ops/OPS-LANE-TLDR.md
+12:19:46 step 1 EXIT 0 type v11 read
+12:19:46 step 2 RUN cat previous TLDR 20261216-1216.md + session.log + resp
+12:19:46 step 2 EXIT 0 previous paired resp present
+12:19:50 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+12:19:52 step 3 EXIT 0 fresh git fetched
+12:19:54 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1219 --side ravi --claim
+12:20:06 step 4 EXIT 3 NONE claimable, killed none, blocked own none
+12:20:13 step 5 RUN grep picked-none examples in TestB lane files
+12:20:13 step 5 EXIT 0 picked-none shape confirmed checks 1/1 stamps none/none
+12:20:13 DECIDE lane_wake exit 3, write MINIMAL picked none, claim nothing further
+12:20:13 step 6 RUN write TLDR 20261216-1219.md + OPS-LANE-TLDR v11 deliverable 1 check
+12:20:13 step 6 EXIT 0 TLDR written, deliverable1 check exit 0 via json loads (yaml split extraction failed first)
+12:20:23 step 7 RUN python3 plans/context/jobcommit.py TLDR-B1219 "TestB 1219 picked none" --files plans/hq/lane_tldr/TestB/20261216-1219.md plans/hq/lane_tldr/TestB/20261216-1219.session.log --author ravi
+12:20:23 step 7 EXIT 0 queued TLDR-B1219
