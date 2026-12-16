@@ -83,7 +83,7 @@ deliverables:
 - kind: file
   path: plans/job_instances/ASSET-PLAN-U3-ravi-R8/asset_plan.json
   check: python3 plans/core/jobs/plan_check.py plans/job_instances/ASSET-PLAN-U3-ravi-R8/asset_plan.json plans/context/assets/registry.json plans/job_types --pdf-pages 19 --panels-per-page 4 --beat-ids
-    B021,B022,B023,B024,B025,B026,B027,B028,B029,B030,B031,B032,B033,B034,B035,B035.1 --pdf-file plans/context/units/unit-03-APPROVED-v5.pdf --transcript-file plans/context/compartments/unit-03.json --job-file
+    B022,B023,B024,B025,B026,B027,B028,B029,B030,B031,B032,B033,B034,B035,B035.1,B036 --pdf-file plans/context/units/unit-03-APPROVED-v5.pdf --transcript-file plans/context/compartments/unit-03.json --job-file
     plans/job_instances/ASSET-PLAN-U3-ravi-R8.md --claimed-head job --standards-file plans/context/STANDARDS.draft.json --expect-unit unit-03 --expect-pdf-sha 550d38bdc5010941 --expect-registry-sha eb9689f4e89f0b8b
     --expect-transcript-sha 8b4b848a69289e5c --row-shape unique --note plans/hq/inbox_ravi/ASSET-PLAN-U3-ravi-R8-submit.md
 - kind: hq_note
@@ -95,7 +95,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: ASSET-PLAN-U3-ravi-R8
 type_version: 20
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'ASSET-PLAN v20 test round 8 mint-ahead (Context lane picked none 1353-1405, all candidates noema-side, ravi claimable 0): list every asset the FINAL-stamped unit-03 PDF (unit-03-APPROVED-v5.pdf,
   sha256 550d38bdc501) needs, one row per unique asset; empty canonical registry; missing slots declared blank in empty_panels; CLAIMABLE for lane pick, no hand run; Noema mints her side on same source
@@ -153,7 +153,7 @@ transcript_sha: 8b4b848a69289e5c
 pdf_pages: 19
 standards_file: plans/context/STANDARDS.draft.json
 panels_per_page: 4
-beat_ids: B021,B022,B023,B024,B025,B026,B027,B028,B029,B030,B031,B032,B033,B034,B035,B035.1
+beat_ids: B022,B023,B024,B025,B026,B027,B028,B029,B030,B031,B032,B033,B034,B035,B035.1,B036
 side: ravi
 run_kind: test
 priority: 4
@@ -163,8 +163,18 @@ history:
 - 2026-12-16T19:12:00+00:00 CLAIMABLE->CLAIMED by Context-1411
 - 2026-12-16T19:15:51+00:00 CLAIMED->RUNNING
 - 2026-12-16T19:15:51+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/ASSET-PLAN-U3-ravi-R8/asset_plan.json
+- 2026-12-16T19:19:42+00:00 SUBMITTED->IN_REVIEW by ravi-tldr1414
+- 2026-12-16T19:19:42+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T19:52:00+00:00'
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/ASSET-PLAN-U3-ravi-R8/asset_plan.json
+reviewed_at: '2026-12-16T19:19:42+00:00'
+review_wait_minutes: 3.9
+review:
+  by: ravi-tldr1414
+  verdict: 'yes'
+  evidence: 'mint fix tldr1414: beat_ids B021..B035.1 -> B022..B036 (B021 is unit-02 last beat, B036 unit-03 last; compartment token list); plan_check rerun exit 0 OK 66 rows, note check exit 0; F2 collage
+    slot-cite convention stands as finding for Noema copy-mint'
+  at: '2026-12-16T19:19:42+00:00'
 ---
 
 # ASSET-PLAN — List every asset a stamped unit PDF needs, one row per asset with its producing type

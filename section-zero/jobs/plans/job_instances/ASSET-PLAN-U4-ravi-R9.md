@@ -95,7 +95,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: ASSET-PLAN-U4-ravi-R9
 type_version: 20
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'ASSET-PLAN v20 test round 9 mint-ahead second-deep (Context lane starved 1353-1405): list every asset the FINAL-stamped unit-04 PDF (unit-04-APPROVED-v7.pdf, sha256 f9f8d28dd1d788b0) needs,
   one row per unique asset; empty canonical registry; missing slots blank in empty_panels; CLAIMABLE lane pick, no hand run; Noema mints her side same source (U4, varied from R8 U3)'
@@ -162,8 +162,17 @@ history:
 - 2026-12-16T19:12:15+00:00 CLAIMABLE->CLAIMED by TestB-1411
 - 2026-12-16T19:17:41+00:00 CLAIMED->RUNNING
 - 2026-12-16T19:17:41+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/asset_plan.json
+- 2026-12-16T19:20:02+00:00 SUBMITTED->IN_REVIEW by ravi-tldr1414
+- 2026-12-16T19:20:02+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T19:52:15+00:00'
 seal_output: /home/hatch/workspace/section-zero/polish/asset_plan.json
+reviewed_at: '2026-12-16T19:20:02+00:00'
+review_wait_minutes: 2.4
+review:
+  by: ravi-tldr1414
+  verdict: 'yes'
+  evidence: checks rerun tldr1414 exit 0/0 plan_check OK 82 rows unit-04; TestB-1411 run, mint-ahead now feeding both test lanes
+  at: '2026-12-16T19:20:02+00:00'
 ---
 
 # ASSET-PLAN — List every asset a stamped unit PDF needs, one row per asset with its producing type

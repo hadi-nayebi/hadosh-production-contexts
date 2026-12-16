@@ -1,0 +1,61 @@
+[
+ {
+  "job_id": "TLDR-1414b",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-PLAN-U3-ravi-R8.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSET-PLAN U3 ravi R8 mint beat_ids fixed B022-B036, plan_check 0, stamped DONE",
+  "enqueued_at": 1797448783.1061435
+ },
+ {
+  "job_id": "TLDR-1414c",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-PLAN-U4-ravi-R9.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSET-PLAN U4 ravi R9 stamped DONE checks 0/0",
+  "enqueued_at": 1797448803.548429
+ },
+ {
+  "job_id": "DEV-1423a",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-08/fresh_check_95c50a7491a2f76b70678c8afcfe533bae3d763417ff742e68eb7479fe1046b3.md.invalid-page-false",
+   "context/units/unit-08/fresh_status_95c50a7491a2f76b70678c8afcfe533bae3d763417ff742e68eb7479fe1046b3.json.invalid-page-false",
+   "job_instances/PDF-FRESH-CHECK-U10-ravi-R2-R.md",
+   "job_instances/PDF-FRESH-CHECK-U8-ravi-R1-R.md",
+   "job_types/_claims/locks/PDF-FRESH-CHECK.fix.v9.lock.released-20261216T191839",
+   "context/units/unit-08/fresh_check_95c50a7491a2f76b70678c8afcfe533bae3d763417ff742e68eb7479fe1046b3.md",
+   "context/units/unit-08/fresh_status_95c50a7491a2f76b70678c8afcfe533bae3d763417ff742e68eb7479fe1046b3.json",
+   "job_types/_claims/locks/PDF-FRESH-CHECK.fix.v9.lock"
+  ],
+  "deletes": [
+   "context/units/unit-08/fresh_check_95c50a7491a2f76b70678c8afcfe533bae3d763417ff742e68eb7479fe1046b3.md",
+   "context/units/unit-08/fresh_status_95c50a7491a2f76b70678c8afcfe533bae3d763417ff742e68eb7479fe1046b3.json",
+   "job_types/_claims/locks/PDF-FRESH-CHECK.fix.v9.lock"
+  ],
+  "lines_added": 444,
+  "lines_removed": 112,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "PDF-FRESH-CHECK v10 remint: PDF-FRESH-CHECK-U8-ravi-R1-R + U10-ravi-R2-R CLAIMABLE at v10 (same pdf/transcript/standards/segments/chain_makers pins + panel_map/assemble_record pins); old v9 U8-R1/U10-R2 stay BLOCKED (engine refuses BLOCKED->INVALIDATED); U8 unsealed v9 seal artifacts (blocked instance, done 0.671) renamed .invalid-page-false like U10 so the v10 run is pickable and pdfscore reads no unsealed score; glossary C319 evidence; fix.v9 lock released (dev1412)",
+  "enqueued_at": 1797448803.6175215
+ }
+]
