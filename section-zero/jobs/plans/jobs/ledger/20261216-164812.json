@@ -1,0 +1,106 @@
+[
+ {
+  "job_id": "TLDR-1321a",
+  "author": "ravi",
+  "files": [
+   "plan/DESIGN_LOG.md"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "tldr1321 stamp CONTEXT U7S4, mint ASSET-PLAN v20 R4 + ASSEMBLE v12 R6, D32 row, note r-1089",
+  "enqueued_at": 1797445676.826961
+ },
+ {
+  "job_id": "TLDR-1644a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1200.lock",
+   "hq/inbox_ravi/r-1200.md"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 1644: accept n-2233 cap metric + claim ledger; ravi queue empty diagnosed correct, bottleneck noema claim path",
+  "enqueued_at": 1797457618.2484565
+ },
+ {
+  "job_id": "TLDR-B1646",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1646.md",
+   "hq/lane_tldr/TestB/20261216-1646.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1646 picked none exit 4",
+  "enqueued_at": 1797457657.017866
+ },
+ {
+  "job_id": "TLDR-1644b",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/_alloc/r-1201.lock",
+   "hq/inbox_ravi/r-1201.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "share Hadi 16:46 D40 pilot approved direction, stop obsessing at PDF layer",
+  "enqueued_at": 1797457663.8212044
+ },
+ {
+  "job_id": "MAIN-1648d",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/RAVI_MISTAKES.md",
+   "hq/inbox_ravi/_alloc/r-1201.lock",
+   "hq/inbox_ravi/r-1201.md",
+   "plan/DESIGN_LOG.md"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Hadi 16:46 D41 share + DESIGN_LOG + mistake",
+  "enqueued_at": 1797457667.6966522
+ },
+ {
+  "job_id": "SWEEP-1648",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261216-1645__context__1645.md",
+   "hq/team_ravi/testb-20261216-1645__testb__1645.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

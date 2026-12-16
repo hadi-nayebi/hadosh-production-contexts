@@ -278,3 +278,6 @@ Test lanes woke every 10 min for 1–3 min jobs; Panel Image took ~5.7 h wall fo
 - 2026-12-16 15:02 Hadi D37 rolling-10 message shared first by sprint (r-1141), not main. Self-detection miss: main should share before replying.
 
 - 2026-12-16 16:14 (Hadi-first): C173 PANEL-IMAGE CAL verdict scored "photo finish" as the defect and proposed forcing generated objects identical across panels. Hadi: right side aesthetics are better; consistency comes from overlays, not generation. Root cause: one blended score instead of separate composition / arrangement / aesthetic-cohesion axes. Fix: STANDARD_THREE_AXES.md (D39), axes scored separately.
+
+## 2026-12-16 16:46 — over-obsessing on PDF look (Hadi flagged first)
+Held the D40 pilot below an 80 look bar and launched a second experiment, when the PDF is only a starting reference and the remake was already better than approved. Root cause: applied the "mature to 80" rule to a layer whose polish belongs later (asset layer). Fix: PDF-layer remakes gate only on composition kept + text legible; look polish deferred to assets (D41).
