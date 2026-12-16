@@ -1,0 +1,46 @@
+session_id: TestB-0937-worker-1797431963
+09:39:23 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs && git log --oneline -3 FETCH_HEAD && git ls-tree --name-only FETCH_HEAD plans/hq/lane_tldr/TestB/ | tail -20
+09:39:24 step 1 EXIT 0 6b3c092f0 queueR245: U10S4P16 stamped DONE; note n-2142 answering r-1036
+09:39:24 step 2 RUN ls plans/hq/lane_tldr/TestB/20261216-09*.md; echo ---0929; cat plans/hq/lane_tldr/TestB/20261216-0929.md
+09:39:24 step 2 EXIT 0 3. Post end-of-run to team channel and HQ pointer (agent only, OPS-LANE-RESPOND step 5).
+09:39:36 DECIDE previous TLDR 0935 unanswered for one wake only (0929-resp present), proceed to claim per OPS-LANE-TLDR do_not_pick_when (>1 wake)
+09:39:36 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0937 --side ravi --claim
+09:39:45 step 3 EXIT 0 [lane TestB] killed now: ['PDF-ASSEMBLE-U12-noema-R1'] · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+09:39:54 step 4 RUN cat plans/job_instances/PDF-PANEL-IMAGE-U10S5P22-ravi-PROD.md; echo ==BRIEF==; cat plans/job_instances/PDF-SEG-DRAFT-U10S5-ravi-PROD/briefs/P22.txt; echo ==PROMPT==; cat plans/job_instances/PDF-SEG-DRAFT-U10S5-ravi-PROD/briefs/P22.prompt.txt
+09:39:54 step 4 EXIT 0 No axis labels in the image; any axes are drawn unlabelled.
+09:39:54 step 5 RUN head -60 plans/job_instances/PDF-PANEL-IMAGE-U10S5P21-ravi-PROD.md; head -60 plans/job_instances/PDF-PANEL-IMAGE-U10S5P20-ravi-PROD.md; cat plans/hq/lane_tldr/TestB/20261216-0929-resp.md; cat plans/job_types/_later/PDF-PANEL-IMAGE.md
+09:39:54 step 5 EXIT 0 - [2x2=4] prompt/seam · U11S1P1 (n-2100): vertical seam at ~20% width reads as a split-panel edge the brief never named; within <=1/5 pass bar, parked per r-1010 ruling — a second 
+09:40:04 step 6 RUN cat plans/job_instances/PDF-PANEL-IMAGE-U10S5P19-ravi-PROD/P19.provenance.txt 2>/dev/null; echo ==; cat plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U10S5P19-ravi-PROD-submit.md 2>/dev/null; ls plans/job_instances/PDF-PANEL-IMAGE-U10S5P21-ravi-PROD/ 2>/dev/null; cat plans/job_instances/PDF-PANEL-IMAGE-U10S5P21-ravi-PROD/P21.provenance.txt 2>/dev/null
+09:40:04 step 6 EXIT 0 image_sha: 641adff8fa29fb9782f93aea41094949a0e49148fdf79ec804535ba2d940a923
+09:40:16 step 7 RUN media.image_gen prompt=plans/job_instances/PDF-SEG-DRAFT-U10S5-ravi-PROD/briefs/P22.prompt.txt verbatim size=1920x1080
+09:40:43 step 7 EXIT 0 media.image_gen 1920x1080 webp id 669f6689-a5b5-410d-911a-680564c43301
+09:40:43 step 8 RUN mkdir -p plans/job_instances/PDF-PANEL-IMAGE-U10S5P22-ravi-PROD && python3 -c "from PIL import Image; im=Image.open('/home/hatch/workspace/imagine_media/media-generation-p22-purpose-show-that-moving-t-0-669f6689-a5b5-410d-911a-680564c43301.webp').convert('RGB'); print(im.size); im.save('plans/job_instances/PDF-PANEL-IMAGE-U10S5P22-ravi-PROD/P22.png')" && ls -l plans/job_instances/PDF-PANEL-IMAGE-U10S5P22-ravi-PROD/P22.png
+09:40:44 step 8 EXIT 0 -rw-rw---- 1 root nogroup 2011856 Dec 16 09:40 plans/job_instances/PDF-PANEL-IMAGE-U10S5P22-ravi-PROD/P22.png
+09:41:16 DECIDE viewed P22.png attempt 1: single full-frame, many phantom origins+arrows, gold boat direction, blank dial, no text/numbers/balloons/split/seam; seal attempt 1, no re-prompt
+09:41:16 step 9 RUN cat > plans/job_instances/PDF-PANEL-IMAGE-U10S5P22-ravi-PROD/P22.provenance.txt <<'EOF'
+prompt: plans/job_instances/PDF-SEG-DRAFT-U10S5-ravi-PROD/briefs/P22.prompt.txt (stable prompt verbatim, 1920x1080, attempt 1 this wake)
+model: Muse media.image_gen (image model, no model name exposed to worker)
+seed_or_id: 669f6689-a5b5-410d-911a-680564c43301
+plan_row: PDF-PANEL-IMAGE-U10S5P22-ravi-PROD
+cite: plans/job_instances/PDF-SEG-DRAFT-U10S5-ravi-PROD/briefs/P22.txt
+prompt_sha: 7f63c037d4f0497db4eadabcfbe016c3c1403a5be9ca1e2fadc25df1db670b75
+image_sha: 7f0633332e74770c4e059b0428d3d51fe76acb9b93bd16cbc4082def98c4eb02
+EOF
+cat > plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U10S5P22-ravi-PROD-submit.md <<'EOF'
+instance: PDF-PANEL-IMAGE-U10S5P22-ravi-PROD
+result: P22.png 1920x1080 single full-frame dark void, wide map of many phantom origins with bright arrows pointing out from every origin, highlighted gold boat direction curving through the map, blank round counter dial beside the map at right; no readable text/letters/numbers/balloons/collage split/seam seen on viewing attempt 1; provenance prompt_sha 7f63c037d4f0 image_sha 7f0633332e74
+EOF
+cat plans/job_instances/PDF-PANEL-IMAGE-U10S5P22-ravi-PROD/P22.provenance.txt
+09:41:16 step 9 EXIT 0 image_sha: 7f0633332e74770c4e059b0428d3d51fe76acb9b93bd16cbc4082def98c4eb02
+09:41:16 step 10 RUN python3 plans/core/jobs/asset_checks.py dims plans/job_instances/PDF-PANEL-IMAGE-U10S5P22-ravi-PROD/P22.png --min-w 1920 --min-h 1080 && python3 plans/core/jobs/asset_checks.py content plans/job_instances/PDF-PANEL-IMAGE-U10S5P22-ravi-PROD/P22.png --min-std 12 && python3 plans/core/jobs/asset_checks.py still-ext plans/job_instances/PDF-PANEL-IMAGE-U10S5P22-ravi-PROD/P22.png
+09:41:18 step 10 EXIT 0 OK still png matches .png
+09:41:18 step 11 RUN jq -e --arg pid P22 --arg bf plans/job_instances/PDF-SEG-DRAFT-U10S5-ravi-PROD/briefs/P22.txt --arg pf plans/job_instances/PDF-SEG-DRAFT-U10S5-ravi-PROD/briefs/P22.prompt.txt '([.panels[]|select(.panel_id==$pid)]|length)==1 and ([.panels[]|select(.panel_id==$pid)][0]|.brief_file==$bf and .prompt_file==$pf)' plans/job_instances/PDF-SEG-DRAFT-U10S5-ravi-PROD/draft.json && python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-U10S5P22-ravi-PROD/P22.provenance.txt prompt_sha plans/job_instances/PDF-SEG-DRAFT-U10S5-ravi-PROD/briefs/P22.prompt.txt && python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-U10S5P22-ravi-PROD/P22.provenance.txt image_sha plans/job_instances/PDF-PANEL-IMAGE-U10S5P22-ravi-PROD/P22.png && python3 plans/core/jobs/asset_checks.py provenance plans/job_instances/PDF-PANEL-IMAGE-U10S5P22-ravi-PROD/P22.provenance.txt --require prompt,model,seed_or_id,plan_row,cite && awk -v t='plans/job_instances/PDF-SEG-DRAFT-U10S5-ravi-PROD/briefs/P22.prompt.txt' '{for(i=1;i<=NF;i++) if($i==t) f=1} END{exit !f}' plans/job_instances/PDF-SEG-DRAFT-U10S5-ravi-PROD/briefs/P22.txt && awk -v t='P22' '{for(i=1;i<=NF;i++) if($i==t) f=1} END{exit !f}' plans/job_instances/PDF-SEG-DRAFT-U10S5-ravi-PROD/briefs/P22.txt
+09:41:18 step 11 EXIT 0 OK 5 keys ok
+09:41:18 step 12 RUN python3 plans/core/jobs/container_checks.py note plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U10S5P22-ravi-PROD-submit.md --instance PDF-PANEL-IMAGE-U10S5P22-ravi-PROD --keys result
+09:41:19 step 12 EXIT 0 note: PASS
+09:41:39 step 13 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U10S5P22-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U10S5P22-ravi-PROD/P22.png && grep -E '^(lifecycle|claimed_by|done_at|own_minutes):' plans/job_instances/PDF-PANEL-IMAGE-U10S5P22-ravi-PROD.md
+09:41:40 step 13 EXIT 0 own_minutes: 1.9
+09:42:02 step 14 RUN write TLDR 20261216-0937.md; run 2 OPS-LANE-TLDR deliverable checks
+09:42:02 step 14 EXIT 0 TLDR written, OPS checks 2/2 exit 0
+09:42:11 step 15 RUN python3 plans/context/jobcommit.py TLDR-B0937 "TestB 0937 PDF-PANEL-IMAGE-U10S5P22-ravi-PROD submitted" --files plans/job_instances/PDF-PANEL-IMAGE-U10S5P22-ravi-PROD.md plans/job_instances/PDF-PANEL-IMAGE-U10S5P22-ravi-PROD/P22.png plans/job_instances/PDF-PANEL-IMAGE-U10S5P22-ravi-PROD/P22.provenance.txt plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U10S5P22-ravi-PROD-submit.md plans/hq/lane_tldr/TestB/20261216-0937.md plans/hq/lane_tldr/TestB/20261216-0937.session.log --author ravi
+09:42:12 step 15 EXIT 0 jobcommit queued TLDR-B0937 (verify in fresh git, agent action 2)

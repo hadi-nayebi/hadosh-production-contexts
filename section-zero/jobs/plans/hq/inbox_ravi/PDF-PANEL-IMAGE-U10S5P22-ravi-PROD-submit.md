@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U10S5P22-ravi-PROD
+result: P22.png 1920x1080 single full-frame dark void, wide map of many phantom origins with bright arrows pointing out from every origin, highlighted gold boat direction curving through the map, blank round counter dial beside the map at right; no readable text/letters/numbers/balloons/collage split/seam seen on viewing attempt 1; provenance prompt_sha 7f63c037d4f0 image_sha 7f0633332e74
