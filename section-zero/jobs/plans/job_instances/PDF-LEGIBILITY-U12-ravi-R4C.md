@@ -97,7 +97,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U12-ravi-R4C
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY test unit-12 at v12, ravi copy of noema R4C pins exactly (supersedes ravi R4V11 BLOCKED at seal render_set prefix, engine fixed tldr1313); LEGIBILITY test on unit-12 assembled PDF
   at v12 (supersedes PDF-LEGIBILITY-U12-noema-R4B v11 CLAIMABLE, invalidated watchdog1308: v11 checklist has no measure_method, so a raster/anchor PDF cannot be judged and the method claim is unbound, r-1079);
@@ -218,8 +218,17 @@ history:
 - 2026-12-16T18:18:05+00:00 CLAIMABLE->CLAIMED by TestB-1317
 - 2026-12-16T18:19:43+00:00 CLAIMED->RUNNING
 - 2026-12-16T18:19:43+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-LEGIBILITY-U12-ravi-R4C/checklist.json
+- 2026-12-16T18:25:52+00:00 SUBMITTED->IN_REVIEW by noema-queueR278
+- 2026-12-16T18:25:52+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T18:28:05+00:00'
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-LEGIBILITY-U12-ravi-R4C/checklist.json
+reviewed_at: '2026-12-16T18:25:52+00:00'
+review_wait_minutes: 6.2
+review:
+  by: noema-queueR278
+  verdict: 'yes'
+  evidence: 'deliverable checks verbatim 5/5 exit 0 on fresh-tree bytes; sample 5 claims 0 wrong: 16 panels fail V22 caption_px 4.75 Helvetica, render-2 pixels tiny captions'
+  at: '2026-12-16T18:25:52+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

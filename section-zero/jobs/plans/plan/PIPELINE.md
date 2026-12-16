@@ -1,29 +1,26 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T18:16:47Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T18:26:09Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 390: CLAIMABLE 3, CLAIMED 3, DONE 350, HELD 8, INVALIDATED 17, REJECTED 6, SUBMITTED 3. Claimable now 3 (noema/test 2, ravi/production 1); awaiting cross-review 3.
+Instances 392: BLOCKED 2, CLAIMABLE 2, CLAIMED 2, DONE 354, HELD 8, INVALIDATED 17, REJECTED 6, SUBMITTED 1. Claimable now 2 (noema/test 1, ravi/production 1); awaiting cross-review 1.
 
-TEST SLOTS OPEN: 0 (non-TLDR types in testing 3/3, Hadi 2026-12-16 12:19; TLDR/lane types 2, uncapped)
-MINT-AHEAD THIN (<2 open test instances): ASSET-PLAN 1, PDF-ASSEMBLE 0
+TEST SLOTS OPEN: 1 (non-TLDR types in testing 2/3, Hadi 2026-12-16 12:19; TLDR/lane types 2, uncapped) — MINT FAULT: refill from NEXT-TO-TEST this run
+MINT-AHEAD THIN (<2 open test instances): ASSET-PLAN 0
 
 ## TESTING (in star rounds, not graduated)
 
-- ASSET-PLAN v19 stars 0/5 | DONE 5, SUBMITTED 1
-  - ASSET-PLAN-U5-noema-R3 SUBMITTED
+- ASSET-PLAN v20 stars 0/5 | DONE 6
 - OPS-LANE-RESPOND v9 stars 0/5 | no instances
 - OPS-LANE-TLDR v11 stars 0/5 | no instances
-- PDF-ASSEMBLE v11 stars 4/5 | DONE 10
-- PDF-LEGIBILITY v12 stars 0/5 | CLAIMABLE 2, CLAIMED 3, DONE 5, INVALIDATED 4
-  - PDF-LEGIBILITY-U10-noema-R1 CLAIMED
-  - PDF-LEGIBILITY-U12-noema-R4C CLAIMABLE
-  - PDF-LEGIBILITY-U12-ravi-R4V11 CLAIMED
+- PDF-LEGIBILITY v12 stars 0/5 | BLOCKED 2, CLAIMABLE 1, CLAIMED 2, DONE 6, INVALIDATED 4, SUBMITTED 1
+  - PDF-LEGIBILITY-U10-noema-R1 SUBMITTED
+  - PDF-LEGIBILITY-U12-noema-R4C CLAIMED
   - PDF-LEGIBILITY-U14-noema-R3C CLAIMABLE
-  - PDF-LEGIBILITY-U14-ravi-R3V11 CLAIMED
+  - PDF-LEGIBILITY-U14-ravi-R3C CLAIMED
 
 ## GRADUATED (production instances minted for this video)
 
+- PDF-ASSEMBLE v12 stars 5/5 post-star versions [12] | no instances
 - PDF-PANEL-IMAGE v8 stars 5/5 | DONE 113, REJECTED 2
-- PDF-SEG-CONTEXT v12 stars 5/5 | DONE 46, INVALIDATED 2, SUBMITTED 1
-  - PDF-SEG-CONTEXT-U7S4-pool-PROD SUBMITTED
+- PDF-SEG-CONTEXT v12 stars 5/5 | DONE 47, INVALIDATED 2
 - PDF-SEG-DRAFT v15 stars 5/5 post-star versions [15] | CLAIMABLE 1, DONE 45, INVALIDATED 1
   - PDF-SEG-DRAFT-U7S2-ravi-PROD CLAIMABLE
 - PDF-SEG-IMAGE v11 stars 5/5 | DONE 42, INVALIDATED 3

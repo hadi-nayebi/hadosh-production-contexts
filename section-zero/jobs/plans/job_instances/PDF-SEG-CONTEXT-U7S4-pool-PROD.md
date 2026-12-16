@@ -72,7 +72,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U7S4-pool-PROD
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-SEG-CONTEXT context pack unit-07 S4 (beats B078 B081 B082 B079) from graduated PDF-SEGMENT U7 production output PDF-SEGMENT-U7-ravi-R4; one production pool instance (Hadi 12:47 D28a: minted
   once, either side claims, claim lock decides; coverage gap U7S4 tldr1252)'
@@ -124,10 +124,19 @@ history:
 - 2026-12-16T17:59:10+00:00 CLAIMABLE->CLAIMED by TestB-1258
 - 2026-12-16T18:00:24+00:00 CLAIMED->RUNNING
 - 2026-12-16T18:00:24+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-CONTEXT-U7S4-pool-PROD/context_pack.md
+- 2026-12-16T18:24:43+00:00 SUBMITTED->IN_REVIEW by noema-queueR278
+- 2026-12-16T18:24:43+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T18:19:10+00:00'
 skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
 skill_sha: f3229ad058d438069458475f7cd86f74be709f92bc3f9d1b5493740948ad2a51
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-CONTEXT-U7S4-pool-PROD/context_pack.md
+reviewed_at: '2026-12-16T18:24:43+00:00'
+review_wait_minutes: 24.3
+review:
+  by: noema-queueR278
+  verdict: 'yes'
+  evidence: note check PASS; context cite-root unprovisioned this VM, cites resolved via API at df359c27; sample 5 claims 0 wrong (S4 beats/panels, B078/B081/B079 quotes+visuals, 13 directions)
+  at: '2026-12-16T18:24:43+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
