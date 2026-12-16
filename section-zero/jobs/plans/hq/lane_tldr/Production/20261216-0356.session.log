@@ -1,0 +1,12 @@
+session_id: prod-worker-20261216-0356-11393
+03:56:38 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short FETCH_HEAD
+03:56:41 step 1 EXIT 128 fatal: Unable to create '/home/hatch/workspace/section-zero/repo/.git/shallow.lock': File exists.
+03:56:41 DECIDE previous TLDR 0353 picked none and its resp is present, so claim allowed
+03:56:55 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short FETCH_HEAD
+03:56:58 step 1 EXIT 0 292353eb2
+03:57:04 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0356 --side ravi --run-kind production --claim
+03:58:02 step 2 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+03:58:19 step 3 RUN python3 ~/workspace/scratch/check0356.py
+03:58:20 step 3 EXIT 0 1 tldr exit 1;2 instance exit 0;
+03:58:27 step 4 RUN python3 plans/context/jobcommit.py TLDR-P0356 'Production 0356 picked none lane_wake exit 4' --files plans/hq/lane_tldr/Production/20261216-0356.md plans/hq/lane_tldr/Production/20261216-0356.session.log --author ravi
+03:58:28 step 4 EXIT 0 2026-12-16 03:58:28 QUEUED TLDR-P0356 catalog/done (rowless): Production 0356 picked none lane_wake exit 4 (2 files, depth 1)
