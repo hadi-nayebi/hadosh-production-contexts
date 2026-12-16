@@ -73,7 +73,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U10-ravi-R2
 type_version: 9
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'PDF-FRESH-CHECK round 2 unit-10 at v9: independently score the DONE PDF-ASSEMBLE output plans/job_instances/PDF-ASSEMBLE-U10-ravi-R4/unit-10.pdf (sha256 6382ba2493468d23574296d847e7af3077d59c57efeb86e236e322dfe4ee2b4d)
   cold against transcript/visual/structure standards and the locked transcript; blind, non-maker; both sides run this same input; slot-3 rolling refill (Hadi 12:45)'
@@ -99,8 +99,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Context-1346
+claimed_at: '2026-12-16T18:47:06+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -117,7 +117,8 @@ video_json: plans/context/STANDARDS.draft.json
 history:
 - 2026-12-16T18:40:17+00:00 PLANNED->PENDING minted
 - 2026-12-16T18:40:28+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T18:47:06+00:00 CLAIMABLE->CLAIMED by Context-1346
+kill_at: '2026-12-16T19:07:06+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards
