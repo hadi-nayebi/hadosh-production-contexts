@@ -1,0 +1,94 @@
+[
+ {
+  "job_id": "TLDR-B0634",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0634.session.log",
+   "job_instances/PDF-PANEL-IMAGE-U6S4P8-ravi-PROD/P8.png",
+   "job_instances/PDF-PANEL-IMAGE-U6S4P8-ravi-PROD/P8.provenance.txt",
+   "jobs/ctx/TLDR-B0634.md"
+  ],
+  "deletes": [],
+  "lines_added": 49,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0634 PDF-PANEL-IMAGE-U6S4P8-ravi-PROD P8 panel image",
+  "enqueued_at": 1797421060.7657292
+ },
+ {
+  "job_id": "TLDR-0642a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1013.lock",
+   "job_instances/PDF-PANEL-IMAGE-U8S2P3-ravi-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U8S3P4-ravi-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U8S3P5-ravi-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U8S3P6-ravi-PROD.md",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 660,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "tldr0642: r-1013 note, PIPELINE regen 210, mint U8 panels P3-P6, readiness U9 chain",
+  "enqueued_at": 1797421572.0128474
+ },
+ {
+  "job_id": "TLDR-0650",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0646-resp.md",
+   "hq/lane_tldr/TestB/20261216-0646-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0646 blocked U8 panel mint path",
+  "enqueued_at": 1797421782.960074
+ },
+ {
+  "job_id": "SYNC-MERGE-0651",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0651",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-PANEL-IMAGE-U8S2P3-ravi-PROD-submit.md",
+   "hq/inbox_ravi/PDF-PANEL-IMAGE-U8S3P5-ravi-PROD-submit.md",
+   "hq/lane_tldr/TestB/20261216-0646.md",
+   "hq/ravi/PDF-PANEL-IMAGE-U8S3P4-ravi-PROD-submit.md",
+   "hq/ravi/PDF-PANEL-IMAGE-U8S3P5-ravi-PROD-submit.md",
+   "hq/team_ravi/testb-20261216-0647__testb__0647.md"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 9 drifted text files"
+ }
+]

@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U8S3P4-ravi-PROD
+result: P4.png 1920x1080 generated from prompt verbatim (retry once, same prompt); main dark sphere covered with small glowing points, one warm larger point, no stems on main sphere, no text or labels; image_sha dc0c73e178ee9af1ee23f310fb0d385a229fd7cb3be89e70b163068db1c20e33; note generator split frame into collage sub-panels on both attempts, agent to judge against brief

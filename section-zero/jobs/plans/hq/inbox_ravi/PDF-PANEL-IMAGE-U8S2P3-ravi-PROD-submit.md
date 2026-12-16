@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U8S2P3-ravi-PROD
+result: P3.png 1920x1080 generated from stable prompt verbatim; small plain word token at left carrying a single glowing bead, same token at centre opening into a dense fan of thousands of thin arrows radiating in perpendicular directions with a few bright axes at right angles and one warm glowing arrow, large hypersphere of arrow tips at right in dark void; no text/letters/numbers/balloons/captions/labels seen; image_sha f46d3b15e39e9d85dd27d153f3a459310d9f35ccb442de9241d3906418139b2a

@@ -1,0 +1,28 @@
+session_id: 2d87703f-b15c-4138-ac3c-e23927b163bb
+06:35:32 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+06:35:36 step 1 EXIT 0 fetched muse/sz-jobs
+06:35:40 step 2 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+06:35:45 step 2 EXIT 0 read OPS-LANE-TLDR v11
+06:35:45 step 3 RUN ls -t plans/hq/lane_tldr/TestB/ | head -20
+06:35:48 step 3 EXIT 0 previous 0633 paired with resp
+06:35:48 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0634 --side ravi --claim
+06:35:59 step 4 EXIT 0 claimed PDF-PANEL-IMAGE-U6S4P8-ravi-PROD
+06:35:59 step 5 RUN cat history files + instance + brief + prompt
+06:36:07 step 5 EXIT 0 history+instance+brief read; P8 step-arrow to origin lower-left, longer same direction upper-right, tiny dim houseboat, no text
+06:36:07 step 6 RUN git hash-object 4 source files
+06:36:11 step 6 EXIT 0 all 4 pinned source shas match
+06:36:11 step 7 RUN media.image_gen size=1920x1080 prompt verbatim from P8.prompt.txt
+06:36:35 step 7 EXIT 0 media.image_gen webp 1920x1080 viewed: triptych step-arrows same upper-right direction, glowing origin lower, house cluster, tiny dim houseboat, no text
+06:36:35 step 8 RUN cat prior provenance+submit; convert webp to P8.png; write provenance+submit
+06:36:49 step 8 EXIT 0 P8.png 1920x1080 image_sha 143a5d88645c prompt_sha ca979af56c9d provenance+submit written
+06:36:54 step 9 RUN instance deliverable checks (3) from front matter
+06:36:59 step 9 EXIT 0 instance deliverable checks 3/3
+06:36:59 step 10 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U6S4P8-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U6S4P8-ravi-PROD/P8.png
+06:37:08 step 10 EXIT 0 sealed SUBMITTED own 1.1 done_at 11:37:00Z
+06:37:08 DECIDE triptych progression matches brief sequence (step carried back, longer from origin, house cluster); seal and let agent review composition, no count named in brief
+06:37:08 step 11 RUN write TLDR 20261216-0634.md checks 5/5 commit queued TLDR-B0634
+06:37:28 step 11 EXIT 0 TLDR written
+06:37:28 step 12 RUN OPS-LANE-TLDR v11 deliverable checks for 20261216-0634.md
+06:37:39 step 12 EXIT 0 OPS-LANE-TLDR v11 checks 2/2 (total 5/5)
+06:37:39 step 13 RUN python3 plans/context/jobcommit.py TLDR-B0634 "TestB 0634 PDF-PANEL-IMAGE-U6S4P8-ravi-PROD P8 panel image" --files plans/job_instances/PDF-PANEL-IMAGE-U6S4P8-ravi-PROD.md plans/job_instances/PDF-PANEL-IMAGE-U6S4P8-ravi-PROD/P8.png plans/job_instances/PDF-PANEL-IMAGE-U6S4P8-ravi-PROD/P8.provenance.txt plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U6S4P8-ravi-PROD-submit.md plans/hq/lane_tldr/TestB/20261216-0634.md plans/hq/lane_tldr/TestB/20261216-0634.session.log --author ravi
+06:37:46 step 13 EXIT 0 QUEUED TLDR-B0634 (7 files, depth 25)

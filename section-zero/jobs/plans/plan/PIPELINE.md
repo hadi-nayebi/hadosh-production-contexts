@@ -1,6 +1,6 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T11:45:44Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T11:50:20Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 210: CLAIMABLE 7, DONE 178, HELD 9, INVALIDATED 10, REJECTED 4, SUBMITTED 2. Claimable now 7 (noema/production 3, ravi/production 4); awaiting cross-review 2.
+Instances 216: CLAIMABLE 8, CLAIMED 1, DONE 179, HELD 10, INVALIDATED 10, REJECTED 4, SUBMITTED 4. Claimable now 8 (noema/production 4, ravi/production 4); awaiting cross-review 4.
 
 ## TESTING (in star rounds, not graduated)
 
@@ -10,15 +10,20 @@ Instances 210: CLAIMABLE 7, DONE 178, HELD 9, INVALIDATED 10, REJECTED 4, SUBMIT
 
 ## GRADUATED (production instances minted for this video)
 
-- PDF-PANEL-IMAGE v8 stars 5/5 | CLAIMABLE 7, DONE 10, SUBMITTED 1
+- PDF-PANEL-IMAGE v8 stars 5/5 | CLAIMABLE 8, CLAIMED 1, DONE 11, HELD 1, SUBMITTED 3
   - PDF-PANEL-IMAGE-U10S1P1-ravi-PROD SUBMITTED
-  - PDF-PANEL-IMAGE-U11S1P2-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U11S1P3-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U11S2P4-noema-PROD CLAIMABLE
-  - PDF-PANEL-IMAGE-U8S2P3-ravi-PROD CLAIMABLE
-  - PDF-PANEL-IMAGE-U8S3P4-ravi-PROD CLAIMABLE
-  - PDF-PANEL-IMAGE-U8S3P5-ravi-PROD CLAIMABLE
-  - PDF-PANEL-IMAGE-U8S3P6-ravi-PROD CLAIMABLE
+  - PDF-PANEL-IMAGE-U11S2P5-noema-PROD CLAIMABLE
+  - PDF-PANEL-IMAGE-U11S2P6-noema-PROD CLAIMABLE
+  - PDF-PANEL-IMAGE-U8S2P3-ravi-PROD HELD held_on lead_inbox fixed inbox_ravi tldr0647 [L:mint]; image+provenance+note already pass, re-pick to seal
+  - PDF-PANEL-IMAGE-U8S3P4-ravi-PROD SUBMITTED
+  - PDF-PANEL-IMAGE-U8S3P5-ravi-PROD SUBMITTED
+  - PDF-PANEL-IMAGE-U8S3P6-ravi-PROD CLAIMED
+  - PDF-PANEL-IMAGE-U9S2P5-ravi-PROD CLAIMABLE
+  - PDF-PANEL-IMAGE-U9S2P6-ravi-PROD CLAIMABLE
+  - PDF-PANEL-IMAGE-U9S2P7-ravi-PROD CLAIMABLE
+  - PDF-PANEL-IMAGE-U9S3P8-ravi-PROD CLAIMABLE
 - PDF-SEG-CONTEXT v12 stars 5/5 | DONE 43, INVALIDATED 2, SUBMITTED 1
   - PDF-SEG-CONTEXT-U9S5-ravi-PROD SUBMITTED
 - PDF-SEG-DRAFT v14 stars 5/5 | DONE 44, HELD 1, INVALIDATED 1

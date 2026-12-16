@@ -8121,6 +8121,7 @@
 {"id": "fwd-lane-20261216-0630-resp", "lane": "Forward", "tldr": "20261216-0630", "decision": "accept", "flow": "none", "findings_routed": "queued closed / duplicate refused", "resp": "plans/hq/lane_tldr/Forward/20261216-0630-resp.md", "at": "2026-12-16 06:49 EST"},
 {"id": "fwd-lane-20261216-0633-resp", "lane": "Forward", "tldr": "20261216-0633", "decision": "accept", "flow": "none", "findings_routed": "queued closed / duplicate refused", "resp": "plans/hq/lane_tldr/Forward/20261216-0633-resp.md", "at": "2026-12-16 06:49 EST"},
 {"id": "fwd-lane-20261216-0636-resp", "lane": "Forward", "tldr": "20261216-0636", "decision": "accept", "flow": "none", "findings_routed": "queued closed / duplicate refused", "resp": "plans/hq/lane_tldr/Forward/20261216-0636-resp.md", "at": "2026-12-16 06:49 EST"},
-{"id": "fwd-lane-20261216-0639-resp", "lane": "Forward", "tldr": "20261216-0639", "decision": "accept", "flow": "none", "findings_routed": "queued closed / duplicate refused", "resp": "plans/hq/lane_tldr/Forward/20261216-0639-resp.md", "at": "2026-12-16 06:49 EST"}
+{"id": "fwd-lane-20261216-0639-resp", "lane": "Forward", "tldr": "20261216-0639", "decision": "accept", "flow": "none", "findings_routed": "queued closed / duplicate refused", "resp": "plans/hq/lane_tldr/Forward/20261216-0639-resp.md", "at": "2026-12-16 06:49 EST"},
+{"id": "ctx-lane-20261216-0647-resp", "lane": "Context", "tldr": "20261216-0647", "decision": "rerun", "flow": "redo PDF-PANEL-IMAGE-U8S3P4-ravi-PROD-R", "findings_routed": "F1 [L:mint]; F2 [L:input]", "resp": "plans/hq/lane_tldr/Context/20261216-0647-resp.md", "at": "2026-12-16 06:50 EST"}
 ]
 }
