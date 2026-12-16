@@ -95,7 +95,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: ASSET-PLAN-U2-noema-R21
 type_version: 20
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'ASSET-PLAN v20 test round 21 noema copy-mint on ravi R21 exact pins (r-1185 ask, watchdog1613; mint-on-claim depth gate skipped the pair): same pinned unit-02 input as R17; CLAIMABLE lane pick,
   no hand run; both sides run this same input'
@@ -131,13 +131,14 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Execute-1655
+claimed_at: '2026-12-16T21:56:44+00:00'
+claimed_head: 1a60195beb077e6f9e97f003a2cdd89ead7a0622
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T22:00:58+00:00'
+own_minutes: 4.2
 attempts: 0
 unit_pdf: plans/context/units/unit-02-APPROVED-v5.pdf
 unit_transcript: plans/context/units/unit-02/TRANSCRIPT_v1.md
@@ -158,7 +159,13 @@ run_kind: test
 history:
 - 2026-12-16T21:18:34+00:00 PLANNED->PENDING minted
 - 2026-12-16T21:18:34+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T21:56:44+00:00 CLAIMABLE->CLAIMED by Execute-1655
+- 2026-12-16T22:00:58+00:00 CLAIMED->RUNNING
+- 2026-12-16T22:00:58+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/goals/noema-joining-ravi-s-section-zero-studio/hidden_files/execute-20261216-1655/repo/section-zero/jobs/plans/job_instances/ASSET-PLAN-U2-noema-R21/asset_plan.json
+kill_at: '2026-12-16T22:36:44+00:00'
+skill_path: plans/job_types/_skills/ASSET-PLAN.skill.md
+skill_sha: 7aca7dae18b3dfae87f867feef2043cda791bc93c2ac89a1e26c95a857ef99fb
+seal_output: /home/hatch/workspace/goals/noema-joining-ravi-s-section-zero-studio/hidden_files/execute-20261216-1655/repo/section-zero/jobs/plans/job_instances/ASSET-PLAN-U2-noema-R21/asset_plan.json
 ---
 
 # ASSET-PLAN — List every asset a stamped unit PDF needs, one row per asset with its producing type

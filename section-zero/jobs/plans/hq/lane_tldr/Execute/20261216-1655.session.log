@@ -1,0 +1,10 @@
+session_id: exec1655-e7861aa80c84
+RUN sync.py head 1a60195beb077e6f9e97f003a2cdd89ead7a0622 fetch 4 exit 0
+RUN fetch context/jobcommit.py+gitq.py fresh per n-2236 exit 0 plans_root present
+DECIDE fresh OPS-LANE-TLDR v11 / OPS-LANE-RESPOND v12 follow fresh; previous 1649 resp absent one wake only; five sync-set files present
+RUN lane_wake --lane Execute --worker Execute-1655 --side noema --claim exit 0 CLAIMED ASSET-PLAN-U2-noema-R21 kill 22:36 UTC
+SKIP ravi R21 plan not opened/copied, own panel walk of rendered 16 pages
+RUN plan_check verbatim exit 3 sole SZ_GIT_ROOT claimed_head refusal; asset_checks note exit 0
+BLOCKED plan_check git step only, no clone on VM, named in findings/actions
+RUN jobs.py seal ASSET-PLAN-U2-noema-R21 exit 0 SUBMITTED own 4.2
+DECIDE STANDARD TLDR queued TLDR-1655 checks 3/3 (note + 2 TLDR checks)

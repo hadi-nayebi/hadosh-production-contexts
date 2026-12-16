@@ -1,0 +1,851 @@
+{
+ "unit": "unit-02",
+ "pdf_sha": "b07e4a918420ea08",
+ "registry_sha": "eb9689f4e89f0b8b",
+ "transcript_sha": "71f409d05aaaa245",
+ "panels_walked": [
+  "p1.1",
+  "p1.2",
+  "p1.3",
+  "p1.4",
+  "p2.1",
+  "p2.2",
+  "p2.3",
+  "p2.4",
+  "p3.1",
+  "p3.2",
+  "p3.3",
+  "p3.4",
+  "p4.1",
+  "p4.2",
+  "p4.3",
+  "p4.4",
+  "p5.1",
+  "p5.2",
+  "p5.3",
+  "p5.4",
+  "p6.1",
+  "p6.2",
+  "p6.3",
+  "p6.4",
+  "p7.1",
+  "p7.2",
+  "p7.3",
+  "p7.4",
+  "p8.1",
+  "p8.2",
+  "p8.3",
+  "p8.4",
+  "p9.1",
+  "p9.2",
+  "p9.3",
+  "p9.4",
+  "p10.1",
+  "p10.2",
+  "p10.3",
+  "p10.4",
+  "p11.1",
+  "p11.2",
+  "p11.3",
+  "p11.4",
+  "p12.1",
+  "p12.2",
+  "p12.3",
+  "p12.4",
+  "p13.1",
+  "p13.2",
+  "p13.3",
+  "p13.4",
+  "p14.1",
+  "p14.2",
+  "p14.3",
+  "p14.4",
+  "p15.1",
+  "p15.2",
+  "p15.3",
+  "p15.4",
+  "p16.1",
+  "p16.2",
+  "p16.3",
+  "p16.4"
+ ],
+ "empty_panels": [
+  {
+   "panel": "p1.1",
+   "reason": "score-page"
+  },
+  {
+   "panel": "p1.2",
+   "reason": "score-page"
+  },
+  {
+   "panel": "p1.3",
+   "reason": "score-page"
+  },
+  {
+   "panel": "p1.4",
+   "reason": "score-page"
+  },
+  {
+   "panel": "p7.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p7.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p7.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p7.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p8.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p8.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p8.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p8.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p9.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p9.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p9.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p9.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p10.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p10.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p10.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p10.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p11.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p11.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p11.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p11.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p12.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p12.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p12.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p12.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p13.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p13.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p13.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p13.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p14.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p14.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p14.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p14.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p15.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p15.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p15.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p15.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p16.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p16.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p16.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p16.4",
+   "reason": "appendix"
+  }
+ ],
+ "assets": [
+  {
+   "id": "bg-wood-table",
+   "medium": "image",
+   "role": "overhead wood table background with closed book and keyboard corner",
+   "cite": [
+    "p2.2"
+   ],
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "bg-tray-board",
+   "medium": "image",
+   "role": "pale green tray board scene background",
+   "cite": [
+    "p2.1",
+    "p2.2",
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4"
+   ],
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "sticker-canoe",
+   "medium": "image",
+   "role": "canoe die-cut sticker",
+   "cite": [
+    "p2.1",
+    "p2.2",
+    "p2.3",
+    "p2.4",
+    "p3.3",
+    "p3.4",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p6.1",
+    "p5.4",
+    "p6.2",
+    "p6.3",
+    "p6.4"
+   ],
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "sticker-yacht",
+   "medium": "image",
+   "role": "yacht die-cut sticker",
+   "cite": [
+    "p2.1",
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4"
+   ],
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "sticker-galleon",
+   "medium": "image",
+   "role": "galleon die-cut sticker",
+   "cite": [
+    "p2.1",
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4"
+   ],
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "label-canoe",
+   "medium": "motion",
+   "role": "canoe word label card",
+   "cite": [
+    "p2.1",
+    "p2.2",
+    "p2.3",
+    "p2.4",
+    "p3.3",
+    "p3.4",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "label-yacht",
+   "medium": "motion",
+   "role": "yacht word label card",
+   "cite": [
+    "p2.1",
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "label-galleon",
+   "medium": "motion",
+   "role": "galleon word label card",
+   "cite": [
+    "p2.1",
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "label-anything",
+   "medium": "motion",
+   "role": "anything word label card",
+   "cite": [
+    "p4.1",
+    "p4.2"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "label-yacht-tagged",
+   "medium": "motion",
+   "role": "yacht label dark green name-tag state",
+   "cite": [
+    "p2.4",
+    "p6.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "counter-four",
+   "medium": "motion",
+   "role": "small dark green 4 counter name tag",
+   "cite": [
+    "p2.3",
+    "p2.4",
+    "p6.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "numeral-2",
+   "medium": "motion",
+   "role": "numeral 2 under number line",
+   "cite": [
+    "p2.1",
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "numeral-4",
+   "medium": "motion",
+   "role": "numeral 4 under number line",
+   "cite": [
+    "p2.1",
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "numeral-8",
+   "medium": "motion",
+   "role": "numeral 8 under number line",
+   "cite": [
+    "p2.1",
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "token-twice",
+   "medium": "motion",
+   "role": "quoted twice token between 4 and 8",
+   "cite": [
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "number-line",
+   "medium": "motion",
+   "role": "green number line with ticks on tray",
+   "cite": [
+    "p2.1",
+    "p2.2",
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "brass-rule",
+   "medium": "motion",
+   "role": "brass folding rule spanning 0 to 8",
+   "cite": [
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "link-4-8",
+   "medium": "motion",
+   "role": "ink link line from 4 to 8 under numerals",
+   "cite": [
+    "p4.2"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "size-guide",
+   "medium": "motion",
+   "role": "wooden size guide with stops and brass index arrow",
+   "cite": [
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p6.1",
+    "p5.4",
+    "p6.2",
+    "p6.3",
+    "p6.4"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "era-tag",
+   "medium": "motion",
+   "role": "cream c. 1600 era tag on brass clip above galleon",
+   "cite": [
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p6.1",
+    "p5.4",
+    "p6.2",
+    "p6.3",
+    "p6.4"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "era-ribbon",
+   "medium": "motion",
+   "role": "small red ribbon dropping from era tag",
+   "cite": [
+    "p6.3"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "carriage-marker",
+   "medium": "motion",
+   "role": "carriage marker with left right arrows under galleon",
+   "cite": [
+    "p5.2",
+    "p5.1",
+    "p5.3",
+    "p6.1"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "order-register",
+   "medium": "motion",
+   "role": "order register with three teal keys on wooden guide",
+   "cite": [
+    "p6.2"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "leaf-card",
+   "medium": "image",
+   "role": "leaf card folded open at left of tray",
+   "cite": [
+    "p6.2",
+    "p6.3",
+    "p6.4"
+   ],
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "key-card",
+   "medium": "image",
+   "role": "key card folded open at left of tray",
+   "cite": [
+    "p6.2",
+    "p6.3",
+    "p6.4"
+   ],
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "register-8",
+   "medium": "motion",
+   "role": "bracketed 8 register tag below galleon",
+   "cite": [
+    "p6.4"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "balloon-lettering",
+   "medium": "motion",
+   "role": "handwritten speech balloon lettering locked transcript lines",
+   "cite": [
+    "p2.1",
+    "p2.2",
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "anim-camera-push",
+   "medium": "motion",
+   "role": "camera push hinge-in onto tray",
+   "cite": [
+    "p2.2"
+   ],
+   "producer": "MG-RIG",
+   "depends": "bg-tray-board"
+  },
+  {
+   "id": "anim-sticker-land",
+   "medium": "motion",
+   "role": "vessel stickers land on tray with labels",
+   "cite": [
+    "p2.1",
+    "p2.2"
+   ],
+   "producer": "MG-RIG",
+   "depends": "sticker-canoe"
+  },
+  {
+   "id": "anim-counter-lookup",
+   "medium": "motion",
+   "role": "4 counter strokes up to yacht label lookup",
+   "cite": [
+    "p2.3",
+    "p2.4"
+   ],
+   "producer": "MG-RIG",
+   "depends": "counter-four"
+  },
+  {
+   "id": "anim-boats-lift",
+   "medium": "motion",
+   "role": "boats and labels lift away leaving bare numerals",
+   "cite": [
+    "p3.2"
+   ],
+   "producer": "MG-RIG",
+   "depends": "sticker-yacht"
+  },
+  {
+   "id": "anim-rule-swing",
+   "medium": "motion",
+   "role": "brass rule unfolds 0 to 4 and arm swings to 8",
+   "cite": [
+    "p3.2",
+    "p3.1"
+   ],
+   "producer": "MG-RIG",
+   "depends": "brass-rule"
+  },
+  {
+   "id": "anim-token-pulse",
+   "medium": "motion",
+   "role": "twice token pulses on stressed word",
+   "cite": [
+    "p3.1",
+    "p3.3",
+    "p3.4",
+    "p4.1"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "anim-label-trade",
+   "medium": "motion",
+   "role": "vessel labels trade places above line numbers unmoved",
+   "cite": [
+    "p3.3",
+    "p3.4"
+   ],
+   "producer": "MG-RIG",
+   "depends": "label-canoe"
+  },
+  {
+   "id": "anim-setting-tool",
+   "medium": "motion",
+   "role": "brass setting tool lowers anything label over 8",
+   "cite": [
+    "p4.1"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "anim-cards-dim",
+   "medium": "motion",
+   "role": "word cards dim while twice token holds",
+   "cite": [
+    "p4.2"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "anim-tray-clear",
+   "medium": "motion",
+   "role": "rule and line cleared empty tray hold",
+   "cite": [
+    "p4.3"
+   ],
+   "producer": "MG-RIG",
+   "depends": "bg-tray-board"
+  },
+  {
+   "id": "anim-guide-slide",
+   "medium": "motion",
+   "role": "size guide slides in vessels ordered by size",
+   "cite": [
+    "p4.3",
+    "p4.4"
+   ],
+   "producer": "MG-RIG",
+   "depends": "size-guide"
+  },
+  {
+   "id": "anim-era-drop",
+   "medium": "motion",
+   "role": "era tag drops above galleon arrow still at right",
+   "cite": [
+    "p5.2"
+   ],
+   "producer": "MG-RIG",
+   "depends": "era-tag"
+  },
+  {
+   "id": "anim-galleon-slide",
+   "medium": "motion",
+   "role": "galleon slides left and right on carriage size changes",
+   "cite": [
+    "p5.1",
+    "p5.3",
+    "p6.1"
+   ],
+   "producer": "MG-RIG",
+   "depends": "sticker-galleon"
+  },
+  {
+   "id": "anim-cards-open",
+   "medium": "motion",
+   "role": "leaf and key cards fold open on table",
+   "cite": [
+    "p6.2"
+   ],
+   "producer": "MG-RIG",
+   "depends": "leaf-card"
+  },
+  {
+   "id": "anim-register-appear",
+   "medium": "motion",
+   "role": "bracketed 8 tag appears under register hinge-out",
+   "cite": [
+    "p6.4"
+   ],
+   "producer": "MG-RIG",
+   "depends": "register-8"
+  }
+ ]
+}
