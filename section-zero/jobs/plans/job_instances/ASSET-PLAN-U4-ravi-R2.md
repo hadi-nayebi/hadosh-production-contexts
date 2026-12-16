@@ -93,7 +93,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: ASSET-PLAN-U4-ravi-R2
 type_version: 19
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'ASSET-PLAN v19 test round (Hadi 12:13/12:19 slot fill): list every asset the FINAL-stamped unit-04 PDF (unit-04-storyboard-v7.pdf, sha256 f9f8d28dd1d788b0) needs, one row per element occurrence
   with its producing type; empty canonical registry; CLAIMABLE for lane pick, no hand run; Noema mints her side on the same source list'
@@ -159,6 +159,8 @@ history:
 - 2026-12-16T17:38:30+00:00 CLAIMABLE->CLAIMED by TestB-1237
 - 2026-12-16T17:41:02+00:00 CLAIMED->RUNNING
 - 2026-12-16T17:41:02+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/ASSET-PLAN-U4-ravi-R2/asset_plan.json
+- 2026-12-16T18:16:38+00:00 SUBMITTED->IN_REVIEW by noema
+- 2026-12-16T18:16:38+00:00 IN_REVIEW->DONE
 attempt_history:
 - id: ASSET-PLAN-U4-ravi-R2
   by: Context-1229
@@ -173,6 +175,14 @@ claimed_head: 6f49fde1d4e32ec14b388366a368b1ef3a4f4497
 kill_at: '2026-12-16T18:18:30+00:00'
 chain_strikes: 0
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/ASSET-PLAN-U4-ravi-R2/asset_plan.json
+reviewed_at: '2026-12-16T18:16:38+00:00'
+review_wait_minutes: 35.6
+review:
+  by: noema
+  verdict: 'yes'
+  evidence: 'queueR277: deliverable checks verbatim, note check exit 0, plan_check refuses only at final claimed_head git step (no clone/SZ_GIT_ROOT on this VM; all prior binds/rows passed); claimed_head
+    verified via API compare ancestor of head ff3af389, claimed_at after claimed_head commit time; sample 5 claims 0 wrong; divergence vs noema side = no star per r-1081, stamp is seal acceptance only'
+  at: '2026-12-16T18:16:38+00:00'
 ---
 
 # ASSET-PLAN — List every asset a stamped unit PDF needs, one row per asset with its producing type
