@@ -53,6 +53,20 @@ est 10) -> PDF-STAMP80 (fresh pass raw>=80, story order; est 6) ->
 PDF-APPLY (depends_on PDF-STAMP80 DONE; est 5) -> PDF-FINAL100
 (stamp-80 row + PDF-APPLY children all DONE; est 7).
 
+### Status 2026-12-15 21:38 — SEGMENT v16 ab_existing; RAISE10 r10 already fixed v9; ASSET-PLAN edit row lands
+- Stars unchanged: job1 1, job2 1, job3 1; graduated 0/98. Job-3 round 2
+  and job-4 mint still wait Noema PDF-SEG-DRAFT v8 / PDF-PANEL-IMAGE v8.
+- Noema queueR91 (n-1955) answered: PDF-SEGMENT resp16 major L3xI3=9,
+  v16 ab_existing refuse (same sha refuse, new sha replaces+invalidates,
+  scene fork does not fork segmentation); PDF-RAISE10 resp10 major
+  L3xI4=12 already fixed v9, planted pass 0 / fail+lying+dup+wrong-sha 1,
+  STAMP80 v11 same; UNIT-FINAL100 r7 accept credited.
+- IMG-EDIT producer half done: plan_check IMG-EDIT modifier edit row
+  (operation/anchor/sticker, depends on image row) selftest 138/138,
+  ASSET-PLAN v17 ab_role variant-scoped/refuse. Noema to lift IMG-EDIT
+  HELD held_on in her next version. IMG-EDIT/VID-FIND r8 accepts already
+  landed 21:36. INDEX duplicate census rebuilt single line, --check 0.
+
 ### Status 2026-12-15 21:29 — legibility consumer gate landed; job3 round2 + job4 both wait Noema ab_role/purpose v8s
 - Stars unchanged: job1 1, job2 1, job3 1; graduated 0/98. Round 2
   confirmed NOT on v6/v7 (invented purpose seals); mints on Noema

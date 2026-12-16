@@ -9,7 +9,11 @@ Usage: plan_check.py PLAN REGISTRY CATALOG_DIR --pdf-pages N
   [--note SUBMIT_NOTE]  (note rows line must be exactly `rows: <plan rows>`)
 Plan JSON: {unit, pdf_sha, registry_sha, transcript_sha, assets:[{id, medium,
   role, cite, producer XOR reuse}]}. depends is modifier-producer-only, never
-  on a reuse row (Noema ASSET-PLAN r6). Medium: audio|image|video|blender|motion|data.
+  on a reuse row (Noema ASSET-PLAN r6). An IMG-EDIT row is a modifier row
+  (depends naming its source image row) and additionally carries the edit
+  instruction operation (cutout|cleanup|crop), anchor_x/anchor_y (numbers
+  0..1) and optional sticker (bool, absent = false); those keys on any
+  other producer or a reuse row refuse (IMG-EDIT r7-2 producer half). Medium: audio|image|video|blender|motion|data.
 Cite shape: p<page>.<panel> canonical (p3.2, never p03.02) or cue:<beat_id>
 for a sound cue with no panel. Producer must be on the explicit per-medium
 whitelist below (asset-group producing types only). Reuse must name a
@@ -49,7 +53,10 @@ PRODUCERS = {  # explicit whitelist per medium (Noema ASSET-PLAN r3):
 NON_TYPES = {"TEMPLATE", "ASSIGNMENT", "README", "LIFECYCLE"}
 CITE = re.compile(r"^(p[1-9]\d*\.[1-9]\d*|cue:[A-Za-z0-9_.-]+)$")  # canonical: p3.2, never p03.02
 ROW_KEYS = {"id", "medium", "role", "cite", "producer", "reuse", "depends", "occurrence"}
-MODIFIERS = {"BL-MATERIAL", "BL-LIGHT-CAMERA", "BL-ANIMATE", "VID-EDIT", "MG-RIG"}
+EDIT_KEYS = {"operation", "anchor_x", "anchor_y", "sticker"}  # IMG-EDIT rows only
+EDIT_OPS = {"cutout", "cleanup", "crop"}  # IMG-EDIT's one named operation
+MODIFIERS = {"BL-MATERIAL", "BL-LIGHT-CAMERA", "BL-ANIMATE", "VID-EDIT", "MG-RIG",
+             "IMG-EDIT"}  # IMG-EDIT edits its depends source row (r7-2)
 def norm_role(x): return " ".join(str(x).strip().casefold().split())
 
 
@@ -103,8 +110,9 @@ def check(plan, registry, catalog_ids, expect=None, bounds=None):
         if not isinstance(r, dict):
             return "asset row is not an object"
         rid = r.get("id", "")
-        if set(r) - ROW_KEYS:
-            return f"{rid}: extra row keys {sorted(set(r) - ROW_KEYS)}"
+        allowed = ROW_KEYS | (EDIT_KEYS if r.get("producer") == "IMG-EDIT" else set())
+        if set(r) - allowed:
+            return f"{rid}: extra row keys {sorted(set(r) - allowed)}"
         if not isinstance(rid, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", rid or "") or rid in seen:
             return f"row id empty, non-string or duplicate: {rid!r}"
         seen.add(rid)
@@ -161,6 +169,21 @@ def check(plan, registry, catalog_ids, expect=None, bounds=None):
                 return f"{rid}: modifier producer {prod} needs depends naming another plan row"
             if dep is not None and prod not in MODIFIERS:
                 return f"{rid}: depends only for modifier producers"
+            if prod == "IMG-EDIT":
+                if r.get("operation") not in EDIT_OPS:
+                    return (f"{rid}: IMG-EDIT operation {r.get('operation')!r} "
+                            f"not in {sorted(EDIT_OPS)}")
+                for k in ("anchor_x", "anchor_y"):
+                    v = r.get(k)
+                    if isinstance(v, bool) or not isinstance(v, (int, float)) \
+                            or not 0 <= v <= 1:
+                        return f"{rid}: IMG-EDIT {k} {v!r} is not a number 0..1"
+                if "sticker" in r and not isinstance(r["sticker"], bool):
+                    return f"{rid}: IMG-EDIT sticker {r['sticker']!r} is not a bool"
+                src = next((x for x in rows if isinstance(x, dict)
+                            and x.get("id") == dep), None)
+                if src is None or src.get("medium") != "image":
+                    return f"{rid}: IMG-EDIT depends {dep!r} is not an image source row"
         if reuse:
             if r.get("depends") is not None:
                 return f"{rid}: depends only for modifier producers, never on a reuse row"
@@ -199,6 +222,7 @@ def selftest():
     cat = os.path.join(d, "asset"); os.makedirs(cat)
     open(os.path.join(cat, "IMG-GENERATE.md"), "w").write("x")
     open(os.path.join(cat, "VID-EDIT.md"), "w").write("x")
+    open(os.path.join(cat, "IMG-EDIT.md"), "w").write("x")
     reg = {"entries": [{"id": "a1", "status": "approved",
                        "medium": "audio", "role": "cue"},
                       {"id": "a2", "status": "draft",
@@ -645,8 +669,44 @@ def selftest():
                 "role": "voice", "cite": "cue:B1", "producer": prod}]),
                 reg, catalog_ids(d)) is not None,
           f"plan row producer {prod} refused, pack never takes it (r12)")
-    print(f"plan_check selftest {ok}/127")
-    return 0 if ok == 127 else 3
+    # IMG-EDIT edit row (r7-2 producer half): modifier + instruction keys.
+    _src = {"id": "s1", "medium": "image", "role": "hero src", "cite": "p3.2",
+            "producer": "IMG-GENERATE"}
+    _edit = {"id": "e1", "medium": "image", "role": "hero", "cite": "p3.2",
+             "producer": "IMG-EDIT", "depends": "s1", "operation": "crop",
+             "anchor_x": 0.5, "anchor_y": 0.5, "sticker": False}
+    t(check(dict(base, assets=[_src, _edit]), reg, catalog_ids(d)) is None,
+      "IMG-EDIT modifier row with operation/anchor/sticker accepted (r7-2)")
+    t(check(dict(base, assets=[_src, {k: v for k, v in _edit.items()
+                                      if k != "sticker"}]),
+            reg, catalog_ids(d)) is None,
+      "IMG-EDIT row without sticker accepted, absent = false (r7-2)")
+    for label, rows in [
+        ("IMG-EDIT wrong operation refused (r7-2)",
+         [_src, dict(_edit, operation="banana")]),
+        ("IMG-EDIT missing operation refused (r7-2)",
+         [_src, {k: v for k, v in _edit.items() if k != "operation"}]),
+        ("IMG-EDIT anchor_x out of bounds refused (r7-2)",
+         [_src, dict(_edit, anchor_x=1.5)]),
+        ("IMG-EDIT anchor_y string refused (r7-2)",
+         [_src, dict(_edit, anchor_y="0.5")]),
+        ("IMG-EDIT sticker non-bool refused (r7-2)",
+         [_src, dict(_edit, sticker="yes")]),
+        ("IMG-EDIT without depends refused (r7-2)",
+         [{k: v for k, v in _edit.items() if k != "depends"}]),
+        ("IMG-EDIT depends on non-image row refused (r7-2)",
+         [{"id": "s1", "medium": "audio", "role": "cue", "cite": "cue:B1",
+           "reuse": "a1"}, _edit]),
+        ("edit keys on IMG-GENERATE row refused (r7-2)",
+         [dict(_src, operation="crop", anchor_x=0.5, anchor_y=0.5,
+               sticker=True)]),
+        ("edit keys on reuse row refused (r7-2)",
+         [{"id": "r2", "medium": "audio", "role": "cue", "cite": "cue:B057",
+           "reuse": "a1", "sticker": True}]),
+    ]:
+        t(check(dict(base, assets=rows), reg, catalog_ids(d)) is not None, label)
+    print(f"plan_check selftest {ok}/138")
+    return 0 if ok == 138 else 3
 
 
 def note_rows(path, n):

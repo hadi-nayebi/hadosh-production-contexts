@@ -1,0 +1,29 @@
+[
+ {
+  "job_id": "TLDR-2138a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/plan_check.py",
+   "hq/inbox_ravi/r-898.md",
+   "job_types/INDEX.md",
+   "job_types/_claims/locks/ASSET-PLAN.fix.v16.lock",
+   "job_types/_claims/locks/PDF-RAISE10.fix.v9.lock",
+   "job_types/_claims/locks/PDF-SEGMENT.fix.v15.lock",
+   "job_types/_reviews/PDF-RAISE10-ravi-resp10.md",
+   "job_types/_reviews/PDF-SEGMENT-ravi-resp16.md",
+   "job_types/_writer/specs_ravi_pdf-segment_abexisting2138_fix_v16.json",
+   "job_types/asset/ASSET-PLAN.md",
+   "job_types/pdf/PDF-SEGMENT.md",
+   "plan/first-run-campaign-draft.md"
+  ],
+  "deletes": [],
+  "lines_added": 266,
+  "lines_removed": 21,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "wake2138: SEGMENT v16 ab_existing resp16, RAISE10 resp10 verified v9, ASSET-PLAN v17+plan_check IMG-EDIT edit row, INDEX 87/8/3, r-898",
+  "enqueued_at": 1797388968.614569
+ }
+]
