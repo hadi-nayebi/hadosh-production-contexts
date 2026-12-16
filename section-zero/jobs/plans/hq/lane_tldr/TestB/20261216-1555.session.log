@@ -1,0 +1,9 @@
+session_id: TestB-20261216-1555-worker
+15:55:57 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+15:55:59 step 1 EXIT 0 fetch done
+15:55:59 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1555 --side ravi --claim
+15:56:31 step 2 EXIT 4 lane_wake output in scratch/testb-1555-wake.txt, 16 candidates SKIPPED side noema, claim refused ASSET-PLAN-U4-ravi-R14 claimed by Context-1511, blocked own PDF-FRESH-CHECK-U8-ravi-R1
+15:56:31 DECIDE picked none MINIMAL per OPS-LANE-TLDR exit 4, stamps none/none, route mint starvation and stale claim to agent
+15:56:31 step 3 RUN write plans/hq/lane_tldr/TestB/20261216-1555.md
+15:56:31 step 3 EXIT 0 TLDR written
+15:56:31 step 4 RUN python3 plans/context/jobcommit.py TLDR-B1555 "TestB 1555 lane TLDR picked none" --files plans/hq/lane_tldr/TestB/20261216-1555.md plans/hq/lane_tldr/TestB/20261216-1555.session.log --author ravi
