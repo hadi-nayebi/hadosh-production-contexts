@@ -272,7 +272,13 @@ def parse_attempt(fm):
         if m:
             minted = ts(m.group(1)); break
     src = fm.get('source') or []
-    inp = tuple(sorted((str(s.get('path')), str(s.get('sha') or '')) for s in src if isinstance(s, dict)))
+    # Per-side test registries (ASSET-ADOPT v5 design, both leads agreed):
+    # registry-test-ravi.json vs registry-test-noema.json is the same input
+    # slot by construction; the path side token must not break same-input
+    # pairing (sha still compared). v4 pairs pinned it in source.
+    inp = tuple(sorted((re.sub(r'registry-test-(ravi|noema)\.json$', 'registry-test-<side>.json',
+                                str(s.get('path'))),
+                        str(s.get('sha') or '')) for s in src if isinstance(s, dict)))
     own = fm.get('own_minutes')
     try:
         own = float(own)
@@ -282,12 +288,22 @@ def parse_attempt(fm):
     if not seal and fm.get('fail_count') is not None:
         try: seal = 'fail' if int(fm['fail_count']) > 0 else 'pass'
         except (TypeError, ValueError): seal = ''
+    # DONE stamp fallback (2026-12-16 ADOPT U1T/U3T ravi copies): lifecycle
+    # DONE with done_at '' was silently excluded from rounds_for, so a
+    # completed cross-reviewed pair never starred. The history transition
+    # line carries the same instant; use it when done_at is missing.
+    done = ts(fm.get('done_at'))
+    if done is None:
+        for h in hist:
+            m = re.match(r"^'?(\S+) \S+->DONE\b", h)
+            if m:
+                done = ts(m.group(1))
     return {
         'seal_verdict': seal or None,
         'instance': inst, 'side': side_of(inst), 'type': str(fm.get('type_id', '')),
         'version': str(fm.get('type_version', '')), 'lifecycle': str(fm.get('lifecycle', '')),
         'input': inp, 'own_minutes': own,
-        'minted': minted, 'claimed': ts(fm.get('claimed_at')), 'done': ts(fm.get('done_at')),
+        'minted': minted, 'claimed': ts(fm.get('claimed_at')), 'done': done,
         'claimed_by': str(fm.get('claimed_by') or ''), 'skill_sha': str(fm.get('skill_sha') or ''),
         'reviews': reviews,
     }
@@ -900,6 +916,13 @@ def selftest():
     check('C145 one verdict missing (builder type) -> no divergence invented', [x['result'] for x in r], ['star'])
     check('C145 parse_attempt fail_count>0 -> seal fail', parse_attempt({'instance_id': 'T-ravi', 'fail_count': 16})['seal_verdict'], 'fail')
     check('C145 parse_attempt fail_count=0 -> seal pass', parse_attempt({'instance_id': 'T-ravi', 'fail_count': 0})['seal_verdict'], 'pass')
+    _pd = parse_attempt({'instance_id': 'T-U1-ravi-R3', 'lifecycle': 'DONE', 'done_at': '',
+                         'history': ['2026-12-16T23:25:27+00:00 IN_REVIEW->DONE']})
+    check('DONE with empty done_at falls back to history transition (ADOPT U1T plant)',
+          _pd['done'], ts('2026-12-16T23:25:27+00:00'))
+    check('per-side test registry path normalizes, sha still compared (ADOPT v4 plant)',
+          parse_attempt({'instance_id': 'T-ravi', 'source': [{'path': 'plans/context/assets/registry-test-ravi.json', 'sha': 'a'}]})['input'],
+          parse_attempt({'instance_id': 'T-noema', 'source': [{'path': 'plans/context/assets/registry-test-noema.json', 'sha': 'a'}]})['input'])
     r = rounds_for([A('T-ravi', '1', 'x', '2026-12-16T03:00:00Z', 'noema', seal='pass'),
                     A('T-noema', '1', 'x', '2026-12-16T03:01:00Z', 'ravi', seal='fail'),
                     A('T-ravi-R2', '1', 'x', '2026-12-16T03:02:00Z', 'noema', seal='fail')])

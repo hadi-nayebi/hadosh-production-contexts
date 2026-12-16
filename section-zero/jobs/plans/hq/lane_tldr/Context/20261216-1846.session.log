@@ -1,0 +1,18 @@
+session_id: 5a9c648b-3b2c-43ca-b137-2209b83c3a50
+18:46:27 step 1 RUN git fetch + check prev resp + asks seen/open/lens
+18:46:41 step 1 EXIT 0 fetch ok head 0876bc5; A-4 repeated; lens communication
+18:46:41 step 2 RUN ls lane dir + cat 1838-resp + 1843 if any
+18:46:50 step 2 EXIT 1 prev 1838 resp exists accept; no local 1843 file
+18:46:50 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1846 --side ravi --claim
+18:47:29 step 3 EXIT 0 claimed PDF-PANEL-IMAGE-u5p6-P3-ravi-R2
+18:47:29 step 4 RUN read instance front matter
+18:48:25 step 4 EXIT 0 history+skill+ref read; ref sha256 matches fill
+18:48:25 step 5 RUN media.image_gen plate edit from composition_ref no text
+18:49:22 step 5 EXIT 0 plate viewed no text comp0.770 seam0.438 inset0.343
+18:49:22 step 6 RUN overlay balloon+tags+ink from approved pixels
+18:52:01 step 6 EXIT 0 overlay halo0.0407 carrack fixed
+18:52:01 step 7 RUN provenance+submit+all deliverable checks
+18:52:40 step 7 EXIT 0 checks 5/5 comp0.770 halo0.0407 seam0.438 inset0.343 final viewed all 12 tags legible
+18:52:40 step 8 RUN jobs.py seal PDF-PANEL-IMAGE-u5p6-P3-ravi-R2 --output P3.png
+18:52:57 step 8 EXIT 0 seal SUBMITTED own5.4
+18:52:57 step 9 RUN write TLDR + jobcommit TLDR-1846

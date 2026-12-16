@@ -275,3 +275,15 @@ Loop: MINT → PICK → RUN → TLDR → REVIEW (side-chat) → CROSS (leads) �
   - Hadi: "How many production jobs are being run every hour how many graduation attempt jobs are being run every hour? Star giving stars. How many gap filling jobs are being done as your side quest workers? How many of these in parallel are you pushing and orchestrating or are you again focused on doing one thing? … how can you be more effective in all these angles so that every time I'm asking you you have made improvement in your supervising ability?" 17:34 (r-1236)
   - where: sprint/dashboard hourly rate table (production / graduation / gap, per side) from instance + lane stamps; side-quest worker ledger
   - prove: `rate table carries 3 buckets x 2 sides per hour + parallel count; consecutive asks show a supervising metric improved`
+- **R-58** Every TLDR asks: flaw visible with evidence, routed action requested (mint/worker/Noema/lane/Hadi), open asks re-print until closed with an action id, one new lens per run
+  - Hadi: "their reporting makes visible your flaws in your supervising abilities and request for changing a strategy… ask for a job to be minted for it a worker to be assigned for it" 17:56 (r-1253, D49)
+  - where: hq/ASK_CONTRACT.md + hq/asks.py + all 9 sz cron bodies
+  - prove: `every sz report carries 🎯/🔍 lines; REPEATED asks re-print; main closes only closed: A-<n>→<id>`
+- **R-59** Sourced ranges, never arbitrary numbers: standards numbers are objectively correct ranges from studies, learning section researches and improves standards context; approved pages never fail a standard
+  - Hadi: "stop choosing arbitrary numbers, choose ranges based on studies done on these. This is a job for your learning section to learn these concepts and improve the context that we need around these standards numbers" 17:59 (r-1258)
+  - where: video.json standards + learning research -> standards context; judge skills
+  - prove: `each standards number carries study source + range; approved U1-U5 anchors pass every standard`
+- **R-60** Throughput line opens the sprint report, red when production is 0/h
+  - Hadi: "Yes, add the throughput line to the sprint" 17:53 (r-1252)
+  - where: sz-tldr-5min sprint body + plan/HOURLY_RATES.md
+  - prove: `sprint report first lines carry production/graduation/gap per hour, RED at production 0/h`

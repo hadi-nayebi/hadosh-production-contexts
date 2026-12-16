@@ -1,0 +1,21 @@
+session_id: testb-20261216-1845-e539c518
+18:45:50 step 0 RUN read OPS-LANE-TLDR v11 + prev TLDR 1831 (no resp yet, one wake only)
+18:45:50 step 0 EXIT 0 prev BLOCKED P2 seal hq_note path
+18:45:50 step 1 RUN git fetch muse/sz-jobs + asks seen/open/lens
+18:46:03 step 1 EXIT 0 fetch ok, open asks A-6,7,9,14,15,16 REPEATED + A-19, lens growth
+18:46:03 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1845 --side ravi --claim
+18:46:45 step 2 EXIT 0 CLAIMED PDF-PANEL-IMAGE-u4p2-P4-ravi-R1 kill 19:06 EST, blocked own U8/P2
+18:46:45 step 3 RUN read instance fm + history files listed
+18:47:26 step 3 EXIT 0 history read P3/P1 SUBMITTED, 1831-resp blocked, _later; ref viewed balloon+SPEED label
+18:47:26 step 4 RUN media.image_gen plate from u4p2-P4-ref 1920x1080 no text
+DECIDE prompt restates layout, no collage wording, no people/split/inset per history
+18:48:06 step 4 EXIT 0 plate viewed: tray/book/speedboat/grid/houseboat/rod kept, no text/figures/split/inset
+18:48:06 step 5 RUN overlay balloon+SPEED from ref pixels, write plate/final/mask
+18:49:03 step 5 EXIT 0 final viewed balloon+SPEED legible, mask union
+18:49:03 step 6 RUN write provenance+submit, run 5 instance deliverable checks
+18:49:46 step 6 EXIT 0 checks 5/5 comp0.666 seam0.344 inset0.438 halo0.0276
+18:49:46 step 7 RUN jobs.py seal PDF-PANEL-IMAGE-u4p2-P4-ravi-R1
+18:50:12 step 7 EXIT 0 seal SUBMITTED own 3.4min
+18:50:12 step 8 RUN write TLDR 1845 + OPS-LANE-TLDR checks + jobcommit TLDR-B1845
+18:51:12 step 8 EXIT 0 OPS checks tldr0 instance0 (7/7 total)
+18:51:12 step 9 RUN jobcommit TLDR-B1845

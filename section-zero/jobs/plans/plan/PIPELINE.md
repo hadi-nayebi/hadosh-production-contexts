@@ -1,30 +1,28 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T23:17:55Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T23:44:29Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 472: BLOCKED 1, CLAIMABLE 1, DONE 405, HELD 26, INVALIDATED 26, KILLED 3, REJECTED 7, SUBMITTED 3. Claimable now 1 (noema/test 1); awaiting cross-review 3.
+Instances 487: BLOCKED 2, CLAIMABLE 11, DONE 409, HELD 26, INVALIDATED 26, KILLED 3, REJECTED 7, SUBMITTED 3. Claimable now 11 (noema/test 6, ravi/test 5); awaiting cross-review 3.
 Catalog: 101 counted + 1 unlisted draft (TLDR-NOEMA); star denominator 505.
 
 TEST SLOTS OPEN: 0 (non-TLDR types in testing 3/3: ASSET-ADOPT, PDF-FRESH-CHECK, PDF-LEGIBILITY, Hadi 2026-12-16 12:19; TLDR/lane types 2, uncapped)
-MINT-AHEAD THIN (<2 open+queued test depth): per-lane owed: noema-builder ASSET-ADOPT 1/2 (open 1 + queued 0), noema-reviewer ASSET-ADOPT 1/2 (open 1 + queued 0), noema-reviewer PDF-FRESH-CHECK 0/2 (open 0 + queued 0) — mint-on-claim consumes queue fills at claim and queued fills count toward depth; still thin = lead/sprint enqueues fills for the owed side
-CLAIMABLE-AHEAD PER LANE: ravi-builder 0, ravi-reviewer 0, noema-builder 1, noema-reviewer 0 (role x side, picker classification: test rounds side-bound, production pool both sides)
+MINT-AHEAD THIN (<2 open+queued test depth): ASSET-ADOPT 0 open + 0 queued, per-lane owed: ravi-builder ASSET-ADOPT 0/2 (open 0 + queued 0), ravi-reviewer ASSET-ADOPT 0/2 (open 0 + queued 0), noema-builder ASSET-ADOPT 0/2 (open 0 + queued 0), noema-reviewer ASSET-ADOPT 0/2 (open 0 + queued 0), noema-reviewer PDF-FRESH-CHECK 0/2 (open 0 + queued 0) — mint-on-claim consumes queue fills at claim and queued fills count toward depth; still thin = lead/sprint enqueues fills for the owed side
+CLAIMABLE-AHEAD PER LANE: ravi-builder 3, ravi-reviewer 5, noema-builder 6, noema-reviewer 6 (role x side, picker classification: test rounds side-bound, production pool both sides)
 CAP-BOUND PDF-LEGIBILITY: stars 1/5, 5 round(s) in flight, room -1 — graduation cap forbids new rounds; waiting on pair completion, mint-ahead yields
-RED LANE EMPTY noema-reviewer: 0 claimable while rounds owed: ASSET-ADOPT (stars 0/5, noema open+queued test depth 1/2 = open 1 + queued 0), PDF-FRESH-CHECK (stars 2/5, noema open+queued test depth 0/2 = open 0 + queued 0) — mint for noema-reviewer this run; another lane's claimable does not feed it
 COVERAGE COMPLETE ASSET-PLAN: graduated, 0 production instances, coverage owed 5 gaps 0 — no production mint owed
 
 ## TESTING (in star rounds, not graduated)
 
-- ASSET-ADOPT v5 stars 0/5 post-star versions [5] | DONE 6, HELD 5, SUBMITTED 3
+- ASSET-ADOPT v6 stars 1/5 | DONE 10, HELD 5
   - ASSET-ADOPT-U1-noema-R1 HELD held_on ASSET-ADOPT not graduated (star ledger) — production instance held until graduation, then reactivate (r-1208/r-1211, queueR302)
-  - ASSET-ADOPT-U1T-ravi-R3 SUBMITTED
   - ASSET-ADOPT-U2-ravi-R1 HELD held_on ASSET-ADOPT not graduated: absent from star ledger (0 stars; graduated 6/101 are the PDF types), so lane_wake run_kind_gate refuses run_kind production; minted early sprint 1638. Release: ASSET-ADOPT earns 5 stars + real-path confirmation at this pinned v4 (or re-mint at graduated version), then HELD->CLAIMABLE; do not run as production before that
   - ASSET-ADOPT-U3-noema-R1 HELD held_on ASSET-ADOPT not graduated (star ledger) — production instance held until graduation, then reactivate (r-1208/r-1211, queueR302)
-  - ASSET-ADOPT-U4-noema-T2 SUBMITTED
   - ASSET-ADOPT-U4-ravi-R1 HELD held_on ASSET-ADOPT not graduated: absent from star ledger (0 stars; graduated 6/101 are the PDF types), so lane_wake run_kind_gate refuses run_kind production; minted early sprint 1638. Release: ASSET-ADOPT earns 5 stars + real-path confirmation at this pinned v4 (or re-mint at graduated version), then HELD->CLAIMABLE; do not run as production before that
   - ASSET-ADOPT-U5-noema-R1 HELD held_on ASSET-ADOPT not graduated (star ledger) — production instance held until graduation, then reactivate (r-1208/r-1211, queueR302)
-  - ASSET-ADOPT-U5T-ravi-R4 SUBMITTED
 - OPS-LANE-RESPOND v12 stars 0/5 | no instances
 - OPS-LANE-TLDR v11 stars 0/5 | no instances
-- PDF-FRESH-CHECK v11 stars 2/5 | BLOCKED 1, DONE 4, INVALIDATED 3
-- PDF-LEGIBILITY v15 stars 1/5 | DONE 15, HELD 6, INVALIDATED 5, KILLED 1
+- PDF-FRESH-CHECK v11 stars 2/5 | BLOCKED 1, CLAIMABLE 2, DONE 4, INVALIDATED 3
+  - PDF-FRESH-CHECK-U12-ravi-R4 CLAIMABLE
+  - PDF-FRESH-CHECK-U9-ravi-R3 CLAIMABLE
+- PDF-LEGIBILITY v16 stars 1/5 post-star versions [15] | DONE 15, HELD 6, INVALIDATED 5, KILLED 1
   - PDF-LEGIBILITY-U12-noema-R4C HELD held_on superseded v12 (type at v14); parked queueR305 per r-1230 agreement, drain v13/v14 pairs first
   - PDF-LEGIBILITY-U12-ravi-R4V11 HELD held_on superseded by PDF-LEGIBILITY-U12-ravi-R4C at v12 (same pins); v11 cannot seal measure_method, never rerun mixed version
   - PDF-LEGIBILITY-U14-ravi-R3V11 HELD held_on superseded by PDF-LEGIBILITY-U14-ravi-R3C at v12 (same pins); v11 cannot seal measure_method, never rerun mixed version
@@ -38,8 +36,8 @@ COVERAGE COMPLETE ASSET-PLAN: graduated, 0 production instances, coverage owed 5
 - PDF-ASSEMBLE v13 stars 5/5 | no instances
 - PDF-PANEL-IMAGE v9 stars 5/5 post-star versions [9] | DONE 112, INVALIDATED 1, REJECTED 2
 - PDF-SEG-CONTEXT v12 stars 5/5 | DONE 47, INVALIDATED 2
-- PDF-SEG-DRAFT v17 stars 5/5 post-star versions [16, 17] | DONE 48, INVALIDATED 1
-- PDF-SEG-IMAGE v11 stars 5/5 | DONE 42, INVALIDATED 3
+- PDF-SEG-DRAFT v18 stars 5/5 post-star versions [16, 17, 18] | DONE 48, INVALIDATED 1
+- PDF-SEG-IMAGE v12 stars 5/5 post-star versions [12] | DONE 42, INVALIDATED 3
 - PDF-SEGMENT v16 stars 5/5 | DONE 7, INVALIDATED 1, REJECTED 3
 
 ## NEXT-TO-TEST (88 catalog types, no instance yet; upstream group first, rank inside a group by unlocks = catalog types whose ready_when names it)

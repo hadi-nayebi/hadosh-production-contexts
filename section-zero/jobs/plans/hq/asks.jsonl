@@ -77,3 +77,57 @@
 {"ev": "lens", "job": "sz-spec-gap-audit", "resp": "production", "ts": "2026-12-16T23:37:55Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-16T23:39:06Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-16T23:39:06Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-16T23:39:41Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-16T23:39:42Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-16T23:40:06Z"}
+{"ev": "close", "id": "A-3", "evidence": "MAIN-1816p PDF-PANEL-IMAGE-u4p2-P1-ravi-R1 +11 R1/R2 both sides v9; registry plants DECLREGPROD/DECLREGCANON/DECLREGSIDE pass selftest 181/181", "ts": "2026-12-16T23:40:13Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-16T23:40:23Z"}
+{"ev": "close", "id": "A-12", "evidence": "MAIN-1800v", "ts": "2026-12-16T23:40:27Z"}
+{"ev": "add", "id": "A-18", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "production", "what": "production 0/h: mint/claim graduated production or name the blocker", "evidence": "HOURLY_RATES fresh git 557454685: production 0/h RED, claimable 0, graduation 9/h", "ts": "2026-12-16T23:40:32Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-16T23:41:35Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-16T23:41:35Z"}
+{"ev": "add", "id": "A-19", "job": "sz-testb-lane-tldr", "kind": "WORKER", "resp": "production", "what": "Fix PDF-PANEL-IMAGE v9 hq_note deliverable path (add plans/job_instances prefix in type fm, or exempt .files/submit.md in jobs.py seal like -submit.md), then reseal P1/P2 u4p2 R1 instances whose deliverables all pass", "evidence": "TestB 1831 seal refused absent PDF-PANEL-IMAGE-u4p2-P2-ravi-R1.files/submit.md though landed at target_files path, 5/5 checks exit 0; repeat of Context-1828 P1 BLOCKED same cause", "ts": "2026-12-16T23:41:51Z"}
+{"ev": "close", "id": "A-17", "evidence": "MAIN-1842p", "ts": "2026-12-16T23:43:25Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-16T23:44:11Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-16T23:44:43Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-16T23:44:44Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-16T23:45:07Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "growth", "ts": "2026-12-16T23:45:07Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-16T23:45:52Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-16T23:45:53Z"}
+{"ev": "add", "id": "A-20", "job": "sz-dashboard-30min", "kind": "MINT", "resp": "production", "what": "S1: complete open pairs, do not mint cap-forbidden copies; claim ASSET-ADOPT-U5T-noema-R4 and mint FRESH-CHECK noema copy, unblock FRESH-CHECK-U12-ravi-R4 sha mismatch", "evidence": "slots 3/3 claimable ravi 0 (claimed 1 review 1) noema 1 (claimed 0 review 1), fresh git abae29d78", "ts": "2026-12-16T23:46:10Z"}
+{"ev": "add", "id": "A-21", "job": "sz-dashboard-30min", "kind": "WORKER", "resp": "allocation", "what": "S2: cut both-sides gap 95m/star, largest waiting step; waiting 104m vs work 31m per star", "evidence": "5 stars/3h wall 135m/star mint 32 both-sides 95 review 6; blocked 3 jobs 299m", "ts": "2026-12-16T23:46:10Z"}
+{"ev": "add", "id": "A-22", "job": "sz-dashboard-30min", "kind": "WORKER", "resp": "truth", "what": "S3: delete or source LEDGER_MAX_AGE_MIN=20 in pipeline.py, conflicts 60m quote rule n-2260", "evidence": "constraints audit 11 named, 1 unsourced, second dashboard run red", "ts": "2026-12-16T23:46:10Z"}
+{"ev": "add", "id": "A-23", "job": "sz-dashboard-30min", "kind": "NOEMA", "resp": "communication", "what": "S6: close or answer designs D9 18.4h D28 6.2h D30 6.0h D31 5.8h; Reviews resp debt 6 wakes 0 resps", "evidence": "S6 17 over 30m; n-2275 census debt 13, n-2278 14, n-2280 Reviews 0 resps", "ts": "2026-12-16T23:46:11Z"}
+{"ev": "add", "id": "A-24", "job": "sz-dashboard-30min", "kind": "WORKER", "resp": "production", "what": "P2: land jobcommit mirrors rules 15-18, stamp U4-noema-T2 and U5T-ravi-R4, PANEL-IMAGE R1/R2 copies in git", "evidence": "n-2276/n-2277/n-2281 flags; supervision 18/25; PANEL copies absent at abae29d78", "ts": "2026-12-16T23:46:11Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-16T23:46:25Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-16T23:46:26Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-16T23:46:29Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-16T23:46:29Z"}
+{"ev": "add", "id": "A-25", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main response blocks cite previous r-note, not decision-carrying note (5x 18:19-18:45) + found: missing 18:15/18:18; cite note created after report carrying decision, tell Noema correction", "evidence": "db seq31381/31392/31408/31425/31483 citations r-1262/1263/1264/1267/1276 vs decision notes r-1263/1264/1267/1270/1277; AUDIT-20261216-1843.md", "ts": "2026-12-16T23:46:54Z"}
+{"ev": "reject", "id": "A-1", "why": "nothing mintable: coverage.py 2026-12-16T23:43Z gaps 0 all 7 graduated types; 15 owed-after-calibration held (ASSEMBLE/PANEL/SEG-IMAGE/SEG-DRAFT holds), ASSET-PLAN 5/5 complete, SEGMENT/CONTEXT/DRAFT owed=done; minting would duplicate or break hold", "ts": "2026-12-16T23:48:28Z"}
+{"ev": "close", "id": "A-4", "evidence": "PDF-PANEL-IMAGE-u4p2-P4-ravi-R1+u5p6-P3-ravi-R2+u5p7-P4-ravi-R2 CLAIMABLE builder, Context-1838 running u4p2-P3-ravi-R1", "ts": "2026-12-16T23:48:28Z"}
+{"ev": "close", "id": "A-9", "evidence": "TestB candidates: PDF-PANEL-IMAGE-u4p2-P4-ravi-R1,PDF-FRESH-CHECK-U9-ravi-R3,u5p6-P3-ravi-R2,u5p7-P4-ravi-R2,PDF-FRESH-CHECK-U12-ravi-R4 CLAIMABLE ravi", "ts": "2026-12-16T23:48:28Z"}
+{"ev": "close", "id": "A-16", "evidence": "TestB candidates 5 ravi CLAIMABLE (PANEL P4-R1/U5 R2 pair + FRESH U9-R3/U12-R4); blocked U8-ravi-R1 invalidated MAIN-1842m", "ts": "2026-12-16T23:48:28Z"}
+{"ev": "close", "id": "A-6", "evidence": "MAIN-1842m lane_wake _swap_fill registry-test side rewrite+blob repin, selftest PASS; U5T-noema-R4 already DONE", "ts": "2026-12-16T23:48:28Z"}
+{"ev": "close", "id": "A-7", "evidence": "MAIN-1842m PDF-FRESH-CHECK-U8-ravi-R1 INVALIDATED superseded by DONE U8-ravi-R1-V11", "ts": "2026-12-16T23:48:28Z"}
+{"ev": "close", "id": "A-14", "evidence": "MAIN-1831d U9-ravi-R3 repinned STANDARDS b0420790 CLAIMABLE; copy-mint objective swap MAIN-1842m", "ts": "2026-12-16T23:48:28Z"}
+{"ev": "close", "id": "A-15", "evidence": "MAIN-1831d U12-ravi-R4 repinned STANDARDS b0420790 CLAIMABLE; copy-mint objective swap MAIN-1842m", "ts": "2026-12-16T23:48:28Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-16T23:48:35Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-16T23:48:35Z"}
+{"ev": "close", "id": "A-20", "evidence": "MAIN-1842m", "ts": "2026-12-16T23:49:16Z"}
+{"ev": "close", "id": "A-22", "evidence": "MAIN-1831d", "ts": "2026-12-16T23:49:16Z"}
+{"ev": "close", "id": "A-21", "evidence": "MAIN-1842m", "ts": "2026-12-16T23:49:26Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-16T23:49:32Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-16T23:49:32Z"}
+{"ev": "add", "id": "A-26", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "mint graduated production instances claimable by ravi side into shared pool; Production 1848 starved", "evidence": "lane_wake exit 4 NONE claimable; 6 candidates skipped side noema != ravi (PDF-PANEL-IMAGE u4p2 P1-P4 noema R1, u5p6 P3/u5p7 P4 noema R2), 1 ravi candidate PDF-PANEL-IMAGE-u5p7-P4-ravi-R2 test-only", "ts": "2026-12-16T23:50:18Z"}
+{"ev": "close", "id": "A-8", "evidence": "r-1277", "ts": "2026-12-16T23:51:46Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-16T23:52:44Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-16T23:52:45Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-16T23:53:05Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-16T23:53:06Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-16T23:53:20Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-16T23:53:20Z"}
+{"ev": "add", "id": "A-27", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "repair or remint unreadable instance PDF-PANEL-IMAGE-u4p2-P1-ravi-R1 so lane_wake can parse it", "evidence": "Production 1852 lane_wake warned 6x unreadable instance plans/job_instances/PDF-PANEL-IMAGE-u4p2-P1-ravi-R1.md: while parsing a block mapping", "ts": "2026-12-16T23:55:07Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-16T23:56:08Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-16T23:56:08Z"}

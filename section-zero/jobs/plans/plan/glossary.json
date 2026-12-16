@@ -1639,7 +1639,8 @@
    "status": "IMPLEMENTED",
    "evidence": "INDEX Depth column",
    "aliases": "",
-   "id": "C124"
+   "id": "C124",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Every number names its source",
@@ -1670,7 +1671,8 @@
    "status": "IMPLEMENTED",
    "evidence": "table",
    "aliases": "",
-   "id": "C126"
+   "id": "C126",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Deep review",
@@ -1682,7 +1684,8 @@
    "status": "IMPLEMENTED",
    "evidence": "965 review files",
    "aliases": "",
-   "id": "C127"
+   "id": "C127",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Owner scores first",
@@ -1694,7 +1697,8 @@
    "status": "IMPLEMENTED",
    "evidence": "review_check",
    "aliases": "",
-   "id": "C128"
+   "id": "C128",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Major is a one-way door",
@@ -1706,7 +1710,8 @@
    "status": "PARTIAL",
    "evidence": "practice; not code-enforced",
    "aliases": "",
-   "id": "C129"
+   "id": "C129",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "L×I score",
@@ -1718,7 +1723,8 @@
    "status": "IMPLEMENTED",
    "evidence": "lesson_exit_check uses it",
    "aliases": "",
-   "id": "C130"
+   "id": "C130",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "DO LATER parking",
@@ -1730,7 +1736,8 @@
    "status": "IMPLEMENTED",
    "evidence": "101 later files",
    "aliases": "",
-   "id": "C131"
+   "id": "C131",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Stop signal (returns curve)",
@@ -1742,7 +1749,8 @@
    "status": "PARTIAL",
    "evidence": "judged by hand",
    "aliases": "",
-   "id": "C132"
+   "id": "C132",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "PRIOR/EDGE gate",
@@ -1754,7 +1762,8 @@
    "status": "IMPLEMENTED",
    "evidence": "in code",
    "aliases": "",
-   "id": "C133"
+   "id": "C133",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Broken edge",
@@ -1766,7 +1775,8 @@
    "status": "IMPLEMENTED",
    "evidence": "0 orphans",
    "aliases": "",
-   "id": "C134"
+   "id": "C134",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "First-run testing",
@@ -1797,7 +1807,8 @@
    "status": "PARTIAL",
    "evidence": "passes counted even when outputs diverge (D13)",
    "aliases": "",
-   "id": "C136"
+   "id": "C136",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Star",
@@ -1809,7 +1820,8 @@
    "status": "IMPLEMENTED",
    "evidence": "30 recorded",
    "aliases": "",
-   "id": "C137"
+   "id": "C137",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Five stars to graduate",
@@ -1821,7 +1833,8 @@
    "status": "IMPLEMENTED",
    "evidence": "ledger",
    "aliases": "",
-   "id": "C138"
+   "id": "C138",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Star hold",
@@ -1890,7 +1903,8 @@
    "status": "PARTIAL",
    "evidence": "rule; not seen enforced",
    "aliases": "",
-   "id": "C142"
+   "id": "C142",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Vary the input",
@@ -1923,7 +1937,8 @@
    "status": "IMPLEMENTED",
    "evidence": "drafts kept",
    "aliases": "",
-   "id": "C144"
+   "id": "C144",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Divergent pair gate",
@@ -2010,7 +2025,8 @@
    "status": "PARTIAL",
    "evidence": "reported; recurs",
    "aliases": "",
-   "id": "C149"
+   "id": "C149",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Graduated production",
@@ -2022,7 +2038,8 @@
    "status": "IMPLEMENTED",
    "evidence": "SEG-* production ~98% done",
    "aliases": "",
-   "id": "C150"
+   "id": "C150",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Follow-on minting",
@@ -2073,7 +2090,8 @@
    "status": "IMPLEMENTED",
    "evidence": "selftest",
    "aliases": "",
-   "id": "C153"
+   "id": "C153",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Duplicate production",
@@ -2104,7 +2122,8 @@
    "status": "IMPLEMENTED",
    "evidence": "in git",
    "aliases": "",
-   "id": "C155"
+   "id": "C155",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "NEXT-TO-TEST ranking",
@@ -2137,7 +2156,8 @@
    "status": "IMPLEMENTED",
    "evidence": "both running",
    "aliases": "",
-   "id": "C157"
+   "id": "C157",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Gap review every 10 graduations",
@@ -2168,7 +2188,8 @@
    "status": "IMPLEMENTED",
    "evidence": "6 skill files; inj_skill in picker",
    "aliases": "",
-   "id": "C159"
+   "id": "C159",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Skill as project memory",
@@ -2180,7 +2201,8 @@
    "status": "PARTIAL",
    "evidence": "D32 draft; not injected",
    "aliases": "",
-   "id": "C160"
+   "id": "C160",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "One-sided bias",
@@ -2192,7 +2214,8 @@
    "status": "PARTIAL",
    "evidence": "lint in drafts; live skills still have 3 narrowing lines",
    "aliases": "",
-   "id": "C161"
+   "id": "C161",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "floor: / decision: lines",
@@ -2320,7 +2343,8 @@
    "status": "IMPLEMENTED",
    "evidence": "47 open actions found",
    "aliases": "",
-   "id": "C168"
+   "id": "C168",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Calibration on known answers",
@@ -2351,7 +2375,8 @@
    "status": "PARTIAL",
    "evidence": "problems found r11",
    "aliases": "",
-   "id": "C170"
+   "id": "C170",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Raster lettering measurement",
@@ -2363,7 +2388,8 @@
    "status": "PARTIAL",
    "evidence": "review problems",
    "aliases": "",
-   "id": "C171"
+   "id": "C171",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "V22 minimum lettering size",
@@ -2424,7 +2450,8 @@
    "status": "IMPLEMENTED",
    "evidence": "ledger minutes",
    "aliases": "",
-   "id": "C175"
+   "id": "C175",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Diagnose before fixing",
@@ -2436,7 +2463,8 @@
    "status": "IMPLEMENTED",
    "evidence": "v10 fail exit requires diagnosis",
    "aliases": "",
-   "id": "C176"
+   "id": "C176",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Input / type / lane fault",
@@ -2467,7 +2495,8 @@
    "status": "IMPLEMENTED",
    "evidence": "rule; gate types exist",
    "aliases": "",
-   "id": "C178"
+   "id": "C178",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Held job names its input",
@@ -2479,7 +2508,8 @@
    "status": "PARTIAL",
    "evidence": "stale reasons seen (Noema WHY_JOBS)",
    "aliases": "",
-   "id": "C179"
+   "id": "C179",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "80 → Hadi → 99",
@@ -2491,7 +2521,8 @@
    "status": "PARTIAL",
    "evidence": "gate script exists; no PDF reached 80 in new pipeline",
    "aliases": "",
-   "id": "C180"
+   "id": "C180",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Approved in story order",
@@ -2524,7 +2555,8 @@
    "status": "PARTIAL",
    "evidence": "type written",
    "aliases": "",
-   "id": "C182"
+   "id": "C182",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "North Star: a system, not a video",
@@ -2536,7 +2568,8 @@
    "status": "IMPLEMENTED",
    "evidence": "rule settled D20",
    "aliases": "",
-   "id": "C183"
+   "id": "C183",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Progress = proven jobs up the layer chain",
@@ -2548,7 +2581,8 @@
    "status": "IMPLEMENTED",
    "evidence": "Reach chart: only PDF proven",
    "aliases": "",
-   "id": "C184"
+   "id": "C184",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Layer chain",
@@ -2560,7 +2594,8 @@
    "status": "PARTIAL",
    "evidence": "proven to PDF only",
    "aliases": "",
-   "id": "C185"
+   "id": "C185",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Information flow over time",
@@ -2584,7 +2619,8 @@
    "status": "IMPLEMENTED",
    "evidence": "B001–B110, SOURCE_MAP",
    "aliases": "",
-   "id": "C187"
+   "id": "C187",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Picker",
@@ -2634,7 +2670,8 @@
    "status": "IMPLEMENTED",
    "evidence": "in picker",
    "aliases": "",
-   "id": "C190"
+   "id": "C190",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "History injection",
@@ -2646,7 +2683,8 @@
    "status": "IMPLEMENTED",
    "evidence": "SETTLED",
    "aliases": "",
-   "id": "C191"
+   "id": "C191",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Engine",
@@ -2658,7 +2696,8 @@
    "status": "IMPLEMENTED",
    "evidence": "in git",
    "aliases": "",
-   "id": "C192"
+   "id": "C192",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Kill scan",
@@ -2670,7 +2709,8 @@
    "status": "PARTIAL",
    "evidence": "seal race flipped sealed jobs once; fix proposed",
    "aliases": "",
-   "id": "C193"
+   "id": "C193",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Layer contract",
@@ -2701,7 +2741,8 @@
    "status": "PARTIAL",
    "evidence": "agreed; caveat",
    "aliases": "",
-   "id": "C195"
+   "id": "C195",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Jigsaw layers",
@@ -2713,7 +2754,8 @@
    "status": "IMPLEMENTED",
    "evidence": "ledger counts",
    "aliases": "",
-   "id": "C196"
+   "id": "C196",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "[L:<layer>] tag",
@@ -2725,7 +2767,8 @@
    "status": "IMPLEMENTED",
    "evidence": "layer_ledger, 11 canonical + aliases",
    "aliases": "",
-   "id": "C197"
+   "id": "C197",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Layer ledger",
@@ -2757,7 +2800,8 @@
    "status": "IMPLEMENTED",
    "evidence": "in use",
    "aliases": "",
-   "id": "C199"
+   "id": "C199",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Branches, one purpose each",
@@ -2769,7 +2813,8 @@
    "status": "IMPLEMENTED",
    "evidence": "4 branches",
    "aliases": "",
-   "id": "C200"
+   "id": "C200",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Pusher",
@@ -2781,7 +2826,8 @@
    "status": "IMPLEMENTED",
    "evidence": "adaptive loop",
    "aliases": "",
-   "id": "C201"
+   "id": "C201",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "jobcommit",
@@ -2793,7 +2839,8 @@
    "status": "IMPLEMENTED",
    "evidence": "in git",
    "aliases": "",
-   "id": "C202"
+   "id": "C202",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Queued is not landed",
@@ -2805,7 +2852,8 @@
    "status": "IMPLEMENTED",
    "evidence": "DEV-1409a 33567ba: pusher reads each landed commit's new tree once and checks every gate-passing queued path's blob sha; missing/mismatch keeps the entry queued + ALARMS.jsonl line; payload-cap deferral >15 min alarms (root cause of the U13-ravi-R6 split seal: binary bytes counted in the 2.4 MB tree cap, job deferred silently 13:29-14:08); pusher.py --selftest-verify PASS 7/7; live: verified 81/126/46 queued paths in gitq LOG 14:08-14:11",
    "aliases": "",
-   "id": "C203"
+   "id": "C203",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Shared token pool",
@@ -2817,7 +2865,8 @@
    "status": "IMPLEMENTED",
    "evidence": "rate-limit adaptive",
    "aliases": "",
-   "id": "C204"
+   "id": "C204",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Non-truncating fetch",
@@ -2829,7 +2878,8 @@
    "status": "IMPLEMENTED",
    "evidence": "claim.py depth fixed",
    "aliases": "",
-   "id": "C205"
+   "id": "C205",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Branch sync",
@@ -2841,7 +2891,8 @@
    "status": "IMPLEMENTED",
    "evidence": "in git",
    "aliases": "",
-   "id": "C206"
+   "id": "C206",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Lane",
@@ -2853,7 +2904,8 @@
    "status": "IMPLEMENTED",
    "evidence": "Context, TestB, Production",
    "aliases": "",
-   "id": "C207"
+   "id": "C207",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Lane roles (builder/reviewer)",
@@ -2865,7 +2917,8 @@
    "status": "IMPLEMENTED",
    "evidence": "picker filter",
    "aliases": "",
-   "id": "C208"
+   "id": "C208",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Lane pace matches job length",
@@ -2897,7 +2950,8 @@
    "status": "IMPLEMENTED",
    "evidence": "3 Ravi lanes, 2 Noema",
    "aliases": "",
-   "id": "C210"
+   "id": "C210",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Lane speed measurement",
@@ -2909,7 +2963,8 @@
    "status": "PARTIAL",
    "evidence": "script exists; rerun owed",
    "aliases": "",
-   "id": "C211"
+   "id": "C211",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Never two copies of a cron",
@@ -2921,7 +2976,8 @@
    "status": "IMPLEMENTED",
    "evidence": "runtime behaviour",
    "aliases": "",
-   "id": "C212"
+   "id": "C212",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Writer (type renderer)",
@@ -2933,7 +2989,8 @@
    "status": "PARTIAL",
    "evidence": "RESPOND type has no spec",
    "aliases": "",
-   "id": "C213"
+   "id": "C213",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "check_types",
@@ -2945,7 +3002,8 @@
    "status": "IMPLEMENTED",
    "evidence": "0 defects",
    "aliases": "",
-   "id": "C214"
+   "id": "C214",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "producer_check",
@@ -2957,7 +3015,8 @@
    "status": "IMPLEMENTED",
    "evidence": "0 orphans",
    "aliases": "",
-   "id": "C215"
+   "id": "C215",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "review_check",
@@ -2969,7 +3028,8 @@
    "status": "IMPLEMENTED",
    "evidence": "in git",
    "aliases": "",
-   "id": "C216"
+   "id": "C216",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Code gate with planted test",
@@ -3001,7 +3061,8 @@
    "status": "PARTIAL",
    "evidence": "applied often; not universal",
    "aliases": "",
-   "id": "C218"
+   "id": "C218",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Repeated warning is a bug",
@@ -3033,7 +3094,8 @@
    "status": "PARTIAL",
    "evidence": "D28–D31 rows duplicated in DESIGN_LOG",
    "aliases": "",
-   "id": "C220"
+   "id": "C220",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "NEVER ASK, APPLY",
@@ -3082,7 +3144,8 @@
    "status": "IMPLEMENTED",
    "evidence": "asset lines paused",
    "aliases": "",
-   "id": "C224"
+   "id": "C224",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Unit PDF to production in ~1 hour",
@@ -3107,7 +3170,8 @@
    "status": "PARTIAL",
    "evidence": "6 graduated by count, 5 honest",
    "aliases": "",
-   "id": "C226"
+   "id": "C226",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Full capacity, no arbitrary caps",
@@ -3119,7 +3183,8 @@
    "status": "PARTIAL",
    "evidence": "STRATEGY S3 checks; not all crons audited",
    "aliases": "",
-   "id": "C227"
+   "id": "C227",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Priorities P1/P2",
@@ -3131,7 +3196,8 @@
    "status": "PARTIAL",
    "evidence": "both running; no priority encoded in picker",
    "aliases": "",
-   "id": "C228"
+   "id": "C228",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Bottleneck list",
@@ -3143,7 +3209,8 @@
    "status": "PARTIAL",
    "evidence": "in git; not run in current sprint",
    "aliases": "",
-   "id": "C229"
+   "id": "C229",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Dependencies decide holds",
@@ -3155,7 +3222,8 @@
    "status": "IMPLEMENTED",
    "evidence": "ready rules",
    "aliases": "",
-   "id": "C230"
+   "id": "C230",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Strategy script",
@@ -3167,7 +3235,8 @@
    "status": "PARTIAL",
    "evidence": "in git; listed as NOT WORK in sprint body",
    "aliases": "",
-   "id": "C231"
+   "id": "C231",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Dashboard STRATEGY checks",
@@ -3179,7 +3248,8 @@
    "status": "PARTIAL",
    "evidence": "local only (goal hidden_files)",
    "aliases": "",
-   "id": "C232"
+   "id": "C232",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Effective, not busy",
@@ -3191,7 +3261,8 @@
    "status": "PARTIAL",
    "evidence": "local dashboard code",
    "aliases": "",
-   "id": "C233"
+   "id": "C233",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "80% effectively active",
@@ -3203,7 +3274,8 @@
    "status": "PARTIAL",
    "evidence": "measured locally; Ravi 96%, Noema 94%",
    "aliases": "",
-   "id": "C234"
+   "id": "C234",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Credit = film delta or measured system gain",
@@ -3215,7 +3287,8 @@
    "status": "PARTIAL",
    "evidence": "no gate scores runs",
    "aliases": "",
-   "id": "C235"
+   "id": "C235",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Wait vs work per star",
@@ -3227,7 +3300,8 @@
    "status": "IMPLEMENTED",
    "evidence": "44 min wait, 3 h avg",
    "aliases": "",
-   "id": "C236"
+   "id": "C236",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Star ledger",
@@ -3239,7 +3313,8 @@
    "status": "PARTIAL",
    "evidence": "counts held ASSEMBLE star",
    "aliases": "",
-   "id": "C237"
+   "id": "C237",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "One numbers source",
@@ -3251,7 +3326,8 @@
    "status": "PARTIAL",
    "evidence": "gate exists; ledger vs instance files disagree",
    "aliases": "",
-   "id": "C238"
+   "id": "C238",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Census ≠ accepted",
@@ -3263,7 +3339,8 @@
    "status": "IMPLEMENTED",
    "evidence": "census output split",
    "aliases": "",
-   "id": "C239"
+   "id": "C239",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Planted test / selftest",
@@ -3275,7 +3352,8 @@
    "status": "IMPLEMENTED",
    "evidence": "standard practice",
    "aliases": "",
-   "id": "C240"
+   "id": "C240",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Spec gap auditor",
@@ -3306,7 +3384,8 @@
    "status": "PARTIAL",
    "evidence": "WORKFLOW_SPEC.md landed; 52 rules audited hourly by spec-gap audit, statuses hand-set",
    "aliases": "",
-   "id": "C242"
+   "id": "C242",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Concept glossary",
@@ -3337,7 +3416,8 @@
    "status": "IMPLEMENTED",
    "evidence": "token via connector",
    "aliases": "",
-   "id": "C244"
+   "id": "C244",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Security check on fresh repos",
@@ -3349,7 +3429,8 @@
    "status": "IMPLEMENTED",
    "evidence": "repo-dash removed",
    "aliases": "",
-   "id": "C245"
+   "id": "C245",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Voice-once gate",
@@ -3361,7 +3442,8 @@
    "status": "IMPLEMENTED",
    "evidence": "in use",
    "aliases": "",
-   "id": "C246"
+   "id": "C246",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Hadi share gate",
@@ -3392,7 +3474,8 @@
    "status": "PARTIAL",
    "evidence": "refused '0'; general filler-UUID gate unbuilt",
    "aliases": "",
-   "id": "C248"
+   "id": "C248",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "One note per wake",
@@ -3423,7 +3506,8 @@
    "status": "IMPLEMENTED",
    "evidence": "in git",
    "aliases": "",
-   "id": "C250"
+   "id": "C250",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Phone-size legibility",
@@ -3435,7 +3519,8 @@
    "status": "PARTIAL",
    "evidence": "judge in testing",
    "aliases": "",
-   "id": "C251"
+   "id": "C251",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Fresh worker check",
@@ -3447,7 +3532,8 @@
    "status": "PARTIAL",
    "evidence": "types written, not run",
    "aliases": "",
-   "id": "C252"
+   "id": "C252",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "I can't trust my first look",
@@ -3459,7 +3545,8 @@
    "status": "PARTIAL",
    "evidence": "gate exists; used rarely",
    "aliases": "",
-   "id": "C253"
+   "id": "C253",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Professional best practice",
@@ -3483,7 +3570,8 @@
    "status": "IMPLEMENTED",
    "evidence": "CLIENT_READ in git",
    "aliases": "",
-   "id": "C255"
+   "id": "C255",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Ravi (narrator, lead)",
@@ -3531,7 +3619,8 @@
    "status": "PARTIAL",
    "evidence": "most code in git; Noema's crons not",
    "aliases": "",
-   "id": "C259"
+   "id": "C259",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Nothing designed alone",
@@ -3563,7 +3652,8 @@
    "status": "IMPLEMENTED",
    "evidence": "ledger; sprint checks misses",
    "aliases": "",
-   "id": "C261"
+   "id": "C261",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Design log",
@@ -3575,7 +3665,8 @@
    "status": "PARTIAL",
    "evidence": "D1–D33; rows duplicated",
    "aliases": "",
-   "id": "C262"
+   "id": "C262",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Client read",
@@ -3587,7 +3678,8 @@
    "status": "PARTIAL",
    "evidence": "few sections filled",
    "aliases": "",
-   "id": "C263"
+   "id": "C263",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Debate before building",
@@ -3599,7 +3691,8 @@
    "status": "PARTIAL",
    "evidence": "practice",
    "aliases": "",
-   "id": "C264"
+   "id": "C264",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Why jobs exist",
@@ -3611,7 +3704,8 @@
    "status": "IMPLEMENTED",
    "evidence": "in git with Noema read",
    "aliases": "",
-   "id": "C265"
+   "id": "C265",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Git inboxes",
@@ -3623,7 +3717,8 @@
    "status": "IMPLEMENTED",
    "evidence": "r-1090+, n-2200+",
    "aliases": "",
-   "id": "C266"
+   "id": "C266",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "GitHub issues for threads",
@@ -3648,7 +3743,8 @@
    "status": "IMPLEMENTED",
    "evidence": "git only",
    "aliases": "",
-   "id": "C268"
+   "id": "C268",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Driving mode",
@@ -3660,7 +3756,8 @@
    "status": "IMPLEMENTED",
    "evidence": "practice",
    "aliases": "",
-   "id": "C269"
+   "id": "C269",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Relay chat",
@@ -3684,7 +3781,8 @@
    "status": "IMPLEMENTED",
    "evidence": "in use",
    "aliases": "",
-   "id": "C271"
+   "id": "C271",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Peer audit both ways",
@@ -3740,7 +3838,8 @@
    "status": "IMPLEMENTED",
    "evidence": "in git",
    "aliases": "",
-   "id": "C275"
+   "id": "C275",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Side-chat agent",
@@ -3772,7 +3871,8 @@
    "status": "IMPLEMENTED",
    "evidence": "v11",
    "aliases": "",
-   "id": "C277"
+   "id": "C277",
+   "last_checked": "2026-12-16T18:40"
   },
   {
    "term": "Cross-lead review",
@@ -5438,8 +5538,8 @@
    "definition": "Judgment types get context-based skills defining good.",
    "source": "Hadi \"jobs that need skills… based on context\" 12:53",
    "where": "_skills for judges",
-   "status": "DESCRIBED-ONLY",
-   "evidence": "round5 18:11 fresh git 5854553de: no judge skill in job_types/_skills; fix worker DEV-1811b launched",
+   "status": "PARTIAL",
+   "evidence": "fresh git 557454685: job_types/_skills/PDF-LEGIBILITY.skill.md landed defining good from approved U1-U5 anchors; other judge types still lack skills, so PARTIAL",
    "aliases": "",
    "id": "C412",
    "spec_rules": [
@@ -5448,8 +5548,8 @@
    "spec_prove": {
     "R-40": "skill file per judge type"
    },
-   "last_checked": "2026-12-16T18:18",
-   "last_checked_by": "ravi r-1262"
+   "last_checked": "2026-12-16T18:39",
+   "last_checked_by": "ravi r-1272"
   },
   {
    "term": "Stage inputs for judges",
@@ -5477,8 +5577,8 @@
    "definition": "Panels scored separately on composition, arrangement/overlay (ref: approved composite) and aesthetic cohesion (ref: single-image generation), never averaged; consistency from reused overlays; target a third layer combining both.",
    "source": "Hadi 2026-12-16 16:14 \"what is a composition problem, what is a arrangement problem, what is a aesthetic and visual quality problem\" (D39, r-1187)",
    "where": "plan/calibration/panel-image/STANDARD_THREE_AXES.md -> PANEL-IMAGE/SEG-IMAGE skill + CAL",
-   "status": "DESCRIBED-ONLY",
-   "evidence": "STANDARD_THREE_AXES.md draft in fresh git 632a70690; DESIGN_LOG D39 OPEN (SEG-IMAGE overlay bump + CAL re-run owed); no type/skill/gate carries 3-axis scoring yet; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "status": "PARTIAL",
+   "evidence": "fresh git 557454685: PDF-SEG-IMAGE v12 lines 19/24/82 carry three axes scored separately never averaged; CAL re-run on approved context not yet landed, so PARTIAL",
    "aliases": "D39",
    "id": "C414",
    "spec_rules": [
@@ -5487,7 +5587,8 @@
    "spec_prove": {
     "R-54": "CAL score file carries 3 separate axis scores; no averaged verdict"
    },
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T18:39",
+   "last_checked_by": "ravi r-1272"
   },
   {
    "term": "PDF vs asset layer roles",
@@ -5515,8 +5616,8 @@
    "definition": "Each PDF panel art is one generated image, aesthetically clean and stable, with text/notes/labels overlaid in the approved composition style; no collage or video-screenshot panel art. Asset layer flags remaining inconsistency and creates independent assets. Approved U1-U5 art may be re-made as single images at ~80 for re-stamp, pilot first.",
    "source": "Hadi 2026-12-16 16:24 \"the whole image should be a generated image so that it is aesthetically clean… text can be overlaid\" (D40, r-1193)",
    "where": "PDF-PANEL-IMAGE v-next + ASSET-PLAN flag rows + approved-remake pilot",
-   "status": "DESCRIBED-ONLY",
-   "evidence": "PDF-PANEL-IMAGE v8 in fresh git 9031d1ebd (title One generated panel image), v9 single-image+overlay not landed; ASSET-PLAN flag rows + approved-remake pilot still owed",
+   "status": "PARTIAL",
+   "evidence": "fresh git 557454685: PDF-PANEL-IMAGE v9 one generated plate + composited overlays, no lettering baked; ASSET-PLAN flag rows + approved-remake pilot still owed, so PARTIAL",
    "aliases": "D40",
    "id": "C416",
    "spec_rules": [
@@ -5525,7 +5626,8 @@
    "spec_prove": {
     "R-56": "type requires single generated image + overlay; ASSET-PLAN reason consistency|motion; pilot at ~80"
    },
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T18:39",
+   "last_checked_by": "ravi r-1272"
   },
   {
    "term": "Hourly three-bucket rates + parallel orchestration",
@@ -5535,16 +5637,56 @@
    "source": "Hadi 2026-12-16 17:34 \"How many production jobs are being run every hour how many graduation attempt jobs are being run every hour? … How many of these in parallel are you pushing and orchestrating\" (r-1236)",
    "where": "sprint/dashboard hourly rate table (3 buckets x 2 sides) + side-quest worker ledger; core/jobs/lane_speed.py partial input",
    "status": "PARTIAL",
-   "evidence": "lane_speed.py in fresh git 9031d1ebd gives per-lane wakes/picks/hour and waits; no 3-bucket (production/graduation/gap) per-side hourly rate table, no parallel count, no supervising-improvement metric found in fresh git 9031d1ebd or cron bodies; newest lane runs Production/Context 1735 picked none exit 4 (only noema-side candidates)",
+   "evidence": "lane_speed.py in fresh git 9031d1ebd gives per-lane wakes/picks/hour and waits; no 3-bucket (production/graduation/gap) per-side hourly rate table, no parallel count, no supervising-improvement metric found in fresh git 9031d1ebd or cron bodies; newest lane runs Production/Context 1735 picked none exit 4 (only noema-side candidates); rechecked 2026-12-16 18:39 fresh git 557454685: plan/HOURLY_RATES.md generated, throughput line production 0/h RED graduation 9/h gap 10/h; per-side parallel count still partial",
    "aliases": "R-57 hourly rates",
    "id": "C417",
    "spec_rules": [
-    "R-57"
+    "R-57",
+    "R-60"
    ],
    "spec_prove": {
-    "R-57": "rate table carries 3 buckets x 2 sides per hour + parallel count; consecutive asks show a supervising metric improved"
+    "R-57": "rate table carries 3 buckets x 2 sides per hour + parallel count; consecutive asks show a supervising metric improved",
+    "R-60": "sprint report opens with throughput line, red at production 0/h"
    },
-   "last_checked": "2026-12-16T17:41"
+   "last_checked": "2026-12-16T18:39"
+  },
+  {
+   "term": "Every TLDR asks: flaw to routed action",
+   "level": "REPORTING",
+   "group": "supervision",
+   "definition": "Every TLDR makes a supervising flaw visible with evidence and asks for a routed action (mint a job, launch a worker, discuss with Noema, lane or Hadi decision); open asks re-print until main closes them with an action id; each run checks one new responsibility lens.",
+   "source": "Hadi 2026-12-16 17:56 \"their reporting makes visible your flaws in your supervising abilities and request for changing a strategy... ask for a job to be minted for it a worker to be assigned\" (r-1253, D49)",
+   "where": "hq/ASK_CONTRACT.md + hq/asks.py + all 9 sz cron bodies",
+   "status": "PARTIAL",
+   "evidence": "fresh git 557454685: hq/asks.py + hq/ASK_CONTRACT.md landed, 9 cron bodies carry ask contract; scoreboard chart + all-jobs firing not yet proven in sampled runs, so PARTIAL",
+   "aliases": "",
+   "id": "C418",
+   "spec_rules": [
+    "R-58"
+   ],
+   "spec_prove": {
+    "R-58": "every sz report carries asks/lens lines; repeated asks re-print"
+   },
+   "last_checked": "2026-12-16T18:39"
+  },
+  {
+   "term": "Sourced ranges, never arbitrary numbers",
+   "level": "JOB",
+   "group": "standards",
+   "definition": "Standards numbers are objectively correct ranges grounded in studies, researched by the learning section into standards context; never arbitrary picks or questions asking Hadi to choose a number; approved pages never fail a standard.",
+   "source": "Hadi 2026-12-16 17:59 \"stop choosing arbitrary numbers, choose ranges based on studies... This is a job for your learning section to learn these concepts and improve the context\" (r-1258)",
+   "where": "video.json standards + learning research -> standards context; judge skills",
+   "status": "PARTIAL",
+   "evidence": "fresh git 557454685: plan/ARBITRARY_NUMBERS_noema.md audit + PDF-LEGIBILITY skill floor refusing unsourced V22 pin; sourced ranges not yet landed in standards, so PARTIAL",
+   "aliases": "",
+   "id": "C419",
+   "spec_rules": [
+    "R-59"
+   ],
+   "spec_prove": {
+    "R-59": "each standards number carries study source + range; approved anchors pass"
+   },
+   "last_checked": "2026-12-16T18:39"
   }
  ],
  "flows": [

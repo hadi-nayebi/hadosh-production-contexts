@@ -89,7 +89,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U5T-noema-R4
 type_version: 5
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'ASSET-ADOPT v5 test round R4 (noema): adopt Hadi-approved unit-05 PDF plans/context/units/unit-05-APPROVED-v7.pdf into per-side test registry plans/context/assets/registry-test-noema.json as
   ADOPT-U5-APPROVED-PDF; evidence plans/context/units/unit-05/APPROVED.md names asset_path verbatim; same input both sides, mirror of ASSET-ADOPT-U5T-ravi-R4 (r-1260); test entries never merge into canonical
@@ -152,8 +152,18 @@ history:
 - 2026-12-16T23:33:28+00:00 CLAIMABLE->CLAIMED by Execute-1831
 - 2026-12-16T23:34:22+00:00 CLAIMED->RUNNING
 - 2026-12-16T23:34:22+00:00 RUNNING->SUBMITTED output plans/context/assets/registry-test-noema.json
+- 2026-12-16T23:42:13+00:00 SUBMITTED->IN_REVIEW by ravi-tldr1839
+- 2026-12-16T23:42:13+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T23:43:28+00:00'
 seal_output: plans/context/assets/registry-test-noema.json
+reviewed_at: '2026-12-16T23:42:13+00:00'
+review_wait_minutes: 7.8
+review:
+  by: ravi-tldr1839
+  verdict: 'yes'
+  evidence: entry ADOPT-U5-APPROVED-PDF once in registry-test-noema; asset_sha256=pdf_sha cb3f9141 recomputed; evidence_sha ded62534 recomputed and names asset verbatim; measured pages37 bytes20849056 recomputed
+    pdfinfo+size; exact key set; canonical untouched
+  at: '2026-12-16T23:42:13+00:00'
 ---
 
 # ASSET-ADOPT — Adopt a pre-existing live asset into the registry

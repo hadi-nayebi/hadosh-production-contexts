@@ -221,11 +221,23 @@ def _swap_fill(fm, new_iid, new_side):
         if isinstance(v, str):
             return (v.replace(old_iid, new_iid)
                      .replace(f"inbox_{old_side}", f"inbox_{new_side}")
+                     .replace(f"registry-test-{old_side}.json", f"registry-test-{new_side}.json")
+                     .replace(f"({old_side})", f"({new_side})")
                      .replace(f"{old_side} side", f"{new_side} side"))
         if isinstance(v, list): return [swap(x) for x in v]
         if isinstance(v, dict): return {k: swap(x) for k, x in v.items()}
         return v
     fill = swap(fill)
+    # A-6: a swapped per-side registry path needs its own blob pin, not the
+    # other side's — recompute source sha for any registry-test-<new> source.
+    for s in fill.get("source") or []:
+        if isinstance(s, dict) and f"registry-test-{new_side}.json" in str(s.get("path") or "") and s.get("sha"):
+            for cand in (s["path"], os.path.join(HERE, "..", "..", "..", s["path"]),
+                         os.path.join(HERE, "..", "..", s["path"].removeprefix("plans/"))):
+                try: data = open(cand, "rb").read()
+                except OSError: continue
+                import hashlib as _hl
+                s["sha"] = _hl.sha1(b"blob %d\0" % len(data) + data).hexdigest(); break
     fill.update(instance_id=new_iid, side=new_side, run_kind="test")
     if fill.get("lead_inbox"): fill["lead_inbox"] = f"inbox_{new_side}"
     return fill
@@ -768,6 +780,20 @@ def selftest():
         and round_of("PDF-LEGIBILITY-U14-noema-R3C") == ("noema", 3); ok += 1  # 66 similar suffixes (-V11, variant letter) still parse + swap
     assert all(round_of(i) is None for i in ("T-ravi-R1-", "T-ravi-R1-r", "T-ravi-R1-1",
                                              "T-ravi-R1-R-", "T-ravi-R1XYZ", "T-ravi-R-1")); ok += 1  # 67 junk suffixes never match (no guessed round)
+    _adopt = MF("ASSET-ADOPT-U5T-ravi-R4", "CLAIMED",
+                objective="ASSET-ADOPT round R4 (ravi): adopt into plans/context/assets/registry-test-ravi.json",
+                source=[{"path": "plans/context/assets/registry-test-ravi.json", "sha": "0" * 40}],
+                target_files=["plans/context/assets/registry-test-ravi.json",
+                              "plans/job_instances/ASSET-ADOPT-U5T-ravi-R4.md",
+                              "plans/hq/inbox_ravi/ASSET-ADOPT-U5T-ravi-R4-submit.md"],
+                registry_file="plans/context/assets/registry-test-ravi.json", lead_inbox="inbox_ravi",
+                instance_fill=["objective", "source", "target_files", "registry_file", "lead_inbox"])
+    _af = _swap_fill(_adopt, "ASSET-ADOPT-U5T-noema-R4", "noema")
+    assert _af["registry_file"] == "plans/context/assets/registry-test-noema.json" \
+        and "registry-test-noema.json" in _af["objective"] and "(noema)" in _af["objective"] \
+        and _af["target_files"][0] == "plans/context/assets/registry-test-noema.json" \
+        and _af["source"][0]["path"] == "plans/context/assets/registry-test-noema.json" \
+        and _af["source"][0]["sha"] != "0" * 40, _af; ok += 1  # 67b A-6 copy-mint rewrites per-side registry + repins its blob sha
     # 68-74 D32/C164 inj_style: space by unit, opt-in types only, pin mismatch STOPs, unknown unit STOPs
     _sr = os.path.join(d, "style_root"); os.makedirs(os.path.join(_sr, "plan", "style_library"))
     open(os.path.join(_sr, "plan", "style_library", "STYLE_PAIRS.md"), "w").write("SHARED x DIFFERENT y BAD z\n")

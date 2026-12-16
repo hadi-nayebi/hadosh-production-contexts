@@ -97,8 +97,8 @@ deliverables:
     && ( test approved_panel = approved_panel || python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-u4p2-P2-ravi-R1/P2.provenance.txt prompt_sha plans/context/units/panel-refs/u4p2-P2-ref.png
     )
 - kind: hq_note
-  path: PDF-PANEL-IMAGE-u4p2-P2-ravi-R1.files/submit.md
-  check: python3 plans/core/jobs/container_checks.py note PDF-PANEL-IMAGE-u4p2-P2-ravi-R1.files/submit.md --instance PDF-PANEL-IMAGE-u4p2-P2-ravi-R1 --keys result
+  path: plans/job_instances/PDF-PANEL-IMAGE-u4p2-P2-ravi-R1.files/submit.md
+  check: python3 plans/core/jobs/container_checks.py note plans/job_instances/PDF-PANEL-IMAGE-u4p2-P2-ravi-R1.files/submit.md --instance PDF-PANEL-IMAGE-u4p2-P2-ravi-R1 --keys result
 hadi_verdict: false
 git_schema: {}
 written_by: Noema
@@ -106,8 +106,9 @@ drafted_by: Ravi (D41/D42 v-next draft, Noema's view owed)
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-u4p2-P2-ravi-R1
 type_version: 9
-lifecycle: CLAIMED
-held_on: ''
+lifecycle: BLOCKED
+held_on: 'step5 seal refused: hq_note deliverable path PDF-PANEL-IMAGE-u4p2-P2-ravi-R1.files/submit.md lacks plans/job_instances prefix (type fm, repeat of P1 Context-1828); plate/image/mask/provenance/submit
+  all landed at target_files paths, 5/5 deliverable checks exit 0 (comp 0.735, seam 0.378, inset 0.486, halo 0.0303), seal is the only refusal'
 objective: 'PANEL-IMAGE v9 test round R1 (ravi side, same input both sides): remake approved panel P2 of Unit 4 page 2 (2x2, tray/boats/grid), Hadi-stamped D40 pilot page (D42 anchor 1). ref_kind approved_panel,
   style_category WORKSHOP (V41 map in fill). One generated plate image, composition from composition_ref, balloons/cards/labels overlaid from approved pixels, no look score (D41). composition_ref_sha in
   this fill is the git blob pin; in the provenance record composition_ref_sha/plate_sha/image_sha must be full sha256sum (64-hex) per record-sha-full. draft_file/prompt_file/brief_file are unused for approved_panel
@@ -147,7 +148,7 @@ deadline: ''
 claimed_by: TestB-1831
 claimed_at: '2026-12-16T23:34:15+00:00'
 maker_run: ''
-held_since: ''
+held_since: '2026-12-16T23:41:24+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -191,11 +192,13 @@ style_category:
   unit-12: COMPUTER SPACE
   unit-13: COMPUTER SPACE
   unit-14: WORKSHOP
-input_sha: 927a1e6527c8b8da01a31665a7d6a202acce7209
+input_sha: 3bf5be413936bf9b1efb514655892ee1cc942605
 history:
 - 2026-12-16T23:31:18+00:00 PLANNED->PENDING minted
 - 2026-12-16T23:34:11+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T23:34:15+00:00 CLAIMABLE->CLAIMED by TestB-1831
+- '2026-12-16T23:41:24+00:00 CLAIMED->BLOCKED step5 seal refused: hq_note deliverable path PDF-PANEL-IMAGE-u4p2-P2-ravi-R1.files/submit.md lacks plans/job_instances prefix (type fm, repeat of P1 Context-1828);
+  plate/image/mask/provenance/submit all landed at target_files paths, 5/5 deliverable checks exit 0 (comp 0.735, seam 0.378, inset 0.486, halo 0.0303), seal is the only refusal'
 kill_at: '2026-12-16T23:54:15+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777

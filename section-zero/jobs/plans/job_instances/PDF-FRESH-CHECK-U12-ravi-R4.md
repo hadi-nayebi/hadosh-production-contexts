@@ -135,7 +135,7 @@ lead_inbox: inbox_ravi
 side: ravi
 run_kind: test
 priority: 2
-input_sha: b630ab34aa7801b9d6745dbdc141df0366b563e7
+input_sha: 8e4172e65e101169d7365445659494c84339a41f
 history:
 - 2026-12-16T23:21:05+00:00 PLANNED->PENDING minted
 - 2026-12-16T23:21:06+00:00 PENDING->CLAIMABLE inputs ready

@@ -1,0 +1,10 @@
+prompt: image-to-image from composition_ref, same composition/camera/objects restated (empty cream tray teal rim, brown book left, speedboat upper left, teal grid plane, houseboat centre-right below grid, vertical rod dashed lines), all lettering removed, calm text zones top-right and under houseboat, one shared warm light, contact shadows, no text, one scene no split/inset/people
+model: Muse media.image_gen (image model, no model name exposed to worker)
+seed_or_id: a57e21c0-f763-4d4a-9824-55398adf3ec6
+plan_row: PDF-PANEL-IMAGE-u4p2-P4-ravi-R1 P4
+cite: plans/context/units/panel-refs/u4p2-P4-ref.png (approved U4 p2 P4 crop, D40/D42 pilot page)
+ref_kind: approved_panel
+composition_ref: plans/context/units/panel-refs/u4p2-P4-ref.png
+composition_ref_sha: 6399ac5dcb85a5304c194fb9fcaaa5ff06942f2769251aa16b7829e640ac11e8
+plate_sha: 8c4c2a5f748500eae577d5a4624b92adbfa0b71423c5a3358230c01d13a22c89
+image_sha: ed87222dd0c2e464c61d17fdcfc3f5b7ea562e25b3da02a06c56c35357d2de64

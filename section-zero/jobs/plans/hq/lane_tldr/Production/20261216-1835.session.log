@@ -1,0 +1,12 @@
+session_id: prod-worker-20261216-1835-c3
+18:36:30 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short FETCH_HEAD
+18:36:32 step 1 EXIT 0 1bca631c3
+18:36:32 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1835 --side ravi --run-kind production --claim
+18:37:30 step 2 EXIT 4 NONE claimable. Every candidate was skipped (see SKIPPED). Review instead (non-maker): ['ASSET-ADOPT-U5T-ravi-R4', 'ASSET-PLAN-U1-noema-R16-R']
+18:37:30 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+18:37:30 step 3 EXIT 0 seen
+18:37:30 step 4 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+18:37:30 step 4 EXIT 0 🔴 REPEATED A-5 LANE · graduate a testing type to feed production: complete in-flight ASSET-ADOPT/PDF-FRESH-CHECK/PDF-LEGIBILITY pairs (all 0/5 stars, slots 3/3) or name why none ca
+18:37:30 step 5 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+18:37:30 step 5 EXIT 0 production
+18:37:30 DECIDE follow lane_wake result exactly; no hand-pick

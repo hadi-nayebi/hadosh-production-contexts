@@ -73,7 +73,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U8-ravi-R1
 type_version: 9
-lifecycle: BLOCKED
+lifecycle: INVALIDATED
 held_on: 'report check edge: segments expect panel page=segment index (P11-P15 p6) but ASSEMBLE PDF is 5 pages cover+2x2; honest actual pages refuse 12 findings, segment pages p6 outside PDF; owner mint/check/assemble
   page contract'
 objective: 'PDF-FRESH-CHECK round 1 unit-08 at v9: independently score the DONE PDF-ASSEMBLE output plans/job_instances/PDF-ASSEMBLE-U8-ravi-R5/unit-08.pdf (sha256 95c50a7491a2f76b70678c8afcfe533bae3d763417ff742e68eb7479fe1046b3)
@@ -121,7 +121,10 @@ history:
 - 2026-12-16T18:41:16+00:00 CLAIMABLE->CLAIMED by TestB-1340
 - '2026-12-16T18:43:54+00:00 CLAIMED->BLOCKED report check edge: segments expect panel page=segment index (P11-P15 p6) but ASSEMBLE PDF is 5 pages cover+2x2; honest actual pages refuse 12 findings, segment
   pages p6 outside PDF; owner mint/check/assemble page contract'
-kill_at: '2026-12-16T19:01:16+00:00'
+- '2026-12-16T23:48:12+00:00 BLOCKED->INVALIDATED A-7: superseded v9 BLOCKED page-contract copy; same round/input DONE at v11 as PDF-FRESH-CHECK-U8-ravi-R1-V11 (checker v10 page derivation); route closed,
+  no rerun'
+kill_at: '2026-12-17T00:05:34+00:00'
+paused_minutes: 304.3
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

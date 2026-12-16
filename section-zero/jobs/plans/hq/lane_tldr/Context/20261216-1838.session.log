@@ -1,0 +1,28 @@
+session_id: ctx-worker-20261216183848-840327
+18:39:03 step 1 RUN read OPS-LANE-TLDR v11 + previous TLDR 1828 (resp pending, one wake) + 1825 resp
+18:39:03 step 1 EXIT 0 type v11; 1828 unanswered one wake, claim allowed
+18:39:03 step 2 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+18:39:05 step 2 EXIT 0 fetched
+18:39:05 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+18:39:06 step 3 EXIT 0 seen 
+18:39:06 step 4 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+18:39:06 step 4 EXIT 0 2 lines
+18:39:06 step 5 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+18:39:07 step 5 EXIT 0 growth 
+18:39:19 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1838 --side ravi --claim
+18:40:20 step 6 EXIT 0 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-PANEL-IMAGE-u4p2-P1-ravi-R1'] SKIPPED PDF-PANEL-IMAGE-u4p2-P1-noema-R1: side noema != ravi SKIPPED PDF-PANEL
+18:40:52 step 7 RUN read history 6 files + view u4p2-P3-ref.png
+18:41:34 step 7 EXIT 0 history 6 files read; P3 ref: balloon top, [6,2,3] card, speedboat top-left, houseboat centre, teal grid plane, SPEED rod, empty mint tray, book left
+18:41:34 DECIDE plate prompt restates every object/camera, no text/balloon/card/SPEED, one scene no collage split (U8S3P4), no invented figures/telescope (U8S3P5); known v9 fm hq_note path fault (A-17, P1 BLOCKED) will block seal, output still produced, no hand-edit
+18:41:34 step 8 RUN media.image_gen plate from u4p2-P3-ref 1920x1080 no text one scene
+18:42:22 step 8 EXIT 0 plate clean viewed: tray/grid/boats/book in place, no text/balloon/card/collage/figures
+18:42:22 step 9 RUN python3 ~/workspace/scratch/ctx1838_overlay.py
+18:42:32 step 9 EXIT 0 overlay balloon+card+SPEED ink, union mask
+18:43:07 step 10 RUN write provenance+submit, run 5 deliverable checks verbatim
+18:43:20 step 10 EXIT 0 5/5 checks exit 0
+18:43:58 step 11 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-u4p2-P3-ravi-R1 --output plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-R1/P3.png
+18:44:00 step 11 EXIT 0 PDF-PANEL-IMAGE-u4p2-P3-ravi-R1 PANEL-IMAGE v9 test round R1 (ravi side, same input both sides): remake approved panel P3 of Unit 4 page 2 (2x2, tray/boats/grid), Hadi-stamped D40 pilot page (D42 anchor 1). ref_kind approved_panel, style_ca
+18:44:46 step 12 RUN OPS-LANE-TLDR deliverable-1+2 checks on 20261216-1838.md
+18:44:47 step 12 EXIT 0 TLDR checks run (see stdout in worker report)
+18:45:00 step 13 RUN python3 plans/context/jobcommit.py TLDR-1838 Context 1838 PDF-PANEL-IMAGE-u4p2-P3-ravi-R1 SUBMITTED --files instance+plate+P3+mask+provenance+submit+TLDR+session log --author ravi
+18:45:03 step 13 EXIT 0 2026-12-16 18:45:03 QUEUED TLDR-1838 report/done: Context 1838 PDF-PANEL-IMAGE-u4p2-P3-ravi-R1 SUBMITTED comp0.793 halo0.071 (9 files, depth 3) 
