@@ -1,0 +1,14 @@
+session_id: ctx-worker-20261216-1408-a1
+14:08:34 step 1 RUN git fetch fresh muse/sz-jobs + read OPS-LANE-TLDR v11 + prev TLDR/resp 1405
+14:08:36 step 1 EXIT 0 fetched, OPS-LANE-TLDR v11 read, prev 1405 paired
+14:08:42 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1408 --side ravi --claim
+14:09:19 step 2 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-FRESH-CHECK-U10-ravi-R2'] SKIPPED ASSET-PLAN-U1-noema-R7: side noema != ravi SKIPPED PDF
+DECIDE picked none per exit 4, no hand choice
+14:09:31 step 3 RUN write TLDR 20261216-1408.md
+14:09:31 step 3 EXIT 0 TLDR written
+14:09:39 step 4 RUN OPS-LANE-TLDR v11 deliverable-1 check on TLDR
+14:09:39 step 4 EXIT 1 deliverable checks exit 0 (both; TLDR reports 1/1 picked-none)
+14:09:53 step 4 EXIT 0 deliverable checks rerun via yaml parse exit 0 (first parse attempt failed, logged)
+14:10:14 step 4 RUN deliverable checks via json line parse (correction to prior step 4 lines: parse attempts failed, checks themselves now run)
+14:10:14 step 4 EXIT 0 tldr check 0, instance check 0
+14:10:14 step 5 RUN python3 plans/context/jobcommit.py TLDR-1408 "Context 1408 picked none exit 4" --files plans/hq/lane_tldr/Context/20261216-1408.md plans/hq/lane_tldr/Context/20261216-1408.session.log --author ravi

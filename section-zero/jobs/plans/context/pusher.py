@@ -8,6 +8,7 @@ limit is never hit). Nobody else commits to this branch: jobcommit.py only enque
   pusher.py --selftest-adaptive   planted test of the interval rule (no GitHub)
   pusher.py --status      queue depth, budget, last cycle
   pusher.py --selftest-queue-drop   planted MAIN-0342a/b replay: conflict hold, logged drop, CONFLICT_ALERT (no GitHub)
+  pusher.py --selftest-verify   planted LANDED-VERIFY-1410: payload-cap stall replay + post-push tree verify -> ALARMS.jsonl (no GitHub)
   pusher.py --selftest-noema-pull   planted-fixture test of the Noema row pull (no GitHub)
 
 Each cycle:
@@ -539,6 +540,79 @@ REVIEW_REFUSED = []  # row 47437-R: done flips skipped by plan_batch's review-cl
 INBOX_REFUSED = []  # row 60084: inbox files skipped by plan_batch's create-only gate this cycle
 RESURRECTED_REMOVED = []  # DELETE-LANDING-1250: sync-resurrected queued deletions removed again + landed
 DELETES_REFUSED = []  # DELETE-QUEUE: queued deletions skipped this cycle (recreated locally / also queued with content), named in the cycle log
+EXPECT = {}  # LANDED-VERIFY-1410: remote path -> blob sha (None = deleted) every gate-passing queued file must have after the push
+ALARMS = HID + 'ALARMS.jsonl'
+
+# LANDED-VERIFY-1410 (Hadi 13:54 deviation round 1; Ravi r-1096, Noema n-2209). Diagnosis
+# 2026-12-16 14:05: PDF-ASSEMBLE-U13-ravi-R6's pdf/record/panel_map were NOT dropped by the blob
+# or tree step (BINARY-ROUTE blobs them fine). The queue entry TLDR-B1325 (4.1 MB unit-13.pdf) sat
+# in QUEUE.jsonl from 13:29 with no log line: the per-cycle payload cap counted BINARY bytes
+# (which go as separate blob POSTs, never inline in the tree) and file bytes already equal to the
+# branch, and the always-requeued conflict-held entries took the first slot, so every group with a
+# >2.4 MB file went to `later` every cycle, silently (12 jobs stuck, oldest 11:38). Fix: cap only
+# inline text that differs from the last known branch map, binaries on their own budget, oldest
+# job first, and a deferral older than DEFER_ALARM_S writes an alarm. After each landed commit the
+# new tree is read once and every gate-passing queued path must carry its expected blob sha, else
+# its entry stays in the queue and an alarm line is written.
+TREE_TEXT_CAP = 2_400_000       # unchanged source: one create-tree <= ~2.4 MB inline (original cap)
+BLOB_BYTES_CAP = 40_000_000     # binary bytes per cycle (one base64 blob POST each; GitHub blob limit 100 MB)
+DEFER_ALARM_S = 900             # a job deferred by the payload cap for >15 min (5+ cycles) is an alarm, not a wait
+
+
+def write_alarm(kind, detail, path=None):
+    rec = {'at': now_ny().isoformat(), 'kind': kind, **detail}
+    try:
+        with open(path or ALARMS, 'a') as f: f.write(json.dumps(rec) + '\n')
+    except OSError: pass
+    return rec
+
+
+def group_payload(rels, rem_hint):
+    """(inline_text_bytes, binary_bytes) a group would really send: files equal to the last known
+    branch blob send nothing; binaries go as blob POSTs, never inline in the tree."""
+    text = binb = 0
+    for r in rels:
+        p = L + r
+        if not os.path.isfile(p): continue
+        d = open(p, 'rb').read()
+        if rem_hint.get(PRE + r) == blob_sha(d): continue
+        try: d.decode(); text += len(d)
+        except UnicodeDecodeError: binb += len(d)
+    return text, binb
+
+
+def admit_groups(groups_d, rem_hint, now=None):
+    """Pure-ish (reads local files). Oldest job first; the first job is always admitted (progress);
+    others wait if inline text or blob bytes would pass their caps. Returns
+    (groups, later_entries, defer_alarms) where defer_alarms = [(job_id, age_s, text, bin)]."""
+    now = now or time.time()
+    order = sorted(groups_d.items(), key=lambda kv: min((e.get('ts', now) for e in kv[1]['entries']), default=now))
+    groups, later, alarms, tsz, bsz = [], [], [], 0, 0
+    for j, g in order:
+        t, b = group_payload(g['files'], rem_hint)
+        if groups and (tsz + t > TREE_TEXT_CAP or bsz + b > BLOB_BYTES_CAP):
+            later += g['entries']
+            age = now - min((e.get('ts', now) for e in g['entries']), default=now)
+            if age > DEFER_ALARM_S: alarms.append((j, int(age), t, b))
+            continue
+        groups.append((j, g, sorted(g['files']))); tsz += t; bsz += b
+    return groups, later, alarms
+
+
+def verify_landed(tree_map, expected, batch_entries):
+    """Pure. tree_map: remote path -> blob sha read from the NEW tree. expected: path -> sha / None.
+    batch_entries: queue entries this batch tried to land. Returns (bad_paths {rp: (want, got)},
+    done_entries, bad_entries). An entry is bad if any of its files that passed the gates is
+    missing or carries another blob in the new tree."""
+    bad = {}
+    for rp, want in expected.items():
+        got = tree_map.get(rp)
+        if got != want: bad[rp] = (want, got)
+    done, keep = [], []
+    for e in batch_entries:
+        rps = [PRE + r for r in e.get('files', []) + e.get('deletes', [])]
+        (keep if any(rp in bad for rp in rps) else done).append(e)
+    return bad, done, keep
 INBOX_RE = re.compile(r'^hq/inbox_(?:ravi|noema)/[^/]+\.md$')
 SUBMIT_RE = re.compile(r'^([A-Za-z0-9][A-Za-z0-9._-]*)-submit\.md$')
 
@@ -715,6 +789,7 @@ def plan_batch(groups, sweep, rem):
     batch still pushes. Skipped files are named in FUTURE_REFUSED for the log."""
     items, ledger, seen, ta, td, size = {}, [], set(), 0, 0, 0
     FUTURE_REFUSED.clear(); REVIEW_REFUSED.clear(); INBOX_REFUSED.clear(); DELETES_REFUSED.clear(); RESURRECTED_REMOVED.clear()
+    EXPECT.clear()
     todo = list(groups)
     if sweep:
         todo.append((f'SWEEP-{now_ny():%H%M}', {'msgs': [f'sync/done: push {len(sweep)} drifted text files'],
@@ -736,7 +811,8 @@ def plan_batch(groups, sweep, rem):
             if gitq.review_claim_flip_offenders([rel], (job_id,)):
                 REVIEW_REFUSED.append(rel); continue
             data = open(p, 'rb').read(); rp = PRE + rel
-            if rem.get(rp) == blob_sha(data): continue
+            if rem.get(rp) == blob_sha(data):
+                EXPECT.setdefault(rp, rem[rp]); continue   # LANDED-VERIFY-1410: must still be there after
             # PUSHER-STAMP-ISOLATE-0426: gh.future_stamp_gate scans the WHOLE tree
             # payload, so one file carrying a future body stamp (incl. an old
             # row's dateless 'done HH:MM' read as today, swept in as drift)
@@ -791,6 +867,8 @@ def plan_batch(groups, sweep, rem):
             e['lines_removed'] += d; td += d
             items[rp] = None   # deletion sentinel: land() sends sha: null
         if e['files']: ledger.append(e)
+    for rp, v in items.items():   # LANDED-VERIFY-1410: pushed content is what the tree must carry
+        EXPECT[rp] = None if v is None else blob_sha(v if isinstance(v, bytes) else v.encode())
     return items, ledger, (ta, td), size
 
 
@@ -974,13 +1052,21 @@ def cycle(dry=False):
         g['msgs'].append(e.get('msg', '')); g['files'].update(e.get('files', []))
         g['deletes'].update(e.get('deletes', [])); g['entries'].append(e)
         g['author'] = e.get('author', g['author'])
-    # payload cap: one create-tree <= ~2.4 MB; jobs past it wait for the next cycle
-    groups, later, size = [], [], 0
-    for j, g in groups_d.items():
-        sz = sum(os.path.getsize(L + r) for r in g['files'] if os.path.exists(L + r))
-        if groups and size + sz > 2_400_000: later += g['entries']; continue
-        groups.append((j, g, sorted(g['files']))); size += sz
+    # payload cap (LANDED-VERIFY-1410): inline text that differs from the last known branch map
+    # <= ~2.4 MB per create-tree, binaries on their own blob budget, oldest job first; a job deferred
+    # longer than DEFER_ALARM_S is an alarm (it used to wait silently forever behind held entries).
+    rem_hint = BRC.get('rem')
+    if rem_hint is None:
+        try: rem_hint = json.load(open(HID + 'remote_map.json'))
+        except Exception: rem_hint = {}
+    groups, later, defer_alarms = admit_groups(groups_d, rem_hint)
     notes, landed, ledger, sha = [], 0, [], None
+    if defer_alarms:
+        notes.append('ALARM DEFERRED by payload cap > %ds: ' % DEFER_ALARM_S
+                     + ', '.join(f'{j} {a // 60}m (text {t // 1024} KB, bin {b // 1024} KB)' for j, a, t, b in defer_alarms)[:400])
+        if not dry:
+            for j, a, t, b in defer_alarms:
+                write_alarm('deferred', {'job_id': j, 'age_s': a, 'text_bytes': t, 'bin_bytes': b})
     sweep, unowned = [], 0
     held_conf = []
     try:
@@ -1122,21 +1208,53 @@ def cycle(dry=False):
                 ok = code == 200
                 if ok:
                     head, rem = new, rem_new; notes.append(f'landed on moved head {new[:7]} (1 retry)')
+                    for rp in list(EXPECT):   # unchanged-by-us paths: the moved head's blob is the landed state
+                        if rp not in items and rp in rem_new: EXPECT[rp] = rem_new[rp]
                 else:
                     notes.append(f'retry non-FF ({code}) - batch back in queue, next cycle')
+            verified_rem, vbad, vkeep = None, {}, []
             if ok:
-                for rp, txt in items.items():
+                # LANDED-VERIFY-1410: queued != landed. Read the NEW tree once (1 call unless the
+                # recursive listing is truncated) and check every gate-passing queued path.
+                for rp, v in items.items():
+                    EXPECT[rp] = None if v is None else blob_sha(v if isinstance(v, bytes) else v.encode())
+                batch_entries = [e for _, g, _ in groups for e in g.get('entries', [])
+                                 if e.get('key') not in {h.get('key') for h in held_conf}]
+                try:
+                    import branchsync
+                    verified_rem = branchsync.read_tree(api, tsha)
+                    vbad, _vdone, vkeep = verify_landed(verified_rem, EXPECT, batch_entries)
+                except Exception as ex:
+                    vbad = {'<tree unread>': (None, f'{type(ex).__name__}: {str(ex)[:120]}')}
+                    vkeep = batch_entries
+                if vbad:
+                    gitq.put_back(vkeep)
+                    write_alarm('not-landed', {'commit': sha, 'tree': tsha,
+                                               'paths': {rp: list(w) for rp, w in list(vbad.items())[:50]},
+                                               'kept_in_queue': sorted({e.get('job_id') for e in vkeep})})
+                    notes.append(f'ALARM NOT-LANDED {len(vbad)} queued paths missing/mismatched in tree {tsha[:7]} '
+                                 f'(commit {sha[:7]}): ' + ', '.join(rp[len(PRE):] if rp.startswith(PRE) else rp for rp in vbad)[:300]
+                                 + f' | entries kept in queue: ' + ', '.join(sorted({e.get('job_id', '?') for e in vkeep}))[:200]
+                                 + ' -> ALARMS.jsonl')
+                else:
+                    notes.append(f'verified {len(EXPECT)} queued paths in tree {tsha[:7]}')
+            if ok:
+                landed_items = {rp: v for rp, v in items.items() if rp not in vbad}   # LANDED-VERIFY-1410
+                for rp, txt in landed_items.items():
                     if txt is None:
                         rem.pop(rp, None)   # landed deletion
                         continue
                     d = txt if isinstance(txt, bytes) else txt.encode(); rem[rp] = blob_sha(d); cache_put(d)
+                if verified_rem is not None: rem = verified_rem   # the tree we read beats the prediction
                 try:
-                    import branchsync; branchsync.mark_pushed(items)
+                    import branchsync; branchsync.mark_pushed(landed_items)
                 except Exception as ex: notes.append(f'base update failed {ex}')
-                BRC.update(head=sha, tree=tsha, rem=rem)
+                if vbad and verified_rem is None: BRC.clear()   # unverified: next cycle re-reads the branch
+                else: BRC.update(head=sha, tree=tsha, rem=rem)
                 try: json.dump(rem, open(HID + 'remote_map.json', 'w'))
                 except Exception: pass
-                landed = len(ledger)
+                _kept = {e.get('job_id') for e in vkeep}
+                landed = len([e for e in ledger if e['job_id'] not in _kept])   # LANDED-VERIFY-1410
                 try:
                     with open(HID + 'commits.jsonl', 'a') as lf:
                         lf.write(json.dumps({'sha': sha, 'parent': head, 'msg': msg, 'date': ts, 'author': SWEEP_NAME[0],
@@ -1197,6 +1315,82 @@ def selftest_binary_route():
     return 0 if ok else 1
 
 
+def selftest_verify():
+    """Planted (LANDED-VERIFY-1410, replay of PDF-ASSEMBLE-U13-ravi-R6 / TLDR-B1325 13:29).
+    (1) admission: conflict-held small entries first + a 4.1 MB PDF job -> the OLD raw-size cap defers
+    the PDF job (the silent stall), the new cap admits it (binary is a blob POST, not tree payload);
+    a job whose big text equals the branch counts 0; a >2.4 MB changed-text job aged 20 min is
+    deferred WITH an alarm. (2) verify: land() with a fake API whose tree drops the binary ->
+    NOT-LANDED, entry kept, alarm line written; complete tree -> done, no alarm."""
+    global L
+    ok, why = True, []
+    now = time.time()
+    pdf = b'%PDF-1.7\n\xe2\xe3\xcf\xd3\n' + bytes(range(256)) * 16100   # ~4.1 MB, not utf-8
+    with tempfile.TemporaryDirectory() as d:
+        oldL = L; L = d + '/'
+        try:
+            def w(rel, data):
+                os.makedirs(os.path.dirname(L + rel), exist_ok=True); open(L + rel, 'wb').write(data)
+            w('job_instances/X/unit-13.pdf', pdf); w('job_instances/X/record.txt', b'rec\n')
+            w('job_instances/X.md', b'---\nstatus: submitted\n---\n'); w('hq/held.md', b'held\n')
+            w('hq/big_same.log', b'a' * 2_500_000); w('hq/big_new.log', b'b' * 2_500_000)
+            rem_hint = {PRE + 'hq/big_same.log': blob_sha(b'a' * 2_500_000)}
+            E = lambda j, files, age: {'job_id': j, 'files': files, 'ts': now - age, 'key': j}
+            G = lambda e: {'msgs': ['x'], 'author': 'ravi', 'files': set(e['files']), 'deletes': set(), 'entries': [e]}
+            eh = E('TLDR-1106a', ['hq/held.md'], 9000)
+            ep = E('TLDR-B1325', ['job_instances/X/unit-13.pdf', 'job_instances/X/record.txt', 'job_instances/X.md'], 1800)
+            es = E('LIAISON-1143', ['hq/big_same.log'], 1500)
+            en = E('TLDR-BIG', ['hq/big_new.log'], 1200)
+            gd = {e['job_id']: G(e) for e in (eh, ep, es, en)}
+            # old rule (planted): raw os.path.getsize sum, insertion order
+            og, size = [], 0
+            for j, g in gd.items():
+                sz = sum(os.path.getsize(L + r) for r in g['files'] if os.path.exists(L + r))
+                if og and size + sz > 2_400_000: continue
+                og.append(j); size += sz
+            if 'TLDR-B1325' in og: ok = False; why.append(f'plant: old cap admitted the PDF job {og}')
+            groups, later, alarms = admit_groups(gd, rem_hint, now=now)
+            got = [j for j, _, _ in groups]
+            if got != ['TLDR-1106a', 'TLDR-B1325', 'LIAISON-1143']: ok = False; why.append(f'admitted {got}')
+            if [e['job_id'] for e in later] != ['TLDR-BIG']: ok = False; why.append(f'later {later}')
+            if [a[0] for a in alarms] != ['TLDR-BIG']: ok = False; why.append(f'defer alarms {alarms}')
+            # (2) verify after a fake land
+            items = {PRE + 'job_instances/X/unit-13.pdf': pdf, PRE + 'job_instances/X/record.txt': 'rec\n',
+                     PRE + 'job_instances/X.md': '---\nstatus: submitted\n---\n'}
+            def fake(method, path, body=None):
+                if path.endswith('/git/blobs'): return 201, {'sha': blob_sha(base64.b64decode(body['content']))}
+                if path.endswith('/git/trees'): return 201, {'sha': 'tree1', 'sent': body['tree']}
+                if path.endswith('/git/commits'): return 201, {'sha': 'c1', 'author': {'name': 'ravi'}, 'committer': {'name': 'ravi'}}
+                return 404, {}
+            land(fake, 'h', 'b', items, 'planted')
+            expected = {rp: blob_sha(v if isinstance(v, bytes) else v.encode()) for rp, v in items.items()}
+            full = dict(expected); full[PRE + 'other.md'] = 'f' * 40
+            dropped = {k: v for k, v in full.items() if not k.endswith('.pdf')}   # the split seal
+            bad, done, keep = verify_landed(dropped, expected, [ep, eh])
+            ap = d + '/ALARMS.jsonl'
+            if bad: write_alarm('not-landed', {'commit': 'c1', 'paths': {k: list(v) for k, v in bad.items()},
+                                               'kept_in_queue': [e['job_id'] for e in keep]}, path=ap)
+            rows = [json.loads(l) for l in open(ap)] if os.path.exists(ap) else []
+            if list(bad) != [PRE + 'job_instances/X/unit-13.pdf'] or bad[PRE + 'job_instances/X/unit-13.pdf'][1] is not None:
+                ok = False; why.append(f'bad {bad}')
+            if [e['job_id'] for e in keep] != ['TLDR-B1325'] or [e['job_id'] for e in done] != ['TLDR-1106a']:
+                ok = False; why.append(f'keep {keep} done {done}')
+            if len(rows) != 1 or rows[0]['kind'] != 'not-landed' or rows[0]['kept_in_queue'] != ['TLDR-B1325']:
+                ok = False; why.append(f'alarm rows {rows}')
+            mism = dict(full); mism[PRE + 'job_instances/X/record.txt'] = 'e' * 40
+            bad2, _, keep2 = verify_landed(mism, expected, [ep])
+            if list(bad2) != [PRE + 'job_instances/X/record.txt'] or len(keep2) != 1: ok = False; why.append(f'mismatch {bad2}')
+            bad3, done3, keep3 = verify_landed(full, expected, [ep, eh])
+            if bad3 or keep3 or len(done3) != 2: ok = False; why.append(f'complete batch not done {bad3} {keep3}')
+            dl = {PRE + 'gone.md': None}
+            if verify_landed(full, dl, [])[0] or not verify_landed({**full, PRE + 'gone.md': 'x'}, dl, [])[0]:
+                ok = False; why.append('deletion verify')
+        finally:
+            L = oldL
+    print('pusher landed-verify selftest', 'PASS 7/7' if ok else 'FAIL ' + '; '.join(why))
+    return 0 if ok else 1
+
+
 def main(a):
     if '--status' in a:
         st = load_state(); hour = len([t for t in st['calls'] if t > max(time.time() - 3600, REGIME_START)])
@@ -1240,6 +1434,7 @@ def main(a):
     if '--selftest-inbox-create-only' in a: return selftest_inbox_create_only()
     if '--selftest-delete' in a: return selftest_delete()
     if '--selftest-binary' in a: return selftest_binary_route()
+    if '--selftest-verify' in a: return selftest_verify()
     if '--selftest-queue-drop' in a: return selftest_queue_drop()
     if '--selftest-stamp-isolate' in a: return selftest_stamp_isolate()
     if '--dry-run' in a: print(cycle(dry=True)); return 0

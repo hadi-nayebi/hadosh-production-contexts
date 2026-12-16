@@ -1,0 +1,124 @@
+[
+ {
+  "job_id": "DEV-1410a",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-10/fresh_check_6382ba2493468d23574296d847e7af3077d59c57efeb86e236e322dfe4ee2b4d.md.invalid-page-false",
+   "context/units/unit-10/fresh_status_6382ba2493468d23574296d847e7af3077d59c57efeb86e236e322dfe4ee2b4d.json.invalid-page-false",
+   "context/units/unit-10/fresh_check_6382ba2493468d23574296d847e7af3077d59c57efeb86e236e322dfe4ee2b4d.md",
+   "context/units/unit-10/fresh_status_6382ba2493468d23574296d847e7af3077d59c57efeb86e236e322dfe4ee2b4d.json"
+  ],
+  "deletes": [
+   "context/units/unit-10/fresh_check_6382ba2493468d23574296d847e7af3077d59c57efeb86e236e322dfe4ee2b4d.md",
+   "context/units/unit-10/fresh_status_6382ba2493468d23574296d847e7af3077d59c57efeb86e236e322dfe4ee2b4d.json"
+  ],
+  "lines_added": 115,
+  "lines_removed": 115,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "invalidate page-false FRESH-U10-ravi-R2 seal (fresh_status done 0.779 + report on segment-index pages, n-2208/n-2209): rename to .invalid-page-false; jobcommit rowless for FRESH seal artifacts",
+  "enqueued_at": 1797448122.513483
+ },
+ {
+  "job_id": "DEV-1409a",
+  "author": "ravi",
+  "files": [
+   "context/pusher.py"
+  ],
+  "deletes": [],
+  "lines_added": 206,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "pusher LANDED-VERIFY-1410: payload cap counted binary+unchanged bytes so >2.4MB jobs (TLDR-B1325 U13 PDF, 12 jobs since 11:38) were deferred silently forever; now text-only cap + blob budget + oldest-first + deferral alarm, and every landed commit reads its new tree once and checks each queued path's blob sha (missing/mismatch -> entry stays queued + ALARMS.jsonl); --selftest-verify 7/7",
+  "enqueued_at": 1797448137.73116
+ },
+ {
+  "job_id": "TLDR-1407",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1406-resp.md",
+   "hq/lane_tldr/TestB/20261216-1406-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1406 idle",
+  "enqueued_at": 1797448139.301153
+ },
+ {
+  "job_id": "TLDR-P1408",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1408.md",
+   "hq/lane_tldr/Production/20261216-1408.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1408 picked none",
+  "enqueued_at": 1797448179.7320561
+ },
+ {
+  "job_id": "TLDR-1408",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1408.md",
+   "hq/lane_tldr/Context/20261216-1408.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1408 picked none exit 4",
+  "enqueued_at": 1797448215.276272
+ },
+ {
+  "job_id": "TLDR-B1408",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1408.md",
+   "hq/lane_tldr/TestB/20261216-1408.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1408 picked none, lane_wake exit 4 all candidates noema-side",
+  "enqueued_at": 1797448226.614382
+ },
+ {
+  "job_id": "SWEEP-1410",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1405-resp.md",
+   "hq/team_ravi/production-20261216-1407__production__1407.md"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

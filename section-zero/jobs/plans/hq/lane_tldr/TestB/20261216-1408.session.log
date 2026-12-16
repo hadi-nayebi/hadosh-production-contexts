@@ -1,0 +1,14 @@
+session_id: ravi-testb-20261216-1408-w1
+14:09:00 step 1 RUN mkdir lane dir + create session log; date; ls TestB
+14:09:00 step 1 EXIT 0 log created, prior stamps through 1406 present
+14:09:05 step 2 RUN git fetch repo muse/sz-jobs + read OPS-LANE-TLDR.md
+14:09:20 step 2 EXIT 0 fresh head 59a6dce2 14:08:41; OPS-LANE-TLDR v11 read
+14:09:25 step 3 RUN read plans/AGENTS.md + job_types/AGENTS.md + prev TLDR 1406 and resp presence
+14:10:00 step 3 EXIT 0 prev 1406 TLDR+resp paired; house rules read
+14:10:05 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1408 --side ravi --claim
+14:11:00 step 4 EXIT 4 NONE claimable; 5 candidates SKIPPED side noema != ravi; blocked own PDF-FRESH-CHECK-U8-ravi-R1 agent-routed
+14:11:05 DECIDE picked none per picker exit 4, never hand-pick review candidates
+14:11:10 step 5 RUN write TLDR 20261216-1408.md + run OPS-LANE-TLDR v11 deliverable-1 check
+14:10:10 step 5 EXIT 0 TLDR written, OPS-LANE-TLDR v11 deliverable-1 check exit 0 (clock note: actual 14:09:56 at step 5 start)
+14:10:15 step 6 RUN python3 plans/context/jobcommit.py TLDR-B1408 "TestB 1408 picked none exit 4" --files plans/hq/lane_tldr/TestB/20261216-1408.md plans/hq/lane_tldr/TestB/20261216-1408.session.log --author ravi
+14:10:26 step 6 EXIT 0 QUEUED TLDR-B1408 (2 files, depth 6), not yet landed

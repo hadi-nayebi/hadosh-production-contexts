@@ -1,0 +1,8 @@
+session_id: prod-worker-1408-1797448114
+14:08:39 step 1 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1408 --side ravi --run-kind production --claim
+14:09:17 step 1 EXIT 4 lane_wake output in scratch
+14:09:39 step 2 RUN write TLDR picked-none
+14:09:39 DECIDE exit 4 per body stop, no instance run
+14:09:39 step 2 EXIT 0 TLDR written
+14:09:39 step 3 RUN python3 plans/context/jobcommit.py TLDR-P1408 Production-1408-picked-none --files plans/hq/lane_tldr/Production/20261216-1408.md plans/hq/lane_tldr/Production/20261216-1408.session.log --author ravi
+14:09:39 step 3 EXIT 0 jobcommit queued TLDR-P1408
