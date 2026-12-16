@@ -10,7 +10,7 @@ Modes
   single <plate> --max-seam G --max-inset C  one image, not a collage: no full-height/width
                                         hard seam and no inset-collage corner (below)
   inset  <plate> --max C                inset-collage corner score alone (plant tests)
-Exit 0 pass, 1 fail (one line reason).
+Exit 0 pass, 1 fail (one line reason). `--selftest` runs planted synthetic cases.
 """
 import sys, json, argparse
 import numpy as np
@@ -100,7 +100,33 @@ def inset_corner(plate):
     score[:10, :] = score[-10:, :] = 0; score[:, :10] = score[:, -10:] = 0
     return float(score.max())
 
+def selftest():
+    # Planted cases (n-2268: every trusted checker carries in-code plants).
+    # Thresholds here are plant bars only; production bars come from standards.
+    import tempfile, os
+    rng = np.random.default_rng(7); cases = []
+    def img(a):
+        fd, path = tempfile.mkstemp(suffix=".png"); os.close(fd)
+        Image.fromarray(np.clip(a, 0, 255).astype("uint8")).save(path); return path
+    base = np.tile(np.linspace(90, 170, W), (H, 1)) + rng.normal(0, 3, (H, W))
+    clean = img(base)
+    inset = base.copy(); inset[50:130, 110:230] = 30  # interior rectangle = inset collage
+    half = base.copy(); half[:, W//2:] += 90          # half-and-half split
+    busy = img(rng.integers(0, 255, (H, W)).astype(float))
+    cases.append(("inset plant FAILs inset bar", inset_corner(img(inset)) > 0.75))
+    cases.append(("clean gradient PASSes inset bar", inset_corner(clean) <= 0.75))
+    cases.append(("clean gradient PASSes seam bar", seam(clean) <= 0.45))
+    cases.append(("half-and-half FAILs seam bar", seam(img(half)) > 0.45))
+    cases.append(("comp identical PASSes", comp_score(clean, clean) >= 0.99))
+    cases.append(("zones calm PASSes", zones_std(clean, [[0.1, 0.1, 0.4, 0.4]])[0] <= 40))
+    cases.append(("zones busy FAILs", zones_std(busy, [[0.1, 0.1, 0.4, 0.4]])[0] > 40))
+    bad = [n for n, ok in cases if not ok]
+    for n, ok in cases: print(("ok  " if ok else "BAD ") + n)
+    print(f"selftest {len(cases)-len(bad)}/{len(cases)}")
+    sys.exit(1 if bad else 0)
+
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "--selftest": selftest()
     ap = argparse.ArgumentParser(); ap.add_argument("mode"); ap.add_argument("paths", nargs="+")
     ap.add_argument("--min", type=float); ap.add_argument("--max", type=float)
     ap.add_argument("--max-std", type=float); ap.add_argument("--zones"); ap.add_argument("--masks")
