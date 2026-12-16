@@ -1,0 +1,18 @@
+session_id: 57afccf6-40cf-4f47-8e73-fbc42e6a7ec1
+04:23:20 step 1 RUN ls plans/hq/lane_tldr/Context | tail -40; head OPS-LANE-TLDR.md
+04:23:20 step 1 EXIT 0 prior pair 0420 present, OPS-LANE-TLDR v10 read
+04:23:24 step 2 RUN cat 20261216-0420.md 20261216-0420.session.log 20261216-0420-resp.md
+04:23:24 step 2 EXIT 0 previous wake paired, picked none exit 4
+04:23:27 step 3 RUN date; env session check
+04:23:27 step 3 EXIT 0 stamp 20261216-0423, session id from JARVIS_SESSION_ID
+04:23:39 step 4 RUN git fetch repo muse/sz-jobs
+04:23:40 step 4 EXIT 0 fresh git fetched
+04:23:40 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0423 --side ravi --claim
+04:23:43 step 5 EXIT 4 lane_wake output in scratch/ctx-0423-lane_wake.txt
+04:24:11 DECIDE picked none exit 4, do not hand-pick review list, per cron body step 1
+04:24:11 step 6 RUN write TLDR plans/hq/lane_tldr/Context/20261216-0423.md MINIMAL picked none
+04:24:11 step 6 EXIT 0 TLDR written MINIMAL picked none
+04:24:16 step 7 RUN OPS-LANE-TLDR deliverable1 check on 20261216-0423.md via line-based fm parse
+04:24:16 step 7 EXIT 0 deliverable1 TLDR shape check
+04:24:20 step 8 RUN python3 plans/context/jobcommit.py TLDR-0423 "Context 0423 picked none exit4" --files plans/hq/lane_tldr/Context/20261216-0423.md plans/hq/lane_tldr/Context/20261216-0423.session.log --author ravi
+04:24:20 step 8 EXIT 0 jobcommit TLDR-0423 queued
