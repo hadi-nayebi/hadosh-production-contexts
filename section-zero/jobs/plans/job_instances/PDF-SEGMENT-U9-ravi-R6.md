@@ -95,7 +95,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U9-ravi-R6
 type_version: 16
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'D19 graduation-confirmation round (Hadi 01:27: no graduation without both sides running their own lane pair; 5 stars stand, this is not a sixth star) on PDF-SEGMENT v16 with skill injected+sha
   pinned (Hadi 01:11): segment unit-09 locked transcript, new real input (R5 was unit-08); Ravi side, Context TLDR worker picks CLAIMABLE; output kept as real draft, not shown to Hadi before Unit 6 stamped'
@@ -123,13 +123,13 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Context-0140
+claimed_at: '2026-12-16T06:41:01+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T06:42:43+00:00'
+own_minutes: 1.7
 attempts: 0
 side: ravi
 priority: 20
@@ -138,7 +138,13 @@ reviewer_writer: Noema
 history:
 - 2026-12-16T06:31:03+00:00 PLANNED->PENDING minted
 - 2026-12-16T06:31:12+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T06:41:01+00:00 CLAIMABLE->CLAIMED by Context-0140
+- 2026-12-16T06:42:43+00:00 CLAIMED->RUNNING
+- 2026-12-16T06:42:43+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEGMENT-U9-ravi-R6/segments.json
+kill_at: '2026-12-16T07:01:01+00:00'
+skill_path: plans/job_types/_skills/PDF-SEGMENT.skill.md
+skill_sha: 83728d3c34e1b79c9d171b994ab261cbe596136991a4c1680613fbbcfaa36d4f
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEGMENT-U9-ravi-R6/segments.json
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments
