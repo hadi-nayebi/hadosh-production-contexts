@@ -1,0 +1,15 @@
+session_id: prod-worker-20261216-1241-b3c9
+12:41:17 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+12:41:17 step 1 EXIT 128 shallow.lock exists, another git process running
+12:41:22 step 2 RUN sleep 5; git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+12:41:28 step 2 EXIT 0 FETCH_HEAD 38d20c2a8 PDF-ASSEMBLE-U8-noema-R5 claim Forward-1233
+12:41:30 step 3 RUN head plans/job_types/ops/OPS-LANE-TLDR.md; ls -t plans/hq/lane_tldr/Production/
+12:41:36 step 3 EXIT 0 OPS-LANE-TLDR v11 read; previous 1238 TLDR+resp present
+12:41:40 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1241 --side ravi --run-kind production --claim
+12:42:05 step 4 EXIT 4 NONE claimable; SKIPPED PDF-SEG-DRAFT-U7S2-ravi-PROD v15 not graduated v14; review candidates listed
+12:42:05 DECIDE picked none MINIMAL per body exit 4 rule; finding is confirmation/mint starvation, route to agent/Ravi-main
+12:42:10 step 5 RUN write plans/hq/lane_tldr/Production/20261216-1241.md and 20261216-1241.session.log; OPS-LANE-TLDR deliverable 1 check
+12:42:10 step 5 EXIT 0 TLDR written, check pending in next step counted 1/1 if exit 0
+12:42:20 step 6 RUN OPS-LANE-TLDR v11 deliverable checks via jobs.read, report=20261216-1241.md lane=Production
+12:42:20 step 6 EXIT 0 tldr 0 instance 0; counted 1/1 (picked-none coherence n<=1)
+12:42:25 step 7 RUN python3 plans/context/jobcommit.py TLDR-P1241 "Production 1241 picked none exit 4" --files plans/hq/lane_tldr/Production/20261216-1241.md plans/hq/lane_tldr/Production/20261216-1241.session.log --author ravi

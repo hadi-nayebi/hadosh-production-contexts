@@ -58,12 +58,22 @@ def collect(plans=PLANS):
 TEST_SLOTS = 3   # Hadi 2026-12-16 12:19: up to three non-TLDR types in testing at all times
 MINT_AHEAD = 2   # Hadi 2026-12-16 12:19: each minted >=2 rounds ahead
 OPEN_STATES = ("CLAIMABLE", "CLAIMED", "RUNNING", "SUBMITTED", "HELD")
+GAP_EVERY = 10   # Hadi 2026-12-16 12:40: every 10 graduated jobs, review for a missing type (0+ added)
+
+def gap_due(n_grad, existing):
+    """Highest multiple of GAP_EVERY reached with no GAP-<N>.md written; None if none due."""
+    due = [m for m in range(GAP_EVERY, n_grad + 1, GAP_EVERY) if f"GAP-{m}.md" not in existing]
+    return due[-1] if due else None
+
+def gap_files(plans=PLANS):
+    d = os.path.join(plans, "plan", "gap_reviews")
+    return set(os.listdir(d)) if os.path.isdir(d) else set()
 
 def is_lane_type(t, cat):
     """TLDR/lane types are uncapped (Hadi 12:19): OPS-LANE-*, *TLDR*, group tldr."""
     return t.startswith("OPS-LANE-") or "TLDR" in t or cat.get("group") == "tldr"
 
-def render(inst, ledger, catalog, now=None):
+def render(inst, ledger, catalog, now=None, gaps=None):
     now = now or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     by_type = defaultdict(list)
     for i in inst: by_type[i.get("type_id", "?")].append(i)
@@ -107,6 +117,10 @@ def render(inst, ledger, catalog, now=None):
                     and (i.get("run_kind") or "test") == "test") for t in testing}
     slots_open = max(0, TEST_SLOTS - len(atomic_t))
     thin = [t for t in atomic_t if openn[t] < MINT_AHEAD]
+    gd = gap_due(len(graduated), gap_files() if gaps is None else gaps)
+    if gd:
+        out += [f"CATALOG GAP REVIEW DUE (graduated={len(graduated)}): write plan/gap_reviews/GAP-{gd}.md "
+                f"(both leads; 0+ new types, added to the list, never worked straight away; Hadi 2026-12-16 12:40)", ""]
     out += [f"TEST SLOTS OPEN: {slots_open} (non-TLDR types in testing {len(atomic_t)}/{TEST_SLOTS}, Hadi 2026-12-16 12:19; "
             f"TLDR/lane types {len(lane_t)}, uncapped)"
             + (f" — MINT FAULT: refill from NEXT-TO-TEST this run" if slots_open else ""),
@@ -177,7 +191,16 @@ def main(argv):
         inst3 = [{"type_id": t, "instance_id": f"{t}-{n}", "lifecycle": "CLAIMABLE"} for t in "XYZ" for n in (1, 2)]
         s3 = render(inst3, led3, cat3, now="T")
         assert "TEST SLOTS OPEN: 0" in s3 and "MINT FAULT" not in s3 and "MINT-AHEAD OK" in s3, s3
-        print("pipeline selftest 11/11 PASS"); return 0
+        # 12-14 D30 catalog gap gate: 10 graduated + no GAP-10.md -> due; file present -> quiet;
+        # 9 graduated -> quiet; 21 graduated with GAP-10 only -> GAP-20 due
+        assert gap_due(10, set()) == 10 and gap_due(10, {"GAP-10.md"}) is None
+        assert gap_due(9, set()) is None and gap_due(21, {"GAP-10.md"}) == 20
+        ledg = {f"G{k}": {"graduated": True, "stars": [1]*5} for k in range(10)}
+        sg = render([], ledg, {t: {"group": "pdf"} for t in ledg}, now="T", gaps=set())
+        assert "CATALOG GAP REVIEW DUE (graduated=10): write plan/gap_reviews/GAP-10.md" in sg, sg
+        sq = render([], ledg, {t: {"group": "pdf"} for t in ledg}, now="T", gaps={"GAP-10.md"})
+        assert "CATALOG GAP REVIEW DUE" not in sq
+        print("pipeline selftest 15/15 PASS"); return 0
     text = render(*collect())
     dest = os.path.join(PLANS, "plan", "PIPELINE.md")
     if "--check" in argv:

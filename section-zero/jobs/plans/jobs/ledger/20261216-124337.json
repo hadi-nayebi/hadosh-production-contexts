@@ -1,0 +1,121 @@
+[
+ {
+  "job_id": "TLDR-1106a",
+  "author": "ravi",
+  "files": [
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 8,
+  "lines_removed": 20,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSEMBLE R3 star3 stamp + 8 production stamps + U11S6 SEG-IMAGE mint + ASSEMBLE U10 R4 v11 mint with score pin + ledger/pipeline",
+  "enqueued_at": 1797438861.312019
+ },
+ {
+  "job_id": "TLDR-P1241",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1241.md",
+   "hq/lane_tldr/Production/20261216-1241.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1241 picked none exit 4",
+  "enqueued_at": 1797442947.6550498
+ },
+ {
+  "job_id": "TLDR-B1241",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1241.md",
+   "hq/lane_tldr/TestB/20261216-1241.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1241 picked none lane_wake exit 4",
+  "enqueued_at": 1797442962.1932154
+ },
+ {
+  "job_id": "TLDR-1241",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1241-resp.md",
+   "hq/lane_tldr/Context/20261216-1241-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1241 picked none",
+  "enqueued_at": 1797442965.50935
+ },
+ {
+  "job_id": "TLDR-1243",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1241-resp.md",
+   "hq/lane_tldr/TestB/20261216-1241-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1241 idle",
+  "enqueued_at": 1797442980.0534282
+ },
+ {
+  "job_id": "MAIN-1243a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/pipeline.py",
+   "plan/PIPELINE.md",
+   "plan/drafts/OPS-LANE-RESPOND-D30.md",
+   "plan/gap_reviews/README.md"
+  ],
+  "deletes": [],
+  "lines_added": 81,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D30 drafts: OPS-LANE-RESPOND v10 two-exit+lesson draft (not rendered) + catalog gap gate in pipeline.py (selftest 15/15) + gap_reviews README",
+  "enqueued_at": 1797442995.9255083
+ },
+ {
+  "job_id": "SWEEP-1243",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1238-resp.md",
+   "hq/team_ravi/production-20261216-1241__production__1241.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 22 drifted text files"
+ }
+]

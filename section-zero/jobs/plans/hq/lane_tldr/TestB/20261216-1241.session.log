@@ -1,0 +1,16 @@
+session_id: worker-testb-20261216-1241-7ca90635
+12:41:51 step 1 RUN mkdir+session log init
+12:41:51 step 1 EXIT 0 session log created (uuidgen missing, used python uuid)
+12:41:57 step 2 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+12:41:57 step 2 EXIT 0 see stdout
+12:42:03 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit:$?; ls -t ~/workspace/section-zero/polish/plans/hq/lane_tldr/TestB/ | head -20
+12:42:05 step 3 EXIT 0 see stdout
+12:42:07 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1241 --side ravi --claim 2>&1 | tee ~/workspace/scratch/testb-1241-wake.txt; echo PIPE_EXIT:${PIPESTATUS[0]}
+12:42:22 step 4 EXIT 0 see stdout
+12:42:31 step 5 RUN grep -l "^picked: none" plans/hq/lane_tldr/TestB/20261216-12*.md | tail -1 | xargs -r cat; echo ---; cat plans/hq/lane_tldr/TestB/20261216-1237.md
+12:42:31 step 5 EXIT 0 see stdout
+12:42:37 step 6 RUN write TLDR file
+12:42:37 DECIDE picked none per lane_wake exit 4, stop per body step 1
+12:42:37 step 6 EXIT 0 TLDR written
+12:42:40 step 7 RUN python3 plans/context/jobcommit.py TLDR-B1241 "TestB 1241 picked none lane_wake exit 4" --files plans/hq/lane_tldr/TestB/20261216-1241.md plans/hq/lane_tldr/TestB/20261216-1241.session.log --author ravi
+12:42:42 step 7 EXIT 0 see stdout
