@@ -50,7 +50,7 @@
     "ravi",
     "noema"
    ],
-   "noema_view": "n-2219 (agree hold until calibration round passes; scope one instance per unit whose segment images are DONE)",
+   "noema_view": "n-2220 agree hold + scope: inputs are pre-calibration SEG-IMAGE output under C173; release on SEG-IMAGE calibration scored + both-lead release, then one production instance per unit with segment images DONE",
    "source": "r-1148"
   }
  ]

@@ -95,7 +95,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: ASSET-PLAN-U1-ravi-R16
 type_version: 20
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'ASSET-PLAN v20 test round 16 mint-ahead (sprint 1512: ravi-builder 0 claimable, R13/R14 claimed): list every asset the FINAL-stamped unit-01 PDF needs, one row per unique asset; empty canonical
   registry; CLAIMABLE lane pick, no hand run; Noema copy-mints same input on her side'
@@ -162,10 +162,20 @@ history:
 - 2026-12-16T20:21:02+00:00 CLAIMABLE->CLAIMED by TestB-1520
 - 2026-12-16T20:23:00+00:00 CLAIMED->RUNNING
 - 2026-12-16T20:23:00+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/asset_plan.json
+- 2026-12-16T20:28:14+00:00 SUBMITTED->IN_REVIEW by noema
+- 2026-12-16T20:28:14+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T21:01:02+00:00'
 skill_path: plans/job_types/_skills/ASSET-PLAN.skill.md
 skill_sha: 7aca7dae18b3dfae87f867feef2043cda791bc93c2ac89a1e26c95a857ef99fb
 seal_output: /home/hatch/workspace/section-zero/polish/asset_plan.json
+reviewed_at: '2026-12-16T20:28:14+00:00'
+review_wait_minutes: 5.2
+review:
+  by: noema
+  verdict: 'yes'
+  evidence: 'queueR292: note check exit 0; plan_check prior binds pass, refuses only claimed_head git step (no clone this VM), claimed_head aae5aef8 ancestor of head d2956559 ahead 7 behind 0 via API; sample
+    5 claims 0 wrong (51 assets, walked 64, empty 50, header shas bind). Seal acceptance only; divergence = no star.'
+  at: '2026-12-16T20:28:14+00:00'
 ---
 
 # ASSET-PLAN — List every asset a stamped unit PDF needs, one row per asset with its producing type
