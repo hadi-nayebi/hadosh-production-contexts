@@ -1,0 +1,14 @@
+session_id: execute-0425-f3e8df31462642cc
+RUN sync.py head 55714211be90bfcee647dc37a87e603aff859eed fetch 7 changed-only exit 0
+DECIDE prev 0422 TLDR no resp at head, first wake after it, claim may proceed; 0416 resp landed
+RUN read OPS-LANE-TLDR v10 OPS-LANE-RESPOND v9 lanes.noema.yaml Execute=builder exit 0
+RUN lane_wake.py --lane Execute --worker Execute-0425 --side noema --claim exit 0 claimed PDF-SEG-CONTEXT-U10S1-noema-CONF kill 2026-12-16T09:45:52+00:00
+RUN read instance + PDF-SEG-CONTEXT v12 type + segments.json S1 + unit-10 TRANSCRIPT_LOCKED B087-B087.4 exit 0
+RUN read HISTORY files U9S1 noema/ravi CONF instances, Production 0405/0409/0411 TLDRs, _later/PDF-SEG-CONTEXT.md exit 0
+DECIDE claims copy/closely paraphrase cited text only, no added spatial/causal words (_later embellishment); header standards full T1-T4 V1-V37, claim subset T1 V1 V5 V7; one story Purpose, never structural
+RUN write context_pack.md 14 claims cited @55714211 + submit note exit 0
+RUN provision sparse cite root (sync has no .git): git init + cited files + refs/replace/55714211 -> local commit, cat-file exit 0 after first git replace type refusal exit 255
+RUN deliverable check 1 pdf_checks context + Purpose count exit 0 PASS
+RUN deliverable check 2 container_checks note exit 0 PASS
+RUN jobs.py seal PDF-SEG-CONTEXT-U10S1-noema-CONF exit 0 SUBMITTED own 1.1
+RUN OPS-LANE-TLDR v10 deliverable checks 1+2 exit 0

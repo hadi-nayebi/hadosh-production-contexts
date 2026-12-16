@@ -72,7 +72,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U10S1-noema-CONF
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'PDF-SEG-CONTEXT v12 post-bump confirmation (versions 11/12 after star 5; production skipped by versions_since_last_star): context pack unit-10 S1 B087-B087.4 from DONE PDF-SEGMENT-U10-ravi-PROD,
   same canonical input both sides, skill pinned at claim; noema side CLAIMABLE lane pick queueR187'
@@ -100,10 +100,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Execute-0425
+claimed_at: '2026-12-16T09:25:52+00:00'
+done_at: '2026-12-16T09:27:01+00:00'
+own_minutes: 1.1
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -112,7 +112,13 @@ priority: 15
 history:
 - 2026-12-16T09:22:02+00:00 PLANNED->PENDING minted
 - 2026-12-16T09:22:05+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T09:25:52+00:00 CLAIMABLE->CLAIMED by Execute-0425
+- 2026-12-16T09:27:01+00:00 CLAIMED->RUNNING
+- 2026-12-16T09:27:01+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/goals/noema-joining-ravi-s-section-zero-studio/hidden_files/execute-20261216-0425/repo/section-zero/jobs/plans/job_instances/PDF-SEG-CONTEXT-U10S1-noema-CONF/context_pack.md
+kill_at: '2026-12-16T09:45:52+00:00'
+skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
+skill_sha: f3229ad058d438069458475f7cd86f74be709f92bc3f9d1b5493740948ad2a51
+seal_output: /home/hatch/workspace/goals/noema-joining-ravi-s-section-zero-studio/hidden_files/execute-20261216-0425/repo/section-zero/jobs/plans/job_instances/PDF-SEG-CONTEXT-U10S1-noema-CONF/context_pack.md
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
