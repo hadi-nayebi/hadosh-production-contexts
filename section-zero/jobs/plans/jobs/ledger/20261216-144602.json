@@ -1,0 +1,85 @@
+[
+ {
+  "job_id": "MAIN-1330a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/pipeline.py"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "time_of_day paging fix + catalog denominator 101 counted + 1 unlisted draft TLDR-NOEMA",
+  "enqueued_at": 1797445829.2403963
+ },
+ {
+  "job_id": "TLDR-P1444",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1444.md",
+   "hq/lane_tldr/Production/20261216-1444.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1444 picked none exit4",
+  "enqueued_at": 1797450324.4987574
+ },
+ {
+  "job_id": "TLDR-1441a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1129.lock",
+   "hq/inbox_ravi/r-1129.md"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint1441: answer n-2214, Context starvation findings, asks",
+  "enqueued_at": 1797450325.0512867
+ },
+ {
+  "job_id": "LIAISON-1443",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261216-1445-2__liaison__1445.md",
+   "hq/team_ravi/liaison-20261216-1445__liaison__1445.md",
+   "jobs/ctx/LIAISON-1443.md"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 14:43 n-2214 brief audit",
+  "enqueued_at": 1797450351.0028024
+ },
+ {
+  "job_id": "SWEEP-1446",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261216-1443__testb__1443.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

@@ -224,14 +224,50 @@ def render(inst, ledger, catalog, now=None, gaps=None, drafts=(), queue=None):
     if gd:
         out += [f"CATALOG GAP REVIEW DUE (graduated={len(graduated)}): write plan/gap_reviews/GAP-{gd}.md "
                 f"(both leads; 0+ new types, added to the list, never worked straight away; Hadi 2026-12-16 12:40)", ""]
+    # Per-lane depth: a type owes a lane rounds while it is still earning
+    # stars, names the lane's role, and that side holds fewer than
+    # MINT_AHEAD open test instances of it (mint-on-claim's target is per
+    # side; both sides together hid the empty ravi builder lane, 14:29).
+    lane_claimable = {lane: sum(1 for i in inst if lane in pickable_lanes(i)) for lane in LANES}
+    owed = {}
+    for side, role in LANES:
+        rows_owed = []
+        for t in sorted(atomic_t):
+            stars = len(ledger.get(t, {}).get("stars") or [])
+            if stars >= 5: continue
+            roles = roles_of(catalog.get(t, {}))
+            if not roles:  # ledger-only type: read the role off its instances
+                for i in by_type.get(t, []): roles |= roles_of(i)
+            if role not in roles: continue
+            depth = sum(1 for i in by_type.get(t, [])
+                        if i.get("lifecycle") in OPEN_STATES
+                        and (i.get("run_kind") or "test") == "test"
+                        and side_of(i) in (side, "pool"))
+            if depth < MINT_AHEAD: rows_owed.append((t, stars, depth))
+        owed[(side, role)] = rows_owed
+    owed_flat = [f"{s}-{r} {t} {d}/{MINT_AHEAD}" for (s, r) in LANES for t, _, d in owed[(s, r)]]
+    if thin or owed_flat:
+        parts = [f"{t} {openn[t]} (mint_queue {(queue or {}).get(t, 0)})" for t in thin]
+        if owed_flat: parts.append(f"per-lane owed: {', '.join(owed_flat)}")
+        mint_line = (f"MINT-AHEAD THIN (<{MINT_AHEAD} open test instances): " + ", ".join(parts)
+                     + " — mint-on-claim consumes queue fills at claim; thin with queue 0 = lead/sprint enqueues fills")
+    else:
+        mint_line = f"MINT-AHEAD OK (every non-TLDR testing type has >={MINT_AHEAD} open test instances per lane/side)"
     out += [f"TEST SLOTS OPEN: {slots_open} (non-TLDR types in testing {len(atomic_t)}/{TEST_SLOTS}: "
             f"{', '.join(sorted(atomic_t)) or 'none'}, Hadi 2026-12-16 12:19; "
             f"TLDR/lane types {len(lane_t)}, uncapped)"
             + (f" — MINT FAULT: refill from NEXT-TO-TEST this run" if slots_open else ""),
-            (f"MINT-AHEAD THIN (<{MINT_AHEAD} open test instances): " + ", ".join(
-                f"{t} {openn[t]} (mint_queue {(queue or {}).get(t, 0)})" for t in thin)
-             + " — mint-on-claim consumes queue fills at claim; thin with queue 0 = lead/sprint enqueues fills") if thin
-            else f"MINT-AHEAD OK (every non-TLDR testing type has >={MINT_AHEAD} open test instances)", ""]
+            mint_line,
+            "CLAIMABLE-AHEAD PER LANE: "
+            + ", ".join(f"{s}-{r} {lane_claimable[(s, r)]}" for s, r in LANES)
+            + " (role x side, picker classification: test rounds side-bound, production pool both sides)"]
+    for side, role in LANES:
+        if lane_claimable[(side, role)] == 0 and owed[(side, role)]:
+            out.append(f"RED LANE EMPTY {side}-{role}: 0 claimable while rounds owed: "
+                       + ", ".join(f"{t} (stars {stars}/5, {side} open test depth {d}/{MINT_AHEAD})"
+                                   for t, stars, d in owed[(side, role)])
+                       + f" — mint for {side}-{role} this run; another lane's claimable does not feed it")
+    out.append("")
     out += ["## TESTING (in star rounds, not graduated)", ""]; rows(testing)
     out += ["", "## GRADUATED (production instances minted for this video)", ""]; rows(graduated, kind="production")
     tested = set(ledger) | set(by_type)
