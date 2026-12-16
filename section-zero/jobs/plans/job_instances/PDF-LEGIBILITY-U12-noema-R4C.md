@@ -97,8 +97,8 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U12-noema-R4C
 type_version: 12
-lifecycle: CLAIMABLE
-held_on: ''
+lifecycle: HELD
+held_on: 'superseded v12 (type at v14); parked queueR305 per r-1230 agreement, drain v13/v14 pairs first'
 objective: 'LEGIBILITY test on unit-12 assembled PDF at v12 (supersedes PDF-LEGIBILITY-U12-noema-R4B v11 CLAIMABLE, invalidated watchdog1308: v11 checklist has no measure_method, so a raster/anchor PDF
   cannot be judged and the method claim is unbound, r-1079); min_caption_px 36 raw 1080p pin normalised in check, source = STANDARDS.draft.json V22 label_min_px proposed (not Hadi-stamped, named per v12
   step 1); banned_fonts [Helvetica]; same source/panel_ids/rule_ids/fix_type_ids/chain_makers as PDF-LEGIBILITY-U12-noema-R4B; every page render in target_files and /measure_method in may_create_paths (v11

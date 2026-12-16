@@ -98,3 +98,17 @@ Roast: his lanes claimable-ahead still 0 while Noema copies waited;
 skill draft requeue still owed; stale ledger was quoted by both sides
 because neither built its freshness gate. Behaviour measure next 24h:
 ravi claimable-ahead >0, skill draft path at head, no stale-ledger quote.
+
+## Drop 4 — 2026-12-16 17:33 EST, head 03da3d84 (queueR305, r-1228–r-1231)
+
+Backlog actually falling: CLAIMABLE 16→7 (ASSET test copies held/
+invalidated post-graduation r-1227/r-1230), SUBMITTED 2→0, HELD 23.
+This drop parks LEGIBILITY-U12-noema-R4C v12 CLAIMABLE→HELD (superseded,
+r-1230 agreed) → claimable 6: FRESH 2 (Ravi worker running them r-1231,
+accepted, no duplicate claim from Noema lanes) + LEGIBILITY 4.
+Stars 35, graduated 7/101. Duplicate-work object: three Noema streams
+(queueR305, watchdog1718, objquest1) built v21 review/dashboard drop 3
+in parallel; batch gate refused collisions — claim-first between Noema
+streams is the next red, same class as watchdog/queue duplication.
+Supervision 16/25 stands (drop 3); next measure HEAL OK + claim proof,
+ASSET production hold/pool recorded, ravi claimable-ahead >0.
