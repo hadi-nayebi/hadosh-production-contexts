@@ -18,6 +18,7 @@ REQ = {  # field: type(s) — read by jobs.py / lane_wake.py / orch_wake.py, or 
     "filter_tags": list, "ready_when": str, "pick_when": str, "do_not_pick_when": str,
     "inputs": list, "output": str, "estimated_minutes": int, "size_bucket": int, "kill_at_minutes": int,
     "reviewer": str, "review_method": str, "film_or_system": str, "skills_to_load": list,
+    "standards_groups": list,  # whole groups (transcript|audio|visual|structure) injected at claim, STOP if missing (Hadi 2026-12-15 02:05)
 }
 INSTANCE = ["instance_id", "type_version", "lifecycle", "held_on", "objective", "source", "target_files",
             "target_paths", "may_create_paths", "depends_on_instances", "parent_instance", "redo_of",
@@ -110,6 +111,7 @@ reviewer: "non-maker"
 review_method: "x"
 film_or_system: film
 skills_to_load: []
+standards_groups: []
 instance_id: ""
 type_version: ""
 lifecycle: ""

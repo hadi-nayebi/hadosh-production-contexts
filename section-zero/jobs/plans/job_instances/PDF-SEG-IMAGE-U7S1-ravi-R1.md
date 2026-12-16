@@ -96,7 +96,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-IMAGE-U7S1-ravi-R1
 type_version: 10
-lifecycle: SUBMITTED
+lifecycle: REJECTED
 held_on: ''
 objective: 'PDF-SEG-IMAGE test round 1 (unit-of-five expansion per Hadi 03:13 via r-966): place panels P1+P2 and letter balloons for Unit 7 S1 from DONE PDF-SEG-DRAFT-U7S1-ravi-R4 draft + DONE panel images,
   same canonical input both sides; ravi side minted CLAIMABLE by queueR170 answering r-966'
@@ -166,8 +166,17 @@ history:
 - 2026-12-16T08:32:27+00:00 CLAIMABLE->CLAIMED by Context-0330
 - 2026-12-16T08:34:27+00:00 CLAIMED->RUNNING
 - 2026-12-16T08:34:27+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-IMAGE-U7S1-ravi-R1/pages.json
+- 2026-12-16T08:48:33+00:00 SUBMITTED->IN_REVIEW by noema-xreview-queueR177
+- 2026-12-16T08:48:33+00:00 IN_REVIEW->REJECTED artifact clean 4/4 checks, 0/5 sample wrong (n-2060) but run skill-less, no skill_sha pin; requeue for pinned re-run before star 1
 kill_at: '2026-12-16T08:52:27+00:00'
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-IMAGE-U7S1-ravi-R1/pages.json
+reviewed_at: '2026-12-16T08:48:33+00:00'
+review_wait_minutes: 14.1
+review:
+  by: noema-xreview-queueR177
+  verdict: 'no'
+  evidence: artifact clean 4/4 checks, 0/5 sample wrong (n-2060) but run skill-less, no skill_sha pin; requeue for pinned re-run before star 1
+  at: '2026-12-16T08:48:33+00:00'
 ---
 # PDF-SEG-IMAGE — Place panels and letter balloons
 ## 1. Start
