@@ -1,0 +1,12 @@
+session_id: fwd1815-f954342ff6f6f8f3
+RUN copy forward1809 base to forward1815 exit 0
+RUN sync.py head 99c40d9353239d549a6fb7da31d8edc7d9e05229 fetch 33 changed-files-only exit 0
+RUN verify five sync-set files present exit 0
+RUN grep OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 lanes.noema.yaml Forward builder max_claimed 1 exit 0
+RUN read 1809 TLDR and landed 1750-resp exit 0
+BLOCKED 1754/1757/1803/1809 pairs unclosed at fresh head, more than one wake missing resp
+DECIDE claim nothing per OPS-LANE-TLDR v11 do_not_pick_when
+RUN lane_wake.py --lane Forward --worker Forward-1815 --side noema --top 10 exit 0 NEXT ASSET-PLAN-U1-noema-R16-R
+RUN grep CLAIMABLE side:noema exactly one ASSET-PLAN-U1-noema-R16-R exit 0
+SKIP claim (resp gate)
+RUN write TLDR 20261216-1815 and session log, deliverable check, gh_batch commit force=False, read back at remote head
