@@ -563,6 +563,23 @@ def selftest():
         os.environ["SZ_GIT_ROOT"] = d
         t(claimed_head_error(_sjob, _hs) is None,
           "sync-layout job verified via SZ_GIT_ROOT sibling clone (r-1078)")
+        # tldr1313: clone checked out on an unrelated HEAD (main), jobs
+        # branch only fetched -- FETCH_HEAD carries the claim history.
+        _branch = subprocess.run(["git", "-C", d, "branch", "--show-current"],
+                                 capture_output=True, text=True).stdout.strip()
+        _tip = subprocess.run(["git", "-C", d, "rev-parse", "HEAD"],
+                              capture_output=True, text=True).stdout.strip()
+        open(os.path.join(d, ".git", "FETCH_HEAD"), "w").write(_tip + "\n")
+        subprocess.run(["git", "-C", d, "checkout", "-q", "--orphan", "other"],
+                       capture_output=True)
+        subprocess.run(["git", "-C", d, "-c", "user.email=t@t", "-c",
+                        "user.name=t", "commit", "-q", "--allow-empty",
+                        "-m", "unrelated"], capture_output=True)
+        t(claimed_head_error(_sjob, _hs) is None,
+          "claimed_head verified via FETCH_HEAD when HEAD is another branch (tldr1313)")
+        subprocess.run(["git", "-C", d, "checkout", "-q", _branch],
+                       capture_output=True)
+        os.remove(os.path.join(d, ".git", "FETCH_HEAD"))
         os.environ["SZ_GIT_ROOT"] = _sync
         t(claimed_head_error(_sjob, _hs) is not None,
           "SZ_GIT_ROOT without .git refused (r-1078)")
@@ -837,6 +854,7 @@ def selftest():
            "reuse": "a1", "sticker": True}]),
     ]:
         t(check(dict(base, assets=rows), reg, catalog_ids(d)) is not None, label)
+    print(f"plan_check selftest {ok}/145")
     # v20 row-shape unique plants (watchdog1313, r-1081 divergence)
     ub = {"pdf_pages": 1, "panels_per_page": 2, "beat_ids": {"B057"}}
     urow = {"id": "u1", "medium": "image", "role": "chair",
@@ -866,8 +884,8 @@ def selftest():
       "walked panel uncited and not declared empty refused (v20)")
     t(check(uplan, reg, catalog_ids(d), bounds=ub) is not None,
       "unique-shape header refused under legacy occurrence shape (v20)")
-    print(f"plan_check selftest {ok}/153")
-    return 0 if ok == 153 else 3
+    print(f"plan_check selftest {ok}/154")
+    return 0 if ok == 154 else 3
 
 
 def note_rows(path, n):
@@ -1055,9 +1073,16 @@ def claimed_head_error(path, expect):
     if subprocess.run(["git", "-C", root, "cat-file", "-e", f"{expect}^{{commit}}"],
                       capture_output=True).returncode:
         return f"claimed_head {expect} is not a commit in {root}"
+    # tldr1313: the sibling clone's checked-out HEAD is main, not the
+    # jobs branch the claim came from; the fetched branch head is
+    # FETCH_HEAD. Ancestor + claim-commit search run against it when it
+    # resolves, else HEAD (normal layout, selftest repos).
+    _ref = "FETCH_HEAD" if subprocess.run(
+        ["git", "-C", root, "rev-parse", "-q", "--verify", "FETCH_HEAD^{commit}"],
+        capture_output=True).returncode == 0 else "HEAD"
     if subprocess.run(["git", "-C", root, "merge-base", "--is-ancestor",
-                       expect, "HEAD"], capture_output=True).returncode:
-        return (f"claimed_head {expect} is not an ancestor of HEAD in {root} "
+                       expect, _ref], capture_output=True).returncode:
+        return (f"claimed_head {expect} is not an ancestor of {_ref} in {root} "
                 "(not the head this history was claimed from)")
     # r12: claimed_at 2020 inside the claim commit passed; it must not
     # predate the claimed_head commit (120 s skew, as json_checks
@@ -1076,7 +1101,7 @@ def claimed_head_error(path, expect):
         return (f"claimed_at {fm['claimed_at']} predates the claimed_head "
                 f"commit {head_time} (claimed before that head existed)")
     log = subprocess.run(["git", "-C", root, "log", "--reverse", "--format=%H",
-                          f"-S{expect}", "--", rel], capture_output=True, text=True)
+                          _ref, f"-S{expect}", "--", rel], capture_output=True, text=True)
     claim_commit = None
     for commit in log.stdout.split():
         show = subprocess.run(["git", "-C", root, "show", f"{commit}:{rel}"],
