@@ -1,0 +1,71 @@
+[
+ {
+  "job_id": "DEV-1421a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U14-ravi-R3C.md",
+   "job_instances/PDF-LEGIBILITY-U14-ravi-R3D.md"
+  ],
+  "deletes": [],
+  "lines_added": 225,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "LEGIBILITY U14 ravi R3 back with change: mint R3D at v13 kill 20 CLAIMABLE priority 2 pins exact from R3C; R3C INVALIDATED superseded",
+  "enqueued_at": 1797448921.3283758
+ },
+ {
+  "job_id": "TLDR-1416",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/ASSET-PLAN-U5-ravi-R10-submit.md",
+   "hq/lane_tldr/Context/20261216-1416.md",
+   "hq/lane_tldr/Context/20261216-1416.session.log",
+   "job_instances/ASSET-PLAN-U5-ravi-R10.md",
+   "job_instances/ASSET-PLAN-U5-ravi-R10/asset_plan.json"
+  ],
+  "deletes": [],
+  "lines_added": 2874,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSET-PLAN-U5-ravi-R10 asset plan written, Context 1416 TLDR",
+  "enqueued_at": 1797448923.4342854
+ },
+ {
+  "job_id": "DEV-1425B",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PDF-SEG-DRAFT.review.v16.lock.released-20261216T192203"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "release PDF-SEG-DRAFT review v16 claim (dev1415) after r17 landed",
+  "enqueued_at": 1797448929.1399777
+ },
+ {
+  "job_id": "TLDR-1414d",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/OPS-LANE-RESPOND.fix.v10.lock"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star ledger JOBS derived from test instances (n-2211 agreement), selftest 60/60, ledger rerun",
+  "enqueued_at": 1797448932.6455655
+ }
+]

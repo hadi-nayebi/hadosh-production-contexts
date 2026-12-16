@@ -1,0 +1,23 @@
+session_id: context-worker-20261216-1416-8cb1
+14:17:04 step 1 RUN git fetch muse/sz-jobs; ls previous lane_tldr Context
+14:17:06 step 1 EXIT 0 fetched fresh muse/sz-jobs; previous 1411 TLDR present, resp not yet (one wake, proceed)
+14:17:15 step 1 DECIDE previous 1411 resp now present on re-list; proceed to claim
+14:17:15 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1416 --side ravi --claim
+14:17:31 step 2 EXIT 0 lane_wake output saved scratch/context-1416-wake.txt
+14:17:43 step 3 RUN read history files + instance + type ASSET-PLAN
+14:17:55 step 3 EXIT 0 instance read ASSET-PLAN-U5-ravi-R10 v20 claimed Context-1416
+14:17:55 step 4 RUN read history files heads; registry; transcript; prior U5 plans; pdf info
+14:18:33 step 5 RUN pdfinfo + pdftotext per page; R4 cite/empty distribution
+14:19:01 step 5 EXIT 0 pdf 37 pages; contact sheet rendered; R4 distribution read
+14:19:35 step 6 RUN claimed_head candidate FETCH_HEAD; prior submit note shape; R4 resp decision
+14:20:26 step 7 DECIDE unique-asset rows v20; cited p4.1-p30.1 (53 panels), p1 score-page, p2-p3 blank, p31-p37 appendix, missing .3/.4 slots blank; no SFX per A3, music cue B049 only, void no asset V6; prior DONE R4 on same sha used as cross-check after contact-sheet walk
+14:20:38 step 8 RUN write asset_plan.json + claimed_head + submit note
+14:20:39 step 8 EXIT 0 asset_plan.json 128 rows walked 148 empty 95; claimed_head 4c30cf12 inserted; submit note rows 128
+14:20:47 step 9 RUN deliverable checks verbatim plan_check + asset_checks note
+14:20:58 step 9 EXIT 3/0 plan_check REFUSED only claimed_head git stage (SZ_GIT_ROOT unset verbatim), note OK; checks 1/2
+14:20:58 step 10 RUN plan_check with SZ_GIT_ROOT sibling clone
+14:21:12 step 10 EXIT 3 plan_check with SZ_GIT_ROOT refused only claimed_head unbound (claim queued not landed), earlier stages passed
+14:21:12 step 11 RUN python3 plans/core/jobs/jobs.py seal ASSET-PLAN-U5-ravi-R10
+14:21:41 step 11 EXIT 0 sealed SUBMITTED own 3.7 min
+14:21:41 step 12 RUN write TLDR plans/hq/lane_tldr/Context/20261216-1416.md
+14:22:02 step 13 RUN jobcommit TLDR-1416

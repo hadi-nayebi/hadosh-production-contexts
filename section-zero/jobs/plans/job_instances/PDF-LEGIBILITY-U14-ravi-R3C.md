@@ -97,7 +97,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U14-ravi-R3C
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'LEGIBILITY test unit-14 at v12, ravi copy of noema R3C pins exactly (supersedes ravi R3V11 BLOCKED at seal render_set prefix, engine fixed tldr1313); LEGIBILITY test on unit-14 assembled PDF
   at v12 (supersedes PDF-LEGIBILITY-U14-noema-R3B v11 CLAIMABLE, invalidated watchdog1308: v11 checklist has no measure_method, so a raster/anchor PDF cannot be judged and the method claim is unbound, r-1079);
@@ -201,6 +201,7 @@ history:
 - 2026-12-16T18:29:41+00:00 CLAIMED->KILLED passed kill_at 2026-12-16T18:28:00+00:00 (10 min)
 - '2026-12-16T19:18:15+00:00 KILLED->CLAIMABLE attempt 1: tldr1414: killed at kill_at after Context-1314 claim 13:18 with no submit; change = priority front of reviewer queue and objective note that renders
   land in git (noema R3C renders verified in seal 0621b3c0b, local binary lag is not a blocker); same v12 pins, noema side DONE fail 10/10 stamped ravi-tldr1414'
+- 2026-12-16T19:21:21+00:00 CLAIMABLE->INVALIDATED killed on v12 10-min budget; superseded by PDF-LEGIBILITY-U14-ravi-R3D at v13 20-min
 killed_count: 1
 attempt_history:
 - id: PDF-LEGIBILITY-U14-ravi-R3C
