@@ -105,7 +105,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-DRAFT-U7S2-noema-CONF
 type_version: 15
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'PDF-SEG-DRAFT v15 confirmation round, noema side copy-minted same input queueR273 answering r-1067: unit-07 S2 P3,P4 B068,B068.1; both sides run v15, cross-review, then production unblocks'
 source:
@@ -172,6 +172,7 @@ history:
   exit 0, but jobs.py seal requires os.path.isfile for every non-note deliverable (same defect BLOCKED ravi twin Context-1244); fix seal to accept non-empty dir, then reactivate --change'
 - '2026-12-16T17:55:32+00:00 BLOCKED->CLAIMABLE attempt 1: seal-directory fix landed in jobs.py _deliverable_present (tldr1247, r-1072): non-empty briefs dir now seals; deliverables already 5/5 exit 0 at
   BLOCKED, reactivate to CLAIMABLE for lane reseal, no content change'
+- 2026-12-16T18:01:17+00:00 CLAIMABLE->CLAIMED by Execute-1258
 held_since: '2026-12-16T17:51:32+00:00'
 attempt_history:
 - id: PDF-SEG-DRAFT-U7S2-noema-CONF
@@ -183,10 +184,12 @@ attempt_history:
 changes:
 - 'seal-directory fix landed in jobs.py _deliverable_present (tldr1247, r-1072): non-empty briefs dir now seals; deliverables already 5/5 exit 0 at BLOCKED, reactivate to CLAIMABLE for lane reseal, no content
   change'
-claimed_by: ''
-claimed_at: ''
-kill_at: ''
+claimed_by: Execute-1258
+claimed_at: '2026-12-16T18:01:17+00:00'
+kill_at: '2026-12-16T18:21:17+00:00'
 chain_strikes: 0
+skill_path: plans/job_types/_skills/PDF-SEG-DRAFT.skill.md
+skill_sha: ccdc00e60b3e56a45b334c285066358996be43e82e5445186477325f0a6bdf6a
 ---
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
 ## 1. Start
