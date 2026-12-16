@@ -16,6 +16,9 @@ WARN by default (printed, exit unchanged); --strict turns every WARN into a defe
            tolerance, so equal). Steps with no minutes and variable steps ("(~duration_s + 2 min)") are named.
 - W-NOTE   an hq-note deliverable (kind hq_note or a plans/hq/<inbox>/ path) whose check calls no note-proof mode
            (plans/core/jobs/note_check.py, or an existing <x>_checks.py *note mode): `test -s`/grep only.
+- W-EQUAL  an asset_checks deliverable check whose --equal pairs are comma-joined (k=v,k=v): asset_checks splits
+           --equal on ';', so a comma form refuses every correct note and no instance can seal (LIVE-PROMOTE v4,
+           HARDENING all-types sweep wake1938: 0 current types, gate so it cannot recur). Use 'k=v;k=v'.
 - W-FILL   a <placeholder> used in a deliverable check/path is not named in instance_fill (82 of 141 "fill/paths"
            review lines were "resolve <x> in instance_fill"), or a file deliverable is missing from a spelled-out
            target_files=[...] (written output not in targets = commit_check refusal; an input proof says so with `input: true` on the deliverable). The job file and the inbox note are NOT required in
@@ -93,7 +96,7 @@ def step_minutes(body):
     return sum(v for _, v in steps if v is not None), steps, variable
 
 def warn_text(name, text):
-    """The three shared gates; returns ['W-EST ...', 'W-NOTE ...', 'W-FILL ...']."""
+    """The shared gates; returns ['W-EST ...', 'W-NOTE ...', 'W-EQUAL ...', 'W-FILL ...']."""
     import yaml
     m = re.match(r"---\n(.*?)\n---\n", text, re.S)
     if not m: return []
@@ -118,6 +121,12 @@ def warn_text(name, text):
         if d.get("kind") == "hq_note" or NOTE_PATH.search(str(d.get("path", ""))):
             if not NOTE_PROOF.search(str(d.get("check", ""))):
                 out.append(f"W-NOTE {name}: deliverable {i} proves its hq note with '{str(d.get('check',''))[:40]}…', not a note-proof mode (use plans/core/jobs/note_check.py)")
+    for i, d in enumerate(dl):
+        chk = str(d.get("check", ""))
+        if "asset_checks" in chk:
+            for arg in re.findall(r"--equal\s+('[^']*'|\"[^\"]*\"|\S+)", chk):
+                if re.search(r",[a-z][a-z0-9_]*=", arg.strip("'\"")):
+                    out.append(f"W-EQUAL {name}: deliverable {i} asset_checks --equal pairs are comma-joined ({arg[:60]}); asset_checks splits on ';' so correct notes refuse — use 'k=v;k=v'")
     fill = fields.get("instance_fill", "")
     declared = set(re.findall(r"[a-z][a-z0-9_]*", fill.lower())) | INSTANCE_TOKENS
     used = []
@@ -235,7 +244,14 @@ def main():
         assert not any(x.startswith("W-FILL") for x in warn_text("wk", w_f_ok)), warn_text("wk", w_f_ok)
         w_in = w_f.replace('"resolve={out_file}"', '"resolve={out_file, src_sha}"').replace('path: "<out_file>"', 'input: true, path: "<out_file>"')
         assert not any(x.startswith("W-FILL") for x in warn_text("wi", w_in)), warn_text("wi", w_in)   # marked input proof: clean
-        print(f"check_types --test PASS (good clean, bad refused x{len(got)}; gates W-EST/W-NOTE/W-FILL planted 9/9)")
+        eq = 'deliverables: [{kind: hq_note, path: "plans/hq/<lead_inbox>/<instance_id>-submit.md", check: "python3 plans/core/jobs/asset_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --require result,live_sha --equal live_sha=<live_sha>,live_url=<live_url>"}]'
+        w_eq = re.sub(r"^deliverables: .*$", eq, good, flags=re.M)
+        assert sum(x.startswith("W-EQUAL") for x in warn_text("weq", w_eq)) == 1, warn_text("weq", w_eq)
+        w_eq_ok = w_eq.replace("live_sha=<live_sha>,live_url", "live_sha=<live_sha>;live_url")
+        assert not any(x.startswith("W-EQUAL") for x in warn_text("weqo", w_eq_ok)), warn_text("weqo", w_eq_ok)
+        w_eq_val = w_eq.replace("--equal live_sha=<live_sha>,live_url=<live_url>", "--equal 'ids=a,b,c'")
+        assert not any(x.startswith("W-EQUAL") for x in warn_text("weqv", w_eq_val)), warn_text("weqv", w_eq_val)
+        print(f"check_types --test PASS (good clean, bad refused x{len(got)}; gates W-EST/W-NOTE/W-EQUAL/W-FILL planted 12/12)")
         return 0
     files = sorted(p for p in ROOT.rglob("*.md") if not any(part.startswith("_") for part in p.relative_to(ROOT).parts[:-1]))  # skip _writer, _retired_drafts, _reviews, _claims (2026-12-15: retired drafts were counted)
     errs, warns, checked = [], [], 0
@@ -248,7 +264,7 @@ def main():
     strict = "--strict" in sys.argv
     for e in errs: print("DEFECT", e)
     for w in warns: print(("DEFECT " if strict else "WARN ") + w)
-    by = {k: len({w.split(":")[0].split(" ", 1)[1] for w in warns if w.startswith(k)}) for k in ("W-EST", "W-NOTE", "W-FILL")}
+    by = {k: len({w.split(":")[0].split(" ", 1)[1] for w in warns if w.startswith(k)}) for k in ("W-EST", "W-NOTE", "W-EQUAL", "W-FILL")}
     print(f"check_types: {checked} written type files, {len(errs)} defects; gates (types flagged) "
           + " ".join(f"{k}={v}" for k, v in by.items()) + (" [STRICT]" if strict else " [warn mode; --strict refuses]"))
     return 1 if errs or (strict and warns) else 0
