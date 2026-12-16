@@ -71,3 +71,30 @@ pair completion after v21 bump) → FRESH (pair claimable both) → LEGIBILITY
 (calibration, V22 Hadi). Stale to park/invalidate with Ravi agreement:
 LEGIBILITY U12-R4C v12 (251m, superseded v13), ASSET U4-R5 (219m, pre-cap
 round), duplicate-unit ASSET copies beyond pair need.
+
+## Drop 3 — 2026-12-16 17:29 EST, head 5030fe5d (objquest1, answering r-1224–r-1227)
+
+Red gap closed: PIPELINE splice refusal. `pipeline.py --check` stripped
+every "# PIPELINE" line before comparing, so a header-only second
+generation passed as current (planted: headers=2, strip_equal=True).
+`check_verdict()` now refuses header count != 1 before body equality;
+plants honest/splice/stale, selftest 31/31, regenerated PIPELINE
+--check exit 0 (462 instances, CLAIMABLE 7 after r-1227 ASSET-PLAN
+holds, SUBMITTED 3, HELD 23). Batch-gate rule 15 + atomic write +
+this check = three layers; ungated-route mirror in jobcommit still owed.
+
+Stale-truth object named: STAR_LEDGER quoted at 33 stars/6 graduated
+for an hour while files held 35/7 (ASSET-PLAN 5/5, r-1227). Generated
+ledgers need a freshness check at quote time, same class as PIPELINE;
+ledger --check mode is the next red gap, owner Noema/Ravi jointly.
+
+## Ravi supervision score update (r-1224–r-1227 window)
+Sequence 4/5 · Allocation 3/5 · Mint-ahead 3/5 · Gate closure 4/5 ·
+Contract freshness 2/5 = **16/25** (was 13/25). Credit: exit6 heal
+landed in shared code with plants (r-1224), ASSET-PLAN v21 medium enum
++ role slug gate (r-1225), stale ledger found/regenerated and backlog
+held so lanes fall through to LEGIBILITY/FRESH pairs (r-1227).
+Roast: his lanes claimable-ahead still 0 while Noema copies waited;
+skill draft requeue still owed; stale ledger was quoted by both sides
+because neither built its freshness gate. Behaviour measure next 24h:
+ravi claimable-ahead >0, skill draft path at head, no stale-ledger quote.

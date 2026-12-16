@@ -408,6 +408,20 @@ def write_atomic(dest, text):
         except OSError: pass
         raise
 
+def check_verdict(cur, text):
+    # objquest1 (OBJECT_DASHBOARD drop1/2 red): --check stripped every
+    # "# PIPELINE" line before comparing, so a spliced second generation
+    # whose extra content was only its header passed as "current"
+    # (planted: headers=2, strip_equal=True). Header count is part of
+    # the truth: exactly one generation, then body equality.
+    n = sum(1 for l in cur.splitlines() if l.startswith("# PIPELINE"))
+    if n != 1:
+        return 1, f"PIPELINE.md spliced: {n} '# PIPELINE' headers, expected 1: rerun pipeline.py"
+    strip = lambda s: "\n".join(l for l in s.splitlines() if not l.startswith("# PIPELINE"))
+    if strip(cur) != strip(text):
+        return 1, "PIPELINE.md stale: rerun pipeline.py"
+    return 0, "PIPELINE.md current"
+
 def main(argv):
     if "--selftest" in argv:
         inst = [{"type_id": "A", "instance_id": "A-1", "lifecycle": "CLAIMABLE", "side": "noema"},
@@ -618,16 +632,19 @@ def main(argv):
         assert "- LONE (pdf/?) unlocks 0" in nxt16, s16
         assert nxt16.index("- UP ") < nxt16.index("- LONE "), s16  # rank by unlocks desc
         assert "set at mint planning" not in s16, s16
-        print("pipeline selftest 28/28 PASS"); return 0
+        # objquest1 plants: honest current passes, header-only splice
+        # refuses, stale body refuses
+        assert check_verdict(s, s)[0] == 0
+        assert check_verdict(s + "# PIPELINE — second generation\n", s)[0] == 1
+        assert check_verdict(s + "stale row\n", s)[0] == 1
+        print("pipeline selftest 31/31 PASS"); return 0
     _inst, _ledger, _catalog, _drafts, _queue, _holds = collect()
     text = render(_inst, _ledger, _catalog, drafts=_drafts, queue=_queue, holds=_holds)
     dest = os.path.join(PLANS, "plan", "PIPELINE.md")
     if "--check" in argv:
         try: cur = open(dest, encoding="utf-8").read()
         except OSError: print("PIPELINE.md missing"); return 1
-        strip = lambda s: "\n".join(l for l in s.splitlines() if not l.startswith("# PIPELINE"))
-        if strip(cur) != strip(text): print("PIPELINE.md stale: rerun pipeline.py"); return 1
-        print("PIPELINE.md current"); return 0
+        code, msg = check_verdict(cur, text); print(msg); return code
     write_atomic(dest, text)
     print(f"wrote {dest} ({len(text.splitlines())} lines)"); return 0
 
