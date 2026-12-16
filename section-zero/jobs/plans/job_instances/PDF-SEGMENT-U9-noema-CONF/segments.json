@@ -1,0 +1,21 @@
+{
+ "transcript_sha": "c0e021955a241ad5c656ccdcf1f85d74431e20f1",
+ "unit": "unit-09",
+ "segments": [
+  {"id": "S1", "beats": ["B083", "B083.1", "B084", "B085"],
+   "panels": [{"id": "P1", "beats": ["B083"]}, {"id": "P2", "beats": ["B083.1"]}, {"id": "P3", "beats": ["B084"]}, {"id": "P4", "beats": ["B085"]}],
+   "consolidations": []},
+  {"id": "S2", "beats": ["B085.1", "B086", "B086.1"],
+   "panels": [{"id": "P5", "beats": ["B085.1"]}, {"id": "P6", "beats": ["B086"]}, {"id": "P7", "beats": ["B086.1"]}],
+   "consolidations": []},
+  {"id": "S3", "beats": ["B086.2", "B086.3"],
+   "panels": [{"id": "P8", "beats": ["B086.2"]}, {"id": "P9", "beats": ["B086.3"]}],
+   "consolidations": []},
+  {"id": "S4", "beats": ["B086.4", "B086.5"],
+   "panels": [{"id": "P10", "beats": ["B086.4"]}, {"id": "P11", "beats": ["B086.5"]}],
+   "consolidations": []},
+  {"id": "S5", "beats": ["B086.6"],
+   "panels": [{"id": "P12", "beats": ["B086.6"]}],
+   "consolidations": []}
+ ]
+}

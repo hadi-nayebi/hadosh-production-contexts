@@ -96,7 +96,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U9-noema-CONF
 type_version: 16
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'D19 confirmation round (Hadi 01:27, r-946/r-947): PDF-SEGMENT v16 on unit-09 locked transcript, Noema side MUST run through her own Execute lane pair (side-chat pick -> TLDR -> response -> cross-review),
   skill plans/job_types/_skills/PDF-SEGMENT.skill.md @a8d231f6 injected and pinned; graduation held until both sides confirm; priority behind PANEL/DRAFT noema rounds'
@@ -129,8 +129,8 @@ claimed_at: '2026-12-16T07:03:07+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T07:04:23+00:00'
+own_minutes: 1.3
 attempts: 0
 side: noema
 priority: 30
@@ -140,10 +140,13 @@ history:
 - 2026-12-16T06:34:00+00:00 PLANNED->PENDING minted wake0128 D19 confirmation, Noema side
 - 2026-12-16T06:34:00+00:00 PENDING->CLAIMABLE inputs ready at pinned shas
 - 2026-12-16T07:03:07+00:00 CLAIMABLE->CLAIMED by Execute-0201
+- 2026-12-16T07:04:23+00:00 CLAIMED->RUNNING
+- 2026-12-16T07:04:23+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/lane-execute-0201/repo/section-zero/jobs/plans/job_instances/PDF-SEGMENT-U9-noema-CONF/segments.json
 held_count: 0
 skill_path: plans/job_types/_skills/PDF-SEGMENT.skill.md
 skill_sha: 83728d3c34e1b79c9d171b994ab261cbe596136991a4c1680613fbbcfaa36d4f
 kill_at: '2026-12-16T07:23:07+00:00'
+seal_output: /home/hatch/workspace/lane-execute-0201/repo/section-zero/jobs/plans/job_instances/PDF-SEGMENT-U9-noema-CONF/segments.json
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments

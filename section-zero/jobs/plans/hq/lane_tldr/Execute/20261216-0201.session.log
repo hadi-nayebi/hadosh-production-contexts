@@ -1,0 +1,13 @@
+session_id: execute-0201-worker
+RUN sync head 0ef649df53b2bef0fd17bd690716237cc5788877 fetch 22 exit 0; extra hq_append/HQ/team_post present
+DECIDE types at head OPS-LANE-TLDR v10 OPS-LANE-RESPOND v6 differ from body v9/v5, follow fresh; prev 0151 resp missing one wake only, proceed
+RUN lane_wake --lane Execute --worker Execute-0201 --side noema --claim exit 0 CLAIMED PDF-SEGMENT-U9-noema-CONF kill 07:23:07Z; HISTORY read (ravi-R6 passed 5seg, U8-noema-R5 passed, skill boundary-justification + transcript-order)
+RUN source sha verify compartment/transcript/standards/skill all match pinned exit 0
+RUN claim commit 55b9d2ea70620d3794004c5841f94330b1733c8f parent 026259affbdafe21493af6f09e86c134fffeb1f5 PATCH force=False readback identical exit 0
+DECIDE cut S1 boat carry B083-B085 / S2 pullback language-space reveal B085.1-B086.1 / S3 learned-from-translations equations B086.2-B086.3 / S4 chatbots text-calculator 2017 paper B086.4-B086.5 / S5 return English B086.6; 12 panels one per picture change, no consolidations; converges with ravi-R6 independently
+RUN check1 pdf_segment_check PASS exit 0
+RUN check2 transcript_sha bash/jq true exit 0
+RUN check3 asset_checks note+record-eq OK exit 0
+RUN jobs.py seal exit 0 SUBMITTED own 1.3 done 2026-12-16T07:04:23+00:00
+RUN OPS-LANE-TLDR v10 deliverable checks 1+2 exit 0 (fills report_file=20261216-0201.md lane=Execute)
+RUN seal commit TLDR-0201 instance+segments+submit+TLDR+log via git-data blob API, readback byte-identical at remote head
