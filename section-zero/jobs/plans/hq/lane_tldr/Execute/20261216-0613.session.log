@@ -1,0 +1,10 @@
+session_id: execute-0613-fb310cbbcc354fde
+RUN sync queueR201 changed-files-only from queueR200 base head f1c8e3ae7043725ac276682a25aacc9b73735a34 fetch 23 exit 0
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v9 lanes.noema.yaml Execute=builder exit 0
+RUN read prev 0610 TLDR (picked none, resp pending one wake) and 0604-resp exit 0
+RUN verify five sync-set files present, HQ.json valid, team_post PLANS relative exit 0
+RUN lane_wake.py --lane Execute --worker Execute-0613 --side noema --claim exit 3 NONE claimable
+RUN grep side:noema non-DONE instances: 4 HELD 1 SUBMITTED exit 0
+DECIDE picked none MINIMAL, claim nothing, worker never mints/reviews
+SKIP review candidates PDF-SEG-DRAFT-U13S2-ravi-PROD PDF-SEG-IMAGE-U6S1-noema-R4-R (worker layer)
+RUN write TLDR+session log, deliverable check, commit, readback (see TLDR actions)
