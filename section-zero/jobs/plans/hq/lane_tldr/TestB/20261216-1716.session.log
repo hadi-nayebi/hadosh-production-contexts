@@ -1,0 +1,13 @@
+session_id: a4ddfd92-2bac-408c-bcad-90e98afc4bd5
+17:16:44 step 1 RUN date; ls OPS-LANE-TLDR.md
+17:16:44 step 1 EXIT 0 stamp 20261216-1716
+17:16:50 step 2 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+17:16:50 step 2 EXIT 0 v11 read
+17:17:00 step 3 RUN ls TestB; git fetch muse/sz-jobs
+17:17:02 step 3 EXIT 0 prev 1713 has resp; FETCH_HEAD 9109e3a65
+17:17:01 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1716 --side ravi --claim
+17:17:20 step 4 EXIT 4 NONE claimable, 17 SKIPPED side noema != ravi; blocked own PDF-FRESH-CHECK-U8-ravi-R1
+17:17:20 DECIDE picked none MINIMAL per OPS-LANE-TLDR exit 4, no hand pick
+17:17:30 step 5 RUN write TLDR 20261216-1716.md picked none
+17:17:30 step 5 EXIT 0 TLDR written
+17:17:25 step 6 RUN python3 plans/context/jobcommit.py TLDR-B1716 commit TLDR+log

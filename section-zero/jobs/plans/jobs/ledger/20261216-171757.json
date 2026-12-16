@@ -1,0 +1,77 @@
+[
+ {
+  "job_id": "MAIN-1700r",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Hadi 16:59 role ruling D43 + exit6 root check in lane_wake (selftest 80/80)",
+  "enqueued_at": 1797458469.4264667
+ },
+ {
+  "job_id": "TLDR-B1716",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1716.md",
+   "hq/lane_tldr/TestB/20261216-1716.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1716 MINIMAL picked none exit4",
+  "enqueued_at": 1797459445.718663
+ },
+ {
+  "job_id": "TLDR-1716b",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/_alloc/r-1219.lock",
+   "hq/inbox_ravi/_alloc/r-1220.lock",
+   "hq/inbox_ravi/_alloc/r-1221.lock",
+   "hq/inbox_ravi/_alloc/r-1222.lock",
+   "hq/inbox_ravi/_alloc/r-1223.lock",
+   "hq/inbox_ravi/r-1219.md",
+   "hq/inbox_ravi/r-1220.md",
+   "hq/inbox_ravi/r-1221.md",
+   "hq/inbox_ravi/r-1222.md",
+   "hq/inbox_ravi/r-1223.md"
+  ],
+  "deletes": [],
+  "lines_added": 50,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "share Hadi 17:14-17:16 fix-dont-report ruling r-1219..r-1223",
+  "enqueued_at": 1797459450.6091678
+ },
+ {
+  "job_id": "SWEEP-1717",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261216-1715__context__1715.md",
+   "hq/team_ravi/testb-20261216-1714__testb__1714.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
