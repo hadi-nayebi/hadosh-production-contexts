@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U12S5P11-ravi-PROD
 type_version: 8
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: prompt fix landed upstream, awaiting reactivate
 objective: PANEL-IMAGE production panel P11 image for Unit 12 S5 from DONE PDF-SEG-DRAFT-U12S5-ravi-PROD draft; graduated type, even-unit Ravi scope, mint-ahead tldr0744 (ravi claimable depth 2, Context
   0735/0738 picked-none); CLAIMABLE for lane pick, not a star round, no hand run
@@ -137,6 +137,8 @@ history:
 - 2026-12-16T13:09:27+00:00 CLAIMABLE->CLAIMED by Context-0805
 - 2026-12-16T13:12:11+00:00 CLAIMED->RUNNING
 - 2026-12-16T13:12:11+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U12S5P11-ravi-PROD/P11.png
+- 2026-12-16T13:14:31+00:00 SUBMITTED->IN_REVIEW by Production-agent
+- 2026-12-16T13:14:31+00:00 IN_REVIEW->DONE
 held_since: '2026-12-16T13:04:00+00:00'
 paused_minutes: 0.0
 held_count: 1
@@ -155,6 +157,13 @@ chain_strikes: 0
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U12S5P11-ravi-PROD/P11.png
+reviewed_at: '2026-12-16T13:14:31+00:00'
+review_wait_minutes: 2.3
+review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: backlog review
+  at: '2026-12-16T13:14:31+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start

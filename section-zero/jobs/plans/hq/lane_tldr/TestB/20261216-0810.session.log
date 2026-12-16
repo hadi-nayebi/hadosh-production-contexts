@@ -1,0 +1,17 @@
+session_id: 35656f4c-5515-494a-938b-fe12c625a3e4
+08:12:28 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; read OPS-LANE-TLDR v11 + prev TLDR 0804/resp
+08:12:40 step 1 EXIT 0 fresh head 35f5c8bfc, prev 0804 resp present, OPS-LANE-TLDR v11 read
+08:12:40 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0810 --side ravi --claim
+08:12:58 step 2 EXIT 0 claimed PDF-SEG-IMAGE-U9S2-ravi-PROD history 3 lines
+08:12:58 step 3 RUN read history files + instance + draft + source shas
+08:13:55 step 3 EXIT 0 history read; skill_sha f563cd7b pinned, sources all match pins, draft P5 silent P6 2 balloons P7 1 axis [] all, viewed P5-P7 no text/balloons
+08:13:55 DECIDE bold direction/same/language space, words unchanged, P5 silent, axis [] each
+08:13:55 step 4 RUN write pages.json + submit note with prompt/image shas from provenance
+08:14:06 step 4 EXIT 0 pages.json+submit written shas bound
+08:14:06 step 5 RUN 4 instance deliverable checks verbatim
+08:14:26 step 5 EXIT 0 checks 4/4 pass
+08:14:26 step 6 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U9S2-ravi-PROD --output plans/job_instances/PDF-SEG-IMAGE-U9S2-ravi-PROD/pages.json
+08:14:47 step 6 EXIT 0 seal SUBMITTED own 1.6
+08:14:47 step 7 RUN write TLDR + OPS-LANE-TLDR v11 deliverable checks 1-2 report_file=plans/hq/lane_tldr/TestB/20261216-0810.md lane=TestB
+08:15:05 step 7 EXIT 0 TLDR checks 2/2 pass
+08:15:05 step 8 RUN python3 plans/context/jobcommit.py TLDR-B0810 "TestB 0810 PDF-SEG-IMAGE-U9S2 SUBMITTED" --files instance pages submit TLDR sessionlog --author ravi

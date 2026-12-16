@@ -1,0 +1,60 @@
+[
+ {
+  "job_id": "MAIN-0805a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U10S1-ravi-PROD.md",
+   "job_instances/PDF-SEG-IMAGE-U6S4-ravi-PROD.md",
+   "job_instances/PDF-SEG-IMAGE-U9S2-ravi-PROD.md",
+   "job_instances/PDF-SEG-IMAGE-U9S3-ravi-PROD.md",
+   "job_instances/PDF-SEG-IMAGE-U9S4-ravi-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 930,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint SEG-IMAGE production U9S2 U9S3 U9S4 U6S4 U10S1 ravi-PROD v11 CLAIMABLE (graduated list never empty) + PIPELINE regen",
+  "enqueued_at": 1797426857.4272377
+ },
+ {
+  "job_id": "TLDR-0805",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0805-resp.md",
+   "hq/lane_tldr/Context/20261216-0805-resp.session.log",
+   "job_instances/PDF-PANEL-IMAGE-U12S5P11-ravi-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0805 accept",
+  "enqueued_at": 1797426904.2795208
+ },
+ {
+  "job_id": "TLDR-B0810",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-IMAGE-U9S2-ravi-PROD-submit.md",
+   "hq/lane_tldr/TestB/20261216-0810.md",
+   "hq/lane_tldr/TestB/20261216-0810.session.log",
+   "job_instances/PDF-SEG-IMAGE-U9S2-ravi-PROD.md",
+   "job_instances/PDF-SEG-IMAGE-U9S2-ravi-PROD/pages.json"
+  ],
+  "deletes": [],
+  "lines_added": 106,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0810 PDF-SEG-IMAGE-U9S2 SUBMITTED",
+  "enqueued_at": 1797426905.4320464
+ }
+]
