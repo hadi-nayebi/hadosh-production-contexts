@@ -84,7 +84,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U9-noema-R2
 type_version: 9
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'LEGIBILITY round 2 test on Unit 9 assembled PDF (PDF-ASSEMBLE-U9-ravi-R2 DONE, 12 panels) at v9: canonical pins copied exactly from PDF-LEGIBILITY-U9-ravi-R2 (source set, panel_ids, rule_ids,
   fix_type_ids, chain_makers); D27 mint-ahead same wake (r-1056); CLAIMABLE for lane pick, no hand run; minted queueR271'
@@ -129,8 +129,8 @@ redo_of: ''
 deadline: ''
 claimed_by: Execute-1228
 claimed_at: '2026-12-16T17:33:46+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T17:36:16+00:00'
+own_minutes: 2.5
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -182,7 +182,10 @@ history:
 - 2026-12-16T17:26:56+00:00 PLANNED->PENDING minted
 - 2026-12-16T17:27:05+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T17:33:46+00:00 CLAIMABLE->CLAIMED by Execute-1228
+- 2026-12-16T17:36:16+00:00 CLAIMED->RUNNING
+- 2026-12-16T17:36:16+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/lane-execute-1228/repo/section-zero/jobs/plans/job_instances/PDF-LEGIBILITY-U9-noema-R2/checklist.json
 kill_at: '2026-12-16T17:43:46+00:00'
+seal_output: /home/hatch/workspace/lane-execute-1228/repo/section-zero/jobs/plans/job_instances/PDF-LEGIBILITY-U9-noema-R2/checklist.json
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

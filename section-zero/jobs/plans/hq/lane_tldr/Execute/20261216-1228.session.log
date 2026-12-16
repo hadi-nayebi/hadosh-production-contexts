@@ -1,0 +1,13 @@
+session_id: exec-1228-6a5b7bafcafd
+RUN refresh sync bcce4b9be994 fetch 44 exit 0; types OPS-LANE-TLDR v11 OPS-LANE-RESPOND v9 lanes Execute=builder; five sync-set files present; prev 1225 resp present
+RUN lane_wake Execute-1228 --side noema --claim exit 6 CLAIM-COMMIT FAILED PDF-LEGIBILITY-U10-noema-R1 jobcommit path missing plans/ prefix
+DECIDE verify remote before claim land: remote CLAIMED Forward-1227 collision, duplicate discarded zero credit
+RUN refresh resync d07180d1294da fetch 38 exit 0 local U10 restored Forward-1227
+RUN lane_wake repick exit 6 CLAIM-COMMIT FAILED PDF-LEGIBILITY-U9-noema-R2 same path defect no HISTORY block
+DECIDE remote CLAIMABLE side:noema verified, land claim first via gh helper a0ed3a134574 readback byte-identical
+RUN sha256 pdf 80090bf8 matches fill+record pin exit 0; pdftoppm -scale-to-x 400 render 400x283 exit 0; all 4 pages viewed
+DECIDE caption Helvetica 15/1263 page = ~4.8px at 400px unreadable phone size: 11 panels fail V22, S2:P5 no caption fail V5, fix PDF-ASSEMBLE, fail_count 12 verdict fail
+RUN 4 instance deliverable checks verbatim exit 0 (checklist, pdf_binding, render_width 400, hq_note)
+RUN jobs.py seal exit 0 SUBMITTED own 2.5 min done_at 2026-12-16T17:36:16Z inside kill_at 17:43:46Z
+RUN OPS-LANE-TLDR v11 deliverable checks 2/2 exit 0 (see TLDR checks 6/6)
+DECIDE one seal commit instance+checklist+render-1+submit note+TLDR+session log, readback byte-identical; worker no team/HQ/inbox post, no voice note, no resp pre-write
