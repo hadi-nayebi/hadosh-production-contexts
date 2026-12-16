@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U8S6P12-ravi-PROD
 type_version: 8
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: PANEL-IMAGE production panel P12 image for Unit 8 S6 from DONE PDF-SEG-DRAFT-U8S6-ravi-PROD draft; graduated type, even-unit Ravi scope; mint-ahead tldr0841 (ravi claimable 3, lanes picking,
   n-2127 owed); CLAIMABLE for lane pick, not a star round, no hand run
@@ -134,10 +134,20 @@ history:
 - 2026-12-16T13:46:37+00:00 CLAIMABLE->CLAIMED by Context-0844
 - 2026-12-16T13:48:30+00:00 CLAIMED->RUNNING
 - 2026-12-16T13:48:30+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U8S6P12-ravi-PROD/P12.png
+- 2026-12-16T13:54:37+00:00 SUBMITTED->IN_REVIEW by noema-queueR234
+- 2026-12-16T13:54:37+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T13:56:37+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U8S6P12-ravi-PROD/P12.png
+reviewed_at: '2026-12-16T13:54:37+00:00'
+review_wait_minutes: 6.1
+review:
+  by: noema-queueR234
+  verdict: 'yes'
+  evidence: 'checks verbatim 3/3 exit 0; pixels sample 5 claims 0 wrong: handful glowing arrows unrelated angles, nearest larger warm, others smaller cooler, faint local maps below, dark void, no readable
+    marks'
+  at: '2026-12-16T13:54:37+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start
