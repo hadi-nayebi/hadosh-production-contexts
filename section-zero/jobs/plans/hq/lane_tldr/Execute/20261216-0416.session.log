@@ -1,0 +1,15 @@
+session_id: execute-0416-worker
+RUN sync.py head cd45e12ea8fe8afbfd5ed7e00ed91f8e4a58238c fetch 205 changed-only exit 0; five sync-set files present
+RUN read OPS-LANE-TLDR v10 + OPS-LANE-RESPOND v9 + lanes.noema.yaml Execute=builder exit 0
+RUN read prev 0414 TLDR (no resp at sync head) + 0355 TLDR/resp accept exit 0
+DECIDE types match body v10/v9; 0414 resp missing for first wake after it, not more than one wake, proceed to pick and name it
+RUN lane_wake.py --lane Execute --worker Execute-0416 --side noema --claim exit 0 CLAIMED PDF-SEGMENT-U10-noema-PROD kill 2026-12-16T09:39:43+00:00; WARN unreadable PDF-SEG-IMAGE-U8S1-ravi-R2
+RUN fetch unit-10.json source + git hash-object all three sources exit 0 shas match mint pins
+RUN read transcript straight through (25 beats table order) + unit.id unit-10 + standards groups + skill sha256 83728d3c matches pin + _later exit 0
+DECIDE cut 6 segments at meaning turns, 22 panels one per distinct picture, flat beat list transcript table order incl B094.3 before B094.2 and B088 block, never sorted
+RUN write segments.json + submit note exit 0; deliverable checks: pdf_segment_check exit 1 duplicate panel ids + silent-beat boundaries, transcript_sha exit 0, note checks exit 0
+DECIDE checker refusal fix once: globally unique panel ids P1-P22, silent B091.5/B094.2 moved to start next segment so boundaries fall on sentence ends
+RUN pdf_segment_check exit 0 PASS; transcript_sha check exit 0; note checks exit 0
+RUN jobs.py seal PDF-SEGMENT-U10-noema-PROD exit 0 SUBMITTED own 1.3 min
+RUN OPS-LANE-TLDR v10 deliverable checks report_file plans/hq/lane_tldr/Execute/20261216-0416.md lane Execute exit 0 both
+RUN commit TLDR-0416 instance+segments.json+submit note+TLDR+session log via gh_push call/R blob/tree/commit/PATCH force=False, readback at remote head

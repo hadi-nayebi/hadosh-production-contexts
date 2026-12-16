@@ -123,13 +123,13 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Forward-0415
-claimed_at: '2026-12-16T09:16:54+00:00'
+claimed_by: Execute-0416
+claimed_at: '2026-12-16T09:19:43+00:00'
 maker_run: ''
 held_since: '2026-12-16T08:59:44+00:00'
 held_minutes: 0
-done_at: '2026-12-16T09:17:37+00:00'
-own_minutes: 0.7
+done_at: '2026-12-16T09:21:00+00:00'
+own_minutes: 1.3
 attempts: 0
 run_kind: production
 side: noema
@@ -138,14 +138,14 @@ history:
 - 2026-12-16T08:59:40+00:00 PLANNED->PENDING minted
 - 2026-12-16T08:59:44+00:00 PENDING->HELD waiting plans/context/compartments/unit-10.json
 - 2026-12-16T09:00:00+00:00 HELD->CLAIMABLE inputs ready
-- 2026-12-16T09:16:54+00:00 CLAIMABLE->CLAIMED by Forward-0415
-- 2026-12-16T09:17:37+00:00 CLAIMED->RUNNING
-- 2026-12-16T09:17:37+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/lane-forward-0415/repo/section-zero/jobs/plans/job_instances/PDF-SEGMENT-U10-noema-PROD/segments.json
+- 2026-12-16T09:19:43+00:00 CLAIMABLE->CLAIMED by Execute-0416
+- 2026-12-16T09:21:00+00:00 CLAIMED->RUNNING
+- 2026-12-16T09:21:00+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/lane-execute-0416/repo/section-zero/jobs/plans/job_instances/PDF-SEGMENT-U10-noema-PROD/segments.json
 held_count: 1
-kill_at: '2026-12-16T09:36:54+00:00'
+kill_at: '2026-12-16T09:39:43+00:00'
 skill_path: plans/job_types/_skills/PDF-SEGMENT.skill.md
 skill_sha: 83728d3c34e1b79c9d171b994ab261cbe596136991a4c1680613fbbcfaa36d4f
-seal_output: /home/hatch/workspace/lane-forward-0415/repo/section-zero/jobs/plans/job_instances/PDF-SEGMENT-U10-noema-PROD/segments.json
+seal_output: /home/hatch/workspace/lane-execute-0416/repo/section-zero/jobs/plans/job_instances/PDF-SEGMENT-U10-noema-PROD/segments.json
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments
