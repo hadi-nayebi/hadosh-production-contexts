@@ -572,3 +572,6 @@ routed same run, no star with unrouted finding.
 
 ## Vary the input (Hadi 2026-12-15 23:28)
 Rounds 1-4 all ran Unit 6 (R4 minted U6 before the rule landed, ea74eaf77; kept to avoid churning Noema's asked R4). From round 5 every round takes a NEW real input, never the same unit/segment twice in a row: PDF-SEGMENT r5 = unit-07, r6 = unit-08; PDF-SEG-CONTEXT and PDF-SEG-DRAFT then run on a segment that PDF-SEGMENT produced for that unit. Both sides same input within a round; never rebuild Units 1-5; outputs kept as real drafts closing gaps; Unit 7+ drafts shown to Hadi only after Unit 6 is stamped.
+
+## History injection (Hadi 2026-12-15 23:34) — owed type text
+Picker now injects HISTORY like standards (`core/jobs/history.py`, selftest 7/7; lane_wake prints it after claim, `--top N` flags candidates with history). Redo `-R` and reactivate keep `attempt_history` + `redo_of` link in git. Owed at the next allowed bump (no star loops, run_evidence = first history-injected pair): OPS-LANE-TLDR step 1/TLDR shape gets `history_read:`; OPS-LANE-RESPOND step 2 checks it. Already live in the Context cron body Parts A/B.

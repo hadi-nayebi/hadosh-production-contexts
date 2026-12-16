@@ -1,0 +1,20 @@
+[
+ {
+  "job_id": "LANE-2341",
+  "author": "ravi",
+  "files": [
+   "core/jobs/history.py",
+   "core/jobs/jobs.py",
+   "plan/first-run-campaign-draft.md"
+  ],
+  "deletes": [],
+  "lines_added": 128,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Hadi 23:34 history injection: core/jobs/history.py (selftest 7/7, priority planted test), lane_wake injects HISTORY + --top N, redo/reactivate keep attempt_history; re-apply picker priority lost to sync overwrite of jobs.py (selftest 56/56)",
+  "enqueued_at": 1797395847.2911174
+ }
+]

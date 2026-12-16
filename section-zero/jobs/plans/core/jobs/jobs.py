@@ -342,7 +342,7 @@ def lane_names(lane):
         out |= {r for r, chats in roles.items() if lane in (chats or [])}
     return out
 
-def next_for(lane, tags=None):
+def next_for(lane, tags=None, top=0):
     busy = busy_scopes(); cands = []
     for p, fm, body in all_inst():
         if fm.get("lifecycle") != "CLAIMABLE": continue
@@ -351,9 +351,12 @@ def next_for(lane, tags=None):
         if tags and not set(tags) <= set(fm.get("filter_tags") or []): continue
         sc = fm.get("scope") or {}
         if (tuple(fm.get("target_files") or []), sc.get("beat") or sc.get("scene") or sc.get("segment") or sc.get("unit")) in busy: continue
-        cands.append((fm.get("deadline") or "9999", fm.get("estimated_minutes", 10), fm["instance_id"], p, fm, body))
-    if not cands: return None
-    cands.sort(); return cands[0]
+        # priority (lower = first; lead sets it at mint, default 50) decides before deadline/estimate (Hadi 2026-12-15 23:26)
+        cands.append((int(fm.get("priority", 50)), fm.get("deadline") or "9999", fm.get("estimated_minutes", 10), fm["instance_id"], p, fm, body))
+    if not cands: return [] if top else None
+    cands.sort(key=lambda c: c[:4])
+    if top: return [c[1:] for c in cands[:top]]
+    return cands[0][1:]   # same tuple shape callers expect (deadline, est, id, path, fm, body)
 
 def claim(iid, by):
     p = inst_path(iid); fm, body = read(p)
@@ -432,7 +435,8 @@ def review(iid, by, verdict, evidence):
         return f"ESCALATE {iid}: second failure — diagnose type vs input, no third blind retry"
     new = dict(fm); rid = iid + "-R"
     for k in ("claimed_by", "claimed_at", "done_at", "own_minutes", "kill_at", "review", "history", "seal_output"): new.pop(k, None)
-    new.update(instance_id=rid, redo_of=iid, not_by=[fm.get("claimed_by")], reviewer_cause=evidence, lifecycle="PLANNED")
+    trail = list(fm.get("attempt_history") or []) + [{"id": iid, "by": fm.get("claimed_by"), "at": fm["review"]["at"], "verdict": verdict, "cause": evidence}]
+    new.update(instance_id=rid, redo_of=iid, not_by=[fm.get("claimed_by")], reviewer_cause=evidence, attempt_history=trail, lifecycle="PLANNED")
     move(new, "PENDING", f"redo of {iid}"); write(inst_path(rid), new, body); return rid
 
 def kill_scan(at=None):
@@ -448,6 +452,7 @@ def reactivate(iid, change):
     p = inst_path(iid); fm, body = read(p)
     if fm.get("killed_count", 0) >= 2 and fm.get("lifecycle") == "KILLED":
         move(fm, "ESCALATED", "killed twice"); write(p, fm, body); raise SystemExit(f"{iid} killed twice -> ESCALATED: diagnose type vs input")
+    fm.setdefault("attempt_history", []).append({"id": iid, "by": fm.get("claimed_by"), "at": iso(now()), "verdict": "killed/reactivated", "cause": change})
     for k in ("claimed_by", "claimed_at", "kill_at"): fm.pop(k, None)
     fm["attempts"] = fm.get("attempts", 0) + 1; fm.setdefault("changes", []).append(change)
     move(fm, "CLAIMABLE", f"attempt {fm['attempts']}: {change}"); write(p, fm, body)
