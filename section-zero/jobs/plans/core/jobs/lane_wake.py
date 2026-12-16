@@ -734,7 +734,13 @@ def selftest():
     try: style_for(_sf(15), _sr); raise AssertionError
     except AssertionError: raise
     except ValueError: ok += 1  # 74 unit outside 1-14 STOPs before claim, no guessed space
-    print(f"lane_wake selftest PASS {ok}/74")
+    # 75 failed claim-commit records in the ledger (watchdog1628): the
+    # next wake's refusal names the failed claimer and first_unrefused
+    # falls through instead of re-handing the unclaimable instance
+    _lp2 = os.path.join(_tf.mkdtemp(), "ledger.jsonl")
+    record_claim("ASSET-PLAN-U3-noema-R13", "Execute-1628", path=_lp2, now=2000.0)
+    assert "Execute-1628" in (claim_ledger_refusal("ASSET-PLAN-U3-noema-R13", "Execute-1633", path=_lp2, now=2100.0) or ""); ok += 1
+    print(f"lane_wake selftest PASS {ok}/76")
 
 # Claim-commit gate (r-1034/n-2141, duplicate claim Execute 0810+0834): a claim that only
 # exists in one side's local tree is invisible to the other side until seal, so both can
@@ -876,7 +882,20 @@ def main():
     fm = jobs.claim(iid, a.worker, skill=(sk[0], sk[2]) if sk else None,
                     style=st[2] if st else False)   # D18 skill_sha + D32 style_sha pinned at claim
     ok, detail = claim_commit(iid, a.worker, a.side or side_of(fm))   # claimer's side authors the claim (pool: may be the other side's mint)
-    if not ok: print(f"CLAIM-COMMIT FAILED {iid} by {a.worker}: {detail} — do not work this job; {EXIT6_ROUTE}"); sys.exit(6)
+    if not ok:
+        # watchdog1628: record the failed claim in the local ledger BEFORE
+        # exit 6. The ledger only ever recorded successes, so on a VM where
+        # no claim commit had landed it stayed absent and every builder
+        # wake re-picked the same unclaimable instance (ASSET-PLAN-U3-
+        # noema-R13, twelve wakes, Execute 1628) while 19 claimable copies
+        # waited behind it. Recording makes claim_ledger_refusal skip it
+        # for CLAIM_WINDOW_S and first_unrefused fall through to real work;
+        # the claim itself is still unlanded and EXIT6_ROUTE still owns it
+        # (re-queue the same CLAIM commit, never reactivate). A ledger
+        # write failure must not mask the exit-6 refusal.
+        try: record_claim(iid, a.worker)
+        except Exception as e: print(f"WARN claim ledger record failed for {iid}: {e}")
+        print(f"CLAIM-COMMIT FAILED {iid} by {a.worker}: {detail} — do not work this job; {EXIT6_ROUTE}"); sys.exit(6)
     record_claim(iid, a.worker)
     print(f"claim-commit queued CLAIM-{a.worker} for {iid}")
     # mint-on-claim: claim stands first; top-up failure never breaks it (logs only)

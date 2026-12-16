@@ -241,6 +241,24 @@ def render(inst, ledger, catalog, now=None, gaps=None, drafts=(), queue=None, ho
     # MINT_AHEAD open test instances of it (mint-on-claim's target is per
     # side; both sides together hid the empty ravi builder lane, 14:29).
     lane_claimable = {lane: sum(1 for i in inst if lane in pickable_lanes(i)) for lane in LANES}
+    # Cap-aware owed (n-2231, watchdog1628): room = 5 - stars - in-flight
+    # rounds (distinct -R<n> among open test instances; unroundable open
+    # instances count one each). At room <= 0 the graduation cap forbids
+    # the mint RED LANE EMPTY / MINT-AHEAD THIN would demand, so the type
+    # is cap-bound waiting on pair completion, never mint-owed. A metric
+    # demanding a forbidden action manufactures the next deviation.
+    def cap_room(t):
+        stars = len(ledger.get(t, {}).get("stars") or [])
+        rounds = set()
+        for i in by_type.get(t, []):
+            # inflight = lane_wake INFLIGHT_STATES (OPEN + PENDING), round
+            # parse = lane_wake round_of shape, so both caps agree exactly
+            if i.get("lifecycle") in OPEN_STATES + ("PENDING",) and (i.get("run_kind") or "test") == "test":
+                m = re.search(r"-(?:ravi|noema)-R(\d+)", i.get("instance_id") or "")
+                rounds.add(("R" + m.group(1)) if m else (i.get("instance_id") or "?"))
+        return 5 - stars - len(rounds), stars, len(rounds)
+    cap_bound = {t: cap_room(t) for t in atomic_t if cap_room(t)[0] <= 0
+                 and len(ledger.get(t, {}).get("stars") or []) < 5}
     owed = {}
     for side, role in LANES:
         rows_owed = []
@@ -255,8 +273,9 @@ def render(inst, ledger, catalog, now=None, gaps=None, drafts=(), queue=None, ho
                         if i.get("lifecycle") in OPEN_STATES
                         and (i.get("run_kind") or "test") == "test"
                         and side_of(i) in (side, "pool"))
-            if depth < MINT_AHEAD: rows_owed.append((t, stars, depth))
+            if depth < MINT_AHEAD and t not in cap_bound: rows_owed.append((t, stars, depth))
         owed[(side, role)] = rows_owed
+    thin = [t for t in thin if t not in cap_bound]
     owed_flat = [f"{s}-{r} {t} {d}/{MINT_AHEAD}" for (s, r) in LANES for t, _, d in owed[(s, r)]]
     if thin or owed_flat:
         parts = [f"{t} {openn[t]} (mint_queue {(queue or {}).get(t, 0)})" for t in thin]
@@ -280,6 +299,10 @@ def render(inst, ledger, catalog, now=None, gaps=None, drafts=(), queue=None, ho
     if unpickable:
         out.append(f"RED UNPICKABLE CLAIMABLE {len(unpickable)}: {', '.join(sorted(unpickable))}"
                    " — CLAIMABLE but no lane can pick (side/run_kind/role); fix the mint, not the metric")
+    for t in sorted(cap_bound):
+        _room, _stars, _inflight = cap_bound[t]
+        out.append(f"CAP-BOUND {t}: stars {_stars}/5, {_inflight} round(s) in flight, room {_room} "
+                   "— graduation cap forbids new rounds; waiting on pair completion, mint-ahead yields")
     for side, role in LANES:
         if lane_claimable[(side, role)] == 0 and owed[(side, role)]:
             out.append(f"RED LANE EMPTY {side}-{role}: 0 claimable while rounds owed: "
@@ -412,8 +435,12 @@ def main(argv):
                     {"BP": {"group": "asset", "default_lane": "builder", "side_chats": ["builder"]}},
                     now="T", gaps=set())
         assert "CLAIMABLE-AHEAD PER LANE: ravi-builder 0, ravi-reviewer 0, noema-builder 7, noema-reviewer 0" in s5, s5
-        assert "RED LANE EMPTY ravi-builder: 0 claimable while rounds owed: BP (stars 3/5, ravi open test depth 0/2)" in s5, s5
-        assert s5.count("RED LANE EMPTY") == 1 and "MINT-AHEAD OK" not in s5, s5
+        # watchdog1628 cap-aware: stars 3 + 7 rounds in flight = room -5,
+        # so this 14:29 shape is CAP-BOUND waiting on pairs, not mint-owed
+        # (plant 26 keeps the room>0 RED case). Claimable-ahead still lies
+        # for nobody: ravi-builder 0 is printed, just not demanded a mint.
+        assert "CAP-BOUND BP: stars 3/5, 7 round(s) in flight, room -5" in s5, s5
+        assert "RED LANE EMPTY" not in s5 and "per-lane owed" not in s5, s5
         # 21 balanced lanes: every lane fed, depth met per side -> no RED, OK stands
         bal = [{"type_id": t, "instance_id": f"{t}-{side}-{n}", "lifecycle": "CLAIMABLE",
                 "side": side, "default_lane": role, "run_kind": "test"}
@@ -473,7 +500,22 @@ def main(argv):
                     {"BP": {"stars": []}}, {"BP": {"group": "asset", "default_lane": "builder"}},
                     now="T", gaps=set())
         assert "RED UNPICKABLE CLAIMABLE 1: BP-U1-R1" in s9, s9
-        print("pipeline selftest 25/25 PASS"); return 0
+        # 26 cap-aware (n-2231): stars 3 + 14 open noema rounds, ravi depth 0
+        # is cap-bound waiting on pairs, never RED LANE EMPTY / mint-owed;
+        # a stars-0 type with room still owes and still reds.
+        cap_inst = [{"type_id": "BP", "instance_id": f"BP-U{k}-noema-R{k}",
+                     "lifecycle": "CLAIMABLE", "side": "noema",
+                     "default_lane": "builder", "run_kind": "test"} for k in range(1, 15)]
+        s10 = render(cap_inst, {"BP": {"stars": [1, 2, 3]}},
+                     {"BP": {"group": "asset", "default_lane": "builder"}},
+                     now="T", gaps=set())
+        assert "CAP-BOUND BP: stars 3/5, 14 round(s) in flight, room -12" in s10, s10
+        assert "RED LANE EMPTY" not in s10 and "per-lane owed" not in s10, s10
+        s11 = render([], {"BP": {"stars": []}},
+                     {"BP": {"group": "asset", "default_lane": "builder"}},
+                     now="T", gaps=set())
+        assert "RED LANE EMPTY ravi-builder" in s11 and "CAP-BOUND" not in s11, s11
+        print("pipeline selftest 26/26 PASS"); return 0
     _inst, _ledger, _catalog, _drafts, _queue, _holds = collect()
     text = render(_inst, _ledger, _catalog, drafts=_drafts, queue=_queue, holds=_holds)
     dest = os.path.join(PLANS, "plan", "PIPELINE.md")
