@@ -89,7 +89,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U3T-ravi-R2
 type_version: 5
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'ASSET-ADOPT v5 test round R2 (ravi): adopt Hadi-approved unit-03 PDF plans/context/units/unit-03-APPROVED-v5.pdf into per-side test registry plans/context/assets/registry-test-ravi.json as ADOPT-U3-APPROVED-PDF;
   evidence plans/context/units/unit-03/APPROVED.md names asset_path verbatim; same input both sides, per-side copy so duplicate-adoption refusal does not collide (r-1230/n-2251); test entries never merge
@@ -147,6 +147,7 @@ history:
 - 2026-12-16T22:50:23+00:00 PLANNED->PENDING minted
 - 2026-12-16T22:51:19+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T22:52:22+00:00 CLAIMABLE->CLAIMED by TestB-1749
+- 2026-12-16T22:53:33+00:00 CLAIMED->SUBMITTED checks-3of3-registry-entry-diff_scope-hq_note
 kill_at: '2026-12-16T23:02:22+00:00'
 ---
 

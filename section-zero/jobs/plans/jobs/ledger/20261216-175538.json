@@ -1,0 +1,89 @@
+[
+ {
+  "job_id": "TLDR-1752",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1752-resp.md",
+   "hq/lane_tldr/Context/20261216-1752-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1752",
+  "enqueued_at": 1797461663.2031426
+ },
+ {
+  "job_id": "TLDR-B1749",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/ASSET-ADOPT-U3T-ravi-R2-submit.md",
+   "hq/lane_tldr/TestB/20261216-1749.md",
+   "hq/lane_tldr/TestB/20261216-1749.session.log",
+   "job_instances/ASSET-ADOPT-U3T-ravi-R2.md",
+   "jobs/ctx/TLDR-B1749.md"
+  ],
+  "deletes": [],
+  "lines_added": 67,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 1749 ASSET-ADOPT-U3 SUBMITTED checks 3/3",
+  "enqueued_at": 1797461665.5412629
+ },
+ {
+  "job_id": "TLDR-P1753",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1753.md",
+   "hq/lane_tldr/Production/20261216-1753.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1753 picked none exit4",
+  "enqueued_at": 1797461669.4195645
+ },
+ {
+  "job_id": "CLAIM-Context-1754",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-ADOPT-U1T-ravi-R3.md"
+  ],
+  "deletes": [],
+  "lines_added": 186,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim ASSET-ADOPT-U1T-ravi-R3 by Context-1754 before work",
+  "enqueued_at": 1797461708.0350475
+ },
+ {
+  "job_id": "TLDR-1750",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1749-resp.md",
+   "hq/lane_tldr/TestB/20261216-1749-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1749 accept",
+  "enqueued_at": 1797461710.715359
+ }
+]
