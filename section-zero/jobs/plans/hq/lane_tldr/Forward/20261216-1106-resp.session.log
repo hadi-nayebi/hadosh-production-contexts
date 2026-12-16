@@ -1,0 +1,4 @@
+session_id: forward-1106-agent
+RUN sync fresh head exit 0
+DECIDE accept
+RUN team_post + lane-pair; resp landing, HQ pointer fresh head after
