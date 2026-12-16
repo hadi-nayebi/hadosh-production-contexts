@@ -1,0 +1,14 @@
+session_id: prod-20261216-0732-5e4dd116
+07:33:27 step 1 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0732 --side ravi --run-kind production --claim
+07:33:33 step 1 EXIT 3 picker output saved scratch/prod0732.wake.txt
+07:33:48 step 2 RUN grep CLAIMABLE production instances
+07:33:49 step 2 EXIT 0 claimable counts printed
+07:34:02 DECIDE picked none exit3; ravi queue empty, 6 noema CLAIMABLE; finding mint [L:mint]
+07:34:11 step 3 RUN OPS-LANE-TLDR v11 deliverable1 check on TLDR
+07:34:11 step 3 EXIT 1 tldr check
+07:34:19 step 4 RUN yaml-parsed OPS-LANE-TLDR deliverable1 check
+07:34:19 step 4 EXIT 1 tldr check yaml-parsed
+07:34:40 step 5 RUN jobs.read parsed deliverable1 check
+07:34:41 step 5 EXIT 0 tldr check engine-parsed
+07:34:51 step 6 RUN python3 plans/context/jobcommit.py TLDR-P0732 "Production 0732 picked none" --files plans/hq/lane_tldr/Production/20261216-0732.md plans/hq/lane_tldr/Production/20261216-0732.session.log --author ravi
+07:34:52 step 6 EXIT 0 jobcommit queued TLDR-P0732

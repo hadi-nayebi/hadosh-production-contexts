@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U10S2P9-ravi-PROD
+result: SUBMITTED P9.png 1920x1080, small sail boat left on a glowing blue line with tiny arrow, small warm house lower left on its own glowing warm line with tiny arrow joining beside the boat line into one bright halo centre right, dark void, single full frame, no text, no speech balloons, no collage seam (viewed pixels). Generated verbatim from prompt_file attempt 1. prompt_sha 04a27d2f0737 image_sha 12041f5b9a7f.
