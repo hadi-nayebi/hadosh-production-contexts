@@ -1,0 +1,4 @@
+23:54:54 step 1 RUN verify instance+output+rerun checks+git
+23:55:13 step 1 EXIT 0 SUBMITTED own 2.1, checks rerun 3/3 exit 0, not yet landed; transcript rows not in beat order
+23:55:13 step 2 RUN team_post + HQ + jobcommit
+23:55:33 step 2 EXIT 0 team+HQ+commit above

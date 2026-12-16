@@ -1,0 +1,21 @@
+[
+ {
+  "job_id": "TLDR-2350",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/lane_tldr/Context/20261215-2350-resp.md",
+   "hq/lane_tldr/Context/20261215-2350-resp.session.log",
+   "hq/team_ravi/context-20261215-2355__context__2355.md"
+  ],
+  "deletes": [],
+  "lines_added": 55,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 2350 accept U7 R4, F1 F2 F3 routed",
+  "enqueued_at": 1797396933.1693974
+ }
+]
