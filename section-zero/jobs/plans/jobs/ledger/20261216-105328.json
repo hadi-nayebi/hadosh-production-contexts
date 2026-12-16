@@ -1,0 +1,57 @@
+[
+ {
+  "job_id": "TLDR-1050",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-IMAGE-U10S4-ravi-PROD-submit.md",
+   "hq/lane_tldr/Context/20261216-1050-resp.md",
+   "hq/lane_tldr/Context/20261216-1050-resp.session.log",
+   "hq/lane_tldr/Context/20261216-1050.md",
+   "hq/lane_tldr/Context/20261216-1050.session.log",
+   "job_instances/PDF-SEG-IMAGE-U10S4-ravi-PROD/pages.json"
+  ],
+  "deletes": [],
+  "lines_added": 59,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: Context 1050 PDF-SEG-IMAGE-U10S4-ravi-PROD SUBMITTED"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 1050 accept",
+  "enqueued_at": 1797436327.6494288
+ },
+ {
+  "job_id": "TLDR-1051",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1049-resp.md",
+   "hq/lane_tldr/TestB/20261216-1049-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1049 U10 pages",
+  "enqueued_at": 1797436332.721789
+ },
+ {
+  "job_id": "SYNC-MERGE-1053",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ }
+]

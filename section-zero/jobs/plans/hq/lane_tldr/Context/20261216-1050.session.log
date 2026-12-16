@@ -1,0 +1,20 @@
+session_id: ctx-1050-21ef9a9a
+10:50:21 step 1 RUN ls lane dir; cat OPS-LANE-TLDR.md; head 1047 TLDR+log
+10:50:21 step 1 EXIT 0 type v11 read; prev 1047 paired resp exists; stamp 20261216-1050
+10:50:33 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+10:50:40 step 2 EXIT 0 495993830 PDF-PANEL-IMAGE-U11S5P12-noema-PROD SUBMITTED
+10:50:40 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1050 --side ravi --claim
+10:51:09 step 3 EXIT 0 CLAIMED PDF-SEG-IMAGE-U10S4-ravi-PROD injected history skill type v11
+10:51:09 step 4 RUN read history files + instance + type deliverables + draft
+10:51:25 step 4 EXIT 0 history read; draft P16 silent P17 2 balloons P18 1 axis [] all; example shape noted
+10:51:25 step 5 RUN verify source git hash-object vs pins + provenance shas + build pages.json + submit note
+10:51:40 step 5 EXIT 0 sources 6/6 git pins match; prompt/image sha in provenance; pages+submit written (first build assert on string fills, fixed parse)
+10:51:40 DECIDE bold step back/path/direction verbatim otherwise per skill; P16 silent
+10:51:40 step 6 RUN extract deliverables[].check from instance and run each
+10:51:50 step 6 EXIT 0 deliverable checks 4/4
+10:51:50 step 7 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U10S4-ravi-PROD --output plans/job_instances/PDF-SEG-IMAGE-U10S4-ravi-PROD/pages.json
+10:52:00 step 7 EXIT 0 sealed SUBMITTED own 0.8 claimed_by Context-1050
+10:52:00 step 8 RUN write TLDR 20261216-1050.md; run OPS-LANE-TLDR v11 deliverable checks substituted
+10:52:06 step 8 EXIT 0 TLDR written, OPS-LANE-TLDR v11 checks 2/2
+10:52:06 step 9 RUN python3 plans/context/jobcommit.py TLDR-1050 "Context 1050 PDF-SEG-IMAGE-U10S4-ravi-PROD SUBMITTED" --files instance pages submit TLDR session --author ravi
+10:52:07 step 9 EXIT 0 jobcommit TLDR-1050 queued
