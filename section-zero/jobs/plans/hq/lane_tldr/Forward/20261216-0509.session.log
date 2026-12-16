@@ -1,0 +1,8 @@
+session_id: fwd-185d2c7c15be4aa0
+RUN sync.py muse/sz-jobs head 803fd00323cc2dc53d1d154f9808424bda116ac9 exit 0 (fetch 24, all five sync-set files present)
+RUN read OPS-LANE-TLDR v10 + OPS-LANE-RESPOND v9 + lanes.noema.yaml (Forward builder max_claimed 1) exit 0
+RUN read prev Forward 0506 TLDR + 0506-resp accept landed exit 0
+DECIDE previous pair answered, claiming allowed
+RUN lane_wake.py --lane Forward --worker Forward-0509 --side noema --claim exit 3 (NONE claimable; unreadable R4-R mints both sides)
+SKIP review-instead list: non-maker review work, not builder pick
+DECIDE picked none, MINIMAL TLDR, route unreadable-mint finding to leads via actions
