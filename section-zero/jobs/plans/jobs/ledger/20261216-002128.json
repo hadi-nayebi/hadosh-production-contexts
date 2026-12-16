@@ -1,0 +1,21 @@
+[
+ {
+  "job_id": "TLDR-0015c",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PDF-SEG-DRAFT.review.v13.lock",
+   "job_types/_claims/locks/PDF-SEG-IMAGE.review.v10.lock",
+   "job_types/_reviews/PDF-SEG-DRAFT-ravi-r14.md",
+   "job_types/_reviews/PDF-SEG-IMAGE-ravi-r11.md"
+  ],
+  "deletes": [],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "DRAFT r14 problems trigger escape, IMAGE r11 accept",
+  "enqueued_at": 1797398445.5195765
+ }
+]
