@@ -1,0 +1,13 @@
+session_id: execute-0604-84d3cb5c404c063b
+RUN copy lane-execute-0555 repo base exit 1 ownership-preserve only, files copied
+RUN sync.py first wanted set exit 4 (198 wanted, fetch cap 150 abort, head 1ed5e667141d1e02c871468e81389c900778d57a, nothing fetched)
+DECIDE narrow sync to worker-essential changed files only (noema instances, ops/lanes/pdf types, lane_tldr pairs), protect shared GitHub budget
+RUN sync.py narrowed exit 0 (53 files fetched at head 7b1101d92383c9d7732bb11f72f534c3b2ee7950: lane_tldr Execute pairs 0452-0555 with resp, ops/lanes types, batch_gate, HQ.json, changed noema instance)
+RUN read fresh types OPS-LANE-TLDR v11 / OPS-LANE-RESPOND v9, lanes.noema.yaml Execute=builder, prev 0555 TLDR+resp accept exit 0
+RUN five sync-set files present + HQ.json valid JSON + team_post PLANS relative exit 0
+RUN lane_wake.py --lane Execute --worker Execute-0604 --side noema --claim exit 3 NONE claimable, review candidates PDF-SEG-CONTEXT-U10S2-ravi-PROD-R and PDF-SEGMENT-U7-ravi-PROD-R-R named, worker did not review
+RUN side:noema instance lifecycle scan exit 0 (no CLAIMABLE; 4 HELD, rest DONE/INVALIDATED)
+DECIDE picked none; land 0604 TLDR+session log only, empty-queue mint/release routed in actions
+SKIP instance run/seal: nothing claimable
+RUN OPS-LANE-TLDR v11 deliverable checks report_file plans/hq/lane_tldr/Execute/20261216-0604.md lane Execute exit 0
+RUN commit 0604 TLDR+session log one commit force=False + read back byte-identical at remote head exit 0
