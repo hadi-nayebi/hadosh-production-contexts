@@ -1,0 +1,66 @@
+[
+ {
+  "job_id": "TLDR-0457c",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/ASSET-ADOPT.review.v2.lock",
+   "job_types/_reviews/ASSET-ADOPT-ravi-r2.md"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSET-ADOPT v2 review r2 problems planted",
+  "enqueued_at": 1797415348.2903142
+ },
+ {
+  "job_id": "TLDR-0457d",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-993.lock",
+   "hq/inbox_ravi/r-993.md"
+  ],
+  "deletes": [],
+  "lines_added": 60,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-993 answering n-2087 n-2088",
+  "enqueued_at": 1797415372.3591938
+ },
+ {
+  "job_id": "SYNC-MERGE-0503",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0503",
+  "author": "ravi",
+  "files": [
+   "hq/FOCUS.md"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

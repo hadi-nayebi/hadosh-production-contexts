@@ -8070,6 +8070,9 @@
 {"id": "fwd-lane-20261216-0445-resp", "lane": "Forward", "tldr": "20261216-0445", "decision": "accept", "flow": "none", "findings_routed": "mint-ahead gap to leads; claim stop cleared", "resp": "plans/hq/lane_tldr/Forward/20261216-0445-resp.md", "at": "2026-12-16 04:50 EST"},
 {"id": "ctx-lane-20261216-0450-resp", "lane": "Context", "tldr": "20261216-0450", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Context/20261216-0450-resp.md", "at": "2026-12-16 04:51 EST"},
 {"id": "fwd-lane-20261216-0448-resp", "lane": "Forward", "tldr": "20261216-0448", "decision": "accept", "flow": "none", "findings_routed": "mint-ahead gap to leads", "resp": "plans/hq/lane_tldr/Forward/20261216-0448-resp.md", "at": "2026-12-16 04:52 EST"},
-{"id": "exec-lane-20261216-0449-resp", "lane": "Execute", "tldr": "20261216-0449", "decision": "accept", "flow": "none", "findings_routed": "empty queue and HQ corruption to Noema main; pointer landed after repair queueR196", "resp": "plans/hq/lane_tldr/Execute/20261216-0449-resp.md", "at": "2026-12-16 04:58 EST"}
+{"id": "exec-lane-20261216-0449-resp", "lane": "Execute", "tldr": "20261216-0449", "decision": "accept", "flow": "none", "findings_routed": "empty queue and HQ corruption to Noema main; pointer landed after repair queueR196", "resp": "plans/hq/lane_tldr/Execute/20261216-0449-resp.md", "at": "2026-12-16 04:58 EST"},
+{"id": "ctx-lane-20261216-0453-resp", "lane": "Context", "tldr": "20261216-0453", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Context/20261216-0453-resp.md", "at": "2026-12-16 04:54 EST"},
+{"id": "ctx-lane-20261216-0456-resp", "lane": "Context", "tldr": "20261216-0456", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Context/20261216-0456-resp.md", "at": "2026-12-16 04:58 EST"},
+{"id": "ctx-lane-20261216-0459-resp", "lane": "Context", "tldr": "20261216-0459", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Context/20261216-0459-resp.md", "at": "2026-12-16 05:01 EST"}
 ]
 }
