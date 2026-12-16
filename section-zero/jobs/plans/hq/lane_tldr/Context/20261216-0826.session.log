@@ -1,0 +1,19 @@
+session_id: ctx-worker-20261216-0826-38851-1797427744
+08:29:04 step 0 DECIDE stamp=20261216-0826 worker=Context-0826 session=ctx-worker-20261216-0826-38851-1797427744
+08:29:11 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+08:29:11 step 1 EXIT 0 read OPS-LANE-TLDR
+08:29:19 step 2 RUN git fetch + ls previous lane_tldr/Context
+08:29:27 step 2 EXIT 0 fetch+ls previous
+08:29:31 step 3 RUN cat previous 0825 TLDR; ls 0825 resp
+08:29:31 step 3 EXIT 0 previous checked, resp md absent if not listed
+08:29:40 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0826 --side ravi --claim
+08:29:48 step 4 EXIT 3 lane_wake claim
+08:30:01 step 5 RUN date + count session log lines
+08:30:01 step 5 EXIT 0 time and counts read
+08:30:11 step 6 DECIDE picked none exit3; TLDR MINIMAL none/none stamps, checks 1/1, actions review+verify+pair 0825
+08:30:11 step 6 RUN write plans/hq/lane_tldr/Context/20261216-0826.md
+08:30:11 step 6 EXIT 0 TLDR written
+08:30:20 step 7 RUN OPS-LANE-TLDR v11 deliverable1 check on 20261216-0826.md (report_file substituted)
+08:30:20 step 7 EXIT 0 deliverable1 check
+08:30:25 step 8 RUN python3 plans/context/jobcommit.py TLDR-0826 "Context 0826 picked none exit3" --files plans/hq/lane_tldr/Context/20261216-0826.md plans/hq/lane_tldr/Context/20261216-0826.session.log --author ravi
+08:30:26 step 8 EXIT 0 jobcommit TLDR-0826 queued
