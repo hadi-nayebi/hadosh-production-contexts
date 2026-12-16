@@ -1,0 +1,20 @@
+session_id: prod-0559-7c41d2b8
+05:59:25 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; ls plans/hq/lane_tldr/Production/20261216-0555*
+05:59:35 step 1 EXIT 0 prev 0555 resp present; git log failed 'shallow file has changed' (concurrent fetch), retry fetch
+05:59:35 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format='%H %s' FETCH_HEAD
+06:00:00 step 2 EXIT 0 fresh head 630ab1902f35 batch 05:58:59
+06:00:00 DECIDE prev TLDR answered, proceed claim production
+06:00:00 step 3 RUN cd ~/workspace/section-zero/polish && python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0559 --side ravi --run-kind production --claim
+06:00:37 step 3 EXIT 0 claimed PDF-SEG-DRAFT-U12S5-ravi-PROD (PDF-SEG-DRAFT@v14) P11,P12
+06:00:37 step 4 RUN read instance, context_pack, segments, history files, _later
+06:01:30 step 4 EXIT 0 history+pack+segments read, 3 pinned shas match, no U12S5 panel-image instance minted
+06:01:30 DECIDE purpose verbatim from pack both panels, no axis/scale words so axis_labels empty, beats 1:1 P11/B101.1 P12/B101.2
+06:01:30 step 5 RUN write draft.json briefs/P11.txt briefs/P12.txt briefs/P11.prompt.txt briefs/P12.prompt.txt submit note
+06:02:30 step 5 EXIT 0 draft+briefs+prompts+submit written
+06:02:30 step 6 RUN deliverable checks extracted from instance front matter (5 checks)
+06:02:45 step 6 EXIT 0 instance checks 5/5 exit 0
+06:02:45 step 7 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U12S5-ravi-PROD --output plans/job_instances/PDF-SEG-DRAFT-U12S5-ravi-PROD/draft.json
+06:03:14 step 7 EXIT 0 sealed SUBMITTED own 2.6
+06:03:14 step 8 RUN write TLDR + OPS-LANE-TLDR v11 deliverable checks
+06:04:00 step 8 EXIT 0 TLDR written, OPS checks 2/2 exit 0 (first extraction split on --- inside check, retried with front-matter regex)
+06:04:00 step 9 RUN python3 plans/context/jobcommit.py TLDR-P0559 "Production 0559 PDF-SEG-DRAFT U12S5 P11-P12" --files plans/job_instances/PDF-SEG-DRAFT-U12S5-ravi-PROD.md plans/job_instances/PDF-SEG-DRAFT-U12S5-ravi-PROD/draft.json plans/job_instances/PDF-SEG-DRAFT-U12S5-ravi-PROD/briefs/P11.txt plans/job_instances/PDF-SEG-DRAFT-U12S5-ravi-PROD/briefs/P12.txt plans/job_instances/PDF-SEG-DRAFT-U12S5-ravi-PROD/briefs/P11.prompt.txt plans/job_instances/PDF-SEG-DRAFT-U12S5-ravi-PROD/briefs/P12.prompt.txt plans/hq/inbox_ravi/PDF-SEG-DRAFT-U12S5-ravi-PROD-submit.md plans/hq/lane_tldr/Production/20261216-0559.md plans/hq/lane_tldr/Production/20261216-0559.session.log --author ravi
