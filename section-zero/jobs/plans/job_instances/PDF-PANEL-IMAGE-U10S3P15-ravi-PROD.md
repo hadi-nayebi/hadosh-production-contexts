@@ -77,8 +77,8 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U10S3P15-ravi-PROD
 type_version: 8
-lifecycle: CLAIMABLE
-held_on: ''
+lifecycle: BLOCKED
+held_on: 'prompt wording upstream: 3/3 verbatim generations arrow heads both ways vs brief every arrow same way; reactivate only after prompt changes'
 objective: PANEL-IMAGE production panel P15 image for Unit 10 S3 from DONE PDF-SEG-DRAFT-U10S3-ravi-PROD draft; graduated type, mint-ahead tldr0903 (D24 depth, ravi claimable was 0, Context 0902 picked
   none); collage wording fixed upstream single full-frame before mint (split evidence U8S3P6/U9S4P11); CLAIMABLE lane pick, not a star round; not shown to Hadi before Unit 6 stamped
 source:
@@ -108,8 +108,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Context-0920
+claimed_at: '2026-12-16T14:21:04+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -131,7 +131,12 @@ lead_inbox: inbox_ravi
 history:
 - 2026-12-16T14:07:40+00:00 PLANNED->PENDING minted
 - 2026-12-16T14:07:53+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T14:21:04+00:00 CLAIMABLE->CLAIMED by Context-0920
+- '2026-12-16T14:26:05+00:00 CLAIMED->BLOCKED prompt wording upstream: 3/3 verbatim generations arrow heads both ways vs brief every arrow same way; reactivate only after prompt changes'
+kill_at: '2026-12-16T14:31:04+00:00'
+skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
+skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
+held_since: '2026-12-16T14:26:05+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start

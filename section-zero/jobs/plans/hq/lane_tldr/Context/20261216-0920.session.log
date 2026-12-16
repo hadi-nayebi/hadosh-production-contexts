@@ -1,0 +1,57 @@
+session_id: context-worker-20261216-0920-7f3a
+09:20:02 step 0 DECIDE stamp 0920 from clock; lane Context worker only (Part A), no agent response, no team/HQ posting
+09:20:24 step 1 RUN cat plans/AGENTS.md
+09:20:24 step 1 EXIT 0 Load first: plans/CONTEXT_HUB.md (the one shared map: where every branch, lane, beat file and source lives — https://github.com/hadi-nayebi/hadosh-production-co
+09:20:30 step 2 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+09:20:30 step 2 EXIT 0 ---
+09:20:43 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log --oneline -3 FETCH_HEAD
+09:20:44 step 3 EXIT 0 0a68cbca3 batch 09:20:33: 1 jobs (+109 -6 lines, 9 files)
+09:20:51 step 4 RUN ls plans/hq/lane_tldr/Context/20261216-0911* ; head -20 plans/hq/lane_tldr/Context/20261216-0911.md
+09:20:51 step 4 EXIT 0 plans/hq/lane_tldr/Context/20261216-0911-resp.md
+09:20:57 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0920 --side ravi --claim
+09:21:04 step 5 EXIT 0 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+09:21:16 step 6 RUN for f in plans/job_instances/PDF-PANEL-IMAGE-U10S3P14-ravi-PROD.md plans/job_instances/PDF-PANEL-IMAGE-U10S3P13-ravi-PROD.md plans/hq/lane_tldr/TestB/20261216-0845.md plans/hq/lane_tldr/TestB/20261216-0848-resp.md plans/hq/lane_tldr/TestB/20261216-0848.md plans/job_types/_later/PDF-PANEL-IMAGE.md; do echo ===$f; head -c 1200 $f; echo; done
+09:21:16 step 6 EXIT 0 ===plans/job_instances/PDF-PANEL-IMAGE-U10S3P14-ravi-PROD.md
+09:21:28 step 7 RUN grep -E '^(instance_id|type_version|lifecycle|claimed_by|claimed_at|panel_id|brief_file|prompt_file|draft_file|image_file|provenance_file|note_file|width|height|std_min|skill_sha|objective):' plans/job_instances/PDF-PANEL-IMAGE-U10S3P15-ravi-PROD.md; echo ---BRIEF; cat plans/job_instances/PDF-SEG-DRAFT-U10S3-ravi-PROD/briefs/P15.txt; echo ---PROMPT; cat plans/job_instances/PDF-SEG-DRAFT-U10S3-ravi-PROD/briefs/P15.prompt.txt
+09:21:28 step 7 EXIT 0 instance_id: PDF-PANEL-IMAGE-U10S3P15-ravi-PROD
+09:21:39 step 8 RUN cat plans/job_instances/PDF-PANEL-IMAGE-U10S3P14-ravi-PROD/P14.provenance.txt; echo ---; grep -iE 'image|generate|media' plans/hq/lane_tldr/Context/20261216-0911.session.log | head -20
+09:21:39 step 8 EXIT 0 prompt: plans/job_instances/PDF-SEG-DRAFT-U10S3-ravi-PROD/briefs/P14.prompt.txt (stable prompt verbatim, 1920x1080, attempt 1 this wake)
+09:21:58 step 9 RUN media.image_gen prompt verbatim from P15.prompt.txt size 1920x1080 attempt 1
+09:22:39 step 9 EXIT 0 image generated webp 1920x1080 id 8c27dc3d-c4de-426c-8802-5e69002a3c2a; viewed: arrows point BOTH ways, brief says every arrow same way
+09:22:39 step 9 DECIDE retry once verbatim per skill composition-miss rule, no re-prompt
+09:22:39 step 10 RUN media.image_gen prompt verbatim attempt 2
+09:23:38 step 10 EXIT 0 image generated id fe4d5a95-94bb-405d-a35e-c86bcb7be5fe; viewed: still several left-pointing heads among right-pointing bundle
+09:23:38 step 10 DECIDE one final verbatim attempt 3 before sealing BLOCKED routing prompt upstream; never re-prompt
+09:23:38 step 11 RUN media.image_gen prompt verbatim attempt 3
+09:24:19 step 12 RUN printf '%s step 11 EXIT 0 image id e86b3544-7ad8-4f62-a110-78d5ad5007f9 viewed: foreground heads point to boat, distant heads point opposite; 3/3 verbatim attempts both-ways\n' $(date +%H:%M:%S) >> plans/hq/lane_tldr/Context/20261216-0920.session.log; python3 plans/core/jobs/jobs.py --help 2>&1 | head -40; python3 plans/core/jobs/jobs.py seal --help 2>&1 | head -30
+09:24:19 step 11 EXIT 0 image id e86b3544-7ad8-4f62-a110-78d5ad5007f9 viewed: foreground heads point to boat, distant heads point opposite; 3/3 verbatim attempts both-ways
+09:24:19 step 12 EXIT 0 usage: jobs.py [-h]
+09:24:26 step 13 RUN grep -l '^lifecycle: BLOCKED' plans/job_instances/PDF-PANEL-IMAGE-*.md | head -5; grep -rn 'BLOCKED' plans/core/jobs/jobs.py | head -20; date +%H:%M:%S
+09:24:26 step 13 EXIT 0 13:  state     INSTANCE STATE [--note TEXT]     move lifecycle (RUNNING, BLOCKED, ...); validates the transition
+09:24:43 step 14 RUN grep -l 'submitted none (BLOCKED)' plans/hq/lane_tldr/Context/*.md | tail -3
+09:24:43 step 14 EXIT 0 plans/hq/lane_tldr/Context/20261216-0653.md
+09:24:53 step 15 RUN cat plans/hq/lane_tldr/Context/20261216-0754.md
+09:24:53 step 15 EXIT 0 [LANE TLDR · STANDARD] Context 0754
+09:25:02 step 16 RUN grep -E 'step (6|7|8) ' plans/hq/lane_tldr/Context/20261216-0911.session.log; cat plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U10S3P14-ravi-PROD-submit.md
+09:25:02 step 16 EXIT 0 09:16:27 step 6 RUN convert webp to target P14.png + identify
+09:25:13 step 17 RUN mkdir -p plans/job_instances/PDF-PANEL-IMAGE-U10S3P15-ravi-PROD && python3 -c \"from PIL import Image; im=Image.open('/home/hatch/workspace/imagine_media/media-generation-p15-purpose-show-every-inventi-0-e86b3544-7ad8-4f62-a110-78d5ad5007f9.webp').convert('RGB'); im.save('plans/job_instances/PDF-PANEL-IMAGE-U10S3P15-ravi-PROD/P15.png'); print(im.size)\" && sha256sum plans/job_instances/PDF-SEG-DRAFT-U10S3-ravi-PROD/briefs/P15.prompt.txt plans/job_instances/PDF-PANEL-IMAGE-U10S3P15-ravi-PROD/P15.png
+09:25:13 step 17 EXIT 2 /bin/sh: 1: Syntax error: "(" unexpected
+09:25:33 step 18 RUN python3 ~/workspace/scratch/conv0920.py
+09:25:33 step 18 EXIT 0 (1920, 1080)
+09:26:05 step 19 RUN python3 plans/core/jobs/jobs.py state PDF-PANEL-IMAGE-U10S3P15-ravi-PROD BLOCKED --note 'prompt wording upstream: 3/3 verbatim generations arrow heads both ways vs brief every arrow same way; reactivate only after prompt changes' ; grep -E '^(lifecycle|claimed_by|held_on):' plans/job_instances/PDF-PANEL-IMAGE-U10S3P15-ravi-PROD.md; date +%H:%M:%S
+09:26:05 step 19 EXIT 0 BLOCKED
+09:26:15 step 20 RUN python3 plans/core/jobs/jobs.py check PDF-PANEL-IMAGE-U10S3P15-ravi-PROD
+09:26:15 step 20 EXIT 2 usage: jobs.py check [-h] --changed CHANGED [--before-dir BEFORE_DIR]
+09:26:25 step 21 RUN grep -E 'step (9|10|12) ' plans/hq/lane_tldr/Context/20261216-0911.session.log; grep -c deliverables plans/job_instances/PDF-PANEL-IMAGE-U10S3P15-ravi-PROD.md
+09:26:25 step 21 EXIT 0 09:17:13 step 9 RUN jobs.py check PDF-PANEL-IMAGE-U10S3P14-ravi-PROD
+09:26:48 step 22 RUN python3 ~/workspace/scratch/checks0920.py
+09:26:50 step 22 EXIT 0 deliverables: [('image', 'plans/job_instances/PDF-PANEL-IMAGE-U10S3P15-ravi-PROD/P15.png'), ('provenance', 'plans/job_instances/PDF-PANEL-IMAGE-U10S3P15-ravi-PR
+09:27:05 step 23 RUN grep -c ' RUN ' plans/hq/lane_tldr/Context/20261216-0920.session.log; grep -c DECIDE plans/hq/lane_tldr/Context/20261216-0920.session.log; grep -c UNCLEAR plans/hq/lane_tldr/Context/20261216-0920.session.log; grep -c BLOCKED plans/hq/lane_tldr/Context/20261216-0920.session.log; grep -c SKIP plans/hq/lane_tldr/Context/20261216-0920.session.log; date +%H:%M:%S
+09:27:05 step 23 EXIT 0 25
+09:27:41 step 24 RUN printf '%s step 2 BLOCKED arrow direction both ways 3/3 verbatim, prompt wording upstream\n' $(date +%H:%M:%S) >> plans/hq/lane_tldr/Context/20261216-0920.session.log; python3 ~/workspace/scratch/checks0920.py tldr
+09:27:41 step 2 BLOCKED arrow direction both ways 3/3 verbatim, prompt wording upstream
+09:27:43 step 24 EXIT 1 deliverables: [('image', 'plans/job_instances/PDF-PANEL-IMAGE-U10S3P15-ravi-PROD/P15.png'), ('provenance', 'plans/job_instances/PDF-PANEL-IMAGE-U10S3P15-ravi-PR
+09:28:21 step 25 RUN python3 ~/workspace/scratch/checks0920.py tldr
+09:28:23 step 25 EXIT 0 deliverables: [('image', 'plans/job_instances/PDF-PANEL-IMAGE-U10S3P15-ravi-PROD/P15.png'), ('provenance', 'plans/job_instances/PDF-PANEL-IMAGE-U10S3P15-ravi-PR
+09:28:45 step 26 RUN python3 plans/context/jobcommit.py TLDR-0920 'Context 0920 PDF-PANEL-IMAGE-U10S3P15-ravi-PROD BLOCKED' --files plans/job_instances/PDF-PANEL-IMAGE-U10S3P15-ravi-PROD.md plans/job_instances/PDF-PANEL-IMAGE-U10S3P15-ravi-PROD/P15.png plans/job_instances/PDF-PANEL-IMAGE-U10S3P15-ravi-PROD/P15.provenance.txt plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U10S3P15-ravi-PROD-submit.md plans/hq/lane_tldr/Context/20261216-0920.md plans/hq/lane_tldr/Context/20261216-0920.session.log --author ravi
+09:28:47 step 26 EXIT 0 2026-12-16 09:28:47 QUEUED TLDR-0920 report/done: Context 0920 PDF-PANEL-IMAGE-U10S3P15-ravi-PROD BLOCKED (7 files, depth 1)

@@ -1,0 +1,18 @@
+session_id: worker-prod-20261216-0924-a1
+09:25:26 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short FETCH_HEAD
+09:25:27 step 1 EXIT 0 3fb9d99fc
+09:25:45 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0924 --side ravi --run-kind production --claim
+09:25:53 step 2 EXIT 0 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+09:26:09 step 3 RUN cat instance brief prompt history-files
+09:26:09 step 3 EXIT 0 instance+brief+prompt+history read
+09:26:26 step 4 RUN media.image_gen size=1920x1080 prompt=verbatim P16.prompt.txt
+09:27:02 step 4 EXIT 0 generated 1920x1080 webp
+09:27:02 step 5 RUN python3 PIL convert webp->P16.png + dims
+09:27:03 step 5 EXIT 0 P16.png written
+09:27:54 step 6 RUN write provenance+submit, run 3 deliverable checks
+09:27:56 step 6 EXIT 0 provenance+submit written, checks run (see TLDR)
+09:28:23 step 7 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U10S4P16-ravi-PROD (args per help)
+09:28:44 step 7 EXIT 0 seal
+09:29:11 DECIDE attempt1 viewed: single full-frame, no collage/seam/text/figures, seal
+09:29:11 step 8 RUN write TLDR + jobcommit TLDR-P0924
+09:29:27 step 8 EXIT 0 jobcommit TLDR-P0924

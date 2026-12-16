@@ -1,0 +1,18 @@
+session_id: worker-testb-20261216-0925-9a72d9f680f0
+09:26:45 step 1 RUN cd ~/workspace/section-zero/polish && ls plans/hq/lane_tldr/TestB/ | tail -20; head -n 200 plans/job_types/ops/OPS-LANE-TLDR.md
+09:26:45 step 1 EXIT 0 OPS-LANE-TLDR v11 read; latest TLDR 0923, no resp for 0913/0920/0923 locally
+09:27:08 step 2 RUN cat plans/hq/lane_tldr/TestB/20261216-0923.md and its session log; date
+09:27:08 step 2 EXIT 0 0923 picked-none gated by unanswered 0913/0920 under do_not_pick_when
+09:27:24 step 3 RUN mkdir -p plans/hq/lane_tldr/TestB; generate worker session id; ls lane dir tail
+09:27:24 step 3 EXIT 0 session id minted; still no -resp for 0913/0920/0923 locally
+09:27:47 step 4 RUN read plans/AGENTS.md head; cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse --short FETCH_HEAD; git ls-tree lane_tldr/TestB tail
+09:27:47 step 4 EXIT 0 fresh head c36a6989c; no -resp for 0913/0920/0923 in fresh git
+09:28:19 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0925 --side ravi --top 3
+09:28:19 step 5 EXIT 0 NEXT PDF-PANEL-IMAGE-U10S4P17-ravi-PROD claimable; no claim made
+09:28:19 step 6 DECIDE claim nothing: OPS-LANE-TLDR v11 do_not_pick_when, TLDRs 0913/0920/0923 unanswered more than one wake
+09:28:19 step 6 SKIP lane_wake --claim, gated by unanswered responses
+09:28:36 step 7 RUN write plans/hq/lane_tldr/TestB/20261216-0925.md
+09:28:36 step 7 EXIT 0 MINIMAL picked-none TLDR written
+09:29:03 step 8 RUN OPS-LANE-TLDR v11 deliverable-1 check on 20261216-0925.md (front matter parsed by --- lines, report_file substituted)
+09:29:03 step 8 EXIT 0 deliverable-1 check
+09:29:03 step 9 RUN python3 plans/context/jobcommit.py TLDR-B0925 "TestB 0925 MINIMAL picked none, respond gate" --files plans/hq/lane_tldr/TestB/20261216-0925.md plans/hq/lane_tldr/TestB/20261216-0925.session.log --author ravi

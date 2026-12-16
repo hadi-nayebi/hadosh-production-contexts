@@ -1,0 +1,62 @@
+[
+ {
+  "job_id": "TLDR-0920",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0920.md",
+   "hq/lane_tldr/Context/20261216-0920.session.log",
+   "job_instances/PDF-PANEL-IMAGE-U10S3P15-ravi-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U10S3P15-ravi-PROD/P15.png",
+   "job_instances/PDF-PANEL-IMAGE-U10S3P15-ravi-PROD/P15.provenance.txt",
+   "jobs/ctx/TLDR-0920.md"
+  ],
+  "deletes": [],
+  "lines_added": 103,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 0920 PDF-PANEL-IMAGE-U10S3P15-ravi-PROD BLOCKED",
+  "enqueued_at": 1797431326.9919147
+ },
+ {
+  "job_id": "TLDR-B0925",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0925.md",
+   "hq/lane_tldr/TestB/20261216-0925.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0925 MINIMAL picked none, respond gate",
+  "enqueued_at": 1797431366.7253153
+ },
+ {
+  "job_id": "TLDR-P0924",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-PANEL-IMAGE-U10S4P16-ravi-PROD-submit.md",
+   "hq/lane_tldr/Production/20261216-0924.md",
+   "hq/lane_tldr/Production/20261216-0924.session.log",
+   "job_instances/PDF-PANEL-IMAGE-U10S4P16-ravi-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U10S4P16-ravi-PROD/P16.png",
+   "job_instances/PDF-PANEL-IMAGE-U10S4P16-ravi-PROD/P16.provenance.txt",
+   "jobs/ctx/TLDR-P0924.md"
+  ],
+  "deletes": [],
+  "lines_added": 69,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Production 0924 PDF-PANEL-IMAGE-U10S4P16-ravi-PROD SUBMITTED",
+  "enqueued_at": 1797431367.5730624
+ }
+]
