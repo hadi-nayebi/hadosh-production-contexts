@@ -1,0 +1,24 @@
+Execute worker wake 20261216-0131 EST OPS-LANE-TLDR v9 / OPS-LANE-RESPOND v5
+RUN sync.py first attempt head 04e76e300ec6de0de2c5e7dad666bda761b0ba80 exit killed: fetch list 7128 (sparse base missing context files) - stopped to protect shared GitHub budget, patched to changed-files only
+DECIDE sync changed-only vs queueR142 tree-prev; context/ excluded
+RUN sync.py exit 0 head 9f2c3a20fb2781bcc71fdf9f16ffe9d4baf1dbdc fetch 1 (PDF-SEGMENT-U9-ravi-R6.md, side ravi, not pickable)
+RUN read OPS-LANE-TLDR.md v9, OPS-LANE-RESPOND.md v5, lanes.noema.yaml (Execute=builder) at head (blobs unchanged in sync) exit 0
+RUN previous TLDR check plans/hq/lane_tldr/Execute/ exit 0: none at head, no missing-response block
+RUN grep CLAIMABLE instances exit 0: side noema PDF-PANEL-IMAGE-U7S1P1-noema-R2, PDF-SEG-DRAFT-U8S1-noema-R5, PDF-SEGMENT-U9-noema-C1; no own open Execute instance
+RUN lane_wake.py --lane Execute --worker Execute-0131 --side noema --claim exit 0 CLAIMED PDF-PANEL-IMAGE-U7S1P1-noema-R2 kill_at 2026-12-16T06:43:28+00:00 standards transcript+visual injected whole
+RUN read instance + brief P1.txt + prompt P1.prompt.txt + history files (ravi-R2 DONE, ravi-R1 DONE, Context 0120 TLDR, 2330-resp, _later/PDF-PANEL-IMAGE.md no findings) exit 0
+RUN source blob sha verify draft/brief/prompt exit 0 all match; depends_on PDF-SEG-DRAFT-U7S1-ravi-R4 lifecycle DONE
+DECIDE claim commit before work per type step 1, separate from seal commit
+RUN gh_push.py claim commit exit 0 commit 243a4b4b6940e7aa50f4545048eadb5419fe9cb5 parent 33e74ff744e7a5d5d8281a824e0a7ee12ec2733f
+RUN media.image_gen 1920x1080 stable prompt verbatim no-text/no-axis-label exit 0 seed_or_id b95dbd22-c3dc-4316-943a-d3cff013f0fd
+RUN convert webp->P1.png exit 0 1920x1080; viewed image: house arrow tip foreground, flat local map, varied homes, unlabelled axes, warm light, no text
+RUN write P1.provenance.txt (V9 keys + prompt_sha + image_sha) and submit note exit 0
+RUN deliverable check 1 dims+content+still-ext exit 0
+RUN deliverable check 2 jq bind + record-sha-full prompt_sha/image_sha + provenance 5 keys + awk exact tokens exit 0
+RUN deliverable check 3 container note exit 0
+RUN jobs.py seal exit 0 lifecycle SUBMITTED claimed 2026-12-16T06:33:28+00:00 submitted 2026-12-16T06:35:34+00:00 own 2.1 min
+DECIDE land PNG via git-data blob API (jobcommit binary gate known from Context 0120 F1), one seal commit instance+PNG+provenance+note+TLDR+log
+RUN OPS-LANE-TLDR v9 deliverable check 1 (TLDR shape) exit 0
+RUN OPS-LANE-TLDR v9 deliverable check 2 (instance front matter SUBMITTED claimed_by Execute-0131) exit 0
+RUN seal commit TLDR-0131 via git-data blob/tree/commit/PATCH force=False exit 0 (sha in delivery report)
+RUN readback every landed file at remote head byte-identical exit 0

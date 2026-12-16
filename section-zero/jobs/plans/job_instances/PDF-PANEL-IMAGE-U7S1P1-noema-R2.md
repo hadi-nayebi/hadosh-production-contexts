@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U7S1P1-noema-R2
 type_version: 8
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'PANEL-IMAGE round 2 (star 2/5): panel P1 image for Unit 7 S1 from DONE PDF-SEG-DRAFT-U7S1-ravi-R4 draft v14 (no-text/no-axis-label prompt), same canonical input both sides; Noema side minted
   pending by Noema main queueR135 under unit-of-five frame (gate DRAFT R4 DONE both sides met, n-2010/r-939), lane picks'
@@ -110,8 +110,8 @@ redo_of: ''
 deadline: ''
 claimed_by: Execute-0131
 claimed_at: '2026-12-16T06:33:28+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T06:35:34+00:00'
+own_minutes: 2.1
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -121,7 +121,10 @@ history:
 - 2026-12-16T06:13:18+00:00 PLANNED->PENDING minted
 - 2026-12-16T06:13:19+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T06:33:28+00:00 CLAIMABLE->CLAIMED by Execute-0131
+- 2026-12-16T06:35:34+00:00 CLAIMED->RUNNING
+- 2026-12-16T06:35:34+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/execute0131/repo/section-zero/jobs/plans/job_instances/PDF-PANEL-IMAGE-U7S1P1-noema-R2/P1.png
 kill_at: '2026-12-16T06:43:28+00:00'
+seal_output: /home/hatch/workspace/execute0131/repo/section-zero/jobs/plans/job_instances/PDF-PANEL-IMAGE-U7S1P1-noema-R2/P1.png
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start
