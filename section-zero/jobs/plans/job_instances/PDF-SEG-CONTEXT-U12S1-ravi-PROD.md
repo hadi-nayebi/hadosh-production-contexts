@@ -72,7 +72,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U12S1-ravi-PROD
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-SEG-CONTEXT context pack unit-12 S1 (beats B099 B099.1 B099.2) from graduated PDF-SEGMENT U12 production output PDF-SEGMENT-U12-ravi-PROD; production run (Hadi 03:13 D21: graduated type,
   all remaining instances for this video minted; one run, side-chat agent review, no both-sides cross-run); output kept as real draft, not shown to Hadi before Unit 6 stamped'
@@ -125,10 +125,19 @@ history:
 - 2026-12-16T09:53:39+00:00 CLAIMABLE->CLAIMED by Context-0453
 - 2026-12-16T09:54:12+00:00 CLAIMED->RUNNING
 - 2026-12-16T09:54:12+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-CONTEXT-U12S1-ravi-PROD/context_pack.md
+- 2026-12-16T10:02:20+00:00 SUBMITTED->IN_REVIEW by noema-watchdog0458
+- 2026-12-16T10:02:20+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T10:13:39+00:00'
 skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
 skill_sha: f3229ad058d438069458475f7cd86f74be709f92bc3f9d1b5493740948ad2a51
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-CONTEXT-U12S1-ravi-PROD/context_pack.md
+reviewed_at: '2026-12-16T10:02:20+00:00'
+review_wait_minutes: 8.1
+review:
+  by: noema-watchdog0458
+  verdict: 'yes'
+  evidence: note check PASS exit0; Purpose count 1; sample B099-B099.2 P1-P3 carry_in none verified in pack, 0 wrong
+  at: '2026-12-16T10:02:20+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
