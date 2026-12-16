@@ -1,0 +1,16 @@
+session_id: a0df4b20-da56-4278-b380-a5ae825975ba
+18:19:21 step 1 RUN date; ls plans/hq/lane_tldr/Context/ | tail -20; cat plans/job_types/ops/OPS-LANE-TLDR.md
+18:19:21 step 1 EXIT 0 OPS-LANE-TLDR v11 read; previous 1814 TLDR present, no 1814 resp yet (one wake, claim allowed)
+18:19:34 step 2 RUN cat 20261216-1814.md + session log + 1811-resp.md; create session log 20261216-1817
+18:19:34 step 2 EXIT 0 1814 picked none exit 4 sixth straight; A-4 open; session_id minted
+18:19:46 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+18:19:53 step 3 EXIT 0 A-4 REPEATED age 2 runs/6m; lens next communication
+18:19:53 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+18:20:06 step 4 EXIT 0 fetch_exit:0 a0d9b14a7 TLDR-1815 Forward MINIMAL picked none resp gate
+18:20:06 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1817 --side ravi --claim
+18:21:41 step 5 EXIT 3 killed none, unlocked 0, running own none, blocked own none; NONE claimable; review instead ASSET-ADOPT-U4-noema-T2, ASSET-ADOPT-U5T-ravi-R4, ASSET-PLAN-U1-noema-R16-R
+18:21:41 DECIDE picked none exit 3 seventh straight is mint fault; reprint open A-4, do not mint duplicate ask
+18:21:41 step 6 RUN write TLDR plans/hq/lane_tldr/Context/20261216-1817.md
+18:21:41 step 6 EXIT 0 TLDR written
+18:21:50 step 7 RUN OPS-LANE-TLDR deliverable1 check on 1817 TLDR && jobcommit TLDR-1817 --files TLDR session-log asks.jsonl --author ravi
+18:22:05 step 7 EXIT 0 deliverable1 check exit 0; jobcommit queued TLDR-1817 (see TLDR commit line)
