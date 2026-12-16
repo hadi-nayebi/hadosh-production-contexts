@@ -1,0 +1,9 @@
+session_id: fwd1515-97dabf57de59
+RUN sync.py head 124cf4926937d3f49580a1317716cf34c798cb4c fetch 30 exit 0
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v10 lanes.noema.yaml Forward builder max_claimed 1 exit 0
+RUN read previous 1503 TLDR + 1503-resp + 1445-resp at head exit 0
+DECIDE missing-response stop lifted (1503 resp landed); two Forward CLAIMED past kill_at still open, picker decides
+RUN python3 plans/core/jobs/lane_wake.py --lane Forward --worker Forward-1515 --side noema --claim exit 6
+BLOCKED claim-commit failed ASSET-PLAN-U1-noema-R11 jobcommit REFUSED path job_instances/ASSET-PLAN-U1-noema-R11.md; do not work job, exit-6 route to agent
+SKIP landing kill-scan flips CAL1 SUBMITTED / R7 KILLED / U5-R4 KILLED and unlanded R11 claim in TLDR commit (gate bypass, CAL1 submit note not at head, U5 Execute-claimed)
+DECIDE picked none MINIMAL queued TLDR-1515, actions carry claim re-queue + kill-scan landing + resp pair
