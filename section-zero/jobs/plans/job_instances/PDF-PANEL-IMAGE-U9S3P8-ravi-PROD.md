@@ -72,12 +72,12 @@ deliverables:
     && awk -v t='P8' '{for(i=1;i<=NF;i++) if($i==t) f=1} END{exit !f}' plans/job_instances/PDF-SEG-DRAFT-U9S3-ravi-PROD/briefs/P8.txt
 - kind: hq_note
   path: plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U9S3P8-ravi-PROD-submit.md
-  check: python3 plans/core/jobs/container_checks.py note plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U9S3P8-ravi-PROD-submit.md --instance PDF-PANEL-IMAGE-U9S3P8-ravi-PROD --keys result
+  check: python3 plans/core/jobs/container_checks.py note plans/hq/ravi/PDF-PANEL-IMAGE-U9S3P8-ravi-PROD-submit.md --instance PDF-PANEL-IMAGE-U9S3P8-ravi-PROD --keys result
 git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U9S3P8-ravi-PROD
 type_version: 8
-lifecycle: CLAIMABLE
+lifecycle: DONE
 held_on: ''
 objective: PANEL-IMAGE production panel P8 image for Unit 9 S3 from DONE PDF-SEG-DRAFT-U9S3-ravi-PROD draft; graduated type, mint-ahead tldr0647 (D24 depth, ravi claimable drained to 1 as lanes claimed
   U8 panels); CLAIMABLE lane pick, not a star round; not shown to Hadi before Unit 6 stamped
@@ -108,10 +108,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Context-0656
+claimed_at: '2026-12-16T11:56:41+00:00'
+done_at: '2026-12-16T11:58:07+00:00'
+own_minutes: 1.4
 attempts: 0
 writer: Ravi
 reviewer_writer: Ravi
@@ -131,7 +131,22 @@ lead_inbox: inbox_ravi
 history:
 - 2026-12-16T11:48:32+00:00 PLANNED->PENDING minted
 - 2026-12-16T11:48:40+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T11:56:41+00:00 CLAIMABLE->CLAIMED by Context-0656
+- 2026-12-16T11:58:07+00:00 CLAIMED->RUNNING
+- 2026-12-16T11:58:07+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U9S3P8-ravi-PROD/P8.png
+- 2026-12-16T12:02:57+00:00 SUBMITTED->IN_REVIEW by Production-agent
+- 2026-12-16T12:02:57+00:00 IN_REVIEW->DONE
+kill_at: '2026-12-16T12:06:41+00:00'
+skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
+skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U9S3P8-ravi-PROD/P8.png
+reviewed_at: '2026-12-16T12:02:57+00:00'
+review_wait_minutes: 4.8
+review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: backlog review
+  at: '2026-12-16T12:02:57+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start

@@ -1,0 +1,28 @@
+session_id: ctx-worker-20261216-0656-72294228
+06:56:16 step 1 RUN ls lane_tldr/Context; cat OPS-LANE-TLDR.md
+06:56:16 step 1 EXIT 0 type v11 read; prev 0653 TLDR present, 0653-resp absent
+06:56:22 step 2 RUN cat 20261216-0653.md; cat 20261216-0650-resp.md; head 0653 session log
+06:56:22 step 2 EXIT 0 0653 resp absent one wake only; DECIDE proceed to claim (do_not_pick only if missing >1 wake)
+06:56:32 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo mirror)
+06:56:34 step 3 EXIT 0 fresh head fetched
+06:56:34 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0656 --side ravi --claim
+06:56:49 step 4 EXIT 0 claimed PDF-PANEL-IMAGE-U9S3P8-ravi-PROD kill 07:06 EST
+06:56:49 step 5 RUN read history files + instance + brief + prompt
+06:57:01 step 5 EXIT 0 history+instance+brief+prompt read; hq_note check path plans/hq/ravi vs target inbox_ravi noted
+06:57:01 step 6 RUN verify 4 pinned source git-blob shas
+06:57:01 step 6 EXIT 0 source shas verified (see output)
+06:57:04 step 7 RUN media.image_gen verbatim P8.prompt.txt 1920x1080
+06:57:39 step 7 EXIT 0 gen1 viewed: arrows+paired blank cards+books/screens+warm glow, no text/balloons/seam
+06:57:39 step 8 RUN jobs.py --help seal syntax; provenance example from U9S2P7
+06:57:53 step 8 EXIT 0 seal --output syntax; provenance shape copied
+06:57:53 step 9 RUN convert webp to P8.png, write provenance + both submit notes
+06:57:59 step 9 EXIT 0 P8.png+provenance+notes written
+06:57:59 step 10 RUN 3 instance deliverable checks
+06:58:02 step 10 EXIT 0 checks run (see output)
+06:58:07 step 11 RUN jobs.py seal PDF-PANEL-IMAGE-U9S3P8-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U9S3P8-ravi-PROD/P8.png
+06:58:26 step 11 EXIT 0 sealed SUBMITTED own 1.4 min
+06:58:26 step 12 RUN write TLDR 20261216-0656.md + OPS-LANE-TLDR v11 deliverable checks
+06:58:26 step 12 EXIT 0 TLDR written, OPS checks run (see output)
+06:58:33 step 12 EXIT 0 OPS checks rerun after yaml split fault in my extractor (see output)
+06:58:42 step 13 RUN python3 plans/context/jobcommit.py TLDR-0656 Context-0656 PDF-PANEL-IMAGE-U9S3P8 SUBMITTED --files instance P8.png provenance both notes TLDR session log --author ravi
+06:58:42 step 13 EXIT 0 jobcommit queued (result in TLDR commit line)
