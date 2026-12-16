@@ -1,0 +1,66 @@
+{
+ "panels": [
+  {
+   "panel_id": "P7",
+   "beat_ids": [
+    "B080"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P7",
+     "text": "Some neighborhoods up here, we can already read."
+    }
+   ],
+   "effect": "The camera descends toward the glowing sphere surface as a few familiar local maps resolve into clear neighborhoods, each a small cluster of plain word tokens joined by short arrows, one neighborhood glowing warm where it can already be read.",
+   "panel_brief": "Purpose: show that some neighborhoods on the surface can already be read, and that in different places the same small step, man to woman, brother to sister, king to queen, points toward the idea of gender. Generated comic collage panel in a dark void: a large glowing sphere filling the frame, its surface covered in tiny arrow tips, the view descending toward one patch where a few familiar local maps resolve into clear neighborhoods of plain word tokens joined by short clean arrows, one neighborhood glowing warm and legible in shape, no readable marks on any token.",
+   "purpose": "Purpose: show that some neighborhoods on the surface can already be read, and that in different places the same small step, man to woman, brother to sister, king to queen, points toward the idea of gender",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U8S4-ravi-PROD/briefs/P7.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U8S4-ravi-PROD/briefs/P7.prompt.txt"
+  },
+  {
+   "panel_id": "P8",
+   "beat_ids": [
+    "B080.1"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P8",
+     "text": "In one, a small step takes man to woman."
+    },
+    {
+     "panel_id": "P8",
+     "text": "Far across the sphere, brother to sister."
+    }
+   ],
+   "effect": "A fly-over crosses the sphere: three distant neighborhoods appear in turn, in each a pair of plain figures, man and woman, brother and sister, king and queen, with one small glowing step arrow lighting between each pair as it is named.",
+   "panel_brief": "Purpose: show that some neighborhoods on the surface can already be read, and that in different places the same small step, man to woman, brother to sister, king to queen, points toward the idea of gender. Generated comic collage panel in a dark void: the glowing sphere seen from above in three separated neighborhoods far apart on its curved surface, each neighborhood a small local map of plain tokens with a pair of plain human figures at its centre, a man beside a woman, a brother beside a sister, a king beside a queen, one identical small glowing step arrow between each pair, no readable marks anywhere.",
+   "purpose": "Purpose: show that some neighborhoods on the surface can already be read, and that in different places the same small step, man to woman, brother to sister, king to queen, points toward the idea of gender",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U8S4-ravi-PROD/briefs/P8.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U8S4-ravi-PROD/briefs/P8.prompt.txt"
+  },
+  {
+   "panel_id": "P9",
+   "beat_ids": [
+    "B082.1"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P9",
+     "text": "Different places, the same step."
+    },
+    {
+     "panel_id": "P9",
+     "text": "Each one points toward the idea of gender."
+    }
+   ],
+   "effect": "The three small glowing step arrows lift off their separate maps and line up parallel in the void, all pointing the same way toward one soft warm glow, while the sphere and its neighborhoods fall back below.",
+   "panel_brief": "Purpose: show that some neighborhoods on the surface can already be read, and that in different places the same small step, man to woman, brother to sister, king to queen, points toward the idea of gender. Generated comic collage panel in a dark void: three identical small glowing step arrows lifted clear of three tiny local maps on the sphere below, lined up parallel in a row and all pointing the same way toward one soft warm glow at right, the curved sphere surface falling away beneath them, no readable marks anywhere.",
+   "purpose": "Purpose: show that some neighborhoods on the surface can already be read, and that in different places the same small step, man to woman, brother to sister, king to queen, points toward the idea of gender",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U8S4-ravi-PROD/briefs/P9.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U8S4-ravi-PROD/briefs/P9.prompt.txt"
+  }
+ ]
+}

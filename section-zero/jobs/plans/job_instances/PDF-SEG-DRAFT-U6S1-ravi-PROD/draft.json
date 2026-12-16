@@ -1,0 +1,56 @@
+{
+ "panels": [
+  {
+   "panel_id": "P1",
+   "beat_ids": [
+    "B057"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P1",
+     "text": "Our workshop map had a limit."
+    },
+    {
+     "panel_id": "P1",
+     "text": "The houseboat and the cutter came close on size, age, and speed."
+    }
+   ],
+   "effect": "On the workshop map, the houseboat and the cutter slide toward each other along the three axes until their markers nearly overlap, the space between them closing to a thin bright gap.",
+   "panel_brief": "Purpose: expose the limit of the workshop map, where the houseboat and the cutter came close on size, age and speed yet one was designed to be a home and the other built to patrol, with nowhere on the three axes to put that difference. Generated comic collage panel in a dark void: the established workshop map returns as three plain unlabelled axes meeting at one origin, a cosy wooden houseboat and a grey patrol cutter drawn as solid 3D boats resting almost on top of each other near the same point on the map, their hulls nearly touching, one warm light on each, showing how close they sit.",
+   "purpose": "Purpose: expose the limit of the workshop map, where the houseboat and the cutter came close on size, age and speed yet one was designed to be a home and the other built to patrol, with nowhere on the three axes to put that difference",
+   "axis_labels": [
+    "size",
+    "age",
+    "speed"
+   ],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P1.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P1.prompt.txt"
+  },
+  {
+   "panel_id": "P2",
+   "beat_ids": [
+    "B058"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P2",
+     "text": "One was designed to be a home. The other was built to patrol."
+    },
+    {
+     "panel_id": "P2",
+     "text": "Where could we put that difference on our three axes?"
+    }
+   ],
+   "effect": "The houseboat glows warm from its windows like a home while the cutter sweeps a cool patrol searchlight across the dark, and one bright marker for the difference between them hovers above the three axes with nowhere to land.",
+   "panel_brief": "Purpose: expose the limit of the workshop map, where the houseboat and the cutter came close on size, age and speed yet one was designed to be a home and the other built to patrol, with nowhere on the three axes to put that difference. Generated comic collage panel in a dark void: the same workshop map with its three plain unlabelled axes, the houseboat now glowing warm from lit windows with a small chimney, the cutter beside it sweeping a cool white patrol searchlight beam, and a single bright glowing marker hovering between the two boats above the map, unable to settle anywhere on it.",
+   "purpose": "Purpose: expose the limit of the workshop map, where the houseboat and the cutter came close on size, age and speed yet one was designed to be a home and the other built to patrol, with nowhere on the three axes to put that difference",
+   "axis_labels": [
+    "size",
+    "age",
+    "speed"
+   ],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P2.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P2.prompt.txt"
+  }
+ ]
+}

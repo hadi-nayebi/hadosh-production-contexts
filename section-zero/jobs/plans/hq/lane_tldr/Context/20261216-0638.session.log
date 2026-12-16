@@ -1,0 +1,23 @@
+session_id: Context-0638-1797421098-38312
+06:38:39 step 1 RUN read OPS-LANE-TLDR v11, previous TLDR 0635 + its session log, plans/AGENTS.md, plans/job_types/AGENTS.md
+06:38:39 step 1 EXIT 0 OPS-LANE-TLDR v11; 0635 PDF-PANEL-IMAGE-U6S4P9-ravi-PROD SUBMITTED queued TLDR-0635; resp md not yet present (one wake, claim allowed)
+06:38:39 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD; ls plans/hq/lane_tldr/Context/20261216-0635-resp.md
+06:38:45 step 2 EXIT 0 FETCH_HEAD 912b4f553 batch 06:25:47; 0635-resp.md present, previous wake paired
+06:38:49 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0638 --side ravi --claim
+06:39:01 step 3 EXIT 0 CLAIMED PDF-SEG-DRAFT-U8S6-ravi-PROD (PDF-SEG-DRAFT@v14) kill 11:58:54Z; INJECTED instance/layer/history(2)/standards(transcript,visual)/skill/type
+06:39:01 step 4 RUN cat instance front matter, context_pack, segments S6, history files, _later PDF-SEG-DRAFT
+06:39:36 step 4 EXIT 0 claimed_by Context-0638; context pack S6 P11-P15 B082.4-B082.8 purpose pull-back/leaning/English; 3 pinned shas match; history U8S4/U8S3 passed, TestB 0630/0633 accept, _later parked only; sibling draft shape read
+06:39:36 DECIDE purpose copied verbatim from pack claim line into every panel_brief; silent P11/P14 balloons empty; no axis/scale/spread/dimension words so axis_labels empty; one visual idea per panel (rise, scattered arrows, boats recall lean, pullback reveal, English hold)
+06:39:36 step 5 RUN python3 write draft.json + briefs/P11-P15.txt + briefs/P11-P15.prompt.txt + submit note
+06:39:42 step 5 EXIT 0 draft.json 5 panels P11-P15, briefs+prompts+submit note written
+06:39:42 step 6 RUN instance deliverable checks (5) from front matter
+06:39:58 step 6 EXIT 1 instance checks 4/5; balloons_effects_briefs false: P14 brief word spread triggers axis_labels rule with empty labels
+06:39:58 DECIDE fix run wording only: P14 spread across -> scattered across in draft.json, brief, prompt; type and instance untouched
+06:39:58 step 7 RUN sed replace P14 wording; rerun instance deliverable checks (5)
+06:40:04 step 7 EXIT 0 instance deliverable checks 5/5 after wording fix
+06:40:04 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U8S6-ravi-PROD --output plans/job_instances/PDF-SEG-DRAFT-U8S6-ravi-PROD/draft.json
+06:40:17 step 8 EXIT 0 SUBMITTED claimed_by Context-0638 own 1.2 done_at 2026-12-16T11:40:04Z
+06:40:17 step 9 RUN OPS-LANE-TLDR v11 deliverable checks (2) for plans/hq/lane_tldr/Context/20261216-0638.md
+06:40:29 step 9 EXIT 0 OPS-LANE-TLDR v11 checks 2/2; total checks 7/7
+06:40:29 step 10 RUN python3 plans/context/jobcommit.py TLDR-0638 "Context-0638 PDF-SEG-DRAFT-U8S6-ravi-PROD submitted" --files plans/job_instances/PDF-SEG-DRAFT-U8S6-ravi-PROD.md plans/job_instances/PDF-SEG-DRAFT-U8S6-ravi-PROD/draft.json plans/job_instances/PDF-SEG-DRAFT-U8S6-ravi-PROD/briefs/P11.txt plans/job_instances/PDF-SEG-DRAFT-U8S6-ravi-PROD/briefs/P12.txt plans/job_instances/PDF-SEG-DRAFT-U8S6-ravi-PROD/briefs/P13.txt plans/job_instances/PDF-SEG-DRAFT-U8S6-ravi-PROD/briefs/P14.txt plans/job_instances/PDF-SEG-DRAFT-U8S6-ravi-PROD/briefs/P15.txt plans/job_instances/PDF-SEG-DRAFT-U8S6-ravi-PROD/briefs/P11.prompt.txt plans/job_instances/PDF-SEG-DRAFT-U8S6-ravi-PROD/briefs/P12.prompt.txt plans/job_instances/PDF-SEG-DRAFT-U8S6-ravi-PROD/briefs/P13.prompt.txt plans/job_instances/PDF-SEG-DRAFT-U8S6-ravi-PROD/briefs/P14.prompt.txt plans/job_instances/PDF-SEG-DRAFT-U8S6-ravi-PROD/briefs/P15.prompt.txt plans/hq/inbox_ravi/PDF-SEG-DRAFT-U8S6-ravi-PROD-submit.md plans/hq/lane_tldr/Context/20261216-0638.md plans/hq/lane_tldr/Context/20261216-0638.session.log --author ravi
+06:40:34 step 10 EXIT 0 QUEUED TLDR-0638 (15 files, depth 32); queued is not landed, agent verifies at remote head

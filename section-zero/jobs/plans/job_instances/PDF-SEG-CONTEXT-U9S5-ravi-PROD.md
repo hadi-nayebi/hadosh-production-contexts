@@ -72,8 +72,8 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U9S5-ravi-PROD
 type_version: 12
-lifecycle: HELD
-held_on: PDF-SEG-CONTEXT-U9S4-ravi-PROD
+lifecycle: SUBMITTED
+held_on: ''
 objective: 'PDF-SEG-CONTEXT context pack unit-09 S5 (beats B086.6) from graduated PDF-SEGMENT U9 output (identical both sides at confirmation); production run (Hadi 03:13 D21: graduated type, all remaining
   instances for this video minted; one run, side-chat agent review, no both-sides cross-run); output kept as real draft, not shown to Hadi before Unit 6 stamped'
 source:
@@ -101,8 +101,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T11:45:33+00:00'
+own_minutes: 1.2
 attempts: 1
 writer: Ravi
 reviewer_writer: Ravi
@@ -124,9 +124,13 @@ history:
 - '2026-12-16T08:32:17+00:00 HELD->ESCALATED producer held twice: PDF-SEG-CONTEXT-U9S4-ravi-PROD'
 - '2026-12-16T09:37:21+00:00 ESCALATED->CLAIMABLE attempt 1: ENG-CHAINWAIT-0440 engine fix: readiness no longer escalates a chain held on live input producers (MAIN-0440a); back to HELD on its producer'
 - 2026-12-16T09:37:23+00:00 CLAIMABLE->HELD waiting PDF-SEG-CONTEXT-U9S4-ravi-PROD
+- 2026-12-16T11:43:48+00:00 HELD->CLAIMABLE inputs ready
+- 2026-12-16T11:44:19+00:00 CLAIMABLE->CLAIMED by TestB-0643
+- 2026-12-16T11:45:33+00:00 CLAIMED->RUNNING
+- 2026-12-16T11:45:33+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-CONTEXT-U9S5-ravi-PROD/context_pack.md
 held_since: '2026-12-16T09:37:23+00:00'
 held_count: 2
-chain_strikes: 0
+chain_strikes: 1
 attempt_history:
 - id: PDF-SEG-CONTEXT-U9S5-ravi-PROD
   by: ''
@@ -135,9 +139,12 @@ attempt_history:
   cause: 'ENG-CHAINWAIT-0440 engine fix: readiness no longer escalates a chain held on live input producers (MAIN-0440a); back to HELD on its producer'
 changes:
 - 'ENG-CHAINWAIT-0440 engine fix: readiness no longer escalates a chain held on live input producers (MAIN-0440a); back to HELD on its producer'
-claimed_by: ''
-claimed_at: ''
-kill_at: ''
+claimed_by: TestB-0643
+claimed_at: '2026-12-16T11:44:19+00:00'
+kill_at: '2026-12-16T12:04:19+00:00'
+skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
+skill_sha: f3229ad058d438069458475f7cd86f74be709f92bc3f9d1b5493740948ad2a51
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-CONTEXT-U9S5-ravi-PROD/context_pack.md
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U10S1P4-ravi-PROD
+result: P4.png 1920x1080 generated from stable prompt verbatim; dark void, small wooden boat piece left and smaller plain glowing land piece right sliding toward each other with arrows and joining into one combined glowing piece at centre; no text/letters/numbers/balloons/labels seen; image_sha a4d7d7f5a5733db210756ba762b83bfd6ca4b2c9424fd0e97ea038871a43ab2e

@@ -1,0 +1,26 @@
+session_id: worker-context-20261216-0629-5f702ee8
+06:29:32 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+06:29:36 step 1 EXIT 0 
+06:29:39 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0629 --side ravi --claim
+06:29:44 step 2 EXIT 0 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+06:29:54 step 3 RUN bash -c cat plans/job_instances/PDF-SEG-DRAFT-U8S1-ravi-PROD.md; echo ===PACK===; cat plans/job_instances/PDF-SEG-CONTEXT-U8S1-ravi-PROD/context_pack.md; echo ===SEG===; cat plans/job_instances/PDF-SEGMENT-U8-ravi-PROD/segments.json; echo ===LATER===; cat plans/job_types/_later/PDF-SEG-DRAFT.md; echo ===HIST1===; head -c 3000 plans/job_instances/PDF-SEG-DRAFT-U6S3-ravi-PROD.md; echo ===HIST2===; head -c 3000 plans/job_instances/PDF-SEG-DRAFT-U6S2-ravi-PROD.md; echo ===TBRESP===; cat plans/hq/lane_tldr/TestB/20261216-0622-resp.md; echo ===TB0622===; cat plans/hq/lane_tldr/TestB/20261216-0622.md; echo ===TB0628===; cat plans/hq/lane_tldr/TestB/20261216-0628.md 2>/dev/null || echo missing0628
+06:29:54 step 3 EXIT 0 ---
+06:30:05 step 4 RUN python3 -
+06:30:05 step 4 EXIT 0 instance_id: PDF-SEG-DRAFT-U8S1-ravi-PROD
+06:30:14 step 5 RUN python3 -
+06:30:14 step 5 EXIT 0 ready_when: depends_on PDF-SEG-CONTEXT instance DONE at source sha; context pack header unit/segment equals scope unit/s
+06:30:31 DECIDE purpose verbatim from pack; axis_labels empty both panels, brief/effect avoid axis/scale/spread/dimension trigger words; balloons verbatim B079.1/B079.2 split at sentence, max 2
+06:30:31 step 6 RUN python3 -
+06:30:31 step 6 EXIT 0 written draft briefs prompts submit
+06:30:38 step 7 RUN python3 -
+06:30:38 step 7 EXIT 0 1 panel_beat_map exit 0 
+06:30:42 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U8S1-ravi-PROD --output plans/job_instances/PDF-SEG-DRAFT-U8S1-ravi-PROD/draft.json
+06:30:42 step 8 EXIT 0 PDF-SEG-DRAFT-U8S1-ravi-PROD PDF-SEG-DRAFT draft unit-08 S1 panels P1,P2 (B079.1,B079.2) from PDF-SEG-CONTEXT-U8S1-ravi-
+06:30:54 step 9 RUN python3 - worker-context-20261216-0629-5f702ee8
+06:30:54 step 9 EXIT 0 [LANE TLDR · STANDARD] Context 0629
+06:31:01 step 10 RUN python3 -
+06:31:01 step 10 EXIT 1 Traceback (most recent call last):
+06:31:13 step 11 RUN python3 -
+06:31:13 step 11 EXIT 0 1 tldr exit 0 
+06:31:20 step 12 RUN python3 plans/context/jobcommit.py TLDR-0629 Context-0629 PDF-SEG-DRAFT-U8S1-ravi-PROD submitted --files plans/job_instances/PDF-SEG-DRAFT-U8S1-ravi-PROD.md plans/job_instances/PDF-SEG-DRAFT-U8S1-ravi-PROD/draft.json plans/job_instances/PDF-SEG-DRAFT-U8S1-ravi-PROD/briefs/P1.txt plans/job_instances/PDF-SEG-DRAFT-U8S1-ravi-PROD/briefs/P2.txt plans/job_instances/PDF-SEG-DRAFT-U8S1-ravi-PROD/briefs/P1.prompt.txt plans/job_instances/PDF-SEG-DRAFT-U8S1-ravi-PROD/briefs/P2.prompt.txt plans/hq/inbox_ravi/PDF-SEG-DRAFT-U8S1-ravi-PROD-submit.md plans/hq/lane_tldr/Context/20261216-0629.md plans/hq/lane_tldr/Context/20261216-0629.session.log --author ravi
+06:31:20 step 12 EXIT 0 2026-12-16 06:31:20 QUEUED TLDR-0629 catalog/done (rowless): Context-0629 PDF-SEG-DRAFT-U8S1-ravi-PROD submitted (9 file

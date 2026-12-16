@@ -1,0 +1,24 @@
+session_id: ce5af48f-0b0f-4288-b1dd-b7ed1018c639
+06:40:44 step 1 RUN mkdir/date/ls type+picker
+06:40:44 step 1 EXIT 0 stamp 20261216-0640
+06:40:50 step 2 RUN read OPS-LANE-TLDR v11
+06:40:50 step 2 EXIT 0 type read
+06:41:08 step 3 RUN ls previous TestB TLDR/resp
+06:41:08 step 3 EXIT 0 0638 paired
+06:41:08 step 4 RUN git fetch muse/sz-jobs in repo
+06:41:14 step 4 EXIT 0 FETCH_HEAD 912b4f553232
+06:41:14 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0640 --side ravi --claim
+06:41:27 step 5 EXIT 0 claimed PDF-SEG-CONTEXT-U9S4-ravi-PROD
+06:41:27 step 6 RUN read history files + instance + segment + transcript
+06:41:56 step 6 EXIT 0 history+inputs read, blobs match FETCH_HEAD 912b4f553232
+06:41:56 DECIDE cite sha 912b4f553232f0c8ce52f60d467c2ebcefaac7cf where all 3 pinned blobs match; mirror U9S3 pack shape
+06:41:56 step 7 RUN write context_pack.md + submit note
+06:41:56 step 7 EXIT 0 pack+note written
+06:41:56 step 8 RUN deliverable checks (pdf_checks context + purpose grep; container_checks note)
+06:42:02 step 8 EXIT 0 both deliverable checks PASS
+06:42:02 step 9 RUN jobs.py seal help then seal SUBMITTED
+06:42:23 step 9 EXIT 0 sealed SUBMITTED own 0.8
+06:42:23 step 10 RUN write TLDR + OPS-LANE-TLDR deliverable checks
+06:42:28 step 10 EXIT 0 TLDR written, OPS checks 2/2 exit 0 (4/4 total)
+06:42:28 step 11 RUN python3 plans/context/jobcommit.py TLDR-B0640 --files instance pack note TLDR session-log --author ravi
+06:42:29 step 11 EXIT 0 jobcommit queued TLDR-B0640 (see output above)

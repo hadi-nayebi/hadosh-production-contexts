@@ -1,0 +1,48 @@
+{
+ "panels": [
+  {
+   "panel_id": "P8",
+   "beat_ids": [
+    "B086.2"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P8",
+     "text": "No one drew these directions."
+    },
+    {
+     "panel_id": "P8",
+     "text": "Millions of sentences, said in multiple languages."
+    }
+   ],
+   "effect": "Streams of paired plain page cards flow between glowing direction arrows in the dark void, each pair travelling from one arrow cluster to another, the flow thickening until the arrows are linked by moving pairs.",
+   "panel_brief": "Purpose: explain that no one drew the language directions, a model learns them from millions of translated sentence pairs, and training solves those pairs like equations until the directions settle. Generated comic collage panel in a dark void: glowing direction arrows standing in the dark with streams of paired plain page cards flowing between them, small plain books and folded pages and glowing screens feeding the stream at the edges, every card blank with no readable marks anywhere, one warm glow where the streams meet.",
+   "purpose": "Purpose: explain that no one drew the language directions, a model learns them from millions of translated sentence pairs, and training solves those pairs like equations until the directions settle",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U9S3-ravi-PROD/briefs/P8.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U9S3-ravi-PROD/briefs/P8.prompt.txt"
+  },
+  {
+   "panel_id": "P9",
+   "beat_ids": [
+    "B086.3"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P9",
+     "text": "Each pair is a small equation the directions have to satisfy."
+    },
+    {
+     "panel_id": "P9",
+     "text": "Millions can."
+    }
+   ],
+   "effect": "The glowing direction arrows wobble loosely at first, then faint cords from countless paired page cards pull on them together and the arrows settle into steadier, tighter alignment.",
+   "panel_brief": "Purpose: explain that no one drew the language directions, a model learns them from millions of translated sentence pairs, and training solves those pairs like equations until the directions settle. Generated comic collage panel in a dark void: many glowing direction arrows held by faint cords running to paired plain page cards all around them, the arrows caught mid-wobble yet settling into steadier alignment as the cords tighten together, every card blank with no readable marks anywhere, one warm glow at the centre where the cords converge.",
+   "purpose": "Purpose: explain that no one drew the language directions, a model learns them from millions of translated sentence pairs, and training solves those pairs like equations until the directions settle",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U9S3-ravi-PROD/briefs/P9.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U9S3-ravi-PROD/briefs/P9.prompt.txt"
+  }
+ ]
+}

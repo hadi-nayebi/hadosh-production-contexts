@@ -72,8 +72,8 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U9S4-ravi-PROD
 type_version: 12
-lifecycle: HELD
-held_on: PDF-SEG-CONTEXT-U9S3-ravi-PROD
+lifecycle: DONE
+held_on: ''
 objective: 'PDF-SEG-CONTEXT context pack unit-09 S4 (beats B086.4 B086.5) from graduated PDF-SEGMENT U9 output (identical both sides at confirmation); production run (Hadi 03:13 D21: graduated type, all
   remaining instances for this video minted; one run, side-chat agent review, no both-sides cross-run); output kept as real draft, not shown to Hadi before Unit 6 stamped'
 source:
@@ -101,8 +101,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T11:42:07+00:00'
+own_minutes: 0.8
 attempts: 1
 writer: Ravi
 reviewer_writer: Ravi
@@ -124,9 +124,15 @@ history:
 - '2026-12-16T08:32:17+00:00 HELD->ESCALATED producer held twice: PDF-SEG-CONTEXT-U9S3-ravi-PROD'
 - '2026-12-16T09:37:18+00:00 ESCALATED->CLAIMABLE attempt 1: ENG-CHAINWAIT-0440 engine fix: readiness no longer escalates a chain held on live input producers (MAIN-0440a); back to HELD on its producer'
 - 2026-12-16T09:37:21+00:00 CLAIMABLE->HELD waiting PDF-SEG-CONTEXT-U9S3-ravi-PROD
+- 2026-12-16T10:20:06+00:00 HELD->CLAIMABLE inputs ready
+- 2026-12-16T11:41:20+00:00 CLAIMABLE->CLAIMED by TestB-0640
+- 2026-12-16T11:42:07+00:00 CLAIMED->RUNNING
+- 2026-12-16T11:42:07+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-CONTEXT-U9S4-ravi-PROD/context_pack.md
+- 2026-12-16T11:42:40+00:00 SUBMITTED->IN_REVIEW by Production-agent
+- 2026-12-16T11:42:40+00:00 IN_REVIEW->DONE
 held_since: '2026-12-16T09:37:21+00:00'
 held_count: 2
-chain_strikes: 0
+chain_strikes: 1
 attempt_history:
 - id: PDF-SEG-CONTEXT-U9S4-ravi-PROD
   by: ''
@@ -135,9 +141,19 @@ attempt_history:
   cause: 'ENG-CHAINWAIT-0440 engine fix: readiness no longer escalates a chain held on live input producers (MAIN-0440a); back to HELD on its producer'
 changes:
 - 'ENG-CHAINWAIT-0440 engine fix: readiness no longer escalates a chain held on live input producers (MAIN-0440a); back to HELD on its producer'
-claimed_by: ''
-claimed_at: ''
-kill_at: ''
+claimed_by: TestB-0640
+claimed_at: '2026-12-16T11:41:20+00:00'
+kill_at: '2026-12-16T12:01:20+00:00'
+skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
+skill_sha: f3229ad058d438069458475f7cd86f74be709f92bc3f9d1b5493740948ad2a51
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-CONTEXT-U9S4-ravi-PROD/context_pack.md
+reviewed_at: '2026-12-16T11:42:40+00:00'
+review_wait_minutes: 0.6
+review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: backlog review
+  at: '2026-12-16T11:42:40+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

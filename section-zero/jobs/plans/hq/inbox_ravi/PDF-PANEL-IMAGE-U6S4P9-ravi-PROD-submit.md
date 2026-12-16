@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U6S4P9-ravi-PROD
+result: P9.png 1920x1080 generated from stable prompt verbatim; one long bright step-shaped arrow (4 glowing steps into the arrow shaft) rises lower-left to upper-right pointing at a warm simple house with pitched roof and glowing windows, cosy houseboat below on calm water with matching warm cabin light, clear diagonal; no text/letters/numbers/balloons/captions/labels seen, faint unlabelled axis lines lower left; image_sha 98fde8be0e76050492d2b2441f7772762447d05a5f7ee0347072790138ee8c80

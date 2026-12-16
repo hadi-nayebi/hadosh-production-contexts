@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U6S4P7-ravi-PROD
+result: P7.png 1920x1080 generated from stable prompt verbatim; cosy houseboat with warm windows apart at right on calm water, short bright step-shaped arrow rising from a glowing tip point beside its hull toward it, plain dim boat silhouettes grouped far behind at left, soft daylight, gentle reflections, one clear subject; no count named in brief; no text/letters/numbers/balloons/captions/labels seen (faint unlabelled axes only); image_sha eb207912179b2acd91c0e26e4aab5c92b62a2f33b7636e400474db6937f30959

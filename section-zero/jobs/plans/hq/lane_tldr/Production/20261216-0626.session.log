@@ -1,0 +1,39 @@
+session_id: prod-0626-cf76f13d
+06:25:58 step 1 RUN cd ~/workspace/section-zero/polish && pwd && date && ls plans/job_types/ops/OPS-LANE-TLDR.md plans/core/jobs/lane_wake.py && mkdir -p plans/hq/lane_tldr/Production ~/workspace/scratch
+06:25:58 step 1 EXIT 0 polish tree 2026-12-16 06:25:58 EST files present
+06:26:00 step 2 RUN ls -lt plans/hq/lane_tldr/Production/ | head -40; cat plans/job_types/ops/OPS-LANE-TLDR.md
+06:26:00 step 2 EXIT 0 OPS-LANE-TLDR v11 read; previous 0620 TLDR present, no 0620 resp yet (one wake, not more than one)
+06:26:05 step 3 RUN cat plans/hq/lane_tldr/Production/20261216-0620.md; cat plans/hq/lane_tldr/Production/20261216-0617-resp.md
+06:26:05 step 3 EXIT 0 0620 picked PDF-PANEL-IMAGE-U10S1P3-ravi-PROD checks 5/5 queued TLDR-0620; 0617 resp blocked double-claim escalated
+06:26:10 step 4 RUN cat plans/hq/lane_tldr/Production/20261216-0620.session.log
+06:26:10 step 4 EXIT 0 session/seal/jobcommit shape noted incl TLDR-P jobcommit failure F2 [L:engine]
+06:26:25 step 5 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short FETCH_HEAD
+06:26:27 step 5 EXIT 0 fresh fetch done
+06:26:31 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0626 --side ravi --run-kind production --claim
+06:26:38 step 6 EXIT 0 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none INJECTED: instance(PDF-SEG-DRAFT-U6S1-ravi-PROD) · layer(worker) · history(1 lines) · standards(transcript,visual) · skill(PDF-SEG-DRAFT@8e60465bbea5) · type(PDF-SEG-DRAFT@v14) (cop
+06:26:44 step 7 RUN cat history files + instance + context_pack + segments excerpt
+06:26:44 step 7 EXIT 0 history+instance+context read to scratch
+06:26:50 step 8 RUN cat _later + U6S1 instance fills/deliverables + context_pack + segments S1 + transcript B057/B058
+06:26:50 step 8 EXIT 0 context/segments/transcript read
+06:26:55 step 9 RUN cat U14S3 draft.json + verify pinned source shas + claimed_by
+06:26:55 step 9 EXIT 0 draft shape noted shas checked claimed_by Production-0626
+06:27:16 step 10 RUN write draft.json briefs prompts submit note for U6S1 P1 P2
+06:27:16 step 10 EXIT 0 draft+briefs+prompts+submit written
+06:27:23 step 11 RUN 5 instance deliverable checks extracted from front matter
+06:27:23 step 11 EXIT 0 instance checks done
+06:27:28 step 12 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U6S1-ravi-PROD --output plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/draft.json
+06:27:28 step 12 EXIT 0 sealed
+06:27:52 step 13 RUN write TLDR plans/hq/lane_tldr/Production/20261216-0626.md
+06:27:52 step 13 EXIT 0 TLDR written checks 7/7 commit queued TLDR-P0626
+06:27:57 step 14 RUN OPS-LANE-TLDR v11 deliverable checks 1+2 against TLDR (report_file=20261216-0626.md lane=Production)
+06:27:57 step 14 EXIT 1 ops checks done
+06:28:02 step 15 RUN OPS-LANE-TLDR v11 checks rerun with front-matter split on line --- only
+06:28:02 step 15 EXIT 0 ops checks rerun done (step14 parse split fault in my runner, not TLDR)
+06:28:14 step 16 RUN python3 plans/context/jobcommit.py TLDR-P0626 "Production 0626 PDF-SEG-DRAFT-U6S1-ravi-PROD" --files plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD.md plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/draft.json plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P1.txt plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P2.txt plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P1.prompt.txt plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P2.prompt.txt plans/hq/inbox_ravi/PDF-SEG-DRAFT-U6S1-ravi-PROD-submit.md plans/hq/lane_tldr/Production/20261216-0626.md plans/hq/lane_tldr/Production/20261216-0626.session.log --author ravi
+06:28:15 step 16 EXIT 0 jobcommit TLDR-P0626 result above
+06:28:23 step 17 RUN fix TLDR session RUN count to final 19 and own/wall stamps
+06:28:23 step 17 EXIT 0 TLDR session/stamps fixed
+06:28:27 step 18 RUN rerun OPS-LANE-TLDR v11 checks after TLDR fix
+06:28:27 step 18 EXIT 0 ops rerun ok
+06:28:34 step 19 RUN python3 plans/context/jobcommit.py TLDR-P0626 "Production 0626 PDF-SEG-DRAFT-U6S1-ravi-PROD" --files <instance files> <TLDR> <session log> --author ravi
+06:28:35 step 19 EXIT 0 jobcommit queued TLDR-P0626

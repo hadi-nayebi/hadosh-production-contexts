@@ -1,0 +1,30 @@
+session_id: sz-testb-lane-tldr-20261216-0643-worker
+06:43:56 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+06:43:59 step 1 EXIT 0 fresh git fetch muse/sz-jobs
+06:44:09 step 2 RUN ls -1 plans/hq/lane_tldr/TestB/ | tail -20
+06:44:09 step 2 EXIT 0 listed previous TestB lane files
+06:44:14 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0643 --side ravi --claim
+06:44:19 step 3 EXIT 0 lane_wake claim output in scratch/testb-0643-lane_wake.txt
+06:44:47 DECIDE mirror accepted U9S4 pack shape; claims verbatim from cited sources per _later embellishment note
+06:44:47 step 4 RUN grep -n -A3 -B3 B086.6 plans/context/units/unit-09/TRANSCRIPT_LOCKED.md; grep -E "^(lifecycle|claimed_by):" plans/job_instances/PDF-SEG-CONTEXT-U9S4-ravi-PROD.md plans/job_instances/PDF-SEG-CONTEXT-U8S6-ravi-PROD.md; cd ~/workspace/section-zero/repo && git rev-parse FETCH_HEAD && git ls-tree FETCH_HEAD section-zero/jobs/plans/job_instances/PDF-SEGMENT-U9-ravi-R6/segments.json section-zero/jobs/plans/context/units/unit-09/TRANSCRIPT_LOCKED.md section-zero/jobs/plans/context/STANDARDS.draft.json
+06:44:47 step 4 EXIT 0 transcript B086.6 + history lifecycles + FETCH_HEAD blob shas
+06:45:00 step 5 RUN mkdir -p plans/job_instances/PDF-SEG-CONTEXT-U9S5-ravi-PROD
+06:45:00 step 5 EXIT 0 pack dir ready
+06:45:17 step 6 RUN python3 plans/core/jobs/pdf_checks.py context plans/job_instances/PDF-SEG-CONTEXT-U9S5-ravi-PROD/context_pack.md --unit unit-09 --segment S5 --segment-index 5 --prev-segment S4 --standards-ids "T1 T2 T3 T4 V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21 V22 V23 V24 V25 V26 V27 V28 V29 V30 V31 V32 V33 V34 V35 V36 V37" --root . && test "$(grep -c "^- Purpose: " plans/job_instances/PDF-SEG-CONTEXT-U9S5-ravi-PROD/context_pack.md)" = 1
+06:45:17 step 6 EXIT 0 context_pack deliverable check
+06:45:21 step 7 RUN python3 plans/core/jobs/container_checks.py note plans/hq/inbox_ravi/PDF-SEG-CONTEXT-U9S5-ravi-PROD-submit.md --instance PDF-SEG-CONTEXT-U9S5-ravi-PROD --keys result
+06:45:21 step 7 EXIT 0 submit note deliverable check
+06:45:24 step 8 RUN python3 plans/core/jobs/jobs.py --help
+06:45:24 step 8 EXIT 0 jobs.py usage
+06:45:27 step 9 RUN python3 plans/core/jobs/jobs.py seal --help
+06:45:27 step 9 EXIT 0 seal usage
+06:45:33 step 10 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U9S5-ravi-PROD --output plans/job_instances/PDF-SEG-CONTEXT-U9S5-ravi-PROD/context_pack.md
+06:45:33 step 10 EXIT 0 seal instance
+06:45:58 step 11 RUN python3 -c <run OPS-LANE-TLDR v11 deliverable 1 check with report_file=plans/hq/lane_tldr/TestB/20261216-0643.md lane=TestB>
+06:45:58 step 11 EXIT 1 OPS-LANE-TLDR deliverable 1 TLDR shape check
+06:46:12 step 12 RUN python3 -c <run OPS-LANE-TLDR v11 deliverable 1 check, front matter split on --- line, report_file=plans/hq/lane_tldr/TestB/20261216-0643.md lane=TestB>
+06:46:12 step 12 EXIT 0 OPS-LANE-TLDR deliverable 1 TLDR shape check
+06:46:22 step 13 RUN python3 -c <run OPS-LANE-TLDR v11 deliverable 2 check, front matter split on --- line, report_file=plans/hq/lane_tldr/TestB/20261216-0643.md lane=TestB>
+06:46:22 step 13 EXIT 0 OPS-LANE-TLDR deliverable 2 instance lifecycle check
+06:46:26 step 14 RUN python3 plans/context/jobcommit.py TLDR-B0643 "PDF-SEG-CONTEXT-U9S5-ravi-PROD context pack unit-09 S5 submitted; TestB 0643 lane TLDR" --files plans/job_instances/PDF-SEG-CONTEXT-U9S5-ravi-PROD.md plans/job_instances/PDF-SEG-CONTEXT-U9S5-ravi-PROD/context_pack.md plans/hq/inbox_ravi/PDF-SEG-CONTEXT-U9S5-ravi-PROD-submit.md plans/hq/lane_tldr/TestB/20261216-0643.md plans/hq/lane_tldr/TestB/20261216-0643.session.log --author ravi
+06:46:27 step 14 EXIT 0 jobcommit TLDR-B0643 queued

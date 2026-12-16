@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U6S4P8-ravi-PROD
+result: P8.png 1920x1080 generated from stable prompt verbatim; triptych progression in dark space, bright step-shaped arrows pointing upper right in exactly the same direction, carried back to one glowing common origin point lower left and shown longer from that point resolving into a small house cluster, tiny dim houseboat in far background; no text/letters/numbers/balloons/captions/labels seen; image_sha 143a5d88645cfa33b84b962ed55f30be8e634a736061481ff33a23285e190982

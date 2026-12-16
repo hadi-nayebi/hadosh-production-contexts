@@ -1,0 +1,34 @@
+session_id: 118f5811-ddf6-4f80-afed-02d2373f4207
+06:29:56 step 1 RUN ls plans/hq/lane_tldr/TestB/ + head OPS-LANE-TLDR.md
+06:29:56 step 1 EXIT 0 OPS-LANE-TLDR v11 read; latest TLDR 0628 present
+06:30:05 step 2 RUN cat 20261216-0628.md + session log + 0622 TLDR/resp
+06:30:05 step 2 EXIT 0 previous wake pattern read; 0628 picked PDF-SEG-DRAFT-U6S3-ravi-PROD
+06:30:18 step 3 RUN date + check 20261216-0628-resp.md exists + uuid
+06:30:18 step 3 EXIT 0 resp 0628 exists; stamp 0630
+06:30:18 DECIDE stamp 0630 actual wake minute, worker TestB-0630, previous TLDR answered so claim allowed
+06:30:33 step 4 RUN git fetch -q --depth 1500 origin muse/sz-jobs (in repo)
+06:30:36 step 4 EXIT 0 fresh git fetched
+06:30:40 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0630 --side ravi --claim
+06:30:45 step 5 EXIT 0 claim result in scratch/testb-0630-lane_wake.txt
+06:30:51 step 6 RUN cat instance + context_pack + history files + _later
+06:30:51 step 6 EXIT 0 instance/pack/later read
+06:31:04 step 7 RUN cat history U8S1/U6S4 instances + drafts; verify source shas
+06:31:04 step 7 EXIT 0 history/shape/shas checked
+06:31:16 step 8 RUN grep axis_labels in submitted drafts for scale-trigger precedent
+06:31:16 step 8 EXIT 0 axis precedent checked
+06:31:57 step 9 RUN write draft.json briefs/P3.txt briefs/P3.prompt.txt submit note via python3
+06:31:57 step 9 EXIT 0 draft/brief/prompt/submit written
+06:31:57 DECIDE axis_labels twelve thousand numbers verbatim from pack purpose, scale in purpose triggers axis check and visual note shows axes flashing; purpose verbatim; balloons verbatim B079.3; plain token no readable marks, no counter digits invited
+06:32:02 step 10 RUN 5 instance deliverable checks exactly as written (yaml-extracted)
+06:32:02 step 10 EXIT 0 checks run, exits above
+06:32:10 step 11 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U8S2-ravi-PROD --output plans/job_instances/PDF-SEG-DRAFT-U8S2-ravi-PROD/draft.json
+06:32:11 step 11 EXIT 0 sealed
+06:32:29 step 12 RUN write TLDR 20261216-0630.md + standing row TLDR-B0630
+06:32:29 step 12 EXIT 0 TLDR+row written
+06:32:36 step 13 RUN OPS-LANE-TLDR v11 deliverable checks with report_file/lane fills
+06:32:36 step 13 EXIT 1 OPS checks run, exits above
+06:32:41 step 13 RUN OPS checks rerun line-delimited fm
+06:32:42 step 13 EXIT 0 OPS checks rerun exits above
+06:32:49 DECIDE TLDR session RUN corrected to 15 counting OPS-check rerun, wall 3.8
+06:33:01 step 14 RUN python3 plans/context/jobcommit.py TLDR-B0630 TestB-0630-PDF-SEG-DRAFT-U8S2 --files instance+draft+brief+prompt+submit+TLDR+sessionlog+row --author ravi
+06:33:02 step 14 EXIT 0 jobcommit TLDR-B0630

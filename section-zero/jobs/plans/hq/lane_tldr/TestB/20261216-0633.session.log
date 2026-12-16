@@ -1,0 +1,28 @@
+session_id: 5b60c5bd-82fa-46a6-8898-c937bda4ea03
+06:33:25 step 1 RUN ls plans/hq/lane_tldr/TestB/ + date
+06:33:25 step 1 EXIT 0 latest TLDR 0630 present, stamp 0633
+06:33:30 step 2 RUN cat 20261216-0630.md + session log + OPS-LANE-TLDR.md
+06:33:30 step 2 EXIT 0 OPS-LANE-TLDR v11 read; 0630 picked PDF-SEG-DRAFT-U8S2-ravi-PROD
+06:33:35 step 3 RUN date + ls 20261216-0630-resp.md + uuid
+06:33:35 step 3 EXIT 0 resp 0630 exists; stamp 0633
+06:33:35 DECIDE stamp 0633 actual wake minute, worker TestB-0633, previous TLDR answered so claim allowed
+06:33:40 step 4 RUN git fetch -q --depth 1500 origin muse/sz-jobs (in repo)
+06:33:47 step 4 EXIT 0 fresh git fetched
+06:33:50 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0633 --side ravi --claim
+06:33:56 step 5 EXIT 0 claimed PDF-SEG-DRAFT-U8S4-ravi-PROD, INJECTED line in scratch
+06:34:00 step 6 RUN cat instance + context_pack + history files + _later
+06:34:12 step 6 EXIT 0 instance/pack/later/history read; 3 pinned shas match
+06:34:20 step 7 RUN write draft.json briefs P7-P9 prompts submit note via python3
+06:34:31 step 7 EXIT 0 draft/briefs/prompts/submit written
+06:34:31 DECIDE purpose verbatim from pack in every panel_brief; balloons verbatim max 2; no axis/scale/spread/dimension words so axis_labels empty; plain figures/tokens no readable marks; prompt carries effect plus both exact no-text lines; beats per panel unconsolidated
+06:34:35 step 8 RUN 5 instance deliverable checks exactly as written (yaml-extracted)
+06:34:36 step 8 EXIT 0 5/5 instance checks exit 0
+06:34:40 step 9 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U8S4-ravi-PROD --output plans/job_instances/PDF-SEG-DRAFT-U8S4-ravi-PROD/draft.json
+06:34:40 step 9 EXIT 0 sealed SUBMITTED own 0.8
+06:34:45 step 10 RUN write TLDR 20261216-0633.md + standing row TLDR-B0633
+06:34:45 step 10 EXIT 0 TLDR+row written
+06:34:50 step 11 RUN OPS-LANE-TLDR v11 deliverable checks with report_file/lane fills
+06:34:54 step 11 EXIT 1 yaml fm split failed on embedded ---; rerun line-delimited
+06:34:58 step 11 RUN OPS checks rerun line-delimited fm
+06:34:59 step 11 EXIT 0 OPS checks 2/2 exit 0; TLDR session RUN corrected to 13
+06:35:05 step 12 RUN python3 plans/context/jobcommit.py TLDR-B0633 TestB-0633-PDF-SEG-DRAFT-U8S4 --files instance+draft+briefs+prompts+submit+TLDR+sessionlog+row --author ravi

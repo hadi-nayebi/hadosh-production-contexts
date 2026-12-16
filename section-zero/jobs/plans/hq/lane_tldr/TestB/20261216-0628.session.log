@@ -1,0 +1,30 @@
+session_id: d8980936-f48c-4b67-bd70-80167a8094ee
+06:27:53 step 1 RUN ls plans/hq/lane_tldr/TestB/ + cat OPS-LANE-TLDR.md + previous TLDR
+06:27:53 step 1 EXIT 0 prev 0622 resp exists; OPS-LANE-TLDR v11 read
+06:27:53 DECIDE stamp 0628 actual wake minute, worker TestB-0628
+06:27:57 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (in repo)
+06:27:58 step 2 EXIT 0 fresh git fetched
+06:27:58 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0628 --side ravi --claim
+06:28:04 step 3 EXIT 0 claim result above
+06:28:08 step 4 RUN cat instance + context_pack + history files + _later
+06:28:08 step 4 EXIT 0 instance/pack/later read
+06:28:15 step 5 RUN cat history U6S1/U14S4 instances drafts, 0613 log, 0622 tldr/resp; verify source shas
+06:28:15 step 5 EXIT 0 history/shape/shas checked
+06:28:30 step 6 RUN write draft.json briefs/P6.txt briefs/P6.prompt.txt submit note via python3
+06:28:30 step 6 EXIT 0 draft/brief/prompt/submit written
+06:28:30 DECIDE axis_labels empty, no axis/scale/spread/dimension words in brief or effect; purpose verbatim from pack; balloons verbatim B061
+06:28:35 step 7 RUN 5 instance deliverable checks exactly as written (yaml-extracted)
+06:28:36 step 7 EXIT 0 checks run, exits above
+06:28:44 step 8 RUN jobs.py seal help read (previous log shape)
+06:28:44 step 8 EXIT 0 seal syntax known
+06:28:44 step 9 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U6S3-ravi-PROD --output plans/job_instances/PDF-SEG-DRAFT-U6S3-ravi-PROD/draft.json
+06:28:44 step 9 EXIT 0 sealed
+06:28:49 step 10 RUN ls plans/jobs/ctx/TLDR-B0628.md + cat TLDR-B0622 row template
+06:28:49 step 10 EXIT 0 jobcommit id route read
+06:29:11 step 11 RUN write TLDR 20261216-0628.md + standing row TLDR-B0628
+06:29:11 step 11 EXIT 0 TLDR+row written
+06:29:11 step 12 RUN OPS-LANE-TLDR v11 deliverable checks with report_file/lane fills
+06:29:11 step 12 EXIT 0 OPS checks run, exits above
+06:29:16 step 12 EXIT 0 OPS checks rerun line-delimited fm
+06:29:22 step 13 RUN python3 plans/context/jobcommit.py TLDR-B0628 TestB-0628-PDF-SEG-DRAFT-U6S3 --files instance+draft+brief+prompt+submit+TLDR+sessionlog+row --author ravi
+06:29:23 step 13 EXIT 0 jobcommit TLDR-B0628

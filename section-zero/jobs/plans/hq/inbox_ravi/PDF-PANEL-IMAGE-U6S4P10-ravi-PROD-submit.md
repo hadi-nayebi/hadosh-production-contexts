@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U6S4P10-ravi-PROD
+result: P10.png 1920x1080 generated from stable prompt verbatim; one large warm arrow from a glowing common origin lower left pointing toward a small house shape at upper right, resolving into a tight cluster of many smaller arrows fanning slightly around it, central average arrow brightest and pointing the same way, quiet dark background; no text/letters/numbers/balloons/captions/labels seen; image_sha 5be85f92e477d6e4adb236659907750302fb3845daad93fa732e6c91c5a503c9

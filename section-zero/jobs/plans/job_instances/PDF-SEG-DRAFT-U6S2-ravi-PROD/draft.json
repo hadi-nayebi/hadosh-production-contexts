@@ -1,0 +1,70 @@
+{
+ "panels": [
+  {
+   "panel_id": "P3",
+   "beat_ids": [
+    "B059"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P3",
+     "text": "We could describe these boats with many more properties."
+    },
+    {
+     "panel_id": "P3",
+     "text": "We chose three because we can picture three dimensions at once."
+    }
+   ],
+   "effect": "A houseboat and a patrol cutter hold at centre while many small plain property dials and tiles bloom around them, then all but three warm glowing dials dim into shadow.",
+   "panel_brief": "Purpose: choose a different three properties, price, how much a boat can carry, and the time people spend on board, so together they turn boats with similar uses toward similar directions. Generated comic collage panel in a dark void: a cosy houseboat and a sleek patrol cutter side by side at centre, ringed by many small plain dials and tiles with no readable marks, three of the dials glowing warm and large while the rest fade small and dim behind them.",
+   "purpose": "Purpose: choose a different three properties, price, how much a boat can carry, and the time people spend on board, so together they turn boats with similar uses toward similar directions",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U6S2-ravi-PROD/briefs/P3.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U6S2-ravi-PROD/briefs/P3.prompt.txt"
+  },
+  {
+   "panel_id": "P4",
+   "beat_ids": [
+    "B059.1"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P4",
+     "text": "So let's choose a different three."
+    }
+   ],
+   "effect": "Three large slot machine dials roll fast with blurred plain shapes passing, the houseboat and cutter waiting small below as the dials begin to slow.",
+   "panel_brief": "Purpose: choose a different three properties, price, how much a boat can carry, and the time people spend on board, so together they turn boats with similar uses toward similar directions. Generated comic collage panel in a dark void: a large friendly slot machine with three round dials rolling fast, plain blurred shapes with no readable marks streaking past on each dial, the houseboat and patrol cutter small and waiting below it.",
+   "purpose": "Purpose: choose a different three properties, price, how much a boat can carry, and the time people spend on board, so together they turn boats with similar uses toward similar directions",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U6S2-ravi-PROD/briefs/P4.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U6S2-ravi-PROD/briefs/P4.prompt.txt"
+  },
+  {
+   "panel_id": "P5",
+   "beat_ids": [
+    "B060"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P5",
+     "text": "Try price, how much a boat can carry, and the time people spend on board."
+    },
+    {
+     "panel_id": "P5",
+     "text": "Together, they turn boats with similar uses toward similar directions."
+    }
+   ],
+   "effect": "The three slot machine dials land and open into three glowing axes, small boats sliding out along them and grouping so boats with similar uses point in similar directions.",
+   "panel_brief": "Purpose: choose a different three properties, price, how much a boat can carry, and the time people spend on board, so together they turn boats with similar uses toward similar directions. Generated comic collage panel in a dark void: the slot machine dials have landed and three glowing axes fan out from one origin, carrying the exact quantities price, how much a boat can carry, and the time people spend on board, with small boats of many kinds sliding along the axes and settling in groups that point in similar directions.",
+   "purpose": "Purpose: choose a different three properties, price, how much a boat can carry, and the time people spend on board, so together they turn boats with similar uses toward similar directions",
+   "axis_labels": [
+    "price",
+    "how much a boat can carry",
+    "the time people spend on board"
+   ],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U6S2-ravi-PROD/briefs/P5.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U6S2-ravi-PROD/briefs/P5.prompt.txt"
+  }
+ ]
+}

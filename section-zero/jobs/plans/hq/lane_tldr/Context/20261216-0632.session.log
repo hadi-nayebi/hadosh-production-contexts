@@ -1,0 +1,34 @@
+session_id: worker-context-20261216-0632-c64d43c5
+06:32:34 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+06:32:37 step 1 EXIT 0 912b4f553 batch 06:25:47: 5 jobs (+192 -15 lines, 13 files)
+06:32:40 step 2 RUN ls plans/hq/lane_tldr/Context/20261216-0629.md plans/hq/lane_tldr/Context/20261216-0629-resp.md && head -5 plans/hq/lane_tldr/Context/20261216-0629-resp.md
+06:32:40 step 2 EXIT 0 plans/hq/lane_tldr/Context/20261216-0629-resp.md
+06:32:44 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0632 --side ravi --claim
+06:32:53 step 3 EXIT 0 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+06:32:58 step 4 RUN cat plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-PROD.md; echo ===PACK===; cat plans/job_instances/PDF-SEG-CONTEXT-U8S3-ravi-PROD/context_pack.md; echo ===SEG===; cat plans/job_instances/PDF-SEGMENT-U8-ravi-PROD/segments.json
+06:32:58 step 4 EXIT 0 ---
+06:33:03 step 5 RUN head -c 2500 plans/job_instances/PDF-SEG-DRAFT-U8S2-ravi-PROD.md; echo ===U8S1DRAFT===; cat plans/job_instances/PDF-SEG-DRAFT-U8S1-ravi-PROD/draft.json 2>/dev/null; echo ===TBRESP===; cat plans/hq/lane_tldr/TestB/20261216-0628-resp.md; echo ===TB0628===; cat plans/hq/lane_tldr/TestB/20261216-0628.md; echo ===TB0630===; cat plans/hq/lane_tldr/TestB/20261216-0630.md 2>/dev/null || echo missing0630; echo ===LATER===; cat plans/job_types/_later/PDF-SEG-DRAFT.md
+06:33:03 step 5 EXIT 0 ---
+06:33:06 step 6 RUN git hash-object plans/job_instances/PDF-SEGMENT-U8-ravi-PROD/segments.json plans/context/units/unit-08/TRANSCRIPT_LOCKED.md plans/context/STANDARDS.draft.json
+06:33:06 step 6 EXIT 0 b4caca07490195ee8e69aa5c72efb13ef0b523d3
+06:33:13 step 7 RUN cat plans/job_instances/PDF-SEG-DRAFT-U8S2-ravi-PROD/draft.json
+06:33:13 step 7 EXIT 0 {
+06:33:25 step 8 RUN grep -l dimensions plans/job_instances/PDF-SEG-DRAFT-*/draft.json 2>/dev/null | head; grep -A3 axis_labels plans/job_instances/PDF-SEG-DRAFT-U8S1-ravi-PROD/draft.json
+06:33:25 step 8 EXIT 0 plans/job_instances/PDF-SEG-DRAFT-U10S5-ravi-PROD/draft.json
+06:33:35 step 9 RUN grep -n -A3 'B079' plans/context/units/unit-08/TRANSCRIPT_LOCKED.md | head -60
+06:33:35 step 9 EXIT 0 10:Hadi 02:04: at ~12,000 dimensions say what dimensions mean: every word/token represented by ~12,000 numbers, mostly perpendicular directions; 'what it passes on the way' → hint it passes through mu
+06:33:48 step 10 RUN cat plans/job_instances/PDF-SEG-DRAFT-U8S1-ravi-PROD/briefs/P1.txt; echo ===PROMPT===; cat plans/job_instances/PDF-SEG-DRAFT-U8S1-ravi-PROD/briefs/P1.prompt.txt; echo ===SUBMIT===; cat plans/hq/inbox_ravi/PDF-SEG-DRAFT-U8S1-ravi-PROD-submit.md
+06:33:48 step 10 EXIT 0 P1 plans/job_instances/PDF-SEG-DRAFT-U8S1-ravi-PROD/briefs/P1.prompt.txt
+06:33:59 DECIDE purpose verbatim from pack (contains dimensions trigger, so axis_labels twelve thousand dimensions verbatim from pack per U8S2 precedent); balloons verbatim B079.4/B079.5/B079.6 split at sentences max 2; brief/effect avoid balloon/lettering words and balloon text; prompts carry effect plus both exact no-text lines
+06:33:59 step 11 RUN python3 ~/workspace/scratch/write0632.py
+06:33:59 step 11 EXIT 0 written draft briefs prompts submit
+06:34:08 step 12 RUN python3 ~/workspace/scratch/check0632.py
+06:34:08 step 12 EXIT 0 1 panel_beat_map exit 0 
+06:34:16 step 13 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U8S3-ravi-PROD --output plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-PROD/draft.json
+06:34:16 step 13 EXIT 0 PDF-SEG-DRAFT-U8S3-ravi-PROD PDF-SEG-DRAFT draft unit-08 S3 panels P4,P5,P6 (B079.4,B079.5,B079.6) from PDF-SEG-CONTEXT-U8S3-ravi-PROD context pack; production run (Hadi 03:13 D21: graduated type, all
+06:34:32 step 14 RUN python3 ~/workspace/scratch/tldr0632.py
+06:34:33 step 14 EXIT 1 [LANE TLDR · STANDARD] Context 0632
+06:34:42 step 15 RUN python3 ~/workspace/scratch/tldrcheck0632.py
+06:34:42 step 15 EXIT 0 1 tldr exit 0 
+06:34:52 step 16 RUN sed -i 's/session: RUN 15/session: RUN 16/' plans/hq/lane_tldr/Context/20261216-0632.md && python3 plans/context/jobcommit.py TLDR-0632 'Context-0632 PDF-SEG-DRAFT-U8S3-ravi-PROD submitted' --files plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-PROD.md plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-PROD/draft.json plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-PROD/briefs/P4.txt plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-PROD/briefs/P5.txt plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-PROD/briefs/P6.txt plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-PROD/briefs/P4.prompt.txt plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-PROD/briefs/P5.prompt.txt plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-PROD/briefs/P6.prompt.txt plans/hq/inbox_ravi/PDF-SEG-DRAFT-U8S3-ravi-PROD-submit.md plans/hq/lane_tldr/Context/20261216-0632.md plans/hq/lane_tldr/Context/20261216-0632.session.log --author ravi
+06:34:54 step 16 EXIT 0 2026-12-16 06:34:54 QUEUED TLDR-0632 catalog/done (rowless): Context-0632 PDF-SEG-DRAFT-U8S3-ravi-PROD submitted (11 files, depth 19)

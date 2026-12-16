@@ -1,0 +1,35 @@
+session_id: worker-context-20261216-0626-57736cfe
+06:26:31 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+06:26:32 step 1 EXIT 0 fresh git fetched
+06:26:32 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0626 --side ravi --claim
+06:26:39 step 2 EXIT 0 lane_wake claim
+06:26:45 step 3 RUN read history files + instance + context_pack + segments
+06:26:51 step 3 EXIT 0 history+instance read (truncated view, targeted extract next)
+06:26:51 step 4 RUN targeted extract instance fills context_pack prior draft _later TestB0613
+06:26:58 step 4 EXIT 0 context pack and prior shape read
+06:26:58 step 5 RUN extract fills + verify pinned shas + transcript beats B059-B060
+06:27:30 step 5 EXIT 0 pinned shas match, context DONE, beats verified
+06:27:30 DECIDE purpose verbatim from pack; P5 axis_labels exact transcript quantities, P3/P4 no trigger words empty labels
+06:27:30 step 6 RUN write draft.json briefs prompts submit note via python
+06:27:30 step 6 EXIT 0 draft+briefs+prompts+submit written
+06:27:39 step 7 RUN python3 plans/core/jobs/jobs.py check PDF-SEG-DRAFT-U6S2-ravi-PROD
+06:27:39 step 7 EXIT 2 instance checks
+06:27:45 step 8 RUN extract and run 5 instance deliverable checks from front matter
+06:27:46 step 8 EXIT 0 deliverable checks run
+06:27:50 step 9 RUN inspect deliverable 2 check logic to diagnose exit 1
+06:28:01 step 9 EXIT 0 cause: purpose tail contains axis trigger, P3/P4 labels empty
+06:28:01 DECIDE shorten purpose to verbatim pack claim without axis tail; P3/P4 show no axes so labels stay empty
+06:28:01 step 10 RUN replace purpose in draft briefs prompts and rerun 5 checks
+06:28:01 step 10 EXIT 0 checks rerun after purpose fix
+06:28:13 step 11 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U6S2-ravi-PROD --output plans/job_instances/PDF-SEG-DRAFT-U6S2-ravi-PROD/draft.json
+06:28:13 step 11 EXIT 0 sealed
+06:28:20 step 12 RUN grep seal/jobcommit pattern from prior session logs (logged retrospectively)
+06:28:20 step 12 EXIT 0 pattern confirmed
+06:28:32 step 13 RUN write TLDR plans/hq/lane_tldr/Context/20261216-0626.md
+06:28:32 step 13 EXIT 0 TLDR written
+06:28:32 step 14 RUN OPS-LANE-TLDR v11 deliverable checks with report_file and lane substituted
+06:28:32 step 14 EXIT 1 ops checks run
+06:28:37 step 15 RUN OPS checks rerun with line-delimited front matter parse
+06:28:38 step 15 EXIT 0 ops checks rerun
+06:28:46 step 16 RUN python3 plans/context/jobcommit.py TLDR-0626 Context-0626 PDF-SEG-DRAFT-U6S2-ravi-PROD submitted --files instance draft briefs prompts submit tldr sessionlog --author ravi
+06:28:46 step 16 EXIT 0 jobcommit queued TLDR-0626

@@ -1,0 +1,26 @@
+{
+ "panels": [
+  {
+   "axis_labels": [],
+   "balloons": [
+    {
+     "panel_id": "P6",
+     "text": "Some boats carry goods. Others are built for sport or patrol."
+    },
+    {
+     "panel_id": "P6",
+     "text": "A cruise ship and a houseboat both make room for people to stay aboard."
+    }
+   ],
+   "beat_ids": [
+    "B061"
+   ],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U6S3-ravi-PROD/briefs/P6.txt",
+   "effect": "The five boats drift gently apart into their three use groups, cargo alone, sport beside patrol, cruise ship beside houseboat, each group catching its own soft pool of light on the water.",
+   "panel_brief": "Purpose: sort the boats by use on the new three properties, some carrying goods, others built for sport or patrol, and a cruise ship and a houseboat both making room for people to stay aboard. Generated comic collage panel on calm harbour water: five plain boats with no readable marks sit in three clear groups, a loaded cargo boat with stacked crates alone at left, a sleek sport boat and a sturdy patrol boat together at centre, and a tall cruise ship beside a small houseboat with a cosy cabin together at right, soft daylight and gentle reflections under each hull.",
+   "panel_id": "P6",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U6S3-ravi-PROD/briefs/P6.prompt.txt",
+   "purpose": "Purpose: sort the boats by use on the new three properties, some carrying goods, others built for sport or patrol, and a cruise ship and a houseboat both making room for people to stay aboard"
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+session_id: prod-0638-cacb065b
+06:38:34 step 0 RUN git fetch muse/sz-jobs + read OPS-LANE-TLDR v11 + prev TLDR 0635 (resp pending, one wake)
+06:38:34 step 0 EXIT 0 fresh head 912b4f553; prev resp missing one wake only, claim allowed
+06:38:34 step 1 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0638 --side ravi --run-kind production --claim
+06:38:45 step 1 EXIT 0 claimed PDF-SEG-DRAFT-U8S5-ravi-PROD v14 P10
+06:38:45 step 2 RUN read history files + instance + context_pack + segments
+06:39:15 step 2 EXIT 0 history+instance+pack read; source shas match; P10 B082.2 boat/house plurality
+06:39:15 step 3 RUN write draft.json briefs/P10.txt briefs/P10.prompt.txt submit record
+06:39:15 step 3 EXIT 0 draft+brief+prompt+submit written
+06:39:20 step 4 RUN 5 instance deliverable checks from front matter
+06:39:21 step 4 EXIT 0 5/5 instance deliverable checks exit 0
+06:39:24 step 5 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U8S5-ravi-PROD --output plans/job_instances/PDF-SEG-DRAFT-U8S5-ravi-PROD/draft.json
+06:39:36 step 5 EXIT 0 sealed SUBMITTED own 0.7 min
+06:39:36 step 6 RUN write TLDR 20261216-0638.md
+06:39:36 step 6 EXIT 0 TLDR written
+06:39:36 step 7 RUN OPS-LANE-TLDR v11 deliverable checks 1+2 on TLDR
+06:39:40 step 7 EXIT 0 OPS-LANE-TLDR checks 2/2 exit 0 (first extraction split failed, reran line-delimited)
+06:39:45 step 8 RUN python3 plans/context/jobcommit.py TLDR-P0638 "Production 0638 PDF-SEG-DRAFT-U8S5-ravi-PROD P10 SUBMITTED" --files plans/job_instances/PDF-SEG-DRAFT-U8S5-ravi-PROD.md plans/job_instances/PDF-SEG-DRAFT-U8S5-ravi-PROD/draft.json plans/job_instances/PDF-SEG-DRAFT-U8S5-ravi-PROD/briefs/P10.txt plans/job_instances/PDF-SEG-DRAFT-U8S5-ravi-PROD/briefs/P10.prompt.txt plans/hq/inbox_ravi/PDF-SEG-DRAFT-U8S5-ravi-PROD-submit.md plans/hq/lane_tldr/Production/20261216-0638.md plans/hq/lane_tldr/Production/20261216-0638.session.log --author ravi
+06:39:49 step 8 EXIT 0 jobcommit queued TLDR-P0638 (7 files, depth 30); queued is not landed

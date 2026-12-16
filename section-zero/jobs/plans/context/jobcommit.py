@@ -1217,7 +1217,7 @@ def test_inbox_batch_gate():
     return ok
 
 
-REPORT_ID = re.compile(r'^(TLDR|LIAISON|MANIFESTO)-\d{4}[a-z]?$')
+REPORT_ID = re.compile(r'^((TLDR-[A-Z]?\d{4}[a-z]?)|(LIAISON|MANIFESTO)-\d{4}[a-z]?)$')  # lane ids TLDR-B0630/TLDR-P0629 (TestB 0628+0630 F1 repeat)
 
 def test_report_phantom():
     """PHANTOM GATE (Context 0030 + 0100 F3, same mechanism twice): a
@@ -1233,7 +1233,9 @@ def test_report_phantom():
     planted tests cover them), zero GitHub, real QUEUE untouched."""
     import types
     global L, LOG
-    results = {}
+    results = {'lane_report_ids': all(REPORT_ID.match(x) for x in
+               ('TLDR-0632', 'TLDR-B0630', 'TLDR-P0629', 'TLDR-0632a'))
+               and not REPORT_ID.match('TLDR-BX630')}
     with tempfile.TemporaryDirectory() as d:
         os.makedirs(os.path.join(d, 'jobs', 'ctx')); os.makedirs(os.path.join(d, 'hq'))
         os.makedirs(os.path.join(d, 'context'))
@@ -1295,7 +1297,7 @@ def test_report_phantom():
             for k, v in old_mods.items():
                 if v is None: sys.modules.pop(k, None)
                 else: sys.modules[k] = v
-    ok = all(results.values()) and len(results) == 3
+    ok = all(results.values()) and len(results) == 4  # +lane_report_ids
     print('REPORT-PHANTOM-TEST', 'PASS' if ok else 'FAIL')
     return ok
 

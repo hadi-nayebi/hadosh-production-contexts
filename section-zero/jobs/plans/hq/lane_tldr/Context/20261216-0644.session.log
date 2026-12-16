@@ -1,0 +1,20 @@
+session_id: Context-0644-1797421473-40977
+06:44:33 step 1 RUN read OPS-LANE-TLDR v11, previous TLDR 0641 + resp presence
+06:44:33 step 1 EXIT 0 OPS-LANE-TLDR v11; 0641 PDF-SEG-DRAFT-U9S3-ravi-PROD SUBMITTED; 0641-resp.md present, previous wake paired
+06:44:38 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+06:44:40 step 2 EXIT 0 912b4f553 batch 06:25:47: 5 jobs (+192 -15 lines, 13 files)
+06:44:40 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0644 --side ravi --claim
+06:44:48 step 3 EXIT 0 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+06:44:56 step 4 RUN cat instance, context_pack U9S4, segments S4, history files, _later PDF-SEG-DRAFT, sibling U9S3 draft
+06:45:16 step 4 EXIT 0 claimed_by Context-0644; pack S4 P10 B086.4 P11 B086.5 purpose reframe chatbot as text calculator; 3 pinned shas match; history U9S3/U8S6 passed, TestB 0630/0633 accept, _later parked only; sibling draft shape read
+06:45:16 DECIDE purpose copied verbatim from pack Purpose line into every panel_brief; P10 plain sentence card carried from one language cluster to another beside a friendly chat window turning into a calculator-like machine, P11 single blank paper card held briefly in glow; no axis/scale/spread/dimension words so axis_labels empty; balloons verbatim max 2
+06:45:16 step 5 RUN python3 write draft.json + briefs/P10,P11 + prompts + submit note
+06:45:16 step 5 EXIT 0 draft.json 2 panels P10-P11, briefs+prompts+submit note written
+06:45:22 step 6 RUN instance deliverable checks (5) from front matter
+06:45:22 step 6 EXIT 0 instance deliverable checks 5/5
+06:45:27 step 7 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U9S4-ravi-PROD --output plans/job_instances/PDF-SEG-DRAFT-U9S4-ravi-PROD/draft.json
+06:45:27 step 7 EXIT 0 Schema-Version: 1
+06:45:36 step 8 RUN OPS-LANE-TLDR v11 deliverable checks (2) for plans/hq/lane_tldr/Context/20261216-0644.md
+06:45:42 step 8 EXIT 0 OPS-LANE-TLDR v11 checks 2/2; total checks 7/7
+06:45:51 step 9 RUN python3 plans/context/jobcommit.py TLDR-0644 "Context-0644 PDF-SEG-DRAFT-U9S4-ravi-PROD submitted" --files plans/job_instances/PDF-SEG-DRAFT-U9S4-ravi-PROD.md plans/job_instances/PDF-SEG-DRAFT-U9S4-ravi-PROD/draft.json plans/job_instances/PDF-SEG-DRAFT-U9S4-ravi-PROD/briefs/P10.txt plans/job_instances/PDF-SEG-DRAFT-U9S4-ravi-PROD/briefs/P11.txt plans/job_instances/PDF-SEG-DRAFT-U9S4-ravi-PROD/briefs/P10.prompt.txt plans/job_instances/PDF-SEG-DRAFT-U9S4-ravi-PROD/briefs/P11.prompt.txt plans/hq/inbox_ravi/PDF-SEG-DRAFT-U9S4-ravi-PROD-submit.md plans/hq/lane_tldr/Context/20261216-0644.md plans/hq/lane_tldr/Context/20261216-0644.session.log --author ravi
+06:45:51 step 9 EXIT 0 2026-12-16 06:45:51 QUEUED TLDR-0644 catalog/done (rowless): Context-0644 PDF-SEG-DRAFT-U9S4-ravi-PROD submitted (9 files, depth 45); queued is not landed, agent verifies at remote head

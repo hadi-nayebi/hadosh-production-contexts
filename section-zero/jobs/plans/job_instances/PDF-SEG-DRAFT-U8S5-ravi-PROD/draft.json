@@ -1,0 +1,26 @@
+{
+ "panels": [
+  {
+   "panel_id": "P10",
+   "beat_ids": [
+    "B082.2"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P10",
+     "text": "Other steps repeat too."
+    },
+    {
+     "panel_id": "P10",
+     "text": "Boat to boats, house to houses: one direction, toward plurality."
+    }
+   ],
+   "effect": "The view glides across the sphere surface from the boat map to the house map: in each, the same glowing step arrow lights from one plain object toward its small group, boat toward boats and then house toward houses, both arrows pointing one shared way.",
+   "panel_brief": "Purpose: show that other steps repeat too, boat to boats and house to houses sharing one direction, toward plurality. Generated comic collage panel in a dark void: two separated local maps on the curved glowing sphere surface, at left one plain boat beside a small group of identical plain boats, at right one plain house beside a small group of identical plain houses, one identical glowing step arrow in each map pointing the same way from the single object toward its group, both arrows parallel, no readable marks anywhere.",
+   "purpose": "Purpose: show that other steps repeat too, boat to boats and house to houses sharing one direction, toward plurality",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U8S5-ravi-PROD/briefs/P10.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U8S5-ravi-PROD/briefs/P10.prompt.txt"
+  }
+ ]
+}

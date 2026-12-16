@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U10S1P3-ravi-PROD
+result: P3.png 1920x1080 generated from stable prompt verbatim; many different small wooden boats of varied shapes clustered in dark void, warm glowing threads running through them toward a single glowing point, showing what they share; approx 24 boats counted; no text/letters/numbers/balloons/captions/labels seen; image_sha 82a857f6be9a368012e97a31e57d20d39ec7bb9685dafc01ad228dd7995e4924
