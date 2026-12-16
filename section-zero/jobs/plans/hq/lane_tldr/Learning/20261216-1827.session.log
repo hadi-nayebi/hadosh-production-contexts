@@ -1,0 +1,11 @@
+session_id: learning-1827-worker-ac4d939844d9
+RUN sync muse/sz-jobs head f5ff17409aa977a4ede1fa69fdd196907ee10528 base lane-learning-1817 copy, wanted diff 2015, prioritized fetch 10 exit 0
+RUN targeted fetch job_types/plan/inbox-newest stale 12 exit 0 (under fetch_gate 50)
+RUN sha-verify named sync-set files all OK; job_instances md 543/543 OK; other-lane session logs and claim locks stale-local deferred named in TLDR
+DECIDE previous Learning 1817 TLDR+resp present, no missing-response block; OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 lanes.noema.yaml Learning=condenser
+RUN SZ_HEAD_SHA=f5ff17409aa977a4ede1fa69fdd196907ee10528 lane_wake.py --lane Learning --worker Learning-1827 --side noema --claim exit 3 NONE claimable, review-instead reviewer work
+SKIP review-instead list ASSET-ADOPT-U1T-ravi-R3 ASSET-ADOPT-U4-noema-T2 ASSET-ADOPT-U5T-ravi-R4 ASSET-PLAN-U1-noema-R16-R (reviewer role, not condenser)
+BLOCKED no condenser instance ever minted OPS-CONDENSE v7 / OPS-LIAISON-SWEEP v7 count 0 of 473, seventh empty wake, mint is lead work
+RUN bounded audit exit-3 path: lifecycle census, condenser census, lane pairing census, LESSONS.md tail L-909 exit 0
+DECIDE picked none, no mint, no team/HQ/inbox/dashboard post, no voice note (worker layer only)
+RUN OPS-LANE-TLDR v11 deliverable 1 check verbatim on 20261216-1827.md (see commit step)
