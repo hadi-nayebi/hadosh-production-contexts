@@ -1,0 +1,16 @@
+session_id: d4fdf081-5233-4d88-952f-f5855ec9b885
+12:35:17 step 1 RUN cd ~/workspace/section-zero/polish && ls plans/hq/lane_tldr/Context/ | tail -20; date; cat plans/job_types/ops/OPS-LANE-TLDR.md
+12:35:17 step 1 EXIT 0 OPS-LANE-TLDR v11 read, stamp 20261216-1235
+12:35:20 step 2 RUN cat plans/hq/lane_tldr/Context/20261216-1233.md + session.log + 20261216-1229.md
+12:35:20 step 2 EXIT 0 prev 1233 picked none exit 3, 1229 BLOCKED claimed_head race
+12:35:26 step 3 RUN ls plans/hq/lane_tldr/Context/20261216-1235*; cat 20261216-1233-resp.md; uuid
+12:35:26 step 3 EXIT 0 no 1235 files yet, 1233 resp paired accept flow none
+12:35:36 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short FETCH_HEAD
+12:35:42 step 4 EXIT 0 fresh head eb0a0eda5
+12:35:42 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1235 --side ravi --claim
+12:36:02 step 5 EXIT 3 NONE claimable; review instead ASSET-PLAN-U3-ravi-R1 PDF-ASSEMBLE-U8-ravi-R5 PDF-LEGIBILITY-U9-ravi-R2; blocked own ASSET-PLAN-U4-ravi-R2
+12:36:02 DECIDE picked none per lane_wake exit 3, do not choose by hand; blocked own is agent routing
+12:36:14 step 6 RUN write TLDR 20261216-1235.md
+12:36:14 step 6 EXIT 0 TLDR written picked none
+12:36:14 step 7 RUN python3 plans/context/jobcommit.py TLDR-1235 "Context 1235 picked none lane_wake exit 3" --files plans/hq/lane_tldr/Context/20261216-1235.md plans/hq/lane_tldr/Context/20261216-1235.session.log --author ravi
+12:36:19 step 7 EXIT 0 queued TLDR-1235

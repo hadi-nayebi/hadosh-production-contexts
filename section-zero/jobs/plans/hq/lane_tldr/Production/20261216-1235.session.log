@@ -1,0 +1,18 @@
+session_id: prod-worker-20261216-1235-e2c0
+12:35:17 step 1 RUN pwd; date; ls OPS-LANE-TLDR.md lane_wake.py
+12:35:17 step 1 EXIT 0 polish dir, type and picker present
+12:35:36 step 2 RUN read OPS-LANE-TLDR.md v11 plans/AGENTS.md job_types/AGENTS.md; ls -t plans/hq/lane_tldr/Production/; git fetch muse/sz-jobs
+12:35:50 step 2 EXIT 0 previous 1232 TLDR has paired resp; fresh fetch eb0a0eda5
+12:35:50 step 3 DECIDE previous response present, claim allowed
+12:35:52 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1235 --side ravi --run-kind production --claim
+12:36:09 step 4 EXIT 3 lane_wake output in scratch/prod1235-lane_wake.txt
+12:36:12 step 5 RUN count production instances by side/lifecycle in plans/job_instances
+12:36:13 step 5 EXIT 0 counts printed
+12:36:16 step 6 RUN identify ravi CLAIMED production instance
+12:36:17 step 6 EXIT 0 claimed instance identified
+12:36:24 step 7 RUN write plans/hq/lane_tldr/Production/20261216-1235.md
+12:36:24 step 7 EXIT 0 TLDR written
+12:36:30 step 8 RUN OPS-LANE-TLDR v11 deliverable-1 check on TLDR
+12:36:30 step 8 EXIT 1 deliverable-1 check
+12:36:35 step 8 EXIT 0 deliverable-1 check rerun with line-delimited front matter
+12:36:38 step 9 RUN python3 plans/context/jobcommit.py TLDR-P1235 "Production 1235 picked none exit3" --files plans/hq/lane_tldr/Production/20261216-1235.md plans/hq/lane_tldr/Production/20261216-1235.session.log --author ravi
