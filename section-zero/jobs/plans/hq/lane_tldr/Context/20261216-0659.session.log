@@ -1,0 +1,23 @@
+session_id: ctx-worker-20261216-0659-e73db01a
+06:59:41 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+06:59:42 step 1 EXIT 0 fresh fetch done
+06:59:52 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0659 --side ravi --claim
+06:59:59 step 2 EXIT 0 lane_wake output in scratch
+07:00:26 step 3 RUN cat instance + brief + prompt + history files
+07:00:26 step 3 EXIT 0 read instance brief prompt history
+07:00:41 step 4 RUN verify pinned source shas via git hash-object
+07:00:41 step 4 EXIT 0 shas checked
+07:01:03 step 5 RUN media.image_gen prompt verbatim from P11.prompt.txt size 1920x1080
+07:01:35 step 5 EXIT 0 gen1 viewed: speech balloons everywhere + 2 vertical seams triptych, brief fail
+07:01:35 DECIDE retry once verbatim per skill collage-split rule, never re-prompt
+07:01:35 step 6 RUN media.image_gen prompt verbatim retry size 1920x1080
+07:02:14 step 6 EXIT 0 gen2 viewed: no balloons/text but 2 vertical seams triptych repeats
+07:02:14 DECIDE seal BLOCKED per skill collage-split repeats, keep gen2 evidence, route prompt upstream
+07:02:14 step 7 RUN jobs.py --help / seal usage check
+07:02:36 step 8 RUN convert gen2 to P11.png, write provenance + submit note, run 3 deliverable checks
+07:02:51 step 8 EXIT 0 P11.png 1920x1080 prompt_sha 43fa2e8d965a image_sha 7a8b51b5d7b8; 3 deliverable checks exit 0; brief single-scene pixel check fail (seams)
+07:03:03 step 9 RUN jobs.py state PDF-PANEL-IMAGE-U9S4P11-ravi-PROD BLOCKED
+07:03:03 step 9 EXIT 0 BLOCKED sealed
+07:03:21 BLOCKED step 2 triptych seams repeat on verbatim retry
+07:03:21 step 10 RUN write TLDR, run OPS-LANE-TLDR v11 checks, jobcommit TLDR-0659
+07:03:34 step 10 EXIT 0 queued TLDR-0659

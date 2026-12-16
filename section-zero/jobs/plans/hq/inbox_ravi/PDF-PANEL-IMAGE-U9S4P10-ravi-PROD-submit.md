@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U9S4P10-ravi-PROD
+result: BLOCKED evidence image only - glowing chat window left turning into calculator-like machine centre, blank sentence cards on warm glowing path between arrow clusters, dark void, no readable text, BUT many speech balloons with pseudo-text lines despite prompt no speech balloons/no text (2 verbatim generations both ballooned); prompt_sha b33b97bd58485094c2b3a2805ef6a5972fbb851078422761c07e5b73886aa854 image_sha edbc7961ee6c8f8a0a995e5b3676e8ab08361c5d5cffa81041fce3010072d2f1

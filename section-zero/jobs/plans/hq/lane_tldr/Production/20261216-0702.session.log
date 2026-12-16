@@ -1,0 +1,27 @@
+session_id: prod-20261216-0702-3a2c1010
+07:02:45 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; ls plans/hq/lane_tldr/Production/
+07:02:45 step 1 EXIT 0 fetch ok FETCH_HEAD 7273dfdcf; previous TLDR 0657 present, no resp yet
+07:02:52 step 2 RUN read plans/job_types/ops/OPS-LANE-TLDR.md; cat 20261216-0657.md and 20261216-0657.session.log; read plans/AGENTS.md and plans/job_types/AGENTS.md
+07:02:52 step 2 EXIT 0 OPS-LANE-TLDR v11; prev picked PDF-PANEL-IMAGE-U9S3P9-ravi-PROD SUBMITTED queued TLDR-P0657, one wake unanswered
+07:03:09 step 3 RUN mkdir -p plans/hq/lane_tldr/Production ~/workspace/scratch; generate session suffix 3a2c1010
+07:03:09 step 3 EXIT 0 worker_session prod-20261216-0702-3a2c1010
+07:03:09 DECIDE proceed to claim; missing resp is one wake old only, not more than one
+07:03:17 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0702 --side ravi --run-kind production --claim
+07:03:23 step 4 EXIT 0 CLAIMED PDF-SEG-DRAFT-U9S5-ravi-PROD kill 12:23:23Z injected skill ccdc00e60b3e
+07:03:32 step 5 RUN cat instance PDF-SEG-DRAFT-U9S5-ravi-PROD.md, context_pack.md U9S5, segments.json S5
+07:03:32 step 5 EXIT 0 P12 B086.6 only; purpose widen translation to one thing a text calculator can do, directions pinned tighter, back in English; visual push back toward English others fade
+07:03:46 step 6 RUN read 6 HISTORY files; cat prior U9S4 draft.json and briefs; git hash-object 3 pinned sources; grep B086.6 transcript
+07:03:46 step 6 EXIT 0 history read; all 3 source shas match pinned; prior shape confirmed; swapped-beats later n/a single panel
+07:03:58 step 7 RUN cat plans/hq/inbox_ravi/PDF-SEG-DRAFT-U9S4-ravi-PROD-submit.md
+07:03:58 step 7 EXIT 0 submit note shape instance/result lines
+07:03:58 DECIDE one panel, balloons first+last B086.6 sentences verbatim, axis_labels empty no trigger words, prompt single full-frame no collage per skill
+07:04:08 step 8 RUN python3 write draft.json, briefs/P12.txt, briefs/P12.prompt.txt, inbox_ravi submit note
+07:04:08 step 8 EXIT 0 written draft.json brief prompt submit
+07:04:19 step 9 RUN 5 instance deliverable checks verbatim from instance front matter
+07:04:19 step 9 EXIT 0 instance checks 5/5 exit 0
+07:04:31 step 10 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U9S5-ravi-PROD --output plans/job_instances/PDF-SEG-DRAFT-U9S5-ravi-PROD/draft.json
+07:04:31 step 10 EXIT 0 SUBMITTED claimed_by Production-0702 done 12:04:31Z own 1.1
+07:05:13 step 11 RUN write TLDR 20261216-0702.md and session log; run OPS-LANE-TLDR v11 deliverable checks with report_file/lane substituted
+07:05:13 step 11 EXIT 0 TLDR written; OPS-LANE-TLDR checks 2/2 exit 0 (7/7 total)
+07:05:30 step 12 RUN python3 plans/context/jobcommit.py TLDR-P0702 "Production 0702 U9S5 draft P12" --files plans/job_instances/PDF-SEG-DRAFT-U9S5-ravi-PROD.md plans/job_instances/PDF-SEG-DRAFT-U9S5-ravi-PROD/draft.json plans/job_instances/PDF-SEG-DRAFT-U9S5-ravi-PROD/briefs/P12.txt plans/job_instances/PDF-SEG-DRAFT-U9S5-ravi-PROD/briefs/P12.prompt.txt plans/hq/inbox_ravi/PDF-SEG-DRAFT-U9S5-ravi-PROD-submit.md plans/hq/lane_tldr/Production/20261216-0702.md plans/hq/lane_tldr/Production/20261216-0702.session.log --author ravi
+07:05:30 step 12 EXIT 0 jobcommit TLDR-P0702 queued

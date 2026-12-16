@@ -1,0 +1,86 @@
+[
+ {
+  "job_id": "TLDR-0659",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-PANEL-IMAGE-U9S4P11-ravi-PROD-submit.md",
+   "hq/lane_tldr/Context/20261216-0659-resp.md",
+   "hq/lane_tldr/Context/20261216-0659-resp.session.log",
+   "hq/lane_tldr/Context/20261216-0659.md",
+   "hq/lane_tldr/Context/20261216-0659.session.log",
+   "job_instances/PDF-PANEL-IMAGE-U9S4P11-ravi-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U9S4P11-ravi-PROD/P11.png",
+   "job_instances/PDF-PANEL-IMAGE-U9S4P11-ravi-PROD/P11.provenance.txt",
+   "jobs/ctx/TLDR-0659.md"
+  ],
+  "deletes": [],
+  "lines_added": 95,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: Context 0659 PDF-PANEL-IMAGE-U9S4P11 BLOCKED triptych seams"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0659 blocked seams",
+  "enqueued_at": 1797422614.1583304
+ },
+ {
+  "job_id": "TLDR-0703",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0658-resp.md",
+   "hq/lane_tldr/TestB/20261216-0658-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0658 blocked U9 panel prompt",
+  "enqueued_at": 1797422715.4084663
+ },
+ {
+  "job_id": "TLDR-P0702",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-DRAFT-U9S5-ravi-PROD-submit.md",
+   "hq/lane_tldr/Production/20261216-0702.md",
+   "hq/lane_tldr/Production/20261216-0702.session.log",
+   "job_instances/PDF-SEG-DRAFT-U9S5-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U9S5-ravi-PROD/briefs/P12.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U9S5-ravi-PROD/briefs/P12.txt",
+   "job_instances/PDF-SEG-DRAFT-U9S5-ravi-PROD/draft.json"
+  ],
+  "deletes": [],
+  "lines_added": 84,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0702 U9S5 draft P12",
+  "enqueued_at": 1797422733.274976
+ },
+ {
+  "job_id": "SWEEP-0705",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-PANEL-IMAGE-U9S4P10-ravi-PROD-submit.md",
+   "hq/lane_tldr/Production/20261216-0657-resp.md",
+   "hq/team_ravi/manifesto-20261216-0703-2__manifesto__0703.md",
+   "hq/team_ravi/manifesto-20261216-0703__manifesto__0703.md",
+   "hq/team_ravi/production-20261216-0702__production__0702.md"
+  ],
+  "deletes": [],
+  "lines_added": 50,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 10 drifted text files"
+ }
+]
