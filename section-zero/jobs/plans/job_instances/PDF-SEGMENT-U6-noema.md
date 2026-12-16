@@ -78,7 +78,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U6-noema
 type_version: 10
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'Job 1 test (r-867/r-870): segment Unit 6 locked transcript, timed, cross-reviewed'
 source:
@@ -117,8 +117,15 @@ history:
 - 2026-12-16T01:08:00+00:00 CLAIMABLE->CLAIMED by noema-wake2003
 - 2026-12-16T01:08:00+00:00 CLAIMED->RUNNING job1 noema side started answering r-870
 - 2026-12-16T01:08:14+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEGMENT-U6-noema/segments.json
+- 2026-12-16T01:14:28+00:00 SUBMITTED->IN_REVIEW by ravi
+- 2026-12-16T01:14:28+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T01:28:00+00:00'
 seal_output: plans/job_instances/PDF-SEGMENT-U6-noema/segments.json
+review:
+  by: ravi
+  verdict: 'yes'
+  evidence: cross-review r-873; D1 pdf_segment_check PASS, D2 transcript sha eq, D3 note checks exit 0 rerun wake2011; divergences unit spelling (v11 pin) + granularity _later
+  at: '2026-12-16T01:14:28+00:00'
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into page-sized segments
