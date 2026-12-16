@@ -1,0 +1,70 @@
+[
+ {
+  "job_id": "TLDR-B0646",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0646.session.log",
+   "job_instances/PDF-PANEL-IMAGE-U8S2P3-ravi-PROD/P3.png",
+   "job_instances/PDF-PANEL-IMAGE-U8S2P3-ravi-PROD/P3.provenance.txt",
+   "jobs/ctx/TLDR-B0646.md"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0646 PDF-PANEL-IMAGE-U8S2P3-ravi-PROD BLOCKED mint lead_inbox",
+  "enqueued_at": 1797421746.1144645
+ },
+ {
+  "job_id": "TLDR-0659",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0655-resp.md",
+   "hq/lane_tldr/TestB/20261216-0655-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0655 accept U8 panel4 redo",
+  "enqueued_at": 1797422354.1737761
+ },
+ {
+  "job_id": "SYNC-MERGE-0700",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0700",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-0654-resp.md",
+   "hq/ravi/PDF-PANEL-IMAGE-U9S3P8-ravi-PROD-submit.md",
+   "hq/team_ravi/production-20261216-0657__production__0657.md"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 8 drifted text files"
+ }
+]

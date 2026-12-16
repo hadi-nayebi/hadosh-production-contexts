@@ -1,0 +1,21 @@
+session_id: sz-testb-lane-tldr-20261216-0646-worker
+06:47:10 step 1 RUN read OPS-LANE-TLDR v11 + prev TLDR 0643/resp + fetch muse/sz-jobs
+06:47:10 step 1 EXIT 0 prev resp exists, fetch ok
+06:47:10 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0646 --side ravi --claim
+06:47:21 step 2 EXIT 0 claimed PDF-PANEL-IMAGE-U8S2P3-ravi-PROD
+06:47:21 step 3 RUN read history files + instance + brief/prompt
+06:48:04 step 3 EXIT 0 history+instance+brief read; 4 pinned shas match; lead_inbox=ravi so hq_note deliverable plans/hq/ravi/... vs target_files plans/hq/inbox_ravi/... mismatch
+06:48:04 DECIDE generate image+provenance+target submit note, run checks, seal BLOCKED on mint lead_inbox fill (never hand-edit instance, never write outside target_files to pass)
+06:48:04 step 4 RUN media.image_gen size=1920x1080 prompt verbatim P3.prompt.txt
+06:48:25 step 4 EXIT 0 webp 1920x1080 viewed token+single bead left, token fan centre one warm arrow, hypersphere right, no text
+06:48:25 step 5 RUN convert webp to P3.png; write provenance+submit note (target inbox_ravi path)
+06:48:26 step 5 EXIT 0 P3.png+provenance+submit written
+06:48:31 step 6 RUN 3 instance deliverable checks verbatim
+06:48:34 step 6 EXIT 1 image 0 provenance 0 hq_note 1 (plans/hq/ravi path missing)
+06:48:34 BLOCKED step 6 hq_note check: lead_inbox fill ravi mints plans/hq/ravi/... vs target_files plans/hq/inbox_ravi/...; worker must not hand-edit instance or write outside target_files
+06:48:40 step 7 RUN python3 plans/core/jobs/jobs.py state PDF-PANEL-IMAGE-U8S2P3-ravi-PROD BLOCKED --note lead_inbox mint mismatch
+06:48:54 step 7 EXIT 0 lifecycle BLOCKED claimed_by TestB-0646
+06:48:54 step 8 RUN write TLDR 20261216-0646.md blocked shape + OPS-LANE-TLDR v11 checks
+06:49:04 step 8 EXIT 0 TLDR written; OPS-LANE-TLDR v11 checks 2/2 (total 4/5)
+06:49:04 step 9 RUN python3 plans/context/jobcommit.py TLDR-B0646 "TestB 0646 PDF-PANEL-IMAGE-U8S2P3-ravi-PROD BLOCKED mint lead_inbox" --files instance P3.png provenance submit TLDR session.log --author ravi
+06:49:10 step 9 EXIT 0 QUEUED TLDR-B0646 (7 files, depth 1)
