@@ -1,0 +1,19 @@
+[
+ {
+  "job_id": "TLDR-2232a",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/IMG-EDIT.review.v9.lock",
+   "job_types/_reviews/IMG-EDIT-ravi-r10.md"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "IMG-EDIT r10 verify",
+  "enqueued_at": 1797392319.4265513
+ }
+]
