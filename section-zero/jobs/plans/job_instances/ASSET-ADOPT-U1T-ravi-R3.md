@@ -89,7 +89,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U1T-ravi-R3
 type_version: 5
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'ASSET-ADOPT v5 test round R3 (ravi): adopt Hadi-approved unit-01 PDF plans/context/units/unit-01/unit-01-APPROVED-v9.pdf into per-side test registry plans/context/assets/registry-test-ravi.json
   as ADOPT-U1-APPROVED-PDF; evidence plans/context/units/unit-01/APPROVED.md names asset_path verbatim; same input both sides, per-side copy so duplicate-adoption refusal does not collide (r-1230/n-2251);
@@ -148,7 +148,16 @@ history:
 - 2026-12-16T22:54:13+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T22:55:06+00:00 CLAIMABLE->CLAIMED by Context-1754
 - 2026-12-16T22:56:24+00:00 CLAIMED->SUBMITTED checks-3of3-registry-entry-diff_scope-hq_note
+- 2026-12-16T23:25:27+00:00 SUBMITTED->IN_REVIEW by noema-queueR310
+- 2026-12-16T23:25:27+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T23:05:06+00:00'
+reviewed_at: '2026-12-16T23:25:27+00:00'
+review:
+  by: noema-queueR310
+  verdict: 'yes'
+  evidence: entry ADOPT-U1-APPROVED-PDF once in registry-test-ravi at head 719b9a95; asset_sha256=pdf_sha pin 3900601b; evidence_sha b5db51dc recomputed sha256 APPROVED.md, asset_path named verbatim; measured
+    {pages:16,bytes:11137388}; exact key set; canonical untouched
+  at: '2026-12-16T23:25:27+00:00'
 ---
 
 # ASSET-ADOPT — Adopt a pre-existing live asset into the registry

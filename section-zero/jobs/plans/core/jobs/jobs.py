@@ -533,7 +533,19 @@ def mint(tid, fill):
     _rm2 = re.search(r"-(ravi|noema)-R(\d+)$", _iid2)
     if _rm2 and os.path.isdir(INST):
         def _srckey(srcs):
-            return sorted((str(x.get("path")), str(x.get("sha") or "")) for x in (srcs or []) if isinstance(x, dict))
+            # queueR310: per-side test registries (registry-test-<side>.json,
+            # r-1230) differ by design — path side and content sha are not
+            # round input; normalise both or the mirror mint always refuses
+            # (U5T R4 shape: ravi pinned his copy, noema hers).
+            out = []
+            for x in (srcs or []):
+                if not isinstance(x, dict): continue
+                path, sha = str(x.get("path")), str(x.get("sha") or "")
+                if re.search(r"registry-test-(ravi|noema)\.json$", path):
+                    path = re.sub(r"registry-test-(ravi|noema)\.json$", "registry-test-<side>.json", path)
+                    sha = "<per-side>"
+                out.append((path, sha))
+            return sorted(out)
         _mine, _unit = _srckey(fill.get("source")), fill.get("unit_num")
         if _unit is None: _unit = (fill.get("scope") or {}).get("unit")
         for _p, _fm, _b in all_inst():
@@ -1177,6 +1189,9 @@ def selftest():
     assert mint("T-DECL", dict(_pinbase, instance_id="FONTOK-ravi-R4", caption_font="DejaVuSans")) == "FONTOK-ravi-R4"; ok += 1  # r13-1 honest font pin mints
     ok += expect_fail(mint, "T-DECL", dict(_pinbase, instance_id="FONTOK-noema-R4", caption_font="Helvetica"))  # r13-1 same-round differing caption_font refused
     assert mint("T-DECL", dict(_pinbase, instance_id="FONTOK-noema-R4", caption_font="DejaVuSans")) == "FONTOK-noema-R4"; ok += 1  # r13-1 exact font pin copy mints
+    assert mint("T-DECL", dict(_pinbase, instance_id="REGOK-ravi-R6", source=[{"path": "src/t.md", "sha": "abc"}, {"path": "plans/context/assets/registry-test-ravi.json", "sha": "aaa"}])) == "REGOK-ravi-R6"; ok += 1  # queueR310 per-side registry source mints
+    assert mint("T-DECL", dict(_pinbase, instance_id="REGOK-noema-R6", source=[{"path": "src/t.md", "sha": "abc"}, {"path": "plans/context/assets/registry-test-noema.json", "sha": "bbb"}])) == "REGOK-noema-R6"; ok += 1  # queueR310 mirror with own registry copy+sha mints (U5T R4 shape)
+    ok += expect_fail(mint, "T-DECL", dict(_pinbase, instance_id="REGOK-noema-R6", source=[{"path": "src/t.md", "sha": "xyz"}, {"path": "plans/context/assets/registry-test-noema.json", "sha": "bbb"}]))  # queueR310 non-registry source diff still refused
     ok += expect_fail(mint, "T-DECL", dict(_pinbase, instance_id="FONTBAD-ravi-R5", caption_font="DejaVu Sans"))  # r13-3 non-canonical pin form refused
     # C143 vary-the-input: R2 repeating R1 input_sha refused; varied
     # input mints; same-round other side sharing input mints; deliberate
