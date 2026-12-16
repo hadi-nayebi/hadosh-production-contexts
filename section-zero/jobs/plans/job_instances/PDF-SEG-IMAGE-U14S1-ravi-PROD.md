@@ -98,7 +98,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-IMAGE-U14S1-ravi-PROD
 type_version: 11
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'PDF-SEG-IMAGE production unit-14 S1: place panels P1-P4 and letter balloons from DONE PDF-SEG-DRAFT-U14S1-ravi-PROD draft + DONE panel images PDF-PANEL-IMAGE-U14S1P1-ravi-PROD, PDF-PANEL-IMAGE-U14S1P2-ravi-PROD,
   PDF-PANEL-IMAGE-U14S1P3-ravi-PROD, PDF-PANEL-IMAGE-U14S1P4-ravi-PROD; graduated v11 (5/5 both sides real-path 2026-12-16), production run once, side-chat agent review; minted TLDR-0957 mint-ahead (ravi/production
@@ -140,8 +140,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T15:35:32+00:00'
+own_minutes: 8.3
 attempts: 1
 writer: Ravi
 reviewer_writer: Ravi
@@ -172,6 +172,8 @@ history:
 - '2026-12-16T15:24:01+00:00 BLOCKED->CLAIMABLE attempt 1: queueR254: transcript_sha fill + lettering check literal corrected plain-sha1 to git blob form c7f202d1; source pins re-pinned blob form by reactivate;
   pages.json evidence already in tree, lane seals with submit note in one commit'
 - 2026-12-16T15:27:16+00:00 CLAIMABLE->CLAIMED by Context-1023
+- 2026-12-16T15:35:32+00:00 CLAIMED->RUNNING
+- 2026-12-16T15:35:32+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-IMAGE-U14S1-ravi-PROD/pages.json
 held_since: '2026-12-16T15:09:01+00:00'
 attempt_history:
 - id: PDF-SEG-IMAGE-U14S1-ravi-PROD
@@ -189,6 +191,7 @@ kill_at: '2026-12-16T15:47:16+00:00'
 chain_strikes: 0
 skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
 skill_sha: f563cd7b84114e4a327b15e26fa8437e5890d9cfe518c8d118b227e96dd22b61
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-IMAGE-U14S1-ravi-PROD/pages.json
 ---
 # PDF-SEG-IMAGE — Place panels and letter balloons
 ## 1. Start

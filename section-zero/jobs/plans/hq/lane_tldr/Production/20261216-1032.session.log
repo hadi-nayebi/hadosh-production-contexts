@@ -1,0 +1,15 @@
+session_id: 3f6458cb-1622-438e-a253-aec6903c6cbc
+10:32:52 step 1 RUN cd ~/workspace/section-zero/polish && pwd && date && ls plans/job_types/ops/OPS-LANE-TLDR.md plans/core/jobs/lane_wake.py && mkdir -p plans/hq/lane_tldr/Production ~/workspace/scratch
+10:32:52 step 1 EXIT 0 polish dir, stamp 20261216-1032
+10:33:00 step 2 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md (v11)
+10:33:00 step 2 EXIT 0 read type
+10:35:41 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+10:35:42 step 3 EXIT 0 fetched muse/sz-jobs
+10:36:47 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1032 --side ravi --run-kind production --claim
+10:37:34 step 4 EXIT 3 NONE claimable for ravi production; review-instead list given
+10:37:34 step 5 RUN python3 count production instances by side/lifecycle in plans/job_instances
+10:37:35 step 5 EXIT 0 counts printed
+10:38:14 DECIDE picked none per lane_wake exit 3; no instance to run
+10:38:14 step 6 RUN OPS-LANE-TLDR v11 deliverable-1 check on TLDR file
+10:38:14 step 6 EXIT 0 TLDR shape ok
+10:38:51 step 7 RUN python3 plans/context/jobcommit.py TLDR-P1032 "Production 1032 picked none" --files plans/hq/lane_tldr/Production/20261216-1032.md plans/hq/lane_tldr/Production/20261216-1032.session.log --author ravi
