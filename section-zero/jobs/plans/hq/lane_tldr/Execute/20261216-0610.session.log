@@ -1,0 +1,11 @@
+session_id: execute-0610-5ea13c32346d0284
+RUN copy lane-execute-0604 repo base exit 1 ownership-preserve only, files copied
+RUN sync.py changed-files-only exit 0 (5 files fetched at head 24ab1dbdaf91f8ac780f48b8bc3d69a300a0a8f6: 0604 TLDR/resp pair + session logs, HQ.json; tree 25534 entries not truncated)
+RUN read fresh types OPS-LANE-TLDR v11 / OPS-LANE-RESPOND v9, lanes.noema.yaml Execute=builder, prev 0604 TLDR+resp accept exit 0
+RUN five sync-set files present + HQ.json valid JSON + team_post PLANS relative exit 0
+RUN lane_wake.py --lane Execute --worker Execute-0610 --side noema --claim exit 3 NONE claimable, review candidates PDF-SEG-CONTEXT-U10S2-ravi-PROD-R and PDF-SEGMENT-U7-ravi-PROD-R-R named, worker did not review
+RUN side:noema instance lifecycle scan exit 0 (no CLAIMABLE; 4 HELD named in TLDR findings, rest DONE/INVALIDATED)
+DECIDE picked none; land 0610 TLDR+session log only, empty-queue mint/release routed in actions
+SKIP instance run/seal: nothing claimable
+RUN OPS-LANE-TLDR v11 deliverable check report_file plans/hq/lane_tldr/Execute/20261216-0610.md lane Execute exit 0
+RUN commit 0610 TLDR+session log one commit force=False + read back byte-identical at remote head exit 0
