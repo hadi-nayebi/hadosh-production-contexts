@@ -15,7 +15,7 @@ Subcommands (all local file operations; committing is left to the caller / pushe
                                              deterministic commit check: files == target_files, JSON diff inside target_paths
   seal      INSTANCE --output PATH           CLAIMED/RUNNING -> SUBMITTED; stamps done_at, own_minutes; prints the git stamp
   review    INSTANCE --by W --verdict yes|no --evidence TEXT
-                                             SUBMITTED/SEALED -> DONE, or REJECTED + mints <id>-R for a different worker
+                                             SUBMITTED/SEALED -> DONE, or REJECTED + mints <id>-R; stamps reviewed_at, review_wait_minutes (D15)
   kill-scan [--now ISO]                      CLAIMED/RUNNING past kill_at -> KILLED (prints what to investigate)
   reactivate INSTANCE --change TEXT          KILLED/ESCALATED -> CLAIMABLE as attempt+1; refuses without a stated change
   selftest                                   planted cases for every rule above
@@ -450,14 +450,17 @@ def review(iid, by, verdict, evidence):
     p = inst_path(iid); fm, body = read(p)
     if by == fm.get("claimed_by"): raise SystemExit("reviewer is the maker")
     if fm.get("lifecycle") in ("SUBMITTED", "SEALED"): move(fm, "IN_REVIEW", f"by {by}")
-    fm["review"] = {"by": by, "verdict": verdict, "evidence": evidence, "at": iso(now())}
+    t = now(); fm["reviewed_at"] = iso(t)  # D15: top-level stamp, wait decomposition
+    if fm.get("done_at"):
+        fm["review_wait_minutes"] = round((t - parse_t(fm["done_at"])).total_seconds() / 60, 1)
+    fm["review"] = {"by": by, "verdict": verdict, "evidence": evidence, "at": fm["reviewed_at"]}
     if verdict == "yes":
         move(fm, "DONE"); write(p, fm, body); return None
     move(fm, "REJECTED", evidence); write(p, fm, body)
     if iid.endswith("-R"):
         return f"ESCALATE {iid}: second failure — diagnose type vs input, no third blind retry"
     new = dict(fm); rid = iid + "-R"
-    for k in ("claimed_by", "claimed_at", "done_at", "own_minutes", "kill_at", "review", "history", "seal_output"): new.pop(k, None)
+    for k in ("claimed_by", "claimed_at", "done_at", "own_minutes", "kill_at", "review", "reviewed_at", "review_wait_minutes", "history", "seal_output"): new.pop(k, None)
     trail = list(fm.get("attempt_history") or []) + [{"id": iid, "by": fm.get("claimed_by"), "at": fm["review"]["at"], "verdict": verdict, "cause": evidence}]
     new.update(instance_id=rid, redo_of=iid, not_by=[fm.get("claimed_by")], reviewer_cause=evidence, attempt_history=trail, lifecycle="PLANNED")
     move(new, "PENDING", f"redo of {iid}"); write(inst_path(rid), new, body); return rid
@@ -531,6 +534,8 @@ def selftest():
     stamp = seal("A", "u.json"); assert "Job-Type: T-FILL@v1" in stamp; ok += 1
     ok += expect_fail(review, "A", "w1", "yes", "self")                                      # maker can't review
     rid = review("A", "w2", "no", "wrong text"); assert rid == "A-R"; ok += 1                 # redo minted
+    _af = read(inst_path("A"))[0]; assert _af["reviewed_at"] == _af["review"]["at"] and _af["review_wait_minutes"] >= 0; ok += 1  # D15 stamp+wait
+    assert "reviewed_at" not in read(inst_path("A-R"))[0]; ok += 1                            # D15 redo clears stamp
     fm = read(inst_path("A-R"))[0]; assert fm["not_by"] == ["w1"] and fm["redo_of"] == "A"; ok += 1
     readiness("/"); ok += expect_fail(claim, "A-R", "w1")                                    # failed worker can't redo
     claim("A-R", "w3"); seal("A-R", "u.json")
