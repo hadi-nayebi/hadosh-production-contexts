@@ -1,0 +1,28 @@
+session_id: sz-testb-20261216-1222-worker
+12:22:43 step 1 RUN ls plans/hq/lane_tldr/TestB/ + cat plans/job_types/ops/OPS-LANE-TLDR.md
+12:22:43 step 1 EXIT 0 type v11 read
+12:23:00 step 2 RUN cat previous TLDR 20261216-1219.md + session.log + resp
+12:23:00 step 2 EXIT 0 previous paired resp present
+12:23:10 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=9 FETCH_HEAD
+12:22:54 step 3 EXIT 0 fresh head 5dda48c77
+12:22:54 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1222 --side ravi --claim
+12:23:16 step 4 EXIT 0 claimed PDF-LEGIBILITY-U10-ravi-R1 kill 12:33 EST
+12:23:16 step 5 RUN cat history _later/PDF-LEGIBILITY.md + instance + type file locate
+12:23:26 step 5 EXIT 0 history later render-every-page parked; instance 25 panels
+12:23:26 step 6 RUN verify sources + panel_ids.txt + claimed state
+12:23:32 step 6 EXIT 0 pdf sha256 matches fill+record; panel_ids 25
+12:23:32 step 7 RUN pdftoppm -png -scale-to-x 400 -scale-to-y -1 pdf render_prefix (all pages) + ls
+12:24:06 step 7 EXIT 0 8 pages 400x566 read; captions ~10px black-on-white below panels, none covering
+12:24:06 DECIDE all 25 pass V5: captions legible at 400px, contrast high, silent P1/P13/P16 no text to fail
+12:24:06 step 8 RUN jobs.py seal --help + state
+12:24:52 step 8 EXIT 0 seal help; claimed_by flipped to Context-1223 at 12:24:07 local, instance absent on FETCH_HEAD
+12:24:52 BLOCKED step 8 claim race: lane_wake CLAIMED TestB-1222 kill 12:33 but local claimed_by=Context-1223; sealing would steal/duplicate
+12:24:52 step 9 RUN check jobcommit queue for CLAIM-TestB-1222 + instance lifecycle
+12:25:04 step 9 EXIT 0 instance SUBMITTED by Context-1223; not touching its files
+12:25:04 step 10 RUN write TLDR BLOCKED + jobcommit TLDR-B1222 TLDR+session log only
+12:25:09 step 10 EXIT 35 jobcommit REFUSED blocked TLDR claims submitted, instance not in files [L:engine]
+12:25:09 step 11 RUN grep prior BLOCKED TLDRs + gate code in jobcommit/commit_check
+12:25:23 step 11 EXIT 0 gate regex matches submitted none (BLOCKED), blocked plant unasserted [L:engine]
+12:25:23 step 12 RUN jobcommit TLDR-B1222 with instance+deliverables+submit note per gate instruction
+12:25:30 step 12 EXIT 0 QUEUED TLDR-B1222 depth 3
+12:25:30 step 13 RUN amend TLDR F3 gate finding + requeue TLDR-B1222

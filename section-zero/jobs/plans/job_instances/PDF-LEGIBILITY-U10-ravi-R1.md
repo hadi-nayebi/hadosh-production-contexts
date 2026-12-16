@@ -84,7 +84,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U10-ravi-R1
 type_version: 8
-lifecycle: CLAIMABLE
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-LEGIBILITY R1 test (fills empty test slot, Hadi 12:13): phone-size legibility read of the DONE PDF-ASSEMBLE-U10-ravi-R4 unit-10.pdf (v11, 8 pages, 25 panels S1-S6); non-maker reader; CLAIMABLE
   for lane pick, no hand run; Noema mints her side on the same PDF sha'
@@ -128,10 +128,10 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Context-1223
+claimed_at: '2026-12-16T17:24:07+00:00'
+done_at: '2026-12-16T17:24:52+00:00'
+own_minutes: 0.8
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -196,7 +196,20 @@ lead_inbox: inbox_ravi
 history:
 - 2026-12-16T17:22:25+00:00 PLANNED->PENDING minted
 - 2026-12-16T17:23:13+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T17:24:07+00:00 CLAIMABLE->CLAIMED by Context-1223
+- 2026-12-16T17:24:52+00:00 CLAIMED->RUNNING
+- 2026-12-16T17:24:52+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-LEGIBILITY-U10-ravi-R1/checklist.json
+- 2026-12-16T17:26:31+00:00 SUBMITTED->IN_REVIEW by tldr1222
+- 2026-12-16T17:26:31+00:00 IN_REVIEW->DONE
+kill_at: '2026-12-16T17:34:07+00:00'
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-LEGIBILITY-U10-ravi-R1/checklist.json
+reviewed_at: '2026-12-16T17:26:31+00:00'
+review_wait_minutes: 1.6
+review:
+  by: tldr1222
+  verdict: 'yes'
+  evidence: checklist 25 panels 0 fail at 400px, pdf_sha 6382ba24 matches record pin, Context-1223 resp reran checks 4/4 exit 0; F1 claim race TestB-1222 blocked correctly, Context run counts
+  at: '2026-12-16T17:26:31+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

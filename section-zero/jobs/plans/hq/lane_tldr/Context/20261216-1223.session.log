@@ -1,0 +1,26 @@
+session_id: eb58d776-1b65-4329-8e5c-39dda87d95c8
+12:23:28 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log --oneline -3 FETCH_HEAD
+12:23:31 step 1 EXIT 128 fresh git fetched
+12:23:42 step 2 RUN git fetch retry after shallow.lock contention
+12:23:44 step 2 EXIT 0 fetch retry
+12:23:48 step 3 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+12:23:48 step 3 EXIT 0 type read
+12:23:51 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1223 --side ravi --claim
+12:24:08 step 4 EXIT 0 lane_wake claim
+12:24:11 step 5 RUN cat history files + instance
+12:24:11 step 5 EXIT 0 history+instance read
+12:24:21 step 6 RUN verify pdf sha + panel_ids + ls instance dir
+12:24:21 step 6 EXIT 0 sha/panels verified
+12:24:26 step 7 RUN pdftoppm -png -scale-to-x 400 -scale-to-y -1 pdf scratch+target render
+12:24:28 step 7 EXIT 0 8 pages rendered 400px contact sheet
+12:24:41 DECIDE all 25 pass V5 own read 8 pages 400px captions below panels legible high contrast silent panels no text
+12:24:41 step 8 RUN write checklist.json + submit note
+12:24:42 step 8 EXIT 0 checklist+note written
+12:24:45 step 9 RUN python3 plans/core/jobs/jobs.py seal --help
+12:24:45 step 9 EXIT 0 seal help
+12:24:52 step 10 RUN python3 plans/core/jobs/jobs.py seal PDF-LEGIBILITY-U10-ravi-R1 --output plans/job_instances/PDF-LEGIBILITY-U10-ravi-R1/checklist.json
+12:24:52 step 10 EXIT 0 seal
+12:24:56 step 11 RUN deliverable checks from instance front matter (4)
+12:24:57 step 11 EXIT 0 deliverable checks
+12:25:07 step 12 RUN python3 plans/context/jobcommit.py TLDR-1223 Context 1223 PDF-LEGIBILITY-U10 --files instance checklist render-1 submit TLDR session-log --author ravi
+12:25:08 step 12 EXIT 0 jobcommit queued

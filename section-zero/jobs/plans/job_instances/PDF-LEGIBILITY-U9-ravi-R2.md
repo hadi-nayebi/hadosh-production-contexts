@@ -84,7 +84,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U9-ravi-R2
 type_version: 8
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'PDF-LEGIBILITY test round (Hadi 12:13/12:19 slot fill): phone-size legibility read of DONE PDF-ASSEMBLE-U9-ravi-R2 (unit-09, 12 panels); non-maker reader; CLAIMABLE for lane pick, no hand run;
   Noema mints her side on the same PDF sha and source list'
@@ -126,10 +126,10 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: TestB-1225
+claimed_at: '2026-12-16T17:26:33+00:00'
+done_at: '2026-12-16T17:27:42+00:00'
+own_minutes: 1.1
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -180,7 +180,11 @@ lead_inbox: inbox_ravi
 history:
 - 2026-12-16T17:22:50+00:00 PLANNED->PENDING minted
 - 2026-12-16T17:23:13+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T17:26:33+00:00 CLAIMABLE->CLAIMED by TestB-1225
+- 2026-12-16T17:27:42+00:00 CLAIMED->RUNNING
+- 2026-12-16T17:27:42+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-LEGIBILITY-U9-ravi-R2/checklist.json
+kill_at: '2026-12-16T17:36:33+00:00'
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-LEGIBILITY-U9-ravi-R2/checklist.json
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

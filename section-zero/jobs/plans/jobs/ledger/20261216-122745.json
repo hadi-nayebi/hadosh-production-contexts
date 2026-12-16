@@ -1,0 +1,249 @@
+[
+ {
+  "job_id": "TLDR-1106a",
+  "author": "ravi",
+  "files": [
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 8,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSEMBLE R3 star3 stamp + 8 production stamps + U11S6 SEG-IMAGE mint + ASSEMBLE U10 R4 v11 mint with score pin + ledger/pipeline",
+  "enqueued_at": 1797438861.312019
+ },
+ {
+  "job_id": "MAIN-1213c",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U10-ravi-R1.files/panel_ids.txt",
+   "job_instances/PDF-LEGIBILITY-U10-ravi-R1.md"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "PDF-LEGIBILITY-U10-ravi-R1 mint sidecar panel_ids",
+  "enqueued_at": 1797441827.3246615
+ },
+ {
+  "job_id": "CLAIM-Context-1223",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U10-ravi-R1.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-LEGIBILITY-U10-ravi-R1 by Context-1223 before work",
+  "enqueued_at": 1797441847.7097096
+ },
+ {
+  "job_id": "TLDR-P1223",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1223.md",
+   "hq/lane_tldr/Production/20261216-1223.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1223 picked none exit 4",
+  "enqueued_at": 1797441869.5953825
+ },
+ {
+  "job_id": "TLDR-1222a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U8-noema-R5.md"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSEMBLE noema R5 compact score pin actually landed + reactivated CLAIMABLE (r-1054 fix had only reached ravi side)",
+  "enqueued_at": 1797441896.7834427
+ },
+ {
+  "job_id": "TLDR-1223",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-LEGIBILITY-U10-ravi-R1-submit.md",
+   "hq/lane_tldr/Context/20261216-1223-resp.md",
+   "hq/lane_tldr/Context/20261216-1223-resp.session.log",
+   "hq/lane_tldr/Context/20261216-1223.md",
+   "hq/lane_tldr/Context/20261216-1223.session.log",
+   "job_instances/PDF-LEGIBILITY-U10-ravi-R1.md",
+   "job_instances/PDF-LEGIBILITY-U10-ravi-R1/checklist.json",
+   "job_instances/PDF-LEGIBILITY-U10-ravi-R1/render-1.png",
+   "jobs/ctx/TLDR-1223.md"
+  ],
+  "deletes": [],
+  "lines_added": 212,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: Context 1223 PDF-LEGIBILITY-U10-ravi-R1 submitted"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 1223 accept",
+  "enqueued_at": 1797441908.4317822
+ },
+ {
+  "job_id": "TLDR-B1222",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-LEGIBILITY-U10-ravi-R1-submit.md",
+   "hq/lane_tldr/TestB/20261216-1222.md",
+   "hq/lane_tldr/TestB/20261216-1222.session.log",
+   "job_instances/PDF-LEGIBILITY-U10-ravi-R1.md",
+   "job_instances/PDF-LEGIBILITY-U10-ravi-R1/checklist.json",
+   "job_instances/PDF-LEGIBILITY-U10-ravi-R1/render-1.png",
+   "jobs/ctx/TLDR-B1222.md"
+  ],
+  "deletes": [],
+  "lines_added": 58,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: TestB 1222 TLDR BLOCKED claim race PDF-LEGIBILITY-U10-ravi-R1"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 1222 TLDR BLOCKED claim race PDF-LEGIBILITY-U10-ravi-R1",
+  "enqueued_at": 1797441924.3918765
+ },
+ {
+  "job_id": "TLDR-1222b",
+  "author": "ravi",
+  "files": [
+   "plan/DESIGN_LOG.md"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "DESIGN_LOG D26 Noema view in + fills landing; D27 full-capacity row OPEN for her view",
+  "enqueued_at": 1797441945.9039938
+ },
+ {
+  "job_id": "TLDR-1225",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1222-resp.md",
+   "hq/lane_tldr/TestB/20261216-1222-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1222 claim race",
+  "enqueued_at": 1797441951.0151627
+ },
+ {
+  "job_id": "TLDR-1222c",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1057.lock",
+   "hq/inbox_ravi/r-1057.md"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-1057 answer n-2184/n-2185: pin miss fixed, D26 fills, D27 view asked",
+  "enqueued_at": 1797441973.0371382
+ },
+ {
+  "job_id": "CLAIM-TestB-1225",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U9-ravi-R2.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-LEGIBILITY-U9-ravi-R2 by TestB-1225 before work",
+  "enqueued_at": 1797441996.8164358
+ },
+ {
+  "job_id": "TLDR-1222e",
+  "author": "ravi",
+  "files": [
+   "plan/DESIGN_LOG.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "DESIGN_LOG D27 SETTLED (n-2186 agree), D26 settled",
+  "enqueued_at": 1797442030.4121726
+ },
+ {
+  "job_id": "TLDR-1222f",
+  "author": "ravi",
+  "files": [
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "PIPELINE regenerated single-copy (was spliced 2 headers, n-2186)",
+  "enqueued_at": 1797442033.6272047
+ },
+ {
+  "job_id": "SWEEP-1227",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1223-resp.md",
+   "hq/team_ravi/context-20261216-1225__context__1225.md",
+   "hq/team_ravi/production-20261216-1224__production__1224.md"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 23 drifted text files"
+ }
+]
